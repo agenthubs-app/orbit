@@ -443,3 +443,37 @@ html .m3 .hs4-form .fld > label { display: flex; align-items: center; gap: 4px; 
 html .m3 .hs4-form .fld > label > .ptag { margin-left: auto; }
 /* 到着格（受付）：承認済み 38 = 2 行 × 19 格 */
 html .m3 .hs3-seats.hs4-c19 { grid-template-columns: repeat(19, minmax(0, 1fr)); }
+
+/* ===== 11-29 新流程（hs5-）：E1 新しく来た人 / E2 開始 1時間前に自動公開 / E3 審査なし。只用 主色深浅 + 灰；字号 12/14，字重 400/600 ===== */
+/* 参加者表：去掉勾选列与审核三钮，行尾只留 ⋯ */
+html .m3 .hs5-apl .thead, html .m3 .hs5-apl .crow { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.6fr) 92px 56px 52px 24px !important; }
+/* 到着格：48 / 53 格 = 2 行 */
+html .m3 .hs3-seats.hs5-c24 { grid-template-columns: repeat(24, minmax(0, 1fr)); }
+html .m3 .hs3-seats.hs5-c27 { grid-template-columns: repeat(27, minmax(0, 1fr)); }
+/* 卡内小分组头（新しく来た人：まだ席がない / 席に入れた） */
+html .m3 .card .hs4-grp.hs5-gh { padding: 0; height: 30px; }
+html .m3 .card > .ch + .hs4-grp.hs5-gh { border-top: 0; }
+html .m3 .hs4-grp.hs5-gh + .hs2-todo { border-top: 0; }
+html .m3 .hs4-grp.hs5-gh b { color: var(--ink-2); }
+/* 新しく来た人を席に入れる（弹窗行）：头像 + 名字 / 会社・時刻 / おすすめ理由 + 右侧桌选择 */
+html .m3 .hs5-seat { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+html .m3 .hs5-seat:first-child { border-top: 0; padding-top: 0; }
+html .m3 .hs5-seat > .m { flex: 1; min-width: 0; display: grid; gap: 2px; }
+html .m3 .hs5-seat > .m b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+html .m3 .hs5-seat > .m span { font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs5-seat > .m span.w { display: flex; align-items: center; gap: 4px; color: var(--ink); }
+html .m3 .hs5-seat > .m span.w svg.i { width: 12px; height: 12px; color: var(--acc); flex: none; }
+html .m3 .hs5-seat > .sel { flex: none; width: 148px; justify-content: space-between; }
+html .m3 .hs5-seat > .avM { flex: none; }
+/* 桌选择菜单：未选中项的图标位占位，文字左缘对齐 */
+html .m3 .pop .hs5-ck { display: inline-block; width: 15px; flex: none; }
+/* 公開後の桌格：6 桌 × 最多 10 席，一桌一列放得下 */
+html .m3 .hs4-tbs.hs5-t6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+/* 共同運営者：注册后直接添加（11-29） */
+html .m3 .hs6-hit { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); }
+html .m3 .hs6-hit .m { display: grid; gap: 2px; min-width: 0; }
+html .m3 .hs6-hit .m b { font-size: 14px; font-weight: 600; }
+html .m3 .hs6-hit .m span { font-size: 12px; color: var(--ink-2); }
+html .m3 .hs6-hit .sp { flex: 1; }
+html .m3 .hs6-hit.none .ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); color: var(--ink-2); }
+html .m3 .hs6-note { font-size: 12px; color: var(--ink-2); margin: 8px 0 4px; }

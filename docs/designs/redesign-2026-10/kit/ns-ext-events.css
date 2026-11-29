@@ -528,3 +528,35 @@ html .m3 .ev4-bones { display: grid; gap: 12px; align-content: start; }
 html .m3 .card.ev2-empty > .ev4-smph, html .m3 .card.ev2-empty > .ev4-smp { justify-self: stretch; width: 100%; }
 html .m3 .card.ev2-empty > .ev4-smph { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 html .m3 .ev4-ob:has(+ .ev2-rel) { border-bottom: 0; margin-bottom: 0; }
+
+/* ===== 11-29 新流程 · 参加者側（ev5-）：グループ公開節点 / 人脈に追加 / 今日のレポート / 会った人 ===== */
+/* 当日の流れ 最前的「17:30 公開」节点（不是时长段，用圆点） */
+html .m3 .ev3-tl > .ev5-pub { flex: none; width: 92px; }
+html .m3 .ev3-tl > .ev5-pub i { width: 10px; height: 10px; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 2px var(--acc); }
+/* 推荐卡里的「話のきっかけ」一行 */
+html .m3 .ev5-tp { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 18px; color: var(--ink-2); min-width: 0; }
+html .m3 .ev5-tp svg.i { width: 12px; height: 12px; margin-top: 3px; flex: none; }
+html .m3 .card > .ev5-carry { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+/* 人脈に入る / 入らない 项目 */
+html .m3 .ev5-cr { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; align-items: start; margin: 6px 0; }
+html .m3 .ev5-cr > .l { font-size: 12px; line-height: 20px; color: var(--ink-2); }
+html .m3 .ev5-cr > div { display: flex; flex-wrap: wrap; gap: 6px; }
+/* 行尾：变化标记 + 人脈 状态并排 */
+html .m3 .ev5-acts { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+html .m3 .ev2-pr > .ev2v-ok { flex: none; }
+/* 会った人：按 Round / テーブル 两列 */
+html .m3 .ev5-met { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+html .m3 .ev5-met > div { min-width: 0; }
+html .m3 .ev5-rh { display: flex; align-items: center; gap: 10px; padding: 4px 0 10px; }
+html .m3 .ev5-rh > div { display: grid; gap: 2px; min-width: 0; }
+html .m3 .ev5-rh b { font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .ev5-rh span { font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .ev5-tno { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 600 14px var(--num); color: var(--ink); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+/* まとめて追加 弹窗：構成条 + 头像叠 */
+html .m3 .ev3-mix.ev5-mix { margin-top: 4px; }
+html .m3 .ev5-who { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; font-size: 12px; color: var(--ink-2); min-width: 0; }
+html .m3 .ev5-who > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .ev4-sum .ev5-bar { align-self: flex-end; margin-bottom: 9px; }
+/* AI 卡放进 card 里（11-29：今日のまとめ 底部截断） */
+html .m3 .card.ev5-aic { padding: 0; overflow: hidden; }
+html .m3 .card.ev5-aic > .att { box-shadow: none !important; border-radius: 0; margin: 0; background: transparent; }
