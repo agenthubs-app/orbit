@@ -175,11 +175,11 @@ const memToggles = card('メモリー', '', row('メモリーを有効にする'
 const memRows = (src) => MEM.filter(([, s]) => s.startsWith(src)).map(([t, s]) => row(t, s.split(' · ')[1], `<span class="ib3 xs">${I('x')}</span>`)).join('');
 const memBand = band('iOrbit が覚えていること', '覚えていることは <b>6件</b>', '✕ で削除すると、以後の提案に使いません', mix([[3, 'var(--acc)', 'メモ'], [3, 'var(--acc-2)', 'iOrbit との会話']]));
 const recBasis = (empty) => card('おすすめの基準', '', [['プランに合わせる', empty ? 'プランがありません' : '「シリーズA で 3 億円を調達」の各 Step に必要な人', !empty, empty], ['求めていることと業界', '「求めていること」と相手の「提供できること」、業界が近い人', empty, 0]].map(([t, d, on, off]) => `<div class="st2-pick"${off ? ' style="opacity:.4"' : ''}><div class="opt rd${on ? ' on' : ''}"><i></i><div class="t"><b>${t}</b><span>${d}</span></div></div></div>`).join(''));
-const iorbitPage = (empty, over = '') => page('iorbit', 'iOrbit が使う情報', 'ここを直すと、提案・プラン・イベント評価が変わります。', (empty ? '' : memBand) + cols(
+const iorbitPage = (empty, over = '') => page('iorbit', 'iOrbit が使う情報', 'ここを直すと、提案・プラン・イベント評価が変わります。', cols(
   card('現在の目標', empty ? xs('プランをつくる') : xs('変更'), empty ? '<p class="st2-p">資金調達 · 製造業の販路</p><p class="st2-note">登録時の目標 · プランはまだありません</p>' : '<p class="st2-p">シリーズA で 3 億円を調達</p>')
   + (empty ? `<div class="att"><div class="ah">${I('sparkle')}<b>自己紹介の下書き</b><span class="sp"></span><span class="n">自己紹介はまだありません</span></div><div class="ab drf2"><p>名刺・メモ・プロフィールから、自己紹介の下書きを作ります。</p></div><div class="af"><span class="nt"></span><span class="sp"></span>${xs('下書きを生成', 'p')}</div></div>`
     : card('自己紹介', xs('AI で整える', '', 'sparkle') + xs('編集', '', 'pen'), `<p class="st2-p">${BIO}</p>`))
-  + card('iOrbit が覚えていること', '', empty ? smp(MEM.slice(0, 3).map(([t, s]) => row(t, s, `<span class="ib3 xs">${I('x')}</span>`)).join('')) + `<p class="st2-note">メモリーはまだありません。メモ・iOrbit との会話から抽出します</p>` : gh('メモ') + memRows('メモ') + gh('iOrbit との会話') + memRows('iOrbit')),
+  + card('iOrbit が覚えていること', empty ? '' : '<span>6 件</span>', empty ? smp(MEM.slice(0, 3).map(([t, s]) => row(t, s, `<span class="ib3 xs">${I('x')}</span>`)).join('')) + `<p class="st2-note">メモリーはまだありません。メモ・iOrbit との会話から抽出します</p>` : gh('メモ') + memRows('メモ') + gh('iOrbit との会話') + memRows('iOrbit')),
   recBasis(empty) + memToggles + card('求めていること', '<a>プロフィールで編集' + I('right') + '</a>', '<div class="st2-tags"><span class="chipS">投資家</span><span class="chipS">見込み顧客</span></div>')), { over });
 
 /* ---------- 定期タスク ---------- */

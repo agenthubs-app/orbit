@@ -2457,5 +2457,9 @@
  "自分の Claude を Orbit につないだあと、何を見られて何を提案できるかはここにあります。": {
   "zh": "把你自己的 Claude 接入 Orbit 后，它能看到什么、能提议什么，都在这里。",
   "en": "Once your own Claude is connected to Orbit, this is what it can see and suggest."
+ },
+ "6 件": {
+  "zh": "6 条",
+  "en": "6 items"
  }
 }
