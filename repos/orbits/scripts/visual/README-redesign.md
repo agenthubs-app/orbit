@@ -205,6 +205,26 @@ node scripts/visual/compare-redesign.mjs \
 - 设计稿缓存另起一组键（`v: 2` + `page` / `clip` / `clipBottom`），不与画板模式混用；清单里每张可写 `"design-page": true, "design-clip": …, "design-clip-bottom": …, "app-clip": …, "design-as-mweb": true`（见 `views/web-R36a.json`）。
 - 整页模式也能拿来验「原型改动没改视觉」：改前文件另存到 `docs/designs/redesign-2026-10/_x.html`（不提交），`--design _x.html --design-page --app http://localhost:3320/redesign-2026-10/<改后>.html --no-cache`，raw 应为 0。
 
+## 新风格画框：`.m3`（ns1440 / nsm390，2026-11-30）
+
+`new-style/ja-web-desktop_2026-11-29/*.html`（1440）与 `new-style/ja-web-mobile_2026-11-30/*.html`（390）没有 `.web` / `.phone`，每块画板是一个顶层 `.m3`（不在另一个 `.m3` 里）。页面里**一个 `.web` / `.phone` 都没有**时，`--list` / `--board` / `--board-index` / `--board-kind` 改按文档顺序收这些 `.m3`（旧设计稿的序号、结果、缓存键都不变）：
+
+- kind：`ns1440`（电脑 `.m3`）、`nsm390`（手机 `.m3.mw`）；视口高 960 / 844，整页截图仍走「同一个高视口」口径。
+- 标签：电脑 = 画框前最近的 `.lab`（去掉 `.ctl` 状态切换按钮的字）；手机 = 所在 `.brd` 的 `.bh b` + 「浅色 / 深色」。规格条（`.m3.specs`，如 `#hS`）也列出、标签后带 `[specs]`，它不是页面，不要拿去比。
+- 主题 = 画框自己的 `data-theme`（浅 / 深是两块画板，不改写）。`--board` 同名命中浅深两块时按 `--theme` 取同主题那块；`--theme` 与画板主题不一致时提示并按画板主题截实现。清单里每条只写一个主题（`"themes": ["light"]`）。
+- 设计侧去设备外壳：画框搬到左上角、圆角 0、阴影 0；`nsm390` 去掉 `.mw-sb` 状态栏（实现页没有）、宽 390，底部胶囊 `.mw-tab` 保留（实现是 `position: fixed` 贴视口底，高视口整页截图两边都在页面最底下）；`ns1440` 宽 1440。
+- 缓存：`new-style/` 下的设计稿用 `v: 3` 的键，旧画板的 `v: 1` 键不受影响。
+- `--design-only`：只截设计侧（不开实现页、不要 `--app`），实现没做好时先确认画板截得对；单张和 `--suite` 都能用，汇总表里记 `DSGN`。
+
+```bash
+node scripts/visual/compare-redesign.mjs --list --design new-style/ja-web-mobile_2026-11-30/network-mobile.html
+# 人脈 pilot（电脑 #1 浅 / #2 深，手机 #0 浅 / #1 深）
+node scripts/visual/compare-redesign.mjs --suite scripts/visual/views/web-NS-pilot.json --out ~/orbit-sprint-evidence/new-style/network/run-01
+node scripts/visual/compare-redesign.mjs --suite scripts/visual/views/web-NS-pilot.json --design-only --out <dir>   # 只看设计侧
+```
+
+`compare-redesign-app.mjs`（App）还没接 `.m3`，App 侧暂不能直接比新风格画板。
+
 ## App：`compare-redesign-app.mjs`
 
 ```bash

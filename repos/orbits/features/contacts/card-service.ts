@@ -173,6 +173,7 @@ export function readContactCardQuery(params: URLSearchParams): ContactsListSearc
     ...(list("region").length ? { regionFilters: list("region") } : {}),
     ...(list("met").length ? { metFilters: list("met") } : {}),
     ...(list("density").length ? { densityFilters: list("density") } : {}),
+    ...(list("chip").length ? { chipFilters: list("chip") } : {}),
     // RD-33：`sort=added` 按加入时间倒序（R10 首页「最近 4 人」）；缺省 / `recent` = 原顺序，旧请求与旧游标不变。
     ...(sortParam(params) === "added" ? { sort: "added" as const } : {}) };
 }

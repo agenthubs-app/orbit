@@ -1,0 +1,121 @@
+# NS-Web · 新风格 1:1 落地计划（Web / repos/orbits）· 2026-11-30 起草
+
+> 用户 11-30 原话：「我需要1比1替换，而不是替换模组，这么费劲设计出来的要尽可能一模一样」。
+> 用户 11-30 补充（做法定稿）：**界面层按页重写**，直接把设计稿的 HTML / CSS 翻译成新页面，数值原样搬；**接口、登录、数据、路由、多语言文案和测试都保留**，新界面接原来的数据；**一页一页来**：新页面过了像素门禁再切过去，然后删掉旧界面代码；每页写清楚新写哪些文件、接哪些现有数据、删哪些旧文件（§10）。
+> 这份是 Web 端的执行计划，覆盖 README §1（NS0–NS5）与 §6（NSM0–NSM4）里「怎么做」的部分；App 由另一会话按 Web 手机稿做，本计划不改 App 代码。
+> 依据（唯一）：`../../new-style/ja-web-desktop_2026-11-29/*.html`（1440）、`../../new-style/ja-web-mobile_2026-11-30/*.html`（390）、`../../kit/ns.css` / `ns-mobile.css` / `ns-ext-*.css` / `ns-mobile-ext-*.css` / `tokens.css` / `ui.css`、`../../new-style/NEW-STYLE-SPEC.md`。
+
+## 0. 口径
+- 只允许两类差异：**数据文字不同**、**字体栅格化残差**。其余（字号、行高、间距、圆角、阴影、颜色、结构、元素有无与顺序）照抄设计稿。
+- 偏离必须先问用户（浏览器限制、数据不够等），列清楚再改。
+- 每个画板过像素门禁才算完成（§5）。
+
+## 1. 做法：按页把设计稿 HTML / CSS 翻译成新页面，不「换成差不多的组件」
+README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip … → 页面跟着变」。这条路做不到 1:1：现有组件的 DOM、尺寸、层叠与设计稿不同，每个都要重新调到像素一致，而且设计稿一改，产品要再手工追一遍。
+
+改为：
+1. **样式 = 设计稿 kit 原文件**。脚本 `repos/orbits/scripts/design/sync-ns-kit.mjs` 把 `kit/tokens.css`、`ui.css`、`ns.css`、`ns-mobile.css`、各页 `ns-ext-*` 原样拷进产品（`app/(app)/app/orbit-ns/kit/`），只做机械改写：
+   - 每条选择器前加 `:where(.ns-root)`（**零特异度**，层叠顺序与设计稿完全相同，又不会漏到旧页面）；`html` / `:root` / `body` 映射到 `.ns-root` 这一层；
+   - 字体名 `"Inter"` / `"Noto Sans JP"` / `"Noto Sans SC"` 换成 next/font 的变量（同一份 Google 字体文件，构建时自托管，不再实时请求 Google Fonts）；
+   - 设计稿说明用的类（`.doc` `.box` `.lab` `.ctl` 等文档排版）照拷也无害（产品里不用）。
+   设计稿改了 → 重跑脚本 → 产品跟着变；`npm run design:ns-kit:check` 检查产品副本是否与 kit 一致（CI 可跑）。
+2. **DOM = 设计稿 DOM**。每页新写一个页面组件，逐段翻译设计稿的模板（`build()` / `net()` …）：同样的标签、类名、文字结构、内联 style 数值；只此一页的业务图形用对应的 `ns-ext-<页>.css`。几页共用的片段（外壳、列表行、MetaCell、搜索框）抽成 `orbit-ns/` 下的小组件，输出仍是设计稿的 DOM。
+3. **保留的东西**：路由（`app/(app)/app/**/page.tsx` 只换渲染的组件）、登录与鉴权、接口与 `*-api.ts` / `*-model.ts`（数据整理、查询参数、时间换算等非界面逻辑）、三语文案（现有 `orbit-2026/copy/*.ts` 有的词沿用；新出现的词加进同一个文案表，zh / en 取设计稿三语词典 `trilingual-web-desktop_2026-11-29/i18n/<页>.json`）、测试（数据 / 模型测试原样保留；界面测试改指新页面，断言的行为不变）。
+4. **画框适配只有一小段**（`orbit-ns/frame.css`，人工维护、写明每条原因）：设计画框是「1440 / 390 的一张图」，产品是整窗口——去掉画框圆角 / 外投影 / 固定宽，`.mw-tab` 改 `position: fixed`，手机内容最宽 640 居中，状态栏 `.mw-sb` 不渲染。门禁对设计侧做同样的去画框处理，所以这段不产生像素差。
+5. **运行时只保留设计稿里真的会动的部分**：主色 `html[data-accent]`、背景 `html[data-bg]`、主题 `data-theme`（与产品现有主题设置同源，首屏前注入不闪）、弹出层贴触发控件（`NS.place` 的同等实现）。`ns.js` 里的演示开关（右下角主色 / 背景 / 语言切换条）不搬。
+
+## 2. 断点、外壳
+- **< 1024 = 手机稿**（`.m3.mw`，内容最宽 640 居中，底部胶囊 5 个主页签，顶栏不吸顶不加底色）；**≥ 1024 = 电脑稿**（左 84 图标栏 `.side3` + 主区 `.main3`）。现在产品是 768，统一改到 1024（SPEC 6.y）。
+- 新外壳 `NsShell`（替代 `Orbit2026Shell` 的视觉部分，保留它的行为：路由判定、受信箱未读、⌘K、读写监听、注销清理）。
+
+## 3. 每页的切换流程
+1. 新页面写在 `orbit-ns/<页>/`，挂在开关后面：`ORBIT_NS=<页键>`（服务端环境变量；本地默认关）。没接好真实数据前只在本机演示数据下开（`ORBIT_REDESIGN_MOCK=ns-<页键>`，非生产），绝不给真实用户看示例数据。
+2. 新页面接现有数据 → 像素门禁全过（演示数据 = 设计稿示例数据）→ 真实账号走查（浅 / 深、390 / 834 / 1024 / 1194 / 1440）→ Preview 给用户看。
+3. 用户点头 → 路由直接渲染新页面（去掉该页开关）→ 删除旧界面文件（§10 每页「删」一栏）→ 旧界面测试改指新页面 / 删除只测旧 DOM 的断言 → 全量测试不超基线 → 部署。
+4. 外壳：第一页切换时新外壳只用于已切换的页面（旧壳对这些路由让开）；全部一级页切换完再删旧壳。
+
+## 4. 字体
+- next/font/google：Inter 400/600、Noto Sans JP 400/600、Noto Sans SC 400/600，`display: block`（同设计稿），按 `lang` 切中日栈（三语阶段）。Google 字体请求删除。
+
+## 5. 像素门禁
+- `scripts/visual/compare-redesign.mjs` 认新稿画框：`.m3`（kind `ns1440`）与 `.m3.mw`（kind `nsm390`），设计侧去画框圆角 / 外投影 / 状态栏；电脑 1440、手机 390 截图对画板，浅 / 深两张。
+- 数据：设计稿同样的 mock 数据（`ORBIT_REDESIGN_MOCK=ns-<页>`，只在非生产生效，接口返回设计稿示例数据）。
+- 通过：整屏 raw ≤ 0.02，`--grid` 逐带超阈值的只能归因 `[data]` / `[raster]`。清单 `views/web-NS-<批>.json`。
+- 另加 1024 / 834 / 1194 抽查（断点两侧不坏）。
+
+## 6. 顺序（每批一个提交组，门禁过才进下一批）
+| 批 | 内容 | 验收 |
+|---|---|---|
+| NSW0 基建 | sync-ns-kit 脚本 + 产品 kit 副本、frame.css、字体、NsRoot（主题 / 主色 / 背景）、图标（kit `ic()` 同一套 SVG）、门禁认新画框、mock 机制 | 脚本 check 0 差异；门禁能列出新稿画板 |
+| NSW1 试点 · 人脈一级页 | 电脑 `network-new-style-proposal`（5 人 / 286 人 / プランなし，浅深）+ 手机 `network-mobile`（少量 / 大量 / プランなし / 絞り込み，浅深）；含新外壳在人脈页的样子 | 门禁全过 + 截图给用户认可 |
+| NSW2 外壳全站 | 新外壳替换所有已登录页（左栏 / 手机顶栏 + 胶囊、⌘K、断点 1024） | 每个一级页的外壳区域门禁 |
+| NSW3 一级页 | ホーム → イベント → Task → 受信箱 → iOrbit（+ 回答卡）→ 人物ページ | 各页画板门禁 |
+| NSW4 二级页 / 浮层 | auth-onboarding / network-detail / events-detail / task-detail / global-overlays / settings / host（电脑）+ 对应手机稿 | 同上 + 每个子界面的入口能点到 |
+| NSW5 三语 | `trilingual-web-desktop_2026-11-29/i18n/*.json` 词典直接进产品文案 | 三语截图抽查 |
+
+## 7. 数据：每页先列「设计元素 → 数据来源」
+设计稿上的每个数字、标签、句子都要在产品里有来源。每页开工前列表：已有字段 / 现算（只读聚合，不改库）/ **缺**。缺的统一报给用户定（做新只读接口、改设计、或先空着），不自己编。Web 与 App 共用的契约改动先问用户。
+
+## 8. 风险
+- 旧页面全局样式（`[data-orbit-real-page]` 下的重置、旧 `.btn`）只作用于旧页面子树；新页面不放进 `data-orbit-real-page`，互不影响。
+- kit 原文件含大量其他页的样式（约 350KB 未压缩）：先整体搬（保证 1:1），全部换完后再按页拆分 / 去掉没用到的。
+- 设计稿里用 `color-mix()`、`:has()` 等新语法：Safari 16.2+ / Chrome 111+ 才支持；与设计稿一致，旧浏览器不保证（若要兼容更旧的需用户定）。
+
+## 10. 每页清单（新写 / 接现有数据 / 删旧文件）
+> 开工前逐页盘点补全；「缺」= 设计稿上有、现有接口没有的数据，先报用户定（做只读新接口 / 改设计 / 先不显示），不编造。
+
+### P1 · 人脈一级页（`/app/contacts`，试点）
+- **设计稿**：电脑 `network-new-style-proposal.html` 画板 #1 浅 / #2 深（5 人）、#3 #4（プランなし 286 人）；手机 `network-mobile.html` 画板 1–4（少量 / 大量 / プランなし / 絞り込み面板，各浅深）。
+- **新写**：`orbit-ns/network/NsNetworkScreen.tsx`（页面，电脑 + 手机两段 DOM）、`orbit-ns/network/network-vm.ts`（视图数据 + 设计稿示例数据）、`orbit-ns/network/network-live.ts`（把现有接口的回答整理成视图数据）；共用：`orbit-ns/NsShell.tsx`（外壳）、`orbit-ns/ns-ui.tsx`（根、图标、主题）、`orbit-ns/kit/*`（脚本生成）、`frame.css`、`product.css`、`fonts.ts`、`ns-routes.ts`。
+- **接现有数据**：`GET /api/contacts/summary`（总数、今月追加数、页签计数 `tabCounts`、出どころ `sourceChips`、業界 `industries`、出会った場所 `metKinds`、濃さ `densityCounts`）· `GET /api/contacts/page`（名单：名字 / 会社 / 役職 / 濃さ / 最終接点日期 `lastInteractionAt`·`addedAt` / `goalRelated` / `valueTypes` / `insightPreview` / `nextActionPreview`；`sort=added&limit=3` 取今月追加的头像与名字；翻页 cursor）· `GET /api/contacts/goal-related-ids`（プラン 标签文字）· 现有 `network-model.ts`（查询参数、页签、筛选、`lastTouch` 时间文字）、`network-api.ts`、`orbit-last-answer` 缓存、`useAreaChanges` 变更监听 · 招待コード 接口（`/api/invite-codes`）· 解锁人数 `NETWORK_ANALYSIS_UNLOCK_CONTACTS`。
+- **缺（待用户定）**：见 §11。
+- **删（切换后）**：`orbit-2026/network/NetworkScreen.tsx`、`orbit-2026/network/network.module.css`；`tests/ui/network-screen.test.tsx` 改指新页面。保留：`network-model.ts`、`network-api.ts`、`ContactDrawer.tsx` 等（人物ページ `/app/contacts/[id]` 仍在用，等 P6 人物ページ切换时再删）、`ContactLogModal` / `ContactReachModal` / `ContactEditDrawer`（浮层，NSW4 global-overlays 切换时删）。
+
+### P2 以后（开工时按 P1 格式补全）
+| 页 | 路由 | 设计稿 | 现有界面（切换后删） |
+|---|---|---|---|
+| ホーム | `/app/home` | home-new-style-proposal / home-mobile | `orbit-2026/home/*`（HomeCards、RailParts …，model 保留） |
+| イベント | `/app/events` | events-new-style-proposal / events-mobile | `orbit-2026/events/EventsScreen.tsx`、`DiscoverTab.tsx`、`events.module.css`、`discover.module.css` |
+| Task | `/app/tasks` | task-new-style-proposal / task-mobile | `orbit-2026/task/*` 的界面文件 |
+| 受信箱 | `/app/inbox` | inbox-new-style-proposal / inbox-iorbit-mobile | `orbit-2026/inbox/*` 的界面文件 |
+| iOrbit | `/app/agent` | iorbit-new-style-proposal + iorbit-cards / inbox-iorbit-mobile | `orbit-2026/iorbit/*`、`orbit-reference-styles.tsx`（iOrbit 用到的部分） |
+| 人物ページ | `/app/contacts/[id]` | contact-new-style-proposal / contact-mobile | `orbit-2026/network/ContactDrawer.tsx` 等 |
+| 二级页 / 浮层 | 各自路由 | network-detail / events-detail / task-detail / global-overlays / settings / host / auth-onboarding（电脑）+ 对应手机稿 | 各自界面文件 |
+| 外壳 | 全部已登录页 | 各稿的 side3 / mw-shell / mw-tab | `orbit-2026/shell/Orbit2026Shell.tsx` 的界面部分、`shell.module.css`、`phone-top.module.css`（全部一级页切换后） |
+
+## 11. 人脈试点的数据缺口（2026-11-30 用户定「按推荐做」，已实施）
+设计稿上有、现有接口拿不到的数据（不编造，先问）：
+| # | 设计稿元素 | 现状 | 选项 |
+|---|---|---|---|
+| D1 | 名单「つながりのポイント」= 要点标签（プラン / 提携 / 約束 / 紹介 / 情報不足）+ 一句备忘 | 有零散来源：`goalRelated` + 计划标签（→ プラン）、`status=needs_follow_up` + `nextActionPreview`（→ 約束）、`valueTypes` 的 commercial_opportunity / referral_path + `insightPreview`（→ 提携 / 紹介）、`density=1`（→ 情報不足）；没有现成的「每人一个要点」字段 | A 按左列规则在界面里拼（只用已有字段，优先级 プラン > 約束 > 提携 > 紹介 > 情報不足）；B 后端加一个只读字段统一算 |
+| D2 | 「最終接点」的方式（面談 / メール / 第4回 交流会 / 名刺交換）+ 图标 | 只有日期 `lastInteractionAt`（没有就用 `addedAt` + 出どころ） | A 只有加入时显示出どころ（名刺 / イベント…），有交流时方式写「交流」；B 列表接口加最近一次交流的方式（交流记录里有） |
+| D3 | 「いま連絡すると良い人」3 人 + 理由 | 无接口 | A 用 要フォロー 页签的前 3 人 + 其 nextActionPreview；B 新只读接口 |
+| D4 | 人脈分析卡：構造「役職層」、関係の濃さ（よく知る / 少し / 名前だけ）、話した人 · 月ごと、プランとのギャップ | 業界 / 出会った場所 有；濃さ只有「情報の濃さ」（不是关系强弱）；月度交流人数、役職層、计划缺口在人脈分析页（`/api/network-analysis`）里有部分 | A 接人脈分析页已有的数据，没有的那块不显示；B 补接口 |
+| D5 | 手机主卡 12 个月「毎月の追加」柱 | summary 只有今月数 | A summary 加 12 个月计数（只读聚合）；B 不画柱 |
+| D6 | 手机绞り込み面板有「地域」一组 | 11-29 你定「没有地域信息」，电脑版也没有 | 建议删掉这一组（改设计稿） |
+
+**实施结果（2026-11-30）**
+- D1 A：`orbit-ns/network/network-live.ts` 的 `point()` 按 プラン > 約束 > 提携 > 紹介 > 情報不足 从已有字段拼；都不符合 = 只显示备忘、不放标签。
+- D2 B：`GET /api/contacts/page` 每人加 `lastInteractionChannel`（meeting / call / event / email / calendar / referral / note / other；`contact-list-postgres-reader.ts` 的 interaction_lookup；只在列表页，不进 App 同步镜像），界面文字沿用 `copy/network.ts` 的 logChannel*，新加 touchEmail / touchCalendar / touchReferral / touchNote 三语。本机记一条「面談」后返回 meeting（已验）。
+- D3 A：「要フォロー」前 3 人 + 各自 nextActionPreview。
+- D4 A：構造 = 業界（summary.industries）/ 役職層（/api/network/analysis 的 seniority，解锁后才有）/ 出会った場所（summary.metKinds），页签可切；プランとのギャップ = analysis.structure.gaps（有 プラン 时）；インサイト = 锁住时还差几人 / 解锁后 analysis.insights 第一条（沿用人脈分析页的三语句子）。関係の濃さ、話した人 · 月ごと、ギャップ下的「読み方」一句 = 没有数据，不显示。
+- D5 A：`GET /api/contacts/summary` 加 `addedByMonth`（近 12 个东京月，键 YYYY-MM），手机主卡柱按它画。
+- D6：`network-mobile.html` 已删「地域」组（run-ns-check 0 问题）。注意 network-detail（电脑 / 手机）的同一份筛选面板里也还有「地域」组，等做二级页时一起问。
+- 契约：`shared/contract/contact-card-page.ts` 两个可选字段（App 读时宽容，未改 App 代码）；`.snapshot.json` 已 --write（只有新增）。
+- 另补：电脑人多时的翻页栏（游标翻页，跳页按顺序补读中间游标）、手机滑到底自动加载（设计稿 SK 骨架行 + IntersectionObserver）、本月没人加时不显示空的「今月追加」。
+- 交互（2026-11-30 接上）：名单行 / 推荐卡点开 → `/app/contacts/<id>`（人物ページ，P6 前仍是旧样式）；「連絡」/ 推荐卡纸飞机 → 现有 ContactReachModal（先读 eligibility + 名刺邮箱，约 1–3 秒）；交換用 QR / 招待コード（还没有码时）→ 现有 InviteCodeModal；名刺をスキャン → `/app/contacts/new/scan`；「いま連絡すると良い人 · すべて見る」→ 要フォロー 页签；人脈分析「すべて見る」→ `/app/contacts/dashboard`；招待コード「コピー」→ 剪贴板。
+  - 絞り込み：电脑 = network-detail 稿 C1 的 Popover（`NsNetworkFilters.tsx`，贴按钮、顶边对齐内容卡，组：段階 / 業界 / 出会った場所 / 情報の濃さ，删「地域」）；手机 = network-mobile 画板 4 的底部面板（组：表示 / 関係〔列表接口 tier 参数〕/ 業界 / 出会った場所）。「該当 N 人」实时读 summary；应用后名单与翻页随条件变，按钮带条件数。本机实测：段階=関係構築 → 15 人；手机 表示=要フォロー → 66 人。
+  - 页面扩展样式隔离：sync 脚本给 `ns-ext-*.css` 的规则加 `:where(.ns-x-<区>, .ns-x-<区> *)`，只作用于标了该类的元素（借用别页浮层时在浮层根加，如 `ns-x-network`）——否则 network-detail 的扩展样式会改掉人脈页（踩过：ギャップ条变色）。
+  - 浮层的 Popover / 底部面板在产品里按窗口 fixed（frame.css）。
+  - 11-30 夜（用户：不要停、自己决定，按推荐做）：
+    - 「出どころ」下拉：列表 / 计数接口加 `chip=` 参数（meishi / linkedin / phone / manual / self / event，按 source_chip 筛；SQL 参数 $27，排序挪到 $28；不带参数时结果与游标不变）。影响分析 `hasNetworkFilters` / `readContactCardQuery` = HIGH（列表与计数都走它们），改动纯新增，本机实测：名刺 53 / 手入力 35 / 两个一起 55 / 非法值 400 / 叠加段階 5 / 带参数翻页 35 人 2 页 / 不带参数 91 人。菜单 = global-overlays 稿的 .pop + .mi（图标 + 名称 + 人数，单选）。
+    - 手机面板「要点」组：从 network-mobile.html 删掉（要点是按规则拼的，接口不能按它筛；同电脑版不放），run-ns-check 0 问题。
+    - 「交流を記録」：新弹窗 `NsContactLogModal.tsx`，DOM 照 network-detail 稿 B5；逻辑沿用 ContactLogModal（分组 / 预览 / PATCH 保存）；从人脈页进来先在弹窗里选「相手」（搜索框 + 前 6 位，画板没画这一步，对标 Linear 指派人选择）。本机实测保存后该人 lastInteractionChannel = call。手机版是整页（network-detail-mobile），归 NSW4，手机「交流を記録」块暂不可点。
+    - 名单不再等人脈分析接口：分析与邀请码单独读（分析接口冷启动很慢时名单先出）。
+  - 仍未做：「表示 20 件」切换（只有 20）；連絡 / 招待コード 弹窗换新样式（NSW4）；人物ページ（P6）；286 人 / プランなし / 絞り込み 画板进门禁（演示数据只有 5 人一套）。
+
+## 9. 进度
+- 2026-11-30 晚：标准主色改为インディゴ #4F5BD5（用户定，设计稿 6d09d4fe5）。产品画框带 `data-accent`（`NsRoot` 的 `accent`，默认 indigo；設定 › 言語と外観 的选择接入时从这里传）；重跑门禁 4/4 通过（run-03，设计侧与产品 Logo 取色同为 #4F5BD5）。
+- 2026-11-30：计划起草；NSW0 基建完成（sync-ns-kit 脚本 + kit 副本 / 字体 / 画框适配 / 外壳 / 门禁认 .m3 画框）；NSW1 人脈试点 4 张画板（电脑 5 人浅深、手机少量浅深，演示数据）**全部过门禁**：raw 0.0001 / 0.0001 / 0.0006 / 0.0006（门槛 0.02），证据 `~/orbit-sprint-evidence/new-style/network/run-02/`。
+  - 踩坑：kit 的 `html .m3.mw { display:block !important }` 压过断点隐藏 → frame.css 用 `html` + 双类；本机 qa 账号会弹 MatchFieldsConfirm 确认框 → 门禁清单 `app-remove` 移除。
+  - 待做：§11 数据缺口用户定后接真实数据（network-live.ts）；补 286 人 / プランなし / 絞り込み 面板画板；1024 / 834 / 1194 抽查；界面测试改指新页面。

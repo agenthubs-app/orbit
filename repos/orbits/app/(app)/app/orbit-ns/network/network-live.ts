@@ -1,0 +1,264 @@
+"use client";
+
+// 人脈新风格页 ← 现有接口（WEB-1TO1-PLAN §10 P1「接现有数据」、§11 D1–D5 用户 11-30 定「按推荐做」）。
+// 只读现有接口，不另起数据：/api/contacts/summary · /api/contacts/page · /api/contacts/goal-related-ids ·
+// /api/network/analysis · /api/invite-codes/current；查询参数、页签、时间换算沿用 orbit-2026/network/network-model.ts。
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+import type { ContactCardDTO, ContactCardSummaryDTO } from "../../../../../shared/contract/contact-card-page";
+import type { ContactGoalRelatedLinkDTO } from "../../../../../shared/contract/contact-goal-related";
+import type { NetworkAnalysisViewDTO } from "../../../../../shared/contract/network-analysis-view";
+import type { OrbitLanguage } from "../../../../../shared/contract/language";
+import { useOrbitLanguage } from "../../orbit-language-context";
+import { useAreaChanges } from "../../orbit-change-watch";
+import { readCurrentInviteCode } from "../../orbit-2026/add/invite/invite-api";
+import { useNetworkT, type NetworkT } from "../../orbit-2026/network/ContactDrawer";
+import { networkApi } from "../../orbit-2026/network/network-api";
+import { EMPTY_FILTERS, filterCount, industryOptionLabel, networkQuery, tokyoMonthDay, type NetworkFilters, type NetworkTab } from "../../orbit-2026/network/network-model";
+import { bucketLabel, useAnalysisT, type AnalysisT } from "../../orbit-2026/network-analysis/analysis-labels";
+import { initials } from "../../orbit-2026/ui/Basics";
+import type { NsAvatarTone, NsNetworkPerson, NsNetworkVM, NsTagKind } from "./network-vm";
+
+/** 设计稿电脑版名单不翻页时最多显示的人数；超过即「多」的状态（翻页 / 手机滑到底）。 */
+export const NS_NETWORK_PAGE = 20;
+const TONES: NsAvatarTone[] = ["mc1", "mc2", "mc3", "mc4", "mc5"];
+const toneOf = (id: string): NsAvatarTone => TONES[[...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % TONES.length]!;
+const DAY = 86_400_000;
+const tokyoDay = (ms: number) => Math.floor((ms + 9 * 3_600_000) / DAY);
+
+/** D1「つながりのポイント」：只用已有字段，优先级 プラン > 約束 > 提携 > 紹介 > 情報不足。 */
+function point(card: ContactCardDTO, link: ContactGoalRelatedLinkDTO | undefined, language: OrbitLanguage): { tag: string | null; kind: NsTagKind; memo: string } {
+  const insight = card.insightPreview ? (language === "en" ? card.insightPreview.en : card.insightPreview.zh) : "";
+  const next = card.nextActionPreview.trim();
+  if (card.goalRelated || link?.label) return { tag: "プラン", kind: "goal", memo: link?.label ?? insight };
+  if (card.status === "needs_follow_up" && next) return { tag: "約束", kind: "todo", memo: next };
+  if (card.valueTypes?.includes("commercial_opportunity")) return { tag: "提携", kind: "offer", memo: insight || next };
+  if (card.valueTypes?.includes("referral_path")) return { tag: "紹介", kind: "ask", memo: insight || next };
+  if ((card.density ?? 1) === 1) return { tag: "情報不足", kind: "plain", memo: insight || next };
+  return { tag: null, kind: "plain", memo: insight || next };
+}
+
+const CHANNEL: Record<string, [icon: string, key: Parameters<NetworkT>[0]]> = {
+  meeting: ["msg", "logChannelMeeting"], call: ["phone", "logChannelCall"], event: ["ticket", "logChannelEvent"], other: ["note", "logChannelOther"],
+  email: ["mail", "touchEmail"], calendar: ["calendar", "touchCalendar"], referral: ["users", "touchReferral"], note: ["pen", "touchNote"],
+};
+const CHIP: Record<string, [icon: string, key: Parameters<NetworkT>[0]]> = {
+  meishi: ["card", "chipMeishi"], phone: ["phone", "chipPhone"], linkedin: ["link", "chipManual"], event: ["ticket", "chipEvent"], manual: ["pen", "chipManual"], self: ["check", "chipSelf"],
+};
+
+/** D2「最終接点」：有往来 = 方式 + 今日 / 昨日 / n日前（30 天起写 M/D）；没有 = 出どころ + 加入日期。 */
+function touch(card: ContactCardDTO, nowMs: number, t: NetworkT): { icon: string; how: string; when: string } {
+  const at = card.lastInteractionAt ? Date.parse(card.lastInteractionAt) : NaN;
+  if (Number.isFinite(at)) {
+    const days = tokyoDay(nowMs) - tokyoDay(at);
+    const [icon, key] = CHANNEL[card.lastInteractionChannel ?? "note"] ?? CHANNEL.note!;
+    const when = days <= 0 ? t("touchToday") : days === 1 ? t("touchYesterday") : days < 30 ? t("touchDaysAgo", { n: days }) : tokyoMonthDay(card.lastInteractionAt!);
+    return { icon, how: t(key), when };
+  }
+  const [icon, key] = CHIP[card.sourceChip ?? "manual"] ?? CHIP.manual!;
+  return { icon, how: card.sourceChip === "linkedin" ? "LinkedIn" : t(key), when: card.addedAt ? tokyoMonthDay(card.addedAt) : "" };
+}
+
+function person(card: ContactCardDTO, links: ReadonlyMap<string, ContactGoalRelatedLinkDTO>, nowMs: number, t: NetworkT, language: OrbitLanguage): NsNetworkPerson {
+  const p = point(card, links.get(card.id), language);
+  const tc = touch(card, nowMs, t);
+  const base = card.density === 2 || card.density === 3 ? card.density : 1;
+  return {
+    id: card.id, initial: initials(card.displayName), name: card.displayName,
+    org: [card.organization.trim(), card.role.trim()].filter(Boolean).join(" · "), tone: toneOf(card.id),
+    density: card.goalRelated ? 3 : base, tag: p.tag, tagKind: p.kind, memo: p.memo,
+    touchIcon: tc.icon, touchHow: tc.how, touchWhen: tc.when, touchWarn: p.kind === "todo",
+  };
+}
+
+const top = (counts: Record<string, number> | undefined, n: number) => Object.entries(counts ?? {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, n);
+
+function analysis(summary: ContactCardSummaryDTO, view: NetworkAnalysisViewDTO | null, language: OrbitLanguage, t: NetworkT, at: AnalysisT): NsNetworkVM["analysis"] {
+  const s = view?.structure;
+  const industry = top(summary.industries, 4).map(([k, v]) => [k === "none" ? at("seniorityUnset") : industryOptionLabel(k, language, t("facetOther")), v] as [string, number]);
+  const met = top(summary.metKinds, 4).map(([k, v]) => [t(({ event: "metEvent", referral: "metReferral", visit: "metVisit", other: "metOther" } as const)[k as "event"] ?? "metOther"), v] as [string, number]);
+  const seniority = s ? s.seniority.buckets.filter((b) => b.count > 0).map((b) => [bucketLabel("seniority", b.id, at, language), b.count] as [string, number]) : null;
+  const gaps = s?.hasPlan && s.gaps?.length ? s.gaps : null;
+  const lock = view?.lock;
+  const first = view?.insights?.[0];
+  let insight: NsNetworkVM["analysis"]["insight"] = null;
+  if (lock?.state === "locked") insight = { locked: true, left: lock.missing };
+  else if (first) {
+    const ind = first.industryId ? industryOptionLabel(first.industryId, language, "") : "";
+    insight = first.kind === "met_path"
+      ? { locked: false, text: at("insightMetHeadline", { industry: ind, share: first.eventShare ?? 0, referral: first.referralRate ?? 0, event: first.eventRate ?? 0 }), evidence: [{ icon: "chart", text: at("insightMetCaption", { industry: ind, n: first.sample ?? 0 }) }] }
+      : { locked: false, text: at("insightGrowthHeadline", { industry: ind, n: first.added ?? 0 }), evidence: [{ icon: "chart", text: at("insightGrowthWhy", { industry: ind }) }] };
+  }
+  return {
+    structure: { industry, seniority, met },
+    strength: null,
+    talked: null,
+    gap: gaps ? { title: "プランとのギャップ", rows: gaps.slice(0, 3).map((g) => [g.title, g.linkedCount, g.targetCount] as [string, number, number]), reading: null } : null,
+    insight,
+  };
+}
+
+/** 手机主卡 D5：近 12 个东京月（最后一个 = 本月）每月新增 → 柱高百分比。 */
+function monthBars(byMonth: Record<string, number> | undefined, nowMs: number): number[] {
+  const d = new Date(nowMs + 9 * 3_600_000);
+  const keys = Array.from({ length: 12 }, (_, k) => { const m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 11 + k, 1)); return `${m.getUTCFullYear()}-${String(m.getUTCMonth() + 1).padStart(2, "0")}`; });
+  const values = keys.map((k) => byMonth?.[k] ?? 0);
+  const max = Math.max(1, ...values);
+  return values.map((v) => Math.round(v / max * 100));
+}
+
+export type NsNetworkTab = "all" | "goal" | "follow";
+const TAB: Record<NsNetworkTab, NetworkTab> = { all: "all", goal: "goal", follow: "followUp" };
+
+/** 絞り込み：现有筛选（段階 / 業界 / 地域 / 出会った場所 / 情報の濃さ）+ 手机稿的「関係」（关系档位，列表接口的 tier 参数）。 */
+export interface NsNetworkFilters extends NetworkFilters { tiers: string[]; /** 出どころ（电脑页签行的下拉，单选；空 = すべて） */ chips: string[] }
+export const NS_EMPTY_FILTERS: NsNetworkFilters = { ...EMPTY_FILTERS, tiers: [], chips: [] };
+/** 絞り込み按钮上的条件数（出どころ 有自己的下拉，不算在内）。 */
+export const nsFilterCount = (f: NsNetworkFilters) => filterCount(f) + (f.tiers.length ? 1 : 0);
+
+/**
+ * 列表 / 计数请求的查询串：沿用 networkQuery，再加关系档位 tier 与 `tiers=1`
+ * （W0051：Web 列表附每人一句洞察 insightPreview，用作「つながりのポイント」的备忘；App 不带，响应不变）。
+ */
+export function nsNetworkQuery(input: { query: string; tab: NsNetworkTab; filters: NsNetworkFilters; facets: ContactCardSummaryDTO | null; cursor?: string | null; limit?: number }): string {
+  const params = new URLSearchParams(networkQuery({ query: input.query, tab: TAB[input.tab], filters: input.filters, facets: input.facets, cursor: input.cursor ?? null, limit: input.limit }));
+  input.filters.tiers.forEach((tier) => params.append("tier", tier));
+  input.filters.chips.forEach((chip) => params.append("chip", chip));
+  params.set("tiers", "1");
+  return params.toString();
+}
+
+/** 「該当 N 人」：按条件读一次 summary 的匹配数。 */
+export async function nsNetworkMatchCount(input: { query: string; tab: NsNetworkTab; filters: NsNetworkFilters; facets: ContactCardSummaryDTO | null }): Promise<number | null> {
+  const r = await networkApi.summary(nsNetworkQuery(input));
+  return r.ok ? r.data.total : null;
+}
+
+/** 读现有接口拼出视图数据。tab / query 变 → 重读名单（搜索 250ms 防抖）；别处改了人脈（变更游标）→ 全部重读。 */
+export interface NsNetworkLive { vm: NsNetworkVM | null; failed: boolean; goPage: (page: number) => void; loadMore: () => void; summary: ContactCardSummaryDTO | null; reload: () => void }
+
+export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNetworkFilters, nowIso: string, enabled = true): NsNetworkLive {
+  const { language } = useOrbitLanguage();
+  const t = useNetworkT();
+  const at = useAnalysisT();
+  const nowMs = useMemo(() => Date.parse(nowIso), [nowIso]);
+  const [moved, setMoved] = useState(0);
+  useAreaChanges(["contacts"], () => setMoved((v) => v + 1));
+  const [base, setBase] = useState<{ summary: ContactCardSummaryDTO; links: ReadonlyMap<string, ContactGoalRelatedLinkDTO>; added: ContactCardDTO[]; follow: ContactCardDTO[] } | null>(null);
+  // 电脑：按页（游标翻页，cursors[k] = 第 k+1 页的游标）；手机：一直往下加（mobile）。
+  const [list, setList] = useState<ContactCardDTO[] | null>(null);
+  const [page, setPage] = useState(1);
+  const [cursors, setCursors] = useState<(string | null)[]>([null]);
+  const [mobile, setMobile] = useState<{ items: ContactCardDTO[]; cursor: string | null } | null>(null);
+  const [matched, setMatched] = useState<number | null>(null);
+  const loadingMore = useRef(false);
+  const queryOf = useCallback((cursor: string | null) => nsNetworkQuery({ query, tab, filters, facets: base?.summary ?? null, limit: NS_NETWORK_PAGE, cursor }), [query, tab, filters, base]);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let live = true;
+    void (async () => {
+      const [summary, links, added, follow] = await Promise.all([
+        networkApi.summary(),
+        networkApi.goalRelated(),
+        networkApi.page(new URLSearchParams({ sort: "added", limit: "3" }).toString()),
+        networkApi.page(nsNetworkQuery({ query: "", tab: "follow", filters: NS_EMPTY_FILTERS, facets: null, limit: 3 })),
+      ]);
+      if (!live) return;
+      if (!summary.ok) { setFailed(true); return; }
+      setBase({
+        summary: summary.data,
+        links: new Map(links.ok ? (links.data.links ?? []).map((l) => [l.contactId, l]) : []),
+        added: added.ok ? added.data.items : [],
+        follow: follow.ok ? follow.data.items : [],
+      });
+    })();
+    return () => { live = false; };
+  }, [moved, enabled]);
+
+  // 人脈分析与邀请码各自读，不挡名单（分析接口冷启动可能很慢）；回来前分析卡按「没有数据」显示。
+  const [view, setView] = useState<NetworkAnalysisViewDTO | null>(null);
+  const [invite, setInvite] = useState<string | null>(null);
+  useEffect(() => {
+    if (!enabled) return;
+    let live = true;
+    void fetch("/api/network/analysis", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (live) setView((j?.data ?? null) as NetworkAnalysisViewDTO | null); }).catch(() => undefined);
+    void readCurrentInviteCode().then((r) => { if (live) setInvite(r.ok && r.data ? r.data.code : null); });
+    return () => { live = false; };
+  }, [moved, enabled]);
+
+  useEffect(() => {
+    if (!base) return;
+    let live = true;
+    const timer = setTimeout(() => {
+      void networkApi.page(queryOf(null)).then((r) => {
+        if (!live) return;
+        if (!r.ok) { setFailed(true); return; }
+        setList(r.data.items); setPage(1); setCursors([null, r.data.nextCursor]);
+        setMobile({ items: r.data.items, cursor: r.data.nextCursor });
+      });
+      // 搜索时的匹配人数（页签计数是全体的，搜索后另读一次 summary）。
+      if (query.trim() || nsFilterCount(filters) || filters.chips.length) void networkApi.summary(queryOf(null)).then((r) => { if (live && r.ok) setMatched(r.data.total); });
+      else setMatched(null);
+    }, query ? 250 : 0);
+    return () => { live = false; clearTimeout(timer); };
+  }, [base, tab, query, filters, queryOf]);
+
+  /** 电脑翻页：游标只能往后一页一页走，跳到后面的页按顺序补读中间的游标。 */
+  const goPage = useCallback((target: number) => {
+    void (async () => {
+      const known = [...cursors];
+      for (let k = known.length - 1; k < target - 1; k++) {
+        const r = await networkApi.page(queryOf(known[k] ?? null));
+        if (!r.ok || !r.data.nextCursor) return;
+        known[k + 1] = r.data.nextCursor;
+      }
+      if (target > 1 && !known[target - 1]) return;
+      const r = await networkApi.page(queryOf(known[target - 1] ?? null));
+      if (!r.ok) return;
+      known[target] = r.data.nextCursor;
+      setCursors(known); setList(r.data.items); setPage(target);
+    })();
+  }, [cursors, queryOf]);
+
+  /** 手机滑到底：接着读下一批（读的时候底部骨架行）。 */
+  const loadMore = useCallback(() => {
+    if (!mobile?.cursor || loadingMore.current) return;
+    loadingMore.current = true;
+    void networkApi.page(queryOf(mobile.cursor)).then((r) => {
+      loadingMore.current = false;
+      if (r.ok) setMobile((m) => (m ? { items: [...m.items, ...r.data.items], cursor: r.data.nextCursor } : m));
+    });
+  }, [mobile, queryOf]);
+
+  const vm = useMemo<NsNetworkVM | null>(() => {
+    if (!base || !list) return null;
+    const { summary, links } = base;
+    const counts = summary.densityCounts;
+    const total = counts ? counts[1] + counts[2] + counts[3] : summary.total;
+    const monthStart = (() => { const d = new Date(nowMs + 9 * 3_600_000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) - 9 * 3_600_000; })();
+    const addedPeople = base.added.filter((c) => c.addedAt && Date.parse(c.addedAt) >= monthStart);
+    const addedThisMonth = summary.addedThisMonth ?? 0;
+    const people = list.map((c) => person(c, links, nowMs, t, language));
+    const tabTotal = tab === "goal" ? summary.tabCounts?.goalRelated ?? 0 : tab === "follow" ? summary.tabCounts?.needsFollowUp ?? 0 : total;
+    const matchedTotal = matched ?? tabTotal;
+    return {
+      total,
+      addedThisMonth,
+      addedPeople: addedPeople.map((c) => ({ initial: initials(c.displayName), tone: toneOf(c.id), name: c.displayName })),
+      addedOthers: Math.max(0, addedThisMonth - Math.min(2, addedPeople.length)),
+      tabs: { all: total, goal: summary.tabCounts?.goalRelated ?? 0, follow: summary.tabCounts?.needsFollowUp ?? 0 },
+      people,
+      mobilePeople: (mobile?.items ?? list).map((c) => person(c, links, nowMs, t, language)),
+      many: total > NS_NETWORK_PAGE,
+      paging: { page, pages: Math.max(1, Math.ceil(matchedTotal / NS_NETWORK_PAGE)), from: list.length ? (page - 1) * NS_NETWORK_PAGE + 1 : 0, to: (page - 1) * NS_NETWORK_PAGE + list.length, matched: matchedTotal, mobileHasMore: Boolean(mobile?.cursor) },
+      opportunities: base.follow.map((c) => { const p = point(c, links.get(c.id), language); return { id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), name: c.displayName, tag: p.tag ?? "約束", tagKind: p.tag ? p.kind : "todo", reason: c.nextActionPreview.trim() || p.memo }; }),
+      inviteCode: invite,
+      analysis: analysis(summary, view, language, t, at),
+      monthlyAddedBars: monthBars(summary.addedByMonth, nowMs),
+    };
+  }, [base, list, mobile, page, matched, tab, view, invite, nowMs, t, at, language]);
+
+  return { vm, failed, goPage, loadMore, summary: base?.summary ?? null, reload: () => setMoved((v) => v + 1) };
+}

@@ -1,0 +1,64 @@
+{
+ "_note": "新风格（new-style/，.m3 画框）人脈 pilot 像素门禁清单。画板序号见 --list；浅 / 深是两块画板，每条只跑画板自己的主题（themes 只写一个）。实现侧 /app/contacts 新风格还在做，未就绪前可加 --design-only 只看设计侧。",
+ "defaults": {
+  "app-origin": "http://localhost:3040",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/app/(app)/app/orbit-2026/ui/**",
+  "repos/orbits/app/(app)/app/orbit-2026/tokens.css",
+  "repos/orbits/shared/design/tokens.json",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs"
+ ],
+ "views": [
+  {
+   "id": "W-NS-NET-01L",
+   "app": "/app/contacts",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "人脈 · 浅色（5 人，画板默认状态）"
+  },
+  {
+   "id": "W-NS-NET-01D",
+   "app": "/app/contacts",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-new-style-proposal.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "人脈 · 深色（B+）"
+  },
+  {
+   "id": "W-NS-NET-M01L",
+   "app": "/app/contacts",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 1 · 人脈 · 少量（5 人）· 浅色；去掉 .mw-sb 状态栏，保留 .mw-tab 胶囊"
+  },
+  {
+   "id": "W-NS-NET-M01D",
+   "app": "/app/contacts",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 1 · 人脈 · 少量（5 人）· 深色"
+  }
+ ],
+ "_note2": "app-remove：本机 qa 账号未确认匹配资料，登录后全站弹「プロフィールを確認してください」（MatchFieldsConfirmHost，与页面无关），截图前移除。"
+}

@@ -5829,6 +5829,19 @@
         "'recent'"
       ]
     },
+    "contact-card-page.ts::ContactCardInteractionChannel": {
+      "kind": "enum",
+      "values": [
+        "'calendar'",
+        "'call'",
+        "'email'",
+        "'event'",
+        "'meeting'",
+        "'note'",
+        "'other'",
+        "'referral'"
+      ]
+    },
     "contact-card-page.ts::ContactCardDTO": {
       "kind": "object",
       "members": {
@@ -5948,6 +5961,11 @@
           "optional": true,
           "kind": "text",
           "type": "string"
+        },
+        "lastInteractionChannel": {
+          "optional": true,
+          "kind": "text",
+          "type": "ContactCardInteractionChannel | undefined"
         },
         "goalRelated": {
           "optional": true,
@@ -6077,6 +6095,17 @@
           "optional": true,
           "kind": "text",
           "type": "number"
+        },
+        "addedByMonth": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "[string]": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            }
+          }
         },
         "tabCounts": {
           "optional": true,
@@ -8667,7 +8696,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'other' | 'fee' | 'off_target_session' | 'calendar' | 'travel'"
+          "type": "'other' | 'calendar' | 'fee' | 'off_target_session' | 'travel'"
         },
         "text": {
           "optional": false,
@@ -19616,7 +19645,7 @@
         "channel": {
           "optional": false,
           "kind": "text",
-          "type": "'other' | 'phone' | 'email' | 'message' | 'meeting'"
+          "type": "'other' | 'phone' | 'email' | 'meeting' | 'message'"
         },
         "direction": {
           "optional": false,
@@ -25799,6 +25828,151 @@
         "'vp'"
       ]
     },
+    "profile.ts::ProfileIdentityCode": {
+      "kind": "enum",
+      "values": [
+        "'channel'",
+        "'corporate'",
+        "'finance_advisor'",
+        "'founder'",
+        "'investor'",
+        "'other'",
+        "'professional'",
+        "'student'"
+      ]
+    },
+    "profile.ts::ProfileSellsToCode": {
+      "kind": "enum",
+      "values": [
+        "'both'",
+        "'business'",
+        "'consumer'"
+      ]
+    },
+    "profile.ts::ProfileInvestStageCode": {
+      "kind": "enum",
+      "values": [
+        "'angel'",
+        "'growth'",
+        "'seed'",
+        "'series_a'",
+        "'series_b_plus'"
+      ]
+    },
+    "profile.ts::ProfileMatchFieldCode": {
+      "kind": "enum",
+      "values": [
+        "'businessCategoryIds'",
+        "'customerIndustryIds'",
+        "'identity'",
+        "'investStages'",
+        "'sellsTo'"
+      ]
+    },
+    "profile.ts::ProfileMatchFieldSourceCode": {
+      "kind": "enum",
+      "values": [
+        "'confirmed'",
+        "'inferred'"
+      ]
+    },
+    "profile.ts::ProfileMatchFieldsContract": {
+      "kind": "object",
+      "members": {
+        "identity": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileIdentityCode | null"
+        },
+        "businessCategoryIds": {
+          "optional": true,
+          "kind": "text",
+          "type": "readonly string[]"
+        },
+        "sellsTo": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileSellsToCode | null"
+        },
+        "customerIndustryIds": {
+          "optional": true,
+          "kind": "text",
+          "type": "readonly string[]"
+        },
+        "investStages": {
+          "optional": true,
+          "kind": "text",
+          "type": "readonly ProfileInvestStageCode[]"
+        },
+        "sources": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "identity": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileMatchFieldSourceCode | undefined"
+            },
+            "businessCategoryIds": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileMatchFieldSourceCode | undefined"
+            },
+            "sellsTo": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileMatchFieldSourceCode | undefined"
+            },
+            "customerIndustryIds": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileMatchFieldSourceCode | undefined"
+            },
+            "investStages": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileMatchFieldSourceCode | undefined"
+            }
+          }
+        },
+        "evidence": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "identity": {
+              "optional": true,
+              "kind": "text",
+              "type": "string"
+            },
+            "businessCategoryIds": {
+              "optional": true,
+              "kind": "text",
+              "type": "string"
+            },
+            "sellsTo": {
+              "optional": true,
+              "kind": "text",
+              "type": "string"
+            },
+            "customerIndustryIds": {
+              "optional": true,
+              "kind": "text",
+              "type": "string"
+            },
+            "investStages": {
+              "optional": true,
+              "kind": "text",
+              "type": "string"
+            }
+          }
+        },
+        "inferredAt": {
+          "optional": true,
+          "kind": "text",
+          "type": "string"
+        }
+      }
+    },
     "profile.ts::ProfileViewStateCode": {
       "kind": "enum",
       "values": [
@@ -25841,6 +26015,22 @@
           "optional": false,
           "kind": "text",
           "type": "readonly ProfileOnboardingFieldCode[]"
+        },
+        "matchFields": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "status": {
+              "optional": false,
+              "kind": "text",
+              "type": "'pending' | 'complete'"
+            },
+            "missingFields": {
+              "optional": false,
+              "kind": "text",
+              "type": "readonly ProfileMatchFieldCode[]"
+            }
+          }
         }
       }
     },
@@ -26126,6 +26316,11 @@
           "optional": true,
           "kind": "text",
           "type": "readonly string[]"
+        },
+        "matchFields": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileMatchFieldsContract"
         },
         "updatedAt": {
           "optional": false,

@@ -88,6 +88,19 @@ const CONTACT_SEARCH_MATCHER_POLICY_VERSION = "ecmascript-lower-substring-v1";
  * cards output and the sync output (sprint 0116), so the device's card is the
  * server's card.
  */
+/**
+ * 一条联系人详情状态的「最近一次往来」方式（ContactCardDTO.lastInteractionChannel）：渠道是活动 / 邮件 / 日程 / 紹介 时直接用；
+ * 手动记录（manual_note）时取最新一条交流记录（記一笔交流）的方式 meeting / call / event / other；都没有 = note。
+ */
+const INTERACTION_CHANNEL_SQL = `case
+        when d.payload->'lastInteraction'->>'channel' = 'event_note' then 'event'
+        when d.payload->'lastInteraction'->>'channel' = 'email_signal' then 'email'
+        when d.payload->'lastInteraction'->>'channel' = 'calendar_signal' then 'calendar'
+        when d.payload->'lastInteraction'->>'channel' = 'referral' then 'referral'
+        when jsonb_typeof(d.payload->'notes') = 'array' and d.payload->'notes'->-1->>'channel' in ('meeting', 'call', 'event', 'other') then d.payload->'notes'->-1->>'channel'
+        when jsonb_typeof(d.payload->'lastInteraction') = 'object' or (jsonb_typeof(d.payload->'notes') = 'array' and jsonb_array_length(d.payload->'notes') > 0) then 'note'
+      end`;
+
 function contactCardJsonSql(p: string, output: "cards" | "sync" = "cards"): string {
   // R11a：新字段只在有值时出现（响应 schema 里都是可选字段，null 会被拒）。`goalRelated` 只在列表页（同步镜像不带计划）。
   return `(${contactCardBaseJsonSql(p)}
@@ -99,6 +112,7 @@ function contactCardJsonSql(p: string, output: "cards" | "sync" = "cards"): stri
       'metKind', ${p}.met_kind,
       'addedAt', ${p}.added_at_text,
       'lastInteractionAt', ${p}.last_interaction_at_text${output === "cards" ? `,
+      'lastInteractionChannel', ${p}.last_interaction_channel,
       'goalRelated', ${p}.goal_related` : ""}
     ))
     || case when ${p}.region_country is not null
@@ -178,12 +192,13 @@ function contactNetworkFactsSql(c: string): string {
     coalesce(${c}.payload->>'id' = any($18::text[]), false) as self_linked,
     coalesce((interaction_lookup.facts -> (${c}.payload->>'id') ->> 'interacted')::boolean, false) as has_interaction,
     interaction_lookup.facts -> (${c}.payload->>'id') ->> 'last_at' as last_interaction_at_text,
+    interaction_lookup.facts -> (${c}.payload->>'id') ->> 'channel' as last_interaction_channel,
     ${isoTextSql(`least(coalesce(${safeTimestampSql(`${c}.payload->>'createdAt'`)}, ${c}.created_at), ${safeTimestampSql(str("linkedinConnectedAt"))})`)} as added_at_text`;
 }
 
 /**
  * RD-33 (`sort=added`): when the person joined 人脈 — the card's `addedAt` rule (added_at_text) as a timestamp.
- * Only the cards output reads it, through $27 (`added` | `recent`).
+ * Only the cards output reads it, through $28 (`added` | `recent`).
  */
 function contactAddedAtSql(c: string): string {
   const linkedin = `(case when jsonb_typeof(${c}.payload->'linkedinConnectedAt') = 'string' then ${c}.payload->>'linkedinConnectedAt' end)`;
@@ -222,7 +237,8 @@ function contactNetworkFilterSql(c: string): string {
     and ($21::text[] is null or coalesce(${c}.primary_industry_id, 'none') = any($21::text[]) or ${c}.secondary_industry_id = any($21::text[]))
     and ($22::text[] is null or coalesce(${c}.region_city, 'none') = any($22::text[]))
     and ($23::text[] is null or ${c}.met_kind = any($23::text[]))
-    and ($24::text[] is null or (case when ${c}.goal_related then 3 else ${c}.density_base end)::text = any($24::text[]))`;
+    and ($24::text[] is null or (case when ${c}.goal_related then 3 else ${c}.density_base end)::text = any($24::text[]))
+    and ($27::text[] is null or ${c}.source_chip = any($27::text[]))`;
 }
 
 /**
@@ -233,6 +249,8 @@ const NETWORK_SUMMARY_SQL = `(select jsonb_build_object(
     '1', count(*) filter (where n.eff = 1), '2', count(*) filter (where n.eff = 2), '3', count(*) filter (where n.eff = 3))
     from (select case when goal_related then 3 else density_base end as eff from contact_dto) n) as density_counts,
   (select count(*)::integer from contact_dto where added_this_month) as added_this_month,
+  coalesce((select jsonb_object_agg(k, n) from (select to_char(added_at_text::timestamptz at time zone 'Asia/Tokyo', 'YYYY-MM') as k, count(*)::integer as n
+    from contact_dto where added_at_text::timestamptz >= (($26::timestamptz at time zone 'Asia/Tokyo') - interval '11 months') at time zone 'Asia/Tokyo' group by 1) x), '{}'::jsonb) as added_by_month,
   (select count(*)::integer from contact_dto where goal_related) as tab_goal_related,
   (select count(*)::integer from contact_dto where has_open_follow_up) as tab_needs_follow_up,
   coalesce((select jsonb_object_agg(k, n) from (select source_chip as k, count(*)::integer as n from contact_dto group by 1) x), '{}'::jsonb) as source_chips,
@@ -313,18 +331,22 @@ export const GOAL_RELATED_READ_IDS_LIMIT = 10_000;
 export const INVITE_LINKED_IDS_LIMIT = 2000;
 export const CONTACT_MET_FILTERS = ["event", "referral", "visit", "other"] as const;
 export const CONTACT_DENSITY_FILTERS = ["1", "2", "3"] as const;
+/** 2026-11-30 新风格人脈「出どころ」下拉：按出どころ chip（contactNetworkDerivedSql 的 source_chip）筛选。 */
+export const CONTACT_CHIP_FILTERS = ["meishi", "linkedin", "phone", "manual", "self", "event"] as const;
 const NETWORK_FACET_VALUE_MAX = 64;
 const NETWORK_FACET_VALUES_MAX = 50;
 
 function hasNetworkFilters(input: ContactsListSearchFilterInput): boolean {
   return input.goalRelated === true || input.needsFollowUp === true || selectedValues(input.industryFilters).length > 0
-    || selectedValues(input.regionFilters).length > 0 || selectedValues(input.metFilters).length > 0 || selectedValues(input.densityFilters).length > 0;
+    || selectedValues(input.regionFilters).length > 0 || selectedValues(input.metFilters).length > 0 || selectedValues(input.densityFilters).length > 0
+    || selectedValues(input.chipFilters).length > 0;
 }
 
 function networkScope(input: ContactsListSearchFilterInput) {
   return { goalRelated: input.goalRelated === true, needsFollowUp: input.needsFollowUp === true,
     industries: selectedValues(input.industryFilters), regions: selectedValues(input.regionFilters),
-    mets: selectedValues(input.metFilters), densities: selectedValues(input.densityFilters) };
+    mets: selectedValues(input.metFilters), densities: selectedValues(input.densityFilters),
+    ...(selectedValues(input.chipFilters).length ? { chips: selectedValues(input.chipFilters) } : {}) };
 }
 
 function validNetworkFilters(input: ContactsListSearchFilterInput): boolean {
@@ -332,6 +354,7 @@ function validNetworkFilters(input: ContactsListSearchFilterInput): boolean {
   return bounded(selectedValues(input.industryFilters)) && bounded(selectedValues(input.regionFilters))
     && selectedValues(input.metFilters).every((value) => (CONTACT_MET_FILTERS as readonly string[]).includes(value))
     && selectedValues(input.densityFilters).every((value) => (CONTACT_DENSITY_FILTERS as readonly string[]).includes(value))
+    && selectedValues(input.chipFilters).every((value) => (CONTACT_CHIP_FILTERS as readonly string[]).includes(value))
     && (input.goalRelatedContactIds?.length ?? 0) <= GOAL_RELATED_READ_IDS_LIMIT
     && (input.inviteLinkedContactIds?.length ?? 0) <= INVITE_LINKED_IDS_LIMIT;
 }
@@ -342,12 +365,12 @@ export function tokyoMonthStart(nowMs: number): string {
   return new Date(Date.UTC(tokyo.getUTCFullYear(), tokyo.getUTCMonth(), 1) - 9 * 3_600_000).toISOString();
 }
 
-/** $18–$26 of the cards / summary SQL (contactNetworkFilterSql, NETWORK_SUMMARY_SQL). */
+/** $18–$27 of the cards / summary SQL (contactNetworkFilterSql, NETWORK_SUMMARY_SQL); the cards sort is $28. */
 function contactNetworkParams(query: ContactsListSearchFilterInput, nowMs: number): unknown[] {
   const list = (values?: readonly string[] | null) => (selectedValues(values).length ? [...selectedValues(values)] : null);
   return [[...(query.inviteLinkedContactIds ?? [])], [...(query.goalRelatedContactIds ?? [])], query.needsFollowUp === true,
     list(query.industryFilters), list(query.regionFilters), list(query.metFilters), list(query.densityFilters),
-    query.goalRelated === true, tokyoMonthStart(nowMs)];
+    query.goalRelated === true, tokyoMonthStart(nowMs), list(query.chipFilters)];
 }
 
 function createContactListSql(useVerifiedSearchCollation: boolean, output: "records" | "cards" | "summary" | "sync" = "records", boundedCandidates = false): string {
@@ -718,12 +741,14 @@ with base_contacts as materialized (
   ) as tags_by_contact
   from display_detail_states
 )${r11a ? `, interaction_lookup as materialized (
-  select coalesce(jsonb_object_agg(i.contact_id, jsonb_build_object('interacted', i.interacted, 'last_at', i.last_at)), '{}'::jsonb) as facts
+  select coalesce(jsonb_object_agg(i.contact_id, jsonb_strip_nulls(jsonb_build_object('interacted', i.interacted, 'last_at', i.last_at, 'channel', i.channel))), '{}'::jsonb) as facts
   from (
     select
       d.payload->>'contactId' as contact_id,
       bool_or((jsonb_typeof(d.payload->'notes') = 'array' and jsonb_array_length(d.payload->'notes') > 0)
         or jsonb_typeof(d.payload->'lastInteraction') = 'object') as interacted,
+      -- 2026-11-30 新风格人脈「最終接点」的方式（WEB-1TO1-PLAN §11 D2）：最近一次往来的渠道；手动记录时取最新一条交流记录的方式。
+      (array_agg(${INTERACTION_CHANNEL_SQL} order by d.payload->'lastInteraction'->>'occurredAt' desc nulls last))[1] as channel,
       ${isoTextSql(`max(case when jsonb_typeof(d.payload->'lastInteraction'->'occurredAt') = 'string'
         then ${safeTimestampSql("d.payload->'lastInteraction'->>'occurredAt'")} end)`)} as last_at
     from actor_detail_states d
@@ -900,7 +925,7 @@ ${openFollowUpContactIdsSql("$1", "$4")}  ) f
     c.target_type,
     c.target_id,
     c.occurred_at,
-    ${output === "cards" ? `case when $27::text = 'added' then ${contactAddedAtSql("c")}
+    ${output === "cards" ? `case when $28::text = 'added' then ${contactAddedAtSql("c")}
       else coalesce(c.occurred_at, c.record_updated_at) end` : "coalesce(c.occurred_at, c.record_updated_at)"} as sort_occurred_at,
     c.lifecycle_state,
     c.search_text,
@@ -1484,7 +1509,7 @@ export function createPostgresContactCardReader(input: {
       return contactCardSummarySchema.parse({ total: Number(row.total), sources: row.sources,
         statuses: row.statuses, values: row.values, tags: row.tags, hasMoreTags: row.has_more_tags,
         asOf: new Date(now()).toISOString(),
-        densityCounts: row.density_counts, addedThisMonth: Number(row.added_this_month),
+        densityCounts: row.density_counts, addedThisMonth: Number(row.added_this_month), addedByMonth: row.added_by_month,
         tabCounts: { goalRelated: Number(row.tab_goal_related), needsFollowUp: Number(row.tab_needs_follow_up) },
         sourceChips: row.source_chips, industries: row.industries, regions: row.regions, metKinds: row.met_kinds });
     },

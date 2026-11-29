@@ -1,0 +1,262 @@
+{
+ "今月追加": {
+  "zh": "本月新增",
+  "en": "Added"
+ },
+ "すべて": {
+  "zh": "全部",
+  "en": "All"
+ },
+ "目標に関係": {
+  "zh": "与目标相关",
+  "en": "Goal-related"
+ },
+ "要フォロー": {
+  "zh": "需要跟进",
+  "en": "Needs follow-up"
+ },
+ "名刺をスキャン": {
+  "zh": "扫描名片",
+  "en": "Scan cards"
+ },
+ "下書きを開く": {
+  "zh": "打开草稿",
+  "en": "Open draft"
+ },
+ "あとで": {
+  "zh": "稍后",
+  "en": "Later"
+ },
+ "プラン": {
+  "zh": "计划",
+  "en": "Plan"
+ },
+ "参加予定": {
+  "zh": "将参加",
+  "en": "Going"
+ },
+ "絞り込み": {
+  "zh": "筛选",
+  "en": "Filters"
+ },
+ "すべて見る": {
+  "zh": "查看全部",
+  "en": "See all"
+ },
+ "求めていること": {
+  "zh": "在寻找",
+  "en": "Looking for"
+ },
+ "タスクを追加": {
+  "zh": "添加任务",
+  "en": "Add a task"
+ },
+ "伊藤 直子": {
+  "zh": "伊藤 直子",
+  "en": "伊藤 直子"
+ },
+ "人脈のフォロー": {
+  "zh": "人脉跟进",
+  "en": "Network follow-up"
+ },
+ "タスク": {
+  "zh": "任务",
+  "en": "Task"
+ },
+ "今日の一手": {
+  "zh": "今日一步",
+  "en": "Today's move"
+ },
+ "あなたの判断待ち": {
+  "zh": "等你决定",
+  "en": "Needs your decision"
+ },
+ "見送る": {
+  "zh": "跳过",
+  "en": "Skip"
+ },
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network"
+ },
+ "人": {
+  "zh": "人",
+  "en": " people"
+ },
+ "24 今月": {
+  "zh": "本月 24",
+  "en": "24 new"
+ },
+ "伊": {
+  "zh": "伊",
+  "en": "伊"
+ },
+ "松": {
+  "zh": "松",
+  "en": "松"
+ },
+ "伊藤 直子、松井 遥 ほか 22 人": {
+  "zh": "伊藤 直子、松井 遥 和另外 22 人",
+  "en": "伊藤 直子, 松井 遥 and 22 others"
+ },
+ "主": {
+  "zh": "主要",
+  "en": "Primary"
+ },
+ "次": {
+  "zh": "次要",
+  "en": "Secondary"
+ },
+ "お礼": {
+  "zh": "感谢",
+  "en": "Thanks"
+ },
+ "約束": {
+  "zh": "约定",
+  "en": "Promise"
+ },
+ "紹介": {
+  "zh": "引荐",
+  "en": "Intro"
+ },
+ "準備": {
+  "zh": "准备",
+  "en": "Prep"
+ },
+ "完了 0 今週": {
+  "zh": "本周完成 0",
+  "en": "0 done this week"
+ },
+ "Avatar（只有三档）": {
+  "zh": "Avatar（只有三档）",
+  "en": "Avatar (three sizes only)"
+ },
+ "山": {
+  "zh": "山",
+  "en": "山"
+ },
+ "高": {
+  "zh": "高",
+  "en": "高"
+ },
+ "名前・会社・メモで検索": {
+  "zh": "按姓名、公司、笔记搜索",
+  "en": "Search people"
+ },
+ "名刺": {
+  "zh": "名片",
+  "en": "Cards"
+ },
+ "参加の準備": {
+  "zh": "参加准备",
+  "en": "Event prep"
+ },
+ "シード〜シリーズA の資金調達": {
+  "zh": "种子轮到 A 轮融资",
+  "en": "Seed to Series A fundraising"
+ },
+ "ListRow + MetaCell + QuickAdd + Pager（人 / 任务 同一个组件）": {
+  "zh": "ListRow + MetaCell + QuickAdd + Pager（人 / 任务 同一个组件）",
+  "en": "ListRow + MetaCell + QuickAdd + Pager (one component for people and tasks)"
+ },
+ "人 / タスク": {
+  "zh": "人 / 任务",
+  "en": "Person / task"
+ },
+ "ポイント": {
+  "zh": "要点",
+  "en": "Key point"
+ },
+ "最終接点 / 関連 · 期限": {
+  "zh": "最近往来 / 关联 · 截止",
+  "en": "Last contact / due"
+ },
+ "ハルモニア · 事業開発": {
+  "zh": "ハルモニア · 业务拓展",
+  "en": "ハルモニア · Business development"
+ },
+ "提携": {
+  "zh": "合作",
+  "en": "Partnership"
+ },
+ "「製造業の販路を探している」と話していた": {
+  "zh": "说过「在找制造业的销售渠道」",
+  "en": "Said they're “looking for sales channels in manufacturing”"
+ },
+ "面談": {
+  "zh": "会面",
+  "en": "Meeting"
+ },
+ "3日前": {
+  "zh": "3 天前",
+  "en": "3 days ago"
+ },
+ "連絡": {
+  "zh": "联系",
+  "en": "Contact"
+ },
+ "山本 彩さんに資料を再送": {
+  "zh": "给 山本 彩 重发资料",
+  "en": "Resend materials to 山本 彩"
+ },
+ "DD 資料の最新版を送ると伝えた": {
+  "zh": "说过会发最新版 DD 资料",
+  "en": "Said you'd send the latest DD materials"
+ },
+ "山本 彩": {
+  "zh": "山本 彩",
+  "en": "山本 彩"
+ },
+ "完了": {
+  "zh": "完成",
+  "en": "Done"
+ },
+ "VC 5 社にメール": {
+  "zh": "给 5 家 VC 发邮件",
+  "en": "Email 5 VCs"
+ },
+ "Step 3 · 投資家リストの上位 5 社": {
+  "zh": "Step 3 · 投资人名单前 5 家",
+  "en": "Step 3 · Top 5 on your investor list"
+ },
+ "/ 286 人": {
+  "zh": "/ 286 人",
+  "en": "/ 286"
+ },
+ "表示": {
+  "zh": "每页",
+  "en": "Show"
+ },
+ "10 件": {
+  "zh": "10 条",
+  "en": "10"
+ },
+ "伊藤 直子さんにお礼を送る": {
+  "zh": "给 伊藤 直子 发感谢信",
+  "en": "Send a thank-you to 伊藤 直子"
+ },
+ "3 日前の面談で「製造業の販路を探している」と話していた": {
+  "zh": "3 天前面谈时，对方说「在找制造业的销售渠道」",
+  "en": "3 days ago, they said they're looking for sales channels in manufacturing"
+ },
+ "すべて 3": {
+  "zh": "全部 3",
+  "en": "All 3"
+ },
+ "iOrbit の提案": {
+  "zh": "iOrbit 的建议",
+  "en": "iOrbit suggestion"
+ },
+ "松井さんに伊藤さんを紹介する": {
+  "zh": "把伊藤介绍给松井",
+  "en": "Introduce 伊藤 to 松井"
+ },
+ "共通の関心：製造業の販路": {
+  "zh": "共同关注：制造业销售渠道",
+  "en": "Shared interest: manufacturing sales channels"
+ },
+ "タスクにする": {
+  "zh": "设为任务",
+  "en": "Make a task"
+ }
+}

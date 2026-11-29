@@ -248,6 +248,11 @@ export const networkCopy = {
   touchDaysAgo: { ja: "{n}日前", zh: "{n}天前", en: "{n} days ago", kind: "label" },
   touchConnected: { ja: "{year}年{month}月につながる", zh: "{year}年{month}月建立联系", en: "Connected {month}/{year}", kind: "label" },
   touchAdded: { ja: "{date} 登録", zh: "{date}登记", en: "Added {date}", kind: "label" },
+  // 2026-11-30 新风格「最終接点」的方式（ContactCardDTO.lastInteractionChannel；面談 / 電話 / イベント / その他 沿用 logChannel*）。
+  touchEmail: { ja: "メール", zh: "邮件", en: "Email", kind: "label" },
+  touchCalendar: { ja: "予定", zh: "日程", en: "Calendar", kind: "label" },
+  touchReferral: { ja: "紹介", zh: "介绍", en: "Introduction", kind: "label" },
+  touchNote: { ja: "記録", zh: "记录", en: "Note", kind: "label" },
   unset: { ja: "未登録", zh: "未填写", en: "Not set", kind: "label" },
   matchedOf: { ja: "該当 {n} 人 / {total}", zh: "符合{n}人 / {total}", en: "{n} of {total}", kind: "label" },
   showFiltered: { ja: "表示する", zh: "显示", en: "Show", kind: "button" },

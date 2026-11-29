@@ -1,0 +1,402 @@
+{
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home"
+ },
+ "イベント": {
+  "zh": "活动",
+  "en": "Events"
+ },
+ "受信箱": {
+  "zh": "收件箱",
+  "en": "Inbox"
+ },
+ "カレンダー": {
+  "zh": "日历",
+  "en": "Calendar"
+ },
+ "プラン": {
+  "zh": "计划",
+  "en": "Plan"
+ },
+ "タスクを検索": {
+  "zh": "搜索任务",
+  "en": "Search tasks"
+ },
+ "期限順": {
+  "zh": "按期限",
+  "en": "By due date"
+ },
+ "絞り込み": {
+  "zh": "筛选",
+  "en": "Filters"
+ },
+ "タスク": {
+  "zh": "任务",
+  "en": "Task"
+ },
+ "タスクを追加": {
+  "zh": "添加任务",
+  "en": "Add a task"
+ },
+ "人脈のフォロー": {
+  "zh": "人脉跟进",
+  "en": "Network follow-up"
+ },
+ "伊藤 直子": {
+  "zh": "伊藤 直子",
+  "en": "伊藤 直子"
+ },
+ "高橋 美咲": {
+  "zh": "高橋 美咲",
+  "en": "高橋 美咲"
+ },
+ "今日の一手": {
+  "zh": "今日一步",
+  "en": "Today's move"
+ },
+ "下書きを開く": {
+  "zh": "打开草稿",
+  "en": "Open draft"
+ },
+ "あとで": {
+  "zh": "稍后",
+  "en": "Later"
+ },
+ "下書きまで · 送信はあなたが行います": {
+  "zh": "只写草稿 · 由你发送",
+  "en": "Draft only · You send it"
+ },
+ "あなたの判断待ち": {
+  "zh": "等你决定",
+  "en": "Needs your decision"
+ },
+ "見送る": {
+  "zh": "跳过",
+  "en": "Skip"
+ },
+ "1日1問": {
+  "zh": "每天一问",
+  "en": "One question a day"
+ },
+ "プロフィール": {
+  "zh": "个人资料",
+  "en": "Profile"
+ },
+ "名刺をスキャン": {
+  "zh": "扫描名片",
+  "en": "Scan cards"
+ },
+ "判断待ちはありません": {
+  "zh": "没有待决定的事项",
+  "en": "Nothing to decide"
+ },
+ "件 今日": {
+  "zh": "项今天到期",
+  "en": "due today"
+ },
+ "5 完了 今週": {
+  "zh": "本周完成 5",
+  "en": "5 done this week"
+ },
+ "1 件 期限超過": {
+  "zh": "1 项已逾期",
+  "en": "1 overdue"
+ },
+ "· 今日中 1 件": {
+  "zh": "· 今天到期 1 项",
+  "en": "· 1 due today"
+ },
+ "種類：すべて": {
+  "zh": "类型：全部",
+  "en": "Type: All"
+ },
+ "ポイント": {
+  "zh": "要点",
+  "en": "Key point"
+ },
+ "関連 · 期限": {
+  "zh": "相关 · 期限",
+  "en": "Related · Due"
+ },
+ "山本 彩さんに資料を再送": {
+  "zh": "给 山本 彩 重发资料",
+  "en": "Resend materials to 山本 彩"
+ },
+ "約束": {
+  "zh": "约定",
+  "en": "Promise"
+ },
+ "DD 資料の最新版を送ると伝えた": {
+  "zh": "说过会发最新版 DD 资料",
+  "en": "Said you'd send the latest DD materials"
+ },
+ "山本 彩": {
+  "zh": "山本 彩",
+  "en": "山本 彩"
+ },
+ "伊藤 直子さんにお礼を送る": {
+  "zh": "给 伊藤 直子 发感谢信",
+  "en": "Send a thank-you to 伊藤 直子"
+ },
+ "お礼": {
+  "zh": "致谢",
+  "en": "Thanks"
+ },
+ "3 日前の面談 · 下書きあり": {
+  "zh": "3 天前面谈过 · 已有草稿",
+  "en": "Met 3 days ago · draft ready"
+ },
+ "高橋さんに DD 資料を送る": {
+  "zh": "给高橋发 DD 资料",
+  "en": "Send DD materials to 高橋"
+ },
+ "Step 3 · 10/20 までと言われている": {
+  "zh": "Step 3 · 对方要求 10/20 前",
+  "en": "Step 3 · asked for by 10/20"
+ },
+ "SaaS Summit の早割に申し込む": {
+  "zh": "报名 SaaS Summit 早鸟票",
+  "en": "Get SaaS Summit early-bird tickets"
+ },
+ "早割あと 2 日 · 参加予定に入っています": {
+  "zh": "早鸟还剩 2 天 · 已在将参加中",
+  "en": "Early bird ends in 2 days · In your Going list"
+ },
+ "VC 5 社にメール": {
+  "zh": "给 5 家 VC 发邮件",
+  "en": "Email 5 VCs"
+ },
+ "Step 3 · 投資家リストの上位 5 社": {
+  "zh": "Step 3 · 投资人名单前 5 家",
+  "en": "Step 3 · Top 5 on your investor list"
+ },
+ "鈴木 大輔さんにお礼を送る": {
+  "zh": "给鈴木 大輔发感谢信",
+  "en": "Send a thank-you to 鈴木 大輔"
+ },
+ "名刺交換のあと未連絡": {
+  "zh": "交换名片后还没联系",
+  "en": "No contact since swapping cards"
+ },
+ "鈴木 大輔": {
+  "zh": "鈴木 大輔",
+  "en": "鈴木 大輔"
+ },
+ "CFO Night の参加者を見ておく": {
+  "zh": "先看看 CFO Night 的参加者",
+  "en": "Check who's going to CFO Night"
+ },
+ "12/11 の交流会": {
+  "zh": "12/11 的交流会",
+  "en": "Meetup on 12/11"
+ },
+ "松井 遥さんに伊藤さんを紹介": {
+  "zh": "把伊藤介绍给松井 遥",
+  "en": "Introduce 伊藤 to 松井 遥"
+ },
+ "iOrbit の提案から · 共通の関心": {
+  "zh": "来自 iOrbit 的建议 · 共同关注",
+  "en": "From iOrbit · Shared interest"
+ },
+ "松井 遥": {
+  "zh": "松井 遥",
+  "en": "松井 遥"
+ },
+ "王 浩然さんと面談の日程を決める": {
+  "zh": "和王 浩然约面谈时间",
+  "en": "Set a meeting time with 王 浩然"
+ },
+ "交換リクエストを承認済み": {
+  "zh": "已同意交换请求",
+  "en": "Exchange request accepted"
+ },
+ "王 浩然": {
+  "zh": "王 浩然",
+  "en": "王 浩然"
+ },
+ "ピッチ資料を英語版にする": {
+  "zh": "做英文版路演材料",
+  "en": "Make an English pitch deck"
+ },
+ "Step 2 · 海外 VC 向け": {
+  "zh": "Step 2 · 面向海外 VC",
+  "en": "Step 2 · For overseas VCs"
+ },
+ "/ 12 件": {
+  "zh": "/ 12 项",
+  "en": "of 12"
+ },
+ "10 件": {
+  "zh": "10 项",
+  "en": "10"
+ },
+ "3 日前の面談で「製造業の販路を探している」と話していた": {
+  "zh": "3 天前面谈时，对方说「在找制造业的销售渠道」",
+  "en": "3 days ago, they said they're looking for sales channels in manufacturing"
+ },
+ "件名：先日はありがとうございました": {
+  "zh": "主题：感谢前几天的见面",
+  "en": "Subject: Thank you for the other day"
+ },
+ "伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について…": {
+  "zh": "伊藤，感谢前几天抽时间面谈。关于你提到的制造业销售渠道……",
+  "en": "Hi 伊藤, thanks for making time to meet the other day. About the manufacturing sales channels you mentioned…"
+ },
+ "iOrbit の提案": {
+  "zh": "iOrbit 的建议",
+  "en": "iOrbit suggestion"
+ },
+ "松井さんに伊藤さんを紹介する": {
+  "zh": "把伊藤介绍给松井",
+  "en": "Introduce 伊藤 to 松井"
+ },
+ "共通の関心：製造業の販路": {
+  "zh": "共同关注：制造业销售渠道",
+  "en": "Shared interest: manufacturing sales channels"
+ },
+ "プランの確認": {
+  "zh": "计划确认",
+  "en": "Plan check"
+ },
+ "高橋さんを「VC・投資家」に入れる": {
+  "zh": "把高橋归入「VC・投资人」",
+  "en": "Put 高橋 under \"VC / investors\""
+ },
+ "入れる": {
+  "zh": "归入",
+  "en": "Add"
+ },
+ "鈴木さんの役職は？": {
+  "zh": "鈴木的职位是？",
+  "en": "What's 鈴木's title?"
+ },
+ "名刺に役職がありません": {
+  "zh": "名片上没有职位",
+  "en": "No title on the card"
+ },
+ "答える": {
+  "zh": "回答",
+  "en": "Answer"
+ },
+ "完了 0 今週": {
+  "zh": "本周完成 0",
+  "en": "0 done this week"
+ },
+ "期限切れはありません": {
+  "zh": "没有逾期",
+  "en": "Nothing overdue"
+ },
+ "プロフィールの「求めていること」を書く": {
+  "zh": "填写个人资料中的「在找什么」",
+  "en": "Fill in \"What you're looking for\" on your profile"
+ },
+ "イベントの席決めとおすすめに使われます": {
+  "zh": "用于活动排座和推荐",
+  "en": "Used for event seating and recommendations"
+ },
+ "名刺を交換したり、イベントで会ったりすると、お礼やフォローがここに自動で並びます。": {
+  "zh": "交换名片或在活动上见面后，致谢和跟进会自动列在这里。",
+  "en": "After you swap cards or meet at events, thank-yous and follow-ups line up here automatically."
+ },
+ "最初の名刺をスキャンする": {
+  "zh": "扫描第一张名片",
+  "en": "Scan your first card"
+ },
+ "まだ人脈が 0 人です。撮るだけで連絡先になります": {
+  "zh": "人脉还是 0 人。拍一下就能变成联系人",
+  "en": "Your network is empty. Snap a card to add a contact"
+ },
+ "検索": {
+  "zh": "搜索",
+  "en": "Search"
+ },
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network"
+ },
+ "主催": {
+  "zh": "主办",
+  "en": "Host"
+ },
+ "設定": {
+  "zh": "设置",
+  "en": "Settings"
+ },
+ "期限": {
+  "zh": "期限",
+  "en": "Due"
+ },
+ "メモ": {
+  "zh": "笔记",
+  "en": "Notes"
+ },
+ "山": {
+  "zh": "山",
+  "en": "山"
+ },
+ "完了": {
+  "zh": "完成",
+  "en": "Done"
+ },
+ "伊": {
+  "zh": "伊",
+  "en": "伊"
+ },
+ "今日": {
+  "zh": "今天",
+  "en": "Today"
+ },
+ "高": {
+  "zh": "高",
+  "en": "高"
+ },
+ "申込": {
+  "zh": "报名",
+  "en": "Sign-up"
+ },
+ "鈴": {
+  "zh": "鈴",
+  "en": "鈴"
+ },
+ "準備": {
+  "zh": "准备",
+  "en": "Prep"
+ },
+ "紹介": {
+  "zh": "引荐",
+  "en": "Intro"
+ },
+ "松": {
+  "zh": "松",
+  "en": "松"
+ },
+ "日程": {
+  "zh": "约时间",
+  "en": "Schedule"
+ },
+ "王": {
+  "zh": "王",
+  "en": "王"
+ },
+ "表示": {
+  "zh": "每页",
+  "en": "Show"
+ },
+ "すべて 3": {
+  "zh": "全部 3",
+  "en": "All 3"
+ },
+ "タスクにする": {
+  "zh": "设为任务",
+  "en": "Make a task"
+ },
+ "Step 3 の候補": {
+  "zh": "Step 3 的候选",
+  "en": "Step 3 candidate"
+ },
+ "違う": {
+  "zh": "不对",
+  "en": "Not right"
+ }
+}

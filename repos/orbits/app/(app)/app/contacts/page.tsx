@@ -11,6 +11,9 @@ import { auth } from "../../../../auth";
 import { resolveAuthenticatedApiActorFromSession } from "../../../api/_shared/authenticated-actor";
 import { getOrbitServerLanguage } from "../orbit-language-server";
 import { NetworkScreen } from "../orbit-2026/network/NetworkScreen";
+import { NsNetworkScreen } from "../orbit-ns/network/NsNetworkScreen";
+import { nsNetworkDesignFixture } from "../orbit-ns/network/network-vm";
+import { nsDesignFixtureOn, nsEnabledPages } from "../orbit-ns/ns-routes";
 
 export const dynamic = "force-dynamic";
 
@@ -19,5 +22,7 @@ export default async function AppContactsPage() {
   if (!session?.user?.id) redirect("/app/account/login?next=%2Fapp%2Fcontacts");
   const actor = await resolveAuthenticatedApiActorFromSession({ email: session.user.email, name: session.user.name, userId: session.user.id });
   if (!actor) throw new Error("Authenticated Orbit account membership is unavailable.");
+  // 新风格试点（sprints/NS-new-style/WEB-1TO1-PLAN.md NSW1）：开关打开时走新页面；本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-network），否则读现有接口。
+  if (nsEnabledPages().includes("network")) return <NsNetworkScreen fixture={nsDesignFixtureOn("network") ? nsNetworkDesignFixture() : undefined} nowIso={new Date().toISOString()} />;
   return <NetworkScreen language={await getOrbitServerLanguage()} nowIso={new Date().toISOString()} />;
 }

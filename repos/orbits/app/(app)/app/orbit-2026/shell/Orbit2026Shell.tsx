@@ -36,6 +36,7 @@ import { ShellSlotsProvider, useShellSlots, useShellSlotsFilled, type ShellPhone
 import { WebVersionBannerGate } from "../auth-public/WebVersionBanner";
 import { OnboardingImportHeader } from "../onboarding/OnboardingImportHeader";
 import styles from "./shell.module.css";
+import { nsPageFor } from "../../orbit-ns/ns-routes";
 
 const SHELL_NAV_HREFS = SHELL_NAV.map((item) => item.href);
 
@@ -47,7 +48,7 @@ const SHELL_NAV_HREFS = SHELL_NAV.map((item) => item.href);
 // are new-scope islands next to the page content — the old pages keep their own
 // [data-orbit-real-page] scope, siblings, never nested (RD-18). Navigation uses
 // next/link, so the shell stays mounted across pages.
-export function Orbit2026Shell({ language, signedIn, currentBuildId, children }: { language: OrbitLanguage; signedIn: boolean; currentBuildId?: string; children: ReactNode }) {
+export function Orbit2026Shell({ language, signedIn, currentBuildId, nsPages = [], children }: { language: OrbitLanguage; signedIn: boolean; currentBuildId?: string; /** 新风格开关打开的页面键（orbit-ns/ns-routes.ts）：这些页面自带新外壳 NsShell，旧壳让开。 */ nsPages?: readonly string[]; children: ReactNode }) {
   const pathname = usePathname() ?? "";
   // Every /app page: the browser read cache knows whose it is (orbit-last-answer keys and clears by account),
   // and a successful write anywhere marks it stale (orbit-write-watch).
@@ -56,7 +57,7 @@ export function Orbit2026Shell({ language, signedIn, currentBuildId, children }:
   // Signed in: one small change-cursor question replaces each list's own timer (orbit-change-watch).
   useEffect(() => { if (signedIn) installChangeWatch(); }, [signedIn]);
   const returnTo = useSearchParams()?.get("returnTo") ?? null;
-  if (!shellAppliesTo(pathname, signedIn)) return <>{children}</>;
+  if (!shellAppliesTo(pathname, signedIn) || nsPageFor(pathname, nsPages)) return <>{children}</>;
   const focus = returnTo && onboardingImportFocus(pathname, returnTo) ? <OnboardingImportHeader returnTo={returnTo} /> : null;
   return (
     <ShellSlotsProvider>
@@ -307,7 +308,7 @@ function useShortcutLabel(): string {
   return label;
 }
 
-function useInboxDot(language: OrbitLanguage, pathname: string): boolean {
+export function useInboxDot(language: OrbitLanguage, pathname: string): boolean {
   // One unread read when the shell mounts and when the inbox page is left, shared
   // by the rail and the narrow top bar. With next/link the shell stays mounted
   // across pages, so this reads less often than the old top bar (once per page).

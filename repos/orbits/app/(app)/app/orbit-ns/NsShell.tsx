@@ -1,0 +1,77 @@
+"use client";
+
+// 新风格外壳（WEB-1TO1-PLAN §2）。电脑：左 84 图标栏 `.side3`（设计稿 network-new-style-proposal 的 side）；
+// 手机：顶部壳层 `.mw-shell`（标志 + 検索 / 受信箱 / 头像）+ 底部胶囊 `.mw-tab`（设计稿 network-mobile 的 SHELL / TAB）。
+// 行为沿用旧壳：⌘K 面板、受信箱未读点（useInboxDot）。主区由页面自己出（`.main3` / `.mw-v` 里的内容）。
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { useState, type ReactNode } from "react";
+
+import { useOrbitLanguage } from "../orbit-language-context";
+import { CommandPalette, useCommandPaletteShortcut } from "../orbit-2026/shell/CommandPalette";
+import { useInboxDot } from "../orbit-2026/shell/Orbit2026Shell";
+import { Orbit2026Scope } from "../orbit-2026/ui";
+import { initials } from "../orbit-2026/ui/Basics";
+import { I, NsRoot, useNsT, type NsDict } from "./ns-ui";
+import NETWORK_DICT from "./kit/i18n/network-new-style-proposal.json";
+
+type NavKey = "home" | "users" | "sparkle" | "calendar" | "task" | "inbox";
+const NAV: readonly [NavKey, string, string][] = [
+  ["home", "ホーム", "/app/home"],
+  ["users", "人脈", "/app/contacts"],
+  ["sparkle", "iOrbit", "/app/agent"],
+  ["calendar", "イベント", "/app/events"],
+  ["task", "Task", "/app/tasks"],
+  ["inbox", "受信箱", "/app/inbox"],
+];
+const SHELL_DICT: NsDict = { ...(NETWORK_DICT as NsDict), 検索: { zh: "搜索", en: "Search" }, 主催: { zh: "主办", en: "Host" }, 設定: { zh: "设置", en: "Settings" } };
+
+/** mobileOverlay：手机画框里压在胶囊之上的底部面板等（设计稿画在 .mw-tab 之后）。 */
+export function NsShell({ active, main, mobile, mainStyle, mobileOverlay }: { active: NavKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode }) {
+  const { language } = useOrbitLanguage();
+  const pathname = usePathname() ?? "";
+  const t = useNsT(SHELL_DICT);
+  const dot = useInboxDot(language, pathname);
+  const [palette, setPalette] = useState(false);
+  useCommandPaletteShortcut(() => setPalette(true));
+  const me = useSession().data?.user?.name ?? "";
+
+  const side = (
+    <aside className="side3">
+      <div className="lg">O</div>
+      <a className="ns-sch" title={`${t("検索")}（⌘K）`} role="button" tabIndex={0} onClick={() => setPalette(true)}><I n="search" />{t("検索")}</a>
+      {NAV.map(([icon, label, href]) => (
+        <Link key={icon} href={href} className={active === icon ? "on" : ""} aria-current={active === icon ? "page" : undefined}><I n={icon} />{t(label)}</Link>
+      ))}
+      <span className="sp" />
+      <Link href="/app/events/center"><I n="brief" />{t("主催")}</Link>
+      <Link href="/app/settings"><I n="settings" />{t("設定")}</Link>
+    </aside>
+  );
+  const shellTop = (
+    <div className="mw-shell">
+      <span className="lg">O</span>
+      <span className="sp" />
+      <a className="ib3" role="button" tabIndex={0} aria-label={t("検索")} onClick={() => setPalette(true)}><I n="search" /></a>
+      <Link className="ib3" href="/app/inbox" aria-label={t("受信箱")}><I n="inbox" />{dot ? <span className="dot" /> : null}</Link>
+      <Link className="avM xs self" href="/app/profile">{initials(me) || "·"}</Link>
+    </div>
+  );
+  const tab = (
+    <nav className="mw-tab">
+      {NAV.slice(0, 5).map(([icon, label, href]) => (
+        <Link key={icon} href={href} className={active === icon ? "on" : ""} aria-current={active === icon ? "page" : undefined}><I n={icon} />{t(label)}</Link>
+      ))}
+    </nav>
+  );
+  return (
+    <>
+      <NsRoot
+        desktop={<>{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{main}</section></>}
+        mobile={<><div className="mw-v">{shellTop}{mobile}</div>{tab}{mobileOverlay}</>}
+      />
+      <Orbit2026Scope language={language}><CommandPalette open={palette} onClose={() => setPalette(false)} /></Orbit2026Scope>
+    </>
+  );
+}

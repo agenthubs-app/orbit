@@ -13,9 +13,35 @@ import { PNG } from "pngjs";
 
 // 在设计稿页面里执行（page.evaluate）：列出全部顶层画框。
 // 画板 = .board（kit：board-label + 画框）。没有 .board 包裹的页面退化为「每个 .web/.phone 画框各算一块」。
+// 新风格（2026-11-29 起，new-style/*）没有 .web / .phone：页面里一个 .web / .phone 都没有时，改收顶层 .m3 画框（不在另一个 .m3 里），
+// kind = ns1440（电脑 .m3）/ nsm390（手机 .m3.mw）；主题 = 画框自己的 data-theme（浅 / 深是两块画板）。旧设计稿的结果与序号不变。
 export const listBoardsInPage = () => {
   const norm = (s) => (s ?? "").replace(/\s+/g, " ").trim();
   const frames = [...document.querySelectorAll(".web, .phone")].filter((f) => !f.parentElement.closest(".web, .phone"));
+  if (!frames.length) {
+    const ns = [...document.querySelectorAll(".m3")].filter((f) => !f.parentElement?.closest(".m3"));
+    return ns.map((frame, index) => {
+      const mobile = frame.classList.contains("mw");
+      const theme = frame.getAttribute("data-theme") || "";
+      let label = "";
+      if (mobile) {
+        const head = norm(frame.closest(".brd")?.querySelector(".bh b")?.textContent);
+        label = head ? `${head} · ${theme === "dark" ? "深色" : "浅色"}` : "";
+      } else {
+        // 电脑：画框前面最近的 .lab（中间隔着别的画框就不算）。
+        for (let el = frame.previousElementSibling; el; el = el.previousElementSibling) {
+          if (el.classList.contains("m3")) break;
+          // .lab 里的 .ctl 是画板状态切换按钮（如「5 人 / 286 人」），不算标签文字。
+          if (el.classList.contains("lab")) { label = norm([...el.childNodes].filter((n) => !(n.nodeType === 1 && n.classList.contains("ctl"))).map((n) => n.textContent).join("")); break; }
+        }
+      }
+      if (frame.classList.contains("specs")) label = `${label || "(规格条)"} [specs]`;
+      const section = frame.closest("section")?.querySelector("h2, h3")?.textContent;
+      const r = frame.getBoundingClientRect();
+      const pair = frame.parentElement?.classList.contains("mw-pair") ? [...frame.parentElement.children].filter((c) => c.classList.contains("m3")) : [frame];
+      return { index, label: label || "(无标签)", section: norm(section), kind: mobile ? "nsm390" : "ns1440", theme, size: [Math.round(r.width), Math.round(r.height)], frameInBoard: pair.indexOf(frame), id: frame.id || "" };
+    });
+  }
   return frames.map((frame, index) => {
     const board = frame.closest(".board");
     const label = board?.querySelector(".board-label");
@@ -506,7 +532,7 @@ export function printSummary(results, { file } = {}) {
   const w = Math.max(12, ...results.map((r) => r.key.length));
   console.log(`\n${pad("画面", w)}  结果  raw     超阈 未归因 缺块  耗时   证据目录（triptych 等图按需看）`);
   for (const r of results) {
-    const status = r.error ? "ERR " : r.pass ? "PASS" : "FAIL";
+    const status = r.error ? "ERR " : r.designOnly ? "DSGN" : r.pass ? "PASS" : "FAIL";
     const miss = r.missing?.length ? `⚠${r.missing.length}` : "-";
     console.log(`${pad(r.key, w)}  ${status}  ${pad(r.raw ?? "-", 6)}  ${pad(r.overBands ?? "-", 4)} ${pad(r.unattributed ?? "-", 6)} ${pad(miss, 5)} ${pad(`${(r.ms / 1000).toFixed(1)}s`, 6)} ${r.error ? r.error : r.contentGuard ? `${r.contentGuard}；${r.out}` : r.out ?? ""}`);
   }

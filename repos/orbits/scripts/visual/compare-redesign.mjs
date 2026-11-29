@@ -142,16 +142,21 @@ async function shootDesign(v) {
     const boards = await page.evaluate(listBoardsInPage);
     if (v["board-index"] !== undefined) target = boards[Number(v["board-index"])];
     else if (v.board) {
-      const hits = boards.filter((b) => b.label.includes(v.board) && (v["board-kind"] ? b.kind === v["board-kind"] : true));
+      let hits = boards.filter((b) => b.label.includes(v.board) && (v["board-kind"] ? b.kind === v["board-kind"] : true));
+      // 新风格：浅 / 深是两块画板，同名命中时先按 --theme 取同主题那块（旧 .web / .phone 画板不受影响）。
+      const sameTheme = hits.filter((b) => NS_KINDS.has(b.kind) && b.theme === v.theme);
+      if (sameTheme.length && sameTheme.length < hits.length && hits.every((b) => NS_KINDS.has(b.kind))) hits = sameTheme;
       target = hits[Number(v["board-nth"] ?? 0)];
       if (hits.length > 1 && v["board-nth"] === undefined) console.warn(`warn: --board "${v.board}" 命中 ${hits.length} 块，取第 0 块（#${hits[0].index}）；用 --board-nth / --board-kind / --board-index 消歧`);
     }
   }
   if (!target) { await ctx.close(); throw new Stop(3, `design board not found: ${v.board ?? v["board-index"]}（先用 --list 看画板）`); }
 
-  const handle = (await page.$$(".web, .phone")).filter(Boolean);
+  const ns = NS_KINDS.has(target.kind);
+  const frameSel = ns ? ".m3" : ".web, .phone";
+  const handle = (await page.$$(frameSel)).filter(Boolean);
   const frames = [];
-  for (const h of handle) if (!(await h.evaluate((f) => !!f.parentElement.closest(".web, .phone")))) frames.push(h);
+  for (const h of handle) if (!(await h.evaluate((f, sel) => !!f.parentElement?.closest(sel), frameSel))) frames.push(h);
   const frame = frames[target.index];
   // 先在画框里执行设计侧点击（打开抽屉 / 切页签），再处理主题与展开。
   for (const sel of many(v["design-click"])) {
@@ -177,9 +182,17 @@ async function shootDesign(v) {
     document.body.prepend(wrapped);
     Object.assign(document.body.style, { padding: "0", margin: "0" });
     for (const el of document.body.children) if (el !== wrapped && !["SCRIPT", "STYLE", "LINK", "TEMPLATE"].includes(el.tagName)) el.style.display = "none";
-    f.setAttribute("data-theme", theme);
+    // 新风格画框（ns1440 / nsm390）的主题就是画框自己的 data-theme，不改写。
+    if (kind !== "ns1440" && kind !== "nsm390") f.setAttribute("data-theme", theme);
     f.style.borderRadius = "0";
     f.style.boxShadow = "none";
+    if (kind === "nsm390") {
+      // 手机网页画框：状态栏 .mw-sb 是示意的系统外壳，实现页没有；底部胶囊 .mw-tab 保留（实现是 position: fixed 贴视口底，
+      // 高视口整页截图时两边都在页面最底下）。
+      for (const el of f.querySelectorAll(":scope > .mw-sb")) el.remove();
+      f.style.width = "390px";
+    }
+    if (kind === "ns1440") f.style.width = "1440px";
     for (const sel of removes) for (const el of f.querySelectorAll(sel)) el.remove();
     // --design-as-mweb：手机画框（.phone）里画的是手机浏览器网页（如 b11 招待コード接收方 /i/<码>），按 mweb390 同样去掉系统 / 浏览器外壳。
     if (kind === "mweb390" || asMweb) {
@@ -387,7 +400,8 @@ async function finishApp(v, a, height) {
   return { png, finalUrl, styles: a.styles ?? null };
 }
 
-const VIEWPORT_H = { web: 960, web1024: 880, phone: 844, mweb390: 844 };
+const NS_KINDS = new Set(["ns1440", "nsm390"]);
+const VIEWPORT_H = { web: 960, web1024: 880, phone: 844, mweb390: 844, ns1440: 960, nsm390: 844 };
 
 // 逐件对照（R31a）：设计侧 = 01-system 第 n 格（1x，整数对齐后裁剪，带缓存）；实现侧 = 视口截图按 --region 裁。
 async function runSpecView(v) {
@@ -461,7 +475,9 @@ async function runView(v) {
   const hash = local ? designInputsHash(DESIGN_DIR, String(v.design).split("?")[0]) : null;
   // 整页模式（--design-page）另起一组键（v: 2 + page / clip），不与画板模式的缓存混用。
   const pageMode = v["design-page"] === true || v["design-page"] === "true";
-  const cache = hash ? designCache({ v: pageMode ? 2 : 1, hash, design: v.design, board: v.board ?? null, boardIndex: v["board-index"] ?? null, kind: v["board-kind"] ?? null, nth: v["board-nth"] ?? null, width: v.width, theme: v.theme, fullPage: v.fullPage, click: many(v["design-click"]), remove: many(v["design-remove"]), unroll: v["design-unroll"] ?? null, ...(v["design-scroll-anchor"] ? { scrollAnchor: v["design-scroll-anchor"] } : {}), ...(v["design-as-mweb"] ? { asMweb: true } : {}), ...(pageMode ? { page: true, clip: v["design-clip"] ?? null, clipBottom: v["design-clip-bottom"] ?? null } : {}) }) : null;
+  // 新风格设计稿（new-style/ 下，.m3 画框）另起 v: 3，旧画板的缓存键不变。
+  const nsDesign = !pageMode && local && /(^|\/)new-style\//.test(resolveDesignPath(DESIGN_DIR, String(v.design).split("?")[0]));
+  const cache = hash ? designCache({ v: pageMode ? 2 : nsDesign ? 3 : 1, hash, design: v.design, board: v.board ?? null, boardIndex: v["board-index"] ?? null, kind: v["board-kind"] ?? null, nth: v["board-nth"] ?? null, width: v.width, theme: v.theme, fullPage: v.fullPage, click: many(v["design-click"]), remove: many(v["design-remove"]), unroll: v["design-unroll"] ?? null, ...(v["design-scroll-anchor"] ? { scrollAnchor: v["design-scroll-anchor"] } : {}), ...(v["design-as-mweb"] ? { asMweb: true } : {}), ...(pageMode ? { page: true, clip: v["design-clip"] ?? null, clipBottom: v["design-clip-bottom"] ?? null } : {}) }) : null;
   const meta = cache?.meta();
   let d = null, board, designNatural, designPng = null, cached = false, designStyles = null;
   v.regionBox = v.region ? String(v.region).split(",").map(Number) : null;
@@ -469,7 +485,25 @@ async function runView(v) {
   if (meta && !v.styleDiff) ({ board, naturalHeight: designNatural } = meta);
   else { d = await shootDesign(v); board = d.board; designNatural = d.naturalHeight; }
 
+  // 新风格画板自带主题：实现侧按画板主题截（--theme 不一致时提示并跟画板）。
+  if (NS_KINDS.has(board.kind) && board.theme && board.theme !== v.theme) {
+    console.warn(`warn: [${v.key}] 画板 #${board.index} 是 ${board.theme} 主题，--theme ${v.theme} 改按 ${board.theme} 截实现`);
+    v.theme = board.theme;
+  }
   const viewportH = VIEWPORT_H[board.kind] ?? 900;
+  // --design-only：只截设计侧（实现还没做好时先看画板截得对不对），高度 = max(画板自然高, 该 kind 的视口高)，不开实现页。
+  if (v["design-only"] === true || v["design-only"] === "true") {
+    const tallD = v.fullPage ? Math.max(designNatural, viewportH) : "vp";
+    designPng = cache && !v.styleDiff && meta ? cache.png(tallD) : null;
+    if (designPng) { cached = true; writePng(join(v.out, "design.png"), designPng); }
+    else {
+      d ??= await shootDesign(v);
+      designPng = await finishDesign(v, d, tallD);
+      if (cache && NS_KINDS.has(board.kind) === nsDesign) { cache.saveMeta({ board, naturalHeight: designNatural }); cache.savePng(tallD, join(v.out, "design.png")); }
+    }
+    writeFileSync(join(v.out, "board.json"), `${JSON.stringify(board, null, 2)}\n`);
+    return { designOnly: true, pass: true, exitCode: 0, key: v.key, out: v.out, board, designSize: [designPng.width, designPng.height], designCached: cached, ms: Date.now() - t0 };
+  }
   const a = await shootApp(v, viewportH);
   const tall = v.fullPage ? Math.max(designNatural, a.naturalHeight, viewportH) : "vp";
   if (!d) designPng = cache.png(tall);
@@ -478,7 +512,8 @@ async function runView(v) {
     d ??= await shootDesign(v);
     designPng = await finishDesign(v, d, tall);
     designStyles = d.styles ?? null;
-    if (cache) { cache.saveMeta({ board, naturalHeight: designNatural }); cache.savePng(tall, join(v.out, "design.png")); }
+    // .m3 画框只认 v: 3 的键（new-style/ 外的 .m3 设计稿不进缓存，免得和旧键混用）。
+    if (cache && NS_KINDS.has(board.kind) === nsDesign) { cache.saveMeta({ board, naturalHeight: designNatural }); cache.savePng(tall, join(v.out, "design.png")); }
   }
   if (designPng.width !== v.width && !v["design-clip"]) console.warn(`warn: [${v.key}] 画板宽 ${designPng.width} ≠ --width ${v.width}（${board.kind}）；比对只取两者较窄的宽度`);
   const app = await finishApp(v, a, tall === "vp" ? viewportH : tall);
@@ -528,12 +563,13 @@ function viewFrom(base, extra = {}) {
 
 try {
   if (!args.suite) {
-    for (const key of ["app", "out"]) if (!args[key]) { console.error(`usage error: --${key} 必填`); await exit(2); }
+    for (const key of args["design-only"] ? ["out"] : ["app", "out"]) if (!args[key]) { console.error(`usage error: --${key} 必填`); await exit(2); }
     const v = viewFrom(args);
     v.out = home(args.out);
     v.key = args["grid-view"] ?? `${args.section !== undefined ? `${args.section}-${args.cell ?? 0}` : args.board ?? args["board-index"]}-${v.width}-${v.theme}`;
     if (typeof v.app === "string") v.app = v.app.replaceAll("{theme}", v.theme);
     const r = await runView(v);
+    if (r.designOnly) { console.log(`design-only #${r.board.index} ${r.board.kind} ${r.board.theme || "-"} ${r.board.label} design=${r.designSize.join("x")}${r.designCached ? " (design cached)" : ""} → ${join(v.out, "design.png")}`); await exit(0); }
     console.log(`raw=${r.raw} design=${r.designSize.join("x")} app=${r.appSize.join("x")}` + (r.band ? ` bands=${r.cells} over=${r.overBands} unattributed=${r.unattributed}` : "") + (r.missing.length ? ` missing=${r.missing.length}` : "") + ` ${r.pass ? "PASS" : "FAIL"}${r.designCached ? " (design cached)" : ""} out=${v.out}`);
     for (const m of r.missing.slice(0, 5)) console.warn(`warn: ⚠ 缺块 x=${m.x} y=${m.y} ${m.w}x${m.h}：设计稿这块有内容、实现是空的（raw 低也要看 triptych）`);
     if (r.bandsReport) console.log(formatBandReport(v.key, r.bandsReport));
@@ -563,6 +599,7 @@ try {
     v.out = join(outRoot, key);
     try {
       const r = await runView(v);
+      if (r.designOnly) { console.log(`${key} design-only #${r.board.index} ${r.board.kind} design=${r.designSize.join("x")}${r.designCached ? " (design cached)" : ""} → ${join(v.out, "design.png")}`); return r; }
       console.log(`${key} ${r.pass ? "PASS" : "FAIL"} raw=${r.raw}` + (r.band ? ` over=${r.overBands} unattributed=${r.unattributed}` : "") + (r.missing.length ? ` ⚠缺块=${r.missing.length}` : "") + ` ${(r.ms / 1000).toFixed(1)}s${r.designCached ? " (design cached)" : ""}`);
       return r;
     } catch (error) {

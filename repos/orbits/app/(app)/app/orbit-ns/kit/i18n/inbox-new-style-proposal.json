@@ -1,0 +1,470 @@
+{
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home"
+ },
+ "イベント": {
+  "zh": "活动",
+  "en": "Events"
+ },
+ "受信箱": {
+  "zh": "收件箱",
+  "en": "Inbox"
+ },
+ "メッセージ": {
+  "zh": "消息",
+  "en": "Messages"
+ },
+ "スレッドを検索": {
+  "zh": "搜索会话",
+  "en": "Search threads"
+ },
+ "メッセージについて": {
+  "zh": "关于消息",
+  "en": "About messages"
+ },
+ "高橋 美咲": {
+  "zh": "高橋 美咲",
+  "en": "高橋 美咲"
+ },
+ "伊藤 直子": {
+  "zh": "伊藤 直子",
+  "en": "伊藤 直子"
+ },
+ "青葉ベンチャーズ · パートナー": {
+  "zh": "青葉ベンチャーズ · 合伙人",
+  "en": "青葉ベンチャーズ · Partner"
+ },
+ "別の時間を提案": {
+  "zh": "提议其他时间",
+  "en": "Suggest other times"
+ },
+ "下書きを保存": {
+  "zh": "保存草稿",
+  "en": "Save draft"
+ },
+ "確認待ち": {
+  "zh": "待确认",
+  "en": "Pending"
+ },
+ "確認する": {
+  "zh": "查看",
+  "en": "Review"
+ },
+ "見送る": {
+  "zh": "跳过",
+  "en": "Skip"
+ },
+ "リマインダー": {
+  "zh": "提醒",
+  "en": "Reminder"
+ },
+ "タスクに追加": {
+  "zh": "加入 Task",
+  "en": "Add to Task"
+ },
+ "イベントを開く": {
+  "zh": "打开活动",
+  "en": "Open event"
+ },
+ "1時間後": {
+  "zh": "1 小时后",
+  "en": "In 1 hour"
+ },
+ "メッセージはまだありません": {
+  "zh": "暂无消息",
+  "en": "No messages yet"
+ },
+ "Orbit でつながった人から届いたメッセージが、ここに並びます。": {
+  "zh": "在 Orbit 上建立联系的人发来的消息会出现在这里。",
+  "en": "Messages from people you are connected to on Orbit appear here."
+ },
+ "人脈を開く": {
+  "zh": "打开人脉",
+  "en": "Open network"
+ },
+ "件 未読": {
+  "zh": " 条未读",
+  "en": " unread"
+ },
+ "今週 12 件": {
+  "zh": "本周 12 条",
+  "en": "12 this week"
+ },
+ "最新": {
+  "zh": "最新",
+  "en": "Latest"
+ },
+ "高橋 美咲：「DD 資料は 10/20 までに」 · 10:42": {
+  "zh": "高橋 美咲：「DD 资料请在 10/20 前提供」 · 10:42",
+  "en": "高橋 美咲: “DD materials by 10/20” · 10:42"
+ },
+ "DD 資料は 10/20 までにいただけると助かります": {
+  "zh": "DD 资料如果能在 10/20 前给我就太好了",
+  "en": "It would help to have the DD materials by 10/20"
+ },
+ "ありがとうございました！販路の件、資料を送ります": {
+  "zh": "谢谢！渠道那件事，我把资料发给你",
+  "en": "Thank you! I'll send the materials on the sales channels"
+ },
+ "松井 遥": {
+  "zh": "松井 遥",
+  "en": "松井 遥"
+ },
+ "伊藤さんのご紹介、ぜひお願いします": {
+  "zh": "请一定帮我介绍伊藤",
+  "en": "I'd love an introduction to 伊藤"
+ },
+ "王 浩然": {
+  "zh": "王 浩然",
+  "en": "王 浩然"
+ },
+ "日程の候補を送りました": {
+  "zh": "已发去几个时间选项",
+  "en": "I've sent some time options"
+ },
+ "鈴木 大輔": {
+  "zh": "鈴木 大輔",
+  "en": "鈴木 大輔"
+ },
+ "名刺交換ありがとうございました": {
+  "zh": "谢谢交换名片",
+  "en": "Thanks for swapping cards"
+ },
+ "山本 彩": {
+  "zh": "山本 彩",
+  "en": "山本 彩"
+ },
+ "DD 資料の件、改めてご連絡します": {
+  "zh": "DD 资料的事，我再联系你",
+  "en": "I'll get back to you about the DD materials"
+ },
+ "中村 健": {
+  "zh": "中村 健",
+  "en": "中村 健"
+ },
+ "第4回 交流会でお話しした件です": {
+  "zh": "是在第4回 交流会上聊过的那件事",
+  "en": "About what we discussed at 第4回 交流会"
+ },
+ "佐々木 葵": {
+  "zh": "佐々木 葵",
+  "en": "佐々木 葵"
+ },
+ "イベントの資料を共有します": {
+  "zh": "分享一下活动资料",
+  "en": "Sharing the event materials"
+ },
+ "田": {
+  "zh": "田",
+  "en": "田"
+ },
+ "田中 誠": {
+  "zh": "田中 誠",
+  "en": "田中 誠"
+ },
+ "来月の勉強会、ご一緒しませんか": {
+  "zh": "下个月的学习会，一起去吗？",
+  "en": "Want to join next month's study session?"
+ },
+ "林 美穂": {
+  "zh": "林 美穂",
+  "en": "林 美穂"
+ },
+ "プロフィール拝見しました": {
+  "zh": "看了你的资料",
+  "en": "I saw your profile"
+ },
+ "/ 14 スレッド": {
+  "zh": "/ 14 个会话",
+  "en": "/ 14 threads"
+ },
+ "プラン Step 3": {
+  "zh": "计划 Step 3",
+  "en": "Plan Step 3"
+ },
+ "SaaS 投資": {
+  "zh": "SaaS 投资",
+  "en": "SaaS investing"
+ },
+ "人物ページ": {
+  "zh": "人物页",
+  "en": "Profile"
+ },
+ "先日はありがとうございました。シリーズA の件、もう少し詳しくお話を伺えればと思います。": {
+  "zh": "前几天谢谢你。A 轮的事，想再详细听你说说。",
+  "en": "Thanks for the other day. I'd like to hear more about the Series A."
+ },
+ "こちらこそありがとうございました。来週あたりでお時間いただけますか？": {
+  "zh": "我也要谢谢你。下周左右能抽点时间吗？",
+  "en": "Thank you too. Could you make time sometime next week?"
+ },
+ "DD 資料は 10/20 までにいただけると助かります。日程の候補も送りますね。": {
+  "zh": "DD 资料如果能在 10/20 前给我就太好了。我也把时间选项发给你。",
+  "en": "It would help to have the DD materials by 10/20. I'll send some time options too."
+ },
+ "日程の提案": {
+  "zh": "时间提议",
+  "en": "Proposed times"
+ },
+ "30分 · オンライン": {
+  "zh": "30 分钟 · 线上",
+  "en": "30 min · online"
+ },
+ "12/3（水）14:00": {
+  "zh": "12/3（周三）14:00",
+  "en": "Wed 12/3 14:00"
+ },
+ "12/4（木）10:00": {
+  "zh": "12/4（周四）10:00",
+  "en": "Thu 12/4 10:00"
+ },
+ "12/5（金）16:00": {
+  "zh": "12/5（周五）16:00",
+  "en": "Fri 12/5 16:00"
+ },
+ "この時間にする": {
+  "zh": "选这个时间",
+  "en": "Pick this time"
+ },
+ "高橋 美咲さんに返信": {
+  "zh": "回复高橋 美咲",
+  "en": "Reply to 高橋 美咲"
+ },
+ "種類：すべて": {
+  "zh": "类型：全部",
+  "en": "Type: All"
+ },
+ "iOrbit からの変更案 · あと 20 時間有効": {
+  "zh": "来自 iOrbit 的修改建议 · 20 小时后失效",
+  "en": "Change suggested by iOrbit · expires in 20 hours"
+ },
+ "「VC・投資家」リストに高橋 美咲さんを追加": {
+  "zh": "把高橋 美咲 加入「VC・投资人」名单",
+  "en": "Add 高橋 美咲 to the “VCs & investors” list"
+ },
+ "Step 3 の候補 · 11/26 のやり取りから": {
+  "zh": "Step 3 候选 · 来自 11/26 的往来记录",
+  "en": "Step 3 candidate · from your 11/26 interaction"
+ },
+ "高橋 美咲さんとの面談まで 30 分": {
+  "zh": "30 分钟后与高橋 美咲 面谈",
+  "en": "Meeting with 高橋 美咲 in 30 min"
+ },
+ "オンライン · 14:00 から": {
+  "zh": "线上 · 14:00 开始",
+  "en": "Online · from 14:00"
+ },
+ "準備を開く": {
+  "zh": "打开准备",
+  "en": "Open prep"
+ },
+ "伊藤 直子さんにお礼を送りませんか": {
+  "zh": "给伊藤 直子 发封感谢信？",
+  "en": "Send 伊藤 直子 a thank-you?"
+ },
+ "3 日前の面談 · 下書きあり": {
+  "zh": "3 天前面谈过 · 已有草稿",
+  "en": "Met 3 days ago · draft ready"
+ },
+ "名刺の取り込みが終わりました": {
+  "zh": "名片导入完成",
+  "en": "Card import finished"
+ },
+ "更新": {
+  "zh": "更新",
+  "en": "Update"
+ },
+ "3 枚 · 新しい人 2": {
+  "zh": "3 张 · 新的人 2",
+  "en": "3 cards · 2 new people"
+ },
+ "取り込みを開く": {
+  "zh": "查看导入",
+  "en": "Open import"
+ },
+ "CFO Night の申込は 12/5 まで": {
+  "zh": "CFO Night 报名截至 12/5",
+  "en": "CFO Night sign-up closes 12/5"
+ },
+ "早割あと 2 日": {
+  "zh": "早鸟价还剩 2 天",
+  "en": "Early bird: 2 days left"
+ },
+ "第4回 交流会の参加者リストが公開されました": {
+  "zh": "第4回 交流会 参加者名单已公开",
+  "en": "第4回 交流会 attendee list is out"
+ },
+ "48 名 · 合う人 6": {
+  "zh": "48 人 · 合适的人 6",
+  "en": "48 people · 6 matches"
+ },
+ "松井 遥さんに伊藤さんを紹介できそうです": {
+  "zh": "可以把伊藤介绍给松井 遥",
+  "en": "You could introduce 伊藤 to 松井 遥"
+ },
+ "共通の関心：製造業の販路": {
+  "zh": "共同关注：制造业销售渠道",
+  "en": "Shared interest: manufacturing sales channels"
+ },
+ "山本 彩さんに資料を再送する期限です": {
+  "zh": "今天该给山本 彩 重发资料了",
+  "en": "Time to resend materials to 山本 彩"
+ },
+ "約束 · DD 資料": {
+  "zh": "约定 · DD 资料",
+  "en": "Promise · DD materials"
+ },
+ "対応済みにする": {
+  "zh": "标为已处理",
+  "en": "Mark as done"
+ },
+ "/ 12 件": {
+  "zh": "/ 12 条",
+  "en": "/ 12"
+ },
+ "オンライン · 14:00 から · 期限 · 今日 14:00": {
+  "zh": "线上 · 14:00 开始 · 截止 · 今天 14:00",
+  "en": "Online · from 14:00 · Due · today 14:00"
+ },
+ "この通知のもと": {
+  "zh": "通知来源",
+  "en": "Source"
+ },
+ "予定「高橋 美咲さんと面談」· Task カレンダー": {
+  "zh": "日程「与高橋 美咲 面谈」· Task 日历",
+  "en": "Event “Meeting with 高橋 美咲” · Task calendar"
+ },
+ "面談の準備を開く": {
+  "zh": "打开面谈准备",
+  "en": "Open meeting prep"
+ },
+ "通知の状態": {
+  "zh": "通知状态",
+  "en": "Notification status"
+ },
+ "通知の設定": {
+  "zh": "通知设置",
+  "en": "Notification settings"
+ },
+ "今日のプッシュ": {
+  "zh": "今日推送",
+  "en": "Push today"
+ },
+ "上限を超えた分は受信箱にだけ届きます": {
+  "zh": "超出上限的只发到收件箱",
+  "en": "Anything over the limit goes to your inbox only"
+ },
+ "静かな時間帯": {
+  "zh": "免打扰时段",
+  "en": "Quiet hours"
+ },
+ "22:00–8:00 · 面談前は例外": {
+  "zh": "22:00–8:00 · 面谈前除外",
+  "en": "22:00–8:00 · except before meetings"
+ },
+ "今週の内訳": {
+  "zh": "本周明细",
+  "en": "This week by type"
+ },
+ "今週 0 件": {
+  "zh": "本周 0 条",
+  "en": "0 this week"
+ },
+ "まだ届いていません": {
+  "zh": "还没有收到",
+  "en": "Nothing yet"
+ },
+ "検索": {
+  "zh": "搜索",
+  "en": "Search"
+ },
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network"
+ },
+ "主催": {
+  "zh": "主办",
+  "en": "Host"
+ },
+ "設定": {
+  "zh": "设置",
+  "en": "Settings"
+ },
+ "通知": {
+  "zh": "通知",
+  "en": "Notifications"
+ },
+ "高": {
+  "zh": "高",
+  "en": "高"
+ },
+ "伊": {
+  "zh": "伊",
+  "en": "伊"
+ },
+ "松": {
+  "zh": "松",
+  "en": "松"
+ },
+ "王": {
+  "zh": "王",
+  "en": "王"
+ },
+ "鈴": {
+  "zh": "鈴",
+  "en": "鈴"
+ },
+ "山": {
+  "zh": "山",
+  "en": "山"
+ },
+ "中": {
+  "zh": "中",
+  "en": "中"
+ },
+ "佐": {
+  "zh": "佐",
+  "en": "佐"
+ },
+ "林": {
+  "zh": "林",
+  "en": "林"
+ },
+ "昨日": {
+  "zh": "昨天",
+  "en": "Yesterday"
+ },
+ "今日": {
+  "zh": "今天",
+  "en": "Today"
+ },
+ "送信": {
+  "zh": "发送",
+  "en": "Send"
+ },
+ "すべて既読": {
+  "zh": "全部已读",
+  "en": "Mark all read"
+ },
+ "提案": {
+  "zh": "建议",
+  "en": "Suggestion"
+ },
+ "今週": {
+  "zh": "本周",
+  "en": "This week"
+ },
+ "通知の詳細": {
+  "zh": "通知详情",
+  "en": "Notification details"
+ },
+ "理由": {
+  "zh": "原因",
+  "en": "Why"
+ },
+ "履歴": {
+  "zh": "记录",
+  "en": "History"
+ }
+}

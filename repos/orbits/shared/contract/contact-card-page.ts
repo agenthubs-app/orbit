@@ -10,6 +10,7 @@ export type ContactCardMetKind = "event" | "referral" | "visit" | "other";
  * 人脈 (`addedAt`: the earlier of the contact's createdAt and LinkedIn connected-on), newest first. Ties: update time, id.
  */
 export type ContactCardSort = "recent" | "added";
+export type ContactCardInteractionChannel = "meeting" | "call" | "event" | "email" | "calendar" | "referral" | "note" | "other";
 
 /** Bounded list previews, not contact details or an offline contact replica. */
 export interface ContactCardDTO {
@@ -47,6 +48,11 @@ export interface ContactCardDTO {
   addedAt?: string | undefined;
   /** R11a: the latest recorded interaction (contact detail state), for 最終接点. */
   lastInteractionAt?: string | undefined;
+  /**
+   * 2026-11-30 新风格人脈「最終接点」的方式：最近一次往来的渠道（活动 / 邮件 / 日程 / 紹介），手动记录时取最新一条交流记录的方式
+   * （面談 meeting / 電話 call / イベント event / その他 other），都没有 = note。只在 GET /api/contacts/page（不进同步镜像）；未知值读作 note。
+   */
+  lastInteractionChannel?: ContactCardInteractionChannel | undefined;
   /** R11a: linked to an active plan goal. Only on GET /api/contacts/page (not in the sync mirror). */
   goalRelated?: boolean | undefined;
 }
@@ -75,6 +81,8 @@ export interface ContactCardSummaryDTO {
   densityCounts?: { 1: number; 2: number; 3: number } | undefined;
   /** R08 (R11): people added this calendar month. */
   addedThisMonth?: number | undefined;
+  /** 2026-11-30 新风格手机人脈主卡「毎月の追加」：近 12 个东京月（含本月）每月新增人数，键 `YYYY-MM`，没有人的月份不出现。 */
+  addedByMonth?: Record<string, number> | undefined;
   /**
    * R11a: the 人脈 tabs. Like the other facets, counted over every contact (not narrowed by the query,
    * filters or tab): goal-related people, and people with an open follow-up (shared/compute/follow-up-task.ts).

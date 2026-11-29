@@ -1,0 +1,242 @@
+{
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home"
+ },
+ "イベント": {
+  "zh": "活动",
+  "en": "Events"
+ },
+ "受信箱": {
+  "zh": "收件箱",
+  "en": "Inbox"
+ },
+ "高橋 美咲": {
+  "zh": "高橋 美咲",
+  "en": "高橋 美咲"
+ },
+ "投資・金融": {
+  "zh": "投资与金融",
+  "en": "Investment"
+ },
+ "連絡する": {
+  "zh": "联系",
+  "en": "Contact"
+ },
+ "根拠：": {
+  "zh": "依据：",
+  "en": "Based on: "
+ },
+ "当てはまる": {
+  "zh": "符合",
+  "en": "Fits"
+ },
+ "やりとり": {
+  "zh": "往来记录",
+  "en": "Interactions"
+ },
+ "プロフィール": {
+  "zh": "个人资料",
+  "en": "Profile"
+ },
+ "力になれること": {
+  "zh": "能提供",
+  "en": "Can help with"
+ },
+ "求めていること": {
+  "zh": "在寻找",
+  "en": "Looking for"
+ },
+ "青葉ベンチャーズ · パートナー": {
+  "zh": "青葉ベンチャーズ · 合伙人",
+  "en": "青葉ベンチャーズ · Partner"
+ },
+ "次の一手": {
+  "zh": "下一步",
+  "en": "Next step"
+ },
+ "下書きを作成": {
+  "zh": "写草稿",
+  "en": "Write draft"
+ },
+ "予定を追加": {
+  "zh": "添加日程",
+  "en": "Add to calendar"
+ },
+ "送信はしません · 送信はあなたが行います": {
+  "zh": "Orbit 不会代发 · 由你自己发送",
+  "en": "Orbit doesn't send it · you do"
+ },
+ "連絡先": {
+  "zh": "联系方式",
+  "en": "Contact info"
+ },
+ "メール": {
+  "zh": "邮件",
+  "en": "Email"
+ },
+ "コピー": {
+  "zh": "复制",
+  "en": "Copy"
+ },
+ "つながり方": {
+  "zh": "建立联系的方式",
+  "en": "How you connected"
+ },
+ "青葉ベンチャーズ · パートナー（VC）": {
+  "zh": "青葉ベンチャーズ · 合伙人（VC）",
+  "en": "青葉ベンチャーズ · Partner (VC)"
+ },
+ "第4回 中日创业交流会で": {
+  "zh": "相识于 第4回 中日创业交流会",
+  "en": "Met at 第4回 中日创业交流会"
+ },
+ "本人が入力 · 自動で更新": {
+  "zh": "本人填写 · 自动更新",
+  "en": "Self-reported · updates automatically"
+ },
+ "プラン Step 3": {
+  "zh": "计划 Step 3",
+  "en": "Plan Step 3"
+ },
+ "SaaS 投資": {
+  "zh": "SaaS 投资",
+  "en": "SaaS investing"
+ },
+ "紹介 2": {
+  "zh": "引荐 2",
+  "en": "Referrals 2"
+ },
+ "シリーズA の投資先を探していて、あなたのプラン「シリーズA で 3 億円を調達」の Step 3「投資家リスト」に合います。第4回の交流会で同じテーブルでした。": {
+  "zh": "对方在找 A 轮投资标的，正好对应你的计划「A 轮融资 3 亿日元」中的 Step 3「投资人名单」。第 4 届交流会上你们同桌。",
+  "en": "They're looking for Series A deals, which fits Step 3 “Investor list” of your plan “Raise ¥300M in Series A”. You sat at the same table at Meetup #4."
+ },
+ "プラン「シリーズA 資金調達」": {
+  "zh": "计划「A 轮融资」",
+  "en": "Plan “Series A fundraising”"
+ },
+ "メモ「6/21 交流会」": {
+  "zh": "笔记「6/21 交流会」",
+  "en": "Note “6/21 meetup”"
+ },
+ "交流を記録": {
+  "zh": "记录往来",
+  "en": "Log interaction"
+ },
+ "メール：資料のお礼": {
+  "zh": "邮件：道谢并发送资料",
+  "en": "Email: thanks and deck"
+ },
+ "ピッチ資料を送付。「DD は 10/20 までに」と返信あり。": {
+  "zh": "发送了路演资料。对方回复「DD 资料请在 10/20 前提供」。",
+  "en": "Sent the pitch deck. They replied: “DD materials by 10/20.”"
+ },
+ "オンライン面談 · 30 分": {
+  "zh": "线上会谈 · 30 分钟",
+  "en": "Online meeting · 30 min"
+ },
+ "シリーズA の進め方。製造業の PoC 実績を聞かれた。次は数字を持って再面談。": {
+  "zh": "聊了 A 轮怎么推进，对方问到制造业的 PoC 成果。下次带着数据再谈。",
+  "en": "How to run the Series A. They asked about manufacturing PoC results. Next: meet again with numbers."
+ },
+ "第4回 中日创业交流会で名刺交換": {
+  "zh": "在 第4回 中日创业交流会 交换名片",
+  "en": "Swapped cards at 第4回 中日创业交流会"
+ },
+ "同じテーブル（3 番）。SaaS の投資テーマについて話した。": {
+  "zh": "同在 3 号桌，聊了 SaaS 的投资方向。",
+  "en": "Same table (Table 3). Talked about SaaS investment themes."
+ },
+ "シード〜シリーズA の資金調達、SaaS の事業計画レビュー": {
+  "zh": "种子轮到 A 轮的融资、SaaS 商业计划评审",
+  "en": "Seed to Series A fundraising, SaaS business plan reviews"
+ },
+ "製造業 × SaaS のスタートアップ": {
+  "zh": "制造业 × SaaS 的创业公司",
+  "en": "Manufacturing × SaaS startups"
+ },
+ "会社 · 役職": {
+  "zh": "公司 · 职位",
+  "en": "Company · Title"
+ },
+ "DD 資料を送る（10/20 まで）": {
+  "zh": "发送 DD 资料（10/20 前）",
+  "en": "Send DD materials (by 10/20)"
+ },
+ "招待コード K7Q-29M · 2026/6/21": {
+  "zh": "邀请码 K7Q-29M · 2026/6/21",
+  "en": "Invite code K7Q-29M · 2026/6/21"
+ },
+ "共通の知人 · 松井 遥、伊藤 直子": {
+  "zh": "共同认识的人 · 松井 遥、伊藤 直子",
+  "en": "Mutual contacts · 松井 遥, 伊藤 直子"
+ },
+ "検索": {
+  "zh": "搜索",
+  "en": "Search"
+ },
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network"
+ },
+ "主催": {
+  "zh": "主办",
+  "en": "Host"
+ },
+ "設定": {
+  "zh": "设置",
+  "en": "Settings"
+ },
+ "高": {
+  "zh": "高",
+  "en": "高"
+ },
+ "なぜ高橋さんか": {
+  "zh": "为什么推荐高橋",
+  "en": "Why 高橋"
+ },
+ "名刺": {
+  "zh": "名片",
+  "en": "Business card"
+ },
+ "プランの「VC・投資家」に当てはまりそうです": {
+  "zh": "可能符合计划中的「VC / 投资人」",
+  "en": "Looks like a fit for “VCs & investors” in your plan"
+ },
+ "違う": {
+  "zh": "不符合",
+  "en": "Not a fit"
+ },
+ "編集": {
+  "zh": "编辑",
+  "en": "Edit"
+ },
+ "本人": {
+  "zh": "本人填写",
+  "en": "Self-reported"
+ },
+ "面談で約束 · あと 3 日": {
+  "zh": "会谈时约定 · 还剩 3 天",
+  "en": "Promised at a meeting · 3 days left"
+ },
+ "松": {
+  "zh": "松",
+  "en": "松"
+ },
+ "伊": {
+  "zh": "伊",
+  "en": "伊"
+ },
+ "求めている · 投資家": {
+  "zh": "在寻找 · 投资人",
+  "en": "Looking for · Investor"
+ },
+ "あなたが求めている「投資家」に当てはまります（SaaS · シリーズA）。第4回の交流会で同じテーブルでした。": {
+  "zh": "符合你在寻找的「投资人」（SaaS · A 轮）。第 4 回交流会同桌。",
+  "en": "Matches the \"investor\" you're looking for (SaaS · Series A). You shared a table at the 4th meetup."
+ },
+ "あなたの「求めていること」": {
+  "zh": "你的「在寻找」",
+  "en": "Your \"Looking for\""
+ }
+}
