@@ -51,7 +51,7 @@
   html .m3.mw .ad-lock .nt2 span { grid-column: 2 / -1; font-size: 14px; opacity: .92; }
   html .m3.mw .ad-nfc { width: 120px; height: 120px; margin: 6px auto 4px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, var(--acc-2) 0 34%, transparent 35%), radial-gradient(circle, transparent 0 52%, color-mix(in oklab, var(--acc-2) 55%, transparent) 53% 56%, transparent 57%), radial-gradient(circle, transparent 0 74%, color-mix(in oklab, var(--acc-2) 35%, transparent) 75% 78%, transparent 79%); }
   html .m3.mw .ad-nfc svg { width: 30px; height: 30px; color: var(--acc); }
-  html .m3.mw .ad-fix { position: sticky; top: 0; z-index: 3; background: color-mix(in oklab, var(--bg) 82%, transparent); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); margin: 0 -14px; padding: 0 14px; }
+  html .m3.mw .ad-fix { position: sticky; top: 0; z-index: 3; background: color-mix(in oklab, var(--pg) 88%, transparent); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); margin: 0 -14px; padding: 0 14px; }
 </style>
 </head>
 
@@ -63,7 +63,7 @@
     <p>11-30 定：App 直接用 Web 手机稿（本目录各页）作为设计依据，不另画一套；本页只写 ① 两端不同的规则 ② 只有 App 才有的画面。开发时以 Web 手机稿为准，下表的项目按系统惯例处理。</p>
     <table class="rules">
       <tr><th>项目</th><th>Web 手机稿</th><th>App</th></tr>
-      <tr><td>顶栏</td><td>不吸顶、不画底色，随内容滚走（11-23 定）</td><td><b>固定在顶部</b>（11-30 用户定）：滚动后底色 = 背景 82% + 毛玻璃 + 底边一条细线；未滚动时与 Web 一样透明</td></tr>
+      <tr><td>顶栏</td><td>不吸顶、不画底色，随内容滚走（11-23 定）</td><td><b>固定在顶部</b>（11-30 用户定）：滚动后底色 = 页面底色（与状态栏连成一片，不另起色块）88% + 毛玻璃 + 底边一条细线；未滚动时与 Web 一样透明</td></tr>
       <tr><td>安全区</td><td>浏览器处理</td><td>顶部状态栏 / 刘海、底部 Home 指示条留安全区；底部胶囊标签栏离底 = 安全区 + 8</td></tr>
       <tr><td>返回</td><td>‹ 文字返回</td><td>同样的 ‹ 文字返回 + iOS 左滑返回 / Android 系统返回键；原生页面推入动画</td></tr>
       <tr><td>底部面板</td><td>固定高度</td><td>原生可拖拽面板（同样的圆角、内边距 24、行缩进 12）；下拉关闭</td></tr>
@@ -138,7 +138,7 @@ const BOARDS = [
   ['NFC で名刺交換 · 近づける', '入口：人脈 ›「交換用 QR」右上「NFC」/ 会場モード（模型 A：双方都开着「交換」画面）。底部面板：主色同心圆插图 + 一句怎么做 + 一句前提；备选「QR で交換する」', nfcWait],
   ['NFC で名刺交換 · 完了', '入口：两台手机靠近后。触感反馈 + 面板换成 对方对象预览（Tag 人脈に追加）+「どこで会いましたか」（当天有活动时自动填活动名）+ 閉じる / ひとこと記録', nfcDone],
   ['オフライン · スキャンは続けられる', '入口：断网时。扫描 / 交流記録 / 下書き 照常可做：名单顶部一行「名刺 3 枚 · 読み取り待ち」，底部状态条「オフライン · 変更は接続後に同期されます」；接上后自动读取并消失', offline],
-  ['顶栏固定（App）', '11-30 用户定：App 的顶栏固定。滚动后壳层 + 页名一起固定在顶部，底色 = 背景 82% + 毛玻璃 + 底边细线；未滚动时透明，与 Web 手机稿一致（Web 仍不吸顶）', fixedTop],
+  ['顶栏固定（App）', '11-30 用户定：App 的顶栏固定。滚动后壳层 + 页名一起固定在顶部，底色 = 页面底色 88%（与状态栏同色、连成一片）+ 毛玻璃 + 底边细线；未滚动时透明，与 Web 手机稿一致（Web 仍不吸顶）', fixedTop],
 ];
 const render = () => {
   document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');
