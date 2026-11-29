@@ -132,7 +132,7 @@ render(body.data);
   - **用工具跑**：`cd repos/orbits && node scripts/visual/board-preflight.mjs --suite scripts/visual/views/<端>-<Sprint>.json --md <PLANNER 目录>/preflight-checklist.md`（或 `--design <文件> --board <标题>`）——自动查第 1 项（数字自洽）、第 3 项（缺 token / 近似但不等），列出第 2 项的数据来源清单和疑似无功能元素、第 5 项的宽度 / 主题 / 中途状态；结论贴进 PLANNER 预检表。用法见 `repos/orbits/scripts/visual/README-redesign.md`「画板预检工具」。
 - **边写边比**：每做完一个区块就跑一次 `--only <画面>` + `--style-diff`，按元素修到 0 差再做下一块；不要整页写完才第一次比。App 端字形与折行按决定表 §19 / §20 处理（`UiText` 已统一标点挤压，日文显式 Hiragino）。
 - **UI 对齐的默认流程**（**试行中，2026-10-12**；等 R05 和 Web 计划页两组的用时对比出来后转为定稿）。以后所有 UI 对齐、像素返工和功能 Sprint 的界面部分都按这个流程做：
-  - **照源码搬，不对着截图画**：Web 把画板的 DOM 结构和 CSS 数值直接照 `kit/ui.css`、`kit/kit.js` 和画板 HTML 源码搬进 CSS Modules（数值换成 token）；App 把 kit 里的数值一次性翻译成 token 和组件参数。
+  - **照源码搬，不对着截图画**：Web 把画板的 DOM 结构和 CSS 数值直接照 `../kit/ui.css`、`../kit/kit.js` 和画板 HTML 源码搬进 CSS Modules（数值换成 token）；App 把 kit 里的数值一次性翻译成 token 和组件参数。
   - **快慢两档**（`--only` + 设计稿缓存）：迭代时只跑当前画面的门禁（`--suite views/<端>-<Sprint>.json --only <画面>`，或 `--changed` 只跑和改动相关的画面）和相关测试；收口时各跑一次全量门禁（不带 `--only`）和两端全量测试。
   - **复核**：只重跑没通过的画面和改动过的画面，另抽查至少 20% 的已通过画面；先核对文字结论和超阈值带的裁剪图；抽查画面和摘要里标 ⚠ 缺块的才看整张 triptych，不能只看 raw。
   - **不阻塞**：子会话不用 AskUserQuestion 弹窗等人回答；需要拍板的事用 SendMessage 发给主会话，那个画面先跳过，接着做别的。

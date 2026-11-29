@@ -2,7 +2,7 @@
 
 **复核人：** 独立 AI 复核会话（没有参与写作），2026-10-11。
 **对象：** `add-and-invite/DESIGN.md`（版本 1）、`R12-add-cards-and-manual`、`R15-invite-codes`、`R16-import-and-completion` 的 `GOAL.md` / `PLANNER.md`，`README.md` 功能登记表新加的三行（`git diff -- docs/designs/redesign-2026-10/sprints/README.md`）。
-**依据：** `sprints/README.md`（RD 决定、通用规则 1–10、合回前总验收）、`HOW-TO-START-A-FEATURE-SPRINT.md`、`screen-ownership.md`（加人 6 行）、R08 契约 3 / 契约 4、样板 `plan-v2.2/DESIGN.md` 与 `plan-v2.2/REVIEW.md`；`IMPLEMENTATION-PLAN.md`（§1.3、D-10、D-11、D-13、D-25、附录 D）；设计稿 `b11-nav-v3`、`b9-import-plan-v2`、`b1-onboarding-cards`、`app`、`index`（关键句用 grep / Python 直接核对原文）；共享笔记 `add-invite-*.md`（只当线索）；现有代码 `repos/orbits`、`repos/orbit-app`（只读）。
+**依据：** `../../sprints/README.md`（RD 决定、通用规则 1–10、合回前总验收）、`HOW-TO-START-A-FEATURE-SPRINT.md`、`screen-ownership.md`（加人 6 行）、R08 契约 3 / 契约 4、样板 `plan-v2.2/DESIGN.md` 与 `plan-v2.2/REVIEW.md`；`../../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.md`（§1.3、D-10、D-11、D-13、D-25、附录 D）；设计稿 `b11-nav-v3`、`b9-import-plan-v2`、`b1-onboarding-cards`、`app`、`index`（关键句用 grep / Python 直接核对原文）；共享笔记 `add-invite-*.md`（只当线索）；现有代码 `repos/orbits`、`repos/orbit-app`（只读）。
 **说明：** 只读复核。除本文件外没有改任何文件；没有连数据库、没有起服务器、没有调用付费 AI、没有提交 git。
 
 ## 结论：有条件通过
@@ -27,7 +27,7 @@
 - **GitNexus（索引在 `5e1c385f`）与 §14 一致**：`getConfiguredIngestV2` CRITICAL 27 / 直接 9、`useCardBatch` CRITICAL 8 / 4、`createBusinessCardIngestRepository` HIGH 14 / 2、`findContactCandidate` HIGH 6 / 3、`mergeCardIntoContact` HIGH 7 / 2、`createLiveManualContactCreationService` HIGH 14 / 4、`createLiveBusinessCardContactWriteService` HIGH 5 / 4、`enqueuePlanMatchJob` LOW 8 / 2、`NetworkImport` LOW 1 / 1。§14 漏了 `normalizeOrbitAuthReturnPath`（CRITICAL 23 / 直接 8，见 M3）。
 - **说错的地方**（各条问题里细说）：`SourceTypeCode` 读取端（S1）、`confirmCard` 的副作用与锁（S2）、「v2 要求逐张确认」（S2，Web 早已自动导入）、「v2 没有面的概念」（M1）、`parentForPath` 回人脈（M2）、链接记录可直接加字段（M4）、「A、B 各在自己的 workspace」（M4）、每天一问写 `contact_detail_states`（M9）、R16「app.json」「multipart」（m8）。
 - **路由相容性**：`route-parity` 只扫 Web 的 `app/(app)/app/**/page.tsx`，`app/i/` 不在其中；根 `app/layout.tsx` 存在，`app/i/` 能独立渲染；`proxy.ts` 的 matcher 只有 `/app/:path*` 与 `/api/:path*`，`/i/**` 不经过登录前缀与引导门禁（但也不经过 `?lang=` 处理）；`audit:full-product` 扫整个 `app/`，所以 `/i` 两页会进审计计数（R15 已写）。两端加人新路径 Web / App 同名，不需要 `route-parity` 例外。
-- **设计稿核对**：用户 2026-10-07 原文「好友注册并填资料、选择共享项目后…双方推送告知」（`index.html`）；b9 接收方有「プロフィール（2 / 3）あなたのことを教えてください」；b11 A1 ② 相机有「表面 / 裏面；裏面任意，拍了会自动和上一张配对（同 b1）」；app.html「名前だけで保存。あとで名刺を撮ると統合されます」。这几处与 DESIGN 的出入见 M1、M3、M6。
+- **设计稿核对**：用户 2026-10-07 原文「好友注册并填资料、选择共享项目后…双方推送告知」（`../../archive/2026-10-07_v1-redesign/index.html`）；b9 接收方有「プロフィール（2 / 3）あなたのことを教えてください」；b11 A1 ② 相机有「表面 / 裏面；裏面任意，拍了会自动和上一张配对（同 b1）」；app.html「名前だけで保存。あとで名刺を撮ると統合されます」。这几处与 DESIGN 的出入见 M1、M3、M6。
 - **结构**：三个 PLANNER 都按 R22–R25 的顺序写（事实 → 上下文包 → 契约 → 范围 → 测试 → SC → 证据子表 → 执行顺序 → 失败与交接），粒度与 R22–R25 相当。
 
 ## 问题清单
@@ -149,7 +149,7 @@
 
 **m15 消息 App 的链接预览。** LINE / Slack / iMessage 粘贴链接时服务器会抓取 `/i/<code>`：页面标题和 OG 信息要不要带邀请人名字、这些抓取算不算预览次数，§6 写一句。
 
-**m16 「招待コード」与活动报名码同名。** web.html 活动空态「招待コードをお持ちですか？」和 App `register/[code]` 是活动报名码，与加人的招待コード同名（设计稿内部不一致第 19 条）。DESIGN 没提，建议在 §9 定一个区分（例如活动那边叫「参加コード」，交 R26）。
+**m16 「招待コード」与活动报名码同名。** ../../archive/2026-10-07_v1-redesign/web.html 活动空态「招待コードをお持ちですか？」和 App `register/[code]` 是活动报名码，与加人的招待コード同名（设计稿内部不一致第 19 条）。DESIGN 没提，建议在 §9 定一个区分（例如活动那边叫「参加コード」，交 R26）。
 
 ## 逐项核对
 
@@ -168,8 +168,8 @@
 
 **读过的文件**
 - 被复核：`add-and-invite/DESIGN.md`、R12 / R15 / R16 的 `GOAL.md` 与 `PLANNER.md`、`git diff -- docs/designs/redesign-2026-10/sprints/README.md`。
-- 依据：`sprints/README.md`、`HOW-TO-START-A-FEATURE-SPRINT.md`、`screen-ownership.md`、`plan-v2.2/REVIEW.md`（格式）、App `AGENTS.md` 热点文件表；共享笔记 `add-invite-design-extract.md`（第一、二、三部分）。
-- 设计稿：用 grep / Python 在 `index.html`、`app.html`、`b9-import-plan-v2.html`、`b11-nav-v3.html`、`b1-onboarding-cards.html` 里核对了用户决定原文、接收方「プロフィール 2/3」、表 / 裏配对、手入力文案。
+- 依据：`../../sprints/README.md`、`HOW-TO-START-A-FEATURE-SPRINT.md`、`screen-ownership.md`、`plan-v2.2/REVIEW.md`（格式）、App `AGENTS.md` 热点文件表；共享笔记 `add-invite-design-extract.md`（第一、二、三部分）。
+- 设计稿：用 grep / Python 在 `../../archive/2026-10-07_v1-redesign/index.html`、`../../archive/2026-10-07_v1-redesign/app.html`、`../../archive/2026-10-07_v1-redesign/b9-import-plan-v2.html`、`../../archive/2026-10-07_v1-redesign/b11-nav-v3.html`、`../../archive/2026-10-07_v1-redesign/b1-onboarding-cards.html` 里核对了用户决定原文、接收方「プロフィール 2/3」、表 / 裏配对、手入力文案。
 - 代码（只读）：orbits `features/acquisition/business-card-ingest-v2/{repository,contract}.ts`、`app/api/contact-drafts/business-card/batches/v2/handlers.ts`、`features/contacts/{business-card-contact-match,contact-write-contract}.ts`、`features/contacts/contact-actor-links/*`、`features/contacts/import/{types,dedupe}.ts`、`app/api/contacts/import/handlers.ts`、`app/api/contacts/{handler,page/handler}.ts`、`features/contacts/storage/{contact-list-postgres-reader,contact-live-record-provider}.ts`、`features/contacts/live-detail-service.ts`（片段）、`shared/contract/{business-card-batch,invite-codes,contact-completion,source,inbox-notifications,contacts}.ts`、`shared/api-schema/{contact-card-page,mobile-contacts-dashboard}.ts`、`shared/compute/relationship-values.ts`、`shared/storage/{live-record-store,live-database-config}.ts`、`features/redesign-contracts/handlers.ts`、`features/notifications/inbox-business-projections.ts`、`features/operations/maintenance/{heartbeat,configured-tasks}.ts`、`features/plans/migrations.ts`、`proxy.ts`、`features/auth/app-auth-routing.ts`、`app/(app)/app/account/{signup/page.tsx,auth-0918/use-account-auth.ts}`、`app/(app)/app/profile/{profile-onboarding-route-policy,profile-onboarding-navigation}.ts`、`app/(app)/app/contacts/{new/page.tsx,card-batch-0918/{use-card-batch,card-batch-model,card-batch-host}.ts(x)}`、`scripts/generate-full-product-functional-audit.mjs`（计数）；App `package.json`、`app.config.ts`、`app/_layout.tsx`、`app/(app)/_layout.tsx`、`app/contacts/**` 路由文件、`src/components/OrbitRouteAccessBoundary.tsx`、`src/view-models/{app-navigation,initial-route,events}.ts`、`src/screens/contacts/{ContactAcquisitionScreen,ContactsScreen,BusinessCardIngestStartScreen}.tsx`（片段）、`src/screens/events/EventDetailScreen.tsx`（片段）、`src/hooks/useContactCardPages.ts`、`tests/route-parity{,-exceptions}.ts`、`AGENTS.md`。
 
 **跑过的命令（都是只读）**

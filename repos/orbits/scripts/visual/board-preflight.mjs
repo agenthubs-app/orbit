@@ -13,11 +13,11 @@
 // 退出码：0 跑完（提示不算失败）；2 用法错误；3 画板找不到。
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { chromium } from "playwright";
-import { DESIGN_CACHE_DIR, listBoardsInPage, loadSuite, many, parseArgs, selectOnly } from "./redesign-pixel-lib.mjs";
+import { DESIGN_CACHE_DIR, listBoardsInPage, loadSuite, many, parseArgs, resolveDesignPath, selectOnly } from "./redesign-pixel-lib.mjs";
 import { checkConsistency, collectBoard, collectStyleValues, conflictingLabels, dataSourceItems, extractNumbers, findVariants, formatChecklist, formatTokenReport, loadTokenIndex, matchTokens, midStateHints, screenKey } from "./board-preflight-lib.mjs";
 
 const args = parseArgs(process.argv.slice(2));
@@ -49,12 +49,21 @@ if (!targets.length) {
   process.exit(2);
 }
 
+// 11-29：裸文件名经 design-paths.json 映射到按时期分好的子文件夹。
+for (const t of targets) t.design = resolveDesignPath(DESIGN_DIR, t.design);
 // --rev：临时目录 = 设计稿目录的符号链接副本，目标文件换成 git 里那一版。
 let designDir = DESIGN_DIR;
 if (args.rev) {
   designDir = mkdtempSync(join(tmpdir(), "board-preflight-"));
   for (const e of readdirSync(DESIGN_DIR)) symlinkSync(join(DESIGN_DIR, e), join(designDir, e));
   for (const file of new Set(targets.map((t) => t.design))) {
+    // 文件在子文件夹里时：把路径上的符号链接目录换成真目录（里面再链接原内容），免得改写到真设计稿。
+    const segs = file.split("/");
+    for (let k = 1; k < segs.length; k++) {
+      const dir = join(designDir, ...segs.slice(0, k));
+      const src = join(DESIGN_DIR, ...segs.slice(0, k));
+      if (lstatSync(dir).isSymbolicLink()) { rmSync(dir); mkdirSync(dir); for (const e of readdirSync(src)) symlinkSync(join(src, e), join(dir, e)); }
+    }
     const rel = relative(REPO_ROOT, join(DESIGN_DIR, file));
     const html = execFileSync("git", ["show", `${args.rev}:${rel}`], { cwd: REPO_ROOT, maxBuffer: 64 << 20 });
     execFileSync("rm", [join(designDir, file)]);
@@ -105,7 +114,8 @@ for (const [file, ts] of byFile) {
 
 // ---------- 状态与断点：扫所有设计稿的画板清单（按文件内容哈希缓存） ----------
 async function allBoards() {
-  const files = readdirSync(designDir).filter((f) => f.endsWith(".html"));
+  // 11-29：设计稿按时期分了子文件夹，递归列出（从真目录列，读取走 designDir 以兼容 --rev）。
+  const files = readdirSync(DESIGN_DIR, { recursive: true }).map(String).filter((f) => f.endsWith(".html") && !/^(dist|tools|sprints|landing|proposal-assets|kit)\//.test(f));
   const out = [];
   mkdirSync(DESIGN_CACHE_DIR, { recursive: true });
   for (const f of files) {

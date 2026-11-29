@@ -19,6 +19,6 @@
 
 ## 怎么验收
 
-先核实 R20a 已完成并进入 D 线基线，再做本机契约、服务、离线和两端操作链。旧笔记 payload 往返不变；活动 mention 按 `entityType` 分支严验，App 响应宽进；共享与 App 离线 strict schema 一起只加不改地放宽，`contactId` 改可选的破坏性变更登记在 `BREAKING.md`。画板以 app.html #26、web.html #19、b11 #36、b5 #46 / #49–51 的非 AI、非录音部分为准；b5 #52 作废不进 Web 门禁。缺 Web 1024 / 390 / 深色画板按 R20a「设计稿无」规则留截图和交接。组件库 R31a / R31b 合入后跑像素门禁；两端全量测试与独立复核零新增失败。不连 Neon 或生产，不部署。
+先核实 R20a 已完成并进入 D 线基线，再做本机契约、服务、离线和两端操作链。旧笔记 payload 往返不变；活动 mention 按 `entityType` 分支严验，App 响应宽进；共享与 App 离线 strict schema 一起只加不改地放宽，`contactId` 改可选的破坏性变更登记在 `BREAKING.md`。画板以 ../../archive/2026-10-07_v1-redesign/app.html #26、web.html #19、b11 #36、b5 #46 / #49–51 的非 AI、非录音部分为准；b5 #52 作废不进 Web 门禁。缺 Web 1024 / 390 / 深色画板按 R20a「设计稿无」规则留截图和交接。组件库 R31a / R31b 合入后跑像素门禁；两端全量测试与独立复核零新增失败。不连 Neon 或生产，不部署。
 
 逐项验收、边界与交接见 [PLANNER.md](PLANNER.md)。本页是目标，不代表已实现；状态以 [Sprint 登记表](../README.md#功能登记表) 和本 Sprint 的 REPORT 为准。

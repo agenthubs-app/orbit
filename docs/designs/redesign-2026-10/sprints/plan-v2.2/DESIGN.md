@@ -2,9 +2,9 @@
 
 **版本 2（2026-10-10，执行人：小雨（甲）；文档阶段，未改代码）。** 版本 2 = 按独立复核（[REVIEW.md](REVIEW.md)）S1、M1–M11、m1–m16 修订。 本文是 R22–R25 四个功能 Sprint 的共同依据：说清这个功能为什么这样设计、数据怎么放、分数怎么算、每一次 AI 调用的规矩，以及和乙负责的 Sprint 之间的接口。四个 Sprint 的 `GOAL.md` / `PLANNER.md` 只写各自的范围和验收，不重复本文。
 
-- 设计稿：`b10-plan-example.html`（生成流程 ①–⑧ 与规范板）、`b4-plan-iorbit.html`（記録と加点、人物タイプ詳細、見直し、配額、達成、目標切替）、`app.html` / `web.html` 的 Task › プラン 与人物タイプ詳細、`index.html`「待確認項決定」、`b9-import-plan-v2.html`（招待后「AI 推测符合人物类型 → 虚线确认」）、`b8-responsive.html`「2 · Task › プラン」（Web 1024 / 390 的版式）。
+- 设计稿：`../../archive/2026-10-07_v1-redesign/b10-plan-example.html`（生成流程 ①–⑧ 与规范板）、`../../archive/2026-10-07_v1-redesign/b4-plan-iorbit.html`（記録と加点、人物タイプ詳細、見直し、配額、達成、目標切替）、`../../archive/2026-10-07_v1-redesign/app.html` / `../../archive/2026-10-07_v1-redesign/web.html` 的 Task › プラン 与人物タイプ詳細、`../../archive/2026-10-07_v1-redesign/index.html`「待確認項決定」、`../../archive/2026-10-07_v1-redesign/b9-import-plan-v2.html`（招待后「AI 推测符合人物类型 → 虚线确认」）、`../../archive/2026-10-07_v1-redesign/b8-responsive.html`「2 · Task › プラン」（Web 1024 / 390 的版式）。
 - 设计稿用语：「下书」= AI 先填好、等用户确认的草稿；「斜纹」= 跳过得来的满额分在构成条上的斜线花纹；「豆沙」= 设计系统里提示「需要留意」的暗粉色（超额分、空き、可能变了的前提）。
-- 旧方案：`IMPLEMENTATION-PLAN.md` §1.7、D-02/02b/03/03b/03c/04/05/06/09、P3、附录 A、§5 Q4/Q6/Q7。**本文与它冲突的地方以本文为准**，冲突点逐条写在 §9「自定决定」里，附理由和对标做法。
+- 旧方案：`../../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.md` §1.7、D-02/02b/03/03b/03c/04/05/06/09、P3、附录 A、§5 Q4/Q6/Q7。**本文与它冲突的地方以本文为准**，冲突点逐条写在 §9「自定决定」里，附理由和对标做法。
 - 已定的产品决定：Q4「该用 AI 的都用 AI，真实调用逐项授权」；Q6「这期不做付费，所有人按 Free 限额，付费入口隐藏」；Q7「业界现状库由 Claude 撰写、独立审核」；邮件和消息只做到草稿；契约「宽进严出」（README 通用规则 10），App 未正式发布，契约可以直接改（走 `BREAKING.md`）；人脉分析 grill D44「计划阶段与目标不自动改写、旧模板计划不自动重写」。
 
 ## 1. 为什么要重做，重做成什么样
@@ -46,7 +46,7 @@
 
 ## 2. 用户流程（逐屏）
 
-画面编号对应 b10 / b4 / app.html / web.html 的画板；括号里是负责的 Sprint。
+画面编号对应 b10 / b4 / ../../archive/2026-10-07_v1-redesign/app.html / ../../archive/2026-10-07_v1-redesign/web.html 的画板；括号里是负责的 Sprint。
 
 ### 2.1 定目标（R23）
 
@@ -383,7 +383,7 @@ reallocate(input: { slots: …; change: …; templateOrder: … }): { slots: …
 | 以前のプラン（v1 只读） | Task › プラン 段内卡 + `/app/plans/legacy/[planId]` | 段内卡 + `app/plans/legacy/[planId].tsx` | R25 |
 
 - **两端路径完全相同**：Web `app/(app)/app/plans/**/page.tsx` 与 App `app/plans/**.tsx` 一一对应（同样的段名和参数名），App 的 `route-parity` 测试按同一路径比对，不需要例外。Web 前缀 `/app/plans/**`（新，`ORBIT_PRIVATE_APP_PREFIXES` 登记；`shellNavKeyFor` → Task）。不用 `/app/tasks/plan/**`，避免和 `/app/tasks/[id]` 混淆；不用 `/app/agent/plan/**`，那是 R25 要删的旧地址。
-- **版式**：Web 1440 按 web.html / b10 / b4；1024 与 390 按 b8「2 · Task › プラン」（见 §2.5）；生成流程、人物类型详情在 1024 / 390 没有专门画板，按 b8 的通用断点规则（1024 右栏收成抽屉、390 单列）。截图对照页里 1024 / 390 的左列用 b8 画板，没有画板的写「按断点规则」。
+- **版式**：Web 1440 按 ../../archive/2026-10-07_v1-redesign/web.html / b10 / b4；1024 与 390 按 b8「2 · Task › プラン」（见 §2.5）；生成流程、人物类型详情在 1024 / 390 没有专门画板，按 b8 的通用断点规则（1024 右栏收成抽屉、390 单列）。截图对照页里 1024 / 390 的左列用 b8 画板，没有画板的写「按断点规则」。
 - App 新路由走 HOW-TO §7 的 4 处登记；`parentForPath` 全部回到 Task（`seg=plan`）；全部 `online-only`（生成和计分都要联网；Task › プラン 段离线时显示「オフラインでは見られません」）。
 - 组件只用 R04 / R06 组件库（AI 类的确认卡、Toast、BottomSheet / Drawer、States）；业务组件（构成条、分数大数字、人物类型卡、差分卡、前提卡、配点表）由 R23 / R24 在各自目录新建，两端规格同源（b10 / b4）。
 - 演示世界：R22 把 `DEMO_PLAN` 改成 v2 形状（`goalKind` 用 6 类之一；人物类型带配点、人数、跳过；イベント枠），引导示例模式的计划概要读它（`sample: true`，写操作拦截）。

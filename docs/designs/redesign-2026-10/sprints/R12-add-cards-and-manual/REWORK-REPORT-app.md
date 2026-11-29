@@ -13,7 +13,7 @@
 
 ## 2. 门禁总表
 
-清单 `repos/orbits/scripts/visual/views/app-add-R12.json`；证据 `~/orbit-sprint-evidence/redesign/R12/rework-02/`（`tools/shot.sh <id> <light|dark> <目录>` 手点到状态后单张比）。每张最多 3 轮。
+清单 `repos/orbits/scripts/visual/views/app-add-R12.json`；证据 `~/orbit-sprint-evidence/redesign/R12/rework-02/`（`../../tools/shot.sh <id> <light|dark> <目录>` 手点到状态后单张比）。每张最多 3 轮。
 
 | 画面 | 画板 | raw 浅 / 深 | 剩下的 |
 |---|---|---|---|
@@ -35,7 +35,7 @@
 
 ## 3. 做了什么
 
-- **手入力**：kit 页边距 `KIT_PAGE_INSET`（抵 AppScreen 多出的上 12 / 左右 2，乙改壳后删）、顶栏副标题、「保存」照 kit 34 高向右溢出（`KitHeadAction`）、📇 字宽、出会った場所 chip 间距 6、メモ多行首行位置；会社候补选中即收起、精确同名不再出「新しく登録」；重複 sheet 各行一行省略；**保存后改为 #18「保存したあと」页**（情報を濃くする 三行、保存先；toast 带浓度 ●●○；「情報が少ない人」只在 ●○○ 时提，照 app.html 的定义）。
+- **手入力**：kit 页边距 `KIT_PAGE_INSET`（抵 AppScreen 多出的上 12 / 左右 2，乙改壳后删）、顶栏副标题、「保存」照 kit 34 高向右溢出（`KitHeadAction`）、📇 字宽、出会った場所 chip 间距 6、メモ多行首行位置；会社候补选中即收起、精确同名不再出「新しく登録」；重複 sheet 各行一行省略；**保存后改为 #18「保存したあと」页**（情報を濃くする 三行、保存先；toast 带浓度 ●●○；「情報が少ない人」只在 ●○○ 时提，照 ../../archive/2026-10-07_v1-redesign/app.html 的定义）。
 - **名刺批次**：`scan-kit.tsx`（缩略卡、✓ / !、转圈、带圆钮渐变条、行、底部固定按钮区 `KitFoot`、三格大数字、浓度条、错误卡 `KitErrCard`）；读取中（排队合并为「残り N枚」、底部等待按钮）；完成（🎉、三格、浓度、次にやるといいこと，顶栏只有右侧 ✕）；衔接页 → 统一まとめて確認（`UnifiedReviewApp.tsx`，与 Web `UnifiedReview` 同语义，R16 共用）→ 读不出 sheet；N11 / 期限切れ / 取り消し 用错误卡。
 - **はじめての方へ**：相机框示例名刺、コツ 2×2、撮ったあと 三步、隐私卡，底部 カメラを開く / 写真から選ぶ · 次回から表示しない；N10 青绿提示条。
 - **下書き**：N08b 版式、N09 文案带人名、N12 对话框。

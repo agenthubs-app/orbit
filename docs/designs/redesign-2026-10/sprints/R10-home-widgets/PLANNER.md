@@ -28,14 +28,14 @@
 | 首页专用读模型 | 可新建服务端 `features/home/**` 或 `app/api/home/guide-progress/**` 的只读聚合，以及 App 对应 schema / 页面副本；真实三步进度的共用纯投影优先放 `shared/compute/guide-real-progress.ts`，R10 / R28 谁先开工谁创建并单独提交里程碑，另一方只 import。已存在域的 API 只调用，不改 B 线 contacts / inbox、C 线引导页面、甲的 plans / events、D 线 R20 的写规则。 |
 | 工具与门禁清单 | 新建 `repos/orbits/scripts/visual/views/{web,app}-R10.json`、`attribution-redesign-R10.json`、本目录 REPORT / 预检；不改比较工具或 kit。 |
 
-**不许碰，必要时写 REPORT「请求」给 owner：** A 线 `src/components/ui/**`、Web `orbit-2026/ui/**`、`shared/design/**`、`kit/**` 与 visual 工具；B 线 R11a 的 `features/contacts/**`、`orbit-2026/network/**`、`ContactDrawer` 本体，R13 / R14 的 `features/notifications/**` / inbox 来源、推送；C 线 R28 的引导页面与现有 `features/guide/**`（共用纯投影只按上表的新文件里程碑创建，不改已有读取器）；甲的 `features/plans/**`、`features/events/**`、加人 `CompletionQuestionCard` / `TodayQuestionCard`；E 线 iOrbit 页与会话数据。R10-05 的旧 `home/orbit-real-home.tsx` 含 E 线 `/app/agent` 的 `AgentDock`（事实 10），只允许在 E 线释放该文件后做定位所需的最小变更并交接；未释放时先做其他 SC、发精确请求，不列为 D 线独占文件。App `src/data/sync/**` 与服务端 `features/sync/domain-registry.ts` 不为布局新增同步域；若 `todo/page` 离线页副本缺登记，交 R20a 归属方补，不在 R10 偷改任务数据规则。
+**不许碰，必要时写 REPORT「请求」给 owner：** A 线 `src/components/ui/**`、Web `orbit-2026/ui/**`、`shared/design/**`、`../../kit/**` 与 visual 工具；B 线 R11a 的 `features/contacts/**`、`orbit-2026/network/**`、`ContactDrawer` 本体，R13 / R14 的 `features/notifications/**` / inbox 来源、推送；C 线 R28 的引导页面与现有 `features/guide/**`（共用纯投影只按上表的新文件里程碑创建，不改已有读取器）；甲的 `features/plans/**`、`features/events/**`、加人 `CompletionQuestionCard` / `TodayQuestionCard`；E 线 iOrbit 页与会话数据。R10-05 的旧 `home/orbit-real-home.tsx` 含 E 线 `/app/agent` 的 `AgentDock`（事实 10），只允许在 E 线释放该文件后做定位所需的最小变更并交接；未释放时先做其他 SC、发精确请求，不列为 D 线独占文件。App `src/data/sync/**` 与服务端 `features/sync/domain-registry.ts` 不为布局新增同步域；若 `todo/page` 离线页副本缺登记，交 R20a 归属方补，不在 R10 偷改任务数据规则。
 
 ## 2. 主会话代定（RD-33 已采纳；按优先级决策）
 
 | # | 主会话定案口径与理由 | 验证 / 转出 |
 | --- | --- | --- |
-| D10-1 默认布局与画板冲突 | **无记录 / `NOT_IMPLEMENTED` 的五张默认卡按 app.html / web.html 顺序显示：today、planScore、nextEvent、network、secretary。** 当前 `DEFAULT_HOME_LAYOUT` 的 App 多 memo、Web 多 week / eventPick（事实 3），这三块应在组件库而非首次首页；R10 更新共享默认常量与演示 fixture，并通过契约同步。已有用户记录按其布局展示，绝不因改默认而覆盖。以定稿首页与「组件库」区分为准。 | SC-02 / 03 / 11；快照与两端首开截图。 |
-| D10-2 Web 跨列冲突 | web.html 初始五卡用 12 列的 **5 / 4 / 3 / 5 / 7**，b11 Web 编辑弹层说小 4 列、中 8 列；契约只存 `s/m`。初始未编辑布局使用画板的展示预设，用户首次实际排序或改尺寸后按小 4 / 中 8 排；不把跨列值写进 D-01。**首次仅进入编辑、尚未排序或改尺寸时，五卡位置与尺寸不得跳变；点「完了」后仍不跳变。** 第一次实际改动后的重排另测并按对应编辑板验收。给 `revision=0` 默认、首次进入 / 退出编辑、已保存布局分别回归。 | SC-03 / 15；web.html #0–#3 与 b11 #25 两组都比，附前后布局测量。 |
+| D10-1 默认布局与画板冲突 | **无记录 / `NOT_IMPLEMENTED` 的五张默认卡按 ../../archive/2026-10-07_v1-redesign/app.html / ../../archive/2026-10-07_v1-redesign/web.html 顺序显示：today、planScore、nextEvent、network、secretary。** 当前 `DEFAULT_HOME_LAYOUT` 的 App 多 memo、Web 多 week / eventPick（事实 3），这三块应在组件库而非首次首页；R10 更新共享默认常量与演示 fixture，并通过契约同步。已有用户记录按其布局展示，绝不因改默认而覆盖。以定稿首页与「组件库」区分为准。 | SC-02 / 03 / 11；快照与两端首开截图。 |
+| D10-2 Web 跨列冲突 | ../../archive/2026-10-07_v1-redesign/web.html 初始五卡用 12 列的 **5 / 4 / 3 / 5 / 7**，b11 Web 编辑弹层说小 4 列、中 8 列；契约只存 `s/m`。初始未编辑布局使用画板的展示预设，用户首次实际排序或改尺寸后按小 4 / 中 8 排；不把跨列值写进 D-01。**首次仅进入编辑、尚未排序或改尺寸时，五卡位置与尺寸不得跳变；点「完了」后仍不跳变。** 第一次实际改动后的重排另测并按对应编辑板验收。给 `revision=0` 默认、首次进入 / 退出编辑、已保存布局分别回归。 | SC-03 / 15；web.html #0–#3 与 b11 #25 两组都比，附前后布局测量。 |
 | D10-3 计划负数 | `score.todayDelta` 是可为负的整数；`-10` / `−10` 按 N13 字形呈现，绝不拼成「+−10」，不把负数截为 0。**N13-A / N13-W 画的是计划概要，不是首页卡**；首页负数态做行为测试并附截图，标「设计稿无」，不冒称过 N13 整屏门禁。 | SC-07 / 15。 |
 | D10-4 秘書与邮件 | R13 先交来源契约时接 `event_deadline` / `event_prep` / `event_pick` 合法条目；未交时本机 mock / 设计 fixture 显示带「サンプル」演示，live 显示真实空态或隐藏该来源，绝不写演示记录进库。Q5 首期不做 Gmail 正文 / メール要約：画板有邮件行时由主会话按已定 Q5 改稿后进门禁；R10 不新开 OAuth scope 或付费 AI。 | SC-10 / 15；R13 交接未到时列依赖重比。 |
 | D10-5 三步引导 | `guideState.currentStep` 是停留位置，**不是已完成几步**（事实 8）。`readGuideStatusForActor` 在示例开关关闭时直接返回 null，**不得作为首页进度源**。R10 / R28 共用独立于该开关的真实进度投影：取同一 actor 的已确认联系人、relationshipGoal、生效计划及 guideState v2 的 `step1Skipped` / `completedAt` / `grandfathered`，按既有三步纯规则推导 `completed / nextStep / steps`；完成闩锁与老用户规则保持，任一必要来源失败时不显示假 0/3。共用计算优先新建 `shared/compute/guide-real-progress.ts`；R10 / R28 **谁先开工谁创建并单独提交里程碑，另一方 import**。R10 的 `GET /api/home/guide-progress` 只读适配该投影，不输出 `inDemo`、不依赖示例开关；R28 拥有引导页本体。 | SC-12；独立里程碑 SHA、开关开 / 关同数据结果、完成闩锁 / 老用户 / 失败测试，交 R28。 |
@@ -101,7 +101,7 @@
 | 秘書から | R13 的秘书来源契约过滤合法 `event_deadline/event_prep/event_pick`，显示最多画板行数、未读和目标 `href`；完整列表进受信箱「秘書」。 | R13 未交时 mock 中用 demo-world 合成人事物并标 `sample:true`；live 不显示不存在的邮件 / 提醒；未知 sourceKind 跳过整条（规则 10），失败只降级卡片。 |
 | 库：判断待ち / 今週 / イベント推薦 / メモ | 分别复用 R20a `todo/page`、`schedule-items`、`recommendations/events`、R20b `notes` 读模型。 | 未加进布局不额外请求；加后无数据有各自空态。判断待ち不做新写命令，事件推荐读真实 `valueScore`，メモ 点击 Task › メモ。契约 key `deadline` 暂不在无板的库里公开。 |
 | 三步空态 / 🔔 | 三步用 §2 D10-5 的真实进度投影，共用纯计算与 R10 只读适配均不依赖示例开关；铃铛用 `/api/inbox/summary` 的消息 / 通知未读和壳现有 dot 规则。 | 完成闩锁 / 老用户规则生效；进度来源失败不猜 0/3。铃铛只画红点不画数字，点入 R13 受信箱；入口未交时用既有路由，不在首页实现收件箱。 |
-| Web「次の一手」 | 从已有 Today / plan / schedule / 秘書可执行目标投影至多三张建议，同一 target 不重复；最近会话只用 E 线现有可读摘要。计数 = 实际可见建议数。 | 没有数据按 web.html 空态；不调 `POST ...signals?view=home` 或付费 AI 生成建议；`ShellPage` slot 先在页面读好值，再传壳。E 线会话摘要未交就不造 🕘 行，登记依赖。 |
+| Web「次の一手」 | 从已有 Today / plan / schedule / 秘書可执行目标投影至多三张建议，同一 target 不重复；最近会话只用 E 线现有可读摘要。计数 = 实际可见建议数。 | 没有数据按 ../../archive/2026-10-07_v1-redesign/web.html 空态；不调 `POST ...signals?view=home` 或付费 AI 生成建议；`ShellPage` slot 先在页面读好值，再传壳。E 线会话摘要未交就不造 🕘 行，登记依赖。 |
 
 ## 6. 交互、路由与旧屏清理
 
@@ -116,14 +116,14 @@
 
 | 屏幕 ID（清单建议） | 画板 `--design` + `--board-index` | 操作链 / 用途 |
 | --- | --- | --- |
-| A-R10-01 / 02 / 03 / 03S | `app.html` #0 / #1 / #2 / #3 | 新用户三步、少量、较多、滚动后；App 390×844 浅。 |
-| A-R10-04 / 05 | `app.html` #4 / #5 | 首页编辑、点「ウィジェットを追加」打开 sheet；浅。 |
-| A-R10-03D | `app.html` #33 | 首页较多深色。 |
-| A-R10-06～10 | `b11-nav-v3.html` #20 / #21 / #22 / #23 / #24 | 长按 → 菜单、拖动占位、移除 Toast / 元に戻す、按类搜索库、选小中；#48 是 #21 的深色。 |
-| W-R10-01 / 02 / 03 / 04 | `web.html` #0 / #1 / #2 / #3 | 1440 空 / 少 / 多 / 编辑，浅；#21 是多数据深色 W-R10-03D。 |
-| W-R10-05 | `b11-nav-v3.html` #25 | 1440 Web 编辑拖动、大小弹层、右栏组件库。 |
-| W-R10-06 / 07 | `b12-missing-states.html` #86–#87 N07、#88–#89 N07b | 1024 浅深：标题区次の一手按钮 → 点击 → 380 抽屉（R10-02）。旧 b6 1024 抽屉板不进门禁。 |
-| A/W-R10-N13-reference | `b12-missing-states.html` #218–#219 N13-A、#222–#223 N13-W | 这是 **Task › プラン 概要**负「今日 −10」参考板；R10 首页卡只借符号口径，不把该整屏算首页门禁。 |
+| A-R10-01 / 02 / 03 / 03S | `../../archive/2026-10-07_v1-redesign/app.html` #0 / #1 / #2 / #3 | 新用户三步、少量、较多、滚动后；App 390×844 浅。 |
+| A-R10-04 / 05 | `../../archive/2026-10-07_v1-redesign/app.html` #4 / #5 | 首页编辑、点「ウィジェットを追加」打开 sheet；浅。 |
+| A-R10-03D | `../../archive/2026-10-07_v1-redesign/app.html` #33 | 首页较多深色。 |
+| A-R10-06～10 | `../../archive/2026-10-07_v1-redesign/b11-nav-v3.html` #20 / #21 / #22 / #23 / #24 | 长按 → 菜单、拖动占位、移除 Toast / 元に戻す、按类搜索库、选小中；#48 是 #21 的深色。 |
+| W-R10-01 / 02 / 03 / 04 | `../../archive/2026-10-07_v1-redesign/web.html` #0 / #1 / #2 / #3 | 1440 空 / 少 / 多 / 编辑，浅；#21 是多数据深色 W-R10-03D。 |
+| W-R10-05 | `../../archive/2026-10-07_v1-redesign/b11-nav-v3.html` #25 | 1440 Web 编辑拖动、大小弹层、右栏组件库。 |
+| W-R10-06 / 07 | `../../archive/2026-10-07_v1-redesign/b12-missing-states.html` #86–#87 N07、#88–#89 N07b | 1024 浅深：标题区次の一手按钮 → 点击 → 380 抽屉（R10-02）。旧 b6 1024 抽屉板不进门禁。 |
+| A/W-R10-N13-reference | `../../archive/2026-10-07_v1-redesign/b12-missing-states.html` #218–#219 N13-A、#222–#223 N13-W | 这是 **Task › プラン 概要**负「今日 −10」参考板；R10 首页卡只借符号口径，不把该整屏算首页门禁。 |
 
 **设计稿无，截图但不进像素门禁：** 首页 Web 390、Web 1024 的空 / 少 / 多 / 编辑正文（N07 只覆盖 1024 标题与抽屉）、App 空 / 少 / 编辑等没有独立深色板的组合；布局 409、离线 / 加载 / 单块失败、首页负数与 R13 尚未交付的 live 秘書空态。依 b8 #15 断点、已有浅色结构与 token 做响应式和深色；REPORT 列每张截图与无板原因，向主会话给补画 / 重比请求。A-R05-12「編集 → 近日公開」是过渡态，R10 完成后退役，不进新门禁。
 
@@ -131,8 +131,8 @@
 
 | 画板组 | token / 自洽 / 数据来源结论 | 执行前要处理 |
 | --- | --- | --- |
-| `app.html` #0–#5、#33 | #0 57 值中 7 缺 token；#1 66/9；#2/#3/#33 68/9；#4 编辑 71 值中 1 近似 + 10 缺；#5 库 78 值中 2 近似 + 10 缺。抽查各板疑似数字不自洽 **0**、无功能 **0**；#5 是 sheet 打开中途态。 | 编辑板 `minus` 行高 1 vs token 1.05；手机画框外壳的 54px 圆角 / island / shadow 属系统装饰，按规则 13 排除；业务位置的非 token 值须逐项核对 kit，不能近似抄写。 |
-| `web.html` #0–#3、#21 | #0 54 值中 2 缺；#1 66/4；#2/#21 67/3；#3 72 值中 2 近似 + 4 缺。抽查各板疑似不自洽 **0**、无功能 **0**。 | #3 `span.sz` 行高 1.45 vs `--lh-body` 1.5、`minus` 1 vs 1.05，先核 kit；Web 外画框 shadow 不进产品。 |
+| `../../archive/2026-10-07_v1-redesign/app.html` #0–#5、#33 | #0 57 值中 7 缺 token；#1 66/9；#2/#3/#33 68/9；#4 编辑 71 值中 1 近似 + 10 缺；#5 库 78 值中 2 近似 + 10 缺。抽查各板疑似数字不自洽 **0**、无功能 **0**；#5 是 sheet 打开中途态。 | 编辑板 `minus` 行高 1 vs token 1.05；手机画框外壳的 54px 圆角 / island / shadow 属系统装饰，按规则 13 排除；业务位置的非 token 值须逐项核对 kit，不能近似抄写。 |
+| `../../archive/2026-10-07_v1-redesign/web.html` #0–#3、#21 | #0 54 值中 2 缺；#1 66/4；#2/#21 67/3；#3 72 值中 2 近似 + 4 缺。抽查各板疑似不自洽 **0**、无功能 **0**。 | #3 `span.sz` 行高 1.45 vs `--lh-body` 1.5、`minus` 1 vs 1.05，先核 kit；Web 外画框 shadow 不进产品。 |
 | `b11` #20–#25、#48 | #20 75 值中 11 缺；#21 72 中 1 近似 + 11 缺；#22 71 中 2 近似 + 8 缺；#23 84 中 2 近似 + 11 缺；#24 79 中 1 近似 + 10 缺；#25 73 中 2 近似 + 4 缺。#20–#25 抽查不自洽 **0**；#22 Toast，#23/#24 sheet 为中途态。 | #23 唯一疑似无功能是「ウィジェットを検索」自由输入，按 §6 本地过滤真实组件 key / 文案。拖动占位、撤销、选尺寸要用操作链进入，不能静态替身冒充功能。 |
 | `b12` #86/#88/#218/#222 | N07 68 值中 4 缺；N07b 74 中 1 近似 + 4 缺；N13-A 74 中 8 缺，N13-W 80 中 1 近似 + 5 缺；本组各板自洽报警 **0**。N07b 抽屉打开中途态。 | 不同画板「会いたい人」6 / 14 / 9 等是不同数据状态，不能同一 fixture 内矛盾；N13 的装饰 emoji 不算未实现动作。 |
 

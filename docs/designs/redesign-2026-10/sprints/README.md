@@ -2,7 +2,7 @@
 
 **运行状态：ACTIVE（2026-10-09）。** 本目录管理 Orbit 2026-10 改版的全部 Sprint，统一用 `R` 编号。每个 Sprint 同时涉及后端、Web（`repos/orbits`）和 App（`repos/orbit-app`），所以不再分别放进两端的 `docs/sprints/`；两端登记表各有一行指向这里。
 
-- 设计依据：本目录上一级的设计稿（`index.html`「待確認項決定」、`01-system.html`、`b11-nav-v3.html`、`kit/`）和 [`IMPLEMENTATION-PLAN.md`](../IMPLEMENTATION-PLAN.md)。**两者与本目录冲突时，以本目录「用户决定」表为准。**
+- 设计依据：本目录上一级的设计稿（`../archive/2026-10-07_v1-redesign/index.html`「待確認項決定」、`../archive/2026-10-07_v1-redesign/01-system.html`、`../archive/2026-10-07_v1-redesign/b11-nav-v3.html`、`../kit/`）和 [`../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.md`](../IMPLEMENTATION-PLAN.md)。**两者与本目录冲突时，以本目录「用户决定」表为准。**
 - **必读（功能 Sprint）**：[交接表 HANDOFF-TO-FEATURE-SPRINTS.md](HANDOFF-TO-FEATURE-SPRINTS.md)——骨架与返工留给各功能 Sprint 的事项和临时规定（按 Sprint 分节 + 通用口径）。开工前读自己那一节并写进 PLANNER 的验收契约；新的交接事项一律追加到这份文件。
 - **乙（同事）开工**：先读 [COLLEAGUE-START.md](COLLEAGUE-START.md)（2026-10-13：推荐顺序组件库像素轮 → R11 / R18 → R20 → R21 / R13 / R14 → R10 → R19；两人协作规矩；甲的排期）。
 - 每个 Sprint 一个目录：`GOAL.md`（易读目标）+ `PLANNER.md`（唯一契约）；执行结束写 `REPORT.md`，独立复核写 `REVIEW.md`。
@@ -119,7 +119,7 @@
     - **`minSupportedAppVersion`（契约 11）在首次正式发布之后才启用**：正式发布前没有需要兼容的已装版本，契约可以直接改（走 `BREAKING.md` 登记），App 重新发布即可；正式发布后，旧版本读不了的变更必须先发一版能读的 App，或同时抬高 `minSupportedAppVersion`。
 11. **逐像素还原设计稿**（RD-16 修订，**用户决定 2026-10-11：适用于以后所有 Sprint，甲乙都一样**，包括 R12–R16 及之后全部功能 Sprint）：每个画面都要过逐像素门禁（Web 1440 / 1024 / 390 × 浅 / 深，App 模拟器浅 / 深；整屏 raw ≤0.02，`--grid` 超阈值带只能归因为 `[data]` / `[raster]` / `[contrast]`，RD-26），（**用户 2026-10-14：被后续任务卡住的画面（待组件库 / 待 R26 / 待 R11 等）暂缓，登记进交接表重比清单、不再耗轮次；能解决的先对齐，必须项做完即收口标 done 并列出暂缓项，上游完成后回来重比**）（两端都按[决定表 §20](maintenance/2026-10-12-decisions.md)：所有超阈值带都归因为 `[data]` / `[raster]` / `[contrast]` 即通过，整屏 raw 只作参考；Web 自 RD-29 起）并提交归因文件 `repos/orbits/scripts/visual/attribution-redesign-<Sprint>.json`；不允许在「自定决定」里改动或省略设计稿，偏离先请用户拍板。做法见 [HOW-TO 第 8 节](HOW-TO-START-A-FEATURE-SPRINT.md#8-截图对照页与像素门禁)。**新页面开工先跑 `board-preflight`，结果贴进 PLANNER**（`repos/orbits/scripts/visual/board-preflight.mjs`，2026-10-14：画板自洽、token 缺口 / 近似值、数据来源清单、宽度与主题；HOW-TO 第 8 节「画板预检」）。 **暂缓项总清单**：甲被依赖卡住的项按卡点汇总在 [DEFERRED-A.md](DEFERRED-A.md)（2026-10-15 用户：「需要依赖的在哪里记录下来，最后记得做」），新暂缓项写交接表的同时在那里加一行。
 12. **UI 对齐的默认流程**（**试行中，2026-10-12**；等 R05 和 Web 计划页两组的用时对比出来后转为定稿；HOW-TO 第 8 节同步）。以后所有 UI 对齐、像素返工和功能 Sprint 的界面部分都按这个流程做：
-    - **照源码搬，不对着截图画**：Web 把画板的 DOM 结构和 CSS 数值直接照 `kit/ui.css`、`kit/kit.js` 和画板 HTML 源码搬进 CSS Modules（数值换成 token）；App 把 kit 里的数值一次性翻译成 token 和组件参数。
+    - **照源码搬，不对着截图画**：Web 把画板的 DOM 结构和 CSS 数值直接照 `../kit/ui.css`、`../kit/kit.js` 和画板 HTML 源码搬进 CSS Modules（数值换成 token）；App 把 kit 里的数值一次性翻译成 token 和组件参数。
     - **快慢两档**（`--only` + 设计稿缓存）：迭代时只跑当前画面的门禁（`--suite views/<端>-<Sprint>.json --only <画面>`，或 `--changed` 只跑和改动相关的画面）和相关测试；收口时各跑一次全量门禁（不带 `--only`）和两端全量测试。
     - **复核**：只重跑没通过的画面和改动过的画面，另抽查至少 20% 的已通过画面；先核对文字结论和超阈值带的裁剪图；抽查画面和摘要里标 ⚠ 缺块的才看整张 triptych，不能只看 raw。
     - **不阻塞**：子会话不用 AskUserQuestion 弹窗等人回答；需要拍板的事用 SendMessage 发给主会话，那个画面先跳过，接着做别的。

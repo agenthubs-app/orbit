@@ -3,7 +3,7 @@
 - 范围：两端招待コード的发出方与接收方。Web 发出方弹窗照 b11 #14，接收方 `/i/<码>` 照 b11 #9 / #12 / #10 / #13（只有手机画板）。App 发出方照 b11 #6 説明 / #7 共有 / #8 下書き，接收方照 b11 #12 / #10 / #13。还接上了 P1「改当前码的共享内容」（`PUT /api/invite-codes/current/share`，码不变），两端都接。
 - 口径：RD-16 修订，规则 11 / 12。整屏 raw ≤ 0.02，超阈值带只能归因为 `[data]` / `[raster]`（§19）。画板冲突按「数据自洽 / 已定规则一致 / 较新画板优先」自定，写进决定表 §21 / §22，要改的画板列给主会话。
 - 提交：210d6839（Web）。App 端与本报告一同提交。时间 2026-10-14。
-- 证据：`~/orbit-sprint-evidence/redesign/R15/rework-01/`。Web 用 `r5` / `r6`，App 用 `r1`–`r3`，工具在 `tools/shot.sh`。
+- 证据：`~/orbit-sprint-evidence/redesign/R15/rework-01/`。Web 用 `r5` / `r6`，App 用 `r1`–`r3`，工具在 `../../tools/shot.sh`。
 
 ## 1. 结论
 

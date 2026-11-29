@@ -2,7 +2,7 @@
 
 **复核人：** 独立 AI 复核会话（不是执行人），2026-10-10。
 **对象：** `git diff c7099cfb..a7610aa3`（单个提交 `a7610aa3`：代码、测试、token 补充、REPORT、README 登记）。
-**依据：** PLANNER 修订 1（唯一契约）、GOAL.md、README「骨架通用规则」1–9、RD-15、RD-16、RD-17、RD-18、RD-24、RD-25；设计依据 `kit/ui.css`、`01-system.html`、`web.html`。REPORT 只作线索；下面每条结论都是复核人重跑、重读或注入验证得出的。
+**依据：** PLANNER 修订 1（唯一契约）、GOAL.md、README「骨架通用规则」1–9、RD-15、RD-16、RD-17、RD-18、RD-24、RD-25；设计依据 `../../kit/ui.css`、`../../archive/2026-10-07_v1-redesign/01-system.html`、`../../archive/2026-10-07_v1-redesign/web.html`。REPORT 只作线索；下面每条结论都是复核人重跑、重读或注入验证得出的。
 **复核环境说明：** 复核期间主工作区里有另一个会话（R07）正在改文件（`orbit-2026/ui/Overlay.*`、`orbit-ask-routes.ts`、多处旧页面，均未提交）。为了只看 R06 的提交，复核人用 `git archive a7610aa3` 把 `repos/orbits`、`repos/orbit-app` 导出到 scratchpad（`node_modules` 用软链接），所有定向测试、typecheck、lint、探针、注入和 dev server 都在这份快照里跑。主工作区只跑过一次全量（见下），没有写入任何文件。
 
 ## 结论：有条件通过
@@ -31,7 +31,7 @@
 
 | SC | 结论 | 复核人做了什么 / 证据 |
 | --- | --- | --- |
-| 01 组件齐全且对得上设计 | ⚠️ 基本达成 | **组件**：逐个比对契约清单与 `index.ts`，全部在。<br>**规格**：读 CSS 对照 `kit/ui.css`：卡片 22 / 20；`.wmodal` 420 / 480 / 560、圆角 28、内边距 24、`top` 96；抽屉四边 14、圆角 28、lg 600（1280 以下 520）/ md 520 / sm 380；`.pop` 340–440、圆角 22、无遮罩；菜单 200 / 18；Toast 栈右下 24、宽 420、最多 3；`.kbd` 20 高、圆角 6；遮罩 `--scrim-web`。都对得上。危险实心按钮用 `coral-text`（与 R04 决定 11 一致，有理由）。<br>**RD-17**：`CheckCircle`、`Chip ok`、`ConfirmCard` 成功态是 `ok`；深色 Toast 是 `surface-3` 底 + `ink` 字。<br>**对照页**：整页 + 6 种打开态，不是逐组件并排；没有 390 宽的打开态，也没有 `web.html` 深色（m8）。<br>**问题**：弹出层 / 菜单在弹窗里看不见（M1） |
+| 01 组件齐全且对得上设计 | ⚠️ 基本达成 | **组件**：逐个比对契约清单与 `index.ts`，全部在。<br>**规格**：读 CSS 对照 `../../kit/ui.css`：卡片 22 / 20；`.wmodal` 420 / 480 / 560、圆角 28、内边距 24、`top` 96；抽屉四边 14、圆角 28、lg 600（1280 以下 520）/ md 520 / sm 380；`.pop` 340–440、圆角 22、无遮罩；菜单 200 / 18；Toast 栈右下 24、宽 420、最多 3；`.kbd` 20 高、圆角 6；遮罩 `--scrim-web`。都对得上。危险实心按钮用 `coral-text`（与 R04 决定 11 一致，有理由）。<br>**RD-17**：`CheckCircle`、`Chip ok`、`ConfirmCard` 成功态是 `ok`；深色 Toast 是 `surface-3` 底 + `ink` 字。<br>**对照页**：整页 + 6 种打开态，不是逐组件并排；没有 390 宽的打开态，也没有 `../../archive/2026-10-07_v1-redesign/web.html` 深色（m8）。<br>**问题**：弹出层 / 菜单在弹窗里看不见（M1） |
 | 02 键盘与无障碍 | ⚠️ 部分 | **成立**：弹窗锁焦点、关闭后焦点回到触发按钮；抽屉里的确认框按 Esc 只关确认框（`useOrbitModalA11y` 每层都挂 keydown，非顶层的回调由 `isTop()` 挡住，复核人读代码确认监听顺序不影响结果）；弹出层里开菜单时 Esc 只关菜单；破坏性确认框焦点从「キャンセル」开始，点遮罩不关闭；`Segmented` 方向键 / Home / End；390 宽和触屏（复核人在 768 宽、`hasTouch` 下实测 `(hover: none)` 生效）悬停按钮常显且 44×44。<br>**不成立**：`Popover` 内容键盘到不了（M2）；`CategoryTabs` 是 `radiogroup` 但没有方向键（m3）；Toast 的「元に戻す」在 Tab 顺序最后、5 秒倒计时不暂停（m2） |
 | 03 作用域干净 | ⚠️ 门禁有漏洞 | 现有代码确实干净：两个新门禁通过，复核人通读了全部 `.module.css`，没有写死颜色或数字层级。但两个门禁本身都能被绕过（M3、M4）。新作用域自己的按钮重置和组件类优先级相同，靠 CSS 加载顺序取胜（m5） |
 | 04 反馈组件行为 | ⚠️ 基本达成 | 最多 3 条、最新在下、成功 / 提示 5 秒、出错不自动消失、`keep` 撤销条不倒计时、调用组件卸载后撤销失效：`orbit-2026-toast` 4 条通过，复核人读 `toast-model.ts` 确认。抽屉 600 / 520 / 380 与 1024 宽时 lg = 520：渲染测试通过。<br>**问题**：第 4 条把最旧的一条挤掉，即使它是出错 Toast（m1） |
@@ -159,7 +159,7 @@
   - 宽度切换（`ComponentShowcase.tsx:39`）只改容器 `max-width`，依赖视口媒体查询的行为（≤390 常显悬停按钮、1280 以下抽屉 lg = 520）在展示页上看不到，只有改浏览器窗口宽度才行。可用 `iframe` 预览，或在页面上注明。
   - 主题选「system」时（`:22-28`）挂载即删掉 `<html data-theme>`，用户在设置里选过的浅 / 深会在展示页上失效（离开时恢复）。默认应保留原值。
   - PLANNER 写的路由是 `/app/dev/components`，实际是 `/showcase/components`，理由成立；请在 PLANNER 里改字，避免后面的 Sprint 照抄错地址。
-- **m8 对照页不是逐组件并排**：`compare.html` 是设计稿三张整页长图 + 展示页整页 + 6 种打开态，没有组件级的配对，也没有 390 宽的打开态和 `web.html` 深色。PLANNER 主证据是「与设计稿画板并排」，与 R04 m6 是同一问题。
+- **m8 对照页不是逐组件并排**：`compare.html` 是设计稿三张整页长图 + 展示页整页 + 6 种打开态，没有组件级的配对，也没有 390 宽的打开态和 `../../archive/2026-10-07_v1-redesign/web.html` 深色。PLANNER 主证据是「与设计稿画板并排」，与 R04 m6 是同一问题。
 - **m9 staging 是否可见需要确认**：`visibility.ts` 只在 `VERCEL_ENV !== "production"` 时显示。仓库里有 `vercel.staging.json`；如果 staging 是一个独立 Vercel 项目的正式环境部署，展示页在 staging 上会是 404，与 RD-15「staging 可见」不符。请在 REPORT 写明 staging 的 `VERCEL_ENV`；如果是 `production`，就加一个显式开关（例如 `ORBIT_SHOWCASE=1`）。
 - **m10 小细节**：
   - `Button.module.css:101` 在 `[data-motion=reduce]` 下只停了旋转，没有像 `:95` 那样把右边框补上颜色，转圈变成一个缺口圆。
@@ -205,7 +205,7 @@
 | m5 | 已修：作用域基础重置包进 `:where(.scope)`，优先级为 0，任何组件类都能覆盖，与加载顺序无关 | `Scope.module.css` |
 | m6 | 已修：`top` 弹窗最大高度 = 视口 − 120，内容在弹窗内滚动 | `Overlay.module.css` |
 | m7 | 部分：展示页的宽度切换只改容器宽度、依赖窗口宽度的效果靠真实视口截图（`compare.html` 的 1024 / 390 截图是真实视口）；「system」恢复跟随系统是预期行为，离开展示页时恢复原设置；PLANNER 路由差异已在 REPORT 自定决定 1 说明 | — |
-| m8 | 不改：对照页是整页 + 打开态并排，RD-16 不做逐像素 / 逐组件门禁；390 打开态与 web.html 深色留给 R09 截图集 | R09 |
+| m8 | 不改：对照页是整页 + 打开态并排，RD-16 不做逐像素 / 逐组件门禁；390 打开态与 ../../archive/2026-10-07_v1-redesign/web.html 深色留给 R09 截图集 | R09 |
 | m9 | 需人确认：staging 的 `VERCEL_ENV` 若为 `production`，展示页在 staging 会 404。写入 R09「合回前总验收」清单 | R09 |
 | m10 | 已修：减少动效时加载圈补齐边框；隐藏的悬停按钮 `pointer-events: none`（悬停 / 聚焦 / 触屏时恢复）；菜单 Tab 离开关闭；`RingChart` 颜色类型限定为 `var(--…)` | `Button.module.css`、`ListRow.module.css`、`Overlay.tsx`、`Progress.tsx` |
 

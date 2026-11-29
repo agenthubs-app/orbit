@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【区域名】 · 二级界面 · 新风格（2026-11-29）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=14"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=89">
+<!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
+<link rel="stylesheet" href="../../kit/ns-ext-【area】.css?v=1">
+<style>
+  .doc { min-width: 1520px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
+  .toc a { color: var(--plum-700); }
+  .brd { margin: 28px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-29 · 【区域名】· 二级界面 / 弹窗 / 抽屉 · 新风格（只用组件库）</div>
+    <h1>【一句话说清这个区域】</h1>
+    <p>【这里有哪些界面、内容来自产品代码哪里、做了哪些决定（每个决定写对标的成熟做法）】</p>
+  </div></div>
+  <div class="lab n">主题 <span class="ctl" data-ctl="theme2"><button data-v="light" class="on">浅色</button><button data-v="dark">深色</button></span></div>
+  <div class="toc" id="toc"></div>
+  <div id="boards"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+/* 左侧导航：on = 当前所在一级页（'home' | 'users' | 'sparkle' | 'calendar' | 'task' | 'inbox' | 'brief'(主催) | 'settings'(設定)） */
+const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
+/* 一块画板：title / note / html（整块 .m3 画框的内容 = side + <section class="main3">…</section> + 可选浮层） */
+const BOARDS = [
+  ['示例 · 二级页', '从哪里进来、内容来源', side('users') + `<section class="main3"><div class="back">${I('left')}人脈</div><div class="phd"><div class="r1"><h2>人脈分析</h2></div><div class="r2"><div class="hm"><b class="num">286</b><span class="u">人</span></div></div></div><div class="grid"><div class="col"><div class="card"><div class="ch"><b>カード</b></div><p style="font-size:14px">…</p></div></div><div class="col"></div></div></section>`],
+  ['示例 · 弹窗', '在哪一页、点什么弹出', side('users') + `<section class="main3"><div class="phd"><div class="r1"><h2>人脈</h2></div></div></section><div class="ovl"><div class="mdl"><div class="mh"><div class="t"><b>交流を記録</b><span>会った・話したを、ひとことで残す</span></div><span class="ib3 xs">${I('x')}</span></div><div class="mb"><div class="fld"><label>相手</label><div class="inp">高橋 美咲</div></div></div><div class="mf"><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">記録する</span></div></div></div>`],
+];
+const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;
+const render = () => {
+  const dark = theme() === 'dark';
+  document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="m3 norail refined f1${dark ? ' dkB dkB2' : ''}" data-theme="${dark ? 'dark' : 'light'}" style="min-height:760px">${h}</div></div>`).join('');
+  document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
+};
+render();
+document.querySelectorAll('[data-ctl="theme2"] button').forEach((b) => b.onclick = () => { b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); });
+}
+</script>
+</body>
+</html>

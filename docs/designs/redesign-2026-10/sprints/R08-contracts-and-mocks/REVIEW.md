@@ -19,7 +19,7 @@
   - 真正的 503 故障（没有 `reason`）不会被误判。
 - **路由参数处理正确**：`await context?.params` 符合 Next 16「params 是 Promise」。
 - **公开白名单安全**：`proxy.ts` 的预览正则针对的是已规范化的 `pathname`（`..` 与 `%2e%2e` 在此之前已被解析掉）；末尾带 `/` 的写法不匹配，落到 401，属于安全方向。
-- **演示世界人物与设计稿一致**：10 人的姓名、公司与 `app.html` / `web.html` 一一对得上，例外见 m8。
+- **演示世界人物与设计稿一致**：10 人的姓名、公司与 `../../archive/2026-10-07_v1-redesign/app.html` / `../../archive/2026-10-07_v1-redesign/web.html` 一一对得上，例外见 m8。
 - **快照能拦住 SC-05 点名的四类破坏**，`@draft` 文件变回普通文件或反向变化都会被当作删类型拦下。
 
 但有 **6 条中等问题**：
@@ -211,7 +211,7 @@
   - `isDraftContract` 只要文件头注释里出现 `@draft` 这几个字就整文件跳过（例如「not @draft」）。
 
   目前契约里只有 6 个泛型类型，其余几类都还是 0 个，所以风险在将来。建议至少给 `index.ts` 的导出名单做快照，`@draft` 只认 JSDoc tag 的形式。
-- **m8 演示世界与设计稿有一处不一致**：「湾岸グロース・パートナーズ」在 11 个画板里都出现，演示世界改成了「臨海…」，只是为了绕开 copy-qa 把「湾」误判为简体字。RD-22 要求与设计稿一致，应当修 R03 检查器的误报（「湾」是日文常用字），而不是改演示数据。另外小林 誠的职务在 `b10-plan-example.html` 里是「主宰」，演示世界写的是「ディレクター」。
+- **m8 演示世界与设计稿有一处不一致**：「湾岸グロース・パートナーズ」在 11 个画板里都出现，演示世界改成了「臨海…」，只是为了绕开 copy-qa 把「湾」误判为简体字。RD-22 要求与设计稿一致，应当修 R03 检查器的误报（「湾」是日文常用字），而不是改演示数据。另外小林 誠的职务在 `../../archive/2026-10-07_v1-redesign/b10-plan-example.html` 里是「主宰」，演示世界写的是「ディレクター」。
 - **m9 分层与注释**：
   - `features/redesign-contracts/handlers.ts:13` 反向 import 了 `app/api/_shared/redesign-contract-route`，`features` 依赖了 `app` 层（仓库里此前只有一处类似的 type import）。建议把包装函数放到 `shared/api` 或 `features/redesign-contracts` 内部；
   - `fixtures.ts:3` 引用了不存在的测试文件。

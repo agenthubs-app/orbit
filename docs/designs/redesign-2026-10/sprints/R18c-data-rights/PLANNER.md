@@ -25,7 +25,7 @@
 - 私有导出存储：C 线新建 `features/account/data-rights/storage/**`，直接用 `@vercel/blob` 写 `access: "private"`、`contentType: "application/zip"` 的可注入适配器；路径按账号隔离并测试到期删除。不得 import 或改 B 线 `business-card-private-blob-store.ts`，不等待其抽取通用传输。
 - Web 页面：新建 `app/(app)/app/settings/account/**`、`settings/exports/**`、`orbit-2026/account-rights/**`（含本线 CSS Modules/文案）；R18a 的 `settings/appearance/**` 只接「データを書き出す / アカウントを削除」两个入口，`settings/[section]` 占位由静态段覆盖，不重写 R18a 言語/外観逻辑。若 R18a 选择不同路由结构，按其交付路由接线，保持原有页面功能。
 - App 页面：`app/account.tsx`、新建 `app/account/{exports,deletion,pending,deleted}.tsx`，`src/screens/profile/AccountScreen.tsx` 整屏替换，新增 `src/screens/account-rights/**`；R18a `SettingsScreen` 的账号/导出入口只接新静态路由；`src/i18n/{ja,zh,en}/account.ts` 只加/重写本线键。**每个新屏 `<AppScreen inset="kit">`，只用 R31a 的新组件**。
-- 设计与证据：`b7-account-misc.html` 只改 §2 指定的账户/导出/退会画板；`b12-missing-states.html` **只在末尾追加** R18c 缺屏，先看 A/B/C/D 线是否同时在写；新建 `scripts/visual/views/{web,app}-R18c.json` 与 `attribution-redesign-R18c*.json`、本目录 preflight/REPORT。路由登记、审计计数、App 离线库存与三份旧屏允许清单只改本线条目；`shared/contract/index.ts`、App `src/api/endpoints.ts`、字典 index、capability registry 等汇总文件只追加本线行。
+- 设计与证据：`../../archive/2026-10-07_v1-redesign/b7-account-misc.html` 只改 §2 指定的账户/导出/退会画板；`../../archive/2026-10-07_v1-redesign/b12-missing-states.html` **只在末尾追加** R18c 缺屏，先看 A/B/C/D 线是否同时在写；新建 `scripts/visual/views/{web,app}-R18c.json` 与 `attribution-redesign-R18c*.json`、本目录 preflight/REPORT。路由登记、审计计数、App 离线库存与三份旧屏允许清单只改本线条目；`shared/contract/index.ts`、App `src/api/endpoints.ts`、字典 index、capability registry 等汇总文件只追加本线行。
 
 **不许碰（写 REPORT「请求」给归属线）：** A 线 App `src/components/ui/**`、Web `orbit-2026/ui/**`、token、kit 与 visual 工具；B 线 `features/acquisition/**`、contacts/inbox 数据写入逻辑；D 线 App 导航壳/`AppScreen`、Web `orbit-2026/shell/**`；E 线 iOrbit 对话/记忆逻辑；R28 引导页面；R18b 的认证画面/`mobile-google` broker 和版本策略（`auth.ts` 的删除时间戳校验除外）；R18a 的マイページ/資料编辑和言語/外観控件本体。C 线清除模块直接调用各领域存储层，不改这些领域的归属文件。活跃 B、D 线只做复核，借交接表通知影响；若必须跨线修改，由主会话指派并在 REPORT 登记。
 
@@ -90,7 +90,7 @@
 7. **事务邮件与推送可复用。** `features/mail/transactional/index.ts:12–30,32–40,55–86` 有 `idempotencyKey`、非生产强制重定向/缺地址跳过；`features/notifications/push-adapter.ts:1–25,27–35` 有可注入 Expo push adapter，`push-device-service.ts:42–51` 可列 active 设备。需要本线出账号通知 outbox 与幂等状态，不能把邮件发送放进数据库事务里。
 8. **身份与会话。** `app/api/account/status/handler.ts:14–25` 从 JWT 取 `sub/email/authenticatedAt`（缺时退回 `iat`）；`app/api/account/me/handler.ts:36–55` 用 `resolveAuthenticatedApiActor` 找 account/profile。`features/auth/storage/auth-account-provisioning-provider.ts:61–80` 可在登录时确保账号记录；申请后要用 `session-revocation.ts` 和 `auth.ts:68` 的删除时间戳拒绝旧 JWT，purging 期间阻止自动建号，清除后允许同邮箱创建新 account id。Google broker/认证屏归 R18b，申请时不可跳过 fresh 认证。
 9. **存储归属。** `shared/storage/migrations.ts:6–29,73–88` 的现有 `orbit_records` 以 `workspace_id/collection_name/record_id` 为键，另有 `user_id` 与 profile accountId 索引；R18c 沿用此集合，以确定性 recordId + CAS 实现唯一性和状态转换，不新增 DDL。逐领域清除须核对每类 owner 字段和共享记录，不能只 `DELETE WHERE user_id=actor`。
-10. **画板事实。** `b7-account-misc.html:1239–1312` 的退会例子含 Pro 文案、申请/取消/完成；`:1317–1347` 导出五选项、7 日、每日 3 次、后台进度与邮件/通知。`compare-redesign.mjs --list --design b7-account-misc.html` 在本机 3341 静态服务实查：#19–23 App 退会、#24–27 Web 退会、#28–30 App 导出、#31–32 Web 导出、#74 App 深色确认、#81 Web 深色确认；端尺寸分别 390×844 / 1440×960。
+10. **画板事实。** `b7-account-misc.html:1239–1312` 的退会例子含 Pro 文案、申请/取消/完成；`:1317–1347` 导出五选项、7 日、每日 3 次、后台进度与邮件/通知。`compare-redesign.mjs --list --design ../../archive/2026-10-07_v1-redesign/b7-account-misc.html` 在本机 3341 静态服务实查：#19–23 App 退会、#24–27 Web 退会、#28–30 App 导出、#31–32 Web 导出、#74 App 深色确认、#81 Web 深色确认；端尺寸分别 390×844 / 1440×960。
 
 ## 5. 上下文与易错边界
 
@@ -156,7 +156,7 @@
 
 `cd repos/orbits && node scripts/visual/compare-redesign.mjs --list --design http://localhost:<3340+>/redesign-2026-10/b7-account-misc.html --json`。编制时在 3341 实跑，序号与 §4 事实 10 一致。执行时不要依赖会漂移的 b12 序号；新画板按标题定位。先把 §2-1、§2-5、§2-9、§2-10 的矛盾就地改稿并标注，另在 b12 **末尾**按当前 kit 补 Web 1024/390/深色、App 其余深色与必要中途态；基准是原 b7 对应浅色画板，按 `b8` #15 断点排。补画与原稿的每个差异在 REPORT 列出，主会话复核后再作为门禁基准。
 
-| 像素子 SC / id | 原画板 `b7-account-misc.html`（`--list`） | 状态入口/操作链 | 主题/宽度 |
+| 像素子 SC / id | 原画板 `../../archive/2026-10-07_v1-redesign/b7-account-misc.html`（`--list`） | 状态入口/操作链 | 主题/宽度 |
 | --- | --- | --- | --- |
 | P-A01 | #19 ① 設定 › アカウント | App 設定 → `/account` | App 390 浅；深补画 |
 | P-A02 | #20 ② 削除されるもの | `/account` → 退会する → 清单/导出链接 | App 390 浅；深补画 |
@@ -185,7 +185,7 @@
 | --- | --- |
 | ① 数字/尺寸 | #21/#25 的示例 10/7→11/6 与契约 30×24h 自洽；#28 写每日 3 次、#30 写 7 日，D-21 一致；#29 的 64%/约 1 分钟没有现成 worker 来源，按代定 5 改为真实阶段；App 390×844、Web 1440×960。 |
 | ② 数据来源 | R08 仅有 mock `accountExports`/`deletionRequest`（§4 事实 2–4）；人脈/メモ/プラン/事件的导出 adapter、历史计数、清除 step、文件大小/进度均须新建；#20/#24 Pro 数据本期不存在，按代定 1 去掉。 |
-| ③ kit/token/组件 | 原稿用 `card`/`seg`/`btn`/`wmodal` 等 kit 样式（b7 :1239–1347）；执行时逐块比 R31a/b 的新组件与 token，未核到的参数列 A 线请求，不能用旧控件；本次没有运行组件级 `board-preflight`，不能把缺口记已通过。 |
+| ③ ../../kit/token/组件 | 原稿用 `card`/`seg`/`btn`/`wmodal` 等 kit 样式（b7 :1239–1347）；执行时逐块比 R31a/b 的新组件与 token，未核到的参数列 A 线请求，不能用旧控件；本次没有运行组件级 `board-preflight`，不能把缺口记已通过。 |
 | ④ 文案/行为 | Google-only 的再认证不能靠密码字段（#25 示例选中了「パスワード」）；申请后画板说登出、#22/#26 又允许登录取消，按代定 6–7 实现为重新登录只到 pending；全部 JSON 与五个 scope 冲突，按代定 2 映射。 |
 | ⑤ 宽度/主题/中途态 | `--list` 实查只有 #74/#81 的深色确认板，其他深色、Web 1024/390 与失败/限额/取消态缺板；按代定 9 补画或明记「设计稿无」，不拿原稿浅色当深色像素通过。 |
 

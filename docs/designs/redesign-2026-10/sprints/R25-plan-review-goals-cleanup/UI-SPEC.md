@@ -1,6 +1,6 @@
 # R25 两端界面规格（执行用）
 
-依据：DESIGN §2.8–2.11、§7–§8、§12；PLANNER（SC-R25-01～09）；设计稿 `b4-plan-iorbit.html` A3 見直し ①–④（含 Web）、A4 配額 ①②（③ ご利用プラン **不做**，Q6 隐藏付费入口）、A5 達成 ①–③（含 Web）、A6 目標切替と編集 ①–③（含 Web）；`app.html` / `web.html` 的目标下拉。设计稿人名一律换成接口数据。
+依据：DESIGN §2.8–2.11、§7–§8、§12；PLANNER（SC-R25-01～09）；设计稿 `../../archive/2026-10-07_v1-redesign/b4-plan-iorbit.html` A3 見直し ①–④（含 Web）、A4 配額 ①②（③ ご利用プラン **不做**，Q6 隐藏付费入口）、A5 達成 ①–③（含 Web）、A6 目標切替と編集 ①–③（含 Web）；`../../archive/2026-10-07_v1-redesign/app.html` / `../../archive/2026-10-07_v1-redesign/web.html` 的目标下拉。设计稿人名一律换成接口数据。
 
 服务端已完成：`features/plans/v2/{flow-service,flow-handlers,service,handlers,v1-retired}.ts`，契约 `shared/contract/plan-v2.ts` 的 R25 段，深链 `shared/compute/plan-href.ts`（`planReviewHref`、`planDoneHref`、`planLegacyHref`、新增 `planNewGoalHref`）。界面不自己算分、不自己算配额。
 

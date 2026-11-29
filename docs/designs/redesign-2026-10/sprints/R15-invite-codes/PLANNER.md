@@ -25,7 +25,7 @@
 
 ### 必读
 - DESIGN §2.4–2.6、§3.2、§4.2、§6、§8（R11、R13 / R14、R18 行）、§9、§10；共享笔记 `add-invite-design-extract.md` §4、`add-invite-contracts.md` §1、§7。
-- 设计稿：`b11-nav-v3.html` A2 ①–⑧（含 Web）、`b9-import-plan-v2.html` A5 ①–⑤ 与接收方 5 屏、`b5-me-inbox.html` E6（履历）。
+- 设计稿：`../../archive/2026-10-07_v1-redesign/b11-nav-v3.html` A2 ①–⑧（含 Web）、`../../archive/2026-10-07_v1-redesign/b9-import-plan-v2.html` A5 ①–⑤ 与接收方 5 屏、`../../archive/2026-10-07_v1-redesign/b5-me-inbox.html` E6（履历）。
 - 代码：`features/redesign-contracts/*`、`shared/api-schema/invite-codes.ts`、`shared/mock/demo-world/fixtures.ts`、`features/contacts/{contact-actor-links,contact-write-contract,business-card-contact-match}.ts`、`features/profile/{service,public-projection,self-profile-reader}.ts`、`features/notifications/*`（收件箱写入入口）、`features/operations/maintenance/configured-tasks.ts`、`features/plans/migrations.ts`（迁移写法）、`proxy.ts`、`features/auth/app-auth-routing.ts`。
 
 ### 关键符号与 impact（开工时重跑）

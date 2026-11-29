@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOrbit · 新风格（提案 2026-11-29）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=14"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=89">
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head">
+    <div>
+      <div class="doc-kicker">Orbit · 2026-11-29 · iOrbit · 新风格提案（只用组件库 v1）</div>
+      <h1>iOrbit：左边对话，右边会话列表；回答里能直接确认、加任务、开草稿</h1>
+      <p>内容全部来自现在产品里已有的东西（11-29 盘点代码）：问候 + 4 个建议、「iOrbit ができること」、输入框（＋ 文脈 / 音声 / 質問する）+「下書きまで」说明、回答块（结论 / 要点 / 人或活动的卡片 / 参照）、任务提案卡、跟进邮件草稿卡、右侧会话列表（ピン留め / 今日 / 今週 / それ以前、検索、もっと見る）。没有新编功能。</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>结构（每块用哪个组件）</h3>
+    <ol>
+      <li><b>页头</b>（PageHeader）：「iOrbit」；主数字「今月 18 回」= 本月和 iOrbit 的会话次数（账户里本来就计量），旁边「今月あと 82 回」；上下文 = 最新一次在问什么。右上角不放东西。</li>
+      <li><b>页签行</b>：iOrbit 没有页签（不编），这一行只放工具：「⌘K どこからでも」+「＋ 新しい会話」，右对齐主列，内容起点仍在 166。</li>
+      <li><b>主列 · 新しい会話</b>：问候 + 一句介绍 + 4 个建议（小控件一家的按钮）+「iOrbit ができること」四格 + 输入条（和受信箱同一个 Composer）+「送信はあなたが行います」。</li>
+      <li><b>主列 · 会話中</b>：你的问题 = 右侧浅主色气泡；iOrbit 的回答不用气泡，直接排版：结论（14 / 600）→ 要点 → 人的卡片（ListRow 窄卡变体 + MetaCell）→ 任务提案（DecisionItem：タスクに追加 / 今はしない）→ 跟进草稿（Draft：下書きを開く / 下書きをコピー）→ 参照（标签）。</li>
+      <li><b>右列 · 会話</b>：搜索 + 分组 + 行（标题 / 时间，选中主色浅底）+「もっと見る」；长列表规则照旧。新用户：「まだ会話はありません」。</li>
+      <li>按钮只有两种（推荐 = 主色实心，其他 = 白底细边）；行内动作用 XS 按钮；去别处看用文字入口。</li>
+    </ol>
+  </div>
+  <div style="height:16px"></div>
+  <div class="lab n">iOrbit · 浅色 <span class="ctl" data-ctl="mode"><button data-v="chat" class="on">会話中</button><button data-v="home">新しい会話</button><button data-v="fresh">新用户（还没有会话）</button><a href="iorbit-cards-new-style.html" style="margin-left:10px;font-size:12px">回答卡片一览（17 种）→</a></span></div>
+  <div class="m3 norail refined f1" id="oL" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab n">iOrbit · 深色（B+）</div>
+  <div class="m3 norail refined dkB dkB2 f1" id="oD" data-theme="dark"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit', 1], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+
+const composer = (ph) => `<div class="cmpz"><span class="ib3 xs" title="コンテキストを追加">${I('plus')}</span><div class="ta">${ph}</div><span class="ib3 xs" title="音声で入力">${I('mic')}</span><span class="btn3 p">${I('send')}質問する</span></div>
+  <div class="note2">${I('lock')}メール・メッセージは下書きまで。送信はあなたが行います。</div>`;
+
+const SUG = [['users', '今、誰に連絡すべき？'], ['ticket', '参加する価値があるイベントは？'], ['task', '関係の次の行動を整理して'], ['flag', '新しいプランを考えたい']];
+const CAN = [['home', 'ホーム', '今日やること・判断待ちを整理します'], ['users', '人脈', '誰が何の力になれるかを答えます'], ['ticket', 'イベント', 'URL から行く価値を判定します'], ['flag', 'プラン', '話すべき人の整理と、方案の見直しを手伝います']];
+
+const homeMain = (name) => `<div class="card io home">
+  <div class="hello"><h3>${name ? name + 'さん、' : 'こんにちは、'}何をお手伝いしましょう？</h3><p>人脈やイベント、プランのこと。iOrbit に聞いてください。</p></div>
+  <div class="cbot top">${composer('質問・依頼を入力')}</div>
+  <div class="sugs">${SUG.map(([i, t]) => `<span class="sug">${I(i)}${t}</span>`).join('')}</div>
+  <div class="can"><div class="cl">iOrbit ができること</div><div class="cg">${CAN.map(([i, t, d]) => `<div class="ci"><span class="nic s">${I(i)}</span><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div></div>
+</div>`;
+
+const person = (a, n, c, tag, tk, why, lead, lab, sub) => `<div class="crow cmp"><div class="nm"><span class="avM">${a}</span><div style="min-width:0"><b>${n}</b><div class="sub2"><span class="ptag ${tk}">${tag}</span><span class="mm">${why}</span></div></div></div>${NS.meta(lead, lab, sub, '')}</div>`;
+const MK = { '追加': ['plus', 'add'], '変更': ['pen', 'chg'], '削除': ['x', 'del'] };
+/* 条目：左 = 头像 + 标题 / 说明；右 = 变化类型（无框、主色；削除 = 红）或「追加」XS 按钮；最右 × = この項目を外す */
+const item = (av, title, meta, badge, mode) => `<div class="ati">${av ? `<span class="avM xs">${av}</span>` : ''}<div class="tx"><b>${title}</b><span>${meta}</span></div>${mode === 'add' ? '<span class="btn3 xs">追加</span>' : `<span class="mk2 ${MK[badge[0]][1]}">${I(MK[badge[0]][0])}${badge[0]}</span>`}<span class="ib3 xs" title="この項目を外す">${I('x')}</span></div>`;
+const chatMain = `<div class="card io">
+  <div class="thr2">
+    <div class="q"><div class="bt">今、誰に連絡すべきか、理由と次の一歩を教えて。</div></div>
+    <div class="ans">
+      <div class="concl">今週連絡したいのは <b>3 人</b>です。いちばん先は山本 彩さん——約束した資料の再送が 24 日止まっています。伊藤さんにはお礼の下書きを用意しました。</div>
+      <div class="att">
+        <div class="ah">${I('task')}<b>タスクに追加</b><span class="n">3 件</span><span class="sp"></span><span class="ptag plain">確認待ち</span></div>
+        <div class="ab">
+          ${item('山', '山本 彩さんに DD 資料を再送', '期限 今日 · 11/20 の約束から 24 日', ['追加'], '追加')}
+          ${item('伊', '伊藤 直子さんにお礼を送る', '期限 今日 · 下書きあり（下）', ['追加'], '追加')}
+          ${item('高', '高橋 美咲さんに DD 資料を送る', '期限 10/20 · プラン Step 3', ['追加'], '追加')}
+        </div>
+        <div class="af"><span class="nt">${I('lock')}確定するまで、何も変更しません。</span><span class="sp"></span><span class="btn3 xs">変更しない</span><span class="btn3 xs p">以上 3 件を確定</span></div>
+      </div>
+      <div class="att">
+        <div class="ah">${I('mail')}<b>フォローアップの下書き</b><span class="n">伊藤 直子さん宛</span><span class="sp"></span><span class="ptag plain">下書きのみ · 未送信</span></div>
+        <div class="ab drf2"><b>件名：先日はありがとうございました</b><p>伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について、関連しそうな資料をお送りします…</p></div>
+        <div class="af"><span class="sp"></span><span class="btn3 xs">書き直す</span><span class="btn3 xs">下書きをコピー</span><span class="btn3 xs p">${I('pen')}下書きを開く</span></div>
+      </div>
+      <div class="refs2">${I('book')}参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」<span class="sp"></span><span class="ib3 xs" title="コピー">${I('layers')}</span></div>
+    </div>
+  </div>
+  <div class="cbot">${composer('続けて質問・依頼を入力')}</div>
+</div>`;
+
+const CONV = { 'ピン留め': [['毎週の振り返り', '月'], ['シリーズA の進め方', '11/12']], '今日': [['今、誰に連絡すべき？', '10:12', 1], ['CFO Night に行く価値は？', '09:30']], '今週': [['高橋さんへの返信を考える', '水'], ['製造業の販路を探している人', '火'], ['第4回 交流会の振り返り', '月']], 'それ以前': [['投資家リストの見直し', '11/20'], ['名刺 3 枚の整理', '11/18'], ['プランの最初の一歩', '11/15']] };
+const convRight = (fresh) => `<div class="card listcard conv">
+  <div class="ch"><b>会話</b><span class="sp"></span><span class="btn3 xs">${I('plus')}新規</span></div>
+  ${fresh ? `<div class="none2 sm">${I('sparkle')}<b>まだ会話はありません</b><span>左の入力欄から、最初の質問をどうぞ。</span></div>` : `
+  <div class="lsrch in">${I('search')}会話を検索<kbd>/</kbd></div>
+  <div class="lbody scroll" style="max-height:none">${Object.entries(CONV).map(([g, rows]) => `<div class="grp3">${g === 'ピン留め' ? I('pin') : ''}${g}</div>${rows.map(([t, d, on]) => `<div class="cvr${on ? ' on' : ''}"><span>${t}</span><em>${d}</em></div>`).join('')}`).join('')}</div>
+  <div class="morex"><span class="btn3 xs">もっと見る</span></div>`}
+</div>`;
+
+const build = (mode) => {
+  const fresh = mode === 'fresh', chat = mode === 'chat';
+  return side + `
+<section class="main3" style="--rcol:340px">
+  <div class="phd">
+    <div class="r1"><h2>iOrbit</h2><span class="sp"></span></div>
+    <div class="r2"><div class="hm"><b class="num">${fresh ? 0 : 18}</b><span class="u">回 今月</span><span class="pill flat">今月あと ${fresh ? 100 : 82} 回</span></div>
+      <div class="ctx"><span class="lb">最新</span><span>${fresh ? 'まだ会話はありません' : '「今、誰に連絡すべき？」 · 10:12'}</span></div></div>
+  </div>
+  <div class="ptabs">${chat ? '<div class="cvt"><b>今、誰に連絡すべき？</b><span>今日 10:12 から · 確認待ち 1</span></div>' : '<div class="cvt"><b>新しい会話</b><span>人脈・イベント・予定を知っている秘書</span></div>'}<span class="sp"></span><div class="tb"><span class="kbh"><kbd>⌘K</kbd>どこからでも</span><span class="btn3">${I('plus')}新しい会話</span></div></div>
+  <div class="grid">
+    <div class="col">${chat ? chatMain : homeMain(fresh ? '' : '佐藤')}</div>
+    <div class="col">${convRight(fresh)}</div>
+  </div>
+</section>`;
+};
+const render = (mode) => { document.getElementById('oL').innerHTML = build(mode); document.getElementById('oD').innerHTML = build(mode); };
+render('chat');
+document.querySelectorAll('[data-ctl="mode"] button').forEach(b => b.onclick = () => { render(b.dataset.v); b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+}
+</script>
+</body>
+</html>

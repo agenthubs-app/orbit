@@ -29,7 +29,7 @@
 3. **门禁工具**：`compare-redesign.mjs`（`--suite`、`--only`、`--changed`、`--style-diff`、`--crop`、`--extract-board`）；清单 `views/web-*.json`（web-R07、web-R17、web-R26、web-R27、web-R30、web-plan-A/B/C、web-add-R12、web-invite-R15、web-import-R16），归因 `attribution-redesign-*.json`。R31a 工具里程碑后支持组件套件与 `[contrast]`。
 4. **Web 手写件（已核）**：主办 `HostCenter.tsx:227`、`HostConsole.tsx:263` / `:277`、`HostPeople.tsx:119`、`HostMatching.tsx:311`、`HostSetup.tsx:94`；计划 `BackgroundBlocks.tsx:358`；活动 `VenuePage.tsx:322`、`EventsScreen.tsx:185`、`detail.module.css:11`（`.utabs`）；搜索 `SearchPanel.tsx:207`。开工时按符号复核（行号会漂）。
 5. **旧样式漏入**：`orbit-reference-styles.tsx` 的全局 `.btn` 等规则会作用到新组件；Button、IconButton、FilterOption、Checkbox 已用双类写回（G13），其余未处理（决定表 §17）。`orbit-2026-scope`、`orbit-2026-css-tokens` 门禁现行有效。
-6. **设计规格（行号已核）**：`kit/ui.css` `.wmodal` 420 / 480 / 560、圆角 28、内边距 24、`.top` :364-371；`.drawer` 四边 14、宽 600、圆角 28 :374；`.fopt` :394-400；`.tgl` :403-410；`.kbd` :432-435；`.mac` / `.emo` :138-144。D42（Modal 380 档）；RD-17（抽屉内容多 520 / 少 380）；RD-27（b6 #20 画板改 520）。
+6. **设计规格（行号已核）**：`../../kit/ui.css` `.wmodal` 420 / 480 / 560、圆角 28、内边距 24、`.top` :364-371；`.drawer` 四边 14、宽 600、圆角 28 :374；`.fopt` :394-400；`.tgl` :403-410；`.kbd` :432-435；`.mac` / `.emo` :138-144。D42（Modal 380 档）；RD-17（抽屉内容多 520 / 少 380）；RD-27（b6 #20 画板改 520）。
 
 ## 上下文包
 
@@ -48,7 +48,7 @@
 ## 契约（本 Sprint 定稿，REPORT 交接）
 
 ### 1. 逐件对照（用 R31a 工具）
-- Web 展示页按 `01-system.html` 规格格重排，每个规格格一个小节路由 `/showcase/components/<小节 id>`；规格格选择器、`mini()` 处理、`.doccard` 跳过沿用 R31a 契约 §1。新清单 `views/web-R31b-components.json`（浅 / 深；无响应式差异的组件只比 1440，有断点差异的——如 Drawer——比 1440 / 1024 / 390）。
+- Web 展示页按 `../../archive/2026-10-07_v1-redesign/01-system.html` 规格格重排，每个规格格一个小节路由 `/showcase/components/<小节 id>`；规格格选择器、`mini()` 处理、`.doccard` 跳过沿用 R31a 契约 §1。新清单 `views/web-R31b-components.json`（浅 / 深；无响应式差异的组件只比 1440，有断点差异的——如 Drawer——比 1440 / 1024 / 390）。
 - 每个组件另以 `?env=legacy` 再比一次（「旧页面 + 新壳」环境），结果应与新页面环境一致。
 - **判定（RD-29）**：所有超阈值带都归因为 `[data]` / `[raster]` / `[contrast]`（限 `contrast-substitutions.json`）即通过，raw 只作参考，与 App §20 一致。
 

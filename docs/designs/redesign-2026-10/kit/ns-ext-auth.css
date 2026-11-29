@@ -1,0 +1,525 @@
+/* =====================================================================
+   ns-ext-auth.css · 認証・オンボーディング・公開ページ 区域扩展（2026-11-29 夜）
+   只给 auth-onboarding-new-style.html 用；收口时并入 ns.css。所有类名带 au- 前缀，全部作用在 .m3.au-f 画框内。
+   用到的 token 全部来自组件库（--card / --well / --line / --line-2 / --ink / --ink-2 / --acc / --acc-soft / --acc-ink / --ok / --bad / --warn / d0–d3）。
+   ===================================================================== */
+
+/* 0 · 画框标记：本区域画框都带 .au-f；<b> 一律 600（只许 400 / 600） */
+html .m3.au-f b, html .m3.au-f strong { font-weight: 600; }
+html .m3.au-f { --au-ln: var(--line-2, rgba(30, 20, 50, .14)); }
+html .m3.au-f[data-theme="dark"] { --au-ln: rgba(255, 255, 255, .12); }
+
+/* 1 · 无左栏的画框（登录前的公开页 / 认证页 / 引导）：单列，从上往下 = 提醒条? → 顶栏 → 主区 */
+html .m3.au-full { grid-template-columns: minmax(0, 1fr); align-content: start; }
+/* 有左栏 + 全站提醒条：提醒条横跨整个画框最上面（产品里在页面最顶，随页面滚走、不能关） */
+html .m3.au-vnf { grid-template-rows: auto minmax(0, 1fr); }
+html .m3.au-f > .au-vn { grid-column: 1 / -1; }
+
+/* 2 · EmailNotice（全站「邮箱未验证」提醒条）：白底 + 底边细线，44 高，居中一行：主色图标 + 一句 + XS 按钮。
+   不铺色块（旧版是主色浅底整条）；对标 GitHub / Vercel 的验证提醒：一行、不挡操作、不能关。 */
+html .m3 .au-vn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 44px; padding: 0 26px; background: var(--card); border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink); white-space: nowrap; }
+html .m3 .au-vn > svg.i { width: 16px; height: 16px; color: var(--acc); }
+html .m3 .au-vn.ok > svg.i { color: var(--ok); }
+html .m3 .au-vn .au-sub { font-size: 12px; color: var(--ink-2); }
+html .m3[data-theme="dark"] .au-vn { background: var(--d1); }
+
+/* 3 · PublicTopBar（无左栏页面的顶栏）：60 高，Logo + Orbit + 文字导航 + 右侧按钮（推荐在最右） */
+html .m3 .au-top { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 26px; border-bottom: 1px solid var(--line); }
+html .m3 .au-top .au-lg { width: 32px; height: 32px; border-radius: 10px; background: var(--acc); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 600; flex: none; }
+html .m3[data-theme="dark"] .au-top .au-lg { color: var(--d0); }
+html .m3 .au-top > b { font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .au-top .sp { flex: 1; }
+html .m3 .au-top .au-nav { display: flex; align-items: center; gap: 22px; margin-left: 28px; }
+html .m3 .au-top .au-nav a { font-size: 14px; color: var(--ink-2); cursor: pointer; }
+html .m3 .au-top .au-nav a.on { color: var(--ink); font-weight: 600; }
+html .m3 .au-top .au-tx { font-size: 12px; color: var(--ink-2); margin-right: 6px; }
+html .m3 .au-top .stp { position: absolute; left: 50%; transform: translateX(-50%); width: 520px; }
+html .m3 .au-top { position: relative; }
+
+/* 4 · 居中容器 */
+html .m3 .au-wrap { width: 100%; max-width: var(--aw, 1040px); margin: 0 auto; }
+
+/* 5 · 文字链接（只做「去别处看 / 切换到另一屏」）：12 / 400 ink-2，悬停下划线；
+   .u = 句子里的条款链接（常驻下划线、深字）；.s = 一组里唯一的切换入口（12 / 600 主色深字，如「新規登録」） */
+html .m3 .au-a { font-size: 12px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+html .m3 .au-a:hover { text-decoration: underline; text-underline-offset: 3px; }
+html .m3 .au-a.u { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--au-ln); }
+html .m3 .au-a.s { font-weight: 600; color: var(--acc-ink); }
+html .m3 .au-a svg.i { width: 12px; height: 12px; vertical-align: -2px; }
+html .m3 .au-fine { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .au-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+html .m3 .au-row .sp { flex: 1; }
+
+/* 6 · SSO 行（Google で続ける）：和 Button M 同一家（白底细边 36 / 10 圆角 / 14·600），只是占满表单宽——
+   对标 Linear / Notion / Vercel 登录：第三方登录一律整行；Google 品牌规范要求标准彩色 G 标（16px，颜色只在这个小标上）。 */
+html .m3 .au-sso { display: flex; align-items: center; justify-content: center; gap: 8px; height: 36px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--au-ln); font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+html .m3 .au-sso svg { width: 16px; height: 16px; flex: none; }
+html .m3 .au-sso svg.i { color: var(--ink-2); }
+html .m3[data-theme="dark"] .au-sso { background: var(--d2); }
+/* 分隔：「またはメールアドレスで」 */
+html .m3 .au-or { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-or::before, html .m3 .au-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+/* 输入框里的 XS 按钮（表示 / 隠す）靠右 */
+html .m3 .inp > .btn3.xs { margin-left: auto; margin-right: -6px; }
+/* 密码要求一行：勾 + 12 小字；达标 = 绿勾 */
+html .m3 .au-req { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-req svg.i { width: 14px; height: 14px; color: var(--ink-2); }
+html .m3 .au-req.ok svg.i { color: var(--ok); }
+
+/* 7 · StatusSheet（独立页上的一张卡：验证完成 / 链接过期 / 404 / 维护中 / 链接无效）
+   = Card + 弹窗的同一套骨架（头：图标 + 标题 18 + 一句 12；身；脚：浅底、右按钮），让「页上的一张卡」和「弹窗」长得一样。
+   对标 Linear / Stripe 的认证与错误页：页面中间一张 440 宽的卡，不放左栏。 */
+html .m3 .card.au-sheet { width: 440px; max-width: 100%; padding: 0; overflow: hidden; margin: 72px auto 0; }
+html .m3 .card.au-sheet.m { width: 600px; }
+html .m3 .au-sheet .mh { display: flex; align-items: flex-start; gap: 12px; padding: 22px 22px 16px; }
+html .m3 .au-sheet .mh .t { flex: 1; min-width: 0; }
+html .m3 .au-sheet .mh b { display: block; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
+html .m3 .au-sheet .mh .t > span { display: block; font-size: 12px; line-height: 18px; color: var(--ink-2); margin-top: 4px; }
+html .m3 .au-sheet .mb { padding: 0 22px 20px; display: grid; gap: 12px; }
+html .m3 .au-sheet .mf { display: flex; align-items: center; gap: 8px; padding: 12px 22px; border-top: 1px solid var(--line); background: var(--well); }
+html .m3 .au-sheet .mf .sp { flex: 1; }
+html .m3 .au-sheet .mf .nt { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-2); }
+html .m3[data-theme="dark"] .au-sheet .mf { background: var(--d2); }
+/* 状态图标：40 圆，白底细边（小控件一家），颜色只在图标上 */
+html .m3 .au-ic { width: 40px; height: 40px; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 1px var(--au-ln); display: grid; place-items: center; color: var(--acc); flex: none; }
+html .m3 .au-ic svg.i { width: 18px; height: 18px; }
+html .m3 .au-ic.ok { color: var(--ok); } html .m3 .au-ic.bad { color: var(--ink); } html .m3 .au-ic.warn { color: var(--warn); } html .m3 .au-ic.mut { color: var(--ink-2); }
+html .m3[data-theme="dark"] .au-ic { background: var(--d2); }
+/* 卡里的一组键值（再開の予定 等） */
+html .m3 .au-kv { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--au-ln); }
+html .m3 .au-kv span { font-size: 12px; color: var(--ink-2); }
+html .m3 .au-kv b { font-size: 14px; color: var(--ink); }
+html .m3 .au-p { font-size: 14px; line-height: 22px; color: var(--ink-2); }
+html .m3 .au-p b { color: var(--ink); }
+
+/* 8 · 落地页 Hero：左文字列（大标题 40 / 600 = 全站最大字号档）+ 右侧产品真实界面的样例卡 */
+html .m3 .au-hero { display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 56px; align-items: center; padding: 52px 0 44px; }
+html .m3 .au-eye { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-eye svg.i { width: 14px; height: 14px; color: var(--acc); }
+html .m3 .au-h1 { font-size: 40px; line-height: 52px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); margin: 14px 0 16px; white-space: pre-line; }
+html .m3 .au-lede { font-size: 14px; line-height: 24px; color: var(--ink-2); max-width: 500px; }
+html .m3 .au-cta { display: flex; align-items: center; gap: 8px; margin-top: 26px; }
+html .m3 .au-cta + .au-fine { margin-top: 10px; }
+html .m3 .au-stack { display: grid; gap: 12px; }
+html .m3 .au-stack .card > .ch .chipS { margin-left: 2px; }
+html .m3 .au-feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+html .m3 .au-feat { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+html .m3 .au-feat .au-ic { grid-row: span 2; }
+html .m3 .au-feat b { font-size: 14px; color: var(--ink); padding-top: 2px; }
+html .m3 .au-feat span:not(.au-ic) { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+/* 人物小行（样例卡、名单预览）：36 头像 + 名字 / 公司 */
+html .m3 .au-pr { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+html .m3 .card > .ch + .au-pr, html .m3 .au-pr:first-child { border-top: 0; padding-top: 0; }
+html .m3 .au-pr > div { flex: 1; min-width: 0; }
+html .m3 .au-pr > div b { display: block; font-size: 14px; color: var(--ink); }
+html .m3 .au-pr > div span { display: block; font-size: 12px; color: var(--ink-2); }
+
+/* 9 · 引导（オンボーディング）：顶栏里放步骤条；主区 = 标题块 + 左表单卡 / 右「相手から見えるあなた」+ 底部操作条 */
+html .m3 .au-ob { max-width: 1120px; margin: 0 auto; }
+html .m3 .au-obt { margin: 4px 0 14px; }
+html .m3 .au-obt p { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+html .m3 .au-obg { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
+html .m3 .au-obg > .col { display: grid; gap: 14px; align-content: start; min-width: 0; }
+html .m3 .card.au-obf { display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+html .m3 .au-obf .sp { flex: 1; }
+html .m3 .au-saved { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-saved svg.i { width: 13px; height: 13px; color: var(--ok); }
+html .m3 .au-miss { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink); }
+html .m3 .au-miss svg.i { width: 13px; height: 13px; }
+html .m3 .au-form { display: grid; gap: 14px; }
+html .m3 .au-form.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html .m3 .au-form.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html .m3 .au-form .w2 { grid-column: span 2; }
+html .m3 .card .au-lead { font-size: 12px; line-height: 18px; color: var(--ink-2); margin: -4px 0 12px; }
+html .m3 .card .au-lead + .au-form { margin-top: 0; }
+html .m3 .au-hr { height: 1px; background: var(--line); margin: 16px 0; border: 0; }
+/* 名刺读取区（.drop 的横向紧凑版：一行图标 + 两行字 + 右侧按钮） */
+html .m3 .au-drop { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1.5px dashed var(--au-ln); margin-bottom: 16px; }
+html .m3 .au-drop.done { border-style: solid; border-width: 1px; }
+html .m3 .au-drop > svg.i { width: 22px; height: 22px; color: var(--ink-2); flex: none; }
+html .m3 .au-drop.done > svg.i { color: var(--ok); }
+html .m3 .au-drop > div { flex: 1; min-width: 0; }
+html .m3 .au-drop > div > b { display: block; font-size: 14px; color: var(--ink); }
+html .m3 .au-drop > div > span { display: block; font-size: 12px; color: var(--ink-2); }
+/* 可选标签（目標の強み・話題・事業 等的多选）：和 Button S 同高 32、白底细边；选中 = 主色 1.5px 边 + 主色浅底 + 主色深字（同 .ocard.on / 时间 chip） */
+html .m3 .au-togs { display: flex; flex-wrap: wrap; gap: 6px; }
+html .m3 .au-tog { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 1px var(--au-ln); font-size: 14px; color: var(--ink); white-space: nowrap; cursor: pointer; }
+html .m3 .au-tog svg.i { width: 13px; height: 13px; color: var(--ink-2); }
+html .m3 .au-tog.on { box-shadow: inset 0 0 0 1.5px var(--acc); background: var(--acc-soft); color: var(--acc-ink); font-weight: 600; }
+html .m3 .au-tog.on svg.i { color: var(--acc-ink); }
+html .m3 .au-tog em { font-style: normal; font-size: 12px; font-weight: 400; color: var(--ink-2); }
+html .m3[data-theme="dark"] .au-tog { background: transparent; }
+html .m3[data-theme="dark"] .au-tog.on { background: var(--acc-soft); }
+/* 一组标签的小标题行：名称 12/600 + 上限 + 来源 Tag + 右侧 XS */
+html .m3 .au-gh { display: flex; align-items: center; gap: 8px; margin: 14px 0 8px; font-size: 12px; font-weight: 600; color: var(--ink); }
+html .m3 .au-gh:first-child { margin-top: 0; }
+html .m3 .au-gh em { font-style: normal; font-weight: 400; color: var(--ink-2); }
+html .m3 .au-gh .sp { flex: 1; }
+/* 目标大选项：3 列 .ocard，选中的右上角显示选择顺序（1 / 2） */
+html .m3 .au-goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+html .m3 .au-goals .ocard > div { flex: 1; min-width: 0; }
+html .m3 .au-goals .ocard.on > svg.i { color: var(--acc-ink); }
+html .m3 .au-no { width: 20px; height: 20px; border-radius: 50%; background: var(--acc); color: #fff; display: grid; place-items: center; font: 600 12px var(--num); flex: none; }
+html .m3[data-theme="dark"] .au-no { color: var(--d0); }
+/* 右栏预览：「相手から見えるあなた」——还没填的位置画成虚线占位行 */
+html .m3 .au-who { display: flex; align-items: center; gap: 12px; }
+html .m3 .au-who > div { min-width: 0; }
+html .m3 .au-who b { display: block; font-size: 14px; color: var(--ink); }
+html .m3 .au-who span { display: block; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+html .m3 .au-ghost { display: flex; align-items: center; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px dashed var(--au-ln); font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+html .m3 .au-pv { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 18px; color: var(--ink-2); padding: 8px 0; border-top: 1px solid var(--line); }
+html .m3 .card > .ch + .au-pv { border-top: 0; padding-top: 0; }
+html .m3 .au-pv svg.i { width: 14px; height: 14px; flex: none; margin-top: 2px; color: var(--ink-2); }
+html .m3 .au-use b { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink); }
+html .m3 .au-use b svg.i { width: 14px; height: 14px; color: var(--ink-2); }
+html .m3 .au-use p { font-size: 12px; line-height: 18px; color: var(--ink-2); margin-top: 4px; }
+html .m3 .au-use + .au-use { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+/* AI 草稿正文（放在 .att .ab 里） */
+html .m3 .au-bio { font-size: 14px; line-height: 24px; color: var(--ink); padding: 12px 0; }
+html .m3 .au-bio.edit { margin: 10px 0; padding: 10px 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--acc), 0 0 0 3px color-mix(in oklab, var(--acc) 18%, transparent); }
+html .m3 .au-bones { display: grid; gap: 10px; padding: 14px 0; }
+
+/* 10 · はじめの 3 ステップ（/app/start）：三张步骤卡（可点）+ 当前步内容卡 */
+html .m3 .au-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+html .m3 .au-step { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 1px var(--au-ln); cursor: pointer; }
+html .m3 .au-step.on { box-shadow: inset 0 0 0 1.5px var(--acc); background: var(--acc-soft); }
+html .m3 .au-step > i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 600 12px var(--num); font-style: normal; box-shadow: inset 0 0 0 1px var(--au-ln); color: var(--ink-2); background: var(--card); flex: none; }
+html .m3 .au-step.done > i { background: var(--acc); color: #fff; box-shadow: none; }
+html .m3[data-theme="dark"] .au-step.done > i { color: var(--d0); }
+html .m3 .au-step.done > i svg.i { width: 12px; height: 12px; stroke-width: 3; }
+html .m3 .au-step.on > i { box-shadow: inset 0 0 0 1.5px var(--acc); color: var(--acc-ink); }
+html .m3 .au-step > div { min-width: 0; }
+html .m3 .au-step b { display: block; font-size: 14px; color: var(--ink); }
+html .m3 .au-step span { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-step span svg.i { width: 12px; height: 12px; }
+html .m3[data-theme="dark"] .au-step { background: transparent; }
+html .m3[data-theme="dark"] .au-step.on { background: var(--acc-soft); }
+/* 人脈 3 格：已确认 = 白底细边 + 头像；空 = 虚线 + 加号 */
+html .m3 .au-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+html .m3 .au-slot { display: flex; align-items: center; gap: 10px; height: 64px; padding: 0 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--au-ln); min-width: 0; }
+html .m3 .au-slot > div { flex: 1; min-width: 0; }
+html .m3 .au-slot b { display: block; font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .au-slot span:not(.avM):not(.ptag) { display: block; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .au-slot.empty { box-shadow: none; border: 1px dashed var(--au-ln); }
+html .m3 .au-slot.empty > svg.i { width: 16px; height: 16px; color: var(--ink-2); }
+/* 进度：数字 + 6px 细条（同 .nst .bar2） */
+html .m3 .au-prog { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-prog b { font: 600 12px var(--num); color: var(--ink); }
+html .m3 .au-prog .au-bar { flex: 1; height: 6px; border-radius: 3px; background: var(--well); overflow: hidden; }
+html .m3 .au-prog .au-bar i { display: block; height: 100%; background: var(--acc); border-radius: 3px; }
+html .m3[data-theme="dark"] .au-prog .au-bar { background: var(--d2); }
+/* 卡片底部的操作行（左一句说明，右按钮，推荐最右） */
+html .m3 .au-cf { display: flex; align-items: center; gap: 8px; margin: 16px -16px -14px; padding: 12px 16px; border-top: 1px solid var(--line); }
+html .m3 .au-cf .sp { flex: 1; }
+html .m3 .au-cf .nt { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-cf .nt svg.i { width: 13px; height: 13px; }
+/* 示例小圆点（サンプル表示的进度 ●●○） */
+html .m3 .au-pips { display: inline-flex; gap: 4px; }
+html .m3 .au-pips i { width: 6px; height: 6px; border-radius: 50%; background: var(--au-ln); }
+html .m3 .au-pips i.on { background: var(--acc); }
+
+/* 11 · 公開ページ（主催者）：头卡 + 统计 + 关注列；活动三列；过去活动两列行 */
+html .m3 .card.au-host { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 20px; align-items: start; padding: 22px 24px; }
+html .m3 .au-host .au-k { font-size: 12px; color: var(--ink-2); }
+html .m3 .au-host h2 { margin-top: 2px; }
+html .m3 .au-host .au-bio2 { font-size: 14px; line-height: 22px; color: var(--ink-2); margin-top: 6px; max-width: 620px; }
+html .m3 .au-stats { display: flex; gap: 36px; margin-top: 16px; }
+html .m3 .au-stats > div span { display: block; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-stats > div b { font: 600 26px/32px var(--num); color: var(--ink); }
+html .m3 .au-stats > div b small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-left: 3px; }
+html .m3 .au-fol { display: grid; justify-items: end; gap: 6px; }
+html .m3 .au-fol .au-fine { white-space: nowrap; }
+html .m3 .au-sh { display: flex; align-items: baseline; gap: 8px; margin: 22px 0 10px; }
+html .m3 .au-sh b { font-size: 14px; color: var(--ink); }
+html .m3 .au-sh span { font-size: 12px; color: var(--ink-2); }
+html .m3 .au-evs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+html .m3 .au-evs .ec .bd { gap: 4px; }
+html .m3 .au-evf { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+html .m3 .au-evf .sp { flex: 1; }
+html .m3 .au-pasts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+html .m3 .au-past { display: flex; align-items: center; gap: 12px; height: 64px; border-top: 1px solid var(--line); min-width: 0; cursor: pointer; }
+html .m3 .au-pasts .au-past:nth-child(-n+2) { border-top: 0; }
+html .m3 .au-past .th { width: 44px; height: 44px; border-radius: 10px; background: center/cover no-repeat var(--well); flex: none; filter: saturate(.55); }
+html .m3 .au-past > div { min-width: 0; }
+html .m3 .au-past b { display: block; font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .au-past span { display: block; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-foot { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 26px; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-none { display: flex; align-items: center; gap: 12px; }
+html .m3 .au-none > div { flex: 1; min-width: 0; }
+html .m3 .au-none b { display: block; font-size: 14px; color: var(--ink); }
+html .m3 .au-none > div > span { display: block; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-ghosts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+
+/* 12 · ヘルプセンター：搜索框（整宽 .inp）+ FAQ 手风琴行 + 联系卡 */
+html .m3 .au-faq { padding: 12px 0; border-top: 1px solid var(--line); }
+html .m3 .card > .ch + .au-faq { border-top: 0; padding-top: 2px; }
+html .m3 .au-faq .q { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+html .m3 .au-faq .q .sp { flex: 1; }
+html .m3 .au-faq .q svg.i { width: 14px; height: 14px; color: var(--ink-2); }
+html .m3 .au-faq p { font-size: 14px; line-height: 22px; color: var(--ink-2); margin-top: 6px; }
+html .m3 .au-faq mark { background: var(--acc-soft); color: var(--acc-ink); border-radius: 3px; padding: 0 2px; }
+html .m3 .au-hc { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; margin-top: 14px; }
+html .m3 .au-hc > .col { display: grid; gap: 14px; align-content: start; min-width: 0; }
+html .m3 .au-ttl { margin: 26px 0 16px; }
+html .m3 .au-ttl p { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+html .m3 .au-ttl + .inp { margin-top: 16px; }
+
+/* 13 · 补充 */
+html .m3 .fld > label .au-a { margin-left: auto; }
+html .m3 .sel.err { box-shadow: inset 0 0 0 1px var(--bad); }
+html .m3 .opt .au-a { font-size: inherit; }
+html .m3 .au-stk { display: grid; gap: 8px; }
+html .m3 .au-goals.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+html .m3 .au-qr { width: 176px; height: 176px; padding: 10px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--au-ln); justify-self: center; }
+html .m3 .au-qr svg { width: 100%; height: 100%; display: block; }
+html .m3 .au-q { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--ink); }
+html .m3 .au-q .ptag { margin-top: 1px; }
+html .m3 .au-goal { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--au-ln); }
+html .m3 .au-goal > div { flex: 1; min-width: 0; }
+html .m3 .au-goal > div > span { display: block; font-size: 12px; color: var(--ink-2); }
+html .m3 .au-goal b { display: block; font-size: 14px; color: var(--ink); margin-top: 2px; }
+html .m3 .au-sect { font-size: 12px; color: var(--ink-2); margin: 16px 0 8px; }
+html .m3 .au-sect:first-child { margin-top: 0; }
+html .m3 .main3 > .au-wrap > .top, html .m3 .au-wrap > .au-ttl:first-child { margin-top: 0; }
+html .m3 .au-mt { margin-top: 12px; }
+html .m3.au-f .btnS > svg:not(.i), html .m3.au-f .btnP > svg:not(.i), html .m3.au-f .btn3 > svg:not(.i) { width: 16px; height: 16px; flex: none; }
+html .m3.au-f .btn3.xs > svg:not(.i) { width: 13px; height: 13px; }
+html .m3 .opt .au-ot { font-style: normal; font-size: 14px; color: var(--ink); }
+html .m3.au-f .btn3, html .m3.au-f .btnP, html .m3.au-f .btnS { white-space: nowrap; flex: none; }
+html .m3 .au-form { align-items: start; }
+html .m3.au-f .fld { align-content: start; }
+html .m3.au-f .fld > label { min-height: 20px; }
+html .m3.au-f .fld > label em { font-style: normal; }
+html .m3 .au-togs { align-items: center; }
+html .m3.au-f .att .af { height: auto; min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+html .m3 .au-gap { height: 14px; }
+html .m3 .au-m { color: var(--ink-2); }
+html .m3 .au-ink { color: var(--ink); }
+html .m3 .au-sub2 { margin: 4px 0 16px; }
+html .m3 .grid.au-gt { margin-top: 14px; }
+html .m3 .au-body { font-size: 14px; line-height: 22px; color: var(--ink); }
+html .m3 .none2.au-nr { margin: 0 auto; padding: 28px 0; }
+html .m3 .au-slot.empty b { color: var(--ink-2); font-weight: 400; }
+html .m3 .au-wrap.w1180 { max-width: 1180px; } html .m3 .au-wrap.w960 { max-width: 960px; }
+html .m3 .au-ghost.au-g0 { margin-top: 0; } html .m3 .au-up { margin-top: -6px; }
+
+/* ===== 11-29 午 · 落地页重做（au2-）：产品真画面 + 层叠浮卡 + 三步 + 活动 + 收尾 ===== */
+html .m3 .au2-page { padding-bottom: 40px; }
+html .m3 .au2-hero { display: grid; grid-template-columns: minmax(0, 1fr) 620px; gap: 48px; align-items: center; padding: 56px 0 72px; }
+html .m3 .au2-eye { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); background: var(--card); font-size: 12px; color: var(--ink-2); }
+html .m3 .au2-eye svg.i { width: 14px; height: 14px; color: var(--acc); }
+html .m3 .au2-lede { font-size: 18px; line-height: 30px; color: var(--ink-2); max-width: 520px; margin-bottom: 26px; }
+html .m3 .au2-stage { position: relative; height: 440px; }
+html .m3 .au2-win { position: absolute; left: 40px; top: 0; right: 0; height: 380px; padding: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); overflow: hidden; }
+html .m3 .au2-rail { display: grid; align-content: start; justify-items: center; gap: 14px; padding: 14px 0; border-right: 1px solid var(--line); }
+html .m3 .au2-rail .au-lg { width: 28px; height: 28px; border-radius: 8px; background: var(--acc); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+html .m3 .au2-rail i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--ink-2); }
+html .m3 .au2-rail i.on { background: var(--acc-soft); color: var(--acc-ink); }
+html .m3 .au2-body { padding: 18px 18px 0; display: grid; align-content: start; gap: 0; }
+html .m3 .au2-hi { display: grid; gap: 2px; margin-bottom: 10px; }
+html .m3 .au2-hi b { font-size: 18px; font-weight: 600; }
+html .m3 .au2-hi span { font-size: 12px; color: var(--ink-2); }
+html .m3 .au2-tr { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; height: 52px; border-bottom: 1px solid var(--line); }
+html .m3 .au2-tr .ck { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-4); }
+html .m3 .au2-tr .m { display: grid; gap: 1px; min-width: 0; }
+html .m3 .au2-tr b { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .au2-tr .m span { font-size: 12px; color: var(--ink-2); }
+html .m3 .au2-ev { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 8px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+html .m3 .au2-ev img { width: 56px; height: 40px; border-radius: 6px; object-fit: cover; }
+html .m3 .au2-ev .m { display: grid; gap: 1px; } html .m3 .au2-ev b { font-size: 14px; font-weight: 600; } html .m3 .au2-ev span { font-size: 12px; color: var(--ink-2); }
+html .m3 .au2-f1 { position: absolute; left: 0; bottom: 0; width: 300px; z-index: 2; }
+html .m3 .au2-f2 { position: absolute; right: -16px; top: 210px; width: 260px; z-index: 2; display: grid; gap: 6px; }
+html .m3 .au2-f2 p { font-size: 12px; line-height: 18px; color: var(--ink); }
+html .m3 .au2-dh { display: flex; align-items: center; gap: 6px; } html .m3 .au2-dh b { font-size: 14px; font-weight: 600; } html .m3 .au2-dh svg.i { width: 14px; height: 14px; color: var(--acc); }
+html .m3 .au2-m { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+html .m3 .au2-m svg.i { width: 12px; height: 12px; }
+html .m3 .au2-sec { display: grid; gap: 6px; margin-bottom: 22px; }
+html .m3 .au2-k { font-size: 12px; font-weight: 600; color: var(--acc-ink); }
+html .m3[data-theme="dark"] .au2-k { color: var(--acc); }
+html .m3 .au2-h2 { font-size: 26px; line-height: 34px; font-weight: 600; color: var(--ink); }
+html .m3 .au2-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 72px; }
+html .m3 .au2-st { display: grid; gap: 6px; align-content: start; }
+html .m3 .au2-ill { height: 168px; border-radius: 16px; background: var(--card); box-shadow: var(--sh); display: grid; place-items: center; padding: 18px; margin-bottom: 10px; }
+html .m3 .au2-st .n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); font-size: 12px; color: var(--ink-2); }
+html .m3 .au2-st b { font-size: 18px; font-weight: 600; }
+html .m3 .au2-st p { font-size: 14px; line-height: 22px; color: var(--ink-2); }
+html .m3 .au2-cards { position: relative; width: 220px; height: 110px; }
+html .m3 .au2-cards .nw2-ph { position: absolute; width: 120px; height: 76px; }
+html .m3 .au2-cards .c0 { left: 0; top: 24px; transform: rotate(-6deg); } html .m3 .au2-cards .c1 { left: 44px; top: 12px; transform: rotate(2deg); } html .m3 .au2-cards .c2 { left: 88px; top: 26px; transform: rotate(7deg); }
+html .m3 .au2-cnt { position: absolute; right: 0; bottom: -6px; font-size: 26px; font-weight: 600; color: var(--ink); }
+html .m3 .au2-cnt small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-left: 2px; }
+html .m3 .au2-need { width: 100%; display: grid; gap: 12px; }
+html .m3 .au2-need > div { display: grid; grid-template-columns: 96px minmax(0, 1fr) 32px; gap: 10px; align-items: center; font-size: 12px; color: var(--ink-2); }
+html .m3 .au2-need i { display: flex; gap: 3px; } html .m3 .au2-need u { flex: 1; height: 8px; border-radius: 2px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); } html .m3 .au2-need u.on { background: var(--acc); box-shadow: none; }
+html .m3 .au2-need em { font-style: normal; font-weight: 600; color: var(--ink); text-align: right; }
+html .m3 .au2-act { width: 100%; display: grid; gap: 12px; }
+html .m3 .au2-act .au2-tr { grid-template-columns: 16px minmax(0, 1fr); border-bottom: 0; }
+html .m3 .au2-btns { display: flex; justify-content: flex-end; gap: 6px; }
+html .m3 .au2-evs { display: grid; grid-template-columns: minmax(0, 1fr) 280px 280px; gap: 14px; align-items: center; margin-bottom: 72px; }
+html .m3 .au2-evt { display: grid; gap: 8px; padding-right: 32px; }
+html .m3 .au2-evt .au2-lede { font-size: 14px; line-height: 24px; margin: 0; }
+html .m3 .au2-ec { padding: 0; overflow: hidden; }
+html .m3 .au2-ec .cv { height: 150px; background-size: cover; background-position: center; position: relative; }
+html .m3 .au2-ec .b { padding: 14px; display: grid; gap: 4px; } html .m3 .au2-ec .b b { font-size: 14px; font-weight: 600; }
+html .m3 .au2-ec .b span { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); } html .m3 .au2-ec .b svg.i { width: 14px; height: 14px; }
+html .m3 .au2-end { display: flex; align-items: center; gap: 10px; padding: 24px 28px; }
+html .m3 .au2-end > div { display: grid; gap: 4px; } html .m3 .au2-end b { font-size: 18px; font-weight: 600; } html .m3 .au2-end > div span { font-size: 12px; color: var(--ink-2); }
+html .m3 .au2-end .sp { flex: 1; }
+html .m3 .au2-ec .dtc { position: absolute; left: 12px; top: 12px; background: var(--card); border-radius: 10px; padding: 4px 10px 6px; text-align: center; display: grid; }
+html .m3 .au2-ec .dtc small { font-size: 12px; color: var(--acc-ink); font-weight: 600; } html .m3 .au2-ec .dtc b { font-size: 18px; line-height: 22px; font-weight: 600; color: var(--ink); }
+html .m3 .au2-cards { width: 240px; } html .m3 .au2-cnt { right: -8px; bottom: -18px; }
+
+/* =====================================================================
+   11-29 夜 · 二级界面「不平淡」（au3-）：照 settings st3- / host hs3- / events ev3- 样板的做法，
+   只用 主色深浅 + 灰；字号 12 / 14 / 18 / 22，字重 400 / 600；嵌套面板不用 .card（卡片只有一档立体感）。
+   ===================================================================== */
+/* 表单分区：主色 12/600 小标题 + 一句说明（12 ink-2）；分区之间细线 */
+html .m3 .au3-sec { padding: 16px 0 0; margin-top: 16px; border-top: 1px solid var(--line); }
+html .m3 .au3-sec:first-child { padding-top: 0; margin-top: 0; border-top: 0; }
+html .m3 .au3-sh { display: flex; align-items: baseline; gap: 10px; min-width: 0; margin-bottom: 12px; }
+html .m3 .au3-sh > b { flex: none; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--acc); }
+html .m3 .au3-sh > span { min-width: 0; font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .au3-sh > .sp { flex: 1; }
+html .m3 .au3-sh > .ptag { align-self: center; }
+html .m3 .au-gh.au3-k { color: var(--acc); }
+
+/* 名刺缩略图（读到的是哪张名片）：灰底照片位 + 名片轮廓（复用 .nw2-ph），88×56 */
+html .m3 .au-drop .nw2-ph.au3-th { width: 88px; height: 56px; border-radius: 8px; }
+html .m3 .au-drop .nw2-ph.au3-th.miss { box-shadow: inset 0 0 0 1px var(--au-ln); }
+
+/* 实时预览舞台：浅灰底里放一张「参加者卡」（同 参加者一覧 的人）；没填的位置 = 虚线行 */
+html .m3 .au3-stage { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: var(--well); }
+html .m3 .au3-stage > .cap { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+html .m3 .au3-stage > .cap svg.i { width: 12px; height: 12px; flex: none; }
+html .m3 .au3-pvc { display: grid; gap: 10px; padding: 12px; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); min-width: 0; }
+html .m3 .au3-pvc .hd { display: flex; align-items: center; gap: 10px; min-width: 0; }
+html .m3 .au3-pvc .hd .avM { width: 36px; height: 36px; font-size: 14px; flex: none; }
+html .m3 .au3-pvc .hd > div { display: grid; min-width: 0; }
+html .m3 .au3-pvc .hd b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+html .m3 .au3-pvc .hd span { font-size: 12px; line-height: 16px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .au3-pvc .tg { display: flex; flex-wrap: wrap; gap: 6px; }
+html .m3 .au3-pvc .hid { display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px; border-radius: 8px; border: 1px dashed var(--au-ln); font-size: 12px; color: var(--ink-2); box-sizing: border-box; }
+html .m3 .au3-pvc .hid svg.i { width: 12px; height: 12px; flex: none; }
+html .m3 .au3-pvc .bio { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; line-height: 18px; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+html .m3 .au3-pvc .ml { display: grid; gap: 4px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .au3-pvc .ml b { font-size: 12px; font-weight: 600; color: var(--ink); }
+html .m3 .au3-pvc .ml p { margin: 0; color: var(--ink); }
+html .m3 .au3-pvc .ln { display: block; height: 8px; border-radius: 4px; background: var(--well); }
+/* 公开与否：名称 14 · 右侧 12（锁 = 不公开） */
+html .m3 .au3-vis { display: grid; margin-top: 12px; }
+html .m3 .au3-vis .r { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink); }
+html .m3 .au3-vis .r > span { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+html .m3 .au3-vis .r > span svg.i { width: 12px; height: 12px; }
+/* 进入下一步要的项：勾选圈清单（同 st3-ck） */
+html .m3 .au3-ck { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+html .m3 .au3-ck li { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .au3-ck li > i { width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; flex: none; box-shadow: inset 0 0 0 1.5px var(--line-2, var(--line)); color: #fff; }
+html .m3 .au3-ck li > i svg.i { width: 10px; height: 10px; stroke-width: 3; }
+html .m3 .au3-ck li.ok { color: var(--ink); }
+html .m3 .au3-ck li.ok > i { background: var(--acc); box-shadow: none; }
+
+/* 弹窗顶部的对象预览：发出去的那封邮件（件名 / 宛先 / 本文の要点） */
+html .m3 .au3-mail { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--well); }
+html .m3 .au3-mail .mk { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .au3-mail .mk b { min-width: 0; font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .au3-mail .mk em { font-style: normal; color: var(--ink); }
+html .m3 .au3-mail .mbd { display: grid; gap: 6px; padding: 10px 12px; border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); font-size: 12px; line-height: 18px; color: var(--ink); }
+html .m3 .au3-mail .mbd .mlk { display: flex; align-items: center; gap: 6px; color: var(--acc-ink); }
+html .m3 .au3-mail .mbd .mlk svg.i { width: 12px; height: 12px; flex: none; }
+html .m3 .au3-mail .mbd .mnt { color: var(--ink-2); }
+/* 弹窗顶部的对象预览：人 / 主催者 / 示例操作（头像 + 两行 + 右侧 Tag） */
+html .m3 .au3-obj { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--well); min-width: 0; }
+html .m3 .au3-obj .avM { width: 36px; height: 36px; font-size: 14px; flex: none; }
+html .m3 .au3-obj > div { flex: 1; display: grid; min-width: 0; }
+html .m3 .au3-obj b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .au3-obj span:not(.avM):not(.ptag) { font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* はじめの 3 ステップ：内容卡的头 = 主色小标题 + 一句（14/600）+ 依据 12；右侧小图形（竖线隔开） */
+html .m3 .au3-hd { display: flex; align-items: center; gap: 18px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+html .m3 .au3-hd > .say { flex: 1; display: grid; gap: 4px; min-width: 0; }
+html .m3 .au3-hd > .say .k { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--acc); }
+html .m3 .au3-hd > .say b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+html .m3 .au3-hd > .say span { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .au3-hd > .fig { display: flex; align-items: center; gap: 10px; padding-left: 18px; border-left: 1px solid var(--line); align-self: stretch; }
+html .m3 .au3-pips { display: inline-flex; gap: 4px; }
+html .m3 .au3-pips i { width: 24px; height: 8px; border-radius: 4px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+html .m3 .au3-pips i.on { background: var(--acc); box-shadow: none; }
+/* 头像叠（24，2px 卡色描边） */
+html .m3 .au3-stk { display: inline-flex; flex: none; }
+html .m3 .au3-stk .avM { width: 24px; height: 24px; font-size: 12px; box-shadow: 0 0 0 2px var(--card), inset 0 0 0 1px var(--line-2, var(--line)) !important; }
+html .m3 .au3-stk .avM + .avM { margin-left: -6px; }
+html .m3 .au3-who2 { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-2); min-width: 0; }
+html .m3 .au3-who2 b { font-weight: 600; color: var(--ink); }
+
+/* 主催者公開ページ：头卡（头像 72 + 主催者 + 名前 22 + 简介 / 右 フォロー）+ 下排关键数字 18（竖线隔开）+ 参加者の推移小柱 */
+html .m3 .card.au3-hc { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; column-gap: 20px; padding: 20px 22px 18px; }
+html .m3 .au3-hc > .avM.l { align-self: start; }
+html .m3 .au3-hc > .id { display: grid; gap: 2px; align-content: start; min-width: 0; }
+html .m3 .au3-hc > .id .k { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .au3-hc > .id h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--ink); }
+html .m3 .au3-hc > .id p { margin: 6px 0 0; max-width: 640px; font-size: 14px; line-height: 22px; color: var(--ink-2); }
+html .m3 .au3-hc > .au-fol { align-self: start; }
+html .m3 .au3-hc > .nums { grid-column: 2 / 4; display: flex; align-items: stretch; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+html .m3 .au3-hc > .nums > div { display: grid; gap: 2px; align-content: start; padding: 0 28px; position: relative; }
+html .m3 .au3-hc > .nums > div:first-child { padding-left: 0; }
+html .m3 .au3-hc > .nums > div + div::before { content: ''; position: absolute; left: 0; top: 2px; bottom: 2px; width: 1px; background: var(--line); }
+html .m3 .au3-hc > .nums span { font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; }
+html .m3 .au3-hc > .nums b { font: 600 18px/24px var(--num); color: var(--ink); white-space: nowrap; }
+html .m3 .au3-hc > .nums b small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-left: 3px; }
+html .m3 .au3-hc > .nums > .tr { flex: 1; }
+html .m3 .au3-cols { display: flex; align-items: end; gap: 6px; height: 48px; margin-top: 4px; }
+html .m3 .au3-cols > div { width: 28px; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) 18px; justify-items: center; }
+html .m3 .au3-cols > div > i { align-self: end; width: 16px; border-radius: 3px 3px 1px 1px; background: var(--acc-2); }
+html .m3 .au3-cols > div > i.on { background: var(--acc); }
+html .m3 .au3-cols > div > em { font: 400 12px/18px var(--num); font-style: normal; color: var(--ink-2); }
+html .m3 .au3-hc > .nums .none { font-size: 12px; line-height: 24px; color: var(--ink-2); }
+
+/* これからのイベント：次のイベント = 大卡（封面左 + 事实），其余 = 右侧小卡（主次） */
+html .m3 .au3-up { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; align-items: stretch; }
+html .m3 .au3-up.one { grid-template-columns: minmax(0, 1fr); }
+html .m3 .au3-up > .rc { display: grid; gap: 12px; grid-auto-rows: 1fr; }
+html .m3 .card.au3-nx { display: grid; grid-template-columns: 360px minmax(0, 1fr); padding: 0; overflow: hidden; }
+html .m3 .au3-nx > .cv { position: relative; min-height: 236px; background: center / cover no-repeat var(--well); }
+html .m3 .au3-nx > .cv .dtc, html .m3 .au3-sm > .cv .dtc { position: absolute; left: 12px; top: 12px; display: grid; text-align: center; padding: 4px 10px 6px; border-radius: 10px; background: var(--card); }
+html .m3 .au3-nx > .cv .dtc small, html .m3 .au3-sm > .cv .dtc small { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--acc-ink); }
+html .m3 .au3-nx > .cv .dtc b, html .m3 .au3-sm > .cv .dtc b { font: 600 18px/22px var(--num); color: var(--ink); }
+html .m3 .au3-nx > .bd { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; min-width: 0; }
+html .m3 .au3-nx > .bd .k { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--acc); }
+html .m3 .au3-nx > .bd > b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+html .m3 .au3-fx { display: grid; gap: 6px; margin-top: 10px; }
+html .m3 .au3-fx > div { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--ink); white-space: nowrap; }
+html .m3 .au3-fx svg.i { width: 15px; height: 15px; color: var(--ink-2); flex: none; }
+html .m3 .au3-nx .au-evf { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+html .m3 .card.au3-sm { display: grid; grid-template-columns: 112px minmax(0, 1fr); padding: 0; overflow: hidden; }
+html .m3 .au3-sm > .cv { position: relative; background: center / cover no-repeat var(--well); }
+html .m3 .au3-sm > .cv .dtc { left: 8px; top: 8px; padding: 2px 8px 4px; }
+html .m3 .au3-sm > .bd { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; min-width: 0; }
+html .m3 .au3-sm > .bd > b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .au3-sm > .bd > span { font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .au3-sm .au-evf { margin-top: auto; padding-top: 8px; }
+
+/* ヘルプ：FAQ 行前的话题图标（36 圆，白底细边，颜色只在图标上） */
+html .m3 .au-faq .q .au3-qi { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; box-shadow: inset 0 0 0 1px var(--au-ln); color: var(--acc); }
+html .m3 .au-faq .q .au3-qi svg.i { width: 14px; height: 14px; color: var(--acc); }
+html .m3 .au-faq.au3-f p { margin-left: 36px; }
+
+/* 深色：舞台 / 预览底 d2，舞台上的卡 d3；细线白 10–14% */
+html .m3[data-theme="dark"] .au3-stage, html .m3[data-theme="dark"] .au3-mail, html .m3[data-theme="dark"] .au3-obj { background: var(--d2); }
+html .m3[data-theme="dark"] .au3-pvc, html .m3[data-theme="dark"] .au3-mail .mbd { background: var(--d3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10); }
+html .m3[data-theme="dark"] .au3-pvc .ln { background: var(--d2); }
+html .m3[data-theme="dark"] .au3-ck li > i { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .22); color: var(--d0); }
+html .m3[data-theme="dark"] .au3-ck li.ok > i { box-shadow: none; }
+html .m3[data-theme="dark"] .au3-pips i { background: var(--d2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+html .m3[data-theme="dark"] .au3-pips i.on { background: var(--acc); box-shadow: none; }
+html .m3[data-theme="dark"] .au3-stk .avM { box-shadow: 0 0 0 2px var(--d1), inset 0 0 0 1px rgba(255, 255, 255, .14) !important; }
+html .m3[data-theme="dark"] .au3-mail .mbd .mlk { color: var(--acc); }
+/* 自查修正：小卡脚 = 残り席 + XS 按钮一行；小柱高一点 */
+html .m3 .au3-sm .au-evf .au-fine { white-space: nowrap; }
+html .m3 .au3-sm .au-evf { gap: 6px; padding-top: 10px; margin-top: auto; border-top: 1px solid var(--line); }
+html .m3 .au3-sm > .cv { min-height: 112px; }
+html .m3 .au3-cols { height: 60px; }
+html .m3 .au3-nx > .cv { min-height: 248px; }
+/* 11-29：引导第 1 步 一个分区一张卡（用户：分区不清） */
+html .m3 .card.au3-fc > .ch > span:not(.sp) { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .card.au3-fc + .card.au3-fc { margin-top: 0; }

@@ -112,7 +112,7 @@ type SecretaryPreviewDTO = {
 
 ## 8. 像素 SC 与画板预检（屏幕 ID ↔ 实查画板）
 
-2026-10-18 在本机 `3351` 静态服务（已停止）运行 `compare-redesign.mjs --list --design b5-me-inbox.html` / `b11-nav-v3.html` / `b8-responsive.html` / `b12-missing-states.html`：b5 的收件箱是 #0–8、深色 #65/#69；b11 秘書是 #26–30/#51；b8 **没有独立收件箱**的 1024/390 画板，b12 也没有 R13 的相应补板。序号只对当前 `origin/redesign` 有效；补画后用稳定 ID 和 `--list` 重新锁定。
+2026-10-18 在本机 `3351` 静态服务（已停止）运行 `compare-redesign.mjs --list --design ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html` / `../../archive/2026-10-07_v1-redesign/b11-nav-v3.html` / `../../archive/2026-10-07_v1-redesign/b8-responsive.html` / `../../archive/2026-10-07_v1-redesign/b12-missing-states.html`：b5 的收件箱是 #0–8、深色 #65/#69；b11 秘書是 #26–30/#51；b8 **没有独立收件箱**的 1024/390 画板，b12 也没有 R13 的相应补板。序号只对当前 `origin/redesign` 有效；补画后用稳定 ID 和 `--list` 重新锁定。
 
 | 屏幕 ID / 到达方式 | 画板（当前） | 门禁计划 |
 | --- | --- | --- |
@@ -132,7 +132,7 @@ type SecretaryPreviewDTO = {
 
 **主会话补画请求（不由 B 线擅改共享板）：** 在 b12 末尾追加稳定标号的无 mail 版本 `A-R13-03/06`、`W-R13-03/05`（各浅深）；明确 b5 #2/#7、b11 #26/#27/#51 在 R13 本期作废，但不影响其原型历史。App 消息真正站内发送、空/少/线程深色、Web 空/少/通知大量深色及 Web 1024/390 若主会话补画，则先 `--list` / 预检再进入门禁；补画前逐项**「设计稿无，附截图，不进门禁」**，不可拿 1440 缩小或把有 mail 的旧板当合格对照。R14 的 b5 #9–13、b11 #31/#32（锁屏、长按、着地、设置）**不属 R13**。
 
-**已做的代表屏预检（只读，执行时对全矩阵重跑并存 `preflight-checklist.md`）：** `board-preflight.mjs --design b5-me-inbox.html --board-index 2,8 --no-variants` 报 #2：51 项中精确 44、近似行高 1.45×9、缺 token 6、自洽疑点 0、中途展开态；#8：61 项中精确 60、缺 token 1、自洽疑点 0，且「スレッドを検索」输入框要有真实搜索/过滤行为。`b11 --board-index 26,27,29,30 --no-variants`：#26/#27 的行高 1.45 近似、分别缺 token 7/3；#29 行高 1 近似、缺 6；#30 缺 6，四块均未报画板内数字自洽错误。缺项多数是 phone/web **展示外框**的 54px 圆角/阴影、黑色灵动岛和 30/60px 外边距，按规则 13 不实现；真实内容的 1.45 行高、16.33px 间距、字距 0.01em 与 Web 选中阴影要按 kit/token 精确核对，缺正式 token 向 A 线提请求，不手抄近似值。#30 的 4 个 emoji chip 是内容标识，需对应计划/业界/参加者/地域真实字段；若字段没有，主会话补无该 chip 的板，不凭空造数。
+**已做的代表屏预检（只读，执行时对全矩阵重跑并存 `preflight-checklist.md`）：** `board-preflight.mjs --design ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html --board-index 2,8 --no-variants` 报 #2：51 项中精确 44、近似行高 1.45×9、缺 token 6、自洽疑点 0、中途展开态；#8：61 项中精确 60、缺 token 1、自洽疑点 0，且「スレッドを検索」输入框要有真实搜索/过滤行为。`b11 --board-index 26,27,29,30 --no-variants`：#26/#27 的行高 1.45 近似、分别缺 token 7/3；#29 行高 1 近似、缺 6；#30 缺 6，四块均未报画板内数字自洽错误。缺项多数是 phone/web **展示外框**的 54px 圆角/阴影、黑色灵动岛和 30/60px 外边距，按规则 13 不实现；真实内容的 1.45 行高、16.33px 间距、字距 0.01em 与 Web 选中阴影要按 ../../kit/token 精确核对，缺正式 token 向 A 线提请求，不手抄近似值。#30 的 4 个 emoji chip 是内容标识，需对应计划/业界/参加者/地域真实字段；若字段没有，主会话补无该 chip 的板，不凭空造数。
 
 **正式预检五项：** ①每板未读数与各分段/筛选/可见行的口径分开，示例 `9/3/8` 是不同状态，不能拿一屏拼算；②每个标题、人数、日期、筛选、动作、搜索、详情/设置按钮列出 API 字段/功能，没有来源就改稿或隐藏；③token 缺口由 A 线补，装饰外框剔除；④先核对新组件与 G23/G23b，不能在本域造旧组件；⑤demo fixture 用同一演示世界、`sample:true`、同一账号时间线，开发态 `design=`/展开开关只在开发包，生产构建测试保证不存在。App `AppScreen inset="kit"`，系统状态栏/Home 指示条不画。像素收口等 R31a/R31b 组件合入；主会话补画后先重新预检。
 

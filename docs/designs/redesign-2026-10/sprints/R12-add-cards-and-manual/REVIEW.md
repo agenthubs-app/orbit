@@ -2,7 +2,7 @@
 
 **复核人：** 独立 AI 复核会话，2026-10-11。全新上下文，没参与实现，也没看执行会话的推理。
 **对象：** `33b231ac`（契约与 shared/compute）、`45cd4f76`（服务端）、`06ae52a9`（Web）、`4ea0b583`（App + 删旧屏）、`012a7181`（REPORT）。基线 `82d9a2db`。文中行号都按 `012a7181`（= 复核时的 HEAD，工作区里只有用户自己的 3 个无关文件）。
-**依据：** PLANNER（revision 2：SC-R12-01～08、易错边界、必需证据子表）、GOAL、REPORT；`add-and-invite/DESIGN.md`（版本 2）§2.1–2.3、§2.9、§3.1、§3.4、§4.1、§7、§8、§9、§13、§14；`add-and-invite/REVIEW.md`；`sprints/README.md` 通用规则；格式按 `R25-plan-review-goals-cleanup/REVIEW.md`。
+**依据：** PLANNER（revision 2：SC-R12-01～08、易错边界、必需证据子表）、GOAL、REPORT；`add-and-invite/DESIGN.md`（版本 2）§2.1–2.3、§2.9、§3.1、§3.4、§4.1、§7、§8、§9、§13、§14；`add-and-invite/REVIEW.md`；`../../sprints/README.md` 通用规则；格式按 `R25-plan-review-goals-cleanup/REVIEW.md`。
 
 REPORT 只当线索。下面的结论来自复核人重读代码、重跑测试，以及在 scratchpad `r12-review/` 里写的两个临时探针（`service-probe.ts`、`perf-probe.ts`）。
 

@@ -35,11 +35,11 @@ RD-31 / RD-32 的较新 D 线分工为 Task → 首页 → 小组件；IMPLEMENT
 | 主会话代定 §R19-1 数据单源 | extension 只读 App 写出的 R10 首页读模型／D-01 布局响应的投影；App 可重用 R10 已调用的 todo/page、联系人汇总、秘書预览、计划 summary 和活动选择结果，但 WidgetKit 不复制计划计分、活动 registered 筛选、To-do/guide 聚合规则，也不直接带 Cookie/token 请求 API。HANDOFF R19-01 的“同一接口 plans/v2/summary”指 App 侧与首页同源。 | SC-02 / 05；同 actor Home↔小组件值相等，extension 网络调用与凭据均为 0。 |
 | 主会话代定 §R19-2 共享与隔离 | App Group 本机候选 ID 为 group.app.agenthubs.orbit；正式标识与注册待授权。共享快照 v1 含 scopeHash（规范化 API base + actor ID 的摘要）、generatedAt、expiresAt、lastUpdatedAt、来源状态和仅展示所需字段，不存原始 actor、Cookie、token 或完整响应。App 原子替换文件，再请求 timeline reload；extension 校验版本、active scope、时间和字段后读。登出／切号先清空 active 指针与旧快照，确认后才允许新账号写入；会话失效也清空。 | SC-02 / 04 / 11；A→登出→B、换 baseURL、损坏文件、写一半、进程重启实测。 |
 | 主会话代定 §R19-3 过期与状态 | 快照最长 30 分钟，跨账号本地日界或更早的来源有效期时提前过期；每种有内容的 widget 都显示“上次更新”。过期不继续把旧数字／人员／活动称为当前，改为“打开 Orbit 更新”加上次更新时间；无快照与不可用均明确降级。WidgetKit 刷新时间由系统调度，App 前台恢复及 R10 读源更新时主动重写／请求刷新，不能保证准点后台更新。 | SC-02 / 05 / 11；固定时钟测 29:59 / 30:00、日界、离线和失败。 |
-| 主会话代定 §R19-4 尺寸与布局 | 只做 widgets.html 已渲染的主屏小（今日、人脈）、中（秘書）、大（プラン スコア）及锁屏圆形分数／矩形活动，浅深各一组。D-01 的 s/m 是 App/Web 首页卡尺寸，不新增大尺寸服务端字段；iOS 摆放归系统，WidgetKit 类型按既有 R10 key 与读模型选内容。无画板的配置 UI、新尺寸或复杂点击态不以现有板冒充。 | SC-03 / 06～09 / 11；§7 六板与「设计稿无」清单。 |
-| 主会话代定 §R19-5 Q5 冲突 | widgets.html:210-211,234 的中尺寸秘書仍画 Gmail 邮件摘要；R10 REPORT 与已定 Q5 已从首页 App/Web 画板删该行。按数据自洽和已定规则，R19 只显示 R13 合法期限／会前准备／推荐，不读 Gmail 正文；本轮不改设计源。执行前请主会话按 Q5 更新 widgets.html 的中尺寸画板并重新 --list／预检；更新前含该行的 #0/#3 不能记像素通过。 | SC-07 / 11；向主会话交明确改稿请求，不把邮件行归因成数据差异。 |
+| 主会话代定 §R19-4 尺寸与布局 | 只做 ../../archive/2026-10-07_v1-redesign/widgets.html 已渲染的主屏小（今日、人脈）、中（秘書）、大（プラン スコア）及锁屏圆形分数／矩形活动，浅深各一组。D-01 的 s/m 是 App/Web 首页卡尺寸，不新增大尺寸服务端字段；iOS 摆放归系统，WidgetKit 类型按既有 R10 key 与读模型选内容。无画板的配置 UI、新尺寸或复杂点击态不以现有板冒充。 | SC-03 / 06～09 / 11；§7 六板与「设计稿无」清单。 |
+| 主会话代定 §R19-5 Q5 冲突 | widgets.html:210-211,234 的中尺寸秘書仍画 Gmail 邮件摘要；R10 REPORT 与已定 Q5 已从首页 App/Web 画板删该行。按数据自洽和已定规则，R19 只显示 R13 合法期限／会前准备／推荐，不读 Gmail 正文；本轮不改设计源。执行前请主会话按 Q5 更新 ../../archive/2026-10-07_v1-redesign/widgets.html 的中尺寸画板并重新 --list／预检；更新前含该行的 #0/#3 不能记像素通过。 | SC-07 / 11；向主会话交明确改稿请求，不把邮件行归因成数据差异。 |
 | 主会话代定 §R19-6 点击与版本门禁 | 每种 widget 生成白名单 orbit 深链：今日→/task?seg=todo，人脈→/contacts 或经已授权 ID 到 /contacts/:id，秘書→/inbox?filter=secretary，计划→/task?seg=plan，活动→R10 返回的安全 App href。冷启动和热启动都经过 app/_layout.tsx 的 R18b RootVersionGate；强制更新／维护时不呈目标内容，未登录进既有认证流程。无可验证目标退回相应一级页。 | SC-10；强制更新、维护、离线、未登录和恶意/未知 URL 测试。 |
 | 主会话代定 §R19-7 原生／发布边界 | 本期 WidgetKit，不含 IMPLEMENTATION-PLAN D-24 所并列的 Live Activity／灵动岛（Q9 放后期）及远程推送更新。只在模拟器试 App Group；真机和正式 App Group 配置／签名、TestFlight、EAS 生产构建待用户授权。锁屏内容按隐私敏感处理，人员与秘書详情不得在未解锁时无条件明文展示。 | SC-01 / 09 / 12；DEFERRED 明列授权，锁屏隐私回归。 |
-| 主会话代定 §R19-8 Q5 改稿归属 | 覆盖 §R19-5 的「本轮不改设计源」：主会话授权 D 线在执行开头直接改 widgets.html 中尺寸秘書画板，删去 Gmail 邮件摘要行（同 R10 §R10-10 做法），记原／新／理由，再 --list／预检；改后的 #0/#3 为正式基准。 | SC-07 / 11。 |
+| 主会话代定 §R19-8 Q5 改稿归属 | 覆盖 §R19-5 的「本轮不改设计源」：主会话授权 D 线在执行开头直接改 ../../archive/2026-10-07_v1-redesign/widgets.html 中尺寸秘書画板，删去 Gmail 邮件摘要行（同 R10 §R10-10 做法），记原／新／理由，再 --list／预检；改后的 #0/#3 为正式基准。 | SC-07 / 11。 |
 | 主会话代定 §R19-9 登出／切号清空钩子 | 主会话授权 D 线在 C 线认证流程的登出、切号、会话失效出口**只加不改**地调用小组件快照清空函数（单一导出、失败不阻断登出、有测试），REPORT 越线自查点名并写交接给 C；不改 R18b 版本判定或账号写规则。 | SC-04 / 11。 |
 
 ## 3. 交接条目与依赖映射
@@ -50,7 +50,7 @@ RD-31 / RD-32 的较新 D 线分工为 Task → 首页 → 小组件；IMPLEMENT
 | IMPLEMENTATION-PLAN §1.10 / D-24 | 新 WidgetKit extension、App Group、主 App 写／extension 只读；Live Activity 按 Q9 后期。 | 03、04、06～09、12 |
 | R10 REPORT「给 R19」 | 用已验证的首页读模型／D-01；R10 未闭合的卡片业务、SC-15 像素不能转写为 R19 已验。 | 01、05、11、12 |
 | R18b 全局门禁 | 现有根壳已在 app/_layout.tsx 挂 RootVersionGate；每条 widget 冷／热深链均需通过它。 | 10 |
-| Q5 与 widgets.html | 中尺寸原邮件摘要与定案冲突，改稿后才比 #0/#3；其余画板可先做。 | 07、11 |
+| Q5 与 ../../archive/2026-10-07_v1-redesign/widgets.html | 中尺寸原邮件摘要与定案冲突，改稿后才比 #0/#3；其余画板可先做。 | 07、11 |
 
 ## 4. 已查清的事实（行号对应 2151f7839；本机产物另标）
 
@@ -79,15 +79,15 @@ RD-31 / RD-32 的较新 D 线分工为 Task → 首页 → 小组件；IMPLEMENT
 
 ## 7. 画板清单、预检与像素门禁
 
-以 node repos/orbits/scripts/visual/compare-redesign.mjs --list --design widgets.html --design-base file:///Volumes/ORICO/Dev/worktrees/orbit/redesign-d/docs/designs/redesign-2026-10/ 于 2151f7839 实跑；实施前重新 --list 固定。widgets.html:28-30 的 170×170 / 364×170 / 364×382 是设计内尺寸，不当作 iOS family API 的像素常量。
+以 node repos/orbits/scripts/visual/compare-redesign.mjs --list --design ../../archive/2026-10-07_v1-redesign/widgets.html --design-base file:///Volumes/ORICO/Dev/worktrees/orbit/redesign-d/docs/designs/redesign-2026-10/ 于 2151f7839 实跑；实施前重新 --list 固定。widgets.html:28-30 的 170×170 / 364×170 / 364×382 是设计内尺寸，不当作 iOS family API 的像素常量。
 
 | 屏幕 ID | 画板序号与内容 | 操作／限制 |
 | --- | --- | --- |
-| A-R19-01 / 01D | widgets.html #0 / #3，390×844 浅／深 | 主屏两个小：今日／人脈；一个中：秘書。秘書 Gmail 行按 Q5 改稿前不算通过。 |
-| A-R19-02 / 02D | widgets.html #1 / #4，390×844 浅／深 | 主屏大：プラン スコア、细分构成条、今日机会。 |
-| A-R19-03 / 03D | widgets.html #2 / #5，390×844 浅／深 | 锁屏圆形计划分数＋矩形下一场活动；通知属于 OS／R14，不由 R19 生产。 |
+| A-R19-01 / 01D | ../../archive/2026-10-07_v1-redesign/widgets.html #0 / #3，390×844 浅／深 | 主屏两个小：今日／人脈；一个中：秘書。秘書 Gmail 行按 Q5 改稿前不算通过。 |
+| A-R19-02 / 02D | ../../archive/2026-10-07_v1-redesign/widgets.html #1 / #4，390×844 浅／深 | 主屏大：プラン スコア、细分构成条、今日机会。 |
+| A-R19-03 / 03D | ../../archive/2026-10-07_v1-redesign/widgets.html #2 / #5，390×844 浅／深 | 锁屏圆形计划分数＋矩形下一场活动；通知属于 OS／R14，不由 R19 生产。 |
 
-app.html 的 --list 只有 #5 是首页“ウィジェットを追加”组件库，b11-nav-v3.html #23 是该库、#31 是 push 锁屏示例，均非本 Sprint 的 WidgetKit 画板；b12 的 widget 函数未渲染，--list 无 R19 画板。主屏配置界面、空／少量、加载、过期、离线、账号切换、锁屏遮盖、预览图库尺寸变体均标「设计稿无」，留截图并向主会话给补画请求，不借 #0–#5 充数。
+../../archive/2026-10-07_v1-redesign/app.html 的 --list 只有 #5 是首页“ウィジェットを追加”组件库，b11-nav-v3.html #23 是该库、#31 是 push 锁屏示例，均非本 Sprint 的 WidgetKit 画板；b12 的 widget 函数未渲染，--list 无 R19 画板。主屏配置界面、空／少量、加载、过期、离线、账号切换、锁屏遮盖、预览图库尺寸变体均标「设计稿无」，留截图并向主会话给补画请求，不借 #0–#5 充数。
 
 先用 board-preflight 对六板记录 token、数字自洽、动作目标、真实／样例来源和系统外壳；再取 WidgetKit Preview 与模拟器主屏／锁屏真实截图。系统壁纸、时钟、Dock、安装应用图标属 OS 外壳，门禁比较 widget 本体区域与结构；整屏截图用于确认放置、浅深和点击。每板最多三轮，记 raw、每条超阈带、缺块和正当归因；仅数据文字可按规则归因，Q5 缺行或权限失败不能用 data 归因掩盖。
 
@@ -110,7 +110,7 @@ app.html 的 --list 只有 #5 是首页“ウィジェットを追加”组件�
 
 ## 9. 执行顺序
 
-1. SC-01 查最新 R10/R18b、签名能力和六画板；向主会话交 Q5 的 widgets.html 精确改稿请求，先做不受冲突影响的板。锁定候选 App Group ID 和模拟器是否可拿有效 entitlement；不要因此停掉纯模型和 SwiftUI Preview 工作。
+1. SC-01 查最新 R10/R18b、签名能力和六画板；向主会话交 Q5 的 ../../archive/2026-10-07_v1-redesign/widgets.html 精确改稿请求，先做不受冲突影响的板。锁定候选 App Group ID 和模拟器是否可拿有效 entitlement；不要因此停掉纯模型和 SwiftUI Preview 工作。
 2. SC-02 定 v1 最小快照和安全解析，先写失败测试；SC-03 做 config plugin 与桥接，反复 prebuild 后本地构建；SC-04 验 App→group→extension、清空与重启。如果 entitlement 拒绝，按 §6 做替代验证并保留真实链未过。
 3. SC-05 只重用 R10 App 首页读源，逐块建立同 actor 三列回读；SC-06～09 做已有小／中／大／锁屏。秘书板等 Q5 改稿，其他尺寸继续。SC-10 逐深链过 R18b 门禁，账号错误仍不渲染旧快照。
 4. SC-11 先预检再模拟器实屏、逐带归因，最多三轮；SC-12 全量与交接报告。提交只含本线精确路径；主会话独立复核并决定集成，本线不 push。

@@ -25,7 +25,7 @@
 
 ### 必读
 - DESIGN §2.1–2.3、§3.1、§3.4、§4.1、§5、§7、§9、§13、§14；共享笔记 `add-invite-code-map.md`（A、B、C.1–C.3、C.6）。
-- 设计稿：`b11-nav-v3.html` A1（①–⑤ + Web）、A3（①–④ + Web）；`b9-import-plan-v2.html` A1 衔接、A2 ④（まとめて確認组件）；`b1-onboarding-cards.html` B1（权限）、B4（读取进度）、B5（确认）、B6（重复合并）；`app.html` / `web.html` 人脈三态与「＋」sheet。
+- 设计稿：`../../archive/2026-10-07_v1-redesign/b11-nav-v3.html` A1（①–⑤ + Web）、A3（①–④ + Web）；`../../archive/2026-10-07_v1-redesign/b9-import-plan-v2.html` A1 衔接、A2 ④（まとめて確認组件）；`../../archive/2026-10-07_v1-redesign/b1-onboarding-cards.html` B1（权限）、B4（读取进度）、B5（确认）、B6（重复合并）；`../../archive/2026-10-07_v1-redesign/app.html` / `../../archive/2026-10-07_v1-redesign/web.html` 人脈三态与「＋」sheet。
 - 代码：`features/acquisition/business-card-ingest-v2/{repository,configured,contract}.ts`、`app/api/contact-drafts/business-card/batches/v2/handlers.ts`、`features/contacts/{business-card-contact-match,contact-write-contract,live-contact-write-service}.ts`、`features/plans/matching-repository.ts`（`enqueuePlanMatchJob`）、Web `contacts/card-batch-0918/*`、`contacts/ingest-v2/*`；App `src/view-models/business-card-ingest.ts`、`src/api/batch-images.ts`、`src/api/schema/business-card-batch.ts`。
 
 ### 关键符号与 impact（开工时全量重建索引后重跑）
@@ -81,7 +81,7 @@
 
 | SC | 操作链 | 主证据 |
 | --- | --- | --- |
-| SC-R12-01 入口 | App 入口页（名刺 / 手入力；招待、その他 不显示；有草稿时「確認待ちの下書き」）与 `AddContactSheet` 组件；Web `/app/contacts/new` 门卡页（1440 / 1024 / 390）；返回回到人脈 | 渲染测试 + 截图（app.html / web.html 对照） |
+| SC-R12-01 入口 | App 入口页（名刺 / 手入力；招待、その他 不显示；有草稿时「確認待ちの下書き」）与 `AddContactSheet` 组件；Web `/app/contacts/new` 门卡页（1440 / 1024 / 390）；返回回到人脈 | 渲染测试 + 截图（app.html / ../../archive/2026-10-07_v1-redesign/web.html 对照） |
 | SC-R12-02 名刺拍 / 传 | 第一次指导（前 3 次、可关闭）→ 权限（含被拒）→ 相机连拍（表 / 裏配对、「裏なし」）/ 相册多选（≤100）→ 建批次上传；Web 拖放（JPG/PNG/HEIC/PDF） | 渲染测试 + 模拟器走查截图 |
 | SC-R12-03 读完自动进人脈 | 两端同一份 `card-auto-import` 规则：无疑点的进人脈、与已有完全一致的并入、相似 / 同名 / 要確認 / 读不出 / 有活动归属候选的留下；不重复导入；洞察与活动归属副作用与手动确认相同（走同一接口） | 共享规则表驱动 + 两端渲染 / 端到端 |
 | SC-R12-04 まとめて確認与完成 | 三格计数与三区；整批选「会った場所」；重复统合 / 别人；读不出 撮り直す（替换）/ 手入力で補う（预填）/ スキップ；完成页三格与实际变化一致；「人脈で見る」「続けて撮る」 | 两端渲染 + 端到端 |

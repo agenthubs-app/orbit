@@ -2,7 +2,7 @@
 
 **复核人：** 独立 AI 复核会话（不是执行人），2026-10-10。
 **对象：** `410cd8137..12767b0c5`（`9fa732ab2` 代码、`12767b0c5` REPORT 与登记表），在 `redesign` HEAD `12767b0c5` 上复核。基线 `19fe37b59`。
-**依据：** PLANNER 修订 2（唯一契约）、README 通用规则 1–9、RD-10（修订）、RD-15、RD-24、RD-25；设计稿 `kit/kit.js`、`kit/ui.css`、`01-system.html`。REPORT 只作为线索，下面每条都是复核人重新跑或重新读出来的。
+**依据：** PLANNER 修订 2（唯一契约）、README 通用规则 1–9、RD-10（修订）、RD-15、RD-24、RD-25；设计稿 `../../kit/kit.js`、`../../kit/ui.css`、`../../archive/2026-10-07_v1-redesign/01-system.html`。REPORT 只作为线索，下面每条都是复核人重新跑或重新读出来的。
 
 ## 结论：有条件通过
 

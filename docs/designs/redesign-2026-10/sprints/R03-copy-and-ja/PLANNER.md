@@ -13,12 +13,12 @@
 3. **App 写死的文字（估算，含注释和测试 id 残留，只作数量级）**：`src/screens`、`src/components`、`app` 的 tsx 中含汉字的非注释行约 996 行（116 个文件）；`src/view-models` 约 1,701 行。`src/view-models/app-navigation.ts:13-55` 的返回标签、`AppScreen.tsx:68,72` 的「返回」都是写死的。
 4. **Web 文案**：`app/(app)/app/orbit-language-context.tsx:57-62` 的 `t({en, zh, ja})`：ja 时取 `copy.ja ?? copy.en`，无 Provider 时返回 zh（:73-80）；服务端 `orbit-language-server.ts:107-110` 同规则，另有 `localizeOrbitTree`（:69）。`app/(app)/app/` 下 `zh:` 约 3,980 处，`ja:` 约 297 处（16 个文件，集中在 `orbit-event-content.ts`、`ingest-v2-copy.ts`、`orbit-contacts-presentation.ts`、inbox）；导航、壳、六域 UI 基本没有 ja，回退成英文。旧的 `orbit-lang-runtime-client.tsx:35-36` 只认 zh / en。
 5. **Web 语言判定**：`?lang=` → `proxy.ts`（:36、54-55、156-158）写 `x-orbit-lang` 头和 cookie → `app/(app)/app/layout.tsx:29-31` 读取；**缺省 zh**（`orbit-language-core.ts:12-14`）；zh 时 URL 不带 `lang`（:23-28）；切换写 cookie 和 localStorage 后整页刷新；`<html lang>` 映射 en / ja / zh-CN（`app/layout.tsx:300-303`，`tests/ui/orbit-html-lang.test.ts` 守着）。类型 `shared/contract/language.ts`。
-6. **设计稿标准用词（只有日语，`01-system.html`）**：⑩ 状态标签用词（:494, 501-508，每张卡最多 1 个珊瑚色、≤8 字、不可点）；⑯ 草稿边界（:614-618：「送信はしません · 送信はあなたが行います」「下書きを作成」「下書きを開く」「コピー」「メールアプリで開く」，禁用「送信」「送る」按钮与「送信しました」类 Toast；:603「メッセージは添えません · あとから取り消せます」）；Toast（:288-292，撤销一律「元に戻す」，「取り消す」只用于已对外生效的撤回 :625）；确认框（:313-333）；筛选（:362-363）；AI 卡（:379-381，依据以「根拠：」开头）；离线 / 错误 / 降级（:454-469，禁用「エラーが発生しました」）；加载（:437-446）；示例模式（:474-478）；配额（:511-519）；推送长按菜单（:540-551）；权限（:414-422）；导航名（`kit.js:95, 104-108`：ホーム / 人脈 / iOrbit / イベント / Task / 受信箱 / 主催 / 設定；Task 分段 カレンダー / To-do / プラン / メモ）；首页编辑（:651-656）；Web 右栏「iOrbit に聞く… ⌘K」（`web.html:415, 421`）。设置页语言选项 日本語 / English / 中文（簡体）（`b5-me-inbox.html:1174, 1238`）。
+6. **设计稿标准用词（只有日语，`../../archive/2026-10-07_v1-redesign/01-system.html`）**：⑩ 状态标签用词（:494, 501-508，每张卡最多 1 个珊瑚色、≤8 字、不可点）；⑯ 草稿边界（:614-618：「送信はしません · 送信はあなたが行います」「下書きを作成」「下書きを開く」「コピー」「メールアプリで開く」，禁用「送信」「送る」按钮与「送信しました」类 Toast；:603「メッセージは添えません · あとから取り消せます」）；Toast（:288-292，撤销一律「元に戻す」，「取り消す」只用于已对外生效的撤回 :625）；确认框（:313-333）；筛选（:362-363）；AI 卡（:379-381，依据以「根拠：」开头）；离线 / 错误 / 降级（:454-469，禁用「エラーが発生しました」）；加载（:437-446）；示例模式（:474-478）；配额（:511-519）；推送长按菜单（:540-551）；权限（:414-422）；导航名（`kit.js:95, 104-108`：ホーム / 人脈 / iOrbit / イベント / Task / 受信箱 / 主催 / 設定；Task 分段 カレンダー / To-do / プラン / メモ）；首页编辑（:651-656）；Web 右栏「iOrbit に聞く… ⌘K」（`web.html:415, 421`）。设置页语言选项 日本語 / English / 中文（簡体）（`b5-me-inbox.html:1174, 1238`）。
 
 ## 上下文包
 
 ### 必读
-- 上面列出的设计稿位置；`IMPLEMENTATION-PLAN.md` §3.2。
+- 上面列出的设计稿位置；`../../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.md` §3.2。
 - App：`src/i18n/*`、`app-locale-core.test.ts`、`AppScreen.tsx`、`app-navigation.ts`、写死文字最多的 view-models。
 - Web：`orbit-language-{context,core,server}.ts(x)`、`proxy.ts`、`app/layout.tsx`、`orbit-html-lang.test.ts`、ja 覆盖最高的几个文案文件（作为现有日文风格的参考）。
 

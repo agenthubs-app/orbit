@@ -1,6 +1,6 @@
 # R23 两端界面规格（执行用）
 
-依据：DESIGN §2.1–2.4、§7；设计稿 `docs/designs/redesign-2026-10/b10-plan-example.html` 的 ①–⑤ 画板（目標入力、背景確認、≤5問、確定した前提、AI 初版、AI 修正、手動編集），`app.html` / `web.html` 的「Task · プラン（目標入力）」。设计稿用的是「佐藤 健一 / Orbit」的例子，实现里一律用接口返回的数据（mock 时是演示世界），不出现设计稿里的人名。
+依据：DESIGN §2.1–2.4、§7；设计稿 `docs/designs/redesign-2026-10/b10-plan-example.html` 的 ①–⑤ 画板（目標入力、背景確認、≤5問、確定した前提、AI 初版、AI 修正、手動編集），`../../archive/2026-10-07_v1-redesign/app.html` / `../../archive/2026-10-07_v1-redesign/web.html` 的「Task · プラン（目標入力）」。设计稿用的是「佐藤 健一 / Orbit」的例子，实现里一律用接口返回的数据（mock 时是演示世界），不出现设计稿里的人名。
 
 服务端已完成（`features/plans/v2/flow-*.ts`，契约 `shared/contract/plan-v2.ts` 的 R23 段，schema `shared/api-schema/plan-v2.ts`）。界面只调接口，**不在客户端调 AI、不在客户端算分以外的业务规则**；「空き」、配点回流、合计用 `shared/compute`（两端同步副本）。
 

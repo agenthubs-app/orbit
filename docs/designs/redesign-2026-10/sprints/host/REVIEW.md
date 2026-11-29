@@ -9,7 +9,7 @@
 
 已独立核实属实的部分：
 - **代码事实大多对**（抽查 24 处）：`admission/storage/postgres-repository.ts` :662（副作用全 false）/ :833（定员低于已批准报错）/ :881 / :939-941 / :953 / :1203-1219；`event-operations/service.ts` :521 / :537-549；`venue-core.ts` :81 / :151；`event-venue.ts:52`；`events-journey.ts:282`；`core/backfill.ts` :226 / :418-435；`core/contract.ts:1`；`journey/handlers.ts:199`；`journey/live.ts:183`；`live-mapping.ts:166`（报名数均值）；`shell-routes.ts` :10 / :21 / :35；`orbit-ask-routes.ts:38`；`api/events/handler.ts:184`；`live-service.ts:510`；`engine.ts:845`；4 角色 + owner、16 项权限；`ops-0918` 20 个文件 5,596 行（`ops-model.ts` 915、`ops-shell.tsx` 774）；`OrganizerPublicScreen.tsx` 464 行。不准的几处见 M1、m1。
-- **画板序号全部正确**：b6 #0–#24、#44 / #45（深）、#25–#33 / #46–#48；`web.html` #20；b7 #33–#39（#36–#39 是 `phone` 框）；b5 #14–#16 / #18–#20 含「主催したイベント」行。**确实没有建活动画板**：b12、b11、b8、b2、app、01-system、02-gaps 都没有（b12 #84 / #85 是 R07 头像菜单备选，b2 #26 是参加者侧受付）。
+- **画板序号全部正确**：b6 #0–#24、#44 / #45（深）、#25–#33 / #46–#48；`../../archive/2026-10-07_v1-redesign/web.html` #20；b7 #33–#39（#36–#39 是 `phone` 框）；b5 #14–#16 / #18–#20 含「主催したイベント」行。**确实没有建活动画板**：b12、b11、b8、b2、app、01-system、02-gaps 都没有（b12 #84 / #85 是 R07 头像菜单备选，b2 #26 是参加者侧受付）。
 - AI 边界、全场录音出局、规则 A 主办侧不受限的口径写得对；D02 / D08 / D50 落在 SC-R17-11。
 
 但有 **3 条严重、10 条中等**问题。**严重的三条都是「后端已齐全、形状不改」这个前提不成立**：画板上的审核 / 受付动作、编组拖动与条件、以及生产上自助办活动，现有服务端都做不到。

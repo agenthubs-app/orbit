@@ -87,7 +87,7 @@ rebase 到 R31b（只动 Web 组件与计划 / 活动 / 主办调用点，没碰
 
 ## 9. 文档更新（代定 7，已提交 `41ea40ec7`，hash 本提交刷新）
 
-- IMPLEMENTATION-PLAN D-10：写明实际落点（`ContactCardDTO` + `ContactSyncPayload.card`、参数与 summary 字段、`goal-related-ids`）。`IMPLEMENTATION-PLAN.html` 是评审快照，没改。
+- IMPLEMENTATION-PLAN D-10：写明实际落点（`ContactCardDTO` + `ContactSyncPayload.card`、参数与 summary 字段、`goal-related-ids`）。`../../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.html` 是评审快照，没改。
 - 交接表 §R11：R11-01～15 逐条标处理结果；新增 R10-10、R11-16（像素）、R11-17（最近削除した項目）。
 - DEFERRED-A：§1 加 R11-16；§2 两行「待 R11」改为接线 done；§3 加 R11-17、R11a「设计稿无」。
 - screen-ownership：App / Web pipeline 两行标已处理。
@@ -98,7 +98,7 @@ rebase 到 R31b（只动 Web 组件与计划 / 活动 / 主办调用点，没碰
 1. **像素收口怎么排**：本线接着做（先补 `ORBIT_REDESIGN_MOCK=network` fixture，再跑两份清单与「待 R11」重比），还是另开一轮。
 2. **系统标签显示**：编辑页标签行显示了 `source:external-import` 这类导入写的内部标签（`plain-ui-wording` 不许露内部词）。建议列表 / 编辑都隐藏 `source:` 前缀的标签；动的是数据口径，先问。
 3. **段階 §B-2** 是代定，画板上「推進中 / 協業中」仍在；要不要请用户确认或改画板。
-4. **Web 1440 少量态的人脈分析入口**：照 web.html 只留つながり卡上的「人脈分析 ›」（分析页自己锁定），只有 390 显示「10人から使えます · あと N人」卡；如果要 1440 也显示卡，需要画板。
+4. **Web 1440 少量态的人脈分析入口**：照 ../../archive/2026-10-07_v1-redesign/web.html 只留つながり卡上的「人脈分析 ›」（分析页自己锁定），只有 390 显示「10人から使えます · あと N人」卡；如果要 1440 也显示卡，需要画板。
 5. **App 删除后的 Toast**：「元に戻す」挂在列表页（详情返回后才显示）；设计稿没有画详情页删除后的落点，按 PLANNER 写法实现。
 
 ## 11. 清理

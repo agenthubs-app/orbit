@@ -27,7 +27,7 @@
 
 | SC | 结论 | 证据 |
 | --- | --- | --- |
-| 01 组件齐全且对得上设计 | ✅ | 契约列出的组件全部在 `index.ts`；`compare.html`：展示页 1440 / 1024 / 390 × 浅 / 深 + 模态、确认、抽屉、菜单、弹出层、Toast 堆叠的打开态，与 01-system / web.html 并排 |
+| 01 组件齐全且对得上设计 | ✅ | 契约列出的组件全部在 `index.ts`；`compare.html`：展示页 1440 / 1024 / 390 × 浅 / 深 + 模态、确认、抽屉、菜单、弹出层、Toast 堆叠的打开态，与 01-system / ../../archive/2026-10-07_v1-redesign/web.html 并排 |
 | 02 键盘与无障碍 | ✅ | `orbit-2026-ui-render`（焦点环、方向键、空格、对比度）、`orbit-2026-modal`（锁焦点、归还、Esc 层级、默认焦点在取消）、悬停按钮 390 常显。键盘走查记录见下 |
 | 03 作用域干净 | ✅ | 两个新门禁；`orbit-button-ratchet`、`orbit-z-scale`、`orbit-modal-standard`、`orbit-scale-ratchet`、`orbit-css-template-literals` 通过且计数未上升（新按钮带 `btn`，层级全部经 `--z-*`，没有 `zIndex` 数字字面量） |
 | 04 反馈组件行为 | ✅ | `orbit-2026-toast`（最多 3 条、位置 24 / 420、出错常驻、撤销条不倒计时、组件卸载后撤销消失、深色胶囊可读）；`orbit-2026-ui-render` 抽屉 600 / 520 / 380 与 1024 下 lg = 520 |

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task · 新风格（提案 2026-11-29）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=14"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=89">
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head">
+    <div>
+      <div class="doc-kicker">Orbit · 2026-11-29 · Task（To-do）· 新风格提案（只用组件库 ns.css）</div>
+      <h1>Task：先做「今日の一手」，再清「判断待ち」，其余按期限排</h1>
+      <p>页签 カレンダー / To-do / プラン / メモ 不变（To-do 默认）。下面画 To-do。全部用组件库：PageHeader、Segmented、Card、NextMove（新加）、GroupHeader（新加）、TaskRow（新加）、DecisionItem（新加）、Tag、Button、Avatar。</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>结构</h3>
+    <ol>
+      <li><b>页头</b>：「Task」+ 主数字「3 件 今日」+「↑ 5 完了 今週」；上下文「期限：<b>1 件 期限超過</b> · 今日中 1 件」；右上角不放东西（加任务在列表第一行「＋ タスクを追加」，搜索在列表卡顶部）。</li>
+      <li><b>页签</b>：カレンダー / To-do 5 / プラン / メモ。</li>
+      <li><b>与人脈名单同一个组件（11-29 第二次统一）</b>：卡片顶部筛选胶囊（すべて / 人脈のフォロー / タスク）+ 期限順 + 絞り込み；表头「タスク / ポイント / 関連 · 期限」；行 = 勾（占头像位）+ 标题 + 种类 / 要点标签 + 备忘 / 关联 + 期限（过期红）；悬停出「完了」；不分组，按期限排序；长列表卡内滚动 + 翻页（1–10 / 12 件）。旧写法：<b>与人脈名单同一写法</b>：表头「タスク / 関連 / 期限」；两行（标题 + 说明）、贯通细线、悬停浅底；関連 = 头像 + 名字；分组标题与表头同样式。旧写法：<b>减重 + 分条</b>：分组标题 = 一行小字 + 数量，下面一条贯通细线；行与行之间细线从标题处开始、不穿过勾选圈；任务是句子 → 14 / 400（粗体只给名字）；关联只放头像（名字已在标题里）；行间不画线、悬停浅底；判断待ち 的主操作改浅主色，不用三个实心按钮。全部改在组件库。</li>
+      <li><b>左：フォロー · 期限順</b>（就是产品现在的 To-do 主列表）：按 期限超過 / 今日 / 今週 分组；每行写清是「人脈のフォロー」（交换名片、见面后系统自动生成的跟进，如お礼）还是「タスク」（自己建的）+ 关联（人 / プラン / イベント）+ 期限；过期只染期限。</li>
+      <li><b>右：今日の一手</b>（NextMove）：一条最该做的事 + 为什么 + 草稿预览 + 下書きを開く / あとで / 完了。<b>永远不空</b>：没有 AI 推荐时退回人人都有的下一步（资料没填完 → 填资料；有报名的活动 → 准备；都没有 → 扫第一张名片）。</li>
+      <li><b>右：あなたの判断待ち</b>：来源 + 标题 + 一句 + 两个操作；没有时只剩一行「判断待ちはありません」，不留空卡。</li>
+      <li><b>删掉</b>：上一版右边的「フォロー」人名卡——产品里没有这个功能，是我编的（11-29 你指出）。</li>
+      <li>上方可切换「使用中 / 新用户」。新用户：フォロー 只有一条资料任务 + 一行说明「交换名片、在活动见面后，跟进会自动出现在这里」。</li>
+    </ol>
+  </div>
+  <div style="height:16px"></div>
+  <div class="lab n">Task · To-do · 浅色 <span class="ctl" data-ctl="fresh"><button data-v="" class="on">使用中</button><button data-v="1">新用户（什么都还没做）</button></span></div>
+  <div class="m3 norail refined f1" id="tL" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab n">Task · To-do · 深色（B+）</div>
+  <div class="m3 norail refined dkB dkB2 f1" id="tD" data-theme="dark"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task', 1], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+const row = (t, s, rel, due, bad) => `<div class="trow"><i class="ck"></i><div class="m"><b>${t}</b><span>${s}</span></div><span class="rel">${rel}</span><span class="due ${bad ? 'bad' : ''}">${due}</span></div>`;
+const av = (a, mc, n) => [NS.av(a, mc), n];
+const ri = (i, n) => [NS.icon(i), n];
+const TASKS = [
+  // [勾, タスク, 種類, 要点タグ, kind, 備忘, 関連(html), 期限, 過期]
+  ['山本 彩さんに資料を再送', '人脈のフォロー', '約束', 'todo', 'DD 資料の最新版を送ると伝えた', av('山', 'mc3', '山本 彩'), '11/20', 1],
+  ['伊藤 直子さんにお礼を送る', '人脈のフォロー', 'お礼', 'offer', '3 日前の面談 · 下書きあり', av('伊', 'mc4', '伊藤 直子'), '今日', 0],
+  ['高橋さんに DD 資料を送る', 'タスク', 'プラン', 'goal', 'Step 3 · 10/20 までと言われている', av('高', 'mc1', '高橋 美咲'), '今日', 0],
+  ['SaaS Summit の早割に申し込む', 'タスク', '申込', 'ask', '早割あと 2 日 · 参加予定に入っています', ri('ticket', 'イベント'), '12/1', 0],
+  ['VC 5 社にメール', 'タスク', 'プラン', 'goal', 'Step 3 · 投資家リストの上位 5 社', ri('flag', 'プラン'), '12/4', 0],
+  ['鈴木 大輔さんにお礼を送る', '人脈のフォロー', 'お礼', 'offer', '名刺交換のあと未連絡', av('鈴', 'mc5', '鈴木 大輔'), '12/5', 0],
+  ['CFO Night の参加者を見ておく', 'タスク', '準備', 'plain', '12/11 の交流会', ri('ticket', 'イベント'), '12/10', 0],
+  ['松井 遥さんに伊藤さんを紹介', '人脈のフォロー', '紹介', 'ask', 'iOrbit の提案から · 共通の関心', av('松', 'mc2', '松井 遥'), '12/12', 0],
+  ['王 浩然さんと面談の日程を決める', '人脈のフォロー', '日程', 'goal', '交換リクエストを承認済み', av('王', 'mc3', '王 浩然'), '12/15', 0],
+  ['ピッチ資料を英語版にする', 'タスク', 'プラン', 'goal', 'Step 2 · 海外 VC 向け', ri('flag', 'プラン'), '—', 0],
+];
+const FRESH = [['プロフィールの「求めていること」を書く', 'タスク', '準備', 'plain', 'イベントの席決めとおすすめに使われます', ri('user', 'プロフィール'), '今日', 0]];
+const trow2 = ([t, kind, tag, tk, memo, rel, due, bad]) => `<div class="crow trow2"><div class="nm"><span class="ckslot"><i class="ck"></i></span><div style="min-width:0"><b>${t}</b><span>${kind}</span></div></div><div class="pt"><span class="ptag ${tk}">${tag}</span><span class="mm">${memo}</span></div>${NS.meta(rel[0], rel[1], due, bad ? 'warn' : '')}<span class="act"><span class="btn3">完了</span></span></div>`;
+const build = (fresh) => side + `
+<section class="main3" style="--rcol:380px">
+  <div class="phd">
+    <div class="r1"><h2>Task</h2><span class="sp"></span></div>
+    <div class="r2"><div class="hm"><b class="num">${fresh ? 1 : 3}</b><span class="u">件 今日</span><span class="pill ${fresh ? 'flat' : 'up'}">${fresh ? '完了 0 今週' : '<em class="ar">↑</em> 5 完了 今週'}</span></div>
+      <div class="ctx"><span class="lb">期限</span><span>${fresh ? '期限切れはありません' : '<em>1 件 期限超過</em> · 今日中 1 件'}</span></div></div>
+  </div>
+  <div class="ptabs"><span class="seg3"><span>カレンダー</span><span class="on">To-do <i>${fresh ? 1 : 5}</i></span><span>プラン</span><span>メモ</span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}タスクを検索<kbd>/</kbd></span><span class="sp"></span><span class="srcs"><span>種類：すべて${I('down')}</span></span><span class="fbtn">${I('down')}期限順</span><span class="fbtn">${I('sliders')}絞り込み</span></div></div>
+  <div class="grid wide-r">
+    <div class="col">
+      <div class="card listcard">
+        <div class="thead"><span>タスク</span><span>ポイント</span><span>関連 · 期限</span><span></span></div>
+        <div class="lbody ${fresh ? '' : 'scroll'}"><div class="qadd"><span class="ckslot"><i class="ck">${I('plus')}</i></span><span class="ph">タスクを追加</span><kbd>N</kbd></div>${(fresh ? FRESH : TASKS).map(trow2).join('')}</div>
+        ${fresh ? `<div class="fewfoot">${I('card')}<span>名刺を交換したり、イベントで会ったりすると、お礼やフォローがここに自動で並びます。</span><span class="sp"></span><span class="btn3 p">名刺をスキャン</span></div>` : `<div class="pager"><span class="pcnt"><b class="num">1–10</b> / 12 件</span><span class="ppg">表示 <span class="sel">10 件 ${I('down')}</span></span><span class="sp"></span><span class="pg"><span class="nav">${I('left')}</span><span class="on">1</span><span>2</span><span class="nav">${I('right')}</span></span></div>`}
+      </div>
+    </div>
+    <div class="col">
+      <div class="card nm2">
+        <div class="ch"><b>今日の一手</b><span class="sp"></span>${fresh ? '' : `<span class="pg2">1 / 3<span class="ib3">${I('right')}</span></span>`}</div>
+        ${fresh ? `<div class="tt">最初の名刺をスキャンする</div>
+        <div class="rsn">${I('card')}まだ人脈が 0 人です。撮るだけで連絡先になります</div>
+        <div class="acts"><span class="btnP">${I('scan')}名刺をスキャン</span><span class="btnS">あとで</span></div>` : `<div class="tt">伊藤 直子さんにお礼を送る</div>
+        <div class="rsn">${I('msg')}3 日前の面談で「製造業の販路を探している」と話していた</div>
+        <div class="draft"><b>件名：先日はありがとうございました</b>伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について…</div>
+        <div class="acts"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span><span class="btnS">${I('check')}完了</span></div>
+        <div class="note" style="margin-top:8px">${I('lock')}下書きまで · 送信はあなたが行います</div>`}
+      </div>
+      <div class="card">
+        <div class="ch"><b>あなたの判断待ち</b>${fresh ? '' : '<span class="cnt3">3</span>'}<span class="sp"></span>${fresh ? '' : `<a>すべて 3${I('right')}</a>`}</div>
+        ${fresh ? `<div class="none">${I('check')}判断待ちはありません</div>` : `
+        <div class="dec"><span class="src">${I('sparkle')}iOrbit の提案</span><b>松井さんに伊藤さんを紹介する</b><p>共通の関心：製造業の販路</p><div class="acts"><span class="btn3 p">タスクにする</span><span class="btn3">見送る</span></div></div>
+        <div class="dec"><span class="src">${I('flag')}プランの確認</span><b>高橋さんを「VC・投資家」に入れる</b><p>Step 3 の候補</p><div class="acts"><span class="btn3 p">入れる</span><span class="btn3">違う</span></div></div>
+        <div class="dec"><span class="src">${I('msg')}1日1問</span><b>鈴木さんの役職は？</b><p>名刺に役職がありません</p><div class="acts"><span class="btn3 p">答える</span><span class="btn3">あとで</span></div></div>`}
+      </div>
+    </div>
+  </div>
+</section>`;
+const render = (fresh) => { document.getElementById('tL').innerHTML = build(fresh); document.getElementById('tD').innerHTML = build(fresh); };
+render(false);
+document.querySelectorAll('[data-ctl="fresh"] button').forEach(b => b.onclick = () => { render(!!b.dataset.v); b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+}
+</script>
+</body>
+</html>

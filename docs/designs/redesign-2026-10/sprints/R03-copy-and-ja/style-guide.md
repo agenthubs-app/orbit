@@ -1,7 +1,7 @@
 # R03 写作规范（日 / 中 / 英）
 
 **版本：** 4（2026-10-10）。3 → 4：第 3 轮审校 M14、M15、L31。2 → 3：第 2 轮审校 L21、L22、L28、L29。1 → 2：按关卡 1 独立审校（[`glossary-review.md`](glossary-review.md)）处理 M1、M2、M5、M6、M7 和 L4、L5、L6、L10、L16、L20。
-**依据：** [`research.md`](research.md) §3（Apple HIG 日文版、Microsoft Japanese Localization Style Guide、JTF 日本語標準スタイルガイド 第4.0版）、设计稿 `01-system.html`。术语见 [`glossary.md`](glossary.md)。**冲突时设计稿定稿写法优先**（与 glossary 的优先级一致）。
+**依据：** [`research.md`](research.md) §3（Apple HIG 日文版、Microsoft Japanese Localization Style Guide、JTF 日本語標準スタイルガイド 第4.0版）、设计稿 `../../archive/2026-10-07_v1-redesign/01-system.html`。术语见 [`glossary.md`](glossary.md)。**冲突时设计稿定稿写法优先**（与 glossary 的优先级一致）。
 `scripts/copy-qa` 按本文标 ✔ 的条目做自动检查；长度上限是估算，最终以关卡 2 的 320pt / 2 倍字号截图为准。
 
 ## 1. 日语

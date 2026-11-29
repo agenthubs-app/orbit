@@ -1,9 +1,9 @@
 # Sprint R05 — App 导航壳像素返工 独立复核（2026-10-12）
 
 > 对象：提交 `9bce4149`（分支 redesign）与 [REWORK-REPORT](REWORK-REPORT.md)。
-> 依据：[README](../README.md) RD-05 / RD-16 修订与通用规则 11、[HOW-TO 第 8 节](../HOW-TO-START-A-FEATURE-SPRINT.md#8-截图对照页与像素门禁)、[2026-10-11 像素盘点](../maintenance/2026-10-11-pixel-audit.md) §2.2 A-R05-01～11 与「共性问题（App）」、[2026-10-12 拍板结果](../maintenance/2026-10-12-decisions.md)（D01 / D07）；设计稿 `app.html`、`b5-me-inbox.html`、`kit/ui.css`（`.phone` 65、`.topbar` 83–93、`.rbtn` 87–93、`.tabbar` 97–106、`.tseg / .tswipe` 722–727）、`kit/kit.js topbar()`。
+> 依据：[README](../README.md) RD-05 / RD-16 修订与通用规则 11、[HOW-TO 第 8 节](../HOW-TO-START-A-FEATURE-SPRINT.md#8-截图对照页与像素门禁)、[2026-10-11 像素盘点](../maintenance/2026-10-11-pixel-audit.md) §2.2 A-R05-01～11 与「共性问题（App）」、[2026-10-12 拍板结果](../maintenance/2026-10-12-decisions.md)（D01 / D07）；设计稿 `../../archive/2026-10-07_v1-redesign/app.html`、`../../archive/2026-10-07_v1-redesign/b5-me-inbox.html`、`../../kit/ui.css`（`.phone` 65、`.topbar` 83–93、`.rbtn` 87–93、`.tabbar` 97–106、`.tseg / .tswipe` 722–727）、`../../kit/kit.js topbar()`。
 > 复核方式：iPhone 16e 模拟器（`3BE31937…`）上重跑 R05 返工的全部 7 个画面 × 浅 / 深 = 14 张（整屏 + 顶栏 / 底栏局部），另加 マイページ 对照「完成度 100%」画板 1 张；每张都打开了 triptych 和局部 `triptych-zoom.png`，并用 4–6 倍放大图（设计在上、实现在下）逐块看了 Task 顶栏、分段、底栏胶囊、マイページ 顶栏；用取色脚本量了胶囊内、胶囊下阴影的色值。读完整 diff；跑了指定的 9 个测试文件和 `tsc`；在模拟器录屏验证 D07。没改代码，没提交，没动 `scripts/visual/**`，没重启 Metro / dev server。
-> 证据：`~/orbit-sprint-evidence/redesign/R05/rework-review/`（`gate.sh` 为返工脚本的副本，只把输出目录改到这里、局部门禁仍调用 `rework/region.mjs`；`r1/<画面>-<主题>/` 每张含 design / app / diff / triptych / cells.json / result.json 与 `region-*/`；`r1/me100-light/` 是对 100% 画板的补跑；`z-*.png` 放大对照；`headeractions-*.png` 二级页右侧操作截图；`d07.mp4` 与 `d07/`、`d07b/` 抽帧；`tests.log`、`tsc.log`；`tools/zoom.mjs`）。
+> 证据：`~/orbit-sprint-evidence/redesign/R05/rework-review/`（`gate.sh` 为返工脚本的副本，只把输出目录改到这里、局部门禁仍调用 `rework/region.mjs`；`r1/<画面>-<主题>/` 每张含 design / app / diff / triptych / cells.json / result.json 与 `region-*/`；`r1/me100-light/` 是对 100% 画板的补跑；`z-*.png` 放大对照；`headeractions-*.png` 二级页右侧操作截图；`d07.mp4` 与 `d07/`、`d07b/` 抽帧；`tests.log`、`tsc.log`；`../../tools/zoom.mjs`）。
 
 ## 1. 结论：**不通过**（差两处必须修的小问题，修完局部复跑即可转「通过」）
 

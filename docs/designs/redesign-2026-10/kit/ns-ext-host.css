@@ -1,0 +1,445 @@
+/* Orbit 新风格 · 主催（运营）区域扩展组件（2026-11-29）。前缀 hs2-，收口时并入 ns.css。
+   只放组件库里还没有的东西；颜色全部走 token，深色只靠 d1/d2/d3 分层。 */
+
+/* ---- 二级页标题行（无主数字的二级页：作成 / 主催者ページ）：页名 22 + 状态 Tag + 右侧按钮组 ---- */
+html .m3 .hs2-ttl { display: flex; align-items: center; gap: 10px; min-height: 36px; margin: 0 0 16px; }
+html .m3 .hs2-ttl .sp { flex: 1; }
+html .m3 .hs2-ttl .sub { font-size: 12px; color: var(--ink-2); }
+
+/* ---- 二级页页头（运营台）：r2 右侧放 共同運営者 / ⋯ ---- */
+html .m3 .phd .r2 .sp { flex: 1; }
+html .m3 .phd .r1 .ptag { margin-left: 2px; }
+
+/* ---- 活动封面缩略图（列表行左槽）：16:10，8 圆角，细边 ---- */
+html .m3 .hs2-thumb, html .m3 .crow .nm span.hs2-thumb { display: block; width: 58px; height: 36px; flex: none; border-radius: 8px; background: center / cover no-repeat var(--well); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .crow .nm span.hs2-thumb.off { filter: grayscale(.85); opacity: .75; }
+html .m3 .crow .nm span.hs2-thumb.none { display: grid; place-items: center; color: var(--ink-2); }
+html .m3 .crow .nm span.hs2-thumb.none svg.i { width: 16px; height: 16px; }
+
+/* ---- 列表列宽（各表）：表头和行同一套 ---- */
+html .m3 .hs2-evl .thead, html .m3 .hs2-evl .crow { grid-template-columns: minmax(0, 1.7fr) 96px 104px minmax(0, 1.25fr) 104px !important; }
+html .m3 .hs2-apl .thead, html .m3 .hs2-apl .crow { grid-template-columns: 20px minmax(0, 1.25fr) minmax(0, 1.5fr) 92px 56px 52px 168px !important; }
+html .m3 .hs2-kio .thead, html .m3 .hs2-kio .crow { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 210px 104px !important; }
+html .m3 .hs2-smp .thead, html .m3 .hs2-smp .crow { grid-template-columns: minmax(0, 1.7fr) 96px 104px minmax(0, 1.25fr) !important; }
+/* 行内动作常显（运营表格：动作就是这一行要做的事，不靠悬停才出现）；按钮组靠右、推荐最右 */
+html .m3 .hs2-on .crow .act { opacity: 1; display: flex; justify-content: flex-end; gap: 6px; }
+html .m3 .hs2-on .thead span:last-child { text-align: right; }
+/* 两行文字格：上 14/600 数字或名字，下 12 ink-2 */
+html .m3 .hs2-c2 { min-width: 0; }
+html .m3 .hs2-c2 b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+html .m3 .hs2-c2 span { display: block; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs2-c2 span.bad { color: var(--ink); }
+/* 单行说明格（申込回答 · 次にやること）：两行截断 */
+html .m3 .hs2-t2 { font-size: 12px; line-height: 18px; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html .m3 .hs2-t2.mut { color: var(--ink-2); }
+/* 选择框格 */
+html .m3 .crow .opt.cb, html .m3 .thead .opt.cb { min-height: 0; gap: 0; }
+/* 列表名字旁的小标签（WeChat 自動承認 / 公開後に申込）不撑开 */
+html .m3 .crow .nm b .ptag { flex: none; }
+
+/* ---- 卡内工具条（卡片顶部、不是标题行）：二级分段 + 统计 + 按钮。高 36 ---- */
+html .m3 .hs2-bar { display: flex; align-items: center; gap: 10px; min-height: 36px; margin: 0 0 12px; }
+html .m3 .hs2-bar .sp { flex: 1; }
+html .m3 .hs2-bar .st { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+html .m3 .hs2-bar .st b { font-weight: 600; color: var(--ink); }
+html .m3 .card > .hs2-bar:first-child + .thead { margin-top: 0; }
+
+/* ---- 批量操作条（选中行后出现在列表底部，翻页上方） ---- */
+html .m3 .hs2-bulk { display: flex; align-items: center; gap: 8px; margin: 0 -16px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--well); font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-bulk b { font-weight: 600; color: var(--ink); }
+html .m3 .hs2-bulk .sp { flex: 1; }
+html .m3[data-theme="dark"] .hs2-bulk { background: var(--d2); }
+
+/* ---- 空状态 · 三步（主催第一次）：编号圈 + 标题 + 说明，三列 ---- */
+html .m3 .hs2-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+html .m3 .hs2-steps > div { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .hs2-steps i { width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 600 12px var(--num); font-style: normal; color: var(--acc-ink); box-shadow: inset 0 0 0 1.5px var(--acc); }
+html .m3 .hs2-steps b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .hs2-steps span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+html .m3[data-theme="dark"] .hs2-steps > div { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+html .m3[data-theme="dark"] .hs2-steps i { color: var(--acc); }
+/* 大号空状态卡：标题 18 + 说明 14 */
+html .m3 .hs2-hero b.t { display: block; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
+html .m3 .hs2-hero p { font-size: 14px; line-height: 22px; color: var(--ink-2); margin: 6px 0 0; }
+html .m3 .hs2-hero .kick { font-size: 12px; color: var(--ink-2); margin-bottom: 6px; display: block; }
+
+/* ---- 卡片底部按钮行：左一句说明，右按钮（推荐最右） ---- */
+html .m3 .hs2-foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+html .m3 .hs2-foot .sp { flex: 1; }
+html .m3 .hs2-foot .nt { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-foot .nt svg.i { width: 12px; height: 12px; }
+html .m3 .hs2-foot.line { margin: 14px -16px -14px; padding: 12px 16px; border-top: 1px solid var(--line); }
+
+/* ---- 设置行（标签 / 值 / XS 按钮）：受付の設定・お知らせ・連絡先 ---- */
+html .m3 .hs2-kv { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; border-top: 1px solid var(--line); box-sizing: border-box; }
+html .m3 .card > .ch + .hs2-kv { border-top: 0; }
+html .m3 .hs2-kv > .l { width: 132px; flex: none; font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-kv > .v { flex: 1; min-width: 0; font-size: 14px; color: var(--ink); }
+html .m3 .hs2-kv > .v small { display: block; font-size: 12px; color: var(--ink-2); line-height: 18px; margin-top: 2px; }
+html .m3 .hs2-kv > .v .num { font-weight: 400; }
+html .m3 .hs2-kv.top { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+html .m3 .hs2-kv.top > .l { padding-top: 2px; }
+
+/* ---- 要対応 / 最新の受付 一行（图标圆 28 + 两行 + 右侧 XS 按钮或时间） ---- */
+html .m3 .hs2-todo { display: flex; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid var(--line); }
+html .m3 .card > .ch + .hs2-todo { border-top: 0; }
+html .m3 .hs2-todo .ic { width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center; color: var(--ink-2); background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .hs2-todo .ic svg.i { width: 14px; height: 14px; }
+html .m3 .hs2-todo .ic.bad { color: var(--ink); } html .m3 .hs2-todo .ic.acc { color: var(--acc); }
+html .m3 .hs2-todo .m { flex: 1; min-width: 0; }
+html .m3 .hs2-todo .m b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs2-todo .m span { display: block; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs2-todo em { font: 400 12px var(--num); font-style: normal; color: var(--ink-2); flex: none; }
+html .m3[data-theme="dark"] .hs2-todo .ic { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+
+/* ---- 链接行（申込ページ / 招待リンク）：只读输入 + XS 按钮 ---- */
+html .m3 .hs2-link { display: flex; align-items: center; gap: 8px; }
+html .m3 .hs2-link .inp { flex: 1; min-width: 0; font-family: var(--num); font-size: 14px; }
+html .m3 .hs2-link .inp span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* QR（示意图形，不是文字）：棋盘点阵 + 三个定位方块 */
+html .m3 .hs2-qr { width: 96px; height: 96px; flex: none; border-radius: 8px; position: relative; box-sizing: border-box; box-shadow: inset 0 0 0 1px var(--line-2); background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 12px 12px / 12px 12px, var(--card); background-clip: content-box, border-box; padding: 10px; }
+html .m3 .hs2-qr::before, html .m3 .hs2-qr::after, html .m3 .hs2-qr i { content: ''; position: absolute; width: 26px; height: 26px; border: 5px solid var(--ink); border-radius: 4px; box-sizing: border-box; background: var(--card); box-shadow: 0 0 0 3px var(--card); }
+html .m3 .hs2-qr::before { left: 10px; top: 10px; } html .m3 .hs2-qr::after { right: 10px; top: 10px; } html .m3 .hs2-qr i { left: 10px; bottom: 10px; }
+html .m3[data-theme="dark"] .hs2-qr { background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 12px 12px / 12px 12px, var(--d1); background-clip: content-box, border-box; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+html .m3[data-theme="dark"] .hs2-qr::before, html .m3[data-theme="dark"] .hs2-qr::after, html .m3[data-theme="dark"] .hs2-qr i { background: var(--d1); box-shadow: 0 0 0 3px var(--d1); }
+html .m3 .hs2-qrrow { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+html .m3 .hs2-qrrow .m { display: grid; gap: 8px; justify-items: start; font-size: 12px; color: var(--ink-2); }
+
+/* ---- マッチング：桌卡网格（卡内的细边小框，不是第二档卡片） ---- */
+html .m3 .hs2-tg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+html .m3 .hs2-tb { border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-2); padding: 0 12px; display: flex; flex-direction: column; }
+html .m3 .hs2-tb .th { display: flex; align-items: center; gap: 8px; height: 40px; border-bottom: 1px solid var(--line); }
+html .m3 .hs2-tb .th b { font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .hs2-tb .th span { font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-tb .th .sp { flex: 1; }
+html .m3 .hs2-tb .th .ib3.xs { box-shadow: none; background: transparent; color: var(--ink-2); }
+html .m3 .hs2-mem { display: flex; align-items: center; gap: 8px; height: 36px; }
+html .m3 .hs2-mem .avM { width: 24px; height: 24px; font-size: 11px; }
+html .m3 .hs2-mem .nmx { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; overflow: hidden; }
+html .m3 .hs2-mem .nmx b { font-size: 12px; font-weight: 600; color: var(--ink); flex: none; }
+html .m3 .hs2-mem .nmx span { font-size: 12px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs2-mem .mk2 { width: auto; }
+html .m3 .hs2-mem.pick { margin: 0 -12px; padding: 0 12px; background: var(--acc-soft); }
+html .m3 .hs2-tb .hs2-why { margin-top: auto; padding: 8px 0 10px; border-top: 1px solid var(--line); font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .hs2-tb .hs2-why b { font-weight: 600; color: var(--ink); }
+html .m3 .hs2-tb.pickto { box-shadow: inset 0 0 0 1.5px var(--acc); }
+html .m3 .hs2-tb .bone { margin: 12px 0; }
+html .m3[data-theme="dark"] .hs2-tb { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+html .m3[data-theme="dark"] .hs2-tb.pickto { box-shadow: inset 0 0 0 1.5px var(--acc); }
+html .m3[data-theme="dark"] .hs2-mem.pick { background: rgba(255,255,255,.06); }
+/* 编成条件的条件小标签行 */
+html .m3 .hs2-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---- 开关行（条件 / WeChat 自动承认）：文字 + 说明 + 右侧开关 ---- */
+html .m3 .hs2-sw { display: flex; align-items: center; gap: 12px; min-height: 48px; border-top: 1px solid var(--line); }
+html .m3 .hs2-sw .m { flex: 1; min-width: 0; }
+html .m3 .hs2-sw .m b { display: block; font-size: 14px; font-weight: 400; color: var(--ink); }
+html .m3 .hs2-sw .m span { display: block; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .hs2-sw .vl { font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-sw .sel { min-height: 32px; height: 32px; }
+
+/* ---- 申込の推移（14 日小柱）：在 .anl 里复用 .mcol / .mx / .ms ---- */
+html .m3 .hs2-trend .mcol { height: 110px; gap: 5px; }
+html .m3 .hs2-trend .mcol i.z { background: var(--bar); }
+
+/* ---- 手机预览框（申込ページ / 通知的预览） ---- */
+html .m3 .hs2-phone { width: 300px; margin: 0 auto; border-radius: 28px; padding: 10px; box-shadow: inset 0 0 0 1px var(--line-2); background: var(--well); }
+html .m3 .hs2-phone .scr { border-radius: 20px; background: var(--card); overflow: hidden; display: grid; gap: 10px; padding: 0 0 16px; }
+html .m3 .hs2-phone .cv { height: 120px; background: center / cover no-repeat var(--well); }
+html .m3 .hs2-phone .pd { padding: 0 14px; display: grid; gap: 8px; }
+html .m3 .hs2-phone .pd > b { font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .hs2-phone .pd > span { font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-phone .q { display: grid; gap: 6px; }
+html .m3 .hs2-phone .q > b { font-size: 12px; font-weight: 600; color: var(--ink); }
+html .m3 .hs2-phone .q .opt { min-height: 24px; font-size: 12px; gap: 8px; }
+html .m3 .hs2-phone .q .opt > i { width: 14px; height: 14px; }
+html .m3 .hs2-phone .btn3 { justify-self: end; }
+html .m3[data-theme="dark"] .hs2-phone { background: var(--d2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); }
+html .m3[data-theme="dark"] .hs2-phone .scr { background: var(--d1); }
+
+/* ---- 质问一行（申込設定）：Q 编号 + 题干 + 形式 Tag + 必须 + XS 编辑 ---- */
+html .m3 .hs2-q { display: flex; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid var(--line); }
+html .m3 .card > .ch + .hs2-q { border-top: 0; }
+html .m3 .hs2-q > i { width: 24px; height: 24px; border-radius: 6px; flex: none; display: grid; place-items: center; font: 600 12px var(--num); font-style: normal; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .hs2-q .m { flex: 1; min-width: 0; }
+html .m3 .hs2-q .m b { display: block; font-size: 14px; font-weight: 400; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs2-q .m span { display: block; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs2-q .rq { font-size: 12px; color: var(--ink-2); width: 30px; flex: none; }
+html .m3[data-theme="dark"] .hs2-q > i { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+
+/* ---- 说明文（Markdown 原文编辑区）：等宽不需要，保留换行 ---- */
+html .m3 .tarea.hs2-md { white-space: pre-line; min-height: 150px; }
+html .m3 .tarea.hs2-md.lg { min-height: 200px; }
+
+/* ---- アジェンダ 行：时刻 + 标题 ---- */
+html .m3 .hs2-ag { display: grid; grid-template-columns: 88px minmax(0, 1fr) 24px; gap: 8px; align-items: center; }
+html .m3 .hs2-ag .inp { font-family: var(--num); }
+html .m3 .hs2-ag .ib3.xs { box-shadow: none; background: transparent; color: var(--ink-2); }
+
+/* ---- 受付：大搜索 + 计数 ---- */
+html .m3 .hs2-kq { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+html .m3 .hs2-kq .inp { flex: 1; height: 44px; border-radius: 12px; }
+html .m3 .hs2-big { display: flex; align-items: baseline; gap: 6px; }
+html .m3 .hs2-big b { font: 600 26px/32px var(--num); color: var(--ink); }
+html .m3 .hs2-big span { font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-bar2 { height: 6px; border-radius: 3px; background: var(--bar); overflow: hidden; margin: 10px 0 8px; }
+html .m3 .hs2-bar2 i { display: block; height: 100%; border-radius: 3px; background: var(--acc); }
+
+/* ---- 役割でできること（小表）---- */
+html .m3 .hs2-rules { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 56px); font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-rules > span { height: 32px; display: flex; align-items: center; border-top: 1px solid var(--line); }
+html .m3 .hs2-rules > span.h { border-top: 0; color: var(--ink-2); }
+html .m3 .hs2-rules > span:not(:nth-child(4n+1)) { justify-content: center; }
+html .m3 .hs2-rules > span.y { color: var(--acc); } html .m3 .hs2-rules > span.y svg.i { width: 14px; height: 14px; stroke-width: 2.4; }
+html .m3 .hs2-rules > span.c1 { color: var(--ink); }
+
+/* ---- 浮层里的「前 → 后」一行（日时变更） ---- */
+html .m3 .hs2-chg { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink); }
+html .m3 .hs2-chg:first-child { border-top: 0; }
+html .m3 .hs2-chg .l { width: 56px; flex: none; font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-chg s { color: var(--ink-2); text-decoration: line-through; font-size: 12px; }
+html .m3 .hs2-chg svg.i { width: 12px; height: 12px; color: var(--ink-2); }
+html .m3 .hs2-chg .sp { flex: 1; }
+
+/* ---- 浮层里的要点清单（中止时会发生什么）---- */
+html .m3 .hs2-ul { display: grid; gap: 8px; }
+html .m3 .hs2-ul > span { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); }
+html .m3 .hs2-ul > span svg.i { width: 14px; height: 14px; color: var(--ink-2); flex: none; }
+
+/* ---- 抽屉里的人物头（36 头像 + 名字 + 一行）---- */
+html .m3 .drw .mh .avM { width: 36px; height: 36px; font-size: 14px; flex: none; }
+/* 抽屉里的回答块 */
+html .m3 .hs2-qa { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); }
+html .m3 .hs2-qa:first-of-type { border-top: 0; }
+html .m3 .hs2-qa span { font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-qa b { font-size: 14px; font-weight: 400; line-height: 22px; color: var(--ink); }
+
+/* ---- 质问集弹窗：分类分段 + 选项行 ---- */
+html .m3 .hs2-qlr { display: flex; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid var(--line); }
+html .m3 .hs2-qlr:first-child { border-top: 0; }
+html .m3 .hs2-qlr .m { flex: 1; min-width: 0; }
+html .m3 .hs2-qlr .m b { display: block; font-size: 14px; font-weight: 400; color: var(--ink); }
+html .m3 .hs2-qlr .m span { display: block; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs2-qlr .opt.cb { min-height: 0; }
+html .m3 .hs2-qlr .vl { font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-scroll { max-height: 360px; overflow-y: auto; margin: 0 -22px; padding: 0 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+/* ---- 主催者ページ 预览（公开页的样子）---- */
+html .m3 .hs2-org { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 10px 0 14px; }
+html .m3 .hs2-org b { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
+html .m3 .hs2-org span { font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-org p { font-size: 14px; line-height: 22px; color: var(--ink); margin: 4px 0 0; text-align: left; }
+
+/* ---- 骨架行 ---- */
+html .m3 .hs2-skl { display: flex; align-items: center; gap: 12px; height: 64px; border-bottom: 1px solid var(--line); margin: 0 -16px; padding: 0 16px; }
+html .m3 .hs2-skl .bone.th { width: 58px; height: 36px; border-radius: 8px; flex: none; }
+html .m3 .hs2-skl .g { flex: 1; display: grid; gap: 8px; }
+html .m3 .hs2-skl .bone.w { width: 96px; flex: none; }
+
+/* ---- 居中的大空状态卡（整卡空） ---- */
+html .m3 .card.hs2-empty { display: grid; place-items: center; min-height: 320px; }
+html .m3 .card.hs2-empty.s { min-height: 220px; }
+
+/* ---- 小 KPI 行在卡片里（两三个数字横排） ---- */
+html .m3 .hs2-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+html .m3 .hs2-mini > div { display: grid; gap: 2px; }
+html .m3 .hs2-mini span { font-size: 12px; color: var(--ink-2); }
+html .m3 .hs2-mini b { font: 600 18px/22px var(--num); color: var(--ink); }
+html .m3 .hs2-mini b small { font: 400 12px var(--num); color: var(--ink-2); margin-left: 3px; }
+
+/* ---- 骨架 / 菜单位置 / 漏斗列宽 ---- */
+html .m3 .bone.hs2-bnum { width: 64px; height: 36px; border-radius: 8px; align-self: center; }
+html .m3 .bone.hs2-bctx { width: 260px; }
+html .m3 .bone.w60 { width: 60%; } html .m3 .bone.w30 { width: 30%; }
+html .m3 .hs2-tb > .bone { margin: 10px 0 0; } html .m3 .hs2-tb > .bone:last-child { margin-bottom: 14px; }
+html .m3 .hs2-skl.in { margin: 0; padding: 0; height: 52px; }
+html .m3 .hs2-fun .gp { grid-template-columns: 180px minmax(0, 1fr) 48px; }
+/* 头像 .avM.m 不吃 .hs2-todo .m（文字区）的 flex:1 */
+html .m3 .hs2-todo > .avM.m { flex: none !important; width: 36px; }
+html .m3 .hs2-tb .hs2-why b { font-weight: 600 !important; }
+html .m3 .crow .nm span.bone.hs2-bth { display: block; width: 58px; height: 36px; border-radius: 8px; flex: none; }
+html .m3 .crow span.hs2-g, html .m3 .crow div.hs2-g { display: grid !important; gap: 8px; flex: 1; min-width: 0; }
+html .m3 .ec .cv.hs2-nocv { background: var(--well); display: grid; place-items: center; color: var(--ink-2); }
+html .m3 .ec .cv.hs2-nocv svg.i { width: 28px; height: 28px; }
+html .m3[data-theme="dark"] .ec .cv.hs2-nocv { background: var(--d2); }
+/* 表单：栏位不被同排更高的栏位拉伸；标签行统一 20 高（带「読み取り」标签时不跳） */
+html .m3 .fld { align-content: start; }
+html .m3 .frow { align-items: start; }
+html .m3 .fld > label { min-height: 20px; }
+/* 卡内的局部空状态（不是第二张卡） */
+html .m3 .hs2-emp { display: grid; place-items: center; min-height: 140px; }
+html .m3 .hs2-emp.h120 { min-height: 120px; } html .m3 .hs2-emp.h160 { min-height: 160px; }
+/* 浮层脚：按钮不折行、不被压；说明文字可以折行 */
+html .m3 .mf .btn3, html .m3 .mf .btnP, html .m3 .mf .btnS { flex: none; white-space: nowrap; }
+html .m3 .mf .nt { min-width: 0; flex: 0 1 auto; }
+html .m3 .hs2-c2 span.num { font-weight: 400; color: var(--ink); }
+/* 勾选中的行 = 主色浅底（选中态，不是默认态） */
+html .m3 .hs2-apl .crow.on { background: var(--acc-soft); }
+html .m3[data-theme="dark"] .hs2-apl .crow.on { background: color-mix(in oklab, var(--acc) 16%, var(--d1)); }
+/* 质问集：已在表单里的题 = 灰色勾（不能再选），本次新选 = 主色勾 */
+html .m3 .hs2-qlr .opt.cb.in > i { background: var(--well); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .hs2-qlr .opt.cb.in > i svg.i { width: 11px; height: 11px; color: var(--ink-2); stroke-width: 3; }
+html .m3 .hs2-qlr .opt.cb.in + .m b { color: var(--ink-2); }
+html .m3 .hs2-todo .ic.l { width: 36px; height: 36px; }
+
+/* ===== 11-29 晚 · 二级页样板：运营台头卡 + 页签摘要带（hs3-）。只用 主色深浅 + 灰；字号 12/14/18/22，字重 400/600 ===== */
+/* 头卡：封面（跨两行）+ 页名 22 + 状态 Tag + 日期会场 / 右上 共同運営者 · ⋯（M 36）/ 下排关键数字 18/600 */
+html .m3 .card.hs3-hd { display: grid; grid-template-columns: 136px minmax(0, 1fr) auto; column-gap: 18px; padding: 16px 18px; margin: 0 0 14px; }
+html .m3 .hs3-hd > .cv { grid-row: 1 / 3; align-self: stretch; min-height: 100px; border-radius: 10px; background: center / cover no-repeat var(--well); }
+html .m3 .hs3-hd > .id { display: grid; gap: 4px; align-content: center; min-width: 0; }
+html .m3 .hs3-hd > .id .t { display: flex; align-items: center; gap: 10px; min-width: 0; }
+html .m3 .hs3-hd > .id h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+html .m3 .hs3-hd > .id > span { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .hs3-hd > .bt2 { display: flex; gap: 8px; align-self: start; }
+html .m3 .hs3-hd > .nums { grid-column: 2 / 4; display: flex; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+html .m3 .hs3-hd > .nums > div { display: grid; gap: 2px; padding: 0 28px; position: relative; }
+html .m3 .hs3-hd > .nums > div:first-child { padding-left: 0; }
+html .m3 .hs3-hd > .nums > div + div::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: var(--line); }
+html .m3 .hs3-hd > .nums span { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .hs3-hd > .nums b { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+html .m3 .hs3-hd b small, html .m3 .hs3-kv b small, html .m3 .hs3-ring b small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-left: 3px; letter-spacing: 0; }
+
+/* 摘要带：每个页签开头一条。左 = 12/600 主色小标题 + 一句结论 14 + 依据 12；右 = 小图形（竖线隔开） */
+html .m3 .card.hs3-band { display: grid; grid-template-columns: 340px minmax(0, 1fr); align-items: center; padding: 16px 18px; margin: 0; }
+html .m3 .hs3-band > .say { display: grid; gap: 4px; padding-right: 24px; }
+html .m3 .hs3-band > .say .k { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--acc-ink); }
+html .m3 .hs3-band > .say p { margin: 0; font-size: 14px; line-height: 22px; color: var(--ink); }
+html .m3 .hs3-band > .say p b { font-weight: 600; }
+html .m3 .hs3-band > .say .w { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .hs3-band > .fig { min-width: 0; padding-left: 24px; border-left: 1px solid var(--line); }
+
+/* 进度轴（概要）：已完成 = 主色浅，当前 = 主色细边，未到 = 浅灰细边；形同会場モード的今夜进度条 */
+html .m3 .hs3-tl { display: flex; gap: 4px; }
+html .m3 .hs3-tl > div { display: grid; gap: 4px; min-width: 0; }
+html .m3 .hs3-tl i { display: block; height: 8px; border-radius: 4px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+html .m3 .hs3-tl .done i { background: var(--acc-2); box-shadow: none; }
+html .m3 .hs3-tl .now i { background: var(--acc-soft); box-shadow: inset 0 0 0 1.5px var(--acc); }
+html .m3 .hs3-tl span { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs3-tl span svg.i { width: 12px; height: 12px; color: var(--acc); flex: none; stroke-width: 2.4; }
+html .m3 .hs3-tl .now span { color: var(--ink); font-weight: 600; }
+html .m3 .hs3-tl time { min-height: 18px; font: 400 12px/18px var(--num); color: var(--ink-2); }
+
+/* いま対応すること（大卡）：图标 36 + 两行 + 依据小图 + XS 按钮 */
+html .m3 .hs3-do { display: grid; grid-template-columns: 36px minmax(0, 1fr) 240px 124px; align-items: center; gap: 14px; min-height: 72px; border-top: 1px solid var(--line); }
+html .m3 .card > .ch + .hs3-do { border-top: 0; }
+html .m3 .hs3-do > .ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .hs3-do > .ic.bad { color: var(--ink); }
+html .m3 .hs3-do > .ic svg.i { width: 16px; height: 16px; }
+html .m3 .hs3-do > .m { min-width: 0; }
+html .m3 .hs3-do > .m b { display: block; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+html .m3 .hs3-do > .m span { display: block; font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs3-do > .fg { display: flex; align-items: center; gap: 8px; min-width: 0; }
+html .m3 .hs3-do > .fg em { font-size: 12px; font-style: normal; color: var(--ink-2); white-space: nowrap; }
+html .m3 .hs3-do > .fg em b { font-weight: 600; color: var(--ink); }
+html .m3 .hs3-do > .btn3 { justify-self: end; }
+html .m3[data-theme="dark"] .hs3-do > .ic { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+/* 依据小图：头像叠（24）/ 条件 ✓ / 完成度条 */
+html .m3 .hs3-stk { display: inline-flex; flex: none; }
+html .m3 .hs3-stk .avM { width: 24px; height: 24px; font-size: 12px; box-shadow: 0 0 0 2px var(--card), inset 0 0 0 1px var(--line-2) !important; }
+html .m3 .hs3-stk .avM + .avM { margin-left: -6px; }
+html .m3 .hs3-ok { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs3-ok svg.i { width: 12px; height: 12px; color: var(--acc); flex: none; stroke-width: 2.4; }
+html .m3 .hs3-pb { display: block; flex: 1; min-width: 40px; height: 6px; border-radius: 3px; background: var(--bar); overflow: hidden; }
+html .m3 .hs3-pb i { display: block; height: 100%; border-radius: 3px; background: var(--acc); }
+
+/* 卡内一句结论（小标题之下）+ 分段条（主色深浅）+ 图例 */
+html .m3 .hs3-say { margin: 0; font-size: 14px; line-height: 22px; color: var(--ink); }
+html .m3 .hs3-say b { font-weight: 600; }
+html .m3 .hs3-mix { display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden; margin: 10px 0 12px; }
+html .m3 .hs3-mix i { display: block; height: 100%; background: var(--c); }
+html .m3 .hs3-lg { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 8px 20px; }
+html .m3 .hs3-lg > div { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .hs3-lg > div::before { content: ''; width: 8px; height: 8px; border-radius: 2px; flex: none; background: var(--c); box-shadow: inset 0 0 0 1px var(--line); }
+html .m3 .hs3-lg > div > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs3-lg b { margin-left: 2px; font-weight: 600; color: var(--ink); }
+html .m3 .hs3-lg em { flex: none; font: 400 12px var(--num); font-style: normal; color: var(--ink-2); text-align: right; }
+html .m3 .hs3-nt { margin: 10px 0 0; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+
+/* 申込の推移：上 今週の数字 18 + 先週（pill）；下 按日小柱 */
+html .m3 .hs3-tn { display: flex; align-items: baseline; gap: 4px; margin: 0 0 8px; }
+html .m3 .hs3-tn b { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
+html .m3 .hs3-tn small { font-size: 12px; color: var(--ink-2); }
+html .m3 .hs3-tn .pill { align-self: center; margin-left: auto; }
+html .m3 .hs3-trend .mcol { height: 84px; }
+
+/* 座位格（参加者）：定員 60 = 2 行 × 30 格；承認済み 主色 / 審査待ち 主色浅 / 空き 细边 */
+html .m3 .hs3-seats { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 4px; }
+html .m3 .hs3-seats u { display: block; height: 14px; border-radius: 3px; text-decoration: none; box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .hs3-seats u.a { background: var(--acc); box-shadow: none; }
+html .m3 .hs3-seats u.p { background: var(--acc-2); box-shadow: none; }
+html .m3[data-theme="dark"] .hs3-seats u { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+html .m3[data-theme="dark"] .hs3-seats u.a, html .m3[data-theme="dark"] .hs3-seats u.p { box-shadow: none; }
+html .m3 .hs3-lg2 { display: flex; align-items: center; gap: 16px; margin-top: 10px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .hs3-lg2 > span[style]::before, html .m3 .hs3-lg2 > span.e::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 0; background: var(--c); }
+html .m3 .hs3-lg2 > span.e::before { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .hs3-lg2 .sp { flex: 1; }
+html .m3 .hs3-lg2 b { font-weight: 600; color: var(--ink); }
+
+/* レポート：圆环（受付率）· 数字块 · テーブル別小柱，竖线隔开 */
+html .m3 .hs3-kp { display: flex; align-items: center; }
+html .m3 .hs3-kp > div { flex: 1; min-width: 0; display: flex; align-items: center; gap: 16px; padding: 0 24px; position: relative; }
+html .m3 .hs3-kp > div:first-child { padding-left: 0; }
+html .m3 .hs3-kp > div + div::before { content: ''; position: absolute; left: 0; top: 2px; bottom: 2px; width: 1px; background: var(--line); }
+html .m3 .hs3-ring { position: relative; width: 72px; height: 72px; flex: none; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--acc) calc(var(--p) * 1%), var(--bar) 0); }
+html .m3 .hs3-ring::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: var(--card); }
+html .m3 .hs3-ring b { position: relative; font-size: 18px; line-height: 22px; font-weight: 600; color: var(--ink); }
+html .m3 .hs3-ring b small { margin-left: 1px; }
+html .m3 .hs3-kv { display: grid; gap: 2px; min-width: 0; }
+html .m3 .hs3-kv.w { flex: 1; }
+html .m3 .hs3-kv > span { font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; }
+html .m3 .hs3-kv > b { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+html .m3 .hs3-kv > .hs3-pb { flex: none; width: 100%; margin: 4px 0 2px; }
+html .m3 .hs3-cols { display: flex; gap: 6px; height: 64px; margin-left: auto; }
+html .m3 .hs3-cols > div { width: 14px; display: grid; grid-template-rows: minmax(0, 1fr) 18px; justify-items: center; }
+html .m3 .hs3-cols > div > i { align-self: end; width: 100%; border-radius: 3px 3px 1px 1px; background: var(--acc-2); }
+html .m3 .hs3-cols > div > i.on { background: var(--acc); }
+html .m3 .hs3-cols > div > span { font: 400 12px/18px var(--num); color: var(--ink-2); }
+
+/* ===== 11-29 夜 · 二级手法铺到其余画板（hs4-）。只用 主色深浅 + 灰；字号 12/14/18/22，字重 400/600 ===== */
+/* 头卡变体：没有封面（下書き）= 灰底图标占位；主催者ページ = 72 头像 */
+html .m3 .hs3-hd > .cv.hs4-nocv { display: grid; place-items: center; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .hs3-hd > .cv.hs4-nocv svg.i { width: 20px; height: 20px; }
+html .m3 .card.hs3-hd.hs4-av { grid-template-columns: 72px minmax(0, 1fr) auto; }
+html .m3 .hs3-hd.hs4-av > .avM { grid-row: 1 / 3; align-self: start; }
+html .m3 .hs3-hd.hs4-av > .nums { grid-column: 2 / 4; }
+
+/* 桌格（マッチング）：每桌 = 12 字小标签 + 一行 10px 小圆点；未配置 = 细边空点 */
+html .m3 .hs4-tbs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+html .m3 .hs4-tbs > div { display: grid; gap: 6px; min-width: 0; }
+html .m3 .hs4-tbs > div > span { font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; }
+html .m3 .hs4-tbs > div > div { display: flex; flex-wrap: wrap; gap: 3px; }
+html .m3 .hs4-tbs u { display: block; width: 10px; height: 10px; border-radius: 50%; text-decoration: none; box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .hs4-tbs u.a { background: var(--acc); box-shadow: none; }
+html .m3 .hs4-tbs u.p { background: var(--acc-2); box-shadow: none; }
+html .m3 .hs4-tbs > div.un { padding-left: 12px; border-left: 1px solid var(--line); }
+html .m3[data-theme="dark"] .hs4-tbs u { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+html .m3[data-theme="dark"] .hs4-tbs u.a, html .m3[data-theme="dark"] .hs4-tbs u.p { box-shadow: none; }
+
+/* 弹窗 / 抽屉顶部对象预览：封面缩略或头像 + 名字 14/600 + 一行 12 */
+html .m3 .hs4-obj { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+html .m3 .hs4-obj > .m { flex: 1; min-width: 0; display: grid; gap: 2px; }
+html .m3 .hs4-obj > .m b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs4-obj > .m span { font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs4-obj > .avM { flex: none; }
+html .m3[data-theme="dark"] .hs4-obj { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+
+/* 长列表分组头（参加者 · 大量）：组名 12/600 + 人数 12 */
+html .m3 .hs4-grp { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 4px; border-top: 1px solid var(--line); }
+html .m3 .lbody > .hs4-grp:first-child { border-top: 0; }
+html .m3 .hs4-grp b { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--ink); }
+html .m3 .hs4-grp span { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+
+/* 空列表示例行：淡色，不可点 */
+html .m3 .hs4-smp .lbody { opacity: .5; pointer-events: none; }
+html .m3 .hs4-smp > .ch { gap: 8px; }
+
+/* 表单分区：主色 12/600 小标题 + 一句；「読み取り」来源靠字段标签行右端对齐 */
+html .m3 .hs4-sec { display: grid; gap: 14px; padding: 16px 0 0; margin-top: 16px; border-top: 1px solid var(--line); }
+html .m3 .card > .ch + .hs4-sec { padding-top: 0; margin-top: 0; border-top: 0; }
+html .m3 .hs4-sh { display: flex; align-items: baseline; gap: 10px; min-width: 0; margin-bottom: -6px; }
+html .m3 .hs4-sh > b { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--acc); flex: none; }
+html .m3 .hs4-sh > span { font-size: 12px; line-height: 18px; color: var(--ink-2); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .hs4-form .fld > label { display: flex; align-items: center; gap: 4px; }
+html .m3 .hs4-form .fld > label > .ptag { margin-left: auto; }
+/* 到着格（受付）：承認済み 38 = 2 行 × 19 格 */
+html .m3 .hs3-seats.hs4-c19 { grid-template-columns: repeat(19, minmax(0, 1fr)); }

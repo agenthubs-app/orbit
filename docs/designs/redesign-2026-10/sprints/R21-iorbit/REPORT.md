@@ -45,7 +45,7 @@
 | 10 删旧屏 | 真实 `/app/agent` 用新 Web 视图，App 两路由呈现新视图；旧 demo 仍落 `IOrbitShell`，旧 `/app/agent/actions?entry=` 经路由定向测试 10/10 仍解析选中 entry。App `AiScreen.tsx` 中不再可达的旧呈现区块删去 1,311 行；其 Ionicons 与旧 UI allowlist 两行随实际用量降为零，定向 ratchet/起始页 21/21。按 RD-33 保留两条 Web 旧路径与仍被使用的 hooks/controller。 | 真实 fixture 的 actions 选中态尚未浏览器验；App 控制器仍沿用 `AiScreen` 文件名，会话视图仍沿用 `AiConversationScreen`；Web demo 专用旧文件仍被引用，不按原 SC-10 全文件删除标准声称完成。 |
 | 11 搜索服务 | `searchConversations(actorId,q,limit)` 只读本人 iOrbit；Unicode highlights、预算、平台 href 重建、未知 kind 过滤有定向测试。 | B 线 inbox 本人会话读取与 Web 深链未交；四格 inbox 不能标完成。 |
 | 12 R30 四 chip | live 接 iOrbit 会话候选，`types` 自动含 conversations；App/Web iOrbit href 与 demo href 修正。 | inbox 候选和 Web 选中态依 B；两端四条实际导航及 W-R30-P01/A-R30-P06 未验。 |
-| 13 App 像素 | b4/b11 全板预检已记录于 `preflight-checklist.md`；`app-R21.json` 登记大数据起始、历史浅深和 b11 全屏头五个 smoke 视图。RD-33 以 kit/01-system 为规格，b4 缺精确 token 的差异单列归因。签名 iPhone 16e Simulator 以日文实测起始、历史搜索和本人会话。`compare-redesign-app.mjs` 内建截图链以用户缓存为临时位置、将最终 PNG 放 ORICO；当前完整五视图 `run-03/app-pixel-final-current/` 均为有效截图、均失败，raw 依次 0.0888、0.4237、0.0895、0.1408、0.1001，未归因带 19、28、19、21、17。起始 2×2 建议和有联系人副标题后，浅/深起始较旧稳定图 0.1045/0.1098 更接近。 | 左侧 FullDrawer 变体尚未交。板上人名/事件与 QA actor 不同，b11 #41 还是不同数据量的起始态；不能用真实数据差异遮盖结构误差。其余拟登记板尚无受控原生状态，不能称 SC-13 全量通过。 |
+| 13 App 像素 | b4/b11 全板预检已记录于 `preflight-checklist.md`；`app-R21.json` 登记大数据起始、历史浅深和 b11 全屏头五个 smoke 视图。RD-33 以 ../../kit/01-system 为规格，b4 缺精确 token 的差异单列归因。签名 iPhone 16e Simulator 以日文实测起始、历史搜索和本人会话。`compare-redesign-app.mjs` 内建截图链以用户缓存为临时位置、将最终 PNG 放 ORICO；当前完整五视图 `run-03/app-pixel-final-current/` 均为有效截图、均失败，raw 依次 0.0888、0.4237、0.0895、0.1408、0.1001，未归因带 19、28、19、21、17。起始 2×2 建议和有联系人副标题后，浅/深起始较旧稳定图 0.1045/0.1098 更接近。 | 左侧 FullDrawer 变体尚未交。板上人名/事件与 QA actor 不同，b11 #41 还是不同数据量的起始态；不能用真实数据差异遮盖结构误差。其余拟登记板尚无受控原生状态，不能称 SC-13 全量通过。 |
 | 14 Web 像素 | 六张 1440/1024/390 的 b4/b8 有板状态与 style-diff 由 `web-R21.json` 完整复跑，`run-03/web-pixel-final/` 六图均有效、六图均失败；raw 依次 0.0599、0.0462、0.1919、0.7382、0.2787、0.1344，未归因超阈带依次 20、15、25、30、29、25。W-R21-03 的桌面建议卡和能力卡已改为板式，composer 改为底部布局；手机会话 composer 留在屏内。预检和更早轮次证据仍在 `preflight-checklist.md` 与 `run-02/`。 | 设计左侧抽屉与当前 kit 右侧 Drawer 的方向差异占大面积；会话测试 fixture 只有纯文字，板上的实体卡/计划提示缺席；实际数据与画板样本也不同。所有不合法的数据遮盖均保留未过，A 交左侧变体后重验。 |
 
 ## 验证与门禁
@@ -103,7 +103,7 @@
 | R21-D18 | `7b896129f` 本机 90 日任务两轮已验；生产未启用 | 授权后由运行环境负责人配置生产任务并验首跑/回滚。 | SC-05 |
 | R21-R30 | `e9653180e` 本人 iOrbit 搜索 + `searchLive` 跨端 href + live conversation chip | 重跑 W-R30-P01/A-R30-P06；Web/App 各打开 iOrbit/inbox 所选会话。当前只验 iOrbit 服务与映射。 | SC-11/12 |
 | R21-B → R13 | E 侧 Web href 约定 `/app/inbox?conversationId=<id>`、App `/inbox/<id>` | B 线在 R13 交 inbox 本人只读会话服务、Web 选中态与权限测试，再接真实候选。 | SC-11/12 |
-| R21-A → R32 | E 页沿 R31a/b kit 编排，RD-33 指定 kit/01-system 优先；预检清单列 b4 token 差异 | A 线在 R32 定稿缺失 token、左侧 FullDrawer 变体；Toast 的 undo 需要按服务端绝对 `undoUntil` 消失，当前 kit 固定从展示起 5 秒。若交付再重跑对应像素/交互门禁。 | SC-01/04/13/14 |
+| R21-A → R32 | E 页沿 R31a/b kit 编排，RD-33 指定 ../../kit/01-system 优先；预检清单列 b4 token 差异 | A 线在 R32 定稿缺失 token、左侧 FullDrawer 变体；Toast 的 undo 需要按服务端绝对 `undoUntil` 消失，当前 kit 固定从展示起 5 秒。若交付再重跑对应像素/交互门禁。 | SC-01/04/13/14 |
 | R21-D → R20b | E 侧会话草稿深链 `draftId` 已接 | D 线从 R20b `entity_draft` 判断待ち接入会话；`contact_draft` 保持联系人落点，跨端验一次。 | SC-09 |
 
 RD-33 已决定：kit/01-system 优先，Web demo 和旧 actions 本 Sprint 保留，真流式、跨设备回执和 App 语音延到下个 Sprint。剩余跨线交付为 A 正式 token/左侧 FullDrawer、B inbox 服务及 Web 选中深链、D R20b 草稿入口。生产调度、Neon/生产迁移、部署、TestFlight 和合回 `chat-agent` 均待用户另行授权，本轮未执行。

@@ -2,7 +2,7 @@
 
 **复核人：** 独立 AI 复核会话（没有参与写作），2026-10-10。
 **对象：** `plan-v2.2/DESIGN.md`（版本 1）、`R22`–`R25` 的 `GOAL.md` / `PLANNER.md`、`README.md`「功能登记表」与 `screen-ownership.md` 计划相关的未提交改动（`git diff -- docs/designs/redesign-2026-10/sprints/`）。
-**依据：** README（RD 决定、通用规则 10、合回前总验收）、HOW-TO、`screen-ownership.md`、R08 PLANNER（结构）、R07 REVIEW 的 M5 处理记录；旧方案 `IMPLEMENTATION-PLAN.md`（§1.7、D-02～D-09、P3、§5 Q4/Q6/Q7、附录 A、附录 D）；设计稿 b10、b4、app、web、index「待確認項決定」、b9，另补看了 b8（Web 自适应）；现有代码（只读）。
+**依据：** README（RD 决定、通用规则 10、合回前总验收）、HOW-TO、`screen-ownership.md`、R08 PLANNER（结构）、R07 REVIEW 的 M5 处理记录；旧方案 `../../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.md`（§1.7、D-02～D-09、P3、§5 Q4/Q6/Q7、附录 A、附录 D）；设计稿 b10、b4、app、web、index「待確認項決定」、b9，另补看了 b8（Web 自适应）；现有代码（只读）。
 **说明：** 只读复核，没有改任何已有文件，没有连数据库、没有起服务器、没有调用付费 AI。
 
 ## 结论：有条件通过
@@ -83,7 +83,7 @@
 - **建议修法**：在 DESIGN §5.2 明确：Step 建议是规则（例如「该 Step 关联的人物类型都已达到目标人数」或「有关联面谈记录」时出卡，文案用模板）还是 AI（那就加一行 C13，补成本和上限，进 §10）；紹介ルート由 C6 在生成时从输入别名里挑（写进 C6 输出与校验），还是由 C12 在每次匹配时产出（写进 C12 的输出变更）。
 
 **M8 b8 的 Web 自适应计划画板（1024 / 390 / 空态 / 深色）没有 Sprint 认领**
-- **现象**：`b8-responsive.html` 第 2 节「Task › プラン」有 1024 大量数据（スコア 横跨 12 列、下方 7+5、右侧「最近の加点」列表）、390 大量数据（Step 改横滑卡片、↻ = 見直し）、390 空态、深色 1024。DESIGN 开头的设计稿清单没有 b8；R23–R25 的截图对照要求「Web 1440 / 1024 / 390」，但没有对应的设计稿画板。另外 b8 的 390 空态还是旧版（4 个目标磁贴、「分析する」「テンプレートから選ぶ」），和 b10 ① 冲突。
+- **现象**：`../../archive/2026-10-07_v1-redesign/b8-responsive.html` 第 2 节「Task › プラン」有 1024 大量数据（スコア 横跨 12 列、下方 7+5、右侧「最近の加点」列表）、390 大量数据（Step 改横滑卡片、↻ = 見直し）、390 空态、深色 1024。DESIGN 开头的设计稿清单没有 b8；R23–R25 的截图对照要求「Web 1440 / 1024 / 390」，但没有对应的设计稿画板。另外 b8 的 390 空态还是旧版（4 个目标磁贴、「分析する」「テンプレートから選ぶ」），和 b10 ① 冲突。
 - **为什么是问题**：1024 / 390 的版式（尤其是 390 的 Step 横滑、1024 的「最近の加点」）没人按设计做，截图对照也没有左边那一列；b8 与 b10 的冲突没有记录取舍。
 - **建议修法**：DESIGN 设计稿清单补上 b8，§7 写明「版式按 b8（1024：7+5；390：Step 横滑），内容按 b10 / b4（空态以 b10 ① 为准，b8 的 4 磁贴作废）」，并决定「最近の加点」做不做、归 R24；R23–R25 的截图对照页把 b8 画板列进去。
 
@@ -115,7 +115,7 @@
 
 **m4 C1「每个 intake 草稿最多 5 次」做不到。** C1 在目标输入时触发，那时还没有 intake（intake 在点「iOrbit と具体化する」时才建，§2.1）。建议改为「每人每东京日最多 N 次 + 同文不重调」，或先建 `drafting` intake 再推测。
 
-**m5 业界现状库的审核人从 Codex 改成「全新上下文的 AI 会话」，没有记进 §9。** `IMPLEMENTATION-PLAN.md` §5 Q7 已定「Claude 设计条目，Codex 审核」；DESIGN §6 和 R23 写的是全新上下文的 AI 复核会话。若是有意改动，请写进 §9 并说明理由；否则按 Q7 用 Codex。
+**m5 业界现状库的审核人从 Codex 改成「全新上下文的 AI 会话」，没有记进 §9。** `../../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.md` §5 Q7 已定「Claude 设计条目，Codex 审核」；DESIGN §6 和 R23 写的是全新上下文的 AI 复核会话。若是有意改动，请写进 §9 并说明理由；否则按 Q7 用 Codex。
 
 **m6 R24 PLANNER 第 16 行写错了入口位置。** `ContactNeedsHomeEntry` 不在旧首页，而在 `src/screens/contacts/ContactsScreen.tsx:1524`（人脈页，R11 的地盘）。R25 删除时要动的是 R11 的文件，按热点规则先通知乙。
 
@@ -154,8 +154,8 @@
 
 **读过的文件**
 - 被复核：`plan-v2.2/DESIGN.md`、`R22`–`R25` 的 `GOAL.md` / `PLANNER.md`、`git diff -- docs/designs/redesign-2026-10/sprints/`（README 功能登记表、`screen-ownership.md` 四处改动）。
-- 依据：`sprints/README.md`、`HOW-TO-START-A-FEATURE-SPRINT.md`、`screen-ownership.md`、`R08-contracts-and-mocks/PLANNER.md`（结构）、`R07-web-shell/REVIEW.md`（格式与 M5 处理记录）、`IMPLEMENTATION-PLAN.md`（§1.7、D-02～D-09、P3、§5、附录 A、附录 D）、`docs/designs/orbit-app/ai-cost-and-storage/2026-08-31-contact-ai-cost-storage-analysis.md`（单价）。
-- 设计稿（已渲染文本）：b10、b4、app、web、b9 的 `*.anno.txt` 与正文、`index.txt`；另用无头 Chrome 重新渲染了 `b8-responsive.html`（`--headless=new --dump-dom`），只读其「Task › プラン」一节。
+- 依据：`../../sprints/README.md`、`HOW-TO-START-A-FEATURE-SPRINT.md`、`screen-ownership.md`、`R08-contracts-and-mocks/PLANNER.md`（结构）、`R07-web-shell/REVIEW.md`（格式与 M5 处理记录）、`../../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.md`（§1.7、D-02～D-09、P3、§5、附录 A、附录 D）、`docs/designs/orbit-app/ai-cost-and-storage/2026-08-31-contact-ai-cost-storage-analysis.md`（单价）。
+- 设计稿（已渲染文本）：b10、b4、app、web、b9 的 `*.anno.txt` 与正文、`index.txt`；另用无头 Chrome 重新渲染了 `../../archive/2026-10-07_v1-redesign/b8-responsive.html`（`--headless=new --dump-dom`），只读其「Task › プラン」一节。
 - 代码（只读）：orbits `features/plans/{migrations,service,repository,matching-service,matching-repository,coverage,contact-plan-context,validators,contract}.ts`、`features/network-analysis/{migrations,runtime}.ts`、`features/ai-quota/{constants,ledger}.ts`、`features/guide/progress.ts`、`shared/contract/{plan-v2,event-assessment,notes,contact-needs}.ts`、`shared/api-schema/plan-v2.ts`、`shared/mock/demo-world/index.ts`、`shared/copy/README.md`；App `scripts/sync-contract.mjs`、`tests/route-parity.test.ts`、`src/screens/task/TaskScreen.tsx`、`src/screens/contacts/{ContactIntrosScreen,ContactDetailScreen,ContactsScreen}.tsx`。
 
 **跑过的命令（都是只读）**

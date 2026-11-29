@@ -2,7 +2,7 @@
 
 每行填对应的契约字段或接口；画了但没有数据 / 功能的，先定「去掉 / 记为以后的功能」。
 
-### b5-me-inbox.html #32 phone light — 人脈分析新用户空状态（A-R11b-01）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #32 phone light — 人脈分析新用户空状态（A-R11b-01）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@
 | [ ] | text | - | 商社・流通 |  |
 | [ ] | text | `score` | 35 |  |
 
-### b5-me-inbox.html #33 phone light — 人脈分析 · 構造少量数据（A-R11b-02）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #33 phone light — 人脈分析 · 構造少量数据（A-R11b-02）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -72,7 +72,7 @@
 | [ ] | text | - | 紹介 |  |
 | [ ] | text | - | 訪問・商談 |  |
 
-### b5-me-inbox.html #34 phone light — 人脈分析 · 構造大量数据（A-R11b-03）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #34 phone light — 人脈分析 · 構造大量数据（A-R11b-03）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -123,7 +123,7 @@
 | [ ] | text | `score` | 52 |  |
 | [ ] | text | `score` | 31 |  |
 
-### b5-me-inbox.html #67 phone dark — 人脈分析 · 構造大量数据（A-R11b-03D）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #67 phone dark — 人脈分析 · 構造大量数据（A-R11b-03D）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -174,7 +174,7 @@
 | [ ] | text | `score` | 52 |  |
 | [ ] | text | `score` | 31 |  |
 
-### b5-me-inbox.html #35 phone light — 人脈分析 · 機会大量数据（A-R11b-04）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #35 phone light — 人脈分析 · 機会大量数据（A-R11b-04）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -218,7 +218,7 @@
 | [ ] | text | `av.sm.c4` | 高 |  |
 | [ ] | text | `lbl` | 鈴木 大輔 ほか |  |
 
-### b5-me-inbox.html #36 phone light — 人脈分析 · インサイト大量数据（A-R11b-05）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #36 phone light — 人脈分析 · インサイト大量数据（A-R11b-05）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -246,7 +246,7 @@
 | [ ] | text | `score` | 16% |  |
 | [ ] | text | `lbl` | インサイトは毎週月曜に更新されます |  |
 
-### b5-me-inbox.html #37 phone light — 下钻名单（A-R11b-06）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #37 phone light — 下钻名单（A-R11b-06）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 **复核人：** 独立 AI 复核会话，2026-10-11。全新上下文，没参与写作，也没看执行会话的推理。
 **对象：** `fcddbc31`（契约）、`0f7e1ef1`（服务端）、`6b1a9492`（Web 界面，含部分 R24 复核修复）、`a91fecae`（App 界面、旧屏 / 旧接口 / 旧链接清理、REPORT）。文中行号都按 `a91fecae`（= 复核时的 HEAD，工作区里只有用户自己的 3 个无关文件）。
-**依据：** PLANNER（修订 1，SC-R25-01～09、易错边界、必需证据子表）、GOAL、UI-SPEC；`plan-v2.2/DESIGN.md` §2.8–2.11、§3.6、§5（C8–C10、§5.1、§5.3）、§8、§12；`sprints/README.md` 通用规则。
+**依据：** PLANNER（修订 1，SC-R25-01～09、易错边界、必需证据子表）、GOAL、UI-SPEC；`plan-v2.2/DESIGN.md` §2.8–2.11、§3.6、§5（C8–C10、§5.1、§5.3）、§8、§12；`../../sprints/README.md` 通用规则。
 
 REPORT 只当线索。下面每条结论都来自复核人重读代码、重跑测试，或在 scratchpad `r25-review/` 里写的临时探针（`probe-pg.test.ts`、`probe-mem.test.ts`、`probe-ui-edit.test.ts`）。
 

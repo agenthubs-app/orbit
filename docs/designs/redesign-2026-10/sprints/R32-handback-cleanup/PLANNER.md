@@ -27,7 +27,7 @@
 | Web 活动/主办/邀请/搜索 | `repos/orbits/app/(app)/app/orbit-2026/events/EventsScreen.tsx`、`host/{HostCohosts,HostConsole}.tsx`、`search/SearchPanel.tsx`、`invite-landing/InviteLanding.tsx` 与只读 fixture/本页 copy；只改 §3 所列页面。对应 `views/web-R26.json`、`web-R17.json`、`web-invite-R15.json` 和归因。 |
 | 门禁与文档 | 新建 `repos/orbits/scripts/visual/views/app-R05-regions.json` 与本轮 `views/*-R32.json`（如需汇总），本轮归因文件；仅在区域清单格式无法由现有工具表达时，才最小改 `compare-redesign-app.mjs` 并加工具测试。执行阶段的 R32 REPORT、HANDOFF / DEFERRED-A 对应行、决定表本轮代定条目。 |
 
-**不许碰：** R31a/b 的 App `src/components/ui/**`、Web `orbit-2026/ui/**`、`shared/design/tokens.json`、`kit/**`；D 线两端普通壳 / Task 容器；B/C/E 线页面；后端接口、共享契约、迁移、生产配置；R29 后台与其未完 SC；已有通过画面的画板源。需组件新参数时给 A 线组件维护请求，不在页面手写仿制件。R05 新区域 suite 不改 `AppScreen` / `OrbitTabBar` 等壳，只测壳；若发现真退步，给 D 线壳责任人。跨线共享汇总只追加本线行，根目录 Bridge 台账由协调者维护。
+**不许碰：** R31a/b 的 App `src/components/ui/**`、Web `orbit-2026/ui/**`、`shared/design/tokens.json`、`../../kit/**`；D 线两端普通壳 / Task 容器；B/C/E 线页面；后端接口、共享契约、迁移、生产配置；R29 后台与其未完 SC；已有通过画面的画板源。需组件新参数时给 A 线组件维护请求，不在页面手写仿制件。R05 新区域 suite 不改 `AppScreen` / `OrbitTabBar` 等壳，只测壳；若发现真退步，给 D 线壳责任人。跨线共享汇总只追加本线行，根目录 Bridge 台账由协调者维护。
 
 ## 2. 主会话代定（RD-33；可在决定表标“主会话代定”）
 
@@ -84,12 +84,12 @@
 
 | 组 / 画板 | ① 自洽、② 数据/动作 | ③ token、④ 组件 | ⑤ 宽度/主题/中途态 |
 | --- | --- | --- | --- |
-| H1：`b2-events-flow.html` #6/7/8/9/29/31/33/34/35 | 对同一活动人数、chip、分数与卡片数；搜索/筛选/会場 Toast 用 suite 的 journey fixture 与 `approve=`，不以真实账号空数据代替。 | Segmented/FilterOption/Toast 已由 R31a 修；只量页面 chip、卡高、行距、占位色，`[contrast]` 限清单替换色。 | iPhone 16e，九 ID 浅深；筛选 09 和 Toast 35 必须在目标状态。 |
-| H2/H3/A-R16-04：`b12-missing-states.html` #114；`b9-import-plan-v2.html` #2/#4 | N09 第二草稿带活动来源和正确图标；R16 #2 的 1,284 件、末行/渐隐；#4 分清自动统合块与仅相似两种数据。 | ConfirmDialog/Segmented 已交付；Avatar 色先核数据映射，不能拿数据差遮盖位置错。 | N09 只有浅色画板；R16 #2/#4 浅深，需开发 fixture 与正确登录态。 |
-| H4/H5：`b12-missing-states.html` #198；`b4-plan-iorbit.html` #0/6/9/19/24/28/29 | 前提键值、推定/Q 编号、记录/提案候补、见直次数和分数 45/128 要与同一 fixture 自洽；所有按钮应有真实动作。 | 用现有 Popover/BottomSheet/ConfirmDialog；按 kit 的标题/行/卡结构、token 精确搬，缺组件参数写请求。 | iPhone 16e 浅深，按 `design=premise/review/achieve/edit/skip/record/propose` 或真实步骤打开；A-R25-11 为标题点击 Popover。 |
-| Web 计划：`b12-missing-states.html` W-R24-03/09b/11、W-R23-06；`b4-plan-iorbit.html` #12 | 同 fixture 对齐背景概要页高、记录姓名/候补、skip 正文、提案生成后的 draft、成员候补；目标态与清单步骤一一对应。 | 弹框框体由 R31b 已对齐；W-R23-06 等 Modal 520 参数，不能页面补假框。 | 现有 suite 均 1440 × 浅深；W-R24-11 键盘焦点；W-R24-12 点生成；无 1024/390 画板不虚报。 |
-| Web 其他：`b12-missing-states.html` #320、`b6-host-polish.html` #20、`b11-nav-v3.html` #12 | 参加コード填 7 位；共同運営者保持小林操作态；邀请 QA 邮箱长度同画板且不改变帐号产品逻辑。 | Modal/Drawer 组件不动；P26 只裁抽屉；邀请页只改 fixture/文案折行。 | W-R26-31 / P26 为 1440 浅深；W-R15-12 为 390 浅深且移除画板浏览器外壳。 |
-| R05：`app.html` #2/#8/#15/#16/#17/#26，`b5-me-inbox.html` #16 | 顶栏的日期/姓名/完成度先固定同画板 fixture；胶囊裁区不得露出不同正文，否则明写 `[data]` 的实际像素范围。 | 壳归 D 线；本轮仅清单迁移和重比，图标/字形裁剪核实后才给 `[raster]`。 | 16e 浅深；11 裁区视图见 §6，冷启动/登录会话与 R31a 复核条件一致。 |
+| H1：`../../archive/2026-10-07_v1-redesign/b2-events-flow.html` #6/7/8/9/29/31/33/34/35 | 对同一活动人数、chip、分数与卡片数；搜索/筛选/会場 Toast 用 suite 的 journey fixture 与 `approve=`，不以真实账号空数据代替。 | Segmented/FilterOption/Toast 已由 R31a 修；只量页面 chip、卡高、行距、占位色，`[contrast]` 限清单替换色。 | iPhone 16e，九 ID 浅深；筛选 09 和 Toast 35 必须在目标状态。 |
+| H2/H3/A-R16-04：`../../archive/2026-10-07_v1-redesign/b12-missing-states.html` #114；`../../archive/2026-10-07_v1-redesign/b9-import-plan-v2.html` #2/#4 | N09 第二草稿带活动来源和正确图标；R16 #2 的 1,284 件、末行/渐隐；#4 分清自动统合块与仅相似两种数据。 | ConfirmDialog/Segmented 已交付；Avatar 色先核数据映射，不能拿数据差遮盖位置错。 | N09 只有浅色画板；R16 #2/#4 浅深，需开发 fixture 与正确登录态。 |
+| H4/H5：`../../archive/2026-10-07_v1-redesign/b12-missing-states.html` #198；`../../archive/2026-10-07_v1-redesign/b4-plan-iorbit.html` #0/6/9/19/24/28/29 | 前提键值、推定/Q 编号、记录/提案候补、见直次数和分数 45/128 要与同一 fixture 自洽；所有按钮应有真实动作。 | 用现有 Popover/BottomSheet/ConfirmDialog；按 kit 的标题/行/卡结构、token 精确搬，缺组件参数写请求。 | iPhone 16e 浅深，按 `design=premise/review/achieve/edit/skip/record/propose` 或真实步骤打开；A-R25-11 为标题点击 Popover。 |
+| Web 计划：`../../archive/2026-10-07_v1-redesign/b12-missing-states.html` W-R24-03/09b/11、W-R23-06；`../../archive/2026-10-07_v1-redesign/b4-plan-iorbit.html` #12 | 同 fixture 对齐背景概要页高、记录姓名/候补、skip 正文、提案生成后的 draft、成员候补；目标态与清单步骤一一对应。 | 弹框框体由 R31b 已对齐；W-R23-06 等 Modal 520 参数，不能页面补假框。 | 现有 suite 均 1440 × 浅深；W-R24-11 键盘焦点；W-R24-12 点生成；无 1024/390 画板不虚报。 |
+| Web 其他：`../../archive/2026-10-07_v1-redesign/b12-missing-states.html` #320、`../../archive/2026-10-07_v1-redesign/b6-host-polish.html` #20、`../../archive/2026-10-07_v1-redesign/b11-nav-v3.html` #12 | 参加コード填 7 位；共同運営者保持小林操作态；邀请 QA 邮箱长度同画板且不改变帐号产品逻辑。 | Modal/Drawer 组件不动；P26 只裁抽屉；邀请页只改 fixture/文案折行。 | W-R26-31 / P26 为 1440 浅深；W-R15-12 为 390 浅深且移除画板浏览器外壳。 |
+| R05：`../../archive/2026-10-07_v1-redesign/app.html` #2/#8/#15/#16/#17/#26，`../../archive/2026-10-07_v1-redesign/b5-me-inbox.html` #16 | 顶栏的日期/姓名/完成度先固定同画板 fixture；胶囊裁区不得露出不同正文，否则明写 `[data]` 的实际像素范围。 | 壳归 D 线；本轮仅清单迁移和重比，图标/字形裁剪核实后才给 `[raster]`。 | 16e 浅深；11 裁区视图见 §6，冷启动/登录会话与 R31a 复核条件一致。 |
 
 ## 6. 像素 SC：每个画面独立结论
 

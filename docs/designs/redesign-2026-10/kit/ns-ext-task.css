@@ -1,0 +1,478 @@
+/* Orbit 新风格 · Task 区域扩展（前缀 tk2-）。2026-11-29
+   只放组件库 ns.css 里还没有的东西；全部由组件库 token 组成（--card / --well / --line / --line-2 / --ink* / --acc*）。
+   收口时并入 ns.css。用在 task-detail-new-style.html（カレンダー / プラン / メモ + Task 的所有浮层）。 */
+
+/* ---------- 通用小件 ---------- */
+/* 选中行（列表里当前打开的那一条）：主色浅底；与受信箱 .crow.thr.on 同规则 */
+html .m3 .crow.on { background: var(--acc-soft); }
+/* 被操作中的行（悬停后点了「完了」，浮层从这行弹出）：悬停底 + 操作列常显 */
+html .m3 .crow.on.tk2-hv { background: var(--well); }
+html .m3 .crow.tk2-hv .act { opacity: 1; }
+/* 不可用（AI 不可用 / 合计不对时的确定）：降透明度，不换颜色 */
+html .m3 .tk2-dis { opacity: .42; pointer-events: none; }
+/* 小选择片（时间 / 日期 / 回数）：与受信箱「时间 chip」同一规格，小控件一家 */
+html .m3 .tk2-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+html .m3 .tk2-chip { height: 28px; padding: 0 10px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); white-space: nowrap; cursor: pointer; }
+html .m3 .tk2-chip svg.i { width: 13px; height: 13px; color: var(--ink-2); }
+html .m3 .tk2-chip.on { box-shadow: inset 0 0 0 1.5px var(--acc); background: var(--acc-soft); color: var(--acc-ink); font-weight: 600; }
+html .m3[data-theme="dark"] .tk2-chip { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+html .m3[data-theme="dark"] .tk2-chip.on { box-shadow: inset 0 0 0 1.5px var(--acc); background: var(--acc-soft); }
+/* 一组按钮（浮层里 / 卡片底部）：靠右，推荐写在最后 = 最右 */
+html .m3 .tk2-pa { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+html .m3 .tk2-pa .nt { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-2); margin-right: auto; }
+html .m3 .tk2-pa .nt svg.i { width: 12px; height: 12px; }
+/* 卡内的一段说明 / 脚注 */
+html .m3 .tk2-p { font-size: 14px; line-height: 22px; color: var(--ink); }
+html .m3 .tk2-s { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .tk2-fn { font-size: 12px; line-height: 18px; color: var(--ink-2); padding: 0 4px; }
+/* 二级页 页名旁的小字（タイプ B · Step 2） */
+html .m3 .phd .r1 .tk2-sub { font-size: 12px; color: var(--ink-2); }
+html .m3 .phd .r2 .tk2-pa { margin-left: auto; }
+/* 文中可点的人名 / 活动（@ 关联）：主色深字 600 */
+html .m3 .tk2-at { color: var(--acc-ink); font-weight: 600; }
+html .m3[data-theme="dark"] .tk2-at { color: var(--acc); }
+/* 下线 = 这句话来自上面的哪条资料（书き出し下書き） */
+html .m3 .tk2-ul { text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--acc) 60%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; color: var(--ink); }
+/* 来源编号 [1] */
+html .m3 .tk2-ref { display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 3px; margin: 0 1px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line-2); font: 400 12px/16px var(--num); color: var(--ink-2); vertical-align: 1px; box-sizing: border-box; }
+/* 编号圆（聞くこと 問 1–3 / 流程第几步） */
+html .m3 .tk2-q { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+html .m3 .card > .ch + .tk2-q { padding-top: 0; }
+html .m3 .tk2-q > i { width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 600 12px var(--num); font-style: normal; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); background: var(--card); }
+html .m3 .tk2-q > i.on { box-shadow: inset 0 0 0 1.5px var(--acc); color: var(--acc-ink); }
+html .m3 .tk2-q > i.done { background: var(--acc); color: #fff; box-shadow: none; }
+html .m3 .tk2-q > i.done svg.i { width: 12px; height: 12px; stroke-width: 3; }
+html .m3 .tk2-q > div { flex: 1; min-width: 0; }
+html .m3 .tk2-q > div > b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 22px; }
+html .m3 .tk2-q > div > span { display: block; font-size: 12px; color: var(--ink-2); line-height: 18px; margin-top: 1px; }
+html .m3 .tk2-q > div > p { font-size: 14px; line-height: 22px; color: var(--ink); margin-top: 1px; }
+html .m3 .tk2-q > .btn3, html .m3 .tk2-q > .ptag { flex: none; margin-top: 1px; }
+html .m3[data-theme="dark"] .tk2-q > i { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+html .m3[data-theme="dark"] .tk2-q > i.done { background: var(--acc); color: var(--d0); }
+/* 浮层里的勾选/图标清单 */
+html .m3 .tk2-li { display: grid; gap: 8px; }
+html .m3 .tk2-li > span { display: block; position: relative; padding-left: 21px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .tk2-li > span > svg.i { position: absolute; left: 0; top: 2.5px; width: 13px; height: 13px; color: var(--acc); }
+html .m3 .tk2-li b { font-weight: 600; color: var(--ink); }
+
+/* ---------- カレンダー · 月 ---------- */
+html .m3 .tk2-cal { border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+html .m3[data-theme="dark"] .tk2-cal { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+html .m3 .tk2-wk, html .m3 .tk2-mg { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+html .m3 .tk2-wk { height: 32px; align-items: center; border-bottom: 1px solid var(--line); }
+html .m3 .tk2-wk span { padding: 0 10px; font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2-dc { min-height: 104px; padding: 6px 6px 4px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 1px; min-width: 0; box-sizing: border-box; }
+html .m3 .tk2-dc:nth-child(7n) { border-right: 0; }
+html .m3 .tk2-mg .tk2-dc:nth-last-child(-n+7) { border-bottom: 0; }
+html .m3 .tk2-dc.tk2-sl { background: var(--acc-soft); }
+html .m3 .tk2-dn { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 400 12px var(--num); color: var(--ink); margin: 0 0 2px; flex: none; }
+html .m3 .tk2-dc.out .tk2-dn { color: var(--ink-4); }
+html .m3 .tk2-dn.td { background: var(--acc); color: #fff; font-weight: 600; }
+html .m3[data-theme="dark"] .tk2-dn.td { color: var(--d0); }
+/* 日历条目：一行 20 高，种类只在 7px 圆点上（面談 主色 / イベント 绿 / 個人 灰 / Google 空心） */
+html .m3 .tk2-ev { display: block; height: 20px; line-height: 20px; padding: 0 4px 0 16px; position: relative; border-radius: 5px; font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+html .m3 .tk2-ev::before { content: ''; position: absolute; left: 5px; top: 6.5px; width: 7px; height: 7px; border-radius: 50%; background: #B9B4C0; box-sizing: border-box; }
+html .m3 .tk2-ev.tk2-mt::before { background: var(--acc); }
+html .m3 .tk2-ev.tk2-evk::before { background: var(--ok); }
+html .m3 .tk2-ev.tk2-gg::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+html .m3 .tk2-ev em { font: 400 12px var(--num); font-style: normal; color: var(--ink-2); margin-right: 4px; }
+html .m3 .tk2-ev:hover { background: var(--well); }
+html .m3 .tk2-ev.on { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--acc); }
+html .m3 .tk2-dc .tk2-more { font-size: 12px; line-height: 20px; color: var(--ink-2); padding-left: 5px; }
+/* 图例：放在日历卡标题行右侧 */
+html .m3 .tk2-lgd { display: flex; align-items: center; gap: 2px; }
+html .m3 .tk2-lgd .tk2-ev { display: inline-block; color: var(--ink-2); padding-right: 6px; }
+html .m3 .tk2-lgd .tk2-ev:hover { background: none; }
+
+/* ---------- カレンダー · 日 ---------- */
+html .m3 .tk2-dh { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; min-height: 32px; border-bottom: 1px solid var(--line); }
+html .m3 .tk2-dh > span:first-child { font-size: 12px; color: var(--ink-2); text-align: right; padding-right: 10px; }
+html .m3 .tk2-dh .tk2-ev { display: inline-block; max-width: 320px; }
+html .m3 .tk2-day { display: grid; grid-template-columns: 56px minmax(0, 1fr); padding-top: 10px; }
+html .m3 .tk2-hrs { display: grid; grid-auto-rows: 48px; }
+html .m3 .tk2-hrs span { font: 400 12px/12px var(--num); color: var(--ink-2); text-align: right; padding-right: 10px; transform: translateY(-6px); }
+html .m3 .tk2-col { position: relative; background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 48px); border-left: 1px solid var(--line); }
+html .m3 .tk2-blk { position: absolute; left: 6px; right: 6px; border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); padding: 5px 10px 5px 16px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; gap: 1px; }
+html .m3 .tk2-blk::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: #B9B4C0; }
+html .m3 .tk2-blk.tk2-mt::before { background: var(--acc); }
+html .m3 .tk2-blk.tk2-evk::before { background: var(--ok); }
+html .m3 .tk2-blk.tk2-gg::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+html .m3 .tk2-blk b { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .tk2-blk span { font: 400 12px/16px var(--num); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .tk2-blk.l { right: 50%; margin-right: 2px; } html .m3 .tk2-blk.r { left: 50%; margin-left: 2px; }
+html .m3 .tk2-blk.cf { box-shadow: inset 0 0 0 1.5px var(--warn); }
+html .m3 .tk2-now { position: absolute; left: 0; right: 0; height: 2px; background: var(--acc); }
+html .m3 .tk2-now::before { content: ''; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--acc); }
+html .m3[data-theme="dark"] .tk2-blk { background: var(--d2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); }
+html .m3[data-theme="dark"] .tk2-blk.cf { box-shadow: inset 0 0 0 1.5px var(--warn); }
+
+/* ---------- 浮层里的小结构 ---------- */
+/* Popover 里的表单块（完了 → ひとこと）与详情头（予定の詳細） */
+html .m3 .tk2-pf { width: 320px; padding: 8px 10px 10px; display: grid; gap: 10px; box-sizing: border-box; }
+html .m3 .tk2-pd { padding: 8px 10px 8px; display: grid; gap: 6px; }
+html .m3 .tk2-pd > b { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 20px; }
+html .m3 .tk2-pd > span { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2-pd > span svg.i { width: 13px; height: 13px; flex: none; }
+html .m3 .tk2-pd > .tk2-s { padding-top: 6px; border-top: 1px solid var(--line); }
+/* Modal 两列（フォロー完了：左 今回やったこと / 右 次のステップ） */
+html .m3 .tk2-2c { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: start; }
+html .m3 .tk2-2c > div { display: grid; gap: 12px; align-content: start; min-width: 0; }
+html .m3 .tk2-2c > div + div { border-left: 1px solid var(--line); padding-left: 24px; }
+html .m3 .tk2-tall { min-height: 220px; }
+html .m3 .tk2-ocs { display: grid; gap: 8px; }
+/* 只读的「标签 / 值」行（抽屉、确认页）：标签 88 宽 */
+html .m3 .tk2-kv { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 36px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink); }
+html .m3 .tk2-kv:first-child { border-top: 0; }
+html .m3 .tk2-kv > span:first-child { font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2-kv > div { min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 7px 0; }
+html .m3 .tk2-kv > div .tk2-s { flex-basis: 100%; }
+html .m3 .tk2-kv .avM { width: 24px; height: 24px; font-size: 11px; }
+html .m3 .tk2-kv em { font-style: normal; color: var(--ink); font-weight: 600; font-size: 12px; }
+/* 日程候选格（日程提案 Step 1）：天 × 半小时；可选 = 白底细边，已有预定 = 斜线，空闲外 = 浅灰，已选 = 主色 */
+html .m3 .tk2-pk { display: grid; grid-template-columns: 44px repeat(5, minmax(0, 1fr)); gap: 3px; }
+html .m3 .tk2-pk > span { font-size: 12px; color: var(--ink-2); text-align: center; line-height: 18px; }
+html .m3 .tk2-pk > span.t { font-family: var(--num); text-align: right; padding-right: 6px; line-height: 14px; }
+html .m3 .tk2-pk > i { height: 14px; border-radius: 4px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .tk2-pk > i.b { background: repeating-linear-gradient(135deg, var(--line-2) 0 1.5px, var(--well) 1.5px 5px); box-shadow: none; }
+html .m3 .tk2-pk > i.o { background: var(--well); box-shadow: none; }
+html .m3 .tk2-pk > i.p { background: var(--acc); box-shadow: none; }
+html .m3[data-theme="dark"] .tk2-pk > i { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+html .m3[data-theme="dark"] .tk2-pk > i.b { background: repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 1.5px, var(--d2) 1.5px 5px); box-shadow: none; }
+html .m3[data-theme="dark"] .tk2-pk > i.o { background: var(--d2); box-shadow: none; }
+html .m3[data-theme="dark"] .tk2-pk > i.p { background: var(--acc); }
+html .m3 .tk2-pkl { display: flex; gap: 14px; font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2-pkl span { display: inline-flex; align-items: center; gap: 6px; }
+html .m3 .tk2-pkl i { width: 14px; height: 10px; border-radius: 3px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .tk2-pkl i.b { background: repeating-linear-gradient(135deg, var(--line-2) 0 1.5px, var(--well) 1.5px 5px); box-shadow: none; }
+html .m3 .tk2-pkl i.o { background: var(--well); box-shadow: none; } html .m3 .tk2-pkl i.p { background: var(--acc); box-shadow: none; }
+
+/* ---------- プラン ---------- */
+/* 类型字母方块（A–F）：白底细边，和头像同一家，但方角（类型不是人） */
+html .m3 .tk2-lt { width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; place-items: center; font: 600 14px var(--num); color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .tk2-lt.s { width: 24px; height: 24px; border-radius: 6px; font-size: 12px; }
+html .m3 .tk2-lt svg.i { width: 16px; height: 16px; color: var(--ink-2); }
+html .m3[data-theme="dark"] .tk2-lt { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+/* 日期方块（活动）：和イベント卡 .dtc 同一写法，36 宽 */
+html .m3 .tk2-dt { width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; align-content: center; justify-items: center; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .tk2-dt small { font-size: 12px; line-height: 14px; color: var(--ink-2); }
+html .m3 .tk2-dt b { font: 600 14px/16px var(--num) !important; color: var(--ink); }
+html .m3[data-theme="dark"] .tk2-dt { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+/* 名额点：已在人脉里 = 主色实心；还没有 = 空心；习熟済み（スキップ）= 斜线 */
+html .m3 .tk2-seats { display: inline-flex; gap: 4px; vertical-align: middle; }
+html .m3 .tk2-seats i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-4); }
+html .m3 .tk2-seats i.f { background: var(--acc); box-shadow: none; }
+html .m3 .tk2-seats i.k { background: repeating-linear-gradient(135deg, var(--ink-2) 0 1.5px, transparent 1.5px 3.5px); box-shadow: inset 0 0 0 1px var(--ink-2); }
+html .m3 .crow .pt .tk2-seats { margin-bottom: 1px; }
+/* 计划头：分数 26 + 三格 + 分段进度条 + 图例 */
+html .m3 .tk2-ph { display: flex; align-items: flex-end; gap: 28px; }
+html .m3 .tk2-score { display: flex; align-items: baseline; gap: 6px; }
+html .m3 .tk2-score b { font: 600 26px/32px var(--num); color: var(--ink); }
+html .m3 .tk2-score > span:not(.pill) { font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2-score .pill { align-self: center; margin-left: 4px; }
+html .m3 .tk2-kv3 { display: flex; gap: 0; }
+html .m3 .tk2-kv3 > div { padding: 0 18px; border-left: 1px solid var(--line); display: grid; gap: 2px; }
+html .m3 .tk2-kv3 span { font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2-kv3 b { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+html .m3 .tk2-sbar { display: flex; gap: 2px; height: 8px; margin-top: 14px; border-radius: 4px; overflow: hidden; background: var(--well); }
+html .m3 .tk2-sbar i { display: block; height: 100%; background: var(--acc); }
+html .m3 .tk2-sbar i.k { background: repeating-linear-gradient(135deg, var(--acc) 0 2px, var(--acc-2) 2px 4px); }
+html .m3 .tk2-sbl { display: flex; align-items: center; gap: 14px; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2-sbl span { display: inline-flex; align-items: center; gap: 6px; }
+html .m3 .tk2-sbl span.lg::before { content: ''; width: 10px; height: 6px; border-radius: 2px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .tk2-sbl span.f::before { background: var(--acc); box-shadow: none; }
+html .m3 .tk2-sbl span.k::before { background: repeating-linear-gradient(135deg, var(--acc) 0 2px, var(--acc-2) 2px 4px); box-shadow: none; }
+html .m3 .tk2-sbl .sp { flex: 1; }
+/* 一条「先做的事」：头像 / 图标 + 两行 + 种类标签 + XS 按钮 */
+html .m3 .tk2-act { display: flex; align-items: center; gap: 12px; min-height: 64px; border-top: 1px solid var(--line); }
+html .m3 .card > .ch + .tk2-act { border-top: 0; min-height: 52px; padding-bottom: 6px; }
+html .m3 .tk2-act > div.m { flex: 1; min-width: 0; }
+html .m3 .tk2-act > div.m b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .tk2-act > div.m span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .tk2-act > .ptag, html .m3 .tk2-act > .btn3 { flex: none; }
+html .m3 .tk2-act + .att { margin-bottom: 14px; }
+/* 连络准备卡（AttachmentCard 的一种）：标签列加宽到 72 */
+html .m3 .tk2-prep .kvr span { width: 72px; }
+html .m3 .tk2-prep .kvr > div { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+html .m3 .tk2-prep .hk { padding: 10px 0; border-top: 1px solid var(--line); }
+html .m3 .tk2-prep .hk b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .tk2-prep .hk span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+html .m3 .tk2-prep .dr { padding: 10px 12px; margin-bottom: 12px; border-radius: 10px; background: var(--well); }
+html .m3 .tk2-prep .dr small { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
+html .m3 .tk2-prep .dr p { font-size: 14px; line-height: 22px; color: var(--ink); }
+/* 类型表（初版：人数 / 配点可调）：与人脈名单同一 ListRow，只换列 */
+html .m3 .thead.tk2-ty, html .m3 .crow.tk2-ty { grid-template-columns: minmax(0, 1fr) 112px 112px 40px !important; }
+html .m3 .crow.tk2-ty .mk2 { width: auto; }
+html .m3 .tk2-stp { display: inline-flex; align-items: center; height: 28px; border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .tk2-stp > span { width: 26px; height: 28px; display: grid; place-items: center; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+html .m3 .tk2-stp > b { min-width: 40px; text-align: center; font: 600 12px var(--num); color: var(--ink); }
+html .m3 .tk2-stp.chg { box-shadow: inset 0 0 0 1.5px var(--acc); }
+html .m3[data-theme="dark"] .tk2-stp { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+html .m3[data-theme="dark"] .tk2-stp.chg { box-shadow: inset 0 0 0 1.5px var(--acc); }
+/* 合计行（初版的类型表下方）：左说明，右「合計 100 / 100 点」 */
+html .m3 .tk2-tot { display: flex; align-items: center; gap: 10px; margin: 0 -16px -14px; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2-tot .sp { flex: 1; }
+html .m3 .tk2-tot b { font: 600 14px var(--num); color: var(--ink); }
+html .m3 .tk2-tot b.bad { color: var(--ink); }
+/* 候选人表（类型详情）：决定列加宽，常显 */
+html .m3 .thead.tk2-cd, html .m3 .crow.tk2-cd { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 118px 92px !important; }
+html .m3 .crow.tk2-cd .act { opacity: 1; }
+/* 小人名行（話した人）：头像 24 + 名字 + 依据 + 日期 */
+html .m3 .tk2-pl { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
+html .m3 .card > .ch + .tk2-pl { padding-top: 0; }
+html .m3 .tk2-pl b { font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .tk2-pl .sp { flex: 1; }
+html .m3 .tk2-pl em { font: 400 12px var(--num); font-style: normal; }
+html .m3 .tk2-pl .avM { width: 24px; height: 24px; font-size: 11px; }
+/* 计划结论（初版）：判定 + 结论一句 + 理由 */
+html .m3 .tk2-vd { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2-cc { font-size: 14px; line-height: 22px; font-weight: 600; color: var(--ink); margin-top: 8px; }
+/* 阶段（初版 · 路线）：编号圆 + 标题 + 完成标志 + 类型方块 */
+html .m3 .tk2-stg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+html .m3 .tk2-stg > div { border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-2); padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+html .m3 .tk2-stg small { font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2-stg b { font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .tk2-stg span { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .tk2-stg .tys { display: flex; gap: 4px; margin-top: 2px; }
+html .m3[data-theme="dark"] .tk2-stg > div { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+/* 今月回数格（見直し / AI 修正）：用过 = 主色实心，没用 = 空心 */
+html .m3 .tk2-qc { display: flex; align-items: center; gap: 4px; }
+html .m3 .tk2-qc i { width: 22px; height: 8px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .tk2-qc i.u { background: var(--acc); box-shadow: none; }
+html .m3 .tk2-qc span { font-size: 12px; color: var(--ink-2); margin-left: 6px; }
+/* 骨架列表（加载中）：与列表同一行高 */
+html .m3 .tk2-bn { display: flex; align-items: center; gap: 12px; height: 64px; border-top: 1px solid var(--line); }
+html .m3 .tk2-bn > div { flex: 1; display: grid; gap: 8px; }
+
+/* ---------- メモ ---------- */
+html .m3 .tk2-memo { display: grid; gap: 12px; }
+html .m3 .tk2-memo .hd b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .tk2-memo .hd span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+html .m3 .tk2-memo p { font-size: 14px; line-height: 22px; color: var(--ink); }
+html .m3 .tk2-memo .lk { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+html .m3 .tk2-memo .sw2 { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink); }
+html .m3 .tk2-memo .sw2 > div { flex: 1; min-width: 0; }
+html .m3 .tk2-memo .sw2 span { display: block; font-size: 12px; color: var(--ink-2); }
+/* 关联 chip（人 / 活动）：小控件一家 + 24 头像 / 图标 */
+html .m3 .tk2-lc { height: 28px; padding: 0 10px 0 3px; border-radius: 14px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); white-space: nowrap; }
+html .m3 .tk2-lc .avM { width: 24px !important; height: 24px !important; font-size: 11px; }
+html .m3 .tk2-lc > svg.i { width: 22px; height: 22px; padding: 5px; box-sizing: border-box; border-radius: 50%; background: var(--well); color: var(--ink-2); }
+html .m3 .tk2-lc .x { color: var(--ink-2); display: grid; }
+html .m3 .tk2-lc .x svg.i { width: 12px; height: 12px; }
+html .m3[data-theme="dark"] .tk2-lc { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+html .m3 .tarea .tk2-at { background: var(--acc-soft); border-radius: 4px; padding: 0 2px; }
+/* ---------- 补充 ---------- */
+html .m3 .tk2-lt, html .m3 .tk2-dt, html .m3 i.nic { font-style: normal; }
+html .m3 .crow .nm i.nic { width: 36px; height: 36px; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); display: grid; place-items: center; flex: none; color: var(--ink-2); }
+html .m3 .crow .nm i.nic svg.i { width: 16px; height: 16px; }
+html .m3[data-theme="dark"] .crow .nm i.nic { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+/* 完成的勾（点了「完了」的那一行） */
+html .m3 .crow .ckslot .ck.dn { background: var(--acc); box-shadow: none; display: grid; place-items: center; color: #fff; }
+html .m3 .crow .ckslot .ck.dn svg.i { width: 11px; height: 11px; stroke-width: 3; }
+html .m3[data-theme="dark"] .crow .ckslot .ck.dn { color: var(--d0); }
+/* 横排一行（语调分段 + 书き直す） */
+html .m3 .tk2-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+html .m3 .tk2-row .sp { flex: 1; }
+/* 去别处看的文字入口（浮层 / 卡片正文里）：与卡片标题行的「すべて見る ›」同一写法 */
+html .m3 .tk2-go { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+html .m3 .tk2-go:hover { text-decoration: underline; text-underline-offset: 3px; }
+html .m3 .tk2-go svg.i { width: 13px; height: 13px; }
+/* 列表卡里的空状态（一句 + 一个真实的下一步），居中 */
+html .m3 .tk2-emp { display: grid; place-items: center; padding: 36px 0 28px; }
+/* 二级页页头里的步骤条（プランを作る） */
+html .m3 .phd .r2 > .stp { flex: 1; max-width: 720px; }
+/* 弹层里分区小标题后的列表 */
+html .m3 .pop .mi .avM { width: 24px; height: 24px; font-size: 11px; }
+html .m3 .pop .mi.on { background: var(--acc-soft); color: var(--acc-ink); font-weight: 600; }
+html .m3 .pop .mi.on em { color: var(--acc-ink); }
+html .m3 .tk2-s + .tk2-pl { margin-top: 8px; }
+html .m3 .tk2-sbl span svg.i { width: 13px; height: 13px; }
+html .m3 .tk2-prep .kvr .ptag { flex: none; white-space: nowrap; }
+html .m3 .thead.tk2-cd span:last-child { text-align: right; }
+/* To-do 空：淡色示例行（不是可点的任务） */
+html .m3 .tk2-gh { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 56px; gap: 12px; align-items: center; height: 64px; border-bottom: 1px solid var(--line); opacity: .5; }
+html .m3 .tk2-gh .ck { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-4); }
+html .m3 .tk2-gh .m { display: grid; gap: 2px; min-width: 0; }
+html .m3 .tk2-gh b { font-size: 14px; font-weight: 600; }
+html .m3 .tk2-gh .m span, html .m3 .tk2-gh .sm { font-size: 12px; color: var(--ink-2); text-align: right; }
+html .m3 .tk2-ghn { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); margin-top: 16px; }
+html .m3 .tk2-ghn svg.i { width: 14px; height: 14px; flex: none; }
+html .m3 .tk2-gh .m > span { display: block; text-align: left; font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2-gh .m > b { display: block; }
+/* 说明清单（不可点，不画成入口行） */
+html .m3 .tk2-use { display: grid; }
+html .m3 .tk2-use .u { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+html .m3 .tk2-use .u:last-child { border-bottom: 0; }
+html .m3 .tk2-use .u > svg.i { width: 16px; height: 16px; color: var(--ink-2); grid-row: span 2; margin-top: 2px; }
+html .m3 .tk2-use .u .m { display: grid; gap: 2px; }
+html .m3 .tk2-use .u b { font-size: 14px; font-weight: 600; }
+html .m3 .tk2-use .u span { font-size: 12px; color: var(--ink-2); }
+/* プラン减负 */
+html .m3 .tk2-p2 { display: flex; align-items: center; gap: 24px; }
+html .m3 .tk2-p2 .m { display: grid; gap: 2px; padding-left: 24px; border-left: 1px solid var(--line); }
+html .m3 .tk2-p2 .m b { font-size: 14px; font-weight: 600; } html .m3 .tk2-p2 .m span { font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2-p2 + .tk2-sbar { margin-top: 14px; }
+html .m3 .tk2-dq { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+html .m3 .tk2-dq:last-child { border-bottom: 0; padding-bottom: 0; }
+html .m3 .tk2-dq .src { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); } html .m3 .tk2-dq .src svg.i { width: 12px; height: 12px; }
+html .m3 .tk2-dq b { font-size: 14px; font-weight: 600; }
+html .m3 .tk2-dq .r { display: flex; align-items: center; gap: 6px; } html .m3 .tk2-dq .r > span:first-child { font-size: 12px; color: var(--ink-2); } html .m3 .tk2-dq .r .sp { flex: 1; }
+html .m3 .tk2-prep2 .ab { display: grid; gap: 0; }
+html .m3 .att.tk2-indr { box-shadow: none !important; border: 0 !important; padding: 0; background: transparent; }
+html .m3 .drw .mf .nt { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); }
+/* 日历种类只用主色深浅 + 灰（不再用绿） */
+html .m3 .tk2-ev.tk2-evk::before { background: var(--acc-2); }
+html .m3 .tk2-blk.tk2-evk::before { background: var(--acc-2) !important; }
+/* ===== 週（tk2w-） ===== */
+html .m3 .tk2w { --cw: minmax(0, 1fr); }
+html .m3 .tk2w .ch > span:not(.sp):not(.tk2-lgd) { font-size: 12px; color: var(--ink-2); margin-left: 8px; }
+html .m3 .tk2w-hd, html .m3 .tk2w-ad, html .m3 .tk2w-g { display: grid; grid-template-columns: 52px repeat(7, minmax(0, 1fr)); }
+html .m3 .tk2w-hd > div { display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; font-size: 12px; color: var(--ink-2); }
+html .m3 .tk2w-hd > div b { display: inline-grid; place-items: center; min-width: 30px; height: 30px; border-radius: 15px; font-size: 18px; font-weight: 600; color: var(--ink); }
+html .m3 .tk2w-hd > div.we b, html .m3 .tk2w-hd > div.we { color: var(--ink-3); }
+html .m3 .tk2w-hd > div.td b { background: var(--acc); color: #fff; }
+html .m3[data-theme="dark"] .tk2w-hd > div.td b { color: var(--d0); }
+html .m3 .tk2w-hd > div.td span { color: var(--acc-ink); font-weight: 600; }
+html .m3 .tk2w-ad { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 30px; align-items: center; }
+html .m3 .tk2w-ad > span { font-size: 12px; color: var(--ink-2); text-align: right; padding-right: 8px; }
+html .m3 .tk2w-ad > div { padding: 4px; border-left: 1px solid var(--line); min-width: 0; }
+html .m3 .tk2w-g { position: relative; height: 616px; overflow: hidden; }
+html .m3 .tk2w-g .hrs { position: relative; }
+html .m3 .tk2w-g .hrs span { position: absolute; right: 8px; transform: translateY(-50%); font: 400 12px var(--num); color: var(--ink-3); }
+html .m3 .tk2w-g .hrs span:first-child { transform: none; }
+html .m3 .tk2w-g .col { position: relative; border-left: 1px solid var(--line); background-image: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 44px); }
+html .m3 .tk2w-g .col.td { background-color: color-mix(in oklab, var(--acc-soft) 45%, transparent); }
+html .m3 .tk2w-g .col.we { background-color: color-mix(in oklab, var(--well) 50%, transparent); }
+html .m3 .tk2w-b { position: absolute; left: 3px; right: 3px; padding: 3px 6px 3px 9px; border-radius: 6px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); overflow: hidden; display: grid; align-content: start; }
+html .m3 .tk2w-b::before { content: ''; position: absolute; left: 3px; top: 3px; bottom: 3px; width: 3px; border-radius: 2px; background: var(--ink-4); }
+html .m3 .tk2w-b.mt::before { background: var(--acc); } html .m3 .tk2w-b.ev::before { background: var(--acc-2); }
+html .m3 .tk2w-b.gg::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+html .m3 .tk2w-b.cand { background: transparent; box-shadow: none; border: 1px dashed var(--acc-2); }
+html .m3 .tk2w-b.cand::before { display: none; }
+html .m3 .tk2w-b.l { right: 50%; } html .m3 .tk2w-b.r { left: 50%; }
+html .m3 .tk2w-b b { font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+html .m3 .tk2w-b span { font: 400 12px/16px var(--num); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .tk2w-b.cand b, html .m3 .tk2w-b.cand span { color: var(--acc-ink); }
+html .m3 .tk2w-g .now { position: absolute; left: -1px; right: 0; height: 2px; background: var(--acc); z-index: 2; }
+html .m3 .tk2w-g .now::before { content: ''; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+html .m3 .tk2w-ad .tk2-ev { display: block; }
+html .m3 .tk2w-b.one { padding-top: 0; padding-bottom: 0; align-content: center; }
+html .m3 .tk2w-b.one b em { font: 400 12px var(--num); font-style: normal; color: var(--ink-2); margin-right: 4px; }
+html .m3 .tk2w-b.cand.one b em { color: var(--acc-ink); }
+html .m3 .main3 > .tk2w { margin-top: 0; }
+html .m3 .tk2w-b:not(.one) { display: flex; flex-direction: column; justify-content: flex-start; gap: 0; }
+html .m3 .tk2w-b { text-align: left; min-width: 0; } html .m3 .tk2w-b > b, html .m3 .tk2w-b > span { display: block; max-width: 100%; text-align: left; }
+
+/* =====================================================================
+   tk3-：11-29 夜 · 二级界面「不平淡」铺开（照 hs3 / ev3 / st3 样板）
+   ①对象页头卡 .tk3-hd（72 类型方块 / 分数环 + 名 22 + Tag + 关键数字 18/600 竖线分隔）
+   ②浮层顶部对象预览 .tk3-obj（头像 / 类型方块 / 日期方块 + 两行 + 右侧小图）
+   ③图形锚点：日程条 .tk3-strip、配点分段条 .tk3-mix、迷你条 .tk3-pb、环 .tk3-ring
+   ④长列表分组 .tk3-grp；空状态示例 .tk3-smp；确认状态列 .tk3-kr
+   只用 主色深浅 + 灰；字号 12/14/18/22/26，字重 400/600
+   ===================================================================== */
+/* ① 头卡 */
+html .m3 .card.tk3-hd { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; column-gap: 18px; align-items: center; padding: 16px 18px; margin: 0 0 14px; }
+html .m3 .tk3-hd > .id { display: grid; gap: 4px; min-width: 0; }
+html .m3 .tk3-hd > .id .t { display: flex; align-items: center; gap: 10px; min-width: 0; }
+html .m3 .tk3-hd > .id h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+html .m3 .tk3-hd > .id > span { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .tk3-hd > .bt2 { display: flex; gap: 8px; align-self: start; }
+html .m3 .tk3-hd > .nums { grid-column: 1 / -1; display: flex; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+html .m3 .tk3-hd > .nums > div { display: grid; gap: 2px; align-content: start; padding: 0 28px; position: relative; min-width: 0; }
+html .m3 .tk3-hd > .nums > div:first-child { padding-left: 0; }
+html .m3 .tk3-hd > .nums > div + div::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: var(--line); }
+html .m3 .tk3-hd > .nums span { font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; }
+html .m3 .tk3-hd > .nums .v { display: flex; align-items: center; gap: 10px; min-height: 24px; }
+html .m3 .tk3-hd > .nums b { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+html .m3 .tk3-hd b small, html .m3 .tk3-obj b small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-left: 3px; letter-spacing: 0; }
+html .m3 .tk3-lt { width: 72px; height: 72px; border-radius: 16px; display: grid; place-items: center; font: 600 26px var(--num); font-style: normal; color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); }
+html .m3 .tk3-hd .tk2-seats i { width: 12px; height: 12px; }
+/* 环（分数）：主色弧 + 灰轨 */
+html .m3 .tk3-ring { position: relative; width: 72px; height: 72px; flex: none; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--acc) calc(var(--p) * 1%), var(--bar) 0); }
+html .m3 .tk3-ring::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: var(--card); }
+html .m3 .tk3-ring b { position: relative; font-size: 18px; line-height: 22px; font-weight: 600; color: var(--ink); }
+html .m3 .tk3-ring.s { width: 40px; height: 40px; } html .m3 .tk3-ring.s::before { inset: 4px; } html .m3 .tk3-ring.s b { font-size: 12px; line-height: 16px; }
+html .m3 .tk3-obj .tk3-ring.s::before { background: var(--well); }
+html .m3[data-theme="dark"] .tk3-obj .tk3-ring.s::before { background: var(--d2); }
+/* 迷你进度条 */
+html .m3 .tk3-pb { display: inline-block; flex: none; width: 72px; height: 6px; border-radius: 3px; background: var(--bar); overflow: hidden; vertical-align: middle; }
+html .m3 .tk3-pb i { display: block; height: 100%; border-radius: 3px; background: var(--acc); }
+html .m3 .tk3-pb.s { width: 40px; }
+
+/* ② 浮层顶部对象预览：浅灰底一条（深色 d2） */
+html .m3 .tk3-obj { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; border-radius: 12px; background: var(--well); box-sizing: border-box; }
+html .m3[data-theme="dark"] .tk3-obj { background: var(--d2); }
+html .m3 .tk3-obj > .m { display: grid; gap: 2px; min-width: 0; }
+html .m3 .tk3-obj > .m b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .tk3-obj > .m span { font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .tk3-obj > .r { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+html .m3 .tk3-obj > .r b { font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .tk3-obj > .r svg.i { width: 14px; height: 14px; color: var(--ink-2); }
+html .m3 .tk3-obj .avM.m, html .m3 .tk3-obj .tk2-lt, html .m3 .tk3-obj .tk2-dt { background: var(--card); }
+html .m3[data-theme="dark"] .tk3-obj .tk2-lt, html .m3[data-theme="dark"] .tk3-obj .tk2-dt { background: var(--d3); }
+html .m3 .tk3-obj.s { min-height: 48px; padding: 8px 10px; gap: 10px; border-radius: 10px; }
+html .m3 .pop .tk3-obj.s { margin: 4px 4px 2px; }
+html .m3 .card .tk3-obj { margin-top: 10px; }
+html .m3 .tk3-arr { display: inline-flex; align-items: center; gap: 6px; font: 400 12px var(--num); color: var(--ink-2); }
+html .m3 .tk3-arr b { font: 600 14px var(--num); color: var(--ink); }
+
+/* ③ 日程条：8:00–21:00 的一天，块按开始时刻放（面談 主色 / イベント 主色浅 / 個人 灰 / Google 空心 / 新しい予定 虚线） */
+html .m3 .tk3-strip { position: relative; height: 20px; margin: 2px 0 0; border-radius: 6px; background: var(--well); }
+html .m3[data-theme="dark"] .tk3-strip { background: var(--d2); }
+html .m3 .tk3-strip > i { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; background: var(--ink-4); }
+html .m3 .tk3-strip > i.mt { background: var(--acc); } html .m3 .tk3-strip > i.ev { background: var(--acc-2); }
+html .m3 .tk3-strip > i.gg { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+html .m3 .tk3-strip > i.nw { background: transparent; border: 1.5px dashed var(--acc); top: 1px; bottom: 1px; box-sizing: border-box; }
+html .m3 .tk3-strip > u { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--acc); text-decoration: none; }
+html .m3 .tk3-ax { display: flex; justify-content: space-between; margin: 4px 0 10px; font: 400 12px/16px var(--num); color: var(--ink-3); }
+html .m3 .tk3-ag { padding: 4px 0 2px; }
+html .m3 .tk3-ag > .k { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .tk3-ag > .k b { font-size: 12px; font-weight: 600; color: var(--acc-ink); }
+html .m3[data-theme="dark"] .tk3-ag > .k b { color: var(--acc); }
+html .m3 .mb .tk3-ag { border-bottom: 0; margin: 0; padding: 0; }
+/* Popover 详情头：日期方块 + 名 + 时刻 */
+html .m3 .tk3-pdh { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: center; }
+html .m3 .tk3-pdh > div { display: grid; gap: 2px; min-width: 0; }
+html .m3 .tk3-pdh b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+html .m3 .tk3-pdh span { font: 400 12px/18px var(--num); color: var(--ink-2); }
+html .m3 .tk2-pd > span .avM { width: 18px; height: 18px; font-size: 10px; }
+
+/* 配点分段条：每个类型一段（主色深浅交替），イベント = 灰；不足 100 的部分留空槽 */
+html .m3 .tk3-mix { display: flex; gap: 2px; height: 12px; margin: 14px 0 8px; border-radius: 6px; overflow: hidden; background: var(--bar); }
+html .m3 .tk3-mix i { display: block; height: 100%; background: var(--c); }
+html .m3 .tk3-lg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .tk3-lg span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--c); box-shadow: inset 0 0 0 1px var(--line); vertical-align: 0; }
+html .m3 .tk3-lg .sp { flex: 1; } html .m3 .tk3-lg .sp::before, html .m3 .tk3-lg .e::before { display: none; }
+
+/* ④ 长列表分组头（メモ）：12/600 ink-2 + 件数，行高 32，不铺底色 */
+html .m3 .tk3-grp { display: flex; align-items: center; gap: 8px; height: 32px; padding-top: 6px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink-2); box-sizing: border-box; }
+html .m3 .tk3-grp span { font-weight: 400; font-family: var(--num); }
+/* 空状态示例（淡色 · 不可点） */
+html .m3 .tk3-smp { position: relative; opacity: .5; }
+html .m3 .tk3-smp > .tg { position: absolute; right: 0; top: 0; font-size: 12px; color: var(--ink-2); }
+html .m3 .tk3-smpw { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+html .m3 .tk3-smpw > .k { font-size: 12px; line-height: 18px; color: var(--ink-2); margin-bottom: 10px; }
+html .m3 .tk3-smpw .tk2-p2 { gap: 24px; }
+/* 背景确认：项目 · 内容 · 状态 三栏对齐 */
+html .m3 .tk3-kr { display: grid; grid-template-columns: 72px minmax(0, 1fr) 48px; gap: 12px; align-items: start; padding: 9px 0; border-top: 1px solid var(--line); }
+html .m3 .card > .ch + .tk3-kr { border-top: 0; }
+html .m3 .tk3-kr > .l { font-size: 12px; line-height: 20px; color: var(--ink-2); }
+html .m3 .tk3-kr > .v { font-size: 14px; line-height: 20px; color: var(--ink); min-width: 0; }
+html .m3 .tk3-kr > .v.mut { color: var(--ink-3); }
+html .m3 .tk3-kr > .s { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 12px; line-height: 20px; color: var(--ink-2); white-space: nowrap; }
+html .m3 .tk3-kr > .s svg.i { width: 12px; height: 12px; color: var(--acc); stroke-width: 2.4; }
+html .m3 .tk3-kr > .s.on { color: var(--acc-ink); font-weight: 600; }
+html .m3[data-theme="dark"] .tk3-kr > .s.on { color: var(--acc); }
+html .m3 .tk3-kh { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12px; color: var(--ink-2); }
+html .m3 .tk3-kh .tk3-pb { width: auto; flex: 1; }
+/* 菜单里目标的迷你条 */
+html .m3 .pop .mi .tk3-pb { margin-left: auto; }
+html .m3 .pop .mi .tk3-pb + em { margin-left: 8px; }
+html .m3 .tk3-obj .tk3-strip { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+html .m3[data-theme="dark"] .tk3-obj .tk3-strip { background: var(--d3); box-shadow: none; }
+html .m3 .tk3-obj .tk3-ax { margin-bottom: 0; }
+html .m3 .tk2-tot.tk3-tt { flex-wrap: wrap; }
+html .m3 .tk3-tt > .tk3-mixw { flex-basis: 100%; padding-bottom: 10px; margin-bottom: 2px; border-bottom: 1px solid var(--line); }
+html .m3 .tk3-tt .tk3-mix { margin-top: 2px; }
+html .m3 .tk3-kh b { font-size: 12px; font-weight: 600; color: var(--ink); }
+html .m3 .tk3-ghm > svg.i { width: 18px; height: 18px; color: var(--ink-2); }

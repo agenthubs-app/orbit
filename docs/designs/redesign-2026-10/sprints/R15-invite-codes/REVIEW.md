@@ -2,7 +2,7 @@
 
 **复核人：** 独立 AI 复核会话，2026-10-11。全新上下文，没参与实现，也没看执行会话的推理。
 **对象：** `be51e830`（契约）、`aeeabf69`（服务端）、`b9adf33f`（Web）、`f4cf1bdb`（App）、`ea191af5`（REPORT）。基线 `fdca1302`。区间里另有别的会话的像素工具 / 盘点提交（`5483ed70`、`d74298aa`、`b1aa19f3`），不在本次复核范围。文中行号都按 `ea191af5`（= 复核时的 HEAD；工作区里只有用户自己的无关文件）。
-**依据：** PLANNER（revision 2：SC-R15-01～08、易错边界、必需证据子表）、GOAL、REPORT；`add-and-invite/DESIGN.md` §2.4–2.6、§3.2、§4.2、§6、§9、§14；`sprints/README.md` 通用规则 1–11（尤其规则 11 逐像素）；`HOW-TO-START-A-FEATURE-SPRINT.md` 第 8 节；`maintenance/2026-10-11-pixel-audit.md`；`repos/orbits/scripts/visual/README-redesign.md`；格式按 `R12-add-cards-and-manual/REVIEW.md`。
+**依据：** PLANNER（revision 2：SC-R15-01～08、易错边界、必需证据子表）、GOAL、REPORT；`add-and-invite/DESIGN.md` §2.4–2.6、§3.2、§4.2、§6、§9、§14；`../../sprints/README.md` 通用规则 1–11（尤其规则 11 逐像素）；`HOW-TO-START-A-FEATURE-SPRINT.md` 第 8 节；`maintenance/2026-10-11-pixel-audit.md`；`repos/orbits/scripts/visual/README-redesign.md`；格式按 `R12-add-cards-and-manual/REVIEW.md`。
 
 REPORT 只当线索。下面的结论来自复核人重读代码、重跑测试，以及 scratchpad `r15-review/` 里的三个临时探针：`security-probe.test.mts`（P1–P10：限流、防枚举、日志、越权、客户端传值、事务回滚、并发、回跳、密钥）、`hijack2-probe.test.mts`（隐藏邮箱统合）、`sync-scale-probe.test.mts`（同步超过 500 条连接）。探针只连本机 `orbit_test`（随机 schema，用完删除）。
 

@@ -35,11 +35,12 @@
 import { chmodSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { chromium } from "playwright";
+import { resolveDesignPath } from "./redesign-pixel-lib.mjs";
 import { STYLE_PROPS, changedFiles, collectStyles, compareImages, crop, cropPair, parseRegion, specCellsInPage, designCache, diffStyles, extractBoardSource, formatBandReport, formatStyleDiff, designInputsHash, listBoardsInPage, loadSuite, many, parseArgs, pool, printSummary, readPng, readSecret, selectChanged, selectOnly, writePng } from "./redesign-pixel-lib.mjs";
 
 const args = parseArgs(process.argv.slice(2));
 const designBase = args["design-base"] ?? "http://localhost:3320/redesign-2026-10/";
-const designUrl = (file) => (/^https?:/.test(file) ? file : designBase + encodeURI(file));
+const designUrl = (file) => (/^https?:/.test(file) ? file : designBase + encodeURI(resolveDesignPath(DESIGN_DIR, file)));
 // 设计稿在本地的目录（算缓存哈希用）：仓库根 / docs/designs/redesign-2026-10。
 const REPO_ROOT = resolve(dirname(new URL(import.meta.url).pathname), "../../../..");
 const DESIGN_DIR = resolve(args["design-dir"] ?? join(REPO_ROOT, "docs/designs/redesign-2026-10"));

@@ -1,8 +1,8 @@
 # R20a 画板预检（进行中）
 
-SC-11a 日程提案骨架先核对 b3-daily-actions.html #25–#29。其余 R20a 画面尚未预检；完整画面清单、业务界面与像素门禁不能据此标记完成。
+SC-11a 日程提案骨架先核对 ../../archive/2026-10-07_v1-redesign/b3-daily-actions.html #25–#29。其余 R20a 画面尚未预检；完整画面清单、业务界面与像素门禁不能据此标记完成。
 
-工具证据：`/Users/xzhao/orbit-sprint-evidence/redesign/R20a/run-01/sc11a-preflight.{md,json,log}`。运行 `board-preflight.mjs --design b3-daily-actions.html --board-index 25,26,27,28,29 --no-variants --no-bundle`，exit 0。
+工具证据：`/Users/xzhao/orbit-sprint-evidence/redesign/R20a/run-01/sc11a-preflight.{md,json,log}`。运行 `board-preflight.mjs --design ../../archive/2026-10-07_v1-redesign/b3-daily-actions.html --board-index 25,26,27,28,29 --no-variants --no-bundle`，exit 0。
 
 | 项 | 本轮结论 |
 | --- | --- |

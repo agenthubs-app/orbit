@@ -87,7 +87,7 @@ App 邀请 `next` 的纯路由链追加复核：`/i/ABCD-EFGH` 经注册进入�
 
 | 下一方 | 本端版本／已知事实 | 请求与接受条件 | 未验范围 |
 | --- | --- | --- | --- |
-| A 组件库 | C `7bffccbbd` 的 AppScreen kit／UiText 和 Web 自有 CSS；A01/A07 超带仍多 | 评估资料表单行高、输入、chip、指南卡与示例横条的 kit/token 对齐；给独立组件提交和 R28 状态 fixture 后按清单重比 | 未请求 C 越线修改 A 组件；手机系统外壳不实现 |
+| A 组件库 | C `7bffccbbd` 的 AppScreen kit／UiText 和 Web 自有 CSS；A01/A07 超带仍多 | 评估资料表单行高、输入、chip、指南卡与示例横条的 ../../kit/token 对齐；给独立组件提交和 R28 状态 fixture 后按清单重比 | 未请求 C 越线修改 A 组件；手机系统外壳不实现 |
 | B 名片／计划服务 | C `1073f9ea9` 改扫卡到 `/app/contacts/new/scan`；`04d6bbe76` 两端仅续接 `source:onboarding` intake；本轮 C 仅加白名单 returnTo 与 intake 样本写 403 | B 复核扫描／导入完成态回指南与 403 无存储／AI 副作用；4 阶段失败恢复与 App 回 Task 正例由 B/R23–25 给回执 | 本地 blank AI provider 仅到问题阶段；B 扫描上传既有 UI 测试超时，见收口；未改 B 计划引擎 |
 | D Task／壳 | C 的指南显示 2/3 且未生成 active plan；A08/W08 画板与真实人脉页整屏不符。本轮按 §R28-b 精确改 `shell-routes.ts` 两路并接 `ShellPage`，按 §R28-f 修首页首步文案 | D 在 R19 后处理 Task›プラン 空／有计划／示例横条、展开／药丸、写拦截、继续指南（§R28-g，已排队）；复核壳插槽与首页文案并回传同态 fixture、触控链 | C 未改 Task；新壳／首页像素未验 |
 | 主会话／Bridge | 本地 contract v2、App 兼容、真实指南/intake；RD-33 已授权本机付费 AI，但未找到可用 provider key | 在有本地 key 的环境补日文介绍与 v2.2 四阶段付费正例、active plan 3/3 与 Task 回程；审阅安全 next 矩阵、跨端完整回读、A/B/D 提交后重比；生产示例开关另行决定 | 没有请求或执行发布；`bridge/status.md`／`handoffs.md` 台账由 Bridge 协调者更新 |

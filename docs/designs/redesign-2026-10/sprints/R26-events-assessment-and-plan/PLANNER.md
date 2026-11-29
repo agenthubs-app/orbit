@@ -37,7 +37,7 @@
 
 ### 必读
 - DESIGN §2.1、§3、§4.1、§5、§6、§8–§10；交接表「R26 / R27 活动」「R22–R25 计划 v2.2」中的 R24-06 / 06b / 06c / 08、「通用口径」G01–G26。
-- 设计稿：`app.html` #13–15、#30、#31、#37；`web.html` #10–12、#23；`b8-responsive.html` #0–5、#17、#19；`b2-events-flow.html` #0–5；`b12-missing-states.html` #226 / #227（W-R24-08）。一律 `--extract-board` 单块抽取。
+- 设计稿：`../../archive/2026-10-07_v1-redesign/app.html` #13–15、#30、#31、#37；`../../archive/2026-10-07_v1-redesign/web.html` #10–12、#23；`../../archive/2026-10-07_v1-redesign/b8-responsive.html` #0–5、#17、#19；`../../archive/2026-10-07_v1-redesign/b2-events-flow.html` #0–5；`../../archive/2026-10-07_v1-redesign/b12-missing-states.html` #226 / #227（W-R24-08）。一律 `--extract-board` 单块抽取。
 - 代码：上面「已查清的事实」所列文件；R24 的面談 / 计划概要组件（只读）；R12 / R16 手入力与每天一问的取数函数（只改取数）。
 
 ### 关键符号与 impact（开工时重跑，结果写 REPORT）
@@ -159,7 +159,7 @@
 | SC-R26-10 换取数（**R26-06 / R26-07**） | 手入力「出会った場所」候选 = 我的活动（过去 30 天 + 未来 7 天）；每天一问活动选项 = 参加记录 + 活动开始时间（±14 天不变）；两端界面不变 | 回归测试 + 截图抽查 |
 | SC-R26-11 参加コード（**R26-02**） | 評価空态「参加コードをお持ちですか？」→ 输码 → `/register/<code>`；`grep` 两端界面与字典：活动报名码处无「招待コード」（R15 人脉邀请处保留）；B1 画板改完后门禁通过 | `grep` 记录 + 渲染 |
 | SC-R26-12 水合（**R26-09 前半**；后半 `/live` 见 R27 SC-R27-08） | `/app/events` 1440 开发模式无水合警告（「已结束」改服务端算好传入） | 浏览器控制台记录 |
-| SC-R26-13 重比计划页（**R24-06b / R24-06c**） | 重跑 `web-plan-A.json` W-R24-01 / 02（1440 / 1024 / 390）、04a、04c、05、06、07、08 与 `web-plan-C.json` W-R25-01 / 02 / 07 / 09 / 10；`app-plan-A.json` A-R24-01 / 04（连同 R24-09 弁護士卡清缓存），另补 `app.html` #22 / #25 / #27 / #28、`b10` #33（先查是否已归某个 A-R24 画面，否则追加进 `app-plan-A.json`）；过了把 R25 REWORK-REPORT 对应行改通过，没过按规则 11 登记暂缓；R24-08 排序口径未定的画面单独标注 | 门禁总表 |
+| SC-R26-13 重比计划页（**R24-06b / R24-06c**） | 重跑 `web-plan-A.json` W-R24-01 / 02（1440 / 1024 / 390）、04a、04c、05、06、07、08 与 `web-plan-C.json` W-R25-01 / 02 / 07 / 09 / 10；`app-plan-A.json` A-R24-01 / 04（连同 R24-09 弁護士卡清缓存），另补 `../../archive/2026-10-07_v1-redesign/app.html` #22 / #25 / #27 / #28、`b10` #33（先查是否已归某个 A-R24 画面，否则追加进 `app-plan-A.json`）；过了把 R25 REWORK-REPORT 对应行改通过，没过按规则 11 登记暂缓；R24-08 排序口径未定的画面单独标注 | 门禁总表 |
 | SC-R26-16 重算与通知（**DESIGN §6.5**） | 重算任务有界、只规则；变化 ≥10 / 名单首次公开写 `event_pick`；`b8` #4 的「再計算し、お知らせします」可兑现 | `assessment-recompute` |
 | SC-R26-17 外部活动隐私（**复核 S1**） | 外部评估加入计划只对本人可见；五个读取方读不到 | `external-assessment-privacy` |
 | SC-R26-14 旧屏 | Web `events-list` 与 App `EventsScreen` 删除、允许清单只减不增、`home/events` 两端跳新页签、`screen-ownership.md` 已处理 | 测试 + 点击验证 |
@@ -171,23 +171,23 @@
 
 | SC | 画面 | 设计稿画板 | 端 / 宽度 | 到达方式 |
 | --- | --- | --- | --- | --- |
-| SC-R26-P01 | 評価 · 空 | `app.html` #13；`web.html` #10；`b8` #3 | App；Web 1440 / 390（1024 设计稿无，B5） | 种子空账号 `qa-empty@orbit.test` 登录后 `/app/events`（种子步骤写进画面清单） |
-| SC-R26-P02 | 評価 · 少量 | `app.html` #14；`web.html` #11 | App；Web 1440（1024 / 390 设计稿无，B5） | fixture「参加予定 1 · 評価 2」 |
-| SC-R26-P03 | 評価 · 大量 | `app.html` #15；`web.html` #12（深 #23）；`b8` #0；`b8` #1（深 #17） | App；Web 1440 / 1024 / 390 | fixture 大量 |
-| SC-R26-P04 | 評価結果 | `app.html` #31（深 #37）；`web.html` #12 右侧；`b8` #2（1024 抽屉）、#4（1024 单页）、#5（390 全屏，深 #19） | App；Web 三宽度 | 点「Japan SaaS Summit」行 / 1024 抽屉「全画面」/ 深链 `/app/events/assessments/<id>` |
-| SC-R26-P05 | 判定中 | `app.html` #30 | App（Web 设计稿无，B6） | mock `status: reading` 深链 |
+| SC-R26-P01 | 評価 · 空 | `../../archive/2026-10-07_v1-redesign/app.html` #13；`../../archive/2026-10-07_v1-redesign/web.html` #10；`b8` #3 | App；Web 1440 / 390（1024 设计稿无，B5） | 种子空账号 `qa-empty@orbit.test` 登录后 `/app/events`（种子步骤写进画面清单） |
+| SC-R26-P02 | 評価 · 少量 | `../../archive/2026-10-07_v1-redesign/app.html` #14；`../../archive/2026-10-07_v1-redesign/web.html` #11 | App；Web 1440（1024 / 390 设计稿无，B5） | fixture「参加予定 1 · 評価 2」 |
+| SC-R26-P03 | 評価 · 大量 | `../../archive/2026-10-07_v1-redesign/app.html` #15；`../../archive/2026-10-07_v1-redesign/web.html` #12（深 #23）；`b8` #0；`b8` #1（深 #17） | App；Web 1440 / 1024 / 390 | fixture 大量 |
+| SC-R26-P04 | 評価結果 | `../../archive/2026-10-07_v1-redesign/app.html` #31（深 #37）；`../../archive/2026-10-07_v1-redesign/web.html` #12 右侧；`b8` #2（1024 抽屉）、#4（1024 单页）、#5（390 全屏，深 #19） | App；Web 三宽度 | 点「Japan SaaS Summit」行 / 1024 抽屉「全画面」/ 深链 `/app/events/assessments/<id>` |
+| SC-R26-P05 | 判定中 | `../../archive/2026-10-07_v1-redesign/app.html` #30 | App（Web 设计稿无，B6） | mock `status: reading` 深链 |
 | SC-R26-P06 | 要登录 | `b2` #0；`b2` #4 | App；Web 1440（1024 / 390 设计稿无） | fixture `login_required` |
 | SC-R26-P07 | 不是活动页 | `b2` #1 | App（Web 设计稿无） | fixture `not_event_page` |
 | SC-R26-P08 | 海报补 3 项 | `b2` #2；`b2` #5 | App；Web 1440 | fixture `needs_input`（读到 1 / 3） |
 | SC-R26-P09 | 补完后判定 | `b2` #3 | App | fixture 区间 55–70 |
 | SC-R26-P10 | 参加予定页签 | **设计稿无**（§10 B2，补画认可后补此行） | App；Web 三宽度 | `?tab=going` |
 | SC-R26-P11 | 参加コード输入 | **设计稿无**（§10 B6） | App sheet；Web Modal 380 | 空态「入力する」 |
-| SC-R26-P12 | 计划页重比 | 见 SC-R26-13（沿用 `web-plan-A/C.json`、`app-plan-A.json` 与归因文件 `attribution-redesign-R24.json` / `R25.json`；App 另补 `app.html` #22 / #25 / #27 / #28、`b10` #33） | 同原清单 | 同原清单 |
+| SC-R26-P12 | 计划页重比 | 见 SC-R26-13（沿用 `web-plan-A/C.json`、`app-plan-A.json` 与归因文件 `attribution-redesign-R24.json` / `R25.json`；App 另补 `../../archive/2026-10-07_v1-redesign/app.html` #22 / #25 / #27 / #28、`b10` #33） | 同原清单 | 同原清单 |
 
 ### 画板预检（HOW-TO 第 8 节；`board-preflight.mjs` 2026-10-14 实跑，开工时对 `views/*-R26.json` 重跑并更新本表）
 
 **五项总结论**：
-- ① 自洽：全部通过（`web.html` #11 / #12 / #23、`b8` #0 / #2 报「会いたい人 6名 vs 14名」，是列表每行各自的数字，误报）。
+- ① 自洽：全部通过（`../../archive/2026-10-07_v1-redesign/web.html` #11 / #12 / #23、`b8` #0 / #2 报「会いたい人 6名 vs 14名」，是列表每行各自的数字，误报）。
 - ② 数据来源：每个画板的元素都对得上契约 8 / `events-mine` / 计划概要字段，逐块结论见下表。🎤 是活动 emoji，不是语音按钮。
 - ③ token：缺口统一按 DESIGN §10 C1–C11，第一天走 R01 流程补齐，实现里不许出现手抄的近似值。
 - ④ 组件：三段胶囊用 `Segmented tseg`（App）/ 壳页签（Web）；1024 抽屉用 `Drawer`；参加コード Web 用 Modal 380 档。Modal 380 档与 Drawer 的已知差见交接表 G23 / R24-05，标「待组件库」的部分按规则 11 暂缓。

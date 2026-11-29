@@ -8,7 +8,7 @@
 - `/app/admin/access`、`/app/login-admin` 与 App `/admin/access`、`/login-admin` 保持公开入口。App `/admin/access` 改挂登录屏，未登录时不装载后台的 events/profile/dashboard 资源；登录 CTA 仍走既有账号登录和安全返回地址。
 - 后台四项事件数（全部、进行中、即将开始、已结束）只取当前账号事件。Web platform 保持 provider unavailable；App platform 将公开活动称为公开目录，不表示平台审核、管理员角色或批准动作。App 继续读取原有 events/profile/dashboard；隐藏与后台没有可信对应关系的指标。
 - Web read-cost 保持原 API、授权守卫、UTC 统计与抽样放大口径；缺 runtime 和汇总读取异常显示可重试故障态，确无记录才显示空态。
-- R29 无对应设计画板；重查 `web.html`、`app.html`、`b7-account-misc.html` 与 `b12-missing-states.html` 的 `--list`，未发现本组画板。以下全部截图标记为**「设计稿无，附截图，不进门禁」**，不填像素 raw / 归因通过。
+- R29 无对应设计画板；重查 `../../archive/2026-10-07_v1-redesign/web.html`、`../../archive/2026-10-07_v1-redesign/app.html`、`../../archive/2026-10-07_v1-redesign/b7-account-misc.html` 与 `../../archive/2026-10-07_v1-redesign/b12-missing-states.html` 的 `--list`，未发现本组画板。以下全部截图标记为**「设计稿无，附截图，不进门禁」**，不填像素 raw / 归因通过。
 
 **本线工程决定：** read-cost 重试使用保留所选 `route` 的 GET 表单，不改 API；App 继续请求既有 dashboard 汇总以保持读边界，但页面统计只展示活动来源计数；Web 活动行在新 `ListRow` 内继续用原 `EventCover` 渐进图片，避免把真实封面退化成字母头像。暂无新增产品决策冲突。
 

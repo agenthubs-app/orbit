@@ -20,12 +20,12 @@
    - `src/view-models/mobile-route-access.ts:3-20` 的 `PRIVATE_ROUTE_PREFIXES`（`/notes` 当前不在列表里）。
    - `tests/route-parity.test.ts`：每个 web 页面都要有 native 路由（删除或改名 web 也有的路由会失败）。
    - 按旧底栏断言的测试：`ink-signal-shell.test.ts`（:116-129 `mainTabForPath` 与 9 组 `parentForPath`；:131 四个主 tab；:135 `["首页","人脉","IORBIT","活动","我的"]`；:138-140 IORBIT push、活动 replace；:192 底栏高 72；320pt 下每个 tab ≥44×44；2 倍字号；键盘隐藏）、`ink-signal-events.test.ts:232,448-460`、`home-dashboard-interactions.test.ts:427,485`、`ink-signal-contacts.test.ts:427`、`ink-signal-contact-detail.test.ts:205`、`ink-signal-event-detail.test.ts:682`、`app-navigation-source.test.ts`。
-8. **设计规格**：玻璃胶囊 left / right 14、bottom 26、高 62、圆角 999、`--glass` + blur 22 saturate 1.6、1px `--glass-line`、`--shadow-float`；五等分、内边距 6、间距 2；每项字 10 / 700、`ink-3`、图标 21；选中 surface 底 + ink 字（深色 surface-3）（`kit/ui.css:97-106`，`kit.js:93-100`）。iOrbit 全屏：无底栏、无返回箭头，左上 ≡、右上 ✕（`01-system.html:674-675, 700-707`）。二级页不显示底栏，左上 ← 回到进入它的一级页并恢复分段和滚动（`01-system.html:672-677`）。Toast：有底栏 bottom 100、无底栏 40。Task 分段 `.tseg` + 页码点 `.tswipe`（`ui.css:721-728`），右上「＋」新建当前段内容。首页顶栏：右上 🔔（红点不显示数字）+「編集」；「我的」从首页左上头像进入（`b5-me-inbox.html:178`）；收件箱在「我的」页保留一行作次入口（`index.html:102`）。
+8. **设计规格**：玻璃胶囊 left / right 14、bottom 26、高 62、圆角 999、`--glass` + blur 22 saturate 1.6、1px `--glass-line`、`--shadow-float`；五等分、内边距 6、间距 2；每项字 10 / 700、`ink-3`、图标 21；选中 surface 底 + ink 字（深色 surface-3）（`../../kit/ui.css:97-106`，`kit.js:93-100`）。iOrbit 全屏：无底栏、无返回箭头，左上 ≡、右上 ✕（`01-system.html:674-675, 700-707`）。二级页不显示底栏，左上 ← 回到进入它的一级页并恢复分段和滚动（`01-system.html:672-677`）。Toast：有底栏 bottom 100、无底栏 40。Task 分段 `.tseg` + 页码点 `.tswipe`（`ui.css:721-728`），右上「＋」新建当前段内容。首页顶栏：右上 🔔（红点不显示数字）+「編集」；「我的」从首页左上头像进入（`b5-me-inbox.html:178`）；收件箱在「我的」页保留一行作次入口（`index.html:102`）。
 
 ## 上下文包
 
 ### 必读
-- 上面列出的设计稿位置；`IMPLEMENTATION-PLAN.md` §1.1、§3.3、附录 D-k。
+- 上面列出的设计稿位置；`../../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.md` §1.1、§3.3、附录 D-k。
 - App：`OrbitTabBar.tsx`、`OrbitNavigationIcon.tsx`、`AppScreen.tsx`、`app-navigation.ts`、`mobile-route-access.ts`、`app/(app)/_layout.tsx`、`EventsScreen.tsx`、`ProfileScreen.tsx`、`HomeDashboardScreen.tsx`、`TasksScreen.tsx`、`TodayScreen.tsx`、`ScheduleScreen.tsx`、`NotesScreen.tsx`、推送通知落地路由的代码（`OrbitNotificationsCoordinator` 等）、第 7 条列出的全部测试与登记文件。
 
 ### 关键符号与 impact（开工时重跑）

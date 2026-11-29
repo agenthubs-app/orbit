@@ -9,7 +9,7 @@
 
 做得好的地方（已独立核实）：
 - **代码事实大多属实**。抽查 16 处 file:line，下面这些都对：契约 8 各类型行号（:2 / :12 / :21 / :34 / :50 / :60）；`event-score.ts` :10–13 / :15 / :32 / :95；`plans/v2/service.ts` :194 / :196 / :197 / :931 / :951 / :983；`event-facts.ts:31`；`overview.ts:150` / :247；`v2/service-factory.ts:82` / :92；`event-operations/service.ts:479` / :515（`kind: "staff"`）；`runtime.ts:68-71`；`event-attribution-runtime.ts:74` / :106；`network-analysis/migrations.ts` v3 CHECK 含 `event_assessment`；`ai-quota/constants.ts` `event_assessment: 2`、池 `user`；`events/page.tsx:27` `Date.now()`；`live-event-value-service.ts:244` / :343；`live-service.ts:435`；`PlanOverview.tsx:652` D53 占位。不准的几处见 m1。
-- **画板序号全部正确**：b2 #0–#48（深色 #43–#48）、`web.html` #10–12 / #23、`app.html` #13–15 / #30 / #31 / #37、`b8` #0–5 / #17 / #19、`b3` #42 与 `--list` 一致。B1（`app.html` #13、`b8` #3、`b2` #6 仍写「招待コード」）、B3（`b2` #34「双方のカレンダーに入ります」）都抽板确认属实。
+- **画板序号全部正确**：b2 #0–#48（深色 #43–#48）、`../../archive/2026-10-07_v1-redesign/web.html` #10–12 / #23、`../../archive/2026-10-07_v1-redesign/app.html` #13–15 / #30 / #31 / #37、`b8` #0–5 / #17 / #19、`b3` #42 与 `--list` 一致。B1（`../../archive/2026-10-07_v1-redesign/app.html` #13、`b8` #3、`b2` #6 仍写「招待コード」）、B3（`b2` #34「双方のカレンダーに入ります」）都抽板确认属实。
 - **HANDOFF 映射基本齐全**：R26-01 → SC-R26-01；R26-02 → SC-R26-11 / SC-R27-06；R26-03 / 05 → SC-R26-07；R26-04 → SC-R26-09；R26-06 / 07 → SC-R26-10；R26-09 → SC-R26-12 / SC-R27-08；R24-06 → SC-R26-08；R24-06b / 06c（连同 R24-09 清缓存）→ SC-R26-13；R24-08 口径单独标注。R26-08 只认领了一半，见 M10。
 - **用户决定没有被违反**：D33、D46（含 B3 重画）、D53 都写对了；邮件止于草稿、不录全场也都写到了。
 
@@ -120,8 +120,8 @@
 **M9 像素 SC 漏了 App 计划页上的活动画面，另缺一个预检**
 - **问题**：
   - R26-03 要求「概要、类型详情、内訳都显示」活动，但下面这些 App 画板不在任何 `app-plan-*.json` 里，R26 PLANNER 也只重比 A-R24-01 / 04：
-    - `app.html` #22、#25（概要 · イベント 段）；
-    - `app.html` #27 / #28（人物タイプ詳細 · 会える活動）；
+    - `../../archive/2026-10-07_v1-redesign/app.html` #22、#25（概要 · イベント 段）；
+    - `../../archive/2026-10-07_v1-redesign/app.html` #27 / #28（人物タイプ詳細 · 会える活動）；
     - `b10` #33（App 会える活動 · 内訳）。
   - R27 预检表缺 `b3` #42（参加の取り消し）。HOW-TO §8 要求每个画面都有预检。
 - **建议**：SC-R26-13 / P12 补这几块画板（或写明它们已归某个 A-R24 画面，并给出 view id）。R27 预检表补 `b3` #42。
@@ -176,7 +176,7 @@
 | M6 | `livePlanEventFacts({ workspaceId, actorId })` 新签名、合并顺序（我的优先）、两层缓存（活动级进程 LRU / 人级现算） |
 | M7 | 改正对账任务事实；对账加「已签到（含代签）未记分」一路，并补测试 |
 | M8 | 新增 DESIGN §6.5 重算任务（R26，SC-R26-16，写 `event_pick`）；R27 加 SC-R27-13（`event_deadline` / `event_prep`） |
-| M9 | SC-R26-13 / P12 补 `app.html` #22 / #25 / #27 / #28、`b10` #33（先查是否已归某个 A-R24 画面）；R27 预检表补 `b3` #42（实跑：自洽 ✓、无疑似无功能、缺字距 0.01 / 阴影） |
+| M9 | SC-R26-13 / P12 补 `../../archive/2026-10-07_v1-redesign/app.html` #22 / #25 / #27 / #28、`b10` #33（先查是否已归某个 A-R24 画面）；R27 预检表补 `b3` #42（实跑：自洽 ✓、无疑似无功能、缺字距 0.01 / 阴影） |
 | M10 | 未登录列表归 R27（SC-R27-05，公开目录、无个性化块，B4 补画含列表）；交接表 R30-01、README R30 行依赖改为 R27 |
 | M11 | 统一为 G18 隐藏 URL / 海报入口、不新造文案（DESIGN §10 A1 与 R26 PLANNER 一致） |
 | m1 | 行号 :29 / :44 改正；`FORBIDDEN` 与 `EVENT_OPERATIONS_FORBIDDEN` 分开写 |

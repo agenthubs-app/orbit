@@ -5,7 +5,7 @@
 **易读目标:** [GOAL.md](GOAL.md)。**整体设计:** [plan-v3/DESIGN.md](../plan-v3/DESIGN.md)（§5 R37b 行、§5 R37 验收要点、§6 D-1 / D-4 / D-6 / D-8）；设计稿 `docs/designs/redesign-2026-10/plan-draft-v5-proposal.html?goal=fund|sales|hire&page=home&device=m&bar=0`（源码 `renderHome(g)`，`.m` 规则；页内「字段表 · 计划主页」为准，下方抄录）。
 **基线:** 开工时 `chat-agent` HEAD `5b6293e98`（含 R33–R37a，未 push）。工作区里 `repos/orbits/.next-plan-mock/`、mock 服务器改写的 `repos/orbits/{next-env.d.ts,tsconfig.json}` 不提交（`git checkout` 还原）。
 **进入条件:** R37a 已完成（契约 `5b79fb7e2` / `4522e1444`、服务端 `6d92e5d2e`、fixture `e.ts` 的 `v16-home-*`、REPORT「交接 → 给 R37b」）；R36b 已完成（`PlanDraftV3`、`plan-draft-v3-model`、`compare-redesign-app.mjs --design-page`）；iOS 27 启动崩溃已由 `2095d6dd7` 修好。
-**分支:** 直接在 `chat-agent` 提交，一律 `git commit -- <路径>`；提交前 `git diff --cached` 只含本 Sprint 文件（`repos/orbit-app/**`、`sprints/R37b-*`、`repos/orbits/scripts/visual/{views/app-R37b.json,attribution-redesign-R37b.json}`，以及门禁工具若需要的最小改动 `compare-redesign-app.mjs`）。
+**分支:** 直接在 `chat-agent` 提交，一律 `git commit -- <路径>`；提交前 `git diff --cached` 只含本 Sprint 文件（`repos/orbit-app/**`、`../../sprints/R37b-*`、`repos/orbits/scripts/visual/{views/app-R37b.json,attribution-redesign-R37b.json}`，以及门禁工具若需要的最小改动 `compare-redesign-app.mjs`）。
 
 ## 已查清的事实（按 `5b6293e98`；App 路径相对 `repos/orbit-app`）
 

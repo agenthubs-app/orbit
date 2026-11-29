@@ -47,13 +47,13 @@
 | --- | --- | --- |
 | D-1 | 分类 tabs 固定「すべて / 面談 / 自由メモ」；`meeting` 属面談，`free` 与 `voice` 属自由メモ。旧记录缺 `noteKind` 当 `free`；音声仅显示来源 chip，不另有第四 tab。 | D-14 的三种存储值与 app / b11 的三种显示 tab 自洽；不改旧数据。 |
 | D-2 | 本期不录音；🎙 隐藏，`voice` 只做旧数据读取与来源 chip。b5 #47 录音画板推下一期并登记 DEFERRED；不加原生依赖、不调用服务端 ASR。 | 本期可完成的链是手写、保存和历史 voice 读取；b5 #51 的回放元素与 #46 / #49 的 AI 文案由主会话改稿，改稿前相应区域不算通过。 |
-| D-3 | b5 #46 / #49–#51 只取手写、列表与详情的非 AI、非录音结构；#47 录音、#48「整理結果の確認」整屏与 E3 AI 整理／自动加予定确认卡推下一期。新建的明确动作是「保存」。 | E3 和录音均不在本期；Web 门禁只用 web.html #19，b5 #52 作废。改稿清单交主会话，不以旧板硬比。 |
+| D-3 | b5 #46 / #49–#51 只取手写、列表与详情的非 AI、非录音结构；#47 录音、#48「整理結果の確認」整屏与 E3 AI 整理／自动加予定确认卡推下一期。新建的明确动作是「保存」。 | E3 和录音均不在本期；Web 门禁只用 ../../archive/2026-10-07_v1-redesign/web.html #19，b5 #52 作废。改稿清单交主会话，不以旧板硬比。 |
 | D-4 | `NoteMentionContract.contactId` 改可选；缺 `entityType` 当 contact。contact 分支必有非空 `contactId`、不收 `eventId`；event 分支必有非空 `eventId`、不收 `contactId`。新写 token 严验；读取未知 `entityType` 仍显示正文，编辑保存时只允许已有且未改动的未知 token 原样回传，不静默丢弃或新造未知 token。 | 已有契约 `entityType?` / `eventId?`，但服务目前强制联系人。改 `contactId` 是破坏性契约变更，必须先登记 BREAKING，App 先宽进再同步。 |
 | D-5 | `eventIds` 继续表示关联活动的并集（手动选择 + event token）；界面明示删 @活动 token 不解除活动关联，用户须显式取消关联 chip。`contactIds` 只由手动联系人 + contact token 得来。 | 沿用现有数据形状，避免为一处重叠关系新增无画板字段；写后读回与 unlink 不误删活动。 |
 | D-6 | 「プランの話せた に使う」只在 `meeting` 且恰好一个可访问联系人时可开；联系人不是恰好 1 人时开关置灰并提示，不做选人器。开关随笔记保存 `usedForPlan`，服务端保存成功后异步交已有 C11 提取／判定；失败不回滚笔记，结构化记错、由既有补扫机制补做。 | C11 的输入是单个 `contactId`，R24 钩子已存在；避免错把一人的事实计给另一人。 |
 | D-7 | `planLink` 写入对象为 `{planId,typeItemId}`；只允许挂当前 actor 可见、生效计划中的真实类型，POST / PATCH 接受可选字段，PATCH 的 `null` 可解除。同步 notes / tasks 注册表与任务离线写入字段；任务旧 payload 读回不变。类型详情按服务端过滤读同一任务；若链接目标计划后来失效，读取时隐藏链接而保留任务。 | R22 契约已加但内部 DTO / API 未接；读端要容错失效计划，E 线消费读写接口，不在本线改 iOrbit。 |
 | D-8 | App `/notes` 无 `contactId` 继续跳 `/task?seg=memo`；有 `contactId` 保持独立二级页，`/notes/new?contactId=` 与详情／编辑旧链接落到新屏。旧屏实现删除，四个 route 文件保留兼容。 | R05 已定的深链与 R20-07 一致，删掉路由会断已有链接。 |
-| D-9 | Web 1024 / 390 / 深色，以及 App 无深色板的组合，沿 R20a「设计稿无」：按 1440 / 浅色同结构、b8 断点、token 实现，附截图与交接；不把它们写成像素通过。 | `--list` 只找到 web.html #19 与 b5 #52 的 1440 浅色；本机工具清单无对应深／窄板。 |
+| D-9 | Web 1024 / 390 / 深色，以及 App 无深色板的组合，沿 R20a「设计稿无」：按 1440 / 浅色同结构、b8 断点、token 实现，附截图与交接；不把它们写成像素通过。 | `--list` 只找到 ../../archive/2026-10-07_v1-redesign/web.html #19 与 b5 #52 的 1440 浅色；本机工具清单无对应深／窄板。 |
 | D-10 | 组件只从已合入 R31a / R31b 的新库取；新 App 屏（包括联系人范围独立页）统一 `<AppScreen inset="kit">`，正文 `UiText`。缺输入 token 组件则给 A 线请求，先做可独立验证的数据链。 | RD-24、G17/G23/G24 与 AppScreen 的新 inset 参数；不在本线补组件。 |
 | D-11 | 面談の記録（`appointments/[id]/memo`）本期不合并进 Task › メモ 列表；在 DEFERRED 登记独立入口与未来合并判定。 | 当前是另一条记录流；不能把它误算成 R20b 的笔记读写验收。 |
 
@@ -81,7 +81,7 @@
 3. `repos/orbits/features/notes/service.ts:54–77` 的 create / update 输入未含这两个字段；`:119–137` 把全部 mention 当联系人，`:248–273` 新记录不存类型，`:287–322` 更新不存类型；读列表在 `:213–243` 按关联而非 noteKind 筛。`note-record.ts:23–45` 读 mention 丢掉 `entityType` / `eventId`，`:89–98` canonical 又把全部 mention contactId 汇入联系人。
 4. `features/notes/service-factory.ts:7–17` 的 `createConfiguredNoteService` 连 PostgreSQL live records；`app/api/notes/route-support.ts:27–29`、`features/orbit-ai/entity-drafts/service-factory.ts:37`、`task-interaction-service-factory.ts:8` 都用它。属于全站高影响写入点：只加可选字段、保持旧 payload 往返与 draft／task interaction 回归。
 5. `repos/orbit-app/src/view-models/notes.ts:19–60` 的响应 reader 把每个 token 都当 `contactId`，`:73–77` 一条坏 note 会让整页失败；`:113–147` 请求 builder 不带新字段，`:189–207` 确认回执只比 contactId。`src/view-models/notes-mirror.ts` 的乐观叠层也把每个 mention 的 contactId 汇入 contactIds，event token 不能进这里。App outbox 的 `note-outbox-mutation.ts:18–43` 会保存请求 JSON，可随可选字段传，但 decoder / 草稿须同步。
-6. `repos/orbit-app/src/screens/task/TaskScreen.tsx:36–44` 的 memo slot 仍是 `MemoSlot`，`:91–100` 的 memo「＋」去 `/notes/new`，Web 不可达才禁；`:143–152` 把旧 `NotesScreen` 挂在容器里。旧 `NotesScreen.tsx:18–24` 是按关联对象四类筛，`:63–79` 有页内「我的笔记」大标题和 Ionicons；不是 app.html #26 的三类结构。
+6. `repos/orbit-app/src/screens/task/TaskScreen.tsx:36–44` 的 memo slot 仍是 `MemoSlot`，`:91–100` 的 memo「＋」去 `/notes/new`，Web 不可达才禁；`:143–152` 把旧 `NotesScreen` 挂在容器里。旧 `NotesScreen.tsx:18–24` 是按关联对象四类筛，`:63–79` 有页内「我的笔记」大标题和 Ionicons；不是 ../../archive/2026-10-07_v1-redesign/app.html #26 的三类结构。
 7. `repos/orbit-app/src/screens/notes/NoteMentionEditor.tsx:12–26` 只生成 @人 token；`:29–48` 在编辑时位移 token，`:51–99` 候补只搜联系人。旧新建屏 `NewNoteScreen.tsx:29–47` 读 `contactId`、事件选择，`:132–157` 原生已走离线队列；编辑屏 `EditNoteScreen.tsx:33–60` 也走同一旧编辑器。`src/screens/ai/AiConversationScreen.tsx:51` 使用 `notes-source`；`NoteSourceTasks` 的写入状态功能必须保留，删除只限四旧屏。
 8. `repos/orbit-app/app/notes/index.tsx:19–24` 已有「无 `contactId` 跳 Task，有 `contactId` 独立页」的规则；归属表 App Task 行列出 `notes`、`notes/[id]`、`notes/[id]/edit`、`notes/new` 四屏待重写（`screen-ownership.md:48`，远端行号开工核对）。
 9. `repos/orbits/app/(app)/app/orbit-2026/task/TaskContainer.tsx:15–25` 的 memo 仍是空态，`:33` props 无 memo，`:69–85` 没有 memo 添加按钮；`app/(app)/app/tasks/page.tsx:37–43` 只传 calendar / todo / plan。Web 尚无独立笔记页。
@@ -134,15 +134,15 @@
 
 | 门禁 id | 画板（`--list` 序号／标题） | 到达状态／主题／尺寸 | 预检关注 |
 | --- | --- | --- | --- |
-| A-R20b-01 | `app.html #26 Task · メモ大量数据` | `/task?seg=memo`；App 浅 390×844 | 三类计数、搜索、卡片 token；与 R05 壳同屏。 |
-| A-R20b-02 | `b11-nav-v3.html #36 ④ メモを書く（@人 · @イベント）` | Task「＋」→ 输入 @ → 选人／活动；App 浅 390×844 | token 长度、点击目标、候补状态；非单纯 `eventIds` chip。 |
-| A-R20b-03 | `b5-me-inbox.html #46 ① 一言メモ` | 新建输入；App 浅 390×844 | 只取手写与保存结构；AI 按钮／文案待主会话改稿。 |
-| A-R20b-05 | `b5-me-inbox.html #49 メモ一覧 空` | 无真实笔记；App 浅 390×844 | 示例卡只读；AI 提示文案改稿后比。 |
-| A-R20b-06 | `b5-me-inbox.html #50 メモ一覧 少量` | 2 条 fixture；App 浅 390×844 | 今日／今週分组；时间与计数同 fixture。 |
-| A-R20b-07 | `b5-me-inbox.html #51 メモ一覧 大量` | 5 条 fixture；App 浅 390×844 | voice chip 仅标记、回放元素改稿后比。 |
-| W-R20b-01 | `web.html #19 Task · メモ大量数据` | `/app/tasks?tab=memo`；Web 浅 1440×960 | 列表 5／详情 7 栏、标题按钮与 R07 壳。 |
+| A-R20b-01 | `../../archive/2026-10-07_v1-redesign/app.html #26 Task · メモ大量数据` | `/task?seg=memo`；App 浅 390×844 | 三类计数、搜索、卡片 token；与 R05 壳同屏。 |
+| A-R20b-02 | `../../archive/2026-10-07_v1-redesign/b11-nav-v3.html #36 ④ メモを書く（@人 · @イベント）` | Task「＋」→ 输入 @ → 选人／活动；App 浅 390×844 | token 长度、点击目标、候补状态；非单纯 `eventIds` chip。 |
+| A-R20b-03 | `../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #46 ① 一言メモ` | 新建输入；App 浅 390×844 | 只取手写与保存结构；AI 按钮／文案待主会话改稿。 |
+| A-R20b-05 | `../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #49 メモ一覧 空` | 无真实笔记；App 浅 390×844 | 示例卡只读；AI 提示文案改稿后比。 |
+| A-R20b-06 | `../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #50 メモ一覧 少量` | 2 条 fixture；App 浅 390×844 | 今日／今週分组；时间与计数同 fixture。 |
+| A-R20b-07 | `../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #51 メモ一覧 大量` | 5 条 fixture；App 浅 390×844 | voice chip 仅标记、回放元素改稿后比。 |
+| W-R20b-01 | `../../archive/2026-10-07_v1-redesign/web.html #19 Task · メモ大量数据` | `/app/tasks?tab=memo`；Web 浅 1440×960 | 列表 5／详情 7 栏、标题按钮与 R07 壳。 |
 
-**不进门禁：** b5 #47 录音画板、#48「整理結果の確認」整屏推下一期并登记 DEFERRED；b5 #52 的 W-R20b-02 作废，不进任何 Web 门禁。b5 #46/#49/#51 的 AI 文案和回放片段在主会话改板前记「待改稿」，不得伪作 [data]。Web 只以 web.html #19（W-R20b-01）为新页门禁；1024 / 390 / 深色与 App 深色没有对应画板，按 D-9 截图、标「设计稿无」并交接；不会因为没有画板停止数据／UI 工作。中途状态用开发态 `design=`／open-path 开关到达，正式构建无此开关（RD-28），不用写库或付费 AI 造截图。
+**不进门禁：** b5 #47 录音画板、#48「整理結果の確認」整屏推下一期并登记 DEFERRED；b5 #52 的 W-R20b-02 作废，不进任何 Web 门禁。b5 #46/#49/#51 的 AI 文案和回放片段在主会话改板前记「待改稿」，不得伪作 [data]。Web 只以 ../../archive/2026-10-07_v1-redesign/web.html #19（W-R20b-01）为新页门禁；1024 / 390 / 深色与 App 深色没有对应画板，按 D-9 截图、标「设计稿无」并交接；不会因为没有画板停止数据／UI 工作。中途状态用开发态 `design=`／open-path 开关到达，正式构建无此开关（RD-28），不用写库或付费 AI 造截图。
 
 判定按 README 规则 11、决定表 §20 与 RD-29：App/Web 超阈值带全部具名归因 `[data]` / `[raster]` / `[contrast]` 即通过，raw 仍记录；结构差不能归因。Web 先 `--style-diff`，App 看数字和裁剪块；同屏最多 3 轮。R31a / R31b 合入后跑本表全量与 R05 Task、R07 Task、R12 A-R12-16（归属方）不退步。缺组件列「待组件库」，不在页面局部打补丁。
 

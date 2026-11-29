@@ -1,6 +1,6 @@
 # R24 两端界面规格（执行用）
 
-依据：DESIGN §2.5–2.7、§7；PLANNER（SC-R24-01～07）；设计稿 `b10-plan-example.html` ⑦ プラン概要（少量 / 大量、App / Web）、⑧ 人物タイプ詳細（A 人脈にいる · D 人脈にいる · B 人脈にいない、内訳展开、依頼文草稿）、规范板「イベントスコアの基準」；`b4-plan-iorbit.html` A1（記録と加点 ①–④）、A2（三种去向、面談提案、Web 版）；`b8-responsive.html`「2 · Task › プラン」1024 / 390；`app.html` / `web.html` 的 Task › プラン。设计稿人名一律换成接口数据（mock 是演示世界）。
+依据：DESIGN §2.5–2.7、§7；PLANNER（SC-R24-01～07）；设计稿 `../../archive/2026-10-07_v1-redesign/b10-plan-example.html` ⑦ プラン概要（少量 / 大量、App / Web）、⑧ 人物タイプ詳細（A 人脈にいる · D 人脈にいる · B 人脈にいない、内訳展开、依頼文草稿）、规范板「イベントスコアの基準」；`../../archive/2026-10-07_v1-redesign/b4-plan-iorbit.html` A1（記録と加点 ①–④）、A2（三种去向、面談提案、Web 版）；`../../archive/2026-10-07_v1-redesign/b8-responsive.html`「2 · Task › プラン」1024 / 390；`../../archive/2026-10-07_v1-redesign/app.html` / `../../archive/2026-10-07_v1-redesign/web.html` 的 Task › プラン。设计稿人名一律换成接口数据（mock 是演示世界）。
 
 服务端已完成（`features/plans/v2/{service,overview,handlers}.ts`），契约在 `shared/contract/plan-v2.ts` 的 R24 段。分数一律用接口返回的 `score`（服务端用 `summarizePlanScore` 算），界面不自己算分；单价 / 回流用 `shared/compute`。
 

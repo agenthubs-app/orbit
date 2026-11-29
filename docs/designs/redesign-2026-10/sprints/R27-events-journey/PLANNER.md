@@ -43,7 +43,7 @@
 
 ### 必读
 - DESIGN §2.2–2.7、§3.3–3.4、§4.2、§5、§6.4、§9、§10；交接表「R26 / R27 活动」（R26-02 / 08 / 09 后半）、「R30」、「通用口径」G01–G26。
-- 设计稿：`b2-events-flow.html` #6–48；`b3-daily-actions.html` #42。一律 `--extract-board` 单块抽取。
+- 设计稿：`../../archive/2026-10-07_v1-redesign/b2-events-flow.html` #6–48；`../../archive/2026-10-07_v1-redesign/b3-daily-actions.html` #42。一律 `--extract-board` 单块抽取。
 - 代码：上面「已查清的事实」所列；R24 面談提案组件（复用）；R12 名片扫描入口（会後空态带 `eventId`）；R20 笔记接口（契约 5 `eventId`）。
 
 ### 关键符号与 impact（开工时重跑，结果写 REPORT）

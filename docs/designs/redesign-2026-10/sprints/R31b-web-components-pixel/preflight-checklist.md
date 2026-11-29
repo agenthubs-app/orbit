@@ -1,6 +1,6 @@
 # R31b 预检（PLANNER「像素 SC 与预检」第 3 项）
 
-组件小节的「画板」= 01-system 规格格（`compare-redesign.mjs --list-cells --design 01-system.html`，共 48 格，6 格 `mini()` 不比）。
+组件小节的「画板」= 01-system 规格格（`compare-redesign.mjs --list-cells --design ../../archive/2026-10-07_v1-redesign/01-system.html`，共 48 格，6 格 `mini()` 不比）。
 `--style-diff` 在规格格模式下不可用（`runSpecView` 不取样式），改用同一浏览器里逐元素量 `getBoundingClientRect` + computed style（脚本留在本机 scratch，数值写在下表）。
 
 ## Web 适用的规格格与取舍

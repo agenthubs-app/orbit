@@ -5,7 +5,7 @@
 **依据：**
 - PLANNER（修订 1，SC-R24-01～08、必需证据子表、易错边界）、GOAL、UI-SPEC；
 - `plan-v2.2/DESIGN.md`：§2.5–2.7、§4、§5.1、§5.2 的 C11 / C12、§8；
-- `sprints/README.md` 骨架通用规则。
+- `../../sprints/README.md` 骨架通用规则。
 
 REPORT 只当线索。下面每条结论都来自复核人重跑测试、重读代码，或在 scratchpad 里写的临时探针。
 
@@ -305,7 +305,7 @@ R25 的开发不受这些问题阻塞，但 R24 在 README 登记表里不能记
 4. **读码。**
    - 读了 `ab410098` 的全部服务端改动：`v2/service.ts` R24 段、`overview.ts`、`repository.ts`、`handlers.ts`、`event-facts.ts`、`drafts.ts`、`event-score.ts`、matching 四个文件、memo-extraction 三个文件、关系强度 / 时间线 5 处 SQL。
    - 读了 `b16f3be7` 的契约与 `BREAKING.md`，逐字比对两端契约、schema、`shared/compute` 副本。
-   - 对照 `b10-plan-example.html` 的规范板与 `BEV` 数据核对了 event-score 的两例。
+   - 对照 `../../archive/2026-10-07_v1-redesign/b10-plan-example.html` 的规范板与 `BEV` 数据核对了 event-score 的两例。
 5. **核对证据目录。** 逐行核对 `~/orbit-sprint-evidence/redesign/R24/run-01/` 的 `real-ai.json`（账本行与 REPORT 的 token、成本）、`final-*.log`（失败与 skip 数）、`detect-changes-*.log`，并确认 `compare.html` 与 Web 66 / App 22 张截图存在。
 6. **界面读码。** 两个只读子会话分别按 UI-SPEC 逐项读了 Web 与 App 的 R24 界面文件和测试。复核人抽查核实了其中写进本文的条目：Web 撤销假成功、`usePlanWrites` 忙时返回 `null`、候补行按钮、浮标 CSS；App memo 提示与对应测试、多人记录的部分失败。
 

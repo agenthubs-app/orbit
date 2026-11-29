@@ -118,13 +118,13 @@
 - **现象**：截图集把设计稿放在单独的「设计稿画板」页签里，只有 5 张（`01-system` 浅 / 深、`b11-nav-v3` 浅 / 深、`web-light`），与 App / Web 截图没有逐张对应。
 - **缺 iOrbit**：`APP_SCREENS` 没有 `agent`，五个页签里的 iOrbit 完全不在。可是证据目录 `app/agent-*.png` 有 6 张，「已知例外」表里还写着「App iOrbit 页标题在最大字号下换行」。
 - **已知例外太笼统**：只写「R10–R29 按旧屏归属表」，没有像 PLANNER §4 要求的那样「按 `screen-ownership.md` 写明由哪个功能 Sprint 重写」。
-- **R06 m8 的交接没有落实**：R06 复核 m8 交给 R09 截图集的「390 打开态」和「`web.html` 深色」，截图集里都没有。只有 1440 的抽屉 / 对话框，设计稿也只有 `web-light`。
+- **R06 m8 的交接没有落实**：R06 复核 m8 交给 R09 截图集的「390 打开态」和「`../../archive/2026-10-07_v1-redesign/web.html` 深色」，截图集里都没有。只有 1440 的抽屉 / 对话框，设计稿也只有 `web-light`。
 - **影响**：SC-04 的主证据就是这个页面，而它正是产品负责人拍板（SC-06）的依据。缺少并排，就不能判断「新壳和组件是否对得上设计」。
 - **建议修法**：
   - 每个壳级画面（App 底栏 / Task 四段 / 首页头部、Web 1440 / 1024 / 390 的壳、展示页）配上设计稿对应画板的裁图，左右并排，浅 / 深各一行；
   - `APP_SCREENS` 加上 `agent`；
   - 已知例外按画面列出 `screen-ownership.md` 的负责 Sprint；
-  - 补 390 打开态和 `web.html` 深色。
+  - 补 390 打开态和 `../../archive/2026-10-07_v1-redesign/web.html` 深色。
 
 **M2 走查覆盖面明显小于 PLANNER §3，减少动效 / 断网整项沿用旧结果**
 - **Web**：PLANNER 要求「所有已登录页面」。现在需要登录的页面至少 27 个（`web-route-transport` 的 `authRedirects`）。走查只覆盖 13 个路径，其中 4 个是 `/app/tasks?tab=…` 这类查询参数变体，实际不同的页面约 10 个。没走到的包括：
@@ -180,7 +180,7 @@
 ### 轻微
 
 - **m1 orbits `AGENTS.md` 的规则写进了 GitNexus 自动维护的区块**：
-  - **现象**：`AGENTS.md:140` 是 `<!-- gitnexus:start -->`，规则在 `:141-167`，区块结束在 `:210`。GitNexus 的 `upsertGitNexusSection`（`dist/cli/ai-context.js`）在内容有变化时会**整段替换**两个标记之间的内容，所以有人在 `repos/orbits` 里跑一次会生成上下文文件的 `gitnexus analyze`，规则就会被悄悄删掉。根目录按说明用 `--index-only`，不会触发这个问题，所以概率不高，但删除是静默的。
+  - **现象**：`AGENTS.md:140` 是 `<!-- gitnexus:start -->`，规则在 `:141-167`，区块结束在 `:210`。GitNexus 的 `upsertGitNexusSection`（`../../dist/cli/ai-context.js`）在内容有变化时会**整段替换**两个标记之间的内容，所以有人在 `repos/orbits` 里跑一次会生成上下文文件的 `gitnexus analyze`，规则就会被悄悄删掉。根目录按说明用 `--index-only`，不会触发这个问题，所以概率不高，但删除是静默的。
   - **修法**：把这一节移到 `<!-- gitnexus:start -->` 之前。以后贴进 App `AGENTS.md` 时也放在标记外面。
 - **m2 审计生成器认 `label` 的范围太宽，而且没有测试**：
   - **范围**：`generate-full-product-functional-audit.mjs:8820` 只看标签名是否首字母大写。走到这个分支的大写标签，除了新组件，还有 RN 的 `Pressable`、`TouchableOpacity`、`TextInput`、`Switch`、`Picker`（属于 `NATIVE_CONTROLS`）和 Web 的 `Link`。它们都忽略 `label` 属性，写 `<Pressable label="x">` 会被判成「有名字」，实际上读屏读不到。当前 27 处命中全是 `Button`，所以还没有误判。

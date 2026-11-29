@@ -2,7 +2,7 @@
 
 每行填对应的契约字段或接口；画了但没有数据 / 功能的，先定「去掉 / 记为以后的功能」。
 
-### b5-me-inbox.html #53 phone light — ① 検索 · 初期
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #53 phone light — ① 検索 · 初期
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@
 | [ ] | text | `chip.lav` | 3か月 連絡していない人 |  |
 | [ ] | text | `lbl` | 言葉の意味でも探します。「投資家」で VC・CVC・エンジェルもヒットします |  |
 
-### b5-me-inbox.html #54 phone light — ② 結果 · 名前
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #54 phone light — ② 結果 · 名前
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@
 | [ ] | text | - | Re: 事業計画書 v3 のご送付 |  |
 | [ ] | text | - | 美咲 · 受信箱 · 今日 |  |
 
-### b5-me-inbox.html #55 phone light — ③ 結果 · 意味検索
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #55 phone light — ③ 結果 · 意味検索
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -99,7 +99,7 @@
 | [ ] | text | - | VC 3名が参加予定 · 今夜 |  |
 | [ ] | text | `mr` | 参加者から |  |
 
-### b5-me-inbox.html #56 phone light — ④ 結果なし
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #56 phone light — ④ 結果なし
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -126,7 +126,7 @@
 | [ ] | text | - | イベントで探す |  |
 | [ ] | text | - | 製造業 DX カンファレンス 大阪 · 出展 12社 |  |
 
-### b5-me-inbox.html #57 web light — ⌘K · 名前
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #57 web light — ⌘K · 名前
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -258,7 +258,7 @@
 | [ ] | text | `kbd` | Tab |  |
 | [ ] | text | `lbl` | 意味検索 ON |  |
 
-### b5-me-inbox.html #58 web light — ⌘K · 意味検索
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #58 web light — ⌘K · 意味検索
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -399,7 +399,7 @@
 | [ ] | text | `kbd` | Tab |  |
 | [ ] | text | `lbl` | 意味検索 ON |  |
 
-### b5-me-inbox.html #59 web light — ⌘K · 結果なし
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #59 web light — ⌘K · 結果なし
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -526,7 +526,7 @@
 | [ ] | text | `kbd` | Tab |  |
 | [ ] | text | `lbl` | 意味検索 ON |  |
 
-### b5-me-inbox.html #71 web dark — ⌘K · 意味検索
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #71 web dark — ⌘K · 意味検索
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |

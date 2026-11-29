@@ -23,7 +23,7 @@
 ## 已查清的事实（`1deb5d032`，开工时用 GitNexus 复核）
 
 见 DESIGN §1.1，共 11 条。施工时最容易踩的几条：
-- 交接表写的「web.html W-R07-05 / 06」是 R07 门禁的**视图名**；画板在 `b5-me-inbox.html` #57 / #59（+ #58 / #71 意味検索），`web.html` 里没有 ⌘K 画板。
+- 交接表写的「web.html W-R07-05 / 06」是 R07 门禁的**视图名**；画板在 `../../archive/2026-10-07_v1-redesign/b5-me-inbox.html` #57 / #59（+ #58 / #71 意味検索），`../../archive/2026-10-07_v1-redesign/web.html` 里没有 ⌘K 画板。
 - `event-search` 已 live，未登录 401；`people` 子组受规则 A 限制。
 - 会話没有现成接口：sessions 列表的 `q` 能搜正文（`searchText`），但没有命中片段 / `href` / 副标题，收件箱没有 `q`（DESIGN §1.1 #5）。
 - 没有 embedding 能力，DeepSeek 没有 embedding 接口。
@@ -34,7 +34,7 @@
 
 ### 必读
 - DESIGN 全文；REVIEW 处理记录；交接表「R30 搜索」R30-01、U01、R20-01、G01–G26（重点 G05 / G06 / G08 / G12 / G14 / G15 / G18 / G21 / G25 / G26）；决定表 §9-1、D16；README 规则 11 / 12 / 13；DEFERRED-A §1「全屏搜索页容器」、§2「R30 ← R21」。
-- 设计稿：`b5-me-inbox.html` #53–#59、#71；参考 `b11-nav-v3.html` #43、`b2-events-flow.html` #10、`b12` #20 / #21（W-R06-07c 容器）。一律 `--extract-board` 单块抽取。
+- 设计稿：`../../archive/2026-10-07_v1-redesign/b5-me-inbox.html` #53–#59、#71；参考 `../../archive/2026-10-07_v1-redesign/b11-nav-v3.html` #43、`../../archive/2026-10-07_v1-redesign/b2-events-flow.html` #10、`b12` #20 / #21（W-R06-07c 容器）。一律 `--extract-board` 单块抽取。
 - 代码：`orbit-2026/shell/CommandPalette.tsx`、`orbit-2026/copy/shell.ts`、`features/events/journey/{service,search-core,handlers}.ts`、`shared/contract/event-search.ts`、`shared/api-schema/event-search.ts`、`features/contacts/storage/contact-list-postgres-reader.ts`、`features/search/filter-options.ts`、`features/redesign-contracts/service-factory.ts`、App `src/screens/task/TaskScreen.tsx`、`src/screens/events/v2/DiscoverPage.tsx`（搜索页与最近搜索的现成做法）、`src/view-models/app-navigation.ts`。
 
 ### 关键符号与 impact（开工时重跑，结果写 REPORT）
@@ -130,7 +130,7 @@
 
 **不进门禁**：検索中（B8 可选）、单类型 chip 画面（A5 / B9 补画后加）、live 三 chip 状态与「意味検索 OFF」状态（能力开关的数据状态，A1 / A2）、Web 390（G12）、Task 页本身（R05 / R20 的画面）。
 
-### 画板预检（HOW-TO 第 8 节；`board-preflight.mjs` 2026-10-17 实跑：`--design b5-me-inbox.html --board-index 53,54,55,56,57,58,59,71`；开工时对 `views/*-R30.json` 重跑并更新本表）
+### 画板预检（HOW-TO 第 8 节；`board-preflight.mjs` 2026-10-17 实跑：`--design ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html --board-index 53,54,55,56,57,58,59,71`；开工时对 `views/*-R30.json` 重跑并更新本表）
 
 **五项总结论**：
 - ① 自洽：8 块画板**疑似不自洽 0 处**（工具）；人工核对：#57 / #54「人 · 2」= 2 行、「イベント · 1」= 1 行、「会話 · 2」= 2 行 ✓；#58 / #55「23人（一致 9 · 関連 14）」= 9 + 14 ✓，画了 6 行（n > 5 且有「関連度順」尾注，属截断显示）✓；#59 / #56「286人」与背景人脈页「286 人」一致 ✓。

@@ -14,12 +14,12 @@
 4. **弹窗无障碍**：`useOrbitModalA11y`（`orbit-account-shell.tsx` 的 `ModalShell` 在用，:144-211）；`tests/ui/orbit-modal-standard.test.ts:49-130` 要求 `role=dialog`、`ORBIT_Z.modal`、迁移过的对话框不自挂 keydown。
 5. **门禁**：`orbit-scale-ratchet`（只统计 React style 对象，模板字符串 CSS 被剔除，:76-80；刻度 fontSize {0,11,12,13,14,15,16,18,22,28}，上限 fontSize 35 / fontWeight 16 / gap 167，:60-62, 120-160）；`orbit-button-ratchet`（不带 `.btn` 类的 `<button>` ≤79，正则在 :70，:128）；`orbit-css-template-literals`（CSS 模板串里不得出现反引号）。新组件写在 CSS Modules 里，不受 scale-ratchet 统计，但要补同等效力的新门禁（见契约）。
 6. **示例模式**：`_demo/demo-mode-core.tsx` 的 `DemoModeProvider`（:72）、`DemoBanner`（:166）、`DemoNavPill`（:201）、`DemoInterceptLayer`（:126，`ORBIT_Z.modal`，:251）——新组件库的「示例角标 / 横条」要与它对接（拦截层沿用，视觉换成新组件）。
-7. **设计规格（Web 专有部分）**：卡片圆角 22、内边距 20（`kit/ui.css:281`）；表格 `.table`（:283-287）；居中弹窗 `.wmodal` 宽 420 / 480 / 560、圆角 28、内边距 24，`.top` 距顶 96（:364-371）；抽屉 `.drawer` 四边留 14、宽 600、圆角 28（:374），1024 宽时内容多的 520、内容少的 380（RD-17）；弹出层 `.pop` 340–440、圆角 22、无遮罩；上下文菜单 200 / 圆角 18；Toast 堆叠 `.toast-stack` 右下 24、宽 420、最多 3 条（`ui.css:327-345`）；键盘提示 `.kbd` 高 20、圆角 6（:432-435）；悬停出现快捷按钮代替左滑（`01-system.html:227`）；遮罩 `--scrim-web` .22。通用组件规格与 App 相同（见 R04 PLANNER 第 6 条）。
+7. **设计规格（Web 专有部分）**：卡片圆角 22、内边距 20（`../../kit/ui.css:281`）；表格 `.table`（:283-287）；居中弹窗 `.wmodal` 宽 420 / 480 / 560、圆角 28、内边距 24，`.top` 距顶 96（:364-371）；抽屉 `.drawer` 四边留 14、宽 600、圆角 28（:374），1024 宽时内容多的 520、内容少的 380（RD-17）；弹出层 `.pop` 340–440、圆角 22、无遮罩；上下文菜单 200 / 圆角 18；Toast 堆叠 `.toast-stack` 右下 24、宽 420、最多 3 条（`ui.css:327-345`）；键盘提示 `.kbd` 高 20、圆角 6（:432-435）；悬停出现快捷按钮代替左滑（`01-system.html:227`）；遮罩 `--scrim-web` .22。通用组件规格与 App 相同（见 R04 PLANNER 第 6 条）。
 
 ## 上下文包
 
 ### 必读
-- `kit/ui.css`、`kit/kit.js`、`01-system.html`（组件与交互规则）、`web.html`、`b8-responsive.html:1248-1259`（断点）、`IMPLEMENTATION-PLAN.md` §3.4–3.6。
+- `../../kit/ui.css`、`../../kit/kit.js`、`../../archive/2026-10-07_v1-redesign/01-system.html`（组件与交互规则）、`../../archive/2026-10-07_v1-redesign/web.html`、`b8-responsive.html:1248-1259`（断点）、`../../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.md` §3.4–3.6。
 - Web：`orbit-reference-styles.tsx:33-55, 594-611`、`orbit-z.ts`、`orbit-account-shell.tsx`（`ModalShell`、`useOrbitModalA11y`）、`_demo/demo-mode-core.tsx`、第 5 条列出的门禁测试、`next.config.*`。
 
 ### 关键符号与 impact（开工时重跑）

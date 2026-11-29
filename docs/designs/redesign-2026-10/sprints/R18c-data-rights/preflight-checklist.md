@@ -1,6 +1,6 @@
 # R18c 画板预检（C 线）
 
-2026-10-20 在 `line-c` 从 `origin/redesign@063c3c65d` 对 `b7-account-misc.html` #19–32、#74、#81 实跑 `--list --json` 和 `board-preflight --board-index`。原稿与 §C-3 改稿的机器结果分别在 `/Volumes/ORICO/Dev/worktrees/orbit/_evidence-c/R18c-original-preflight.json`、`R18c-revised-preflight.json`；两次都识别到 16 块，原稿数字冲突 0。**主会话代定 §R18c-4：RD-33 已认可 b12 补画为正式基准；预检本身不代表像素通过。**
+2026-10-20 在 `line-c` 从 `origin/redesign@063c3c65d` 对 `../../archive/2026-10-07_v1-redesign/b7-account-misc.html` #19–32、#74、#81 实跑 `--list --json` 和 `board-preflight --board-index`。原稿与 §C-3 改稿的机器结果分别在 `/Volumes/ORICO/Dev/worktrees/orbit/_evidence-c/R18c-original-preflight.json`、`R18c-revised-preflight.json`；两次都识别到 16 块，原稿数字冲突 0。**主会话代定 §R18c-4：RD-33 已认可 b12 补画为正式基准；预检本身不代表像素通过。**
 
 ## 五项检查
 

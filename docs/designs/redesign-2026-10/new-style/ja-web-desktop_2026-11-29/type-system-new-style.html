@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>新风格 · 文字规范（字体样式用在哪里）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<style>
+  .doc { min-width: 1520px; }
+  .box { background: var(--surface); border-radius: 22px; padding: 20px 22px; font-size: 13px; line-height: 1.75; color: var(--ink-2); max-width: 1560px; margin-bottom: 18px; }
+  .box h3 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+  .box b { color: var(--ink); }
+  .box ol { padding-left: 18px; display: grid; gap: 6px; }
+  .pair { display: grid; gap: 16px; max-width: 1200px; }
+  /* 规范本身 */
+  .ts { --ink: #1E1A24; --ink-2: #6B6573; --ink-3: #6B6573; --ink-4: #C9C3CE; --acc: #6E628A; --card: #FFFFFF; --pg: #F4F3F6; --line: #EEEBF1; --bad: #B83E23;
+        font-family: "Inter", "Noto Sans JP", sans-serif; background: var(--pg); border-radius: 18px; padding: 18px; }
+  .ts[data-theme="dark"] { --ink: #EEEEF0; --ink-2: #B5B2BC; --ink-3: #8A8794; --ink-4: #49474E; --acc: #B9A8F4; --card: #19181B; --pg: #0E0D10; --line: rgba(255,255,255,.06); --bad: #F5A898; }
+  .ts .card { background: var(--card); border-radius: 14px; padding: 4px 16px; }
+  .ts table { width: 100%; border-collapse: collapse; }
+  .ts td { padding: 12px 8px; border-top: 1px solid var(--line); vertical-align: middle; }
+  .ts tr:first-child td { border-top: 0; }
+  .ts table { table-layout: fixed; }
+  .ts td:nth-child(2) { width: 380px; white-space: nowrap; }
+  .ts td.k { width: 150px; font: 600 11.5px "Inter", "Noto Sans JP", sans-serif; color: var(--ink-3); }
+  .ts td.sp { width: 190px; font: 500 11.5px "Inter", sans-serif; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .ts td.use { width: 300px; font-size: 12px; color: var(--ink-2); line-height: 1.6; }
+  .ts .num { font-feature-settings: "tnum"; letter-spacing: -.02em; }
+  .s-display { font-size: 40px; line-height: 44px; font-weight: 600; color: var(--ink); letter-spacing: -.03em; }
+  .s-kpi { font-size: 26px; line-height: 32px; font-weight: 600; color: var(--ink); letter-spacing: -.02em; }
+  .s-page { font-size: 22px; line-height: 28px; font-weight: 600; color: var(--ink); }
+  .s-card { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+  .s-item { font-size: 13.5px; line-height: 20px; font-weight: 600; color: var(--ink); }
+  .s-body { font-size: 14px; line-height: 22px; font-weight: 400; color: var(--ink); }
+  .s-sub { font-size: 12px; line-height: 18px; font-weight: 400; color: var(--ink-2); }
+  .s-meta { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-3); }
+  .s-label { font-size: 11.5px; line-height: 16px; font-weight: 500; color: var(--ink-3); }
+  .s-tag { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px; font-size: 10px; font-weight: 600; background: #EFEBF6; color: #5A4E78; }
+  .ts[data-theme="dark"] .s-tag { background: rgba(185,168,244,.16); color: #D4C9FB; }
+  .s-btn { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 9px; font-size: 14px; font-weight: 600; background: var(--acc); color: #fff; }
+  .ts[data-theme="dark"] .s-btn { color: #0E0D10; }
+  .s-link { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+  .st-row { display: flex; align-items: center; gap: 10px; padding: 3px 0; }
+  .st-row i { width: 16px; height: 16px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px var(--ink-4); }
+  .st-row i.d { background: var(--acc); box-shadow: none; }
+  .st-row i.w { box-shadow: none; border: 1.5px dashed var(--ink-4); box-sizing: border-box; }
+  .st-todo { font-size: 12px; font-weight: 400; color: var(--ink); }
+  .st-wait { font-size: 12px; color: var(--ink-2); }
+  .st-done { font-size: 12px; color: var(--ink-2); }
+  .st-late { font-size: 12px; font-weight: 600; color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-29 · 新风格 · 文字规范（所有新风格页面照这张用）</div>
+    <h1>文字规范：4 个字号 × 2 种字重 × 2 种颜色</h1>
+    <p>字体：Inter（英文、数字，等宽数字）+ Noto Sans JP / SC。<b>字号只有 22 / 14 / 12 + 大数字；字重只有 400 / 600；文字颜色只有 ink（要读的）/ ink-2（辅助的）</b>，加主色和状态色。11-29 你定：不要太多层级。</p>
+  </div></div>
+
+  <div class="box">
+    <h3>规则</h3>
+    <ol>
+      <li><b>字号只有三档</b>：22（页名）/ 14（标题、正文）/ 12（其余全部）。大数字另算（40 / 26）。不再出现 13.5、12.5、11.5 这类中间值。</li>
+      <li><b>字重只有两种</b>：400 正文；600 = 标题、数字、按钮、标签、选中态。不用 500 和 700。</li>
+      <li><b>文字颜色只有两种</b>：ink（要读的：标题、正文、清单事项）；ink-2 = #6B6573（辅助：说明、时间、人数、小标签、入口；白底对比度 5.3，够读）。原来的 ink-3 不再用于文字；完成 / 等待靠图标区分（勾 / 虚线圈），不靠再浅一级的颜色。</li>
+      <li><b>一张卡里两级就够</b>：14 / 600 标题 → 12 / 400 小字（子项、清单、说明都在这一级）；只有独立段落用 14 / 400 正文。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>什么加粗（600 只给「名字」「数字」和能点的东西）</h3>
+    <ol>
+      <li><b>加粗（600）</b>：页名、标题（卡片标题和人名 / 活动名 / 待办标题）、主数字 / KPI 数字、句子里最关键的一个数字（600，如「あと 5 人」的 5）；按钮文字、选中的分段 / 胶囊（600）；状态标签（600，字小靠字重撑）。</li>
+      <li><b>不加粗</b>：正文、说明、清单事项、备忘、时间、单位、右上入口、卡内小标签、未选中的胶囊。</li>
+      <li><b>一行最多一处粗体</b>；句子里不加粗整段词，只加粗数字。要强调就换颜色（状态色 / 主色），不再加粗。</li>
+    </ol>
+  </div>
+  <div class="pair">
+    <div class="ts" data-theme="light" id="tl"></div>
+    <div class="ts" data-theme="dark" id="td"></div>
+  </div>
+</div>
+<script>
+{
+const rows = [
+  ['大数字', '40 / 600（页头）· 26 / 600（首页 KPI）· ink', '<span class="s-display num">286</span>&nbsp;&nbsp;<span class="s-kpi num">18</span>', '一级页页头主数字（每页一个）；首页 KPI。'],
+  ['页名', '22 / 600 · ink', '<span class="s-page">イベント</span>', '一级页页头第一行；人物页的名字、首页问候语也用这一档。'],
+  ['日期数字', '18 / 600 · Inter', '<span class="s-display num" style="font-size:18px;line-height:22px">21</span>', '日期方块里的「日」，全站一个尺寸。头像里的首字跟头像大小走，不算文字档。'],
+  ['标题', '14 / 600 · ink', '<span class="s-card">参加予定</span>　<span class="s-card">高橋 美咲</span>', '卡片标题 + 名字类项目标题（人名、活动名）。任务、通知这类「句子」不加粗，用正文 14 / 400。'],
+  ['正文', '14 / 400 · ink', '<span class="s-body">シリーズA の投資先を探していて…</span>', '段落、备忘正文。'],
+  ['小字', '12 / 400 · ink-2', '<span class="s-sub">青葉ベンチャーズ · 3日前 · 参加 48 名 · すべて見る ›</span>', '其余所有：公司职位、地点时间、人数、单位、卡内小标签、表头、右上入口。'],
+  ['标签 · 按钮', '12 / 400（标签，20 高，只放 2–4 字类别）· 14 / 600（按钮；小按钮 12 / 600）', '<span class="s-tag">プラン Step 3 の候補</span>　<span class="s-btn">連絡する</span>', '状态标签、按钮、选中的分段 / 胶囊。'],
+  ['卡内清单', '12 / 400（卡里的子项，比上面的项目标题小一级）', '<div class="st-row"><i></i><span class="st-todo">「求めていること」を書く</span></div><div class="st-row"><i class="w"></i><span class="st-wait">当日の席（前日に決まります）</span></div><div class="st-row"><i class="d"></i><span class="st-done">自己紹介</span></div><div class="st-row"><i></i><span class="st-todo">資料を再送</span>&nbsp;<span class="st-late">期限超過</span></div>', '卡片里某个项目下面的步骤 / 清单。要做 = 空圈 + ink；等别人 = 虚线圈 + ink-2；完成 = 勾 + ink-2；过期只把提醒染红。'],
+];
+const html = `<div class="card"><table>${rows.map(([k, sp, ex, use]) => `<tr><td class="k">${k}</td><td>${ex}</td><td class="sp">${sp}</td><td class="use">${use}</td></tr>`).join('')}</table></div>`;
+document.getElementById('tl').innerHTML = html;
+document.getElementById('td').innerHTML = html;
+}
+</script>
+</body>
+</html>

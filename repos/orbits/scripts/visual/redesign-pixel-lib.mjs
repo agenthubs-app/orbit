@@ -407,7 +407,22 @@ export function missingBlocks(design, app, { tile = 24, minInk = 0.06, maxInk = 
 // 不再开设计稿页面（每张省 3–5 秒：页面加载 + 字体 + 1.6s 动画等待）。缓存放在证据目录下，不进仓库。
 export const DESIGN_CACHE_DIR = join(process.env.HOME ?? ".", "orbit-sprint-evidence/redesign/.design-cache");
 const hashMemo = new Map();
+// 11-29：设计稿按时期分文件夹后，旧命令里的裸文件名（web.html、b12-missing-states.html …）经 design-paths.json 映射到新位置。
+const designPathMaps = new Map();
+export function resolveDesignPath(designDir, designFile) {
+  const s = String(designFile);
+  if (/^https?:/.test(s)) return s;
+  const [file, query] = [s.split("?")[0], s.includes("?") ? s.slice(s.indexOf("?")) : ""];
+  if (!designPathMaps.has(designDir)) {
+    const mf = join(designDir, "design-paths.json");
+    designPathMaps.set(designDir, existsSync(mf) ? JSON.parse(readFileSync(mf, "utf8")).paths ?? {} : {});
+  }
+  const map = designPathMaps.get(designDir);
+  return (existsSync(join(designDir, file)) || !map[file] ? file : map[file]) + query;
+}
+
 export function designInputsHash(designDir, designFile) {
+  designFile = resolveDesignPath(designDir, designFile);
   const key = `${designDir}|${designFile}`;
   if (hashMemo.has(key)) return hashMemo.get(key);
   const files = [join(designDir, designFile)];

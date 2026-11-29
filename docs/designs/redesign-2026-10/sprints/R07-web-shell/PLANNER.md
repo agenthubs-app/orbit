@@ -39,7 +39,7 @@
    - `tests/audits/product-surface-manifest.test.ts`：必含路由 :20-42、纯重定向别名 :177-194，由 `scripts/generate-product-surface-manifest.mjs` 生成。
    - ⌘K 替换悬浮球后，`orbit-ask-routes.ts` 的 `PAGE_CONTEXTS` 和相关测试要迁移。
 9. **设计规格**：
-   - **画框**：1440×960，网格 `84px 1fr 360px`，无右栏时 `84px 1fr`（`kit/ui.css:250-279`，`kit.js:103-110`）。
+   - **画框**：1440×960，网格 `84px 1fr 360px`，无右栏时 `84px 1fr`（`../../kit/ui.css:250-279`，`kit.js:103-110`）。
    - **左栏**：上下内边距 22；logo 42（圆角 14，ink 底）；每项宽 64、内边距 9 / 0 / 7、圆角 16、字 10.5 / 700；选中 surface 底，悬停 surface-2；底部 主催 / 設定 + 头像 40。
    - **主区**：内边距 26 / 34 / 40；12 列网格，间距 18。
    - **右栏 360**：左描边，surface 55% + blur 10，内边距 24 / 22，内容是「次の一手」+ 最近の会話 +「iOrbit に聞く… ⌘K」（`web.html:409-422`）；iOrbit 页没有右栏。
@@ -55,7 +55,7 @@
 ## 上下文包
 
 ### 必读
-- 第 9 条列出的设计稿位置；`IMPLEMENTATION-PLAN.md` §1.1、§1.8、§3.3、附录 D-k。
+- 第 9 条列出的设计稿位置；`../../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.md` §1.1、§1.8、§3.3、附录 D-k。
 - Web：第 1–8 条列出的全部文件与测试；`A/agent/iorbit-0918/{iorbit-shell,iorbit-screen-frame}.tsx`、`A/inbox/relationship-inbox-panel.tsx`、`A/tasks/*`、`A/home/page.tsx`。
 
 ### 关键符号与 impact（开工时重跑）

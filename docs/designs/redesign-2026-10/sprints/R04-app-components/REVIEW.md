@@ -2,7 +2,7 @@
 
 **复核人：** 独立 AI 复核会话（不是执行人），2026-10-10。
 **对象：** `git diff 8a904dbd..f76da719`（`c5e1bab8` 代码、`f76da719` REPORT + README），在 `redesign` HEAD `f76da719` 上复核。
-**依据：** PLANNER 修订 2（唯一契约）、GOAL.md、README 通用规则 1–9、RD-14（修订）、RD-15、RD-16、RD-17、RD-24、RD-25；设计依据 `kit/ui.css`、`kit/kit.js`、`01-system.html`。REPORT 只作线索；下面每条结论都是复核人重跑、重读或注入验证得出的。
+**依据：** PLANNER 修订 2（唯一契约）、GOAL.md、README 通用规则 1–9、RD-14（修订）、RD-15、RD-16、RD-17、RD-24、RD-25；设计依据 `../../kit/ui.css`、`../../kit/kit.js`、`../../archive/2026-10-07_v1-redesign/01-system.html`。REPORT 只作线索；下面每条结论都是复核人重跑、重读或注入验证得出的。
 **基线：** `8a904dbd`：App 4111 条 / 1 失败（`route-parity` 的 `/start`）；App `tsc` 0。
 
 ## 结论：有条件通过
@@ -139,7 +139,7 @@
 
 **M5 注销确认从「确认框」变成「动作表」，默认焦点不在安全选项**
 - **现象**：`AuthSessionProvider.tsx` 的 `confirmPendingWriteSignOut` 改用 `presentActionSheet`，「放弃并注销」（破坏性）排第一。`ActionSheet.tsx` / `BottomSheet.tsx` 不设任何初始无障碍焦点。
-- **对照**：PLANNER「易错边界」：「替换 `Alert` 后……破坏性操作必须仍是确认框，默认焦点在『キャンセル』，点遮罩不关闭」。`01-system.html` ② 动作表的设计稿也把 `focus` 放在「〜を続ける」。
+- **对照**：PLANNER「易错边界」：「替换 `Alert` 后……破坏性操作必须仍是确认框，默认焦点在『キャンセル』，点遮罩不关闭」。`../../archive/2026-10-07_v1-redesign/01-system.html` ② 动作表的设计稿也把 `focus` 放在「〜を続ける」。
 - **结果层面是安全的**：遮罩、拖动、返回、无宿主都返回 cancel。
 - **影响**：读屏和键盘用户的起点不在安全选项；与契约字面要求不符，而这个偏离只写在「自定决定 3」里。
 - **建议修法**：

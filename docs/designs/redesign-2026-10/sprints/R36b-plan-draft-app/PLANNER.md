@@ -5,7 +5,7 @@
 **易读目标:** [GOAL.md](GOAL.md)。**整体设计:** [plan-v3/DESIGN.md](../plan-v3/DESIGN.md)（§1.2 第 3 条、§5 R36 要点、§6 D-1 / D-4 / D-6）；设计稿 `docs/designs/redesign-2026-10/plan-draft-v5-proposal.html`（端切到「手机」= `body.m`；「字段表」页为准）。
 **基线:** 开工时 `chat-agent` HEAD（当前 `0ee58ac49`）；工作区里 `docs/designs/redesign-2026-10/sprints/R36a-*`、`repos/orbits/**` 的改动属于并行的 R36a，不得带进本 Sprint 提交（**例外**：`repos/orbits/scripts/visual/compare-redesign-app.mjs` 归本 Sprint）。
 **进入条件:** R35 已完成；R36a 的 **SC-01 契约提交**（`contract:` 开头、`confirm` 带 `adjustments`）落地后才能做本 Sprint 的 SC-03 确定接线与 `sync:contract`——开工时用 `git log --oneline chat-agent -- repos/orbits/shared/contract/plan-v2.ts` 查，没到就先做 SC-02 / SC-04 的画面部分，隔 20 分钟再查。R36a 的 `--design-page`（共用 lib）同理：没到就先用 `--design-click` 临时截图定位差异，正式数字等它。
-**分支:** 直接在 `chat-agent` 提交，按路径提交；提交前 `git diff --cached` 只含本 Sprint 文件（`repos/orbit-app/**`、`sprints/R36b-*`、`compare-redesign-app.mjs`、`views/app-R36b.json`、`attribution-redesign-R36b.json`）。
+**分支:** 直接在 `chat-agent` 提交，按路径提交；提交前 `git diff --cached` 只含本 Sprint 文件（`repos/orbit-app/**`、`../../sprints/R36b-*`、`compare-redesign-app.mjs`、`views/app-R36b.json`、`attribution-redesign-R36b.json`）。
 
 ## 已查清的事实（按 `0ee58ac49`；App 路径相对 `repos/orbit-app`）
 

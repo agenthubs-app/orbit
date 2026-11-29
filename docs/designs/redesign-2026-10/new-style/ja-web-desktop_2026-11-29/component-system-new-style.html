@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>新风格 · 组件体系（一套 token，两套组件，四种屏幕）</title>
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<style>
+  .doc { min-width: 1360px; }
+  .box { background: var(--surface); border-radius: 22px; padding: 20px 22px; font-size: 13px; line-height: 1.75; color: var(--ink-2); max-width: 1400px; margin-bottom: 18px; }
+  .box h3 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+  .box b { color: var(--ink); }
+  .box ol { padding-left: 18px; display: grid; gap: 6px; }
+  .layers { display: grid; gap: 10px; max-width: 1400px; margin-bottom: 18px; }
+  .ly { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: center; background: var(--surface); border-radius: 18px; padding: 16px 20px; }
+  .ly h4 { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .ly h4 small { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-3); margin-top: 2px; }
+  .ly .c { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ly .c span { padding: 6px 10px; border-radius: 10px; background: var(--surface-2); font-size: 12px; color: var(--ink-2); }
+  .ly .c span b { color: var(--ink); }
+  .ly.t { box-shadow: inset 0 0 0 2px var(--plum-300); }
+  table.inv { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.55; }
+  table.inv th, table.inv td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.inv th { color: var(--ink-3); font-weight: 700; font-size: 11.5px; white-space: nowrap; background: var(--surface); position: sticky; top: 0; }
+  table.inv td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  table.inv td.same { color: var(--ink-3); }
+  table.inv tr.g td { background: var(--surface-2); font-weight: 800; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-29 · 新风格 · 组件体系（后面所有页面都按这个做）</div>
+    <h1>一套 token，两套组件，四种屏幕</h1>
+    <p><b>组件规格、内容→组件对照、布局模板和自动检查，见 components-new-style.html（组件库 v1，11-29）。</b>本页只讲分层和四种屏幕的形态。你定的：后面所有页面都是一套组件，组件一改全部一起改；Web 的手机 / iPad / 桌面不一定同一个样子，App 又是另一套。下面是分层、各层归谁、以及现有组件在四种屏幕上的形态。</p>
+  </div></div>
+
+  <div class="layers">
+    <div class="ly t"><h4>① 设计 token<small>全平台只有一套</small></h4><div class="c">
+      <span><b>主色</b> 只开放 --brand，其余派生（acc / acc-2 / acc-soft / acc-ink + 深色版）</span>
+      <span><b>颜色</b> 底 / 卡 / 线 / ink / ink-2 / 状态色（红·杏·绿）</span>
+      <span><b>文字</b> 22 / 14 / 12 + 大数字（40 / 26 / 18）· 400 / 600 · Inter + Noto（App：Inter + 系统中日文）</span>
+      <span><b>间距</b> 4 / 8 / 12 / 16 / 24</span><span><b>圆角</b> 6 / 10 / 14（卡）/ 999</span><span><b>阴影</b> 卡片轻三层；深色不用阴影只分层</span>
+      <span>来源：tokens.json → Web CSS 变量 / App theme（沿用 R01 那条管线）</span></div></div>
+    <div class="ly"><h4>② 组件 · Web<small>桌面 / iPad / 手机网页 共用</small></h4><div class="c">
+      <span>同一个组件、同一套参数，<b>按屏幕宽度切换形态</b>（≥ 1280 桌面 · 768–1279 iPad · &lt; 768 手机）</span>
+      <span>不为某个屏幕另起一个组件；需要完全不同的东西时，组件内部有 <b>variant</b>（如 Table → 手机自动变 ListRow）</span>
+      <span>位置：repos/orbits/app/(app)/app/orbit-2026/ui（现有 R06 组件库，在它上面换新风格）</span></div></div>
+    <div class="ly"><h4>② 组件 · App<small>iOS（React Native）</small></h4><div class="c">
+      <span>另一套实现，<b>名字和参数与 Web 对齐</b>（Card / PageHeader / ListRow…），读同一套 token</span>
+      <span>交互按 iOS 习惯：底部 Tab、Sheet、左滑操作、44pt 点击区</span>
+      <span>位置：repos/orbit-app/src/components/ui</span></div></div>
+    <div class="ly"><h4>③ 页面<small>只拼组件</small></h4><div class="c">
+      <span>页面里<b>不写新样式</b>（不写颜色、字号、圆角、阴影）；只决定用哪些组件、怎么排</span>
+      <span>缺组件 → 先加进组件库（设计稿里是 ../../kit/ns.css），再用</span></div></div>
+  </div>
+
+  <div class="box">
+    <h3>现有组件 × 四种屏幕（首页 / 人脈 / 人物 / イベント 里已经用到的）</h3>
+    <table class="inv">
+      <tr><th style="width:150px">组件</th><th>桌面 1440</th><th>iPad 834–1194</th><th>Web 手机 390</th><th>App（iOS）</th></tr>
+      <tr class="g"><td colspan="5">框架</td></tr>
+      <tr><td>导航</td><td>左侧 84 图标栏</td><td>左侧 72 图标栏</td><td>底部胶囊 Tab；顶栏不吸顶、无底色（已定）</td><td>底部 Tab（玻璃底）</td></tr>
+      <tr><td>PageHeader</td><td>页名 22（右上角不放按钮和搜索，各页一致）；主数字 40 + 增长 + 上下文</td><td class="same">同桌面</td><td>页名 + 主数字一行；上下文换行</td><td>大标题导航栏 + 主数字</td></tr>
+      <tr><td>纵向节奏</td><td>一级页固定四条线：页名 22 → 主数字 60 → 页签 120 → 内容 166；页签行只放真实页签（不为对齐编造）；首页 KPI 卡从 60 开始</td><td class="same">同桌面</td><td>页名 → 主数字 → 页签（横滑）→ 内容，间距固定</td><td>大标题 → 主数字 → 分段 → 内容，间距固定</td></tr>
+      <tr><td>主区布局</td><td>主区 + 右列（340–400）</td><td>右列移到主区下方</td><td>单列</td><td>单列，卡片全宽</td></tr>
+      <tr class="g"><td colspan="5">基础</td></tr>
+      <tr><td>Card</td><td>白卡 14 圆角 + 轻三层阴影；深色只分层</td><td class="same">同桌面</td><td>同，左右边距 16</td><td>同 token；圆角 16</td></tr>
+      <tr><td>Button</td><td>主（主色底）/ 次（白底细线）· 32–34 高</td><td class="same">同桌面</td><td>主按钮可全宽 44 高</td><td>44pt 点击区</td></tr>
+      <tr><td>Tag（状态 / 要点）</td><td>12 / 600，五类配色</td><td class="same">同</td><td class="same">同</td><td class="same">同</td></tr>
+      <tr><td>Segmented / Pills</td><td>同色系，选中实心主色</td><td class="same">同</td><td>超出屏幕横滑</td><td>Segmented 原生手感</td></tr>
+      <tr><td>Avatar</td><td>马卡龙浅底 + 同色深字</td><td class="same">同</td><td class="same">同</td><td class="same">同</td></tr>
+      <tr><td>ListToolbar</td><td>左：搜索框；右：快捷筛选 chip（多选，没选=全部）→ 排序 → 絞り込み；全部 30 高、白底细边、选中主色浅底</td><td class="same">同</td><td>搜索一行；chip 横滑；排序和絞り込み收进一个按钮</td><td>下拉出搜索；筛选进 Sheet</td></tr>
+      <tr><td>ListSearch</td><td>列表卡顶部工具条，筛选旁（搜什么就放在什么上面）</td><td class="same">同</td><td>列表顶部一行</td><td>列表下拉出现的搜索栏</td></tr>
+      <tr class="g"><td colspan="5">列表与数据</td></tr>
+      <tr><td>Table（人脈名单）</td><td>4 列表格，卡内滚动 + 翻页</td><td>3 列（最終接点 并入人名下）</td><td><b>自动变 ListRow</b>（手机不出桌面表格，已定）</td><td>ListRow，无限下拉</td></tr>
+      <tr><td>ListRow</td><td>头像 + 标题 + 要点 + 右侧 meta；悬停出操作</td><td class="same">同</td><td>操作常显或左滑</td><td>左滑出操作</td></tr>
+      <tr><td>QuickAdd</td><td>列表第一行「＋ タスクを追加」，点了就地输入，N 键</td><td class="same">同</td><td>同（列表顶部一行）</td><td>底部「＋」→ 半屏 Sheet 输入</td></tr>
+      <tr><td>Pager</td><td>页码 + 每页件数</td><td class="same">同</td><td>「もっと見る」</td><td>无限下拉</td></tr>
+      <tr><td>KPI 条（首页专属）</td><td>一卡 4 格 + 迷你柱</td><td>2 × 2</td><td>横滑 4 格</td><td>2 × 2</td></tr>
+      <tr><td>图表块（条形 / 环形 / 小柱 / 差距条）</td><td>人脈分析卡内</td><td class="same">同</td><td>一行一块</td><td class="same">同手机</td></tr>
+      <tr class="g"><td colspan="5">业务组件</td></tr>
+      <tr><td>EventCard</td><td>3 列网格，真实封面 + 日期方块 + 合う理由</td><td>2 列</td><td>1 列（封面缩成左侧方图）</td><td>1 列大卡</td></tr>
+      <tr><td>DateTile</td><td>18 / 600 日期</td><td class="same">同</td><td class="same">同</td><td class="same">同</td></tr>
+      <tr><td>Checklist</td><td>12 / 400，空圈 / 虚线圈 / 勾</td><td class="same">同</td><td class="same">同</td><td>同，行高 44</td></tr>
+      <tr><td>Timeline（やりとり）</td><td>图标 + 标题 + 一句 + 日期</td><td class="same">同</td><td class="same">同</td><td class="same">同</td></tr>
+      <tr><td>ContactMethodRow</td><td>单色图标 + 值 + コピー（LINE/WeChat 只复制）</td><td class="same">同</td><td>メール 点开、電話 直接拨（已定）</td><td>同手机</td></tr>
+      <tr><td>AddActions（人脈を増やす）</td><td>首页：竖排；人脈：横排一行</td><td>2 × 2</td><td>竖排</td><td>底部「＋」统一入口</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h3>接下来怎么做</h3>
+    <ol>
+      <li><b>设计稿</b>：之后每一页（Task、受信箱、iOrbit、设置…）只用 ../../kit/ns.css 里的组件拼；缺的先补组件再用。每个一级页画 <b>桌面 + 手机 + App</b> 三张（iPad 只在布局有变化时画）。</li>
+      <li><b>已画的四张</b>：补手机网页和 App 版本时，只改组件的屏幕形态，不改组件本身。</li>
+      <li><b>产品实施</b>（全部页面定稿后）：先改 token（第 0 批），再按上表在 Web ui 库、App ui 库里各改一遍组件，页面跟着变；最后才处理页面专属的排版。</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>

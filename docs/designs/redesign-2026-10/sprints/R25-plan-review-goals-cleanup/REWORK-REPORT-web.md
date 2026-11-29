@@ -20,7 +20,7 @@
 
 | 画面 | raw 浅 / 深 | 结论 | 说明 |
 |---|---|---|---|
-| W-R23-01 1440（b12 #296 / #297） | 0.0006 / 0.0006 | 通过 | web.html #15 已作废（用户 10-12） |
+| W-R23-01 1440（b12 #296 / #297） | 0.0006 / 0.0006 | 通过 | ../../archive/2026-10-07_v1-redesign/web.html #15 已作废（用户 10-12） |
 | W-R23-01 390 | 0.0017 / 0.0017 | 通过 | |
 | W-R23-02a / 02b / 02c | 0.0002 / 0.0002 / 0.003 | 通过 | 02a / 02b 浅深同值 |
 | W-R23-03 | 0.0002 | 通过 | |
@@ -76,7 +76,7 @@ C 组的局部视图（01M / 02M / 07M / 09M / 10M）改成只比第一屏（vie
 
 ## 3. 做了什么
 
-- **搬设计稿**：各画面 DOM 和 CSS 照 `kit/ui.css`、`kit.js` 与画板源码搬进 CSS Modules，按组拆分。
+- **搬设计稿**：各画面 DOM 和 CSS 照 `../../kit/ui.css`、`kit.js` 与画板源码搬进 CSS Modules，按组拆分。
   - B 组：`FlowKit.module.css`、`FlowParts.tsx`。
   - A 组：`overview.module.css`、`TypeDetail.module.css`。
   - C 组：`ReviewKit` / `ReviewScreen` / `ReviewEntry` / `DoneScreen` / `GoalDialogs` / `LegacyScreen.module.css`。

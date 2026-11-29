@@ -49,7 +49,7 @@ TextKit 在固定行高下把基线放在「lineHeight − 该行最大 descende
 
 ## 3. A/B 重比（同一构建，`defaults write app.agenthubs.orbit OrbitTextLeading off|on` 后重启 App；16e 3BE3…，mock :3206，Metro :8084）
 
-证据：`~/orbit-sprint-evidence/redesign/R23-25-app/L-{off,hira,css,fin}/`（fin = 终版代码，与 css 逐张一致），重算 `RS/`，脚本 `ab3.sh`、`tools/newbands.py`。
+证据：`~/orbit-sprint-evidence/redesign/R23-25-app/L-{off,hira,css,fin}/`（fin = 终版代码，与 css 逐张一致），重算 `RS/`，脚本 `ab3.sh`、`../../tools/newbands.py`。
 
 ### 3.1 已通过的画面（不得变差）
 | 组 | off（修前） | 终版 | 说明 |

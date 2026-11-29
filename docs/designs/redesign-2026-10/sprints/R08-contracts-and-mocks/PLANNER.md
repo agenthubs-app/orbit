@@ -12,14 +12,14 @@
 2. **完整示例**：`app/api/app/bootstrap/route.ts` + `handler.ts:45-60`（mock 跳过鉴权，live 按 actor 建服务）→ `features/bootstrap/service-factory.ts:11-22`（`{hybrid, live, mock}`）→ `mock-service.ts`（支持 `scenario`）→ `fixtures.ts`（带 `APP_BOOTSTRAP_FIXTURE_SOURCE` 来源标记）；返回统一信封 `success()` / `failure()` + `runtimeBoundaryHeaders(mode)`（`shared/api/envelope`）。另一个示例：`app/api/agent/ledger/route.ts:23-62` + `features/agent/ledger/*`，分流在 `app/api/_shared/agent-request-context.ts:86-92`。
 3. **共享 mock 运行时**：`shared/mock/{fixtures,registry,scenarios,state-store}.ts`（fixture 变体可注册）；capability 目录 `shared/services/capability-registry.ts:12-24`（11 个 id，新领域可能需要登记）。
 4. **契约组织**：`shared/contract` 一个领域一个文件 + `index.ts` 汇总（351 行）；`tests/contract-surface.test.ts` 强制只能 `import type`（:26）、无运行时代码（:49）、每个文件都在 index 导出（:73-83）。`shared/api-schema` 一个领域一个 zod 文件，**没有 index**，由 handler 直接 import；测试在 `tests/api-schema/*`。App 经 `sync:contract` 原样复制两者（`contract-sync`、`api-schema-sync` 测试逐字比对）。
-5. **要扩展的现有契约**（impact 来自 `IMPLEMENTATION-PLAN.md` 附录 B）：`ContactListItemContract`（`shared/contract/contacts.ts`，MEDIUM 79 / 4）、`NoteContract` / `NoteMentionContract`（`notes.ts`，MEDIUM 41 / 40）、`InboxNotificationDTO`（`inbox-notifications.ts`，**HIGH** 87 / 20，只扩 `InboxSourceKind` 取值，`InboxNotificationKind` 不动）、`InboxDeliveryPreferencesDTO`（`notification-delivery-policy.ts`，MEDIUM 25）、`TaskItemContract`（`tasks.ts`，MEDIUM 68 / 11）。计划契约目前只在 Web 内部（`features/plans/contract.ts`），本 Sprint 第一次进入共享契约。
+5. **要扩展的现有契约**（impact 来自 `../../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.md` 附录 B）：`ContactListItemContract`（`shared/contract/contacts.ts`，MEDIUM 79 / 4）、`NoteContract` / `NoteMentionContract`（`notes.ts`，MEDIUM 41 / 40）、`InboxNotificationDTO`（`inbox-notifications.ts`，**HIGH** 87 / 20，只扩 `InboxSourceKind` 取值，`InboxNotificationKind` 不动）、`InboxDeliveryPreferencesDTO`（`notification-delivery-policy.ts`，MEDIUM 25）、`TaskItemContract`（`tasks.ts`，MEDIUM 68 / 11）。计划契约目前只在 Web 内部（`features/plans/contract.ts`），本 Sprint 第一次进入共享契约。
 6. **App 侧**：同步副本在 `src/api/{contract,schema}`；App 的接口地址集中在 `ORBIT_API_ENDPOINTS`；App 若对 `InboxSourceKind` 做了穷举 `switch`，扩值后 typecheck 会报错，需要补默认分支。
-7. **设计稿示例内容**：设计稿各画板用的示例人物、公司、活动、计划（如 `b10-plan-example.html` 的计划示例、`app.html` / `web.html` 的人脉和活动示例）。
+7. **设计稿示例内容**：设计稿各画板用的示例人物、公司、活动、计划（如 `../../archive/2026-10-07_v1-redesign/b10-plan-example.html` 的计划示例、`../../archive/2026-10-07_v1-redesign/app.html` / `../../archive/2026-10-07_v1-redesign/web.html` 的人脉和活动示例）。
 
 ## 上下文包
 
 ### 必读
-- `IMPLEMENTATION-PLAN.md` §2 的 D-01、D-07、D-08、D-10、D-11、D-12b、D-13、D-14、D-15、D-17、D-21、D-22、D-23，以及 D-02 / D-03 / D-04（只取顶层）。
+- `../../archive/2026-10-07_v1-redesign/IMPLEMENTATION-PLAN.md` §2 的 D-01、D-07、D-08、D-10、D-11、D-12b、D-13、D-14、D-15、D-17、D-21、D-22、D-23，以及 D-02 / D-03 / D-04（只取顶层）。
 - Web：第 1–5 条列出的文件；`tests/contract-surface.test.ts`、`tests/api-schema/` 下任意两个。
 - App：`scripts/sync-contract.mjs`、`tests/{contract,api-schema}-sync.test.ts`、`ORBIT_API_ENDPOINTS` 所在文件、对 `InboxSourceKind` 做 switch 的位置。
 

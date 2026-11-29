@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人脈 · 人物ページ · 新风格（提案 2026-11-29）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=14"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=89">
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head">
+    <div>
+      <div class="doc-kicker">Orbit · 2026-11-29 · 人脈 › 人物ページ · 新风格提案</div>
+      <h1>人物ページ：这个人是谁、为什么要联系、上次聊到哪、下一步做什么</h1>
+      <p>名单里点一个人：Web 先开右侧抽屉（同样内容的窄版），「ページで開く」进整页；下面画整页。规矩同首页 / 人脈。示例：高橋 美咲（VC，プラン Step 3 的候选）。</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>结构（从上到下、从左到右按「先判断、再行动、再查资料」排）</h3>
+    <ol>
+      <li><b>人物头卡</b>：大头像 + 名字 + 公司·职位；一排事实标签（業界 / 出どころ / 「本人」=对方自己填的、会自动更新）；右侧 主按钮「連絡する」+「交流を記録」+ 邮件 / 电话 / 更多（編集・共有する項目・つながりを解除・削除）。</li>
+      <li><b>なぜ高橋さんか</b>：要点标签 + 一段话 + 依据（名刺 / プラン「…」/ メモ）；下面一条确认「プランの『VC・投資家』に当てはまりそうです · 当てはまる / 違う」。</li>
+      <li><b>やりとり</b>（时间线）：每条 = 方式图标 + 标题 + 一句内容 + 日期；顶部「＋ 交流を記録」（11-29：人物页唯一的记录入口，页头不再重复放）。没有记录时只一行「まだやりとりの記録はありません」+ 按钮。</li>
+      <li><b>次の一手</b>（右列最上）：一条建议 +「下書きを作成 / 予定を追加」，底部「送信はしません · 送信はあなたが行います」。</li>
+      <li><b>プロフィール</b>：力になれること / 求めていること / 会社 / 役職，每项右侧标来源（本人 / 名刺 / あなたの編集）。<b>連絡先</b>：邮件 / 电话 / LINE / WeChat，左侧统一 26px 标识（四种都用同一套单色线性图标：邮件 / 电话 / LINE 气泡 / WeChat 双气泡，不用品牌色块），右侧操作：メール（mailto）/ コピー；LINE、WeChat 只复制（已定）。<b>つながり方</b>：招待コード · 日期 + 共通の知人。</li>
+    </ol>
+  </div>
+  <div style="height:16px"></div>
+  <div class="lab n">人物ページ · 浅色</div>
+  <div class="m3 norail refined f1" id="cL" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab n">人物ページ · 深色（B+）</div>
+  <div class="m3 norail refined dkB dkB2 f1" id="cD" data-theme="dark"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈', 1], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+const html = side + `
+<section class="main3">
+  <a class="back">${I('left')}人脈</a>
+  <div class="card pf">
+    <span class="avM mc1 xl">高</span>
+    <div class="m"><h2>高橋 美咲 <span class="dots" style="font-size:9px;letter-spacing:2px">●●<em>●</em></span></h2><div class="co">青葉ベンチャーズ · パートナー（VC）</div>
+      <div class="tg"><span class="chipS">${I('building')}投資・金融</span><span class="chipS">${I('ticket')}第4回 中日创业交流会で</span><span class="chipS self">${I('check')}本人が入力 · 自動で更新</span></div></div>
+    <div class="acts"><span class="ib3">${I('mail')}</span><span class="ib3">${I('phone')}</span><span class="ib3">${I('more')}</span><span class="btnP">${I('send')}連絡する</span></div>
+  </div>
+  <div class="grid p2">
+    <div class="col">
+      <div class="card why2">
+        <div class="ch"><b>なぜ高橋さんか</b><span class="sp"></span></div>
+        <div class="pts"><span class="ptag goal">プラン Step 3</span><span class="ptag offer">SaaS 投資</span><span class="ptag ask">紹介 2</span></div>
+        <p>シリーズA の投資先を探していて、あなたのプラン「シリーズA で 3 億円を調達」の Step 3「投資家リスト」に合います。第4回の交流会で同じテーブルでした。</p>
+        <div class="basis">根拠：<span>${I('card')}名刺</span>·<span>${I('flag')}プラン「シリーズA 資金調達」</span>·<span>${I('note')}メモ「6/21 交流会」</span></div>
+        <div class="fit">${I('target')}プランの「VC・投資家」に当てはまりそうです<span class="sp"></span><span class="btn3">違う</span><span class="btn3 p">当てはまる</span></div>
+      </div>
+      <div class="card">
+        <div class="ch"><b>やりとり</b><span style="font:600 12px var(--num);color:var(--ink-3)">3</span><span class="sp"></span><span class="btn3 xs">${I('plus')}交流を記録</span></div>
+        <div class="tl">
+          <div class="ti"><span class="ic">${I('mail')}</span><div><b>メール：資料のお礼</b><p>ピッチ資料を送付。「DD は 10/20 までに」と返信あり。</p></div><span class="d">10/14</span></div>
+          <div class="ti"><span class="ic">${I('msg')}</span><div><b>オンライン面談 · 30 分</b><p>シリーズA の進め方。製造業の PoC 実績を聞かれた。次は数字を持って再面談。</p></div><span class="d">9/28</span></div>
+          <div class="ti"><span class="ic">${I('ticket')}</span><div><b>第4回 中日创业交流会で名刺交換</b><p>同じテーブル（3 番）。SaaS の投資テーマについて話した。</p></div><span class="d">6/21</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><b>プロフィール</b><span class="sp"></span><span class="btn3 xs">${I('pen')}編集</span></div>
+        <div class="kv2"><div class="l"><span>力になれること</span><span class="chipS self">本人</span></div><div class="v">シード〜シリーズA の資金調達、SaaS の事業計画レビュー</div></div>
+        <div class="kv2"><div class="l"><span>求めていること</span><span class="chipS self">本人</span></div><div class="v">製造業 × SaaS のスタートアップ</div></div>
+        <div class="kv2"><div class="l"><span>会社 · 役職</span><span class="chipS">名刺</span></div><div class="v">青葉ベンチャーズ · パートナー</div></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card nx">
+        <div class="ch"><b>次の一手</b><span class="sp"></span></div>
+        <div class="sg"><b>DD 資料を送る（10/20 まで）</b><span>面談で約束 · あと 3 日</span></div>
+        <div class="bt"><span class="btnP">${I('pen')}下書きを作成</span><span class="btnS">${I('calendar')}予定を追加</span></div>
+        <div class="ns">${I('lock')}送信はしません · 送信はあなたが行います</div>
+      </div>
+      <div class="card">
+        <div class="ch"><b>連絡先</b><span class="sp"></span></div>
+        <div class="ct"><span class="cm">${I('mail')}</span><span class="v">m.takahashi@aoba-vc.jp</span><span class="btn3 xs">メール</span><span class="btn3 xs">コピー</span></div>
+        <div class="ct"><span class="cm">${I('phone')}</span><span class="v">090-xxxx-2841</span><span class="btn3 xs">コピー</span></div>
+        <div class="ct"><span class="cm">${I('lineapp')}</span><span class="v">misaki_aoba</span><span class="btn3 xs">コピー</span></div>
+        <div class="ct"><span class="cm">${I('wechat')}</span><span class="v">misaki_tk</span><span class="btn3 xs">コピー</span></div>
+      </div>
+      <div class="card via">
+        <div class="ch"><b>つながり方</b><span class="sp"></span></div>
+        <div>招待コード K7Q-29M · 2026/6/21</div>
+        <div class="mut"><span class="avs2"><span class="avM mc2">松</span><span class="avM mc4">伊</span></span><span>共通の知人 · 松井 遥、伊藤 直子</span></div>
+      </div>
+    </div>
+  </div>
+</section>`;
+document.getElementById('cL').innerHTML = html;
+document.getElementById('cD').innerHTML = html;
+}
+</script>
+</body>
+</html>

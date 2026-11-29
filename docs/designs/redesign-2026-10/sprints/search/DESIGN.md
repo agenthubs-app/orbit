@@ -12,9 +12,9 @@
 **依据**（越往后越权威）：
 
 - **设计稿**（一律 `--extract-board` 单块抽取，不读整个文件）：
-  - `b5-me-inbox.html` **#57「⌘K · 名前」、#58「⌘K · 意味検索」、#59「⌘K · 結果なし」、#71「⌘K · 意味検索」（深色）**——这就是交接表写的 W-R07-05 / 06（R07 门禁的视图名，不是 web.html 的画板名；`web.html` 里没有 ⌘K 画板，`01-system.html` ⑬ 只有容器规格）；
-  - `b5-me-inbox.html` **#53「① 検索 · 初期」、#54「② 結果 · 名前」、#55「③ 結果 · 意味検索」、#56「④ 結果なし」**（App，phone 390×844，只有浅色）；
-  - 参考：`b11-nav-v3.html` #43「④ 会話リスト · 検索」（iOrbit 会話搜索的画法，归 R21）、`b2-events-flow.html` #10「探す · 検索输入中」（R27 已做）、`b12` W-R06-07c「Modal 560 · top」（容器）。
+  - `../../archive/2026-10-07_v1-redesign/b5-me-inbox.html` **#57「⌘K · 名前」、#58「⌘K · 意味検索」、#59「⌘K · 結果なし」、#71「⌘K · 意味検索」（深色）**——这就是交接表写的 W-R07-05 / 06（R07 门禁的视图名，不是 ../../archive/2026-10-07_v1-redesign/web.html 的画板名；`../../archive/2026-10-07_v1-redesign/web.html` 里没有 ⌘K 画板，`../../archive/2026-10-07_v1-redesign/01-system.html` ⑬ 只有容器规格）；
+  - `../../archive/2026-10-07_v1-redesign/b5-me-inbox.html` **#53「① 検索 · 初期」、#54「② 結果 · 名前」、#55「③ 結果 · 意味検索」、#56「④ 結果なし」**（App，phone 390×844，只有浅色）；
+  - 参考：`../../archive/2026-10-07_v1-redesign/b11-nav-v3.html` #43「④ 会話リスト · 検索」（iOrbit 会話搜索的画法，归 R21）、`../../archive/2026-10-07_v1-redesign/b2-events-flow.html` #10「探す · 検索输入中」（R27 已做）、`b12` W-R06-07c「Modal 560 · top」（容器）。
 - **旧方案**：R07 做的 ⌘K 只有人脈一组（`CommandPalette.tsx`，调 `/api/search/relationships`，最多 6 条）；像素盘点 W-R07-05 / 06 不通过（PA L256–274）。**以本文为准**。
 - **高于本文的**：README「用户决定」与通用规则 11 / 12 / 13；决定表 `maintenance/2026-10-12-decisions.md` §9-1（R30 的由来）、D16（⌘K 去掉隐私说明行）；交接表「R30 搜索」R30-01、U01、R20-01、G12（390 没有 ⌘K）、通用口径 G01–G26；R27 已交付的 `event-search`（[events/DESIGN.md](../events/DESIGN.md) §4.2）。
 - **已定的产品口径（不再讨论）**：

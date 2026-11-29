@@ -20,7 +20,7 @@
 
 ### 必读
 - DESIGN §2.8–2.11、§5（C8–C10、§5.3）、§8（R21 深链、R10）、§9 #1 #10–#14 #20 #21、§12。
-- 设计稿：`b4-plan-iorbit.html` A3 見直し ①–④（含 Web）、A4 配額（①②，③ ご利用プラン **不做**：Q6 隐藏付费入口）、A5 達成 ①–③（含 Web）、A6 目標切替と編集 ①–③（含 Web）；`app.html` / `web.html` 的目标下拉。
+- 设计稿：`../../archive/2026-10-07_v1-redesign/b4-plan-iorbit.html` A3 見直し ①–④（含 Web）、A4 配額（①②，③ ご利用プラン **不做**：Q6 隐藏付费入口）、A5 達成 ①–③（含 Web）、A6 目標切替と編集 ①–③（含 Web）；`../../archive/2026-10-07_v1-redesign/app.html` / `../../archive/2026-10-07_v1-redesign/web.html` 的目标下拉。
 - R23 的草稿服务（`kind: review` 复用 fix / manual-edit / confirm）、R24 的概要按钮占位。
 - 旧链接清单（第 2 条）与 R07 REVIEW M5 处理记录；`screen-ownership.md` 计划行。
 

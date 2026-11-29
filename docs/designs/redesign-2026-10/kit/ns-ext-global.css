@@ -1,0 +1,363 @@
+/* Orbit 新风格 · 扩展组件：全局浮层与全局状态（⌘K / iOrbit 二级 / 受信箱 二级 / Toast 堆叠 / 状态条 / 首页编辑）
+   2026-11-29 · 前缀 gl- · 收口时并入 ns.css。全部由组件库 token 组成：白底细边一家、颜色只在主色与状态小地方、阴影只用浮层那一档。 */
+
+/* ---------- 浮层通用修正 ---------- */
+/* 浮层头里的 × 不被「.mh span = 说明文字」规则改成块级 */
+html .m3 .mdl .mh > .ib3, html .m3 .drw .mh > .ib3 { display: grid; margin: 0; font-size: 0; }
+/* 顶部锚定的遮罩：⌘K 这类「输入即搜」的面板贴着视线上方，不在正中（对标 Linear / Raycast / Spotlight） */
+html .m3 .ovl.gl-top { place-items: start center; padding-top: 72px; }
+/* 透明遮罩：菜单 / 弹出框打开时不暗化页面（对标 Linear 菜单），点外面关闭 */
+html .m3 .ovl.gl-clear { background: transparent !important; }
+/* 破坏性确认：标题左侧 32 圆形红色图标（不新增红按钮，危险靠图标 + 文案表达） */
+html .m3 .mdl .mh > .gl-dic { width: 32px; height: 32px; border-radius: 50%; display: grid !important; place-items: center; flex: none; margin: 0 !important; box-shadow: inset 0 0 0 1px var(--line-2, rgba(255,255,255,.18)); color: var(--ink); }
+html .m3 .mdl .mh > .gl-dic svg.i { width: 16px; height: 16px; }
+html .m3 .gl-p { font-size: 14px; line-height: 22px; color: var(--ink); margin: 0; }
+html .m3 .gl-p.s { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .gl-p b { font-weight: 600; }
+
+/* ---------- ⌘K CommandPalette：顶部 680 Modal ---------- */
+html .m3 .mdl.gl-cmdk { width: 680px; }
+html .m3 .gl-qbar { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 18px; border-bottom: 1px solid var(--line); }
+html .m3 .gl-qbar > svg.i { width: 18px; height: 18px; color: var(--ink-2); flex: none; }
+html .m3 .gl-qbar .q { flex: 1; min-width: 0; font-size: 18px; line-height: 24px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .gl-qbar .q.ph { color: var(--ink-2); }
+html .m3 .gl-qbar .q i { display: inline-block; width: 1.5px; height: 20px; background: var(--acc); vertical-align: -3px; margin-left: 1px; }
+html .m3 .gl-qbar kbd, html .m3 .gl-kb kbd, html .m3 .gl-r kbd { font: 600 11px var(--num); padding: 2px 6px; border-radius: 5px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2, rgba(255,255,255,.18)); color: var(--ink-2); flex: none; }
+html .m3 .gl-ftr { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-bottom: 1px solid var(--line); }
+html .m3 .gl-ftr .seg3 > span { font-size: 12px; }
+html .m3 .gl-ftr .lb { margin-left: auto; font-size: 12px; color: var(--ink-2); }
+html .m3 .gl-res { padding: 6px 8px 8px; max-height: 470px; overflow: hidden; display: grid; align-content: start; }
+html .m3 .gl-g { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; font-size: 12px; color: var(--ink-2); }
+html .m3 .gl-g .sp { flex: 1; }
+html .m3 .gl-r { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; border-radius: 8px; box-sizing: border-box; cursor: pointer; }
+html .m3 .gl-r.s1 { min-height: 40px; }
+html .m3 .gl-r:hover { background: var(--well); }
+html .m3 .gl-r.on { background: var(--acc-soft); }
+html .m3[data-theme="dark"] .gl-r:hover { background: var(--d2); }
+html .m3[data-theme="dark"] .gl-r.on { background: color-mix(in oklab, var(--acc) 18%, transparent); }
+html .m3 .gl-r .tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
+html .m3 .gl-r .tx b { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .gl-r .tx b.n { font-weight: 400; }
+html .m3 .gl-r .tx span { font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .gl-r .rs { font-size: 12px; color: var(--ink-2); white-space: nowrap; flex: none; }
+html .m3 .gl-r > svg.i { width: 14px; height: 14px; color: var(--ink-2); flex: none; }
+html .m3 .gl-hl { font-style: normal; color: var(--acc-ink); }
+html .m3[data-theme="dark"] .gl-hl { color: var(--acc); }
+/* 关联圆（24）：活动 / 对话 / 命令 / 记录的图标，和头像 24 同位同大 */
+html .m3 .gl-ico { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2, rgba(255,255,255,.18)); color: var(--ink-2); }
+html .m3 .gl-ico svg.i { width: 13px; height: 13px; }
+html .m3 .gl-ico.acc { color: var(--acc-ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--acc) 40%, transparent); }
+html .m3[data-theme="dark"] .gl-ico { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+html .m3[data-theme="dark"] .gl-ico.acc { color: var(--acc); }
+/* 意味検索のひとこと：主色小图标 + 12 灰字（一处粗体 = 人数） */
+html .m3 .gl-sem { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; font-size: 12px; color: var(--ink-2); }
+html .m3 .gl-sem svg.i { width: 13px; height: 13px; color: var(--acc); }
+html .m3 .gl-sem b { font-weight: 600; color: var(--ink); }
+/* 键盘提示行（面板脚） */
+html .m3 .gl-kb { display: flex; align-items: center; gap: 14px; width: 100%; font-size: 12px; color: var(--ink-2); }
+html .m3 .gl-kb > span { display: inline-flex; align-items: center; gap: 4px; }
+html .m3 .gl-kb .sp { flex: 1; }
+html .m3 .gl-kb .on2 { display: inline-flex; align-items: center; gap: 5px; }
+html .m3 .gl-kb .on2 i { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+html .m3 .gl-emp { display: grid; justify-items: center; padding: 22px 0 10px; }
+html .m3 .gl-bone { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 10px; }
+html .m3 .gl-bone .bone { flex: none; }
+
+/* ---------- iOrbit 二级 ---------- */
+/* 会话行：悬停 = 浅底 + 时间换成「…」（产品：行右侧 操作 按钮） */
+html .m3 .cvr.gl-hov { background: var(--well); }
+html .m3[data-theme="dark"] .cvr.gl-hov { background: var(--d2); }
+html .m3 .cvr .ib3.xs { box-shadow: none; background: transparent; color: var(--ink-2); flex: none; }
+html .m3 .cvr.gl-hov .ib3.xs { background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2, rgba(255,255,255,.18)); }
+html .m3[data-theme="dark"] .cvr.gl-hov .ib3.xs { background: var(--d1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+/* 名前を変更：行就地变输入框 + XS 保存 */
+html .m3 .gl-ren { display: flex; align-items: center; gap: 8px; height: 48px; margin: 0 -8px; }
+html .m3 .gl-ren .inp { flex: 1; min-width: 0; min-height: 34px; }
+/* 页面文脈：一行白底细边，左说明右开关（产品 contextCard） */
+html .m3 .gl-ctx { display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin-bottom: 8px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-2, rgba(255,255,255,.18)); }
+html .m3 .gl-ctx > svg.i { width: 15px; height: 15px; color: var(--acc-ink); flex: none; }
+html .m3 .gl-ctx .tx { flex: 1; min-width: 0; }
+html .m3 .gl-ctx .tx b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .gl-ctx .tx span { display: block; font-size: 12px; color: var(--ink-2); }
+html .m3[data-theme="dark"] .gl-ctx { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+html .m3[data-theme="dark"] .gl-ctx > svg.i { color: var(--acc); }
+/* 输入条里已经输入的文字（不是占位） */
+html .m3 .cmpz .ta.gl-typed { color: var(--ink); }
+html .m3 .cmpz .ta.gl-typed i { display: inline-block; width: 1.5px; height: 18px; background: var(--acc); vertical-align: -3px; margin-left: 1px; }
+/* 停用：输入条、按钮（额度用完 / iOrbit 停止时） */
+html .m3 .gl-off { opacity: .45; pointer-events: none; }
+/* 选んだ記録：输入条上方一排小控件（白底细边 24 高 + 种类圆点 + ×） */
+html .m3 .gl-refs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+html .m3 .gl-refs .lb { font-size: 12px; color: var(--ink-2); margin-right: 2px; }
+html .m3 .gl-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 4px 0 8px; border-radius: 6px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2, rgba(255,255,255,.18)); font-size: 12px; color: var(--ink); }
+html .m3 .gl-chip em { font-style: normal; color: var(--ink-2); }
+html .m3 .gl-chip .ib3.xs { width: 18px !important; height: 18px !important; box-shadow: none; background: transparent; color: var(--ink-2); }
+html .m3 .gl-chip .ib3.xs svg.i { width: 11px; height: 11px; }
+html .m3[data-theme="dark"] .gl-chip { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+/* 文脈を追加（参照ピッカー）：输入条上方的弹出框 560 */
+html .m3 .pop.gl-ref { width: 560px; padding: 0; overflow: hidden; }
+html .m3 .gl-ref .hd { padding: 12px 12px 8px; display: grid; gap: 8px; }
+html .m3 .gl-ref .hd .inp { min-height: 36px; }
+html .m3 .gl-ref .hd .seg3 > span { font-size: 12px; padding: 0 9px; }
+html .m3 .gl-ref .rb { padding: 0 6px 6px; display: grid; }
+html .m3 .gl-ref .gl-r { min-height: 44px; }
+html .m3 .gl-ref .gl-r .ptag { flex: none; }
+html .m3 .gl-ref .ck { width: 16px; height: 16px; border-radius: 4px; flex: none; box-shadow: inset 0 0 0 1.5px var(--line-2, rgba(255,255,255,.18)); display: grid; place-items: center; }
+html .m3 .gl-ref .ck.on { background: var(--acc); box-shadow: none; }
+html .m3 .gl-ref .ck.on svg.i { width: 11px; height: 11px; color: #fff; stroke-width: 3; }
+html .m3 .gl-ref .ft { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-top: 1px solid var(--line); background: var(--well); font-size: 12px; color: var(--ink-2); }
+html .m3 .gl-ref .ft .sp { flex: 1; }
+html .m3[data-theme="dark"] .gl-ref .ft { background: var(--d2); }
+html .m3 .gl-note { display: flex; align-items: flex-start; gap: 6px; padding: 10px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .gl-note svg.i { width: 13px; height: 13px; flex: none; margin-top: 2px; }
+/* 根拠：AttachmentCard 的条目左侧用 24 关联圆 */
+html .m3 .ati .gl-ico { margin: 0; }
+/* 以前のメッセージを読み込む：对话顶部居中一个 XS 按钮 */
+html .m3 .gl-older { display: flex; justify-content: center; }
+html .m3 .io .q.gl-past .bt, html .m3 .io .gl-past .concl { color: var(--ink); }
+/* 停用说明（iOrbit 暂停）：横幅里两行 */
+html .m3 .bnr .gl-t2 { flex: 1; min-width: 0; display: grid; gap: 2px; }
+html .m3 .bnr .gl-t2 b { font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .bnr .gl-t2 span { font-size: 12px; color: var(--ink-2); }
+html .m3 .bnr.gl-mute > svg.i { color: var(--ink-2); }
+/* 额度：页头小控件里的状态点（用完 = 红） */
+html .m3 .pill .gl-qd { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); flex: none; }
+html .m3 .pill .gl-qd.out { background: var(--ink); }
+/* 额度内訳：弹出框里的一行 = 名称 + 数 + 细条 */
+html .m3 .pop.gl-quota { width: 340px; padding: 14px 16px 12px; }
+html .m3 .gl-quota .hd b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .gl-quota .hd span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+html .m3 .gl-mtr { padding: 10px 0 0; margin-top: 10px; border-top: 1px solid var(--line); }
+html .m3 .gl-mtr .r { display: flex; align-items: baseline; gap: 8px; font-size: 14px; color: var(--ink); }
+html .m3 .gl-mtr .r em { margin-left: auto; font: 400 12px var(--num); font-style: normal; color: var(--ink-2); }
+html .m3 .gl-mtr .r em b { font-weight: 600; color: var(--ink); }
+html .m3 .gl-mtr .gl-mb { height: 6px; border-radius: 3px; background: var(--well); margin: 6px 0 2px; overflow: hidden; }
+html .m3 .gl-mtr .gl-mb > span { display: block; height: 100%; border-radius: 3px; background: var(--acc); }
+html .m3 .gl-mtr .gl-mb > span.out { background: var(--ink); }
+html .m3 .gl-mtr .s { font-size: 12px; color: var(--ink-2); }
+html .m3[data-theme="dark"] .gl-mtr .gl-mb { background: var(--d2); }
+
+/* ---------- 受信箱 二级 ---------- */
+/* 设置行：左 28 圆形图标 + 标题 / 一句 + 右控件（开关 / 分段） */
+html .m3 .gl-srow { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 0; border-top: 1px solid var(--line); }
+html .m3 .gl-srow:first-of-type { border-top: 0; }
+html .m3 .gl-srow .gl-ico { width: 28px; height: 28px; }
+html .m3 .gl-srow .gl-ico svg.i { width: 14px; height: 14px; }
+html .m3 .gl-srow .tx { flex: 1; min-width: 0; }
+html .m3 .gl-srow .tx b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .gl-srow .tx span { display: block; font-size: 12px; color: var(--ink-2); line-height: 18px; }
+html .m3 .gl-srow .seg3 > span { font-size: 12px; }
+html .m3 .gl-grp { display: grid; }
+html .m3 .gl-tim { display: flex; align-items: flex-end; gap: 10px; }
+html .m3 .gl-tim .fld { width: 120px; }
+html .m3 .gl-tim .inp { font-family: var(--num); }
+/* 弹出框里的一行开关（スレッドの通知） */
+html .m3 .pop.gl-tpop { width: 300px; padding: 12px 14px; }
+html .m3 .gl-tpop .r { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink); }
+html .m3 .gl-tpop .r svg.i { width: 15px; height: 15px; color: var(--ink-2); }
+html .m3 .gl-tpop .r .sp { flex: 1; }
+html .m3 .gl-tpop p { font-size: 12px; line-height: 18px; color: var(--ink-2); margin: 6px 0 0 25px; }
+html .m3 .ib3.xs.gl-on { box-shadow: inset 0 0 0 1.5px var(--acc) !important; color: var(--acc-ink); }
+/* 宛先：输入框里的人（头像 24 + 名字 + 所属） */
+html .m3 .inp .gl-to { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 4px 0 2px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line-2, rgba(255,255,255,.18)); font-size: 14px; color: var(--ink); }
+html .m3 .inp .gl-to em { font-style: normal; font-size: 12px; color: var(--ink-2); }
+html .m3 .inp .gl-to .avM { width: 24px; height: 24px; font-size: 11px; }
+html .m3 .fld > label .gl-lr { margin-left: auto; }
+html .m3 .tarea.gl-body { min-height: 150px; }
+/* 发送失败的气泡：气泡下一行红字 + XS 按钮 */
+html .m3 .msgs .bb .gl-fail { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--bad); }
+html .m3 .msgs .bb .gl-fail svg.i { width: 13px; height: 13px; }
+/* 说明弹窗里的三条（图标 + 一句） */
+html .m3 .gl-li { display: flex; align-items: flex-start; gap: 12px; }
+html .m3 .gl-li .gl-ico { width: 28px; height: 28px; }
+html .m3 .gl-li .gl-ico svg.i { width: 14px; height: 14px; }
+html .m3 .gl-li b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .gl-li span:not(.gl-ico) { display: block; font-size: 12px; line-height: 18px; color: var(--ink-2); margin-top: 2px; }
+/* 通知の参照元：原文抜粋（左细线引用） */
+html .m3 .gl-quote { margin: 4px 0 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--line-2, rgba(255,255,255,.18)); font-size: 14px; line-height: 24px; color: var(--ink); }
+html .m3 .gl-quote mark { background: var(--acc-soft); color: var(--ink); border-radius: 3px; padding: 0 2px; }
+html .m3[data-theme="dark"] .gl-quote mark { background: color-mix(in oklab, var(--acc) 22%, transparent); }
+
+/* ---------- Toast 堆叠（最多 3 条，新的在下）---------- */
+html .m3 .gl-tsts { position: absolute; left: calc(84px + (100% - 84px) / 2); bottom: 24px; transform: translateX(-50%); z-index: 30; display: grid; justify-items: center; gap: 8px; }
+html .m3 .gl-tsts .tst { position: static; transform: none; }
+html .m3 .tst .gl-ts { display: grid; gap: 1px; padding: 4px 0; }
+html .m3 .tst.gl-2l { height: auto; min-height: 40px; }
+html .m3 .tst .gl-ts small { font-size: 12px; color: rgba(255,255,255,.66); }
+html .m3 .tst svg.i.gl-bad { color: #FF9C8F; }
+html .m3 .tst svg.i.gl-inf { color: rgba(255,255,255,.8); }
+html .m3 .tst .gl-tx { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; color: rgba(255,255,255,.66); cursor: pointer; }
+html .m3 .tst .gl-tx svg.i { width: 13px; height: 13px; color: rgba(255,255,255,.66); }
+html .m3 .tst .gl-sep { width: 1px; height: 18px; background: rgba(255,255,255,.16); }
+html .m3[data-theme="dark"] .tst { background: var(--d3); box-shadow: 0 0 0 1px rgba(255,255,255,.10); }
+
+/* ---------- 状态条（オフライン / 同期しました / サンプル / 新しいバージョン）：主区底部居中，常驻 ---------- */
+html .m3 .gl-sbar { position: absolute; left: calc(84px + (100% - 84px) / 2); bottom: 24px; transform: translateX(-50%); z-index: 28; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--line-2, rgba(255,255,255,.18)), 0 12px 32px -12px color-mix(in oklab, var(--sh, #202024) 40%, transparent) !important; }
+html .m3[data-theme="dark"] .gl-sbar { background: var(--d1) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14) !important; }
+html .m3 .gl-sbar .pill { margin-left: 2px; }
+html .m3 .gl-sbar .gl-sep2 { width: 1px; height: 18px; background: var(--line); }
+
+/* ---------- 整页状态（404 / 渲染失败 / 读み込み失敗）：卡内居中 ---------- */
+html .m3 .card.gl-full { min-height: 520px; display: grid; place-items: center; }
+html .m3 .card.gl-mid { min-height: 360px; display: grid; place-items: center; }
+html .m3 .none2 .acts2 { justify-content: center; margin-top: 6px; }
+html .m3 .none2 .acts2 .btn3 { margin-top: 0; }
+html .m3 .none2 > svg.i.gl-bad { color: var(--ink); }
+html .m3 .none2 .gl-big { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
+/* 骨架：一行 = 头像圆 + 两条 */
+html .m3 .gl-sk { display: flex; align-items: center; gap: 12px; height: 64px; border-top: 1px solid var(--line); }
+html .m3 .gl-sk:first-child { border-top: 0; }
+html .m3 .gl-sk .tx { flex: 1; display: grid; gap: 8px; }
+html .m3 .gl-skc { display: grid; gap: 10px; }
+html .m3[data-theme="dark"] .bone { background: var(--d2); }
+html .m3 .gl-slow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; color: var(--ink-2); }
+html .m3 .gl-slow .sp { flex: 1; }
+html .m3 .gl-slow .spin.s { flex: none; }
+
+/* ---------- 首页 · 編集モード ---------- */
+/* 编辑中的卡：虚线外框（灰）+ 标题行左侧拖动把手、右侧「ホームから外す」；卡内内容照常显示 */
+html .m3 .card.gl-ed { box-shadow: none !important; outline: 1.5px dashed var(--line-2, rgba(255,255,255,.18)); outline-offset: -1px; cursor: grab; }
+html .m3[data-theme="dark"] .card.gl-ed { outline-color: rgba(255,255,255,.22); }
+html .m3 .card.gl-ed > .ch .gl-grip { width: 14px; height: 14px; color: var(--ink-2); margin-right: 2px; flex: none; }
+html .m3 .card.gl-ed.gl-drag { outline: 2px solid var(--acc); outline-offset: -2px; cursor: grabbing; }  /* 拖动中：主色实线（卡片阴影仍只有一档） */
+html .m3 .card.gl-ed > :not(.ch) { pointer-events: none; }
+html .m3 .card.kpis.gl-lock { position: relative; }
+html .m3 .drop.gl-slot { padding: 22px 20px; }
+html .m3 .drop.gl-slot .btn3 { color: var(--ink); font-size: 14px; }
+html .m3 .drop.gl-slot.gl-tgt { border-color: var(--acc); background: var(--acc-soft); }
+html .m3[data-theme="dark"] .drop.gl-slot.gl-tgt { background: color-mix(in oklab, var(--acc) 14%, transparent); }
+/* 组件库（抽屉里的一项）：选择卡 + 右侧 XS 追加 / 追加済み */
+html .m3 .ocard.gl-w { align-items: center; cursor: default; }
+html .m3 .ocard.gl-w > div { flex: 1; min-width: 0; }
+html .m3 .ocard .btn3 { display: inline-flex; margin: 0; flex: none; }
+html .m3 .ocard .gl-done { display: inline-flex !important; align-items: center; gap: 4px; margin: 0 !important; font-size: 12px; font-weight: 600; color: var(--acc-ink) !important; flex: none; }
+html .m3 .ocard .gl-done svg.i { width: 12px; height: 12px; stroke-width: 2.6; }
+html .m3[data-theme="dark"] .ocard .gl-done { color: var(--acc) !important; }
+html .m3[data-theme="dark"] .ocard { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+/* 根拠：AttachmentCard 里展开的第二段（细线分开，标题用分区小标题） */
+html .m3 .att .ab.gl-why { border-top: 1px solid var(--line); padding: 2px 14px 4px; }
+html .m3 .att .ab.gl-why .sect { margin: 8px 0 0; }
+html .m3 .att .ab.gl-why .ati { min-height: 48px; }
+/* 修正（收口时并入 ns.css 受信箱段）：通知行的 36 圆形图标被「.crow .nm span」规则改成块级，图标跑到左上角 —— 恢复居中 */
+html .m3 .crow .nm > .nic { display: grid !important; place-items: center; }
+/* 二级页只有页名（没有主数字）时，页头不占一级页的 82 高：‹ 上一级 → 页名 → 16 → 内容 */
+html .m3 .main3 > .back + .phd:not(:has(.r2)) { height: auto; }
+/* 横幅放进窄栏时：按钮不被挤成竖排，文字自己换行 */
+html .m3 .bnr > .btn3 { flex: none; }
+/* 浮层脚：按钮不折行、不被说明挤窄（说明可以换行） */
+html .m3 .mf > .btn3 { flex: none; white-space: nowrap; }
+/* 常驻状态条出现时，主区底部留出它的高度，最后一行内容不被盖住 */
+html .m3:has(> .gl-sbar) > .main3 { padding-bottom: 88px; }
+/* 骨架块放在灰色页面底上（页头）时深一档，不然看不见 */
+html .m3 .phd .bone { background: color-mix(in oklab, var(--ink) 8%, transparent); }
+/* 深色里 --line-2 没有定义（kit 的 .drop 虚线因此消失）：空位的虚线在深色里补一个值 */
+html .m3[data-theme="dark"] .drop.gl-slot:not(.gl-tgt) { border: 1.5px dashed rgba(255,255,255,.22); }
+/* 11-29 入口审计：受信箱 › メッセージ 工具条右侧「メッセージについて ›」（说明弹窗的唯一入口；产品里是右栏常驻说明） */
+html .m3 .tb a.gl-about { margin-left: auto; display: inline-flex; align-items: center; gap: 2px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+html .m3 .tb a.gl-about svg.i { width: 12px; height: 12px; }
+
+/* =====================================================================
+   gl3-：11-29 二级「不平淡」手法铺到全局浮层 / iOrbit / 受信箱 二级（NEW-STYLE-SPEC §五）
+   只用 主色深浅 + 灰；字号 12/14/18/22，字重 400/600。
+   ===================================================================== */
+/* ⌘K 意味検索：一致 / 関連 的分段条（主色 / 主色浅），放在那一句右端，不再写数字 */
+html .m3 .gl-sem .gl3-split { display: flex; gap: 2px; width: 96px; height: 6px; margin-left: auto; border-radius: 3px; overflow: hidden; flex: none; }
+html .m3 .gl3-split i { display: block; height: 100%; background: var(--acc); }
+html .m3 .gl3-split i.r { background: var(--acc-2); }
+/* 头像叠（24）：上下文行 / 列表行里的依据小图 */
+html .m3 .gl3-stk { display: inline-flex; flex: none; }
+html .m3 .gl3-stk .avM { width: 24px; height: 24px; font-size: 12px; box-shadow: 0 0 0 2px var(--card), inset 0 0 0 1px var(--line-2, var(--line)) !important; }
+html .m3 .gl3-stk .avM + .avM { margin-left: -6px; }
+html .m3[data-theme="dark"] .gl3-stk .avM { box-shadow: 0 0 0 2px var(--d1), inset 0 0 0 1px rgba(255,255,255,.14) !important; }
+/* 弹窗 / 弹出框 / 详情顶部的对象预览：浅底一块 = 头像或图标 + 名字 14/600 + 一行 12 */
+html .m3 .gl3-obj { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin: 0 0 12px; border-radius: 10px; background: var(--well); }
+html .m3 .gl3-obj .tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
+html .m3 .gl3-obj .tx b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .gl3-obj .tx span { display: block; font-size: 12px; line-height: 18px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+html .m3 .gl3-obj > .avM { width: 36px; height: 36px; font-size: 14px; flex: none; }
+html .m3 .gl3-obj > .gl-ico { width: 36px; height: 36px; }
+html .m3 .gl3-obj > .gl-ico svg.i { width: 16px; height: 16px; }
+html .m3[data-theme="dark"] .gl3-obj { background: var(--d2); }
+html .m3 .pop.gl-tpop .gl3-obj { margin: -2px -4px 10px; }
+/* 生成中：一行状态 + 四段进度（产品 THINKING_PHASES 四段轮换）+ 一句 */
+html .m3 .prog.gl3-prog { height: auto; padding: 12px 14px; }
+html .m3 .gl3-pt { flex: 1; min-width: 0; display: grid; gap: 8px; }
+html .m3 .gl3-pt .r { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+html .m3 .gl3-pt .r .sp { flex: 1; }
+html .m3 .gl3-ph { display: flex; gap: 4px; }
+html .m3 .gl3-ph i { flex: 1; height: 6px; border-radius: 3px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+html .m3 .gl3-ph i.d { background: var(--acc); box-shadow: none; }
+html .m3 .gl3-ph i.n { background: var(--acc-soft); box-shadow: inset 0 0 0 1.5px var(--acc); }
+html .m3[data-theme="dark"] .gl3-ph i { background: var(--d1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+html .m3[data-theme="dark"] .gl3-ph i.d { background: var(--acc); box-shadow: none; }
+html .m3[data-theme="dark"] .gl3-ph i.n { background: color-mix(in oklab, var(--acc) 22%, transparent); box-shadow: inset 0 0 0 1.5px var(--acc); }
+/* 根拠の時間軸：按日期比例的三点（11/05 → 11/20 → 今日），今日 = 主色 */
+html .m3 .gl3-tl { position: relative; height: 52px; margin: 10px 2px 2px; }
+html .m3 .gl3-tl .pt:nth-child(2) { transform: none; justify-items: start; }
+html .m3 .gl3-tl .pt:last-child { transform: translateX(-100%); justify-items: end; }
+html .m3 .gl3-tl .ln { position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--line); }
+html .m3 .gl3-tl .pt { position: absolute; top: 0; display: grid; justify-items: center; gap: 2px; transform: translateX(-50%); }
+html .m3 .gl3-tl .pt i { width: 12px; height: 12px; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 2px var(--acc-2); }
+html .m3 .gl3-tl .pt.n i { background: var(--acc); box-shadow: none; }
+html .m3 .gl3-tl .pt time { font: 400 12px/18px var(--num); color: var(--ink-2); white-space: nowrap; }
+html .m3 .gl3-tl .pt.n time { color: var(--ink); font-weight: 600; }
+html .m3 .gl3-tl .pt span { font-size: 12px; line-height: 16px; color: var(--ink-2); white-space: nowrap; }
+html .m3[data-theme="dark"] .gl3-tl .pt i { background: var(--d1); }
+html .m3[data-theme="dark"] .gl3-tl .pt.n i { background: var(--acc); }
+/* 实行结果小段（每条一格）：完了 = 主色；保存できず = 灰细边 */
+html .m3 .gl3-pips { display: inline-flex; gap: 3px; margin-right: 8px; flex: none; }
+html .m3 .gl3-pips i { width: 16px; height: 6px; border-radius: 3px; background: var(--acc); }
+html .m3 .gl3-pips i.x { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); }
+/* 空列表：3 行淡色サンプル示例行（不可点）+ 一句 */
+html .m3 .gl3-smph { display: flex; align-items: center; gap: 8px; height: 31px; font-size: 12px; color: var(--ink-2); }
+html .m3 .gl3-smp { opacity: .45; pointer-events: none; }
+/* 二级页对象头卡（通知の参照元）：56 图标块 + 小标题 12/600 主色 + 名字 22 + Tag / 下排关键数字 18 */
+html .m3 .card.gl3-hd { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 16px; padding: 16px 18px; margin: 0 0 14px; }
+html .m3 .gl3-hd > .gl3-big { width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc-ink); }
+html .m3 .gl3-hd > .gl3-big svg.i { width: 24px; height: 24px; }
+html .m3[data-theme="dark"] .gl3-hd > .gl3-big { background: color-mix(in oklab, var(--acc) 18%, transparent); color: var(--acc); }
+html .m3 .gl3-hd > .id { display: grid; gap: 2px; align-content: center; min-width: 0; }
+html .m3 .gl3-hd > .id .k { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--acc-ink); }
+html .m3[data-theme="dark"] .gl3-hd > .id .k { color: var(--acc); }
+html .m3 .gl3-hd > .id .t { display: flex; align-items: center; gap: 10px; }
+html .m3 .gl3-hd > .id h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+html .m3 .gl3-hd > .id > span { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .gl3-hd > a.go { align-self: start; display: inline-flex; align-items: center; gap: 2px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+html .m3 .gl3-hd > a.go svg.i { width: 12px; height: 12px; }
+html .m3 .gl3-hd > .nums { grid-column: 2 / 4; display: flex; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+html .m3 .gl3-hd > .nums > div { display: grid; gap: 2px; padding: 0 28px; position: relative; }
+html .m3 .gl3-hd > .nums > div:first-child { padding-left: 0; }
+html .m3 .gl3-hd > .nums > div + div::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: var(--line); }
+html .m3 .gl3-hd > .nums span { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3 .gl3-hd > .nums b { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+html .m3 .gl3-hd > .nums b small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-left: 3px; }
+/* 通知里指向的活动：真实封面缩略 + 名字 + 一行 */
+html .m3 .gl3-tt { margin-bottom: 10px !important; }
+html .m3 .gl3-ev { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); margin-bottom: 12px; }
+html .m3 .gl3-ev .cv { width: 72px; height: 48px; border-radius: 8px; flex: none; background: center / cover no-repeat var(--well); }
+html .m3 .gl3-ev .m { min-width: 0; display: grid; gap: 2px; }
+html .m3 .gl3-ev .m b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+html .m3 .gl3-ev .m span { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+html .m3[data-theme="dark"] .gl3-ev { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+/* 设定抽屉的区块头：主色 12/600 小标题 + 一句 12（右侧可放该区开关） */
+html .m3 .gl3-sh { display: flex; align-items: center; gap: 10px; min-height: 24px; margin: 18px 0 6px; }
+html .m3 .mb > .gl3-sh:first-child { margin-top: 0; }
+html .m3 .gl3-sh > b { font-size: 12px; line-height: 18px; font-weight: 600; color: var(--acc-ink); flex: none; }
+html .m3[data-theme="dark"] .gl3-sh > b { color: var(--acc); }
+html .m3 .gl3-sh > span:not(.sw) { font-size: 12px; line-height: 18px; color: var(--ink-2); min-width: 0; }
+html .m3 .gl3-sh > .sp { flex: 1; }
+/* 静かな時間帯の 24 時間帯：0–24 横条，静かな时段 = 主色 */
+html .m3 .gl3-q24 { margin: 2px 0 12px; }
+html .m3 .gl3-q24 .gl3-qb { position: relative; height: 10px; border-radius: 5px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+html .m3 .gl3-q24 .gl3-qb i { position: absolute; top: 0; bottom: 0; background: var(--acc); }
+html .m3 .gl3-q24 .tk { display: flex; justify-content: space-between; margin-top: 4px; font: 400 12px/18px var(--num); color: var(--ink-2); }
+html .m3[data-theme="dark"] .gl3-q24 .gl3-qb { background: var(--d2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); }
+/* 组件库抽屉：每项左侧一张小卡缩略（图标 + 三条线），过去のイベント = 封面块 */
+html .m3 .ocard > .gl3-th { width: 56px; height: 44px; flex: none; box-sizing: border-box; padding: 6px 7px; border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); display: grid; grid-template-rows: 14px repeat(3, 4px); gap: 3px; font-style: normal; }
+html .m3 .ocard > .gl3-th svg.i { width: 12px; height: 12px; color: var(--acc-ink); }
+html .m3 .ocard > .gl3-th u { display: block; height: 4px; border-radius: 2px; background: var(--bar); text-decoration: none; }
+html .m3 .ocard > .gl3-th u:nth-of-type(2) { width: 80%; }
+html .m3 .ocard > .gl3-th u:nth-of-type(3) { width: 55%; }
+html .m3 .ocard > .gl3-th.cv u:first-of-type { background: var(--acc-2); }
+html .m3[data-theme="dark"] .ocard > .gl3-th { background: var(--d2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+html .m3[data-theme="dark"] .ocard > .gl3-th svg.i { color: var(--acc); }

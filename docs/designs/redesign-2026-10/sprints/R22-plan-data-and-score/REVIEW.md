@@ -2,7 +2,7 @@
 
 **复核人：** 独立 AI 复核会话（没有参与写作），2026-10-10。
 **对象：** `0bc931f4`（契约 + 计分纯函数 + 演示世界）与 `32015a18`（迁移、`PlanV2Service`、路由、旧计划守卫、合并读取、种子、REPORT），在 `redesign` HEAD `32015a18` 上复核。
-**依据：** PLANNER（修订 1，SC-R22-01～09 与必需证据子表）、GOAL、`plan-v2.2/DESIGN.md`（版本 2，§3 / §4 / §5.3 / §8 / §9）、`sprints/README.md` 通用规则 1–10。REPORT 只当线索用：下面每条结论都是复核人重跑测试、重读代码，或在 scratchpad 里写临时探针（连本机 `orbit_test` 的随机 schema，用完即删）验证得出的。
+**依据：** PLANNER（修订 1，SC-R22-01～09 与必需证据子表）、GOAL、`plan-v2.2/DESIGN.md`（版本 2，§3 / §4 / §5.3 / §8 / §9）、`../../sprints/README.md` 通用规则 1–10。REPORT 只当线索用：下面每条结论都是复核人重跑测试、重读代码，或在 scratchpad 里写临时探针（连本机 `orbit_test` 的随机 schema，用完即删）验证得出的。
 **没有做的事：** 没连 Neon 或任何云端库，没部署，没调用付费 AI，没跑种子脚本（它会在 `orbit_test` 的默认 schema 留下数据），没跑两端全量测试。
 
 ## 结论：有条件通过

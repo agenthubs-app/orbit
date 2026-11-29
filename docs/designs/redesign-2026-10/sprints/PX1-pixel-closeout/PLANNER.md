@@ -24,7 +24,7 @@
 
 **不许碰，写交还：**
 
-- A 线：Web `orbit-2026/ui/**`、App `src/components/ui/**`、`shared/design/tokens.json`、`kit/**`、`scripts/visual/{compare-redesign*.mjs,redesign-pixel-lib.mjs,contrast-substitutions.json}`。左侧 Web Drawer / App FullDrawer、Toast 绝对 `undoUntil` 与缺 token 的请求给 A/R32；不在 R21 页用局部 CSS 假造第二套组件，也不把 §52 的特定组件例外挪到整页。
+- A 线：Web `orbit-2026/ui/**`、App `src/components/ui/**`、`shared/design/tokens.json`、`../../kit/**`、`scripts/visual/{compare-redesign*.mjs,redesign-pixel-lib.mjs,contrast-substitutions.json}`。左侧 Web Drawer / App FullDrawer、Toast 绝对 `undoUntil` 与缺 token 的请求给 A/R32；不在 R21 页用局部 CSS 假造第二套组件，也不把 §52 的特定组件例外挪到整页。
 - D 线：Web `orbit-2026/shell/**`、Task/首页；App `src/components/{AppScreen,ShellTopBar,OrbitTabBar,TabPageBar}.tsx` 和导航映射。PX1 新 App 屏或重建页面仍传 `AppScreen inset="kit"`，不修改壳内部；壳自身差异给 D。
 - B/C/甲其他功能：R12 加人、R15 邀请、R16 导入、R30 搜索、R13 inbox、R18 账户、计划页内部、共享权限/同步底座与生产迁移；这些只重比并给所属线交还。R11a / R11b 原属 B，**本轮仅上述明确列出的 R11a/b 页面和 fixture 由 E 修**，不覆盖 B 线未提交工作。
 - README、HANDOFF、DEFERRED-A、决定表、screen-ownership、Bridge 根台账由主会话/协调者改；本轮把逐条更新内容写 REPORT。不清空原有归因、不改画板让门禁变绿，不改 Web/App 全局样式或演示世界其他域。
@@ -90,7 +90,7 @@
 | R21 Web **6**：W-R21-03 / R01 / R02 / R03 / R04 / R05 | `web-R21.json`：b4 #37、b8 #9/#10/#11/#12/#18；重点逐带对照 R21 REPORT 的起始标题/建议、实体卡/计划提示、composer/页脚，以及 1024/390 左抽屉 | 本人 fixture 与板状态一致；`--style-diff` 先定位页面几何，`--only` 迭代；左抽屉需 A 组件时该视图标未过，其余差继续修。 |
 | R21 App **5**：A-R21-03 / 04 / 13 / 14 / N01 | `app-R21.json`：b4 #34/#38/#56/#57、b11 #41；浅深起始/历史与新全屏头；核对 16e 系统外壳、文字/卡片/输入和 FullDrawer 方向 | 真原生截图与同一 actor 会话；不以 QA 文字差放行卡片/抽屉差；若 A 左侧变体未到，历史两图保持未过并附裁剪、交还。 |
 
-**五项预检逐屏写证据：** ① 同板数字和状态自洽；② 每个画面元素的数据/动作来源或已代定缺项；③ token 缺口与近似值、真实 computed style；④ 所用组件与 kit/01-system、宽度/主题及系统外壳；⑤ fixture 的人名长度/人数/日期/中途态及进入步骤。已有 R11a/b/R21 的 `preflight-*.md` 是输入，**不当作 PX1 已完成预检**。先重列画板标题/序号，再在 ORICO 写 PX1 预检；如果 suite 的 `board-index` 漂移，按标题核实后最小修清单，不能拿错板跑出假 PASS。Web 完整页面含壳，App 只用模拟器；没有原板的组合明示「设计稿无，附截图，不进门禁」。
+**五项预检逐屏写证据：** ① 同板数字和状态自洽；② 每个画面元素的数据/动作来源或已代定缺项；③ token 缺口与近似值、真实 computed style；④ 所用组件与 ../../kit/01-system、宽度/主题及系统外壳；⑤ fixture 的人名长度/人数/日期/中途态及进入步骤。已有 R11a/b/R21 的 `preflight-*.md` 是输入，**不当作 PX1 已完成预检**。先重列画板标题/序号，再在 ORICO 写 PX1 预检；如果 suite 的 `board-index` 漂移，按标题核实后最小修清单，不能拿错板跑出假 PASS。Web 完整页面含壳，App 只用模拟器；没有原板的组合明示「设计稿无，附截图，不进门禁」。
 
 **归因协议：** 每个视图键（含宽度/主题）在 `attribution-redesign-*` 中逐条写超阈带编号、类别、裁剪图路径和具体理由。`[data]` 仅限文字/数值样本，须有对应字段和同构布局；`[raster]` 仅限核图后的字形/折行 1–3px、dx/dy ≤3px 且颜色不超阈；`[contrast]` 指明清单中的颜色替换。元素缺失、顺序、位置、尺寸、抽屉方向、非清单颜色不归因。Web/App raw 均写到总表但只作参考。每图最多三轮；失败保留 summary/triptych/crop 和未归因带，不能写 done。复核抽查至少 20% 已通过图的 `[raster]` 裁剪图，并看所有缺块警告。
 

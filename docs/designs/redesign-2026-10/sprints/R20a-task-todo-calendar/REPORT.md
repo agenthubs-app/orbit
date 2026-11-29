@@ -719,7 +719,7 @@ clean D tree で `ORBIT_EVENT_DATABASE_URL` をローカルの `orbit_line_d_tes
 
 ## 2026-10-19　R31a / R31b 合流後の Web pixel 実測（SC-15 OPEN）
 
-現 D HEAD には R31a final `6ea769085` と R31b `324218dda` がともに ancestor として入り、SC-15 の「组件库待ち」前提は解消した。`board-preflight.mjs` を R20a suite の W-R20-02（`web.html` #14、Task To-do 大量データ、1440 light）に限定して fresh 実行し、exit0、正確な board token 59 / missing outer shadow 1、数値矛盾0、疑義 control0 を記録した。これは screenshot 門禁の代替ではない。
+現 D HEAD には R31a final `6ea769085` と R31b `324218dda` がともに ancestor として入り、SC-15 の「组件库待ち」前提は解消した。`board-preflight.mjs` を R20a suite の W-R20-02（`../../archive/2026-10-07_v1-redesign/web.html` #14、Task To-do 大量データ、1440 light）に限定して fresh 実行し、exit0、正確な board token 59 / missing outer shadow 1、数値矛盾0、疑義 control0 を記録した。これは screenshot 門禁の代替ではない。
 
 専用 loopback `orbit_line_d_browser` と synthetic `task-browser-qa@orbit.test` を使った最初の `compare-redesign.mjs` は、ログイン画面でフォームが `/app/account/login?` へ native GET され、認証 request がなく、90 秒後 `login failed: still on ...` の **exit2**。DB の合成 auth user は存在し、テスト用 password の bcrypt 照合は true。既存の `task-history-scroll.browser.mjs` と同じ local-only secret / account ID で署名した一時 Playwright storage state は `/api/auth/session` の account probe **200**。この workaround は production auth の成否を示さず、共有 visual script の早い submit と整合する初回 login failure を避けるためだけに使った。一時 state は `_runs/task-browser-visual-auth.json`（権限600、repo外・非提出）に生成し、検証後に削除した。
 
@@ -753,7 +753,7 @@ W-R20-02 の画板はフォロー行に丸い完了 check を置くが、現 Web
 
 ## 2026-10-19　W-R20-01 Web カレンダーの週／当日二列（SC-10 / SC-15 部分）
 
-W-R20-01（`web.html` #13）を current D の本機署名済み合成 QA actor、loopback `orbit_line_d`、1440 light で実測した。初回 `_evidence-d/R20a/run-01/web-pixel-w01-first/` は **exit5 / raw 0.0503 / 14 over・14 unattributed / 29 missing**。設計板は週7列と当日時間軸の二列、製品は月の全幅 grid を初期表示しており、単なる色差ではない。承認済み画板に従い Web カレンダーの初期 mode を週へ、週 presenter を7日の要約と選択日の議程の二列へ変更した。月／日の既存 mode と実データの読取窓は維持し、週境界が月をまたぐ時も末尾月を表示する。新旧テストは初期週窓と当日議程欠落で RED、実装後 presenter / workspace / browser **14/14 pass**。同 shell の header に追加ボタンが既にあるため、カレンダー内の二つ目のボタンは shell 下のみ隠し、プログラム上の add trigger は残した。実 Next + Chromium では可視「予定を追加」**1 件**で、押すと編集画面が開いた。単体の workspace では独立 add ボタンを維持。Web lint と typecheck は exit0。
+W-R20-01（`../../archive/2026-10-07_v1-redesign/web.html` #13）を current D の本機署名済み合成 QA actor、loopback `orbit_line_d`、1440 light で実測した。初回 `_evidence-d/R20a/run-01/web-pixel-w01-first/` は **exit5 / raw 0.0503 / 14 over・14 unattributed / 29 missing**。設計板は週7列と当日時間軸の二列、製品は月の全幅 grid を初期表示しており、単なる色差ではない。承認済み画板に従い Web カレンダーの初期 mode を週へ、週 presenter を7日の要約と選択日の議程の二列へ変更した。月／日の既存 mode と実データの読取窓は維持し、週境界が月をまたぐ時も末尾月を表示する。新旧テストは初期週窓と当日議程欠落で RED、実装後 presenter / workspace / browser **14/14 pass**。同 shell の header に追加ボタンが既にあるため、カレンダー内の二つ目のボタンは shell 下のみ隠し、プログラム上の add trigger は残した。実 Next + Chromium では可視「予定を追加」**1 件**で、押すと編集画面が開いた。単体の workspace では独立 add ボタンを維持。Web lint と typecheck は exit0。
 
 第二測定 `_evidence-d/R20a/run-01/web-pixel-w01-week-agenda/` は **exit5 / raw 0.0706 / 16 over・16 unattributed / 27 missing**。実装二列は写ったが、live の Google source は unavailable、現在日付は10月19日、画板は10月7日で connected。これは可比な pixel 改善指標ではない。第三測定 `_evidence-d/R20a/run-01/web-pixel-w01-matched-date-connection/` は、URL の選択日を **2026-10-07** にし、本機非 production の既存 `ORBIT_REDESIGN_MOCK=calendar-external-events` だけで Google source を connected にして **exit5 / raw 0.0568 / 14 over・14 unattributed / 28 missing**。外部 mock API は 200 / connected / 1件、一方同週の内部 `schedule-items?scope=calendar` は 200 / **0件**。画板の週・当日欄の多数の予定をこの actor の空データと比較しており、14 over や raw の増減を純粋な CSS 評価とはしない。二列・選択日は近づいたが、同一の内部予定 fixture、共通 shell の横位置、細部 / focus / responsive、他 view と App native は未収束。W-R20-01 / SC-10 / SC-15 は OPEN。検証後 preview / design server を停止し、一時認証 state（600、repo 外）を削除、Next が自動変更した追跡設定を元に戻した。実 Google / production / paid AI は不使用。
 
@@ -996,7 +996,7 @@ App 根门禁的 D 专用模拟器实测：同一已安装签名包从本轮 Met
 | 3 本地日排序 | `96fc8fa1a`、`612dce933` 的 local day／timeZone 分类、稳定排序和签名 cursor 已复核；本轮日期草稿回归也在最终全量中通过。 | 旧服务端／App 全链及所有时区的 native 读回仍是 SC-03／09 的部分项。 |
 | 4 过期色 | `fb5338f1f` 把期限 chip 设为 coral、标题和详情保持 ink；`d609440b7` 同步校正过期色回归期待。 | 多主题画面未获像素门禁通过。 |
 | 5 「明日」 | `fb5338f1f` 只给有日期且期日不晚于本地今天的任务显示快捷；未来／无日期进入日期编辑，批量入口显示对象件数。相关 browser／component 合并定向 52/52。 | 完整 native 操作和大量数据的视觉门禁未过。 |
-| 6 期日 chip | 同提交从 dueAt／plannedDate 取本地日；无日期不显示。完成行立刻消失，已在 `b3-daily-actions.html` 写明与画板的有意差异。 | W-R20-02 三轮仍 FAIL，示例与真实来源数据不同。 |
+| 6 期日 chip | 同提交从 dueAt／plannedDate 取本地日；无日期不显示。完成行立刻消失，已在 `../../archive/2026-10-07_v1-redesign/b3-daily-actions.html` 写明与画板的有意差异。 | W-R20-02 三轮仍 FAIL，示例与真实来源数据不同。 |
 | 7 空态 | `55d2ec843` 加引导卡、真实手动入口和现存メモ入口；无真实入口的名片／语音／Calendar tile 隐藏，示例行只作装饰且不参加无障碍或操作。 | W-R20-07 三轮仍 FAIL；画板原有三个不可用 tile 的视觉差异需设计方承接。 |
 
 `13c320b5a` 让 Calendar 右栏显示选中日的真实日程；`06169804b` 收紧月格密度、日视图初开滚到工作时段；`a214666d3` 将 sticky 层级改用现有 token，并把 W-R20-19 门禁入口由 Calendar 修为对应的 To-do 列表。最后一项的画板 #46 明确为「タスクを読み込めませんでした」，所以原 Calendar 路由无法做有效比较。日历右栏／presenter 定向 11/11、日视图 browser 4/4、CSS token 定向 2/2、最终 Web `typecheck:app` exit 0。上述新增 UI 仍未获像素通过。

@@ -3,7 +3,7 @@
 **Plan revision:** 1。**模式:** existing-codebase / single-generator。**档位:** H（共享契约、写入、迁移、AI 配额）。
 **单一目标:** `PlanV2Analysis` 升到 `schemaVersion: 3`（只加字段）并落到读写与校验；`PlanSource` 网页来源类型；`contact_facts` 事实集合与累积写入、切段抽取、手动加事实；`ai_usage_ledger` 迁移 v8 加 `plan_search` / `plan_prep`；契约快照与 App 同步副本。
 **易读目标:** [GOAL.md](GOAL.md)。**整体设计:** [plan-v3/DESIGN.md](../plan-v3/DESIGN.md)（§2 数据与契约、§2.6 配额、§4 拆分、§6 决定）。
-**基线:** 开工时 `chat-agent` HEAD（当前 `7a81588d0`）；工作区里用户未提交的 `docs/designs/redesign-2026-10/plan-draft-v*-proposal.html` 与 `sprints/plan-v3/` 不得带进本 Sprint 提交。
+**基线:** 开工时 `chat-agent` HEAD（当前 `7a81588d0`）；工作区里用户未提交的 `docs/designs/redesign-2026-10/plan-draft-v*-proposal.html` 与 `../../sprints/plan-v3/` 不得带进本 Sprint 提交。
 **进入条件:** DESIGN 的 D-1～D-6 已由用户决定（2026-11-01）；D-3「生产 memo 抽取是否已开」由主会话在开工前查生产账本并记进本文「已查清的事实」；不依赖 R34 以后的 Sprint。
 **分支:** 直接在 `chat-agent` 提交（沿用 RD-25 的做法），按路径提交；提交前 `git diff --cached` 只含本 Sprint 文件。
 

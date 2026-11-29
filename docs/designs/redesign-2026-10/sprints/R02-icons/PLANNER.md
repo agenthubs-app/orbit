@@ -9,8 +9,8 @@
 ## 已查清的事实（按 `9d404c1c8`）
 
 1. **设计稿图标**：`docs/designs/redesign-2026-10/kit/kit.js:3-50` 的对象 `P`，值为 SVG 内部的 path / circle / rect 字符串；`window.ic(name, cls)`（:51）包成 `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">`。共 48 个：home, users, calendar, target, sparkle, plus, search, filter, sliders, bell, right, left, down, more, scan, nfc, link, image, mic, pen, mail, phone, check, clock, pin, settings, inbox, chart, out, x, send, flag, grid, brief, refresh, moon, share, layers, route, ticket, user, book, edit, task, list, note, menu, star。
-2. **样式规格**：`kit/ui.css:15` `stroke: currentColor; fill: none; stroke-width: 1.7`，圆头圆角；尺寸默认 20、`.sm` 16、`.lg` 24（:15-17），底栏 21（:104）。target、more、nfc、list 含 `fill="currentColor"` 的实心小点。
-3. **补充图标**：`kit/ui.css:316-324` 用 CSS mask + data-URI 的 5 个：alert, trash, undo, wifioff, copy（替代 ⚠️、🗑️、↩︎，`01-system.html:643`）。
+2. **样式规格**：`../../kit/ui.css:15` `stroke: currentColor; fill: none; stroke-width: 1.7`，圆头圆角；尺寸默认 20、`.sm` 16、`.lg` 24（:15-17），底栏 21（:104）。target、more、nfc、list 含 `fill="currentColor"` 的实心小点。
+3. **补充图标**：`../../kit/ui.css:316-324` 用 CSS mask + data-URI 的 5 个：alert, trash, undo, wifioff, copy（替代 ⚠️、🗑️、↩︎，`01-system.html:643`）。
 4. **规则**：`01-system.html:219` 功能图标 = 1.7 线性描边放在圆形浅底上；分类图标 = emoji 风小图标放在马卡龙方块里；`:187` emoji 只用于分类，按钮一律用线性图标。
 5. **App 现状**：72 个文件使用 Ionicons（70 个文件 `import … from "@expo/vector-icons"`），几乎全在旧屏里（归属见 `../screen-ownership.md`）；底栏图标单独用 react-native-svg 画（`src/components/OrbitNavigationIcon.tsx:12-17`）；`react-native-svg` 15.15.4 已安装。
 6. **Web 现状**：旧页面多用自绘 SVG 或 emoji，随功能 Sprint 重写时更换。
@@ -18,7 +18,7 @@
 ## 上下文包
 
 ### 必读
-- `kit/kit.js:3-64`、`kit/ui.css:15-17, 104, 316-324`、`01-system.html:187, 219, 643`。
+- `../../kit/kit.js:3-64`、`../../kit/ui.css:15-17, 104, 316-324`、`01-system.html:187, 219, 643`。
 - `../README.md` 的 RD-10、RD-24；`../screen-ownership.md`（哪些文件是旧屏）。
 - App：`OrbitNavigationIcon.tsx`、`package.json`、Ionicons 使用点清单（`git grep -l "@expo/vector-icons" -- src app`，只统计，不改）。
 - Web：`app/(app)/app/orbit-2026/`（R01 建立）。

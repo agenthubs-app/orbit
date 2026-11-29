@@ -26,7 +26,7 @@
 **不许碰；需改就给归属线请求：**
 
 - D 线普通导航壳：Web `orbit-2026/shell/**`（含 `shell-routes.ts`）；App `src/components/{AppScreen,ShellTopBar,OrbitTabBar,TabPageBar}.tsx` 与 `src/view-models/app-navigation.ts`。A 线只传既有普通壳参数；R29 的后台局部壳是上面的本线可改文件，不等 D 线交付。
-- R31a / R31b 已交的通用组件与 token：App `src/components/ui/**`、Web `orbit-2026/ui/**`、`shared/design/tokens.json`、`kit/**`；缺尺寸/状态参数向 A 线组件维护段提请求，不能在后台页手写仿制件。若同一 A 线执行者继续维护组件，也须先单列组件范围和回归，不把通用改动藏进页面提交。
+- R31a / R31b 已交的通用组件与 token：App `src/components/ui/**`、Web `orbit-2026/ui/**`、`shared/design/tokens.json`、`../../kit/**`；缺尺寸/状态参数向 A 线组件维护段提请求，不能在后台页手写仿制件。若同一 A 线执行者继续维护组件，也须先单列组件范围和回归，不把通用改动藏进页面提交。
 - C 线认证与账户、B 线联系人/收件箱、E 线 iOrbit；两端通用认证、服务端管理权限、`features/operations/read-cost/**`、`app/api/admin/read-cost/**`、活动/主办写入服务、离线同步基础设施、`shared/contract/**`。R29 只消费现有读接口，不改 schema、不新增 API / 迁移 / AI 用途。
 - README、HANDOFF、DEFERRED-A、决定表、screen-ownership、Bridge 台账由主会话协调；子任务在 REPORT 给逐项更新请求。`orbit-reference-styles.tsx` 与旧全局 CSS 被其他页面使用，不直接删除。
 
@@ -71,7 +71,7 @@
 7. **后台局部导航与复用。** `admin/orbit-real-admin-shell.tsx:33-47` 自画 dashboard/events 导航、退出按钮与手机 tabs；`admin/orbit-real-admin-workspace.tsx:71-73` 和 `admin/orbit-real-admin-events.tsx:15-30` 都引用它。它是后台自己的局部壳，归 R29 / A 线换新组件并集成；`admin/access/page.tsx:6-15` 与 `login-admin/page.tsx:6-15` 共用旧登录组件，不能通过删共用文件来“清理旧屏”。Web `orbit-2026/shell/shell-routes.ts:6-25` 把 admin/platform/login-admin 排除普通主导航壳，改变该规则才归 D 线。
 8. **现有新组件与文案缺口。** Web `orbit-2026/ui/index.ts:1-24` 导出 Button、Card、Table、States、Overlay、Scope；App `src/components/ui/index.ts:1-44` 导出 Button、Card、UiText、States、Icon 等。App `src/i18n/{ja,zh,en}/` 当前无 admin 域，Web `orbit-2026/copy/` 当前无 admin 域；因此 R29 的新增文案域须登记汇总索引。App `src/view-models/{admin.ts:63-140,platform.ts:34-106}` 仍含中文 fallback 与原型词过滤，不能只换视觉组件漏掉状态文案。
 9. **白名单与外部引用。** App `tests/fixtures/hardcoded-copy-legacy-allowlist.json:34-35,54`、`ionicons-legacy-allowlist.json:4-5,33`、`legacy-ui-allowlist.json:4-12,104-106` 登记本组三个屏；Web `tests/fixtures/hardcoded-copy-legacy-allowlist.json:76-98` 登记后台三组件、局部壳、read-cost 页面及 copy。App `tests/app-wide-account.test.ts:66-70`、`app-wide-route-coverage.test.ts:135-139` 直接引用/登记旧屏；删除前须逐条核对。Web 两页面共用登录组件、两个后台页面共用局部壳（事实 7）。
-10. **画板核对。** `compare-redesign.mjs --list` 在本机临时服务 `:3399` 查过 `web.html`、`app.html`、`b1-onboarding-cards.html`、`b6-host-polish.html`、`b7-account-misc.html`、`b12-missing-states.html` 的画板标题，无 R29/admin/platform/read-cost/login-admin 对应屏；`docs/designs/redesign-2026-10/sprints/screen-ownership.md:56,84,91,96` 两端 R29 行也明确“无设计稿”及交付顺序。服务已停止。`b7` 中“サブスクリプション管理”属于账户/付费，不是后台画板。
+10. **画板核对。** `compare-redesign.mjs --list` 在本机临时服务 `:3399` 查过 `../../archive/2026-10-07_v1-redesign/web.html`、`../../archive/2026-10-07_v1-redesign/app.html`、`../../archive/2026-10-07_v1-redesign/b1-onboarding-cards.html`、`../../archive/2026-10-07_v1-redesign/b6-host-polish.html`、`../../archive/2026-10-07_v1-redesign/b7-account-misc.html`、`../../archive/2026-10-07_v1-redesign/b12-missing-states.html` 的画板标题，无 R29/admin/platform/read-cost/login-admin 对应屏；`docs/designs/redesign-2026-10/sprints/screen-ownership.md:56,84,91,96` 两端 R29 行也明确“无设计稿”及交付顺序。服务已停止。`b7` 中“サブスクリプション管理”属于账户/付费，不是后台画板。
 
 ## 5. 行为、数据与组件契约
 

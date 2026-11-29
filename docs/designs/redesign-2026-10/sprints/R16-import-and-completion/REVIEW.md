@@ -3,7 +3,7 @@
 **复核人：** 独立 AI 复核会话，2026-10-12。全新上下文，没参与实现，也没看执行会话的推理。
 **对象：** `1b2be48a`（契约：导入契约、契约 3 追加）、`d3a7dfc6`（纯函数 `work-contact-likelihood` / `vcard-build` / `completion-question-rules`，`features/contacts/completion` 每天一问 live）。复核时 HEAD = `d3a7dfc6`；工作区里另有别的会话的未提交文件（shell / task / tokens / Overlay 等），与本次无关，没有动。文中行号按 `d3a7dfc6`。
 **范围：** 只复核服务端。两端界面（导入四门、まとめて確認、`CompletionQuestionCard`）与像素门禁按用户指示暂停（等逐像素标准），不算缺陷；本 Sprint 也还没有 REPORT。
-**依据：** `GOAL.md`、`PLANNER.md`（rev 3）；`add-and-invite/DESIGN.md` §2.7、§2.8、§3.3、§3.4、§4.3、§9 #20 #21 #24；`sprints/README.md` 通用规则 10（宽进严出）、11（偏离设计先请用户拍板）；格式按 `R15-invite-codes/REVIEW.md`。
+**依据：** `GOAL.md`、`PLANNER.md`（rev 3）；`add-and-invite/DESIGN.md` §2.7、§2.8、§3.3、§3.4、§4.3、§9 #20 #21 #24；`../../sprints/README.md` 通用规则 10（宽进严出）、11（偏离设计先请用户拍板）；格式按 `R15-invite-codes/REVIEW.md`。
 
 下面的结论来自复核人重读代码、重跑测试，以及 scratchpad `r16-review/` 里的三个临时探针：`likelihood-probe.mts`（预选规则误判）、`vcard-probe.mts`（vCard → 服务端解析器往返的边界）、`completion-probe.test.mts`（P1–P5：两个服务实例并发取题、东京日边界、过期题、活动选项来源、全量读取成本）。探针只连本机 `postgres://localhost/orbit_test`（随机 schema，用完删除）。
 

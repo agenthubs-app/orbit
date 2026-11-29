@@ -38,7 +38,7 @@
 
 ### 必读
 - DESIGN v2 全文；REVIEW 处理记录；交接表「R17 主催」（R17-01～05）、R18-01、通用口径 G01–G26；决定表 §34–§37；R27 REPORT §6–§7。
-- 设计稿：`b6` #0–24、#44、#45；`web.html` #20；`b7` #33–39；`b5` #14–16 / #18–20；B 组补画（到了再加）。一律 `--extract-board` 单块抽取。
+- 设计稿：`b6` #0–24、#44、#45；`../../archive/2026-10-07_v1-redesign/web.html` #20；`b7` #33–39；`b5` #14–16 / #18–20；B 组补画（到了再加）。一律 `--extract-board` 单块抽取。
 
 ### 关键符号与 impact（开工时重跑，结果写 REPORT）
 - `decideApplication`：只加 `waitlist` 分支和「对候补的决定」，不改现有 approve / reject。
@@ -213,7 +213,7 @@ DESIGN §4，全部只加：`host-events`、admission `waitlist`、operations（
 | P03 | 運営センター · 大（Web） | `b6` #2（深 #44） | 1440 · 浅 / 深 | fixture：六场 |
 | P04 | 運営センター · 空（App） | `b6` #21 | App · 浅 / 深 | 空账号深链 `events/center` |
 | P05 | 運営センター · 大（App） | `b6` #22 | App · 浅 / 深 | fixture 六场 |
-| P06 | 概要（Web） | `web.html` #20 | 1440 · 浅 / 深 | `/app/events/<cfo18>/operations` |
+| P06 | 概要（Web） | `../../archive/2026-10-07_v1-redesign/web.html` #20 | 1440 · 浅 / 深 | `/app/events/<cfo18>/operations` |
 | P07 | 概要（App） | `b6` #23 | App · 浅 / 深 | 深链 `events/<cfo18>/operations` |
 | P08 | マッチング · 空 | `b6` #3 | 1440 · 浅 / 深 | 朝会 #3 `?tab=matching` |
 | P09 | マッチング · 少 | `b6` #4 | 1440 · 浅 / 深 | ラウンドテーブル（fixture 产物） |

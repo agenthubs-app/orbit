@@ -21,7 +21,7 @@
 
 ### 必读
 - DESIGN §2.5–2.7、§4（全部）、§5.1、§5.2 C11 C12、§7、§8（R10、R11、R20、R26 行）、§9 #2 #5 #13 #15。
-- 设计稿：`b4-plan-iorbit.html` A1（記録と加点 ①–④）、A2（三种去向、面談提案、Web 版）；`b10-plan-example.html` ⑦ プラン概要（少量 / 大量、App / Web）、⑧ 人物タイプ詳細（A / D / B、内訳展开、依頼文草稿）、规范板「イベントスコアの基準」；`app.html` / `web.html` 的 Task › プラン 概要与人物タイプ詳細。
+- 设计稿：`../../archive/2026-10-07_v1-redesign/b4-plan-iorbit.html` A1（記録と加点 ①–④）、A2（三种去向、面談提案、Web 版）；`../../archive/2026-10-07_v1-redesign/b10-plan-example.html` ⑦ プラン概要（少量 / 大量、App / Web）、⑧ 人物タイプ詳細（A / D / B、内訳展开、依頼文草稿）、规范板「イベントスコアの基準」；`../../archive/2026-10-07_v1-redesign/app.html` / `../../archive/2026-10-07_v1-redesign/web.html` 的 Task › プラン 概要与人物タイプ詳細。
 - 代码：R22 的 `features/plans/v2/**`、`shared/compute/plan-score.ts`；`features/plans/{matching-service,matching-repository,ai-matcher}.ts`；`features/contacts/memo-extraction/provider.ts`；`features/recommendations/**`；email-draft 与 appointments 的服务入口。
 
 ### 关键符号与 impact（开工时重跑）
@@ -105,7 +105,7 @@
 
 | SC | 子断言 | 证据 |
 | --- | --- | --- |
-| 01–06 | 截图对照页：b4 A1–A2、b10 ⑦⑧、app.html / web.html プラン部分、b8「Task › プラン」1024 / 390 ↔ 实现，浅色 / 深色；App 模拟器 | `~/orbit-sprint-evidence/redesign/R24/run-01/compare.html` |
+| 01–06 | 截图对照页：b4 A1–A2、b10 ⑦⑧、app.html / ../../archive/2026-10-07_v1-redesign/web.html プラン部分、b8「Task › プラン」1024 / 390 ↔ 实现，浅色 / 深色；App 模拟器 | `~/orbit-sprint-evidence/redesign/R24/run-01/compare.html` |
 | 03 | 「减少动效」开启时只保留淡入（RD-16） | 渲染测试 |
 | 全部 | 三语、`copy:qa` 0、门禁零新增；两端全量零新增失败；`tsc`、`typecheck:app`、`lint`；`detect-changes` 写进 REPORT | 全量清单 |
 

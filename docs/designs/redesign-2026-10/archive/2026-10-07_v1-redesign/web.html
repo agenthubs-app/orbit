@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Web 新 UI</title>
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js"></script>
+<script src="../../kit/data.js"></script>
+<style>
+  .htabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin: -8px 0 20px; }
+  .htabs button { padding: 10px 16px 12px; font-size: 13px; font-weight: 700; color: var(--ink-3); position: relative; }
+  .htabs button.on { color: var(--ink); }
+  .htabs button.on::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 3px; border-radius: 3px; background: var(--plum-700); }
+  .htabs .cnt-b { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: var(--coral-soft); color: var(--coral); margin-left: 4px; }
+  .doc { min-width: 1520px; }
+  .zoomer { transform-origin: top left; }
+  .kpi .lbl { white-space: nowrap; }
+  .kpi b { font-family: var(--font-num); font-size: 24px; font-weight: 800; display: block; line-height: 1.15; }
+  .tl { display: grid; grid-template-columns: 50px 1fr; gap: 12px; align-items: start; }
+  .tl + .tl { margin-top: 10px; }
+  .tl time { font-family: var(--font-num); font-weight: 800; font-size: 13px; padding-top: 10px; }
+  .tl .blk { border-radius: 16px; padding: 10px 14px; }
+  .evc { background: var(--surface); border-radius: 22px; padding: 18px; transition: transform .2s var(--ease), box-shadow .2s; cursor: pointer; position: relative; }
+  .evc:hover { transform: translateY(-3px); box-shadow: var(--shadow-float); }
+  .evc.sel { box-shadow: 0 0 0 2px var(--plum-500); }
+  .score { font-family: var(--font-num); font-weight: 800; }
+  .hov-acts { display: flex; gap: 6px; opacity: 0; transition: opacity .2s; }
+  .table tr:hover .hov-acts, .hov-acts.show { opacity: 1; }
+  .drop { border: 1.6px dashed var(--plum-300); border-radius: 18px; padding: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--ink-2); font-size: 13px; background: color-mix(in srgb, var(--accent-soft) 55%, transparent); }
+  .crit { display: grid; grid-template-columns: 84px 1fr 30px; gap: 10px; align-items: center; font-size: 12.5px; }
+  .crit + .crit { margin-top: 8px; } .crit .bar { margin: 0; }
+  .sugg { background: var(--surface); border-radius: 18px; padding: 14px; transition: transform .15s var(--ease); cursor: pointer; }
+  .sugg:hover { transform: translateX(-2px); }
+  .sugg + .sugg { margin-top: 0; }
+  .ghost-tr td { color: var(--ink-4); }
+  .ghost-tr i { display: inline-block; height: 10px; border-radius: 5px; background: var(--surface-2); }
+  /* 申込の推移（trendW，照实现 signup-trend.module.css） */
+  .tw { display: grid; gap: 10px; }
+  .tw-sum { display: flex; align-items: baseline; gap: 12px; font-size: 12px; color: var(--ink-3); }
+  .tw-sum b { font-family: var(--font-num); font-size: 22px; font-weight: 800; color: var(--ink); margin-right: 2px; }
+  .tw-plot { position: relative; display: grid; align-items: end; gap: 6px; border-bottom: 1px solid var(--line); }
+  .tw-grid { position: absolute; left: 0; right: 0; top: 22px; border-top: 1px dashed var(--line); }
+  .tw-col { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+  .tw-col i { display: block; width: 100%; max-width: 40px; border-radius: 4px 4px 0 0; background: var(--plum-300); }
+  .tw-col i.hi { background: var(--plum-700); }
+  .tw-col i.z { height: 2px; background: var(--line); border-radius: 0; }
+  .tw-v { margin-bottom: 4px; white-space: nowrap; font-family: var(--font-num); font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1; }
+  .tw-mk { display: grid; gap: 6px; margin-bottom: -4px; font-size: 11px; font-weight: 700; color: var(--ink-2); }
+  .tw-mk span { text-align: center; white-space: nowrap; }
+  .tw-mk span.on::after { content: ""; display: block; width: 1px; height: 6px; margin: 2px auto 0; background: var(--ink-3); }
+  .tw-ax { display: grid; gap: 6px; font-size: 11px; color: var(--ink-3); font-family: var(--font-num); }
+  .tw-ax span { text-align: center; white-space: nowrap; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 110px; }
+  .bars i { flex: 1; border-radius: 8px 8px 4px 4px; background: var(--plum-300); }
+  .bars i.hi { background: var(--plum-700); }
+  .goaltiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .goaltiles button { background: var(--surface-2); border-radius: 20px; padding: 16px; text-align: left; display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 13.5px; border: 2px solid transparent; }
+  .goaltiles button.on { border-color: var(--plum-500); background: var(--surface); }
+  .goaltiles small { font-size: 11.5px; color: var(--ink-3); font-weight: 500; }
+  /* V2KIT-CSS-BEGIN */
+  /* ===== プラン v2 口径（2026-10-07）：视觉与数字与 b9-import-plan-v2.html 一致；类名加 v2 前缀避免与本页私有类冲突 ===== */
+  .v2bar { display: flex; gap: 3px; height: 14px; position: relative; margin-top: 18px; }
+  .v2bar.thin { height: 8px; gap: 2px; margin-top: 12px; }
+  .v2bar .sg { position: relative; border-radius: 5px; background: var(--surface-3); overflow: hidden; min-width: 6px; }
+  .v2bar.thin .sg { border-radius: 3px; min-width: 3px; }
+  .v2bar .sg > b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--plum-700); animation: v2grow 1.2s var(--ease) both; }
+  .v2bar .sg.sk, .v2sw.hatch, .v2mb.sk { background: repeating-linear-gradient(135deg, var(--plum-300) 0 2px, var(--plum-100) 2px 6px); }
+  .v2bar .sg.bonus { background: var(--rose-500); }
+  .v2bar .m100 { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--ink-2); border-radius: 1px; z-index: 2; }
+  .v2bar .m100 em { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 9.5px; font-weight: 800; color: var(--ink-2); font-family: var(--font-num); white-space: nowrap; }
+  .v2slbl { display: flex; gap: 3px; margin-top: 6px; }
+  .v2slbl span { font-size: 10px; color: var(--ink-3); font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 6px; }
+  @keyframes v2grow { from { width: 0; } }
+  .v2lg { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 12px; font-size: 11px; color: var(--ink-2); font-weight: 600; }
+  .v2lg span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .v2sw { width: 14px; height: 9px; border-radius: 3px; background: var(--surface-3); display: inline-block; flex: none; }
+  .v2sw.solid { background: var(--plum-700); } .v2sw.bonus { background: var(--rose-500); }
+  /* 人物类型行 */
+  .v2prow { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+  .v2prow + .v2prow { border-top: 1px solid var(--line); }
+  .v2prow .pm { flex: 1; min-width: 0; }
+  .v2prow .pm b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v2prow .pm .chips { margin-top: 4px; flex-wrap: nowrap; overflow: hidden; }
+  .v2prow .pe { width: 76px; flex: none; text-align: right; }
+  .v2pp { font-family: var(--font-num); font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .v2pp small { font-size: 11px; color: var(--ink-3); font-weight: 700; }
+  .v2mb { height: 5px; border-radius: 3px; background: var(--surface-3); margin-top: 4px; overflow: hidden; position: relative; display: flex; }
+  .v2mb > b { height: 100%; background: var(--plum-700); animation: v2grow 1.2s var(--ease) both; }
+  .v2mb > b.bo { background: var(--rose-500); }
+  /* Step 竖排 + 人物类型卡 */
+  .v2step { position: relative; padding-left: 40px; }
+  .v2step + .v2step { margin-top: 16px; }
+  .v2step::before { content: ""; position: absolute; left: 13px; top: 32px; bottom: -16px; width: 2px; background: var(--surface-3); border-radius: 1px; }
+  .v2step:last-child::before { display: none; }
+  .v2step .sn { position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 800; font-size: 12.5px; font-family: var(--font-num); }
+  .v2step .st { font-size: 14.5px; font-weight: 800; line-height: 1.4; padding-top: 4px; display: flex; gap: 8px; align-items: flex-start; }
+  .v2step .st > span:first-child { flex: 1; }
+  .v2pcard { background: var(--surface); border-radius: 18px; padding: 12px 14px; margin-top: 8px; }
+  .card .v2pcard { background: var(--surface-2); } .card .v2pcard .pts > div { background: var(--surface); }
+  .v2pcard .row b { font-size: 13.5px; }
+  .v2pcard .pts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .v2pcard .pts > div { background: var(--surface-2); border-radius: 12px; padding: 6px 8px; }
+  .v2pcard .pts b { font-family: var(--font-num); font-size: 16px; font-weight: 800; display: block; line-height: 1.2; }
+  .v2snum { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 800; font-size: 12.5px; font-family: var(--font-num); flex: none; }
+  .v2ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* 首页：人脉首卡 */
+  .v2avs { display: flex; align-items: center; }
+  .v2avs .av { border: 2px solid var(--surface); margin-left: -8px; } .v2avs .av:first-child { margin-left: 0; }
+  .v2avs .more { margin-left: 6px; font-family: var(--font-num); font-weight: 800; font-size: 12px; color: var(--ink-2); background: var(--surface-2); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+  .v2split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .v2split > div { background: var(--surface-2); border-radius: 14px; padding: 9px 11px; min-width: 0; }
+  .v2split b { font-family: var(--font-num); font-size: 19px; font-weight: 800; display: block; line-height: 1.2; }
+  .v2split .bar { margin: 6px 0 0; }
+  .v2spark { display: block; overflow: visible; }
+  .v2spark .ln { fill: none; stroke: var(--plum-700); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .v2spark .ar { fill: var(--plum-100); opacity: .8; stroke: none; }
+  .v2spark .pt { fill: var(--plum-700); }
+  .v2go { display: flex; align-items: center; gap: 4px; margin-top: 12px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .v2chance { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: var(--mac-lav); color: var(--mac-lav-ink); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .v2today { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 16px; background: var(--surface-2); }
+  .v2today .meta { flex: 1; min-width: 0; }
+  .v2today .meta b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v2today .meta span { display: block; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v2plus { font-family: var(--font-num); font-weight: 900; font-size: 15px; color: var(--plum-700); white-space: nowrap; flex: none; }
+  /* V2KIT-CSS-END */
+  /* HOME-V3-CSS-BEGIN */
+  /* NAV-V3：首页去掉「軌道ビュー」样式；以下 今週 / 今日の一手 / 人脈 样式保留（组件库与 Task 仍用） */
+  /* 今週ストリップ */
+  .wk7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .wd { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0 8px; border-radius: 999px; transition: background .2s var(--ease); }
+  .wd small { font-size: 10px; font-weight: 700; color: var(--ink-3); }
+  .wd b { font-family: var(--font-num); font-size: 15px; font-weight: 800; line-height: 1.1; }
+  .wd .dts { display: flex; gap: 2px; height: 5px; }
+  .wd .dts i { width: 5px; height: 5px; border-radius: 50%; }
+  .dts i.lav { background: var(--mac-lav-ink); } .dts i.blue { background: var(--mac-blue-ink); } .dts i.apricot { background: var(--mac-apricot-ink); } .dts i.teal { background: var(--mac-teal-ink); } .dts i.pink { background: var(--mac-pink-ink); }
+  .wd.past { opacity: .45; }
+  .wd.on { background: var(--ink); color: var(--bg); } .wd.on small { color: inherit; opacity: .7; } .wd.on .dts i { box-shadow: 0 0 0 1.5px var(--ink); }
+  .wk-open { margin-top: 10px; background: var(--surface-2); border-radius: 18px; padding: 12px; position: relative; animation: wkOpen .45s var(--ease) both; }
+  .wk-open::before { content: ""; position: absolute; top: -5px; left: var(--nx); width: 12px; height: 12px; margin-left: -6px; background: var(--surface-2); transform: rotate(45deg); border-radius: 2px; }
+  .wk-open .tl .blk { background-clip: padding-box; }
+  @keyframes wkOpen { from { opacity: 0; transform: translateY(-4px); } }
+  /* 今日の一手：卡片堆叠 */
+  .nstack { position: relative; padding-bottom: 14px; margin-top: var(--gap); }
+  .nstack + .card, .nstack + div { margin-top: 6px; }
+  .nst-back { position: absolute; left: 0; right: 0; top: 0; bottom: 14px; border-radius: var(--r-xl); background: var(--surface); }
+  .nst-back.b1 { transform: translateY(7px) scale(.95); opacity: .75; }
+  .nst-back.b2 { transform: translateY(14px) scale(.9); opacity: .45; }
+  .nst-front { position: relative; z-index: 2; background: linear-gradient(135deg, var(--mac-lav), var(--surface) 70%); animation: nstNudge 3.6s var(--ease) 1.6s 1; }
+  .nst-face { display: none; } .nst-face.on { display: block; }
+  .nst-n { font-family: var(--font-num); font-weight: 800; font-size: 12px; color: var(--ink-3); }
+  .nst-next { width: 28px; height: 28px; background: var(--surface); }
+  @keyframes nstNudge { 18% { transform: translateX(-26px) rotate(-2.5deg); } 42%, 100% { transform: none; } }
+  /* 人脈：信息浓度三点 / 来源 / 5 门（与 ⑨ b9 同款） */
+  .chip svg.i { width: 12px; height: 12px; }
+  .dn { display: inline-flex; gap: 3px; align-items: center; flex: none; }
+  .dn i { width: 7px; height: 7px; border-radius: 50%; background: var(--surface-3); }
+  .dn.d1 i:nth-child(1), .dn.d2 i:nth-child(-n+2), .dn.d3 i { background: var(--plum-700); }
+  .rend { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: none; }
+  .stack3 { display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px; margin-top: 10px; }
+  .stack3 > i { display: block; height: 100%; }
+  .door { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 18px; background: var(--surface-2); }
+  .door + .door { margin-top: 8px; }
+  .door .dm { flex: 1; min-width: 0; }
+  .door b { font-size: 14px; display: block; }
+  .door .gets { font-size: 11.5px; color: var(--ink-2); line-height: 1.5; margin-top: 1px; }
+  .doors2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .doors2 .door, .wmodal .door { flex-direction: column; align-items: flex-start; gap: 8px; margin: 0; }
+  .doors2 .door .row, .wmodal .door .row { width: 100%; }
+  .addgrid.g5 { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .addgrid.g5 button { padding: 10px 2px 9px; gap: 5px; font-size: 10.5px; line-height: 1.25; text-align: center; border-radius: 16px; }
+  @media (prefers-reduced-motion: reduce) {
+    .nst-front, .wk-open { animation: none !important; }
+  }
+  .wgrid > .nstack { margin-top: 0; display: flex; flex-direction: column; } .wgrid > .nstack > .nst-front { flex: 1; }
+  /* HOME-V3-CSS-END */
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head">
+    <div>
+      <div class="doc-kicker">Orbit Redesign · 2026-10 · Desktop 1440</div>
+      <h1>Web 新 UI</h1>
+      <p>NAV-V3（2026-10-08）：左栏 ホーム / 人脈 / iOrbit / イベント / Task / 受信箱；首页 = 组件网格 + 编辑模式；iOrbit 全屏 + 左侧历史可开合；プラン 收进 Task 页签。左侧 84px 窄边栏替代顶栏导航；主区 12 列卡片网格（2–3 列成组）；右侧 360px 常驻栏放 iOrbit 助手 /「次の一手」，在活动页变成评估详情（主从布局）。悬停：卡片上浮 3px、表格行出现快捷操作；点击评估卡切换右栏。</p>
+    </div>
+    <div class="doc-tools">
+      <div class="seg" data-ctl="theme"><button data-v="light">ライト</button><button data-v="dark">ダーク</button></div>
+      <div class="seg" data-ctl="pins"><button data-v="on" class="on">标注 ON</button><button data-v="off">OFF</button></div>
+    </div>
+  </div>
+  <nav class="doc-nav" id="docnav"></nav>
+  <div id="out"></div>
+</div>
+<script>
+/* V2KIT-JS-BEGIN */
+/* ===== プラン v2 口径（2026-10-07）：数据与计分与 b9-import-plan-v2.html 相同（满点 100 · 不封顶 · 跳过=满额斜纹 · 超目标半分）===== */
+const V2 = (() => {
+  const PER = {
+    /* v2.2：n = 「役割 × 状況」一文 · s = 固定短名 · slot = テンプレート枠（💰 資金調達）· evn = 会える活動 · route = 紹介ルート */
+    cfo: { n: 'シリーズA 前後の調達を、CFO として回した経験者', s: 'CFO', slot: 'CFO 経験者', emo: '📊', c: 'teal', w: 10, tgt: 1, unit: 10, step: 1, cand: 1, evn: 1, route: 1 },
+    ent: { n: 'この 3年以内にシリーズA を調達した、B2B SaaS の起業家', s: '起業家', slot: '調達経験のある起業家', emo: '🚀', c: 'apricot', w: 15, tgt: 5, unit: 3, step: 2, cand: 2, evn: 2, route: 1 },
+    ang: { n: 'SaaS を創業した経験があり、シード〜A に個人で出資しているエンジェル', s: 'エンジェル', slot: 'エンジェル投資家', emo: '🪽', c: 'pink', w: 10, tgt: 2, unit: 5, step: 2, cand: 1, evn: 1, route: 2 },
+    vc: { n: 'シリーズA のリードを取れる VC のパートナー', s: 'VC', slot: 'VC パートナー', emo: '💼', c: 'lav', w: 30, tgt: 3, unit: 10, step: 3, cand: 4, evn: 2, route: 1 },
+    cvc: { n: '製造業 DX に出資している、事業会社 CVC の投資担当', s: 'CVC', slot: 'CVC 担当者', emo: '🏢', c: 'blue', w: 15, tgt: 3, unit: 5, step: 3, cand: 0, evn: 1, route: 1 },
+    law: { n: 'シリーズA の投資契約・種類株式の交渉に立ち会える弁護士', s: '弁護士', slot: '弁護士（投資契約）', emo: '⚖️', c: 'teal', w: 10, tgt: 1, unit: 10, step: 4, cand: 1, evn: 2, route: 1 },
+    ev: { n: 'VC と起業家が集まる場へ行く', s: 'イベント', slot: 'イベント', emo: '🎟️', c: 'apricot', w: 10, tgt: 2, unit: 5, step: 0, cand: 3, evn: 3, ev: true },
+  };
+  const ORDER = ['cfo', 'ent', 'ang', 'vc', 'cvc', 'law', 'ev'];
+  const ST = {
+    s0: { cfo: 0, ent: 0, ang: 0, vc: 0, cvc: 0, law: 0, ev: 0 },
+    s46: { cfo: 0, ent: 2, ang: 0, vc: 2, cvc: 0, law: 'skip', ev: 2 },
+  };
+  const STEPS = [
+    [1, 'ピッチと事業計画を固める', '投資家に会う前に、数字と物語の穴を潰しておくと、1回の面談で進む距離が伸びます。', ['cfo'], '同規模のシリーズA 事例 · あなたの目標「3億円」から逆算'],
+    [2, '調達経験のある先輩・エンジェルに相談', '最近同じ規模を調達した人から、VC の選び方・相場観・紹介ルートを得られます。', ['ent', 'ang'], '紹介経由の面談は進みやすい傾向（一般的な調達の進め方）'],
+    [3, 'VC と接点を持つ', 'リード候補を 3 社以上、並行で。事業会社の CVC は条件の選択肢を増やします。', ['vc', 'cvc'], 'シリーズA の典型的な投資家構成 · あなたの業種（製造業向け SaaS）'],
+    [4, 'DD・条件交渉', '投資契約・種類株式の条件は後から変えにくいので、署名前に専門家の目を入れます。', ['law'], '投資契約で論点になりやすい条項（優先清算・希薄化防止）'],
+    [5, 'クロージング', '新しく会う人はいません。Step 3・4 の相手と着地させます。', [], ''],
+  ];
+  const pts = (k, n) => { const p = PER[k]; if (n === 'skip') return { base: p.w, bonus: 0, skip: true, n: 0 }; return { base: Math.min(n, p.tgt) * p.unit, bonus: Math.max(0, n - p.tgt) * p.unit / 2, skip: false, n }; };
+  const total = s => ORDER.reduce((a, k) => { const r = pts(k, ST[s][k]); return a + r.base + r.bonus; }, 0);
+  const bonusOf = s => ORDER.reduce((a, k) => a + pts(k, ST[s][k]).bonus, 0);
+  const skipOf = s => ORDER.reduce((a, k) => { const r = pts(k, ST[s][k]); return a + (r.skip ? r.base : 0); }, 0);
+  const talkOf = s => total(s) - bonusOf(s) - skipOf(s);
+  const fmt = v => Number.isInteger(v) ? v : v.toFixed(1);
+  /* 分数构成条：实色 = 话出来的分 · 斜纹 = 习熟跳过 · 豆沙 = 超目标后的半分；o.thin 细条（首页/小组件），o.labels 类型名 */
+  const sbar = (s, o = {}) => {
+    const bon = bonusOf(s), scale = Math.max(100, 100 + bon);
+    const segs = ORDER.map(k => { const p = PER[k], r = pts(k, ST[s][k]); return `<div class="sg ${r.skip ? 'sk' : ''}" style="flex:${p.w}">${r.skip ? '' : `<b style="width:${r.base / p.w * 100}%"></b>`}</div>`; }).join('') + (bon ? `<div class="sg bonus" style="flex:${bon}"></div>` : '');
+    const mark = bon ? `<span class="m100" style="left:${100 / scale * 100}%"><em>満点 100</em></span>` : '';
+    const lbls = o.labels ? `<div class="v2slbl">${ORDER.map(k => `<span style="flex:${PER[k].w}">${PER[k].s}</span>`).join('')}${bon ? `<span style="flex:${bon};color:var(--rose-700)">+${fmt(bon)}</span>` : ''}</div>` : '';
+    return `<div class="v2bar ${o.thin ? 'thin' : ''} ${o.cls || ''}" ${o.style ? `style="${o.style}"` : ''}>${segs}${mark}</div>${lbls}`;
+  };
+  const legend = (full = true, cls = '') => `<div class="v2lg ${cls}"><span><i class="v2sw solid"></i>話して得た点</span><span><i class="v2sw hatch"></i>習熟済み（スキップ）</span>${full ? '<span><i class="v2sw bonus"></i>目標超えの加点（半分）</span>' : ''}<span><i class="v2sw"></i>まだの点</span></div>`;
+  const mbar = (k, s) => { const p = PER[k], r = pts(k, ST[s][k]); if (r.skip) return '<div class="v2mb sk"></div>'; const tot = p.w + r.bonus; return `<div class="v2mb"><b style="width:${r.base / tot * 100}%"></b>${r.bonus ? `<b class="bo" style="width:${r.bonus / tot * 100}%;margin-left:2px"></b>` : ''}</div>`; };
+  const pchips = (k, s) => {
+    const p = PER[k], r = pts(k, ST[s][k]), u = p.ev ? '回' : '人';
+    if (r.skip) return '<span class="chip">習熟済み · スキップ</span>';
+    const a = [`<span class="chip ${r.n >= p.tgt ? 'teal' : ''}">${r.n} / ${p.tgt}${u}${r.n >= p.tgt ? ' 達成' : ''}</span>`];
+    if (r.n < p.tgt) a.push(p.cand ? `<span class="chip lav">${p.ev ? `おすすめ ${p.cand}件` : `候補 ${p.cand}人`}</span>` : '<span class="chip">人脈にいません</span>');
+    return a.join('');
+  };
+  const prow = (k, s, cls = '') => { const p = PER[k], r = pts(k, ST[s][k]); return `<div class="v2prow ${cls}"><span class="emo sm ${p.c}">${p.emo}</span><div class="pm"><b>${p.n}</b><div class="chips">${pchips(k, s)}</div></div><div class="pe"><div class="v2pp">${fmt(r.base + r.bonus)}<small> / ${p.w}</small></div>${mbar(k, s)}</div></div>`; };
+  const stepBlock = (st, s, o = {}) => { const [n, t, why, ks, w] = st;
+    return `<div class="v2step ${o.cls || ''}"><span class="sn">${n}</span><div data-why-box><div class="st"><span>${t}</span>${w ? '<span class="why">?</span>' : ''}</div>${o.short ? '' : `<div class="lbl" style="line-height:1.6;margin-top:3px">${why}</div>`}${w ? `<div class="why-body" hidden>根拠：${w}</div>` : ''}</div>
+      ${ks.length ? ks.map(k => { const p = PER[k], r = pts(k, ST[s][k]); return `<div class="v2pcard ${o.pk === k ? o.pkc : ''}"><div class="row" style="gap:10px"><span class="emo sm ${p.c}">${p.emo}</span><b style="flex:1;min-width:0" class="v2ell">${p.n}</b>${r.skip ? '<span class="chip">習熟済み</span>' : p.cand ? `<span class="chip lav">人脈に ${p.cand}人</span>` : '<span class="chip">人脈にいません</span>'}</div>
+        <div class="pts"><div><span class="lbl">配点</span><b>${p.w}</b></div><div><span class="lbl">獲得</span><b>${fmt(r.base + r.bonus)}</b></div><div><span class="lbl">目標</span><b>${p.tgt}<small style="font-size:11px;color:var(--ink-3)">人</small></b></div></div></div>`; }).join('') : '<div class="ghost-row" style="margin-top:8px">新しく会う人はいません</div>'}</div>`; };
+  const evBlock = (s, cls = '') => { const r = pts('ev', ST[s].ev); return `<div class="card ${cls}" style="background:linear-gradient(135deg,var(--mac-apricot),var(--surface) 70%)"><div class="row" style="gap:10px"><span class="emo sm apricot">🎟️</span><div style="flex:1;min-width:0"><b style="font-size:13.5px">イベント</b><div class="lbl">おすすめに参加 1回 +5 · 2回まで満額、以降は半分</div></div><div class="v2pp">${fmt(r.base + r.bonus)}<small> / 10</small></div></div></div>`; };
+  /* 今日のチャンス（首页第二卡 / 计划页 / 小组件共用文案） */
+  const TODAY = {
+    s0: { plus: 10, t: 'CFO 経験者と話す', d: '伊藤 直子さん（ハルモニア CFO）に、事業計画の壁打ちを提案', tag: 'CFO 経験者 · Step 1', btn: '面談を提案', why: '根拠：伊藤さんは名刺で「CFO」· 面談メモ 2件（関係が近い）· CFO 経験者は 1人で満額 10点' },
+    s46: { plus: 10, t: 'VC パートナーと話す', d: '今夜の CFO Night Tokyo に VC パートナーが 2人来ます', tag: 'VC パートナー · 2 / 3人', btn: '会う準備をする', why: '根拠：CFO Night Tokyo vol.18 の参加者タグ「VC」2名 · VC パートナーは 2 / 3人で未達（1人 10点）' },
+  };
+  /* 首页：头像排 + 每周新增折线（灰紫单色） */
+  const avs = (list, more, size = 'sm') => `<div class="v2avs">${list.map(c => `<div class="av ${size} ${c.c}">${c.i}</div>`).join('')}${more ? `<span class="more">+${more}</span>` : ''}</div>`;
+  const spark = (vals, w = 112, h = 40) => {
+    const mx = Math.max(...vals, 1), st = w / (vals.length - 1);
+    const P = vals.map((v, i) => [+(i * st).toFixed(1), +(h - 3 - (v / mx) * (h - 8)).toFixed(1)]);
+    const d = P.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ');
+    const L = P[P.length - 1];
+    return `<svg class="v2spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path class="ar" d="${d} L${w} ${h} L0 ${h} Z"/><path class="ln" d="${d}"/><circle class="pt" cx="${L[0]}" cy="${L[1]}" r="3.2"/></svg>`;
+  };
+  /* ===== v2.2 呈现（2026-10-08，画法同 b10-plan-example.html；分数・类型集合・配点・ST 不变）===== */
+  const GOAL = { t: 'シリーズA 資金調達（3億円）', kind: '💰 資金調達' };
+  const KETSU = '先に CFO 経験者と数字を固め、同じ規模を調達した先輩の紹介で VC 3社に並行で当たる。CVC は条件の選択肢として後から足す。';
+  const KETSU_WHY = '根拠：確定した前提 6件（ラウンド シリーズA · 3億円 · ARR 8,000万円 · 既存株主 エンジェル 2名 · 締切 2027年3月 · 週 15時間）· 業界の現状 3件（L-101 国内シリーズA の調達額 · L-104 リードと条件 · L-117 CVC の出資方針）· AI 修正 1回';
+  /* Step：完了の目安（数えられる状態）· 人物类型 chip（イベント枠は Step 2・3 で会える） */
+  const MEY = {
+    1: 'ピッチ資料と 3年の事業計画ができ、CFO 経験者 1人に数字を見てもらう',
+    2: '同じ規模を調達した先輩から、VC の候補と紹介を 2件もらう',
+    3: 'リード候補 3社と 1回目の面談を終え、1社が DD に進む',
+    4: '投資契約の主要条項（優先清算・希薄化防止）を、署名前に弁護士と確認する',
+    5: '着金と登記が終わる',
+  };
+  const SEV = { 2: 1, 3: 1 };
+  const chipsOf = n => { const st = STEPS.find(x => x[0] === n); return st[3].concat(SEV[n] ? ['ev'] : []); };
+  const stepsOf = k => STEPS.filter(st => chipsOf(st[0]).includes(k)).map(st => st[0]);
+  const STAT = { s46: { 1: ['CFO 0 / 1人', ''], 2: ['起業家 2 / 5人', 'teal'], 3: ['VC 2 / 3人', 'lav'], 4: ['習熟済み', ''], 5: ['まだ', ''] } };
+  const tchip = (k, cls = '') => { const p = PER[k]; return `<span class="chip ${p.ev ? '' : p.c} ${cls}">${p.emo} ${p.s}</span>`; };
+  const step22 = (st, s, o = {}) => { const [n, t, why, ks, w] = st, S = (STAT[s] || {})[n], ch = chipsOf(n);
+    return `<div class="v2step v22step ${o.cls || ''}"><span class="sn">${n}</span><div data-why-box><div class="st"><span>${t}</span>${w ? '<span class="why">?</span>' : ''}</div>${o.short ? '' : `<div class="lbl" style="line-height:1.6;margin-top:3px">${why}</div>`}${w ? `<div class="why-body" hidden>根拠：${w}</div>` : ''}</div>
+      <div class="v22mey ${o.mcls || ''}">${ic('flag', 'sm')}<div class="mt"><small>完了の目安</small>${MEY[n]}</div>${S ? `<span class="chip ${S[1]}">${S[0]}</span>` : ''}</div>
+      ${S && o.okStep === n ? `<div class="confirm-card in-row ${o.okcls || ''}" style="padding:10px 12px"><div style="font-size:12px;line-height:1.55">「${t}」は完了しましたか？</div><div class="row" style="gap:6px;margin-top:8px"><span class="lbl" style="flex:1">完了はあなたが決めます</span><button class="btn sm ghost">まだ</button><button class="btn sm primary">完了にする</button></div></div>` : ''}
+      ${ch.length ? `<div class="chips">${ch.map(k => tchip(k)).join('')}</div>` : '<div class="lbl" style="margin-top:8px">新しく会う人はいません · Step 3・4 の相手と着地させます</div>'}</div>`; };
+  /* 人物タイプ卡：上 = 短名 · Step，名称 = 「役割 × 状況」一句（不截断），三格 = 人脈の候補 / 会える活動 / 紹介ルート */
+  const tcard = (k, s, o = {}) => { const p = PER[k], r = pts(k, ST[s][k]);
+    const m3 = `<div class="${p.cand ? '' : 'z'}"><b>${p.cand}<small>人</small></b><span>${p.cand ? '人脈の候補' : '人脈にいない'}</span></div><div class="${p.evn ? '' : 'z'}"><b>${p.evn}</b><span>会える活動</span></div><div class="${p.route ? '' : 'z'}"><b>${p.route}</b><span>紹介ルート</span></div>`;
+    return `<div class="v22tc ${o.cls || ''}"><div class="row" style="gap:10px;align-items:flex-start"><span class="emo sm ${p.c}">${p.emo}</span><div style="flex:1;min-width:0"><div class="v22tk">${p.s} · Step ${stepsOf(k).join('・')}</div><b class="v22tn">${p.n}</b></div><div class="v2pp">${fmt(r.base + r.bonus)}<small> / ${p.w}</small></div></div>
+      <div class="v22m3">${m3}</div>
+      <div class="v22tf"><span class="lbl">${r.skip ? '習熟済み · スキップ（満額）' : `${r.n} / ${p.tgt}人 · 1人 ${p.unit}点`}</span>${mbar(k, s)}</div></div>`; };
+  /* イベント：人物タイプと分けて 1ブロック（おすすめ = 固定 5項目スコア順） */
+  const EVREC = [['Japan SaaS Summit 2026 秋', '10月16日（金）· 東京国際フォーラム', 82, 'VC 約5名 · 起業家 約12名'], ['CFO Night Tokyo vol.18', '今夜 19:00 · 渋谷ストリーム', 74, 'VC 2名 · CFO 約10名'], ['製造業 DX カンファレンス 大阪', '10月23日（金）· グランフロント大阪', 68, 'CVC 約3名']];
+  const evRing = sc => ring(42, 5, [{ v: sc, c: sc >= 70 ? 'var(--plum-700)' : sc >= 50 ? 'var(--plum-500)' : 'var(--rose-500)', max: 100 }], `<span style="font-family:var(--font-num);font-weight:800;font-size:12px">${sc}</span>`);
+  const evRow = ([n, d, sc, m]) => `<div class="v22ev">${evRing(sc)}<div class="meta"><b>${n}</b><div class="lbl">${d}</div><span class="chip lav" style="margin-top:4px">${m}</span></div></div>`;
+  const evCard22 = (s, o = {}) => { const p = PER.ev, r = pts('ev', ST[s].ev);
+    return `<div class="card ${o.cls || ''}"><div class="card-h" style="margin-bottom:2px"><h3><span class="emo sm apricot" style="vertical-align:-6px;margin-right:6px">🎟️</span>イベント</h3><div class="v2pp">${fmt(r.base + r.bonus)}<small> / ${p.w}</small></div></div>
+      <div class="lbl">${p.n} · 参加 1回 +${p.unit} · ${p.tgt}回まで満額、以降は半分 · ${r.n} / ${p.tgt}回</div>${mbar('ev', s)}
+      <div class="${o.grid ? 'v22evg' : ''}">${(o.n ? EVREC.slice(0, o.n) : EVREC).map(evRow).join('')}</div></div>`; };
+  /* 確定した方案（見立て / 結論 一文）+ 统一按钮组：前提を見る · 方案を見直す（AI · 月3回）· 手動で編集 · 目標を達成した */
+  const ACTS = [['layers', '前提を見る', 'k-prem'], ['refresh', '方案を見直す', 'k-revise', 'AI · 月3回'], ['edit', '手動で編集', 'k-manual'], ['flag', '目標を達成した', 'k-achieve']];
+  const acts = (o = {}) => ACTS.map(([i, t, k, q]) => `<button class="btn ${o.sm ? 'sm' : ''} ${(o.pre || '') + k}">${ic(i, 'sm')}${t}${q ? `<span class="v22q">${q}</span>` : ''}</button>`).join('');
+  const diag22 = (s, o = {}) => `<div class="card ${o.cls || ''}" data-why-box><div class="row" style="gap:8px"><span class="emo sm teal">🧭</span><b style="font-size:13px;flex:1">確定した方案</b><span class="chip">${s === 's46' ? '手動編集済み' : '今日確定'}</span><span class="why">?</span></div>
+    <div style="font-size:13.5px;font-weight:700;line-height:1.6;margin-top:8px">${KETSU}</div>
+    <div class="why-body" hidden>${KETSU_WHY}${s === 's46' ? ' · 手動編集 1回（9/14）' : ''}</div>
+    ${o.acts ? `<div class="v22acts">${acts({ sm: false })}</div><div class="lbl" style="margin-top:8px">見直しは AI · 月 3回（あと ${s === 's46' ? 2 : 3}回）· 見直すたびに手動編集 1回</div>` : ''}
+    <div class="v2go">iOrbit の会話を見る${ic('right', 'sm')}</div></div>`;
+  /* 人物タイプ詳細（VC · 人脈にいる）：字段同 b10 ⑦ —— 役割×状況 一文 · なぜ · 聞くこと 3問 · 話せたの判定 · 見分け方 · 候補 · 紹介ルート · 会える活動 */
+  const TDVC = {
+    why: 'シリーズA では、リード投資家が評価額と金額を決め、ほかの投資家はその条件に乗ります。3億円の 1/3〜1/2 を出せる VC のパートナーと並行で話すと、条件を比べられ、締切（2027年3月）にも間に合います。',
+    whyb: '根拠：確定した前提（シリーズA · 3億円 · 製造業向け SaaS · 締切 2027年3月）· 業界の現状 L-104（リードが条件を決める慣行）· テンプレート枠「VC パートナー」配点 30',
+    q: ['いまのファンドで、シリーズA のリードを取る条件（ARR・成長率）は？', '製造業向け SaaS で、最近検討した案件・見送った案件の理由は？', 'リードを取るとき、一緒に入ることが多い投資家はどこですか？'],
+    sig: [['役職', ['パートナー', 'GP', '代表パートナー']], ['ファンド', ['直近 30億円以上', 'A のリード実績']], ['領域', ['B2B SaaS', '製造業 DX']], ['イベント', ['「投資家」タグ', 'ピッチ審査員']]],
+  };
+  const VCAND = [
+    { n: '高橋 美咲', i: '高', c: 'c2', co: '青葉ベンチャーズ', role: 'パートナー', sc: 91, on: 1, w: 'SaaS のシリーズA でリード 6件。前回「ARR 1億円が見えたら、また」と言われている', op: '「ARR 1億円の見込み」の報告＋リードの条件を聞く', last: '最終接点 2日前', why: '名刺「パートナー」· SaaS 領域に年 8社出資（公開情報）· 面談メモ 2件（9/30 · 10/5）' },
+    { n: '森 恭平', i: '森', c: 'c1', co: '東雲キャピタル', role: 'プリンシパル', sc: 78, on: 1, w: '製造業 DX に絞った新ファンド（1号 50億円）の担当。パートナーにつなぐ役', op: '「製造業向け SaaS のシリーズA」として 15分の紹介を', last: '2024年3月に LinkedIn でつながる', why: 'LinkedIn「プリンシパル」· ファンドの投資方針「製造業 DX」（公開情報）· 共通のつながり 3名' },
+    { n: '山本 彩', i: '山', c: 'c4', co: '東都キャピタル', role: 'シニアアソシエイト', sc: 64, on: 0, w: 'パートナーではないが、社内で案件を上げられる。前回、資料の再送を頼まれたまま', op: '資料の再送＋直近の数字を一言', last: '最終接点 24日前', why: '名刺「シニアアソシエイト」· 面談メモ 1件（9/13）· 未対応の依頼 1件' },
+    { n: '佐々木 遼', i: '佐', c: 'c3', co: '湾岸グロース・パートナーズ', role: 'パートナー', sc: 58, on: 0, orbit: 1, w: 'シード中心で、A はフォローで入る方針。リード候補の紹介役として', op: '9/18 の名刺交換のお礼＋リードを取りそうな VC を聞く', last: '9/18 名刺交換', why: '名刺「パートナー」· 投資実績 シード 80%（公開情報）· Orbit ユーザー' },
+  ];
+  const judgeVC = () => [['3問のうち 2つ以上を聞けた面談メモがある', '+' + PER.vc.unit], [`${PER.vc.tgt}人目を超えた分は半分ずつ、上限なし`, '+' + PER.vc.unit / 2], [`名前なしの自己申告は、目標の ${PER.vc.tgt}人まで`, '+' + PER.vc.unit]];
+  return { PER, ORDER, ST, STEPS, pts, total, bonusOf, skipOf, talkOf, fmt, sbar, legend, mbar, pchips, prow, stepBlock, evBlock, TODAY, avs, spark,
+    GOAL, KETSU, KETSU_WHY, MEY, STAT, chipsOf, stepsOf, tchip, step22, tcard, EVREC, evRing, evRow, evCard22, ACTS, acts, diag22, TDVC, VCAND, judgeVC };
+})();
+/* V2KIT-JS-END */
+/* HOME-V3-JS-BEGIN */
+/* ===== 首页共享 helper（app.html / web.html 各一份，内容相同；HV3 生成脚本从 app.html 复制）=====
+   NAV-V3（2026-10-08）：首页 = 可自定义组件容器，去掉「軌道ビュー」；组件内容由 HWX 生成，App 用 .hw 小/中格、Web 用 .card spanN */
+/* 今週ストリップ（组件库「今週」/ Task カレンダー 共用）：[曜日, 日, 予定の色点, 過去?, 今日?]（10/7 水 = 今日） */
+const WEEK = many => [['月', 5, many ? ['blue'] : [], 1], ['火', 6, many ? ['apricot', 'lav'] : [], 1], ['水', 7, many ? ['blue', 'apricot', 'lav'] : ['lav'], 0, 1], ['木', 8, many ? ['teal'] : []], ['金', 9, many ? ['lav', 'pink'] : ['apricot']], ['土', 10, []], ['日', 11, []]];
+const TODAY_TL = many => many ? [['10:00', 'blue', '伊藤 直子さんとオンライン面談', '資本政策の壁打ち · 45分'], ['14:30', 'apricot', '北辰製作所 訪問', '鈴木 大輔さん · 品川'], ['19:00', 'lav', 'CFO Night Tokyo vol.18', '会いたい人 6名 · 渋谷ストリーム']] : [['19:00', 'lav', 'CFO Night Tokyo vol.18', '会いたい人 2名 · 渋谷ストリーム']];
+const wk7 = many => `<div class="wk7">${WEEK(many).map(([d, n, dots, past, on]) => `<button class="wd ${on ? 'on' : ''} ${past ? 'past' : ''}"><small>${d}</small><b>${n}</b><span class="dts">${dots.map(c => `<i class="${c}"></i>`).join('')}</span></button>`).join('')}</div>`;
+
+/* 今日の一手：堆叠卡（全部止于草稿；NAV-V3 后收进 Task › To-do） */
+const NEXT = {
+  many: [
+    ['💌', 'pink', '高橋さんへ昨日の面談のお礼を', '事業計画書 v3 の送付もあわせて。下書きは作成済みです。', '根拠：10/6 面談メモ「v3 を送る」· お礼メールは未送信'],
+    ['🙋', 'teal', '渡辺さんに投資家の紹介を依頼', '紹介をお願いできる VC パートナーが 2名見つかりました。', '根拠：渡辺さん（Nexa Robotics）は同時期にシリーズA を調達 · 共通の投資家 2社'],
+    ['🤝', 'apricot', '加藤さんに紹介先 3社のお礼を', '中部の製造業 3社をご紹介いただいた件。', '根拠：10/2 のメモ「3社紹介」· お礼の記録なし'],
+  ],
+  few: [
+    ['📇', 'apricot', '鈴木さんに名刺交換のお礼を', 'PoC の話を進めるきっかけになります。', '根拠：10/6 名刺交換（北辰製作所 · DX 推進室 室長）· まだ連絡していません'],
+    ['📊', 'teal', '伊藤さんに事業計画の壁打ちを相談', 'CFO 経験者と話すと、プラン スコア +10。', '根拠：伊藤さんは名刺で「CFO」· プランの Step 1'],
+  ],
+};
+const nface = ([e, c, t, d, w], k, n) => `<div class="nst-face ${k === 0 ? 'on' : ''}" data-why-box><div class="row" style="gap:8px;margin-bottom:8px"><span class="emo sm ${c}">${e}</span><b style="font-size:13px">今日の一手</b><span class="nst-n" style="margin-left:auto">${k + 1} / ${n}</span><button class="lbtn nst-next" aria-label="次へ">${ic('right', 'sm')}</button></div>
+  <div style="font-size:15px;font-weight:700;line-height:1.5">${t}</div><div class="lbl" style="margin-top:3px;line-height:1.6">${d}</div>
+  <div class="row" style="margin-top:12px;gap:8px"><button class="btn sm primary">${ic('mail', 'sm')}下書きを開く</button><button class="btn sm">あとで</button><span class="why" style="margin-left:auto">?</span></div>
+  <div class="why-body" hidden>${w}</div><div class="lbl" style="margin-top:8px">下書きまで · 送信はあなたが行います</div></div>`;
+const nstack = (many, cls = '') => { const L = NEXT[many ? 'many' : 'few']; return `<div class="nstack ${cls}">${L.length > 2 ? '<div class="nst-back b2"></div>' : ''}<div class="nst-back b1"></div><div class="card nst-front">${L.map((x, k) => nface(x, k, L.length)).join('')}</div></div>`; };
+/* 次へ：点 › 或左右滑 → 下一张（循环） */
+document.addEventListener('click', e => { const b = e.target.closest('.nst-next'); if (!b) return; const fs = [...b.closest('.nst-front').querySelectorAll('.nst-face')], i = fs.findIndex(f => f.classList.contains('on')); fs.forEach((f, k) => f.classList.toggle('on', k === (i + 1) % fs.length)); });
+
+/* 人脈（⑨ A6 同款）：信息浓度三点 + 来源 chip */
+const dn = (d, cls = '') => `<span class="dn d${d} ${cls}" title="情報の濃さ"><i></i><i></i><i></i></span>`;
+const SRC = { meishi: ['scan', '名刺', ''], li: ['link', 'LinkedIn', ''], tel: ['phone', '連絡先', ''], ev: ['calendar', 'イベント', ''], hand: ['pen', '手入力', ''], self: ['check', '本人入力', 'teal'] };
+const src = k => `<span class="chip ${SRC[k][2]}">${ic(SRC[k][0])}${SRC[k][1]}</span>`;
+const NP = [
+  { n: '高橋 美咲', i: '高', c: 'c2', co: '青葉ベンチャーズ', role: 'パートナー', d: 3, s: 'meishi', rel: 'VC パートナー · 話した', last: '2日前' },
+  { n: '松井 遥', i: '松', c: 'c4', co: '株式会社ソラノテ', role: '取締役 COO', d: 3, s: 'self', rel: '起業家（候補）', last: '今日' },
+  { n: '伊藤 直子', i: '伊', c: 'c4', co: '株式会社ハルモニア', role: 'CFO', d: 3, s: 'meishi', rel: 'CFO 経験者', last: '今日' },
+  { n: '鈴木 大輔', i: '鈴', c: 'c3', co: '北辰製作所', role: 'DX 推進室 室長', d: 2, s: 'meishi', rel: '', last: '昨日' },
+  { n: '森 恭平', i: '森', c: 'c1', co: '東雲キャピタル', role: 'プリンシパル', d: 1, s: 'li', rel: 'VC（候補）', last: '2024年3月につながる' },
+  { n: '青木 里奈', i: '青', c: 'c5', co: 'Kanade AI', role: 'CTO', d: 1, s: 'li', rel: '', last: '2023年11月につながる' },
+  { n: '岡田 紗希', i: '岡', c: 'c2', co: 'Sakura Growth Partners', role: 'ヴァイスプレジデント', d: 1, s: 'li', rel: '', last: '2025年6月につながる' },
+  { n: '前田 隼人', i: '前', c: 'c3', co: '', role: '', d: 1, s: 'tel', rel: '', last: '電話番号のみ' },
+  { n: '石川 陽介', i: '石', c: 'c5', co: '石川デザイン事務所', role: '代表', d: 1, s: 'hand', rel: '', last: '10/3 登録' },
+  { n: '大野 真司', i: '大', c: 'c4', co: '大野商店', role: '店主', d: 2, s: 'meishi', rel: '', last: '10/5 名刺交換' },
+];
+/* 口径：286 = 身元だけ 74 + 名刺レベル 171 + 関係まで 41；出どころ 名刺 204 · 連絡先 41 · LinkedIn 22 · イベント 8 · 手入力 8 · 本人入力 3；few 5 = 伊藤・高橋・鈴木・大野・石川（2026-10-18 用户定 §B-1：删「情報が少ない人」页签，分类页签 = すべて / 目標に関係 / 要フォロー（有未完成 To-do 关联此人）；出どころ 加「イベント」，汎用 CSV 算手入力） */
+/* PX2 D02: the first nine rows use the same 2026-10-19 fixture clock. */
+const NET_MANY = [[NP[0], '13日前'], [NP[2], '15日前'], [NP[1], '19日前'], [NP[4], '13日前'], [NP[3], '6/29 登録'], [NP[7], '3/21 登録'], [NP[5], '15日前'], [NP[6], '14日前'], [NP[8], '15日前']].map(([p, last]) => ({ ...p, last }));
+const NET_FEW = [NP[2], NP[0], NP[3], NP[9], NP[8]];
+const DOORS = [
+  ['meishi', '📇', 'apricot', '名刺スキャン', '会社・役職・連絡先 ＋ いつ・どこで会ったか', 2, '1枚 / まとめて最大100枚'],
+  ['invite', '🤝', 'pink', '招待コード', '相手が自分で入力。いちばん詳しく、更新も届きます', 3, 'リンク・QR'],
+  ['hand', '✍️', 'lav', '手入力', '氏名だけで登録可。署名を貼り付けると自動で分けます', 1, ''],
+  ['tel', '📱', 'blue', '連絡先から', '氏名と電話番号が中心。人数は多いが情報は少なめ', 1, 'iPhone · Google'],
+  ['li', '🔗', 'teal', 'LinkedIn', '会社・役職・つながった日。メールはほぼ含まれません', 1, 'CSV 書き出し'],
+];
+const doorTile = ([k, e, c, t, g, d]) => `<div class="door k-door-${k}"><div class="row between"><span class="emo ${c}">${e}</span>${dn(d)}</div><div><b>${t}</b><div class="gets">${g}</div></div></div>`;
+const doorRow = ([k, e, c, t, g, d, sub]) => `<div class="door k-door-${k}"><span class="emo ${c}">${e}</span><div class="dm"><b>${t}${sub ? `<span class="lbl" style="font-weight:600;margin-left:6px">${sub}</span>` : ''}</b><div class="gets">${g}</div></div>${dn(d)}</div>`;
+const densLegend = (cls = '') => `<div class="row ${cls}" style="gap:10px;font-size:11px;color:var(--ink-3);justify-content:center">${dn(1)}身元だけ ${dn(2)}名刺レベル ${dn(3)}関係まで</div>`;
+
+/* ===== NAV-V3 首页组件：内容只放核心摘要（无轨道、少高亮）=====
+   s = 'empty' | 'few' | 'many'；默认组件 = 今日やること · プラン スコア · 人脈 · 次のイベント · 秘書から；组件库另有 判断待ち · 今週 · イベント推薦 · メモ */
+const hwH = (e, c, t, extra = '') => `<div class="hw-h"><span class="emo sm ${c}">${e}</span><div class="lbl">${t}</div>${extra}<span class="go">${ic('right', 'sm')}</span></div>`;
+const HW_TODO = {
+  many: [['ck', '高橋さんへ面談のお礼', '下書き済み · 送信はあなた', 'lav', '今日の一手'], ['ck', '山本 彩さんに資料を再送', '東都キャピタル · 24日間 未連絡', 'coral', '期限超過'], ['tm', '10:00', '伊藤 直子さんとオンライン面談', '資本政策の壁打ち · 45分']],
+  few: [['ck', '鈴木さんに名刺交換のお礼', '北辰製作所 · 10/6 交換', 'lav', '今日の一手'], ['ck', '石川 陽介さんとは、どこで？', '手入力 · ひとつ選ぶだけ', '', '1問']],
+};
+const HW_PPL = { many: [NP[0], NP[2], NP[1], NP[3]], few: [NP[2], NP[0], NP[3]] };
+// 主会话代定 §R10-10：Q5 首期不读取 Gmail 正文，首页秘書只展示期限与活动推荐。
+const HW_SEC = {
+  many: [['⏰', 'apricot', '期限', 'SaaS Summit の早割は明後日まで', '参加予定に入っていますが、まだ申し込んでいません'], ['🎯', 'lav', 'おすすめ', '製造業 DX カンファレンス 大阪', 'CVC 担当者 約3名 · プランの Step 3 に合います']],
+  few: [['🎯', 'lav', 'おすすめ', 'CFO Night Tokyo vol.18（今夜）', 'CFO 経験者 約10名 · プランの Step 1 に合います']],
+};
+const HWX = {
+  todo: (s, o = {}) => { const L = HW_TODO[s];
+    if (s === 'empty') return hwH('✅', 'teal', '今日やること') + `<div class="hw-empty">はじめの 3ステップ</div>${[['名刺を3枚追加', '0 / 3', 'lav'], ['目標を1つ決める', '', ''], ['最初のプランを受け取る', '', '']].map(([t, c, cc], k) => `<div class="hw-row"><span class="ck"></span><div class="hmt"><b>${k + 1}. ${t}</b></div>${c ? `<span class="chip ${cc}">${c}</span>` : ''}</div>`).join('')}`;
+    return hwH('✅', 'teal', '今日やること', `<span class="chip" style="margin-left:4px">${s === 'many' ? 5 : 2}</span>`) + L.map(([t, a, b, c, d]) => t === 'tm' ? `<div class="hw-row"><time>${a}</time><div class="hmt"><b>${b}</b><span>${c}</span></div></div>` : `<div class="hw-row"><span class="ck"></span><div class="hmt"><b>${a}</b><span>${b}</span></div>${d ? `<span class="chip ${c}">${d}</span>` : ''}</div>`).join('') + (s === 'many' ? `<div class="hw-foot push">ほか 2件 · Task › To-do${ic('right', 'sm')}</div>` : ''); },
+  score: (s, o = {}) => { if (s === 'empty') return hwH('🎯', 'pink', 'プラン スコア') + `<div class="hw-empty">目標を決めると、話すべき人のタイプとスコアが出ます。</div><button class="btn sm push" style="margin-top:10px">${ic('plus', 'sm')}目標を決める</button>`;
+    const S = s === 'many' ? 's46' : 's0', T = V2.TODAY[S];
+    return hwH('💰', 'pink', 'プラン スコア') + `<div class="row" style="gap:8px;align-items:baseline"><div class="big">${num(V2.total(S))}</div><span class="hw-sub">/ 100</span></div><div class="hw-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">シリーズA 資金調達</div>${V2.sbar(S, { thin: true })}<div class="push" style="margin-top:10px"><span class="v2chance">今日 +${T.plus}</span></div>`; },
+  net: (s, o = {}) => { if (s === 'empty') return hwH('👥', 'blue', '人脈') + `<div class="hw-empty">まだ誰もいません。名刺 1枚から始められます。</div><button class="btn sm primary push" style="margin-top:10px">${ic('scan', 'sm')}名刺をスキャン</button>`;
+    const many = s === 'many', L = HW_PPL[s].slice(0, o.n || HW_PPL[s].length);
+    return hwH('👥', 'blue', '人脈') + `<div class="row" style="gap:8px;align-items:baseline"><div class="big">${num(many ? 286 : 5)}<small>人</small></div><span class="delta">+${many ? 24 : 3} 今月</span></div>
+      <div class="hw-sub" style="margin-top:6px">最近の人</div><div class="hw-ppl">${L.map(p => `<div><div class="av sm ${p.c}">${p.i}</div><b>${p.n}</b><span>${p.co}</span></div>`).join('')}</div>`; },
+  event: (s, o = {}) => { if (s === 'empty') return hwH('🎟️', 'apricot', '次のイベント') + `<div class="hw-empty">URL かポスターで、行く価値を判定できます。</div><button class="btn sm push" style="margin-top:10px">${ic('link', 'sm')}評価する</button>`;
+    return hwH('🎟️', 'apricot', '次のイベント') + `<span class="chip apricot" style="align-self:flex-start">今夜 19:00</span><b style="display:block;font-size:14px;line-height:1.4;margin-top:8px">CFO Night Tokyo vol.18</b><div class="hw-sub">渋谷ストリーム</div><div class="hw-foot push">会いたい人 ${s === 'many' ? 6 : 2}名${ic('right', 'sm')}</div>`; },
+  sec: (s, o = {}) => { const L = HW_SEC[s];
+    if (s === 'empty') return hwH('🗂️', 'lav', '秘書から') + `<div class="hw-empty">人脈とイベントが増えると、申込の期限やあなたに合うイベントをここでお知らせします（1日 3件まで · 22:00–7:30 は通知しません）。</div>`;
+    return hwH('🗂️', 'lav', '秘書から', `<span class="chip" style="margin-left:4px">${L.length}</span>`) + L.map(([e, c, k, t, d]) => `<div class="hw-sec"><span class="emo sm ${c}">${e}</span><div class="hmt"><b>${t}</b><small>${d}</small></div><span class="k">${k}</span></div>`).join('') + `<div class="hw-foot push">受信箱「秘書」ですべて見る${ic('right', 'sm')}</div>`; },
+  /* 组件库（默认未放置） */
+  pend: (s, o = {}) => hwH('⚖️', 'pink', '判断待ち', `<span class="chip coral" style="margin-left:4px">4</span>`) + `<div class="hw-row"><div class="av sm c4">山</div><div class="hmt"><b>山本 彩さんに資料を再送</b><span>24日間 未連絡</span></div><span class="chip coral">期限超過</span></div><div class="hw-row"><div class="av sm c3">鈴</div><div class="hmt"><b>鈴木さんと PoC 日程を確定</b><span>候補 3枠を提案済み</span></div><span class="chip apricot">今日</span></div>`,
+  week: (s, o = {}) => hwH('🗓️', 'blue', '今週') + wk7(s === 'many'),
+  memo: (s, o = {}) => hwH('📝', 'teal', 'メモ') + `<div class="hw-row"><div class="hmt"><b>高橋さん · 2回目の面談</b><span>DD の資料リストを受領。11月に IC 予定</span></div></div>`,
+};
+const HW_LIB = [['todo', '✅', '今日やること', 'Task の今日分', '中'], ['score', '💰', 'プラン スコア', 'スコアと今日のチャンス', '小'], ['net', '👥', '人脈', '人数 · 最近の人', '中'], ['event', '🎟️', '次のイベント', '次に参加する予定', '小'], ['sec', '🗂️', '秘書から', '期限 · おすすめ', '中'], ['pend', '⚖️', '判断待ち', 'あなたの判断が必要なこと', '中'], ['week', '🗓️', '今週', '7日間の予定', '中'], ['evrec', '✨', 'イベント推薦', 'あなたに合うイベント', '中'], ['memo', '📝', 'メモ', '最近のメモ', '小']];
+/* App：.hw 容器（m = 横 2 格）· edit = 编辑模式（抖动 + −） */
+const hwA = (k, s, o = {}) => `<div class="hw ${o.m ? 'm' : ''} k-hw-${k} ${o.edit ? 'edit' : ''}">${o.mark === k ? '<i class="scrollto" data-off="14"></i>' : ''}${o.edit ? '<span class="minus">−</span>' : ''}${HWX[k](s, o)}</div>`;
+const hhint = (cls = '', t = '長押しで組み替え · 「編集」で追加・削除') => `<div class="hhint ${cls}">${ic('grid')}<span>${t}</span><button class="lbtn">${ic('x', 'sm')}</button></div>`;
+/* HOME-V3-JS-END */
+/* 状态 chip 语义（01-system ⑩）：見送り = 灰，不用分类粉 */
+const vchip = e => /見送り/.test(e.v) ? '' : e.vc;
+const C = D.contacts, E = D.events, G = D.goals;
+const searchBtn = `<button class="rbtn">${ic('search')}</button>`;
+/* NAV-V3：首页右上 = 🔔（红点）+ 編集；全局「追加」取消（加人在 人脈 页「人脈を追加」） */
+const headR = `<button class="rbtn">${ic('bell')}<span class="dot"></span></button><button class="btn k-wedit" style="height:40px">${ic('grid', 'sm')}編集</button>`;
+
+/* ---- 右栏：iOrbit 助手 ---- */
+function assistRail(s, ctx = 'ホーム') {
+  if (s === 'empty') return `<h4><span class="emo sm lav">✨</span>iOrbit</h4>
+    <div class="card" style="padding:16px"><b style="font-size:14px">はじめまして。</b><div class="sub" style="margin-top:6px;line-height:1.7">あなたの人脈・イベント・予定を覚えて、次にやることを提案する秘書です。まずは名刺を3枚追加すると、具体的な提案ができます。</div></div>
+    <div class="lbl">こんなことを聞けます</div>
+    <div style="display:grid;gap:8px">${['資金調達に向けて、誰に会うべき？', 'このイベント、行く価値ある？', '名刺の束をまとめて登録したい'].map(p => `<div class="prompt">${p}</div>`).join('')}</div>
+    <div style="flex:1"></div><div class="assist-in">${ic('sparkle', 'sm')}iOrbit に聞く…<span style="margin-left:auto">⌘K</span></div>`;
+  const many = s === 'many';
+  return `<h4><span class="emo sm lav">✨</span>次の一手 <span class="lbl" style="margin-left:auto;font-weight:500">${ctx}から</span></h4>
+    ${(many ? [['💌', 'pink', '高橋さんへお礼メール', '昨日の面談 · 下書き済み', '下書きを開く'], ['🙋', 'teal', '渡辺さんに投資家紹介を依頼', '紹介可能 2名', '依頼文を作る'], ['🥂', 'lav', '今夜の CFO Night の準備', '会いたい人 6名', '準備リスト']] : [['📊', 'teal', '伊藤さんに資本政策を相談', 'ハルモニア CFO', '依頼文を作る'], ['📇', 'apricot', 'あと名刺 5枚で人脈分析', '3 / 8 枚', 'スキャン']]).map(([e, c, t, d, a]) => `<div class="sugg"><div class="row" style="gap:10px"><span class="emo sm ${c}">${e}</span><div style="flex:1"><b style="font-size:13px">${t}</b><div class="lbl">${d}</div></div></div><div class="row" style="margin-top:10px;gap:6px"><button class="btn sm primary">${a}</button><button class="btn sm ghost">あとで</button></div></div>`).join('')}
+    <div class="lbl" style="margin-top:6px">最近の会話</div>
+    ${(many ? ['CVC 担当者に会う方法', 'ピッチ資料の市場規模'] : ['最初のプランについて']).map(t => `<div class="row" style="font-size:12.5px;gap:8px;color:var(--ink-2)">${ic('clock', 'sm')}${t}</div>`).join('')}
+    <div style="flex:1"></div><div class="assist-in">${ic('sparkle', 'sm')}iOrbit に聞く…<span style="margin-left:auto">⌘K</span></div>`;
+}
+
+/* ---- ホーム（NAV-V3：组件网格 + 编辑模式；右栏 = 次の一手）：默认 今日やること span5 · プラン スコア span4 · 次のイベント span3 · 人脈 span5 · 秘書から span7 ---- */
+const hwW = (k, s, span, o = {}) => `<div class="card hw ${span} k-hw-${k} ${o.edit ? 'edit' : ''}">${o.edit ? '<span class="minus">−</span>' : ''}${HWX[k](s, o)}</div>`;
+const wOrbCard = s => hwW('net', s, 'span7');   /* 旧导出名保留（b 文件 HV3 兼容）：原「軌道ビュー」首卡 → 新「人脈」组件 */
+const wScoreCard = s => { const many = s === 'many', S = many ? 's46' : 's0', T = V2.TODAY[S];
+  return `<div class="card span5 k-wscore" data-why-box><div class="row between"><div class="row" style="gap:8px;min-width:0"><span class="emo sm pink">💰</span><div style="min-width:0"><div class="lbl">プラン スコア</div><b style="font-size:12.5px">${G.main.t}</b></div></div><span class="v2chance">今日 +${T.plus} のチャンス</span></div>
+      <div class="row" style="gap:12px;align-items:baseline;margin-top:10px"><div class="big" style="font-size:56px">${num(V2.total(S))}</div><span class="lbl">${many ? `話して ${V2.talkOf(S)} · スキップ ${V2.skipOf(S)}` : '最初の一歩'}<br>満点 100 · 上限なし</span></div>
+      ${V2.sbar(S, { labels: true })}${V2.legend(false)}
+      <div style="flex:1;min-height:12px"></div><div class="v2today"><span class="emo sm ${many ? 'lav' : 'teal'}">${many ? '💼' : '📊'}</span><div class="meta"><b>${T.t}</b><span>${T.d}</span></div><span class="v2plus">+${T.plus}</span><span class="why">?</span></div>
+      <div class="why-body" hidden>${T.why}</div>
+      <div class="v2go">Task › プラン を開く${ic('right', 'sm')}</div></div>`; };
+const wWeekCard = many => `<div class="card span12 k-wweek"><div class="card-h"><h3>今週 <span class="lbl" style="font-weight:600">10月5日–11日</span></h3><span class="more">カレンダー${ic('right', 'sm')}</span></div>
+    <div class="wk7" style="gap:10px">${WEEK(many).map(([d, n, dots, past, on]) => `<button class="wd ${on ? 'on' : ''} ${past ? 'past' : ''}" style="border-radius:18px;flex-direction:row;justify-content:center;gap:8px;padding:10px 0"><small>${d}</small><b>${n}</b><span class="dts">${dots.map(c => `<i class="${c}"></i>`).join('')}</span></button>`).join('')}</div>
+    <div class="wk-open" style="--nx:${2.5 / 7 * 100}%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${TODAY_TL(many).map(([t, c, n, d]) => `<div class="mac ${c}" style="border-radius:16px;padding:10px 14px"><b style="font-family:var(--font-num);font-size:13px">${t}</b><b style="display:block;font-size:13px;margin-top:2px">${n}</b><div class="lbl">${d}</div></div>`).join('')}${many ? '' : '<div class="ghost-row" style="grid-column:span 2;margin:0">カレンダーを連携すると、面談も並びます</div>'}</div></div>`;
+const wPendCard = many => `<div class="card span7 k-wpend"><div class="card-h"><h3>あなたの判断待ち <span class="chip coral">${many ? 4 : 1}</span></h3>${many ? `<span class="more">すべて (4)${ic('right', 'sm')}</span>` : ''}</div>
+      <table class="table"><tbody>${(many ? [['山', 'c4', '山本 彩さんに資料を再送', '東都キャピタル · 24日間 未連絡', '期限超過', 'coral'], ['鈴', 'c3', '鈴木さんと PoC 日程を確定', '候補 3枠を提案済み', '今日', 'apricot']] : [['石', 'c5', '石川 陽介さんとは、どこで？', '手入力 · ひとつ選ぶだけ', '1問', 'lav']]).map(([a, c, t, d, due, dc], k) => `<tr><td style="width:44px"><div class="av sm ${c}">${a}</div></td><td><b>${t}</b><div class="lbl">${d}</div></td><td style="text-align:right"><div class="row" style="justify-content:flex-end;gap:8px"><div class="hov-acts ${k === 0 && many ? 'show' : ''}"><button class="btn sm">${ic('clock', 'sm')}明日</button><button class="btn sm primary">${ic('check', 'sm')}完了</button></div><span class="chip ${dc}">${due}</span></div></td></tr>`).join('')}</tbody></table></div>`;
+function home(s, o = {}) {
+  const e = !!o.edit, W = (k, sp) => hwW(k, s, sp, { edit: e });
+  const head = mainhead(D.today.month, D.today.range, searchBtn, e ? `<button class="btn primary k-wedit">完了</button>` : headR);
+  return head + `<div class="wgrid">${hhint('span12 k-whint', e ? 'ドラッグで並べ替え · − で外す · 右の一覧から追加' : 'ドラッグで組み替え · 「編集」で追加・削除')}${W('todo', 'span5')}${W('score', 'span4')}${W('event', 'span3')}${W('net', 'span5')}${W('sec', 'span7')}${e ? `<div class="hw-add k-whwadd" style="grid-column:span 12">${ic('plus', 'sm')}ウィジェットを追加</div>` : ''}</div>`;
+}
+const libRail = `<h4>${ic('grid', 'sm')}ウィジェットを追加</h4><div class="lbl">クリックで追加 · ドラッグで好きな位置へ</div>
+  <div class="wlib k-wlibnew" style="grid-template-columns:1fr">${HW_LIB.slice(5).map(([k, e, t, d, z]) => `<div class="wlib-t" style="background:var(--surface)"><span class="sz">${z}</span><b>${e} ${t}</b><span>${d}</span><i class="plus">${ic('plus')}</i></div>`).join('')}</div>
+  <h4 style="margin-top:6px">ホームにあるもの</h4><div class="wlib k-wlibon">${HW_LIB.slice(0, 5).map(([k, e, t]) => `<div class="wlib-t added"><b>${e} ${t}</b></div>`).join('')}</div>`;
+
+/* ---- 人脈（⑨ A6 Web 同款；口径 286 / few 5 / empty；opts.sel = 抽屉打开时选中的行） ---- */
+const wNetHead = sub => mainhead('人脈', sub, `<button class="rbtn">${ic('search')}</button>`, `<button class="btn accent k-waddbtn">${ic('plus', 'sm')}人脈を追加</button>`);
+const wrow = (p, sel) => `<tr ${sel ? 'style="background:var(--surface-2)"' : ''}><td><div class="row"><div class="av sm ${p.c}">${p.i}</div><b>${p.n}</b></div></td><td>${p.co ? `<span class="sub">${p.co}</span><div class="lbl">${p.role}</div>` : '<span class="lbl">未登録</span>'}</td><td>${dn(p.d)}</td><td>${src(p.s)}</td><td>${p.rel ? `🎯 ${p.rel}` : '<span class="lbl">—</span>'}</td><td class="muted" style="font-size:12px">${p.last}</td></tr>`;
+function network(s, opts = {}) {
+  if (s === 'empty') return wNetHead('まだ登録がありません') + `<div class="wgrid">
+    <div class="card span12 guide k-wnetguide" style="padding:28px"><div class="row" style="gap:24px;align-items:center"><div style="font-size:60px">🪐</div><div style="flex:1"><div style="font-size:24px;font-weight:800">最初のつながりを追加</div><div class="sub" style="margin-top:4px">どの方法で入れても、最後は同じ「まとめて確認」で例外だけを見ます。たくさん入れても、情報の濃さで見分けられます。</div></div><button class="btn primary" style="height:46px">${ic('plus', 'sm')}人脈を追加</button></div></div>
+    ${DOORS.slice(1).map(([k, e, c, t, g, d]) => `<div class="card span3 ${k === 'invite' ? 'k-wdoor' : ''}"><div class="row between"><span class="emo ${c}">${e}</span>${dn(d)}</div><b style="margin-top:10px;display:block">${t}</b><div class="lbl" style="line-height:1.6">${g}</div></div>`).join('')}
+    <div class="card span12"><div class="card-h"><h3>登録するとこう並びます <span class="sample-tag">サンプル</span></h3></div><table class="table faded"><thead><tr><th>名前</th><th>会社・役職</th><th>濃さ</th><th>出どころ</th><th>目標との関係</th><th>最終接点</th></tr></thead><tbody>${wrow(NP[0])}${wrow(NP[4])}${[1, 2].map(() => `<tr class="ghost-tr"><td><i style="width:90px"></i></td><td><i style="width:150px"></i></td><td><i style="width:30px"></i></td><td><i style="width:60px"></i></td><td><i style="width:120px"></i></td><td><i style="width:50px"></i></td></tr>`).join('')}</tbody></table></div></div>`;
+  const many = s === 'many', L = many ? NET_MANY : NET_FEW;
+  return wNetHead(many ? '286人 · 今月 +24' : '5人 · 今月 +3') + `<div class="wgrid">
+    <div class="card span4 rise"><div class="row between"><span class="lbl">つながり</span><span class="more k-wanal">人脈分析${ic('right', 'sm')}</span></div><div class="big" style="font-size:46px">${num(many ? 286 : 5)}<small>人</small></div><div class="lbl">目標に関係する人 <b style="color:var(--ink)">${many ? 9 : 2}</b> · 今月 +${many ? 24 : 3}</div></div>
+    <div class="card span5 k-wdens" data-why-box><div class="card-h"><h3>情報の濃さ</h3><span class="why">?</span></div><div class="why-body" hidden style="margin:0 0 8px">●○○ 氏名・会社などの身元だけ / ●●○ 名刺レベル（連絡先と、いつ・どこで会ったか）/ ●●● 関係まで（あなたの目標との関係・やりとり）。本人入力は最初から ●●●。</div>
+      <div class="stack3">${many ? '<i style="flex:74;background:var(--plum-300)"></i><i style="flex:171;background:var(--plum-500)"></i><i style="flex:41;background:var(--plum-700)"></i>' : '<i style="flex:1;background:var(--plum-300)"></i><i style="flex:2;background:var(--plum-500)"></i><i style="flex:2;background:var(--plum-700)"></i>'}</div>
+      <div class="grid3" style="margin-top:12px;font-size:12px">${[[1, '身元だけ', many ? 74 : 1], [2, '名刺レベル', many ? 171 : 2], [3, '関係まで', many ? 41 : 2]].map(([d, l, v]) => `<div style="min-width:0"><div class="row" style="gap:6px">${dn(d)}<span class="muted" style="white-space:nowrap">${l}</span></div><b style="font-family:var(--font-num);font-size:16px;display:block;margin-top:2px">${v}</b></div>`).join('')}</div></div>
+    <div class="card span3"><div class="lbl">出どころ</div><div style="margin-top:6px;display:grid;gap:5px;font-size:12px">${(many ? [['meishi', 204], ['tel', 41], ['li', 22], ['ev', 8], ['hand', 8], ['self', 3]] : [['meishi', 4], ['hand', 1]]).map(([k, v]) => `<div class="row between">${src(k)}<b style="font-family:var(--font-num)">${v}</b></div>`).join('')}</div></div>
+    <div class="card span12"><div class="row between" style="margin-bottom:12px"><div class="row k-wcats" style="gap:6px"><span class="cat on">すべて <small>${many ? 286 : 5}</small></span><span class="cat">目標に関係 <small>${many ? 9 : 2}</small></span><span class="cat">要フォロー <small>${many ? 12 : 0}</small></span></div><div class="row" style="gap:8px"><div class="input" style="width:240px;height:38px">${ic('search', 'sm')}名前・会社・「投資家」</div><button class="lbtn">${ic('sliders', 'sm')}</button></div></div>
+      <table class="table k-wtable"><thead><tr><th>名前</th><th>会社・役職</th><th>濃さ</th><th>出どころ</th><th>目標との関係</th><th>最終接点</th></tr></thead><tbody>${L.map((p, k) => wrow(p, opts.sel === k)).join('')}</tbody></table>
+      ${many ? `<div class="row" style="justify-content:center;margin-top:12px"><button class="btn sm">さらに表示（${286 - L.length}人）</button></div>` : ''}</div></div>`;
+}
+const netRail = s => s === 'empty' ? `<h4><span class="emo sm pink">🤝</span>いちばん早い方法</h4><div class="card" style="padding:16px"><b style="font-size:13.5px">招待コードを 3人に送る</b><div class="lbl" style="margin-top:4px;line-height:1.6">相手が自分で入力するので、最初から ●●● で入ります。</div><button class="btn sm primary" style="margin-top:10px">コードを作る</button></div>` :
+  `<h4><span class="emo sm lav">💬</span>今日の 1問</h4><div class="card k-wask" style="padding:16px"><div class="row" style="gap:10px"><div class="av sm ${s === 'many' ? 'c1' : 'c5'}">${s === 'many' ? '森' : '石'}</div><div style="flex:1;min-width:0"><b style="font-size:13px">${s === 'many' ? '森 恭平' : '石川 陽介'}さんとは、どこで？</b><div class="lbl">${s === 'many' ? '東雲キャピタル · LinkedIn' : '石川デザイン事務所 · 手入力'}</div></div>${dn(1)}</div><div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><span class="fopt">前職の同僚</span><span class="fopt">Japan Startup Night</span><span class="fopt">紹介</span><span class="fopt">覚えていない</span></div></div>
+  <h4>${ic('sparkle', 'sm')}次の一手</h4><div class="card" style="padding:16px"><b style="font-size:13px">${s === 'many' ? 'VC パートナーの候補が人脈に 4人います' : '高橋さん・伊藤さんがプランの候補です'}</b><div class="lbl" style="margin-top:4px">プランで確認できます</div><button class="btn sm" style="margin-top:10px">プランで見る</button></div>`;
+const contactDrawer = () => { const c = C[0]; return `<div class="overlay"></div><div class="drawer">
+  <div class="row between"><button class="rbtn">${ic('x')}</button><div class="row" style="gap:8px"><button class="rbtn">${ic('out')}</button><button class="rbtn">${ic('more')}</button></div></div>
+  <div class="row" style="gap:16px;margin-top:14px"><div class="av lg ${c.c}">${c.i}</div><div><div style="font-size:22px;font-weight:800">${c.n}</div><div class="sub">${c.co} · ${c.role}</div><div class="chips" style="margin-top:6px"><span class="chip ${c.st}">${c.stage}</span><span class="chip">投資・金融</span><span class="chip">東京</span></div></div></div>
+  <div class="card" data-why-box style="margin-top:16px;background:linear-gradient(140deg,var(--mac-pink),var(--surface) 65%)"><div class="row" style="gap:8px"><span class="emo sm pink">🎯</span><b>なぜ高橋さんか</b><span class="why" style="margin-left:auto">?</span></div><div style="font-size:15px;font-weight:700;margin-top:8px;line-height:1.6">シリーズAのリード投資家候補。SaaS 領域に年8社出資しており、あなたの調達規模と合います。</div><div class="why-body">根拠：名刺（9/18 Japan Startup Night）· 面談メモ 2件 · 公開ポートフォリオ</div>
+    <div class="row" style="margin-top:12px;gap:8px"><button class="btn primary">${ic('mail', 'sm')}お礼の下書きを作成</button><button class="btn">${ic('calendar', 'sm')}日程を提案</button><span class="lbl" style="margin-left:auto">${ic('mail', 'sm').replace('class="i sm"', 'class="i sm" style="width:13px;height:13px;vertical-align:-2px"')} 送信はしません · 送信はあなたが行います</span></div></div>
+  <div class="grid2" style="margin-top:14px"><div class="card"><div class="lbl">力になれること</div><b style="display:block;margin-top:6px">VC の紹介 · 資本政策の助言</b></div><div class="card"><div class="lbl">求めていること</div><b style="display:block;margin-top:6px">製造業 SaaS の案件</b></div></div>
+  <div class="card" style="margin-top:14px"><div class="card-h"><h3>やりとり</h3><span class="more">メモを追加</span></div>${[['10/6', '2回目の面談', 'DD の資料リストを受領。11月に IC 予定'], ['9/24', 'メール', '事業計画書 v2 を送付'], ['9/18', 'Japan Startup Night', '名刺交換・5分立ち話']].map(([d, t, m]) => `<div class="tl"><time style="font-size:12px;padding-top:2px">${d}</time><div><b style="font-size:13px">${t}</b><div class="lbl">${m}</div></div></div>`).join('')}</div></div>`; };
+
+/* ---- イベント ---- */
+function evalRail(e) {
+  return `<h4>${ic('sparkle', 'sm')}評価の詳細</h4>
+    <div class="card" style="text-align:center;padding:18px"><span class="chip lav">${ic('link', 'sm')} saas-summit.jp/2026</span><b style="display:block;font-size:15px;margin-top:10px">${e.n}</b><div class="lbl">${e.d} · ${e.fee}</div>
+      <div style="width:130px;margin:14px auto 8px">${ring(130, 12, [{ v: e.score, c: 'var(--plum-700)', max: 100 }], `<div class="big" style="font-size:38px">${num(e.score)}</div><div class="lbl">/ 100</div>`)}</div><span class="chip ${vchip(e)}" style="font-size:12px;padding:5px 12px">${e.v}</span></div>
+    <div class="card" style="padding:16px">${[['目標との一致', 88, ''], ['会える人', 76, ''], ['時間対効果', 64, 'rose']].map(([l, v, cl]) => `<div class="crit"><span class="muted">${l}</span>${bar(v, cl)}<b class="score" style="text-align:right">${v}</b></div>`).join('')}</div>
+    <div class="card" style="padding:16px"><div class="lbl">会えそうな人</div>${[['💼', 'lav', 'VC パートナー 3名（登壇）'], ['🏭', 'blue', '製造業 DX 責任者（展示12社）'], ['👋', 'teal', '高橋さん・加藤さんも参加予定']].map(([e, c, t]) => `<div class="row" style="gap:8px;margin-top:8px;font-size:12.5px"><span class="emo sm ${c}">${e}</span>${t}</div>`).join('')}</div>
+    <div class="mac apricot" style="font-size:12px"><span class="lic sm i-alert" style="vertical-align:-3px;margin-right:3px"></span>参加費 ¥15,000 · 午後は採用向けセッション中心</div>
+    <div class="grid2"><button class="btn">見送る</button><button class="btn primary">参加予定に追加</button></div>`;
+}
+function events(s) {
+  const head = mainhead('イベント', s === 'many' ? '10月 · 参加予定 3件 · 評価済み 4件' : s === 'few' ? '10月 · 参加予定 1件' : '行く価値があるかを AI が判定', searchBtn, `<div class="seg"><button class="on">評価</button><button>参加予定</button><button>探す</button></div>`);
+  const evaluator = (big) => `<div class="card ${big ? 'span12 guide' : 'span8'}" ${big ? 'style="padding:28px"' : ''}><div class="row" style="gap:12px;margin-bottom:14px"><span class="emo lav">🔍</span><div><b style="font-size:${big ? 22 : 16}px">このイベント、行く価値ある？</b><div class="lbl">URL を貼るか、ポスター画像をドロップ。あなたの目標と人脈で判定します</div></div></div>
+    <div class="row" style="gap:10px"><div class="input" style="flex:1;height:48px;background:var(--surface-2)">${ic('link', 'sm')}https://</div><button class="btn primary" style="height:48px">判定する</button></div>
+    <div class="drop" style="margin-top:10px">${ic('image', 'sm')}ポスター・チラシの画像をドロップ</div>
+    ${big ? `<div class="grid3" style="margin-top:18px">${[['🎯', '目標との一致', 'シリーズA調達に効くか'], ['🤝', '会える人', 'プランが求める人が来るか'], ['⏱️', '時間対効果', '移動・参加費・平日夜の負担']].map(([e, t, d]) => `<div class="mac apricot row" style="gap:10px"><span style="font-size:22px">${e}</span><div><b style="font-size:13px">${t}</b><div class="lbl">${d}</div></div></div>`).join('')}</div>` : ''}</div>`;
+  if (s === 'empty') return head + `<div class="wgrid">${evaluator(true)}<div class="card span6"><div class="card-h"><h3>判定の例 <span class="sample-tag">サンプル</span></h3></div><div class="faded row" style="gap:16px">${ring(90, 9, [{ v: 82, c: 'var(--plum-700)', max: 100 }], '<b class="score" style="font-size:22px">82</b>')}<div><b>Japan SaaS Summit 2026 秋</b><div class="lbl">参加をおすすめ · VC 3名が登壇</div></div></div></div>
+    <div class="card span6 flat row" style="gap:12px;flex-direction:row;align-items:center"><span class="emo teal">🎟️</span><div style="flex:1"><!-- 2026-10-12 用户定稿 D33：活动报名码改叫「参加コード」，与人脉的「招待コード」区分；实现里还没有这个入口，归 R26 --><b>参加コードをお持ちですか？</b><div class="lbl">主催者からのコードで参加登録できます</div></div><button class="btn" style="align-self:center">入力する</button></div></div>`;
+  const many = s === 'many', list = many ? E : E.slice(0, 2);
+  return head + `<div class="wgrid">${evaluator(false)}
+    <div class="card span4" style="background:linear-gradient(160deg,var(--mac-lav),var(--surface) 65%)"><div class="row between"><span class="lbl">次の参加予定</span><span class="chip apricot">今夜</span></div><b style="display:block;font-size:17px;margin-top:8px">${E[1].n}</b><div class="lbl">${E[1].d} · ${E[1].place}</div><div class="row" style="margin-top:14px"><div class="avs">${C.slice(0, 4).map(c => `<div class="av sm ${c.c}">${c.i}</div>`).join('')}</div><span class="lbl">会いたい人 ${E[1].meet}名</span></div><button class="btn sm primary" style="margin-top:12px">会う準備をする</button></div>
+    <div class="span12 card-h" style="margin:8px 0 -6px"><h3>評価したイベント</h3><span class="more">スコア順 ${ic('down', 'sm')}</span></div>
+    ${list.map((e, k) => `<div class="evc span3 ${k === 0 ? 'sel' : ''}"><div class="row between"><span class="emo ${e.vc}">${e.emo}</span>${ring(54, 6, [{ v: e.score, c: e.score > 70 ? 'var(--plum-700)' : e.score > 50 ? 'var(--plum-500)' : 'var(--rose-500)', max: 100 }], `<span class="score" style="font-size:14px">${e.score}</span>`)}</div><b style="display:block;margin-top:12px">${e.n}</b><div class="lbl">${e.d} · ${e.place} · ${e.fee}</div><div class="row" style="margin-top:10px;gap:6px"><span class="chip ${vchip(e)}">${e.v}</span><span class="chip">会いたい人 ${e.meet}名</span></div></div>`).join('')}</div>`;
+}
+
+/* ---- プラン v2.2（2026-10-08：画法同 b10 ① 目標入力 / ⑦ プラン概要 / ⑧ 人物タイプ詳細；many = 首页同口径 s46 · few = 刚确定 s0） ---- */
+const KINDS = [['💰', '資金調達'], ['🚀', '上市・収益化'], ['🤝', '新規開拓'], ['🧑‍💼', '採用'], ['🔗', '事業提携'], ['🧭', 'キャリア']];
+const kindChips = (on = 0) => KINDS.map(([e, t], k) => `<span class="fopt ${k === on ? 'on' : ''}">${e} ${t}</span>`).join('');
+const FLOW5 = [['背景の確認', 'わたし · チーム · 目的を AI がまとめて下書き → 順に確認'], ['質問 5つまで', '背景でわからないことだけ、一度に聞きます'], ['AI の初版', 'ステップ · 話すべき人のタイプ · 業界の現状'], ['AI 修正 3回まで', '変更点だけを表示 · 変更なしも 1回'], ['手動編集 1回', '名前 · 順番 · 人数と配点（合計 100）']];
+/* 確認待ち候补卡（2026-10-12 用户定稿 Q2：以 b12 W-R24-04 为准——有候补人时概要必出「確認待ち」，同 b12 pendWrapW + candCard；来源：Web 计划页返工 A 组） */
+const PEND_CAND = { n: '佐々木 遼', i: '佐', c: 'c3', co: '湾岸グロース・パートナーズ', role: 'パートナー', t: 'VC' };
+const pendCandRow = p => `<div class="row k-wpcand" style="gap:10px;padding:10px 12px;border-radius:16px;background:var(--surface-2)"><div class="av sm ${p.c}">${p.i}</div><div style="flex:1;min-width:0"><b style="font-size:12.5px;display:block">${p.n}さんが「${p.t}」の候補です</b><div class="lbl">${p.co} · ${p.role}</div></div>${ic('right', 'sm')}</div>`;
+const pendWrapW = (n, inner, cls = 'span12') => `<div class="card ${cls} k-wpend"><div class="card-h"><h3>確認待ち <span class="chip coral">${n}</span></h3><span class="lbl">あなたが選ぶまで点は入りません</span></div><div class="grid3" style="gap:12px;align-items:start">${inner}</div></div>`;
+function plan(s) {
+  const V = V2;
+  if (s === 'empty') return wTaskHead(2) + `<div class="wgrid">
+    <div class="card span7 guide k-wpempty" style="padding:26px"><div style="font-size:22px;font-weight:800">何を達成したいですか？</div><div class="sub" style="margin:4px 0 16px">うまく言葉にならなくても大丈夫。iOrbit が、あなたとチームのことを確認しながら具体的にします。</div>
+      <div class="v22fld k-wgin"><div class="in" style="height:50px"><span>シリーズA で 3億円を調達したい<i class="v22caret"></i></span></div></div>
+      <div class="row k-wgkind" style="gap:6px;margin-top:12px;flex-wrap:wrap">${kindChips(0)}</div>
+      <div class="row push" style="gap:12px;margin-top:18px"><button class="btn primary k-wgnext" style="height:46px">${ic('sparkle', 'sm')}iOrbit と具体化する</button><span class="lbl">目標タイプは文から推測 · 変えられます</span></div></div>
+    <div class="card span5 k-wgflow"><div class="card-h"><h3>このあとの流れ</h3><span class="lbl">回数の上限つき</span></div><div class="v22flow">${FLOW5.map(([t, d], k) => `<div><span class="n">${k + 1}</span><div><b>${t}</b><span class="lbl">${d}</span></div></div>`).join('')}</div></div>
+    <div class="card span12 k-wpsample"><div class="card-h"><h3>人物タイプは、こう具体的になります <span class="sample-tag">サンプル</span></h3><span class="lbl">肩書きではなく「役割 × 状況」で示します · 話した人のタイプで加点 · 満点 100 · 上限なし</span></div>
+      <div class="faded v22tgrid" style="grid-template-columns:repeat(3,1fr)">${['vc', 'ent', 'cvc'].map(k => V.tcard(k, 's0')).join('')}</div></div></div>`;
+  const few = s === 'few', S = few ? 's0' : 's46', tt = V.total(S);
+  return wTaskHead(2) + `<div class="row between" style="margin:-6px 0 18px;gap:12px"><button class="btn k-wgoal">💰 シリーズA 資金調達 ${ic('down', 'sm')}</button><div class="row k-wacts" style="gap:8px">${V.acts({ pre: 'w' })}</div></div><div class="wgrid">
+    <div class="card span12 rise k-whero"><div class="row" style="gap:28px;align-items:flex-end"><div style="flex:none"><div class="lbl">スコア</div><div class="big" style="font-size:64px">${num(tt)}</div><div class="lbl">満点 100 · 上限なし</div></div>
+      <div style="flex:1;min-width:0;padding-bottom:4px">${V.sbar(S, { labels: true, cls: 'k-wsbar' })}${V.legend(false)}</div>
+      <div style="flex:none;text-align:right;padding-bottom:6px;width:190px">${few ? '<span class="chip lav">今日つくったプラン</span><div class="lbl" style="margin-top:6px">話した人のタイプで加点</div>' : `<span class="chip lav">あと ${100 - tt} で満点</span><div class="lbl" style="margin-top:6px">話して ${V.talkOf(S)} · スキップ ${V.skipOf(S)}</div>`}</div></div></div>
+    ${pendWrapW(1, pendCandRow(PEND_CAND))}
+    <div class="card span4 k-wsteps"><div class="card-h"><h3>ステップ</h3><span class="lbl">順番は目安</span></div>${V.STEPS.map((st, i) => V.step22(st, S, { short: true, mcls: i === 0 ? 'k-wmey1' : '', okcls: 'k-wstepok' })).join('')}</div>
+    <div class="card span8 k-wtypes" data-why-box><div class="card-h" style="margin-bottom:4px"><h3>話すべき人のタイプ</h3><div class="row" style="gap:8px"><span class="lbl">「資金調達」テンプレートのまま</span><span class="why k-wtplwhy">?</span></div></div><div class="why-body" hidden style="margin:0 0 10px">根拠：「💰 資金調達」テンプレートの既定（CFO 経験者 10 / 調達経験のある起業家 15 / エンジェル投資家 10 / VC パートナー 30 / CVC 担当者 15 / 弁護士（投資契約）10 / イベント 10）。前提が既定と合っていたので、AI は配点を調整していません</div><div class="lbl" style="margin-bottom:10px">役割 × 状況 · 点はタイプごと · 同じ人は同じタイプで 1回</div>
+      <div class="v22tgrid">${V.ORDER.filter(k => k !== 'ev').map(k => V.tcard(k, S, { cls: 'k-wtc-' + k })).join('')}</div></div>
+    ${V.evCard22(S, { cls: 'span12 k-wevs', grid: true })}</div>`;
+}
+const planRail = s => `<h4>${ic('sparkle', 'sm')}iOrbit</h4><div class="assist-in">${ic('sparkle', 'sm')}このプランについて質問</div>
+  <h4>次の一手</h4>${(() => { const S = s === 'many' ? 's46' : 's0', T = V2.TODAY[S]; return `<div class="card k-wtoday" data-why-box style="background:linear-gradient(135deg,var(--mac-lav),var(--surface) 70%)"><div class="row" style="gap:8px"><span class="emo sm lav">✨</span><b style="font-size:13px">今日 +${T.plus} のチャンス</b><span class="why" style="margin-left:auto">?</span></div>
+    <div style="font-size:14px;font-weight:700;line-height:1.6;margin-top:8px">${s === 'many' ? '今夜の CFO Night Tokyo に VC パートナーが 2人来ます。1人と話せば +10。' : '伊藤 直子さん（ハルモニア CFO）に、事業計画の壁打ちを提案してみましょう。'}</div>
+    <div class="why-body" hidden>${T.why}</div><div class="row" style="gap:8px;margin-top:12px"><button class="btn sm primary">${T.btn}</button><span class="chip" style="margin-left:auto">${T.tag}</span></div></div>`; })()}
+  ${V2.diag22(s === 'many' ? 's46' : 's0', { cls: 'k-wdiag' })}
+  <div class="card flat" style="padding:14px;font-size:12px;color:var(--ink-2);line-height:1.65">Orbit は目標の達成を保証しません。この種の目標が一般にどう進むかと、各ステップで話すとよい人を示します。</div>`;
+/* 人物タイプ詳細 · Web（VC · 人脈にいる）：概要の人物タイプ卡 → ここ */
+function planType() {
+  const V = V2, p = V.PER.vc, I = C.find(c => c.n === '伊藤 直子') || C[2];
+  return mainhead(p.s, `Step ${V.stepsOf('vc').join('・')} · 配点 ${p.w} · 人脈に ${p.cand}人`, `<button class="rbtn">${ic('left')}</button>`, `<button class="btn ghost">この分野はもう詳しい</button><button class="btn">${ic('plus', 'sm')}オフラインで話した</button>`) + `<div class="wgrid">
+    <div class="card span12 k-wvhero"><div class="row" style="gap:16px;align-items:center"><span class="emo ${p.c}">${p.emo}</span><div style="flex:1;min-width:0"><div class="v22tk">${p.s} · 役割 × 状況</div><b class="v22tn" style="font-size:19px">${p.n}</b></div>
+      <div class="v22m3 on2" style="width:330px;margin:0;flex:none"><div><b>${p.cand}<small>人</small></b><span>人脈の候補</span></div><div><b>${p.evn}</b><span>会える活動</span></div><div><b>${p.route}</b><span>紹介ルート</span></div></div>
+      <div style="width:170px;flex:none"><div class="row" style="gap:6px;align-items:baseline"><span class="mid">0</span><span class="lbl">/ ${p.w}点 · 0 / ${p.tgt}人</span></div>${V.mbar('vc', 's0')}</div></div></div>
+    <div class="card span5 k-wvabout" data-why-box><div class="row" style="gap:8px"><b style="font-size:14px;flex:1">なぜこの人か</b><span class="why">?</span></div><div style="font-size:13px;line-height:1.7;margin-top:4px;color:var(--ink-2)">${V.TDVC.why}</div><div class="why-body" hidden>${V.TDVC.whyb}</div>
+      <div class="row between k-wvq" style="margin-top:14px"><b style="font-size:14px">聞くこと</b><button class="btn sm ghost"><span class="lic i-copy sm"></span>コピー</button></div>${V.TDVC.q.map((q, k) => `<div class="v22qn"><span class="n">${k + 1}</span><span>${q}</span></div>`).join('')}
+      <b style="font-size:14px;display:block;margin:12px 0 8px">話せたの判定</b><div class="k-wvjudge">${V.judgeVC().map(([t, pt], k) => `<div class="v22rule">${ic(k === 0 ? 'check' : k === 1 ? 'plus' : 'user', 'sm')}<span>${t}</span><b class="pt">${pt}</b></div>`).join('')}</div>
+      <b style="font-size:14px;display:block;margin:12px 0 2px">見分け方</b><div class="k-wvsig">${V.TDVC.sig.map(([k, v]) => `<div class="v22sig"><span class="lbl">${k}</span><div class="chips">${v.map(x => `<span class="chip">${x}</span>`).join('')}</div></div>`).join('')}</div></div>
+    <div class="card span7 k-wvcands"><div class="card-h"><h3>あなたの人脈の候補 · 推薦度順</h3><div class="row" style="gap:8px"><span class="lbl"><b style="color:var(--ink)">2人</b>を選択中</span><button class="btn sm">すでに話した</button><button class="btn sm primary">面談を提案</button></div></div>
+      <table class="table"><thead><tr><th></th><th>推薦度</th><th>名前</th><th>理由 · 切り出し方</th></tr></thead><tbody>${V.VCAND.map((c, k) => `<tr ${c.on ? 'style="background:var(--surface-2)"' : ''}><td><span class="cbx ${c.on ? 'on' : ''}">${ic('check')}</span></td><td><b style="font-family:var(--font-num);font-size:18px">${c.sc}</b></td><td style="width:200px;min-width:200px"><div class="row"><div class="av sm ${c.c}">${c.i}</div><div style="min-width:0"><b style="white-space:nowrap">${c.n}</b>${c.orbit ? ' <span class="chip teal">Orbit</span>' : ''}<div class="lbl">${c.co} · ${c.role}</div></div></div></td><td data-why-box style="font-size:12.5px;line-height:1.6"><div class="row" style="gap:6px;align-items:flex-start"><span style="flex:1">${c.w}</span><span class="why ${k === 0 ? 'k-wvwhy' : ''}">?</span></div><div style="margin-top:4px">💬 <b>「${c.op}」</b> <span class="lbl">· ${c.last}</span></div><div class="why-body" ${k === 0 ? '' : 'hidden'}>根拠：${c.why}</div></td></tr>`).join('')}</tbody></table>
+      <div class="v22route push k-wvroute" style="margin-top:14px"><div class="av sm ${I.c}">${I.i}</div><span class="arr">${ic('right', 'sm')}</span><div class="v22ghavs"><span class="v22ghav">?</span><span class="v22ghav">?</span><span class="v22ghav">3</span></div><div class="rm"><b>紹介ルート：伊藤さん経由で VC パートナー 3名</b><br>面識のある VC 4社のうち、A のリード実績がある 3社</div><button class="btn sm">${ic('mail', 'sm')}依頼文を下書き</button></div></div></div>`;
+}
+const typeRail = () => `<h4>${ic('sparkle', 'sm')}iOrbit</h4><div class="assist-in">${ic('sparkle', 'sm')}このタイプについて質問</div>
+  <div class="chips"><span class="prompt">高橋さんへの切り出し方を直して</span><span class="prompt">リードを取りそうな VC はほかに？</span></div>
+  <h4>このタイプに会えるイベント</h4><div class="card k-wvevs" style="padding:6px 14px">${V2.EVREC.slice(0, 2).map(V2.evRow).join('')}</div>
+  <div class="card flat" style="padding:14px;font-size:12px;color:var(--ink-2);line-height:1.65">メール・メッセージは下書きまで。送信はあなたが行います。</div>`;
+/* ---- Task（NAV-V3：页签 カレンダー / To-do / プラン / メモ；プラン = 原「プラン」页） ---- */
+const TSEG = ['カレンダー', 'To-do', 'プラン', 'メモ'];
+const tsegW = k => `<div class="tseg k-wtseg">${TSEG.map((t, i) => `<button class="${i === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+const wTaskHead = (k, r = '') => mainhead('Task', D.today.range, tsegW(k), r || `<button class="btn accent k-wtadd">${ic('plus', 'sm')}${['予定', 'To-do', '目標', 'メモ'][k]}を追加</button>`);
+const WKEV = { 0: [['blue', '10:00', '投資家 MTG']], 1: [['apricot', '13:00', 'Kanade AI 打合せ'], ['lav', '18:30', '起業家ランチ会']], 2: [['blue', '10:00', '伊藤 直子さん 面談'], ['apricot', '14:30', '北辰製作所 訪問'], ['lav', '19:00', 'CFO Night Tokyo']], 3: [['teal', '11:00', '弁護士 相談']], 4: [['lav', '9:00', 'SaaS Summit 早割締切'], ['pink', '16:00', '高橋さん DD 資料']], 5: [], 6: [] };
+function wTaskCal() {
+  return wTaskHead(0) + `<div class="wgrid">
+    <div class="card span8 k-wcal"><div class="card-h"><h3>10月5日–11日</h3><div class="row" style="gap:8px"><span class="chip teal">${ic('check', 'sm')}Google カレンダー連携中</span><div class="seg"><button>日</button><button class="on">週</button><button>月</button></div></div></div>
+      <div class="wkg">${WEEK(true).map(([d, n, dots, past, on], k) => `<div class="wkc ${on ? 'on' : ''} ${past ? 'past' : ''}"><div class="wkd"><small>${d}</small><b>${n}</b></div>${(WKEV[k] || []).map(([c, t, x]) => `<div class="mac ${c} wke"><b>${t}</b><span>${x}</span></div>`).join('')}</div>`).join('')}</div></div>
+    <div class="card span4 k-wday"><div class="card-h"><h3>10月7日（水）</h3><span class="lbl">予定 3件</span></div>
+      <div class="cal-tl"><span class="cal-now" style="top:21px"></span>${[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(h => { const e = { 10: ['blue', '伊藤 直子さんとオンライン面談', '10:00–10:45'], 14: ['apricot', '北辰製作所 訪問', '14:30–15:30 · 品川'], 19: ['lav', 'CFO Night Tokyo vol.18', '19:00–21:00 · 会いたい人 6名'] }[h]; return `<div class="cal-hr"><time>${h}:00</time>${e ? `<div class="ev mac ${e[0]}"><b>${e[1]}</b><span>${e[2]}</span></div>` : '<i></i>'}</div>`; }).join('')}</div></div></div>`;
+}
+const wtd = (t, d, due, dc, done) => `<tr><td style="width:40px"><span class="td-ck ${done ? 'on' : ''}">${done ? ic('check') : ''}</span></td><td><b style="${done ? 'text-decoration:line-through;color:var(--ink-3)' : ''}">${t}</b><div class="lbl">${d}</div></td><td style="text-align:right">${due ? `<span class="chip ${dc}">${due}</span>` : ''}</td></tr>`;
+function wTaskTodo() {
+  return wTaskHead(1) + `<div class="wgrid">${wPendCard(true).replace('k-wpend', 'k-wpend k-wtdpend')}${nstack(true, 'span5 k-wstack')}
+    <div class="card span12 k-wtdfollow"><div class="card-h"><h3>フォロー <span class="lbl" style="font-weight:600">期限順</span></h3><span class="more">完了 今週 6件${ic('down', 'sm')}</span></div>
+      <table class="table"><tbody>${wtd('渡辺 翔さんに紹介のお礼', 'Nexa Robotics · 10/5 の紹介', '', '')}${wtd('加藤 健太さんへ 3社紹介のお礼', 'アクシス商事', '', '')}${wtd('森 恭平さんに 15分の紹介を依頼', 'プラン Step 3 · VC 候補', '', '')}</tbody></table></div></div>`;
+}
+const MEMOS = [
+  ['k-wmemo1', '🤝', 'apricot', '高橋 美咲さん · 2回目の面談', '10/6', 'DD の資料リストを受領。11月に IC 予定。次回までに月次の推移を用意する。', [['tag', '面談']]],
+  ['k-wmemo2', '📝', 'teal', 'CFO Night の準備', '今日 8:12', '会いたい人 6名のうち、VC パートナー 2人に調達の進み具合を話す。', [['tag', '自由メモ']]],
+  ['k-wmemo3', '✍️', 'lav', 'ピッチの論点（自由メモ）', '10/4', '市場規模はトップダウンではなく、製造業 40社の導入単価から積み上げる。競合比較は 3社に絞る。', [['tag', '自由メモ']]],
+  ['k-wmemo4', '🤝', 'apricot', '鈴木 大輔さん · 名刺交換', '10/6', '工場 IoT の PoC 予算あり。11月の展示会で再会予定。', [['tag', '面談']]],
+];
+const memoCard = ([k, e, c, t, d, p, tags], on) => `<div class="memo ${k}" ${on ? 'style="box-shadow:0 0 0 2px var(--plum-500)"' : ''}><div class="mh"><span class="emo sm ${c}">${e}</span><b>${t}</b><time>${d}</time></div><p>${p}</p><div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${tags.map(([, v]) => `<span class="chip">${v}</span>`).join('')}</div></div>`;
+function wTaskMemo() {
+  return wTaskHead(3) + `<div class="wgrid">
+    <div class="span5 k-wmlist" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start;min-width:0"><div class="input" style="height:40px">${ic('search', 'sm')}メモを検索</div><div class="row k-wmcats" style="gap:6px"><span class="cat on">すべて <small>4</small></span><span class="cat">面談 <small>2</small></span><span class="cat">自由メモ <small>2</small></span></div>${MEMOS.map((m, i) => memoCard(m, i === 0)).join('')}</div>
+    <div class="card span7 k-wmopen"><div class="row between"><div class="row" style="gap:8px"><span class="emo sm apricot">🤝</span><b style="font-size:17px">高橋 美咲さん · 2回目の面談</b></div><span class="lbl">10/6 · 面談メモ</span></div>
+      <div class="row" style="gap:6px;margin-top:10px"><span class="chip">面談</span></div>
+      <div style="font-size:13.5px;line-height:1.85;margin-top:14px;color:var(--ink)">DD の資料リストを受領。11月に IC 予定。<br>次回までに月次の推移を用意する。</div>
+      <div class="lbl" style="margin-top:12px">保存済みの手入力メモ · 編集は詳細から</div></div></div>`;
+}
+/* ---- iOrbit（NAV-V3 全屏对话；2026-10-27 起 Web 会話リスト在右栏，App 仍是左上 ≡） ---- */
+const WHIST = `<div class="whist k-whistp"><button class="btn primary block" style="margin-bottom:6px">${ic('plus', 'sm')}新しい会話</button><div class="input" style="height:36px">${ic('search', 'sm')}会話を検索</div>
+  <div class="grp">今日</div><div class="hi on">${ic('sparkle', 'sm')}<span>CVC 担当者に会うには</span></div><div class="grp">昨日</div><div class="hi">${ic('sparkle', 'sm')}<span>CFO Night の準備リスト</span></div>
+  <div class="grp">今週</div>${['ピッチ資料の市場規模', 'プランを見直す（10/4）', '名刺 32枚をまとめて登録', '最初のプランについて'].map(t => `<div class="hi">${ic('sparkle', 'sm')}<span>${t}</span></div>`).join('')}</div>`;
+const wInput = `<div class="assist-in k-winput" style="margin-top:20px;height:56px;box-shadow:var(--shadow-float)">${ic('plus', 'sm')}質問・依頼を入力　@で人やイベントを指定<button class="lbtn" style="margin-left:auto;background:var(--ink);color:var(--bg)">${ic('send', 'sm')}</button></div>`;
+function wIorbit(open) {
+  const head = mainhead('iOrbit', open ? 'CVC 担当者に会うには' : '人脈・イベント・予定を知っている秘書', '', `<button class="btn k-wionew">${ic('plus', 'sm')}新しい会話</button>`);
+  const start = `<div style="max-width:720px;width:100%;margin:90px auto 0" class="k-wiostart"><div class="io-hello" style="padding:0"><div class="orbm">O</div><h2 style="font-size:30px">こんにちは、佐藤さん。何を手伝いましょうか？</h2><div class="sub">人脈・イベント・予定・プランを知っています。メールやメッセージは下書きまで。</div></div>
+    <div class="io-sugg k-wiosugg" style="grid-template-columns:1fr 1fr">${[['💼', 'lav', '今夜の CFO Night で、誰と話すべき？'], ['🔍', 'apricot', 'このイベント、行く価値ある？'], ['📇', 'teal', '名刺の束をまとめて登録したい'], ['🧭', 'pink', 'プランの Step 3 を進めるには？']].map(([e, c, t]) => `<div class="prompt"><span class="emo sm ${c}">${e}</span>${t}</div>`).join('')}</div>${wInput}</div>`;
+  const thread = `<div style="max-width:760px;width:100%;margin:0 auto;display:grid;gap:12px">
+    <div class="bubble me">CVC の担当者に会うには、どうすればいい？</div>
+    <div class="bubble ai">今のつながりに CVC 担当者はいません（プランの目標は 3人）。近道は2つあります。<div class="row k-wioref" style="gap:6px;margin-top:8px;flex-wrap:wrap"><span class="chip">${ic('layers', 'sm')}参照：プラン（スコア 46）</span><span class="chip">人脈 3名</span><span class="chip">イベント 1件</span></div></div>
+    <div class="grid2"><div class="card"><div class="lbl">紹介を頼める人</div><div class="row" style="gap:10px;margin-top:8px"><div class="av ${C[5].c}">${C[5].i}</div><div style="flex:1"><b>${C[5].n}</b><div class="lbl">${C[5].co} · 大企業の新規事業担当 300名</div></div></div><button class="btn sm" style="margin-top:12px">${ic('mail', 'sm')}依頼文を下書き</button></div>
+      <div class="card"><div class="lbl">行くと会えるイベント</div><div class="row" style="gap:10px;margin-top:8px">${ring(48, 5, [{ v: 68, c: 'var(--plum-500)', max: 100 }], '<span class="score" style="font-size:12px">68</span>')}<div><b>製造業 DX カンファレンス 大阪</b><div class="lbl">CVC 3名が参加予定 · 10/23</div></div></div><button class="btn sm" style="margin-top:12px">${ic('calendar', 'sm')}予定を押さえる</button></div></div>
+    <div class="card" style="border:1.5px dashed var(--plum-300);background:transparent"><div class="row" style="gap:10px"><span class="emo sm lav">📝</span><div style="flex:1"><b>プランに追加しますか？</b><div class="lbl">「小林さんに CVC 担当者の紹介を依頼」を「CVC 担当者」のやることに</div></div><button class="btn sm">やめる</button><button class="btn sm primary">追加する</button></div></div>
+    <div class="chips"><span class="prompt">依頼文を作って</span><span class="prompt">大阪の日程を押さえて</span><span class="prompt">他に CVC に近い人は？</span></div>${wInput}</div>`;
+  /* 2026-10-27：会話リストは右栏（他の Tab の「次の一手」と同じ 360 栏、常に表示）。 */
+  return head + `<div class="wio"><div class="whist"></div><div class="wchat">${open ? thread : start}</div></div><!--rail-->${WHIST}<!--/rail-->`;
+}
+const chatPage = () => wIorbit(true);   /* 旧名保留 */
+
+const chatRail = `<h4>${ic('layers', 'sm')}参照しているもの</h4>
+  <div class="card" style="padding:14px"><div class="lbl">プラン</div><b style="font-size:13px">シリーズA 資金調達 · スコア 46</b>${V2.sbar('s46', { thin: true })}</div>
+  <div class="card" style="padding:14px"><div class="lbl">人脈 3名</div><div class="avs" style="margin-top:8px">${[C[5], C[0], C[2]].map(c => `<div class="av sm ${c.c}">${c.i}</div>`).join('')}</div></div>
+  <div class="card" style="padding:14px"><div class="lbl">イベント 1件</div><b style="font-size:13px">製造業 DX カンファレンス 大阪</b></div>
+  <div class="mac lav" style="font-size:12px">メール・メッセージは下書きまで。送信はあなたが行います。</div>`;
+
+/* ---- 主催（運営台） ---- */
+/* 申込の推移（2026-11-27 补画：照 2026-11-13 用户要求重做的实现 SignupTrend）：合计 + 最多一天、事件标注、虚线、峰值人数、M/D 日期轴、柱宽上限 40。 */
+function trendW(values, start, o = {}) {
+  const h = o.height || 120, marks = o.marks || {}, n = values.length;
+  const [y, m, d] = start.split('-').map(Number);
+  const labels = values.map((_, k) => { const t = new Date(Date.UTC(y, m - 1, d + k)); return `${t.getUTCMonth() + 1}/${t.getUTCDate()}`; });
+  const total = values.reduce((a, b) => a + b, 0), max = Math.max(0, ...values), peak = max > 0 ? values.indexOf(max) : -1, step = Math.max(1, Math.ceil(n / 7));
+  const cols = `grid-template-columns:repeat(${n},minmax(0,1fr))`;
+  return `<div class="tw"><div class="tw-sum"><span><b>${total}</b>名</span><span>${peak >= 0 ? `最多 ${labels[peak]}・${max}名` : 'この期間の申込はありません'}</span></div>`
+    + (Object.keys(marks).length ? `<div class="tw-mk" style="${cols}">${values.map((_, k) => `<span class="${marks[k] ? 'on' : ''}">${marks[k] || ''}</span>`).join('')}</div>` : '')
+    + `<div class="tw-plot" style="height:${h}px;${cols}"><span class="tw-grid"></span>${values.map((v, k) => `<span class="tw-col">${k === peak ? `<span class="tw-v">${v}</span>` : ''}<i class="${k === peak ? 'hi' : ''}${v === 0 ? ' z' : ''}" style="${v > 0 ? `height:${Math.max(4, Math.round(v / max * (h - 22)))}px` : ''}"></i></span>`).join('')}</div>`
+    + `<div class="tw-ax" style="${cols}">${labels.map((l, k) => `<span>${k % step === 0 || k === n - 1 ? l : ''}</span>`).join('')}</div></div>`;
+}
+function hostPage() {
+  return mainhead('CFO Night Tokyo vol.18', '主催 · 本日 19:00 · 渋谷ストリーム 4F ホール', `<button class="rbtn">${ic('left')}</button>`, `<div class="avs">${[C[2], C[5], C[4]].map(c => `<div class="av sm ${c.c}">${c.i}</div>`).join('')}</div><button class="btn">${ic('users', 'sm')}共同運営者</button><button class="rbtn k-hmore">${ic('more')}</button>`) + `<div class="htabs k-htabs"><button class="on">概要</button><button>マッチング</button><button>参加者<span class="cnt-b">12</span></button><button>受付</button><button>申込設定</button><button>レポート</button></div><div class="wgrid">
+    ${[['申込', 128, '定員 150', 'lav'], ['マッチ可能', 112, 'プロフィール完了', 'blue'], ['受付済み', 0, '19:00 開場', 'teal'], ['推薦の生成', 96, '%', 'apricot']].map(([l, v, d, c]) => `<div class="card span3"><span class="chip ${c}">${l}</span><div class="big" style="margin-top:10px">${num(v)}${d === '%' ? '<small>%</small>' : ''}</div><div class="lbl">${d === '%' ? '1人あたり 5名を推薦' : d}</div></div>`).join('')}
+    <div class="card span8"><div class="card-h"><h3>申込の推移</h3><span class="lbl">直近14日</span></div>${trendW([4, 6, 5, 9, 7, 12, 8, 6, 10, 14, 9, 11, 16, 11], '2026-09-24')}</div>
+    <div class="card span4"><div class="card-h"><h3>運営の進捗</h3></div>${[['申込受付', 1], ['マッチング生成', 1], ['グループ確認', 1], ['結果を公開', 0], ['当日受付', 0]].map(([t, d], k) => `<div class="chk ${d ? 'done' : ''}"><span class="box">${d ? ic('check', 'sm') : ''}</span><div style="flex:1"><b>${t}</b></div>${k === 3 ? '<button class="btn sm primary">公開する</button>' : ''}</div>`).join('')}</div>
+    <div class="card span12 flat row k-hprof" style="gap:12px;flex-direction:row;align-items:center"><span class="emo apricot" style="color:var(--mac-apricot-ink)"><span class="lic i-alert"></span></span><div style="flex:1"><b>プロフィール未完了 16名</b><div class="lbl">マッチング精度が下がります。Orbit から定型のお知らせを通知できます（通知前に確認画面）</div></div><button class="btn">一覧を見る</button></div></div>`;
+}
+
+/* ---- 出力 ---- */
+const sec = (t, s) => `<div class="section-title"><h2>${t}</h2><span>${s}</span></div>`;
+const tags = { empty: '新用户空状态', few: '少量数据', many: '大量数据' };
+const board = (label, tag, html, notes) => `<div class="board" style="margin-bottom:34px"><div class="board-label">${label}${tag ? `<span class="tag ${tag}">${tags[tag] || tag}</span>` : ''}</div>${html}${notes ? `<ul class="note-list" style="max-width:1440px;grid-template-columns:repeat(3,1fr);display:grid">${notes.map((n, k) => `<li><b>${k + 1}</b><span>${n}</span></li>`).join('')}</ul>` : ''}</div>`;
+const ann = arr => ({ pins: arr.map(([sel, n], k) => pin(k + 1, sel, n)).join(''), notes: arr.map(a => a[2]) });
+const WB = (label, tag, o, notes) => { const a = ann(notes); return board(label, tag, webFrame({ head: '', ...o, pins: a.pins }), a.notes); };
+let h = '';
+h += sec('ホーム', 'NAV-V3（2026-10-08）：左栏 ホーム / 人脈 / iOrbit / イベント / Task / 受信箱；首页 = 组件网格（今日やること · プラン スコア · 次のイベント · 人脈 · 秘書から），右上 🔔 + 編集，去掉軌道ビュー；右栏「次の一手」保留');
+h += WB('ホーム', 'empty', { nav: 0, body: home('empty'), rail: assistRail('empty') }, [
+  ['.k-whint', 0, '提示条「ドラッグで組み替え · 「編集」で追加・削除」；× 关闭'],
+  ['.k-hw-todo', 0, '新用户：今日やること =「はじめの 3ステップ」（名刺 → 目標 → プラン，硬顺序）'],
+  ['.k-hw-net .btn', 0, '人脈 组件空态主按钮「名刺をスキャン」；Web 也可把名刺图片直接拖进这张卡'],
+  ['.rail .prompt', 0, '右栏在空状态是 iOrbit 自我介绍 + 可点的示例提问，⌘K 全局唤起'],
+]);
+h += WB('ホーム', 'few', { nav: 0, body: home('few'), rail: assistRail('few') }, [
+  ['.k-hw-score .v2bar', 0, '刚生成计划 0 分：细构成条 +「今日 +10」；点 → Task › プラン'],
+  ['.k-hw-net .hw-ppl', 0, '人脈组件只显示头像 / 姓名 / 公司（few 5 人，最近 3 人）'],
+  ['.k-hw-sec .hw-sec', 0, '秘書から 1 件：按画像推荐的活动'],
+]);
+h += WB('ホーム', 'many', { nav: 0, body: home('many'), rail: assistRail('many') }, [
+  ['.mainhead .rbtn .dot', 0, '🔔 → 受信箱（通知 + 新「秘書」分类），红点 = 未读'],
+  ['.k-wedit', 0, '「編集」→ 编辑模式（右侧画板）；Web 也可直接拖动组件排序'],
+  ['.k-hw-todo .ck', 0, '今日やること：Task 今日分 3 条 + ほか 2件；勾选即完成；点 → Task › To-do'],
+  ['.k-hw-score .big', 0, 'プラン スコア 46（与 App、小组件同口径）；点 → Task › プラン'],
+  ['.k-hw-event .chip', 0, '次のイベント 今夜 CFO Night；点 → 会う準備'],
+  ['.k-hw-net .hw-ppl', 0, '人脈 286 + 最近の人（头像 / 姓名 / 公司，不显示行业、职位）；点人 → 右侧連絡先抽屉'],
+  ['.k-hw-sec .hw-sec', 0, '秘書から：期限 · おすすめ；与受信箱「秘書」同源，推送 1日 3件、22:00–7:30 静音；Q5 首期无 Gmail 正文摘要'],
+  ['.side a', 1, '左栏 6 项：ホーム / 人脈 / iOrbit / イベント / Task / 受信箱（底部 主催 / 設定 不变）；不再有全局「追加」按钮，加人在 人脈 页「人脈を追加」'],
+  ['.rail h4', 0, '右栏「次の一手」保留（与 App To-do 的今日の一手同一序列）'],
+]);
+h += WB('ホーム · 編集モード', 'many', { nav: 0, body: home('many', { edit: true }), rail: libRail }, [
+  ['.k-wedit', 0, '编辑中：「編集」变「完了」；组件显示虚线框（桌面端不抖动，光标变抓手）+ 左上「−」移除（数据不删）'],
+  ['.k-hw-score .minus', 0, '拖动组件换位置；宽度按 小 / 中 自动吸附到 12 列网格'],
+  ['.k-wlibnew', 0, '编辑时右栏换成组件库：判断待ち / 今週 / イベント推薦 / メモ，点击或拖进左侧'],
+  ['.k-whwadd', 0, '网格末尾「ウィジェットを追加」与右栏同一库'],
+]);
+h += sec('人脈', '⑨ A6 人脈一覧 Web：浓度卡 + 出どころ + 表格新增「濃さ」「出どころ」两列 + 分类页签 すべて / 目標に関係 / 要フォロー（2026-10-18 用户定 §B-1：删「情報が少ない人」页签；出どころ 加「イベント」）；口径 286 人（few 5 / empty）；详情仍为右侧抽屉；左栏第 2 项');
+h += board('人脈', 'empty', webFrame({ nav: 1, head: '', body: network('empty'), rail: netRail('empty'), pins: pin(1, '.k-wnetguide') + pin(2, '.k-wdoor') }), ['一个主动作「人脈を追加」打开加人弹窗（主推 名刺 · 招待コード · 手入力 + その他）', '下排四张卡 = 其余四个门的直达入口，各带浓度预告']);
+h += board('人脈', 'few', webFrame({ nav: 1, head: '', body: network('few'), rail: netRail('few'), pins: pin(3, '.k-wanal') + pin(1, '.k-wdens') + pin(2, '.k-wtable') }), ['浓度卡：三段构成条 + 三格计数（1 / 2 / 2）', '表格新增「濃さ」「出どころ」两列；「目標との関係」列放计划里的类型（候補为 AI 推测）', '「人脈分析 ›」→ 人脈分析（⑤ E1 Web；10 人以下为锁定态）']);
+h += board('人脈', 'many', webFrame({ nav: 1, head: '', body: network('many'), rail: netRail('many'), pins: pin(4, '.k-wanal') + pin(1, '.k-wcats') + pin(2, '.k-wask') + pin(3, '.k-wtable tr', 4) }), ['2026-10-18 用户定 §B-1：分类页签 = すべて 286 / 目標に関係 9 / 要フォロー 12（要フォロー = 有未完成 To-do 关联此人）；原「情報が少ない人」页签与右栏批量补全删除，薄的人靠「濃さ」列与浓度卡区分；出どころ卡加「イベント 8」（活动名单导入；汎用 CSV 算手入力）', '右栏「今日の 1問」与 App To-do 的判断待ち 同一题，任一端答了另一端消失', 'LinkedIn 导入的人显示「2024年3月につながる」代替最终接点；排序 = 目标相关 > 最近接点', '「人脈分析 ›」→ 人脈分析（⑤ E1：構造 / 機会 / インサイト）；搜索框 ⌘K → 命令面板（⑤ E4）；筛选钮 → 弹出层（⑤ E5）']);
+h += board('連絡先詳細（抽屉）', '', webFrame({ nav: 1, head: '', body: network('many', { sel: 0 }), rail: netRail('many'), pins: pin(1, '.drawer') + pin(2, '.drawer [data-why-box]') }).replace('</section>', '</section>' + contactDrawer()), ['从右侧滑入 600px 抽屉，关闭回到原列表位置（W0056 决定）；首页人脈组件点人也打开这个抽屉', '「なぜ高橋さんか」默认展开依据；主按钮只到草稿']);
+h += sec('iOrbit', '2026-10-27：会話リスト在右栏（与其他 Tab 的「次の一手」同一 360 栏、常驻，标题居中在同一中间栏上方）；右上「新しい会話」；初始 = 新对话起始屏；写入类动作是虚线确认卡');
+h += WB('iOrbit · 新しい会話', '', { nav: 2, body: wIorbit(false) }, [
+  ['.rail .k-whistp', 0, '会話リスト常驻右栏（360，同其他 Tab 的「次の一手」）；1024 由右上按钮从右侧拉出'],
+  ['.k-wiosugg', 0, '起始屏：问候 + 4 个建议（按当前数据生成）'],
+  ['.k-winput', 0, '输入：＋ 附件 · @ 人 / 活动 · Enter 送信；⌘K 在任何页唤起 iOrbit'],
+]);
+h += WB('iOrbit · 会話中（履歴を開く）', '', { nav: 2, body: wIorbit(true) }, [
+  ['.k-whistp .hi.on', 0, '历史面板：今日 / 昨日 / 今週 分组 + 搜索；当前会话高亮'],
+  ['.k-wioref', 0, 'AI 引用的上下文改为气泡下的「参照」chip（原右栏），点 chip 展开详情'],
+  ['.card[style*=dashed]', 0, '写入类动作是虚线确认卡；用户点「追加する」才执行'],
+]);
+h += sec('イベント', '左栏第 4 项；URL / 海报评估；右栏 = 选中评估的详情（主从布局）');
+h += board('イベント', 'empty', webFrame({ nav: 3, head: '', body: events('empty'), rail: assistRail('empty') }));
+h += board('イベント', 'few', webFrame({ nav: 3, head: '', body: events('few'), rail: evalRail(E[0]) }));
+h += board('イベント', 'many', webFrame({ nav: 3, head: '', body: events('many'), rail: evalRail(E[0]), pins: pin(1, '.evc.sel') + pin(2, '.rail .ring') }), ['点评估卡 → 卡片紫色描边选中，右栏切换详情（不跳页）', '分数从 0 滚到目标值；内訳细条带圆点滑块']);
+h += sec('Task', 'NAV-V3：页签 カレンダー / To-do / プラン / メモ（← → 键也可切换）；To-do 吸收 判断待ち · 今日の一手 · フォロー；プラン = 原「プラン」页（v2.2，スコア 46 / few 0 不变），标题栏按钮组与 App 概要相同');
+h += WB('Task · カレンダー', 'many', { nav: 4, body: wTaskCal(), rail: assistRail('many', 'Task') }, [
+  ['.k-wtseg', 0, '标题左侧页签 カレンダー / To-do / プラン / メモ；首页组件点进来落在对应页签'],
+  ['.k-wcal .wkc.on', 0, '周视图（日 / 週 / 月 可切）：今天描边、过去变淡；参加予定的活动与外部日历一起显示'],
+  ['.k-wday .cal-now', 0, '右卡 = 选中日的时间线 + 当前时刻红线'],
+]);
+h += WB('Task · To-do', 'many', { nav: 4, body: wTaskTodo(), rail: assistRail('many', 'Task') }, [
+  ['.k-wtdpend', 0, '判断待ち（原首页卡）：行悬停出现「明日 / 完了」'],
+  ['.k-wstack .nst-n', 0, '今日の一手（原首页堆叠卡）：点 › 切换，只到草稿'],
+  ['.k-wtdfollow', 0, 'フォロー：只列未完成任务，完成后即时退出列表；无正式期日来源的行不画期日 chip'],
+  ['.k-wtadd', 0, '右上「To-do を追加」（按页签变：予定 / To-do / 目標 / メモ）'],
+]);
+h += WB('Task · プラン（目標入力）', '作废 · 以 b12 W-R23-01-1440 / 02a–c / 01-390 为准（2026-10-12）', { nav: 4, body: plan('empty'), rail: assistRail('empty') }, [
+  ['.k-wgin', 0, '一句话目标，原样保留用户的说法；目标类型 chip 6 類（默认按文字推测 💰 資金調達，可改）= 选哪本题库与配点模板'],
+  ['.k-wgnext', 0, '「iOrbit と具体化する」→ iOrbit 全页对话（⑩ ② Web：一屏 3 块 + 右栏「わかったこと」）'],
+  ['.k-wgflow .v22flow', 0, '右卡预告流程与次数上限：背景の確認 → 質問 5つまで → AI の初版 → AI 修正 3回まで → 手動編集 1回'],
+  ['.k-wpsample .v22tc', 0, '淡化「サンプル」人物类型卡 3 张（VC / 起業家 / CVC）：预告「役割 × 状況」一文 + 三格迷你信息，绝不写库'],
+]);
+h += WB('Task · プラン 概要', 'few', { nav: 4, body: plan('few'), rail: planRail('few') }, [
+  ['.k-wgoal', 0, '页签下方左侧目标下拉（与 App「▾」同一功能，④ A6）：切换 / 目標を追加 / 編集'],
+  ['.k-wacts .wk-prem', 0, '按钮组（与 App「確定した方案」卡同一组）：前提を見る / 方案を見直す（AI · 月 3 回）/ 手動で編集 / 目標を達成した'],
+  ['.k-whero', 0, '顶部横向：大分数 0 + 带类型短名的构成条（宽度 = 配点）+ 图例'],
+  ['.k-wmey1', 0, 'Step 列（4 列宽）：每步「完了の目安」+ 人物类型 chip；顺序是目安、不排期'],
+  ['.k-wtc-vc .v22tn', 0, '人物类型 2 列网格（8 列宽，3 行等高）：名称 =「役割 × 状況」一文；点卡 → 人物タイプ詳細（返回回到 Task › プラン）'],
+  ['.k-wevs h3', 0, 'イベント单独一块（12 列）：参加 1 回 +5 · 2 回满额；推荐活动按固定 5 项分数横排'],
+  ['.k-wdiag .why', 0, '右栏：今日 +10 のチャンス + 確定した方案（結論一文，「?」= 前提 6 件 · 業界の現状 3 件 · AI 修正 1 回）+ 不保证达成的说明'],
+]);
+h += WB('Task · プラン 概要（進行中 46）', 'many', { nav: 4, body: plan('many'), rail: planRail('many') }, [
+  ['.k-whero .big', 0, 'スコア 46 count-up（与首页同口径）；构成条实色 = 话出来的分，弁護士 = 斜纹满额（習熟済み · 可撤回）'],
+  ['.k-wacts .wk-revise', 0, '「方案を見直す」→ iOrbit：先给「確定した前提」卡（AI 预标可能已变的行）→ 修正差分，扣月 3 回配额 1 次（不改也扣）→ 可再手動編集 1 回'],
+  ['.k-wtc-law .v22tf', 0, '弁護士卡底「習熟済み · スキップ（満額）」+ 斜纹迷你条'],
+  ['.k-wtoday', 0, '次の一手：今夜 CFO Night Tokyo（VC パートナー 2 人）；「会う準備をする」'],
+]);
+h += WB('人物タイプ詳細 · VC', 'few', { nav: 4, body: planType(), rail: typeRail() }, [
+  ['.k-wvhero .v22tn', 0, '横向头卡：「役割 × 状況」一句话 + 三格迷你信息（人脈の候補 4 · 会える活動 2 · 紹介ルート 1）+ 0 / 30 点'],
+  ['.k-wvq', 0, '左 5 列：なぜこの人か（「?」依据）/ 聞くこと 3 問（コピー）/ 話せたの判定 / 見分け方'],
+  ['.k-wvjudge .v22rule', 0, '判定：3 问中 2 问以上 = +10；超出 3 人后半分 +5、不封顶；无名字自报只算到 3 人（无成果加分）'],
+  ['.k-wvwhy', 0, '右 7 列候补表：推薦度 · 名前 · 理由 + 切り出し方；第 1 行依据展开示意；佐々木 = Orbit 用户'],
+  ['.k-wvroute', 0, '紹介ルート贴在表格下方：伊藤さん经由 VC パートナー 3 名；依頼文 = 草稿'],
+  ['.k-wvevs .v22ev', 0, '右栏：这一类型能见到的活动（固定 5 项分数），参加也给イベント枠 +5'],
+]);
+h += WB('Task · メモ', 'many', { nav: 4, body: wTaskMemo(), rail: assistRail('empty') }, [
+  ['.k-wmcats', 0, '分类 すべて / 面談 / 自由メモ + 标题/正文搜索；此示例四条均为手写且未绑定联系人或活动'],
+  ['.k-wmopen', 0, '详情只显示已保存的手写正文和分类；不按正文提到的人名推断关联或计划分数'],
+  ['.rail', 0, '当前没有真实下一步建议时只显示 iOrbit 说明，不画草稿或自动创建动作'],
+]);
+h += sec('主催', '主办方运营台收进左栏「主催」');
+h += board('主催 · 運営', '', webFrame({ pins: pin(1, '.k-htabs') + pin(2, '.mainhead .btn'), nav: 'host', head: '', body: hostPage() }), ['运营台六页签（概要/マッチング/参加者/受付/申込設定/レポート）放在标题下方，与 ⑥ 主办运营台同构', '右上 共同運営者 头像 + 按钮 → 共同運営者抽屉（⑥ A）；左上 ‹ → 運営センター']);
+h += sec('ダークモード', '');
+h += board('ホーム', 'many', webFrame({ nav: 0, head: '', body: home('many'), rail: assistRail('many'), theme: 'dark' }));
+h += board('iOrbit', '', webFrame({ nav: 2, head: '', body: wIorbit(true), theme: 'dark' }));
+h += board('イベント', 'many', webFrame({ nav: 3, head: '', body: events('many'), rail: evalRail(E[0]), theme: 'dark' }));
+document.getElementById('out').innerHTML = h;
+document.addEventListener('click', e => { const c = e.target.closest('.evc'); if (!c) return; const w = c.closest('.web'); w.querySelectorAll('.evc').forEach(x => x.classList.toggle('sel', x === c)); const i = [...w.querySelectorAll('.evc')].indexOf(c); const r = w.querySelector('.rail'); if (r && r.querySelector('.crit')) { r.innerHTML = evalRail(E[i] || E[0]); orbitAnimate(r); } });
+docNav('web'); orbitChrome();
+</script>
+</body>
+</html>

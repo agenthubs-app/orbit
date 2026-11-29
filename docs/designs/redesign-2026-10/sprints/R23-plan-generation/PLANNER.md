@@ -24,7 +24,7 @@
 
 ### 必读
 - DESIGN §2.1–2.4、§3.2（`plan_intakes`、`plan_drafts`、`plan_flow_commands`）、§5（C1–C7 全部列）、§6、§7、§9 #3 #4 #6 #9 #17 #19。
-- 设计稿：`b10-plan-example.html` ①–⑥ 全部画板与「8 · 规范板」；`app.html` / `web.html` 的「Task · プラン（目標入力）」；`b4-plan-iorbit.html` B4「実行後のフィードバック」（确认卡、失败卡样式）。
+- 设计稿：`../../archive/2026-10-07_v1-redesign/b10-plan-example.html` ①–⑥ 全部画板与「8 · 规范板」；`../../archive/2026-10-07_v1-redesign/app.html` / `../../archive/2026-10-07_v1-redesign/web.html` 的「Task · プラン（目標入力）」；`../../archive/2026-10-07_v1-redesign/b4-plan-iorbit.html` B4「実行後のフィードバック」（确认卡、失败卡样式）。
 - 代码：`features/plans/{ai-generator,generator,input-selector,input-source}.ts`、`features/ai/deepseek-json-chat.ts`、`features/ai-quota/gate.ts`、R22 的 `features/plans/v2/**`、`shared/compute/plan-*`。
 - HOW-TO §1–§8（组件、壳、文案、路由登记、截图）。
 

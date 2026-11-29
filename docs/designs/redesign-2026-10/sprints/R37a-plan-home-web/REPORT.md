@@ -181,7 +181,7 @@
 node scripts/visual/compare-redesign.mjs --suite scripts/visual/views/web-R37a.json --crop --style-diff --out ~/orbit-sprint-evidence/web/sprint-R37a/run-01/gate-03
 ```
 
-- 设计侧：`plan-draft-v5-proposal.html?goal=…&page=home&device=web|m&bar=0`，整页模式，截 `.page` 并延到 `.app` 底。
+- 设计侧：`../../archive/2026-10-29_11-28_feature-proposals/plan-draft-v5-proposal.html?goal=…&page=home&device=web|m&bar=0`，整页模式，截 `.page` 并延到 `.app` 底。
 - 实现侧：`/app/tasks?tab=plan&plan=plan_v16_*`，只截 `[data-plan-home-v3]`。
 
 | 画面 | 宽 | 主题 | raw | 超阈值带 | 已归因 | 未归因 | 结论 |

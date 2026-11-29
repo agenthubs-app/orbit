@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>認証・オンボーディング・公開ページ · 新风格（2026-11-29）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=14"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=89">
+<!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
+<link rel="stylesheet" href="../../kit/ns-ext-network.css?v=5">
+<link rel="stylesheet" href="../../kit/ns-ext-auth.css?v=3aub">
+<style>
+  .doc { min-width: 1520px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
+  .toc a { color: var(--plum-700); }
+  .toc b { color: var(--ink); margin-right: 2px; }
+  .brd { margin: 28px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); }
+  .gh2 { margin: 40px 0 0; font-size: 16px; font-weight: 800; color: var(--ink); }
+  .box ol { padding-left: 18px; display: grid; gap: 4px; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-29 · 認証・オンボーディング・公開ページ · 页面 / 弹窗 / 全部状态 · 新风格（只用组件库 + ns-ext-auth.css）</div>
+    <h1>登录前到第一份计划：每一屏只做一件事，资料必须填完，验证不拦人</h1>
+    <p>42 块画板，按「落地与认证 → 邮箱验证 → 三步引导 → はじめの 3 ステップ → サンプル表示 → 主催者公開ページ → ヘルプ / 404 / メンテナンス」排。文案全部照搬产品代码（auth-public/*、onboarding/*、start/*、copy/public.ts · host.ts · email-verification.ts · shell.ts、_demo/demo-mode-core.tsx）。旧画板 b1 / b7 只当内容清单；和现行代码冲突的地方一律按代码（见下方「和旧画板不同的地方」）。</p>
+  </div></div>
+  <div class="box">
+    <h3>做了哪些决定（每条写对标）</h3>
+    <ol>
+      <li><b>没有左栏的页面</b>：落地页、认证弹窗、邮件链接落地页、引导（/app/profile/onboarding）、主催者公開ページ、ヘルプ、未登录 404、メンテナンス 一律「顶栏 + 居中内容」，不放左栏——用户还没进到产品里（或正在被门禁挡着填资料），给导航只会让人以为能跳过。对标 Linear / Notion / Stripe 的登录与 onboarding：全屏、只有 Logo 和退出。<b>/app/start（はじめの 3 ステップ）和登录后的 404 在壳里</b>（代码 shell-routes：start 有壳、导航高亮 ホーム），所以画左栏 + 「‹ ホーム」。</li>
+      <li><b>认证 = 落地页上的弹窗（.mdl.s 440）</b>：代码就是 auth-modal 盖在落地页上，四个视图（ログイン / 新規登録 / 再設定 / 新しいパスワード）在同一个弹窗里换内容。头 = 标题 18 + 一句；身 = Google 整行 → 同意说明 → 分隔 → 邮箱 / 密码；脚 = 左「切换到另一屏」文字链接，右唯一主按钮。对标 Linear / Vercel 登录卡：第三方登录在上、邮箱在下，主按钮唯一。</li>
+      <li><b>Google 用整行 SSO 行（新组件 .au-sso）</b>：和 Button M 同一家（白底细边 36 高），只是占满表单宽；Google 品牌规范要求标准彩色 G 标（16px，颜色只在这个小标上）。对标 Linear / Notion / Figma：第三方登录整行。<b>不画 Apple</b>（还没开通）。</li>
+      <li><b>错误</b>：表单级错误（密码不对、限流）= 表单顶部 .bnr.bad 一行；字段级错误（格式、已注册、没勾同意）= 字段红框 + 下方 12 红字。对标 GitHub / Stripe 登录：总错误在上、字段错误贴字段。</li>
+      <li><b>「パスワードをお忘れですか？」放在密码标签行右侧</b>（代码在密码框下面）。对标 GitHub / Linear / Slack：找回密码链接和密码标签同一行，主按钮下面不再夹一条链接。</li>
+      <li><b>邮箱验证不拦人</b>：注册后弹「確認メールを送りました · わかりました」，然后照常进引导；所有登录后的页面最上面一条 44 高<b>白底</b>提醒条（新组件 .au-vn：主色图标 + 一句 + XS 按钮，不能关、随页面滚走），把旧版的主色浅底整条改成白条——颜色只在图标上。状态：未送 / 已送（绿勾 + 「…に送りました」）/ 冷却中 / 今天到上限（只剩一句，没有按钮）。对标 GitHub「Please verify your email」条与 Vercel 的未验证提示。</li>
+      <li><b>邮件链接落地页 = StatusSheet</b>（新组件 .card.au-sheet：页面中间一张 440 卡，骨架和弹窗完全一样：图标 + 标题 18 + 一句 / 身 / 浅底脚 + 右按钮）。完成 / 过期 / 读不到 / 404 / 维护 / 链接无效 全用它，同类同样。对标 Stripe / Linear 的邮件确认页。</li>
+      <li><b>引导三步，资料不能跳过</b>：顶栏中间是步骤条（.stp），右侧「約1分」+「ログアウト」（唯一出口，没有「あとで」）。每步 = 标题 22 → 左表单卡 / 右「相手から見えるあなた」实时预览 → 底部操作条（左 戻る + 自動保存済み，右 缺项提示 + 主按钮「次へ」）。缺项不禁用按钮，点了才把缺的字段标红并在按钮左边写「あと n 項目：…」。对标 Stripe Connect onboarding / LinkedIn 资料引导：右侧实时预览「别人看到的你」，缺什么在按钮旁说清。「一度入力すれば…」这条说明只在第 1 步出现（代码每步都有；同一句不重复）。</li>
+      <li><b>中途离开 → 再开</b>：因为资料门禁不放行，重新登录会直接回到离开的那一步（草稿自动保存）。旧画板的「おかえりなさい」弹窗 + 「あとで」作废，改成引导页顶部一条 .bnr「おかえりなさい · プロフィール設定が途中です（1 / 3 完了）」。对标 Notion / Stripe：未完成的 onboarding 直接续上，不弹窗问。</li>
+      <li><b>多选标签（新组件 .au-tog）</b>：32 高白底细边，选中 = 主色 1.5px 边 + 主色浅底（和 .ocard.on、日程时间 chip 同一条选中规则）。目标 6 选 2 用 .ocard 大选项，右侧显示选择顺序 ①②（代码「選んだ順に優先します」）。AI 推出来的组标「AI 推定」Tag；名片读到的字段标「名刺から」Tag。</li>
+      <li><b>AI 自己紹介 = AttachmentCard .att</b>（规范：AI 相关卡片一律 .att）：头 = 文体切换 + 直接编集；身 = 草稿正文；脚 = 用了哪些信息（「生年月日と連絡先は使っていません」）+ 「別の案をつくる · 残り n回」。生成中 = 骨架；失败 / 次数用完 = 横幅 + 自己写。</li>
+      <li><b>サンプル表示</b>：页头下一条 .bnr（Tag「サンプル」+ 一句 + 进度 ●●○ + たたむ / ガイドを続ける）；收起后变成页名右边的 XS 按钮「サンプル ⌄」（旧版是杏色药丸，改成小控件一家）；示例人名后挂 Tag「サンプル」；在示例里点写操作 → ConfirmDialog「これはサンプルです」。对标 Linear / Notion 的 demo workspace 横幅。</li>
+      <li><b>主催者公開ページ</b>：顶栏（ログイン / Orbit をはじめる；已登录换成 Orbit を開く）→ 头卡（头像 72 + 主催者 + 名前 22 + 简介 + 三个数字 26 + 右侧「フォローする」）→ これからのイベント（三列活动卡，卡脚 共有 / 詳細・申込）→ 過去のイベント（两列行，超过 6 条出「すべて見る」）→ 页脚「このページは主催者が公開しています · 通報する」。空 / 少 / 多 三态。对标 Luma 的 calendar 页、Peatix グループページ、connpass グループ。</li>
+      <li><b>ヘルプ</b>：代码里是「搜索 + よくある質問 + お問い合わせ（mailto）」，<b>没有联系表单</b>——旧画板的联系表单作废，只画「メールアプリを開く」；没配置邮箱时同一张卡写「準備中 · 今はこの画面から送信できません。」。对标 Linear / Notion Help：搜索在顶、FAQ 手风琴、联系方式在侧。</li>
+      <li><b>落地页 Hero 的按钮组是唯一的左对齐</b>（跟着左侧文字列，次要在左、推荐在右，顺序仍守规矩）。对标 Linear / Notion / Vercel 首页：Hero CTA 贴着标题左对齐；其他所有按钮组都靠右。</li>
+    </ol>
+    <h3 style="margin-top:14px">和旧画板（b1 / b7）不同的地方（按现行代码）</h3>
+    <ol>
+      <li>引导从五屏改成三步（名刺・基本情報 / 目標と強み / 自己紹介），「批量导入」不再是引导的一步——代码注明三步版不再打开导入（OnboardingImportHeader 只为旧链接保留）；导入他人名片放在 はじめの 3 ステップ 第 1 步「人脈を取り込む」。</li>
+      <li>「中途離開」不再有「あとで」，见上。</li>
+      <li>联系表单 → mailto；公开主页 = 主催者公開ページ（/o/&lt;slug&gt;），个人没有公开主页。</li>
+      <li>没有 Apple 登录；邮箱验证不挡任何操作。</li>
+    </ol>
+  </div>
+  <div style="height:16px"></div>
+  <div class="lab n">主题 <span class="ctl" data-ctl="theme2"><button data-v="light" class="on">浅色</button><button data-v="dark">深色</button></span></div>
+  <div class="toc" id="toc"></div>
+  <div id="boards"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const PX = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
+const G = `<svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>`;
+/* QR：固定种子的 21×21 点阵 + 三个定位角（只是示意） */
+const QR = (() => { let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; let p = ''; const fin = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#1E1A24"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#1E1A24"/>`;
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { const inF = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12); if (!inF && r() > .52) p += `<rect x="${x}" y="${y}" width="1" height="1" fill="#1E1A24"/>`; }
+  return `<svg viewBox="0 0 21 21" shape-rendering="crispEdges">${p}${fin(0, 0)}${fin(14, 0)}${fin(0, 14)}</svg>`; })();
+
+/* ---------- 共用片段 ---------- */
+const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
+const EMAIL = 'k.sato@minatolink.co.jp';
+/* 全站提醒条：'' 未送 / 'again' 已送过可再送 / 'sent' 已送 / 'limit' 今天到上限 */
+const vn = (st = '') => st === 'sent' ? `<div class="au-vn ok">${I('check')}${EMAIL} に送りました</div>`
+  : st === 'limit' ? `<div class="au-vn">${I('mail')}今日はこれ以上送れません。明日お試しください</div>`
+  : `<div class="au-vn">${I('mail')}メールアドレスが未確認です<span class="btn3 xs">${st === 'again' ? '再送する' : '確認メールを送る'}</span></div>`;
+const brand = `<span class="au-lg">O</span><b>Orbit</b>`;
+const topLanding = `<header class="au-top">${brand}<nav class="au-nav"><a>機能</a><a>ヘルプ</a></nav><span class="sp"></span><span class="btn3">ログイン</span><span class="btn3 p">無料で始める</span></header>`;
+const topPublic = (on, signedIn) => `<header class="au-top">${brand}<nav class="au-nav"><a class="${on === 'help' ? 'on' : ''}">ヘルプ</a><a>利用規約</a><a>プライバシー</a></nav><span class="sp"></span>${signedIn ? '<span class="btn3">設定へ</span>' : '<span class="btn3">ログイン</span>'}</header>`;
+const topBare = `<header class="au-top">${brand}</header>`;
+const stp = (cur) => `<div class="stp">${['名刺・基本情報', '目標と強み', '自己紹介'].map((l, i) => `<span class="st ${i + 1 < cur ? 'done' : i + 1 === cur ? 'cur' : ''}"><i>${i + 1 < cur ? I('check') : i + 1}</i>${l}</span>`).join('<span class="ln"></span>')}</div>`;
+const topOnb = (cur) => `<header class="au-top">${brand}${cur ? stp(cur) : ''}<span class="sp"></span>${cur ? '<span class="au-tx">約1分</span>' : ''}<span class="btn3">ログアウト</span></header>`;
+const mh = (t, s, opt = {}) => `<div class="mh">${opt.icon ? `<i class="au-ic ${opt.tone || ''}">${I(opt.icon)}</i>` : ''}<div class="t">${opt.back ? `<span class="back">${I('left')}${opt.back}</span>` : ''}<b>${t}</b>${s ? `<span>${s}</span>` : ''}</div>${opt.noX ? '' : `<a class="ib3 xs">${I('x')}</a>`}</div>`;
+const ovl = (inner, cls = 's') => `<div class="ovl"><div class="mdl ${cls}">${inner}</div></div>`;
+const consent = `<div class="au-fine">続けると、<a class="au-a u">利用規約</a>と<a class="au-a u">プライバシーポリシー</a>に同意したことになります。</div>`;
+const fld = (label, inner, o = {}) => `<div class="fld${o.cls ? ' ' + o.cls : ''}"><label>${label}${o.tag ? `<span class="ptag ${o.tk || 'plain'}">${o.tag}</span>` : ''}${o.right || ''}</label>${inner}${o.hint ? `<span class="hint">${o.hint}</span>` : ''}${o.err ? `<span class="emsg">${o.err}</span>` : ''}</div>`;
+const inp = (v, o = {}) => `<div class="inp${o.ph ? ' ph' : ''}${o.err ? ' err' : ''}${o.focus ? ' focus' : ''}">${o.icon ? I(o.icon) : ''}${v}${o.btn ? `<span class="btn3 xs">${o.btn}</span>` : ''}</div>`;
+const sel = (v, o = {}) => `<div class="sel${o.ph ? ' ph' : ''}${o.err ? ' err' : ''}">${v}${I('down')}</div>`;
+const sheet = (head, body, foot, cls = '') => `<div class="card au-sheet ${cls}">${head}${body ? `<div class="mb">${body}</div>` : ''}${foot ? `<div class="mf">${foot}</div>` : ''}</div>`;
+
+/* ---------- 落地页（11-29 午重做：用真实产品画面说话，层次 + 节奏，不用三张图标卡） ---------- */
+const miniApp = `<div class="card au2-win"><aside class="au2-rail"><span class="au-lg">O</span>${['home', 'users', 'sparkle', 'calendar', 'task'].map((i, k) => `<i class="${k ? '' : 'on'}">${I(i)}</i>`).join('')}</aside>
+  <div class="au2-body"><div class="au2-hi"><b>おはようございます、佐藤さん</b><span>今日やること 3件 · プラン「シリーズA で 3 億円を調達」Step 3</span></div>
+    ${[['伊', '伊藤 直子さんにお礼を送る', '3日前の面談 · 下書きあり', 'お礼', 'plain'], ['高', '高橋 美咲さんに DD 資料を送る', 'Step 3 · 10/20 まで', 'プラン', 'goal'], ['陳', '陳 婷さんへ近況の連絡', '161日 やりとりなし', '再会', 'plain']].map(([a, t, s, g, k], i) => `<div class="au2-tr ${i ? '' : 'on'}"><span class="ck"></span><div class="m"><b>${t}</b><span>${s}</span></div><span class="ptag ${k}">${g}</span><span class="avM xs">${a}</span></div>`).join('')}
+    
+  </div></div>`;
+const floatScan = `<div class="card au2-f1"><div class="ch"><b>名刺を 12枚 読み取りました</b><span class="sp"></span></div>
+  ${[['山', '山口 大樹', 'Kibo Ventures · パートナー'], ['森', '森田 恵', '森田精機 · 購買部 課長']].map(([a, n, c]) => `<div class="au-pr"><span class="avM m">${a}</span><div><b>${n}</b><span>${c}</span></div><span class="ptag goal">プラン</span></div>`).join('')}
+  <span class="au2-m">うち 3人がプランに合いそうです</span></div>`;
+const floatDraft = `<div class="card au2-f2"><div class="au2-dh">${I('mail')}<b>お礼メールの下書き</b></div><p>山口様　昨日は交流会でお時間をいただき、ありがとうございました。お話しした資料をお送りします…</p><span class="au2-m">${I('lock')}送信はあなたが行います</span></div>`;
+const step = (n, t, s, ill) => `<div class="au2-st"><div class="au2-ill">${ill}</div><span class="n num">${n}</span><b>${t}</b><p>${s}</p></div>`;
+const landing = () => topLanding + `<section class="main3 au2-page"><div class="au-wrap w1180">
+  <div class="au2-hero">
+    <div class="au2-copy">
+      <span class="au2-eye">${I('card')}名刺から始まる、人脈の作戦室</span>
+      <div class="au-h1">名刺の束を、
+次に会うべき人の
+リストに。</div>
+      <p class="au2-lede">撮るだけで名刺を整理。あなたの目標から逆算して、話すべき人・行くべきイベント・お礼メールの下書きまで用意します。</p>
+      <div class="au-cta"><span class="btnS">${G}Google で続ける</span><span class="btnP">無料で始める</span></div>
+      <div class="au-fine">登録は1分 · クレジットカード不要 · 名刺 10枚から分析が始まります</div>
+    </div>
+    <div class="au2-stage">${miniApp}${floatScan}${floatDraft}</div>
+  </div>
+  <div class="au2-sec"><span class="au2-k">使い方</span><h2 class="au2-h2">撮る、見える、動く。</h2></div>
+  <div class="au2-steps">
+    ${step(1, '撮る', '名刺を連続で撮るだけ。表裏の自動ペア、重複の統合まで Orbit がやります。', `<div class="au2-cards">${[0, 1, 2].map((k) => `<span class="nw2-ph c${k}"></span>`).join('')}<span class="au2-cnt num">12<small>枚</small></span></div>`)}
+    ${step(2, '見える', '業界・役職・出会った場所から、プランに足りない人がひと目でわかります。', `<div class="au2-need">${[['VC・投資家', 5, 5], ['購買担当', 1, 3], ['製造業の経営者', 1, 2]].map(([t, h, w]) => `<div><span>${t}</span><i>${Array.from({ length: w }, (_, k) => `<u class="${k < h ? 'on' : ''}"></u>`).join('')}</i><em class="num">${h}/${w}</em></div>`).join('')}</div>`)}
+    ${step(3, '動く', '今日やることを 3件に絞って提案。メールは下書きまで、送るのはあなたです。', `<div class="au2-act"><div class="au2-tr on"><span class="ck"></span><div class="m"><b>伊藤さんにお礼を送る</b><span>下書きあり</span></div></div><div class="au2-btns"><span class="btn3 xs">あとで</span><span class="btn3 xs p">下書きを開く</span></div></div>`)}
+  </div>
+  <div class="au2-evs">
+    <div class="au2-evt"><span class="au2-k">イベント</span><h2 class="au2-h2">交流会の前に、会う人を決めておく。</h2><p class="au2-lede">申込者の情報からあなたに関係する人を数えて、会場では「次に話す人」を出します。終わったら、お礼までひと続き。</p></div>
+    ${[[31558042, '12', '6', '日中創業交流会 Vol.5 · 東京', '投資家 4人 · あなたの業界の人 12人'], [19020778, '12', '11', 'CFO Night Tokyo vol.19', '投資家 9人 · 知り合い 1人']].map(([img, m, d, t, s]) => `<div class="card au2-ec"><div class="cv" style="background-image:url('${PX(img)}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span></div><div class="b"><b>${t}</b><span>${I('users')}${s}</span></div></div>`).join('')}
+  </div>
+  <div class="card au2-end"><div><b>まずは名刺 10枚から。</b><span>無料 · 登録は1分。送信やログインを Orbit が代わりに行うことはありません。</span></div><span class="sp"></span><span class="btnS">${G}Google で続ける</span><span class="btnP">無料で始める</span></div>
+</div></section>`;
+
+/* ---------- 认证弹窗 ---------- */
+const pw = (v, o = {}) => inp(v || '••••••••', { ph: !v, btn: '表示', ...o });
+const loginM = (err) => ovl(mh('ログイン', 'おかえりなさい。') + `<div class="mb">
+  ${err ? `<div class="bnr bad">${I('x')}${err}</div>` : ''}
+  <div class="au-stk"><div class="au-sso">${G}Google でログイン</div>${consent}</div>
+  <div class="au-or">またはメールアドレスで</div>
+  ${fld('メールアドレス', inp(err ? EMAIL : 'you@company.com', { ph: !err }))}
+  ${fld('パスワード', pw(err ? '••••••••••' : '', { err: !!err }), { right: '<a class="au-a">パスワードをお忘れですか？</a>' })}
+</div><div class="mf"><span class="nt">アカウントをお持ちでない方は <a class="au-a s">新規登録</a></span><span class="sp"></span><span class="btn3 p">ログイン</span></div>`);
+const registerM = (taken) => ovl(mh('アカウントを作成', '1分で完了します。名刺の取り込みはこのあとすぐ。') + `<div class="mb">
+  <div class="au-stk"><div class="au-sso">${G}Google で登録</div>${consent}</div>
+  <div class="au-or">またはメールアドレスで</div>
+  ${taken ? fld('メールアドレス', inp(EMAIL, { err: 1 }), { err: 'このメールアドレスは登録済みです。ログインしてください。' }) + `<div class="au-row au-up"><span class="btn3 xs">パスワードを再設定</span><span class="btn3 xs">ログインへ</span></div>` : fld('メールアドレス', inp(EMAIL))}
+  <div class="au-stk">${fld('パスワード', pw('••••••••••', { focus: !taken }))}<div class="au-req ok">${I('check')}8文字以上</div></div>
+  <div class="opt cb on"><i>${I('check')}</i><em class="au-ot"><a class="au-a u">利用規約</a>と<a class="au-a u">プライバシーポリシー</a>に同意します</em></div>
+</div><div class="mf"><span class="nt">すでにお持ちの方は <a class="au-a s">ログイン</a></span><span class="sp"></span><span class="btn3 p">登録する</span></div>`);
+/* 对象预览：发出去的那封邮件（件名 / 本文 = features/auth/*-mail.ts） */
+const mailPv = (subj, lines, url, note) => `<div class="au3-mail"><div class="mk"><span>宛先</span><em>${EMAIL}</em></div><div class="mk"><span>件名</span><b>${subj}</b></div>
+  <div class="mbd"><span>${lines}</span><span class="mlk">${I('link')}${url}</span><span class="mnt">${note}</span></div></div>`;
+const mailSentM = ovl(mh('確認メールを送りました', 'メール内のリンクを開いて確認してください。', { icon: 'mail', noX: 1 }) + `<div class="mb">${mailPv('Orbit：メールアドレスの確認', '下のリンクを開いて、メールアドレスの確認を完了してください。', 'orbit.app/verify-email?token=…', 'リンクの有効期限は 7 日間です。スマートフォンでもパソコンでも開けます。')}</div><div class="mf"><span class="sp"></span><span class="btn3 p">わかりました</span></div>`);
+const forgotM = ovl(mh('パスワードの再設定', 'メールアドレスを入力してください。登録済みのアドレスであれば、再設定リンクが届きます。', { back: 'ログインに戻る' }) + `<div class="mb">
+  ${fld('メールアドレス', inp(EMAIL, { focus: 1 }))}
+  <div class="au-row"><span class="au-fine">Google で登録した方は</span><span class="btn3 xs">${G}Google でログイン</span></div>
+</div><div class="mf"><span class="sp"></span><span class="btn3 p">再設定リンクを送る</span></div>`);
+const forgotSentM = ovl(mh('受け付けました', '登録済みのアドレスであればメールが届きます。', { icon: 'mail' }) + `<div class="mb">${mailPv('Orbit パスワードの再設定', '以下のリンクから新しいパスワードを設定してください。', 'orbit.app/app/account/reset?token=…', 'リンクの有効期限は申請から 7 日間で、1 回だけ使えます。')}</div><div class="mf"><span class="sp"></span><span class="btn3 p">ログインに戻る</span></div>`);
+const resetM = ovl(mh('新しいパスワード', 'メールで受け取ったリンクから設定します。') + `<div class="mb">
+  ${fld('新しいパスワード', pw('••••••••••', { focus: 1 }), { hint: '8文字以上' })}
+  ${fld('もう一度入力', pw('••••••', { err: 1 }), { err: 'パスワードが一致しません。' })}
+</div><div class="mf"><span class="sp"></span><span class="btn3 p">変更してログインへ</span></div>`);
+const resetDoneM = ovl(mh('パスワードを更新しました', '新しいパスワードでログインできます。', { icon: 'check', tone: 'ok' }) + `<div class="mf"><span class="sp"></span><span class="btn3 p">新しいパスワードでログイン</span></div>`);
+const resetBadM = ovl(mh('このリンクは使えません', 'リンクが無効か、すでに使われている可能性があります。もう一度、再設定をお申し込みください。', { icon: 'link', tone: 'bad' }) + `<div class="mf"><span class="sp"></span><span class="btn3">ログインに戻る</span><span class="btn3 p">再設定を申し込む</span></div>`);
+
+/* ---------- 邮件链接落地页（/verify-email） ---------- */
+const verifyPage = (k) => topBare + `<section class="main3">${k === 'done'
+  ? sheet(mh('メール確認が完了しました', 'このページは閉じてかまいません。', { icon: 'check', tone: 'ok', noX: 1 }), '', '')
+  : k === 'expired'
+    ? sheet(mh('リンクは期限切れです', 'ログイン後、アカウント設定から再送できます。', { icon: 'clock', tone: 'warn', noX: 1 }), '', `<span class="sp"></span><span class="btn3 p">ログイン</span>`)
+    : sheet(mh('読み込めませんでした', '通信が切れたか、時間がかかっています。', { icon: 'refresh', tone: 'mut', noX: 1 }), '', `<span class="sp"></span><span class="btn3 p">もう一度試す</span>`)}</section>`;
+
+/* ---------- 引导 ---------- */
+const onceNote = `<div class="bnr">${I('ticket')}<span>このプロフィールは一度入力すれば、今後参加するすべてのイベントで使われます。</span></div>`;
+const resumeNote = `<div class="bnr ok">${I('check')}<span>おかえりなさい · プロフィール設定が途中です（1 / 3 完了）</span></div>`;
+const obFrame = (cur, body, vnState = '') => vn(vnState) + topOnb(cur) + `<section class="main3"><div class="au-ob">${body}</div></section>`;
+const footer = (o) => `<div class="card au-obf">${o.back ? `<span class="btn3">${I('left')}戻る</span>` : ''}${o.saved ? `<span class="au-saved">${I('check')}自動保存済み</span>` : ''}<span class="sp"></span>${o.miss ? `<span class="au-miss">${I('flag')}${o.miss}</span>` : ''}${o.wait ? `<span class="au-fine">${o.wait}</span>` : ''}<span class="btnP">${o.label || '次へ'}${o.noArrow ? '' : I('right')}</span></div>`;
+/* 实时预览「相手から見えるあなた」：舞台里一张参加者卡，随步骤变满；下面 = 哪些项不公开（原 privacyCard 并入） */
+const PV_OFFER = ['業界経験', '営業・事業開発', '日本市場のネットワーク'];
+const preview = (o = {}) => `<div class="card"><div class="ch"><b>相手から見えるあなた</b><span class="sp"></span><span class="au-m">イベントの参加者一覧</span></div>
+  <div class="au3-stage"><div class="au3-pvc">
+    ${o.name ? `<div class="hd"><span class="avM self">佐</span><div><b>佐藤 健一</b><span>株式会社ミナトリンク · 代表取締役</span></div></div><div class="tg"><span class="ptag plain">製造業</span><span class="ptag plain">東京</span></div>` : `<div class="hid">氏名 · 会社 · 役職</div>`}
+    ${o.offer ? `<div class="tg">${PV_OFFER.map((t) => `<span class="ptag goal">${t}</span>`).join('')}</div>` : `<div class="hid">提供できること（ステップ 2）</div>`}
+    ${o.bio ? `<p class="bio">${BIO}</p>` : `<div class="hid">自己紹介（ステップ 3 で作成）</div>`}
+  </div></div>
+  ${o.vis ? `<div class="au3-vis"><div class="r">生年月日<span>${I('lock')}だれにも公開されません</span></div><div class="r">連絡先<span>${I('lock')}人脈の相手と主催者だけ</span></div><div class="r">マッチング情報<span>${I('lock')}表示されません</span></div></div>` : ''}</div>`;
+/* 次へ進むのに必要な項目（第 1 步）：勾选清单，缺的在下面的操作条里说「あと n 項目」 */
+const needCard = (F) => `<div class="card"><div class="ch"><b>次へ進むのに必要な項目</b><span class="sp"></span></div><ul class="au3-ck">${['氏名', '立場', '会社の事業', '連絡先（1つ以上）'].map((t) => `<li class="${F ? 'ok' : ''}"><i>${F ? I('check') : ''}</i>${t}</li>`).join('')}</ul></div>`;
+const step1 = (filled) => {
+  const F = filled;
+  const tag = (t) => (F ? { tag: t === 'ai' ? 'AI 推定' : '名刺から', tk: t === 'ai' ? 'goal' : 'plain' } : {});
+  return obFrame(1, `${onceNote}<div class="au-gap"></div><div class="au-obt"><h2>まずは、あなたのことを</h2></div>
+  <div class="au-obg"><div class="col">
+    <div class="card au3-fc"><div class="ch"><b>基本情報</b><span>名刺を読み取ると、ほとんどの項目が自動で入ります。</span></div>
+      ${F ? `<div class="au-drop done"><span class="nw2-ph au3-th"></span><div><b>名刺から 6 項目、AI の推定で 3 項目を入力しました</b><span>内容を確認して、違うところだけ直してください</span></div><span class="btn3">別の画像にする</span></div>`
+        : `<div class="au-drop"><span class="nw2-ph au3-th miss">${I('image')}</span><div><b>自分の名刺の画像で自動入力</b><span>ここにドロップ · JPG・PNG・HEIC · 画像は保存されません</span></div><span class="btn3">${I('mobile')}スマホで撮る（QR）</span><span class="btn3 p">ファイルを選ぶ</span></div>`}
+      <div class="au-form c3">
+        ${fld('氏名', inp(F ? '佐藤 健一' : '', { err: !F }), { ...tag('card'), err: F ? '' : '氏名を入力してください' })}
+        ${fld(F ? '会社' : '会社（任意）', inp(F ? '株式会社ミナトリンク' : '例）株式会社ミナトリンク', { ph: !F }), tag('card'))}
+        ${fld(F ? '役職' : '役職（任意）', inp(F ? '代表取締役' : '例）代表取締役', { ph: !F }), tag('card'))}
+        ${fld('生年月日', inp('年 / 月 / 日', { ph: 1 }), { hint: 'だれにも公開されません' })}
+        ${fld(F ? '役職層' : '役職層（任意）', sel(F ? '経営層' : '選択してください', { ph: !F }), tag('ai'))}
+        ${fld(F ? '所在地' : '所在地（任意）', inp(F ? '東京' : '例）東京', { ph: !F }), tag('card'))}
+      </div></div>
+    <div class="card au3-fc"><div class="ch"><b>マッチング情報</b><span>マッチングにだけ使い、公開プロフィールには表示されません。</span></div>
+      <div class="au-form c2">
+        ${fld('立場', sel(F ? '起業家・経営者' : '選択してください', { ph: !F, err: !F }), F ? { tag: 'AI 推定', tk: 'goal', hint: '根拠：「代表取締役」' } : { err: '立場を選んでください' })}
+        ${fld('誰に売るか', `<div class="au-togs"><span class="au-tog ${F ? 'on' : ''}">企業</span><span class="au-tog">個人</span><span class="au-tog">両方</span></div>`)}
+        ${fld('会社の事業 <em>· 2つまで・主な事業を先に</em>', F ? `<div class="au-togs"><span class="au-tog on">産業用ロボット<em>メイン</em>${I('x')}</span><span class="au-tog on">FA・制御機器${I('x')}</span></div>` : `<div class="au-row"><span class="btn3 xs">${I('search')}検索して選ぶ</span></div>`, F ? { cls: 'w2', tag: 'AI 推定', tk: 'goal', hint: '業界：製造業' } : { cls: 'w2', err: '主な事業を1つ選んでください' })}
+        ${fld('顧客の業界 <em>· 3つまで</em>', F ? `<div class="au-togs"><span class="au-tog on">自動車${I('x')}</span><span class="au-tog on">電子部品${I('x')}</span><span class="btn3 xs">${I('plus')}業界を追加</span></div>` : `<div class="au-row"><span class="btn3 xs">${I('plus')}業界を追加</span></div>`, { cls: 'w2' })}
+      </div></div>
+    <div class="card au3-fc"><div class="ch"><b>連絡先</b><span>1つ以上 · 人脈の相手と、申し込んだイベントの主催者だけに表示されます。</span></div>
+      <div class="au-form c2">
+        ${fld('LINE', inp(F ? 'sato_minato' : 'LINE ID', { ph: !F, err: !F }), { tag: 'おすすめ' })}
+        ${fld('WeChat', inp('WeChat ID', { ph: 1, err: !F }), { tag: 'おすすめ' })}
+        ${F ? fld('メール', inp(EMAIL), { tag: '名刺から' }) + fld('電話', inp('03-6812-4470'), { tag: '名刺から' }) : ''}
+      </div>
+      ${F ? '' : `<div class="au-row au-mt"><span class="au-miss">どれか 1 つを入力してください</span><span class="sp"></span><span class="btn3 xs">${I('plus')}メール・電話を入れる</span></div>`}
+    </div>
+    ${footer(F ? { saved: 1 } : { miss: 'あと 4 項目' })}
+  </div><div class="col">
+    ${preview({ name: F, vis: 1 })}
+    ${needCard(F)}
+  </div></div>`);
+};
+const GOALS = [['wallet', '資金調達', '投資家・金融機関'], ['building', '新規顧客開拓', '決裁者・購買担当'], ['user', '採用', '候補者・紹介者'], ['hand', '提携先探し', '協業・販路'], ['share', '認知拡大', '登壇・メディア'], ['book', '情報収集', '業界の知見']];
+const togs = (on, off, add = true) => `<div class="au-togs">${on.map((t) => `<span class="au-tog on">${t}</span>`).join('')}${off.map((t) => `<span class="au-tog">${t}</span>`).join('')}${add ? `<span class="btn3 xs">${I('plus')}追加</span>` : ''}</div>`;
+const step2 = (resume) => obFrame(2, `${resume ? resumeNote + '<div class="au-gap"></div>' : ''}<div class="au-obt"><h2>いちばん達成したいことは？</h2><p>2個まで。選んだ順に優先します。</p></div>
+  <div class="au-obg"><div class="col">
+    <div class="card">
+      <div class="au3-sec"><div class="au3-sh"><b>目標</b><span>${resume ? '1' : '2'} / 2</span></div>
+      <div class="au-goals">${GOALS.map(([i, t, s], k) => { const n = resume ? (k === 0 ? 1 : 0) : k === 0 ? 1 : k === 1 ? 2 : 0; return `<div class="ocard ${n ? 'on' : ''}">${I(i)}<div><b>${t}</b><span>${s}</span></div>${n ? `<i class="au-no">${n}</i>` : ''}</div>`; }).join('')}</div></div>
+      <div class="au3-sec"><div class="au3-sh"><b>ひとことで（任意）</b><span>金額などの数字が入ると、話すべき人が具体的になります</span></div>
+      ${inp(resume ? '例）シリーズAで3億円を調達' : 'シリーズAで3億円を調達', { ph: resume })}</div>
+    </div>
+    <div class="card"><div class="ch"><b>あなたの「強み」と「求めていること」</b><span class="sp"></span></div>
+      <p class="au-lead">名刺と目標から候補を選んであります。増やす・外すは自由です。</p>
+      <div class="au-gh au3-k">提供できること<em>5つまで</em><span class="sp"></span><span class="ptag goal">AI 推定</span></div>
+      ${togs(PV_OFFER, ['投資・資金調達', '販路'])}
+      <div class="au-gh au3-k">求めていること<em>5つまで</em><span class="sp"></span></div>
+      ${togs(['投資家', '見込み顧客'], ['販売代理店・チャネルパートナー'])}
+      <div class="au-gh au3-k">話せる話題<em>8つまで</em><span class="sp"></span><span class="ptag goal">AI 推定</span></div>
+      ${togs(['起業・資金調達', '日本市場', 'ロボティクス・ハードウェア', '生成 AI'], ['SaaS・企業向けサービス', 'サステナビリティ'])}
+    </div>
+    ${footer({ back: 1, saved: 1 })}
+  </div><div class="col">${preview({ name: 1, offer: 1 })}</div></div>`, resume ? 'again' : '');
+const BIO = '株式会社ミナトリンク代表の佐藤健一です。製造業向けに産業用ロボットと FA 機器の導入支援をしています。いまはシリーズA での資金調達と、自動車・電子部品メーカーの新しい取引先を探しています。日本市場での販路づくりや営業・事業開発のご相談なら力になれます。';
+/* 使われる場所：两处真实用法各画一张小预览（イベントのプロフィール / メール下書きの冒頭） */
+const useCard = (bio) => `<div class="card"><div class="ch"><b>使われる場所</b><span class="sp"></span></div>
+  <div class="au3-stage"><span class="cap">${I('ticket')}イベントのプロフィール</span><div class="au3-pvc"><div class="hd"><span class="avM self">佐</span><div><b>佐藤 健一</b><span>株式会社ミナトリンク · 代表取締役</span></div></div>${bio ? `<p class="bio">${BIO}</p>` : `<div class="hid">自己紹介（できあがるとここに入ります）</div>`}</div>
+  <span class="cap">${I('mail')}メール下書きの冒頭</span><div class="au3-pvc"><div class="ml">${bio ? `<p>突然のご連絡失礼いたします。株式会社ミナトリンク代表の佐藤健一です。…</p>` : `<span class="ln" style="width:92%"></span><span class="ln" style="width:64%"></span>`}</div></div></div>
+  <p class="au-fine au-mt">メール・メッセージは下書きまで。送信はあなたが行います。</p></div>`;
+const step3 = (mode) => {
+  const gen = mode === 'gen', err = mode === 'err';
+  const title = gen ? '自己紹介文をつくっています…' : err ? '自己紹介を書いてください' : '自己紹介文をつくりました';
+  const att = err
+    ? `<div class="au-form"><div class="bnr warn">${I('flag')}<span>生成できませんでした。「再試行」を押すか、下に直接入力してください。</span><span class="sp"></span><span class="btn3 xs">${I('refresh')}再試行</span></div>
+       <div class="fld"><div class="tarea focus ph">あなたの仕事と、いま探している相手を 2〜3 文で</div><span class="hint">0 / 200文字</span></div></div>`
+    : `<div class="att"><div class="ah">${I('sparkle')}<b>下書き</b><span class="n">${gen ? '' : '148 / 200文字'}</span><span class="sp"></span><span class="seg3"><span class="on">ビジネス</span><span>English</span></span>${gen ? '' : `<span class="btn3 xs">${I('pen')}直接編集</span>`}</div>
+      <div class="ab">${gen ? `<div class="au-bones"><span class="bone" style="width:92%"></span><span class="bone" style="width:96%"></span><span class="bone" style="width:88%"></span><span class="bone" style="width:54%"></span></div>` : `<div class="au-bio">${BIO}</div>`}</div>
+      <div class="af">${gen ? `<span class="nt"><i class="spin s"></i>基本情報 · 目標 · 強み から下書きしています</span>` : `<span class="nt">使った情報：基本情報 · 目標2つ · 提供できること3つ · 話題4つ。生年月日と連絡先は使っていません。</span><span class="sp"></span><span class="btn3 xs">${I('refresh')}別の案をつくる · 残り 2回</span>`}</div></div>`;
+  return obFrame(3, `<div class="au-obt"><h2>${title}</h2><p>イベントのプロフィールや、メール下書きの冒頭に使います。</p></div>
+  <div class="au-obg"><div class="col">
+    <div class="card"><div class="ch"><b>自己紹介</b><span class="sp"></span></div>${att}
+      <div class="au-row au-mt"><span class="au-fine">${I('lock')} 自動で公開・送信されることはありません</span></div></div>
+    ${footer({ back: 1, saved: !gen, label: 'この内容ではじめる', noArrow: 1, wait: gen ? 'できあがるまでお待ちください' : '', miss: err ? 'あと 1 項目：自己紹介' : '' })}
+  </div><div class="col">${useCard(gen || err ? '' : BIO)}</div></div>`, 'sent');
+};
+const obLoading = vn() + topOnb(0) + `<section class="main3"><div class="au-ob"><div class="au-obg"><div class="col"><div class="card"><div class="au-bones"><span class="bone t"></span><span class="bone" style="width:62%"></span><span class="bone" style="height:56px"></span><span class="bone" style="height:36px"></span><span class="bone" style="height:36px"></span><span class="bone" style="height:36px"></span></div></div></div><div class="col"><div class="card"><div class="au-bones"><span class="bone t"></span><div class="au3-stage"><span class="bone c"></span><span class="bone" style="width:70%"></span><span class="bone" style="width:50%"></span></div></div></div></div></div></div></section>`;
+const qrM = ovl(mh('スマホで撮る', 'スマホで読み取り、同じアカウントでログインすると、そこで名刺を撮れます。') + `<div class="mb"><div class="au-qr">${QR}</div></div><div class="mf"><span class="sp"></span><span class="btn3">閉じる</span></div>`);
+
+/* ---------- はじめの 3 ステップ（/app/start，在壳里） ---------- */
+/* 11-29 夜：三张步骤卡 = 页签；内容卡的头 = 主色小标题「ステップ n · …」+ 一句 + 依据（同 hs3 摘要带）；图形 = 人脈 3 格 / 头像叠 / 全部完成的步骤卡 */
+const startFrame = (vs, step, card, done = []) => vn(vs) + side('home') + `<section class="main3"><div class="au-wrap w960"><span class="back">${I('left')}ホーム</span>
+  <div class="au-row"><h2>最初のプランまで、あと少し</h2><span class="sp"></span><span class="au-fine">はじめの 3 ステップ · ${done.length} / 3</span></div>
+  <p class="au-p au-sub2">この 3 ステップで、あなたのデータを使ったプランを始められます。</p>
+  ${step ? `<div class="au-steps">${[['人脈', done.includes(1) ? '3 人確認済み' : '1 人確認済み'], ['目標', done.includes(2) ? '設定済み' : step === 2 ? '進行中' : 'ステップ 1 の完了後に開きます'], ['プラン', done.includes(3) ? 'プラン完成' : step === 3 ? '進行中' : 'ステップ 2 の完了後に開きます']].map(([t, s], i) => { const n = i + 1, d = done.includes(n), lock = !d && n > step; return `<div class="au-step ${d ? 'done' : ''} ${n === step ? 'on' : ''}"><i>${d ? I('check') : n}</i><div><b>${t}</b><span>${lock ? I('lock') : ''}${s}</span></div></div>`; }).join('')}</div>` : ''}
+  ${card}</div></section>`;
+const stHd = (k, t, s, fig = '') => `<div class="au3-hd"><div class="say"><span class="k">${k}</span><b>${t}</b><span>${s}</span></div>${fig ? `<div class="fig">${fig}</div>` : ''}</div>`;
+const resumeCf = (btns) => `<div class="au-cf"><span class="nt">${I('clock')}途中で離れても、続きから再開できます</span><span class="sp"></span>${btns}</div>`;
+const startS1 = startFrame('', 1, `<div class="card">${stHd('ステップ 1 · 人脈', '人脈を 3 人確認しましょう', '人脈を追加し、3 人確認すると次へ進めます。')}
+  <div class="au-slots"><div class="au-slot"><span class="avM m">林</span><div><b>林 俊介</b><span>林電機工業 · 代表取締役</span></div><span class="ptag offer">確認済み</span></div><div class="au-slot empty">${I('plus')}<div><b>人脈 2</b></div></div><div class="au-slot empty">${I('plus')}<div><b>人脈 3</b></div></div></div>
+  ${resumeCf(`<span class="btn3">${I('layers')}人脈を取り込む</span><span class="btn3 p">${I('scan')}名刺をスキャン</span>`)}</div>`);
+const startS2 = startFrame('sent', 2, `<div class="card">${stHd('ステップ 2 · 目標', '次に達成したいことは？', '登録時に書いた目標を引き継ぎました。必要なら具体的に書き直せます。')}
+  <div class="au-form">
+    ${fld('目標', `<div class="tarea focus">シリーズAで3億円を調達する。まずは製造業に強い VC 5 社と面談する。</div>`)}
+    ${fld('期限', `<div class="au-togs"><span class="au-tog">1 か月以内</span><span class="au-tog on">3 か月以内</span><span class="au-tog">1 年以内</span></div>`, { hint: '期限はあとから決められます' })}
+  </div>
+  ${resumeCf(`<span class="btn3 p">目標を保存して次へ</span>`)}</div>`, [1]);
+const PPL3 = [['林', '林 俊介'], ['森', '森田 恵'], ['山', '山口 大樹']];
+const startS3 = startFrame('limit', 3, `<div class="card">${stHd('ステップ 3 · プラン', '最初のプランをつくる', '目標に合うプランの種類を選んでください。', `<span class="au3-stk">${PPL3.map(([a]) => `<span class="avM">${a}</span>`).join('')}</span><span class="au3-who2"><span>プランに使う情報：目標 · 連絡先<br><b>${PPL3.map(([, n]) => n).join('、')}</b></span></span>`)}
+  <div class="au-goal"><div><span>保存済みの目標 · 変更できます</span><b>シリーズAで3億円を調達する。まずは製造業に強い VC 5 社と面談する。</b></div><span class="btn3 xs">${I('pen')}変更</span></div>
+  <div class="au-sect">プランの種類</div>
+  <div class="au-goals c4">${[['wallet', '資金調達', 1], ['building', '新規顧客開拓'], ['user', '採用'], ['hand', '提携先探し']].map(([i, t, on]) => `<div class="ocard ${on ? 'on' : ''}">${I(i)}<div><b>${t}</b></div></div>`).join('')}</div>
+  <div class="au-q au-mt"><span class="ptag goal">質問</span>目標と人脈をもとに、どのように進めればよいですか？</div>
+  ${resumeCf(`<span class="btn3 p">${I('sparkle')}プランをつくる</span>`)}</div>`, [1, 2]);
+const startDone = startFrame('', 4, sheet(mh('3 ステップ完了', '人脈とプランに、あなたのデータが反映されました。', { icon: 'check', tone: 'ok', noX: 1 }), '', `<span class="sp"></span><span class="btn3 p">${I('sparkle')}iOrbit へ</span>`, 'm'), [1, 2, 3]);
+const startErr = startFrame('', 0, sheet(mh('ガイドを読み込めません', '進捗を読み込めませんでした。変更は保存されていません。少し待ってから再試行してください。', { icon: 'refresh', tone: 'mut', noX: 1 }), '', `<span class="sp"></span><span class="btn3">iOrbit に戻る</span>`, 'm'));
+
+/* ---------- サンプル表示（ホーム，示例数据） ---------- */
+const SAMPLE = [['王', '王 硯', '北辰精工 · 購買部長'], ['佐', '佐藤 美咲', '丸和工業 · 情報システム課長'], ['林', '林 志遠', 'Cloudia · パートナー営業'], ['鈴', '鈴木 健', '丸和工業 · 情報システム部 部長']];
+const sampleHome = (bar) => side('home') + `<section class="main3">
+  <div class="top"><h2>おはようございます、佐藤さん</h2>${bar ? '' : `<span class="btn3 xs">サンプル${I('down')}</span>`}<span class="sp"></span></div>
+  ${bar ? `<div class="bnr"><span class="ptag ask">サンプル</span><span>ガイドを終えると、ここがあなた自身の今日の予定とプランになります。</span><span class="sub">進捗 1 / 3 · 次は目標を決める</span><span class="au-pips"><i class="on"></i><i></i><i></i></span><span class="sp"></span><span class="btn3 xs">たたむ</span><span class="btn3 xs p">ガイドを続ける${I('right')}</span></div>` : ''}
+  <div class="grid wide-r au-gt"><div class="col">
+    <div class="card"><div class="ch"><b>プラン</b><span class="ptag ask">サンプル</span><span class="sp"></span><a>すべて見る${I('right')}</a></div>
+      <p class="au-body">今期中に、日本の中小企業5社に AI 議事録をトライアルしてもらう。まずは東京から。</p>
+      <div class="au-prog au-mt"><span>Step <b>2 / 4</b></span><span class="au-bar"><i style="width:50%"></i></span></div></div>
+    <div class="card"><div class="ch"><b>人脈</b><span class="sp"></span><a>すべて見る${I('right')}</a></div>
+      ${SAMPLE.map(([a, n, c]) => `<div class="au-pr"><span class="avM m">${a}</span><div><b>${n}</b><span>${c}</span></div><span class="ptag ask">サンプル</span></div>`).join('')}</div>
+  </div><div class="col">
+    <div class="card nm2"><div class="ch"><b>今日の一手</b><span class="sp"></span></div><div class="tt">王 硯さんにトライアルの案内を送る</div><div class="rsn">${I('msg')}購買部長 · 北辰精工</div>
+      <div class="au-row au-mt"><span class="sp"></span><span class="btnS">あとで</span><span class="btnP">${I('pen')}下書きを開く</span></div></div>
+  </div></div></section>`;
+const sampleGuardM = ovl(mh('これはサンプルです', 'サンプル表示中は保存できません。') + `<div class="mb"><div class="au3-obj"><span class="avM">王</span><div><b>王 硯さんにトライアルの案内を送る</b><span>購買部長 · 北辰精工</span></div><span class="ptag ask">サンプル</span></div><p class="au-p">ガイドを続けて、あなたの名刺を取り込みますか？</p></div><div class="mf"><span class="sp"></span><span class="btn3">サンプルを見続ける</span><span class="btn3 p">ガイドを続ける（1 / 3）</span></div>`);
+
+/* ---------- 主催者公開ページ（/o/<slug>） ---------- */
+/* 11-29 夜：头卡（头像 72 + 名前 22 + 简介 / 关键数字 18 竖线隔开 + 过去各回参加人数小柱 = OrganizerPublic 的 stats 与 past[].attended）；
+   これからのイベント 分主次：最近一场 = 大卡（封面 + 事实），其余 = 右侧小卡 */
+const ORG = '日中创新创业协会';
+const UP = [[PX(29241211), '12', '6', '日中創業交流会 Vol.5 · 東京', '12/6（土）18:30', '勝どき', '当日払い', '残り 12 席'], [PX(19020778), '12', '20', '忘年会ピッチナイト 2026', '12/20（土）19:00', '銀座', '参加費あり', '残り 4 席'], [PX(31409472), '1', '24', '第6回 中日创业交流会', '1/24（土）14:00', '品川', '無料', '申込受付前']];
+const PAST = [[PX(19020778), '第4回 中日创业交流会', '6/21（土） · 参加 41名', 6, 41], [PX(31409472), '第3回 中日创业交流会', '5/24（日） · 参加 36名', 5, 36], [PX(29241211), '第2回 中日创业交流会', '4/25（土） · 参加 33名', 4, 33], [PX(31558042), '春の起業家ミートアップ', '3/29（土） · 参加 52名', 3, 52], [PX(19020778), '第1回 中日创业交流会', '2/22（土） · 参加 28名', 2, 28], [PX(31409472), '新年ネットワーキング 2026', '1/18（日） · 参加 64名', 1, 64]];
+const evActs = (seat) => `<div class="au-evf"><span class="au-fine">${seat}</span><span class="sp"></span><span class="btn3">${I('share')}共有</span><span class="btn3 p">詳細・申込</span></div>`;
+const dtc = (m, d) => `<span class="dtc"><small>${m}月</small><b>${d}</b></span>`;
+const evNext = ([img, m, d, t, w, v, fee, seat]) => `<div class="card au3-nx"><div class="cv" style="background-image:url('${img}')">${dtc(m, d)}</div><div class="bd"><span class="k">次のイベント</span><b>${t}</b>
+  <div class="au3-fx"><div>${I('clock')}${w}</div><div>${I('pin')}${v}</div><div>${I('ticket')}${fee}</div></div>${evActs(seat)}</div></div>`;
+const evSmall = ([img, m, d, t, w, v, fee, seat]) => `<div class="card au3-sm"><div class="cv" style="background-image:url('${img}')">${dtc(m, d)}</div><div class="bd"><b>${t}</b><span>${w} · ${v} · ${fee}</span><div class="au-evf"><span class="au-fine">${seat}</span><span class="sp"></span><span class="btn3 xs">${I('share')}共有</span><span class="btn3 xs p">詳細・申込</span></div></div></div>`;
+const orgPage = (k, following) => {
+  const st = k === 'empty' ? [0, 0, 4] : k === 'few' ? [3, 96, 21] : [18, 612, 148];
+  const up = k === 'empty' ? [] : k === 'few' ? UP.slice(0, 1) : UP;
+  const past = k === 'empty' ? [] : k === 'few' ? PAST.slice(0, 2) : PAST;
+  const mx = Math.max(...past.map((p) => p[4]), 1);
+  return `<header class="au-top">${brand}<span class="sp"></span>${following ? '<span class="btn3">Orbit を開く</span>' : '<span class="btn3">ログイン</span><span class="btn3 p">Orbit をはじめる</span>'}</header>
+  <section class="main3"><div class="au-wrap">
+    <div class="card au3-hc"><span class="avM l">日</span><div class="id"><span class="k">主催者</span><h2>${ORG}</h2>
+      <p>${k === 'empty' ? '日本と中国の起業家・投資家をつなぐ交流会を東京で開いています。' : '日本と中国の起業家・投資家をつなぐ交流会を、東京で毎月開いています。テーブルごとに話の合う人と同席できるよう、席は事前に決めています。'}</p></div>
+      <div class="au-fol">${following ? `<span class="btnS">${I('check')}フォロー中</span>` : `<span class="btnP">${I('plus')}フォローする</span>`}</div>
+      <div class="nums"><div><span>開催回数</span><b>${st[0]}<small>回</small></b></div><div><span>累計参加者</span><b>${st[1]}<small>名</small></b></div><div><span>フォロワー</span><b>${st[2]}</b></div></div></div>
+    <div class="au-sh"><b>これからのイベント</b></div>
+    ${up.length ? `<div class="au3-up ${up.length === 1 ? 'one' : ''}">${evNext(up[0])}${up.length > 1 ? `<div class="rc">${up.slice(1).map(evSmall).join('')}</div>` : ''}</div>` : `<div class="card"><div class="au-none"><span class="au-ic mut">${I('calendar')}</span><div><b>公開中のイベントはまだありません</b><span>フォローすると、最初のイベントが公開されたときにお知らせします</span></div></div><div class="au-ghosts"><div class="au-ghost">次のイベントがここに表示されます</div><div class="au-ghost">日時 · 会場 · 参加費 · 残り席数</div></div></div>`}
+    ${past.length ? `<div class="au-sh"><b>過去のイベント</b></div><div class="card"><div class="au-pasts">${past.map(([img, t, l]) => `<div class="au-past"><span class="th" style="background-image:url('${img}')"></span><div><b>${t}</b><span>${l}</span></div></div>`).join('')}</div>${k === 'many' ? `<div class="au-cf"><span class="sp"></span><span class="btn3">すべて見る</span></div>` : ''}</div>` : ''}
+    <div class="au-foot">このページは主催者が公開しています<span class="btn3 xs">通報する</span></div>
+  </div></section>`;
+};
+const orgObj = `<div class="au3-obj"><span class="avM">日</span><div><b>${ORG}</b><span>主催者 · orbit.app/o/nicchu</span></div></div>`;
+const followLoginM = ovl(mh('フォローするにはログイン', '新しいイベントの公開をお知らせします', { icon: 'bell' }) + `<div class="mb">${orgObj}<div class="au-stk"><div class="au-sso">${G}Google で続ける</div>${consent}</div><div class="au-sso">${I('mail')}メールで続ける</div></div><div class="mf"><span class="nt">登録は1分 · クレジットカード不要</span><span class="sp"></span><span class="btn3">キャンセル</span></div>`);
+const reportM = ovl(mh('このページを通報する', '不適切な内容や、なりすましの疑いがある場合') + `<div class="mb">${orgObj}<p class="au-p">このページの URL を添えて Orbit 運営チームにお知らせください。</p></div><div class="mf"><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">URL をコピー</span></div>`);
+const orgMissing = topBare + `<section class="main3">${sheet(mh('このページは見つかりません', '主催者がページを非公開にしたか、URL が変わった可能性があります。', { icon: 'link', tone: 'mut', noX: 1 }), '', `<span class="sp"></span><span class="btn3 p">ホームへ</span>`)}</section>`;
+
+/* ---------- ヘルプ / 404 / メンテナンス ---------- */
+const FAQ = [['メールは自動で送信されますか？', 'いいえ。メール・メッセージは下書きまで。送信はあなたが行います。'], ['Gmail 連携で読むのはどの範囲？', '件名・相手・日時のみです。本文は読みません。'], ['名刺の読み取りが間違っているときは？', '確認画面で修正できます。すでに追加された名刺は、人脈から編集できます。']];
+const helpPage = (q) => topPublic('help') + `<section class="main3"><div class="au-wrap w960">
+  <div class="au-ttl"><h2>ヘルプセンター</h2><p>使い方で困ったときに</p></div>
+  ${inp(q || '質問を入力（例：名刺）', { ph: !q, icon: 'search', focus: !!q })}
+  <div class="au-hc"><div class="col"><div class="card"><div class="ch"><b>よくある質問</b><span class="sp"></span>${q ? '' : `<span class="au-m">${FAQ.length}件</span>`}</div>
+    ${q ? `<div class="none2 sm au-nr">${I('search')}<b>「${q}」に一致する質問はありません</b><span>言葉を変えてお試しください。</span></div>`
+      : FAQ.map(([qq, a], i) => `<div class="au-faq au3-f"><div class="q"><span class="au3-qi">${I(['mail', 'inbox', 'card'][i])}</span>${qq}<span class="sp"></span>${I(i === 0 ? 'down' : 'right')}</div>${i === 0 ? `<p>${a}</p>` : ''}</div>`).join('')}
+  </div></div><div class="col">
+    <div class="card"><div class="ch"><b>お問い合わせ</b><span class="sp"></span></div>${q ? `<p class="au-fine">準備中 · 今はこの画面から送信できません。</p>` : `<p class="au-fine">ヘルプで解決しないときは、メールでお知らせください。</p><div class="au-row au-mt"><span class="sp"></span><span class="btn3">${I('mail')}メールアプリを開く</span></div>`}</div>
+  </div></div></div></section>`;
+const nf = (signedIn) => (signedIn ? side('') : topPublic('', false)) + `<section class="main3">${sheet(mh('このページは見つかりません', 'リンクが古いか、URL が間違っている可能性があります。', { icon: 'link', tone: 'mut', noX: 1 }), '', `<span class="sp"></span><span class="btn3">ヘルプを見る</span><span class="btn3 p">ホームへ戻る</span>`)}</section>`;
+const maint = topBare + `<section class="main3">${sheet(mh('ただいまメンテナンス中です', 'ご不便をおかけして申し訳ありません。', { icon: 'settings', tone: 'warn', noX: 1 }), `<div class="au-kv"><span>再開の予定</span><b>12月2日 06:00（日本時間）</b></div>`, `<span class="sp"></span><span class="btn3 p">${I('refresh')}再読み込み</span>`)}</section>`;
+
+/* ---------- 画板清单：[组, 标题, 说明, html, 画框选项] ---------- */
+const FULL = { cls: 'au-full' }, FULLs = { cls: 'au-full', h: 560 };
+const BOARDS = [
+  ['A 落地与认证', 'ランディング（未ログイン）', '入口：直接打开 orbit 网址（未登录）。/ 。11-29 午重做：Hero 右侧 = 真实产品画面（首页今日 3 件）+ 两张层叠浮卡（名刺读取结果 / お礼メール下書き）；下面「撮る・見える・動く」三步，每步配一块真组件小图；活动区用真实封面；收尾一条 CTA。「無料で始める」开新規登録弹窗，「ログイン」开ログイン弹窗。对标 Linear / Attio 落地页（产品画面说话，不用图标卡）', landing(), FULL],
+  ['', 'ログイン', '入口：ランディング › 顶栏「ログイン」。同页弹窗：Google 整行在上（下面一行同意说明），邮箱 / 密码在下；「パスワードをお忘れですか？」在密码标签行右；脚：左 新規登録，右 ログイン。手法：没有被操作的对象（还不知道是谁），按「认证弹窗保持最简」不加预览。', landing() + loginM(''), FULL],
+  ['', 'ログイン · パスワード違い', '入口：ログイン 弹窗提交失败。服务端 401：表单顶一条横幅（代码文案），密码框红边、保留邮箱。限流时同一位置换成「試行回数が多すぎます。数分後にもう一度お試しください。」。手法：出错状态保持简单。', landing() + loginM('メールアドレスまたはパスワードが正しくありません。'), FULL],
+  ['', '新規登録', '入口：ランディング「無料で始める」/ ログイン 弹窗脚「新規登録」。密码下 8文字以上 勾（达标变绿）；必须勾同意（不勾就提交 → 勾选框下红字「登録するには、利用規約とプライバシーポリシーへの同意が必要です。」）。手法：表单弹窗，无对象，保持最简。', landing() + registerM(0), FULL],
+  ['', '新規登録 · 登録済みのメールアドレス', '入口：新規登録 提交返回 409。邮箱字段红框 + 红字，下面两个去处（ログイン / パスワードを再設定）。手法：字段级错误，保持简单。', landing() + registerM(1), FULL],
+  ['', '新規登録 · 確認メール送信', '入口：新規登録 成功后自动弹出。没有 ×，只能「わかりました」，点完直接进引导第 1 步；验证不挡人。手法：弹窗顶部放对象预览 = 刚发出的那封邮件（宛先 / 件名 / 本文要点 / 7 日间有效，全部照搬 email-verification-mail.ts）。', landing() + mailSentM, FULL],
+  ['', 'パスワードの再設定 · 申請', '入口：ログイン 弹窗 › 密码标签行「パスワードをお忘れですか？」。左上「‹ ログインに戻る」；给 Google 注册的人一个出口。手法：表单弹窗，对象还没确定，保持最简。', landing() + forgotM, FULL],
+  ['', 'パスワードの再設定 · 受付', '入口：再設定 申請 提交后。不论邮箱是否存在都显示同一句（防探测）。手法：对象预览 = 再設定メール（件名 / 本文要点 / 7 日间・1 回だけ，照搬 password-reset-mail.ts）。', landing() + forgotSentM, FULL],
+  ['', '新しいパスワード（メールのリンクから）', '入口：再設定メール里的链接（/app/account/reset?token=…）。同一个弹窗换视图；两次不一致 = 第二个框红字。手法：表单，保持最简。', landing() + resetM, FULL],
+  ['', '新しいパスワード · 更新完了', '入口：新しいパスワード 保存后。同一弹窗换成完成视图。手法：完成提示，保持简单。', landing() + resetDoneM, FULL],
+  ['', 'リンクが無効（期限切れ・使用済み）', '入口：打开过期 / 已用过的再設定链接。两个去处，推荐「再設定を申し込む」。手法：出错状态保持简单。', landing() + resetBadM, FULL],
+  ['B 邮箱验证', 'メール確認 · 完了', '入口：確認メール里的链接（/verify-email?token=…）。在哪个浏览器打开都行，不要求登录；只说完成。手法：状态页保持简单（页面不读会话，不知道是哪个地址，所以不放对象预览）。', verifyPage('done'), FULLs],
+  ['', 'メール確認 · 期限切れ', '入口：打开过期的確認链接。链接 7 天有效。代码只有一句；加「ログイン」按钮作为真实的下一步（对标 Slack / Notion 过期链接页都给出路）。手法：出错状态保持简单。', verifyPage('expired'), FULLs],
+  ['', 'メール確認 · 読み込めない', '入口：確認链接打开时网络失败。「もう一度試す」。手法：出错状态保持简单。', verifyPage('fail'), FULLs],
+  ['C 引导（3 步 · 资料不能跳过）', '引导 · 読み込み中', '入口：注册完成 / 资料未完成时登录 → 自动进入引导。/app/profile/onboarding：骨架（步骤条位置先空着），最上面是全站「未確認」提醒条。手法：骨架与真实布局同形（左分区表单卡 / 右预览舞台）。', obLoading, FULL],
+  ['', 'ステップ 1 · 名刺・基本情報（名刺から入力済み）', '入口：引导第 1 步 › 「ファイルを選ぶ」读完自己的名片。读到的字段标 Tag「名刺から」，AI 推的标「AI 推定」（立场带根拠）；マッチング情報 只用于配对；連絡先 至少一种。手法：三张等宽卡合成一张分区表单（主色 12/600 小标题 + 一句）；名刺缩略图做图形锚点；右栏 = 灰底舞台上的实时预览卡 + 不公开项，下面一张「次へ進むのに必要な項目」勾选清单。', step1(true), FULL],
+  ['', 'ステップ 1 · 未入力のまま「次へ」', '入口：引导第 1 步 › 空表单点「次へ」。缺的字段红框 + 红字；按钮左边只写「あと 4 項目」，缺哪几项看右栏清单（同一信息不说两遍）。名刺区给两个入口（スマホで撮る（QR）/ ファイルを選ぶ）。手法：同上；预览里没填的位置画虚线行。', step1(false), FULL],
+  ['', 'ステップ 1 · スマホで撮る（QR）', '入口：引导第 1 步 › 名刺区「スマホで撮る（QR）」。电脑上没有摄像头时：扫码在手机上登录同一账号拍名片。手法：二维码本身就是弹窗的主体，不再加预览。', step1(false) + qrM, FULL],
+  ['', 'ステップ 2 · 目標と強み', '入口：引导第 1 步「次へ」。6 个目标选 2 个，右上角数字 = 选择顺序（= 优先级）；一句话目标可选。三组标签：名片和目标推出来的预先选好（AI 推定），可增减；上限写在组名旁。手法：分区小标题（主色）+ 来源 Tag 靠右对齐；右栏实时预览卡把选中的「提供できること」实时画上去。', step2(false), FULL],
+  ['', 'ステップ 3 · 自己紹介（生成済み）', '入口：引导第 2 步「次へ」。AI 草稿用 AttachmentCard：头 = 文体切换 ビジネス / English + 直接編集；脚 = 用了哪些信息 + 「別の案をつくる · 残り 2回」。提醒条此时为「已送」状态。手法：右栏「使われる場所」= 两处真实用法的实时预览（イベントのプロフィール卡 / メール下書きの冒頭）。', step3(''), FULL],
+  ['', 'ステップ 3 · 生成中', '入口：进入第 3 步时自动生成。骨架 + 一行进度；主按钮旁说明要等（不禁用，点了也只提示）。手法：加载 = 与真实布局同形的骨架，右栏预览里自己紹介位置留虚线。', step3('gen'), FULL],
+  ['', 'ステップ 3 · 生成できなかった / 回数切れ', '入口：第 3 步生成失败 / 次数用完。失败 = 横幅 + 再試行 + 直接写；次数用完时横幅换成「自己紹介の生成は3回までです。下に直接入力してください。」，没有再試行。手法：出错状态保持简单，预览留虚线。', step3('err'), FULL],
+  ['', '中途離開 → 再ログインで続きから', '入口：引导没做完就离开，再登录时。资料门禁不放行：直接回到离开的那一步，草稿都在；顶部一条「おかえりなさい…（1 / 3 完了）」代替旧的弹窗。提醒条为「再送する」状态。手法：同 ステップ 2（分区 + 实时预览）。', step2(true), FULL],
+  ['D はじめの 3 ステップ（/app/start · 在壳里）', 'ステップ 1 · 人脈を 3 人確認', '入口：引导完成后自动进入；之后从 サンプル 案内バー「ガイドを続ける」。导航高亮 ホーム。三张步骤卡可点，未解锁的写清「ステップ 1 の完了後に開きます」。三格 = 已确认的人 / 空位；主按钮 名刺をスキャン，次要 人脈を取り込む。手法：步骤卡 = 页签，内容卡开头一条摘要头（主色「ステップ 1 · 人脈」+ 一句 + 依据）；人脈 3 格是图形锚点（去掉了重复「1 / 3」的进度条）。', startS1, { cls: 'au-vnf norail' }],
+  ['', 'ステップ 2 · 目標', '入口：はじめの 3 ステップ › 第 2 张步骤卡。带入注册时写的目标；期限三选一（可不选）。提醒条：已送。手法：同上的摘要头；步骤卡（已完成的打勾）是这页的图形锚点。', startS2, { cls: 'au-vnf norail' }],
+  ['', 'ステップ 3 · 最初のプラン', '入口：はじめの 3 ステップ › 第 3 张步骤卡。目标可再改；プランの種類 已按目标选好；点「プランをつくる」把问题交给 iOrbit。提醒条：今天发送已到上限。手法：摘要头右侧 = 头像叠 + 会读哪些数据（目標 · 3 人の連絡先）。', startS3, { cls: 'au-vnf norail' }],
+  ['', '3 ステップ完了', '入口：第 3 步「プランをつくる」完成后。一张卡 + 「iOrbit へ」。手法：三张步骤卡全部打勾留在上面当图形，下面一张状态卡。', startDone, { cls: 'au-vnf norail', h: 560 }],
+  ['', 'ガイドを読み込めません', '入口：打开はじめの 3 ステップ时进度读取失败。不猜进度，只给回 iOrbit 的出口。手法：出错状态保持简单。', startErr, { cls: 'au-vnf norail', h: 560 }],
+  ['E サンプル表示', 'サンプル表示 · 案内バー', '入口：3 步完成前进入 ホーム / 人脈 / iOrbit 时自动出现。页名下一条横幅（Tag サンプル + 一句 + 进度 ●○○ + たたむ / ガイドを続ける）；示例人名后挂 Tag「サンプル」。手法：沿用首页一级页的主次布局，不另加。', sampleHome(true), { cls: 'norail' }],
+  ['', 'サンプル表示 · たたんだあと', '入口：案内バー「たたむ」。横幅消失，页名右边留一个 XS 按钮「サンプル ⌄」，点它把横幅放回来。手法：同上。', sampleHome(false), { cls: 'norail' }],
+  ['', 'サンプル表示 · 保存しようとしたとき', '入口：示例数据里点任何写操作（下書きを開く、保存…）。ConfirmDialog。手法：弹窗顶部放对象预览 = 刚才点的那条示例（头像 + 今日の一手 + Tag サンプル）。', sampleHome(false) + sampleGuardM, { cls: 'norail' }],
+  ['F 主催者公開ページ（/o/<slug>）', '公開ページ · 多い（未ログイン）', '入口：イベント詳細 › 主催 行「主催者ページ ›」/ 别人分享的链接。任何人可看。手法：头卡（头像 72 + 名前 22 + 简介 / 关键数字 18 竖线隔开 + 最近各回参加人数小柱，数据 = stats 与 past[].attended）；これからのイベント 分主次（最近一场大卡 + 其余小卡）；过去活动两列，「すべて見る」不再重复 18 这个数。', orgPage('many'), FULL],
+  ['', '公開ページ · 少ない（ログイン済み・フォロー中）', '入口：同上（已登录）。顶栏只剩「Orbit を開く」；关注后按钮变「フォロー中」（白底细边，再点取消）。手法：同上；只有一场时大卡占满一行。', orgPage('few', true), FULL],
+  ['', '公開ページ · 空（イベントなし）', '入口：同上（新主办方）。一行说明 + 两条虚线占位告诉访客以后会出现什么；没有过去活动就不画该区，小柱位置写「開催するとここに表示されます」。代码里空卡还有「フォローしてお知らせを受け取る」，和头卡「フォローする」同一件事，删掉。手法：空 = 示例占位行。', orgPage('empty'), FULL],
+  ['', 'フォローするにはログイン', '入口：公開ページ（未登录）›「フォローする」。弹窗选 Google / メール；登录回来自动关注一次。手法：弹窗顶部放对象预览 = 要关注的主催者（头像 + 名前 + 公開ページ URL）。', orgPage('many') + followLoginM, FULL],
+  ['', 'このページを通報する', '入口：公開ページ › 页脚「通報する」。复制 URL 交给运营（还没有站内表单）。手法：对象预览 = 被通报的主催者页面。', orgPage('many') + reportM, FULL],
+  ['', '公開ページが見つからない', '入口：打开不存在 / 非公开的主催者链接。手法：出错状态保持简单。', orgMissing, FULLs],
+  ['G ヘルプ · 404 · メンテナンス', 'ヘルプセンター', '入口：ランディング › 顶栏「ヘルプ」/ 設定 › 左列最后「ヘルプ」。/help：搜索 + よくある質問（手风琴，第一条展开）+ お問い合わせ（mailto）；已登录时右上换成「設定へ」。手法：FAQ 每条前一个话题图标（送信 / 連携 / 名刺）做图形锚点；产品只有 3 条 FAQ、没有分类和计数，不另造。', helpPage(''), { cls: 'au-full', h: 600 }],
+  ['', 'ヘルプ · 該当なし', '入口：ヘルプセンター 搜索无结果。一句 + 换词建议；联系卡同时示意「联系邮箱未配置」时的样子（準備中）。手法：空结果保持简单。', helpPage('請求書'), { cls: 'au-full', h: 600 }],
+  ['', '404 · ログイン中', '入口：登录后打开不存在的地址。在壳里（左栏无高亮），中间一张卡。手法：出错状态保持简单。', nf(true), { cls: 'norail', h: 560 }],
+  ['', '404 · 未ログイン', '入口：未登录打开不存在的地址。公开顶栏 + 同一张卡。手法：出错状态保持简单。', nf(false), FULLs],
+  ['', 'メンテナンス中', '入口：维护期间打开任何页面（/maintenance）。再開の予定 写日本时间；不知道时写「確認でき次第、お知らせします。」。手法：状态页保持简单。', maint, FULLs],
+];
+const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;
+const render = () => {
+  const dark = theme() === 'dark';
+  document.getElementById('boards').innerHTML = BOARDS.map(([g, t, n, h, o = {}], i) => `${g ? `<div class="gh2" id="g${i}">${g}</div>` : ''}<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="m3 norail refined f1 au-f ${o.cls || ''}${dark ? ' dkB dkB2' : ''}" data-theme="${dark ? 'dark' : 'light'}" style="min-height:${o.h || 760}px">${h}</div></div>`).join('');
+  document.getElementById('toc').innerHTML = BOARDS.map(([g, t], i) => `${g ? `<b>${g.split(' ')[0]}</b>` : ''}<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
+};
+render();
+document.querySelectorAll('[data-ctl="theme2"] button').forEach((b) => b.onclick = () => { b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); });
+}
+</script>
+</body>
+</html>

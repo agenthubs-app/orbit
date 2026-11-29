@@ -2,7 +2,7 @@
 
 每行填对应的契约字段或接口；画了但没有数据 / 功能的，先定「去掉 / 记为以后的功能」。
 
-### b5-me-inbox.html #38 web light — 人脈分析 · Web新用户空状态（W-R11b-01）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #38 web light — 人脈分析 · Web新用户空状态（W-R11b-01）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@
 | [ ] | text | - | 商社・流通 |  |
 | [ ] | text | `score` | 35 |  |
 
-### b5-me-inbox.html #39 web light — 人脈分析 · Web · 構造少量数据（W-R11b-02）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #39 web light — 人脈分析 · Web · 構造少量数据（W-R11b-02）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@
 | [ ] | text | `lbl` | 📊 資本政策の相談相手。VC 4社と面識あり |  |
 | [ ] | button | `btn.block` | 5人を人脈一覧で開く |  |
 
-### b5-me-inbox.html #40 web light — 人脈分析 · Web · 構造大量数据（W-R11b-03）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #40 web light — 人脈分析 · Web · 構造大量数据（W-R11b-03）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -185,7 +185,7 @@
 | [ ] | text | `lbl` | 🏭 事業会社の投資担当。製造業 SaaS に関心 |  |
 | [ ] | button | `btn.block` | 105人を人脈一覧で開く |  |
 
-### b5-me-inbox.html #41 web light — 人脈分析 · Web · 機会大量数据（W-R11b-04）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #41 web light — 人脈分析 · Web · 機会大量数据（W-R11b-04）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |

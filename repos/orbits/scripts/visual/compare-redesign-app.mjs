@@ -37,11 +37,12 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { chromium } from "playwright";
+import { resolveDesignPath } from "./redesign-pixel-lib.mjs";
 import { APP_DESIGN_FONT_FIX, appDesignFontFix, changedFiles, compareImages, crop, cropPair, formatBandReport, moveFrameToTop, designCache, designInputsHash, listBoardsInPage, loadSuite, many, parseArgs, parseRegion, pool, printSummary, readPng, resize, selectChanged, selectOnly, specCellsInPage, writePng } from "./redesign-pixel-lib.mjs";
 
 const args = parseArgs(process.argv.slice(2));
 const designBase = args["design-base"] ?? "http://localhost:3320/redesign-2026-10/";
-const designUrl = (file) => (/^https?:/.test(file) ? file : designBase + encodeURI(file));
+const designUrl = (file) => (/^https?:/.test(file) ? file : designBase + encodeURI(resolveDesignPath(DESIGN_DIR, file)));
 const REPO_ROOT = resolve(dirname(new URL(import.meta.url).pathname), "../../../..");
 const DESIGN_DIR = resolve(args["design-dir"] ?? join(REPO_ROOT, "docs/designs/redesign-2026-10"));
 const home = (p) => resolve(String(p).replace(/^~(?=\/)/, process.env.HOME));

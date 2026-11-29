@@ -27,7 +27,7 @@
    10. [`../R31a-app-components-pixel/PLANNER.md`](../R31a-app-components-pixel/PLANNER.md) §3–§4、[`../R31b-web-components-pixel/PLANNER.md`](../R31b-web-components-pixel/PLANNER.md) 对应节（组件会新增哪些参数；本 Sprint 只用、不改组件）。
 4. **提交规则**：
    - 只提交本线归属的文件（见 §1），一律按路径提交：`git commit -m "<type>(R18a): …" -- <文件…>`，提交后 `git show --stat HEAD` 核对；不要用 `git add -A` / `git commit -a`，也不要把文件长时间留在暂存区。
-   - 每次提交前 `git pull --rebase origin redesign`；`b12-missing-states.html` 末尾和别的线同时追加导致冲突时，两边的块都保留、本线的块放最后；`.snapshot.json` 冲突时重新生成（`node scripts/contract-snapshot.mjs --write`），不要手工合并。
+   - 每次提交前 `git pull --rebase origin redesign`；`../../archive/2026-10-07_v1-redesign/b12-missing-states.html` 末尾和别的线同时追加导致冲突时，两边的块都保留、本线的块放最后；`.snapshot.json` 冲突时重新生成（`node scripts/contract-snapshot.mjs --write`），不要手工合并。
    - 改了 `repos/orbits/shared/**` 的同步目录，就在 App 跑 `npm run sync:contract`，副本和源放在同一个提交；契约提交以 `contract:` 开头，并写「App 需要同步」。
    - 小步提交：每个 SC（或 SC 里一个完整的子步骤）测试转绿后提交一次；改稿与补画单独一个提交（`design(R18a): …`）。
    - **永远不推送**（不跑 `git push`、不开 PR）。由主会话复核后推到 `redesign`（RD-32）。
@@ -49,7 +49,7 @@
 - **Web 页面**：`app/(app)/app/profile/page.tsx`、`app/(app)/app/profile/profile-0918/**`（可删，见代定 20：`profile-model.ts` 里被 R28 引用的标签选项常量搬走后留一行 re-export 到 R28；`use-profile-editor-session.ts` 搬到 `app/(app)/app/profile/use-profile-editor-session.ts`，**R28 也会用，只能向后兼容地改**）、`app/(app)/app/profile/compose-app-profile-from-previously-approved-mock-first-capabilities/**`、`app/(app)/app/profile/profile-editor-adapter.ts`、`app/(app)/app/orbit-profile-route-view-model.ts`、`app/(app)/app/profile/profile-save-model.ts`（**只能向后兼容地改**）、`app/(app)/app/settings/page.tsx` 与 `orbit-agent-{automation,execution,feedback,memory}-settings.tsx`、`orbit-appearance-settings.tsx`；新建 `app/(app)/app/settings/[section]/page.tsx`（及 `integrations/`、`iorbit/`、`appearance/` 静态段）、`app/(app)/app/profile/suggestions/page.tsx`、`app/(app)/app/orbit-2026/account/**`（含本线私有的 integrations 客户端 `orbit-2026/account/integrations-api.ts`）、`orbit-2026/copy/account.ts`。
 - **服务端与共享**：`app/api/profile/**`、`app/api/account/{me,status,language-preference}/**`（`deletion-request` / `exports` 归 R18c，不动）、`features/profile/**` 中本 Sprint 碰到的部分（`ProfileSignalSourceKind` 等枚举**不加值**，见代定 12）；契约 `shared/contract/{profile,account-language-preference}.ts` 与对应 `shared/api-schema/*` **只加不改**；新建演示数据 `shared/mock/demo-world/account.ts`。
 - **文案**：App 字典域 `src/i18n/{ja,zh,en}/{profile,settings,permissions}.ts`（重写；`profile.*` 只删全仓库没有使用点的键，R28 / 其他屏还在用的保留），或新建域 `me.ts`；`account.ts` 只加键（R18b / R18c 还要用）；Web `orbit-2026/copy/account.ts`。
-- **设计稿**：`docs/designs/redesign-2026-10/b12-missing-states.html` **只在文件末尾追加**本线一组补画；`b5-me-inbox.html` 只做 §9.1 第 1 条列出的就地改稿（每处加注释）。
+- **设计稿**：`docs/designs/redesign-2026-10/b12-missing-states.html` **只在文件末尾追加**本线一组补画；`../../archive/2026-10-07_v1-redesign/b5-me-inbox.html` 只做 §9.1 第 1 条列出的就地改稿（每处加注释）。
 - **门禁**：新建 `scripts/visual/views/{web,app}-R18a.json`、`scripts/visual/attribution-redesign-R18a.json`、`attribution-redesign-R18a-app.json`；本目录 `preflight-checklist.md` / `REPORT.md`。
 - **允许只追加自己的行**：App `tests/legacy-ui-ratchet.test.ts` 的 `ZERO` 名单（新目录 `src/screens/me/` 等）、`tests/fixtures/legacy-ui-deferred.json`（只在确有组件缺口、按其格式登记本线页面私有件时追加）。
 
@@ -155,7 +155,7 @@
 
 - 决定：本文件 §2；README RD-05、RD-16、RD-24～RD-33、通用规则 10–13；决定表 D18、D55、D56、§15-1、§20、§38、§50。
 - 交接：HANDOFF 通用口径、§R18、R17-03 / 04、R13-02、R30-06；`screen-ownership.md` 账户行。
-- 画板：`b5-me-inbox.html` #14–#17、#18–#20、#21–#25、#26–#28、#30、#31、深色 #66、#68、#70；`b7-account-misc.html` #46–#51；`b1-onboarding-cards.html` #10–#12、#16、#18（编辑样式）；`b8-responsive.html` #15（断点规范）；`b12` 末尾本线补画。一律 `--extract-board` 单块抽取。
+- 画板：`../../archive/2026-10-07_v1-redesign/b5-me-inbox.html` #14–#17、#18–#20、#21–#25、#26–#28、#30、#31、深色 #66、#68、#70；`../../archive/2026-10-07_v1-redesign/b7-account-misc.html` #46–#51；`../../archive/2026-10-07_v1-redesign/b1-onboarding-cards.html` #10–#12、#16、#18（编辑样式）；`../../archive/2026-10-07_v1-redesign/b8-responsive.html` #15（断点规范）；`b12` 末尾本线补画。一律 `--extract-board` 单块抽取。
 - **不归本 Sprint 的同文件画板**：b5 #13 / #29（通知，R14）；b7 #6–#18 / #73 / #80（订阅，下一期）、#19–#32 / #74 / #81（アカウント / 退会 / 导出，R18c）、#52–#61 / #75 / #82（ヘルプ / 404 / 版本，R18b）；b1 #0–#9 / #60（认证与落地，R18b）、#10–#21 等引导步骤（R28）。
 - 代码：§4 列出的文件；R17 REPORT（`HostEventsRow` 用法）；R30 REPORT（意味検索偏好与能力）；R20a PLANNER（integrations `returnTo`）；R31a / R31b PLANNER（组件新参数）。
 
@@ -216,7 +216,7 @@
 
 ### 9.1 改稿与补画（第一步，单独一个提交）
 
-1. **就地改稿 `b5-me-inbox.html`**（开工 `pull --rebase` 拿到 B 线已提交的改稿后再改；每处加注释「2026-10-18 主会话代定 §C-1（RD-33）· R18a」）：
+1. **就地改稿 `../../archive/2026-10-07_v1-redesign/b5-me-inbox.html`**（开工 `pull --rebase` 拿到 B 线已提交的改稿后再改；每处加注释「2026-10-18 主会话代定 §C-1（RD-33）· R18a」）：
    - ①Web 子菜单（#18–#20、#26–#31、#70）去掉「ご利用プラン」；②App 設定（#21–#23、#68）「プランとサポート」组去掉「ご利用プラン」行；③App 設定「名刺交換」整组去掉（代定 3）；
    - ④完成度（#14–#16、#18–#20、#66）：数字改为 25 / 50 / 100 三档，缺项只剩 4 项各「+25%」（会社・役職 / 力になれること / 求めていること / 自己紹介），去掉「写真を追加」；文字「あと N 項目…」随之改（代定 21）；
    - ⑤連携（#24、#26–#28、#70）：Gmail 说明改为只读元数据、删「下書きを Gmail に保存」、删「同期の履歴」块、删 Google 連絡先「使えるようになったら知らせる」（代定 15）；

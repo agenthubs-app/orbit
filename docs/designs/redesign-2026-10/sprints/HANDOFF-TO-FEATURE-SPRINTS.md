@@ -92,8 +92,8 @@
 | # | 是什么 | 现在的临时做法 | 接手时必须做到 | 依据 |
 | --- | --- | --- | --- | --- |
 | R11-01 | **done（R11a，2026-10-18，`61c37954b`）**：App「人脈を追加」入口 | 整页 `contacts/new`；`AddContactSheet` 只在展示页 | 人脈页「＋」弹底部弹层 `AddContactSheet` / `AddContactDoors` | DEC D19；`R12-add-cards-and-manual/REPORT.md`:114 |
-| R11-02 | **结构 done、像素待 R11-16（R11a，2026-10-18，`61c37954b` / `22bcd04d7` / `97b0f4d3e`）**：App 人脈顶栏（A-R05-02）与 Web 人脈 / 連絡先詳細 | 旧屏 | 「🔍 · 人脈 +『286人 · 今月 +24』· ＋（白圆）」，去掉扫描钮；Web 整屏照 web.html 重写（含深色）；A-R05-10 二级页过门禁（返回恢复分段与滚动） | PA L620–629、L146、D09 |
-| R11-03 | **done（R11a，2026-10-18）**：App 空态按改稿后的 app.html 板写「名前だけで保存」；人脈空态小卡文案 | 设计稿已改 | App 用「氏名だけで登録可」（App 不做粘贴签名） | DEC §7（D28） |
+| R11-02 | **结构 done、像素待 R11-16（R11a，2026-10-18，`61c37954b` / `22bcd04d7` / `97b0f4d3e`）**：App 人脈顶栏（A-R05-02）与 Web 人脈 / 連絡先詳細 | 旧屏 | 「🔍 · 人脈 +『286人 · 今月 +24』· ＋（白圆）」，去掉扫描钮；Web 整屏照 ../archive/2026-10-07_v1-redesign/web.html 重写（含深色）；A-R05-10 二级页过门禁（返回恢复分段与滚动） | PA L620–629、L146、D09 |
+| R11-03 | **done（R11a，2026-10-18）**：App 空态按改稿后的 ../archive/2026-10-07_v1-redesign/app.html 板写「名前だけで保存」；人脈空态小卡文案 | 设计稿已改 | App 用「氏名だけで登録可」（App 不做粘贴签名） | DEC §7（D28） |
 | R11-04 | **done（R11a，2026-10-18，App `61c37954b`、Web `22bcd04d7`；W-R12-01～04 重比见 R11-16）**：加人弹窗 / 手入力抽屉的背景页 | 背景是加人入口页 | 压在人脈列表页上（W-R12-01～04） | PA L323/340/350 |
 | R11-05 | **done（R11a，2026-10-18，`794c40759` / `3d57b552b`）**：字段在 `ContactCardDTO` 与 `ContactSyncPayload.card`，计划关系走 `GET /api/contacts/goal-related-ids`；契约 2 字段 `density` / `sourceChip` / `densityCounts` / `addedThisMonth` | `/api/contacts/page` 没有 mock，只有 fixture `filterDemoContacts` | 接入真实字段；`goalRelated` 筛选 live 调 `planGoalRelatedContactIds` | `R08-contracts-and-mocks/REPORT.md`:14,57；`R22-plan-data-and-score/REPORT.md`:93 |
 | R11-06 | **done（R11a，2026-10-18，`794c40759`）**：`mergeContactDensity` 读时合并计划；`contact-density.ts` | R12 先写；每天一问的浓度暂不计「计划已关联」 | R11 接管并补「计划已关联」 | `R12-add-cards-and-manual/REPORT.md`:114；`R16-import-and-completion/REVIEW.md`:131 |
@@ -175,7 +175,7 @@
 | --- | --- | --- | --- | --- |
 | R20-01 | **App Task 左上 🔍** | 临时接人脉搜索（跳 `/contacts/list`）：App 还没有全局搜索；Web 的 🔍 打开 ⌘K | **已定（2026-10-12）**：正式全局搜索归新开的 **R30 搜索**（甲）；R20 重写 Task 时保留这个 🔍，R30 做完后改接全局搜索 | `repos/orbit-app/src/screens/task/TaskScreen.tsx`:103–107 |
 | R20-02 | **Web メモ标题区「＋ メモを追加」** | メモ段是「まもなく」空态，标题区缺按钮，W-R07-TmemoH 不过门禁 | 做出 Web メモ（左列表 + 右详情），补按钮并过门禁；不改页签、键盘和 `?tab=` | README R07 行；R07-RW REWORK-REPORT:12,67,110 |
-| R20-03 | 四段内容（A-R05-04/05/07、W-R07-08/09/10） | App：calendar = `ScheduleScreen`、todo = `TaskQuickAdd` + `TasksScreen`、memo = `NotesScreen`；Web：カレンダー是旧个人日程、To-do 是旧英文页 | 照 app.html / web.html 与 b11 E 整屏重写：To-do 顶部直接是「判断待ち」；メモ段不要页内大标题；右上主按钮「＋ 予定 / To-do / メモを追加」 | PA D03 D10 D11；`R05-app-shell/REPORT.md`:12,89 |
+| R20-03 | 四段内容（A-R05-04/05/07、W-R07-08/09/10） | App：calendar = `ScheduleScreen`、todo = `TaskQuickAdd` + `TasksScreen`、memo = `NotesScreen`；Web：カレンダー是旧个人日程、To-do 是旧英文页 | 照 ../archive/2026-10-07_v1-redesign/app.html / ../archive/2026-10-07_v1-redesign/web.html 与 b11 E 整屏重写：To-do 顶部直接是「判断待ち」；メモ段不要页内大标题；右上主按钮「＋ 予定 / To-do / メモを追加」 | PA D03 D10 D11；`R05-app-shell/REPORT.md`:12,89 |
 | R20-04 | Task 默认段 | 记住上次那一段 | 保留（01-system ⑳ 已补规则） | DEC D04 |
 | R20-05 | Task「＋」聚焦、键盘弹出时底栏隐藏、断网保存 Toast | 实现自加 | 照 b12 A-R05-13 / 13b（N04） | PA N04 |
 | R20-06 | Task 右栏「次の一手 · Taskから」 | 没有内容 | 由 R20 / R10 填 | R07-RW REWORK-REPORT:114 |

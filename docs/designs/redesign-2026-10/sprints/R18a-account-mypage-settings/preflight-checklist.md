@@ -4,7 +4,7 @@
 
 ## 已执行检查
 
-- 改前：`board-preflight.mjs --design b5-me-inbox.html --board-index 14,15,16,18,19,20,21,22,23,24,25,26,27,28,30,31,66,68,70 --rev 1524d3667 --no-variants --no-bundle --limit 3`。19 个原画板，近似 token 8、缺 token 93、疑似数值不自洽 0、疑似无功能 15。
+- 改前：`board-preflight.mjs --design ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html --board-index 14,15,16,18,19,20,21,22,23,24,25,26,27,28,30,31,66,68,70 --rev 1524d3667 --no-variants --no-bundle --limit 3`。19 个原画板，近似 token 8、缺 token 93、疑似数值不自洽 0、疑似无功能 15。
 - 改后 Web：`board-preflight.mjs --suite scripts/visual/views/web-R18a.json --no-variants --no-bundle --limit 3`。22 个画面登记全部找到，近似 token 8、缺 token 65、疑似数值不自洽 0、疑似无功能 23。
 - 结构检查：b5 / b12 的内联脚本全部可解析；17 块补画、34 个画框，每块浅 / 深各一框，渲染无脚本错误；补画无撤销承诺。
 - App 改后：C App 原始全量基线结束后执行 `board-preflight.mjs --suite scripts/visual/views/app-R18a.json --no-variants --no-bundle --limit 3`。12 个画面登记全部找到，近似 token 3、缺 token 84、疑似数值不自洽 0、疑似无功能 11。

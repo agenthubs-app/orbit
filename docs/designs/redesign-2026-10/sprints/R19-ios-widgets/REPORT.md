@@ -5,7 +5,7 @@
 ## 版本、边界与自定决定
 
 - 开工 `git pull --rebase origin redesign` 后基线为 `005230b8b`；本线源码提交 `f6497dea1`（v1 快照、投影、Q5 画板）、`36f6e8281`（CNG 插件、桥接、生命周期、六种 WidgetKit family）、`bef3a06cb`（显式登记七个读取面、隔离原生测试边界）和 `b1673fa01`（默认关闭、原生缺失 no-op、视觉修正），均带要求的 Codex trailer。收口前再次 `git pull --rebase origin redesign` 时已是最新。未 push、未部署，未连接 Neon／生产。仅在 D 线生成被忽略的 `repos/orbit-app/ios/` 和外部 `_evidence-d/R19/run-01/` 证据；既有未跟踪 `HANDOFF-CLAUDE-2026-10-19.md` 保留原样。
-- 按已批准 §R19-8，`widgets.html` 中尺寸秘書在浅／深 #0/#3 都由原来的 **期限＋Gmail 邮件摘要＋推荐** 改为 **期限＋推荐**，件数 3→2，并更新空态／库描述。理由是 Q5 已排除首页 Gmail 正文。其他邮件草稿功能未改。重新 `--list` 固定 #0～#5；六板预检见 `preflight.{log,md,json}`。
+- 按已批准 §R19-8，`../../archive/2026-10-07_v1-redesign/widgets.html` 中尺寸秘書在浅／深 #0/#3 都由原来的 **期限＋Gmail 邮件摘要＋推荐** 改为 **期限＋推荐**，件数 3→2，并更新空态／库描述。理由是 Q5 已排除首页 Gmail 正文。其他邮件草稿功能未改。重新 `--list` 固定 #0～#5；六板预检见 `preflight.{log,md,json}`。
 - 本线决定只让主 App 的既有七个 R10 GET 投影出 v1 JSON；WidgetKit 不请求 API、不会持有 Cookie／token，D-01 的 s/m 布局不变。快照以规范化 baseURL＋actor ID 的 SHA-256 为 scope，最多 30 分钟并在本地日界失效。动态人员、秘書来源和活动目标先经既有 actor／href 解析再写；失败源只降对应卡，均不假称零。
 - 按 §R19-9 只在 `AuthSessionProvider` 原认证流增加清空钩子：服务器切换、接受新账号、登出、会话拒绝和离线期限退出；根壳另有兜底观察器。没有修改 C 的身份、版本或写入判定。清空失败会记录 `WIDGET_SNAPSHOT_CLEAR_FAILED`，不阻断原认证动作；因此实际 entitlement 缺失时不得声称隐私链通过。
 
@@ -32,7 +32,7 @@
 
 | 屏幕 ID | 正式画板 | 轮数 | raw / 超阈带 / 缺块 | 结果与归因 |
 | --- | --- | ---: | --- | --- |
-| A-R19-01 | widgets.html #0 浅，小＋中 | 0 | 未测 / 未测 / 未测 | entitlement／WidgetKit 画廊阻塞，无本体截图；Q5 改稿已入源。 |
+| A-R19-01 | ../../archive/2026-10-07_v1-redesign/widgets.html #0 浅，小＋中 | 0 | 未测 / 未测 / 未测 | entitlement／WidgetKit 画廊阻塞，无本体截图；Q5 改稿已入源。 |
 | A-R19-02 | #1 浅，大 | 0 | 未测 / 未测 / 未测 | 同上。 |
 | A-R19-03 | #2 浅，锁屏 | 0 | 未测 / 未测 / 未测 | 同上；通知为外壳。 |
 | A-R19-01D | #3 深，小＋中 | 0 | 未测 / 未测 / 未测 | 同上；Q5 改稿已入源。 |

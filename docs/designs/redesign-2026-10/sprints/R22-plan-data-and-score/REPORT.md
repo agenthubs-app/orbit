@@ -44,7 +44,7 @@
 | 7 | 人物类型的行业条件 | `plan_items.criteria` 里存 `primaryIndustryId / secondaryIndustryId`（R23 的初版给出） | 规则匹配与分析高亮靠它；契约外的内部字段 |
 | 8 | 迁移里的 `horizon` 约束 | 写成 `model_version = 1 and horizon is not null and …` | CHECK 遇到 NULL 会放行，测试发现 v1 可写空期限，补上 |
 | 9 | 题库文字 | 设计稿没有的选项、能力名、短名由本 Sprint 撰写（日文为主，三语），过 `copy:qa`；`AI・データ` 按写作规范改成「AI とデータ」，几处选项缩短以符合 chip 长度 | 请产品负责人过目文字（见交接） |
-| 10 | 演示计划 | 改为「シリーズA 資金調達（3億円）」（`fundraising`），和 app.html / b4 的示例一致；原「年内に初期顧客を 5 社つくる」的 `customers` 不是 6 类之一 | 示例人物多是 VC，和资金调达更配 |
+| 10 | 演示计划 | 改为「シリーズA 資金調達（3億円）」（`fundraising`），和 ../../archive/2026-10-07_v1-redesign/app.html / b4 的示例一致；原「年内に初期顧客を 5 社つくる」的 `customers` 不是 6 类之一 | 示例人物多是 VC，和资金调达更配 |
 | 11 | `TaskPlanLink` | 在第一天的契约提交里加（只加不改） | DESIGN §8 约定；用户 2026-10-10「都按推荐」已覆盖，**仍请乙在 R20 时确认** |
 | 12 | 种子脚本的连接串 | 只读 `ORBIT_SEED_DATABASE_URL`，不读 `.env`；同时在本机库建两位种子联系人 | 避免误连到 `.env.local` 里的开发库或云端；计分引用的联系人真实存在 |
 | 13 | v2 与候补管线（复核 S1 / M2） | R22 先把 v2 排除在匹配管线外（入队、读需求都限 `model_version = 1`），接受候补、确定后入队、排除跳过的类型都移到 R24（R24 PLANNER 已加「R22 交接过来的事」） | 不出现「看得到、接受不了」的候补，也不为它们花后台 AI；R24 本来就负责人物类型详情里的候补 ✓/✕ |

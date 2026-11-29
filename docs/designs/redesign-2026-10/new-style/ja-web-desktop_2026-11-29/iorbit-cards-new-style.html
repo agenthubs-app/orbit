@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOrbit 回答卡片 · 逐个检查（新风格 2026-11-29）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=14"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=89">
+<style>
+  .doc { min-width: 1700px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .m3.spec { grid-template-columns: 1fr; width: auto; }
+  .m3.spec .main3 { padding: 22px 26px; }
+  .cardlist { display: grid; gap: 22px; }
+  .cl-item { display: grid; gap: 8px; }
+  .cl-h { display: flex; align-items: baseline; gap: 10px; }
+  .cl-h b { font: 600 14px Inter, "Noto Sans JP", sans-serif; color: var(--ink); }
+  .cl-h span { font: 400 12px Inter, "Noto Sans JP", sans-serif; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-29 · iOrbit · agent 回答卡片（逐个检查用）</div>
+    <h1>agent 会返回的全部卡片：同一个框，头 / 身 / 脚；按钮靠右，推荐在最右</h1>
+    <p>每张标了编号和「什么时候出现」；文案都是产品代码里已有的文字。左浅色、右深色。框：头 44（图标 + 类型名 + 补充 + 右侧状态标签）/ 身（条目或正文）/ 脚 44 浅底（左一句说明 + 右侧 XS 按钮）。条目右侧：变化类型（追加 / 変更 = 主色，削除 = 红）或单条「追加」按钮，最右 × = この項目を外す。</p>
+  </div></div>
+  <div class="pair">
+    <div class="m3 spec refined f1 norail" data-theme="light" id="cL"></div>
+    <div class="m3 spec refined f1 norail dkB dkB2" data-theme="dark" id="cD"></div>
+  </div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const MK = { '追加': ['plus', 'add'], '変更': ['pen', 'chg'], '削除': ['x', 'del'] };
+const item = (av, title, meta, opt) => `<div class="ati">${av ? `<span class="avM xs">${av}</span>` : ''}<div class="tx"><b>${title}</b><span>${meta}</span></div>${opt === 'add' ? '<span class="btn3 xs">追加</span><span class="ib3 xs" title="この項目を外す">' + I('x') + '</span>' : opt ? `<span class="mk2 ${MK[opt][1]}">${I(MK[opt][0])}${opt}</span><span class="ib3 xs" title="この項目を外す">${I('x')}</span>` : ''}</div>`;
+const att = (ico, title, n, chip, body, foot) => `<div class="att"><div class="ah">${I(ico)}<b>${title}</b>${n ? `<span class="n">${n}</span>` : ''}<span class="sp"></span>${chip || ''}</div>${body ? `<div class="ab">${body}</div>` : ''}${foot ? `<div class="af">${foot}</div>` : ''}</div>`;
+const chip = (t, k = 'plain') => `<span class="ptag ${k}">${t}</span>`;
+const B = (t, p) => `<span class="btn3 xs${p ? ' p' : ''}">${t}</span>`;
+const lockNote = `<span class="nt">${I('lock')}確定するまで、何も変更しません。</span>`;
+const CARDS = [
+  ['1 · タスク提案（1 件）', '回答の中で「これをタスクにしますか？」と聞くとき', att('task', 'タスクに追加しますか？', '', '', item('山', '山本 彩さんに DD 資料を再送', '期限 今日 · 人脈のフォロー'), `<span class="sp"></span>${B('今はしない')}${B('タスクに追加', 1)}`)],
+  ['2 · タスク提案（まとめて）', '複数のタスクを一度に提案するとき。1 件ずつでも、まとめてでも追加できる', att('task', 'タスクに追加', '3 件', chip('確認待ち'), item('山', '山本 彩さんに DD 資料を再送', '期限 今日 · 11/20 の約束から 24 日', '追加') + item('伊', '伊藤 直子さんにお礼を送る', '期限 今日 · 下書きあり', '追加') + item('高', '高橋 美咲さんに DD 資料を送る', '期限 10/20 · プラン Step 3', '追加'), `${lockNote}<span class="sp"></span>${B('変更しない')}${B('以上 3 件を確定', 1)}`)],
+  ['3 · 変更確認', '連絡先・メモを書き換える前に必ず出す。追加 / 変更 / 削除 が混ざる', att('pen', '連絡先を更新', '3 件', chip('確認待ち'), item('高', '高橋 美咲 · 役職', 'パートナー → マネージングパートナー', '変更') + item('高', 'メモ「DD 資料は 10/20 まで」', '11/29 のメッセージから', '追加') + item('鈴', '鈴木 大輔 · 電話番号（重複）', '同じ番号が 2 件', '削除'), `${lockNote}<span class="sp"></span>${B('変更しない')}${B('以上 3 件を確定', 1)}`)],
+  ['4 · 実行中', '「確定」を押した直後。ボタンは消えて進み具合だけ', att('pen', '連絡先を更新', '3 件', chip('実行中', 'goal'), '', `<span class="nt"><span class="spin s"></span>確定しています…</span>`)],
+  ['5 · 完了', '確定のあと。結果と、そこへ行く入口だけ', att('check', 'タスクを 3 件追加しました', '', chip('完了', 'offer'), '', `<span class="sp"></span>${B('すべてのタスク')}`)],
+  ['6 · 失敗', '確定や作成ができなかったとき。理由 + やり直し', att('x', '下書きを作れませんでした', '今月の上限に達しました', chip('失敗', 'todo'), '', `<span class="sp"></span>${B('もう一度試す')}`)],
+  ['7 · フォローアップの下書き', 'メール・メッセージの下書き。送信は必ず本人', att('mail', 'フォローアップの下書き', '伊藤 直子さん宛', chip('下書きのみ · 未送信'), `<div class="drf2"><b>件名：先日はありがとうございました</b><p>伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について、関連しそうな資料をお送りします…</p></div>`, `<span class="sp"></span>${B('書き直す')}${B('下書きをコピー')}${B(I('pen') + '下書きを開く', 1)}`)],
+  ['8 · 確認待ちの予定（タスク / メモ / イベントも同じ形）', '1 件だけ新しく作るとき', att('calendar', '確認待ちの予定', '', chip('確認待ち'), `<div class="kvr"><span>内容</span><b>高橋 美咲さんと面談</b></div><div class="kvr"><span>日時</span><b>12/3（水）14:00–14:30 · オンライン</b></div>`, `<span class="sp"></span>${B('キャンセル')}${B('作成を確認', 1)}`)],
+  ['9 · 定期タスク（作る前）', '毎週・毎月、自動でやることを提案するとき', att('refresh', '定期タスク「毎週の振り返り」', '毎週月曜 9:00', chip('確認待ち'), `<p class="pl">先週会った人・止まっている約束・今週のイベントをまとめて、受信箱に届けます。</p>`, `<span class="sp"></span>${B('作らない')}${B('確定して開始', 1)}`)],
+  ['10 · 定期タスクの結果', '定期タスクが動いたあと（受信箱にも同じものが届く）', att('refresh', '定期タスク「毎週の振り返り」', '11/24 の回', chip('完了', 'offer'), item('山', '止まっている約束 1 件', '山本 彩さん · DD 資料の再送') + item('', '今週のイベント 2 件', 'CFO Night 12/11 · 第5回 交流会 12/6'), `<span class="sp"></span>${B('このタスクを管理')}`)],
+  ['11 · 人の候補', '「誰が何の力になれる？」への答え。行を押すと人物ページへ', att('users', '紹介できそうな人', '3 人', '', [['松', '松井 遥', 'ソラノテ · 代表', '伊藤さんと共通の知人'], ['高', '高橋 美咲', '青葉ベンチャーズ', 'SaaS に投資 · Step 3 の候補'], ['王', '王 浩然', '北辰キャピタル', '製造業 × SaaS を探している']].map(([a, n, c, w]) => `<div class="ati go"><span class="avM xs">${a}</span><div class="tx"><b>${n}</b><span>${c} · ${w}</span></div>${I('right')}</div>`).join(''), '')],
+  ['12 · イベントの判定', 'URL を渡して「行く価値」を聞いたとき。封面・日付・場所が一目でわかる', att('ticket', 'イベントの判定', 'URL から', chip('行く価値 高い', 'goal'), `<div class="evj"><div class="cv" style="background-image:url('https://images.pexels.com/photos/31558042/pexels-photo-31558042.jpeg?auto=compress&cs=tinysrgb&w=800')"><span class="dtc"><small>12月</small><b>11</b></span></div><div class="m"><b>CFO Night 2026 冬</b><span>12/11（木）19:00 · 渋谷 · 参加費 3,000 円</span><ul class="pts3"><li>合いそうな人 6 人（プラン Step 3 の VC が 2 人）</li><li>早割は 12/5 まで</li><li>前回参加した 3 人も申込済み</li></ul></div></div>`, `<a class="lk2">イベントページ ${I('right')}</a><span class="sp"></span>${B('見送る')}${B('参加予定に入れる', 1)}`)],
+  ['13 · おすすめイベント', '「参加する価値があるイベントは？」への答え。カードを押すとイベントページへ', att('ticket', '行く価値がありそうなイベント', '3 件', '', `<div class="evs">${[['https://images.pexels.com/photos/31558042/pexels-photo-31558042.jpeg?auto=compress&cs=tinysrgb&w=800', '12月', '6', '第5回 中日创业交流会', '12/6（土）18:30 · 勝どき', '合う人 8'], ['https://images.pexels.com/photos/29241211/pexels-photo-29241211.jpeg?auto=compress&cs=tinysrgb&w=800', '12月', '11', 'CFO Night 2026 冬', '12/11（木）19:00 · 渋谷', '合う人 6'], ['https://images.pexels.com/photos/31409472/pexels-photo-31409472.jpeg?auto=compress&cs=tinysrgb&w=800', '1月', '15', 'SaaS Summit Tokyo', '1/15（木）10:00 · 有明', '早割あと 2 日']].map(([img, m, d, t, w, r]) => `<div class="evm"><div class="cv" style="background-image:url('${img}')"><span class="dtc"><small>${m}</small><b>${d}</b></span></div><div class="eb"><b>${t}</b><span>${w}</span><span class="ptag goal">${r}</span></div></div>`).join('')}</div>`, `<span class="sp"></span>${B('イベントをもっと見る')}`)],
+  ['14 · 進行中', '答えを作っている間（メモ / ウェブ / まとめ の 3 段）', `<div class="prog"><span class="spin"></span><span>メモを確認しています…</span><span class="mut">通常 1 分以内です</span><span class="sp"></span>${B('停止')}</div>`],
+  ['15 · 確認の質問', '答える前に聞き返すとき。選択肢がそのままボタン', `<div class="clar"><div class="concl">どちらのプランで考えますか？</div><div class="sugs l">${['シリーズA で 3 億円を調達', '製造業の販路を広げる', 'プランなしで考える'].map((t) => `<span class="sug">${t}</span>`).join('')}</div></div>`],
+  ['16 · エラー', '返信そのものが失敗したとき', att('x', 'iOrbit が今回の返信を完了できませんでした。', '', chip('失敗', 'todo'), '', `<span class="sp"></span>${B('再開')}${B('もう一度', 1)}`)],
+  ['17 · 参照', '回答の最後に 1 行。何を見て答えたか', `<div class="refs2">${I('book')}参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」<span class="sp"></span><span class="ib3 xs" title="コピー">${I('layers')}</span></div>`],
+];
+const html = `<section class="main3"><div class="io"><div class="cardlist">${CARDS.map(([h, w, body]) => `<div class="cl-item"><div class="cl-h"><b>${h}</b><span>${w}</span></div>${body}</div>`).join('')}</div></div></section>`;
+document.getElementById('cL').innerHTML = html;
+document.getElementById('cD').innerHTML = html;
+}
+</script>
+</body>
+</html>

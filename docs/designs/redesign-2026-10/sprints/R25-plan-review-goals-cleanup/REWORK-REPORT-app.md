@@ -86,7 +86,7 @@
 ## 5. 复跑
 
 - 环境：`cd repos/orbits && ORBIT_NEXT_DIST_DIR=.next-appplan ORBIT_REDESIGN_MOCK=plan-v2-summary npx next dev --webpack --port 3206`；`cd repos/orbit-app && EXPO_PUBLIC_ORBIT_API_BASE_URL=http://localhost:3206 npx expo start --dev-client --port 8082`；16e `defaults write app.agenthubs.orbit RCT_jsLocation localhost:8082`，App 里 API 地址设为 :3206（`orbit://settings/api`）。mock 的 sync manifest 503 会弹 LogBox 警告条，截图时临时在 plan-kit 加 `LogBox.ignoreLogs(["SYNC_MANIFEST_UNAVAILABLE"])`（不提交）。
-- 门禁：`~/orbit-sprint-evidence/redesign/R23-25-app/gate.py <A|B|C> <out> [ids]`（按 fixture 分组）；手点态 `shot.py <组> <out> <id> [theme]`；`watchdog.sh` 杀掉写完 summary 后卡住的进程；`tools/probe.mjs` 列画板元素盒子与样式。
+- 门禁：`~/orbit-sprint-evidence/redesign/R23-25-app/gate.py <A|B|C> <out> [ids]`（按 fixture 分组）；手点态 `shot.py <组> <out> <id> [theme]`；`watchdog.sh` 杀掉写完 summary 后卡住的进程；`../../tools/probe.mjs` 列画板元素盒子与样式。
 
 ## 6. 测试与 GitNexus
 

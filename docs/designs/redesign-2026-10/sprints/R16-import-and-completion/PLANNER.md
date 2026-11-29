@@ -20,7 +20,7 @@
 
 ### 必读
 - DESIGN §2.7、§2.8、§3.3、§4.3、§8、§9；共享笔记 `add-invite-design-extract.md` §3（連絡先 4 屏、LinkedIn 4 屏、A7）、§1.3（Web 右栏今日の 1問）。
-- 设计稿：`b9-import-plan-v2.html` A2 ①–④、A3 ①–④、A7；`web.html` 人脈右栏「今日の 1問」；`b1-onboarding-cards.html` B3（Web 其他门）。
+- 设计稿：`../../archive/2026-10-07_v1-redesign/b9-import-plan-v2.html` A2 ①–④、A3 ①–④、A7；`../../archive/2026-10-07_v1-redesign/web.html` 人脈右栏「今日の 1問」；`../../archive/2026-10-07_v1-redesign/b1-onboarding-cards.html` B3（Web 其他门）。
 - 代码：`features/contacts/import/**`、`app/api/contacts/import/**`、Web `network-0918/network-import*`、R12 的まとめて確認组件（两端）、`features/redesign-contracts/*`、`shared/api-schema/contact-completion.ts`、`shared/mock/demo-world/fixtures.ts`。
 
 ### 关键符号与 impact（开工时重跑）
@@ -88,7 +88,7 @@
 
 | SC | 画面 | 设计稿画板 | 端 / 宽度 | 到达方式 |
 | --- | --- | --- | --- | --- |
-| SC-R16-P01 | 連絡先 ① 権限 | `b9-import-plan-v2.html` A2「① 権限」 | App | 人脈を追加 › その他 › 連絡先（未授权） |
+| SC-R16-P01 | 連絡先 ① 権限 | `../../archive/2026-10-07_v1-redesign/b9-import-plan-v2.html` A2「① 権限」 | App | 人脈を追加 › その他 › 連絡先（未授权） |
 | SC-R16-P02 | 連絡先 ② 選ぶ | b9 A2「② 選ぶ」 | App | 授权后 |
 | SC-R16-P03 | 連絡先 ③ 取り込み中 | b9 A2「③ 取り込み中」 | App | 点「N人を取り込む」 |
 | SC-R16-P04 | まとめて確認（連絡先） | b9 A2「④ まとめて確認」 | App | 导入完成 |

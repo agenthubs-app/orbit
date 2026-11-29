@@ -2,7 +2,7 @@
 
 每行填对应的契约字段或接口；画了但没有数据 / 功能的，先定「去掉 / 记为以后的功能」。
 
-### app.html #6 phone light — 人脈新用户空状态（A-R11-01）
+### ../../archive/2026-10-07_v1-redesign/app.html #6 phone light — 人脈新用户空状态（A-R11-01）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -36,7 +36,7 @@
 | [ ] | text | `lbl` | 右の 3 つの点は 。少ない人は、毎日ひとつの質問で少しずつ補えます。 |  |
 | [ ] | text | - | 情報の濃さ |  |
 
-### app.html #7 phone light — 人脈少量数据（A-R11-02）
+### ../../archive/2026-10-07_v1-redesign/app.html #7 phone light — 人脈少量数据（A-R11-02）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -76,7 +76,7 @@
 | [ ] | text | - | 人脈分析 |  |
 | [ ] | text | `lbl` | 10人から使えます · あと 5人 |  |
 
-### app.html #8 phone light — 人脈大量数据（A-R11-03）
+### ../../archive/2026-10-07_v1-redesign/app.html #8 phone light — 人脈大量数据（A-R11-03）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -138,7 +138,7 @@
 | [ ] | text | - | 岡田 紗希 |  |
 | [ ] | text | - | Sakura Growth Partners · ヴァイスプレジデント |  |
 
-### app.html #34 phone dark — 人脈大量数据（A-R11-03d）
+### ../../archive/2026-10-07_v1-redesign/app.html #34 phone dark — 人脈大量数据（A-R11-03d）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -200,7 +200,7 @@
 | [ ] | text | - | 岡田 紗希 |  |
 | [ ] | text | - | Sakura Growth Partners · ヴァイスプレジデント |  |
 
-### app.html #9 phone light — 人脈 ·「＋」人脈を追加大量数据（A-R11-04）
+### ../../archive/2026-10-07_v1-redesign/app.html #9 phone light — 人脈 ·「＋」人脈を追加大量数据（A-R11-04）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -281,7 +281,7 @@
 | [ ] | text | - | CSV を取り込む |  |
 | [ ] | text | `.k-denslegend` `row` | 身元だけ 名刺レベル 関係まで |  |
 
-### app.html #29 phone light — 連絡先詳細（A-R11-05）
+### ../../archive/2026-10-07_v1-redesign/app.html #29 phone light — 連絡先詳細（A-R11-05）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -319,7 +319,7 @@
 | [ ] | text | - | Japan Startup Night |  |
 | [ ] | text | `lbl` | 名刺交換・5分立ち話 |  |
 
-### b9-import-plan-v2.html #20 phone light — 招待 ③ 発起方：本人入力カード（A-R11-06）
+### ../../archive/2026-10-07_v1-redesign/b9-import-plan-v2.html #20 phone light — 招待 ③ 発起方：本人入力カード（A-R11-06）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -351,7 +351,7 @@
 | [ ] | button | `btn.primary.block` | 下書きを作成 |  |
 | [ ] | text | `lbl.center` | 送信はしません · 送信はあなたが行います |  |
 
-### b9-import-plan-v2.html #27 phone dark — 招待 ③ 発起方：本人入力カード（A-R11-06d）
+### ../../archive/2026-10-07_v1-redesign/b9-import-plan-v2.html #27 phone dark — 招待 ③ 発起方：本人入力カード（A-R11-06d）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -383,7 +383,7 @@
 | [ ] | button | `btn.primary.block` | 下書きを作成 |  |
 | [ ] | text | `lbl.center` | 送信はしません · 送信はあなたが行います |  |
 
-### b9-import-plan-v2.html #21 phone light — 招待 ④ 資料の同期（A-R11-07）
+### ../../archive/2026-10-07_v1-redesign/b9-import-plan-v2.html #21 phone light — 招待 ④ 資料の同期（A-R11-07）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -418,7 +418,7 @@
 | [ ] | button | `btn.primary.block` | 下書きを作成 |  |
 | [ ] | text | `lbl.center` | 送信はしません · 送信はあなたが行います |  |
 
-### b9-import-plan-v2.html #22 phone light — 招待 ⑤ つながりを解除（A-R11-08）
+### ../../archive/2026-10-07_v1-redesign/b9-import-plan-v2.html #22 phone light — 招待 ⑤ つながりを解除（A-R11-08）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -459,7 +459,7 @@
 | [ ] | button | `.k-unlinkgo` `btn.danger.pinned` | つながりを解除する |  |
 | [ ] | button | `btn` | キャンセル |  |
 
-### b5-me-inbox.html #60 phone light — 絞り込み · App（A-R11-09）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #60 phone light — 絞り込み · App（A-R11-09）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -567,7 +567,7 @@
 | [ ] | button | `btn.primary.block` | 人を表示 |  |
 | [ ] | text | `cnt` | 38 |  |
 
-### b5-me-inbox.html #42 phone light — ① 編集（A-R11-10）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #42 phone light — ① 編集（A-R11-10）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -599,7 +599,7 @@
 | [ ] | text ⚠＋ 入口 | `chip.ghost` | ＋ 追加 |  |
 | [ ] | button | `btn.danger-ghost.block` | この連絡先を削除 |  |
 
-### b5-me-inbox.html #43 phone light — ② 業界・役職層（A-R11-11）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #43 phone light — ② 業界・役職層（A-R11-11）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -650,7 +650,7 @@
 | [ ] | text | `lbl` | 役職層： （役職「パートナー」から推定 · 変更可） |  |
 | [ ] | text | - | 経営層 |  |
 
-### b5-me-inbox.html #44 phone light — ③ 削除の確認（A-R11-12）
+### ../../archive/2026-10-07_v1-redesign/b5-me-inbox.html #44 phone light — ③ 削除の確認（A-R11-12）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |
@@ -687,7 +687,7 @@
 | [ ] | button | `btn` | キャンセル |  |
 | [ ] | button | `btn.danger` | 削除する |  |
 
-### b1-onboarding-cards.html #58 phone light — 人脈 · 加载中（App）（A-R11-13）
+### ../../archive/2026-10-07_v1-redesign/b1-onboarding-cards.html #58 phone light — 人脈 · 加载中（App）（A-R11-13）
 
 | ✓ | 类型 | 元素 | 文字 / 占位 | 契约字段 / 接口（实现者填） |
 | --- | --- | --- | --- | --- |

@@ -219,7 +219,7 @@ interface TodoFollowupItem extends TodoItemBase {
 - **来源与口径**（D-12、代定 2、§D-2、§D-6、§D-9）：判断待ち = 待处理任务建议 + agent actions（awaiting）+ `plans/v2/pending` + `entity_draft`（iOrbit 实体草稿卡 `pending_confirmation`，只读）+ `contact_draft`（联系人草稿，链到 `contacts/new/drafts`）+ 1日1問（今天未答时 1 条）；今日の一手 = `GET /api/agent/signals` + `plans/v2/summary.todayChance`；フォロー = 满足 `isOpenFollowUpTask` 的普通 task（`kind=task`）+ lifecycle 任务（`kind=lifecycle`），按「过期在前、再按期限」排序，同一 kind 内按 `taskId` 去重。`counts.overdue` 是フォロー里过期的条数。
 - **第一页大小**：decisions 5、nextMoves 3、followups 20；有上限读取的上限另设（都写成常量，REPORT 写依据）。
 - **实现**：`features/todo/`（直接调用各来源的服务端函数，不经 HTTP 自调）；读预算闸门覆盖所有读到的集合（含 `todayChance` 那次计划读取）；每个来源独立 try，失败记 `sources[key]="unavailable"` 并在服务端日志留错误码。
-- **登记**：`REDESIGN_CONTRACT_CAPABILITIES` 加 `todo-page`，live 实现合入后进 live 清单；`capability-registry` 加对应条目；`mock-service.ts` 用 `shared/mock/demo-world/todo.ts`（人和事只从演示世界 `index.ts` 取，带 `sample: true`；条数照 app.html #17 / web.html #14 画板）；`handlers.ts` 加 `getTodoPage`；路由文件 `app/api/todo/page/route.ts` 只有 re-export 与 `dynamic`；测试按 HOW-TO §3 第 5 步全部补齐（`redesign-contract-routes` CASES、`redesign-schema-parity`、`demo-world-consistency`、App `contract-fixtures-parse`），最后 `node scripts/contract-snapshot.mjs --write`。
+- **登记**：`REDESIGN_CONTRACT_CAPABILITIES` 加 `todo-page`，live 实现合入后进 live 清单；`capability-registry` 加对应条目；`mock-service.ts` 用 `shared/mock/demo-world/todo.ts`（人和事只从演示世界 `index.ts` 取，带 `sample: true`；条数照 ../../archive/2026-10-07_v1-redesign/app.html #17 / ../../archive/2026-10-07_v1-redesign/web.html #14 画板）；`handlers.ts` 加 `getTodoPage`；路由文件 `app/api/todo/page/route.ts` 只有 re-export 与 `dynamic`；测试按 HOW-TO §3 第 5 步全部补齐（`redesign-contract-routes` CASES、`redesign-schema-parity`、`demo-world-consistency`、App `contract-fixtures-parse`），最后 `node scripts/contract-snapshot.mjs --write`。
 - **登录**：默认要登录（不进 `isPublicApiPath`）。
 
 ### 7.2 `deferralCount`（D-12b、§D-5）
@@ -291,7 +291,7 @@ interface MeetingProposalProps {
 
 | 画面 id | 画板（文件 #序号 · 标题） | 端 / 主题 |
 | --- | --- | --- |
-| A-R20-01 / 02 / 03 | app.html #16 カレンダー、#17 To-do、#18 To-do 空（= A-R05-04 / 05 / 06） | App 浅 |
+| A-R20-01 / 02 / 03 | ../../archive/2026-10-07_v1-redesign/app.html #16 カレンダー、#17 To-do、#18 To-do 空（= A-R05-04 / 05 / 06） | App 浅 |
 | A-R20-04～07 | b3 #0 今日の一手、#1 下書きエディタ、#2 送りましたか、#3 はい → Toast；#47 下書きエディタ（深） | App 浅（#47 深） |
 | A-R20-08～10 | b3 #6 判断待ち 左スワイプ、#7 ひとこと記録、#8 Toast | App 浅 |
 | A-R20-11～13 | b3 #11 / #12 / #13 タスク 空 / 少 / 大；#48 タスク大量（深） | App 浅（#48 深） |
@@ -304,7 +304,7 @@ interface MeetingProposalProps {
 | A-R20-33～36 | b7 #40 面談の詳細、#41 動かす（**按 §D-1 改后的板**）、#42 キャンセル、#43 面談を編集 | App 浅 |
 | A-R20-37～40 | b11 #33 左右スワイプで切替、#34 To-do を完了、#35 To-do を延期、#38 二級ページ → 戻る | App 浅 |
 | A-R20-41 / 42 | b12 #92 / #93 A-R05-13（「＋」聚焦、键盘弹出底栏隐藏）、#94 / #95 A-R05-13b（断网保存 Toast） | App 浅 / 深 |
-| W-R20-01 / 02 | web.html #13 カレンダー、#14 To-do（另重跑 W-R07-TcalendarH / L、W-R07-TtodoH / L） | Web 1440 |
+| W-R20-01 / 02 | ../../archive/2026-10-07_v1-redesign/web.html #13 カレンダー、#14 To-do（另重跑 W-R07-TcalendarH / L、W-R07-TtodoH / L） | Web 1440 |
 | W-R20-03 / 04 | b3 #4 下書き（右側ドロワー）、#5 送りましたか → はい | Web 1440 |
 | W-R20-05 / 06 | b3 #9 ホバー → 完了 → ひとことポップオーバー、#10 Toast（右下） | Web 1440 |
 | W-R20-07～09 | b3 #14 / #15 / #16 タスク 空 / 少 / 大；#51 タスク大量（深） | Web 1440（#51 深） |
@@ -315,7 +315,7 @@ interface MeetingProposalProps {
 | W-R20-20 / 21 | b7 #44 面談の詳細 + 動かす（動かす部分按 §D-1）、#45 キャンセル | Web 1440 |
 | W-R20-22 | b11 #39 To-do · Web（ホバー操作 + キーボード） | Web 1440 |
 
-- **不进本 Sprint 门禁**：web.html #15（作废）、b8 #8（作废）、b3 #42（R27）、b4 / b10（プラン，甲）、b12 #30 / #31 / #66 / #67（组件，A 线）、b12 #86 / #88（R10）、app.html #26 / web.html #19 / b11 #36（メモ，R20b）、b11 #37（プラン）。
+- **不进本 Sprint 门禁**：web.html #15（作废）、b8 #8（作废）、b3 #42（R27）、b4 / b10（プラン，甲）、b12 #30 / #31 / #66 / #67（组件，A 线）、b12 #86 / #88（R10）、app.html #26 / ../../archive/2026-10-07_v1-redesign/web.html #19 / b11 #36（メモ，R20b）、b11 #37（プラン）。
 - **重跑（不退步）**：`views/app-R05.json` 全部（含 A-R05-07 容器部分）、`views/web-R07.json` 的 Task 条目、`views/web-plan-A.json` 的 W-R24-01 1024（R24-07）。
 
 ## 10. 范围与文件
