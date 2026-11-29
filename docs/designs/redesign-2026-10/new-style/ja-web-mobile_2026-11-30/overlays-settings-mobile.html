@@ -375,8 +375,8 @@ const ACC = [['プラム', '#6E628A'], ['インディゴ', '#4F5BD5'], ['ティ�
 const appearPage = PG('言語と外観', 'この端末とアカウントの両方に反映されます',
   card('言語', '', `<div class="mw-stack"><p class="mw-p s">AI の提案・下書きの言語も切り替わります</p><div class="mw-tiles">${lang(1, '日本語', 'Japanese')}${lang(0, 'English', '英語')}${lang(0, '简体中文', '中国語（簡体）')}</div></div>`)
   + card('テーマ', '', `<div class="mw-tiles">${tile(0, mini(''), 'ライト')}${tile(0, mini('dk'), 'ダーク')}${tile(1, mini('sys'), 'システム', 'OS に合わせる')}</div>`)
-  + card('主色', '', `<div class="mw-stack"><p class="mw-p s">ボタン・選択中の項目・状態の印に使います</p><div class="mw-tiles">${ACC.map(([l, k], i) => tile(i === 0, mini('', k), l)).join('')}</div></div>`)
-  + card('背景', '', `<div class="mw-tiles c2">${tile(1, mini('tn'), '主色に合わせる', '地色に主色を少し混ぜます')}${tile(0, mini('nt'), 'ニュートラル', 'グレーの地色')}</div>`), { over: tst('保存しました') });
+  + card('主色', '', `<div class="mw-stack"><p class="mw-p s">ボタン・選択中の項目・状態の印に使います</p><div class="mw-tiles">${ACC.map(([l, k], i) => tile(i === 0, mini('', k), l).replace('<div class="', `<div data-acc="${['plum', 'indigo', 'teal', 'coral', 'graphite'][i]}" class="`)).join('')}</div></div>`)
+  + card('背景', '', `<div class="mw-tiles c2">${tile(1, mini('tn'), '主色に合わせる', '地色に主色を少し混ぜます').replace('<div class="', '<div data-bgk="tn" class="')}${tile(0, mini('nt'), 'ニュートラル', 'グレーの地色').replace('<div class="', '<div data-bgk="nt" class="')}</div>`), { over: tst('保存しました') });
 
 /* データの書き出し */
 const fileI = (t) => `<span class="mwg-file"><b>${t}</b></span>`;
@@ -577,6 +577,12 @@ const render = () => {
   document.getElementById('toc').innerHTML = toc;
 };
 render();
+
+/* 11-30：「主色」「背景」的选中框跟着当前实际主色 / 背景走（右下角切换条改了也会跟着变） */
+const syncPick = () => { const r = document.documentElement, a = r.dataset.accent || 'plum', b = r.dataset.bg === 'neutral' ? 'nt' : 'tn';
+  document.querySelectorAll('[data-acc]').forEach((e) => e.classList.toggle('on', e.dataset.acc === a));
+  document.querySelectorAll('[data-bgk]').forEach((e) => e.classList.toggle('on', e.dataset.bgk === b)); };
+syncPick(); new MutationObserver(syncPick).observe(document.documentElement, { attributes: true, attributeFilter: ['data-accent', 'data-bg'] });
 }
 </script>
 </body>

@@ -249,8 +249,8 @@ const lang = (on, a, b) => `<div class="ocard st2-lang ${on ? 'on' : ''}"><div><
 const appearPage = page('appearance', '言語と外観', 'この端末とアカウントの両方に反映されます',
   card('言語', '<span>AI の提案・下書きの言語も切り替わります</span>', `<div class="st2-tiles">${lang(1, '日本語', 'Japanese')}${lang(0, 'English', '英語')}${lang(0, '简体中文', '中国語（簡体）')}</div>`)
   + card('テーマ', '', `<div class="st2-tiles">${tile(0, mini(''), 'ライト')}${tile(0, mini('dk'), 'ダーク')}${tile(1, mini('sys'), 'システム', 'OS の設定に合わせる')}</div>`)
-  + card('主色', '<span>ボタン・選択中の項目・状態の印に使います</span>', `<div class="st2-tiles c5">${ACC.map(([k, l], i) => `<div class="ocard st2-tile sm ${i === 0 ? 'on' : ''}" data-k="${k}">${mini('s', k).replace('st2-mini s', 'st2-mini s')}<div class="lb st2-sw"><i></i><b>${l}</b>${ck}</div></div>`).join('')}</div>`)
-  + card('背景', '', `<div class="st2-tiles c2">${tile(1, mini('tn'), '主色に合わせる', '地色に主色を少し混ぜます')}${tile(0, mini('nt'), 'ニュートラル', 'グレーの地色')}</div>`), { over: tst('保存しました') });
+  + card('主色', '<span>ボタン・選択中の項目・状態の印に使います</span>', `<div class="st2-tiles c5">${ACC.map(([k, l], i) => `<div class="ocard st2-tile sm ${i === 0 ? 'on' : ''}" data-k="${k}" data-acc="${k}">${mini('s', k).replace('st2-mini s', 'st2-mini s')}<div class="lb st2-sw"><i></i><b>${l}</b>${ck}</div></div>`).join('')}</div>`)
+  + card('背景', '', `<div class="st2-tiles c2">${tile(1, mini('tn'), '主色に合わせる', '地色に主色を少し混ぜます').replace('<div class="ocard', '<div data-bgk="tn" class="ocard')}${tile(0, mini('nt'), 'ニュートラル', 'グレーの地色').replace('<div class="ocard', '<div data-bgk="nt" class="ocard')}</div>`), { over: tst('保存しました') });
 
 /* ---------- データの書き出し ---------- */
 const EXP = [['人脈', '286人 · 名刺画像は含みません', 1, 1], ['メモ', '148件 · CSV', 1], ['プラン・ログ', '目標 2件 · 進捗ログ 64件 · CSV', 1], ['イベント履歴', '参加・評価 24件 · CSV', 0], ['すべて（JSON）', 'これだけを選ぶと、全項目と名刺画像を ZIP にまとめます', 0]];
@@ -369,6 +369,12 @@ const render = () => {
 };
 render();
 document.querySelectorAll('[data-ctl="theme2"] button').forEach((b) => b.onclick = () => { b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); });
+
+/* 11-30：「主色」「背景」的选中框跟着当前实际主色 / 背景走（右下角切换条改了也会跟着变） */
+const syncPick = () => { const r = document.documentElement, a = r.dataset.accent || 'plum', b = r.dataset.bg === 'neutral' ? 'nt' : 'tn';
+  document.querySelectorAll('[data-acc]').forEach((e) => e.classList.toggle('on', e.dataset.acc === a));
+  document.querySelectorAll('[data-bgk]').forEach((e) => e.classList.toggle('on', e.dataset.bgk === b)); };
+syncPick(); new MutationObserver(syncPick).observe(document.documentElement, { attributes: true, attributeFilter: ['data-accent', 'data-bg'] });
 }
 </script>
 </body>
