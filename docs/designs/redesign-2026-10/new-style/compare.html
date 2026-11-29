@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>并排看 · 电脑 + 手机</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 13px/1.5 system-ui, sans-serif; background: #f1eef0; }
+  .bar { height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-bottom: 1px solid #e2dde0; background: #fff; }
+  .bar a { color: #6E628A; font-weight: 700; text-decoration: none; }
+  .bar span { color: #7a7480; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); height: calc(100% - 41px); }
+  iframe { border: 0; background: #fff; transform-origin: 0 0; }
+  .wrap > div { overflow: hidden; position: relative; }
+  .wrap > div { min-width: 0; border-right: 1px solid #e2dde0; }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">‹ 总目录</a><span id="t"></span></div>
+<div class="wrap"><div><iframe id="d"></iframe></div><div><iframe id="m"></iframe></div></div>
+<script>
+const q = new URLSearchParams(location.search);
+document.getElementById('d').src = q.get('d'); document.getElementById('m').src = q.get('m');
+/* 两边都按原宽度渲染再整体缩放到栏宽：电脑 1560、手机 900 */
+const fit = () => [['d', 1560], ['m', 900]].forEach(([id, w]) => { const f = document.getElementById(id), box = f.parentElement, k = Math.min(1, box.clientWidth / w); f.style.width = w + 'px'; f.style.height = (box.clientHeight / k) + 'px'; f.style.transform = `scale(${k})`; });
+fit(); addEventListener('resize', fit);
+document.getElementById('t').textContent = `左 = 电脑版 ${q.get('d')} · 右 = 手机 ${q.get('m')}（两边各自滚动）`;
+</script>
+</body>
+</html>
