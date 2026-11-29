@@ -2,7 +2,7 @@
    到位后一次性显示——避免「先用系统字体画、再换成 Noto」造成的字号和卡片高度跳动。最多等 2 秒。 */
 (function () {
   const root = document.documentElement;
-  try { const k = localStorage.getItem('orbit-ns-accent'); if (k && k !== 'plum') root.dataset.accent = k; const bg = localStorage.getItem('orbit-ns-bg'); if (bg === 'neutral') root.dataset.bg = 'neutral'; } catch (e) {}
+  try { const k = localStorage.getItem('orbit-ns-accent') || 'indigo'; if (k !== 'plum') root.dataset.accent = k; /* 11-30 用户：标准主色改为インディゴ（蓝），プラム 灰紫看着没精神 */ const bg = localStorage.getItem('orbit-ns-bg'); if (bg === 'neutral') root.dataset.bg = 'neutral'; } catch (e) {}
   root.classList.add('ns-wait');
   const st = document.createElement('style'); st.textContent = 'html.ns-wait .m3{visibility:hidden}'; document.head.appendChild(st);
   const show = () => root.classList.remove('ns-wait');
@@ -56,7 +56,7 @@ NS.meta = (lead, label, sub, tone = '') => `<div class="tc mcell"><span class="l
      orbitNormalizeType() 只留作检查用：手动跑一次，如果它还改了东西，说明 CSS 里有漏网的字号。 */
 
   /* ---- 主色切换（演示「用户改主色」只需改一个值）---- */
-  const ACCENTS = [['plum', '#6E628A', 'プラム（標準）'], ['indigo', '#4F5BD5', 'インディゴ'], ['teal', '#1F7F73', 'ティール'], ['coral', '#C4573F', 'コーラル'], ['graphite', '#3B3A42', 'グラファイト']];
+  const ACCENTS = [['plum', '#6E628A', 'プラム'], ['indigo', '#4F5BD5', 'インディゴ（標準）'], ['teal', '#1F7F73', 'ティール'], ['coral', '#C4573F', 'コーラル'], ['graphite', '#3B3A42', 'グラファイト']];
   const setAccent = (k) => { if (k === 'plum') delete document.documentElement.dataset.accent; else document.documentElement.dataset.accent = k; try { localStorage.setItem('orbit-ns-accent', k); } catch (e) {} document.querySelectorAll('.ns-acc button').forEach((b) => b.classList.toggle('on', b.dataset.k === k)); };
   window.addEventListener('load', () => {
     if (!document.querySelector('.m3')) return;
@@ -69,7 +69,7 @@ NS.meta = (lead, label, sub, tone = '') => `<div class="tc mcell"><span class="l
     st.textContent = '.ns-acc > button{width:20px;height:20px;border-radius:50%;background:var(--c);border:0;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}.ns-acc > button.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c)}';
     document.head.appendChild(st);
     bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setAccent(b.dataset.k); });
-    let k = 'plum'; try { k = localStorage.getItem('orbit-ns-accent') || 'plum'; } catch (e) {}
+    let k = 'indigo'; try { k = localStorage.getItem('orbit-ns-accent') || 'indigo'; } catch (e) {}
     setAccent(k);
     try { localStorage.removeItem('orbit-ns-tag'); } catch (e) {}
     /* 背景：跟随主色 / 中性灰 */
