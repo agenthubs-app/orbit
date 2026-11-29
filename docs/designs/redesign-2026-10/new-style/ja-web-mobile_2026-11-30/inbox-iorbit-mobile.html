@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>受信箱 · iOrbit · Web 手机端 · 新风格</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=17"></script>
+<script src="../../kit/ns-check.js?v=35"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=101">
+<link rel="stylesheet" href="../../kit/ns-mobile.css?v=88">
+<link rel="stylesheet" href="../../kit/ns-mobile-ext-mwi.css?v=3">
+<style>
+  .doc { min-width: 980px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
+  .toc a { color: var(--plum-700); }
+  .brd { margin: 28px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); max-width: 900px; }
+</style>
+</head>
+
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-30 · 新风格 · Web 手机端（390）· 受信箱 / iOrbit</div>
+    <h1>受信箱 · iOrbit · 手机网页版</h1>
+    <p>电脑版的「主列 + 右栏」在手机上拆成两层：受信箱 = 列表页（スレッド / 通知）→ 点一行进整页对话或底部面板的通知详情；电脑版右栏「この相手」压成对话页顶部的一张对象小卡，「通知の状態」放到通知列表之后。iOrbit = 对话页（输入条悬浮在底部胶囊上方），电脑版右栏的会话列表 → 上下文行的「会話」图标进整页列表。受信箱不在底部胶囊里（入口 = 顶部受信箱图标，显示按下态），所以受信箱各页底栏不高亮任何页签；iOrbit 高亮「iOrbit」。下拉 / 详情 → 底部面板；对话 → 整页（‹ 返回 + 对象预览，底部固定回复框，不画底栏）。</p>
+  </div></div>
+  <div class="toc" id="toc"></div>
+  <div id="boards"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
+const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
+const SHELL = (inbox) => `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3">${I('search')}</span><span class="ib3${inbox ? ' on' : ''}">${I('inbox')}${inbox ? '' : '<span class="dot"></span>'}</span><span class="avM xs self">佐</span></div>`;
+const bars = (arr, on) => `<div class="mw-bars">${arr.map((v, k) => `<i class="${k === on ? 'on' : ''}" style="height:${Math.max(v, 4)}%"></i>`).join('')}</div>`;
+
+/* ================= 受信箱 ================= */
+const THREADS = [
+  ['高', '高橋 美咲', 'DD 資料は 10/20 までにいただけると助かります', '10:42', 2],
+  ['伊', '伊藤 直子', 'ありがとうございました！販路の件、資料を送ります', '昨日', 0],
+  ['松', '松井 遥', '伊藤さんのご紹介、ぜひお願いします', '11/26', 0],
+  ['王', '王 浩然', '日程の候補を送りました', '11/24', 0],
+  ['鈴', '鈴木 大輔', '名刺交換ありがとうございました', '11/20', 0],
+  ['山', '山本 彩', 'DD 資料の件、改めてご連絡します', '11/05', 0],
+  ['中', '中村 健', '第4回 交流会でお話しした件です', '10/28', 0],
+  ['佐', '佐々木 葵', 'イベントの資料を共有します', '10/21', 0],
+];
+const thread = ([a, n, last, t, unread]) => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b>${n}</b><div class="s"><span>${last}</span></div></div><span class="r">${unread ? `<b>${t}</b><span class="ub">${unread}</span>` : `<span>${t}</span>`}</span></div>`;
+const WEEK = (fresh) => fresh ? [0, 0, 0, 0, 0, 0, 0] : [34, 17, 50, 34, 17, 100, 0];
+/* 11-30 用户：右侧空的主卡不要 → 标题下一行摘要 */
+const ibxHero = (fresh) => `<div class="mw-sub">${fresh ? '未読はありません' : '未読 <b>5</b> 件 · 今週 12 件'}</div>`;
+const ibxTabs = (notif, fresh) => `<div class="mw-tabs"><span class="seg3"><span class="${notif ? '' : 'on'}">メッセージ <i>${fresh ? 0 : 2}</i></span><span class="${notif ? 'on' : ''}">通知 <i>${fresh ? 0 : 3}</i></span></span></div>`;
+const ibxMsg = () => SB + `<div class="mw-v">
+  ${SHELL(1)}
+  <div class="mw-top"><h2>受信箱</h2></div>
+  ${ibxHero(false)}
+  ${ibxTabs(false)}
+  <div class="mw-tool"><span class="lsrch">${I('search')}<span>スレッドを検索</span></span></div>
+  <div class="card mw-list">
+    ${THREADS.map(thread).join('')}
+    <div class="mw-sk"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>
+  </div>
+</div>` + TAB('');
+
+const appt = `<div class="apt"><div class="ah">${I('calendar')}<b>日程の提案</b><span>30分 · オンライン</span></div>
+  <div class="mw-choice"><span class="mw-chip on">12/3（水）14:00</span><span class="mw-chip">12/4（木）10:00</span><span class="mw-chip">12/5（金）16:00</span></div>
+  <div class="af"><span class="btn3 xs">別の時間を提案</span><span class="btn3 xs p">この時間にする</span></div></div>`;
+const bubble = (me, text, t) => `<div class="bb ${me ? 'me' : ''}"><div class="bt">${text}</div><div class="bm">${t}</div></div>`;
+const ibxThread = () => SB + `<div class="mw-v">
+  <div class="mw-nav"><span class="bk">${I('left')}受信箱</span><div class="who"><span class="avM">高</span><div><b>高橋 美咲</b><span>青葉ベンチャーズ · パートナー</span></div></div><span class="ib3">${I('bell')}</span></div>
+  <div class="card">
+    <div class="mw-line"><span class="ptag goal">プラン Step 3</span><span class="ptag offer">SaaS 投資</span></div>
+    <div class="mw-kv"><span class="l">求めていること</span><div class="v">製造業 × SaaS のスタートアップ</div></div>
+    <div class="mw-kv"><span class="l">出会い</span><div class="v">第4回 中日创业交流会 · 6/21</div></div>
+    <div class="mw-line"><span class="sp"></span><a>人物ページ ${I('right')}</a></div>
+  </div>
+  <div class="msgs mw-msgs">
+    <div class="dd"><span>11/26</span></div>
+    ${bubble(0, '先日はありがとうございました。シリーズA の件、もう少し詳しくお話を伺えればと思います。', '18:20')}
+    ${bubble(1, 'こちらこそありがとうございました。来週あたりでお時間いただけますか？', '18:45')}
+    <div class="dd"><span>今日</span></div>
+    ${bubble(0, 'DD 資料は 10/20 までにいただけると助かります。日程の候補も送りますね。', '10:42')}
+    ${appt}
+  </div>
+</div>
+<div class="mw-actbar"><div class="mw-cmp"><span class="ta">高橋 美咲さんに返信</span></div><div class="bts"><span class="btnS">下書きを保存</span><span class="btnP">${I('send')}送信</span></div></div>`;
+
+const N = (ico, title, sub, kind, kc, t, unread) => `<div class="mw-row"><span class="mw-ic">${I(ico)}</span><div class="m"><b>${title}</b><div class="s"><span class="ptag ${kc}">${kind}</span><span>${sub}</span></div></div><span class="r"><span>${t}</span>${unread ? '<i class="ud"></i>' : ''}</span></div>`;
+const STK = [['var(--acc)', 'リマインダー', 4], ['color-mix(in oklab,var(--acc) 62%,var(--card))', '提案', 3], ['var(--acc-2)', '更新', 3], ['var(--ink-4)', '履歴', 2]];
+const ibxNotif = (sheet) => SB + `<div class="mw-v">
+  ${SHELL(1)}
+  <div class="mw-top"><h2>受信箱</h2></div>
+  ${ibxHero(false)}
+  ${ibxTabs(true)}
+  <div class="mw-tool"><span class="btn3${sheet === 'kind' ? ' anc' : ''}">種類：すべて${I('down')}</span><span class="sp"></span><span class="btn3">${I('check')}すべて既読</span></div>
+  <div class="mw-sec"><b>確認待ち</b><span>1 件</span></div>
+  <div class="card mw-nudge">
+    <h4>「VC・投資家」リストに高橋 美咲さんを追加</h4>
+    <p class="mw-p s">iOrbit の変更案 · 11/26 のやり取りから · あと 20 時間</p>
+    <div class="ft"><span class="sp"></span><span class="btn3 xs">見送る</span><span class="btn3 xs p">確認する</span></div></div>
+  <div class="card mw-list">
+    ${N('clock', '高橋 美咲さんとの面談まで 30 分', 'オンライン · 14:00 から', 'リマインダー', 'todo', '13:30', 1)}
+    ${N('sparkle', '伊藤 直子さんにお礼を送りませんか', '3 日前の面談 · 下書きあり', '提案', 'goal', '09:12', 1)}
+    ${N('refresh', '名刺の取り込みが終わりました', '3 枚 · 新しい人 2', '更新', 'plain', '08:40', 1)}
+    ${N('ticket', 'CFO Night の申込は 12/5 まで', '早割あと 2 日', 'リマインダー', 'todo', '18:00', 0)}
+    ${N('refresh', '第4回 交流会の参加者リストが公開されました', '48 名 · 合う人 6', '更新', 'plain', '12:05', 0)}
+    ${N('sparkle', '松井 遥さんに伊藤さんを紹介できそうです', '共通の関心：製造業の販路', '提案', 'goal', '11/26', 0)}
+    ${N('clock', '山本 彩さんに資料を再送する期限です', '約束 · DD 資料', 'リマインダー', 'todo', '11/25', 0)}
+    <div class="mw-sk"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>
+  </div>
+</div>` + TAB('') + (sheet === 'kind' ? `<div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span><div class="sh"><b>種類</b><span class="sp"></span><span class="ib3 xs">${I('x')}</span></div>
+    <div class="mw-ml">${['すべて', '秘書', 'リマインダー', '提案', '更新', '履歴'].map((o, k) => `<div class="mw-mi${k === 0 ? ' on' : ''}"><span>${o}</span>${k === 0 ? `<em>${I('check')}</em>` : ''}</div>`).join('')}</div></div>` : '')
+  + (sheet === 'det' ? `<div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span><div class="sh"><b>通知の詳細</b><span class="sp"></span><span class="ib3 xs">${I('x')}</span></div>
+    <div class="mw-line"><span class="mw-ic">${I('clock')}</span><b>高橋 美咲さんとの面談まで 30 分</b></div>
+    <div>
+      <div class="mw-kv"><span class="l">種類</span><div class="v"><span class="ptag todo">リマインダー</span></div></div>
+      <div class="mw-kv t"><span class="l">理由</span><div class="v">オンライン · 14:00 から · 期限 · 今日 14:00</div></div>
+      <div class="mw-kv t"><span class="l">この通知のもと</span><div class="v">${I('calendar')}予定「高橋 美咲さんと面談」· Task カレンダー</div></div>
+    </div>
+    <div class="mw-stack s"><div class="ft"><span class="btnS">1時間後</span><span class="btnS">対応済みにする</span></div>
+      <div class="ft"><span class="btnP">面談の準備を開く</span></div></div></div>` : '');
+
+const ibxFresh = () => SB + `<div class="mw-v">
+  ${SHELL(1)}
+  <div class="mw-top"><h2>受信箱</h2></div>
+  ${ibxHero(true)}
+  ${ibxTabs(false, true)}
+  <div class="card mw-list">
+    <div class="mw-smph"><span class="ptag">サンプル</span></div>
+    <div class="mw-smp">${[['', '相手の名前', '届いたメッセージの最後の一文', '10:42'], ['', '相手の名前', '届いたメッセージの最後の一文', '昨日'], ['', '相手の名前', '届いたメッセージの最後の一文', '11/26']].map(([a, n, l, t]) => thread([a, n, l, t, 0])).join('')}</div>
+    <div class="mw-empty l"><b>メッセージはまだありません</b><span>Orbit でつながった人から届いたメッセージが、ここに並びます。</span>
+      <div class="mw-btns"><span class="btnS">${I('scan')}名刺をスキャン</span><span class="btnP">人脈を開く</span></div></div>
+  </div>
+</div>` + TAB('');
+
+/* ================= iOrbit ================= */
+const MK = { '追加': ['plus', 'add'] };
+const item = (av, title, meta) => `<div class="ati"><span class="avM xs">${av}</span><div class="tx"><b>${title}</b><span>${meta}</span></div><span class="btn3 xs">追加</span><span class="ib3 xs">${I('x')}</span></div>`;
+const ASK = (ph) => `<div class="mw-dock"><div class="mw-cmp"><span class="ib3">${I('plus')}</span><span class="ta">${ph}</span><span class="ib3">${I('mic')}</span><span class="btn3 p">${I('send')}質問する</span></div></div>`;
+const ioChat = () => SB + `<div class="mw-v">
+  ${SHELL(0)}
+  <div class="mw-top"><h2>iOrbit</h2></div>
+  <div class="mw-nav"><div class="t"><b>今、誰に連絡すべき？</b><span>今日 10:12 から · 確認待ち 1</span></div><span class="ib3">${I('list')}</span><span class="ib3">${I('plus')}</span></div>
+  <div class="card io"><div class="thr2">
+    <div class="q"><div class="bt">今、誰に連絡すべきか、理由と次の一歩を教えて。</div></div>
+    <div class="ans">
+      <div class="concl">今週連絡したいのは <b>3 人</b>です。いちばん先は山本 彩さん——約束した資料の再送が 24 日止まっています。伊藤さんにはお礼の下書きを用意しました。</div>
+      <div class="att">
+        <div class="ah">${I('task')}<b>タスクに追加</b><span class="n">3 件</span><span class="sp"></span><span class="ptag plain">確認待ち</span></div>
+        <div class="ab">
+          ${item('山', '山本 彩さんに DD 資料を再送', '期限 今日 · 11/20 の約束から 24 日')}
+          ${item('伊', '伊藤 直子さんにお礼を送る', '期限 今日 · 下書きあり（下）')}
+          ${item('高', '高橋 美咲さんに DD 資料を送る', '期限 10/20 · プラン Step 3')}
+        </div>
+        <div class="af"><span class="nt"></span><span class="sp"></span><span class="btn3 xs">変更しない</span><span class="btn3 xs p">以上 3 件を確定</span></div>
+      </div>
+      <div class="att">
+        <div class="ah">${I('mail')}<b>フォローアップの下書き</b><span class="sp"></span><span class="ptag plain">未送信</span></div>
+        <div class="ab drf2"><b>件名：先日はありがとうございました</b><p>伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について、関連しそうな資料をお送りします…</p></div>
+        <div class="af"><span class="nt">伊藤 直子さん宛</span><span class="sp"></span><span class="btn3 xs">書き直す</span><span class="btn3 xs">コピー</span><span class="btn3 xs p">${I('pen')}開く</span></div>
+      </div>
+      <div class="refs2">${I('book')}参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」<span class="sp"></span><span class="ib3 xs">${I('layers')}</span></div>
+    </div>
+  </div></div>
+</div>` + ASK('続けて質問・依頼を入力') + TAB('sparkle');
+
+const SUG = [['users', '今、誰に連絡すべき？'], ['ticket', '参加する価値があるイベントは？'], ['task', '関係の次の行動を整理して'], ['flag', '新しいプランを考えたい']];
+const CAN = [['home', 'ホーム', '今日やること・判断待ちを整理します'], ['users', '人脈', '誰が何の力になれるかを答えます'], ['ticket', 'イベント', 'URL から行く価値を判定します'], ['flag', 'プラン', '話すべき人の整理と、方案の見直しを手伝います']];
+const CONV = { 'ピン留め': [['毎週の振り返り', '月'], ['シリーズA の進め方', '11/12']], '今日': [['今、誰に連絡すべき？', '10:12', 1], ['CFO Night に行く価値は？', '09:30']], '今週': [['高橋さんへの返信を考える', '水'], ['製造業の販路を探している人', '火'], ['第4回 交流会の振り返り', '月']], 'それ以前': [['投資家リストの見直し', '11/20'], ['名刺 3 枚の整理', '11/18'], ['プランの最初の一歩', '11/15']] };
+const convRows = (groups, sel) => groups.map((g) => CONV[g].map(([t, d, on]) => `<div class="mw-mi${on && sel ? ' cur' : ''}">${g === 'ピン留め' ? I('pin') : '<span class="blank"></span>'}<span>${t}</span><em>${d}</em></div>`).join('')).join('');
+const ioHome = (fresh) => SB + `<div class="mw-v">
+  ${SHELL(0)}
+  <div class="mw-top"><h2>iOrbit</h2></div>
+  <div class="mw-nav"><div class="t"><b>新しい会話</b><span>人脈・イベント・予定を知っている秘書</span></div><span class="ib3">${I('list')}</span></div>
+  <div class="card mw-hero">
+    <span class="l">${I('sparkle')}今月の会話</span>
+    <div class="v"><b>${fresh ? 0 : 18}<small>回</small></b><span class="d"><span class="pill flat">あと ${fresh ? 100 : 82} 回</span></span></div>
+    <span class="mw-pb w mw-meter lv1" style="--p:${fresh ? 0 : 18}%"><i></i></span>
+  </div>
+  <div class="card mw-stack">
+    <div class="mw-hello"><b>${fresh ? 'こんにちは、' : '佐藤さん、'}何をお手伝いしましょう？</b><span>人脈やイベント、プランのこと。iOrbit に聞いてください。</span></div>
+    <div class="mw-cmp"><span class="ib3">${I('plus')}</span><span class="ta">質問・依頼を入力</span><span class="ib3">${I('mic')}</span><span class="btn3 p">${I('send')}質問する</span></div>
+    
+    <div>${SUG.map(([i, t]) => `<div class="mw-q"><span class="qi">${I(i)}</span><span>${t}</span>${I('right')}</div>`).join('')}</div>
+  </div>
+  <div class="card"><div class="ch"><b>iOrbit ができること</b><span class="sp"></span></div>
+    <div class="mw-tiles c2">${CAN.map(([i, t, d]) => `<div><span class="ai">${I(i)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></div>
+  <div class="card mw-list"><div class="ch"><b>会話</b><span class="sp"></span>${fresh ? '' : `<a>すべて${I('right')}</a>`}</div>
+    ${fresh ? `<div class="mw-empty"><span class="mw-ic">${I('sparkle')}</span><b>まだ会話はありません</b><span>上の入力欄から、最初の質問をどうぞ。</span></div>` : convRows(['ピン留め', '今日'], false)}
+  </div>
+</div>` + TAB('sparkle');
+
+const ioList = () => SB + `<div class="mw-v">
+  <div class="mw-nav"><span class="bk">${I('left')}iOrbit</span><div class="t"><b>会話</b></div><span class="btn3">${I('plus')}新規</span></div>
+  <div class="mw-tool"><span class="lsrch">${I('search')}<span>会話を検索</span></span></div>
+  <div class="card mw-list">
+    ${convRows(Object.keys(CONV), true)}
+    <div class="mw-sk"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>
+  </div>
+</div>` + TAB('sparkle');
+
+const BOARDS = [
+  ['受信箱 · メッセージ', '入口：顶部壳层「受信箱」图标（受信箱不在底部胶囊里，图标显示按下态，底栏不高亮）。页头主数字 = 未読 5 件 + 「今週 12 件」，下面 7 根柱 = 本周每天收到的件数（就是 12 件按天拆开，今天加深）。页签 メッセージ 2 / 通知 3；电脑版页签行右侧的「スレッドを検索」→ 页签下一行全宽搜索框；「メッセージについて ›」手机上不放。电脑版左右分栏（左 = 对话列表，右 = 对话）→ 手机只放列表，点一行进整页对话。行 = 头像 · 名字 · 最后一句 · 右侧时间（未读 = 时间加粗 + 未读数）；长列表 = 8 行 +「さらに表示」+ 1–8 / 14（不放页码）。电脑版「最新：…」上下文行与第一行重复，手机上不放', ibxMsg()],
+  ['受信箱 · 対話（整页）', '入口：受信箱 › メッセージ › 点一行。整页（不画底栏）：顶部 ‹ 受信箱 + 对方头像 / 名字 / 会社（被操作对象预览）+ 右侧「この相手の通知」铃铛。电脑版右栏「この相手」压成顶部一张小卡：要点标签 + 求めていること + 出会い +「人物ページ ›」；「やりとり」时间线与「力になれること」在人物页里看（手机不重复）。气泡放宽到 82%；日程提案卡撑满、时间 chip 32 高（可点 ≥ 32）。回复框固定在底部：一行输入 + 「下書きを保存 / 送信」（推荐在右）', ibxThread()],
+  ['受信箱 · 通知', '入口：受信箱 › 页签「通知」。11-30：「確認待ち」= 三层提醒卡（标题 / 一行灰字 / 按钮）；通知不按 今日 / 昨日 / 今週 分组（时间在行右），滑到底；「通知の状態」卡移到 設定 › 通知。以下为旧说明：电脑版页签行右侧的「種類：すべて ▾」「すべて既読」→ 页签下一行（40 高，与搜索框同高）。「確認待ち」= iOrbit 的变更案，用与首页同一张提醒卡（左上 Step 台阶图 + 剩余有效时间 + 一句 + 相关的人 +「見送る / 確認する」）。通知列表按 今日 / 昨日 / 今週 分组（组名小字，不画线），行 = 圆形图标 · 标题 · 种类 Tag + 理由 · 右侧时间 + 未读点；电脑版悬停出的行内操作（準備を開く 等）手机上没有悬停 → 点一行开「通知の詳細」底部面板。电脑版右栏「通知の状態」放到列表之后：今日のプッシュ 3 / 5 用量条、静かな時間帯 开关、今週の内訳 改成分段条 + 4 档数字', ibxNotif()],
+  ['受信箱 · 通知の詳細（底部面板）', '入口：受信箱 › 通知 › 点一行。电脑版右栏「通知の詳細」→ 底部弹出面板：顶部 = 被操作对象（图标 + 通知标题），种类 / 理由 / この通知のもと 三行；底部三个按钮手机放不下一行 → 上排「1時間後 / 対応済みにする」两等分，下排推荐「面談の準備を開く」撑满（最靠拇指的位置）', ibxNotif('det')],
+  ['受信箱 · 種類（底部面板）', '入口：受信箱 › 通知 ›「種類：すべて ▾」。电脑版贴着按钮的下拉 → 底部弹出面板；单选，一行 44 高，选中 = 主色对勾 + 粗体；点选即关闭，不需要底部按钮（对标 iOS 选择面板）', ibxNotif('kind')],
+  ['受信箱 · 新用户（还没有对话）', '入口：注册后第一次点顶部受信箱。主数字 0、周柱全空；页签 0 / 0，工具行不显示（没有可搜的）。空列表 = 3 行淡色「サンプル」示例 + 一句 + 「名刺をスキャン / 人脈を開く」（电脑版右栏「メッセージが届く人」的说明和左栏空状态意思重复，合成一句）', ibxFresh()],
+  ['iOrbit · 会話中', '入口：底部「iOrbit」（高亮）。电脑版页签行（会话名 + ⌘K + 新しい会話）→ 页名下一行：会话名 + 开始时间 · 確認待ち 1，右侧「会話」列表图标 + ＋（⌘K 提示手机不放）。电脑版右栏会话列表 → 点「会話」图标进整页。对话卡照电脑版：你的问题 = 右侧浅主色气泡；回答 = 结论 → 「タスクに追加」附件卡（行 = 头像 + 任务 + 期限 · 追加 XS + ×；脚注一句单独占一行，按钮在下面靠右）→ 跟进草稿附件卡（按钮缩为 書き直す / コピー / 開く，收件人移到脚）→ 参照。输入条悬浮在底部胶囊上方（＋ / 输入 / 音声 / 質問する）；草稿卡已标「未送信」', ioChat()],
+  ['iOrbit · 新しい会話', '入口：iOrbit 上下文行的 ＋，或第一次进 iOrbit。主数字 = 今月 18 回，右侧本月额度条（用掉 18 · あと 82 回）。问候卡 = 问候 + 一句 + 输入框 + 4 个建议（电脑版横排按钮 → 手机竖排 44 高的问题行，整行可点）。「iOrbit ができること」四格 → 2×2 浅灰块。电脑版右栏会话列表 → 卡片只放 ピン留め / 今日，「すべて ›」进整页会话列表', ioHome(false)],
+  ['iOrbit · 会話一覧（整页）', '入口：iOrbit 上下文行的「会話」图标 / 新会话页「会話 › すべて」。电脑版右栏 → 二级列表整页（底栏高亮 iOrbit）：‹ iOrbit + 标题 +「＋ 新規」；全宽搜索；分组 ピン留め / 今日 / 今週 / それ以前（组名小字，不画线）；当前会话 = 主色浅底；行 44 高；长列表 =「もっと見る」+ 计数', ioList()],
+  ['iOrbit · 新用户（还没有会话）', '入口：注册后第一次点底部「iOrbit」。主数字 0、额度条空、あと 100 回；问候不带名字；会话卡 = 「まだ会話はありません」+ 一句（电脑版「左の入力欄から」→ 手机输入框在上方，改「上の入力欄から」）', ioHome(true)],
+];
+const render = () => {
+  document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => {
+    const clip = /底部面板/.test(t) ? ' mw-fix' : '';
+    return `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw${clip}" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2${clip}" data-theme="dark">${h}</div></div></div>`;
+  }).join('');
+  document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
+};
+render();
+}
+</script>
+</body>
+</html>

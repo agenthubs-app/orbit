@@ -2411,5 +2411,51 @@
  "戻る": {
   "zh": "返回",
   "en": "Back"
+ },
+ "プランをつくる": {
+  "zh": "继续制定计划",
+  "en": "Continue to plan",
+  "src": "product"
+ },
+ "プランがありません": {
+  "zh": "还没有计划",
+  "en": "No plan yet",
+  "src": "product"
+ },
+ "ここを直すと、提案・プラン・イベント評価が変わります。": {
+  "zh": "改这里，建议、计划和活动评估都会跟着变。",
+  "en": "Changes here update suggestions, plans and event ratings."
+ },
+ "おすすめの基準": {
+  "zh": "推荐依据",
+  "en": "Recommendation basis"
+ },
+ "プランに合わせる": {
+  "zh": "按计划",
+  "en": "Follow my Plan"
+ },
+ "「シリーズA で 3 億円を調達」の各 Step に必要な人": {
+  "zh": "「A 轮融资 3 亿日元」每个 Step 需要的人",
+  "en": "People each Step of \"Raise ¥300M in Series A\" needs"
+ },
+ "求めていることと業界": {
+  "zh": "在寻找 + 行业",
+  "en": "Looking for + industry"
+ },
+ "「求めていること」と相手の「提供できること」、業界が近い人": {
+  "zh": "你的「在寻找」与对方「能提供」相符、行业相近的人",
+  "en": "People whose \"I can offer\" matches your \"Looking for\", in nearby industries"
+ },
+ "資金調達 · 製造業の販路": {
+  "zh": "融资 · 制造业销路",
+  "en": "Fundraising · Manufacturing sales channels"
+ },
+ "登録時の目標 · プランはまだありません": {
+  "zh": "注册时的目标 · 还没有计划",
+  "en": "Goal from sign-up · No Plan yet"
+ },
+ "自分の Claude を Orbit につないだあと、何を見られて何を提案できるかはここにあります。": {
+  "zh": "把你自己的 Claude 接入 Orbit 后，它能看到什么、能提议什么，都在这里。",
+  "en": "Once your own Claude is connected to Orbit, this is what it can see and suggest."
  }
 }

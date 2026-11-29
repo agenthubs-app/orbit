@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="../../kit/tokens.css">
 <link rel="stylesheet" href="../../kit/ui.css">
 <script src="../../kit/kit.js?v=20261129c"></script>
-<script src="../../kit/ns.js?v=16"></script>
-<script src="../../kit/ns-check.js?v=31"></script>
-<link rel="stylesheet" href="../../kit/ns.css?v=91">
+<script src="../../kit/ns.js?v=17"></script>
+<script src="../../kit/ns-check.js?v=32"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=101">
 <!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
 <link rel="stylesheet" href="../../kit/ns-ext-network.css?v=5">
 <link rel="stylesheet" href="../../kit/ns-ext-auth.css?v=3aub">
@@ -32,12 +32,12 @@
   <div class="doc-head"><div>
     <div class="doc-kicker">Orbit · 2026-11-29 · 認証・オンボーディング・公開ページ · 页面 / 弹窗 / 全部状态 · 新风格（只用组件库 + ns-ext-auth.css）</div>
     <h1>登录前到第一份计划：每一屏只做一件事，资料必须填完，验证不拦人</h1>
-    <p>42 块画板，按「落地与认证 → 邮箱验证 → 三步引导 → はじめの 3 ステップ → サンプル表示 → 主催者公開ページ → ヘルプ / 404 / メンテナンス」排。文案全部照搬产品代码（auth-public/*、onboarding/*、start/*、copy/public.ts · host.ts · email-verification.ts · shell.ts、_demo/demo-mode-core.tsx）。旧画板 b1 / b7 只当内容清单；和现行代码冲突的地方一律按代码（见下方「和旧画板不同的地方」）。</p>
+    <p>38 块画板，按「落地与认证 → 邮箱验证 → 三步引导 → はじめの 2 ステップ → 主催者公開ページ → ヘルプ / 404 / メンテナンス」排。11-30 起没有示例模式：引导之外不拦人，新用户直接看各页真实空状态（SPEC 6.x 34、35）。文案全部照搬产品代码（auth-public/*、onboarding/*、start/*、copy/public.ts · host.ts · email-verification.ts · shell.ts）。旧画板 b1 / b7 只当内容清单；和现行代码冲突的地方一律按代码（见下方「和旧画板不同的地方」）。</p>
   </div></div>
   <div class="box">
     <h3>做了哪些决定（每条写对标）</h3>
     <ol>
-      <li><b>没有左栏的页面</b>：落地页、认证弹窗、邮件链接落地页、引导（/app/profile/onboarding）、主催者公開ページ、ヘルプ、未登录 404、メンテナンス 一律「顶栏 + 居中内容」，不放左栏——用户还没进到产品里（或正在被门禁挡着填资料），给导航只会让人以为能跳过。对标 Linear / Notion / Stripe 的登录与 onboarding：全屏、只有 Logo 和退出。<b>/app/start（はじめの 3 ステップ）和登录后的 404 在壳里</b>（代码 shell-routes：start 有壳、导航高亮 ホーム），所以画左栏 + 「‹ ホーム」。</li>
+      <li><b>没有左栏的页面</b>：落地页、认证弹窗、邮件链接落地页、引导（/app/profile/onboarding）、主催者公開ページ、ヘルプ、未登录 404、メンテナンス 一律「顶栏 + 居中内容」，不放左栏——用户还没进到产品里（或正在被门禁挡着填资料），给导航只会让人以为能跳过。对标 Linear / Notion / Stripe 的登录与 onboarding：全屏、只有 Logo 和退出。<b>/app/start（はじめの 2 ステップ）和登录后的 404 在壳里</b>（代码 shell-routes：start 有壳、导航高亮 ホーム），所以画左栏 + 「‹ ホーム」。</li>
       <li><b>认证 = 落地页上的弹窗（.mdl.s 440）</b>：代码就是 auth-modal 盖在落地页上，四个视图（ログイン / 新規登録 / 再設定 / 新しいパスワード）在同一个弹窗里换内容。头 = 标题 18 + 一句；身 = Google 整行 → 同意说明 → 分隔 → 邮箱 / 密码；脚 = 左「切换到另一屏」文字链接，右唯一主按钮。对标 Linear / Vercel 登录卡：第三方登录在上、邮箱在下，主按钮唯一。</li>
       <li><b>Google 用整行 SSO 行（新组件 .au-sso）</b>：和 Button M 同一家（白底细边 36 高），只是占满表单宽；Google 品牌规范要求标准彩色 G 标（16px，颜色只在这个小标上）。对标 Linear / Notion / Figma：第三方登录整行。<b>不画 Apple</b>（还没开通）。</li>
       <li><b>错误</b>：表单级错误（密码不对、限流）= 表单顶部 .bnr.bad 一行；字段级错误（格式、已注册、没勾同意）= 字段红框 + 下方 12 红字。对标 GitHub / Stripe 登录：总错误在上、字段错误贴字段。</li>
@@ -48,15 +48,15 @@
       <li><b>中途离开 → 再开</b>：因为资料门禁不放行，重新登录会直接回到离开的那一步（草稿自动保存）。旧画板的「おかえりなさい」弹窗 + 「あとで」作废，改成引导页顶部一条 .bnr「おかえりなさい · プロフィール設定が途中です（1 / 3 完了）」。对标 Notion / Stripe：未完成的 onboarding 直接续上，不弹窗问。</li>
       <li><b>多选标签（新组件 .au-tog）</b>：32 高白底细边，选中 = 主色 1.5px 边 + 主色浅底（和 .ocard.on、日程时间 chip 同一条选中规则）。目标 6 选 2 用 .ocard 大选项，右侧显示选择顺序 ①②（代码「選んだ順に優先します」）。AI 推出来的组标「AI 推定」Tag；名片读到的字段标「名刺から」Tag。</li>
       <li><b>AI 自己紹介 = AttachmentCard .att</b>（规范：AI 相关卡片一律 .att）：头 = 文体切换 + 直接编集；身 = 草稿正文；脚 = 用了哪些信息（「生年月日と連絡先は使っていません」）+ 「別の案をつくる · 残り n回」。生成中 = 骨架；失败 / 次数用完 = 横幅 + 自己写。</li>
-      <li><b>サンプル表示</b>：页头下一条 .bnr（Tag「サンプル」+ 一句 + 进度 ●●○ + たたむ / ガイドを続ける）；收起后变成页名右边的 XS 按钮「サンプル ⌄」（旧版是杏色药丸，改成小控件一家）；示例人名后挂 Tag「サンプル」；在示例里点写操作 → ConfirmDialog「これはサンプルです」。对标 Linear / Notion 的 demo workspace 横幅。</li>
       <li><b>主催者公開ページ</b>：顶栏（ログイン / Orbit をはじめる；已登录换成 Orbit を開く）→ 头卡（头像 72 + 主催者 + 名前 22 + 简介 + 三个数字 26 + 右侧「フォローする」）→ これからのイベント（三列活动卡，卡脚 共有 / 詳細・申込）→ 過去のイベント（两列行，超过 6 条出「すべて見る」）→ 页脚「このページは主催者が公開しています · 通報する」。空 / 少 / 多 三态。对标 Luma 的 calendar 页、Peatix グループページ、connpass グループ。</li>
       <li><b>ヘルプ</b>：代码里是「搜索 + よくある質問 + お問い合わせ（mailto）」，<b>没有联系表单</b>——旧画板的联系表单作废，只画「メールアプリを開く」；没配置邮箱时同一张卡写「準備中 · 今はこの画面から送信できません。」。对标 Linear / Notion Help：搜索在顶、FAQ 手风琴、联系方式在侧。</li>
       <li><b>落地页 Hero 的按钮组是唯一的左对齐</b>（跟着左侧文字列，次要在左、推荐在右，顺序仍守规矩）。对标 Linear / Notion / Vercel 首页：Hero CTA 贴着标题左对齐；其他所有按钮组都靠右。</li>
     </ol>
     <h3 style="margin-top:14px">和旧画板（b1 / b7）不同的地方（按现行代码）</h3>
     <ol>
-      <li>引导从五屏改成三步（名刺・基本情報 / 目標と強み / 自己紹介），「批量导入」不再是引导的一步——代码注明三步版不再打开导入（OnboardingImportHeader 只为旧链接保留）；导入他人名片放在 はじめの 3 ステップ 第 1 步「人脈を取り込む」。</li>
+      <li>引导从五屏改成三步（名刺・基本情報 / 目標と強み / 自己紹介），「批量导入」不再是引导的一步——代码注明三步版不再打开导入（OnboardingImportHeader 只为旧链接保留）；导入他人名片放在 はじめの 2 ステップ 的 人脈 步「人脈を取り込む」。</li>
       <li>「中途離開」不再有「あとで」，见上。</li>
+      <li>11-30：删除示例模式（サンプル表示 案内バー / たたんだあと / 保存しようとしたとき）；はじめの 3 ステップ → 2 ステップ（人脈を 3 人確認 / 最初のプラン（任意）），目標 注册时已必填，不再单独一步；两步不分先后、不上锁。</li>
       <li>联系表单 → mailto；公开主页 = 主催者公開ページ（/o/&lt;slug&gt;），个人没有公开主页。</li>
       <li>没有 Apple 登录；邮箱验证不挡任何操作。</li>
     </ol>
@@ -131,7 +131,7 @@ const landing = () => topLanding + `<section class="main3 au2-page"><div class="
     <div class="au2-evt"><span class="au2-k">イベント</span><h2 class="au2-h2">交流会の前に、会う人を決めておく。</h2><p class="au2-lede">申込者の情報からあなたに関係する人を数えて、会場では「次に話す人」を出します。終わったら、お礼までひと続き。</p></div>
     ${[[31558042, '12', '6', '日中創業交流会 Vol.5 · 東京', '投資家 4人 · あなたの業界の人 12人'], [19020778, '12', '11', 'CFO Night Tokyo vol.19', '投資家 9人 · 知り合い 1人']].map(([img, m, d, t, s]) => `<div class="card au2-ec"><div class="cv" style="background-image:url('${PX(img)}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span></div><div class="b"><b>${t}</b><span>${I('users')}${s}</span></div></div>`).join('')}
   </div>
-  <div class="card au2-end"><div><b>まずは名刺 10枚から。</b><span>無料 · 登録は1分。送信やログインを Orbit が代わりに行うことはありません。</span></div><span class="sp"></span><span class="btnS">${G}Google で続ける</span><span class="btnP">無料で始める</span></div>
+  <div class="card au2-end"><div><b>まずは名刺 10枚から。</b><span>無料 · 登録は1分</span></div><span class="sp"></span><span class="btnS">${G}Google で続ける</span><span class="btnP">無料で始める</span></div>
 </div></section>`;
 
 /* ---------- 认证弹窗 ---------- */
@@ -196,7 +196,7 @@ const step1 = (filled) => {
   <div class="au-obg"><div class="col">
     <div class="card au3-fc"><div class="ch"><b>基本情報</b><span>名刺を読み取ると、ほとんどの項目が自動で入ります。</span></div>
       ${F ? `<div class="au-drop done"><span class="nw2-ph au3-th"></span><div><b>名刺から 6 項目、AI の推定で 3 項目を入力しました</b><span>内容を確認して、違うところだけ直してください</span></div><span class="btn3">別の画像にする</span></div>`
-        : `<div class="au-drop"><span class="nw2-ph au3-th miss">${I('image')}</span><div><b>自分の名刺の画像で自動入力</b><span>ここにドロップ · JPG・PNG・HEIC · 画像は保存されません</span></div><span class="btn3">${I('mobile')}スマホで撮る（QR）</span><span class="btn3 p">ファイルを選ぶ</span></div>`}
+        : `<div class="au-drop"><span class="nw2-ph au3-th miss">${I('image')}</span><div><b>自分の名刺の画像で自動入力</b><span>ここにドロップ · JPG・PNG・HEIC</span></div><span class="btn3">${I('mobile')}スマホで撮る（QR）</span><span class="btn3 p">ファイルを選ぶ</span></div>`}
       <div class="au-form c3">
         ${fld('氏名', inp(F ? '佐藤 健一' : '', { err: !F }), { ...tag('card'), err: F ? '' : '氏名を入力してください' })}
         ${fld(F ? '会社' : '会社（任意）', inp(F ? '株式会社ミナトリンク' : '例）株式会社ミナトリンク', { ph: !F }), tag('card'))}
@@ -272,50 +272,27 @@ const step3 = (mode) => {
 const obLoading = vn() + topOnb(0) + `<section class="main3"><div class="au-ob"><div class="au-obg"><div class="col"><div class="card"><div class="au-bones"><span class="bone t"></span><span class="bone" style="width:62%"></span><span class="bone" style="height:56px"></span><span class="bone" style="height:36px"></span><span class="bone" style="height:36px"></span><span class="bone" style="height:36px"></span></div></div></div><div class="col"><div class="card"><div class="au-bones"><span class="bone t"></span><div class="au3-stage"><span class="bone c"></span><span class="bone" style="width:70%"></span><span class="bone" style="width:50%"></span></div></div></div></div></div></div></section>`;
 const qrM = ovl(mh('スマホで撮る', 'スマホで読み取り、同じアカウントでログインすると、そこで名刺を撮れます。') + `<div class="mb"><div class="au-qr">${QR}</div></div><div class="mf"><span class="sp"></span><span class="btn3">閉じる</span></div>`);
 
-/* ---------- はじめの 3 ステップ（/app/start，在壳里） ---------- */
-/* 11-29 夜：三张步骤卡 = 页签；内容卡的头 = 主色小标题「ステップ n · …」+ 一句 + 依据（同 hs3 摘要带）；图形 = 人脈 3 格 / 头像叠 / 全部完成的步骤卡 */
+/* ---------- はじめの 2 ステップ（/app/start，在壳里） ---------- */
+/* 11-30：目標 注册时已必填 → 只剩 人脈 / プラン 两步，不分先后、不上锁；两张步骤卡 = 页签；内容卡的头 = 主色小标题 + 一句 + 依据；图形 = 人脈 3 格 / 头像叠 / 全部完成的步骤卡 */
 const startFrame = (vs, step, card, done = []) => vn(vs) + side('home') + `<section class="main3"><div class="au-wrap w960"><span class="back">${I('left')}ホーム</span>
-  <div class="au-row"><h2>最初のプランまで、あと少し</h2><span class="sp"></span><span class="au-fine">はじめの 3 ステップ · ${done.length} / 3</span></div>
-  <p class="au-p au-sub2">この 3 ステップで、あなたのデータを使ったプランを始められます。</p>
-  ${step ? `<div class="au-steps">${[['人脈', done.includes(1) ? '3 人確認済み' : '1 人確認済み'], ['目標', done.includes(2) ? '設定済み' : step === 2 ? '進行中' : 'ステップ 1 の完了後に開きます'], ['プラン', done.includes(3) ? 'プラン完成' : step === 3 ? '進行中' : 'ステップ 2 の完了後に開きます']].map(([t, s], i) => { const n = i + 1, d = done.includes(n), lock = !d && n > step; return `<div class="au-step ${d ? 'done' : ''} ${n === step ? 'on' : ''}"><i>${d ? I('check') : n}</i><div><b>${t}</b><span>${lock ? I('lock') : ''}${s}</span></div></div>`; }).join('')}</div>` : ''}
+  <div class="au-row"><h2>はじめの 2 ステップ</h2><span class="sp"></span><span class="au-fine">${done.length} / 2 完了</span></div>
+  <p class="au-p au-sub2">どちらからでも始められます。</p>
+  ${step ? `<div class="au-steps" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['人脈', done.includes(1) ? '3 人確認済み' : '1 / 3 人'], ['プラン', done.includes(2) ? 'プラン完成' : '任意']].map(([t, s], i) => { const n = i + 1, d = done.includes(n); return `<div class="au-step ${d ? 'done' : ''} ${n === step ? 'on' : ''}"><span class="ill ${['stack', 'plan'][i]}${d ? ' done' : ''}"><i></i></span><div><b>${t}</b><span>${s}</span></div></div>`; }).join('')}</div>` : ''}
   ${card}</div></section>`;
 const stHd = (k, t, s, fig = '') => `<div class="au3-hd"><div class="say"><span class="k">${k}</span><b>${t}</b><span>${s}</span></div>${fig ? `<div class="fig">${fig}</div>` : ''}</div>`;
 const resumeCf = (btns) => `<div class="au-cf"><span class="nt">${I('clock')}途中で離れても、続きから再開できます</span><span class="sp"></span>${btns}</div>`;
-const startS1 = startFrame('', 1, `<div class="card">${stHd('ステップ 1 · 人脈', '人脈を 3 人確認しましょう', '人脈を追加し、3 人確認すると次へ進めます。')}
+const startS1 = startFrame('', 1, `<div class="card">${stHd('人脈', '人脈を 3 人確認しましょう', '名刺をスキャンするか、取り込んだ人を確認します。')}
   <div class="au-slots"><div class="au-slot"><span class="avM m">林</span><div><b>林 俊介</b><span>林電機工業 · 代表取締役</span></div><span class="ptag offer">確認済み</span></div><div class="au-slot empty">${I('plus')}<div><b>人脈 2</b></div></div><div class="au-slot empty">${I('plus')}<div><b>人脈 3</b></div></div></div>
   ${resumeCf(`<span class="btn3">${I('layers')}人脈を取り込む</span><span class="btn3 p">${I('scan')}名刺をスキャン</span>`)}</div>`);
-const startS2 = startFrame('sent', 2, `<div class="card">${stHd('ステップ 2 · 目標', '次に達成したいことは？', '登録時に書いた目標を引き継ぎました。必要なら具体的に書き直せます。')}
-  <div class="au-form">
-    ${fld('目標', `<div class="tarea focus">シリーズAで3億円を調達する。まずは製造業に強い VC 5 社と面談する。</div>`)}
-    ${fld('期限', `<div class="au-togs"><span class="au-tog">1 か月以内</span><span class="au-tog on">3 か月以内</span><span class="au-tog">1 年以内</span></div>`, { hint: '期限はあとから決められます' })}
-  </div>
-  ${resumeCf(`<span class="btn3 p">目標を保存して次へ</span>`)}</div>`, [1]);
 const PPL3 = [['林', '林 俊介'], ['森', '森田 恵'], ['山', '山口 大樹']];
-const startS3 = startFrame('limit', 3, `<div class="card">${stHd('ステップ 3 · プラン', '最初のプランをつくる', '目標に合うプランの種類を選んでください。', `<span class="au3-stk">${PPL3.map(([a]) => `<span class="avM">${a}</span>`).join('')}</span><span class="au3-who2"><span>プランに使う情報：目標 · 連絡先<br><b>${PPL3.map(([, n]) => n).join('、')}</b></span></span>`)}
-  <div class="au-goal"><div><span>保存済みの目標 · 変更できます</span><b>シリーズAで3億円を調達する。まずは製造業に強い VC 5 社と面談する。</b></div><span class="btn3 xs">${I('pen')}変更</span></div>
+const startS3 = startFrame('limit', 2, `<div class="card">${stHd('プラン', '最初のプランをつくる', '登録時の目標から、進め方を一緒に考えます。', `<span class="au3-stk">${PPL3.map(([a]) => `<span class="avM">${a}</span>`).join('')}</span><span class="au3-who2"><span>プランに使う情報：目標 · 連絡先<br><b>${PPL3.map(([, n]) => n).join('、')}</b></span></span>`)}
+  <div class="au-goal"><div><span>登録時の目標</span><b>シリーズAで3億円を調達する。まずは製造業に強い VC 5 社と面談する。</b></div></div>
   <div class="au-sect">プランの種類</div>
   <div class="au-goals c4">${[['wallet', '資金調達', 1], ['building', '新規顧客開拓'], ['user', '採用'], ['hand', '提携先探し']].map(([i, t, on]) => `<div class="ocard ${on ? 'on' : ''}">${I(i)}<div><b>${t}</b></div></div>`).join('')}</div>
   <div class="au-q au-mt"><span class="ptag goal">質問</span>目標と人脈をもとに、どのように進めればよいですか？</div>
-  ${resumeCf(`<span class="btn3 p">${I('sparkle')}プランをつくる</span>`)}</div>`, [1, 2]);
-const startDone = startFrame('', 4, sheet(mh('3 ステップ完了', '人脈とプランに、あなたのデータが反映されました。', { icon: 'check', tone: 'ok', noX: 1 }), '', `<span class="sp"></span><span class="btn3 p">${I('sparkle')}iOrbit へ</span>`, 'm'), [1, 2, 3]);
-const startErr = startFrame('', 0, sheet(mh('ガイドを読み込めません', '進捗を読み込めませんでした。変更は保存されていません。少し待ってから再試行してください。', { icon: 'refresh', tone: 'mut', noX: 1 }), '', `<span class="sp"></span><span class="btn3">iOrbit に戻る</span>`, 'm'));
-
-/* ---------- サンプル表示（ホーム，示例数据） ---------- */
-const SAMPLE = [['王', '王 硯', '北辰精工 · 購買部長'], ['佐', '佐藤 美咲', '丸和工業 · 情報システム課長'], ['林', '林 志遠', 'Cloudia · パートナー営業'], ['鈴', '鈴木 健', '丸和工業 · 情報システム部 部長']];
-const sampleHome = (bar) => side('home') + `<section class="main3">
-  <div class="top"><h2>おはようございます、佐藤さん</h2>${bar ? '' : `<span class="btn3 xs">サンプル${I('down')}</span>`}<span class="sp"></span></div>
-  ${bar ? `<div class="bnr"><span class="ptag ask">サンプル</span><span>ガイドを終えると、ここがあなた自身の今日の予定とプランになります。</span><span class="sub">進捗 1 / 3 · 次は目標を決める</span><span class="au-pips"><i class="on"></i><i></i><i></i></span><span class="sp"></span><span class="btn3 xs">たたむ</span><span class="btn3 xs p">ガイドを続ける${I('right')}</span></div>` : ''}
-  <div class="grid wide-r au-gt"><div class="col">
-    <div class="card"><div class="ch"><b>プラン</b><span class="ptag ask">サンプル</span><span class="sp"></span><a>すべて見る${I('right')}</a></div>
-      <p class="au-body">今期中に、日本の中小企業5社に AI 議事録をトライアルしてもらう。まずは東京から。</p>
-      <div class="au-prog au-mt"><span>Step <b>2 / 4</b></span><span class="au-bar"><i style="width:50%"></i></span></div></div>
-    <div class="card"><div class="ch"><b>人脈</b><span class="sp"></span><a>すべて見る${I('right')}</a></div>
-      ${SAMPLE.map(([a, n, c]) => `<div class="au-pr"><span class="avM m">${a}</span><div><b>${n}</b><span>${c}</span></div><span class="ptag ask">サンプル</span></div>`).join('')}</div>
-  </div><div class="col">
-    <div class="card nm2"><div class="ch"><b>今日の一手</b><span class="sp"></span></div><div class="tt">王 硯さんにトライアルの案内を送る</div><div class="rsn">${I('msg')}購買部長 · 北辰精工</div>
-      <div class="au-row au-mt"><span class="sp"></span><span class="btnS">あとで</span><span class="btnP">${I('pen')}下書きを開く</span></div></div>
-  </div></div></section>`;
-const sampleGuardM = ovl(mh('これはサンプルです', 'サンプル表示中は保存できません。') + `<div class="mb"><div class="au3-obj"><span class="avM">王</span><div><b>王 硯さんにトライアルの案内を送る</b><span>購買部長 · 北辰精工</span></div><span class="ptag ask">サンプル</span></div><p class="au-p">ガイドを続けて、あなたの名刺を取り込みますか？</p></div><div class="mf"><span class="sp"></span><span class="btn3">サンプルを見続ける</span><span class="btn3 p">ガイドを続ける（1 / 3）</span></div>`);
+  ${resumeCf(`<span class="btn3">あとで</span><span class="btn3 p">${I('sparkle')}プランをつくる</span>`)}</div>`, [1]);
+const startDone = startFrame('', 3, sheet(mh('2 ステップ完了', '人脈とプランに、あなたのデータが反映されました。', { icon: 'check', tone: 'ok', noX: 1 }), '', `<span class="sp"></span><span class="btn3 p">ホームへ</span>`, 'm'), [1, 2]);
+const startErr = startFrame('', 0, sheet(mh('ガイドを読み込めません', '進捗を読み込めませんでした。変更は保存されていません。少し待ってから再試行してください。', { icon: 'refresh', tone: 'mut', noX: 1 }), '', `<span class="sp"></span><span class="btn3">ホームへ戻る</span>`, 'm'));
 
 /* ---------- 主催者公開ページ（/o/<slug>） ---------- */
 /* 11-29 夜：头卡（头像 72 + 名前 22 + 简介 / 关键数字 18 竖线隔开 + 过去各回参加人数小柱 = OrganizerPublic 的 stats 与 past[].attended）；
@@ -390,21 +367,17 @@ const BOARDS = [
   ['', 'ステップ 3 · 生成中', '入口：进入第 3 步时自动生成。骨架 + 一行进度；主按钮旁说明要等（不禁用，点了也只提示）。手法：加载 = 与真实布局同形的骨架，右栏预览里自己紹介位置留虚线。', step3('gen'), FULL],
   ['', 'ステップ 3 · 生成できなかった / 回数切れ', '入口：第 3 步生成失败 / 次数用完。失败 = 横幅 + 再試行 + 直接写；次数用完时横幅换成「自己紹介の生成は3回までです。下に直接入力してください。」，没有再試行。手法：出错状态保持简单，预览留虚线。', step3('err'), FULL],
   ['', '中途離開 → 再ログインで続きから', '入口：引导没做完就离开，再登录时。资料门禁不放行：直接回到离开的那一步，草稿都在；顶部一条「おかえりなさい…（1 / 3 完了）」代替旧的弹窗。提醒条为「再送する」状态。手法：同 ステップ 2（分区 + 实时预览）。', step2(true), FULL],
-  ['D はじめの 3 ステップ（/app/start · 在壳里）', 'ステップ 1 · 人脈を 3 人確認', '入口：引导完成后自动进入；之后从 サンプル 案内バー「ガイドを続ける」。导航高亮 ホーム。三张步骤卡可点，未解锁的写清「ステップ 1 の完了後に開きます」。三格 = 已确认的人 / 空位；主按钮 名刺をスキャン，次要 人脈を取り込む。手法：步骤卡 = 页签，内容卡开头一条摘要头（主色「ステップ 1 · 人脈」+ 一句 + 依据）；人脈 3 格是图形锚点（去掉了重复「1 / 3」的进度条）。', startS1, { cls: 'au-vnf norail' }],
-  ['', 'ステップ 2 · 目標', '入口：はじめの 3 ステップ › 第 2 张步骤卡。带入注册时写的目标；期限三选一（可不选）。提醒条：已送。手法：同上的摘要头；步骤卡（已完成的打勾）是这页的图形锚点。', startS2, { cls: 'au-vnf norail' }],
-  ['', 'ステップ 3 · 最初のプラン', '入口：はじめの 3 ステップ › 第 3 张步骤卡。目标可再改；プランの種類 已按目标选好；点「プランをつくる」把问题交给 iOrbit。提醒条：今天发送已到上限。手法：摘要头右侧 = 头像叠 + 会读哪些数据（目標 · 3 人の連絡先）。', startS3, { cls: 'au-vnf norail' }],
-  ['', '3 ステップ完了', '入口：第 3 步「プランをつくる」完成后。一张卡 + 「iOrbit へ」。手法：三张步骤卡全部打勾留在上面当图形，下面一张状态卡。', startDone, { cls: 'au-vnf norail', h: 560 }],
-  ['', 'ガイドを読み込めません', '入口：打开はじめの 3 ステップ时进度读取失败。不猜进度，只给回 iOrbit 的出口。手法：出错状态保持简单。', startErr, { cls: 'au-vnf norail', h: 560 }],
-  ['E サンプル表示', 'サンプル表示 · 案内バー', '入口：3 步完成前进入 ホーム / 人脈 / iOrbit 时自动出现。页名下一条横幅（Tag サンプル + 一句 + 进度 ●○○ + たたむ / ガイドを続ける）；示例人名后挂 Tag「サンプル」。手法：沿用首页一级页的主次布局，不另加。', sampleHome(true), { cls: 'norail' }],
-  ['', 'サンプル表示 · たたんだあと', '入口：案内バー「たたむ」。横幅消失，页名右边留一个 XS 按钮「サンプル ⌄」，点它把横幅放回来。手法：同上。', sampleHome(false), { cls: 'norail' }],
-  ['', 'サンプル表示 · 保存しようとしたとき', '入口：示例数据里点任何写操作（下書きを開く、保存…）。ConfirmDialog。手法：弹窗顶部放对象预览 = 刚才点的那条示例（头像 + 今日の一手 + Tag サンプル）。', sampleHome(false) + sampleGuardM, { cls: 'norail' }],
-  ['F 主催者公開ページ（/o/<slug>）', '公開ページ · 多い（未ログイン）', '入口：イベント詳細 › 主催 行「主催者ページ ›」/ 别人分享的链接。任何人可看。手法：头卡（头像 72 + 名前 22 + 简介 / 关键数字 18 竖线隔开 + 最近各回参加人数小柱，数据 = stats 与 past[].attended）；これからのイベント 分主次（最近一场大卡 + 其余小卡）；过去活动两列，「すべて見る」不再重复 18 这个数。', orgPage('many'), FULL],
+  ['D はじめの 2 ステップ（/app/start · 在壳里）', 'ステップ · 人脈を 3 人確認', '入口：ホーム 第 2 位横条「はじめの 2 ステップ」/ 头像菜单。11-30 起不拦人：不做也能用所有页面（各页显示真实空状态），没有示例模式。目標 注册时已必填 → 只剩 人脈 / プラン 两步，不分先后、不上锁。导航高亮 ホーム。两张步骤卡可点（状态写「1 / 3 人」「任意」）；三格 = 已确认的人 / 空位；主按钮 名刺をスキャン，次要 人脈を取り込む。手法：步骤卡 = 页签，内容卡开头一条摘要头（主色「人脈」+ 一句 + 依据）；人脈 3 格是图形锚点。', startS1, { cls: 'au-vnf norail' }],
+  ['', 'ステップ · 最初のプラン（任意）', '入口：はじめの 2 ステップ › プラン 卡（先做哪步都行）。带入注册时的目标（只读「登録時の目標」，要改去 プロフィール）；プランの種類 已按目标选好；脚 = あとで / プランをつくる（把问题交给 iOrbit）。提醒条：今天发送已到上限。不做 プラン 时各页按「目標 + 供需 + 業界」推荐人（SPEC 6.x 34）。手法：摘要头右侧 = 头像叠 + 会读哪些数据（目標 · 3 人の連絡先）。', startS3, { cls: 'au-vnf norail' }],
+  ['', '2 ステップ完了', '入口：两步都做完。一张卡 + 「ホームへ」；首页横条显示「完了」一天后消失。手法：两张步骤卡全部打勾留在上面当图形，下面一张状态卡。', startDone, { cls: 'au-vnf norail', h: 560 }],
+  ['', 'ガイドを読み込めません', '入口：打开はじめの 2 ステップ时进度读取失败。不猜进度，只给回 ホーム 的出口。手法：出错状态保持简单。', startErr, { cls: 'au-vnf norail', h: 560 }],
+  ['E 主催者公開ページ（/o/<slug>）', '公開ページ · 多い（未ログイン）', '入口：イベント詳細 › 主催 行「主催者ページ ›」/ 别人分享的链接。任何人可看。手法：头卡（头像 72 + 名前 22 + 简介 / 关键数字 18 竖线隔开 + 最近各回参加人数小柱，数据 = stats 与 past[].attended）；これからのイベント 分主次（最近一场大卡 + 其余小卡）；过去活动两列，「すべて見る」不再重复 18 这个数。', orgPage('many'), FULL],
   ['', '公開ページ · 少ない（ログイン済み・フォロー中）', '入口：同上（已登录）。顶栏只剩「Orbit を開く」；关注后按钮变「フォロー中」（白底细边，再点取消）。手法：同上；只有一场时大卡占满一行。', orgPage('few', true), FULL],
   ['', '公開ページ · 空（イベントなし）', '入口：同上（新主办方）。一行说明 + 两条虚线占位告诉访客以后会出现什么；没有过去活动就不画该区，小柱位置写「開催するとここに表示されます」。代码里空卡还有「フォローしてお知らせを受け取る」，和头卡「フォローする」同一件事，删掉。手法：空 = 示例占位行。', orgPage('empty'), FULL],
   ['', 'フォローするにはログイン', '入口：公開ページ（未登录）›「フォローする」。弹窗选 Google / メール；登录回来自动关注一次。手法：弹窗顶部放对象预览 = 要关注的主催者（头像 + 名前 + 公開ページ URL）。', orgPage('many') + followLoginM, FULL],
   ['', 'このページを通報する', '入口：公開ページ › 页脚「通報する」。复制 URL 交给运营（还没有站内表单）。手法：对象预览 = 被通报的主催者页面。', orgPage('many') + reportM, FULL],
   ['', '公開ページが見つからない', '入口：打开不存在 / 非公开的主催者链接。手法：出错状态保持简单。', orgMissing, FULLs],
-  ['G ヘルプ · 404 · メンテナンス', 'ヘルプセンター', '入口：ランディング › 顶栏「ヘルプ」/ 設定 › 左列最后「ヘルプ」。/help：搜索 + よくある質問（手风琴，第一条展开）+ お問い合わせ（mailto）；已登录时右上换成「設定へ」。手法：FAQ 每条前一个话题图标（送信 / 連携 / 名刺）做图形锚点；产品只有 3 条 FAQ、没有分类和计数，不另造。', helpPage(''), { cls: 'au-full', h: 600 }],
+  ['F ヘルプ · 404 · メンテナンス', 'ヘルプセンター', '入口：ランディング › 顶栏「ヘルプ」/ 設定 › 左列最后「ヘルプ」。/help：搜索 + よくある質問（手风琴，第一条展开）+ お問い合わせ（mailto）；已登录时右上换成「設定へ」。手法：FAQ 每条前一个话题图标（送信 / 連携 / 名刺）做图形锚点；产品只有 3 条 FAQ、没有分类和计数，不另造。', helpPage(''), { cls: 'au-full', h: 600 }],
   ['', 'ヘルプ · 該当なし', '入口：ヘルプセンター 搜索无结果。一句 + 换词建议；联系卡同时示意「联系邮箱未配置」时的样子（準備中）。手法：空结果保持简单。', helpPage('請求書'), { cls: 'au-full', h: 600 }],
   ['', '404 · ログイン中', '入口：登录后打开不存在的地址。在壳里（左栏无高亮），中间一张卡。手法：出错状态保持简单。', nf(true), { cls: 'norail', h: 560 }],
   ['', '404 · 未ログイン', '入口：未登录打开不存在的地址。公开顶栏 + 同一张卡。手法：出错状态保持简单。', nf(false), FULLs],

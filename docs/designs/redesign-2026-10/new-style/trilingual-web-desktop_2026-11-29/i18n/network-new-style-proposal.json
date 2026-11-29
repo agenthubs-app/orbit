@@ -683,5 +683,44 @@
  "表示": {
   "zh": "显示",
   "en": "Show"
+ },
+ "求めている": {
+  "zh": "在找",
+  "en": "Looking for",
+  "src": "product"
+ },
+ "投資家": {
+  "zh": "投资人",
+  "en": "investor",
+  "src": "product"
+ },
+ "見込み顧客": {
+  "zh": "潜在客户",
+  "en": "Potential customers",
+  "src": "product"
+ },
+ "投資家 · シード〜シリーズA の SaaS に投資": {
+  "zh": "投资人 · 投种子到 A 轮 SaaS",
+  "en": "Investor · Seed to Series A SaaS"
+ },
+ "提供できる": {
+  "zh": "我能提供",
+  "en": "You can offer"
+ },
+ "販路を探している · あなたの「日本市場のネットワーク」": {
+  "zh": "在找销路 · 你的「日本市场人脉」",
+  "en": "Looking for sales channels · your \"Japan market network\""
+ },
+ "投資家 · シリーズA の SaaS に投資": {
+  "zh": "投资人 · 投 A 轮 SaaS",
+  "en": "Investor · Series A SaaS"
+ },
+ "あなたが求めている人 · 登録時の「求めていること」": {
+  "zh": "你在寻找的人 · 注册时的「在寻找」",
+  "en": "People you're looking for · \"Looking for\" from sign-up"
+ },
+ "投資家は 74 人。見込み顧客（製造業の購買担当）は 1 人だけ。あなたの「日本市場のネットワーク」を探している人は 12 人。": {
+  "zh": "投资人 74 人。潜在客户（制造业采购负责人）只有 1 人。在找你「日本市场人脉」的有 12 人。",
+  "en": "74 investors. Just 1 prospect (manufacturing buyer). 12 people are looking for your \"Japan market network\"."
  }
 }

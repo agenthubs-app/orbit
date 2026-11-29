@@ -2011,5 +2011,58 @@
  "12月2日 06:00（日本時間）": {
   "zh": "12/2 06:00（日本时间）",
   "en": "12/2 06:00 (JST)"
+ },
+ "任意": {
+  "zh": "选填",
+  "en": "Optional",
+  "src": "product"
+ },
+ "無料 · 登録は1分": {
+  "zh": "免费 · 注册只需 1 分钟",
+  "en": "Free · 1 minute to sign up"
+ },
+ "ここにドロップ · JPG・PNG・HEIC": {
+  "zh": "拖到这里 · JPG・PNG・HEIC",
+  "en": "Drop here · JPG・PNG・HEIC"
+ },
+ "はじめの 2 ステップ": {
+  "zh": "开始的 2 步",
+  "en": "Getting started · 2 steps"
+ },
+ "0 / 2 完了": {
+  "zh": "已完成 0 / 2",
+  "en": "0 / 2 done"
+ },
+ "どちらからでも始められます。": {
+  "zh": "先做哪一步都可以。",
+  "en": "Start with either one."
+ },
+ "1 / 3 人": {
+  "zh": "1 / 3 人",
+  "en": "1 / 3 people"
+ },
+ "名刺をスキャンするか、取り込んだ人を確認します。": {
+  "zh": "扫描名片，或确认已导入的人。",
+  "en": "Scan cards, or confirm people you imported."
+ },
+ "1 / 2 完了": {
+  "zh": "已完成 1 / 2",
+  "en": "1 / 2 done"
+ },
+ "登録時の目標から、進め方を一緒に考えます。": {
+  "zh": "从注册时填写的目标出发，一起想怎么推进。",
+  "en": "We'll work out the steps from the goal you set at sign-up."
+ },
+ "登録時の目標": {
+  "zh": "注册时的目标",
+  "en": "Goal from sign-up"
+ },
+ "2 / 2 完了": {
+  "zh": "已完成 2 / 2",
+  "en": "2 / 2 done"
+ },
+ "2 ステップ完了": {
+  "zh": "2 步已完成",
+  "en": "Both steps done"
  }
 }

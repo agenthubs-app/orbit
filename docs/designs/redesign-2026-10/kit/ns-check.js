@@ -10,6 +10,39 @@
   function checkFrame(m) {
     const out = [];
     const add = (rule, el, detail) => out.push({ rule, el: el ? label(el) : '', detail });
+    if (m.classList.contains('mw')) { // 手机画框（ns-mobile.css）：字重、横向溢出、文字截断、可点区域
+      const FW = m.getBoundingClientRect();
+      m.querySelectorAll('*').forEach((el) => {
+        if (el.closest('svg') || !visible(el) || el.closest('.mw-hs, .mw-tabs, .mw-chips, .mw-sb')) return;
+        const r = R(el); if (r.right > FW.right + 1 || r.left < FW.left - 1) { if (!el.closest('.mw-ovl')) add('横向溢出', el, `超出手机画框 ${Math.round(r.right - FW.right)}px`); }
+        const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()); if (!own) return;
+        const g = getComputedStyle(el); const fw = parseInt(g.fontWeight, 10);
+        if (fw !== 400 && fw !== 600 && !el.closest('.avM')) add('字重', el, String(fw));
+        // 字号 5 档（11-30 用户：字号杂乱）：40 / 22 / 18 / 14 / 12；头像字、名片实物、插图是图形，例外
+        const fs = Math.round(parseFloat(g.fontSize));
+        if (![40, 22, 18, 14, 12].includes(fs) && !el.closest('.avM, .mw-paper, .mw-mei2, .ill, .mw-sb, .ns-lang')) add('字号', el, `${fs}px 不在 40 / 22 / 18 / 14 / 12`);
+        if (el.scrollWidth > el.clientWidth + 1 && g.overflow !== 'visible' && g.textOverflow !== 'ellipsis') add('溢出', el, `${el.scrollWidth} > ${el.clientWidth}`);
+      });
+      m.querySelectorAll('.mw-sheet .chipS, .mw-sheet .btnP, .mw-sheet .btnS, .mw-tab a, .mw-tool .ib3').forEach((el) => { if (visible(el) && R(el).height < 32) add('可点区域', el, `手机可点区域应 ≥ 32，实际 ${Math.round(R(el).height)}`); });
+      // 阴影层级（11-30 用户：「有的有有的没有」）：贴在页面底色上的面 = 一级面，必须有外投影；卡片里面的块不许有外投影。按钮 / 输入框 / chip 不算面。
+      const pageBg = getComputedStyle(m).backgroundColor; const dark = m.dataset.theme === 'dark';
+      const bgOf = (el) => { while (el && el !== m) { const c = getComputedStyle(el).backgroundColor; if (c !== 'rgba(0, 0, 0, 0)') return [c, el]; el = el.parentElement; } return [pageBg, m]; };
+      const outer = (sh) => sh !== 'none' && sh.split(/,(?![^(]*\))/).some((s) => !/inset/.test(s) && !/(^|\s)0px 0px 0px/.test(s.replace(/rgba?\([^)]*\)|oklab\([^)]*\)|color-mix\(.*\)/g, '').trim()));
+      // 不算「面」的东西：控件；对话气泡（消息串里的一切）；输入框类（搜索框、输入条、⌘K 查询框）；拖放目标 / 占位（11-30 v34）
+      const notSurface = '.btn3, .btnP, .btnS, .ib3, .inp, .tarea, .sel, .chipS, .chip3, .mw-chip, .seg3, .pill, .avM, .ill, .ptag, .ns-lang, .mw-tab, .mw-sb, .mw-top, input, textarea'
+        + ', .msgs, .mw-msgs, .bb, .bub, [class*="-bb"], [class*="-msgs"]'
+        + ', .lsrch, .srch, .cmpz, .mw-cmp, .mw-ask, .askbox, [class*="-cmp"], [class*="-q2"], [class*="-qb"] .q, .mwi-in'
+        + ', .mw-slot, [class*="-slot"]';
+      m.querySelectorAll('*').forEach((el) => {
+        if (!visible(el) || el.closest('svg, .mw-sheet, .mw-tab, .mw-ovl, .ovl, .tst, .ns-lang') || el.matches(notSurface) || el.closest(notSurface)) return;
+        const g = getComputedStyle(el); if (g.backgroundColor === 'rgba(0, 0, 0, 0)' || g.backgroundColor === pageBg) return;
+        const r = R(el); if (r.width < 90 || r.height < 40 || parseFloat(g.borderTopLeftRadius) < 8) return;
+        const [pbg, host] = bgOf(el.parentElement);
+        if (host === m || pbg === pageBg) { if (!dark && !outer(g.boxShadow)) add('阴影', el, '贴在页面底色上的面要有卡片投影（var(--sh-card)）；深色靠底色分层不画投影'); }
+        else if (outer(g.boxShadow) && !el.closest('.mw-paper')) add('阴影', el, '卡片里面的块不要外投影，用浅灰底或细线');
+      });
+      return out;
+    }
     const main = m.querySelector('.main3'); if (!main) return out;
     const T = R(m).top;
     const isHome = !!main.querySelector(':scope > .card.kpis');

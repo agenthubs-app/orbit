@@ -113,7 +113,7 @@ NS.meta = (lead, label, sub, tone = '') => `<div class="tc mcell"><span class="l
 
 /* 11-29 午 · 补图标：smartphone（スマホ / App 用；电话号码才用 phone） */
 (function () {
-  const X = { mobile: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>' };
+  const X = { mobile: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>', copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>' };
   const base = window.ic;
   if (base) window.ic = (n, cls = '') => (X[n] ? `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${X[n]}</svg>` : base(n, cls));
 })();

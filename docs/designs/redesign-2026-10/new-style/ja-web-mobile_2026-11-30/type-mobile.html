@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文字规范 · 手机（Web 390 · 字号 / 字重 / 颜色）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=17"></script>
+<script src="../../kit/ns-check.js?v=35"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=101">
+<link rel="stylesheet" href="../../kit/ns-mobile.css?v=88">
+<style>
+  .doc { min-width: 1180px; }
+  .box { background: var(--surface); border-radius: 22px; padding: 20px 22px; font-size: 13px; line-height: 1.75; color: var(--ink-2); max-width: 1180px; margin-bottom: 18px; }
+  .box h3 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+  .box b { color: var(--ink); }
+  .box ol { padding-left: 18px; display: grid; gap: 6px; }
+  .box code { font: 400 12px ui-monospace, Menlo, monospace; color: var(--ink); }
+  /* 宽画框：同一个 .m3.mw 环境（ns-mobile.css 的规则都生效），只是放宽成一张表 */
+  html .m3.mw.tyw { width: 1180px; min-height: 0; border-radius: 22px; padding: 16px; margin-bottom: 18px; }
+  .tyw .card { padding: 4px 16px; }
+  .tyw table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .tyw td { padding: 12px 8px; vertical-align: middle; font-size: 12px; line-height: 18px; color: var(--ink-2); font-weight: 400; }
+  .tyw tr + tr td { box-shadow: inset 0 1px 0 var(--line); }
+  .tyw td.k { width: 120px; color: var(--ink); font-weight: 600; }
+  .tyw td.ex { width: 330px; font-size: 14px; line-height: 20px; color: var(--ink); }
+  .tyw td.sp { width: 170px; font-family: var(--num); color: var(--ink); }
+  .tyw td.use { width: 260px; }
+  .tyw td.ex > * { max-width: 320px; }
+  .tyw .ex .mw-top { min-height: 0; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-30 · 新风格 · Web 手机端（390）· 文字规范（所有手机页照这张用）</div>
+    <h1>文字规范 · 手机：和电脑版同一套字号，多了「18 = 手机标题」这一档的用法</h1>
+    <p>字体：Inter（英文、数字，等宽数字）+ Noto Sans JP / SC。<b>字号只有 40 / 22 / 18 / 14 / 12（11-30 起手机去掉 26 和 13，检查器自动查）；字重只有 400 / 600；文字颜色只有 ink（要读的）/ ink-2（辅助的）</b>，加主色。和 <a href="../ja-web-desktop_2026-11-29/type-system-new-style.html">电脑版文字规范</a> 完全同一套令牌；下表「实测」一栏由页面脚本直接读 <code>kit/ns-mobile.css</code> 渲染后的值（改组件这里自动变）。</p>
+  </div></div>
+
+  <div class="box">
+    <h3>规则（和电脑版一样的不再重复，只写手机上的用法和差别）</h3>
+    <ol>
+      <li><b>18 在手机上是「这一屏的标题」</b>：二级顶栏标题、底部面板标题、完成标题、提案结论、流程页每一步的问题都用 18 / 600。电脑版 18 只用在弹窗标题；手机没有弹窗，所以这一档用得多。</li>
+      <li><b>22 只给页名和对象名</b>：一级页页名、二级页头卡里的人名 / 活动名。名片实物上的名字 26（字间距加宽）是唯一的「实物」例外。</li>
+      <li><b>一块卡里最多三档字</b>（11-30 用户：字号混在一起要多花时间读）：标题 / 名字（22 或 14·600）、正文 14、次要 12。同一行不混字重；不再在头卡里堆「小图标 + 12 字」的事实行——那些信息放进它该在的卡（プロフィール / やりとり / つながり方）。选项 chip、页签都是 12。</li>
+      <li><b>数字</b>：每屏一个 40 的主数字（主数字卡）；三格小卡 22；卡内统计 18；其余数字跟正文同档但用 Inter 等宽数字 + 600。</li>
+      <li><b>一张卡里两级就够</b>：14 / 600 标题 → 12 / 400 小字；只有独立段落（长文、草稿、摘要带的结论）用 14 / 400 正文。</li>
+      <li><b>加粗只给名字、数字和能点的东西</b>（同电脑版）；一行最多一处粗体；逾期 / 要处理 = 深色 600 +「期限切れ」，不用红。</li>
+      <li><b>ink-3 不用于要读的文字</b>：只用于输入框占位、坐标刻度、行尾 › 这类「不读也行」的东西。</li>
+    </ol>
+  </div>
+
+  <div class="m3 norail refined f1 mw tyw" data-theme="light" id="tl"></div>
+  <div class="m3 norail refined f1 mw tyw dkB dkB2" data-theme="dark" id="td"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+/* [名称, 例子（真实组件）, 要测的元素, 用在哪里, 和电脑版的差别] */
+const rows = [
+  ['主数字', `<div class="mw-hero" style="display:block"><div class="v"><b>286<small>人</small></b></div></div>`, '.v b', '主数字卡 .mw-hero（每屏一个）· 卡内主数 .mw-big', '电脑版放在页头 r2；手机放进主数字卡'],
+  ['次数字', `<div class="mw-mini" style="display:block"><div style="box-shadow:none;background:none;padding:0"><b>18<small>人</small></b></div></div>`, 'b', '三格小卡 .mw-mini', '电脑版首页 KPI 26 → 手机三格 22'],
+  ['页名 · 对象名', `<div class="mw-top"><h2>人脈</h2></div>`, 'h2', '一级页 .mw-top · 二级页头卡 .mw-hd h3 · 封面头卡 h2', '同电脑版'],
+  ['屏标题', `<div class="mw-sheet" style="position:static;padding:0;background:none"><div class="sh"><b>絞り込み</b></div></div>`, '.sh b', '二级顶栏 .mw-nav .t b · 底部面板 .sh b · 完成 .mw-done b · 提案结论 .mw-nudge h4 · 流程问题 .mw-hello b', '电脑版只用于弹窗标题；手机是每屏的标题'],
+  ['卡内统计 · 日期', `<div class="mw-nums" style="--n:2;margin:0"><div><span>参加</span><b>48<small>人</small></b></div><div><span>最終接点</span><b>6/21</b></div></div>`, 'b', '数字条 .mw-nums · 日期块 .dtc b · 图例计数 .mw-leg b', '同电脑版日期数字'],
+  ['标题', `<div class="mw-row" style="min-height:0;padding:0;border:0;grid-template-columns:minmax(0,1fr)"><div class="m"><b>伊藤 直子</b></div></div>`, '.m b', '卡片标题 · 区块标题 .mw-sec b · 列表行 .mw-row b · 对象 .mw-obj b · 导航行 .mw-li b', '同电脑版'],
+  ['正文', `<div class="mw-md">先日はありがとうございました。お話しした製造業の販路の件…</div>`, '', '长文 .mw-md · 草稿 .mw-draft · 摘要带结论 .mw-band p · 段落 .mw-p', '同电脑版'],
+  ['控件文字', `<div style="display:flex;gap:6px"><span class="btnS">あとで</span><span class="btnP">参加する</span></div>`, '.btnP', '按钮 M / 底部操作条按钮 · 页签 .seg3 · 选项 .mw-chip（选中 600）', '电脑版按钮 M 34 高 → 手机 36，底部条 / 面板 40'],
+  ['输入', `<span class="inp" style="width:280px">青葉ベンチャーズ</span>`, '', '输入 .inp / .sel / .tarea · 输入条 .mw-cmp .ta（占位 ink-3）', '同电脑版；表单 .mw-form 里 40 高'],
+  ['小字', `<div class="mw-row" style="min-height:0;padding:0;border:0;grid-template-columns:minmax(0,1fr)"><div class="m"><div class="s"><span>ハルモニア · 事業開発 · 3日前</span></div></div></div>`, '.s', '副行、说明 .mw-note、单位、时间、表单标签、区块标题的数量', '同电脑版'],
+  ['小按钮', `<span class="btn3 xs">${I('scan')}スキャン</span>`, '', '按钮 XS（卡片标题行、列表行、空状态一行）', '同电脑版（24 高）'],
+  ['标签', `<div class="mw-row" style="min-height:0;padding:0;border:0;grid-template-columns:minmax(0,1fr)"><div class="m"><div class="s"><span class="ptag goal">プラン</span></div></div></div>`, '.ptag', '要点 Tag（列表行、头卡、预览卡）', '同电脑版（20 高；ns.css 统一，手机不再单独改小）'],
+  ['眉标 · 状态', `<div style="display:flex;gap:12px;align-items:center"><span class="mw-k">機会</span><span class="mw-st acc">受付中</span><span class="mw-st k">期限切れ</span></div>`, '.mw-k', '眉标 .mw-k（主色）· 状态 .mw-st.acc / .k（深色 600 = 要处理）', '手机新增眉标（电脑版放在卡片标题里）'],
+  ['分组小标题', `<div class="mw-grp" style="padding:0">今日<em>3</em></div>`, '', '列表分组 .mw-grp（.hot = 深色）', '电脑版没有（列表用表头）'],
+  ['清单', `<div class="mw-chk"><div class="d"><i>${I('check')}</i><span>自己紹介を書く</span></div><div><i></i><span>「求めていること」を書く</span></div></div>`, 'div:not(.d) > span', '卡内清单 .mw-chk（完成 / 等待 = ink-2）', '同电脑版'],
+  ['底部页签', `<nav class="mw-tab" style="position:static;width:330px"><a class="on">${I('home')}ホーム</a><a>${I('users')}人脈</a><a>${I('sparkle')}iOrbit</a><a>${I('calendar')}イベント</a><a>${I('task')}Task</a></nav>`, 'a:not(.on)', '导航胶囊 .mw-tab（选中 600 主色）', '手机独有'],
+  ['坐标 · 占位', `<div class="mw-axis" style="width:300px"><span>12月</span><span>毎月の追加</span><span>11月</span></div>`, 'span', '迷你柱坐标 .mw-axis · 输入占位 · 行尾 ›', 'ink-3 只用于「不读也行」的东西'],
+];
+const html = `<div class="card"><table>${rows.map(([k, ex, sel, use, diff], i) => `<tr data-i="${i}" data-sel="${sel}"><td class="k">${k}</td><td class="ex">${ex}</td><td class="sp"></td><td class="use">${use}</td><td>${diff}</td></tr>`).join('')}</table></div>`;
+['tl', 'td'].forEach((id) => {
+  const f = document.getElementById(id); f.innerHTML = html;
+  /* 实测：读渲染后的字号 / 行高 / 字重 / 颜色，颜色换回令牌名 */
+  const probe = (v) => { const s = document.createElement('span'); s.style.color = `var(${v})`; f.appendChild(s); const c = getComputedStyle(s).color; s.remove(); return c; };
+  const names = [['--ink', 'ink'], ['--ink-2', 'ink-2'], ['--ink-3', 'ink-3'], ['--acc-ink', '主色字'], ['--acc', '主色'], ['--d0', '深底色']].map(([v, n]) => [probe(v), n]);
+  const fill = () => f.querySelectorAll('tr').forEach((tr) => {
+    const ex = tr.querySelector('.ex'), sel = tr.dataset.sel; const el = sel ? ex.querySelector(sel) : ex.firstElementChild; if (!el) return;
+    const g = getComputedStyle(el); const c = (names.find(([v]) => v === g.color) || [0, g.color.startsWith('rgb(255, 255, 255') ? '白' : '其他'])[1];
+    const lh = g.lineHeight === 'normal' ? '' : '/' + Math.round(parseFloat(g.lineHeight));
+    const h = ['btnP', 'btn3', 'ptag', 'inp'].some((k) => el.classList.contains(k)) ? ` · ${Math.round(el.getBoundingClientRect().height)} 高` : '';
+    tr.querySelector('.sp').textContent = `${Math.round(parseFloat(g.fontSize))}${lh} · ${g.fontWeight} · ${c}${h}`;
+  });
+  fill(); window.addEventListener('load', () => setTimeout(fill, 300));
+});
+}
+</script>
+</body>
+</html>

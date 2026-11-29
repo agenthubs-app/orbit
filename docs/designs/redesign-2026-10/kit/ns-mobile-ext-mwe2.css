@@ -1,0 +1,20 @@
+/* ===== mwe2-：イベント詳細系（events-detail-mobile.html）· 11-30 · 只在 .m3.mw 内生效 =====
+   11-30 迁到 v16 手机组件库，v17 清理：URL 行 → .mw-inb，卡片按下态 → .card.prs，都已收进 kit/ns-mobile.css。
+   这里只剩本页独有的两个业务图形。阴影两层：圆桌在卡里不画外投影；海报贴页面底色 = 一级面（浅 --sh-card、深不画）。 */
+
+/* 圆桌示意（今日のレポート / 会場モード：中间桌号 + 主题，四周同席者头像） */
+html .m3.mw .mwe2-rt { position: relative; width: 196px; height: 196px; margin: 4px auto 10px; }
+html .m3.mw .mwe2-rt .c { position: absolute; inset: 32px; border-radius: 50%; display: grid; place-content: center; justify-items: center; background: var(--well); }
+html .m3.mw[data-theme="dark"] .mwe2-rt .c { background: var(--d2, var(--well)); }
+html .m3.mw .mwe2-rt .c span { font-size: 12px; line-height: 14px; color: var(--ink-2); white-space: nowrap; }
+html .m3.mw .mwe2-rt .c b { font: 600 22px/28px var(--num); color: var(--ink); }
+html .m3.mw .mwe2-rt .avM { position: absolute; width: 32px; height: 32px; font-size: 12px; box-shadow: 0 0 0 2px var(--card), inset 0 0 0 1px var(--line-2, var(--line)) !important; }
+html .m3.mw[data-theme="dark"] .mwe2-rt .avM { box-shadow: 0 0 0 2px var(--d1, var(--card)), inset 0 0 0 1px rgba(255,255,255,.18) !important; }
+html .m3.mw .mwe2-rt .avM.self { box-shadow: 0 0 0 2px var(--card), inset 0 0 0 1.5px var(--acc) !important; color: var(--acc-ink); }
+html .m3.mw[data-theme="dark"] .mwe2-rt .avM.self { box-shadow: 0 0 0 2px var(--d1, var(--card)), inset 0 0 0 1.5px var(--acc) !important; color: var(--acc); }
+html .m3.mw .mwe2-rt .p0 { left: 82px; top: 0; } html .m3.mw .mwe2-rt .p1 { right: 0; top: 82px; } html .m3.mw .mwe2-rt .p2 { left: 82px; bottom: 0; } html .m3.mw .mwe2-rt .p3 { left: 0; top: 82px; }
+
+/* ポスター補完：被操作对象（海报图片）200 高 + 右上状态（同 .mw-cover .cv .st）；贴页面底色 = 一级面 */
+html .m3.mw .mwe2-poster { position: relative; height: 200px; border-radius: 12px; background: var(--well) center / cover no-repeat; box-shadow: var(--sh-card); }
+html .m3.mw[data-theme="dark"] .mwe2-poster { box-shadow: none; }
+html .m3.mw .mwe2-poster .st { position: absolute; right: 12px; top: 12px; height: 22px; padding: 0 8px; border-radius: 6px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; background: rgba(20, 18, 24, .66); color: #fff; }

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App 差異 · 手机 · 新风格</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=17"></script>
+<script src="../../kit/ns-check.js?v=35"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=101">
+<link rel="stylesheet" href="../../kit/ns-mobile.css?v=88">
+<style>
+  .doc { min-width: 980px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
+  .toc a { color: var(--plum-700); }
+  .brd { margin: 28px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); max-width: 900px; }
+  .rules { border-collapse: collapse; font-size: 12px; margin: 12px 0 4px; max-width: 1100px; }
+  .rules th, .rules td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  .rules th { color: var(--ink-3); font-weight: 600; white-space: nowrap; }
+  /* —— 本页私有：相机取景 / 锁屏 / NFC（只在 App 有，不进组件库） —— */
+  html .m3.mw .ad-cam { position: absolute; inset: 0; background: #111; color: #fff; display: grid; grid-template-rows: auto 1fr auto; z-index: 5; }
+  html .m3.mw .ad-cam .tp { display: flex; align-items: center; gap: 10px; padding: 54px 16px 10px; font-size: 14px; }
+  html .m3.mw .ad-cam .tp .x { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; }
+  html .m3.mw .ad-cam .tp .x svg { width: 18px; height: 18px; }
+  html .m3.mw .ad-cam .tp .pl { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: 12px; }
+  html .m3.mw .ad-cam .vf { position: relative; margin: 0 22px; display: grid; place-items: center; }
+  html .m3.mw .ad-cam .vf .cw { position: relative; width: 100%; }
+  html .m3.mw .ad-cam .vf .card2 { width: 100%; aspect-ratio: 91 / 55; border-radius: 10px; background: linear-gradient(135deg, #f4f1ec, #e6e1d9); box-shadow: 0 10px 30px rgba(0,0,0,.5); position: relative; }
+  html .m3.mw .ad-cam .vf .card2::before { content: ''; position: absolute; left: 10%; top: 22%; width: 42%; height: 10px; border-radius: 3px; background: #c9c3ba; box-shadow: 0 22px 0 -2px #d6d0c7, 0 40px 0 -2px #d6d0c7; }
+  html .m3.mw .ad-cam .vf .fr { position: absolute; inset: -10px; border: 2px solid var(--acc); border-radius: 14px; }
+  html .m3.mw .ad-cam .vf .hint { position: absolute; top: calc(50% + 120px); left: 0; right: 0; text-align: center; font-size: 12px; color: rgba(255,255,255,.8); }
+  html .m3.mw .ad-cam .ad-bt { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 22px 26px 40px; }
+  html .m3.mw .ad-cam .ad-bt .th3 { justify-self: start; width: 44px; height: 30px; border-radius: 5px; background: #e6e1d9; position: relative; box-shadow: 4px -4px 0 -1px #bdb7ae; }
+  html .m3.mw .ad-cam .ad-bt .th3 b { position: absolute; right: -8px; top: -10px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--acc); color: #fff; font-size: 12px; display: grid; place-items: center; padding: 0 5px; }
+  html .m3.mw .ad-cam .ad-bt .sh2 { width: 68px; height: 68px; border-radius: 50%; border: 4px solid #fff; display: grid; place-items: center; }
+  html .m3.mw .ad-cam .ad-bt .sh2 i { width: 54px; height: 54px; border-radius: 50%; background: #fff; }
+  html .m3.mw .ad-cam .ad-bt .dn { justify-self: end; font-size: 14px; font-weight: 600; }
+  html .m3.mw .ad-lock { position: absolute; inset: 0; background: linear-gradient(160deg, #3a3340, #1d1a22); color: #fff; z-index: 5; padding: 70px 12px 0; }
+  html .m3.mw .ad-lock .ad-tm { text-align: center; font: 600 40px/44px var(--num); letter-spacing: -.02em; }
+  html .m3.mw .ad-lock .ad-dt { text-align: center; font-size: 14px; opacity: .8; margin: 4px 0 26px; }
+  html .m3.mw .ad-lock .nt2 { background: rgba(255,255,255,.16); backdrop-filter: blur(16px); border-radius: 18px; padding: 10px 12px; display: grid; grid-template-columns: 28px 1fr auto; gap: 2px 10px; margin-bottom: 8px; }
+  html .m3.mw .ad-lock .nt2 > i { font-style: normal; grid-row: span 2; width: 28px; height: 28px; border-radius: 7px; background: var(--acc); display: grid; place-items: center; font-size: 14px; font-weight: 600; }
+  html .m3.mw .ad-lock .nt2 { box-shadow: var(--sh-card); }
+  html .m3.mw .ad-lock .nt2 b { font-size: 14px; } html .m3.mw .ad-lock .nt2 em { font-style: normal; font-size: 12px; opacity: .7; }
+  html .m3.mw .ad-lock .nt2 span { grid-column: 2 / -1; font-size: 14px; opacity: .92; }
+  html .m3.mw .ad-nfc { width: 120px; height: 120px; margin: 6px auto 4px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, var(--acc-2) 0 34%, transparent 35%), radial-gradient(circle, transparent 0 52%, color-mix(in oklab, var(--acc-2) 55%, transparent) 53% 56%, transparent 57%), radial-gradient(circle, transparent 0 74%, color-mix(in oklab, var(--acc-2) 35%, transparent) 75% 78%, transparent 79%); }
+  html .m3.mw .ad-nfc svg { width: 30px; height: 30px; color: var(--acc); }
+  html .m3.mw .ad-fix { position: sticky; top: 0; z-index: 3; background: color-mix(in oklab, var(--bg) 82%, transparent); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); margin: 0 -14px; padding: 0 14px; }
+</style>
+</head>
+
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-30 · 新风格 · 手机 App（iOS / Android）</div>
+    <h1>App 差異 · 手机 App 与 Web 手机稿的不同</h1>
+    <p>11-30 定：App 直接用 Web 手机稿（本目录各页）作为设计依据，不另画一套；本页只写 ① 两端不同的规则 ② 只有 App 才有的画面。开发时以 Web 手机稿为准，下表的项目按系统惯例处理。</p>
+    <table class="rules">
+      <tr><th>项目</th><th>Web 手机稿</th><th>App</th></tr>
+      <tr><td>顶栏</td><td>不吸顶、不画底色，随内容滚走（11-23 定）</td><td><b>固定在顶部</b>（11-30 用户定）：滚动后底色 = 背景 82% + 毛玻璃 + 底边一条细线；未滚动时与 Web 一样透明</td></tr>
+      <tr><td>安全区</td><td>浏览器处理</td><td>顶部状态栏 / 刘海、底部 Home 指示条留安全区；底部胶囊标签栏离底 = 安全区 + 8</td></tr>
+      <tr><td>返回</td><td>‹ 文字返回</td><td>同样的 ‹ 文字返回 + iOS 左滑返回 / Android 系统返回键；原生页面推入动画</td></tr>
+      <tr><td>底部面板</td><td>固定高度</td><td>原生可拖拽面板（同样的圆角、内边距 24、行缩进 12）；下拉关闭</td></tr>
+      <tr><td>日期 / 时间</td><td>自绘日期选择器（.mw-dp）</td><td>选「候补日程」仍用 .mw-dp（要显示空闲）；单纯填日期 / 时间（生年月日、开始时间）用系统原生选择器</td></tr>
+      <tr><td>复制 / 电话 / 邮件 / 分享</td><td>复制按钮 + mailto / tel</td><td>系统剪贴板 + 触感反馈；直接拨号 / 打开邮件 App；分享用系统分享面板</td></tr>
+      <tr><td>键盘</td><td>浏览器处理</td><td>输入框被遮挡时整页上移；底部操作条贴在键盘上方</td></tr>
+      <tr><td>字体</td><td>Noto Sans JP / Inter</td><td>日文 = Hiragino、中文 = PingFang（系统字），数字仍 Inter；与稿件的细微差异按栅格化残差接受</td></tr>
+      <tr><td>下拉刷新</td><td>无</td><td>一级列表（人脈 / 受信箱 / Task / イベント）支持下拉刷新</td></tr>
+      <tr><td>名刺スキャン</td><td>上传照片</td><td>原生相机取景（下方画板 1），连续拍、自动对齐与快门</td></tr>
+      <tr><td>权限</td><td>无</td><td>相机 / 通知 / 通讯录：先显示自家说明，再弹系统对话框（画板 2、3）；被拒后在 設定 里给「設定を開く」</td></tr>
+      <tr><td>推送</td><td>无</td><td>锁屏通知（画板 4）；点开直接到对应页面；「内容を隠す」时只写「新しい通知があります」</td></tr>
+      <tr><td>NFC 交换</td><td>无</td><td>两台手机靠近交换名片（画板 5、6，模型 A）</td></tr>
+      <tr><td>离线</td><td>状态条一张</td><td>扫描 / 记录 / 下書き 离线可做，接上后自动同步（画板 7）</td></tr>
+    </table>
+  </div></div>
+  <div class="toc" id="toc"></div>
+  <div id="boards"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
+const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
+const SHELL = `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3">${I('search')}</span><span class="ib3">${I('inbox')}<span class="dot"></span></span><span class="avM xs self">佐</span></div>`;
+const V = (x) => `<div class="mw-v">${x}</div>`;
+const SHEET = (t, sub, inner, ft) => `<div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span><div class="sh"><div class="t"><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div><span class="sp"></span><span class="ib3 xs">${I('x')}</span></div>${inner}${ft ? `<div class="mw-btns w">${ft}</div>` : ''}</div>`;
+const row = (a, n, s, r = '') => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b>${n}</b><div class="s"><span>${s}</span></div></div><span class="r">${r}</span></div>`;
+
+/* 背景：人脈页（与 network-mobile.html 同结构，简化） */
+const netBg = SB + V(SHELL + `<div class="mw-top"><h2>人脈</h2></div>
+  <div class="mw-add raised c q4">${[['meishi', '名刺スキャン'], ['memo', '交流を記録'], ['qr', '交換用 QR'], ['stack', '招待コード']].map(([k, t]) => `<div><span class="ill s ${k}"><i></i></span><b>${t}</b></div>`).join('')}</div>
+  <div class="mw-tool"><span class="lsrch">${I('search')}<span>名前・会社・メモで検索</span></span><span class="ib3">${I('sliders')}</span></div>
+  <div class="card mw-list">${row('伊', '伊藤 直子', 'ハルモニア · 事業開発', '<b>3日前</b><span>面談</span>')}${row('高', '高橋 美咲', '青葉ベンチャーズ · VC', '<b>6/21</b><span>交流会</span>')}${row('山', '山本 彩', '東都キャピタル', '<b>24日前</b><span>メール</span>')}${row('松', '松井 遥', 'ソラノテ · 代表', '<b>6/21</b><span>交流会</span>')}</div>`) + TAB('users');
+
+/* 1 相机取景 */
+const camera = SB + `<div class="ad-cam"><div class="tp"><span class="x">${I('x')}</span><span>名刺スキャン</span><span class="pl">連続 · 3 枚</span></div>
+  <div class="vf"><div class="cw"><div class="card2"></div><div class="fr"></div></div><span class="hint">枠に合わせると自動で撮ります · 裏面も続けてどうぞ</span></div>
+  <div class="ad-bt"><div class="th3"><b>3</b></div><div class="sh2"><i></i></div><div class="dn">完了</div></div></div>`;
+
+/* 2 相机权限：自家说明 → 系统对话框 */
+const camPerm = netBg + SHEET('カメラを使います', '', `<div class="mw-stack s" style="text-align:center"><span class="ill l meishi" style="margin:4px auto 6px"><i></i></span><p class="mw-p">名刺を撮って、名前・会社・連絡先を読み取ります。</p><p class="mw-p s">撮った画像は名刺の読み取りにだけ使います</p></div>`, '<span class="btnS">あとで</span><span class="btnP">続ける</span>');
+
+/* 3 通知权限：第一次有值得通知的事时问（名刺を 3 枚登録した後） */
+const pushPerm = SB + V(SHELL + `<div class="mw-top"><h2>人脈</h2></div><div class="card mw-list">${row('林', '林 俊介', '林電機工業 · 代表取締役', '<b>今日</b><span>名刺</span>')}${row('森', '森田 恵', '森田精機 · 購買部 課長', '<b>今日</b><span>名刺</span>')}${row('山', '山口 大樹', 'Kibo Ventures · パートナー', '<b>今日</b><span>名刺</span>')}</div>`) + TAB('users')
+  + SHEET('お礼のタイミングを知らせますか？', '', `<div class="mw-ul s"><div>${I('clock')}<span>面談の 30 分前と、申込の締切</span></div><div>${I('msg')}<span>連絡先からのメッセージ</span></div><div>${I('sparkle')}<span>iOrbit が見つけた次の一手（1日1件まで）</span></div></div>`, '<span class="btnS">今はしない</span><span class="btnP">通知をオンにする</span>');
+
+/* 4 锁屏推送 */
+const lock = (hide) => SB + `<div class="ad-lock"><div class="ad-tm">9:41</div><div class="ad-dt">11月29日（土）</div>
+  ${(hide ? [['Orbit', '新しい通知があります', 'いま'], ['Orbit', '新しい通知があります', '13:30']] : [['高橋 美咲', 'DD 資料は 10/20 までにいただけると助かります', 'いま'], ['面談まで 30 分', '高橋 美咲さん · オンライン · 14:00 から', '13:30'], ['次の一手', '伊藤 直子さんにお礼を送りませんか · 下書きあり', '09:12']]).map(([t, b, w]) => `<div class="nt2"><i>O</i><b>${t}</b><em>${w}</em><span>${b}</span></div>`).join('')}</div>`;
+
+/* 5–6 NFC 交换 */
+const nfcWait = SB + V(SHELL + `<div class="mw-top"><h2>人脈</h2></div><div class="card mw-list">${row('伊', '伊藤 直子', 'ハルモニア · 事業開発', '<b>3日前</b><span>面談</span>')}</div>`) + TAB('users')
+  + SHEET('名刺を交換', '', `<div class="mw-stack s" style="text-align:center"><div class="ad-nfc">${I('send')}</div><p class="mw-p"><b>スマホの上部を、相手のスマホに近づけてください</b></p><p class="mw-p s">相手も Orbit の「交換」を開いている必要があります</p></div>`, '<span class="btnS">QR で交換する</span>');
+const nfcDone = SB + V(SHELL + `<div class="mw-top"><h2>人脈</h2></div><div class="card mw-list">${row('伊', '伊藤 直子', 'ハルモニア · 事業開発', '<b>3日前</b><span>面談</span>')}</div>`) + TAB('users')
+  + SHEET('交換しました', '', `<div class="mw-obj"><span class="avM m">林</span><div class="m"><b>林 俊介</b><span>林電機工業 · 代表取締役</span></div><span class="r"><span class="ptag offer">人脈に追加</span></span></div>
+    <div class="mw-form"><div class="fld"><label>どこで会いましたか</label><div class="inp">日中創業交流会 Vol.5</div></div></div>`, '<span class="btnS">閉じる</span><span class="btnP">ひとこと記録</span>');
+
+/* 7 离线：扫描照常，接上后读取 */
+const offline = netBg.replace('<div class="card mw-list">', `<div class="card mw-list"><div class="mw-row"><span class="mw-ic">${I('scan')}</span><div class="m"><b>名刺 3 枚 · 読み取り待ち</b><div class="s"><span>オフライン · 接続すると自動で読み取ります</span></div></div><span class="r"></span></div>`)
+  + `<div class="tst mw-tst">${I('flag')}<span>オフライン · 変更は接続後に同期されます</span></div>`;
+
+/* 8 顶栏固定（App） */
+const fixedTop = SB + V(`<div class="ad-fix">${SHELL}<div class="mw-top"><h2>人脈</h2></div></div>
+  <div class="card mw-list">${[['松', '松井 遥', 'ソラノテ · 代表'], ['鈴', '鈴木 大輔', '北辰製作所'], ['陳', '陳 婷', '星海資本 · VP'], ['王', '王 浩然', '星海資本 · 投資'], ['中', '中村 由美', 'みらい信託 · 法人営業'], ['小', '小林 誠', 'K2 パートナーズ · 代表'], ['森', '森 恭平', '東雲キャピタル']].map(([a, n, s]) => row(a, n, s, '<b>6/21</b><span>交流会</span>')).join('')}</div>`) + TAB('users');
+
+const BOARDS = [
+  ['名刺スキャン · カメラ', '入口：人脈 ›「名刺スキャン」/ 首页「人脈を増やす」。App 用原生相机：全屏黑底；顶部 × + 「名刺スキャン」+ 张数胶囊；中间名片取景框（主色细框，对齐后自动拍）+ 一行提示；底部 左 = 已拍缩略叠 + 张数、中 = 快门、右 = 完了。拍完进入 Web 手机稿同一个「読み取り中 → 確認」流程', camera],
+  ['カメラの許可（事前説明）', '入口：第一次点「名刺スキャン」。先出自家说明面板（插图 + 一句用途 + 一句只用于读取），「続ける」后才弹系统对话框；「あとで」不弹。被拒后再点 → 面板换成「設定でカメラを許可してください」+「設定を開く」', camPerm],
+  ['通知の許可（事前説明）', '入口：第一次有值得通知的事时（名刺を 3 枚登録した直後），不在启动时问。底部面板：标题说用途 + 三条会通知什么（与 設定 › 通知 的三类一致）+ 今はしない / 通知をオンにする', pushPerm],
+  ['プッシュ通知 · ロック画面', '只在 App。三类：连络先的消息 / 面談前 30 分 / 次の一手（1日1件）。标题 = 人名或事件，正文一句；点开直接到对应页面（对话 / 予定 / 提案详情）', lock(false)],
+  ['プッシュ通知 · 内容を隠す', '入口：設定 › 通知 › ロック画面での表示 =「内容を隠す」。锁屏只写「新しい通知があります」，解锁后显示全文', lock(true)],
+  ['NFC で名刺交換 · 近づける', '入口：人脈 ›「交換用 QR」右上「NFC」/ 会場モード（模型 A：双方都开着「交換」画面）。底部面板：主色同心圆插图 + 一句怎么做 + 一句前提；备选「QR で交換する」', nfcWait],
+  ['NFC で名刺交換 · 完了', '入口：两台手机靠近后。触感反馈 + 面板换成 对方对象预览（Tag 人脈に追加）+「どこで会いましたか」（当天有活动时自动填活动名）+ 閉じる / ひとこと記録', nfcDone],
+  ['オフライン · スキャンは続けられる', '入口：断网时。扫描 / 交流記録 / 下書き 照常可做：名单顶部一行「名刺 3 枚 · 読み取り待ち」，底部状态条「オフライン · 変更は接続後に同期されます」；接上后自动读取并消失', offline],
+  ['顶栏固定（App）', '11-30 用户定：App 的顶栏固定。滚动后壳层 + 页名一起固定在顶部，底色 = 背景 82% + 毛玻璃 + 底边细线；未滚动时透明，与 Web 手机稿一致（Web 仍不吸顶）', fixedTop],
+];
+const render = () => {
+  document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');
+  document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
+};
+render();
+}
+</script>
+</body>
+</html>

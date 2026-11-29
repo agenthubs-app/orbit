@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="../../kit/tokens.css">
 <link rel="stylesheet" href="../../kit/ui.css">
 <script src="../../kit/kit.js?v=20261129c"></script>
-<script src="../../kit/ns.js?v=16"></script>
-<script src="../../kit/ns-check.js?v=31"></script>
-<link rel="stylesheet" href="../../kit/ns.css?v=91">
+<script src="../../kit/ns.js?v=17"></script>
+<script src="../../kit/ns-check.js?v=32"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=101">
 </head>
 <body>
 <div class="doc">
@@ -27,7 +27,7 @@
       <li><b>人物头卡</b>：大头像 + 名字 + 公司·职位；一排事实标签（業界 / 出どころ / 「本人」=对方自己填的、会自动更新）；右侧 主按钮「連絡する」+「交流を記録」+ 邮件 / 电话 / 更多（編集・共有する項目・つながりを解除・削除）。</li>
       <li><b>なぜ高橋さんか</b>：要点标签 + 一段话 + 依据（名刺 / プラン「…」/ メモ）；下面一条确认「プランの『VC・投資家』に当てはまりそうです · 当てはまる / 違う」。</li>
       <li><b>やりとり</b>（时间线）：每条 = 方式图标 + 标题 + 一句内容 + 日期；顶部「＋ 交流を記録」（11-29：人物页唯一的记录入口，页头不再重复放）。没有记录时只一行「まだやりとりの記録はありません」+ 按钮。</li>
-      <li><b>次の一手</b>（右列最上）：一条建议 +「下書きを作成 / 予定を追加」，底部「送信はしません · 送信はあなたが行います」。</li>
+      <li><b>次の一手</b>（右列最上）：一条建议 +「下書きを作成 / 予定を追加」，底部「」。</li>
       <li><b>プロフィール</b>：力になれること / 求めていること / 会社 / 役職，每项右侧标来源（本人 / 名刺 / あなたの編集）。<b>連絡先</b>：邮件 / 电话 / LINE / WeChat，左侧统一 26px 标识（四种都用同一套单色线性图标：邮件 / 电话 / LINE 气泡 / WeChat 双气泡，不用品牌色块），右侧操作：メール（mailto）/ コピー；LINE、WeChat 只复制（已定）。<b>つながり方</b>：招待コード · 日期 + 共通の知人。</li>
     </ol>
   </div>
@@ -37,6 +37,12 @@
   <div style="height:18px"></div>
   <div class="lab n">人物ページ · 深色（B+）</div>
   <div class="m3 norail refined dkB dkB2 f1" id="cD" data-theme="dark"></div>
+  <div style="height:18px"></div>
+  <div class="lab n">人物ページ · プランなし · 浅色（没有 プラン，或 設定 › おすすめの基準 =「求めていることと業界」：「なぜ高橋さんか」的标签「プラン Step 3」→「求めている · 投資家」，理由换成供需「あなたが求めている「投資家」に当てはまります（SaaS · シリーズA）」，根据换成你的「求めていること」；对方在找你的「提供できること」时写「あなたの「…」を探しています」。「プランの『VC・投資家』に当てはまりそう」确认条不出现）</div>
+  <div class="m3 norail refined f1" id="cNP" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab n">人物ページ · プランなし · 深色（B+）</div>
+  <div class="m3 norail refined dkB dkB2 f1" id="cNPD" data-theme="dark"></div>
 </div>
 <script>
 {
@@ -58,7 +64,6 @@ const html = side + `
         <div class="pts"><span class="ptag goal">プラン Step 3</span><span class="ptag offer">SaaS 投資</span><span class="ptag ask">紹介 2</span></div>
         <p>シリーズA の投資先を探していて、あなたのプラン「シリーズA で 3 億円を調達」の Step 3「投資家リスト」に合います。第4回の交流会で同じテーブルでした。</p>
         <div class="basis">根拠：<span>${I('card')}名刺</span>·<span>${I('flag')}プラン「シリーズA 資金調達」</span>·<span>${I('note')}メモ「6/21 交流会」</span></div>
-        <div class="fit">${I('target')}プランの「VC・投資家」に当てはまりそうです<span class="sp"></span><span class="btn3">違う</span><span class="btn3 p">当てはまる</span></div>
       </div>
       <div class="card">
         <div class="ch"><b>やりとり</b><span style="font:600 12px var(--num);color:var(--ink-3)">3</span><span class="sp"></span><span class="btn3 xs">${I('plus')}交流を記録</span></div>
@@ -80,7 +85,7 @@ const html = side + `
         <div class="ch"><b>次の一手</b><span class="sp"></span></div>
         <div class="sg"><b>DD 資料を送る（10/20 まで）</b><span>面談で約束 · あと 3 日</span></div>
         <div class="bt"><span class="btnP">${I('pen')}下書きを作成</span><span class="btnS">${I('calendar')}予定を追加</span></div>
-        <div class="ns">${I('lock')}送信はしません · 送信はあなたが行います</div>
+        <div class="ns">${I('lock')}</div>
       </div>
       <div class="card">
         <div class="ch"><b>連絡先</b><span class="sp"></span></div>
@@ -99,6 +104,12 @@ const html = side + `
 </section>`;
 document.getElementById('cL').innerHTML = html;
 document.getElementById('cD').innerHTML = html;
+/* 11-30：没有 プラン → 理由与标签换成供需 */
+const htmlNP = html.replace('<span class="ptag goal">プラン Step 3</span>', '<span class="ptag goal">求めている · 投資家</span>')
+  .replace('シリーズA の投資先を探していて、あなたのプラン「シリーズA で 3 億円を調達」の Step 3「投資家リスト」に合います。', 'あなたが求めている「投資家」に当てはまります（SaaS · シリーズA）。')
+  .replace('プラン「シリーズA 資金調達」', 'あなたの「求めていること」');
+document.getElementById('cNP').innerHTML = htmlNP;
+document.getElementById('cNPD').innerHTML = htmlNP;
 }
 </script>
 </body>

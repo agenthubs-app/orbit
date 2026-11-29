@@ -3802,5 +3802,43 @@
  "土⁠": {
   "zh": "六",
   "en": "Sat"
+ },
+ "火": {
+  "zh": "周二",
+  "en": "Tue",
+  "src": "product"
+ },
+ "水": {
+  "zh": "周三",
+  "en": "Wed",
+  "src": "product"
+ },
+ "木": {
+  "zh": "木",
+  "en": "K",
+  "src": "product"
+ },
+ "金": {
+  "zh": "周五",
+  "en": "Fri",
+  "src": "product"
+ },
+ "土": {
+  "zh": "周六",
+  "en": "Sat",
+  "src": "product"
+ },
+ "プランをつくる": {
+  "zh": "继续制定计划",
+  "en": "Continue to plan",
+  "src": "product"
+ },
+ "プランはまだありません": {
+  "zh": "还没有计划",
+  "en": "No Plan yet"
+ },
+ "登録時の目標「資金調達」から、話すべき人のタイプと進め方を一緒に作ります。": {
+  "zh": "从注册时的目标「融资」出发，一起定出该聊的人的类型和推进方式。",
+  "en": "Starting from your sign-up goal \"Fundraising\", we'll work out who to talk to and how to proceed."
  }
 }

@@ -8,7 +8,7 @@
 |---|---|---|---|
 | `ja-web-desktop_2026-11-29/` | 日语（单语） | Web 电脑端 1440 | ✅ 完成（入口：`ja-web-desktop_2026-11-29/index.html`） |
 | `trilingual-web-desktop_2026-11-29/` | 日 / 中 / 英 | Web 电脑端 | ✅ 完成：页面 = 日语版副本 + `<html data-i18n>` + `i18n/<页面>.json` 词典，右下「言語」切换；三语检查 0 问题。工具：`tools/i18n/`（harvest-product-copy / extract / prefill / glossary.md） |
-| `ja-web-mobile_…/` | 日语 | Web 手机 390 | 待做 |
+| `ja-web-mobile_2026-11-30/` | 日语（单语） | Web 手机 390 | 完成待验收（入口：`ja-web-mobile_2026-11-30/index.html`） |
 | `ja-ipad_…/` | 日语 | iPad（Web 834 / 1194） | 待做（iPad 只用网页版） |
 | `ja-app-ios_…/` | 日语 | App（iPhone） | 待做 |
 

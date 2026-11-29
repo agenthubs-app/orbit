@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="../../kit/tokens.css">
 <link rel="stylesheet" href="../../kit/ui.css">
 <script src="../../kit/kit.js?v=20261129c"></script>
-<script src="../../kit/ns.js?v=16"></script>
-<script src="../../kit/ns-check.js?v=31"></script>
-<link rel="stylesheet" href="../../kit/ns.css?v=91">
+<script src="../../kit/ns.js?v=17"></script>
+<script src="../../kit/ns-check.js?v=32"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=101">
 <!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
 <link rel="stylesheet" href="../../kit/ns-ext-global.css?v=gl3a">
 <style>
@@ -32,7 +32,7 @@
   <div class="doc-head"><div>
     <div class="doc-kicker">Orbit · 2026-11-29 · 全局浮层 / 全局状态 / iOrbit 与 受信箱 二级 · 新风格（只用组件库 + ../../kit/ns-ext-global.css）</div>
     <h1>任何页面都会出现的东西：⌘K、Toast、确认框、状态条、骨架、出错；再加 iOrbit / 受信箱 的二级界面和首页编辑模式</h1>
-    <p>42 块画板，全部在 1440 真实框架里。文案照搬产品代码：<code>copy/search.ts</code>（⌘K）、<code>copy/iorbit.ts</code> + <code>agent/iorbit-2026/IOrbit2026.tsx · ReferencePicker.tsx</code>（会話メニュー / 文脈を追加）、<code>shared/copy/ja.ts</code>（aiCard / offline / error / degraded / sample / quota / toast / confirm / homeEdit）、<code>copy/notifications.ts</code> + <code>settings/notification-delivery-settings.tsx</code>（通知の設定）、<code>inbox/typed-notifications-tab.tsx · relationship-inbox-panel.tsx · notification-source-page.tsx</code>、<code>ui/toast-model.ts</code>（最多 3 条）、<code>copy/public.ts</code>（404）。旧画板 b4 / b5 / b12 / ../../archive/2026-10-07_v1-redesign/web.html 只作内容参考。</p>
+    <p>40 块画板，全部在 1440 真实框架里。文案照搬产品代码：<code>copy/search.ts</code>（⌘K）、<code>copy/iorbit.ts</code> + <code>agent/iorbit-2026/IOrbit2026.tsx · ReferencePicker.tsx</code>（会話メニュー / 文脈を追加）、<code>shared/copy/ja.ts</code>（aiCard / offline / error / degraded / sample / quota / toast / confirm / homeEdit）、<code>copy/notifications.ts</code> + <code>settings/notification-delivery-settings.tsx</code>（通知の設定）、<code>inbox/typed-notifications-tab.tsx · relationship-inbox-panel.tsx · notification-source-page.tsx</code>、<code>ui/toast-model.ts</code>（最多 3 条）、<code>copy/public.ts</code>（404）。旧画板 b4 / b5 / b12 / ../../archive/2026-10-07_v1-redesign/web.html 只作内容参考。</p>
   </div></div>
   <div class="box">
     <h3>做了哪些决定（每条写对标）</h3>
@@ -42,7 +42,7 @@
       <li><b>菜单 / 弹出框不暗化页面</b>（透明遮罩，点外面关）；<b>Modal / Drawer 暗化</b>。<i>对标 Linear、Notion：菜单是轻浮层，弹窗才打断。</i></li>
       <li><b>破坏性确认不新增红按钮</b>：守「按钮只有两种」，危险靠标题左侧红色图标圈 + 说明里写清后果，确认按钮仍是主色实心、放最右；删除后另给 5 秒「元に戻す」。<i>对标 macOS NSAlert（警示图标 + 默认按钮）+ Gmail 的撤销条。</i></li>
       <li><b>Toast 堆叠最多 3 条、新的在下</b>（toast-model TOAST_STACK_MAX = 3）：成功 5 秒自动消失；出错与撤销条常驻、带 ×。深色胶囊，动作是一个主色文字。<i>对标 Linear / Vercel 的 toast 堆叠与 Gmail 撤销条。</i></li>
-      <li><b>全局状态条（オフライン / 同期しました / サンプル / 新しいバージョン）放主区底部居中、常驻</b>：不插进页头，保证一级页「22 / 60 / 120 / 166」纵向节奏不跳。白底细边横幅（.bnr）+ 浮层阴影。<i>对标 Gmail / Google Docs 的离线提示与 Figma「新版本，重新加载」条。</i></li>
+      <li><b>全局状态条（オフライン / 同期しました / 新しいバージョン）放主区底部居中、常驻</b>：不插进页头，保证一级页「22 / 60 / 120 / 166」纵向节奏不跳。白底细边横幅（.bnr）+ 浮层阴影。<i>对标 Gmail / Google Docs 的离线提示与 Figma「新版本，重新加载」条。</i></li>
       <li><b>骨架只替换数据、不替换框架</b>：页名、页签、卡片标题照常显示，数字和行用骨架块；8 秒后卡顶出「読み込みに時間がかかっています · 再試行」。<i>对标 Linear / GitHub：框架先到，数据后到。</i></li>
       <li><b>读取失败只在出错的那张卡里说</b>（RetryCard），页面其他部分照常；整页失败（错误边界 / 404）才占满主区。<i>对标 Stripe Dashboard 的卡片级错误。</i></li>
       <li><b>iOrbit 回答卡全部用 AttachmentCard</b>：根拠 = 卡里展开的第二段；実行後 = 同一张卡换成 完了 / 一部完了；生成中 = 进度条 + 停止。<i>对标 ChatGPT / Perplexity 的「来源」展开与 Linear 的批量操作结果。</i></li>
@@ -335,7 +335,7 @@ const BOARDS = [
   ['iOrbit が一時的に使えない', '入口：服务降级时自动出现。DegradedCard：不是用户的错 → 灰色图标；说清停了什么、什么照常（タスク・予定・メモ）；再試行。输入条停用。手法：出错保持简单：DegradedCard 一句 + 再試行', ioPage(ioCard(Q('今、誰に連絡すべきか、理由と次の一歩を教えて。') + ANS1, composer('質問・依頼を入力', { off: 1, pre: `<div class="bnr gl-mute" style="margin-bottom:8px">${J('alert')}<div class="gl-t2"><b>iOrbit が一時的に使えません</b><span>提案と下書きの作成は止まっています。タスク・予定・メモは通常どおり使えます。</span></div>${B('再試行')}</div>` })))],
 
   '三 · 受信箱 二级（通知 空 / 少量 / 筛选 / 详情 / 参照元 / 设定 / 新会话）',
-  ['通知 · 空（新用户）', '入口：受信箱 › 页签「通知」（新用户）。一句 + 一个真实的下一步（通知の設定）；右列「通知の状態」照常，让人知道推送规则。手法：空列表 = 3 行淡色「サンプル」示例行（文案取自通知设定的三类）+ 一句；下一步入口只留右列「通知の設定 ›」', inboxPage({ unread: 0, week: 0, nc: 0, mc: 0, ctx: 'まだ届いていません', noTools: 1, main: `<div class="card listcard"><div class="gl3-smph"><span class="ptag plain">サンプル</span><span>通知はまだありません。届くとこう並びます</span></div><div class="lbody gl3-smp">${N('clock', '面談の30分前', '確認済みの面談 · 申込の締切', 'リマインダー', 'todo', '13:30', 0, '準備を開く')}${N('sparkle', 'iOrbit が見つけた次の一手', '承認したときだけタスクに', '提案', 'goal', '09:12', 0, 'タスクに追加')}${N('refresh', '名刺の取り込み完了', '参加者リストの公開', '更新', 'plain', '08:40', 0, '取り込みを開く')}</div><div class="few">${I('bell')}<span>見逃すと困ることだけ、ここに届きます。</span></div></div>`, right: nStatus.replace('<b>3</b> / 5', '<b>0</b> / 5').replace('width:60%', 'width:0%').replace(/<b>[0-9]<\/b><\/span>/g, '<b>0</b></span>') })],
+  ['通知 · 空（新用户）', '入口：受信箱 › 页签「通知」（新用户）。一句 + 一个真实的下一步（通知の設定）；右列「通知の状態」照常，让人知道推送规则。手法：空列表 = 3 行淡色行示意以后会怎么排（文案取自通知设定的三类，不挂「サンプル」Tag——11-30 起没有示例模式）+ 一句；下一步入口只留右列「通知の設定 ›」', inboxPage({ unread: 0, week: 0, nc: 0, mc: 0, ctx: 'まだ届いていません', noTools: 1, main: `<div class="card listcard"><div class="gl3-smph"><span>通知はまだありません。届くとこう並びます</span></div><div class="lbody gl3-smp">${N('clock', '面談の30分前', '確認済みの面談 · 申込の締切', 'リマインダー', 'todo', '13:30', 0, '準備を開く')}${N('sparkle', 'iOrbit が見つけた次の一手', '承認したときだけタスクに', '提案', 'goal', '09:12', 0, 'タスクに追加')}${N('refresh', '名刺の取り込み完了', '参加者リストの公開', '更新', 'plain', '08:40', 0, '取り込みを開く')}</div><div class="few">${I('bell')}<span>見逃すと困ることだけ、ここに届きます。</span></div></div>`, right: nStatus.replace('<b>3</b> / 5', '<b>0</b> / 5').replace('width:60%', 'width:0%').replace(/<b>[0-9]<\/b><\/span>/g, '<b>0</b></span>') })],
   ['通知 · 少量', '入口：受信箱 › 页签「通知」。2 条：列表卡按内容定高，下面一行 Few 说明（不留空卡）；右列未选中时 =「通知を選ぶと、ここに詳細が出ます」。手法：列表按日分组 + Few 说明，右列未选中给一句（保持）', inboxPage({ unread: 2, week: 2, nc: 2, mc: 0, ctx: '高橋 美咲さんとの面談まで 30 分 · 13:30', main: `<div class="card listcard"><div class="lbody">${grp('今日')}${N('clock', '高橋 美咲さんとの面談まで 30 分', 'オンライン · 14:00 から', 'リマインダー', 'todo', '13:30', 1, '準備を開く')}${N('refresh', '名刺の取り込みが終わりました', '3 枚 · 新しい人 2', '更新', 'plain', '08:40', 1, '取り込みを開く')}</div><div class="few">${I('bell')}<span>見逃すと困ることだけ、ここに届きます。名刺やイベントが増えると、提案も届きます。</span></div></div>`, right: `<div class="card gl-mid" style="min-height:220px"><div class="none2">${I('inbox')}<span>通知を選ぶと、ここに詳細が出ます</span></div></div>` + nStatus })],
   ['通知 · 種類で絞り込む', '入口：受信箱 › 通知 › 工具条「種類：すべて ▾」（贴着它左缘弹出）。菜单：すべて / 秘書 / リマインダー / 提案 / 更新 / 履歴（右侧未读数），选中 = 勾。手法：菜单贴控件，每项右侧件数，保持轻', inboxPage({ ka: 1 }) + `<div class="ovl gl-clear"></div><div class="pop" data-align="left" style="width:220px">${[['すべて', 12, 1], ['秘書', 2], ['リマインダー', 4], ['提案', 3], ['更新', 3], ['履歴', 2]].map(([t, n, on]) => `<div class="mi${on ? ' on' : ''}">${on ? I('check') : '<svg class="i" viewBox="0 0 24 24"></svg>'}${t}<em>${n}</em></div>`).join('')}</div>`],
   ['通知 · 提案の詳細', '入口：通知 › 点一条「提案」。选中一条「提案」：理由 / この通知のもと / 下書き；动作 = タスクに追加（推荐）· 1時間後 · 不要。承认才变成任务（产品：承認したときだけタスクに）。手法：对象预览 = 详情卡顶部加被提案的人（36 头像 + 名前 + 会社）', inboxPage({ sel: '伊藤 直子さんにお礼を送りませんか', right: `<div class="card ndt"><div class="ch"><b>通知の詳細</b><span class="sp"></span><span class="ptag goal">提案</span></div><div class="tt2">伊藤 直子さんにお礼を送りませんか</div>${obj('<span class="avM">伊</span>', '伊藤 直子', 'ハルモニア · 事業開発')}
@@ -375,7 +375,6 @@ const BOARDS = [
     <div class="tst">${J('trash', 'gl-inf')}<span>会話を削除しました</span><span class="ta2">元に戻す</span><span class="gl-sep"></span><span class="gl-tx">${I('x')}</span></div>
     <div class="tst gl-2l">${J('alert', 'gl-bad')}<div class="gl-ts"><span>保存できませんでした</span><small>通信状況を確認して、もう一度お試しください。</small></div><span class="ta2">再試行</span><span class="gl-sep"></span><span class="gl-tx">${I('x')}</span></div></div>`],
   ['オフライン（状态条 + 送信できない）', '入口：断网时自动出现。断网：底部常驻「オフライン · 変更は接続後に同期されます」+ 同期待ち n；发不出的消息就地标红、内容保留。恢复后同位置变绿勾「同期しました」2 秒后收起。手法：全局状态保持简单', inboxPage({ tab: 'msg', fail: 1 }) + `<div class="bnr warn gl-sbar">${J('wifioff')}<span>オフライン · 変更は接続後に同期されます</span><span class="pill flat">同期待ち 2</span></div>`],
-  ['サンプル表示中（状态条）', '入口：新用户看示例数据时自动出现。新用户看示例数据时：底部常驻「サンプル」标签 + 一句 + ガイドを始める；写操作被拦（产品 demo-mode）。手法：全局状态保持简单', homePage() + `<div class="bnr gl-sbar"><span class="ptag plain">サンプル</span><span>サンプルを表示中 · 数字や人物は架空です</span><span class="gl-sep2"></span>${B('ガイドを始める', 1)}</div>`],
   ['新しいバージョンがあります（状态条）', '入口：发布新版本后自动出现。发布新版本后：同一位置的状态条，提醒先确认输入再刷新。手法：全局状态保持简单', netPage() + `<div class="bnr gl-sbar">${I('refresh')}<span>新しいバージョンがあります</span><span class="sub">入力中なら、内容を確認してから再読み込み。</span>${B('再読み込み', 1)}</div>`],
   ['骨架 · ホーム', '入口：首次进入首页（加载态）。首次进入：问候、KPI 标签、卡片标题照常显示，只有数据位是骨架块（不画闪动）。手法：加载保持简单：与真实布局同形的骨架', homePage({ sk: 1 })],
   ['骨架 · 人脈（8 秒后变慢）', '入口：进入一级列表页（加载态）。一级列表页：页名 / 页签 / 工具条先到，数字与行是骨架；超过 8 秒卡顶出一行「読み込みに時間がかかっています」+ 再試行。手法：加载保持简单：与真实布局同形的骨架', netPage({ sk: 1, list: `<div class="card listcard"><div class="gl-slow"><span class="spin s"></span><span>読み込みに時間がかかっています</span><span class="sp"></span>${B('再試行')}</div><div class="thead"><span>人</span><span>つながりのポイント</span><span>最終接点</span><span></span></div><div>${[60, 48, 66, 52, 58, 44, 62].map((w) => `<div class="gl-sk"><span class="bone c"></span><div class="tx"><span class="bone" style="width:${w}%"></span><span class="bone" style="width:${w - 18}%"></span></div><span class="bone" style="width:200px"></span><span class="bone" style="width:90px"></span></div>`).join('')}</div></div>` })],

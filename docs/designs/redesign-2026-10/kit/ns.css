@@ -1755,3 +1755,108 @@ html[data-i18n][lang^="zh"] .m3.f1, html[data-i18n][lang^="zh"] .m3.f1 * { font-
 html[data-i18n][lang="en"] .m3.f1, html[data-i18n][lang="en"] .m3.f1 * { font-family: "Inter", "Noto Sans JP", sans-serif !important; }
 html[data-i18n][lang^="zh"] .m3.f1 .num, html[data-i18n][lang="en"] .m3.f1 .num { font-family: "Inter", sans-serif !important; }
 html .m3.f1 svg.i, html .m3.f1 svg.i * { font-family: inherit !important; }
+
+/* ================= 实物小插图 .ill（11-30 用户认可：唯一的加色手段；CSS 画，白底实物 + 一点主色 + 一档轻阴影）=================
+   用法：<span class="ill meishi"><i></i></span>；种类：meishi 名片 / stack 两张名片 / memo 便签 / qr 二维码 / flag 小旗 / plan 计划纸（带勾选框）
+   尺寸默认 40；.ill.s = 32，.ill.l = 56。完成状态：.ill.done 右下小勾。只用于「东西 / 动作 / 空状态」，不用于人（人 = 首字头像）。 */
+html .m3 .ill { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; }
+html .m3 .ill.s { width: 40px; height: 40px; zoom: .8; } /* 整体等比缩到 32，里面的实物一起缩 */
+html .m3 .ill.l { width: 56px; height: 56px; }
+html .m3 .ill i { display: block; position: relative; background: #FBFBFA; box-shadow: 0 2px 5px -1px rgba(30, 20, 50, .28), 0 0 0 .5px rgba(30, 20, 50, .08); }
+html .m3[data-theme="dark"] .ill i { background: #EDEBF0; }
+/* 名片 */
+html .m3 .ill.meishi i { width: 32px; height: 20px; border-radius: 2px; transform: rotate(-7deg);
+  background-image: linear-gradient(#3A3640, #3A3640), linear-gradient(#9A96A0, #9A96A0), linear-gradient(#B4B0BA, #B4B0BA), linear-gradient(var(--acc), var(--acc));
+  background-size: 12px 2.5px, 9px 1.5px, 16px 1.5px, 5px 5px; background-position: 4px 5px, 4px 9px, 4px 14px, 23px 4px; background-repeat: no-repeat; }
+/* 两张名片 */
+html .m3 .ill.stack i { width: 30px; height: 19px; border-radius: 2px; transform: rotate(-9deg) translate(-3px, 3px);
+  background-image: linear-gradient(#3A3640, #3A3640), linear-gradient(#B4B0BA, #B4B0BA), linear-gradient(var(--acc), var(--acc));
+  background-size: 11px 2.5px, 15px 1.5px, 5px 5px; background-position: 4px 5px, 4px 12px, 21px 4px; background-repeat: no-repeat; }
+html .m3 .ill.stack i::before { content: ''; position: absolute; inset: 0; border-radius: 2px; background: #F3F1F5; box-shadow: 0 2px 4px -1px rgba(30, 20, 50, .25); transform: rotate(14deg) translate(6px, -8px); z-index: -1; }
+html .m3 .ill.stack { display: inline-grid; margin-top: 0; height: 40px; overflow: visible; border-radius: 0; gap: 0; } /* 与关系强度条 .stack 撞名，复位 */
+html .m3 .ill.stack.s { height: 40px; } html .m3 .ill.stack.l { height: 56px; }
+/* 便签 */
+html .m3 .ill.memo i { width: 24px; height: 28px; border-radius: 2px; transform: rotate(4deg);
+  background-image: linear-gradient(var(--acc), var(--acc)), linear-gradient(#9A96A0, #9A96A0), linear-gradient(#B4B0BA, #B4B0BA), linear-gradient(#B4B0BA, #B4B0BA);
+  background-size: 100% 4px, 14px 1.5px, 16px 1.5px, 11px 1.5px; background-position: 0 0, 4px 9px, 4px 14px, 4px 19px; background-repeat: no-repeat; }
+/* 二维码 */
+html .m3 .ill.qr i { width: 26px; height: 26px; border-radius: 3px; transform: rotate(-4deg);
+  background-image: radial-gradient(circle at 50% 50%, transparent 1.6px, var(--acc) 1.7px 3.1px, transparent 3.2px), radial-gradient(circle at 50% 50%, transparent 1.6px, #3A3640 1.7px 3.1px, transparent 3.2px), radial-gradient(circle at 50% 50%, transparent 1.6px, #3A3640 1.7px 3.1px, transparent 3.2px), linear-gradient(90deg, #3A3640 2px, transparent 2px 4px, #3A3640 4px 6px, transparent 6px);
+  background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px; background-position: 3px 3px, 15px 3px, 3px 15px, 15px 15px; background-repeat: no-repeat; }
+/* 小旗 */
+html .m3 .ill.flag i { width: 3px; height: 28px; border-radius: 1.5px; background: #6F6A77; box-shadow: none; transform: translateX(-7px); }
+html .m3 .ill.flag i::after { content: ''; position: absolute; left: 3px; top: 1px; width: 18px; height: 12px; background: var(--acc); clip-path: polygon(0 0, 100% 0, 78% 50%, 100% 100%, 0 100%); filter: drop-shadow(0 1px 1px rgba(0,0,0,.2)); }
+/* 计划纸（勾选框） */
+html .m3 .ill.plan i { width: 26px; height: 30px; border-radius: 2px; transform: rotate(-3deg);
+  background-image: linear-gradient(var(--acc), var(--acc)), linear-gradient(#9A96A0, #9A96A0), linear-gradient(#C9C6CF, #C9C6CF), linear-gradient(#9A96A0, #9A96A0), linear-gradient(#C9C6CF, #C9C6CF), linear-gradient(#9A96A0, #9A96A0);
+  background-size: 4px 4px, 11px 1.5px, 4px 4px, 11px 1.5px, 4px 4px, 11px 1.5px; background-position: 4px 6px, 11px 7px, 4px 13px, 11px 14px, 4px 20px, 11px 21px; background-repeat: no-repeat; }
+/* 完成标记 */
+html .m3 .ill.done::after { content: ''; position: absolute; right: 0; bottom: 1px; width: 14px; height: 14px; border-radius: 50%; background: var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2 6 9l4-4.4' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; box-shadow: 0 0 0 2px var(--card); }
+html .m3 .ill { background: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; }
+/* 二维码 v2：三个定位方块（两深一主色）+ 几个点 */
+html .m3 .ill.qr i { width: 26px; height: 26px; border-radius: 3px; transform: rotate(-4deg);
+  background-image:
+    linear-gradient(#FBFBFA, #FBFBFA), linear-gradient(#3A3640, #3A3640),
+    linear-gradient(#FBFBFA, #FBFBFA), linear-gradient(#3A3640, #3A3640),
+    linear-gradient(#FBFBFA, #FBFBFA), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(#3A3640, #3A3640), linear-gradient(#3A3640, #3A3640), linear-gradient(#3A3640, #3A3640), linear-gradient(var(--acc), var(--acc));
+  background-size: 4px 4px, 8px 8px, 4px 4px, 8px 8px, 4px 4px, 8px 8px, 3px 3px, 3px 3px, 3px 3px, 3px 3px;
+  background-position: 5px 5px, 3px 3px, 17px 5px, 15px 3px, 5px 17px, 3px 15px, 15px 15px, 20px 18px, 15px 20px, 19px 14px;
+  background-repeat: no-repeat; }
+html .m3[data-theme="dark"] .ill.qr i { background-color: #EDEBF0; }
+/* iOrbit 提醒卡（电脑 / 手机共用 .nudge）+ 白底细边输入条 .askin（11-30：输入框不用灰底） */
+html .m3 .nudge { display: grid; gap: 10px; }
+html .m3 .nudge .ctx { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+html .m3 .nudge .ctx .th { width: 44px; height: 44px; border-radius: 10px; background-size: cover; background-position: center; }
+html .m3 .nudge .ctx .m { display: grid; min-width: 0; }
+html .m3 .nudge .ctx .m b { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .nudge .ctx .m span { font-size: 12px; color: var(--ink-2); }
+html .m3 .nudge .ctx .src { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--acc-ink); }
+html .m3[data-theme="dark"] .nudge .ctx .src { color: var(--acc); }
+html .m3 .nudge .ctx .src svg.i { width: 13px; height: 13px; }
+html .m3 .nudge h4 { margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--ink); }
+html .m3 .nudge .np { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
+html .m3 .nudge .np .avs { display: inline-flex; }
+html .m3 .nudge .np .avs .avM { width: 24px; height: 24px; font-size: 12px; margin-left: -6px; box-shadow: 0 0 0 2px var(--card), inset 0 0 0 1px var(--line-2, var(--line)) !important; }
+html .m3 .nudge .np .avs .avM:first-child { margin-left: 0; }
+html .m3 .nudge .np b { color: var(--ink); font-weight: 600; }
+html .m3 .nudge .ft { display: flex; align-items: center; gap: 8px; }
+html .m3 .nudge .ft .sp { flex: 1; }
+html .m3 .askin { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 5px 0 12px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); font-size: 14px; color: var(--ink-3); }
+html .m3[data-theme="dark"] .askin { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+html .m3 .askin > svg.i { width: 15px; height: 15px; color: var(--acc); }
+html .m3 .askin .sp { flex: 1; }
+html .m3 .askin .go { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--acc); color: #fff; }
+html .m3[data-theme="dark"] .askin .go { color: var(--d0); }
+html .m3 .askin .go svg.i { width: 14px; height: 14px; color: inherit; }
+html .m3 .askq { display: flex; flex-wrap: wrap; gap: 6px; }
+html .m3 .askq span { height: 24px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); font-size: 12px; color: var(--ink-2); }
+html .m3 .nudge + .askwrap { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+/* askin v2（11-30 用户：输入栏不好看）：胶囊 36 高、细边、无大色块；发送 = 右侧小圆形图标按钮（未输入时灰，输入后才变主色） */
+html .m3 .askin { height: 36px; padding: 0 4px 0 12px; border-radius: 18px; gap: 6px; font-size: 14px; color: var(--ink-3); }
+html .m3 .askin > svg.i { width: 14px; height: 14px; color: var(--ink-3); }
+html .m3 .askin .go { width: 28px; height: 28px; border-radius: 50%; background: var(--well); color: var(--ink-3); }
+html .m3[data-theme="dark"] .askin .go { background: rgba(255,255,255,.08); color: var(--ink-3); }
+html .m3 .askin .go svg.i { width: 13px; height: 13px; }
+html .m3 .nudge + .askwrap { gap: 0; }
+/* 首页 iOrbit 卡（11-30）：不要卡片标题行（提案头已有「✦ iOrbit」），缩略 40；与同排卡片等高 */
+html .m3 .io-card .nudge .ctx { grid-template-columns: 40px minmax(0, 1fr) auto; }
+html .m3 .io-card .nudge .ctx .th { width: 40px; height: 40px; }
+html .m3 .io-card { display: grid; align-content: space-between; }
+html .m3 .grid:has(.io-card) { align-items: stretch; }
+html .m3 .grid:has(.io-card) > .col { display: flex; flex-direction: column; gap: 14px; }
+html .m3 .grid:has(.io-card) > .col > .split { flex: 1; }
+html .m3 .grid:has(.io-card) > .col > .io-card { flex: 1; }
+/* 首页 iOrbit 卡（保留标题行）紧凑版：缩略 32、结论 14/600、间距 8、输入 32 */
+html .m3 .io-card > .ch { margin-bottom: 10px; }
+html .m3 .io-card .nudge { gap: 8px; }
+html .m3 .io-card .nudge .ctx { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 8px; }
+html .m3 .io-card .nudge .ctx .th { width: 32px; height: 32px; border-radius: 8px; }
+html .m3 .io-card .nudge h4 { font-size: 14px; line-height: 20px; }
+html .m3 .io-card .nudge + .askwrap { margin-top: 10px; padding-top: 10px; }
+html .m3 .io-card .askin { height: 32px; border-radius: 16px; }
+html .m3 .io-card .askin .go { width: 24px; height: 24px; }
+html .m3 .io-card { align-content: start; }
+
+/* 11-30 用户：已结束的活动不去色（电脑版同） */
+html .m3 .evc.past .cov, html .m3 .ec.past .cv { filter: none !important; }

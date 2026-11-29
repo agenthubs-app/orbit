@@ -1,0 +1,1562 @@
+{
+ "二级整页顶栏": {
+  "use": ".mw-nav：<div class=\"mw-nav\"><span class=\"bk\">{left}返回名</span>[<div class=\"t\"><b>标题 18</b><span>副 12</span></div> | <div class=\"who\"><span class=\"avM\">高</span><div><b>名</b><span>副</span></div></div>]<span class=\"sp\"></span><span class=\"ib3\">…</span></div>；44 高，ib3 36 透明，.ib3.on 选中",
+  "replaces": {
+   "mwc": [
+    "mwc-nav"
+   ],
+   "mwi": [
+    "mwi-nav",
+    "mwi-cvt"
+   ],
+   "mwt2": [
+    "mwt2-nav"
+   ],
+   "mwh": [
+    "mwh-nav"
+   ],
+   "mwn2": [
+    "mwn2-nav"
+   ],
+   "mwg": [
+    "mwg-nav",
+    "mwg-cvt"
+   ]
+  },
+  "note": "旧 .back → .bk；mwn2-nav 的 .t 结构直接沿用；mwh-nav .au（右侧小字）→ 放 .sp 后面一个 <span class=\"mw-src\">；mwi-nav h3 → .t > b"
+ },
+ "流程页顶部标志": {
+  "use": ".mw-brand：<div class=\"mw-brand\"><span class=\"lg\">O</span>Orbit<span class=\"sp\"></span>…</div>（认证 / 引导 / 公开页，没有壳层图标）",
+  "replaces": {
+   "mwh": [
+    "mwh-brand"
+   ],
+   "mwg": [
+    "mwg-brand"
+   ]
+  }
+ },
+ "底部固定操作条": {
+  "use": ".mw-actbar：<div class=\"mw-actbar\"><div class=\"nt\">{icon}一句</div><div class=\"bts\"><span class=\"btnS\">次</span><span class=\"btnP\">推荐</span></div></div>；按钮 40 高等宽撑满，推荐在最右；.bts.auto 次按钮按文字宽；.bts > .ib3 40；.off 半透明；.mw-v 自动留 150 底距",
+  "replaces": {
+   "mwc": [
+    "mwc-bar"
+   ],
+   "mwe2": [
+    "mwe2-bar"
+   ],
+   "mwt2": [
+    "mwt2-bar",
+    "mwt2-bt",
+    "mwt2-br"
+   ],
+   "mwh": [
+    "mwh-bar"
+   ],
+   "mwn2": [
+    "mwn2-bar",
+    "mwn2-bt",
+    "mwn2-auto"
+   ],
+   "mwg": [
+    "mwg-bar",
+    "mwg-bb"
+   ],
+   "mwi": [
+    "mwi-dock"
+   ]
+  },
+  "note": "按钮行一律包在 .bts 里（旧 mwc/mwh/mwe2 直接放在 bar 里的按钮要包一层）；mwe2-bar.inp / mwi-dock（输入条）→ <div class=\"mw-actbar\"><div class=\"mw-cmp\">…</div></div>；mwg-bar .bb > span.w（独占一行）→ 拆成两个 .bts"
+ },
+ "Toast": {
+  "use": ".tst.mw-tst：<div class=\"tst mw-tst\">{check}<span>一句</span><span class=\"ta2\">动作</span></div>；默认在胶囊 / 操作条上方 90；.lo 下面什么都没有时贴底 24；.up 在两层底部条上方 150；多条用 <div class=\"mw-tsts\"><div class=\"tst\">…</div>…</div>",
+  "replaces": {
+   "mwt": [
+    "mwt-tst"
+   ],
+   "mwc": [
+    "mwc-tst"
+   ],
+   "mwt2": [
+    "mwt2-tst"
+   ],
+   "mwh": [
+    "mwh-tst"
+   ],
+   "mwn2": [
+    "mwn2-tst"
+   ],
+   "mwg": [
+    "mwg-tsts",
+    "mwg-sbar"
+   ]
+  },
+  "note": "mwg-sbar（多选后的浮动操作条）→ .tst.mw-tst（.up 在两层底部条上方）"
+ },
+ "键值行": {
+  "use": ".mw-kv：<div class=\"mw-kv\"><span class=\"l\">标签</span><div class=\"v\">值<small>第二行</small></div>[<span class=\"r\">右</span> | <span class=\"btn3 xs\">…</span>]</div>；84 | 1fr | auto，36 高；.t 多行顶对齐；.s 小号 64 栏 12 字；.v.none 未入力；.v.b 粗",
+  "replaces": {
+   "mwc": [
+    "mwc-kv"
+   ],
+   "mwi": [
+    "mwi-kv"
+   ],
+   "mwe2": [
+    "mwe2-kv",
+    "mwe2-src",
+    "mwe2-cr"
+   ],
+   "mwt2": [
+    "mwt2-kv"
+   ],
+   "mwh": [
+    "mwh-kv"
+   ],
+   "mwn2": [
+    "mwn2-kv"
+   ],
+   "mwg": [
+    "mwg-kv"
+   ]
+  },
+  "note": "旧的第一个 span → .l；值（b / div / span:last-child）→ .v；small 留在 .v 里；mwc-kv 的 .kv2（电脑版组件）在手机上换成 .mw-kv；mwg-kv（标签在上值在下）→ .mw-kv.t；mwh-kv .chg（改前 → 改后）→ .v 里 <s>旧</s> → <b>新</b>；mwe2-src（出处 + 引文 + 按钮）→ .mw-kv.t；mwe2-cr（标签 + 一排 chip）→ .mw-kv.t，.v 里放 .mw-choice"
+ },
+ "示例数据（淡色）": {
+  "use": ".mw-smp（opacity .45 不可点，包住任意标准组件）+ 标题行 .mw-smph：<div class=\"mw-smph\"><span class=\"ptag\">サンプル</span>一句</div>",
+  "replaces": {
+   "mwe": [
+    "mwe-smp"
+   ],
+   "mwi": [
+    "mwi-smp",
+    "mwi-smpk"
+   ],
+   "mwe2": [
+    "mwe2-smp",
+    "mwe2-smph"
+   ],
+   "mwt2": [
+    "mwt2-smp"
+   ],
+   "mwh": [
+    "mwh-smp"
+   ],
+   "mwn2": [
+    "mwn2-smp"
+   ],
+   "mwg": [
+    "mwg-smp",
+    "mwg-smph"
+   ]
+  },
+  "note": "mwn2-smp 里的行 → 用标准 .mw-row 放进 .mw-smp"
+ },
+ "说明": {
+  "use": ".mw-note：<div class=\"mw-note\">{info}<span>一句</span></div>（12/18 ink-2，13 图标；.acc 图标主色）；.mw-note.fill = 卡内浅灰说明块（v17：原 .box 与 ns.css 文档 .box 撞名，已改名）",
+  "replaces": {
+   "mwe": [
+    "mwe-note"
+   ],
+   "mwt": [
+    "mwt-note"
+   ],
+   "mwi": [
+    "mwi-note"
+   ],
+   "mwe2": [
+    "mwe2-note"
+   ],
+   "mwn2": [
+    "mwn2-note",
+    "mwn2-why",
+    "mwn2-tip"
+   ],
+   "mwg": [
+    "mwg-note"
+   ],
+   "mwh": [
+    "mwh-why"
+   ]
+  },
+  "note": "mwn2-note、mwh-why（带浅灰底）→ .mw-note.fill；mwg-note（图标主色）→ .mw-note.acc；mwg-note.m → .mw-note"
+ },
+ "草稿 / 原文预览块": {
+  "use": ".mw-draft：卡内浅灰块，14/22 正文；.s = 12/18 摘要；<b> = 标题行",
+  "replaces": {
+   "mwt": [
+    "mwt-draft"
+   ],
+   "mwn2": [
+    "mwn2-draft"
+   ],
+   "mwg": [
+    "mwg-draft"
+   ]
+  },
+  "note": "mwt-draft、mwg-draft（12 灰字）→ .mw-draft.s"
+ },
+ "小眉标": {
+  "use": ".mw-k：12/600 主色字（卡内一段的类型名：機会 / 結論 / 共同運営者）",
+  "replaces": {
+   "mwe2": [
+    "mwe2-k"
+   ],
+   "mwh": [
+    "mwh-k"
+   ]
+  },
+  "note": "mwh-band .k / mwn2-band .k / mwg-band .k / mwg-hd .id .k 也换成 <span class=\"mw-k\">"
+ },
+ "菜单项": {
+  "use": ".mw-mi：<div class=\"mw-mi\">{icon 18}<span>名称</span><em>值 / {check}</em></div>；48 高；.on 选中；.blank 占图标位；一组包 .mw-ml",
+  "replaces": {
+   "mwc": [
+    "mwc-mi"
+   ],
+   "mwe2": [
+    "mwe2-mi",
+    "mwe2-ml"
+   ],
+   "mwt2": [
+    "mwt2-mi",
+    "mwt2-ml",
+    "mwt2-sug"
+   ],
+   "mwh": [
+    "mwh-mi",
+    "mwh-pp"
+   ],
+   "mwn2": [
+    "mwn2-mi",
+    "mwn2-ml"
+   ],
+   "mwg": [
+    "mwg-mi"
+   ],
+   "mwi": [
+    "mwi-opt",
+    "mwi-opts"
+   ]
+  },
+  "note": "文字一律包 <span>（旧 mwc/mwh/mwn2 的裸文字要包）；右侧 .s / span / em → <em>；mwi-opt（右侧 ✓）→ .mw-mi.on + <em>{check}</em>；mwh-pp（24 头像 + 名 + 副）→ .mw-mi（> .avM + <span>名</span> + <em>副</em>）；mwt2-sug（@ 提及的候补浮层）→ 外层用 ns.css .pop 贴着输入框，里面是 .mw-mi（.on = 键盘选中）"
+ },
+ "设定 / 导航行": {
+  "use": ".mw-li：<div class=\"mw-li\"><span class=\"mw-ic\">{icon}</span><div class=\"m\"><b>名称</b><span>一句</span></div><em>值</em>{right}</div>；.nr = 没有 ›",
+  "replaces": {
+   "mwg": [
+    "mwg-li"
+   ],
+   "mwn2": [
+    "mwn2-nx"
+   ],
+   "mwe2": [
+    "mwe2-line"
+   ],
+   "mwh": [
+    "mwh-q"
+   ]
+  },
+  "note": "mwg-li .ii → .mw-ic.sq；mwn2-nx .ai、mwe2-line > i → .mw-ic（主色字的用 .mw-ic.acc）；mwh-q（28 方图标 + 名称 + 右）→ .mw-li，.mw-ic.sq"
+ },
+ "图标块": {
+  "use": ".mw-ic：32 圆 浅灰底 ink-2 图标 15；.acc 主色浅底；.sq 10 圆角",
+  "replaces": {
+   "mwt2": [
+    "mwt2-ic"
+   ],
+   "mwh": [
+    "mwh-ic"
+   ],
+   "mwg": [
+    "mwg-ic"
+   ]
+  },
+  "note": "mwt2-ic（方）→ .mw-ic.sq；mwh-ic.dk（深色实心）不保留，改 .mw-ic.acc"
+ },
+ "分组小标题": {
+  "use": ".mw-grp：<div class=\"mw-grp\">今日<em>3</em></div>（12/600 ink-2；.hot = 深色，用于「期限切れ」组）",
+  "replaces": {
+   "mwi": [
+    "mwi-grp"
+   ],
+   "mwe2": [
+    "mwe2-grp"
+   ],
+   "mwt2": [
+    "mwt2-grp",
+    "mwt2-dh"
+   ],
+   "mwn2": [
+    "mwn2-grp"
+   ],
+   "mwg": [
+    "mwg-grp",
+    "mwg-gh"
+   ],
+   "mwh": [
+    "mwh-gh"
+   ]
+  },
+  "note": "旧计数 b / span → em；mwn2-grp（18/600 画板内大标题）是画板说明不是界面，改用卡片标题或 .mw-sec；mwt2-dh.td（今天，主色字）→ .mw-grp.hot"
+ },
+ "细进度条": {
+  "use": ".mw-pb：<span class=\"mw-pb\" style=\"--p:60%\"><i></i></span>；6 高 56 宽；.w 撑满；.t 4 高",
+  "replaces": {
+   "mwi": [
+    "mwi-bar"
+   ],
+   "mwe2": [
+    "mwe2-meter"
+   ],
+   "mwt2": [
+    "mwt2-pb"
+   ],
+   "mwh": [
+    "mwh-pb"
+   ],
+   "mwn2": [
+    "mwn2-pb"
+   ]
+  },
+  "note": "宽度从 style=\"width:x\" 改成 --p；mwe2-meter 用 <u> → 改 <i>；mwn2-pb（4 高）→ .mw-pb.w.t"
+ },
+ "进度行": {
+  "use": ".mw-prog：<div class=\"mw-prog\"><span>名称</span><span class=\"mw-pb w\" style=\"--p:60%\"><i></i></span><b>3 / 5</b></div>；处理中 .mw-prog.run：<i class=\"spin\"></i><b>标题</b><span>副</span><span class=\"mw-pb w\">…</span>",
+  "replaces": {
+   "mwe2": [
+    "mwe2-prog"
+   ],
+   "mwt2": [
+    "mwt2-prog"
+   ],
+   "mwh": [
+    "mwh-prog",
+    "mwh-need"
+   ],
+   "mwn2": [
+    "mwn2-prog",
+    "mwn2-need"
+   ],
+   "mwg": [
+    "mwg-prog"
+   ],
+   "mwi": [
+    "mwi-st",
+    "mwi-quota"
+   ]
+  },
+  "note": "mwt2-prog → .mw-prog.run；mwg-prog（多步处理框）→ .card 里放几行 .mw-chk（.run / .d）；mwi-st .rw（用量：名称 + 数字）→ .mw-prog，下面的 bar → .mw-pb.w；mwh-need（名称 + 名额刻度 + 数）→ .mw-prog，中间放 .mw-pips；mwn2-need（需要的人 + 已找到几人）→ .mw-prog（右侧 b）"
+ },
+ "刻度点": {
+  "use": ".mw-pips：<span class=\"mw-pips\"><i class=\"on\"></i><i></i></span>；i 14×6；.on 主色；.w 撑满等分",
+  "replaces": {
+   "mwe2": [
+    "mwe2-pips"
+   ],
+   "mwh": [
+    "mwh-pips"
+   ],
+   "mwn2": [
+    "mwn2-pips"
+   ],
+   "mwg": [
+    "mwg-pips"
+   ]
+  },
+  "note": "mwe2 的 .d → .on；mwn2 的 <u> → <i>，并加 .w；mwg-pips 是反过来（默认实心，.x 空）→ 实心的加 .on、去掉 .x"
+ },
+ "流程步骤": {
+  "use": ".mw-stp：<div class=\"mw-stp\" style=\"--n:3\"><div class=\"t\"><b>当前步骤名</b><span class=\"sp\"></span><em>2 / 3</em></div><div class=\"trk\"><i class=\"done\"></i><i class=\"cur\"></i><i></i></div>[<div class=\"lbs\"><span class=\"done\">…</span><span class=\"cur\">…</span><span>…</span></div>]</div>",
+  "replaces": {
+   "mwe2": [
+    "mwe2-stp",
+    "mwe2-pstep"
+   ],
+   "mwt2": [
+    "mwt2-stp"
+   ],
+   "mwh": [
+    "mwh-stp",
+    "mwh-stps"
+   ],
+   "mwn2": [
+    "mwn2-stp"
+   ]
+  },
+  "note": "mwe2-stp（编号圆 + 连线）统一成细条 + .lbs；mwh-stp .trk i.on → .done/.cur；mwn2-stp .l（上面一行）→ .t，.b u → .trk i"
+ },
+ "卡内清单": {
+  "use": ".mw-chk：<div class=\"mw-chk\"><div class=\"d\"><i>{check}</i><span>完成</span></div><div class=\"w\"><i></i><span>等别人</span><em>前日</em></div><div class=\"run\"><i></i><span>进行中</span></div><div><i></i><span>要做</span><span class=\"btn3 xs\">…</span></div></div>；12/400，32 高；.i = 横排小勾",
+  "replaces": {
+   "mwe2": [
+    "mwe2-chk",
+    "mwe2-steps"
+   ],
+   "mwh": [
+    "mwh-chk",
+    "mwh-ck",
+    "mwh-mis",
+    "mwh-act"
+   ],
+   "mwg": [
+    "mwg-ck"
+   ],
+   "mwe": [
+    "mwe-nx"
+   ],
+   "mwc": [
+    "mwc-mis"
+   ]
+  },
+  "note": "mwe2-chk .mk → <i>；.wait → .w；mwe2-steps .done/.run/.todo → .d/.run/（无）；mwh-ck li.ok、mwg-ck span.ok → .mw-chk.i > div.d；mwe-nx 里的 .chk → .mw-chk；mwc-mis / mwh-mis（缺失项列表）→ .mw-chk（.lab → .mw-grp）；mwh-act（勾选小行）→ .mw-chk"
+ },
+ "状态文字": {
+  "use": ".mw-st：<span class=\"mw-st acc\">受付中</span>（6px 圆点 + 12 字；.acc 主色 600；.k 深色 600）",
+  "replaces": {
+   "mwg": [
+    "mwg-st"
+   ]
+  },
+  "note": "注意：mwc-st / mwi-st / mwh-st 同名不同物，分别见「数字条」「进度行」「完成 / 结果」"
+ },
+ "数字条": {
+  "use": ".mw-nums：<div class=\"mw-nums\" style=\"--n:3\"><div><span>参加</span><b>48<small>人</small></b></div>…</div>；格间靠留白不画线；.fill = 每格浅灰块（v17：原 .box 撞名，已改名）",
+  "replaces": {
+   "mwc": [
+    "mwc-st"
+   ],
+   "mwh": [
+    "mwh-nums"
+   ],
+   "mwn2": [
+    "mwn2-nums"
+   ],
+   "mwg": [
+    "mwg-nums"
+   ],
+   "mwt2": [
+    "mwt2-hd .nums"
+   ]
+  },
+  "note": "去掉旧的 border-top 与竖线；mwt2-hd .nums（浅灰格）→ .mw-nums.fill；mwg-nums.c2 → style=\"--n:2\""
+ },
+ "大数字": {
+  "use": ".mw-big：<div class=\"mw-big\"><b>40</b><small>人</small></div>；.m = 26",
+  "replaces": {
+   "mwe2": [
+    "mwe2-big"
+   ],
+   "mwn2": [
+    "mwn2-big"
+   ],
+   "mwg": [
+    "mwg-big"
+   ],
+   "mwe": [
+    "mwe-prep .hd .v"
+   ]
+  },
+  "note": "mwn2-big（26）→ .mw-big.m；mwe2-big 居中版放在 .mw-done 或 justify-items:center 的容器里"
+ },
+ "对象预览": {
+  "use": ".mw-obj：<div class=\"mw-obj\">[<span class=\"avM\">高</span> | <span class=\"mw-th\" style=\"background-image:url()\"></span> | <span class=\"ill …\">]<div class=\"m\"><b>名</b><span>副</span></div><span class=\"r\">右</span></div>；卡内浅灰块，无外投影；.on 主色细边；.e 空位（<span class=\"pl\">{plus}</span>）",
+  "replaces": {
+   "mwc": [
+    "mwc-obj"
+   ],
+   "mwt2": [
+    "mwt2-obj"
+   ],
+   "mwh": [
+    "mwh-obj",
+    "mwh-slot",
+    "mwh-nxt",
+    "mwh-slots"
+   ],
+   "mwn2": [
+    "mwn2-obj"
+   ],
+   "mwg": [
+    "mwg-obj"
+   ],
+   "mwe": [
+    "mwe-nx .ev"
+   ],
+   "mwe2": [
+    "mwe2-prep"
+   ]
+  },
+  "note": "mwn2-obj .t → .m；mwc-obj 的 b/span 包进 .m；mwt2-obj.c（当一级卡用）→ 外面套 .card，里面不用 mw-obj；mwh-slot（共同運営者名额）→ .mw-obj（已填）/ .mw-obj.e（空）；mwh-slots（名额列表容器）→ 普通 grid 容器 <div class=\"mw-ml\" style=\"gap:8px\">"
+ },
+ "缩略图": {
+  "use": ".mw-th：44 封面缩略（.s 36、.xs 30×22 行内、.off 去色）",
+  "replaces": {
+   "mwe": [
+    "mwe-th"
+   ],
+   "mwe2": [
+    "mwe2-th"
+   ],
+   "mwh": [
+    "mwh-th"
+   ]
+  },
+  "note": "mwe2-th → .mw-th.xs；mwe-th 的 saturate(.55) → .mw-th.off"
+ },
+ "头像叠": {
+  "use": ".mw-avs：<span class=\"mw-avs\"><span class=\"avM\">伊</span>…</span>（24 + 2px 描边；在 .mw-obj 里自动换成浅灰描边）",
+  "replaces": {
+   "mwe2": [
+    "mwe2-avs"
+   ],
+   "mwh": [
+    "mwh-avs"
+   ],
+   "mwg": [
+    "mwg-avs"
+   ]
+  },
+  "note": "mw-nudge .np .avs 是样板页里的同一东西，可不动"
+ },
+ "对象头卡": {
+  "use": ".card.mw-hd：<div class=\"card mw-hd\"><span class=\"avM\">高</span><div class=\"id\">[<span class=\"mw-k\">类型</span>]<div class=\"t\"><h3>名字 22</h3>[<span class=\"ptag\">…</span>]</div><span>一行</span></div>[<div class=\"mw-nums\">…</div>][<div class=\"mw-btns\">…</div>]</div>；.a 右上一个 XS 按钮",
+  "replaces": {
+   "mwt2": [
+    "mwt2-hd"
+   ],
+   "mwh": [
+    "mwh-hd"
+   ],
+   "mwn2": [
+    "mwn2-hd"
+   ],
+   "mwg": [
+    "mwg-hd"
+   ],
+   "mwe2": [
+    "mwe2-pp"
+   ]
+  },
+  "note": "mwt2-hd .id 外层去掉，直接两列；mwg-hd .lead .avM → 直接子 .avM；mwh-hd（带封面）→ .card.mw-cover；mwn2-hd .id h2 → .id .t h3；mwe2-pp（56 头像 + 22 名）→ .mw-hd（不包卡时去掉 .card）"
+ },
+ "封面头卡": {
+  "use": ".card.mw-cover：<div class=\"card mw-cover\"><div class=\"cv\" style=\"background-image:url()\"><span class=\"dtc\"><small>12月</small><b>14</b></span><span class=\"st\">参加予定</span></div><div class=\"bd\"><h2>活动名</h2>…</div></div>；.cv.past 去色；.cv.none 无封面 64",
+  "replaces": {
+   "mwe2": [
+    "mwe2-hero",
+    "mwe2-poster"
+   ],
+   "mwh": [
+    "mwh-hd",
+    "mwh-nx",
+    "mwh-nocv"
+   ]
+  },
+  "note": ".bdg → .st；mwh-nx .bd > b（18）保留为 .bd > b"
+ },
+ "日期块": {
+  "use": ".mw-cal：纸质日历 44（<span class=\"mw-cal\"><small>12月</small><b>14</b></span>），没有封面时代表活动 / 预定",
+  "replaces": {
+   "mwc": [
+    "mwc-cal"
+   ]
+  },
+  "note": "mwt2-cal（月历格）是 Task 日历业务图形，留在页面"
+ },
+ "卡内按钮行": {
+  "use": ".mw-btns：<div class=\"mw-btns\">[<span class=\"nt\">左侧一句</span>]<span class=\"btnS\">次</span><span class=\"btnP\">推荐</span></div>；靠右，推荐最右；M 按钮 36；.w 两个撑满等分 40",
+  "replaces": {
+   "mwe2": [
+    "mwe2-acts"
+   ],
+   "mwn2": [
+    "mwn2-acts"
+   ],
+   "mwg": [
+    "mwg-acts"
+   ],
+   "mwh": [
+    "mwh-st .acts",
+    "mwh-btns"
+   ],
+   "mwi": [
+    "mwi-emp .acts",
+    "mwi-ft2"
+   ],
+   "mwt2": [
+    "mwt2-hd .acts",
+    "mwt2-del"
+   ]
+  },
+  "note": "去掉旧 border-top 线（卡内不画分隔线）；mwe2-acts .sp 不再需要（.nt 自己撑开）；mwg-acts.l（靠左）不再允许；mwi-ft2（主按钮独占一行）→ 两个 .mw-btns.w 叠放；mwt2-del（居中的灰字「删除」）→ 动作一律是按钮：.mw-btns 里一个 .btnS"
+ },
+ "横排一行": {
+  "use": ".mw-line：标题 / 小字 + .sp + 小操作（XS 按钮 / 去别处看的文字链接）；28 高",
+  "replaces": {
+   "mwt": [
+    "mwt-line"
+   ],
+   "mwt2": [
+    "mwt2-row2"
+   ],
+   "mwg": [
+    "mwg-row2",
+    "mwg-g"
+   ],
+   "mwe2": [
+    "mwe2-g"
+   ],
+   "mwh": [
+    "mwh-tb"
+   ]
+  },
+  "note": "mwg-row2 .mwg-sp → .sp；mwe2-g（mini 卡里的细条行）→ .mw-line 里放 .mw-pb.w；mwh-tb（横滑的表格小卡）→ .card 放进样板 .mw-hs，卡头用 .ch（v17：卡片里面的标题行一律 .ch）"
+ },
+ "图例": {
+  "use": ".mw-lg：<div class=\"mw-lg\"><span style=\"--c:var(--acc)\">参加 <b>32</b></span>…</div>（7px 圆点，.sq 方块，span.e 空心）；四格对齐带计数的用样板里的 .mw-leg",
+  "replaces": {
+   "mwe2": [
+    "mwe2-lg"
+   ],
+   "mwt2": [
+    "mwt2-lg",
+    "mwt2-lgd"
+   ],
+   "mwh": [
+    "mwh-lg"
+   ],
+   "mwn2": [
+    "mwn2-lg"
+   ],
+   "mwg": [
+    "mwg-lg"
+   ]
+  },
+  "note": "mwt2-lg / mwh-lg（方块）→ .mw-lg.sq；mwn2-lg 的 <i class=\"pick/busy/off\"> 是时间格图例 → .mw-lg.sq 的 span 用 --c 指定颜色；mwt2-lgd（日历种类）→ .mw-lg，--c 用 var(--acc) / var(--acc-2)"
+ },
+ "分段条": {
+  "use": ".mw-stk（样板已有）：<div class=\"mw-stk\"><i style=\"--c:var(--acc);width:40%\"></i>…<i class=\"e\" style=\"width:20%\"></i></div>；10 高",
+  "replaces": {
+   "mwe2": [
+    "mwe2-strip",
+    "mwe2-mix"
+   ],
+   "mwt2": [
+    "mwt2-mix",
+    "mwt2-sbar"
+   ]
+  },
+  "note": "mwe2-strip i.r/.done/.now → 用 --c 指定颜色；mwt2-mix i.e → .e；mwt2-strip（一天的时间带）是 Task 日历业务图形，留在页面"
+ },
+ "横条排名": {
+  "use": ".mw-hb：<div class=\"mw-hb\"><div class=\"pl\"><span>名称</span><i><b style=\"width:72%\"></b></i><em>41</em></div>…</div>（84 | 条 | 32）",
+  "replaces": {
+   "mwn2": [
+    "mwn2-hb"
+   ],
+   "mwg": [
+    "mwg-hb"
+   ]
+  },
+  "note": "mwn2-hb 的第 4 列 small（差值）去掉或并进 em；.fade → 外层 .mw-smp"
+ },
+ "选项 chip": {
+  "use": ".mw-choice > .mw-chip：<div class=\"mw-choice\"><span class=\"mw-chip on\">投資家</span><span class=\"mw-chip\">製造業<em>12</em></span></div>；32 高 8 圆角 14 字；.on 主色浅底 + 主色细边 + 600；.s 24 高只读小 chip；.more 灰字",
+  "replaces": {
+   "mwt": [
+    "mwt-chips"
+   ],
+   "mwt2": [
+    "mwt2-chips",
+    "mwt2-chip"
+   ],
+   "mwh": [
+    "mwh-chips",
+    "mwh-tags"
+   ],
+   "mwn2": [
+    "mwn2-chips",
+    "mwn2-chip"
+   ],
+   "mwg": [
+    "mwg-chips",
+    "mwg-chip",
+    "mwg-tags",
+    "mwg-sug"
+   ],
+   "mwe2": [
+    "mwe2-f",
+    "mwe2-ocs",
+    "mwe2-cr"
+   ]
+  },
+  "note": "容器 *-chips / *-tags → .mw-choice（注意：样板的 .mw-chips 是 iOrbit 横滑建议，不是这个）；面板里的 .chipS（样板 network 已用）视觉相同，新页面一律用 .mw-chip；mwg-chip / mwg-tags .chipS（24 高）→ .mw-chip.s；mwg-sug（主色细边的建议）→ .mw-chip.s；mwg-chips.r（靠右）→ style 去掉，chip 组一律左起"
+ },
+ "单选 / 多选行": {
+  "use": ".mw-pick：<div class=\"mw-pick on\"><span class=\"opt rd on\"><i></i></span><div class=\"m\"><b>名称</b><span>一句</span></div><span class=\"v\">值</span>[<span class=\"seg3 x\">…</span>]</div>；52 高",
+  "replaces": {
+   "mwh": [
+    "mwh-pick"
+   ],
+   "mwg": [
+    "mwg-pick",
+    "mwg-del"
+   ],
+   "mwt2": [
+    "mwt2-ocs"
+   ],
+   "mwe2": [
+    "mwe2-pick"
+   ]
+  },
+  "note": "mwg-pick .cb → <span class=\"opt cb on\"><i></i></span>；.t → .m；mwg-pick .seg3 → .seg3.x；mwe2-pick（显示已选的框）是下拉框 → 用 ns.css .sel；mwg-del（要删的项 + 勾）→ .mw-pick（.opt.cb）；mwe2-pick → 不是选项行，是已选值的下拉框：用 ns.css .sel"
+ },
+ "开关行": {
+  "use": ".mw-sw：<div class=\"mw-sw\"><div class=\"m\"><b>名称</b><span>一句</span></div><span class=\"sw on\"><i></i></span></div>；52 高；开关 44×26；右侧也可放 32 高 .sel / .seg3",
+  "replaces": {
+   "mwe2": [
+    "mwe2-sw"
+   ],
+   "mwh": [
+    "mwh-sw"
+   ]
+  },
+  "note": "mwe2-sw（只有文字）→ .m 换成 <div class=\"m t\">文字</div>"
+ },
+ "表单分区": {
+  "use": ".mw-form（字段间 14；.frow 两列、.frow.lw 日期 + 时间（v17：原 .frow.dt 与 ns.css 日期块 .dt 撞名，已改名）；输入 40 高；.tarea .mid 72 / .tall 200）+ 分区标题 .mw-fsec（<b>14/600</b><span>12 说明</span>）+ 分区之间 .mw-sep",
+  "replaces": {
+   "mwe2": [
+    "mwe2-form",
+    "mwe2-wrap"
+   ],
+   "mwt2": [
+    "mwt2-form",
+    "mwt2-dtr",
+    "mwt2-mid",
+    "mwt2-sh"
+   ],
+   "mwh": [
+    "mwh-form",
+    "mwh-ag"
+   ],
+   "mwn2": [
+    "mwn2-sh"
+   ]
+  },
+  "note": "mwt2-dtr → .frow.lw；mwt2-mid → .tarea.mid；mwn2-sh → .mw-fsec；mwe2-wrap（多行输入）→ .tarea；mwt2-sh（画板里 18/600 大标题）→ .mw-fsec 或 .mw-sec；mwh-ag（议程编辑行：时间 + 内容 + 删除）→ .frow（style=\"grid-template-columns:64px minmax(0,1fr) 32px\"）"
+ },
+ "分隔线": {
+  "use": ".mw-sep：1px 细线，只用于底部面板 / 表单分区（卡片里不用）；.full 面板通栏",
+  "replaces": {
+   "mwe2": [
+    "mwe2-sep"
+   ],
+   "mwt2": [
+    "mwt2-sep"
+   ],
+   "mwn2": [
+    "mwn2-sep"
+   ],
+   "mwg": [
+    "mwg-sep"
+   ]
+  },
+  "note": "mwn2-sep（-16 通栏）→ .mw-sep.full；卡片里的 *-sep 直接删，用留白"
+ },
+ "输入条": {
+  "use": ".mw-cmp：<div class=\"mw-cmp\"><span class=\"ta\">占位</span><span class=\"ib3\">{at}</span><span class=\"go\">{send}</span></div>；44 高 12 圆角细边（不是面）；.ty 已输入；.off 不可用；.float 悬浮在导航胶囊上方",
+  "replaces": {
+   "mwt2": [
+    "mwt2-cmp"
+   ],
+   "mwg": [
+    "mwg-cmp",
+    "mwg-q2",
+    "mwg-cr"
+   ],
+   "mwi": [
+    "mwi-in"
+   ],
+   "mwe2": [
+    "mwe2-bar.inp"
+   ]
+  },
+  "note": "mwg-cmp（悬浮）→ .mw-cmp.float，里面的 .rw 去掉一层；mwg-cmp .nt2 → 上面一行 .mw-ctx 或下面一行 .mw-note；mwg-cmp 内嵌 .bnr → 放到 .mw-cmp 上方单独一行；mwg-cr（输入光标）→ <span class=\"ta\"> 里放一个 1.5px 主色竖线 span，不另立组件"
+ },
+ "关联对象行": {
+  "use": ".mw-ctx：<div class=\"mw-ctx\">{icon}<span>返信先 <b>高橋 美咲</b></span></div>（12 字、14 主色图标；面板 / 输入条上方「对哪件事」）",
+  "replaces": {
+   "mwt": [
+    "mwt-ctx"
+   ],
+   "mwn2": [
+    "mwn2-ctx"
+   ],
+   "mwg": [
+    "mwg-ctx"
+   ]
+  },
+  "note": "去掉旧的 border-top / border-bottom 线"
+ },
+ "来源标注": {
+  "use": ".mw-src：<span class=\"mw-src\">{card}名刺 · 6/21</span>（.own = 自己填的；v17：原 .me 与 ns.css .m3 .me 撞名，已改名）",
+  "replaces": {
+   "mwn2": [
+    "mwn2-src"
+   ],
+   "mwg": [
+    "mwg-src"
+   ]
+  },
+  "note": "mwe2-src（出处 + 引文 + 按钮）不是这个：→ .mw-kv.t（.l 出处，.v 引文，右侧 XS 按钮）"
+ },
+ "空状态": {
+  "use": ".mw-empty：<div class=\"mw-empty\"><span class=\"ill memo\"><i></i></span><b>一句</b><span>说明</span><span class=\"btnP\">下一步</span></div>；.l 左对齐；.inl 一行（文字 + XS）；.lg 标题 18（v17：原 .big 与 ui.css .big 撞名，已改名）；没有合适实物时用 <span class=\"mw-ic\">",
+  "replaces": {
+   "mwc": [
+    "mwc-emp"
+   ],
+   "mwi": [
+    "mwi-emp",
+    "mwi-none"
+   ],
+   "mwt2": [
+    "mwt2-emp"
+   ],
+   "mwg": [
+    "mwg-emp",
+    "mwg-full"
+   ],
+   "mwe2": [
+    "mwe2-empty",
+    "mwe2-ends"
+   ],
+   "mwn2": [
+    "mwn2-empty"
+   ],
+   "mwh": [
+    "mwh-nr"
+   ]
+  },
+  "note": "旧 .ei 图标圆 → .mw-ic（或换成 .ill 实物）；mwc-emp → .mw-empty.inl；mwi-emp → .mw-empty.l；mwe2-empty .none2 → .mw-empty；.acts → .mw-btns；mwg-full → .mw-empty.full"
+ },
+ "完成 / 结果": {
+  "use": ".mw-done：<div class=\"mw-done\"><i>{check}</i><b>18 标题</b><span>一句</span>[<div class=\"mw-draft s\">摘要</div>][<div class=\"mw-btns w\">…</div>]</div>；.mut 中性结果",
+  "replaces": {
+   "mwe2": [
+    "mwe2-done"
+   ],
+   "mwh": [
+    "mwh-st"
+   ]
+  },
+  "note": "mwh-st .ic → <i>（.ic.mut → .mw-done.mut）；mwh-st .kv → .mw-draft.s；.acts → .mw-btns.w"
+ },
+ "骨架": {
+  "use": ".mw-sk（一行：32 圆 + 两条 + 48）/ .mw-bones（块：.bone.t 标题、.bone.b 按钮、.w80/.w60/.w40）；.bone 来自 ns.css",
+  "replaces": {
+   "mwe2": [
+    "mwe2-bones"
+   ],
+   "mwh": [
+    "mwh-bones"
+   ],
+   "mwt2": [
+    "mwt2-bn",
+    "mwt2-sk"
+   ],
+   "mwn2": [
+    "mwn2-bn"
+   ],
+   "mwg": [
+    "mwg-sk"
+   ],
+   "mwc": [
+    "mwc-bn"
+   ]
+  },
+  "note": "mwn2-bn .c → .bone.c；mwg-sk .tx → 直接子 div；mwe2-bones .h22 → .bone.t"
+ },
+ "横幅": {
+  "use": ".bnr（ns.css）+ 手机两行版：<div class=\"bnr\">{icon}<div class=\"t2\"><b>标题</b><span>说明</span></div><span class=\"btn3 xs\">…</span></div>；贴页面底色 = 一级面",
+  "replaces": {},
+  "note": "页面文件里对 .bnr 的覆盖删掉；.bnr.ac → 默认（图标本来就是主色）"
+ },
+ "摘要带": {
+  "use": ".mw-band：<div class=\"mw-band\"><span class=\"mw-k\">機会</span><p>结论 <b>数字</b></p><span class=\"w\">依据</span><div class=\"fig\">图</div></div>；.sp2 左文右图（右 .mw-ring 56 / .mw-big）",
+  "replaces": {
+   "mwe2": [
+    "mwe2-band"
+   ],
+   "mwh": [
+    "mwh-band"
+   ],
+   "mwn2": [
+    "mwn2-band"
+   ],
+   "mwg": [
+    "mwg-band"
+   ]
+  },
+  "note": ".k → .mw-k；mwg-band .hv（大数字 + 图）→ .mw-big + .fig；mwe2-band .fg（环 + 字）→ .mw-band.sp2"
+ },
+ "卡内小块": {
+  "use": ".mw-tiles：<div class=\"mw-tiles\"><div><span class=\"ai\">{icon}</span><b>名称</b><span>一句</span></div>…</div>；浅灰块 2–3 格（.c2 两列；.on 主色细边）",
+  "replaces": {
+   "mwe2": [
+    "mwe2-tiles",
+    "mwe2-slots"
+   ],
+   "mwn2": [
+    "mwn2-pv"
+   ],
+   "mwi": [
+    "mwi-can"
+   ],
+   "mwg": [
+    "mwg-can",
+    "mwg-tiles",
+    "mwg-use"
+   ],
+   "mwt2": [
+    "mwt2-use"
+   ]
+  },
+  "note": "mwn2-tiles（凸起的统计小卡，在页面底色上）不是这个 → 样板 .mw-mini（.l.dot + --c 色点，.on 选中）；mwt2-use → .mw-tiles.c2；mwg-use（居中 + 次数）→ .mw-tiles.cen（em / em.out）；mwe2-slots（时间候补，可选）→ .mw-tiles.c2 + .on"
+ },
+ "次 KPI 小卡": {
+  "use": ".mw-mini（样板已有）：三格凸起小卡；新增 .l.dot（--c 色点）与 > div.on（主色细边）",
+  "replaces": {
+   "mwn2": [
+    "mwn2-tiles"
+   ],
+   "mwh": [
+    "mwh-fun",
+    "mwh-steps"
+   ]
+  },
+  "note": "mwh-steps（引导三步的凸起小卡）→ 样板 .mw-add.raised（.on 当前步 = 主色细边：.mw-mini > div.on 同款）；mwn2-tiles → .mw-mini"
+ },
+ "占位 / 拖放目标": {
+  "use": ".mw-slot：<div class=\"mw-slot tgt\"><b>ここに移動</b><span>一句</span></div>（虚线框；.tgt 正在拖到这里；检查器不当面）",
+  "replaces": {
+   "mwg": [
+    "mwg-slot"
+   ]
+  },
+  "note": "mwh-slot 是名额行 → .mw-obj / .mw-obj.e；mwn2-slots（圆桌头像位）是业务图形，留在页面"
+ },
+ "名额格": {
+  "use": ".mw-seats：<div class=\"mw-seats\" style=\"--c:20\"><u class=\"a\"></u><u class=\"p\"></u><u></u>…</div>；.i 行内小圆点版（<span class=\"mw-seats i\"><u class=\"a\"></u>…</span>）",
+  "replaces": {
+   "mwe2": [
+    "mwe2-seats"
+   ],
+   "mwt2": [
+    "mwt2-seats"
+   ],
+   "mwh": [
+    "mwh-seats"
+   ]
+  },
+  "note": "mwt2-seats <i class=\"f\"> → .mw-seats.i <u class=\"a\">；.k（斜线）不保留，改 .p"
+ },
+ "周格": {
+  "use": ".mw-wk：<div class=\"mw-wk\"><div class=\"td\"><span>月</span><b>2</b><i></i></div>…</div>（.td 今天实心、.pk 选中浅底、.we 周末、i 预定点 / i.k 深色点）",
+  "replaces": {
+   "mwt2": [
+    "mwt2-wk"
+   ],
+   "mwg": [
+    "mwg-wk"
+   ],
+   "mwi": [
+    "mwi-wk"
+   ]
+  },
+  "note": "mwg-wk 的 b（曜日）/ small（日期）→ span / b；mwi-wk（7 根柱）→ 样板 .mw-bars + .mw-axis.c7"
+ },
+ "时间格": {
+  "use": ".mw-avail：<div class=\"mw-avail\" style=\"--d:5\"><em></em><span>月<b>2</b></span>…<em>10:00</em><i></i><i class=\"busy\"></i><i class=\"pick\">10:00</i>…</div>",
+  "replaces": {
+   "mwn2": [
+    "mwn2-wk"
+   ],
+   "mwg": [
+    "mwg-day"
+   ]
+  },
+  "note": "mwg-day（一天的横向时间带）是 Task 日历业务图形，可留在页面；mwn2-wk 换名即可"
+ },
+ "日程表": {
+  "use": ".mw-ag：<div class=\"mw-ag\"><div class=\"r\"><time>19:00</time><i></i><div><b>内容</b><span>补充</span></div><em>いま</em></div>…</div>（.r 现在，.done 已过，点 .mt / .ev 区分种类）",
+  "replaces": {
+   "mwe2": [
+    "mwe2-ag"
+   ],
+   "mwt2": [
+    "mwt2-tl"
+   ]
+  },
+  "note": "mwt2-tl（时间 | 色条 | 内容）→ .mw-ag，色条种类改成点的 .mt / .ev；.cand → em 里写「候補」"
+ },
+ "时间线": {
+  "use": ".mw-tl：<div class=\"mw-tl\"><div><span class=\"ic\">{icon}</span><div class=\"m\"><b>标题</b><span>一句</span></div><time>3日前</time></div>…</div>；.mw-tl.h = 横向里程碑（<div class=\"n\"><i></i><span>公開</span><time>12/13</time></div>）",
+  "replaces": {
+   "mwc": [
+    "mwc-tl"
+   ],
+   "mwg": [
+    "mwg-tl",
+    "mwg-tl1"
+   ]
+  },
+  "note": "mwc-tl 里电脑版 .tl/.ti 结构 → .mw-tl > div；mwg-tl → .mw-tl.h"
+ },
+ "要点列表": {
+  "use": ".mw-ul：<div class=\"mw-ul\"><span>{check}<span>一项</span></span><span class=\"no\">{x}<span>不包含</span></span></div>；.s 小号灰；.n 编号圈（<div><i>1</i><div><b>标题</b><span>说明</span></div></div>）",
+  "replaces": {
+   "mwh": [
+    "mwh-ul"
+   ],
+   "mwg": [
+    "mwg-ul",
+    "mwg-faq"
+   ],
+   "mwt2": [
+    "mwt2-li",
+    "mwt2-ul",
+    "mwt2-q"
+   ]
+  },
+  "note": "mwt2-li → .mw-ul.s；mwg-faq（编号 + 标题 + 说明）→ .mw-ul.n；mwt2-ul（下划线强调）不保留；mwt2-q（编号问题 + 回答）→ .mw-ul.n（i.done 改成 <i>{check}</i>）"
+ },
+ "事实一行": {
+  "use": ".mw-fx：<div class=\"mw-fx\"><span>{pin}渋谷</span><span>{users}48 人</span></div>；.c2 两列（深色字）",
+  "replaces": {
+   "mwh": [
+    "mwh-fx"
+   ],
+   "mwe2": [
+    "mwe2-fx"
+   ]
+  },
+  "note": "mwe2-fx > div → span，并加 .c2"
+ },
+ "长文": {
+  "use": ".mw-md（14/22 Markdown 正文；.fold 折叠）",
+  "replaces": {
+   "mwe2": [
+    "mwe2-md"
+   ],
+   "mwh": [
+    "mwh-md"
+   ]
+  }
+ },
+ "问与答": {
+  "use": ".mw-faq：<div class=\"mw-faq\"><div class=\"q\"><span class=\"qi\">{help}</span>问题{right}</div><p>答案</p></div>",
+  "replaces": {
+   "mwh": [
+    "mwh-faq"
+   ]
+  },
+  "note": "mwg-faq 是编号步骤 → .mw-ul.n"
+ },
+ "导语": {
+  "use": ".mw-hello：<div class=\"mw-hello\"><b>18/600 一句</b><span>14 灰说明</span></div>",
+  "replaces": {
+   "mwi": [
+    "mwi-hello"
+   ],
+   "mwg": [
+    "mwg-hello"
+   ],
+   "mwh": [
+    "mwh-hero"
+   ]
+  },
+  "note": "mwi-hello h3 → b，p → span；mwh-hero（落地页开头的包裹层）→ .mw-hello"
+ },
+ "对话": {
+  "use": ".msgs.mw-msgs（气泡用 ns.css .bb / .bb.me；日程提案 .apt 撑满）；气泡不是面",
+  "replaces": {
+   "mwi": [
+    "mwi-msgs",
+    "mwi-chat"
+   ],
+   "mwg": [
+    "mwg-msgs",
+    "mwg-bb"
+   ]
+  },
+  "note": "mwg-bb 换成 ns.css 的 .bb"
+ },
+ "预览卡": {
+  "use": ".mw-pvc：「对方看到的样子」（细边无外投影；.hd 36 头像 + 名；.tg 标签；.hid 不公开的项目）",
+  "replaces": {
+   "mwh": [
+    "mwh-pvc",
+    "mwh-pvw"
+   ],
+   "mwg": [
+    "mwg-pvc",
+    "mwg-pvs"
+   ]
+  }
+ },
+ "列表行状态": {
+  "use": ".mw-row（样板已有）+ .rd 已读 / .on 选中主色浅底 / .done 划线 / .ud 未读点 / .ub 未读数 / .al 顶对齐",
+  "replaces": {
+   "mwe2": [
+    "mwe2-row2",
+    "mwe2-mr",
+    "mwe2-pcs"
+   ],
+   "mwg": [
+    "mwg-nr",
+    "mwg-sr",
+    "mwg-tr"
+   ],
+   "mwt": [
+    "mwt-done",
+    "mwt-on"
+   ],
+   "mwh": [
+    "mwh-row"
+   ],
+   "mwn2": [
+    "mwn2-row",
+    "mwn2-on",
+    "mwn2-wrap"
+   ],
+   "mwt2": [
+    "mwt2-act"
+   ],
+   "mwi": [
+    "mwi-on"
+   ]
+  },
+  "note": "mwe2-row2 .m > .s2 → .m .s；mwe2-row2.on（主色浅底）→ .mw-row.on（主色浅底，11-30 主会话定：选中行 = 主色浅底）；mwg-nr .tx → .m，.rt → .r；mwt-done → .mw-row.done；mwt2-act（人 + 勾选 + 行内按钮）→ .mw-row（.sel → .on，.ck2.on → .ck.on）；mwi-on / mwn2-on → .mw-row.on；mwn2-wrap → .mw-row.wrap；mwt-on → .ck.on；mw-tool / mw-shell 里的 .ib3.mwn2-on / .mwi-on → .ib3.on"
+ },
+ "固定高度画框": {
+  "use": ".m3.mw.mw-fix（844 高，用于有底部条 / 面板 / Toast 的画板）",
+  "replaces": {
+   "mwe2": [
+    "mwe2-fix"
+   ],
+   "mwh": [
+    "mwh-fix"
+   ],
+   "mwi": [
+    "mwi-clip",
+    "mwi-full",
+    "mwi-io"
+   ],
+   "mwt2": [
+    "mwt2-clip",
+    "mwt2-pv"
+   ]
+  },
+  "note": "mwi-full / mwi-io / mwt2-pv（给底部条留白）→ 删掉：.mw-v 后面跟 .mw-actbar 时自动留 150；悬浮输入条 .mw-cmp.float 的页面给 .mw-v 写 style=\"padding-bottom:170px\""
+ },
+ "名片缩略（实物）": {
+  "use": "ns.css .ill.meishi / .ill.stack（实物小插图）；不再画私有名片缩略",
+  "replaces": {
+   "mwc": [
+    "mwc-mc"
+   ],
+   "mwh": [
+    "mwh-mc"
+   ],
+   "mwn2": [
+    "mwn2-mc",
+    "mwn2-fan"
+   ]
+  },
+  "note": "mwn2-mc.l（扫描结果的大图预览）是名刺スキャン业务图形，可留在页面"
+ },
+ "_留在页面的业务图形（只此一页用，不进组件库）": {
+  "use": "保留页面私有类，但内部只用令牌色和标准字号；如果第二个页面也要用，先提到组件库",
+  "replaces": {
+   "mwe2": [
+    "mwe2-rt（圆桌）",
+    "mwe2-seats 以外的座位图 mwe2-rnd",
+    "mwe2-poster",
+    "mwe2-live"
+   ],
+   "mwt2": [
+    "mwt2-cal（月历格）",
+    "mwt2-day（日视图）",
+    "mwt2-strip（时间带）",
+    "mwt2-ring"
+   ],
+   "mwn2": [
+    "mwn2-slots（圆桌头像位）",
+    "mwn2-mc.l / mwn2-fan（名刺スキャン预览）",
+    "mwn2-map",
+    "mwn2-cmp（合并对照表）",
+    "mwn2-scale"
+   ],
+   "mwh": [
+    "mwh-scan",
+    "mwh-qrr",
+    "mwh-seat / mwh-seats 的分桌图",
+    "mwh-trend",
+    "mwh-rings"
+   ],
+   "mwg": [
+    "mwg-24 / mwg-24ax（24 小时用量）",
+    "mwg-day",
+    "mwg-mtr",
+    "mwg-dic"
+   ],
+   "mwi": [
+    "mwi-quota（额度环）"
+   ]
+  }
+ },
+ "段落": {
+  "use": ".mw-p：独立一段 14/22（.s = 12/18 灰）",
+  "replaces": {
+   "mwt2": [
+    "mwt2-p",
+    "mwt2-s"
+   ],
+   "mwh": [
+    "mwh-p"
+   ],
+   "mwn2": [
+    "mwn2-p",
+    "mwn2-s"
+   ],
+   "mwg": [
+    "mwg-p"
+   ]
+  },
+  "note": "mwg-p.s → .mw-p.s；mwt2-s / mwn2-s → .mw-p.s"
+ },
+ "坐标轴": {
+  "use": ".mw-axis（样板已有）：迷你柱 / 时间带下方的刻度（12 num ink-3）；.c7 = 7 列",
+  "replaces": {
+   "mwt2": [
+    "mwt2-ax"
+   ],
+   "mwn2": [
+    "mwn2-ax"
+   ]
+  }
+ },
+ "页签行加按钮": {
+  "use": ".mw-tabs.g（样板 .mw-tabs + 间距 8，可放一个 XS 按钮）；工具行用样板 .mw-tool",
+  "replaces": {
+   "mwh": [
+    "mwh-rt"
+   ],
+   "mwt2": [
+    "mwt2-tb"
+   ]
+  },
+  "note": "mwt2-tb（36 高工具行）→ .mw-tool（搜索 40 + 图标按钮 40），同一行同高"
+ },
+ "二维码": {
+  "use": ".mw-qr：<div class=\"mw-qr\"><i class=\"on\"></i><i></i>…</div>（白纸 21×21，脚本生成；.s 120）+ 外层 .mw-qrw（居中：码 + b + span；.lr 左码右字）",
+  "replaces": {
+   "mwe2": [
+    "mwe2-qr",
+    "mwe2-qrw",
+    "mwe2-qrl"
+   ],
+   "mwn2": [
+    "mwn2-qr",
+    "mwn2-qrw"
+   ]
+  },
+  "note": "mwe2-qr 是 i.o = 空格（反过来）→ 改成黑格加 .on；mwn2-qr 是 25 格 → style=\"--g:25\""
+ },
+ "_页面作用域类": {
+  "use": "迁移后删掉画框上的作用域类，组件不依赖它（v16 组件只认 .m3.mw）",
+  "replaces": {
+   "mwt2": [
+    "mwt2-f"
+   ],
+   "mwh": [
+    "mwh"
+   ],
+   "mwg": [
+    "mwg"
+   ],
+   "mwe2": [
+    "mwe2"
+   ]
+  }
+ },
+ "_决策项": {
+  "use": "DecisionItem（要你拍板）手机版 = 样板 .mw-nudge（提醒卡）；面板里的判断项 = .mw-band（.mw-k 来源 + p 问题）+ .mw-btns",
+  "replaces": {
+   "mwt": [
+    "mwt-dec"
+   ],
+   "mwg": [
+    "mwg-dec"
+   ]
+  }
+ },
+ "v17 · 卡头统一（卡内 .ch / 卡外 .mw-sec / .mw-sec.x）": {
+  "use": "卡片里面的标题行 = 电脑版同一个 .ch：<div class=\"card\"><div class=\"ch\"><b>標題</b><span class=\"sp\"></span><a>すべて ›</a></div>…</div>；手机上一律不画底线，下留 10（.card.mw-list 留 2，行自带 9 上内边距）。卡外的分区标题 = .mw-sec；带右侧进度 / 按钮 = .mw-sec.x：<div class=\"mw-sec x\"><b>…</b><span class=\"sp\"></span><span class=\"pg\"><i style=\"--p:80%\"><u></u></i>80%</span><span class=\"btn3 xs\">編集</span></div>",
+  "replaces": {
+   "样板": [
+    ".mw-cardhd"
+   ],
+   "mwc": [
+    "卡内 .mw-line 当卡头"
+   ],
+   "mwe": [
+    ".card.mw-list 只为去掉 .ch 底线"
+   ],
+   "mwg": [
+    "所有带标题的卡都加 .mw-list 去线"
+   ],
+   "mwt2": [
+    "私有规则去 .ch 底线"
+   ]
+  },
+  "note": "旧 → 新：卡头 .mw-line（<b>標題</b><span class=\"sp\"></span>…）→ .ch；为去线而加的 .mw-list → 只在真的是行列表时才加；.mw-cardhd → .mw-sec.x（home 已换）。.mw-sec 里的无类名 span 才是 12 灰，.btn3 / .ptag 不再被染灰"
+ },
+ "v17 · 撞名改名": {
+  "use": ".mw-note.fill · .mw-nums.fill（原 .box）· .mw-empty.lg（原 .big）· .mw-src.own（原 .me）· .frow.lw（原 .frow.dt）；手机组件里的 .t 一律跟随正文字体（ns.css 把 .m3.f1–f7 .t 强制成 Inter）",
+  "replaces": {
+   "全部手机页": [
+    ".mw-note.box",
+    ".mw-nums.box",
+    ".mw-empty.big",
+    ".mw-src.me",
+    ".frow.dt"
+   ]
+  },
+  "note": "11-30 已在所有手机页里替换完；task-detail 原来为躲 .frow.dt 写的行内 grid-template-columns 可以换回 .frow.lw；overlays-settings 原来不加 .big（标题降到 14）可以用 .lg"
+ },
+ "v17 · 选中 / 按下 / 不可用": {
+  "use": "次 KPI / 横滑 / 加人小卡、页面上的卡选中 = > .on / .card.on（主色细边，已修优先级）；卡片按下 = .card.prs；按钮开着 = .btn3.on / .btnS.on（同 .ib3.on）；文字列表当前项 = .mw-mi.cur（主色浅底）；菜单项不可用 = .mw-mi.off；单选面板一行 44 = .mw-ml.dense；输入条不可用时里面的按钮 = .mw-cmp.off 自动变淡；小块锁定 = .mw-add > div.off / .mw-tiles > div.off",
+  "replaces": {
+   "mwe2": [
+    "mwe2-prs"
+   ],
+   "mwi": [
+    "会话列表 .mw-mi（选中只加粗）"
+   ],
+   "mwt2": [
+    "行内 opacity（目標を追加 2 / 2、mw-cmp.off 里的 XS）"
+   ],
+   "mwg": [
+    ".anc（「動かす」按下态被删）"
+   ],
+   "mwh": [
+    ".mw-add.raised 没有 .on / 锁定 → 改用 .mw-tiles"
+   ]
+  },
+  "note": "旧 → 新：.card.mwe2-prs → .card.prs；.btn3.anc / .sel.anc → .btn3.on（.sel 的开着态仍用 .anc）；style=\"opacity:.45\" → .off"
+ },
+ "v17 · 列表行补充": {
+  "use": "QuickAdd 首行 .mw-row.add（虚线勾 + ＋ + 14 灰字）；勾 + 头像多选 .mw-row.pk（18 | 32 | 内容 | 右，没勾的不变淡）；右侧「值 + ⋯」.r.x；右侧只放 › = <span class=\"r\">{right}</span>（14 ink-3）；副行折行 .mw-row.ws；行间一律不画线（卡里 / 面板里都一样）",
+  "replaces": {
+   "mwt": [
+    "mwt-qadd（task 暂用 .mw-mi）"
+   ],
+   "mwt2": [
+    "QuickAdd 暂用 .mw-mi",
+    "副行截断"
+   ],
+   "mwe2": [
+    "次の一手：左列 inline flex 包 .ck + 头像"
+   ],
+   "mwg": [
+    "带头像多选行：第一列 inline flex"
+   ],
+   "mwh": [
+    "mwh-rr（值 + ⋯）"
+   ]
+  },
+  "note": "旧 → 新：<span class=\"mw-mi\">＋ タスクを追加</span> → <div class=\"mw-row add\"><span class=\"ck\">{plus}</span><div class=\"m\"><span>タスクを追加</span></div></div>；<span style=\"display:flex\">ck + avM</span> → .mw-row.pk 直接两列"
+ },
+ "v17 · 待办行 / 连絡先行 / 开关行带图标": {
+  "use": ".mw-li.do：<div class=\"mw-li do\"><span class=\"mw-ic acc\">…</span><div class=\"m\"><b>標題</b><span>可折行说明</span></div><span class=\"btn3 xs\">…</span><div class=\"fg\">进度 .mw-pb / 头像叠 + 12 字</div></div>；连絡先行 = .mw-li.nr + 右侧 <span class=\"acts\">1–2 个 XS</span>（值超长省略，按钮不被挤）；开关行带左图标 = .mw-sw.ic",
+  "replaces": {
+   "mwh": [
+    "mwh-do"
+   ],
+   "mwc": [
+    "连絡先行：.mw-li.nr 把两个按钮塞进 em"
+   ],
+   "mwg": [
+    "通知设定开关行的左图标被删"
+   ]
+  },
+  "note": "旧 → 新：.mwh-do .fg → .mw-li .fg；<em><span class=\"btn3 xs\">…</span> <span class=\"btn3 xs\">…</span></em> → <span class=\"acts\">…</span>"
+ },
+ "v17 · 卡内排布": {
+  "use": "卡内纵向堆叠 .mw-stack（gap 10；.s 6 / .l 14；可直接 .card.mw-stack）；卡内横滑 .mw-hs.in > .mw-oc（168 宽浅灰对象小卡：头像 / 缩略 + 14/600 + 12 + XS）；主数字卡下面跨两列一行：直接放 .mw-ctx / .mw-note / .mw-line / .mw-obj / .mw-chk；右侧 环 + 小字 = .mw-rg（也用于 .mw-band.sp2）",
+  "replaces": {
+   "mwi": [
+    "问候卡 style=\"display:grid;gap:10px\""
+   ],
+   "mwe": [
+    "mwe-prep（grid gap 10）",
+    "mwe-rg"
+   ],
+   "mwe2": [
+    "卡内横滑借 .mw-pvc",
+    ".mw-band.sp2 环下小标签 inline grid"
+   ],
+   "mwt": [
+    ".mw-ctx 行内 grid-column:1/-1;margin-top:10px"
+   ]
+  },
+  "note": "旧 → 新：.mwe-rg → .mw-rg；.mw-hs > .mw-pvc（卡里）→ .mw-hs.in > .mw-oc；行内 grid-column → 去掉（.mw-hero 自动跨列）"
+ },
+ "v17 · 文字与小件": {
+  "use": "<b> 一律 600（.mw-fx / .mw-p / .mw-more / .mw-ctx / .mw-src / .mw-tiles 里的 b 同时用 ink 色）；.mw-btns 里的图标按钮 36（.w 40）；对象头卡标签行 .mw-hd .id .tg；「本人が入力」= .ptag.own（标签行）/ .mw-chip.s.own（chip 行）；次 KPI 一行可折两行 .s.wr；.mw-leg 列数 --n；横条 4 列 .mw-hb.c4（第 4 列 <small>）；依据行 .mw-ul > * > div > p + small，灰图标 .g；.mw-ul.n 的说明字只管无类名 span",
+  "replaces": {
+   "mwe": [
+    ".mw-cover .mw-fx b 私有字重"
+   ],
+   "mwn2": [
+    ".mw-p 里 <b style=\"font-weight:600\">",
+    ".mw-btns 里 ib3 行内 36×36",
+    ".mw-hb 去掉第 4 列",
+    "本人 chip 显示成普通 chip",
+    "Tag 放标题下一行"
+   ],
+   "mwg": [
+    ".mw-more 里去掉 b"
+   ],
+   "mwe2": [
+    "关系行暂用 .mw-ul.n（整行 600）",
+    "去掉 <b>（質問 3 / 5 等）"
+   ],
+   "mwh": [
+    ".mw-mini .s 被省略号截断"
+   ],
+   "mwi": [
+    ".mw-leg 放不下改用 .mw-lg"
+   ],
+   "mwt2": [
+    ".mw-ul.n 里按钮被变成块，只好放外面 + 34 缩进"
+   ]
+  },
+  "note": "旧 → 新：去掉为躲字重删掉的 <b>（可以加回）；<b style=\"font-weight:600\"> → <b>；ib3 style=\"width:36px;height:36px\" → 去掉"
+ },
+ "v17 · 图形与状态补充": {
+  "use": "斜线（スキップ / 不适用）= .mw-stk i.x · .mw-seats u.x · 图例 .mw-lg > span.x；名额深色格 u.k + 图例 span.k；分段条处理中 i.cur（主色斜纹）；日期块已结束 .mw-cal.off；活动卡没封面 .mw-ev .cv.none；方形骨架 .mw-sk.sq；环用完 .mw-ring.k；日程表 .mw-ag：选中行 > .on（主色浅底）、个人 i.gy、候补 i.cd（主色虚线圈，图例 span.cd）——深色下种类点被盖掉的 bug 已修；小号提醒卡 .mw-nudge.s（214 宽横滑，结论 14 / 600）",
+  "replaces": {
+   "mwn2": [
+    "mwn2-cells 的深色格（確認が必要）"
+   ],
+   "mwt2": [
+    "日程表个人点行内颜色",
+    "日程表选中行没画",
+    "候补用 ev + 「候補」字",
+    "スキップ 改成 acc-2 实心",
+    "图例用行内 repeating-linear-gradient"
+   ],
+   "mwe2": [
+    ".mw-cal 过去不变灰",
+    "深色 Round 主色点看不到"
+   ],
+   "mwh": [
+    "mwh-nocv",
+    ".mw-sk 方形版暂用圆形"
+   ],
+   "mwg": [
+    "用量环 style=\"--acc:var(--ink)\"",
+    "生成中改成两段实心"
+   ],
+   "mwt": [
+    "mwt-dec / mwt-hs（252 宽小卡）"
+   ]
+  },
+  "note": "旧 → 新：mw-seats u.p（代替斜线）→ u.x；mw-stk 里代替斜线的 acc-2 段 → i.x；<i style=\"background:…\">（个人）→ i.gy；<span style=\"--c:repeating-linear-gradient(…)\"> → <span class=\"x\">；.mw-ev .mwh-nocv → .cv.none；style=\"--acc:var(--ink)\" → .mw-ring.k。时间格 .mw-avail 语义不变（.busy 浅灰 = 已有予定并写名字，.off 斜线 = 空闲时间外，对标 Outlook / Google 的忙闲格），task-detail 画板说明「斜线 = 已有予定、浅灰 = 空闲外」与此相反，需改说明"
+ },
+ "v17 · 输入补充": {
+  "use": "输入框 + 按钮同行 40 .mw-inb（<span class=\"inp\">…</span><span class=\"btnP|btnS\">…</span>）；已输入光标 <i class=\"mw-caret\"></i>；数字调节器 .mw-step（− 值 ＋，32 高；.on 改过）；出处编号 .mw-ref；@ 提及 .mw-at；候选浮层 .mw-pop（细边无外投影，里面 .mw-mi 44）；工具行同高：.mw-tool 默认 40（.lsrch / .ib3 / .btn3 / .seg3 / .sel），.mw-tool.s 36（日历工具条）",
+  "replaces": {
+   "mwe2": [
+    "mwe2-url"
+   ],
+   "mwe": [
+    ".card.assess .in2 借电脑版 38 高"
+   ],
+   "mwh": [
+    "mwh-link（36 高）"
+   ],
+   "mwt": [
+    "mwt-caret"
+   ],
+   "mwg": [
+    "CR 行内光标 span"
+   ],
+   "mwt2": [
+    "mwt2-num",
+    "mwt2-ref",
+    "mwt2-at",
+    ".pop 行内改细线",
+    "日历工具条行内 36"
+   ],
+   "mwi": [
+    ".mw-tool .btn3 40 写在 ext-mwi"
+   ]
+  },
+  "note": "旧 → 新：.mwe2-url / .mwh-link → .mw-inb（同 40）；mwt2-num(.chg) → .mw-step(.on)；mwt2-ref → .mw-ref；mwt2-at → .mw-at；<div class=\"pop\" style=\"…inset…\"> → <div class=\"mw-pop\">；mw-tool 里的行内 height:36px → .mw-tool.s（task-detail 日历工具条已换）"
+ },
+ "v17 · 登录 / 公开页小件": {
+  "use": "「または」分隔 .mw-or；表单标签行右侧文字链接 <label>パスワード<a>パスワードをお忘れですか？</a></label>；公开页页脚 .mw-foot（12 灰，链接 + ©）",
+  "replaces": {
+   "mwh": [
+    "mwh-or",
+    "mwh-a",
+    "mwh-foot"
+   ]
+  },
+  "note": "旧 → 新：<span class=\"mwh-a\">…</span> → label 里直接放 <a>"
+ },
+ "v17 · 浮层补充": {
+  "use": "底部面板标题下副标题：<div class=\"sh\"><div class=\"t\"><b>標題</b><span>一句</span></div><span class=\"sp\"></span><span class=\"ib3 xs\">×</span></div>；Toast 关闭 <span class=\"x\">{x}</span>（32 可点）、两行 <div class=\"t2\"><b>…</b><span>…</span></div>；悬浮输入条叠层 .mw-dock（上方 .mw-ctx / .mw-choice / .bnr + .mw-cmp + 下方 .mw-note，固定在胶囊上方；.lo = 没有胶囊）",
+  "replaces": {
+   "mwn2": [
+    "面板 .sh 里套 .mw-fsec"
+   ],
+   "mwe2": [
+    "<p class=\"mw-p s\" style=\"margin-top:-8px\">"
+   ],
+   "mwh": [
+    "面板副标题改 .mw-p.s"
+   ],
+   "mwg": [
+    "mwg-dock",
+    "Toast .ta2 当关闭"
+   ],
+   "mwi": [
+    "mwi-ask → .mw-cmp.float + .mw-v 行内 170 底距"
+   ]
+  },
+  "note": "旧 → 新：.mwg-dock → .mw-dock（规则相同，不再依赖 ext-mwg）；Toast 里第二个 .ta2（×）→ <span class=\"x\">"
+ },
+ "v17 · iOrbit 回答卡 + 附件卡（手机）": {
+  "use": "回答 = .card.io > .thr2（.q .bt 问句气泡 86% / .ans 结论 + 附件卡）；手机去 700 最小高、内边距 14；附件卡 .att：头 .ah 40（可折行）、条目 .ati 52、正文 .ab 0 12（纯文字 .ab 10 12 · 14/22）、脚 .af 可折行（.nt 说明独占一行，按钮在下一行靠右）",
+  "replaces": {
+   "mwi": [
+    "mwi-chat（.card.io.mwi-chat）",
+    "ext-mwi 里的 .att 通用补丁"
+   ],
+   "mwh": [
+    "mwh-att"
+   ],
+   "mwg": [
+    "依赖 ext-mwi 的 .att 规则"
+   ]
+  },
+  "note": "旧 → 新：.card.io.mwi-chat → .card.io；.att.mwh-att → .att。组件库已收进 ns-mobile.css，不再依赖任何页面的 ext 文件"
+ }
+}

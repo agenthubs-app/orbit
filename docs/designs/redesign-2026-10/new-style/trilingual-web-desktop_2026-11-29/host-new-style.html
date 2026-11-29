@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="../../kit/tokens.css">
 <link rel="stylesheet" href="../../kit/ui.css">
 <script src="../../kit/kit.js?v=20261129c"></script>
-<script src="../../kit/ns.js?v=16"></script>
-<script src="../../kit/ns-check.js?v=31"></script>
+<script src="../../kit/ns.js?v=17"></script>
+<script src="../../kit/ns-check.js?v=32"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=88">
 <!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
 <link rel="stylesheet" href="../../kit/ns-ext-host.css?v=hs5ac">
@@ -144,7 +144,7 @@ const center = (state) => {
       <div class="ad"><span class="ai">${I('layers')}</span><div class="m"><b>テンプレートから</b><span>交流会・勉強会・ラウンドテーブル</span></div></div>
       <div class="ad"><span class="ai">${I('link')}</span><div class="m"><b>告知ページから</b><span>URL・ポスターを読み取って入力</span></div></div>
       <div class="ad"><span class="ai">${I('users')}</span><div class="m"><b>共同運営者として参加</b><span>招待コードを入力</span></div></div></div></div>
-    <div class="card"><div class="ch"><b>過去の参加者を取り込む</b></div><p class="hs2-t2 mut" style="-webkit-line-clamp:4">CSV から、参加者ごとの招待リンクと名簿の照合表を作ります。Orbit から CSV の宛先にメールは送りません。イベントを作成すると、申込設定から取り込めます。</p></div>
+    <div class="card"><div class="ch"><b>過去の参加者を取り込む</b></div><p class="hs2-t2 mut" style="-webkit-line-clamp:4">CSV から、参加者ごとの招待リンクと名簿の照合表を作ります。イベントを作成すると、申込設定から取り込めます。</p></div>
   </div></div></section>`;
   if (state === 'loading') return side('brief') + `<section class="main3" style="--rcol:340px">${centerHead('<span class="bone hs2-bnum"></span>', '', '<span class="bone hs2-bctx"></span>', [['すべて', '–'], ['開催前', '–'], ['開催中', '–'], ['終了', '–'], ['下書き · 中止 · アーカイブ', '–']])}
   <div class="grid"><div class="col"><div class="card listcard hs2-evl">${EVHEAD}<div class="lbody">${Array.from({ length: 6 }, () => '<div class="crow"><div class="nm"><span class="bone hs2-bth"></span><span class="hs2-g"><span class="bone w60"></span><span class="bone w30"></span></span></div><div><span class="bone w60"></span></div><div class="hs2-g"><span class="bone w60"></span><span class="bone w30"></span></div><div><span class="bone w60"></span></div><span class="act"></span></div>').join('')}</div></div></div>
@@ -153,7 +153,7 @@ const center = (state) => {
   <div class="grid"><div class="col"><div class="card hs2-empty">${none('refresh', '読み込めませんでした', '通信が戻ったら、もう一度読み込んでください。', '<span class="btn3">再読み込み</span>')}</div></div><div class="col">${newCard}</div></div></section>`;
   const many = state === 'many';
   return side('brief') + `<section class="main3" style="--rcol:340px">${centerHead(many ? '3' : '1', `<span class="pill up"><em class="ar">↑</em> ${many ? 46 : 12} 名 今月の申込</span>`, many ? '<span class="lb">本日</span><span><b class="num" style="color:var(--ink)">19:00</b> 日中 AI 創業ナイト · 受付中</span>' : NEXT, many ? [['すべて', 28], ['開催前', 3], ['開催中', 1], ['終了', 21], ['下書き · 中止 · アーカイブ', 3]] : [['すべて', 2], ['開催前', 1], ['開催中', 0], ['終了', 1], ['下書き · 中止 · アーカイブ', 0]])}
-  <div class="grid"><div class="col"><div class="card listcard hs2-evl hs2-on">${EVHEAD}<div class="lbody ${many ? 'scroll' : ''}">${(many ? EVMANY : EVS).map(evRow).join('')}</div>${many ? pager(1, 20, 28, '件', 2) : ''}</div>${many ? '' : `<div class="card"><div class="ch"><b>集客</b><span class="sp"></span><span>日中創業交流会 Vol.5</span></div><div class="hs2-todo"><span class="ic">${I('users')}</span><div class="m"><b>招待者リストを取り込む</b><span>手元の名簿 CSV から、参加者ごとの招待リンクと照合表を作ります · Orbit からメールは送りません</span></div><span class="btn3 xs">取り込む</span></div></div>`}</div>
+  <div class="grid"><div class="col"><div class="card listcard hs2-evl hs2-on">${EVHEAD}<div class="lbody ${many ? 'scroll' : ''}">${(many ? EVMANY : EVS).map(evRow).join('')}</div>${many ? pager(1, 20, 28, '件', 2) : ''}</div>${many ? '' : `<div class="card"><div class="ch"><b>集客</b><span class="sp"></span><span>日中創業交流会 Vol.5</span></div><div class="hs2-todo"><span class="ic">${I('users')}</span><div class="m"><b>招待者リストを取り込む</b><span>手元の名簿 CSV から、参加者ごとの招待リンクと照合表を作ります</span></div><span class="btn3 xs">取り込む</span></div></div>`}</div>
   <div class="col">${todoCard(many)}${many ? newCard : newCard.replace('イベント 12件', 'イベント 2件')}${statCard(many)}</div></div></section>`;
 };
 
@@ -215,7 +215,7 @@ const JOIN = ovl(mdl('s', '招待コードを入力', '共同運営者から届�
 const QLIB = ovl(mdl('l', '質問集', '入れた質問は、あとから文面も選択肢も変えられます', `<div class="hs2-bar" style="margin:0"><span class="inp ph" style="flex:1">${I('search')}質問・選択肢で検索</span><span class="seg3"><span class="on">すべて</span><span>立場</span><span>目的</span><span>業界</span><span>当日</span></span></div><div class="hs2-scroll">${[['あなたの立場に近いものを選んでください', '単一選択 · 創業者 / 投資家 / 事業会社 / 士業 / 学生', 'in'], ['今回いちばん話したいテーマ（2つまで）', '複数選択 · 資金調達 / 日本の販路 / 採用 / 会社設立', 'in'], ['あなたの業界を選んでください', '単一選択 · 製造 / IT / 消費財 / 金融 / 物流 / その他', 'on'], ['会社のフェーズ', '単一選択 · 構想 / シード / シリーズA以降 / 事業会社', 'on'], ['提供できること', '複数選択 · 投資 / 販路 / 技術 / 採用 / 専門知識', 'in'], ['会いたい人の条件があれば教えてください', '自由記述', 'in'], ['いまいちばんの課題', '自由記述', ''], ['参加は何回目ですか？', '単一選択 · 初めて / 2〜3回目 / 4回以上', ''], ['WeChat グループに参加済みですか？', '単一選択 · 参加済み / まだ', ''], ['食事の配慮が必要な場合はご記入ください', '自由記述', '']].map(([q, s, st]) => `<div class="hs2-qlr"><span class="opt cb ${st}"><i>${st ? I('check') : ''}</i></span><div class="m"><b>${q}</b><span>${s}</span></div>${st === 'in' ? '<span class="vl">追加済み</span>' : ''}</div>`).join('')}</div>`, `<span class="nt">2問を選択中 · あと 1問</span><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">2問を追加</span>`));
 const PERSON = ovl(`<div class="drw w"><div class="mh">${av('伊')}<div class="t"><b>伊藤 直子</b><span>ハルモニア · 事業開発 · 申込 11/26 · 初参加</span></div>${T('goal', '参加予定')}<span class="ib3 xs">${I('x')}</span></div><div class="mb">
   <div class="sect">申込時の回答</div><div><div class="hs2-qa"><span>Q1 あなたの立場に近いもの</span><b>事業会社</b></div><div class="hs2-qa"><span>Q2 いちばん話したいテーマ</span><b>日本の販路 · 中国からの調達</b></div><div class="hs2-qa"><span>Q3 会いたい人の条件</span><b>中国の製造業で、日本向けに OEM ができる会社の方</b></div><div class="hs2-qa"><span>Q4 提供できること</span><b>販路</b></div></div>
-  <div class="sect">プロフィール · 86%</div><div><div class="hs2-kv"><span class="l">立場</span><span class="v">事業会社 · 事業開発</span></div><div class="hs2-kv"><span class="l">業界</span><span class="v">消費財 · 雑貨</span></div><div class="hs2-kv"><span class="l">提供できること</span><span class="v">日本の小売 40社への販路</span></div><div class="hs2-kv"><span class="l">探していること</span><span class="v">中国の OEM 先</span></div><div class="hs2-kv"><span class="l">話したいテーマ</span><span class="v" style="color:var(--bad)">未入力</span></div></div>
+  <div class="sect">プロフィール · 86%</div><div><div class="hs2-kv"><span class="l">立場</span><span class="v">事業会社 · 事業開発</span></div><div class="hs2-kv"><span class="l">業界</span><span class="v">消費財 · 雑貨</span></div><div class="hs2-kv"><span class="l">提供できること</span><span class="v">日本の小売 40社への販路</span></div><div class="hs2-kv"><span class="l">探していること</span><span class="v">中国の OEM 先</span></div><div class="hs2-kv"><span class="l">話したいテーマ</span><span class="v" style="color:var(--ink);font-weight:600">未入力</span></div></div>
   <div class="sect">マッチング結果</div><div class="hs2-t2 mut">開始 1時間前（12/6 17:30）に公開されると、テーブルとおすすめの相手がここに出ます</div>
   </div><div class="mf"><span class="nt">${I('lock')}理由は相手に表示されません</span><span class="sp"></span><span class="btn3">参加を取り消す</span></div></div>`, 'right');
 const COHOST = ovl(`<div class="drw w"><div class="mh"><div class="t"><b>共同運営者</b><span>日中創業交流会 Vol.5 · 3名</span></div><span class="ib3 xs">${I('x')}</span></div><div class="mb">
@@ -270,7 +270,7 @@ const overview3 = page3(HD_PRE, '概要', 0, '', ovBand, `<div class="col">${ovT
 
 /* レポート · 全体（開催後） */
 const TBX = [16, 11, 14, 9, 13, 11];
-const rpBand = band3('この会の結果', '来場者の 8割以上が名刺を交換。会後にフォローしたのは、交換した人の<b>半分</b>です', '数字は参加者が Orbit で記録したものだけ · 送信内容は集計しません',
+const rpBand = band3('この会の結果', '来場者の 8割以上が名刺を交換。会後にフォローしたのは、交換した人の<b>半分</b>です', '数字は参加者が Orbit で記録したものだけ',
   `<div class="hs3-kp"><div><span class="hs3-ring" style="--p:88"><b class="num">88<small>%</small></b></span><div class="hs3-kv"><span>受付率</span><span>欠席 5名</span></div></div>
     <div><div class="hs3-kv"><span>名刺交換</span><b class="num">74<small>組</small></b><span>1人あたり 4.1名</span></div><div class="hs3-cols">${TBX.map((n, k) => `<div><i class="${n === Math.max(...TBX) ? 'on' : ''}" style="height:${n / 16 * 100}%"></i><span>${k + 1}</span></div>`).join('')}</div></div>
     <div><div class="hs3-kv w"><span>交換率</span><b class="num">83<small>%</small></b><span class="hs3-pb"><i style="width:83%"></i></span><span>1人以上と交換した参加者</span></div></div></div>`);
@@ -367,7 +367,7 @@ const people4 = (mode, menu) => {
   if (mode === 'empty') return page4(HD_P0, '参加者', 0, '', band3('参加者', 'まだ申込はありません', '申込と同時に参加が確定し、ここに並びます', seats4(0, 0, 60, '', ['参加予定', '', '空き'])),
     `<div class="col"><div class="card listcard hs5-apl hs4-smp"><div class="ch"><b>申込が届くとこう並びます</b>${T('plain', 'サンプル')}</div>${aplHead()}<div class="lbody">${[APL[3], APL[4], APL[5]].map((r) => aplRow(r)).join('')}</div></div>${linkCard()}</div>
     <div class="col"><div class="card"><div class="ch"><b>申込設定</b><span class="sp"></span><a>確認${I('right')}</a></div><div class="hs2-kv"><span class="l">質問</span><span class="v">4問</span></div><div class="hs2-kv"><span class="l">参加の確定</span><span class="v">申込 = 参加確定</span></div><div class="hs2-kv"><span class="l">申込締切</span><span class="v">開催終了まで（締切なし）</span></div></div>
-      <div class="card"><div class="ch"><b>招待者リストを取り込む</b></div><p class="hs2-t2 mut" style="-webkit-line-clamp:4">CSV の名簿から、参加者ごとの招待リンクと照合表（登録済み / 未登録 / 重複）を作ります。Orbit から CSV の宛先にメールは送りません。</p><div class="hs2-foot"><span class="sp"></span><span class="btn3">CSV を選ぶ</span></div></div></div>`);
+      <div class="card"><div class="ch"><b>招待者リストを取り込む</b></div><p class="hs2-t2 mut" style="-webkit-line-clamp:4">CSV の名簿から、参加者ごとの招待リンクと照合表（登録済み / 未登録 / 重複）を作ります。</p><div class="hs2-foot"><span class="sp"></span><span class="btn3">CSV を選ぶ</span></div></div></div>`);
   return page4(HD_PRE, '参加者', 0, PSRCH, band3('参加者', '定員まで あと <b class="num">12</b> 席です', 'いちばん新しい申込は昨日（11/28）· 申込は開催終了まで受け付けます', seats4(48, 0, 60, '', ['参加予定', '', '空き'])),
     `<div class="col"><div class="card listcard hs5-apl hs2-on">${bucket5(0, [48, 0, 2])}${aplHead()}<div class="lbody scroll">${aplGrouped(APL.slice(0, 12), (k) => ({ anc: menu && k === 1 }))}</div>${pager(1, 20, 48, '名', 3)}</div></div><div class="col">${revokeCard}</div>${menu ? ROWMENU : ''}`);
 };
@@ -430,12 +430,15 @@ const report4 = (mode) => {
     tl4([['申込受付', '11/12 公開', 'now', 3], ['開催', '12/6 18:30', '', 2], ['レポート', '開催後', '', 2]])),
     `<div class="col">${trend3([2, 1, 4, 3, 2, 9, 5, 1, 2, 3, 1, 2, 1, 2], '11/16', '11/29', 12, 26, '最多 <b class="num">11/21・9名</b>')}</div>
     <div class="col"><div class="card"><div class="ch"><b>開催後はこう見えます</b>${T('plain', 'サンプル')}</div><div class="hs2-mini"><div><span>受付率</span><b>84<small>%</small></b></div><div><span>名刺交換</span><b>312<small>組</small></b></div><div><span>交換率</span><b>91<small>%</small></b></div><div><span>会後フォロー</span><b>52<small>名</small></b></div></div></div></div>`);
-  return page4(HD_PAST, 'レポート', 0, RTB(true), band3('自分の視点', 'まだフォローしていない人が <b>5名</b>います', '主催者のあなた個人の人脈とプランだけを集計します',
+  return page4(HD_PAST, 'レポート', 0, RTB(true), band3('自分の視点', 'まだフォローしていない人が <b>5名</b>います', mode === 'meNP' ? '主催者のあなた個人の人脈と「求めていること」で集計します' : '主催者のあなた個人の人脈とプランだけを集計します',
     `<div class="hs3-kp"><div><span class="hs3-ring" style="--p:44"><b class="num">4<small>/ 9</small></b></span><div class="hs3-kv"><span>フォロー済み</span><span>会った人のうち · 本人が記録</span></div></div></div>`),
-    `<div class="col"><div class="card"><div class="ch"><b>まだフォローしていない人</b><span class="sp"></span><span>交換から 3日</span></div>${[['王', '王 浩然', '星海資本 · 投資 · テーブル 2'], ['伊', '伊藤 直子', 'ハルモニア · 事業開発 · テーブル 2'], ['張', '張 亮', '深圳智造 · 海外事業 · テーブル 5'], ['鈴', '鈴木 大輔', '北辰製作所 · DX 推進 · テーブル 5'], ['周', '周 静', '上海言川 · マーケティング · テーブル 1']].map(([a, n, s]) => `<div class="hs2-todo">${av(a, 'm')}<div class="m"><b>${n}</b><span>${s}</span></div><span class="btn3 xs">下書きを作成</span></div>`).join('')}<div class="hs2-foot"><span class="nt">${I('send')}送信はしません · 送信はあなたが行います</span></div></div></div>
-    <div class="col"><div class="card"><div class="ch"><b>プランへの貢献</b><span class="sp"></span><a>プランを見る${I('right')}</a></div>
+    `<div class="col"><div class="card"><div class="ch"><b>まだフォローしていない人</b><span class="sp"></span><span>交換から 3日</span></div>${[['王', '王 浩然', '星海資本 · 投資 · テーブル 2'], ['伊', '伊藤 直子', 'ハルモニア · 事業開発 · テーブル 2'], ['張', '張 亮', '深圳智造 · 海外事業 · テーブル 5'], ['鈴', '鈴木 大輔', '北辰製作所 · DX 推進 · テーブル 5'], ['周', '周 静', '上海言川 · マーケティング · テーブル 1']].map(([a, n, s]) => `<div class="hs2-todo">${av(a, 'm')}<div class="m"><b>${n}</b><span>${s}</span></div><span class="btn3 xs">下書きを作成</span></div>`).join('')}<div class="hs2-foot"><span class="nt">${I('send')}</span></div></div></div>
+    <div class="col">${mode === 'meNP' ? `<div class="card"><div class="ch"><b>求めている人</b></div>
+      <div class="hs2-todo"><span class="ic acc">${I('target')}</span><div class="m"><b>投資家 +2名</b><span>王 浩然 · 伊藤 直子</span></div></div>
+      <div class="hs2-todo"><span class="ic acc">${I('target')}</span><div class="m"><b>見込み顧客 +1名</b><span>鈴木 大輔</span></div></div>
+      <div class="hs2-todo"><span class="ic">${I('users')}</span><div class="m"><b>あなたを求めている人 +3名</b><span>「日本市場のネットワーク」を探している</span></div></div></div></div>` : `<div class="card"><div class="ch"><b>プランへの貢献</b><span class="sp"></span><a>プランを見る${I('right')}</a></div>
       <div class="hs2-todo"><span class="ic acc">${I('target')}</span><div class="m"><b>VC・投資家 +2名</b><span>Step 3 投資家リスト · 3 / 7人</span></div></div>
-      <div class="hs2-todo"><span class="ic acc">${I('target')}</span><div class="m"><b>事業会社の購買担当 +1名</b><span>Step 2 販路づくり · 1 / 3人</span></div></div></div></div>`);
+      <div class="hs2-todo"><span class="ic acc">${I('target')}</span><div class="m"><b>事業会社の購買担当 +1名</b><span>Step 2 販路づくり · 1 / 3人</span></div></div></div>`}</div>`);
 };
 
 /* ---- 作成：表单分区（主色 12/600 小标题 + 一句）+ 「読み取り」来源靠右对齐 ---- */
@@ -523,6 +526,7 @@ const BOARDS = [
   ['レポート · 開催前', '入口：運営 › 页签「レポート」。【手法】头卡 + 摘要带（一句「開催後に集まります」+ 3 段进度轴 申込受付 → 開催 → レポート）；左 申込の推移（今週数字 + 按日小柱），右 开催后的样子（サンプル）', report4('before'), 960],
   ['レポート · 全体（開催後）', '入口：運営 › 页签「レポート」› 分段「全体」。页签样板：摘要带 = 一句结论 + 受付率圆环 + 名刺交換 テーブル別小柱（最多一桌主色）+ 交換率条，取代原来的 4 格 KPI 和 テーブル別 长条卡；下方 会後のフォロー 漏斗 + 参加者の立場 分段条（3 名未满「—」）。只列事实、不打分（产品没有满意度数据，不画）', report3],
   ['レポート · 自分の視点', '入口：レポート › 分段「自分の視点」。主催者本人。【手法】头卡 + 摘要带（一句「まだフォローしていない人が 5名」+ 圆环 フォロー済み 4 / 9）；卡片分主次：左大卡 まだフォローしていない人（下書きを作成，不代发），右窄卡 プランへの貢献', report4('me'), 960],
+  ['レポート · 自分の視点 · プランなし', '入口：同上，但主催者没有 プラン（或 設定 › おすすめの基準 =「求めていることと業界」）。摘要带一句改「…人脈と「求めていること」で集計します」；右窄卡「プランへの貢献」→「求めている人」：按注册时的「求めていること」每项一行（投資家 +2名 / 見込み顧客 +1名，写出是谁），再加一行「あなたを求めている人 +3名」；不写 x / y 定额', report4('meNP'), 960],
   ['運営 · 共同運営者（抽屉）', '入口：運営 › 头卡「共同運営者」。11-29 用户定：不再发邀请链接 / 招待コード；对方先自己注册 Orbit，主办方输入对方的メールアドレス或 Orbit ID → 显示找到的账号（头像 + 名字 + 会社）→ 选役割 →「追加する」立即成为共同運営者，本人只收到站内通知、无需接受。右抽屉 560：邀请 / 成员 / 役割でできること / 変更履歴。11-29 新流程 E3：役割表「参加者の審査」换成「参加の取り消し」，成员说明里的「審査」去掉。【手法】抽屉顶部对象预览 = 活动封面 + 活动名 + 成员头像叠', overview3 + COHOST4, 1080],
   ['運営 · 共同運営者 · アカウントが見つからない', '入口：共同運営者抽屉 › 输入的邮箱没有 Orbit 账号。只写一句「先に登録してもらってから、もう一度追加」，不发邀请、不给链接（11-29 用户定）', overview3 + COHOST_NF4, 1080],
   ['主催者ページ', '入口：主催 › 右列 新しいイベント「主催者ページ」。【手法】头卡 = 72 头像 + 名字 22 + 公開 + URL，下排 フォロワー / イベント / これから；表单分 名前と URL / アイコンと紹介文 / 公開範囲 三区（主色 12/600 小标题 + 一句）；右列公开页预览（数字不再重复）', orgPage4, 960],
@@ -536,9 +540,6 @@ const render = () => {
 render();
 document.querySelectorAll('[data-ctl="theme2"] button').forEach((b) => b.onclick = () => { b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); });
 }
-</script>
-<script>/* 三语版：切换语言只改文字节点（characterData），ns.js 的弹出层定位不会重跑；这里补一次，让 .pop 继续贴着触发控件 */
-(function () { let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => window.NS && NS.place && NS.place(), 60); }).observe(document.body, { characterData: true, subtree: true }); })();
 </script>
 </body>
 </html>

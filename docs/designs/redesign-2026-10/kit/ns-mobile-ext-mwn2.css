@@ -1,0 +1,97 @@
+/* ===== mwn2-：人脈 二级界面 · 手机（network-detail-mobile.html）=====
+   11-30 已迁移到 v16 手机组件库（kit/ns-mobile.css「v16 手机组件库」段）：
+   顶栏 .mw-nav · 操作条 .mw-actbar · Toast .tst.mw-tst · 面板 .mw-sheet + .mw-obj / .mw-ml > .mw-mi / .mw-pick · 头卡 .card.mw-hd + .mw-nums ·
+   摘要带 .mw-band + .mw-k · 横条 .mw-hb · 刻度 .mw-pips · 编号要点 .mw-ul.n · 导航行 .mw-li + .mw-ic · 小块 .mw-tiles / .mw-mini ·
+   表单 .mw-form + .mw-fsec + .mw-src · 选项 .mw-choice > .mw-chip · 时间格 .mw-avail · 图例 .mw-lg · 时间线 .mw-tl · 步骤 .mw-stp ·
+   键值 .mw-kv · 二维码 .mw-qrw / .mw-qr · 草稿 .mw-draft · 说明 .mw-note(.fill) · 空状态 .mw-empty · 骨架 .mw-sk / .mw-bones · 示例 .mw-smp。
+   11-30 v17 清理：卡内间距 = .mw-stack(.s/.l)；面板副标题 .sh .t；头卡 Tag / 本人 chip = .mw-hd .id .tg + .mw-chip.s.own；
+   48 格读取状态 = .mw-seats(--c:12) u.a/.k/.p；斜线图例 .mw-lg > .x。不再依赖其他页面的 ext 文件，也不再放通用补丁。
+   这里只剩本页独有的业务图形（只用令牌色与标准字号；卡内图形不画外投影）。 */
+
+/* 情報の濃さ ●●○（行内小图形） */
+html .m3.mw .mwn2-dots { display: inline-flex; gap: 3px; flex: none; }
+html .m3.mw .mwn2-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--acc); }
+html .m3.mw .mwn2-dots i.o { background: var(--line-2, var(--ink-4)); }
+
+/* 人数刻度（10 人开始 · 30 人稳定） */
+html .m3.mw .mwn2-scale { position: relative; padding: 20px 0 22px; }
+html .m3.mw .mwn2-scale .tr { position: relative; height: 8px; border-radius: 4px; background: var(--well); }
+html .m3.mw[data-theme="dark"] .mwn2-scale .tr { background: var(--d2, var(--well)); }
+html .m3.mw .mwn2-scale .tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--acc); }
+html .m3.mw .mwn2-scale .tr u { position: absolute; top: -3px; width: 2px; height: 14px; margin-left: -1px; border-radius: 1px; background: var(--ink-3); }
+html .m3.mw .mwn2-scale .lb span { position: absolute; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+html .m3.mw .mwn2-scale .lb .t { top: 0; transform: translateX(-50%); color: var(--ink); font-weight: 600; }
+html .m3.mw .mwn2-scale .lb .b { bottom: 0; }
+
+/* 10 格人数槽（5 个真实头像 + 虚线圈） */
+html .m3.mw .mwn2-slots { display: grid; grid-template-columns: repeat(5, 36px); justify-content: space-between; row-gap: 10px; }
+html .m3.mw .mwn2-slots .avM { width: 36px; height: 36px; font-size: 14px; }
+html .m3.mw .mwn2-slots i { width: 36px; height: 36px; border-radius: 50%; border: 1.5px dashed var(--ink-4); box-sizing: border-box; }
+
+/* 关系强度 4 档（2×2：色点名称 + 人数 + 增减 + 一句） */
+html .m3.mw .mwn2-tier { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+html .m3.mw .mwn2-tier > div { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 2px 8px; }
+html .m3.mw .mwn2-tier .k { grid-column: 1 / -1; display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-2); }
+html .m3.mw .mwn2-tier .k::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+html .m3.mw .mwn2-tier b { font: 600 22px/26px var(--num); }
+html .m3.mw .mwn2-tier b small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-left: 2px; }
+html .m3.mw .mwn2-tier .pill { justify-self: start; }
+html .m3.mw .mwn2-tier .s { grid-column: 1 / -1; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+
+/* 名刺の実物缩略（白底实物 + 一点主色；小件一档轻阴影同 .ill；整宽大图在卡内 = 只用细线） */
+html .m3.mw .mwn2-mc { position: relative; display: block; flex: none; width: 40px; height: 24px; border-radius: 3px; background-color: #FBFBFA; box-shadow: 0 2px 5px -1px rgba(0,0,0,.28), inset 0 0 0 1px rgba(0,0,0,.05);
+  background-image: linear-gradient(#3A3640, #3A3640), linear-gradient(#9A96A0, #9A96A0), linear-gradient(#B4B0BA, #B4B0BA), linear-gradient(var(--acc), var(--acc));
+  background-size: 38% 9%, 26% 6%, 48% 6%, 12% 20%; background-position: 12% 30%, 12% 46%, 12% 76%, 88% 18%; background-repeat: no-repeat; }
+html .m3.mw .mwn2-mc.bk { background-image: linear-gradient(var(--acc), var(--acc)), linear-gradient(#B4B0BA, #B4B0BA); background-size: 14% 24%, 40% 6%; background-position: 50% 34%, 50% 72%; }
+html .m3.mw .mwn2-mc.m { width: 64px; height: 38px; }
+html .m3.mw .mwn2-mc.l { width: 100%; height: auto; aspect-ratio: 1.75 / 1; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); }
+html .m3.mw[data-theme="dark"] .mwn2-mc.l { box-shadow: none; }
+html .m3.mw .mwn2-mc .lb { position: absolute; left: 3px; bottom: 3px; padding: 0 4px; border-radius: 3px; background: rgba(20, 18, 24, .62); color: #fff; font-size: 12px; line-height: 16px; }
+html .m3.mw .mwn2-mc.l .lb { left: 8px; bottom: 8px; padding: 0 6px; line-height: 20px; }
+html .m3.mw .mwn2-mc.miss { background: var(--well); background-image: none; box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); display: grid; place-items: center; color: var(--ink-3); }
+html .m3.mw[data-theme="dark"] .mwn2-mc.miss { background: var(--d2, var(--well)); }
+html .m3.mw .mwn2-mc.miss svg.i { width: 12px; height: 12px; }
+html .m3.mw .mwn2-mc.miss.rd { box-shadow: inset 0 0 0 1.5px var(--acc); }
+html .m3.mw .mwn2-fan { position: relative; width: 56px; height: 48px; flex: none; }
+html .m3.mw .mwn2-fan .mwn2-mc { position: absolute; left: 8px; top: 12px; }
+html .m3.mw .mwn2-fan .mwn2-mc:nth-child(1) { transform: rotate(-12deg) translate(-4px, -2px); }
+html .m3.mw .mwn2-fan .mwn2-mc:nth-child(2) { transform: rotate(-2deg); }
+html .m3.mw .mwn2-fan .mwn2-mc:nth-child(3) { transform: rotate(9deg) translate(6px, 4px); }
+html .m3.mw .mwn2-fan.l { width: 96px; height: 72px; }
+html .m3.mw .mwn2-fan.l .mwn2-mc { width: 64px; height: 38px; left: 14px; top: 16px; }
+
+/* 表裏 组合条（一格 = 一人）与托盘（表＋裏 占整行、表のみ 半行） */
+html .m3.mw .mwn2-pair { display: flex; gap: 3px; }
+html .m3.mw .mwn2-pair u { flex: 1; height: 14px; border-radius: 3px; background: var(--acc-2); }
+html .m3.mw .mwn2-pair u.p { flex: 2; background: var(--acc); }
+html .m3.mw .mwn2-tray { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+html .m3.mw .mwn2-tc { display: grid; gap: 8px; justify-items: start; padding: 10px; border-radius: 12px; background: var(--well); }
+html .m3.mw[data-theme="dark"] .mwn2-tc { background: var(--d2, var(--well)); }
+html .m3.mw .mwn2-tc.pair { grid-column: span 2; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+html .m3.mw .mwn2-tc .ps { display: flex; gap: 6px; padding: 2px; }
+html .m3.mw .mwn2-tc .ft { display: grid; gap: 6px; justify-items: start; font-size: 12px; color: var(--ink-2); }
+html .m3.mw .mwn2-tc.pair .ft { justify-items: end; }
+html .m3.mw .mwn2-tc .ft b { font: 600 12px var(--num); color: var(--ink); margin-right: 4px; }
+html .m3.mw .mwn2-tray > .mw-slot { align-content: center; }
+/* 组合条图例里「一格 = 一人」：无圆点的说明字（不是斜体） */
+html .m3.mw .mwn2-pair + .mw-lg > em { font-style: normal; }
+
+/* 3 列对照表（名刺 vs 人脈 / 統合；差异主色浅底，邮箱可断行） */
+html .m3.mw .mwn2-cmp { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr); gap: 8px 8px; font-size: 12px; line-height: 18px; color: var(--ink); align-items: start; }
+html .m3.mw .mwn2-cmp > span { min-width: 0; word-break: normal; overflow-wrap: anywhere; }
+html .m3.mw .mwn2-cmp .hd { color: var(--ink-3); }
+html .m3.mw .mwn2-cmp .k { color: var(--ink-2); }
+html .m3.mw .mwn2-cmp .mt { color: var(--ink-3); }
+html .m3.mw .mwn2-cmp .df { padding: 2px 6px; margin: -2px 0; border-radius: 6px; background: var(--acc-soft); }
+html .m3.mw .mwn2-cmp .df em { display: block; font-style: normal; color: var(--acc-ink); font-weight: 600; }
+html .m3.mw[data-theme="dark"] .mwn2-cmp .df em { color: var(--acc); }
+html .m3.mw .mwn2-cmp .opt { min-height: 24px; font-size: 12px; align-items: flex-start; gap: 6px; }
+html .m3.mw .mwn2-cmp .opt > i { margin-top: 1px; }
+
+/* 列の対応（CSV 列 → Orbit 项目 + 1 行目の例） */
+html .m3.mw .mwn2-map { display: grid; gap: 12px; }
+html .m3.mw .mwn2-map > div { display: grid; grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr); gap: 4px 8px; align-items: center; }
+html .m3.mw .mwn2-map .cl { font: 400 14px var(--num); color: var(--ink); }
+html .m3.mw .mwn2-map > div > svg.i { width: 14px; height: 14px; color: var(--ink-3); }
+html .m3.mw .mwn2-map .ex { grid-column: 1 / -1; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3.mw .mwn2-map .ex em { font-style: normal; font-weight: 600; color: var(--ink); }

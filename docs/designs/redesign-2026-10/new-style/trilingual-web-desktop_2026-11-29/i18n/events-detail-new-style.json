@@ -2919,5 +2919,22 @@
  "人​": {
   "zh": "人",
   "en": "People"
+ },
+ "会いたい人 · 目標に合う順": {
+  "zh": "想见的人 · 目標に合う順",
+  "en": "People you want to meet · 目標に合う順",
+  "src": "product-tmpl"
+ },
+ "目標に合う": {
+  "zh": "符合目标",
+  "en": "Fits your goal"
+ },
+ "あなたの目標と予定に照らして読み取ります": {
+  "zh": "对照你的目标和日程来读取",
+  "en": "Read against your goal and schedule"
+ },
+ "目標に合う人が来るか": {
+  "zh": "符合目标的人会不会来",
+  "en": "Will people who fit your goal attend?"
  }
 }

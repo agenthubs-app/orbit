@@ -1,0 +1,7 @@
+/* ===== mwi- · 受信箱 / iOrbit 手机版（inbox-iorbit-mobile.html）=====
+   11-30 v17：页面只用 ns-mobile.css 的标准组件（iOrbit 回答卡 .card.io / 附件卡 .att / 悬浮输入叠层 .mw-dock 已收进组件库 §H §I）。
+   这里只剩两条组件库还没有的规则（仍缺，等收进 ns-mobile.css 后删）：
+   1) 悬浮输入叠层下的页面底距：.mw-dock 绝对定位在胶囊上方，组件库没给 .mw-v 留出它的高度（原来页面写行内 padding-bottom:170px）。
+   2) 列表行未读数靠右：overlays-settings-mobile.html 也加载本文件并依赖它。 */
+html .m3.mw .mw-v:has(~ .mw-dock) { padding-bottom: 170px; }
+html .m3.mw .mw-row .r .cnt3 { justify-self: end; }

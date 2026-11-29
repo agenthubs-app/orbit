@@ -1,0 +1,3 @@
+/* ===== events-mobile（イベント · 探す，11-30）· 前缀 mwe- ===== */
+/* 11-30 v17 清理：本页已全部用手机组件库（主卡 = .card.mw-stack > .mw-hero + .mw-rg / .mw-obj / .mw-chk；
+   URL で評価 = .card > .ch + .mw-stack > .mw-inb + .mw-note；活动卡 = .card.mw-cover，.mw-fx b 由组件库定）。这里不再有私有规则。 */

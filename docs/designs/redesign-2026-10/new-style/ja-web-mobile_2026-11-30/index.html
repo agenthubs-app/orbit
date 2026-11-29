@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Orbit 新风格 · 总目录（Web 手机端 390 · 2026-11-30）</title>
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<style>
+  .doc { max-width: 1100px; }
+  .box { background: var(--surface); border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+  .box h3 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--ink-3); }
+  td a { font-weight: 700; color: var(--plum-700); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-30 · 新风格 · Web 手机端（390）全量</div>
+    <h1>总目录：从这里逐页验收</h1>
+    <p>每块画板都是浅色 / 深色两台手机并排。组件与电脑版同一套（kit/ns.css），手机外壳与手机组件在 kit/ns-mobile.css（之后所有手机页只用这里的组件，见下方「规则与组件」）；各页暂存的私有样式在 kit/ns-mobile-ext-*.css，按 kit/ns-mobile-migration.json 逐页换成标准组件。规则见 <a href="../NEW-STYLE-SPEC.md">NEW-STYLE-SPEC.md</a> 第六节。</p>
+  </div></div>
+  <div class="box"><h3>规则与组件</h3><table>
+    <tr><th>页面</th><th>内容</th></tr>
+    <tr><td><a href="../NEW-STYLE-SPEC.md">NEW-STYLE-SPEC.md · 第六节</a></td><td>手机规则：壳层 / 一列 / 页签与工具 / 列表 / 浮层 / 点按区域 / 密度与层次；手机组件库入口、阴影两层、「手机页只许用组件库，私有类只给单页业务图形」</td></tr>
+    <tr><td><a href="components-mobile.html">组件库 · 手机</a></td><td>内容 → 组件 → 层级对照表、组件实物（浅 / 深）、布局模板（一级页 / 二级整页 / 整页浮层 / 底部面板 / 流程页）、验收规则；旧私有类对照 kit/ns-mobile-migration.json</td></tr>
+    <tr><td><a href="type-mobile.html">文字规范 · 手机</a></td><td>字号 / 字重 / 颜色（实测值直接读 ns-mobile.css），和电脑版的差别</td></tr>
+    <tr><td><a href="app-diff-mobile.html">App 差異</a></td><td>App 直接用本目录手机稿；本页 = 两端不同的规则表（顶栏固定、安全区、原生面板 / 选择器 / 分享…）+ App 独有画面 9 块（相机取景、相机 / 通知权限说明、锁屏推送 ×2、NFC 交换 ×2、离线扫描、顶栏固定）</td></tr>
+    <tr><td><a href="../../sprints/NS-new-style/README.md">产品替换实施清单</a></td><td>第 6 节「Web 手机端替换顺序」：token → 手机壳 → 手机组件 → 一级页 → 二级页，对应文件与验收</td></tr>
+  </table></div>
+  <div class="box"><h3>样板（已认可的写法）</h3><table>
+    <tr><th>页面</th><th>内容</th></tr>
+    <tr><td><a href="home-mobile.html">ホーム</a></td><td>使用中 / iOrbit 提醒卡三种（活动 / 人 / 计划，含 0 人）/ 新用户 3 步；真名片纸卡、凸起的「人脈を増やす」</td></tr>
+    <tr><td><a href="network-mobile.html">人脈</a></td><td>一级页 + 絞り込み 底部面板 + 「人を追加」</td></tr>
+  </table></div>
+  <div class="box"><h3>按样板铺开</h3><table>
+    <tr><th>页面</th><th>对应电脑版</th><th>画板</th></tr>
+    <tr><td><a href="contact-mobile.html">人物ページ</a></td><td>contact</td><td>5</td></tr>
+    <tr><td><a href="network-detail-mobile.html">人脈 · 二级</a></td><td>network-detail</td><td>36</td></tr>
+    <tr><td><a href="events-mobile.html">イベント · 探す</a></td><td>events</td><td>3</td></tr>
+    <tr><td><a href="events-detail-mobile.html">イベント · 二级</a></td><td>events-detail</td><td>36</td></tr>
+    <tr><td><a href="task-mobile.html">Task</a></td><td>task</td><td>5</td></tr>
+    <tr><td><a href="task-detail-mobile.html">Task · 二级</a></td><td>task-detail</td><td>48</td></tr>
+    <tr><td><a href="inbox-iorbit-mobile.html">受信箱 / iOrbit</a></td><td>inbox + iorbit</td><td>10</td></tr>
+    <tr><td><a href="overlays-settings-mobile.html">全局浮层 / 設定</a></td><td>global-overlays + settings</td><td>81</td></tr>
+    <tr><td><a href="auth-host-mobile.html">登録・引導 / 主催</a></td><td>auth-onboarding + host</td><td>80</td></tr>
+  </table></div>
+</div>
+</body>
+</html>

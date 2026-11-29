@@ -3879,5 +3879,49 @@
  "名前": {
   "zh": "名称",
   "en": "Name"
+ },
+ "CSV から、参加者ごとの招待リンクと名簿の照合表を作ります。イベントを作成すると、申込設定から取り込めます。": {
+  "zh": "用 CSV 为每位参加者生成邀请链接和名单对照表。创建活动后，可在报名设置里导入。",
+  "en": "Creates a per-attendee invite link and a roster check sheet from a CSV. Import it from Registration settings after you create the event."
+ },
+ "手元の名簿 CSV から、参加者ごとの招待リンクと照合表を作ります": {
+  "zh": "用手头的名单 CSV，为每位参加者生成邀请链接和对照表",
+  "en": "Creates per-attendee invite links and a check sheet from your roster CSV"
+ },
+ "CSV の名簿から、参加者ごとの招待リンクと照合表（登録済み / 未登録 / 重複）を作ります。": {
+  "zh": "用 CSV 名单为每位参加者生成邀请链接和对照表（已注册 / 未注册 / 重复）。",
+  "en": "Creates per-attendee invite links and a check sheet (registered / not registered / duplicate) from a CSV roster."
+ },
+ "数字は参加者が Orbit で記録したものだけ": {
+  "zh": "数字只包含参加者在 Orbit 里记录的",
+  "en": "Counts only what attendees logged in Orbit"
+ },
+ "主催者のあなた個人の人脈と「求めていること」で集計します": {
+  "zh": "按你作为主办方本人的人脉和「在寻找」来统计",
+  "en": "Counted against your own contacts and \"Looking for\" as host"
+ },
+ "求めている人": {
+  "zh": "在寻找的人",
+  "en": "People you're looking for"
+ },
+ "投資家 +2名": {
+  "zh": "投资人 +2 人",
+  "en": "Investors +2"
+ },
+ "王 浩然 · 伊藤 直子": {
+  "zh": "王 浩然 · 伊藤 直子",
+  "en": "王 浩然 · 伊藤 直子"
+ },
+ "見込み顧客 +1名": {
+  "zh": "潜在客户 +1 人",
+  "en": "Prospects +1"
+ },
+ "あなたを求めている人 +3名": {
+  "zh": "在找你的人 +3 人",
+  "en": "People looking for you +3"
+ },
+ "「日本市場のネットワーク」を探している": {
+  "zh": "在找「日本市场的人脉」",
+  "en": "Looking for \"a Japan market network\""
  }
 }

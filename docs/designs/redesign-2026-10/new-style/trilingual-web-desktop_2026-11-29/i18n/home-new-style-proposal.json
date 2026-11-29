@@ -312,5 +312,118 @@
  "合いそうなイベントを探す": {
   "zh": "找合适的活动",
   "en": "Find events that fit"
+ },
+ "会話へ": {
+  "zh": "去对话",
+  "en": "Open chat"
+ },
+ "日中創業交流会 Vol.5": {
+  "zh": "日中創業交流会 Vol.5",
+  "en": "日中創業交流会 Vol.5"
+ },
+ "12/6（土）· あと 7 日": {
+  "zh": "12/6（周六）· 还有 7 天",
+  "en": "Sat, Dec 6 · in 7 days"
+ },
+ "プランに合う投資家に、2 人会えます": {
+  "zh": "你能见到 2 位与计划相符的投资人",
+  "en": "You can meet 2 investors who fit your plan"
+ },
+ "林": {
+  "zh": "林",
+  "en": "林"
+ },
+ "林 美和": {
+  "zh": "林 美和",
+  "en": "林 美和"
+ },
+ "テーブル 3 ·": {
+  "zh": "第 3 桌 ·",
+  "en": "Table 3 ·"
+ },
+ "別の話題": {
+  "zh": "换个话题",
+  "en": "Another topic"
+ },
+ "話題を作る": {
+  "zh": "准备话题",
+  "en": "Prepare talking points"
+ },
+ "ほかに聞きたいこと": {
+  "zh": "还想问点别的",
+  "en": "Ask something else"
+ },
+ "まだいません": {
+  "zh": "还没有",
+  "en": "None yet",
+  "src": "product"
+ },
+ "まだありません": {
+  "zh": "暂无",
+  "en": "Not provided",
+  "src": "product"
+ },
+ "求めている": {
+  "zh": "在找",
+  "en": "Looking for",
+  "src": "product"
+ },
+ "松": {
+  "zh": "松",
+  "en": "M",
+  "src": "product"
+ },
+ "今週": {
+  "zh": "本周",
+  "en": "This week",
+  "src": "product"
+ },
+ "先月 0 枚": {
+  "zh": "上月 0 张",
+  "en": "0 last month"
+ },
+ "申し込んだイベントが、ここに数えられます": {
+  "zh": "报名的活动会计入这里",
+  "en": "Events you sign up for are counted here"
+ },
+ "会った・話したを残すと、ここに数えられます": {
+  "zh": "记下见面和交流，会计入这里",
+  "en": "Logged meetings and conversations are counted here"
+ },
+ "はじめの 2 ステップ": {
+  "zh": "开始的 2 步",
+  "en": "Getting started · 2 steps"
+ },
+ "0 / 2 完了 · 人脈 · プラン": {
+  "zh": "已完成 0 / 2 · 人脉 · 计划",
+  "en": "0 / 2 done · Contacts · Plan"
+ },
+ "名刺を登録すると、お礼や連絡の予定がここに並びます": {
+  "zh": "登记名片后，致谢和联系的安排会列在这里",
+  "en": "Add cards and your thank-yous and follow-ups will show up here"
+ },
+ "投資家との面談 · 製造業の見込み顧客": {
+  "zh": "与投资人面谈 · 制造业潜在客户",
+  "en": "Meetings with investors · Manufacturing prospects"
+ },
+ "あなたが求めている投資家に、2 人会えます": {
+  "zh": "你在寻找的投资人，这次能见到 2 位",
+  "en": "You can meet 2 of the investors you're looking for"
+ },
+ "1 / 2 完了 · 人脈 · プラン": {
+  "zh": "已完成 1 / 2 · 人脉 · 计划",
+  "en": "1 / 2 done · Contacts · Plan"
+ },
+ "松井 遥さんに紹介を頼む": {
+  "zh": "请松井 遥帮忙引荐",
+  "en": "Ask 松井 遥 for an intro"
+ },
+ "「見込み顧客」を紹介できる人 · 製造業": {
+  "zh": "能介绍「潜在客户」的人 · 制造业",
+  "en": "Can introduce \"prospects\" · Manufacturing"
+ },
+ "松井 遥": {
+  "zh": "松井 遥",
+  "en": "松井 遥"
  }
 }

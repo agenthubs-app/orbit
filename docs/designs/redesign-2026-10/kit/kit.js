@@ -47,6 +47,19 @@
     note: '<path d="M6 3.5h8.5L19 8v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.5V8h5M8.5 12.5h7M8.5 16h5"/>',
     menu: '<path d="M4 7h16M4 12h11M4 17h16"/>',
     star: '<path d="m12 4 2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7Z"/>',
+    /* 2026-11-28 新风格：替换 emoji 用的线性图标（同 1.7 线宽） */
+    card: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 15.5c.5-1.4 1.5-2 2.7-2s2.2.6 2.7 2M14 10h4.5M14 13.5h3"/>',
+    cup: '<path d="M7 3.5h10l-1 7a4 4 0 0 1-8 0Z"/><path d="M12 14.5V20M8.5 20.5h7"/>',
+    msg: '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5h0a1.5 1.5 0 0 1-1.5-1.5Z"/>',
+    building: '<path d="M5 20.5V5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 15 5v15.5M15 9.5h3.5A1.5 1.5 0 0 1 20 11v9.5M3.5 20.5h17M8.5 7.5h3M8.5 11h3M8.5 14.5h3"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+    bulb: '<path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-.6c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.5Z"/>',
+    laptop: '<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 18.5h18"/>',
+    video: '<rect x="3.5" y="6.5" width="12" height="11" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/>',
+    wallet: '<path d="M4 7.5a2 2 0 0 1 2-2h11v3"/><rect x="4" y="8.5" width="16.5" height="11" rx="2.5"/><circle cx="16" cy="14" r="1.2" fill="currentColor"/>',
+    lineapp: '<path d="M12 4C6.8 4 3 7.2 3 11.1c0 3.5 3 6.4 7.1 7l.3 2.4c.1.5.6.7 1 .4 2.4-1.7 6.4-4.6 7.6-6.3.9-1.1 1.4-2.3 1.4-3.5C21 7.2 17.2 4 12 4Z"/><path d="M7.5 9.3v3.6h1.8M10.8 9.3v3.6M12.8 12.9V9.3l2.3 3.6V9.3M16.8 9.3h-1.3v3.6h1.3M15.5 11.1h1.2" stroke-width="1.2"/>',
+    wechat: '<path d="M9.5 4.5C5.9 4.5 3 6.9 3 9.9c0 1.7.9 3.1 2.3 4.1l-.5 1.9 2.2-1.2c.8.2 1.6.4 2.5.4"/><path d="M15.2 9.5c-3.2 0-5.8 2.1-5.8 4.7s2.6 4.7 5.8 4.7c.7 0 1.4-.1 2-.3l1.9 1-.4-1.6c1.3-.9 2.2-2.3 2.2-3.8 0-2.6-2.6-4.7-5.7-4.7Z"/><circle cx="7.2" cy="8.6" r=".7" fill="currentColor" stroke="none"/><circle cx="11.2" cy="8.6" r=".7" fill="currentColor" stroke="none"/><circle cx="13.4" cy="13.6" r=".6" fill="currentColor" stroke="none"/><circle cx="17" cy="13.6" r=".6" fill="currentColor" stroke="none"/>',
+    hand: '<path d="M8 12.5V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-6.5 6.5h-.3a6 6 0 0 1-4.9-2.6L3.7 14a1.5 1.5 0 0 1 2.4-1.8L8 14.5"/>',
   };
   window.ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
 

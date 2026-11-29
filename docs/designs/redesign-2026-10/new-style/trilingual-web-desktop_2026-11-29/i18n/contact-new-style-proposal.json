@@ -234,5 +234,17 @@
  "伊": {
   "zh": "伊",
   "en": "伊"
+ },
+ "求めている · 投資家": {
+  "zh": "在寻找 · 投资人",
+  "en": "Looking for · Investor"
+ },
+ "あなたが求めている「投資家」に当てはまります（SaaS · シリーズA）。第4回の交流会で同じテーブルでした。": {
+  "zh": "符合你在寻找的「投资人」（SaaS · A 轮）。第 4 回交流会同桌。",
+  "en": "Matches the \"investor\" you're looking for (SaaS · Series A). You shared a table at the 4th meetup."
+ },
+ "あなたの「求めていること」": {
+  "zh": "你的「在寻找」",
+  "en": "Your \"Looking for\""
  }
 }

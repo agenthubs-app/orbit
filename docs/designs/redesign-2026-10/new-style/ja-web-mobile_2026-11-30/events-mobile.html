@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>イベント · Web 手机端 · 新风格</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=17"></script>
+<script src="../../kit/ns-check.js?v=35"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=101">
+<link rel="stylesheet" href="../../kit/ns-mobile.css?v=88">
+<link rel="stylesheet" href="../../kit/ns-mobile-ext-mwe.css?v=3">
+<style>
+  .doc { min-width: 980px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
+  .toc a { color: var(--plum-700); }
+  .brd { margin: 28px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); max-width: 900px; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-30 · 新风格 · Web 手机端（390）· イベント</div>
+    <h1>イベント · 手机网页版</h1>
+    <p>对应电脑版 events-new-style-proposal「イベント · 探す」。电脑版页头的主数字「1 件 参加予定」和右栏「参加予定」准备清单在手机上合成第一张主卡（数字 40 + 准备完成度环 + 浅灰块里的下一场与清单），最该做的事在最前；页签「探す / 参加イベント 3 / 評価」可横向滑动；电脑版页签行右侧的 搜索 + これから·開催済み + 場所 + テーマ，在手机上变成页签下一行：全宽搜索框 + 「絞り込み」图标按钮（有条件时带数字），点开 = 底部面板（时期 / 場所 / テーマ / 形式，与产品 eventsJourney 文案一致）。活动卡沿用电脑版同一组件（真实封面 + 日期方块 + 状态牌 + 事实，不打分），3 列 → 1 列；「最近終わったイベント」改成列表卡（44 降饱和封面缩略 + 一行事实 + 右侧日期），与上面的大封面卡换呈现方式。右栏的「URL で評価」「フォロー中の主催」放到列表之后。状态牌沿用组件库统一的深色半透明牌。</p>
+  </div></div>
+  <div class="toc" id="toc"></div>
+  <div id="boards"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
+const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
+const SHELL = `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3">${I('search')}</span><span class="ib3">${I('inbox')}<span class="dot"></span></span><span class="avM xs self">佐</span></div>`;
+const PX = (id, w = 800) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const UP = [
+  [29241211, '12', '6', '日中創業交流会 Vol.5 · 東京', '12/6（土）18:30 · 勝どき', 'going', '参加予定', [['users', 'あなたの業界の人', 12], ['target', '投資家', 4], ['hand', '前回会った人', 2]], 48, '日中创新创业协会'],
+  [19020778, '12', '11', 'CFO Night Tokyo vol.19', '12/11（木）19:00 · 丸の内', '', '', [['target', '投資家', 9], ['users', 'あなたの業界の人', 6]], 62, 'CFO Night 実行委員会'],
+  [31409472, '1', '15', 'SaaS Summit 2027', '1/15（木）終日 · 品川', 'warn', '早割あと 2 日', [['users', 'あなたの業界の人', 38], ['target', '投資家', 21]], 410, 'SaaS Summit'],
+];
+const PAST = [
+  [19020778, '第4回 中日创业交流会', '6/21', 41, true, 3, 0],
+  [31409472, '第3回 中日创业交流会', '5/24', 36, true, 2, 0],
+  [29241211, '第2回 中日创业交流会', '4/25', 33, false, 0, 5],
+];
+const card = ([img, m, d, t, w, sc, st, fx, n, host]) => `<div class="card mw-cover"><div class="cv" style="background-image:url('${PX(img)}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span>${st ? `<span class="st">${st}</span>` : ''}</div>
+  <div class="bd"><b>${t}</b><p class="mw-p s">${w}</p>
+    <p class="mw-p s">${fx.map(([i, l, v]) => `${l} <b>${v}</b> 人`).join(' · ')}</p>
+    <div class="mw-line"><span>参加 ${n} 名</span><span class="sp"></span><span>${host}</span></div></div></div>`;
+const pastRow = (fresh) => ([img, t, d, n, went, met, ind]) => `<div class="mw-row"><span class="mw-th off" style="background-image:url('${PX(img, 200)}')"></span><div class="m"><b>${t}</b><div class="s"><span>${fresh ? '日中创新创业协会' : went ? `参加しました · 会った人 <b>${met}</b> 人` : `あなたの業界の人 <b>${ind}</b> 人 · 会った人 <b>0</b> 人`}</span></div></div><span class="r"><b>${d}</b><span>参加 ${n} 名</span></span></div>`;
+const CHK = [['d', '申し込み'], ['d', '自己紹介'], ['', '「求めていること」を書く', true], ['wait', '当日の席（前日に決まります）']];
+const prep = (fresh) => `<div class="card mw-stack">
+  <div class="mw-hero"><span class="l">${I('calendar')}参加予定</span>
+    <div class="v"><b>${fresh ? 0 : 1}<small>件</small></b></div>
+    ${fresh ? '' : `<span class="mw-rg"><span class="mw-ring" style="--p:50">2/4</span><span>準備</span></span>`}</div>
+  ${fresh ? `<div class="mw-note"><span>申し込むと、当日までの準備がここに並びます</span></div><div class="mw-smp"><div class="mw-chk">${CHK.slice(0, 2).concat([CHK[3]]).map(([c, l]) => `<div><i></i><span>${l}</span></div>`).join('')}</div></div>` : `
+  <div class="mw-obj"><span class="mw-th" style="background-image:url('${PX(29241211, 200)}')"></span><div class="m"><b>日中創業交流会 Vol.5</b><span>12/6（土）18:30 · 勝どき</span></div><span class="r">あと <b>7</b> 日</span></div>
+  <div class="mw-chk">${CHK.map(([c, l, btn]) => `<div class="${c === 'wait' ? 'w' : c}"><i>${c === 'd' ? I('check') : ''}</i><span>${l}</span>${btn ? `<span class="btn3 xs">${I('pen')}編集</span>` : ''}</div>`).join('')}</div>
+  <div class="mw-more"><span>参加イベント <b class="num">3</b> 件</span><a>すべて見る${I('right')}</a></div>`}
+</div>`;
+const GOING = () => `<div class="mw-sec"><b>参加予定</b><span>1件</span><span class="sp"></span><a>参加イベント${I('right')}</a></div>${card(UP[0])}`;
+const TABS = (fresh) => `<div class="mw-tabs"><span class="seg3"><span class="on">探す</span><span>参加イベント${fresh ? '' : ' <i>3</i>'}</span><span>評価</span></span></div>`;
+const TOOL = (n, anc) => `<div class="mw-tool"><span class="lsrch">${I('search')}<span>イベント名・主催・場所で検索</span></span><span class="ib3${anc ? ' anc' : ''}">${I('sliders')}${n ? `<span class="n">${n}</span>` : ''}</span></div>`;
+const upFresh = UP.map((e, k) => k === 0 ? [...e.slice(0, 5), '', '', e[7].slice(0, 2), ...e.slice(8)] : e);
+const page = (fresh) => SB + `<div class="mw-v">
+  ${SHELL}
+  <div class="mw-top"><h2>イベント</h2></div>
+  ${fresh ? '' : GOING()}
+  ${TOOL(0)}
+  <div class="mw-sec"><b>これから</b></div>
+  ${(fresh ? upFresh : UP.slice(1)).map(card).join('')}
+  <div class="card"><div class="ch"><b>URL で評価</b><span class="sp"></span></div>
+    <div class="mw-stack"><div class="mw-inb"><span class="inp">${I('link')}<span>Peatix・connpass の URL を貼る</span></span><span class="btnP">評価</span></div>
+    <div class="mw-note"><span>日時・参加費・テーマを読み取り、あなたの予定と目標に照らします。</span></div></div></div>
+  <div class="card mw-list"><div class="ch"><b>フォロー中の主催</b><span class="sp"></span>${fresh ? '' : `<a>すべて見る${I('right')}</a>`}</div>
+    ${fresh ? `<div class="mw-note"><span>主催をフォローすると、次回の告知がここに出ます</span></div><div class="mw-smp">${[['日', '主催の名前', '次回 · 申込受付中'], ['C', '主催の名前', '次回は未定']].map(([a, n, s]) => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b>${n}</b><div class="s"><span>${s}</span></div></div><span class="r">${I('right')}</span></div>`).join('')}</div>`
+      : [['日', '日中创新创业协会', '次回 12/6 · 申込受付中'], ['C', 'CFO Night 実行委員会', '次回 12/11 · 申込受付中']].map(([a, n, s]) => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b>${n}</b><div class="s"><span>${s}</span></div></div><span class="r">${I('right')}</span></div>`).join('')}</div>
+</div>` + TAB('calendar');
+const GRP = [['時期', ['これから', '今週', '今月', '来月', '開催済み'], [0]], ['場所', ['すべて', '東京', '大阪', '名古屋', 'オンライン'], [0]], ['テーマ', ['資金調達', 'SaaS', '製造業 DX', '採用', '経営管理', 'ネットワーキング', 'IPO 準備', '海外展開'], [0, 1]], ['形式', ['登壇あり', '交流会', '少人数（〜30名）'], []]];
+const sheetPage = () => SB + `<div class="mw-v">
+  ${SHELL}
+  <div class="mw-top"><h2>イベント</h2></div>
+  ${GOING()}
+  ${TOOL(2, true)}
+</div><div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span><div class="sh"><b>絞り込み</b><span class="sp"></span><span class="ib3 xs">${I('x')}</span></div>
+  ${GRP.map(([l, opts, on]) => `<div class="fld"><label>${l}</label><div class="mw-choice">${opts.map((o, k) => `<span class="mw-chip${on.includes(k) ? ' on' : ''}">${o}</span>`).join('')}</div></div>`).join('')}
+  <div class="mw-btns w" style="margin-top:4px"><span class="btnS">クリア</span><span class="btnP">5件を表示</span></div></div>`;
+const BOARDS = [
+  ['イベント · 探す', '入口：底部「イベント」。11-30 用户定：顶部不放「参加予定 n 件」大数字和准备清单（报了名的人不会准备到一半），直接放「参加予定」区 = 报名了的活动卡本身（同一张活动卡，右上「参加予定」），区标题右侧「参加イベント ›」进全部参加记录；下面 = 搜索 +「絞り込み」→ これから（不重复参加予定那场）→ URL で評価 → フォロー中の主催（11-30 去掉「最近終わったイベント」：自己参加过的在「参加イベント ›」，所有开过的在 絞り込み「開催済み」）。活动卡的事实不带小图标，写成两行灰字', page(false)],
+  ['イベント · 絞り込み（底部面板）', '入口：搜索框右侧「絞り込み」图标按钮（按下态）。电脑版页签行右侧的「これから · 開催済み」「場所：すべて」「テーマ」三个控件，在手机上合成一个底部面板：時期 / 場所 / テーマ / 形式 四组 chip（32 高，文案照产品 eventsJourney），底部「クリア」+「5件を表示」（实时件数）等宽撑满、推荐在右；有条件时图标按钮带数字（テーマ 2 个 → 2）', sheetPage()],
+  ['イベント · 新用户（参加 0）', '入口：注册 + 引导后第一次点底部「イベント」。没有报名的活动 → 不出现「参加予定」区，页面直接从搜索开始；活动卡照常；フォロー中の主催 = 一句说明 + 两行淡色示例', page(true)],
+];
+const render = () => {
+  document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');
+  document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
+};
+render();
+}
+</script>
+</body>
+</html>

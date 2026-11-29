@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组件库 · 手机（Web 390 · 内容 → 组件 → 层级 · 实物 · 布局模板 · 验收）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=17"></script>
+<script src="../../kit/ns-check.js?v=35"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=101">
+<link rel="stylesheet" href="../../kit/ns-mobile.css?v=88">
+<style>
+  .doc { min-width: 980px; }
+  .box { background: var(--surface); border-radius: 22px; padding: 20px 22px; font-size: 13px; line-height: 1.75; color: var(--ink-2); max-width: 1180px; margin-bottom: 18px; }
+  .box h3 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+  .box b { color: var(--ink); }
+  .box ol, .box ul { padding-left: 18px; display: grid; gap: 5px; }
+  .box code { font: 400 12px ui-monospace, Menlo, monospace; color: var(--ink); background: var(--surface-2, #F2F0F4); padding: 1px 5px; border-radius: 4px; }
+  table.inv { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.55; }
+  table.inv th, table.inv td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.inv th { color: var(--ink-3); font-weight: 700; font-size: 11.5px; white-space: nowrap; }
+  table.inv td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  table.inv td:nth-child(3) { font-family: ui-monospace, Menlo, monospace; color: var(--ink); white-space: nowrap; }
+  table.inv tr.g td { background: var(--surface-2, #F2F0F4); font-weight: 800; color: var(--ink); font-family: inherit; }
+  .sec-t { font-size: 13px; font-weight: 800; color: var(--plum-700); margin: 30px 0 4px; letter-spacing: .03em; }
+  .sec-p { font-size: 12px; color: var(--ink-3); margin: 0 0 6px; max-width: 980px; }
+  .brd { margin: 22px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); max-width: 900px; }
+  /* 布局模板（示意图，不是界面） */
+  .tpl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .tpl .ph { position: relative; height: 380px; border-radius: 26px; background: #F4F3F6; box-shadow: 0 0 0 1px #E4E1E8; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 0; }
+  .tpl .z { border-radius: 8px; font-size: 11px; line-height: 1.35; color: #6B6573; display: flex; align-items: center; padding: 0 8px; flex: none; }
+  .tpl .z.t { min-height: 22px; padding: 3px 8px; background: #E9E6EE; }
+  .tpl .z.c { background: #fff; box-shadow: 0 0 0 1px #E8E5EC; align-items: flex-start; padding-top: 6px; }
+  .tpl .z.g { flex: 1; background: transparent; border: 1px dashed #D5D0DB; align-items: flex-start; padding-top: 6px; }
+  .tpl .pill { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 30px; border-radius: 15px; background: #fff; box-shadow: 0 0 0 1px #E4E1E8, 0 6px 14px -8px rgba(30,20,50,.35); font-size: 11px; color: #6B6573; display: grid; place-items: center; }
+  .tpl .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 50px; background: #fff; box-shadow: 0 -1px 0 #E8E5EC; font-size: 11px; color: #6B6573; display: grid; place-items: center; }
+  .tpl .dim { position: absolute; inset: 0; background: rgba(20, 16, 28, .32); }
+  .tpl .sht { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; border-radius: 16px 16px 0 0; background: #fff; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .tpl .sht .gr { align-self: center; width: 28px; height: 4px; border-radius: 2px; background: #C9C3CE; }
+  .tpl .nm { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .tpl .nt { font-size: 11.5px; color: var(--ink-3); margin-top: 8px; line-height: 1.6; }
+  .spl { display: flex; align-items: baseline; gap: 8px; margin: 6px 2px -4px; font-size: 12px; color: var(--ink-2); }
+  .spl b { font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .spl span { min-width: 0; }
+  html .m3.mw.mw-spec .mw-v { padding-bottom: 24px; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-30 · 新风格 · Web 手机端（390）· 组件库（之后所有手机页只用这里的组件）</div>
+    <h1>组件库 · 手机：先认内容是哪一级、和谁同级，再用那一级的组件</h1>
+    <p>和电脑版 <a href="../ja-web-desktop_2026-11-29/components-new-style.html">组件库 v1</a> 对等。原则不变：<b>同级别、同类型 = 同一个组件 = 同一套尺寸和样式</b>。组件写在 <code>kit/ns-mobile.css</code>（样板段 + 「v16 手机组件库」段），只在手机画框 <code>.m3.mw</code> 里生效；令牌、字号、颜色与电脑版同一套。下面四部分：① 内容 → 组件 → 层级对照表；② 组件实物（浅 / 深两台手机并排，直接用 ns-mobile.css 渲染；画板 10–16 = v17 补齐）；③ 布局模板；④ 验收规则。旧页面私有类 → 标准类的对照在 <code>kit/ns-mobile-migration.json</code>。</p>
+  </div></div>
+
+  <div class="box">
+    <h3>① 内容 → 组件 → 层级（手机）</h3>
+    <table class="inv">
+      <tr><th style="width:96px">层级</th><th style="width:150px">内容</th><th style="width:170px">组件</th><th>规格（手机）</th><th style="width:250px">同级伙伴 / 对应电脑版</th></tr>
+      <tr class="g"><td colspan="5">L0 · 页面框架（不是面，不画投影）</td></tr>
+      <tr><td>壳层</td><td>标志 + 搜索 / 受信箱 / 头像</td><td>.mw-shell</td><td>44 高；图标按钮 36 透明；未读点 7</td><td>所有一级页（二级页没有壳层）</td></tr>
+      <tr><td>页名</td><td>一级页页名</td><td>.mw-top h2</td><td>22 / 600；不吸顶、不加底色</td><td>ホーム = 人脈 = イベント = Task（= 电脑版 PageHeader r1）</td></tr>
+      <tr><td>二级顶栏</td><td>返回 + 标题 / 对象 + 右侧操作</td><td>.mw-nav</td><td>44 高；返回 14 ink-2 + 18 图标；标题 18 / 600 + 12 副；对象版 = 32 头像 + 14 / 600；右侧 ib3 36</td><td>所有二级整页、整页浮层（右上 × 关闭）</td></tr>
+      <tr><td>流程页顶部</td><td>标志 / 第几步</td><td>.mw-brand · .mw-stp</td><td>标志 28 + 14 / 600；步骤 = 标题 14 / 600 + 「2 / 3」+ 4 高等分细条（可加每步名称）</td><td>注册 / 引导 / 名刺读取 / 计划起草</td></tr>
+      <tr><td>页签 · 工具</td><td>页内切换、搜索、絞り込み</td><td>.mw-tabs(.seg3) · .mw-tool</td><td>页签 36 可横滑；搜索 40 全宽 + 絞り込み 40（有条件带数字）；同一行同高</td><td>= 电脑版 PageTabs + ListToolbar（手机放到页签下一行）</td></tr>
+      <tr><td>底部导航</td><td>5 个主页签</td><td>.mw-tab</td><td>62 高悬浮胶囊；只在一级页出现</td><td>电脑版左栏</td></tr>
+      <tr><td>底部操作条</td><td>二级页 / 流程页的主操作</td><td>.mw-actbar</td><td>贴底，卡片底色 + 顶部细线；一句说明 12 + 按钮 40 等宽撑满，推荐在最右</td><td>电脑版抽屉 / 弹窗脚部</td></tr>
+      <tr class="g"><td colspan="5">L1 · 一级面（直接贴在页面底色上：浅色 var(--sh-card)，深色不画投影靠 d1 底色）</td></tr>
+      <tr><td>容器</td><td>任何一块内容</td><td>.card</td><td>16 圆角，内边距 12 / 14；卡间距 10；页面左右 14</td><td>电脑版 Card（同一档阴影）</td></tr>
+      <tr><td>区块标题</td><td>卡外的一段标题</td><td>.mw-sec · .mw-sec.x</td><td>14 / 600 + 12 ink-2 + 右侧「すべて見る ›」；.x = 右侧带进度 / XS 按钮（原 .mw-cardhd）</td><td>首页「これからのイベント」= 「あなたの紹介カード」</td></tr>
+      <tr><td>卡头</td><td>卡片里面的标题行</td><td>.card > .ch</td><td>= 电脑版同一个 .ch；31 高（带翻页器 .mw-pg 时 32）；手机上一律不画底线，下留 10（列表卡留 2）</td><td>电脑版卡片标题行 .ch（同层级同组件）</td></tr>
+      <tr><td>主数字卡</td><td>每屏一个主 KPI</td><td>.card.mw-hero</td><td>40 大数字 + 涨跌胶囊 + 12 根迷你柱 + 坐标</td><td>首页 / 人脈 / イベント 页头主数字</td></tr>
+      <tr><td>次数字卡</td><td>三格小数字</td><td>.mw-mini</td><td>三张凸起小卡：12 名称 + 22 数字 + 迷你柱 + 一行；.on 主色细边</td><td>首页 KPI 4 格的另外 3 格</td></tr>
+      <tr><td>横滑卡</td><td>活动、提问</td><td>.mw-hs > .mw-ev / .mw-qs</td><td>活动卡 214 宽、封面 100、日期块 + 封面状态 22</td><td>电脑版 EventCard</td></tr>
+      <tr><td>对象头卡</td><td>二级页顶部「这是谁 / 这是什么」</td><td>.card.mw-hd · .card.mw-cover</td><td>56 头像 / 缩略 + 22 / 600 名字 + 12 一行；下接数字条 / 按钮行；封面版 = 封面 140 + 正文</td><td>电脑版人物卡 / 活动详情头</td></tr>
+      <tr><td>横幅</td><td>系统提醒（邮箱未验证、离线）</td><td>.bnr（.t2 两行）</td><td>图标 + 14 / 600 + 12 说明 + 右侧 XS 按钮</td><td>电脑版 Banner</td></tr>
+      <tr><td>提醒卡</td><td>iOrbit 的一条建议</td><td>.mw-nudge</td><td>44 缩略 + 18 / 600 结论 + 人一行 + 「別の話題」与主按钮</td><td>电脑版 NextMove / DecisionItem</td></tr>
+      <tr class="g"><td colspan="5">L2 · 卡内（不画外投影；浅色 --well 底或细边，深色 --d2 底；行与行之间不画线）</td></tr>
+      <tr><td>列表行</td><td>人、任务、通知</td><td>.mw-row</td><td>52 高；32 头像；名字 14 / 600 + 公司 12 灰同一行；第二行 Tag 20 + 一句；右 = 值 14 / 600 + 副；.rd 已读 .on 选中（主色浅底）.done 完成 .ud 未读点 .ub 未读数；v17：.add 首行追加 .pk 勾 + 头像 .ws 副行折行 .r.x 值 + ⋯；卡里、面板里都不画行间线</td><td>电脑版 ListRow（.crow 64 → 手机 52）</td></tr>
+      <tr><td>分组小标题</td><td>按日期 / 状态分组</td><td>.mw-grp</td><td>12 / 600 ink-2 + 计数；.hot 深色（期限切れ）</td><td>受信箱日期分组；待办列表（首页今日やること / Task）不分组，期限放行右侧</td></tr>
+      <tr><td>键值</td><td>标签 : 值</td><td>.mw-kv</td><td>84 | 值 | 右；36 高；标签 12 ink-2，值 14 ink（第二行 12）；.t 多行，.s 小号；<b>.st 上下排</b>（长内容，如人物页资料卡）= 类别 14 / 600 在上、内容 12 / 400 在下、来源 12 灰在右（11-30：类别不许比内容小）；<b>.st.i</b> 左侧加 28 圆图标，和时间线同一列对齐</td><td>电脑版 KV（.kv2）</td></tr>
+      <tr><td>对象预览</td><td>引用的人 / 活动 / 任务</td><td>.mw-obj</td><td>浅灰块 12 圆角；36 头像或 44 缩略 + 14 / 600 + 12；.e 空位，.on 选中</td><td>附件卡里的条目 = 确认面板里的对象</td></tr>
+      <tr><td>导航行 / 菜单项</td><td>设定入口 / 面板菜单</td><td>.mw-li · .mw-mi</td><td>都 48 高；导航行 = 32 图标块 + 名称 + 右值 + ›；菜单项 = 18 图标 + 14 + 右值 / ✓</td><td>電脑版設定左列 / ContextMenu</td></tr>
+      <tr><td>清单</td><td>要做 / 等别人 / 完成</td><td>.mw-chk</td><td>12 / 400，32 高；空圈 / 虚线圈 / 主色勾；.i 横排小勾</td><td>电脑版 Checklist</td></tr>
+      <tr><td>数字</td><td>卡内 2–4 个统计 / 一个主数</td><td>.mw-nums · .mw-big</td><td>12 名称 + 18 / 600 数字 + 12 单位，格间留白不画线；主数 40（.m 26）</td><td>电脑版 KPI 条</td></tr>
+      <tr><td>进度</td><td>完成度 / 处理中 / 几步</td><td>.mw-pb · .mw-prog · .mw-pips</td><td>细条 6 高；进度行 = 名称 + 条 + 14 / 600 数；处理中 = 转圈 + 标题 + 条；刻度点 14×6</td><td>—</td></tr>
+      <tr><td>轮播圆点</td><td>同一张卡里有几条可左右滑（今日の一手 1/3）</td><td>.mw-dots</td><td>灰点 6；当前 = 主色长条 18（借 BoardUI 轮播）</td><td>代替「‹ 1 / 3 ›」</td></tr>
+      <tr><td>计量条</td><td>相对上限的用量（iOrbit 回数、今日のプッシュ）</td><td>.mw-pb.mw-meter.lv1 / lv2 / lv3</td><td>条高 8；&lt;50% 浅主色 · 50–80% 主色 · &gt;80% 深主色（借 BoardUI 计量条）</td><td>—</td></tr>
+      <tr><td>半圆仪表</td><td>一个总分的进度（プラン 52 / 100 点）</td><td>.mw-gauge（--p）</td><td>200 宽弧，主色 = 进度，中间 40 大数字 + 单位（借 BoardUI 径向图）</td><td>代替「大数字 + 长条」</td></tr>
+      <tr><td>日期选择器</td><td>选日期 + 时间（日程提案）</td><td>.mw-dp</td><td>月历（有空 = 正文色，没空 = 灰，已选候补 = 小点，当天 = 主色圆）→ 当天时间 4 列格 → 已选 chip（借 BoardUI 日期选择器）</td><td>代替 5 天 × 30 分网格</td></tr>
+      <tr><td>小图</td><td>分布 / 排名 / 图例</td><td>.mw-bars · .mw-stk · .mw-hb · .mw-lg · .mw-leg</td><td>迷你柱；分段条 10 高；横条 8 高（84 | 条 | 数）；图例 7px 圆点 + 12</td><td>人脈分析 = 利用状況 = レポート</td></tr>
+      <tr><td>摘要带</td><td>结论 + 依据 + 小图</td><td>.mw-band</td><td>眉标 12 / 600 主色 + 14 / 22 结论（数字 600）+ 12 依据 + 图；.sp2 右侧放环</td><td>人脈分析 構造 / 機会 / インサイト</td></tr>
+      <tr><td>小块</td><td>2–3 个并列选项 / 说明</td><td>.mw-tiles</td><td>浅灰块；白圆图标 28 + 12 / 600 + 12；.c2 两列，.cen 居中</td><td>できること = プレビュー = 利用状況</td></tr>
+      <tr><td>加人入口块</td><td>页面底色上的并列入口（名刺スキャン / 交流を記録 / 交換用 QR）</td><td>.mw-add.raised</td><td>一级面（白 + 卡片阴影）；插图 + 12 / 600 + 12；.c = 三列短文字居中，两列带一句说明时靠左</td><td>首页「人脈を増やす」= 人脈「人を追加」</td></tr>
+      <tr><td>说明 / 草稿</td><td>一句依据 / 原文预览</td><td>.mw-note · .mw-draft</td><td>说明 12 / 18 灰 + 13 图标（.fill 浅灰块）；草稿 14 / 22 浅灰块（.s 12 摘要）</td><td>—</td></tr>
+      <tr><td>时间</td><td>议程 / 履历 / 一周 / 时间候补</td><td>.mw-ag · .mw-tl · .mw-wk · .mw-avail</td><td>议程 = 时间 42 + 点 + 内容；履历 = 28 图标 + 竖线；一周 = 7 格 30 圆；候补 = 时间 × 日 28 高格</td><td>イベント议程 = Task 当天 = 交流履歴</td></tr>
+      <tr><td>文字</td><td>要点 / 事实 / 长文 / 问答</td><td>.mw-ul · .mw-fx · .mw-md · .mw-p · .mw-faq</td><td>要点 14 / 20 + 14 图标（.n 编号）；事实 12 + 13 图标；长文 14 / 22</td><td>—</td></tr>
+      <tr><td>状态 / 来源</td><td>受付中 / 名刺 · 6/21</td><td>.mw-st · .mw-src · .mw-k</td><td>6px 圆点 + 12（.acc 主色 600 / .k 深色 600）；来源 12 + 12 图标；眉标 12 / 600 主色</td><td>—</td></tr>
+      <tr class="g"><td colspan="5">L3 · 控件（不是面）</td></tr>
+      <tr><td>按钮</td><td>动作</td><td>.btnP/.btnS · .btn3 · .btn3.xs</td><td>M 36（底部条 / 面板 40 撑满）· S 32 · XS 24；只有主色实心 / 白底细边两种；推荐在最右</td><td>同电脑版（M 34→36、底部 40 是手机惯例）</td></tr>
+      <tr><td>卡内按钮行</td><td>卡片 / 结果底部的一组按钮</td><td>.mw-btns</td><td>靠右，推荐最右；左侧可放一句；.w 两个等分 40</td><td>电脑版卡片底部 M 按钮组</td></tr>
+      <tr><td>选项</td><td>筛选条件、标签、时长</td><td>.mw-choice > .mw-chip</td><td>32 高、8 圆角、14；选中 = 主色浅底 + 主色细边 + 600；.s = 24 高只读</td><td>面板里的 .chipS（样板）= 这个</td></tr>
+      <tr><td>单选 / 开关行</td><td>选一个 / 开关一项</td><td>.mw-pick · .mw-sw</td><td>52 高；标记 20（.opt.rd / .cb）；开关 44×26</td><td>设定 = 通知 = 日程提案</td></tr>
+      <tr><td>表单</td><td>输入</td><td>.mw-form · .fld · .inp/.sel/.tarea · .mw-fsec</td><td>字段间 14；输入 40 高；两列 .frow；分区标题 14 / 600 + 12；分区之间 .mw-sep</td><td>电脑版表单</td></tr>
+      <tr><td>输入条</td><td>给 iOrbit / 回信写一句</td><td>.mw-cmp · .mw-ctx</td><td>44 高 12 圆角细边；右 = 32 工具图标 + 32 发送圆钮；.float 悬浮在胶囊上方；上方一行 .mw-ctx「对哪件事」</td><td>电脑版 Composer</td></tr>
+      <tr><td>标签 / 头像</td><td>类别 / 人</td><td>.ptag · .avM</td><td>Tag 20 高（同电脑版，ns.css 统一）；头像 24 / 32 / 36 / 56（手机多了 32 和 56 两档）</td><td>同电脑版（白底细边，自己 = 主色细边）</td></tr>
+      <tr class="g"><td colspan="5">浮层与状态</td></tr>
+      <tr><td>底部面板</td><td>菜单、筛选、确认、Popover</td><td>.mw-ovl + .mw-sheet</td><td>顶部抓手、标题 18 / 600、右上 ×；底部按钮 40 等宽撑满，推荐在右</td><td>电脑版 Popover / 小弹窗</td></tr>
+      <tr><td>Toast</td><td>做完一件事</td><td>.tst.mw-tst</td><td>左右 14；在胶囊 / 操作条上方；一句 + 一个文字动作（元に戻す）</td><td>电脑版 Toast</td></tr>
+      <tr><td>空 / 完成 / 加载</td><td>没有内容、流程做完、读取中</td><td>.mw-empty · .mw-done · .mw-sk</td><td>空 = 实物小插图 + 14 / 600 + 12 + 一个下一步；完成 = 52 主色圆勾 + 18 / 600；骨架 = 32 圆 + 两条</td><td>电脑版 EmptyState / Skeleton</td></tr>
+      <tr><td>示例 / 占位</td><td>新用户的淡色示例、拖放目标</td><td>.mw-smp · .mw-slot · .mw-seats</td><td>示例 = 任意组件 45% 不可点；占位 = 1.5 虚线框（.tgt 主色）</td><td>—</td></tr>
+    </table>
+  </div>
+
+  <div class="sec-t">② 组件实物（ns-mobile.css 直接渲染；这里改了，所有手机页一起变）</div>
+  <p class="sec-p">每块画板左浅右深。画框里的小标题写组件名，组件本身就是规格。</p>
+  <div id="boards"></div>
+
+  <div class="sec-t">③ 布局模板（390 手机；示意图）</div>
+  <div class="box">
+    <div class="tpl">
+      <div><div class="nm">A · 一级页</div><div class="ph"><div class="z t">壳层 .mw-shell 44</div><div class="z t" style="background:none;color:#1E1A24;font-weight:700">页名 .mw-top 22 / 600</div><div class="z c" style="height:64px">主数字卡 .mw-hero</div><div class="z t">页签 .mw-tabs 36</div><div class="z c" style="height:96px">列表卡 / 卡片</div><div class="z c" style="height:40px">卡片</div><div class="pill">导航胶囊 .mw-tab</div></div><div class="nt">顶：壳层 + 页名（不吸顶、不加底色）。底：导航胶囊。内容底部留 112。</div></div>
+      <div><div class="nm">B · 二级整页</div><div class="ph"><div class="z t">‹ 返回 · 标题 · ⋯ .mw-nav</div><div class="z c" style="height:72px">头卡 .mw-hd / .mw-cover</div><div class="z c" style="height:80px">卡片</div><div class="z c" style="height:60px">卡片</div><div class="bar">底部操作条 .mw-actbar（需要时）</div></div><div class="nt">顶：.mw-nav（左返回到上一页名）。底：有主操作才放操作条，没有就什么都不放。不画胶囊。</div></div>
+      <div><div class="nm">C · 整页浮层（抽屉 / 大弹窗）</div><div class="ph"><div class="z t">标题 · · · × .mw-nav</div><div class="z c" style="height:150px">表单 .mw-form / 内容</div><div class="z c" style="height:46px">分区</div><div class="bar">キャンセル ｜ 保存（推荐在右）</div></div><div class="nt">电脑版的右侧抽屉、M / L 弹窗在手机上都是整页：顶 = 标题 + 右上 ×；底 = 操作条。不画胶囊。</div></div>
+      <div><div class="nm">D · 底部面板</div><div class="ph"><div class="z t">（下面的页面照常）</div><div class="z c" style="height:90px"></div><div class="dim"></div><div class="sht"><span class="gr"></span><div class="z t" style="background:none;color:#1E1A24;font-weight:700">标题 18 / 600 · · ×</div><div class="z c" style="height:70px">.mw-mi / .mw-chip / 确认</div><div class="z t">クリア ｜ 74 人を表示</div></div></div><div class="nt">菜单、Popover、筛选、确认 → 底部面板（页面暗化）。面板盖住胶囊；底部按钮 40 等宽撑满。</div></div>
+      <div><div class="nm">E · 流程页</div><div class="ph"><div class="z t">标志 .mw-brand（或 ‹ 返回）</div><div class="z t" style="background:#fff;box-shadow:0 0 0 1px #E8E5EC">步骤 .mw-stp · 2 / 3</div><div class="z t" style="background:none;color:#1E1A24;font-weight:700">这一步的问题 .mw-hello</div><div class="z c" style="height:110px">表单 / 选项</div><div class="bar">戻る ｜ 次へ</div></div><div class="nt">注册 / 引导 / 名刺读取 / 计划起草。顶 = 标志或返回 + 步骤；底 = 操作条（第一步只有「次へ」撑满）。不画胶囊。</div></div>
+    </div>
+    <table class="inv" style="margin-top:16px">
+      <tr><th>模板</th><th>顶部</th><th>底部</th><th>导航胶囊</th><th>入口怎么写（每个子界面画板标题下必写一行「入口：……」）</th></tr>
+      <tr><td>A 一级页</td><td>.mw-shell + .mw-top</td><td>—（内容留 112）</td><td>有</td><td>入口：底部「人脈」</td></tr>
+      <tr><td>B 二级整页</td><td>.mw-nav（‹ 上一页名）</td><td>.mw-actbar（有主操作时）</td><td>无</td><td>入口：人脈 → 名单行 / 首页「紹介カード」</td></tr>
+      <tr><td>C 整页浮层</td><td>.mw-nav（标题 + 右上 ×）</td><td>.mw-actbar（キャンセル + 保存）</td><td>无</td><td>入口：人物ページ 右上「編集」（电脑版 = 右侧抽屉）</td></tr>
+      <tr><td>D 底部面板</td><td>抓手 + 标题 18 + ×</td><td>面板内按钮（.mw-btns.w）</td><td>被面板盖住</td><td>入口：搜索框右侧「絞り込み」图标按钮（电脑版 = Popover）</td></tr>
+      <tr><td>E 流程页</td><td>.mw-brand / .mw-nav + .mw-stp</td><td>.mw-actbar（戻る + 次へ）</td><td>无</td><td>入口：落地页「無料で始める」 / 人脈「名刺スキャン」</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h3>④ 验收：每页加 ?check（或 <code>node kit/run-ns-check.mjs &lt;file&gt;</code>），0 问题才给用户看</h3>
+    <ol>
+      <li><b>阴影两层（自动查）</b>：直接贴在页面底色上的面（卡片、活动卡、横滑小卡、次数字小卡、加人小块、横幅）= 一级面，浅色一律 <code>var(--sh-card)</code>，深色一律不画投影、靠 d1 底色分层；卡片里面的块（.mw-obj / .mw-tiles / .mw-draft / .mw-note.fill / .mw-pvc）不画外投影，用 --well 浅灰底或细线。对话气泡、输入框类（搜索框、输入条）、拖放目标 / 占位不算面。</li>
+      <li><b>同行同高</b>：页签行 36；搜索 + 絞り込み 40；底部操作条按钮 40；卡片标题行里只放 XS 24。</li>
+      <li><b>可点 ≥ 32（自动查面板与胶囊）</b>：面板里的选项 chip、按钮、开关、行操作都 ≥ 32；整行可点的行 ≥ 44。</li>
+      <li><b>卡内不画分隔线</b>：标题下、行与行之间、数字格之间都不画线，靠留白；只有底部面板和表单分区之间可用 .mw-sep。</li>
+      <li><b>文字（自动查字重）</b>：字号只用 12 / 14 / 18 / 22 / 26 / 40，字重只用 400 / 600；颜色 ink / ink-2 + 主色；文字被截断必须有省略号（自动查）。</li>
+      <li><b>颜色</b>：只用主色 + 灰；逾期 / 要处理 = 深色 600；红色只给表单校验错误。</li>
+      <li><b>按钮</b>：只有主色实心 / 白底细边两种；一组靠右、推荐在最右；底部操作条和面板里等宽撑满是手机唯一例外，推荐仍在右。动作一律是按钮，文字链接只用于「去别处看 ›」。</li>
+      <li><b>只用组件库</b>：同层级用同一组件；手机页只许用本页组件（kit/ns-mobile.css），页面私有类只给单页业务图形（圆桌、座位图、受付 QR 之外的业务图、日历月格等）；第二个页面要用就先提进组件库。</li>
+      <li><b>人与物</b>：人一律用首字头像（.avM）；实物小插图 .ill 只用于物 / 动作 / 空状态，不用于人；不用渐变、彩块、插画、emoji。</li>
+      <li><b>真实</b>：不编造产品没有的功能和数据；每个子界面写明入口；每处想清 0 / 少 / 多 三种数据。</li>
+      <li><b>横向不溢出（自动查）</b>：除横滑区（.mw-hs / .mw-tabs / .mw-chips）外，任何东西不许伸出 390 画框。</li>
+      <li><b>文案去 AI 感</b>：标签说过的词值里不再说；不重复页面别处的信息；按钮不配说明句；同屏不放两个同样的 CTA。</li>
+    </ol>
+  </div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
+const PX = (id, w = 800) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const L = (name, code) => `<div class="spl"><b>${name}</b><span>${code}</span></div>`;
+const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
+const SHELL = `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3">${I('search')}</span><span class="ib3">${I('inbox')}<span class="dot"></span></span><span class="avM xs self">佐</span></div>`;
+const QR = (seed = 7) => { let s = seed, h = ''; const fin = (x, y) => (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13); const ring = (x, y) => { const cx = x < 7 ? 3 : 17, cy = y < 7 ? 3 : 17; const d = Math.max(Math.abs(x - cx), Math.abs(y - cy)); return d === 3 || d <= 1; };
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { let on; if (fin(x, y)) on = ring(x, y); else { s = (s * 9301 + 49297) % 233280; on = s / 233280 > .52; } h += `<i${on ? ' class="on"' : ''}></i>`; } return h; };
+
+/* ---------- 画板 1：页面框架 ---------- */
+const b1 = SB + `<div class="mw-v">
+  ${L('壳层 + 页名', '.mw-shell · .mw-top')}
+  ${SHELL}
+  <div class="mw-top"><h2>人脈</h2></div>
+  ${L('页签 + 工具', '.mw-tabs · .mw-tool（同行 40）')}
+  <div class="mw-tabs"><span class="seg3"><span class="on">すべて <i>286</i></span><span>目標に関係 <i>41</i></span><span>要フォロー <i>12</i></span></span></div>
+  <div class="mw-tool"><span class="lsrch">${I('search')}<span>名前・会社・メモで検索</span></span><span class="ib3 on">${I('sliders')}<span class="n">2</span></span></div>
+  ${L('二级顶栏 · 标题版', '.mw-nav > .bk + .t')}
+  <div class="mw-nav"><span class="bk">${I('left')}人脈</span><div class="t"><b>人脈分析</b><span>286 人 · 11/30 時点</span></div><span class="ib3">${I('more')}</span></div>
+  ${L('二级顶栏 · 对象版', '.mw-nav > .who')}
+  <div class="mw-nav"><span class="bk">${I('left')}</span><div class="who"><span class="avM">高</span><div><b>高橋 美咲</b><span>青葉ベンチャーズ · パートナー</span></div></div><span class="ib3 on">${I('bell')}</span><span class="ib3">${I('more')}</span></div>
+  ${L('整页浮层顶栏', '.mw-nav（标题 + 右上 ×）')}
+  <div class="mw-nav"><div class="t" style="padding-left:6px"><b>連絡先を編集</b></div><span class="ib3">${I('x')}</span></div>
+  ${L('流程页顶部', '.mw-brand · .mw-stp')}
+  <div class="mw-brand"><span class="lg">O</span>Orbit<span class="sp"></span><span class="btn3 xs">ログイン</span></div>
+  <div class="card"><div class="mw-stp" style="--n:3"><div class="t"><b>連絡先を確認</b><span class="sp"></span><em>2 / 3</em></div><div class="trk"><i class="done"></i><i class="cur"></i><i></i></div><div class="lbs"><span>読み取り</span><span class="cur">確認</span><span>追加</span></div></div></div>
+  ${L('区块标题', '.mw-sec')}
+  <div class="mw-sec"><b>参加予定</b><span>2 件</span><span class="sp"></span><a>すべて見る ${I('right')}</a></div>
+</div>`;
+
+/* ---------- 画板 2：卡与行 ---------- */
+const b2 = SB + `<div class="mw-v">
+  ${L('列表卡 · 行与状态', '.mw-grp · .mw-row（.on / .rd / .done）')}
+  <div class="card mw-list" style="padding-top:8px;padding-bottom:8px">
+    <div class="mw-grp hot">期限切れ<em>1</em></div>
+    <div class="mw-row"><span class="ck"></span><div class="m"><b>山本 彩さんに DD 資料を再送</b><div class="s"><span class="ptag todo">約束</span><span>10/20 までに送ると伝えた</span></div></div><span class="r one"><span class="due">10/20</span></span></div>
+    <div class="mw-grp">今日<em>2</em></div>
+    <div class="mw-row on"><span class="avM m">伊</span><div class="m"><b>伊藤 直子 <span>ハルモニア · 事業開発</span></b><div class="s"><span class="ptag">提携</span><span>「製造業の販路を探している」</span></div></div><span class="r"><b>3日前</b><span>面談</span></span></div>
+    <div class="mw-row rd"><span class="avM m">松</span><div class="m"><b>松井 遥さんから返信</b><div class="s"><span>「来週の水曜なら大丈夫です」</span></div></div><span class="r"><span>9:12</span><span class="ub">2</span></span></div>
+    <div class="mw-row done"><span class="ck on">${I('check')}</span><div class="m"><b>高橋 美咲さんにお礼を送る</b><div class="s"><span>完了 · 昨日</span></div></div><span class="r"></span></div>
+  </div>
+  ${L('键值行', '.mw-kv（.l | .v | 右）')}
+  <div class="card">
+    <div class="mw-kv"><span class="l">日時</span><div class="v">12/6（土）18:30<small>開場 18:00</small></div><span class="btn3 xs">変更</span></div>
+    <div class="mw-kv"><span class="l">会場</span><div class="v">${I('pin')}勝どき · BUSHI Hall</div><span class="r"></span></div>
+    <div class="mw-kv"><span class="l">求めていること</span><div class="v none">未入力</div><span class="btn3 xs">書く</span></div>
+  </div>
+  ${L('对象预览', '.mw-obj（头像 / 缩略 / .e 空位）')}
+  <div class="card" style="display:grid;gap:8px">
+    <div class="mw-obj"><span class="avM">高</span><div class="m"><b>高橋 美咲</b><span>青葉ベンチャーズ · パートナー</span></div><span class="r">6/21</span></div>
+    <div class="mw-obj"><span class="mw-th" style="background-image:url('${PX(31558042, 200)}')"></span><div class="m"><b>日中創業交流会 Vol.5</b><span>12/6（土）18:30 · 勝どき</span></div><span class="r"><span class="mw-st acc">参加予定</span></span></div>
+    <div class="mw-obj e"><span class="pl">${I('plus')}</span><div class="m"><b>共同運営者を追加</b><span>メールか Orbit ID で探す</span></div><span class="r"></span></div>
+  </div>
+  ${L('导航行', '.mw-li（.mw-ic + 名称 + 右值 + ›）')}
+  <div class="card" style="padding-top:6px;padding-bottom:6px">
+    <div class="mw-li"><span class="mw-ic sq">${I('bell')}</span><div class="m"><b>通知</b><span>メール · アプリ</span></div><em>オン</em>${I('right')}</div>
+    <div class="mw-li"><span class="mw-ic sq">${I('moon')}</span><div class="m"><b>言語と外観</b><span>日本語 · 自動</span></div><em></em>${I('right')}</div>
+    <div class="mw-li"><span class="mw-ic sq acc">${I('chart')}</span><div class="m"><b>利用状況</b><span>今月 iOrbit 42 / 100 回</span></div><em></em>${I('right')}</div>
+  </div>
+</div>`;
+
+/* ---------- 画板 3：数字与图 ---------- */
+const bars = (arr) => `<div class="mw-bars">${arr.map((v, k) => `<i class="${k === arr.length - 1 ? 'on' : ''}" style="height:${Math.max(v, 4)}%"></i>`).join('')}</div>`;
+const b3 = SB + `<div class="mw-v">
+  ${L('主数字卡', '.card.mw-hero（样板）')}
+  <div class="card mw-hero"><span class="l">${I('users')}全員</span><div class="v"><b>286<small>人</small></b><span class="d"><span class="pill up sm"><em class="ar">↑</em> 24</span>今月</span></div>${bars([30, 42, 25, 38, 55, 40, 62, 48, 70, 58, 90, 100])}<div class="mw-axis"><span>12月</span><span>毎月の追加</span><span>11月</span></div></div>
+  ${L('次数字小卡', '.mw-mini（.l.dot · > div.on）')}
+  <div class="mw-mini">${[['コア', 'var(--acc)', 18, '前月 +2', 1], ['やりとり', 'var(--acc-2)', 64, '前月 +5', 0], ['休眠中', 'var(--ink-4)', 12, '前月 −1', 0]].map(([l, c, n, s, on]) => `<div class="${on ? 'on' : ''}"><span class="l dot" style="--c:${c}">${l}</span><b>${n}<small>人</small></b><span class="s">${s}</span></div>`).join('')}</div>
+  ${L('数字条 + 进度', '.mw-nums · .mw-prog · .mw-pb · .mw-pips')}
+  <div class="card">
+    <div class="mw-line"><b>今夜の進み</b><span class="sp"></span><span class="mw-st acc">開催中</span></div>
+    <div class="mw-nums" style="--n:3;margin-top:8px"><div><span>話した</span><b>4<small>人</small></b></div><div><span>会いたい人</span><b>2<small>/ 3</small></b><span class="mw-pips"><i class="on"></i><i class="on"></i><i></i></span></div><div><span>名刺</span><b>6<small>枚</small></b></div></div>
+    <div style="display:grid;gap:4px;margin-top:12px">
+      <div class="mw-prog"><span>プロフィール</span><span class="mw-pb w" style="--p:80%"><i></i></span><b>4 / 5</b></div>
+      <div class="mw-prog"><span>参加の準備</span><span class="mw-pb w" style="--p:34%"><i></i></span><b>1 / 3</b></div>
+    </div>
+  </div>
+  ${L('处理中', '.mw-prog.run')}
+  <div class="card"><div class="mw-prog run"><i class="spin"></i><b>名刺を読み取り中</b><span>12 / 17 枚 · 閉じても続きます</span><span class="mw-pb w" style="--p:70%"><i></i></span></div></div>
+  ${L('摘要带 + 小图', '.mw-band · .mw-stk · .mw-lg · .mw-hb')}
+  <div class="card">
+    <div class="mw-band"><span class="mw-k">構造</span><p>新しく知り合った人が <b>192 人</b>、まだやりとりが少なめです</p><span class="w">名刺 141 · イベント 38 · 紹介 13</span>
+      <div class="fig"><div class="mw-stk">${[['var(--acc)', 6], ['color-mix(in oklab,var(--acc) 62%,var(--card))', 22], ['var(--acc-2)', 68], ['var(--ink-4)', 4]].map(([c, w]) => `<i style="--c:${c};width:${w}%"></i>`).join('')}</div>
+      <div class="mw-lg"><span style="--c:var(--acc)">コア <b>18</b></span><span style="--c:color-mix(in oklab,var(--acc) 62%,var(--card))">やりとり <b>64</b></span><span style="--c:var(--acc-2)">新しい <b>192</b></span><span style="--c:var(--ink-4)">休眠 <b>12</b></span></div></div></div>
+    <div class="mw-hb" style="margin-top:12px">${[['投資・金融', 72, 41, 'pl'], ['製造業', 46, 26, ''], ['SaaS・IT', 38, 22, ''], ['その他', 20, 11, 'mute']].map(([l, w, n, k]) => `<div class="${k}"><span>${l}</span><i><b style="width:${w}%"></b></i><em>${n}</em></div>`).join('')}</div>
+  </div>
+  ${L('摘要带 · 左文右环', '.mw-band.sp2 + .mw-ring')}
+  <div class="card"><div class="mw-band sp2"><div class="say"><span class="mw-k">プロフィール</span><p>あと <b>1 項目</b>で、紹介が届きやすくなります</p><span class="w">「求めていること」が未入力</span></div><span class="mw-ring" style="--p:80">80%</span></div></div>
+</div>`;
+
+/* ---------- 画板 4：对象头卡与时间 ---------- */
+const b4 = SB + `<div class="mw-v">
+  ${L('对象头卡', '.card.mw-hd > .mw-nums + .mw-btns')}
+  <div class="card mw-hd"><span class="avM">高</span><div class="id"><span class="mw-k">プラン Step 3 の候補</span><div class="t"><h3>高橋 美咲</h3><span class="ptag goal">プラン</span></div><span>青葉ベンチャーズ · パートナー</span></div>
+    <div class="mw-nums" style="--n:3"><div><span>交流</span><b>5<small>回</small></b></div><div><span>最終接点</span><b>6/21</b></div><div><span>共通の知人</span><b>3<small>人</small></b></div></div>
+    <div class="mw-btns"><span class="btnS">${I('pen')}交流を記録</span><span class="btnP">${I('mail')}連絡する</span></div></div>
+  ${L('封面头卡', '.card.mw-cover（.cv + .dtc + .st）')}
+  <div class="card mw-cover"><div class="cv" style="background-image:url('${PX(31558042)}')"><span class="dtc"><small>12月</small><b>6</b></span><span class="st">参加予定</span></div><div class="bd"><h2>日中創業交流会 Vol.5</h2><div class="mw-fx"><span>${I('clock')}12/6（土）18:30</span><span>${I('pin')}勝どき</span><span>${I('users')}48 人</span></div></div></div>
+  ${L('议程', '.mw-ag（.done / .r 现在）')}
+  <div class="card"><div class="mw-ag">${[['18:30', '受付・名刺交換', '入口で QR を見せる', '', 'done'], ['19:00', '乾杯・自己紹介', '1 人 30 秒', 'いま', 'r'], ['19:30', 'テーブル交流 1', 'テーブル 3 · 6 人', '', ''], ['20:30', 'テーブル交流 2', '席替えあり', '', '']].map(([t, b, s, e, k]) => `<div class="${k}"><time>${t}</time><i></i><div><b>${b}</b><span>${s}</span></div><em>${e}</em></div>`).join('')}</div></div>
+  ${L('一周 + 日期块', '.mw-wk · .mw-cal')}
+  <div class="card"><div class="mw-wk">${[['月', 1, '', 1], ['火', 2, 'td', 1], ['水', 3, '', 0], ['木', 4, 'pk', 2], ['金', 5, '', 0], ['土', 6, 'we', 1], ['日', 7, 'we', 0]].map(([d, n, k, e]) => `<div class="${k}"><span>${d}</span><b>${n}</b>${e === 1 ? '<i></i>' : e === 2 ? '<i class="k"></i>' : ''}</div>`).join('')}</div>
+    <div class="mw-row" style="margin-top:4px"><span class="mw-cal"><small>12月</small><b>4</b></span><div class="m"><b>王 浩然さんと面談</b><div class="s"><span>14:00 · オンライン</span></div></div><span class="r"><b>30 分</b></span></div></div>
+  ${L('交流履歴 + 里程碑', '.mw-tl · .mw-tl.h')}
+  <div class="card"><div class="mw-tl">${[['msg', '面談', '「製造業の販路を探している」', '3日前'], ['card', '名刺交換', '第4回 交流会', '6/21'], ['mail', 'メール', 'お礼を送った', '6/22']].map(([i, b, s, t]) => `<div><span class="ic">${I(i)}</span><div class="m"><b>${b}</b><span>${s}</span></div><time>${t}</time></div>`).join('')}</div>
+    <div class="mw-tl h" style="margin-top:12px">${[['申込', '11/20', 'var(--acc)', 'var(--acc)'], ['公開', '12/6 17:30', '', ''], ['当日', '12/6 18:30', '', '']].map(([s, t, c, l], k) => `<div class="${k === 1 ? 'n' : ''}" style="${c ? `--c:${c};--l:${l}` : ''}"><i></i><span>${s}</span><time>${t}</time></div>`).join('')}</div></div>
+</div>`;
+
+/* ---------- 画板 5：表单与选择 ---------- */
+const b5 = SB + `<div class="mw-v">
+  ${L('表单', '.mw-form · .mw-fsec · .fld · .frow')}
+  <div class="card"><div class="mw-form">
+    <div class="mw-fsec"><b>連絡先</b><span>公開する項目だけ、同じイベントの参加者に見えます</span></div>
+    <div class="fld"><label>会社<em>11 / 40</em></label><span class="inp">青葉ベンチャーズ</span></div>
+    <div class="frow"><div class="fld"><label>役職</label><span class="inp">パートナー</span></div><div class="fld"><label>業界</label><span class="sel">投資・金融<span class="sp" style="flex:1"></span>${I('down')}</span></div></div>
+    <div class="fld"><label>求めていること</label><span class="tarea mid ph">例：製造業の販路を探している</span></div>
+  </div></div>
+  ${L('选项 chip', '.mw-choice > .mw-chip（.on / .s）')}
+  <div class="card" style="display:grid;gap:10px">
+    <div class="mw-choice"><span class="mw-chip on">投資家</span><span class="mw-chip">製造業<em>26</em></span><span class="mw-chip">SaaS・IT<em>22</em></span><span class="mw-chip more">${I('plus')}業界を追加</span></div>
+    <div class="mw-choice"><span class="mw-chip s">${I('users')}人脈 · 286 人</span><span class="mw-chip s">${I('calendar')}イベント · 2 件</span></div>
+  </div>
+  ${L('单选行 + 开关行', '.mw-pick · .mw-sw')}
+  <div class="card" style="padding-top:4px;padding-bottom:4px">
+    <div class="mw-pick on"><span class="opt rd on"><i></i></span><div class="m"><b>オンライン</b><span>Zoom のリンクを一緒に送ります</span></div><span class="v">30 分</span></div>
+    <div class="mw-pick"><span class="opt rd"><i></i></span><div class="m"><b>対面</b><span>場所は相手と決めます</span></div><span class="v">60 分</span></div>
+    <div class="mw-sw"><div class="m"><b>イベントの前日に知らせる</b><span>参加予定のイベントだけ</span></div><span class="sw on"><i></i></span></div>
+  </div>
+  ${L('输入条 + 关联对象', '.mw-ctx · .mw-cmp（不是面）')}
+  <div class="card" style="display:grid;gap:8px">
+    <div class="mw-ctx">${I('mail')}<span>返信先 <b>高橋 美咲</b> · 下書きのみ（）</span></div>
+    <div class="mw-cmp"><span class="ta">続けて質問・依頼を入力</span><span class="ib3">${I('link')}</span><span class="go">${I('send')}</span></div>
+  </div>
+  ${L('清单', '.mw-chk（完成 / 等别人 / 要做）')}
+  <div class="card"><div class="mw-chk"><div class="d"><i>${I('check')}</i><span>自己紹介を書く</span></div><div class="w"><i></i><span>当日の席</span><em>開場 1 時間前に公開</em></div><div><i></i><span>「求めていること」を書く</span><span class="btn3 xs">書く</span></div></div></div>
+</div>`;
+
+/* ---------- 画板 6：反馈与状态 ---------- */
+const b6 = SB + `<div class="mw-v">
+  ${L('横幅', '.bnr（.t2 两行）')}
+  <div class="bnr">${I('mail')}<div class="t2"><b>メールアドレスの確認がまだです</b><span>sato@example.jp に送ったリンクを開いてください</span></div><span class="btn3 xs">再送</span></div>
+  ${L('空状态', '.mw-empty（实物小插图 + 一句 + 一个下一步）')}
+  <div class="card"><div class="mw-empty"><span class="ill memo"><i></i></span><b>まだ交流の記録がありません</b><span>会った・話したを一言で残すと、次に会う前に見返せます</span><span class="btnP">${I('pen')}交流を記録</span></div></div>
+  ${L('空状态 · 一行', '.mw-empty.inl')}
+  <div class="card"><div class="mw-empty inl"><span>あと 5 人で人脈分析が始まります</span><span class="btn3 xs">${I('scan')}スキャン</span></div></div>
+  ${L('完成', '.mw-done + .mw-draft.s + .mw-btns.w')}
+  <div class="card"><div class="mw-done"><i>${I('check')}</i><b>17 人を人脈に追加しました</b><span>重複 2 件は自動でまとめました</span><div class="mw-draft s"><b>次にやること</b>名刺の裏に書いたメモは、各人のページで直せます</div><div class="mw-btns w"><span class="btnS">名刺を続けて撮る</span><span class="btnP">人脈を見る</span></div></div></div>
+  ${L('说明 / 草稿', '.mw-note · .mw-note.fill · .mw-draft')}
+  <div class="card" style="display:grid;gap:10px">
+    
+    <div class="mw-note fill">${I('bulb')}<span>公開後もテーブルを移動できます。移動すると本人に<b>新しい席</b>だけが表示されます</span></div>
+    <div class="mw-draft">先日はありがとうございました。お話しした製造業の販路の件、来週お時間いただけますか。</div>
+  </div>
+  ${L('加载中', '.mw-sk')}
+  <div class="card">${[1, 2, 3].map(() => `<div class="mw-sk"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>`).join('')}</div>
+  ${L('示例数据', '.mw-smph + .mw-smp')}
+  <div class="card"><div class="mw-smph"><span class="ptag">サンプル</span>名刺を撮るとこう並びます</div><div class="mw-smp"><div class="mw-row"><span class="avM m">山</span><div class="m"><b>山田 太郎 <span>サンプル商事 · 営業</span></b><div class="s"><span>名刺 · 今日</span></div></div><span class="r"></span></div></div></div>
+  ${L('占位 / 名额 / 二维码', '.mw-slot.tgt · .mw-seats · .mw-qr.s')}
+  <div class="mw-slot tgt"><b>ここに移動</b><span>テーブル 3 · 空き 1</span></div>
+  <div class="card" style="display:grid;gap:12px">
+    <div class="mw-line"><b>定員</b><span class="sp"></span><span>32 / 40 人</span></div>
+    <div class="mw-seats" style="--c:20">${Array.from({ length: 40 }, (_, k) => `<u class="${k < 28 ? 'a' : k < 32 ? 'p' : ''}"></u>`).join('')}</div>
+    <div class="mw-qrw lr"><div class="mw-qr s">${QR(11)}</div><div class="tx"><b>交換用 QR</b><span>読んでもらうと、お互いの人脈に追加されます</span></div></div>
+  </div>
+</div>`;
+
+/* ---------- 画板 7：二级整页 + 底部操作条 + Toast（固定 844） ---------- */
+const b7 = SB + `<div class="mw-v">
+  <div class="mw-nav"><span class="bk">${I('left')}イベント</span><span class="sp"></span><span class="ib3">${I('share')}</span><span class="ib3">${I('more')}</span></div>
+  <div class="card mw-cover"><div class="cv" style="background-image:url('${PX(19020778)}')"><span class="dtc"><small>12月</small><b>11</b></span></div><div class="bd"><h2>CFO Night Tokyo vol.19</h2><div class="mw-fx"><span>${I('clock')}12/11（木）19:00</span><span>${I('pin')}丸の内</span></div></div></div>
+  <div class="card"><div class="mw-kv"><span class="l">参加費</span><div class="v">3,000 円<small>当日現金</small></div><span class="r"></span></div><div class="mw-kv"><span class="l">定員</span><div class="v">40 人<small>残り 8</small></div><span class="r"></span></div></div>
+</div>
+<div class="tst mw-tst up">${I('check')}<span>「会いたい人」に追加しました</span><span class="ta2">元に戻す</span></div>
+<div class="mw-actbar"><div class="nt">${I('clock')}<span>申込は <b>開催終了まで</b></span></div><div class="bts"><span class="btnS">あとで決める</span><span class="btnP">参加する</span></div></div>`;
+
+/* ---------- 画板 8：底部面板（菜单）（固定 844） ---------- */
+const b8 = SB + `<div class="mw-v">
+  ${SHELL}
+  <div class="mw-top"><h2>Task</h2></div>
+  <div class="card mw-list" style="padding-top:8px;padding-bottom:8px">
+    <div class="mw-row"><span class="ck"></span><div class="m"><b>山本 彩さんに DD 資料を再送</b><div class="s"><span class="ptag todo">約束</span><span>10/20 まで</span></div></div><span class="r one"><span class="due">10/20</span></span></div>
+    <div class="mw-row"><span class="ck"></span><div class="m"><b>伊藤 直子さんにお礼を送る</b><div class="s"><span class="ptag">お礼</span><span>3 日前の面談</span></div></div><span class="r one"><span>今日</span></span></div>
+  </div>
+</div>${TAB('task')}
+<div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span><div class="sh"><b>山本 彩さんに DD 資料を再送</b><span class="sp"></span><span class="ib3 xs">${I('x')}</span></div>
+  <div class="mw-ml">
+    <div class="mw-mi">${I('check')}<span>完了にする</span></div>
+    <div class="mw-mi">${I('clock')}<span>期限を変更</span><em>10/20</em></div>
+    <div class="mw-mi">${I('pen')}<span>下書きを開く</span></div>
+    <div class="mw-mi">${I('user')}<span>山本 彩さんのページ</span></div>
+  </div>
+  <div class="mw-sep full"></div>
+  <div class="mw-ml"><div class="mw-mi on">${I('list')}<span>To-do に表示</span><em>${I('check')}</em></div><div class="mw-mi"><span class="blank"></span><span>カレンダーにも表示</span></div></div>
+</div>`;
+
+/* ---------- 画板 9：底部面板（确认）（固定 844） ---------- */
+const b9 = SB + `<div class="mw-v">
+  <div class="mw-nav"><span class="bk">${I('left')}人脈</span><div class="t"><b>名刺を確認</b><span>17 枚</span></div></div>
+  <div class="card"><div class="mw-stp" style="--n:3"><div class="t"><b>連絡先を確認</b><span class="sp"></span><em>2 / 3</em></div><div class="trk"><i class="done"></i><i class="cur"></i><i></i></div></div></div>
+  <div class="card mw-list" style="padding-top:8px;padding-bottom:8px">${[['鈴', '鈴木 大輔', '北辰製作所', '役職が読めませんでした'], ['陳', '陳 婷', '星海資本 · VP', '']].map(([a, n, c, w]) => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b>${n} <span>${c}</span></b><div class="s"><span>${w || '問題なし'}</span></div></div><span class="r"></span></div>`).join('')}</div>
+</div>
+<div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span><div class="sh"><b>17 人を人脈に追加しますか？</b><span class="sp"></span><span class="ib3 xs">${I('x')}</span></div>
+  <div class="mw-tiles">${[['users', '追加', '15 人'], ['layers', 'まとめる', '重複 2 件'], ['bulb', '要確認', '1 件']].map(([i, b, s]) => `<div><span class="ai">${I(i)}</span><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+
+  <div class="mw-btns w" style="margin-top:4px"><span class="btnS">確認に戻る</span><span class="btnP">17 人を追加</span></div>
+</div>`;
+
+/* ======================= v17 补齐（11-30）：画板 10–15 ======================= */
+const AV = (a, self) => `<span class="avM${self ? ' self' : ''}">${a}</span>`;
+/* ---------- 画板 10：卡头与选中 ---------- */
+const b10 = SB + `<div class="mw-v">
+  ${L('分区标题 · 带进度 / 按钮', '.mw-sec.x')}
+  <div class="mw-sec x"><b>あなたの紹介カード</b><span class="sp"></span><span class="pg"><i style="--p:80%"><u></u></i>80%</span><span class="btn3 xs">${I('pen')}編集</span></div>
+  ${L('卡内标题行（无底线，下留 10）', '.card > .ch')}
+  <div class="card"><div class="ch"><b>会う準備</b><span class="sp"></span><a>すべて ${I('right')}</a></div>
+    <div class="mw-chk"><div class="d"><i>${I('check')}</i><span>自己紹介を書く</span></div><div><i></i><span>会いたい人を 3 人選ぶ</span><span class="btn3 xs">選ぶ</span></div></div></div>
+  ${L('卡头翻页器（32 可点）', '.ch > .mw-pg')}
+  <div class="card"><div class="ch"><b>今日の一手</b><span class="sp"></span><span class="mw-pg"><span class="ib3 off">‹</span><em>1 / 3</em><span class="ib3">›</span></span></div>
+    <div class="mw-draft s"><b>伊藤 直子さんにお礼を送る</b>先日は面談のお時間をいただきありがとうございました…</div></div>
+  ${L('选中小卡', '.mw-mini > .on · .card.on')}
+  <div class="mw-mini">${[['重複', 3, '要確認', 1], ['情報不足', 12, '会社なし', 0], ['休眠中', 41, '半年以上', 0]].map(([l, n, s, on]) => `<div class="${on ? 'on' : ''}"><span class="l">${l}</span><b>${n}<small>人</small></b><span class="s">${s}</span></div>`).join('')}</div>
+  ${L('按下态', '.card.prs')}
+  <div class="card prs"><div class="mw-line"><b>CFO Night Tokyo vol.19</b><span class="sp"></span><span class="mw-st">12/11</span></div><div class="mw-fx"><span>${I('pin')}丸の内</span><span>${I('users')}<b>38</b> 人</span></div></div>
+  ${L('按钮开着（打开了菜单）', '.btn3.on · .btnS.on')}
+  <div class="mw-tool"><span class="btn3 on">種類：すべて</span><span class="sp"></span><span class="btn3">${I('check')}すべて既読</span></div>
+  ${L('当前项 / 不可用', '.mw-mi.cur · .mw-mi.off')}
+  <div class="card"><div class="mw-ml" style="margin-top:0"><div class="mw-grp">今日</div><div class="mw-mi cur"><span>今、誰に連絡すべき？</span><em>10:12</em></div><div class="mw-mi"><span>CFO Night に行く価値は？</span><em>09:30</em></div><div class="mw-grp">プラン</div><div class="mw-mi">${I('target')}<span>目標 1：シリーズA の資金調達</span></div><div class="mw-mi off">${I('plus')}<span>目標を追加</span><em>2 / 2</em></div></div></div>
+  ${L('头卡标签行 / 本人', '.mw-hd .tg · .ptag.own')}
+  <div class="card mw-hd">${AV('高')}<div class="id"><div class="t"><h3>高橋 美咲</h3></div><span>青葉ベンチャーズ · パートナー</span><div class="tg"><span class="ptag">VC</span><span class="ptag">シリーズA</span><span class="ptag own">${I('check')}本人が入力</span></div></div></div>
+</div>`;
+
+/* ---------- 画板 11：列表行补充 ---------- */
+const b11 = SB + `<div class="mw-v">
+  ${L('行补充', '.mw-row.add · .pk · .r.x · .r ›')}
+  <div class="card mw-list" style="padding-top:8px;padding-bottom:8px">
+    <div class="mw-row add"><span class="ck">${I('plus')}</span><div class="m"><span>タスクを追加</span></div><span class="r"></span></div>
+    <div class="mw-row pk"><span class="ck on">${I('check')}</span><span class="avM m">伊</span><div class="m"><b>伊藤 直子 <span>ハルモニア</span></b><div class="s"><span>テーブル 3 · Round 2</span></div></div><span class="r"></span></div>
+    <div class="mw-row pk"><span class="ck"></span><span class="avM m">林</span><div class="m"><b>林 美和 <span>星海資本</span></b><div class="s"><span>テーブル 3</span></div></div><span class="r"></span></div>
+    <div class="mw-row"><span class="mw-th s" style="background-image:url('${PX(31558042, 200)}')"></span><div class="m"><b>日中創業交流会 Vol.5</b><div class="s"><span>受付中 · 12/6</span></div></div><span class="r x"><b>48 / 60</b><span class="ib3">${I('more')}</span></span></div>
+    <div class="mw-row"><span class="mw-ic">${I('users')}</span><div class="m"><b>共同運営者</b><div class="s"><span>2 人</span></div></div><span class="r">${I('right')}</span></div>
+  </div>
+  ${L('副行折行（标题仍一行）', '.mw-row.ws')}
+  <div class="card mw-list" style="padding-top:8px;padding-bottom:8px"><div class="mw-row ws"><span class="avM m">山</span><div class="m"><b>山本 彩さんに DD 資料を再送</b><div class="s"><span class="ptag">約束</span><span>11/20 の面談で「来週までに最新版を送る」と伝えています</span></div></div><span class="r one"><span class="due">今日</span></span></div></div>
+  ${L('待办 / 引导行', '.mw-li.do · .fg')}
+  <div class="card">
+    <div class="mw-li do"><span class="mw-ic acc">${I('users')}</span><div class="m"><b>共同運営者を招待</b><span>当日の受付と席の移動を手伝ってもらえます</span></div><span class="btn3 xs">招待</span><div class="fg"><span class="mw-pb" style="--p:50%"><i></i></span><b>1 / 2</b></div></div>
+    <div class="mw-li do"><span class="mw-ic">${I('ticket')}</span><div class="m"><b>申込フォームを公開</b><span>質問 3 つ · 定員 60 人</span></div><span class="btn3 xs">開く</span><div class="fg"><span class="mw-avs">${AV('伊')}${AV('李')}${AV('張')}</span><span>申込 <b>12</b> 人</span></div></div>
+  </div>
+  ${L('连絡先行 · 开关行带图标', '.mw-li > .acts · .mw-sw.ic')}
+  <div class="card">
+    <div class="mw-li nr"><span class="mw-ic">${I('mail')}</span><div class="m"><b>misaki.takahashi@aoba-ventures.example</b><span>名刺 · 6/21</span></div><span class="acts"><span class="btn3 xs">コピー</span><span class="btn3 xs p">メール</span></span></div>
+    <div class="mw-li nr"><span class="mw-ic">${I('phone')}</span><div class="m"><b>03-1234-5678</b><span>名刺 · 6/21</span></div><span class="acts"><span class="btn3 xs">コピー</span></span></div>
+    <div class="mw-sw ic"><span class="mw-ic">${I('bell')}</span><div class="m"><b>イベントの前日</b><span>アプリ · メール</span></div><span class="sw on"><i></i></span></div>
+  </div>
+</div>`;
+
+/* ---------- 画板 12：卡内排布与图形 ---------- */
+const b12 = SB + `<div class="mw-v">
+  ${L('主数字卡 + 右侧环 + 一行', '.mw-hero > .mw-rg · .mw-ctx')}
+  <div class="card mw-hero"><span class="l">${I('calendar')}参加予定</span><div class="v"><b>2<small>件</small></b><span class="d">参加 6 回</span></div><div class="mw-rg"><span class="mw-ring" style="--p:60">60%</span><span>準備</span></div><div class="mw-ctx">${I('clock')}<span>次は <b>12/6（土）日中創業交流会 Vol.5</b> · あと 7 日</span></div></div>
+  ${L('卡内堆叠 · 卡内横滑小卡', '.mw-stack · .mw-hs.in > .mw-oc')}
+  <div class="card mw-stack"><div class="mw-line"><b>同じテーブルの人</b><span class="sp"></span><span>テーブル 3 · 6 人</span></div>
+    <div class="mw-hs in">${[['伊', '伊藤 直子', 'ハルモニア · 事業開発'], ['林', '林 美和', '星海資本 · VP'], ['王', '王 浩然', '北辰製作所']].map(([a, n, c]) => `<div class="mw-oc">${AV(a)}<b>${n}</b><span>${c}</span><span class="btn3 xs">人脈に追加</span></div>`).join('')}</div>
+    </div>
+  ${L('依据行 · 环用完', '.mw-ul p + small · .g · .mw-ring.k')}
+  <div class="card"><div class="mw-band sp2"><div class="say"><span class="mw-k">今月の iOrbit</span><p>無料プランの <b>100 回</b>を使い切りました</p><span class="w">12/1 にリセット</span></div><div class="mw-rg"><span class="mw-ring k" style="--p:100">100%</span><span>上限</span></div></div>
+    <div class="mw-ul" style="margin-top:12px"><div>${I('calendar')}<div><p>同じイベントに 2 回参加</p><small>イベント · 10/12・11/3</small></div></div><div class="g">${I('users')}<div><p>共通の知人がいます</p><small>伊藤 直子さん経由</small></div></div></div></div>
+  ${L('斜线 · 深色格 · 当前段 · 4 列横条', 'i.x · i.cur · u.k · .mw-hb.c4')}
+  <div class="card"><div class="mw-stk"><i style="flex:5;--c:var(--acc)"></i><i class="cur" style="flex:2"></i><i class="x" style="flex:2"></i><i class="e" style="flex:3"></i></div>
+    <div class="mw-lg"><span style="--c:var(--acc)">完了 5</span><span style="--c:var(--acc-2)">生成中 2</span><span class="x">スキップ 2</span><span class="e">残り 3</span></div>
+    <div class="mw-seats" style="--c:16;margin-top:12px">${'aaaaaapppkkx'.split('').map((k) => `<u class="${k}"></u>`).join('')}${'<u></u>'.repeat(4)}</div>
+    <div class="mw-lg sq"><span style="--c:var(--acc)">確定</span><span style="--c:var(--acc-2)">仮</span><span class="k">確認が必要</span><span class="x">スキップ</span></div>
+    <div class="mw-hb c4" style="margin-top:10px">${[['投資・金融', 72, 41, '38%', 1], ['製造業', 44, 25, '23%', 0], ['IT・SaaS', 30, 17, '16%', 0]].map(([n, w, v, p, pl]) => `<div class="${pl ? 'pl' : ''}"><span>${n}</span><i><b style="width:${w}%"></b></i><em>${v}</em><small>${p}</small></div>`).join('')}</div></div>
+  ${L('议程：选中 · 个人 · 候补 · 已结束', '.mw-ag .on · i.gy · i.cd · .mw-cal.off')}
+  <div class="card"><div class="mw-ag">${[['10:00', '王 浩然さんと面談', 'オンライン · 30 分', 'mt', 'on'], ['12:00', 'ランチ', '個人', 'gy', ''], ['14:00', '候補 · 高橋 美咲さん', '返事待ち', 'cd', ''], ['19:00', 'CFO Night Tokyo vol.19', '丸の内', 'ev', '']].map(([t, b, s, k, on]) => `<div class="${on}"><time>${t}</time><i class="${k}"></i><div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div>
+    <div class="mw-lg"><span style="--c:var(--acc)">面談</span><span style="--c:var(--acc-2)">イベント</span><span style="--c:var(--ink-3)">個人</span><span class="cd">候補</span></div>
+    <div class="mw-line" style="margin-top:10px"><span class="mw-cal off"><small>11月</small><b>3</b></span><div><b style="display:block;font-size:14px;color:var(--ink)">CFO Night Tokyo vol.18</b><span>終了 · 話した 4 人</span></div></div></div>
+  ${L('方形骨架 · 无封面 · 小号提醒卡', '.mw-sk.sq · .cv.none · .mw-nudge.s')}
+  <div class="card"><div class="mw-sk sq"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div></div>
+  <div class="mw-hs"><div class="mw-ev"><div class="cv none">${I('calendar')}</div><div class="b"><b>新しいイベント</b><span>12/20（土）· 場所未定</span></div></div><div class="card mw-nudge s"><div class="ctx"><span class="th ic">${I('users')}</span><div class="m"><b>重複の可能性</b><span>名刺 · 6/21</span></div><span></span></div><h4>鈴木 大輔さんが 2 人います。まとめますか？</h4><div class="ft"><span class="sp"></span><span class="btn3 xs">別人</span><span class="btn3 xs p">まとめる</span></div></div></div>
+</div>`;
+
+/* ---------- 画板 13：输入与表单 ---------- */
+const b13 = SB + `<div class="mw-v">
+  ${L('输入框 + 按钮同一行（40）', '.mw-inb')}
+  <div class="card mw-stack"><div class="mw-inb"><span class="inp">${I('link')}<span>https://peatix.com/event/4210xx</span></span><span class="btnP">評価</span></div>
+    <div class="mw-inb"><span class="inp">${I('link')}<span>orbit.example/j/7KQ2-cohost</span></span><span class="btnS">コピー</span></div></div>
+  ${L('光标 · 调节器 · 出处 · @ · 候选', '.mw-caret · .mw-step · .mw-ref · .mw-at · .mw-pop')}
+  <div class="card mw-stack">
+    <div class="mw-form"><div class="fld"><label>会社</label><span class="inp">ミナトリンク<i class="mw-caret"></i></span></div></div>
+    <div class="mw-sw"><div class="m"><b>VC パートナー</b><span>目標人数</span></div><span class="mw-step on"><span class="ib3">−</span><b>3</b><span class="ib3">＋</span></span></div>
+    <p class="mw-p">製造業の販路を探しているのは 3 人です<span class="mw-ref">1</span><span class="mw-ref">2</span></p>
+    <div class="mw-draft">先日の件、<span class="mw-at">@伊藤 直子</span> さんにも共有します</div>
+    <div class="mw-pop">${[['伊', '伊藤 直子', 'ハルモニア'], ['李', '李 明', '星海資本']].map(([a, n, c]) => `<div class="mw-mi"><span class="avM">${a}</span><span>${n}</span><em>${c}</em></div>`).join('')}</div>
+  </div>
+  ${L('登录页 · 页脚', 'label > a · .mw-or · .mw-foot')}
+  <div class="mw-stack"><div class="mw-form"><div class="fld"><label>パスワード<a>パスワードをお忘れですか？</a></label><span class="inp ph">8 文字以上</span></div></div>
+    <div class="mw-or">または</div><div class="mw-btns w" style="margin-top:0"><span class="btnS">Google で続ける</span></div></div>
+  <div class="mw-foot"><a>利用規約</a><a>プライバシー</a><span>© Orbit</span></div>
+  ${L('工具行同高 40 / 36', '.mw-tool · .mw-tool.s')}
+  <div class="mw-tool"><span class="btn3">種類：すべて</span><span class="sp"></span><span class="btn3">${I('check')}すべて既読</span></div>
+  <div class="mw-tool s"><span class="btn3">今日</span><span class="ib3">‹</span><span class="ib3">›</span><span class="sp"></span><span class="seg3"><span>月</span><span class="on">週</span><span>日</span></span></div>
+  ${L('改名后的修饰类', '.frow.lw · .fill · .mw-empty.lg')}
+  <div class="card mw-stack"><div class="mw-form"><div class="frow lw"><div class="fld"><label>日付</label><span class="sel">12/6（土）</span></div><div class="fld"><label>開始</label><span class="sel">18:30</span></div></div></div>
+    <div class="mw-note fill acc">${I('bulb')}<span>公開後もテーブルを移動できます</span></div>
+    <div class="mw-nums fill" style="--n:2;margin-top:0"><div><span>今日</span><b>+10</b></div><div><span>Step</span><b>2<small>/ 4</small></b></div></div>
+    <div class="mw-empty lg"><span class="mw-ic">${I('search')}</span><b>見つかりませんでした</b><span>名前・会社・メモで検索できます</span></div></div>
+</div>`;
+
+/* ---------- 画板 14：iOrbit 回答 + 附件卡 + 悬浮输入叠层（固定 844） ---------- */
+const b14 = SB + `<div class="mw-v" style="padding-bottom:200px">
+  ${SHELL}
+  <div class="card io"><div class="thr2">
+    <div class="q"><div class="bt">今、誰に連絡すべき？</div></div>
+    <div class="ans"><div class="concl">今週連絡したいのは <b>3 人</b>です。いちばん先は山本 彩さん——約束した資料の再送が 24 日止まっています。</div>
+      <div class="att"><div class="ah">${I('task')}<b>タスクに追加</b><span class="n">2 件</span><span class="sp"></span><span class="ptag plain">確認待ち</span></div>
+        <div class="ab">${[['山', '山本 彩さんに DD 資料を再送', '期限 今日'], ['伊', '伊藤 直子さんにお礼を送る', '期限 今日 · 下書きあり']].map(([a, t, s]) => `<div class="ati"><span class="avM">${a}</span><div class="tx"><b>${t}</b><span>${s}</span></div></div>`).join('')}</div>
+        <div class="af"><span class="nt">${I('lock')}確定するまで、何も変更しません。</span><span class="sp"></span><span class="btn3 xs">変更しない</span><span class="btn3 xs p">以上 2 件を確定</span></div></div>
+    </div></div></div>
+</div>
+<div class="mw-dock"><div class="mw-ctx">${I('user')}<b>山本 彩</b><span>について</span></div><div class="mw-cmp ty"><span class="ib3">${I('plus')}</span><span class="ta">資料の送り先を確認して<i class="mw-caret"></i></span><span class="go">${I('send')}</span></div></div>${TAB('sparkle')}`;
+
+/* ---------- 画板 15：Toast 两行 + 关闭（固定 844） ---------- */
+const b15 = SB + `<div class="mw-v">
+  <div class="mw-nav"><span class="bk">人脈</span><div class="t"><b>名刺を確認</b><span>17 枚</span></div></div>
+  <div class="card mw-list" style="padding-top:8px;padding-bottom:8px">${[['鈴', '鈴木 大輔', '北辰製作所'], ['陳', '陳 婷', '星海資本 · VP']].map(([a, n, c]) => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b>${n} <span>${c}</span></b><div class="s"><span>問題なし</span></div></div><span class="r"></span></div>`).join('')}</div>
+</div>
+<div class="tst mw-tst lo">${I('check')}<div class="t2"><b>15 人を人脈に追加しました</b><span>重複 2 件はあとで確認できます</span></div><span class="ta2">元に戻す</span><span class="x">${I('x')}</span></div>`;
+
+/* ---------- 画板 16：底部面板副标题 + 紧凑单选（固定 844） ---------- */
+const b16 = SB + `<div class="mw-v">
+  <div class="mw-tool"><span class="btn3 on">種類：すべて</span><span class="sp"></span><span class="btn3">${I('check')}すべて既読</span></div>
+  <div class="card mw-list" style="padding-top:8px;padding-bottom:8px">${[['伊', '伊藤 直子さんから返信', '「来週の水曜なら大丈夫です」'], ['山', '山本 彩さんへの約束', '期限 今日']].map(([a, n, c]) => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b>${n}</b><div class="s"><span>${c}</span></div></div><span class="r"></span></div>`).join('')}</div>
+</div>${TAB('')}
+<div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span><div class="sh"><div class="t"><b>種類</b><span>通知 · 今週 12 件</span></div><span class="sp"></span><span class="ib3 xs">${I('x')}</span></div>
+  <div class="mw-ml dense">${['すべて', '秘書', 'リマインダー', '提案', '更新', '履歴'].map((o, k) => `<div class="mw-mi${k === 0 ? ' on' : ''}"><span>${o}</span>${k === 0 ? `<em>${I('check')}</em>` : ''}</div>`).join('')}</div>
+</div>`;
+
+const BOARDS = [
+  ['页面框架', '壳层 · 页名 · 页签 + 工具 · 二级顶栏（标题 / 对象 / 整页浮层）· 流程页顶部 · 区块标题', b1, ''],
+  ['卡与行', '列表卡里的分组与行状态（期限切れ / 选中 / 已读 + 未读数 / 完成）· 键值 · 对象预览 · 导航行', b2, ''],
+  ['数字与图', '主数字卡 · 次数字小卡 · 数字条 + 刻度点 · 进度行 · 处理中 · 摘要带（分段条 + 图例 + 横条 / 右侧环）', b3, ''],
+  ['对象头卡与时间', '人物头卡（+ 数字条 + 按钮行）· 活动封面头卡 · 议程 · 一周 + 日期块 · 交流履歴 + 里程碑', b4, ''],
+  ['表单与选择', '表单分区 · 选项 chip（可选 / 只读）· 单选行 · 开关行 · 输入条 + 关联对象 · 清单', b5, ''],
+  ['反馈与状态', '横幅 · 空状态（卡内 / 一行）· 完成 · 说明 / 草稿 · 加载 · 示例数据 · 占位 / 名额 / 二维码', b6, ''],
+  ['模板 B · 二级整页 + 底部操作条 + Toast', '入口：イベント → 活动卡。顶 = .mw-nav；底 = .mw-actbar（一句 + 两个按钮，推荐在右）；Toast 在操作条上方（.up）；不画导航胶囊', b7, ' mw-fix'],
+  ['模板 D · 底部面板 · 菜单', '入口：Task → 行右侧「⋯」长按。面板盖住胶囊；菜单项 48 高，分组之间 .mw-sep.full；选中 = ✓', b8, ' mw-fix'],
+  ['模板 D · 底部面板 · 确认', '入口：名刺を確認 →「17 人を追加」。确认面板 = 标题问句 + 卡内小块摘要 + 一句说明 + 两个等宽按钮（推荐在右）', b9, ' mw-fix'],
+  ['v17 · 卡头与选中', '卡外分区标题带进度 / 按钮 = .mw-sec.x · 卡内标题行 = .ch（不画底线）· 卡头翻页器 · 选中（小卡主色细边、当前项主色浅底）· 按下态 · 按钮开着 · 头卡标签行与「本人」', b10, ''],
+  ['v17 · 列表行补充', 'QuickAdd 首行 · 勾 + 头像多选 · 右侧 值 + ⋯ / 只有 › · 副行折行 · 待办 / 引导行 · 连絡先行 · 开关行带图标', b11, ''],
+  ['v17 · 卡内排布与图形', '主数字卡右侧环 + 跨两列一行 · 卡内纵向堆叠 · 卡内横滑小卡 · 关系 / 依据行 · 环的用完档 · 斜线 / 深色格 / 当前段 · 4 列横条 · 日程表选中 / 个人 / 候补 · 已结束日期块 · 方形骨架 · 无封面活动卡 · 小号提醒卡', b12, ''],
+  ['v17 · 输入与表单', '输入框 + 按钮同行 40 · 光标 · 数字调节器 · 出处编号 · @ 提及 · 候选浮层 · 登录页文字链接 / または / 页脚 · 工具行同高 40 / 36 · 改名后的修饰类', b13, ''],
+  ['v17 · iOrbit 回答 + 附件卡 + 悬浮输入叠层', '入口：底部「iOrbit」。回答 = .card.io（问句气泡 + 结论 + 附件卡 .att：头 40、条目 52、脚部说明独占一行、按钮靠右）；输入条上方关联对象 + 下方一句由 .mw-dock 一起固定在导航胶囊上方', b14, ' mw-fix'],
+  ['v17 · Toast 两行 + 关闭', '入口：名刺を確認 →「17 人を追加」完成后。两行 .t2（14 / 600 + 12）+ 文字动作 + 右侧关闭 .x（32 可点）；下面没有胶囊和操作条时 .lo', b15, ' mw-fix'],
+  ['v17 · 底部面板副标题 + 紧凑单选', '入口：受信箱 › 通知 ›「種類：すべて ▾」（按钮开着 = .btn3.on）。面板标题下一句副标题 .sh .t；单选列表一行 44（.mw-ml.dense，对标 iOS 选择面板），选中 = 对勾 + 粗体', b16, ' mw-fix'],
+];
+document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h, x], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw${x || ' mw-spec'}" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2${x || ' mw-spec'}" data-theme="dark">${h}</div></div></div>`).join('');
+}
+</script>
+</body>
+</html>

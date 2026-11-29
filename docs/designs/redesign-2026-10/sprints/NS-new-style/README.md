@@ -50,3 +50,16 @@
 | E4 | 同场参加者免同意加人脈，不通知对方；可逐个或一括 | 新增「从活动参加者添加联系人」：只拷贝对方公开字段；去掉交換申請/承認流程 | 部署（涉及隐私口径） |
 | E5 | 个人「今日のレポート」：前/中 = 桌 + 推荐 + 理由 + 话题；后 = 见了谁 + 一括加人脈 + 跟进草稿 | 复用现有推荐数据；会后汇总新页面 | 部署 |
 | E6 | 共同運営者：不发邀请链接 / 招待コード；对方先注册，主办方输入邮箱或 Orbit ID 找到账号 →「追加する」立即生效，本人只收站内通知 | 去掉邀请令牌与接受流程（`cohost-invites`）；新增「按邮箱 / Orbit ID 查账号 + 直接授予角色」；注意：会暴露该邮箱是否注册（原设计刻意不暴露），需接受这个取舍 | 部署 |
+
+## 6. Web 手机端替换顺序（11-30 起草；设计稿 `../../new-style/ja-web-mobile_2026-11-30/`）
+> 依据：`../../new-style/NEW-STYLE-SPEC.md` 第六节、`../../kit/ns-mobile.css`（手机组件，只在 `.m3.mw` 内生效）、组件库 `components-mobile.html`、文字规范 `type-mobile.html`；旧私有类 → 标准组件对照 `../../kit/ns-mobile-migration.json`。原则同电脑版：先 token，再组件，页面最后跟着变；产品里手机与电脑是同一套组件的响应式变体，不另起一套。
+
+| 批 | 内容 | 对应设计稿 / 文件 | 验收 |
+|---|---|---|---|
+| NSM0 · Token | 与 NS0 同一套（不新增颜色 / 字号）；只补手机尺寸档：按钮 M 36、底部条按钮 40、列表行 52、头像 32 / 56、卡内边距 12 / 14、页边 14、卡间距 10、两层阴影（`--sh-card` / 深色无投影） | `kit/ns-mobile.css` 开头的画框与 v4 密度段；`type-mobile.html` | token 测试；对照 type-mobile 实测栏 |
+| NSM1 · 手机壳 | 壳层（标志 + 搜索 / 受信箱 / 头像，不吸顶不加底色）、页名、底部导航胶囊（5 个主页签）、二级顶栏 `.mw-nav`、流程页顶部 `.mw-brand` + `.mw-stp`、底部操作条 `.mw-actbar`、底部面板 `.mw-sheet`、Toast 位置 `.mw-tst` | components-mobile 画板 1 / 7 / 8 / 9 + ③ 布局模板 A–E | 390 / 375 两个宽度截图对比；ns-check 规则移植 |
+| NSM2 · 手机组件 | v16 组件库全部：列表行状态、分组、键值、对象预览、导航行 / 菜单项、清单、数字条 / 进度 / 刻度点、小图（迷你柱 / 分段条 / 横条 / 图例）、摘要带、小块、说明 / 草稿、时间（议程 / 履历 / 周格 / 时间格）、表单 / 选项 chip / 单选 / 开关 / 输入条、空 / 完成 / 骨架 / 示例 / 占位 / 二维码 | components-mobile 画板 2–6；`ns-mobile-migration.json` | `showcase/components` 手机宽度逐组件对 components-mobile |
+| NSM3 · 一级页 | ホーム → 人脈 → イベント · 探す → Task → 人物ページ → 受信箱 / iOrbit（只拼组件、删页面私有样式） | `home-mobile` / `network-mobile`（样板）、`events-mobile`、`task-mobile`、`contact-mobile`、`inbox-iorbit-mobile` | compare-redesign --grid 对手机稿，只允许 [data] / [raster] |
+| NSM4 · 二级页 / 浮层 | 人脈 · 二级 → イベント · 二级 → Task · 二级 → 全局浮层 / 設定 → 登録・引導 / 主催（抽屉、大弹窗 → 整页；Popover / 菜单 / 确认 → 底部面板） | `network-detail-mobile`、`events-detail-mobile`、`task-detail-mobile`、`overlays-settings-mobile`、`auth-host-mobile` | 同上 + 每个子界面的「入口」能在产品里点到 |
+
+- 设计稿侧先做一轮「私有类 → 标准组件」迁移（按 `ns-mobile-migration.json`，一页一页做，每页 ns-check 0 问题），产品侧再照着落地，避免把 586 个私有类原样搬进产品。
