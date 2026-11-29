@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="ja" data-i18n="events-detail-new-style">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>イベント · 二级界面 · 新风格（2026-11-29）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;family=Noto+Sans+SC:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=16"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=91">
+<!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
+<link rel="stylesheet" href="../../kit/ns-ext-events.css?v=5am">
+<style>
+  .doc { min-width: 1520px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
+  .toc a { color: var(--plum-700); }
+  .brd { margin: 28px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); }
+  .box ol li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-29 · イベント（参加者側）· 二级界面 / 弹窗 / 抽屉 · 新风格（只用组件库 + ns-ext-events.css）</div>
+    <h1>イベント：从「看一场活动」到「会后跟进」，一条线走完</h1>
+    <p>覆盖参加者侧全部二级界面：活动详情（申込前 / 情報少 / 参加確定（グループ公開前）/ 当日 / 終了 / 加载 / 找不到）、今日のレポート（グループ公開後）、参加者一覧、参加登録（问答 → 确认 → 参加確定）、会う準備、会場モード（受付前 / Round 1 / Round 2 席替え / 当日参加）、会後ふりかえり（空 / 少 / 多），以及一级页里还没画的两个页签「参加イベント」「評価」和 探す 的 空 / テーマ / 选中预览。文案照搬 <code>repos/orbits/app/(app)/app/orbit-2026/copy/events.ts · eventsJourney.ts</code>；内容规则沿用已定：活动只列「和你有关的事实」不打分、不推断「話していない」、紹介按 Markdown 排、缺的块按缺位规则处理、邮件止于草稿。</p>
+    <p><b>11-29 新流程（参加者側，E1–E5）</b>：<b>删除画板</b>「イベント詳細 · 申込済み（審査中）」（并入「イベント詳細 · 参加確定（グループ公開前）」）。<b>改名</b>「参加登録 · 申込完了（審査中）」→「参加登録 · 参加確定」、「会う準備（前日 · 席が公開済み）」→「会う準備（前日 · グループ公開前）」。<b>删掉的东西</b>：所有「審査 / 承認 / 審査あり」、报名确认页与编辑抽屉里的「主催者への確認 · WeChat グループ」题（审核用）、会場モード的「名刺交換の申請」卡与「交換を申請 / 承認して交換」、头部「交換 / 申請」数字。<b>新增画板</b>：今日のレポート（グループ公開後 · 開始前）、会場モード · 当日参加（開始後に申し込んだ人）、参加者をまとめて人脈に追加（確認ダイアログ）。</p>
+  </div></div>
+  <div class="box">
+    <h3>这一区做了哪些决定（每条写对标）</h3>
+    <ol>
+      <li><b>详情页 = 一页读完，不用 tab</b>：页头卡（封面 360 + 标题 + 主催 + 日時/場所/参加費/定員）→ 紹介 → アジェンダ → 参加者；右栏 = 参加卡（唯一主按钮）→ あなたに関係すること → 主催。对标 Luma / Peatix / connpass / Eventbrite / Meetup 都是单页纵向、右栏 sticky 报名卡（11-21 已定）。</li>
+      <li><b>主按钮只出现一次</b>：页头右上只有「共有」（已报名多一个 ⋯ 菜单：カレンダー / 申込内容を編集 / 参加を取り消す）。状态只在封面徽标说一次。对标 Eventbrite 右栏「Get tickets」、Linear 的 ⋯ 菜单收纳次要操作。</li>
+      <li><b>参加者名单按权限出</b>：没报名 = 人数 + 马赛克头像 + 一句（不放按钮，同屏已有主按钮）；参加確定 = 头像叠 + 最多 3 位「会いたい人」+「全員を見る」。全名单是独立二级页（左表右详情）。对标 connpass「参加者一覧」独立页、Meetup Attendees。</li>
+      <li><b>报名 = 一问一答 + 右侧实时资料</b>：进度条 + 气泡问答（选项 chip 可多选、可自由补充、可语音）→ 确认页逐项可改 → 完成页 = 参加確定，已自动加入日历（11-27 定）。11-29 取消审核：报名即参加、回答随时可改；グループ公開後に改，只重新给你本人入席与推荐。对标 Typeform 一屏一问、Luma 报名问题、Airbnb 确认页「逐项编辑」。</li>
+      <li><b>取消 / 编辑走浮层</b>：取消 = 小确认框（说清通知主催、返金规定、保留的东西）；编辑回答 = 右侧抽屉，不离开详情。对标 Linear 确认框、Notion 侧边 peek。</li>
+      <li><b>会う準備 = 倒计时 + 会いたい人表 + 准备清单</b>：表按「会いやすい順」，点行右栏看话题和「話しかけ方」，可复制。席与推荐由主催决定，开始前 1 小时公开（11-29 E2，只显示，不能改）。对标 Luma「Event reminder」+ Notion checklist。</li>
+      <li><b>会場モード（Web）</b>：受付前只有 QR + 受付番号；开场后 页签 現場 / おすすめ / 参加者 / 予定；席卡写清 Round、テーブル、テーマ和同席者。Round 2 换桌时席卡顶部一条横幅「テーブル替え · 新しく同席：…」，新同席者行尾标「新しく」（产品 5d0a607c5 已上线的规则）。Web 首次进入先提示「会場モードは App で」，可继续用 Web。对标 Luma check-in、Eventbrite Organizer 的 QR 票。</li>
+      <li><b>会后 = 今日会った人 + 次の一手表</b>：AI 只出草稿（お礼の下書き / フォロー日 / プランに紐づけ），勾选的行才确定；「送信はしません」常驻（AI 定位：邮件止于草稿）。空状态给三条真实入口：参加者一覧から選ぶ / 名刺をスキャン / 音声メモ（只录你自己的一句，不录全场）。对标 Superhuman / Gmail「下書き」、HubSpot 会后任务。</li>
+      <li><b>参加イベント / 評価 两个页签</b>：沿用 探す 页头（22/60/120/166 节奏），列表用同一个 ListRow（64 高，左槽 36 = 小日期方块，和头像同位）。評価 = 一个 URL 框 + 海报拖放 + 三格说明「会いたい人 / 知り合い / 予算・時間」，结果在右栏，同一张「あなたに関係すること」卡，读不到的照实写一行。对标 Linear 的「列表 + 右侧详情」、Google Lens 读海报后让人补字段。</li>
+      <li><b>人脈に追加（11-29 E4）</b>：同一场的参加者不需要对方同意就能加进人脈，对方不收到通知；逐个 = 行内 XS「人脈に追加」→「✓ 人脈に追加済み」（已是知り合い =「✓ 人脈にいます」）；一次全部 =「参加者をまとめて人脈に追加」→ 确认弹窗写清人数、带入 / 不带入的项。只带对方公开的项（名前・会社・役職・タグ・本人が公開した連絡先）。对标 LinkedIn「Follow」不需对方确认、Luma 活动后「Guests」一键导出联系人。</li>
+      <li><b>今日のレポート（11-29 E5）</b>：开始前 1 小时公开后 = 你的桌号 + 同席の人 + おすすめの人（为什么 + 話のきっかけ + 对方在哪桌）；活动中同样内容在 会場モード「現場」；结束后 = ふりかえり（会った人 + まとめて人脈に追加 + お礼の下書き）。嘉宾信息不做。</li>
+      <li><b>空 / 错 / 加载</b>：探す 无结果 = 一句 + 「条件を広げると」三条一键放宽（带件数）；URL 读取失败 = 说原因 + 三条替代路径（贴正文 / 截图 / 只填 3 项），明说「Orbit があなたの代わりにログインすることはありません」；海报只读到一部分 = 弹窗里补 3 项，「推測」「読み取れず」用 Tag 标在字段上；详情加载 = 骨架（固定框架不跳）；找不到 = 一句 + 回到「これからのイベント」。对标 Airbnb 无结果「調整してみましょう」、Stripe 导入失败的替代路径。</li>
+    </ol>
+  </div>
+  <div class="ev2-gap s"></div>
+  <div class="lab n">主题 <span class="ctl" data-ctl="theme2"><button data-v="light" class="on">浅色</button><button data-v="dark">深色</button></span></div>
+  <div class="toc" id="toc"></div>
+  <div id="boards"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
+const S = side('calendar');
+const PX = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
+const AV = (a, c = '') => `<span class="avM ${c}">${a}</span>`;
+const back = (l) => `<a class="back">${I('left')}${l}</a>`;
+const ph = (t, sub, acts = '') => `<div class="ev2-ph"><div class="t"><h2>${t}</h2>${sub ? `<span>${sub}</span>` : ''}</div><span class="sp"></span>${acts ? `<div class="ev2-acts">${acts}</div>` : ''}</div>`;
+const ch = (t, right = '') => `<div class="ch"><b>${t}</b><span class="sp"></span>${right}</div>`;
+const see = (l) => `<a>${l}${I('right')}</a>`;
+const rel = (icon, main, basis, w = '', extra = '') => `<div class="ev2-rel"><i class="${w}">${I(icon)}</i><div><p>${main}</p>${basis ? `<span>${basis}</span>` : ''}${extra}</div></div>`;
+const kv = (l, v, s = '') => `<div class="ev2-kv"><span>${l}</span>${v}${s}</div>`;
+const pr = (a, n, sub, tail = '', ac = '') => `<div class="ev2-pr">${AV(a, ac)}<div class="m"><b>${n}</b><span>${sub}</span></div>${tail}</div>`;
+const tag = (k, l) => `<span class="ptag ${k}">${l}</span>`;
+const dts = (m, d, past = '') => `<i class="ev2-dts ${past}"><small>${m}月</small><b>${d}</b></i>`;
+const mosaic = (n) => `<span class="ev2-mosaic">${'<i></i>'.repeat(n)}</span>`;
+const avs = (arr) => `<span class="avs2">${arr.map((a) => AV(a)).join('')}</span>`;
+/* QR（稿里画格子）：三个定位角 + 伪随机 */
+const QR = () => { let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; let h = ''; for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { const f = (cx, cy) => { const dx = x - cx, dy = y - cy; if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return null; return dx === 0 || dy === 0 || dx === 6 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4); }; const v = [f(0, 0), f(14, 0), f(0, 14)].find((q) => q !== null); const on = v !== undefined ? v : (x === 7 || y === 7 || x === 13 || y === 13) && (x < 8 || y < 8) && !(x > 13 && y > 13) ? false : r() > 0.52; h += `<i class="${on ? '' : 'o'}"></i>`; } return `<div class="ev2-qr">${h}</div>`; };
+
+/* ===== 活动：日中創業交流会 Vol.5（12/6 土）===== */
+const EV5 = { cv: PX(29241211), m: '12', d: '6', t: '日中創業交流会 Vol.5 · 東京' };
+const FACTS5 = `<div class="ev2-facts">
+  <div>${I('calendar')}12/6（土）18:30–21:30<small>あと 7 日</small></div>
+  <div>${I('pin')}勝どきビュータワー 2F ラウンジ<small>中央区勝どき 1-8-1</small></div>
+  <div>${I('ticket')}¥3,000</div>
+  <div>${I('users')}定員 60名<small>残り 12</small></div></div>`;
+const hero = ({ cv = EV5.cv, m = EV5.m, d = EV5.d, t = EV5.t, badge = '', bc = '', past = '', facts = FACTS5, host = '日中创新创业协会 · 開催 5回', more = false }) => `<div class="card ev2-hero">
+  <div class="ev2-cv ${past}" style="background-image:url('${cv}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span>${badge ? `<span class="ev2-badge ${bc}">${badge}</span>` : ''}</div>
+  <div class="ev2-hm"><div class="tr"><h2>${t}</h2><span class="ib3 xs">${I('share')}</span>${more ? `<span class="ib3 xs ev2-mo">${I('more')}</span>` : ''}</div>
+    <div class="ev2-host">${AV('日\u200b', 'xs')}${host}</div>${facts}</div></div>`;
+const MD5 = `<div class="ev2-md fold"><b class="h">【Vol.5｜60名限定】日中の起業家と投資家が、テーブルで話す夜</b>
+  <p>中国と日本で事業をつくる起業家、投資家、大企業の新規事業担当が集まる月例の交流会です。今回は「日本でブランドを立ち上げる」をテーマに登壇 1 本と、テーブルトークを 2 ラウンド行います。</p>
+  <b class="h">こんな方に</b><ul><li>日本での資金調達・法人設立を考えている起業家</li><li>クロスボーダー案件を探している投資家・CVC</li><li>中国市場との協業を検討している事業会社の方</li></ul>
+  <p>席とテーマは主催者が決めます。開始 1 時間前に Orbit でお知らせします。</p></div><div class="ev2-more"><span class="btn3 xs">続きを読む${I('down')}</span></div>`;
+const AG5 = [['18:30', '受付・名刺交換', ''], ['19:00', '開会あいさつ', '日中创新创业协会 会長'], ['19:15', '登壇：日本でブランドを立ち上げる', '越境 EC 創業者 · 15分 + 質疑'], ['19:45', 'テーブルトーク Round 1', 'テーマは席ごとに主催者が設定'], ['20:25', 'テーブルトーク Round 2', ''], ['21:00', 'フリー交流', ''], ['21:30', '終了', '']];
+const agenda = (rows, now = -1, doneTo = -1) => `<div class="ev2-ag">${rows.map(([t, b, s], i) => `<div class="${i === now ? 'now' : i < doneTo || (now > -1 && i < now) ? 'done' : ''}"><time>${t}</time><div><b>${b}</b>${s ? `<span>${s}</span>` : ''}</div>${i === now ? '<em>いま</em>' : '<i></i>'}</div>`).join('')}</div>`;
+const HOSTCARD = (next = '', past = [['6/21', '第4回 中日创业交流会', 41], ['5/24', '第3回 中日创业交流会', 36]]) => `<div class="card">${ch('主催', see('主催者ページ'))}
+  ${pr('日\u200b', '日中创新创业协会', '開催 5回 · あなたの参加 2回', '<span class="btn3 xs">フォロー中</span>')}
+  ${next}
+  <div class="sect">過去のイベント</div>
+  ${past.map(([d, t, n]) => kv(d, t, `<small>${n}名</small>`)).join('')}</div>`;
+const RELCARD = (names = '王 磊・佐藤 健') => `<div class="card">${ch('あなたに関係すること')}
+  ${rel('users', '会いたい人 · 投資家 <b>4</b>名 · 起業家 6名', '申込者 48名より')}
+  ${rel('hand', '知り合い 2名が参加予定', names)}
+  ${rel('target', '目標の「資金調達」に近いテーマ', 'イベント説明より')}</div>`;
+
+/* ===== 人 ===== */
+const PEOPLE = [
+  ['陳', '陳 思遠', '越境 EC · 創業者', 'goal', '起業家', '日本の物流パートナーを探しています', ['ticket', 'はじめて', '—']],
+  ['林', '林 美和', '不動産ファンド · VP', 'goal', '投資家', 'クロスボーダー案件に投資しています', ['ticket', 'はじめて', '—']],
+  ['王', '王 磊', '華信キャピタル · アソシエイト', 'offer', '知り合い', 'シード〜シリーズA の中日案件', ['card', '名刺', '6/21 第4回']],
+  ['佐', '佐藤 健', 'ブルーム証券 · 法人営業', 'offer', '知り合い', 'IPO 準備の相談に乗れます', ['mail', 'メール', '10/14']],
+  ['張', '張 雨涵', 'ハルモニア · CEO', 'goal', '起業家', 'シリーズA 調達済み。採用の話がしたい', ['ticket', 'はじめて', '—']],
+  ['高', '高橋 誠', 'M&A アドバイザー', 'plain', 'その他', '事業承継・M&A の相談', ['ticket', 'はじめて', '—']],
+  ['伊', '伊藤 直子', '東都ベンチャーズ · パートナー', 'goal', '投資家', 'SaaS・製造業 DX に投資', ['msg', '面談', '9/28']],
+  ['清', '清水 玲奈', '日新商事 · 新規事業', 'plain', 'その他', '中国市場との協業先を探す', ['ticket', 'はじめて', '—']],
+  ['劉', '劉 洋', '深圳ハードウェア · 日本代表', 'goal', '起業家', '日本法人を立ち上げたばかり', ['ticket', 'はじめて', '—']],
+  ['山', '山本 彩', 'グロース会計事務所 · 税理士', 'plain', 'その他', '外資の会社設立と税務', ['ticket', 'はじめて', '—']],
+];
+const crowP = ([a, n, c, k, tl, mm, [mi, ml, md]], on = false, act = '', hv = false) => `<div class="crow ${on ? 'ev2-on on' : ''} ${hv ? 'hovr' : ''}"><div class="nm">${AV(a)}<div style="min-width:0"><b>${n}</b><span>${c}</span></div></div><div class="pt">${tag(k, tl)}<span class="mm">${mm}</span></div>${ml === 'はじめて' ? '<span class="ev2-none">—</span>' : NS.meta(NS.icon(mi), ml, md)}<span class="act">${act}</span></div>`;
+
+/* ===== 一级页（探す / 参加イベント / 評価）共用页头 ===== */
+const EVHEAD = (tab, tools, empty = false) => `<div class="phd">
+    <div class="r1"><h2>イベント</h2><span class="sp"></span></div>
+    <div class="r2"><div class="hm"><b class="num">${empty ? 0 : 1}</b><span class="u">件 参加予定</span>${empty ? '' : '<span class="pill flat">参加 2 回</span>'}</div>
+      ${empty ? '' : `<div class="ctx"><span class="lb">次</span><span><b class="num" style="color:var(--ink)">12/6（土）</b> 日中創業交流会 Vol.5 · あと 7 日</span></div>`}</div>
+  </div>
+  <div class="ptabs"><span class="seg3">${[['d', '探す'], ['g', '参加イベント', empty ? 0 : 3], ['a', '評価']].map(([k, l, n]) => `<span class="${tab === k ? 'on' : ''}">${l}${n !== undefined && n !== 0 ? ` <i>${n}</i>` : ''}</span>`).join('')}</span><span class="sp"></span>${tools}</div>`;
+const DTOOLS = (q = 'イベント名・主催・場所で検索', place = 'すべて', theme = 'テーマ') => `<div class="tb"><span class="lsrch">${I('search')}${q}<kbd>/</kbd></span><span class="srcs"><span class="on">これから</span><span>開催済み</span><span>${I('pin')}場所：${place}</span></span><span class="fbtn">${I('sliders')}${theme}</span></div>`;
+const EVC = [
+  [PX(29241211), '12', '6', '日中創業交流会 Vol.5 · 東京', '12/6（土）18:30 · 勝どき', 'going', '参加予定', [['users', 'あなたの業界の人', 12], ['target', '投資家', 4], ['hand', '前回会った人', 2]], 48, '日中创新创业协会', ''],
+  [PX(19020778), '12', '11', 'CFO Night Tokyo vol.19', '12/11（木）19:00 · 丸の内', '', '', [['target', '投資家', 9], ['users', 'あなたの業界の人', 6]], 62, 'CFO Night 実行委員会', ''],
+  [PX(31409472), '1', '15', 'SaaS Summit 2027', '1/15（木）終日 · 品川', 'warn', '早割あと 2 日', [['users', 'あなたの業界の人', 38], ['target', '投資家', 21]], 410, 'SaaS Summit', ''],
+  [PX(19020778), '6', '21', '第4回 中日创业交流会', '6/21（土）18:30 · 勝どき', '', '終了', [['check', '参加しました', ''], ['hand', '会った人', 3]], 41, '日中创新创业协会', 'past'],
+  [PX(31409472), '5', '24', '第3回 中日创业交流会', '5/24（日）14:00 · 銀座', '', '終了', [['check', '参加しました', ''], ['hand', '会った人', 2]], 36, '日中创新创业协会', 'past'],
+  [PX(29241211), '4', '25', '第2回 中日创业交流会', '4/25（土）18:30 · 勝どき', '', '終了', [['users', 'あなたの業界の人', 5], ['hand', '会った人', 0]], 33, '日中创新创业协会', 'past'],
+];
+const evcard = ([img, m, d, t, w, sc, st, fx, n, host, past], sel = false) => `<div class="card hov ec ${past} ${sel ? 'ev2-hv anc' : ''}"><div class="cv" style="background-image:url('${img}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span>${st ? `<span class="st ${sc}">${st}</span>` : ''}</div>
+  <div class="bd"><b>${t}</b><span class="w">${ic('clock')}${w}</span>
+    <div class="fx">${fx.map(([i, l, v]) => `<span>${ic(i)}${l}${v !== '' ? ` <b>${v}</b> 人` : ''}</span>`).join('')}</div>
+    <div class="ft"><span>参加 ${n} 名</span><span>${host}</span></div></div></div>`;
+const EVGRID = (sel = -1) => `<div class="evgrid">${EVC.slice(0, 3).map((e, i) => evcard(e, i === sel)).join('')}<div class="gdiv"><span>最近終わったイベント</span><a>開催済みをすべて見る${I('right')}</a></div>${EVC.slice(3).map((e) => evcard(e)).join('')}</div>`;
+const PREPCARD = `<div class="card hov prep">
+  <div class="ch"><b>参加予定</b><span class="sp"></span><a>すべて 1${I('right')}</a></div>
+  <div class="evm"><div class="dt"><small>12月</small><b>6</b></div><div><b class="t">日中創業交流会 Vol.5</b><span>12/6（土）18:30 · 勝どき · あと 7 日</span></div></div>
+  <div class="chk">
+    <div class="d"><i class="mk">${I('check')}</i><span>申し込み</span></div>
+    <div class="d"><i class="mk">${I('check')}</i><span>自己紹介</span></div>
+    <div><i class="mk"></i><span>「求めていること」を書く</span><span class="btn3 xs">${I('pen')}編集</span></div>
+    <div class="wait"><i class="mk"></i><span>席とおすすめ（開始 1 時間前に公開）</span></div>
+  </div></div>`;
+const ASSESSCARD = `<div class="card assess">
+  <div class="ch"><b>URL で評価</b><span class="sp"></span></div>
+  <div class="in2">${I('link')}<span>Peatix・connpass の URL を貼る</span><span class="sp"></span><span class="btn3 p">評価</span></div>
+  <p>このイベントに行く価値があるか、あなたのプランと参加者の情報から確かめます。</p></div>`;
+const FOLLOWCARD = `<div class="card">
+  <div class="ch"><b>フォロー中の主催</b><span class="sp"></span><a>すべて見る${I('right')}</a></div>
+  <div class="hostf"><span class="avM mc1">日&#8203;</span><div class="m"><b>日中创新创业协会</b><span>次回 12/6 · 申込受付中</span></div></div>
+  <div class="hostf"><span class="avM mc3">C</span><div class="m"><b>CFO Night 実行委員会</b><span>次回 12/11 · 申込受付中</span></div></div></div>`;
+const CODECARD = `<div class="card">${ch('参加コード')}
+  <div class="ev2-rel"><i>${I('ticket')}</i><div><p>参加コードをお持ちですか？</p><span>主催者からのコードで参加登録できます</span></div><span class="btn3 xs">入力する</span></div></div>`;
+const DISC = (main, rcol, tools = DTOOLS()) => S + `<section class="main3" style="--rcol:340px">${EVHEAD('d', tools)}<div class="grid"><div class="col">${main}</div><div class="col">${rcol}</div></div></section>`;
+
+/* ===== 二级页外框 ===== */
+const PAGE2 = (inner, rcol = 360) => S + `<section class="main3" style="--rcol:${rcol}px">${inner}</section>`;
+const GRID = (a, b) => `<div class="grid"><div class="col">${a}</div><div class="col">${b}</div></div>`;
+
+/* ===== 活动详情 · 各状态的右栏「参加」卡 ===== */
+const PEOPLE_GATE = (body) => `<div class="card">${ch('参加者')}
+  <div class="ev2-cnt">${mosaic(5)}<span>参加予定 <b>48</b>人 · 知り合い 2人</span></div>
+  <p class="ev2-note">${I('lock')} ${body}</p></div>`;
+
+/* ===== 11-29 夜 · 「二级界面不平淡」铺到其余画板（ev4-；头卡 / 区块头 / 时间轴 / 構成条沿用样板的 ev3- 类） ===== */
+const HD4 = (k, c, right = '') => `<div class="ev3-hd"><div><span class="k">${k}</span><b>${c}</b></div>${right}</div>`;
+const KPI4 = (l, v) => `<div><span>${l}</span><div class="v">${v}</div></div>`;
+const HERO4 = ({ cv = EV5.cv, m = EV5.m, d = EV5.d, t = EV5.t, badge = '', bc = '', past = '', host = '日中创新创业协会 · 開催 5回', fx, kpi = [], more = false }) => `<div class="card ev3-hero">
+  <div class="ev2-cv ev3-cv ${past}" style="background-image:url('${cv}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span>${badge ? `<span class="ev2-badge ${bc}">${badge}</span>` : ''}</div>
+  <div class="ev3-hm">
+    <div class="tr"><h2>${t}</h2><span class="ib3 xs">${I('share')}</span>${more ? `<span class="ib3 xs">${I('more')}</span>` : ''}</div>
+    <div class="ev2-host">${AV('日\u200b', 'xs')}${host}</div>
+    <div class="ev3-fx">${fx.map(([i, l]) => `<div>${I(i)}${l}</div>`).join('')}</div>
+    <div class="ev3-kpi ${kpi.length === 3 ? 'n3' : ''}">${kpi.join('')}</div></div></div>`;
+const FX5 = [['calendar', '12/6（土）18:30–21:30'], ['pin', '勝どきビュータワー 2F ラウンジ'], ['ticket', '¥3,000'], ['users', '定員 60名']];
+const dots = (n, d) => `<span class="ev4-dots">${Array.from({ length: n }, (_, i) => `<i class="${i < d ? 'd' : ''}"></i>`).join('')}</span>`;
+const seats = (n, cap) => `<div class="ev4-seats">${Array.from({ length: cap }, (_, i) => `<u class="${i < n ? 'a' : ''}"></u>`).join('')}</div>`;
+const band4 = (k, say, why, fig) => `<div class="card ev4-band"><div class="say"><span class="k">${k}</span><p>${say}</p>${why ? `<span class="w">${why}</span>` : ''}</div><div class="fig">${fig}</div></div>`;
+const stp4 = (rows, cur) => `<div class="ev4-stp" style="--n:${rows.length}">${rows.map((l, i) => `<div class="${i < cur ? 'done' : i === cur ? 'now' : ''}"><i></i><span>${l}</span></div>`).join('')}</div>`;
+const obE = (cv, t, s) => `<div class="ev4-ob"><span class="cv" style="background-image:url('${cv}')"></span><div><b>${t}</b><span>${s}</span></div></div>`;
+const obP = (a, n, s) => `<div class="ev4-ob">${AV(a)}<div><b>${n}</b><span>${s}</span></div></div>`;
+const ring4 = (p, v) => `<span class="ev4-ring" style="--p:${p}"><b>${v}</b></span>`;
+const kv4 = (l, v) => `<div class="ev4-kv"><span>${l}</span><b class="num">${v}</b></div>`;
+const MIX4 = [['起業家', 18, 'a1'], ['投資家', 11, 'a2'], ['事業会社', 9, 'a3'], ['その他', 10, 'a4']];
+const mix4 = (src = '申込時のプロフィールより') => `<div class="ev3-mix">${MIX4.map(([, n, c]) => `<i class="${c}" style="flex:${n}"></i>`).join('')}</div><div class="ev3-lg">${MIX4.map(([l, n, c]) => `<div><i class="${c}"></i>${l}<b class="num">${n}</b></div>`).join('')}${src ? `<span class="src">${src}</span>` : ''}</div>`;
+/* 没有「知り合い」行的 あなたに関係すること（知り合い已在头卡数字条里，一个数只出现一次） */
+const RELCARD4 = `<div class="card">${ch('あなたに関係すること')}
+  ${rel('users', '会いたい人 · 投資家 <b>4</b>名 · 起業家 6名', '申込者のプロフィールより')}
+  ${rel('target', '目標の「資金調達」に近いテーマ', 'イベント説明より')}</div>`;
+const GATE4 = (say) => `<div class="card">${HD4('参加者', say)}<div class="ev2-gap s"></div><div class="ev2-cnt">${mosaic(12)}<span class="sp"></span><small>${I('lock')} 名前と一言は非公開</small></div></div>`;
+const KNOWN4 = KPI4('知り合い', `<b class="num">2<small>人</small></b>${avs(['王', '佐'])}`);
+
+/* 11-29 新流程 E4 · 人脈に追加（不需要对方同意、对方不收到通知；只带对方公开的项） */
+const ADD5 = '<span class="btn3 xs">人脈に追加</span>';
+const IN5 = `<span class="ev2v-ok">${I('check')}人脈にいます</span>`;
+const ADDED5 = `<span class="ev2v-ok">${I('check')}人脈に追加済み</span>`;
+const CARRY5 = `<p class="ev2-note ev5-carry">${I('lock')} 人脈に入るのは、相手が公開している名前・会社・役職・タグ・連絡先だけです · 相手の同意はいらず、通知もされません</p>`;
+const CHIPS5 = `<div class="ev5-cr"><span class="l">入る</span><div>${['名前', '会社', '役職', 'タグ', '本人が公開した連絡先'].map((x) => `<span class="chipS">${x}</span>`).join('')}</div></div><div class="ev5-cr"><span class="l">入らない</span><div><span class="chipS">${I('lock')}本人が非公開にした項目</span></div></div>`;
+/* 推荐卡：为什么 + 話のきっかけ + 对方在哪桌 + 行内动作 */
+const RC5 = ([a, n, c, k, tl, why, topic, where, act]) => `<div class="ev2v-nt"><div class="h">${AV(a, 'm')}<div class="m"><b>${n}</b><span>${c}</span></div>${tag(k, tl)}</div><p>${why}</p><div class="ev5-tp">${I('msg')}<span>話のきっかけ：${topic}</span></div><div class="f">${I('pin')}<span>${where}</span><span class="sp"></span>${act}</div></div>`;
+const PUB5 = `<div class="ev5-pub"><i></i><time>17:30</time><b>公開</b><em>席・おすすめ</em></div>`;
+const B = [];
+/* 1 详情 · 申込前 */
+B.push(['イベント詳細 · 申込前', '入口：イベント › 探す › 点活动卡（首页 / 通知里的活动卡同一页）。内容 = 主催填的活动信息 + 申込者统计；右栏唯一主按钮「参加登録」；名单对没报名的人只给马赛克。手法：头卡（封面 + 名称 + 四项事实 + 开催まで / 申込締切 / グループ公開 / 知り合い 数字条）+ 图形锚点 = 参加登録卡的定員座位格（申込 48 / 残り 12）。11-29 新流程 E2 / E3：去掉审核 —— 参加卡「審査」换成「申し込むとすぐ確定」，数字条「審査の結果」换成「グループ公開 12/6 17:30」（开始前 1 小时），紹介末句同步', PAGE2(back('イベント') + HERO4({ badge: '申込受付中', fx: FX5, kpi: [KPI4('開催まで', '<b class="num">7<small>日</small></b>'), KPI4('申込締切', '<b class="num">12/4<small>（木）23:59</small></b>'), KPI4('グループ公開', '<b class="num">12/6<small>17:30</small></b>'), KNOWN4] }) + GRID(
+  `<div class="card">${ch('紹介')}${MD5}</div>
+   <div class="card">${ch('アジェンダ', '<span>18:30–21:30</span>')}${agenda(AG5)}</div>
+   ${GATE4('参加登録すると、参加者の名前と一言が見られます')}`,
+  `<div class="card">${ch('参加登録')}${seats(48, 60)}<div class="ev4-lg"><span>申込 <b class="num">48</b></span><span class="e">残り <b class="num">12</b></span></div>
+     ${kv('参加', '申し込むとすぐ確定')}<div class="ev2-acts"><span class="btnP">参加登録</span></div></div>` + RELCARD4 + HOSTCARD()))]);
+
+/* 2 详情 · 情報が少ない */
+const SMP4 = [['A', '起業家の方', '会社 · 役職 · 申込時の一言', 'goal', '起業家'], ['B', '投資家の方', '会社 · 役職 · 申込時の一言', 'goal', '投資家'], ['C', '知り合いの方', '人脈にいる人は「知り合い」と出ます', 'offer', '知り合い']];
+B.push(['イベント詳細 · 情報が少ない（申込 0名）', '入口：同 申込前（主催填得少的活动）。主催が紹介 2 行・アジェンダ未公開・参加費未入力。缺位规则：紹介短就不折叠；アジェンダ 一行灰字；あなたに関係すること 只剩主题一行（没有计划的用户整张卡不出）。手法：头卡（数字条 = 開催まで / 申込締切 / 申込 0/60 空条）+ 参加者空状态 = 3 行淡色「サンプル」示例行。11-29 新流程 E3：事实与参加卡去掉「審査あり / 審査」，改为「申し込むとすぐ確定」', PAGE2(back('イベント') + HERO4({ cv: PX(31558042), m: '1', d: '24', t: '日中創業交流会 Vol.6 · 新年会', badge: '申込受付中', fx: [['calendar', '1/24（土）14:00–17:30'], ['pin', '新橋（会場は申込者に連絡）'], ['ticket', '参加費 未定 · 主催者が未入力'], ['users', '定員 60名']], kpi: [KPI4('開催まで', '<b class="num">56<small>日</small></b>'), KPI4('申込締切', '<b class="num">1/22<small>（木）23:59</small></b>'), KPI4('申込', '<b class="num">0<small>/ 60人</small></b><i class="ev3-bar"><u style="width:0%"></u></i>')] }) + GRID(
+  `<div class="card">${ch('紹介')}<div class="ev2-md"><p>新年最初の交流会です。詳細は決まり次第お知らせします。</p></div></div>
+   <div class="card">${ch('アジェンダ')}<p class="ev2-note">主催者はまだアジェンダを公開していません</p></div>
+   <div class="card">${HD4('参加者', 'まだ申込はありません')}<div class="ev4-smph">${tag('plain', 'サンプル')}参加者が公開されると、会うべき人がこう並びます</div>
+     <div class="ev4-smp">${SMP4.map(([a, n, c, k, tl]) => pr(a, n, c, tag(k, tl))).join('')}</div></div>`,
+  `<div class="card">${ch('参加登録')}${kv('参加', '申し込むとすぐ確定')}<div class="ev2-acts"><span class="btnP">参加登録</span></div></div>
+   <div class="card">${ch('あなたに関係すること')}${rel('target', '目標の「資金調達」に近いテーマ', 'イベント説明より')}</div>` + HOSTCARD()))]);
+
+/* 4 详情 · 参加確定 + ⋯ 菜单 */
+/* 4 详情 · 参加確定（11-29 夜 二级界面样板重做：头卡 + 当日の流れ时间轴 + 参加者構成条；只给这一块用，前缀 ev3-） */
+const EV3_HD = (k, c, right = '') => `<div class="ev3-hd"><div><span class="k">${k}</span><b>${c}</b></div>${right}</div>`;
+const EV3_HERO = `<div class="card ev3-hero">
+  <div class="ev2-cv ev3-cv" style="background-image:url('${PX(29241211)}')"><span class="dtc"><small>12月</small><b>6</b></span><span class="ev2-badge going">参加確定</span></div>
+  <div class="ev3-hm">
+    <div class="tr"><h2>日中創業交流会 Vol.5 · 東京</h2><span class="ib3 xs">${I('share')}</span><span class="ib3 xs anc">${I('more')}</span></div>
+    <div class="ev2-host">${AV('日\u200b', 'xs')}日中创新创业协会 · 開催 5回</div>
+    <div class="ev3-fx"><div>${I('calendar')}12/6（土）18:30–21:30</div><div>${I('pin')}勝どきビュータワー 2F ラウンジ</div><div>${I('ticket')}¥3,000</div><div>${I('users')}定員 60名</div></div>
+    <div class="ev3-kpi">
+      <div><span>開催まで</span><div class="v"><b class="num">7<small>日</small></b></div></div>
+      <div><span>参加予定</span><div class="v"><b class="num">48<small>/ 60人</small></b><i class="ev3-bar"><u style="width:80%"></u></i></div></div>
+      <div><span>会いたい人</span><div class="v"><b class="num">10<small>人</small></b>${avs(['陳', '林', '張'])}</div></div>
+      <div><span>知り合い</span><div class="v"><b class="num">2<small>人</small></b>${avs(['王', '佐'])}</div></div>
+    </div></div></div>`;
+const EV3_FLOW = [['18:30', '受付', 30, '受付番号 23'], ['19:00', '開会', 15, ''], ['19:15', '登壇', 30, ''], ['19:45', 'Round 1', 40, 'seat'], ['20:25', 'Round 2', 35, 'seat'], ['21:00', 'フリー交流', 30, '']];
+const EV3_ME = `<div class="card ev3-me">${EV3_HD('あなたの参加', '参加確定 · 会う準備はあと 2 つ')}
+  <div class="sect">当日の流れ</div>
+  <div class="ev3-tl">${PUB5}${EV3_FLOW.map(([t, l, w, x]) => `<div style="flex:${w}" class="${x === 'seat' ? 'r' : ''}"><i></i><time>${t}</time><b>${l}</b>${x === 'seat' ? `<em class="seat">${I('users')}席 · 公開後に表示</em>` : x ? `<em>${x}</em>` : ''}</div>`).join('')}<time class="end">21:30</time></div>
+  <p class="ev2-note">グループとおすすめは 12/6 17:30（開始 1 時間前）に公開 · 席とテーマは主催者が決めます</p>
+  <div class="ev2-acts ev3-ft"><div class="ev3-prep"><span>会う準備</span><b class="num">2<small>/ 4</small></b><span class="ev3-pips"><i class="d"></i><i class="d"></i><i></i><i></i></span><span class="nx">次：「求めていること」を書く</span></div><span class="sp"></span><span class="btnP">会う準備へ</span></div></div>`;
+const EV3_MIX = [['起業家', 18, 'a1'], ['投資家', 11, 'a2'], ['事業会社', 9, 'a3'], ['その他', 10, 'a4']];
+const EV3_PPL = `<div class="card ev3-ppl">${EV3_HD('参加者', '起業家と投資家で 6 割 · 会いたい人はこの 2 つから', see('全員を見る 48名'))}
+  <div class="ev3-mix">${EV3_MIX.map(([, n, c]) => `<i class="${c}" style="flex:${n}"></i>`).join('')}</div>
+  <div class="ev3-lg">${EV3_MIX.map(([l, n, c]) => `<div><i class="${c}"></i>${l}<b class="num">${n}</b></div>`).join('')}<span class="src">申込時のプロフィールより</span></div>
+  <div class="sect">会いたい人 · プランに合う順</div>
+  <div class="ev3-pcs">${PEOPLE.filter((p) => p[3] === 'goal').slice(0, 3).map(([a, n, c, k, tl, mm]) => `<div class="ev3-pc"><div class="h">${AV(a)}${tag(k, tl)}</div><b>${n}</b><span>${c}</span><p>${mm}</p></div>`).join('')}</div></div>`;
+const EV3_KNOWN = `<div class="card">${ch('知り合い')}
+  ${pr('王', '王 磊', '華信キャピタル · 6/21 第4回で名刺交換')}
+  ${pr('佐', '佐藤 健', 'ブルーム証券 · 10/14 にメール')}</div>`;
+const DETAIL_OK3 = PAGE2(back('イベント') + EV3_HERO + GRID(EV3_ME + EV3_PPL, EV3_KNOWN + `<div class="card">${ch('紹介')}${MD5}</div>` + HOSTCARD()));
+B.push(['イベント詳細 · 参加確定（グループ公開前）+ ⋯ メニュー', '入口：参加登録 › 参加確定「イベント詳細へ」/ 参加イベント › 行。11-29 新流程 E2 / E3：原「申込済み（審査中）」画板删除并入本块 —— 报名即参加確定（区块头「参加確定 · 会う準備はあと 2 つ」，不再写承認日）；「当日の流れ」时间轴最前加「17:30 公開」节点（席・おすすめ），Round 段标「席 · 公開後に表示」，下方说明「グループとおすすめは 12/6 17:30（開始 1 時間前）に公開」；⋯ 菜单「申込内容を確認」改为「申込内容を編集」（没有审核就不锁）。11-29 夜 二级样板重做（治「平淡」）：① 头卡 = 大封面 + 活动名 22 + 主催 + 四项事实 + 一排 4 个关键数字（開催まで / 参加予定 48/60 带小条 / 会いたい人 / 知り合い 带头像叠）；② 图形锚点 = 「当日の流れ」横向时间轴（按时长比例，Round 1・2 用主色并标「席 · 前日に公開」）+ 参加者構成分段条（主色深浅）；③ 主次 = 主列大卡「あなたの参加」（流れ + 会う準備 2/4 + 唯一主按钮）+ 参加者卡（構成 + 3 张人物小卡），右栏小卡 知り合い / 紹介（折叠）/ 主催；④ 区块头 = 12/600 主色小标题 + 一句结论。页头 ⋯ 贴按钮弹出收纳次要操作（对标 Linear；头卡数字条对标 Luma / Stripe 对象页）', DETAIL_OK3 + `<div class="pop ev3-p-more"><div class="mi">${I('calendar')}カレンダーを見る</div><div class="mi">${I('user')}プロフィールを編集</div><div class="mi">${I('pen')}申込内容を編集</div><div class="sep"></div><div class="mi dng">${I('x')}参加を取り消す</div></div>`]);
+
+/* 5 取消确认 */
+const DETAIL_OK4 = DETAIL_OK3.replace('ib3 xs anc', 'ib3 xs');
+B.push(['参加取り消し · 確認ダイアログ', '入口：イベント詳細 › ⋯ ›「参加を取り消す」。ConfirmDialog（.mdl.s）：说清通知谁、钱怎么办、什么会留下。手法：弹窗顶部对象预览（封面缩略 + 活动名 + 日时会场）。11-29 新流程 E2：底下的详情页同「参加確定（グループ公開前）」（时间轴带 17:30 公開 节点）', DETAIL_OK4 + `<div class="ovl"><div class="mdl s"><div class="mh"><div class="t"><b>参加を取り消しますか？</b><span>主催者に取り消しが通知されます</span></div><span class="ib3 xs">${I('x')}</span></div>
+  <div class="mb">${obE(PX(29241211), '日中創業交流会 Vol.5 · 東京', '12/6（土）18:30 · 勝どきビュータワー 2F')}${rel('wallet', '参加費 ¥3,000 の返金は主催者の規定によります', '')}${rel('check', '会いたい人リスト（6名）と準備メモは残ります', '')}</div>
+  <div class="mf"><span class="sp"></span><span class="btn3">参加を続ける</span><span class="btn3 p dng">参加を取り消す</span></div></div></div>`]);
+
+/* 6 编辑回答抽屉 */
+const DETAIL_PEND = DETAIL_OK4;
+const oc = (l, on) => `<span class="ev2-oc ${on ? 'on' : ''}">${on ? I('check') : ''}${l}</span>`;
+B.push(['申込内容を編集 · 抽屉', '入口：イベント詳細（参加確定）› ⋯ ›「申込内容を編集」。右侧 Drawer 480：回答逐项可改，保存即更新其他参加者看到的内容。11-29 新流程 E2 / E3：没有审核 = 随时可改、不锁；グループ公開後に改，只给你本人重新入席与推荐，不打乱已公开的结果（抽屉脚写明）；删掉「主催者だけが見る · WeChat グループ」题（审核用）。手法：抽屉顶部对象预览（封面 + 活动名）+ 区块小标题「参加者に表示」+ 字段右侧写来源', DETAIL_PEND.replace('btn3 anc', 'btn3') + `<div class="ovl right"><div class="drw"><div class="mh"><div class="t"><b>申込内容を編集</b><span>いつでも編集できます</span></div><span class="ib3 xs">${I('x')}</span></div>
+  <div class="mb">${obE(PX(29241211), '日中創業交流会 Vol.5 · 東京', '12/6（土）18:30 · 参加確定')}
+    <div class="ev4-sec"><span class="ev4-k">参加者に表示</span><span>名前・会社と一緒に、参加者全員に見えます</span></div>
+    <div class="fld"><label>参加目的</label><div class="ev2-ocs">${oc('資金調達の相談相手を探す', 1)}${oc('協業先を探す', 0)}${oc('情報収集', 0)}</div></div>
+    <div class="fld"><label>会いたい人</label><div class="ev2-ocs">${oc('投資家（VC・CVC）', 1)}${oc('資金調達済みの起業家', 1)}${oc('事業会社の新規事業', 0)}</div></div>
+    <div class="fld"><label>提供できること</label><div class="tarea">製造業の PoC 支援。日本での法人設立の経験を話せます。</div></div>
+    <div class="fld"><label class="ev4-lb">自己紹介<em>回答から AI 下書き · 編集できます</em></label><div class="tarea">製造業向け SaaS「Lineup」を作っています。シリーズA の準備中で、中日の投資家の方と話したいです。</div></div>
+  </div>
+  <div class="mf"><span class="nt">${I('refresh')}グループ公開後の変更は、あなたの席とおすすめにだけ反映されます</span><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">変更を保存</span></div></div></div>`]);
+
+/* 7 参加者一覧 */
+const GRP4 = [['goal', 'プランに合う'], ['offer', '知り合い'], ['plain', 'その他']];
+B.push(['参加者一覧 · 48名（大量）', '入口：イベント詳細（参加確定）› 参加者卡「全員を見る 48名」。/app/events/[id]/people：页签 プランに合う / 知り合い / すべて + 搜索，按页读取；点行 = 右栏「参加者の詳細」。手法：页签开头摘要带（一句结论 + 参加者構成分段条）+ 长列表按 プランに合う / 知り合い / その他 分组。11-29 新流程 E4：每行 XS「人脈に追加」（知り合い 行 =「✓ 人脈にいます」），页头「参加者をまとめて人脈に追加」开确认弹窗；不需要对方同意、对方不收到通知；右栏详情脚写清只带对方公开的项（原「名刺交換は会場モードから申請」删除）', PAGE2(back('日中創業交流会 Vol.5') + ph('参加者', 'プロフィールを公開している人のみ表示', `<span class="btnS">${I('users')}参加者をまとめて人脈に追加</span>`) +
+  `<div class="ptabs"><span class="seg3"><span>プランに合う <i>10</i></span><span>知り合い <i>2</i></span><span class="on">すべて <i>48</i></span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}名前・会社・テーマで検索<kbd>/</kbd></span></div></div>` + GRID(
+  band4('参加者の構成', '起業家と投資家で <b>6</b> 割です', '申込時のプロフィールより', mix4('')) +
+  `<div class="card listcard ev2-l n3"><div class="thead"><span>人&#8203;</span><span>一言</span><span>あなたとの接点</span><span></span></div>
+    <div class="lbody scroll">${GRP4.map(([k, l]) => `<div class="grp3">${l}</div>` + PEOPLE.filter((p) => p[3] === k).map((p) => crowP(p, p === PEOPLE[0], k === 'offer' ? IN5 : ADD5)).join('')).join('')}</div>
+    <div class="pager"><span class="pcnt"><b class="num">1–10</b> / 48 名</span><span class="sp"></span><span class="pg"><span class="nav">${I('left')}</span><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="nav">${I('right')}</span></span></div></div>`,
+  `<div class="card">${ch('参加者の詳細')}
+    <div class="ev2-pr">${AV('陳', 'l')}<div class="m"><b>陳 思遠</b><span>越境 EC · 創業者</span></div></div>
+    ${rel('target', 'プランの「起業家」に合います', '申込内容より')}
+    ${kv('参加目的', '物流パートナー探し')}${kv('会いたい人', '物流・倉庫の事業会社')}${kv('話題', '越境 EC · 日本進出')}${kv('提供できること', '中国 EC の販路')}
+    ${CARRY5}</div>`))]);
+
+/* 8 参加登録 · 問答 */
+const APPLYTO = `<div class="card">${ch('申込先')}${obE(PX(29241211), '日中創業交流会 Vol.5', '12/6（土）18:30 · 勝どき')}</div>`;
+const FLOW = (cur) => `<div class="card">${ch('このあとの流れ')}<div class="ev2-flow">${[['申込', '質問に答えてプロフィールを確認'], ['参加確定', '申し込むとすぐ確定します'], ['グループ公開', '12/6 17:30 · 席とおすすめ'], ['当日', '受付 QR · 会場モード']].map(([b, s], i) => `<div class="${i < cur ? 'done' : i === cur ? 'cur' : ''}"><i>${i < cur ? I('check') : i + 1}</i><div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div></div>`;
+const step = (cls, l, em = '') => `<div class="${cls}"><i>${cls === 'done' ? I('check') : ''}</i>${l}${em ? `<em>${em}</em>` : ''}</div>`;
+B.push(['参加登録 · 質問に答える', '入口：イベント詳細 › 参加卡「参加登録」（参加コード 弹窗「開く」同一流程）。一问一答（选项可多选 / 自由补充 / 语音），公司・役職・業界从资料预填；右栏 = 申込先 + 流程 + 参加用プロフィール（随回答更新）。手法：表单顶部进度条（質問 3 / 5）+ 右栏申込先封面预览 + 实时预览「参加用プロフィール」逐项标来源。11-29 新流程 E3 / E2：右栏「このあとの流れ」去掉 審査 / 結果通知，改为 申込 → 参加確定 → グループ公開（12/6 17:30）→ 当日；申込先去掉「審査あり」', PAGE2(back('日中創業交流会 Vol.5') + ph('参加登録') + GRID(
+  `<div class="card">
+    <div class="ev2-prog"><span>質問 <b>3</b> / 5</span><div class="ev2-bar"><i style="width:60%"></i></div><span>残り約2分</span></div>
+    <div class="bnr ok">${I('check')}<span>会社・役職・業界はプロフィールから入力済み。あとはいくつかの質問に答えるだけです</span></div>
+    <div class="ev2-gap"></div>
+    <div class="msgs ev2-thr">
+      <div class="bb"><div class="bt">今回の参加目的は？</div></div>
+      <div class="bb me"><div class="bt">資金調達の相談相手を探す</div></div>
+      <div class="bb"><div class="bt">会いたいのはどんな人ですか？</div></div>
+      <div class="bb me"><div class="bt">投資家（VC・CVC） · 資金調達済みの起業家</div></div>
+      <div class="bb"><div class="bt"><b>あなたが提供できることは？</b><span>「提供できること」を足すと、相手からも声をかけられやすくなります</span></div></div>
+      <div class="ev2-ocs">${oc('製造業の PoC 支援', 1)}${oc('SaaS の事業計画レビュー', 0)}${oc('日本での法人設立の経験', 0)}${oc('＋ その他', 0)}</div>
+    </div>
+    <div class="ev2-gap"></div>
+    <div class="cmpz"><span class="ta">自由に答える・補足する</span><span class="ib3 xs">${I('mic')}</span><span class="btn3 p">次へ（1つ選択）</span></div></div>`,
+  APPLYTO + FLOW(0) + `<div class="card">${ch('参加用プロフィール', '<span>回答に合わせて更新中</span>')}<div class="ev2-steps">${step('done', '会社・役職', 'プロフィールから')}${step('done', '参加目的')}${step('done', '会いたい人')}${step('todo', '提供できること')}${step('todo', '話したいテーマ')}</div></div>`))]);
+
+/* 9 参加登録 · 確認 */
+const ed = '<span class="btn3 xs">編集</span>';
+const src4 = (l, v, from, edit = true) => `<div class="ev4-src"><span>${l}</span><span>${v}</span><em>${from}</em>${edit ? ed : '<span></span>'}</div>`;
+B.push(['参加登録 · プロフィールを確認', '入口：質問に答える › 最后一问「次へ」。申込前に全項目を確認・編集できます。按钮只有一个主操作。11-29 新流程 E3：删掉「主催者への確認 · WeChat グループ」卡（审核用；已加群自动通过一并去掉），申し込む = 参加確定。手法：区块 12/600 主色小标题 + 一句说明；每项「値 | 来源（プロフィールから / 回答 / AI 下書き）| 編集」对齐；右栏申込先封面预览', PAGE2(back('日中創業交流会 Vol.5') + ph('参加登録', 'プロフィールを確認 · 申込前に全項目を確認・編集できます') + GRID(
+  `<div class="card">${HD4('参加者に表示', '参加者全員に、この内容と名前・会社・業界が見えます')}
+    <div class="ev4-src h"><span>項目</span><span>内容</span><span>どこから</span><span></span></div>
+    ${src4('会社・役職', 'Lineup 株式会社 · CEO', 'プロフィールから')}
+    ${src4('参加目的', '資金調達の相談相手を探す', '質問の回答')}
+    ${src4('会いたい人', '投資家（VC・CVC）· 資金調達済みの起業家', '質問の回答')}
+    ${src4('話したいテーマ', 'シリーズA · 製造業 DX', '質問の回答')}
+    ${src4('提供できること', '製造業の PoC 支援', '質問の回答')}
+    ${src4('自己紹介', '製造業向け SaaS「Lineup」を作っています。シリーズA の準備中で、中日の投資家の方と話したいです。', '回答から AI 下書き')}
+     <div class="ev2-acts"><span class="nt">申し込むと参加確定 · あとからも編集できます</span><span class="sp"></span><span class="btnS">質問に戻る</span><span class="btnP">この内容で申し込む</span></div></div>`,
+  APPLYTO + FLOW(0)))]);
+
+/* 10 申込完了 */
+B.push(['参加登録 · 参加確定', '入口：プロフィールを確認 ›「この内容で申し込む」。11-29 新流程 E3：报名即参加確定 —— 完成卡直接写「参加が確定しました」，日历正式写入（不再「仮：」；外す 可撤回）；E2：告知席与おすすめ在开始前 1 小时公开。手法：完成卡 + 右栏申込先封面预览 + 流程走到「グループ公開」（图形锚点）', PAGE2(back('日中創業交流会 Vol.5') + ph('参加確定') + GRID(
+  `<div class="card"><div class="none2 ev2-ok">${I('check')}<b>参加が確定しました</b><span>席とおすすめの人は、公開されたらアプリの通知とメールでお知らせします。</span></div>
+    <div class="ev2-gap"></div>
+    <div class="bnr">${I('calendar')}<span>カレンダーに入れました <span class="sub">12/6（土）18:30–21:30「日中創業交流会 Vol.5」</span></span><span class="sp"></span><span class="btn3 xs">外す</span></div>
+    <div class="ev2-acts"><span class="btnS">プロフィールを編集</span><span class="btnP">イベント詳細へ</span></div></div>`,
+  APPLYTO + FLOW(2)))]);
+
+/* 11 会う準備 */
+const MEET = PEOPLE.filter((p) => p[3] !== 'plain').slice(0, 6);
+B.push(['会う準備（前日 · グループ公開前）', '入口：イベント詳細 › あなたの参加「会う準備へ」（参加イベント 行「会う準備」同一页）。倒计时 + 会いたい人（会いやすい順，点行右栏看话题）+ 准备清单；11-29 新流程 E2：席与おすすめ在开始前 1 小时才公开，前一天右栏「当日の席」只写公开时刻与 Round 时间，公开后看「今日のレポート」；会后フォロー时间先问再放进日历。手法：顶部摘要带（开始まで + 名刺の残り，右侧准备进度圆环）', PAGE2(back('日中創業交流会 Vol.5') + ph('会う準備', '明日 18:30 · 勝どきビュータワー 2F', `<span class="btnS">${I('pin')}地図アプリで開く</span>`) + GRID(
+  band4('準備の状況', '開始まで <b>1</b>日 3時間', '名刺の残りは 8 / 15 枚 · 少なめです', `<div class="ev4-sum"><div>${ring4(60, '3/5')}${kv4('準備リスト', 'あと 2<small>つ</small>')}</div></div>`) + `
+   <div class="card listcard ev2-l"><div class="ch"><b>会いたい人 · 6名</b><span class="sp"></span><span>会いやすい順 · 行をクリックで詳細</span></div>
+     <div class="thead"><span>人&#8203;</span><span>なぜ</span><span>これまで</span><span></span></div>
+     <div class="lbody">${MEET.map((p, i) => crowP(p, i === 0, `<span class="btn3 xs">${I('msg')}話題</span>`)).join('')}</div></div>
+   <div class="bnr">${I('calendar')}<span>12/7（日）10:00 にフォロー時間を入れますか？</span><span class="sp"></span><span class="btn3 xs">やめる</span><span class="btn3 xs p">追加する</span></div>`,
+  `<div class="card">${ch('当日の席', '<span>主催者が決めます</span>')}${kv('公開', '<b>12/6 17:30</b>', '<small>開始 1 時間前</small>')}${kv('Round 1', '19:45–20:25')}${kv('Round 2', '20:25–21:00')}</div>
+   <div class="card">${ch('陳 思遠', '<span>越境 EC · 創業者</span>')}
+     ${rel('target', 'プランの「起業家」· 日本の物流パートナーを探している', '申込内容より')}
+     ${rel('msg', '「越境 EC で日本の倉庫を選ぶとき、何を一番見ていますか？」', '話しかけ方 · AI 下書き')}
+     <div class="ev2-acts"><span class="btn3 xs">${I('refresh')}別の話題</span><span class="btn3 xs">コピー</span></div></div>
+   <div class="card prep">${ch('準備リスト')}<div class="chk">
+     <div><i class="mk"></i><span>名刺を 15枚 用意する</span></div>
+     <div class="d"><i class="mk">${I('check')}</i><span>30秒の自己紹介 · AI 下書きを確認済み</span></div>
+     <div class="d"><i class="mk">${I('check')}</i><span>共有資料 · 事業計画書 v3 のリンク</span></div>
+     <div class="d"><i class="mk">${I('check')}</i><span>受付 QR を確認</span></div>
+     <div><i class="mk"></i><span>帰りの時間を決める · 21:30 終了</span></div></div></div>`))]);
+
+/* 会場モード 共用 */
+const VTABS = (on) => `<div class="ptabs"><span class="seg3">${[['現場'], ['おすすめ', 8], ['参加者', 48], ['予定']].map(([l, n], i) => `<span class="${i === on ? 'on' : ''}">${l}${n ? ` <i>${n}</i>` : ''}</span>`).join('')}</span><span class="sp"></span></div>`;
+const RECS = [['張', '張 雨涵', 'ハルモニア · CEO', 'goal', '起業家', 'シリーズA 調達済み · 採用の話', ['pin', 'テーブル 5', 'Round 2 で近く']], ['伊', '伊藤 直子', '東都ベンチャーズ · パートナー', 'goal', '投資家', 'SaaS・製造業 DX に投資', ['pin', 'テーブル 7', 'Round 2 で同席']], ['佐', '佐藤 健', 'ブルーム証券 · 法人営業', 'offer', '知り合い', '前回 10/14 にメール', ['pin', 'テーブル 2', '']], ['劉', '劉 洋', '深圳ハードウェア · 日本代表', 'goal', '起業家', '日本法人を立ち上げたばかり', ['pin', 'テーブル 6', '']]];
+const TL13 = `<div class="ev3-tl">${[['18:30', '受付', 30], ['19:00', '開会', 15], ['19:15', '登壇', 30], ['19:45', 'Round 1', 40, 1], ['20:25', 'Round 2', 35, 1], ['21:00', 'フリー交流', 30]].map(([t, l, w, r]) => `<div style="flex:${w}" class="${r ? 'r' : ''}"><i></i><time>${t}</time><b>${l}</b></div>`).join('')}<time class="end">21:30</time></div>`;
+/* 12 会場モード · 受付前 */
+const DETAIL_TODAY4 = DETAIL_OK4.replace('<span class="btnP">会う準備へ</span>', '<span class="btnS">今日のレポート</span><span class="btnP">会場モード</span>')
+  .replace('<span>開催まで</span><div class="v"><b class="num">7<small>日</small></b></div>', '<span>開始</span><div class="v"><b class="num">18:30<small>今日</small></b></div>')
+  .replace('参加確定 · 会う準備はあと 2 つ', '席とおすすめが公開されました · 受付で QR を見せます')
+  .replace('<b>公開</b><em>席・おすすめ</em>', '<b>公開済み</b><em>席・おすすめ</em>')
+  .replace('席 · 公開後に表示', 'テーブル 3').replace('席 · 公開後に表示', 'テーブル 7')
+  .replace('グループとおすすめは 12/6 17:30（開始 1 時間前）に公開 · 席とテーマは主催者が決めます', '席とテーマは主催者が決めました · Round 1 のテーマは「資金調達」')
+  .replace(/<div class="ev3-prep">[\s\S]*?<span class="nx">[^<]*<\/span><\/div>/, '');
+B.push(['イベント詳細 · 当日（会場モード入口）', '入口：探す / 参加イベント › 当日のイベント（产品 EventDetail：live 且已报名 → 主按钮换成「会場モード」）。右栏参加卡唯一主按钮「会場モード」= 会場モード的唯一入口；其余同参加確定。手法：沿用样板头卡（数字条首项换成「開始 18:30 今日」）+ 当日の流れ时间轴上 Round 1・2 直接标出公开的テーブル。11-29 新流程 E2 / E5：17:30 公開后时间轴首节点 =「公開済み」，あなたの参加 卡多一个次要按钮「今日のレポート」（会場モード 仍是推荐，在最右）', DETAIL_TODAY4]);
+
+/* 11-29 新流程 E2 + E5 前半 · 今日のレポート（グループ公開後 · 開始前） */
+const RECS5 = [
+  ['伊', '伊藤 直子', '東都ベンチャーズ · パートナー', 'goal', '投資家', 'SaaS・製造業 DX に投資。あなたのプラン「VC・投資家」に当てはまります', 'Lineup のシリーズA の進め方', 'テーブル 7 · Round 2 で同席', ADD5],
+  ['陳', '陳 思遠', '越境 EC · 創業者', 'goal', '起業家', '日本の物流パートナーを探しています。あなたの「製造業の PoC 支援」と重なります', '日本の倉庫選び', 'テーブル 7 · Round 2 で同席', ADD5],
+  ['劉', '劉 洋', '深圳ハードウェア · 日本代表', 'goal', '起業家', '日本法人を立ち上げたばかり。法人設立の経験が役に立ちます', '日本での法人設立', 'テーブル 6', ADD5],
+  ['佐', '佐藤 健', 'ブルーム証券 · 法人営業', 'offer', '知り合い', '10/14 にメール。そのあと返信が止まっています', 'IPO 準備の相談の続き', 'テーブル 2', IN5],
+];
+/* 用到 TABLE / MATES1（定义在后面）：先占位，定义后填入 */
+const RPT_I = B.push(null) - 1;
+const RPT5 = () => (['今日のレポート（グループ公開後 · 開始前）', '入口：イベント詳細（当日）› あなたの参加「今日のレポート」/ 17:30 の通知「席とおすすめが公開されました」。11-29 新流程 E2 + E5 前半：开始前 1 小时公开后，每人一份「今日のレポート」= あなたの席（Round 1 テーブル 3 · 圆桌 + 同席の人 + 話のきっかけ）+ おすすめの人（为什么 + 話のきっかけ + 对方在哪桌）+ 右栏 このあと（受付 / Round 2 テーブル 7 与同席）；主催挪人后这里自动更新，公开后才报名的人单独入席（不打乱已公开的结果）。E4：每人行内 XS「人脈に追加」（知り合い =「✓ 人脈にいます」），页头「参加者をまとめて人脈に追加」；不需要对方同意、对方不收到通知，推荐卡脚一句写清只带对方公开的项。活动开始后同样内容在 会場モード「現場」。手法：图形锚点 = 圆桌示意（与会場模式同形）；卡片主次 = 左大卡 席 + 推荐，右小卡 このあと', PAGE2(back('日中創業交流会 Vol.5') + ph('今日のレポート', '12/6（土）· 開始まで 45分 · 勝どきビュータワー 2F', `<span class="btnS">${I('users')}参加者をまとめて人脈に追加</span>`) + GRID(
+  TABLE(3, 'テーマ「資金調達」', 'Round 1', '19:45–20:25', MATES1) + `<div class="card"><div class="ch"><b>おすすめの人</b><span>申込内容から · 8人</span><span class="sp"></span>${see('すべて見る')}</div><div class="ev2v-nx">${RECS5.map(RC5).join('')}</div>${CARRY5}</div>`,
+  `<div class="card">${ch('このあと')}${kv('18:30', '受付', '<small>受付番号 23 · QR</small>')}${kv('19:45', '<b>Round 1 · テーブル 3</b>')}${kv('20:25', '<b>Round 2 · テーブル 7</b>')}
+     <div class="sect">Round 2 で同席 · テーマ「日本進出」</div><div class="ev2-cnt">${avs(['陳', '伊', '林'])}<span>陳 思遠・伊藤 直子・林 美和</span></div>
+     <p class="ev2-note">${I('refresh')} 主催者が席を動かすと、ここも自動で変わります</p></div>`))]);
+B.push(['会場モード · 受付前', '入口：イベント詳細（当日）› 参加卡「会場モード」（上一块）。只有受付 QR + 受付番号；受付后自动切到「現場」。手法：主角 = 受付 QR 大卡 + 受付番号 40；图形锚点 = 今夜の流れ横向时间轴（按时长比例，Round 段主色）', PAGE2(back('日中創業交流会 Vol.5') + ph('会場モード', '今日 18:30 開始 · 勝どきビュータワー 2F') + GRID(
+  `<div class="card">${ch('受付 QR')}<div class="ev2-qrw">${QR()}<div class="m"><b>受付でこの画面を見せてください</b><div class="ev2-big"><small>受付番号</small><b class="xl">23</b></div></div></div>
+     <p class="ev2-note">QR が読めないときは「中村 拓也」と名前をお伝えください · 受付が済むと、会場モードに切り替わります</p></div>
+   <div class="card">${ch('今夜の流れ', '<span>18:30–21:30</span>')}${TL13}</div>`,
+  `<div class="card">${ch('あなたの席')}${kv('Round 1', '<b>テーブル 3</b>', '<small>19:45 ·「資金調達」</small>')}${kv('Round 2', '<b>テーブル 7</b>', '<small>20:25</small>')}</div>
+   <div class="card">${ch('おすすめの人', '<span>6名 · 申込内容から</span>')}${RECS.slice(0, 3).map(([a, n, c, k, tl]) => pr(a, n, c, tag(k, tl))).join('')}</div>`))]);
+
+/* 13–14 会場モード（11-29 午重做：「現場」= 此刻在会场需要的一切；不用表格） */
+const TL = [['18:30', '受付', 30], ['19:00', '開会', 15], ['19:15', '登壇', 30], ['19:45', 'Round 1', 40], ['20:25', 'Round 2', 35], ['21:00', 'フリー交流', 30]];
+const LIVE = (now, pct, x, r, met, round) => `<div class="card ev2v-live">
+  <div class="ev2v-top"><img src="${PX(31558042)}" alt=""><div class="m"><b>日中創業交流会 Vol.5 · 東京</b><span>勝どきビュータワー 2F ラウンジ · 受付済み 23人</span></div><span class="sp"></span>
+    <div class="ev2v-st"><div><span>人脈に追加</span><b class="num">${x}<small>人</small></b></div></div></div>
+  <div class="ev2v-tl">${TL.map(([t, l, w], i) => `<div style="flex:${w}" class="${i < now ? 'done' : i === now ? 'now' : ''}"><i>${i === now ? `<u style="width:${pct}%"></u>` : ''}</i><time>${t}</time><span>${l}${i === now ? ` · 残り ${round}分` : ''}</span></div>`).join('')}</div></div>`;
+const MATE = (a, n, c, k, tl, hook, act, ac = '') => ({ a, n, c, k, tl, hook, act, ac });
+const TABLE = (no, theme, round, time, mates, bnr = '') => `<div class="card">${ch(`あなたの席 · ${round}`, `<span>${time} · 主催者が決めた席</span>`)}${bnr}
+  <div class="ev2v-tbl"><div class="ev2v-rt"><div class="c"><span>テーブル</span><b class="num">${no}</b><small>${theme}</small></div>${mates.map((m, i) => `<span class="avM m ${m.ac} p${i}">${m.a}</span>`).join('')}</div>
+  <div class="ev2v-ml">${mates.filter((m) => m.ac !== 'self').map((m) => `<div class="ev2v-mr">${AV(m.a, 'm')}<div class="m"><div class="r1"><b>${m.n}</b>${tag(m.k, m.tl)}</div><span>${m.c}</span><p>${I('msg')}${m.hook}</p></div>${m.act}</div>`).join('')}</div></div></div>`;
+const REQ = ADD5;
+const DONE = ADDED5;
+const NEXT = `<div class="card"><div class="ch"><b>次に話す人</b><span>申込内容から · 8人</span><span class="sp"></span>${see('おすすめをすべて見る')}</div>
+  <div class="ev2v-nx">${[['張', '張 雨涵', 'ハルモニア · CEO', 'goal', '起業家', 'シリーズA 調達済み。採用の進め方を聞きたいと申込に書いています', 'テーブル 5 · Round 2 で隣のテーブル'], ['伊', '伊藤 直子', '東都ベンチャーズ · パートナー', 'goal', '投資家', 'SaaS・製造業 DX に投資。あなたのプラン「VC・投資家」に当てはまります', 'テーブル 7 · Round 2 で同席'], ['佐', '佐藤 健', 'ブルーム証券 · 法人営業', 'plain', '知り合い', '前回 10/14 にメール。そのあと返信が止まっています', 'テーブル 2'], ['劉', '劉 洋', '深圳ハードウェア · 日本代表', 'goal', '起業家', '日本法人を立ち上げたばかり。物流の相談先を探しています', 'テーブル 6']].map(([a, n, c, k, tl, w, where]) => `<div class="ev2v-nt"><div class="h">${AV(a, 'm')}<div class="m"><b>${n}</b><span>${c}</span></div>${tag(k, tl)}</div><p>${w}</p><div class="f">${I('pin')}<span>${where}</span><span class="sp"></span>${tl === '知り合い' ? IN5 : REQ}</div></div>`).join('')}</div>${CARRY5}</div>`;
+const WANT = (rows) => `<div class="card">${ch('会いたい人', `<span class="num">${rows.filter((r) => r[3] === 'ok').length} / 6</span>`)}
+  <div class="ev2v-st2"><i style="width:${rows.filter((r) => r[3] === 'ok').length / 6 * 100}%"></i></div>
+  ${rows.map(([a, n, s, k]) => `<div class="ev2v-wr ${k}">${AV(a, 'xs')}<b>${n}</b><span class="sp"></span><span class="s">${k === 'ok' ? I('check') : ''}${s}</span></div>`).join('')}
+  <p class="ev2-note">会う準備で選んだ人 · 受付していない人は会場にいない可能性があります</p></div>`;
+const WANT1 = [['陳', '陳 思遠', '人脈に追加済み', 'ok'], ['王', '王 磊', '人脈にいます · 同じ席', 'ok'], ['伊', '伊藤 直子', 'Round 2 で同席', ''], ['張', '張 雨涵', 'テーブル 5', ''], ['小', '小林 誠', 'テーブル 9', ''], ['周', '周 婷', '受付前', 'off']];
+const VHEAD = (sub) => back('日中創業交流会 Vol.5') + ph('会場モード', sub);
+const VT = (on) => `<div class="ptabs"><span class="seg3">${[['現場'], ['おすすめ', 8], ['参加者', 48], ['予定']].map(([l, n], i) => `<span class="${i === on ? 'on' : ''}">${l}${n ? ` <i>${n}</i>` : ''}</span>`).join('')}</span><span class="sp"></span><span class="btn3">${I('x')}会場モードを終える</span></div>`;
+const MATES1 = [MATE('林', '林 美和', '不動産ファンド · VP', 'goal', '投資家', '話のきっかけ：不動産テックへの投資を増やしたいと申込に記入', REQ), MATE('王', '王 磊', '華信キャピタル · アソシエイト', 'plain', '知り合い', '話のきっかけ：6/21 の第4回以来。シリーズA の進み具合', IN5), MATE('張', '張 雨涵', 'ハルモニア · CEO', 'goal', '起業家', '話のきっかけ：エンジニア採用の進め方を聞きたい', REQ), MATE('中', '中村 拓也', '', '', '', '', '', 'self')];
+const VENUE1 = PAGE2(VHEAD('19:53 · ラウンド 1 / 2') + VT(0) + LIVE(3, 20, 1, 0, 0, 32) + `<div class="ev2-gap s"></div>` + GRID(TABLE(3, 'テーマ「資金調達」', 'Round 1', '19:45–20:25', MATES1) + NEXT, WANT(WANT1)));
+B.push(['会場モード · 現場（Round 1）', '入口：受付后自动进入（イベント詳細 当日「会場モード」；首页没有当天卡片，不另设入口）。上 = 今夜进度条（封面 + 场地 + 数字 + 时间轴，当前段按剩余时间填充）；左 = あなたの席（圆桌示意同席者 + 每人一条「話のきっかけ」= 申込内容）+ 次に話す人（卡片，不用表格）；右 = 会いたい人 2/6（会う準備で选的人，现在在哪桌）。11-29 新流程 E4：删掉「名刺交換の申請」卡与所有「交換を申請 / 承認して交換」，每人行内 XS「人脈に追加」→ 加后「✓ 人脈に追加済み」（已是知り合い =「✓ 人脈にいます」）；不需要对方同意、对方不收到通知，次に話す人 卡脚一句写清只带对方公开的项；上方数字只留「人脈に追加」（去掉 交換 / 申請）', VENUE1]);
+
+const MATES2 = [MATE('陳', '陳 思遠', '越境 EC · 創業者', 'goal', '起業家', '話のきっかけ：日本の倉庫選び。Round 2 から同席', `<span class="ev5-acts"><span class="mk2 add">${I('plus')}新しく</span>${ADDED5}</span>`), MATE('伊', '伊藤 直子', '東都ベンチャーズ · パートナー', 'goal', '投資家', '話のきっかけ：SaaS・製造業 DX への投資方針', `<span class="ev5-acts"><span class="mk2 add">${I('plus')}新しく</span>${ADDED5}</span>`), MATE('林', '林 美和', 'Round 1 から同じ席', 'goal', '投資家', '話のきっかけ：Round 1 の続き · 不動産テック', REQ), MATE('中', '中村 拓也', '', '', '', '', '', 'self')];
+B.push(['会場モード · Round 2 テーブル替え', '入口：Round 2 开始时自动切换（无控件）。Round 2 开始时主催的席自动生效：席卡顶部横幅「テーブルが変わりました」，新同席者行尾「新しく」；时间轴走到 Round 2。11-29 新流程 E4：行尾 =「新しく」+ 人脈 状态（去掉交換）；加进人脈后出 Toast「人脈に追加しました」（对方不收到通知）；数字只留「人脈に追加」', PAGE2(VHEAD('20:31 · ラウンド 2 / 2') + VT(0) + LIVE(4, 18, 2, 0, 0, 29) + `<div class="ev2-gap s"></div>` + GRID(TABLE(7, 'テーマ「日本進出」', 'Round 2', '20:25–21:00', MATES2, `<div class="bnr" style="margin-bottom:14px">${I('refresh')}<span>テーブルが 3 → 7 に変わりました · 新しく同席：陳 思遠、伊藤 直子</span></div>`) + NEXT, WANT([['陳', '陳 思遠', '人脈に追加済み · 同じ席', 'ok'], ['王', '王 磊', '人脈にいます', 'ok'], ['伊', '伊藤 直子', '人脈に追加済み · 同じ席', 'ok'], ['張', '張 雨涵', 'テーブル 5', ''], ['小', '小林 誠', 'テーブル 9', ''], ['周', '周 婷', '受付前', 'off']]))) + `<div class="tst">${I('check')}伊藤 直子さんを人脈に追加しました<span class="ta2">見る</span></div>`]);
+
+B[RPT_I] = RPT5();
+
+/* 11-29 新流程 E1 · 当日参加（開始後に申し込んだ人） */
+const MATES_L = [MATE('高', '高橋 誠', 'M&A アドバイザー', 'plain', 'その他', '話のきっかけ：事業承継・M&A の相談に乗っています', ADD5), MATE('清', '清水 玲奈', '日新商事 · 新規事業', 'goal', '事業会社', '話のきっかけ：中国市場との協業先を探していると申込に記入', ADD5), MATE('山', '山本 彩', 'グロース会計事務所 · 税理士', 'plain', 'その他', '話のきっかけ：外資の会社設立と税務', ADD5), MATE('岡', '岡田 遥', '', '', '', '', '', 'self')];
+const RECS_L = [
+  ['伊', '伊藤 直子', '東都ベンチャーズ · パートナー', 'goal', '投資家', '「投資家と話したい」という申込内容に合います', 'SaaS・製造業 DX への投資方針', 'テーブル 7', ADD5],
+  ['劉', '劉 洋', '深圳ハードウェア · 日本代表', 'goal', '起業家', 'あなたと同じく、中国から日本に進出したばかりです', '日本法人の立ち上げ', 'テーブル 6', ADD5],
+];
+B.push(['会場モード · 当日参加（開始後に申し込んだ人）', '入口：会場の QR / イベント詳細（開催中）›「参加登録」→ 申し込むと参加確定，直接进入会場モード。11-29 新流程 E1：开始后报名的人，一报名就出现在主催 受付 / マッチング 的「新しく来た人」，主催一键放进有空位的桌；本人这里立刻看到横幅「テーブル 4 に入りました」+ 同席の人（話のきっかけ）+ おすすめの人与对方所在桌。E2：单独入席、单独给推荐，不打乱已公开的结果；主催再挪人这里自动更新。E3：签到仍是受付 QR（右栏）。E4：行内「人脈に追加」。手法：沿用 現場 版式（今夜进度条 + 圆桌示意 + 推荐卡）；右栏 受付 QR + このあと', PAGE2(VHEAD('20:05 · ラウンド 1 / 2') + VT(0) + LIVE(3, 50, 0, 0, 0, 20) + `<div class="ev2-gap s"></div>` + GRID(TABLE(4, 'テーマ「協業・提携」', 'Round 1', '19:45–20:25', MATES_L, `<div class="bnr" style="margin-bottom:14px">${I('check')}<span>テーブル 4 に入りました · 主催者が空いている席に入れました</span></div>`) + `<div class="card"><div class="ch"><b>おすすめの人</b><span>申込内容から</span><span class="sp"></span>${see('すべて見る')}</div><div class="ev2v-nx">${RECS_L.map(RC5).join('')}</div>${CARRY5}</div>`,
+  `<div class="card">${ch('受付 QR')}<div class="ev2-qrw">${QR()}<div class="m"><b>受付で見せてください</b><div class="ev2-big"><small>受付番号</small><b class="xl">49</b></div></div></div></div>
+   <div class="card">${ch('このあと')}${kv('20:25', '<b>Round 2</b>', '<small>席は主催者が決めます</small>')}<p class="ev2-note">${I('refresh')} 席が決まると、ここに出ます</p></div>`))]);
+
+/* 15 面談を提案 */
+const slot = (d, on) => `<div class="ocard ${on ? 'on' : ''}">${I('calendar')}<div><b>${d}</b><span>30分 · オンライン</span></div></div>`;
+B.push(['会場モード · 面談を提案（弹窗）', '入口：会場モード › 会いたい人 · 人脈に追加済みの行「面談を提案する」（产品 App VenuePage 参加者詳細里的 vProposeMeet；Web 补画在行内 XS）。选 3 个候补 → 只生成草稿（Orbit 内 / 邮件草稿），不发送。手法：弹窗顶部对象预览（头像 + 名字 + 人脈状态）。11-29 新流程 E4：出现条件从「交換済み」改为「人脈に追加済み」', VENUE1.replace('<b>陳 思遠</b><span class="sp"></span>', '<b>陳 思遠</b><span class="sp"></span><span class="btn3 xs">面談を提案する</span>') + `<div class="ovl"><div class="mdl"><div class="mh"><div class="t"><b>面談を提案</b><span>日時の候補を 3つ選びます · 30分</span></div><span class="ib3 xs">${I('x')}</span></div>
+  <div class="mb">${obP('陳', '陳 思遠', '越境 EC · 創業者 · 今日 人脈に追加')}<div class="ev2-slots">${slot('12/9（火）10:00–10:30', 1)}${slot('12/10（水）14:00–14:30', 1)}${slot('12/11（木）16:00–16:30', 1)}${slot('12/12（金）11:00–11:30', 0)}</div>
+  <div class="ev2-acts l"><span class="btn3 xs">${I('left')}前の日</span><span class="btn3 xs">次の日${I('right')}</span></div></div>
+  <div class="mf"><span class="nt">${I('lock')}Orbit 利用中 · いまは下書きだけつくれます</span><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">下書きをつくる</span></div></div></div>`]);
+
+/* 16 会場モードは App で */
+B.push(['会場モード · Web で開いたとき', '入口：Web 首次打开会場モード时自动出现。提示 App 更好用，可以继续用 Web（不拦人）。手法：弹窗顶部对象预览（封面 + 活动名）', VENUE1 + `<div class="ovl"><div class="mdl s"><div class="mh"><div class="t"><b>会場モードは App で</b><span>受付・おすすめ・参加者・グループは、App でいちばん使いやすく動きます</span></div><span class="ib3 xs">${I('x')}</span></div>
+  <div class="mb">${obE(PX(29241211), '日中創業交流会 Vol.5 · 東京', '今日 18:30 · 勝どきビュータワー 2F')}<div class="ev2-qrw">${QR()}<div class="m"><b>スマホで読み取る</b><span>App が入っていれば会場モードが開きます</span></div></div></div>
+  <div class="mf"><span class="sp"></span><span class="btn3">このまま Web で続ける</span><span class="btn3 p">App を開く</span></div></div></div>`]);
+
+/* 会後 共用 */
+const AFTER_H = (sub) => back('日中創業交流会 Vol.5') + ph('今日のふりかえり', sub);
+const nsRow = ([a, n, c], s, on = true) => `<div class="${on ? '' : 'off'}"><span class="opt cb ${on ? 'on' : ''}"><i>${on ? I('check') : ''}</i></span><div class="nm">${AV(a)}<div><b>${n}</b><span>${c}</span></div></div><span class="c ${s[0] ? 'k' : ''}">${s[0] || '<span class="btn3 xs">下書きを作成</span>'}</span><span class="c k">${s[1]}</span><span class="c">${s[2]}</span></div>`;
+const EVCARD4 = `<div class="card">${ch('イベント', see('詳細'))}${obE(PX(29241211), '日中創業交流会 Vol.5', '12/6（土）· 参加者 48名')}</div>`;
+const SUM4 = (met, added, drf) => `<div class="card"><div class="ev4-sum"><div>${kv4('同席した人', `${met}<small>人</small>`)}</div><div>${kv4('人脈に追加', `${added}<small>人</small>`)}</div><div>${kv4('お礼の下書き', `${drf}<small>件</small>`)}</div></div></div>`;
+/* 会った人 = 同じテーブルだった人（Round ごと）；每人 人脈 状态 */
+const MET5 = `<div class="card">${ch('会った人', '<span>同じテーブルだった人</span>')}<div class="ev5-met">
+  <div><div class="ev5-rh"><span class="ev5-tno">3</span><div><b>Round 1 · テーブル 3</b><span>テーマ「資金調達」</span></div></div>${pr('林', '林 美和', '不動産ファンド · VP', ADDED5)}${pr('王', '王 磊', '華信キャピタル', IN5)}${pr('張', '張 雨涵', 'ハルモニア · CEO', ADD5)}</div>
+  <div><div class="ev5-rh"><span class="ev5-tno">7</span><div><b>Round 2 · テーブル 7</b><span>テーマ「日本進出」· 林 美和 も同席</span></div></div>${pr('陳', '陳 思遠', '越境 EC · 創業者', ADDED5)}${pr('伊', '伊藤 直子', '東都ベンチャーズ', ADDED5)}</div></div></div>`;
+const BULK5 = (n = 48) => `<div class="card">${HD4('まとめて人脈に追加', 'まだ人脈にいない参加者を、一度に入れられます')}<div class="ev2-gap s"></div>${CHIPS5}<p class="ev2-note">相手の同意はいらず、通知もされません</p><div class="ev2-acts"><span class="btn3">参加者 ${n} 名をまとめて人脈に追加</span></div></div>`;
+const NS_H = `<div class="h"><span></span><span>人&#8203;</span><span>お礼の下書き</span><span>フォロー日</span><span>プランに紐づけ</span></div>`;
+
+/* 17 会後 · 空 */
+B.push(['会後 · ふりかえり（空）', '入口：会場モード ›「会場モードを終える」/ イベント詳細（終了）›「ふりかえり」。还没把任何人加进人脈：一句 + 一个主入口（参加者一覧から選ぶ）+ 三种补记方式；右栏「まとめて人脈に追加」。11-29 新流程 E4 / E5：空的判断从「没有交换记录」改为「人脈に追加した人 0」。手法：空状态下面放 2 行淡色「サンプル」示例行（次の一手 表同形）；右栏活动封面预览', PAGE2(AFTER_H('12/6（土）21:30 終了')) .replace('</section>', GRID(
+  `<div class="card ev2-empty s"><div class="none2">${I('users')}<b>会った人を人脈に入れて、次の一手につなげましょう</b><span>今日はまだ誰も人脈に追加していません。参加者一覧から選ぶか、まとめて追加できます</span><span class="btn3 p">参加者一覧から選ぶ</span></div>
+     <div class="ev4-smph">${tag('plain', 'サンプル')}記録するとこう並びます</div>
+     <div class="ev2-ns ev4-smp">${NS_H}<div><span class="opt cb on"><i>${I('check')}</i></span><div class="nm">${AV('清')}<div><b>清水 玲奈</b><span>日新商事 · 新規事業</span></div></div><span class="c k">作成済み · お礼</span><span class="c k">12/9（火）</span><span class="c">Step 2 · 協業先</span></div><div><span class="opt cb on"><i>${I('check')}</i></span><div class="nm">${AV('王')}<div><b>王 磊</b><span>華信キャピタル</span></div></div><span class="c k">作成済み · お礼</span><span class="c k">12/10（水）</span><span class="c">—</span></div></div></div>
+   <div class="card addrow">
+     <div class="ad"><span class="ai">${I('scan')}</span><div class="m"><b>もらった名刺をスキャン</b><span>スマホで撮影 → ここに反映</span></div></div>
+     <div class="ad"><span class="ai">${I('image')}</span><div class="m"><b>名刺画像をまとめてドロップ</b><span>最大 100枚</span></div></div>
+     <div class="ad"><span class="ai">${I('mic')}</span><div class="m"><b>音声メモから</b><span>話した内容を一言で</span></div></div></div>`,
+  BULK5() + EVCARD4 + `<div class="card">${ch('音声メモ')}<p class="ev2-note">音声はあなたの声だけを短く記録し、文字にします（会場の録音はしません）</p></div>`) + '</section>')]);
+
+/* 18 会後 · 少量 */
+const AFTER_FEW = PAGE2(AFTER_H('12/6（土）21:30 終了') + GRID(
+  SUM4(5, 3, 2) + MET5 + `
+   <div class="card ev5-aic"><div class="att"><div class="ah">${I('sparkle')}<b>今日のまとめ</b><span class="n">AI 下書き · 編集できます</span><span class="sp"></span><span class="btn3 xs">${I('pen')}編集</span></div>
+     <div class="ab drf2"><p>同じテーブルの投資家 2名（林さん・伊藤さん）と話せました。伊藤さんとは 12/10 の面談候補を出しています。陳さんとは物流の話で意気投合、資料を送る約束をしました。</p></div>
+     <div class="af"><span class="nt">${I('note')}根拠：席の記録 · 会場のメモ 2件</span></div></div></div>
+   <div class="card">${ch('次の一手', '<span>✓ の行だけ確定します</span>')}
+     <div class="ev2-ns">${NS_H}${nsRow(['陳', '陳 思遠', '越境 EC · 創業者'], ['作成済み · 資料の送付', '12/9（火）', 'Step 2 · 協業先'])}${nsRow(['伊', '伊藤 直子', '東都ベンチャーズ'], ['作成済み · 面談の候補', '12/10（水）', 'Step 3 · 投資家リスト'])}${nsRow(['林', '林 美和', '不動産ファンド · VP'], ['', '12/12（金）', '—'], false)}</div>
+     <div class="ev2-acts"><span class="nt">送信はしません · 送信はあなたが行います</span><span class="sp"></span><span class="btn3">あとで</span><span class="btn3 p">2名分を確定する</span></div></div>`,
+  BULK5() + `<div class="card">${ch('名刺・メモから追加')}${rel('scan', 'もらった名刺をスキャン', 'スマホで撮影 → ここに反映').replace(/<\/div>$/, '<span class="btn3 xs">スキャン</span></div>')}${rel('mic', '音声メモから', '話した内容を一言で').replace(/<\/div>$/, '<span class="btn3 xs">録音</span></div>')}<p class="ev2-note">音声はあなたの声だけを短く記録し、文字にします（会場の録音はしません）</p></div>
+   ` + EVCARD4));
+B.push(['会後 · ふりかえり（少量 · 3人）', '入口：同上（参加イベント 過去 行「ふりかえり」也到这里）。AI 只做草稿：お礼 / フォロー日 / プランに紐づけ；勾选的行才确定（确定后进 Task）。11-29 新流程 E5 后半 + E4：見了谁 =「会った人」按 Round / テーブル 列同席的人，每人 XS「人脈に追加」/「✓ 人脈に追加済み」/「✓ 人脈にいます」；右栏「まとめて人脈に追加」卡写清带入 / 不带入的项 + 按钮「参加者 48 名をまとめて人脈に追加」；值得跟进的人 = 次の一手（お礼の下書き）；数字条去掉 交換 / 会いたい人，改为 同席した人 / 人脈に追加/ お礼の下書き。手法：卡片分主次（左 = 数字条 + 会った人 + 今日のまとめ + 次の一手，右 = まとめて追加 + 补记 + 活动封面预览）', AFTER_FEW]);
+
+/* 11-29 新流程 E4 · 参加者をまとめて人脈に追加（確認） */
+B.push(['参加者をまとめて人脈に追加 · 確認ダイアログ', '入口：ふりかえり › まとめて人脈に追加「参加者 48 名をまとめて人脈に追加」（参加者一覧 / 今日のレポート 页头「参加者をまとめて人脈に追加」同一弹窗，人数按当时计算）。11-29 新流程 E4：列出会加入的人数（已在人脈的不重复加：48 = 新しく追加 43 + すでに人脈 5）、会带入 / 不带入的项、对方不会收到通知、也不需要对方同意；推荐按钮在最右。手法：弹窗顶部对象预览（封面 + 活动名 + 参加者数）+ 構成条（新しく追加 / すでに人脈）+ 头像叠', AFTER_FEW + `<div class="ovl"><div class="mdl"><div class="mh"><div class="t"><b>参加者をまとめて人脈に追加</b><span>相手の同意はいりません · 相手には通知されません</span></div><span class="ib3 xs">${I('x')}</span></div>
+  <div class="mb">${obE(PX(29241211), '日中創業交流会 Vol.5 · 東京', '12/6（土）· 参加者 48名')}
+    <div class="ev3-mix ev5-mix"><i class="a1" style="flex:43"></i><i class="a4" style="flex:5"></i></div>
+    <div class="ev3-lg"><div><i class="a1"></i>新しく追加<b class="num">43</b></div><div><i class="a4"></i>すでに人脈にいる<b class="num">5</b></div><span class="src">王 磊・佐藤 健・今日追加した 3名</span></div>
+    <div class="ev5-who">${avs(['張', '劉', '高', '清', '山'])}<span>張 雨涵・劉 洋・高橋 誠・清水 玲奈・山本 彩 ほか</span></div>
+    <div class="sect">どの項目が入るか</div>${CHIPS5}</div>
+  <div class="mf"><span class="nt">人脈からはいつでも外せます</span><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">人脈に追加する</span></div></div></div>`]);
+
+/* 19 会後 · 大量 */
+const MANY = [['陳', '陳 思遠', '越境 EC · 創業者'], ['伊', '伊藤 直子', '東都ベンチャーズ'], ['林', '林 美和', '不動産ファンド · VP'], ['張', '張 雨涵', 'ハルモニア · CEO'], ['王', '王 磊', '華信キャピタル'], ['劉', '劉 洋', '深圳ハードウェア'], ['清', '清水 玲奈', '日新商事 · 新規事業'], ['山', '山本 彩', 'グロース会計事務所']];
+const MANYS = [['作成済み · 資料の送付', '12/9（火）', 'Step 2 · 協業先'], ['作成済み · 面談の候補', '12/10（水）', 'Step 3 · 投資家リスト'], ['作成済み · お礼', '12/10（水）', 'Step 3 · 投資家リスト'], ['作成済み · 採用の相談', '12/11（木）', '—'], ['作成済み · お礼', '12/11（木）', 'Step 3 · 投資家リスト'], ['', '12/12（金）', '—'], ['', '12/12（金）', '—'], ['', '12/15（月）', '—']];
+B.push(['会後 · ふりかえり（大量 · 24人）', '入口：同上。人多时（例：まとめて追加で 24 人を人脈に入れた）：次の一手表 卡内滚动 + 翻页 + 搜索；默认只勾 AI 有依据的行。11-29 新流程 E4 / E5：数字条改为 同席した人 / 人脈に追加/ お礼の下書き，不再有交換数。手法：顶部数字条 + 人脈に追加 小条；长表 = 搜索 + 筛选（すべて / ✓ / 未作成）+ 翻页；右栏活动封面预览', PAGE2(AFTER_H('12/6（土）21:30 終了') + GRID(
+  SUM4(7, 24, 5) + `
+   <div class="card">${ch('次の一手', '<span>✓ の行だけ確定します</span>')}
+     <div class="tb ev2-tb"><span class="lsrch">${I('search')}名前・会社で検索</span><span class="sp"></span><span class="srcs"><span class="on">すべて 24</span><span>✓ 5</span><span>未作成 19</span></span></div>
+     <div class="ev2-ns">${NS_H}${MANY.map((p, i) => nsRow(p, MANYS[i], i < 5)).join('')}</div>
+     <div class="pager"><span class="pcnt"><b class="num">1–8</b> / 24 名</span><span class="sp"></span><span class="pg"><span class="nav">${I('left')}</span><span class="on">1</span><span>2</span><span>3</span><span class="nav">${I('right')}</span></span></div>
+     <div class="ev2-acts"><span class="nt">送信はしません · 送信はあなたが行います</span><span class="sp"></span><span class="btn3">あとで</span><span class="btn3 p">5名分を確定する</span></div></div>`,
+  `<div class="card ev5-aic"><div class="att"><div class="ah">${I('sparkle')}<b>今日のまとめ</b><span class="n">AI 下書き</span></div><div class="ab drf2"><p>陳さんとは物流、伊藤さんとはシリーズA の話が中心でした。</p></div><div class="af"><span class="nt">${I('note')}根拠：席の記録 · 会場のメモ</span><span class="sp"></span><span class="btn3 xs">${I('pen')}編集</span></div></div></div>
+   ` + EVCARD4))]);
+
+/* 20 お礼の下書き */
+B.push(['お礼の下書き · 抽屉', '入口：ふりかえり › 次の一手 行「作成済み · …」（未作成 =「下書きを作成」）。只给 复制 / 用邮件 App 打开，Orbit 不发送。手法：抽屉顶部对象预览（头像 + 名字 + 人脈に追加した日）；正文下写「根拠」。11-29 新流程 E5：值得跟进的人的お礼の下書き；对象预览「名刺交換」改为「人脈に追加」', AFTER_FEW + `<div class="ovl right"><div class="drw"><div class="mh"><div class="t"><b>お礼の下書き</b><span>AI 下書き · 編集できます</span></div><span class="ib3 xs">${I('x')}</span></div>
+  <div class="mb">${obP('陳', '陳 思遠', '越境 EC · 創業者 · 12/6 に人脈に追加')}<div class="fld"><label>宛先</label><div class="inp">${I('mail')}chen.siyuan@example.com</div></div>
+  <div class="fld"><label>件名</label><div class="inp">昨日はありがとうございました（日中創業交流会 Vol.5）</div></div>
+  <div class="fld"><label>本文</label><div class="ev2-draft">陳さん
+
+昨日はテーブル 7 でご一緒できてうれしかったです。Lineup の中村です。
+お話しした、日本の倉庫選びのチェックリストをお送りします。
+
+物流パートナーの件、もしよければ来週 30分ほどお話しできませんか。
+候補：12/9（火）10:00 / 12/10（水）14:00
+
+中村 拓也</div></div>
+  <p class="ev2-note">${I('note')} 根拠：会場のメモ「倉庫選び · 資料を送る」· Round 2 テーブル 7</p></div>
+  <div class="mf"><span class="nt">送信はしません</span><span class="sp"></span><span class="btn3">コピー</span><span class="btn3 p">メールアプリで開く</span></div></div></div>`]);
+
+/* 21 详情 · 終了 */
+const FACTS4 = `<div class="ev2-facts"><div>${I('calendar')}6/21（土）18:30–21:30</div><div>${I('pin')}勝どきビュータワー 2F ラウンジ</div><div>${I('ticket')}¥3,000</div><div>${I('users')}参加 41名</div></div>`;
+const AG4 = [['18:30', '受付・名刺交換', ''], ['19:00', '登壇：中日の資金調達の違い', ''], ['19:40', 'テーブルトーク Round 1', ''], ['20:20', 'テーブルトーク Round 2', ''], ['21:30', '終了', '']];
+B.push(['イベント詳細 · 終了（参加した人）', '入口：イベント › 探す「開催済み」/「開催済みをすべて見る」› 卡片。状态只在封面「終了」；右栏换成「参加した」+ 会場の記録 / ふりかえり；主催卡带「次回」。没参加的人：右栏没有参加卡，只有主催卡的「次回」。手法：头卡（灰封面 + 数字条 = 会った人 头像叠 / 面談 / 次の一手 2/3 小进度）+ 会った人卡（3 人一行一人）。11-29 新流程 E4：会った人 = 同席した人，行尾「✓ 人脈にいます」（原「名刺交換」删除）', PAGE2(back('イベント') + HERO4({ cv: PX(19020778), m: '6', d: '21', t: '第4回 中日创业交流会', badge: '終了', past: 'past', fx: [['calendar', '6/21（土）18:30–21:30'], ['pin', '勝どきビュータワー 2F ラウンジ'], ['ticket', '¥3,000'], ['users', '参加 41名']], kpi: [KPI4('会った人', `<b class="num">3<small>人</small></b>${avs(['王', '高', '清'])}`), KPI4('面談', '<b class="num">0<small>件</small></b>'), KPI4('次の一手', `<b class="num">2<small>/ 3 確定</small></b>${dots(3, 2)}`)] }) + GRID(
+  `<div class="card">${ch('紹介')}<div class="ev2-md"><b class="h">第4回｜中日の資金調達、何が違う？</b><p>中国と日本で資金調達を経験した起業家・投資家が、テーブルごとに実例を持ち寄る回です。登壇 1 本とテーブルトーク 2 ラウンド。</p><p>参加対象：起業家、投資家、事業会社の新規事業担当。</p></div></div>
+   <div class="card">${ch('アジェンダ', '<span>18:30–21:30</span>')}${agenda(AG4, -1, 9)}</div>
+   <div class="card">${ch('会った人', see('参加者を見る'))}${pr('王', '王 磊', '華信キャピタル · アソシエイト · テーブル 2', IN5)}${pr('高', '高橋 誠', 'M&A アドバイザー · テーブル 2', IN5)}${pr('清', '清水 玲奈', '日新商事 · 新規事業 · テーブル 5', IN5)}</div>`,
+  `<div class="card">${ch('参加')}<div class="ev2-sts">${tag('offer', '参加した')}<span>6/21（土）· 受付番号 17</span></div><div class="ev2-acts"><span class="btnS">会場の記録</span><span class="btnP">ふりかえり</span></div></div>`
+  + HOSTCARD(kv('次回', '<b>12/6（土）</b>Vol.5', '<small>申込受付中</small>'), [['5/24', '第3回 中日创业交流会', 36], ['4/25', '第2回 中日创业交流会', 33]])))]);
+
+/* 22 详情 · 読み込み中 */
+B.push(['イベント詳細 · 読み込み中', '入口：打开任何イベント詳細时（加载态）。骨架 = 最终框架（头卡 = 封面 + 名称 + 事实 + 数字条 / 三张卡 / 右栏两张卡）同位置同高，内容到了不跳。手法：保持简单，只让骨架与新头卡同形', PAGE2(back('イベント') + `<div class="card ev3-hero"><span class="bone ev4-bcv"></span><div class="ev3-hm"><div class="ev4-bones"><span class="bone h22 w60"></span><span class="bone w30"></span><span class="bone w60"></span><span class="bone w40"></span></div><div class="ev4-bk"><span class="bone"></span><span class="bone"></span><span class="bone"></span><span class="bone"></span></div></div></div>` + GRID(
+  `<div class="card"><div class="ev2-bones"><span class="bone t"></span><span class="bone"></span><span class="bone w80"></span><span class="bone w60"></span></div></div><div class="card"><div class="ev2-bones"><span class="bone t"></span><span class="bone w80"></span><span class="bone w80"></span><span class="bone w60"></span><span class="bone w40"></span></div></div>`,
+  `<div class="card"><div class="ev2-bones"><span class="bone t"></span><span class="bone"></span><span class="bone w60"></span></div></div><div class="card"><div class="ev2-bones"><span class="bone t"></span><span class="bone w80"></span><span class="bone w80"></span></div></div>`))]);
+
+/* 23 详情 · 見つかりません */
+B.push(['イベント詳細 · 見つかりません', '入口：打开失效链接时。链接失效 / 主催删除 / 没权限：一句 + 回到「これからのイベント」。手法：出错保持简单（一句 + 一个出口），不加图形', PAGE2(back('イベント') + `<div class="card ev2-empty"><div class="none2">${I('calendar')}<b>このイベントは見つかりません</b><span>リンクが古いか、主催者が公開をやめた可能性があります</span><span class="btn3 p">これからのイベント</span></div></div>`)]);
+
+/* 24 参加イベント（少量） */
+const GROW = (m, d, t, w, k, tl, mm, meta, act, past = '') => `<div class="crow"><div class="nm">${dts(m, d, past)}<div style="min-width:0"><b>${t}</b><span>${w}</span></div></div><div class="pt">${tag(k, tl)}<span class="mm">${mm}</span></div>${meta}<span class="act">${act}</span></div>`;
+B.push(['参加イベント（一级页签 · 少量）', '入口：イベント › 页签「参加イベント」。これから / 過去 两组，同一个 ListRow；行尾动作 = 这场现在该做的事。手法：长列表按 これから / 過去 分组；第三列 = 行内头像叠（知り合い / 会った人），准备进度只在右栏「参加予定」卡出现一次。11-29 新流程 E2：行内与右栏待办改为「席は開始 1 時間前に公開」', S + `<section class="main3" style="--rcol:340px">${EVHEAD('g', `<div class="tb"><span class="lsrch">${I('search')}イベント名・主催で検索<kbd>/</kbd></span></div>`)}<div class="grid"><div class="col">
+  <div class="card listcard ev2-l"><div class="thead"><span>イベント</span><span>状態</span><span>人&#8203;</span><span></span></div>
+    <div class="lbody"><div class="grp3">これから · 1</div>
+    ${GROW('12', '6', '日中創業交流会 Vol.5', '12/6（土）18:30 · 勝どき · あと 7 日', 'offer', '参加確定', '席は開始 1 時間前に公開', `<span class="ev4-mt">${avs(['王', '佐'])}知り合い 2</span>`, '<span class="btn3 xs">会う準備</span>')}
+    <div class="grp3">過去 · 2</div>
+    ${GROW('6', '21', '第4回 中日创业交流会', '6/21（土）· 勝どき', 'plain', '参加した', '次の一手 2 / 3', `<span class="ev4-mt">${avs(['王', '高', '清'])}会った人 3</span>`, '<span class="btn3 xs">ふりかえり</span>', 'past')}
+    ${GROW('5', '24', '第3回 中日创业交流会', '5/24（日）· 銀座', 'plain', '参加した', '次の一手 確定済み', `<span class="ev4-mt">${avs(['伊', '佐'])}会った人 2</span>`, '<span class="btn3 xs">ふりかえり</span>', 'past')}</div></div>
+  </div><div class="col">${PREPCARD}${CODECARD}</div></div></section>`]);
+
+/* 25 参加イベント · 空 */
+B.push(['参加イベント · 空（新用户）', '入口：同上（还没报名过）。一句 + 一个真实下一步「探す」；右栏给 参加コード 与 URL で評価 两条别的路。手法：空状态下 2 行淡色「サンプル」示例行（同一个 ListRow）。11-29 新流程 E2：示例行「席は開始 1 時間前に公開」', S + `<section class="main3" style="--rcol:340px">${EVHEAD('g', '', true)}<div class="grid"><div class="col">
+  <div class="card ev2-empty"><div class="none2">${I('calendar')}<b>これからの参加予定はありません</b><span>まだ参加したイベントはありません</span><span class="btn3 p">探す</span></div>
+    <div class="ev4-smph">${tag('plain', 'サンプル')}参加するとこう並びます</div>
+    <div class="listcard ev2-l ev4-smp"><div class="lbody">${GROW('1', '15', 'イベント名', '日時 · 場所', 'offer', '参加確定', '席は開始 1 時間前に公開', `<span class="ev4-mt">${mosaic(2)}知り合い</span>`, '')}${GROW('11', '2', 'イベント名', '日時 · 場所', 'plain', '参加した', '次の一手', `<span class="ev4-mt">${mosaic(3)}会った人</span>`, '', 'past')}</div></div></div>
+  </div><div class="col">${CODECARD}${ASSESSCARD}</div></div></section>`]);
+
+/* 26 参加コード 弹窗 */
+B.push(['参加コードを入力 · 弹窗', '入口：イベント › 参加イベント › 右栏 参加コード「入力する」。8 文字コード → 开对应活动的報名。手法：确认类小弹窗保持简单（输入前还没有对象，不放预览）', S + `<section class="main3" style="--rcol:340px">${EVHEAD('g', '', true)}<div class="grid"><div class="col"><div class="card ev2-empty"><div class="none2">${I('calendar')}<b>これからの参加予定はありません</b><span class="btn3 p">探す</span></div></div></div><div class="col">${CODECARD}</div></div></section>` + `<div class="ovl"><div class="mdl s"><div class="mh"><div class="t"><b>参加コードを入力</b><span>主催者から届いた 8文字のコード</span></div><span class="ib3 xs">${I('x')}</span></div>
+  <div class="mb"><div class="fld"><label>参加コード</label><div class="inp err">K7Q2 9M</div><span class="emsg">8桁のコードを入力してください</span></div></div>
+  <div class="mf"><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">開く</span></div></div></div>`]);
+
+/* 評価 共用 */
+const ASSESS_IN = (url = '', busy = false) => `<div class="card">${ch('このイベントで、誰に会える？')}
+  <div class="ev2-urlrow"><div class="inp ${url ? '' : 'ph'}">${I('link')}${url || 'https://'}</div><span class="btn3 p">${busy ? '読み取り中' : '調べる'}</span></div>
+  <div class="ev2-gap s"></div>
+  <div class="drop">${I('image')}<b>ポスター・チラシの画像をドロップ</b><span>または</span><span class="btn3">画像を選ぶ</span></div>
+  <div class="ev2-gap s"></div>
+  <div class="ev2-tiles"><div>${I('users')}<div><b>会いたい人</b><span>プランの人物タイプが来るか</span></div></div><div>${I('hand')}<div><b>知り合い</b><span>人脈から誰が参加するか</span></div></div><div>${I('wallet')}<div><b>予算・時間</b><span>上限や予定とぶつからないか</span></div></div></div></div>`;
+const CHECKED = (sel = 0) => `<div class="card listcard ev2-l n3"><div class="ch"><b>調べたイベント</b><span class="sp"></span><span>新しい順</span></div>
+  <div class="thead"><span>イベント</span><span>あなたに関係すること</span><span>読み取り元</span><span></span></div>
+  <div class="lbody">${[['12', '12', 'シリーズA 実務勉強会 #12', '12/12（金）19:00 · オンライン · ¥3,000', 'goal', '投資家', 'VC 2名（登壇）· テーマが近い', 'link', 'peatix.com', '11/27 に調べた'], ['12', '18', '製造業 DX カンファレンス 大阪', '12/18（木）· グランフロント大阪 · 無料', 'goal', 'テーマ', '製造業 DX 責任者 · 移動が長い', 'link', 'connpass.com', '11/24 に調べた'], ['12', '3', '丸の内スタートアップ朝会 #42', '12/3（水）8:00 · 丸の内 · ¥1,000', 'ask', '予定', '同じ時間に予定があります', 'image', 'ポスターから', '11/20 に調べた']].map(([m, d, t, w, k, tl, mm, mi, ml, md], i) => `<div class="crow ${i === sel ? 'ev2-on on' : ''}"><div class="nm">${dts(m, d)}<div style="min-width:0"><b>${t}</b><span>${w}</span></div></div><div class="pt">${tag(k, tl)}<span class="mm">${mm}</span></div>${NS.meta(NS.icon(mi), ml, md)}<span class="act"></span></div>`).join('')}</div></div>`;
+const ABAND = band4('これまでの評価', '<b>3</b> 件のうち 1 件は、あなたの予定とぶつかります', 'あなたのプランと予定に照らして読み取ります', `<div class="ev3-mix"><i class="a1" style="flex:2"></i><i class="a3" style="flex:1"></i></div><div class="ev3-lg"><div><i class="a1"></i>URL<b class="num">2</b></div><div><i class="a3"></i>ポスター<b class="num">1</b></div></div>`);
+const ASSESS = (rcol, url = '', busy = false) => S + `<section class="main3" style="--rcol:360px">${EVHEAD('a', `<div class="tb"><span class="lsrch">${I('search')}調べたイベントを検索<kbd>/</kbd></span></div>`)}<div class="grid"><div class="col">${ABAND}${ASSESS_IN(url, busy)}${CHECKED(busy ? -1 : 0)}</div><div class="col">${rcol}</div></div></section>`;
+
+/* 27 評価 · 結果 */
+B.push(['評価（一级页签 · 調べた結果）', '入口：イベント › 页签「評価」（探す 右栏 URL で評価「評価」同一页）。贴 URL / 拖海报 → 右栏出「調べた結果」，和详情同一张「あなたに関係すること」；読めなかった項目照实写；不打分。手法：页签开头摘要带（一句结论 + 读取来源分段条）；右栏结果卡同详情的「あなたに関係すること」', ASSESS(`<div class="card">${ch('調べた結果', see('元のページ'))}
+  <div class="ev2-src">${I('link')}peatix.com から読み取りました · 11/27</div>
+  <div class="ev2-pr">${dts('12', '12')}<div class="m"><b>シリーズA 実務勉強会 #12</b><span>スタートアップ CFO 会</span></div></div>
+  ${kv('日時', '12/12（金）19:00–21:00')}${kv('場所', 'オンライン')}${kv('参加費', '¥3,000')}${kv('登壇', '3名', '<small>VC 2 · 弁護士 1</small>')}
+  <div class="sect">あなたに関係すること</div>
+  ${rel('users', '会いたい人 · VC <b>2</b>名', '登壇者より · 参加者は非公開')}${rel('target', '目標の「資金調達」に近いテーマ', 'イベント説明より')}
+  <p class="ev2-note">読み取れなかった項目：参加者の構成</p>
+  <div class="ev2-acts"><span class="btn3">見送る</span><span class="btn3 p">参加予定に追加</span></div></div>`)]);
+
+/* 28 評価 · 読み取り中 */
+B.push(['評価 · 読み取り中', '入口：評価 ›「調べる」后。右栏 3 步进度（完成 / 进行中 / 未到）；超过 30 秒提示「あとで「評価したイベント」に出ます」。手法：加载保持简单（3 步进度 + 同形骨架）', ASSESS(`<div class="card">${ch('読み取り中…', '<span>connpass.com</span>')}
+  <div class="ev2-steps">${step('done', 'ページの読み取り', '2秒')}${step('run', '登壇者・出展企業の抽出')}${step('todo', 'あなたのプランと照合')}</div>
+  <p class="ev2-note">ページを読み取り、登壇者と参加企業を照合しています</p></div>
+  <div class="card"><div class="ev2-bones"><span class="bone t"></span><span class="bone w80"></span><span class="bone w60"></span><span class="bone w80"></span></div></div>`, 'https://connpass.com/event/339812/', true)]);
+
+/* 29 URL 読み取り失敗 */
+const way = (i, b, s) => `<div class="ocard">${I(i)}<div><b>${b}</b><span>${s}</span></div></div>`;
+B.push(['評価 · URL 読み取り失敗（ログインが必要）', '入口：評価 ›「調べる」读取失败时。会員限定ページ：说清原因 + 三条替代路径；明说不代登录；配额 / 限流同一位置换一句。手法：出错保持简单（原因一行 + 三条替代路径）', ASSESS(`<div class="card">${ch('読み取れませんでした', '<span>members.example-club.jp</span>')}
+  ${rel('lock', 'ログインが必要なページ', '会員限定のため本文を取得できません', 'w')}
+  <div class="sect">別の方法で続けられます</div>
+  <div class="ev2-slots">${way('note', 'ページの本文を貼り付ける', 'ログイン後に全文コピー → ここに貼るだけ')}${way('image', 'スクリーンショットを選ぶ', '告知画面を撮って読み取ります')}${way('pen', '日時・場所・参加費だけ入力', '3項目だけで調べる（精度は下がります）')}</div>
+  <p class="ev2-note">Orbit があなたの代わりにログインすることはありません</p>
+  <div class="ev2-acts"><span class="btn3">別の URL を試す</span></div></div>`, 'https://members.example-club.jp/events/1204')]);
+
+/* 30 ポスター補完 */
+B.push(['評価 · ポスター補完（情報が足りない）', '入口：評価 ›「画像を選ぶ」/ 拖海报后，读到的不够时自动弹出。海报只读到一部分：弹窗 L 800，左海报右 5 个字段；「推測」「読み取れず」用 Tag 标在字段标签右侧；必要的只有 3 项，「不明」也能调。手法：弹窗左侧海报 = 被操作对象的预览；字段标签旁 Tag 标来源（推測 / 読み取れず）', ASSESS(`<div class="card">${ch('調べた結果')}<p class="ev2-note">ポスターを読み取っています</p></div>`) + `<div class="ovl"><div class="mdl l"><div class="mh"><div class="t"><b>ポスターの一部だけ読み取れました</b><span>調べるのに必要な3項目 · わかる範囲で大丈夫。「不明」のままでも調べられます</span></div><span class="ib3 xs">${I('x')}</span></div>
+  <div class="mb"><div class="ev2-pst"><div class="ev2-poster" style="background-image:url('${PX(31409472)}')"><span class="ev2-badge">ブレを検出</span></div>
+    <div class="ev2-fields">
+      <div class="fld"><label>名称</label><div class="inp">東京 Founders Night 2026 冬</div></div>
+      <div class="fld"><label>主催 ${tag('ask', '推測')}</label><div class="inp">Founders Tokyo</div></div>
+      <div class="frow"><div class="fld"><label>日時 <span class="req">*</span> ${tag('ask', '推測')}</label><div class="inp">12/13（土）19:00</div><span class="hint">ポスターの「12.13 SAT」から</span></div>
+        <div class="fld"><label>場所 <span class="req">*</span> ${tag('todo', '読み取れず')}</label><div class="inp ph focus">会場名・エリア</div></div></div>
+      <div class="fld"><label>参加費 <span class="req">*</span></label><div class="ev2-ocs">${oc('無料', 0)}${oc('有料', 0)}${oc('不明', 1)}</div></div>
+    </div></div></div>
+  <div class="mf"><span class="nt">${I('lock')}入力した内容はこのチェックにだけ使われます</span><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">この内容で調べる</span></div></div></div>`]);
+
+/* 31 探す · 悬停卡片（11-29 午 用户定：悬停看概要，单击直接进详情） */
+B.push(['探す · カードにマウスを置く（ホバーカードで概要）', '入口：イベント › 探す › 卡片悬停。11-29 改：鼠标在卡片上停 0.4 秒 = 卡片右侧弹出概要（ホバーカード，不暗化、列表和右栏都不动），鼠标可移进去点「参加登録」；移开即消失；单击卡片 = 直接进イベント詳細。键盘：Tab 聚焦卡片同样显示。对标 GitHub / Linear hover card。11-29 新流程 E2：右栏「参加予定」卡待办改为「席とおすすめ（開始 1 時間前に公開）」', DISC(EVGRID(1), PREPCARD + ASSESSCARD + FOLLOWCARD) + `<div class="pop ev2-hc" data-side="right">
+  <div class="ev2-pvh"><b>CFO Night Tokyo vol.19</b></div><span class="ev2-hcs">12/11（木）19:00–21:30 · 丸の内 · ¥5,000</span>
+  <div class="sect">あなたに関係すること</div>
+  ${rel('users', '会いたい人 · 投資家 <b>9</b>名', '申込者 62名より')}${rel('hand', '知り合い 1名が参加予定', '佐藤 健')}${rel('wallet', '予算 ¥3,000 を超えています', '参加費 ¥5,000', 'w')}
+  <div class="sect">主催</div>${pr('C', 'CFO Night 実行委員会', '開催 18回 · 平均 58人参加')}
+  <div class="ev2-hcf"><span class="nt">クリックで詳細</span><span class="sp"></span><span class="btn3 xs p">参加登録</span></div></div>`]);
+
+/* 32 探す · テーマ popover */
+B.push(['探す · テーマ（ポップオーバー）', '入口：イベント › 探す › 工具条「テーマ」（贴按钮下方弹出）。テーマ / 形式 多选 chip + 無料のみ；底部 クリア + 「N件を表示」（实时件数）。对标 Airbnb 筛选弹层。手法：沿用一级页 探す（基准页）；菜单贴「テーマ」按钮，不另加图形。11-29 新流程 E2：右栏「参加予定」卡待办改为「席とおすすめ（開始 1 時間前に公開）」', (DISC(EVGRID(), PREPCARD + ASSESSCARD + FOLLOWCARD, DTOOLS(undefined, 'すべて', 'テーマ：2'))).replace('<span class="fbtn">', '<span class="fbtn anc">') + `<div class="pop ev2-p-theme"><div class="mlab">テーマ</div><div class="ev2-chips">${[['資金調達', 1], ['SaaS', 0], ['製造業 DX', 1], ['採用', 0], ['経営管理', 0], ['ネットワーキング', 0], ['IPO 準備', 0], ['海外展開', 0]].map(([l, on]) => oc(l, on)).join('')}</div>
+  <div class="sep"></div><div class="mlab">形式</div><div class="ev2-chips">${oc('登壇あり', 0)}${oc('交流会', 0)}${oc('少人数（〜30名）', 0)}</div>
+  <div class="sep"></div><div class="mi">無料のみ<span class="sp" style="flex:1"></span><span class="sw"><i></i></span></div>
+  <div class="ev2-pf"><span class="btn3 xs">クリア</span><span class="btn3 xs p">12件を表示</span></div></div>`]);
+
+/* 33 探す · 空 */
+B.push(['探す · 該当なし（空）', '入口：探す 搜索 / 筛选后无结果。条件太窄：一句 + 「条件を広げると」三条一键放宽（带件数）。開催済み 无结果同一位置：「過去1年に終わったイベントはありません」。手法：空 = 真实下一步（三条放宽，每条带件数），沿用一级页 探す 框架。11-29 新流程 E2：右栏「参加予定」卡待办改为「席とおすすめ（開始 1 時間前に公開）」', DISC(`<div class="card ev2-empty"><div class="none2 ev2-w">${I('search')}<b>該当するイベントはありません</b><span>条件を広げると、もっと見つかります</span>
+  <div class="ev2-widen"><div>${I('calendar')}期間を「来月まで」に<em>+9件</em><span class="btn3 xs">変更</span></div><div>${I('pin')}場所に「東京」を追加<em>+2件</em><span class="btn3 xs">追加</span></div><div>${I('sliders')}テーマ「IPO 準備」を外す<em>+6件</em><span class="btn3 xs">外す</span></div></div></div></div>`, PREPCARD + ASSESSCARD + FOLLOWCARD, DTOOLS(undefined, '大阪', 'テーマ：1'))]);
+
+const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;
+const render = () => {
+  const dark = theme() === 'dark';
+  document.getElementById('boards').innerHTML = B.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="m3 norail refined f1${dark ? ' dkB dkB2' : ''}" data-theme="${dark ? 'dark' : 'light'}" style="min-height:760px">${h}</div></div>`).join('');
+  document.getElementById('toc').innerHTML = B.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
+};
+render();
+document.querySelectorAll('[data-ctl="theme2"] button').forEach((b) => b.onclick = () => { b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); });
+}
+</script>
+</body>
+</html>

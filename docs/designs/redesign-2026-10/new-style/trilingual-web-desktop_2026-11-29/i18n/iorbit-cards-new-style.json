@@ -1,0 +1,566 @@
+{
+ "タスクに追加しますか？": {
+  "zh": "加入 Task 吗？",
+  "en": "Add this to Task?"
+ },
+ "今はしない": {
+  "zh": "暂不",
+  "en": "Not now"
+ },
+ "タスクに追加": {
+  "zh": "加入 Task",
+  "en": "Add to Task"
+ },
+ "確認待ち": {
+  "zh": "待确认",
+  "en": "Pending"
+ },
+ "実行中": {
+  "zh": "执行中",
+  "en": "Running"
+ },
+ "すべてのタスク": {
+  "zh": "查看全部 Task",
+  "en": "See all in Task"
+ },
+ "もう一度試す": {
+  "zh": "重试",
+  "en": "Try again"
+ },
+ "下書きのみ · 未送信": {
+  "zh": "仅草稿 · 未发送",
+  "en": "Draft only · not sent"
+ },
+ "書き直す": {
+  "zh": "重写",
+  "en": "Rewrite"
+ },
+ "下書きをコピー": {
+  "zh": "复制草稿",
+  "en": "Copy draft"
+ },
+ "下書きを開く": {
+  "zh": "打开草稿",
+  "en": "Open draft"
+ },
+ "キャンセル": {
+  "zh": "取消",
+  "en": "Cancel"
+ },
+ "作成を確認": {
+  "zh": "确认创建",
+  "en": "Create"
+ },
+ "高橋 美咲": {
+  "zh": "高橋 美咲",
+  "en": "高橋 美咲"
+ },
+ "見送る": {
+  "zh": "不去",
+  "en": "Skip"
+ },
+ "もう一度": {
+  "zh": "再试一次",
+  "en": "Retry"
+ },
+ "1 · タスク提案（1 件）": {
+  "zh": "1 · Task 建议（1 项）",
+  "en": "1 · Task suggestion (1 item)"
+ },
+ "回答の中で「これをタスクにしますか？」と聞くとき": {
+  "zh": "回答中询问「要把这件事加入 Task 吗？」时",
+  "en": "When an answer asks “Add this to Task?”"
+ },
+ "山本 彩さんに DD 資料を再送": {
+  "zh": "给山本 彩 重发 DD 资料",
+  "en": "Resend DD materials to 山本 彩"
+ },
+ "期限 今日 · 人脈のフォロー": {
+  "zh": "今天截止 · 人脉跟进",
+  "en": "Due today · network follow-up"
+ },
+ "2 · タスク提案（まとめて）": {
+  "zh": "2 · Task 建议（批量）",
+  "en": "2 · Task suggestions (batch)"
+ },
+ "複数のタスクを一度に提案するとき。1 件ずつでも、まとめてでも追加できる": {
+  "zh": "一次建议多项 Task 时。可以逐项添加，也可以一起添加",
+  "en": "When several Task items are suggested at once. Add them one by one or all together"
+ },
+ "3 件": {
+  "zh": "3 项",
+  "en": "3 items"
+ },
+ "期限 今日 · 11/20 の約束から 24 日": {
+  "zh": "今天截止 · 距 11/20 的约定已 24 天",
+  "en": "Due today · 24 days since the 11/20 promise"
+ },
+ "伊藤 直子さんにお礼を送る": {
+  "zh": "给 伊藤 直子 发感谢信",
+  "en": "Send a thank-you to 伊藤 直子"
+ },
+ "期限 今日 · 下書きあり": {
+  "zh": "今天截止 · 已有草稿",
+  "en": "Due today · draft ready"
+ },
+ "高橋 美咲さんに DD 資料を送る": {
+  "zh": "给高橋 美咲 发 DD 资料",
+  "en": "Send DD materials to 高橋 美咲"
+ },
+ "期限 10/20 · プラン Step 3": {
+  "zh": "10/20 截止 · 计划 Step 3",
+  "en": "Due 10/20 · Plan Step 3"
+ },
+ "確定するまで、何も変更しません。": {
+  "zh": "确认之前不会改动任何内容。",
+  "en": "Nothing changes until you confirm."
+ },
+ "変更しない": {
+  "zh": "不改动",
+  "en": "Keep as is"
+ },
+ "以上 3 件を確定": {
+  "zh": "确认这 3 项",
+  "en": "Confirm all 3"
+ },
+ "3 · 変更確認": {
+  "zh": "3 · 改动确认",
+  "en": "3 · Confirm changes"
+ },
+ "連絡先・メモを書き換える前に必ず出す。追加 / 変更 / 削除 が混ざる": {
+  "zh": "改写联系人或笔记之前一定会出现。添加 / 修改 / 删除 会混在一起",
+  "en": "Always shown before contacts or notes are rewritten. Adds, edits and deletes can be mixed"
+ },
+ "連絡先を更新": {
+  "zh": "更新联系人",
+  "en": "Update contacts"
+ },
+ "高橋 美咲 · 役職": {
+  "zh": "高橋 美咲 · 职位",
+  "en": "高橋 美咲 · Title"
+ },
+ "パートナー → マネージングパートナー": {
+  "zh": "合伙人 → 管理合伙人",
+  "en": "Partner → Managing partner"
+ },
+ "メモ「DD 資料は 10/20 まで」": {
+  "zh": "笔记「DD 资料 10/20 前提供」",
+  "en": "Note “DD materials by 10/20”"
+ },
+ "11/29 のメッセージから": {
+  "zh": "来自 11/29 的消息",
+  "en": "From the 11/29 message"
+ },
+ "鈴木 大輔 · 電話番号（重複）": {
+  "zh": "鈴木 大輔 · 电话号码（重复）",
+  "en": "鈴木 大輔 · Phone number (duplicate)"
+ },
+ "同じ番号が 2 件": {
+  "zh": "同一号码有 2 条",
+  "en": "Same number saved twice"
+ },
+ "4 · 実行中": {
+  "zh": "4 · 执行中",
+  "en": "4 · Running"
+ },
+ "「確定」を押した直後。ボタンは消えて進み具合だけ": {
+  "zh": "刚按下「确认」时。按钮消失，只显示进度",
+  "en": "Right after “Confirm” is pressed. Buttons go away and only progress shows"
+ },
+ "確定しています…": {
+  "zh": "正在确认…",
+  "en": "Confirming…"
+ },
+ "5 · 完了": {
+  "zh": "5 · 完成",
+  "en": "5 · Done"
+ },
+ "確定のあと。結果と、そこへ行く入口だけ": {
+  "zh": "确认之后。只显示结果和去往那里的入口",
+  "en": "After confirming. Only the result and a way to get there"
+ },
+ "タスクを 3 件追加しました": {
+  "zh": "已加入 3 项 Task",
+  "en": "Added 3 items to Task"
+ },
+ "6 · 失敗": {
+  "zh": "6 · 失败",
+  "en": "6 · Failed"
+ },
+ "確定や作成ができなかったとき。理由 + やり直し": {
+  "zh": "确认或创建没能完成时。原因 + 重试",
+  "en": "When confirming or creating fails. Reason + retry"
+ },
+ "下書きを作れませんでした": {
+  "zh": "未能生成草稿",
+  "en": "Couldn't create the draft"
+ },
+ "今月の上限に達しました": {
+  "zh": "已达本月上限",
+  "en": "Monthly limit reached"
+ },
+ "7 · フォローアップの下書き": {
+  "zh": "7 · 跟进草稿",
+  "en": "7 · Follow-up draft"
+ },
+ "メール・メッセージの下書き。送信は必ず本人": {
+  "zh": "邮件或消息的草稿。发送一定由本人来做",
+  "en": "An email or message draft. You always do the sending"
+ },
+ "フォローアップの下書き": {
+  "zh": "跟进草稿",
+  "en": "Follow-up draft"
+ },
+ "伊藤 直子さん宛": {
+  "zh": "致伊藤 直子",
+  "en": "To 伊藤 直子"
+ },
+ "件名：先日はありがとうございました": {
+  "zh": "主题：感谢前几天的见面",
+  "en": "Subject: Thank you for the other day"
+ },
+ "伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について、関連しそうな資料をお送りします…": {
+  "zh": "伊藤你好，感谢前几天抽时间见面。关于你提到的制造业销售渠道，我整理了几份可能有用的资料发给你……",
+  "en": "Hi 伊藤, thank you for taking the time to meet the other day. On the manufacturing sales channels you mentioned, here are some materials that may help…"
+ },
+ "8 · 確認待ちの予定（タスク / メモ / イベントも同じ形）": {
+  "zh": "8 · 待确认的日程（Task / 笔记 / 活动 同样形式）",
+  "en": "8 · Pending event (Task, notes and events look the same)"
+ },
+ "1 件だけ新しく作るとき": {
+  "zh": "只新建 1 项时",
+  "en": "When creating just one item"
+ },
+ "高橋 美咲さんと面談": {
+  "zh": "与高橋 美咲 面谈",
+  "en": "Meeting with 高橋 美咲"
+ },
+ "12/3（水）14:00–14:30 · オンライン": {
+  "zh": "12/3（周三）14:00–14:30 · 线上",
+  "en": "Wed 12/3 14:00–14:30 · Online"
+ },
+ "9 · 定期タスク（作る前）": {
+  "zh": "9 · 定期 Task（创建前）",
+  "en": "9 · Recurring Task (before creating)"
+ },
+ "毎週・毎月、自動でやることを提案するとき": {
+  "zh": "建议每周或每月自动执行的事时",
+  "en": "When suggesting something to run automatically every week or month"
+ },
+ "定期タスク「毎週の振り返り」": {
+  "zh": "定期 Task「每周回顾」",
+  "en": "Recurring Task “Weekly recap”"
+ },
+ "毎週月曜 9:00": {
+  "zh": "每周一 9:00",
+  "en": "Mondays 9:00"
+ },
+ "先週会った人・止まっている約束・今週のイベントをまとめて、受信箱に届けます。": {
+  "zh": "汇总上周见过的人、停滞的约定和本周的活动，发到收件箱。",
+  "en": "Collects the people you met last week, stalled promises and this week's events, and sends them to your inbox."
+ },
+ "作らない": {
+  "zh": "不创建",
+  "en": "Don't create"
+ },
+ "確定して開始": {
+  "zh": "确认并开始",
+  "en": "Confirm and start"
+ },
+ "10 · 定期タスクの結果": {
+  "zh": "10 · 定期 Task 的结果",
+  "en": "10 · Recurring Task result"
+ },
+ "定期タスクが動いたあと（受信箱にも同じものが届く）": {
+  "zh": "定期 Task 运行后（收件箱也会收到同样内容）",
+  "en": "After a recurring Task runs (the same arrives in your inbox)"
+ },
+ "11/24 の回": {
+  "zh": "11/24 这次",
+  "en": "11/24 run"
+ },
+ "止まっている約束 1 件": {
+  "zh": "停滞的约定 1 项",
+  "en": "1 stalled promise"
+ },
+ "山本 彩さん · DD 資料の再送": {
+  "zh": "山本 彩 · 重发 DD 资料",
+  "en": "山本 彩 · Resend DD materials"
+ },
+ "今週のイベント 2 件": {
+  "zh": "本周活动 2 场",
+  "en": "2 events this week"
+ },
+ "CFO Night 12/11 · 第5回 交流会 12/6": {
+  "zh": "CFO Night 12/11 · 第5回 交流会 12/6",
+  "en": "CFO Night 12/11 · 第5回 交流会 12/6"
+ },
+ "このタスクを管理": {
+  "zh": "管理这个 Task",
+  "en": "Manage this Task"
+ },
+ "11 · 人の候補": {
+  "zh": "11 · 人选",
+  "en": "11 · People suggestions"
+ },
+ "「誰が何の力になれる？」への答え。行を押すと人物ページへ": {
+  "zh": "回答「谁能帮上什么忙？」。点一行进入人物页",
+  "en": "Answers “Who can help with what?” Tap a row to open the profile"
+ },
+ "紹介できそうな人": {
+  "zh": "可以介绍的人",
+  "en": "People you could introduce"
+ },
+ "3 人": {
+  "zh": "3 人",
+  "en": "3 people"
+ },
+ "松井 遥": {
+  "zh": "松井 遥",
+  "en": "松井 遥"
+ },
+ "ソラノテ · 代表 · 伊藤さんと共通の知人": {
+  "zh": "ソラノテ · 代表 · 与伊藤有共同好友",
+  "en": "ソラノテ · CEO · knows 伊藤 too"
+ },
+ "青葉ベンチャーズ · SaaS に投資 · Step 3 の候補": {
+  "zh": "青葉ベンチャーズ · 投资 SaaS · Step 3 候选",
+  "en": "青葉ベンチャーズ · Invests in SaaS · Step 3 candidate"
+ },
+ "王 浩然": {
+  "zh": "王 浩然",
+  "en": "王 浩然"
+ },
+ "北辰キャピタル · 製造業 × SaaS を探している": {
+  "zh": "北辰キャピタル · 在找制造业 × SaaS",
+  "en": "北辰キャピタル · Looking for manufacturing × SaaS"
+ },
+ "12 · イベントの判定": {
+  "zh": "12 · 活动评估",
+  "en": "12 · Event check"
+ },
+ "URL を渡して「行く価値」を聞いたとき。封面・日付・場所が一目でわかる": {
+  "zh": "给出链接问「值不值得去」时。封面、日期、地点一目了然",
+  "en": "When you share a link and ask if it's worth going. Cover, date and place at a glance"
+ },
+ "イベントの判定": {
+  "zh": "活动评估",
+  "en": "Event checks"
+ },
+ "URL から": {
+  "zh": "来自链接",
+  "en": "From link"
+ },
+ "行く価値 高い": {
+  "zh": "值得去",
+  "en": "Worth going"
+ },
+ "12月": {
+  "zh": "12月",
+  "en": "Dec"
+ },
+ "CFO Night 2026 冬": {
+  "zh": "CFO Night 2026 冬",
+  "en": "CFO Night 2026 冬"
+ },
+ "12/11（木）19:00 · 渋谷 · 参加費 3,000 円": {
+  "zh": "12/11（周四）19:00 · 涩谷 · 参加费 3,000 日元",
+  "en": "Thu 12/11 19:00 · Shibuya · ¥3,000"
+ },
+ "合いそうな人 6 人（プラン Step 3 の VC が 2 人）": {
+  "zh": "可能合得来的人 6 位（其中计划 Step 3 的 VC 2 位）",
+  "en": "6 good matches (2 VCs for Plan Step 3)"
+ },
+ "早割は 12/5 まで": {
+  "zh": "早鸟价截至 12/5",
+  "en": "Early-bird price until 12/5"
+ },
+ "前回参加した 3 人も申込済み": {
+  "zh": "上次参加的 3 人也已报名",
+  "en": "3 people from last time have signed up"
+ },
+ "イベントページ": {
+  "zh": "活动页",
+  "en": "Event page"
+ },
+ "参加予定に入れる": {
+  "zh": "标为将参加",
+  "en": "Mark as going"
+ },
+ "13 · おすすめイベント": {
+  "zh": "13 · 推荐活动",
+  "en": "13 · Recommended events"
+ },
+ "「参加する価値があるイベントは？」への答え。カードを押すとイベントページへ": {
+  "zh": "回答「哪些活动值得参加？」。点卡片进入活动页",
+  "en": "Answers “Which events are worth going to?” Tap a card to open the event page"
+ },
+ "行く価値がありそうなイベント": {
+  "zh": "可能值得去的活动",
+  "en": "Events likely worth going to"
+ },
+ "第5回 中日创业交流会": {
+  "zh": "第5回 中日创业交流会",
+  "en": "第5回 中日创业交流会"
+ },
+ "12/6（土）18:30 · 勝どき": {
+  "zh": "12/6（周六）18:30 · 勝どき",
+  "en": "12/6 (Sat) 18:30 · Kachidoki"
+ },
+ "合う人 8": {
+  "zh": "合适的人 8",
+  "en": "8 matches"
+ },
+ "12/11（木）19:00 · 渋谷": {
+  "zh": "12/11（周四）19:00 · 涩谷",
+  "en": "Thu 12/11 19:00 · Shibuya"
+ },
+ "合う人 6": {
+  "zh": "合适的人 6",
+  "en": "6 matches"
+ },
+ "1月": {
+  "zh": "1月",
+  "en": "Jan"
+ },
+ "1/15（木）10:00 · 有明": {
+  "zh": "1/15（周四）10:00 · 有明",
+  "en": "Thu 1/15 10:00 · Ariake"
+ },
+ "早割あと 2 日": {
+  "zh": "早鸟价还剩 2 天",
+  "en": "Early bird: 2 days left"
+ },
+ "イベントをもっと見る": {
+  "zh": "查看更多活动",
+  "en": "More events"
+ },
+ "14 · 進行中": {
+  "zh": "14 · 进行中",
+  "en": "14 · In progress"
+ },
+ "答えを作っている間（メモ / ウェブ / まとめ の 3 段）": {
+  "zh": "生成回答期间（笔记 / 网页 / 汇总 3 个阶段）",
+  "en": "While the answer is being made (3 stages: notes / web / summary)"
+ },
+ "メモを確認しています…": {
+  "zh": "正在查看笔记…",
+  "en": "Checking notes…"
+ },
+ "通常 1 分以内です": {
+  "zh": "通常不到 1 分钟",
+  "en": "Usually under a minute"
+ },
+ "15 · 確認の質問": {
+  "zh": "15 · 确认问题",
+  "en": "15 · Clarifying question"
+ },
+ "答える前に聞き返すとき。選択肢がそのままボタン": {
+  "zh": "回答前先反问时。选项直接就是按钮",
+  "en": "When iOrbit asks back before answering. The options are the buttons"
+ },
+ "どちらのプランで考えますか？": {
+  "zh": "按哪个计划来考虑？",
+  "en": "Which plan should I go by?"
+ },
+ "シリーズA で 3 億円を調達": {
+  "zh": "A 轮融资 3 亿日元",
+  "en": "Raise ¥300M in a Series A"
+ },
+ "製造業の販路を広げる": {
+  "zh": "拓展制造业销售渠道",
+  "en": "Grow manufacturing sales channels"
+ },
+ "プランなしで考える": {
+  "zh": "不按计划考虑",
+  "en": "Without a plan"
+ },
+ "16 · エラー": {
+  "zh": "16 · 出错",
+  "en": "16 · Error"
+ },
+ "返信そのものが失敗したとき": {
+  "zh": "回复本身失败时",
+  "en": "When the reply itself fails"
+ },
+ "iOrbit が今回の返信を完了できませんでした。": {
+  "zh": "iOrbit 这次没能完成回复。",
+  "en": "iOrbit couldn't finish this reply."
+ },
+ "17 · 参照": {
+  "zh": "17 · 参考来源",
+  "en": "17 · Sources"
+ },
+ "回答の最後に 1 行。何を見て答えたか": {
+  "zh": "回答末尾 1 行，说明依据了什么",
+  "en": "One line at the end of an answer: what it was based on"
+ },
+ "参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」": {
+  "zh": "参考：人脉 3 人 · Task 5 项 · 笔记「6/21 交流会」",
+  "en": "Sources: 3 people · 5 Task items · note “6/21 交流会”"
+ },
+ "山": {
+  "zh": "山",
+  "en": "山"
+ },
+ "伊": {
+  "zh": "伊",
+  "en": "伊"
+ },
+ "高": {
+  "zh": "高",
+  "en": "高"
+ },
+ "鈴": {
+  "zh": "鈴",
+  "en": "鈴"
+ },
+ "松": {
+  "zh": "松",
+  "en": "松"
+ },
+ "王": {
+  "zh": "王",
+  "en": "王"
+ },
+ "追加": {
+  "zh": "添加",
+  "en": "Add"
+ },
+ "変更": {
+  "zh": "修改",
+  "en": "Edit"
+ },
+ "削除": {
+  "zh": "删除",
+  "en": "Delete"
+ },
+ "完了": {
+  "zh": "完成",
+  "en": "Done"
+ },
+ "失敗": {
+  "zh": "失败",
+  "en": "Failed"
+ },
+ "確認待ちの予定": {
+  "zh": "待确认的日程",
+  "en": "Pending event"
+ },
+ "内容": {
+  "zh": "内容",
+  "en": "What"
+ },
+ "日時": {
+  "zh": "时间",
+  "en": "When"
+ },
+ "停止": {
+  "zh": "停止",
+  "en": "Stop"
+ },
+ "再開": {
+  "zh": "继续",
+  "en": "Resume"
+ }
+}

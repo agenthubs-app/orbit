@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja" data-i18n="index">
+<head>
+<meta charset="utf-8">
+<title>Orbit 新风格 · 三语版总目录（Web 电脑端 · 2026-11-29）</title>
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<style>
+  .doc { max-width: 1100px; }
+  .box { background: var(--surface); border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+  .box h3 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--ink-3); }
+  td a { font-weight: 700; color: var(--plum-700); }
+  td.n { white-space: nowrap; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-29 · 新风格 · 三语（日 / 中 / 英）· Web 电脑端</div>
+    <h1>三语版总目录</h1><p style="margin-top:6px">每页右下角浮动条「言語：日本語 / 中文 / EN」切换语言（记在浏览器里，翻页保持）。中文用 Noto Sans SC 简体字形，英文 Inter。词典在 i18n/&lt;页面名&gt;.json；文风与词表见 tools/i18n/glossary.md；人名、公司名、活动名三语保持原文。内容与 ja-web-desktop_2026-11-29 相同（日语版为定稿源头，改设计先改日语版再同步过来）。</p>
+    <p>所有页面只用同一套组件库（kit/ns.css）。每页右下角可切 主色（5 种）/ 背景（跟随主色 / 中性灰）；二级界面页顶部可切 浅色 / 深色。每页加 <code>?check</code> 会在右下角显示自动检查结果（应为「全部通过」）。</p>
+  </div></div>
+
+  <div class="box"><h3>规则与组件</h3><table>
+    <tr><th>页面</th><th>内容</th></tr>
+    <tr><td><a href="../NEW-STYLE-SPEC.md">NEW-STYLE-SPEC.md</a></td><td>设计方案：六条原则、全部硬规则、文字类型表（每种文字用什么字号字重颜色）、组件规则、做一个区域的步骤</td></tr>
+    <tr><td><a href="components-new-style.html">组件库 v1</a></td><td>内容 → 组件 → 层级对照表、组件实物（浅 / 深）、布局模板、验收规则</td></tr>
+    <tr><td><a href="type-system-new-style.html">文字规范</a></td><td>字号 / 字重 / 颜色</td></tr>
+    <tr><td><a href="../../sprints/NS-new-style/README.md">产品替换实施清单</a></td><td>token → 基础组件 → 布局组件 → 业务组件 → 一级页 → 二级页；像素门禁与规则检查；风险</td></tr>
+  </table></div>
+
+  <div class="box"><h3>一级页（已定稿）</h3><table>
+    <tr><th>页面</th><th>状态</th></tr>
+    <tr><td><a href="home-new-style-proposal.html">ホーム</a></td><td>浅 / 深 · 深色方案 A/B/B+/C 对比（定 B+）</td></tr>
+    <tr><td><a href="network-new-style-proposal.html">人脈</a></td><td>5 人 / 286 人 · 一级页页头规格对照</td></tr>
+    <tr><td><a href="contact-new-style-proposal.html">人物ページ</a></td><td>高橋 美咲</td></tr>
+    <tr><td><a href="events-new-style-proposal.html">イベント · 探す</a></td><td>真实封面</td></tr>
+    <tr><td><a href="task-new-style-proposal.html">Task · To-do</a></td><td>使用中 / 新用户</td></tr>
+    <tr><td><a href="inbox-new-style-proposal.html">受信箱</a></td><td>メッセージ / 通知 / 新用户</td></tr>
+    <tr><td><a href="iorbit-new-style-proposal.html">iOrbit</a></td><td>会話中 / 新しい会話 / 新用户</td></tr>
+    <tr><td><a href="iorbit-cards-new-style.html">iOrbit · 回答卡片</a></td><td>17 种 agent 卡（浅 / 深并排）</td></tr>
+  </table></div>
+
+  <div class="box"><h3>二级界面 · 弹窗 · 抽屉 · 状态（11-29 夜全量）</h3><table id="sec">
+    <tr><th>页面</th><th>范围</th></tr>
+    <tr><td><a href="auth-onboarding-new-style.html">認証・オンボーディング・公開ページ</a><br><span style="font-size:12px;color:var(--ink-3)">42 块画板</span></td><td>落地页、登录 / 注册 / 忘记密码、引导 3 步、はじめの 3 ステップ、邮箱验证提醒、公开资料页、帮助、404</td></tr>
+    <tr><td><a href="network-detail-new-style.html">人脈 · 二级</a><br><span style="font-size:12px;color:var(--ink-3)">36 块画板</span></td><td>人脈分析、人物タイプ詳細、連絡先の編集、交流を記録、連絡する、絞り込み、名刺スキャン / 批量导入 / 确认 / 合并、手入力、LinkedIn、交換用 QR、招待コード、更新の提案</td></tr>
+    <tr><td><a href="events-detail-new-style.html">イベント · 二级</a><br><span style="font-size:12px;color:var(--ink-3)">33 块画板</span></td><td>参加イベント、評価（URL）、イベント詳細、参加登録、会う準備、会場モード、会後、テーマ、读取失败</td></tr>
+    <tr><td><a href="task-detail-new-style.html">Task · 二级</a><br><span style="font-size:12px;color:var(--ink-3)">45 块画板</span></td><td>カレンダー（月 / 日）、プラン全流程、メモ、下書き、完了ひとこと、各种确认弹窗、日程提案、予定を追加</td></tr>
+    <tr><td><a href="global-overlays-new-style.html">iOrbit / 受信箱 / 全局</a><br><span style="font-size:12px;color:var(--ink-3)">42 块画板</span></td><td>⌘K、iOrbit 履歴菜单 / 删除 / @ 文脈、通知の設定、Toast、确认弹窗、离线 / 重试 / 加载、ホーム編集モード</td></tr>
+    <tr><td><a href="settings-new-style.html">設定・アカウント</a><br><span style="font-size:12px;color:var(--ink-3)">38 块画板</span></td><td>マイページ、連携、通知、iOrbit が使う情報、言語と外観（テーマ / 主色 / 背景）、利用状況、書き出し、退会</td></tr>
+    <tr><td><a href="host-new-style.html">主催</a><br><span style="font-size:12px;color:var(--ink-3)">38 块画板</span></td><td>運営センター、マッチング、参加者、受付、申込設定、レポート、共同運営者、活动创建 / 编辑</td></tr>
+  </table></div>
+
+  <div class="box"><h3>夜里替你定下的决定（都写了对标；不同意就说，改组件即可全站一起改）</h3><table>
+    <tr><td class="n">颜色（11-29 午改）</td><td>一页只有主色 + 灰：危险确认也用主色实心（动词说清后果）；逾期 / 要处理 = 深色 600；红色只给表单校验错误。原「实心红例外」已撤销。</td></tr>
+    <tr><td class="n">11-29 午 修改</td><td>人脈分析 構造 / 機会 / インサイト 重做（结论 + 根拠 + 下一步，新增 名簿 二级页）；会場モード 重做（今夜进度条 + 圆桌 + 次に話す人卡片 + 会いたい人）；探す 改为悬停出ホバーカード、单击进详情；Task 空状态去掉ショートカット；プラン 减负（准备内容进抽屉、判断待ち合并）；落地页重做；人物抽屉删除（只留人物ページ）；更新の提案 入口定在 設定 › プロフィール；所有弹出菜单贴着按钮。</td></tr>
+    <tr><td class="n">浮层</td><td>弹窗 S 440 / M 600 / L 800，抽屉右侧 480 / 560；标题 18 / 600；脚部浅底、按钮靠右。菜单 / 弹出框不暗化页面，弹窗 / 抽屉才暗化（Linear / Notion）。</td></tr>
+    <tr><td class="n">⌘K</td><td>贴顶部 680 宽，结果分组，最后一行固定「iOrbit に聞く」；交给 iOrbit 只预填不发送（Linear / Raycast / Notion AI）。</td></tr>
+    <tr><td class="n">設定</td><td>主区内左分区列表 + 右内容（Linear / GitHub），开关即时保存 + Toast，多字段用抽屉 +「保存」；言語と外観 里有 テーマ / 主色 5 种 / 背景 2 种。</td></tr>
+    <tr><td class="n">认证与引导</td><td>落地 / 登录 / 引导 / 公开页没有左栏（顶栏 + 居中）；登录是落地页上的弹窗；引导 3 步不能跳过资料；邮箱验证不拦人，登录后页面顶部一条不可关的白色提醒条。</td></tr>
+    <tr><td class="n">主催</td><td>一级页是一张活动表（不是仪表盘），「イベントを作成」在右列；运营台沿用一级页节奏 + 6 个页签；マッチング 公开后仍可移动；申込締切 = 開催終了まで。</td></tr>
+    <tr><td class="n">Task</td><td>四个页签共用一个页头，只换页签行右侧工具；日历种类只用圆点区分；邮件只到草稿；完成后「ひとこと」用小浮层 + 撤销 Toast。</td></tr>
+    <tr><td class="n">文案与产品不一致（按 11-28 已上线行为改写）</td><td>主催：公开确认改成「公開後もテーブルを移動できます」，申込締切改成「開催終了まで」；交流を記録 弹窗标题统一叫「交流を記録」；「交換用 QR」与「招待コード」打开同一个弹窗（产品只有一套邀请）。</td></tr>
+    <tr><td class="n">留给你看一眼</td><td>① プランを作る 流程挂在 iOrbit 下（照产品导航）；② 类型详情里「ステージ」与 To-do 页「Step 3」叫法不一致，落地时统一成产品现有的「Step」；③ 主催「告知から読み取る」创建入口：参加者侧已有读取能力，主催侧是否已接需落地时确认。</td></tr>
+  </table></div>
+</div>
+</body>
+</html>

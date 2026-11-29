@@ -117,3 +117,42 @@ NS.meta = (lead, label, sub, tone = '') => `<div class="tc mcell"><span class="l
   const base = window.ic;
   if (base) window.ic = (n, cls = '') => (X[n] ? `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${X[n]}</svg>` : base(n, cls));
 })();
+
+/* 11-29 · 三语切换（只在 <html data-i18n="页面名"> 的页面启用，如 new-style/trilingual-web-desktop_…/）
+   词典 = 同目录 i18n/<页面名>.json：{ "日文原文": { "zh": "…", "en": "…" } }，键是画框（.m3）里一个文本节点去掉首尾空白后的全文。
+   切换：浮动条「言語」或 localStorage orbit-ns-lang（ja / zh / en）；页面重绘（切主题等）后自动再翻译。 */
+(function () {
+  const page = document.documentElement.dataset.i18n; if (!page) return;
+  let dict = null; let lang = 'ja';
+  try { lang = localStorage.getItem('orbit-ns-lang') || 'ja'; } catch (e) {}
+  const orig = new WeakMap(); let busy = false;
+  const apply = () => {
+    if (!dict) return; busy = true;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.querySelectorAll('.m3').forEach((f) => {
+      const w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        if (!orig.has(n)) orig.set(n, n.nodeValue);
+        const o = orig.get(n); const k = o.trim(); if (!k) continue;
+        const t = lang === 'ja' ? null : dict[k] && dict[k][lang];
+        const v = t ? o.replace(k, t) : o;
+        if (n.nodeValue !== v) n.nodeValue = v;
+      }
+    });
+    busy = false;
+    if (window.NS && window.NS.place) setTimeout(window.NS.place, 0);
+  };
+  window.NS = window.NS || {}; window.NS.setLang = (l) => { lang = l; try { localStorage.setItem('orbit-ns-lang', l); } catch (e) {} apply(); document.querySelectorAll('.ns-lang button').forEach((b) => b.classList.toggle('on', b.dataset.l === l)); };
+  window.NS.i18nMissing = () => { const miss = new Set(); document.querySelectorAll('.m3').forEach((f) => { const w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const k = (orig.get(n) ?? n.nodeValue).trim(); if (k && /[぀-ヿ㐀-鿿]/.test(k) && !(dict && dict[k])) miss.add(k); } }); return [...miss]; };
+  let t = 0; new MutationObserver(() => { if (!busy) { clearTimeout(t); t = setTimeout(apply, 20); } }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  fetch(`i18n/${page}.json?t=${Date.now()}`).then((r) => (r.ok ? r.json() : {})).then((d) => { dict = d; apply(); }).catch(() => { dict = {}; });
+  const bar = () => {
+    const host = document.querySelector('.ns-acc'); if (!host || document.querySelector('.ns-lang')) return;
+    const w = document.createElement('div'); w.className = 'ns-lang';
+    w.innerHTML = '<span>言語</span>' + [['ja', '日本語'], ['zh', '中文'], ['en', 'EN']].map(([k, l]) => `<button data-l="${k}" class="${k === lang ? 'on' : ''}">${l}</button>`).join('');
+    w.addEventListener('click', (e) => { const b = e.target.closest('button[data-l]'); if (b) window.NS.setLang(b.dataset.l); });
+    host.appendChild(w);
+    const st = document.createElement('style'); st.textContent = '.ns-lang{display:flex;gap:4px;align-items:center;white-space:nowrap;margin-left:6px}.ns-lang span{white-space:nowrap}.ns-lang button{height:22px;padding:0 8px;border-radius:6px;border:0;background:#f2f2f3;font:600 11px -apple-system,system-ui,sans-serif;color:#555;cursor:pointer;white-space:nowrap}.ns-lang button.on{background:#333;color:#fff}'; document.head.appendChild(st);
+  };
+  window.addEventListener('load', () => setTimeout(bar, 30));
+})();

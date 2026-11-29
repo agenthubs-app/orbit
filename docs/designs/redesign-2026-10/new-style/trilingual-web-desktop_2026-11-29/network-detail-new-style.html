@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="ja" data-i18n="network-detail-new-style">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人脈 · 二级界面 · 新风格（2026-11-29）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;family=Noto+Sans+SC:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=16"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=91">
+<!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
+<link rel="stylesheet" href="../../kit/ns-ext-network.css?v=5nw3">
+<style>
+  .doc { min-width: 1520px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
+  .toc a { color: var(--plum-700); }
+  .toc b { width: 100%; font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+  .brd { margin: 28px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); }
+  .grp { margin: 40px 0 0; font-size: 18px; font-weight: 800; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-29 · 人脈 · 二级界面 / 弹窗 / 抽屉 · 新风格（只用组件库）</div>
+    <h1>人脈的二级界面：看分析、处理一个人、把人加进来、确认更新</h1>
+    <p>人脈一级页（network-new-style-proposal）和人物ページ（contact-new-style-proposal）已定稿；这里画它们下面的全部二级页与浮层，共 5 组 36 块。内容来自产品代码：<code>orbit-2026/network</code>（ContactDrawer / ContactEditDrawer / ContactLogModal / ContactReachModal）、<code>network-analysis</code>、<code>add</code>（scan / manual / import / invite）、<code>contacts/ingest-v2</code>、<code>account/Suggestions*</code> 与 <code>copy/*.ts</code> 的日语原文；旧画板 b1 / b5 / b7 / b9 / ../../archive/2026-10-07_v1-redesign/web.html 只作内容参照。</p>
+  </div></div>
+  <div class="box">
+    <h3>做了哪些决定（每条写对标）</h3>
+    <ol>
+      <li><b>人脈分析 = 二级页，不是弹窗</b>：「‹ 人脈」→ 页名 + 一句上下文（人数 · 更新日）→ 页签 構造 / 機会 / インサイト（产品现有 3 个）→ 左主列 + 右侧「名簿」。点任何一根条 / 一张機会卡 = 右侧换成那一组人（卡内滚动 + 搜索 + 翻页 + 「人脈一覧で開く ›」）。对标 Google Analytics / Mixpanel「点图表段 → 下钻名单」与 HubSpot 列表「Open in list」。未满 10 人 = 锁住页 + 真实下一步（名刺を追加 / CSV / 直接拖照片），10–29 人 = 参考值横幅。</li>
+      <li><b>点名单里的人 = 先开右侧抽屉（560），「ページで開く ›」进整页</b>：抽屉内容 = （同一顺序：なぜ → 次の一手 → やりとり → 連絡先 → つながり方），按钮同名同序。对标 Attio / HubSpot / Folk 的 record preview + Open record。</li>
+      <li><b>一个功能一个入口</b>：「交流を記録」「連絡する」都是弹窗，从哪里点开都是同一个；「その他の操作」只在 ⋯ 菜单（編集 · 共有する項目 · つながりを解除 · 削除）。编辑 = 右侧抽屉（不离开页面）。对标 Linear issue 的 ⋯ 菜单 + 右侧编辑面板。</li>
+      <li><b>交流を記録</b>：方法（seg3 单选，默认 対面）· 日付（默认今天）· その日のイベント（有才出现）· 話したこと = 相手 / 自分 两栏资料 chip 多选（只显示前 4 个，+N 展开）· 補足；底部常驻「記録される内容」系统说明（写进时间线的就是这一行）。资料不全时只给一句 + 「プロフィールを整える ›」。对标 HubSpot「Log activity」（类型 + 日期 + 结果）与 Salesforce Log a Call。</li>
+      <li><b>連絡する</b>：对方是 Orbit 用户 = メッセージ（真的发送）；名刺联系人 = メールの下書き（只复制 / 用邮件 App 打开，Orbit 不发邮件）——标题旁一个 Tag 说清走哪条路。「候補の時間を入れる」打开一周 30 分钟格子（按住拖 = 涂一段；站内信最少 3 个候选、最多 5 个；邮件写成文字段落）。对标 Gmail「空き時間を提案」、Calendly / HubSpot Meetings 插入候选时段。</li>
+      <li><b>危险操作不加第三种按钮</b>：解除 / 削除 用 ConfirmDialog（.mdl.s）+ 主色按钮，风险靠标题直说后果；删除后 Toast「元に戻す」。菜单里危险项红字、编辑抽屉里「この連絡先を削除」白底细边红字。对标 Gmail / Notion：删除可撤销 → 不用红色大按钮吓人。</li>
+      <li><b>绞り込み = 工具条按钮下方的 Popover</b>（不是整页）：5 组（段階 / 業界 / 地域 / 出会った場所 / 情報の濃さ），同组「または」、组间「かつ」，底部实时人数「41人を表示」。生效后按钮变主色浅底并显示条件数；无结果 = 列表卡里一句 + 「クリア」。对标 Linear / Notion filter popover。</li>
+      <li><b>加人只有一条管线</b>：名刺 / LinkedIn / 連絡先 / CSV / 手入力 最后都进同一个「まとめて確認」（汇总三格：重複 / 要確認 / そのまま追加，只看例外）。名刺页右列直接列出「ほかの方法」，不再单独做一张「人脈を追加」入口页（一个功能一个入口）。对标 HubSpot / Attio import 向导（Upload → Map columns → Review）与 Eight 的名刺一括取り込み。</li>
+      <li><b>名刺一括</b>：照片托盘按「一格 = 一个人」排（表＋裏 占两格宽），表裏配对是显式按钮（不靠猜）；读取中可关页；确认按队列一张一张（右侧队列，左侧照片 + 对照表 + 同じ人 / 別の人）。对标 Superhuman / Linear Triage 的「一条一条处理 + 键盘」。</li>
+      <li><b>更新の提案</b>：一行一项「項目｜現在 → 提案｜見送る · 採用」，每张卡一个人 + 来源（新しい名刺 / 職務経歴書 / iOrbit との会話）+ 根拠；页签按来源分，右上「選んだ n項目を反映」。对标 GitHub suggested changes / Google Docs 建议模式（逐条接受）。</li>
+      <li><b>长列表三件套</b>（名簿 74 人、読み取り 48 枚、提案 6 件）：卡内滚动 + 翻页 + 搜索，和人脈一级页同一组件。</li>
+    </ol>
+  </div>
+  <div style="height:16px"></div>
+  <div class="lab n">主题 <span class="ctl" data-ctl="theme2"><button data-v="light" class="on">浅色</button><button data-v="dark">深色</button></span></div>
+  <div class="toc" id="toc"></div>
+  <div id="boards"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+/* 组件库缺的几个线性图标（同一套 24 网格、1.7 线宽） */
+const XP = {
+  upload: '<path d="M12 15.5v-11M7.5 9 12 4.5 16.5 9"/><path d="M4.5 15v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/>',
+  trash: '<path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l1 12.5h9l1-12.5"/>',
+  copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
+  alert: '<path d="M12 4.5 20.5 19h-17Z"/><path d="M12 10v4M12 16.8v.2"/>',
+  qr: '<rect x="4.5" y="4.5" width="5.5" height="5.5" rx="1"/><rect x="14" y="4.5" width="5.5" height="5.5" rx="1"/><rect x="4.5" y="14" width="5.5" height="5.5" rx="1"/><path d="M14 14h2.5v2.5M19.5 14v5.5H14"/>',
+  open: '<path d="M13.5 4.5h6v6M19.5 4.5 11 13"/><path d="M17.5 13.5V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V8A1.5 1.5 0 0 1 6 6.5h4.5"/>',
+  file: '<path d="M6.5 3.5h7l4 4v13h-11Z"/><path d="M13.5 3.5v4h4M9 13h6M9 16.5h6"/>',
+  merge: '<path d="M6.5 4.5v4a4 4 0 0 0 4 4h3a4 4 0 0 1 4 4v3M17.5 4.5v4a4 4 0 0 1-2 3.5M14.5 17l3 3 3-3"/>',
+  undo: '<path d="M8.5 6.5 4.5 10.5l4 4"/><path d="M4.5 10.5h10a5 5 0 0 1 0 10h-3"/>',
+};
+const J = (n) => XP[n] ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${XP[n]}</svg>` : ic(n);
+/* 左侧导航：on = 当前所在一级页 */
+const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
+const S = side('users');
+const dots = (n) => '●'.repeat(n) + `<em>${'●'.repeat(3 - n)}</em>`;
+
+/* ===== 人脈一级页（浮层的底页；和定稿页同一份 markup） ===== */
+const people = [
+  ['伊', '伊藤 直子', 'ハルモニア · 事業開発', 'mc4', 3, '提携', 'offer', '「製造業の販路を探している」と話していた', 'msg', '面談', '3日前', ''],
+  ['高', '高橋 美咲', '青葉ベンチャーズ · VC', 'mc1', 2, 'プラン', 'goal', 'Step 3 の候補 · シード〜シリーズA の SaaS に投資', 'ticket', '第4回 交流会', '6/21', ''],
+  ['山', '山本 彩', '東都キャピタル · シニアアソシエイト', 'mc3', 2, '約束', 'todo', 'DD 資料の最新版を送ると伝えた', 'mail', 'メール', '24日前', 'warn'],
+  ['松', '松井 遥', 'ソラノテ · 代表', 'mc2', 2, '紹介', 'ask', '紹介できる人 2 · 高橋さん・伊藤さんと共通の知人', 'ticket', '第4回 交流会', '6/21', ''],
+  ['鈴', '鈴木 大輔', '北辰製作所', 'mc5', 1, '情報不足', 'plain', '役職と「求めていること」が未入力', 'card', '名刺交換', '9/12', ''],
+];
+const FN = ['佐藤', '鈴木', '高橋', '田中', '伊藤', '渡辺', '山本', '中村', '小林', '加藤', '吉田', '山田', '佐々木', '松本', '井上', '木村', '林', '清水', '山口', '王', '陳', '李', '張', '劉'];
+const GN = ['美咲', '健', '直子', '大輔', '遥', '彩', '翔太', '由美', '拓也', '恵', '浩然', '婷', '明', '亮'];
+const CO = [['青葉ベンチャーズ', 'VC'], ['ハルモニア', '事業開発'], ['北辰製作所', '購買'], ['ソラノテ', '代表'], ['東都キャピタル', 'アソシエイト'], ['Kitchen Lab', '創業者'], ['星海資本', '投資'], ['ミナトリンク', 'CTO'], ['早稲田大学', '学生']];
+const MANY = Array.from({ length: 20 }, (_, k) => { const f = FN[(k * 7) % FN.length], g = GN[(k * 5) % GN.length], c = CO[k % CO.length];
+  const pt = [['プラン', 'goal', 'Step 3 の候補 · 投資 · シリーズA'], ['提携', 'offer', '販路を探していると話していた'], ['約束', 'todo', '面談後のお礼がまだ'], ['紹介', 'ask', '共通の知人が 3 人'], ['情報不足', 'plain', '役職が未入力']][k % 5];
+  const tc = [['msg', '面談'], ['mail', 'メール'], ['ticket', '交流会'], ['card', '名刺交換'], ['phone', '電話']][k % 5];
+  return [f[0], `${f} ${g}`, `${c[0]} · ${c[1]}`, 'mc' + (k % 5 + 1), [3, 2, 2, 1, 3, 2][k % 6], pt[0], pt[1], pt[2], tc[0], tc[1], ['今日', '昨日', '3日前', '1週間前', '11/02', '10/18', '24日前'][k % 7], k % 7 === 6 ? 'warn' : '']; });
+const prow = ([a, n, c, mc, d, tag, kind, memo, ti, how, t, w]) => `<div class="crow"><div class="nm"><span class="avM ${mc}">${a}</span><div style="min-width:0"><b>${n}<span class="dots sm" title="情報の濃さ">${dots(d)}</span></b><span>${c}</span></div></div><div class="pt"><span class="ptag ${kind}">${tag}</span><span class="mm">${memo}</span></div>${NS.meta(NS.icon(ti), how, t, w)}<span class="act"><span class="btn3">連絡</span></span></div>`;
+const pager = (a, b, total, unit, last) => `<div class="pager"><span class="pcnt"><b class="num">${a}–${b}</b> / ${total} ${unit}</span><span class="ppg">表示 <span class="sel">20 件 ${I('down')}</span></span><span class="sp"></span><span class="pg"><span class="nav">${I('left')}</span><span class="on">1</span><span>2</span><span>3</span><span class="gap">…</span><span>${last}</span><span class="nav">${I('right')}</span></span></div>`;
+const pagerS = (a, b, total, unit, n) => `<div class="pager nw2-pg"><span class="pcnt"><b class="num">${a}–${b}</b> / ${total} ${unit}</span><span class="sp"></span><span class="pg"><span class="nav">${I('left')}</span>${Array.from({ length: n }, (_, k) => `<span class="${k ? '' : 'on'}">${k + 1}</span>`).join('')}<span class="nav">${I('right')}</span></span></div>`;
+const net = (o = {}) => { const many = !!o.many; const rows = o.rows || (many ? MANY : people); const tot = o.total || (many ? 286 : rows.length);
+  return S + `
+<section class="main3" style="--rcol:400px">
+  <div class="phd">
+    <div class="r1"><h2>人脈</h2><span class="sp"></span></div>
+    <div class="r2"><div class="hm"><b class="num">${tot}</b><span class="u">人</span><span class="pill up"><em class="ar">↑</em> ${many ? 24 : 2} 今月</span></div>
+      <div class="ctx"><span class="lb">今月追加</span><span class="avs2"><span class="avM mc4">伊</span><span class="avM mc2">松</span>${many ? '<span class="avM mc1">高</span>' : ''}</span><span>伊藤 直子、松井 遥${many ? ' ほか 22 人' : ''}</span></div></div>
+  </div>
+  <div class="ptabs"><span class="seg3"><span class="on">すべて <i>${tot}</i></span><span>目標に関係 <i>${many ? 41 : 2}</i></span><span>要フォロー <i>${many ? 12 : 1}</i></span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}名前・会社・メモで検索<kbd>/</kbd></span><span class="sp"></span><span class="srcs"><span>${I('card')}出どころ：すべて${I('down')}</span></span><span class="fbtn${o.flt ? ' on' : ''}${o.anc ? ' anc' : ''}">${I('sliders')}絞り込み${o.flt ? ` <i>${o.flt}</i>` : ''}</span></div></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card listcard">
+        <div class="thead"><span>人</span><span>つながりのポイント</span><span>最終接点</span><span></span></div>
+        ${o.body || `<div class="lbody ${many ? 'scroll' : ''}">${rows.map(prow).join('')}</div>${many ? pager(1, 20, 286, '人', 15) : `<div class="fewfoot">${I('scan')}<span>まだ ${tot} 人です。名刺をスキャンすると、ここに増えていきます。</span><span class="sp"></span><span class="btn3 p">名刺をスキャン</span></div>`}`}
+      </div>
+      <div class="card anl opp">
+        <div class="ch"><b>いま連絡すると良い人</b><span class="sp"></span><a>すべて見る${I('right')}</a></div>
+        <div class="opg">${[['山', '山本 彩', 'mc3', '約束', 'todo', '資料の再送 · 24 日間 連絡なし'], ['高', '高橋 美咲', 'mc1', 'プラン', 'goal', 'Step 3 の候補 · シリーズA の投資先を探している'], ['松', '松井 遥', 'mc2', '紹介', 'ask', '伊藤さんにつなげられる']].map(([a, n, mc, tag, kind, sub]) => `<div class="oc"><span class="avM ${mc}">${a}</span><div class="m"><div class="r"><b>${n}</b><span class="ptag ${kind}">${tag}</span></div><small>${sub}</small></div><span class="go">${ic('send')}</span></div>`).join('')}</div>
+      </div>
+      <div class="card addrow">
+        <div class="ad"><span class="ai">${I('scan')}</span><div class="m"><b>名刺をスキャン</b><span>撮るだけで連絡先に</span></div></div>
+        <div class="ad"><span class="ai">${I('pen')}</span><div class="m"><b>交流を記録</b><span>会った・話したをひとことで</span></div></div>
+        <div class="ad"><span class="ai">${I('link')}</span><div class="m"><b>交換用 QR</b><span>読んでもらうと交換完了</span></div></div>
+        <div class="ad"><span class="ai">${I('user')}</span><div class="m"><b>招待コード</b><span class="num">K7Q-29M</span></div><span class="btn3 xs">コピー</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card hov anl">
+        <div class="ch"><b>人脈分析</b><span class="sp"></span><a>すべて見る${I('right')}</a></div>
+        <div class="sec"><div class="kh"><span class="k">構造</span><span class="mt"><span class="on">業界</span><span>役職層</span><span>出会った場所</span></span></div>
+          ${(many ? [['投資・金融', 74], ['製造業', 57], ['SaaS・IT', 49], ['商社・流通', 31], ['士業・コンサル', 22], ['その他', 53]] : [['投資・金融', 2], ['SaaS・IT', 1], ['製造業', 1], ['未設定', 1]]).map(([l, n], k) => `<div class="hb"><span>${l}</span><i><b style="width:${many ? n * 1.25 : n * 45}%;${k ? '' : 'background:var(--acc)'}"></b></i><em>${n}</em></div>`).join('')}
+        </div>
+        <div class="sec"><span class="k">プランとのギャップ · Step 3 投資家リスト</span>
+          ${[['VC・投資家', many ? 7 : 1, 7], ['事業会社の購買担当', many ? 1 : 0, 3], ['紹介者', many ? 2 : 1, 2]].map(([l, h, n]) => `<div class="gp"><span>${l}</span><i><b style="width:${Math.min(100, h / n * 100)}%" class="${h >= n ? 'ok' : ''}"></b></i><em>${h} / ${n}</em></div>`).join('')}
+          <p class="rd">${many ? '足りないのは「事業会社の購買担当」。製造業 57 人のうち、購買・調達の人は 1 人。' : '足りないのは「事業会社の購買担当」。次のイベントで探せます。'}</p>
+        </div>
+        ${many ? `<div class="sec"><span class="k">インサイト</span><p class="ins">投資家が多く、事業会社のつながりは少なめです。イベントで会った人の 6 割とは、その後まだ話していません。</p><ul class="rs"><li>${I('chart')}投資・金融 74 / 286 人</li><li>${I('ticket')}イベントで会った 97 人のうち 58 人が 交流記録なし</li></ul></div>` : `<div class="sec lockd"><span class="k">インサイト</span>
+          <div class="blur"><p>投資家が多く、事業会社のつながりが少なめです。次は製造業の…</p><p>イベントで会った人の 6 割と、まだ…</p></div>
+          <span class="lk btn3">${I('lock')}10 人で解放 · あと 5 人</span>
+        </div>`}
+      </div>
+    </div>
+  </div>
+</section>`; };
+
+/* ===== 人物ページ（浮层的底页；和定稿页同一份 markup） ===== */
+const person = (anc) => S + `
+<section class="main3">
+  <a class="back">${I('left')}人脈</a>
+  <div class="card pf">
+    <span class="avM mc1 xl">高</span>
+    <div class="m"><h2>高橋 美咲 <span class="dots" style="font-size:9px;letter-spacing:2px">●●<em>●</em></span></h2><div class="co">青葉ベンチャーズ · パートナー（VC）</div>
+      <div class="tg"><span class="chipS">${I('building')}投資・金融</span><span class="chipS">${I('ticket')}第4回 中日创业交流会で</span><span class="chipS self">${I('check')}本人が入力 · 自動で更新</span></div></div>
+    <div class="acts"><span class="ib3">${I('mail')}</span><span class="ib3">${I('phone')}</span><span class="ib3${anc ? ' anc' : ''}">${I('more')}</span><span class="btnP">${I('send')}連絡する</span></div>
+  </div>
+  <div class="grid p2">
+    <div class="col">
+      <div class="card why2">
+        <div class="ch"><b>なぜ高橋さんか</b><span class="sp"></span></div>
+        <div class="pts"><span class="ptag goal">プラン Step 3</span><span class="ptag offer">SaaS 投資</span><span class="ptag ask">紹介 2</span></div>
+        <p>シリーズA の投資先を探していて、あなたのプラン「シリーズA で 3 億円を調達」の Step 3「投資家リスト」に合います。第4回の交流会で同じテーブルでした。</p>
+        <div class="basis">根拠：<span>${I('card')}名刺</span>·<span>${I('flag')}プラン「シリーズA 資金調達」</span>·<span>${I('note')}メモ「6/21 交流会」</span></div>
+        <div class="fit">${I('target')}プランの「VC・投資家」に当てはまりそうです<span class="sp"></span><span class="btn3">違う</span><span class="btn3 p">当てはまる</span></div>
+      </div>
+      <div class="card">
+        <div class="ch"><b>やりとり</b><span style="font:600 12px var(--num);color:var(--ink-3)">3</span><span class="sp"></span><span class="btn3 xs">${I('plus')}交流を記録</span></div>
+        <div class="tl">
+          <div class="ti"><span class="ic">${I('mail')}</span><div><b>メール：資料のお礼</b><p>ピッチ資料を送付。「DD は 10/20 までに」と返信あり。</p></div><span class="d">10/14</span></div>
+          <div class="ti"><span class="ic">${I('msg')}</span><div><b>オンライン面談 · 30 分</b><p>シリーズA の進め方。製造業の PoC 実績を聞かれた。次は数字を持って再面談。</p></div><span class="d">9/28</span></div>
+          <div class="ti"><span class="ic">${I('ticket')}</span><div><b>第4回 中日创业交流会で名刺交換</b><p>同じテーブル（3 番）。SaaS の投資テーマについて話した。</p></div><span class="d">6/21</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card nx">
+        <div class="ch"><b>次の一手</b><span class="sp"></span></div>
+        <div class="sg"><b>DD 資料を送る（10/20 まで）</b><span>面談で約束 · あと 3 日</span></div>
+        <div class="bt"><span class="btnP">${I('pen')}下書きを作成</span><span class="btnS">${I('calendar')}予定を追加</span></div>
+        <div class="ns">${I('lock')}送信はしません · 送信はあなたが行います</div>
+      </div>
+      <div class="card">
+        <div class="ch"><b>連絡先</b><span class="sp"></span></div>
+        <div class="ct"><span class="cm">${I('mail')}</span><span class="v">m.takahashi@aoba-vc.jp</span><span class="btn3 xs">メール</span><span class="btn3 xs">コピー</span></div>
+        <div class="ct"><span class="cm">${I('phone')}</span><span class="v">090-xxxx-2841</span><span class="btn3 xs">コピー</span></div>
+        <div class="ct"><span class="cm">${I('lineapp')}</span><span class="v">misaki_aoba</span><span class="btn3 xs">コピー</span></div>
+      </div>
+    </div>
+  </div>
+</section>`;
+
+/* ===== 浮层 / 表单小件 ===== */
+const X = `<span class="ib3 xs">${I('x')}</span>`;
+const mdl = (size, title, sub, body, foot) => `<div class="ovl"><div class="mdl ${size}"><div class="mh"><div class="t"><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}</div>${X}</div><div class="mb">${body}</div><div class="mf">${foot}</div></div></div>`;
+const fld = (label, inner, after = '') => `<div class="fld"><label>${label}</label>${inner}${after}</div>`;
+const inp = (v, cls = '') => `<div class="inp ${cls}">${v}</div>`;
+const sel = (v, cls = '') => `<div class="sel ${cls}">${v}${I('down')}</div>`;
+const chip = (t, on) => `<span class="nw2-chip${on ? ' on' : ''}">${on ? I('check') : ''}${t}</span>`;
+const seg = (items, on = 0) => `<span class="seg3">${items.map((t, k) => `<span class="${k === on ? 'on' : ''}">${t}</span>`).join('')}</span>`;
+const stp = (cur) => `<div class="stp">${['ファイルを選ぶ', '列の対応を確認', 'まとめて確認', '人脈に追加'].map((t, k) => `${k ? '<span class="ln"></span>' : ''}<span class="st ${k < cur ? 'done' : k === cur ? 'cur' : ''}"><i>${k < cur ? I('check') : k + 1}</i>${t}</span>`).join('')}</div>`;
+const back = (t) => `<a class="back">${I('left')}${t}</a>`;
+const h = (title, sub, right = '') => `<div class="nw2-h"><h2>${title}</h2>${sub ? `<span>${sub}</span>` : ''}${right ? `<span class="sp"></span>${right}` : ''}</div>`;
+const main = (inner, rcol) => `<section class="main3"${rcol ? ` style="--rcol:${rcol}px"` : ''}>${inner}</section>`;
+/* ---- 11-29 晚 · 二级界面「不平淡」手法（nw3-）：对象预览 / 头卡 / 摘要带 / 分区小标题 + 来源 / 示例行 ---- */
+const obj3 = (a, n, c, right = '', cls = '') => `<div class="nw3-obj ${cls}"><span class="avM m">${a}</span><div class="t"><b>${n}</b><span>${c}</span></div>${right}</div>`;
+const hd3 = (o) => `<div class="card nw3-hd"><div class="fg">${o.fig}</div><div class="id"><div class="t"><h2>${o.title}</h2>${o.tag || ''}</div><span>${o.sub}</span></div>${o.btns ? `<div class="bt">${o.btns}</div>` : ''}<div class="nums">${o.nums.map(([l, v, u, x]) => `<div><span>${l}</span><b class="num">${v}${u ? `<small>${u}</small>` : ''}</b>${x || ''}</div>`).join('')}</div></div>`;
+const band3 = (k, say, why, fig) => `<div class="card nw3-band"><div class="say"><span class="k">${k}</span><p>${say}</p>${why ? `<span class="w">${why}</span>` : ''}</div><div class="fig">${fig}</div></div>`;
+const sh3 = (t, d = '') => `<div class="nw3-sh"><b>${t}</b>${d ? `<span>${d}</span>` : ''}</div>`;
+const SRC3 = { self: ['user', '本人'], me: ['pen', 'あなたが変更'], est: ['target', '役職から推定'], ev: ['ticket', 'イベント'] };
+const fld3 = (label, src, inner, after = '') => `<div class="fld nw3-fs"><label>${label}<span class="nw3-src${src === 'me' ? ' me' : ''}">${I(SRC3[src][0])}${SRC3[src][1]}</span></label>${inner}${after}</div>`;
+const pips3 = (n, on) => `<span class="nw3-pips">${Array.from({ length: n }, (_, k) => `<i class="${k < on ? 'on' : ''}"></i>`).join('')}</span>`;
+const smp3 = (rows, cls = '') => `<div class="nw3-smp ${cls}">${rows.map(([a, n, c]) => `<div><span class="avM m">${a}</span><div class="m"><b>${n}</b><span>${c}</span></div><span class="ptag ask">サンプル</span></div>`).join('')}</div>`;
+
+/* ======================================================================
+   A · 人脈分析
+   ====================================================================== */
+const aTabs = (on) => `<div class="nw2-tabs">${seg(['構造', '機会', 'インサイト'], on)}<span class="sp"></span></div>`;
+const bars = (rows, onIdx = -1, max) => `<div class="nw2-bars">${rows.map(([l, n], k) => `<div class="nw2-bar${k === onIdx ? ' on' : ''}${l === '未設定' || l === 'その他' ? ' mute' : ''}"><span>${l}</span><i><b style="width:${n / max * 100}%"></b></i><em>${n}</em><small>${Math.round(n / rows.reduce((a, r) => a + r[1], 0) * 100)}%</small></div>`).join('')}</div>`;
+const sbars = (rows, max, onIdx = -1) => `<div class="nw2-bars">${rows.map(([l, n], k) => `<div class="nw2-bar s${k === onIdx ? ' on' : ''}${l === '未設定' ? ' mute' : ''}"><span>${l}</span><i><b style="width:${n / max * 100}%"></b></i><em>${n}</em></div>`).join('')}</div>`;
+const IND_MANY = [['投資・金融', 74], ['製造業', 57], ['SaaS・IT', 49], ['商社・流通', 31], ['士業・コンサル', 22], ['その他', 53]];
+const IND_FEW = [['投資・金融', 5], ['SaaS・IT', 3], ['製造業', 3], ['商社・流通', 1], ['未設定', 2]];
+const drillRows = [
+  ['高', '高橋 美咲', '青葉ベンチャーズ · パートナー', 'プラン', 'goal', 'ticket', '第4回 交流会', '6/21', ''],
+  ['山', '山本 彩', '東都キャピタル · シニアアソシエイト', '約束', 'todo', 'mail', 'メール', '24日前', 'warn'],
+  ['森', '森 恭平', '東雲キャピタル · プリンシパル', 'プラン', 'goal', 'msg', '面談', '11/02', ''],
+  ['王', '王 浩然', '星海資本 · 投資', '紹介', 'ask', 'ticket', '第3回 交流会', '3/15', ''],
+  ['佐', '佐藤 健', '青葉ベンチャーズ · アソシエイト', '情報不足', 'plain', 'card', '名刺交換', '10/18', ''],
+  ['中', '中村 由美', 'みらい信託 · 法人営業', '提携', 'offer', 'phone', '電話', '1週間前', ''],
+  ['陳', '陳 婷', '星海資本 · VP', 'プラン', 'goal', 'ticket', '第4回 交流会', '6/21', ''],
+];
+const drow = ([a, n, c, tag, kind, ti, how, t, w], on) => `<div class="crow cmp${on ? ' on' : ''}"><div class="nm"><span class="avM">${a}</span><div style="min-width:0"><b>${n}</b><div class="sub2"><span class="ptag ${kind}">${tag}</span><span class="mm">${c}</span></div></div></div>${NS.meta(NS.icon(ti), how, t, w)}</div>`;
+const drill = (title, count, rows, total, pages, to = 20) => `<div class="card">
+  <div class="ch"><b>${title}</b><span>${count}</span><span class="sp"></span><a>人脈一覧で開く${I('right')}</a></div>
+  <div class="nw2-tb"><span class="lsrch">${I('search')}<span>名前・会社で検索</span></span>${sel('目標に近い順')}</div>
+  <div class="lbody nw2-h3">${rows.map((r) => drow(r)).join('')}</div>
+  ${pagerS(1, to, total, '人', pages)}
+</div>`;
+const aHead = (sub) => back('人脈') + h('人脈分析', sub);
+
+const A1 = S + main(aHead('10人から使えます') + `
+<div class="nw2-grid">
+  <div class="col">
+    <div class="card"><div class="nw2-lock">${I('lock')}<b>あと 5人で分析が始まります</b><span>10人から、業界の偏り・足りない人・再会すべき人が見えてきます。名刺の画像をまとめてドロップできます。</span>
+      <div class="nw3-slots">${['伊', '高', '山', '松', '鈴'].map((a) => `<span class="avM">${a}</span>`).join('')}${'<i></i>'.repeat(5)}</div><span class="nw2-s">いまの人脈 · 伊藤 直子、高橋 美咲 ほか</span>
+      <div class="nw2-acts"><span class="btn3">${J('file')}CSV を取り込む</span><span class="btn3 p">${I('scan')}名刺を追加</span></div></div></div>
+    <div class="card">
+      <div class="ch"><b>分析の例</b><span class="sp"></span></div>
+      <div class="nw2-pv"><div>${I('chart')}<b>構造</b><span>業界・役職層・地域・出会った場所</span></div><div>${I('target')}<b>機会</b><span>再会すべき人・止まっている関係</span></div><div>${I('bulb')}<b>インサイト</b><span>人脈の傾向と、その理由</span></div></div>
+      <div class="nw2-fade" style="margin-top:14px">${bars([['投資・金融', 74], ['製造業', 57], ['SaaS・IT', 49], ['商社・流通', 31]], -1, 74)}</div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="drop">${J('upload')}<b>名刺の写真をここにドロップ</b><span>JPG · PNG · HEIC · 一度に最大 100枚</span><span class="btn3">ファイルを選ぶ</span></div></div>
+    <div class="card"><div class="ch"><b>ほかの方法で取り込む</b><span class="sp"></span></div>
+      ${[['link', 'LinkedIn から', '書き出した CSV ファイルを読み込みます'], ['mobile', '連絡先（vCard）', 'iPhone や Google の連絡先から'], ['user', '招待コード', '相手が自分で入力 → お互いの人脈に自動で追加']].map(([i, t, s]) => `<div class="nw2-nx"><span class="ai">${I(i)}</span><div><b>${t}</b><span>${s}</span></div><span class="nw2-go">${I('right')}</span></div>`).join('')}
+    </div>
+  </div>
+</div>`, 360);
+
+const A2 = S + main(aHead('11/28 更新') + aTabs(0) + band3('構造 · 参考値', '投資・金融がいちばん多く、SaaS・IT と製造業が続きます', '人数が少ないうちは参考値です。増えるほど「機会」「インサイト」が安定します',
+  `<div class="nw3-scale"><div class="tr"><i style="width:${14 / 30 * 100}%"></i><u style="left:${10 / 30 * 100}%"></u><u style="left:100%"></u></div><div class="lb"><span class="t" style="left:${14 / 30 * 100}%">いま 14人</span><span class="b" style="left:${10 / 30 * 100 - 1}%">10人 · 分析開始</span><span class="b" style="right:0">30人 · 安定</span></div></div>`) + `
+<div class="nw2-grid">
+  <div class="col">
+    <div class="card"><div class="ch"><b>業界</b><span class="sp"></span><span>タップで名簿</span></div>${bars(IND_FEW, -1, 5)}</div>
+    <div class="nw2-two">
+      <div class="card"><div class="ch"><b>役職層</b><span class="sp"></span></div>${sbars([['経営層', 4], ['部長クラス', 3], ['担当者', 5], ['未設定', 2]], 5)}</div>
+      <div class="card"><div class="ch"><b>出会った場所</b><span class="sp"></span></div>${sbars([['イベント', 8], ['紹介', 3], ['訪問・商談', 2], ['その他', 1]], 8)}</div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>名簿</b><span class="sp"></span></div>${smp3([['高', '高橋 美咲', '青葉ベンチャーズ · パートナー'], ['森', '森 恭平', '東雲キャピタル · プリンシパル'], ['王', '王 浩然', '星海資本 · 投資']], 'rl')}<p class="nw2-s">業界や機会を選ぶと、ここに名簿が出ます。</p></div>
+  </div>
+</div>`, 400);
+
+/* ---- 11-29 午 重做：分析 = 结论 + 依据 + 下一步，不是只给数字和名单 ---- */
+const ctxTabs = (on) => `<div class="nw2-tabs">${seg(['構造', '機会', 'インサイト'], on)}<span class="sp"></span><span class="nw2-cnt">プラン「シリーズA で 3 億円を調達」に対して</span></div>`;
+const aiCard = (title, paras, ev, foot = 'このあと 3人増えたら自動で見直します') => `<div class="card nw2-aic"><div class="att"><div class="ah">${I('sparkle')}<b>${title}</b><span class="sp"></span><span class="n">11/28 時点 · 286人</span></div>
+  <div class="ab">${paras.map((p) => `<p class="pl">${p}</p>`).join('')}<div class="nw2-ev">${I('flag')}根拠：${ev.map((e) => `<a>${e}</a>`).join('')}</div></div>
+  <div class="af"><span class="nt">${foot}</span><span class="sp"></span><span class="btn3 xs">${I('refresh')}見直す</span></div></div></div>`;
+const tiers = `<div class="card"><div class="ch"><b>関係の強さ</b><span class="sp"></span><span>30日前と比べて</span></div>
+  <div class="nw2-stk"><i style="width:6%;--c:var(--acc)"></i><i style="width:22%;--c:color-mix(in oklab,var(--acc) 62%,var(--card))"></i><i style="width:68%;--c:var(--acc-2)"></i><i style="width:4%;--c:var(--ink-4)"></i></div>
+  <div class="nw2-tier">${[['var(--acc)', 'コア', 18, '+3', 'やりとりが多く、続いている'], ['color-mix(in oklab,var(--acc) 62%,var(--card))', 'やりとりあり', 64, '+7', '直近にやりとりがある'], ['var(--acc-2)', '新しい', 192, '+21', '名刺交換のみ・1回だけ'], ['var(--ink-4)', '休眠中', 12, '+4', '以前は続いていて 60日途切れた']].map(([c, l, n, d, s]) => `<div><span class="k" style="--c:${c}">${l}</span><b class="num">${n}<small>人</small></b><span class="pill">${d}</span><span class="s">${s}</span></div>`).join('')}</div>
+  <div class="nw2-why">${I('flag')}根拠：やりとりの記録（面談・メール・交流会・メモ）から自動で判定。手で付ける段階は使いません</div></div>`;
+const pbars = (rows, max) => `<div class="nw2-bars">${rows.map(([l, n, plan]) => `<div class="nw2-bar${plan ? ' on2' : ''}${l === 'その他' ? ' mute' : ''}"><span>${l}</span><i><b style="width:${n / max * 100}%"></b></i><em>${n}</em><small>${plan ? '<span class="nw2-pm">プラン</span>' : `${Math.round(n / 286 * 100)}%`}</small></div>`).join('')}</div>`;
+const need = (t, step, have, want, note) => `<div class="nw2-need"><div><b>${t}</b><span>${step}</span></div><i>${Array.from({ length: want }, (_, k) => `<u class="${k < have ? 'on' : ''}"></u>`).join('')}</i><em class="num">${have} / ${want}</em><span class="st${have >= want ? ' ok' : ''}">${note}</span></div>`;
+
+const A3 = S + main(aHead('286人 · 11/28 更新') + ctxTabs(0) + `
+<div class="nw2-grid">
+  <div class="col">
+    ${aiCard('人脈の形', ['投資・金融は <b>74人</b> と厚く、プランの Step 3「投資家リスト」は人数としては足りています。足りないのは Step 2 の「事業会社の購買担当」で、いまは 1人だけです。', '役職は部長クラス以下が 66%。決裁者（経営層）とのつながりの 8割は「新しい」のままで、名刺交換から先に進んでいません。'], ['業界の分布（286人）', '役職層', 'プランの必要人脈 4項目', '関係の強さ'])}
+    ${tiers}
+    <div class="card"><div class="ch"><b>業界</b><span class="sp"></span><span>主色 = プランで必要な業界 · 行を押すと名簿</span></div>${pbars([['投資・金融', 74, 1], ['製造業', 57, 1], ['SaaS・IT', 49], ['商社・流通', 31], ['士業・コンサル', 22], ['その他', 53]], 74)}</div>
+    <div class="nw2-three">
+      <div class="card"><div class="ch"><b>役職層</b><span class="sp"></span></div>${sbars([['経営層', 63], ['部長クラス', 88], ['担当者', 102], ['未設定', 33]], 102)}</div>
+      <div class="card"><div class="ch"><b>地域</b><span class="sp"></span></div>${sbars([['東京', 168], ['大阪', 41], ['上海', 29], ['その他', 48]], 168)}</div>
+      <div class="card"><div class="ch"><b>出会った場所</b><span class="sp"></span></div>${sbars([['イベント', 97], ['紹介', 54], ['訪問・商談', 61], ['その他', 74]], 97)}</div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>プランに必要な人</b><span class="sp"></span><span class="num">7 / 11 人</span></div>
+      ${need('VC・投資家', 'Step 3', 5, 5, '足りている')}
+      ${need('事業会社の購買担当', 'Step 2', 1, 3, 'あと 2人')}
+      ${need('製造業の経営者', 'Step 2', 1, 2, 'あと 1人')}
+      ${need('会計士・税理士', 'Step 4', 0, 1, 'あと 1人')}
+      <div class="nw2-why">${I('flag')}根拠：プランの必要人脈と、確認済みの関連づけ</div>
+      <div class="nw2-acts"><span class="btn3 s">プランを見る</span><span class="btn3 p">${I('target')}足りない人の探し方</span></div>
+    </div>
+    <div class="card"><div class="ch"><b>気づいたこと</b><span class="sp"></span></div>
+      ${[['紹介でつながった 54人は、6割が「やりとりあり」以上。イベントでつながった人は 2割にとどまります。', '出会った場所 × 関係の強さ'], ['上海の 29人のうち 22人が投資・金融。製造業の人は 1人もいません。', '地域 × 業界'], ['この 3か月で増えた 46人のうち、経営層は 4人だけです。', '月別の追加 × 役職層']].map(([t, e], k) => `<div class="nw2-obs"><span class="n num">${k + 1}</span><div><p>${t}</p><span>根拠：${e}</span></div></div>`).join('')}
+    </div>
+  </div>
+</div>`, 400);
+
+const dRows = [
+  ['高', '高橋 美咲', '青葉ベンチャーズ · パートナー', 'プラン', 'goal', 'コア', 'ticket', '第4回 交流会', '6/21'],
+  ['山', '山本 彩', '東都キャピタル · シニアアソシエイト', '約束', 'todo', 'やりとりあり', 'mail', 'メール', '24日前'],
+  ['森', '森 恭平', '東雲キャピタル · プリンシパル', 'プラン', 'goal', 'やりとりあり', 'msg', '面談', '11/02'],
+  ['陳', '陳 婷', '星海資本 · VP', 'プラン', 'goal', '休眠中', 'ticket', '第4回 交流会', '6/21'],
+  ['王', '王 浩然', '星海資本 · 投資', '紹介', 'ask', '新しい', 'ticket', '第3回 交流会', '3/15'],
+  ['佐', '佐藤 健', '青葉ベンチャーズ · アソシエイト', '情報不足', 'plain', '新しい', 'card', '名刺交換', '10/18'],
+  ['中', '中村 由美', 'みらい信託 · 法人営業', '提携', 'offer', '新しい', 'phone', '電話', '1週間前'],
+  ['小', '小林 誠', 'K2 パートナーズ · 代表', 'プラン', 'goal', 'やりとりあり', 'msg', '面談', '9/30'],
+];
+const A3B = S + main(back('人脈分析') + h('投資・金融', '74人 · 人脈分析から') + `<div class="nw2-tabs">${seg(['すべて', 'コア', 'やりとりあり', '新しい', '休眠中'], 0)}<span class="sp"></span><span class="lsrch">${I('search')}<span>名前・会社で検索</span></span>${sel('目標に近い順')}</div>
+<div class="nw2-grid">
+  <div class="col"><div class="card listcard"><div class="nw2-dh"><span>人</span><span>関係</span><span>最終接点</span></div>
+    ${dRows.map(([a, n, c, tag, kind, tier, ti, how, t]) => `<div class="nw2-dr"><div class="nm"><span class="avM m">${a}</span><div style="min-width:0"><b>${n}</b><div class="sub2"><span class="ptag ${kind}">${tag}</span><span class="mm">${c}</span></div></div></div><span class="nw2-tl">${tier}</span>${NS.meta(NS.icon(ti), how, t)}</div>`).join('')}
+    ${pagerS(1, 20, 74, '人', 4)}</div></div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>この 74人について</b><span class="sp"></span></div>
+      <div class="nw2-stk"><i style="width:8%;--c:var(--acc)"></i><i style="width:24%;--c:color-mix(in oklab,var(--acc) 62%,var(--card))"></i><i style="width:61%;--c:var(--acc-2)"></i><i style="width:7%;--c:var(--ink-4)"></i></div>
+      <div class="nw2-leg2">${[['コア', 6], ['やりとりあり', 18], ['新しい', 45], ['休眠中', 5]].map(([l, n]) => `<span>${l} <b class="num">${n}</b></span>`).join('')}</div>
+      <div class="nw2-obs" style="margin-top:14px"><span class="n num">1</span><div><p>プランの「VC・投資家」に関連づいているのは 5人。ほかに当てはまりそうな人が 3人います。</p><span>根拠：プランの必要人脈 · 役職と会社</span></div></div>
+      <div class="nw2-acts"><span class="btn3 s">${I('users')}人脈一覧で開く</span><span class="btn3 p">${I('check')}3人を確認する</span></div>
+    </div>
+  </div>
+</div>`, 360);
+
+const cand = (a, n, c, why, btns) => `<div class="nw2-cd"><span class="avM m">${a}</span><div class="t"><b>${n}</b><span class="mm">${c}</span><p>${why}</p></div><div class="b">${btns}</div></div>`;
+const A4 = S + main(aHead('286人 · 11/28 更新') + ctxTabs(1) + `
+<div class="nw2-grid">
+  <div class="col">
+    <div class="card"><div class="ch"><b>事業会社の購買担当</b><span class="ptag goal">Step 2</span><span class="sp"></span><span class="num nw2-c">1 / 3 人</span></div>
+      <p class="nw2-p">いまの人脈に購買担当は 1人だけ。紹介してもらうのが近道です。製造業の 57人のうち、購買・調達とつながっていそうな人が 3人います。</p>
+      <div class="sect">紹介を頼める人</div>
+      ${cand('伊', '伊藤 直子', 'ハルモニア · 事業開発', '「製造業の販路を探している」と話していた。前職は大手部品メーカーの調達部', `<span class="btn3 xs">${I('edit')}紹介の依頼を下書き</span>`)}
+      ${cand('鈴', '鈴木 大輔', '北辰製作所 · 経営企画', '社内に購買部があり、9/12 の名刺交換でサプライヤー開拓の話をした', `<span class="btn3 xs">${I('edit')}紹介の依頼を下書き</span>`)}
+      <div class="nw2-why">${I('flag')}根拠：伊藤 直子・鈴木 大輔のメモ / 会社の業界 · iOrbit の見立て（11/28）</div>
+    </div>
+    <div class="card"><div class="ch"><b>VC・投資家</b><span class="ptag goal">Step 3</span><span class="sp"></span><span class="num nw2-c">5 / 5 人</span></div>
+      <p class="nw2-p">人数は足りています。次は関係を進める段階です。5人のうち 2人は 60日以上やりとりがありません。</p>
+      <div class="sect">確認待ち · プランに当てはまりそうな人</div>
+      ${cand('小', '小林 誠', 'K2 パートナーズ · 代表', 'シード〜シリーズA の SaaS に投資。9/30 に面談済み', `<span class="btn3 xs">違う</span><span class="btn3 xs p">当てはまる</span>`)}
+      <div class="sect">声をかける順</div>
+      ${cand('陳', '陳 婷', '星海資本 · VP', '第4回 交流会（6/21）以来 161日。シリーズA の時期を聞かれていた', `<span class="btn3 xs">${I('edit')}下書きを作成</span>`)}
+      ${cand('森', '森 恭平', '東雲キャピタル · プリンシパル', '11/02 の面談で「数字が出たらもう一度」と言われている', `<span class="btn3 xs">${I('calendar')}予定を追加</span>`)}
+    </div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>今週やること</b><span class="sp"></span><span>プランから</span></div>
+      ${[['伊藤 直子さんに購買担当の紹介を頼む', 'Step 2 · 期限 12/3'], ['陳 婷さんへ近況の連絡', 'Step 3 · 161日 連絡なし'], ['小林 誠さんをプランに当てはめるか決める', 'Step 3 · 確認待ち']].map(([t, s]) => `<div class="nw2-todo"><span class="ck"></span><div><b>${t}</b><span>${s}</span></div><span class="btn3 xs">${I('plus')}Task</span></div>`).join('')}
+    </div>
+    <div class="card"><div class="ch"><b>休眠しかけている関係</b><span>12人</span><span class="sp"></span></div>
+      ${[['山', '山本 彩', '約束したまま 24日', 'todo'], ['陳', '陳 婷', '161日 やりとりなし', ''], ['王', '王 浩然', '259日 やりとりなし', ''], ['中', '中村 由美', '102日 やりとりなし', '']].map(([a, n, s, k]) => `<div class="nw2-sl"><span class="avM xs">${a}</span><div><b>${n}</b><span class="${k ? 'bad' : ''}">${s}</span></div><span class="btn3 xs">下書き</span></div>`).join('')}
+      ${pagerS(1, 4, 12, '人', 3)}
+      <div class="nw2-why">${I('flag')}根拠：以前は「やりとりあり」以上で、60日以上記録がない人</div>
+    </div>
+  </div>
+</div>`, 400);
+
+const insRows = [
+  ['高', '高橋 美咲', '青葉ベンチャーズ', 'Step 3「投資家リスト」の本命。SaaS のシリーズA を担当', 'DD 資料を 10/20 までに送る', 'コア'],
+  ['伊', '伊藤 直子', 'ハルモニア', 'Step 2 の購買担当につながる一番近い人', '購買担当の紹介を頼む', 'やりとりあり'],
+  ['陳', '陳 婷', '星海資本', '投資家だが 161日 途切れている。時期を聞かれていた', '近況を送る', '休眠中'],
+  ['森', '森 恭平', '東雲キャピタル', '数字が出たら再面談の約束あり', '月次の数字を添えて日程を出す', 'やりとりあり'],
+  ['鈴', '鈴木 大輔', '北辰製作所', '製造業の経営企画。購買部への紹介ルート候補', '購買部の担当者を聞く', '新しい'],
+  ['小', '小林 誠', 'K2 パートナーズ', 'プランの「VC・投資家」に当てはまりそう（確認待ち）', '当てはまるか決める', 'やりとりあり'],
+  ['王', '王 浩然', '星海資本', '陳 婷さんの同僚。直接の用件はまだない', '—', '新しい'],
+];
+const A5 = S + main(aHead('286人 · 11/28 更新') + ctxTabs(2) + `
+<div class="nw2-grid">
+  <div class="col"><div class="card listcard">
+    <div class="ch"><b>一人ひとりの見立て</b><span>プランに関係する 41人</span><span class="sp"></span><span class="lsrch">${I('search')}<span>名前・会社で検索</span></span>${sel('関係の深い順')}</div>
+    <div class="nw2-ih"><span>人</span><span>プランとの関係</span><span>次の一手</span></div>
+    ${insRows.map(([a, n, c, rel, nx, tier]) => `<div class="nw2-ir"><div class="nm"><span class="avM m">${a}</span><div style="min-width:0"><b>${n}</b><span class="mm">${c} · ${tier}</span></div></div><p>${rel}</p><p class="nx">${nx}</p></div>`).join('')}
+    ${pagerS(1, 7, 41, '人', 5)}
+  </div></div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>出会い方で、進み方が違う</b><span class="sp"></span></div>
+      <p class="nw2-p">投資・金融の 74人。紹介でつながった人は <b class="num">58%</b> が「やりとりあり」以上に進み、イベントだと 21%。</p>
+      <div style="margin-top:10px"><div class="nw2-cmpb on"><span>紹介経由</span><i><b style="width:58%"></b></i><em>58%</em></div><div class="nw2-cmpb"><span>イベント経由</span><i><b style="width:21%"></b></i><em>21%</em></div></div>
+      <div class="nw2-why">${I('flag')}根拠：74人の出会った場所と関係の強さ。相関であり、因果ではありません</div>
+      <div class="nw2-acts"><span class="btn3 s">紹介でつながった人を見る</span></div>
+    </div>
+    <div class="card"><div class="ch"><b>製造業が今月 +9人</b><span class="sp"></span></div>
+      <p class="nw2-p">Step 2 で必要な業界です。11/22 の交流会で 6人増えました。</p>
+      <div class="mcol" style="height:72px;margin-top:12px">${[2, 3, 2, 5, 4, 9].map((v, k, a) => `<i style="height:${v / 9 * 100}%" class="${k === a.length - 1 ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="mx"><span>6月</span><span>11月</span></div>
+      <div class="nw2-why">${I('flag')}根拠：製造業の月別の追加人数（直近 6か月）</div>
+    </div>
+  </div>
+</div>`, 400);
+
+const A6 = S + main(aHead('') + `<div class="nw2-grid one"><div class="card nw2-empty"><div class="none2">${J('alert')}<b>人数を読み込めませんでした</b><span>人脈の一覧はそのまま使えます。</span><span class="btn3 p">${I('refresh')}再試行</span></div></div></div>`);
+
+const bn = () => `<div class="nw2-bn"><div class="nm"><span class="bone c"></span><div><span class="bone w60"></span><span class="bone w45 h8"></span></div></div><div class="nw2-bone-g"><span class="bone w30"></span><span class="bone w80 h8"></span></div><div class="nw2-bone-g"><span class="bone w60"></span><span class="bone w45 h8"></span></div><span></span></div>`;
+const A7 = S + `
+<section class="main3" style="--rcol:400px">
+  <div class="phd"><div class="r1"><h2>人脈</h2><span class="sp"></span></div><div class="r2"><span class="bone h40" style="width:160px"></span></div></div>
+  <div class="ptabs"><span class="seg3"><span class="on">すべて</span><span>目標に関係</span><span>要フォロー</span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}名前・会社・メモで検索<kbd>/</kbd></span><span class="sp"></span><span class="srcs"><span>${I('card')}出どころ：すべて${I('down')}</span></span><span class="fbtn">${I('sliders')}絞り込み</span></div></div>
+  <div class="grid">
+    <div class="col"><div class="card listcard"><div class="thead"><span>人</span><span>つながりのポイント</span><span>最終接点</span><span></span></div>${Array.from({ length: 7 }, bn).join('')}</div></div>
+    <div class="col"><div class="card"><div class="ch"><b>人脈分析</b><span class="sp"></span></div><div class="nw2-bone-g"><span class="bone w30"></span>${[80, 60, 45, 30].map((w) => `<span class="bone w${w} h8"></span>`).join('')}<span class="bone w30" style="margin-top:12px"></span><span class="bone h40"></span><span class="bone h40"></span></div></div></div>
+  </div>
+</section>`;
+
+/* ======================================================================
+   B · 人物まわりの浮层
+   ====================================================================== */
+const B1 = net() + `<div class="ovl right"><div class="drw w">
+  <div class="nw2-dh"><span class="avM m">高</span><div class="t"><b>高橋 美咲<span class="dots sm">${dots(2)}</span></b><span>青葉ベンチャーズ · パートナー（VC）</span></div><span class="nw2-go">ページで開く${I('right')}</span>${X}</div>
+  <div class="nw2-da"><span class="ib3">${I('mail')}</span><span class="ib3">${I('phone')}</span><span class="ib3">${I('more')}</span><span class="sp"></span><span class="btnP">${I('send')}連絡する</span></div>
+  <div class="mb">
+    <div class="nw2-sec"><span class="sect">なぜ高橋さんか</span>
+      <div class="nw2-pts"><span class="ptag goal">プラン Step 3</span><span class="ptag offer">SaaS 投資</span><span class="ptag ask">紹介 2</span></div>
+      <p class="nw2-p">シリーズA の投資先を探していて、あなたのプラン「シリーズA で 3 億円を調達」の Step 3「投資家リスト」に合います。</p>
+      <div class="nw2-why">${I('card')}根拠：名刺 · プラン「シリーズA 資金調達」 · メモ「6/21 交流会」</div>
+      <div class="fit">${I('target')}プランの「VC・投資家」に当てはまりそうです<span class="sp"></span><span class="btn3 xs">違う</span><span class="btn3 xs p">当てはまる</span></div>
+    </div>
+    <div class="nw2-sec"><span class="sect">次の一手</span>
+      <div class="nw2-sg"><b>DD 資料を送る（10/20 まで）</b><span>面談で約束 · あと 3 日</span></div>
+      <div class="nw2-acts"><span class="nt">${I('lock')}送信はしません · 送信はあなたが行います</span><span class="sp"></span><span class="btn3">${I('calendar')}予定を追加</span><span class="btn3 p">${I('pen')}下書きを作成</span></div>
+    </div>
+    <div class="nw2-sec"><div class="nw2-row"><span class="sect">やりとり 3</span><span class="sp"></span><span class="nw2-go">すべて見る${I('right')}</span></div>
+      <div class="ti"><span class="ic">${I('mail')}</span><div><b>メール：資料のお礼</b><p>ピッチ資料を送付。「DD は 10/20 までに」と返信あり。</p></div><span class="d">10/14</span></div>
+      <div class="ti"><span class="ic">${I('msg')}</span><div><b>オンライン面談 · 30 分</b><p>シリーズA の進め方。次は数字を持って再面談。</p></div><span class="d">9/28</span></div>
+    </div>
+    <div class="nw2-sec"><span class="sect">連絡先</span>
+      <div class="ct"><span class="cm">${I('mail')}</span><span class="v">m.takahashi@aoba-vc.jp</span><span class="btn3 xs">メール</span><span class="btn3 xs">コピー</span></div>
+      <div class="ct"><span class="cm">${I('phone')}</span><span class="v">090-xxxx-2841</span><span class="btn3 xs">コピー</span></div>
+    </div>
+    <div class="nw2-sec"><span class="sect">つながり方</span><p class="nw2-s">招待コード K7Q-29M · 2026/6/21 · 共通の知人 · 松井 遥、伊藤 直子</p></div>
+  </div>
+</div></div>`;
+
+const B2 = person(1) + `<div class="pop nw2-at-more">
+  <div class="mi">${I('pen')}編集</div><div class="mi">${I('share')}共有する項目</div><div class="sep"></div>
+  <div class="mi dng">${I('link')}つながりを解除</div><div class="mi dng">${J('trash')}削除</div>
+</div>`;
+
+const B3 = person() + `<div class="ovl right"><div class="drw">
+  <div class="mh"><div class="t"><b>連絡先を編集</b><span>最終更新 11/20</span></div>${X}</div>
+  <div class="mb">
+    ${obj3('高', '高橋 美咲', '青葉ベンチャーズ · パートナー（VC） · 招待コードでつながった相手')}
+    <div class="bnr warn">${I('lock')}<span>同期停止 · <span class="sub">あなたが変更したため、本人の更新は反映されません</span></span></div>
+    ${sh3('基本情報', '本人が入力した値です。変えた項目だけ右に「あなたが変更」')}
+    ${fld3('氏名', 'self', inp('高橋 美咲'))}
+    <div class="frow">${fld3('会社', 'self', inp('青葉ベンチャーズ'))}${fld3('役職', 'me', inp('パートナー（投資担当）', 'focus'), `<span class="hint">本人の情報と違います（本人：パートナー）</span><span class="nw2-row"><span class="btn3 xs">${J('undo')}本人の値に戻す</span></span>`)}</div>
+    ${sh3('分類', '人脈の絞り込みと人脈分析に使います')}
+    ${fld3('業界・役職層', 'est', sel('投資・金融 · 経営層'), '<span class="hint">役職層は変更できます</span>')}
+    <div class="frow">${fld('段階', sel('関係構築'))}${fld3('地域', 'self', sel('東京'))}</div>
+    ${fld3('出会った場所', 'ev', sel('第4回 中日创业交流会（6/21）'))}
+    ${sh3('連絡先', '「連絡する」で使います')}
+    <div class="frow">${fld3('メール', 'self', inp('m.takahashi@aoba-vc.jp'))}${fld3('電話', 'self', inp('090-xxxx-2841'))}</div>
+    ${sh3('タグ')}
+    <div class="nw2-chips">${['VC', 'シリーズA', '交流会 6/21'].map((t) => `<span class="nw2-chip">${t}${I('x')}</span>`).join('')}<span class="nw2-chip more">${I('plus')}追加</span></div>
+    <div class="nw2-row" style="margin-top:6px"><span class="btn3 nw2-del">${J('trash')}この連絡先を削除</span></div>
+  </div>
+  <div class="mf"><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">保存</span></div>
+</div></div>`;
+
+const logBody = (o) => `
+  ${o.obj || ''}
+  <div class="fld"><label>方法</label><div>${seg(['対面', '電話', 'イベントで', 'その他'], o.ch)}</div></div>
+  ${fld('日付', inp(`${I('calendar')}<span>${o.date}</span><span class="nw2-s">${o.today ? '（今日）' : ''}</span>`))}
+  ${o.ev ? fld('どのイベント（選ばなくても可）', `<div class="nw2-chips">${chip(o.ev, true)}</div>`) : ''}
+  ${o.chips ? `<div class="fld"><label>話したこと（複数可）</label><div class="nw2-side">
+    <div>${[['相手', '業界', [['投資・金融', 0], ['SaaS', 0]]], ['相手', '提供できること', [['シード〜シリーズA の資金調達', 1], ['SaaS の事業計画レビュー', 0]]], ['相手', '探していること', [['製造業 × SaaS', 0]]]].map(([w, g, cs]) => `<div class="nw2-grp"><span><b>${w}</b>${g}</span><div class="nw2-chips">${cs.map(([t, on]) => chip(t, on)).join('')}</div></div>`).join('')}</div>
+    <div>${[['自分', '提供できること', [['製造業の PoC 先', 1], ['工場 DX の導入支援', 0]]], ['自分', '探していること', [['投資家の紹介', 0]]], ['自分', '話したい話題', [['資金調達', 0], ['海外展開', 0], ['採用', 0], ['補助金', 0]], 2]].map(([w, g, cs, more]) => `<div class="nw2-grp"><span><b>${w}</b>${g}</span><div class="nw2-chips">${cs.map(([t, on]) => chip(t, on)).join('')}${more ? `<span class="nw2-chip more">+${more}</span>` : ''}</div></div>`).join('')}</div>
+  </div></div>` : `<div class="fld"><label>話したこと</label><div class="nw2-note">${I('note')}<span>あなたと相手のプロフィールに、業界・リソース・話題がまだありません。<span class="nw2-go">プロフィールを整える${I('right')}</span></span></div></div>`}
+  ${fld(o.chips ? '補足' : '話した内容', `<div class="tarea${o.extra ? '' : ' ph'}">${o.extra || '何を話したか'}</div>`)}
+  <div class="nw2-note">${I('list')}<span>記録される内容：<b>${o.chName}</b> · ${o.preview}</span></div>`;
+const B4 = person() + mdl('', '交流を記録', '会った・話したを、ひとことで残す', logBody({ obj: obj3('高', '高橋 美咲', '青葉ベンチャーズ · パートナー', '<span class="nw2-s">最後のやりとり · 10/14 メール</span>'), ch: 0, chName: '対面', date: '2026/11/29', today: 1, chips: 1, extra: '次は数字を持って再面談。12 月前半で調整。', preview: '話したこと：シード〜シリーズA の資金調達、製造業の PoC 先　次は数字を持って再面談。12 月前半で調整。' }), `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">保存</span>`);
+const B5 = net() + mdl('', '交流を記録', '会った・話したを、ひとことで残す', logBody({ obj: obj3('鈴', '鈴木 大輔', '北辰製作所 · 経営企画', '<span class="nw2-s">9/12 名刺交換</span><span class="btn3 xs">相手を変える</span>'), ch: 2, chName: 'イベントで', date: '2026/09/12', ev: '第3回 中日创业交流会', chips: 0, extra: '工場の検査工程を自動化したいと話していた。資料を送る約束。', preview: '第3回 中日创业交流会　工場の検査工程を自動化したいと話していた。資料を送る約束。' }), `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">保存</span>`);
+
+const reachTitle = (name, tag, kind) => `${name} さんに連絡<span class="ptag ${kind}">${tag}</span>`;
+const B6 = person() + mdl('', '連絡する', '相手の Orbit 受信箱に届きます', `
+  ${obj3('高', '高橋 美咲', '青葉ベンチャーズ · Orbit を利用中', '<span class="ptag goal">メッセージ</span>')}
+  ${fld('メッセージ', `<div class="tarea nw2-pre" style="min-height:150px">高橋さん
+
+先日はオンライン面談のお時間をいただき、ありがとうございました。お約束の DD 資料（最新版）がまとまりましたので、数字を含めて 30 分ほどご説明させてください。下の候補からご都合のよい時間をお選びください。</div>`)}
+  <div class="nw2-prop"><div class="pr-h">${I('calendar')}<span>候補の時間 · 30分 · オンライン</span><span class="sp"></span><span class="btn3 xs">修正</span><span class="btn3 xs">外す</span></div>
+    ${['12/2（火）10:00 – 10:30', '12/3（水）14:00 – 14:30', '12/4（木）11:30 – 12:00'].map((t, k) => `<div class="pr-s"><span class="no">${k + 1}</span>${t}</div>`).join('')}</div>`,
+  `<span class="nt">${I('calendar')}相手が時間を選ぶと確定し、双方のカレンダーに入ります</span><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">${I('send')}送信</span>`);
+
+const wk = () => { const days = ['12/1（月）', '12/2（火）', '12/3（水）', '12/4（木）', '12/5（金）'];
+  const times = []; for (let m = 9 * 60; m < 15 * 60; m += 30) times.push(m);
+  const busy = { '0-2': '社内 MTG', '0-3': '', '1-8': 'ランチ', '1-9': '', '2-0': '移動', '3-4': '顧客訪問', '3-5': '', '3-6': '', '4-2': '採用面接', '4-3': '' };
+  const selc = { '1-2': '1', '2-10': '2', '3-5x': '', '3-10': '3' };
+  let out = `<span></span>${days.map((d) => `<span>${d}</span>`).join('')}`;
+  times.forEach((m, r) => { out += `<em class="${m % 60 ? 'h' : ''}">${Math.floor(m / 60)}:${m % 60 ? '30' : '00'}</em>`;
+    days.forEach((_, c) => { const k = `${c}-${r}`; if (k in busy) out += `<i class="busy">${busy[k]}</i>`; else if (k in selc) out += `<i class="pick">${selc[k] ? '候補 ' + selc[k] : ''}</i>`; else if (c === 0 && r < 1) out += '<i class="off"></i>'; else out += '<i></i>'; }); });
+  return `<div class="nw2-wk">${out}</div>`; };
+const B7 = person() + mdl('l', '候補の時間を選ぶ · 最大 5 件', 'あなたの空き時間：月〜金 9:00–18:00 · 4時間前まで', `
+  ${obj3('高', '高橋 美咲', '青葉ベンチャーズ · メッセージに候補として入ります')}
+  <div class="nw2-row"><span class="nw2-s">所要時間</span>${seg(['30分', '45分', '60分'], 0)}<span class="nw2-s" style="margin-left:12px">形式</span>${seg(['オンライン', '対面', '電話'], 0)}<span class="sp"></span><span class="ib3 xs">${I('left')}</span><span class="nw2-s num">12/1 – 12/5</span><span class="ib3 xs">${I('right')}</span></div>
+  ${wk()}
+  <div class="nw2-lg"><span><i class="pick"></i>候補</span><span><i class="busy"></i>予定あり</span><span><i class="off"></i>空き時間外</span><span class="sp"></span><span>1 マス押すと会う長さ分、押したままなぞると時間帯を塗れます</span></div>`,
+  `<span class="nt">${I('check')}空き時間から直近 3 件を選んであります</span><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">3 件を挿入</span>`);
+
+const B8 = net() + mdl('', '連絡する', '送信はご自身で行います', `
+  ${obj3('鈴', '鈴木 大輔', '北辰製作所 · 名刺の連絡先', '<span class="ptag plain">メールの下書き</span>')}
+  ${fld('宛先', `<div class="nw2-ro">d.suzuki@hokushin-mfg.jp <em>· 名刺のアドレス</em></div>`)}
+  ${fld('件名', inp('先日の交流会のお礼と、検査工程の自動化について'))}
+  ${fld('本文', `<div class="tarea nw2-pre" style="min-height:196px">鈴木様
+
+第3回 中日创业交流会ではありがとうございました。お話しいただいた検査工程の自動化について、事例資料をお送りします。30 分ほどご説明の時間をいただけますと幸いです。
+
+12月2日（火）10:00 – 12:00
+12月4日（木）14:00 – 16:00
+（いずれも 30 分 · オンライン）</div>`)}
+  <div class="nw2-row"><span class="btn3">${I('calendar')}時間を選び直す</span></div>`,
+  `<span class="nt">${I('lock')}Orbit からはメールを送りません</span><span class="sp"></span><span class="btn3">${J('copy')}コピー</span><span class="btn3 p">${J('open')}メールアプリで開く</span>`);
+
+const B9 = person() + mdl('s', '相手に見せる情報', 'オンにした項目だけが届きます', `
+  ${obj3('高', '高橋 美咲', '招待コードでつながった相手 · 6/21')}
+  <div class="opt cb on"><i>${I('check')}</i>名前<span>常に共有</span></div>
+  ${[['会社・役職', 1], ['メール', 1], ['電話', 0], ['力になれること', 1], ['求めていること', 1]].map(([t, on]) => `<div class="opt cb${on ? ' on' : ''}"><i>${on ? I('check') : ''}</i>${t}</div>`).join('')}`,
+  `<span class="nt">あとから項目の変更やつながりの解除ができます。</span><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">保存</span>`);
+
+const B10 = person() + mdl('', 'つながりを解除しますか？', '', `
+  ${obj3('高', '高橋 美咲', '招待コードでつながった相手 · 6/21', '<span class="nw2-s">やりとり 3件</span>')}
+  <div class="nw2-tips">${['相手の人脈からも、あなたが外れます（通知はしません）', '本人入力の情報は今後更新されません', 'あなたのメモとやりとりの記録は残せます'].map((t, k) => `<div class="nw2-tip"><i>${k + 1}</i><span style="margin:3px 0 0">${t}</span></div>`).join('')}</div>
+  <div class="opt cb on"><i>${I('check')}</i>名前と会社だけの連絡先として残す</div>`,
+  `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p dng">つながりを解除する</span>`);
+
+const B11 = person() + mdl('s', 'この連絡先を削除しますか？', '', `${obj3('高', '高橋 美咲', '青葉ベンチャーズ · パートナー')}<p class="nw2-p">やりとり 3件・メモ 1件は消えません。削除したあとも「元に戻す」で取り消せます。</p>`,
+  `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p dng">削除する</span>`);
+
+const B12 = net({ rows: people.filter((p) => p[1] !== '高橋 美咲'), total: 4 }) + `<div class="tst">${I('check')}高橋 美咲さんを削除しました<span class="ta2">元に戻す</span></div>`;
+
+/* ======================================================================
+   C · 名单の絞り込み
+   ====================================================================== */
+const fg = (t, inner) => `<div class="nw2-fg"><span class="sect">${t}</span>${inner}</div>`;
+const C1 = net({ many: 1, anc: 1 }) + `<div class="pop nw2-at-flt">
+  <div class="nw2-fb">
+    ${fg('段階', `<div class="nw2-chips">${chip('知り合い', 0)}${chip('関係構築', 1)}${chip('要フォロー', 0)}</div>`)}
+    ${fg('業界', `<div class="nw2-cbl">${[['投資・金融', 74, 1], ['製造業', 57, 1], ['SaaS・IT', 49, 0], ['商社・流通', 31, 0], ['士業・コンサル', 22, 0], ['その他', 53, 0]].map(([t, n, on]) => `<div class="opt cb${on ? ' on' : ''}"><i>${on ? I('check') : ''}</i>${t}<em>${n}</em></div>`).join('')}</div>`)}
+    ${fg('地域', `<div class="nw2-chips">${['東京', '大阪', '上海', '深圳', 'シンガポール'].map((t, k) => chip(t, k === 0)).join('')}<span class="nw2-chip more">+9</span></div>`)}
+    ${fg('出会った場所', `<div class="nw2-chips">${['イベント', '紹介', '訪問・商談', 'その他'].map((t) => chip(t, 0)).join('')}</div>`)}
+    ${fg('情報の濃さ', `<div class="nw2-chips">${[['●○○ 身元だけ', 0], ['●●○ 名刺レベル', 0], ['●●● 関係まで', 0]].map(([t, on]) => chip(t, on)).join('')}</div>`)}
+    <span class="nw2-s">同じ項目内は「または」、項目どうしは「かつ」</span>
+  </div>
+  <div class="nw2-ff"><span class="nw2-s">該当 <b class="num">41</b> 人 / 286</span><span class="sp"></span><span class="btn3">クリア</span><span class="btn3 p">41人を表示</span></div>
+</div>`;
+const C2 = net({ many: 1, flt: 3, body: `<div class="nw2-in"><div class="none2">${I('search')}<b>条件に合う人はいません</b><span>絞り込みや検索の条件を変えてみてください。</span><div class="nw3-fc">${['段階：関係構築', '業界：投資・金融 / 製造業', '地域：東京'].map((t) => `<span class="chipS">${t}${I('x')}</span>`).join('')}</div><span class="btn3">クリア</span></div></div>` });
+
+/* ======================================================================
+   D · 人を追加する（名刺 / 手入力 / 取り込み / 招待）
+   ====================================================================== */
+const ph = (cls = 'm', bk, lb) => `<div class="nw2-ph ${cls}${bk ? ' bk' : ''}">${lb ? `<b class="lb">${lb}</b>` : ''}</div>`;
+const otherWays = `<div class="card"><div class="ch"><b>ほかの方法で取り込む</b><span class="sp"></span></div>
+  ${[['pen', '手入力', '名前だけでも追加できます'], ['link', 'LinkedIn から', '書き出した CSV ファイルを読み込みます'], ['mobile', '連絡先（vCard）', 'iPhone や Google の連絡先から'], ['list', 'CSV ファイル', 'Eight や表計算ソフトから'], ['ticket', 'イベントから', 'イベントで名刺を交換した人']].map(([i, t, s]) => `<div class="nw2-nx"><span class="ai">${I(i)}</span><div><b>${t}</b><span>${s}</span></div><span class="nw2-go">${I('right')}</span></div>`).join('')}
+  <p class="nw2-s" style="margin-top:10px">どの方法でも、最後は同じ「まとめて確認」で例外だけを見ます</p></div>`;
+const D1 = S + main(back('人脈') + h('名刺をスキャン', '撮るだけで会社・役職・連絡先を読み取り。まとめて最大 100枚') + `
+<div class="nw2-grid">
+  <div class="col">
+    <div class="bnr">${I('refresh')}<span>前回の読み取りが続いています <span class="sub">· 48枚中 3枚 読み取り済み</span></span><span class="sp"></span><span class="btn3 xs">開く</span></div>
+    <div class="card"><div class="drop" style="padding:40px 20px"><div class="nw3-fan l">${ph('m', 0, '表')}${ph('m', 1, '裏')}${ph('m', 0, '表')}</div><b>名刺の写真をここにドロップ</b><span>JPG · PNG · HEIC · 一度に最大 100枚 · 表と裏はペアにできます</span><span class="btn3 p">ファイルを選ぶ</span></div>
+      <div class="nw2-tips" style="grid-template-columns:repeat(3,1fr);margin-top:16px">${[['明るく、反射なしで', 'スマホで撮った写真で十分です'], ['1枚に 1名刺', '四隅が写るように撮ります'], ['裏は任意', '裏の写真は「前の名刺の裏にする」でペアに']].map(([t, s], k) => `<div class="nw2-tip"><i>${k + 1}</i><div><b>${t}</b><span>${s}</span></div></div>`).join('')}</div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>撮ったあと</b><span class="sp"></span></div>
+      <div class="nw2-tips">${[['読み取り', '読み終わるとそのまま人脈に入ります'], ['例外だけ確認', '確認が要るのは、重複と推測ありだけです'], ['全員 人脈へ', '会った場所を付けて追加します']].map(([t, s], k) => `<div class="nw2-tip"><i>${k + 1}</i><div><b>${t}</b><span>${s}</span></div></div>`).join('')}</div>
+      <div class="nw2-note" style="margin-top:12px">${I('lock')}<span>画像と内容はあなただけ。AI の学習には使いません。</span></div>
+    </div>
+    ${otherWays}
+  </div>
+</div>`, 340);
+
+const TRAY = 'PPPPSSPPPSSPPSS'.split('');
+const D2 = S + main(back('名刺をスキャン') + h('名刺をまとめて追加', 'まだ読み取っていません') + `<div class="nw2-tabs">${seg(['すべて <i>15</i>', '表＋裏 <i>9</i>', '表のみ <i>6</i>'], 0)}<span class="sp"></span><span class="btn3">${I('plus')}さらに追加</span></div>
+${band3('読み取りの前に', '表と裏の組み合わせを確かめてください', '各名刺の下のボタンで付け外しできます', `<div class="nw3-pair">${TRAY.map((t) => `<u class="${t === 'P' ? 'p' : ''}"></u>`).join('')}</div><div class="nw3-lg"><span style="--c:var(--acc)">表＋裏</span><span style="--c:var(--acc-2)">表のみ</span><span>一格 = 一人</span></div>`)}
+<div class="nw2-grid">
+  <div class="col">
+    <div class="card"><div class="nw2-tray">${TRAY.map((t, k) => t === 'P'
+      ? `<div class="nw2-tc pair"><div class="ps">${ph('m', 0, '表')}${ph('m', 1, '裏')}</div><div class="ft"><span class="num">${String(k + 1).padStart(2, '0')}</span>表＋裏</div><div class="ft"><span class="btn3 xs">裏を外す</span></div></div>`
+      : `<div class="nw2-tc"><div class="ps">${ph('m', 0, '表')}</div><div class="ft"><span class="num">${String(k + 1).padStart(2, '0')}</span>表のみ</div><div class="ft"><span class="btn3 xs">前の名刺の裏にする</span></div></div>`).join('')}</div>
+      <div class="nw2-acts"><span class="nt">閉じても読み取りは続きます</span><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">読み取りを開始（24枚）</span></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>うまく読み取るコツ</b><span class="sp"></span></div>
+      <div class="nw2-tips">${[['表と裏', '裏の写真は「前の名刺の裏にする」でペアにします。「裏を外す」で戻せます'], ['1枚に 1名刺', '1枚の写真には名刺を 1枚だけ写してください。四隅が写るときれいに読めます'], ['向き', '横向き・逆さまでも自動で補正します']].map(([t, s], k) => `<div class="nw2-tip"><i>${k + 1}</i><div><b>${t}</b><span>${s}</span></div></div>`).join('')}</div>
+      <div class="nw2-note" style="margin-top:14px">${I('lock')}<span>画像は読み取りにだけ使い、あなた以外には表示されません。</span></div>
+    </div>
+  </div>
+</div>`, 300);
+
+const st = { add: ['offer', '追加済み'], dup: ['ask', '重複'], gs: ['ask', '推測あり'], rd: ['goal', '読み取り中'], q: ['plain', '順番待ち'], ng: ['todo', '読み取れず'] };
+const PR = [['伊藤 直子', 'ハルモニア・ホールディングス · 事業開発部 部長', 'add', '表＋裏'], ['高橋 美咲', '青葉ベンチャーズ · パートナー', 'dup', '表'], ['森 恭平', '東雲キャピタル · プリンシパル', 'gs', '表＋裏'], ['4枚目を読み取り中', '', 'rd', '表'], ['5枚目', '', 'q', '表＋裏'], ['6枚目', '', 'q', '表'], ['7枚目', '', 'q', '表'], ['8枚目', '', 'q', '表＋裏']];
+const FAN = `<div class="nw3-fan">${ph('m')}${ph('m')}${ph('m')}</div>`;
+const D3 = S + main(back('人脈') + hd3({ fig: FAN, title: '名刺の読み取り', tag: '<span class="ptag goal">読み取り中</span>', sub: '11/29 開始 · このタブを閉じても続きます · 確認が要るのは、重複と推測ありだけです', nums: [['読み取り済み', '3', '/ 48枚', '<span class="nw3-pb"><i style="width:6%"></i></span>'], ['確認が必要', '2', '枚'], ['順番待ち', '44', '枚'], ['終わるまで', '約 5', '分']] }) + `
+<div class="nw2-grid">
+  <div class="col">
+    <div class="card">
+      <div class="nw2-tb"><span class="lsrch">${I('search')}<span>名前・会社で検索</span></span>${sel('状態：すべて')}</div>
+      <div class="thead nw2-pr"><span>名刺</span><span>状態</span><span>面</span><span></span></div>
+      <div class="lbody nw2-h3">${PR.map(([n, c, s, sd]) => `<div class="crow nw2-pr"><div class="nm">${s === 'q' || s === 'rd' ? `<div class="nw2-ph xs miss">${s === 'rd' ? '<i class="spin s"></i>' : J('file')}</div>` : ph('xs')}<div style="min-width:0"><b>${n}</b><span>${c || (s === 'q' ? 'アップロード済み · 順番待ち' : '名前・会社を読んでいます…')}</span></div></div><span class="nw2-st"><span class="ptag ${st[s][0]}">${st[s][1]}</span></span><span class="nw2-sd">${sd}</span><span class="act${s === 'dup' || s === 'gs' ? ' on' : ''}">${s === 'dup' || s === 'gs' ? '<span class="btn3 xs">確認</span>' : ''}</span></div>`).join('')}</div>
+      ${pagerS(1, 20, 48, '枚', 3)}
+    </div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>1枚ずつの状態</b><span class="sp"></span><span>左上から読み取り順</span></div>
+      <div class="nw3-cells">${Array.from({ length: 48 }, (_, k) => `<u class="${k === 0 ? 'a' : k < 3 ? 'k' : k === 3 ? 'r' : ''}"></u>`).join('')}</div>
+      <div class="nw3-lg"><span style="--c:var(--acc)">追加済み</span><span style="--c:var(--ink)">確認が必要</span><span style="--c:var(--acc-2)">読み取り中</span><span class="e">順番待ち</span></div>
+    </div>
+    <div class="nw2-note">${I('clock')}<span>終わると受信箱に届きます。</span></div>
+  </div>
+</div>`, 340);
+
+const Q = [['伊', '伊藤 直子', '重複', 'ask', 'メールが一致', 1], ['森', '森 恭平', '要確認', 'ask', '会社名の後半が欠けているかも'], ['?', '名前なし', '要確認', 'ask', '名前が読み取れませんでした'], ['陳', '陳 婷', '要確認', 'ask', '表と裏で内容が違います'], ['加', '加藤 健太', '重複', 'ask', '名前と会社が一致'], ['林', '林 翔太', '要確認', 'ask', 'メールの形式が違うかも'], ['—', '7枚目', '読み取れず', 'todo', '画像を読み取れませんでした'], ['王', '王 明', '要確認', 'ask', '業界・地域を選んでください']];
+const D4 = S + main(back('名刺の読み取り') + hd3({ fig: FAN, title: '名刺を確認', tag: '<span class="ptag todo">確認中</span>', sub: '11/29 の読み取り · 確認した名刺はすぐ保存されます', btns: '<span class="btnS">ここまでにする</span>', nums: [['名刺', '48', '枚'], ['そのまま追加', '36', '人'], ['確認済み', '0', '/ 8枚', pips3(8, 0)]] }) + `
+<div class="nw2-grid">
+  <div class="col">
+    <div class="card">
+      <div class="ch"><b>伊藤 直子 · 重複の可能性</b><span class="num">1枚目</span><span class="sp"></span><span>写真と見比べて、必要なら直してください</span></div>
+      <div class="nw2-iv" style="grid-template-columns:300px minmax(0,1fr)">
+        <div style="display:grid;gap:8px;justify-items:start">${ph('l', 0, '表')}${seg(['表', '裏'], 0)}</div>
+        <div style="display:grid;gap:12px">
+          <div class="bnr warn">${I('users')}<span>人脈にすでにいるかもしれません <span class="sub">· メールが一致</span></span></div>
+          <div class="nw2-cmp"><span class="hd"></span><span class="hd">人脈にいる人</span><span class="hd">この名刺</span>
+            <span class="k">名前</span><span>伊藤 直子</span><span>伊藤 直子</span>
+            <span class="k">会社</span><span>ハルモニア</span><span class="df">ハルモニア・ホールディングス<em>会社名の表記</em></span>
+            <span class="k">役職</span><span>事業開発</span><span class="df">事業開発部 部長<em>役職</em></span>
+            <span class="k">メール</span><span>n.ito@harmonia.example</span><span>n.ito@harmonia.example</span>
+            <span class="k">電話</span><span class="mt">—</span><span>03-xxxx-5521</span></div>
+          <div class="nw2-och"><div class="ocard on"><span class="opt rd on"><i></i></span><div><b>同じ人</b><span>空いている項目を名刺で補います。違う内容はメモに残し、元の情報は変えません</span></div></div><div class="ocard"><span class="opt rd"><i></i></span><div><b>別の人</b><span>新しい人として追加します</span></div></div></div>
+        </div>
+      </div>
+      <div class="nw2-acts"><span class="btn3">${I('pen')}読み取った内容を見る・直す</span><span class="sp"></span><span class="btn3">この名刺は追加しない</span><span class="btn3 p">伊藤 直子 に統合して次へ</span></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>確認が必要</b><span class="sp"></span><span>上から順に</span></div>
+      <div class="lbody">${Q.map(([a, n, tag, kind, why, on]) => `<div class="crow cmp nw2-one${on ? ' on' : ''}"><div class="nm"><span class="avM">${a}</span><div style="min-width:0"><b>${n}</b><div class="sub2"><span class="ptag ${kind}">${tag}</span><span class="mm">${why}</span></div></div></div></div>`).join('')}</div>
+    </div>
+    <div class="card"><div class="ch"><b>そのまま追加済み</b><span class="sp"></span><a>人脈で見る${I('right')}</a></div>
+      <p class="nw2-s">途中でやめても、残りはあとで続けられます</p>
+      <div class="nw2-keys"><span><kbd>Enter</kbd>確定</span><span><kbd>J</kbd>次の名刺</span><span><kbd>S</kbd>スキップ</span></div>
+    </div>
+  </div>
+</div>`, 340);
+
+const D5 = S + main(back('人脈') + hd3({ fig: FAN, title: '44人を人脈に追加しました', tag: '<span class="ptag offer">完了</span>', sub: '名刺 48枚 · 11/29', nums: [['新しく追加', '40', '人'], ['既存と統合', '3', '人'], ['読み取れず', '1', '枚']] }) + `
+<div class="nw2-grid">
+  <div class="col">
+    <div class="card"><div class="ch"><b>取り込み後の濃さ</b><span class="sp"></span></div>${sbars([['関係まで', 0], ['名刺レベル', 41], ['身元だけ', 2]], 41)}
+      <p class="nw2-s" style="margin-top:8px">会った場所「第4回 中日创业交流会（6/21）」を全員に付けました · 情報が少ない人は「あとで補完」で少しずつ</p>
+      <div class="nw2-acts"><span class="sp"></span><span class="btn3">${I('scan')}続けて撮る</span><span class="btn3 p">人脈で見る</span></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>次にやるといいこと</b><span class="sp"></span></div>
+      <div class="nw2-nx"><span class="ai">${I('flag')}</span><div><b>プランに関係しそうな人 · 6人</b><span>プランで候補を確認できます</span></div><span class="nw2-go">プランで見る${I('right')}</span></div>
+      <div class="nw2-nx"><span class="ai">${I('scan')}</span><div><b>読み取れなかった名刺</b><span>撮り直す / 手入力で補う</span></div><span class="btn3 xs">撮り直す</span></div>
+    </div>
+  </div>
+</div>`, 400);
+
+const D6 = S + main(back('人脈') + h('名刺の読み取り', '') + `<div class="nw2-grid one"><div class="card nw2-empty"><div class="none2">${I('clock')}<b>この読み取りは期限切れです</b><span>人脈に入った人はそのまま残っています。もう一度スキャンすると、新しい読み取りになります。</span><span class="btn3 p">${I('scan')}名刺をスキャン</span></div></div></div>`);
+
+const D7 = net() + `<div class="ovl right"><div class="drw">
+  <div class="mh"><div class="t"><b>手入力で追加</b><span>名前だけで保存できます</span></div>${X}</div>
+  <div class="mb">
+    <div class="nw2-row"><span class="btn3">${J('copy')}署名やテキストを貼り付け</span><span class="nw2-s">メールの署名を貼り付けると、項目に分けます</span></div>
+    ${sh3('基本情報', '会社を入れると、同じ会社の人がわかります')}
+    ${fld('名前 <span class="req">必須</span>', inp('高橋 美咲', 'focus'))}
+    <div class="bnr warn">${I('users')}<span>同じ人かもしれません：高橋 美咲 <span class="sub">· 統合すると両方の項目を残します</span></span><span class="sp"></span><span class="btn3 xs">別の人</span><span class="btn3 xs p">統合</span></div>
+    <div class="frow">${fld('会社', inp('青葉ベンチャーズ'), '<span class="hint">青葉ベンチャーズ · 人脈に 3人</span>')}${fld('役職', inp('役職', 'ph'))}</div>
+    ${sh3('出会い', '人脈分析の「出会った場所」に入ります')}
+    ${fld('出会った場所', `<div class="nw2-chips">${chip('第4回 中日创业交流会（6/21）', 1)}${chip('紹介', 0)}${chip('その他', 0)}</div>`)}
+    ${fld('メモ', '<div class="tarea ph">メモ</div>')}
+    ${sh3('連絡先', '「連絡する」でメールの下書きに使います')}
+    <div class="frow">${fld('メール', inp('メール', 'ph'))}${fld('電話', inp('電話', 'ph'))}</div>
+  </div>
+  <div class="mf"><span class="nt">保存すると <span class="dots sm">${dots(1)}</span> · 出どころ「手入力」</span><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">保存</span></div>
+</div></div>`;
+
+const rd = (on, v) => `<span class="opt rd${on ? ' on' : ''}"><i></i>${v}</span>`;
+const D8 = net() + mdl('', '同じ人として統合します', '違う項目だけ、残す値を選んでください', `
+  ${obj3('高', '高橋 美咲', '人脈にいる人 · 青葉ベンチャーズ', '<span class="nw2-s">やりとり 3件</span>')}
+  <div class="nw2-cmp"><span class="hd">項目</span><span class="hd">人脈にいる人</span><span class="hd">いま入力中</span>
+    <span class="k">会社</span><span>${rd(1, '青葉ベンチャーズ')}</span><span>${rd(0, '青葉ベンチャーズ株式会社')}</span>
+    <span class="k">役職</span><span>${rd(0, 'パートナー')}</span><span>${rd(1, 'パートナー（投資担当）')}</span>
+    <span class="k">メール</span><span>m.takahashi@aoba-vc.jp</span><span class="mt">—</span>
+    <span class="k">電話</span><span class="mt">—</span><span class="df">090-xxxx-2841<em>補います</em></span></div>
+  <p class="nw2-s">空いている項目は自動で補います。やりとり・メモはそのまま残ります。</p>`,
+  `<span class="sp"></span><span class="btn3">統合をやめる</span><span class="btn3 p">統合して保存</span>`);
+
+const D9 = S + main(back('人脈') + h('LinkedIn から取り込む', 'LinkedIn とは連携しません', stp(0)) + `
+<div class="nw2-grid">
+  <div class="col">
+    <div class="card"><div class="ch"><b>書き出しの手順</b><span class="sp"></span><span class="btn3 xs">${J('open')}LinkedIn の設定を開く</span></div>
+      <div class="nw2-tips">${[['設定 › データのプライバシー', 'データのプライバシー › データのコピーを入手'], ['「Connections」だけを選んでリクエスト', 'Connections（つながり）'], ['届いた ZIP の Connections.csv をここへ', 'メールが届くまで 10分〜24時間ほど · ZIP のままでも OK']].map(([t, s], k) => `<div class="nw2-tip"><i>${k + 1}</i><div><b>${t}</b><span>${s}</span></div></div>`).join('')}</div>
+    </div>
+    <div class="card"><div class="drop" style="padding:48px 20px">${J('upload')}<b>Connections.csv または ZIP をドロップ</b><span>またはクリックして選ぶ · パスワードは聞きません</span><span class="btn3 p">ファイルを選ぶ</span></div></div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>LinkedIn のデータについて</b><span class="sp"></span></div>
+      <p class="nw2-s">会社・役職・つながった日が入ります。メールアドレスは、相手が公開を許可した人だけ（多くは空欄）です。</p>
+      <div class="nw2-note" style="margin-top:12px">${I('bulb')}<span>名刺や面談で会うと <span class="dots sm">${dots(2)}</span> 以上になります</span></div>
+    </div>
+  </div>
+</div>`, 340);
+
+const MAP = [['First Name', '名', 'Misaki'], ['Last Name', '姓', 'Takahashi'], ['URL', 'LinkedIn URL', 'linkedin.com/in/misaki-takahashi'], ['Email Address', 'メール', '<em>ほぼ空</em>（312人中 9人のみ）'], ['Company', '会社', 'Aoba Ventures'], ['Position', '役職', 'Partner'], ['Connected On', 'つながった日', '21 Jun 2026']];
+const D10 = S + main(back('LinkedIn から取り込む') + h('列の対応を確認', 'LinkedIn · Connections.csv · 312行', stp(1)) + `
+<div class="nw2-grid">
+  <div class="col">
+    <div class="card"><div class="ch"><b>CSV の列 → Orbit の項目</b><span class="sp"></span><span>自動で対応づけました · 変更できます</span></div>
+      <div class="nw2-map"><span class="hd">CSV の列</span><span class="hd"></span><span class="hd">Orbit の項目</span><span class="hd">1行目の例</span>
+        ${MAP.map(([c, f, ex]) => `<span class="cl">${c}</span><span class="ar">${I('right')}</span><span class="fx">${sel(f)}</span><span class="ex">${ex}</span>`).join('')}
+        <span class="cl">Notes</span><span class="ar">${I('right')}</span><span class="fx">${sel('使わない', 'ph')}</span><span class="ex">（空）</span>
+      </div>
+      <div class="nw2-acts"><span class="sp"></span><span class="btn3">戻る</span><span class="btn3 p">まとめて確認へ（例外 7件）</span></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>取り込み後のイメージ</b><span class="sp"></span></div>
+      <p class="nw2-s">全員 <span class="dots sm">${dots(1)}</span> で入ります。</p>
+      <div class="lbody" style="margin-top:6px">${[['高', '高橋 美咲', 'Aoba Ventures · Partner'], ['T', 'Taro Yamada', 'Minato Link · CTO']].map(([a, n, c]) => `<div class="crow cmp"><div class="nm"><span class="avM">${a}</span><div style="min-width:0"><b>${n}<span class="dots sm">${dots(1)}</span></b><span>${c}</span></div></div>${NS.meta(NS.icon('link'), 'LinkedIn', '6/21')}</div>`).join('')}</div>
+      <p class="nw2-s" style="margin-top:10px">どこで知り合ったか・目標との関係は、あとから 1日1問で補えます。</p>
+    </div>
+  </div>
+</div>`, 340);
+
+const DUP = [['高', '高橋 美咲', '既存 · 青葉ベンチャーズ', '会社名の表記', '青葉ベンチャーズ', 'Aoba Ventures', 'メールが一致', 1], ['森', '森 恭平', '既存 · 東雲キャピタル', '会社が違う（転職？）', '東雲キャピタル', 'Sora Partners', '同じ名前', 0], ['伊', '伊藤 直子', '既存 · ハルモニア', '役職', '事業開発', 'Head of BD', '名前と会社が一致', 1], ['王', '王 浩然', '既存 · 星海資本', '名前の表記', '王 浩然', 'Haoran Wang', '名前と会社が一致', 0]];
+const D11 = S + main(back('LinkedIn から取り込む') + h('まとめて確認', 'LinkedIn · 312件 · 例外だけ表示', stp(2)) + `
+<div class="nw2-grid">
+  <div class="col">
+    <div class="nw2-tiles"><div class="nw2-tile on" style="--c:var(--ink)"><span class="k">重複</span><b>4<small>件</small></b><span>2件は自動で統合済み</span></div><div class="nw2-tile" style="--c:var(--ink)"><span class="k">要確認</span><b>3<small>件</small></b><span>メール・国が不確か</span></div><div class="nw2-tile" style="--c:var(--acc)"><span class="k">そのまま追加</span><b>303<small>件</small></b><span>問題なし</span></div></div>
+    <div class="card"><div class="ch"><b>重複 4件</b><span class="sp"></span><span>2件はメール一致で自動統合しました · 取り消す場合は各人の履歴から</span></div>
+      <div class="thead nw2-ck"><span></span><span>今回（LinkedIn）</span><span>違い</span><span></span></div>
+      <div class="lbody">${DUP.map(([a, n, ex, df, o, v, m, on]) => `<div class="crow nw2-ck"><span class="opt cb${on ? ' on' : ''}"><i>${on ? I('check') : ''}</i></span><div class="nm"><span class="avM">${a}</span><div style="min-width:0"><b>${n}</b><span>${ex}</span></div></div><div class="nw2-df"><span class="ptag ask">${df}</span><s>${o}</s>${I('right')}<b>${v}</b></div><span class="nw2-sd">${m}</span></div>`).join('')}</div>
+      <div class="nw2-acts"><span class="sp"></span><span class="btn3">別人として追加</span><span class="btn3">${J('merge')}選んだ 2件を統合</span></div>
+    </div>
+    <div class="nw2-acts"><span class="sp"></span><span class="btn3">あとで続ける</span><span class="btn3 p">308人を追加 · 2人を統合</span></div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="ch"><b>取り込み後の濃さ</b><span class="sp"></span></div>${sbars([['関係まで', 0], ['名刺レベル', 11], ['身元だけ', 297]], 297)}
+      <div class="nw2-note" style="margin-top:12px">${I('mail')}<span>メールは 9人のみ（LinkedIn の仕様） · 情報が少ない人は「あとで補完」で少しずつ</span></div>
+    </div>
+  </div>
+</div>`, 340);
+
+const qr = () => { const n = 25; const fin = (r, c) => { const f = (r0, c0) => r >= r0 && r < r0 + 7 && c >= c0 && c < c0 + 7 && (r === r0 || r === r0 + 6 || c === c0 || c === c0 + 6 || (r >= r0 + 2 && r <= r0 + 4 && c >= c0 + 2 && c <= c0 + 4)); const z = (r0, c0) => r >= r0 - 1 && r <= r0 + 7 && c >= c0 - 1 && c <= c0 + 7; if (z(0, 0) || z(0, n - 7) || z(n - 7, 0)) return f(0, 0) || f(0, n - 7) || f(n - 7, 0) ? 1 : 0; return -1; };
+  let s = 7, out = ''; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const v = fin(r, c); s = (s * 1103515245 + 12345) % 2147483648; out += `<i class="${v === 1 || (v === -1 && (s >> 16) % 2) ? 'on' : ''}"></i>`; } return `<div class="nw2-qr">${out}</div>`; };
+const D12 = net() + mdl('', '招待コード', '相手が自分で入力 → お互いの人脈に追加（本人入力 ●●●）', `
+  <div class="nw2-iv">${qr()}<div>
+    <div class="nw2-code">K7Q-29M</div>
+    <div class="nw2-kv" style="margin-top:8px"><span>リンク</span><span>orbit.app/i/K7Q-29M</span><span class="btn3 xs">コピー</span></div>
+    <div class="nw2-kv"><span>有効期限</span><span>12/6 まで</span><span></span></div>
+    <div class="nw2-kv"><span>使える人数</span><span>残り 8 / 10人</span><span></span></div>
+  </div></div>
+  <div class="nw2-sec"><div class="nw2-row"><span class="sect">相手に届くあなたの情報</span><span class="sp"></span><span class="btn3 xs">変更</span></div>
+    ${obj3('佐', '佐藤 健', '株式会社ミナトリンク · 代表取締役', '', 'self')}
+    <div class="nw2-pts">${['名前', '会社・役職', '提供できること', '求めていること'].map((t) => `<span class="chipS">${t}</span>`).join('')}<span class="chipS">メール（オフ）</span></div></div>
+  <div class="nw2-sec"><div class="nw2-row"><span class="sect">メッセージの下書き</span><span class="sp"></span>${seg(['ていねい', 'カジュアル', '英語'], 0)}</div>
+    <div class="nw2-draft">Orbit でつながりませんか。下のリンクから、お互いの人脈に追加できます（アプリなしで登録できます）。
+orbit.app/i/K7Q-29M（12/6 まで）</div>
+    <div class="nw2-acts"><span class="btn3">${I('lineapp')}LINE で開く</span><span class="btn3">${J('copy')}下書きをコピー</span></div></div>`,
+  `<span class="nt">${I('lock')}Orbit からは送信しません · 共有はあなたの端末から</span><span class="sp"></span><span class="btn3 nw2-del">無効にする</span><span class="btn3 p">${J('copy')}リンクをコピー</span>`);
+
+/* ======================================================================
+   E · 更新の提案
+   ====================================================================== */
+const SG = [
+  { a: '鈴', who: '鈴木 大輔', sub: '北辰製作所', src: '新しい名刺', ic: 'card', when: '10/7 スキャン', why: '10/7 にスキャンした名刺の役職欄・携帯番号欄', rows: [['役職', 'DX 推進室 課長', 'DX 推進室 室長'], ['携帯', '（なし）', '090-5555-0263']] },
+  { a: '佐', who: 'あなたのプロフィール', sub: '佐藤 健', src: '職務経歴書', ic: 'note', when: '10/5 アップロード', why: 'アップロードした職務経歴書（テキスト）の「職歴」「得意分野」', rows: [['経歴', '（なし）', '2019–2022 テクノフォージ 事業開発部長'], ['得意分野', '製造業 SaaS', '製造業 SaaS · 工場 DX の導入支援']], self: 1 },
+  { a: '渡', who: '渡辺 翔', sub: 'Nexa Robotics', src: 'iOrbit との会話', ic: 'sparkle', when: '10/2の会話', why: '10/2 の会話であなたが「渡辺さんの会社、9月にシリーズA を終えて55人になった」と話した内容', rows: [['従業員数', '約30名', '約55名'], ['メモに追加', '—', '2026年9月にシリーズA 調達済み']] },
+  { a: '伊', who: '伊藤 直子', sub: 'ハルモニア', src: '新しい名刺', ic: 'card', when: '10/6 スキャン', why: '10/6 の名刺の会社名・メールアドレス', rows: [['会社', 'ハルモニア', 'ハルモニア・ホールディングス'], ['メール', 'n.ito@harmonia.example', 'n.ito@harmonia-hd.example']] },
+  { a: '加', who: '加藤 健太', sub: 'アクシス商事', src: 'iOrbit との会話', ic: 'sparkle', when: '9/30の会話', why: '9/30 の会話「加藤さん、執行役員になったらしい」', rows: [['役職', '営業本部長', '執行役員 営業本部長']] },
+];
+const yn = (s) => `<span class="seg3 xs nw2-yn"><span class="${s === 'no' ? 'on' : ''}">見送る</span><span class="${s === 'yes' ? 'on' : ''}">採用</span></span>`;
+const sgc = (g, sts = []) => `<div class="nw2-sgc"><div class="nw2-sgh"><span class="avM m${g.self ? ' self' : ''}">${g.a}</span><div class="tx"><b>${g.who}</b><span>${g.sub}</span></div><span class="chipS">${I(g.ic)}${g.src}</span><span class="d">${g.when}</span><span class="btn3 xs">すべて採用</span></div>
+  ${g.rows.map(([k, a, b], i) => `<div class="nw2-sgr${sts[i] === 'no' ? ' no' : ''}"><span>${k}</span><s>${a}</s>${I('right')}<span>${b}</span>${yn(sts[i])}</div>`).join('')}
+  <div class="nw2-sgb">${I('flag')}根拠：${g.why}</div></div>`;
+const sgRail = (n) => `<div class="col">
+  <div class="card"><div class="ch"><b>反映のルール</b><span class="sp"></span></div><p class="nw2-s">採用した項目だけを書き換えます。ほかの人には通知されません。</p></div>
+  <div class="card"><div class="ch"><b>提案の出どころ</b><span class="sp"></span></div>
+    <div class="nw2-leg"><span style="--c:var(--acc)">新しい名刺 <b>${n[0]}</b></span><span style="--c:var(--acc)">職務経歴書 <b>${n[1]}</b></span><span style="--c:var(--acc)">iOrbit との会話 <b>${n[2]}</b></span></div>
+    <p class="nw2-s" style="margin-top:10px">「iOrbit との会話」からの提案は、あなたが話した内容だけを使います。外部の情報で人物を書き換えることはありません。</p>
+  </div></div>`;
+const E1 = side('settings') + main(back('プロフィール') + h('更新の提案', 'あなたが確認するまで、プロフィールは変わりません。') + `
+<div class="nw2-grid"><div class="col"><div class="card nw2-empty"><div class="none2">${I('refresh')}<b>いま確認する提案はありません</b>${smp3([['鈴', '鈴木 大輔 · 役職', 'DX 推進室 課長 → DX 推進室 室長 · 新しい名刺'], ['伊', '伊藤 直子 · 会社', 'ハルモニア → ハルモニア・ホールディングス · 新しい名刺'], ['加', '加藤 健太 · 役職', '営業本部長 → 執行役員 営業本部長 · iOrbit との会話']])}<span>新しい提案はこんな形で届きます。手元のテキストから下書きを作ることもできます。</span><div class="nw2-acts"><span class="btn3">${I('note')}テキストから下書きを作る</span><span class="btn3 p">${I('scan')}連絡先の名刺をスキャン</span></div></div></div></div>${sgRail([0, 0, 0])}</div>`, 340);
+const E2 = side('settings') + main(back('プロフィール') + h('更新の提案', '2件 · 4項目 · あなたが確認するまで、プロフィールは変わりません。') + `<div class="nw2-tabs">${pips3(4, 1)}<span class="nw2-cnt">✓ 1 · ✕ 0 · 未確認 3</span><span class="sp"></span><span class="btn3">すべて見送る</span><span class="btn3 p">選んだ 1項目を反映</span></div>
+<div class="nw2-grid"><div class="col">${SG.slice(0, 2).map((g, k) => `<div class="card">${sgc(g, k ? [] : ['yes'])}</div>`).join('')}</div>${sgRail([1, 1, 0])}</div>`, 340);
+const E3 = side('settings') + main(back('プロフィール') + h('更新の提案', '6件 · 10項目 · あなたが確認するまで、プロフィールは変わりません。') + `<div class="nw2-tabs">${seg(['すべて <i>6</i>', '新しい名刺 <i>3</i>', '職務経歴書 <i>1</i>', 'iOrbit との会話 <i>2</i>'], 0)}<span class="sp"></span><span class="lsrch">${I('search')}<span>名前・項目で検索</span></span>${sel('新しい順')}</div>
+<div class="nw2-grid"><div class="col">
+  ${SG.slice(0, 3).map((g, k) => `<div class="card">${sgc(g, k === 0 ? ['yes', 'no'] : k === 1 ? ['yes', 'yes'] : [])}</div>`).join('')}
+  <div class="card nw2-sgbar"><span>選択 <b class="num">3</b> 項目 · 見送る 1 · 未確認 6</span>${pagerS(1, 3, 6, '件', 2)}<span class="btn3">すべて見送る</span><span class="btn3 p">選んだ 3項目を反映</span></div>
+</div>${sgRail([3, 1, 2])}</div>`, 340);
+
+/* ====================================================================== */
+const BOARDS = [
+  ['A', '人脈分析'],
+  ['人脈分析 · まだ使えない（5 人）', '入口：人脈 › 右列「人脈分析」卡「すべて見る ›」。人脈「人脈分析 · すべて見る ›」→ 二级页。lock.state = locked：剩几人 + 进度 + 名刺を追加 / CSV；右列直接拖照片、别的导入方式。【手法】图形锚点 = 10 格人数槽：已有的 5 人用真实头像，空位虚线圈（把「あと 5人」画出来，对标 Duolingo / LinkedIn 进度槽）', A1],
+  ['人脈分析 · 構造 · 参考値（14 人）', '入口：同上（10–29 人时）。10–29 人：参考值（referenceBanner）；右侧名簿未选（listPick）。【手法】页签摘要带取代参考值横幅：12/600 主色小标题 + 一句结论（业界排序，不重复下面的数）+ 一行依据 + 人数刻度（10人 分析開始 · 30人 安定 · いま 14人）；名簿未选 = 3 行淡色サンプル + 一句', A2],
+  ['人脈分析 · 構造（286 人）', '入口：人脈 › 右列「人脈分析」卡「すべて見る ›」，默认页签 構造。回答「我的人脉长什么样、对计划哪里厚哪里薄」：iOrbit の見立て（快照 diagnosis）→ 関係の強さ 4 档（自动判定 + 30 天变化）→ 業界（计划需要的业界=主色）+ 役職層 / 地域 / 出会った場所；右列 = プランに必要な人（覆盖度 7/11）+ 気づいたこと（快照 insight，交叉两个维度）', A3],
+  ['人脈分析 · 名簿（点業界 投資・金融）', '入口：人脈分析 › 構造 › 業界的任一行（整行可点，悬停浅底）。下钻是独立的二级页（产品 /contacts/analysis/[dimension]/[bucketId]）：按关系强度分页签 + 搜索 + 并び順 + 翻页；右列说这群人的结论 + 下一步（确认 3 人）', A3B],
+  ['人脈分析 · 機会', '入口：人脈分析 › 页签「機会」。回答「为了推进计划，现在找谁、做什么」：按计划的每个必要人脉一张卡 —— 缺人的给补法（谁能介绍 + 起草介绍请求），够人的给推进顺序（确认待ち / 声をかける順）；右列 = 今週やること（快照 plan，可加进 Task）+ 休眠しかけている関係（起草）', A4],
+  ['人脈分析 · インサイト', '入口：人脈分析 › 页签「インサイト」。回答「每个人对我意味着什么」：一人一行 = プランとの関係 + 次の一手（contact_insights），搜索 + 排序 + 翻页；右列 = 两条趋势（出会い方 / 伸び），每条给依据和去处', A5],
+  ['人脈分析 · 読み込めない（出错）', '入口：打开人脈分析时读取失败。countFailed：一句 + 再試行；不影响人脈一览。出错保持简单，不加手法', A6],
+  ['人脈 · 読み込み中（骨架）', '入口：进入人脈时（自动状态）。一级页加载：页名 / 页签 / 工具条先出，名单和分析是与真实行同高的骨架（不跳动）。加载保持简单：与真实布局同形的骨架', A7],
+  ['B', '人物まわり（抽屉 · 弹窗 · 菜单）'],
+  ['その他の操作 · 菜单', '入口：人物ページ › 右上 ⋯。編集抽屉 + 下面三块弹窗都从这里进：編集 · 共有する項目 · つながりを解除 · 削除。菜单不加手法', B2],
+  ['連絡先を編集 · 抽屉 480', '入口：人物ページ › ⋯ › 編集（プロフィール卡标题行「編集」开同一个）。ContactEditDrawer：基本情報 / 分類 / 連絡先 / タグ；改了本人输入的值 → 「同期停止」横幅 + 该字段「本人の値に戻す」。【手法】顶部对象预览（头像 + 名字 + 会社 + つながり方）；分区 = 12/600 主色小标题 + 一句说明；每个字段标签右侧对齐写来源（本人 / あなたが変更 / 役職から推定 / イベント），改过的那项加粗，对标 settings プロフィール「值与来源对齐」', B3, 960],
+  ['交流を記録 · 从人物ページ', '入口：人物ページ › やりとり 卡标题行「＋ 交流を記録」（人物页只有这一个入口）。ContactLogModal：方法 / 日付 / 話したこと（相手 · 自分 资料 chip）/ 補足 + 常驻「記録される内容」。【手法】弹窗顶部对象预览（头像 + 名字 + 最後のやりとり 10/14 メール），标题不再重复名字', B4, 1000],
+  ['交流を記録 · 从人脈一级页（先选相手 · 当天有活动 · 资料不全）', '入口：人脈 › 右列「交流を記録」（首页 人脈を増やす 同一个）。多一个「相手」（顶部预览）；选了 イベントで + 当天活动 chip；双方资料无 chip → 一句 + 「プロフィールを整える ›」。【手法】选好的相手 = 顶部对象预览 + 「相手を変える」XS（取代下拉框）', B5, 900],
+  ['連絡する · メッセージ（已插入候选时间）', '（11-29 合并：iOrbit 草稿「下書きを開く」也打开这同一个弹窗，带入宛先 / 本文；原 global-overlays 的「新しい会話 Modal」已删除）入口：人物ページ › 页头「連絡する」（人脈名单行「連絡」同一个）。ContactReachModal（对方是 Orbit 用户）：真的发送；候选时间卡 修正 / 外す；底部说明随状态变。【手法】顶部对象预览：头像 + 名字 +「Orbit を利用中」+ 走哪条路的 Tag（メッセージ），标题统一为「連絡する」', B6],
+  ['候補の時間を選ぶ · 弹窗 L', '入口：連絡する 弹窗 ›「候補の時間を入れる」（产品 reachInsert；插入后 = 候補卡「修正」）。MeetingSlotPicker：一周 30 分钟格子，按住拖 = 涂一段；预先选好直近 3 件；予定あり / 空き時間外 不可选。【手法】顶部对象预览（给谁的候选）；一周格子本身是图形锚点', B7],
+  ['連絡する · メールの下書き', '入口：人脈 › 名单行「連絡」/ 人物ページ「連絡する」（对方是名刺联系人时）。宛先来自名刺；候选时间写成文字段落；コピー / メールアプリで開く（Orbit 不发邮件）。【手法】顶部对象预览：头像 + 名字 +「名刺の連絡先」+ Tag（メールの下書き）', B8, 880],
+  ['共有する項目 · 弹窗 S', '入口：人物ページ右上 ⋯ →「共有する項目」（只有招待コードでつながった相手才有这一项）：选对方能看到我的哪些项。【手法】顶部对象预览（相手 + つながり方）', B9],
+  ['つながりを解除 · 确认', '入口：人物ページ右上 ⋯ →「つながりを解除」（招待コードの相手のみ）：三条后果 + 「名前と会社だけの連絡先として残す」；最后一步 = 主色实心「つながりを解除する」。【手法】确认弹窗只加对象预览（相手 + やりとり 3件）', B10],
+  ['削除 · 确认', '入口：人物ページ右上 ⋯ →「削除」：说清哪些不会消失、可撤销。【手法】确认弹窗只加对象预览', B11],
+  ['削除後 · Toast（元に戻す）', '入口：削除确认 ›「削除する」之后。回到人脈名单（少一人）+ 底部 Toast。Toast 不加手法', B12],
+  ['C', '名单の絞り込み'],
+  ['絞り込み · Popover', '入口：人脈 › 工具条「絞り込み」（贴按钮下方展开）。5 组条件 + 实时人数；底部 クリア / 41人を表示。Popover 不加手法', C1],
+  ['絞り込み · 該当なし', '入口：絞り込み Popover ›「n人を表示」后无结果。条件生效：按钮主色浅底 + 条件数；无结果 = 列表卡里一句 + クリア。【手法】空状态里列出当前生效的 3 个条件（chip + × 逐个去掉），下一步就在眼前', C2],
+  ['D', '人を追加する'],
+  ['名刺をスキャン · 选照片', '入口：人脈 ›「名刺をスキャン」（名单卡底一行 / 右列 同一页；首页 人脈を増やす 同一个）。拖放区 + 拍法 3 条；右列「撮ったあと」三步 + 其他导入方式（含 手入力，不再有单独入口页）；有进行中的读取 = 顶部横幅。【手法】图形锚点 = 拖放区里的名刺缩略叠（表 / 裏 / 表），左大卡拖放 + 右窄列步骤与其他方法 = 主次', D1],
+  ['名刺をまとめて追加 · 24 枚 / 15 人（表裏ペア）', '入口：名刺をスキャン ›「ファイルを選ぶ」/ 拖入多张后。一格 = 一个人：表＋裏 占两格「裏を外す」，表のみ「前の名刺の裏にする」；底部 読み取りを開始。【手法】页签摘要带：一句「表と裏の組み合わせを確かめて」+ 依据 + 组合条（一格 = 一人，表＋裏 主色两倍宽 / 表のみ 主色浅）；人数只在页签里出现一次', D2],
+  ['名刺の読み取り · 3 / 48', '入口：まとめて追加 ›「読み取りを開始」；关页后再来 = 名刺をスキャン 顶部横幅「開く」。读取中可关页：每张状态（追加済み / 重複 / 推測あり / 読み取り中 / 順番待ち）；48 张 = 卡内滚动 + 搜索 + 翻页。【手法】名刺批次 = 对象页头卡：缩略叠 + 名字 22 + Tag 読み取り中 + 4 个关键数字（読み取り済み 3/48 带进度条 / 確認が必要 / 順番待ち / 終わるまで）；右列图形锚点 = 48 格状态格（追加済み 主色 / 確認が必要 深色 / 読み取り中 主色浅 / 順番待ち 细边），取代原来带红绿黄点的内訳', D3],
+  ['名刺を確認 · 1 / 8（重複の可能性）', '入口：名刺の読み取り › 例外行「確認」。逐张确认：左照片（表 / 裏）+ 对照表（差异主色浅底）+ 同じ人 / 別の人；右侧队列 + 键盘。【手法】同一批次头卡（名刺 48 / そのまま追加 36 / 確認済み 0 / 8 带进度格 +「ここまでにする」），右侧两张卡不再重复这几个数', D4],
+  ['名刺の読み取り · 完了', '入口：全部读完后 名刺の読み取り 原地换成这页（无单独控件）。44 人追加：新しく / 統合 / 読み取れず + 濃さ；次にやるといいこと。【手法】头卡（Tag 完了 + 新しく追加 40 / 既存と統合 3 / 読み取れず 1）取代数字三格；主卡只留 濃さ 的条形图', D5],
+  ['名刺の読み取り · 期限切れ（出错）', '入口：打开已过期的读取（横幅「開く」/ 通知链接）。expired：已进人脈的人还在 + 重新扫描。出错保持简单，不加手法', D6],
+  ['手入力で追加 · 抽屉（同じ人かも）', '入口：名刺をスキャン › ほかの方法で取り込む「手入力」（产品 人脈を追加 ?add=manual，本稿补画在该列首行）；読み取り完了「手入力で補う」开同一个。ManualContactDrawer：名前だけで保存；输入名字即查重 → 横幅 別の人 / 統合；会社输入提示「人脈に 3人」。【手法】表单分区 = 12/600 主色小标题 + 一句说明（基本情報 / 出会い / 連絡先）；来源在底栏「出どころ 手入力」', D7, 900],
+  ['統合 · 弹窗（違う項目を選ぶ）', '入口：手入力抽屉 横幅「統合」/ 名刺を確認「… に統合」。手入力 / 名刺 判定同一人后：只列不同的项，逐项选保留哪边；空项自动补。【手法】顶部对象预览（人脈にいる人 + やりとり 3件），标题不再重复名字', D8],
+  ['LinkedIn から取り込む · ファイルを選ぶ（1 / 4）', '入口：名刺をスキャン › ほかの方法で取り込む「LinkedIn から」。步骤条 + 书き出し手順 3 步 + 拖放；右列数据说明（vCard / CSV 同一版式）。步骤条即图形锚点，不另加', D9],
+  ['LinkedIn · 列の対応を確認（2 / 4）', '入口：1 / 4 选好文件后自动进入。CSV 列 → Orbit 项目（自动对应可改，「ほぼ空」提示）+ 1 行目の例；右列取り込み後のイメージ。步骤条 + 对应表即图形锚点，不另加', D10],
+  ['LinkedIn · まとめて確認（3 / 4）', '入口：2 / 4 ›「まとめて確認へ」。汇总三格（点哪格看哪类）：重複 4（自动统合 2）/ 要確認 3 / そのまま追加 303；勾选 → 選んだ 2件を統合。【手法】汇总三格 = 卡片分主次；圆点颜色收回到 主色（そのまま追加）/ 深色（要你处理：重複・要確認），不再有黄绿', D11],
+  ['招待コード · 弹窗（交換用 QR）', '入口：人脈 › 右列「交換用 QR」/「招待コード」（打开同一个）。QR + 代码 + 链接 / 期限 / 人数 + 相手に届く情報 + 消息草稿。【手法】QR 是图形锚点；「相手に届くあなたの情報」先放一张你自己的名片预览（主色细边头像），再列共享项', D12, 900],
+  ['E', '更新の提案（入口：設定 › プロフィール 横幅）'],
+  ['更新の提案 · 空（全部处理完后）', '入口在 設定 › プロフィール 的名刺卡横幅「更新の提案が N件あります · 確認する」（只在有提案时出现；路由 /app/profile/suggestions，是你自己的资料，不属于人脈）。サンプル行 + 两个真实下一步（テキストから下書き / 名刺をスキャン）；右列规则 + 来源。【手法】空状态 = 3 行淡色サンプル（来源 名刺 / iOrbit との会話 的真实形状）+ 一句 + 两个下一步', E1],
+  ['更新の提案 · 少し（2 件）', '入口：設定 › プロフィール 横幅「確認する」。每张卡一个人：来源 chip + 日期 + すべて採用；每项 現在 → 提案 + 見送る / 採用；根拠。【手法】页签行左端加 4 格进度（已采用 1 格主色），一眼看出还剩几项', E2],
+  ['更新の提案 · 多い（6 件）', '入口同上。11-29 午改：一人一张卡（一眼看出是几个人）；每项 見送る / 採用 = 分段选择（选中主色实心，不再两颗按钮都像主按钮）；搜索与排序在页签行右侧；底部一条操作条 = 已选数 + 翻页 + すべて見送る / 選んだ n項目を反映；「あなたのプロフィール」头像是「你自己」样式（主色细边），名字已写明。按来源分页签；列表卡内滚动 + 搜索 + 翻页；右上 ✓ / ✕ / 未確認 + 選んだ 3項目を反映', E3],
+];
+const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;
+const render = () => {
+  const dark = theme() === 'dark'; let n = 0; const toc = [];
+  document.getElementById('boards').innerHTML = BOARDS.map((b) => {
+    if (b.length === 2) { toc.push(`<b>${b[0]} · ${b[1]}</b>`); return `<div class="grp">${b[0]} · ${b[1]}</div>`; }
+    const [t, note, html, ht] = b; n++; toc.push(`<a href="#b${n}">${n} ${t}</a>`);
+    return `<div class="brd" id="b${n}"><div class="bh"><b>${n} · ${t}</b><span>${note}</span></div><div class="m3 norail refined f1${dark ? ' dkB dkB2' : ''}" data-theme="${dark ? 'dark' : 'light'}" style="min-height:${ht || 760}px">${html}</div></div>`;
+  }).join('');
+  document.getElementById('toc').innerHTML = toc.join('');
+};
+render();
+document.querySelectorAll('[data-ctl="theme2"] button').forEach((b) => b.onclick = () => { b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); });
+}
+</script>
+<script>/* 三语：切换语言只改文本节点（characterData），ns.js 的弹出层定位不会重跑；这里补一次 NS.place，让菜单仍贴着触发控件 */
+(function () { let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => window.NS && NS.place && NS.place(), 60); }).observe(document.body, { characterData: true, subtree: true }); })();
+</script>
+</body>
+</html>

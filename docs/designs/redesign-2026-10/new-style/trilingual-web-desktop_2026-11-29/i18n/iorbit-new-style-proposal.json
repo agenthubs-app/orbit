@@ -1,0 +1,353 @@
+{
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home",
+  "src": "product"
+ },
+ "イベント": {
+  "zh": "活动",
+  "en": "Events",
+  "src": "product"
+ },
+ "受信箱": {
+  "zh": "收件箱",
+  "en": "Inbox"
+ },
+ "今、誰に連絡すべき？": {
+  "zh": "现在该联系谁？",
+  "en": "Who should I contact now?"
+ },
+ "どこからでも": {
+  "zh": "随处唤起",
+  "en": "from anywhere"
+ },
+ "新しい会話": {
+  "zh": "新对话",
+  "en": "New chat"
+ },
+ "今、誰に連絡すべきか、理由と次の一歩を教えて。": {
+  "zh": "现在该联系谁？告诉我原因和下一步。",
+  "en": "Who should I contact now? Tell me why and what to do next."
+ },
+ "タスクに追加": {
+  "zh": "加入 Task",
+  "en": "Add to Task"
+ },
+ "確認待ち": {
+  "zh": "待确认",
+  "en": "Pending"
+ },
+ "下書きのみ · 未送信": {
+  "zh": "仅草稿 · 未发送",
+  "en": "Draft only · not sent"
+ },
+ "書き直す": {
+  "zh": "重写",
+  "en": "Rewrite"
+ },
+ "下書きをコピー": {
+  "zh": "复制草稿",
+  "en": "Copy draft"
+ },
+ "下書きを開く": {
+  "zh": "打开草稿",
+  "en": "Open draft"
+ },
+ "質問する": {
+  "zh": "提问",
+  "en": "Ask",
+  "src": "product"
+ },
+ "メール・メッセージは下書きまで。送信はあなたが行います。": {
+  "zh": "邮件和消息只写到草稿，发送由你来做。",
+  "en": "Emails and messages stop at a draft. You do the sending.",
+  "src": "product"
+ },
+ "会話を検索": {
+  "zh": "搜索对话",
+  "en": "Search chats"
+ },
+ "ピン留め": {
+  "zh": "置顶",
+  "en": "Pinned",
+  "src": "product"
+ },
+ "それ以前": {
+  "zh": "更早",
+  "en": "Earlier"
+ },
+ "もっと見る": {
+  "zh": "查看更多",
+  "en": "Show more",
+  "src": "product"
+ },
+ "人脈・イベント・予定を知っている秘書": {
+  "zh": "熟悉你的人脉、活动和日程的助手",
+  "en": "An assistant who knows your network, events and schedule"
+ },
+ "人脈やイベント、プランのこと。iOrbit に聞いてください。": {
+  "zh": "人脉、活动、计划，都可以问 iOrbit。",
+  "en": "Ask iOrbit about your network, events or plan."
+ },
+ "質問・依頼を入力": {
+  "zh": "输入问题或请求",
+  "en": "Type a question or request",
+  "src": "product"
+ },
+ "参加する価値があるイベントは？": {
+  "zh": "哪些活动值得参加？",
+  "en": "Which events are worth attending?",
+  "src": "product"
+ },
+ "関係の次の行動を整理して": {
+  "zh": "帮我理清各段关系的下一步",
+  "en": "Sort out my next steps with people"
+ },
+ "新しいプランを考えたい": {
+  "zh": "想做一个新计划",
+  "en": "Help me make a new plan"
+ },
+ "iOrbit ができること": {
+  "zh": "iOrbit 能帮你做什么",
+  "en": "What iOrbit can do",
+  "src": "product"
+ },
+ "今日やること・判断待ちを整理します": {
+  "zh": "整理今天要做的事和等你决定的事",
+  "en": "Sorts out today's to-dos and decisions"
+ },
+ "誰が何の力になれるかを答えます": {
+  "zh": "告诉你谁能在什么事上帮到你",
+  "en": "Tells you who can help with what"
+ },
+ "URL から行く価値を判定します": {
+  "zh": "看链接判断值不值得去",
+  "en": "Judges from a link whether it's worth going"
+ },
+ "プラン": {
+  "zh": "计划",
+  "en": "Plan",
+  "src": "product"
+ },
+ "話すべき人の整理と、方案の見直しを手伝います": {
+  "zh": "帮你理清该找谁，并检查计划",
+  "en": "Helps you list who to talk to and review the plan"
+ },
+ "まだ会話はありません": {
+  "zh": "还没有对话",
+  "en": "No conversations yet",
+  "src": "product"
+ },
+ "回 今月": {
+  "zh": "次 · 本月",
+  "en": "this month"
+ },
+ "最新": {
+  "zh": "最新",
+  "en": "Latest"
+ },
+ "「今、誰に連絡すべき？」 · 10:12": {
+  "zh": "「现在该联系谁？」 · 10:12",
+  "en": "“Who should I contact now?” · 10:12"
+ },
+ "今日 10:12 から · 確認待ち 1": {
+  "zh": "今天 10:12 开始 · 待确认 1",
+  "en": "Started today 10:12 · 1 pending"
+ },
+ "今週連絡したいのは": {
+  "zh": "这周建议联系",
+  "en": "This week, reach out to"
+ },
+ "3 人": {
+  "zh": "3 个人",
+  "en": "3 people"
+ },
+ "です。いちばん先は山本 彩さん——約束した資料の再送が 24 日止まっています。伊藤さんにはお礼の下书きを用意しました。": {
+  "zh": "。最先要联系的是山本 彩——答应重发的资料已经搁了 24 天。给伊藤的感谢信草稿已经写好。",
+  "en": ". Start with 山本 彩: the materials you promised to resend have been on hold for 24 days. A thank-you draft for 伊藤 is ready."
+ },
+ "です。いちばん先は山本 彩さん——約束した資料の再送が 24 日止まっています。伊藤さんにはお礼の下書きを用意しました。": {
+  "zh": "。最先要联系的是山本 彩——答应重发的资料已经搁了 24 天。给伊藤的感谢信草稿已经写好。",
+  "en": ". Start with 山本 彩: the materials you promised to resend have been on hold for 24 days. A thank-you draft for 伊藤 is ready."
+ },
+ "3 件": {
+  "zh": "3 项",
+  "en": "3 items"
+ },
+ "山本 彩さんに DD 資料を再送": {
+  "zh": "给山本 彩 重发 DD 资料",
+  "en": "Resend DD materials to 山本 彩"
+ },
+ "期限 今日 · 11/20 の約束から 24 日": {
+  "zh": "今天截止 · 距 11/20 的约定已 24 天",
+  "en": "Due today · 24 days since the 11/20 promise"
+ },
+ "伊藤 直子さんにお礼を送る": {
+  "zh": "给 伊藤 直子 发感谢信",
+  "en": "Send a thank-you to 伊藤 直子"
+ },
+ "期限 今日 · 下書きあり（下）": {
+  "zh": "今天截止 · 已有草稿（见下）",
+  "en": "Due today · draft ready (below)"
+ },
+ "高橋 美咲さんに DD 資料を送る": {
+  "zh": "给高橋 美咲 发 DD 资料",
+  "en": "Send DD materials to 高橋 美咲"
+ },
+ "期限 10/20 · プラン Step 3": {
+  "zh": "10/20 截止 · 计划 Step 3",
+  "en": "Due 10/20 · Plan Step 3"
+ },
+ "確定するまで、何も変更しません。": {
+  "zh": "确认之前不会改动任何内容。",
+  "en": "Nothing changes until you confirm."
+ },
+ "変更しない": {
+  "zh": "不改动",
+  "en": "Keep as is"
+ },
+ "以上 3 件を確定": {
+  "zh": "确认这 3 项",
+  "en": "Confirm all 3"
+ },
+ "フォローアップの下書き": {
+  "zh": "跟进草稿",
+  "en": "Follow-up draft"
+ },
+ "伊藤 直子さん宛": {
+  "zh": "致伊藤 直子",
+  "en": "To 伊藤 直子"
+ },
+ "件名：先日はありがとうございました": {
+  "zh": "主题：感谢前几天的见面",
+  "en": "Subject: Thank you for the other day"
+ },
+ "伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について、関連しそうな資料をお送りします…": {
+  "zh": "伊藤你好，感谢前几天抽时间见面。关于你提到的制造业销售渠道，我整理了几份可能有用的资料发给你……",
+  "en": "Hi 伊藤, thank you for taking the time to meet the other day. On the manufacturing sales channels you mentioned, here are some materials that may help…"
+ },
+ "参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」": {
+  "zh": "参考：人脉 3 人 · Task 5 项 · 笔记「6/21 交流会」",
+  "en": "Sources: 3 people · 5 Task items · note “6/21 交流会”"
+ },
+ "続けて質問・依頼を入力": {
+  "zh": "继续提问或提出请求",
+  "en": "Ask a follow-up or make a request"
+ },
+ "毎週の振り返り": {
+  "zh": "每周回顾",
+  "en": "Weekly recap"
+ },
+ "シリーズA の進め方": {
+  "zh": "A 轮怎么推进",
+  "en": "How to run the Series A"
+ },
+ "CFO Night に行く価値は？": {
+  "zh": "CFO Night 值得去吗？",
+  "en": "Is CFO Night worth going to?"
+ },
+ "高橋さんへの返信を考える": {
+  "zh": "想想怎么回复高橋",
+  "en": "Work out a reply to 高橋"
+ },
+ "製造業の販路を探している人": {
+  "zh": "在找制造业销售渠道的人",
+  "en": "People looking for manufacturing sales channels"
+ },
+ "第4回 交流会の振り返り": {
+  "zh": "第4回 交流会 回顾",
+  "en": "Recap of 第4回 交流会"
+ },
+ "投資家リストの見直し": {
+  "zh": "重新梳理投资人名单",
+  "en": "Review the investor list"
+ },
+ "名刺 3 枚の整理": {
+  "zh": "整理 3 张名片",
+  "en": "Sort out 3 business cards"
+ },
+ "プランの最初の一歩": {
+  "zh": "计划的第一步",
+  "en": "First step of the plan"
+ },
+ "佐藤さん、何をお手伝いしましょう？": {
+  "zh": "佐藤，需要我帮你做什么？",
+  "en": "佐藤, what can I help with?"
+ },
+ "こんにちは、何をお手伝いしましょう？": {
+  "zh": "你好，需要我帮你做什么？",
+  "en": "Hi, what can I help with?"
+ },
+ "左の入力欄から、最初の質問をどうぞ。": {
+  "zh": "在左侧输入框提出第一个问题吧。",
+  "en": "Ask your first question in the box on the left."
+ },
+ "検索": {
+  "zh": "搜索",
+  "en": "Search"
+ },
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network"
+ },
+ "主催": {
+  "zh": "主办",
+  "en": "Host"
+ },
+ "設定": {
+  "zh": "设置",
+  "en": "Settings"
+ },
+ "今月あと 82 回": {
+  "zh": "本月还剩 82 次",
+  "en": "82 left this month"
+ },
+ "今月あと 100 回": {
+  "zh": "本月还剩 100 次",
+  "en": "100 left this month"
+ },
+ "山": {
+  "zh": "山",
+  "en": "山"
+ },
+ "伊": {
+  "zh": "伊",
+  "en": "伊"
+ },
+ "高": {
+  "zh": "高",
+  "en": "高"
+ },
+ "追加": {
+  "zh": "添加",
+  "en": "Add"
+ },
+ "会話": {
+  "zh": "对话",
+  "en": "Chats"
+ },
+ "新規": {
+  "zh": "新建",
+  "en": "New"
+ },
+ "月": {
+  "zh": "周一",
+  "en": "Mon"
+ },
+ "今日": {
+  "zh": "今天",
+  "en": "Today"
+ },
+ "今週": {
+  "zh": "本周",
+  "en": "This week"
+ },
+ "水": {
+  "zh": "周三",
+  "en": "Wed"
+ },
+ "火": {
+  "zh": "周二",
+  "en": "Tue"
+ }
+}

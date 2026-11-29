@@ -595,3 +595,7 @@ html .m3 .nw3-smp.rl { max-width: none; margin: 0 0 10px; }
 /* 无结果：当前生效的条件（白底细边 chip + ×） */
 html .m3 .nw3-fc { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 2px 0 4px; }
 html .m3 .nw3-fc .chipS svg.i { width: 12px; height: 12px; }
+
+/* 11-29 三语（trilingual-web-desktop 批次）：英文时表头「人」= people 首字母大写；只在 html[lang=en] 生效，不影响日文批次 */
+html[lang="en"] .m3 :is(.thead, .nw2-dh, .nw2-ih) > span:first-child { text-transform: capitalize; }
+html[lang="en"] .m3 .addrow { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.05fr); }

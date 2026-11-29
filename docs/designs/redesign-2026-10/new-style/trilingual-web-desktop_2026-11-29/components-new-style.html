@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja" data-i18n="components-new-style">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新风格 · 组件库 v1（内容 → 组件 → 层级 · 规格 · 布局模板）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;family=Noto+Sans+SC:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=16"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=91">
+<style>
+  .doc { min-width: 1480px; }
+  .box { background: var(--surface); border-radius: 22px; padding: 20px 22px; font-size: 13px; line-height: 1.75; color: var(--ink-2); max-width: 1440px; margin-bottom: 18px; }
+  .box h3 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+  .box b { color: var(--ink); }
+  .box ol, .box ul { padding-left: 18px; display: grid; gap: 5px; }
+  table.inv { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.55; }
+  table.inv th, table.inv td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.inv th { color: var(--ink-3); font-weight: 700; font-size: 11.5px; white-space: nowrap; }
+  table.inv td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  table.inv tr.g td { background: var(--surface-2); font-weight: 800; color: var(--ink); }
+  table.inv td.todo { color: #B83E23; font-weight: 700; }
+  .sec-t { font-size: 13px; font-weight: 800; color: var(--plum-700); margin: 26px 0 10px; letter-spacing: .03em; }
+  /* 组件实物画框：同一个 .m3 环境，不带导航 */
+  .m3.spec { grid-template-columns: 1fr; margin-bottom: 18px; }
+  .m3.spec .main3 { padding: 22px 26px; }
+  .sp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .sp-grid.two { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .sp { display: grid; gap: 8px; align-content: start; }
+  .sp > .nm0 { font: 600 12px/16px Inter, "Noto Sans JP", sans-serif; color: var(--ink-2); display: flex; gap: 8px; align-items: baseline; }
+  .sp > .nm0 code { font: 400 12px ui-monospace, Menlo, monospace; color: var(--ink-2); background: var(--well); padding: 1px 5px; border-radius: 4px; }
+  .rowx { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .lay { display: grid; gap: 8px; }
+  .lay .bar { border-radius: 8px; background: var(--well); color: var(--ink-2); font-size: 12px; display: flex; align-items: center; padding: 0 12px; position: relative; }
+  .lay .bar em { position: absolute; left: -54px; font: 600 11px Inter; font-style: normal; color: var(--acc); width: 46px; text-align: right; }
+  .lay .bar.c { background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .lay .gr { display: grid; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-29 · 新风格 · 组件库 v1（后面所有页面只用这里的组件）</div>
+    <h1>组件库 v1：先认内容属于哪一级、和谁同级，再用那一级的组件</h1>
+    <p>你定的原则：<b>同级别、同类型 = 同一个组件 = 同一套尺寸和样式</b>。下面三部分：① 内容 → 组件 → 层级对照表（每块内容和谁一致）；② 每个组件的规格和实物（直接用 ns.css 渲染，改组件 = 全站一起改）；③ 常用页面布局模板。最后是验收：每页加 <code>?check</code> 自动查。</p>
+  </div></div>
+
+  <div class="box">
+    <h3>① 内容 → 组件 → 层级：先判断「它是哪一级、和谁同级」</h3>
+    <table class="inv">
+      <tr><th style="width:120px">层级</th><th style="width:170px">内容类型</th><th style="width:150px">组件</th><th>规格</th><th>同级伙伴（必须长得一样）</th></tr>
+      <tr class="g"><td colspan="5">L0 · 页面框架</td></tr>
+      <tr><td>页面标题</td><td>一级页页名 / 首页问候</td><td>PageHeader · r1</td><td>22 / 600 ink；顶边 22；右上角不放东西（首页「編集」例外）</td><td>人脈 = イベント = Task = 受信箱 = 首页问候行</td></tr>
+      <tr><td>页面主数字</td><td>人数 / 件数 + 增长 + 上下文</td><td>PageHeader · r2</td><td>40 / 600 + DeltaPill + 竖线 + 12 ink-2 上下文；顶边 60</td><td>同上四页；首页这一带换成 KPI 卡（顶边也是 60）</td></tr>
+      <tr><td>页内切换</td><td>页签（只放产品里真实的）</td><td>PageTabs（seg3）</td><td>34 高；顶边 120；选中实心主色</td><td>人脈 すべて/目標/要フォロー = イベント 探す/参加/評価 = Task カレンダー/To-do/…</td></tr>
+      <tr class="g"><td colspan="5">L1 · 卡片</td></tr>
+      <tr><td>容器</td><td>任何一块内容</td><td>Card</td><td>白底、16 圆角、<b>只有一档阴影</b>（首页 KPI 那档）；深色无阴影 #1C1B1F；内边距 14 / 16</td><td>所有页面所有卡片</td></tr>
+      <tr><td>卡片标题</td><td>卡名 + 数量 + 入口</td><td>CardHeader（.ch）</td><td>行高固定 31；标题 14 / 600 ink；入口 12 / 400 ink-2「すべて見る ›」；标题行里只许 22px 图标按钮</td><td>所有卡片标题</td></tr>
+      <tr class="g"><td colspan="5">L2 · 卡内项目</td></tr>
+      <tr><td>可扫读的条目</td><td>人、任务、通知、消息</td><td>ListRow（.crow）</td><td>行高 64；左 36 槽（头像 M / 勾选圈）；标题 14 / 600 + 12 ink-2 副行；列：主 · 要点 · 关联 · 操作</td><td>人脈名单 = Task To-do = 首页「今日やること」（窄卡变体 .crow.cmp：要点并进第二行、无表头和操作列）= 受信箱列表（待画）</td></tr>
+      <tr><td>行内关联</td><td>关联的人/物 + 日期</td><td>MetaCell（NS.meta）</td><td>24 圆（头像 XS 或图标）+ 两行 12 ink-2；圆对两行居中，两行左对齐</td><td>人脈「最終接点」= Task「関連 · 期限」</td></tr>
+      <tr><td>要点 / 状态</td><td>一句话的性质</td><td>Tag（.ptag）</td><td>白底 + 细边框（和工具条按钮同一套）+ 6px 彩色圆点；20 高、6 圆角、12 / 400 正文深色字、7px 圆点；<b>只放 2–4 字类别</b>，细节写在旁边说明里；颜色只在圆点上（主色 / 绿 / 红 / 橙 / 灰）</td><td>人脈要点 = Task 要点 = 人物页资料标签 = 首页「今日の一手 / 期限超過」</td></tr>
+      <tr><td>封面上的状态</td><td>参加予定 / 早割 / 終了</td><td>CoverBadge</td><td>22 高、6 圆角、12 / 600；压在图片右上</td><td>イベント卡 = 首页过去活动卡</td></tr>
+      <tr><td>增长</td><td>↑ 2 今月</td><td>DeltaPill（.pill）</td><td>20 高、全圆、12 / 600</td><td>页头 = 首页 KPI</td></tr>
+      <tr><td>推荐的下一步</td><td>一件事 + 理由 + 草稿</td><td>NextMove（.nm2）</td><td>标题 14 / 600；理由 12 带图标；底部 M 按钮一组</td><td>Task 今日の一手 = 人物页 次の一手 = 首页 今日の一手</td></tr>
+      <tr><td>要你拍板</td><td>来源 + 问题 + 两个选择</td><td>DecisionItem（.dec）</td><td>来源 12 带图标；问题 14 / 600；S 按钮：推荐（主色实心）+ 不推荐（白底细边）</td><td>Task 判断待ち（以后受信箱的确认类也用它）</td></tr>
+      <tr><td>键值资料</td><td>标签 : 值</td><td>KV</td><td>标签 12 ink-2；值 12 / 400 ink</td><td>人物页プロフィール = 首页紹介カード</td></tr>
+      <tr><td>卡内步骤</td><td>要做 / 等别人 / 完成</td><td>Checklist</td><td>12 / 400；空圈 / 虚线圈 / 勾；行内动作 iact 12 / 600 主色</td><td>イベント「参加の準備」= 以后计划步骤</td></tr>
+      <tr class="g"><td colspan="5">L3 · 控件</td></tr>
+      <tr><td>按钮 S</td><td>行内、卡内、小卡</td><td>Button S（.btn3）</td><td>32 高、8 圆角、14 / 600；<b>只有两种</b>：推荐 = 主色实心（.p），不推荐 = 白底细边（默认）；不用浅色底按钮</td><td>「連絡」「完了」「タスクにする」「名刺をスキャン」「10 人で解放」</td></tr>
+      <tr><td>按钮 XS</td><td>卡片标题行、列表行、联系方式行里的「动作」</td><td>Button XS（.btn3.xs）</td><td>照 BoardUI xs：24 高、6 圆角、12 / 600、白底细边（和标签、工具条同一家小控件）；「すべて見る ›」这类去别处看的入口仍是文字</td><td>人物页 メール / コピー / ＋ 交流を記録 / 編集 = 首页紹介カード 編集 = 人脈 招待コード コピー = 受信箱对话头的通知铃</td></tr>
+      <tr><td>agent 附件卡</td><td>iOrbit 回答里的确认、草稿、状态</td><td>AttachmentCard（.att）</td><td>白底细边 12 圆角；头 44（图标 + 类型名 14 / 600 + 补充 12 + 右侧状态标签）/ 身（条目：标记 + 头像 XS + 标题 / 说明 + ×外す；或草稿预览）/ 脚 44 浅底（左说明 + 右 XS 按钮，推荐在最右）</td><td>確認（以上 N 件を確定 / 変更しない）= フォローアップの下書き = 以后的状态卡</td></tr>
+      <tr><td>按钮 M</td><td>卡片底部主操作、人物页头</td><td>Button M（.btnP / .btnS）</td><td>34 高、10 圆角、14 / 600</td><td>今日の一手「下書きを開く」= 人物页「連絡する」</td></tr>
+      <tr><td>列表工具条</td><td>搜索 + 快捷筛选 + 排序 + 絞り込み</td><td>ListToolbar（.tb）</td><td><b>放在页签行右侧</b>（页签左、工具条右，右缘对齐主列，不伸到右列上方）；搜索（按文字宽度）→ 快捷筛选 / 下拉「xx：すべて ▾」→ 排序 → 絞り込み；全部 32 高；放不下就把多个筛选合成一个下拉</td><td>人脈 = Task = イベント（Task 的工具条随页签切换）</td></tr>
+      <tr><td>就地添加</td><td>随手记一条</td><td>QuickAdd（.qadd）</td><td>列表第一行，虚线圈 + 灰字 + 快捷键</td><td>Task（以后 メモ 也用）</td></tr>
+      <tr><td>翻页</td><td>长列表底部</td><td>Pager</td><td>n–m / 总数 · 每页件数 · 页码</td><td>人脈 = Task（所有长列表）</td></tr>
+      <tr><td>头像</td><td>人</td><td>Avatar</td><td>只有三档：XS 24 / M 36 / L 72；白底 + 细灰边 + 深色首字（和小控件一家）；只有「你自己」用主色细边 + 主色字；真实照片同样套细边</td><td>全站</td></tr>
+    </table>
+  </div>
+
+  <div class="sec-t">② 组件实物（ns.css 直接渲染；这里改了，五张页面一起变）</div>
+  <div class="m3 spec refined f1 norail" data-theme="light" id="sp1"></div>
+  <div class="m3 spec refined f1 norail dkB dkB2" data-theme="dark" id="sp2"></div>
+
+  <div class="sec-t">③ 常用页面布局模板（1440 桌面；单位 px）</div>
+  <div class="box">
+    <div class="sp-grid">
+      <div class="sp"><div class="nm0">A · 一级列表页（人脈 / Task / 受信箱）</div>
+        <div class="lay" style="padding-left:54px">
+          <div class="bar" style="height:28px"><em>22</em>页名</div>
+          <div class="bar" style="height:44px"><em>60</em>主数字 + 增长 | 上下文</div>
+          <div class="bar" style="height:34px;width:60%"><em>120</em>页签 ……… 工具条（右对齐主列）</div>
+          <div class="gr" style="grid-template-columns:1fr 34%"><div class="bar c" style="height:150px;align-items:flex-start;padding-top:10px"><em>166</em>列表卡：表头 → 行（64）→ 翻页</div><div class="gr"><div class="bar c" style="height:70px">右列卡 1</div><div class="bar c" style="height:72px">右列卡 2</div></div></div>
+        </div></div>
+      <div class="sp"><div class="nm0">B · 一级卡片网格页（イベント）</div>
+        <div class="lay" style="padding-left:54px">
+          <div class="bar" style="height:28px"><em>22</em>页名</div>
+          <div class="bar" style="height:44px"><em>60</em>主数字 + 增长 | 上下文</div>
+          <div class="bar" style="height:34px"><em>120</em>页签 ………… 工具条（搜索 + chip）</div>
+          <div class="gr" style="grid-template-columns:1fr 1fr 1fr 30%"><div class="bar c" style="height:150px;align-items:flex-start;padding-top:10px"><em>166</em>卡</div><div class="bar c" style="height:150px"></div><div class="bar c" style="height:150px"></div><div class="bar c" style="height:150px">右列</div></div>
+        </div></div>
+      <div class="sp"><div class="nm0">C · 首页 / D · 详情页（人物）</div>
+        <div class="lay" style="padding-left:54px">
+          <div class="bar" style="height:28px"><em>22</em>问候 ……… 編集</div>
+          <div class="bar c" style="height:70px"><em>60</em>KPI 卡（4 格，数字同为 26）</div>
+          <div class="gr" style="grid-template-columns:1fr 1fr 1fr"><div class="bar c" style="height:66px">卡</div><div class="bar c" style="height:66px">卡</div><div class="bar c" style="height:66px">卡</div></div>
+          <div class="bar" style="height:22px;margin-top:6px;background:none;padding:0">详情页：人物卡（头像 L 72 + 名字 22）→ 左资料列 / 右「次の一手」</div>
+        </div></div>
+    </div>
+    <ul style="margin-top:14px">
+      <li><b>主区 + 右列</b>：右列 340–380，放「下一步 / 待拍板 / 分析」这类辅助卡；主区放这一页的主列表或主网格。两列顶边都在 166。</li>
+      <li><b>卡片按内容定高</b>，不拉满；左右两列底部差太多时，加真实的内容或把卡挪列，不留大块空白。</li>
+      <li><b>长列表</b>一律：卡内滚动（表头吸顶）+ 翻页 + 搜索；手机「もっと見る」，App 无限下拉。</li>
+      <li><b>三种数据量都要画</b>：新用户 / 少量 / 大量；空的时候给一条真实的下一步，不放空框。</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>④ 验收：每页加 ?check，自动查这些（全部通过才给你看）</h3>
+    <ol>
+      <li><b>节奏</b>：页名 22 / 主数字 60 / 页签 120 / 内容 166（首页问候 22、KPI 60）。</li>
+      <li><b>文字</b>：字号只许 12 / 14 / 18 / 22 / 26 / 40，字重只许 400 / 600；文字被截断又没有省略号 = 溢出。</li>
+      <li><b>同类同样</b>：按钮 S 30 / M 34、标签 18、封面状态 22、工具条 30、列表行 64、卡片标题行 31、头像只有 24 / 36 / 72、卡片只有一种阴影、卡片标题同色。</li>
+      <li><b>错位</b>：同一列表同一列左边一致；关联格两行左对齐、圆居中。</li>
+      <li><b>折行</b>：工具条、页签一行放不下就报错。</li>
+    </ol>
+    <p style="margin-top:8px">当前结果（11-29）：首页 / 人脈 / 人物 / イベント / Task 浅色和深色、以及人脈 286 人、Task 新用户两种状态，<b>全部 0 问题</b>。</p>
+  </div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const spec = (name, code, body) => `<div class="sp"><div class="nm0">${name}<code>${code}</code></div>${body}</div>`;
+const card = (inner, cls = '') => `<div class="card ${cls}">${inner}</div>`;
+const rowP = (a, mc, n, c, tag, tk, memo, ti, how, t, w) => `<div class="crow"><div class="nm"><span class="avM ${mc}">${a}</span><div style="min-width:0"><b>${n}</b><span>${c}</span></div></div><div class="pt"><span class="ptag ${tk}">${tag}</span><span class="mm">${memo}</span></div>${NS.meta(NS.icon(ti), how, t, w)}<span class="act"><span class="btn3">連絡</span></span></div>`;
+const rowT = (t, kind, tag, tk, memo, lead, lab, due, bad) => `<div class="crow trow2"><div class="nm"><span class="ckslot"><i class="ck"></i></span><div style="min-width:0"><b>${t}</b><span>${kind}</span></div></div><div class="pt"><span class="ptag ${tk}">${tag}</span><span class="mm">${memo}</span></div>${NS.meta(lead, lab, due, bad ? 'warn' : '')}<span class="act"><span class="btn3">完了</span></span></div>`;
+const html = `<section class="main3"><div>
+  <div class="sp-grid">
+    ${spec('PageHeader + PageTabs', '.phd / .ptabs', `<div class="phd" style="height:auto"><div class="r1"><h2>人脈</h2><span class="sp"></span></div><div class="r2"><div class="hm"><b class="num">286</b><span class="u">人</span><span class="pill up"><em class="ar">↑</em> 24 今月</span></div><div class="ctx"><span class="lb">今月追加</span><span class="avs2"><span class="avM mc4">伊</span><span class="avM mc2">松</span></span><span>伊藤 直子、松井 遥 ほか 22 人</span></div></div></div><div class="ptabs" style="margin:0"><span class="seg3"><span class="on">すべて <i>286</i></span><span>目標に関係 <i>41</i></span><span>要フォロー <i>12</i></span></span></div>`)}
+    ${spec('Button S / M', '.btn3 · .btnP · .btnS · .ib3', `<div class="rowx"><span class="btn3 p">主</span><span class="btn3">次</span><span class="btn3">${I('scan')}名刺をスキャン</span></div><div class="rowx"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span><span class="ib3">${I('mail')}</span></div>`)}
+    ${spec('Tag / DeltaPill / CoverBadge', '.ptag · .pill · .st', `<div class="rowx"><span class="ptag goal">プラン</span><span class="ptag offer">お礼</span><span class="ptag todo">約束</span><span class="ptag ask">紹介</span><span class="ptag plain">準備</span></div><div class="rowx"><span class="pill up"><em class="ar">↑</em> 24 今月</span><span class="pill flat">完了 0 今週</span><span class="ec" style="display:inline-block"><span class="cv" style="position:relative;display:inline-block;width:150px;height:40px;border-radius:8px;background:#3a3542"><span class="st going">参加予定</span></span></span></div>`)}
+    ${spec('Avatar（只有三档）', '.avM .xs / .m / .l', `<div class="rowx"><span class="avM xs mc3">山</span><span style="font-size:12px;color:var(--ink-2)">XS 24</span><span class="avM m mc4">伊</span><span style="font-size:12px;color:var(--ink-2)">M 36</span><span class="avM l mc1">高</span><span style="font-size:12px;color:var(--ink-2)">L 72</span></div>`)}
+    ${spec('ListToolbar', '.tb', card(`<div class="tb" style="margin:0"><span class="lsrch">${I('search')}名前・会社・メモで検索<kbd>/</kbd></span><span class="sp"></span><span class="srcs"><span class="on">${I('card')}名刺 <i>3</i></span></span><span class="fbtn">${I('sliders')}絞り込み</span></div>`))}
+    ${spec('CardHeader + Checklist + KV', '.ch · .chk · .kv2', card(`<div class="ch"><b>参加の準備</b><span class="sp"></span><a>すべて見る ${I('right')}</a></div><div class="kv2"><div class="l"><span>求めていること</span></div><div class="v">シード〜シリーズA の資金調達</div></div>`))}
+  </div>
+  <div class="sp-grid two" style="margin-top:16px">
+    ${spec('ListRow + MetaCell + QuickAdd + Pager（人 / 任务 同一个组件）', '.crow · NS.meta · .qadd · .pager', card(`<div class="thead"><span>人 / タスク</span><span>ポイント</span><span>最終接点 / 関連 · 期限</span><span></span></div><div class="lbody"><div class="qadd"><span class="ckslot"><i class="ck">${I('plus')}</i></span><span class="ph">タスクを追加</span><kbd>N</kbd></div>${rowP('伊', 'mc4', '伊藤 直子', 'ハルモニア · 事業開発', '提携', 'offer', '「製造業の販路を探している」と話していた', 'msg', '面談', '3日前', '')}${rowT('山本 彩さんに資料を再送', '人脈のフォロー', '約束', 'todo', 'DD 資料の最新版を送ると伝えた', NS.av('山', 'mc3'), '山本 彩', '11/20', 1)}${rowT('VC 5 社にメール', 'タスク', 'プラン', 'goal', 'Step 3 · 投資家リストの上位 5 社', NS.icon('flag'), 'プラン', '12/4', 0)}</div><div class="pager"><span class="pcnt"><b class="num">1–10</b> / 286 人</span><span class="ppg">表示 <span class="sel">10 件 ${I('down')}</span></span><span class="sp"></span><span class="pg"><span class="nav">${I('left')}</span><span class="on">1</span><span>2</span><span class="nav">${I('right')}</span></span></div>`, 'listcard'))}
+    ${spec('NextMove + DecisionItem', '.nm2 · .dec', card(`<div class="ch"><b>今日の一手</b><span class="sp"></span><span class="pg2">1 / 3<span class="ib3">${I('right')}</span></span></div><div class="tt">伊藤 直子さんにお礼を送る</div><div class="rsn">${I('msg')}3 日前の面談で「製造業の販路を探している」と話していた</div><div class="acts"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span></div>`, 'nm2') + card(`<div class="ch"><b>あなたの判断待ち</b><span class="sp"></span><a>すべて 3${I('right')}</a></div><div class="dec"><span class="src">${I('sparkle')}iOrbit の提案</span><b>松井さんに伊藤さんを紹介する</b><p>共通の関心：製造業の販路</p><div class="acts"><span class="btn3 p">タスクにする</span><span class="btn3">見送る</span></div></div>`))}
+  </div>
+</div></section>`;
+document.getElementById('sp1').innerHTML = html;
+document.getElementById('sp2').innerHTML = html;
+}
+</script>
+</body>
+</html>

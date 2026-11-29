@@ -1750,3 +1750,8 @@ html .m3 .tb a.gl-about { margin-left: auto; display: inline-flex; align-items: 
 html .m3 .tb a.gl-about svg.i { width: 12px; height: 12px; }
 /* 封面上的状态徽标（CoverBadge）一律深色半透明（11-29 用户：「参加予定」与「終了」「早割」一致，不用主色） */
 html .m3 .ec .cv .st, html .m3 .ec .cv .st.going, html .m3 .ec .cv .st.warn, html .m3 .ev2-badge, html .m3 .ev2-badge.going, html .m3[data-theme="dark"] .ev2-badge.going { background: rgba(20, 18, 24, .66) !important; color: #fff !important; box-shadow: none !important; backdrop-filter: blur(4px); }
+/* 三语字体（11-29）：中文用简体字形 Noto Sans SC（不能借日文字形），英文 Inter，日文 Noto Sans JP；数字一律 Inter */
+html[data-i18n][lang^="zh"] .m3.f1, html[data-i18n][lang^="zh"] .m3.f1 * { font-family: "Inter", "Noto Sans SC", sans-serif !important; }
+html[data-i18n][lang="en"] .m3.f1, html[data-i18n][lang="en"] .m3.f1 * { font-family: "Inter", "Noto Sans JP", sans-serif !important; }
+html[data-i18n][lang^="zh"] .m3.f1 .num, html[data-i18n][lang="en"] .m3.f1 .num { font-family: "Inter", sans-serif !important; }
+html .m3.f1 svg.i, html .m3.f1 svg.i * { font-family: inherit !important; }

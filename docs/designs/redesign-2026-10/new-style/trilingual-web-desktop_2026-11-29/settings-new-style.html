@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ja" data-i18n="settings-new-style">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>設定 · 二级界面 · 新风格（2026-11-29）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;family=Noto+Sans+SC:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=16"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=91">
+<!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
+<link rel="stylesheet" href="../../kit/ns-ext-settings.css?v=st4d">
+<style>
+  .doc { min-width: 1520px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
+  .toc a { color: var(--plum-700); }
+  .brd { margin: 28px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-29 · 設定（左导航最下「設定」）· 二级界面 / 弹窗 / 抽屉 · 新风格（只用组件库 + ../../kit/ns-ext-settings.css）</div>
+    <h1>設定：左边一列分区，右边就地改；改完即存，危险操作两步确认</h1>
+    <p>分区与顺序照产品 <code>orbit-2026/account/AccountLayout.tsx</code> 的 menu（プロフィール / アカウント / プラン / iOrbit が使う情報 / 定期タスク / 連携 / 外部 AI アシスタント / 日程 / 通知 / 言語と外観 / 権限 / データの書き出し / ヘルプ + ログアウト）。文案照搬 <code>copy/account.ts</code>、<code>account/settings-copy.ts</code>、<code>plan-copy.ts</code>、<code>account-rights/copy.ts</code>、<code>copy/notifications.ts</code>、<code>scheduled-tasks-copy.ts</code>、<code>copy/agent-connections.ts</code>、<code>copy/task.ts</code>（日程）、<code>copy/public.ts</code>（ヘルプ）。ご利用プランの購入 / 订阅流程按 b4「作废 · D55 这期不做付费」不画，只画用量与 Free / Pro 对照（Pro = 準備中）。</p>
+  </div></div>
+  <div class="box">
+    <h3>决定（每条写对标）</h3>
+    <ol>
+      <li><b>布局 = 主区里「左 232 分区列表 + 右内容」，不用弹窗</b>。对标 Linear Settings（整页、左列分区、右内容）和 GitHub Settings（左菜单常驻）；不学 Notion 的设置弹窗——这里有 13 个分区，还有「退会 2 步」「書き出し」这种有自己网址、要从邮件 / 通知直接打开的页。左侧 84 图标导航保留，「設定」选中，和其他一级页同一个外壳。</li>
+      <li><b>分区列表</b>：最上面是你自己（头像 + 名字 + 邮箱，对标 Notion 设置列表顶部的账号行）；分区按产品顺序，用细线分 4 组（账号 / iOrbit / 连接 / 一般），不加组名（不发明文字）；选中 = 主色浅底（和左侧图标导航同一种选中）；プラン 右侧写当前档位「Free」（产品手机端已有）；最下「ログアウト」。</li>
+      <li><b>右侧内容</b>：分区页名 22 / 600 + 一句说明（产品 subtitle 原文）；有真实的辅助信息时右边加 340 栏（公開プレビュー、Orbit が読むもの、形式について / 履歴、カレンダー連携、秘書の通知），没有就单列铺满，不留空栏。</li>
+      <li><b>设置行 SettingRow</b>：左 选项名 14 / 400 + 说明 12，右 开关 / 下拉 / XS 按钮；行间细线。对标 Linear / iOS 设置行。开关、下拉改了<b>立即保存</b>，底部 Toast「保存しました」（产品 ScheduleSettings 已是这样，对标 Linear / iOS）；多字段文本（プロフィール、定期タスク）用抽屉 + 底部「保存」（对标 GitHub Public profile 表单），有改动关掉时问「変更を破棄しますか？」。</li>
+      <li><b>プロフィール</b>：名刺卡（72 头像 + 名字 + 会社·役職）+ 完成度 + 資料项；右栏 = 公開プレビュー（别人看到的样子，隐藏项写「（表示されません）」，对标 LinkedIn「View as」）+ 招待コード。<b>改名在「プロフィールを編集」抽屉第一栏</b>（11-28 已上线）；一个功能一个入口：名刺卡标题行一个「編集」，其他地方不再放编辑按钮。</li>
+      <li><b>アカウント</b>：ログイン用メールアドレス<b>只读</b>（带锁、写「現在は変更できません」——换登录邮箱未实现，对标 Slack / Linear 在 SSO 账号上把邮箱显示为只读）；ログイン方法；データの書き出し 入口；アカウントの削除 = 白底细边红字按钮（对标 GitHub「Danger zone」）。产品「言語と外観」页里重复的アカウント卡删掉（一个功能一个入口）。</li>
+      <li><b>危险操作</b>：入口是白底细边红字，最终确认才是实心红（只出现在确认弹窗最右）：連携を解除 / メモリー削除 / 削除を申請 / 面談キャンセル。对标 GitHub、Stripe 的删除确认。</li>
+      <li><b>言語と外観</b>：言語 3 格（本名 + 小字，对标 Notion / macOS 语言选择）；テーマ ライト / ダーク / システム 3 格带迷你画面（对标 GitHub Appearance、Linear Interface theme）；<b>主色 5 预设</b>（プラム / インディゴ / ティール / コーラル / グラファイト，色值同 ns.css data-accent）每格一个迷你画面用该色画选中项和按钮（对标 Slack / Linear 主题预览）；<b>背景</b> 主色に合わせる / ニュートラル 2 格（= ns.css html[data-bg]）。全部立即生效。</li>
+      <li><b>プラン</b>：今月の利用 3 项（iOrbit との会話 / 名刺のスキャン / 新しい計画）= 名称 + 已用 / 上限 + 细进度条，到上限数字和条变红；Free と Pro 对照表（Pro 标「準備中」、按钮只有「お問い合わせ」）。对标 Vercel Usage、Linear Billing 的用量条；不画结账（D55）。</li>
+      <li><b>データの書き出し</b>：勾选范围（人脈 CSV / vCard）→ 后台准备 → 邮件 + 通知 → ZIP 保存 7 天 → 履歴。对标 Google Takeout、Notion Export。</li>
+      <li><b>退会</b>：2 步（削除されるもの → 本人確認），申请后 30 天内可撤回，期间登录只看到「削除申請を受け付けました」独立页。对标 GitHub / X 的 30 天冻结期。</li>
+      <li><b>面談の詳細 · 動かす · キャンセル</b>（b7 补遗，入口在 Task › カレンダー，所以左导航是 Task）：动 = 选 3–5 个候选「日程変更を提案」，对方同意前原日程不变（对标 Calendly reschedule）；取消 = 删除日程 + 写道歉下书き，送信は本人。</li>
+      <li><b>権限</b> 产品里仍是「準備中」页，按原样画一张；<b>外部 AI アシスタント</b> 的授权页（/authorize）不在设置外壳里，不在本稿范围。</li>
+    </ol>
+  </div>
+  <div style="height:12px"></div>
+  <div class="lab n">主题 <span class="ctl" data-ctl="theme2"><button data-v="light" class="on">浅色</button><button data-v="dark">深色</button></span></div>
+  <div class="toc" id="toc"></div>
+  <div id="boards"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
+
+/* ---------- 設定 外壳 ---------- */
+const MENU = [
+  [['profile', 'user', 'プロフィール'], ['account', 'settings', 'アカウント'], ['plan', 'star', 'プラン', 'Free']],
+  [['iorbit', 'sparkle', 'iOrbit が使う情報'], ['tasks', 'clock', '定期タスク']],
+  [['integrations', 'link', '連携'], ['agent', 'msg', '外部 AI アシスタント'], ['schedule', 'calendar', '日程']],
+  [['notifications', 'bell', '通知'], ['appearance', 'grid', '言語と外観'], ['permissions', 'layers', '権限'], ['export', 'share', 'データの書き出し'], ['help', 'book', 'ヘルプ']],
+];
+const nav = (on) => `<nav class="st2-nav"><div class="st2-me"><span class="avM self">佐</span><div class="m"><b>佐藤 健</b><span>k.sato@minatolink.example</span></div></div>${MENU.map((g) => g.map(([k, i, l, x]) => `<div class="st2-ni ${on === k ? 'on' : ''}">${I(i)}${l}${x ? `<em>${x}</em>` : ''}</div>`).join('')).join('<div class="st2-rule"></div>')}<div class="st2-rule"></div><div class="st2-ni">${I('out')}ログアウト</div></nav>`;
+const page = (on, title, desc, body, { over = '', right = '', back = '' } = {}) => side('settings') + `<section class="main3"><div class="st2">${nav(on)}<div class="st2-main">${back ? `<div class="back">${I('left')}${back}</div>` : ''}<div class="st2-hd"><div class="t"><h2>${title}</h2>${desc ? `<p>${desc}</p>` : ''}</div>${right ? `<div class="st2-hr">${right}</div>` : ''}</div>${body}</div></div></section>${over}`;
+const cols = (main, rail) => `<div class="st2-cols"><div class="st2-col">${main}</div><div class="st2-col">${rail}</div></div>`;
+const card = (t, right, inner, cls = '') => `<div class="card ${cls}">${t ? `<div class="ch"><b>${t}</b><span class="sp"></span>${right || ''}</div>` : ''}${inner}</div>`;
+const row = (label, desc, ctl, lead = '') => `<div class="st2-row">${lead}<div class="t"><span>${label}</span>${desc ? `<em>${desc}</em>` : ''}</div>${ctl}</div>`;
+const sw = (on) => `<span class="sw ${on ? 'on' : ''}"><i></i></span>`;
+const sel = (v, cls = '') => `<span class="sel ${cls}">${v}${I('down')}</span>`;
+const lic = (n) => `<span class="lic2">${I(n)}</span>`;
+const xs = (t, cls = '', icon = '') => `<span class="btn3 xs ${cls}">${icon ? I(icon) : ''}${t}</span>`;
+const foot = (inner) => `<div class="st2-foot">${inner}</div>`;
+const tst = (t) => `<div class="tst">${I('check')}${t}</div>`;
+const mdl = (cls, t, s, body, f) => `<div class="ovl"><div class="mdl ${cls}"><div class="mh"><div class="t"><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div><span class="ib3 xs">${I('x')}</span></div><div class="mb st2-form">${body}</div><div class="mf">${f}</div></div></div>`;
+/* ---------- st4：二级界面「不平淡」（摘要带 / 流程轴 / 对象预览 / 示例行 / 分组）---------- */
+const band = (k, p, w, fig) => `<div class="card st4-band"><div class="say"><span class="k">${k}</span><p>${p}</p>${w ? `<span class="w">${w}</span>` : ''}</div><div class="fig">${fig}</div></div>`;
+const tl = (steps, cols = '') => `<div class="st4-tl" style="--n:${steps.length}${cols ? `;grid-template-columns:${cols}` : ''}">${steps.map(([st, l, t]) => `<div class="${st}"><i></i><span>${st === 'done' ? I('check') : ''}${l}</span><time>${t || ''}</time></div>`).join('')}</div>`;
+const olic = (n) => `<span class="lic2">${I(n)}</span>`;
+const obj = (lead, t, s, right = '') => `<div class="st4-obj">${lead}<div class="m"><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div>${right}</div>`;
+const smp = (rows) => `<div class="st4-smp"><span class="cap">サンプル</span>${rows}</div>`;
+const gh = (t, s = '') => `<div class="st4-gh"><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div>`;
+const mix = (parts) => `<div class="st4-mix">${parts.map(([n, c]) => `<i style="flex:${n};--c:${c}"></i>`).join('')}</div><div class="st4-lg">${parts.map(([n, c, l]) => `<span style="--c:${c}">${l}<b>${n}</b></span>`).join('')}</div>`;
+const drw = (cls, t, s, body, f) => `<div class="ovl right"><div class="drw ${cls}"><div class="mh"><div class="t"><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div><span class="ib3 xs">${I('x')}</span></div><div class="mb st2-form">${body}</div><div class="mf">${f}</div></div></div>`;
+
+/* ---------- プロフィール ---------- */
+const BIO = 'ミナトリンクで製造業向けの SaaS を作っています。シリーズA の資金調達中で、投資家と製造業の方に会いたいです。';
+/* 样板（11-29 晚）：名刺 = 主视觉（灰底舞台上一张名片）+ 完成度环；資料按分区（主色 12/600 小标题 + 一句）逐项列「值 · 来源」，缺的给「＋ 追加」；右栏 = 别人在参加者一覧里看到的那张卡 + 每项公开与否 */
+const SRC = { self: ['user', '本人'], card: ['card', '名刺から'], ai: ['sparkle', 'AI 候補'] };
+const src = (k) => `<span class="st3-src">${k ? I(SRC[k][0]) + SRC[k][1] : ''}</span>`;
+const chips = (a) => `<div class="st2-tags">${a.map((t) => `<span class="chipS">${t}</span>`).join('')}</div>`;
+const fr = (l, v, s, cls = '') => `<div class="st3-r ${cls}">${l ? `<span class="l">${l}</span>` : ''}<div class="v">${v}</div>${src(s)}</div>`;
+const sec = (t, d, inner) => `<div class="st3-sec"><div class="st3-sh"><b>${t}</b>${d ? `<span>${d}</span>` : ''}</div>${inner}</div>`;
+const miss = (t = '未設定') => `<span class="st3-miss">${t}</span>`;
+const ring = (p) => { const r = 36, c = 2 * Math.PI * r; return `<div class="st3-ring"><svg viewBox="0 0 88 88" aria-hidden="true"><circle class="tr" cx="44" cy="44" r="${r}"/><circle class="ar" cx="44" cy="44" r="${r}" stroke-dasharray="${(c * p / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 44 44)"/></svg><b>${p}%</b></div>`; };
+const OFFER = ['製造業の知見', '工場への紹介'];
+const hero = (empty) => card('Orbit 名刺', xs('プロフィールを編集', '', 'pen'), `<div class="st3-hero">
+  <div class="st3-stage"><div class="st3-nc">
+    <div class="nh"><span class="avM l self">佐</span><div class="m"><b>佐藤 健</b>${empty ? miss('会社・役職を追加') : '<span>株式会社ミナトリンク · 代表取締役</span>'}</div></div>
+    <div class="nb"><div class="ng"><span class="l">力になれること</span>${empty ? `<div>${miss()}</div>` : chips(OFFER)}</div><div class="ng"><span class="l">求めていること</span><div>${miss()}</div></div></div>
+  </div></div>
+  <div class="st3-cmp">${ring(empty ? 20 : 80)}<div class="t"><span class="k">プロフィール完成度</span><p>${empty ? 'あと4項目で、提案が具体的になります' : 'あと1項目で完成です'}</p>
+    <ul class="st3-ck">${[['会社・役職', !empty], ['力になれること', !empty], ['求めていること', false], ['自己紹介', !empty]].map(([l, ok]) => `<li class="${ok ? 'ok' : ''}"><i>${ok ? I('check') : ''}</i>${l}</li>`).join('')}</ul>
+    <div>${xs(empty ? '会社・役職を追加' : '求めていることを追加', '', 'plus')}</div></div></div>
+</div>`);
+const banner = `<div class="bnr">${I('refresh')}<span>プロフィールの更新の提案が 2件あります（新しい名刺 · iOrbit との会話）</span><span class="sp"></span><span class="btn3 xs">確認する</span></div>`;
+const add = (t = '追加') => xs(t, '', 'plus');
+const profileFields = (empty) => card('プロフィール', '', sec('名前・会社・役職', '会社・役職が公開されます。',
+    fr('名前', '佐藤 健', 'self') + fr('会社', empty ? add() : '株式会社ミナトリンク', empty ? '' : 'card') + fr('役職', empty ? add() : '代表取締役', empty ? '' : 'card'))
+  + sec('提供・求めていること', 'ここが埋まると、iOrbit が「あなたが力になれる相手」も見つけます',
+    fr('力になれること', empty ? `<div class="st2-tags">${add('例：製造業の知見')}${add('紹介できる業界')}</div>` : chips(OFFER), empty ? '' : 'self')
+    + fr('求めていること', empty ? `<div class="st2-tags">${add('例：投資家')}${add('会いたい業界')}</div>` : `<div class="st2-tags">${['見込み顧客', '販売代理店・チャネルパートナー', '投資家'].map((v, i) => `<span class="st3-sug${i === 0 ? ' hv' : ''}">${I('plus')}${v}${i === 0 ? `<i>${I('x')}</i>` : ''}</span>`).join('')}${add()}</div>`, empty ? '' : 'ai'))
+
+
+  + sec('自己紹介', empty ? '' : '公開する項目でオフにしています（表示されません）', fr('本文', empty ? add() : BIO, empty ? '' : 'self', empty ? '' : 'top'))
+  + sec('連絡先', '人脈の相手と、申し込んだイベントの主催者だけに表示されます。',
+    fr('LINE', empty ? add() : 'ken_sato', empty ? '' : 'self') + fr('WeChat', add(), '') + fr('メール', empty ? add() : 'k.sato@minatolink.example', empty ? '' : 'card') + fr('電話', add(), '')));
+const VIS = (empty) => [['名前', 1, '公開'], ['会社・役職', !empty, empty ? '未設定' : '公開'], ['提供・求めていること', !empty, empty ? '未設定' : '公開'], ['自己紹介', 0, empty ? '未設定' : '表示されません'], ['連絡先', 0, empty ? '未設定' : '名刺交換後のみ']];
+const pvMini = (empty, noName = false) => `<div class="st3-pvc"><div class="hd"><span class="avM">${noName ? '' : '佐'}</span><div class="m">${noName ? miss() : '<b>佐藤 健</b>'}<span>${empty ? '（表示されません）' : '株式会社ミナトリンク · 代表取締役'}</span></div></div>
+  ${empty ? '' : chips(OFFER)}<div class="hid">${I('lock')}自己紹介（表示されません）</div></div>`;
+const pvCard = (empty) => card('公開プレビュー', '<span>相手からの見え方</span>', `<div class="st3-stage s"><div class="cap"><span>イベントの参加者一覧 · 人物ページ</span></div>${pvMini(empty)}</div>
+  <div class="st3-vis"><div class="st3-sh"><b>公開する項目</b></div>${VIS(empty).map(([l, on, t]) => `<div class="r"><span>${l}</span><span class="st2-st ${on ? 'acc' : ''}">${t}</span></div>`).join('')}</div>`);
+const inviteCard = card('招待コード', xs('コードを作る', '', 'plus'), '<p class="st2-s12">リンク・QR · 登録するとお互いの人脈に追加</p>');
+const profileMain = (empty) => profileFields(empty)
+  + card('参加するイベント', empty ? '' : '<a>すべて見る' + I('right') + '</a>', empty ? `<div class="none">${I('calendar')}参加予定のイベントはありません。</div>` : `
+    ${row('CFO Night Tokyo vol.19', '12月11日（木）19:00 · 渋谷', '<span class="st2-st ok">参加予定</span>', lic('ticket'))}
+    ${row('第5回 中日创业交流会', '12月20日（土）14:00 · 東京', '<span class="st2-st ok">参加予定</span>', lic('ticket'))}`)
+  + (empty ? '' : card('主催したイベント', '<span>3件 · 運営中 1件</span><a>すべて見る' + I('right') + '</a>', row('ミナトリンク 製造業 DX 勉強会', '12月18日（木）19:00 · 申込 24人', '<span class="st2-st acc">運営中</span>', lic('brief'))));
+const profilePage = (empty, over = '') => page('profile', 'プロフィール', 'Orbit 名刺と公開プロフィールを管理し、ほかの人からの見え方を確認できます。', (empty ? '' : banner) + hero(empty) + cols(profileMain(empty), pvCard(empty) + inviteCard), { over });
+
+const tagIn = (tags, ph) => `<div class="st2-tin">${tags.map((t) => `<span class="chipS">${t}${I('x')}</span>`).join('')}<span class="ph">${ph}</span></div>`;
+const editBody = (err) => `
+  <div class="st3-stage s st3-live"><div class="cap"><span>公開プレビュー</span><span>入力するとすぐ反映</span></div>${pvMini(false, err)}</div>
+  <div class="fld"><label>名前 <span class="req">*</span></label><div class="inp ${err ? 'err' : 'focus'}">${err ? '' : '佐藤 健'}</div>${err ? '<span class="emsg">名前を入力してください</span>' : ''}</div>
+  <div class="st3-sh"><b>会社・役職</b><span>会社・役職が公開されます。</span></div>
+  <div class="frow"><div class="fld"><label>会社</label><div class="inp">株式会社ミナトリンク</div></div><div class="fld"><label>役職</label><div class="inp">代表取締役</div></div></div>
+  <div class="st3-sh"><b>提供・求めていること</b><span>各 5 件まで</span></div>
+  <div class="fld"><label>提供できること<span class="st2-cnt">2 / 5</span></label>${tagIn(OFFER, '追加')}</div>
+  <div class="fld"><label>求めていること<span class="st2-cnt">0 / 5</span></label>${tagIn([], '＋ 例：投資家')}</div>
+  <div class="st3-sh"><b>自己紹介</b><span>80 文字まで</span></div>
+  <div class="fld"><label>本文<span class="st2-cnt ${err ? 'bad' : ''}">${err ? '92 / 80' : '56 / 80'}</span></label><div class="tarea ${err ? 'err' : ''}">${BIO}${err ? '工場の見学も歓迎です。お気軽にどうぞ。' : ''}</div>${err ? '<span class="emsg">あと 12 文字減らしてください</span>' : ''}</div>
+  <div class="st3-sh"><b>連絡先</b><span>人脈の相手と、申し込んだイベントの主催者だけに表示されます。</span></div>
+  <div class="frow"><div class="fld"><label>LINE</label><div class="inp">ken_sato</div></div><div class="fld"><label>WeChat</label><div class="inp ph">例）wxid_xxxx</div></div></div>
+  <div class="frow"><div class="fld"><label>メール</label><div class="inp">k.sato@minatolink.example</div></div><div class="fld"><label>電話</label><div class="inp ph">例）090-1234-5678</div></div></div>
+  <div class="st3-sh"><b>公開する項目</b></div>
+  <div>${row('会社・役職', '', sw(1))}${row('提供・求めていること', '', sw(1))}${row('自己紹介', '', sw(0))}</div>
+  ${err ? `<div class="bnr bad">${I('flag')}保存できませんでした。通信を確認して、もう一度お試しください。</div>` : ''}`;
+const editDrawer = (err) => drw('w', 'プロフィールを編集', '会社・役職が公開されます。力になれることを追加すると、相手にも伝わります', editBody(err), `<span class="nt">${I('flag')}あと1項目で完成です</span><span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">保存</span>`);
+
+/* ---------- アカウント ---------- */
+const accountPage = page('account', 'アカウント', 'ログイン情報とデータの扱いを管理します。',
+  card('', '', sec('ログイン情報', 'ログインに使うアドレスです',
+      `<div class="st3-r st4-w"><span class="l">メールアドレス</span><div class="v">k.sato@minatolink.example</div><span class="st3-src">${I('lock')}変更できません</span></div>` + fr('ログイン方法', 'パスワードでログイン', '', 'st4-w'))
+    + sec('データ', '人脈・メモ・プランを、いつでも手元に保存できます',
+      `<div class="st3-r st4-w"><span class="l">書き出し</span><div class="v">人脈 CSV / vCard · メモ · プラン · すべて（JSON）</div><span class="st3-src">${xs('書き出す', '', 'share')}</span></div>`))
+  + card('アカウントの削除', '', tl([['pa', '申請', 'すぐにログアウト'], ['pb', '取り消せる期間', '30日間'], ['pc', 'すべて削除', '人脈・メモ・プラン・連携']], '1fr 2fr 1fr') + foot('<span class="sp"></span><span class="btn3 st2-dng">アカウントを削除…</span>')));
+
+/* ---------- プラン ---------- */
+const USE = [['iOrbit との会話', 100, '回'], ['名刺のスキャン', 30, '枚'], ['新しい計画', 1, '件']];
+const usage = (used, fail) => card('今月の利用', '<span>12月1日にリセット</span>', `<div class="st4-use">${USE.map(([l, max, u], i) => { const v = used[i], out = !fail && v >= max; return `<div class="st4-u"><span class="st4-rg ${fail ? 'na' : out ? 'out' : ''}" style="--p:${fail ? 0 : Math.round(v / max * 100)}"><b>${fail ? '—' : v}</b></span><div class="kv"><span>${l}</span><em class="${out ? 'out' : ''}">上限 ${max} ${u}</em></div></div>`; }).join('')}</div>`);
+const CMP = [['iOrbit との会話', '月100回 · 1日100回', '月1,000回 · 1日100回'], ['名刺のスキャン', '月30枚', '月300枚'], ['新しい計画', '月1件', '月10件'], ['計画の修正', '月30回'], ['計画の見直し', '月3回'], ['イベントの見極め', '1日5回 · 月10回'], ['人脈の見直し', '1日3回 · 月10回'], ['連絡先の見立て（追加直後）', '1日20回 · 月60回'], ['連絡先の見立て（自動更新）', '月40回'], ['メモの読み取り', '月300回'], ['下書き（自己紹介 · 探していること · メール）', '合計 月60回']];
+const compare = (hit) => card('Free と Pro', xs('お問い合わせ', '', 'mail'), `<table class="st2-tbl"><thead><tr><th>項目</th><th>Free</th><th>Pro<span class="ptag plain">準備中</span></th></tr></thead><tbody>${CMP.map(([l, f, p]) => `<tr class="${hit === l ? 'hit' : ''}"><td>${l}</td><td>${f}</td><td>${p ? `<b>${p}</b>` : f}</td></tr>`).join('')}</tbody></table><p class="st2-note">イベントの AI（申込の質問 · 自己紹介 · 会後まとめ · 席決め）は回数に数えません。連絡先 · 手入力 · 検索 · イベントへの参加は制限なし。</p>`);
+const planPage = (state) => page('plan', 'プラン', state === 'fail' ? '' : '現在のプラン · Free',
+  (state === 'out' ? `<div class="bnr warn">${I('flag')}今月の利用回数を使い切りました。来月1日に戻ります。これまでの内容はいつもどおりご覧いただけます。</div>` : '')
+  + (state === 'fail' ? `<div class="bnr bad">${I('flag')}読み込めませんでした。接続を確認してもう一度お試しください。<span class="sp"></span>${xs('もう一度読み込む')}</div>` : '')
+  + usage(state === 'out' ? [64, 30, 0] : [38, 12, 0], state === 'fail') + (state === 'fail' ? '' : compare(state === 'out' ? '名刺のスキャン' : '')));
+
+/* ---------- iOrbit が使う情報 ---------- */
+const MEM = [['製造業の販路を広げたい', 'メモ · 11/20'], ['投資家は SaaS に詳しい人を優先', 'iOrbit との会話 · 11/18'], ['平日の夜は 19 時以降が空いている', 'iOrbit との会話 · 11/12'], ['上海の工場とつながりがある', 'メモ · 11/02'], ['英語のピッチ資料を準備中', 'メモ · 10/28'], ['CFO Night には毎月参加している', 'iOrbit との会話 · 10/15']];
+const memToggles = card('メモリー', '', row('メモリーを有効にする', '', sw(1)) + row('会話から学習する', '', sw(1)) + row('意味検索', '言葉の意味が近い人・イベントも探します · この端末だけの設定です', sw(0)));
+const memRows = (src) => MEM.filter(([, s]) => s.startsWith(src)).map(([t, s]) => row(t, s.split(' · ')[1], `<span class="ib3 xs">${I('x')}</span>`)).join('');
+const memBand = band('iOrbit が覚えていること', '覚えていることは <b>6件</b>', '✕ で削除すると、以後の提案に使いません', mix([[3, 'var(--acc)', 'メモ'], [3, 'var(--acc-2)', 'iOrbit との会話']]));
+const iorbitPage = (empty, over = '') => page('iorbit', 'iOrbit が使う情報', 'ここを直すと、提案・プラン・イベント評価が変わります。ほかのユーザーには公開されません。', (empty ? '' : memBand) + cols(
+  card('現在の目標', empty ? xs('目標を決める') : xs('変更'), empty ? `<div class="none">${I('flag')}まだプランがありません</div>` : '<p class="st2-p">シリーズA で 3 億円を調達</p>')
+  + (empty ? `<div class="att"><div class="ah">${I('sparkle')}<b>自己紹介の下書き</b><span class="sp"></span><span class="n">自己紹介はまだありません</span></div><div class="ab drf2"><p>名刺・メモ・プロフィールから、自己紹介の下書きを作ります。</p></div><div class="af"><span class="nt">${I('lock')}生成してもプロフィールは変更されません。確認してから保存してください。</span><span class="sp"></span>${xs('下書きを生成', 'p')}</div></div>`
+    : card('自己紹介', xs('AI で整える', '', 'sparkle') + xs('編集', '', 'pen'), `<p class="st2-p">${BIO}</p>`))
+  + card('iOrbit が覚えていること', '', empty ? smp(MEM.slice(0, 3).map(([t, s]) => row(t, s, `<span class="ib3 xs">${I('x')}</span>`)).join('')) + `<p class="st2-note">メモリーはまだありません。メモ・iOrbit との会話から抽出します</p>` : gh('メモ') + memRows('メモ') + gh('iOrbit との会話') + memRows('iOrbit')),
+  memToggles + card('関係の目標', '<a>プロフィールで編集' + I('right') + '</a>', empty ? `<div class="none">${I('user')}未設定</div>` : '<div class="st2-tags"><span class="chipS">シリーズA の投資家</span><span class="chipS">製造業の販路</span></div>')), { over });
+
+/* ---------- 定期タスク ---------- */
+const TASKS = [['週末のイベントを 3 つ選ぶ', '毎週金曜 9:00 · その週末の公開イベント · 開始が早い順', '12/5（金）9:00', 'acc', '実行中', 1], ['しばらく連絡していない人を 5 人', '毎週月曜 8:30 · しばらく連絡していない連絡先', '12/1（月）8:30', 'acc', '実行中', 1], ['期限を過ぎたタスクのまとめ', '毎日 18:00 · 予定日を過ぎた未完了のタスク', '今日 18:00', 'acc', '実行中', 1], ['「写真、ZINE」に関連するメモ', '毎週日曜 20:00 · メモ · この言葉に関連', '11/30（日）20:00', 'warn', '対応が必要', 1], ['月末のイベントをチェック', '毎週月曜 9:00 · その月の残りの公開イベント', '実行しません', '', '停止中', 0], ['年末の交流会を探す', '毎日 9:00 · その後7日間の公開イベント · 11/25 まで', '実行しません', '', '終了', 0]];
+const trow = ([t, s, nx, tone, st, on]) => `<div class="st2-trow"><div class="m"><b>${t}</b><span>${s}</span></div><div class="nx">${nx === '実行しません' ? nx : `<b>${nx}</b>`}</div><span class="st2-st ${tone}">${st}</span>${sw(on)}</div>`;
+const WEEK = [['今日', ['18:00']], ['11/30 日', ['18:00', '20:00k']], ['12/1 月', ['8:30', '18:00']], ['12/2 火', ['18:00']], ['12/3 水', ['18:00']], ['12/4 木', ['18:00']], ['12/5 金', ['9:00', '18:00']]];
+const taskBand = band('これからの7日間', '自動で実行するのは <b>10回</b>', '実行中 3件 · 対応が必要 1件（日曜 20:00 の回）', `<div class="st4-wk">${WEEK.map(([d, ts], i) => `<div class="${i === 0 ? 'td' : ''}"><b>${d}</b>${ts.map((t) => `<span class="${t.endsWith('k') ? 'k' : ''}">${t.replace('k', '')}</span>`).join('')}</div>`).join('')}</div>`);
+const tasksPage = (empty, over = '') => page('tasks', '定期タスク', '時間になると Orbit が自分で実行し、結果を受信箱に届けます。Web やアプリを閉じていても動きます。',
+  empty ? card('', '', smp(TASKS.slice(0, 3).map(trow).join('')) + `<div class="st2-empty"><b>定期タスクはまだありません</b><p>iOrbit にひと言どうぞ。たとえば「毎週金曜の朝9時に、週末のイベントを3つ選んで」。</p>${foot(`<span class="sp"></span><span class="btn3">フォームで作る</span><span class="btn3 p">${I('sparkle')}iOrbit に話す</span>`)}</div>`)
+    : taskBand + card('', '', `<div class="st2-trow hd"><span>タスク</span><span>次回の実行</span><span>状態</span><span></span></div>${gh('対応が必要') + trow(TASKS[3]) + gh('実行中') + TASKS.slice(0, 3).map(trow).join('') + gh('停止中・終了') + TASKS.slice(4).map(trow).join('')}`),
+  { over, right: empty ? '' : `<span class="btnS">${I('sparkle')}iOrbit に話す</span><span class="btnP">${I('plus')}新規</span>` });
+const taskDrawer = drw('w', '定期タスクを作る', '時刻のあと約10分以内に実行し、結果を受信箱に届けます。', `
+  <div class="st3-stage s st3-live"><div class="cap"><span>定期タスクの一覧での表示</span><span>入力するとすぐ反映</span></div>${obj(olic('clock'), '週末のイベントを 3 つ選ぶ', '毎週金曜 9:00 · その週末の公開イベント · 開始が早い順', '<span class="st2-st acc">次回 12/5（金）9:00</span>')}</div>
+  <div class="st3-sh"><b>何をするか</b></div>
+  <div class="fld"><label>名前</label><div class="inp ph">週末のイベントを 3 つ選ぶ</div><span class="hint">空欄なら下の内容から名前を付けます</span></div>
+  <div class="st3-sh"><b>いつ確認するか</b></div>
+  <div class="fld"><label>くり返し</label><div class="st2-when"><span class="seg3 st2-s"><span class="on">毎週</span><span>毎日</span></span><div class="st2-days"><span>月</span><span>火</span><span>水</span><span>木</span><span class="on">金</span><span>土</span><span>日</span></div>${sel('9:00')}</div></div>
+  <div class="st3-sh"><b>どう選ぶか</b></div>
+  <div class="frow"><div class="fld"><label>どこから選ぶか</label>${sel('その週末の公開イベント')}</div><div class="fld"><label>何で選ぶか</label>${sel('開始が早い順')}</div></div>
+  <div class="frow"><div class="fld"><label>何件</label>${sel('3件')}</div><div class="fld"><label>いつまで</label><div class="opt rd on"><i></i>ずっと</div><div class="opt rd"><i></i>この日まで</div></div></div>`,
+  `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">保存</span>`);
+
+/* ---------- 連携 ---------- */
+const READS = card('Orbit が読むもの・読まないもの', '', `<div class="sect">読むもの</div><ul class="st2-ul"><li class="yes">${I('check')}メールの件名・相手・日時</li><li class="yes">${I('check')}予定のタイトル・時間・参加者</li></ul><div style="height:12px"></div><div class="sect">読まないもの</div><ul class="st2-ul"><li class="no">${I('x')}メールの本文</li><li class="no">${I('x')}添付ファイル · 予定の本文</li></ul>`);
+const svc = (ic, name, st, desc, btn) => `<div><div class="h">${olic(ic)}<div class="m"><b>${name}</b>${st}</div></div><p>${desc}</p><div class="f">${btn}</div></div>`;
+const intgPage = (state, over = '') => page('integrations', '連携', 'Orbit が読むのは必要な範囲だけです。Orbit からは送信しません。予定の作成は、あなたが確認したときだけです。', cols(card('', '', `<div class="st4-svc">${
+  svc('mail', 'Gmail', state === 'ok' ? '<span class="st2-st ok">接続済み</span>' : '<span class="st2-st">未接続</span>', '件名・相手・日時のみ。本文や添付ファイルは読まず、下書きも保存しません。', state === 'ok' ? xs('連携を解除', 'st2-dng') : xs('接続', 'p'))
+  + svc('calendar', 'Google カレンダー', state === 'ok' ? '<span class="st2-st ok">接続済み</span>' : '<span class="st2-st warn">対応が必要</span>', '予定のタイトル・時間・参加者のみ読み取ります。予定の作成には確認が必要です。', state === 'ok' ? xs('連携を解除', 'st2-dng') : xs('再接続', 'p'))
+  + svc('users', 'Google 連絡先', '<span class="st2-st">準備中</span>', '連絡先からの一括取り込み（近日対応）', '')}</div>`), READS), { over });
+const unlinkModal = mdl('s', 'この連携を解除しますか？', 'Orbit はこのサービスの新しい情報を読み取らなくなります。', obj(olic('mail'), 'Gmail', 'k.sato@minatolink.example', '<span class="st2-st ok">接続済み</span>'), `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">連携を解除</span>`);
+
+/* ---------- 外部 AI アシスタント ---------- */
+const AG = [['連絡先', '名前・会社・役職・自分で付けたタグと進み具合。電話番号とメールは含みません', '見るだけ'], ['イベント', '申し込んだ・保存した・自分で追加したイベントの名前・日時・場所', '見るだけ'], ['参加記録', '自分で付けた参加記録', '見るだけ'], ['タスク', 'タイトル・メモ・予定日と期限・終わったかどうか', '変更を提案できる'], ['メモ', 'タイトル・本文・日付', '見せない'], ['予定', 'タイトル・日時・場所・メモ', '見るだけ']];
+const LV = { '見せない': 0, '見るだけ': 1, '変更を提案できる': 2 };
+const agentPage = page('agent', '外部 AI アシスタント', '自分の Claude を Orbit につないだあと、何を見られて何を提案できるかはここにあります。いつでも切断できます。',
+  `<div class="card st4-hd"><div class="lead"><span class="st4-i72">${I('msg')}</span></div><div class="id"><div class="t"><h2>Claude</h2><span class="st4-tag">接続中</span></div><span>11月20日 に接続 · 最終利用 今日 9:12</span></div><div class="bt"><span class="btnS">切断</span></div><div class="nums"><div><span>見るだけ</span><b>4<small>種類</small></b></div><div><span>変更を提案できる</span><b>1<small>種類</small></b></div><div><span>見せない</span><b>1<small>種類</small></b></div></div></div>`
+  + cols(card('見られるもの', '', AG.map(([l, d, v]) => row(l, d, `<span class="st4-lv l${LV[v]} ${v === '見せない' ? 'mut' : ''}"><i><u></u><u></u></i>${v}</span>`)).join('')),
+  card('この 3 つは決して渡しません', '', '<p class="st2-s12">iOrbit が覚えていること、iOrbit との会話の全文、誰の電話番号やメールアドレスも。</p>')
+  + card('勝手には変えられません', '', '<p class="st2-s12">提案された変更はどれも、Orbit に戻って「確認」を押すまで変わりません。</p>')));
+
+/* ---------- 日程 ---------- */
+const days = (on) => `<div class="st2-days">${['月', '火', '水', '木', '金', '土', '日'].map((d, i) => `<span class="${on.includes(i) ? 'on' : ''}">${d}</span>`).join('')}</div>`;
+const range = (a, b) => `<div class="st2-range">${sel(a)}–${sel(b)}</div>`;
+const HRS = [10, 11, 12, 13, 14, 15, 16, 17];
+const weekGrid = `<div class="st4-wkh"><b>35<small>時間 / 週</small></b></div><div class="st4-wg"><span></span>${['月', '火', '水', '木', '金', '土', '日'].map((d) => `<b>${d}</b>`).join('')}${HRS.map((h) => `<em>${h % 2 === 0 ? h + ':00' : ''}</em>${[0, 1, 2, 3, 4, 5, 6].map((d) => `<u class="${d > 4 ? '' : h === 12 ? 'lu' : 'on'}"></u>`).join('')}`).join('')}</div><div class="st4-lg"><span>提案できる</span><span class="lu">昼休み</span><span class="e">提案しない</span></div>`;
+const schedPage = page('schedule', '日程', '面談を提案するときは、この時間の中から選びます。予定がある時間は自動で外します。', cols(
+  card('', '', sec('曜日と時間帯', '', row('曜日', '', days([0, 1, 2, 3, 4])) + row('時間帯', '', range('10:00', '18:00')) + row('昼休み', '', range('12:00', '13:00') + sw(1)) + row('タイムゾーン', '', sel('Asia/Tokyo（端末に合わせる）', 'w')))
+    + sec('面談の長さと余裕', '', row('標準の長さ', '', sel('30分')) + row('最短の事前時間', '', sel('24時間')) + row('前後の余裕', '予定の前後15分は提案しません', sel('15分')))),
+  card('提案できる時間', '<span>1週間</span>', weekGrid)
+  + card('カレンダー連携', '<a>連携を管理' + I('right') + '</a>', row('Google カレンダー', 'k.sato@minatolink.example', '<span class="st2-st ok">接続済み</span>', lic('calendar')))), { over: tst('保存しました') });
+
+/* ---------- 通知 ---------- */
+const quiet24 = `<div class="st4-24w"><div class="st4-24">${Array.from({ length: 24 }, (_, h) => `<u class="${h >= 22 || h < 7 ? 'q' : ''}"></u>`).join('')}</div><div class="st4-24ax"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div>`;
+const notifCards = card('プッシュするもの', '', row('連絡先のメッセージ', '', sw(1)) + row('リマインダー', '', sw(1)) + row('おすすめ', '', sw(1)) + row('更新', '', sw(0)) + row('1日の上限', '自動のお知らせの上限です（提案は1日1件まで）。人からのメッセージは数えません。上限を超えた分は受信箱で確認できます。', sel('5件')))
+  + card('静かな時間帯', '', row('時間帯', 'この間の通知はまとめて届きます。', range('22:00', '7:00')) + quiet24 + row('面談30分前は例外', '確認済みの面談だけ、静かな時間帯にも通知します。', sw(1)))
+  + card('ロック画面での表示', '', row('通知の内容', '', '<span class="seg3 st2-s"><span class="on">内容を隠す</span><span>内容を表示</span></span>'));
+const bones = (n) => Array.from({ length: n }, () => '<div class="st2-bones"><span class="bone t"></span><span class="bone m"></span></div>').join('');
+const notifRail = card('秘書の通知', '', '<p class="st2-s12">期限とイベントのおすすめはアプリで設定できます。</p>');
+const notifPage = (fail) => page('notifications', '通知', 'プッシュは見逃すと困るものだけ。ほかは受信箱に残ります。', (fail ? `<div class="bnr bad">${I('flag')}通知設定を確認できませんでした。更新してもう一度お試しください。<span class="sp"></span>${xs('設定を更新')}</div>` : '') + cols(fail ? card('プッシュするもの', '', bones(4)) + card('静かな時間帯', '', bones(2)) : notifCards, notifRail));
+
+/* ---------- 言語と外観 ---------- */
+const mini = (cls, k = '') => `<div class="st2-mini ${cls}" ${k ? `data-k="${k}"` : ''}><div class="r"><i></i><i></i><i></i><i></i></div><div class="b"><i class="w"></i><i></i><i></i><i></i><i></i></div></div>`;
+const ck = `<span class="ck">${I('check')}</span>`;
+const tile = (on, prev, label, sub = '') => `<div class="ocard st2-tile ${on ? 'on' : ''}">${prev}<div class="lb"><b>${label}</b>${sub ? `<span>${sub}</span>` : ''}${ck}</div></div>`;
+const ACC = [['plum', 'プラム'], ['indigo', 'インディゴ'], ['teal', 'ティール'], ['coral', 'コーラル'], ['graphite', 'グラファイト']];
+const lang = (on, a, b) => `<div class="ocard st2-lang ${on ? 'on' : ''}"><div><b>${a}</b><span>${b}</span></div>${ck}</div>`;
+const appearPage = page('appearance', '言語と外観', 'この端末とアカウントの両方に反映されます',
+  card('言語', '<span>AI の提案・下書きの言語も切り替わります</span>', `<div class="st2-tiles">${lang(1, '日本語', 'Japanese')}${lang(0, 'English', '英語')}${lang(0, '简体中文', '中国語（簡体）')}</div>`)
+  + card('テーマ', '', `<div class="st2-tiles">${tile(0, mini(''), 'ライト')}${tile(0, mini('dk'), 'ダーク')}${tile(1, mini('sys'), 'システム', 'OS の設定に合わせる')}</div>`)
+  + card('主色', '<span>ボタン・選択中の項目・状態の印に使います</span>', `<div class="st2-tiles c5">${ACC.map(([k, l], i) => `<div class="ocard st2-tile sm ${i === 0 ? 'on' : ''}" data-k="${k}">${mini('s', k).replace('st2-mini s', 'st2-mini s')}<div class="lb st2-sw"><i></i><b>${l}</b>${ck}</div></div>`).join('')}</div>`)
+  + card('背景', '', `<div class="st2-tiles c2">${tile(1, mini('tn'), '主色に合わせる', '地色に主色を少し混ぜます')}${tile(0, mini('nt'), 'ニュートラル', 'グレーの地色')}</div>`), { over: tst('保存しました') });
+
+/* ---------- データの書き出し ---------- */
+const EXP = [['人脈', '286人 · 名刺画像は含みません', 1, 1], ['メモ', '148件 · CSV', 1], ['プラン・ログ', '目標 2件 · 進捗ログ 64件 · CSV', 1], ['イベント履歴', '参加・評価 24件 · CSV', 0], ['すべて（JSON）', 'これだけを選ぶと、全項目と名刺画像を ZIP にまとめます', 0]];
+const expSel = (btn = '書き出しを準備') => card('書き出す範囲', '<span>3 / 5 項目</span>', EXP.map(([t, d, on, f]) => `<div class="st2-pick"><div class="opt cb ${on ? 'on' : ''}"><i>${on ? I('check') : ''}</i><div class="t"><b>${t}</b><span>${d}</span></div></div>${f ? '<span class="seg3 st2-s"><span class="on">CSV</span><span>vCard</span></span>' : ''}</div>`).join('') + foot(`<span class="sp"></span><span class="btnP">${btn}</span>`));
+const HIST = [['9月2日', 'すべて（JSON）', '', '期限切れ'], ['6月18日', '人脈（vCard）', '', '期限切れ']];
+const hist = (top = [], note = '') => card('履歴', '', `<table class="st2-tbl"><tbody>${top.concat(HIST).map(([d, t, tone, s]) => `<tr><td class="mut">${d}</td><td>${t}</td><td class="r"><span class="st2-st ${tone}">${s}</span></td></tr>`).join('')}</tbody></table>${note ? `<p class="st2-note">${note}</p>` : ''}`);
+const expFlow = (st) => st === 'err' ? '' : band('書き出しの流れ',
+  st === 'sel' ? '範囲を選んで、書き出しを準備します' : st === 'run' ? 'この画面を閉じても大丈夫です' : '準備したファイルを保存できます',
+  st === 'sel' ? '1日3回まで' : st === 'run' ? '準備ができたら、メールと通知でお知らせします' : '準備ができたファイルは7日間保存されます',
+  tl(st === 'sel' ? [['now', '範囲を選ぶ', 'いま'], ['', '準備', 'メールと通知でお知らせ'], ['', 'ダウンロード', '7日間']]
+    : st === 'run' ? [['done', '範囲を選ぶ', '11月29日'], ['now', '準備', '2 / 3 項目が完了'], ['', 'ダウンロード', '7日間']]
+    : [['done', '範囲を選ぶ', '11月29日'], ['done', '準備', '11月29日 21:40'], ['now', 'ダウンロード', '12月6日 21:40 まで']]));
+const formats = card('形式について', '', [['CSV', 'CSV', 'Excel・スプレッドシートで開けます'], ['vCard', 'vCard', 'iPhone・Google 連絡先に取り込めます'], ['JSON', 'JSON', 'すべてのデータと名刺画像（ZIP）']].map(([b, t, d]) => `<div class="st4-fmt"><span class="fi">${b}</span><div class="m"><b>${t}</b><span>${d}</span></div></div>`).join(''));
+const expPage = (st) => page('export', 'データの書き出し', '人脈・メモ・プランを、いつでも手元に保存できます',
+  (st === 'err' ? `<div class="bnr bad">${I('lock')}書き出しには最近のログインが必要です。ログインし直してください。<span class="sp"></span>${xs('ログインし直す', 'p')}</div>` : '')
+  + (st === 'run' ? `<div class="bnr">${I('clock')}別の書き出しが進行中です。完了後にもう一度お試しください。</div>` : '')
+  + expFlow(st) + cols(expSel(st === 'ready' ? 'もう一度書き出す' : '書き出しを準備'),
+    (st === 'run' ? card('準備中', '', `<div class="st2-steps"><div><span>人脈 286人</span><span class="st2-st ok">完了</span></div><div><span>メモ 148件</span><span class="st2-st ok">完了</span></div><div><span>プラン・ログ</span><span class="st2-st acc">準備中</span></div></div>`) : '')
+    + (st === 'ready' ? card('ファイル', '', `<div class="st2-file"><span class="fi">ZIP</span><div class="m"><b>orbit-export-20261129.zip</b><span>4.2MB · 人脈 · メモ · プラン・ログ</span></div>${xs('ZIP をダウンロード', 'p')}</div>`) : '')
+    + (st === 'sel' ? formats : '')
+    + hist(st === 'ready' ? [['11月29日', '人脈 · メモ · プラン', 'ok', '準備ができました']] : st === 'err' ? [['11月29日', '人脈 · メモ · プラン', 'bad', '書き出しに失敗しました']] : st === 'run' ? [['11月29日', '人脈 · メモ · プラン', 'acc', '準備中']] : [], st === 'err' ? '1日3回まで。準備ができたファイルは7日間保存されます。' : '')));
+
+/* ---------- 退会 ---------- */
+const DEL = [['人脈', '286人 · 名刺画像 · やりとりの記録'], ['メモ', '148件 · 音声メモを含む'], ['プラン', '目標 2件 · 進捗ログ 64件 · タスク'], ['連携', 'Gmail・Google カレンダーの接続と取り込んだデータ'], ['イベント・主催', '参加履歴 24件 · 主催イベントの公開ページ']];
+const stp = (n) => `<div class="stp"><div class="st ${n > 1 ? 'done' : 'cur'}"><i>${n > 1 ? I('check') : '1'}</i>削除されるもの</div><span class="ln"></span><div class="st ${n > 1 ? 'cur' : ''}"><i>2</i>本人確認</div></div>`;
+const leavePage = (over = '') => page('account', '退会', 'アカウントと、すべてのデータを削除します', stp(1) + cols(
+  card('削除されるもの', '', DEL.map(([t, s]) => `<div class="st2-del"><div class="t"><b>${t}</b><span>${s}</span></div><span class="mk2 del">${I('x')}削除</span></div>`).join('') + foot('<span class="nt">必要なデータは先に書き出してください。</span><span class="sp"></span><span class="btnS">やめる</span><span class="btnP">本人確認へ進む</span>')),
+  card('30日間は取り消せます', '', tl([['pa', '申請', '11月29日'], ['pb', '取り消せる', ''], ['pc', '完全に削除', '12月29日']], '1fr 2fr 1fr'))
+  + card('先にデータを書き出す', xs('データの書き出しへ', '', 'share'), '<p class="st2-s12">人脈 CSV / vCard · メモ · プラン · 全部 JSON</p>')
+  + card('ログインと連携', '', '<p class="st2-s12">申請後はログアウトします。取り消した後、Gmail とカレンダーは再接続してください。</p>')), { over, back: 'アカウント' });
+const verify = (err) => mdl('', '本人確認', '退会の申請には、もう一度ログインが必要です。', `${stp(2)}
+  ${obj('<span class="avM self">佐</span>', '佐藤 健', '株式会社ミナトリンク · 代表取締役', '<span class="st2-st">12月29日に削除</span>')}
+  ${err === 'host' ? `<div class="bnr bad">${I('flag')}申込者がいる主催イベントがあります。先に中止するか共同運営者に引き継いでください。</div>${obj(olic('brief'), 'ミナトリンク 製造業 DX 勉強会', '12月18日（木）19:00 · 申込 24人', '<span class="st2-st acc">運営中</span>')}` : ''}
+  <div class="fld"><label>メールアドレス</label><div class="inp">${I('lock')}k.sato@minatolink.example</div></div>
+  <div class="fld"><label>パスワード</label><div class="inp ${err === 'pw' ? 'err' : 'focus'}">••••••••••</div>${err === 'pw' ? '<span class="emsg">パスワードを確認してください。</span>' : ''}</div>
+  <div class="opt cb on"><i>${I('check')}</i>30日後にアカウントが削除されることを理解しました</div>`, `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">削除を申請</span>`);
+const solo = (inner) => `<section class="main3"><div class="st2-brand"><span class="lg">O</span>Orbit</div>${inner}</section>`;
+const pending = solo(`<div class="st2-ctr"><div class="hdc"><span class="ic">${I('clock')}</span><h2>削除申請を受け付けました</h2><p>削除予定日までは申請を取り消せます。通常の機能は利用できません。</p></div>
+  ${card('削除まで', '', `<div class="st2-big"><b class="num">30</b><span>日</span></div><span class="st2-bar"><i style="width:3%"></i></span><div class="st2-dates"><span>11月29日 申請</span><span>12月29日 削除</span></div>`)}
+  <p class="st2-s12">連携サービスは必要に応じて再接続してください。</p>
+  ${foot('<span class="btnS">ログアウト</span><span class="btnP">削除を取り消す</span>')}</div>`);
+const deleted = solo(`<div class="st2-ctr"><div class="hdc"><span class="ic">${I('check')}</span><h2>アカウントを削除しました</h2><p>これまでご利用いただき、ありがとうございました。<br>データの削除が完了しました。</p></div>${foot('<span class="btnP">はじめの画面へ</span>')}</div>`);
+
+/* ---------- ヘルプ / 権限 ---------- */
+const FAQ = [['メールは自動で送信されますか？', 'いいえ。メール・メッセージは下書きまで。送信はあなたが行います。'], ['Gmail 連携で読むのはどの範囲？', '件名・相手・日時のみです。本文は読みません。'], ['名刺の読み取りが間違っているときは？', '確認画面で修正できます。すでに追加された名刺は、人脈から編集できます。']];
+const helpPage = page('help', 'ヘルプセンター', '使い方で困ったときに', `<div class="inp ph st2-q">${I('search')}質問を入力（例：名刺）</div>` + cols(
+  card('よくある質問', '<span>3件</span>', FAQ.map(([q, a]) => `<div class="st4-faq"><i>Q</i><div><b>${q}</b><span>${a}</span></div></div>`).join('')),
+  card('お問い合わせ', xs('メールアプリを開く', '', 'mail'), '<p class="st2-s12">準備中 · 今はこの画面から送信できません。</p>') + card('利用規約', '<a>開く' + I('right') + '</a>', '') + card('プライバシー', '<a>開く' + I('right') + '</a>', '')));
+const permPage = page('permissions', '権限', '', card('', '', `<div class="st2-empty"><b>準備中</b><p>この設定は、もう少しで使えるようになります。</p></div>`));
+
+/* ---------- 面談（Task › カレンダー から）---------- */
+const TALK = [['DD 資料リストへの回答状況', '根拠：11/27 のメール「DD は 12/10 までに」'], ['1月の投資委員会までの日程', '根拠：面談メモ「IC は 1 月第 2 週」'], ['製造業の導入事例 2 社', '根拠：前回「PoC の実績を」と聞かれた']];
+const meetPage = (over = '') => side('task') + `<section class="main3"><div class="back">${I('left')}カレンダー</div><div class="st2-main">
+  <div class="card st4-hd"><div class="lead"><span class="avM l">高</span></div><div class="id"><div class="t"><h2>高橋 美咲さんと面談</h2><span class="st4-tag">確認済み</span></div><span>青葉ベンチャーズ · パートナー · iOrbit がメール（11/27）から作成 → あなたが確認</span></div><div class="st2-hr"><span class="btnS">面談をキャンセル</span><span class="btnS">${I('pen')}編集</span></div><div class="nums"><div><span>日付</span><b>12月3日（水）</b></div><div><span>時間</span><b>10:00–10:45<small>45分</small></b></div><div><span>場所</span><b>オンライン</b></div><div><span>開始まで</span><b>4<small>日</small></b></div></div></div>
+  <div class="bnr warn">${I('calendar')}取締役会（10:30–12:00）と 15分重なっています<span class="sub">Google カレンダー</span><span class="sp"></span>${xs('このままにする')}${xs('動かす', over.includes('class="pop') ? 'p anc' : 'p')}</div>
+  ${cols(card('当日の予定', '<span>9:00–13:00</span>', `<div class="st4-day"><div class="ln"><i class="me" style="left:25%;width:18.75%">面談</i></div><div class="ln"><i class="ot" style="left:37.5%;width:37.5%">取締役会 10:30–12:00</i></div><div class="ax"><span>9:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span></div></div>${row('Google Meet', 'meet.google.com/abc-defg-hij', `<div class="acts">${xs('コピー')}${xs('参加', 'p')}</div>`, lic('video'))}`)
+    + card('話すこと', `<span>iOrbit が準備</span>${xs('作り直す', '', 'refresh')}`, TALK.map(([t, w], i) => `<div class="st2-talk"><i>${i + 1}</i><div><b>${t}</b><span>${w}</span></div></div>`).join('')),
+    card('メモ', '<span>自分だけに表示</span>', '<p class="st2-p">評価額の話は先方から出るまで待つ。DD で追加の顧客ヒアリングがあり得る。</p>')
+    + card('関連イベント', '', row('CFO Night Tokyo vol.18', '11月27日 · この日に面談の約束', '', lic('ticket'))))}
+</div></section>${over}`;
+const SLOTS = [['12月3日（水）13:00 – 13:45', '同じ日・午後'], ['12月4日（木）10:00 – 10:45', '翌日・同じ時間帯'], ['12月5日（金）9:00 – 9:45', '同じ週']];
+const movePop = `<div class="pop" style="width:440px"><div class="st2-popb"><b>面談を動かす · 候補を選ぶ</b>${obj('<span class="avM">高</span>', '高橋 美咲さんと面談', 'いまの日程 · 12月3日（水）10:00–10:45')}<p class="st2-s12">Google カレンダーの空き時間から選びました。高橋さんの予定は見ていません。3〜5 枠を選んで日程変更を提案します。</p>
+  <div>${SLOTS.map(([t, s]) => `<div class="st2-pick"><div class="opt cb on"><i>${I('check')}</i><div class="t"><b>${t}</b><span>${s}</span></div></div></div>`).join('')}</div>
+  ${foot(`<span class="nt">3 / 5 枠を選択</span><span class="sp"></span>${xs('候補を追加', '', 'plus')}`)}
+  <p class="st2-s12">3 枠の変更提案と連絡文を下書きします。面談は先方の了承まで変更しません。</p>
+  ${foot('<span class="sp"></span><span class="btn3">閉じる</span><span class="btn3 p">日程変更を提案</span>')}</div></div>`;
+const cancelModal = mdl('', '面談をキャンセルしますか？', '', `${obj('<span class="avM">高</span>', '高橋 美咲さんと面談', '12月3日（水）10:00–10:45 · オンライン')}<div class="st2-eff"><div>${I('x')}Orbit の予定と Google カレンダーの予定を削除します（Meet の招待は先方にも残ります）</div><div>${I('mail')}お詫びとご連絡は下書きを作ります</div><div>${I('check')}メモと話すことは残ります</div></div>
+  <div class="st2-draft">高橋様<br>いつもお世話になっております。ミナトリンクの佐藤です。大変恐縮ながら、12月3日（水）10:00 からの面談について、日程を改めてご相談させていただけますでしょうか。…</div>`,
+  `<span class="nt">${I('lock')}下書きまで · 送信はあなたが行います</span><span class="sp"></span><span class="btn3">戻る</span><span class="btn3">キャンセルのみ</span><span class="btn3 p">キャンセルして下書きを作成</span>`);
+
+const BOARDS = [
+  ['プロフィール · 使用中', '入口：左导航「設定」（默认页）/ 設定 子导航「プロフィール」。顶部横幅「更新の提案が 2件あります · 確認する」= 更新の提案 页的唯一入口（只在有提案时出现，页面画在 人脈 · 二级 E 组）。【二级样板手法】：①头卡 = 灰底舞台上一张真的 Orbit 名刺（72 self 头像 + 名字 22 + 会社·役職 + 力になれること / 求めていること）当主视觉，右侧完成度环 + 4 项清单 +「あと1項目で完成です」+ XS 直达缺项（对标 LinkedIn Profile strength、Notion 头卡）；②資料按 4 个分区（主色 12/600 小标题 + 产品原句说明），每行 名称 · 值 · 来源（本人 / 名刺から）三栏对齐，缺的项 =「＋ 追加」，AI 候补用 AttachmentCard；③右栏公開プレビュー = 别人在 参加者一覧 / 人物ページ 看到的那张卡（36 头像 + 名字 + 会社·役職 + 标签，隐藏项虚线 + 锁）+ 每项公开与否（对标 LinkedIn「View as」）；完成度并进头卡，不再单独一张卡', profilePage(false)],
+  ['プロフィール · 新用户（空）', '入口：同上（只填了名字的新用户）。只填了名字：完成度环 20% + 4 项全空，XS 直达「会社・役職を追加」；名刺上没填的项 = 虚线「未設定」占位；資料行给真实的下一步（＋例：… / ＋ 追加）；预览里没填的写「（表示されません）」、公開する項目 写「未設定」；没有主催イベント就不出那张卡；没有提案就不出横幅', profilePage(true)],
+  ['プロフィールを編集（抽屉 560）', '入口：設定 › プロフィール › 名刺卡「プロフィールを編集」（完成度「求めていることを追加」/ 資料行「＋ 追加」打开同一抽屉并聚焦该栏）。【手法】：顶部 = 实时预览条（别人看到的参加者卡缩略，随输入变，对标 GitHub Public profile 预览、LinkedIn 编辑时的卡片预览）；表单按分区小标题（主色 12/600）分组：名前（必填，可改名，11-28 已上线）→ 会社・役職 → 提供・求めていること（各 5 个）→ 自己紹介 80 字 → 連絡先（4 种，产品原句）→ 公開する項目；底栏 キャンセル / 保存（推荐最右）', profilePage(false, editDrawer(false))],
+  ['プロフィールを編集 · 出错', '入口：編集抽屉 ›「保存」时。名字空着 → 字段报错且「保存」不可用，预览条里名字变「未設定」；自己紹介超字数；保存失败 → 抽屉内横幅', profilePage(false, editDrawer(true))],
+  ['変更を破棄しますか？', '入口：編集抽屉有改动时点 × / キャンセル。【手法】确认弹窗只加对象预览：顶部一块 头像 + 名字 +「プロフィールを編集」，看得出要丢的是谁的改动；最终按钮 = 主色实心，动词说清（破棄する）', profilePage(false, mdl('s', '変更を破棄しますか？', '', obj('<span class="avM self">佐</span>', '佐藤 健', 'プロフィールを編集') + '<p class="st2-p mut">編集中の内容は保存されません。</p>', '<span class="sp"></span><span class="btn3">編集を続ける</span><span class="btn3 p">破棄する</span>'))],
+  ['アカウント', '入口：設定 › 子导航「アカウント」。ログイン用メールアドレス只读（换登录邮箱未实现）；データの書き出し 入口；アカウントの削除（→ 退会 2 步）。【手法】表单分区：主色 12/600 小标题 + 一句（ログイン情報 / データ），值与右侧「来源」列对齐（锁 + 変更できません / 書き出す）；图形锚点 = 删除流程轴（申請 → 30日間 取り消せる → すべて削除），替掉原来一段长说明', accountPage],
+  ['プラン · Free', '入口：設定 › 子导航「プラン」。今月の利用 3 项（数字来自 /api/account/usage）+ Free と Pro 对照（Pro 準備中，不做付费 D55）；单列。【手法】图形锚点 = 今月の利用 3 个用量环（环心 = 已用数，右侧名称 + 上限），竖线分隔，替掉 3 条等宽细条；对照表不动', planPage('ok')],
+  ['プラン · 上限に達した', '入口：同上（用完某项时）。名刺のスキャン 30 / 30；顶部横幅用产品原句（aiMonthlyLimitText）。【手法】同用量环：用完的那只环与「上限」字改深色（主色 + 灰规则，不用红）；横幅 + 对照表命中行不变', planPage('out')],
+  ['プラン · 読み込めない', '入口：同上（读取失败时）。读不到用量：已用写「—」、不画进度条、对照表整卡不出（产品 PlanSettings 规则）。【手法】出错保持简单：用量环画成灰轨 +「—」，不出对照表', planPage('fail')],
+  ['iOrbit が使う情報', '入口：設定 › 子导航「iOrbit が使う情報」。現在の目標 / 自己紹介（AI で整える）/ 覚えていること（✕ 删除）；右栏 メモリー开关 + 関係の目標（去プロフィール改）。【手法】摘要带（覚えていることは 6件 · 依据 = ✕ 的后果 · 右侧分段条 メモ 3 / iOrbit との会話 3，主色深浅）；覚えていること 按来源分组（メモ / iOrbit との会話），行内只留日期', iorbitPage(false)],
+  ['iOrbit が使う情報 · 空', '入口：同上（新用户）。没有计划、没有自己紹介、没有记忆：每块一行真实的下一步；自己紹介の下書き = AttachmentCard。【手法】空状态 = 3 行淡色「サンプル」记忆示例 + 一句（从哪里抽出）；不出摘要带', iorbitPage(true)],
+  ['このメモリーを削除しますか？', '入口：iOrbit が使う情報 › 覚えていること 行的 ✕。【手法】确认弹窗只加对象预览：被删的那条记忆（图标 + 原文 + 来源·日期）', iorbitPage(false, mdl('s', 'このメモリーを削除しますか？', '', obj(olic('sparkle'), '製造業の販路を広げたい', 'メモ · 11/20') + `<p class="st2-s12">削除すると、以後の提案に使いません</p>`, '<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">削除</span>'))],
+  ['定期タスク · 使用中', '入口：設定 › 子导航「定期タスク」。列 = タスク（名称 + 何时 · 从哪选 · 怎么排）/ 次回の実行 / 状態（実行中・対応が必要・停止中・終了）/ 开关；点一行进详情。【手法】摘要带「これからの7日間」：结论 = 自动实行 10 回，右侧 7 日小时间轴（每次实行一个点 + 时刻，今天主色，要处理的那次深色点）；长列表按状态分组（対応が必要 / 実行中 / 停止中・終了）', tasksPage(false)],
+  ['定期タスク · 空', '入口：同上（一条都没有）。一句说明 + 例句 + 两个真实入口（iOrbit に話す 推荐）。【手法】空状态 = 3 行淡色「サンプル」任务示例（与真实行同形）+ 一句 + 两个真实入口', tasksPage(true)],
+  ['定期タスクを作る（抽屉）', '入口：定期タスク › 页头「新規」/ 空状态「フォームで作る」。【手法】顶部实时预览（这条任务在一覧里的样子 + 次回の実行）；表单按 何をするか / いつ確認するか / どう選ぶか 三个主色小标题分组', tasksPage(false, taskDrawer)],
+  ['連携 · 接続済み', '入口：設定 › 子导航「連携」（日程 页「連携を管理」同一页）。Gmail / Google カレンダー 已连接，Google 連絡先 準備中；右栏 Orbit が読むもの・読まないもの。【手法】图形锚点 = 3 张服务卡（图标 36 + 名称 + 状态 / 读什么 / 右下 XS 操作）代替三行列表；右栏 読むもの・読まないもの 不变', intgPage('ok')],
+  ['連携 · 未接続 / 対応が必要', '入口：同上。新用户：Gmail 未接続（接続）；カレンダー 授权过期（再接続）。【手法】同服务卡：每张卡右下给真实的下一步（接続 / 再接続），準備中 不给按钮', intgPage('none')],
+  ['この連携を解除しますか？', '入口：連携 › 已连接行「連携を解除」→ 确认弹窗。【手法】确认弹窗只加对象预览：Gmail 图标 + 账号 + 接続済み；最终按钮主色实心「連携を解除」', intgPage('ok', unlinkModal)],
+  ['外部 AI アシスタント', '入口：設定 › 子导航「外部 AI アシスタント」。接続中的 Claude：何时接上 / 最终利用 / 每类数据「見るだけ・変更を提案できる・見せない」；右栏 两条承诺（产品原句）。【手法】对象头卡：72 图标 + Claude 22 + 接続中 Tag + 接続日 / 最终利用 + 右上 切断（M）+ 关键数字（見るだけ 4 / 変更を提案できる 1 / 見せない 1 种类）；見られるもの 每行加权限档小格（主色深浅 = 程度）', agentPage],
+  ['日程', '入口：設定 › 子导航「日程」。提案できる時間（曜日 / 時間帯 / 昼休み / 長さ / 事前時間 / 余裕 / タイムゾーン），改了即存（Toast）；右栏 カレンダー連携。【手法】表单分区（曜日と時間帯 / 面談の長さと余裕）；右栏实时预览 = 一周格子（月–金 10–18 时可提案、昼休み斜线、土日空格），顶部 35 時間 / 週', schedPage],
+  ['通知', '入口：設定 › 子导航「通知」（受信箱 › 通知「通知の設定」开同一组件的抽屉）。プッシュするもの 4 种 + 1日の上限；静かな時間帯（面談 30 分前例外）；ロック画面での表示；右栏 秘书通知在 App 设。【手法】图形锚点 = 静かな時間帯 的 24 时条（22:00–7:00 主色浅），和下拉同步', notifPage(false)],
+  ['通知 · 読み込めない', '入口：同上（读取失败时）。读失败：横幅 + 设定更新；卡片用骨架占位，不跳。【手法】出错保持简单（横幅 + 与真实布局同形的骨架）', notifPage(true)],
+  ['言語と外観', '入口：設定 › 子导航「言語と外観」。言語 3 格；テーマ ライト / ダーク / システム；主色 5 预设（迷你画面用各自主色）；背景 主色に合わせる / ニュートラル；改了即生效。【手法】本页本来就以迷你画面为图形锚点，保持不变', appearPage],
+  ['データの書き出し ① 選択', '入口：設定 › 子导航「データの書き出し」（アカウント「書き出す」同一页）。勾选范围（人脈 CSV / vCard）→ 書き出しを準備；右栏 形式について + 履歴。【手法】摘要带「書き出しの流れ」：一句 + 依据（1日3回まで）+ 右侧 3 步流程轴（範囲を選ぶ → 準備 → ダウンロード 7日間）；形式について 改为格式徽标行', expPage('sel')],
+  ['データの書き出し · 準備中', '入口：① ›「書き出しを準備」后。后台准备：完成项数 / 总项数；同时只能一个（横幅）。【手法】同一条流程轴走到「準備」（2 / 3 項目が完了）；摘要带说「この画面を閉じても大丈夫」；右卡只列各项状态，不再重复进度', expPage('run')],
+  ['データの書き出し ② 準備完了', '入口：准备完成的邮件 / 通知链接，或回到 データの書き出し。ZIP 下载，7 天内有效；履歴 第一行「準備ができました」。【手法】流程轴走到「ダウンロード」（期限写在轴上，不在卡里重复）；文件卡 = ZIP 徽标 + 名称 + 大小', expPage('ready')],
+  ['データの書き出し · エラー', '入口：①「書き出しを準備」失败时。需要重新登录（横幅 + ログインし直す）；履歴 显示失败。【手法】出错保持简单：只有横幅 + 履歴 里的失败行，不出流程轴', expPage('err')],
+  ['退会 1/2 · 削除されるもの', '入口：設定 › アカウント ›「アカウントを削除…」。5 类数据 + 削除标记；右栏 先书き出し / 登录与连接 / 30 天可撤回。【手法】右栏第一张 = 30 天流程轴（申請 11月29日 → 取り消せる期間 → 12月29日 完全に削除）；削除されるもの 每类带真实件数（人脈 286人 / メモ 148件 …，同 書き出し）', leavePage()],
+  ['退会 2/2 · 本人確認', '入口：退会 1/2 ›「本人確認へ進む」。再输一次密码 + 勾选理解 → 削除を申請。【手法】弹窗对象预览：要删的账号（头像 + 名字 + 会社·役職 + 12月29日に削除）；最终按钮主色实心「削除を申請」', leavePage(verify(''))],
+  ['本人確認 · パスワード違い', '入口：退会 2/2 ›「削除を申請」密码错时。密码错：字段红框 + 一句。【手法】同对象预览；出错只在字段上（红框 + 一句）', leavePage(verify('pw'))],
+  ['本人確認 · 主催イベントあり', '入口：退会 2/2（有报名者的主办活动）。有报名者的主办活动时不能申请（产品 hostBlocked 原句）。【手法】横幅下面放挡住申请的那场主办活动的预览（图标 + 名称 + 日时·申込人数 + 運営中）', leavePage(verify('host'))],
+  ['申請済み（取り消せる）', '入口：申请后每次登录自动进入（没有导航）。剩余天数 + 削除を取り消す。【手法】本页已有大数字 30 日 + 进度条作图形锚点，保持', pending, 'st2-solo'],
+  ['削除完了', '入口：30 天后再访问。【手法】结束页保持简单', deleted, 'st2-solo'],
+  ['ヘルプセンター', '入口：設定 › 子导航「ヘルプ」。设置里的帮助（不跳公开 /help）：搜索 + よくある質問 + お問い合わせ（準備中）+ 規約。【手法】よくある質問 每条加 Q 标记（主色细边圆），问答分两级字', helpPage],
+  ['権限 · 準備中', '入口：設定 › 子导航「権限」。产品里仍是準備中页，原样。【手法】产品仍是準備中，没有可示例的内容，保持简单', permPage],
+  ['面談の詳細（Task › カレンダー）', '入口：Task › カレンダー › 予定の詳細 Popover「面談の詳細を開く」（产品现无入口也无此页；定为 Popover 菜单首项，对标 Google カレンダー 的「詳細を開く」；补画在 task-detail 第 6 块）。b7 补遗：日程冲突横幅（動かす / このままにする）、Meet、話すこと（iOrbit 准备，带根据）；右栏 相手 / メモ / 関連イベント。【手法】对象头卡：72 头像 + 页名 22 + 確認済み Tag + 相手·来源一句 + 右上 キャンセル / 編集（M）+ 关键数字（日付 / 時間 / 場所 / 開始まで）；图形锚点 = 当天时间条（面談 主色、取締役会 灰，直接看到 15 分重叠）；相手 并入头卡', meetPage()],
+  ['面談を動かす（Popover）', '入口：面談の詳細 › 冲突横幅「動かす」（贴按钮下方弹出；Task › カレンダー Popover「面談を動かす」同一功能）。选 3–5 个空档 → 日程変更を提案（对方同意前不改原日程）。【手法】Popover 顶部对象预览（头像 + 面談名 + いまの日程）', meetPage(movePop)],
+  ['面談をキャンセル（确认）', '入口：面談の詳細 › 页头「面談をキャンセル」（カレンダー Popover 同名按钮同一弹窗）。页头「面談をキャンセル」：删日程 + 写道歉下书き；三个按钮，破坏性的在最右。【手法】弹窗顶部对象预览（头像 + 面談名 + 日程·オンライン），副标题不再重复；最终按钮主色实心', meetPage(cancelModal)],
+];
+const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;
+const render = () => {
+  const dark = theme() === 'dark';
+  document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h, x], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="m3 norail refined f1${dark ? ' dkB dkB2' : ''} ${x || ''}" data-theme="${dark ? 'dark' : 'light'}" style="min-height:760px">${h}</div></div>`).join('');
+  document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
+};
+render();
+document.querySelectorAll('[data-ctl="theme2"] button').forEach((b) => b.onclick = () => { b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ja" data-i18n="task-detail-new-style">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task · カレンダー / プラン / メモ / 浮层 · 新风格（2026-11-29）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;family=Noto+Sans+SC:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=16"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=91">
+<!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
+<link rel="stylesheet" href="../../kit/ns-ext-task.css?v=tk3a">
+<style>
+  .doc { min-width: 1520px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
+  .toc a { color: var(--plum-700); }
+  .toc b { color: var(--ink); font-size: 12px; width: 100%; margin-top: 6px; }
+  .brd { margin: 28px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); }
+  .bd .sh { font-size: 18px; font-weight: 800; color: var(--ink); margin: 44px 0 0; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-29 · Task · カレンダー / プラン / メモ + Task 的所有弹窗 / 抽屉 / 菜单 · 新风格（只用组件库 + ns-ext-task.css）</div>
+    <h1>Task 的另外三个页签和所有浮层：页头与页签行不动，只换内容区；浮层一律用组件库 v1.1</h1>
+    <p>To-do（默认页签）已在 task-new-style-proposal.html 定稿；这里画其余三个页签（カレンダー / プラン / メモ）的全部状态、プラン 的二级页与作成流程，以及 Task 里会弹出来的所有东西。文案照搬产品代码 <code>copy/task.ts · plan.ts（planFlow / planOverview / planReview / planHome）· memo.ts · shell.ts</code>；结构照 <code>orbit-2026/calendar · todo · plan · memo</code> 现有组件。人物与公司均为虚构示例。</p>
+  </div></div>
+  <div class="box">
+    <h3>做了哪些决定（每条写对标）</h3>
+    <ol>
+      <li><b>页头跟页签走不动</b>：四个页签共用同一个 Task 页头（今日 3 件 · ↑5 完了 今週 · 期限），切页签时顶部四条线一条不跳（一级页节奏 22 / 60 / 120 / 166）。对标 Linear 的 My Issues：切 Assigned / Created / Subscribed 时标题区不变。</li>
+      <li><b>每个页签只换「页签行右侧工具」</b>：カレンダー = 今日 ‹ › + 月 / 週 / 日；To-do = 搜索 + 种类 + 期限順；プラン = 目标切换「目標：… ▾」；メモ = 搜索 + 种类 + 更新順。工具条右缘对齐主列。对标 Google Calendar 顶栏（Today ‹ › 在左、视图切换在右）、Notion 数据库视图条。</li>
+      <li><b>加东西放在动作发生的地方，页头不放按钮</b>：予定を追加 = 日程右栏「选中那天」卡片标题行的 XS 按钮（也可双击日期格）；To-do 和 メモ = 列表第一行 QuickAdd；目標を追加 = 目标切换菜单里。对标 Google Calendar 点日期格建事件、Todoist 列表内 Add task、Linear 项目切换器里的 New project。</li>
+      <li><b>日历：月视图格内一行一条，种类只在 7px 圆点上</b>（面談 主色 / イベント 绿 / 個人 灰 / Google 空心），超过 3 条收成「ほか n件」；今天 = 主色实心圆，选中的日子 = 主色浅底，右栏显示那天的予定（产品 CalendarAgendaRail）+ 今日の一手。对标 Google Calendar 月视图 + Fantastical 侧栏日程。日视图：时间轴 + 事件块（白底细边 + 左侧 3px 种类条，不铺色块），重叠并排。</li>
+      <li><b>邮件只到草稿</b>：下書き = 右侧抽屉（560），只有 下書きを保存 / コピー / メールアプリで開く，正文下方常驻「送信はしません · 送信はあなたが行います」。回到 Orbit 后「送りましたか？」不弹窗，就地替换今日の一手卡（はい、送った / まだ）。对标 Superhuman 的发送后提醒、Gmail Nudges（原位提示，不打断）。</li>
+      <li><b>完成 → ひとこと 用 Popover 不用弹窗</b>：在行上就地打开，可跳过；完了 → Toast「元に戻す」。对标 Todoist 完成后的 Undo toast、Linear 行内快捷菜单。</li>
+      <li><b>危险确认 = ConfirmDialog（.mdl.s）</b>，按钮只有两种（组件库规定），删除也用主色实心而不用红按钮；后果写在说明里（「メモとやりとりは残ります」）。对标 macOS 对话框：动词按钮 + 后果说明。</li>
+      <li><b>フォロー完了 = 两列 Modal L</b>（左「今回やったこと」、右「次のステップ」），记录和完成分开保存（产品 followupSeparateSave）。对标 HubSpot 的 Log activity + Create follow-up task 同屏。</li>
+      <li><b>日程提案 = 三步 Modal L</b>（候補を選ぶ → 形式と場所 → 送る前の確認），候补格可「塗る」，已有预定画斜线、空闲外画浅灰。对标 Calendly / Google Calendar「Find a time」。</li>
+      <li><b>プラン 照 plan v3 定稿</b>（plan-draft-v5 v16 字段表 + plan-type-detail 提案）：主页 = 进み具合（分数 + 三格 + 分段进度条）→「まずはこの 3 件から」（每件可展开「連絡の準備」AttachmentCard）→「知り合いたい人」（类型名单，空位点）；右栏 = 今日のチャンス / 確認待ち / 最近の加点。类型详情页头照 Linear issue：右侧一个主操作「＋ オフラインで話した」+ ⋯。</li>
+      <li><b>プランを作る 流程照产品住在 iOrbit</b>（产品 crumb「iOrbit · プランを作る」），左导航高亮 iOrbit，返回到 Task › プラン；页头 r2 放步骤条（目標 → 背景の確認 → 質問 → 初版）。回数上限写在用的地方（AI 修正 あと n 回、見直し 今月 n 回），用完给真实的下一步（手動で編集 / 来月 1日）。对标 Notion AI / Linear 的用量提示：在按钮旁写剩余，不弹窗打断，只有真的点不了才弹。</li>
+      <li><b>メモ = 与人脈 / To-do 同一个 ListRow</b>，左槽图标（面談 / 自由メモ），关联格用 MetaCell；选中行主色浅底，右栏显示这条メモ（@ 关联主色深字可点 +「プランの話せたに使う」开关）。编辑 = 右侧抽屉，@ 弹出人 / 活动候选。对标 Apple Notes / Bear 的列表 + 预览，Notion 的 @mention 菜单。</li>
+      <li><b>全状态</b>：日历 多 / 少 / 空（未连 Google）/ 部分读不到；To-do 空 / 读取失败；プラン 无目标 / 刚确定 / 进行中 / 达成；初版 生成中 / 失败 / 合计不对 + 修正用完；メモ 多 / 空。空的时候都给一条真实的下一步。</li>
+    </ol>
+  </div>
+  <div class="box" style="margin-top:12px">
+    <h3>新组件（kit/ns-ext-task.css，前缀 tk2-，收口时并入 ns.css）</h3>
+    <ol>
+      <li><b>CalendarMonth</b> .tk2-cal / .tk2-wk / .tk2-mg / .tk2-dc（.sel .out）/ .tk2-dn（.td）；<b>CalendarEntry</b> .tk2-ev（.mt .ev .gg，.on）+ .tk2-more；图例 .tk2-lgd。</li>
+      <li><b>CalendarDay</b> .tk2-dh / .tk2-day / .tk2-hrs / .tk2-col / .tk2-blk（.l .r 并排）/ .tk2-now。</li>
+      <li><b>SlotPicker</b> .tk2-pk（i = 可选 / .b 有预定 / .o 空闲外 / .p 已选）+ 图例 .tk2-pkl；<b>Chip</b> .tk2-chip（与受信箱时间 chip 同规格）。</li>
+      <li><b>TypeTile</b> .tk2-lt（类型字母方块，白底细边）；<b>DateTile</b> .tk2-dt；<b>Seats</b> .tk2-seats（实心 / 空心 / 斜线 = 习熟済み）；<b>ScoreBar</b> .tk2-sbar + 图例 .tk2-sbl；<b>Score</b> .tk2-score + .tk2-kv3。</li>
+      <li><b>PlanAction</b> .tk2-act（先做的事一行）；<b>PrepCard</b> .att.tk2-prep（连絡准备：资料行 / 切り口 / 書き出し下書き，下线 .tk2-ul = 出处）；<b>Stepper</b> .tk2-stp（人数 / 配点 −+）；类型表 .crow.tk2-ty、候选表 .crow.tk2-cd；合计行 .tk2-tot；阶段 .tk2-stg；回数格 .tk2-qc。</li>
+      <li><b>Numbered</b> .tk2-q（問 1–3、流程步骤）；<b>PersonLine</b> .tk2-pl；<b>KV</b> .tk2-kv（抽屉/确认页只读行）；<b>LinkChip</b> .tk2-lc（关联的人 / 活动）；<b>MemoPreview</b> .tk2-memo；@ 关联 .tk2-at；来源号 .tk2-ref。</li>
+      <li>浮层内小结构：.tk2-pf（Popover 表单）/ .tk2-pd（Popover 详情头）/ .tk2-2c（Modal 两列）/ .tk2-pa（按钮组靠右）/ .tk2-dis（不可用）/ .tk2-emp（列表内空状态）/ .tk2-bn（骨架行）；ListRow 选中 .crow.on、操作中 .crow.on.tk2-hv、完成勾 .ck.dn。</li>
+    </ol>
+  </div>
+  <div style="height:16px"></div>
+  <div class="lab n">主题 <span class="ctl" data-ctl="theme2"><button data-v="light" class="on">浅色</button><button data-v="dark">深色</button></span></div>
+  <div class="toc" id="toc"></div>
+  <div id="boards"></div>
+</div>
+<script>
+{
+const XI = {
+  trash: '<path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l1 12.5h9l1-12.5M9.5 7V4.5h5V7"/>',
+  alert: '<path d="M12 4 3 19.5h18Z"/><path d="M12 10v4.5M12 17.2v.3"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.3"/>',
+  undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M4.5 11.5H15a4.5 4.5 0 0 1 0 9h-3"/>',
+};
+const I = (n) => XI[n] ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${XI[n]}</svg>` : ic(n);
+const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
+const av = (a, n) => [NS.av(a, ''), n];
+const ri = (i, n) => [NS.icon(i), n];
+
+/* ============ Task 页头 + 页签（四个页签共用，切换时不跳） ============ */
+const HDR = (o = {}) => `<div class="phd"><div class="r1"><h2>Task</h2><span class="sp"></span></div><div class="r2"><div class="hm"><b class="num">${o.n ?? 3}</b><span class="u">件 今日</span><span class="pill ${o.pf ? 'flat' : 'up'}">${o.p ?? '<em class="ar">↑</em> 5 完了 今週'}</span></div><div class="ctx"><span class="lb">期限</span><span>${o.c ?? '<em>1 件 期限超過</em> · 今日中 1 件'}</span>${o.cx ?? ''}</div></div></div>`;
+const TABS = (on, tb, cnt = 5) => `<div class="ptabs"><span class="seg3">${[['calendar', 'カレンダー'], ['todo', `To-do <i>${cnt}</i>`], ['plan', 'プラン'], ['memo', 'メモ']].map(([k, l]) => `<span class="${on === k ? 'on' : ''}">${l}</span>`).join('')}</span><span class="sp"></span>${tb ? `<div class="tb">${tb}</div>` : ''}</div>`;
+const TB = {
+  cal: (v) => `<span class="fbtn">今日</span><span class="ib3">${I('left')}</span><span class="ib3">${I('right')}</span><span class="seg3">${['月', '週', '日'].map((x) => `<span class="${x === v ? 'on' : ''}">${x}</span>`).join('')}</span>`,
+  todo: `<span class="lsrch">${I('search')}タスクを検索<kbd>/</kbd></span><span class="srcs"><span>種類：すべて${I('down')}</span></span><span class="fbtn">${I('down')}期限順</span><span class="fbtn">${I('sliders')}絞り込み</span>`,
+  plan: `<span class="srcs"><span>${I('flag')}目標 1 / 2：シリーズA の資金調達${I('down')}</span></span>`,
+  memo: `<span class="lsrch">${I('search')}メモを検索<kbd>/</kbd></span><span class="srcs"><span>種類：すべて${I('down')}</span></span><span class="fbtn">${I('down')}更新順</span>`,
+};
+const PG = (tab, tb, body, o = {}) => side('task') + `<section class="main3" style="--rcol:380px">${HDR(o.h)}${TABS(tab, tb, o.cnt)}${body}</section>${o.ov || ''}`;
+const GRID = (l, r) => `<div class="grid"><div class="col">${l}</div><div class="col">${r}</div></div>`;
+/* 二级页：‹ 上一级 → 页名 → 内容 */
+const SUB = (nav, back, r1, r2, body, ov = '') => side(nav) + `<section class="main3" style="--rcol:380px"><div class="back">${I('left')}${back}</div><div class="phd"><div class="r1">${r1}</div><div class="r2">${r2}</div></div>${body}</section>${ov}`;
+
+/* 浮层外壳 */
+const MDL = (size, t, s, body, foot) => `<div class="ovl"><div class="mdl ${size}"><div class="mh"><div class="t"><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div><span class="ib3 xs">${I('x')}</span></div><div class="mb">${body}</div><div class="mf">${foot}</div></div></div>`;
+const DRW = (w, t, s, body, foot) => `<div class="ovl right"><div class="drw ${w}"><div class="mh"><div class="t"><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div><span class="ib3 xs">${I('x')}</span></div><div class="mb">${body}</div><div class="mf">${foot}</div></div></div>`;
+const FN = (icon, t) => `<span class="nt">${I(icon)}${t}</span><span class="sp"></span>`;
+
+/* tk3（11-29 夜 · 二级界面不平淡）：浮层顶部对象预览 / 对象页头卡 / 日程条 / 迷你条 */
+const OBJ = (lead, b, s, r = '', sm = '') => `<div class="tk3-obj${sm ? ' s' : ''}">${lead}<div class="m"><b>${b}</b>${s ? `<span>${s}</span>` : ''}</div>${r ? `<div class="r">${r}</div>` : '<span></span>'}</div>`;
+const PB = (p, s = '') => `<span class="tk3-pb${s ? ' s' : ''}"><i style="width:${p}%"></i></span>`;
+const HD3 = (lead, title, tag, sub, btns, nums) => `<div class="card tk3-hd">${lead}<div class="id"><div class="t"><h2>${title}</h2>${tag}</div><span>${sub}</span></div><div class="bt2">${btns}</div><div class="nums">${nums.map(([l, v, g = '']) => `<div><span>${l}</span><div class="v"><b class="num">${v}</b>${g}</div></div>`).join('')}</div></div>`;
+const SUB3 = (nav, back, hd, body, ov = '') => side(nav) + `<section class="main3" style="--rcol:380px"><div class="back">${I('left')}${back}</div>${hd}${body}</section>${ov}`;
+const STRIP = (evs, now) => { const x = (t) => { const [h, m] = t.split(':').map(Number); return (h - 9 + m / 60) / 12 * 100; }; return `<div class="tk3-strip">${evs.map(([k, a, b]) => `<i class="${k}" style="left:${x(a).toFixed(2)}%;width:${(x(b) - x(a)).toFixed(2)}%"></i>`).join('')}${now ? `<u style="left:${x(now).toFixed(2)}%"></u>` : ''}</div><div class="tk3-ax">${['9:00', '12:00', '15:00', '18:00', '21:00'].map((t) => `<span>${t}</span>`).join('')}</div>`; };
+
+/* ============ To-do（定稿页的内容，供浮层压在上面） ============ */
+const TASKS = [
+  ['山本 彩さんに資料を再送', '人脈のフォロー', '約束', 'todo', 'DD 資料の最新版を送ると伝えた', av('山', '山本 彩'), '11/20', 1],
+  ['伊藤 直子さんにお礼を送る', '人脈のフォロー', 'お礼', 'offer', '3 日前の面談 · 下書きあり', av('伊', '伊藤 直子'), '今日', 0],
+  ['高橋さんに DD 資料を送る', 'タスク', 'プラン', 'goal', 'Step 3 · 10/20 までと言われている', av('高', '高橋 美咲'), '今日', 0],
+  ['SaaS Summit の早割に申し込む', 'タスク', '申込', 'ask', '早割あと 2 日 · 参加予定に入っています', ri('ticket', 'イベント'), '12/1', 0],
+  ['VC 5 社にメール', 'タスク', 'プラン', 'goal', 'Step 3 · 投資家リストの上位 5 社', ri('flag', 'プラン'), '12/4', 0],
+  ['鈴木 大輔さんにお礼を送る', '人脈のフォロー', 'お礼', 'offer', '名刺交換のあと未連絡', av('鈴', '鈴木 大輔'), '12/5', 0],
+  ['CFO Night の参加者を見ておく', 'タスク', '準備', 'plain', '12/11 の交流会', ri('ticket', 'イベント'), '12/10', 0],
+  ['松井 遥さんに伊藤さんを紹介', '人脈のフォロー', '紹介', 'ask', 'iOrbit の提案から · 共通の関心', av('松', '松井 遥'), '12/12', 0],
+  ['王 浩然さんと面談の日程を決める', '人脈のフォロー', '日程', 'goal', '交換リクエストを承認済み', av('王', '王 浩然'), '12/15', 0],
+  ['ピッチ資料を英語版にする', 'タスク', 'プラン', 'goal', 'Step 2 · 海外 VC 向け', ri('flag', 'プラン'), '—', 0],
+];
+const trow2 = ([t, kind, tag, tk, memo, rel, due, bad], cls = '', ck = '') => `<div class="crow trow2 ${cls}"><div class="nm"><span class="ckslot"><i class="ck ${ck}">${ck ? I('check') : ''}</i></span><div style="min-width:0"><b>${t}</b><span>${kind}</span></div></div><div class="pt"><span class="ptag ${tk}">${tag}</span><span class="mm">${memo}</span></div>${NS.meta(rel[0], rel[1], due, bad ? 'warn' : '')}<span class="act${ck === 'dn' ? ' anc' : ''}"><span class="btn3">完了</span></span></div>`;
+const QADD = (t = 'タスクを追加') => `<div class="qadd"><span class="ckslot"><i class="ck">${I('plus')}</i></span><span class="ph">${t}</span><kbd>N</kbd></div>`;
+const PAGER = (a, n) => `<div class="pager"><span class="pcnt"><b class="num">${a}</b> / ${n} 件</span><span class="ppg">表示 <span class="sel">10 件 ${I('down')}</span></span><span class="sp"></span><span class="pg"><span class="nav">${I('left')}</span><span class="on">1</span><span>2</span><span class="nav">${I('right')}</span></span></div>`;
+const TODO_LIST = (o = {}) => `<div class="card listcard"><div class="thead"><span>タスク</span><span>ポイント</span><span>関連 · 期限</span><span></span></div><div class="lbody ${o.noscroll ? '' : 'scroll'}">${QADD()}${(o.rows || TASKS).map((r, i) => trow2(r, i === o.hv ? 'on tk2-hv' : '', i === o.hv ? 'dn' : '')).join('')}</div>${PAGER(o.range || '1–10', o.total || 12)}</div>`;
+const NEXT = (mode = 'draft') => mode === 'sent' ? `<div class="card nm2"><div class="ch"><b>今日の一手</b><span class="sp"></span><span class="pg2">1 / 3<span class="ib3">${I('right')}</span></span></div><div class="tt">伊藤 直子さんに送りましたか？</div><div class="rsn">${I('mail')}14:20 にメールアプリで下書きを開きました</div>${OBJ(NS.av('伊', 'm'), '先日はありがとうございました', 'naoko.ito@example.co.jp', '', 1)}<div class="acts"><span class="btnP">${I('check')}はい、送った</span><span class="btnS">まだ</span></div></div>`
+  : mode === 'none' ? `<div class="card nm2"><div class="ch"><b>今日の一手</b></div><div class="none">${I('info')}この情報を読み込めませんでした</div></div>`
+  : mode === 'fresh' ? `<div class="card nm2"><div class="ch"><b>今日の一手</b></div><div class="tt">最初の名刺をスキャンする</div><div class="rsn">${I('card')}まだ人脈が 0 人です。撮るだけで連絡先になります</div><div class="acts"><span class="btnP">${I('scan')}名刺をスキャン</span><span class="btnS">あとで</span></div></div>`
+  : mode === 'short' ? `<div class="card nm2"><div class="ch"><b>今日の一手</b><span class="sp"></span><span class="pg2">1 / 3<span class="ib3">${I('right')}</span></span></div><div class="tt">伊藤 直子さんにお礼を送る</div><div class="rsn">${I('msg')}3 日前の面談で「製造業の販路を探している」と話していた</div><div class="acts"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span><span class="btnS">${I('check')}完了</span></div></div>`
+  : `<div class="card nm2"><div class="ch"><b>今日の一手</b><span class="sp"></span><span class="pg2">1 / 3<span class="ib3">${I('right')}</span></span></div><div class="tt">伊藤 直子さんにお礼を送る</div><div class="rsn">${I('msg')}3 日前の面談で「製造業の販路を探している」と話していた</div><div class="draft"><b>件名：先日はありがとうございました</b>伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について…</div><div class="acts"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span><span class="btnS">${I('check')}完了</span></div><div class="note" style="margin-top:8px">${I('lock')}下書きまで · 送信はあなたが行います</div></div>`;
+const DEC = (none) => `<div class="card"><div class="ch"><b>あなたの判断待ち</b>${none ? '' : '<span class="cnt3">3</span>'}<span class="sp"></span>${none ? '' : `<a>すべて 3${I('right')}</a>`}</div>${none ? `<div class="none">${I('check')}判断待ちはありません</div>` : `
+  <div class="dec"><span class="src">${I('sparkle')}iOrbit の提案</span><b>松井さんに伊藤さんを紹介する</b><p>共通の関心：製造業の販路</p><div class="acts"><span class="btn3 p">タスクにする</span><span class="btn3">見送る</span></div></div>
+  <div class="dec"><span class="src">${I('flag')}プランの確認</span><b>高橋さんを「VC・投資家」に入れる</b><p>Step 3 の候補</p><div class="acts"><span class="btn3 p">入れる</span><span class="btn3">違う</span></div></div>
+  <div class="dec"><span class="src">${I('msg')}1日1問</span><b>鈴木さんの役職は？</b><p>名刺に役職がありません</p><div class="acts"><span class="btn3 p">答える</span><span class="btn3">あとで</span></div></div>`}</div>`;
+const TODO = (o = {}) => PG('todo', TB.todo, GRID(TODO_LIST(o), NEXT(o.next) + DEC()), { ov: o.ov, h: o.h, cnt: o.cnt });
+
+/* ============ カレンダー ============ */
+const CAL_MANY = {
+  '11-2': [['gg', '10:00', '定例 MTG']], '11-4': [['mt', '13:00', '高橋さんと面談']], '11-6': [['ev', '19:00', 'SaaS 交流会 渋谷']],
+  '11-9': [['gg', '10:00', '定例 MTG']], '11-10': [['pv', '12:00', '松井さんとランチ']], '11-12': [['mt', '15:00', '伊藤さんと面談']],
+  '11-13': [['ev', '終日', 'Japan SaaS Summit'], ['mt', '16:00', '石川さんと立ち話']], '11-16': [['gg', '10:00', '定例 MTG'], ['pv', '18:00', '経理の締め']],
+  '11-18': [['mt', '11:00', '山本さんと面談'], ['ev', '19:00', 'CFO 勉強会']], '11-20': [['pv', '10:00', '資料の最終確認']],
+  '11-24': [['gg', '10:00', '定例 MTG'], ['mt', '14:00', '鈴木さんと面談']], '11-25': [['pv', '09:00', '歯医者']],
+  '11-26': [['gg', '10:00', '定例 MTG'], ['mt', '13:00', '高橋さんと面談'], ['pv', '15:00', '経理の締め'], ['ev', '19:00', '投資家ミートアップ']],
+  '11-27': [['ev', '18:30', '製造業 DX ナイト']], '11-29': [['pv', '14:00', 'ピッチ資料の見直し']],
+  '11-30': [['gg', '10:00', '定例 MTG'], ['mt', '13:00', '王さんと面談'], ['pv', '13:30', '銀行の手続き']],
+  '12-2': [['mt', '16:00', '山本さんと面談']], '12-4': [['ev', '19:00', 'VC ピッチナイト']],
+};
+const CAL_FEW = { '11-4': [['mt', '13:00', '高橋さんと面談']], '11-18': [['ev', '19:00', 'CFO 勉強会']], '11-26': [['mt', '13:00', '高橋さんと面談']], '11-29': [['pv', '14:00', 'ピッチ資料の見直し']], '12-4': [['ev', '19:00', 'VC ピッチナイト']] };
+const CAL_PART = Object.fromEntries(Object.entries(CAL_MANY).map(([k, v]) => [k, v.filter((e) => e[0] !== 'gg')]).filter(([, v]) => v.length));
+const MONTH = (data, o = {}) => {
+  const cells = [];
+  for (let d = 1; d <= 30; d++) cells.push(['11-' + d, d, false]);
+  for (let d = 1; d <= 5; d++) cells.push(['12-' + d, d, true]);
+  const ev = ([k, t, n], key) => `<span class="tk2-ev tk2-${k === 'ev' ? 'evk' : k}${o.on === key + n ? ' on anc' : ''}"><em>${t}</em>${n}</span>`;
+  return `<div class="tk2-cal"><div class="tk2-wk">${['日', '月', '火', '水', '木', '金', '土'].map((w) => `<span>${w}\u2060</span>`).join('')}</div><div class="tk2-mg">${cells.map(([key, d, out]) => {
+    const list = data[key] || []; const show = list.length > 3 ? list.slice(0, 2) : list;
+    return `<div class="tk2-dc${out ? ' out' : ''}${o.sel === key ? ' tk2-sl' : ''}"><span class="tk2-dn${key === '11-29' ? ' td' : ''}">${d === 1 ? (out ? '12/1' : '11/1') : d}</span>${show.map((e) => ev(e, key)).join('')}${list.length > 3 ? `<span class="tk2-more">ほか ${list.length - 2}件</span>` : ''}</div>`;
+  }).join('')}</div></div>`;
+};
+const LGD = `<span class="tk2-lgd"><span class="tk2-ev tk2-mt">面談</span><span class="tk2-ev tk2-evk">イベント</span><span class="tk2-ev">個人</span><span class="tk2-ev tk2-gg">Google</span></span>`;
+/* 週（11-29 午重做：全宽 7 列；今天 = 日期主色实心圆；当前时刻线；块 = 白底细边 + 左 3px 种类条；候补 = 虚线框） */
+const WK = (() => {
+  const H0 = 8, PX = 44, days = [['月', 30, 1], ['火', 1], ['水', 2], ['木', 3], ['金', 4], ['土', 5, 0, 1], ['日', 6, 0, 1]];
+  const y = (t) => { const [h, m] = t.split(':').map(Number); return (h - H0 + m / 60) * PX; };
+  const E = { 0: [['gg', '10:00', '10:30', '定例 MTG'], ['mt', '13:00', '14:00', '王 浩然さんと面談', 'オンライン', 'l'], ['pr', '13:30', '14:30', '銀行の手続き', '個人', 'r'], ['pr', '16:00', '17:00', '資料の最終確認', '個人'], ['ev', '19:00', '21:00', 'VC ピッチナイト', '渋谷 · 参加予定']],
+    1: [['mt', '10:30', '11:30', '高橋 美咲さんと面談', '青葉ベンチャーズ'], ['cand', '15:00', '15:30', '候補 · 王さん', '日程の提案中']],
+    2: [['ev', '15:00', '17:00', 'Japan SaaS 勉強会', '品川'], ['gg', '18:00', '19:00', '会食']],
+    3: [['cand', '14:00', '14:30', '候補 · 王さん', '日程の提案中'], ['mt', '16:00', '16:30', '森 恭平さんと面談', 'オンライン']],
+    4: [['cand', '11:00', '11:30', '候補 · 王さん', '日程の提案中'], ['gg', '12:00', '13:00', 'ランチ']],
+    5: [['ev', '18:30', '21:30', '日中創業交流会 Vol.5', '勝どき · 参加予定']], 6: [] };
+  const blk = ([k, a, b, t, s, side]) => { const h = y(b) - y(a); return `<div class="tk2w-b ${k}${side ? ' ' + side : ''}${h < 40 ? ' one' : ''}" style="top:${y(a)}px;height:${h - 2}px">${h < 40 ? `<b><em>${a}</em>${t}</b>` : `<b>${t}</b><span>${a}–${b}${s && h > 60 ? ' · ' + s : ''}</span>`}</div>`; };
+  return `<div class="card tk2w"><div class="ch"><b>11月30日 – 12月6日</b><span>今週の予定 12件</span><span class="sp"></span>${LGD}</div>
+  <div class="tk2w-hd"><span></span>${days.map(([w, d, today, we]) => `<div class="${today ? 'td' : ''}${we ? ' we' : ''}"><span>${w}\u2060</span><b class="num">${d}</b></div>`).join('')}</div>
+  <div class="tk2w-ad"><span>終日</span>${days.map((_, i) => `<div>${i === 0 ? '<span class="tk2-ev tk2-evk">SaaS Summit 早割 締切</span>' : ''}</div>`).join('')}</div>
+  <div class="tk2w-g"><div class="hrs">${Array.from({ length: 14 }, (_, i) => `<span style="top:${i * PX}px">${i + H0}:00</span>`).join('')}</div>
+  ${days.map((d, i) => `<div class="col${d[2] ? ' td' : ''}${d[3] ? ' we' : ''}">${(E[i] || []).map(blk).join('')}${d[2] ? `<i class="now" style="top:${y('11:20')}px"></i>` : ''}</div>`).join('')}</div></div>`;
+})();
+
+const CALCARD = (data, o = {}) => `<div class="card"><div class="ch"><b>2026年11月</b><span class="sp"></span>${LGD}</div>${o.top || ''}${MONTH(data, o)}</div>`;
+const AG = (rows, title = '11月26日（木）', strip = '') => `<div class="card"><div class="ch"><b>${title}</b><span class="sp"></span><span class="btn3 xs">${I('plus')}予定を追加</span></div>${strip ? `<div class="tk3-ag">${strip}</div>` : ''}${rows}</div>`;
+/* 日程条（11-29 夜）：选中那天的 9:00–21:00，块 = 种类色（与月格圆点一致），今天画当前时刻线 */
+const ST26 = `<div class="k"><b>4 件</b><span>面談 1 · イベント 1 · 個人 1 · Google 1</span></div>` + STRIP([['gg', '10:00', '10:30'], ['mt', '13:00', '14:00'], ['pv', '15:00', '16:00'], ['ev', '19:00', '21:00']]);
+const ST26P = `<div class="k"><b>3 件</b></div>` + STRIP([['mt', '13:00', '14:00'], ['pv', '15:00', '16:00'], ['ev', '19:00', '21:00']]);
+const tl = (icon, b, s, e) => `<div class="tl2"><span class="nic s">${I(icon)}</span><div><b>${b}</b><span>${s}</span></div><em>${e}</em></div>`;
+const AG26 = AG(tl('refresh', '定例 MTG', 'Google カレンダー · 読み取り専用', '10:00') + tl('users', '高橋 美咲さんと面談', 'オンライン · 13:00–14:00', '13:00') + tl('pen', '経理の締め', '個人 · 自分だけに表示', '15:00') + tl('ticket', '投資家ミートアップ', '参加予定 · 渋谷ストリーム', '19:00'), '11月26日（木）', ST26);
+
+/* ============ プラン ============ */
+const TYPES = [
+  ['A', 'エンジェル投資家', 'Step 1 · 同じ分野の創業者に出資している', 'kkk', '習熟済み · スキップ（満額）', '配点 20', '20 点'],
+  ['B', 'VC パートナー', 'Step 2 · シリーズA のリードを取れる', 'ffo', '2 / 3 人 · 1人 10点', '配点 30', '20 点'],
+  ['C', 'CVC 投資担当', 'Step 2 · 製造業 DX に出資している事業会社', 'fo', '1 / 2 人 · 1人 7点', '配点 15', '7 点'],
+  ['D', 'シリーズA 経験の起業家', 'Step 1 · この 3 年以内に調達した B2B SaaS', 'fo', '1 / 2 人 · 1人 5点', '配点 10', '5 点'],
+  ['E', 'CFO 経験者', 'Step 3 · 上場準備を経験した財務責任者', 'o', '0 / 1 人 · 1人 15点', '配点 15', '0 点'],
+];
+const seats = (s) => `<span class="tk2-seats">${[...s].map((c) => `<i class="${c === 'f' ? 'f' : c === 'k' ? 'k' : ''}"></i>`).join('')}</span>`;
+const TYROW = ([l, n, sub, s, mm, p1, p2], fresh) => `<div class="crow"><div class="nm"><i class="tk2-lt">${l}</i><div style="min-width:0"><b>${n}</b><span>${sub}</span></div></div><div class="pt">${seats(fresh ? s.replace(/[fk]/g, 'o') : s)}<span class="mm">${fresh ? mm.replace(/^\d+ \//, '0 /').replace('習熟済み · スキップ（満額）', '0 / 3 人 · 1人 7点') : mm}</span></div>${NS.meta(NS.icon('target'), p1, fresh ? '0 点' : p2)}<span class="act"><span class="btn3 xs">詳細</span></span></div>`;
+const SEATS_CARD = (fresh) => `<div class="card listcard"><div class="ch"><b>知り合いたい人</b><span class="sp"></span><span>人脈にいる ${fresh ? 0 : 4} / 9 人</span></div><div class="thead"><span>タイプ · 役割 × 状況</span><span>人脈にいる</span><span>配点</span><span></span></div><div class="lbody">${TYPES.map((t) => TYROW(t, fresh)).join('')}</div></div>`;
+const PROG = (fresh) => `<div class="card"><div class="ch"><b>進み具合</b><span class="sp"></span>${fresh ? '' : `<a>加点の履歴${I('right')}</a>`}<span class="ib3 xs">${I('more')}</span></div>
+  <div class="tk2-p2"><div class="tk2-score"><b class="num">${fresh ? 0 : 52}</b><span>/ 100 点</span>${fresh ? '<span class="pill flat">今日確定</span>' : '<span class="pill"><em class="ar">↑</em> 今日 +10</span>'}</div>
+  <div class="m"><b>${fresh ? 'Step 1 / 3 · 実績をつくる' : 'Step 2 / 3 · 投資家と会う'}</b><span>完了の目安：${fresh ? '起業家とエンジェル 3 人に話を聞けた' : 'リード候補 2 社と条件の話ができた'}</span></div></div>
+  <div class="tk2-sbar">${fresh ? '' : '<i class="k" style="width:20%"></i><i style="width:32%"></i>'}</div></div>`;
+const PREP = `<div class="att tk2-prep"><div class="ah">${I('msg')}<b>連絡の準備</b><span class="n">高橋 美咲 · Sora Ventures パートナー</span></div>
+  <div class="ab">
+    <div class="kvr"><span>どんな人</span><div>シード〜シリーズA の B2B SaaS に投資。製造業 DX の案件を担当</div></div>
+    <div class="kvr"><span>知り合い方</span><div>10/16 Japan SaaS Summit 2026 秋で名刺交換</div></div>
+    <div class="kvr"><span>前回の連絡</span><div>10/28 面談 · 30 分</div></div>
+    <div class="kvr"><span>あなたのメモ</span><div>「ARR 1億円がリードの目安」<span class="tk2-s">· 10/28 のメモ</span></div></div>
+    <div class="kvr"><span>共通点</span><div>どちらも製造業 DX · 日本語と中国語</div></div>
+    <div class="hk"><b>切り口：前回の「ARR 1億円」の話の続きから</b><span>あなたのメモにある具体的な数字を出すと、前回の面談を思い出してもらいやすいため</span></div>
+    <div class="dr"><small>書き出しの下書き · 下線はすべて上の情報から</small><p>高橋さん、<span class="tk2-ul">10/28 の面談</span>ではありがとうございました。お話にあった<span class="tk2-ul">「ARR 1億円」</span>に向けて、11月に<span class="tk2-ul">製造業 DX</span>の顧客が 2 社増えました。条件のご相談に 20 分ほどいただけないでしょうか。</p></div>
+  </div>
+  <div class="af"><span class="nt">${I('lock')}下書きまで · 送信はあなたが行います</span><span class="sp"></span><span class="btn3 xs">${I('pen')}そのとき話したことを一言書く</span><span class="btn3 xs">作り直す</span><span class="btn3 xs p">${I('check')}コピー</span></div></div>`;
+const TODO3 = (fresh) => `<div class="card"><div class="ch"><b>まずはこの 3 件から</b><span class="sp"></span><span>${fresh ? 'Step 1 · 実績をつくる' : 'Step 2 · 投資家と会う'}</span></div>${fresh ? `
+  <div class="tk2-act"><i class="tk2-dt"><small>12月</small><b>4</b></i><div class="m"><b>VC ピッチナイトに参加する</b><span>12/4（金）19:00 · 渋谷 · VC が約 8 名（イベントページに明記）</span></div><span class="ptag offer">参加</span><span class="btn3 xs">このイベントの準備</span></div>
+  <div class="tk2-act"><i class="tk2-dt"><small>12月</small><b>11</b></i><div class="m"><b>CFO Night Tokyo vol.18 に参加する</b><span>12/11（金）19:00 · 渋谷ストリーム · Step 3 · 先にやってもよい</span></div><span class="ptag offer">参加</span><span class="btn3 xs">このイベントの準備</span></div>
+  <div class="tk2-act">${NS.av('松', 'm')}<div class="m"><b>松井 遥さんに起業家の紹介を頼む</b><span>紹介ルート · 松井さんはシリーズA 経験の起業家 3 人とつながりあり</span></div><span class="ptag goal">紹介</span><span class="btn3 xs">依頼文を下書き</span></div>
+  <div class="bnr" style="margin-top:10px">${I('users')}<span>人脈にまだ合う人がいません。下の「知り合いたい人」から始めましょう。</span></div>` : `
+  <div class="tk2-act">${NS.av('高', 'm')}<div class="m"><b>高橋 美咲さんに、リードの条件を聞く</b><span>VC パートナー · 人脈にいる · 前回の連絡 10/28</span></div><span class="ptag goal">連絡</span><span class="btn3 xs">連絡の準備</span></div>
+  <div class="tk2-act"><i class="tk2-dt"><small>12月</small><b>4</b></i><div class="m"><b>VC ピッチナイトに参加する</b><span>12/4（金）19:00 · 渋谷 · VC が約 8 名（イベントページに明記）</span></div><span class="ptag offer">参加</span><span class="btn3 xs">このイベントの準備</span></div>
+  <div class="tk2-act">${NS.av('松', 'm')}<div class="m"><b>松井 遥さんに CVC の紹介を頼む</b><span>紹介ルート · Step 3 · 先にやってもよい</span></div><span class="ptag goal">紹介</span><span class="btn3 xs">連絡の準備</span></div>`}</div>`;
+const PLAN_RIGHT = (fresh) => fresh ? `<div class="card"><div class="ch"><b>あなたの判断待ち</b><span class="sp"></span><span>選ぶまで点は入りません</span></div><div class="none">${I('check')}判断待ちはありません · 面談メモを書くと、ここで加点を確認します</div>
+    <div class="tk3-smp"><span class="tg">サンプル</span><div class="tk2-dq"><span class="src">${I('note')}面談メモ</span><b>高橋さんとの面談で 3 問中 2 問を話せた</b><div class="r"><span>+10 点</span></div></div></div></div>
+  <div class="card"><div class="ch"><b>スコアのしくみ</b></div><div class="tk2-li"><span>${I('users')}<b>話した人で加点</b> · 面談の記録か「オフラインで話した」の自己申告</span><span>${I('target')}<b>タイプごとに目標人数</b> · 超えた分は半分ずつ、上限なしで加算</span><span>${I('check')}<b>詳しい分野はスキップ</b> · 満点として斜線で表示。いつでも取り消せます</span></div></div>
+  <div class="tk2-fn">Orbit は目標の達成を保証しません。このタイプの目標が一般にどう進むかと、各ステップで話すとよい人を示します。</div>` : `
+  <div class="card"><div class="ch"><b>あなたの判断待ち</b><span class="cnt3">3</span><span class="sp"></span><span>選ぶまで点は入りません</span></div>
+    ${[['card', '名刺 · 11/27 に登録', '石川 陽介さんを「CFO 経験者」の候補にする', '名刺の肩書き：元 CFO（上場準備）', '外す', '候補にする'], ['note', '面談メモ · 11/27', '高橋さんとの面談で 3 問中 2 問を話せた', '+10 点', '加点しない', '加点する'], ['flag', 'Step 1 の目安', '「投資家リストを作る」を完了にする', '候補 20 社をリストにした', 'まだ', '完了']].map(([i, src, t, sub, no, yes]) => `<div class="tk2-dq"><span class="src">${I(i)}${src}</span><b>${t}</b><div class="r"><span>${sub}</span><span class="sp"></span><span class="btn3 xs">${no}</span><span class="btn3 xs p">${yes}</span></div></div>`).join('')}</div>
+  <div class="tk2-fn">Orbit は目標の達成を保証しません。このタイプの目標が一般にどう進むかと、各ステップで話すとよい人を示します。</div>`;
+const PLAN = (o = {}) => PG('plan', o.anc ? TB.plan.replace('<span class="srcs">', '<span class="srcs anc">') : TB.plan, GRID(PROG(o.fresh) + TODO3(o.fresh) + SEATS_CARD(o.fresh), PLAN_RIGHT(o.fresh)), { ov: o.ov });
+
+/* 类型详情（二级页） */
+/* 11-29 夜：类型详情 = 对象页头卡（72 类型方块 + 名 22 + Step Tag + 关键数字：点（迷你条）/ 話した人（名额点）/ 1人あたり / 人脈の候補 / 会える活動） */
+const TYPE_HD = (none) => HD3(`<i class="tk3-lt">${none ? 'E' : 'B'}</i>`, none ? 'CFO 経験者' : 'VC パートナー', `<span class="ptag goal">${none ? 'Step 3' : 'Step 2'}</span>`,
+  `タイプ ${none ? 'E' : 'B'} · 役割 × 状況 · ${none ? '上場準備を経験した財務責任者' : 'シリーズA のリードを取れる'}`,
+  `<span class="ib3">${I('more')}</span><span class="btnP">${I('plus')}オフラインで話した</span>`,
+  [['獲得', `${none ? 0 : 20}<small>/ ${none ? 15 : 30} 点</small>`, PB(none ? 0 : 67)], ['話した人', `${none ? 0 : 2}<small>/ ${none ? 1 : 3} 人</small>`, seats(none ? 'o' : 'ffo')], ['1人あたり', `${none ? 15 : 10}<small>点</small>`], ['人脈の候補', `${none ? 0 : 4}<small>人</small>`], ['会える活動', '3<small>件</small>']]);
+const TYPE_PAGE = (none, ov = '') => SUB3('task', 'プラン', TYPE_HD(none),
+  GRID(none ? `
+    <div class="bnr">${I('users')}<span>人脈にまだいません</span><span class="sub">どんな人か · 何から話すか · どこで会えるかをまとめました</span></div>
+    <div class="card"><div class="ch"><b>人物像</b></div><p class="tk2-p">上場準備（IPO）を一度は経験した財務責任者。監査法人・証券会社とのやりとりや、資本政策のつくり方を知っている。いまはスタートアップの社外 CFO か、顧問をしていることが多い。</p></div>
+    <div class="card"><div class="ch"><b>開口一番</b></div><p class="tk2-p">「シリーズA の次を見据えて、資本政策で最初に決めておくべきことは何でしょうか？」</p><div class="tk2-s" style="margin-top:6px">相手の経験を聞く質問から入ると、売り込みに聞こえにくいため</div></div>
+    <div class="card"><div class="ch"><b>見分け方</b></div><div class="kv2"><div class="l"><span>肩書き</span></div><div class="v">CFO · 財務責任者 · 社外取締役（財務）</div></div><div class="kv2"><div class="l"><span>経歴</span></div><div class="v">上場準備を経験 · 監査法人 / 証券会社の出身も多い</div></div><div class="kv2"><div class="l"><span>人脈で探すなら</span></div><div class="v">名刺の肩書きに「CFO」「財務」があり、イベント「CFO Night」の参加者</div></div></div>
+    ${EVENTS_CARD}` : `
+    <div class="card"><div class="ch"><b>なぜこの人か</b></div><p class="tk2-p">シリーズA は、リードを取る VC が条件と金額を決めます。あなたの回答「まだ投資家とは 2 社しか話していない」から、リードを取れるパートナーに早めに会い、条件の相場を知ることが先です。</p><div class="tk2-s" style="margin-top:6px">あなたの回答 · 業界の現状<span class="tk2-ref">2</span><span class="tk2-ref">5</span></div></div>
+    <div class="card listcard"><div class="ch"><b>あなたの人脈の候補</b><span class="sp"></span><span>推薦度順</span></div><div class="thead tk2-cd"><span>名前</span><span>理由 · 切り出し方</span><span>最終接点</span><span>候補にする</span></div><div class="lbody">
+      ${[['高', '高橋 美咲', 'Sora Ventures · パートナー', 'goal', 'おすすめ', 'リード実績あり · 前回の数字の続きから', NS.icon('msg'), '面談', '10/28', 1],
+         ['佐', '佐藤 健', 'Hikari Capital · GP', 'goal', 'おすすめ', '製造業 DX に 3 件投資 · Orbit 利用中', NS.icon('card'), '名刺交換', '11/13', 0],
+         ['中', '中村 亮', 'North Bridge VC · プリンシパル', 'plain', '可', '決裁はパートナー · 紹介を頼む', NS.icon('ticket'), 'イベント', '10/16', 0],
+         ['林', '林 志明', 'Delta Partners · パートナー', 'plain', '可', '中国語で話せる · 前回は名刺交換のみ', NS.icon('card'), '名刺交換', '9/30', 0]].map(([a, n, co, tk, tg, why, ic2, l1, d, done]) => `<div class="crow tk2-cd"><div class="nm">${NS.av(a, '')}<div style="min-width:0"><b>${n}</b><span>${co}</span></div></div><div class="pt"><span class="ptag ${tk}">${tg}</span><span class="mm">${why}</span></div>${NS.meta(ic2, l1, d)}<span class="act">${done ? '<span class="ptag goal">話した</span>' : '<span class="btn3 xs">候補にする</span>'}</span></div>`).join('')}
+    </div></div>
+    ${EVENTS_CARD}
+    <div class="card"><div class="ch"><b>紹介ルート</b><span class="sp"></span><span>このタイプとつながっている人</span></div><div class="tk2-act">${NS.av('松', 'm')}<div class="m"><b>松井 遥さん経由</b><span>VC パートナー 2 人と面識あり · 前回の連絡 11/10</span></div><span class="btn3 xs">${I('pen')}依頼文を下書き</span></div></div>`,
+  `<div class="card"><div class="ch"><b>聞くこと</b></div>
+     <div class="tk2-q"><i>1</i><div><p>${none ? '資本政策で、シリーズA の前に決めておくべきことは？' : 'いまのファンドで、シリーズA のリードを取る条件（ARR・成長率）は？'}</p></div></div>
+     <div class="tk2-q"><i>2</i><div><p>${none ? '上場準備で、いちばん時間がかかったことは？' : '製造業向け SaaS で、最近検討した案件・見送った案件の理由は？'}</p></div></div>
+     <div class="tk2-q"><i>3</i><div><p>${none ? '社外 CFO に頼むなら、どの段階からが良い？' : 'リードを取るとき、ほかの投資家に声をかける順番は？'}</p></div></div></div>
+   <div class="card"><div class="ch"><b>話した人</b><span class="sp"></span><span>面談メモ · 自己申告</span></div>${none ? `<div class="none">${I('info')}まだ記録はありません</div>` : `
+     <div class="tk2-pl">${NS.av('高', '')}<b>高橋 美咲</b><span>面談メモ</span><span class="sp"></span><em>11/27</em></div>
+     <div class="tk2-pl">${NS.av('—', '')}<b>名前なし</b><span>自己申告</span><span class="sp"></span><em>11/20</em></div>`}</div>
+   <div class="card"><div class="ch"><b>話せたの判定</b></div><div class="tk2-li"><span>${I('check')}3問のうち 2つ以上を聞けた面談メモがある</span><span>${I('check')}${none ? '2' : '4'}人目を超えた分は半分ずつ、上限なし</span><span>${I('check')}名前なしの自己申告は、目標の ${none ? 1 : 3}人まで</span><span>${I('check')}同じ人は同じタイプで 1回だけ数えます</span></div></div>`), ov);
+const EVENTS_CARD = `<div class="card listcard"><div class="ch"><b>会える活動</b><span class="sp"></span><span>参加でイベント枠 +5</span></div><div class="lbody">
+  ${[['12月', '4', 'VC ピッチナイト', '渋谷 · 無料', 'goal', 'おすすめ', 'このタイプ 約 8 名（イベントページに明記）', '12/4（金）', '19:00'],
+     ['12月', '11', 'CFO Night Tokyo vol.18', '渋谷ストリーム · 3,000 円', 'ask', '条件付き', 'VC は少なめ · CFO の集まり', '12/11（金）', '19:00'],
+     ['1月', '20', 'Japan Startup Finance 2027', '東京国際フォーラム · 12,000 円', 'goal', 'おすすめ', 'このタイプ 約 30 名 · 時間とコストは大きい', '1/20（水）', '終日']].map(([m, d, n, w, tk, tg, why, l1, sub]) => `<div class="crow"><div class="nm"><i class="tk2-dt"><small>${m}</small><b>${d}</b></i><div style="min-width:0"><b>${n}</b><span>${w}</span></div></div><div class="pt"><span class="ptag ${tk}">${tg}</span><span class="mm">${why}</span></div>${NS.meta(NS.icon('calendar'), l1, sub)}<span class="act"><span class="btn3 xs">詳細</span></span></div>`).join('')}
+</div></div>`;
+
+/* 作成流程（住在 iOrbit）：页头步骤条 */
+const STEPS = (cur) => `<div class="stp">${['目標', '背景の確認', '質問', '初版'].map((s, i) => `<span class="st ${i < cur ? 'done' : i === cur ? 'cur' : ''}"><i>${i < cur ? I('check') : i + 1}</i>${s}</span>`).join('<span class="ln"></span>')}</div>`;
+const FLOW = (cur, body, ov = '') => SUB('sparkle', 'Task · プラン', `<h2>プランを作る</h2><span class="tk2-sub">目標：シリーズA で 3 億円を調達する</span>`, STEPS(cur), body, ov);
+/* 11-29 夜：わかったこと = 项目 · 内容 · 状态 三栏对齐（确認済み / 確認中 / 質問のあと），顶部一条确认进度 */
+const KNOWN = (q) => { const R = [['わたし', '代表・オーナー · B2B SaaS（製造業向け在庫管理）', 1], ['やりたいこと', '製造業の中小企業に SaaS を広げる', 1], ['体制', 'チーム 3名（王、佐々木）', 1], ['空白', '財務 · 資本政策', 1], ['目的', q ? 'シリーズA を調達し、2 年で ARR 10億円' : '確認中', q ? 1 : 0], ['前提', q ? '質問のあとに、ここへまとまります' : '—', q ? 0 : -1]];
+  const done = R.filter((r) => r[2] === 1).length;
+  return `<div class="card"><div class="ch"><b>わかったこと</b></div><div class="tk3-kh">${PB(done / R.length * 100)}<span><b class="num">${done}</b> / ${R.length} 確認済み</span></div>
+  ${R.map(([l, v, st]) => `<div class="tk3-kr"><span class="l">${l}</span><span class="v${st === 1 ? '' : ' mut'}">${v}</span><span class="s${st === 0 ? ' on' : ''}">${st === 1 ? I('check') : st === 0 ? (q ? '質問中' : '確認中') : 'これから'}</span></div>`).join('')}</div>`; };
+/* 初版（plan v3 · 确认前可调） */
+const DTYPES = [
+  ['A', 'エンジェル投資家', 'Step 1 · 同じ分野の創業者に出資', '3 人', '15', ''],
+  ['B', 'VC パートナー', 'Step 2 · シリーズA のリードを取れる', '3 人', '30', 'chg'],
+  ['C', 'CVC 投資担当', 'Step 2 · 製造業 DX に出資する事業会社', '2 人', '15', ''],
+  ['D', 'シリーズA 経験の起業家', 'Step 1 · この 3 年以内に調達', '2 人', '10', 'chg'],
+  ['E', 'CFO 経験者', 'Step 3 · 上場準備を経験', '1 人', '15', ''],
+];
+const DRAFT = (mode, ov = '') => {
+  const fix = mode === 'fix1', used = mode === 'used';
+  const left = fix ? 2 : used ? 0 : 3;
+  const types = DTYPES.map(([l, n, sub, ppl, pts, ch]) => {
+    const p = used && l === 'C' ? '10' : (fix && l === 'D') ? '10' : (!fix && !used && l === 'B') ? '25' : (!fix && !used && l === 'D') ? '15' : pts;
+    const mk = (fix && ch) ? `<span class="mk2 chg">${I('refresh')}変更</span>` : '';
+    return `<div class="crow tk2-ty"><div class="nm"><i class="tk2-lt">${l}</i><div style="min-width:0"><b>${n}</b><span>${sub}</span></div></div><span class="tk2-stp${fix && ch ? ' chg' : ''}"><span>−</span><b>${ppl}</b><span>＋</span></span><span class="tk2-stp${fix && ch ? ' chg' : ''}${used && l === 'C' ? ' chg' : ''}"><span>−</span><b>${p} 点</b><span>＋</span></span><span class="act">${mk || `<span class="ib3 xs">${I('x')}</span>`}</span></div>`;
+  }).join('');
+  const total = used ? 95 : 100;
+  /* 11-29 夜：配点の分段条（类型一段 · 主色深浅；イベント 灰；不足 100 的部分 = 空槽） */
+  const PT = DTYPES.map(([l, , , , pts]) => +(used && l === 'C' ? '10' : (fix && l === 'D') ? '10' : (!fix && !used && l === 'B') ? '25' : (!fix && !used && l === 'D') ? '15' : pts));
+  const SHD = ['var(--acc)', 'color-mix(in oklab, var(--acc) 72%, var(--card))', 'color-mix(in oklab, var(--acc) 50%, var(--card))', 'color-mix(in oklab, var(--acc) 32%, var(--card))', 'var(--acc-2)'];
+  const MIX = `<div class="tk3-mixw"><div class="tk3-mix">${PT.map((v, i) => `<i style="flex:${v};--c:${SHD[i]}"></i>`).join('')}<i style="flex:15;--c:var(--ink-4)"></i>${used ? '<i style="flex:5;--c:transparent"></i>' : ''}</div><div class="tk3-lg">${DTYPES.map(([l], i) => `<span style="--c:${SHD[i]}">${l}</span>`).join('')}<span style="--c:var(--ink-4)">イベント</span>${used ? '<span class="sp"></span><span class="e">空き = 未配分</span>' : ''}</div></div>`;
+  return FLOW(3, GRID(`
+    ${fix ? `<div class="bnr">${I('refresh')}<span>AI 修正 1 / 3 を反映 · 方案を更新しました</span><span class="sub">変わらない点：ステージ・CVC・CFO</span></div>` : ''}
+    <div class="card"><div class="ch"><b>結論</b><span class="sp"></span><span>あなたの資料と 3 個の回答、6 個の情報源から</span></div>
+      <div class="tk2-vd"><span class="ptag ask">条件付き</span><span>条件付きで実行できる · 確信度 中</span></div>
+      <div class="tk2-cc">まずエンジェルと起業家に話を聞いて実績を固め、VC はリードを取れる 5 社に絞って当たるのがおすすめです。</div>
+      <p class="tk2-p" style="margin-top:6px">国内のシリーズA は、ARR 1億円前後がリードの目安とされることが多い<span class="tk2-ref">2</span>。あなたの回答「まだ投資家とは 2 社しか話していない」から、最初の 1 か月は条件の相場を知ることに使います。製造業 DX は事業会社の CVC の関心が高く<span class="tk2-ref">4</span>、2 番手の候補になります。</p></div>
+    <div class="card listcard"><div class="ch"><b>会うべき人のタイプ</b><span class="sp"></span><span>いらないタイプは外せます · 人数と配点も変えられます</span></div>
+      <div class="thead tk2-ty"><span>タイプ · 役割 × 状況</span><span>人数</span><span>配点</span><span></span></div><div class="lbody">${types}</div>
+      <div class="tk2-tot tk3-tt">${MIX}<span>5 タイプ · 11 人 · イベント 2 回（15 点）</span><span class="sp"></span><span>合計 </span><b class="${used ? 'bad' : ''}">${total + (used ? 0 : 0)}</b><span>/ 100 点</span></div></div>
+    <div class="card"><div class="ch"><b>ステージ</b><span class="sp"></span><span>順番は目安 · 期限なし</span></div><div class="tk2-stg">
+      <div><small>Step 1</small><b>実績をつくる</b><span>これができたら完了：エンジェルと起業家 3 人に話を聞けた</span><div class="tys"><i class="tk2-lt s">A</i><i class="tk2-lt s">D</i></div></div>
+      <div><small>Step 2</small><b>投資家と会う</b><span>これができたら完了：リード候補 2 社と条件の話ができた</span><div class="tys"><i class="tk2-lt s">B</i><i class="tk2-lt s">C</i></div></div>
+      <div><small>Step 3</small><b>条件を固める</b><span>これができたら完了：資本政策を CFO 経験者に見てもらった</span><div class="tys"><i class="tk2-lt s">E</i></div></div></div></div>
+    <div class="bnr${used ? ' bad' : ''}">${I(used ? 'alert' : 'check')}<span>${used ? '配点の合計が 95 で、100 ではありません' : '確定するとプランのホームができ、追跡が始まります'}</span>${used ? '<span class="sub">確定する前に 100 にしてください</span>' : ''}<span class="sp"></span><span class="btn3${used ? ' tk2-dis' : ''}">作り直す</span><span class="btn3 p${used ? ' tk2-dis' : ''}">この内容で確定</span></div>`,
+  `<div class="card"><div class="ch"><b>${I('sparkle')} AI に直してもらう</b><span class="sp"></span><span class="tk2-qc">${[0, 1, 2].map((i) => `<i class="${i < 3 - left ? 'u' : ''}"></i>`).join('')}<span>あと ${left} 回</span></span></div>
+      ${used ? `<div class="tk2-li"><span>${I('info')}<b>AI 修正は 3回とも使いました</b></span><span>${I('pen')}ここからは、表の人数と配点を自分で直すか、この内容で確定します。確定後も「方案を見直す」で変更案を作れます。</span></div>
+      <div class="cmpz tk2-dis" style="margin-top:12px"><span class="ta">AI 修正は使い切りました</span><span class="btn3 p">修正する</span></div>`
+      : `<p class="tk2-s">現状と考えを、できるだけ一度にまとめて書いてください</p><p class="tk2-s" style="margin-top:4px">例：「営業は当面 2人でやる。仲間はデザインを優先。主催者には最初の 1回は無料で試してほしい。」</p>
+      <div class="cmpz" style="margin-top:12px"><span class="ta">修正したいことを入力</span><span class="btn3 p">修正する</span></div>
+      <div class="tk2-s" style="margin-top:8px">変更がなかった回も 1回と数えます。初版は回数に含みません。</div>`}
+      ${fix || used ? `<div class="sect" style="margin:14px 0 6px">修正の履歴</div><div class="tk2-pl"><b>1</b><span>起業家を先に、CVC は後回しにしたい</span></div>${used ? '<div class="tk2-pl"><b>2</b><span>CFO は 1 人で十分</span></div><div class="tk2-pl"><b>3</b><span>今回は変更しません</span></div>' : ''}` : ''}</div>
+    <div class="card"><div class="ch"><b>プランが使ったあなたの情報</b></div>
+      <div class="kv2"><div class="l"><span>肩書き</span></div><div class="v">代表取締役</div></div>
+      <div class="kv2"><div class="l"><span>会社</span></div><div class="v">ミライ在庫株式会社</div></div>
+      <div class="kv2"><div class="l"><span>出身</span><span class="btn3 xs">補足する</span></div><div class="v">未記入</div></div>
+      <div class="kv2"><div class="l"><span>あなたの回答</span></div><div class="v">投資家：2 社と面談済み · 時期：半年以内 · リードに求めること：業界の知見</div></div>
+      <div class="tk2-s" style="margin-top:8px">未記入のものは作り出しません</div></div>
+    <div class="card"><div class="ch"><b>情報源</b><span class="sp"></span><span>6 個</span></div>
+      ${[['国内スタートアップ資金調達動向 2026 上期', 'initial.inc · 11/20 取得'], ['シリーズA のリード条件に関する調査', 'jvca.jp · 11/18 取得'], ['製造業 DX と CVC 投資', 'nikkei.com · 11/12 取得']].map(([t, s], i) => `<div class="tl2"><span class="nic s">${I('link')}</span><div><b>${t}</b><span>${s}</span></div><em>${[2, 3, 4][i]}</em></div>`).join('')}</div>`), ov);
+};
+
+/* ============ メモ ============ */
+const MEMOS = [
+  ['高橋さんとの面談', '面談', 'goal', 'プラン', 'ARR 1億円がリードの目安。製造業 DX の案件はほかに 2 件', av('高', '高橋 美咲'), '11/27'],
+  ['王 浩然さんとの面談', '面談', 'goal', 'プラン', 'CVC は事業部の推薦が先。年明けに担当を紹介', av('王', '王 浩然'), '11/24'],
+  ['山本 彩さん · DD 資料', '面談', '', '', '最新版を来週までに送る約束。財務モデルの前提も', av('山', '山本 彩'), '11/18'],
+  ['ピッチの構成', '自由メモ', '', '', '課題 → 解決 → 市場 → トラクションの順に組み替える', ri('note', '関連なし'), '11/16'],
+  ['SaaS Summit で会った人', '自由メモ', '', '', '石川さん（元 CFO）、王さん（CVC）、佐藤さん（GP）', ri('ticket', 'SaaS Summit'), '11/13'],
+  ['伊藤 直子さんとの面談', '面談', 'goal', 'プラン', '製造業の販路を探している。商社の知り合いを紹介', av('伊', '伊藤 直子'), '11/12'],
+  ['採用の要件', '自由メモ', '', '', 'CFO 候補：上場準備の経験。社外からでもよい', ri('note', '関連なし'), '11/10'],
+  ['松井 遥さんとランチ', '面談', '', '', '起業家の会を毎月主催。紹介を頼めそう', av('松', '松井 遥'), '11/10'],
+  ['鈴木 大輔さん', '面談', 'plain', '音声由来', '名刺交換のみ。来月の勉強会でまた会える', av('鈴', '鈴木 大輔'), '11/08'],
+  ['投資家リスト', '自由メモ', '', '', '20 社。リード実績の多い順に並べ替える', ri('note', '関連なし'), '11/02'],
+];
+const mrow = ([t, kind, tk, tag, ex, rel, d], i, sel) => `<div class="crow ${i === sel ? 'on' : ''}"><div class="nm"><i class="nic">${I(kind === '面談' ? 'users' : 'note')}</i><div style="min-width:0"><b>${t}</b><span>${kind}</span></div></div><div class="pt">${tag ? `<span class="ptag ${tk}">${tag}</span>` : ''}<span class="mm">${ex}</span></div>${NS.meta(rel[0], rel[1], d)}<span class="act"><span class="btn3 xs">編集</span></span></div>`;
+const MEMO_LIST = (sel = 0) => `<div class="card listcard"><div class="thead"><span>メモ</span><span>内容</span><span>関連 · 更新</span><span></span></div><div class="lbody scroll">${QADD('メモを追加')}${MEMOS.map((m, i) => ({ 0: '<div class="tk3-grp">今週<span>2</span></div>', 2: '<div class="tk3-grp">先週<span>2</span></div>', 4: '<div class="tk3-grp">それ以前<span>44</span></div>' }[i] || '') + mrow(m, i, sel)).join('')}</div>${PAGER('1–10', 48)}</div>`;
+const MEMO_VIEW = `<div class="card"><div class="ch"><b>高橋さんとの面談</b><span class="sp"></span><span class="btn3 xs">${I('pen')}編集</span></div><div class="tk2-memo">
+  <div class="hd"><span>面談 · 11/27 更新</span></div>
+  <p><span class="tk2-at">@高橋 美咲</span>さんと 30 分。ARR 1億円がリードの目安とのこと。製造業 DX の案件は、ほかに 2 件見ている。リードを取るときは、先にほかの VC 1 社に声をかけるそう。次は <span class="tk2-at">@CFO Night Tokyo vol.18</span> で会えそう。</p>
+  <div class="lk"><span class="tk2-lc">${NS.av('高', '')}高橋 美咲</span><span class="tk2-lc">${I('ticket')}CFO Night Tokyo vol.18</span></div>
+  <div class="sw2"><div>プランの話せたに使う<span>VC パートナー · 3 問中 2 問 · +10点</span></div><span class="sw on"><i></i></span></div></div></div>`;
+const MEMO_USE = `<div class="card"><div class="ch"><b>メモでできること</b></div><div class="tk2-use">
+  ${[['users', '面談', '会った人と話したこと、約束したことを書く'], ['note', '自由メモ', '特定の人に限らないアイデアやリスト'], ['link', '人とイベントをつなぐ', '本文で @ を入力して選ぶと、メモから直接開けます'], ['flag', 'プランに数える', '連絡先が1人だけの面談は「話せた」として記録できます']].map(([i, b, s]) => `<div class="u">${I(i)}<div class="m"><b>${b}</b><span>${s}</span></div></div>`).join('')}</div></div>`;
+const MEMO = (o = {}) => PG('memo', TB.memo, GRID(MEMO_LIST(o.sel ?? 0), o.right ?? MEMO_VIEW + `<div class="card"><div class="ch"><b>このメモから</b></div><div class="tk2-pl"><i class="tk2-lt s">${I('task')}</i><b>高橋さんに DD 資料を送る</b><span class="sp"></span><em>今日</em></div><div class="tk2-pl"><i class="tk2-lt s">${I('flag')}</i><b>VC パートナー +10</b><span>確認待ち</span><span class="sp"></span><em>11/27</em></div></div>`), { ov: o.ov });
+
+/* ============ 画板 ============ */
+/* 入口审计 11-29：候补行选中后，卡头出选择条「話した / 面談を提案」（产品 PlanTypeDetailScreen selBar）= 面談を提案 抽屉的入口 */
+const TYPE_PAGE_SEL = (ov) => TYPE_PAGE(0, ov).replace('<span>推薦度順</span></div><div class="thead tk2-cd">', '<span>1 人を選択中</span><span class="btn3 xs">話した</span><span class="btn3 xs p">面談を提案</span></div><div class="thead tk2-cd">').replace('<span class="btn3 xs">候補にする</span></span></div>`).join', '<span class="btn3 xs">候補にする</span></span></div>`).join');
+const BOARDS = [
+  ['§', 'カレンダー'],
+  ['カレンダー · 月（多い）', '入口：Task › 页签「カレンダー」（默认月视图）。页签 カレンダー，默认月视图。格内一行一条（时刻 + 名），超 3 条收「ほか n件」；今天 = 主色实心圆，选中的 11/26 = 主色浅底，右栏显示那天的予定（CalendarAgendaRail）。数据：Orbit 个人予定 + 面談 + 参加予定活动 + Google（只读）。手法（11-29 夜）：图形锚点 = 右栏选中那天加 9:00–21:00 日程条（块色 = 种类，与月格圆点一致），一眼看出这天哪段满。',
+    PG('calendar', TB.cal('月'), GRID(CALCARD(CAL_MANY, { sel: '11-26' }), AG26 + NEXT('short')))],
+  ['カレンダー · 月（少ない）', '入口：同上（未连 Google 的新用户）。刚开始用、未连 Google：只有 Orbit 里的面談 / 活动 / 个人予定。选中今天，右栏当天 1 条。手法：图形锚点 = 当天日程条 + 当前时刻线。',
+    PG('calendar', TB.cal('月'), GRID(CALCARD(CAL_FEW, { sel: '11-29', top: `<div class="bnr" style="margin-bottom:12px">${I('calendar')}<span>Google カレンダーは未連携です</span><span class="sub">予定を読み取ります · 書き込むのは、あなたが確認した予定だけです</span><span class="sp"></span><span class="btn3 xs p">連携する</span></div>` }), AG(tl('pen', 'ピッチ資料の見直し', '個人 · 自分だけに表示', '14:00'), '11月29日（日）· 今日', `<div class="k"><b>1 件</b></div>` + STRIP([['pv', '14:00', '15:00']], '11:20')) + NEXT('short')))],
+  ['カレンダー · 月（空 · 新用户）', '入口：同上（一条予定都没有）。一条予定都没有：月格保留（结构不变），卡顶横幅给两个真实的下一步：Google と連携（推荐）/ 個人の予定を追加。右栏当天「この期間に予定はありません」。手法：空状态 = 空的日程条（有当前时刻线）+ 2 行淡色「サンプル」予定，看得出连上后会出现什么。',
+    PG('calendar', TB.cal('月'), GRID(CALCARD({}, { sel: '11-29', top: `<div class="bnr" style="margin-bottom:12px">${I('calendar')}<span>予定はまだありません</span><span class="sub">いつものカレンダーをつなぐと、空き時間に「次の一手」を入れられます</span><span class="sp"></span><span class="btn3 xs">個人の予定を追加</span><span class="btn3 xs p">Google と連携</span></div>` }), AG(`<div class="none">${I('info')}この期間に予定はありません</div><div class="tk3-smp"><span class="tg">サンプル</span>${tl('users', '高橋さんと面談', 'オンライン · 13:00–14:00', '13:00')}${tl('ticket', 'SaaS 交流会', '参加予定 · 渋谷', '19:00')}</div>`, '11月29日（日）· 今日', STRIP([], '11:20')) + NEXT('fresh')), { h: { n: 0, p: '完了 0 今週', pf: 1, c: '期限切れはありません' }, cnt: 0 })],
+  ['カレンダー · 一部読めない（Google 要再連携）', '入口：同上（Google 读取失败）。Google 读取失败：只画 Orbit 里的予定（Google 的定例 MTG 不显示），卡顶写明并给「連携する」；右栏同样提示。全部读取失败时同一位置换成「予定を読み込めませんでした · 再読み込み」。手法：日程条只画读得到的 3 条（Google 不画），与列表一致。',
+    PG('calendar', TB.cal('月'), GRID(CALCARD(CAL_PART, { sel: '11-26', top: `<div class="bnr warn" style="margin-bottom:12px">${I('alert')}<span>Google カレンダーを再連携してください</span><span class="sub">読み取れない予定を除いて表示しています</span><span class="sp"></span><span class="btn3 xs p">連携する</span></div>` }), AG(tl('users', '高橋 美咲さんと面談', 'オンライン · 13:00–14:00', '13:00') + tl('pen', '経理の締め', '個人 · 自分だけに表示', '15:00') + tl('ticket', '投資家ミートアップ', '参加予定 · 渋谷ストリーム', '19:00') + `<div class="tk2-s" style="padding-top:8px;border-top:1px solid var(--line)">Google カレンダーの予定は、再連携すると表示されます</div>`, '11月26日（木）', ST26P) + NEXT('short')))],
+  ['カレンダー · 週', '入口：カレンダー › 工具条分段「週」。11-29 午重做（用户：现有周视图丑）：7 列 + 右栏（今日の一手 / あなたの判断待ち，与月 / 日视图一致，11-29 用户定）；今天 = 日期主色实心圆 + 列浅底 + 当前时刻线；周末日期灰；块 = 白底细边 + 左 3px 种类条（面談 主色 / イベント 主色浅 / 個人 灰 / Google 空心），重叠并排；日程提案的候补 = 虚线框，确定后变实心',
+    PG('calendar', TB.cal('週'), GRID(WK, NEXT() + DEC()))],
+  ['カレンダー · 日', '入口：カレンダー › 工具条分段「日」。月 / 週 / 日 切到「日」：时间轴 8:00–21:00，事件块白底细边 + 左 3px 种类条；13:00 面談与 13:30 個人重叠 → 并排。右栏只放今日の一手（当天的予定已在主列，不重复）。手法：时间轴本身就是图形锚点，不再加。',
+    PG('calendar', TB.cal('日'), GRID(`<div class="card"><div class="ch"><b>11月30日（月）</b><span class="sp"></span>${LGD}</div>
+      <div class="tk2-dh"><span>終日</span><div><span class="tk2-ev tk2-evk">SaaS Summit 早割 締切</span></div></div>
+      <div class="tk2-day"><div class="tk2-hrs">${Array.from({ length: 13 }, (_, i) => `<span>${i + 8}:00</span>`).join('')}</div><div class="tk2-col" style="height:624px">
+        <div class="tk2-blk tk2-gg" style="top:96px;height:24px"><b>10:00 定例 MTG</b></div>
+        <div class="tk2-blk tk2-mt l" style="top:240px;height:48px"><b>王 浩然さんと面談</b><span>13:00–14:00 · オンライン</span></div>
+        <div class="tk2-blk r" style="top:264px;height:48px"><b>銀行の手続き</b><span>13:30–14:30 · 個人</span></div>
+        <div class="tk2-blk" style="top:384px;height:48px"><b>資料の最終確認</b><span>16:00–17:00 · 個人</span></div>
+        <div class="tk2-blk tk2-evk" style="top:528px;height:96px"><b>VC ピッチナイト</b><span>19:00–21:00 · 渋谷 · 参加予定</span></div>
+      </div></div></div>`, NEXT('short') + DEC()))],
+  ['カレンダー · 予定の詳細（Popover）', '入口：カレンダー › 月格里点一条予定（贴着该条上方弹出）。面談：时间 / 形式 / 相手 + 「面談の詳細を開く」（→ 面談の詳細，画在 設定稿 36）/「面談を動かす」（再提案候补）/「受信箱で開く」/「面談をキャンセル」；個人予定则是「予定を編集 / 予定を削除」；Google 予定只读。手法：Popover 顶部对象预览 = 日期方块 + 面談名 + 时刻，相手行带头像。',
+    PG('calendar', TB.cal('月'), GRID(CALCARD(CAL_MANY, { sel: '11-26', on: '11-26高橋さんと面談' }), AG26 + NEXT('short')), {
+      ov: `<div class="pop" data-align="left" data-side="top" style="width:300px"><div class="tk2-pd"><div class="tk3-pdh"><i class="tk2-dt"><small>11月</small><b>26</b></i><div><b>高橋 美咲さんと面談</b><span>（木）13:00–14:00</span></div></div><span>${I('video')}オンライン · 会議リンクあり</span><span>${NS.av('高', '')}高橋 美咲 · Sora Ventures</span><div class="tk2-s">面談の変更は候補時間を再提案します。元の予定は合意まで変わりません。</div></div><div class="sep"></div><div class="mi">${I('calendar')}面談の詳細を開く</div><div class="mi">${I('refresh')}面談を動かす</div><div class="mi">${I('msg')}受信箱で開く</div><div class="sep"></div><div class="mi dng">${I('x')}面談をキャンセル</div></div>` })],
+  ['カレンダー · 予定を追加（重複あり）', '入口：カレンダー › 右栏「＋ 予定を追加」/ 双击日期格。右栏「＋ 予定を追加」或双击日期格 → Modal M。时间与已有面談重叠时，顶部横幅说明重叠的是哪条，主按钮变为「このまま保存」；个人予定只在 Orbit，不写外部日历。手法：弹窗顶部对象预览 = 那天的日程条，新予定画虚线框，重叠一眼可见。',
+    PG('calendar', TB.cal('月'), GRID(CALCARD(CAL_MANY, { sel: '11-26' }), AG26 + NEXT('short')), {
+      ov: MDL('', '予定を追加', '個人の予定 · 自分だけに表示', `
+        <div class="tk3-obj"><i class="tk2-dt"><small>11月</small><b>30</b></i><div class="m tk3-ag"><div class="k"><b>この日の予定</b><span>点線 = いま追加する予定</span></div>${STRIP([['gg', '10:00', '10:30'], ['mt', '13:00', '14:00'], ['nw', '13:30', '14:30']])}</div><span></span></div>
+        <div class="bnr warn">${I('alert')}<span>この予定と時間が重なっています</span><span class="sub">13:00–14:00 王 浩然さんと面談</span></div>
+        <div class="fld"><label>予定のタイトル</label><div class="inp focus">銀行の手続き</div></div>
+        <div class="frow"><div class="fld"><label>開始日</label><div class="sel">${I('calendar')}11月30日（月）${I('down')}</div></div><div class="fld"><label>開始時刻</label><div class="sel">${I('clock')}13:30${I('down')}</div></div></div>
+        <div class="frow"><div class="fld"><label>終了日</label><div class="sel">${I('calendar')}11月30日（月）${I('down')}</div></div><div class="fld"><label>終了時刻</label><div class="sel">${I('clock')}14:30${I('down')}</div></div></div>
+        <div class="fld"><label>場所</label><div class="inp ph">${I('pin')}場所（任意）</div></div>
+        <div class="frow"><div class="fld"><label>リマインダー</label><div class="sel">15分前${I('down')}</div></div><div class="fld"><label>繰り返し</label><div class="sel">しない${I('down')}</div></div></div>
+        <div class="tk2-s">未取得の期間や予定との重複は確認できません。</div>`,
+        FN('lock', '外部カレンダーには書き込みません') + `<span class="btn3">キャンセル</span><span class="btn3 p">このまま保存</span>`) })],
+
+  ['§', 'To-do · 浮层与状态'],
+  ['下書き（右側ドロワー）', '入口：To-do › 右栏 今日の一手「下書きを開く」。今日の一手「下書きを開く」→ 右侧抽屉 560。只有 下書きを保存 / コピー / メールアプリで開く，永不代发；语调可切、可「書き直す」（AI）。正文下常驻「送信はしません」。手法：抽屉顶部对象预览 = 收件人头像 + 名字 + 前回の面談（标题下不再重复任务名）。',
+    TODO({ ov: DRW('w', 'メールの下書き', '今日の一手から', `
+      ${OBJ(NS.av('伊', 'm'), '伊藤 直子', '3 日前の面談 · 「製造業の販路を探している」', '<span class="ptag offer">お礼</span>')}
+      <div class="fld"><label>宛先</label><div class="inp">naoko.ito@example.co.jp</div></div>
+      <div class="fld"><label>件名</label><div class="inp">先日はありがとうございました</div></div>
+      <div class="fld"><label>本文</label><div class="tarea tk2-tall focus"><div>伊藤さん<br><br>先日は面談のお時間をいただき、ありがとうございました。<br>お話にあった製造業の販路について、商社で調達を担当している知人をご紹介できるかもしれません。<br>来週、15分ほどオンラインでお話しできればうれしいです。<br><br>ミライ在庫株式会社　山田</div></div></div>
+      <div class="fld"><label>語調</label><div class="tk2-row"><span class="seg3"><span class="on">丁寧</span><span>親しみ</span></span><span class="btn3">${I('sparkle')}書き直す</span></div></div>
+      <div class="tk2-s" style="display:flex;align-items:center;gap:5px">${I('lock')}送信はしません · 送信はあなたが行います</div>`,
+      `<span class="sp"></span><span class="btn3">下書きを保存</span><span class="btn3">${I('check')}コピー</span><span class="btn3 p">${I('mail')}メールアプリで開く</span>`) })],
+  ['下書き · AI 利用不可', '入口：同上（AI 不可用时）。AI（日语草稿）暂不可用时：抽屉照常开，顶部横幅说明；语调 / 書き直す 置灰；正文给基本模板，复制与「メールアプリで開く」照常。手法：同上，对象预览在横幅之上。',
+    TODO({ ov: DRW('w', 'メールの下書き', '今日の一手から', `
+      ${OBJ(NS.av('伊', 'm'), '伊藤 直子', '3 日前の面談 · 「製造業の販路を探している」', '<span class="ptag offer">お礼</span>')}
+      <div class="bnr warn">${I('alert')}<span>日本語の AI 下書きはまだ使えません。手動で編集できます。</span></div>
+      <div class="fld"><label>宛先</label><div class="inp">naoko.ito@example.co.jp</div></div>
+      <div class="fld"><label>件名</label><div class="inp">先日はありがとうございました</div></div>
+      <div class="fld"><label>本文</label><div class="tarea tk2-tall"><div>伊藤さん<br><br>先日はありがとうございました。<br><br>ミライ在庫株式会社　山田</div></div><div class="hint">情報が少ないため、基本の書き出しにしています。</div></div>
+      <div class="fld"><label>語調</label><div class="tk2-row tk2-dis"><span class="seg3"><span class="on">丁寧</span><span>親しみ</span></span><span class="btn3">${I('sparkle')}書き直す</span></div></div>
+      <div class="tk2-s" style="display:flex;align-items:center;gap:5px">${I('lock')}送信はしません · 送信はあなたが行います</div>`,
+      `<span class="sp"></span><span class="btn3">下書きを保存</span><span class="btn3">${I('check')}コピー</span><span class="btn3 p">${I('mail')}メールアプリで開く</span>`) })],
+  ['送りましたか？（戻ってきたら）', '入口：下書き「メールアプリで開く」后回到 Orbit（自动）。从邮件 App 回到 Orbit：今日の一手 卡原地换成轻确认（不弹窗）。「はい、送った」→ 记入やりとり + 这条完成；「まだ」→ 恢复原卡。24 小时没回答自动收起。手法：卡内加被确认对象的小预览（件名 + 宛先）。',
+    TODO({ next: 'sent' })],
+  ['行にホバー → 完了 → ひとこと（Popover）', '入口：To-do › 行悬停「完了」（Popover 贴着该按钮下方）。悬停行出「完了」，点了 → 勾变实心、行上弹出 Popover「ひとこと（任意）」：写一句就记到那个人的やりとり；可跳过。不弹 Modal、不打断。手法：Popover 顶部对象预览 = 记录对象的头像 + 名字 + 「完了にしました」。',
+    TODO({ hv: 0, ov: `<div class="pop"><div class="tk2-pf">${OBJ(NS.av('山', 'm'), '山本 彩', 'Sora Ventures', `${I('check')}完了にしました`, 1)}<div class="fld"><label>ひとこと（任意）</label><div class="inp focus ph">例：最新版を送った。来週返事をもらう</div><div class="hint">山本 彩さんのやりとりに記録されます</div></div><div class="tk2-pa"><span class="btn3 xs">スキップ</span><span class="btn3 xs p">記録する</span></div></div></div>` })],
+  ['Toast（完了 + 元に戻す）', '入口：ひとこと「記録する / スキップ」后自动出现。记录后行从列表消失（期限超過 1 → 0），主区底部中央 Toast「完了にしました」+ 文字动作「元に戻す」，5 秒后自动消失。手法：Toast 是瞬时提示，保持简单不加预览。',
+    TODO({ rows: TASKS.slice(1), range: '1–9', total: 11, cnt: 4, h: { n: 3, p: '<em class="ar">↑</em> 6 完了 今週', c: '期限切れはありません · 今日中 1 件' }, ov: `<div class="tst">${I('check')}完了にしました · ひとことを山本 彩さんのやりとりに記録<span class="ta2">元に戻す</span></div>` })],
+  ['タスクの詳細（右側ドロワー）', '入口：To-do › 点行标题。点行标题 → 右侧抽屉 480：期限 / 時刻 / リマインダー / 関連 / 元になったメモ / 履歴。底部 删除（左）· 編集する · 完了（推荐）。手法：抽屉顶部对象预览 = 关联人头像 + 名字 + 公司 + 种类 Tag（原「関連」行并入预览，不重复）。',
+    TODO({ ov: DRW('', '山本 彩さんに資料を再送', '人脈のフォロー', `
+      ${OBJ(NS.av('山', 'm'), '山本 彩', 'Sora Ventures', '<span class="ptag todo">約束</span>')}
+      <div><div class="tk2-kv"><span>期限</span><div>11月20日（金）<em>期限超過</em></div><span class="btn3 xs">編集</span></div>
+      <div class="tk2-kv"><span>時刻</span><div>指定なし</div><span></span></div>
+      <div class="tk2-kv"><span>リマインダー</span><div>設定なし</div><span class="btn3 xs">設定する</span></div>
+      <div class="tk2-kv"><span>イベント</span><div>Japan SaaS Summit 2026 秋</div><span></span></div></div>
+      <div class="fld"><label>メモ</label><div class="tarea">DD 資料の最新版を送ると伝えた。財務モデルの前提（解約率 1.2%）も添える。</div></div>
+      <div class="sect">元になったメモ</div>${tl('note', '山本 彩さん · DD 資料', '最新版を来週までに送る約束。財務モデルの前提も', '11/18')}
+      <div class="sect">履歴</div>${tl('plus', '作成', '面談メモから', '11/18')}${tl('clock', '日付を変更', '11/19 → 11/20', '11/19')}
+      `,
+      `<span class="btn3">${I('trash')}タスクを削除</span><span class="sp"></span><span class="btn3">編集する</span><span class="btn3 p">${I('check')}完了</span>`) })],
+  ['削除の確認（ConfirmDialog）', '入口：タスクの詳細 抽屉 ›「タスクを削除」。抽屉「タスクを削除」→ 居中 Modal S。写清后果：メモとやりとりは残ります。手法：确认弹窗只加对象预览（要删的那条任务）。',
+    TODO({ ov: MDL('s', 'このタスクを削除しますか？', '', `${OBJ(NS.av('山', 'm'), '山本 彩さんに資料を再送', '人脈のフォロー · 期限 11/20', '<span class="ptag todo">約束</span>')}<p class="tk2-p">メモとやりとりは残ります。</p>`, `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p dng">削除する</span>`) })],
+  ['期限超過をまとめて明日へ（ConfirmDialog）', '入口：Task › 页头上下文行「1 件 期限超過」旁 XS「まとめて明日へ（1件）」（只在有期限超過时出现）。页头「1 件 期限超過」旁的 XS「まとめて明日へ」→ Modal S。说明已延期过的也会再延期。手法：确认弹窗对象预览 = 那条任务 + 「11/20 → 11/30」日期变化。',
+    TODO({ h: { cx: `<span class="btn3 xs">まとめて明日へ（1件）</span>` }, ov: MDL('s', '期限超過のタスクを明日へ', '', `${OBJ(NS.av('山', 'm'), '山本 彩さんに資料を再送', '人脈のフォロー', '<span class="tk3-arr">11/20 → <b>11/30</b></span>')}<p class="tk2-p">このページの期限超過 1件を変更します。すでに延期したタスクも再び延期されます。</p>`, `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">明日へ変更</span>`) })],
+  ['フォロー完了（Modal L · 2 列）', '入口：To-do ›「人脈のフォロー」类行的「完了」。「人脈のフォロー」行点完了 → 两列：左 今回やったこと（方式 + ひとこと，メモ单独保存）/ 右 次のステップ（続ける / 推進中へ / 定期フォロー / アーカイブ）。选定期フォロー → 建下一条任务。手法：弹窗顶部对象预览 = 相手头像 + 任务 + 约定内容 + 期限。',
+    TODO({ ov: MDL('l', 'フォローを完了', '', `${OBJ(NS.av('山', 'm'), '山本 彩さんに資料を再送', 'Sora Ventures · DD 資料の最新版を送ると伝えた', '<span class="ptag todo">約束</span><span>期限 11/20</span>')}<div class="tk2-2c">
+      <div><div class="sect">今回やったこと</div><div class="tk2-chips"><span class="tk2-chip on">${I('mail')}メール</span><span class="tk2-chip">${I('phone')}電話</span><span class="tk2-chip">${I('users')}会った</span><span class="tk2-chip">${I('msg')}メッセージ</span></div>
+        <div class="fld"><label>ひとこと（任意）</label><div class="tarea">最新版と財務モデルの前提を送付。来週中に返事をもらう約束。</div><div class="hint">メモは自分だけに表示されます。会話の有無は未確認として記録します。</div></div>
+        <div class="tk2-pa"><span class="btn3 xs">メモを保存</span></div></div>
+      <div><div class="sect">次のステップ</div><div class="tk2-ocs">
+        <div class="ocard">${I('refresh')}<div><b>続ける</b><span>いまのフォローを続けます</span></div></div>
+        <div class="ocard">${I('target')}<div><b>推進中へ</b><span>目標を保存して推進中にします。次のタスクは作成しません。</span></div></div>
+        <div class="ocard on">${I('calendar')}<div><b>定期フォロー</b><span>次回のタスクを1件作ります。自動では繰り返しません。</span></div></div>
+        <div class="ocard">${I('inbox')}<div><b>アーカイブ</b><span>ほかの未完了フォローも終了し、関係をアーカイブします。</span></div></div></div>
+        <div class="fld"><label>次のタスク</label><div class="inp">山本さんに DD の進み具合を確認</div></div>
+        <div class="fld"><label>次回の日付</label><div class="tk2-chips"><span class="tk2-chip">3日後</span><span class="tk2-chip on">1週間後</span><span class="tk2-chip">2週間後</span></div></div></div></div>`,
+      FN('info', 'メモとフォローの完了は別々に保存します') + `<span class="btn3">あとで決める</span><span class="btn3 p">完了して次へ</span>`) })],
+  ['日程提案 ①（候補を選ぶ）', '入口：To-do ›「王 浩然さんと面談の日程を決める」行（日程类任务）的「完了」/ 行标题。「王 浩然さんと面談の日程を決める」→ Modal L 三步。候补格：白 = 可选、斜线 = 已有予定、浅灰 = 空闲时间外、主色 = 已选；默认从空闲里选好最近 3 个。手法：弹窗顶部对象预览 = 相手头像 + 公司 + Orbit 用户 Tag；候補格本身是图形锚点。',
+    TODO({ ov: MDL('l', '面談の日程提案', '候補を 3〜5 件選びます', `
+      ${OBJ(NS.av('王', 'm'), '王 浩然', '東亜テック CVC · 交換リクエストを承認済み', '<span class="ptag goal">Orbit</span>')}
+      <div class="stp"><span class="st cur"><i>1</i>候補を選ぶ</span><span class="ln"></span><span class="st"><i>2</i>形式と場所</span><span class="ln"></span><span class="st"><i>3</i>送る前の確認</span></div>
+      <div class="tk2-row"><span class="tk2-s">あなたの空き時間：平日 10:00–18:00 · 4時間前まで</span><a class="tk2-go">変更${I('right')}</a><span class="sp"></span><span class="tk2-s">所要時間</span><span class="tk2-chips"><span class="tk2-chip">15分</span><span class="tk2-chip on">30分</span><span class="tk2-chip">60分</span></span></div>
+      <div class="tk2-pk"><span></span>${['12/1（火）', '12/2（水）', '12/3（木）', '12/4（金）', '12/7（月）'].map((d) => `<span>${d}</span>`).join('')}
+        ${Array.from({ length: 16 }, (_, r) => { const h = 10 + Math.floor(r / 2), half = r % 2; const lab = half ? '' : h + ':00'; const cell = (c) => { const k = `${c}-${r}`; if (r === 4 || r === 5) return 'o'; if (['0-6', '0-7', '0-8', '0-9', '1-12', '1-13', '3-10', '3-11', '4-0', '4-1'].includes(k)) return 'b'; if (['1-0', '2-8', '3-2'].includes(k)) return 'p'; return ''; }; return `<span class="t">${lab}</span>` + [0, 1, 2, 3, 4].map((c) => `<i class="${cell(c)}"></i>`).join(''); }).join('')}</div>
+      <div class="tk2-row"><span class="tk2-pkl"><span><i></i>選べる</span><span><i class="b"></i>予定あり</span><span><i class="o"></i>空き時間外</span><span><i class="p"></i>選択中</span></span><span class="sp"></span><span class="tk2-s">空き時間から直近 3 件を選んであります</span></div>`,
+      FN('calendar', '送る時間 3 件 · 各 30 分') + `<span class="btn3">キャンセル</span><span class="btn3 p">次へ</span>`) })],
+  ['日程提案 ③（送る前の確認）', '入口：日程提案 ① ›「次へ」（② 略）。第三步只读确认：相手 / 形式 / 会議リンク / 候補。对方用 Orbit → 提案到对方受信箱（日程提案卡）；会议链接自己贴，不自动生成。日时在对方选定后才确定。手法：相手从只读行提到顶部对象预览（不重复）。',
+    TODO({ ov: MDL('l', '面談の日程提案', '', `
+      ${OBJ(NS.av('王', 'm'), '王 浩然', '東亜テック CVC · 交換リクエストを承認済み', '<span class="ptag goal">Orbit</span>')}
+      <div class="stp"><span class="st done"><i>${I('check')}</i>候補を選ぶ</span><span class="ln"></span><span class="st done"><i>${I('check')}</i>形式と場所</span><span class="ln"></span><span class="st cur"><i>3</i>送る前の確認</span></div>
+      <div><div class="tk2-kv"><span>形式</span><div>オンライン · 30分</div><span class="btn3 xs">変更</span></div>
+      <div class="tk2-kv"><span>会議リンク</span><div>https://meet.google.com/abc-defg-hij</div><span class="btn3 xs">変更</span></div>
+      <div class="tk2-kv"><span>候補</span><div><span class="tk2-chips"><span class="tk2-chip">12/2（水）10:00–10:30</span><span class="tk2-chip">12/3（木）14:00–14:30</span><span class="tk2-chip">12/4（金）11:00–11:30</span></span></div><span class="btn3 xs">変更</span></div></div>
+      <div class="bnr">${I('info')}<span>候補を提案します。日時は相手の合意後に確定します。</span><span class="sub">王さんの受信箱に日程の提案が届きます</span></div>
+      <div class="tk2-s">会議リンクは自分で発行して貼り付けます。自動では作成しません。</div>`,
+      FN('lock', '合意するまで、予定は入りません') + `<span class="btn3">戻る</span><span class="btn3 p">提案を保存</span>`) })],
+  ['To-do · 空（新用户 0 件）', '入口：Task › 页签「To-do」（0 件）。一条任务都没有：列表卡里 QuickAdd + 3 行淡色「サンプル」任务（让人一眼看懂任务长什么样、从哪来）+ 一句说明；不放快捷入口（左导航和页签就是入口，一个功能一个入口）。右栏 今日の一手 = 扫第一张名片，判断待ち 一行。对标 Linear / Things 的空列表示例行',
+    PG('todo', TB.todo, GRID(`<div class="card listcard"><div class="lbody">${QADD()}
+      ${[['高橋さんにお礼メールを送る', '名刺を登録したあとに', 'お礼', 'plain'], ['SaaS Summit の参加登録', 'イベントを評価したあとに', '申込', 'plain'], ['渡辺さんと定期フォロー', '面談メモから', 'プラン', 'goal']].map(([t, f, g, k]) => `<div class="tk2-gh"><span class="ck"></span><div class="m"><b>${t}</b><span>${f}</span></div><span class="ptag ${k}">${g}</span><span class="sm">サンプル</span></div>`).join('')}</div>
+      <p class="tk2-ghn">${I('info')}名刺の登録・面談メモ・イベントから「次にやること」が届きます。追加するかどうかは、毎回あなたが決めます。</p></div>`,
+      NEXT('fresh') + DEC(1)),
+      { h: { n: 0, p: '完了 0 今週', pf: 1, c: '期限切れはありません' }, cnt: 0 })],
+  ['To-do · 読み込み失敗（一部）', '入口：同上（读取失败）。列表读取失败：列表卡里红色横幅 + 再読み込み，下面骨架保持卡高；今日の一手 也读不到 → 一行说明；判断待ち 读到了照常显示。页头数字未知 → 「—」，上下文写「件数は確認できた情報のみです」。手法：出错保持简单（横幅 + 同形骨架），不加装饰。',
+    PG('todo', TB.todo, GRID(`<div class="card listcard"><div class="bnr bad">${I('alert')}<span>To-do を読み込めませんでした</span><span class="sub">入力や記録は失われていません</span><span class="sp"></span><span class="btn3 xs p">${I('refresh')}再読み込み</span></div>
+      ${[0, 1, 2, 3, 4].map(() => `<div class="tk2-bn"><span class="bone c"></span><div><span class="bone t"></span><span class="bone" style="width:62%"></span></div><span class="bone" style="width:90px"></span></div>`).join('')}</div>`, NEXT('none') + DEC()),
+      { h: { n: '–', p: '完了 – 今週', pf: 1, c: '件数は確認できた情報のみです。' }, cnt: '–' })],
+
+  ['§', 'プラン'],
+  ['プラン · 目標なし', '入口：Task › 页签「プラン」（还没有目标）。还没有目标：主列一块空状态（一句 + 目標を決める）+ 示例「人物类型会具体到什么程度」（产品 sampleTitle 文案）；右栏「このあとの流れ」与次数上限。入口唯一：这里的按钮（工具条不出目标切换）。手法：空状态 = 真实下一步按钮 + 淡色「サンプル」进み具合（分数 + 分段进度条），确定后长什么样一眼可见。',
+    PG('plan', '', GRID(`<div class="card"><div class="tk2-emp"><div class="none2">${I('target')}<b>目標はまだありません</b><span>達成したいことを決めると、ここで計画として進められます。期限は決めず、話すべき人のタイプと配点で進み具合を見ます。</span><span class="btn3 p">目標を決める</span></div></div>
+        <div class="tk3-smpw"><div class="k">確定すると、ここに進み具合が出ます</div><div class="tk3-smp"><span class="tg">サンプル</span><div class="tk2-p2"><div class="tk2-score"><b class="num">52</b><span>/ 100 点</span></div><div class="m"><b>Step 2 / 3 · 投資家と会う</b><span>完了の目安：リード候補 2 社と条件の話ができた</span></div></div><div class="tk2-sbar"><i class="k" style="width:20%"></i><i style="width:32%"></i></div></div></div></div>
+      <div class="card"><div class="ch"><b>人物タイプは、こう具体的になります</b><span class="sp"></span><span>例 · 資金調達</span></div>
+        ${[['A', 'シリーズA のリードを取れる VC のパートナー', '人脈の候補 · 会える活動 · 紹介ルート'], ['B', '自分で事業を売却し、いまは同じ分野の創業者に出資しているエンジェル', '人脈の候補 · 会える活動'], ['C', '製造業 DX に出資している、事業会社 CVC の投資担当', '人脈の候補 · 紹介ルート']].map(([l, t, s]) => `<div class="tk2-act"><i class="tk2-lt">${l}</i><div class="m"><b>${t}</b><span>${s}</span></div></div>`).join('')}
+        <div class="tk2-s" style="padding-top:10px;border-top:1px solid var(--line)">肩書きではなく「役割 × 状況」で示します · 話した人のタイプで加点 · 満点 100 · 上限なし</div></div>`,
+      `<div class="card"><div class="ch"><b>このあとの流れ</b><span class="sp"></span><span>回数の上限つき</span></div>
+        ${[['背景の確認', 'わたし · チーム · 目的を AI がまとめて下書き → 順に確認'], ['質問 5つまで', '背景でわからないことだけ、一度に聞きます'], ['AI の初版', 'ステップ · 話すべき人のタイプ · 業界の現状'], ['AI 修正 3回まで', '変更点だけを表示 · 変更なしも 1回'], ['人数と配点を調整', '合計 100 にして確定']].map(([b, s], i) => `<div class="tk2-q"><i>${i + 1}</i><div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div>
+      <div class="card"><div class="ch"><b>今月の上限</b></div><div class="tk2-li"><span>${I('target')}新しい目標：今月あと 1 件</span><span>${I('layers')}同時に進められる目標は 2 つまでです。</span></div></div>`), { h: {} })],
+  ['プラン · 確定した直後（少ない）', '入口：④ 初版「確定」后自动进入（页签「プラン」）。刚确定：分数 0、名额全空；人脈里还没有合适的人 → 「まずはこの 3 件から」先给活动与紹介ルート，并写明「下の知り合いたい人から始めましょう」；右栏三张都是一行空状态 + スコアのしくみ。手法：右栏与進行中统一为「あなたの判断待ち」，空时放 1 行淡色サンプル（面談メモ +10 点）；名额点与进度条是图形锚点。',
+    PLAN({ fresh: 1 })],
+  ['プラン · 進行中（多い）', '入口：Task › 页签「プラン」。11-29 午减负：进み具合 = 一个分数 + 一行 Step + 一条进度条（加点の履歴 › 去别处看）→ 先做的 3 件（每件一个 XS，准备内容在抽屉里）→ 知り合いたい人。右栏只剩一张「あなたの判断待ち」（候补 / 加点 / 完了 三种都在这里，XS 按钮）',
+    PLAN()],
+  ['連絡の準備 · 抽屉 560', '入口：プラン「まずはこの 3 件から」行内 XS「連絡の準備」→ 右侧抽屉（不在列表里展开，避免主页变乱）：资料行 + 切り口 + 書き出しの下書き（下线 = 出处）；脚 = 一言書く / 作り直す / コピー（推荐）',
+    PLAN({ ov: `<div class="ovl right"><div class="drw w"><div class="mh"><div class="t"><b>連絡の準備</b><span>高橋 美咲 · Sora Ventures パートナー</span></div><span class="ib3 xs">${I('x')}</span></div><div class="mb"><div class="att tk2-prep tk2-indr"><div class="ab">${PREP.split('<div class="ab">')[1].split('<div class="af">')[0].replace(/<\/div>\s*$/, '')}</div></div></div><div class="mf">${PREP.split('<div class="af">')[1].replace(/<\/div><\/div>\s*$/, '')}</div></div></div>` })],
+  ['目標の切替（Popover）', '入口：プラン › 页签行右侧「目標 1 / 2：… ▾」（贴着它左缘弹出）。菜单：進めている目標（2 个，带分数）/ 完了した目標 / 以前のプラン；当前目标的操作 目標を編集 · 方案を見直す · 目標を達成した（11-29 入口审计补：产品 PlanOverview 页头两个按钮，新风格页头不放东西，收进这里）；目標を追加（上限 2 个时灰掉并写原因）。手法：进行中的两个目标各带迷你进度条（分数画出来）。',
+    PLAN({ anc: 1, ov: `<div class="pop" style="width:300px"><div class="mlab">進めている目標</div><div class="mi on">${I('flag')}シリーズA の資金調達${PB(52, 1)}<em>スコア 52</em></div><div class="mi">${I('flag')}製造業の販路開拓${PB(18, 1)}<em>スコア 18</em></div><div class="sep"></div><div class="mlab">完了した目標</div><div class="mi">${I('check')}エンジェルラウンド<em>達成 · 78</em></div><div class="mi">${I('layers')}以前のプラン<em>閲覧のみ</em></div><div class="sep"></div><div class="mlab">シリーズA の資金調達</div><div class="mi">${I('pen')}目標を編集</div><div class="mi">${I('refresh')}方案を見直す<em>今月あと 2 回</em></div><div class="mi">${I('flag')}目標を達成した</div><div class="sep"></div><div class="mi tk2-dis">${I('plus')}目標を追加<em>2 / 2</em></div><div class="mlab">いまの目標を達成にすると、新しい目標を追加できます。</div></div>` })],
+  ['目標を編集（Modal M）', '入口：プラン ›「目標 … ▾」菜单 ›「目標を編集」。菜单「目標を編集」→ 改目标文 / 类型 / 金额 / 重点。目标变了 → 横幅建议作り直し（会用 1 次，写明剩几次，已得分与记录保留）；也可「目標だけ保存」。手法：弹窗顶部对象预览 = 目标 + 当前 Step + 分数迷你条。',
+    PLAN({ ov: MDL('', '目標を編集', '', `
+      ${OBJ(`<i class="tk2-lt">${I('flag')}</i>`, 'シリーズA の資金調達', 'Step 2 / 3 · 投資家と会う', `${PB(52)}<b class="num">52</b><span>/ 100 点</span>`)}
+      <div class="fld"><label>目標 <span class="mk2 chg">${I('refresh')}変更</span></label><div class="inp focus">シリーズA で 5 億円を調達する</div><div class="hint">3 億円 → 5 億円</div></div>
+      <div class="frow"><div class="fld"><label>目標タイプ</label><div class="sel">資金調達${I('down')}</div></div><div class="fld"><label>金額</label><div class="inp">5 億円</div></div></div>
+      <div class="fld"><label>ひとこと（重点）</label><div class="inp ph">例：海外 VC も並行で当たりたい</div></div>
+      <div class="tk2-s">期限は設定しません · 話すべき人とスコアで進み具合を見ます</div>
+      <div class="bnr">${I('refresh')}<span>金額の変更で、方案の作り直しをおすすめします</span><span class="sub">獲得済みの点・面談の記録・スキップはそのまま残ります</span></div>`,
+      FN('layers', '作り直しを 1回使います（あと 2 → 1 回）') + `<span class="btn3">目標だけ保存</span><span class="btn3 p">保存して作り直す</span>`) })],
+  ['方案を見直す（Modal M · 入口）', '入口：プラン ›「目標 … ▾」菜单 ›「方案を見直す」（产品 reviewButton；11-29 减负后進み具合卡里已没有这颗按钮，入口改到菜单）。先说明会发生什么、用几次（今月あと 2 回，格子显示），打开不扣次数；确认后去 iOrbit 做见直し。手法：弹窗顶部对象预览 = 目标 + 前回の確定から 8週間 + 分数迷你条。',
+    PLAN({ ov: MDL('', '方案を見直しますか？', '', `
+      ${OBJ(`<i class="tk2-lt">${I('flag')}</i>`, 'シリーズA の資金調達', '前回の確定（10/02）から 8週間', `${PB(52)}<b class="num">52</b><span>/ 100 点</span>`)}
+      <p class="tk2-p">iOrbit で前提を確かめ、AI がステップ・人物タイプ・配点の修正案を出します。獲得済みの点は失われません。</p>
+      <div class="tk2-kv"><span>今月の見直し</span><div><span class="tk2-qc"><i class="u"></i><i></i><i></i><span>今月あと 2 回</span></span></div><span></span></div>
+      <div class="sect">今回参考にするデータ</div>
+      <div class="tk2-chips"><span class="tk2-chip">${I('users')}話した人 4人</span><span class="tk2-chip">${I('ticket')}イベント 1回</span><span class="tk2-chip">${I('check')}Step 完了 1</span></div>
+      <div class="tk2-s">前提を送るたびに 1回（変更がなくても 1回）· 見直すたびに手動編集 1回 · 毎月1日に 3回へ戻ります · 最初のプラン作成は回数に含みません</div>`,
+      FN('info', '開くだけでは回数を使いません') + `<span class="btn3">キャンセル</span><span class="btn3 p">${I('sparkle')}iOrbit で見直す</span>`) })],
+  ['見直しを使い切った（Modal S）', '入口：同上，本月 3 次都用完时。Modal S：几号恢复、还能做什么（记录 / 加点 / 跳过 / 提问照常、分数照涨），给真实的下一步「手動で編集」。手法：确认弹窗对象预览 = 見直し 3 格全满 + 何时恢复。',
+    PLAN({ ov: MDL('s', '今月の見直しは使い切りました', '', `${OBJ(`<i class="tk2-lt">${I('refresh')}</i>`, '方案の見直し', '12月1日に戻ります（あと 2日）', `<span class="tk2-qc"><i class="u"></i><i class="u"></i><i class="u"></i></span><b class="num">3</b><span>/ 3 回</span>`)}
+      <div class="tk2-li"><span>${I('check')}面談の記録・加点・スキップ、iOrbit への質問は、これまでどおり使えます。</span><span>${I('check')}獲得済みの点も、そのまま増え続けます。</span><span>${I('pen')}手動編集で自分で直すか、来月 1日を待ちます。</span></div>`,
+      `<span class="sp"></span><span class="btn3">手動で編集</span><span class="btn3 p">プランに戻る</span>`) })],
+  ['目標を達成した（ConfirmDialog）', '入口：プラン ›「目標 … ▾」菜单 ›「目標を達成した」（产品 achieveButton）。Modal S：用当前分数确定、之后不再加分、随时可回看。手法：确认弹窗对象预览 = 分数小环 + 目标名 + 话した人。',
+    PLAN({ ov: MDL('s', '目標を達成として記録しますか？', '', `${OBJ('<span class="tk3-ring s" style="--p:82"><b class="num">82</b></span>', 'シリーズA の資金調達', '話した人 7人 · 9/01 開始')}<p class="tk2-p">スコア 82 で確定し、このプランを完了にします。達成にすると点数はこれ以上増えません。完了したプランはいつでも見返せます。</p>`, `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">達成を記録</span>`) })],
+  ['達成 → 次の目標', '入口：目標を達成した ›「達成を記録」后。达成后进二级页：分数 / 话した人 / イベント + いちばん効いたこと；下一目标从记录给 2 个候选或自己写，选之前什么都不创建。手法：对象页头卡 = 分数环 72 + 目标名 22 + 「達成」Tag + 关键数字（話した人 / イベント / スキップした分野）；右栏只列以前达成的目标（本目标不再重复）。',
+    SUB3('task', 'プラン', HD3('<span class="tk3-ring" style="--p:82"><b class="num">82</b></span>', 'シリーズA の資金調達', '<span class="ptag goal">達成</span>', '9/01 開始 · 11/29 達成 · スコアはこれ以上増えません', '',
+        [['話した人', '7<small>人</small>'], ['イベント', '2<small>回</small>'], ['スキップした分野', '1<small>· エンジェル投資家</small>']]),
+      GRID(`<div class="card"><div class="ch"><b>いちばん効いたこと</b></div><p class="tk2-p">高橋 美咲さん（VC パートナー）との 2 回目の面談。リードの条件を先に聞けたことで、ほかの 4 社との話が早く進みました。</p></div>
+        <div class="card"><div class="ch"><b>次の目標</b><span class="sp"></span><span>選ぶまで作成されません</span></div><p class="tk2-s">これまでの記録から、次の目標の候補を出せます。</p>
+          <div class="tk2-ocs" style="margin-top:10px"><div class="ocard on">${I('users')}<div><b>CFO を採用する</b><span>シリーズA 後の資本政策 · 人脈に CFO 経験者 1 人</span></div></div><div class="ocard">${I('building')}<div><b>製造業の販路を 3 社つくる</b><span>伊藤さん・王さんとの面談メモから</span></div></div><div class="ocard">${I('pen')}<div><b>自分で決める</b><span>目標を一言で入力</span></div></div></div>
+          <div class="tk2-pa" style="margin-top:12px"><span class="nt">${I('info')}期限は決めません · 初版を確認してから開始</span><span class="btn3">プランに戻る</span><span class="btn3 p">この目標で具体化する</span></div></div>`,
+      `<div class="card"><div class="ch"><b>以前に達成した目標</b></div><div class="tk2-pl"><i class="tk2-lt s">${I('check')}</i><b>エンジェルラウンド</b><span class="sp"></span><em>78 · 6/12</em></div></div>
+       <div class="card"><div class="ch"><b>同時に進められる目標</b></div><div class="tk2-li"><span>${I('flag')}進めている目標 1 / 2 · 製造業の販路開拓</span></div></div>`))],
+  ['タイプ詳細 · 人脈にいる', '入口：プラン › 知り合いたい人 行「詳細」。「知り合いたい人」行 → 二级页。页头照 Linear issue：右侧主操作「＋ オフラインで話した」+ ⋯（この分野はもう詳しい）；主列 为什么 / 人脈の候補（推薦度順，决定列常显）/ 会える活動 / 紹介ルート；右栏 聞くこと / 話した人 / 話せたの判定。手法：对象页头卡 = 72 类型方块 + 名 22 + Step Tag + 关键数字（獲得 带迷你条 / 話した人 带名额点 / 1人あたり / 人脈の候補 / 会える活動）；卡片标题里的人数移进头卡，不重复。',
+    TYPE_PAGE(0)],
+  ['タイプ詳細 · 人脈にいない', '入口：同上（这类人人脈里还没有）。这类人人脈里还没有：横幅一句 + 人物像 / 開口一番 / 見分け方 / 会える活動；右栏同上（0 人）。手法：同上头卡，数字全是 0 时名额点为空心。',
+    TYPE_PAGE(1)],
+  ['話したことを記録（Modal M）', '入口：タイプ詳細 › 页头「＋ オフラインで話した」。「＋ オフラインで話した」→ 三种记法（話した人 / 名前で記録 / 名前なし）；从人脈搜人、选日子；底部写清会加多少分、同一人只算一次。手法：弹窗顶部对象预览 = 类型方块 + 名额点 2 / 3。',
+    TYPE_PAGE(0, MDL('', '話したことを記録', '', `
+      ${OBJ('<i class="tk2-lt">B</i>', 'VC パートナー', 'Step 2 · 1人 10点', `${seats('ffo')}<b class="num">2</b><span>/ 3 人</span>`)}
+      <div class="fld"><label>記録のしかた</label><span class="seg3" style="justify-self:start"><span class="on">話した人</span><span>名前で記録</span><span>名前なし</span></span></div>
+      <div class="fld"><label>人脈から探す</label><div class="inp focus">${I('search')}佐</div></div>
+      <div><div class="opt rd on"><i></i>${NS.av('佐', 'xs')}佐藤 健<span>Hikari Capital · GP</span></div><div class="opt rd"><i></i>${NS.av('佐', 'xs')}佐々木 恵<span>ミライ在庫 · 取締役</span></div></div>
+      <div class="fld"><label>いつ</label><div class="tk2-chips"><span class="tk2-chip on">今日</span><span class="tk2-chip">昨日</span><span class="tk2-chip">${I('calendar')}日付を選ぶ</span></div></div>
+      <div class="bnr ok">${I('check')}<span>プランに反映：VC パートナー +10</span><span class="sub">これで目標人数に届きます</span></div>`,
+      FN('info', '同じ人は同じタイプで 1回だけ数えます') + `<span class="btn3">キャンセル</span><span class="btn3 p">記録する</span>`))],
+  ['面談を提案（右側ドロワー）', '入口：タイプ詳細 › 候补行「候補にする」选中后，卡头选择条「面談を提案」（产品 PlanTypeDetailScreen selBar；本块补画了选择条）。抽屉 480：选 3 个候补日时 → 生成邮件草稿（对方是 Orbit 用户时改为站内依頼）；只到草稿。手法：抽屉顶部对象预览 = 候补人头像 + 公司 + 最終接点。',
+    TYPE_PAGE_SEL(DRW('', '面談を提案', 'VC パートナーの候補から', `
+      ${OBJ(NS.av('林', 'm'), '林 志明', 'Delta Partners · パートナー', `${I('card')}名刺交換 9/30`)}
+      <div class="sect">候補の日時を 3 つ選んでください。</div>
+      ${[['12月2日（水）', '10:00'], ['12月3日（木）', '14:00'], ['12月4日（金）', '11:00']].map(([d, t], i) => `<div class="frow"><div class="fld"><label>候補 ${i + 1} · 日付</label><div class="sel">${I('calendar')}${d}${I('down')}</div></div><div class="fld"><label>時間</label><div class="sel">${I('clock')}${t}${I('down')}</div></div></div>`).join('')}
+      <div class="sect">下書き</div>
+      <div class="fld"><label>件名</label><div class="inp">面談のお願い（シリーズA のご相談）</div></div>
+      <div class="fld"><label>本文</label><div class="tarea tk2-tall"><div>林さん<br><br>9 月の名刺交換ではありがとうございました。ミライ在庫の山田です。<br>シリーズA の条件について、30 分ほどご相談させてください。<br>候補：12/2（水）10:00 · 12/3（木）14:00 · 12/4（金）11:00</div></div></div>
+      <div class="tk2-s" style="display:flex;align-items:center;gap:5px">${I('lock')}送信はしません · 送信はあなたが行います</div>`,
+      `<span class="sp"></span><span class="btn3">${I('check')}コピー</span><span class="btn3 p">${I('mail')}メールアプリで開く</span>`))],
+  ['この分野をスキップ（ConfirmDialog）', '入口：タイプ詳細 › 页头 ⋯ ›「この分野はもう詳しい」。⋯「この分野はもう詳しい」→ Modal S：记满分、可撤销、与话した人的分分开（斜线）。手法：确认弹窗对象预览 = 名额点「現在 → 斜线满额」，后果画出来。',
+    TYPE_PAGE(0, MDL('s', 'この分野をスキップしますか？', '', `${OBJ('<i class="tk2-lt">B</i>', 'VC パートナー', '配点 30', `${seats('ffo')}<span>→</span>${seats('kkk')}`)}<p class="tk2-p">「VC パートナー」をスキップすると満点（30点）を記録します。あとで取り消せます。話した人の点とは分けて、斜線で表示します。</p>`, `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">スキップする</span>`))],
+
+  ['§', 'プランを作る（住在 iOrbit）'],
+  ['① 目標', '入口：プラン · 目標なし ›「目標を決める」/ 菜单「目標を追加」。目标一句 + 目标类型（从文推测、可改）→「iOrbit と具体化する」。右栏 流程与上限 + 作りかけ 的续接。手法：流程页，页头步骤条即图形锚点；表单本身不改。',
+    SUB('sparkle', 'Task · プラン', `<h2>プランを作る</h2>`, STEPS(0), GRID(`<div class="card"><div class="ch"><b>何を達成したいですか？</b></div><p class="tk2-s">うまく言葉にならなくても大丈夫。iOrbit が、あなたとチームのことを確認しながら具体的にします。</p>
+      <div class="fld" style="margin-top:12px"><label>目標</label><div class="tarea focus" style="min-height:72px">シリーズA で 3 億円を調達したい</div></div>
+      <div class="fld" style="margin-top:12px"><label>目標タイプ<span class="tk2-s" style="margin-left:auto">目標タイプは文から推測 · 変えられます</span></label><div class="frow" style="grid-template-columns:repeat(3,1fr)">${[['wallet', '資金調達', 1], ['chart', '上市・収益化'], ['users', '新規開拓'], ['user', '採用'], ['link', '事業提携'], ['route', 'キャリア']].map(([i, b, on]) => `<div class="ocard ${on ? 'on' : ''}">${I(i)}<div><b>${b}</b></div></div>`).join('')}</div></div>
+      <div class="tk2-pa" style="margin-top:14px"><span class="btn3 p">${I('sparkle')}iOrbit と具体化する</span></div></div>`,
+      `<div class="card"><div class="ch"><b>このあとの流れ</b><span class="sp"></span><span>回数の上限つき</span></div>${[['背景の確認', 'わたし · チーム · 目的を AI がまとめて下書き → 順に確認'], ['質問 5つまで', '背景でわからないことだけ、一度に聞きます'], ['AI の初版', 'ステップ · 話すべき人のタイプ · 業界の現状'], ['AI 修正 3回まで', '変更点だけを表示 · 変更なしも 1回']].map(([b, s], i) => `<div class="tk2-q"><i>${i + 1}</i><div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div>
+       <div class="card"><div class="ch"><b>作りかけのプラン</b></div><div class="tk2-act"><i class="tk2-lt">${I('flag')}</i><div class="m"><b>製造業の販路開拓</b><span>質問まで · 11/26</span></div><span class="btn3 xs">続ける</span></div></div>`))],
+  ['② 背景の確認', '入口：① ›「iOrbit と具体化する」。わたし / チーム 已确认（一行 + 直す），当前是「目的」：阶梯选项（上大下小），AI 只提示最近的一段；右栏「わかったこと」随确认实时更新。手法：右栏「わかったこと」= 确认进度条 + 项目 · 内容 · 状态 三栏对齐（✓ / 確認中 / これから）。',
+    FLOW(1, GRID(`<div class="card"><div class="ch"><b>背景の確認</b><span class="sp"></span><span>違うところだけ直してください</span></div>
+      <div class="tk2-q"><i class="done">${I('check')}</i><div><b>わたし</b><span>代表・オーナー · 製造業の中小企業に SaaS を広げたい</span></div><span class="btn3 xs">直す</span></div>
+      <div class="tk2-q"><i class="done">${I('check')}</i><div><b>チーム</b><span>チーム 3名 · 空き：財務 · 資本政策</span></div><span class="btn3 xs">直す</span></div>
+      <div class="tk2-q"><i class="on">3</i><div><b>最終的な目的は、どれがいちばん近い？</b><span>上ほど大きい目的です。小さすぎ・大きすぎと感じたら 1段ずらしてください</span>
+        <div class="tk2-ocs" style="margin-top:10px"><div class="ocard">${I('star')}<div><b>製造業の在庫管理で、上場できる会社にする</b><span>大きめ · 10年単位</span></div></div><div class="ocard on">${I('target')}<div><b>シリーズA を調達し、2 年で ARR 10億円</b><span>いちばん近い？</span></div></div><div class="ocard">${I('flag')}<div><b>シリーズA で 3 億円を調達する</b><span>最初に書いた目標</span></div></div><div class="ocard">${I('clock')}<div><b>3 か月でリード投資家を決める</b><span>小さめ · 数か月</span></div></div></div>
+        <div class="tk2-s" style="margin-top:8px">階段は目標文と「やりたいこと」「チーム」から決まり、AI は近い段を 1つ提案するだけです</div>
+        <div class="tk2-pa" style="margin-top:12px"><span class="btn3 p">目的を確定</span></div></div></div></div>`, KNOWN(0)))],
+  ['③ 質問', '入口：② 背景确认完后自动进入。只问背景里空着的、会改变计划的 3 问，一次答完；没把握可空着（按推测走，依据标「推測」）。手法：同上，「目的」变 ✓，「前提」= 質問中。',
+    FLOW(2, GRID(`<div class="card"><div class="ch"><b>あと 3つだけ、確認させてください</b><span class="sp"></span><span>題庫「資金調達」</span></div>
+      <div class="tk2-q"><i>1</i><div><b>いま、投資家とはどこまで話していますか？</b><span>選んだ理由：リードを探す段階か、条件を詰める段階かで順番が変わります</span><div style="margin-top:8px"><div class="opt rd"><i></i>まだ話していない</div><div class="opt rd on"><i></i>2〜3 社と面談した</div><div class="opt rd"><i></i>条件の話まで進んでいる</div></div></div></div>
+      <div class="tk2-q"><i>2</i><div><b>調達したい時期は？</b><span>選んだ理由：時期が近いほど、イベントより紹介を優先します</span><div class="tk2-chips" style="margin-top:8px"><span class="tk2-chip">3 か月以内</span><span class="tk2-chip on">半年以内</span><span class="tk2-chip">1 年以内</span><span class="ptag ask">推測</span></div></div></div>
+      <div class="tk2-q"><i>3</i><div><b>リードに求めることは？（複数可）</b><span>選んだ理由：会うべき VC のタイプが変わります</span><div style="margin-top:8px"><div class="opt cb on"><i>${I('check')}</i>業界の知見</div><div class="opt cb"><i></i>次のラウンドの支援</div><div class="opt cb"><i></i>採用の支援</div></div><div class="inp ph" style="margin-top:8px">自由に書く（任意）</div></div></div>
+      <div class="tk2-pa" style="margin-top:6px;padding-top:12px;border-top:1px solid var(--line)"><span class="nt">${I('info')}わからない質問は空欄で大丈夫です · 推測で進め、依拠に「推測」と書きます</span><span class="btn3 p">まとめて回答する（3問）</span></div></div>`, KNOWN(1)))],
+  ['④ 初版 · 生成中', '入口：③ ›「まとめて回答する」。点「まとめて回答する」后：主列进度条 + 骨架（与初版同结构），右栏显示刚确定的前提；可离开，做好后回来。手法：加载 = 与初版同形骨架，保持简单。',
+    FLOW(3, GRID(`<div class="prog"><span class="spin"></span>初版をつくっています<span class="mut">· 数十秒かかることがあります</span><span class="sp"></span><span class="mut">初版は回数に含みません</span></div>
+      <div class="card"><div class="ch"><b>結論</b></div><span class="bone t"></span><span class="bone" style="margin-top:10px"></span><span class="bone" style="margin-top:8px;width:80%"></span></div>
+      <div class="card"><div class="ch"><b>会うべき人のタイプ</b></div>${[0, 1, 2, 3].map(() => `<div class="tk2-bn"><span class="bone c"></span><div><span class="bone t"></span><span class="bone" style="width:55%"></span></div><span class="bone" style="width:110px"></span><span class="bone" style="width:110px"></span></div>`).join('')}</div>`,
+      `<div class="card"><div class="ch"><b>確定した前提</b><span class="sp"></span><span class="btn3 xs">前提を直す</span></div>
+        <div class="kv2"><div class="l"><span>目的</span></div><div class="v">シリーズA を調達し、2 年で ARR 10億円</div></div>
+        <div class="kv2"><div class="l"><span>投資家</span></div><div class="v">2〜3 社と面談した</div></div>
+        <div class="kv2"><div class="l"><span>時期</span><span class="ptag ask">推測</span></div><div class="v">半年以内</div></div>
+        <div class="kv2"><div class="l"><span>リードに</span></div><div class="v">業界の知見</div></div>
+        <div class="tk2-s" style="margin-top:8px">前提を直すと初版をつくり直します。回数には含みません。</div></div>`))],
+  ['④ 初版 · つくれなかった', '入口：同上（生成失败）。生成失败：什么都没保存、次数没减；背景和前提都在 → 一个按钮「もう一度」。手法：出错保持简单。',
+    FLOW(3, GRID(`<div class="card"><div class="tk2-emp"><div class="none2">${I('alert')}<b>初版をつくれませんでした</b><span>何も保存していません。背景と前提は保存されています。通信状況を確認して、もう一度お試しください。</span><span class="btn3 p">${I('refresh')}もう一度</span></div></div></div>`,
+      `<div class="card"><div class="ch"><b>確定した前提</b><span class="sp"></span><span class="btn3 xs">前提を直す</span></div><div class="kv2"><div class="l"><span>目的</span></div><div class="v">シリーズA を調達し、2 年で ARR 10億円</div></div><div class="kv2"><div class="l"><span>投資家</span></div><div class="v">2〜3 社と面談した</div></div><div class="kv2"><div class="l"><span>時期</span><span class="ptag ask">推測</span></div><div class="v">半年以内</div></div></div>`))],
+  ['④ 初版（確認と調整）', '入口：生成完成后自动进入。plan v3 初稿：结论（判定 + 確信度 + 一句 + 理由带来源号）→ 会うべき人のタイプ（人数 / 配点就地 −+，可外す，合计须 100）→ 阶段 → 确定条。右栏 AI 修正（あと 3 回，格子）+ 用到的你的信息（未記入不编造）+ 情報源。手法：图形锚点 = 合计行上方配点分段条（每类型一段，主色深浅；イベント 灰），合计数字只在合计行出现一次。',
+    DRAFT('v0')],
+  ['④ 初版 · AI 修正のあと', '入口：④ 初版 › 右栏 AI 修正 发送后。修正 1 次后：顶部横幅「AI 修正 1 / 3 を反映」+ 不变的点；改到的行右侧「変更」标记、调节器主色边；右栏剩 2 次 + 修正履歴。手法：同上，分段条随修正后的配点变化。',
+    DRAFT('fix1')],
+  ['④ 初版 · 修正を使い切り + 合計が 100 でない', '入口：同上（3 次用完）。3 次用完：输入框灰掉、写清下一步（自己调表或确定）；合计 95 → 顶部红横幅 + 确定按钮不可用。手法：同上，不足 100 的 5 点画成空槽（未配分）。',
+    DRAFT('used')],
+
+  ['§', 'メモ'],
+  ['メモ · 多い', '入口：Task › 页签「メモ」。与 To-do / 人脈 同一个 ListRow（左槽图标 = 面談 / 自由メモ），关联格 MetaCell；选中行主色浅底 → 右栏这条メモ：@ 关联主色深字可点、关联 chip、「プランの話せたに使う」开关（面談 + 1 人才可用），下面是这条メモ带出来的东西。长列表卡内滚动 + 翻页。手法：长列表分组（今週 / 先週 / それ以前 + 件数）。',
+    MEMO()],
+  ['メモ · 空', '入口：同上（一条都没有）。一条都没有：列表卡 QuickAdd + 一句；右栏「メモでできること」四条（产品 memo 空状态文案）。手法：空状态 = 3 行淡色「サンプル」メモ（面談 / 自由メモ / プラン）+ 一句说明，对标 To-do 空。',
+    PG('memo', TB.memo, GRID(`<div class="card listcard"><div class="lbody">${QADD('メモを追加')}
+      ${[['高橋さんとの面談', '@高橋 美咲 · 約束したこと', '面談', 'plain'], ['SaaS Summit で会った人', '@SaaS Summit · 名前のリスト', '自由メモ', 'plain'], ['伊藤さんとの面談', 'プランの話せたに使う', 'プラン', 'goal']].map(([t, f, g, k]) => `<div class="tk2-gh tk3-ghm">${I(g === '自由メモ' ? 'note' : 'users')}<div class="m"><b>${t}</b><span>${f}</span></div><span class="ptag ${k}">${g}</span><span class="sm">サンプル</span></div>`).join('')}</div>
+      <p class="tk2-ghn">${I('info')}会った人と話したこと、約束したことを書くと、タスクやプランの加点につながります。</p></div>`, MEMO_USE))],
+  ['メモを追加（右側ドロワー · @ で関連）', '入口：メモ › 列表首行 QuickAdd「メモを追加」/ 右栏「編集」。本文里打 @ 时候补贴着 @ 下方弹出。QuickAdd / 編集 → 抽屉 560：種類（面談 / 自由メモ）· タイトル · 本文；本文里打 @ 弹出人 / 活动候选（Popover），选中后成为关联 chip；面談 + 1 人时可开「プランの話せたに使う」。手法：底下的メモ列表同样分组；抽屉是新建，没有现成对象，不加预览。',
+    MEMO({ ov: DRW('w', 'メモを追加', '11月29日（日）', `
+      <div class="fld"><label>種類</label><span class="seg3" style="justify-self:start"><span class="on">面談</span><span>自由メモ</span></span></div>
+      <div class="fld"><label>タイトル</label><div class="inp">高橋さんとの面談</div></div>
+      <div class="fld"><label>本文</label><div class="tarea tk2-tall focus"><div><span class="tk2-at">@高橋 美咲</span>さんと 30 分。ARR 1億円がリードの目安とのこと。<br>CVC は <span class="tk2-at anc">@松</span></div></div><div class="hint">本文で @ を入力して選ぶと、メモから直接開けます</div></div>
+      <div class="fld"><label>関連</label><div class="tk2-chips"><span class="tk2-lc">${NS.av('高', '')}高橋 美咲<span class="x">${I('x')}</span></span></div></div>
+      <div class="tk2-memo"><div class="sw2"><div>プランの話せたに使う<span>面談メモと連絡先1人が必要です</span></div><span class="sw on"><i></i></span></div></div>`,
+      `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">保存</span>`) + `<div class="pop" data-align="left" style="width:280px"><div class="mlab">@ のあとに入れる相手を選ぶ</div><div class="mlab">人</div><div class="mi on">${NS.av('松', '')}松井 遥<em>起業家</em></div><div class="mi">${NS.av('松', '')}松本 健<em>CVC</em></div><div class="sep"></div><div class="mlab">イベント</div><div class="mi">${I('ticket')}松山 起業家ナイト<em>12/9</em></div></div>` })],
+];
+const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;
+const render = () => {
+  const dark = theme() === 'dark';
+  let n = 0; const toc = [];
+  document.getElementById('boards').innerHTML = BOARDS.map(([t, nt, h]) => {
+    if (t === '§') { toc.push(`<b>${nt}</b>`); return `<div class="bd"><div class="sh">${nt}</div></div>`; }
+    n++; toc.push(`<a href="#b${n}">${n} ${t}</a>`);
+    return `<div class="brd" id="b${n}"><div class="bh"><b>${n} · ${t}</b><span>${nt}</span></div><div class="m3 norail refined f1${dark ? ' dkB dkB2' : ''}" data-theme="${dark ? 'dark' : 'light'}" style="min-height:760px">${h}</div></div>`;
+  }).join('');
+  document.getElementById('toc').innerHTML = toc.join('');
+};
+render();
+document.querySelectorAll('[data-ctl="theme2"] button').forEach((b) => b.onclick = () => { b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); });
+}
+</script>
+</body>
+</html>

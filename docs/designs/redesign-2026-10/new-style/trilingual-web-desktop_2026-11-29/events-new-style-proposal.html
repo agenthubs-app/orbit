@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja" data-i18n="events-new-style-proposal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>イベント · 新风格（提案 2026-11-29）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;family=Noto+Sans+SC:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=16"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=91">
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head">
+    <div>
+      <div class="doc-kicker">Orbit · 2026-11-29 · イベント · 新风格提案（按首页 / 人脈定稿的规矩）</div>
+      <h1>イベント：先看「下一场」，再按「合不合适」挑活动</h1>
+      <p>统一页头（页名 → 主数字 + 增长 → 上下文）；页签「探す / 参加イベント / 評価」做成同色系分段；活动卡用真实封面、只列事实（不打分，已定）；右列放「参加予定的准备清单」和「URL で評価」。规矩同首页：1440 画框、白卡轻阴影、Inter + Noto、深色 B+、卡片右上入口「すべて見る ›」。</p>
+    </div>
+  </div>
+  <div class="box">
+    <h3>和现在比，改了什么</h3>
+    <ol>
+      <li><b>页头</b>：「イベント」+ 主数字「1 件 参加予定」+「参加 2 回」，上下文写下一场「12/6（土）日中創業交流会 Vol.5 · あと 7 日」；右上只有搜索（11-29 你定：「URL で評価」不在页头重复，入口只在右列卡片）。</li>
+      <li><b>页签</b>：探す / 参加イベント 3 / 評価，同色系分段，选中实心主色；右边是 探す 的筛选：これから · 開催済み（已定：默认これから、場所不限；開催済み = 过去 1 年）、場所、テーマ。</li>
+      <li><b>活动卡</b>（3 列）：真实封面 + 日期方块 + 右上状态（参加予定 / 早割あと 2 日 / 終了）；标题两行、地点时间；下面一组「合う理由」的事实（あなたの業界 12 人 · 投資家 4 人 · 前回会った人 2 人），不显示分数；底部 参加人数 + 主催。已结束的封面降饱和。「これから」一行 3 张，下面一行 3 张「最近終わったイベント」，用一条分隔线隔开，右边「開催済みをすべて見る ›」。</li>
+      <li><b>右列</b>：<b>参加予定</b>（日期方块 + 名前 + あと 7 日，下面准备清单：申し込み ✓ / 自己紹介 ✓ / 求めていること 未 / 当日の席は前日に）；<b>URL で評価</b>（一个粘贴框 + 一句说明）；<b>フォロー中の主催</b>（主办方 + 下一场是否公布）。</li>
+    </ol>
+  </div>
+  <div style="height:16px"></div>
+  <div class="lab n">イベント · 探す · 浅色</div>
+  <div class="m3 norail refined f1" id="eL" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab n">イベント · 探す · 深色（B+）</div>
+  <div class="m3 norail refined dkB dkB2 f1" id="eD" data-theme="dark"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント', 1], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+const PX = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
+const EV = [
+  [PX(29241211), '12', '6', '日中創業交流会 Vol.5 · 東京', '12/6（土）18:30 · 勝どき', 'going', '参加予定', [['users', 'あなたの業界の人', 12], ['target', '投資家', 4], ['hand', '前回会った人', 2]], 48, '日中创新创业协会', ''],
+  [PX(19020778), '12', '11', 'CFO Night Tokyo vol.19', '12/11（木）19:00 · 丸の内', '', '', [['target', '投資家', 9], ['users', 'あなたの業界の人', 6]], 62, 'CFO Night 実行委員会', ''],
+  [PX(31409472), '1', '15', 'SaaS Summit 2027', '1/15（木）終日 · 品川', 'warn', '早割あと 2 日', [['users', 'あなたの業界の人', 38], ['target', '投資家', 21]], 410, 'SaaS Summit', ''],
+  [PX(19020778), '6', '21', '第4回 中日创业交流会', '6/21（土）18:30 · 勝どき', '', '終了', [['check', '参加しました', ''], ['hand', '会った人', 3]], 41, '日中创新创业协会', 'past'],
+  [PX(31409472), '5', '24', '第3回 中日创业交流会', '5/24（日）14:00 · 銀座', '', '終了', [['check', '参加しました', ''], ['hand', '会った人', 2]], 36, '日中创新创业协会', 'past'],
+  [PX(29241211), '4', '25', '第2回 中日创业交流会', '4/25（土）18:30 · 勝どき', '', '終了', [['users', 'あなたの業界の人', 5], ['hand', '会った人', 0]], 33, '日中创新创业协会', 'past'],
+];
+const card = ([img, m, d, t, w, sc, st, fx, n, host, past]) => `<div class="card hov ec ${past}"><div class="cv" style="background-image:url('${img}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span>${st ? `<span class="st ${sc}">${st}</span>` : ''}</div>
+  <div class="bd"><b>${t}</b><span class="w">${ic('clock')}${w}</span>
+    <div class="fx">${fx.map(([i, l, v]) => `<span>${ic(i)}${l}${v !== '' ? ` <b>${v}</b> 人` : ''}</span>`).join('')}</div>
+    <div class="ft"><span>参加 ${n} 名</span><span>${host}</span></div></div></div>`;
+const html = side + `
+<section class="main3" style="--rcol:340px">
+  <div class="phd">
+    <div class="r1"><h2>イベント</h2><span class="sp"></span></div>
+    <div class="r2"><div class="hm"><b class="num">1</b><span class="u">件 参加予定</span><span class="pill flat">参加 2 回</span></div>
+      <div class="ctx"><span class="lb">次</span><span><b class="num" style="color:var(--ink)">12/6（土）</b> 日中創業交流会 Vol.5 · あと 7 日</span></div></div>
+  </div>
+  <div class="ptabs"><span class="seg3"><span class="on">探す</span><span>参加イベント <i>3</i></span><span>評価</span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}イベント名・主催・場所で検索<kbd>/</kbd></span><span class="srcs"><span class="on">これから</span><span>開催済み</span><span>${I('pin')}場所：すべて</span></span><span class="fbtn">${I('sliders')}テーマ</span></div></div>
+  <div class="grid">
+    <div class="col"><div class="evgrid">${EV.slice(0, 3).map(card).join('')}<div class="gdiv"><span>最近終わったイベント</span><a>開催済みをすべて見る${I('right')}</a></div>${EV.slice(3).map(card).join('')}</div></div>
+    <div class="col">
+      <div class="card hov prep">
+        <div class="ch"><b>参加予定</b><span class="sp"></span><a>すべて 1${I('right')}</a></div>
+        <div class="evm"><div class="dt"><small>12月</small><b>6</b></div><div><b class="t">日中創業交流会 Vol.5</b><span>12/6（土）18:30 · 勝どき · あと 7 日</span></div></div>
+        <div class="chk">
+          <div class="d"><i class="mk">${I('check')}</i><span>申し込み</span></div>
+          <div class="d"><i class="mk">${I('check')}</i><span>自己紹介</span></div>
+          <div><i class="mk"></i><span>「求めていること」を書く</span><span class="btn3 xs">${I('pen')}編集</span></div>
+          <div class="wait"><i class="mk"></i><span>当日の席（前日に決まります）</span></div>
+        </div>
+      </div>
+      <div class="card assess">
+        <div class="ch"><b>URL で評価</b><span class="sp"></span></div>
+        <div class="in2">${I('link')}<span>Peatix・connpass の URL を貼る</span><span class="sp"></span><span class="btn3 p">評価</span></div>
+        <p>このイベントに行く価値があるか、あなたのプランと参加者の情報から確かめます。</p>
+      </div>
+      <div class="card">
+        <div class="ch"><b>フォロー中の主催</b><span class="sp"></span><a>すべて見る${I('right')}</a></div>
+        <div class="hostf"><span class="avM mc1">日</span><div class="m"><b>日中创新创业协会</b><span>次回 12/6 · 申込受付中</span></div></div>
+        <div class="hostf"><span class="avM mc3">C</span><div class="m"><b>CFO Night 実行委員会</b><span>次回 12/11 · 申込受付中</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>`;
+document.getElementById('eL').innerHTML = html;
+document.getElementById('eD').innerHTML = html;
+}
+</script>
+</body>
+</html>

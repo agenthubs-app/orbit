@@ -1,0 +1,316 @@
+{
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home",
+  "src": "product"
+ },
+ "イベント": {
+  "zh": "活动",
+  "en": "Events",
+  "src": "product"
+ },
+ "受信箱": {
+  "zh": "收件箱",
+  "en": "Inbox"
+ },
+ "参加したイベント": {
+  "zh": "参加过的活动",
+  "en": "Events you went to"
+ },
+ "回": {
+  "zh": "次",
+  "en": "​"
+ },
+ "過去のイベント": {
+  "zh": "以往活动",
+  "en": "Past events",
+  "src": "product"
+ },
+ "参加済み": {
+  "zh": "已参加",
+  "en": "Attended"
+ },
+ "今日やること": {
+  "zh": "今天要做的事",
+  "en": "To-dos today"
+ },
+ "伊藤 直子": {
+  "zh": "伊藤 直子",
+  "en": "伊藤 直子"
+ },
+ "プラン": {
+  "zh": "计划",
+  "en": "Plan",
+  "src": "product"
+ },
+ "高橋 美咲": {
+  "zh": "高橋 美咲",
+  "en": "高橋 美咲"
+ },
+ "名刺をスキャン": {
+  "zh": "扫描名片",
+  "en": "Scan cards",
+  "src": "product"
+ },
+ "求めていること": {
+  "zh": "在寻找",
+  "en": "Looking for"
+ },
+ "iOrbit に聞く": {
+  "zh": "问 iOrbit",
+  "en": "Ask iOrbit",
+  "src": "product"
+ },
+ "検索": {
+  "zh": "搜索",
+  "en": "Search"
+ },
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network"
+ },
+ "主催": {
+  "zh": "主办",
+  "en": "Host"
+ },
+ "設定": {
+  "zh": "设置",
+  "en": "Settings"
+ },
+ "おはようございます、佐藤さん": {
+  "zh": "早上好，佐藤",
+  "en": "Good morning, 佐藤"
+ },
+ "11月29日（土）": {
+  "zh": "11月29日（周六）",
+  "en": "Sat, Nov 29"
+ },
+ "編集": {
+  "zh": "编辑",
+  "en": "Edit"
+ },
+ "人": {
+  "zh": "人",
+  "en": " people"
+ },
+ "今月": {
+  "zh": "本月",
+  "en": "this month"
+ },
+ "名刺から 3 人 · イベントで 2 人": {
+  "zh": "来自名片 3 人 · 来自活动 2 人",
+  "en": "3 from cards · 2 from events"
+ },
+ "今月の名刺交換": {
+  "zh": "本月交换名片",
+  "en": "Cards exchanged this month"
+ },
+ "枚": {
+  "zh": "张",
+  "en": " cards"
+ },
+ "先月 2 枚": {
+  "zh": "上月 2 张",
+  "en": "Last month 2"
+ },
+ "名刺を撮ると、ここに数えられます": {
+  "zh": "拍下名片后会计入这里",
+  "en": "Photograph a card and it's counted here"
+ },
+ "最後 6/21": {
+  "zh": "最近 6/21",
+  "en": "Last 6/21"
+ },
+ "第4回 中日创业交流会": {
+  "zh": "第4回 中日创业交流会",
+  "en": "第4回 中日创业交流会"
+ },
+ "交流の記録": {
+  "zh": "往来记录",
+  "en": "Interactions"
+ },
+ "面談 2 · メール 1 · 電話 1": {
+  "zh": "面谈 2 · 邮件 1 · 电话 1",
+  "en": "Meetings 2 · Email 1 · Calls 1"
+ },
+ "次の開催が決まると「これからのイベント」に替わります": {
+  "zh": "下一场确定后，这里会换成「接下来的活动」",
+  "en": "Switches to Upcoming events once the next one is set"
+ },
+ "すべて 4": {
+  "zh": "全部 4",
+  "en": "All 4"
+ },
+ "6月": {
+  "zh": "6月",
+  "en": "Jun"
+ },
+ "終了": {
+  "zh": "已结束",
+  "en": "Ended"
+ },
+ "6/21（土）18:30 · 勝どき": {
+  "zh": "6/21（周六）18:30 · 勝どき",
+  "en": "6/21 (Sat) 18:30 · Kachidoki"
+ },
+ "日中创新创业协会": {
+  "zh": "日中创新创业协会",
+  "en": "日中创新创业协会"
+ },
+ "5月": {
+  "zh": "5月",
+  "en": "May"
+ },
+ "第3回 中日创业交流会": {
+  "zh": "第3回 中日创业交流会",
+  "en": "第3回 中日创业交流会"
+ },
+ "5/24（日）14:00 · 銀座": {
+  "zh": "5/24（周日）14:00 · 银座",
+  "en": "5/24 (Sun) 14:00 · Ginza"
+ },
+ "4月": {
+  "zh": "4月",
+  "en": "Apr"
+ },
+ "第2回 中日创业交流会": {
+  "zh": "第2回 中日创业交流会",
+  "en": "第2回 中日创业交流会"
+ },
+ "4/25（土）18:30 · 勝どき": {
+  "zh": "4/25（周六）18:30 · 勝どき",
+  "en": "4/25 (Sat) 18:30 · Kachidoki"
+ },
+ "未参加": {
+  "zh": "未参加",
+  "en": "Didn't attend"
+ },
+ "すべて 3": {
+  "zh": "全部 3",
+  "en": "All 3"
+ },
+ "山本 彩さんに資料を再送": {
+  "zh": "给 山本 彩 重发资料",
+  "en": "Resend materials to 山本 彩"
+ },
+ "約束": {
+  "zh": "约定",
+  "en": "Promise"
+ },
+ "DD 資料の最新版を送ると伝えた": {
+  "zh": "说过会发最新版 DD 资料",
+  "en": "Said you'd send the latest DD materials"
+ },
+ "山": {
+  "zh": "山",
+  "en": "山"
+ },
+ "山本 彩": {
+  "zh": "山本 彩",
+  "en": "山本 彩"
+ },
+ "伊藤 直子さんにお礼を送る": {
+  "zh": "给 伊藤 直子 发感谢信",
+  "en": "Send a thank-you to 伊藤 直子"
+ },
+ "お礼": {
+  "zh": "感谢",
+  "en": "Thanks"
+ },
+ "3 日前の面談 · 下書きあり": {
+  "zh": "3 天前面谈过 · 已有草稿",
+  "en": "Met 3 days ago · draft ready"
+ },
+ "伊": {
+  "zh": "伊",
+  "en": "伊"
+ },
+ "今日": {
+  "zh": "今天",
+  "en": "Today"
+ },
+ "高橋さんに DD 資料を送る": {
+  "zh": "给高橋发 DD 资料",
+  "en": "Send DD materials to 高橋"
+ },
+ "Step 3 · 10/20 までと言われている": {
+  "zh": "Step 3 · 对方要求 10/20 前",
+  "en": "Step 3 · asked for by 10/20"
+ },
+ "高": {
+  "zh": "高",
+  "en": "高"
+ },
+ "人脈を増やす": {
+  "zh": "扩展人脉",
+  "en": "Grow your network"
+ },
+ "撮るだけで連絡先に。複数枚まとめても OK": {
+  "zh": "拍一下就存为联系人，多张一起拍也行",
+  "en": "Just snap it to save a contact. Several at once is fine"
+ },
+ "交流を記録": {
+  "zh": "记录往来",
+  "en": "Log interaction"
+ },
+ "会った・話したを、ひとことで残す": {
+  "zh": "见过、聊过，一句话记下",
+  "en": "Note who you met or talked to in a line"
+ },
+ "交換用 QR": {
+  "zh": "交换用 QR",
+  "en": "Swap QR"
+ },
+ "相手に読んでもらうと、名刺交換が完了": {
+  "zh": "让对方扫一下，名片就交换好了",
+  "en": "Have them scan it to swap cards"
+ },
+ "あなたの紹介カード": {
+  "zh": "你的介绍卡",
+  "en": "Your intro card"
+ },
+ "佐": {
+  "zh": "佐",
+  "en": "佐"
+ },
+ "佐藤 健一": {
+  "zh": "佐藤 健一",
+  "en": "佐藤 健一"
+ },
+ "Orbit 株式会社 · 代表": {
+  "zh": "Orbit 株式会社 · 代表",
+  "en": "Orbit 株式会社 · CEO"
+ },
+ "できること": {
+  "zh": "我能提供",
+  "en": "I can help with"
+ },
+ "事業開発 · 資金調達の壁打ち": {
+  "zh": "业务拓展 · 融资参谋",
+  "en": "Business development · fundraising sparring"
+ },
+ "まだ空いています": {
+  "zh": "还没填写",
+  "en": "Not filled in yet"
+ },
+ "イベントの参加者は、このカードであなたを見ます。": {
+  "zh": "活动参加者会通过这张卡认识你。",
+  "en": "Event attendees see you through this card."
+ },
+ "次のイベントで誰と話す？": {
+  "zh": "下一场活动和谁聊？",
+  "en": "Who to talk to at the next event?"
+ },
+ "自己紹介を一緒に書く": {
+  "zh": "一起写自我介绍",
+  "en": "Write my intro together"
+ },
+ "名刺の人にお礼を書く": {
+  "zh": "给交换过名片的人写感谢信",
+  "en": "Write thanks to card contacts"
+ },
+ "合いそうなイベントを探す": {
+  "zh": "找合适的活动",
+  "en": "Find events that fit"
+ }
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja" data-i18n="home-new-style-proposal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页 · 新风格（定稿 2026-11-29）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;family=Noto+Sans+SC:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=16"></script>
+<script src="../../kit/ns-check.js?v=31"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=91">
+</head>
+<body>
+<div class="doc">
+  <div class="doc-head">
+    <div>
+      <div class="doc-kicker">Orbit · 2026-11-29 · 首页新风格 · 已定稿（浅色 + 深色 B+）</div>
+      <h1>BoardUI × 参考图：各取所长</h1>
+      <p>BoardUI 管「规矩」：token、组件分层、标签分类、按内容定宽。参考图管「好看」：粗大的数字、迷你柱、单色系数据、白卡浮在浅底上。下面先拆两边各自好在哪，再用合起来的写法重画首页。</p>
+    </div>
+  </div>
+
+  <div class="two">
+    <div><div class="lab">参考图</div><div class="shot"><img src="../../proposal-assets/home-new-style/ref-genmubot.jpg" alt="参考图"></div></div>
+    <div class="box">
+      <h3>参考图为什么好看（逐条拆）</h3>
+      <ol>
+        <li><b>数字是主角</b>：KPI 数字又大又粗（约 40–50px、700+），单位「日元」小而灰；标签和说明都是细字。粗细对比拉满，一眼就看到重点。</li>
+        <li><b>每个数字都配一排迷你柱</b>：灰色柱子表示历史，只有最后一根（本月）是主色。不用看图表，就知道在涨还是在跌。</li>
+        <li><b>只用一种颜色</b>：数据、选中态、导航高亮、涨跌胶囊，全是同一个紫色的深浅。唯一的例外是「待收款 / 待审批」的杏色，所以它特别醒目。</li>
+        <li><b>KPI 放在一张卡里用竖线分格</b>，不是四张小卡。第一格更宽、数字更大，有主次。</li>
+        <li><b>白卡浮在极浅的灰紫底上</b>，靠柔和阴影分层，不用描边，也不用灰卡套白格。</li>
+        <li><b>筛选胶囊是同色系</b>：选中是实心紫，没选是浅紫，不出现黑色。</li>
+        <li><b>列表行很干净</b>：粗标题 + 灰副标题，右侧依次是金额、状态、日期，列与列对齐。</li>
+        <li><b>说明文字有信息量</b>：「1 张已过期」「2 张等你审批」直接告诉你要做什么。</li>
+      </ol>
+      <h3 style="margin-top:14px">它的不足（不照抄）</h3>
+      <ol>
+        <li>左侧导航太宽、分组太多，占了 1/3 屏。</li>
+        <li>图表 Y 轴数字太大、刻度太少，读不出具体值。</li>
+        <li>「本月支出」卡下面空了一大块，正是你说的空白问题。</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>A · 各取所长</h2><span>哪一项听谁的</span></div>
+  <div class="box">
+    <table>
+      <tr><th style="width:160px">项目</th><th style="width:300px">BoardUI</th><th style="width:300px">参考图</th><th>取哪边 · 怎么合</th></tr>
+      <tr><td>页面底 / 卡片</td><td>白底 + 灰卡 + 白格</td><td>极浅灰紫底 + 白卡 + 柔和阴影</td><td><b>取参考图</b>。底色 #F5F4F7、白卡圆角 18、阴影 1px + 20px 柔光，<b>不用描边</b>。灰卡套白格只在卡里要再分一组时才用（例如设置页的分组）。这一条推翻第一轮的「页面纯白」。</td></tr>
+      <tr><td>数字</td><td>600，克制</td><td>700+，又大又粗</td><td><b>取参考图</b>。KPI 数字用 SF Pro Rounded 700，大小 34 / 44；其余文字保持 BoardUI 的 400 / 500 / 600。</td></tr>
+      <tr><td>颜色</td><td>中性灰为主，每卡一种状态色</td><td>全部同一个紫的深浅，杏色只给「待处理」</td><td><b>合并</b>：数据、选中、导航、涨跌都用 plum 的深浅；红只表示过期，杏只表示等别人或等你。teal 不再用于涨跌，涨跌统一用 plum 浅底胶囊。</td></tr>
+      <tr><td>KPI</td><td>指标卡：一卡一个数</td><td>一张卡 4 格，第一格更大，每格配迷你柱</td><td><b>取参考图</b>：顶部一条 KPI 卡，每格依次是 标签 → 大数字 → 迷你柱（最后一根主色）→ 涨跌胶囊 → 一句「要做什么」。</td></tr>
+      <tr><td>筛选 / 选中态</td><td>白块 + 阴影</td><td>实心主色 / 浅主色</td><td><b>取参考图</b>。不再出现墨色选中。</td></tr>
+      <tr><td>列表</td><td>每行一个白格</td><td>通栏细分隔线，右侧列对齐</td><td><b>取参考图</b>：卡里的列表用通栏细线，右侧 状态 / 时间 固定列宽对齐。白格只在格子里有按钮等复杂内容时才用。</td></tr>
+      <tr><td>规矩</td><td>token、组件三层、标签五类、按内容定宽、状态组件</td><td>—</td><td><b>保留 BoardUI 的</b>，第二轮定的规则都不变。</td></tr>
+      <tr><td>导航</td><td>侧栏选中：浅底</td><td>侧栏选中：浅紫底 + 紫字 + 紫图标</td><td><b>取参考图</b>的选中写法；宽度保持现在的窄栏（参考图的侧栏太宽）。</td></tr>
+    </table>
+  </div>
+
+  <div class="section-title"><h2>B · 首页（合起来的写法）· 按真实 1440 框架</h2><span>左栏 84 + 主区（首页不放右栏）。主区：KPI 条 → 左边活动 + 今日やること，右边紹介カード + iOrbit。只放每个人都有内容的区块</span></div>
+  <div class="lab">字体（11-29 定：Web = Inter + Noto Sans JP / SC，自托管、放在字体顺序最前，全平台一致；App = 只打包 Inter，中日文用系统字 Hiragino / PingFang）</div>
+  <div class="fontbar" data-ctl="fontset"><button data-v="">现状：系统字 + SF Rounded 数字</button><button data-v="f1" class="on">Inter + Noto Sans JP（定）</button><button data-v="f2">Noto Sans JP 全部（デジタル庁式）</button><button data-v="f3">LINE Seed JP</button><button data-v="f4">IBM Plex Sans JP</button><button data-v="f5">M PLUS 2</button><button data-v="f6">Zen Kaku Gothic New</button><button data-v="f7">BIZ UDPGothic（UD 字体）</button></div>
+  <div class="lab n">新 · 浅色
+    <span class="ctl" data-ctl="card"><button data-v="" >卡片：现在</button><button data-v="refined" class="on">卡片：精修</button></span>
+    <span class="ctl" data-ctl="acc"><button data-v="" class="on">主色：现 plum</button><button data-v="sat">主色：饱和一级</button></span>
+  </div>
+  <div class="m3 norail refined f1" id="hL" data-theme="light"></div>
+  <div style="height:20px"></div>
+  <div class="lab n">新 · 深色 <span class="ctl" data-ctl="dk"><button data-v="">A 分层 + 细线</button><button data-v="dkB">B 只分层</button><button data-v="dkB dkB2" class="on">B+（定）</button><button data-v="dkC">C 带一点紫调</button></span></div>
+  <div class="m3 norail refined dkB dkB2 f1" id="hD" data-theme="dark"></div>
+
+  <div class="section-title"><h2>B2 · 卡片精修：把「白卡浮起来」做细</h2><span>上方可切换「现在 / 精修」对比；「紹介カード」演示了鼠标悬停的样子</span></div>
+  <div class="box">
+    <ol>
+      <li><b>阴影分三层，带一点主色，但要很轻</b>：1px 极淡的轮廓 + 1px 的贴地阴影 + 一层很小的柔光（偏移 4px、模糊 12px、透明度 10%，11-29 你定：不能喧宾夺主）。纯黑阴影会显得脏；带主色的阴影和浅紫底是同一个色调，看起来更「干净的浮起」。</li>
+      <li><b>顶边一条 1px 高光</b>：卡片上沿加一条白色内高光，像真实卡纸受光，边缘更利落。深色模式改成 5% 白，再加 6% 白的细描边，卡片不会糊进背景。</li>
+      <li><b>两级高度</b>：KPI 条是这一页的主角，阴影更深、更大；其他卡片低一级。视线先落在数字上。</li>
+      <li><b>悬停抬起</b>：能点进去的卡片，鼠标放上去会上移 1px、阴影略加深（200ms）。不能点的卡片（KPI）不动，用户靠这个知道哪些能点。</li>
+      <li><b>底色纯色</b>：页面底只用一个极浅的灰紫（#F4F3F6），不加光晕、不加渐变（11-29 你定：渲染色不高级）。层次全部交给卡片阴影。</li>
+      <li><b>同心圆角</b>：外卡 16，卡内的小卡 / 输入框 10。规则是内圆角 ≈ 外圆角 − 内边距，嵌套时边缘才平行、不别扭。</li>
+      <li><b>卡内元素不再用阴影，改用 1px 细线</b>：活动小卡、输入框、灰色胶囊都改成细线轮廓。卡里再出现阴影会显得乱，阴影只给最外层的卡。</li>
+      <li><b>卡头一条细分隔线</b>：标题和内容之间加 1px 线，标题区更像卡片的「抬头」。KPI 卡没有标题，所以不加。</li>
+      <li><b>深色 = B+（11-29 你定）</b>：在 B 上拉大层间差（页面 = 左栏 #0E0D10，卡 #19181B，KPI 卡 #211F25，卡内 #252329），强调色只点在「选中 / 本月 / 主操作」三处，标题和大数字纯白。B 的基础写法：照 Radix mauve 深色色阶（带一点紫的中性灰）和 BoardUI 深色的做法——页面 #121113 = 左栏，卡 #1A191B，KPI 卡 #1F1E21，卡内小块 #232225；<b>不加描边、不加阴影</b>，只靠面的明暗分层。界面全用中性灰，<b>数据和主按钮用亮而饱和的薰衣草 #B9A8F4</b>，轻重靠这个颜色拉开；文字 #EEEEF0 / #B5B2BC / #7C7A85。活动封面保留原色，只稍压暗。</li>
+      <li><b>间距统一成 14</b>：卡与卡之间都是 14，和卡片内边距 16 接近，网格更整齐。</li>
+    </ol>
+    <p style="margin-top:10px">这些都只改 token（阴影、圆角、间距）和卡片组件本身。确认后，Web 的 Card 和 App 的 Card 一起改，所有页面自动生效。</p>
+  </div>
+
+  <div class="section-title"><h2>C · 要你定的</h2><span>每项带推荐</span></div>
+  <div class="box">
+    <p style="margin-bottom:10px"><b>首页原则（11-29 你定）</b>：只放每个人都有、都要用的东西。用户什么都没做时，每一块也照样有内容（数字是 0 也显示，柱子是平的也显示）。依赖用户先做过某件事才会有内容的（秘书、最近会った人、计划分数、主办方关注）不放首页。</p>
+    <p style="margin-bottom:10px"><b>已按惯例定（不用你定）</b>：设计稿一律放在真实的 1440 框架里画，不再画整宽。大屏（≥ 1600）主区内容最大宽度 1120，居中，多出来的宽度当两侧留白，对标 Linear、Stripe 后台；小组件尺寸也按这个宽度来定。</p>
+    <ol>
+      <li><b>页面底从纯白改成极浅灰紫、白卡加柔和阴影？</b>（推翻第一轮的「页面纯白」和「灰卡套白格」）推荐：<b>改</b>。参考图好看的一大半来自这一层；灰卡套白格只留给卡内分组。</li>
+      <li><b>KPI 数字用 700 粗体？</b>推荐：<b>用</b>，只限 KPI 和金额这类大数字，其余文字不变。</li>
+      <li><b>主色要不要饱和一级？</b>页面上方可以切换对比。「现 plum」偏灰、更安静；「饱和一级」更接近参考图、数据更跳。这一项改的是主色本身，按规矩由你定。推荐：<b>数据色和选中态用饱和一级，品牌和文字色保持现 plum</b>。</li>
+      <li><b>首页放活动卡、「あなたの紹介カード」和「iOrbit に聞く」？</b>活动卡按顺序取：①有接下来的活动 → 「これからのイベント」；②没有 → 「過去のイベント」：在 Orbit 办过的已结束活动，参加过的排前面；没参加过的也可以出现。每张都标「終了」（封面降饱和 + 右上标记），卡底写「参加済み」或「未参加」。封面用活动页的真实封面图。下面画的是②（中日创业交流会第 2–4 回，数据和封面取自生产环境；第 2 回改成「未参加」演示没参加的样子）。（取代原先的交流图表和人脉构成：多数人联系人只有个位数，那两张卡几乎都是空的）这两张卡每个人都有内容。推荐：<b>放</b>。都读现有数据，不需要 AI 花费。</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+{
+const I = (n) => ic(n);
+const spark = (arr) => `<div class="spark">${arr.map(v => `<i class="${v > 0 ? 'h' : ''}" style="height:${v}%"></i>`).join('')}</div>`;
+const months = ['12', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'];
+const met = [[6, 10], [9, 12], [5, 15], [12, 14], [10, 18], [8, 16], [14, 20], [11, 18], [16, 22], [13, 24], [18, 26], [9, 14]];
+const html = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム', 1], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>
+<section class="main3">
+  <div class="top"><h2>おはようございます、佐藤さん</h2><span class="sub">11月29日（土）</span><span class="sp"></span><span class="btn3">${I('grid')}&nbsp;編集</span></div>
+  <div class="card kpis">
+    <div class="kpi"><div class="l">${I('users')}人脈</div><div class="v"><b>5</b><span>人</span></div>${spark([0, 0, 0, 0, 0, 0, 0, 20, 20, 40, 40, 100])}<div class="dl"><span class="pill up"><em class="ar">↑</em> 2</span>今月</div><div class="note">名刺から 3 人 · イベントで 2 人</div></div>
+    <div class="kpi"><div class="l">${I('card')}今月の名刺交換</div><div class="v"><b>0</b><span>枚</span></div>${spark([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])}<div class="dl"><span class="pill flat">先月 2 枚</span></div><div class="note">名刺を撮ると、ここに数えられます</div></div>
+    <div class="kpi"><div class="l">${I('ticket')}参加したイベント</div><div class="v"><b>2</b><span>回</span></div>${spark([0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0])}<div class="dl"><span class="pill flat">最後 6/21</span></div><div class="note">第4回 中日创业交流会</div></div>
+    <div class="kpi"><div class="l">${I('pen')}交流の記録</div><div class="v"><b>4</b><span>回</span></div>${spark([0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 30, 100])}<div class="dl"><span class="pill up"><em class="ar">↑</em> 2</span>今月</div><div class="note">面談 2 · メール 1 · 電話 1</div></div>
+  </div>
+  <div class="grid">
+    <div class="col">
+      <div class="card hov">
+        <div class="ch"><b>過去のイベント</b><span style="font-size:12px;color:var(--ink-3)">次の開催が決まると「これからのイベント」に替わります</span><span class="sp"></span><a>すべて 4${I('right')}</a></div>
+        <div class="evs">
+          ${[['https://images.pexels.com/photos/19020778/pexels-photo-19020778.jpeg?auto=compress&cs=tinysrgb&w=800', '6', '21', '第4回 中日创业交流会', '6/21（土）18:30 · 勝どき'], ['https://images.pexels.com/photos/31409472/pexels-photo-31409472.jpeg?auto=compress&cs=tinysrgb&w=800', '5', '24', '第3回 中日创业交流会', '5/24（日）14:00 · 銀座'], ['https://images.pexels.com/photos/29241211/pexels-photo-29241211.jpeg?auto=compress&cs=tinysrgb&w=800', '4', '25', '第2回 中日创业交流会', '4/25（土）18:30 · 勝どき', 1]].map(([img, m, d, t, w, no]) => `<div class="evc past"><div class="cov" style="background:center/cover no-repeat url('${img}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span><span class="endc">終了</span></div><div class="eb"><b>${t}</b><span>${w}</span><div class="ef"><span>日中创新创业协会</span>${no ? '<span>未参加</span>' : `<span class="ok3">${ic('check')}参加済み</span>`}</div></div></div>`).join('')}
+        </div>
+      </div>
+      <div class="split">
+      <div class="card hov">
+        <div class="ch"><b>今日やること</b><span class="cnt3">3</span><span class="sp"></span><a>すべて 3${I('right')}</a></div>
+        <div class="lbody">${[
+          ['山本 彩さんに資料を再送', '約束', 'todo', 'DD 資料の最新版を送ると伝えた', NS.av('山', 'mc3'), '山本 彩', '11/20', 1],
+          ['伊藤 直子さんにお礼を送る', 'お礼', 'offer', '3 日前の面談 · 下書きあり', NS.av('伊', 'mc4'), '伊藤 直子', '今日', 0],
+          ['高橋さんに DD 資料を送る', 'プラン', 'goal', 'Step 3 · 10/20 までと言われている', NS.av('高', 'mc1'), '高橋 美咲', '今日', 0],
+        ].map(([t, tag, tk, memo, lead, lab, due, bad]) => `<div class="crow cmp"><div class="nm"><span class="ckslot"><i class="ck"></i></span><div style="min-width:0"><b>${t}</b><div class="sub2"><span class="ptag ${tk}">${tag}</span><span class="mm">${memo}</span></div></div></div>${NS.meta(lead, lab, due, bad ? 'warn' : '')}</div>`).join('')}</div>
+      </div>
+      <div class="card hov">
+        <div class="ch"><b>人脈を増やす</b><span class="sp"></span></div>
+        <div class="adds">
+          <div class="ad"><span class="ai">${I('scan')}</span><div class="m"><b>名刺をスキャン</b><span>撮るだけで連絡先に。複数枚まとめても OK</span></div>${I('right')}</div>
+          <div class="ad"><span class="ai">${I('pen')}</span><div class="m"><b>交流を記録</b><span>会った・話したを、ひとことで残す</span></div>${I('right')}</div>
+          <div class="ad"><span class="ai">${I('link')}</span><div class="m"><b>交換用 QR</b><span>相手に読んでもらうと、名刺交換が完了</span></div>${I('right')}</div>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card hov lift">
+        <div class="ch"><b>あなたの紹介カード</b><span class="sp"></span><span class="btn3 xs">${I('pen')}編集</span></div>
+        <div class="me"><span class="avM self">佐</span><div class="m"><b>佐藤 健一</b><span>Orbit 株式会社 · 代表</span></div></div>
+        <div class="mekv"><span>できること</span><b>事業開発 · 資金調達の壁打ち</b></div>
+        <div class="mekv"><span>求めていること</span><b class="miss">まだ空いています</b></div>
+        <div class="mehint">イベントの参加者は、このカードであなたを見ます。</div>
+      </div>
+      <div class="card hov">
+        <div class="ch"><b>iOrbit に聞く</b><span class="sp"></span></div>
+        <div class="askbox">${I('sparkle')}<span>次のイベントで誰と話す？</span></div>
+        <div class="asks"><span>自己紹介を一緒に書く</span><span>名刺の人にお礼を書く</span><span>合いそうなイベントを探す</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+`;
+document.getElementById('hL').innerHTML = html;
+document.getElementById('hD').innerHTML = html;
+
+document.querySelectorAll('[data-ctl="fontset"] button').forEach(b => b.onclick = () => {
+  const ks = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'];
+  document.querySelectorAll('.m3').forEach(m => { m.classList.remove(...ks); if (b.dataset.v) m.classList.add(b.dataset.v); });
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+});
+document.querySelectorAll('[data-ctl="dk"] button').forEach(b => b.onclick = () => {
+  const d = document.getElementById('hD'); d.classList.remove('dkB', 'dkB2', 'dkC'); if (b.dataset.v) d.classList.add(...b.dataset.v.split(' '));
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+});
+document.querySelectorAll('[data-ctl="card"] button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.m3').forEach(m => m.classList.toggle('refined', !!b.dataset.v));
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+});
+document.querySelectorAll('[data-ctl="acc"] button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.m3').forEach(m => b.dataset.v ? m.dataset.acc = b.dataset.v : delete m.dataset.acc);
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+});
+}
+</script>
+</body>
+</html>

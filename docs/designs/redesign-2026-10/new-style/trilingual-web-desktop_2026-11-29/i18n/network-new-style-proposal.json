@@ -1,0 +1,687 @@
+{
+ "今月追加": {
+  "zh": "本月新增",
+  "en": "Added this month",
+  "src": "product"
+ },
+ "イベント": {
+  "zh": "活动",
+  "en": "Events",
+  "src": "product"
+ },
+ "受信箱": {
+  "zh": "收件箱",
+  "en": "Inbox"
+ },
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home",
+  "src": "product"
+ },
+ "すべて": {
+  "zh": "全部",
+  "en": "All",
+  "src": "product"
+ },
+ "目標に関係": {
+  "zh": "与目标相关",
+  "en": "Goal-related",
+  "src": "product"
+ },
+ "要フォロー": {
+  "zh": "需要跟进",
+  "en": "Needs follow-up"
+ },
+ "絞り込み": {
+  "zh": "筛选",
+  "en": "Filters",
+  "src": "product"
+ },
+ "最終接点": {
+  "zh": "最近往来",
+  "en": "Last contact",
+  "src": "product"
+ },
+ "伊藤 直子": {
+  "zh": "伊藤 直子",
+  "en": "伊藤 直子"
+ },
+ "高橋 美咲": {
+  "zh": "高橋 美咲",
+  "en": "高橋 美咲"
+ },
+ "プラン": {
+  "zh": "计划",
+  "en": "Plan",
+  "src": "product"
+ },
+ "メール": {
+  "zh": "邮件",
+  "en": "Email",
+  "src": "product"
+ },
+ "名刺交換": {
+  "zh": "交换名片",
+  "en": "Card swap",
+  "src": "product"
+ },
+ "名刺をスキャン": {
+  "zh": "扫描名片",
+  "en": "Scan cards"
+ },
+ "すべて見る": {
+  "zh": "查看全部",
+  "en": "See all",
+  "src": "product"
+ },
+ "招待コード": {
+  "zh": "邀请码",
+  "en": "Invite code",
+  "src": "product"
+ },
+ "コピー": {
+  "zh": "复制",
+  "en": "Copy",
+  "src": "product"
+ },
+ "人脈分析": {
+  "zh": "人脉分析",
+  "en": "Network analysis",
+  "src": "product"
+ },
+ "役職層": {
+  "zh": "职级",
+  "en": "Seniority"
+ },
+ "出会った場所": {
+  "zh": "认识的场合",
+  "en": "Where you met",
+  "src": "product"
+ },
+ "投資・金融": {
+  "zh": "投资与金融",
+  "en": "Investment",
+  "src": "product"
+ },
+ "SaaS・IT": {
+  "zh": "SaaS 与 IT",
+  "en": "SaaS & IT",
+  "src": "product"
+ },
+ "製造業": {
+  "zh": "制造业",
+  "en": "Manufacturing",
+  "src": "product"
+ },
+ "未設定": {
+  "zh": "未填写",
+  "en": "Not set",
+  "src": "product"
+ },
+ "紹介者": {
+  "zh": "引荐人",
+  "en": "Introducers"
+ },
+ "インサイト": {
+  "zh": "洞察",
+  "en": "Insight",
+  "src": "product"
+ },
+ "佐藤 美咲": {
+  "zh": "佐藤 美咲",
+  "en": "佐藤 美咲"
+ },
+ "交流会": {
+  "zh": "交流会",
+  "en": "Meetup"
+ },
+ "商社・流通": {
+  "zh": "贸易与流通",
+  "en": "Trading",
+  "src": "product"
+ },
+ "その他": {
+  "zh": "其他",
+  "en": "Other"
+ },
+ "2 今月": {
+  "zh": "本月 2 人",
+  "en": "2 this month"
+ },
+ "伊藤 直子、松井 遥": {
+  "zh": "伊藤 直子、松井 遥",
+  "en": "伊藤 直子, 松井 遥"
+ },
+ "件 参加予定": {
+  "zh": " 场待参加",
+  "en": " upcoming"
+ },
+ "参加 2 回": {
+  "zh": "已参加 2 场",
+  "en": "Attended 2"
+ },
+ "次": {
+  "zh": "下一场",
+  "en": "Next"
+ },
+ "12/6（土）": {
+  "zh": "12/6（周六）",
+  "en": "12/6 (Sat)"
+ },
+ "日中創業交流会 Vol.5 · あと 7 日": {
+  "zh": "日中創業交流会 Vol.5 · 还有 7 天",
+  "en": "日中創業交流会 Vol.5 · in 7 days"
+ },
+ "件 今日": {
+  "zh": "项今日待办",
+  "en": "due today"
+ },
+ "5 完了 今週": {
+  "zh": "本周完成 5",
+  "en": "5 done this week"
+ },
+ "1 件 期限超過": {
+  "zh": "1 项已逾期",
+  "en": "1 overdue"
+ },
+ "· 今日中 1 件": {
+  "zh": "· 今天到期 1 项",
+  "en": "· 1 due today"
+ },
+ "件 未読": {
+  "zh": "条未读",
+  "en": "unread"
+ },
+ "今週 12 件": {
+  "zh": "本周 12 条",
+  "en": "12 this week"
+ },
+ "最新": {
+  "zh": "最新",
+  "en": "Latest"
+ },
+ "高橋 美咲：「DD 資料は 10/20 までに」 · 10:42": {
+  "zh": "高橋 美咲：「DD 资料请在 10/20 前提供」 · 10:42",
+  "en": "高橋 美咲: “DD materials by 10/20” · 10:42"
+ },
+ "名前・会社・メモで検索": {
+  "zh": "按姓名、公司、笔记搜索",
+  "en": "Search people"
+ },
+ "出どころ：すべて": {
+  "zh": "来源：全部",
+  "en": "Source: All"
+ },
+ "つながりのポイント": {
+  "zh": "关系要点",
+  "en": "Key points"
+ },
+ "ハルモニア · 事業開発": {
+  "zh": "ハルモニア · 业务拓展",
+  "en": "ハルモニア · Business development"
+ },
+ "提携": {
+  "zh": "合作",
+  "en": "Partnership"
+ },
+ "「製造業の販路を探している」と話していた": {
+  "zh": "说过「在找制造业的销售渠道」",
+  "en": "Said they're “looking for sales channels in manufacturing”"
+ },
+ "3日前": {
+  "zh": "3 天前",
+  "en": "3 days ago"
+ },
+ "連絡": {
+  "zh": "联系",
+  "en": "Contact"
+ },
+ "青葉ベンチャーズ · VC": {
+  "zh": "青葉ベンチャーズ · VC",
+  "en": "青葉ベンチャーズ · VC"
+ },
+ "Step 3 の候補 · シード〜シリーズA の SaaS に投資": {
+  "zh": "Step 3 候选 · 投资种子轮到 A 轮的 SaaS",
+  "en": "Step 3 candidate · invests in seed to Series A SaaS"
+ },
+ "第4回 交流会": {
+  "zh": "第 4 届交流会",
+  "en": "Meetup #4"
+ },
+ "山本 彩": {
+  "zh": "山本 彩",
+  "en": "山本 彩"
+ },
+ "東都キャピタル · シニアアソシエイト": {
+  "zh": "東都キャピタル · 高级投资经理",
+  "en": "東都キャピタル · Senior associate"
+ },
+ "約束": {
+  "zh": "约定",
+  "en": "Promise"
+ },
+ "DD 資料の最新版を送ると伝えた": {
+  "zh": "说过会发最新版 DD 资料",
+  "en": "Said you'd send the latest DD materials"
+ },
+ "24日前": {
+  "zh": "24 天前",
+  "en": "24 days ago"
+ },
+ "松井 遥": {
+  "zh": "松井 遥",
+  "en": "松井 遥"
+ },
+ "ソラノテ · 代表": {
+  "zh": "ソラノテ · 负责人",
+  "en": "ソラノテ · CEO"
+ },
+ "紹介できる人 2 · 高橋さん・伊藤さんと共通の知人": {
+  "zh": "可引荐 2 人 · 与高橋、伊藤都认识",
+  "en": "Can introduce 2 · knows both 高橋 and 伊藤"
+ },
+ "鈴木 大輔": {
+  "zh": "鈴木 大輔",
+  "en": "鈴木 大輔"
+ },
+ "北辰製作所": {
+  "zh": "北辰製作所",
+  "en": "北辰製作所"
+ },
+ "情報不足": {
+  "zh": "信息不足",
+  "en": "Missing info"
+ },
+ "役職と「求めていること」が未入力": {
+  "zh": "职位和「在寻找」还没填",
+  "en": "Title and “Looking for” are empty"
+ },
+ "まだ 5 人です。名刺をスキャンすると、ここに増えていきます。": {
+  "zh": "目前只有 5 人。扫描名片后，这里会越来越多。",
+  "en": "Just 5 people so far. Scan cards and they'll show up here."
+ },
+ "いま連絡すると良い人": {
+  "zh": "现在适合联系的人",
+  "en": "Good to contact now"
+ },
+ "資料の再送 · 24 日間 連絡なし": {
+  "zh": "重发资料 · 24 天没联系",
+  "en": "Resend deck · no contact for 24 days"
+ },
+ "Step 3 の候補 · シリーズA の投資先を探している": {
+  "zh": "Step 3 候选 · 在找 A 轮投资标的",
+  "en": "Step 3 candidate · looking for Series A deals"
+ },
+ "伊藤さんにつなげられる": {
+  "zh": "能引荐给伊藤",
+  "en": "Can connect you to 伊藤"
+ },
+ "撮るだけで連絡先に": {
+  "zh": "拍一下就存进通讯录",
+  "en": "Snap to save a contact"
+ },
+ "交流を記録": {
+  "zh": "记录往来",
+  "en": "Log interaction"
+ },
+ "会った・話したをひとことで": {
+  "zh": "一句话记下见面和聊天",
+  "en": "One line on who you met"
+ },
+ "交換用 QR": {
+  "zh": "交换用 QR",
+  "en": "Swap QR"
+ },
+ "読んでもらうと交換完了": {
+  "zh": "对方一扫就交换完成",
+  "en": "They scan, you connect"
+ },
+ "関係の濃さ": {
+  "zh": "关系深浅",
+  "en": "Relationship depth"
+ },
+ "よく知る": {
+  "zh": "很熟",
+  "en": "Know well"
+ },
+ "名前だけ": {
+  "zh": "只知道名字",
+  "en": "Name only"
+ },
+ "6月": {
+  "zh": "6月",
+  "en": "Jun"
+ },
+ "11月": {
+  "zh": "11月",
+  "en": "Nov"
+ },
+ "人 今月 · 先月 0": {
+  "zh": "人 本月 · 上月 0",
+  "en": "this month · 0 last month"
+ },
+ "プランとのギャップ · Step 3 投資家リスト": {
+  "zh": "与计划的差距 · Step 3 投资人名单",
+  "en": "Gap vs. plan · Step 3 Investor list"
+ },
+ "VC・投資家": {
+  "zh": "VC / 投资人",
+  "en": "VCs & investors"
+ },
+ "事業会社の購買担当": {
+  "zh": "企业采购负责人",
+  "en": "Corporate buyers"
+ },
+ "足りないのは「事業会社の購買担当」。次のイベントで探せます。": {
+  "zh": "缺的是「企业采购负责人」，可以在下一场活动里找。",
+  "en": "Missing: “Corporate buyers”. You can find them at your next event."
+ },
+ "投資家が多く、事業会社のつながりが少なめです。次は製造業の…": {
+  "zh": "投资人多，和企业的联系偏少。下一步是制造业的…",
+  "en": "Lots of investors, few corporate contacts. Next, manufacturing…"
+ },
+ "イベントで会った人の 6 割と、まだ…": {
+  "zh": "活动上认识的人里有六成，还没…",
+  "en": "60% of people you met at events haven't…"
+ },
+ "10 人で解放 · あと 5 人": {
+  "zh": "满 10 人解锁 · 还差 5 人",
+  "en": "Unlocks at 10 · 5 to go"
+ },
+ "24 今月": {
+  "zh": "本月 24 人",
+  "en": "24 this month"
+ },
+ "伊藤 直子、松井 遥 ほか 22 人": {
+  "zh": "伊藤 直子、松井 遥 和另外 22 人",
+  "en": "伊藤 直子, 松井 遥 and 22 others"
+ },
+ "Step 3 の候補 · 投資 · シリーズA": {
+  "zh": "Step 3 候选 · 投资 · A 轮",
+  "en": "Step 3 candidate · Investing · Series A"
+ },
+ "中村 彩": {
+  "zh": "中村 彩",
+  "en": "中村 彩"
+ },
+ "販路を探していると話していた": {
+  "zh": "说过在找销售渠道",
+  "en": "Said they're looking for sales channels"
+ },
+ "井上 浩然": {
+  "zh": "井上 浩然",
+  "en": "井上 浩然"
+ },
+ "北辰製作所 · 購買": {
+  "zh": "北辰製作所 · 采购",
+  "en": "北辰製作所 · Purchasing"
+ },
+ "面談後のお礼がまだ": {
+  "zh": "会谈后还没道谢",
+  "en": "No thank-you since the meeting"
+ },
+ "李": {
+  "zh": "李",
+  "en": "李"
+ },
+ "李 健": {
+  "zh": "李 健",
+  "en": "李 健"
+ },
+ "共通の知人が 3 人": {
+  "zh": "有 3 位共同认识的人",
+  "en": "3 mutual contacts"
+ },
+ "伊藤 翔太": {
+  "zh": "伊藤 翔太",
+  "en": "伊藤 翔太"
+ },
+ "東都キャピタル · アソシエイト": {
+  "zh": "東都キャピタル · 投资经理",
+  "en": "東都キャピタル · Associate"
+ },
+ "山田 婷": {
+  "zh": "山田 婷",
+  "en": "山田 婷"
+ },
+ "Kitchen Lab · 創業者": {
+  "zh": "Kitchen Lab · 创始人",
+  "en": "Kitchen Lab · Founder"
+ },
+ "山口 直子": {
+  "zh": "山口 直子",
+  "en": "山口 直子"
+ },
+ "星海資本 · 投資": {
+  "zh": "星海資本 · 投资",
+  "en": "星海資本 · Investment"
+ },
+ "鈴木 由美": {
+  "zh": "鈴木 由美",
+  "en": "鈴木 由美"
+ },
+ "ミナトリンク · CTO": {
+  "zh": "ミナトリンク · CTO",
+  "en": "ミナトリンク · CTO"
+ },
+ "小林 明": {
+  "zh": "小林 明",
+  "en": "小林 明"
+ },
+ "早稲田大学 · 学生": {
+  "zh": "早稲田大学 · 学生",
+  "en": "早稲田大学 · Student"
+ },
+ "木村 大輔": {
+  "zh": "木村 大輔",
+  "en": "木村 大輔"
+ },
+ "張 拓也": {
+  "zh": "張 拓也",
+  "en": "張 拓也"
+ },
+ "渡辺 亮": {
+  "zh": "渡辺 亮",
+  "en": "渡辺 亮"
+ },
+ "佐々木 遥": {
+  "zh": "佐々木 遥",
+  "en": "佐々木 遥"
+ },
+ "王 恵": {
+  "zh": "王 恵",
+  "en": "王 恵"
+ },
+ "加藤 彩": {
+  "zh": "加藤 彩",
+  "en": "加藤 彩"
+ },
+ "林 浩然": {
+  "zh": "林 浩然",
+  "en": "林 浩然"
+ },
+ "劉": {
+  "zh": "劉",
+  "en": "劉"
+ },
+ "劉 健": {
+  "zh": "劉 健",
+  "en": "劉 健"
+ },
+ "山本 翔太": {
+  "zh": "山本 翔太",
+  "en": "山本 翔太"
+ },
+ "松本 婷": {
+  "zh": "松本 婷",
+  "en": "松本 婷"
+ },
+ "/ 286 人": {
+  "zh": "/ 286 人",
+  "en": "/ 286"
+ },
+ "20 件": {
+  "zh": "20 条",
+  "en": "20"
+ },
+ "士業・コンサル": {
+  "zh": "专业服务与咨询",
+  "en": "Advisory"
+ },
+ "投資・金融が全体の 26%。次は 製造業 57 人 → 事業会社との接点はここが入口。": {
+  "zh": "投资与金融占 26%，其次是制造业 57 人 → 和企业建立联系可以从这里入手。",
+  "en": "Investment is 26% of your network, then manufacturing with 57 → your way into corporates."
+ },
+ "人 今月 · 先月 10": {
+  "zh": "人 本月 · 上月 10",
+  "en": "this month · 10 last month"
+ },
+ "足りないのは「事業会社の購買担当」。製造業 57 人のうち、購買・調達の人は 1 人。": {
+  "zh": "缺的是「企业采购负责人」。制造业 57 人里，做采购的只有 1 人。",
+  "en": "Missing: “Corporate buyers”. Of 57 in manufacturing, only 1 works in purchasing."
+ },
+ "投資家が多く、事業会社のつながりは少なめです。イベントで会った人の 6 割とは、その後まだ話していません。": {
+  "zh": "投资人多，和企业的联系偏少。活动上认识的人里，有六成之后还没再聊过。",
+  "en": "Lots of investors, few corporate contacts. You haven't talked again with 60% of the people you met at events."
+ },
+ "投資・金融 74 / 286 人": {
+  "zh": "投资与金融 74 / 286 人",
+  "en": "Investment 74 / 286"
+ },
+ "イベントで会った 97 人のうち 58 人が 交流記録なし": {
+  "zh": "活动上认识的 97 人中，58 人没有往来记录",
+  "en": "58 of 97 people met at events have no interactions logged"
+ },
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network"
+ },
+ "人": {
+  "zh": "人",
+  "en": "people"
+ },
+ "伊": {
+  "zh": "伊",
+  "en": "伊"
+ },
+ "松": {
+  "zh": "松",
+  "en": "松"
+ },
+ "期限": {
+  "zh": "到期",
+  "en": "Due"
+ },
+ "検索": {
+  "zh": "搜索",
+  "en": "Search"
+ },
+ "主催": {
+  "zh": "主办",
+  "en": "Host"
+ },
+ "設定": {
+  "zh": "设置",
+  "en": "Settings"
+ },
+ "面談": {
+  "zh": "会谈",
+  "en": "Meeting"
+ },
+ "高": {
+  "zh": "高",
+  "en": "高"
+ },
+ "山": {
+  "zh": "山",
+  "en": "山"
+ },
+ "紹介": {
+  "zh": "引荐",
+  "en": "Referral"
+ },
+ "鈴": {
+  "zh": "鈴",
+  "en": "鈴"
+ },
+ "構造": {
+  "zh": "结构",
+  "en": "Structure"
+ },
+ "業界": {
+  "zh": "行业",
+  "en": "Industry"
+ },
+ "少し": {
+  "zh": "有点了解",
+  "en": "A little"
+ },
+ "話した人 · 月ごと": {
+  "zh": "聊过的人 · 按月",
+  "en": "People you talked to · by month"
+ },
+ "佐": {
+  "zh": "佐",
+  "en": "佐"
+ },
+ "今日": {
+  "zh": "今天",
+  "en": "Today"
+ },
+ "中": {
+  "zh": "中",
+  "en": "中"
+ },
+ "昨日": {
+  "zh": "昨天",
+  "en": "Yesterday"
+ },
+ "井": {
+  "zh": "井",
+  "en": "井"
+ },
+ "1週間前": {
+  "zh": "1 周前",
+  "en": "1 week ago"
+ },
+ "役職が未入力": {
+  "zh": "职位未填写",
+  "en": "No title yet"
+ },
+ "電話": {
+  "zh": "电话",
+  "en": "Phone"
+ },
+ "小": {
+  "zh": "小",
+  "en": "小"
+ },
+ "木": {
+  "zh": "木",
+  "en": "木"
+ },
+ "張": {
+  "zh": "張",
+  "en": "張"
+ },
+ "渡": {
+  "zh": "渡",
+  "en": "渡"
+ },
+ "王": {
+  "zh": "王",
+  "en": "王"
+ },
+ "加": {
+  "zh": "加",
+  "en": "加"
+ },
+ "林": {
+  "zh": "林",
+  "en": "林"
+ },
+ "表示": {
+  "zh": "显示",
+  "en": "Show"
+ }
+}
