@@ -137,6 +137,11 @@ export interface ProfileCardCompletenessContract {
   items: readonly { key: string; weight: number; done: boolean }[];
 }
 
+// 2026-11-30 本人资料字段的来源：self = 本人输入 / 确认；card = 自己的名片识别；ai = AI 候补（引导里推断、本人没改过）。
+export type ProfileFieldSourceCode = "self" | "card" | "ai";
+export type ProfileFieldSourceKey = "displayName" | "organization" | "role" | "bio" | "email" | "phone" | "lineId" | "wechatId";
+export type ProfileFieldSourcesContract = Partial<Record<ProfileFieldSourceKey, ProfileFieldSourceCode>>;
+
 // 用户可直接编辑的核心资料。名片档案扩展字段全部可选，容忍稀疏数据。
 export interface ManualProfileContract extends IndustrySelectionContract {
   publicFields?: ProfilePublicFieldsContract;
@@ -164,6 +169,8 @@ export interface ManualProfileContract extends IndustrySelectionContract {
   matchFields?: ProfileMatchFieldsContract;
   /** 2026-11-30 プロフィール画像；没选过 = 省略（null 只出现在 PUT 里表示清除）。 */
   avatar?: ProfileAvatarContract | null;
+  /** 2026-11-30 本人资料按字段的来源（設定 › プロフィール 每行旁的「本人 / 名刺から / AI 候補」）；没记过的字段省略。 */
+  fieldSources?: ProfileFieldSourcesContract;
   updatedAt: string;
 }
 

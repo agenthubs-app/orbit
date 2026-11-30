@@ -52,6 +52,8 @@ export const accountProfileObject = z.object({
     sources: z.record(z.string(), z.enum(["inferred", "confirmed"])).optional(), evidence: z.record(z.string(), z.string()).optional(), inferredAt: z.string().optional(),
   }).optional(),
   avatar: profileAvatarReadSchema,
+  // 2026-11-30 本人资料字段来源：值宽容读成字符串（未知值由客户端忽略），不让一个坏值丢掉整份资料。
+  fieldSources: z.record(z.string(), z.string()).optional(),
   updatedAt: z.string(),
 });
 export const profileAccountObject = z.object({

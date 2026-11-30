@@ -619,3 +619,5 @@ export type { SignupFunnelClient, SignupFunnelEventName, SignupFunnelOpenedInput
 export type { AccountTierContract, AccountUsageContract, AccountUsageFeatureContract, AccountUsageItemContract, AccountUsageTierLimitContract, AccountUsageUnitContract } from "./account-usage";
 // 2026-11-30 プロフィール画像（第一期：人像 + 底色；GET/PUT /api/profile、人脈カード）
 export type { ProfileAvatarContract, ProfileAvatarStyleCode } from "./profile";
+// 2026-12-01 新风格外观（主色 + 背景）按账户保存：GET/PUT /api/account/appearance-preference
+export type { AccountAccentCode, AccountAppearancePreferenceContract, AccountAppearancePreferenceSaveReceiptContract, AccountBackgroundCode } from "./account-appearance-preference";

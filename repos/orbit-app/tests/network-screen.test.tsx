@@ -80,7 +80,7 @@ const goal = { ids: ["c-takahashi"], truncated: false, asOf: "2026-10-18T00:00:0
 const offlineResult = { success: false, status: 0, error: { message: "offline" } };
 const answers = {
   "/api/contacts/goal-related-ids": goal,
-  "/api/contacts/value-lines?ids=c-ito&lang=en": { lines: [{ contactId: "c-ito", state: "ready", relation: "Led two Series A raises as CFO.", evidence: ["card", "memo:面談メモ"] }] },
+  "/api/contacts/value-lines?ids=c-ito&lang=ja": { lines: [{ contactId: "c-ito", state: "ready", relation: "Led two Series A raises as CFO.", evidence: ["card", "memo:面談メモ"] }] },
   "/api/agent/plans/v2/contacts/c-ito/fit": { contactId: "c-ito", fits: [{ planId: "p1", goal: "シリーズA", itemId: "cfo", shortLabel: "CFO 経験者", emoji: "📊", status: "candidate", reason: "役職が CFO" }] },
   "/api/invite-codes/connections/c-suzuki": { contactId: "c-suzuki", connectedAt: "2026-10-08T03:00:00.000Z", via: { code: "7Q2K-8M4P" }, sharedByMe: ["organization"], sharedByPeer: ["organization", "email", "offering", "seeking"], pausedFields: ["email"] },
   // contact-reach R42: the invite-linked person can be messaged (no conversation yet); c-ito's read fails → e-mail draft.

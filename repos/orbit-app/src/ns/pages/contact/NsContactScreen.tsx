@@ -39,7 +39,8 @@ import { NsContactView } from "./NsContactView";
 import { NS_METHOD_NAME_KEY, nsContactData, nsTimelineNotes, type ContactT, type NsMethodKind, type TimelineEntryNote } from "./ns-contact-model";
 
 interface ValueLine { relation?: string | null; evidence?: string[] }
-const valueLineLang = (language: string) => (language === "zh" ? "zh" : "en");
+// 服务端 lang 取 zh / en / ja（Web 898eb1d4d；ja 旧行没有日文时服务端回落 en）。
+const valueLineLang = (language: string) => (language === "zh" || language === "ja" ? language : "en");
 // 本次 App 会话里每个人最后一次的回答（只在内存）：再打开同一人时立刻画出，不闪（同旧页）。
 const valueLineCache = new Map<string, ValueLine | null>();
 const TOAST_MS = 2_000;
