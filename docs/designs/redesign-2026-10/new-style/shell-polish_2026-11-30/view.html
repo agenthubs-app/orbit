@@ -9,7 +9,7 @@
 (async () => {
   const q = new URLSearchParams(location.search);
   const kind = q.get('k') === 'm' ? 'm' : 'd';
-  const vid = q.get('v') || 'g';
+  const vid = q.get('t') === 'dark' ? 'now' : (q.get('v') || 'g');
   /* ?p= 页面：network / events / task / inbox / home */
   const PAGES = {
     network: ['network-new-style-proposal.html', 'nL', 'network-mobile.html', '人脈'],
@@ -19,14 +19,16 @@
     home: ['home-new-style-proposal.html', 'hL', 'home-mobile.html', 'ホーム'],
   };
   const pg = PAGES[q.get('p')] || PAGES.network;
-  const bid = pg[1];
+  /* ?t=dark 深色：电脑用同页深色画框（nL → nD），手机用第二个（深色）画框；加载 dark-g.css（深色浮起草案），右下角可切「新 / 现在」 */
+  const dark = q.get('t') === 'dark';
+  const bid = dark ? (kind === 'd' ? pg[1].replace(/L$/, 'D') : '.m3.mw[data-theme="dark"]') : pg[1];
   const src = kind === 'd' ? '../ja-web-desktop_2026-11-29/' + pg[0] : '../ja-web-mobile_2026-11-30/' + pg[2];
   const abs = (p) => new URL(p, location.href).href;
-  let html = await (await fetch(src)).text();
+  let html = await (await fetch(src, { cache: 'no-store' })).text();
   const boot = `
 <script>window.BID = ${JSON.stringify(bid)};<\/script>
-<script src="${abs('skin.js')}"><\/script>
-<script src="${abs('bgpick.js')}"><\/script>
+<script src="${abs('skin.js?t=' + Date.now())}"><\/script>
+<script src="${abs('bgpick.js?t=' + Date.now())}"><\/script>
 <script>
 /* 电脑版边界做法（?f=）：
    p1 内容面板 = 侧栏区域比底色深一点，右边内容放进底色圆角面板（有细边）；面板不再比底色浅，免得白卡片浮不起来；
@@ -82,7 +84,7 @@ const HEAD = {
   st.textContent = ${JSON.stringify(kind)} === 'd'
     ? 'html,body{background:' + bg + '!important;margin:0}' +
       'html body #' + BID + '{width:1440px!important;margin:0 auto!important;min-height:100vh;box-shadow:none!important;border-radius:0!important}' +
-      'html body #' + BID + ' .side3{position:sticky;top:0;height:100vh;align-self:start}' + FRAME[${JSON.stringify(q.get('f') || 'p3')}](bg) + HEAD[${JSON.stringify(q.get('h') || '3')}](RAISE[v.raise] || '')
+      'html body #' + BID + ' .side3{position:sticky;top:0;height:100vh;align-self:start}' + FRAME[${JSON.stringify(dark ? 'none' : (q.get('f') || 'p3'))}](bg) + HEAD[${JSON.stringify(q.get('h') || '3')}](RAISE[v.raise] || '')
     : 'html,body{background:' + bg + '!important;margin:0}' +
       'html body .m3.mw{width:100%!important;max-width:640px;margin:0 auto!important;border-radius:0!important;height:auto!important;min-height:100vh;overflow:visible!important;box-shadow:none!important}' +
       'html body .m3.mw .mw-sb{display:none!important}' +
@@ -90,7 +92,17 @@ const HEAD = {
       'body > .ns-acc{display:none!important}' +
       'html body .m3.mw .mw-tab{position:fixed!important;bottom:14px!important;left:max(14px,calc(50% - 306px))!important;right:max(14px,calc(50% - 306px))!important;width:auto!important;z-index:20}';
   document.head.appendChild(st);
-  bgPick(${JSON.stringify(kind)});
+  if (${JSON.stringify(dark)}) {
+    const D = ${JSON.stringify(kind)} === 'd';
+    const x = document.createElement('style');
+    x.textContent = 'html,body{background:#050506!important}' + (D ? 'html body #' + BID + '{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px -10px rgba(0,0,0,.9)!important}' : '') + 'body > .ns-acc{display:none!important}';
+    document.head.appendChild(x);
+    const ln = document.createElement('link'); ln.rel = 'stylesheet'; ln.href = ${JSON.stringify(abs('dark-g.css?t=' + Date.now()))}; document.head.appendChild(ln);
+    const b = document.createElement('button');
+    b.style.cssText = 'position:fixed;z-index:99;' + (D ? 'left:12px;bottom:12px' : 'left:50%;transform:translateX(-50%);bottom:92px') + ';border:0;border-radius:999px;padding:8px 14px;font:600 12px Inter,"Noto Sans JP",sans-serif;background:#fff;color:#111;box-shadow:0 4px 16px rgba(0,0,0,.5);cursor:pointer';
+    const lbl = () => { b.textContent = ln.disabled ? '深色：现在（点切到新方案）' : '深色：新方案（点切回现在）'; };
+    b.onclick = () => { ln.disabled = !ln.disabled; lbl(); }; lbl(); document.body.appendChild(b);
+  } else bgPick(${JSON.stringify(kind)});
 })(0);
 <\/script>`;
   html = html.replace(/<head>/i, `<head><base href="${abs(src)}"><meta name="viewport" content="width=device-width, initial-scale=1">`)

@@ -222,6 +222,8 @@ NS.meta = (lead, label, sub, tone = '') => `<div class="tc mcell"><span class="l
   };
   let t = 0;
   const schedule = () => { clearTimeout(t); t = setTimeout(apply, 20); };
-  const start = () => { apply(); new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); };
-  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+  let on = false;
+  const start = () => { if (on || !document.body) return; on = true; apply(); new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); };
+  /* 正常页面等 DOMContentLoaded；被 document.write 整页写入时（预览单页）这个事件可能不来，再用 load 和轮询兜底 */
+  if (document.body) start(); else { document.addEventListener('DOMContentLoaded', start); window.addEventListener('load', start); const poll = setInterval(() => { if (document.body) { clearInterval(poll); start(); } }, 50); }
 })();

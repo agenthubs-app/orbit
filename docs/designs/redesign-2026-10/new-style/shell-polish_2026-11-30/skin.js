@@ -82,7 +82,6 @@ function css(v) {
   ${S} .side3 a.on { ${onCss} }
   ${S} .side3 .lg, ${S} .mw-shell .lg { background: ${v.logo.bg} !important; ${v.logo.raise ? `box-shadow:${RAISE.key}!important;` : 'box-shadow:none!important;'} display:grid!important; place-items:center!important; color: transparent !important; }
   ${S} .mw-shell .avM.self { ${AV[v.av]} }
-  ${S} .mw-tab { background: color-mix(in oklab, ${v.bg} 88%, transparent) !important; }
   ${v.controls ? ctl(v) : ''}
   ${v.toon ? toonCss() : ''}`;
 }
@@ -165,7 +164,7 @@ function ctl(v) {
 
 /* 把方案套到一个设计稿文档上：只留一个画面，叠加样式，换 Logo 和头像 */
 function skinDoc(doc, v, kind, bid) {
-  const board = kind === 'd' ? doc.getElementById(bid || 'nL') : doc.querySelector('.m3.mw');
+  const board = kind === 'd' ? doc.getElementById(bid || 'nL') : doc.querySelector(bid && bid.startsWith('.') ? bid : '.m3.mw');
   if (!board) return null;
   doc.body.replaceChildren(board);
   doc.documentElement.dataset.accent = 'indigo';

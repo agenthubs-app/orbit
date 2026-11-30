@@ -35,7 +35,6 @@ function bgCss(b, kind) {
   ${S} .lsrch:active, ${S} .srcs > span:active, ${S} .fbtn:active, ${S} .btn3:not(.p):active { box-shadow: ${pr} !important; }
   ${S} .seg3 { background: ${well} !important; box-shadow: inset 0 1px 2px rgba(${t},.10) !important; }
   ${S} .seg3 > span:not(.on) { box-shadow: none !important; }
-  ${S} .mw-tab { background: color-mix(in oklab, ${b.hex} 88%, transparent) !important; }
   ${S} .mw-shell .avM.self { box-shadow: 0 0 0 1px rgba(${t},.08), 0 2px 6px -2px rgba(${t},.25) !important; }`;
 }
 
