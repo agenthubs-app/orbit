@@ -3576,5 +3576,21 @@
  "見込み顧客の探し方": {
   "zh": "怎么找潜在客户",
   "en": "How to find prospects"
+ },
+ "業界・役職層・出会った場所": {
+  "zh": "行业、职级、认识的场合",
+  "en": "Industry, seniority, where you met"
+ },
+ "投資・金融の 74人のうち、経営層は 9人だけです。部長クラスが中心です。": {
+  "zh": "投资与金融的 74 人中，决策层只有 9 人，以部长级为主。",
+  "en": "Only 9 of your 74 people in investment are decision makers; most are department heads."
+ },
+ "根拠：業界 × 役職層": {
+  "zh": "依据：行业 × 职级",
+  "en": "Based on: industry × seniority"
+ },
+ "業界を選んでください": {
+  "zh": "请选择行业",
+  "en": "Pick an industry"
  }
 }
