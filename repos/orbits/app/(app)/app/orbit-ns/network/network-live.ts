@@ -14,53 +14,66 @@ import { useAreaChanges } from "../../orbit-change-watch";
 import { readCurrentInviteCode } from "../../orbit-2026/add/invite/invite-api";
 import { useNetworkT, type NetworkT } from "../../orbit-2026/network/ContactDrawer";
 import { networkApi } from "../../orbit-2026/network/network-api";
-import { EMPTY_FILTERS, filterCount, industryOptionLabel, networkQuery, tokyoMonthDay, type NetworkFilters, type NetworkTab } from "../../orbit-2026/network/network-model";
+import { EMPTY_FILTERS, filterCount, industryOptionLabel, networkQuery, type NetworkFilters, type NetworkTab } from "../../orbit-2026/network/network-model";
 import { bucketLabel, useAnalysisT, type AnalysisT } from "../../orbit-2026/network-analysis/analysis-labels";
 import { initials } from "../../orbit-2026/ui/Basics";
+import { lastTouch, monthlyAddedFromCounts, networkPoint, type LastTouchDate, type NetworkPointKind } from "../../../../../shared/compute/network-list-derivations";
 import type { NsAvatarTone, NsNetworkPerson, NsNetworkVM, NsTagKind } from "./network-vm";
 
 /** 设计稿电脑版名单不翻页时最多显示的人数；超过即「多」的状态（翻页 / 手机滑到底）。 */
 export const NS_NETWORK_PAGE = 20;
 const TONES: NsAvatarTone[] = ["mc1", "mc2", "mc3", "mc4", "mc5"];
 const toneOf = (id: string): NsAvatarTone => TONES[[...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % TONES.length]!;
-const DAY = 86_400_000;
-const tokyoDay = (ms: number) => Math.floor((ms + 9 * 3_600_000) / DAY);
 
-/** D1「つながりのポイント」：只用已有字段，优先级 プラン > 約束 > 提携 > 紹介 > 情報不足。 */
-function point(card: ContactCardDTO, link: ContactGoalRelatedLinkDTO | undefined, language: OrbitLanguage): { tag: string | null; kind: NsTagKind; memo: string } {
+// 2026-11-30 两端共用定义：shared/compute/network-list-derivations.ts（③ 要点 / ④ 最終接点 / ① 每月新增）。这里只把结果换成文字。
+const POINT: Record<NetworkPointKind, [ja: string, tone: NsTagKind]> = {
+  promise: ["約束", "todo"], plan: ["プラン", "goal"], seeking: ["求めている", "goal"], offering: ["提供できる", "goal"],
+  referral: ["紹介", "ask"], partnership: ["提携", "offer"], thin: ["情報不足", "plain"],
+};
+const FIELD_KEY = { role: "detailFieldRole", organization: "detailFieldCompany" } as const;
+
+function point(card: ContactCardDTO, link: ContactGoalRelatedLinkDTO | undefined, hasPlan: boolean, language: OrbitLanguage, t: NetworkT): { tag: string | null; kind: NsTagKind; memo: string } {
   const insight = card.insightPreview ? (language === "en" ? card.insightPreview.en : card.insightPreview.zh) : "";
   const next = card.nextActionPreview.trim();
-  if (card.goalRelated || link?.label) return { tag: "プラン", kind: "goal", memo: link?.label ?? insight };
-  if (card.status === "needs_follow_up" && next) return { tag: "約束", kind: "todo", memo: next };
-  if (card.valueTypes?.includes("commercial_opportunity")) return { tag: "提携", kind: "offer", memo: insight || next };
-  if (card.valueTypes?.includes("referral_path")) return { tag: "紹介", kind: "ask", memo: insight || next };
-  if ((card.density ?? 1) === 1) return { tag: "情報不足", kind: "plain", memo: insight || next };
-  return { tag: null, kind: "plain", memo: insight || next };
+  const missing = (["role", "organization"] as const).filter((f) => !card[f].trim());
+  const p = networkPoint({
+    // Web 列表没有逐人的跟进标题：「要跟进」状态 + 下一步提示 = 未完成的约定。
+    openFollowUp: card.status === "needs_follow_up" && next ? { title: next } : null,
+    // 「おすすめの基準」设定还没做：一律按 プラン；没有计划时走供需（Web 列表暂无供需匹配数据 → 不出该标签）。
+    basis: "plan", hasPlan, planLink: card.goalRelated || link?.label ? { label: link?.label ?? insight } : null, demand: null,
+    valueTypes: card.valueTypes ?? [], insightPreview: insight, nextActionPreview: next, density: card.density ?? 1, missingFields: missing,
+  });
+  if (!p) return { tag: null, kind: "plain", memo: insight || next };
+  const [tag, kind] = POINT[p.kind];
+  const memo = p.kind === "thin" ? (missing.length ? t("pointThin", { fields: missing.map((f) => t(FIELD_KEY[f])).join("・") }) : insight || next) : p.basis;
+  return { tag, kind, memo };
 }
 
 const CHANNEL: Record<string, [icon: string, key: Parameters<NetworkT>[0]]> = {
   meeting: ["msg", "logChannelMeeting"], call: ["phone", "logChannelCall"], event: ["ticket", "logChannelEvent"], other: ["note", "logChannelOther"],
   email: ["mail", "touchEmail"], calendar: ["calendar", "touchCalendar"], referral: ["users", "touchReferral"], note: ["pen", "touchNote"],
 };
-const CHIP: Record<string, [icon: string, key: Parameters<NetworkT>[0]]> = {
-  meishi: ["card", "chipMeishi"], phone: ["phone", "chipPhone"], linkedin: ["link", "chipManual"], event: ["ticket", "chipEvent"], manual: ["pen", "chipManual"], self: ["check", "chipSelf"],
+const SOURCE: Record<string, [icon: string, key: Parameters<NetworkT>[0] | null]> = {
+  meishi: ["card", "touchSourceMeishi"], self: ["user", "touchSourceSelf"], event: ["ticket", "chipEvent"], phone: ["phone", "chipPhone"], manual: ["pen", "chipManual"], linkedin: ["link", null],
 };
 
-/** D2「最終接点」：有往来 = 方式 + 今日 / 昨日 / n日前（30 天起写 M/D）；没有 = 出どころ + 加入日期。 */
-function touch(card: ContactCardDTO, nowMs: number, t: NetworkT): { icon: string; how: string; when: string } {
-  const at = card.lastInteractionAt ? Date.parse(card.lastInteractionAt) : NaN;
-  if (Number.isFinite(at)) {
-    const days = tokyoDay(nowMs) - tokyoDay(at);
-    const [icon, key] = CHANNEL[card.lastInteractionChannel ?? "note"] ?? CHANNEL.note!;
-    const when = days <= 0 ? t("touchToday") : days === 1 ? t("touchYesterday") : days < 30 ? t("touchDaysAgo", { n: days }) : tokyoMonthDay(card.lastInteractionAt!);
-    return { icon, how: t(key), when };
-  }
-  const [icon, key] = CHIP[card.sourceChip ?? "manual"] ?? CHIP.manual!;
-  return { icon, how: card.sourceChip === "linkedin" ? "LinkedIn" : t(key), when: card.addedAt ? tokyoMonthDay(card.addedAt) : "" };
+function dateText(d: LastTouchDate | null, t: NetworkT): string {
+  if (!d) return "";
+  if (d.kind === "today") return t("touchToday");
+  if (d.kind === "daysAgo") return t("touchDaysAgo", { n: d.n });
+  return d.kind === "monthDay" ? `${d.month}/${d.day}` : `${d.year}/${d.month}/${d.day}`;
 }
 
-function person(card: ContactCardDTO, links: ReadonlyMap<string, ContactGoalRelatedLinkDTO>, nowMs: number, t: NetworkT, language: OrbitLanguage): NsNetworkPerson {
-  const p = point(card, links.get(card.id), language);
+/** ④「最終接点」：方式（或来源）+ 日期。 */
+function touch(card: ContactCardDTO, nowMs: number, t: NetworkT): { icon: string; how: string; when: string } {
+  const lt = lastTouch(card, nowMs);
+  if (lt.method.kind === "channel") { const [icon, key] = CHANNEL[lt.method.channel] ?? CHANNEL.note!; return { icon, how: t(key), when: dateText(lt.date, t) }; }
+  const [icon, key] = SOURCE[lt.method.chip] ?? SOURCE.manual!;
+  return { icon, how: key ? t(key) : "LinkedIn", when: dateText(lt.date, t) };
+}
+
+function person(card: ContactCardDTO, links: ReadonlyMap<string, ContactGoalRelatedLinkDTO>, hasPlan: boolean, nowMs: number, t: NetworkT, language: OrbitLanguage): NsNetworkPerson {
+  const p = point(card, links.get(card.id), hasPlan, language, t);
   const tc = touch(card, nowMs, t);
   const base = card.density === 2 || card.density === 3 ? card.density : 1;
   return {
@@ -98,11 +111,9 @@ function analysis(summary: ContactCardSummaryDTO, view: NetworkAnalysisViewDTO |
   };
 }
 
-/** 手机主卡 D5：近 12 个东京月（最后一个 = 本月）每月新增 → 柱高百分比。 */
+/** 手机主卡 ①：近 12 个东京月每月新增 → 柱高百分比（共用推导 monthlyAddedFromCounts）。 */
 function monthBars(byMonth: Record<string, number> | undefined, nowMs: number): number[] {
-  const d = new Date(nowMs + 9 * 3_600_000);
-  const keys = Array.from({ length: 12 }, (_, k) => { const m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 11 + k, 1)); return `${m.getUTCFullYear()}-${String(m.getUTCMonth() + 1).padStart(2, "0")}`; });
-  const values = keys.map((k) => byMonth?.[k] ?? 0);
+  const values = monthlyAddedFromCounts(byMonth, nowMs).map((b) => b.count);
   const max = Math.max(1, ...values);
   return values.map((v) => Math.round(v / max * 100));
 }
@@ -240,7 +251,8 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
     const monthStart = (() => { const d = new Date(nowMs + 9 * 3_600_000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) - 9 * 3_600_000; })();
     const addedPeople = base.added.filter((c) => c.addedAt && Date.parse(c.addedAt) >= monthStart);
     const addedThisMonth = summary.addedThisMonth ?? 0;
-    const people = list.map((c) => person(c, links, nowMs, t, language));
+    const hasPlan = links.size > 0 || (summary.tabCounts?.goalRelated ?? 0) > 0 || Boolean(view?.structure?.hasPlan);
+    const people = list.map((c) => person(c, links, hasPlan, nowMs, t, language));
     const tabTotal = tab === "goal" ? summary.tabCounts?.goalRelated ?? 0 : tab === "follow" ? summary.tabCounts?.needsFollowUp ?? 0 : total;
     const matchedTotal = matched ?? tabTotal;
     return {
@@ -250,10 +262,10 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
       addedOthers: Math.max(0, addedThisMonth - Math.min(2, addedPeople.length)),
       tabs: { all: total, goal: summary.tabCounts?.goalRelated ?? 0, follow: summary.tabCounts?.needsFollowUp ?? 0 },
       people,
-      mobilePeople: (mobile?.items ?? list).map((c) => person(c, links, nowMs, t, language)),
+      mobilePeople: (mobile?.items ?? list).map((c) => person(c, links, hasPlan, nowMs, t, language)),
       many: total > NS_NETWORK_PAGE,
       paging: { page, pages: Math.max(1, Math.ceil(matchedTotal / NS_NETWORK_PAGE)), from: list.length ? (page - 1) * NS_NETWORK_PAGE + 1 : 0, to: (page - 1) * NS_NETWORK_PAGE + list.length, matched: matchedTotal, mobileHasMore: Boolean(mobile?.cursor) },
-      opportunities: base.follow.map((c) => { const p = point(c, links.get(c.id), language); return { id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), name: c.displayName, tag: p.tag ?? "約束", tagKind: p.tag ? p.kind : "todo", reason: c.nextActionPreview.trim() || p.memo }; }),
+      opportunities: base.follow.map((c) => { const p = point(c, links.get(c.id), hasPlan, language, t); return { id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), name: c.displayName, tag: p.tag ?? "約束", tagKind: p.tag ? p.kind : "todo", reason: c.nextActionPreview.trim() || p.memo }; }),
       inviteCode: invite,
       analysis: analysis(summary, view, language, t, at),
       monthlyAddedBars: monthBars(summary.addedByMonth, nowMs),
