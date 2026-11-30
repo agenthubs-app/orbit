@@ -198,7 +198,8 @@
  },
  "人脈・イベント・予定を知っている秘書": {
   "zh": "熟悉你的人脉、活动和日程的助手",
-  "en": "An assistant who knows your network, events and schedule"
+  "en": "Knows your network, events, plans",
+  "src": "sync-mobile-short"
  },
  "どこからでも": {
   "zh": "随处唤起",
@@ -620,7 +621,8 @@
  },
  "販路を探していると話していた": {
   "zh": "说过在找销售渠道",
-  "en": "Said they're looking for sales channels"
+  "en": "Seeking sales channels",
+  "src": "sync-mobile-short"
  },
  "山本 直子": {
   "zh": "山本 直子",
@@ -724,7 +726,8 @@
  },
  "製造業の販路を探している人": {
   "zh": "在找制造业销售渠道的人",
-  "en": "People looking for manufacturing sales channels"
+  "en": "Seeking mfg sales channels",
+  "src": "sync-mobile-short"
  },
  "先月会った人": {
   "zh": "上个月见过的人",
@@ -844,7 +847,8 @@
  },
  "「半導体 商社」につながりそうな人をたどる": {
   "zh": "顺着人脉找可能连到「半导体 贸易公司」的人",
-  "en": "Trace people who might connect you to “semiconductor trading”"
+  "en": "Find links to “semiconductor trading”",
+  "src": "sync-mobile-short"
  },
  "イベントで探す": {
   "zh": "在活动中找",
@@ -852,7 +856,8 @@
  },
  "半導体・商社の人が来るイベント": {
   "zh": "半导体、贸易公司的人会来的活动",
-  "en": "Events where semiconductor and trading people go"
+  "en": "Events with chip & trading people",
+  "src": "sync-mobile-short"
  },
  "伊藤": {
   "zh": "伊藤",
@@ -976,7 +981,8 @@
  },
  "期限 今日 · 11/20 の約束から 24 日": {
   "zh": "今天截止 · 距 11/20 的约定已 24 天",
-  "en": "Due today · 24 days since the 11/20 promise"
+  "en": "Due today · 24 days since 11/20",
+  "src": "sync-mobile-short"
  },
  "伊藤 直子さんにお礼を送る": {
   "zh": "给 伊藤 直子 发感谢信",
@@ -1012,7 +1018,8 @@
  },
  "続けて質問・依頼を入力": {
   "zh": "继续提问或提出请求",
-  "en": "Ask a follow-up or make a request"
+  "en": "Ask a follow-up",
+  "src": "sync-mobile-short"
  },
  "CFO Night に行く価値は？ の操作": {
   "zh": "「CFO Night 值得去吗？」的操作",
@@ -1132,7 +1139,8 @@
  },
  "11/05「DD 資料の件、改めてご連絡します」": {
   "zh": "11/05「DD 资料的事，我再联系你」",
-  "en": "11/05 “I'll get back to you about the DD materials”"
+  "en": "11/05 “I will follow up on the DD deck”",
+  "src": "sync-mobile-short"
  },
  "Task「山本さんに資料を再送」": {
   "zh": "Task「给山本重发资料」",
@@ -1272,7 +1280,8 @@
  },
  "承認したときだけタスクに": {
   "zh": "你同意后才加入 Task",
-  "en": "Added to Task only if you approve"
+  "en": "To Task only if approved",
+  "src": "sync-mobile-short"
  },
  "名刺の取り込み完了": {
   "zh": "名片导入完成",
@@ -1384,7 +1393,8 @@
  },
  "3 日前の面談 · 下書きあり": {
   "zh": "3 天前面谈过 · 已有草稿",
-  "en": "Met 3 days ago · draft ready"
+  "en": "3 days ago · draft ready",
+  "src": "sync-mobile-short"
  },
  "CFO Night の申込は 12/5 まで": {
   "zh": "CFO Night 报名截至 12/5",
@@ -1408,7 +1418,8 @@
  },
  "共通の関心：製造業の販路": {
   "zh": "共同关注：制造业销售渠道",
-  "en": "Shared interest: manufacturing sales channels"
+  "en": "Shared: mfg sales channels",
+  "src": "sync-mobile-short"
  },
  "山本 彩さんに資料を再送する期限です": {
   "zh": "今天该给山本 彩 重发资料了",
@@ -1472,7 +1483,8 @@
  },
  "製造業の販路": {
   "zh": "制造业销售渠道",
-  "en": "Manufacturing sales channels"
+  "en": "Mfg sales channels",
+  "src": "sync-mobile-short"
  },
  "メモ · 11/18 更新": {
   "zh": "笔记 · 11/18 更新",
@@ -1756,7 +1768,8 @@
  },
  "今月の名刺交換": {
   "zh": "本月交换名片",
-  "en": "Cards exchanged this month"
+  "en": "Cards this month",
+  "src": "sync-mobile-short"
  },
  "先月 2 枚": {
   "zh": "上月 2 张",
@@ -1816,11 +1829,13 @@
  },
  "山本 彩さんに資料を再送": {
   "zh": "给 山本 彩 重发资料",
-  "en": "Resend materials to 山本 彩"
+  "en": "Resend to 山本 彩",
+  "src": "sync-mobile-short"
  },
  "DD 資料の最新版を送ると伝えた": {
   "zh": "说过会发最新版 DD 资料",
-  "en": "Said you'd send the latest DD materials"
+  "en": "Promised DD deck",
+  "src": "sync-mobile-short"
  },
  "お礼": {
   "zh": "致谢",

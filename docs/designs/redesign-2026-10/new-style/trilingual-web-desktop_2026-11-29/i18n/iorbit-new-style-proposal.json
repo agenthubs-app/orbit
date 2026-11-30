@@ -83,7 +83,8 @@
  },
  "人脈・イベント・予定を知っている秘書": {
   "zh": "熟悉你的人脉、活动和日程的助手",
-  "en": "An assistant who knows your network, events and schedule"
+  "en": "Knows your network, events, plans",
+  "src": "sync-mobile-short"
  },
  "人脈やイベント、プランのこと。iOrbit に聞いてください。": {
   "zh": "人脉、活动、计划，都可以问 iOrbit。",
@@ -180,7 +181,8 @@
  },
  "期限 今日 · 11/20 の約束から 24 日": {
   "zh": "今天截止 · 距 11/20 的约定已 24 天",
-  "en": "Due today · 24 days since the 11/20 promise"
+  "en": "Due today · 24 days since 11/20",
+  "src": "sync-mobile-short"
  },
  "伊藤 直子さんにお礼を送る": {
   "zh": "给 伊藤 直子 发感谢信",
@@ -232,7 +234,8 @@
  },
  "続けて質問・依頼を入力": {
   "zh": "继续提问或提出请求",
-  "en": "Ask a follow-up or make a request"
+  "en": "Ask a follow-up",
+  "src": "sync-mobile-short"
  },
  "毎週の振り返り": {
   "zh": "每周回顾",
@@ -252,7 +255,8 @@
  },
  "製造業の販路を探している人": {
   "zh": "在找制造业销售渠道的人",
-  "en": "People looking for manufacturing sales channels"
+  "en": "Seeking mfg sales channels",
+  "src": "sync-mobile-short"
  },
  "第4回 交流会の振り返り": {
   "zh": "第4回 交流会 回顾",

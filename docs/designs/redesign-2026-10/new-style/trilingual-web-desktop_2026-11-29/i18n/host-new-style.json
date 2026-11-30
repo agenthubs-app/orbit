@@ -212,8 +212,8 @@
  },
  "未公開 · 申込ページは閉じています": {
   "zh": "未公开 · 报名页已关闭",
-  "en": "Not published · sign-up page closed",
-  "src": "product"
+  "en": "Unpublished · sign-up closed",
+  "src": "sync-mobile-short"
  },
  "アーカイブ": {
   "zh": "已归档",
@@ -296,8 +296,8 @@
  },
  "質問を自分で作る": {
   "zh": "自己设计问题",
-  "en": "Write your own questions",
-  "src": "product"
+  "en": "Own questions",
+  "src": "sync-mobile-short"
  },
  "基本情報": {
   "zh": "基本信息",
@@ -486,7 +486,8 @@
  },
  "未公開": {
   "zh": "未公开",
-  "en": "Not published"
+  "en": "Private",
+  "src": "sync-mobile-short"
  },
  "結果を公開": {
   "zh": "公开结果",
@@ -1694,7 +1695,8 @@
  },
  "開場から": {
   "zh": "开场已",
-  "en": "Since doors opened"
+  "en": "Since open",
+  "src": "sync-mobile-short"
  },
  "運営の進捗 · 4 / 5": {
   "zh": "运营进度 · 4 / 5",
@@ -2486,7 +2488,8 @@
  },
  "公開後に変わった席": {
   "zh": "公开后变动的座位",
-  "en": "Changed after go-live"
+  "en": "Moved after publish",
+  "src": "sync-mobile-short"
  },
  "1卓 7〜9名": {
   "zh": "每桌 7–9 人",
@@ -2578,7 +2581,8 @@
  },
  "新しく来た人の席を変える": {
   "zh": "调整新来的人的座位",
-  "en": "Change a newcomer's seat"
+  "en": "Move a newcomer",
+  "src": "sync-mobile-short"
  },
  "自動で入った席から移します。本人の画面もすぐ変わります": {
   "zh": "从自动安排的座位换走，本人的页面也会立即更新",
@@ -3202,7 +3206,8 @@
  },
  "VC・投資家 +2名": {
   "zh": "VC、投资人 +2 人",
-  "en": "VCs & investors +2"
+  "en": "Investors +2",
+  "src": "sync-mobile-short"
  },
  "Step 3 投資家リスト · 3 / 7人": {
   "zh": "Step 3 投资人名单 · 3 / 7 人",
@@ -3422,7 +3427,8 @@
  },
  "変更": {
   "zh": "修改",
-  "en": "Change"
+  "en": "Edit",
+  "src": "sync-mobile-short"
  },
  "削除": {
   "zh": "删除",

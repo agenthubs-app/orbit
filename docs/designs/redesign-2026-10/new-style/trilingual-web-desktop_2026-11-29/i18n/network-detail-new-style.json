@@ -520,8 +520,8 @@
  },
  "会社・役職": {
   "zh": "公司与职位",
-  "en": "Company & title",
-  "src": "product"
+  "en": "Company",
+  "src": "sync-mobile-short"
  },
  "力になれること": {
   "zh": "能提供",
@@ -774,7 +774,8 @@
  },
  "確認が必要": {
   "zh": "需要确认",
-  "en": "Needs review"
+  "en": "Review",
+  "src": "sync-mobile-short"
  },
  "順番待ち": {
   "zh": "排队中",
@@ -1507,7 +1508,8 @@
  },
  "VC・投資家": {
   "zh": "VC / 投资人",
-  "en": "VCs & investors"
+  "en": "Investors",
+  "src": "sync-mobile-short"
  },
  "足りている": {
   "zh": "已够",
@@ -2143,7 +2145,8 @@
  },
  "DD 資料の最新版を送ると伝えた": {
   "zh": "说过会发最新版 DD 资料",
-  "en": "Said you'd send the latest DD materials"
+  "en": "Promised DD deck",
+  "src": "sync-mobile-short"
  },
  "松井 遥": {
   "zh": "松井 遥",
@@ -2399,7 +2402,8 @@
  },
  "販路を探していると話していた": {
   "zh": "说过在找销售渠道",
-  "en": "Said they're looking for sales channels"
+  "en": "Seeking sales channels",
+  "src": "sync-mobile-short"
  },
  "井上 浩然": {
   "zh": "井上 浩然",
@@ -2643,7 +2647,8 @@
  },
  "名前・会社を読んでいます…": {
   "zh": "正在读取姓名和公司…",
-  "en": "Reading name and company…"
+  "en": "Reading…",
+  "src": "sync-mobile-short"
  },
  "5枚目": {
   "zh": "第 5 张",
@@ -2715,7 +2720,8 @@
  },
  "会社名の後半が欠けているかも": {
   "zh": "公司名后半部分可能缺失",
-  "en": "End of company name may be missing"
+  "en": "Company name may be cut",
+  "src": "sync-mobile-short"
  },
  "加藤 健太": {
   "zh": "加藤 健太",
@@ -3243,7 +3249,8 @@
  },
  "あなたの空き時間：月〜金 9:00–18:00 · 4時間前まで": {
   "zh": "你的可约时间：周一至周五 9:00–18:00 · 至少提前 4 小时",
-  "en": "Your hours: Mon–Fri 9:00–18:00 · at least 4 hours ahead"
+  "en": "Free: Mon–Fri 9–18 · 4 hrs notice",
+  "src": "sync-mobile-short"
  },
  "形式": {
   "zh": "形式",
@@ -3470,8 +3477,9 @@
   "en": "8 of 10 left"
  },
  "変更": {
-  "zh": "更改",
-  "en": "Change"
+  "zh": "修改",
+  "en": "Edit",
+  "src": "sync-mobile-short"
  },
  "英語": {
   "zh": "英文",
@@ -3508,8 +3516,8 @@
  },
  "見込み顧客": {
   "zh": "潜在客户",
-  "en": "Potential customers",
-  "src": "product"
+  "en": "Prospects",
+  "src": "sync-mobile-short"
  },
  "1人": {
   "zh": "1位",
@@ -3551,7 +3559,8 @@
  },
  "製造業の購買担当": {
   "zh": "制造业采购负责人",
-  "en": "Manufacturing buyers"
+  "en": "Mfg buyers",
+  "src": "sync-mobile-short"
  },
  "製造業 · 購買": {
   "zh": "制造业 · 采购",
