@@ -173,6 +173,8 @@ function surfaceFrom([consumerFile, method, endpointTemplate]: SurfaceKey): Read
 }
 
 const surfaceKeys: readonly SurfaceKey[] = [
+  ["src/ns/pages/events/NsEventsScreen.tsx","GET","/api/events/discover"],
+  ["src/ns/pages/events/NsEventsScreen.tsx","GET","/api/events/mine"],
   ["src/ns/pages/home/NsHomeScreen.tsx","GET","/api/contacts/summary"],
   ["src/ns/pages/home/NsHomeScreen.tsx","GET","/api/events/discover"],
   ["src/ns/pages/home/NsHomeScreen.tsx","GET","/api/events/mine"],
@@ -898,7 +900,6 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/events/v2/EventsHome.tsx","GET","/api/events/assessments"],
   ["src/screens/events/v2/EventsHome.tsx","GET","/api/events/mine"],
   // 2026-11-27: 探す without a plan reads the profile goal once for the guide (online read; no goal = the ranked guide).
-  ["src/screens/events/v2/DiscoverPage.tsx","GET","/api/profile"],
   ["src/screens/events/v2/events-api.ts","PATCH","/api/events/assessments/:id"],
   ["src/screens/events/v2/events-api.ts","POST","/api/events/assessments"],
   ["src/screens/events/v2/events-api.ts","POST","/api/events/assessments/:id/add-to-plan"],

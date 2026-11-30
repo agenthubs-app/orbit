@@ -48,7 +48,7 @@ const expectedRoutes: readonly ExpectedRoute[] = [
     consumer: "LegacyTaskRedirect → /task?seg=todo&section=decisions",
     kind: "redirect"
   },
-  { route: "/events", consumer: "EventsHome", kind: "screen" },
+  { route: "/events", consumer: "NsEventsScreen", kind: "screen" },
   { route: "/events/[id]", consumer: "EventDetailPage", kind: "screen" },
   {
     route: "/events/[id]/register",
@@ -268,6 +268,7 @@ const integratedFeatureRoutes = [
   // NS-app 像素门禁：新风格页面用画板示例数据渲染（开发包和 TestFlight）。
   "/showcase/ns/network",
   "/showcase/ns/home",
+  "/showcase/ns/events",
   "/profile/tags",
   "/task"
 ] as const;

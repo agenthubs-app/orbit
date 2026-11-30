@@ -13,8 +13,8 @@
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 12 |
 | 只能在线 | 61 |
-| 不读账号数据（布局、跳转、本机设置） | 42 |
-| 合计（路由文件） | 143 |
+| 不读账号数据（布局、跳转、本机设置） | 43 |
+| 合计（路由文件） | 144 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -59,7 +59,7 @@
 | `/profile/tags` | 资料标签 | 0131 | 页面副本 self-profile | 「截至」；保存标签需要联网 |
 | `/schedule/meetings/:id` | 约谈详情 | 0131 | 页面副本 meeting-details（按约谈保存最近打开的 20 个） | 「截至」；打开过的约谈显示本机副本；修改需要联网；没打开过的显示「需要联网」 |
 | `/schedule/events/:id` | 日历里的活动预览 | 0131 | 已报名的活动直接跳到 /events/:id（域 registered-events）；其他活动读 /api/events/public/:id | 已报名的活动跳转后可离线；其他活动显示「需要联网」 |
-| `/events` | 活动标签：評価・参加予定・探す | 0131 | LF2 起：評価列表、参加予定、過去的参加读页面副本 event-assessments / events-mine（upcoming、past），新鲜期 3 分钟内切换标签不重读，任何写入后作废；探す（R26 discover/search）在线 | 「截至」；評価与参加予定显示最近一次看到的列表（不再显示成空列表）；探す、评估新活动、报名需要联网 |
+| `/events` | 活动标签：探す（2026-11-30 NS 新风格 events-mobile.html：参加予定 · 搜索 + 絞り込み · これから · URL で評価 · フォロー中の主催）；?tab=going\|assess 仍是旧 参加予定 / 評価 两段 | 0131 | 探す：/api/events/discover（当前条件；默认条件与首页同一快照）、/api/events/mine（upcoming、past，与首页共用快照）、搜索 /api/events/search 在线；旧两段（LF2）：評価列表、参加予定、過去的参加读页面副本 event-assessments / events-mine（upcoming、past），新鲜期 3 分钟内不重读，任何写入后作废 | 探す：显示上次快照或不画列表，搜索 / 絞り込み件数 / URL で評価需要联网；旧两段「截至」，显示最近一次看到的列表；评估新活动、报名需要联网 |
 | `/home/events` | 推荐活动（旧入口） | 0131 | 页面副本 public-events | 「截至」；显示最近一次看到的列表 |
 | `/events/:id/operations/check-in` | 受付（R17：名前検索 · 到着 · 取り消す · 当日枠 · QR） | R17 | /api/host/events/:id/kiosk（在线）；本机名单缓存 kiosk_roster（expo-sqlite，GET /kiosk/roster 成功后才存，TTL = cacheUntil，没有权限即清） | 用本机名单搜索并记到着；到着进本机队列（expo-sqlite），联网后按幂等键补发；撤销与当日枠需要联网 |
 | `/search` | 検索（人・イベント・会話；R30） | LF11 | 人在本机联系人域里搜（服务器同一条联系人搜索规则，分组排序用共用的 shared/compute/global-search）；活动和会话每次查询问一次 /api/search/global?types=events,conversations（会话的正文搜索只有服务器能做）；没有可读的本机库时整页走服务器；最近搜索按账号存在这台设备（LF5） | 人照常搜；会话按本机 AI 会话的标题和预览搜；活动显示「要联网后才能搜」 |
@@ -141,6 +141,7 @@
 | `/showcase/copy` | 标准用词展示页（开发包和 TestFlight，R03） | 无（标准用词打包在 App 里） | 照常显示 |
 | `/showcase/icons` | 图标展示页（开发包和 TestFlight，R02） | 无（图标源打包在 App 里） | 照常显示 |
 | `/showcase/ns/network` | NS 人脈 像素门禁页（开发包和 TestFlight，network-mobile.html 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
+| `/showcase/ns/events` | NS イベント 像素门禁页（开发包和 TestFlight，events-mobile.html 示例数据） | 无（示例数据打包在 App 里；封面图读 Pexels 网图） | 照常显示（封面图需联网） |
 | `/showcase/ns/home` | NS ホーム 像素门禁页（开发包和 TestFlight，home-mobile.html 示例数据） | 无（示例数据打包在 App 里；封面图读 Pexels 网图） | 照常显示（封面图需联网） |
 | `(浏览器外壳)` | 浏览器版 HTML 外壳 | 无 | 照常加载 |
 | `/` | 入口跳转 | 无 | 跳到首页或登录页 |
@@ -315,6 +316,7 @@
 | `app/showcase/components/index.tsx` | `/showcase/components` | device-only |
 | `app/showcase/copy.tsx` | `/showcase/copy` | device-only |
 | `app/showcase/icons.tsx` | `/showcase/icons` | device-only |
+| `app/showcase/ns/events.tsx` | `/showcase/ns/events` | device-only |
 | `app/showcase/ns/home.tsx` | `/showcase/ns/home` | device-only |
 | `app/showcase/ns/network.tsx` | `/showcase/ns/network` | device-only |
 | `app/start.tsx` | `/start` | online-only |

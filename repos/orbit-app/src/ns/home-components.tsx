@@ -25,7 +25,7 @@ function MsgIcon({ size, color }: { size: number; color: string }) {
 
 /** 文字段：b = 粗体（墨色 600），t = 普通。 */
 export type NsRichPart = { b: string } | { t: string };
-function Rich({ parts, boldStyle }: { parts: readonly NsRichPart[]; boldStyle: object }) {
+export function NsRichText({ parts, boldStyle }: { parts: readonly NsRichPart[]; boldStyle: object }) {
   // 普通段也包一层 NsText：外层 NsText 只拆自己的字符串子节点，嵌套组件里的字不拆，日文会落到系统字（基线也跟着变）。
   return <>{parts.map((p, i) => ("b" in p ? <NsText key={i} style={boldStyle}>{p.b}</NsText> : <NsText key={i}>{p.t}</NsText>))}</>;
 }
@@ -329,7 +329,7 @@ export function NsNudgeCard({ data, sourceLabel, otherLabel, onOther, onPrimary,
           {m.kind === "note" ? <Icon name="note" size={16} color={c.ink2} /> : null}
           {m.kind === "cover" ? <View style={s.th2}>{m.uri ? <Image source={{ uri: m.uri }} resizeMode="cover" style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors /> : null}</View> : null}
           {/* 文字行固定 20 高再居中（含粗体内联段时 RN 的文字盒比 20 高，居中会低 1.33）。 */}
-          <View style={[s.line20, s.shrink]}><NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.small2}>{m.kind === "note" ? m.text : <Rich parts={m.parts} boldStyle={s.npBold} />}</NsText></View>
+          <View style={[s.line20, s.shrink]}><NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.small2}>{m.kind === "note" ? m.text : <NsRichText parts={m.parts} boldStyle={s.npBold} />}</NsText></View>
         </View>
       ) : null}
       <View style={s.ft}>

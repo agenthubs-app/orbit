@@ -18,12 +18,12 @@ export function NsCard({ children, style, testID }: { children: ReactNode; style
   return <View testID={testID} style={[s.card, style]}>{children}</View>;
 }
 
-/** .avM：首字头像（m = 32，xs = 30；self = 自己，主色描边）。 */
-export function NsAvatar({ text, size = 32, self = false }: { text: string; size?: 30 | 32; self?: boolean }) {
+/** .avM：首字头像（m = 32，xs = 30；self = 自己，主色描边；well = 示例行 .mw-smp 里的浅灰底）。 */
+export function NsAvatar({ text, size = 32, self = false, well = false }: { text: string; size?: 30 | 32; self?: boolean; well?: boolean }) {
   const { s, c } = useStyles();
   const ring = self ? `inset 0 0 0 ${c.selfRingWidth}px ${c.selfRing}` : `inset 0 0 0 1px ${c.chipRing}`;
   return (
-    <View style={[s.avatar, { width: size, height: size, borderRadius: size / 2, boxShadow: ring }]}>
+    <View style={[s.avatar, { width: size, height: size, borderRadius: size / 2, boxShadow: ring }, well && { backgroundColor: c.well }]}>
       <NsText maxFontSizeMultiplier={1} style={[s.avatarText, self && { color: c.selfInk }]}>{text}</NsText>
     </View>
   );
@@ -144,14 +144,14 @@ export function NsAddTiles({ items }: { items: { kind: NsIllKind; label: string;
   );
 }
 
-/** .ib3：图标按钮（顶栏 36 无底；工具条 40 白底细边）。 */
-export function NsIconButton({ icon, label, onPress, size = 36, filled = false, dot = false, count, testID }: {
-  icon: IconName; label: string; onPress: () => void; size?: 36 | 40; filled?: boolean; dot?: boolean; count?: number; testID?: string;
+/** .ib3：图标按钮（顶栏 36 无底；工具条 40 白底细边）。anchored = .anc（它打开的面板正开着：浅灰底）。 */
+export function NsIconButton({ icon, label, onPress, size = 36, filled = false, anchored = false, dot = false, count, testID }: {
+  icon: IconName; label: string; onPress: () => void; size?: 36 | 40; filled?: boolean; anchored?: boolean; dot?: boolean; count?: number; testID?: string;
 }) {
   const { s, c } = useStyles();
   return (
     <UiPressable testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={4}
-      style={[s.iconBtn, { width: size, height: size }, filled && s.iconBtnFilled]}>
+      style={[s.iconBtn, { width: size, height: size }, filled && s.iconBtnFilled, anchored && { backgroundColor: c.well }]}>
       <Icon name={icon} size={px(16)} color={c.ink2} />
       {dot ? <View style={s.dot} /> : null}
       {count ? <View style={s.count}><NsText maxFontSizeMultiplier={1} style={s.countText}>{count}</NsText></View> : null}
@@ -160,8 +160,10 @@ export function NsIconButton({ icon, label, onPress, size = 36, filled = false, 
 }
 
 /** .mw-tool：全宽搜索框（32 胶囊，在本页名单里搜）+ 「絞り込み」图标按钮（有条件时右上角带数字）。 */
-export function NsSearchToolbar({ placeholder, value, onChangeText, filterLabel, onFilter, filterCount }: {
+export function NsSearchToolbar({ placeholder, value, onChangeText, filterLabel, onFilter, filterCount, filterOpen = false }: {
   placeholder: string; value: string; onChangeText: (text: string) => void; filterLabel: string; onFilter: () => void; filterCount?: number;
+  /** 絞り込み 面板开着（按钮 .anc）。 */
+  filterOpen?: boolean;
 }) {
   const { s, c } = useStyles();
   return (
@@ -173,7 +175,7 @@ export function NsSearchToolbar({ placeholder, value, onChangeText, filterLabel,
           accessibilityLabel={placeholder} returnKeyType="search" clearButtonMode="while-editing" autoCorrect={false}
           maxFontSizeMultiplier={1} style={s.searchInput} />
       </View>
-      <NsIconButton testID="ns-filter" icon="sliders" label={filterLabel} onPress={onFilter} size={40} filled {...(filterCount ? { count: filterCount } : {})} />
+      <NsIconButton testID="ns-filter" icon="sliders" label={filterLabel} onPress={onFilter} size={40} filled anchored={filterOpen} {...(filterCount ? { count: filterCount } : {})} />
     </View>
   );
 }
@@ -261,8 +263,9 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   iconBtn: { borderRadius: 10, alignItems: "center", justifyContent: "center" },
   iconBtnFilled: { backgroundColor: c.iconBtnBg, ...(c.iconBtnRing ? { boxShadow: `inset 0 0 0 1px ${c.iconBtnRing}` } : {}) },
   dot: { position: "absolute", left: 22, top: 7, width: 7, height: 7, borderRadius: 3.5, backgroundColor: c.acc, boxShadow: `0 0 0 2px ${c.pg}` },
-  count: { position: "absolute", right: -4, top: -4, minWidth: 16, height: 16, borderRadius: 8, paddingHorizontal: 4, backgroundColor: c.acc, alignItems: "center", justifyContent: "center" },
-  countText: { color: c.logoInk, fontSize: 12, lineHeight: 16, fontWeight: "600" },
+  // .ib3 .n：18 高胶囊（左右 5、圆角 9），字 12/18 白（深色画板也是白字）。人脈 / イベント 画板实测。
+  count: { position: "absolute", right: -4, top: -4, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 5, backgroundColor: c.acc, alignItems: "center", justifyContent: "center" },
+  countText: { color: "#FFFFFF", fontSize: 12, lineHeight: 18, fontWeight: "600" },
   tool: { flexDirection: "row", alignItems: "center", gap: 8, height: 40 },
   search: { flex: 1, height: 32, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, borderRadius: 999,
     backgroundColor: c.fieldBg, boxShadow: `inset 0 0 0 1px ${c.fieldRing}` },

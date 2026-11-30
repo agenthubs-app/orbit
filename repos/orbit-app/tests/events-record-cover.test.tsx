@@ -13,7 +13,7 @@ before(async () => {
   harness = await startOfflinePageHarness([
     { name: "detail", importPath: "./src/screens/events/v2/EventDetailPage", exportName: "EventDetailPage" },
     { name: "venue", importPath: "./src/screens/events/v2/VenuePage", exportName: "VenuePage" },
-    { name: "discover", importPath: "./src/screens/events/v2/DiscoverPage", exportName: "DiscoverPage" },
+    { name: "discover", importPath: "./src/ns/pages/events/NsEventsScreen", exportName: "NsEventsScreen" },
     { name: "people", importPath: "./src/screens/events/v2/EventPeoplePage", exportName: "EventPeoplePage" },
   ]);
 });
@@ -97,74 +97,34 @@ test("event detail: no venueRecord → no record card (not in the published resu
   assert.equal(await page.getByTestId("events-detail-record").count(), 0);
 });
 
-test("discover D2: one card with an image → every card in that row gets the 2:1 top (the others their emoji band)", async (t) => {
-  const row = (eventId: string, coverUrl: string | null) => ({ emoji: "🎤", eventId, href: `/events/${eventId}`, priceYen: 3000, registrationCount: 24, relevance: null, startsAt: "2026-11-28T10:00:00.000Z", title: `Event ${eventId}`, venue: "渋谷", ...(coverUrl ? { coverUrl } : {}) });
-  const discover = { all: [], community: [], planFit: [row("a", "https://example.com/a.webp"), row("b", null)], planFitTotal: 2, popularityFallback: false, total: 12 };
-  const page = await harness.open(t, { screen: "discover", responses: { "/api/events/discover": discover } });
-  await page.getByTestId("events-discover-cover-a").waitFor();
-  assert.equal(await page.getByTestId("events-discover-cover-b").count(), 0);
-  await page.getByTestId("events-discover-card-b").getByText("🎤").waitFor();
-});
-
 const discoverRow = (eventId: string, startsAt: string) => ({ emoji: "🎤", eventId, href: `/events/${eventId}`, priceYen: 3000, registrationCount: 24, relevance: null, startsAt, title: `Event ${eventId}`, venue: "渋谷" });
 const setDiscover = (page: Awaited<ReturnType<typeof harness.open>>, value: unknown) => page.evaluate((body) => { (window as any).fixture.responses["/api/events/discover"] = body; }, value);
+const discoverRequests = (page: Awaited<ReturnType<typeof harness.open>>) => page.evaluate(() => ((window as any).fixture.requests as string[]).filter((item) => item.includes("/api/events/discover")));
 
-test("discover period rules (2026-10-29, as Web): opens on これから with no period chip; 查看全部 under past switches to 開催済み with ended cards", async (t) => {
-  const discover = { all: [discoverRow("u1", "2099-12-01T10:00:00+09:00")], community: [], planFit: [], planFitTotal: 0, popularityFallback: false, total: 12,
-    past: [discoverRow("p1", "2026-10-01T10:00:00+09:00")], pastTotal: 60 };
+test("NS 探す period rules (2026-10-29, as Web): opens on これから by date; 絞り込み → 開催済み reads period=past and says when nothing ended", async (t) => {
+  const discover = { all: [discoverRow("u1", "2099-12-01T10:00:00+09:00")], community: [], planFit: [], planFitTotal: 0, popularityFallback: false, total: 1 };
   const page = await harness.open(t, { screen: "discover", responses: { "/api/events/discover": discover } });
-  await page.getByTestId("events-discover-past").waitFor();
-  const first = await page.evaluate(() => (window as any).fixture.requests.find((item: string) => item.includes("/api/events/discover")) as string);
-  assert.match(first, /period=upcoming/u);
-  assert.equal(await page.getByText("即将举办 ✕", { exact: true }).count(), 0, "no chip for the default");
-  await setDiscover(page, { all: [discoverRow("p2", "2026-09-01T10:00:00+09:00")], community: [], planFit: [], planFitTotal: 0, popularityFallback: false, total: 1 });
-  await page.getByTestId("events-discover-past-all-link").click();
-  await page.getByTestId("events-discover-past-all").waitFor();
-  assert.ok(await page.evaluate(() => (window as any).fixture.requests.some((item: string) => item.includes("/api/events/discover") && item.includes("period=past"))));
-  assert.match(await page.getByTestId("events-discover-past-all").innerText(), /已结束 · 1场[\s\S]*最近的在前/u);
-  await page.getByTestId("events-discover-ended-p2").waitFor();
-  await page.getByText("已结束 ✕", { exact: true }).waitFor();
-  // 时期清掉 = 回到 これから。
+  await page.getByTestId("ns-events-card-u1").waitFor();
+  assert.match((await discoverRequests(page))[0]!, /period=upcoming&sort=date/u, "same address as ホーム's discover read");
+  await page.getByTestId("ns-events-list").getByText("即将举办", { exact: true }).waitFor();
+  await page.getByText("24 人参加", { exact: true }).waitFor();
   await setDiscover(page, { all: [], community: [], planFit: [], planFitTotal: 0, popularityFallback: false, total: 0 });
-  await page.getByText("已结束 ✕", { exact: true }).click();
-  await page.waitForFunction(() => ((window as any).fixture.requests as string[]).filter((item) => item.includes("/api/events/discover")).at(-1)!.includes("period=upcoming"));
+  await page.getByTestId("ns-filter").click();
+  await page.getByTestId("ns-events-filter-period-past").click();
+  await page.getByTestId("ns-events-filter-apply").click();
+  await page.waitForFunction(() => ((window as any).fixture.requests as string[]).some((item) => item.includes("/api/events/discover") && item.includes("period=past")));
+  await page.getByTestId("ns-events-empty").getByText("近一年没有已结束的活动", { exact: true }).waitFor();
+  await page.getByTestId("ns-events-list").getByText("已结束", { exact: true }).waitFor();
 });
 
-test("discover 開催済み with nothing: says to drop place or theme filters", async (t) => {
-  const page = await harness.open(t, { screen: "discover", responses: { "/api/events/discover": { all: [], community: [], planFit: [], planFitTotal: 0, popularityFallback: false, total: 3, past: [discoverRow("p1", "2026-10-01T10:00:00+09:00")], pastTotal: 60 } } });
-  await page.getByTestId("events-discover-past").waitFor();
-  await setDiscover(page, { all: [], community: [], planFit: [], planFitTotal: 0, popularityFallback: false, total: 0 });
-  await page.getByTestId("events-discover-past-all-link").click();
-  await page.getByTestId("events-discover-past-empty").getByText("近一年没有已结束的活动", { exact: true }).waitFor();
-});
-
-test("discover with no plan (Web de28c836a): the guide follows the profile goal and can be closed for this account", async (t) => {
-  const fallback = { all: [discoverRow("g2", "2099-12-20T10:00:00+09:00"), discoverRow("g1", "2099-12-01T10:00:00+09:00")], community: [], planFit: [], planFitTotal: 0, popularityFallback: true, total: 2 };
-  const ranked = await harness.open(t, { screen: "discover", responses: { "/api/events/discover": fallback, "/api/profile": { profile: { relationshipGoal: "寻找投资" } } } });
-  const card = ranked.getByTestId("events-discover-empty");
-  await card.getByText("已按你的目标排序", { exact: true }).waitFor();
-  assert.equal(await ranked.getByTestId("events-discover-plan-button").innerText(), "用目标生成计划");
-  await ranked.getByTestId("events-discover-guide-close").click();
-  await ranked.getByTestId("events-discover-reopen-plan").getByText("做计划", { exact: true }).waitFor();
-  assert.equal(await ranked.getByTestId("events-discover-empty").count(), 0);
-  const plain = await harness.open(t, { screen: "discover", responses: { "/api/events/discover": fallback, "/api/profile": { profile: { relationshipGoal: "学习行业趋势" } } } });
-  await plain.getByTestId("events-discover-empty").getByText("现在按日期排序。", { exact: true }).waitFor();
-});
-
-test("discover with no plan (Web 8d537213c): real events are listed under the guide in the server's order; the sample only when there is none", async (t) => {
-  const fallback = { all: [discoverRow("g2", "2099-12-20T10:00:00+09:00"), discoverRow("g1", "2099-12-01T10:00:00+09:00")], community: [], planFit: [], planFitTotal: 0, popularityFallback: true, total: 2,
-    past: [discoverRow("p1", "2026-10-01T10:00:00+09:00")], pastTotal: 1 };
-  const page = await harness.open(t, { screen: "discover", responses: { "/api/events/discover": fallback, "/api/profile": { profile: { relationshipGoal: "寻找投资" } } } });
-  const all = page.getByTestId("events-discover-all");
-  await all.waitFor();
-  const text = await all.innerText();
-  assert.ok(text.indexOf("Event g2") < text.indexOf("Event g1"), "goal-ranked order is kept, not re-sorted by date");
-  await page.getByTestId("events-discover-past").getByText("Event p1", { exact: true }).waitFor();
-  assert.equal(await page.getByTestId("events-discover-sample").count(), 0);
-  assert.equal(await page.getByTestId("events-discover-reopen-plan").count(), 0, "the plan entry is in the guide while it is open");
-  const empty = await harness.open(t, { screen: "discover", responses: { "/api/events/discover": { all: [], community: [], planFit: [], planFitTotal: 0, popularityFallback: true, total: 0 }, "/api/profile": { profile: {} } } });
-  await empty.getByTestId("events-discover-sample").waitFor();
-  assert.equal(await empty.getByTestId("events-discover-all").count(), 0);
+test("NS 探す: the next registered event sits in 参加予定 (with its badge) and is not repeated under これから", async (t) => {
+  const discover = { all: [discoverRow("u1", "2099-12-01T10:00:00+09:00"), discoverRow("u2", "2099-12-08T10:00:00+09:00")], community: [], planFit: [], planFitTotal: 0, popularityFallback: false, total: 2 };
+  const mine = { asOf: "2099-11-01T00:00:00.000Z", items: [{ emoji: "🎤", eventId: "u1", href: "/events/u1", startsAt: "2099-12-01T10:00:00+09:00", status: "registered", title: "Event u1" }], range: "upcoming", upcomingCount: 1 };
+  const page = await harness.open(t, { screen: "discover", responses: { "/api/events/discover": discover, "/api/events/mine?range=upcoming": mine } });
+  await page.getByTestId("ns-events-going").waitFor();
+  assert.equal(await page.getByTestId("ns-events-card-u1").count(), 1, "u1 only once");
+  await page.getByTestId("ns-events-card-u1").getByText("将参加", { exact: true }).waitFor();
+  await page.getByTestId("ns-events-card-u2").waitFor();
 });
 
 test("cover uri: a site path is completed against the API address; absolute stays; empty is no image", async () => {
@@ -332,39 +292,3 @@ test("会場の記録 offline: the copy saved during the event is still shown wh
   await page.getByTestId("events-venue-tab-now").waitFor();
 });
 
-// 2026-11-23 先出布局再填内容: the summary sheet opens at its final height with the list's facts, skeletons where the summary
-// fills in, and both buttons in place; the answer (1.5 s late here) replaces the skeletons without moving the sheet or buttons.
-test("探す summary sheet: final height and fixed buttons from the first frame; the late summary fills in place; reopening uses it", async (t) => {
-  const row = { emoji: "🤝", eventId: "ev-6", href: "/events/ev-6", priceYen: 3000, registrationCount: 128, relevance: null, startsAt: "2099-11-28T05:00:00.000Z", endsAt: "2099-11-28T08:30:00.000Z", title: "第六期 中日创业交流会", venue: "山田屋ビル B2", organizerId: "org-1", organizerName: "日中创新创业协会" };
-  const summary = { attendeeInitials: ["王", "田", "L", "佐"], capacity: 140, description: "在日华人创业者、投资人和日本本地企业负责人的线下交流会。上半场三位创业者分享在日本拿到第一批客户的经过，下半场按报名时填写的需求分桌交流。", emoji: "🤝", ended: false, eventId: "ev-6", organizer: { following: false, name: "日中创新创业协会", organizerId: "org-1" }, registrationClosesAt: "2099-11-26T14:59:00.000Z", registrationCount: 128, remaining: 12, startsAt: row.startsAt, status: "none", title: row.title, waitlistEnabled: false };
-  const page = await harness.open(t, { screen: "discover", slowPrefix: "/api/events/ev-6/summary", slowMs: 1500, responses: {
-    "/api/events/discover": { all: [], community: [], planFit: [row], planFitTotal: 1, popularityFallback: false, total: 1 },
-    "/api/events/ev-6/summary": summary,
-  } });
-  // Positions inside the sheet (the harness has no portal host: the sheet sits in the page, which a wait may scroll).
-  const sheetId = "events-summary-ev-6";
-  const measure = async (primaryId: string) => {
-    const sheet = (await page.getByTestId(sheetId).boundingBox())!, detail = (await page.getByTestId("events-summary-detail").boundingBox())!, primary = (await page.getByTestId(primaryId).boundingBox())!;
-    const at = (b: { x: number; y: number; width: number; height: number }) => ({ h: Math.round(b.height), w: Math.round(b.width), x: Math.round(b.x - sheet.x), y: Math.round(b.y - sheet.y) });
-    return { detail: at(detail), primary: at(primary), sheetH: Math.round(sheet.height) };
-  };
-  await page.getByTestId("events-discover-card-ev-6").click();
-  await page.getByTestId("events-summary-primary-pending").waitFor();
-  await page.waitForTimeout(700); // past the slide-in
-  const first = await measure("events-summary-primary-pending");
-  assert.equal(first.sheetH, Math.round(844 * 0.76), "opens at the final 76% height");
-  for (const id of ["events-summary-seats-pending", "events-summary-intro-pending", "events-summary-people-pending"]) assert.equal(await page.getByTestId(id).count(), 1, `${id} on the first frame`);
-  assert.equal(await page.getByTestId(sheetId).getByText("¥3,000", { exact: true }).count(), 1, "a list fact on the first frame");
-  await page.getByTestId("events-summary-primary").waitFor({ timeout: 4000 });
-  assert.equal(await page.getByTestId(sheetId).getByText("还剩 12 个名额 · 报名到 11/26", { exact: true }).count(), 1);
-  const after = await measure("events-summary-primary");
-  assert.equal(after.sheetH, first.sheetH, "the sheet keeps its height");
-  assert.deepEqual(after.detail, first.detail, "查看详情 does not move");
-  assert.deepEqual(after.primary, first.primary, "the primary replaces its placeholder at the same size and place");
-  // The harness page scrolls with the sheet in it: press ✕ and the card on the elements themselves.
-  await page.getByTestId("events-summary-close").evaluate((el) => (el as HTMLElement).click());
-  await page.getByTestId(sheetId).waitFor({ state: "detached" });
-  await page.getByTestId("events-discover-card-ev-6").evaluate((el) => (el as HTMLElement).click());
-  await page.getByTestId("events-summary-primary").waitFor({ timeout: 500 });
-  assert.equal(await page.getByTestId("events-summary-intro-pending").count(), 0, "reopening the same event uses the last answer");
-});

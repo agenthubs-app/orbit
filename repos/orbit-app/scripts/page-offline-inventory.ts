@@ -61,6 +61,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/showcase/copy.tsx', path: '/showcase/copy', title: '标准用词展示页（开发包和 TestFlight，R03）', classification: 'device-only', reads: '无（标准用词打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/icons.tsx', path: '/showcase/icons', title: '图标展示页（开发包和 TestFlight，R02）', classification: 'device-only', reads: '无（图标源打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/ns/network.tsx', path: '/showcase/ns/network', title: 'NS 人脈 像素门禁页（开发包和 TestFlight，network-mobile.html 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
+  { file: 'app/showcase/ns/events.tsx', path: '/showcase/ns/events', title: 'NS イベント 像素门禁页（开发包和 TestFlight，events-mobile.html 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里；封面图读 Pexels 网图）', offline: '照常显示（封面图需联网）' },
   { file: 'app/showcase/ns/home.tsx', path: '/showcase/ns/home', title: 'NS ホーム 像素门禁页（开发包和 TestFlight，home-mobile.html 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里；封面图读 Pexels 网图）', offline: '照常显示（封面图需联网）' },
   { file: 'app/+html.tsx', path: '(浏览器外壳)', title: '浏览器版 HTML 外壳', classification: 'device-only', reads: '无', offline: '照常加载' },
   { file: 'app/index.tsx', path: '/', title: '入口跳转', classification: 'device-only', reads: '无', offline: '跳到首页或登录页' },
@@ -140,7 +141,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/contacts/all-actions.tsx', path: '/contacts/all-actions', title: '旧联系人 All Actions 入口，跳到 Task 的判断待ち', classification: 'device-only', reads: '无（目标页见 app/task.tsx）', offline: '保留 entry 定位，跳到 /task?seg=todo&section=decisions（可离线）' },
   { file: 'app/schedule/meetings/[id].tsx', path: '/schedule/meetings/:id', title: '约谈详情', classification: 'local-first', sprint: '0131', reads: '页面副本 meeting-details（按约谈保存最近打开的 20 个）', offline: '「截至」；打开过的约谈显示本机副本；修改需要联网；没打开过的显示「需要联网」' },
   { file: 'app/schedule/events/[id].tsx', path: '/schedule/events/:id', title: '日历里的活动预览', classification: 'local-first', sprint: '0131', reads: '已报名的活动直接跳到 /events/:id（域 registered-events）；其他活动读 /api/events/public/:id', offline: '已报名的活动跳转后可离线；其他活动显示「需要联网」' },
-  { file: 'app/(app)/events.tsx', path: '/events', title: '活动标签：評価・参加予定・探す', classification: 'local-first', sprint: '0131', reads: 'LF2 起：評価列表、参加予定、過去的参加读页面副本 event-assessments / events-mine（upcoming、past），新鲜期 3 分钟内切换标签不重读，任何写入后作废；探す（R26 discover/search）在线', offline: '「截至」；評価与参加予定显示最近一次看到的列表（不再显示成空列表）；探す、评估新活动、报名需要联网' },
+  { file: 'app/(app)/events.tsx', path: '/events', title: '活动标签：探す（2026-11-30 NS 新风格 events-mobile.html：参加予定 · 搜索 + 絞り込み · これから · URL で評価 · フォロー中の主催）；?tab=going|assess 仍是旧 参加予定 / 評価 两段', classification: 'local-first', sprint: '0131', reads: '探す：/api/events/discover（当前条件；默认条件与首页同一快照）、/api/events/mine（upcoming、past，与首页共用快照）、搜索 /api/events/search 在线；旧两段（LF2）：評価列表、参加予定、過去的参加读页面副本 event-assessments / events-mine（upcoming、past），新鲜期 3 分钟内不重读，任何写入后作废', offline: '探す：显示上次快照或不画列表，搜索 / 絞り込み件数 / URL で評価需要联网；旧两段「截至」，显示最近一次看到的列表；评估新活动、报名需要联网' },
   { file: 'app/home/events.tsx', path: '/home/events', title: '推荐活动（旧入口）', classification: 'local-first', sprint: '0131', reads: '页面副本 public-events', offline: '「截至」；显示最近一次看到的列表' },
 
   // ── online-only ──

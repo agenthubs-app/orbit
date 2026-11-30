@@ -1,0 +1,186 @@
+{
+ "_note": "NS イベント（events-mobile.html）。App 状态栏 47（16e）比画板 44 多 3：页面区 app = design + 3。长页按首屏 + 两段滚动后分区比；滚动后 App 的固定顶栏（壳层 + 页名，到 y 149）不在比较区内：区 = 顶栏下沿的细线之下（App 150）到标签栏上沿，design = 147 + 滚动量。标签栏：画板 1 y 1497、画板 3 y 1484，App 844 − 42 − 62 = 740。画板 2 底部面板：画板贴画框底（y 389，高 455），App 贴屏幕底 → 844 − 455 = 389；面板上方的页面区 design 44..386 ↔ app 47..389。开发包从 Metro 拉 11 MB 字体，等 20 s。",
+ "attribution": "events-attribution.json",
+ "views": [
+  {
+   "id": "ev-going",
+   "design": "events-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/events?board=1",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "ev-going-mid",
+   "design": "events-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/events?board=1&y=430",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      577,
+      587
+     ],
+     "app": [
+      150,
+      587
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "ev-going-end",
+   "design": "events-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/events?board=1&y=750",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      897,
+      587
+     ],
+     "app": [
+      150,
+      587
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      1497,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "ev-filter",
+   "design": "events-mobile.html",
+   "board": "b2",
+   "path": "/showcase/ns/events?board=2",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      342
+     ],
+     "app": [
+      47,
+      342
+     ]
+    },
+    {
+     "name": "sheet",
+     "design": [
+      389,
+      455
+     ],
+     "app": [
+      389,
+      455
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "ev-fresh",
+   "design": "events-mobile.html",
+   "board": "b3",
+   "path": "/showcase/ns/events?board=3",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "ev-fresh-mid",
+   "design": "events-mobile.html",
+   "board": "b3",
+   "path": "/showcase/ns/events?board=3&y=420",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      567,
+      587
+     ],
+     "app": [
+      150,
+      587
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "ev-fresh-end",
+   "design": "events-mobile.html",
+   "board": "b3",
+   "path": "/showcase/ns/events?board=3&y=740",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      887,
+      587
+     ],
+     "app": [
+      150,
+      587
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      1484,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ],
+   "designSnap": true
+  }
+ ]
+}

@@ -1,7 +1,9 @@
 // R26 イベント (App; events DESIGN §2.1, app.html #13 / #14 / #15): 🔍 · イベント + 「10月 · 参加予定 N件」 · 📅, then
 // 評価 / 参加予定 N / 探す. 評価: 「このイベントで、誰に会える？」 (URL / poster), the 参加予定 carousel and 調べたイベント
 // (newest first, the facts as chips — 2026-11-15 no scores); empty: the three angles, a sample and the 参加コード card.
-// 参加予定: events/mine. 探す: R27 DiscoverPage (b2 #8). Nothing here calls AI.
+// 参加予定: events/mine. Nothing here calls AI.
+// 2026-11-30 NS-app：探す 改为新风格一级页 NsEventsScreen（src/ns/pages/events）；这里只剩 参加予定 / 評価 两段，
+// 由 /events?tab=going|assess（及 ?privateEvent=）打开，等 events-detail 新稿（NSA-2）做成二级页后删除（同 Web nsKeepsOld）。
 // 2026-11-20（events-replay-cover-app-proposal ⑨，D2）：参加予定卡有 coverUrl 时顶部 2:1 图；評価 顶部的横滑一排里有图时，没图的卡用 emoji 色带补齐。
 import { useFocusEffect, useGlobalSearchParams, useRouter, type Href } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -16,6 +18,7 @@ import { ShellBackground } from "../../../components/ShellBackground";
 import { EmailNotice } from "../../../email-verification/EmailNotice";
 import { SHELL_GUTTER, ShellTopBar, useShellTopGap } from "../../../components/ShellTopBar";
 import { TabPageBar } from "../../../components/TabPageBar";
+import { openMainTab } from "../../../components/shell-navigation";
 import { BottomSheet, ConfirmDialog, Icon, IconButton, Segmented, SwipeRow, UiPressable, UiText, useToast } from "../../../components/ui";
 import { useStandardCopy } from "../../../i18n/standard-copy";
 import { SwipeSegments } from "../../../components/ui/Segmented";
@@ -23,7 +26,6 @@ import Svg, { Defs, RadialGradient, Rect, Stop } from "../../../components/ui/sv
 import { createThemedStyles } from "../../../design/theme";
 import { radius } from "../../../design/tokens";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
-import { DiscoverPage, discoverQueryFromParams } from "./DiscoverPage";
 import { eventAssessmentListSchema, useEventsApi } from "./events-api";
 import { myEventsResponseSchema } from "../../../api/schema/events-mine";
 import { useOrbitAuthSession } from "../../../api/AuthSessionProvider";
@@ -37,18 +39,15 @@ import { EVENTS_COPY_FRESH_MS, EVENTS_MINE_UPCOMING_PATH } from "./events-copies
 import { RelevanceChips, relevanceChips, useRelevanceT } from "./Relevance";
 import { appAllDayLabel, appCardLine, appEventWhen, monthOf, orderAssessed, relativeDay } from "./events-model";
 
-type Tab = "assess" | "going" | "discover";
+type Tab = "assess" | "going";
 
 export function EventsHome({ scopeKey: _scopeKey }: { scopeKey?: string } = {}) {
   const { styles } = useStyles();
   const { t, language } = useOrbitLocale();
   const router = useRouter();
-  const params = useGlobalSearchParams<{ tab?: string; period?: string; areas?: string; themes?: string; q?: string; filters?: string; privateEvent?: string }>();
-  // 探す 的条件也走路由参数（可分享；门禁用来打开筛选弹层 / 搜索中）。
-  const discoverQuery = useMemo(() => discoverQueryFromParams(params), [params.period, params.areas, params.themes]); // eslint-disable-line react-hooks/exhaustive-deps
+  const params = useGlobalSearchParams<{ tab?: string; privateEvent?: string }>();
   const topGap = useShellTopGap();
-  const [tab, setTab] = useState<Tab>(params.tab === "going" || params.tab === "assess" ? params.tab : "discover");
-  const [discoverSubtitle, setDiscoverSubtitle] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>(params.tab === "assess" ? "assess" : "going");
   // AG19: a card of an answer opens one private event: the page turns to 参加予定 even when it is already mounted.
   useEffect(() => { if (typeof params.privateEvent === "string" && params.privateEvent) setTab("going"); }, [params.privateEvent]);
   // LF2: the three lists are page copies — shown at once, re-read after their fresh window or a write (switching
@@ -95,10 +94,9 @@ export function EventsHome({ scopeKey: _scopeKey }: { scopeKey?: string } = {}) 
   const empty = items !== null && ordered.length === 0 && upcoming.length === 0;
   const month = monthOf(now);
   // app.html #13 空：判定说明；b12 画板 308 有评估但没参加予定：「参加予定はまだありません」。
-  const subtitle = tab === "discover" && discoverSubtitle ? discoverSubtitle : empty ? t("eventsV2.subtitleEmpty") : goingCount === 0 ? t("eventsV2.goingEmptyTitle") : t("eventsV2.subtitleGoing", { going: goingCount, month });
+  const subtitle = empty ? t("eventsV2.subtitleEmpty") : goingCount === 0 ? t("eventsV2.goingEmptyTitle") : t("eventsV2.subtitleGoing", { going: goingCount, month });
   const segments = useMemo(() => [
-    { key: "discover" as const, label: t("eventsV2.tabDiscover") },
-    { key: "going" as const, label: goingCount > 0 && tab !== "discover" ? t("eventsV2.tabMyEventsCount", { n: goingCount }) : t("eventsV2.tabMyEvents") },
+    { key: "going" as const, label: goingCount > 0 ? t("eventsV2.tabMyEventsCount", { n: goingCount }) : t("eventsV2.tabMyEvents") },
     { key: "assess" as const, label: t("eventsV2.tabAssess") },
   ], [t, goingCount, tab]);
 
@@ -107,7 +105,7 @@ export function EventsHome({ scopeKey: _scopeKey }: { scopeKey?: string } = {}) 
       <ShellBackground />
       <View style={styles.header}>
         <ShellTopBar title={t("eventsV2.title")} subtitle={subtitle}
-          left={<IconButton icon="search" accessibilityLabel={t("eventsV2.searchEvents")} onPress={() => setTab("discover")} />}
+          left={<IconButton icon="search" accessibilityLabel={t("eventsV2.searchEvents")} onPress={() => openMainTab(router, "/events")} />}
           right={<IconButton icon="calendar" accessibilityLabel={t("eventsV2.calendar")} onPress={() => router.push("/task?seg=calendar" as Href)} />} />
       </View>
       {offlineCopy ? <EventsOfflineNotice lastSyncedAt={offlineCopy.lastSyncedAt} reason={offlineCopy.reason} /> : null}
@@ -120,8 +118,7 @@ export function EventsHome({ scopeKey: _scopeKey }: { scopeKey?: string } = {}) 
         accessibilityLabel={t("eventsV2.tabsLabel")}
         renderPage={(key) => key === "assess"
           ? <AssessPage items={ordered} upcoming={upcoming} empty={empty} now={now} language={language} onDelete={setConfirmDelete} />
-          : key === "going" ? <GoingPage upcoming={upcoming} past={past} now={now} language={language} onDiscover={() => setTab("discover")} openPrivateId={typeof params.privateEvent === "string" ? params.privateEvent : undefined} />
-            : <DiscoverPage onSubtitle={setDiscoverSubtitle} initialQuery={discoverQuery} initialSearch={typeof params.q === "string" ? params.q : ""} openFilters={params.filters === "1"} />}
+          : <GoingPage upcoming={upcoming} past={past} now={now} language={language} onDiscover={() => openMainTab(router, "/events")} openPrivateId={typeof params.privateEvent === "string" ? params.privateEvent : undefined} />}
       />
       <TabPageBar tab="events" />
       <ConfirmDialog visible={confirmDelete !== null} destructive title={t("eventsV2.deleteAssessmentTitle")} message={t("eventsV2.deleteAssessmentBody")}

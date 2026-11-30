@@ -54,9 +54,10 @@ export function NsSheet({ visible, onClose, title, subtitle, closeLabel, childre
             <GestureDetector gesture={drag}>
               <View accessibilityRole="adjustable" accessibilityLabel={title} style={s.grabArea}><View style={s.grab} /></View>
             </GestureDetector>
-            <View style={s.head}>
+            {/* 有副标题 = .sh > .t（标题 18/24 + 12/18，44 高）；只有标题 = .sh 24 高、标题 18/20（イベント 画板 2）。 */}
+            <View style={[s.head, !subtitle && s.headSolo]}>
               <View style={s.headText}>
-                <NsText accessibilityRole="header" maxFontSizeMultiplier={1} style={s.title}>{title}</NsText>
+                <NsText accessibilityRole="header" maxFontSizeMultiplier={1} style={[s.title, !subtitle && s.titleSolo]}>{title}</NsText>
                 {subtitle ? <NsText maxFontSizeMultiplier={1} style={s.subtitle}>{subtitle}</NsText> : null}
               </View>
               <UiPressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={close} hitSlop={8} style={s.close}>
@@ -177,8 +178,10 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   grabArea: { alignItems: "center", paddingBottom: 16 },
   grab: { width: 36, height: 5, borderRadius: 3, backgroundColor: c.ink4 },
   head: { flexDirection: "row", alignItems: "center", gap: 8, height: 44 },
+  headSolo: { height: 24 },
   headText: { flex: 1, gap: 2 },
   title: { color: c.ink, fontSize: 18, lineHeight: 24, fontWeight: "600" },
+  titleSolo: { lineHeight: 20 },
   subtitle: { color: c.ink2, fontSize: 12, lineHeight: 18 },
   close: { width: 24, height: 24, borderRadius: 6, alignItems: "center", justifyContent: "center", backgroundColor: dark ? c.well : c.card, ...(dark ? {} : { boxShadow: `inset 0 0 0 1px ${c.line}` }) },
   body: { gap: 12, paddingTop: 12 },
