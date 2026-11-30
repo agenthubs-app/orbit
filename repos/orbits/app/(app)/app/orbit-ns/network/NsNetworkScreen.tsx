@@ -54,7 +54,7 @@ export function SearchBox({ value, onChange, placeholder, children }: { value: s
 
 /** 演示数据（门禁）传 fixture；否则读现有接口（network-live.ts）。 */
 /** 示例数据（门禁）：overlays = 打开即在某个浮层；initialFilters / initialFilterOpen / fixtureMatched = 絞り込み 画板的状态。 */
-export function NsNetworkScreen({ fixture, nowIso, overlays, initialFilters, initialFilterOpen = null, fixtureMatched, loading = false }: { fixture?: NsNetworkVM; nowIso: string; overlays?: NsActionsFixture; initialFilters?: NsNetworkFilters; initialFilterOpen?: "desktop" | "mobile" | null; fixtureMatched?: number; /** 示例数据：读取中骨架画板 */ loading?: boolean }) {
+export function NsNetworkScreen({ fixture, nowIso, overlays, initialFilters, initialFilterOpen = null, fixtureMatched, loading = false, startManual = false, startInvite = false }: { fixture?: NsNetworkVM; nowIso: string; overlays?: NsActionsFixture; initialFilters?: NsNetworkFilters; initialFilterOpen?: "desktop" | "mobile" | null; fixtureMatched?: number; /** 示例数据：读取中骨架画板 */ loading?: boolean; /** /app/contacts/new?add=manual|invite（NSW4-C） */ startManual?: boolean; startInvite?: boolean }) {
   const [tab, setTab] = useState<Tab>("all");
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<NsNetworkFilters>(initialFilters ?? NS_EMPTY_FILTERS);
@@ -63,7 +63,7 @@ export function NsNetworkScreen({ fixture, nowIso, overlays, initialFilters, ini
   // 读取中：network-detail 稿 A7「人脈 · 読み込み中（骨架）」（页名 / 页签 / 工具条先出，名单与分析是同高骨架）。
   if (!vm || loading) return <NsNetworkSkeleton />;
   return (
-    <NsNetworkActions fixture={overlays} takeDeleted={!overlays} onRestored={live.reload}>
+    <NsNetworkActions fixture={overlays} takeDeleted={!overlays} onRestored={live.reload} startManual={startManual} startInvite={startInvite}>
       <NsNetworkView vm={vm} tab={tab} setTab={setTab} query={query} setQuery={setQuery} filterLocally={Boolean(fixture)} goPage={live.goPage} loadMore={fixture ? () => undefined : live.loadMore}
         filters={filters} setFilters={setFilters} summary={live.summary} reload={live.reload} initialFilterOpen={initialFilterOpen} fixtureMatched={fixtureMatched} />
     </NsNetworkActions>

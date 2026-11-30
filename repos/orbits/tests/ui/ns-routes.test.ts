@@ -85,3 +85,19 @@ test("ns-routes: 人脈分析 (/app/contacts/dashboard) and its 名簿 (/app/con
   assert.equal(nsPageFor("/app/contacts/abc", on), "contact");
   assert.equal(nsPageFor("/app/contacts/dashboard", ["network", "contact"]), null);
 });
+
+test("ns-routes: 人を追加する (scan / batch / ?add= / import / import batch / 更新の提案) are new style and live-ready; イベントから stays old", () => {
+  const keys = ["scan", "scanBatch", "add", "import", "importBatch", "suggestions"];
+  assert.deepEqual(nsEnabledPages({ ORBIT_NS: keys.join(","), NODE_ENV: "production" }), keys);
+  const on = ["network", "contact", ...keys];
+  assert.equal(nsPageFor("/app/contacts/new/scan", on), "scan");
+  assert.equal(nsPageFor("/app/contacts/new/scan/bcb2%3Aabc", on), "scanBatch");
+  assert.equal(nsPageFor("/app/contacts/new", on, new URLSearchParams("add=manual")), "add");
+  assert.equal(nsPageFor("/app/contacts/new/import", on, new URLSearchParams("method=linkedin")), "import");
+  assert.equal(nsPageFor("/app/contacts/new/import", on, new URLSearchParams("method=event")), null);
+  assert.equal(nsKeepsOld("import", { method: "event" }), true);
+  assert.equal(nsPageFor("/app/contacts/new/import/42", on, new URLSearchParams("step=review")), "importBatch");
+  assert.equal(nsPageFor("/app/profile/suggestions", on), "suggestions");
+  assert.equal(nsPageFor("/app/profile", on), null);
+  assert.equal(nsPageFor("/app/contacts/new/scan", ["network", "contact"]), null);
+});

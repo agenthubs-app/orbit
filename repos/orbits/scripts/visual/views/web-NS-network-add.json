@@ -1,0 +1,626 @@
+{
+ "_note": "新风格 人を追加する（NSW4-C · network-detail 稿 D1–D11 / E1–E2）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-scan,ns-scanBatch,ns-add,ns-import,ns-importBatch,ns-suggestions,ns-network，非生产；shared/mock/ns-design/add.ts）。电脑稿浅 / 深是同一块画板的稿内切换（design-click theme2）。D4 design-eval = 用户 11-29 规则「不出现地域」施加到设计侧（王 明 一行「業界・地域を選んでください」→「業界を選んでください」，同手机稿）。D7 / D8 的底页 = 人脈（同 network-overlays 清单去掉设计稿没画的人脈分析一段）。",
+ "defaults": {
+  "app-origin": "http://localhost:3051",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+  "attribution": "scripts/visual/attribution-NS-network-add.json"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/add.ts",
+  "repos/orbits/shared/mock/ns-design/network.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-AD-01L",
+   "app": "/app/contacts/new/scan",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 22,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "名刺をスキャン · 选照片 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-01D",
+   "app": "/app/contacts/new/scan",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 22,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "名刺をスキャン · 选照片 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AD-M01L",
+   "app": "/app/contacts/new/scan",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 44,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "名刺をスキャン · 选照片 · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-M01D",
+   "app": "/app/contacts/new/scan",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 45,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "名刺をスキャン · 选照片 · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-AD-02L",
+   "app": "/app/contacts/new/scan?nsfx=tray",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 23,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "名刺をまとめて追加 · 24 枚 / 15 人 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-02D",
+   "app": "/app/contacts/new/scan?nsfx=tray",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 23,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "名刺をまとめて追加 · 24 枚 / 15 人 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AD-M02L",
+   "app": "/app/contacts/new/scan?nsfx=tray",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 46,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "名刺をまとめて追加 · 24 枚 / 15 人 · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-M02D",
+   "app": "/app/contacts/new/scan?nsfx=tray",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 47,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "名刺をまとめて追加 · 24 枚 / 15 人 · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-AD-03L",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=reading",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 24,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "名刺の読み取り · 3 / 48 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-03D",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=reading",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 24,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "名刺の読み取り · 3 / 48 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AD-M03L",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=reading",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 48,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "名刺の読み取り · 3 / 48 · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-M03D",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=reading",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 49,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "名刺の読み取り · 3 / 48 · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-AD-04L",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=review",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 25,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "名刺を確認 · 1 / 8（重複の可能性） · 电脑 · 浅色",
+   "design-eval": "f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・地域を選んでください')s.textContent='業界を選んでください';});"
+  },
+  {
+   "id": "W-NS-AD-04D",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=review",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 25,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "名刺を確認 · 1 / 8（重複の可能性） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "design-eval": "f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・地域を選んでください')s.textContent='業界を選んでください';});"
+  },
+  {
+   "id": "W-NS-AD-M04L",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=review",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 50,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "名刺を確認 · 1 / 8（重複の可能性） · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-M04D",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=review",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 51,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "名刺を確認 · 1 / 8（重複の可能性） · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-AD-05L",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=done",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 26,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "名刺の読み取り · 完了 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-05D",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=done",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 26,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "名刺の読み取り · 完了 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AD-M05L",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=done",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 52,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "名刺の読み取り · 完了 · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-M05D",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=done",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 53,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "名刺の読み取り · 完了 · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-AD-06L",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=expired",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 27,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "名刺の読み取り · 期限切れ · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-06D",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=expired",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 27,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "名刺の読み取り · 期限切れ · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AD-M06L",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=expired",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 54,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "名刺の読み取り · 期限切れ · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-M06D",
+   "app": "/app/contacts/new/scan/ns-design?nsfx=expired",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 55,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "名刺の読み取り · 期限切れ · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-AD-07L",
+   "app": "/app/contacts/new?add=manual",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 28,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "手入力で追加（同じ人かも） · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .card.anl .sec.two"
+   ]
+  },
+  {
+   "id": "W-NS-AD-07D",
+   "app": "/app/contacts/new?add=manual",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 28,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "手入力で追加（同じ人かも） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .card.anl .sec.two"
+   ]
+  },
+  {
+   "id": "W-NS-AD-M07L",
+   "app": "/app/contacts/new?add=manual",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 56,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手入力で追加（同じ人かも） · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-M07D",
+   "app": "/app/contacts/new?add=manual",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 57,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手入力で追加（同じ人かも） · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-AD-08L",
+   "app": "/app/contacts/new?add=manual&nsfx=merge",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 29,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "統合 · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .card.anl .sec.two"
+   ]
+  },
+  {
+   "id": "W-NS-AD-08D",
+   "app": "/app/contacts/new?add=manual&nsfx=merge",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 29,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "統合 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .card.anl .sec.two"
+   ]
+  },
+  {
+   "id": "W-NS-AD-M08L",
+   "app": "/app/contacts/new?add=manual&nsfx=merge",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 58,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "統合 · 手机 · 浅色",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-AD-M08D",
+   "app": "/app/contacts/new?add=manual&nsfx=merge",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 59,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "統合 · 手机 · 深色",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-AD-09L",
+   "app": "/app/contacts/new/import?method=linkedin",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 30,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "LinkedIn から取り込む · 1 / 4 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-09D",
+   "app": "/app/contacts/new/import?method=linkedin",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 30,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "LinkedIn から取り込む · 1 / 4 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AD-M09L",
+   "app": "/app/contacts/new/import?method=linkedin",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 60,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "LinkedIn から取り込む · 1 / 4 · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-M09D",
+   "app": "/app/contacts/new/import?method=linkedin",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 61,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "LinkedIn から取り込む · 1 / 4 · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-AD-10L",
+   "app": "/app/contacts/new/import/ns-design",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 31,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "LinkedIn · 列の対応を確認 · 2 / 4 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-10D",
+   "app": "/app/contacts/new/import/ns-design",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 31,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "LinkedIn · 列の対応を確認 · 2 / 4 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AD-M10L",
+   "app": "/app/contacts/new/import/ns-design",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 62,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "LinkedIn · 列の対応を確認 · 2 / 4 · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-M10D",
+   "app": "/app/contacts/new/import/ns-design",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 63,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "LinkedIn · 列の対応を確認 · 2 / 4 · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-AD-11L",
+   "app": "/app/contacts/new/import/ns-design?step=review",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 32,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "LinkedIn · まとめて確認 · 3 / 4 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-11D",
+   "app": "/app/contacts/new/import/ns-design?step=review",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 32,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "LinkedIn · まとめて確認 · 3 / 4 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AD-M11L",
+   "app": "/app/contacts/new/import/ns-design?step=review",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 64,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "LinkedIn · まとめて確認 · 3 / 4 · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-M11D",
+   "app": "/app/contacts/new/import/ns-design?step=review",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 65,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "LinkedIn · まとめて確認 · 3 / 4 · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-AD-12L",
+   "app": "/app/profile/suggestions",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 34,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "更新の提案 · 空 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-12D",
+   "app": "/app/profile/suggestions",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 34,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "更新の提案 · 空 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AD-M12L",
+   "app": "/app/profile/suggestions",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 68,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "更新の提案 · 空 · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-M12D",
+   "app": "/app/profile/suggestions",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 69,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "更新の提案 · 空 · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-AD-13L",
+   "app": "/app/profile/suggestions?nsfx=few",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 35,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "更新の提案 · 少し（2 件） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-13D",
+   "app": "/app/profile/suggestions?nsfx=few",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 35,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "更新の提案 · 少し（2 件） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AD-M13L",
+   "app": "/app/profile/suggestions?nsfx=few",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 70,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "更新の提案 · 少し（2 件） · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-AD-M13D",
+   "app": "/app/profile/suggestions?nsfx=few",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 71,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "更新の提案 · 少し（2 件） · 手机 · 深色"
+  }
+ ]
+}

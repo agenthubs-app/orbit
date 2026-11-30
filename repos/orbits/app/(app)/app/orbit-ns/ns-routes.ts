@@ -11,12 +11,19 @@ export const NS_PAGES = {
   analysis: /^\/app\/contacts\/dashboard\/?$/u,
   drill: /^\/app\/contacts\/analysis\/[^/]+\/[^/]+\/?$/u,
   // 人物ページ /app/contacts/<id>：排除同层的非人物路由（new / dashboard / analysis，以及旧原型目录名）。
+  // 人を追加する（NSW4-C）：名刺をスキャン / 読み取り批次 / 手入力（?add=manual，底页 = 人脈）/ 取り込み / 取り込み批次 / 更新の提案。
+  scan: /^\/app\/contacts\/new\/scan\/?$/u,
+  scanBatch: /^\/app\/contacts\/new\/scan\/[^/]+\/?$/u,
+  add: /^\/app\/contacts\/new\/?$/u,
+  import: /^\/app\/contacts\/new\/import\/?$/u,
+  importBatch: /^\/app\/contacts\/new\/import\/[^/]+\/?$/u,
+  suggestions: /^\/app\/profile\/suggestions\/?$/u,
   contact: /^\/app\/contacts\/(?!(?:new|dashboard|analysis|card-batch-0918|ingest-v2|network-0918|compose-app-[^/]*)(?:\/|$))[^/]+\/?$/u,
 } as const;
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill"]);
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions"]);
 
 /**
  * 同一路由里还没有新风格设计的部分（查询参数决定）→ 仍走旧页面 + 旧壳。
@@ -25,12 +32,14 @@ const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "event
  *   旧「タスク一覧」（?view=all|completed）与选中某条（?task=）也还在旧页面。
  * inbox：新风格只有 メッセージ / 通知 一级页；别的页面带来的「新会话草稿」（?compose=1，发起新对话的表单）还没有新设计，仍走旧页面。
  * contact：活动线的两个入口（面談メモ ?capture=、日程协商 ?appointmentId=）挂在旧详情页上，仍走旧页面。
+ * import：イベントから（?method=event）还没有新设计，仍走旧页面。
  */
 const NS_OLD_WHEN: Partial<Record<NsPageKey, (search: URLSearchParams) => boolean>> = {
   events: (search) => ["going", "assess"].includes(search.get("tab") ?? "") || search.has("privateEvent"),
   tasks: (search) => (search.has("tab") && search.get("tab") !== "todo") || search.has("view") || search.has("task"),
   inbox: (search) => search.has("compose"),
   contact: (search) => search.has("capture") || search.has("appointmentId"),
+  import: (search) => search.get("method") === "event",
 };
 
 /** 页面（page.tsx）用：这个地址的查询参数是否仍要旧页面。 */

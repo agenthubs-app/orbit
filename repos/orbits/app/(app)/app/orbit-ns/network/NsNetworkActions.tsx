@@ -13,6 +13,11 @@ import { NsLayersProvider, NsToast, useMobile, type NsLayers } from "../overlays
 import { useNsInviteSession, type NsInviteFixture } from "../overlays/NsInviteOverlay";
 import { useNsReachSession, type NsReachFixture } from "../overlays/NsReachOverlay";
 import { useNsContactLogSession, type NsLogContact, type NsLogFixture } from "./NsContactLogModal";
+import { sayNsManualDone, stashNsManualDone, takeNsManualDone, useNsManualSession, type NsManualFixture } from "../add/NsManualAdd";
+import { AD } from "../add/add-copy";
+import { useNsText } from "../ns-ui";
+import { useRouter } from "next/navigation";
+import { useOrbitLanguage } from "../../orbit-language-context";
 
 export interface NsNetworkActionsApi {
   reach: (contactId: string, name: string) => void;
@@ -21,9 +26,11 @@ export interface NsNetworkActionsApi {
   log: (contact?: NsLogContact, onSaved?: () => void) => void;
   /** 一句 Toast（2 秒；有 undo = 带「元に戻す」，5 秒）。 */
   say: (m: NsMsg, undo?: { label: string; run: () => void }) => void;
+  /** 手入力で追加（NSW4-C）：抽屉 / 手机整页。 */
+  manual: () => void;
 }
 const noop = () => undefined;
-const Ctx = createContext<NsNetworkActionsApi>({ reach: noop, invite: noop, log: noop, say: noop });
+const Ctx = createContext<NsNetworkActionsApi>({ reach: noop, invite: noop, log: noop, say: noop, manual: noop });
 export const useNsNetworkActions = () => useContext(Ctx);
 
 /** 人物ページ删除后回到人脈：人脈页读到这条就出「{name}さんを削除しました · 元に戻す」（本标签页，一次）。 */
@@ -41,12 +48,13 @@ function takeNsDeleted(): { id: string; name: string } | null {
 }
 
 /** 门禁 / 预览：打开即在某个浮层（设计稿示例数据）。 */
-export type NsActionsFixture = { reach?: NsReachFixture; invite?: NsInviteFixture; log?: NsLogFixture; toast?: { msg: NsMsg; undo?: string } };
+export type NsActionsFixture = { reach?: NsReachFixture; invite?: NsInviteFixture; log?: NsLogFixture; manual?: NsManualFixture; toast?: { msg: NsMsg; undo?: string } };
 
 /**
  * onRestored：人脈页传入（删除后「元に戻す」成功 → 重读名单）。takeDeleted：人脈页 = true（接人物ページ删除后的撤销提示）。
+ * startManual / startInvite：/app/contacts/new?add=manual|invite 打开即在手入力 / 招待コード（手入力关闭回 /app/contacts）。
  */
-export function NsNetworkActions({ children, fixture, takeDeleted = false, onRestored }: { children: ReactNode; fixture?: NsActionsFixture; takeDeleted?: boolean; onRestored?: () => void }) {
+export function NsNetworkActions({ children, fixture, takeDeleted = false, onRestored, startManual = false, startInvite = false }: { children: ReactNode; fixture?: NsActionsFixture; takeDeleted?: boolean; onRestored?: () => void; startManual?: boolean; startInvite?: boolean }) {
   const mobile = useMobile();
   const t = useNetworkT();
   const [toast, setToast] = useState<{ msg: NsMsg; undo?: { label: string; run: () => void } } | null>(fixture?.toast ? { msg: fixture.toast.msg, ...(fixture.toast.undo ? { undo: { label: fixture.toast.undo, run: noop } } : {}) } : null);
@@ -60,12 +68,29 @@ export function NsNetworkActions({ children, fixture, takeDeleted = false, onRes
   const reach = useNsReachSession(say);
   const invite = useNsInviteSession(say);
   const log = useNsContactLogSession();
+  const router = useRouter();
+  const { preserveHref } = useOrbitLanguage();
+  const fromAddRoute = useRef(startManual || Boolean(fixture?.manual));
+  const manual = useNsManualSession({
+    onSaved: (id, done) => { stashNsManualDone(id, done); router.push(preserveHref(`/app/contacts/${encodeURIComponent(id)}`)); },
+    onClose: () => { if (fromAddRoute.current) { fromAddRoute.current = false; router.replace(preserveHref("/app/contacts")); } },
+  });
 
   // 示例数据：打开即在设计稿画的那一块。
   useEffect(() => {
     if (fixture?.reach) reach.startFixture(fixture.reach);
     if (fixture?.invite) invite.start(fixture.invite);
     if (fixture?.log) log.start({ fixture: fixture.log });
+    if (fixture?.manual) manual.start(fixture.manual);
+    else if (startManual) manual.start();
+    if (startInvite && !fixture?.invite) invite.start();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // 手入力で追加 保存后跳到这里（人物ページ）：「追加しました · 元に戻す」（撤销成功 → 回人脈）。
+  const nt = useNsText();
+  useEffect(() => {
+    const done = takeNsManualDone();
+    if (done) sayNsManualDone(say, done, nt(AD.undo), () => { if (window.location.pathname.startsWith(`/app/contacts/${done.contactId}`)) router.push(preserveHref("/app/contacts")); });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 人物ページ删除后：撤销提示（restore 成功 → 重读名单）。
@@ -86,9 +111,10 @@ export function NsNetworkActions({ children, fixture, takeDeleted = false, onRes
     invite: () => invite.start(),
     log: (contact, onSaved) => log.start({ ...(contact ? { contact } : {}), onSaved: () => { say(t("logSaved")); onSaved?.(); } }),
     say,
-  }), [reach.start, invite.start, log.start, say, t]); // eslint-disable-line react-hooks/exhaustive-deps
+    manual: () => manual.start(),
+  }), [reach.start, invite.start, log.start, manual.start, say, t]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const parts: NsLayers[] = [log.open ? log.layers(mobile) : {}, reach.open ? reach.layers(mobile) : {}, invite.open ? invite.layers(mobile) : {}];
+  const parts: NsLayers[] = [log.open ? log.layers(mobile) : {}, reach.open ? reach.layers(mobile) : {}, invite.open ? invite.layers(mobile) : {}, manual.open ? manual.layers(mobile) : {}];
   const toastNode = (m: boolean) => (toast ? <NsToast msg={toast.msg} mobile={m} undo={toast.undo?.run} undoLabel={toast.undo?.label} /> : null);
   const layers: NsLayers = {
     desktop: <>{parts.map((p, k) => <Fragment key={k}>{p.desktop}</Fragment>)}{mobile ? null : toastNode(false)}</>,

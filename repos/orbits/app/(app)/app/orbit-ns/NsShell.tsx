@@ -17,6 +17,8 @@ import { I, NsRoot, useNsText, type NsText } from "./ns-ui";
 import { useNsLayers, type NsLayers } from "./overlays/ns-overlay";
 
 type NavKey = "home" | "users" | "sparkle" | "calendar" | "task" | "inbox";
+/** settings：設定 下的页面（更新の提案 等）——电脑左栏「設定」高亮，手机胶囊不高亮。 */
+type ActiveKey = NavKey | "settings";
 const NAV: readonly [NavKey, NsText, string][] = [
   ["home", { ja: "ホーム", zh: "首页", en: "Home" }, "/app/home"],
   ["users", { ja: "人脈", zh: "人脉", en: "Network" }, "/app/contacts"],
@@ -34,7 +36,7 @@ const NAV: readonly [NavKey, NsText, string][] = [
  * layers：页面自己的浮层（人物ページ 的 編集 / 共有 / 解除 / 削除）；上层 NsNetworkActions 提供的浮层（連絡 / 招待コード / 交流を記録）自动叠加。
  *   有手机整页（mobilePage）时：手机画框只画那一页（不画壳层与胶囊），底部操作条放在画框里；离开整页时滚回原来的位置。
  */
-export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass, layers }: { active: NavKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string; layers?: NsLayers }) {
+export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass, layers }: { active: ActiveKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string; layers?: NsLayers }) {
   const shared = useNsLayers();
   const page = layers?.mobilePage ?? shared?.mobilePage ?? null;
   const scrollBack = useRef<number | null>(null);
@@ -60,7 +62,7 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
       ))}
       <span className="sp" />
       <Link href="/app/events/center"><I n="brief" />{t({ ja: "主催", zh: "主办", en: "Host" })}</Link>
-      <Link href="/app/settings"><I n="settings" />{t({ ja: "設定", zh: "设置", en: "Settings" })}</Link>
+      <Link href="/app/settings" className={active === "settings" ? "on" : ""} aria-current={active === "settings" ? "page" : undefined}><I n="settings" />{t({ ja: "設定", zh: "设置", en: "Settings" })}</Link>
     </aside>
   );
   const shellTop = (

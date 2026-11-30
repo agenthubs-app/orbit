@@ -47,3 +47,6 @@ html .ns-root .m3 input.inp:focus, html .ns-root .m3 textarea.tarea:focus { box-
 /* 编辑抽屉的 タグ 追加：设计稿「＋ 追加」chip 点开后原地变成同样大小的输入框（回车添加）。 */
 html .ns-root input.ns-tagin { height: 28px; width: 120px; margin: 0; border: 0; outline: 0; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 12px; color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1px var(--acc); }
 .ns-root .inp.ns-srch > .ns-inp-tx { white-space: nowrap; }
+/* 人を追加する（NSW4-C）：隐藏的文件选择框；名刺缩略里的真实照片（设计稿画示意卡，产品盖一张照片在上面，圆角随外框）。 */
+.ns-root .ns-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+.ns-root .ns-ph-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }

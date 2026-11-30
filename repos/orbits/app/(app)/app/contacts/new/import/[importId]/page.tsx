@@ -5,6 +5,9 @@ import { appendWebGuideReturnTo, webGuideReturnTo } from "../../../../../../../f
 import { ImportBatchClient } from "../../../../orbit-2026/add/import/ImportScreens";
 import { importDesignFixturesEnabled, isImportDesignFixture } from "../../_add/import-design-gate";
 import { ImportDesignFixtureClient } from "../../_add/import-design-demo";
+import { NsImportBatchClient, NsImportBatchScreen } from "../../../../orbit-ns/add/NsImportScreens";
+import { nsDesignFixtureOn, nsEnabledPages } from "../../../../orbit-ns/ns-routes";
+import { NS_DESIGN_ID, nsImportMapFixture, nsImportReviewFixture } from "../../../../../../../shared/mock/ns-design/add";
 
 export const dynamic = "force-dynamic";
 
@@ -17,5 +20,13 @@ export default async function AppContactsImportBatchPage({ params, searchParams 
   if (!session?.user?.id) redirect(`/app/account/login?${new URLSearchParams({ next: appendWebGuideReturnTo(`/app/contacts/new/import/${encodeURIComponent(importId)}`, returnTo) })}`);
   // 本机像素门禁的只读演示（import-design-demo）；生产环境永远走真实批次。
   if (importDesignFixturesEnabled() && isImportDesignFixture(importId)) return <ImportDesignFixtureClient name={importId} />;
+  // 新风格 NSW4-C：ORBIT_NS 含 importBatch 时走新页面；本机门禁 ns-importBatch + 地址 ns-design：设计稿示例（默认 2 / 4，?step=review = 3 / 4）。
+  if (nsEnabledPages().includes("importBatch")) {
+    if (nsDesignFixtureOn("importBatch") && importId === NS_DESIGN_ID) {
+      const data = query.step === "review" ? { phase: "review" as const, batchId: NS_DESIGN_ID, mappingBack: true, vm: nsImportReviewFixture() } : { phase: "mapping" as const, batchId: NS_DESIGN_ID, vm: nsImportMapFixture() };
+      return <NsImportBatchScreen data={data} fixture />;
+    }
+    return <NsImportBatchClient batchId={importId} step={query.step === "review" ? "review" : "mapping"} returnTo={returnTo} />;
+  }
   return <ImportBatchClient batchId={importId} step={query.step === "review" ? "review" : "mapping"} returnTo={returnTo} />;
 }
