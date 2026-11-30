@@ -9,7 +9,6 @@ import { RegisterFlow } from "../../../orbit-2026/events/RegisterFlow";
 import { NsRegisterScreen } from "../../../orbit-ns/events/register/NsRegisterScreen";
 import type { NsRegFixtureVariant } from "../../../orbit-ns/events/register/register-vm";
 import { nsDesignFixtureOn, nsEnabledPages } from "../../../orbit-ns/ns-routes";
-import { nsRegisterDesignFixture } from "../../../../../../shared/mock/ns-design/events-register";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +21,7 @@ export default async function AppEventRegisterPage({ params, searchParams }: { p
     if (!nsDesignFixtureOn("eventRegister")) return <NsRegisterScreen eventId={eventId} />;
     const raw = search.nsfx;
     const value = Array.isArray(raw) ? raw[0] : raw;
+    const { nsRegisterDesignFixture } = await import("../../../../../../shared/mock/ns-design/events-register");
     return <NsRegisterScreen eventId={eventId} fixture={nsRegisterDesignFixture(VARIANTS.find((v) => v === value) ?? "ask")} />;
   }
   return <RegisterFlow eventId={eventId} language={language} />;

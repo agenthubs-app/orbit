@@ -7,7 +7,6 @@ import { ScanUploadClient } from "../_add/scan-upload-client";
 import { NsScanUploadClient } from "../_add/ns-scan-client";
 import { NsScanUploadDesign } from "../_add/ns-design-clients";
 import { nsDesignFixtureOn, nsEnabledPages } from "../../../orbit-ns/ns-routes";
-import { nsScanUploadFixture } from "../../../../../../shared/mock/ns-design/add";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +19,10 @@ export default async function AppContactsScanPage({ searchParams }: { searchPara
   if (!session?.user?.id) redirect(`/app/account/login?next=${encodeURIComponent(appendWebGuideReturnTo("/app/contacts/new/scan", returnTo))}`);
   // 新风格 NSW4-C：ORBIT_NS 含 scan 时走新页面；本机门禁 ns-scan：设计稿示例（?nsfx=tray = まとめて追加）。
   if (nsEnabledPages().includes("scan")) {
-    if (nsDesignFixtureOn("scan")) return <NsScanUploadDesign fixture={nsScanUploadFixture(params?.nsfx === "tray")} />;
+    if (nsDesignFixtureOn("scan")) {
+      const { nsScanUploadFixture } = await import("../../../../../../shared/mock/ns-design/add");
+      return <NsScanUploadDesign fixture={nsScanUploadFixture(params?.nsfx === "tray")} />;
+    }
     return <NsScanUploadClient available={resolveBusinessCardCaptureAvailability().available} returnTo={returnTo} />;
   }
   return <ScanUploadClient available={resolveBusinessCardCaptureAvailability().available} returnTo={returnTo} />;

@@ -13,9 +13,6 @@ import AppContactsPage from "../page";
 import { resolveAddContactRoute, type AddContactSearchParams } from "./_add/add-route";
 import { NsNetworkScreen } from "../../orbit-ns/network/NsNetworkScreen";
 import { nsDesignFixtureOn, nsEnabledPages } from "../../orbit-ns/ns-routes";
-import { nsNetworkDesignFixture } from "../../../../../shared/mock/ns-design/network";
-import { nsManualFixture } from "../../../../../shared/mock/ns-design/add";
-import { nsNetworkOverlayFixture } from "../../../../../shared/mock/ns-design/network-overlays";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +28,9 @@ export default async function AppContactsAddPage({ searchParams }: { searchParam
     if (!route.manual && !route.invite) redirect(params.lang ? `/app/contacts/new/scan?lang=${encodeURIComponent(String(params.lang))}` : "/app/contacts/new/scan");
     const nowIso = new Date().toISOString();
     if (nsDesignFixtureOn("add")) {
+      const { nsNetworkDesignFixture } = await import("../../../../../shared/mock/ns-design/network");
+      const { nsManualFixture } = await import("../../../../../shared/mock/ns-design/add");
+      const { nsNetworkOverlayFixture } = await import("../../../../../shared/mock/ns-design/network-overlays");
       const fx = route.manual ? { manual: nsManualFixture(params.nsfx === "merge") } : nsNetworkOverlayFixture("invite").actions;
       return <NsNetworkScreen fixture={nsNetworkDesignFixture()} overlays={fx} nowIso={nowIso} />;
     }

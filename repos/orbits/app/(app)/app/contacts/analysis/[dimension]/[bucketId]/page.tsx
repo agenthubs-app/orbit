@@ -15,7 +15,6 @@ import type { NetworkAnalysisDimension } from "../../../../../../../shared/contr
 import { NsAnalysisDrillScreen } from "../../../../orbit-ns/analysis/NsAnalysisDrillScreen";
 import { NsAnalysisScreen } from "../../../../orbit-ns/analysis/NsAnalysisScreen";
 import { nsDesignFixtureOn, nsEnabledPages } from "../../../../orbit-ns/ns-routes";
-import { nsAnalysisDrillDesignFixture } from "../../../../../../../shared/mock/ns-design/analysis";
 
 export const dynamic = "force-dynamic";
 const DIMENSIONS: readonly NetworkAnalysisDimension[] = ["industry", "seniority", "region", "met", "opportunity"];
@@ -33,7 +32,10 @@ export default async function AppContactsAnalysisListPage({ params }: { params: 
   // 新风格 NSW4-B：ORBIT_NS 含 drill 时走新名簿页（本机门禁：ORBIT_REDESIGN_MOCK 含 ns-drill 时用设计稿示例数据，不读库）。
   if (nsEnabledPages().includes("drill")) {
     const nowIso = new Date().toISOString();
-    if (nsDesignFixtureOn("drill")) return <NsAnalysisDrillScreen dimension={dimension as NetworkAnalysisDimension} bucketId={decodeURIComponent(bucketId)} nowIso={nowIso} fixture={nsAnalysisDrillDesignFixture()} />;
+    if (nsDesignFixtureOn("drill")) {
+      const { nsAnalysisDrillDesignFixture } = await import("../../../../../../../shared/mock/ns-design/analysis");
+      return <NsAnalysisDrillScreen dimension={dimension as NetworkAnalysisDimension} bucketId={decodeURIComponent(bucketId)} nowIso={nowIso} fixture={nsAnalysisDrillDesignFixture()} />;
+    }
     const gate = networkAnalysisPageLock(await (await resolveNetworkAnalysisReadDeps()).readTotal({ id: actor.id, workspaceId: actor.workspaceId }).catch(() => null));
     // 不足 10 人与分析页一样锁定（直链绕不过）：画分析页的锁住画板。
     if (gate.state === "locked") return <NsAnalysisScreen view={{ asOf: nowIso, lock: gate }} snapshot={null} evidenceNames={{}} nowIso={nowIso} initialTab="structure" />;

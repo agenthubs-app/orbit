@@ -4,12 +4,14 @@
 // 从接口同形的示例数据画出来——像素门禁比的就是产品真实会出的卡。只有 ORBIT_REDESIGN_MOCK=ns-agent（非生产）+ ?nsfx=cards 时渲染。
 import "./card-gallery.css";
 
+import { useEffect, useState } from "react";
+
 import { agentRecordHref } from "../../orbit-2026/iorbit/action-preview-client";
 import { useOrbitLanguage } from "../../orbit-language-context";
 import { NS_FONT_CLASSES } from "../fonts";
 import { NS_DEFAULT_ACCENT, useNsText } from "../ns-ui";
 import type { OrbitLanguage } from "../../../../../shared/contract/language";
-import { nsIOrbitCardGallery, type NsIOrbitGalleryItem } from "../../../../../shared/mock/ns-design/iorbit";
+import type { NsIOrbitGalleryItem } from "../../../../../shared/mock/ns-design/iorbit";
 import { attOfEntityDraft, attOfRecords, attOfReplyFailure, attOfTaskInteraction } from "./iorbit-cards";
 import type { NsAtt } from "./iorbit-vm";
 import { NsAgentCard } from "./NsAgentCard";
@@ -19,7 +21,13 @@ const noop = () => undefined;
 const yes = async () => true;
 
 export function NsIOrbitCardGallery() {
-  const items = nsIOrbitCardGallery();
+  // 示例数据只在这里（门禁分支才挂载）按需加载，生产包里没有。
+  const [items, setItems] = useState<NsIOrbitGalleryItem[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    void import("../../../../../shared/mock/ns-design/iorbit").then((m) => { if (live) setItems(m.nsIOrbitCardGallery()); });
+    return () => { live = false; };
+  }, []);
   const t = useNsText();
   const language = useOrbitLanguage().language as OrbitLanguage;
   const withInitials = (a: NsAtt, initials?: readonly string[]): NsAtt => (initials && a.items ? { ...a, items: a.items.map((it, i) => ({ ...it, initial: initials[i] })) } : a);
@@ -34,6 +42,7 @@ export function NsIOrbitCardGallery() {
       case "part": return <Part t={t} p={b.part} />;
     }
   };
+  if (!items) return null;
   return (
     <div className={`ns-root ns-gallery ${NS_FONT_CLASSES}`}>
       <div className="m3 spec refined f1 norail dkB dkB2" data-accent={NS_DEFAULT_ACCENT}>

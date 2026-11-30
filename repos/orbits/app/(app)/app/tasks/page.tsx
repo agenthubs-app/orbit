@@ -12,7 +12,6 @@ import { readTaskDemoDecisionForActor } from "./task-demo-decision";
 import type { LifecyclePageSearchParams } from "./lifecycle-pages-route-service";
 import { NsTasksScreen } from "../orbit-ns/tasks/NsTasksScreen";
 import type { NsTasksFixtureVariant } from "../orbit-ns/tasks/tasks-vm";
-import { NS_TASKS_DESIGN_ADD_DRAFT, NS_TASKS_DESIGN_DONE_ID, nsTasksDesignFixture } from "../../../../shared/mock/ns-design/tasks";
 import { nsDesignFixtureOn, nsEnabledPages, nsKeepsOld } from "../orbit-ns/ns-routes";
 
 export const dynamic = "force-dynamic";
@@ -51,6 +50,7 @@ export default async function AppTasksPage({ searchParams }: { searchParams?: Pr
     const raw = (params as { nsfx?: string | string[] } | undefined)?.nsfx;
     const value = Array.isArray(raw) ? raw[0] : raw;
     const variant = NS_VARIANTS.find((v) => v === value) ?? "default";
+    const { NS_TASKS_DESIGN_ADD_DRAFT, NS_TASKS_DESIGN_DONE_ID, nsTasksDesignFixture } = await import("../../../../shared/mock/ns-design/tasks");
     return <NsTasksScreen fixture={nsTasksDesignFixture(variant)} sheet={variant === "filter" || variant === "add" ? variant : undefined}
       addDraft={variant === "add" ? NS_TASKS_DESIGN_ADD_DRAFT : undefined} doneId={variant === "done" ? NS_TASKS_DESIGN_DONE_ID : undefined} />;
   }

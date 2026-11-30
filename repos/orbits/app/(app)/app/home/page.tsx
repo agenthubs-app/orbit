@@ -12,7 +12,6 @@ import { redirect } from "next/navigation";
 import { auth } from "../../../../auth";
 import { HomePlaceholder } from "../orbit-2026/home/HomePlaceholder";
 import { NsHomeScreen } from "../orbit-ns/home/NsHomeScreen";
-import { nsHomeDesignFixture } from "../../../../shared/mock/ns-design/home";
 import type { NsHomeFixtureVariant } from "../orbit-ns/home/home-vm";
 import { nsDesignFixtureOn, nsEnabledPages } from "../orbit-ns/ns-routes";
 
@@ -28,6 +27,7 @@ export default async function AppPersonalHomePage({ searchParams }: { searchPara
     const raw = (await searchParams)?.nsfx;
     const value = Array.isArray(raw) ? raw[0] : raw;
     const variant = VARIANTS.find((v) => v === value) ?? "default";
+    const { nsHomeDesignFixture } = await import("../../../../shared/mock/ns-design/home");
     return <NsHomeScreen fixture={nsHomeDesignFixture(variant)} />;
   }
   return <HomePlaceholder />;

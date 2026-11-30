@@ -8,7 +8,7 @@ import { ScanDesignFixtureClient } from "../../_add/scan-design-fixtures";
 import { NsScanBatchClient } from "../../_add/ns-scan-client";
 import { NsScanBatchDesign } from "../../_add/ns-design-clients";
 import { nsDesignFixtureOn, nsEnabledPages } from "../../../../orbit-ns/ns-routes";
-import { NS_DESIGN_ID, NS_SCAN_BATCH_VARIANTS, nsScanBatchFixture } from "../../../../../../../shared/mock/ns-design/add";
+import { NS_DESIGN_ID } from "../../../../orbit-ns/ns-fixture-keys";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +27,7 @@ export default async function AppContactsScanBatchPage({ params, searchParams }:
   // 新风格 NSW4-C：ORBIT_NS 含 scanBatch 时走新页面；本机门禁 ns-scanBatch + 地址 ns-design：设计稿示例（?nsfx=reading|review|done|expired）。
   if (nsEnabledPages().includes("scanBatch")) {
     if (nsDesignFixtureOn("scanBatch") && batchId === NS_DESIGN_ID) {
+      const { NS_SCAN_BATCH_VARIANTS, nsScanBatchFixture } = await import("../../../../../../../shared/mock/ns-design/add");
       const variant = NS_SCAN_BATCH_VARIANTS.find((v) => v === query?.nsfx) ?? "reading";
       const fx = nsScanBatchFixture(variant);
       return <NsScanBatchDesign view={fx.view} fixture={fx.fixture} />;

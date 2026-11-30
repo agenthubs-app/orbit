@@ -14,7 +14,9 @@ import { addBatchCopy } from "../../../app/(app)/app/orbit-2026/copy/add";
 import { addImportCopy } from "../../../app/(app)/app/orbit-2026/copy/add-import";
 import { AD } from "../../../app/(app)/app/orbit-ns/add/add-copy";
 
-export const NS_DESIGN_ID = "ns-design";
+import { NS_DESIGN_ID } from "../../../app/(app)/app/orbit-ns/ns-fixture-keys";
+
+export { NS_DESIGN_ID };
 const JST = (ymd: string, hm: string) => new Date(`${ymd}T${hm}:00+09:00`).toISOString();
 
 // ---------- D1 / D2 名刺をスキャン ----------

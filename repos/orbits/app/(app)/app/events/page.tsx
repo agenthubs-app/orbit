@@ -16,13 +16,11 @@ import { getOrbitServerLanguage } from "../orbit-language-server";
 import { EventsScreen } from "../orbit-2026/events/EventsScreen";
 import { PublicEventList } from "../orbit-2026/events/PublicEvents";
 import { NsEventsScreen } from "../orbit-ns/events/NsEventsScreen";
-import { nsEventsDesignFixture } from "../../../../shared/mock/ns-design/events";
 import type { NsEventsFixtureVariant } from "../orbit-ns/events/events-vm";
 import { nsDesignFixtureOn, nsEnabledPages, nsKeepsOld } from "../orbit-ns/ns-routes";
 import { NsGoingScreen } from "../orbit-ns/events/going/NsGoingScreen";
 import { NsAssessScreen } from "../orbit-ns/events/going/NsAssessScreen";
 import type { NsAssessFixtureVariant, NsGoingFixtureVariant } from "../orbit-ns/events/going/going-vm";
-import { nsAssessDesignFixture, nsGoingDesignFixture } from "../../../../shared/mock/ns-design/events-going";
 
 export const dynamic = "force-dynamic";
 
@@ -38,10 +36,12 @@ export default async function AppEventsPage({ searchParams }: { searchParams?: P
   const enabled = nsEnabledPages();
   if (enabled.includes("eventGoing") && !nsKeepsOld("eventGoing", search)) {
     if (!nsDesignFixtureOn("eventGoing")) return <NsGoingScreen />;
+    const { nsGoingDesignFixture } = await import("../../../../shared/mock/ns-design/events-going");
     return <NsGoingScreen fixture={nsGoingDesignFixture(GOING_VARIANTS.find((v) => v === first(search.nsfx)) ?? "default")} />;
   }
   if (enabled.includes("eventAssess") && !nsKeepsOld("eventAssess", search)) {
     if (!nsDesignFixtureOn("eventAssess")) return <NsAssessScreen />;
+    const { nsAssessDesignFixture } = await import("../../../../shared/mock/ns-design/events-going");
     return <NsAssessScreen fixture={nsAssessDesignFixture(ASSESS_VARIANTS.find((v) => v === first(search.nsfx)) ?? "default")} />;
   }
   if (enabled.includes("events") && !nsKeepsOld("events", search)) {
@@ -49,6 +49,7 @@ export default async function AppEventsPage({ searchParams }: { searchParams?: P
     const raw = search.nsfx;
     const value = Array.isArray(raw) ? raw[0] : raw;
     const variant = VARIANTS.find((v) => v === value) ?? "default";
+    const { nsEventsDesignFixture } = await import("../../../../shared/mock/ns-design/events");
     return <NsEventsScreen fixture={nsEventsDesignFixture(variant)} sheetOpen={variant === "sheet"} />;
   }
   return <EventsScreen language={language} nowIso={nowIso} />;

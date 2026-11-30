@@ -10,7 +10,6 @@ import { NsAfterScreen } from "../../../orbit-ns/events/after/NsAfterScreen";
 import type { NsAfterFixtureVariant } from "../../../orbit-ns/events/after/after-vm";
 import type { NsPageKey } from "../../../orbit-ns/ns-routes";
 import { nsDesignFixtureOn, nsEnabledPages } from "../../../orbit-ns/ns-routes";
-import { nsAfterDesignFixture } from "../../../../../../shared/mock/ns-design/events-after";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +23,7 @@ export default async function AppEventAfterPage({ params, searchParams }: { para
     if (!nsDesignFixtureOn(KEY)) return <NsAfterScreen eventId={eventId} />;
     const raw = search.nsfx;
     const value = Array.isArray(raw) ? raw[0] : raw;
+    const { nsAfterDesignFixture } = await import("../../../../../../shared/mock/ns-design/events-after");
     return <NsAfterScreen eventId={eventId} fixture={nsAfterDesignFixture(VARIANTS.find((v) => v === value) ?? "few")} />;
   }
   return <AfterPage eventId={eventId} language={language} />;

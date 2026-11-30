@@ -6,7 +6,6 @@
  * 本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-eventDetail，非生产），`?nsfx=few|going|menu|cancel|today|ended|loading|missing` 选画板。
  */
 import { auth } from "../../../../../auth";
-import { nsEventDetailDesignFixture } from "../../../../../shared/mock/ns-design/events-detail";
 import { getOrbitServerLanguage } from "../../orbit-language-server";
 import { EventDetailScreen } from "../../orbit-2026/events/EventDetail";
 import { PublicEventDetail } from "../../orbit-2026/events/PublicEvents";
@@ -26,6 +25,7 @@ export default async function AppEventDetailPage({ params, searchParams }: { par
     if (!nsDesignFixtureOn("eventDetail")) return <NsEventDetailLive eventId={eventId} />;
     const raw = search.nsfx;
     const value = Array.isArray(raw) ? raw[0] : raw;
+    const { nsEventDetailDesignFixture } = await import("../../../../../shared/mock/ns-design/events-detail");
     return <NsEventDetailDesign fixture={nsEventDetailDesignFixture(VARIANTS.find((v) => v === value) ?? "default")} />;
   }
   return <EventDetailScreen eventId={eventId} language={language} />;

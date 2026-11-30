@@ -4,7 +4,7 @@ import { RelationshipInboxPage } from "./relationship-inbox-panel";
 import { InboxShellTitle } from "./inbox-shell-title";
 import styles from "./inbox-page.module.css";
 import { NsInboxScreen } from "../orbit-ns/inbox/NsInboxScreen";
-import { nsInboxDesignFixture, type NsInboxFixtureVariant } from "../../../../shared/mock/ns-design/inbox";
+import type { NsInboxFixtureVariant } from "../../../../shared/mock/ns-design/inbox";
 import { nsDesignFixtureOn, nsEnabledPages, nsKeepsOld } from "../orbit-ns/ns-routes";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +26,7 @@ export default async function AppInboxPage({ searchParams }: { searchParams?: Pr
     if (!nsDesignFixtureOn("inbox")) return <NsInboxScreen />;
     const variant = NS_VARIANTS.find((v) => v === first(params.nsfx)) ?? "default";
     const notif = first(params.tab) === "notifications" || variant === "det" || variant === "kind";
+    const { nsInboxDesignFixture } = await import("../../../../shared/mock/ns-design/inbox");
     return <NsInboxScreen fixture={nsInboxDesignFixture(variant)} fixtureTab={notif ? "notif" : "msg"} sheet={variant === "det" || variant === "kind" ? variant : undefined} mobileThread={variant === "thread"} />;
   }
   return <><InboxShellTitle /><div className={styles.page}><RelationshipInboxPage /></div></>;

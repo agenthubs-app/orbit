@@ -12,7 +12,6 @@ import { EventPeopleScreen } from "../../../orbit-2026/events/EventPeople";
 import { NsPeopleScreen } from "../../../orbit-ns/events/people/NsPeopleScreen";
 import type { NsPageKey } from "../../../orbit-ns/ns-routes";
 import { nsDesignFixtureOn, nsEnabledPages } from "../../../orbit-ns/ns-routes";
-import { nsPeopleDesignFixture } from "../../../../../../shared/mock/ns-design/events-people";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +24,7 @@ export default async function AppEventPeoplePage({ params, searchParams }: { par
   if (nsEnabledPages().includes(KEY)) {
     if (!nsDesignFixtureOn(KEY)) return <NsPeopleScreen eventId={eventId} />;
     const raw = search.nsfx;
+    const { nsPeopleDesignFixture } = await import("../../../../../../shared/mock/ns-design/events-people");
     return <NsPeopleScreen eventId={eventId} fixture={nsPeopleDesignFixture((Array.isArray(raw) ? raw[0] : raw) === "person" ? "person" : "default")} />;
   }
   return <EventPeopleScreen eventId={eventId} language={language} />;

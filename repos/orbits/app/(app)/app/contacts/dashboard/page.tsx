@@ -16,7 +16,6 @@ import { analysisTabFrom } from "../../orbit-2026/network-analysis/analysis-labe
 import { loadNetworkAnalysisPage } from "../../../../../features/network-analysis/analysis-page-loader";
 import { NsAnalysisScreen } from "../../orbit-ns/analysis/NsAnalysisScreen";
 import { nsDesignFixtureOn, nsEnabledPages } from "../../orbit-ns/ns-routes";
-import { NS_ANALYSIS_VARIANTS, nsAnalysisDesignFixture } from "../../../../../shared/mock/ns-design/analysis";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +33,7 @@ export default async function AppContactsDashboardPage({ searchParams }: {
   if (nsEnabledPages().includes("analysis")) {
     const nowIso = new Date().toISOString();
     if (nsDesignFixtureOn("analysis")) {
+      const { NS_ANALYSIS_VARIANTS, nsAnalysisDesignFixture } = await import("../../../../../shared/mock/ns-design/analysis");
       const raw = params?.nsfx;
       const variant = NS_ANALYSIS_VARIANTS.find((v) => v === (Array.isArray(raw) ? raw[0] : raw)) ?? "default";
       return <NsAnalysisScreen view={null} snapshot={null} evidenceNames={{}} nowIso={nowIso} initialTab={initialTab} fixture={nsAnalysisDesignFixture(variant)} />;

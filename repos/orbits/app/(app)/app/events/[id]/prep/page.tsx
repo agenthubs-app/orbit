@@ -9,7 +9,6 @@ import { PrepPage } from "../../../orbit-2026/events/PrepPage";
 import { NsPrepScreen } from "../../../orbit-ns/events/prep/NsPrepScreen";
 import type { NsPageKey } from "../../../orbit-ns/ns-routes";
 import { nsDesignFixtureOn, nsEnabledPages } from "../../../orbit-ns/ns-routes";
-import { nsPrepDesignFixture } from "../../../../../../shared/mock/ns-design/events-prep";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +20,7 @@ export default async function AppEventPrepPage({ params, searchParams }: { param
   if (nsEnabledPages().includes(KEY)) {
     if (!nsDesignFixtureOn(KEY)) return <NsPrepScreen eventId={eventId} />;
     const raw = search.nsfx;
+    const { nsPrepDesignFixture } = await import("../../../../../../shared/mock/ns-design/events-prep");
     return <NsPrepScreen eventId={eventId} fixture={nsPrepDesignFixture((Array.isArray(raw) ? raw[0] : raw) === "topic" ? "topic" : "default")} />;
   }
   return <PrepPage eventId={eventId} language={language} />;

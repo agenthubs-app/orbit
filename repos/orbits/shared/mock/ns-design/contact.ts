@@ -3,11 +3,12 @@
 // ?nsfx= 选画板：noplan（プランなし）/ thin（名刺だけ · 鈴木）/ fit（プランの確認待ち · 小林）/ menu（その他の操作 面板）/ copied（コピー直後 Toast）/ loading（骨架）。
 import type { NsContactKv, NsContactVM } from "../../../app/(app)/app/orbit-ns/contact/contact-vm";
 import { CX } from "../../../app/(app)/app/orbit-ns/contact/contact-copy";
+import { NS_CONTACT_DESIGN_ID } from "../../../app/(app)/app/orbit-ns/ns-fixture-keys";
 
 export type NsContactFixtureVariant = "default" | "noplan" | "thin" | "fit" | "menu" | "copied" | "loading";
 export const NS_CONTACT_VARIANTS: readonly NsContactFixtureVariant[] = ["default", "noplan", "thin", "fit", "menu", "copied", "loading"];
-/** 门禁地址里的人物 id（只有这个 id 才用示例数据，其余 id 照常读接口）。 */
-export const NS_CONTACT_DESIGN_ID = "ns-design";
+/** 门禁地址里的人物 id（定义在 orbit-ns/ns-fixture-keys.ts）。 */
+export { NS_CONTACT_DESIGN_ID };
 
 const kv = (label: NsContactKv["label"], icon: string, value: string | null, src: NsContactKv["src"] = null, small?: string): NsContactKv =>
   ({ label, icon, value, src, own: src === CX.srcSelf, ...(small ? { small } : {}) });

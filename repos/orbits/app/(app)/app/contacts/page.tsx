@@ -12,8 +12,6 @@ import { resolveAuthenticatedApiActorFromSession } from "../../../api/_shared/au
 import { getOrbitServerLanguage } from "../orbit-language-server";
 import { NetworkScreen } from "../orbit-2026/network/NetworkScreen";
 import { NsNetworkScreen } from "../orbit-ns/network/NsNetworkScreen";
-import { nsNetworkDesignFixture } from "../../../../shared/mock/ns-design/network";
-import { NS_NETWORK_OVERLAYS, nsNetworkOverlayFixture } from "../../../../shared/mock/ns-design/network-overlays";
 import { nsDesignFixtureOn, nsEnabledPages } from "../orbit-ns/ns-routes";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +24,8 @@ export default async function AppContactsPage({ searchParams }: { searchParams?:
   // 新风格试点（sprints/NS-new-style/WEB-1TO1-PLAN.md NSW1）：开关打开时走新页面；本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-network），否则读现有接口。
   if (nsEnabledPages().includes("network")) {
     if (nsDesignFixtureOn("network")) {
+      const { nsNetworkDesignFixture } = await import("../../../../shared/mock/ns-design/network");
+      const { NS_NETWORK_OVERLAYS, nsNetworkOverlayFixture } = await import("../../../../shared/mock/ns-design/network-overlays");
       // NSW4-A 浮层画板（network-detail 稿）：?nsfx= 打开即在那个浮层（底页 = 示例人脈）。
       const raw = (await (searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>))).nsfx;
       const overlay = NS_NETWORK_OVERLAYS.find((v) => v === (Array.isArray(raw) ? raw[0] : raw));

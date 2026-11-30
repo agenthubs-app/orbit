@@ -14,8 +14,7 @@ import { LegacyContactDetailPage } from "./legacy-detail-page";
 import { NsContactScreen } from "../../orbit-ns/contact/NsContactScreen";
 import { nsDesignFixtureOn, nsEnabledPages, nsKeepsOld } from "../../orbit-ns/ns-routes";
 import { CX } from "../../orbit-ns/contact/contact-copy";
-import { NS_CONTACT_DESIGN_ID, NS_CONTACT_VARIANTS, nsContactDesignFixture } from "../../../../../shared/mock/ns-design/contact";
-import { NS_CONTACT_OVERLAYS, nsContactOverlayFixture } from "../../../../../shared/mock/ns-design/network-overlays";
+import { NS_CONTACT_DESIGN_ID } from "../../orbit-ns/ns-fixture-keys";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +38,8 @@ export default async function AppContactDetailPage({ params, searchParams }: {
   // 本机门禁：非生产且 ORBIT_REDESIGN_MOCK 含 ns-contact 时，只有 /app/contacts/ns-design 用设计稿示例数据（?nsfx= 选画板），其余 id 照常读接口。
   if (nsEnabledPages().includes("contact") && !nsKeepsOld("contact", query)) {
     if (contactId === NS_CONTACT_DESIGN_ID && nsDesignFixtureOn("contact")) {
+      const { NS_CONTACT_VARIANTS, nsContactDesignFixture } = await import("../../../../../shared/mock/ns-design/contact");
+      const { NS_CONTACT_OVERLAYS, nsContactOverlayFixture } = await import("../../../../../shared/mock/ns-design/network-overlays");
       const raw = query.nsfx;
       const nsfx = Array.isArray(raw) ? raw[0] : raw;
       // NSW4-A 浮层画板（network-detail 稿）：底页 = 默认人物，打开即在那个浮层。

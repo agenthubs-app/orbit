@@ -10,7 +10,6 @@ import { VenuePage } from "../../../orbit-2026/events/VenuePage";
 import { NsVenueScreen } from "../../../orbit-ns/events/venue/NsVenueScreen";
 import type { NsVenueFixtureVariant } from "../../../orbit-ns/events/venue/venue-vm";
 import { nsDesignFixtureOn, nsEnabledPages } from "../../../orbit-ns/ns-routes";
-import { nsVenueDesignFixture } from "../../../../../../shared/mock/ns-design/events-venue";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +23,7 @@ export default async function AppEventLivePage({ params, searchParams }: { param
     const raw = search.nsfx;
     const value = Array.isArray(raw) ? raw[0] : raw;
     const variant = VARIANTS.find((v) => v === value) ?? "before";
+    const { nsVenueDesignFixture } = await import("../../../../../../shared/mock/ns-design/events-venue");
     return <NsVenueScreen eventId={eventId} fixture={nsVenueDesignFixture(variant)} />;
   }
   return <VenuePage eventId={eventId} language={language} />;
