@@ -1,0 +1,33 @@
+/* 設定 › プラン (b12 W-PLAN-1440 / -390, 2026-11-27). Kit values: .wgrid 18 gap; .web .card 20 / 22, the phone .card 18 / 24
+   with 14 between cards; .card-h 14.5 / 800 + .lbl 11.5; usage rows 12.5 (b7 planApp); .table; .chip; .btn.sm. */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-18); }
+.card { display: flex; flex-direction: column; min-width: 0; padding: var(--space-20); border-radius: var(--r-card-web); background: var(--surface); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: var(--space-12); }
+.head h2 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: var(--fs-card-title); font-weight: var(--fw-heavy); line-height: var(--lh-body); }
+.lbl { font-size: var(--fs-label); font-weight: var(--fw-medium); color: var(--ink-3); line-height: var(--lh-body); }
+.usage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-28); }
+.usageRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; font-size: var(--fs-control); line-height: var(--lh-body); }
+.usageRow > b { font-weight: var(--fw-bold); }
+.count { color: var(--ink-3); }
+.count b { font-family: var(--font-num); color: var(--ink); font-weight: var(--fw-bold); }
+.count .out { color: var(--coral); }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--fs-body-sm); line-height: var(--lh-body); }
+.table th { text-align: left; font-size: var(--fs-label); font-weight: var(--fw-semibold); color: var(--ink-3); padding: 0 10px 10px; }
+.table td { padding: 11px 10px; border-top: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+.table td:first-child { white-space: normal; }
+.table td b { font-weight: var(--fw-bold); }
+.table .hit { background: var(--surface-2); }
+.part + .part::before { content: " · "; }
+.chip { display: inline-flex; align-items: center; margin-left: 6px; padding: 3px 9px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink-2); font-size: var(--fs-caption); font-weight: var(--fw-bold); white-space: nowrap; }
+.note { margin: 10px 0 0; font-size: var(--fs-label); font-weight: var(--fw-medium); color: var(--ink-3); line-height: var(--lh-body); }
+.missing { color: var(--ink-3); }
+@media (max-width: 767px) {
+  .grid { display: block; }
+  .card { padding: var(--space-18); border-radius: var(--r-xl); }
+  .card + .card { margin-top: var(--gap); }
+  .usage { display: block; }
+  .usage > div + div .usageRow { margin-top: var(--space-12); }
+  .part { display: block; }
+  .part + .part::before { content: none; }
+}

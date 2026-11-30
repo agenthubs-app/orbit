@@ -13,12 +13,14 @@ import { Avatar, Bone, Icon, Orbit2026Scope, ToastProvider, type IconName } from
 import s from "./AccountLayout.module.css";
 
 export type AccountSection =
-  | "home" | "profile" | "account" | "iorbit" | "tasks" | "integrations" | "agentConnections" | "schedule"
+  | "home" | "profile" | "account" | "plan" | "iorbit" | "tasks" | "integrations" | "agentConnections" | "schedule"
   | "notifications" | "appearance" | "permissions" | "export" | "help";
 
 const menu: readonly { section: Exclude<AccountSection, "home">; href: string; icon: IconName }[] = [
   { section: "profile", href: "/app/profile", icon: "user" },
   { section: "account", href: "/app/settings/account", icon: "settings" },
+  // 2026-11-27 分档（b12 W-PLAN-entry-390）：プラン; on the phone list its row says the tier under the label.
+  { section: "plan", href: "/app/settings/plan", icon: "star" },
   { section: "iorbit", href: "/app/settings/iorbit", icon: "sparkle" },
   // agent-design AG15 (D15-1): scheduled tasks, its list and each task under /app/settings/tasks.
   { section: "tasks", href: "/app/settings/tasks", icon: "clock" },
@@ -49,12 +51,14 @@ export function accountSectionFor(pathname: string): AccountSection {
  * the heading as bones — so nothing moves when it arrives. `shell={false}`: the route skeleton
  * (loading.tsx), which leaves the shell's frame as it is.
  */
-export function AccountLayout({ active, title, subtitle, children, rightRail, railPending = false, largeTitle = false, shell = true, back }: {
+export function AccountLayout({ active, title, subtitle, phoneSubtitle, children, rightRail, railPending = false, largeTitle = false, shell = true, back }: {
   active: AccountSection;
   title?: string;
   /** AG15: a page under a section (one scheduled task): 「‹ 定时任务」 above its title, and the phone's back button. */
   back?: { href: string; label: string };
   subtitle?: string;
+  /** b12 W-PLAN-*-390: the phone shell draws this under its title, and the heading's own line is not repeated below. */
+  phoneSubtitle?: string;
   children: ReactNode;
   rightRail?: ReactNode | false;
   railPending?: boolean;
@@ -66,12 +70,14 @@ export function AccountLayout({ active, title, subtitle, children, rightRail, ra
   const home = active === "home";
   // Read the context directly: outside a SessionProvider (tests, static renders) there is simply no account card.
   const account = useContext(SessionContext)?.data?.user;
+  const tierLabel = account?.tier === "pro" ? "Pro" : "Free";
   return (
     <Orbit2026Scope language={language} className={`${s.page} ${home ? s.home : s.detail}`}>
       <ToastProvider>
         {/* 2026-11-23 手机顶栏：外壳画「‹ · 分区标题」（设置首页是「设置」，返回首页）；页面自己的手机顶栏和正文里的同名大标题不再画。 */}
         {shell ? <ShellPage title={t("settings")} rightRail={railPending ? undefined : rightRail ?? false} phoneFold phoneBare
-          phoneTitle={home ? t("settings") : back ? back.label : title ?? ""} phoneBack={home ? "/app/home" : back?.href ?? "/app/settings"} /> : null}
+          phoneTitle={home ? t("settings") : back ? back.label : title ?? ""} phoneBack={home ? "/app/home" : back?.href ?? "/app/settings"}
+          {...(phoneSubtitle ? { phoneSubtitle } : {})} /> : null}
         <div className={s.grid} data-account-section={active}>
           {/* b12 W-R18a-20 (390): kit .topbar「‹ 設定」, the account card, then one .sgroup card of rows. */}
           <div className={s.phoneTopbar}><a className={`btn ${s.phoneBack}`} href="/app/home" aria-label={t("backToHome")}><Icon name="left" size={20} /></a><b>{t("settings")}</b><span /></div>
@@ -80,7 +86,7 @@ export function AccountLayout({ active, title, subtitle, children, rightRail, ra
             {menu.map(({ section, href, icon }) => (
               <Link key={section} prefetch className={`${s.menuItem} ${section === active || (home && section === "profile") ? s.selected : ""}`} href={href} aria-current={section === active ? "page" : undefined}>
                 <span className={s.menuIcon}><Icon name={icon} size={16} /></span>
-                <span>{t(section)}</span>
+                {section === "plan" && account ? <span className={s.menuText}><span>{t(section)}</span><span className={s.menuSub}>{tierLabel}</span></span> : <span>{t(section)}</span>}
                 <span className={s.menuChevron}><Icon name="right" size={16} /></span>
               </Link>
             ))}
@@ -93,7 +99,7 @@ export function AccountLayout({ active, title, subtitle, children, rightRail, ra
             {/* b12 W-R18a-2x (390): a detail page is full screen with the kit .topbar — back + centred title. */}
             <div className={s.phoneTopbar}><Link className={`btn ${s.phoneBack}`} href={back?.href ?? "/app/settings"} aria-label={back?.label ?? t("backToSettings")}><Icon name="left" size={20} /></Link><b>{back ? back.label : title}</b><span /></div>
             {back ? <Link prefetch className={s.sectionBack} href={back.href}><Icon name="left" size={16} />{back.label}</Link> : null}
-            {title ? <div className={`${s.heading} ${largeTitle ? s.largeTitle : ""}`}><h1>{title}</h1>{subtitle ? <p>{subtitle}</p> : null}</div>
+            {title ? <div className={`${s.heading} ${largeTitle ? s.largeTitle : ""} ${phoneSubtitle ? s.headingPhoneShell : ""}`}><h1>{title}</h1>{subtitle ? <p>{subtitle}</p> : null}</div>
               : <div className={s.heading} aria-hidden><span className={s.headingBone}><Bone width={96} height={20} /></span><span className={s.subheadingBone}><Bone width={260} height={13} /></span></div>}
             {children}
           </main>

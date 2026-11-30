@@ -5,6 +5,8 @@ export const accountCopy = {
   settings: { ja: "設定", zh: "设置", en: "Settings", kind: "title" },
   profile: { ja: "プロフィール", zh: "个人资料", en: "Profile", kind: "menu" },
   account: { ja: "アカウント", zh: "账户", en: "Account", kind: "menu" },
+  // 2026-11-27 分档（b12 W-PLAN-*）：设置子菜单「アカウント」下面。
+  plan: { ja: "プラン", zh: "套餐", en: "Plan", kind: "menu" },
   iorbit: { ja: "iOrbit が使う情報", zh: "iOrbit 使用的信息", en: "Information iOrbit uses", kind: "menu" },
   // agent-design AG15 (approved draft D15-1): 「定时任务」 under the iOrbit entry.
   tasks: { ja: "定期タスク", zh: "定时任务", en: "Scheduled tasks", kind: "menu" },

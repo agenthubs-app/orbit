@@ -22,6 +22,9 @@
 .largeTitle h1 { font-size: var(--fs-title-lg); }
 .heading p { margin: 0; font-size: var(--fs-label); font-weight: var(--fw-medium); line-height: var(--lh-body); color: var(--ink-3); }
 .phoneAccount, .phoneTopbar { display: none; }
+/* 2026-11-27 W-PLAN-entry-390: プラン · Free — the tier line only on the phone list (kit .srow .meta span). */
+.menuText { display: contents; }
+.menuSub { display: none; }
 .menuIcon { display: contents; }
 @media (max-width: 1279px) { .page { padding: 0 26px 40px; } }
 @media (max-width: 767px) {
@@ -47,6 +50,9 @@
   .phoneTopbar, .grid > .phoneTopbar, .content > .phoneTopbar { display: none; }
   .heading h1 { display: none; }
   .heading:not(:has(p)) { display: none; }
+  .headingPhoneShell { display: none; }
+  .menu .menuText { display: flex; flex-direction: column; min-width: 0; }
+  .menu .menuSub { display: block; color: var(--ink-3); font-size: var(--fs-label); font-weight: var(--fw-regular); }
   .phoneTopbar b { text-align: center; font-size: var(--fs-emoji-sm); font-weight: var(--fw-heavy); letter-spacing: .01em; }
   .phoneTopbar .phoneBack { width: 40px; height: 40px; min-height: 40px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--surface); color: var(--ink-2); display: grid; place-items: center; }
 }
