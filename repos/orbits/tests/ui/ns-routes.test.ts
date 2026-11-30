@@ -35,3 +35,15 @@ test("ns-routes: /app/tasks To-do is new style; カレンダー / プラン / �
   assert.equal(nsKeepsOld("tasks", { tab: "todo" }), false);
   assert.equal(nsKeepsOld("tasks", {}), false);
 });
+
+test("ns-routes: /app/inbox メッセージ / 通知 is new style and live-ready; a compose draft (?compose=1) stays on the old page and shell", () => {
+  const on = ["inbox"];
+  assert.deepEqual(nsEnabledPages({ ORBIT_NS: "inbox", NODE_ENV: "production" }), ["inbox"]);
+  assert.equal(nsPageFor("/app/inbox", on), "inbox");
+  assert.equal(nsPageFor("/app/inbox", on, new URLSearchParams("tab=notifications&filter=reminder")), "inbox");
+  assert.equal(nsPageFor("/app/inbox", on, new URLSearchParams("tab=messages&thread=c1")), "inbox");
+  assert.equal(nsPageFor("/app/inbox", on, new URLSearchParams("compose=1")), null);
+  assert.equal(nsPageFor("/app/inbox/sources/x", on), null);
+  assert.equal(nsKeepsOld("inbox", { compose: "1" }), true);
+  assert.equal(nsKeepsOld("inbox", { tab: "notifications" }), false);
+});

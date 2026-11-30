@@ -1,0 +1,230 @@
+{
+ "_note": "新风格 受信箱（P5 · 一级页）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-inbox，非生产）；?tab=notifications 选页签，?nsfx= 选画板（fresh 新用户 / thread 手机整页对话 / det 通知の詳細 / kind 種類 底部面板）。电脑稿只有浅深两张画板，通知 / 新用户 是稿里的切换按钮（design-click）。手机只取 受信箱 画板 1–6（7–10 是 iOrbit，下一页）。画板序号见 --list。",
+ "defaults": {
+  "app-origin": "http://localhost:3046",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/app/(app)/app/orbit-2026/ui/**",
+  "repos/orbits/app/(app)/app/orbit-2026/tokens.css",
+  "repos/orbits/shared/design/tokens.json",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/inbox.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-IB-01L",
+   "app": "/app/inbox",
+   "design": "new-style/ja-web-desktop_2026-11-29/inbox-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "受信箱 · メッセージ · 浅色"
+  },
+  {
+   "id": "W-NS-IB-01D",
+   "app": "/app/inbox",
+   "design": "new-style/ja-web-desktop_2026-11-29/inbox-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "受信箱 · メッセージ · 深色（B+）"
+  },
+  {
+   "id": "W-NS-IB-02L",
+   "app": "/app/inbox?tab=notifications",
+   "design": "new-style/ja-web-desktop_2026-11-29/inbox-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "受信箱 · 通知（稿内切换按钮）· 浅色",
+   "design-click": "[data-ctl=\"tab\"] button[data-v=\"notif\"]"
+  },
+  {
+   "id": "W-NS-IB-02D",
+   "app": "/app/inbox?tab=notifications",
+   "design": "new-style/ja-web-desktop_2026-11-29/inbox-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "受信箱 · 通知（稿内切换按钮）· 深色（B+）",
+   "design-click": "[data-ctl=\"tab\"] button[data-v=\"notif\"]"
+  },
+  {
+   "id": "W-NS-IB-03L",
+   "app": "/app/inbox?nsfx=fresh",
+   "design": "new-style/ja-web-desktop_2026-11-29/inbox-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "受信箱 · 新用户（稿内切换按钮）· 浅色",
+   "design-click": "[data-ctl=\"tab\"] button[data-v=\"fresh\"]"
+  },
+  {
+   "id": "W-NS-IB-03D",
+   "app": "/app/inbox?nsfx=fresh",
+   "design": "new-style/ja-web-desktop_2026-11-29/inbox-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "受信箱 · 新用户（稿内切换按钮）· 深色（B+）",
+   "design-click": "[data-ctl=\"tab\"] button[data-v=\"fresh\"]"
+  },
+  {
+   "id": "W-NS-IB-M01L",
+   "app": "/app/inbox",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 1 · メッセージ · 浅色"
+  },
+  {
+   "id": "W-NS-IB-M01D",
+   "app": "/app/inbox",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 1 · メッセージ · 深色"
+  },
+  {
+   "id": "W-NS-IB-M02L",
+   "app": "/app/inbox?nsfx=thread",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 2 · 対話（整页，底部回复框） · 浅色"
+  },
+  {
+   "id": "W-NS-IB-M02D",
+   "app": "/app/inbox?nsfx=thread",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 3,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 2 · 対話（整页，底部回复框） · 深色"
+  },
+  {
+   "id": "W-NS-IB-M03L",
+   "app": "/app/inbox?tab=notifications",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 3 · 通知 · 浅色"
+  },
+  {
+   "id": "W-NS-IB-M03D",
+   "app": "/app/inbox?tab=notifications",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 5,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 3 · 通知 · 深色"
+  },
+  {
+   "id": "W-NS-IB-M04L",
+   "app": "/app/inbox?nsfx=det",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 6,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 4 · 通知の詳細（底部面板） · 浅色",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-IB-M04D",
+   "app": "/app/inbox?nsfx=det",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 7,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 4 · 通知の詳細（底部面板） · 深色",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-IB-M05L",
+   "app": "/app/inbox?nsfx=kind",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 8,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 5 · 種類（底部面板） · 浅色",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-IB-M05D",
+   "app": "/app/inbox?nsfx=kind",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 9,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 5 · 種類（底部面板） · 深色",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-IB-M06L",
+   "app": "/app/inbox?nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 10,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 6 · 新用户 · 浅色"
+  },
+  {
+   "id": "W-NS-IB-M06D",
+   "app": "/app/inbox?nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 11,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 6 · 新用户 · 深色"
+  }
+ ]
+}

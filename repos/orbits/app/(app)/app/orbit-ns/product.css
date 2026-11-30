@@ -10,3 +10,10 @@
 /* 盖着透明 input 的框里，要能点的按钮浮在 input 之上（「ほかに聞きたいこと」的送信）。 */
 .ns-root .ns-raise { position: relative; z-index: 1; }
 .ns-root .btnP, .ns-root .btnS, .ns-root .mw-chip, .ns-root .mw-row, .ns-root .pager .pg span, .ns-root .dec .btn3 { cursor: pointer; }
+/* 回复框：设计稿 .ta 是一行提示文字；产品用同类名的 textarea（去掉浏览器默认边框 / 底色 / 拖拽角），提示语颜色 = 设计稿 .ta 的颜色，输入的字 = 正文色。 */
+html .ns-root textarea.ta.ns-ta { display: block; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; resize: none; overflow: hidden; font-family: inherit; font-weight: inherit; line-height: 20px; min-width: 0; color: var(--ink); white-space: pre-wrap; }
+html .ns-root .cmpz textarea.ta.ns-ta::placeholder { color: var(--ink-2); opacity: 1; }
+html .ns-root .mw-cmp textarea.ta.ns-ta::placeholder { color: var(--ink-3); opacity: 1; }
+.ns-root .crow.thr, .ns-root .crow.nrow, .ns-root .mw-row, .ns-root .slot, .ns-root .mw-mi, .ns-root .sw, .ns-root .cvh .ib3, .ns-root .mw-nav .bk, .ns-root .mw-nav .ib3 { cursor: pointer; }
+/* 受信箱 通知行：行内操作（.act，悬停才显示但平时占位）文字较长时，未読点不被挤成 0 宽（设计稿的短按钮不会触发）。 */
+.ns-root .crow .tm .ud { flex-shrink: 0; }

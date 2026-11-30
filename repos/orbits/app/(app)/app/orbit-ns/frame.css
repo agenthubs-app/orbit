@@ -29,3 +29,6 @@ html .ns-root .m3 .ovl.ns-fixed { position: fixed; z-index: 40; }
 /* Toast（.tst）：设计稿在画框里 absolute（电脑：画框底部居中；手机：胶囊上方 90），产品按窗口 fixed；手机左右与胶囊同宽（最宽 672 居中）。 */
 html .ns-root .m3 .tst.ns-fixed { position: fixed; }
 html .ns-root > .m3.mw.ns-m > .tst.mw-tst.ns-fixed { left: max(14px, calc(50% - 322px)); right: max(14px, calc(50% - 322px)); bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+
+/* 底部固定操作条（.mw-actbar，受信箱 · 対話整页的回复框）：设计稿 absolute 贴画框底（画框 = 一屏），产品贴窗口底；与内容同宽（最宽 672 居中）。 */
+html .ns-root > .m3.mw.ns-m > .mw-actbar { position: fixed; left: max(0px, calc(50% - 336px)); right: max(0px, calc(50% - 336px)); }

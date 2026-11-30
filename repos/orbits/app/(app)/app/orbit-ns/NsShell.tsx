@@ -25,8 +25,11 @@ const NAV: readonly [NavKey, NsText, string][] = [
   ["inbox", { ja: "受信箱", zh: "收件箱", en: "Inbox" }, "/app/inbox"],
 ];
 
-/** mobileOverlay：手机画框里压在胶囊之上的底部面板等（设计稿画在 .mw-tab 之后）。 */
-export function NsShell({ active, main, mobile, mainStyle, mobileOverlay }: { active: NavKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode }) {
+/**
+ * mobileOverlay：手机画框里压在胶囊之上的底部面板等（设计稿画在 .mw-tab 之后）。
+ * mobileBare：手机整页（受信箱 · 対話 等二级整页）——不画顶部壳层与底部胶囊，mobileOverlay 放底部固定操作条 .mw-actbar。
+ */
+export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobileBare = false }: { active: NavKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean }) {
   const { language } = useOrbitLanguage();
   const pathname = usePathname() ?? "";
   const t = useNsText();
@@ -52,7 +55,7 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay }: { ac
       <span className="lg">O</span>
       <span className="sp" />
       <a className="ib3" role="button" tabIndex={0} aria-label={t({ ja: "検索", zh: "搜索", en: "Search" })} onClick={() => setPalette(true)}><I n="search" /></a>
-      <Link className="ib3" href="/app/inbox" aria-label={t({ ja: "受信箱", zh: "收件箱", en: "Inbox" })}><I n="inbox" />{dot ? <span className="dot" /> : null}</Link>
+      <Link className={`ib3${active === "inbox" ? " on" : ""}`} href="/app/inbox" aria-current={active === "inbox" ? "page" : undefined} aria-label={t({ ja: "受信箱", zh: "收件箱", en: "Inbox" })}><I n="inbox" />{dot ? <span className="dot" /> : null}</Link>
       <Link className="avM xs self" href="/app/profile">{initials(me) || "·"}</Link>
     </div>
   );
@@ -67,7 +70,7 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay }: { ac
     <>
       <NsRoot
         desktop={<>{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{main}</section></>}
-        mobile={<><div className="mw-v">{shellTop}{mobile}</div>{tab}{mobileOverlay}</>}
+        mobile={mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}</> : <><div className="mw-v">{shellTop}{mobile}</div>{tab}{mobileOverlay}</>}
       />
       <Orbit2026Scope language={language}><CommandPalette open={palette} onClose={() => setPalette(false)} /></Orbit2026Scope>
     </>

@@ -39,6 +39,8 @@ export function filterMessageCards(items: readonly MessageCardView[], query: str
 }
 export interface MessageWindowView {
   id: string; name: string; version: string; nextCursor: string | null;
+  /** 2026-11-30 新风格受信箱「人物ページ」：自己人脈里对方那张卡（自己是发起方时 conversation.contactId 就是自己的卡）；不确定是谁的卡 = null。 */
+  contactId?: string | null;
   /** appointmentId: the meeting sent with this message (contact-reach R39/R41), null otherwise. */
   messages: { id: string; authorId: string; author: string; body: string; at: string; appointmentId: string | null }[];
 }
@@ -71,6 +73,7 @@ export async function readMessageWindow(actorId: string, conversationId: string,
   const peer = page.conversation.participantAccountIds.find(id => id !== actorId);
   if (!peer || !page.conversation.participantAccountIds.includes(actorId) || page.conversation.conversationId !== conversationId || page.items.some(item => item.conversationId !== conversationId || !page.conversation.participantAccountIds.includes(item.senderAccountId))) throw new BoundedMessageReadError(403);
   return { id: conversationId, name: page.conversation.participantDisplayNames[peer] ?? "", version: page.conversation.qualificationVersion,
+    contactId: page.conversation.participantAccountIds[0] === actorId ? page.conversation.contactId : null,
     nextCursor: page.nextCursor ?? null, messages: page.items.map(item => ({ id: item.messageId, authorId: item.senderAccountId, author: item.senderDisplayName, body: item.body, at: item.sentAt, appointmentId: item.appointmentId ?? null })) };
 }
 export async function confirmMessageWindowRead(actorId: string, conversationId: string, messageId: string, signal: AbortSignal) {

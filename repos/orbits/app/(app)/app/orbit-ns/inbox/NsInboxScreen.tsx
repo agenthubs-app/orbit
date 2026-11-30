@@ -1,0 +1,511 @@
+"use client";
+
+// 受信箱 一级页 · 新风格（NSW3 P5）。DOM 与类名逐段照抄设计稿：
+//   电脑 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/inbox-new-style-proposal.html 的 build(mode) / thread / bubble / appt / N / notifRight
+//   手机 docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html 的 ibxMsg / ibxThread / ibxNotif(sheet) / ibxFresh
+// 数据与读写见 inbox-live.ts；iOrbit 确认卡 / 外部提议 / 定期タスク结果的详情、「別の時間を提案」弹窗沿用旧组件（NSW4 换新）。
+// 改结构前先改设计稿；样式全部来自 orbit-ns/kit（不在这里写样式）。
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+
+import type { OrbitLanguage } from "../../../../../shared/contract/language";
+import { useOrbitLanguage } from "../../orbit-language-context";
+import { Orbit2026Scope } from "../../orbit-2026/ui";
+import { AgentEntryDetail } from "../../inbox/agent-inbox-entries";
+import { ExternalProposalPane, isExternalProposal } from "../../inbox/external-proposal-entry";
+import { filterMessageCards } from "../../inbox/bounded-contact-messages-view-model";
+import { NsShell } from "../NsShell";
+import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../ns-ui";
+import { useDismiss, usePlace } from "../network/NsNetworkFilters";
+import { NsAppointmentCard, NsAptView } from "./NsAppointmentCard";
+import { useNsInboxLive, type NsInboxLive } from "./inbox-live";
+import type { NsInboxTab, NsInboxVM, NsNotifFilter, NsNotifRow, NsThreadRow, NsThreadView } from "./inbox-vm";
+
+type T = NsTextFn;
+
+// ——— 文字（ja = 设计稿原文；zh / en = kit/i18n/inbox-new-style-proposal.json · 旧受信箱同一句）———
+const TX = {
+  title: { ja: "受信箱", zh: "收件箱", en: "Inbox" },
+  unreadU: { ja: "件 未読", zh: " 条未读", en: " unread" },
+  weekN: { ja: "今週 {n} 件", zh: "本周 {n} 条", en: "{n} this week" },
+  latest: { ja: "最新", zh: "最新", en: "Latest" },
+  notYet: { ja: "まだ届いていません", zh: "还没有收到", en: "Nothing yet" },
+  msg: { ja: "メッセージ", zh: "消息", en: "Messages" },
+  notif: { ja: "通知", zh: "通知", en: "Notifications" },
+  searchThreads: { ja: "スレッドを検索", zh: "搜索会话", en: "Search threads" },
+  about: { ja: "メッセージについて", zh: "关于消息", en: "About messages" },
+  about1: { ja: "Orbit でつながった人とだけやり取りします", zh: "只和在 Orbit 上建立联系的人往来", en: "Only with people you are connected to on Orbit" },
+  about2: { ja: "返信は相手に届きます。書きかけは下書きに保存できます", zh: "回复会直接发给对方，没写完可以存成草稿", en: "Replies go to them; save a draft if you're not done" },
+  about3: { ja: "通知はスレッドごとに切り替えられます（右上のベル）", zh: "每个会话可以单独开关通知（右上角的铃铛）", en: "Turn notifications on or off per thread (the bell, top right)" },
+  kindIs: { ja: "種類：{v}", zh: "类型：{v}", en: "Type: {v}" },
+  kind: { ja: "種類", zh: "类型", en: "Type" },
+  markAll: { ja: "すべて既読", zh: "全部已读", en: "Mark all read" },
+  ofThreads: { ja: " / {n} スレッド", zh: " / {n} 个会话", en: " / {n} threads" },
+  ofItems: { ja: " / {n} 件", zh: " / {n} 条", en: " / {n}" },
+  profile: { ja: "人物ページ", zh: "人物页", en: "Profile" },
+  bellOn: { ja: "この相手の通知（オン）", zh: "此会话的通知（开）", en: "Notifications for this thread (on)" },
+  bellOff: { ja: "この相手の通知（オフ）", zh: "此会话的通知（关）", en: "Notifications for this thread (off)" },
+  replyTo: { ja: "{name}さんに返信", zh: "回复{name}", en: "Reply to {name}" },
+  saveDraft: { ja: "下書きを保存", zh: "保存草稿", en: "Save draft" },
+  saving: { ja: "保存中…", zh: "保存中…", en: "Saving…" },
+  send: { ja: "送信", zh: "发送", en: "Send" },
+  sendingNow: { ja: "送信中…", zh: "发送中…", en: "Sending…" },
+  retrySend: { ja: "送信を再試行", zh: "重试发送", en: "Retry send" },
+  draftSaved: { ja: "下書きを保存しました。自分だけに表示されます。", zh: "草稿已保存，只有你能看到。", en: "Draft saved. Only you can see it." },
+  draftFailed: { ja: "下書きを保存できませんでした。再試行してください。", zh: "草稿没有保存，请重试。", en: "Draft was not saved. Try again." },
+  offline: { ja: "オフラインのため送信できません。内容はそのまま残っています。", zh: "离线时不能发送，内容已保留。", en: "You're offline. Your reply is kept." },
+  sendFailed: { ja: "送信を確認できませんでした。内容は残っています。再試行しても二重には送られません。", zh: "没有确认送达，内容已保留；重试不会重复发送。", en: "Not confirmed as sent. Your reply is kept; retrying won't send it twice." },
+  earlierMsgs: { ja: "過去のメッセージ", zh: "更早的消息", en: "Earlier messages" },
+  latestMsgs: { ja: "最新のメッセージに戻る", zh: "返回最新消息", en: "Latest messages" },
+  noMatch: { ja: "該当するスレッドはありません", zh: "没有符合条件的会话", en: "No matching threads" },
+  emptyTitle: { ja: "メッセージはまだありません", zh: "暂无消息", en: "No messages yet" },
+  emptyLine: { ja: "Orbit でつながった人から届いたメッセージが、ここに並びます。", zh: "在 Orbit 上建立联系的人发来的消息会出现在这里。", en: "Messages from people you are connected to on Orbit appear here." },
+  openNetwork: { ja: "人脈を開く", zh: "打开人脉", en: "Open network" },
+  scan: { ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" },
+  sample: { ja: "サンプル", zh: "示例", en: "Sample" },
+  sampleName: { ja: "相手の名前", zh: "对方的名字", en: "Their name" },
+  sampleLast: { ja: "届いたメッセージの最後の一文", zh: "收到的消息的最后一句", en: "The last line of their message" },
+  yesterday: { ja: "昨日", zh: "昨天", en: "Yesterday" },
+  mUnread: { ja: "未読 ", zh: "未读 ", en: "" },
+  mUnreadU: { ja: " 件", zh: " 条", en: " unread" },
+  mWeek: { ja: " · 今週 {n} 件", zh: " · 本周 {n} 条", en: " · {n} this week" },
+  mNone: { ja: "未読はありません", zh: "没有未读", en: "Nothing unread" },
+  waiting: { ja: "確認待ち", zh: "待确认", en: "Pending" },
+  nCount: { ja: "{n} 件", zh: "{n} 条", en: "{n}" },
+  review: { ja: "確認する", zh: "查看", en: "Review" },
+  skip: { ja: "見送る", zh: "跳过", en: "Skip" },
+  detail: { ja: "通知の詳細", zh: "通知详情", en: "Notification details" },
+  why: { ja: "理由", zh: "原因", en: "Why" },
+  source: { ja: "この通知のもと", zh: "通知来源", en: "Source" },
+  status: { ja: "通知の状態", zh: "通知状态", en: "Notification status" },
+  settings: { ja: "通知の設定", zh: "通知设置", en: "Notification settings" },
+  push: { ja: "今日のプッシュ", zh: "今日推送", en: "Push today" },
+  capNote: { ja: "上限を超えた分は受信箱にだけ届きます", zh: "超出上限的只发到收件箱", en: "Anything over the limit goes to your inbox only" },
+  quiet: { ja: "静かな時間帯", zh: "免打扰时段", en: "Quiet hours" },
+  weekBreak: { ja: "今週の内訳", zh: "本周明细", en: "This week by type" },
+  noNotifs: { ja: "通知はまだありません", zh: "还没有通知", en: "No notifications yet" },
+  noNotifsLine: { ja: "見逃すと困ることだけ、ここに届きます。", zh: "只有错过会有影响的事才会出现在这里。", en: "Only things you should not miss arrive here." },
+  noKind: { ja: "この種類の通知はありません", zh: "没有这类通知", en: "No notifications of this type" },
+  close: { ja: "閉じる", zh: "关闭", en: "Close" },
+  back: { ja: "受信箱", zh: "收件箱", en: "Inbox" },
+} satisfies Record<string, NsText>;
+const KINDS: readonly [NsNotifFilter, NsText][] = [
+  ["all", { ja: "すべて", zh: "全部", en: "All" }], ["secretary", { ja: "秘書", zh: "秘书", en: "Secretary" }], ["reminder", { ja: "リマインダー", zh: "提醒", en: "Reminders" }],
+  ["suggestion", { ja: "提案", zh: "建议", en: "Suggestions" }], ["update", { ja: "更新", zh: "更新", en: "Updates" }], ["history", { ja: "履歴", zh: "记录", en: "History" }],
+];
+const WEEK_KINDS: readonly ["reminder" | "suggestion" | "update" | "history", string, NsText][] = [
+  ["reminder", "todo", { ja: "リマインダー", zh: "提醒", en: "Reminders" }], ["suggestion", "goal", { ja: "提案", zh: "建议", en: "Suggestions" }],
+  ["update", "plain", { ja: "更新", zh: "更新", en: "Updates" }], ["history", "plain", { ja: "履歴", zh: "记录", en: "History" }],
+];
+const MOBILE_STEP = 8;
+
+const go = (fn: () => void) => ({ role: "button" as const, tabIndex: 0, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter") fn(); } });
+const stop = (fn: () => void) => (e: React.MouseEvent) => { e.stopPropagation(); fn(); };
+
+/** 设计稿的搜索框是一段文字：文字照画，透明 input 盖在整个框上接收输入（product.css .ns-srch，同人脈 / Task 页）。 */
+function SearchBox({ cls, value, placeholder, onChange, inputRef, children }: { cls: string; value: string; placeholder: string; onChange: (v: string) => void; inputRef?: React.Ref<HTMLInputElement>; children?: ReactNode }) {
+  const text = useRef<HTMLSpanElement>(null);
+  const box = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => { if (text.current && box.current) box.current.style.setProperty("--ns-srch-x", `${text.current.offsetLeft}px`); });
+  const shown = value || placeholder;
+  return (
+    <span className={`${cls} ns-srch`} ref={box}>
+      <I n="search" />
+      <span ref={text} style={value ? { color: "var(--ink)" } : undefined}>{shown}</span>
+      {children}
+      <input ref={inputRef} className="ns-srch-in" type="text" aria-label={placeholder} value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") onChange(""); }} />
+    </span>
+  );
+}
+
+/** 回复框：设计稿 .ta 一行；产品 = 同类名 textarea，随内容长高（最多 6 行）。 */
+function ReplyBox({ value, placeholder, onChange, disabled }: { value: string; placeholder: string; onChange: (v: string) => void; disabled?: boolean }) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => { const el = ref.current; if (!el) return; el.style.height = "0px"; el.style.height = `${Math.min(el.scrollHeight, 120)}px`; el.style.overflowY = el.scrollHeight > 120 ? "auto" : "hidden"; }, [value]);
+  return <textarea ref={ref} className="ta ns-ta" rows={1} aria-label={placeholder} placeholder={placeholder} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} />;
+}
+
+/** 演示数据（门禁）传 fixture；否则读现有接口（inbox-live.ts）。 */
+export function NsInboxScreen({ fixture, fixtureTab = "msg", sheet, mobileThread = false }: { fixture?: NsInboxVM; fixtureTab?: NsInboxTab; sheet?: "kind" | "det"; mobileThread?: boolean }) {
+  if (fixture) return <NsInboxView vm={fixture} live={null} initialTab={fixtureTab} initialSheet={sheet ?? null} initialThread={mobileThread} />;
+  return <NsInboxLiveScreen />;
+}
+
+function NsInboxLiveScreen() {
+  const router = useRouter();
+  // 别的页面「メールを下書き」带来的新会话草稿（sessionStorage，inbox-bridge）：新风格还没有发起新会话的画板 → 交给旧页面（?compose=1，ns-routes nsKeepsOld）。
+  useEffect(() => { try { if (sessionStorage.getItem("orbit:inbox:pending-compose")) router.replace("/app/inbox?compose=1"); } catch { /* 没有存储 = 没有草稿 */ } }, [router]);
+  const live = useNsInboxLive();
+  // 读取中：外壳照常，主区先空（骨架屏属 NSW4 全局状态稿）——同其他新风格页。
+  if (!live.vm) return <NsShell active="inbox" mainStyle={{ ["--rcol" as string]: "0px" }} main={null} mobile={null} />;
+  return <NsInboxView vm={live.vm} live={live} initialTab={live.tab} initialSheet={null} initialThread={Boolean(live.vm.selectedThread) && hasThreadParam()} />;
+}
+const hasThreadParam = () => { try { return new URLSearchParams(window.location.search).has("thread"); } catch { return false; } };
+
+interface Toast { text: NsMsg }
+
+function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm: NsInboxVM; live: NsInboxLive | null; initialTab: NsInboxTab; initialSheet: "kind" | "det" | null; initialThread: boolean }) {
+  const router = useRouter();
+  const { language } = useOrbitLanguage();
+  const lang = language as OrbitLanguage;
+  const t = useNsText();
+  const [localTab, setLocalTab] = useState<NsInboxTab>(initialTab);
+  const tab = live ? live.tab : localTab;
+  const setTab = (next: NsInboxTab) => { if (live) live.setTab(next); else setLocalTab(next); };
+  const notif = tab === "notif";
+  const [search, setSearch] = useState("");
+  const [threadPage, setThreadPage] = useState(1);
+  const [notifPage, setNotifPage] = useState(1);
+  const [mobileShown, setMobileShown] = useState(MOBILE_STEP);
+  const [sheet, setSheet] = useState<"kind" | "det" | null>(initialSheet);
+  const [mobileOpen, setMobileOpen] = useState(initialThread);
+  const [kindMenu, setKindMenu] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [toast, setToast] = useState<Toast | null>(null);
+  const kindBtn = useRef<HTMLSpanElement>(null);
+  const aboutBtn = useRef<HTMLAnchorElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const toastTimer = useRef<number | null>(null);
+  const showToast = useCallback((text: NsMsg) => {
+    if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    setToast({ text });
+    toastTimer.current = window.setTimeout(() => setToast(null), 5000);
+  }, []);
+  useEffect(() => () => { if (toastTimer.current) window.clearTimeout(toastTimer.current); }, []);
+  useEffect(() => { setThreadPage(1); }, [search]);
+  useEffect(() => { setNotifPage(1); }, [live?.filter]);
+
+  // 读写的结果 → Toast（设计稿没有画提示行；同 Task 页的 .tst）
+  const liveError = live?.error ?? null;
+  useEffect(() => { if (liveError) { showToast(liveError); live?.clearError(); } }, [liveError]); // eslint-disable-line react-hooks/exhaustive-deps
+  const draftState = live?.draftState;
+  useEffect(() => { if (draftState === "saved") showToast(TX.draftSaved); else if (draftState === "error") showToast(TX.draftFailed); }, [draftState, showToast]);
+  const sendError = live?.sendError;
+  useEffect(() => { if (sendError) showToast(sendError === "offline" ? TX.offline : TX.sendFailed); }, [sendError, showToast]);
+
+  // 「/」= 搜索（设计稿 kbd，メッセージ页签）
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || el?.closest("input, textarea, select, [contenteditable]")) return;
+      if (e.key === "/" && !notif) { e.preventDefault(); searchInput.current?.focus(); }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [notif]);
+
+  // 手机整页对话：进 = pushState（返回键回到列表），退 = history.back
+  useEffect(() => {
+    const pop = () => { if (!new URLSearchParams(window.location.search).has("thread")) setMobileOpen(false); };
+    window.addEventListener("popstate", pop);
+    return () => window.removeEventListener("popstate", pop);
+  }, []);
+  const openThread = (id: string, mobile: boolean) => {
+    live?.pickThread(id);
+    if (!mobile) return;
+    setMobileOpen(true);
+    if (live) { const url = new URL(window.location.href); url.searchParams.set("thread", id); window.history.pushState(window.history.state, "", url); }
+  };
+  const closeThread = () => {
+    if (live && new URLSearchParams(window.location.search).has("thread")) { window.history.back(); return; }
+    setMobileOpen(false);
+  };
+
+  const nav = (href: string) => () => { if (live) router.push(href); };
+  const kindLabel = KINDS.find(([k]) => k === (live?.filter ?? "all"))![1];
+
+  // ——— 对话列表 / 翻页 ———
+  const threadRows: NsThreadRow[] = live && search.trim() ? (() => { const keep = new Set(filterMessageCards(vm.threads.map((r) => ({ id: r.id, name: r.name, preview: r.preview, unread: r.unread, updatedAt: "" })), search).map((c) => c.id)); return vm.threads.filter((r) => keep.has(r.id)); })() : vm.threads;
+  const threadTotal = search.trim() ? threadRows.length : vm.threadTotal;
+  const tPages = Math.max(1, Math.ceil((threadTotal ?? threadRows.length + 1) / 10));
+  useEffect(() => { if (live && vm.threadsMore && !search.trim() && vm.threads.length < threadPage * 10) live.loadMoreThreads(); }, [live, vm.threadsMore, vm.threads.length, threadPage, search]);
+  const tShown = threadRows.slice((threadPage - 1) * 10, threadPage * 10);
+  const tFrom = threadRows.length ? (threadPage - 1) * 10 + 1 : 0;
+  const tTo = (threadPage - 1) * 10 + tShown.length;
+  const nSize = vm.notifPageSize;
+  const nPages = Math.max(1, Math.ceil((vm.notifTotal ?? vm.notifs.length + 1) / nSize));
+  useEffect(() => { if (live && vm.notifsMore && vm.notifs.length < notifPage * nSize) live.loadMoreNotifs(); }, [live, vm.notifsMore, vm.notifs.length, notifPage, nSize]);
+  const nShown = vm.notifs.slice((notifPage - 1) * nSize, notifPage * nSize);
+  const nFrom = vm.notifs.length ? (notifPage - 1) * nSize + 1 : 0;
+  const nTo = (notifPage - 1) * nSize + nShown.length;
+  const totalText = (total: number | null, loaded: number) => (total === null ? `${loaded}+` : total);
+  const pager = (from: number, to: number, of: NsText, total: number | null, loaded: number, page: number, pages: number, setPage: (n: number) => void) => (
+    <div className="pager"><span className="pcnt"><b className="num">{from}–{to}</b>{t(of, { n: totalText(total, loaded) })}</span><span className="sp" />
+      <span className="pg"><span className="nav" role="button" tabIndex={0} aria-label="‹" onClick={() => page > 1 && setPage(page - 1)}><I n="left" /></span>
+        {Array.from({ length: pages }, (_, k) => k + 1).filter((n) => pages <= 7 || n === 1 || n === pages || Math.abs(n - page) <= 1).map((n) => <span key={n} className={n === page ? "on" : ""} role="button" tabIndex={0} onClick={() => setPage(n)}>{n}</span>)}
+        <span className="nav" role="button" tabIndex={0} aria-label="›" onClick={() => page < pages && setPage(page + 1)}><I n="right" /></span></span></div>
+  );
+
+  // ——— 电脑 · メッセージ ———
+  const thread = (r: NsThreadRow) => (
+    <div key={r.id} className={`crow cmp thr${r.id === vm.selectedThread ? " on" : ""}`} {...go(() => openThread(r.id, false))}>
+      <div className="nm"><span className={`avM ${r.tone}`}>{r.initial}</span><div style={{ minWidth: 0 }}><b>{r.name}</b><div className="sub2"><span className="mm">{r.preview}</span></div></div></div>
+      <div className="tm"><span>{t(r.time)}</span>{r.unread ? <i className="ub">{r.unread}</i> : null}</div>
+    </div>
+  );
+  const bell = (cls: string) => <span className={cls} role="button" tabIndex={0} aria-pressed={live?.muted === false} title={t(live?.muted ? TX.bellOff : TX.bellOn)} aria-label={t(live?.muted ? TX.bellOff : TX.bellOn)} style={live?.muted ? { opacity: 0.45 } : undefined} onClick={() => live?.toggleMute()}><I n="bell" /></span>;
+  const messages = (th: NsThreadView, mobile: boolean) => (
+    <div className={mobile ? "msgs mw-msgs" : "msgs"}>
+      {th.older && !th.history ? <div className="dd"><span {...go(() => live?.olderMessages())}>{t(TX.earlierMsgs)}</span></div> : null}
+      {th.history ? <div className="dd"><span {...go(() => live?.latestMessages())}>{t(TX.latestMsgs)}</span></div> : null}
+      {th.days.map((d) => [
+        <div key={`d:${d.key}`} className="dd"><span>{t(d.label)}</span></div>,
+        ...d.items.flatMap((b) => [
+          b.text.trim() ? <div key={b.id} className={`bb ${b.me ? "me" : ""}`}><div className="bt">{b.text}</div><div className="bm">{b.time}</div></div> : null,
+          b.appointmentId ? <NsAppointmentCard key={`a:${b.id}`} appointmentId={b.appointmentId} mobile={mobile} /> : null,
+        ]),
+      ])}
+      {th.aptFixture ? <NsAptView meta={th.aptFixture.meta} slots={th.aptFixture.slots} on={th.aptFixture.on} mobile={mobile} onPick={() => undefined} onCounter={() => undefined} /> : null}
+    </div>
+  );
+  const replyPh = vm.thread ? t(TX.replyTo, { name: vm.thread.name }) : "";
+  const sendLabel = live?.sending ? TX.sendingNow : live?.sendError === "failed" ? TX.retrySend : TX.send;
+  const canSend = Boolean(live && live.body.trim() && !live.sending);
+  const msgMain = vm.fresh ? (
+    <div className="card ibx empty"><div className="none2"><I n="msg" /><b>{t(TX.emptyTitle)}</b><span>{t(TX.emptyLine)}</span><span className="btn3 p" {...go(nav("/app/contacts"))}>{t(TX.openNetwork)}</span></div></div>
+  ) : (
+    <div className="card ibx">
+      <div className="tl">
+        <div className="lbody scroll">{tShown.length ? tShown.map(thread) : search.trim() ? <div className="few">{t(TX.noMatch)}</div> : null}</div>
+        {pager(tFrom, tTo, TX.ofThreads, threadTotal, threadRows.length, threadPage, tPages, setThreadPage)}
+      </div>
+      <div className="cv2">
+        {vm.thread ? <>
+          <div className="ch cvh"><span className="avM">{vm.thread.initial}</span><div className="who2"><b>{vm.thread.name}</b>{vm.thread.org ? <span>{vm.thread.org}</span> : null}</div>{vm.thread.tags.map((g, k) => <span key={k} className={`ptag ${g.kind}`}>{t(g.text)}</span>)}<span className="sp" />{vm.thread.profileHref ? <a {...go(nav(vm.thread.profileHref))}>{t(TX.profile)} <I n="right" /></a> : null}{bell("ib3 xs")}</div>
+          {messages(vm.thread, false)}
+          <div className="cmpz">{live ? <ReplyBox value={live.body} placeholder={replyPh} onChange={live.setBody} disabled={live.sending} /> : <div className="ta">{replyPh}</div>}
+            <span className="btn3 xs" role="button" tabIndex={0} aria-disabled={!live || live.draftSaving || live.sending} onClick={() => live?.saveDraft()}>{t(live?.draftSaving ? TX.saving : TX.saveDraft)}</span>
+            <span className="btn3 p" role="button" tabIndex={0} aria-disabled={live ? !canSend : undefined} onClick={() => { if (canSend) live!.send(); }} data-inbox-send=""><I n="send" />{t(sendLabel)}</span></div>
+        </> : null}
+      </div>
+    </div>
+  );
+
+  // ——— 电脑 · 通知 ———
+  const N = (r: NsNotifRow) => (
+    <div key={r.id} className={`crow cmp nrow${r.id === vm.selectedNotif ? " on" : ""}`} {...go(() => live?.pickNotif(r.id, true))}>
+      <div className="nm"><span className="nic"><I n={r.icon} /></span><div style={{ minWidth: 0 }}><b>{r.title}</b><div className="sub2"><span className={`ptag ${r.kc}`}>{t(r.kind)}</span><span className="mm">{r.sub}</span></div></div></div>
+      <div className="tm"><span>{t(r.time)}</span><i className={`ud${r.unread ? "" : " off"}`} />{r.act ? <span className="act"><span className="btn3" role="button" tabIndex={0} onClick={stop(() => live?.act(r.id, r.act!.key))}>{t(r.act.label)}</span></span> : null}</div>
+    </div>
+  );
+  const grouped = (rows: NsNotifRow[]) => {
+    const out: ReactNode[] = [];
+    let prev: NsMsg | null = null;
+    for (const r of rows) { if (r.group !== prev) { out.push(<div key={`g:${t(r.group)}:${r.id}`} className="grp3">{t(r.group)}</div>); prev = r.group; } out.push(N(r)); }
+    return out;
+  };
+  const decisionsDesk = vm.decisions.length ? <>
+    <div className="ch"><b>{t(TX.waiting)}</b><span className="cnt3">{vm.decisions.length}</span><span className="sp" /></div>
+    {vm.decisions.map((d) => <div key={d.id} className="dec"><span className="src"><I n="sparkle" />{t(d.src)}</span><b>{d.title}</b>{d.sub ? <p>{d.sub}</p> : null}<div className="acts"><span className="btn3 p" {...go(() => live?.review(d.id))}>{t(TX.review)}</span>{d.canSkip ? <span className="btn3" {...go(() => live?.skip(d.id))}>{t(TX.skip)}</span> : null}</div></div>)}
+  </> : null;
+  const notifEmpty = <div className="none2"><I n="bell" /><b>{t(live && live.filter !== "all" ? TX.noKind : TX.noNotifs)}</b><span>{t(TX.noNotifsLine)}</span></div>;
+  const notifMain = (
+    <div className="card listcard">
+      {decisionsDesk}
+      {vm.notifs.length ? <>
+        <div className="lbody scroll" style={{ marginTop: 6, maxHeight: 436 }}>{grouped(nShown)}</div>
+        {pager(nFrom, nTo, TX.ofItems, vm.notifTotal, vm.notifs.length, notifPage, nPages, setNotifPage)}
+      </> : vm.decisions.length ? null : notifEmpty}
+    </div>
+  );
+  const legacyDetail = (id: string) => {
+    const n = live?.raw(id);
+    if (!n || !live) return null;
+    return <Orbit2026Scope language={lang}>{isExternalProposal(n) ? <ExternalProposalPane notification={n} /> : <AgentEntryDetail key={n.id} n={n} now={live.now} timeZone={live.timeZone} onSelectCard={(actionId) => { const m = live.raw(id); if (m && m.target.id === actionId) live.pickNotif(m.id, true); }} onChanged={live.refreshNotifs} />}</Orbit2026Scope>;
+  };
+  const d = vm.detail;
+  const st = vm.status;
+  const notifRight = <>
+    {d ? <div className="card ndt">
+      <div className="ch"><b>{t(TX.detail)}</b><span className="sp" /><span className={`ptag ${d.kc}`}>{t(d.kind)}</span></div>
+      {d.legacy ? legacyDetail(d.id) : <>
+        <div className="tt2">{d.title}</div>
+        {d.reason ? <div className="kv2"><div className="l"><span>{t(TX.why)}</span></div><div className="v">{d.reason}</div></div> : null}
+        {d.source ? <div className="kv2"><div className="l"><span>{t(TX.source)}</span></div><div className="v"><I n={d.source.icon} />{" "}{t(d.source.text)}</div></div> : null}
+        {d.buttons.length ? <div className="acts2">{d.buttons.map((b) => <span key={b.key} className={`btn3${b.primary ? " p" : ""}`} role="button" tabIndex={0} aria-disabled={live?.busy} onClick={() => { if (!live?.busy) live?.act(d.id, b.key); }}>{t(b.label)}</span>)}</div> : null}
+      </>}
+    </div> : null}
+    {st && (st.push || st.quiet || st.week) ? <div className="card nst">
+      <div className="ch"><b>{t(TX.status)}</b><span className="sp" /><a {...go(nav("/app/settings/notifications"))}>{t(TX.settings)} <I n="right" /></a></div>
+      {st.push ? <div className="kv2"><div className="l"><span>{t(TX.push)}</span><span className="num2"><b>{st.push.used}</b> / {st.push.cap}</span></div><div className="bar2"><i style={{ width: `${Math.round(Math.min(1, st.push.used / st.push.cap) * 100)}%` }} /></div><div className="v sub">{t(TX.capNote)}</div></div> : null}
+      {st.quiet ? <div className="kv2"><div className="l"><span>{t(TX.quiet)}</span><span className={`sw${st.quiet.on ? " on" : ""}`} role="switch" aria-checked={st.quiet.on} aria-label={t(TX.quiet)} tabIndex={0} onClick={() => live?.setQuiet(!st.quiet!.on)}><i /></span></div><div className="v">{t(st.quiet.text)}</div></div> : null}
+      {st.week ? <div className="kv2"><div className="l"><span>{t(TX.weekBreak)}</span></div>
+        <div className="brk">{WEEK_KINDS.map(([k, dot, label]) => <span key={k}><i className={`d ${dot}`} />{t(label)}<b>{st.week![k]}</b></span>)}</div></div> : null}
+    </div> : null}
+  </>;
+
+  const tabsSeg = (
+    <span className="seg3" role="tablist">
+      <span className={notif ? "" : "on"} role="tab" aria-selected={!notif} {...go(() => setTab("msg"))}>{t(TX.msg)} <i>{vm.counts.msg}</i></span>
+      <span className={notif ? "on" : ""} role="tab" aria-selected={notif} {...go(() => setTab("notif"))}>{t(TX.notif)} <i>{vm.counts.notif}</i></span>
+    </span>
+  );
+  const tools = notif
+    ? <div className="tb"><span className="srcs"><span ref={kindBtn} className={kindMenu ? "anc" : undefined} role="button" tabIndex={0} aria-haspopup="menu" aria-expanded={kindMenu} onClick={() => setKindMenu(!kindMenu)}>{t(TX.kindIs, { v: t(kindLabel) })}<I n="down" /></span></span><span className="fbtn" role="button" tabIndex={0} aria-disabled={live?.busy} onClick={() => live?.markAll()}><I n="check" />{t(TX.markAll)}</span></div>
+    : <div className="tb"><SearchBox cls="lsrch" value={search} placeholder={t(TX.searchThreads)} onChange={setSearch} inputRef={searchInput}><kbd>/</kbd></SearchBox><a className="gl-about" ref={aboutBtn} role="button" tabIndex={0} aria-expanded={aboutOpen} onClick={() => setAboutOpen(!aboutOpen)}>{t(TX.about)} <I n="right" /></a></div>;
+  const freshMsg = vm.fresh && !notif;
+  const desktop = (
+    <>
+      <div className="phd">
+        <div className="r1"><h2>{t(TX.title)}</h2><span className="sp" /></div>
+        <div className="r2"><div className="hm"><b className="num">{vm.unread}</b><span className="u">{t(TX.unreadU)}</span>{vm.week !== null ? <span className="pill flat">{t(TX.weekN, { n: vm.week })}</span> : null}</div>
+          <div className="ctx"><span className="lb">{t(TX.latest)}</span><span>{vm.latest ? t(vm.latest) : t(TX.notYet)}</span></div></div>
+      </div>
+      <div className="ptabs">{tabsSeg}<span className="sp" />{freshMsg ? null : tools}</div>
+      <div className="grid">
+        {notif ? <><div className="col">{notifMain}</div><div className="col">{notifRight}</div></> : <div className="col wide">{msgMain}</div>}
+      </div>
+      <NsKindMenu open={kindMenu && notif} onClose={() => setKindMenu(false)} anchor={kindBtn} value={live?.filter ?? "all"} onChange={(v) => { live?.setFilter(v); setKindMenu(false); }} t={t} />
+      <NsAbout open={aboutOpen && !notif} onClose={() => setAboutOpen(false)} anchor={aboutBtn} t={t} />
+      {toast ? <div className="tst ns-fixed" role="status"><I n="check" /><span>{t(toast.text)}</span></div> : null}
+    </>
+  );
+
+  // ——— 手机 ———
+  const mobileSub = <div className="mw-sub">{vm.unread ? <>{t(TX.mUnread)}<b>{vm.unread}</b>{t(TX.mUnreadU)}{vm.week !== null ? t(TX.mWeek, { n: vm.week }) : null}</> : t(TX.mNone)}</div>;
+  const mobileTabs = <div className="mw-tabs">{tabsSeg}</div>;
+  const mThread = (r: { id: string; initial: string; name: string; preview: string; time: NsMsg; unread: number }, onClick?: () => void) => (
+    <div key={r.id} className="mw-row" {...(onClick ? go(onClick) : {})}><span className="avM m">{r.initial}</span><div className="m"><b>{r.name}</b><div className="s"><span>{r.preview}</span></div></div><span className="r">{r.unread ? <><b>{t(r.time)}</b><span className="ub">{r.unread}</span></> : <span>{t(r.time)}</span>}</span></div>
+  );
+  const mRows = threadRows.slice(0, mobileShown);
+  const mMore = threadRows.length > mobileShown || (vm.threadsMore && !search.trim());
+  const mobileMsg = vm.fresh ? (
+    <div className="card mw-list">
+      <div className="mw-smph"><span className="ptag">{t(TX.sample)}</span></div>
+      <div className="mw-smp">{([["s1", "10:42"], ["s2", TX.yesterday], ["s3", "11/26"]] as const).map(([id, time]) => mThread({ id, initial: "", name: t(TX.sampleName), preview: t(TX.sampleLast), time, unread: 0 }))}</div>
+      <div className="mw-empty l"><b>{t(TX.emptyTitle)}</b><span>{t(TX.emptyLine)}</span>
+        <div className="mw-btns"><span className="btnS" {...go(nav("/app/contacts/new/scan"))}><I n="scan" />{t(TX.scan)}</span><span className="btnP" {...go(nav("/app/contacts"))}>{t(TX.openNetwork)}</span></div></div>
+    </div>
+  ) : <>
+    <div className="mw-tool"><SearchBox cls="lsrch" value={search} placeholder={t(TX.searchThreads)} onChange={setSearch} /></div>
+    <div className="card mw-list">
+      {mRows.map((r) => mThread(r, () => openThread(r.id, true)))}
+      {!mRows.length && search.trim() ? <div className="mw-empty"><b>{t(TX.noMatch)}</b></div> : null}
+      {mMore ? <MoreRow onVisible={() => { if (!live) return; if (threadRows.length > mobileShown) setMobileShown((n) => n + MOBILE_STEP); else live?.loadMoreThreads(); }} /> : null}
+    </div>
+  </>;
+  const mN = (r: NsNotifRow) => (
+    <div key={r.id} className="mw-row" {...go(() => { live?.pickNotif(r.id, true); setSheet("det"); })}><span className="mw-ic"><I n={r.icon} /></span><div className="m"><b>{r.title}</b><div className="s"><span className={`ptag ${r.kc}`}>{t(r.kind)}</span><span>{r.sub}</span></div></div><span className="r"><span>{t(r.time)}</span>{r.unread ? <i className="ud" /> : null}</span></div>
+  );
+  const [mNotifShown, setMNotifShown] = useState(20);
+  const mNotifRows = vm.notifs.slice(0, mNotifShown);
+  const mobileNotif = <>
+    <div className="mw-tool"><span className={`btn3${sheet === "kind" ? " anc" : ""}`} {...go(() => setSheet("kind"))}>{t(TX.kindIs, { v: t(kindLabel) })}<I n="down" /></span><span className="sp" /><span className="btn3" {...go(() => live?.markAll())}><I n="check" />{t(TX.markAll)}</span></div>
+    {vm.decisions.length ? <>
+      <div className="mw-sec"><b>{t(TX.waiting)}</b><span>{t(TX.nCount, { n: vm.decisions.length })}</span></div>
+      {vm.decisions.map((dd) => <div key={dd.id} className="card mw-nudge"><h4>{dd.title}</h4><p className="mw-p s">{t(dd.mobileSrc)}</p><div className="ft"><span className="sp" />{dd.canSkip ? <span className="btn3 xs" {...go(() => live?.skip(dd.id))}>{t(TX.skip)}</span> : null}<span className="btn3 xs p" {...go(() => { live?.review(dd.id); setSheet("det"); })}>{t(TX.review)}</span></div></div>)}
+    </> : null}
+    <div className="card mw-list">
+      {mNotifRows.map(mN)}
+      {!vm.notifs.length ? <div className="mw-empty"><span className="mw-ic"><I n="bell" /></span><b>{t(live && live.filter !== "all" ? TX.noKind : TX.noNotifs)}</b><span>{t(TX.noNotifsLine)}</span></div> : null}
+      {vm.notifs.length > mNotifShown || vm.notifsMore ? <MoreRow onVisible={() => { if (!live) return; if (vm.notifs.length > mNotifShown) setMNotifShown((n) => n + 20); else live?.loadMoreNotifs(); }} /> : null}
+    </div>
+  </>;
+  const mobileList = <>
+    <div className="mw-top"><h2>{t(TX.title)}</h2></div>
+    {mobileSub}
+    {mobileTabs}
+    {notif ? mobileNotif : mobileMsg}
+  </>;
+
+  const closeSheet = () => setSheet(null);
+  const sheetEl = sheet === "kind" && notif ? (
+    <Sheet title={TX.kind} onClose={closeSheet} t={t}>
+      <div className="mw-ml">{KINDS.map(([k, l]) => { const on = (live?.filter ?? "all") === k; return <div key={k} className={`mw-mi${on ? " on" : ""}`} role="menuitemradio" aria-checked={on} tabIndex={0} onClick={() => { live?.setFilter(k); closeSheet(); }}><span>{t(l)}</span>{on ? <em><I n="check" /></em> : null}</div>; })}</div>
+    </Sheet>
+  ) : sheet === "det" && notif && d ? (
+    <Sheet title={TX.detail} onClose={closeSheet} t={t}>
+      <div className="mw-line"><span className="mw-ic"><I n={d.icon} /></span><b>{d.title}</b></div>
+      {d.legacy ? legacyDetail(d.id) : <>
+        <div>
+          <div className="mw-kv"><span className="l">{t(TX.kind)}</span><div className="v"><span className={`ptag ${d.kc}`}>{t(d.kind)}</span></div></div>
+          {d.reason ? <div className="mw-kv t"><span className="l">{t(TX.why)}</span><div className="v">{d.reason}</div></div> : null}
+          {d.source ? <div className="mw-kv t"><span className="l">{t(TX.source)}</span><div className="v"><I n={d.source.icon} />{t(d.source.text)}</div></div> : null}
+        </div>
+        {d.buttons.length ? <div className="mw-stack s">
+          {d.buttons.some((b) => !b.primary) ? <div className="ft">{d.buttons.filter((b) => !b.primary).map((b) => <span key={b.key} className="btnS" role="button" tabIndex={0} onClick={() => { if (!live?.busy) live?.act(d.id, b.key); }}>{t(b.label)}</span>)}</div> : null}
+          {d.buttons.some((b) => b.primary) ? <div className="ft">{d.buttons.filter((b) => b.primary).map((b) => <span key={b.key} className="btnP" role="button" tabIndex={0} onClick={() => { if (!live?.busy) live?.act(d.id, b.key); }}>{t(b.label)}</span>)}</div> : null}
+        </div> : null}
+      </>}
+    </Sheet>
+  ) : null;
+  const mobileToast = toast ? <div className="tst mw-tst ns-fixed" role="status"><I n="check" /><span>{t(toast.text)}</span></div> : null;
+
+  // 手机整页对话（画板 2）
+  if (mobileOpen && !notif) {
+    const th = vm.thread;
+    const facts = th && (th.tags.length || th.facts.length || th.profileHref);
+    const page = <>
+      <div className="mw-nav"><span className="bk" {...go(closeThread)}><I n="left" />{t(TX.back)}</span>{th ? <div className="who"><span className="avM">{th.initial}</span><div><b>{th.name}</b>{th.org ? <span>{th.org}</span> : null}</div></div> : <div className="who" />}{bell("ib3")}</div>
+      {th && facts ? <div className="card">
+        {th.tags.length ? <div className="mw-line">{th.tags.map((g, k) => <span key={k} className={`ptag ${g.kind}`}>{t(g.text)}</span>)}</div> : null}
+        {th.facts.map((f, k) => <div key={k} className="mw-kv"><span className="l">{t(f.label)}</span><div className="v">{f.value}</div></div>)}
+        {th.profileHref ? <div className="mw-line"><span className="sp" /><a {...go(nav(th.profileHref))}>{t(TX.profile)} <I n="right" /></a></div> : null}
+      </div> : null}
+      {th ? messages(th, true) : null}
+    </>;
+    const actbar = <div className="mw-actbar"><div className={`mw-cmp${live?.body ? " ty" : ""}`}>{live ? <ReplyBox value={live.body} placeholder={replyPh} onChange={live.setBody} disabled={live.sending} /> : <span className="ta">{replyPh}</span>}</div>
+      <div className="bts"><span className="btnS" role="button" tabIndex={0} aria-disabled={!live || live.draftSaving} onClick={() => live?.saveDraft()}>{t(live?.draftSaving ? TX.saving : TX.saveDraft)}</span><span className="btnP" role="button" tabIndex={0} aria-disabled={live ? !canSend : undefined} onClick={() => { if (canSend) live!.send(); }}><I n="send" />{t(sendLabel)}</span></div></div>;
+    return <NsShell active="inbox" mainStyle={{ ["--rcol" as string]: "0px" }} main={desktop} mobile={page} mobileBare mobileOverlay={<>{actbar}{mobileToast}</>} />;
+  }
+  return <NsShell active="inbox" mainStyle={{ ["--rcol" as string]: notif ? "340px" : "0px" }} main={desktop} mobile={mobileList} mobileOverlay={<>{sheetEl}{mobileToast}</>} />;
+}
+
+/** 手机名单最后的骨架行（设计稿 .mw-sk）：滑到这里自动读下一批（同 Task / 人脈页）。 */
+function MoreRow({ onVisible }: { onVisible: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const cb = useRef(onVisible);
+  cb.current = onVisible;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) cb.current(); }, { rootMargin: "200px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div className="mw-sk" ref={ref}><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>;
+}
+
+/** 电脑 · 種類 下拉：.pop 菜单（global-overlays 稿的 .mi 行，选中 = .on；同 Task 页）。 */
+function NsKindMenu({ open, onClose, anchor, value, onChange, t }: { open: boolean; onClose: () => void; anchor: React.RefObject<HTMLElement | null>; value: NsNotifFilter; onChange: (v: NsNotifFilter) => void; t: T }) {
+  const pop = useRef<HTMLDivElement>(null);
+  usePlace(open, anchor, pop);
+  useDismiss(open, onClose, [pop, anchor]);
+  if (!open) return null;
+  return (
+    <div className="pop" ref={pop} role="menu" style={{ width: 200 }}>
+      {KINDS.map(([k, l]) => <div key={k} className={`mi${value === k ? " on" : ""}`} role="menuitemradio" aria-checked={value === k} tabIndex={0} onClick={() => onChange(k)}>{t(l)}</div>)}
+    </div>
+  );
+}
+
+/** 电脑 ·「メッセージについて ›」：说明三句（旧受信箱右栏「メッセージについて」的内容），.pop 贴按钮。 */
+function NsAbout({ open, onClose, anchor, t }: { open: boolean; onClose: () => void; anchor: React.RefObject<HTMLElement | null>; t: T }) {
+  const pop = useRef<HTMLDivElement>(null);
+  usePlace(open, anchor, pop);
+  useDismiss(open, onClose, [pop, anchor]);
+  if (!open) return null;
+  return (
+    <div className="pop" ref={pop} role="dialog" aria-label={t(TX.about)} style={{ width: 300 }}>
+      {([["users", TX.about1], ["pen", TX.about2], ["bell", TX.about3]] as const).map(([icon, line]) => <div key={icon} className="mi" style={{ cursor: "default", whiteSpace: "normal", height: "auto", alignItems: "flex-start" }}><I n={icon} />{t(line)}</div>)}
+    </div>
+  );
+}
+
+function useEscape(onClose: () => void) {
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [onClose]);
+}
+
+/** 手机底部面板（设计稿 .mw-ovl + .mw-sheet；种类 / 通知の詳細 都不放底部按钮行）。 */
+function Sheet({ title, onClose, children, t }: { title: NsText; onClose: () => void; children: ReactNode; t: T }) {
+  useEscape(onClose);
+  return <>
+    <div className="mw-ovl" onClick={onClose} />
+    <div className="mw-sheet" role="dialog" aria-label={t(title)}><span className="gr" /><div className="sh"><b>{t(title)}</b><span className="sp" /><span className="ib3 xs" role="button" tabIndex={0} aria-label={t(TX.close)} onClick={onClose}><I n="x" /></span></div>{children}</div>
+  </>;
+}
+

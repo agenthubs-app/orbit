@@ -159,8 +159,12 @@ async function shootDesign(v) {
   for (const h of handle) if (!(await h.evaluate((f, sel) => !!f.parentElement?.closest(sel), frameSel))) frames.push(h);
   const frame = frames[target.index];
   // 先在画框里执行设计侧点击（打开抽屉 / 切页签），再处理主题与展开。
+  // 画框外的稿内切换按钮（新风格电脑稿的 [data-ctl] 页签：メッセージ / 通知 / 新用户）：画框里找不到时在整页里找。
   for (const sel of many(v["design-click"])) {
-    await frame.$(sel).then((el) => el?.click());
+    const inFrame = await frame.$(sel);
+    await (inFrame ?? (await page.$(sel)))?.click();
+    // 画框外的按钮点完把鼠标移开：否则重画后的画框里正好在鼠标下的行会带悬停样式（行内操作按钮）。
+    if (!inFrame) await page.mouse.move(0, 0);
     await page.waitForTimeout(300);
   }
   await frame.evaluate((f, { theme, unroll, kind, removes, asMweb }) => {
