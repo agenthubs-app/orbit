@@ -1,0 +1,165 @@
+{
+ "_note": "待办（未实现）：設定 › プロフィール 画板 3–5（編集抽屉 / 出错 / 破棄，电脑 + 手机各浅深 12 张）。等共用组件 NsDrawer / NsModal 的設定变体与 NsInput err 补齐后由 G1b 实现，实现后并回 web-NS-settings-profile.json。现在跑必然失败。",
+ "defaults": {
+  "app-origin": "http://localhost:3041",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/settings.ts",
+  "repos/orbits/shared/mock/ns-design/settings-profile.ts"
+ ],
+ "views": [
+  {
+   "id": "NS-G1a-W3-L",
+   "app": "/app/profile?nsfx=edit&edit=1",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1a profile 3 edit W light",
+   "_blocked": "Shared NsDrawer/NsModal cannot reproduce settings w / mb.st2-form; do not implement a second overlay."
+  },
+  {
+   "id": "NS-G1a-W3-D",
+   "app": "/app/profile?nsfx=edit&edit=1",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1a profile 3 edit W dark",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "_blocked": "Shared NsDrawer/NsModal cannot reproduce settings w / mb.st2-form; do not implement a second overlay."
+  },
+  {
+   "id": "NS-G1a-M3-L",
+   "app": "/app/profile?nsfx=edit&edit=1",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 90,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1a profile 3 edit M light",
+   "_blocked": "Shared NsDrawer/NsModal cannot reproduce settings w / mb.st2-form; do not implement a second overlay."
+  },
+  {
+   "id": "NS-G1a-M3-D",
+   "app": "/app/profile?nsfx=edit&edit=1",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 91,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1a profile 3 edit M dark",
+   "_blocked": "Shared NsDrawer/NsModal cannot reproduce settings w / mb.st2-form; do not implement a second overlay."
+  },
+  {
+   "id": "NS-G1a-W4-L",
+   "app": "/app/profile?nsfx=error&edit=1",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 3,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1a profile 4 error W light",
+   "_blocked": "Shared NsDrawer/NsModal cannot reproduce settings w / mb.st2-form; do not implement a second overlay."
+  },
+  {
+   "id": "NS-G1a-W4-D",
+   "app": "/app/profile?nsfx=error&edit=1",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 3,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1a profile 4 error W dark",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "_blocked": "Shared NsDrawer/NsModal cannot reproduce settings w / mb.st2-form; do not implement a second overlay."
+  },
+  {
+   "id": "NS-G1a-M4-L",
+   "app": "/app/profile?nsfx=error&edit=1",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 92,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1a profile 4 error M light",
+   "_blocked": "Shared NsDrawer/NsModal cannot reproduce settings w / mb.st2-form; do not implement a second overlay."
+  },
+  {
+   "id": "NS-G1a-M4-D",
+   "app": "/app/profile?nsfx=error&edit=1",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 93,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1a profile 4 error M dark",
+   "_blocked": "Shared NsDrawer/NsModal cannot reproduce settings w / mb.st2-form; do not implement a second overlay."
+  },
+  {
+   "id": "NS-G1a-W5-L",
+   "app": "/app/profile?nsfx=discard&edit=1",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 4,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1a profile 5 discard W light",
+   "_blocked": "Shared NsDrawer/NsModal cannot reproduce settings w / mb.st2-form; do not implement a second overlay."
+  },
+  {
+   "id": "NS-G1a-W5-D",
+   "app": "/app/profile?nsfx=discard&edit=1",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 4,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1a profile 5 discard W dark",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "_blocked": "Shared NsDrawer/NsModal cannot reproduce settings w / mb.st2-form; do not implement a second overlay."
+  },
+  {
+   "id": "NS-G1a-M5-L",
+   "app": "/app/profile?nsfx=discard&edit=1",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 94,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1a profile 5 discard M light",
+   "_blocked": "Shared NsDrawer/NsModal cannot reproduce settings w / mb.st2-form; do not implement a second overlay."
+  },
+  {
+   "id": "NS-G1a-M5-D",
+   "app": "/app/profile?nsfx=discard&edit=1",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 95,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1a profile 5 discard M dark",
+   "_blocked": "Shared NsDrawer/NsModal cannot reproduce settings w / mb.st2-form; do not implement a second overlay."
+  }
+ ]
+}
