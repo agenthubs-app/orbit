@@ -1,5 +1,5 @@
 import { NsProfileLive } from "../orbit-ns/settings/profile/NsProfileLive";
-import { NsProfileScreen } from "../orbit-ns/settings/profile/NsProfileScreen";
+import { NsProfileFixtureRead } from "../orbit-ns/settings/profile/NsProfileFixtureEditor";
 import { nsDesignFixtureOn, nsEnabledPages } from "../orbit-ns/ns-routes";
 import { AccountProfilePage } from "../orbit-2026/account/AccountProfilePage";
 
@@ -10,7 +10,7 @@ export default async function AppSettingsPage() {
   if (nsEnabledPages().includes("settings")) {
     if (!nsDesignFixtureOn("settings")) return <NsProfileLive index />;
     const fixture = await import("../../../../shared/mock/ns-design/settings-profile");
-    return <NsProfileScreen vm={fixture.nsSettingsProfileFixture(false)} index />;
+    return <NsProfileFixtureRead vm={fixture.nsSettingsProfileFixture(false)} index />;
   }
   return <AccountProfilePage active="home" />;
 }

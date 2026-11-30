@@ -615,8 +615,8 @@ export const ST_G1B = {
   },
   "exportPageMobile": {
     "ja": "書き出しへ",
-    "zh": "書き出しへ",
-    "en": "書き出しへ"
+    "zh": "前往导出",
+    "en": "Go to export"
   },
   "exportAll": {
     "ja": "人脈 CSV / vCard · メモ · プラン · 全部 JSON",

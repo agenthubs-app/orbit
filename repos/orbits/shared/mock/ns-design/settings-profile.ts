@@ -23,3 +23,6 @@ export function nsSettingsProfileFixture(empty: boolean): NsProfileVM {
     hostedSummary: empty ? null : ST.hostedSummary,
   };
 }
+
+/** Error board deliberately shows the design's over-limit sample. */
+export const NS_PROFILE_LONG_BIO = "ミナトリンクで製造業向けの SaaS を作っています。シリーズA の資金調達中で、投資家と製造業の方に会いたいです。工場の見学も歓迎です。お気軽にどうぞ。";

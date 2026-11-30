@@ -15,11 +15,11 @@ const labels = [ST.companyRole, ST.offer, ST.seek, ST.bio];
 const srcLabels = { self: ST.selfSource, card: ST.cardSource, ai: ST.aiSource };
 const srcIcons = { self: "user", card: "card", ai: "sparkle" };
 
-export function NsProfileScreen({ vm, index = false }: { vm: NsProfileVM; index?: boolean }) {
+export function NsProfileScreen({ vm, index = false, onEdit }: { vm: NsProfileVM; index?: boolean; onEdit?: () => void }) {
   const t = useNsText();
   const router = useRouter();
-  // The shared drawer lacks settings' w / mb.st2-form variants. Keep the existing editor reachable until it is supplied.
-  const edit = () => router.push("/app/profile?edit=1");
+  // Fixture callers can open the design editor; live callers retain the existing editor.
+  const edit = onEdit ?? (() => router.push("/app/profile?edit=1"));
   const companyRole = [vm.organization, vm.role].filter(Boolean).join(" · ");
   const initial = [...vm.me.name][0] ?? "·";
   const button = (text: NsMsg = ST.add, mobile = false) => <SettingsButton text={text} icon="plus" mobile={mobile} onClick={edit} />;

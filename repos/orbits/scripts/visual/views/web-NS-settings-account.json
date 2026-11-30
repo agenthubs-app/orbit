@@ -1,0 +1,313 @@
+{
+  "_note": "G1b account #6 and deletion #28–33. Fixture-only; real account-rights behavior is retained.",
+  "defaults": {
+    "app-origin": "http://localhost:3041",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    "steps": [
+      {
+        "wait": 1200
+      },
+      {
+        "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+      }
+    ]
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/**",
+    "repos/orbits/scripts/visual/compare-redesign.mjs",
+    "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+    "repos/orbits/shared/mock/ns-design/settings.ts",
+    "repos/orbits/shared/mock/ns-design/settings-account.ts"
+  ],
+  "views": [
+    {
+      "id": "NS-G1b-W6-L",
+      "app": "/app/settings/account",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 5,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-W6-D",
+      "app": "/app/settings/account",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 5,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "NS-G1b-M6-L",
+      "app": "/app/settings/account",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 96,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-M6-D",
+      "app": "/app/settings/account",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 97,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "NS-G1b-W28-L",
+      "app": "/app/settings/account/delete",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 27,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-W28-D",
+      "app": "/app/settings/account/delete",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 27,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "NS-G1b-M28-L",
+      "app": "/app/settings/account/delete",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 140,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-M28-D",
+      "app": "/app/settings/account/delete",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 141,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "NS-G1b-W29-L",
+      "app": "/app/settings/account/delete?nsfx=verify",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 28,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-W29-D",
+      "app": "/app/settings/account/delete?nsfx=verify",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 28,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "NS-G1b-M29-L",
+      "app": "/app/settings/account/delete?nsfx=verify",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 142,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-M29-D",
+      "app": "/app/settings/account/delete?nsfx=verify",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 143,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "NS-G1b-W30-L",
+      "app": "/app/settings/account/delete?nsfx=password",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 29,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-W30-D",
+      "app": "/app/settings/account/delete?nsfx=password",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 29,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "NS-G1b-M30-L",
+      "app": "/app/settings/account/delete?nsfx=password",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 144,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-M30-D",
+      "app": "/app/settings/account/delete?nsfx=password",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 145,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "NS-G1b-W31-L",
+      "app": "/app/settings/account/delete?nsfx=host",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 30,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-W31-D",
+      "app": "/app/settings/account/delete?nsfx=host",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 30,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "NS-G1b-M31-L",
+      "app": "/app/settings/account/delete?nsfx=host",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 146,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-M31-D",
+      "app": "/app/settings/account/delete?nsfx=host",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 147,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "NS-G1b-W32-L",
+      "app": "/app/account/pending",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 31,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-W32-D",
+      "app": "/app/account/pending",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 31,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "NS-G1b-M32-L",
+      "app": "/app/account/pending",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 148,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-M32-D",
+      "app": "/app/account/pending",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 149,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "NS-G1b-W33-L",
+      "app": "/app/account/deleted",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 32,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-W33-D",
+      "app": "/app/account/deleted",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 32,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "NS-G1b-M33-L",
+      "app": "/app/account/deleted",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 150,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "NS-G1b-M33-D",
+      "app": "/app/account/deleted",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 151,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    }
+  ]
+}

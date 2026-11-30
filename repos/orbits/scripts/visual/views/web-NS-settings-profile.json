@@ -1,130 +1,273 @@
 {
- "_note": "G1a requested scope: shared settings frame, mobile index, profile 1–5. All requested views retained; editor 3–5 blocked pending shared overlay variants.",
- "defaults": {
-  "app-origin": "http://localhost:3041",
-  "login": "qa@orbit.test",
-  "grid": 100,
-  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
- },
- "sources": [
-  "repos/orbits/app/(app)/app/orbit-ns/**",
-  "repos/orbits/scripts/visual/compare-redesign.mjs",
-  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
-  "repos/orbits/shared/mock/ns-design/settings.ts",
-  "repos/orbits/shared/mock/ns-design/settings-profile.ts"
- ],
- "views": [
-  {
-   "id": "NS-G1a-W1-L",
-   "app": "/app/profile?nsfx=used",
-   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
-   "board-index": 0,
-   "width": 1440,
-   "themes": [
-    "light"
-   ],
-   "note": "G1a profile 1 used W light"
+  "_note": "G1a profile read/index + G1b profile edit/error/discard; all 22 views retained.",
+  "defaults": {
+    "app-origin": "http://localhost:3041",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    "steps": [
+      {
+        "wait": 1200
+      },
+      {
+        "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+      }
+    ]
   },
-  {
-   "id": "NS-G1a-W1-D",
-   "app": "/app/profile?nsfx=used",
-   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
-   "board-index": 0,
-   "width": 1440,
-   "themes": [
-    "dark"
-   ],
-   "note": "G1a profile 1 used W dark",
-   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
-  },
-  {
-   "id": "NS-G1a-M1-L",
-   "app": "/app/profile?nsfx=used",
-   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-   "board-index": 86,
-   "width": 390,
-   "themes": [
-    "light"
-   ],
-   "note": "G1a profile 1 used M light"
-  },
-  {
-   "id": "NS-G1a-M1-D",
-   "app": "/app/profile?nsfx=used",
-   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-   "board-index": 87,
-   "width": 390,
-   "themes": [
-    "dark"
-   ],
-   "note": "G1a profile 1 used M dark"
-  },
-  {
-   "id": "NS-G1a-W2-L",
-   "app": "/app/profile?nsfx=empty",
-   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
-   "board-index": 1,
-   "width": 1440,
-   "themes": [
-    "light"
-   ],
-   "note": "G1a profile 2 empty W light"
-  },
-  {
-   "id": "NS-G1a-W2-D",
-   "app": "/app/profile?nsfx=empty",
-   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
-   "board-index": 1,
-   "width": 1440,
-   "themes": [
-    "dark"
-   ],
-   "note": "G1a profile 2 empty W dark",
-   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
-  },
-  {
-   "id": "NS-G1a-M2-L",
-   "app": "/app/profile?nsfx=empty",
-   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-   "board-index": 88,
-   "width": 390,
-   "themes": [
-    "light"
-   ],
-   "note": "G1a profile 2 empty M light"
-  },
-  {
-   "id": "NS-G1a-M2-D",
-   "app": "/app/profile?nsfx=empty",
-   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-   "board-index": 89,
-   "width": 390,
-   "themes": [
-    "dark"
-   ],
-   "note": "G1a profile 2 empty M dark"
-  },
-  {
-   "id": "NS-G1a-INDEX-L",
-   "app": "/app/settings",
-   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-   "board-index": 84,
-   "width": 390,
-   "themes": [
-    "light"
-   ],
-   "note": "G1a mobile settings index"
-  },
-  {
-   "id": "NS-G1a-INDEX-D",
-   "app": "/app/settings",
-   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-   "board-index": 85,
-   "width": 390,
-   "themes": [
-    "dark"
-   ],
-   "note": "G1a mobile settings index"
-  }
- ]
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/**",
+    "repos/orbits/scripts/visual/compare-redesign.mjs",
+    "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+    "repos/orbits/shared/mock/ns-design/settings.ts",
+    "repos/orbits/shared/mock/ns-design/settings-profile.ts"
+  ],
+  "views": [
+    {
+      "id": "NS-G1a-W1-L",
+      "app": "/app/profile?nsfx=used",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 0,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G1a profile 1 used W light"
+    },
+    {
+      "id": "NS-G1a-W1-D",
+      "app": "/app/profile?nsfx=used",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 0,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G1a profile 1 used W dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "NS-G1a-M1-L",
+      "app": "/app/profile?nsfx=used",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 86,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G1a profile 1 used M light"
+    },
+    {
+      "id": "NS-G1a-M1-D",
+      "app": "/app/profile?nsfx=used",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 87,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G1a profile 1 used M dark"
+    },
+    {
+      "id": "NS-G1a-W2-L",
+      "app": "/app/profile?nsfx=empty",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 1,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G1a profile 2 empty W light"
+    },
+    {
+      "id": "NS-G1a-W2-D",
+      "app": "/app/profile?nsfx=empty",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 1,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G1a profile 2 empty W dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "NS-G1a-M2-L",
+      "app": "/app/profile?nsfx=empty",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 88,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G1a profile 2 empty M light"
+    },
+    {
+      "id": "NS-G1a-M2-D",
+      "app": "/app/profile?nsfx=empty",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 89,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G1a profile 2 empty M dark"
+    },
+    {
+      "id": "NS-G1a-INDEX-L",
+      "app": "/app/settings",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 84,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G1a mobile settings index"
+    },
+    {
+      "id": "NS-G1a-INDEX-D",
+      "app": "/app/settings",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 85,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G1a mobile settings index"
+    },
+    {
+      "id": "NS-G1a-W3-L",
+      "app": "/app/profile?nsfx=edit&edit=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 2,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G1a profile 3 edit W light"
+    },
+    {
+      "id": "NS-G1a-W3-D",
+      "app": "/app/profile?nsfx=edit&edit=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 2,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G1a profile 3 edit W dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "NS-G1a-M3-L",
+      "app": "/app/profile?nsfx=edit&edit=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 90,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G1a profile 3 edit M light"
+    },
+    {
+      "id": "NS-G1a-M3-D",
+      "app": "/app/profile?nsfx=edit&edit=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 91,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G1a profile 3 edit M dark"
+    },
+    {
+      "id": "NS-G1a-W4-L",
+      "app": "/app/profile?nsfx=error&edit=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 3,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G1a profile 4 error W light"
+    },
+    {
+      "id": "NS-G1a-W4-D",
+      "app": "/app/profile?nsfx=error&edit=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 3,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G1a profile 4 error W dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "NS-G1a-M4-L",
+      "app": "/app/profile?nsfx=error&edit=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 92,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G1a profile 4 error M light"
+    },
+    {
+      "id": "NS-G1a-M4-D",
+      "app": "/app/profile?nsfx=error&edit=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 93,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G1a profile 4 error M dark"
+    },
+    {
+      "id": "NS-G1a-W5-L",
+      "app": "/app/profile?nsfx=discard&edit=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 4,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G1a profile 5 discard W light"
+    },
+    {
+      "id": "NS-G1a-W5-D",
+      "app": "/app/profile?nsfx=discard&edit=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+      "board-index": 4,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G1a profile 5 discard W dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "NS-G1a-M5-L",
+      "app": "/app/profile?nsfx=discard&edit=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 94,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G1a profile 5 discard M light"
+    },
+    {
+      "id": "NS-G1a-M5-D",
+      "app": "/app/profile?nsfx=discard&edit=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 95,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G1a profile 5 discard M dark"
+    }
+  ]
 }

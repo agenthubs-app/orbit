@@ -1,3 +1,5 @@
+import { NsAccountFixtureScreen } from "../../orbit-ns/settings/account/NsAccountFixtureScreen";
+import { nsDesignFixtureOn, nsEnabledPages } from "../../orbit-ns/ns-routes";
 import { redirect } from "next/navigation";
 
 import { auth } from "../../../../../auth";
@@ -8,5 +10,9 @@ export const dynamic = "force-dynamic";
 export default async function AccountPendingPage() {
   const session = await auth();
   if (!session?.user?.id) redirect("/app/account/login?next=/app/account/pending");
+  if (nsEnabledPages().includes("settingsPending") && nsDesignFixtureOn("settingsPending")) {
+    const fixture = await import("../../../../../shared/mock/ns-design/settings-account");
+    return <NsAccountFixtureScreen vm={fixture.nsSettingsAccountFixture} variant="pending" />;
+  }
   return <PendingPage />;
 }
