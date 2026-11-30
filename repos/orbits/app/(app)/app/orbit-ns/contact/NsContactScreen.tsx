@@ -1,0 +1,313 @@
+"use client";
+
+// 人物ページ（/app/contacts/[id]）· 新风格 P7。DOM 与类名逐段照抄设计稿：
+//   电脑 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/contact-new-style-proposal.html（html / htmlNP）
+//   手机 docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/contact-mobile.html（NAV / HD / ACT / NEXT / TL / INFO / menu / loading）
+// 改结构前先改设计稿；样式全部来自 orbit-ns/kit（不在这里写样式）。
+// 二级浮层（編集 抽屉、共有する項目、つながりを解除、削除确认、連絡する）沿用现有组件（新样式在 network-detail 稿，NSW4）。
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+
+import type { OrbitLanguage } from "../../../../../shared/contract/language";
+import { useOrbitLanguage } from "../../orbit-language-context";
+import { scheduleWithContactHref, stashScheduleContact } from "../../orbit-2026/calendar/schedule-contact-handoff";
+import { InviteShareModal, InviteUnlinkModal, useNetworkT } from "../../orbit-2026/network/ContactDrawer";
+import { ContactEditDrawer } from "../../orbit-2026/network/ContactEditDrawer";
+import { networkApi } from "../../orbit-2026/network/network-api";
+import { ConfirmDialog, Orbit2026Scope, ToastProvider } from "../../orbit-2026/ui";
+import { NsShell } from "../NsShell";
+import { I, useNsText, type NsMsg, type NsText } from "../ns-ui";
+import { NsContactLogModal } from "../network/NsContactLogModal";
+import { NsNetworkActions, useNsNetworkActions } from "../network/NsNetworkActions";
+import { useDismiss, usePlace } from "../network/NsNetworkFilters";
+import { CX } from "./contact-copy";
+import { useNsContactLive } from "./contact-live";
+import type { NsContactKv, NsContactVM } from "./contact-vm";
+
+type Sheet = "menu" | null;
+type Overlay = "edit" | "share" | "unlink" | "delete" | null;
+const go = (fn: () => void) => ({ role: "button", tabIndex: 0, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } } });
+
+/** < 1024 = 手机稿（frame.css 同一断点）。只渲染一份的浮层（交流を記録）放进看得见的那个画框。 */
+function useMobile(): boolean {
+  const [m, setM] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia("(max-width: 1023.98px)");
+    const on = () => setM(q.matches);
+    on();
+    q.addEventListener("change", on);
+    return () => q.removeEventListener("change", on);
+  }, []);
+  return m;
+}
+
+/**
+ * 演示数据（门禁）：fixtureMode + fixture（null = 读取中骨架）、initialSheet / initialToast 选画板；否则读现有接口（contact-live.ts）。
+ */
+export function NsContactScreen({ contactId, fixtureMode = false, fixture = null, initialSheet = null, initialToast = null }: { contactId: string; fixtureMode?: boolean; fixture?: NsContactVM | null; initialSheet?: Sheet; initialToast?: NsMsg | null }) {
+  const live = useNsContactLive(contactId, !fixtureMode);
+  const vm = fixtureMode ? fixture : live.vm;
+  return (
+    <NsNetworkActions>
+      <NsContactView vm={vm} state={fixtureMode ? (fixture ? "ready" : "loading") : live.state} live={fixtureMode ? null : live} initialSheet={initialSheet} initialToast={initialToast} />
+    </NsNetworkActions>
+  );
+}
+
+function NsContactView({ vm, state, live, initialSheet, initialToast }: { vm: NsContactVM | null; state: string; live: ReturnType<typeof useNsContactLive> | null; initialSheet: Sheet; initialToast: NsMsg | null }) {
+  const t = useNsText();
+  const nt = useNetworkT();
+  const { language } = useOrbitLanguage();
+  const router = useRouter();
+  const actions = useNsNetworkActions();
+  const mobile = useMobile();
+  const [sheet, setSheet] = useState<Sheet>(initialSheet);
+  const [overlay, setOverlay] = useState<Overlay>(null);
+  const [logOpen, setLogOpen] = useState(false);
+  const [toast, setToast] = useState<NsMsg | null>(initialToast);
+  const toastTimer = useRef<number | undefined>(undefined);
+  const moreBtn = useRef<HTMLSpanElement>(null);
+  const pop = useRef<HTMLDivElement>(null);
+  usePlace(sheet === "menu" && !mobile, moreBtn, pop);
+  const closeSheet = useCallback(() => setSheet(null), []);
+  useDismiss(sheet === "menu" && !mobile, closeSheet, [pop, moreBtn]);
+  useEffect(() => () => window.clearTimeout(toastTimer.current), []);
+  const say = (m: NsMsg) => {
+    window.clearTimeout(toastTimer.current);
+    setToast(m);
+    toastTimer.current = window.setTimeout(() => setToast(null), 2000);
+  };
+
+  const backLink = (cls: string) => <Link className={cls} href="/app/contacts"><I n="left" />{t(CX.back)}</Link>;
+  if (!vm) {
+    const failed = state === "not_found" || state === "failed";
+    const msg = failed ? <p style={{ fontSize: 14, color: "var(--ink-3)", margin: "24px 0" }} role="alert">{t(state === "not_found" ? CX.notFound : CX.loadFailed)}</p> : null;
+    return <NsShell active="users" main={<>{backLink("back")}{msg}</>} mobileBare mobile={failed ? <><div className="mw-nav">{backLink("bk")}<span className="sp" /></div>{msg}</> : <MobileLoading backLink={backLink("bk")} />} />;
+  }
+
+  const reach = () => actions.reach(vm.id, vm.name);
+  const schedule = () => { stashScheduleContact({ id: vm.id, name: vm.name }); router.push(scheduleWithContactHref(vm.id)); };
+  const copy = (value: string, name: NsText) => {
+    void (navigator.clipboard?.writeText(value) ?? Promise.reject(new Error("no clipboard"))).then(() => say({ t: CX.copied, p: { name } }), () => say(CX.copyFailed));
+  };
+  const decide = async (decision: "accept" | "dismiss") => {
+    if (!vm.fit || !live) return;
+    const r = await networkApi.decide(vm.fit.planId, vm.fit.itemId, vm.id, decision);
+    if (r.ok) { live.dropFit(); live.reload(); say(CX.fitDone); } else say(CX.fitFailed);
+  };
+  const menuItems: [icon: string, label: string, run: () => void][] = [
+    ["pen", nt("detailEdit"), () => setOverlay("edit")],
+    ...(vm.linked ? [["share", nt("detailShare"), () => setOverlay("share")], ["link", nt("detailUnlink"), () => setOverlay("unlink")]] as [string, string, () => void][] : []),
+    ["x", nt("detailDelete"), () => setOverlay("delete")],
+  ];
+  const pick = (run: () => void) => () => { setSheet(null); run(); };
+  const dots = vm.strength ? <span className="dots" style={{ fontSize: 9, letterSpacing: 2 }}>{"●".repeat(vm.strength)}<em>{"●".repeat(3 - vm.strength)}</em></span> : null;
+  const contactForLog = { id: vm.id, name: vm.name, sub: vm.orgShort };
+  const logModal = <NsContactLogModal open={logOpen} contact={contactForLog} onClose={() => setLogOpen(false)} onSaved={() => { setLogOpen(false); live?.reload(); say(CX.fitDone); }} />;
+  const kvValue = (row: NsContactKv) => (row.via ? t(row.via) : row.value);
+
+  /* ——— 电脑 ——— */
+  const why = vm.why;
+  const desktop = (
+    <>
+      {backLink("back")}
+      <div className="card pf">
+        <span className={`avM ${vm.tone} xl`}>{vm.initial}</span>
+        <div className="m"><h2>{vm.name} {dots}</h2>{vm.org ? <div className="co">{vm.org}</div> : null}
+          {vm.facts.length ? <div className="tg">{vm.facts.map((f, k) => <span key={k} className={`chipS${f.self ? " self" : ""}`}><I n={f.icon} />{t(f.text)}</span>)}</div> : null}</div>
+        <div className="acts">
+          {vm.email ? <a className="ib3" href={`mailto:${vm.email}`} aria-label={nt("detailMail")}><I n="mail" /></a> : null}
+          {vm.phone ? <a className="ib3" href={`tel:${vm.phone}`} aria-label={nt("detailCall")}><I n="phone" /></a> : null}
+          <span className="ib3" ref={moreBtn} aria-label={t(CX.more)} aria-expanded={sheet === "menu"} {...go(() => setSheet(sheet ? null : "menu"))}><I n="more" /></span>
+          <span className="btnP" {...go(reach)}><I n="send" />{t(CX.reach)}</span>
+        </div>
+      </div>
+      <div className="grid p2">
+        <div className="col">
+          {vm.fit ? (
+            <div className="card why2" data-ns-contact-fit="">
+              <div className="ch"><b>{t(CX.fitTitle, { label: vm.fit.label })}</b><span className="sp" /><span className="btn3 xs" {...go(() => void decide("dismiss"))}>{t(CX.fitNo)}</span><span className="btn3 xs p" {...go(() => void decide("accept"))}>{t(CX.fitYes)}</span></div>
+              <div className="basis">{t(CX.basis)}<span>{t(vm.fit.basis)}</span></div>
+            </div>
+          ) : null}
+          {why ? (
+            <div className="card why2">
+              <div className="ch"><b>{t(why.title)}</b><span className="sp" /></div>
+              {why.tags.length ? <div className="pts">{why.tags.map((g, k) => <span key={k} className={`ptag ${g.kind}`}>{t(g.text)}</span>)}</div> : null}
+              {why.text ? <p>{why.text}</p> : null}
+              {why.basis.length ? <div className="basis">{t(CX.basis)}{why.basis.map((b, k) => <BasisItem key={k} first={k === 0} icon={b.icon} text={t(b.text)} />)}</div> : null}
+            </div>
+          ) : null}
+          <div className="card">
+            <div className="ch"><b>{t(CX.timeline)}</b>{vm.timeline.length ? <span style={{ font: "600 12px var(--num)", color: "var(--ink-3)" }}>{vm.timeline.length}</span> : null}<span className="sp" /><span className="btn3 xs" {...go(() => setLogOpen(true))}><I n="plus" />{t(CX.log)}</span></div>
+            {vm.timeline.length ? (
+              <div className="tl">{vm.timeline.map((e) => <div key={e.id} className="ti"><span className="ic"><I n={e.icon} /></span><div><b>{t(e.title)}</b><p>{e.body}</p></div><span className="d">{e.date}</span></div>)}</div>
+            ) : <p style={{ fontSize: 12, color: "var(--ink-3)" }}>{t(CX.noTimeline)}</p>}
+          </div>
+          {vm.profile.length ? (
+            <div className="card">
+              <div className="ch"><b>{t(CX.profile)}</b><span className="sp" /><span className="btn3 xs" {...go(() => setOverlay("edit"))}><I n="pen" />{t(CX.edit)}</span></div>
+              {vm.profile.map((row, k) => <div key={k} className="kv2"><div className="l"><span>{t(row.label)}</span>{row.src ? <span className={`chipS${row.own ? " self" : ""}`}>{t(row.src)}</span> : null}</div><div className="v">{kvValue(row) ?? t(CX.none)}</div></div>)}
+            </div>
+          ) : null}
+        </div>
+        <div className="col">
+          {vm.next ? (
+            <div className="card nx">
+              <div className="ch"><b>{t(CX.next)}</b><span className="sp" /></div>
+              <div className="sg"><b>{vm.next.title}</b>{vm.next.sub ? <span>{t(vm.next.sub)}</span> : null}</div>
+              <div className="bt"><span className="btnP" {...go(reach)}><I n="pen" />{t(CX.draft)}</span><span className="btnS" {...go(schedule)}><I n="calendar" />{t(CX.schedule)}</span></div>
+              <div className="ns"><I n="lock" /></div>
+            </div>
+          ) : null}
+          {vm.methods.length ? (
+            <div className="card">
+              <div className="ch"><b>{t(CX.methods)}</b><span className="sp" /></div>
+              {vm.methods.map((m) => <div key={m.icon} className="ct"><span className="cm"><I n={m.icon} /></span><span className="v">{m.value}</span>{m.mail ? <a className="btn3 xs" href={`mailto:${m.value}`}>{t(CX.mail)}</a> : null}<span className="btn3 xs" {...go(() => copy(m.value, m.name))}>{t(CX.copy)}</span></div>)}
+            </div>
+          ) : null}
+          {vm.via ? (
+            <div className="card via">
+              <div className="ch"><b>{t(CX.via)}</b><span className="sp" /></div>
+              <div>{t(vm.via.text)}</div>
+              {vm.via.mutual ? <div className="mut"><span className="avs2">{vm.via.mutual.avatars.map((a, k) => <span key={k} className={`avM ${a.tone}`}>{a.initial}</span>)}</span><span>{t(CX.mutual, { names: vm.via.mutual.names })}</span></div> : null}
+            </div>
+          ) : null}
+        </div>
+      </div>
+      {sheet === "menu" && !mobile ? (
+        <div className="pop" ref={pop} role="menu" style={{ width: 200 }}>
+          {menuItems.map(([icon, label, run]) => <div key={icon} className="mi" role="menuitem" {...go(pick(run))}><I n={icon} />{label}</div>)}
+        </div>
+      ) : null}
+      {toast ? <div className="tst ns-fixed" role="status"><I n="check" /><span>{t(toast)}</span></div> : null}
+      {!mobile ? logModal : null}
+    </>
+  );
+
+  /* ——— 手机 ——— */
+  const nudge = vm.next || why;
+  const mobileView = (
+    <>
+      <div className="mw-nav">{backLink("bk")}<span className="sp" /><span className={`ib3${sheet ? " on" : ""}`} aria-label={t(CX.more)} {...go(() => setSheet("menu"))}><I n="more" /></span></div>
+      <div className="card mw-hd c">
+        <div className="id"><h2>{vm.name}</h2>{vm.org ? <span>{vm.org}</span> : null}</div>
+        <Nums vm={vm} />
+      </div>
+      <div className="mw-add raised c q4">
+        {([["send", CX.reach, reach, true], ["mail", CX.mail, () => { window.location.href = `mailto:${vm.email}`; }, Boolean(vm.email)], ["phone", CX.call, () => { window.location.href = `tel:${vm.phone}`; }, Boolean(vm.phone)], ["plus", CX.logShort, () => setLogOpen(true), true]] as const).map(([icon, label, run, ok]) => (
+          <div key={icon} className={ok ? undefined : "off"} {...(ok ? go(run) : { "aria-disabled": true })}><span className="ai"><I n={icon} /></span><b>{t(label)}</b></div>
+        ))}
+      </div>
+      {vm.fit ? (
+        <div className="card mw-fit"><span className="ic"><I n="target" /></span><div className="m"><b>{t(CX.fitAsk, { label: vm.fit.label })}</b><span>{t(vm.fit.basis)}</span></div>
+          <div className="mw-btns"><span className="btn3 xs" {...go(() => void decide("dismiss"))}>{t(CX.fitNo)}</span><span className="btn3 xs p" {...go(() => void decide("accept"))}>{t(CX.fitYes)}</span></div></div>
+      ) : nudge ? (
+        <div className="card mw-nudge">
+          <div className="ctx">{vm.next?.cal ? <span className="mw-cal"><small>{t(vm.next.cal.month)}</small><b>{vm.next.cal.day}</b></span> : <span className="th ic"><I n={vm.next ? "flag" : "target"} /></span>}<div className="m"><b>{vm.next ? t(CX.next) : why ? t(why.title) : ""}</b>{vm.next?.sub ? <span>{t(vm.next.sub)}</span> : null}</div><span /></div>
+          {vm.next ? <h4>{vm.next.short ?? vm.next.title}</h4> : null}
+          {why?.text ? <p className="mw-p s">{why.mobileText ?? why.text}</p> : null}
+          {why?.tags.length ? <div className="pts">{why.tags.map((g, k) => <span key={k} className={`ptag ${g.kind}`}>{t(g.text)}</span>)}</div> : null}
+          <div className="ft"><span className="sp" /><span className="btn3 xs" {...go(schedule)}><I n="calendar" />{t(CX.schedule)}</span><span className="btn3 xs p" {...go(reach)}><I n="pen" />{t(CX.draft)}</span></div>
+        </div>
+      ) : null}
+      {vm.timeline.length ? (
+        <div className="card"><div className="mw-tl">{vm.timeline.map((e) => <div key={e.id}><span className="ic"><I n={e.icon} /></span><div className="m"><b>{t(e.title)}</b>{e.body ? <span>{e.body}</span> : null}</div><time>{e.date}</time></div>)}</div></div>
+      ) : <div className="card"><div className="mw-empty inl"><span>{t(CX.noTimeline)}</span></div></div>}
+      <div className="card">
+        {vm.mobileProfile.map((row, k) => {
+          const value = kvValue(row);
+          return <div key={k} className="mw-kv st i"><span className="ic"><I n={row.icon} /></span><span className="l">{t(row.label)}</span>{row.src ? <span className={`mw-src${row.own ? " own" : ""}`}>{t(row.src)}</span> : <span />}<div className={`v${value ? "" : " none"}`}>{value || t(CX.none)}{row.small ? <small>{row.small}</small> : null}</div></div>;
+        })}
+      </div>
+      {vm.methods.length ? (
+        <div className="card">{vm.methods.map((m) => (
+          <div key={m.icon} className="mw-li nr" {...go(() => (m.icon === "mail" ? (window.location.href = `mailto:${m.value}`) : m.icon === "phone" ? (window.location.href = `tel:${m.value}`) : copy(m.value, m.name)))}>
+            <span className="mw-ic"><I n={m.icon} /></span><div className="m"><span>{m.value}</span></div>
+            <span className="ib3 s" aria-label={t(CX.copy)} {...go(() => copy(m.value, m.name))} onClick={(e) => { e.stopPropagation(); copy(m.value, m.name); }}><I n="copy" /></span>
+          </div>
+        ))}</div>
+      ) : null}
+    </>
+  );
+  const mobileOverlay = (
+    <>
+      {sheet === "menu" && mobile ? (
+        <>
+          <div className="mw-ovl" onClick={() => setSheet(null)} />
+          <div className="mw-sheet" role="dialog" aria-label={t(CX.more)}>
+            <span className="gr" />
+            <div className="sh"><b>{t(CX.more)}</b><span className="sp" /><span className="ib3 xs" aria-label="×" {...go(() => setSheet(null))}><I n="x" /></span></div>
+            <div className="mw-obj"><span className="avM">{vm.initial}</span><div className="m"><b>{vm.name}</b>{vm.orgShort ? <span>{vm.orgShort}</span> : null}</div></div>
+            <div className="mw-ml">{menuItems.map(([icon, label, run]) => <div key={icon} className="mw-mi" role="menuitem" {...go(pick(run))}><I n={icon} /><span>{label}</span></div>)}</div>
+          </div>
+        </>
+      ) : null}
+      {toast ? <div className="tst mw-tst ns-fixed" role="status"><I n="check" /><span>{t(toast)}</span></div> : null}
+      {mobile ? logModal : null}
+    </>
+  );
+
+  return (
+    <>
+      <NsShell active="users" main={desktop} mobile={mobileView} mobileBare mobileOverlay={mobileOverlay} />
+      <Overlays vm={vm} live={live} overlay={overlay} setOverlay={setOverlay} language={language as OrbitLanguage} onDeleted={() => router.replace("/app/contacts")} />
+    </>
+  );
+}
+
+/** 根拠 一项：设计稿「根拠：<span>…</span>·<span>…</span>」（项之间是一个「·」文字）。 */
+function BasisItem({ first, icon, text }: { first: boolean; icon: string; text: string }) {
+  return <>{first ? null : "·"}<span><I n={icon} />{text}</span></>;
+}
+
+/** 手机头卡三格：やりとり 回 / 共通の知人 人 / 関係の強さ（没有数据的格不画）。 */
+function Nums({ vm }: { vm: NsContactVM }) {
+  const t = useNsText();
+  const cells: ReactNode[] = [<div key="talk"><span>{t(CX.numTalk)}</span><b>{vm.interactions}{t(CX.numTalkUnit) ? <small>{t(CX.numTalkUnit)}</small> : null}</b></div>];
+  if (vm.mutual !== null) cells.push(<div key="mutual"><span>{t(CX.numMutual)}</span><b>{vm.mutual}{t(CX.numMutualUnit) ? <small>{t(CX.numMutualUnit)}</small> : null}</b></div>);
+  if (vm.strength) cells.push(<div key="rel"><span>{t(CX.numStrength)}</span><span className="mw-pips">{[0, 1, 2].map((k) => <i key={k} className={k < vm.strength! ? "on" : ""} />)}</span></div>);
+  return <div className="mw-nums" style={cells.length === 3 ? undefined : ({ ["--n" as string]: cells.length } as React.CSSProperties)}>{cells}</div>;
+}
+
+/** 设计稿 loading()：骨架与真实布局同形（头卡两行 + 三格 → 四个动作块半透明不可点 → 提醒卡 → 时间线）。 */
+function MobileLoading({ backLink }: { backLink: ReactNode }) {
+  const t = useNsText();
+  const B = (w: string, c = "") => <span className={`bone${c ? ` ${c}` : ""}`} style={{ width: w }} />;
+  return (
+    <>
+      <div className="mw-nav">{backLink}<span className="sp" /><span className="ib3"><I n="more" /></span></div>
+      <div className="card mw-hd c"><div className="mw-bones">{B("46%", "t")}{B("70%")}</div>
+        <div className="mw-nums">{[0, 1, 2].map((k) => <div key={k}><div className="mw-bones">{B("60%")}{B("40%", "t")}</div></div>)}</div></div>
+      <div className="mw-add raised c q4">{([["send", CX.reach], ["mail", CX.mail], ["phone", CX.call], ["plus", CX.logShort]] as const).map(([icon, label]) => <div key={icon} className="off"><span className="ai"><I n={icon} /></span><b>{t(label)}</b></div>)}</div>
+      <div className="card mw-nudge"><div className="ctx"><span className="bone th" /><div className="mw-bones">{B("40%")}{B("64%")}</div><span /></div><div className="mw-bones">{B("80%", "t")}{B("56%")}</div></div>
+      <div className="card"><div className="mw-tl">{[0, 1, 2].map((k) => <div key={k}><span className="bone c ic" /><div className="mw-bones">{B("58%")}{B("86%")}</div></div>)}</div></div>
+    </>
+  );
+}
+
+/** 二级浮层：沿用现有组件（旧样式，NSW4 network-detail 稿换新）。 */
+function Overlays({ vm, live, overlay, setOverlay, language, onDeleted }: { vm: NsContactVM; live: ReturnType<typeof useNsContactLive> | null; overlay: Overlay; setOverlay: (o: Overlay) => void; language: OrbitLanguage; onDeleted: () => void }) {
+  const nt = useNetworkT();
+  const contact = live?.contact ?? null;
+  const connection = live?.connection ?? null;
+  const close = () => setOverlay(null);
+  const remove = async () => {
+    close();
+    const r = await networkApi.remove(vm.id);
+    if (r.ok) onDeleted();
+  };
+  return (
+    <Orbit2026Scope language={language}>
+      <ToastProvider>
+        {contact && overlay === "edit" ? <ContactEditDrawer contact={contact} onClose={close} onDelete={() => setOverlay("delete")} onSaved={() => { close(); live?.reload(); }} /> : null}
+        <ConfirmDialog open={overlay === "delete"} destructive icon="trash" title={nt("deleteTitle", { name: vm.name })}
+          message={nt("deleteBody", { interactions: contact?.lastInteraction ? 1 : 0, memos: contact?.notes.length ?? 0 })}
+          confirmLabel={nt("deleteConfirm")} cancelLabel={nt("deleteCancel")} onConfirm={() => void remove()} onCancel={close} />
+        {connection ? <InviteUnlinkModal open={overlay === "unlink"} name={vm.name} contactId={vm.id} onClose={close} onUnlinked={() => { close(); live?.reload(); }} /> : null}
+        {connection ? <InviteShareModal open={overlay === "share"} name={vm.name} connection={connection} onClose={close} onSaved={() => { close(); live?.reload(); }} /> : null}
+      </ToastProvider>
+    </Orbit2026Scope>
+  );
+}

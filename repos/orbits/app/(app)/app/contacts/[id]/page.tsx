@@ -11,6 +11,10 @@ import { isDemoContactId } from "../../_demo/demo-network";
 import { getOrbitServerLanguage } from "../../orbit-language-server";
 import { NetworkScreen } from "../../orbit-2026/network/NetworkScreen";
 import { LegacyContactDetailPage } from "./legacy-detail-page";
+import { NsContactScreen } from "../../orbit-ns/contact/NsContactScreen";
+import { nsDesignFixtureOn, nsEnabledPages, nsKeepsOld } from "../../orbit-ns/ns-routes";
+import { CX } from "../../orbit-ns/contact/contact-copy";
+import { NS_CONTACT_DESIGN_ID, NS_CONTACT_VARIANTS, nsContactDesignFixture } from "../../../../../shared/mock/ns-design/contact";
 
 export const dynamic = "force-dynamic";
 
@@ -30,5 +34,15 @@ export default async function AppContactDetailPage({ params, searchParams }: {
   if (!session?.user?.id) redirect(`/app/account/login?next=${encodeURIComponent(`/app/contacts/${id}`)}`);
   const actor = await resolveAuthenticatedApiActorFromSession({ email: session.user.email, name: session.user.name, userId: session.user.id });
   if (!actor) throw new Error("Authenticated Orbit account membership is unavailable.");
+  // 2026-11-30 新风格 P7（sprints/NS-new-style/WEB-1TO1-PLAN.md §10）：ORBIT_NS 含 contact 时走新人物ページ（整页，不再开抽屉）。
+  // 本机门禁：非生产且 ORBIT_REDESIGN_MOCK 含 ns-contact 时，只有 /app/contacts/ns-design 用设计稿示例数据（?nsfx= 选画板），其余 id 照常读接口。
+  if (nsEnabledPages().includes("contact") && !nsKeepsOld("contact", query)) {
+    if (contactId === NS_CONTACT_DESIGN_ID && nsDesignFixtureOn("contact")) {
+      const raw = query.nsfx;
+      const variant = NS_CONTACT_VARIANTS.find((v) => v === (Array.isArray(raw) ? raw[0] : raw)) ?? "default";
+      return <NsContactScreen contactId={contactId} fixtureMode fixture={nsContactDesignFixture(variant)} initialSheet={variant === "menu" ? "menu" : null} initialToast={variant === "copied" ? { t: CX.copied, p: { name: CX.lineName } } : null} />;
+    }
+    return <NsContactScreen contactId={contactId} />;
+  }
   return <NetworkScreen language={await getOrbitServerLanguage()} nowIso={new Date().toISOString()} initialContactId={contactId} />;
 }

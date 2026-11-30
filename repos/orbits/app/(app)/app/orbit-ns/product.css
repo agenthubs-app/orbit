@@ -28,3 +28,6 @@ html .ns-root .mw-cmp textarea.ta.ns-ta::placeholder { color: var(--ink-3); opac
 .ns-root .card.io > .cbot.ns-cbot { position: sticky; bottom: 0; background: inherit; }
 .ns-root input.ns-rename { flex: 1; min-width: 0; height: 28px; margin: 0; border: 0; border-radius: 6px; outline: 1px solid var(--acc); padding: 0 6px; font: inherit; color: var(--ink); background: var(--card); }
 .ns-root .sug, .ns-root .mw-q, .ns-root .mw-mi, .ns-root .ati.go, .ns-root .cvr, .ns-root .refs2 a, .ns-root .lk2 { cursor: pointer; }
+/* 人物ページ（P7）：手机上「記録」暂用电脑稿的 交流を記録 弹窗（手机整页版在 network-detail-mobile 稿，NSW4）——弹窗随窗口宽、高，不横向溢出。 */
+html .ns-root > .m3.mw.ns-m > .ovl.ns-fixed { padding: 12px; grid-template-columns: minmax(0, 1fr); }
+html .ns-root > .m3.mw.ns-m > .ovl.ns-fixed > .mdl { width: 100%; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }

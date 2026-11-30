@@ -45,17 +45,18 @@ type Candidate = { id: string; name: string; sub: string };
 
 const fmtDate = (iso: string) => iso.replace(/-/gu, "/");
 
-export function NsContactLogModal({ open, onClose, onSaved }: { open: boolean; onClose: () => void; onSaved: () => void }) {
+/** contact：从人物ページ进来时已知是谁（id / 名字 / 「会社 · 役職」）→ 跳过选人，直接是表单。 */
+export function NsContactLogModal({ open, onClose, onSaved, contact }: { open: boolean; onClose: () => void; onSaved: () => void; contact?: { id: string; name: string; sub: string } }) {
   if (!open) return null;
-  return <Session onClose={onClose} onSaved={onSaved} />;
+  return <Session onClose={onClose} onSaved={onSaved} initial={contact} />;
 }
 
-function Session({ onClose, onSaved }: { onClose: () => void; onSaved: () => void }) {
+function Session({ onClose, onSaved, initial }: { onClose: () => void; onSaved: () => void; initial?: Candidate }) {
   const t = useNetworkT();
   const d = useNsText();
   const me = useMyProfile();
   const [target, setTarget] = useState<Target | null>(null);
-  const [picking, setPicking] = useState(true);
+  const [picking, setPicking] = useState(!initial);
   const [q, setQ] = useState("");
   const [candidates, setCandidates] = useState<Candidate[] | null>(null);
   const [channel, setChannel] = useState<ContactLogChannel>("meeting");
@@ -81,6 +82,7 @@ function Session({ onClose, onSaved }: { onClose: () => void; onSaved: () => voi
     return () => { alive = false; clearTimeout(timer); };
   }, [q, picking]);
   useEffect(() => { if (picking) searchRef.current?.focus(); }, [picking]);
+  useEffect(() => { if (initial) choose(initial); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (channel !== "event" || events !== null) return;
     let alive = true;

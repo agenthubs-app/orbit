@@ -57,3 +57,17 @@ test("ns-routes: /app/agent (iOrbit) is new style and live-ready; sub pages (/ap
   assert.equal(nsPageFor("/app/agent/actions", on), null);
   assert.equal(nsKeepsOld("agent", { draftId: "d1" }), false);
 });
+
+test("ns-routes: /app/contacts/<id> (人物ページ) is new style and live-ready; non-person routes and the event-line entries stay old", () => {
+  const on = ["contact"];
+  assert.deepEqual(nsEnabledPages({ ORBIT_NS: "contact", NODE_ENV: "production" }), ["contact"]);
+  assert.equal(nsPageFor("/app/contacts/contact%3Abusiness-card%3Aabc", on), "contact");
+  assert.equal(nsPageFor("/app/contacts/iorbit-qa:contact_001/", on), "contact");
+  assert.equal(nsPageFor("/app/contacts", on), null);
+  for (const path of ["/app/contacts/new", "/app/contacts/new/scan", "/app/contacts/dashboard", "/app/contacts/analysis", "/app/contacts/analysis/industry/x", "/app/contacts/abc/edit"]) assert.equal(nsPageFor(path, on), null, path);
+  assert.equal(nsPageFor("/app/contacts/abc", on, new URLSearchParams("capture=meeting-memo")), null);
+  assert.equal(nsPageFor("/app/contacts/abc", on, new URLSearchParams("appointmentId=a&eventId=e")), null);
+  assert.equal(nsKeepsOld("contact", { capture: "meeting-memo" }), true);
+  assert.equal(nsKeepsOld("contact", {}), false);
+  assert.equal(nsPageFor("/app/contacts/abc", ["network"]), null);
+});

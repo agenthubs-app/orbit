@@ -1,0 +1,239 @@
+{
+ "_note": "新风格 人物ページ（P7 · /app/contacts/[id]）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-contact，非生产，只认 id = ns-design）；?nsfx= 选画板（noplan / thin / fit / menu / copied / loading）。画板序号见 --list。",
+ "defaults": {
+  "app-origin": "http://localhost:3048",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+  "attribution": "scripts/visual/attribution-NS-contact.json"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/app/(app)/app/orbit-2026/ui/**",
+  "repos/orbits/app/(app)/app/orbit-2026/tokens.css",
+  "repos/orbits/shared/design/tokens.json",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/contact.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-CT-01L",
+   "app": "/app/contacts/ns-design",
+   "design": "new-style/ja-web-desktop_2026-11-29/contact-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "人物ページ · 浅色"
+  },
+  {
+   "id": "W-NS-CT-01D",
+   "app": "/app/contacts/ns-design",
+   "design": "new-style/ja-web-desktop_2026-11-29/contact-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "人物ページ · 深色（B+）"
+  },
+  {
+   "id": "W-NS-CT-02L",
+   "app": "/app/contacts/ns-design?nsfx=noplan",
+   "design": "new-style/ja-web-desktop_2026-11-29/contact-new-style-proposal.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "人物ページ · プランなし · 浅色"
+  },
+  {
+   "id": "W-NS-CT-02D",
+   "app": "/app/contacts/ns-design?nsfx=noplan",
+   "design": "new-style/ja-web-desktop_2026-11-29/contact-new-style-proposal.html",
+   "board-index": 3,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "人物ページ · プランなし · 深色（B+）"
+  },
+  {
+   "id": "W-NS-CT-M01L",
+   "app": "/app/contacts/ns-design",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 1 · やりとりあり（高橋 美咲） · 浅色"
+  },
+  {
+   "id": "W-NS-CT-M01D",
+   "app": "/app/contacts/ns-design",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 1 · やりとりあり（高橋 美咲） · 深色"
+  },
+  {
+   "id": "W-NS-CT-M02L",
+   "app": "/app/contacts/ns-design?nsfx=noplan",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 2 · プランなし · 浅色"
+  },
+  {
+   "id": "W-NS-CT-M02D",
+   "app": "/app/contacts/ns-design?nsfx=noplan",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 3,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 2 · プランなし · 深色"
+  },
+  {
+   "id": "W-NS-CT-M03L",
+   "app": "/app/contacts/ns-design?nsfx=thin",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 3 · 名刺だけ（鈴木 大輔） · 浅色"
+  },
+  {
+   "id": "W-NS-CT-M03D",
+   "app": "/app/contacts/ns-design?nsfx=thin",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 5,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 3 · 名刺だけ（鈴木 大輔） · 深色"
+  },
+  {
+   "id": "W-NS-CT-M04L",
+   "app": "/app/contacts/ns-design?nsfx=fit",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 6,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 4 · プランの確認待ち（小林 誠） · 浅色"
+  },
+  {
+   "id": "W-NS-CT-M04D",
+   "app": "/app/contacts/ns-design?nsfx=fit",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 7,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 4 · プランの確認待ち（小林 誠） · 深色"
+  },
+  {
+   "id": "W-NS-CT-M05L",
+   "app": "/app/contacts/ns-design?nsfx=menu",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 8,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 5 · その他の操作 · 底部面板 · 浅色。设计稿这一张只画到 次の一手（下面被面板挡住，不画时间线 / 资料卡），实现侧同样移除下面两块后比",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .card:not(.mw-hd):not(.mw-nudge)"
+   ]
+  },
+  {
+   "id": "W-NS-CT-M05D",
+   "app": "/app/contacts/ns-design?nsfx=menu",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 9,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 5 · その他の操作 · 底部面板 · 深色。设计稿这一张只画到 次の一手（下面被面板挡住，不画时间线 / 资料卡），实现侧同样移除下面两块后比",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .card:not(.mw-hd):not(.mw-nudge)"
+   ]
+  },
+  {
+   "id": "W-NS-CT-M06L",
+   "app": "/app/contacts/ns-design?nsfx=copied",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 10,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 6 · コピーした直後（Toast） · 浅色。设计稿这一张表示「已滚到页面下半」：只画 顶栏 + 时间线 + 资料卡；实现侧同样移除上面三块后比",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .mw-hd",
+    ".ns-m .mw-v > .mw-add",
+    ".ns-m .mw-v > .mw-nudge"
+   ]
+  },
+  {
+   "id": "W-NS-CT-M06D",
+   "app": "/app/contacts/ns-design?nsfx=copied",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 11,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 6 · コピーした直後（Toast） · 深色。设计稿这一张表示「已滚到页面下半」：只画 顶栏 + 时间线 + 资料卡；实现侧同样移除上面三块后比",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .mw-hd",
+    ".ns-m .mw-v > .mw-add",
+    ".ns-m .mw-v > .mw-nudge"
+   ]
+  },
+  {
+   "id": "W-NS-CT-M07L",
+   "app": "/app/contacts/ns-design?nsfx=loading",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 12,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 7 · 読み込み中（骨架） · 浅色"
+  },
+  {
+   "id": "W-NS-CT-M07D",
+   "app": "/app/contacts/ns-design?nsfx=loading",
+   "design": "new-style/ja-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 13,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 7 · 読み込み中（骨架） · 深色"
+  }
+ ]
+}
