@@ -4,7 +4,7 @@ import { useOrbitApiBaseUrl } from "../api/ApiBaseUrlProvider";
 import { contactsListPath, type ContactsListPathInput } from "../api/endpoints";
 import { contactCardPageSchema, contactCardSummarySchema } from "../api/schema/contact-card-page";
 import type { ContactCardPageDTO, ContactCardSummaryDTO } from "../api/contract/contact-card-page";
-import { validateApiResourceState, type RuntimeSchema } from "../api/validated-resource-state";
+import { validateApiResourceState } from "../api/validated-resource-state";
 import { localContactCardPage, localContactCardSummary } from "../view-models/contacts-local";
 import { useApiResource, type ApiResourceState } from "./useApiResource";
 import { useLocalContacts } from "./useLocalContacts";
@@ -96,9 +96,7 @@ function useNetworkContactCardPages(query: string, scope: string, cursor: string
     { scopeKey: JSON.stringify([scope, cursor]), cachePolicy: "network-only", enabled });
   const rawSummary = useApiResource<unknown>(`/api/contacts/summary?${query}`, () => false,
     { scopeKey: scope, cachePolicy: "network-only", enabled });
-  // 契约 insightPreview.ja 写作 `ja?: string`，zod 的 .optional() 推成 `string | undefined`；本仓 exactOptionalPropertyTypes 下两者不互通，按契约类型读（App 列表不带 insights，见契约注释）。
-  const pageSchema = contactCardPageSchema.refine(page => page.hasMore === Boolean(page.nextCursor)) as unknown as RuntimeSchema<ContactCardPageDTO>;
-  const pageState = validateApiResourceState(rawPage, pageSchema);
+  const pageState = validateApiResourceState(rawPage, contactCardPageSchema.refine(page => page.hasMore === Boolean(page.nextCursor)));
   const summaryState = validateApiResourceState(rawSummary, contactCardSummarySchema);
   const refresh = useCallback(() => { rawPage.refresh(); rawSummary.refresh(); }, [rawPage.refresh, rawSummary.refresh]);
   const controls = { refresh, refreshing: rawPage.refreshing || rawSummary.refreshing };
