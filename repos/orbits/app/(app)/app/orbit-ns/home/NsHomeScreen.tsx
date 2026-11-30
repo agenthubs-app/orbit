@@ -16,6 +16,7 @@ import { agentHrefForPrompt } from "../../orbit-product-href";
 import { NsNetworkActions, useNsNetworkActions } from "../network/NsNetworkActions";
 import { useNsHomeLive } from "./home-live";
 import type { NsHomeKpi, NsHomeKpiKey, NsHomeTodo, NsHomeVM } from "./home-vm";
+import { Av, useNsSelfSeed } from "../ns-avatar";
 
 type T = NsTextFn;
 const GREET: Record<NsHomeVM["greeting"], NsText> = { morning: { ja: "おはようございます", zh: "早上好", en: "Good morning" }, day: { ja: "こんにちは", zh: "你好", en: "Hello" }, evening: { ja: "こんばんは", zh: "晚上好", en: "Good evening" } };
@@ -64,6 +65,7 @@ function AskBox({ placeholder, onAsk }: { placeholder: string; onAsk: (q: string
 function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }) {
   const router = useRouter();
   const actions = useNsNetworkActions();
+  const selfSeed = useNsSelfSeed();
   const [nudgeAt, setNudgeAt] = useState(0);
   const t = useNsText();
   const nav = (href: string) => () => router.push(href);
@@ -75,9 +77,9 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
   const guideText = vm.guide ? t({ t: { ja: "{n} / 2 完了 · 人脈 · プラン", zh: "已完成 {n} / 2 · 人脉 · 计划", en: "{n} / 2 done · Network · Plan" }, p: { n: vm.guide.done } }) : "";
   const evTitle = vm.events.mode === "upcoming" ? { ja: "これからのイベント", zh: "即将举行的活动", en: "Upcoming events" } : { ja: "過去のイベント", zh: "以往活动", en: "Past events" };
   const evStatus = (mine: string) => mine === "attended" ? <span className="ok3"><I n="check" />{t({ ja: "参加済み", zh: "已参加", en: "Attended" })}</span> : mine === "registered" ? <span className="ok3"><I n="check" />{t({ ja: "参加予定", zh: "将参加", en: "Going" })}</span> : vm.events.mode === "past" ? <span>{t({ ja: "未参加", zh: "未参加", en: "Didn't attend" })}</span> : null;
-  const npRow = nudge?.np ? <div className="np">{nudge.np.avatars.length ? <span className="avs">{nudge.np.avatars.map((a) => <span key={a} className="avM">{a}</span>)}</span> : null}<span>{nudge.np.parts.map((p, k) => p.b ? <b key={k}>{p.b}</b> : <Fragment key={k}>{p.t}</Fragment>)}</span></div> : null;
+  const npRow = nudge?.np ? <div className="np">{nudge.np.avatars.length ? <span className="avs">{nudge.np.avatars.map((a) => <Av key={a} cls="avM" t={a} />)}</span> : null}<span>{nudge.np.parts.map((p, k) => p.b ? <b key={k}>{p.b}</b> : <Fragment key={k}>{p.t}</Fragment>)}</span></div> : null;
   const nudgeFoot = nudge ? <div className="ft"><span className="sp" />{vm.nudges.length > 1 ? <span className="btn3 xs" {...go(nextNudge)}><I n="refresh" />{t({ ja: "別の話題", zh: "换个话题", en: "Another topic" })}</span> : null}<span className="btn3 xs p" {...go(() => ask(t(nudge.prompt)))}>{t({ ja: "話題を作る", zh: "准备话题", en: "Prepare talking points" })}</span></div> : null;
-  const todoLead = (row: NsHomeTodo) => ("icon" in row.lead ? <span className="lic"><I n={row.lead.icon} /></span> : <span className={`avM ${row.lead.tone}`}>{row.lead.initial}</span>);
+  const todoLead = (row: NsHomeTodo) => ("icon" in row.lead ? <span className="lic"><I n={row.lead.icon} /></span> : <Av cls={`avM ${row.lead.tone}`} t={row.lead.initial} seed={row.lead.seed} />);
   const missingText = vm.me.missing.length ? t({ t: { ja: "あと {n} 項目：{items}", zh: "还差 {n} 项：{items}", en: "{n} left: {items}" }, p: { n: vm.me.missing.length, items: vm.me.missing.map((m) => t(m)).join(t(NS_LIST_SEP)) } }) : null;
 
   const desktop = (
@@ -119,7 +121,7 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
         <div className="col">
           <div className="card hov lift">
             <div className="ch"><b>{t({ ja: "あなたの紹介カード", zh: "你的介绍卡", en: "Your intro card" })}</b><span className="sp" /><Link className="btn3 xs" href={vm.me.editHref}><I n="pen" />{t({ ja: "編集", zh: "编辑", en: "Edit" })}</Link></div>
-            <div className="me"><span className="avM self">{vm.me.initial}</span><div className="m"><b>{vm.me.name}</b><span>{vm.me.orgLine}</span></div></div>
+            <div className="me"><Av cls="avM self" t={vm.me.initial} seed={selfSeed} /><div className="m"><b>{vm.me.name}</b><span>{vm.me.orgLine}</span></div></div>
             <div className="mekv"><span>{t({ ja: "できること", zh: "我能提供", en: "I can help with" })}</span>{vm.me.offering ? <b>{vm.me.offering}</b> : <b className="miss">{t({ ja: "まだ空いています", zh: "还没填写", en: "Not filled in yet" })}</b>}</div>
             <div className="mekv"><span>{t({ ja: "求めていること", zh: "在寻找", en: "Looking for" })}</span>{vm.me.seeking ? <b>{vm.me.seeking}</b> : <b className="miss">{t({ ja: "まだ空いています", zh: "还没填写", en: "Not filled in yet" })}</b>}</div>
             <div className="mehint">{t({ ja: "イベントの参加者は、このカードであなたを見ます。", zh: "活动参加者会通过这张卡认识你。", en: "Event attendees see you through this card." })}</div>

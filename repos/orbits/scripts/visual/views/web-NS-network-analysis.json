@@ -1,5 +1,5 @@
 {
- "_note": "新风格 人脈分析（NSW4-B · network-detail 稿 A1–A7）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-analysis,ns-drill,ns-network，非生产）；?nsfx= / ?tab= 选画板（shared/mock/ns-design/analysis.ts）。电脑稿浅 / 深是同一块画板的稿内切换（design-click theme2）。design-eval = 用户 11-29 规则「分析里不出现地域」同样施加到设计侧（去掉地域卡 / 地域组 / 「地域 × 業界」那条发现，三列卡改两列，例文去掉「地域」）。",
+ "_note": "新风格 人脈分析（NSW4-B · network-detail 稿 A1–A7）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-analysis,ns-drill,ns-network，非生产）；?nsfx= / ?tab= 选画板（shared/mock/ns-design/analysis.ts）。电脑稿浅 / 深是同一块画板的稿内切换（design-click theme2）。",
  "defaults": {
   "app-origin": "http://localhost:3050",
   "login": "qa@orbit.test",
@@ -25,8 +25,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · まだ使えない（5 人） · 电脑 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · まだ使えない（5 人） · 电脑 · 浅色"
   },
   {
    "id": "W-NS-AN-01D",
@@ -38,7 +37,6 @@
     "dark"
    ],
    "note": "人脈分析 · まだ使えない（5 人） · 电脑 · 深色（稿内切换）",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});",
    "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
   },
   {
@@ -50,8 +48,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · まだ使えない（5 人） · 手机 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · まだ使えない（5 人） · 手机 · 浅色"
   },
   {
    "id": "W-NS-AN-M01D",
@@ -62,8 +59,7 @@
    "themes": [
     "dark"
    ],
-   "note": "人脈分析 · まだ使えない（5 人） · 手机 · 深色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · まだ使えない（5 人） · 手机 · 深色"
   },
   {
    "id": "W-NS-AN-02L",
@@ -74,8 +70,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · 構造 · 参考値（14 人） · 电脑 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 構造 · 参考値（14 人） · 电脑 · 浅色"
   },
   {
    "id": "W-NS-AN-02D",
@@ -87,7 +82,6 @@
     "dark"
    ],
    "note": "人脈分析 · 構造 · 参考値（14 人） · 电脑 · 深色（稿内切换）",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});",
    "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
   },
   {
@@ -99,8 +93,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · 構造 · 参考値（14 人） · 手机 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 構造 · 参考値（14 人） · 手机 · 浅色"
   },
   {
    "id": "W-NS-AN-M02D",
@@ -111,8 +104,7 @@
    "themes": [
     "dark"
    ],
-   "note": "人脈分析 · 構造 · 参考値（14 人） · 手机 · 深色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 構造 · 参考値（14 人） · 手机 · 深色"
   },
   {
    "id": "W-NS-AN-03L",
@@ -123,8 +115,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · 構造（286 人） · 电脑 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 構造（286 人） · 电脑 · 浅色"
   },
   {
    "id": "W-NS-AN-03D",
@@ -136,7 +127,6 @@
     "dark"
    ],
    "note": "人脈分析 · 構造（286 人） · 电脑 · 深色（稿内切换）",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});",
    "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
   },
   {
@@ -148,8 +138,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · 構造（286 人） · 手机 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 構造（286 人） · 手机 · 浅色"
   },
   {
    "id": "W-NS-AN-M03D",
@@ -160,8 +149,7 @@
    "themes": [
     "dark"
    ],
-   "note": "人脈分析 · 構造（286 人） · 手机 · 深色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 構造（286 人） · 手机 · 深色"
   },
   {
    "id": "W-NS-AN-04L",
@@ -172,8 +160,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · プランなし · 电脑 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · プランなし · 电脑 · 浅色"
   },
   {
    "id": "W-NS-AN-04D",
@@ -185,7 +172,6 @@
     "dark"
    ],
    "note": "人脈分析 · プランなし · 电脑 · 深色（稿内切换）",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});",
    "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
   },
   {
@@ -197,8 +183,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · プランなし · 手机 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · プランなし · 手机 · 浅色"
   },
   {
    "id": "W-NS-AN-M04D",
@@ -209,8 +194,7 @@
    "themes": [
     "dark"
    ],
-   "note": "人脈分析 · プランなし · 手机 · 深色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · プランなし · 手机 · 深色"
   },
   {
    "id": "W-NS-AN-05L",
@@ -221,8 +205,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · 名簿（点業界 投資・金融） · 电脑 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 名簿（点業界 投資・金融） · 电脑 · 浅色"
   },
   {
    "id": "W-NS-AN-05D",
@@ -234,7 +217,6 @@
     "dark"
    ],
    "note": "人脈分析 · 名簿（点業界 投資・金融） · 电脑 · 深色（稿内切换）",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});",
    "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
   },
   {
@@ -246,8 +228,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · 名簿（点業界 投資・金融） · 手机 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 名簿（点業界 投資・金融） · 手机 · 浅色"
   },
   {
    "id": "W-NS-AN-M05D",
@@ -258,8 +239,7 @@
    "themes": [
     "dark"
    ],
-   "note": "人脈分析 · 名簿（点業界 投資・金融） · 手机 · 深色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 名簿（点業界 投資・金融） · 手机 · 深色"
   },
   {
    "id": "W-NS-AN-06L",
@@ -270,8 +250,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · 機会 · 电脑 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 機会 · 电脑 · 浅色"
   },
   {
    "id": "W-NS-AN-06D",
@@ -283,7 +262,6 @@
     "dark"
    ],
    "note": "人脈分析 · 機会 · 电脑 · 深色（稿内切换）",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});",
    "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
   },
   {
@@ -295,8 +273,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · 機会 · 手机 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 機会 · 手机 · 浅色"
   },
   {
    "id": "W-NS-AN-M06D",
@@ -307,8 +284,7 @@
    "themes": [
     "dark"
    ],
-   "note": "人脈分析 · 機会 · 手机 · 深色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 機会 · 手机 · 深色"
   },
   {
    "id": "W-NS-AN-07L",
@@ -319,8 +295,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · インサイト · 电脑 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · インサイト · 电脑 · 浅色"
   },
   {
    "id": "W-NS-AN-07D",
@@ -332,7 +307,6 @@
     "dark"
    ],
    "note": "人脈分析 · インサイト · 电脑 · 深色（稿内切换）",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});",
    "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
   },
   {
@@ -344,8 +318,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · インサイト · 手机 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · インサイト · 手机 · 浅色"
   },
   {
    "id": "W-NS-AN-M07D",
@@ -356,8 +329,7 @@
    "themes": [
     "dark"
    ],
-   "note": "人脈分析 · インサイト · 手机 · 深色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · インサイト · 手机 · 深色"
   },
   {
    "id": "W-NS-AN-08L",
@@ -368,8 +340,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · 読み込めない（出错） · 电脑 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 読み込めない（出错） · 电脑 · 浅色"
   },
   {
    "id": "W-NS-AN-08D",
@@ -381,7 +352,6 @@
     "dark"
    ],
    "note": "人脈分析 · 読み込めない（出错） · 电脑 · 深色（稿内切换）",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});",
    "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
   },
   {
@@ -393,8 +363,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈分析 · 読み込めない（出错） · 手机 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 読み込めない（出错） · 手机 · 浅色"
   },
   {
    "id": "W-NS-AN-M08D",
@@ -405,8 +374,7 @@
    "themes": [
     "dark"
    ],
-   "note": "人脈分析 · 読み込めない（出错） · 手机 · 深色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈分析 · 読み込めない（出错） · 手机 · 深色"
   },
   {
    "id": "W-NS-AN-09L",
@@ -417,8 +385,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈 · 読み込み中（骨架） · 电脑 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈 · 読み込み中（骨架） · 电脑 · 浅色"
   },
   {
    "id": "W-NS-AN-09D",
@@ -430,7 +397,6 @@
     "dark"
    ],
    "note": "人脈 · 読み込み中（骨架） · 电脑 · 深色（稿内切换）",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});",
    "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
   },
   {
@@ -442,8 +408,7 @@
    "themes": [
     "light"
    ],
-   "note": "人脈 · 読み込み中（骨架） · 手机 · 浅色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈 · 読み込み中（骨架） · 手机 · 浅色"
   },
   {
    "id": "W-NS-AN-M09D",
@@ -454,8 +419,7 @@
    "themes": [
     "dark"
    ],
-   "note": "人脈 · 読み込み中（骨架） · 手机 · 深色",
-   "design-eval": "f.querySelectorAll('.nw2-three').forEach((g)=>{[...g.children].forEach((c)=>{if(c.querySelector('.ch b')?.textContent==='地域')c.remove();});g.className='nw2-two';});f.querySelectorAll('.mw-grp.t').forEach((g)=>{if(g.textContent==='地域')g.parentElement.remove();});f.querySelectorAll('.nw2-obs, .mw-ul.n > div').forEach((o)=>{if(o.textContent.includes('地域 ×'))o.remove();});f.querySelectorAll('.nw2-obs > .n').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('.mw-ul.n > div > i').forEach((n,k)=>{n.textContent=String(k+1);});f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・役職層・地域・出会った場所')s.textContent='業界・役職層・出会った場所';});"
+   "note": "人脈 · 読み込み中（骨架） · 手机 · 深色"
   }
  ]
 }

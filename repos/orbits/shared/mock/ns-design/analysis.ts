@@ -1,7 +1,7 @@
 // 人脈分析 / 下钻名簿（新风格 NSW4-B）的设计稿示例数据。只在本机门禁 / 预览（ORBIT_REDESIGN_MOCK=ns-analysis / ns-drill，非生产）用。
 // 设计稿：network-detail-new-style.html（电脑）A1–A6 / network-detail-mobile.html（手机）同名画板。
-// 界面文字（标题、标签）由页面按 AX 画；这里只放设计稿上的数据（人名、AI 句子、示例数字）。设计稿「地域」卡与「地域 × 業界」那条
-// 发现按用户 11-29 规则不画（门禁设计侧同样去掉，见 scripts/visual/views/web-NS-network-analysis.json 的 design-eval）。
+// 界面文字（标题、标签）由页面按 AX 画；这里只放设计稿上的数据（人名、AI 句子、示例数字）。
+// 设计稿 11-30（61e2f861f）起不再画「地域」（構造小卡 3→2、気づいたこと #2 改为「業界 × 役職層」）。
 import type { NsAnalysisBar, NsAnalysisDrillVM, NsAnalysisPerson, NsAnalysisVM } from "../../../app/(app)/app/orbit-ns/analysis/analysis-vm";
 import { AX } from "../../../app/(app)/app/orbit-ns/analysis/analysis-copy";
 
@@ -18,6 +18,7 @@ const SEN_MANY = [sb("decision", "経営層", 63), sb("manager", "部長クラ�
 const MET_MANY = [sb("event", "イベント", 97), sb("referral", "紹介", 54), sb("visit", "訪問・商談", 61), sb("other", "その他", 74, "other")];
 const OBS = [
   { text: "紹介でつながった 54人は、6割が「やりとりあり」以上。イベントでつながった人は 2割にとどまります。", basis: "出会った場所 × 関係の強さ" },
+  { text: "投資・金融の 74人のうち、経営層は 9人だけです。部長クラスが中心です。", basis: "業界 × 役職層" },
   { text: "この 3か月で増えた 46人のうち、経営層は 4人だけです。", basis: "月別の追加 × 役職層" },
 ];
 const TIERS: NsAnalysisVM["tiers"] = [{ key: "core", n: 18, pct: 6, delta: "+3" }, { key: "active", n: 64, pct: 22, delta: "+7" }, { key: "new", n: 192, pct: 68, delta: "+21" }, { key: "dormant", n: 12, pct: 4, delta: "+4" }];

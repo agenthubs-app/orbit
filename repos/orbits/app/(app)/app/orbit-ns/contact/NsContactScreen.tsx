@@ -22,6 +22,7 @@ import { useDismiss, usePlace } from "../network/NsNetworkFilters";
 import { CX } from "./contact-copy";
 import { useNsContactLive } from "./contact-live";
 import type { NsContactKv, NsContactVM } from "./contact-vm";
+import { Av } from "../ns-avatar";
 
 type Sheet = "menu" | null;
 const go = (fn: () => void) => ({ role: "button", tabIndex: 0, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } } });
@@ -101,7 +102,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
     <>
       {backLink("back")}
       <div className="card pf">
-        <span className={`avM ${vm.tone} xl`}>{vm.initial}</span>
+        <Av cls={`avM ${vm.tone} xl`} t={vm.initial} seed={vm.id} />
         <div className="m"><h2>{vm.name} {dots}</h2>{vm.org ? <div className="co">{vm.org}</div> : null}
           {vm.facts.length ? <div className="tg">{vm.facts.map((f, k) => <span key={k} className={`chipS${f.self ? " self" : ""}`}><I n={f.icon} />{t(f.text)}</span>)}</div> : null}</div>
         <div className="acts">
@@ -159,7 +160,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
             <div className="card via">
               <div className="ch"><b>{t(CX.via)}</b><span className="sp" /></div>
               <div>{t(vm.via.text)}</div>
-              {vm.via.mutual ? <div className="mut"><span className="avs2">{vm.via.mutual.avatars.map((a, k) => <span key={k} className={`avM ${a.tone}`}>{a.initial}</span>)}</span><span>{t(CX.mutual, { names: vm.via.mutual.names })}</span></div> : null}
+              {vm.via.mutual ? <div className="mut"><span className="avs2">{vm.via.mutual.avatars.map((a, k) => <Av key={k} cls={`avM ${a.tone}`} t={a.initial} />)}</span><span>{t(CX.mutual, { names: vm.via.mutual.names })}</span></div> : null}
             </div>
           ) : null}
         </div>
@@ -226,7 +227,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
           <div className="mw-sheet" role="dialog" aria-label={t(CX.more)}>
             <span className="gr" />
             <div className="sh"><b>{t(CX.more)}</b><span className="sp" /><span className="ib3 xs" aria-label="×" {...go(() => setSheet(null))}><I n="x" /></span></div>
-            <div className="mw-obj"><span className="avM">{vm.initial}</span><div className="m"><b>{vm.name}</b>{vm.orgShort ? <span>{vm.orgShort}</span> : null}</div></div>
+            <div className="mw-obj"><Av cls="avM" t={vm.initial} seed={vm.id} /><div className="m"><b>{vm.name}</b>{vm.orgShort ? <span>{vm.orgShort}</span> : null}</div></div>
             <div className="mw-ml">{menuItems.map(([icon, label, run]) => <div key={icon} className="mw-mi" role="menuitem" {...go(pick(run))}><J n={icon} /><span>{label}</span></div>)}</div>
           </div>
         </>

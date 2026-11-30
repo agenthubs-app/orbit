@@ -325,7 +325,7 @@ export function useNsReachSession(say: (m: NsMsg) => void): NsReachSession {
     if (!mobile) {
       const bodyNodes = orbit ? (
         <>
-          <NsObj initial={initial} name={s.name} sub={objSub} right={tag} />
+          <NsObj initial={initial} seed={s.contactId} name={s.name} sub={objSub} right={tag} />
           <div className="fld"><label>{t(OX.reachMessage)}</label>{textarea("nw2-pre", 150)}</div>
           {active ?? (!canPropose ? null : proposal ? (
             <div className="nw2-prop" data-reach-proposal=""><div className="pr-h"><I n="calendar" /><span>{propHead}</span><span className="sp" /><span className="btn3 xs" {...go(openPicker)}>{t(OX.reachFix)}</span><span className="btn3 xs" {...go(() => setProposal(null))}>{t(OX.reachDrop)}</span></div>
@@ -335,7 +335,7 @@ export function useNsReachSession(say: (m: NsMsg) => void): NsReachSession {
         </>
       ) : (
         <>
-          <NsObj initial={initial} name={s.name} sub={objSub} right={tag} />
+          <NsObj initial={initial} seed={s.contactId} name={s.name} sub={objSub} right={tag} />
           <div className="fld"><label>{t(OX.reachTo)}</label><div className="nw2-ro">{toValid ? <>{s.email.trim()} <em>· {t(OX.reachToSource)}</em></> : <em>{t(OX.reachToNone)}</em>}</div></div>
           <div className="fld"><label>{t(OX.reachSubject)}</label><NsInput label={t(OX.reachSubject)} value={subject} onChange={(v) => setSubject(v)} /></div>
           <div className="fld"><label>{t(OX.reachBody)}</label>{textarea("nw2-pre", 196)}</div>
@@ -352,7 +352,7 @@ export function useNsReachSession(say: (m: NsMsg) => void): NsReachSession {
 
     const mBody = orbit ? (
       <>
-        <NsMObjP initial={initial} name={s.name} sub={objSub} right={tag} />
+        <NsMObjP initial={initial} seed={s.contactId} name={s.name} sub={objSub} right={tag} />
         <div className="card"><div className="fld"><label>{t(OX.reachMessage)}</label>{textarea("", undefined)}</div></div>
         {active ?? (!canPropose ? null : proposal ? (
           <div className="card mw-stack" data-reach-proposal=""><div className="mw-line"><span className="mw-ctx"><I n="calendar" /><span>{propHead}</span></span><span className="sp" /><span className="btn3 xs" {...go(openPicker)}>{t(OX.reachFix)}</span><span className="btn3 xs" {...go(() => setProposal(null))}>{t(OX.reachDrop)}</span></div>
@@ -362,7 +362,7 @@ export function useNsReachSession(say: (m: NsMsg) => void): NsReachSession {
       </>
     ) : (
       <>
-        <NsMObjP initial={initial} name={s.name} sub={objSub} right={tag} />
+        <NsMObjP initial={initial} seed={s.contactId} name={s.name} sub={objSub} right={tag} />
         <div className="card"><div className="mw-form">
           <div className="fld"><label>{t(OX.reachTo)}</label><div className="mw-p">{toValid ? <>{s.email.trim()} <span className="mw-src">· {t(OX.reachToSource)}</span></> : <span className="mw-src">{t(OX.reachToNone)}</span>}</div></div>
           <div className="fld"><label>{t(OX.reachSubject)}</label><NsInput label={t(OX.reachSubject)} value={subject} onChange={(v) => setSubject(v)} /></div>
@@ -425,7 +425,7 @@ export function useNsReachSession(say: (m: NsMsg) => void): NsReachSession {
       const range = weekDays.length ? `${md(weekDays[0]!.date)} – ${md(weekDays[lastIdx]!.date)}` : "";
       const body = (
         <>
-          <NsObj initial={initial} name={s.name} sub={objSub} />
+          <NsObj initial={initial} seed={s.contactId} name={s.name} sub={objSub} />
           <div className="nw2-row"><span className="nw2-s">{t(OX.duration)}</span>{segDur}<span className="nw2-s" style={{ marginLeft: 12 }}>{t(OX.format)}</span>{segFmt}<span className="sp" />
             <span className="ib3 xs" aria-label={t(OX.prevWeek)} style={off(week === 0)} {...go(() => setWeek((w) => w - 1), week === 0)}><I n="left" /></span><span className="nw2-s num">{range}</span>
             <span className="ib3 xs" aria-label={t(OX.nextWeek)} style={off(!weekEnd || !lastDay || weekEnd >= lastDay)} {...go(() => setWeek((w) => w + 1), !weekEnd || !lastDay || weekEnd >= lastDay)}><I n="right" /></span></div>
@@ -469,7 +469,7 @@ export function useNsReachSession(say: (m: NsMsg) => void): NsReachSession {
     const startLabel = (slot: MeetingSlot) => { if (!env) return ""; const d = localDateOf(Date.parse(slot.startsAt), env.zone); const label = slotLabel(slot, env.zone, language); return d ? label.replace(/\s*–.*$/u, "") : label; };
     const mBody = (
       <>
-        <NsMObjP initial={initial} name={s.name} sub={objSub} />
+        <NsMObjP initial={initial} seed={s.contactId} name={s.name} sub={objSub} />
         <div className="card"><div className="mw-form">
           <div className="mw-kv"><span className="l">{t(OX.duration)}</span><div className="v">{segDur}</div></div>
           <div className="mw-kv"><span className="l">{t(OX.format)}</span><div className="v">{segFmt}</div></div>

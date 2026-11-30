@@ -13,6 +13,8 @@ import { CommandPalette, useCommandPaletteShortcut } from "../orbit-2026/shell/C
 import { useInboxDot } from "../orbit-2026/shell/Orbit2026Shell";
 import { Orbit2026Scope } from "../orbit-2026/ui";
 import { initials } from "../orbit-2026/ui/Basics";
+import { NS_LOGO_GLYPH } from "./kit/avatars.generated";
+import { Av } from "./ns-avatar";
 import { I, NsRoot, useNsText, type NsText } from "./ns-ui";
 import { useNsLayers, type NsLayers } from "./overlays/ns-overlay";
 
@@ -51,11 +53,12 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
   const dot = useInboxDot(language, pathname);
   const [palette, setPalette] = useState(false);
   useCommandPaletteShortcut(() => setPalette(true));
-  const me = useSession().data?.user?.name ?? "";
+  const user = useSession().data?.user;
+  const me = user?.name ?? "";
 
   const side = (
     <aside className="side3">
-      <div className="lg">O</div>
+      <div className="lg g" dangerouslySetInnerHTML={{ __html: NS_LOGO_GLYPH }} />
       <a className="ns-sch" title={`${t({ ja: "検索", zh: "搜索", en: "Search" })}（⌘K）`} role="button" tabIndex={0} onClick={() => setPalette(true)}><I n="search" />{t({ ja: "検索", zh: "搜索", en: "Search" })}</a>
       {NAV.map(([icon, label, href]) => (
         <Link key={icon} href={href} className={active === icon ? "on" : ""} aria-current={active === icon ? "page" : undefined}><I n={icon} />{t(label)}</Link>
@@ -67,11 +70,11 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
   );
   const shellTop = (
     <div className="mw-shell">
-      <span className="lg">O</span>
+      <span className="lg g" dangerouslySetInnerHTML={{ __html: NS_LOGO_GLYPH }} />
       <span className="sp" />
       <a className="ib3" role="button" tabIndex={0} aria-label={t({ ja: "検索", zh: "搜索", en: "Search" })} onClick={() => setPalette(true)}><I n="search" /></a>
       <Link className={`ib3${active === "inbox" ? " on" : ""}`} href="/app/inbox" aria-current={active === "inbox" ? "page" : undefined} aria-label={t({ ja: "受信箱", zh: "收件箱", en: "Inbox" })}><I n="inbox" />{dot ? <span className="dot" /> : null}</Link>
-      <Link className="avM xs self" href="/app/profile">{initials(me) || "·"}</Link>
+      <Av cls="avM xs self" t={initials(me) || "·"} seed={user?.id ? `user:${user.id}` : null} href="/app/profile" />
     </div>
   );
   const tab = (

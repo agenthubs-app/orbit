@@ -22,6 +22,7 @@ import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../ns-ui";
 import { go, off, J, NsSelect } from "../overlays/ns-overlay";
 import { AD } from "./add-copy";
 import { Back, BackM, DotsD, DotsM, H, Hb, Hd3, HdM, Sbars, Stp, StpM, Tips, TipsM, TopM, WithDots, md, type Num } from "./add-parts";
+import { Av } from "../ns-avatar";
 
 export const NS_IMPORT_HREF = "/app/contacts/new/import";
 export type NsImportMethod = "linkedin" | "contacts" | "csv";
@@ -190,7 +191,7 @@ export function NsImportBatchScreen({ data, handlers = {}, returnTo = null, fixt
           <div className="nw2-acts"><span className="sp" /><span className="btn3" {...go(() => nav(methodHref))}>{t(AD.backBtn)}</span><span className="btn3 p" {...go(next, busy)} style={off(busy)}>{toReview}</span></div></div></div>
         <div className="col"><div className="card"><div className="ch"><b>{t(AD.preview)}</b><span className="sp" /></div>
           <p className="nw2-s"><WithDots text={t(AD.previewLead)} dots={<DotsD n={1} />} /></p>
-          <div className="lbody" style={{ marginTop: 6 }}>{vm.preview.map((p, k) => <div key={k} className="crow cmp"><div className="nm"><span className="avM">{p.initial}</span><div style={{ minWidth: 0 }}><b>{p.name}<DotsD n={1} /></b><span>{p.sub}</span></div></div>{meta(p)}</div>)}</div>
+          <div className="lbody" style={{ marginTop: 6 }}>{vm.preview.map((p, k) => <div key={k} className="crow cmp"><div className="nm"><Av cls="avM" t={p.initial} /><div style={{ minWidth: 0 }}><b>{p.name}<DotsD n={1} /></b><span>{p.sub}</span></div></div>{meta(p)}</div>)}</div>
           <p className="nw2-s" style={{ marginTop: 10 }}>{t(AD.previewNote)}</p></div></div>
       </div>
     </>;
@@ -200,7 +201,7 @@ export function NsImportBatchScreen({ data, handlers = {}, returnTo = null, fixt
         <div className="mwn2-map">{vm.cols.map((col) => <div key={col.index}><span className="cl">{col.header}</span><I n="right" />{sel(col)}<span className="ex"><WithDots text={t(AD.exM)} dots={ex(col)} /></span></div>)}</div></div>
       <div className="card mw-list"><div className="ch"><b>{t(AD.preview)}</b><span className="sp" /></div>
         <p className="mw-p s"><WithDots text={t(AD.previewLead)} dots={<DotsM n={1} />} /></p>
-        {vm.preview.map((p, k) => <div key={k} className="mw-row"><span className="avM m">{p.initial}</span><div className="m"><b>{p.name}</b><div className="s"><span>{p.sub}</span></div></div><span className="r"><b>{p.date}</b><span>{nameOf(t, vm.source)}</span></span></div>)}
+        {vm.preview.map((p, k) => <div key={k} className="mw-row"><Av cls="avM m" t={p.initial} /><div className="m"><b>{p.name}</b><div className="s"><span>{p.sub}</span></div></div><span className="r"><b>{p.date}</b><span>{nameOf(t, vm.source)}</span></span></div>)}
         <p className="mw-p s">{t(AD.previewNote)}</p></div>
     </>;
     const bar = <div className="mw-actbar"><div className="bts auto"><span className="btnS" {...go(() => nav(methodHref))}>{t(AD.backBtn)}</span><span className="btnP" {...go(next, busy)} style={off(busy)}>{toReview}</span></div></div>;
@@ -225,21 +226,21 @@ export function NsImportBatchScreen({ data, handlers = {}, returnTo = null, fixt
   const dupNote = vm.autoMerged ? t(AD.dupAutoNote, { n: vm.autoMerged }) : "";
   const listCard = (m: boolean): ReactNode => {
     if (tile === "check") return m
-      ? <div className="card mw-list"><div className="ch"><b>{t(AD.checkCard, { n: vm.checks.length })}</b><span className="sp" /></div>{vm.checks.map((r) => <div key={r.seq} className="mw-row"><span className="avM m">{r.name.trim()[0] ?? "?"}</span><div className="m"><b>{r.name}</b><div className="s"><span className="ptag ask">{t(r.label)}</span></div></div><span className="r">{r.locked ? null : <span className="btn3 xs" {...go(() => handlers.toggleSkip?.(r.seq))}>{t(r.skipped ? AD.keepRow : AD.leaveRow)}</span>}</span></div>)}</div>
-      : <div className="card"><div className="ch"><b>{t(AD.checkCard, { n: vm.checks.length })}</b><span className="sp" /></div><div className="lbody">{vm.checks.map((r) => <div key={r.seq} className="crow cmp" style={r.skipped ? { opacity: 0.5 } : undefined}><div className="nm"><span className="avM">{r.name.trim()[0] ?? "?"}</span><div style={{ minWidth: 0 }}><b>{r.name}</b><div className="sub2"><span className="ptag ask">{t(r.label)}</span></div></div></div>{r.locked ? <span /> : <span className="act on"><span className="btn3 xs" {...go(() => handlers.toggleSkip?.(r.seq))}>{t(r.skipped ? AD.keepRow : AD.leaveRow)}</span></span>}</div>)}</div></div>;
+      ? <div className="card mw-list"><div className="ch"><b>{t(AD.checkCard, { n: vm.checks.length })}</b><span className="sp" /></div>{vm.checks.map((r) => <div key={r.seq} className="mw-row"><Av cls="avM m" t={r.name.trim()[0] ?? "?"} /><div className="m"><b>{r.name}</b><div className="s"><span className="ptag ask">{t(r.label)}</span></div></div><span className="r">{r.locked ? null : <span className="btn3 xs" {...go(() => handlers.toggleSkip?.(r.seq))}>{t(r.skipped ? AD.keepRow : AD.leaveRow)}</span>}</span></div>)}</div>
+      : <div className="card"><div className="ch"><b>{t(AD.checkCard, { n: vm.checks.length })}</b><span className="sp" /></div><div className="lbody">{vm.checks.map((r) => <div key={r.seq} className="crow cmp" style={r.skipped ? { opacity: 0.5 } : undefined}><div className="nm"><Av cls="avM" t={r.name.trim()[0] ?? "?"} /><div style={{ minWidth: 0 }}><b>{r.name}</b><div className="sub2"><span className="ptag ask">{t(r.label)}</span></div></div></div>{r.locked ? <span /> : <span className="act on"><span className="btn3 xs" {...go(() => handlers.toggleSkip?.(r.seq))}>{t(r.skipped ? AD.keepRow : AD.leaveRow)}</span></span>}</div>)}</div></div>;
     if (tile === "asIs") return m
-      ? <div className="card mw-list"><div className="ch"><b>{t(AD.asIsCard, { n: vm.tiles.asIs.n })}</b><span className="sp" /></div>{vm.asIsRows.map((r, k) => <div key={k} className="mw-row"><span className="avM m">{r.name.trim()[0] ?? "?"}</span><div className="m"><b>{r.name}</b><div className="s"><span>{r.sub}</span></div></div><span /></div>)}</div>
-      : <div className="card"><div className="ch"><b>{t(AD.asIsCard, { n: vm.tiles.asIs.n })}</b><span className="sp" /></div><div className="lbody">{vm.asIsRows.map((r, k) => <div key={k} className="crow cmp"><div className="nm"><span className="avM">{r.name.trim()[0] ?? "?"}</span><div style={{ minWidth: 0 }}><b>{r.name}</b><span>{r.sub}</span></div></div></div>)}</div></div>;
+      ? <div className="card mw-list"><div className="ch"><b>{t(AD.asIsCard, { n: vm.tiles.asIs.n })}</b><span className="sp" /></div>{vm.asIsRows.map((r, k) => <div key={k} className="mw-row"><Av cls="avM m" t={r.name.trim()[0] ?? "?"} /><div className="m"><b>{r.name}</b><div className="s"><span>{r.sub}</span></div></div><span /></div>)}</div>
+      : <div className="card"><div className="ch"><b>{t(AD.asIsCard, { n: vm.tiles.asIs.n })}</b><span className="sp" /></div><div className="lbody">{vm.asIsRows.map((r, k) => <div key={k} className="crow cmp"><div className="nm"><Av cls="avM" t={r.name.trim()[0] ?? "?"} /><div style={{ minWidth: 0 }}><b>{r.name}</b><span>{r.sub}</span></div></div></div>)}</div></div>;
     const acts = m
       ? <div className="mw-btns"><span className="btnS" {...go(() => handlers.separate?.(), !checkedN)}>{t(AD.addSeparate)}</span><span className="btnS" {...go(() => handlers.mergeSelected?.())}><J n="merge" />{mergeLabel}</span></div>
       : <div className="nw2-acts"><span className="sp" /><span className="btn3" {...go(() => handlers.separate?.(), !checkedN)}>{t(AD.addSeparate)}</span><span className="btn3" {...go(() => handlers.mergeSelected?.())}><J n="merge" />{mergeLabel}</span></div>;
     return m
       ? <div className="card mw-list"><div className="ch"><b>{dupHead}</b><span className="sp" /></div>{dupNote ? <p className="mw-p s">{dupNote}</p> : null}
-        {vm.dups.map((d) => <div key={d.id} className="mw-row al ws" {...(d.locked ? {} : go(() => handlers.toggleDup?.(d.id)))}><span className="avM m">{d.initial}</span><div className="m"><b>{d.name} <span>{d.existing}</span></b><div className="s"><span className="ptag ask">{t(d.diff)}</span><s style={{ color: "var(--ink-3)" }}>{d.old}</s><I n="right" /><b style={{ color: "var(--ink)" }}>{d.next}</b><span>· {t(d.match)}</span></div></div><span className={`ck${d.checked ? " on" : ""}`}>{d.checked ? <I n="check" /> : null}</span></div>)}
+        {vm.dups.map((d) => <div key={d.id} className="mw-row al ws" {...(d.locked ? {} : go(() => handlers.toggleDup?.(d.id)))}><Av cls="avM m" t={d.initial} /><div className="m"><b>{d.name} <span>{d.existing}</span></b><div className="s"><span className="ptag ask">{t(d.diff)}</span><s style={{ color: "var(--ink-3)" }}>{d.old}</s><I n="right" /><b style={{ color: "var(--ink)" }}>{d.next}</b><span>· {t(d.match)}</span></div></div><span className={`ck${d.checked ? " on" : ""}`}>{d.checked ? <I n="check" /> : null}</span></div>)}
         {vm.dups.length ? acts : null}</div>
       : <div className="card"><div className="ch"><b>{dupHead}</b><span className="sp" />{dupNote ? <span>{dupNote}</span> : null}</div>
         <div className="thead nw2-ck"><span /><span>{t(AD.incoming, { source: nameOf(t, vm.source) })}</span><span>{t(AD.diff)}</span><span /></div>
-        <div className="lbody">{vm.dups.map((d) => <div key={d.id} className="crow nw2-ck"><span className={`opt cb${d.checked ? " on" : ""}`} {...(d.locked ? { "aria-disabled": true } : go(() => handlers.toggleDup?.(d.id)))}><i>{d.checked ? <I n="check" /> : null}</i></span><div className="nm"><span className="avM">{d.initial}</span><div style={{ minWidth: 0 }}><b>{d.name}</b><span>{d.existing}</span></div></div><div className="nw2-df"><span className="ptag ask">{t(d.diff)}</span><s>{d.old}</s><I n="right" /><b>{d.next}</b></div><span className="nw2-sd">{t(d.match)}</span></div>)}</div>
+        <div className="lbody">{vm.dups.map((d) => <div key={d.id} className="crow nw2-ck"><span className={`opt cb${d.checked ? " on" : ""}`} {...(d.locked ? { "aria-disabled": true } : go(() => handlers.toggleDup?.(d.id)))}><i>{d.checked ? <I n="check" /> : null}</i></span><div className="nm"><Av cls="avM" t={d.initial} /><div style={{ minWidth: 0 }}><b>{d.name}</b><span>{d.existing}</span></div></div><div className="nw2-df"><span className="ptag ask">{t(d.diff)}</span><s>{d.old}</s><I n="right" /><b>{d.next}</b></div><span className="nw2-sd">{t(d.match)}</span></div>)}</div>
         {vm.dups.length ? acts : null}</div>;
   };
   const main = <>

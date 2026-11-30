@@ -20,7 +20,7 @@ export interface NsTaskRow {
   /** 要点标签 + 一句备忘（设计稿「ポイント」列）。现有接口没有 → 真实数据时为 null（只在演示数据里有）。 */
   point: { tag: NsMsg; kind: NsTagKind; mobileKind: NsTagKind; memo: string } | null;
   /** 関連：人（头像 + 名字）或 图标 + 名称。 */
-  rel: { kind: "person"; initial: string; tone: NsAvatarTone; name: string } | { kind: "icon"; icon: string; label: NsMsg };
+  rel: { kind: "person"; initial: string; tone: NsAvatarTone; name: string; /** 头像 seed（联系人 ID） */ seed?: string } | { kind: "icon"; icon: string; label: NsMsg };
   /** 期限文字（今日 / 11/20 / —）；overdue = 过期（染红）。 */
   due: NsMsg;
   overdue: boolean;

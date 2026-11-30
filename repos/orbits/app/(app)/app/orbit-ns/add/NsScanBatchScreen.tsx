@@ -25,6 +25,7 @@ import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../ns-ui";
 import { go, off, J, NsInput, NsSelect, NsTextArea } from "../overlays/ns-overlay";
 import { AD } from "./add-copy";
 import { Back, BackM, Hd3, HdM, Hb, H, Mc, Nx, PagerS, Ph, Sbars, TopM, md, type Num } from "./add-parts";
+import { Av } from "../ns-avatar";
 
 const PAGE = 20;
 type St = "add" | "ok" | "dup" | "gs" | "rd" | "q" | "up" | "ng" | "skip";
@@ -249,8 +250,8 @@ function ReviewPanel({ view, actions, t, nav, focus, setFocus, onList, onLater, 
     const on = cur?.cardId === c.cardId;
     const pick = s ? undefined : () => setFocus(c.cardId);
     return m
-      ? <div key={c.cardId} className={`mw-row${on ? " on" : ""}`} {...(pick ? go(pick) : {})}><span className="avM m">{initial(c)}</span><div className="m"><b>{nameOf(c, k)}</b><div className="s"><span className={`ptag ${kind}`}>{t(label)}</span><span>{t(whyOf(c))}</span></div></div><span /></div>
-      : <div key={c.cardId} className={`crow cmp nw2-one${on ? " on" : ""}`} style={s ? { opacity: 0.5 } : undefined} {...(pick ? go(pick) : {})}><div className="nm"><span className="avM">{initial(c)}</span><div style={{ minWidth: 0 }}><b>{nameOf(c, k)}</b><div className="sub2"><span className={`ptag ${kind}`}>{t(label)}</span><span className="mm">{t(whyOf(c))}</span></div></div></div></div>;
+      ? <div key={c.cardId} className={`mw-row${on ? " on" : ""}`} {...(pick ? go(pick) : {})}><Av cls="avM m" t={initial(c)} seed={c.cardId} /><div className="m"><b>{nameOf(c, k)}</b><div className="s"><span className={`ptag ${kind}`}>{t(label)}</span><span>{t(whyOf(c))}</span></div></div><span /></div>
+      : <div key={c.cardId} className={`crow cmp nw2-one${on ? " on" : ""}`} style={s ? { opacity: 0.5 } : undefined} {...(pick ? go(pick) : {})}><div className="nm"><Av cls="avM" t={initial(c)} seed={c.cardId} /><div style={{ minWidth: 0 }}><b>{nameOf(c, k)}</b><div className="sub2"><span className={`ptag ${kind}`}>{t(label)}</span><span className="mm">{t(whyOf(c))}</span></div></div></div></div>;
   });
   const metChips = view.events.length ? <div className="card"><div className="ch"><b>{t(AD.metTitle)}</b><span className="sp" /></div><div className="nw2-chips">{[...view.events.map((e) => [e.eventId, `${e.title}（${md(e.startsAt)}）`] as const), [null, t(AD.metNone)] as const].map(([id, label]) => { const on = view.selectedEventId === id; return <span key={id ?? "none"} className={`nw2-chip${on ? " on" : ""}`} {...go(() => actions.chooseEvent(id))}>{on ? <I n="check" /> : null}{label}</span>; })}</div></div> : null;
 

@@ -11,6 +11,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 
 import { I, useNsText, type NsMsg } from "../ns-ui";
 import { OX } from "./overlay-copy";
+import { Av } from "../ns-avatar";
 
 /** 设计稿页内补的几个线性图标（组件库没有；同一套 24 网格）。 */
 const XP: Record<string, string> = {
@@ -71,16 +72,16 @@ export const NsLayersProvider = LayersContext.Provider;
 export const useNsLayers = () => useContext(LayersContext);
 
 /** 设计稿 obj3()：浮层顶部对象预览（头像 + 名字 + 一句；右侧可放说明 / 按钮）。 */
-export function NsObj({ initial, name, sub, right, self = false }: { initial: string; name: string; sub: string; right?: ReactNode; self?: boolean }) {
-  return <div className={`nw3-obj${self ? " self" : ""}`}><span className="avM m">{initial}</span><div className="t"><b>{name}</b><span>{sub}</span></div>{right}</div>;
+export function NsObj({ initial, name, sub, right, self = false, seed }: { initial: string; name: string; sub: string; right?: ReactNode; self?: boolean; /** 头像 seed：联系人 ID / 本人 user:<ID> */ seed?: string | null }) {
+  return <div className={`nw3-obj${self ? " self" : ""}`}><Av cls="avM m" t={initial} seed={seed} /><div className="t"><b>{name}</b><span>{sub}</span></div>{right}</div>;
 }
 /** 手机 obj()：面板里的对象预览。 */
-export function NsMObj({ initial, name, sub, right, self = false }: { initial: string; name: string; sub: string; right?: ReactNode; self?: boolean }) {
-  return <div className="mw-obj"><span className={`avM${self ? " self" : ""}`}>{initial}</span><div className="m"><b>{name}</b><span>{sub}</span></div>{right ? <span className="r">{right}</span> : null}</div>;
+export function NsMObj({ initial, name, sub, right, self = false, seed }: { initial: string; name: string; sub: string; right?: ReactNode; self?: boolean; /** 头像 seed：联系人 ID / 本人 user:<ID> */ seed?: string | null }) {
+  return <div className="mw-obj"><Av cls={`avM${self ? " self" : ""}`} t={initial} seed={seed} /><div className="m"><b>{name}</b><span>{sub}</span></div>{right ? <span className="r">{right}</span> : null}</div>;
 }
 /** 手机 objP()：整页上的对象预览（一级卡 .card.mw-list > .mw-row）。 */
-export function NsMObjP({ initial, name, sub, right }: { initial: string; name: string; sub: string; right?: ReactNode }) {
-  return <div className="card mw-list"><div className="mw-row"><span className="avM m">{initial}</span><div className="m"><b>{name}</b><div className="s"><span>{sub}</span></div></div><span className="r">{right}</span></div></div>;
+export function NsMObjP({ initial, name, sub, right, seed }: { initial: string; name: string; sub: string; right?: ReactNode; seed?: string | null }) {
+  return <div className="card mw-list"><div className="mw-row"><Av cls="avM m" t={initial} seed={seed} /><div className="m"><b>{name}</b><div className="s"><span>{sub}</span></div></div><span className="r">{right}</span></div></div>;
 }
 
 /** 设计稿 mdl(size, title, sub, body, foot)：.ovl > .mdl（s 440 / 默认 600 / l 800）。点遮罩、Esc、× 关闭。 */

@@ -20,6 +20,7 @@ import { useDismiss, usePlace } from "../network/NsNetworkFilters";
 import { NsAppointmentCard, NsAptView } from "./NsAppointmentCard";
 import { useNsInboxLive, type NsInboxLive } from "./inbox-live";
 import type { NsInboxTab, NsInboxVM, NsNotifFilter, NsNotifRow, NsThreadRow, NsThreadView } from "./inbox-vm";
+import { Av } from "../ns-avatar";
 
 type T = NsTextFn;
 
@@ -239,7 +240,7 @@ function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm
   // ——— 电脑 · メッセージ ———
   const thread = (r: NsThreadRow) => (
     <div key={r.id} className={`crow cmp thr${r.id === vm.selectedThread ? " on" : ""}`} {...go(() => openThread(r.id, false))}>
-      <div className="nm"><span className={`avM ${r.tone}`}>{r.initial}</span><div style={{ minWidth: 0 }}><b>{r.name}</b><div className="sub2"><span className="mm">{r.preview}</span></div></div></div>
+      <div className="nm"><Av cls={`avM ${r.tone}`} t={r.initial} seed={r.id} /><div style={{ minWidth: 0 }}><b>{r.name}</b><div className="sub2"><span className="mm">{r.preview}</span></div></div></div>
       <div className="tm"><span>{t(r.time)}</span>{r.unread ? <i className="ub">{r.unread}</i> : null}</div>
     </div>
   );
@@ -271,7 +272,7 @@ function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm
       </div>
       <div className="cv2">
         {vm.thread ? <>
-          <div className="ch cvh"><span className="avM">{vm.thread.initial}</span><div className="who2"><b>{vm.thread.name}</b>{vm.thread.org ? <span>{vm.thread.org}</span> : null}</div>{vm.thread.tags.map((g, k) => <span key={k} className={`ptag ${g.kind}`}>{t(g.text)}</span>)}<span className="sp" />{vm.thread.profileHref ? <a {...go(nav(vm.thread.profileHref))}>{t(TX.profile)} <I n="right" /></a> : null}{bell("ib3 xs")}</div>
+          <div className="ch cvh"><Av cls="avM" t={vm.thread.initial} seed={vm.thread.id} /><div className="who2"><b>{vm.thread.name}</b>{vm.thread.org ? <span>{vm.thread.org}</span> : null}</div>{vm.thread.tags.map((g, k) => <span key={k} className={`ptag ${g.kind}`}>{t(g.text)}</span>)}<span className="sp" />{vm.thread.profileHref ? <a {...go(nav(vm.thread.profileHref))}>{t(TX.profile)} <I n="right" /></a> : null}{bell("ib3 xs")}</div>
           {messages(vm.thread, false)}
           <div className="cmpz">{live ? <ReplyBox value={live.body} placeholder={replyPh} onChange={live.setBody} disabled={live.sending} /> : <div className="ta">{replyPh}</div>}
             <span className="btn3 xs" role="button" tabIndex={0} aria-disabled={!live || live.draftSaving || live.sending} onClick={() => live?.saveDraft()}>{t(live?.draftSaving ? TX.saving : TX.saveDraft)}</span>
@@ -365,7 +366,7 @@ function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm
   const mobileSub = <div className="mw-sub">{vm.unread ? <>{t(TX.mUnread)}<b>{vm.unread}</b>{t(TX.mUnreadU)}{vm.week !== null ? t(TX.mWeek, { n: vm.week }) : null}</> : t(TX.mNone)}</div>;
   const mobileTabs = <div className="mw-tabs">{tabsSeg}</div>;
   const mThread = (r: { id: string; initial: string; name: string; preview: string; time: NsMsg; unread: number }, onClick?: () => void) => (
-    <div key={r.id} className="mw-row" {...(onClick ? go(onClick) : {})}><span className="avM m">{r.initial}</span><div className="m"><b>{r.name}</b><div className="s"><span>{r.preview}</span></div></div><span className="r">{r.unread ? <><b>{t(r.time)}</b><span className="ub">{r.unread}</span></> : <span>{t(r.time)}</span>}</span></div>
+    <div key={r.id} className="mw-row" {...(onClick ? go(onClick) : {})}><Av cls="avM m" t={r.initial} seed={r.id} /><div className="m"><b>{r.name}</b><div className="s"><span>{r.preview}</span></div></div><span className="r">{r.unread ? <><b>{t(r.time)}</b><span className="ub">{r.unread}</span></> : <span>{t(r.time)}</span>}</span></div>
   );
   const mRows = threadRows.slice(0, mobileShown);
   const mMore = threadRows.length > mobileShown || (vm.threadsMore && !search.trim());
@@ -436,7 +437,7 @@ function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm
     const th = vm.thread;
     const facts = th && (th.tags.length || th.facts.length || th.profileHref);
     const page = <>
-      <div className="mw-nav"><span className="bk" {...go(closeThread)}><I n="left" />{t(TX.back)}</span>{th ? <div className="who"><span className="avM">{th.initial}</span><div><b>{th.name}</b>{th.org ? <span>{th.org}</span> : null}</div></div> : <div className="who" />}{bell("ib3")}</div>
+      <div className="mw-nav"><span className="bk" {...go(closeThread)}><I n="left" />{t(TX.back)}</span>{th ? <div className="who"><Av cls="avM" t={th.initial} seed={th.id} /><div><b>{th.name}</b>{th.org ? <span>{th.org}</span> : null}</div></div> : <div className="who" />}{bell("ib3")}</div>
       {th && facts ? <div className="card">
         {th.tags.length ? <div className="mw-line">{th.tags.map((g, k) => <span key={k} className={`ptag ${g.kind}`}>{t(g.text)}</span>)}</div> : null}
         {th.facts.map((f, k) => <div key={k} className="mw-kv"><span className="l">{t(f.label)}</span><div className="v">{f.value}</div></div>)}

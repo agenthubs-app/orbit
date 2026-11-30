@@ -47,7 +47,7 @@ export interface NsHomeTodo {
   tagKind: NsTagKind;
   memo: string;
   /** 右侧「人 + 期限」格：有联系人 = 头像；没有 = 图标 */
-  lead: { initial: string; tone: NsAvatarTone } | { icon: string };
+  lead: { initial: string; tone: NsAvatarTone; /** 头像 seed（联系人 ID） */ seed?: string } | { icon: string };
   who: NsMsg;
   due: NsMsg;
   overdue: boolean;

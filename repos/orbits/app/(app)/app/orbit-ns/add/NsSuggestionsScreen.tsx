@@ -20,6 +20,7 @@ import { I, useNsText, type NsMsg, type NsText } from "../ns-ui";
 import { go, off, NsModal, NsSelect, NsTextArea, useMobile } from "../overlays/ns-overlay";
 import { AD } from "./add-copy";
 import { Back, BackM, H, TopM, md } from "./add-parts";
+import { Av, useNsSelfSeed } from "../ns-avatar";
 
 export interface NsSgRow { id: string; label: string; old: string; next: string; decision: SuggestionDecision }
 export interface NsSgCard { id: string; initial: string; who: string; sub: string; self: boolean; source: SuggestionSource; sourceLabel: string; icon: string; when: string; why: string; rows: NsSgRow[] }
@@ -115,6 +116,7 @@ export function NsSuggestionsScreen({ fixture }: { fixture?: NsSuggestionsFixtur
   const yn = (c: NsSgCard, r: NsSgRow, cls: string) => <span className={cls}>{(["no", "yes"] as const).map((k) => <span key={k} className={r.decision === k ? "on" : ""} {...go(() => decide(c.id, r.id, r.decision === k ? "pending" : k), busy || blocked)}>{t(k === "no" ? AD.sgSkip : AD.sgAccept)}</span>)}</span>;
   const back = "/app/profile";
 
+  const selfSeed = useNsSelfSeed();
   const rail = <div className="col">
     <div className="card"><div className="ch"><b>{t(AD.sgRule)}</b><span className="sp" /></div><p className="nw2-s">{t(AD.sgRuleBody)}</p></div>
     <div className="card"><div className="ch"><b>{t(AD.sgSources)}</b><span className="sp" /></div>
@@ -123,12 +125,12 @@ export function NsSuggestionsScreen({ fixture }: { fixture?: NsSuggestionsFixtur
   </div>;
   const emptyActsD = <div className="nw2-acts"><span className="btn3" {...go(() => setExtracting(true), fixture !== undefined)}><I n="note" />{t(AD.sgFromText)}</span><span className="btn3 p" {...go(scan)}><I n="scan" />{t(AD.sgScan)}</span></div>;
   const sgcD = (c: NsSgCard) => <div key={c.id} className="card"><div className="nw2-sgc">
-    <div className="nw2-sgh"><span className={`avM m${c.self ? " self" : ""}`}>{c.initial}</span><div className="tx"><b>{c.who}</b><span>{c.sub}</span></div><span className="chipS"><I n={c.icon} />{c.sourceLabel}</span><span className="d">{c.when}</span><span className="btn3 xs" {...go(() => acceptAll(c.id), busy || blocked)}>{t(AD.sgAcceptAll)}</span></div>
+    <div className="nw2-sgh"><Av cls={`avM m${c.self ? " self" : ""}`} t={c.initial} seed={c.self ? selfSeed : null} /><div className="tx"><b>{c.who}</b><span>{c.sub}</span></div><span className="chipS"><I n={c.icon} />{c.sourceLabel}</span><span className="d">{c.when}</span><span className="btn3 xs" {...go(() => acceptAll(c.id), busy || blocked)}>{t(AD.sgAcceptAll)}</span></div>
     {c.rows.map((r) => <div key={r.id} className={`nw2-sgr${r.decision === "no" ? " no" : ""}`}><span>{r.label}</span><s>{r.old}</s><I n="right" /><span>{r.next}</span>{yn(c, r, "seg3 xs nw2-yn")}</div>)}
     {c.why ? <div className="nw2-sgb"><I n="flag" />{t(AD.sgBasis, { why: c.why })}</div> : null}
   </div></div>;
   const sgcM = (c: NsSgCard) => <div key={c.id} className="card mw-list mw-sg">
-    <div className="mw-row"><span className={`avM m${c.self ? " self" : ""}`}>{c.initial}</span><div className="m"><b>{c.who} <span>{c.sub}</span></b><div className="s"><span>{c.sourceLabel} · {c.when}</span></div></div><span className="btn3 xs" {...go(() => acceptAll(c.id), busy || blocked)}>{t(AD.sgAcceptAll)}</span></div>
+    <div className="mw-row"><Av cls={`avM m${c.self ? " self" : ""}`} t={c.initial} seed={c.self ? selfSeed : null} /><div className="m"><b>{c.who} <span>{c.sub}</span></b><div className="s"><span>{c.sourceLabel} · {c.when}</span></div></div><span className="btn3 xs" {...go(() => acceptAll(c.id), busy || blocked)}>{t(AD.sgAcceptAll)}</span></div>
     {c.rows.map((r) => <div key={r.id} className={`it${r.decision === "no" ? " no" : ""}`}><div className="hd"><b>{r.label}</b><span className="sp" />{yn(c, r, "seg3 xs")}</div><div className="nv">{r.next}</div><div className="ov">{t(AD.sgBefore, { v: r.old === t(AD.sgNoneP) || r.old === "—" ? t(AD.sgNone) : r.old })}</div></div>)}
     {c.why ? <div className="mw-note"><I n="flag" /><span>{t(AD.sgBasis, { why: c.why })}</span></div> : null}
   </div>;
@@ -142,10 +144,10 @@ export function NsSuggestionsScreen({ fixture }: { fixture?: NsSuggestionsFixtur
     mobile = <>{headM}<div className="mw-p s">{line}</div></>;
   } else if (!views.length) {
     main = <>{headD}{msg(false)}<div className="nw2-grid"><div className="col"><div className="card nw2-empty"><div className="none2"><I n="refresh" /><b>{t(AD.sgEmpty)}</b>
-      <div className="nw3-smp">{SAMPLES.map(([n, c], k) => <div key={k}><span className="avM m">{t(n).trim()[0]}</span><div className="m"><b>{t(n)}</b><span>{t(c)}</span></div><span className="ptag ask">{t(AD.sgSample)}</span></div>)}</div>
+      <div className="nw3-smp">{SAMPLES.map(([n, c], k) => <div key={k}><Av cls="avM m" t={t(n).trim()[0]} /><div className="m"><b>{t(n)}</b><span>{t(c)}</span></div><span className="ptag ask">{t(AD.sgSample)}</span></div>)}</div>
       <span>{t(AD.sgEmptyNote)}</span>{emptyActsD}</div></div></div>{rail}</div></>;
     mobile = <>{headM}{msg(true)}<div className="card mw-list mw-empty"><span className="mw-ic"><I n="refresh" /></span><b>{t(AD.sgEmpty)}</b>
-      <div className="mw-smp" style={{ justifySelf: "stretch", textAlign: "left" }}>{SAMPLES.map(([n, c], k) => <div key={k} className="mw-row"><span className="avM m">{t(n).trim()[0]}</span><div className="m"><b>{t(n)}</b><div className="s"><span>{t(c)}</span></div></div><span className="r"><span className="ptag ask">{t(AD.sgSample)}</span></span></div>)}</div>
+      <div className="mw-smp" style={{ justifySelf: "stretch", textAlign: "left" }}>{SAMPLES.map(([n, c], k) => <div key={k} className="mw-row"><Av cls="avM m" t={t(n).trim()[0]} /><div className="m"><b>{t(n)}</b><div className="s"><span>{t(c)}</span></div></div><span className="r"><span className="ptag ask">{t(AD.sgSample)}</span></span></div>)}</div>
       <span>{t(AD.sgEmptyNote)}</span>
       <div className="mw-btns"><span className="btnS" {...go(() => setExtracting(true), fixture !== undefined)}><I n="note" />{t(AD.sgFromTextM)}</span><span className="btnP" {...go(scan)}><I n="scan" />{t(AD.scanCards)}</span></div></div></>;
   } else {

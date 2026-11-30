@@ -84,7 +84,7 @@ export function nsTaskRow(row: TaskRowView, clock: Clock): NsTaskRow {
     id: row.id, href: `/app/tasks/${encodeURIComponent(row.id)}`, title: row.title,
     kind: row.relationship ? NS_TASK_KIND.follow : NS_TASK_KIND.task,
     point: null,
-    rel: contact ? { kind: "person", initial: initials(contact.namePreview) || "·", tone: toneOf(contact.id), name: contact.namePreview } : { kind: "icon", icon: cat.icon, label: cat.label },
+    rel: contact ? { kind: "person", initial: initials(contact.namePreview) || "·", tone: toneOf(contact.id), name: contact.namePreview, seed: contact.id } : { kind: "icon", icon: cat.icon, label: cat.label },
     due: !day ? "—" : day === clock.today ? DUE_TODAY : md(day),
     overdue: Boolean(day && day < clock.today),
   };

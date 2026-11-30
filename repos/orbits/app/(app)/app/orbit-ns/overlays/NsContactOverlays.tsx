@@ -20,7 +20,7 @@ import type { OrbitLanguage } from "../../../../../shared/contract/language";
 import { useOrbitLanguage } from "../../orbit-language-context";
 import { useNetworkT, type DrawerContact } from "../../orbit-2026/network/ContactDrawer";
 import { networkApi } from "../../orbit-2026/network/network-api";
-import { NETWORK_CITY_KEYS, tokyoMonthDay, type NetworkCityKey } from "../../orbit-2026/network/network-model";
+import { tokyoMonthDay } from "../../orbit-2026/network/network-model";
 import { I, useNsText, type NsMsg, type NsText } from "../ns-ui";
 import { J, NsDrawer, NsInput, NsMObj, NsMObjP, NsModal, NsObj, NsSelect, NsSheet, go, nsFullPage, off, type NsLayers } from "./ns-overlay";
 import { OX } from "./overlay-copy";
@@ -147,7 +147,7 @@ export function useNsContactOverlays(input: {
         : <div key={k ?? label} className={`opt cb${on ? " on" : ""}`} {...(toggle ? { role: "checkbox", "aria-checked": on, tabIndex: 0, onClick: toggle } : {})}><i>{on ? <I n="check" /> : null}</i>{label}{value ? <span>{value}</span> : null}</div>;
       const rows = [row(t(OX.shareName), true, null, t(OX.shareAlways), "name"), ...SHARE_KEYS.map((k) => { const on = shareKeys.includes(k); return row(nt(`shareKey_${k}` as "shareKey_email"), on, () => setShareKeys((cur) => (on ? cur.filter((x) => x !== k) : [...cur, k])), undefined, k); })];
       return sheetOrModal({ title: t(OX.shareTitle), sub: t(OX.shareSub), size: "s", note: t(OX.shareNote), onOk: () => void saveShare(),
-        body: <><NsObj initial={person.initial} name={person.name} sub={linkedSub} />{rows}</>, mBody: <><NsMObj initial={person.initial} name={person.name} sub={linkedSub} /><div>{rows}</div></>,
+        body: <><NsObj initial={person.initial} seed={person.id} name={person.name} sub={linkedSub} />{rows}</>, mBody: <><NsMObj initial={person.initial} seed={person.id} name={person.name} sub={linkedSub} /><div>{rows}</div></>,
         ok: <span className="btn3 p" style={off(busy)} {...go(() => void saveShare(), busy)}>{t(OX.save)}</span>, okM: <span className="btnP" style={off(busy)} {...go(() => void saveShare(), busy)}>{t(OX.save)}</span> });
     }
     if (open === "unlink") {
@@ -156,15 +156,15 @@ export function useNsContactOverlays(input: {
         ? <div className={`mw-pick${keep ? " on" : ""}`} role="checkbox" aria-checked={keep} tabIndex={0} onClick={() => setKeep(!keep)}><span className={`opt cb${keep ? " on" : ""}`}><i>{keep ? <I n="check" /> : null}</i></span><div className="m"><span>{nt("unlinkKeep")}</span></div><span /></div>
         : <div className={`opt cb${keep ? " on" : ""}`} role="checkbox" aria-checked={keep} tabIndex={0} onClick={() => setKeep(!keep)}><i>{keep ? <I n="check" /> : null}</i>{nt("unlinkKeep")}</div>;
       return sheetOrModal({ title: t(OX.unlinkTitle), size: "", onOk: () => void unlink(),
-        body: <><NsObj initial={person.initial} name={person.name} sub={linkedSub} right={<span className="nw2-s">{ia}</span>} /><div className="nw2-tips">{tips.map((x, k) => <div key={k} className="nw2-tip"><i>{k + 1}</i><span style={{ margin: "3px 0 0" }}>{x}</span></div>)}</div>{keepRow}</>,
-        mBody: <><NsMObj initial={person.initial} name={person.name} sub={linkedSub} right={ia} /><div className="mw-ul n">{tips.map((x, k) => <div key={k}><i>{k + 1}</i><div>{x}</div></div>)}</div>{keepRow}</>,
+        body: <><NsObj initial={person.initial} seed={person.id} name={person.name} sub={linkedSub} right={<span className="nw2-s">{ia}</span>} /><div className="nw2-tips">{tips.map((x, k) => <div key={k} className="nw2-tip"><i>{k + 1}</i><span style={{ margin: "3px 0 0" }}>{x}</span></div>)}</div>{keepRow}</>,
+        mBody: <><NsMObj initial={person.initial} seed={person.id} name={person.name} sub={linkedSub} right={ia} /><div className="mw-ul n">{tips.map((x, k) => <div key={k}><i>{k + 1}</i><div>{x}</div></div>)}</div>{keepRow}</>,
         ok: <span className="btn3 p dng" style={off(busy)} {...go(() => void unlink(), busy)}>{nt("unlinkConfirm")}</span>, okM: <span className="btnP" style={off(busy)} {...go(() => void unlink(), busy)}>{nt("unlinkConfirm")}</span> });
     }
     if (open === "delete") {
       const text = nt("deleteBody", { interactions: person.interactions, memos: person.memos });
       return sheetOrModal({ title: t(OX.deleteTitle), size: "s", onOk: () => void remove(),
-        body: <><NsObj initial={person.initial} name={person.name} sub={person.orgShort} /><p className="nw2-p">{text}</p></>,
-        mBody: <><NsMObj initial={person.initial} name={person.name} sub={person.orgShort} /><p className="mw-p">{text}</p></>,
+        body: <><NsObj initial={person.initial} seed={person.id} name={person.name} sub={person.orgShort} /><p className="nw2-p">{text}</p></>,
+        mBody: <><NsMObj initial={person.initial} seed={person.id} name={person.name} sub={person.orgShort} /><p className="mw-p">{text}</p></>,
         ok: <span className="btn3 p dng" style={off(busy)} {...go(() => void remove(), busy)}>{nt("deleteConfirm")}</span>, okM: <span className="btnP" style={off(busy)} {...go(() => void remove(), busy)}>{nt("deleteConfirm")}</span> });
     }
     if (open !== "edit" || !contact || !d) return {};
@@ -200,8 +200,6 @@ export function useNsContactOverlays(input: {
       <optgroup label={t(OX.seniority)}><option value="s:">{t(OX.unset)}</option>{GROUPS.map(([lv, key]) => <option key={lv} value={`s:${lv}`}>{nt(key)}</option>)}{d.seniorityLevel && !GROUPS.some(([lv]) => lv === d.seniorityLevel) && (SENIORITY_LEVELS as readonly string[]).includes(d.seniorityLevel) ? <option value={`s:${d.seniorityLevel}`}>{d.seniorityLevel}</option> : null}</optgroup>
     </NsSelect>;
     const stage = <NsSelect text={nt(d.status === "nurture" ? "stageNurture" : "stageActive")} value={d.status} label={t(OX.stage)} disabled={busy} onChange={(v) => set({ status: v })}><option value="active">{nt("stageActive")}</option><option value="nurture">{nt("stageNurture")}</option></NsSelect>;
-    const cityName = (city: string) => ((NETWORK_CITY_KEYS as readonly string[]).includes(city) ? nt(`city${city}` as `city${NetworkCityKey}`) : city);
-    const region = <NsSelect text={d.city ? cityName(d.city) : t(OX.unset)} placeholder={!d.city} value={d.city} label={t(OX.region)} disabled={busy} onChange={(v) => set({ city: v })}><option value="">{t(OX.unset)}</option>{NETWORK_CITY_KEYS.map((k) => <option key={k} value={k}>{cityName(k)}</option>)}{d.city && !(NETWORK_CITY_KEYS as readonly string[]).includes(d.city) ? <option value={d.city}>{d.city}</option> : null}</NsSelect>;
     const metValue = fixture?.metText ?? meetingNoteValue(contact.cardNotes ?? null);
     // 出会った場所：没有编辑接口（加人时记下），只读显示。
     const met = metValue ? field(OX.met, srcOf("met"), <div className="inp">{metValue}</div>) : null;
@@ -222,14 +220,14 @@ export function useNsContactOverlays(input: {
       const sh = (title: NsText, desc?: NsText | null) => <div className="nw3-sh"><b>{t(title)}</b>{desc ? <span>{t(desc)}</span> : null}</div>;
       const body = (
         <>
-          <NsObj initial={person.initial} name={d.displayName || person.name} sub={objSub} />
+          <NsObj initial={person.initial} seed={person.id} name={d.displayName || person.name} sub={objSub} />
           {banner}
           {sh(OX.secBasic, connection ? OX.secBasicSelf : null)}
           {text("displayName", OX.name)}
           <div className="frow">{text("organization", OX.company)}{text("role", OX.role)}</div>
           {sh(OX.secClass, OX.secClassWhy)}
           {field(OX.industrySeniority, fixture ? srcOf("industry") : null, indSelect, seniorityHint)}
-          <div className="frow"><div className="fld"><label>{t(OX.stage)}</label>{stage}</div>{field(OX.region, srcOf("region"), region)}</div>
+          <div className="fld"><label>{t(OX.stage)}</label>{stage}</div>
           {met}
           {sh(OX.secContact, OX.secContactWhy)}
           <div className="frow">{text("email", OX.email, "email")}{text("phone", OX.phone, "tel")}</div>
@@ -243,10 +241,10 @@ export function useNsContactOverlays(input: {
     const sec = (title: NsText, desc: NsText | null, inner: ReactNode) => <div className="card"><div className="mw-form"><div className="mw-fsec"><b>{t(title)}</b>{desc ? <span>{t(desc)}</span> : null}</div>{inner}</div></div>;
     const mBody = (
       <>
-        <NsMObjP initial={person.initial} name={d.displayName || person.name} sub={objSub} />
+        <NsMObjP initial={person.initial} seed={person.id} name={d.displayName || person.name} sub={objSub} />
         {banner}
         {sec(OX.secBasic, connection ? OX.secBasicSelf : null, <>{text("displayName", OX.name)}{text("organization", OX.company)}{text("role", OX.role)}</>)}
-        {sec(OX.secClass, OX.secClassWhy, <>{field(OX.industrySeniority, fixture ? srcOf("industry") : null, indSelect, seniorityHint)}<div className="frow"><div className="fld"><label>{t(OX.stage)}</label>{stage}</div>{field(OX.region, srcOf("region"), region)}</div>{met}</>)}
+        {sec(OX.secClass, OX.secClassWhy, <>{field(OX.industrySeniority, fixture ? srcOf("industry") : null, indSelect, seniorityHint)}<div className="fld"><label>{t(OX.stage)}</label>{stage}</div>{met}</>)}
         {sec(OX.secContact, OX.secContactWhy, <>{text("email", OX.email, "email")}{text("phone", OX.phone, "tel")}</>)}
         {sec(OX.secTags, null, <div className="mw-choice">{tags}</div>)}
         <div className="mw-btns">{delRow("btnS")}</div>

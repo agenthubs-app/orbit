@@ -13,6 +13,7 @@ import { useDismiss, usePlace } from "../network/NsNetworkFilters";
 import { NsShell } from "../NsShell";
 import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../ns-ui";
 import type { NsAtt, NsAttItem, NsBtn, NsConvRow, NsIOrbitVM, NsPart, NsRich, NsTurn } from "./iorbit-vm";
+import { Av } from "../ns-avatar";
 
 type T = NsTextFn;
 
@@ -156,7 +157,7 @@ function AttItem({ it, t }: { it: NsAttItem; t: T }) {
   return (
     <>
       <div className={`ati${it.go ? " go" : ""}`} {...(it.go ? go(it.go) : {})} data-orbit-answer-card={it.key}>
-        {it.initial ? <span className="avM xs">{it.initial}</span> : null}
+        {it.initial ? <Av cls="avM xs" t={it.initial} /> : null}
         <div className="tx"><b>{it.title}</b>{it.meta ? <span>{it.meta}</span> : null}</div>
         {it.add ? <Btn b={it.add} t={t} /> : null}
         {it.mark && !it.status ? <span className={`mk2 ${it.mark.kind}`}><I n={it.mark.icon} />{t(it.mark.label)}</span> : null}

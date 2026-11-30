@@ -10,7 +10,7 @@ export function nsNetworkDesignFixture(): NsNetworkVM {
   return {
     total: 5,
     addedThisMonth: 2,
-    addedPeople: [{ initial: "伊", tone: "mc4", name: "伊藤 直子" }, { initial: "松", tone: "mc2", name: "松井 遥" }],
+    addedPeople: [{ id: "a1", initial: "伊", tone: "mc4", name: "伊藤 直子" }, { id: "a2", initial: "松", tone: "mc2", name: "松井 遥" }],
     addedOthers: 0,
     tabs: { all: 5, goal: 2, follow: 1 },
     many: false,

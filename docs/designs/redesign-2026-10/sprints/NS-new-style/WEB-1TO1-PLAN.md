@@ -29,6 +29,9 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 - **< 1024 = 手机稿**（`.m3.mw`，内容最宽 640 居中，底部胶囊 5 个主页签，顶栏不吸顶不加底色）；**≥ 1024 = 电脑稿**（左 84 图标栏 `.side3` + 主区 `.main3`）。现在产品是 768，统一改到 1024（SPEC 6.y）。
 - 新外壳 `NsShell`（替代 `Orbit2026Shell` 的视觉部分，保留它的行为：路由判定、受信箱未读、⌘K、读写监听、注销清理）。
 
+- **外壳 G（2026-11-30，设计稿 b3f3385b6 + 519f488f1 深色细线纯黑 + a43faf9c0 深色主色三分，SPEC §7.1–7.10）**：样式全在 kit（sync 照拷，含 `html body …` 选择器——sync 脚本把作用域插在 body 之后，特异度不变）；DOM 只有三处变化：① Logo = `.lg.g` + 白色轨道 SVG（`kit/avatars.generated.ts` 的 `NS_LOGO_GLYPH`，sync 从 ns.js 的 GLYPH 生成）；② 头像 = `orbit-ns/ns-avatar.tsx` 的 `<Av>`（输出设计稿 ns.js 换完后的 DOM：`… hum` + title + 人像 SVG；8 张人像模板同样由 sync 从 ns.js 的 `human()` 生成）；③ 人脈页头 ctx 去掉「今月追加」。产品画面最宽 1440（`frame.css`）：更宽时画框居中，浅色两侧 #E6E2DA + 细边淡投影，深色两侧纯黑 + 1px 细线。
+- **头像怎么挑**：联系人按联系人 ID、本人按 `user:<用户 ID>`、主办者按 `user:<organizerId>`、受信箱按会话 ID 固定挑一张（`fnv("id:"+seed)`）；没有 ID 的（AI 卡里的名字、示例行）按设计稿规则（首字 + 底色类）。本机设计稿示例数据模式（非生产、`ORBIT_REDESIGN_MOCK` 含任一 `ns-*`）layout 的 `NsAvatarMode` 让全部头像按设计稿规则，像素门禁逐个对上。用户自己选的「プロフィール画像」要新字段（§11 头像字段方案）。
+
 ## 3. 每页的切换流程
 1. 新页面写在 `orbit-ns/<页>/`，挂在开关后面：`ORBIT_NS=<页键>`（服务端环境变量；本地默认关）。没接好真实数据前只在本机演示数据下开（`ORBIT_REDESIGN_MOCK=ns-<页键>`，非生产），绝不给真实用户看示例数据。
 2. 新页面接现有数据 → 像素门禁全过（演示数据 = 设计稿示例数据）→ 真实账号走查（浅 / 深、390 / 834 / 1024 / 1194 / 1440）→ Preview 给用户看。
@@ -211,7 +214,18 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
     - 名单不再等人脈分析接口：分析与邀请码单独读（分析接口冷启动很慢时名单先出）。
   - 仍未做：「表示 20 件」切换（只有 20）；連絡 / 招待コード 弹窗换新样式（NSW4）；人物ページ（P6）；286 人 / プランなし / 絞り込み 画板进门禁（演示数据只有 5 人一套）。
 
+### 11.x 头像字段方案（外壳 G「プロフィール画像」，2026-11-30；新功能，未实施，待用户定）
+- **现状**：本人资料存在 `orbit_records`（profile 实体，payload jsonb；`features/profile/storage/profile-actor-postgres-reader.ts` / `profile-live-record-provider.ts`），对外可见的部分在 payload 的 `publicProfile`（行业、bio、matchFields…）；`GET/PUT /api/profile` → `features/profile/live-service.ts` 组装 `ManualProfileContract`（`shared/contract/profile.ts`）。现在没有任何头像 / 照片字段。
+- **建议字段**：`publicProfile.avatar`（payload 内，**不需要数据库迁移**）：
+  `type ProfileAvatarContract = { kind: "portrait"; style: "m1"|"m2"|"m3"|"m4"|"f1"|"f2"|"f3"|"f4"; bg: 0|1|2|3|4|5|6|7 } | { kind: "photo"; url: string; updatedAt: string }`；
+  `ManualProfileContract.avatar?: ProfileAvatarContract | null`、`PublicProfileProjectionContract.avatar?`（他人看得到）。style / bg 就是 ns.js 的 AV_SET.id / AV_BG 下标（`kit/avatars.generated.ts`），不写性别。
+- **接口**：`PUT /api/profile` 收 `avatar`（`shared/api-schema/profile-account.ts` 加校验；只收枚举值，photo 第一期不做）；联系人列表 / 详情（`shared/contract/contact-card-page.ts` 等）对**已连上 Orbit 用户**的联系人加可选 `avatar`（从对方 publicProfile 读，权限同其它公开字段）；没注册的名片联系人继续按联系人 ID 固定随机。
+- **契约**：只加可选字段（App 读时宽容），更新契约快照 `.snapshot.json`；App 另会话跟。
+- **照片**：要上传（生产 Blob 是 private，需签名读取）与裁剪，建议第二期。
+- **界面**：设定 › プロフィール画像（设计稿 `new-style/shell-polish_2026-11-30/avatar-picker.html`）；选完 `<Av>` 优先用字段，没有字段再按 ID 挑。
+
 ## 9. 进度
+- 2026-11-30 深夜：外壳 G（米色底 / 浮起 / 墨色轨道 Logo / 大标题页头 / 人像头像）+ 深色细线纯黑 + 深色主色三分 + 「地域」清理，全部新风格页面跟上（kit 重新同步；sync 脚本补 `html body` 作用域与 Logo / 人像生成；人脈分析 構造小卡改两列、気づいたこと #2 换新句、編集 段階单独一行；门禁清单的临时 design-eval 删除）。门禁见本次汇报表（证据 `~/orbit-sprint-evidence/new-style/shell-g/`）。未提交。
 - 2026-11-30 深夜：P7 人物ページ（`/app/contacts/[id]`）新风格页完成（门禁 18/18，raw 0–0.0051，1 带归因 [data]；接真实数据，三语 / 四宽度 / 浅深走查无报错，交流を記録 在 qa 联系人上保存实测；未切换、未提交），详见 §10 P7。
 - 2026-11-30 深夜：P6 iOrbit（一级页 + 回答卡）新风格页完成（门禁 36/36，raw 0–0.0047，回答卡由产品映射函数画、11 种过门禁；接真实数据，三语 / 四宽度 / 浅深走查无报错，打开已有会话只读；未切换、未提交），详见 §10 P6。
 - 2026-11-30 深夜：P5 受信箱（メッセージ / 通知 一级页）新风格页完成（门禁 18/18，raw 0–0.0008，接真实数据，三语 / 四宽度 / 浅深走查无报错，读写用注入数据实测；未切换、未提交），详见 §10 P5。

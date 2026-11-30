@@ -61,6 +61,12 @@ export function nsDesignFixtureOn(key: NsPageKey, env: Record<string, string | u
   return mock.includes(`ns-${key}`) || mock.includes("all");
 }
 
+/** 本机门禁 / 预览开着任何一页的设计稿示例数据时，头像按设计稿规则挑人像（ns-avatar.tsx），与设计稿逐像素一致。生产永远 false。 */
+export function nsDesignAvatarsOn(env: Record<string, string | undefined> = process.env): boolean {
+  if (env.NODE_ENV === "production") return false;
+  return list(env.ORBIT_REDESIGN_MOCK).some((entry) => entry === "all" || entry.startsWith("ns-"));
+}
+
 export function nsEnabledPages(env: Record<string, string | undefined> = process.env): NsPageKey[] {
   const raw = list(env.ORBIT_NS);
   const keys = Object.keys(NS_PAGES) as NsPageKey[];

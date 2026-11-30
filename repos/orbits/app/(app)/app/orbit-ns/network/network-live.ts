@@ -260,7 +260,7 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
     return {
       total,
       addedThisMonth,
-      addedPeople: addedPeople.map((c) => ({ initial: initials(c.displayName), tone: toneOf(c.id), name: c.displayName })),
+      addedPeople: addedPeople.map((c) => ({ id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), name: c.displayName })),
       addedOthers: Math.max(0, addedThisMonth - Math.min(2, addedPeople.length)),
       tabs: { all: total, goal: summary.tabCounts?.goalRelated ?? 0, follow: summary.tabCounts?.needsFollowUp ?? 0 },
       people,

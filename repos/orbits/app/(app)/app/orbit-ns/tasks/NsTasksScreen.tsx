@@ -20,6 +20,7 @@ import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../ns-ui";
 import { useDismiss, usePlace } from "../network/NsNetworkFilters";
 import { NS_TASKS_PAGE_SIZE, nsTaskClock, nsTasksMatchCount, useNsTasksLive, type NsTasksLive } from "./tasks-live";
 import type { NsDecision, NsNextMove, NsTaskRow, NsTaskScope, NsTasksVM } from "./tasks-vm";
+import { Av } from "../ns-avatar";
 
 type T = NsTextFn;
 const RCOL = { "--rcol": "380px" } as CSSProperties;
@@ -258,7 +259,7 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
 
   const meta = (r: NsTaskRow) => {
     const tone = r.overdue ? "warn" : "";
-    const lead = r.rel.kind === "person" ? <span className={`avM ${r.rel.tone}`}>{r.rel.initial}</span> : <span className="lic"><I n={r.rel.icon} /></span>;
+    const lead = r.rel.kind === "person" ? <Av cls={`avM ${r.rel.tone}`} t={r.rel.initial} seed={r.rel.seed} /> : <span className="lic"><I n={r.rel.icon} /></span>;
     const label = r.rel.kind === "person" ? r.rel.name : t(r.rel.label);
     return <div className="tc mcell"><span className="ld">{lead}</span><span className="tx"><span className={`l1 ${tone}`}>{label}</span><em className={tone}>{t(r.due)}</em></span></div>;
   };

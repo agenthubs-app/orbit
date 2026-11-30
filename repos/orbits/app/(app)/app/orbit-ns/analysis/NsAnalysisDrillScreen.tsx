@@ -20,6 +20,7 @@ import { AX } from "./analysis-copy";
 import { analysisPerson, paging, readAnalysisPeople, useCursorPages } from "./analysis-live";
 import type { NsAnalysisDrillVM } from "./analysis-vm";
 import { MetaCell, PagerS } from "./NsAnalysisScreen";
+import { Av } from "../ns-avatar";
 
 const PAGE = 20;
 const SORT_TEXT: Record<NetworkAnalysisPeopleSort, NsText> = { goal: AX.sortGoal, recent: AX.sortTouch, name: AX.sortName };
@@ -109,7 +110,7 @@ export function NsAnalysisDrillScreen(props: NsAnalysisDrillProps) {
     <div className="nw2-grid">
       <div className="col"><div className="card listcard"><div className="nw2-dh"><span>{t(AX.colPerson)}</span><span>{t(AX.colRel)}</span><span>{t(AX.colLast)}</span></div>
         {vm.people.length ? vm.people.map((p, k) => (
-          <div key={p.id ?? k} className="nw2-dr" {...(p.id && !fixture ? go(() => openPerson(p.id)) : {})} style={p.id && !fixture ? { cursor: "pointer" } : undefined}><div className="nm"><span className="avM m">{p.initial}</span><div style={{ minWidth: 0 }}><b>{p.name}</b><div className="sub2">{p.tag ? <span className={`ptag ${p.tagKind}`}>{t(p.tag)}</span> : null}<span className="mm">{p.org}</span></div></div></div><span className="nw2-tl">{p.tier ? t(p.tier) : ""}</span>{p.touch ? <MetaCell icon={p.touch.icon} label={t(p.touch.how)} sub={t(p.touch.when)} /> : <span />}</div>
+          <div key={p.id ?? k} className="nw2-dr" {...(p.id && !fixture ? go(() => openPerson(p.id)) : {})} style={p.id && !fixture ? { cursor: "pointer" } : undefined}><div className="nm"><Av cls="avM m" t={p.initial} seed={p.id} /><div style={{ minWidth: 0 }}><b>{p.name}</b><div className="sub2">{p.tag ? <span className={`ptag ${p.tagKind}`}>{t(p.tag)}</span> : null}<span className="mm">{p.org}</span></div></div></div><span className="nw2-tl">{p.tier ? t(p.tier) : ""}</span>{p.touch ? <MetaCell icon={p.touch.icon} label={t(p.touch.how)} sub={t(p.touch.when)} /> : <span />}</div>
         )) : <p className="nw2-s">{t(AX.listEmpty)}</p>}
         <PagerS p={vm.paging} onPage={fixture ? undefined : live.goPage} t={t} /></div></div>
       <div className="col">
@@ -133,7 +134,7 @@ export function NsAnalysisDrillScreen(props: NsAnalysisDrillProps) {
     {vm.search ? <div className="mw-tool"><span className="lsrch"><I n="search" /><span>{t(vm.search)}</span></span><span className="ib3"><I n="sliders" /></span></div> : null}
     <div className="card mw-list" style={{ paddingTop: 6, paddingBottom: 10 }}>
       {mobileRows.length ? mobileRows.map((p, k) => (
-        <div key={p.id ?? k} className="mw-row" {...(p.id && !fixture ? go(() => openPerson(p.id)) : {})}><span className="avM m">{p.initial}</span><div className="m"><b>{p.name} <span>{p.org}</span></b><div className="s">{p.tag ? <span className={`ptag ${p.tagKind}`}>{t(p.tag)}</span> : null}<span>{p.tier ? t(p.tier) : ""}</span></div></div><span className="r"><b>{p.touch ? t(p.touch.when) : ""}</b><span>{p.touch ? t(p.touch.how) : ""}</span></span></div>
+        <div key={p.id ?? k} className="mw-row" {...(p.id && !fixture ? go(() => openPerson(p.id)) : {})}><Av cls="avM m" t={p.initial} seed={p.id} /><div className="m"><b>{p.name} <span>{p.org}</span></b><div className="s">{p.tag ? <span className={`ptag ${p.tagKind}`}>{t(p.tag)}</span> : null}<span>{p.tier ? t(p.tier) : ""}</span></div></div><span className="r"><b>{p.touch ? t(p.touch.when) : ""}</b><span>{p.touch ? t(p.touch.how) : ""}</span></span></div>
       )) : <p className="mw-p s">{t(AX.listEmpty)}</p>}
       {fixture || live.hasMore ? <MoreSkeleton onVisible={fixture ? () => undefined : live.more} /> : null}
       {!fixture && !live.hasMore && vm.paging.total > mobileRows.length ? <div className="mw-more"><span><b className="num">{mobileRows.length}</b>{t(OF_PEOPLE, { n: vm.paging.total })}</span></div> : null}

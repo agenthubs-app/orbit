@@ -24,6 +24,7 @@ import { useDismiss, usePlace } from "../network/NsNetworkFilters";
 import { NS_EVENTS_DEFAULT_QUERY, nsEventsMatchCount, useNsEventsLive } from "./events-live";
 import { NS_AREA_LABEL, NS_FORMAT_LABEL, NS_PERIOD_LABEL, NS_THEME_LABEL } from "./events-copy";
 import type { NsEventCard, NsEventsVM } from "./events-vm";
+import { Av } from "../ns-avatar";
 
 type T = NsTextFn;
 /** 条件选项（顺序 = 设计稿 / 旧 探す）；文字 = events-copy.ts。 */
@@ -220,7 +221,7 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
           </div>
           {vm.follows.length ? <div className="card">
             <div className="ch"><b>{t({ ja: "フォロー中の主催", zh: "关注的主办方", en: "Hosts you follow" })}</b><span className="sp" />{live ? null : <a>{t({ ja: "すべて見る", zh: "查看全部", en: "See all" })}<I n="right" /></a>}</div>
-            {vm.follows.map((o) => <div key={o.key} className="hostf" {...(o.href ? go(nav(o.href)) : {})}><span className={`avM ${o.tone}`}>{o.initial}</span><div className="m"><b>{o.name}</b><span>{o.sub}</span></div></div>)}
+            {vm.follows.map((o) => <div key={o.key} className="hostf" {...(o.href ? go(nav(o.href)) : {})}><Av cls={`avM ${o.tone}`} t={o.initial} seed={`user:${o.key}`} /><div className="m"><b>{o.name}</b><span>{o.sub}</span></div></div>)}
           </div> : null}
         </div>
       </div>
@@ -231,7 +232,7 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
 
   const fresh = vm.follows.length === 0;
   const followRow = (key: string, initial: string, name: string, sub: string, href: string | null) => (
-    <div key={key} className="mw-row" {...(href ? go(nav(href)) : {})}><span className="avM m">{initial}</span><div className="m"><b>{name}</b><div className="s"><span>{sub}</span></div></div><span className="r"><I n="right" /></span></div>
+    <div key={key} className="mw-row" {...(href ? go(nav(href)) : {})}><Av cls="avM m" t={initial} /><div className="m"><b>{name}</b><div className="s"><span>{sub}</span></div></div><span className="r"><I n="right" /></span></div>
   );
   const cnt = conditionCount(query);
   const mobile = (

@@ -208,14 +208,14 @@ export function useNsManualSession({ onSaved, onClose }: { onSaved: (contactId: 
           return [<span key={`${f}k`} className="k">{t(LABEL[f])}</span>, a ? <span key={`${f}a`}>{a}</span> : <span key={`${f}a`} className="mt">—</span>, b ? <span key={`${f}b`} className="df">{b}<em>{t(AD.fills)}</em></span> : <span key={`${f}b`} className="mt">—</span>];
         });
         return { desktop: <NsModal title={t(AD.mergeTitle)} sub={t(AD.mergeSub)} onClose={back} busy={saving} foot={<><span className="sp" /><span className="btn3" {...go(back, saving)}>{t(AD.mergeStop)}</span><span className="btn3 p" {...go(() => void save(), saving)} style={off(saving)}>{t(AD.mergeSave)}</span></>}>
-          <NsObj initial={mergeTarget.displayName.trim()[0] ?? "?"} name={mergeTarget.displayName} sub={sub} right={count ? <span className="nw2-s">{t(AD.interactions, { n: count })}</span> : undefined} />
+          <NsObj initial={mergeTarget.displayName.trim()[0] ?? "?"} seed={mergeTarget.contactId} name={mergeTarget.displayName} sub={sub} right={count ? <span className="nw2-s">{t(AD.interactions, { n: count })}</span> : undefined} />
           {rows.length ? <div className="nw2-cmp"><span className="hd">{t(AD.field)}</span><span className="hd">{t(AD.inNetwork)}</span><span className="hd">{t(AD.typing)}</span>{cells}</div> : null}
           <p className="nw2-s">{t(rows.length ? AD.mergeNote : AD.mergeNoDiff)}</p>{err}
         </NsModal> };
       }
       const groups = rows.filter((f) => (mergeTarget[f] ?? "").trim() && form[f].trim());
       return { mobileOverlay: <NsSheet title={t(AD.mergeTitle)} sub={t(AD.mergeSub)} onClose={back} busy={saving} btns={<><span className="btnS" {...go(back, saving)}>{t(AD.mergeStop)}</span><span className="btnP" {...go(() => void save(), saving)} style={off(saving)}>{t(AD.mergeSave)}</span></>}>
-        <NsMObj initial={mergeTarget.displayName.trim()[0] ?? "?"} name={mergeTarget.displayName} sub={sub} right={count ? t(AD.interactions, { n: count }) : undefined} />
+        <NsMObj initial={mergeTarget.displayName.trim()[0] ?? "?"} seed={mergeTarget.contactId} name={mergeTarget.displayName} sub={sub} right={count ? t(AD.interactions, { n: count }) : undefined} />
         {groups.map((f) => { const ch = choices[f] ?? "incoming"; return <div key={f} className="mw-mg"><div className="mw-grp t">{t(LABEL[f])}</div>{([["existing", (mergeTarget[f] ?? "").trim(), AD.inNetwork], ["incoming", form[f].trim(), AD.typing]] as const).map(([k, v, src]) => <div key={k} className={`mw-pick${ch === k ? " on" : ""}`} {...go(() => choose(f, k))}><span className={`opt rd${ch === k ? " on" : ""}`}><i /></span><div className="m"><span>{v}</span></div><span className="v">{t(src)}</span></div>)}</div>; })}
         <div className="mw-note fill"><I n="plus" /><span>{fill ? t(AD.mergeFillM, { f: t(LABEL[fill]), v: form[fill].trim() }) : t(rows.length ? AD.mergeNote : AD.mergeNoDiff)}</span></div>
         {failure ? <p className="mw-p s" role="alert">{t(failure)}</p> : null}

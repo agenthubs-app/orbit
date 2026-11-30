@@ -23,7 +23,8 @@ import { OrbitThemeRuntime, OrbitThemeStyles } from "./orbit-theme";
 import { OrbitWebTiming } from "./orbit-web-timing";
 import { EmailVerificationNotice } from "./orbit-2026/email-verification/EmailVerificationNotice";
 import { Orbit2026Shell } from "./orbit-2026/shell/Orbit2026Shell";
-import { nsEnabledPages } from "./orbit-ns/ns-routes";
+import { NsAvatarMode } from "./orbit-ns/ns-avatar";
+import { nsDesignAvatarsOn, nsEnabledPages } from "./orbit-ns/ns-routes";
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const requestHeaders = await headers();
@@ -53,9 +54,12 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         <OrbitAskProvider>
           {/* R07 (RD-19)：所有已登录页面由新壳 Orbit2026Shell 统一挂导航（左栏、主标题区、右栏、⌘K）；
               页面不再自己挂顶栏。壳自己按路由决定是否出现（公开页、登录页、管理台不出现）。 */}
-          <Orbit2026Shell language={language} signedIn={Boolean(session?.user)} currentBuildId={currentBuildId} nsPages={nsEnabledPages()}>
-            {children}
-          </Orbit2026Shell>
+          {/* 新风格人像头像：本机设计稿示例数据模式下按设计稿规则挑（门禁逐像素一致）；其余按联系人 / 用户 ID。 */}
+          <NsAvatarMode design={nsDesignAvatarsOn()}>
+            <Orbit2026Shell language={language} signedIn={Boolean(session?.user)} currentBuildId={currentBuildId} nsPages={nsEnabledPages()}>
+              {children}
+            </Orbit2026Shell>
+          </NsAvatarMode>
           {/* 全站名片解析提醒：上传/识别在后台继续，完成后在任意页面弹出（新用户引导.dc.html 621–650）。 */}
           <CardBatchHost />
           {/* W0059：记下站内去联系人详情的一次性导航意图，详情关闭时据此后退回原页。 */}

@@ -3,7 +3,7 @@
 // 人脈分析（/app/contacts/dashboard）· 新风格 NSW4-B。DOM 与类名逐段照抄设计稿：
 //   电脑 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html 的 A1–A6（aHead / aTabs / bars / band3 / aiCard / tiers / need / cand …）
 //   手机 docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html 的 A1–A6（page / ATABS / CTX / hb / need / cd …）
-// 改结构前先改设计稿；样式全部来自 orbit-ns/kit（不在这里写样式）。「地域」卡 / 例文里的「地域」按用户 11-29 规则不画。
+// 改结构前先改设计稿；样式全部来自 orbit-ns/kit（不在这里写样式）。设计稿 11-30 起不画「地域」（構造小卡两列 = nw2-three + 两列内联，同稿）。
 import "../kit/ns-ext-network.css";
 import "../kit/ns-mobile-ext-mwn2.css";
 
@@ -27,6 +27,7 @@ import { J, NsSelect, NsSheet, go } from "../overlays/ns-overlay";
 import { AX } from "./analysis-copy";
 import { TIER_TEXT, readAnalysisPeople, analysisPerson, useNsAnalysisLive, type NsAnalysisServerData } from "./analysis-live";
 import type { NsAnalysisBar, NsAnalysisOppCard, NsAnalysisPaging, NsAnalysisPerson, NsAnalysisTab, NsAnalysisTrend, NsAnalysisVM, NsTierKey } from "./analysis-vm";
+import { Av } from "../ns-avatar";
 
 const TABS: readonly [NsAnalysisTab, NsText][] = [["structure", AX.tabStructure], ["opportunities", AX.tabOpportunities], ["insight", AX.tabInsight]];
 const TIER_COLOR: Record<NsTierKey, string> = { core: "var(--acc)", active: "color-mix(in oklab,var(--acc) 62%,var(--card))", new: "var(--acc-2)", dormant: "var(--ink-4)" };
@@ -165,7 +166,7 @@ function AnalysisInner({ view, snapshot, evidenceNames, nowIso, initialTab, fixt
   if (vm.state === "locked" && vm.locked) {
     const l = vm.locked;
     const slots = Math.max(l.avatars.length + l.left, 10);
-    const slotRow = (cls: string) => <div className={cls}>{l.avatars.map((a, k) => <span key={k} className="avM">{a}</span>)}{Array.from({ length: Math.max(0, slots - l.avatars.length) }, (_, k) => <i key={`e${k}`} />)}</div>;
+    const slotRow = (cls: string) => <div className={cls}>{l.avatars.map((a, k) => <Av key={k} cls="avM" t={a} />)}{Array.from({ length: Math.max(0, slots - l.avatars.length) }, (_, k) => <i key={`e${k}`} />)}</div>;
     const ways: [string, NsText, NsText, () => void][] = [
       ["link", AX.linkedin, AX.linkedinBody, nav("/app/contacts/new/import?method=linkedin")],
       ["mobile", AX.vcard, AX.vcardBody, nav("/app/contacts/new/import?method=contacts")],
@@ -249,7 +250,7 @@ function AnalysisInner({ view, snapshot, evidenceNames, nowIso, initialTab, fixt
   ) : null;
   const industryD = <div className="card"><div className="ch"><b>{t(AX.industry)}</b><span className="sp" /><span>{t(vm.industry.hint)}</span></div><IndustryBars {...vm.industry} onPick={ref ? pickBar : openBar} t={t} /></div>;
   const industryM = <div className="card"><div className="ch"><b>{t(AX.industry)}</b><span className="sp" /><span>{t(hintM)}</span></div><Hb bars={vm.industry.bars} max={vm.industry.max} onPick={openBar} t={t} /></div>;
-  const dimsD = vm.seniority || vm.met ? <div className="nw2-two">
+  const dimsD = vm.seniority || vm.met ? <div className="nw2-three" style={{ gridTemplateColumns: "repeat(2,minmax(0,1fr))" }}>
     {vm.seniority ? <div className="card"><div className="ch"><b>{t(AX.seniority)}</b><span className="sp" /></div><SBars {...vm.seniority} onPick={openBar} t={t} /></div> : null}
     {vm.met ? <div className="card"><div className="ch"><b>{t(AX.met)}</b><span className="sp" /></div><SBars {...vm.met} onPick={openBar} t={t} /></div> : null}
   </div> : null;
@@ -292,10 +293,10 @@ function AnalysisInner({ view, snapshot, evidenceNames, nowIso, initialTab, fixt
 
   const railD = pick ? (
     <div className="card"><div className="ch"><b>{t(pick.bar.label)}</b><span>{t(N_PEOPLE, { n: pick.total })}</span><span className="sp" /><a {...go(() => openBar(pick.bar))}>{t(AX.seeAll)}<I n="right" /></a></div>
-      <div className="lbody nw2-h3">{(pick.people ?? []).map((p, k) => <div key={p.id ?? k} className="crow cmp" {...go(() => openPerson(p.id))}><div className="nm"><span className="avM">{p.initial}</span><div style={{ minWidth: 0 }}><b>{p.name}</b><div className="sub2">{p.tag ? <span className={`ptag ${p.tagKind}`}>{t(p.tag)}</span> : null}<span className="mm">{p.org}</span></div></div></div>{p.touch ? <MetaCell icon={p.touch.icon} label={t(p.touch.how)} sub={t(p.touch.when)} /> : <span />}</div>)}</div></div>
+      <div className="lbody nw2-h3">{(pick.people ?? []).map((p, k) => <div key={p.id ?? k} className="crow cmp" {...go(() => openPerson(p.id))}><div className="nm"><Av cls="avM" t={p.initial} seed={p.id} /><div style={{ minWidth: 0 }}><b>{p.name}</b><div className="sub2">{p.tag ? <span className={`ptag ${p.tagKind}`}>{t(p.tag)}</span> : null}<span className="mm">{p.org}</span></div></div></div>{p.touch ? <MetaCell icon={p.touch.icon} label={t(p.touch.how)} sub={t(p.touch.when)} /> : <span />}</div>)}</div></div>
   ) : (
     <div className="card"><div className="ch"><b>{t(AX.listName)}</b><span className="sp" /></div>
-      <div className="nw3-smp rl">{(vm.sample ?? []).map((r, k) => <div key={k}><span className="avM m">{r.initial}</span><div className="m"><b>{r.name}</b><span>{r.org}</span></div><span className="ptag ask">{t(AX.sample)}</span></div>)}</div><p className="nw2-s">{t(AX.listPick)}</p></div>
+      <div className="nw3-smp rl">{(vm.sample ?? []).map((r, k) => <div key={k}><Av cls="avM m" t={r.initial} /><div className="m"><b>{r.name}</b><span>{r.org}</span></div><span className="ptag ask">{t(AX.sample)}</span></div>)}</div><p className="nw2-s">{t(AX.listPick)}</p></div>
   );
 
   let desktopBody: ReactNode;
@@ -331,7 +332,7 @@ function AnalysisInner({ view, snapshot, evidenceNames, nowIso, initialTab, fixt
         {c.href ? <a {...go(nav(c.href))}>{t(AX.seeAll)}<I n="right" /></a> : null}</div>
         <p className="nw2-p">{rich(t(c.body))}</p>
         {c.sections.map((s, k) => <Fragment key={k}><div className="sect">{t(s.title)}</div>{s.rows.map((r, j) => (
-          <div key={j} className="nw2-cd"><span className="avM m">{r.person.initial}</span><div className="t"><b {...(r.person.id ? go(() => openPerson(r.person.id)) : {})}>{r.person.name}</b>{r.person.org ? <span className="mm">{r.person.org}</span> : null}{r.person.line ? <p>{t(r.person.line)}</p> : null}</div><div className="b">{btnD(r)}</div></div>
+          <div key={j} className="nw2-cd"><Av cls="avM m" t={r.person.initial} seed={r.person.id} /><div className="t"><b {...(r.person.id ? go(() => openPerson(r.person.id)) : {})}>{r.person.name}</b>{r.person.org ? <span className="mm">{r.person.org}</span> : null}{r.person.line ? <p>{t(r.person.line)}</p> : null}</div><div className="b">{btnD(r)}</div></div>
         ))}</Fragment>)}
         {c.basis ? why(c.basis) : null}</div>
     );
@@ -340,7 +341,7 @@ function AnalysisInner({ view, snapshot, evidenceNames, nowIso, initialTab, fixt
         <div className="mw-stack"><div className="mw-stack s"><div className="mw-big m"><b>{c.have ?? c.count ?? 0}</b><small>{c.want !== null ? t(SLASH_PEOPLE, { n: c.want }) : t(AX.peopleUnit)}</small></div>{c.want !== null ? <span className="mw-pips w">{Array.from({ length: c.want }, (_, j) => <i key={j} className={j < (c.have ?? 0) ? "on" : ""} />)}</span> : null}</div>
           <p className="mw-p">{rich(t(c.body))}</p></div>
         {c.sections.map((s, k) => <Fragment key={k}><div className="mw-grp">{t(s.title)}</div>{s.rows.map((r, j) => (
-          <div key={j} className="mw-row"><span className="avM m">{r.person.initial}</span><div className="m" {...(r.person.id ? go(() => openPerson(r.person.id)) : {})}><b>{r.person.name}{r.person.org ? <> <span>{r.person.org}</span></> : null}</b>{r.person.line ? <div className="s"><span>{t(r.person.line)}</span></div> : null}</div><span className="r">{btnM(r)}</span></div>
+          <div key={j} className="mw-row"><Av cls="avM m" t={r.person.initial} seed={r.person.id} /><div className="m" {...(r.person.id ? go(() => openPerson(r.person.id)) : {})}><b>{r.person.name}{r.person.org ? <> <span>{r.person.org}</span></> : null}</b>{r.person.line ? <div className="s"><span>{t(r.person.line)}</span></div> : null}</div><span className="r">{btnM(r)}</span></div>
         ))}</Fragment>)}
         {c.basis ? whyM(c.basis) : null}</div>
     );
@@ -351,10 +352,10 @@ function AnalysisInner({ view, snapshot, evidenceNames, nowIso, initialTab, fixt
     const dm = o.dormant;
     const draft = (p: NsAnalysisPerson) => () => { if (!fixture && p.id) actions.reach(p.id, p.name); };
     const dormantD = dm ? <div className="card"><div className="ch"><b>{t(AX.dormantTitle)}</b><span>{t(N_PEOPLE, { n: dm.total })}</span><span className="sp" /></div>
-      {dm.people.map((p, k) => <div key={p.id ?? k} className="nw2-sl"><span className="avM xs">{p.initial}</span><div {...(p.id ? go(() => openPerson(p.id)) : {})}><b>{p.name}</b><span className={p.strong ? "bad" : ""}>{p.line ? t(p.line) : ""}</span></div><span className="btn3 xs" {...go(draft(p))}>{t(AX.draftShort)}</span></div>)}
+      {dm.people.map((p, k) => <div key={p.id ?? k} className="nw2-sl"><Av cls="avM xs" t={p.initial} seed={p.id} /><div {...(p.id ? go(() => openPerson(p.id)) : {})}><b>{p.name}</b><span className={p.strong ? "bad" : ""}>{p.line ? t(p.line) : ""}</span></div><span className="btn3 xs" {...go(draft(p))}>{t(AX.draftShort)}</span></div>)}
       <PagerS p={dm.paging} onPage={live.dormant.goPage} t={t} />{why(AX.dormantWhy)}</div> : null;
     const dormantM = dm ? <div className="card mw-list"><div className="ch"><b>{t(AX.dormantTitle)}</b><span className="cnt3">{dm.total}</span><span className="sp" /></div>
-      {dm.mobilePeople.map((p, k) => <div key={p.id ?? k} className="mw-row"><span className="avM m">{p.initial}</span><div className="m" {...(p.id ? go(() => openPerson(p.id)) : {})}><b>{p.name}</b><div className="s"><span style={p.strong ? { color: "var(--ink)", fontWeight: 600 } : undefined}>{p.line ? t(p.line) : ""}</span></div></div><span className="btn3 xs" {...go(draft(p))}>{t(AX.draftShort)}</span></div>)}
+      {dm.mobilePeople.map((p, k) => <div key={p.id ?? k} className="mw-row"><Av cls="avM m" t={p.initial} seed={p.id} /><div className="m" {...(p.id ? go(() => openPerson(p.id)) : {})}><b>{p.name}</b><div className="s"><span style={p.strong ? { color: "var(--ink)", fontWeight: 600 } : undefined}>{p.line ? t(p.line) : ""}</span></div></div><span className="btn3 xs" {...go(draft(p))}>{t(AX.draftShort)}</span></div>)}
       <div className="mw-stack"><div className="mw-more"><span><b className="num">{dm.mobilePeople.length}</b>{t(OF_PEOPLE, { n: dm.total })}</span>{live.dormant.hasMore || fixture ? <a {...go(live.dormant.more)}>{t(AX.seeAll)}<I n="right" /></a> : null}</div>{whyM(AX.dormantWhy)}</div></div> : null;
     const emptyD = !o.cards.length ? <div className="card"><p className="nw2-p">{t(AX.oppEmpty)}</p></div> : null;
     desktopBody = <div className="nw2-grid"><div className="col">{o.cards.map(cardD)}{emptyD}</div><div className="col">{todosD}{dormantD}</div></div>;
@@ -369,13 +370,13 @@ function AnalysisInner({ view, snapshot, evidenceNames, nowIso, initialTab, fixt
       <div className="ch"><b>{t(AX.perPerson)}</b><span>{t(AX.planPeople, { n: list.total })}</span><span className="sp" />{search(AX.searchNameCo)}{sortSel}</div>
       <div className="nw2-ih"><span>{t(AX.colPerson)}</span><span>{t(AX.colRole)}</span><span>{t(AX.colNext)}</span></div>
       {list.total === 0 && !list.people.length ? <p className="nw2-p">{t(AX.listEmpty)}</p> : null}
-      {list.people.map((p, k) => <div key={p.id ?? k} className="nw2-ir" {...(p.id ? go(() => openPerson(p.id)) : {})} style={p.id ? { cursor: "pointer" } : undefined}><div className="nm"><span className="avM m">{p.initial}</span><div style={{ minWidth: 0 }}><b>{p.name}</b><span className="mm">{[p.org, p.tier ? t(p.tier) : ""].filter(Boolean).join(" · ")}</span></div></div><p>{p.line ? t(p.line) : ""}</p><p className="nx">{p.next ? t(p.next) : ""}</p></div>)}
+      {list.people.map((p, k) => <div key={p.id ?? k} className="nw2-ir" {...(p.id ? go(() => openPerson(p.id)) : {})} style={p.id ? { cursor: "pointer" } : undefined}><div className="nm"><Av cls="avM m" t={p.initial} seed={p.id} /><div style={{ minWidth: 0 }}><b>{p.name}</b><span className="mm">{[p.org, p.tier ? t(p.tier) : ""].filter(Boolean).join(" · ")}</span></div></div><p>{p.line ? t(p.line) : ""}</p><p className="nx">{p.next ? t(p.next) : ""}</p></div>)}
       {list.people.length ? <PagerS p={list.paging} onPage={L.goPage} t={t} /> : null}
     </div> : null;
     const listM = list ? <>
       <div className="mw-tool">{search(AX.searchNameCo)}<span className="ib3" {...go(() => setSortSheet(true))} aria-label={t(AX.sortTitle)}><I n="sliders" /></span></div>
       <div className="card mw-list"><div className="ch"><b>{t(AX.perPerson)}</b><span className="sp" /><span>{t(AX.planPeople, { n: list.total })}</span></div>
-        {list.mobilePeople.map((p, k) => <div key={p.id ?? k} className="mw-row" {...go(() => openPerson(p.id))}><span className="avM m">{p.initial}</span><div className="m"><b>{p.name} <span>{[p.org, p.tier ? t(p.tier) : ""].filter(Boolean).join(" · ")}</span></b><div className="s"><span>{t(AX.nextPrefix, { s: p.next ? t(p.next) : "—" })}</span></div></div><span className="r"><I n="right" /></span></div>)}
+        {list.mobilePeople.map((p, k) => <div key={p.id ?? k} className="mw-row" {...go(() => openPerson(p.id))}><Av cls="avM m" t={p.initial} seed={p.id} /><div className="m"><b>{p.name} <span>{[p.org, p.tier ? t(p.tier) : ""].filter(Boolean).join(" · ")}</span></b><div className="s"><span>{t(AX.nextPrefix, { s: p.next ? t(p.next) : "—" })}</span></div></div><span className="r"><I n="right" /></span></div>)}
         {!list.mobilePeople.length ? <p className="mw-p s">{t(AX.listEmpty)}</p> : null}
         {list.mobilePeople.length ? <div className="mw-more"><span><b className="num">{list.mobilePeople.length}</b>{t(OF_PEOPLE, { n: list.total })}</span>{L.hasMore || fixture ? <a {...go(L.more)}>{t(AX.seeAll)}<I n="right" /></a> : null}</div> : null}
       </div></> : null;

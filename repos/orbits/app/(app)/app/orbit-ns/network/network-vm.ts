@@ -30,7 +30,7 @@ export interface NsNetworkVM {
   total: number;
   addedThisMonth: number;
   /** 今月追加：头像叠最多 3 个 + 名字（多于 2 人时「ほか N 人」） */
-  addedPeople: { initial: string; tone: NsAvatarTone; name: string }[];
+  addedPeople: { id: string; initial: string; tone: NsAvatarTone; name: string }[];
   addedOthers: number;
   tabs: { all: number; goal: number; follow: number };
   people: NsNetworkPerson[];

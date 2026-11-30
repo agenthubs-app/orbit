@@ -17,6 +17,7 @@ import { inviteSenderCopy as c } from "../../orbit-2026/copy/invite";
 import { createInviteCode, dismissInviteMerge, mergeInviteConnection, readCurrentInviteCode, readInviteHistory, readMyProfile, revokeInviteCode, updateCurrentInviteShare } from "../../orbit-2026/add/invite/invite-api";
 import { INVITE_KEY_COPY, inviteDate, inviteDefaultKeys, inviteFieldsFromProfile, inviteKeysWithValues, inviteLinkLabel, newInviteKey, orderedInviteKeys } from "../../orbit-2026/add/invite/invite-model";
 import { initials } from "../../orbit-2026/ui/Basics";
+import { useNsSelfSeed } from "../ns-avatar";
 import { I, NS_LIST_SEP, useNsText, type NsMsg } from "../ns-ui";
 import { J, NsModal, NsMObj, NsObj, go, nsCopy, nsFullPage, off, type NsLayers } from "./ns-overlay";
 import { OX } from "./overlay-copy";
@@ -44,6 +45,7 @@ export interface NsInviteSession { start: (fixture?: NsInviteFixture) => void; o
 
 export function useNsInviteSession(say: (m: NsMsg) => void): NsInviteSession {
   const t = useNsText();
+  const selfSeed = useNsSelfSeed();
   const language = useOrbitLanguage().language as OrbitLanguage;
   const [open, setOpen] = useState(false);
   const [fixture, setFixture] = useState<NsInviteFixture | null>(null);
@@ -162,7 +164,7 @@ export function useNsInviteSession(say: (m: NsMsg) => void): NsInviteSession {
             <div className="nw2-kv"><span>{t(OX.inviteUses)}</span><span>{t(OX.inviteLeft, { left, max: current.maxUses })}</span><span /></div>
           </div></div>
           <div className="nw2-sec"><div className="nw2-row"><span className="sect">{t(OX.inviteMine)}</span><span className="sp" />{editing ? editBtns("btn3 xs", "btn3 xs p") : <span className="btn3 xs" {...go(startEdit)}>{t(OX.inviteChange)}</span>}</div>
-            <NsObj initial={initials(meName) || "·"} name={meName} sub={meSub} self />
+            <NsObj initial={initials(meName) || "·"} name={meName} sub={meSub} self seed={selfSeed} />
             {editing ? <div className="nw2-chips">{editChips("nw2-chip")}</div>
               : <div className="nw2-pts"><span className="chipS">{t(c.keyName)}</span>{shown.map((k) => <span key={k} className="chipS">{t(INVITE_KEY_COPY[k])}</span>)}{offKeys.map((k) => <span key={k} className="chipS">{t(OX.inviteOff, { label: t(INVITE_KEY_COPY[k]) })}</span>)}</div>}
             {noticeLine}</div>
@@ -185,7 +187,7 @@ export function useNsInviteSession(say: (m: NsMsg) => void): NsInviteSession {
           <div className="mw-kv s"><span className="l">{t(OX.inviteExpires)}</span><div className="v">{t(OX.inviteUntil, { date: expires })}</div></div><div className="mw-kv s"><span className="l">{t(OX.inviteUses)}</span><div className="v">{t(OX.inviteLeft, { left, max: current.maxUses })}</div></div></div></div>
           <div className="mw-kv s"><span className="l">{t(OX.inviteLink)}</span><div className="v">{inviteLinkLabel(current.link)}</div><span className="btn3 xs" {...go(() => void copy(current.link, c.linkCopied))}>{t(OX.reachCopy)}</span></div></div>
         <div className="card"><div className="ch"><b>{t(OX.inviteMine)}</b><span className="sp" />{editing ? editBtns("btn3 xs", "btn3 xs p") : <span className="btn3 xs" {...go(startEdit)}>{t(OX.inviteChange)}</span>}</div>
-          <div className="mw-stack"><NsMObj initial={initials(meName) || "·"} name={meName} sub={meSub} self />
+          <div className="mw-stack"><NsMObj initial={initials(meName) || "·"} name={meName} sub={meSub} self seed={selfSeed} />
             {editing ? <div className="mw-choice">{editChips("mw-chip")}</div> : <p className="mw-p s">{t({ ja: "届く項目：{list}", zh: "会收到：{list}", en: "Shared: {list}" }, { list: items })}{offText}</p>}
             {noticeLine}</div></div>
         <div className="card"><div className="ch"><b>{t(OX.inviteDraft)}</b><span className="sp" />{segTone}</div>

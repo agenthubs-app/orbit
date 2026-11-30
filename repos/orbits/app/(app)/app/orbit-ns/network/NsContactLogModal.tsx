@@ -24,6 +24,7 @@ import { I, useNsText, type NsMsg } from "../ns-ui";
 import { NsModal, NsMObjP, NsObj, NsTextArea, go, nsFullPage, off, type NsLayers } from "../overlays/ns-overlay";
 import { OX } from "../overlays/overlay-copy";
 import { NS_EMPTY_FILTERS, nsNetworkQuery } from "./network-live";
+import { Av } from "../ns-avatar";
 
 const CHANNEL_KEY = { meeting: "logChannelMeeting", call: "logChannelCall", event: "logChannelEvent", other: "logChannelOther" } as const;
 const GROUP_KEY = { theirIndustry: "logGroupIndustry", theirOffering: "logGroupOffering", theirSeeking: "logGroupSeeking", myOffering: "logGroupOffering", mySeeking: "logGroupSeeking", myTopics: "logGroupTopics" } as const;
@@ -196,7 +197,7 @@ export function useNsContactLogSession(): NsLogSession {
       const right = target ? (changeable
         ? <>{target.last ? <span className="nw2-s">{d(target.last)}</span> : null}<span className="btn3 xs" {...go(() => setPicking(true))}>{d(OX.changePerson)}</span></>
         : target.last ? <span className="nw2-s">{d({ t: OX.logLast, p: { when: d(target.last) } })}</span> : null) : null;
-      const body = picking || !target ? <>{search}{(candidates ?? []).map((c) => <div key={c.id} className="nw3-obj" style={{ cursor: "pointer" }} {...go(() => choose(c))}><span className="avM m">{initials(c.name)}</span><div className="t"><b>{c.name}</b><span>{c.sub}</span></div></div>)}</> : (
+      const body = picking || !target ? <>{search}{(candidates ?? []).map((c) => <div key={c.id} className="nw3-obj" style={{ cursor: "pointer" }} {...go(() => choose(c))}><Av cls="avM m" t={initials(c.name)} seed={c.id} /><div className="t"><b>{c.name}</b><span>{c.sub}</span></div></div>)}</> : (
         <>
           <NsObj initial={initials(target.name)} name={target.name} sub={sub} right={right} />
           <div className="fld"><label>{t("logChannel")}</label><div>{seg}</div></div>
@@ -214,7 +215,7 @@ export function useNsContactLogSession(): NsLogSession {
     }
 
     const mBody = picking || !target ? (
-      <><div className="mw-tool">{search}</div><div className="card mw-list">{(candidates ?? []).map((c) => <div key={c.id} className="mw-row" {...go(() => choose(c))}><span className="avM m">{initials(c.name)}</span><div className="m"><b>{c.name}</b><div className="s"><span>{c.sub}</span></div></div><span className="r" /></div>)}</div></>
+      <><div className="mw-tool">{search}</div><div className="card mw-list">{(candidates ?? []).map((c) => <div key={c.id} className="mw-row" {...go(() => choose(c))}><Av cls="avM m" t={initials(c.name)} seed={c.id} /><div className="m"><b>{c.name}</b><div className="s"><span>{c.sub}</span></div></div><span className="r" /></div>)}</div></>
     ) : (
       <>
         <NsMObjP initial={initials(target.name)} name={target.name} sub={changeable && target.last ? [sub, d(target.last)].filter(Boolean).join(" · ") : sub}

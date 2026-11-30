@@ -1,5 +1,5 @@
 {
- "_note": "新风格 人を追加する（NSW4-C · network-detail 稿 D1–D11 / E1–E2）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-scan,ns-scanBatch,ns-add,ns-import,ns-importBatch,ns-suggestions,ns-network，非生产；shared/mock/ns-design/add.ts）。电脑稿浅 / 深是同一块画板的稿内切换（design-click theme2）。D4 design-eval = 用户 11-29 规则「不出现地域」施加到设计侧（王 明 一行「業界・地域を選んでください」→「業界を選んでください」，同手机稿）。D7 / D8 的底页 = 人脈（同 network-overlays 清单去掉设计稿没画的人脈分析一段）。",
+ "_note": "新风格 人を追加する（NSW4-C · network-detail 稿 D1–D11 / E1–E2）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-scan,ns-scanBatch,ns-add,ns-import,ns-importBatch,ns-suggestions,ns-network，非生产；shared/mock/ns-design/add.ts）。电脑稿浅 / 深是同一块画板的稿内切换（design-click theme2）。D7 / D8 的底页 = 人脈（同 network-overlays 清单去掉设计稿没画的人脈分析一段）。",
  "defaults": {
   "app-origin": "http://localhost:3051",
   "login": "qa@orbit.test",
@@ -159,8 +159,7 @@
    "themes": [
     "light"
    ],
-   "note": "名刺を確認 · 1 / 8（重複の可能性） · 电脑 · 浅色",
-   "design-eval": "f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・地域を選んでください')s.textContent='業界を選んでください';});"
+   "note": "名刺を確認 · 1 / 8（重複の可能性） · 电脑 · 浅色"
   },
   {
    "id": "W-NS-AD-04D",
@@ -172,8 +171,7 @@
     "dark"
    ],
    "note": "名刺を確認 · 1 / 8（重複の可能性） · 电脑 · 深色（稿内切换）",
-   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
-   "design-eval": "f.querySelectorAll('span').forEach((s)=>{if(s.textContent==='業界・地域を選んでください')s.textContent='業界を選んでください';});"
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
   },
   {
    "id": "W-NS-AD-M04L",

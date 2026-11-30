@@ -150,7 +150,7 @@ const NEXT_MOVE: NsText = { ja: "今日の一手", zh: "今日下一步", en: "N
 // ——— 今日やること：跟进（过期在前）→ 今日の一手。「決めること」属 Task 页，不进首页。———
 function homeTodo(data: TodoPageContract, now: Date): { total: number; rows: NsHomeTodo[] } {
   const todo = "/app/tasks?tab=todo";
-  const lead = (id: string | undefined, name: string | undefined, icon: string): NsHomeTodo["lead"] => (name ? { initial: initials(name), tone: toneOf(id ?? name) } : { icon });
+  const lead = (id: string | undefined, name: string | undefined, icon: string): NsHomeTodo["lead"] => (name ? { initial: initials(name), tone: toneOf(id ?? name), ...(id ? { seed: id } : {}) } : { icon });
   const follow = [...data.followups.items].sort((a, b) => Number(b.overdue) - Number(a.overdue)).map((item): NsHomeTodo => {
     const due = item.dueAt ? new Date(item.dueAt) : null;
     return { key: item.key, href: `${todo}&task=${encodeURIComponent(item.taskId)}`, title: item.titlePreview, tag: item.kind === "task" ? TAG_PROMISE : null, tagKind: "todo", memo: "",
