@@ -86,10 +86,10 @@ const expectedRoutes: readonly ExpectedRoute[] = [
     consumer: "LegacyOperationsRedirect → /events/[id]/operations?seg=report",
     kind: "redirect"
   },
-  { route: "/inbox", consumer: "RelationshipInboxScreen", kind: "screen" },
+  { route: "/inbox", consumer: "NsInboxScreen", kind: "screen" },
   {
     route: "/inbox/[id]",
-    consumer: "RelationshipInboxThreadScreen",
+    consumer: "NsInboxThreadScreen",
     kind: "screen"
   },
   { route: "/chat", consumer: "RelationshipChatScreen", kind: "screen" },
@@ -272,6 +272,8 @@ const integratedFeatureRoutes = [
   "/showcase/ns/task",
   "/showcase/ns/avatar",
   "/showcase/ns/contact",
+  "/showcase/ns/inbox",
+  "/showcase/ns/iorbit",
   "/profile/tags",
   "/task"
 ] as const;

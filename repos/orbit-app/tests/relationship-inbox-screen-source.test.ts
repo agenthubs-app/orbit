@@ -9,6 +9,9 @@ const screenSource = readFileSync(
   "utf8"
 );
 const detailRoutePath = join(repoRoot, "app", "inbox", "[id].tsx");
+// NS 受信箱（2026-11-30）：列表 / 对话整页的新界面；旧页只剩旧地址参数的流程（推送打开 / 新建会话）。
+const nsListSource = readFileSync(join(repoRoot, "src", "ns", "pages", "inbox", "NsInboxScreen.tsx"), "utf8");
+const nsThreadSource = readFileSync(join(repoRoot, "src", "ns", "pages", "inbox", "NsInboxThreadScreen.tsx"), "utf8");
 
 // Native route / HTTP boundary checks remain here. Feed filters, reading and
 // seeded compose behavior are exercised in relationship-inbox-interactions.test.ts.
@@ -44,13 +47,10 @@ test("notification delivery card binds themed styles locally", () => {
   assert.match(screenSource.slice(start, end), /const \{ styles \} = useStyles\(\)/u);
 });
 
-test("relationship inbox hands reply drafts to an opaque stable-contact IORBIT prefill", () => {
-  assert.match(screenSource, /retainedContactId\.current = page!\.conversation\.contactId/u);
-  assert.match(screenSource, /registerAiTemplatePrefill/u);
-  assert.match(screenSource, /inboxPolishTemplate\(\{ contactId, contactName: detail\.participantName, draft: body\.trim\(\) \}\)/u);
-  assert.match(screenSource, /pathname: "\/ai\/\[id\]", params: \{ id: "new", prefillIntent \}/u);
-  assert.match(screenSource, /label=\{locale\.t\("inbox\.polishDraft"\)\}/u);
-  assert.doesNotMatch(screenSource, /ORBIT_API_ENDPOINTS\.chatAssistRewrite|buildRelationshipRewriteRequest|relationshipRewriteToDraft/u);
+test("the NS thread keeps the iOrbit chosen version handoff but has no 润色 entry (新稿没有)", () => {
+  assert.match(nsThreadSource, /takeReplyPolish\(conversationId\)/u);
+  assert.doesNotMatch(nsThreadSource, /inboxPolishTemplate|registerAiTemplatePrefill/u);
+  assert.doesNotMatch(nsThreadSource, /ORBIT_API_ENDPOINTS\.chatAssistRewrite|buildRelationshipRewriteRequest|relationshipRewriteToDraft/u);
 });
 
 test("relationship inbox no longer calls the retired legacy chat privacy endpoints", () => {
@@ -105,21 +105,12 @@ test("relationship inbox opens an existing thread before composing from a contac
 
 test("relationship inbox opens threads on a dedicated detail route", () => {
   assert.ok(existsSync(detailRoutePath), "inbox detail route should exist");
-  assert.match(screenSource, /useRouter/u);
-  assert.match(
-    screenSource,
-    /router\.push\(`\/inbox\/\$\{encodeURIComponent\(conversationId\)\}` as Href\)/u
-  );
-  assert.match(screenSource, /export function RelationshipInboxThreadScreen/u);
-  assert.match(screenSource, /relationshipCommunicationConversationPath\(conversationId\)/u);
-
-  const listStart = screenSource.indexOf("function InboxContent");
-  const listEnd = screenSource.indexOf("function InboxSegmentedControl");
-  const listSource = screenSource.slice(listStart, listEnd);
-
-  assert.doesNotMatch(listSource, /detail=\{view\.selected\}/u);
-  assert.match(listSource, /onOpenConversation/u);
+  assert.match(readFileSync(detailRoutePath, "utf8"), /NsInboxThreadScreen/u);
+  assert.match(nsListSource, /router\.push\(`\/inbox\/\$\{encodeURIComponent\(id\)\}` as Href\)/u);
+  assert.match(nsThreadSource, /relationshipCommunicationConversationPath\(conversationId\)/u);
+  assert.doesNotMatch(screenSource, /export function RelationshipInboxThreadScreen/u);
 });
+
 
 test("relationship inbox keeps non-persisted created threads as local previews", () => {
   assert.match(screenSource, /createdThread/u);

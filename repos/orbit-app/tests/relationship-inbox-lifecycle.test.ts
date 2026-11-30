@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { nativeUiStubs } from "./helpers/native-ui-stubs";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright";
 
@@ -60,6 +61,9 @@ onSessionExpired(() => state.expiries++);
 window.fetch = (input, init) => { const url = new URL(String(input)); if (url.pathname.endsWith("/draft")) { const body = init.body ? JSON.parse(init.body) : null; state.draftRequests.push({ method: init.method, path: url.pathname, body }); if (init.method === "PUT" && state.draftPutStatus >= 400) return Promise.resolve(new Response(JSON.stringify({ success: false, error: { code: "SERVICE_UNAVAILABLE", message: "测试服务暂不可用" } }), { status: state.draftPutStatus, headers: { "content-type": "application/json" } })); const respond = () => { if (init.method === "PUT") state.savedDraft = body.body; return new Response(JSON.stringify({ success: true, data: { conversationId: state.conversationId, body: state.savedDraft, updatedAt: state.savedDraft ? "2026-09-27T00:00:00Z" : null } }), { status: 200, headers: { "content-type": "application/json" } }); }; if (init.method === "PUT" && state.holdDraftPuts) return new Promise(resolve => state.draftReplies.push(() => resolve(respond()))); if (init.method === "PUT") state.savedDraft = body.body; return Promise.resolve(new Response(JSON.stringify({ success: true, data: { conversationId: state.conversationId, body: state.savedDraft, updatedAt: state.savedDraft ? "2026-09-27T00:00:00Z" : null } }), { status: 200, headers: { "content-type": "application/json" } })); } if (url.pathname === "/api/inbox/delivery/preferences") return Promise.resolve(new Response(JSON.stringify({success:false,error:{code:"NOT_FOUND",message:"Feature unavailable"}}),{status:404,headers:{"content-type":"application/json"}})); const index = state.requests.length; state.requests.push({ method: init.method, path: url.pathname, search: url.search, origin: url.origin, body: init.body ? JSON.parse(init.body) : null, signal: init.signal }); const reply = new Promise(resolve => state.replies[index] = resolve); if (init.method === "GET" && !state.holdReads) queueMicrotask(() => state.reply(index)); return reply; };
 export const useFixture = () => { observe(); return state; };
 export const useIsFocused = () => { observe(); return state.focused; };
+export const useFocusEffect = () => {};
+// NS 受信箱：对方的名字 / 会社 / 人像来自自己人脈的本机副本（这里没有）。
+export const useLocalContacts = () => ({ available: false, rows: [], freshness: { readable: false } });
 export const AppState = { get currentState() { return state.appState; }, addEventListener(_event, fn) { nativeListeners.add(fn); return { remove() { nativeListeners.delete(fn); } }; } };
 export const useOrbitAuthSession = () => { observe(); return { ready: state.ready, signedIn: state.signedIn, accountId: state.actor || null, actorId: state.actor || null, user: state.actor ? { id: state.actor } : null, cookieHeader: state.cookieHeader }; };
 export const useOrbitApiBaseUrl = () => { observe(); return { ready: state.baseReady, baseUrl: state.baseUrl }; };
@@ -87,9 +91,9 @@ test.before(async () => {
     stdin: { contents: 'import React from "react"; import { createRoot } from "react-dom/client"; import Inbox from "./app/(app)/inbox"; import Thread from "./app/inbox/[id]"; import Notification from "./app/inbox/notifications/[id]"; import { useFixture } from "fixture"; function App() { const s = useFixture(); return s.mounted ? s.typedDetail ? <Notification /> : s.detail ? <Thread /> : <Inbox /> : null; } createRoot(document.getElementById("root")).render(window.initialFixture?.strict ? <React.StrictMode><App /></React.StrictMode> : <App />);', loader: "tsx", resolveDir: process.cwd() },
     bundle: true, write: false, format: "iife", jsx: "automatic", resolveExtensions: [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".jsx", ".js", ".json"],
     define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', "process.env": "{}", __DEV__: "false" },
-    plugins: [{ name: "inbox-lifecycle-boundaries", setup(plugin) {
+    plugins: [nativeUiStubs, { name: "inbox-lifecycle-boundaries", setup(plugin) {
       plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: "native", namespace: "inbox-lifecycle" }));
-      plugin.onResolve({ filter: /^(fixture|expo-router|expo-crypto|@expo\/vector-icons|react-native-safe-area-context)$|\/(AuthSessionProvider|ApiBaseUrlProvider|snapshot-store|app-performance|useLocalInbox|useLocalRelationshipMessages|useConversationContactNames)$/ }, () => ({ path: "fixture", namespace: "inbox-lifecycle" }));
+      plugin.onResolve({ filter: /^(fixture|expo-router|expo-crypto|@expo\/vector-icons|react-native-safe-area-context)$|\/(AuthSessionProvider|ApiBaseUrlProvider|snapshot-store|app-performance|useLocalInbox|useLocalRelationshipMessages|useConversationContactNames|useLocalContacts)$/ }, () => ({ path: "fixture", namespace: "inbox-lifecycle" }));
       plugin.onLoad({ filter: /.*/, namespace: "inbox-lifecycle" }, args => ({ contents: args.path === "native" ? `
 import React from "react"; import { Pressable as RealPressable, RefreshControl as RealRefreshControl } from "react-native-web"; export * from "react-native-web";
 export { AppState } from "fixture";
@@ -199,7 +203,7 @@ test("ordinary inbox refresh retains the in-progress preview and its draft", asy
 
 test("a retained inbox conversation callback cannot navigate after account change", async t => {
   const p = await open(t);
-  await p.evaluate(() => { const s = (window as any).fixture; s.oldOpen = Object.entries(s.presses).find(([name]) => name.startsWith("actor:one,"))?.[1]; });
+  await p.evaluate(() => { const s = (window as any).fixture; s.oldOpen = Object.entries(s.presses).find(([name]) => name.startsWith("actor:one"))?.[1]; });
   await update(p, { actor: "actor:two" });
   await p.evaluate(() => (window as any).fixture.oldOpen()); await settle(p);
   assert.deepEqual(await p.evaluate(() => (window as any).fixture.navigation), []);
@@ -217,16 +221,14 @@ test("a notification target change revokes the old delivery action and late expi
   assert.equal(await p.getByRole("button", { name: "查看建议", exact: true }).isEnabled(), true);
 });
 
-test("moving to another thread clears the previous local reply after an opaque IORBIT handoff", async t => {
+// NS 受信箱（2026-11-30）：对话整页没有「润色草稿」（新稿没有）；换会话时上一条的本地回复照旧清掉。
+test("moving to another thread clears the previous local reply", async t => {
   const p = await open(t, { detail: true });
-  await p.getByRole("textbox", { name: "回复正文", exact: true }).fill("旧会话回复");
-  await p.getByRole("button", { name: "润色草稿", exact: true }).click(); await settle(p);
-  const navigation = await p.evaluate(() => (window as any).fixture.navigation);
-  assert.equal(navigation[0].pathname, "/ai/[id]"); assert.match(navigation[0].params.prefillIntent, /^ai-prefill-/);
-  assert.doesNotMatch(JSON.stringify(navigation[0]), /旧会话回复|contact:one/);
+  await p.getByRole("textbox", { name: /^回复/ }).fill("旧会话回复");
+  assert.equal(await p.getByRole("button", { name: "润色草稿", exact: true }).count(), 0);
   assert.deepEqual(await writes(p), []);
   await update(p, { conversationId: "thread:two" });
-  assert.equal(await p.getByRole("textbox", { name: "回复正文", exact: true }).inputValue(), "");
+  assert.equal(await p.getByRole("textbox", { name: /^回复/ }).inputValue(), "");
   assert.equal(await p.evaluate(() => (window as any).fixture.expiries), 0);
 });
 
@@ -455,24 +457,19 @@ test("inbox foreground preserves an unsent composer and never replays an interru
   assert.equal(await p.getByRole("heading", { name: "草稿预览", exact: true }).count(), 1);
 });
 
-test("inbox foreground preserves reply input and does not replay an IORBIT handoff", async t => {
+test("inbox foreground preserves reply input across background / active", async t => {
   const p = await open(t, { detail: true });
-  await p.getByRole("textbox", { name: "回复正文", exact: true }).fill("离开前未发送的回复");
-  await p.getByRole("button", { name: "润色草稿", exact: true }).click(); await settle(p);
-  await p.evaluate(() => { const s = (window as any).fixture; s.oldAction = s.presses["润色草稿"]; s.emit("inactive"); }); await settle(p);
+  await p.getByRole("textbox", { name: /^回复/ }).fill("离开前未发送的回复");
+  await p.evaluate(() => (window as any).fixture.emit("inactive")); await settle(p);
   await p.evaluate(() => (window as any).fixture.emit("active")); await settle(p);
-  assert.equal(await p.getByRole("textbox", { name: "回复正文", exact: true }).inputValue(), "离开前未发送的回复");
-  assert.equal(await p.getByRole("button", { name: "润色草稿", exact: true }).isEnabled(), true);
-  await p.evaluate(() => (window as any).fixture.oldAction()); await settle(p);
+  assert.equal(await p.getByRole("textbox", { name: /^回复/ }).inputValue(), "离开前未发送的回复");
   assert.deepEqual(await writes(p), []);
-  assert.equal(await p.evaluate(() => (window as any).fixture.navigation.length), 1);
   assert.equal(await p.evaluate(() => (window as any).fixture.expiries), 0);
-  assert.equal(await p.getByRole("textbox", { name: "回复正文", exact: true }).inputValue(), "离开前未发送的回复");
 });
 
 test("inbox foreground rejects old conversation callbacks even after the next read succeeds", async t => {
   const p = await open(t);
-  await p.evaluate(() => { const s = (window as any).fixture; s.oldOpen = Object.entries(s.presses).find(([name]) => name.startsWith("actor:one,"))?.[1]; s.emit("background"); s.oldOpen(); }); await settle(p);
+  await p.evaluate(() => { const s = (window as any).fixture; s.oldOpen = Object.entries(s.presses).find(([name]) => name.startsWith("actor:one"))?.[1]; s.emit("background"); s.oldOpen(); }); await settle(p);
   assert.deepEqual(await p.evaluate(() => (window as any).fixture.navigation), []);
   await p.evaluate(() => (window as any).fixture.emit("active")); await settle(p);
   await p.evaluate(() => (window as any).fixture.oldOpen()); await settle(p);
@@ -494,7 +491,7 @@ test("inbox foreground invalidates a delivery action before a late 401 and rerea
 
 test("inbox foreground read failure keeps the reply draft recoverable without showing old messages", async t => {
   const p = await open(t, { detail: true });
-  await p.getByRole("textbox", { name: "回复正文", exact: true }).fill("读取失败也要保留的回复");
+  await p.getByRole("textbox", { name: /^回复/ }).fill("读取失败也要保留的回复");
   await p.evaluate(() => { const s = (window as any).fixture; s.holdReads = true; s.emit("background"); }); await settle(p);
   await p.evaluate(() => (window as any).fixture.emit("active")); await settle(p);
   await p.evaluate(() => { const s = (window as any).fixture; s.reply(s.requests.length - 1, 403); }); await settle(p);
@@ -502,16 +499,16 @@ test("inbox foreground read failure keeps the reply draft recoverable without sh
   assert.match(await p.locator("body").innerText(), /暂不可用/u);
   assert.deepEqual(await writes(p), []);
   await p.evaluate(() => { const s = (window as any).fixture; s.holdReads = false; s.refresh(); }); await settle(p);
-  assert.equal(await p.getByRole("textbox", { name: "回复正文", exact: true }).inputValue(), "读取失败也要保留的回复");
+  assert.equal(await p.getByRole("textbox", { name: /^回复/ }).inputValue(), "读取失败也要保留的回复");
   assert.match(await p.locator("body").innerText(), /已有消息/u);
 });
 
 test("inbox foreground preserves a dirty reply when remote message content changes", async t => {
   const p = await open(t, { detail: true, serverDraftReply: "原来的服务端草稿" });
-  await p.getByRole("textbox", { name: "回复正文", exact: true }).fill("本机还没提交的回复");
+  await p.getByRole("textbox", { name: /^回复/ }).fill("本机还没提交的回复");
   await p.evaluate(() => { const s = (window as any).fixture; s.emit("background"); s.serverDraftReply = "另一端更新了草稿"; }); await settle(p);
   await p.evaluate(() => (window as any).fixture.emit("active")); await settle(p);
-  assert.equal(await p.getByRole("textbox", { name: "回复正文", exact: true }).inputValue(), "本机还没提交的回复");
+  assert.equal(await p.getByRole("textbox", { name: /^回复/ }).inputValue(), "本机还没提交的回复");
   assert.deepEqual(await writes(p), []);
 });
 
@@ -519,19 +516,19 @@ test("real message refresh never invents a server-side reply draft", async t => 
   const p = await open(t, { detail: true, serverDraftReply: "原来的服务端草稿" });
   await p.evaluate(() => { const s = (window as any).fixture; s.emit("background"); s.serverDraftReply = "另一端更新了草稿"; }); await settle(p);
   await p.evaluate(() => (window as any).fixture.emit("active")); await settle(p);
-  assert.equal(await p.getByRole("textbox", { name: "回复正文", exact: true }).inputValue(), "");
+  assert.equal(await p.getByRole("textbox", { name: /^回复/ }).inputValue(), "");
   assert.match(await p.locator("body").innerText(), /另一端更新了草稿/u);
   assert.deepEqual(await writes(p), []);
 });
 
 test("inbox foreground clears the hidden draft when identity changes in the background", async t => {
   const p = await open(t, { detail: true });
-  await p.getByRole("textbox", { name: "回复正文", exact: true }).fill("原账号的回复");
+  await p.getByRole("textbox", { name: /^回复/ }).fill("原账号的回复");
   await p.evaluate(() => (window as any).fixture.emit("background")); await settle(p);
   await update(p, { actor: "actor:two" });
   assert.equal(await p.evaluate(() => (window as any).fixture.requests.length), 2);
   await p.evaluate(() => (window as any).fixture.emit("active")); await settle(p);
-  assert.equal(await p.getByRole("textbox", { name: "回复正文", exact: true }).inputValue(), "");
+  assert.equal(await p.getByRole("textbox", { name: /^回复/ }).inputValue(), "");
   assert.match(await p.locator("body").innerText(), /actor:two/u);
   assert.doesNotMatch(await p.locator("body").innerText(), /actor:one/u);
 });
@@ -539,7 +536,7 @@ test("inbox foreground clears the hidden draft when identity changes in the back
 // contact-reach U1 (2026-11-16, R42 SC-04): messages to an Orbit contact are really sent again (the 10-27 rule is gone).
 test("the real inbox thread sends the reply: one POST …/messages with a request id, a failure keeps the text, the retry reuses the id", async t => {
   const p = await open(t, { detail: true, allowPrivateAnalysis: false });
-  const input = p.getByRole("textbox", { name: "回复正文" });
+  const input = p.getByRole("textbox", { name: /^回复/ });
   await input.fill("从收件箱写的回复");
   const sends = () => p.evaluate(() => (window as any).fixture.requests.map((r: any, index: number) => ({ index, method: r.method, path: r.path, body: r.body })).filter((r: any) => r.method === "POST" && r.path.endsWith("/messages")));
   await p.getByRole("button", { name: "发送", exact: true }).click(); await settle(p);
@@ -549,9 +546,9 @@ test("the real inbox thread sends the reply: one POST …/messages with a reques
   assert.equal(first[0].body.qualificationVersion, "qualification:one");
   assert.ok(first[0].body.requestId, "an idempotency id goes with the send");
   await p.evaluate((index) => (window as any).fixture.reply(index, 503), first[0].index); await settle(p);
-  await p.getByText("没有发出去，内容已保留。", { exact: true }).waitFor();
+  await p.getByText("没有确认送达，内容已保留；重试不会重复发送。", { exact: true }).waitFor();
   assert.equal(await input.inputValue(), "从收件箱写的回复");
-  await p.getByRole("button", { name: "发送", exact: true }).click(); await settle(p);
+  await p.getByRole("button", { name: "重试发送", exact: true }).click(); await settle(p);
   const second = await sends();
   assert.equal(second.length, 2);
   assert.equal(second[1].body.requestId, first[0].body.requestId, "the same text retried keeps its request id");
@@ -559,7 +556,7 @@ test("the real inbox thread sends the reply: one POST …/messages with a reques
     s.reply(index, 201, { conversationId: id, qualificationVersion: "qualification:one", deliveryState: "delivered", message: { messageId: "message:new", conversationId: id, senderAccountId: s.actor, senderDisplayName: "当前用户", body: "从收件箱写的回复", sentAt: "2026-09-25T00:00:00Z", deliveryState: "delivered" } }); }, second[1].index);
   await settle(p); await settle(p);
   assert.equal(await input.inputValue(), "", "a matching receipt clears the box");
-  assert.equal(await p.getByText("没有发出去，内容已保留。", { exact: true }).count(), 0);
+  assert.equal(await p.getByText("没有确认送达，内容已保留；重试不会重复发送。", { exact: true }).count(), 0);
 });
 
 // contact-reach R42 SC-04: a message carrying a meeting shows its proposal card in the conversation; 选这个 accepts it.
@@ -568,21 +565,23 @@ test("a message with a meeting shows the proposal card under the bubble; 选这�
     proposals: [{ revision: 1, proposedBy: "other", createdAt: "2026-09-13T00:00:00Z", durationMinutes: 60, medium: { kind: "video", provider: "other", joinUrl: null }, note: "", timezone: "Asia/Tokyo",
       candidateTimes: [{ candidateId: "k1", startsAtUtc: "2099-11-18T01:00:00.000Z" }, { candidateId: "k2", startsAtUtc: "2099-11-19T05:00:00.000Z" }, { candidateId: "k3", startsAtUtc: "2099-11-20T07:00:00.000Z" }] }] };
   const p = await open(t, { detail: true, allowPrivateAnalysis: false, meeting });
-  const pick = p.getByRole("button", { name: "选这个 2", exact: true });
-  await pick.waitFor();
-  assert.equal(await p.getByRole("button", { name: /^选这个/ }).count(), 3);
-  await pick.click(); await settle(p);
+  // NS 对话整页（画板 2）：候选时间 = 选项 chip（radio），选一个再按「就定这个时间」。
+  const slots = p.getByRole("radio");
+  await slots.first().waitFor();
+  assert.equal(await slots.count(), 3);
+  await slots.nth(1).click(); await settle(p);
+  await p.getByRole("button", { name: "就定这个时间", exact: true }).click(); await settle(p);
   const command = await p.evaluate(() => { const s = (window as any).fixture; const index = s.requests.findIndex((r: any) => r.method === "POST" && r.path.endsWith("/commands")); s.reply(index); return s.requests[index]; });
   assert.equal(command.path, "/api/appointments/appt-1/commands");
   assert.deepEqual(command.body, { candidateId: "k2", command: "accept", expectedVersion: 2 });
-  await p.getByText("已确定", { exact: true }).waitFor();
+  await p.getByText(/^已确定/).first().waitFor();
 });
 
 // Sprint 0104: the participant's reply draft lives on the relationship conversation.
 test("a verified thread loads the saved reply draft and saves edits through the draft endpoint", async t => {
   const p = await open(t, { detail: true, savedDraft: "上次保存的回复" });
-  const input = p.getByRole("textbox", { name: "回复正文", exact: true });
-  await p.waitForFunction(() => (document.querySelector('[aria-label="回复正文"]') as HTMLTextAreaElement | null)?.value === "上次保存的回复");
+  const input = p.getByRole("textbox", { name: /^回复/ });
+  await p.waitForFunction(() => (document.querySelector('[aria-label^="回复"]') as HTMLTextAreaElement | null)?.value === "上次保存的回复");
   const reads = await p.evaluate(() => (window as any).fixture.draftRequests.filter((r: any) => r.method === "GET").map((r: any) => r.path));
   assert.deepEqual(reads, ["/api/relationship-communication/conversations/thread%3Aone/draft"]);
   await input.fill("改好的回复草稿");
@@ -595,8 +594,8 @@ test("a verified thread loads the saved reply draft and saves edits through the 
 
 test("a failed draft save keeps the typed reply and says it was not saved", async t => {
   const p = await open(t, { detail: true, savedDraft: "旧草稿", draftPutStatus: 503 });
-  const input = p.getByRole("textbox", { name: "回复正文", exact: true });
-  await p.waitForFunction(() => (document.querySelector('[aria-label="回复正文"]') as HTMLTextAreaElement | null)?.value === "旧草稿");
+  const input = p.getByRole("textbox", { name: /^回复/ });
+  await p.waitForFunction(() => (document.querySelector('[aria-label^="回复"]') as HTMLTextAreaElement | null)?.value === "旧草稿");
   await input.fill("没存上的回复");
   await p.getByRole("button", { name: "保存草稿", exact: true }).click(); await settle(p);
   await p.getByText("草稿没有保存，请重试。", { exact: true }).waitFor();
@@ -607,7 +606,7 @@ test("a failed draft save keeps the typed reply and says it was not saved", asyn
 // Sprint 0122 (Codex 104-A): "saved" belongs to the text that was sent to be saved.
 test("a late save receipt for the first version never marks the edited second version saved", async t => {
   const p = await open(t, { detail: true, holdDraftPuts: true });
-  const input = p.getByRole("textbox", { name: "回复正文", exact: true });
+  const input = p.getByRole("textbox", { name: /^回复/ });
   await input.fill("第一版");
   await p.getByRole("button", { name: "保存草稿", exact: true }).click(); await settle(p);
   await input.fill("第二版尚未保存");
@@ -624,7 +623,7 @@ test("a late save receipt for the first version never marks the edited second ve
 
 test("a save that was in flight when the screen lost focus does not leave the composer saving or claim success", async t => {
   const p = await open(t, { detail: true, holdDraftPuts: true });
-  await p.getByRole("textbox", { name: "回复正文", exact: true }).fill("离开前的草稿");
+  await p.getByRole("textbox", { name: /^回复/ }).fill("离开前的草稿");
   await p.getByRole("button", { name: "保存草稿", exact: true }).click(); await settle(p);
   await update(p, { focused: false });
   await p.evaluate(() => (window as any).fixture.draftReplies.shift()()); await settle(p);
@@ -635,18 +634,18 @@ test("a save that was in flight when the screen lost focus does not leave the co
 
 test("a save receipt from the previous account never reaches the next account's composer", async t => {
   const p = await open(t, { detail: true, holdDraftPuts: true });
-  await p.getByRole("textbox", { name: "回复正文", exact: true }).fill("旧账号的草稿");
+  await p.getByRole("textbox", { name: /^回复/ }).fill("旧账号的草稿");
   await p.getByRole("button", { name: "保存草稿", exact: true }).click(); await settle(p);
   await update(p, { actor: "actor:two" });
   await p.evaluate(() => (window as any).fixture.draftReplies.shift()()); await settle(p); await settle(p);
-  assert.equal(await p.getByRole("textbox", { name: "回复正文", exact: true }).inputValue(), "");
+  assert.equal(await p.getByRole("textbox", { name: /^回复/ }).inputValue(), "");
   assert.equal(await p.getByText("草稿已保存，只有你能看到。", { exact: true }).count(), 0);
   assert.equal(await p.getByText("草稿没有保存，请重试。", { exact: true }).count(), 0);
 });
 
 test("typing before the saved draft arrives is never overwritten", async t => {
   const p = await open(t, { detail: true, savedDraft: "" });
-  const input = p.getByRole("textbox", { name: "回复正文", exact: true });
+  const input = p.getByRole("textbox", { name: /^回复/ });
   await input.fill("我先打的字");
   await p.evaluate(() => { const s = (window as any).fixture; s.savedDraft = "服务端草稿"; s.emit("background"); }); await settle(p);
   await p.evaluate(() => (window as any).fixture.emit("active")); await settle(p);
@@ -665,7 +664,7 @@ test('typed inbox reads an explicit visible snapshot and leaves a new arrival un
 });
 test('typed inbox source-only navigation never manufactures a task and account changes hide old content',async t=>{
  const p=await open(t,{typedInbox:typedPage});await p.getByRole('tab',{name:/^通知/}).click();await settle(p);
- await p.getByRole('button',{name:/发送报价资料/}).click();assert.deepEqual(await p.evaluate(()=>(window as any).fixture.navigation),['/notes/note%3Aone']);
+ await p.getByRole('button',{name:/发送报价资料/}).click();await settle(p);await p.getByRole('button',{name:'打开',exact:true}).click();assert.deepEqual(await p.evaluate(()=>(window as any).fixture.navigation),['/notes/note%3Aone']);
  await settle(p);const read=(await writes(p))[0]!;assert.equal(read.path,'/api/inbox/notifications/inbox%3Aone/actions');assert.equal(read.body.action,'read');
  await p.evaluate(()=>{(window as any).fixture.holdReads=true;});await update(p,{actor:'actor:two'});
  assert.doesNotMatch(await p.locator('body').innerText(),/发送报价资料|原文承诺/);
@@ -688,16 +687,18 @@ test('typed inbox keeps the server unread total for an unrecognized item and off
  await p.getByRole('tab',{name:/^通知/}).click();await settle(p);
  assert.match(await p.getByRole('tab',{name:/^通知/}).innerText(),/1/);
  assert.doesNotMatch(await p.locator('body').innerText(),/未来类型/);
- // QA-C 2026-10-26: with nothing to act on the button is left out (it used to show disabled and squeeze the title).
- assert.equal(await p.getByRole('button',{name:'全部已读',exact:true}).count(),0);
+ // NS 受信箱：「すべて既読」照设计稿常在，没有可标的就不可点。
+ assert.equal(await p.getByRole('button',{name:'全部已读',exact:true}).getAttribute('aria-disabled'),'true');
 });
 // Sprint 0122 (Codex 98-C): assistive technology can tell which notification filter is selected.
-test('typed inbox filter tabs expose which one is selected', async t => {
+// NS 受信箱：種類 = 底部面板单选（radio，aria-checked），按钮上写当前种类。
+test('typed inbox filter options expose which one is selected', async t => {
  const p=await open(t,{typedInbox:typedPage});await p.getByRole('tab',{name:/^通知/}).click();await settle(p);
- const selected=async()=>p.evaluate(()=>[...document.querySelectorAll('[role="tab"][aria-selected="true"]')].map(el=>(el.textContent||'').trim()));
- assert.ok((await selected()).includes('全部'),`the default filter is announced as selected: ${JSON.stringify(await selected())}`);
- await p.getByRole('tab',{name:'提醒',exact:true}).click();await settle(p);
- assert.equal(await p.getByRole('tab',{name:'提醒',exact:true}).getAttribute('aria-selected'),'true');
- assert.equal(await p.getByRole('tab',{name:'全部',exact:true}).getAttribute('aria-selected'),'false');
- assert.ok(!(await selected()).includes('全部'));
+ await p.getByRole('button',{name:'类型：全部',exact:true}).click();await settle(p);
+ assert.equal(await p.getByRole('radio',{name:'全部',exact:true}).getAttribute('aria-checked'),'true');
+ await p.getByRole('radio',{name:'提醒',exact:true}).click();await settle(p);
+ await p.getByRole('button',{name:'类型：提醒',exact:true}).click();await settle(p);
+ assert.equal(await p.getByRole('radio',{name:'提醒',exact:true}).getAttribute('aria-checked'),'true');
+ assert.equal(await p.getByRole('radio',{name:'全部',exact:true}).getAttribute('aria-checked'),'false');
 });
+

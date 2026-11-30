@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { nativeUiStubs } from "./helpers/native-ui-stubs";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright";
 import { entityArtifactToDisplay } from "../src/api/schema/ai-artifacts";
@@ -76,9 +77,13 @@ const currentSession = () => session;
 // Sprint 0131: a conversation page is read by row id from the device (the relationship_message rows of this fixture).
 const rowSession = { isCurrent: () => true, readRecordsById: async (kind, ids) => records(kind).filter((row) => ids.includes(row.id)), readPageCopy: async () => null, savePageCopy: async () => {} };
 export const useSyncCoordinatorSession = () => rowSession;
+// The real collection keeps the same records array while nothing changed; so does the fixture (a new array on every
+// render would re-run every effect that depends on it).
+const recordCache = new Map();
+const stableRecords = (kind) => { const next = records(kind); const key = JSON.stringify(next); const hit = recordCache.get(kind); if (hit && hit.key === key) return hit.value; recordCache.set(kind, { key, value: next }); return next; };
 export const useSyncedCollection = ({ kind }) => ({
   status: state.status, error: state.status === "stale" ? "Network request failed" : null,
-  lastSyncedAt: "2026-09-28T08:40:00.000Z", workspaceId: "workspace:one", records: records(kind),
+  lastSyncedAt: "2026-09-28T08:40:00.000Z", workspaceId: "workspace:one", records: stableRecords(kind),
   refresh: refresherFor(kind),
   invalidate: async () => null,
   currentSession,
@@ -105,6 +110,7 @@ export const useOrbitApiBaseUrl = () => ({ ready: true, baseUrl: "https://orbit.
 export const readSnapshot = async () => null;
 export const writeSnapshot = async () => {};
 export const useIsFocused = () => true;
+export const useFocusEffect = () => {};
 export const useGlobalSearchParams = () => ({});
 export const useLocalSearchParams = () => state.params ?? {};
 export const usePathname = () => "/";
@@ -121,7 +127,7 @@ test.before(async () => {
   const result = await build({
     stdin: {
       contents: `import React from "react"; import { createRoot } from "react-dom/client";
-        import { RelationshipInboxScreen } from "./src/screens/inbox/RelationshipInboxScreen";
+        import { NsInboxScreen as RelationshipInboxScreen } from "./src/ns/pages/inbox/NsInboxScreen";
         import { NotificationDetailScreen } from "./src/screens/inbox/NotificationDetailScreen";
         import { AiScreen } from "./src/screens/ai/AiScreen";
         import { AiConversationScreen } from "./src/screens/ai/AiConversationScreen";
@@ -138,7 +144,7 @@ test.before(async () => {
     resolveExtensions: [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".jsx", ".js", ".json"],
     loader: { ".png": "dataurl", ".jpg": "dataurl", ".ttf": "dataurl" },
     define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', "process.env": "{}", __DEV__: "false" },
-    plugins: [{
+    plugins: [nativeUiStubs, {
       name: "inbox-ai-native-boundaries",
       setup(plugin) {
         plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: require.resolve("react-native-web") }));
@@ -156,7 +162,7 @@ test.before(async () => {
   });
   server = createServer((_request, response) => {
     response.setHeader("content-type", "text/html; charset=utf-8");
-    response.end(`<div id="root"></div><script>${result.outputFiles[0]!.text}</script>`);
+    response.end(`<style>html,body,#root{margin:0;height:100%}</style><div id="root"></div><script>${result.outputFiles[0]!.text}</script>`);
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const address = server.address(); assert.ok(address && typeof address !== "string"); url = `http://127.0.0.1:${address.port}`;
@@ -174,7 +180,7 @@ async function open(t: { after(fn: () => Promise<void>): void }, patch: Record<s
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.addInitScript(() => { (window as any).global = window; });
-  await page.addInitScript((initialFixture) => { (window as any).initialFixture = initialFixture; }, patch);
+  await page.addInitScript((initialFixture) => { (window as any).process ??= { env: {} }; (window as any).initialFixture = initialFixture; }, patch);
   t.after(async () => { await page.close(); assert.deepEqual(errors, [], "no page errors"); });
   await page.goto(url);
   return page;
@@ -190,9 +196,11 @@ test("inbox: the notification list, filters and unread count come from the devic
   assert.equal(await page.getByText("这条通知已过期", { exact: true }).count(), 0, "an unavailable notification is not in the default list");
   // LF3: online with both device copies, the tab counts the device copy (2 open unread), like the Home badge,
   // and the server summary (which says 9 here) is not polled.
-  await page.getByRole("tab", { name: /^通知 · 2/ }).waitFor();
+  await page.getByRole("tab", { name: /^通知 2/ }).waitFor();
   assert.deepEqual((await requests(page)).filter((request) => request.includes("/api/inbox/summary")), [], "no summary poll when both counts are on the device");
-  await page.getByRole("tab", { name: "历史" }).click();
+  // NS 受信箱：種類 = 底部面板单选（記録 / 记录）。
+  await page.getByRole("button", { name: "类型：全部", exact: true }).click();
+  await page.getByRole("radio", { name: "记录", exact: true }).click();
   await page.getByText("这条通知已过期", { exact: true }).waitFor();
   assert.deepEqual((await requests(page)).filter((request) => request.includes("/api/inbox/notifications")), [], "no inbox list read");
   assert.ok(((await fixtureValue(page, "syncs")) as Record<string, number>).inbox_notification >= 1, "opening probes for changes");
@@ -221,14 +229,15 @@ test("notification detail offline: read from the device copy; actions need the n
 
 test("AI home: the session list comes from the device copy (pinned first) without a list request; offline a question needs the network", async (t) => {
   const page = await open(t, { screen: "ai" });
+  // NS iOrbit：新会话页的「对话」卡只放 置顶 + 今天（画板 8），其余在整页列表里。
   await page.getByText("置顶的会话").first().waitFor();
+  await page.getByRole("button", { name: "对话", exact: true }).first().click();
   await page.getByText("东京投资人名单").first().waitFor();
   assert.deepEqual((await requests(page)).filter((request) => request.includes("/api/ai/conversations/sessions")), [], "no session list read");
   const offline = await open(t, { screen: "ai", status: "stale" });
   await offline.getByText(/^离线 · .+时的历史记录$/).first().waitFor();
-  await offline.getByText("东京投资人名单").first().waitFor();
   await offline.getByRole("textbox").first().fill("明天见谁");
-  assert.equal(await offline.getByRole("button", { name: "发送" }).first().isDisabled(), true);
+  assert.equal(await offline.getByRole("button", { name: "提问" }).first().isDisabled(), true);
   assert.deepEqual(await fixtureValue(offline, "navigation"), [], "no conversation is started offline");
 });
 
@@ -278,26 +287,26 @@ test("AI conversation online: the server page replaces the device copy and its c
 
 test("AI history search asks the server for full message text online and stays local offline (R21)", async (t) => {
   const page = await open(t, { screen: "ai" });
-  await page.getByRole("button", { name: "会话列表" }).click();
-  await page.getByPlaceholder("搜索标题和正文").fill("投资人");
+  await page.getByRole("button", { name: "对话", exact: true }).first().click();
+  await page.getByRole("textbox", { name: "搜索对话" }).fill("投资人");
   await page.waitForFunction(() => (window as any).fixture.requests.some((request: string) => request.includes("/api/ai/conversations/sessions?") && request.includes("q=")));
   await page.getByText("历史记录未能读取").waitFor();
   assert.equal(await page.getByRole("button", { name: "东京投资人名单的操作" }).count(), 0,
     "an online full-text failure must not masquerade as a complete local result");
   await page.evaluate(() => { (window as any).fixture.searchSuccess = true; });
   await page.getByRole("button", { name: "重试历史记录" }).click();
-  await page.getByRole("button", { name: "远端正文命中", exact: true }).first().waitFor();
+  await page.getByRole("button", { name: /^远端正文命中/ }).first().waitFor();
   const offline = await open(t, { screen: "ai", status: "stale" });
-  await offline.getByRole("button", { name: "会话列表" }).click();
-  await offline.getByPlaceholder("搜索标题和正文").fill("投资人");
+  await offline.getByRole("button", { name: "对话", exact: true }).first().click();
+  await offline.getByRole("textbox", { name: "搜索对话" }).fill("投资人");
   await offline.waitForTimeout(350);
   await offline.getByText(/^离线 · .+时的历史记录$/).first().waitFor();
-  await offline.getByRole("button", { name: "东京投资人名单", exact: true }).first().waitFor();
+  await offline.getByRole("button", { name: /^东京投资人名单/ }).first().waitFor();
   assert.deepEqual((await requests(offline)).filter((request) => request.includes("/api/ai/conversations/sessions?") && request.includes("q=")), []);
 });
 
 test("the Today block offline shows that it is not on this device yet instead of 暂时无法连接 (0131)", async (t) => {
   const offline = await open(t, { screen: "ai", status: "stale" });
-  await offline.getByText("东京投资人名单").first().waitFor();
+  await offline.getByText(/^离线 · .+时的历史记录$/).first().waitFor();
   assert.equal(await offline.getByText("暂时无法连接 Orbit 服务，请检查网络后再试。").count(), 0);
 });

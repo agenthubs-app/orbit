@@ -4,69 +4,50 @@ import test from "node:test";
 import React from "react";
 import { renderToHtml } from "./helpers/render";
 
+// NS iOrbit（2026-11-30）：新しい会話 / 会話一覧 的读取中、空、读不到、搜不到、续页失败、离线待同步各有自己的样子（画板 8 / 9 / 10 + .mw-note 口径）。
 const loader = Module as unknown as { _load: (name: string, ...args: unknown[]) => unknown };
 const originalLoad = loader._load;
 loader._load = (name, ...args) => name === "expo-router"
-  ? { usePathname: () => "/ai", useRouter: () => ({ canGoBack: () => false, back() {}, push() {}, replace() {} }) }
+  ? { usePathname: () => "/ai", useFocusEffect: () => {}, useIsFocused: () => true, useRouter: () => ({ canGoBack: () => false, back() {}, push() {}, replace() {} }) }
   : originalLoad(name, ...args);
-const { IOrbitStartView } = require("../src/screens/ai/IOrbitStartView");
+const { NsIOrbitHomeView, NsIOrbitListView, NsIOrbitNoticeView } = require("../src/ns/pages/iorbit/NsIOrbitViews");
 loader._load = originalLoad;
 
 const noop = () => {};
-function start(overrides: Record<string, unknown> = {}) {
-  return renderToHtml(<IOrbitStartView
-    contactCount={1} confirmDelete={null} deleting={false} draft="" error={null}
-    history={[]} historyHasMore={false} historyLoading={false} historyNotice={null}
-    historyOpen historyQuery="" offline={false} offlineAt={null}
-    onClose={noop} onCancelDelete={noop} onConfirmDelete={noop} onDelete={noop}
-    onDraftChange={noop} onHistoryClose={noop} onHistoryOpen={noop}
-    onHistoryQueryChange={noop} onLoadMore={noop} onNew={noop}
-    onNewGoal={noop} onOpen={noop} onOpenGoal={noop} onOpenIntake={noop}
-    onPin={noop} onRename={noop} onScan={noop} onSend={noop} onUndo={noop}
-    planGoals={[]} planIntakes={[]} suggestions={[]} undoAvailable={false}
-    {...overrides}
-  />);
-}
+const shell = { searchLabel: "s", onSearch: noop, inboxLabel: "i", inboxUnread: false, onInbox: noop, meLabel: "m", meInitial: "佐", onMe: noop };
+const composer = { value: "", onChangeText: noop, onSend: noop };
+const home = (overrides: Record<string, unknown> = {}) => renderToHtml(<NsIOrbitHomeView shell={shell} onList={noop} usage={null} name={null} composer={composer} suggestions={[]} recent={[]} onOpen={noop} onAll={noop} {...overrides} />);
+const list = (overrides: Record<string, unknown> = {}) => renderToHtml(<NsIOrbitListView onBack={noop} onNew={noop} query="" onQuery={noop} groups={[]} onOpen={noop} more={false} {...overrides} />);
+const row = { id: "session:kept", title: "残った会話", when: "10:12", pinned: false };
 
-test("R21 history loading does not claim the list is empty", () => {
-  const html = start({ historyLoading: true });
-  assert.equal(html.includes("正在加载会话…"), true);
-  assert.equal(html.includes("还没有会话"), false);
+test("history loading does not claim the list is empty (skeleton row)", () => {
+  const html = list({ more: true });
+  assert.equal(html.includes("还没有对话"), false);
+  assert.equal(home({ recent: [] }).includes("还没有对话"), false);
 });
 
-test("R21 a completed empty history has a distinct state", () => {
-  const html = start();
-  assert.equal(html.includes("还没有会话"), true);
-  assert.equal(html.includes("正在加载会话…"), false);
+test("a completed empty history has a distinct state", () => {
+  assert.equal(home({ recent: null }).includes("还没有对话"), true);
 });
 
-test("R21 a failed history read offers retry and does not claim empty", () => {
-  const html = start({ historyNotice: { message: "履歴を読み込めません", retryLabel: "再読み込み", onRetry: noop } });
+test("a failed history read says so and offers retry without claiming empty", () => {
+  const html = list({ notice: <NsIOrbitNoticeView lines={["履歴を読み込めません"]} action={{ label: "再読み込み", onPress: noop }} /> });
   assert.equal(html.includes("履歴を読み込めません"), true);
   assert.equal(html.includes("再読み込み"), true);
-  assert.equal(html.includes("还没有会话"), false);
+  assert.equal(html.includes("还没有对话"), false);
 });
 
-test("R21 a completed search with no hits says so", () => {
-  const html = start({ historyQuery: "該当なし" });
-  assert.equal(html.includes("没有匹配的会话"), true);
-  assert.equal(html.includes("还没有会话"), false);
+test("a completed search with no hits says so", () => {
+  assert.equal(list({ query: "該当なし", empty: "没有符合条件的对话" }).includes("没有符合条件的对话"), true);
 });
 
-test("R21 a later-page failure retains already loaded history", () => {
-  const history = [{ source: "session", id: "session:kept", title: "残った会話", when: "今日", updatedAt: "2026-10-18T00:00:00Z", groupId: null, pinned: false, organizationRevision: 1, preview: "" }];
-  const html = start({ history, historyNotice: { message: "続きを読み込めません", retryLabel: "再試行", onRetry: noop } });
+test("a later-page failure retains already loaded history", () => {
+  const html = list({ groups: [{ key: "today", label: "今天", items: [row] }], notice: <NsIOrbitNoticeView lines={["続きを読み込めません"]} action={null} /> });
   assert.equal(html.includes("残った会話"), true);
   assert.equal(html.includes("続きを読み込めません"), true);
 });
 
-test("R21 an offline organization edit is visibly waiting to sync", () => {
-  assert.equal(start({ offline: true, hasPendingWrites: true }).includes("更改待同步"), true);
-  assert.equal(start({ offline: true, hasPendingWrites: false }).includes("更改待同步"), false);
-  assert.equal(start({ onDiscardFailedWrite: noop }).includes("放弃本次更改"), true);
-});
-
-test("R21 header describes known context only when the device has contacts", () => {
-  assert.equal(start({ contactCount: 1 }).includes("了解你的人脉、活动和日程"), true);
-  assert.equal(start({ contactCount: 0 }).includes("了解你的人脉、活动和日程"), false);
+test("the 今月の会話 header shows only when the usage was read", () => {
+  assert.equal(home({ usage: null }).includes("本月对话"), false);
+  assert.equal(home({ usage: { used: 18, limit: 100 } }).replace(/<[^>]+>/gu, "").includes("还剩 82 次"), true);
 });

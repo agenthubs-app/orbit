@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createServer, type Server } from "node:http";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { nativeUiStubs } from "./helpers/native-ui-stubs";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright";
 
@@ -78,6 +79,7 @@ export const useOrbitApiBaseUrl = () => ({ ready: true, baseUrl: "https://orbit.
 export const readSnapshot = async () => null;
 export const writeSnapshot = async () => {};
 export const useIsFocused = () => true;
+export const useFocusEffect = () => {};
 export const useGlobalSearchParams = () => ({});
 export const useLocalSearchParams = () => state.params ?? {};
 export const usePathname = () => "/";
@@ -95,7 +97,7 @@ test.before(async () => {
   const result = await build({
     stdin: {
       contents: `import React from "react"; import { createRoot } from "react-dom/client";
-        import { RelationshipInboxScreen, RelationshipInboxThreadScreen } from "./src/screens/inbox/RelationshipInboxScreen";
+        import { NsInboxScreen as RelationshipInboxScreen } from "./src/ns/pages/inbox/NsInboxScreen"; import { NsInboxThreadScreen as RelationshipInboxThreadScreen } from "./src/ns/pages/inbox/NsInboxThreadScreen";
         import { RelationshipChatScreen } from "./src/screens/chat/RelationshipChatScreen";
         import { RelationshipChatDetailScreen } from "./src/screens/chat/RelationshipChatDetailScreen";
         import { OrbitLocaleContext } from "./src/i18n/OrbitLocaleContext";
@@ -111,7 +113,7 @@ test.before(async () => {
     resolveExtensions: [".tsx", ".ts", ".jsx", ".js", ".json"],
     loader: { ".png": "dataurl", ".jpg": "dataurl", ".ttf": "dataurl" },
     define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', "process.env": "{}", __DEV__: "false" },
-    plugins: [{
+    plugins: [nativeUiStubs, {
       name: "relationship-native-boundaries",
       setup(plugin) {
         plugin.onResolve({ filter: /^react-native$/ }, (args) => args.importer.endsWith("native-shim.js") ? { path: require.resolve("react-native-web") } : { path: "native-shim.js", namespace: "native-shim" });
@@ -129,7 +131,7 @@ test.before(async () => {
   });
   server = createServer((_request, response) => {
     response.setHeader("content-type", "text/html; charset=utf-8");
-    response.end(`<div id="root"></div><script>${result.outputFiles[0]!.text}</script>`);
+    response.end(`<style>html,body,#root{margin:0;height:100%}</style><div id="root"></div><script>${result.outputFiles[0]!.text}</script>`);
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const address = server.address(); assert.ok(address && typeof address !== "string"); url = `http://127.0.0.1:${address.port}`;
@@ -146,7 +148,7 @@ async function open(t: { after(fn: () => Promise<void>): void }, patch: Record<s
   page.setDefaultTimeout(4000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.addInitScript((initialFixture) => { (window as any).global = window; (window as any).initialFixture = initialFixture; }, patch);
+  await page.addInitScript((initialFixture) => { (window as any).process ??= { env: {} }; (window as any).global = window; (window as any).initialFixture = initialFixture; }, patch);
   t.after(async () => { await page.close(); assert.deepEqual(errors, [], "no page errors"); });
   await page.goto(url);
   return page;
@@ -163,7 +165,7 @@ const posts = (list: string[]) => list.filter((request) => request.startsWith("P
 test("conversation offline: 发送 queues the reply on the device and posts nothing; drafts still need the network", async (t) => {
   const page = await open(t, { screen: "thread", status: "stale", params: { id: B_ID } });
   await page.getByText("王小明的第 40 条", { exact: true }).waitFor();
-  await page.getByLabel("回复正文").fill("断网时写的第一条");
+  await page.getByLabel("回复王小明").fill("断网时写的第一条");
   assert.equal(await page.getByRole("button", { name: "保存草稿 · 需要联网" }).getAttribute("aria-disabled"), "true", "drafts still need the network");
   await page.getByText("标为已读 · 需要联网").waitFor();
   await page.getByRole("button", { name: "发送", exact: true }).click();
@@ -172,7 +174,7 @@ test("conversation offline: 发送 queues the reply on the device and posts noth
   assert.match(JSON.stringify(queued), /断网时写的第一条/);
   assert.match(JSON.stringify(queued), new RegExp(B_ID.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.deepEqual(posts(await requests(page)), [], "nothing is posted offline");
-  await page.waitForFunction(() => (document.querySelector('[aria-label="回复正文"]') as HTMLTextAreaElement | null)?.value === "");
+  await page.waitForFunction(() => (document.querySelector('[aria-label="回复王小明"]') as HTMLTextAreaElement | null)?.value === "");
 });
 
 test("a refused message says 未发送 · 重试 · 复制 · 放弃; retry and discard act on that one row", async (t) => {

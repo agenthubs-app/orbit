@@ -4,32 +4,31 @@ import { join } from "node:path";
 import test from "node:test";
 
 const repoRoot = new URL("..", import.meta.url).pathname;
-const view = readFileSync(join(repoRoot, "src/screens/ai/IOrbitStartView.tsx"), "utf8");
+// NS iOrbit（2026-11-30）：视图 = src/ns/pages/iorbit/NsIOrbitViews.tsx + src/ns/iorbit-components.tsx（画板 7–10），会话操作 = NsIOrbitActions.tsx。
+const view = ["src/ns/pages/iorbit/NsIOrbitViews.tsx", "src/ns/iorbit-components.tsx", "src/ns/pages/iorbit/NsIOrbitActions.tsx"].map((file) => readFileSync(join(repoRoot, file), "utf8")).join("\n");
 const controller = readFileSync(join(repoRoot, "src/screens/ai/AiScreen.tsx"), "utf8");
 const japanese = readFileSync(join(repoRoot, "src/i18n/iorbit-r21/ja.ts"), "utf8");
 
-test("R21 App start owns one kit screen with a one-line full-screen header", () => {
-  assert.match(view, /<AppScreen inset="kit"/u);
-  assert.match(view, /numberOfLines=\{1\} adjustsFontSizeToFit/u);
-  assert.match(view, /accessibilityLabel=\{copy\.conversations\}/u);
-  assert.match(view, /accessibilityLabel=\{copy\.close\}/u);
-  assert.match(japanese, /conversations: "会話リスト"/u);
-  assert.doesNotMatch(view, /edgeExit|gesture\.x0 < 54/u, "2026-11-20: iOrbit closes with its ✕ only (no left-edge swipe)");
+test("NS iOrbit is a tab page (shell + iOrbit 页名) with the 会話 list as its own full page", () => {
+  assert.match(view, /<NsTabScreen testID="ns-iorbit" tab="iorbit"/u);
+  assert.match(view, /<NsTabBar active="iorbit" \/>/u);
+  assert.match(view, /back=\{\{ label: t\("ai\.ns\.back"\), onPress: p\.onBack \}\}/u);
+  assert.match(controller, /setHistoryOpen\(true\)/u);
+  assert.doesNotMatch(view, /edgeExit|gesture\.x0 < 54/u, "2026-11-20: no left-edge swipe");
 });
 
 test("R21 starter questions are explicit sends and the composer keeps its draft", () => {
-  assert.match(view, /suggestions\.slice\(0, 4\)\.map/u);
-  assert.match(view, /onPress=\{\(\) => onSend\(item\.label\)\}/u);
-  assert.match(view, /onChangeText=\{onDraftChange\}/u);
-  assert.match(view, /disabled=\{!draft\.trim\(\) \|\| offline\}/u);
+  assert.match(controller, /suggestedPrompts\.slice\(0, 4\)\.map/u);
+  assert.match(controller, /onPress: \(\) => sendMessage\(item\.label\)/u);
+  assert.match(controller, /onChangeText: \(value\) => \{ if \(owns\(\)\) \{ navigationLock\.current = false; setDraftMessage\(value\); \} \}/u);
+  assert.match(controller, /sendDisabled: !draftMessage\.trim\(\) \|\| aiOffline/u);
   assert.match(controller, /navigationLock\.current/u);
 });
 
 test("R21 history has a real search, pagination, pin and delete confirmation", () => {
-  assert.match(view, /<FullDrawer visible=\{historyOpen\}/u);
-  assert.match(view, /<SearchField value=\{historyQuery\}/u);
-  assert.match(view, /onPress=\{onLoadMore\}/u);
-  assert.match(view, /onLongPress=\{\(\) => onSelect\(item\)\}/u);
+  assert.match(view, /<NsSearchBox testID="ns-iorbit-search" value=\{p\.query\}/u);
+  assert.match(controller, /onEndReached=\{historyHasMore && historyQuerySettled && !historyPaging \? \(\) => \{ void loadMoreHistory\(\); \} : undefined\}/u);
+  assert.match(view, /onLongPress=\{p\.onActions \? \(\) => p\.onActions\?\.\(it\.id\) : undefined\}/u);
   assert.match(view, /<ActionSheet visible=\{selected !== null\}/u);
   assert.match(view, /<ConfirmDialog visible=\{confirmDelete !== null\}/u);
   assert.match(controller, /serverSearchState/u);
@@ -39,22 +38,17 @@ test("R21 history surfaces server pin limit and a server-acknowledged undo", () 
   assert.match(controller, /result\.code === "PIN_LIMIT"/u);
   assert.match(controller, /deleteAiSession\(client, item\.id/u);
   assert.match(controller, /restoreAiSession\(client, id, token\)/u);
-  assert.match(view, /label=\{copy\.undo\}/u);
+  assert.match(controller, /toast\.success\(iorbitR21Copy\[locale\.language\]\.deleted, \{ undo:/u);
   assert.match(japanese, /undo: "削除を元に戻す"/u);
 });
 
-test("R21 history separates typed plan entries from conversations", () => {
-  assert.match(view, /planIntakes\.filter|shownIntakes\.map/u);
-  assert.match(view, /planGoals\.filter|shownGoals\.map/u);
-  assert.match(controller, /planFlowHref\("app", intake\.intakeId\)/u);
-  assert.match(controller, /planOverviewHref\("app", goal\.planId\)/u);
-  assert.match(controller, /planReviewHref\("app", goal\.planId\)/u);
-  assert.match(controller, /planDoneHref\("app", goal\.planId\)/u);
+test("NS iOrbit drops the old プラン entries (新稿没有；プラン 在 Task)", () => {
+  assert.doesNotMatch(view, /planIntakes|planGoals/u);
 });
 
-test("R21 offline history has a timestamp and never enables an offline send", () => {
-  assert.match(view, /\{copy\.offline\} ·/u);
-  assert.match(japanese, /offline: "オフライン"/u);
-  assert.match(view, /timeZone: "Asia\/Tokyo"/u);
-  assert.match(view, /disabled=\{!draft\.trim\(\) \|\| offline\}/u);
+test("R21 offline history never enables an offline send and says why", () => {
+  assert.match(controller, /aiOffline \? nsOfflineLine : null/u);
+  assert.match(controller, /\$\{r21\.offline\} ·/u);
+  assert.match(controller, /iorbitR21Copy\[locale\.language\]\.syncPending/u);
+  assert.match(controller, /timeZone: "Asia\/Tokyo"/u);
 });

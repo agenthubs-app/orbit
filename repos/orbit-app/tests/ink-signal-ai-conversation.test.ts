@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { nativeUiStubs } from "./helpers/native-ui-stubs";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright";
 import { aiConversationPayload, aiReadPayloads, aiSession, aiSessionListPayload, emptyAiConversationPayload, emptyAiSessionListPayload } from "./helpers/ai-fixtures";
@@ -40,6 +41,7 @@ const stableUsers = new Map(); const stableUser = (id, extra = {}) => { const ke
 export const useOrbitAuthSession = () => { observe(); return { ready: state.ready, signedIn: state.signedIn, accountId: state.signedIn ? state.actor : null, actorId: state.signedIn ? state.actor : null, user: state.signedIn ? stableUser(state.actor, { name: "程川", email: "person@example.test" }) : null, cookieHeader: state.cookieHeader }; };
 export const useOrbitApiBaseUrl = () => { observe(); return { ready: state.baseReady, baseUrl: state.baseUrl }; };
 export const useIsFocused = () => { observe(); return state.focused; };
+export const useFocusEffect = () => {};
 export const useGlobalSearchParams = () => { observe(); return state.params; };
 export const useLocalSearchParams = () => { observe(); return state.params; };
 export const usePathname = () => "/ai/" + state.params.id;
@@ -57,7 +59,7 @@ test.before(async () => {
     stdin: { contents: 'import React from "react"; import { createRoot } from "react-dom/client"; import Route from "./app/ai/[id]"; import HomeRoute from "./app/(app)/ai"; import { useFixture } from "fixture"; function App() { const s = useFixture(); return s.mounted ? s.screen === "home" ? <HomeRoute /> : <Route /> : null; } const app = <App />; createRoot(document.getElementById("root")).render(window.initialFixture?.strictMode ? <React.StrictMode>{app}</React.StrictMode> : app);', loader: "tsx", resolveDir: process.cwd() },
     bundle: true, write: false, format: "iife", jsx: "automatic", resolveExtensions: [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".jsx", ".js", ".json"],
     define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', "process.env": "{}", __DEV__: "false" },
-    plugins: [{ name: "ai-http-boundaries", setup(plugin) {
+    plugins: [nativeUiStubs, { name: "ai-http-boundaries", setup(plugin) {
       plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: "native", namespace: "ai" }));
       plugin.onResolve({ filter: /^react-native-svg$/ }, () => ({ path: require.resolve("react-native-svg/lib/module/ReactNativeSVG.web.js") }));
       plugin.onResolve({ filter: /^(fixture|expo-router|expo-crypto|@expo\/vector-icons|react-native-safe-area-context)$|\/(ApiBaseUrlProvider|AuthSessionProvider|snapshot-store)$/ }, () => ({ path: "fixture", namespace: "ai" }));
@@ -270,8 +272,8 @@ async function replyProtocol(p: Page, version: number | null) {
 // check never sends it through the old pipeline, and a check that cannot be answered sends nothing.
 test("AG07 repair 2: the home's first message waits for a slow protocol check and goes out as protocol 3", async t => {
   const p = await open(t, { screen: "home", followNavigation: true, holdReads: true });
-  await p.getByRole("textbox", { name: "询问 iOrbit", exact: true }).fill("提醒我11月20日给小林健回电话");
-  await press(p, "发送");
+  await p.getByRole("textbox", { name: "输入问题或请求", exact: true }).fill("提醒我11月20日给小林健回电话");
+  await press(p, "提问");
   assert.equal(await p.evaluate(() => (window as any).fixture.requests.some((r: any) => r.path === "/api/ai/conversations/protocol")), true, "the check was asked");
   assert.deepEqual(await writes(p), [], "nothing is sent while the check is pending");
   await replyProtocol(p, 3);
@@ -295,16 +297,16 @@ test("AG07 repair 2: a conversation whose read failed with a server error recove
 
 test("AG07 repair 2: when the protocol check cannot be answered, the first message is not sent through the old pipeline", async t => {
   const p = await open(t, { screen: "home", followNavigation: true, holdReads: true });
-  await p.getByRole("textbox", { name: "询问 iOrbit", exact: true }).fill("提醒我11月21日给小林健发报价单");
-  await press(p, "发送");
+  await p.getByRole("textbox", { name: "输入问题或请求", exact: true }).fill("提醒我11月21日给小林健发报价单");
+  await press(p, "提问");
   await replyProtocol(p, null);
   assert.deepEqual((await writes(p)).filter((write: any) => write.body?.protocolVersion === 2), [], "no protocol-2 send");
 });
 
 test("AI home click issues a scoped one-use intent and continues without another send", async t => {
   const p = await open(t, { screen: "home", followNavigation: true });
-  await p.getByRole("textbox", { name: "询问 iOrbit", exact: true }).fill("  首页明确发送的问题  ");
-  await twice(p, "发送");
+  await p.getByRole("textbox", { name: "输入问题或请求", exact: true }).fill("  首页明确发送的问题  ");
+  await twice(p, "提问");
   const target = (await navigation(p))[0];
   assert.equal((await navigation(p)).length, 1);
   assert.equal(target.params.sendIntent, "test-send-1");
@@ -318,8 +320,8 @@ test("AI home click issues a scoped one-use intent and continues without another
 
 test("AI home submitted question retains explicit unknown-result recovery after route remount", async t => {
   const p = await open(t, { screen: "home", followNavigation: true });
-  await p.getByRole("textbox", { name: "询问 iOrbit", exact: true }).fill("结果需要确认的问题");
-  await press(p, "发送");
+  await p.getByRole("textbox", { name: "输入问题或请求", exact: true }).fill("结果需要确认的问题");
+  await press(p, "提问");
   assert.equal(await p.evaluate(() => (window as any).fixture.params.initialMessageConsumed), "1");
   await replyLastWrite(p, undefined, 503);
   await update(p, { mounted: false }); await update(p, { mounted: true });
@@ -333,8 +335,8 @@ test("AI home submitted question retains explicit unknown-result recovery after 
 
 for (const replacement of [{ actor: "actor-2" }, { baseUrl: "https://other.example" }]) test("AI deferred home navigation never transfers its draft across identity " + JSON.stringify(replacement), async t => {
   const p = await open(t, { screen: "home" });
-  await p.getByRole("textbox", { name: "询问 iOrbit", exact: true }).fill("原账号待发送的背景");
-  await press(p, "发送");
+  await p.getByRole("textbox", { name: "输入问题或请求", exact: true }).fill("原账号待发送的背景");
+  await press(p, "提问");
   const target = (await navigation(p))[0];
   await update(p, { ...replacement, screen: "conversation", params: target.params });
   assert.deepEqual(await writes(p), []);

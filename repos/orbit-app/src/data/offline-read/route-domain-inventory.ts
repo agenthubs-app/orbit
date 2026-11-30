@@ -6,7 +6,7 @@ function domainFor(path: string): string {
   if (path.startsWith('/device/note-drafts')) return 'notes';
   if (path === '/api/dev/network-design-fixture') return 'network-design-fixture';
   if (path.startsWith('/api/auth/') || path === '/api/account/session/sign-out') return 'account';
-  if (path === '/api/account/me' || path === '/api/account/status' || path === '/api/account/email-verification/send') return 'account';
+  if (path === '/api/account/me' || path === '/api/account/status' || path === '/api/account/email-verification/send' || path === '/api/account/usage') return 'account';
   if (path.startsWith('/api/account/exports') || path.startsWith('/api/account/deletion-request')) return 'account';
   if (path.startsWith('/api/account/language-preference') || path.startsWith('/api/notification-preferences')) return 'preferences';
   if (path.startsWith('/api/profile/update-suggestions')) return 'profile';
@@ -817,23 +817,26 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/ai/AiScreen.tsx","GET","/api/ai/conversations"],
   ["src/screens/ai/AiScreen.tsx","GET","/api/ai/conversations/groups"],
   ["src/screens/ai/AiScreen.tsx","GET","/api/ai/conversations/sessions"],
-  ["src/screens/ai/AiScreen.tsx","GET","/api/agent/plans/intakes"],
-  ["src/screens/ai/AiScreen.tsx","GET","/api/agent/plans/v2/summary"],
-  ["src/screens/ai/AiScreen.tsx","GET","/api/contacts/summary"],
   ["src/screens/ai/AiScreen.tsx","GET","/api/today"],
+  // NS iOrbit（2026-11-30）：页头「今月の会話」= 本月 agent_chat 用量（同套餐页来源）。
+  ["src/ns/pages/iorbit/ns-iorbit-usage.ts","GET","/api/account/usage"],
   ["src/screens/chat/RelationshipChatDetailScreen.tsx","GET","/api/relationship-communication/conversations/:id/messages"],
   ["src/screens/chat/RelationshipChatScreen.tsx","GET","/api/relationship-communication/conversation-summaries"],
   ["src/screens/inbox/NotificationDetailScreen.tsx","GET","/api/inbox/notifications/:id"],
   ["src/screens/inbox/NotificationDetailScreen.tsx","POST","/api/inbox/notifications/:id/actions"],
   ["src/screens/inbox/RelationshipInboxScreen.tsx","GET","/api/notifications/deliveries/:id"],
-  ["src/screens/inbox/RelationshipInboxScreen.tsx","GET","/api/relationship-communication/conversation-summaries"],
-  ["src/screens/inbox/RelationshipInboxScreen.tsx","GET","/api/inbox/summary"],
-  ["src/screens/inbox/RelationshipInboxScreen.tsx","GET","/api/relationship-communication/conversations/:id/messages"],
-  ["src/screens/inbox/RelationshipInboxScreen.tsx","GET","/api/relationship-communication/unread-summary"],
-  ["src/screens/inbox/RelationshipInboxScreen.tsx","GET","/api/relationship-communication/conversations/:id/draft"],
-  ["src/screens/inbox/RelationshipInboxScreen.tsx","PUT","/api/relationship-communication/conversations/:id/draft"],
+  // NS 受信箱（2026-11-30）：受信箱列表 / 对话整页的读取请求从旧 RelationshipInboxScreen 移到 inbox-requests.ts。
+  ["src/screens/inbox/inbox-requests.ts","GET","/api/relationship-communication/conversation-summaries"],
+  ["src/screens/inbox/inbox-requests.ts","GET","/api/inbox/summary"],
+  ["src/screens/inbox/inbox-requests.ts","GET","/api/relationship-communication/conversations/:id/messages"],
+  ["src/screens/inbox/inbox-requests.ts","GET","/api/relationship-communication/unread-summary"],
+  // NS 受信箱（2026-11-30）：对话整页的回复条（ThreadReply）读 / 存自己的草稿、标已读、这条会话的通知开关。
+  ["src/ns/pages/inbox/NsInboxThreadScreen.tsx","GET","/api/relationship-communication/conversations/:id/draft"],
+  ["src/ns/pages/inbox/NsInboxThreadScreen.tsx","PUT","/api/relationship-communication/conversations/:id/draft"],
+  ["src/ns/pages/inbox/NsInboxThreadScreen.tsx","GET","/api/inbox/delivery/preferences"],
+  ["src/ns/pages/inbox/NsInboxThreadScreen.tsx","POST","/api/inbox/delivery/preferences"],
   ["src/screens/inbox/RelationshipInboxScreen.tsx","PATCH","/api/agent/signals/:id"],
-  ["src/screens/inbox/RelationshipInboxScreen.tsx","POST","/api/relationship-communication/conversations/:id/read"],
+  ["src/ns/pages/inbox/NsInboxThreadScreen.tsx","POST","/api/relationship-communication/conversations/:id/read"],
   ["src/screens/inbox/useNotificationInbox.ts","GET","/api/inbox/notifications"],
   ["src/screens/inbox/useNotificationInbox.ts","GET","/api/inbox/delivery/preferences"],
   ["src/screens/inbox/useNotificationInbox.ts","POST","/api/inbox/notifications/read"],

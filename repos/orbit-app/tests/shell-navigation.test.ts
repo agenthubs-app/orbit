@@ -106,6 +106,6 @@ test("no sideways swipe leaves a first-level page", () => {
   assert.doesNotMatch(read("src/components/ui/Segmented.tsx"), /onSwipePastEdge|onScrollEndDrag/u, "pulling past the last segment does not open the next tab");
   assert.doesNotMatch(read("src/screens/events/v2/EventsHome.tsx"), /onSwipePastEdge|swipeToMainTab/u);
   assert.doesNotMatch(read("src/screens/task/TaskScreen.tsx"), /onSwipePastEdge|swipeToMainTab/u);
-  assert.doesNotMatch(read("src/screens/ai/IOrbitStartView.tsx"), /edgeExit/u, "iOrbit closes with its ✕, not a left-edge swipe");
+  assert.doesNotMatch(read("src/ns/pages/iorbit/NsIOrbitViews.tsx"), /edgeExit/u, "iOrbit has no left-edge swipe");
   assert.match(read("app/(app)/_layout.tsx"), /isIOrbitRoute\(route\)/u);
 });

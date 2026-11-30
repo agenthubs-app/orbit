@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createServer, type Server } from "node:http";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { nativeUiStubs } from "./helpers/native-ui-stubs";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright";
 
@@ -42,8 +43,10 @@ const state = window.fixture = { requests: [], navigation: [], detail: false, fa
 };
 export const useLocalSearchParams = () => { rerender(); return state.detail ? { id: "thread:wei" } : state.seed; };
 export const useIsFocused = () => true;
+export const useFocusEffect = () => {};
+export const useLocalContacts = () => ({ available: false, rows: [], freshness: { readable: false } });
 export const usePathname = () => "/inbox";
-export const useRouter = () => ({ canGoBack: () => true, back() { state.navigation.push("back"); }, replace(path) { state.navigation.push(path); }, push(path) { state.navigation.push(path); }, setParams() {} });
+export const useRouter = () => ({ canGoBack: () => true, back() { state.navigation.push("back"); }, replace(path) { state.navigation.push(path); }, push(path) { state.navigation.push(path); }, setParams(params) { if ("participantName" in params) { state.seed = {}; emit(); } } });
 export const useApiResource = path => {
   if (state.kind !== "success") return { kind: state.kind, error: { message: "连接暂时失败" }, refreshing: false, refresh() {} };
   const data = path.includes("notifications") ? { reminders: Array.from({ length: 8 }, (_, i) => ({ reminderId: "reminder:" + i, title: "联系提醒" + i, contactName: "联系人" + i, organization: "Orbit", priority: "normal", occurredAt: "2026-09-15T0" + i + ":00:00+09:00", dueAt: "2026-09-16T13:00:00+09:00", href: "/tasks/task%3A" + i })) }
@@ -102,22 +105,28 @@ export const Ionicons = () => <span aria-hidden="true" />;
 
 test.before(async () => {
   const result = await build({
-    stdin: { contents: `import React from "react"; import { createRoot } from "react-dom/client"; import { RelationshipInboxScreen, RelationshipInboxThreadScreen } from "./src/screens/inbox/RelationshipInboxScreen"; const root = createRoot(document.getElementById("root")); window.openDetail = () => { window.fixture.update({ detail: true }); root.render(<RelationshipInboxThreadScreen />); }; root.render(<RelationshipInboxScreen />);`, resolveDir: process.cwd(), loader: "tsx" },
+    stdin: { contents: `import React from "react"; import { createRoot } from "react-dom/client"; import { NsInboxScreen as RelationshipInboxScreen } from "./src/ns/pages/inbox/NsInboxScreen"; import { NsInboxThreadScreen as RelationshipInboxThreadScreen } from "./src/ns/pages/inbox/NsInboxThreadScreen"; const root = createRoot(document.getElementById("root")); window.openDetail = () => { window.fixture.update({ detail: true }); root.render(<RelationshipInboxThreadScreen />); }; root.render(<RelationshipInboxScreen />);`, resolveDir: process.cwd(), loader: "tsx" },
     bundle: true, write: false, format: "iife", jsx: "automatic",
     define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', __DEV__: "false" },
-    plugins: [{ name: "inbox-boundaries", setup(plugin) {
+    plugins: [nativeUiStubs, { name: "inbox-boundaries", setup(plugin) {
       plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: require.resolve("react-native-web") }));
       plugin.onResolve({ filter: /^react-native-gesture-handler$/ }, () => ({ path: "gesture", namespace: "inbox-gesture" }));
       plugin.onLoad({ filter: /.*/, namespace: "inbox-gesture" }, () => ({ contents: "const chain = new Proxy({}, { get: () => () => chain }); export const Gesture = { Pan: () => chain }; export const GestureDetector = ({children}) => children;", loader: "jsx" }));
       plugin.onResolve({ filter: /^react-native-reanimated$/ }, () => ({ path: "animated", namespace: "inbox-animated" }));
       plugin.onLoad({ filter: /.*/, namespace: "inbox-animated" }, () => ({ contents: "import {View} from 'react-native-web'; export default {View}; export const useSharedValue = value => ({value}); export const useAnimatedStyle = fn => fn(); export const withTiming = value => value; export const runOnJS = fn => fn;", loader: "js", resolveDir: process.cwd() }));
-      plugin.onResolve({ filter: /^(expo-router|expo-crypto|@expo\/vector-icons|react-native-safe-area-context)$|\/(useApiResource|useOrbitApiClient|AuthSessionProvider|ApiBaseUrlProvider|useLocalInbox|useLocalRelationshipMessages|useConversationContactNames)$/ }, () => ({ path: "fixture", namespace: "inbox-test" }));
+      plugin.onResolve({ filter: /^(expo-router|expo-crypto|@expo\/vector-icons|react-native-safe-area-context)$|\/(useApiResource|useOrbitApiClient|AuthSessionProvider|ApiBaseUrlProvider|useLocalInbox|useLocalRelationshipMessages|useConversationContactNames|useLocalContacts)$/ }, () => ({ path: "fixture", namespace: "inbox-test" }));
+      // NS：内置字体 / 毛玻璃在测试里换成占位。
+      plugin.onResolve({ filter: /^expo-font$/ }, () => ({ path: "font", namespace: "inbox-font" }));
+      plugin.onLoad({ filter: /.*/, namespace: "inbox-font" }, () => ({ contents: "export const useFonts = () => [true, null]; export const loadAsync = async () => {};", loader: "js" }));
+      plugin.onResolve({ filter: /\\.ttf$/ }, () => ({ path: "ttf", namespace: "inbox-font" }));
+      plugin.onResolve({ filter: /^expo-blur$/ }, () => ({ path: "blur", namespace: "inbox-blur" }));
+      plugin.onLoad({ filter: /.*/, namespace: "inbox-blur" }, () => ({ contents: "export const BlurView = () => null;", loader: "js" }));
       plugin.onLoad({ filter: /.*/, namespace: "inbox-test" }, () => ({ contents: fixture, loader: "jsx", resolveDir: process.cwd() }));
     } }],
   });
   server = createServer((_request, response) => {
     response.setHeader("content-type", "text/html; charset=utf-8");
-    response.end(`<div id="root"></div><script>${result.outputFiles[0]!.text}</script>`);
+    response.end(`<style>html,body,#root{margin:0;height:100%}</style><div id="root"></div><script>${result.outputFiles[0]!.text}</script>`);
   });
   await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
   const address = server.address();
@@ -135,7 +144,7 @@ async function openScreen(t: { after: (fn: () => Promise<void>) => void }): Prom
   const page = await browser.newPage({ viewport: { width: 402, height: 874 }, locale: "zh-CN" });
   page.setDefaultTimeout(2000);
   t.after(() => page.close());
-  await page.addInitScript(() => { (window as any).global = window; });
+  await page.addInitScript(() => { (window as any).global = window; (window as any).process ??= { env: {} }; });
   await page.route("**/*", route => route.request().url().startsWith(url) ? route.continue() : route.abort());
   await page.goto(url);
   await page.getByRole("heading", { name: "收件箱", exact: true }).waitFor();
@@ -143,20 +152,17 @@ async function openScreen(t: { after: (fn: () => Promise<void>) => void }): Prom
 }
 
 test("inbox lists only summary pages and retains a global unread count", async t => {
+  // NS 受信箱（2026-11-30）：手机稿 = 滑到底读下一批（列表末尾一行骨架 .mw-sk），不再翻页按钮。
   const page = await openScreen(t);
   await page.evaluate(() => (window as any).fixture.update({ large: true }));
   await page.getByText('分页会话 0', { exact: true }).waitFor();
+  await page.getByText('分页会话 19', { exact: true }).waitFor();
   await page.getByRole('tab', {name:/^消息.*90$/}).waitFor();
-  await page.getByRole('button', { name: '下一页会话', exact: true }).click();
-  await page.getByText('分页会话 20', { exact: true }).waitFor();
-  await page.getByRole('tab', {name:/^消息.*90$/}).waitFor();
-  assert.equal(await page.getByText('分页会话 0', { exact: true }).count(), 0);
-  await page.getByRole('button', { name: '下一页会话', exact: true }).click();
-  await page.getByText('分页会话 40', { exact: true }).waitFor();
-  await page.getByRole('button', { name: '返回第一页会话', exact: true }).click();
-  await page.getByText('分页会话 0', { exact: true }).waitFor();
+  assert.equal(await page.getByText('分页会话 20', { exact: true }).count(), 0);
+  assert.equal(await page.getByRole('button', { name: '下一页会话', exact: true }).count(), 0);
   const reads = await page.evaluate(() => (window as any).fixture.reads);
   assert.ok(!reads.some((path: string) => /^\/api\/relationship-communication\/conversations(?:\?|$)/.test(path)));
+  assert.ok(reads.some((path: string) => path === '/api/relationship-communication/conversation-summaries?limit=20'));
   assert.ok(reads.includes('/api/relationship-communication/unread-summary'));
 });
 
@@ -164,11 +170,11 @@ test("thread replaces bounded history windows, retains a draft and never reads t
   const page = await openScreen(t);
   await page.evaluate(() => { (window as any).fixture.update({history:true}); (window as any).openDetail(); });
   await page.getByText('历史消息 59',{exact:true}).waitFor();
-  await page.getByRole('textbox',{name:'回复正文',exact:true}).fill('保留未发送草稿');
+  await page.getByRole('textbox',{name:'回复曾伟',exact:true}).fill('保留未发送草稿');
   await page.getByRole('button',{name:'更早的消息',exact:true}).click();
   await page.getByText('历史消息 0',{exact:true}).waitFor();
   assert.equal(await page.getByText('历史消息 59',{exact:true}).count(),0);
-  assert.equal(await page.getByRole('textbox',{name:'回复正文',exact:true}).inputValue(),'保留未发送草稿');
+  assert.equal(await page.getByRole('textbox',{name:'回复曾伟',exact:true}).inputValue(),'保留未发送草稿');
   await page.evaluate(() => (window as any).fixture.update({detailUnread:1}));
   await page.getByText('历史消息 0',{exact:true}).waitFor();
   assert.deepEqual(await page.evaluate(()=>(window as any).fixture.requests),[], 'reading old pages must not move the read cursor backwards');
@@ -191,7 +197,7 @@ test("unified inbox filters contact messages and opens the selected conversation
   assert.equal(await page.getByText("胡家明", { exact: true }).count(), 1);
   assert.equal(await page.getByText("联系提醒0", { exact: true }).count(), 0);
   assert.equal(await page.getByText("复核关系上下文后再决定是否外发。", { exact: true }).count(), 0);
-  await page.getByRole("button", { name: /^曾伟,/ }).click();
+  await page.getByRole("button", { name: /^曾伟 / }).click();
   assert.deepEqual(await page.evaluate(() => (window as any).fixture.navigation), ["/inbox/thread%3Awei"]);
 });
 
@@ -214,7 +220,9 @@ test("reminder filter exposes every typed task reminder without mixing contact r
   const page = await openScreen(t);
   await page.evaluate(() => { (window as any).fixture.typedReminders = true; });
   await page.getByRole("tab", { name: /^通知/ }).click();
-  await page.getByRole("tab", { name: "提醒", exact: true }).click();
+  // NS：種類 = 底部面板单选（选中即关闭）。
+  await page.getByRole("button", { name: "类型：全部", exact: true }).click();
+  await page.getByRole("radio", { name: "提醒", exact: true }).click();
   assert.equal(await page.getByText("曾伟", { exact: true }).count(), 0);
   await page.getByText("联系提醒7", { exact: true }).waitFor();
   assert.equal(await page.getByText(/^联系提醒/u).count(), 8);
@@ -277,7 +285,7 @@ for (const kind of ["loading", "offline", "failure"]) {
 test("a real reply stops at the draft (no send) and the retired privacy panel is gone", async t => {
   const page = await openScreen(t);
   await page.evaluate(() => (window as any).openDetail());
-  const reply = page.getByRole("textbox", { name: "回复正文", exact: true });
+  const reply = page.getByRole("textbox", { name: "回复曾伟", exact: true });
   await reply.waitFor();
   assert.equal(await reply.inputValue(), "");
   assert.equal(await page.getByText("隐私控制暂时不可用。", { exact: true }).count(), 0);
@@ -296,5 +304,5 @@ test("an empty-body server message fails closed instead of becoming inbox conten
   const page = await openScreen(t);
   await page.evaluate(() => { (window as any).fixture.update({ emptyMessages: true }); (window as any).openDetail(); });
   await page.getByText("消息内容暂时无法确认，请重新读取。", { exact: true }).waitFor();
-  assert.equal(await page.getByRole("textbox", { name: "回复正文", exact: true }).count(), 0);
+  assert.equal(await page.getByRole("textbox", { name: "回复曾伟", exact: true }).count(), 0);
 });

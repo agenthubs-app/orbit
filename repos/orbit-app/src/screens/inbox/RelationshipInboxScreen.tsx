@@ -8,7 +8,6 @@ import { MessagesOfflineNotice, OutboxMessageBubble, UnsentEndedNotice } from ".
 import { useRelationshipMessageOutbox, type RelationshipMessageOutbox } from "../../hooks/useRelationshipMessageOutbox";
 import { conversationOutboxMessages, endedConversationMessages, overlayOutboxOnSummaryPage, type OutboxRelationshipMessage } from "../../view-models/relationship-outbox";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { MessageInboxList } from "./MessageInboxList";
 import { Ionicons } from "@expo/vector-icons";
 import { randomUUID } from "expo-crypto";
 import { type Href, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
@@ -86,163 +85,9 @@ import {
 } from "../../performance/app-performance";
 
 type InboxSection = "alerts" | "threads";
-type ClientGet = (endpoint: string, options?: { signal?: AbortSignal }) => Promise<ApiResult<unknown>>;
-type ClientPost = (endpoint: string, body: unknown) => Promise<ApiResult<unknown>>;
-type ClientPut = (endpoint: string, body: unknown) => Promise<ApiResult<unknown>>;
-type ClientPatch = (endpoint: string, body: unknown, options?: { signal?: AbortSignal }) => Promise<{
-  data?: unknown;
-  error?: { message: string };
-  success: boolean;
-  status?: number;
-}>;
+import { firstParam, localResourceState, useInboxIdentity, useInboxRequests, useInboxResource, type ClientGet, type ClientPatch, type ClientPost, type ClientPut } from "./inbox-requests";
 
-function useInboxIdentity(routeKey: string) {
-  const auth = useOrbitAuthSession();
-  const server = useOrbitApiBaseUrl();
-  const actorId = auth.actorId ?? "";
-  const ready = auth.ready && auth.signedIn && server.ready && Boolean(actorId);
-  // Opaque keys isolate reads and local drafts without storing credentials.
-  const scopeKey = useMemo(() => randomUUID(), [actorId, auth.cookieHeader, server.baseUrl, ready, routeKey]);
-  return { actorId, ready, scopeKey };
-}
-
-export function useInboxRequests(scopeKey: string) {
-  const locale = useOrbitLocale();
-  const focused = useIsFocused();
-  const [foreground, setForeground] = useState(AppState.currentState === "active");
-  const [resumeIndex, setResumeIndex] = useState(0);
-  const nativeActive = useRef(foreground);
-  const scope = useMemo(() => ({ key: randomUUID(), ready: focused && foreground, controller: new AbortController() }),
-    [scopeKey, focused, foreground, resumeIndex]);
-  const latest = useRef(scope);
-  latest.current = scope;
-  const client = useOrbitApiClient({ scopeKey: scope.key });
-  useEffect(() => {
-    const listener = AppState.addEventListener("change", state => {
-      const active = state === "active";
-      // Revoke before React commits so a late 401 cannot expire this session.
-      if (!active) latest.current.controller.abort();
-      if (active && !nativeActive.current) setResumeIndex(value => value + 1);
-      nativeActive.current = active;
-      setForeground(active);
-    });
-    return () => {
-      listener.remove();
-      latest.current.controller.abort();
-    };
-  }, []);
-  useEffect(() => {
-    // React may replay mount effects; that setup needs a new live controller.
-    if (scope.controller.signal.aborted) scope.controller = new AbortController();
-    return () => scope.controller.abort();
-  }, [scope]);
-  const isCurrent = useCallback(() => latest.current === scope && scope.ready && !scope.controller.signal.aborted, [scope]);
-  const request = useCallback(async (method: "get" | "post" | "patch" | "put", endpoint: string, body?: unknown, signal?: AbortSignal): ReturnType<ClientGet> => {
-    const inactive: ApiResult<unknown> = { success: false, status: 0, meta: { featureMode: null, privacy: null, runtimeBoundary: null }, error: { code: "ORBIT_APP_INACTIVE_REQUEST", message: locale.t("inbox.requestInactive") } };
-    if (!isCurrent() || signal?.aborted) return inactive;
-    const controller = new AbortController();
-    const abort = () => controller.abort();
-    signal?.addEventListener("abort", abort, { once: true });
-    scope.controller.signal.addEventListener("abort", abort, { once: true });
-    try {
-      const performanceScenario = method === "get" && isAppPerformanceEnabled()
-        ? appPerformanceScenarioForPath(endpoint)
-        : null;
-      const execute = () => client[method]<unknown>(endpoint, { body, signal: controller.signal });
-      const result = performanceScenario
-        ? await measureAppPerformance(
-            appPerformanceInput("app.resource", performanceScenario),
-            execute,
-          )
-        : await execute();
-      return isCurrent() && !controller.signal.aborted ? result : inactive;
-    } finally {
-      signal?.removeEventListener("abort", abort);
-      scope.controller.signal.removeEventListener("abort", abort);
-    }
-  }, [client, isCurrent, scope]);
-  const clientGet = useCallback((endpoint: string, options?: { signal?: AbortSignal }) => request("get", endpoint, undefined, options?.signal), [request]);
-  const clientPost = useCallback((endpoint: string, body: unknown) => request("post", endpoint, body), [request]);
-  const clientPatch = useCallback((endpoint: string, body: unknown, options?: { signal?: AbortSignal }) => request("patch", endpoint, body, options?.signal), [request]);
-  const clientPut = useCallback((endpoint: string, body: unknown) => request("put", endpoint, body), [request]);
-  return { clientGet, clientPost, clientPatch, clientPut, isCurrent };
-}
-
-// Inbox permissions/content must be confirmed by this foreground lifetime.
-// Keep ordinary refresh behavior without changing other screens' cache policy.
-interface InboxResourceOptions {
-  clearOnRefresh?: boolean;
-  /** Sprint 0119: false while the device mirror is the source (no request, no polling). */
-  enabled?: boolean;
-  isValid?: (data: unknown) => boolean;
-  refreshIntervalMs?: number;
-}
-
-function useInboxResource(path: string, isEmpty: (data: unknown) => boolean,
-  clientGet: ClientGet, isCurrent: () => boolean, options: InboxResourceOptions = {}): ApiResourceState<unknown> {
-  const locale = useOrbitLocale();
-  const [attempt, setAttempt] = useState(0);
-  const pending = useRef<AbortController | null>(null);
-  const emptyRef = useRef(isEmpty);
-  emptyRef.current = isEmpty;
-  const validRef = useRef(options.isValid);
-  validRef.current = options.isValid;
-  const [snapshot, setSnapshot] = useState<{ clientGet: ClientGet; path: string; state: RouteState<unknown>; refreshing: boolean } | null>(null);
-  const refresh = useCallback(() => {
-    if (!isCurrent()) return;
-    pending.current?.abort();
-    setSnapshot(previous => ({ clientGet, path, state: !options.clearOnRefresh && previous?.clientGet === clientGet && previous.path === path ? previous.state : { kind: "loading" }, refreshing: true }));
-    setAttempt(value => value + 1);
-  }, [clientGet, isCurrent, options.clearOnRefresh, path]);
-  const enabled = options.enabled !== false;
-  useEffect(() => {
-    if (!isCurrent() || !enabled) return;
-    const controller = new AbortController();
-    pending.current = controller;
-    void clientGet(path, { signal: controller.signal }).then(received => {
-      if (!isCurrent() || controller.signal.aborted) return;
-      const result = received.success && (received.status < 200 || received.status >= 300)
-        ? { ...received, success: false as const, error: { code: "ORBIT_APP_UNEXPECTED_STATUS", message: locale.t("inbox.requestFailed") } }
-        : received.success && validRef.current && !validRef.current(received.data)
-          ? { ...received, success: false as const, error: { code: "ORBIT_APP_INVALID_MESSAGE_STATE", message: locale.t("inbox.invalidMessageState") } }
-          : received;
-      setSnapshot({ clientGet, path, state: resultToRouteState(result, emptyRef.current), refreshing: false });
-    }).catch(() => {
-      if (!isCurrent() || controller.signal.aborted) return;
-      setSnapshot({ clientGet, path, state: { kind: "failure", status: 0, meta: { featureMode: null, privacy: null, runtimeBoundary: null }, error: { code: "ORBIT_APP_UNEXPECTED_ERROR", message: locale.t("inbox.requestFailed") } }, refreshing: false });
-    });
-    return () => controller.abort();
-  }, [attempt, clientGet, isCurrent, path, enabled]);
-  useEffect(() => {
-    if (!options.refreshIntervalMs || !isCurrent() || !enabled) return;
-    const timer = setInterval(refresh, options.refreshIntervalMs);
-    return () => clearInterval(timer);
-  }, [isCurrent, options.refreshIntervalMs, refresh, enabled]);
-  return { ...(isCurrent() && snapshot?.clientGet === clientGet && snapshot.path === path ? snapshot.state : { kind: "loading" as const }), refresh,
-    refreshing: isCurrent() && snapshot?.clientGet === clientGet && snapshot.path === path ? snapshot.refreshing : false };
-}
-
-function firstParam(value: string | string[] | undefined): string {
-  if (Array.isArray(value)) {
-    return value[0] ?? "";
-  }
-
-  return value ?? "";
-}
-
-const LOCAL_META = { featureMode: null, privacy: null, runtimeBoundary: null };
-
-/**
- * Sprint 0119: a device-mirror read in the shape the inbox's network resources
- * have, so the screen renders the same states. Readable → the local data;
- * a first sync that failed → failure; otherwise loading.
- */
-function localResourceState(local: Pick<LocalRelationshipConversationsState, "freshness" | "refresh">, data: unknown | null, empty: boolean, failureMessage: string): ApiResourceState<unknown> {
-  const refresh = () => { void local.refresh(); };
-  if (local.freshness.readable && data !== null) return { kind: empty ? "empty" : "success", data, meta: LOCAL_META, status: 200, refresh, refreshing: local.freshness.refreshing };
-  if (local.freshness.failure) return { kind: "failure", error: { code: "ORBIT_APP_SYNC_FAILURE", message: failureMessage }, meta: LOCAL_META, status: 0, refresh, refreshing: false };
-  return { kind: "loading", refresh, refreshing: local.freshness.refreshing };
-}
+// 请求层已挪到 ./inbox-requests（2026-11-30 NS 受信箱）；这里保留旧地址参数的流程：推送打开（?deliveryId）、新建会话（?participantName / ?organization / ?contactId）。
 
 interface DeliveryView {
   body: string;
@@ -632,181 +477,11 @@ function ScopedRelationshipInboxScreen({ actorId, scopeKey, seedContactId, deliv
             participantName: seedName
           }}
           setComposing={setComposing}
+          // 取消新建会话：去掉旧地址参数，回到新受信箱（NsInboxScreen 见到这些参数才交给本页）。
+          onCancelCompose={() => { setComposing(false); if (seedName || seedOrganization || seedContactId) router.setParams({ participantName: undefined, organization: undefined, contactId: undefined }); }}
           composing={composing}
         />
         </View>
-      ) : null}
-    </InboxLayout>
-  );
-}
-
-export function RelationshipInboxThreadScreen() {
-  const locale = useOrbitLocale();
-  const params = useLocalSearchParams<{ id?: string | string[]; appointmentId?: string | string[] }>();
-  const conversationId = firstParam(params.id);
-  const appointmentId = firstParam(params.appointmentId);
-  const { actorId, ready, scopeKey } = useInboxIdentity(conversationId);
-  if (!ready) return <InboxLayout title={locale.t("inbox.messageTitle")}><LoadingState /></InboxLayout>;
-  if (!conversationId) return <InboxLayout title={locale.t("inbox.messageTitle")}><ErrorState message={locale.t("inbox.missingConversation")} title={locale.t("inbox.conversationUnavailable")} /></InboxLayout>;
-  return <ScopedRelationshipInboxThreadScreen key={scopeKey} actorId={actorId} conversationId={conversationId} scopeKey={scopeKey} appointmentId={appointmentId} />;
-}
-
-function ScopedRelationshipInboxThreadScreen({ actorId, conversationId, scopeKey, appointmentId = "" }: { actorId: string; conversationId: string; scopeKey: string; appointmentId?: string }) {
-  const locale = useOrbitLocale();
-  const router = useRouter();
-  const { colors } = useOrbitTheme();
-  const { clientGet, clientPost, clientPut, isCurrent } = useInboxRequests(scopeKey);
-  const [historyCursor, setHistoryCursor] = useState<string | null>(null);
-  // Sprint 0119: where the device mirror holds relationship messages the conversation and its whole history
-  // are read from it (older pages too); sending, saving a draft and marking read need the network.
-  const localThread = useLocalRelationshipThread(conversationId, historyCursor);
-  const fromDevice = localThread.available && localThread.freshness.readable;
-  const offline = fromDevice && localThread.freshness.offline;
-  const localConversation = fromDevice ? localThread.conversations.find(row => row.conversationId === conversationId) ?? null : null;
-  const localAsOf = localThread.freshness.lastSyncedAt ?? new Date(0).toISOString();
-  const localSummaryPage = useMemo(() => localConversation ? localConversationSummaryPage([localConversation], actorId, localAsOf) : null, [localConversation, actorId, localAsOf]);
-  const localMessagePage = useMemo(() => localConversation ? localRelationshipMessagePage([localConversation], localThread.messages, actorId, conversationId, { cursor: historyCursor, asOf: localAsOf }) : null,
-    [localConversation, localThread.messages, actorId, conversationId, historyCursor, localAsOf]);
-  const localGone = fromDevice && !localConversation && !localThread.freshness.refreshing;
-  // Sprint 0135: this conversation's messages written offline go after the server's (latest page only).
-  const outbox = useRelationshipMessageOutbox(localThread);
-  const queuedHere = useMemo(() => conversationOutboxMessages(outbox.messages, conversationId), [outbox.messages, conversationId]);
-  const networkSummaryState = useInboxResource(`/api/relationship-communication/conversation-summaries?conversationId=${encodeURIComponent(conversationId)}&limit=1`, () => false,
-    clientGet, isCurrent, { isValid: data => {
-      const page = decodeConversationSummaryPage(data, actorId);
-      return !!page && page.items.length === 1 && page.items[0]?.conversationId === conversationId;
-    }, refreshIntervalMs: MESSAGE_STATE_FOREGROUND_REFRESH_MS, enabled: !localThread.available });
-  const summaryState = localThread.available ? localResourceState(localThread, localSummaryPage, false, locale.t("inbox.requestFailed")) : networkSummaryState;
-  const networkMessageState = useInboxResource(
-    `${relationshipCommunicationConversationPath(conversationId)}/messages?limit=30&direction=older${historyCursor ? `&cursor=${encodeURIComponent(historyCursor)}` : ""}`,
-    (data) => decodeRelationshipMessagePage(data, actorId, conversationId)?.items.length === 0,
-    clientGet, isCurrent, {
-      isValid: (data) => decodeRelationshipMessagePage(data, actorId, conversationId)?.direction === "older",
-      refreshIntervalMs: MESSAGE_STATE_FOREGROUND_REFRESH_MS,
-      enabled: !localThread.available,
-    }
-  );
-  const messageState = localThread.available ? localResourceState(localThread, localMessagePage, !localMessagePage?.items.length, locale.t("inbox.requestFailed")) : networkMessageState;
-  const localThreadRefresh = localThread.refresh;
-  useEffect(() => {
-    if (!localThread.available || !isCurrent()) return;
-    const timer = setInterval(() => { void localThreadRefresh(); }, MESSAGE_STATE_FOREGROUND_REFRESH_MS);
-    return () => clearInterval(timer);
-  }, [localThread.available, localThreadRefresh, isCurrent]);
-  const refresh = useCallback(() => { setHistoryCursor(null); if (localThread.available) void localThreadRefresh(); else { summaryState.refresh(); messageState.refresh(); } },
-    [localThread.available, localThreadRefresh, summaryState.refresh, messageState.refresh]);
-  const summary = decodeConversationSummaryPage(summaryState.kind === "success" ? summaryState.data : null, actorId)?.items[0];
-  const state = { ...(summaryState.kind === "failure" || summaryState.kind === "offline" ? summaryState
-    : messageState.kind === "failure" || messageState.kind === "offline" ? messageState
-    : summaryState.kind === "loading" ? summaryState : messageState), refresh,
-    refreshing: summaryState.refreshing || messageState.refreshing };
-  const stateData = state.kind === "success" || state.kind === "empty" ? state.data : null;
-  const page = decodeRelationshipMessagePage(stateData, actorId, conversationId);
-  const contactName = useConversationContactNames();
-  const detail = page && summary && page.conversation.qualificationVersion === summary.qualificationVersion ? relationshipMessagePageView(page, actorId, locale.language, contactName) : null;
-  const retainedDetail = useRef<RelationshipThreadDetailView | null>(null);
-  const retainedContactId = useRef("");
-  if (detail) {
-    retainedDetail.current = detail;
-    retainedContactId.current = page!.conversation.contactId;
-  }
-  const contentReady = Boolean(detail);
-  const currentContent = useRef(contentReady);
-  currentContent.current = contentReady;
-  const isContentCurrent = useCallback(() => isCurrent() && currentContent.current, [isCurrent, contentReady]);
-  const readAttempt = useRef<{ data: unknown; key: string } | null>(null);
-  const [readError, setReadError] = useState("");
-
-  useEffect(() => subscribeMessageStateInvalidation(state.refresh), [state.refresh]);
-  useEffect(() => {
-    if (!stateData || !isContentCurrent()) return;
-    const last = page?.items.at(-1);
-    const target = !historyCursor && summary && summary.unreadCount > 0 && last ? { conversationId, lastReadMessageId: last.messageId } : null;
-    if (!target) {
-      setReadError("");
-      return;
-    }
-    // Offline the conversation stays unread on the server and on the device until the next online open.
-    if (offline) {
-      setReadError(`${locale.t("inbox.markRead")} · ${locale.t("sync.needsNetwork")}`);
-      return;
-    }
-    const key = `${target.conversationId}\u001f${target.lastReadMessageId}`;
-    const previousAttempt = readAttempt.current;
-    if (previousAttempt && previousAttempt.data === stateData && previousAttempt.key === key) return;
-    readAttempt.current = { data: stateData, key };
-    setReadError("");
-    void clientPost(relationshipCommunicationReadPath(target.conversationId), {
-      lastReadMessageId: target.lastReadMessageId,
-    }).then(result => {
-      if (!isContentCurrent() || readAttempt.current?.data !== stateData) return;
-      if (!result.success || result.status === undefined || result.status < 200 || result.status >= 300
-        || !relationshipReadReceiptMatches(result.data, target)) {
-        setReadError(locale.t("inbox.readUnconfirmed"));
-        return;
-      }
-      setReadError("");
-      emitMessageStateInvalidation();
-    }).catch(() => {
-      if (isContentCurrent() && readAttempt.current?.data === stateData) {
-        setReadError(locale.t("inbox.readUnconfirmed"));
-      }
-    });
-  }, [actorId, clientPost, isContentCurrent, stateData, historyCursor, summary?.unreadCount, offline]);
-
-  return (
-    <InboxLayout
-      refreshControl={
-        <RefreshControl
-          onRefresh={state.refresh}
-          refreshing={state.refreshing}
-          tintColor={colors.accentText}
-        />
-      }
-      // QA-C3: the header names the person, like Messages (was "Messages" over a "Conversation with …" heading).
-      title={detail?.participantName || locale.t("inbox.messageTitle")}
-      onBack={() => router.canGoBack() ? router.back() : router.replace('/inbox?tab=messages' as Href)}
-    >
-      {!conversationId ? (
-        <ErrorState message={locale.t("inbox.missingConversation")} title={locale.t("inbox.conversationUnavailable")} />
-      ) : null}
-      {offline ? outbox.enabled ? <MessagesOfflineNotice lastSyncedAt={localThread.freshness.lastSyncedAt} /> : <OfflineNotice lastSyncedAt={localThread.freshness.lastSyncedAt} /> : null}
-      {localGone ? <ErrorState message={locale.t("inbox.conversationGone")} title={locale.t("inbox.conversationUnavailable")} /> : null}
-      {conversationId && !localGone && state.kind === "loading" ? <LoadingState /> : null}
-      {conversationId && state.kind === "offline" ? (
-        <ErrorState message={state.error.message} title={locale.t("inbox.serverUnavailable")} />
-      ) : null}
-      {conversationId && state.kind === "failure" ? (
-        <ErrorState message={state.error.message} />
-      ) : null}
-      {page && summary && !detail ? <ErrorState message={locale.t("inbox.invalidMessageState")} /> : null}
-      {historyCursor ? <ActionButton icon="arrow-forward-outline" label={locale.t("inbox.latestMessages")} onPress={refresh} variant="secondary" /> : null}
-      {detail && page?.nextCursor ? <ActionButton icon="chevron-up-outline" label={locale.t("inbox.olderMessages")} onPress={() => setHistoryCursor(page.nextCursor)} variant="secondary" /> : null}
-      {conversationId && readError ? <Text accessibilityRole="alert">{readError}</Text> : null}
-      {conversationId && retainedDetail.current ? (
-        <View style={!detail ? { display: "none" } : undefined}>
-        <ThreadDetail
-          clientGet={clientGet}
-          clientPost={clientPost}
-          clientPut={clientPut}
-          contactId={retainedContactId.current}
-          isCurrent={isContentCurrent}
-          detail={retainedDetail.current}
-          delivery={detail && page ? { actorId, qualificationVersion: page.conversation.qualificationVersion } : undefined}
-          offline={offline}
-          outbox={detail && fromDevice ? outbox : undefined}
-          queued={historyCursor ? [] : queuedHere}
-          focusAppointmentId={appointmentId}
-        />
-        </View>
-      ) : null}
-      {/* QA-C3: the mute switch is a setting of the conversation, so it sits under it instead of above the messages. */}
-      {conversationId && detail && !offline ? <NotificationDeliverySettings conversationId={conversationId}/> : null}
-      {conversationId && state.kind === "empty" && queuedHere.length === 0 ? (
-        <EmptyState
-          message={locale.t("inbox.emptyMessagesBody")}
-          title={locale.t("inbox.emptyMessagesTitle")}
-        />
       ) : null}
     </InboxLayout>
   );
@@ -952,7 +627,8 @@ function InboxContent({
   onOpenConversation,
   onSetCreatedThread,
   seed,
-  setComposing
+  setComposing,
+  onCancelCompose
 }: {
   onLoadMoreMessages: (() => void) | undefined;
   loadingMore: boolean;
@@ -970,6 +646,7 @@ function InboxContent({
   onSetCreatedThread: (thread: RelationshipCreatedThreadView | null) => void;
   seed: { contactId: string; organization: string; participantName: string };
   setComposing: (value: boolean) => void;
+  onCancelCompose: () => void;
 }) {
   const locale = useOrbitLocale();
   const { styles } = useStyles();
@@ -1017,7 +694,7 @@ function InboxContent({
           onSetCreatedThread(null);
           setComposing(true);
         }}
-        onCancel={() => setComposing(false)}
+        onCancel={onCancelCompose}
         onCreated={(thread) => {
           onSetCreatedThread(thread);
           setComposing(false);
@@ -1030,9 +707,8 @@ function InboxContent({
   if (!contentReady) return null;
 
   return <>
-    <MessageInboxList conversations={view.conversations} onOpen={onOpenConversation} />
+    {/* 会话列表在新受信箱（src/ns/pages/inbox）；旧页只走旧地址参数的流程，不再画列表。 */}
     {batchError || pageError ? <Text accessibilityRole="alert">{batchError || pageError}</Text> : null}
-    {onLoadMoreMessages ? <ActionButton icon="chevron-down-outline" disabled={loadingMore} label={locale.t("inbox.nextConversationPage")} onPress={onLoadMoreMessages} variant="secondary" /> : null}
   </>;
 }
 
@@ -1051,74 +727,6 @@ function InboxSegmentedControl({
   return <Segmented accessibilityLabel={locale.t("inbox.title")} value={activeSection} onChange={onChange}
     segments={[{ key: "threads", label: `${locale.t("inbox.messagesTab")}${messageCount ? ` · ${messageCount}` : ""}` },
       { key: "alerts", label: `${locale.t("inbox.alertsTab")}${alertCount ? ` · ${alertCount}` : ""}` }]} />;
-}
-
-function ConversationList({
-  conversations,
-  onSelect,
-  query
-}: {
-  conversations: RelationshipConversationView[];
-  onSelect: (conversationId: string) => void;
-  query: string;
-}) {
-  const locale = useOrbitLocale();
-  const { colors, styles } = useStyles();
-  const { fontScale } = useWindowDimensions();
-  const normalizedQuery = query.trim().toLocaleLowerCase();
-  const visibleConversations = normalizedQuery
-    ? conversations.filter((conversation) =>
-        [
-          conversation.name,
-          conversation.organization,
-          conversation.subject,
-          conversation.preview
-        ]
-          .join(" ")
-          .toLocaleLowerCase()
-          .includes(normalizedQuery)
-      )
-    : conversations;
-
-  return (
-      <View style={styles.mailList}>
-        {visibleConversations.length > 0 ? (
-          visibleConversations.map((conversation) => (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`${conversation.name}，${conversation.subject}，${conversation.lastAt}，${conversation.preview}${conversation.unreadCount > 0 ? `，${locale.t("inbox.unreadCount", { count: conversation.unreadCount })}` : ""}`}
-              key={conversation.id}
-              onPress={() => onSelect(conversation.id)}
-              style={({ pressed }) => [
-                styles.threadRow,
-                pressed ? styles.pressed : null
-              ]}
-            >
-              <View style={styles.unreadGutter}>
-                {conversation.unreadCount > 0 ? (
-                  <Ionicons color={colors.accentText} name="ellipse" size={8} />
-                ) : null}
-              </View>
-              <View style={[styles.listRowBody, fontScale > 1.3 && styles.listRowBodyLarge]}>
-                <View style={[styles.listCopy, fontScale > 1.3 && styles.listCopyLarge]}>
-                  <Text style={[styles.listHeadline, conversation.unreadCount > 0 && styles.listHeadlineUnread]}>
-                    <Text>{conversation.name}</Text>{" · "}<Text>{conversation.subject}</Text>
-                  </Text>
-                  <Text style={styles.listPreview}>{conversation.preview}</Text>
-                </View>
-                <Text style={[styles.listDate, fontScale > 1.3 && styles.listDateLarge]}>{conversation.lastAt}</Text>
-              </View>
-            </Pressable>
-          ))
-        ) : (
-          <View style={styles.emptyInboxSection}>
-            <Ionicons color={colors.ink3Text} name="search-outline" size={22} />
-            <Text style={styles.emptyInboxTitle}>{locale.t(query.trim() ? "inbox.noSearchResults" : "inbox.noMessages")}</Text>
-            <Text style={styles.threadPreview}>{locale.t(query.trim() ? "inbox.searchHint" : "inbox.messagesHint")}</Text>
-          </View>
-        )}
-      </View>
-  );
 }
 
 function ThreadDetail({
@@ -1211,252 +819,8 @@ function ThreadDetail({
           <OutboxMessageBubble key={message.mutationId} message={message} senderLabel={locale.t("inbox.me")} onRetry={id => { void outbox?.retry(id).catch(() => undefined); }} onDiscard={id => { void outbox?.discard([id]).catch(() => undefined); }} />
         ))}
       </View>
-      {previewOnly ? (
-        <Text style={styles.safetyText}>{locale.t("inbox.previewOnly")}</Text>
-      ) : (
-        <>
-          <ReplyComposer clientGet={clientGet} clientPost={clientPost} clientPut={clientPut} contactId={contactId ?? ""} isCurrent={isCurrent} detail={detail} delivery={delivery} offline={offline}
-            queueReply={delivery && outbox?.enabled && (offline || queued.length > 0) ? outbox : undefined} />
-        </>
-      )}
-    </View>
-  );
-}
-
-function ReplyComposer({
-  clientGet,
-  clientPut,
-  contactId,
-  isCurrent,
-  detail,
-  clientPost,
-  delivery,
-  offline = false,
-  queueReply,
-}: {
-  clientGet: ClientGet;
-  clientPut?: ClientPut | undefined;
-  contactId: string;
-  isCurrent: () => boolean;
-  detail: RelationshipThreadDetailView;
-  clientPost: ClientPost;
-  delivery?: { actorId: string; qualificationVersion: string } | undefined;
-  offline?: boolean;
-  /** Sprint 0135: set while the reply must go through the device queue (offline, or behind queued messages). */
-  queueReply?: RelationshipMessageOutbox | undefined;
-}) {
-  const locale = useOrbitLocale();
-  const { colors, styles } = useStyles();
-  const auth = useOrbitAuthSession();
-  const server = useOrbitApiBaseUrl();
-  const router = useRouter();
-  const [body, setBody] = useState(detail.draftReply);
-  const draftEdited = useRef(false);
-  const [rewriteError, setRewriteError] = useState<string | null>(null);
-  const [staged, setStaged] = useState("");
-  // contact-reach U1 (2026-11-16): messages to an Orbit contact are really sent again (the 10-27 "drafts only" rule is gone).
-  const [sending, setSending] = useState(false);
-  const [sendFailed, setSendFailed] = useState(false);
-  const [draftStatus, setDraftStatus] = useState<"idle" | "saving" | "saved" | "failed">("idle");
-  // "Saved" belongs to the exact text of one save request (Sprint 0122, Codex
-  // 104-A): edits while it is in flight keep the composer unsaved, and a receipt
-  // that outlives this request scope is dropped. One save is in flight at a time
-  // so an older write cannot land after a newer one.
-  const [draftSaveInFlight, setDraftSaveInFlight] = useState(false);
-  const draftSaveRequest = useRef<object | null>(null);
-  const currentBody = useRef(body);
-  currentBody.current = body;
-  const attempt = useRef<{ body: string; requestId: string; qualificationVersion: string } | null>(null);
-  const sendRequest = useRef<object | null>(null);
-  // Sprint 0135: the server time of the draft this composer knows; an offline send retires only that draft,
-  // never one saved after the message was written.
-  const knownDraftUpdatedAt = useRef<string | null>(null);
-  useEffect(() => { sendRequest.current = null; setSending(false); }, [isCurrent]);
-  useEffect(() => {
-    draftSaveRequest.current = null;
-    setDraftSaveInFlight(false);
-    setDraftStatus(status => status === "saving" ? "idle" : status);
-  }, [isCurrent]);
-  useEffect(() => { setRewriteError(null); }, [isCurrent]);
-
-  async function queueOfflineReply() {
-    if (!delivery || !queueReply || !isCurrent() || sendRequest.current || attempt.current || !body.trim()) return;
-    const request = {}; sendRequest.current = request; setSending(true); setSendFailed(false);
-    try {
-      await queueReply.enqueue({ conversationId: detail.conversationId, body: body.trim(), qualificationVersion: delivery.qualificationVersion, retireDraftThrough: knownDraftUpdatedAt.current });
-      if (!isCurrent() || sendRequest.current !== request) return;
-      draftEdited.current = true; setBody(""); setDraftStatus("idle");
-    } catch { if (isCurrent() && sendRequest.current === request) setSendFailed(true); }
-    finally { if (sendRequest.current === request) { sendRequest.current = null; setSending(false); } }
-  }
-
-  async function sendReply() {
-    if (queueReply && !attempt.current) { await queueOfflineReply(); return; }
-    if (!delivery || offline || !isCurrent() || sendRequest.current || (!body.trim() && !attempt.current)) return;
-    // The same text retried keeps its request id, so the server answers with the first delivery instead of a second message.
-    const currentAttempt = attempt.current ?? { body: body.trim(), requestId: randomUUID(), qualificationVersion: delivery.qualificationVersion };
-    const built = buildRelationshipMessageDeliveryRequest({ ...currentAttempt, conversationId: detail.conversationId });
-    if (!built.success) { setSendFailed(true); return; }
-    attempt.current = currentAttempt;
-    const request = {}; sendRequest.current = request; setSending(true); setSendFailed(false);
-    try {
-      const result = await clientPost(built.request.endpoint, { ...built.request.body, requestId: currentAttempt.requestId });
-      if (!isCurrent() || sendRequest.current !== request) return;
-      if (!result.success || result.status < 200 || result.status >= 300 || !relationshipDeliveryReceiptMatches(result.data, { ...currentAttempt, conversationId: detail.conversationId, senderAccountId: delivery.actorId })) {
-        setSendFailed(true); return;
-      }
-      attempt.current = null; draftEdited.current = true; setBody(""); setDraftStatus("idle"); emitMessageStateInvalidation();
-      // The delivery retires the saved draft on the server (Sprint 0122); no separate clear can fail here or erase newer text.
-    } catch { if (isCurrent() && sendRequest.current === request) setSendFailed(true); }
-    finally { if (sendRequest.current === request) { sendRequest.current = null; setSending(false); } }
-  }
-
-  // Verified conversations keep the participant's own reply draft on the server
-  // (Sprint 0104); it is loaded once per conversation unless the user is typing.
-  useEffect(() => {
-    if (!delivery || offline || !isCurrent()) return;
-    let current = true;
-    void clientGet(relationshipReplyDraftPath(detail.conversationId)).then(result => {
-      if (!current || !isCurrent() || draftEdited.current || !result.success) return;
-      const draft = decodeRelationshipReplyDraft(result.data, detail.conversationId);
-      if (draft) knownDraftUpdatedAt.current = draft.updatedAt;
-      if (draft?.body) setBody(draft.body);
-    }).catch(() => {});
-    return () => { current = false; };
-  }, [delivery?.actorId, detail.conversationId, isCurrent, offline]);
-
-  async function saveDraft() {
-    if (!delivery || offline || !clientPut || !isCurrent() || draftSaveRequest.current) return;
-    const saving = body;
-    const request = {};
-    draftSaveRequest.current = request;
-    setDraftSaveInFlight(true);
-    setDraftStatus("saving");
-    let outcome: "saved" | "failed" = "failed";
-    try {
-      const result = await clientPut(relationshipReplyDraftPath(detail.conversationId), { body: saving });
-      const saved = result.success ? decodeRelationshipReplyDraft(result.data, detail.conversationId) : null;
-      outcome = saved && saved.body === saving ? "saved" : "failed";
-      if (saved && outcome === "saved") knownDraftUpdatedAt.current = saved.updatedAt;
-    } catch { outcome = "failed"; }
-    if (draftSaveRequest.current !== request || !isCurrent()) return;
-    draftSaveRequest.current = null;
-    setDraftSaveInFlight(false);
-    // Text edited during the save stays unsaved; the edit already reset the status.
-    if (currentBody.current !== saving) return;
-    setDraftStatus(outcome);
-  }
-
-  // QA-C4: a version chosen in iOrbit ("Use this version") lands in the reply box on return.
-  const composerFocused = useIsFocused();
-  useEffect(() => {
-    if (!composerFocused) return;
-    const chosen = takeReplyPolish(detail.conversationId);
-    if (!chosen) return;
-    draftEdited.current = true;
-    setDraftStatus("idle");
-    setStaged("");
-    setBody(chosen);
-  }, [composerFocused, detail.conversationId]);
-
-  useEffect(() => {
-    if (draftEdited.current) return;
-    setBody(detail.draftReply);
-    setRewriteError(null);
-    setStaged("");
-  }, [detail.conversationId, detail.draftReply]);
-
-  function rewriteDraft() {
-    if (!isCurrent()) return;
-    const actorId = auth.actorId;
-    if (!body.trim()) { setRewriteError(locale.t("inbox.writeDraftFirst")); return; }
-    if (!contactId) { setRewriteError(locale.t("inbox.missingContact")); return; }
-    if (!actorId || !server.baseUrl) { setRewriteError(locale.t("inbox.signInForAi")); return; }
-    try {
-      const template = inboxPolishTemplate({ contactId, contactName: detail.participantName, draft: body.trim() });
-      const prefillIntent = registerAiTemplatePrefill({ actorId, baseUrl: server.baseUrl, ...template });
-      beginReplyPolish(detail.conversationId, template.message);
-      setRewriteError(null);
-      router.push({ pathname: "/ai/[id]", params: { id: "new", prefillIntent } } as Href);
-    } catch {
-      setRewriteError(locale.t("inbox.transferFailed"));
-    }
-  }
-
-  if (staged) {
-    return (
-      <View style={styles.stagedBox}>
-        <Text style={styles.stagedTitle}>{locale.t("inbox.replyPreview")}</Text>
-        <Text style={styles.threadPreview}>{locale.t("inbox.previewOnly")}</Text>
-        <Text style={styles.bodyText}>{staged}</Text>
-        <ActionButton
-          icon="pencil-outline"
-          label={locale.t("inbox.continueEditing")}
-          onPress={() => setStaged("")}
-          variant="secondary"
-        />
-      </View>
-    );
-  }
-
-  return (
-    <View style={styles.composer}>
-      <Text style={styles.fieldLabel}>{locale.t("inbox.replyDraft")}</Text>
-      <TextInput
-        accessibilityLabel={locale.t("inbox.replyBody")}
-        editable={!sending && !attempt.current}
-        multiline
-        onChangeText={(value) => {
-          draftEdited.current = true;
-          setDraftStatus("idle");
-          setBody(value);
-        }}
-        placeholder={locale.t(delivery ? "inbox.messagePlaceholder" : "inbox.replyPlaceholder")}
-        placeholderTextColor={colors.ink3Text}
-        style={[styles.input, delivery ? styles.messageInput : null]}
-        value={body}
-      />
-      {rewriteError ? <Text style={styles.errorText}>{rewriteError}</Text> : null}
-      {sendFailed ? <Text accessibilityRole="alert" style={styles.errorText}>{locale.t("inbox.sendFailed")}</Text> : null}
-      {draftStatus === "saved" ? <Text accessibilityRole="text" style={styles.safetyText}>{locale.t("inbox.draftSaved")}</Text> : null}
-      {draftStatus === "failed" ? <Text accessibilityRole="alert" style={styles.errorText}>{locale.t("inbox.draftSaveFailed")}</Text> : null}
-      <Text style={styles.safetyText}>{delivery ? locale.t("inbox.verifiedSafety") : detail.safetyText}</Text>
-      <View style={styles.buttonRow}>
-        <ActionButton
-          disabled={!body.trim() || sending || !!attempt.current}
-          icon="sparkles-outline"
-          label={locale.t("inbox.polishDraft")}
-          onPress={rewriteDraft}
-          variant="secondary"
-        />
-        {delivery && clientPut ? (
-          <ActionButton
-            disabled={offline || sending || !!attempt.current || draftSaveInFlight}
-            icon="save-outline"
-            label={offline ? `${locale.t("inbox.saveDraft")} · ${locale.t("sync.needsNetwork")}` : locale.t(draftSaveInFlight ? "inbox.savingDraft" : "inbox.saveDraft")}
-            onPress={saveDraft}
-            variant="secondary"
-          />
-        ) : null}
-        {delivery ? (
-          <Button
-            variant="primary"
-            size="lg"
-            icon="send"
-            label={locale.t(sending ? "inbox.sending" : "inbox.send")}
-            loading={sending}
-            disabled={(offline && !queueReply) || sending || (!body.trim() && !attempt.current)}
-            onPress={() => void sendReply()}
-          />
-        ) : (
-          <ActionButton
-            disabled={!body.trim()}
-            icon="mail-unread-outline"
-            label={locale.t("inbox.previewReply")}
-            onPress={() => { draftEdited.current = true; setStaged(body.trim()); }}
-          />
-        )}
-      </View>
+      {/* 回复框在新对话页（src/ns/pages/inbox/NsInboxThreadScreen）；这里只剩新建会话后的预览。 */}
+      {previewOnly ? <Text style={styles.safetyText}>{locale.t("inbox.previewOnly")}</Text> : null}
     </View>
   );
 }

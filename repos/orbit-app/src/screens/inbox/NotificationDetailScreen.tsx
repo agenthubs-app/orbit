@@ -12,7 +12,7 @@ import {AppScreen} from '../../components/AppScreen';
 import {Button} from '../../components/ui';
 import {useOrbitLocale} from '../../i18n/OrbitLocaleContext';
 import {useOrbitTheme} from '../../design/theme';
-import {useInboxRequests} from './RelationshipInboxScreen';
+import {useInboxRequests} from './inbox-requests';
 import {notificationKindIcons} from './NotificationInboxList';
 import {OfflineNotice} from '../../components/OfflineNotice';
 import {useLocalInbox} from '../../hooks/useLocalInbox';

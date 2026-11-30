@@ -1,0 +1,230 @@
+{
+ "_note": "NS 受信箱（inbox-iorbit-mobile.html 画板 1–6）。App 状态栏 47（16e）比画板 44 多 3：页面区 app = design + 3。标签栏：画板离底 14，App 离底 安全区 34 + 8 → y 740。顶栏固定：滚动后 App 顶栏到 y 149（壳层 + 页名）/ 99（整页对话 .mw-nav），区从其下 2 起，design = app − 3 + 滚动量。画板 2 对话整页：底部回复条画板 y 820（下内边距 26），App 下内边距 = 安全区 34 → 回复条顶 = 844 − 136 = 708，只比上部 102。画板 4 / 5 面板贴画框底（画框 844 高），App 贴屏幕底同位。开发包从 Metro 拉 11 MB 字体，等 20 s。",
+ "attribution": "inbox-attribution.json",
+ "views": [
+  {
+   "id": "ibx-msg",
+   "design": "inbox-iorbit-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/inbox?board=1",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      858,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibx-msg-end",
+   "design": "inbox-iorbit-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/inbox?board=1&y=100",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      248,
+      582
+     ],
+     "app": [
+      151,
+      582
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibx-thread",
+   "design": "inbox-iorbit-mobile.html",
+   "board": "b2",
+   "path": "/showcase/ns/inbox?board=2",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      650
+     ],
+     "app": [
+      47,
+      650
+     ]
+    },
+    {
+     "name": "actbar",
+     "design": [
+      820,
+      102
+     ],
+     "app": [
+      708,
+      102
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibx-thread-end",
+   "design": "inbox-iorbit-mobile.html",
+   "board": "b2",
+   "path": "/showcase/ns/inbox?board=2&y=110",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      208,
+      600
+     ],
+     "app": [
+      101,
+      600
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibx-notif",
+   "design": "inbox-iorbit-mobile.html",
+   "board": "b3",
+   "path": "/showcase/ns/inbox?board=3",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      991,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibx-notif-end",
+   "design": "inbox-iorbit-mobile.html",
+   "board": "b3",
+   "path": "/showcase/ns/inbox?board=3&y=230",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      378,
+      582
+     ],
+     "app": [
+      151,
+      582
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibx-detail",
+   "design": "inbox-iorbit-mobile.html",
+   "board": "b4",
+   "path": "/showcase/ns/inbox?board=4",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "sheet",
+     "design": [
+      477,
+      367
+     ],
+     "app": [
+      477,
+      367
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibx-kind",
+   "design": "inbox-iorbit-mobile.html",
+   "board": "b5",
+   "path": "/showcase/ns/inbox?board=5",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "sheet",
+     "design": [
+      467,
+      377
+     ],
+     "app": [
+      467,
+      377
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibx-fresh",
+   "design": "inbox-iorbit-mobile.html",
+   "board": "b6",
+   "path": "/showcase/ns/inbox?board=6",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      768,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ]
+  }
+ ]
+}

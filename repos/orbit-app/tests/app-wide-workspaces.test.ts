@@ -124,8 +124,8 @@ export const useSyncedCollection = () => ({ status: "local-ready", records: [], 
 test.before(async () => {
   // Legacy redirect behavior is covered by ink-signal-followups. This fixture
   // exercises the retained tools in the unified relationship workspace.
-  const screens = { ai: "ai/AiScreen", conversation: "ai/AiConversationScreen", actions: "ai/AgentActionsScreen", chat: "chat/RelationshipChatScreen", thread: "chat/RelationshipChatDetailScreen", inbox: "inbox/RelationshipInboxScreen", inboxThread: "inbox/RelationshipInboxScreen", tasks: "tasks/TasksScreen", task: "tasks/TaskDetailScreen", schedule: "schedule/ScheduleScreen", preview: "schedule/ScheduleEventPreviewScreen", followups: "tasks/TasksScreen", ledger: "agent/AgentLedgerScreen" };
-  const imports = Object.entries(screens).map(([key, path]) => `import { ${key === "ledger" ? "AllActionsAgentLedgerScreen" : key === "inboxThread" ? "RelationshipInboxThreadScreen" : path.split("/")[1]} as ${key} } from "./src/screens/${path}";`).join("\n");
+  const screens = { ai: "ai/AiScreen", conversation: "ai/AiConversationScreen", actions: "ai/AgentActionsScreen", chat: "chat/RelationshipChatScreen", thread: "chat/RelationshipChatDetailScreen", inbox: "../ns/pages/inbox/NsInboxScreen", inboxThread: "../ns/pages/inbox/NsInboxThreadScreen", tasks: "tasks/TasksScreen", task: "tasks/TaskDetailScreen", schedule: "schedule/ScheduleScreen", preview: "schedule/ScheduleEventPreviewScreen", followups: "tasks/TasksScreen", ledger: "agent/AgentLedgerScreen" };
+  const imports = Object.entries(screens).map(([key, path]) => `import { ${key === "ledger" ? "AllActionsAgentLedgerScreen" : key === "inboxThread" ? "NsInboxThreadScreen" : path.split("/").at(-1)} as ${key} } from "./src/screens/${path}";`).join("\n");
   const result = await build({ stdin: { contents: `${imports}\nimport React from "react"; import { createRoot } from "react-dom/client"; const screens = { ${Object.keys(screens).join(",")} }; const Screen = screens[new URLSearchParams(location.search).get("screen")]; createRoot(document.getElementById("root")).render(<Screen />);`, loader: "tsx", resolveDir: process.cwd() }, bundle: true, write: false, format: "iife", jsx: "automatic", resolveExtensions: [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".jsx", ".js", ".json"], define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', "process.env": "{}", __DEV__: "false" }, plugins: [{ name: "workspace-boundaries", setup(plugin) {
     plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: "native", namespace: "workspace-native" }));
     // RN Web hardcodes fontScale=1. Replace this native dimension value only;
@@ -193,11 +193,11 @@ for (const scheme of ["light", "dark"] as const) {
   });
   test(`${scheme}: inbox empty filter keeps the compact no-compose boundary`, async t => {
     const page = await open(t, "inbox", scheme);
-    await page.getByRole("tab", { name: "通知", exact: true }).click();
-    // The legacy reminder/signal feed and its filters were retired (fc0569649);
-    // notifications now come only from the typed inbox and its kind filters.
-    await page.getByRole("tab", { name: "动态", exact: true }).click();
-    const empty = page.getByText("暂无通知", { exact: true });
+    await page.getByRole("tab", { name: /^通知/ }).click();
+    // NS 受信箱（2026-11-30）：種類 = 底部面板单选（选中即关闭）；该种类没有通知 = 卡里的 .mw-empty。
+    await page.getByRole("button", { name: "类型：全部", exact: true }).click();
+    await page.getByRole("radio", { name: "更新", exact: true }).click();
+    const empty = page.getByText("没有这类通知", { exact: true });
     await empty.waitFor();
     assert.equal(await empty.evaluate(el => getComputedStyle(el).borderRadius), "0px", "typed inbox empty state stays flat");
     assert.equal(await page.getByRole("textbox").count(), 0);
@@ -211,32 +211,27 @@ for (const scheme of ["light", "dark"] as const) {
     const bounds = await empty.boundingBox(); assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 320);
     await noWrites(page);
   });
-  test(`${scheme}: final inset inbox IORBIT handoff preserves the reply, which stops at the draft`, async t => {
+  test(`${scheme}: final inset inbox thread keeps the reply local until 保存草稿 / 发送`, async t => {
+    // NS 受信箱（2026-11-30）：对话整页 = 固定回复条（一行输入 + 保存草稿 / 发送）；「润色草稿」入口新稿没有（同 Web）。
     const page = await open(t, "inboxThread&insets=true", scheme);
-    const reply = page.getByRole("textbox", { name: "回复正文", exact: true }); await reply.fill("周四可以");
-    // Sprint 0104: the retired privacy panel (legacy chat) is gone.
+    const reply = page.getByRole("textbox", { name: /^回复/ }); await reply.fill("周四可以");
     assert.equal(await page.getByRole("button", { name: "隐私设置", exact: true }).count(), 0);
-    await page.getByRole("button", { name: "润色草稿", exact: true }).click();
-    const navigation = await page.evaluate(() => (window as any).fixture.navigation);
-    assert.equal(navigation[0].pathname, "/ai/[id]"); assert.match(navigation[0].params.prefillIntent, /^ai-prefill-/);
-    assert.doesNotMatch(JSON.stringify(navigation[0]), /周四可以|person-one|林悦/);
+    await page.getByRole("button", { name: "保存草稿", exact: true }).waitFor();
     assert.equal(await reply.inputValue(), "周四可以");
-    assert.deepEqual(await page.evaluate(() => (window as any).fixture.requests), []);
-    assert.equal(await page.getByRole("button", { name: /发送消息/ }).count(), 0);
-
+    await noWrites(page);
   });
 }
 
 for (const scheme of ["light", "dark"] as const) {
   test(`${scheme}: R21 AI history keeps an unsent draft and fits the phone`, async t => {
-    const page = await open(t, "ai", scheme); const draft = page.getByRole("textbox", { name: "询问 iOrbit", exact: true }); await draft.fill("先核对合作资料");
-    await fits(draft);
-    await page.getByRole("button", { name: "会话列表", exact: true }).click();
-    await fits(page.getByPlaceholder("搜索标题和正文").locator(".."));
-    await fits(page.getByRole("button", { name: "讨论合作时间", exact: true }).last());
-    await fits(page.getByRole("button", { name: "讨论合作时间的操作", exact: true }));
-    await page.getByRole("button", { name: "关闭", exact: true }).last().click();
-    assert.equal(await draft.inputValue(), "先核对合作资料"); await noWrites(page);
+    // NS iOrbit（2026-11-30）：输入条 44 高（输入 32 在里面）；会话一覧 = 整页（‹ iOrbit 返回）。
+    const page = await open(t, "ai", scheme); const draft = page.getByRole("textbox", { name: "输入问题或请求", exact: true }); await draft.fill("先核对合作资料");
+    await fits(draft.locator("../.."));
+    await page.getByRole("button", { name: "对话", exact: true }).first().click();
+    await page.getByRole("textbox", { name: "搜索对话", exact: true }).waitFor();
+    await fits(page.getByRole("button", { name: /讨论合作时间/ }).last(), 48);
+    await page.getByRole("button", { name: "iOrbit", exact: true }).click();
+    assert.equal(await page.getByRole("textbox", { name: "输入问题或请求", exact: true }).inputValue(), "先核对合作资料"); await noWrites(page);
     if (process.env.APP_STYLE_SCREENSHOTS) await page.screenshot({ path: `/tmp/orbit-workspaces-ai-${scheme}.png`, fullPage: true });
   });
   test(`${scheme}: completed fold and detail expansion never complete or delete a task`, async t => {
@@ -290,7 +285,7 @@ test("chat list and detail retain navigation and messages; the detail offers no 
 });
 test("iOrbit start offers four direct-send prompts without implicit writes", async t => {
   const page = await open(t, "ai");
-  await page.getByText("有什么可以帮你？", { exact: true }).waitFor();
+  await page.getByText(/需要我帮什么？/).first().waitFor();
   for (const prompt of ["今天先处理哪些事？", "最近有哪些活动适合我？", "回看与某位人脉的讨论", "帮我规划新目标"]) {
     await page.getByRole("button", { name: prompt, exact: true }).waitFor();
   }

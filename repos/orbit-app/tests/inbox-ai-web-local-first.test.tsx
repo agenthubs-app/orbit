@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { nativeUiStubs } from "./helpers/native-ui-stubs";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright";
 import { entityArtifactToDisplay } from "../src/api/schema/ai-artifacts";
@@ -68,9 +69,13 @@ const currentSession = () => session;
 // Sprint 0131: a conversation page is read by row id from the device (the relationship_message rows of this fixture).
 const rowSession = { isCurrent: () => true, readRecordsById: async (kind, ids) => records(kind).filter((row) => ids.includes(row.id)), readPageCopy: async () => null, savePageCopy: async () => {} };
 export const useSyncCoordinatorSession = () => rowSession;
+// The real collection keeps the same records array while nothing changed; so does the fixture (a new array on every
+// render would re-run every effect that depends on it).
+const recordCache = new Map();
+const stableRecords = (kind) => { const next = records(kind); const key = JSON.stringify(next); const hit = recordCache.get(kind); if (hit && hit.key === key) return hit.value; recordCache.set(kind, { key, value: next }); return next; };
 export const useSyncedCollection = ({ kind }) => ({
   status: state.status, error: state.status === "stale" ? "Network request failed" : null,
-  lastSyncedAt: "2026-09-28T08:40:00.000Z", workspaceId: "workspace:one", records: records(kind),
+  lastSyncedAt: "2026-09-28T08:40:00.000Z", workspaceId: "workspace:one", records: stableRecords(kind),
   refresh: refresherFor(kind),
   invalidate: async () => null,
   currentSession,
@@ -92,6 +97,7 @@ export const useOrbitApiBaseUrl = () => ({ ready: true, baseUrl: "https://orbit.
 export const readSnapshot = async () => null;
 export const writeSnapshot = async () => {};
 export const useIsFocused = () => true;
+export const useFocusEffect = () => {};
 export const useGlobalSearchParams = () => ({});
 export const useLocalSearchParams = () => state.params ?? {};
 export const usePathname = () => "/";
@@ -108,7 +114,7 @@ test.before(async () => {
   const result = await build({
     stdin: {
       contents: `import React from "react"; import { createRoot } from "react-dom/client";
-        import { RelationshipInboxScreen } from "./src/screens/inbox/RelationshipInboxScreen";
+        import { NsInboxScreen as RelationshipInboxScreen } from "./src/ns/pages/inbox/NsInboxScreen";
         import { NotificationDetailScreen } from "./src/screens/inbox/NotificationDetailScreen";
         import { AiScreen } from "./src/screens/ai/AiScreen";
         import { AiConversationScreen } from "./src/screens/ai/AiConversationScreen";
@@ -125,7 +131,7 @@ test.before(async () => {
     resolveExtensions: [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".jsx", ".js", ".json"],
     loader: { ".png": "dataurl", ".jpg": "dataurl", ".ttf": "dataurl" },
     define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', "process.env": "{}", __DEV__: "false" },
-    plugins: [{
+    plugins: [nativeUiStubs, {
       name: "inbox-ai-web-boundaries",
       setup(plugin) {
         plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: require.resolve("react-native-web") }));
@@ -138,7 +144,7 @@ test.before(async () => {
   });
   server = createServer((_request, response) => {
     response.setHeader("content-type", "text/html; charset=utf-8");
-    response.end(`<div id="root"></div><script>${result.outputFiles[0]!.text}</script>`);
+    response.end(`<style>html,body,#root{margin:0;height:100%}</style><div id="root"></div><script>${result.outputFiles[0]!.text}</script>`);
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const address = server.address(); assert.ok(address && typeof address !== "string"); url = `http://127.0.0.1:${address.port}`;
@@ -156,7 +162,7 @@ async function open(t: { after(fn: () => Promise<void>): void }, patch: Record<s
   const errors: string[] = [];
   pageErrors.set(page, errors);
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.addInitScript((initialFixture) => { (window as any).global = window; (window as any).initialFixture = initialFixture; }, patch);
+  await page.addInitScript((initialFixture) => { (window as any).process ??= { env: {} }; (window as any).global = window; (window as any).initialFixture = initialFixture; }, patch);
   t.after(async () => { await page.close(); assert.deepEqual(errors, [], "no page errors"); });
   await page.goto(url);
   return page;
@@ -171,6 +177,7 @@ test("with the browser mirror active: the inbox and the AI list read the device 
   await page.getByText("提醒 n1", { exact: true }).waitFor();
   const ai = await open(t, { screen: "ai", status: "stale" });
   await ai.getByText(/^离线 · .+ 时的历史记录$/).first().waitFor();
+  await ai.getByRole("button", { name: "对话", exact: true }).first().click();
   await ai.getByText("东京投资人名单").first().waitFor();
   for (const p of [page, ai]) assert.deepEqual((await requests(p)).filter((request) => /\/api\/inbox\/notifications|\/api\/ai\/conversations\/sessions/.test(request)), []);
 });

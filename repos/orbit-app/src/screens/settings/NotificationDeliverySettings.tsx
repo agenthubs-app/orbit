@@ -7,7 +7,7 @@ import {useOrbitTheme} from '../../design/theme';
 import {Button,Card,Icon,Segmented,Skeleton,Toggle,UiPressable,UiText} from '../../components/ui';
 import {useOrbitTimeZone} from '../../time/OrbitTimeZoneProvider';
 import {PersonalScheduleDateTimePicker} from '../schedule/PersonalScheduleDateTimePicker';
-import {useInboxRequests} from '../inbox/RelationshipInboxScreen';
+import {useInboxRequests} from '../inbox/inbox-requests';
 import type {InboxDeliveryPreferencesDTO,InboxDeliveryPreferencesInput} from '../../api/contract/notification-delivery-policy';
 import {inboxDeliveryPreferencesSchema} from '../../api/schema/notification-delivery-policy';
 import {quietHoursPatch} from './notifications/model';

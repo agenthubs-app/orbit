@@ -13,8 +13,8 @@
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 12 |
 | 只能在线 | 61 |
-| 不读账号数据（布局、跳转、本机设置） | 46 |
-| 合计（路由文件） | 147 |
+| 不读账号数据（布局、跳转、本机设置） | 48 |
+| 合计（路由文件） | 149 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -25,10 +25,10 @@
 | --- | --- | --- | --- | --- |
 | `/settings` | 设置（语言、主题、系统权限、账户入口；R18a） | 0131 | 本机语言、外观、可用系统权限；账户行可读页面副本 self-profile | 本机设置照常可用；登出沿用未同步修改动作表 |
 | `/settings/iorbit` | iOrbit 使用的信息（R18a） | 0131 | 页面副本 self-profile；目标、记忆、搜索能力在线读取；语义搜索偏好仅本机 | 自我介绍副本可读；保存、AI 草稿和删除记忆需要联网 |
-| `/ai` | AI 标签：会话列表、今日摘要 | 0118 | 域 ai-sessions（0118）；今日摘要读页面副本 today-summary（0131）；按需「搜索更多」读 /api/ai/conversations/sessions；LF3：联系人数读域 contacts；计划概要与草稿读页面副本 home-plan-summary / plan-intakes（新鲜期 3 分钟） | 「截至」提示条；会话列表和今日摘要是本机副本；本机只搜标题、第一个问题和最近一条（页面写明）；提新问题需要联网 |
+| `/ai` | iOrbit（2026-11-30 NS 新风格 inbox-iorbit-mobile.html 画板 8–10：新しい会話 · 今月の会話 · 建议问题 · 会話；会話一覧整页） | 0118 | 域 ai-sessions（0118）；建议问题读页面副本 today-summary（0131）；按需「搜索更多」读 /api/ai/conversations/sessions；今月の会話 读 /api/account/usage（agent_chat，联网时）；NS 起不再读联系人数与计划概要（新稿没有） | 「截至」提示条；会话列表和今日摘要是本机副本；本机只搜标题、第一个问题和最近一条（页面写明）；提新问题需要联网 |
 | `/ai/:id` | AI 会话 | 0118 | 域 ai-session-messages（本设备打开过的 20 个会话） | 「截至」；打开过的会话显示本机消息和缓存卡片；发送需要联网；从没打开过的会话需要联网 |
-| `/inbox` | 收件箱（通知和对话） | 0119 | 域 inbox-notifications（0118）、relationship-conversations / relationship-messages（0119）；LF3：通知和对话两份本机数据都可读时，未读数在本机算，不再每 15 秒轮询 /api/inbox/summary（本机副本由每 15 秒的同步条件读保持新鲜） | 「截至」；标已读、处理、发送、存草稿需要联网；网络恢复时立即同步（0131） |
-| `/inbox/:id` | 收件箱里的对话 | 0119 | 域 relationship-messages，按对话按页从本机读（0131） | 「截至」；能往前翻到第一条；发送需要联网 |
+| `/inbox` | 收件箱（2026-11-30 NS 新风格 inbox-iorbit-mobile.html 画板 1 / 3–6：メッセージ / 通知 · 種類 / 通知の詳細 面板） | 0119 | 域 inbox-notifications（0118）、relationship-conversations / relationship-messages（0119）；LF3：通知和对话两份本机数据都可读时，未读数在本机算，不再每 15 秒轮询 /api/inbox/summary（本机副本由每 15 秒的同步条件读保持新鲜） | 「截至」；标已读、处理、发送、存草稿需要联网；网络恢复时立即同步（0131） |
+| `/inbox/:id` | 收件箱里的对话（2026-11-30 NS 整页画板 2：对方小卡 · 气泡 · 日程提案卡 · 底部回复条） | 0119 | 域 relationship-messages，按对话按页从本机读（0131） | 「截至」；能往前翻到第一条；发送需要联网 |
 | `/inbox/notifications/:id` | 通知详情 | 0118 | 域 inbox-notifications | 「截至」；三个处理动作需要联网 |
 | `/inbox/sources/:id` | 通知来源（同通知详情） | 0118 | 域 inbox-notifications | 同通知详情 |
 | `/chat` | 对话列表 | 0119 | 域 relationship-conversations | 「截至」 |
@@ -145,6 +145,8 @@
 | `/showcase/ns/home` | NS ホーム 像素门禁页（开发包和 TestFlight，home-mobile.html 示例数据） | 无（示例数据打包在 App 里；封面图读 Pexels 网图） | 照常显示（封面图需联网） |
 | `/showcase/ns/task` | NS Task 像素门禁页（开发包和 TestFlight，task-mobile.html 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/avatar` | NS プロフィール画像 抽屉像素门禁页（开发包和 TestFlight，avatar-picker.html 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
+| `/showcase/ns/inbox` | NS 受信箱 像素门禁页（开发包和 TestFlight，inbox-iorbit-mobile.html 画板 1–6 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
+| `/showcase/ns/iorbit` | NS iOrbit 像素门禁页（开发包和 TestFlight，inbox-iorbit-mobile.html 画板 7–10 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/contact` | NS 人物ページ 像素门禁页（开发包和 TestFlight，contact-mobile.html 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `(浏览器外壳)` | 浏览器版 HTML 外壳 | 无 | 照常加载 |
 | `/` | 入口跳转 | 无 | 跳到首页或登录页 |
@@ -323,6 +325,8 @@
 | `app/showcase/ns/contact.tsx` | `/showcase/ns/contact` | device-only |
 | `app/showcase/ns/events.tsx` | `/showcase/ns/events` | device-only |
 | `app/showcase/ns/home.tsx` | `/showcase/ns/home` | device-only |
+| `app/showcase/ns/inbox.tsx` | `/showcase/ns/inbox` | device-only |
+| `app/showcase/ns/iorbit.tsx` | `/showcase/ns/iorbit` | device-only |
 | `app/showcase/ns/network.tsx` | `/showcase/ns/network` | device-only |
 | `app/showcase/ns/task.tsx` | `/showcase/ns/task` | device-only |
 | `app/start.tsx` | `/start` | online-only |

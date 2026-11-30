@@ -24,7 +24,7 @@ const TABS = [
   { id: "task", copyKey: "task", icon: "task" },
 ] as const satisfies readonly { id: NavigationIconName; copyKey: string; icon: string }[];
 
-export function NsTabBar({ active, onNavigate }: { active: MainTab | "iorbit"; onNavigate?: (tab: NavigationIconName) => void }) {
+export function NsTabBar({ active, onNavigate }: { active: MainTab | "iorbit" | null; onNavigate?: (tab: NavigationIconName) => void }) {
   const { s, c, dark } = useStyles();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -43,7 +43,7 @@ export function NsTabBar({ active, onNavigate }: { active: MainTab | "iorbit"; o
         {TABS.map((tab) => {
           const on = active === tab.id;
           const label = copy.nav[tab.copyKey];
-          const go = () => onNavigate ? onNavigate(tab.id) : tab.id === "iorbit" ? router.push("/ai" as Href) : on ? undefined : openMainTab(router, MAIN_TAB_PATHS[tab.id]);
+          const go = () => onNavigate ? onNavigate(tab.id) : tab.id === "iorbit" ? (on ? undefined : router.push("/ai" as Href)) : on ? undefined : openMainTab(router, MAIN_TAB_PATHS[tab.id]);
           return (
             <UiPressable key={tab.id} testID={`ns-tab-${tab.id}`} accessibilityRole="tab" accessibilityLabel={label} accessibilityState={{ selected: on }} aria-selected={on} onPress={go} style={[s.item, on && s.itemOn]}>
               <Icon name={tab.icon} size={20} color={on ? c.tabOnInk : c.ink2} />

@@ -51,7 +51,11 @@ import { homeQuestionSnapshot, type HomeQuestionSnapshot } from "../../view-mode
 import { useLocalAiSessions } from "../../hooks/useLocalAiSessions";
 import { localAiSessionPage } from "../../view-models/ai-sessions-local";
 import { buildOfflineAiSessionDelete, buildOfflineAiSessionMutation } from "../../data/sync/ai-session-outbox-mutation";
-import { IOrbitStartView } from "./IOrbitStartView";
+import { NsIOrbitActions } from "../../ns/pages/iorbit/NsIOrbitActions";
+import { NsIOrbitHomeView, NsIOrbitListView, NsIOrbitNoticeView } from "../../ns/pages/iorbit/NsIOrbitViews";
+import { NS_SUGGESTION_ICONS, nsConvGroups, nsRecentConvs } from "../../ns/pages/iorbit/ns-iorbit-model";
+import { useNsChatUsage } from "../../ns/pages/iorbit/ns-iorbit-usage";
+import { useNsSelfAvatar } from "../../ns/self-avatar";
 import { useToast } from "../../components/ui";
 
 function localDateKey(timeZone: string, now = new Date()): string {
@@ -241,19 +245,7 @@ export function AiScreen({ scopeKey, isScopeCurrent = () => true }: { scopeKey?:
     () => false,
     { scopeKey: JSON.stringify([readScope, groupsAttempt]) }
   ), aiSessionGroupListSchema);
-  // LF3: the contact count comes from the contacts domain; the server summary is only the no-mirror fallback.
-  const localContacts = useLocalContacts(false);
-  const contactSummary = validateApiResourceState(useApiResource<unknown>(
-    "/api/contacts/summary", () => false, { scopeKey: readScope, cachePolicy: "network-only", enabled: !localContacts.available }
-  ), contactCardSummarySchema);
-  const localContactCount = localContacts.available && localContacts.freshness.readable ? localContacts.rows.length : null;
-  // LF3: plans have no domain; their last answers are page copies (the plan summary is the one Home keeps).
-  const planIntakesCopy = usePageCopyResource<unknown>("/api/agent/plans/intakes?platform=app", () => false, {
-    copy: { id: "plan-intakes" }, freshForMs: AI_PLAN_COPY_FRESH_MS, accept: value => planIntakeListResponseSchema.safeParse(value).success });
-  const planIntakes = validateApiResourceState(planIntakesCopy, planIntakeListResponseSchema);
-  const planSummaryCopy = usePageCopyResource<unknown>("/api/agent/plans/v2/summary", () => false, {
-    copy: { id: "home-plan-summary" }, freshForMs: AI_PLAN_COPY_FRESH_MS, accept: value => planV2SummaryResponseSchema.safeParse(value).success });
-  const planSummary = validateApiResourceState(planSummaryCopy, planV2SummaryResponseSchema);
+  // NS（2026-11-30）：新稿的 iOrbit 页没有「人脈 n 人」与プラン入口 → 不再读 /api/contacts/summary、plans/intakes、plans/v2/summary（读取只取页面要显示的）。
   const todayNow = new Date();
   // LF17: "today" is the device's day, as on Home, To-do and the calendar (this tab alone was pinned to Tokyo).
   const { timeZone: todayZone } = useOrbitTimeZone();
@@ -286,6 +278,10 @@ export function AiScreen({ scopeKey, isScopeCurrent = () => true }: { scopeKey?:
   const [composerMenuOpen, setComposerMenuOpen] = useState(false);
   const [startedNewChat, setStartedNewChat] = useState(false);
   const [draftMessage, setDraftMessage] = useState("");
+  const [nsSelected, setNsSelected] = useState<AiDrawerHistoryItem | null>(null);
+  const selfAvatar = useNsSelfAvatar();
+  // 页头「今月の会話」：发出去回到这页时重读（GET /api/account/usage 的 agent_chat）。
+  const chatUsage = useNsChatUsage(JSON.stringify([auth.actorId, baseUrl, readScope]), String(refreshIndex));
   const requestedOrigin = aiSessionOriginInputSchema.safeParse({
     entryClient: "app",
     entryPointId: optionalParam(params.entryPointId) || "ai.home",
@@ -744,49 +740,59 @@ export function AiScreen({ scopeKey, isScopeCurrent = () => true }: { scopeKey?:
     else await restoreDeletion(pendingUndo.id, pendingUndo.token);
   }
 
-  return (
-    <IOrbitStartView
-      contactCount={localContactCount ?? (contactSummary.kind === "success" || contactSummary.kind === "empty" ? contactSummary.data.total : -1)}
-      confirmDelete={confirmDelete}
-      deleting={deletingHistoryId !== null}
-      draft={draftMessage}
-      error={sendError ?? historyDeleteError ?? organizationError ?? (failedAiWrite ? failedAiWrite.lastErrorCode === "PIN_LIMIT" ? iorbitR21Copy[locale.language].pinLimit : iorbitR21Copy[locale.language].syncConflict : null) ?? activeHistoryPageError ?? (serverSearchActive && serverSearchState.kind === "failure" ? serverSearchState.error.message : null)}
-      history={historyItems}
-      designMenu={typeof __DEV__ !== "undefined" && __DEV__ && process.env.EXPO_PUBLIC_ORBIT_REDESIGN_MOCK?.includes("open-path") === true && optionalParam(params.menu) === "1"}
-      hasPendingWrites={pendingAiWrites}
-      historyHasMore={historyHasMore && historyQuerySettled}
-      historyLoading={historyKind === "loading" || historyPaging || (serverSearchActive && serverSearchState.kind === "loading")}
-      historyNotice={historyNotices.find((notice) => notice.onRetry) ?? null}
-      historyOpen={historyOpen}
-      historyQuery={historyQuery}
-      offline={aiOffline}
-      offlineAt={localSessions.freshness.lastSyncedAt}
-      onCancelDelete={() => { if (!deleteOperation.current) setConfirmDelete(null); }}
-      onClose={() => { if (router.canGoBack()) router.back(); else router.replace("/home" as Href); }}
-      onConfirmDelete={() => { if (confirmDelete) void deleteHistoryItem(confirmDelete); }}
-      onDelete={item => { if (owns()) { setHistoryDeleteError(null); setConfirmDelete(item); } }}
-      onDiscardFailedWrite={failedAiWrite ? () => { void localSessions.discardFailedMutation(failedAiWrite.mutationId).then(discarded => {
+  // NS（2026-11-30）：新しい会話 / 会話一覧 = src/ns/pages/iorbit（画板 8 / 9 / 10）；读写都是本组件原来的（发送意图、会话列表与搜索、
+  // 分页、ピン / 名前 / 削除 + 取り消し、离线）。旧 IOrbitStartView 里的プラン入口（続ける / レビュー / 新しい目標）新稿没有 → 不画（プラン 在 Task）。
+  const nsError = sendError ?? historyDeleteError ?? organizationError ?? (failedAiWrite ? failedAiWrite.lastErrorCode === "PIN_LIMIT" ? iorbitR21Copy[locale.language].pinLimit : iorbitR21Copy[locale.language].syncConflict : null) ?? activeHistoryPageError ?? (serverSearchActive && serverSearchState.kind === "failure" ? serverSearchState.error.message : null);
+  const nsItems = historyItems.map((item) => ({ id: item.id, title: item.title, updatedAt: item.updatedAt, pinned: item.pinned }));
+  const nsGroups = nsConvGroups(nsItems, locale.t, locale.language);
+  const nsFind = (id: string) => historyItems.find((item) => item.id === id) ?? null;
+  const meName = auth.user?.name?.trim() || auth.user?.email?.trim() || "";
+  // 离线：「オフライン · 11/30 10:12 時点の履歴」（同旧页，东京时间）。
+  const offlineAt = localSessions.freshness.lastSyncedAt;
+  const r21 = iorbitR21Copy[locale.language];
+  const nsOfflineLine = `${r21.offline} · ${offlineAt && !Number.isNaN(new Date(offlineAt).getTime()) ? `${new Intl.DateTimeFormat(locale.language, { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(offlineAt))} ${r21.historyAt}` : r21.savedHistory}`;
+  const nsNotice = nsError || aiOffline || pendingAiWrites || failedAiWrite || pendingUndo || historyNotices.length ? (
+    <NsIOrbitNotice lines={[aiOffline ? nsOfflineLine : null, pendingAiWrites ? iorbitR21Copy[locale.language].syncPending : null, nsError, ...historyNotices.map((n) => n.message)]}
+      action={pendingUndo ? { label: r21.undo, onPress: () => { void undoDelete(); } } : historyNotices.find((n) => n.onRetry) ? { label: historyNotices.find((n) => n.onRetry)!.retryLabel ?? locale.t("common.retry"), onPress: () => historyNotices.find((n) => n.onRetry)!.onRetry!() } : failedAiWrite ? { label: iorbitR21Copy[locale.language].discardChange, onPress: () => { void localSessions.discardFailedMutation(failedAiWrite.mutationId).then((discarded) => {
         if (owns() && discarded) { setOrganizationError(null); setHistoryDeleteError(null); void localSessions.refresh(); }
-      }).catch(() => { if (owns()) setOrganizationError(iorbitR21Copy[locale.language].syncConflict); }); } : undefined}
-      onDraftChange={value => { if (owns()) { navigationLock.current = false; setDraftMessage(value); } }}
-      onHistoryClose={() => setHistoryOpen(false)}
-      onHistoryOpen={() => setHistoryOpen(true)}
-      onHistoryQueryChange={setHistoryQuery}
-      onLoadMore={() => { void loadMoreHistory(); }}
-      onNew={() => startNewChat()}
-      onNewGoal={() => router.push(planNewGoalHref("app") as Href)}
-      onOpen={openHistoryItem}
-      onOpenIntake={intake => router.push(planFlowHref("app", intake.intakeId) as Href)}
-      onOpenGoal={(goal, destination) => router.push((destination === "done" ? planDoneHref("app", goal.planId) : destination === "review" ? planReviewHref("app", goal.planId) : planOverviewHref("app", goal.planId)) as Href)}
-      onPin={item => { void mutateOrganization(item, { pinned: !item.pinned }); }}
-      onRename={(item, title) => { void mutateOrganization(item, { customTitle: title }); }}
-      onScan={() => openCapability("/contacts/new/scan" as Href)}
-      onSend={sendMessage}
-      onUndo={() => { void undoDelete(); }}
-      planIntakes={planIntakes.kind === "success" || planIntakes.kind === "empty" ? planIntakes.data.intakes : []}
-      planGoals={planSummary.kind === "success" || planSummary.kind === "empty" ? planSummary.data.goals.filter(goal => !goal.sample) : []}
-      suggestions={suggestedPrompts.slice(0, 4).map((item, index) => ({ key: String(item.kind), label: item.label, emoji: ["👥", "🎟️", "🎯", "✦"][index] ?? "✦" }))}
-      undoAvailable={pendingUndo !== null}
-    />
+      }).catch(() => { if (owns()) setOrganizationError(iorbitR21Copy[locale.language].syncConflict); }); } } : null} />
+  ) : null;
+  const actions = (
+    <NsIOrbitActions selected={nsSelected} onClose={() => setNsSelected(null)}
+      onPin={(item) => { void mutateOrganization(item, { pinned: !item.pinned }); }} onRename={(item, title) => { void mutateOrganization(item, { customTitle: title }); }}
+      onDelete={(item) => { if (owns()) { setHistoryDeleteError(null); setConfirmDelete(item); } }}
+      confirmDelete={confirmDelete} deleting={deletingHistoryId !== null}
+      onConfirmDelete={() => { if (confirmDelete) void deleteHistoryItem(confirmDelete); }} onCancelDelete={() => { if (!deleteOperation.current) setConfirmDelete(null); }} />
   );
+  if (historyOpen) {
+    return (
+      <>
+        <NsIOrbitListView onBack={() => setHistoryOpen(false)} onNew={() => startNewChat()} query={historyQuery} onQuery={setHistoryQuery}
+          groups={nsGroups} onOpen={(id) => { const item = nsFind(id); if (item) openHistoryItem(item); }} onActions={(id) => setNsSelected(nsFind(id))}
+          more={historyHasMore && historyQuerySettled} onEndReached={historyHasMore && historyQuerySettled && !historyPaging ? () => { void loadMoreHistory(); } : undefined}
+          empty={!nsGroups.length && historyQuery.trim() && historyKind !== "loading" ? locale.t("ai.ns.noMatch") : null} notice={nsNotice} />
+        {actions}
+      </>
+    );
+  }
+  return (
+    <>
+      <NsIOrbitHomeView
+        shell={{ searchLabel: locale.t("network.ns.shellSearch"), onSearch: () => router.push("/search" as Href), inboxLabel: locale.t("network.ns.shellInbox"), inboxUnread: Boolean(inboxBadge),
+          onInbox: () => router.push("/inbox" as Href), meLabel: locale.t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: selfAvatar,
+          onMe: () => router.push("/profile" as Href) }}
+        onList={() => setHistoryOpen(true)} usage={chatUsage} name={auth.user?.name?.trim() || null}
+        composer={{ value: draftMessage, onChangeText: (value) => { if (owns()) { navigationLock.current = false; setDraftMessage(value); } }, onSend: () => sendMessage(), sendDisabled: !draftMessage.trim() || aiOffline }}
+        suggestions={suggestedPrompts.slice(0, 4).map((item, index) => ({ key: String(item.kind), icon: NS_SUGGESTION_ICONS[index] ?? "sparkle", label: item.label, onPress: () => sendMessage(item.label) }))}
+        recent={historyKind === "loading" && !historyItems.length ? [] : nsRecentConvs(nsGroups).length ? nsRecentConvs(nsGroups) : nsGroups.length ? [] : null}
+        onOpen={(id) => { const item = nsFind(id); if (item) openHistoryItem(item); }} onActions={(id) => setNsSelected(nsFind(id))} onAll={() => setHistoryOpen(true)} notice={nsNotice} />
+      {actions}
+    </>
+  );
+}
+
+/** 读不到 / 离线 / 没写进去的一行灰字（+ 一个小按钮）。设计稿没画这一状态，用 .mw-note 口径。 */
+function NsIOrbitNotice({ lines, action }: { lines: readonly (string | null | undefined)[]; action: { label: string; onPress: () => void } | null }) {
+  const shown = lines.filter((line): line is string => Boolean(line));
+  return <NsIOrbitNoticeView lines={shown} action={action} />;
 }

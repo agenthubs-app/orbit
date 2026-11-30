@@ -13,7 +13,7 @@ const aiScreenSource = readFileSync(
   "utf8"
 );
 const aiStartSource = readFileSync(
-  join(repoRoot, "src", "screens", "ai", "IOrbitStartView.tsx"),
+  join(repoRoot, "src", "ns", "pages", "iorbit", "NsIOrbitViews.tsx"),
   "utf8"
 );
 const badgeHookSource = readFileSync(
@@ -30,21 +30,15 @@ test("app destinations live in a stack group without bottom tabs", () => {
   assert.doesNotMatch(appLayoutSource, /Tabs|tabBar/u);
 });
 
-test("R21 iOrbit owns a full-screen header and leaves inbox navigation to the app shell", () => {
-  assert.match(aiStartSource, /<AppScreen inset="kit"/u);
-  assert.match(aiStartSource, /accessibilityLabel=\{copy\.conversations\}/u);
-  assert.match(aiStartSource, /accessibilityLabel=\{copy\.close\}/u);
-  assert.doesNotMatch(aiStartSource, /drawerInboxDot|inboxBadge/u);
+test("NS iOrbit draws the shared shell (受信箱 in the shell) and its own iOrbit tab bar", () => {
+  // 2026-11-30 NS：iOrbit = 底部胶囊的一页（壳层里有受信箱图标，未读点来自 useRelationshipInboxBadgeCount）。
+  assert.match(aiStartSource, /tab="iorbit"/u);
+  assert.match(aiScreenSource, /inboxUnread: Boolean\(inboxBadge\)/u);
 });
 
-test("R21 history separates plan intakes and goals from chat sessions", () => {
-  // QA-A: the history search also filters plans, so the rows render from the filtered lists.
-  assert.match(aiStartSource, /shownIntakes = needle \? planIntakes\.filter/u);
-  assert.match(aiStartSource, /shownGoals = needle \? planGoals\.filter/u);
-  assert.match(aiStartSource, /shownIntakes\.map/u);
-  assert.match(aiStartSource, /shownGoals\.map/u);
-  assert.match(aiScreenSource, /planFlowHref\("app", intake\.intakeId\)/u);
-  assert.match(aiScreenSource, /planOverviewHref\("app", goal\.planId\)/u);
+test("NS iOrbit no longer lists plan intakes and goals among conversations", () => {
+  assert.doesNotMatch(aiStartSource, /planIntakes|planGoals/u);
+  assert.doesNotMatch(aiScreenSource, /planFlowHref\("app", intake\.intakeId\)/u);
 });
 
 test("the inbox badge delegates native lifecycle wiring to the shared scoped resource", () => {

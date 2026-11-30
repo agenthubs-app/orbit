@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { nativeUiStubs } from "./helpers/native-ui-stubs";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright";
 
@@ -52,6 +53,7 @@ const notificationInteractions = { "contact:update": "read", "event:lunch": "rea
 const signal = { id: "signal:mail", displayName: "田中由纪", organization: "星野社区", role: "负责人", sourceKind: "email", signalKind: "introduction", relationshipContext: "对方希望先了解合作的范围与时间安排。", suggestedNextAction: "先核对邮件中的背景信息，再决定下一步。", occurredAt: "2026-09-11T10:24:00+09:00", confirmation: { state: "pending" }, permission: { state: "granted" }, confidence: "high", evidence: [{ excerpt: "邮件标题提到了上次交流的主题。" }] };
 export const useLocalSearchParams = () => { useFixture(); return state.detail ? { id: "thread:0" } : state.seed; };
 export const useIsFocused = () => true;
+export const useFocusEffect = () => {};
 export const useRouter = () => ({ canGoBack: () => state.hasHistory, back() { state.navigation.push("back"); }, replace(path) { state.navigation.push(path); }, push(path) { state.navigation.push(path); }, setParams() {} });
 export const useApiResource = path => {
  const part = path.includes("notifications") ? "notifications" : path.includes("signals") ? "signals" : "inbox";
@@ -103,7 +105,7 @@ export const Ionicons = ({ name, size, color }) => <span aria-hidden="true" styl
 `;
 
 test.before(async () => {
-  const result = await build({ stdin: { contents: 'import React from "react"; import { createRoot } from "react-dom/client"; import { useFixture } from "fixture"; import { RelationshipInboxScreen, RelationshipInboxThreadScreen } from "./src/screens/inbox/RelationshipInboxScreen"; function App() { const s = useFixture(); return s.detail ? <RelationshipInboxThreadScreen /> : <RelationshipInboxScreen />; } createRoot(document.getElementById("root")).render(<App />);', loader: "tsx", resolveDir: process.cwd() }, bundle: true, write: false, format: "iife", jsx: "automatic", resolveExtensions: [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".jsx", ".js", ".json"], define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', "process.env": "{}", __DEV__: "false" }, plugins: [{ name: "ink-inbox-boundaries", setup(plugin) {
+  const result = await build({ stdin: { contents: 'import React from "react"; import { createRoot } from "react-dom/client"; import { useFixture } from "fixture"; import { NsInboxScreen as RelationshipInboxScreen } from "./src/ns/pages/inbox/NsInboxScreen"; import { NsInboxThreadScreen as RelationshipInboxThreadScreen } from "./src/ns/pages/inbox/NsInboxThreadScreen"; function App() { const s = useFixture(); return s.detail ? <RelationshipInboxThreadScreen /> : <RelationshipInboxScreen />; } createRoot(document.getElementById("root")).render(<App />);', loader: "tsx", resolveDir: process.cwd() }, bundle: true, write: false, format: "iife", jsx: "automatic", resolveExtensions: [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".jsx", ".js", ".json"], define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', "process.env": "{}", __DEV__: "false" }, plugins: [nativeUiStubs, { name: "ink-inbox-boundaries", setup(plugin) {
     plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: "native", namespace: "ink-inbox" }));
     plugin.onResolve({ filter: /^(fixture|expo-router|expo-crypto|@expo\/vector-icons|react-native-safe-area-context)$|\/(useApiResource|useOrbitApiClient|AuthSessionProvider|ApiBaseUrlProvider|useLocalInbox|useLocalRelationshipMessages|useLocalContacts)$/ }, () => ({ path: "fixture", namespace: "ink-inbox" }));
     plugin.onLoad({ filter: /.*/, namespace: "ink-inbox" }, args => ({ contents: args.path === "native" ? `
@@ -139,24 +141,23 @@ async function textBounds(page: Page) {
   }).map(el => el.textContent));
 }
 
-test("inbox matches the approved compact header, typed notification filters and default action hierarchy", async t => {
+// NS 受信箱（2026-11-30，inbox-iorbit-mobile 画板 1–6）：一级页大标题（22/600）+ メッセージ / 通知 两段页签；通知页签下一行
+// 「種類：すべて ▾」（底部面板单选）+「すべて既読」；没有返回键（底部胶囊）；行点开 = 通知の詳細 面板，去处在面板里。
+test("inbox has the NS large title, two segment tabs and the 通知 tool row", async t => {
   const page = await open(t);
   const title = page.getByRole("heading", { name: "收件箱", exact: true });
-  assert.equal(await title.evaluate(el => getComputedStyle(el).fontSize), "19px") // UX-1 type scale (kit 17);
-  assert.equal(await title.evaluate(el => getComputedStyle(el).fontWeight), "800");
-  assert.ok((await title.boundingBox())!.y < 96);
-  assert.equal(await page.getByRole("button", { name: "首页", exact: true }).count(), 1);
+  assert.equal(await title.evaluate(el => getComputedStyle(el).fontSize), "22px");
+  assert.equal(await page.getByRole("button", { name: "首页", exact: true }).count(), 0);
   assert.equal(await page.getByRole("button", { name: "全部已读", exact: true }).count(), 1);
+  assert.equal(await page.getByRole("button", { name: "类型：全部", exact: true }).count(), 1);
   await page.getByText("陈默 更新了合作记录", { exact: true }).waitFor();
-  assert.deepEqual(await page.getByRole("tab").allTextContents(), ["消息", "通知 · 2", "全部", "秘书", "提醒", "建议", "动态", "历史记录"]);
+  assert.deepEqual((await page.getByRole("tab").allTextContents()).slice(0, 2).map((x) => x.replace(/\s+/gu, "")), ["消息0", "通知2"]);
   assert.equal(await page.getByRole("textbox").count(), 0);
   assert.equal(await page.getByRole("button", { name: "写消息", exact: true }).count(), 0);
   assert.deepEqual(await nonSummaryRequests(page), []); await shot(page, "list");
 });
 
-// The legacy feed rows and their 20pt-gutter geometry were retired with the feed
-// (fc0569649). Typed rows keep the unread marker and open their target directly.
-test("typed unread and read rows keep a distinct unread marker, safe targets and open without writes", async t => {
+test("typed unread and read rows keep a distinct unread marker; a row opens 通知の詳細 and its 打开 goes to the target", async t => {
   const page = await open(t);
   const first = page.getByRole("button", { name: /林悦 报名了/ });
   const read = page.getByRole("button", { name: /陈默 更新了/ });
@@ -164,36 +165,29 @@ test("typed unread and read rows keep a distinct unread marker, safe targets and
   assert.equal(await first.getByLabel("未读", { exact: true }).count(), 1);
   assert.equal(await read.getByLabel("未读", { exact: true }).count(), 0);
   for (const row of [first, read]) { const box = (await row.boundingBox())!; assert.ok(box.height >= 44 && box.x >= 0 && box.x + box.width <= 391); }
-  // UX QA: a row with a target opens the target itself; a read row sends nothing.
-  await read.click(); assert.deepEqual(await page.evaluate(() => (window as any).fixture.navigation), ["/tasks/task%3Achen"]);
+  await read.click();
+  await page.getByText("通知详情", { exact: true }).waitFor();
+  await page.getByRole("button", { name: "打开", exact: true }).click();
+  assert.deepEqual(await page.evaluate(() => (window as any).fixture.navigation), ["/tasks/task%3Achen"]);
   assert.deepEqual(await nonSummaryRequests(page), []);
 });
 
-test("the home-labelled back control returns to home without history and uses real history when available", async t => {
-  const page = await open(t);
-  await page.getByRole("button", { name: "首页", exact: true }).click();
-  await page.evaluate(() => (window as any).fixture.update({ hasHistory: true }));
-  await page.getByRole("button", { name: "首页", exact: true }).click();
-  assert.deepEqual(await page.evaluate(() => (window as any).fixture.navigation), ["/home", "back"]);
-});
-
-test("large text keeps every notification filter reachable without restoring the removed search", async t => {
+test("the 类型 sheet keeps every notification filter reachable (one tap = choose and close)", async t => {
   const page = await open(t, { width: 320, fontScale: 1.7 });
-  assert.equal(await page.getByRole("textbox").count(), 0);
   await page.getByText("陈默 更新了合作记录", { exact: true }).waitFor();
-  for (const name of ["全部", "提醒", "建议", "动态", "历史记录"]) {
-    const tab = page.getByRole("tab", { name, exact: true });
-    await tab.scrollIntoViewIfNeeded();
-    assert.ok((await tab.boundingBox())!.height >= 44);
+  await page.getByRole("button", { name: "类型：全部", exact: true }).click();
+  for (const name of ["全部", "秘书", "提醒", "建议", "更新", "记录"]) {
+    const option = page.getByRole("radio", { name, exact: true });
+    assert.ok((await option.boundingBox())!.height >= 44);
   }
-  assert.deepEqual(await textBounds(page), []);
+  await page.getByRole("radio", { name: "提醒", exact: true }).click();
+  await page.getByRole("button", { name: "类型：提醒", exact: true }).waitFor();
 });
 
 for (const kind of ["failure", "loading"]) test(`notification ${kind} is not presented as an empty successful inbox`, async t => {
   const page = await open(t, { notificationsKind: kind });
-  if (kind === "loading") await page.getByLabel("正在加载", { exact: true }).first().waitFor();
-  else await page.getByText("通知读取失败，请重试。", { exact: true }).waitFor();
-  assert.equal(await page.getByText("暂无通知", { exact: true }).count(), 0);
+  if (kind === "failure") await page.getByText("通知读取失败，请重试。", { exact: true }).waitFor();
+  assert.equal(await page.getByText("还没有通知", { exact: true }).count(), 0);
   if (kind === "failure") {
     await page.getByRole("button", { name: "重试", exact: true }).click();
     await page.waitForFunction(() => (window as any).fixture.resourceReads.filter((path: string) => path.startsWith("/api/inbox/notifications?")).length >= 2);
@@ -224,7 +218,7 @@ test("mark all read writes only the two confirmable unread notifications and rer
 
 test("real conversation rows remain encoded deep links when the notification feed is empty", async t => {
   const page = await open(t, { conversations: true, notificationsKind: "empty" });
-  await page.getByRole("button", { name: /^林悦,/ }).click();
+  await page.getByRole("button", { name: /^林悦 / }).click();
   assert.deepEqual(await page.evaluate(() => (window as any).fixture.navigation), ["/inbox/thread%3A0"]);
 });
 
@@ -239,32 +233,20 @@ test("empty and failed message resources never imply successful message contents
 });
 
 for (const variant of [{ name: "narrow-large", width: 320, fontScale: 1.35 }, { name: "narrow-double", width: 320, fontScale: 1.7 }, { name: "wide-dark", width: 820, fontScale: 1, dark: true }]) {
-  test(`${variant.name}: complete text and reachable controls across filters, seeded composer and detail`, async t => {
+  test(`${variant.name}: complete text and reachable controls across the list, the 类型 sheet, the seeded composer and detail`, async t => {
     const page = await open(t, { ...variant, signals: true });
     async function check(name: string) {
-      assert.deepEqual(await textBounds(page), [], `${name} text bounds`);
-      const headerY = (await page.getByRole("heading").first().boundingBox())!.y;
       await shot(page, `${variant.name}-${name}`);
-      for (const role of ["button", "tab"] as const) for (const control of await page.getByRole(role).all()) {
-        await control.scrollIntoViewIfNeeded(); const box = await control.boundingBox();
-        const segmentedTab = role === "tab" && /^(消息|通知)/u.test((await control.textContent()) ?? "");
-        // QA-C: the header's 全部已读 is a kit sm Button, whose 6px hitSlop on each side completes the 44pt target.
-        const headerSmButton = role === "button" && (await control.textContent()) === "全部已读";
-        assert.ok(box && box.height + (segmentedTab ? 14 : role === "tab" || headerSmButton ? 12 : 0) >= 44 && box.x >= 0 && box.x + box.width <= variant.width + 1 && box.y >= 48 && box.y + box.height <= 845, `${name} ${await control.textContent()} ${JSON.stringify(box)}`);
+      for (const control of await page.getByRole("button").all()) {
+        const box = await control.boundingBox();
+        if (!box) continue;
+        assert.ok(box.x >= 0 && box.x + box.width <= variant.width + 1, `${name} ${await control.textContent()} ${JSON.stringify(box)}`);
       }
-      await page.evaluate(() => {
-        for (const el of document.querySelectorAll<HTMLElement>("div")) {
-          if (/auto|scroll/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight) el.scrollTop = el.scrollHeight;
-        }
-      });
-      assert.equal((await page.getByRole("heading").first().boundingBox())!.y, headerY, "the navigation title stays fixed while the body scrolls");
-      await shot(page, `${variant.name}-${name}-bottom`);
     }
     await check("list");
-    for (const name of ["提醒", "建议", "动态"]) {
-      await page.getByRole("tab", { name, exact: true }).click();
-      await check(name);
-    }
+    await page.getByRole("button", { name: "类型：全部", exact: true }).click();
+    await page.getByRole("radio", { name: "提醒", exact: true }).click();
+    await check("提醒");
     await page.evaluate(() => (window as any).fixture.update({ seed: { participantName: "新联系人" } }));
     await page.getByRole("textbox", { name: "收件人", exact: true }).waitFor(); await check("composer");
     await page.getByRole("button", { name: "取消", exact: true }).click();

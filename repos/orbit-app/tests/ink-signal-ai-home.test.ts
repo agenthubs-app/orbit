@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { nativeUiStubs } from "./helpers/native-ui-stubs";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright";
 import { aiSessionSummaryPageSchema } from "../src/api/schema/ai-session-page";
@@ -60,6 +61,7 @@ export const useOrbitApiBaseUrl = () => { observe(); return { ready: state.baseR
 export const useSyncedCollection = () => ({ status: "unsynced", error: null, lastSyncedAt: null, workspaceId: null, records: [], refresh: async () => null, invalidate: async () => null, currentSession: () => null });
 export const useSyncCoordinatorSession = () => null;
 export const useIsFocused = () => { observe(); return state.focused; };
+export const useFocusEffect = () => {};
 export const AppState = { get currentState() { return state.appState; }, addEventListener(event, fn) { nativeListeners.add(fn); return { remove() { nativeListeners.delete(fn); } }; } };
 export const useGlobalSearchParams = () => ({});
 export const useLocalSearchParams = () => ({});
@@ -78,7 +80,7 @@ test.before(async () => {
     stdin: { contents: 'import React from "react"; import { createRoot } from "react-dom/client"; import Route from "./app/(app)/ai"; import { useFixture } from "fixture"; function App() { const s = useFixture(); return s.mounted ? <Route /> : null; } createRoot(document.getElementById("root")).render(<App />);', loader: "tsx", resolveDir: process.cwd() },
     bundle: true, write: false, format: "iife", jsx: "automatic", resolveExtensions: [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".jsx", ".js", ".json"],
     define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', "process.env": "{}", __DEV__: "false" },
-    plugins: [{ name: "ai-http-boundaries", setup(plugin) {
+    plugins: [nativeUiStubs, { name: "ai-http-boundaries", setup(plugin) {
       plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: "native", namespace: "ai" }));
       plugin.onResolve({ filter: /^react-native-svg$/ }, () => ({ path: require.resolve("react-native-svg/lib/module/ReactNativeSVG.web.js") }));
       plugin.onResolve({ filter: /^(fixture|expo-router|expo-crypto|@expo\/vector-icons|react-native-safe-area-context)$|\/(ApiBaseUrlProvider|AuthSessionProvider|snapshot-store|useLocalInbox|useLocalAiSessions|useLocalRelationshipMessages|useSyncedCollection)$/ }, () => ({ path: "fixture", namespace: "ai" }));
@@ -111,21 +113,24 @@ async function press(p: Page, name: string) { await p.getByRole("button", { name
 async function update(p: Page, patch: object) { await p.evaluate(patch => (window as any).fixture.update(patch), patch); await settle(p); }
 async function writes(p: Page) { return p.evaluate(() => (window as any).fixture.requests.filter((r: any) => r.method !== "GET").map((r: any) => ({ method: r.method, path: r.path, body: r.body }))); }
 async function navigation(p: Page) { return p.evaluate(() => (window as any).fixture.navigation); }
+// NS iOrbit（2026-11-30）：会话操作 = 长按一行（画板没有「…的操作」按钮）；会話一覧 = 整页，滑到底读下一批。
+async function holdRow(p: Page, title: string) { const row = p.getByRole("button", { name: new RegExp(`^${title}`) }).last(); const box = (await row.boundingBox())!; await p.mouse.move(box.x + 40, box.y + box.height / 2); await p.mouse.down(); await p.waitForTimeout(900); await p.mouse.up(); await settle(p); }
+async function scrollList(p: Page) { await p.mouse.move(160, 500); for (let i = 0; i < 8; i++) await p.mouse.wheel(0, 800); await settle(p); }
 async function twice(p: Page, label: string) { await p.evaluate(label => { const fn = (window as any).fixture.presses[label]; fn(); fn(); }, label); await settle(p); }
 
 test("R21 start shows four direct-send suggestions, an editable composer, and no implicit write", async t => {
   const p = await open(t);
-  await p.getByRole("heading", { name: "有什么可以帮你？" }).waitFor();
+  await p.getByText(/需要我帮什么？/).first().waitFor();
   for (const name of ["今天先处理哪些事？", "最近有哪些活动适合我？", "回看与某位人脉的讨论", "帮我规划新目标"]) {
     assert.equal(await p.getByRole("button", { name, exact: true }).count(), 1);
   }
-  assert.equal(await p.getByRole("textbox", { name: "询问 iOrbit" }).count(), 1);
+  assert.equal(await p.getByRole("textbox", { name: "输入问题或请求" }).count(), 1);
   assert.deepEqual(await writes(p), []);
 });
 
 test("R21 start title and composer remain inside a narrow viewport at large text", async t => {
   const p = await open(t, { width: 320, fontScale: 1.8 });
-  for (const item of [p.getByRole("heading", { name: "iOrbit" }), p.getByRole("heading", { name: "有什么可以帮你？" }), p.getByRole("textbox", { name: "询问 iOrbit" })]) {
+  for (const item of [p.getByRole("heading", { name: "iOrbit" }).first(), p.getByText(/需要我帮什么？/).first(), p.getByRole("textbox", { name: "输入问题或请求" })]) {
     const box = await item.boundingBox();
     assert.ok(box);
     assert.ok(box.x >= -1 && box.x + box.width <= 321, `control stays inside 320px: ${await item.getAttribute("aria-label") ?? await item.textContent()}`);
@@ -143,10 +148,10 @@ test("R21 starter sends one explicit intent even when tapped twice", async t => 
 
 test("R21 composer keeps an edited draft and submits it only after a user action", async t => {
   const p = await open(t);
-  const input = p.getByRole("textbox", { name: "询问 iOrbit" });
+  const input = p.getByRole("textbox", { name: "输入问题或请求" });
   await input.fill("  我自己修改的问题  ");
   assert.deepEqual(await navigation(p), []);
-  await twice(p, "发送");
+  await twice(p, "提问");
   assert.equal(await input.inputValue(), "  我自己修改的问题  ");
   assert.deepEqual(await navigation(p), [{ pathname: "/ai/[id]", params: { id: "new", initialMessage: "我自己修改的问题", sendIntent: "test-send-intent" } }]);
   assert.deepEqual(await writes(p), []);
@@ -154,14 +159,14 @@ test("R21 composer keeps an edited draft and submits it only after a user action
 
 test("R21 composer retains a draft if the device cannot create a send intent", async t => {
   const p = await open(t, { failIntent: true });
-  const input = p.getByRole("textbox", { name: "询问 iOrbit" });
+  const input = p.getByRole("textbox", { name: "输入问题或请求" });
   await input.fill("这条问题不能丢");
-  await press(p, "发送");
+  await press(p, "提问");
   assert.equal(await input.inputValue(), "这条问题不能丢");
   assert.deepEqual(await navigation(p), []);
   assert.deepEqual(await writes(p), []);
   await update(p, { failIntent: false });
-  await press(p, "发送");
+  await press(p, "提问");
   assert.equal((await navigation(p)).length, 1);
 });
 
@@ -175,16 +180,16 @@ test("R21 history requests one page and loads its cursor only when asked", async
   const initial = await p.evaluate(() => (window as any).fixture.requests.filter((request: any) => request.path === "/api/ai/conversations/sessions"));
   assert.equal(initial.length, 1);
   assert.equal(new URL(initial[0].url).searchParams.get("limit"), "20");
-  await press(p, "会话列表");
-  await press(p, "查看更多");
+  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await scrollList(p);
   await p.waitForFunction(() => (window as any).fixture.requests.some((request: any) => new URL(request.url).searchParams.get("cursor") === "page-two"));
-  assert.ok(await p.getByRole("button", { name: "第 51 条会话", exact: true }).count() >= 1);
+  assert.ok(await p.getByRole("button", { name: /^第 51 条会话/ }).count() >= 1);
 });
 
 test("R21 history search sends the final query to the server", async t => {
   const p = await open(t);
-  await press(p, "会话列表");
-  await p.getByPlaceholder("搜索标题和正文").pressSequentially("产品试点", { delay: 25 });
+  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await p.getByRole("textbox", { name: "搜索对话" }).pressSequentially("产品试点", { delay: 25 });
   await p.waitForFunction(() => (window as any).fixture.requests.some((request: any) => new URL(request.url).searchParams.get("q") === "产品试点"));
   const queries = await p.evaluate(() => (window as any).fixture.requests.filter((request: any) => request.path === "/api/ai/conversations/sessions").map((request: any) => new URL(request.url).searchParams.get("q")).filter(Boolean));
   assert.deepEqual(queries, ["产品试点"]);
@@ -193,18 +198,18 @@ test("R21 history search sends the final query to the server", async t => {
 
 test("R21 a failed history read stays retryable instead of claiming an empty list", async t => {
   const p = await open(t, { failPaths: ["/api/ai/conversations/sessions"] });
-  await press(p, "会话列表");
+  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
   await p.getByText("历史记录未能读取").waitFor();
   assert.equal(await p.getByText("还没有会话").count(), 0);
   await update(p, { failPaths: [] });
   await press(p, "重试历史记录");
-  await p.getByRole("button", { name: "产品试点讨论", exact: true }).first().waitFor();
+  await p.getByRole("button", { name: /^产品试点讨论/ }).first().waitFor();
 });
 
 test("R21 history deletion requires confirmation and starts one server write", async t => {
   const p = await open(t, { holdWrites: true });
-  await press(p, "会话列表");
-  await press(p, "产品试点讨论的操作");
+  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await holdRow(p, "产品试点讨论");
   await press(p, "删除");
   assert.deepEqual(await writes(p), []);
   await p.getByRole("heading", { name: "删除这个会话？" }).waitFor();
@@ -214,8 +219,8 @@ test("R21 history deletion requires confirmation and starts one server write", a
 
 test("R21 stale session deletion keeps the history row and shows a conflict", async t => {
   const p = await open(t, { holdWrites: true });
-  await press(p, "会话列表");
-  await press(p, "产品试点讨论的操作");
+  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await holdRow(p, "产品试点讨论");
   await press(p, "删除");
   await press(p, "删除");
   await p.evaluate(() => {
@@ -225,14 +230,14 @@ test("R21 stale session deletion keeps the history row and shows a conflict", as
       { status: 409, headers: { "Content-Type": "application/json" } }));
   });
   await p.getByText("会话更改未同步，请重试。").first().waitFor();
-  await p.getByRole("button", { name: "产品试点讨论", exact: true }).first().waitFor();
+  await p.getByRole("button", { name: /^产品试点讨论/ }).first().waitFor();
   assert.equal(await p.getByRole("button", { name: "撤销删除" }).count(), 0);
 });
 
 test("R21 undo button expires at the server deadline after a delayed DELETE reply", async t => {
   const p = await open(t, { holdWrites: true });
-  await press(p, "会话列表");
-  await press(p, "产品试点讨论的操作");
+  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await holdRow(p, "产品试点讨论");
   await press(p, "删除");
   await press(p, "删除");
   await p.evaluate(() => {
@@ -250,18 +255,10 @@ test("R21 undo button expires at the server deadline after a delayed DELETE repl
   assert.equal(await p.getByRole("button", { name: "撤销删除" }).count(), 0);
 });
 
-test("R21 swiping a stored history row left opens its actions without writing", async t => {
+test("R21 long-pressing a stored history row opens its actions without writing", async t => {
   const p = await open(t);
-  await press(p, "会话列表");
-  const row = p.getByRole("button", { name: "产品试点讨论", exact: true }).last();
-  const box = await row.boundingBox();
-  assert.ok(box);
-  const x = box.x + box.width - 20, y = box.y + box.height / 2;
-  await p.mouse.move(x, y);
-  await p.mouse.down();
-  await p.mouse.move(x - 90, y, { steps: 6 });
-  await p.mouse.up();
-  // QA-A: the action sheet is now titled with the row it acts on.
+  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await holdRow(p, "产品试点讨论");
   await p.getByRole("heading", { name: "产品试点讨论", exact: true }).waitFor();
   assert.ok(await p.getByRole("button", { name: "置顶" }).count());
   assert.deepEqual(await writes(p), []);
@@ -269,8 +266,8 @@ test("R21 swiping a stored history row left opens its actions without writing", 
 
 test("R21 sixth pin shows the distinct server PIN_LIMIT message", async t => {
   const p = await open(t, { holdWrites: true });
-  await press(p, "会话列表");
-  await press(p, "产品试点讨论的操作");
+  await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
+  await holdRow(p, "产品试点讨论");
   await press(p, "置顶");
   const patch = await writes(p);
   assert.deepEqual(patch, [{ method: "PATCH", path: "/api/ai/conversations/sessions/session%3A1", body: { expectedRevision: 2, mutationId: "test-send-intent", patch: { pinned: true } } }]);

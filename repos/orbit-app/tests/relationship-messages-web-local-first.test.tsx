@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createServer, type Server } from "node:http";
 import { createRequire } from "node:module";
 import test from "node:test";
+import { nativeUiStubs } from "./helpers/native-ui-stubs";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright";
 
@@ -67,6 +68,7 @@ export const useOrbitApiBaseUrl = () => ({ ready: true, baseUrl: "https://orbit.
 export const readSnapshot = async () => null;
 export const writeSnapshot = async () => {};
 export const useIsFocused = () => true;
+export const useFocusEffect = () => {};
 export const useGlobalSearchParams = () => ({});
 export const useLocalSearchParams = () => state.params ?? {};
 export const usePathname = () => "/";
@@ -83,7 +85,7 @@ test.before(async () => {
   const result = await build({
     stdin: {
       contents: `import React from "react"; import { createRoot } from "react-dom/client";
-        import { RelationshipInboxScreen, RelationshipInboxThreadScreen } from "./src/screens/inbox/RelationshipInboxScreen";
+        import { NsInboxScreen as RelationshipInboxScreen } from "./src/ns/pages/inbox/NsInboxScreen"; import { NsInboxThreadScreen as RelationshipInboxThreadScreen } from "./src/ns/pages/inbox/NsInboxThreadScreen";
         import { RelationshipChatScreen } from "./src/screens/chat/RelationshipChatScreen";
         import { RelationshipChatDetailScreen } from "./src/screens/chat/RelationshipChatDetailScreen";
         import { OrbitLocaleContext } from "./src/i18n/OrbitLocaleContext";
@@ -99,7 +101,7 @@ test.before(async () => {
     resolveExtensions: [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".jsx", ".js", ".json"],
     loader: { ".png": "dataurl", ".jpg": "dataurl", ".ttf": "dataurl" },
     define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', "process.env": "{}", __DEV__: "false" },
-    plugins: [{
+    plugins: [nativeUiStubs, {
       name: "relationship-web-boundaries",
       setup(plugin) {
         plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: require.resolve("react-native-web") }));
@@ -113,7 +115,7 @@ test.before(async () => {
   });
   server = createServer((_request, response) => {
     response.setHeader("content-type", "text/html; charset=utf-8");
-    response.end(`<div id="root"></div><script>${result.outputFiles[0]!.text}</script>`);
+    response.end(`<style>html,body,#root{margin:0;height:100%}</style><div id="root"></div><script>${result.outputFiles[0]!.text}</script>`);
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const address = server.address(); assert.ok(address && typeof address !== "string"); url = `http://127.0.0.1:${address.port}`;
@@ -130,7 +132,7 @@ async function open(t: { after(fn: () => Promise<void>): void }, patch: Record<s
   page.setDefaultTimeout(4000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.addInitScript((initialFixture) => { (window as any).initialFixture = initialFixture; }, patch);
+  await page.addInitScript((initialFixture) => { (window as any).process ??= { env: {} }; (window as any).initialFixture = initialFixture; }, patch);
   t.after(async () => { await page.close(); assert.deepEqual(errors, [], "no page errors"); });
   await page.goto(url);
   return page;
@@ -143,7 +145,7 @@ const B_ID = "relationship-conversation:wang";
 test("browser mirror active: the threads and the conversation read the device copy; offline 截至 and no send", async (t) => {
   const page = await open(t);
   await page.getByText("李雷", { exact: true }).waitFor();
-  await page.getByRole("tab", { name: /^消息 · 3/ }).waitFor();
+  await page.getByRole("tab", { name: /^消息 3/ }).waitFor();
   assert.deepEqual(messageReads(await requests(page)), [], "no conversation list or unread read");
   assert.ok(((await fixtureValue(page, "syncs")) as Record<string, number>).relationship_conversation >= 1, "opening probes for changes");
   const offline = await open(t, { screen: "thread", status: "stale", params: { id: B_ID } });

@@ -5,7 +5,7 @@ import {useOrbitAuthSession} from '../../api/AuthSessionProvider';
 import {useOrbitApiBaseUrl} from '../../api/ApiBaseUrlProvider';
 import {useOrbitLocale} from '../../i18n/OrbitLocaleContext';
 import {useOrbitTheme} from '../../design/theme';
-import {useInboxRequests} from '../inbox/RelationshipInboxScreen';
+import {useInboxRequests} from '../inbox/inbox-requests';
 import type {NotificationDiscoveryStatusDTO} from '../../api/contract/notification-discovery';
 import {notificationDiscoveryStatusSchema} from '../../api/schema/notification-discovery';
 import {Button,UiText} from '../../components/ui';
