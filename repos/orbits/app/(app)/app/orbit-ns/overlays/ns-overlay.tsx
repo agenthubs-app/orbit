@@ -85,29 +85,30 @@ export function NsMObjP({ initial, name, sub, right, seed }: { initial: string; 
 }
 
 /** 设计稿 mdl(size, title, sub, body, foot)：.ovl > .mdl（s 440 / 默认 600 / l 800）。点遮罩、Esc、× 关闭。 */
-export function NsModal({ size = "", title, sub, children, foot, onClose, busy = false }: { size?: "" | "s" | "l"; title: ReactNode; sub?: ReactNode; children: ReactNode; foot: ReactNode; onClose: () => void; busy?: boolean }) {
+/** scope：浮层根的 kit 扩展作用域类（默认 ns-x-network；設定 = ns-x-settings）；bodyCls：.mb 上的设计稿类（設定 表单 = st2-form）。不传时 DOM 不变。 */
+export function NsModal({ size = "", title, sub, children, foot, onClose, busy = false, scope = "ns-x-network", bodyCls }: { size?: "" | "s" | "l"; title: ReactNode; sub?: ReactNode; children: ReactNode; foot: ReactNode; onClose: () => void; busy?: boolean; scope?: string; bodyCls?: string }) {
   const t = useNsText();
   useEscape(true, onClose, busy);
   return (
-    <div className="ovl ns-x-network ns-fixed" onClick={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
+    <div className={`ovl ${scope} ns-fixed`} onClick={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
       <div className={`mdl${size ? ` ${size}` : ""}`} role="dialog" aria-modal="true" aria-label={typeof title === "string" ? title : undefined}>
         <div className="mh"><div className="t"><b>{title}</b>{sub ? <span>{sub}</span> : null}</div><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>
-        <div className="mb">{children}</div>
+        <div className={bodyCls ? `mb ${bodyCls}` : "mb"}>{children}</div>
         <div className="mf">{foot}</div>
       </div>
     </div>
   );
 }
 
-/** 设计稿抽屉：.ovl.right > .drw（480）。 */
-export function NsDrawer({ title, sub, children, foot, onClose, busy = false }: { title: string; sub?: ReactNode; children: ReactNode; foot: ReactNode; onClose: () => void; busy?: boolean }) {
+/** 设计稿抽屉：.ovl.right > .drw（480；wide = .drw.w 560）。scope / bodyCls 同 NsModal。不传时 DOM 不变。 */
+export function NsDrawer({ title, sub, children, foot, onClose, busy = false, wide = false, scope = "ns-x-network", bodyCls }: { title: string; sub?: ReactNode; children: ReactNode; foot: ReactNode; onClose: () => void; busy?: boolean; wide?: boolean; scope?: string; bodyCls?: string }) {
   const t = useNsText();
   useEscape(true, onClose, busy);
   return (
-    <div className="ovl right ns-x-network ns-fixed" onClick={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
-      <div className="drw" role="dialog" aria-modal="true" aria-label={title}>
+    <div className={`ovl right ${scope} ns-fixed`} onClick={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
+      <div className={wide ? "drw w" : "drw"} role="dialog" aria-modal="true" aria-label={title}>
         <div className="mh"><div className="t"><b>{title}</b>{sub ? <span>{sub}</span> : null}</div><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>
-        <div className="mb">{children}</div>
+        <div className={bodyCls ? `mb ${bodyCls}` : "mb"}>{children}</div>
         <div className="mf">{foot}</div>
       </div>
     </div>
@@ -166,12 +167,13 @@ export async function nsCopy(text: string): Promise<boolean> {
  * 设计稿 inp(v)：.inp 里一段字。产品要能输入：字照样画在 .inp 里，透明 input 盖在整个框上接收输入（只露光标）；聚焦时加设计稿的 .focus。
  * （同 SearchBox 的做法；直接把 input 套 .inp 的话浏览器的文字基线和设计稿差 1px。）
  */
-export function NsInput({ value, onChange, label, type = "text", disabled = false, maxLength, placeholder, autoFocus = false }: { value: string; onChange: (v: string) => void; label: string; type?: string; disabled?: boolean; maxLength?: number; placeholder?: string; autoFocus?: boolean }) {
+/** err：设计稿 .inp.err（红色细边；有焦点时仍画焦点框，同 kit 层叠）。不传时 DOM 不变。 */
+export function NsInput({ value, onChange, label, type = "text", disabled = false, maxLength, placeholder, autoFocus = false, err = false }: { value: string; onChange: (v: string) => void; label: string; type?: string; disabled?: boolean; maxLength?: number; placeholder?: string; autoFocus?: boolean; err?: boolean }) {
   const [focus, setFocus] = useState(false);
   return (
-    <div className={`inp ns-srch${focus ? " focus" : ""}${!value && placeholder ? " ph" : ""}`} style={{ ["--ns-srch-x" as string]: "12px" }}>
+    <div className={`inp ns-srch${focus ? " focus" : ""}${err ? " err" : ""}${!value && placeholder ? " ph" : ""}`} style={{ ["--ns-srch-x" as string]: "12px" }}>
       <span className="ns-inp-tx">{value || placeholder || ""}</span>
-      <input className="ns-srch-in" type={type} aria-label={label} value={value} disabled={disabled} maxLength={maxLength} autoFocus={autoFocus} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} onChange={(e) => onChange(e.target.value)} />
+      <input className="ns-srch-in" type={type} aria-label={label} aria-invalid={err || undefined} value={value} disabled={disabled} maxLength={maxLength} autoFocus={autoFocus} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} onChange={(e) => onChange(e.target.value)} />
     </div>
   );
 }

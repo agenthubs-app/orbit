@@ -61,6 +61,8 @@ if (!args.design && !args.suite) {
 const browser = await chromium.launch({ channel: args.channel ?? "chrome" });
 const exit = async (code) => { await browser.close(); process.exit(code); };
 class Stop extends Error { constructor(code, message) { super(message); this.code = code; } }
+// 新风格画框（--extract-board 在文件靠前处就会用到画板定位，常量要先于它定义）。
+const NS_KINDS = new Set(["ns1440", "nsm390"]);
 
 // ---------- 设计稿：画板定位 ----------
 async function openDesign(v, viewportWidth) {
@@ -419,7 +421,6 @@ async function finishApp(v, a, height) {
   return { png, finalUrl, styles: a.styles ?? null };
 }
 
-const NS_KINDS = new Set(["ns1440", "nsm390"]);
 const VIEWPORT_H = { web: 960, web1024: 880, phone: 844, mweb390: 844, ns1440: 960, nsm390: 844 };
 
 // 逐件对照（R31a）：设计侧 = 01-system 第 n 格（1x，整数对齐后裁剪，带缓存）；实现侧 = 视口截图按 --region 裁。
