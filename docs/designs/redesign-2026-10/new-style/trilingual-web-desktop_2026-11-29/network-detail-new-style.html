@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="../../kit/tokens.css">
 <link rel="stylesheet" href="../../kit/ui.css">
 <script src="../../kit/kit.js?v=20261129c"></script>
-<script src="../../kit/ns.js?v=18"></script>
-<script src="../../kit/ns-check.js?v=32"></script>
-<link rel="stylesheet" href="../../kit/ns.css?v=101">
+<script src="../../kit/ns.js?v=19"></script>
+<script src="../../kit/ns-check.js?v=36"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=102">
 <!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
 <link rel="stylesheet" href="../../kit/ns-ext-network.css?v=5nw3">
 <style>
@@ -98,7 +98,7 @@ const net = (o = {}) => { const many = !!o.many; const rows = o.rows || (many ? 
   <div class="phd">
     <div class="r1"><h2>人脈</h2><span class="sp"></span></div>
     <div class="r2"><div class="hm"><b class="num">${tot}</b><span class="u">人</span><span class="pill up"><em class="ar">↑</em> ${many ? 24 : 2} 今月</span></div>
-      <div class="ctx"><span class="lb">今月追加</span><span class="avs2"><span class="avM mc4">伊</span><span class="avM mc2">松</span>${many ? '<span class="avM mc1">高</span>' : ''}</span><span>伊藤 直子、松井 遥${many ? ' ほか 22 人' : ''}</span></div></div>
+      <div class="ctx"><span class="avs2"><span class="avM mc4">伊</span><span class="avM mc2">松</span>${many ? '<span class="avM mc1">高</span>' : ''}</span><span>伊藤 直子、松井 遥${many ? ' ほか 22 人' : ''}</span></div></div>
   </div>
   <div class="ptabs"><span class="seg3"><span class="on">すべて <i>${tot}</i></span><span>目標に関係 <i>${many ? 41 : 2}</i></span><span>要フォロー <i>${many ? 12 : 1}</i></span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}名前・会社・メモで検索<kbd>/</kbd></span><span class="sp"></span><span class="srcs"><span>${I('card')}出どころ：すべて${I('down')}</span></span><span class="fbtn${o.flt ? ' on' : ''}${o.anc ? ' anc' : ''}">${I('sliders')}絞り込み${o.flt ? ` <i>${o.flt}</i>` : ''}</span></div></div>
   <div class="grid">

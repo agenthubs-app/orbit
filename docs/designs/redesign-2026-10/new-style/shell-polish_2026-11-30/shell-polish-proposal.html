@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>外壳改版 · 底色 / 浮起卡片 / Logo / 头像 · 对比（2026-11-30）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #DADADD; font: 13px/1.6 Inter, "Noto Sans JP", system-ui, sans-serif; color: #1D1D20; }
+  .doc { max-width: 1560px; margin: 0 auto; padding: 28px 24px 80px; }
+  h1 { font-size: 21px; margin: 0 0 6px; }
+  .doc > p { color: #4A4A50; margin: 0 0 6px; max-width: 1100px; }
+  .nav { position: sticky; top: 0; z-index: 5; background: #DADADD; padding: 10px 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav a { padding: 4px 12px; border-radius: 999px; background: #fff; color: #1D1D20; text-decoration: none; font-weight: 600; font-size: 12px; }
+  .opt { margin: 18px 0 34px; scroll-margin-top: 54px; }
+  .opt-h { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+  .opt-h h2 { font-size: 16px; margin: 0; }
+  .opt-h .ref { margin-left: auto; font-size: 12px; color: #5A5A60; }
+  .spec { font-size: 12px; color: #4A4A50; margin-bottom: 10px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 16px; align-items: start; }
+  @media (max-width: 1100px) { .row { grid-template-columns: 1fr; } .fr.m { width: 312px; } }
+  .fr { position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.12); background: #fff; }
+  .fr iframe { border: 0; display: block; transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+  .fr.m { height: 676px; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>外壳改版对比：底色 / 浮起卡片 / Logo / 头像</h1>
+  <p>每一行嵌的是真实的人脈设计稿（左：电脑 1440，右：手机 390），内容和文字都不变，只叠加该方案的样式。<b>卡片可以按下去试手感</b>（按住会下沉、阴影变浅，这就是以后左右切换、点按动效的起点）。</p>
+  <p>浮起感需要底色比卡片深一档，所以这几套的底色都比现在稍深，而且都不再混入主色。</p>
+  <div class="nav" id="nav"></div>
+  <div id="toons" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 4px"><b style="font-size:13px;margin-right:6px">人像头像（4 男 4 女，用户自己选；F / F2 / G 使用）</b></div>
+  <div id="out"></div>
+</div>
+<script src="skin.js"></script>
+<script>
+const D = '../ja-web-desktop_2026-11-29/network-new-style-proposal.html';
+const M = '../ja-web-mobile_2026-11-30/network-mobile.html';
+function prep(f, v, kind) {
+  const board = skinDoc(f.contentDocument, v, kind);
+  if (!board) return setTimeout(() => prep(f, v, kind), 200);
+  const w = kind === 'd' ? 1440 : board.offsetWidth || 390;
+  const box = f.parentElement, k = box.clientWidth / w;
+  if (kind === 'd') box.style.height = Math.round(Math.min(board.offsetHeight, 980) * k) + 'px';
+  f.style.width = w + 'px'; f.style.height = (box.clientHeight / k) + 'px'; f.style.transform = `scale(${k})`;
+}
+
+document.getElementById('nav').innerHTML = V.map((v) => `<a href="#${v.id}">${v.t.split(' · ')[0]}</a>`).join('');
+const out = document.getElementById('out');
+document.getElementById('toons').insertAdjacentHTML('beforeend', AV_SET.map((a, k) => `<span style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#5A5A60"><span style="width:64px;height:64px;border-radius:50%;overflow:hidden;display:inline-block">${human(k, k)}</span>${a.name}</span>`).join(''));
+V.forEach((v) => {
+  const sec = document.createElement('section'); sec.className = 'opt'; sec.id = v.id;
+  sec.innerHTML = `<div class="opt-h"><h2>${v.t}</h2><span class="ref">${v.ref}</span></div><div class="spec">${v.spec}</div>
+    <div class="row"><div class="fr d"><iframe></iframe></div><div class="fr m"><iframe></iframe></div></div>`;
+  out.appendChild(sec);
+  const [fd, fm] = sec.querySelectorAll('iframe');
+  fd.onload = () => setTimeout(() => prep(fd, v, 'd'), 400);
+  fm.onload = () => setTimeout(() => prep(fm, v, 'm'), 400);
+  fd.src = D; fm.src = M;
+});
+</script>
+</body>
+</html>

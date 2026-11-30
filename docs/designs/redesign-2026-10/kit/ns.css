@@ -1860,3 +1860,61 @@ html .m3 .io-card { align-content: start; }
 
 /* 11-30 用户：已结束的活动不去色（电脑版同） */
 html .m3 .evc.past .cov, html .m3 .ec.past .cv { filter: none !important; }
+
+/* =====================================================================
+   11-30 外壳改版 · 方案 G（用户逐项定稿，预览见 new-style/shell-polish_2026-11-30/）
+   只改浅色；深色不动。
+   - 底色 米色 #F3F1EC（不再混主色），阴影一律暖棕色调 rgb(60,40,20)
+   - 浮起 = 四周细边 + 近影 + 远影 + 顶部 1px 白高光 + 底部 1px 暗边；按下 = 收回成内凹
+   - 卡片、页签选中块、搜索框、筛选 / 次要按钮、侧栏选中 全部浮起（小控件距离缩短）
+   - 侧栏区比底色深一档，右侧内容放进底色圆角面板（面板不能比底色浅，否则白卡片浮不起来）
+   - Logo = 墨色圆角块 + 白色轨道图形（图形由 ns.js 放进 .lg）
+   - 页头 = 大标题 26 / 600 + 下面一行 14 的数字（只作用于有数字行的一级页页头）
+   - 头像 = 人像（4 男 4 女 + 8 底色，由 ns.js 换进 .avM / .avL）
+   ===================================================================== */
+html body .m3.m3.refined:not([data-theme="dark"]) {
+  --pg: #F3F1EC; --well: #EFECE6; --line: #E6E2DA; --line-2: #D9D3C8; --card: #FFFFFF;
+  --lift: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(60,40,20,.07), 0 0 0 1px rgba(60,40,20,.09), 0 1px 2px rgba(60,40,20,.10), 0 4px 10px -2px rgba(60,40,20,.13), 0 16px 32px -8px rgba(60,40,20,.20);
+  --lift-sm: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(60,40,20,.07), 0 0 0 1px rgba(60,40,20,.10), 0 1px 2px rgba(60,40,20,.12), 0 4px 8px -2px rgba(60,40,20,.16);
+  --press: inset 0 1px 3px rgba(60,40,20,.12), 0 0 0 1px rgba(60,40,20,.09);
+  --sh-card: var(--lift);
+}
+/* 电脑画框：侧栏区深一档 + 内容面板 */
+html body .m3.m3.refined:not([data-theme="dark"]):has(> .side3) { background: #EAE7E0 !important; }
+html body .m3.m3.refined:not([data-theme="dark"]) > .side3 { border-right: 0; background: transparent; }
+html body .m3.m3.refined:not([data-theme="dark"]) > .main3 { margin: 10px 10px 10px 0; padding: 12px 26px 20px; background: var(--pg); border-radius: 18px; box-shadow: 0 0 0 1px rgba(60,40,20,.08); }
+/* Logo */
+html body .m3.m3.refined:not([data-theme="dark"]) .side3 .lg, html body .m3.m3.refined:not([data-theme="dark"]) .mw-shell .lg { background: #1D1D20 !important; color: transparent !important; box-shadow: none !important; }
+html body .m3 .side3 .lg svg, html body .m3 .mw-shell .lg svg { display: block; width: 62%; height: 62%; }
+/* 侧栏选中 */
+html body .m3.m3.refined:not([data-theme="dark"]) .side3 a.on { background: #fff !important; color: var(--ink) !important; box-shadow: var(--lift-sm) !important; }
+/* 卡片浮起 */
+html body .m3.m3.refined:not([data-theme="dark"]):not(.mw) :is(.card, .raised > *, .listcard) { box-shadow: var(--lift) !important; border: 0 !important; transition: transform .12s ease, box-shadow .12s ease; }
+html body .m3.m3.refined:not([data-theme="dark"]) :is(.card, .raised > *):active { transform: translateY(1px) scale(.995); box-shadow: var(--press) !important; }
+/* 页签：底槽下凹、选中块浮起 */
+html body .m3.m3.refined:not([data-theme="dark"]) .seg3 { background: #E9E5DD !important; box-shadow: inset 0 1px 2px rgba(60,40,20,.10) !important; padding: 3px !important; }
+html body .m3.m3.refined:not([data-theme="dark"]) .seg3 > span { background: transparent !important; color: var(--ink-2) !important; box-shadow: none !important; }
+html body .m3.m3.refined:not([data-theme="dark"]) .seg3 > span.on { background: #fff !important; color: var(--ink) !important; box-shadow: var(--lift-sm) !important; }
+html body .m3.m3.refined:not([data-theme="dark"]) .seg3 > span.on i { background: var(--acc) !important; color: #fff !important; }
+/* 搜索框 / 筛选 / 次要按钮 浮起；主按钮保留主色 + 主色投影 */
+html body .m3.m3.refined:not([data-theme="dark"]) :is(.lsrch, .srcs > span, .fbtn, .btn3:not(.p)), html body .m3.m3.refined.mw:not([data-theme="dark"]) .mw-v .ib3:not(.mw-shell .ib3) { background: #fff !important; box-shadow: var(--lift-sm) !important; border: 0 !important; transition: transform .12s ease, box-shadow .12s ease; }
+html body .m3.m3.refined:not([data-theme="dark"]) :is(.lsrch, .srcs > span, .fbtn, .btn3:not(.p)):active { transform: translateY(1px); box-shadow: var(--press) !important; }
+html body .m3.m3.refined:not([data-theme="dark"]) .btn3.p { box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 1px 2px rgba(20,20,60,.15), 0 6px 12px -6px color-mix(in oklab, var(--acc) 70%, transparent) !important; }
+/* 增量标签：去描边，主色浅底胶囊 */
+html body .m3.m3.refined:not([data-theme="dark"]) :is(.pill, .pill.up) { box-shadow: none !important; border-radius: 999px !important; background: color-mix(in oklab, var(--acc) 11%, white) !important; color: color-mix(in oklab, var(--acc) 82%, black) !important; font-weight: 600 !important; padding: 0 8px !important; }
+html body .m3.m3.refined:not([data-theme="dark"]) .pill.flat { background: rgba(60,40,20,.06) !important; color: var(--ink-2) !important; }
+/* 头像：人像 SVG 由 ns.js 放进来 */
+html body .m3 :is(.avM, .avL).hum { background: transparent !important; color: transparent !important; overflow: hidden; padding: 0 !important; }
+html body .m3 :is(.avM, .avL).hum svg { display: block; width: 100%; height: 100%; }
+html body .m3.m3.refined:not([data-theme="dark"]) .avs2 .avM.hum { box-shadow: 0 0 0 2px var(--pg) !important; }
+/* 页头：大标题（只作用于一级页、有数字行的页头） */
+html body .m3.m3 .main3 > .phd:has(.r2) { height: 60px; margin: 0 0 16px; }
+html body .m3.m3 .main3 > .phd:has(.r2) .r1 { height: 34px; }
+html body .m3.m3 .main3 > .phd:has(.r2) h2 { font-size: 26px !important; line-height: 34px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+html body .m3.m3 .main3 > .phd .r2 { height: 22px; margin-top: 4px; gap: 12px; }
+html body .m3.m3 .main3 > .phd .hm { align-items: center; gap: 4px; }
+html body .m3.m3 .main3 > .phd .hm b { font-size: 14px !important; line-height: 22px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+html body .m3.m3 .main3 > .phd .hm .u { font-size: 14px !important; color: var(--ink-2) !important; margin-right: 4px; }
+html body .m3.m3 .main3 > .phd .ctx { border-left: 0 !important; padding-left: 0 !important; min-height: 0 !important; font-size: 14px !important; }
+html body .m3.m3 .main3 > .phd .ctx .lb { font-size: 14px !important; }
+html body .m3.m3 .main3 > .phd .pill { height: 20px !important; }

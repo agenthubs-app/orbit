@@ -156,3 +156,72 @@ NS.meta = (lead, label, sub, tone = '') => `<div class="tc mcell"><span class="l
   };
   window.addEventListener('load', () => setTimeout(bar, 30));
 })();
+
+/* ===== 11-30 外壳 G：Logo 图形 + 人像头像（预览见 new-style/shell-polish_2026-11-30/）=====
+   - .side3 .lg / .mw-shell .lg：放进白色轨道图形（底色是墨色块，见 ns.css 末尾）
+   - .avM / .avL：首字换成人像。正式产品里 = 用户自己选的人像（4 男 4 女 + 8 底色）或照片；
+     没注册的名片联系人按联系人 ID 固定随机一张。设计稿里没有这些数据，按「首字 + 颜色类」固定挑一张。 */
+(function () {
+  const hash = (t) => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; };
+  /* 人像头像：4 种男生发型 + 4 种女生发型，用户自己选一个，再选一个底色（有照片时用照片）。
+     预览里没有选择数据，所以按名字固定挑一个（toon）。 */
+  const AV_BG = ['#F6E3D3', '#DCEBD8', '#DCE5F4', '#F3DDE3', '#E9E2F4', '#F5ECCB', '#D5EBE7', '#EDE2D4'];
+  const AV_SET = [
+    { id: 'm1', g: 'm', name: '短发', hair: '#2B2420', shirt: '#4F5BD5' },
+    { id: 'm2', g: 'm', name: '侧分', hair: '#4A3426', shirt: '#2F6F5E' },
+    { id: 'm3', g: 'm', name: '卷发', hair: '#1F1F25', shirt: '#C4573F' },
+    { id: 'm4', g: 'm', name: '寸头·胡子', hair: '#5B3E2A', shirt: '#3B3A42' },
+    { id: 'f1', g: 'f', name: '长直发', hair: '#2B2420', shirt: '#B4597A' },
+    { id: 'f2', g: 'f', name: '短发波波', hair: '#7A5236', shirt: '#4F5BD5' },
+    { id: 'f3', g: 'f', name: '马尾', hair: '#3A2A22', shirt: '#2F6F5E' },
+    { id: 'f4', g: 'f', name: '丸子头', hair: '#1F1F25', shirt: '#B48A3C' },
+  ];
+  function human(i, b) {
+    const a = AV_SET[i], bg = AV_BG[b % AV_BG.length], H = a.hair, skin = '#F4D1B5', E = '#2A211C';
+    const back = {
+      f1: `<path d="M9.4 35V19.6C9.4 13 14 8.6 20 8.6s10.6 4.4 10.6 11V35Z" fill="${H}"/>`,
+      f2: `<path d="M9.6 27.6C9 25 8.8 22.4 8.8 19.6 8.8 13.2 13.6 8.8 20 8.8s11.2 4.4 11.2 10.8c0 2.8-.2 5.4-.8 8Z" fill="${H}"/>`,
+      f3: `<path d="M27.4 12.6c4.4.4 6.6 3.8 6 8.6-.4 3.6-1.8 6.2-3.8 7.6.8-3 1-6.2-.2-9.2Z" fill="${H}"/>`,
+      f4: `<circle cx="20" cy="8.2" r="4.4" fill="${H}"/>`,
+    }[a.id] || '';
+    const front = {
+      m1: `<path d="M11.2 19.6c-.7-6.4 3.4-10.2 8.8-10.2s9.5 3.8 8.8 10.2c-1.2-2.8-3.8-4.6-8.8-4.6s-7.6 1.8-8.8 4.6Z" fill="${H}"/>`,
+      m2: `<path d="M11 20.2c-1-6.8 3.4-11 9.2-11 5.4 0 9.8 3.4 8.8 10.4-.6-2.2-1.6-3.8-3-4.8-3.4.6-7.6-.2-10.4-2.6-.6 2.6-2.2 5.4-4.6 8Z" fill="${H}"/>`,
+      m3: [[13, 14.2, 3.4], [16.4, 11.4, 3.6], [20.4, 10.4, 3.8], [24.4, 11.4, 3.6], [27.4, 14.4, 3.3], [11.5, 18, 2.4], [28.6, 18, 2.4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${H}"/>`).join(''),
+      m4: `<path d="M11.6 17.8c.6-5 4-7.8 8.4-7.8s7.8 2.8 8.4 7.8c-2.2-1.4-5-2.2-8.4-2.2s-6.2.8-8.4 2.2Z" fill="${H}" opacity=".9"/><path d="M12.2 23c.8 5 4 7.4 7.8 7.4s7-2.4 7.8-7.4c-1 1.8-2.4 2.8-3.8 3-1.2.1-2.4-.7-4-.7s-2.8.8-4 .7c-1.4-.2-2.8-1.2-3.8-3Z" fill="${H}"/>`,
+      f1: `<path d="M11.2 19.4c.2-5.6 3.8-8.8 8.8-8.8s8.6 3.2 8.8 8.8c-2.8-.4-5.6-2.2-7.4-4.6-1.8 2.8-5.4 4.4-10.2 4.6Z" fill="${H}"/>`,
+      f2: `<path d="M11.2 18.6c.4-5.2 4-8.4 8.8-8.4s8.4 3.2 8.8 8.4c-1.6-.6-2.6-1.6-3.2-2.8-1.4 1.6-3.4 2.4-5.6 2.4s-4.2-.8-5.6-2.4c-.6 1.2-1.6 2.2-3.2 2.8Z" fill="${H}"/>`,
+      f3: `<path d="M11.2 19.8c-.6-6.4 3.6-10.4 8.8-10.4 5 0 9.2 3.6 8.8 9.8-1.6-2-3.6-3.4-6-3.8-2.6 2-6.6 3.4-11.6 4.4Z" fill="${H}"/><circle cx="28.2" cy="13.6" r="1.5" fill="#E9564C"/>`,
+      f4: `<path d="M11.2 19.6c-.4-6.2 3.8-10 8.8-10s9.2 3.8 8.8 10c-1.4-3.2-4.6-5-8.8-5s-7.4 1.8-8.8 5Z" fill="${H}"/><path d="M11.4 19.4c-.6 2-.4 4.2.4 5.8M28.6 19.4c.6 2 .4 4.2-.4 5.8" stroke="${H}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`,
+    }[a.id];
+    const mouth = a.id === 'm4'
+      ? `<path d="M18.2 25.6c1 .7 2.6.7 3.6 0" fill="none" stroke="#F4E1D2" stroke-width="1" stroke-linecap="round"/>`
+      : `<path d="M18 25.2c1.1 1 2.9 1 4 0" fill="none" stroke="${E}" stroke-width="1" stroke-linecap="round"/>`;
+    const blush = a.g === 'f' ? `<ellipse cx="14.6" cy="23.8" rx="1.8" ry="1" fill="#EE8E8E" opacity=".4"/><ellipse cx="25.4" cy="23.8" rx="1.8" ry="1" fill="#EE8E8E" opacity=".4"/>` : '';
+    return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="${bg}"/><clipPath id="hc${i}${b}"><circle cx="20" cy="20" r="20"/></clipPath><g clip-path="url(#hc${i}${b})">${back}
+      <path d="M6.4 42c.8-7.2 6.4-10.8 13.6-10.8S32.8 34.8 33.6 42Z" fill="${a.shirt}"/>
+      <rect x="17.3" y="26.4" width="5.4" height="6" rx="2.2" fill="#E8BE9E"/>
+      <ellipse cx="20" cy="20.4" rx="8.8" ry="9.8" fill="${skin}"/>
+      <ellipse cx="11.4" cy="21.2" rx="1.4" ry="2" fill="${skin}"/><ellipse cx="28.6" cy="21.2" rx="1.4" ry="2" fill="${skin}"/>
+      ${front}
+      <ellipse cx="16.6" cy="21" rx="1.15" ry="1.4" fill="${E}"/><ellipse cx="23.4" cy="21" rx="1.15" ry="1.4" fill="${E}"/>
+      ${blush}${mouth}</g></svg>`;
+  }
+
+  const GLYPH = '<svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="12.5" ry="6" transform="rotate(-28 16 16)" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="16" cy="16" r="4.6" fill="#fff"/><circle cx="26.4" cy="10.3" r="2.4" fill="#fff"/></svg>';
+  window.NS = window.NS || {};
+  NS.human = human; NS.AV_SET = AV_SET; NS.AV_BG = AV_BG;
+  const apply = () => {
+    document.querySelectorAll('.m3 .side3 .lg:not(.g), .m3 .mw-shell .lg:not(.g)').forEach((l) => { l.classList.add('g'); l.innerHTML = GLYPH; });
+    document.querySelectorAll('.m3 :is(.avM, .avL):not(.hum)').forEach((a) => {
+      const t = (a.textContent || '').trim();
+      if (!t || t.length > 2 || /^[+\d…]/.test(t) || a.querySelector('img, svg')) return;   // 只换「首字」头像；组头像、+3 之类不动
+      const h = hash((a.classList.contains('self') ? 'self:' : '') + t + '|' + [...a.classList].filter((c) => /^mc\d|^[btpa]$/.test(c)).join(''));
+      a.classList.add('hum'); a.setAttribute('title', t); a.innerHTML = human(h % 8, (h >>> 4) % 8);
+    });
+  };
+  let t = 0;
+  const schedule = () => { clearTimeout(t); t = setTimeout(apply, 20); };
+  const start = () => { apply(); new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();

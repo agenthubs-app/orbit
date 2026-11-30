@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="../../kit/tokens.css">
 <link rel="stylesheet" href="../../kit/ui.css">
 <script src="../../kit/kit.js?v=20261129c"></script>
-<script src="../../kit/ns.js?v=18"></script>
-<script src="../../kit/ns-check.js?v=32"></script>
-<link rel="stylesheet" href="../../kit/ns.css?v=101">
+<script src="../../kit/ns.js?v=19"></script>
+<script src="../../kit/ns-check.js?v=36"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=102">
 <style>
   .doc { min-width: 1480px; }
   .box { background: var(--surface); border-radius: 22px; padding: 20px 22px; font-size: 13px; line-height: 1.75; color: var(--ink-2); max-width: 1440px; margin-bottom: 18px; }
@@ -139,7 +139,7 @@ const rowP = (a, mc, n, c, tag, tk, memo, ti, how, t, w) => `<div class="crow"><
 const rowT = (t, kind, tag, tk, memo, lead, lab, due, bad) => `<div class="crow trow2"><div class="nm"><span class="ckslot"><i class="ck"></i></span><div style="min-width:0"><b>${t}</b><span>${kind}</span></div></div><div class="pt"><span class="ptag ${tk}">${tag}</span><span class="mm">${memo}</span></div>${NS.meta(lead, lab, due, bad ? 'warn' : '')}<span class="act"><span class="btn3">完了</span></span></div>`;
 const html = `<section class="main3"><div>
   <div class="sp-grid">
-    ${spec('PageHeader + PageTabs', '.phd / .ptabs', `<div class="phd" style="height:auto"><div class="r1"><h2>人脈</h2><span class="sp"></span></div><div class="r2"><div class="hm"><b class="num">286</b><span class="u">人</span><span class="pill up"><em class="ar">↑</em> 24 今月</span></div><div class="ctx"><span class="lb">今月追加</span><span class="avs2"><span class="avM mc4">伊</span><span class="avM mc2">松</span></span><span>伊藤 直子、松井 遥 ほか 22 人</span></div></div></div><div class="ptabs" style="margin:0"><span class="seg3"><span class="on">すべて <i>286</i></span><span>目標に関係 <i>41</i></span><span>要フォロー <i>12</i></span></span></div>`)}
+    ${spec('PageHeader + PageTabs', '.phd / .ptabs', `<div class="phd" style="height:auto"><div class="r1"><h2>人脈</h2><span class="sp"></span></div><div class="r2"><div class="hm"><b class="num">286</b><span class="u">人</span><span class="pill up"><em class="ar">↑</em> 24 今月</span></div><div class="ctx"><span class="avs2"><span class="avM mc4">伊</span><span class="avM mc2">松</span></span><span>伊藤 直子、松井 遥 ほか 22 人</span></div></div></div><div class="ptabs" style="margin:0"><span class="seg3"><span class="on">すべて <i>286</i></span><span>目標に関係 <i>41</i></span><span>要フォロー <i>12</i></span></span></div>`)}
     ${spec('Button S / M', '.btn3 · .btnP · .btnS · .ib3', `<div class="rowx"><span class="btn3 p">主</span><span class="btn3">次</span><span class="btn3">${I('scan')}名刺をスキャン</span></div><div class="rowx"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span><span class="ib3">${I('mail')}</span></div>`)}
     ${spec('Tag / DeltaPill / CoverBadge', '.ptag · .pill · .st', `<div class="rowx"><span class="ptag goal">プラン</span><span class="ptag offer">お礼</span><span class="ptag todo">約束</span><span class="ptag ask">紹介</span><span class="ptag plain">準備</span></div><div class="rowx"><span class="pill up"><em class="ar">↑</em> 24 今月</span><span class="pill flat">完了 0 今週</span><span class="ec" style="display:inline-block"><span class="cv" style="position:relative;display:inline-block;width:150px;height:40px;border-radius:8px;background:#3a3542"><span class="st going">参加予定</span></span></span></div>`)}
     ${spec('Avatar（只有三档）', '.avM .xs / .m / .l', `<div class="rowx"><span class="avM xs mc3">山</span><span style="font-size:12px;color:var(--ink-2)">XS 24</span><span class="avM m mc4">伊</span><span style="font-size:12px;color:var(--ink-2)">M 36</span><span class="avM l mc1">高</span><span style="font-size:12px;color:var(--ink-2)">L 72</span></div>`)}

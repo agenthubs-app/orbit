@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>読み込み中…</title></head>
+<body>
+<script>
+/* 全屏单页：把真实设计稿整页载入，套上外壳方案。
+   ?k=d 电脑（画面固定 1440，屏幕更宽时两侧留白）/ ?k=m 手机（铺满屏宽，最宽 640 居中）
+   ?v=f 方案（f / f2 / a / b / c / d / e / now），默认 f */
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const kind = q.get('k') === 'm' ? 'm' : 'd';
+  const vid = q.get('v') || 'g';
+  /* ?p= 页面：network / events / task / inbox / home */
+  const PAGES = {
+    network: ['network-new-style-proposal.html', 'nL', 'network-mobile.html', '人脈'],
+    events: ['events-new-style-proposal.html', 'eL', 'events-mobile.html', 'イベント'],
+    task: ['task-new-style-proposal.html', 'tL', 'task-mobile.html', 'Task'],
+    inbox: ['inbox-new-style-proposal.html', 'iL', 'inbox-iorbit-mobile.html', '受信箱'],
+    home: ['home-new-style-proposal.html', 'hL', 'home-mobile.html', 'ホーム'],
+  };
+  const pg = PAGES[q.get('p')] || PAGES.network;
+  const bid = pg[1];
+  const src = kind === 'd' ? '../ja-web-desktop_2026-11-29/' + pg[0] : '../ja-web-mobile_2026-11-30/' + pg[2];
+  const abs = (p) => new URL(p, location.href).href;
+  let html = await (await fetch(src)).text();
+  const boot = `
+<script>window.BID = ${JSON.stringify(bid)};<\/script>
+<script src="${abs('skin.js')}"><\/script>
+<script src="${abs('bgpick.js')}"><\/script>
+<script>
+/* 电脑版边界做法（?f=）：
+   p1 内容面板 = 侧栏区域比底色深一点，右边内容放进底色圆角面板（有细边）；面板不再比底色浅，免得白卡片浮不起来；
+   p2 整窗 = 1440 画面整体是一扇窗：两侧留白更深一档，画面左右有细边和投影；
+   p3 两者都要 = 两侧更深 + 内容面板；
+   none = 不加边界（上一版） */
+const BID = window.BID;
+const FRAME = {
+  none: () => '',
+  p1: (bg) => 'html body #' + BID + '{background:color-mix(in oklab,' + bg + ' 100%,#000 4%)!important}' +
+    'html body #' + BID + ' .side3{border-right:0!important}' +
+    'html body #' + BID + ' > .main3{margin:10px 10px 10px 0;padding:22px 28px!important;background:' + bg + ';border-radius:18px;box-shadow:0 0 0 1px rgba(60,40,20,.08);min-height:calc(100vh - 20px)}',
+  p2: (bg) => 'html,body{background:#E6E2DA!important}' +
+    'html body #' + BID + '{background:' + bg + '!important;box-shadow:0 0 0 1px rgba(60,40,20,.08),0 0 40px -8px rgba(60,40,20,.18)!important}',
+  p3: (bg) => FRAME.p1(bg) + 'html,body{background:#E6E2DA!important}' +
+    'html body #' + BID + '{box-shadow:0 0 0 1px rgba(60,40,20,.08),0 0 40px -8px rgba(60,40,20,.18)!important}',
+};
+/* 页头做法（?h=）：0 现在（标题 + 大数字直接放在底上）；
+   1 数字进卡片 = 标题留在底上，「5 人 +2 今月 · 头像 名字」放进一条浮起的窄卡（和手机版「いまの人脈」卡一致）；
+   2 一行页头 = 标题和数字并成一行，数字缩到标题大小，省掉一行高度；3 大标题；4 左标题右数字 */
+const HEAD = {
+  0: () => '',
+  1: (r) => 'html body .m3 .main3 > .phd{height:auto!important}' +
+    'html body .m3 .main3 > .phd .r2{height:auto!important;margin-top:12px!important;max-width:calc(100% - var(--rcol,400px) - 18px);background:#fff;border-radius:16px;padding:12px 20px;box-shadow:' + r + '}',
+  2: () => 'html body .m3 .main3 > .phd{height:auto!important;display:flex;align-items:center;gap:16px;margin-bottom:18px!important}' +
+    'html body .m3 .main3 > .phd .r2{height:auto!important;margin-top:0!important;gap:14px}' +
+    'html body .m3 .main3 > .phd .hm b{font-size:22px!important;line-height:28px!important}' +
+    'html body .m3 .main3 > .phd .hm .u{font-size:13px!important}',
+  /* 3 大标题：标题放大到手机版那样（30px 粗），下面一行小字讲数字，不再有超大数字 */
+  3: () => 'html body .m3 .main3 > .phd{height:auto!important;margin-bottom:18px!important}' +
+    'html body .m3 .main3 > .phd .r1{height:auto!important}' +
+    'html body .m3 .main3 > .phd h2{font-size:30px!important;line-height:38px!important;font-weight:700!important;letter-spacing:0!important}' +
+    'html body .m3 .main3 > .phd .r2{height:auto!important;margin-top:6px!important;gap:12px}' +
+    'html body .m3 .main3 > .phd .hm{align-items:center!important}' +
+    'html body .m3 .main3 > .phd .hm b{font-size:15px!important;line-height:22px!important;font-weight:600!important;letter-spacing:0!important}' +
+    'html body .m3 .main3 > .phd .hm .u{font-size:14px!important;color:var(--ink-2)!important;margin-right:4px!important}' +
+    'html body .m3 .main3 > .phd .ctx{font-size:13px!important;min-height:0!important}',
+  /* 4 左标题右数字：大标题在左，数字靠右放在同一行，填掉右边的空 */
+  4: () => 'html body .m3 .main3 > .phd{height:auto!important;display:flex;align-items:center;margin-bottom:18px!important}' +
+    'html body .m3 .main3 > .phd .r1{height:auto!important;flex:1}' +
+    'html body .m3 .main3 > .phd h2{font-size:30px!important;line-height:38px!important;font-weight:700!important;letter-spacing:0!important}' +
+    'html body .m3 .main3 > .phd .r2{height:auto!important;margin-top:0!important;gap:14px;flex-direction:row-reverse}' +
+    'html body .m3 .main3 > .phd .hm b{font-size:24px!important;line-height:30px!important}' +
+    'html body .m3 .main3 > .phd .ctx{font-size:13px!important}',
+};
+(function run(n) {
+  const v = V.find((x) => x.id === ${JSON.stringify(vid)}) || V[0];
+  const board = skinDoc(document, v, ${JSON.stringify(kind)}, BID);
+  if (!board) return n < 60 && setTimeout(() => run(n + 1), 150);
+  document.title = ${JSON.stringify(pg[3] + (kind === 'd' ? ' · 1440' : ' · 手机'))} + ' · 方案 ' + v.id.toUpperCase();
+  const bg = v.bg || getComputedStyle(board).getPropertyValue('--pg');
+  const st = document.createElement('style');
+  st.textContent = ${JSON.stringify(kind)} === 'd'
+    ? 'html,body{background:' + bg + '!important;margin:0}' +
+      'html body #' + BID + '{width:1440px!important;margin:0 auto!important;min-height:100vh;box-shadow:none!important;border-radius:0!important}' +
+      'html body #' + BID + ' .side3{position:sticky;top:0;height:100vh;align-self:start}' + FRAME[${JSON.stringify(q.get('f') || 'p3')}](bg) + HEAD[${JSON.stringify(q.get('h') || '3')}](RAISE[v.raise] || '')
+    : 'html,body{background:' + bg + '!important;margin:0}' +
+      'html body .m3.mw{width:100%!important;max-width:640px;margin:0 auto!important;border-radius:0!important;height:auto!important;min-height:100vh;overflow:visible!important;box-shadow:none!important}' +
+      'html body .m3.mw .mw-sb{display:none!important}' +
+      'html body .m3.mw .mw-v{height:auto!important;padding-bottom:110px!important}' +
+      'body > .ns-acc{display:none!important}' +
+      'html body .m3.mw .mw-tab{position:fixed!important;bottom:14px!important;left:max(14px,calc(50% - 306px))!important;right:max(14px,calc(50% - 306px))!important;width:auto!important;z-index:20}';
+  document.head.appendChild(st);
+  bgPick(${JSON.stringify(kind)});
+})(0);
+<\/script>`;
+  html = html.replace(/<head>/i, `<head><base href="${abs(src)}"><meta name="viewport" content="width=device-width, initial-scale=1">`)
+             .replace(/<\/body>/i, boot + '</body>');
+  document.open(); document.write(html); document.close();
+})();
+</script>
+</body>
+</html>

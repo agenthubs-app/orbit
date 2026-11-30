@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="../../kit/tokens.css">
 <link rel="stylesheet" href="../../kit/ui.css">
 <script src="../../kit/kit.js?v=20261129c"></script>
-<script src="../../kit/ns.js?v=18"></script>
-<script src="../../kit/ns-check.js?v=32"></script>
-<link rel="stylesheet" href="../../kit/ns.css?v=101">
+<script src="../../kit/ns.js?v=19"></script>
+<script src="../../kit/ns-check.js?v=36"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=102">
 <!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
 <link rel="stylesheet" href="../../kit/ns-ext-global.css?v=gl3a">
 <style>
@@ -89,7 +89,7 @@ const NROWS = Array.from({ length: 8 }, (_, k) => { const f = FN[(k * 3) % 8], g
 const dots = (n) => '●'.repeat(n) + `<em>${'●'.repeat(3 - n)}</em>`;
 const netHead = (o = {}) => `<div class="phd"><div class="r1"><h2>人脈</h2><span class="sp"></span></div>
     <div class="r2"><div class="hm">${o.sk ? '<span class="bone" style="width:64px;height:32px;border-radius:8px"></span>' : '<b class="num">286</b><span class="u">人</span><span class="pill up"><em class="ar">↑</em> 24 今月</span>'}</div>
-      <div class="ctx">${o.sk ? '<span class="bone" style="width:220px"></span>' : '<span class="lb">今月追加</span><span class="avs2"><span class="avM">伊</span><span class="avM">松</span></span><span>伊藤 直子、松井 遥 ほか 22 人</span>'}</div></div></div>
+      <div class="ctx">${o.sk ? '<span class="bone" style="width:220px"></span>' : '<span class="avs2"><span class="avM">伊</span><span class="avM">松</span></span><span>伊藤 直子、松井 遥 ほか 22 人</span>'}</div></div></div>
   <div class="ptabs"><span class="seg3"><span class="on">すべて${o.sk ? '' : ' <i>286</i>'}</span><span>目標に関係${o.sk ? '' : ' <i>41</i>'}</span><span>要フォロー${o.sk ? '' : ' <i>12</i>'}</span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}名前・会社・メモで検索<kbd>/</kbd></span><span class="sp"></span><span class="srcs"><span>${I('card')}出どころ：すべて${I('down')}</span></span><span class="fbtn">${I('sliders')}絞り込み</span></div></div>`;
 const netList = (o = {}) => `<div class="card listcard">
   <div class="thead"><span>人</span><span>つながりのポイント</span><span>最終接点</span><span></span></div>

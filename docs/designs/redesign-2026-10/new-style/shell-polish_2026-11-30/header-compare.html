@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>页头对比 · 方案 G · 米色</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #E2DED6; font: 14px/1.6 Inter, "Noto Sans JP", system-ui, sans-serif; color: #1D1D20; }
+  .doc { max-width: 1240px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .doc > p { color: #4A4A50; margin: 0 0 18px; }
+  h2 { font-size: 16px; margin: 30px 0 10px; }
+  .row { margin-bottom: 18px; }
+  .lb { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .lb b { font-size: 14px; }
+  .lb span { color: #5A5A60; font-size: 13px; }
+  .lb .rec { background: #1D1D20; color: #fff; font-size: 11px; padding: 1px 8px; border-radius: 999px; font-weight: 600; }
+  .crop { position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px rgba(60,40,20,.12); background: #F3F1EC; }
+  .crop iframe { position: absolute; left: 0; top: 0; width: 1440px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .tabs { display: flex; gap: 6px; margin: 0 0 12px; }
+  .tabs span { padding: 5px 12px; border-radius: 999px; background: #fff; cursor: pointer; font-weight: 600; font-size: 13px; }
+  .tabs span.on { background: #1D1D20; color: #fff; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>页头对比（方案 G · 米色）</h1>
+  <p>每条是电脑版画面最上面一段（真实设计稿，按比例缩小）。下面的名单和卡片都不变，只换页头。</p>
+
+  <h2>一、人脈页 · 四种页头</h2>
+  <div id="s1"></div>
+
+  <h2>二、同一种页头放到其他页（イベント / Task / 受信箱 的页头和人脈是同一个结构）</h2>
+  <div class="tabs" id="tabs"></div>
+  <div id="s2"></div>
+</div>
+<script>
+const H = [
+  ['0', '现在', '标题 22px · 下面一行超大数字 40px · 两行'],
+  ['2', '一行页头', '标题和数字并成一行，数字缩到和标题一样大'],
+  ['3', '大标题', '标题放大到 30px（和手机版「人脈」一样的写法），下面一行小字讲数字', 1],
+  ['4', '左标题右数字', '大标题在左，数字靠右放同一行，填掉右边的空'],
+];
+const CROP = 250;
+const frame = (p, h) => `<div class="crop" data-p="${p}" data-h="${h}"><iframe src="view.html?k=d&clean=1&bg=beige&p=${p}&h=${h}" height="${CROP + 40}"></iframe></div>`;
+const fit = () => document.querySelectorAll('.crop').forEach((c) => { const k = c.clientWidth / 1440; c.style.height = Math.round(CROP * k) + 'px'; c.querySelector('iframe').style.transform = `scale(${k})`; });
+document.getElementById('s1').innerHTML = H.map(([h, t, d, rec]) => `<div class="row"><div class="lb"><b>${t}</b><span>${d}</span>${rec ? '<span class="rec">推荐</span>' : ''}</div>${frame('network', h)}</div>`).join('');
+let cur = '3';
+const s2 = () => {
+  document.getElementById('tabs').innerHTML = H.map(([h, t]) => `<span data-h="${h}" class="${h === cur ? 'on' : ''}">${t}</span>`).join('');
+  document.getElementById('s2').innerHTML = [['events', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([p, t]) => `<div class="row"><div class="lb"><b>${t}</b></div>${frame(p, cur)}</div>`).join('');
+  fit();
+};
+document.getElementById('tabs').addEventListener('click', (e) => { const s = e.target.closest('[data-h]'); if (s) { cur = s.dataset.h; s2(); } });
+s2(); fit(); addEventListener('resize', fit);
+</script>
+</body>
+</html>

@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="../../kit/tokens.css">
 <link rel="stylesheet" href="../../kit/ui.css">
 <script src="../../kit/kit.js?v=20261129c"></script>
-<script src="../../kit/ns.js?v=18"></script>
-<script src="../../kit/ns-check.js?v=32"></script>
-<link rel="stylesheet" href="../../kit/ns.css?v=101">
+<script src="../../kit/ns.js?v=19"></script>
+<script src="../../kit/ns-check.js?v=36"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=102">
 </head>
 <body>
 <div class="doc">
@@ -82,7 +82,7 @@ const build = (many, noplan) => side + `
   <div class="phd">
     <div class="r1"><h2>人脈</h2><span class="sp"></span></div>
     <div class="r2"><div class="hm"><b class="num">${many ? '286' : '5'}</b><span class="u">人</span><span class="pill up"><em class="ar">↑</em> ${many ? 24 : 2} 今月</span></div>
-      <div class="ctx"><span class="lb">今月追加</span><span class="avs2"><span class="avM mc4">伊</span><span class="avM mc2">松</span>${many ? '<span class="avM mc1">高</span>' : ''}</span><span>伊藤 直子、松井 遥${many ? ' ほか 22 人' : ''}</span></div></div>
+      <div class="ctx"><span class="avs2"><span class="avM mc4">伊</span><span class="avM mc2">松</span>${many ? '<span class="avM mc1">高</span>' : ''}</span><span>伊藤 直子、松井 遥${many ? ' ほか 22 人' : ''}</span></div></div>
   </div>
   <div class="ptabs"><span class="seg3"><span class="on">すべて <i>${many ? 286 : 5}</i></span><span>目標に関係 <i>${many ? 41 : 2}</i></span><span>要フォロー <i>${many ? 12 : 1}</i></span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}名前・会社・メモで検索<kbd>/</kbd></span><span class="sp"></span><span class="srcs"><span>${I('card')}出どころ：すべて${I('down')}</span></span><span class="fbtn">${I('sliders')}絞り込み</span></div></div>
   <div class="grid">
@@ -139,7 +139,7 @@ ${noplan ? `        <div class="sec"><span class="k">あなたが求めている
 
 const H = (title, search, btn, num, unit, pill, ctx) => `<div class="card" style="padding:18px 22px;margin-bottom:12px"><div class="phd" style="margin:0"><div class="r1"><h2>${title}</h2><span class="sp"></span></div><div class="r2"><div class="hm"><b class="num">${num}</b><span class="u">${unit}</span>${pill}</div><div class="ctx">${ctx}</div></div></div></div>`;
 document.getElementById('hS').innerHTML =
-  H('人脈', '名前・会社・メモで探す', '人を追加', '5', '人', '<span class="pill up"><em class="ar">↑</em> 2 今月</span>', '<span class="lb">今月追加</span><span class="avs2"><span class="avM mc4">伊</span><span class="avM mc2">松</span></span><span>伊藤 直子、松井 遥</span>') +
+  H('人脈', '名前・会社・メモで探す', '人を追加', '5', '人', '<span class="pill up"><em class="ar">↑</em> 2 今月</span>', '<span class="avs2"><span class="avM mc4">伊</span><span class="avM mc2">松</span></span><span>伊藤 直子、松井 遥</span>') +
   H('イベント', 'イベントを探す', 'イベントを追加', '1', '件 参加予定', '<span class="pill flat">参加 2 回</span>', '<span class="lb">次</span><span><b class="num" style="color:var(--ink)">12/6（土）</b> 日中創業交流会 Vol.5 · あと 7 日</span>') +
   H('Task', 'タスクを探す', '', '3', '件 今日', '<span class="pill up"><em class="ar">↑</em> 5 完了 今週</span>', '<span class="lb">期限</span><span><em>1 件 期限超過</em> · 今日中 1 件</span>') +
   H('受信箱', 'メッセージを探す', '新規メッセージ', '3', '件 未読', '<span class="pill flat">今週 12 件</span>', '<span class="lb">最新</span><span>高橋 美咲：「DD 資料は 10/20 までに」 · 10:42</span>');

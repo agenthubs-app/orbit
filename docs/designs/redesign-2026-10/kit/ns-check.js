@@ -47,13 +47,13 @@
     const T = R(m).top;
     const isHome = !!main.querySelector(':scope > .card.kpis');
 
-    // 1 顶部节奏：页名 22 / 主数字 60 / 页签 120 / 内容 166（首页：问候 22 / KPI 60）
+    // 1 顶部节奏：页名 22 / 数字行 60 / 页签 98 / 内容 144（11-30 外壳 G 大标题页头；首页：问候 22 / KPI 60）
     const at = (sel) => { const e = main.querySelector(sel); return e ? Math.round(R(e).top - T) : null; };
     if (isHome) {
       if (at(':scope > .top') !== 22) add('节奏', null, '首页问候行不在 22：' + at(':scope > .top'));
       if (at(':scope > .card.kpis') !== 60) add('节奏', null, 'KPI 卡不在 60：' + at(':scope > .card.kpis'));
     } else if (main.querySelector(':scope > .phd') && !main.querySelector(':scope > .back')) {
-      [['页名', ':scope > .phd .r1', 22], ['主数字', ':scope > .phd .r2', 60], ['页签', ':scope > .ptabs', 120], ['内容', ':scope > .grid', 166]].forEach(([n, s, y]) => {
+      [['页名', ':scope > .phd .r1', 22], ['数字行', ':scope > .phd .r2', 60], ['页签', ':scope > .ptabs', 98], ['内容', ':scope > .grid', 144]].forEach(([n, s, y]) => {
         const v = at(s); if (v !== null && v !== y) add('节奏', null, `${n}应在 ${y}，实际 ${v}`);
       });
     }

@@ -1766,3 +1766,9 @@ html .m3.mw :is(.mw-sw, .mw-row):has(.opt.off) b { color: var(--ink-3); }
 
 /* v57 · 引导横条右侧 × 与 › 同一行 */
 html .m3.mw .mw-live .mw-row > .r { display: flex !important; flex-direction: row !important; align-items: center; gap: 8px; }
+
+/* 11-30 外壳 G（手机）：底色 / 浮起 / Logo / 头像见 ns.css 末尾同名一节；这里只补手机特有的 */
+html body .m3.m3.mw.refined:not([data-theme="dark"]) { --pg: #F3F1EC; background: var(--pg); }
+html body .m3.m3.mw.refined:not([data-theme="dark"]) .mw-tab { background: color-mix(in oklab, #F3F1EC 88%, transparent) !important; }
+html body .m3.m3.mw.refined:not([data-theme="dark"]) .mw-shell .avM.self.hum { box-shadow: 0 0 0 1px rgba(60,40,20,.08), 0 2px 6px -2px rgba(60,40,20,.25) !important; }
+html body .m3.m3.mw.refined:not([data-theme="dark"]) .mw-v .lsrch + .ib3 { border-radius: 12px !important; }
