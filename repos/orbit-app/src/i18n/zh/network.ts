@@ -302,7 +302,7 @@ export const network = {
   "network.ns.addLog": "记一笔交流",
   "network.ns.addQr": "交换用 QR",
   "network.ns.addInvite": "邀请码",
-  "network.ns.search": "按姓名・公司・备忘搜索",
+  "network.ns.search": "按姓名、公司、备忘搜索",
   "network.ns.unlock": "再加 {n} 人就能开始人脉分析",
   "network.ns.tagPlan": "计划",
   "network.ns.tagPromise": "约定",
