@@ -10,6 +10,8 @@
  *   加载时不写引导记录；值为 4 的 `?step` 与其他非法值一样被丢弃；
  * - 所有按人的读取都用服务端解析出的 canonical actor id（不是 Auth.js 的 session.user.id）；
  *   session.user.id 只用于读账号创建时间（D2 判定）。
+ * - 2026-11-30 新风格 NSW4-auth（WEB-1TO1-PLAN §10）：ORBIT_NS 含 start 时走新页面 NsStart（はじめの 2 ステップ，
+ *   同一服务端读取，规则不改）；本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-start，非生产），`?nsfx=contacts|plan|done|error` 选画板。
  */
 import { redirect } from "next/navigation";
 
@@ -21,9 +23,16 @@ import { createProfileService } from "../../../../features/profile/service-facto
 import { resolveModuleMode } from "../../../../shared/services/module-mode";
 import { resolveAuthenticatedApiActorFromSession } from "../../../api/_shared/authenticated-actor";
 import { ShellPage } from "../orbit-2026/shell/slots";
+import type { NsPageKey } from "../orbit-ns/ns-routes";
+import { nsDesignFixtureOn, nsEnabledPages } from "../orbit-ns/ns-routes";
+import { NsStart } from "../orbit-ns/start/NsStart";
+import { nsStartVM } from "../orbit-ns/start/start-vm";
+import { parseRelationshipGoal } from "../profile/goal-editor/goal-editor-model";
 import { StartGuide, StartGuideUnavailable } from "./start-guide";
 
 export const dynamic = "force-dynamic";
+
+const KEY: NsPageKey = "start";
 
 async function readProfileGoal(actorId: string): Promise<{ relationshipGoal: string; updatedAt: string | null } | null> {
   try {
@@ -41,6 +50,8 @@ async function readProfileGoal(actorId: string): Promise<{ relationshipGoal: str
 export type AppStartSearchParams = {
   /** W0022：`?step=N`（1–3）请求直接打开某一步；能不能打开由客户端壳按硬顺序判定。 */
   step?: string | string[];
+  /** 新风格示例数据的画板（只在本机门禁 / 预览）。 */
+  nsfx?: string | string[];
 };
 
 export default async function AppStartPage({
@@ -48,6 +59,12 @@ export default async function AppStartPage({
 }: {
   searchParams?: Promise<AppStartSearchParams>;
 } = {}) {
+  const ns = nsEnabledPages().includes(KEY);
+  if (ns && nsDesignFixtureOn(KEY)) {
+    const { nsStartDesignFixture, parseNsStartFixtureVariant } = await import("../../../../shared/mock/ns-design/start");
+    const fx = nsStartDesignFixture(parseNsStartFixtureVariant((await searchParams)?.nsfx));
+    return <NsStart vm={fx.vm} banner={fx.banner} fixture />;
+  }
   const session = await auth();
   if (!session?.user?.id) redirect("/app/account/login?next=%2Fapp%2Fstart");
   const actor = await resolveAuthenticatedApiActorFromSession({
@@ -66,6 +83,17 @@ export default async function AppStartPage({
       })
     : ({ kind: "unavailable" } as const);
   const requestedStep = parseStartStepParam((await searchParams)?.step);
+
+  if (ns) {
+    if (guide.kind !== "ready" || !profile) return <NsStart vm={null} />;
+    return <NsStart vm={nsStartVM({
+      snapshot: guide.snapshot,
+      relationshipGoal: profile.relationshipGoal,
+      goalText: parseRelationshipGoal(profile.relationshipGoal).text,
+      cardScanAvailable: resolveBusinessCardCaptureAvailability().available,
+      requestedStep,
+    })} />;
+  }
 
   let body;
   if (guide.kind === "ready" && profile) {

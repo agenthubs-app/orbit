@@ -1,0 +1,703 @@
+{
+ "_note": "新风格 認証（NSW4-auth · auth-onboarding 稿 A 落地与认证 #0–#10 / B 邮箱验证 #11–#13 + auth-host 手机稿同名 A / B 前 14 块，各浅深）像素门禁清单。全部未登录态（login 为空）。演示数据 = 设计稿示例（shared/mock/ns-design/auth.ts，ORBIT_REDESIGN_MOCK 含 ns-authLanding,ns-authLogin,ns-authSignup,ns-authForgot,ns-authReset,ns-verifyEmail，非生产）；?nsfx= 选画板。电脑稿浅 / 深是同一画板的稿内切换（design-click theme2）；手机稿每块画板浅 = 2k、深 = 2k+1。dev server 须同时开 ORBIT_NS=authLanding,authLogin,authSignup,authForgot,authReset,verifyEmail。",
+ "defaults": {
+  "app-origin": "http://localhost:3042",
+  "login": "",
+  "grid": 100,
+  "attribution": "scripts/visual/attribution-NS-auth.json"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/auth.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-AU-D01L",
+   "app": "/",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "ランディング · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D01D",
+   "app": "/",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "ランディング · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D02L",
+   "app": "/app/account/login",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "ログイン · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D02D",
+   "app": "/app/account/login",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "ログイン · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D03L",
+   "app": "/app/account/login?nsfx=bad",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "ログイン · パスワード違い · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D03D",
+   "app": "/app/account/login?nsfx=bad",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "ログイン · パスワード違い · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D04L",
+   "app": "/app/account/signup",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 3,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "新規登録 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D04D",
+   "app": "/app/account/signup",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 3,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "新規登録 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D05L",
+   "app": "/app/account/signup?nsfx=taken",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 4,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "新規登録 · 登録済み · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D05D",
+   "app": "/app/account/signup?nsfx=taken",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 4,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "新規登録 · 登録済み · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D06L",
+   "app": "/app/account/signup?nsfx=sent",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 5,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "新規登録 · 確認メール送信 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D06D",
+   "app": "/app/account/signup?nsfx=sent",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 5,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "新規登録 · 確認メール送信 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D07L",
+   "app": "/app/account/forgot-password",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "再設定 · 申請 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D07D",
+   "app": "/app/account/forgot-password",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "再設定 · 申請 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D08L",
+   "app": "/app/account/forgot-password?nsfx=forgotSent",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 7,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "再設定 · 受付 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D08D",
+   "app": "/app/account/forgot-password?nsfx=forgotSent",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 7,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "再設定 · 受付 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D09L",
+   "app": "/app/account/reset-password",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 8,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "新しいパスワード · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D09D",
+   "app": "/app/account/reset-password",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 8,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "新しいパスワード · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D10L",
+   "app": "/app/account/reset-password?nsfx=resetDone",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 9,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "新しいパスワード · 更新完了 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D10D",
+   "app": "/app/account/reset-password?nsfx=resetDone",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 9,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "新しいパスワード · 更新完了 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D11L",
+   "app": "/app/account/reset-password?nsfx=invalid",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 10,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "リンクが無効 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D11D",
+   "app": "/app/account/reset-password?nsfx=invalid",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 10,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "リンクが無効 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D12L",
+   "app": "/verify-email",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 11,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "メール確認 · 完了 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D12D",
+   "app": "/verify-email",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 11,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "メール確認 · 完了 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D13L",
+   "app": "/verify-email?nsfx=expired",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 12,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "メール確認 · 期限切れ · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D13D",
+   "app": "/verify-email?nsfx=expired",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 12,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "メール確認 · 期限切れ · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-D14L",
+   "app": "/verify-email?nsfx=fail",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 13,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "メール確認 · 読み込めない · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-D14D",
+   "app": "/verify-email?nsfx=fail",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 13,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "メール確認 · 読み込めない · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-AU-M01L",
+   "app": "/",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 0 · ランディング · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M01D",
+   "app": "/",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 0 · ランディング · 深色"
+  },
+  {
+   "id": "W-NS-AU-M02L",
+   "app": "/app/account/login",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 1 · ログイン · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M02D",
+   "app": "/app/account/login",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 3,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 1 · ログイン · 深色"
+  },
+  {
+   "id": "W-NS-AU-M03L",
+   "app": "/app/account/login?nsfx=bad",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 2 · ログイン · パスワード違い · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M03D",
+   "app": "/app/account/login?nsfx=bad",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 5,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 2 · ログイン · パスワード違い · 深色"
+  },
+  {
+   "id": "W-NS-AU-M04L",
+   "app": "/app/account/signup",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 6,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 3 · 新規登録 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M04D",
+   "app": "/app/account/signup",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 7,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 3 · 新規登録 · 深色"
+  },
+  {
+   "id": "W-NS-AU-M05L",
+   "app": "/app/account/signup?nsfx=taken",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 8,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 4 · 新規登録 · 登録済み · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M05D",
+   "app": "/app/account/signup?nsfx=taken",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 9,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 4 · 新規登録 · 登録済み · 深色"
+  },
+  {
+   "id": "W-NS-AU-M06L",
+   "app": "/app/account/signup?nsfx=sent",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 10,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 5 · 新規登録 · 確認メール送信 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M06D",
+   "app": "/app/account/signup?nsfx=sent",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 11,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 5 · 新規登録 · 確認メール送信 · 深色"
+  },
+  {
+   "id": "W-NS-AU-M07L",
+   "app": "/app/account/forgot-password",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 12,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 6 · 再設定 · 申請 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M07D",
+   "app": "/app/account/forgot-password",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 13,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 6 · 再設定 · 申請 · 深色"
+  },
+  {
+   "id": "W-NS-AU-M08L",
+   "app": "/app/account/forgot-password?nsfx=forgotSent",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 14,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 7 · 再設定 · 受付 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M08D",
+   "app": "/app/account/forgot-password?nsfx=forgotSent",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 15,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 7 · 再設定 · 受付 · 深色"
+  },
+  {
+   "id": "W-NS-AU-M09L",
+   "app": "/app/account/reset-password",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 16,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 8 · 新しいパスワード · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M09D",
+   "app": "/app/account/reset-password",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 17,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 8 · 新しいパスワード · 深色"
+  },
+  {
+   "id": "W-NS-AU-M10L",
+   "app": "/app/account/reset-password?nsfx=resetDone",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 18,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 9 · 新しいパスワード · 更新完了 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M10D",
+   "app": "/app/account/reset-password?nsfx=resetDone",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 19,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 9 · 新しいパスワード · 更新完了 · 深色"
+  },
+  {
+   "id": "W-NS-AU-M11L",
+   "app": "/app/account/reset-password?nsfx=invalid",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 20,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 10 · リンクが無効 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M11D",
+   "app": "/app/account/reset-password?nsfx=invalid",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 21,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 10 · リンクが無効 · 深色"
+  },
+  {
+   "id": "W-NS-AU-M12L",
+   "app": "/verify-email",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 22,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 11 · メール確認 · 完了 · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M12D",
+   "app": "/verify-email",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 23,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 11 · メール確認 · 完了 · 深色"
+  },
+  {
+   "id": "W-NS-AU-M13L",
+   "app": "/verify-email?nsfx=expired",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 24,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 12 · メール確認 · 期限切れ · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M13D",
+   "app": "/verify-email?nsfx=expired",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 25,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 12 · メール確認 · 期限切れ · 深色"
+  },
+  {
+   "id": "W-NS-AU-M14L",
+   "app": "/verify-email?nsfx=fail",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 26,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "login": "",
+   "note": "手机 13 · メール確認 · 読み込めない · 浅色"
+  },
+  {
+   "id": "W-NS-AU-M14D",
+   "app": "/verify-email?nsfx=fail",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 27,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "login": "",
+   "note": "手机 13 · メール確認 · 読み込めない · 深色"
+  }
+ ]
+}

@@ -41,12 +41,13 @@ export type NsAccent = "indigo" | "plum" | "teal" | "coral" | "graphite";
 export const NS_DEFAULT_ACCENT: NsAccent = "indigo";
 
 /** rootClass：页面扩展样式的作用域类（ns-x-<区>，kit ns-ext-* / ns-mobile-ext-* 只作用于它下面）。 */
-export function NsRoot({ desktop, mobile, desktopStyle, accent = NS_DEFAULT_ACCENT, rootClass }: { desktop: ReactNode; mobile: ReactNode; desktopStyle?: CSSProperties; accent?: NsAccent; rootClass?: string }) {
+/** frameClass：电脑画框 .m3 上的设计稿画框类（如认证区的 `au-f au-vnf`）；不传时 DOM 不变。 */
+export function NsRoot({ desktop, mobile, desktopStyle, accent = NS_DEFAULT_ACCENT, rootClass, frameClass }: { desktop: ReactNode; mobile: ReactNode; desktopStyle?: CSSProperties; accent?: NsAccent; rootClass?: string; frameClass?: string }) {
   // kit 里 plum 是 --brand 的初始值（没有 data-accent），其余四个用 .m3[data-accent=…]。
   const accentAttr = accent === "plum" ? undefined : accent;
   return (
     <div className={`ns-root ${NS_FONT_CLASSES}${rootClass ? ` ${rootClass}` : ""}`}>
-      <div className="m3 norail refined dkB dkB2 f1 ns-d" data-accent={accentAttr} style={desktopStyle}>{desktop}</div>
+      <div className={`m3 norail refined dkB dkB2 f1 ns-d${frameClass ? ` ${frameClass}` : ""}`} data-accent={accentAttr} style={desktopStyle}>{desktop}</div>
       <div className="m3 norail refined f1 mw dkB dkB2 ns-m" data-accent={accentAttr}>{mobile}</div>
     </div>
   );

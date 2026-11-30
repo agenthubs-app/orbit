@@ -18,6 +18,15 @@ import {
 import { enabledOAuthProviders } from "../../../../../features/auth/oauth-providers";
 import { LandingPage } from "../../orbit-2026/auth-public/LandingPage";
 import { AuthModal } from "../../orbit-2026/auth-public/auth-modal";
+import { readLandingEvents } from "../../../../../features/events/journey/landing-events";
+import { nsLandingEventCards } from "../../orbit-ns/auth/auth-vm";
+import { NsAuthModal } from "../../orbit-ns/auth/NsAuthModal";
+import type { NsPageKey } from "../../orbit-ns/ns-routes";
+import { nsDesignFixtureOn, nsEnabledPages } from "../../orbit-ns/ns-routes";
+
+// 2026-11-30 新风格 NSW4-auth（sprints/NS-new-style/WEB-1TO1-PLAN.md §10）：ORBIT_NS 含 authSignup 时走新认证弹窗（同一 hook / 接口，落地页在下）；
+// 本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-authSignup，非生产），?nsfx= 选画板。
+const NS_KEY: NsPageKey = "authSignup";
 
 async function getAccountSignupPageLanguage(): Promise<OrbitLanguage> {
   try {
@@ -78,6 +87,17 @@ export default async function AppAccountSignupPage({
   });
   const language =
     routeModel.state === "success" ? await getAccountSignupPageLanguage() : "zh";
+
+  if (routeModel.state === "success" && nsEnabledPages().includes(NS_KEY)) {
+    const defaultNext = localizeOrbitTree(routeModel.auth, language).defaultNext;
+    if (nsDesignFixtureOn(NS_KEY)) {
+      const raw = (resolvedSearchParams as Record<string, string | string[] | undefined> | undefined)?.nsfx;
+      const { nsAuthDesignFixture } = await import("../../../../../shared/mock/ns-design/auth");
+      const fixture = nsAuthDesignFixture("register", Array.isArray(raw) ? raw[0] : raw);
+      return <NsAuthModal view="register" defaultNext={defaultNext} events={fixture.events} fixture={fixture} />;
+    }
+    return <NsAuthModal view="register" defaultNext={defaultNext} oauthProviders={enabledOAuthProviders()} events={nsLandingEventCards(await readLandingEvents())} />;
+  }
 
   return (
     <>

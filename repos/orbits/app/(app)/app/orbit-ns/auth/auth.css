@@ -1,0 +1,15 @@
+/* 認証（NSW4-auth）的产品补丁：不改任何组件样式，只处理设计稿画不出来的浏览器行为。 */
+
+/* 输入框 = 设计稿 .inp 一行字（.ns-inp-tx）+ 盖在上面的透明 input（product.css .ns-srch）。
+   浏览器 / 密码管理器自动填写时 Chrome 会强制给 input 上字色和浅蓝底（:-internal-autofill-selected），
+   与下面那行字叠成两层：自动填写态也保持透明（字仍由 .ns-inp-tx 显示），底色用长过渡压住。 */
+.ns-root input.ns-au-in:-webkit-autofill,
+.ns-root input.ns-au-in:-webkit-autofill:hover,
+.ns-root input.ns-au-in:-webkit-autofill:focus {
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--ink);
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+
+/* 输入的字比框长时：那行字在框内截断，不溢出到框外。 */
+.ns-root .inp.ns-srch > .ns-inp-tx.ns-au-tx { min-width: 0; overflow: hidden; }

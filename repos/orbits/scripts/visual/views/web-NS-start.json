@@ -1,0 +1,198 @@
+{
+ "_note": "新风格 はじめの 2 ステップ（NSW4-auth · auth-onboarding 稿 D 画板 23–26 / auth-host-mobile 稿 D 画板 23–26，手机 board-index = 2k / 2k+1）像素门禁清单。演示数据 = 设计稿示例（shared/mock/ns-design/start.ts，ORBIT_REDESIGN_MOCK 含 ns-start，非生产）；?nsfx=contacts|plan|done|error 选画板。电脑稿浅 / 深是稿内切换（design-click theme2）。dev server 须 ORBIT_NS 含 start。",
+ "defaults": {
+  "app-origin": "http://localhost:3042",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+  "attribution": "scripts/visual/attribution-NS-start.json"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/start.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-ST-D01L",
+   "app": "/app/start?nsfx=contacts",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 23,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "はじめの 2 ステップ · 人脈を 3 人確認 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-ST-D01D",
+   "app": "/app/start?nsfx=contacts",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 23,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "はじめの 2 ステップ · 人脈を 3 人確認 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-D02L",
+   "app": "/app/start?nsfx=plan",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 24,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "はじめの 2 ステップ · 最初のプラン（任意） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-ST-D02D",
+   "app": "/app/start?nsfx=plan",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 24,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "はじめの 2 ステップ · 最初のプラン（任意） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-D03L",
+   "app": "/app/start?nsfx=done",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 25,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "はじめの 2 ステップ · 2 ステップ完了 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-ST-D03D",
+   "app": "/app/start?nsfx=done",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 25,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "はじめの 2 ステップ · 2 ステップ完了 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-D04L",
+   "app": "/app/start?nsfx=error",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 26,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "はじめの 2 ステップ · ガイドを読み込めません · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-ST-D04D",
+   "app": "/app/start?nsfx=error",
+   "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 26,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "はじめの 2 ステップ · ガイドを読み込めません · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-M01L",
+   "app": "/app/start?nsfx=contacts",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 46,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 23 · 人脈を 3 人確認 · 浅色"
+  },
+  {
+   "id": "W-NS-ST-M01D",
+   "app": "/app/start?nsfx=contacts",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 47,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 23 · 人脈を 3 人確認 · 深色"
+  },
+  {
+   "id": "W-NS-ST-M02L",
+   "app": "/app/start?nsfx=plan",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 48,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 24 · 最初のプラン（任意） · 浅色"
+  },
+  {
+   "id": "W-NS-ST-M02D",
+   "app": "/app/start?nsfx=plan",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 49,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 24 · 最初のプラン（任意） · 深色"
+  },
+  {
+   "id": "W-NS-ST-M03L",
+   "app": "/app/start?nsfx=done",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 50,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 25 · 2 ステップ完了 · 浅色"
+  },
+  {
+   "id": "W-NS-ST-M03D",
+   "app": "/app/start?nsfx=done",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 51,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 25 · 2 ステップ完了 · 深色"
+  },
+  {
+   "id": "W-NS-ST-M04L",
+   "app": "/app/start?nsfx=error",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 52,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 26 · ガイドを読み込めません · 浅色"
+  },
+  {
+   "id": "W-NS-ST-M04D",
+   "app": "/app/start?nsfx=error",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 53,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 26 · ガイドを読み込めません · 深色"
+  }
+ ]
+}

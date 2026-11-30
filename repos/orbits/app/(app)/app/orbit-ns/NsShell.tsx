@@ -20,7 +20,8 @@ import { useNsLayers, type NsLayers } from "./overlays/ns-overlay";
 
 type NavKey = "home" | "users" | "sparkle" | "calendar" | "task" | "inbox";
 /** settings：設定 下的页面（更新の提案 等）——电脑左栏「設定」高亮，手机胶囊不高亮。 */
-type ActiveKey = NavKey | "settings";
+/** host：主催 下的页面（主催 一级页 / 作成 / 主催者ページ）——电脑左栏「主催」高亮，手机胶囊「イベント」高亮（主催归イベント页签）。 */
+type ActiveKey = NavKey | "settings" | "host";
 const NAV: readonly [NavKey, NsText, string][] = [
   ["home", { ja: "ホーム", zh: "首页", en: "Home" }, "/app/home"],
   ["users", { ja: "人脈", zh: "人脉", en: "Network" }, "/app/contacts"],
@@ -35,10 +36,11 @@ const NAV: readonly [NavKey, NsText, string][] = [
  * mobileBare：手机整页（受信箱 · 対話 等二级整页）——不画顶部壳层与底部胶囊，mobileOverlay 放底部固定操作条 .mw-actbar。
  * mobileTop=false：手机二级列表整页（iOrbit · 会話一覧）——不画顶部壳层，底部胶囊照画。
  * rootClass：页面扩展样式的作用域类（如 ns-x-mwi），加在 .ns-root 上。
+ * desktopTop：电脑画框里排在左栏之前的整行（设计稿 auth 稿的邮箱未验证提醒条 .au-vn）；frameClass：电脑 .m3 上的画框类（透传 NsRoot）。不传时 DOM 不变。
  * layers：页面自己的浮层（人物ページ 的 編集 / 共有 / 解除 / 削除）；上层 NsNetworkActions 提供的浮层（連絡 / 招待コード / 交流を記録）自动叠加。
  *   有手机整页（mobilePage）时：手机画框只画那一页（不画壳层与胶囊），底部操作条放在画框里；离开整页时滚回原来的位置。
  */
-export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass, layers }: { active: ActiveKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string; layers?: NsLayers }) {
+export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass, layers, desktopTop, frameClass }: { active: ActiveKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string; layers?: NsLayers; desktopTop?: ReactNode; frameClass?: string }) {
   const shared = useNsLayers();
   const page = layers?.mobilePage ?? shared?.mobilePage ?? null;
   const scrollBack = useRef<number | null>(null);
@@ -64,7 +66,7 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
         <Link key={icon} href={href} className={active === icon ? "on" : ""} aria-current={active === icon ? "page" : undefined}><I n={icon} />{t(label)}</Link>
       ))}
       <span className="sp" />
-      <Link href="/app/events/center"><I n="brief" />{t({ ja: "主催", zh: "主办", en: "Host" })}</Link>
+      <Link href="/app/events/center" className={active === "host" ? "on" : ""} aria-current={active === "host" ? "page" : undefined}><I n="brief" />{t({ ja: "主催", zh: "主办", en: "Host" })}</Link>
       <Link href="/app/settings" className={active === "settings" ? "on" : ""} aria-current={active === "settings" ? "page" : undefined}><I n="settings" />{t({ ja: "設定", zh: "设置", en: "Settings" })}</Link>
     </aside>
   );
@@ -80,16 +82,17 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
   const tab = (
     <nav className="mw-tab">
       {NAV.slice(0, 5).map(([icon, label, href]) => (
-        <Link key={icon} href={href} className={active === icon ? "on" : ""} aria-current={active === icon ? "page" : undefined}><I n={icon} />{t(label)}</Link>
+        <Link key={icon} href={href} className={active === icon || (active === "host" && icon === "calendar") ? "on" : ""} aria-current={active === icon || (active === "host" && icon === "calendar") ? "page" : undefined}><I n={icon} />{t(label)}</Link>
       ))}
     </nav>
   );
   return (
     <>
       <NsRoot
-        desktop={<>{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{main}{layers?.desktop}{shared?.desktop}</section></>}
+        desktop={<>{desktopTop}{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{main}{layers?.desktop}{shared?.desktop}</section></>}
         mobile={page ? <><div className="mw-v">{page.body}</div>{page.bar}{layers?.mobileOverlay}{shared?.mobileOverlay}</>
           : mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</> : <><div className="mw-v">{mobileTop ? shellTop : null}{mobile}</div>{tab}{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</>}
+        frameClass={frameClass}
         rootClass={page ? [rootClass, "ns-x-network ns-x-mwn2"].filter(Boolean).join(" ") : rootClass}
       />
       <Orbit2026Scope language={language}><CommandPalette open={palette} onClose={() => setPalette(false)} /></Orbit2026Scope>
