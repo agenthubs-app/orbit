@@ -44,6 +44,8 @@ export interface NsNetworkViewProps {
   query: string;
   onQuery: (text: string) => void;
   onFilter: () => void;
+  /** 絞り込み 面板开着：按钮 .anc（浅灰底，画板 4）。 */
+  filterOpen?: boolean;
   onOpen: (id: string) => void;
   /** 下拉刷新（app-diff：一级列表支持下拉刷新）。 */
   onRefresh?: (() => void) | undefined;
@@ -100,7 +102,7 @@ export function NsNetworkView(p: NsNetworkViewProps) {
           <NsText maxFontSizeMultiplier={1} style={[s.small2, s.grow]}>{t("network.ns.unlock", { n: p.unlockRemaining })}</NsText>
         </NsCard>
       ) : null}
-      <NsSearchToolbar placeholder={t("network.ns.search")} value={p.query} onChangeText={p.onQuery} filterLabel={t("network.filter")} onFilter={p.onFilter} filterCount={p.filterCount} />
+      <NsSearchToolbar placeholder={t("network.ns.search")} value={p.query} onChangeText={p.onQuery} filterLabel={t("network.filter")} onFilter={p.onFilter} filterCount={p.filterCount} filterOpen={p.filterOpen ?? false} />
       {p.rows.length || p.loadingMore ? <NsCard testID="ns-network-list" style={s.list}>
         {p.rows.map((r) => <NsPersonRow key={r.id} testID={`ns-row-${r.id}`} initial={r.initial} name={r.name} org={r.org} tag={r.tag} memo={r.memo} when={r.when} how={r.how} onPress={() => p.onOpen(r.id)} />)}
         {p.loadingMore ? <><NsSkeletonRow /><NsSkeletonRow /></> : null}

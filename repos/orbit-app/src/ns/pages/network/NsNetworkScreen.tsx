@@ -127,7 +127,7 @@ export function NsNetworkScreen({ scopeKey, now = () => Date.now() }: { scopeKey
         strength={unlocked && strengthCounts ? strengthCounts : null}
         unlockRemaining={unlocked ? null : NETWORK_ANALYSIS_UNLOCK_CONTACTS - total} unlockAt={NETWORK_ANALYSIS_UNLOCK_CONTACTS}
         rows={rows} loadingMore={hasMore || (list.status === "loading" && rows.length === 0)} onEndReached={hasMore ? loadMore : undefined} filterCount={filterCount}
-        onRefresh={list.refresh} onAdd={(kind) => router.push(addHref[kind] as Href)} query={query} onQuery={(text) => { setQuery(text); setShown(PAGE); }} onFilter={() => setFilterOpen(true)}
+        onRefresh={list.refresh} onAdd={(kind) => router.push(addHref[kind] as Href)} query={query} onQuery={(text) => { setQuery(text); setShown(PAGE); }} onFilter={() => setFilterOpen(true)} filterOpen={filterOpen}
         onOpen={(id) => router.push(`/contacts/${encodeURIComponent(id)}` as Href)} />
       <NsNetworkFilterSheet visible={filterOpen} onClose={() => setFilterOpen(false)} groups={groups} selected={selected} onToggle={onToggle}
         matched={cards.length} total={total} onClear={clear} onApply={() => setFilterOpen(false)} />

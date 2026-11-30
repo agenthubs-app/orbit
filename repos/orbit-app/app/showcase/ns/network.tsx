@@ -19,7 +19,7 @@ export default function NsNetworkShowcaseRoute() {
     <>
       <NsNetworkView {...f}
         shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: noop, inboxLabel: t("network.ns.shellInbox"), inboxUnread: true, onInbox: noop, meLabel: t("network.ns.shellMe"), meInitial: f.meInitial, onMe: noop }}
-        ownTabBar initialOffset={Number(y ?? 0) || 0} onAdd={noop} query="" onQuery={noop} onFilter={noop} onOpen={noop} />
+        ownTabBar initialOffset={Number(y ?? 0) || 0} onAdd={noop} query="" onQuery={noop} onFilter={noop} filterOpen={n === 4} onOpen={noop} />
       <NsNetworkFilterSheet visible={n === 4} onClose={noop} groups={ff.groups} selected={ff.selected} onToggle={noop}
         matched={ff.matched} total={ff.total} onClear={noop} onApply={noop} />
     </>
