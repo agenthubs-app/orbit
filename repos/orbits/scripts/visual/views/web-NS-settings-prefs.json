@@ -1,0 +1,198 @@
+{
+ "_note": "G1c: settings #7–9, #20–23. All 28 planned views retained. Run #7–9 and #22 (16 views); #20 lacks the connected calendar email, #21 requires dailyCap=5 beyond the existing 1|2|3 contract, and #23 lacks accent/background persistence. Those 12 views remain unimplemented/unrun; see WEB-1TO1-PLAN §10.",
+ "defaults": {
+  "app-origin": "http://localhost:3041",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/settings.ts",
+  "repos/orbits/shared/mock/ns-design/settings-plan.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-ST-07L",
+   "app": "/app/settings/plan?nsfx=free",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #7"
+  },
+  {
+   "id": "W-NS-ST-07D",
+   "app": "/app/settings/plan?nsfx=free",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #7",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-M07L",
+   "app": "/app/settings/plan?nsfx=free",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 98,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #7"
+  },
+  {
+   "id": "W-NS-ST-M07D",
+   "app": "/app/settings/plan?nsfx=free",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 99,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #7"
+  },
+  {
+   "id": "W-NS-ST-08L",
+   "app": "/app/settings/plan?nsfx=out",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 7,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #8"
+  },
+  {
+   "id": "W-NS-ST-08D",
+   "app": "/app/settings/plan?nsfx=out",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 7,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #8",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-M08L",
+   "app": "/app/settings/plan?nsfx=out",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 100,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #8"
+  },
+  {
+   "id": "W-NS-ST-M08D",
+   "app": "/app/settings/plan?nsfx=out",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 101,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #8"
+  },
+  {
+   "id": "W-NS-ST-09L",
+   "app": "/app/settings/plan?nsfx=fail",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 8,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #9"
+  },
+  {
+   "id": "W-NS-ST-09D",
+   "app": "/app/settings/plan?nsfx=fail",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 8,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #9",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-M09L",
+   "app": "/app/settings/plan?nsfx=fail",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 102,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #9"
+  },
+  {
+   "id": "W-NS-ST-M09D",
+   "app": "/app/settings/plan?nsfx=fail",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 103,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #9"
+  },
+  {
+   "id": "W-NS-ST-22L",
+   "app": "/app/settings/notifications?nsfx=fail",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 21,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #22"
+  },
+  {
+   "id": "W-NS-ST-22D",
+   "app": "/app/settings/notifications?nsfx=fail",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 21,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #22",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-M22L",
+   "app": "/app/settings/notifications?nsfx=fail",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 128,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #22"
+  },
+  {
+   "id": "W-NS-ST-M22D",
+   "app": "/app/settings/notifications?nsfx=fail",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 129,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #22"
+  }
+ ]
+}
