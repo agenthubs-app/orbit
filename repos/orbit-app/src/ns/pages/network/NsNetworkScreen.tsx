@@ -75,8 +75,8 @@ export function NsNetworkScreen({ scopeKey, now = () => Date.now() }: { scopeKey
   const total = header?.total ?? everyone.length;
   const monthly = nsMonthly(summary?.addedByMonth, everyone, nowMs);
   const unlocked = total >= NETWORK_ANALYSIS_UNLOCK_CONTACTS;
-  // 关系强度 = 服务端档位（卡片字段，契约待加）；没有字段时为 null，不画 4 档、筛选里也不出「関係」。
-  const strengthCounts = useMemo(() => nsStrengthCounts(everyone), [everyone]);
+  // 关系强度 = 服务端档位（汇总 tierGroupCounts / 卡片 relationshipTierGroup）；都没有时为 null，不画 4 档、筛选里也不出「関係」。
+  const strengthCounts = useMemo(() => nsStrengthCounts(summary?.tierGroupCounts, everyone), [summary?.tierGroupCounts, everyone]);
   // 推荐依据：App 还没有「おすすめの基準」设置项，按默认「プランに合わせる」；有没有计划先用「有计划关联的人」近似。
   const hasPlan = goalIds.size > 0;
 

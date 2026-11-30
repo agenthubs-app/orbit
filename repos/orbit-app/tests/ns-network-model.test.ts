@@ -23,11 +23,12 @@ test("monthly: the server's addedByMonth wins; otherwise addedAt is counted; axi
   assert.equal(fromCards.monthly.reduce((a, b) => a + b, 0), 1);
 });
 
-test("strength: server tier group only (no device recomputation); null when no card carries it", () => {
+test("strength: server tiers only (summary counts first, else the cards' tier group); null when neither is sent", () => {
   assert.equal(nsStrength(card()), null);
-  assert.equal(nsStrength({ ...card(), relationshipTierGroup: "new" }), "fresh");
-  assert.equal(nsStrengthCounts([card(), card()]), null);
-  assert.deepEqual(nsStrengthCounts([{ ...card(), relationshipTierGroup: "core" }, card(), { ...card(), relationshipTierGroup: "dormant" }]), { core: 1, active: 0, fresh: 0, dormant: 1 });
+  assert.equal(nsStrength(card({ relationshipTierGroup: "new" })), "fresh");
+  assert.equal(nsStrengthCounts(undefined, [card(), card()]), null);
+  assert.deepEqual(nsStrengthCounts(undefined, [card({ relationshipTierGroup: "core" }), card(), card({ relationshipTierGroup: "dormant" })]), { core: 1, active: 0, fresh: 0, dormant: 1 });
+  assert.deepEqual(nsStrengthCounts({ core: 18, active: 64, new: 192, dormant: 12 }, [card()]), { core: 18, active: 64, fresh: 192, dormant: 12 });
 });
 
 test("row: tag + basis line from the shared rule, in Japanese copy", () => {

@@ -1,7 +1,7 @@
 // 人脈（NS）的数据整理：只把共用规则的结果变成新页面要画的东西。规则本身只写一份——
 //   repos/orbits/shared/compute/network-list-derivations.ts（sync:contract 拷到 src/api/compute/），Web 与 App 同一份：
 //   ① 每月新增（summary.addedByMonth，旧服务端没有时用 addedAt 现算）② 要点标签 ③ 最終接点（日期 + 方式）。
-//   关系强度 4 档 = 服务端档位（卡片 relationshipTierGroup，契约待用户确认）；没有字段时不画，App 不在本机重算。
+//   关系强度 4 档 = 服务端档位（汇总 tierGroupCounts / 卡片 relationshipTierGroup，30fdd3065）；没有时不画，App 不在本机重算。
 // 这里只负责把 kind + 数字配上三语文案（i18n network.ns.*）。
 import {
   lastTouch, monthAxis, monthlyAddedFromCounts, monthlyAddedFromDates, networkPoint,
@@ -24,14 +24,15 @@ export type NsStrength = "core" | "active" | "fresh" | "dormant";
 type TierGroup = "core" | "active" | "new" | "dormant";
 const TIER_TO_STRENGTH: Record<TierGroup, NsStrength> = { core: "core", active: "active", new: "fresh", dormant: "dormant" };
 
-/** ② 服务端算好的档位（卡片上的 relationshipTierGroup，契约待加）；没有就返回 null（不计入 4 档）。 */
-export function nsStrength(card: object): NsStrength | null {
-  const tier = (card as { relationshipTierGroup?: unknown }).relationshipTierGroup;
-  return typeof tier === "string" && tier in TIER_TO_STRENGTH ? TIER_TO_STRENGTH[tier as TierGroup] : null;
+/** ② 服务端算好的档位（卡片 relationshipTierGroup，30fdd3065）；没算出强度的人不带，返回 null。 */
+export function nsStrength(card: Pick<ContactCardDTO, "relationshipTierGroup">): NsStrength | null {
+  const tier = card.relationshipTierGroup;
+  return tier && tier in TIER_TO_STRENGTH ? TIER_TO_STRENGTH[tier as TierGroup] : null;
 }
 
-/** 4 档人数；所有人都没有档位（服务端还没给这个字段）时返回 null，页面不画分段条。 */
-export function nsStrengthCounts(cards: readonly object[]): Record<NsStrength, number> | null {
+/** 主卡 4 档人数：优先用汇总里库里按全体人脈算好的 tierGroupCounts；旧服务端没有时按卡片上的档位数；都没有返回 null（不画）。 */
+export function nsStrengthCounts(summaryCounts: { core: number; active: number; new: number; dormant: number } | undefined, cards: readonly Pick<ContactCardDTO, "relationshipTierGroup">[]): Record<NsStrength, number> | null {
+  if (summaryCounts) return { core: summaryCounts.core, active: summaryCounts.active, fresh: summaryCounts.new, dormant: summaryCounts.dormant };
   const counts: Record<NsStrength, number> = { core: 0, active: 0, fresh: 0, dormant: 0 };
   let any = false;
   for (const card of cards) { const tier = nsStrength(card); if (tier) { counts[tier] += 1; any = true; } }

@@ -289,6 +289,20 @@ test("ten or more people: no unlock line; without the server's relationship tier
   assert.equal(await page.getByText("コア", { exact: true }).count(), 0);
 });
 
+test("with the server's relationship tiers: the 4-tier bar and legend, and 関係 in 絞り込み narrows the list", async (t) => {
+  const tiers = ["core", "active", "new", "dormant"];
+  const many = Array.from({ length: 12 }, (_, n) => ({ id: `m${n}`, card: { id: `m${n}`, displayName: `名前 ${n}`, organization: "会社", role: "役職", sourceType: "manual", status: "active", pendingInitialization: false, nextActionPreview: "", valueTypes: [], updatedAt: "2026-10-01T00:00:00.000Z", density: 2, sourceChip: "manual", metKind: "other", addedAt: "2026-09-01T00:00:00.000Z", relationshipTierGroup: tiers[n % 4] }, tags: [], search: { text: `名前 ${n}`, occurredAt: `2026-10-01T00:00:${String(n).padStart(2, "0")}.000000Z`, updatedAt: `2026-10-01T00:00:${String(n).padStart(2, "0")}.000000Z`, error: null }, detail: null }));
+  const page = await open(t, { contacts: many, tasks: [] });
+  await page.getByTestId("ns-row-m0").waitFor();
+  for (const label of ["コア", "やりとり", "新しい", "休眠中"]) await page.getByTestId("ns-network-hero").getByText(label, { exact: true }).waitFor();
+  await openFilter(page);
+  await page.getByTestId("ns-network-filter").getByText("関係", { exact: true }).waitFor();
+  await page.getByTestId("ns-filter-strength-core").click();
+  await page.getByTestId("ns-filter-apply").click();
+  await page.waitForFunction(() => document.querySelectorAll("[data-testid^='ns-row-']").length === 3);
+  assert.deepEqual((await listNames(page)).sort(), ["m0", "m4", "m8"], "コア = every fourth person in the fixture");
+});
+
 test("detail (app.html #29): head card, the type confirm card, why (value line), next step, offering / seeking, interactions, 以前の値", async (t) => {
   const page = await open(t, { screen: "detail", params: { id: "c-ito" } });
   await page.getByTestId("network-contact-head").getByText("伊藤 直子", { exact: true }).waitFor();
