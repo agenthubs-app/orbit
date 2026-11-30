@@ -1,0 +1,130 @@
+{
+ "_note": "新风格 ホーム（P2）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-home，非生产）；?nsfx= 选画板（fresh 新用户 / noplan プランなし / pre・in 会場モード）。画板序号见 --list。",
+ "defaults": {
+  "app-origin": "http://localhost:3042",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/app/(app)/app/orbit-2026/ui/**",
+  "repos/orbits/app/(app)/app/orbit-2026/tokens.css",
+  "repos/orbits/shared/design/tokens.json",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs"
+ ],
+ "views": [
+  {
+   "id": "W-NS-HOME-01L",
+   "app": "/app/home",
+   "design": "new-style/ja-web-desktop_2026-11-29/home-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "ホーム · 浅色（使用中，5 人）"
+  },
+  {
+   "id": "W-NS-HOME-01D",
+   "app": "/app/home",
+   "design": "new-style/ja-web-desktop_2026-11-29/home-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "ホーム · 深色（B+）"
+  },
+  {
+   "id": "W-NS-HOME-02L",
+   "app": "/app/home?nsfx=fresh",
+   "design": "new-style/ja-web-desktop_2026-11-29/home-new-style-proposal.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "ホーム · 新用户（引导 0 / 2）"
+  },
+  {
+   "id": "W-NS-HOME-03L",
+   "app": "/app/home?nsfx=noplan",
+   "design": "new-style/ja-web-desktop_2026-11-29/home-new-style-proposal.html",
+   "board-index": 3,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "ホーム · プランなし（引導 1 / 2）"
+  },
+  {
+   "id": "W-NS-HOME-M01L",
+   "app": "/app/home",
+   "design": "new-style/ja-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 1 · ホーム · 使用中 · 浅色"
+  },
+  {
+   "id": "W-NS-HOME-M01D",
+   "app": "/app/home",
+   "design": "new-style/ja-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 1 · ホーム · 使用中 · 深色"
+  },
+  {
+   "id": "W-NS-HOME-M03L",
+   "app": "/app/home?nsfx=pre",
+   "design": "new-style/ja-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 3 · 活動当日 · 受付前 · 浅色"
+  },
+  {
+   "id": "W-NS-HOME-M04L",
+   "app": "/app/home?nsfx=in",
+   "design": "new-style/ja-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 6,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 4 · 活動当日 · 受付後 · 浅色"
+  },
+  {
+   "id": "W-NS-HOME-M05L",
+   "app": "/app/home?nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 8,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 5 · 新用户 · 浅色"
+  },
+  {
+   "id": "W-NS-HOME-M06L",
+   "app": "/app/home?nsfx=noplan",
+   "design": "new-style/ja-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 10,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 6 · プランなし · 浅色"
+  }
+ ],
+ "_note2": "app-remove：本机 qa 账号未确认匹配资料，登录后全站弹「プロフィールを確認してください」（MatchFieldsConfirmHost，与页面无关），截图前移除。"
+}

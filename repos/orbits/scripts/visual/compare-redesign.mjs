@@ -183,6 +183,9 @@ async function shootDesign(v) {
     Object.assign(document.body.style, { padding: "0", margin: "0" });
     for (const el of document.body.children) if (el !== wrapped && !["SCRIPT", "STYLE", "LINK", "TEMPLATE"].includes(el.tagName)) el.style.display = "none";
     // 新风格画框（ns1440 / nsm390）的主题就是画框自己的 data-theme，不改写。
+    // 2026-11-30：设计稿偶尔没加载上 ns.css（:3320 被打断时），画框是透明底的裸 HTML——截下来会被缓存、之后每次都判失败。
+    // 这种情况直接报错，不截、不进缓存；重跑即可。
+    if ((kind === "ns1440" || kind === "nsm390") && getComputedStyle(f).backgroundColor === "rgba(0, 0, 0, 0)") throw new Error("DESIGN_UNSTYLED: 设计稿样式没加载上（画框透明底），重跑这一张");
     if (kind !== "ns1440" && kind !== "nsm390") f.setAttribute("data-theme", theme);
     f.style.borderRadius = "0";
     f.style.boxShadow = "none";

@@ -13,7 +13,9 @@
 .ns-root > .m3.ns-d > .side3 { position: sticky; top: 0; height: 100vh; height: 100dvh; align-self: start; }
 
 /* 手机：画框铺满宽度；内容最宽 640 居中（iPad 竖屏 / 分屏，SPEC 6.y）；底部胶囊固定在窗口底。 */
-.ns-root > .m3.mw.ns-m { width: 100%; min-height: 100vh; min-height: 100dvh; border-radius: 0; box-shadow: none; overflow: visible; }
+.ns-root > .m3.mw.ns-m { width: 100%; min-height: 100vh; min-height: 100dvh; border-radius: 0; box-shadow: none; overflow: visible; overflow-x: clip; }
+/* ↑ overflow-x: clip：横滑区 .mw-hs 左右各出血 16px（margin 0 -16px）而 .mw-v 内边距只有 14px，设计稿靠画框裁掉多出的 2px；
+   产品同样裁掉，否则整页能横向拖动 2px（ホーム 390 实测）。clip 不建滚动容器，fixed / sticky 不受影响。 */
 .ns-root > .m3.mw.ns-m > .mw-v { max-width: 672px; margin: 0 auto; }
 .ns-root > .m3.mw.ns-m > .mw-tab { position: fixed; z-index: 20; left: max(14px, calc(50% - 322px)); right: max(14px, calc(50% - 322px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 

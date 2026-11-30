@@ -2,11 +2,12 @@
 // 开着的页面由新外壳 NsShell + 新页面渲染，旧壳 Orbit2026Shell 让开（见 Orbit2026Shell 的 nsPages）。
 export const NS_PAGES = {
   network: /^\/app\/contacts\/?$/u,
+  home: /^\/app\/home\/?$/u,
 } as const;
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network"]);
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home"]);
 
 const list = (value: string | undefined) => (value ?? "").split(",").map((entry) => entry.trim()).filter(Boolean);
 

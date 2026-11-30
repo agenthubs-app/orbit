@@ -71,6 +71,16 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 - **缺（待用户定）**：见 §11。
 - **删（切换后）**：`orbit-2026/network/NetworkScreen.tsx`、`orbit-2026/network/network.module.css`；`tests/ui/network-screen.test.tsx` 改指新页面。保留：`network-model.ts`、`network-api.ts`、`ContactDrawer.tsx` 等（人物ページ `/app/contacts/[id]` 仍在用，等 P6 人物ページ切换时再删）、`ContactLogModal` / `ContactReachModal` / `ContactEditDrawer`（浮层，NSW4 global-overlays 切换时删）。
 
+### P2 · ホーム（`/app/home`，2026-11-30 新风格页已写、过门禁、接真实数据；未切换）
+- **设计稿**：电脑 `home-new-style-proposal.html` 画板 #0 浅（使用中）/ #1 深（B+）/ #2 新用户（引导 0/2）/ #3 プランなし（1/2）；手机 `home-mobile.html` 画板 0 浅 / 1 深 / 4 受付前 / 6 受付後 / 8 新用户 / 10 プランなし。
+- **新写**：`orbit-ns/home/NsHomeScreen.tsx`（电脑 + 手机两段 DOM，逐段照 homeHtml / home()）、`home-vm.ts`（视图数据 + 设计稿示例数据，`?nsfx=fresh|noplan|pre|in` 选画板，只在 `ORBIT_REDESIGN_MOCK=ns-home` 非生产）、`home-live.ts`（接现有接口）；`home/page.tsx` 在 `ORBIT_NS` 含 home 时渲染新页；`ns-routes.ts` 加 home（NS_LIVE_READY）。门禁清单 `scripts/visual/views/web-NS-home.json`（10 张）。
+- **接现有数据**（都走旧首页同一个 `useHomeResource` 缓存）：`/api/contacts/summary`（人脈数、今月追加、出どころ前 2 → KPI 说明句；12 个月柱 = `shared/compute/network-list-derivations` 的 `monthlyAddedFromCounts(addedByMonth)`，与人脈页同一规则）· `/api/events/mine?range=past|upcoming`（参加したイベント 数 / 最後日期 / 月度柱 `monthlyAddedFromDates`；今日会場モード 受付前 / 受付後 → `/app/events/<id>/live`）· `/api/events/discover`（これからのイベント 3 张；没有就换 過去のイベント）· `/api/todo/page`（今日やること：跟进，过期在前）· `/api/profile`（紹介カード、完成度、缺项）· `/api/inbox/secretary/preview`（iOrbit 提案卡）· `/api/home/guide-progress` + `/api/guide/state`（はじめの 2 ステップ 横条，× = PATCH bannerCollapsed）。
+- **缺（不显示，未编造）**：KPI「今月の名刺交換」「交流の記録」两格（没有按月计数接口，只显示 人脈 / 参加イベント 两格）；提案卡里「谁在哪桌」头像与粗体人名（secretary 只给一句理由，按纯文字显示）；活动卡封面（活动没封面时卡头留空）。要补需新只读接口，待用户定。
+- **门禁**（2026-11-30 run-05）：10/10 通过，raw 0.0004–0.0026，超阈 0，证据 `~/orbit-sprint-evidence/new-style/home/run-05/`。run-04 的两张深色不通过是设计侧截图时 ns.css 没加载上（机器忙；设计侧整块无样式），重跑即过；手机「これからのイベント / 過去のイベント」标题与件数原先错用电脑区的数据 → `mobileEvents` 改成带 mode / total / href 的同一形状（示例数据手机画的是これから 2 件；真实数据两端相同）。
+- **真实账号走查**（qa，本机 :3042，`ORBIT_NS=network,home`，ホーム不用示例数据）：1440 浅 / 深、1024、834、390 均渲染、无报错、无接口 4xx/5xx。修了一处：390 整页可横拖 2px（横滑区 `.mw-hs` 出血 16 > 内边距 14，设计稿靠画框裁掉）→ `frame.css` 手机画框加 `overflow-x: clip`（人脈页同样受益）。
+- **删（切换后）**：`orbit-2026/home/HomePlaceholder.tsx` 及只给它用的界面文件；`HomeCards.tsx` 里的 `useGuideProgress` / `useSecretaryPreview`、`home-model.ts`、`secretary-model.ts`、`use-home-resource.ts` 新页在用，保留（迁到 orbit-ns 或 shared 时再删旧位置）。
+- **仍未做**：ホーム 的 編集（卡片排序）弹窗、提案卡「別の話題 / 話題を作る」以外的交互细节归 NSW4；切换（去开关）待用户看过 Preview。
+
 ### P2 以后（开工时按 P1 格式补全）
 | 页 | 路由 | 设计稿 | 现有界面（切换后删） |
 |---|---|---|---|
@@ -115,6 +125,7 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 仍未做：「表示 20 件」切换（只有 20）；連絡 / 招待コード 弹窗换新样式（NSW4）；人物ページ（P6）；286 人 / プランなし / 絞り込み 画板进门禁（演示数据只有 5 人一套）。
 
 ## 9. 进度
+- 2026-11-30 夜：P2 ホーム 新风格页完成（门禁 10/10，接真实数据，未切换、未提交），详见 §10 P2。
 - 2026-11-30 晚：标准主色改为インディゴ #4F5BD5（用户定，设计稿 6d09d4fe5）。产品画框带 `data-accent`（`NsRoot` 的 `accent`，默认 indigo；設定 › 言語と外観 的选择接入时从这里传）；重跑门禁 4/4 通过（run-03，设计侧与产品 Logo 取色同为 #4F5BD5）。
 - 2026-11-30：计划起草；NSW0 基建完成（sync-ns-kit 脚本 + kit 副本 / 字体 / 画框适配 / 外壳 / 门禁认 .m3 画框）；NSW1 人脈试点 4 张画板（电脑 5 人浅深、手机少量浅深，演示数据）**全部过门禁**：raw 0.0001 / 0.0001 / 0.0006 / 0.0006（门槛 0.02），证据 `~/orbit-sprint-evidence/new-style/network/run-02/`。
   - 踩坑：kit 的 `html .m3.mw { display:block !important }` 压过断点隐藏 → frame.css 用 `html` + 双类；本机 qa 账号会弹 MatchFieldsConfirm 确认框 → 门禁清单 `app-remove` 移除。
