@@ -7,6 +7,11 @@ import { orbitHtmlLang, resolveRequestOrbitLanguage, type OrbitLanguage } from "
 import "./(app)/app/orbit-2026/tokens.css";
 import { ORBIT_THEME_INIT_SCRIPT } from "./(app)/app/orbit-theme-init";
 import { ORBIT_IOS_INPUT_ZOOM_SCRIPT } from "./(app)/app/orbit-ios-input-zoom";
+import {
+  ACCOUNT_APPEARANCE_COOKIE,
+  accountAppearanceHtmlAttributes,
+  parseAccountAppearanceCookie,
+} from "../features/account-appearance/cookie";
 
 /** 显式写出（与 Next 默认相同）；iOS 上由 ORBIT_IOS_INPUT_ZOOM_SCRIPT 追加 maximum-scale=1。 */
 export const viewport = { width: "device-width", initialScale: 1 };
@@ -285,6 +290,7 @@ const globalStyles = `
 
 export default async function RootLayout({ children }) {
   let language: OrbitLanguage;
+  let appearanceCookie: string | undefined;
   try {
     const { cookies, headers } = await import("next/headers");
     const requestHeaders = await headers();
@@ -294,13 +300,17 @@ export default async function RootLayout({ children }) {
       cookie: cookieStore.get("orbit-lang")?.value,
       acceptLanguage: requestHeaders.get("accept-language"),
     });
+    appearanceCookie = cookieStore.get(ACCOUNT_APPEARANCE_COOKIE)?.value;
   } catch {
     language = resolveRequestOrbitLanguage({ header: null, cookie: null, acceptLanguage: null });
   }
   const htmlLang = orbitHtmlLang(language);
+  // 新风格外观（账户级，cookie 是本机副本）：首屏就把 data-accent / data-bg 写在 <html> 上，不闪。
+  // 标准值（indigo / 跟随主色）和无效值不写属性。见 features/account-appearance/cookie.ts。
+  const appearanceAttributes = accountAppearanceHtmlAttributes(parseAccountAppearanceCookie(appearanceCookie));
 
   return (
-    <html lang={htmlLang} suppressHydrationWarning>
+    <html lang={htmlLang} {...appearanceAttributes} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: ORBIT_THEME_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: ORBIT_IOS_INPUT_ZOOM_SCRIPT }} />

@@ -1,6 +1,68 @@
 {
   "version": 2,
   "types": {
+    "account-appearance-preference.ts::AccountAccentCode": {
+      "kind": "enum",
+      "values": [
+        "'coral'",
+        "'graphite'",
+        "'indigo'",
+        "'plum'",
+        "'teal'"
+      ]
+    },
+    "account-appearance-preference.ts::AccountBackgroundCode": {
+      "kind": "enum",
+      "values": [
+        "'accent'",
+        "'neutral'"
+      ]
+    },
+    "account-appearance-preference.ts::AccountAppearancePreferenceContract": {
+      "kind": "object",
+      "members": {
+        "accent": {
+          "optional": false,
+          "kind": "text",
+          "type": "AccountAccentCode"
+        },
+        "background": {
+          "optional": false,
+          "kind": "text",
+          "type": "AccountBackgroundCode"
+        },
+        "updatedAt": {
+          "optional": false,
+          "kind": "text",
+          "type": "string | null"
+        }
+      }
+    },
+    "account-appearance-preference.ts::AccountAppearancePreferenceSaveReceiptContract": {
+      "kind": "object",
+      "members": {
+        "accent": {
+          "optional": false,
+          "kind": "text",
+          "type": "AccountAccentCode"
+        },
+        "background": {
+          "optional": false,
+          "kind": "text",
+          "type": "AccountBackgroundCode"
+        },
+        "mutationId": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "updatedAt": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        }
+      }
+    },
     "account-language-preference.ts::OrbitLanguagePreferenceContract": {
       "kind": "alias",
       "type": "OrbitLanguagePreferenceContract"
@@ -17367,6 +17429,10 @@
     "index.ts::(exports)": {
       "kind": "enum",
       "values": [
+        "AccountAccentCode",
+        "AccountAppearancePreferenceContract",
+        "AccountAppearancePreferenceSaveReceiptContract",
+        "AccountBackgroundCode",
         "AccountContactsFormat",
         "AccountDeletionCreateInput",
         "AccountDeletionRequestContract",

@@ -16,6 +16,8 @@ import { auth } from "../../../auth";
 import { CardBatchHost } from "./contacts/card-batch-0918/card-batch-host";
 import { ContactDetailReturnRecorder } from "./contacts/network-0918/detail-return-recorder";
 import { OrbitAskProvider } from "./orbit-global-ask/orbit-ask-context";
+import { OrbitAppearanceBootstrap } from "./orbit-appearance-bootstrap";
+import { ACCOUNT_APPEARANCE_COOKIE } from "../../../features/account-appearance/cookie";
 import { OrbitLanguageProvider } from "./orbit-language-context";
 import { resolveRequestOrbitLanguage } from "./orbit-language-core";
 import { OrbitResponsiveA11y } from "./orbit-responsive-a11y";
@@ -46,6 +48,11 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         <OrbitResponsiveA11y />
         <OrbitThemeStyles />
         <OrbitThemeRuntime />
+        {/* 12-01 账户外观（主色 / 背景）：本机没有 cookie 时补一次（新设备登录）；有 cookie 时不读库。 */}
+        <OrbitAppearanceBootstrap
+          cookieValue={cookieStore.get(ACCOUNT_APPEARANCE_COOKIE)?.value}
+          signedIn={Boolean(session?.user)}
+        />
         {/* P0 计量（docs/2026-11-21-data-access-redesign.md）：首屏与站内换页时间，只写日志，一周后自动停。 */}
         <OrbitWebTiming />
         {/* iOrbit 提问的草稿与交接（R07 起由新壳的 ⌘K 面板使用）。挂在 layout：
