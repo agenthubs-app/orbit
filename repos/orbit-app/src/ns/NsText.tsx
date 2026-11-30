@@ -31,6 +31,12 @@ export function NsText({ style, children, lineBreakStrategyIOS = "standard", max
   const trimSpacing = (flat.letterSpacing ?? 0) - (flat.fontSize ?? 14) / 2;
   const split = (text: string): ReactNode[] => {
     const trimmed = trimmedPunctuation(text);
+    const halfOpenAt = new Set<number>();
+    for (const i of trimmed) {
+      const here = text.codePointAt(i)!;
+      const next = i + String.fromCodePoint(here).length;
+      if (text[next] === "\u300c" && interHas(here)) halfOpenAt.add(next);
+    }
     const parts: ReactNode[] = [];
     let run = "";
     let runInter: boolean | null = null;
@@ -40,9 +46,14 @@ export function NsText({ style, children, lineBreakStrategyIOS = "standard", max
       run = "";
     };
     let index = 0;
-    for (const ch of text) {
-      const isInter = interHas(ch.codePointAt(0)!);
-      if (trimmed.has(index)) {
+    for (const raw of text) {
+      // 「· + 「」之类：Chrome 的挤压 = 对「「」开 OpenType halt（左半格去掉、字形左移半格）。原做法是在前一个字上加负字距，
+      // 但前一个字是 Inter 的窄字（· 3.67pt）时 CoreText 把负字距截到字宽，少移 2.33pt、整段折行跟着变。
+      // 这时改用半角形「｢」（U+FF62）：Noto Sans JP / SC 里它与 halt 后的「「」逐像素相同（Chrome 实测 2026-11-30），前一个字不再加字距。
+      const halfOpen = raw === "\u300c" && halfOpenAt.has(index);
+      const ch = halfOpen ? "\uff62" : raw;
+      const isInter = !halfOpen && interHas(ch.codePointAt(0)!);
+      if (trimmed.has(index) && !halfOpenAt.has(index + raw.length)) {
         flush();
         parts.push(<RNText key={`${index}t`} style={[isInter ? inter : noto, { letterSpacing: trimSpacing }]}>{ch}</RNText>);
         runInter = null;
@@ -52,7 +63,7 @@ export function NsText({ style, children, lineBreakStrategyIOS = "standard", max
         runInter = isInter;
         run += ch;
       }
-      index += ch.length;
+      index += raw.length;
     }
     flush();
     return parts;
