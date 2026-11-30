@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { NsProfileLive } from "../orbit-ns/settings/profile/NsProfileLive";
 import { NsProfileScreen } from "../orbit-ns/settings/profile/NsProfileScreen";
 import { nsDesignFixtureOn, nsEnabledPages } from "../orbit-ns/ns-routes";
 
@@ -17,8 +18,9 @@ export default async function AppProfilePage({ searchParams }: { searchParams?: 
   });
   if (destination) redirect(destination);
 
-  // G1a: new read boards are fixture-only until the shared settings editor variants are supplied.
-  if (nsEnabledPages().includes("profile") && nsDesignFixtureOn("profile") && params?.edit === undefined && params?.design === undefined) {
+  // 新风格 設定 › プロフィール（NSW4-G1a）：?edit= / ?design= 仍走旧页（编辑抽屉 G1b 未换新）。示例数据只在本机门禁。
+  if (nsEnabledPages().includes("profile") && params?.edit === undefined && params?.design === undefined) {
+    if (!nsDesignFixtureOn("profile")) return <NsProfileLive />;
     const fixture = await import("../../../../shared/mock/ns-design/settings-profile");
     return <NsProfileScreen vm={fixture.nsSettingsProfileFixture(first(params?.nsfx) === "empty")} />;
   }

@@ -162,6 +162,11 @@ export interface ManualProfileUpdateInput extends IndustrySelectionContract, Pro
   matchFields?: ProfileMatchFieldsUpdate | null;
   /** 2026-11-30 プロフィール画像：人像 + 底色；null = 清除；省略 = 不变。 */
   avatar?: import("../../shared/contract/profile").ProfileAvatarContract | null;
+  /**
+   * 2026-11-30 这次提交里各字段的来源（引导：名片识别 = card、AI 推断且本人没改 = ai）。只对本次真的改了的字段生效；
+   * 改了却没声明来源的字段记 self；非法键 / 值忽略。
+   */
+  fieldSources?: import("../../shared/contract/profile").ProfileFieldSourcesContract;
 }
 
 export type ProfileMatchFieldsUpdate = {

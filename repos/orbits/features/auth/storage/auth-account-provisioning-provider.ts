@@ -91,7 +91,7 @@ function profileRecord(
   user: AuthUserDTO,
   workspaceId: string,
 ): LiveRecord<Record<string, unknown>> {
-  const profile: UserProfileDTO & { displayNameConfirmed: boolean } = {
+  const profile: UserProfileDTO & { displayNameConfirmed: boolean; fieldSources?: { displayName: "self" } } = {
     id: `profile:${user.id}`,
     accountId: user.id,
     displayName: user.displayName,
@@ -99,6 +99,8 @@ function profileRecord(
     // it for account/session identity, but do not present it as a name the user
     // supplied in profile onboarding. OAuth providers do supply a real name.
     displayNameConfirmed: user.provider !== "credentials",
+    // 2026-11-30 字段来源：OAuth 带来的本人姓名记 self（密码注册的技术标签不算名字，不记）。
+    ...(user.provider !== "credentials" && user.displayName.trim() ? { fieldSources: { displayName: "self" as const } } : {}),
     timezone: "Asia/Tokyo",
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,

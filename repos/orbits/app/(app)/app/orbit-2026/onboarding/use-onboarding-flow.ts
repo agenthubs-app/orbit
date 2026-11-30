@@ -382,6 +382,8 @@ export function useOnboardingFlow({ actorKey, next, todayIso }: Pick<OnboardingF
       role: basic.title.trim(),
       homeMarket: basic.homeMarket.trim(),
       seniorityLevel: basic.seniorityLevel || null,
+      // 2026-11-30 字段来源：名片识别 / AI 推断、本人没改过的字段带上 card / ai；其余（本人改过或手填）由服务端记 self。
+      ...fieldSourcesOf(origins),
     };
   }
 
@@ -638,3 +640,15 @@ export function useOnboardingFlow({ actorKey, next, todayIso }: Pick<OnboardingF
 }
 
 export type OnboardingFlowState = ReturnType<typeof useOnboardingFlow>;
+
+const ORIGIN_SOURCE_KEYS = { name: "displayName", company: "organization", title: "role", email: "email", phone: "phone", lineId: "lineId", wechatId: "wechatId" } as const;
+
+/** 引导的 origins（name / company / title / 联系方式 → card | ai）换成 PUT 的 fieldSources；没有就不带。 */
+export function fieldSourcesOf(origins: Origins): Pick<ProfileFields, "fieldSources"> {
+  const out: NonNullable<ProfileFields["fieldSources"]> = {};
+  for (const [field, key] of Object.entries(ORIGIN_SOURCE_KEYS) as [keyof typeof ORIGIN_SOURCE_KEYS, (typeof ORIGIN_SOURCE_KEYS)[keyof typeof ORIGIN_SOURCE_KEYS]][]) {
+    const origin = origins[field];
+    if (origin) out[key] = origin;
+  }
+  return Object.keys(out).length ? { fieldSources: out } : {};
+}

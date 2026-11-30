@@ -26280,6 +26280,72 @@
         }
       }
     },
+    "profile.ts::ProfileFieldSourceCode": {
+      "kind": "enum",
+      "values": [
+        "'ai'",
+        "'card'",
+        "'self'"
+      ]
+    },
+    "profile.ts::ProfileFieldSourceKey": {
+      "kind": "enum",
+      "values": [
+        "'bio'",
+        "'displayName'",
+        "'email'",
+        "'lineId'",
+        "'organization'",
+        "'phone'",
+        "'role'",
+        "'wechatId'"
+      ]
+    },
+    "profile.ts::ProfileFieldSourcesContract": {
+      "kind": "object",
+      "members": {
+        "phone": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileFieldSourceCode | undefined"
+        },
+        "email": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileFieldSourceCode | undefined"
+        },
+        "organization": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileFieldSourceCode | undefined"
+        },
+        "displayName": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileFieldSourceCode | undefined"
+        },
+        "role": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileFieldSourceCode | undefined"
+        },
+        "bio": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileFieldSourceCode | undefined"
+        },
+        "lineId": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileFieldSourceCode | undefined"
+        },
+        "wechatId": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileFieldSourceCode | undefined"
+        }
+      }
+    },
     "profile.ts::ManualProfileContract": {
       "kind": "object",
       "members": {
@@ -26397,6 +26463,52 @@
           "optional": true,
           "kind": "text",
           "type": "ProfileAvatarContract | null"
+        },
+        "fieldSources": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "phone": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileFieldSourceCode | undefined"
+            },
+            "email": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileFieldSourceCode | undefined"
+            },
+            "organization": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileFieldSourceCode | undefined"
+            },
+            "displayName": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileFieldSourceCode | undefined"
+            },
+            "role": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileFieldSourceCode | undefined"
+            },
+            "bio": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileFieldSourceCode | undefined"
+            },
+            "lineId": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileFieldSourceCode | undefined"
+            },
+            "wechatId": {
+              "optional": true,
+              "kind": "text",
+              "type": "ProfileFieldSourceCode | undefined"
+            }
+          }
         },
         "updatedAt": {
           "optional": false,

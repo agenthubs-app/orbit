@@ -1,3 +1,4 @@
+import { mergeProfileFieldSources, profileFieldSourceValues, readProfileFieldSources } from "./field-sources";
 import {
   PROFILE_ERROR_DEFINITIONS,
   type ManualProfile,
@@ -146,6 +147,7 @@ function manualProfileFor(input: {
     topics: publicProfile?.topics,
     ...(readMatchFields(publicProfile?.matchFields) ? { matchFields: readMatchFields(publicProfile?.matchFields) } : {}),
     ...avatarEntry(readProfileAvatar(publicProfile?.avatar)),
+    ...fieldSourcesEntry(readProfileFieldSources(input.profile.fieldSources)),
     spokenLanguages: input.profile.spokenLanguages,
     homeMarket: input.profile.homeMarket ?? "",
     relationshipGoal: input.profile.relationshipGoal ?? "",
@@ -330,7 +332,7 @@ function mergeProfile(input: {
     baseManual?.organization ?? "",
   );
 
-  return {
+  const record: LiveProfileRecord = {
     id: profileId,
     ...(input.update.publicFields !== undefined
       ? { publicFields: { ...input.update.publicFields } }
@@ -404,6 +406,18 @@ function mergeProfile(input: {
     createdAt: input.base?.createdAt ?? input.updatedAt,
     updatedAt: input.updatedAt,
   };
+  // 2026-11-30 字段来源：本次改了的字段记声明的来源（缺省 self），清空的去掉，没改的保留。
+  const fieldSources = mergeProfileFieldSources({
+    current: input.base?.fieldSources,
+    before: baseManual ? profileFieldSourceValues(baseManual) : null,
+    after: profileFieldSourceValues({ displayName: record.displayNameConfirmed === false ? "" : record.displayName, organization: record.organization, role: record.role, bio: record.publicProfile?.bio, handles: record.handles }),
+    declared: input.update.fieldSources,
+  });
+  return fieldSources ? { ...record, fieldSources } : record;
+}
+
+function fieldSourcesEntry(sources: ReturnType<typeof readProfileFieldSources>) {
+  return sources ? { fieldSources: sources } : {};
 }
 
 export function createLiveProfileService({

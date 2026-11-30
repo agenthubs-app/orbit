@@ -1,3 +1,4 @@
+import { readProfileFieldSources } from "../field-sources";
 import type { AccountDTO, PublicProfileDTO, UserProfileDTO } from "../../../shared/domain/contracts";
 import type { OrbitLanguage } from "../../../shared/contract/language";
 import { parseOrbitLanguage } from "../../../shared/i18n/orbit-language";
@@ -34,6 +35,8 @@ export interface LiveProfileRecord extends UserProfileDTO {
   targetRelationshipTypes?: readonly string[];
   spokenLanguages?: readonly string[];
   handles?: ContactHandlesContract;
+  /** 2026-11-30 本人资料字段来源（读时经 readProfileFieldSources 校验）。 */
+  fieldSources?: import("../../../shared/contract/profile").ProfileFieldSourcesContract;
   evidenceIds: readonly string[];
 }
 
@@ -177,6 +180,7 @@ function profileFromRecord(
     publicProfile: (payload.publicProfile ?? undefined) as
       | PublicProfileDTO
       | undefined,
+    ...(readProfileFieldSources(payload.fieldSources) ? { fieldSources: readProfileFieldSources(payload.fieldSources) } : {}),
     evidenceIds:
       record.evidenceIds.length > 0
         ? record.evidenceIds

@@ -171,7 +171,7 @@ export function runControlledEmailChange(input: {
       if (removed.rows.length !== 1) throw new Error("EMAIL_MOVE_FAILED");
       let profileContactEmailChanged = 0;
       if (input.alsoProfileContactEmail === true) {
-        const updated = await sql.query(`update orbit_records set payload=jsonb_set(payload,'{handles,email}',to_jsonb($4::text)),
+        const updated = await sql.query(`update orbit_records set payload=jsonb_set(jsonb_set(payload,'{handles,email}',to_jsonb($4::text)),'{fieldSources}',coalesce(payload->'fieldSources','{}'::jsonb)||'{"email":"self"}'::jsonb),
             search_text=replace(coalesce(search_text,''),payload->'handles'->>'email',$4::text),updated_at=$5::timestamptz
           where workspace_id=$1 and collection_name='profiles' and user_id=$2 and lifecycle_state<>'deleted'
             and lower(trim(payload->'handles'->>'email'))=$3 returning record_id`, [workspaceId, target.actorId, from, to, now]);
