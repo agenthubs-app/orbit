@@ -4,3 +4,5 @@
 export const NS_DESIGN_ID = "ns-design";
 /** 门禁地址里的人物 id（只有这个 id 才用示例数据，其余 id 照常读接口）。 */
 export const NS_CONTACT_DESIGN_ID = "ns-design";
+/** 门禁地址里的 プラン タイプ詳細 itemId（/app/plans/<planId>/types/ns-design；NSW4-E part 2）。 */
+export const NS_PLAN_TYPE_DESIGN_ID = "ns-design";

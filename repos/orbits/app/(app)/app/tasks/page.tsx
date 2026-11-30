@@ -17,6 +17,8 @@ import { NsCalendarScreen } from "../orbit-ns/tasks/calendar/NsCalendarScreen";
 import type { NsCalendarFixtureVariant } from "../orbit-ns/tasks/calendar/calendar-vm";
 import { NsMemoScreen } from "../orbit-ns/tasks/memo/NsMemoScreen";
 import { NsTaskDetailLayer } from "../orbit-ns/tasks/detail/NsTaskDetail";
+import { NsPlanScreen } from "../orbit-ns/tasks/plan/NsPlanScreen";
+import type { NsPlanOverlay } from "../orbit-ns/tasks/plan/plan-vm";
 
 export const dynamic = "force-dynamic";
 
@@ -55,6 +57,17 @@ export default async function AppTasksPage({ searchParams }: { searchParams?: Pr
   }
   const nsPages = nsEnabledPages();
   const nsQuery = params as Record<string, string | string[] | undefined> | undefined;
+  // NSW4-E part 2（プラン）：ORBIT_NS 含 taskPlan 时 ?tab=plan 走新页面（?new=1 目標入力仍旧页面）；门禁 ?nsfx=none|fresh|progress，&nsov= 选浮层。
+  if (nsPages.includes("taskPlan") && !nsKeepsOld("taskPlan", nsQuery)) {
+    if (!nsDesignFixtureOn("taskPlan")) return <NsPlanScreen planId={typeof params?.plan === "string" && params.plan ? params.plan : null} />;
+    const fx = nsfxOf(params);
+    const variant = fx === "none" ? "none" : fx === "fresh" ? "fresh" : "progress";
+    const rawOv = (params as { nsov?: string | string[] } | undefined)?.nsov;
+    const ov = (Array.isArray(rawOv) ? rawOv[0] : rawOv) ?? null;
+    const overlay = (["prep", "switch", "edit", "review", "used", "achieve"] as const).find((o) => o === ov) ?? null;
+    const { NS_PLAN_DESIGN_EDIT, nsPlanDesignFixture } = await import("../../../../shared/mock/ns-design/tasks-plan");
+    return <NsPlanScreen fixture={nsPlanDesignFixture(variant, overlay)} overlay={overlay as NsPlanOverlay} fixtureEdit={overlay === "edit" ? NS_PLAN_DESIGN_EDIT : undefined} />;
+  }
   if (nsPages.includes("taskCalendar") && !nsKeepsOld("taskCalendar", nsQuery)) {
     if (!nsDesignFixtureOn("taskCalendar")) return <NsCalendarScreen initialDate={date} />;
     const variant = NS_CAL_VARIANTS.find((v) => v === nsfxOf(params)) ?? "many";

@@ -71,11 +71,16 @@ export const NS_PAGES = {
   settingsExports: /^\/app\/settings\/exports\/?$/u,
   settingsHelp: /^\/app\/settings\/help\/?$/u,
   settingsPermissions: /^\/app\/settings\/permissions\/?$/u,
+  // プラン（NSW4-E part 2 · task-detail 稿 #21–#43 / 手机 22–44）：Task › プラン（/app/tasks?tab=plan，与 To-do 同一路由，NS_OLD_WHEN 按页签分开）、
+  // タイプ詳細 /app/plans/<planId>/types/<itemId>、達成 → 次の目標 /app/plans/<planId>/done。
+  taskPlan: /^\/app\/tasks\/?$/u,
+  planType: /^\/app\/plans\/(?!(?:flow|drafts|legacy)(?:\/|$))[^/]+\/types\/[^/]+\/?$/u,
+  planDone: /^\/app\/plans\/(?!(?:flow|drafts|legacy)(?:\/|$))[^/]+\/done\/?$/u,
 } as const;
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start"]);
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "taskPlan", "planType", "planDone"]);
 
 /**
  * 同一路由里还没有新风格设计的部分（查询参数决定）→ 仍走旧页面 + 旧壳。
@@ -101,6 +106,8 @@ const NS_OLD_WHEN: Partial<Record<NsPageKey, (search: URLSearchParams) => boolea
   inbox: (search) => search.has("compose"),
   contact: (search) => search.has("capture") || search.has("appointmentId"),
   import: (search) => search.get("method") === "event",
+  // taskPlan（NSW4-E part 2）：只管 プラン 页签；目標入力（?new=1，プランを作る ① 本批未换新）仍走旧页面。
+  taskPlan: (search) => search.get("tab") !== "plan" || search.has("new"),
 };
 
 /** 页面（page.tsx）用：这个地址的查询参数是否仍要旧页面。 */
@@ -141,3 +148,6 @@ export function nsPageFor(pathname: string, enabled: readonly string[], search?:
   }
   return null;
 }
+
+// G1a: the settings-specific shared editor is pending; explicit edit links retain the legacy page and shell.
+NS_OLD_WHEN.profile = (search) => search.has("edit") || search.has("design");
