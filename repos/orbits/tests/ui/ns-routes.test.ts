@@ -20,3 +20,18 @@ test("ns-routes: /app/events 探す is new style; 参加イベント / 評価 / 
   assert.equal(nsKeepsOld("events", { tab: ["discover"] }), false);
   assert.equal(nsKeepsOld("home", { tab: "going" }), false);
 });
+
+test("ns-routes: /app/tasks To-do is new style; カレンダー / プラン / メモ, the old task list and a selected task stay on the old page and shell", () => {
+  const on = ["tasks"];
+  assert.deepEqual(nsEnabledPages({ ORBIT_NS: "tasks", NODE_ENV: "production" }), ["tasks"]);
+  assert.equal(nsPageFor("/app/tasks", on), "tasks");
+  assert.equal(nsPageFor("/app/tasks", on, new URLSearchParams("tab=todo")), "tasks");
+  assert.equal(nsPageFor("/app/tasks", on, new URLSearchParams("new=1")), "tasks");
+  for (const tab of ["calendar", "plan", "memo"]) assert.equal(nsPageFor("/app/tasks", on, new URLSearchParams(`tab=${tab}`)), null);
+  assert.equal(nsPageFor("/app/tasks", on, new URLSearchParams("tab=todo&view=all")), null);
+  assert.equal(nsPageFor("/app/tasks", on, new URLSearchParams("tab=todo&task=t1")), null);
+  assert.equal(nsPageFor("/app/tasks/abc", on), null);
+  assert.equal(nsKeepsOld("tasks", { tab: "plan", plan: "p1" }), true);
+  assert.equal(nsKeepsOld("tasks", { tab: "todo" }), false);
+  assert.equal(nsKeepsOld("tasks", {}), false);
+});

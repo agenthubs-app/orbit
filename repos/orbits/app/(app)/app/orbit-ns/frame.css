@@ -25,3 +25,7 @@ html .ns-root > .m3.mw.ns-m > .mw-sheet { position: fixed; left: max(0px, calc(5
 
 /* 弹窗遮罩：设计稿 .ovl 盖住画框（absolute），产品盖住窗口。 */
 html .ns-root .m3 .ovl.ns-fixed { position: fixed; z-index: 40; }
+
+/* Toast（.tst）：设计稿在画框里 absolute（电脑：画框底部居中；手机：胶囊上方 90），产品按窗口 fixed；手机左右与胶囊同宽（最宽 672 居中）。 */
+html .ns-root .m3 .tst.ns-fixed { position: fixed; }
+html .ns-root > .m3.mw.ns-m > .tst.mw-tst.ns-fixed { left: max(14px, calc(50% - 322px)); right: max(14px, calc(50% - 322px)); bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }

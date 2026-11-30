@@ -9,3 +9,4 @@
 .ns-root .ns-srch > input.ns-srch-in[type="date"]::-webkit-datetime-edit { opacity: 0; }
 /* 盖着透明 input 的框里，要能点的按钮浮在 input 之上（「ほかに聞きたいこと」的送信）。 */
 .ns-root .ns-raise { position: relative; z-index: 1; }
+.ns-root .btnP, .ns-root .btnS, .ns-root .mw-chip, .ns-root .mw-row, .ns-root .pager .pg span, .ns-root .dec .btn3 { cursor: pointer; }

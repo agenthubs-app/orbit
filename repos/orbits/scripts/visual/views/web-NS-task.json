@@ -1,0 +1,152 @@
+{
+ "_note": "新风格 Task（P4 · To-do 一级页）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-tasks，非生产）；?nsfx= 选画板（fresh 新用户 / filter 絞り込み面板 / add 追加面板 / done 勾选 + Toast）。电脑「新用户」是设计稿里的切换按钮、不是画板，不进门禁。画板序号见 --list。",
+ "defaults": {
+  "app-origin": "http://localhost:3045",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/app/(app)/app/orbit-2026/ui/**",
+  "repos/orbits/app/(app)/app/orbit-2026/tokens.css",
+  "repos/orbits/shared/design/tokens.json",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/tasks.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-TK-01L",
+   "app": "/app/tasks",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "Task · To-do · 使用中 · 浅色"
+  },
+  {
+   "id": "W-NS-TK-01D",
+   "app": "/app/tasks",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "Task · To-do · 使用中 · 深色（B+）"
+  },
+  {
+   "id": "W-NS-TK-M01L",
+   "app": "/app/tasks",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 1 · 使用中 · 浅色"
+  },
+  {
+   "id": "W-NS-TK-M01D",
+   "app": "/app/tasks",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 1 · 使用中 · 深色"
+  },
+  {
+   "id": "W-NS-TK-M02L",
+   "app": "/app/tasks?nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 2 · 新用户 · 浅色"
+  },
+  {
+   "id": "W-NS-TK-M02D",
+   "app": "/app/tasks?nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 3,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 2 · 新用户 · 深色"
+  },
+  {
+   "id": "W-NS-TK-M03L",
+   "app": "/app/tasks?nsfx=filter",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 3 · 絞り込み（底部面板） · 浅色"
+  },
+  {
+   "id": "W-NS-TK-M03D",
+   "app": "/app/tasks?nsfx=filter",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 5,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 3 · 絞り込み（底部面板） · 深色"
+  },
+  {
+   "id": "W-NS-TK-M04L",
+   "app": "/app/tasks?nsfx=add",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 6,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 4 · タスクを追加（底部面板） · 浅色"
+  },
+  {
+   "id": "W-NS-TK-M04D",
+   "app": "/app/tasks?nsfx=add",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 7,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 4 · タスクを追加（底部面板） · 深色"
+  },
+  {
+   "id": "W-NS-TK-M05L",
+   "app": "/app/tasks?nsfx=done",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 8,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 5 · 勾を押して完了（Toast） · 浅色"
+  },
+  {
+   "id": "W-NS-TK-M05D",
+   "app": "/app/tasks?nsfx=done",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 9,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 5 · 勾を押して完了（Toast） · 深色"
+  }
+ ]
+}

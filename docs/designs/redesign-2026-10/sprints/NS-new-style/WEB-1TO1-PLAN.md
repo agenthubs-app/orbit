@@ -93,6 +93,17 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 - **删（切换后）**：`orbit-2026/events/DiscoverTab.tsx` 里只给 探す 用的界面部分、`discover.module.css`；`EventsScreen.tsx` / `events.module.css` 等 参加イベント / 評価 / 评估结果页还在用，等 NSW4 二级页切换时再删。`events-api.ts`、`events-model.ts`、`journey-api.ts` 保留（新页在用）。
 - **仍未做**：悬停概要卡、参加イベント / 評価 二级页、主办方页的新样式（NSW4）；切换（去开关）待用户看过 Preview。
 
+### P4 · Task 一级页 · To-do（`/app/tasks`，2026-11-30 新风格页已写、过门禁、接真实数据；未切换）
+- **设计稿**：电脑 `task-new-style-proposal.html` 画板 #0 浅 / #1 深（使用中；「新用户」是稿里的切换按钮、不是画板，演示数据 `?nsfx=fresh` 能画出来但不进门禁）；手机 `task-mobile.html` 画板 1 使用中 / 2 新用户 / 3 絞り込み（底部面板）/ 4 タスクを追加（底部面板）/ 5 勾を押して完了（Toast），各浅深。
+- **新写**：`orbit-ns/tasks/NsTasksScreen.tsx`（电脑 + 手机两段 DOM；種類 下拉 = `.pop` + `.mi`；手机 絞り込み / 追加 两个底部面板；Toast）、`tasks-vm.ts`（视图数据）、`tasks-live.ts`（接现有接口 + 只读计数）；示例数据 `shared/mock/ns-design/tasks.ts`（`?nsfx=fresh|filter|add|done`，只在 `ORBIT_REDESIGN_MOCK=ns-tasks` 非生产）；`tasks/page.tsx` 在 `ORBIT_NS` 含 tasks 时渲染新页（登录跳转不变）；`ns-routes.ts` 加 tasks（NS_LIVE_READY）+ `nsKeepsOld`：`?tab=calendar|plan|memo`、`?view=`（旧タスク一覧）、`?task=`（选中某条）仍走旧页面与旧壳；测试 `tests/ui/ns-routes.test.ts`。`frame.css` 加 Toast 按窗口 fixed（手机与胶囊同宽、底 90）；`product.css` 只加 cursor。门禁清单 `scripts/visual/views/web-NS-task.json`（12 张）。
+- **接现有数据**：名单 = `/api/tasks/page`（旧タスク一覧同一接口；種類 = `scope` all / relationship / personal，検索 = `query`，`today` + `timeZone` 让顺序 = 期限超過 → 今日 → 以后 → 无期限；游标每批 30，电脑按 10 条分页、读到哪页补到哪页，手机滑到底自动读）；行 = 标题、种类（`relationship` → 人脈のフォロー / 否则 タスク）、関連（`relatedContact` 头像 + 名字，没有则按 `category` 的图标 + 名称）、期限（dueAt 本地日期，否则 plannedDate；今日 / M/D / —，过期染红）· 页头 = `/api/tasks/page` 的 dueWindow 两个计数（今日まで、昨日まで → 「件 今日」「期限超過」「今日中」）+ `status=completed`（按完成时间新→旧数到本周一为止，最多 4×50）→「完了 今週」· 页签 To-do 数 = `counts.open` · 今日の一手 / あなたの判断待ち = `/api/todo/page`（与ホーム共用 `useHomeResource` 缓存；`todoPageView` 给每条能做的动作与去处）· 今日の一手 没有 AI 推荐时按设计稿说明退回：资料缺「求めていること」/ 其他项（`/api/profile` 完成度）→ 有报名的活动（`/api/events/mine?range=upcoming`）→ 扫名片（`/api/contacts/summary` 为 0 时写「まだ人脈が 0 人です」+ 手机「はじめての名刺」缩略行）。写：完了 / 元に戻す = `tasks-client setCompleted`（与旧タスク一覧相同，人脈のフォロー 也直接完了）；追加 = `tasks-client create(title, plannedDate)`（电脑行内输入 + N，手机面板 今日 / 明日 / 今週中 = 本周日 / 日付を選ぶ）；判断 = `todo-decision-client`；下書きを開く = 旧 `TodoDraftDrawer`（旧样式，NSW4 换）。
+- **缺（不显示，未编造）**：行的「ポイント」要点标签 + 一句备忘（卡片接口没有；列照画、格子空着，手机第二行改写种类）；今日の一手 的草稿正文预览（接口只有标题 / 理由）；手机提案卡的公司名前缀；並び順「新しい順」（接口只按期限排）；絞り込み 的「要点」「関連」两组（接口不能按它们筛）→ 电脑「絞り込み」按钮不画（種類 已有自己的下拉），手机面板只剩「種類」；追加面板的「関連（任意）」（追加接口不收关联）；「表示 10 件」切换（固定 10）；1日1問「答える」（这里不能回答，旧 To-do 同样只显示）。以上只在演示数据里画（`designOnly`），供门禁。要补需新只读接口 / 字段，待用户定。
+- **决定（按成熟产品惯例，用户睡前授权「自己决定」）**：① 页签 カレンダー / プラン / メモ 与手机三块入口跳旧页面（11-30 起是二级页，NSW4）；② 勾 = 立即完了 + Toast「完了にしました · 元に戻す」5 秒（Gmail / Todoist 式撤销，撤销 = reopen）；手机行先划线 5 秒再消失（画板 5），电脑行立即消失；③ 判断待ち 两个按钮按来源：iOrbit の提案 = タスクにする / 見送る，iOrbit の確認待ち = 承認する / 見送る，プランの確認 = 確定する / 違う，下書き类 = 開く（去 iOrbit / 連絡先の下書き），1日1問 不放按钮；「すべて N」只在超过 3 条时出现，点开在卡内展开（手机同）；接口理由很长时最多两行；④ 今日の一手「あとで」= 下一条，只有一条时不画；「完了」只在这一手带 taskId 时画；锁图标照设计稿只画图标；⑤ 页头「今日中 0 件」不写；⑥「/」聚焦搜索、「N」聚焦追加（设计稿 kbd）；⑦ 名单 ≤ 3 条且没筛选时用 fewfoot（说明 + 名刺をスキャン）代替翻页，筛选后 0 条写「該当するタスクはありません」；⑧ 写后重读时旧视图留在屏上（不闪空）。
+- **门禁**（2026-11-30 run-02，--no-cache）：12/12 通过，raw 0.0002–0.0006，超阈 0，证据 `~/orbit-sprint-evidence/new-style/task/run-02/`（第一轮 run-01 也 12/12；run-02 有 5 张设计侧截图时样式没加载上 = 机器忙，单独重跑即过）。
+- **真实账号走查**（qa，本机 :3045，`ORBIT_NS=network,home,events,tasks`，Task 不用示例数据）：ja 1440 / 1024 / 834 / 390 浅深 + zh / en 1440 / 390 浅深共 16 次：无页面报错、无接口 4xx/5xx、无横向溢出、zh / en 下界面没有日文（剩下的日文只在数据里）。实测：电脑「N」行内追加 → 勾 → Toast → 元に戻す（行回来、「未完了に戻しました」）→ 悬停「完了」再完了；手机追加面板选「明日」→ 期限 12/1 → 勾（划线 + Toast）→ 元に戻す → 再勾；絞り込み 選 タスク →「2 件を表示」→ 按钮带 1；`?tab=calendar|plan|memo`、`?view=all` 仍是旧页面 + 旧壳，页签点「プラン」→ 旧页面。修了两处：写后重读时页面闪空（视图卸载丢 Toast）→ 保留上一份视图；判断待ち 理由过长 → 两行截断。证据 `~/orbit-sprint-evidence/new-style/task/live-01/`。
+- **删（切换后）**：`orbit-2026/todo/TodoWorkspace.tsx`、`TodoPresenter.tsx`、`TodoNextMovesRail.tsx`、`todo.module.css`（To-do 一级页旧界面）；`TaskContainer.tsx` / `task.module.css` 等 カレンダー / プラン / メモ / タスク一覧 还在用，等 NSW4 二级页切换时再删。`tasks-client.ts`、`todo-view-model.ts`、`todo-decision-client.ts`、`useTodoPage.ts`、`TodoDraftDrawer.tsx`（新页在用）保留。
+- **仍未做**：任务详情 / カレンダー / プラン / メモ 二级页、草稿抽屉与人脈のフォロー 完了时的「ひとこと」面板（task-detail 稿，NSW4）；切换（去开关）待用户看过 Preview。
+
 ### P2 以后（开工时按 P1 格式补全）
 | 页 | 路由 | 设计稿 | 现有界面（切换后删） |
 |---|---|---|---|
@@ -137,6 +148,7 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 仍未做：「表示 20 件」切换（只有 20）；連絡 / 招待コード 弹窗换新样式（NSW4）；人物ページ（P6）；286 人 / プランなし / 絞り込み 画板进门禁（演示数据只有 5 人一套）。
 
 ## 9. 进度
+- 2026-11-30 深夜：P4 Task（To-do 一级页）新风格页完成（门禁 12/12，raw 0.0002–0.0006，接真实数据，三语 / 四宽度 / 浅深走查无报错，追加 / 完了 / 元に戻す 实测；未切换、未提交），详见 §10 P4。
 - 2026-11-30 深夜：三页（人脈 / ホーム / イベント）+ 外壳的文字改成 `{ ja, zh, en }`（§1.6；`useNsT` / `NsDict` 删除，`useNsText` + `ns-text.ts`；示例数据移到 `shared/mock/ns-design/`），`no-hardcoded-copy` 里 orbit-ns 全部 0/0；ホーム 活动卡链接补 `/app` 前缀、AskBox 的内联 zIndex 改 `product.css .ns-raise`。门禁不变：人脈 4/4、ホーム 10/10、イベント 8/8 PASS（raw ≤ 0.0026），证据 `~/orbit-sprint-evidence/new-style/copy-refactor/`。未提交。
 - 2026-11-30 深夜：P3 イベント（探す）新风格页完成（门禁 8/8，raw 0.0003–0.0006，接真实数据，未切换、未提交），详见 §10 P3。
 - 2026-11-30 夜：P2 ホーム 新风格页完成（门禁 10/10，接真实数据，未切换、未提交），详见 §10 P2。
