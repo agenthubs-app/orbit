@@ -233,7 +233,7 @@ const schedPage = page('schedule', '日程', '面談を提案するときは、�
 
 /* ---------- 通知 ---------- */
 const quiet24 = `<div class="st4-24w"><div class="st4-24">${Array.from({ length: 24 }, (_, h) => `<u class="${h >= 22 || h < 7 ? 'q' : ''}"></u>`).join('')}</div><div class="st4-24ax"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div>`;
-const notifCards = card('プッシュするもの', '', row('連絡先のメッセージ', '', sw(1)) + row('リマインダー', '', sw(1)) + row('おすすめ', '', sw(1)) + row('更新', '', sw(0)) + row('1日の上限', '自動のお知らせの上限です（提案は1日1件まで）。人からのメッセージは数えません。上限を超えた分は受信箱で確認できます。', sel('5件')))
+const notifCards = card('プッシュするもの', '', row('連絡先のメッセージ', '', sw(1)) + row('リマインダー', '', sw(1)) + row('おすすめ', '', sw(1)) + row('更新', '', sw(0)) + row('1日の上限', '自動のお知らせの上限です（提案は1日1件まで）。人からのメッセージは数えません。上限を超えた分は受信箱で確認できます。', sel('3件')))
   + card('静かな時間帯', '', row('時間帯', 'この間の通知はまとめて届きます。', range('22:00', '7:00')) + quiet24 + row('面談30分前は例外', '確認済みの面談だけ、静かな時間帯にも通知します。', sw(1)))
   + card('ロック画面での表示', '', row('通知の内容', '', '<span class="seg3 st2-s"><span class="on">内容を隠す</span><span>内容を表示</span></span>'));
 const bones = (n) => Array.from({ length: n }, () => '<div class="st2-bones"><span class="bone t"></span><span class="bone m"></span></div>').join('');
