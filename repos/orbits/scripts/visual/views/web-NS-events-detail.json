@@ -1,0 +1,1553 @@
+{
+ "_note": "新风格 イベント二级（NSW4-D · events-detail 稿）像素门禁清单 = 详情 / 参加登録 / 会場モード / 参加イベント・評価 / 会う準備・参加者一覧・ふりかえり。演示数据 = 设计稿示例（shared/mock/ns-design/events-*.ts，ORBIT_REDESIGN_MOCK 含 ns-eventDetail,ns-eventRegister,ns-eventLive,ns-eventGoing,ns-eventAssess,ns-eventPrep,ns-eventPeople,ns-eventAfter,ns-events，非生产）；?nsfx= 选画板。电脑稿浅 / 深是同一画板的稿内切换（design-click theme2）。dev server 须同时开这些键：ORBIT_NS=events,eventDetail,eventRegister,eventLive,eventGoing,eventAssess,eventPrep,eventPeople,eventAfter。",
+ "defaults": {
+  "app-origin": "http://localhost:3054",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+  "attribution": "scripts/visual/attribution-NS-events-detail.json"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/events-after.ts",
+  "repos/orbits/shared/mock/ns-design/events-detail.ts",
+  "repos/orbits/shared/mock/ns-design/events-going.ts",
+  "repos/orbits/shared/mock/ns-design/events-people.ts",
+  "repos/orbits/shared/mock/ns-design/events-prep.ts",
+  "repos/orbits/shared/mock/ns-design/events-register.ts",
+  "repos/orbits/shared/mock/ns-design/events-venue.ts",
+  "repos/orbits/shared/mock/ns-design/events.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-EVD-D01L",
+   "app": "/app/events/fx-event",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "イベント詳細 · 申込前 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-D01D",
+   "app": "/app/events/fx-event",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "イベント詳細 · 申込前 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-D02L",
+   "app": "/app/events/fx-event?nsfx=few",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "イベント詳細 · 情報が少ない · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-D02D",
+   "app": "/app/events/fx-event?nsfx=few",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "イベント詳細 · 情報が少ない · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-D03L",
+   "app": "/app/events/fx-event?nsfx=menu",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "イベント詳細 · 参加確定 + ⋯ メニュー · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-D03D",
+   "app": "/app/events/fx-event?nsfx=menu",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "イベント詳細 · 参加確定 + ⋯ メニュー · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-D04L",
+   "app": "/app/events/fx-event?nsfx=cancel",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 3,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "イベント詳細 · 参加取り消し 確認 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-D04D",
+   "app": "/app/events/fx-event?nsfx=cancel",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 3,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "イベント詳細 · 参加取り消し 確認 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-D05L",
+   "app": "/app/events/fx-event?nsfx=today",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 10,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "イベント詳細 · 当日（会場モード入口） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-D05D",
+   "app": "/app/events/fx-event?nsfx=today",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 10,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "イベント詳細 · 当日（会場モード入口） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-D06L",
+   "app": "/app/events/fx-event?nsfx=ended",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 23,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "イベント詳細 · 終了（参加した人） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-D06D",
+   "app": "/app/events/fx-event?nsfx=ended",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 23,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "イベント詳細 · 終了（参加した人） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-D07L",
+   "app": "/app/events/fx-event?nsfx=loading",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 24,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "イベント詳細 · 読み込み中 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-D07D",
+   "app": "/app/events/fx-event?nsfx=loading",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 24,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "イベント詳細 · 読み込み中 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-D08L",
+   "app": "/app/events/fx-event?nsfx=missing",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 25,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "イベント詳細 · 見つかりません · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-D08D",
+   "app": "/app/events/fx-event?nsfx=missing",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 25,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "イベント詳細 · 見つかりません · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-DM01L",
+   "app": "/app/events/fx-event",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 0 · 申込前 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-DM01D",
+   "app": "/app/events/fx-event",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 0 · 申込前 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-DM02L",
+   "app": "/app/events/fx-event?nsfx=few",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 1 · 情報が少ない · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-DM02D",
+   "app": "/app/events/fx-event?nsfx=few",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 3,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 1 · 情報が少ない · 深色"
+  },
+  {
+   "id": "W-NS-EVD-DM03L",
+   "app": "/app/events/fx-event?nsfx=going",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 2 · 参加確定 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-DM03D",
+   "app": "/app/events/fx-event?nsfx=going",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 5,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 2 · 参加確定 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-DM04L",
+   "app": "/app/events/fx-event?nsfx=menu",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 6,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 3 · ⋯ メニュー（底部面板） · 浅色；画板是一屏（844）→ 只比视口",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-EVD-DM04D",
+   "app": "/app/events/fx-event?nsfx=menu",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 7,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 3 · ⋯ メニュー（底部面板） · 深色；画板是一屏（844）→ 只比视口",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-EVD-DM05L",
+   "app": "/app/events/fx-event?nsfx=cancel",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 8,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 4 · 参加取り消し（底部面板） · 浅色；画板是一屏（844）→ 只比视口",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-EVD-DM05D",
+   "app": "/app/events/fx-event?nsfx=cancel",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 9,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 4 · 参加取り消し（底部面板） · 深色；画板是一屏（844）→ 只比视口",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-EVD-DM06L",
+   "app": "/app/events/fx-event?nsfx=today",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 26,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 13 · 当日 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-DM06D",
+   "app": "/app/events/fx-event?nsfx=today",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 27,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 13 · 当日 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-DM07L",
+   "app": "/app/events/fx-event?nsfx=ended",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 56,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 28 · 終了 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-DM07D",
+   "app": "/app/events/fx-event?nsfx=ended",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 57,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 28 · 終了 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-DM08L",
+   "app": "/app/events/fx-event?nsfx=loading",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 58,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 29 · 読み込み中 · 浅色；画板是一屏（844）→ 只比视口",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-EVD-DM08D",
+   "app": "/app/events/fx-event?nsfx=loading",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 59,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 29 · 読み込み中 · 深色；画板是一屏（844）→ 只比视口",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-EVD-DM09L",
+   "app": "/app/events/fx-event?nsfx=missing",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 60,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 30 · 見つかりません · 浅色；画板是一屏（844）→ 只比视口",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-EVD-DM09D",
+   "app": "/app/events/fx-event?nsfx=missing",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 61,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 30 · 見つかりません · 深色；画板是一屏（844）→ 只比视口",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-EVD-R01L",
+   "app": "/app/events/fx-event/register",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "参加登録 · 質問に答える · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-R01D",
+   "app": "/app/events/fx-event/register",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "参加登録 · 質問に答える · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-R02L",
+   "app": "/app/events/fx-event/register?nsfx=confirm",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 7,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "参加登録 · プロフィールを確認 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-R02D",
+   "app": "/app/events/fx-event/register?nsfx=confirm",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 7,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "参加登録 · プロフィールを確認 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-R03L",
+   "app": "/app/events/fx-event/register?nsfx=done",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 8,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "参加登録 · 参加確定 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-R03D",
+   "app": "/app/events/fx-event/register?nsfx=done",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 8,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "参加登録 · 参加確定 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-RM01L",
+   "app": "/app/events/fx-event/register",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 16,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 · 参加登録 · 質問に答える · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-RM01D",
+   "app": "/app/events/fx-event/register",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 17,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 · 参加登録 · 質問に答える · 深色"
+  },
+  {
+   "id": "W-NS-EVD-RM02L",
+   "app": "/app/events/fx-event/register?nsfx=confirm",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 18,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 · 参加登録 · プロフィールを確認 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-RM02D",
+   "app": "/app/events/fx-event/register?nsfx=confirm",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 19,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 · 参加登録 · プロフィールを確認 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-RM03L",
+   "app": "/app/events/fx-event/register?nsfx=done",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 20,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 · 参加登録 · 参加確定 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-RM03D",
+   "app": "/app/events/fx-event/register?nsfx=done",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 21,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 · 参加登録 · 参加確定 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-V01L",
+   "app": "/app/events/e5/live?nsfx=before",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 12,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "会場モード · 受付前 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-V01D",
+   "app": "/app/events/e5/live?nsfx=before",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 12,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "会場モード · 受付前 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-V02L",
+   "app": "/app/events/e5/live?nsfx=r1",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 13,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "会場モード · 現場 Round 1 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-V02D",
+   "app": "/app/events/e5/live?nsfx=r1",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 13,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "会場モード · 現場 Round 1 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-V03L",
+   "app": "/app/events/e5/live?nsfx=r2",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 14,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "会場モード · Round 2 テーブル替え · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-V03D",
+   "app": "/app/events/e5/live?nsfx=r2",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 14,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "会場モード · Round 2 テーブル替え · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-V04L",
+   "app": "/app/events/e5/live?nsfx=late",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 15,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "会場モード · 当日参加 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-V04D",
+   "app": "/app/events/e5/live?nsfx=late",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 15,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "会場モード · 当日参加 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-VM01L",
+   "app": "/app/events/e5/live?nsfx=before",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 30,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 15 · 会場モード · 受付前 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-VM01D",
+   "app": "/app/events/e5/live?nsfx=before",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 31,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 15 · 会場モード · 受付前 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-VM02L",
+   "app": "/app/events/e5/live?nsfx=r1",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 32,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 16 · 会場モード · 現場 Round 1 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-VM02D",
+   "app": "/app/events/e5/live?nsfx=r1",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 33,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 16 · 会場モード · 現場 Round 1 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-VM03L",
+   "app": "/app/events/e5/live?nsfx=recs",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 34,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 17 · 会場モード · おすすめ · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-VM03D",
+   "app": "/app/events/e5/live?nsfx=recs",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 35,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 17 · 会場モード · おすすめ · 深色"
+  },
+  {
+   "id": "W-NS-EVD-VM04L",
+   "app": "/app/events/e5/live?nsfx=all",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 36,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 18 · 会場モード · 全員 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-VM04D",
+   "app": "/app/events/e5/live?nsfx=all",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 37,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 18 · 会場モード · 全員 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-VM05L",
+   "app": "/app/events/e5/live?nsfx=r2",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 38,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 19 · 会場モード · Round 2 テーブル替え · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-VM05D",
+   "app": "/app/events/e5/live?nsfx=r2",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 39,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 19 · 会場モード · Round 2 テーブル替え · 深色"
+  },
+  {
+   "id": "W-NS-EVD-VM06L",
+   "app": "/app/events/e5/live?nsfx=late",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 40,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 20 · 会場モード · 当日参加 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-VM06D",
+   "app": "/app/events/e5/live?nsfx=late",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 41,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 20 · 会場モード · 当日参加 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-G01L",
+   "app": "/app/events?tab=going",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 26,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "参加イベント（少量） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-G01D",
+   "app": "/app/events?tab=going",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 26,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "参加イベント（少量） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-G02L",
+   "app": "/app/events?tab=going&nsfx=fresh",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 27,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "参加イベント · 空（新用户） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-G02D",
+   "app": "/app/events?tab=going&nsfx=fresh",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 27,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "参加イベント · 空（新用户） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-G03L",
+   "app": "/app/events?tab=going&nsfx=code",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 28,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "参加コードを入力 · 弹窗 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-G03D",
+   "app": "/app/events?tab=going&nsfx=code",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 28,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "参加コードを入力 · 弹窗 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-G04L",
+   "app": "/app/events?tab=assess",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 29,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "評価 · 調べた結果 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-G04D",
+   "app": "/app/events?tab=assess",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 29,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "評価 · 調べた結果 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-G05L",
+   "app": "/app/events?tab=assess&nsfx=reading",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 30,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "評価 · 読み取り中 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-G05D",
+   "app": "/app/events?tab=assess&nsfx=reading",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 30,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "評価 · 読み取り中 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-G06L",
+   "app": "/app/events?tab=assess&nsfx=failed",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 31,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "評価 · URL 読み取り失敗 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-G06D",
+   "app": "/app/events?tab=assess&nsfx=failed",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 31,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "評価 · URL 読み取り失敗 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-G07L",
+   "app": "/app/events?tab=assess&nsfx=fill",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 32,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "評価 · ポスター補完（弹窗） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-G07D",
+   "app": "/app/events?tab=assess&nsfx=fill",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 32,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "評価 · ポスター補完（弹窗） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-EVD-GM01L",
+   "app": "/app/events?tab=going",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 62,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 参加イベント（少量） · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-GM01D",
+   "app": "/app/events?tab=going",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 63,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 参加イベント（少量） · 深色"
+  },
+  {
+   "id": "W-NS-EVD-GM02L",
+   "app": "/app/events?tab=going&nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 64,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 参加イベント · 空 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-GM02D",
+   "app": "/app/events?tab=going&nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 65,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 参加イベント · 空 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-GM03L",
+   "app": "/app/events?tab=going&nsfx=code",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 66,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 参加コードを入力（底部面板） · 浅色",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-EVD-GM03D",
+   "app": "/app/events?tab=going&nsfx=code",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 67,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 参加コードを入力（底部面板） · 深色",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-EVD-GM04L",
+   "app": "/app/events?tab=assess",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 68,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 評価 · 調べた結果 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-GM04D",
+   "app": "/app/events?tab=assess",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 69,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 評価 · 調べた結果 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-GM05L",
+   "app": "/app/events?tab=assess&nsfx=reading",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 70,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 評価 · 読み取り中 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-GM05D",
+   "app": "/app/events?tab=assess&nsfx=reading",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 71,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 評価 · 読み取り中 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-GM06L",
+   "app": "/app/events?tab=assess&nsfx=failed",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 72,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 評価 · URL 読み取り失敗 · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-GM06D",
+   "app": "/app/events?tab=assess&nsfx=failed",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 73,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 評価 · URL 読み取り失敗 · 深色"
+  },
+  {
+   "id": "W-NS-EVD-GM07L",
+   "app": "/app/events?tab=assess&nsfx=fill",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 74,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 評価 · ポスター補完（整页） · 浅色"
+  },
+  {
+   "id": "W-NS-EVD-GM07D",
+   "app": "/app/events?tab=assess&nsfx=fill",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 75,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 評価 · ポスター補完（整页） · 深色"
+  },
+  {
+   "id": "W-NS-EVD-P01L",
+   "app": "/app/events/fx-event/prep",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 9,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "会う準備（前日 · グループ公開前） · 电脑 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-P01D",
+   "app": "/app/events/fx-event/prep",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 9,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "会う準備（前日 · グループ公開前） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-PM01L",
+   "app": "/app/events/fx-event/prep",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 22,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "会う準備 · 手机 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-PM01D",
+   "app": "/app/events/fx-event/prep",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 23,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "会う準備 · 手机 · 深色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-PM02L",
+   "app": "/app/events/fx-event/prep?nsfx=topic",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 24,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "会う準備 · 話題（底部面板）；画板一屏 844 → 只比视口 · 手机 · 浅色",
+   "viewport-only": true,
+   "height": 844,
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-PM02D",
+   "app": "/app/events/fx-event/prep?nsfx=topic",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 25,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "会う準備 · 話題（底部面板）；画板一屏 844 → 只比视口 · 手机 · 深色",
+   "viewport-only": true,
+   "height": 844,
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-Q01L",
+   "app": "/app/events/fx-event/people",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 5,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "参加者一覧 · 48名 · 电脑 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-Q01D",
+   "app": "/app/events/fx-event/people",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 5,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "参加者一覧 · 48名 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-QM01L",
+   "app": "/app/events/fx-event/people?nsfx=person",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 12,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "人のページ · 開催前（名前は姓だけ） · 手机 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-QM01D",
+   "app": "/app/events/fx-event/people?nsfx=person",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 13,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "人のページ · 開催前（名前は姓だけ） · 手机 · 深色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-A01L",
+   "app": "/app/events/fx-event/after?nsfx=empty",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 18,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "ふりかえり（空） · 电脑 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-A01D",
+   "app": "/app/events/fx-event/after?nsfx=empty",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 18,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "ふりかえり（空） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-A02L",
+   "app": "/app/events/fx-event/after",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 19,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "ふりかえり（少量） · 电脑 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-A02D",
+   "app": "/app/events/fx-event/after",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 19,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "ふりかえり（少量） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-A03L",
+   "app": "/app/events/fx-event/after?nsfx=many",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 21,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "ふりかえり（大量） · 电脑 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-A03D",
+   "app": "/app/events/fx-event/after?nsfx=many",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 21,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "ふりかえり（大量） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-A04L",
+   "app": "/app/events/fx-event/after?nsfx=draft",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 22,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "お礼の下書き · 抽屉 · 电脑 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-A04D",
+   "app": "/app/events/fx-event/after?nsfx=draft",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 22,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "お礼の下書き · 抽屉 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM01L",
+   "app": "/app/events/fx-event/after?nsfx=empty",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 46,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "ふりかえり（空） · 手机 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM01D",
+   "app": "/app/events/fx-event/after?nsfx=empty",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 47,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "ふりかえり（空） · 手机 · 深色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM02L",
+   "app": "/app/events/fx-event/after",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 48,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "ふりかえり（少量） · 手机 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM02D",
+   "app": "/app/events/fx-event/after",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 49,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "ふりかえり（少量） · 手机 · 深色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM03L",
+   "app": "/app/events/fx-event/after?nsfx=many",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 52,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "ふりかえり（大量） · 手机 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM03D",
+   "app": "/app/events/fx-event/after?nsfx=many",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 53,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "ふりかえり（大量） · 手机 · 深色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM04L",
+   "app": "/app/events/fx-event/after?nsfx=draft",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 54,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "お礼の下書き（整页） · 手机 · 浅色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-EVD-AM04D",
+   "app": "/app/events/fx-event/after?nsfx=draft",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 55,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "お礼の下書き（整页） · 手机 · 深色",
+   "steps": [
+    {
+     "eval": "(() => { const s = document.createElement('style'); s.textContent = '[data-orbit-2026-host]:has([data-match-confirm]){display:none!important}'; document.head.appendChild(s); })()",
+     "wait": 300
+    }
+   ]
+  }
+ ]
+}

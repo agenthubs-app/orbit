@@ -18,16 +18,28 @@ export const NS_PAGES = {
   import: /^\/app\/contacts\/new\/import\/?$/u,
   importBatch: /^\/app\/contacts\/new\/import\/[^/]+\/?$/u,
   suggestions: /^\/app\/profile\/suggestions\/?$/u,
+  // イベント二级（NSW4-D · events-detail 稿）：参加イベント（/app/events?tab=going）/ 評価（?tab=assess）与 探す 同一路由，
+  // 由 NS_OLD_WHEN 按页签分开；イベント詳細 /app/events/<id>（排除同层的非活动路由）、参加登録 …/register、会場モード …/live。
+  eventGoing: /^\/app\/events\/?$/u,
+  eventAssess: /^\/app\/events\/?$/u,
+  eventDetail: /^\/app\/events\/(?!(?:center|assessments|events-0918|compose-app-[^/]*)(?:\/|$))[^/]+\/?$/u,
+  eventRegister: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/register\/?$/u,
+  eventLive: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/live\/?$/u,
+  // 会う準備 …/prep、参加者一覧 …/people、会後ふりかえり …/after。
+  eventPrep: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/prep\/?$/u,
+  eventPeople: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/people\/?$/u,
+  eventAfter: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/after\/?$/u,
   contact: /^\/app\/contacts\/(?!(?:new|dashboard|analysis|card-batch-0918|ingest-v2|network-0918|compose-app-[^/]*)(?:\/|$))[^/]+\/?$/u,
 } as const;
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions"]);
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter"]);
 
 /**
  * 同一路由里还没有新风格设计的部分（查询参数决定）→ 仍走旧页面 + 旧壳。
- * events：新风格只有「探す」；参加イベント（?tab=going）/ 評価（?tab=assess）11-30 起是二级页（NSW4），私人活动面板（?privateEvent=）也在旧页面。
+ * events：这个键只管「探す」；参加イベント（?tab=going）/ 評価（?tab=assess）是二级页，由 eventGoing / eventAssess 两个键接手
+ *   （键没开时仍走旧页面）；私人活动面板（?privateEvent=）还在旧页面。
  * tasks：新风格只有 To-do 一级页；カレンダー / プラン / メモ（?tab=calendar|plan|memo）是二级页（task-detail 稿，NSW4），
  *   旧「タスク一覧」（?view=all|completed）与选中某条（?task=）也还在旧页面。
  * inbox：新风格只有 メッセージ / 通知 一级页；别的页面带来的「新会话草稿」（?compose=1，发起新对话的表单）还没有新设计，仍走旧页面。
@@ -36,6 +48,8 @@ const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "event
  */
 const NS_OLD_WHEN: Partial<Record<NsPageKey, (search: URLSearchParams) => boolean>> = {
   events: (search) => ["going", "assess"].includes(search.get("tab") ?? "") || search.has("privateEvent"),
+  eventGoing: (search) => search.get("tab") !== "going" || search.has("privateEvent"),
+  eventAssess: (search) => search.get("tab") !== "assess" || search.has("privateEvent"),
   tasks: (search) => (search.has("tab") && search.get("tab") !== "todo") || search.has("view") || search.has("task"),
   inbox: (search) => search.has("compose"),
   contact: (search) => search.has("capture") || search.has("appointmentId"),
