@@ -15,6 +15,7 @@ import { Fragment, useContext, type CSSProperties, type ReactNode } from "react"
 import { signOutAndForget } from "../../orbit-sign-out";
 import { usePlanUsage } from "../../orbit-2026/account/PlanSettings";
 import { initials } from "../../orbit-2026/ui/Basics";
+import { useAccountAppearanceRefresh } from "../../orbit-appearance-sync";
 import { NsShell } from "../NsShell";
 import { Av } from "../ns-avatar";
 import { I, useNsText, type NsMsg, type NsText } from "../ns-ui";
@@ -93,6 +94,8 @@ export interface NsSettingsPageProps {
 /** 設定分区页：电脑 page()，手机 PG()。 */
 export function NsSettingsPage(p: NsSettingsPageProps) {
   const t = useNsText();
+  // 12-01：打开设置时读一次账户外观，纠正同一设备换账号 / 别处改过主色的情况（示例数据门禁不读）。
+  useAccountAppearanceRefresh(!p.me);
   const router = useRouter();
   const me = useNsSettingsMe(p.me);
   const back = p.mobileBack ?? { label: NS_SETTINGS_TEXT.settings, href: "/app/settings" };

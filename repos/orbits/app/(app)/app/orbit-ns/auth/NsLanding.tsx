@@ -15,7 +15,7 @@ import { profileContinuationPath } from "../../profile/profile-onboarding-naviga
 import { NS_FONT_CLASSES } from "../fonts";
 import { NS_LOGO_GLYPH } from "../kit/avatars.generated";
 import { Av } from "../ns-avatar";
-import { I, NS_DEFAULT_ACCENT, useNsText } from "../ns-ui";
+import { I, useNsText } from "../ns-ui";
 import { go } from "../overlays/ns-overlay";
 import { AU } from "./auth-copy";
 import type { NsLandingEventCard } from "./auth-vm";
@@ -53,8 +53,8 @@ export function NsAuthFrame({ desktop, mobile, mobileLocked = false }: { desktop
   const lock: CSSProperties | undefined = mobileLocked ? { height: "100dvh", minHeight: 0, overflow: "hidden" } : undefined;
   return (
     <div className={`ns-root ${NS_FONT_CLASSES} ns-x-auth ns-x-network ns-x-mwh`}>
-      <div className="m3 norail refined f1 au-f au-full dkB dkB2 ns-d" data-accent={NS_DEFAULT_ACCENT}>{desktop}</div>
-      <div className="m3 norail refined f1 mw dkB dkB2 ns-m" data-accent={NS_DEFAULT_ACCENT} style={lock}>{mobile}</div>
+      <div className="m3 norail refined f1 au-f au-full dkB dkB2 ns-d">{desktop}</div>
+      <div className="m3 norail refined f1 mw dkB dkB2 ns-m" style={lock}>{mobile}</div>
     </div>
   );
 }

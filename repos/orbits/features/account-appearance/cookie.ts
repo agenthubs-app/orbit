@@ -5,11 +5,11 @@
 // 表示「已同步过」，app layout 就不会再去读账户记录）。
 //
 // <html> 属性：
-//   data-accent="<accent>"   只在 accent ≠ indigo 时出现（plum 也会出现）。
+//   data-accent="<accent>"   plum 以外都写（默认 indigo 也写，没有 cookie 时按默认）；plum = 不写，用 kit 初始 --brand
+//                            （kit 只有 html[data-accent=indigo|teal|coral|graphite] 的规则）。新风格画框（NsRoot）不再自己写主色。
 //   data-bg="neutral"        只在 background = neutral 时出现。
 
 import {
-  DEFAULT_ACCOUNT_ACCENT,
   DEFAULT_ACCOUNT_APPEARANCE,
   DEFAULT_ACCOUNT_BACKGROUND,
   isAccountAccent,
@@ -43,11 +43,11 @@ export interface AccountAppearanceHtmlAttributes {
   "data-bg"?: string;
 }
 
-/** <html> 上要渲染的属性；标准值和无效值都省略。 */
-export function accountAppearanceHtmlAttributes(appearance: AccountAppearance | null): AccountAppearanceHtmlAttributes {
-  if (!appearance) return {};
+/** <html> 上要渲染的属性：没有 / 无效 cookie 按默认外观（indigo）；plum 与「跟随主色」背景不写属性。 */
+export function accountAppearanceHtmlAttributes(input: AccountAppearance | null): AccountAppearanceHtmlAttributes {
+  const appearance = input ?? DEFAULT_ACCOUNT_APPEARANCE;
   const attributes: AccountAppearanceHtmlAttributes = {};
-  if (appearance.accent !== DEFAULT_ACCOUNT_ACCENT) attributes["data-accent"] = appearance.accent;
+  if (appearance.accent !== "plum") attributes["data-accent"] = appearance.accent;
   if (appearance.background !== DEFAULT_ACCOUNT_BACKGROUND) attributes["data-bg"] = appearance.background;
   return attributes;
 }
@@ -68,9 +68,10 @@ export function applyAccountAppearanceToElement(element: AttributeTarget, appear
   }
 }
 
-/** 从 <html> 读回当前外观（UI 初始选中值用）；属性缺失 = 标准值。 */
+/** 从 <html> 读回当前外观（UI 初始选中值用）；没有 data-accent = plum（根 layout 对其余主色都会写）。 */
 export function readAccountAppearanceFromElement(element: Pick<AttributeTarget, "getAttribute">): AccountAppearance {
-  const accent = element.getAttribute("data-accent");
+  const raw = element.getAttribute("data-accent");
+  const accent = raw === null ? "plum" : raw;
   const background = element.getAttribute("data-bg");
   return {
     accent: isAccountAccent(accent) ? accent : DEFAULT_ACCOUNT_APPEARANCE.accent,

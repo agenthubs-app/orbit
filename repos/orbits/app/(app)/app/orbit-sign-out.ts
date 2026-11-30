@@ -3,7 +3,7 @@
  *
  * - 内存里的读取缓存（orbit-last-answer、首页卡片缓存）；
  * - localStorage 里带个人内容的项：最近搜索词、iOrbit 当前会话、资料引导草稿、受信箱页签记忆。
- *   语言、外观、意味検索开关这类设备偏好保留（不含个人数据，共用电脑上换人也合理沿用）；
+ *   语言、主题、意味検索开关这类设备偏好保留（不含个人数据，共用电脑上换人也合理沿用）；账户外观（主色 / 背景）cookie 清掉（它跟账号走）；
  * - sessionStorage 全部（提问草稿交接、滚动位置、计划提示等都是这一次登录的）；
  * - 受付平板的本机名单与离线队列（kiosk-store，原有）。
  * 服务端在退出响应里另发 `Clear-Site-Data: "cache"`（app/api/auth/[...nextauth]/route.ts），浏览器 HTTP 缓存
@@ -13,6 +13,7 @@
 
 import { signOut } from "next-auth/react";
 
+import { ACCOUNT_APPEARANCE_COOKIE } from "../../../features/account-appearance/cookie";
 import { resetChangeWatch } from "./orbit-change-watch";
 import { clearAnswers } from "./orbit-last-answer";
 import { clearHomeResources } from "./orbit-2026/home/use-home-resource";
@@ -34,6 +35,8 @@ export function forgetThisAccountOnDevice(): void {
     }
   } catch { /* storage may be unavailable */ }
   try { window.sessionStorage.clear(); } catch { /* storage may be unavailable */ }
+  // 12-01 账户外观（主色 / 背景）的本机副本：换账号登录时不能沿用上一个人的，下次登录由账户记录补回。
+  try { document.cookie = `${ACCOUNT_APPEARANCE_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`; } catch { /* no document */ }
 }
 
 /**

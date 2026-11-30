@@ -20,7 +20,7 @@ import { useOnboardingFlow, type OnboardingFlowProps } from "../../orbit-2026/on
 import { NS_FONT_CLASSES } from "../fonts";
 import { NS_LOGO_GLYPH } from "../kit/avatars.generated";
 import { Av, useNsSelfSeed } from "../ns-avatar";
-import { I, NS_DEFAULT_ACCENT, useNsText, type NsMsg, type NsTextFn } from "../ns-ui";
+import { I, useNsText, type NsMsg, type NsTextFn } from "../ns-ui";
 import { NsModal, go, off, useEscape, useMobile } from "../overlays/ns-overlay";
 import { OB } from "./onboarding-copy";
 import { obLiveActs, obLiveVM, obVnOf } from "./onboarding-live";
@@ -706,13 +706,13 @@ function ObView({ vm, acts, initialSheet = null, qrSvg }: { vm: ObVM; acts: ObAc
 
   return (
     <div className={`ns-root ${NS_FONT_CLASSES} ${OB_ROOT}`} data-orbit-route="app-profile-onboarding-route" data-onboarding-view={step ? ["", "basics", "goals", "intro"][step] : undefined}>
-      <div className="m3 norail refined dkB dkB2 f1 au-f au-full ns-d ns-x-network" data-accent={NS_DEFAULT_ACCENT}>
+      <div className="m3 norail refined dkB dkB2 f1 au-f au-full ns-d ns-x-network">
         <VnD vm={vm} acts={acts} t={t} />
         {top}
         <section className="main3"><div className="au-ob">{bodyD}</div></section>
         {qrD}
       </div>
-      <div className="m3 norail refined f1 mw dkB dkB2 ns-m" data-accent={NS_DEFAULT_ACCENT}>
+      <div className="m3 norail refined f1 mw dkB dkB2 ns-m">
         <div className="mw-v">
           <VnM vm={vm} acts={acts} t={t} />
           <div className="mw-brand"><Glyph cls="lg" />Orbit<span className="sp" /><span className="btn3 xs" {...go(acts.logout, vm.foot.busy)}>{t(OB.logout)}</span></div>

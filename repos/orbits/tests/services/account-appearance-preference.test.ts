@@ -42,11 +42,11 @@ test("the cookie round-trips and rejects anything that is not accent.background"
   );
 });
 
-test("html attributes omit the standard values", () => {
-  assert.deepEqual(accountAppearanceHtmlAttributes(null), {});
-  assert.deepEqual(accountAppearanceHtmlAttributes({ accent: "indigo", background: "accent" }), {});
-  assert.deepEqual(accountAppearanceHtmlAttributes({ accent: "plum", background: "accent" }), { "data-accent": "plum" });
-  assert.deepEqual(accountAppearanceHtmlAttributes({ accent: "indigo", background: "neutral" }), { "data-bg": "neutral" });
+test("html attributes: every accent but plum is written (default indigo when no cookie); plum and the follow-accent background are omitted", () => {
+  assert.deepEqual(accountAppearanceHtmlAttributes(null), { "data-accent": "indigo" });
+  assert.deepEqual(accountAppearanceHtmlAttributes({ accent: "indigo", background: "accent" }), { "data-accent": "indigo" });
+  assert.deepEqual(accountAppearanceHtmlAttributes({ accent: "plum", background: "accent" }), {});
+  assert.deepEqual(accountAppearanceHtmlAttributes({ accent: "indigo", background: "neutral" }), { "data-accent": "indigo", "data-bg": "neutral" });
   const attributes = new Map<string, string>([["data-accent", "teal"], ["data-bg", "neutral"]]);
   const element = {
     getAttribute: (name: string) => attributes.get(name) ?? null,
@@ -55,8 +55,11 @@ test("html attributes omit the standard values", () => {
   };
   assert.deepEqual(readAccountAppearanceFromElement(element), { accent: "teal", background: "neutral" });
   applyAccountAppearanceToElement(element, { accent: "indigo", background: "accent" });
-  assert.equal(attributes.size, 0);
+  assert.deepEqual([...attributes], [["data-accent", "indigo"]]);
   assert.deepEqual(readAccountAppearanceFromElement(element), { accent: "indigo", background: "accent" });
+  applyAccountAppearanceToElement(element, { accent: "plum", background: "accent" });
+  assert.equal(attributes.size, 0);
+  assert.deepEqual(readAccountAppearanceFromElement(element), { accent: "plum", background: "accent" });
 });
 
 test("an account without a record reads the standard appearance without writing", async () => {
