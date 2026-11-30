@@ -17,3 +17,14 @@ html .ns-root .mw-cmp textarea.ta.ns-ta::placeholder { color: var(--ink-3); opac
 .ns-root .crow.thr, .ns-root .crow.nrow, .ns-root .mw-row, .ns-root .slot, .ns-root .mw-mi, .ns-root .sw, .ns-root .cvh .ib3, .ns-root .mw-nav .bk, .ns-root .mw-nav .ib3 { cursor: pointer; }
 /* 受信箱 通知行：行内操作（.act，悬停才显示但平时占位）文字较长时，未読点不被挤成 0 宽（设计稿的短按钮不会触发）。 */
 .ns-root .crow .tm .ud { flex-shrink: 0; }
+/* iOrbit（P6）：输入条里的 @ 记录选择器贴输入条（旧组件 absolute 在它上方）；回答卡的忙 / 失败；进行中的转圈（设计稿静态画）；
+   电脑对话长了以后输入条贴窗口底（对标 ChatGPT / Claude；短对话时位置与设计稿相同）；会话改名的行内输入框。 */
+.ns-root .ns-cmp { position: relative; }
+.ns-root .ns-bad { color: var(--bad); }
+.ns-root .att.ns-dim { opacity: .6; }
+.ns-root .btn3.xs[aria-disabled="true"] { opacity: .5; cursor: default; }
+@keyframes ns-spin { to { transform: rotate(360deg); } }
+.ns-root .prog .spin, .ns-root .att .nt .spin.s { animation: ns-spin .8s linear infinite; }
+.ns-root .card.io > .cbot.ns-cbot { position: sticky; bottom: 0; background: inherit; }
+.ns-root input.ns-rename { flex: 1; min-width: 0; height: 28px; margin: 0; border: 0; border-radius: 6px; outline: 1px solid var(--acc); padding: 0 6px; font: inherit; color: var(--ink); background: var(--card); }
+.ns-root .sug, .ns-root .mw-q, .ns-root .mw-mi, .ns-root .ati.go, .ns-root .cvr, .ns-root .refs2 a, .ns-root .lk2 { cursor: pointer; }

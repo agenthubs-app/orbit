@@ -1,0 +1,10 @@
+/* 回答卡一览（门禁 / 预览专用，只在 ORBIT_REDESIGN_MOCK=ns-agent 的 ?nsfx=cards 渲染）：
+   照抄 iorbit-cards-new-style.html 的说明排版（.m3.spec 画框 801 宽、.cardlist / .cl-item / .cl-h），产品页面不用。 */
+.ns-root.ns-gallery { min-height: 100vh; background: transparent; }
+.ns-root.ns-gallery > .m3.spec { grid-template-columns: 1fr; width: 1440px; border-radius: 0; box-shadow: none; }
+.ns-root.ns-gallery > .m3.spec .main3 { padding: 22px 26px; }
+.ns-root.ns-gallery .cardlist { display: grid; gap: 22px; }
+.ns-root.ns-gallery .cl-item { display: grid; gap: 8px; }
+.ns-root.ns-gallery .cl-h { display: flex; align-items: baseline; gap: 10px; }
+.ns-root.ns-gallery .cl-h b { font: 600 14px var(--ns-font-inter), var(--ns-font-jp), sans-serif; color: var(--ink); }
+.ns-root.ns-gallery .cl-h span { font: 400 12px var(--ns-font-inter), var(--ns-font-jp), sans-serif; color: var(--ink-2); }

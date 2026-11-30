@@ -6,11 +6,12 @@ export const NS_PAGES = {
   events: /^\/app\/events\/?$/u,
   tasks: /^\/app\/tasks\/?$/u,
   inbox: /^\/app\/inbox\/?$/u,
+  agent: /^\/app\/agent\/?$/u,
 } as const;
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox"]);
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent"]);
 
 /**
  * 同一路由里还没有新风格设计的部分（查询参数决定）→ 仍走旧页面 + 旧壳。

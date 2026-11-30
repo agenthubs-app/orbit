@@ -47,3 +47,13 @@ test("ns-routes: /app/inbox メッセージ / 通知 is new style and live-ready
   assert.equal(nsKeepsOld("inbox", { compose: "1" }), true);
   assert.equal(nsKeepsOld("inbox", { tab: "notifications" }), false);
 });
+
+test("ns-routes: /app/agent (iOrbit) is new style and live-ready; sub pages (/app/agent/actions …) stay old", () => {
+  const on = ["agent"];
+  assert.deepEqual(nsEnabledPages({ ORBIT_NS: "agent", NODE_ENV: "production" }), ["agent"]);
+  assert.equal(nsPageFor("/app/agent", on), "agent");
+  assert.equal(nsPageFor("/app/agent", on, new URLSearchParams("session=s1")), "agent");
+  assert.equal(nsPageFor("/app/agent", on, new URLSearchParams("history=1")), "agent");
+  assert.equal(nsPageFor("/app/agent/actions", on), null);
+  assert.equal(nsKeepsOld("agent", { draftId: "d1" }), false);
+});

@@ -1,0 +1,462 @@
+{
+ "_note": "新风格 iOrbit（P6 · 一级页 + 回答卡）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-agent，非生产）；?nsfx= 选画板（chat 会話中 / home 新しい会話 / fresh 新用户 / list 手机会話一覧 / cards 回答卡一览）。电脑稿只有浅深两张画板，新しい会話 / 新用户 是稿里的切换按钮（design-click）。手机取 inbox-iorbit-mobile.html 的 iOrbit 画板 12–19。回答卡（W-NS-IO-C*）比 iorbit-cards-new-style.html 画板里的单张卡：产品侧 ?nsfx=cards 用产品的映射函数从接口同形数据画，两侧按卡的外接矩形裁（design-region / region）。",
+ "defaults": {
+  "app-origin": "http://localhost:3047",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+  "attribution": "scripts/visual/attribution-NS-iorbit.json"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/iorbit.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-IO-01L",
+   "app": "/app/agent?nsfx=chat",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "iOrbit · 会話中 · 浅色"
+  },
+  {
+   "id": "W-NS-IO-01D",
+   "app": "/app/agent?nsfx=chat",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "iOrbit · 会話中 · 深色（B+）"
+  },
+  {
+   "id": "W-NS-IO-02L",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "iOrbit · 新しい会話（稿内切换按钮） · 浅色",
+   "design-click": "[data-ctl=\"mode\"] button[data-v=\"home\"]"
+  },
+  {
+   "id": "W-NS-IO-02D",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "iOrbit · 新しい会話（稿内切换按钮） · 深色（B+）",
+   "design-click": "[data-ctl=\"mode\"] button[data-v=\"home\"]"
+  },
+  {
+   "id": "W-NS-IO-03L",
+   "app": "/app/agent?nsfx=fresh",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "iOrbit · 新用户（稿内切换按钮） · 浅色",
+   "design-click": "[data-ctl=\"mode\"] button[data-v=\"fresh\"]"
+  },
+  {
+   "id": "W-NS-IO-03D",
+   "app": "/app/agent?nsfx=fresh",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "iOrbit · 新用户（稿内切换按钮） · 深色（B+）",
+   "design-click": "[data-ctl=\"mode\"] button[data-v=\"fresh\"]"
+  },
+  {
+   "id": "W-NS-IO-M07L",
+   "app": "/app/agent?nsfx=chat",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 12,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 7 · 会話中（悬浮输入条） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-M07D",
+   "app": "/app/agent?nsfx=chat",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 13,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 7 · 会話中（悬浮输入条） · 深色"
+  },
+  {
+   "id": "W-NS-IO-M08L",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 14,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 8 · 新しい会話 · 浅色"
+  },
+  {
+   "id": "W-NS-IO-M08D",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 15,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 8 · 新しい会話 · 深色"
+  },
+  {
+   "id": "W-NS-IO-M09L",
+   "app": "/app/agent?nsfx=list",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 16,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 9 · 会話一覧（整页） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-M09D",
+   "app": "/app/agent?nsfx=list",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 17,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 9 · 会話一覧（整页） · 深色"
+  },
+  {
+   "id": "W-NS-IO-M10L",
+   "app": "/app/agent?nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 18,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 10 · 新用户 · 浅色"
+  },
+  {
+   "id": "W-NS-IO-M10D",
+   "app": "/app/agent?nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 19,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 10 · 新用户 · 深色"
+  },
+  {
+   "id": "W-NS-IO-C01L",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,22,1388,176",
+   "region": "26,22,1388,176",
+   "note": "回答卡 1 · タスク提案（1 件 · 旧协议 taskInteraction） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-C01D",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,22,1388,176",
+   "region": "26,22,1388,176",
+   "note": "回答卡 1 · タスク提案（1 件 · 旧协议 taskInteraction） · 深色"
+  },
+  {
+   "id": "W-NS-IO-C03L",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,522,1388,280",
+   "region": "26,220,1388,280",
+   "note": "回答卡 3 · 変更確認（确认卡 等待中，多项） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-C03D",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,522,1388,280",
+   "region": "26,220,1388,280",
+   "note": "回答卡 3 · 変更確認（确认卡 等待中，多项） · 深色"
+  },
+  {
+   "id": "W-NS-IO-C04L",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,824,1388,116",
+   "region": "26,522,1388,116",
+   "note": "回答卡 4 · 実行中（确认卡 executing） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-C04D",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,824,1388,116",
+   "region": "26,522,1388,116",
+   "note": "回答卡 4 · 実行中（确认卡 executing） · 深色"
+  },
+  {
+   "id": "W-NS-IO-C05L",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,962,1388,116",
+   "region": "26,660,1388,116",
+   "note": "回答卡 5 · 完了（确认卡 completed） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-C05D",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,962,1388,116",
+   "region": "26,660,1388,116",
+   "note": "回答卡 5 · 完了（确认卡 completed） · 深色"
+  },
+  {
+   "id": "W-NS-IO-C08L",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,1424,1388,201",
+   "region": "26,892,1388,201",
+   "note": "回答卡 8 · 確認待ちの予定（新建草稿 entity-draft） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-C08D",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,1424,1388,201",
+   "region": "26,892,1388,201",
+   "note": "回答卡 8 · 確認待ちの予定（新建草稿 entity-draft） · 深色"
+  },
+  {
+   "id": "W-NS-IO-C09L",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,1647,1388,166",
+   "region": "26,1115,1388,166",
+   "note": "回答卡 9 · 定期タスク（作る前 · rule.create） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-C09D",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,1647,1388,166",
+   "region": "26,1115,1388,166",
+   "note": "回答卡 9 · 定期タスク（作る前 · rule.create） · 深色"
+  },
+  {
+   "id": "W-NS-IO-C11L",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,2085,1388,236",
+   "region": "26,1303,1388,236",
+   "note": "回答卡 11 · 人の候補（回答记录卡 contact） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-C11D",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,2085,1388,236",
+   "region": "26,1303,1388,236",
+   "note": "回答卡 11 · 人の候補（回答记录卡 contact） · 深色"
+  },
+  {
+   "id": "W-NS-IO-C14L",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,3015,1388,72",
+   "region": "26,1561,1388,72",
+   "note": "回答卡 14 · 進行中（ProgressLine） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-C14D",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,3015,1388,72",
+   "region": "26,1561,1388,72",
+   "note": "回答卡 14 · 進行中（ProgressLine） · 深色"
+  },
+  {
+   "id": "W-NS-IO-C15L",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,3109,1388,92",
+   "region": "26,1655,1388,92",
+   "note": "回答卡 15 · 確認の質問（clarifications） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-C15D",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,3109,1388,92",
+   "region": "26,1655,1388,92",
+   "note": "回答卡 15 · 確認の質問（clarifications） · 深色"
+  },
+  {
+   "id": "W-NS-IO-C16L",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,3223,1388,116",
+   "region": "26,1769,1388,116",
+   "note": "回答卡 16 · エラー（返信失敗） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-C16D",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,3223,1388,116",
+   "region": "26,1769,1388,116",
+   "note": "回答卡 16 · エラー（返信失敗） · 深色"
+  },
+  {
+   "id": "W-NS-IO-C17L",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,3361,1388,52",
+   "region": "26,1907,1388,52",
+   "note": "回答卡 17 · 参照（basis + コピー） · 浅色"
+  },
+  {
+   "id": "W-NS-IO-C17D",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,3361,1388,52",
+   "region": "26,1907,1388,52",
+   "note": "回答卡 17 · 参照（basis + コピー） · 深色"
+  }
+ ]
+}

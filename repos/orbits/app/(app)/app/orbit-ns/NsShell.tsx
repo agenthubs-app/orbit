@@ -28,8 +28,10 @@ const NAV: readonly [NavKey, NsText, string][] = [
 /**
  * mobileOverlay：手机画框里压在胶囊之上的底部面板等（设计稿画在 .mw-tab 之后）。
  * mobileBare：手机整页（受信箱 · 対話 等二级整页）——不画顶部壳层与底部胶囊，mobileOverlay 放底部固定操作条 .mw-actbar。
+ * mobileTop=false：手机二级列表整页（iOrbit · 会話一覧）——不画顶部壳层，底部胶囊照画。
+ * rootClass：页面扩展样式的作用域类（如 ns-x-mwi），加在 .ns-root 上。
  */
-export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobileBare = false }: { active: NavKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean }) {
+export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass }: { active: NavKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string }) {
   const { language } = useOrbitLanguage();
   const pathname = usePathname() ?? "";
   const t = useNsText();
@@ -70,7 +72,8 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
     <>
       <NsRoot
         desktop={<>{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{main}</section></>}
-        mobile={mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}</> : <><div className="mw-v">{shellTop}{mobile}</div>{tab}{mobileOverlay}</>}
+        mobile={mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}</> : <><div className="mw-v">{mobileTop ? shellTop : null}{mobile}</div>{tab}{mobileOverlay}</>}
+        rootClass={rootClass}
       />
       <Orbit2026Scope language={language}><CommandPalette open={palette} onClose={() => setPalette(false)} /></Orbit2026Scope>
     </>

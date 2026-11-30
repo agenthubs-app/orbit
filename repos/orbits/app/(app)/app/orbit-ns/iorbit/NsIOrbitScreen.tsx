@@ -1,0 +1,530 @@
+"use client";
+
+// iOrbit 一级页 · 新风格（NSW3 P6）。DOM 与类名逐段照抄设计稿：
+//   电脑 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html 的 build(mode) / homeMain / chatMain / convRight / composer
+//   回答卡 iorbit-cards-new-style.html 的 att / item / prog / clar / refs2（映射见 iorbit-cards.ts）
+//   手机 docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html 的 ioChat / ioHome(fresh) / ioList
+// 数据与读写见 iorbit-live.tsx（沿用旧 iOrbit 的会话、发送、停止、实时通道、确认卡接口）。样式全部来自 orbit-ns/kit（不在这里写样式）。
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+
+import { Orbit2026Scope } from "../../orbit-2026/ui";
+import { useOrbitLanguage } from "../../orbit-language-context";
+import { useDismiss, usePlace } from "../network/NsNetworkFilters";
+import { NsShell } from "../NsShell";
+import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../ns-ui";
+import type { NsAtt, NsAttItem, NsBtn, NsConvRow, NsIOrbitVM, NsPart, NsRich, NsTurn } from "./iorbit-vm";
+
+type T = NsTextFn;
+
+// ——— 文字（ja = 设计稿原文；zh / en = kit/i18n/iorbit-new-style-proposal.json · 旧 iOrbit 同一句 orbit-2026/copy/iorbit.ts）———
+export const IO_TX = {
+  timesMonth: { ja: "回 今月", zh: "次 · 本月", en: "this month" },
+  leftMonth: { ja: "今月あと {n} 回", zh: "本月还剩 {n} 次", en: "{n} left this month" },
+  latest: { ja: "最新", zh: "最新", en: "Latest" },
+  latestLine: { ja: "「{title}」 · {stamp}", zh: "「{title}」 · {stamp}", en: "“{title}” · {stamp}" },
+  noConv: { ja: "まだ会話はありません", zh: "还没有对话", en: "No conversations yet" },
+  noConvLeft: { ja: "左の入力欄から、最初の質問をどうぞ。", zh: "在左侧输入框提出第一个问题吧。", en: "Ask your first question in the box on the left." },
+  noConvAbove: { ja: "上の入力欄から、最初の質問をどうぞ。", zh: "在上方输入框提出第一个问题吧。", en: "Ask your first question in the box above." },
+  noMatch: { ja: "一致する会話はありません", zh: "没有匹配的对话", en: "No matching conversations" },
+  readFailed: { ja: "会話を読み込めませんでした。", zh: "无法读取对话。", en: "Could not load conversations." },
+  retry: { ja: "再試行", zh: "重试", en: "Retry" },
+  newChat: { ja: "新しい会話", zh: "新对话", en: "New chat" },
+  subtitle: { ja: "人脈・イベント・予定を知っている秘書", zh: "熟悉你的人脉、活动和日程的助手", en: "An assistant who knows your network, events and schedule" },
+  anywhere: { ja: "どこからでも", zh: "随处唤起", en: "from anywhere" },
+  greetName: { ja: "{name}さん、何をお手伝いしましょう？", zh: "{name}，需要我帮你做什么？", en: "{name}, what can I help with?" },
+  greet: { ja: "こんにちは、何をお手伝いしましょう？", zh: "你好，需要我帮你做什么？", en: "Hi, what can I help with?" },
+  intro: { ja: "人脈やイベント、プランのこと。iOrbit に聞いてください。", zh: "人脉、活动、计划，都可以问 iOrbit。", en: "Ask iOrbit about your network, events or plan." },
+  can: { ja: "iOrbit ができること", zh: "iOrbit 能帮你做什么", en: "What iOrbit can do" },
+  placeholder: { ja: "質問・依頼を入力", zh: "输入问题或请求", en: "Type a question or request" },
+  placeholderMore: { ja: "続けて質問・依頼を入力", zh: "继续提问或提出请求", en: "Ask a follow-up or make a request" },
+  ask: { ja: "質問する", zh: "提问", en: "Ask" },
+  addContext: { ja: "コンテキストを追加", zh: "添加上下文", en: "Add context" },
+  dictate: { ja: "音声で入力", zh: "语音输入", en: "Dictate" },
+  dictating: { ja: "音声入力を止める", zh: "停止语音输入", en: "Stop dictation" },
+  privacy: { ja: "メール・メッセージは下書きまで。送信はあなたが行います。", zh: "邮件和消息只写到草稿，发送由你来做。", en: "Emails and messages stop at a draft. You do the sending." },
+  conv: { ja: "会話", zh: "对话", en: "Chats" },
+  newShort: { ja: "新規", zh: "新建", en: "New" },
+  search: { ja: "会話を検索", zh: "搜索对话", en: "Search chats" },
+  more: { ja: "もっと見る", zh: "查看更多", en: "Show more" },
+  loadingMore: { ja: "読み込み中…", zh: "正在加载…", en: "Loading…" },
+  all: { ja: "すべて", zh: "全部", en: "All" },
+  monthChats: { ja: "今月の会話", zh: "本月对话", en: "Chats this month" },
+  timesU: { ja: "回", zh: "次", en: "" },
+  leftN: { ja: "あと {n} 回", zh: "还剩 {n} 次", en: "{n} left" },
+  copy: { ja: "コピー", zh: "复制", en: "Copy" },
+  copied: { ja: "コピーしました", zh: "已复制", en: "Copied" },
+  stop: { ja: "停止", zh: "停止", en: "Stop" },
+  list: { ja: "会話リスト", zh: "对话列表", en: "Chat list" },
+  pin: { ja: "ピン留め", zh: "置顶", en: "Pin" },
+  unpin: { ja: "ピン留めを外す", zh: "取消置顶", en: "Unpin" },
+  rename: { ja: "名前を変更", zh: "重命名", en: "Rename" },
+  copyLink: { ja: "共有用にコピー", zh: "复制分享链接", en: "Copy link" },
+  moveGroup: { ja: "{group} に移動", zh: "移至{group}", en: "Move to {group}" },
+  removeGroup: { ja: "グループから外す", zh: "移出分组", en: "Remove from group" },
+  delete: { ja: "削除", zh: "删除", en: "Delete" },
+  actions: { ja: "{title} の操作", zh: "{title}的操作", en: "Actions for {title}" },
+  close: { ja: "閉じる", zh: "关闭", en: "Close" },
+  undo: { ja: "元に戻す", zh: "撤销", en: "Undo" },
+  pageContext: { ja: "このページを文脈に含める", zh: "将此页面加入上下文", en: "Include this page as context" },
+  back: { ja: "iOrbit", zh: "iOrbit", en: "iOrbit" },
+} satisfies Record<string, NsText>;
+
+const GROUP_TX: Record<string, NsText> = {
+  older: { ja: "それ以前", zh: "更早", en: "Earlier" },
+  pinned: { ja: "ピン留め", zh: "置顶", en: "Pinned" },
+  today: { ja: "今日", zh: "今天", en: "Today" },
+  week: { ja: "今週", zh: "本周", en: "This week" },
+};
+
+/** 设计稿 SUG：4 个建议（图标 + 一句）；点了直接发 q（旧 iOrbit 同一组问题）。 */
+export const IO_SUGGESTIONS: readonly { icon: string; label: NsText; q: NsText }[] = [
+  { icon: "users", label: { ja: "今、誰に連絡すべき？", zh: "现在该联系谁？", en: "Who should I contact now?" }, q: { ja: "今、誰に連絡すべきか、理由と次の一歩を教えて。", zh: "告诉我现在该联系谁、原因和下一步。", en: "Who should I contact now, why, and what is the next step?" } },
+  { icon: "ticket", label: { ja: "参加する価値があるイベントは？", zh: "哪些活动值得参加？", en: "Which events are worth attending?" }, q: { ja: "参加する価値があるイベントを、理由とともに教えて。", zh: "推荐值得参加的活动并说明原因。", en: "Suggest events worth attending and explain why." } },
+  { icon: "task", label: { ja: "関係の次の行動を整理して", zh: "帮我理清各段关系的下一步", en: "Sort out my next steps with people" }, q: { ja: "人脈との関係で次にすべきことを整理して。", zh: "整理人脉关系中接下来该做的事。", en: "Organize the next steps for my relationships." } },
+  { icon: "flag", label: { ja: "新しいプランを考えたい", zh: "想做一个新计划", en: "Help me make a new plan" }, q: { ja: "新しい目標に向けたプランを考えるのを手伝って。", zh: "帮我为新目标制定计划。", en: "Help me plan for a new goal." } },
+];
+const CAN: readonly [string, NsText, NsText][] = [
+  ["home", { ja: "ホーム", zh: "首页", en: "Home" }, { ja: "今日やること・判断待ちを整理します", zh: "整理今天要做的事和等你决定的事", en: "Sorts out today's to-dos and decisions" }],
+  ["users", { ja: "人脈", zh: "人脉", en: "Network" }, { ja: "誰が何の力になれるかを答えます", zh: "告诉你谁能在什么事上帮到你", en: "Tells you who can help with what" }],
+  ["ticket", { ja: "イベント", zh: "活动", en: "Events" }, { ja: "URL から行く価値を判定します", zh: "看链接判断值不值得去", en: "Judges from a link whether it's worth going" }],
+  ["flag", { ja: "プラン", zh: "计划", en: "Plan" }, { ja: "話すべき人の整理と、方案の見直しを手伝います", zh: "帮你理清该找谁，并检查计划", en: "Helps you list who to talk to and review the plan" }],
+];
+
+const go = (fn?: () => void, disabled?: boolean) => (fn ? { role: "button" as const, tabIndex: disabled ? -1 : 0, "aria-disabled": disabled || undefined, onClick: disabled ? undefined : fn, onKeyDown: (e: React.KeyboardEvent) => { if (!disabled && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); fn(); } } } : {});
+
+/* ── 输入条 ─────────────────────────────────────────────────────────── */
+
+export interface NsComposer {
+  value: string;
+  set(value: string, caret?: number): void;
+  send(): void;
+  /** 正在回答 / 页面文脈还没读到：不能发。 */
+  disabled: boolean;
+  inputRef: { current: HTMLTextAreaElement | null };
+  onKeyDown?(e: React.KeyboardEvent<HTMLTextAreaElement>): boolean;
+  /** ＋ = コンテキストを追加（@ 选记录，协议 3 才有）。 */
+  plus?: { onClick(): void; expanded: boolean };
+  /** 浏览器自带的语音输入（null = 还没检测，占位）。 */
+  mic?: { supported: boolean | null; listening: boolean; toggle(): void };
+  /** 记录选择器 / 已选记录（旧组件，NSW4 换新）。 */
+  picker?: ReactNode;
+  chips?: ReactNode;
+}
+
+function ComposerInput({ c, placeholder }: { c: NsComposer; placeholder: string }) {
+  // 电脑 / 手机两份 DOM 各有一个输入框：高度各自量；共用的 inputRef 指向看得见的那一个（聚焦、插入 @ 记录用）。
+  const own = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => {
+    const el = own.current;
+    if (!el) return;
+    if (el.offsetParent !== null) c.inputRef.current = el;
+    el.style.height = "0px"; el.style.height = `${Math.min(el.scrollHeight, 160)}px`; el.style.overflowY = el.scrollHeight > 160 ? "auto" : "hidden";
+  }, [c.value, c.inputRef]);
+  return <textarea ref={own} onFocus={(e) => { c.inputRef.current = e.currentTarget; }} className="ta ns-ta" rows={1} aria-label={placeholder} placeholder={placeholder} value={c.value} disabled={c.disabled}
+    onChange={(e) => c.set(e.target.value, e.target.selectionStart ?? e.target.value.length)}
+    onKeyDown={(e) => {
+      if (c.onKeyDown?.(e)) return;
+      if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); c.send(); }
+    }} />;
+}
+
+/** 电脑 .cmpz（受信箱同一个 Composer）；手机 .mw-cmp。 */
+function Composer({ c, t, placeholder, mobile }: { c: NsComposer; t: T; placeholder: NsText; mobile?: boolean }) {
+  const ib = mobile ? "ib3" : "ib3 xs";
+  const canSend = !c.disabled && Boolean(c.value.trim());
+  return (
+    <div className={`${mobile ? "mw-cmp" : "cmpz"} ns-cmp`}>
+      {c.picker}
+      {c.plus ? <span className={ib} title={t(IO_TX.addContext)} aria-label={t(IO_TX.addContext)} aria-expanded={c.plus.expanded} {...go(c.plus.onClick, c.disabled)}><I n="plus" /></span> : null}
+      <ComposerInput c={c} placeholder={t(placeholder)} />
+      {c.mic?.supported === null ? <span className={ib} aria-hidden style={{ visibility: "hidden" }}><I n="mic" /></span> : null}
+      {c.mic?.supported ? <span className={`${ib}${c.mic.listening ? " on" : ""}`} title={t(c.mic.listening ? IO_TX.dictating : IO_TX.dictate)} aria-label={t(c.mic.listening ? IO_TX.dictating : IO_TX.dictate)} aria-pressed={c.mic.listening} {...go(c.mic.toggle, c.disabled)}><I n="mic" /></span> : null}
+      <span className="btn3 p" data-orbit-agent-submit="true" {...go(c.send, !canSend)}><I n="send" />{t(IO_TX.ask)}</span>
+    </div>
+  );
+}
+
+/* ── 回答 ───────────────────────────────────────────────────────────── */
+
+const rich = (text: NsRich) => (typeof text === "string" ? text : text.map((seg, i) => (typeof seg === "string" ? <span key={i}>{seg}</span> : <b key={i}>{seg.b}</b>)));
+
+function Btn({ b, t }: { b: NsBtn; t: T }) {
+  return <span className={`btn3 xs${b.primary ? " p" : ""}`} {...go(b.onClick, b.disabled)}>{b.icon ? <I n={b.icon} /> : null}{t(b.label)}</span>;
+}
+
+function AttItem({ it, t }: { it: NsAttItem; t: T }) {
+  return (
+    <>
+      <div className={`ati${it.go ? " go" : ""}`} {...(it.go ? go(it.go) : {})} data-orbit-answer-card={it.key}>
+        {it.initial ? <span className="avM xs">{it.initial}</span> : null}
+        <div className="tx"><b>{it.title}</b>{it.meta ? <span>{it.meta}</span> : null}</div>
+        {it.add ? <Btn b={it.add} t={t} /> : null}
+        {it.mark && !it.status ? <span className={`mk2 ${it.mark.kind}`}><I n={it.mark.icon} />{t(it.mark.label)}</span> : null}
+        {it.status ? <span className={`ptag ${it.status.kind}`}>{t(it.status.label)}</span> : null}
+        {it.review?.map((b, i) => <Btn key={i} b={b} t={t} />)}
+        {it.remove ? <span className="ib3 xs" title={t({ ja: "この項目を外す", zh: "去掉这一项", en: "Remove this item" })} aria-label={t({ ja: "この項目を外す", zh: "去掉这一项", en: "Remove this item" })} {...go(it.remove)}><I n="x" /></span> : null}
+        {it.go ? <I n="right" /> : null}
+      </div>
+    </>
+  );
+}
+
+/** AttachmentCard（.att）：头 / 身 / 脚。 */
+export function Att({ a: given, t, m = false }: { a: NsAtt; t: T; m?: boolean }) {
+  const a = m && given.mobile ? { ...given, ...given.mobile } : given;
+  const body = Boolean(a.banner || a.kv?.length || a.pl?.length || a.items?.length || a.draft);
+  return (
+    <>
+      <div className={`att${a.dim ? " ns-dim" : ""}`} data-orbit-agent-card={a.key}>
+        <div className="ah"><I n={a.icon} /><b>{t(a.title)}</b>{a.n ? <span className="n">{t(a.n)}</span> : null}<span className="sp" />{a.chip ? <span className={`ptag ${a.chip.kind}`}>{t(a.chip.label)}</span> : null}</div>
+        {body ? (
+          <div className={`ab${a.draft ? " drf2" : ""}`}>
+            {a.banner ? <p className="pl">{t(a.banner)}</p> : null}
+            {a.kv?.map((row, i) => <div key={i} className="kvr"><span>{t(row.label)}</span><b>{row.value}</b></div>)}
+            {a.pl?.map((line, i) => <p key={i} className="pl">{line}</p>)}
+            {a.items?.map((it) => <AttItem key={it.key} it={it} t={t} />)}
+            {a.draft ? <><b>{a.draft.subject}</b><p>{a.draft.body}</p></> : null}
+          </div>
+        ) : null}
+        {a.more ? <div className="af"><span className="sp" /><Btn b={a.more} t={t} /></div> : null}
+        {a.foot ? (
+          <div className="af">
+            {a.foot.note !== undefined ? <span className="nt">{a.foot.noteIcon === "lock" ? <I n="lock" /> : a.foot.noteIcon === "spin" ? <span className="spin s" /> : null}{t(a.foot.note)}</span> : null}
+            {a.foot.link ? <a className="lk2" {...go(a.foot.link.onClick)}>{t(a.foot.link.label)} <I n="right" /></a> : null}
+            <span className="sp" />
+            {a.foot.buttons.map((b, i) => <Btn key={i} b={b} t={t} />)}
+          </div>
+        ) : null}
+      </div>
+      {a.after ? <div className={`note2${a.after.tone === "bad" ? " ns-bad" : ""}`} role={a.after.tone === "bad" ? "alert" : "status"}>{t(a.after.text)}</div> : null}
+    </>
+  );
+}
+
+function CopyBtn({ text, t }: { text: string; t: T }) {
+  const [done, setDone] = useState(false);
+  return <span className="ib3 xs" title={t(done ? IO_TX.copied : IO_TX.copy)} aria-label={t(done ? IO_TX.copied : IO_TX.copy)} {...go(() => { void navigator.clipboard?.writeText(text).then(() => { setDone(true); window.setTimeout(() => setDone(false), 1500); }).catch(() => undefined); })}><I n="layers" /></span>;
+}
+
+export function Part({ p, t, m = false }: { p: NsPart; t: T; m?: boolean }) {
+  const { language } = useOrbitLanguage();
+  switch (p.t) {
+    case "concl": return <div className="concl" data-orbit-answer-conclusion>{rich(p.text)}</div>;
+    case "p": return <div className="concl">{p.text}</div>;
+    case "pts": return <ul className="pts2">{p.items.map((item, i) => <li key={i}>{item.head ? <><b>{item.head}</b>{"　"}</> : null}{item.text}</li>)}</ul>;
+    case "att": return <Att a={p.att} t={t} m={m} />;
+    case "prog": return <div className="prog" role="status"><span className="spin" /><span>{t(p.text)}</span><span className="mut">{t(p.note)}</span><span className="sp" />{p.stop ? <span className="btn3 xs" {...go(p.stop)}>{t(IO_TX.stop)}</span> : null}</div>;
+    case "clar": return (
+      <div className="clar" data-orbit-agent-options>
+        {p.question ? <div className="concl">{p.question}</div> : null}
+        <div className="sugs l">{p.options.map((o) => <span key={o.key} className={`sug${o.on ? " on" : ""}`} aria-pressed={o.on} {...go(o.onClick, p.disabled)}>{o.label}</span>)}</div>
+        {p.hint ? <div className="note2">{t(p.hint)}</div> : null}
+      </div>
+    );
+    case "refs": return (
+      <div className="refs2" data-orbit-agent-basis>
+        {p.text ? <I n="book" /> : null}
+        {p.text ? (p.go ? <a {...go(p.go)}>{p.text}</a> : <span>{p.text}</span>) : null}
+        {p.chips?.map((c) => (c.go ? <a key={c.key} className="lk2" {...go(c.go)}>{c.text}</a> : <span key={c.key}>{c.text}</span>))}
+        <span className="sp" />{p.copy ? <CopyBtn text={p.copy} t={t} /> : null}
+      </div>
+    );
+    case "line": return <div className={`note2${p.tone === "bad" ? " ns-bad" : ""}`} role={p.tone === "bad" ? "alert" : "status"}>{t(p.text)}</div>;
+    case "el": return <>{p.node}</>;
+    case "node": return <Orbit2026Scope language={language}>{p.node}</Orbit2026Scope>;
+  }
+}
+
+function Turn({ turn, t, m = false }: { turn: NsTurn; t: T; m?: boolean }) {
+  if (turn.who === "me") return <><div className="q" data-orbit-iorbit-message><div className="bt">{turn.text}</div></div>{turn.queued ? <div className="note2" role="status"><I n="clock" />{t(turn.queued)}</div> : null}</>;
+  return <div className="ans" data-orbit-iorbit-message>{turn.parts.map((p, i) => <Part key={i} p={p} t={t} m={m} />)}</div>;
+}
+
+/* ── 会话列表 ───────────────────────────────────────────────────────── */
+
+export interface NsConvMenu {
+  pinned(id: string): boolean;
+  togglePin(id: string): void;
+  rename(id: string, title: string): void;
+  copyLink(id: string): void;
+  remove(id: string): void;
+  groups: readonly { id: string; name: string }[];
+  inGroup(id: string): boolean;
+  moveTo(id: string, groupId: string | null): void;
+}
+
+export interface NsIOrbitActions {
+  newChat(): void;
+  pick(id: string): void;
+  suggest(query: string): void;
+  search: string;
+  setSearch(value: string): void;
+  more(): void;
+  retryList(): void;
+  menu: NsConvMenu | null;
+  composer: NsComposer;
+  context: { on: boolean; text: NsMsg; toggle(): void; error?: NsMsg | null } | null;
+  toast: { text: NsMsg; undo?: () => void; tone?: "bad" } | null;
+  /** 删除确认（旧 ConfirmDialog，NSW4 global-overlays 换新）。 */
+  dialogs?: ReactNode;
+  mobileList: boolean;
+  setMobileList(open: boolean): void;
+}
+
+/** 「名前を変更」：行内输入（Enter 保存 / Esc 取消）。 */
+function RenameInput({ row, onDone, menu, cls }: { row: NsConvRow; onDone(): void; menu: NsConvMenu; cls: string }) {
+  const [value, setValue] = useState(row.title);
+  return <input className={`ns-rename ${cls}`} autoFocus value={value} aria-label={row.title} onChange={(e) => setValue(e.target.value)} onBlur={onDone}
+    onKeyDown={(e) => { if (e.nativeEvent.isComposing) return; if (e.key === "Enter" && value.trim()) { menu.rename(row.id, value.trim()); onDone(); } if (e.key === "Escape") onDone(); }} />;
+}
+
+function menuItems(row: NsConvRow, menu: NsConvMenu, t: T, rename: () => void): { key: string; label: string; icon: string; run(): void }[] {
+  return [
+    { icon: "pin", key: "pin", label: t(menu.pinned(row.id) ? IO_TX.unpin : IO_TX.pin), run: () => menu.togglePin(row.id) },
+    { icon: "edit", key: "rename", label: t(IO_TX.rename), run: rename },
+    { icon: "copy", key: "copy", label: t(IO_TX.copyLink), run: () => menu.copyLink(row.id) },
+    ...menu.groups.map((g) => ({ icon: "list", key: `g:${g.id}`, label: t(IO_TX.moveGroup, { group: g.name }), run: () => menu.moveTo(row.id, g.id) })),
+    ...(menu.inGroup(row.id) ? [{ icon: "list", key: "ungroup", label: t(IO_TX.removeGroup), run: () => menu.moveTo(row.id, null) }] : []),
+    { icon: "x", key: "delete", label: t(IO_TX.delete), run: () => menu.remove(row.id) },
+  ];
+}
+
+/** 电脑：行上右键 → .pop 菜单（global-overlays 稿的 .mi 行）。 */
+function RowMenu({ row, anchor, menu, onClose, onRename, t }: { row: NsConvRow; anchor: React.RefObject<HTMLElement | null>; menu: NsConvMenu; onClose(): void; onRename(): void; t: T }) {
+  const pop = useRef<HTMLDivElement>(null);
+  usePlace(true, anchor, pop);
+  useDismiss(true, onClose, [pop]);
+  return (
+    <div className="pop" ref={pop} role="menu" aria-label={t(IO_TX.actions, { title: row.title })} style={{ width: 220 }}>
+      {menuItems(row, menu, t, onRename).map((m) => <div key={m.key} className="mi" role="menuitem" tabIndex={0} {...go(() => { onClose(); m.run(); })}><I n={m.icon} />{m.label}</div>)}
+    </div>
+  );
+}
+
+function ConvRowD({ row, act, t }: { row: NsConvRow; act: NsIOrbitActions; t: T }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [menu, setMenu] = useState(false);
+  const [renaming, setRenaming] = useState(false);
+  if (renaming && act.menu) return <div className={`cvr${row.on ? " on" : ""}`} ref={ref}><RenameInput row={row} menu={act.menu} cls="" onDone={() => setRenaming(false)} /></div>;
+  return (
+    <>
+      <div className={`cvr${row.on ? " on" : ""}`} ref={ref} data-orbit-iorbit-history-row {...go(() => act.pick(row.id))} aria-current={row.on || undefined}
+        onContextMenu={act.menu ? (e) => { e.preventDefault(); setMenu(true); } : undefined}><span>{row.title}</span><em>{row.stamp}</em></div>
+      {menu && act.menu ? <RowMenu row={row} anchor={ref} menu={act.menu} t={t} onClose={() => setMenu(false)} onRename={() => setRenaming(true)} /> : null}
+    </>
+  );
+}
+
+/** 设计稿的搜索框是一段文字：文字照画，透明 input 盖在整个框上接收输入（product.css .ns-srch，同人脈 / Task 页）。 */
+function SearchBox({ cls, value, placeholder, onChange, inputRef, children, wrapText }: { cls: string; value: string; placeholder: string; onChange: (v: string) => void; inputRef?: React.Ref<HTMLInputElement>; children?: ReactNode; wrapText?: boolean }) {
+  const text = useRef<HTMLSpanElement>(null);
+  const box = useRef<HTMLSpanElement & HTMLDivElement>(null);
+  useLayoutEffect(() => { if (text.current && box.current) box.current.style.setProperty("--ns-srch-x", `${text.current.offsetLeft}px`); });
+  const shown = value || placeholder;
+  const inner = <>
+    <I n="search" />
+    {wrapText ? <span ref={text} style={value ? { color: "var(--ink)" } : undefined}>{shown}</span> : <span ref={text} style={value ? { color: "var(--ink)" } : undefined}>{shown}</span>}
+    {children}
+    <input ref={inputRef} className="ns-srch-in" type="text" aria-label={placeholder} value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") onChange(""); }} />
+  </>;
+  return wrapText ? <span className={`${cls} ns-srch`} ref={box}>{inner}</span> : <div className={`${cls} ns-srch`} ref={box}>{inner}</div>;
+}
+
+function ConvCard({ vm, act, t, searchRef }: { vm: NsIOrbitVM; act: NsIOrbitActions; t: T; searchRef: React.RefObject<HTMLInputElement | null> }) {
+  return (
+    <div className="card listcard conv" aria-label={t(IO_TX.list)}>
+      <div className="ch"><b>{t(IO_TX.conv)}</b><span className="sp" /><span className="btn3 xs" {...go(act.newChat)}><I n="plus" />{t(IO_TX.newShort)}</span></div>
+      {vm.noConversations ? <div className="none2 sm"><I n="sparkle" /><b>{t(IO_TX.noConv)}</b><span>{t(IO_TX.noConvLeft)}</span></div> : <>
+        <SearchBox cls="lsrch in" value={act.search} placeholder={t(IO_TX.search)} onChange={act.setSearch} inputRef={searchRef}><kbd>/</kbd></SearchBox>
+        <div className="lbody scroll" style={{ maxHeight: "none" }}>
+          {vm.listState === "error" ? <div className="note2 ns-bad" role="alert">{t(IO_TX.readFailed)}<span className="btn3 xs" {...go(act.retryList)}>{t(IO_TX.retry)}</span></div> : null}
+          {vm.listState === "ready" && !vm.groups.length ? <div className="note2">{t(IO_TX.noMatch)}</div> : null}
+          {vm.groups.map((g) => <div key={g.key} role="group" aria-label={t(GROUP_TX[g.key]!)}>
+            <div className="grp3">{g.key === "pinned" ? <I n="pin" /> : null}{t(GROUP_TX[g.key]!)}</div>
+            {g.rows.map((row) => <ConvRowD key={row.id} row={row} act={act} t={t} />)}
+          </div>)}
+        </div>
+        {vm.hasMore ? <div className="morex"><span className="btn3 xs" {...go(act.more, vm.loadingMore)}>{t(vm.loadingMore ? IO_TX.loadingMore : IO_TX.more)}</span></div> : null}
+      </>}
+    </div>
+  );
+}
+
+/* ── 手机 ──────────────────────────────────────────────────────────── */
+
+/** hl=false：新会话页「会話」卡里的摘要行不标当前会话（手机稿 ioHome 的 convRows(…, false)）。 */
+function MobileRow({ row, act, t, groupKey, onMenu, hl = true }: { row: NsConvRow; act: NsIOrbitActions; t: T; groupKey: string; onMenu(row: NsConvRow): void; hl?: boolean }) {
+  return (
+    <div className={`mw-mi${hl && row.on ? " cur" : ""}`} {...go(() => act.pick(row.id))} aria-current={row.on || undefined} onContextMenu={act.menu ? (e) => { e.preventDefault(); onMenu(row); } : undefined}>
+      {groupKey === "pinned" ? <I n="pin" /> : <span className="blank" />}<span>{row.title}</span><em>{row.stamp}</em>
+    </div>
+  );
+}
+
+function useEscape(onClose: () => void) {
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [onClose]);
+}
+
+/** 手机：长按 / 右键一行 → 底部面板（受信箱 種類 面板同一结构）。 */
+function RowSheet({ row, menu, onClose, onRename, t }: { row: NsConvRow; menu: NsConvMenu; onClose(): void; onRename(): void; t: T }) {
+  useEscape(onClose);
+  return <>
+    <div className="mw-ovl" onClick={onClose} />
+    <div className="mw-sheet" role="dialog" aria-label={t(IO_TX.actions, { title: row.title })}><span className="gr" /><div className="sh"><b>{row.title}</b><span className="sp" /><span className="ib3 xs" role="button" tabIndex={0} aria-label={t(IO_TX.close)} onClick={onClose}><I n="x" /></span></div>
+      <div className="mw-ml">{menuItems(row, menu, t, onRename).map((m) => <div key={m.key} className="mw-mi" {...go(() => { onClose(); m.run(); })}><span>{m.label}</span></div>)}</div>
+    </div>
+  </>;
+}
+
+/** 手机列表滑到底自动读下一页（同受信箱 / 人脈的骨架行）。 */
+function MoreSentinel({ onMore }: { onMore(): void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) onMore(); }, { rootMargin: "200px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [onMore]);
+  return <div className="mw-sk" ref={ref}><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>;
+}
+
+/* ── 页面 ──────────────────────────────────────────────────────────── */
+
+export function NsIOrbitView({ vm, act, autoMore = true }: { vm: NsIOrbitVM; act: NsIOrbitActions; autoMore?: boolean }) {
+  const t = useNsText();
+  const searchRef = useRef<HTMLInputElement>(null);
+  const [sheetRow, setSheetRow] = useState<NsConvRow | null>(null);
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [shortcut, setShortcut] = useState("⌘K");
+  useEffect(() => { if (!/Mac|iPhone|iPad/u.test(navigator.platform)) setShortcut("Ctrl K"); }, []);
+
+  // 「/」= 会話を検索（设计稿 kbd）；输入框里不接管。
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || el?.closest("input, textarea, [contenteditable]")) return;
+      e.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, []);
+
+  // 新的一轮出现 / 回答出来时滚到最后（对标 ChatGPT / Claude：停在最新一轮）。
+  const lastKey = vm.turns.length ? `${vm.turns.length}:${vm.turns[vm.turns.length - 1]!.who === "ai" ? (vm.turns[vm.turns.length - 1] as { parts: NsPart[] }).parts.length : 0}` : "";
+  const thread = useRef<HTMLDivElement>(null);
+  const mThread = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!lastKey) return;
+    const el = (window.matchMedia("(min-width: 1024px)").matches ? thread : mThread).current;
+    const last = el?.lastElementChild;
+    if (last instanceof HTMLElement) last.scrollIntoView({ block: "end" });
+  }, [lastKey]);
+
+  const c = act.composer;
+  const context = act.context ? (
+    <div className="note2 ns-ctx" role="group" aria-label={t(IO_TX.pageContext)}>
+      <span className={`sw${act.context.on ? " on" : ""}`} role="switch" aria-checked={act.context.on} aria-label={t(IO_TX.pageContext)} tabIndex={0} onClick={act.context.toggle} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act.context!.toggle(); } }}><i /></span>
+      <span>{t(act.context.text)}</span>
+      {act.context.error ? <span className="ns-bad" role="alert">{t(act.context.error)}</span> : null}
+    </div>
+  ) : null;
+  const composerD = (ph: NsText) => <>{c.chips}<Composer c={c} t={t} placeholder={ph} /><div className="note2"><I n="lock" />{t(IO_TX.privacy)}</div>{context}</>;
+  const usage = vm.usage;
+
+  const header = (
+    <div className="phd">
+      <div className="r1"><h2>iOrbit</h2><span className="sp" /></div>
+      <div className="r2">{usage ? <div className="hm"><b className="num">{usage.used}</b><span className="u">{t(IO_TX.timesMonth)}</span><span className="pill flat">{t(IO_TX.leftMonth, { n: usage.left })}</span></div> : null}
+        <div className="ctx"><span className="lb">{t(IO_TX.latest)}</span><span>{vm.latest ? t(IO_TX.latestLine, { stamp: vm.latest.stamp, title: vm.latest.title }) : t(IO_TX.noConv)}</span></div></div>
+    </div>
+  );
+  const cvt = vm.inChat && vm.chat ? <div className="cvt"><b>{vm.chat.title}</b>{vm.chat.sub ? <span>{t(vm.chat.sub)}</span> : null}</div> : <div className="cvt"><b>{t(IO_TX.newChat)}</b><span>{t(IO_TX.subtitle)}</span></div>;
+  const greet = vm.name ? t(IO_TX.greetName, { name: vm.name }) : t(IO_TX.greet);
+  const homeMain = (
+    <div className="card io home">
+      <div className="hello"><h3>{greet}</h3><p>{t(IO_TX.intro)}</p></div>
+      <div className="cbot top">{composerD(IO_TX.placeholder)}</div>
+      <div className="sugs">{IO_SUGGESTIONS.map((s) => <span key={s.icon} className="sug" {...go(() => act.suggest(t(s.q)), c.disabled)}><I n={s.icon} />{t(s.label)}</span>)}</div>
+      <div className="can"><div className="cl">{t(IO_TX.can)}</div><div className="cg">{CAN.map(([icon, label, detail]) => <div key={icon} className="ci"><span className="nic s"><I n={icon} /></span><div><b>{t(label)}</b><span>{t(detail)}</span></div></div>)}</div></div>
+    </div>
+  );
+  const earlier = vm.earlier ? <div className="morex ns-earlier"><Btn b={vm.earlier} t={t} /></div> : null;
+  const chatMain = (
+    <div className="card io" data-orbit-iorbit-thread>
+      <div className="thr2" ref={thread}>{earlier}{vm.turns.map((turn) => <Turn key={turn.key} turn={turn} t={t} />)}</div>
+      <div className="cbot ns-cbot">{composerD(IO_TX.placeholderMore)}</div>
+    </div>
+  );
+  const toast = (cls: string) => (act.toast ? <div className={`tst ${cls} ns-fixed`} role={act.toast.tone === "bad" ? "alert" : "status"}><I n={act.toast.tone === "bad" ? "x" : "check"} /><span>{t(act.toast.text)}</span>{act.toast.undo ? <span className="ta2" {...go(act.toast.undo)}>{t(IO_TX.undo)}</span> : null}</div> : null);
+
+  const desktop = <>
+    {header}
+    <div className="ptabs">{cvt}<span className="sp" /><div className="tb"><span className="kbh"><kbd>{shortcut}</kbd>{t(IO_TX.anywhere)}</span><span className="btn3" {...go(act.newChat)}><I n="plus" />{t(IO_TX.newChat)}</span></div></div>
+    <div className="grid">
+      <div className="col">{vm.inChat ? chatMain : homeMain}</div>
+      <div className="col"><ConvCard vm={vm} act={act} t={t} searchRef={searchRef} /></div>
+    </div>
+    {toast("")}
+  </>;
+
+  // ——— 手机 ———
+  const nav = vm.inChat && vm.chat
+    ? <div className="mw-nav"><div className="t"><b>{vm.chat.title}</b>{vm.chat.sub ? <span>{t(vm.chat.sub)}</span> : null}</div><span className="ib3" aria-label={t(IO_TX.list)} {...go(() => act.setMobileList(true))}><I n="list" /></span><span className="ib3" aria-label={t(IO_TX.newChat)} {...go(act.newChat)}><I n="plus" /></span></div>
+    : <div className="mw-nav"><div className="t"><b>{t(IO_TX.newChat)}</b><span>{t(IO_TX.subtitle)}</span></div><span className="ib3" aria-label={t(IO_TX.list)} {...go(() => act.setMobileList(true))}><I n="list" /></span></div>;
+  const allRows = vm.groups.flatMap((g) => g.rows.map((row) => ({ g: g.key, row })));
+  const recent = allRows.filter((x) => x.g === "pinned" || x.g === "today");
+  const homeRows = recent.length ? recent : allRows.slice(0, 3);
+  const mobileHome = <>
+    <div className="mw-top"><h2>iOrbit</h2></div>
+    {nav}
+    {usage ? <div className="card mw-hero">
+      <span className="l"><I n="sparkle" />{t(IO_TX.monthChats)}</span>
+      <div className="v"><b>{usage.used}<small>{t(IO_TX.timesU)}</small></b><span className="d"><span className="pill flat">{t(IO_TX.leftN, { n: usage.left })}</span></span></div>
+      <span className="mw-pb w mw-meter lv1" style={{ ["--p" as string]: `${usage.pct}%` }}><i /></span>
+    </div> : null}
+    <div className="card mw-stack">
+      <div className="mw-hello"><b>{greet}</b><span>{t(IO_TX.intro)}</span></div>
+      {c.chips}
+      <Composer c={c} t={t} placeholder={IO_TX.placeholder} mobile />
+      {context}
+      <div>{IO_SUGGESTIONS.map((s) => <div key={s.icon} className="mw-q" {...go(() => act.suggest(t(s.q)), c.disabled)}><span className="qi"><I n={s.icon} /></span><span>{t(s.label)}</span><I n="right" /></div>)}</div>
+    </div>
+    <div className="card"><div className="ch"><b>{t(IO_TX.can)}</b><span className="sp" /></div>
+      <div className="mw-tiles c2">{CAN.map(([icon, label, detail]) => <div key={icon}><span className="ai"><I n={icon} /></span><b>{t(label)}</b><span>{t(detail)}</span></div>)}</div></div>
+    <div className="card mw-list"><div className="ch"><b>{t(IO_TX.conv)}</b><span className="sp" />{vm.noConversations ? null : <a {...go(() => act.setMobileList(true))}>{t(IO_TX.all)}<I n="right" /></a>}</div>
+      {vm.noConversations ? <div className="mw-empty"><span className="mw-ic"><I n="sparkle" /></span><b>{t(IO_TX.noConv)}</b><span>{t(IO_TX.noConvAbove)}</span></div>
+        : homeRows.map(({ g, row }) => <MobileRow key={row.id} row={row} act={act} t={t} groupKey={g} onMenu={setSheetRow} hl={false} />)}
+    </div>
+  </>;
+  const mobileChat = <>
+    <div className="mw-top"><h2>iOrbit</h2></div>
+    {nav}
+    <div className="card io" data-orbit-iorbit-thread><div className="thr2" ref={mThread}>{earlier}{vm.turns.map((turn) => <Turn key={turn.key} turn={turn} t={t} m />)}</div></div>
+  </>;
+  const mobileList = <>
+    <div className="mw-nav"><span className="bk" {...go(() => act.setMobileList(false))}><I n="left" />{t(IO_TX.back)}</span><div className="t"><b>{t(IO_TX.conv)}</b></div><span className="btn3" {...go(act.newChat)}><I n="plus" />{t(IO_TX.newShort)}</span></div>
+    <div className="mw-tool"><SearchBox cls="lsrch" wrapText value={act.search} placeholder={t(IO_TX.search)} onChange={act.setSearch} /></div>
+    <div className="card mw-list">
+      {vm.listState === "error" ? <div className="mw-p s ns-bad" role="alert">{t(IO_TX.readFailed)} <span className="btn3 xs" {...go(act.retryList)}>{t(IO_TX.retry)}</span></div> : null}
+      {vm.listState === "ready" && !vm.groups.length ? <div className="mw-empty"><span className="mw-ic"><I n="sparkle" /></span><b>{t(act.search ? IO_TX.noMatch : IO_TX.noConv)}</b>{act.search ? null : <span>{t(IO_TX.noConvAbove)}</span>}</div> : null}
+      {allRows.map(({ g, row }) => (renamingId === row.id && act.menu ? <div key={row.id} className="mw-mi cur"><RenameInput row={row} menu={act.menu} cls="" onDone={() => setRenamingId(null)} /></div> : <MobileRow key={row.id} row={row} act={act} t={t} groupKey={g} onMenu={setSheetRow} />))}
+      {vm.hasMore || vm.loadingMore ? (autoMore ? <MoreSentinel onMore={act.more} /> : <div className="mw-sk"><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>) : null}
+    </div>
+  </>;
+  const sheet = sheetRow && act.menu ? <RowSheet row={sheetRow} menu={act.menu} t={t} onClose={() => setSheetRow(null)} onRename={() => { setRenamingId(sheetRow.id); act.setMobileList(true); }} /> : null;
+  const dock = vm.inChat && !act.mobileList ? <div className="mw-dock">{c.chips}<Composer c={c} t={t} placeholder={IO_TX.placeholderMore} mobile />{context}</div> : null;
+  const mobile = act.mobileList ? mobileList : vm.inChat ? mobileChat : mobileHome;
+  return (
+    <>
+      <NsShell active="sparkle" rootClass="ns-x-mwi" mainStyle={{ ["--rcol" as string]: "340px" }} main={desktop} mobile={mobile} mobileTop={!act.mobileList}
+        mobileOverlay={<>{dock}{sheet}{toast("mw-tst")}</>} />
+      {act.dialogs}
+    </>
+  );
+}

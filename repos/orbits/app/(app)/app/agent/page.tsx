@@ -19,6 +19,12 @@ import { redirect } from "next/navigation";
 import { IOrbit2026 } from "./iorbit-2026/IOrbit2026";
 import { agentV1EntryEnabled } from "../../../../features/agent-v1/entry/mode";
 import { loadAppProfileRouteViewModel } from "../profile/compose-app-profile-from-previously-approved-mock-first-capabilities/profile-route-view-model";
+import { NsIOrbit } from "../orbit-ns/iorbit/NsIOrbit";
+import { NsIOrbitCardGallery } from "../orbit-ns/iorbit/NsIOrbitCardGallery";
+import { nsDesignFixtureOn, nsEnabledPages, nsKeepsOld } from "../orbit-ns/ns-routes";
+import type { NsIOrbitFixtureVariant } from "../../../../shared/mock/ns-design/iorbit";
+
+const NS_VARIANTS: readonly NsIOrbitFixtureVariant[] = ["chat", "home", "fresh", "list"];
 
 export type AppAgentSearchParams = {
   /** 历史会话深链（由 iOrbit 壳在客户端读取）。 */
@@ -30,6 +36,8 @@ export type AppAgentSearchParams = {
   plan?: string | string[];
   q?: string | string[];
   reveal?: string | string[];
+  /** 新风格演示数据（ORBIT_REDESIGN_MOCK=ns-agent，非生产）：chat | home | fresh | list | cards。 */
+  nsfx?: string | string[];
 };
 
 function firstSearchParam(
@@ -62,6 +70,15 @@ export default async function AppAgentPage({
   const actorId = actor.id;
 
   const resolvedSearchParams = await searchParams;
+  // 2026-11-30 新风格 P6（sprints/NS-new-style/WEB-1TO1-PLAN.md §10）：ORBIT_NS 含 agent 时 iOrbit 一级页走新页面（不挂旧全局样式
+  // OrbitReferenceStyles）。本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-agent，非生产），`?nsfx=chat|home|fresh|list|cards` 选画板。
+  const ns = nsEnabledPages().includes("agent") && !nsKeepsOld("agent", resolvedSearchParams ?? {});
+  if (ns && nsDesignFixtureOn("agent")) {
+    const fx = firstSearchParam(resolvedSearchParams, "nsfx");
+    if (fx === "cards") return <NsIOrbitCardGallery />;
+    const variant = NS_VARIANTS.find((v) => v === fx) ?? "chat";
+    return <NsIOrbit fixture={variant} />;
+  }
   // The live iOrbit 2026 screen greets by name and reads nothing else from the server
   // (not the whole home model — events, recommendations, readiness).
   const profileModel = await loadAppProfileRouteViewModel(
@@ -73,6 +90,8 @@ export default async function AppAgentPage({
   const accountName = profileModel.state === "success"
     ? profileModel.profile.profile.displayName?.trim() || null
     : null;
+
+  if (ns) return <NsIOrbit accountName={accountName} agentV1={agentV1EntryEnabled()} initialHistoryOpen={firstSearchParam(resolvedSearchParams, "history") === "1"} />;
 
   return (
     <>
