@@ -1,0 +1,206 @@
+{
+ "_note": "NS 人物ページ（contact-mobile.html，二级整页）。App 状态栏 47（16e）比画板 44 多 3：页面区 app = design + 3。顶栏固定（NsStackScreen）：滚动后 App 顶栏（状态栏 + 8 + .mw-nav 44，到 y 99，下沿细线）不在比较区内，区从 App 100 起，design = 97 + 滚动量。画板 1 长 1519：首屏 + y 430 + y 678（App 内容高 1522，滚到底）。画板 5 底部面板贴画框底（y 494，高 350），App 贴屏幕底同位；面板上方页面区 design 44..491 ↔ app 47..494。画板 6 Toast 离画框底 90（App 同，离屏幕底 90），App 滚到底（y 195）让 Toast 背后内容与画板同位。开发包从 Metro 拉 11 MB 字体，等 20 s。",
+ "attribution": "contact-attribution.json",
+ "views": [
+  {
+   "id": "c-use",
+   "design": "contact-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/contact?board=1",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      753
+     ],
+     "app": [
+      47,
+      753
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "c-use-mid",
+   "design": "contact-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/contact?board=1&y=430",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      527,
+      700
+     ],
+     "app": [
+      100,
+      700
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "c-use-end",
+   "design": "contact-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/contact?board=1&y=678",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      775,
+      744
+     ],
+     "app": [
+      100,
+      744
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "c-noplan",
+   "design": "contact-mobile.html",
+   "board": "b2",
+   "path": "/showcase/ns/contact?board=2",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      753
+     ],
+     "app": [
+      47,
+      753
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "c-thin",
+   "design": "contact-mobile.html",
+   "board": "b3",
+   "path": "/showcase/ns/contact?board=3",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      753
+     ],
+     "app": [
+      47,
+      753
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "c-fit",
+   "design": "contact-mobile.html",
+   "board": "b4",
+   "path": "/showcase/ns/contact?board=4",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      753
+     ],
+     "app": [
+      47,
+      753
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "c-menu",
+   "design": "contact-mobile.html",
+   "board": "b5",
+   "path": "/showcase/ns/contact?board=5",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      447
+     ],
+     "app": [
+      47,
+      447
+     ]
+    },
+    {
+     "name": "sheet",
+     "design": [
+      494,
+      350
+     ],
+     "app": [
+      494,
+      350
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "c-copied",
+   "design": "contact-mobile.html",
+   "board": "b6",
+   "path": "/showcase/ns/contact?board=6&y=195",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      292,
+      744
+     ],
+     "app": [
+      100,
+      744
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "c-loading",
+   "design": "contact-mobile.html",
+   "board": "b7",
+   "path": "/showcase/ns/contact?board=7",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      680
+     ],
+     "app": [
+      47,
+      680
+     ]
+    }
+   ],
+   "designSnap": true
+  }
+ ]
+}

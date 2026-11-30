@@ -33,7 +33,7 @@ const expectedRoutes: readonly ExpectedRoute[] = [
   { route: "/agent", consumer: "LegacyTaskRedirect → /task?seg=todo&section=decisions", kind: "redirect" },
   { route: "/contacts", consumer: "NetworkScreen", kind: "screen" },
   { route: "/contacts/list", consumer: "Redirect", kind: "alias" },
-  { route: "/contacts/[id]", consumer: "NetworkContactScreen", kind: "screen" },
+  { route: "/contacts/[id]", consumer: "NsContactScreen", kind: "screen" },
   { route: "/contacts/new", consumer: "AddContactScreen", kind: "screen" },
   // R11b 人脈分析: the page, its drill-down list and the old graph link (→ 構造).
   { route: "/contacts/dashboard", consumer: "NetworkAnalysisScreen", kind: "screen" },
@@ -271,6 +271,7 @@ const integratedFeatureRoutes = [
   "/showcase/ns/events",
   "/showcase/ns/task",
   "/showcase/ns/avatar",
+  "/showcase/ns/contact",
   "/profile/tags",
   "/task"
 ] as const;

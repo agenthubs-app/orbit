@@ -108,7 +108,7 @@ test.before(async () => {
     stdin: {
       contents: `import React from "react"; import { createRoot } from "react-dom/client";
         import { NsNetworkScreen } from "./src/ns/pages/network/NsNetworkScreen";
-        import { NetworkContactScreen } from "./src/screens/network/NetworkContactScreen";
+        import { NsContactScreen } from "./src/ns/pages/contact/NsContactScreen";
         import { ContactEditScreen } from "./src/screens/network/ContactEditScreen";
         import { ToastProvider, UiPortalHost } from "./src/components/ui";
         import { OrbitLocaleContext } from "./src/i18n/OrbitLocaleContext";
@@ -120,7 +120,7 @@ test.before(async () => {
           const [screen, setScreen] = React.useState(window.initialFixture?.screen ?? "list");
           window.showScreen = setScreen;
           const id = window.initialFixture?.params?.id ?? "c-ito";
-          return screen === "detail" ? <NetworkContactScreen contactId={id} now={now} /> : screen === "edit" ? <ContactEditScreen contactId={id} now={now} /> : <NsNetworkScreen scopeKey="scope" now={now} />;
+          return screen === "detail" ? <NsContactScreen contactId={id} now={now} /> : screen === "edit" ? <ContactEditScreen contactId={id} now={now} /> : <NsNetworkScreen scopeKey="scope" now={now} />;
         }
         createRoot(document.getElementById("root")).render(<OrbitLocaleContext.Provider value={locale}><UiPortalHost><ToastProvider><Root /></ToastProvider></UiPortalHost></OrbitLocaleContext.Provider>);`,
       resolveDir: process.cwd(), loader: "tsx",
@@ -303,54 +303,52 @@ test("with the server's relationship tiers: the 4-tier bar and legend, and 関�
   assert.deepEqual((await listNames(page)).sort(), ["m0", "m4", "m8"], "コア = every fourth person in the fixture");
 });
 
-test("detail (app.html #29): head card, the type confirm card, why (value line), next step, offering / seeking, interactions, 以前の値", async (t) => {
+// NS（2026-11-30）：人物ページ换成新风格（src/ns/pages/contact，contact-mobile.html）；下面是同一批行为在新页上的测试。
+const timelineIds = (page: Page) => page.locator("[data-testid^='ns-contact-timeline-']").evaluateAll((rows) => rows.map((row) => row.getAttribute("data-testid")!.replace("ns-contact-timeline-", "")).filter((id) => id !== "empty"));
+
+test("person page: head card (name · 会社 · 役職 · やりとり), the plan confirm card, profile, timeline; 当てはまる → decision, then 次の一手 with the why line", async (t) => {
   const page = await open(t, { screen: "detail", params: { id: "c-ito" } });
-  await page.getByTestId("network-contact-head").getByText("伊藤 直子", { exact: true }).waitFor();
-  await page.getByText("関係構築", { exact: true }).waitFor();
-  await page.getByText("金融・投資", { exact: true }).waitFor();
-  await page.getByText("東京", { exact: true }).waitFor();
-  await page.getByTestId("network-fit-card").getByText("プランの「CFO 経験者」に当てはまりそうです", { exact: true }).waitFor();
-  await page.getByText("Led two Series A raises as CFO.", { exact: true }).waitFor();
-  await page.getByText("決算資料のお礼を送る", { exact: true }).waitFor();
-  await page.getByText("力になれること", { exact: true }).waitFor();
-  await page.getByText("資本政策の助言", { exact: true }).waitFor();
-  await page.getByTestId("network-interactions").getByText("DD の資料リストを受領", { exact: true }).waitFor();
-  await page.getByTestId("network-previous-values").getByRole("button", { name: "以前の値" }).click();
-  await page.getByText("経理部長", { exact: true }).waitFor();
-  await page.getByRole("button", { name: "当てはまる" }).click();
-  await page.waitForFunction(() => !document.querySelector("[data-testid='network-fit-card']"));
+  const head = page.getByTestId("ns-contact-head");
+  await head.getByText("伊藤 直子", { exact: true }).waitFor();
+  await head.getByText("株式会社ハルモニア · CFO", { exact: true }).waitFor();
+  assert.match(await head.innerText(), /やりとり\s*1\s*回/u);
+  assert.equal(await head.getByText("共通の知人").count(), 0, "no mutual-acquaintance data → the cell is not drawn");
+  const fit = page.getByTestId("ns-contact-fit");
+  await fit.getByText("「CFO 経験者」に当てはまりますか？", { exact: true }).waitFor();
+  await fit.getByText("プラン「シリーズA」 · 役職が CFO", { exact: true }).waitFor();
+  assert.equal(await page.getByTestId("ns-contact-nudge").count(), 0, "the confirm card takes the reminder's place");
+  const profile = page.getByTestId("ns-contact-profile");
+  await profile.getByText("資本政策の助言", { exact: true }).waitFor();
+  await profile.getByText("製造業 SaaS", { exact: true }).waitFor();
+  await profile.getByText("金融・投資", { exact: true }).waitFor();
+  await profile.getByText("名刺交換 · 2026/10/5", { exact: true }).waitFor();
+  await page.getByTestId("ns-contact-timeline").getByText("DD の資料リストを受領", { exact: true }).waitFor();
+  await page.getByTestId("ns-contact-methods").getByText("ito@example.test", { exact: true }).waitFor();
+  await fit.getByRole("button", { name: "当てはまる" }).click();
+  await page.getByTestId("ns-contact-nudge").waitFor();
   assert.ok((await requests(page)).some((path) => path.startsWith("post:/api/agent/plans/v2/p1/types/cfo/candidates/c-ito/decision") && path.includes("\"decision\":\"accept\"")));
-  // contact-reach R42 SC-01: 「連絡する」 replaces 下書きを作成; the line under it says the e-mail path (eligibility not readable).
-  assert.equal(await page.getByRole("button", { name: "下書きを作成" }).count(), 0);
-  await page.getByTestId("network-reach-email").waitFor();
-  await page.getByTestId("network-reach-path").getByText("メールの下書き · 送信はご自身で", { exact: true }).waitFor();
+  await page.getByTestId("ns-contact-toast").getByText("記録しました", { exact: true }).waitFor();
+  const nudge = page.getByTestId("ns-contact-nudge");
+  await nudge.getByText("次の一手", { exact: true }).waitFor();
+  await nudge.getByText("決算資料のお礼を送る", { exact: true }).waitFor();
+  await nudge.getByText("Led two Series A raises as CFO.", { exact: true }).waitFor();
   assert.ok((await requests(page)).includes("get:/api/relationship-communication/eligibility?contactId=c-ito"), "eligibility is read for a card contact too");
-  await page.getByRole("button", { name: "連絡する" }).click();
-  assert.ok((await navigation(page)).includes("/contacts/reach/c-ito"));
-  assert.equal((await navigation(page)).some((href) => href.includes("prefillIntent")), false, "no hop to the AI screen");
-  // UX K6 / R42 D7: 📅 is in the header and opens a new personal schedule with this person linked.
-  await page.getByRole("button", { name: "予定を追加" }).click();
+  // 連絡する (动作块) 与 下書きを作成 (提醒卡) 都打开写消息 / 邮件草稿页；予定を追加 = 新建个人日程，带上这个人。
+  await page.getByTestId("ns-contact-reach").click();
+  await nudge.getByRole("button", { name: "下書きを作成" }).click();
+  assert.equal((await navigation(page)).filter((href) => href === "/contacts/reach/c-ito").length, 2);
+  await nudge.getByRole("button", { name: "予定を追加" }).click();
   assert.ok((await navigation(page)).includes("/schedule/personal/new?contactId=c-ito"));
+  await page.getByRole("button", { name: "人脈" }).click();
+  assert.ok((await navigation(page)).includes("replace:/contacts"), "‹ 人脈 goes back to the list");
 });
 
-test("R42 SC-01: an invite-linked person gets 連絡する with the message path and 📅 in the header (it had none before)", async (t) => {
-  const page = await open(t, { screen: "detail", params: { id: "c-suzuki" } });
-  await page.getByText("本人が入力 · 相手の更新は自動で反映されます", { exact: true }).waitFor();
-  await page.getByTestId("network-reach-orbit").waitFor();
-  await page.getByTestId("network-reach-path").getByText("メッセージ · 相手は Orbit を利用中", { exact: true }).waitFor();
-  assert.equal(await page.getByRole("button", { name: "メッセージ", exact: true }).count(), 0, "the old head Message button gave way to 連絡する");
-  await page.getByRole("button", { name: "連絡する" }).click();
-  assert.ok((await navigation(page)).includes("/contacts/reach/c-suzuki"));
-  await page.getByRole("button", { name: "予定を追加" }).click();
-  assert.ok((await navigation(page)).includes("/schedule/personal/new?contactId=c-suzuki"));
-  assert.equal((await requests(page)).filter((path) => path.startsWith("post:/api/relationship-communication")).length, 0, "opening the page starts nothing");
-});
-
-test("R42 SC-01: while eligibility is being read the button waits and the path line is a bone", async (t) => {
+test("person page: while eligibility is still being read 連絡する already opens the reach page (it reads the path itself)", async (t) => {
   const page = await open(t, { screen: "detail", params: { id: "c-ito" }, holdEligibility: true });
-  await page.getByTestId("network-reach-loading").waitFor();
-  await page.getByTestId("network-reach-path-loading").waitFor();
-  assert.equal(await page.getByRole("button", { name: "連絡する" }).getAttribute("aria-disabled"), "true");
+  await page.getByTestId("ns-contact-head").waitFor();
+  assert.notEqual(await page.getByTestId("ns-contact-reach").getAttribute("aria-disabled"), "true");
+  await page.getByTestId("ns-contact-reach").click();
+  assert.ok((await navigation(page)).includes("/contacts/reach/c-ito"));
 });
 
 test("R42 SC-04: a meeting notification (/contacts/{id}?appointmentId=) opens the conversation's card; without a conversation the card shows here", async (t) => {
@@ -359,56 +357,53 @@ test("R42 SC-04: a meeting notification (/contacts/{id}?appointmentId=) opens th
   } });
   await withConversation.waitForFunction(() => (window as any).fixture.navigation.includes("replace:/inbox/conv-1?appointmentId=appt-1"));
   const without = await open(t, { screen: "detail", params: { id: "c-ito", appointmentId: "appt-2" } });
-  await without.getByTestId("network-appointment").waitFor();
+  await without.getByTestId("ns-contact-appointment").waitFor();
   assert.ok((await requests(without)).includes("get:/api/appointments/appt-2"));
   assert.equal((await navigation(without)).some((href) => href.startsWith("replace:/inbox/")), false);
 });
 
-test("detail 往来 (UX K3): notes that mention or link this person join the record notes, newest first, and open the note", async (t) => {
-  const page = await open(t, { screen: "detail", params: { id: "c-ito" }, notes: [
-    { id: "note-mention", body: "@伊藤 直子 と決算の打ち合わせ", mentions: [{ contactId: "c-ito", start: 0, end: 6, displayText: "@伊藤 直子" }], contactIds: ["c-ito"], createdAt: "2026-10-12T01:00:00.000Z", updatedAt: "2026-10-12T01:00:00.000Z" },
-    { id: "note-linked", title: "紹介の件", body: "高橋さんを紹介する", manualContactIds: ["c-ito"], contactIds: ["c-ito"], createdAt: "2026-10-01T01:00:00.000Z", updatedAt: "2026-10-01T01:00:00.000Z" },
-    { id: "note-other", body: "別の人のメモ", manualContactIds: ["c-takahashi"], contactIds: ["c-takahashi"], createdAt: "2026-10-13T01:00:00.000Z", updatedAt: "2026-10-13T01:00:00.000Z" },
-  ] });
-  const timeline = page.getByTestId("network-interactions");
-  await timeline.getByText("@伊藤 直子 と決算の打ち合わせ", { exact: true }).waitFor();
-  await timeline.getByText("紹介の件", { exact: true }).waitFor();
-  assert.equal(await timeline.getByText("別の人のメモ").count(), 0, "only notes about this person");
-  const order = await timeline.locator("[data-testid^='network-note-']").evaluateAll((rows) => rows.map((row) => row.getAttribute("data-testid")));
-  assert.deepEqual(order, ["network-note-note-mention", "network-note-note-linked"], "newest first");
-  const texts = await timeline.innerText();
-  assert.ok(texts.indexOf("決算の打ち合わせ") < texts.indexOf("DD の資料リストを受領") && texts.indexOf("DD の資料リストを受領") < texts.indexOf("紹介の件"), "merged with the record's own notes by date");
-  await page.getByTestId("network-note-note-mention").click();
-  assert.ok((await navigation(page)).includes("/notes/note-mention"));
-});
-
-test("detail mail / phone without a value (UX K5): dimmed, and a tap explains how to add one", async (t) => {
+test("person page: メール / 電話 without a value are dimmed and do nothing", async (t) => {
   const page = await open(t, { screen: "detail", params: { id: "c-ito" } });
-  await page.getByTestId("network-contact-head").waitFor();
-  await page.getByRole("button", { name: "電話" }).click();
-  await page.getByText(/電話番号がまだありません/).waitFor();
+  await page.getByTestId("ns-contact-head").waitFor();
+  assert.equal(await page.getByTestId("ns-contact-call").getAttribute("aria-disabled"), "true");
+  assert.notEqual(await page.getByTestId("ns-contact-mail").getAttribute("aria-disabled"), "true");
 });
 
-test("detail of an invite-linked person: 本人入力, their fields with 本人 / 同期停止, connected via, their latest update (b9 #20 / #21)", async (t) => {
+test("person page of an invite-linked person: 本人 source marks (not on a paused field), つながり = invite code, 共有 / 解除 in その他の操作", async (t) => {
   const page = await open(t, { screen: "detail", params: { id: "c-suzuki" } });
-  await page.getByText("本人が入力 · 相手の更新は自動で反映されます", { exact: true }).waitFor();
-  await page.getByTestId("network-invite-fields").getByText("同期停止", { exact: true }).waitFor();
-  await page.getByText("招待コード 7Q2K-8M4P · 10/8", { exact: true }).waitFor();
-  await page.getByText("鈴木 大輔さんがプロフィールを更新しました", { exact: true }).waitFor();
+  const profile = page.getByTestId("ns-contact-profile");
+  await profile.getByText("招待コード 7Q2K-8M4P · 2026/10/8", { exact: true }).waitFor();
+  assert.match(await profile.getByTestId("ns-contact-profile-offering").innerText(), /力になれること\s*本人\s*製造業の現場ネットワーク/u);
+  assert.match(await profile.getByTestId("ns-contact-profile-orgRole").innerText(), /会社 · 役職\s*本人\s*北辰製作所 · DX 推進室 室長/u);
   await page.getByRole("button", { name: "その他の操作" }).click();
-  await page.getByRole("button", { name: "共有する項目" }).waitFor();
-  await page.getByRole("button", { name: "つながりを解除" }).waitFor();
+  const menu = page.getByTestId("ns-contact-menu");
+  await menu.getByText("北辰製作所 · DX 推進室 室長", { exact: true }).waitFor();
+  assert.deepEqual(await menu.getByRole("menuitem").allInnerTexts(), ["編集", "共有する項目", "つながりを解除", "削除"]);
+  await menu.getByRole("menuitem", { name: "編集" }).click();
+  assert.ok((await navigation(page)).includes("/contacts/edit/c-suzuki"));
+  await page.getByTestId("ns-contact-reach").click();
+  assert.ok((await navigation(page)).includes("/contacts/reach/c-suzuki"));
+  assert.equal((await requests(page)).filter((path) => path.startsWith("post:/api/relationship-communication")).length, 0, "opening the page starts nothing");
 });
 
-test("detail offline: the device copy still shows; network-only blocks are hidden, nothing errors", async (t) => {
+test("person page offline: the device copy still shows; network-only blocks are hidden, nothing errors", async (t) => {
   const page = await open(t, { screen: "detail", params: { id: "c-ito" }, status: "stale", online: false });
-  await page.getByTestId("network-contact-head").getByText("伊藤 直子", { exact: true }).waitFor();
-  assert.equal(await page.getByTestId("network-fit-card").count(), 0);
+  await page.getByTestId("ns-contact-head").getByText("伊藤 直子", { exact: true }).waitFor();
+  assert.equal(await page.getByTestId("ns-contact-fit").count(), 0);
   assert.equal(await page.getByText("Led two Series A raises as CFO.", { exact: true }).count(), 0);
-  await page.getByText("決算資料のお礼を送る", { exact: true }).waitFor();
+  await page.getByTestId("ns-contact-nudge").getByText("決算資料のお礼を送る", { exact: true }).waitFor();
 });
 
-test("an exchanged contact shows shared methods from the live read while the cached card still works offline", async (t) => {
+test("loading: skeleton with the four action tiles drawn but not tappable; an unknown id says so", async (t) => {
+  const loading = await open(t, { screen: "detail", params: { id: "c-ito" }, status: "loading", lastSyncedAt: null, contacts: [] });
+  await loading.getByTestId("ns-contact-reach").waitFor();
+  assert.equal(await loading.getByTestId("ns-contact-reach").getAttribute("aria-disabled"), "true");
+  assert.equal(await loading.getByTestId("ns-contact-head").count(), 0);
+  const missing = await open(t, { screen: "detail", params: { id: "c-nobody" } });
+  await missing.getByText("この連絡先は見つかりません", { exact: true }).waitFor();
+});
+
+test("an exchanged contact shows shared methods from the live read (LINE / WeChat copy with a toast) while the cached card still works offline", async (t) => {
   const id = "contact:event-consent:test-peer";
   const path = `/api/contacts/${encodeURIComponent(id)}/shared-contact-methods`;
   const settings = {
@@ -421,28 +416,26 @@ test("an exchanged contact shows shared methods from the live read while the cac
     answers: { [path]: { lineId: "yamada-line", wechatId: "yamada-wechat", email: "yamada@example.test", phone: "03-5555-0142", website: "https://unused.example.test" } },
   };
   const page = await open(t, settings);
-  const methods = page.getByTestId("network-shared-contact-methods");
+  const methods = page.getByTestId("ns-contact-methods");
   await methods.getByText("yamada-line", { exact: true }).waitFor();
-  for (const value of ["yamada-wechat", "yamada@example.test", "03-5555-0142"]) {
-    await methods.getByText(value, { exact: true }).waitFor();
-  }
+  assert.deepEqual(await methods.locator("[data-testid^='ns-contact-methods-']:not([data-testid$='-copy'])").evaluateAll((rows) => rows.map((row) => row.getAttribute("data-testid"))),
+    ["ns-contact-methods-email", "ns-contact-methods-phone", "ns-contact-methods-lineId", "ns-contact-methods-wechatId"]);
   assert.equal(await methods.getByText("https://unused.example.test", { exact: true }).count(), 0);
-  // UR-S9：每行能做的事——LINE・WeChat コピー、メール、電話；复制后底部提示。
-  for (const method of ["lineId", "wechatId", "email", "phone"]) await methods.getByTestId(`contact-method-${method}-action`).waitFor();
-  assert.deepEqual(await Promise.all(["lineId", "wechatId", "email", "phone"].map((method) => methods.getByTestId(`contact-method-${method}-action`).innerText())), ["コピー", "コピー", "メール", "電話"]);
-  assert.match(await methods.innerText(), /^連絡先\nLINE\nyamada-line/u);
   assert.ok((await requests(page)).includes(`resource:${path}`));
+  await methods.getByTestId("ns-contact-methods-lineId-copy").click();
+  await page.getByTestId("ns-contact-toast").getByText("LINE ID をコピーしました", { exact: true }).waitFor();
 
   const offline = await open(t, { ...settings, online: false });
-  await offline.getByTestId("network-contact-head").getByText("山田 花", { exact: true }).waitFor();
-  assert.equal(await offline.getByTestId("network-shared-contact-methods").count(), 0);
+  await offline.getByTestId("ns-contact-head").getByText("山田 花", { exact: true }).waitFor();
+  assert.equal(await offline.getByTestId("ns-contact-methods").count(), 0);
 });
 
-test("delete online: confirm → DELETE → back to the list, gone, with 元に戻す (restore)", async (t) => {
+test("delete online: その他の操作 → 削除 → confirm → DELETE → back to the list, gone, with 元に戻す (restore)", async (t) => {
   const page = await open(t, { screen: "detail", params: { id: "c-ito" } });
-  await page.getByTestId("network-contact-head").waitFor();
+  await page.getByTestId("ns-contact-head").waitFor();
   await page.getByRole("button", { name: "その他の操作" }).click();
-  await page.getByRole("button", { name: "削除" }).click();
+  assert.deepEqual(await page.getByTestId("ns-contact-menu").getByRole("menuitem").allInnerTexts(), ["編集", "削除"], "共有 / 解除 only for invite-linked people");
+  await page.getByRole("menuitem", { name: "削除" }).click();
   await page.getByText("伊藤 直子さんを削除しますか？", { exact: true }).waitFor();
   await page.getByText(/^やりとり \d+件・メモ \d+件は消えません。削除したあとも「元に戻す」で取り消せます。$/u).waitFor();
   await page.getByRole("button", { name: "削除する" }).click();
@@ -459,9 +452,9 @@ test("delete online: confirm → DELETE → back to the list, gone, with 元に�
 
 test("delete offline goes to the sync outbox (LF12): hidden now, sent by the next sync round, 元に戻す drops it", async (t) => {
   const page = await open(t, { screen: "detail", params: { id: "c-ishikawa" }, online: false });
-  await page.getByTestId("network-contact-head").waitFor();
+  await page.getByTestId("ns-contact-head").waitFor();
   await page.getByRole("button", { name: "その他の操作" }).click();
-  await page.getByRole("button", { name: "削除" }).click();
+  await page.getByRole("menuitem", { name: "削除" }).click();
   await page.getByRole("button", { name: "削除する" }).click();
   await page.waitForFunction(() => (window as any).fixture.navigation.includes("/contacts"));
   assert.deepEqual(await page.evaluate(() => (window as any).fixture.outbox.map((item: { contactId: string }) => item.contactId)), ["c-ishikawa"]);
@@ -506,8 +499,7 @@ test("edit (b5 #42 / #43): fields → PATCH …/fields, industry / level / stage
 
 test("記一笔交流 (contact-log ⑤): ＋ opens the bottom sheet; chips in the board's group order; save → PATCH memo with channel / topics; the new entry is on top", async (t) => {
   const page = await open(t, { screen: "detail", params: { id: "c-ito" } });
-  const timeline = page.getByTestId("network-interactions");
-  await timeline.getByRole("button", { name: "＋ やりとりを記録" }).click();
+  await page.getByTestId("ns-contact-log").click();
   const sheet = page.getByTestId("contact-log-sheet");
   await sheet.getByText("やりとりを記録 · 伊藤 直子", { exact: true }).waitFor();
   assert.equal(await sheet.getByRole("tab", { name: "対面" }).getAttribute("aria-selected"), "true", "面谈 by default");
@@ -534,8 +526,8 @@ test("記一笔交流 (contact-log ⑤): ＋ opens the bottom sheet; chips in th
     body: "話したこと：資本政策の助言、AI 活用\n来月紹介してくれる", authorLabel: "我", occurredAt: await page.evaluate(() => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10)), kind: "memo", channel: "event", topics: ["資本政策の助言", "AI 活用"],
   } });
   assert.ok((await requests(page)).includes("get:/api/contacts/memo-event-options"), "event options read only after choosing イベントで");
-  await page.getByText("記録しました", { exact: true }).waitFor();
-  const first = timeline.locator("[data-testid^='network-timeline-']").first();
+  await page.getByTestId("ns-contact-toast").getByText("記録しました", { exact: true }).waitFor();
+  const first = page.getByTestId("ns-contact-timeline").locator("[data-testid^='ns-contact-timeline-']").first();
   assert.match(await first.innerText(), /イベントで[\s\S]*話したこと：資本政策の助言、AI 活用[\s\S]*来月紹介してくれる/);
 });
 
@@ -543,7 +535,7 @@ test("記一笔交流: the day's events are offered under イベントで and th
   const page = await open(t, { screen: "detail", params: { id: "c-ito" } });
   const today = await page.evaluate(() => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10));
   await page.evaluate((day) => { (window as any).fixture.eventOptions = [{ eventId: "event:e1", title: "日中創業交流会", startsAt: `${day}T03:00:00.000Z` }, { eventId: "event:old", title: "先週の会", startsAt: "2026-01-01T03:00:00.000Z" }]; }, today);
-  await page.getByTestId("network-interactions").getByRole("button", { name: "＋ やりとりを記録" }).click();
+  await page.getByTestId("ns-contact-log").click();
   const sheet = page.getByTestId("contact-log-sheet");
   assert.equal(await sheet.getByTestId("contact-log-events").count(), 0, "not read before イベントで");
   await sheet.getByRole("tab", { name: "イベントで" }).click();
@@ -568,15 +560,15 @@ test("記一笔交流: card / system entries carry a grey source tag; with no ch
         { noteId: "note:live-contact-detail-update:m1", body: "話したこと：資金調達", origin: "user", channel: "call", occurredAt: "2026-09-30", createdAt: "2026-10-03T00:00:00.000Z" },
       ] } } },
   ] });
-  const timeline = page.getByTestId("network-interactions");
-  await timeline.getByTestId("network-timeline-card").getByText(/名刺読み取り/).waitFor();
-  await timeline.getByTestId("network-timeline-system").first().getByText(/システム/).waitFor();
-  const order = await timeline.locator("[data-testid^='network-timeline-']").evaluateAll((rows) => rows.map((row) => row.getAttribute("data-testid")));
-  assert.deepEqual(order, ["network-timeline-system", "network-timeline-card", "network-timeline-user", "network-timeline-system"], "by the day it happened: the call (9/30) comes after the card (10/1); the generated background (9/29) stays even though the last interaction is now the call");
+  const timeline = page.getByTestId("ns-contact-timeline");
+  await timeline.getByTestId("ns-contact-timeline-note:business-card-notes:c-legacy").getByText("名刺読み取り", { exact: true }).waitFor();
+  await timeline.getByTestId("ns-contact-timeline-note:relationship-evidence:c-legacy:e1").getByText("システム", { exact: true }).waitFor();
+  assert.deepEqual(await timelineIds(page), ["note:relationship-evidence:c-legacy:e1", "note:business-card-notes:c-legacy", "note:live-contact-detail-update:m1", "system:generated"],
+    "by the day it happened: the call (9/30) comes after the card (10/1); the generated background (9/29) stays even though the last interaction is now the call");
   assert.equal(await timeline.getByText("話したこと：資金調達").count(), 1, "the last interaction that is the call itself is not listed twice");
   await timeline.getByText(/連絡先から生成した背景情報です。/).waitFor();
-  assert.match(await timeline.getByTestId("network-timeline-user").innerText(), /電話/);
-  await timeline.getByRole("button", { name: "＋ やりとりを記録" }).click();
+  assert.match(await timeline.getByTestId("ns-contact-timeline-note:live-contact-detail-update:m1").innerText(), /電話/);
+  await page.getByTestId("ns-contact-log").click();
   const sheet = page.getByTestId("contact-log-sheet");
   await sheet.getByTestId("contact-log-empty").getByText("あなたと相手のプロフィールに、業界・リソース・話題がまだありません。", { exact: true }).waitFor();
   assert.equal(await sheet.getByRole("button", { name: "保存" }).getAttribute("aria-disabled"), "true");
@@ -588,8 +580,7 @@ test("記一笔交流: card / system entries carry a grey source tag; with no ch
 
 test("記一笔交流: no interactions yet — the entry sits in the empty state", async (t) => {
   const page = await open(t, { screen: "detail", params: { id: "c-suzuki" } });
-  const timeline = page.getByTestId("network-interactions");
-  await timeline.getByText("まだやりとりの記録はありません", { exact: true }).waitFor();
-  await timeline.getByRole("button", { name: "＋ やりとりを記録" }).click();
+  await page.getByTestId("ns-contact-timeline-empty").getByText("まだやりとりの記録はありません", { exact: true }).waitFor();
+  await page.getByTestId("ns-contact-log").click();
   await page.getByTestId("contact-log-sheet").waitFor();
 });
