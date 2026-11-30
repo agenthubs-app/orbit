@@ -151,7 +151,7 @@ const expectedRoutes: readonly ExpectedRoute[] = [
   { route: "/home/events", consumer: "HomeScreen (events)", kind: "screen" },
   { route: "/dashboard", consumer: "DashboardRedirect → /home", kind: "redirect" },
   { route: "/", consumer: "IndexRoute → resolveInitialRouteHref", kind: "redirect" },
-  { route: "/home", consumer: "HomeWidgetsScreen", kind: "screen" },
+  { route: "/home", consumer: "NsHomeScreen", kind: "screen" },
   {
     route: "/account/mobile-google",
     consumer: "MobileGoogleRoute → /account/login",
@@ -267,6 +267,7 @@ const integratedFeatureRoutes = [
   "/showcase/icons",
   // NS-app 像素门禁：新风格页面用画板示例数据渲染（开发包和 TestFlight）。
   "/showcase/ns/network",
+  "/showcase/ns/home",
   "/profile/tags",
   "/task"
 ] as const;

@@ -1,0 +1,117 @@
+// ホーム 一级页（NS 新风格）。设计稿：new-style/ja-web-mobile_2026-11-30/home-mobile.html
+// 画板 1 使用中 / 3 活動当日 受付前 / 4 受付後 / 5 新用户 / 6 プランなし（画板 2 = 提醒卡三种，见 NsHomeNudgeBoard）。
+// 顺序（设计稿）：问候 → 第 2 位横条（会場モード / はじめの 2 ステップ）→ 小数字 2×2 → 今日やること → 活动横滑 → iOrbit 提醒卡
+// → あなたの紹介カード → 人脈を増やす。App 顶栏固定见 app-diff-mobile.html 画板 9（NsTabScreen）。
+// 只负责画；数据由 NsHomeScreen 从原来的首页数据源接进来。没有数据的块不画（见 NsHomeScreen 顶部注释的缺口清单）。
+import { RefreshControl, StyleSheet } from "react-native";
+
+import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
+import type { NsIllKind, NsTagTone } from "../../components";
+import {
+  NsAddRaised, NsEventStrip, NsInlineEmpty, NsListCard, NsLiveBar, NsMiniStats, NsNudgeCard, NsPageSub, NsPaperCard, NsPaperNote, NsProgress, NsSection, NsSmallButton, NsTodoRow,
+  type NsEventCardData, type NsMiniStat, type NsNudgeData, type NsPaperCardData,
+} from "../../home-components";
+import { NsTabScreen, type NsShellProps } from "../../NsTabScreen";
+import { createNsStyles } from "../../theme";
+
+export interface NsHomeTodoItem {
+  key: string;
+  title: string;
+  tag?: { label: string; tone: NsTagTone } | undefined;
+  memo?: string | undefined;
+  /** 「今日」/「11/20」 */
+  due: string;
+  overdue: boolean;
+}
+
+export interface NsHomeViewProps {
+  shell: NsShellProps;
+  greeting: string;
+  /** 「11月29日（土）· 佐藤 健一さん」 */
+  sub: string;
+  /** 活动当天：会場モード横条（pre = 受付前）。 */
+  venue: { pre: boolean; cover: string | null; sub: string } | null;
+  /** はじめの 2 ステップ（done = 0 / 1）；null = 不显示。 */
+  guide: { done: number } | null;
+  kpis: readonly NsMiniStat[];
+  /** 今日やること：rows 为空时画空状态（hasContacts = false 时带「名刺をスキャン」）。 */
+  todo: { count: number; rows: readonly NsHomeTodoItem[] };
+  hasContacts: boolean;
+  /** false = 今日やること还没读到（不画这张卡，免得先画空状态）。 */
+  showTodo?: boolean;
+  events: { past: boolean; total: number; items: readonly NsEventCardData[] } | null;
+  nudge: NsNudgeData | null;
+  /** 还有下一条提案（画「別の話題」）。 */
+  moreNudges: boolean;
+  card: { score: number; paper: NsPaperCardData; missing: string | null } | null;
+  onVenue: () => void;
+  onGuide: () => void;
+  onCloseGuide: () => void;
+  onTodo: (key: string) => void;
+  onTodoAll: () => void;
+  onScan: () => void;
+  onEvent: (id: string) => void;
+  onEventsAll: () => void;
+  onNudgeOther: () => void;
+  onNudgePrimary: () => void;
+  onNudgeOpen?: (() => void) | undefined;
+  onCardEdit: () => void;
+  onCardMissing: () => void;
+  onAdd: (kind: NsIllKind) => void;
+  onRefresh?: (() => void) | undefined;
+  refreshing?: boolean;
+  /** showcase 门禁页：自己画标签栏（不在一级页路由上）。 */
+  ownTabBar?: boolean;
+  initialOffset?: number;
+}
+
+export function NsHomeView(p: NsHomeViewProps) {
+  const { c } = useStyles();
+  const { t } = useOrbitLocale();
+  return (
+    <NsTabScreen testID="ns-home" tab="home" title={p.greeting} shell={p.shell} ownTabBar={p.ownTabBar ?? false} {...(p.initialOffset ? { initialOffset: p.initialOffset } : {})}
+      {...(p.onRefresh ? { refreshControl: <RefreshControl refreshing={p.refreshing ?? false} onRefresh={p.onRefresh} tintColor={c.ink2} /> } : {})}>
+      <NsPageSub text={p.sub} />
+      {p.venue ? <NsLiveBar testID="ns-home-venue" lead={{ kind: "cover", uri: p.venue.cover }} title={t(p.venue.pre ? "home.ns.venuePre" : "home.ns.venue")} sub={p.venue.sub} onPress={p.onVenue} /> : null}
+      {p.guide ? <NsLiveBar testID="ns-home-guide" lead={{ kind: "icon", icon: "flag" }} title={t("home.ns.guideTitle")} sub={t("home.ns.guideSub", { n: p.guide.done })}
+        onPress={p.onGuide} onClose={p.onCloseGuide} closeLabel={t("home.ns.close")} /> : null}
+      {p.kpis.length ? <NsMiniStats items={p.kpis} /> : null}
+      {p.showTodo === false ? null : p.todo.rows.length ? (
+        <NsListCard testID="ns-home-todo" title={t("home.ns.todoTitle")} count={p.todo.count} allLabel={t("home.ns.all")} onAll={p.onTodoAll}>
+          {p.todo.rows.map((r) => <NsTodoRow key={r.key} testID={`ns-home-todo-${r.key}`} title={r.title} tag={r.tag} memo={r.memo} due={r.due} overdueLabel={r.overdue ? t("home.ns.overdue") : undefined} onPress={() => p.onTodo(r.key)} />)}
+        </NsListCard>
+      ) : (
+        <NsListCard testID="ns-home-todo" title={t("home.ns.todoTitle")}>
+          <NsInlineEmpty text={t(p.hasContacts ? "home.ns.todoEmpty" : "home.ns.todoEmptyNoContacts")}
+            action={p.hasContacts ? undefined : <NsSmallButton testID="ns-home-scan" primary icon="scan" label={t("home.ns.scanCard")} onPress={p.onScan} />} />
+        </NsListCard>
+      )}
+      {p.events && p.events.items.length ? (
+        <>
+          <NsSection testID="ns-home-events" title={t(p.events.past ? "home.ns.eventsPast" : "home.ns.eventsUpcoming")} note={t("home.ns.count", { n: p.events.total })} allLabel={t("home.ns.all")} onAll={p.onEventsAll} />
+          <NsEventStrip items={p.events.items} onOpen={p.onEvent} />
+        </>
+      ) : null}
+      {p.nudge ? <NsNudgeCard testID="ns-home-nudge" data={p.nudge} sourceLabel={t("home.ns.source")} otherLabel={t("home.ns.otherTopic")}
+        onOther={p.moreNudges ? p.onNudgeOther : undefined} onPrimary={p.onNudgePrimary} onOpen={p.onNudgeOpen} /> : null}
+      {p.card ? (
+        <>
+          <NsSection x title={t("home.ns.cardTitle")}>
+            <NsProgress percent={p.card.score} />
+            <NsSmallButton testID="ns-home-card-edit" icon="pen" label={t("home.ns.edit")} onPress={p.onCardEdit} />
+          </NsSection>
+          <NsPaperCard data={p.card.paper} label={t("home.ns.cardTitle")} onPress={p.onCardEdit} />
+          {p.card.missing ? <NsPaperNote text={p.card.missing} actionLabel={t("home.ns.add")} onAction={p.onCardMissing} /> : null}
+        </>
+      ) : null}
+      <NsSection title={t("home.ns.grow")} />
+      <NsAddRaised items={[
+        { kind: "meishi", label: t("network.ns.addScan"), sub: t("home.ns.addScanSub"), onPress: () => p.onAdd("meishi"), testID: "ns-home-add-scan" },
+        { kind: "memo", label: t("network.ns.addLog"), sub: t("home.ns.addLogSub"), onPress: () => p.onAdd("memo"), testID: "ns-home-add-log" },
+        { kind: "qr", label: t("network.ns.addQr"), sub: t("home.ns.addQrSub"), onPress: () => p.onAdd("qr"), testID: "ns-home-add-qr" },
+      ]} />
+    </NsTabScreen>
+  );
+}
+
+const useStyles = createNsStyles(() => StyleSheet.create({}));

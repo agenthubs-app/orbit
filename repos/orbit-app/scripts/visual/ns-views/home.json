@@ -1,0 +1,248 @@
+{
+ "_note": "NS ホーム（home-mobile.html）。App 状态栏 47（16e）比画板 44 多 3：页面区 app = design + 3。长页（画板 1650 高）按首屏 + 两段滚动后分区比；滚动后 App 的固定顶栏（壳层 + 页名，到 y 149）不在比较区内：区 = 顶栏下沿的细线之下（App 150）到标签栏上沿，design = 147 + 滚动量。标签栏：画板 y 1574.2，App 844 − 42 − 62 = 740。画板 2 没有壳层 / 标签栏，只画提醒卡。开发包从 Metro 拉 11 MB 字体，等 20 s。 画板 y 带小数（b1 = 340.5），设计截图整体低约 1pt：每项 designSnap = 先把画板挪到整数 y 再截（ns-gate.mjs）。",
+ "attribution": "home-attribution.json",
+ "views": [
+  {
+   "id": "home-use",
+   "design": "home-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/home?board=1",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "home-use-mid",
+   "design": "home-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/home?board=1&y=500",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      647,
+      587
+     ],
+     "app": [
+      150,
+      587
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "home-use-end",
+   "design": "home-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/home?board=1&y=830",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      977,
+      587
+     ],
+     "app": [
+      150,
+      587
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      1574,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "home-nudges",
+   "design": "home-mobile.html",
+   "board": "b2",
+   "path": "/showcase/ns/home?board=2",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      797
+     ],
+     "app": [
+      47,
+      797
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "home-nudges-end",
+   "design": "home-mobile.html",
+   "board": "b2",
+   "path": "/showcase/ns/home?board=2&y=360",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      404,
+      797
+     ],
+     "app": [
+      47,
+      797
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "home-venue-pre",
+   "design": "home-mobile.html",
+   "board": "b3",
+   "path": "/showcase/ns/home?board=3",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "home-venue-in",
+   "design": "home-mobile.html",
+   "board": "b4",
+   "path": "/showcase/ns/home?board=4",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "home-fresh",
+   "design": "home-mobile.html",
+   "board": "b5",
+   "path": "/showcase/ns/home?board=5",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "home-fresh-mid",
+   "design": "home-mobile.html",
+   "board": "b5",
+   "path": "/showcase/ns/home?board=5&y=500",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      647,
+      587
+     ],
+     "app": [
+      150,
+      587
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "home-noplan",
+   "design": "home-mobile.html",
+   "board": "b6",
+   "path": "/showcase/ns/home?board=6",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "home-noplan-mid",
+   "design": "home-mobile.html",
+   "board": "b6",
+   "path": "/showcase/ns/home?board=6&y=500",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      647,
+      587
+     ],
+     "app": [
+      150,
+      587
+     ]
+    }
+   ],
+   "designSnap": true
+  }
+ ]
+}

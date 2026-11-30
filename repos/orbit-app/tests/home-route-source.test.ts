@@ -13,7 +13,7 @@ test("home is private and login returns to the same route", () => {
   assert.equal(normalizedNext(next), "/home");
 });
 
-test("legacy dashboard keeps its private boundary and redirects to HomeWidgetsScreen", () => {
+test("legacy dashboard keeps its private boundary and redirects to the home route", () => {
   const source = readFileSync(new URL("../app/dashboard.tsx", import.meta.url), "utf8");
   assert.match(source, /withOrbitPrivateRoute\(DashboardRedirect\)/u);
   assert.match(source, /<Redirect href="\/home" \/>/u);

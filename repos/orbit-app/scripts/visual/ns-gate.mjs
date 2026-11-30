@@ -39,7 +39,15 @@ async function designPng(browser, view, theme) {
   await page.waitForTimeout(1200);
   // 只为对位：比如只比底部面板时，把背后页面里带小数的高度压成整数，让面板落在整像素上（不改被比的那一块）。
   if (view.designCss) await page.addStyleTag({ content: view.designCss });
-  const el = await page.$(`#${view.board} .m3.mw[data-theme=${theme}]`);
+  let el = await page.$(`#${view.board} .m3.mw[data-theme=${theme}]`);
+  // designSnap：画框 y 是小数（画板列表前面的文字高度带小数，如 340.5）时，Chrome 把画框内容对齐到整像素、截图却从小数处裁，
+  // 整张设计图比 getComputedStyle 的坐标低约 1pt。把这块画板相对下移到整数 y 再截（只移整块，不改画框里的任何尺寸）。
+  if (view.designSnap) {
+    const y = await el.evaluate((n) => n.getBoundingClientRect().y + window.scrollY);
+    const frac = y - Math.floor(y);
+    if (frac > 0.001) await page.addStyleTag({ content: `#${view.board} { position: relative; top: ${1 - frac}px; }` });
+    el = await page.$(`#${view.board} .m3.mw[data-theme=${theme}]`);
+  }
   if (view.designClick) for (const sel of [].concat(view.designClick)) await el.$eval(sel, (n) => n.click());
   // 画框的 40 圆角与外描边不属于界面：截成直角（App 截图是整屏）。
   await el.evaluate((n) => { n.style.borderRadius = "0"; n.style.boxShadow = "none"; });

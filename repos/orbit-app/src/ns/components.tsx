@@ -104,8 +104,8 @@ export function NsRing({ percent, label }: { percent: number; label: string }) {
 }
 
 export type NsIllKind = "meishi" | "memo" | "qr" | "stack";
-/** .ill.s：实物小插图（40 画布按 0.8 缩到 32；在格子里占 32 × 25.6，下留 1.6）。 */
-export function NsIll({ kind }: { kind: NsIllKind }) {
+/** .ill.s：实物小插图（40 画布按 0.8 缩到 32；在格子里占 32 × 25.6，下留 1.6）。size="m" = .ill（40 原大，首页加人小卡）。 */
+export function NsIll({ kind, size = "s" }: { kind: NsIllKind; size?: "s" | "m" }) {
   const { s, c } = useStyles();
   const ink = "#3A3640"; const mid = "#9A96A0"; const light = "#B4B0BA";
   const bar = (w: number, h: number, x: number, y: number, color: string) => <View style={{ position: "absolute", left: x, top: y, width: w, height: h, backgroundColor: color }} />;
@@ -125,6 +125,7 @@ export function NsIll({ kind }: { kind: NsIllKind }) {
       <View style={[s.paperBack, { transform: [{ rotate: "14deg" }, { translateX: 6 }, { translateY: -8 }] }]} />
     </View>
   );
+  if (size === "m") return <View style={s.illFull}>{body}</View>;
   return <View style={s.illBox}><View style={s.illCanvas}>{body}</View></View>;
 }
 
@@ -250,6 +251,7 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   // 而 Chrome 把下方文字落在整点上。格高取 25.4 → 入口块 71.0，下方内容与设计稿逐像素重合（门禁实测 2026-11-30）。
   illBox: { width: 32, height: 25.4, marginBottom: 1.6, alignItems: "center", justifyContent: "center", alignSelf: "center" },
   illCanvas: { width: 40, height: 40, alignItems: "center", justifyContent: "center", transform: [{ scale: 0.8 }] },
+  illFull: { width: 40, height: 40, alignItems: "center", justifyContent: "center", alignSelf: "center" },
   paper: { borderRadius: 2, boxShadow: "0 2px 5px -1px rgba(30, 20, 50, 0.28), 0 0 0 0.5px rgba(30, 20, 50, 0.08)" },
   paperBack: { position: "absolute", left: 0, top: 0, right: 0, bottom: 0, borderRadius: 2, backgroundColor: "#F3F1F5", boxShadow: "0 2px 4px -1px rgba(30, 20, 50, 0.25)" },
   tiles: { flexDirection: "row", gap: 8 },

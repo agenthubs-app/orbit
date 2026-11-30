@@ -173,6 +173,14 @@ function surfaceFrom([consumerFile, method, endpointTemplate]: SurfaceKey): Read
 }
 
 const surfaceKeys: readonly SurfaceKey[] = [
+  ["src/ns/pages/home/NsHomeScreen.tsx","GET","/api/contacts/summary"],
+  ["src/ns/pages/home/NsHomeScreen.tsx","GET","/api/events/discover"],
+  ["src/ns/pages/home/NsHomeScreen.tsx","GET","/api/events/mine"],
+  ["src/ns/pages/home/NsHomeScreen.tsx","GET","/api/guide/state"],
+  ["src/ns/pages/home/NsHomeScreen.tsx","GET","/api/home/guide-progress"],
+  ["src/ns/pages/home/NsHomeScreen.tsx","GET","/api/inbox/secretary/preview"],
+  ["src/ns/pages/home/NsHomeScreen.tsx","GET","/api/profile"],
+  ["src/ns/pages/home/NsHomeScreen.tsx","GET","/api/todo/page"],
   ["src/screens/me/AccountSettingsScreen.tsx","GET","/api/profile"],
   ["src/screens/me/MyPageScreen.tsx","GET","/api/events/center"],
   ["src/screens/me/MyPageScreen.tsx","GET","/api/events/mine"],
@@ -908,16 +916,7 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/home/HomeDashboardScreen.tsx","PATCH","/api/tasks/:id"],
   ["src/screens/home/HomeScreen.tsx","GET","/api/events/public"],
   // R10 Home widgets read only their mounted sources; the layout hook owns its actor-scoped offline draft.
-  ["src/screens/home/HomeWidgetCards.tsx","GET","/api/agent/plans/v2/summary"],
   // LF1: the next four are fallbacks only — read when the browser has no device mirror; native Home reads its domains.
-  ["src/screens/home/HomeWidgetCards.tsx","GET","/api/contacts/summary"],
-  ["src/screens/home/HomeWidgetCards.tsx","GET","/api/events/mine"],
-  ["src/screens/home/HomeWidgetCards.tsx","GET","/api/inbox/secretary/preview"],
-  ["src/screens/home/HomeWidgetCards.tsx","GET","/api/notes"],
-  ["src/screens/home/HomeWidgetCards.tsx","GET","/api/recommendations/events"],
-  ["src/screens/home/HomeWidgetCards.tsx","GET","/api/relationship-tasks/page"],
-  ["src/screens/home/HomeWidgetCards.tsx","GET","/api/schedule-items"],
-  ["src/screens/home/HomeWidgetCards.tsx","GET","/api/todo/page"],
   // R19 projects the same R10 GETs into a bounded WidgetKit snapshot; it adds no write route.
   ["src/widgets/read-home-sources.ts","GET","/api/agent/plans/v2/summary"],
   ["src/widgets/read-home-sources.ts","GET","/api/contacts/page"],
@@ -926,11 +925,6 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/widgets/read-home-sources.ts","GET","/api/inbox/secretary/preview"],
   ["src/widgets/read-home-sources.ts","GET","/api/schedule-items"],
   ["src/widgets/read-home-sources.ts","GET","/api/todo/page"],
-  ["src/screens/home/HomeWidgetsScreen.tsx","GET","/api/home/guide-progress"],
-  ["src/screens/home/HomeWidgetsScreen.tsx","GET","/api/profile"],
-  ["src/screens/home/home-layout-sync.ts","PUT","/api/home/layout"],
-  ["src/screens/home/use-home-layout.ts","GET","/api/home/layout"],
-  ["src/screens/home/use-home-layout.ts","PUT","/api/home/layout"],
   ["src/screens/memo/EditMemoScreen.tsx","POST","/api/contacts/search"],
   ["src/screens/memo/EditMemoScreen.tsx","GET","/api/events"],
   ["src/screens/memo/EditMemoScreen.tsx","PATCH","/api/notes/:id"],
