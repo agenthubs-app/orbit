@@ -1918,3 +1918,38 @@ html body .m3.m3 .main3 > .phd .hm .u { font-size: 14px !important; color: var(-
 html body .m3.m3 .main3 > .phd .ctx { border-left: 0 !important; padding-left: 0 !important; min-height: 0 !important; font-size: 14px !important; }
 html body .m3.m3 .main3 > .phd .ctx .lb { font-size: 14px !important; }
 html body .m3.m3 .main3 > .phd .pill { height: 20px !important; }
+
+/* =====================================================================
+   11-30 深色 · 细线 + 纯黑（用户定：深色用 D「细线」，底用纯黑）
+   底和侧栏纯黑；内容面板 #0F0F11（要和侧栏分得开，用户 11-30：侧栏黑成一片不行）；卡片 / 控件逐层再亮一点，靠 1px 细线和选中块分层；不画阴影、不画白高光（对标 Linear / Vercel 深色）。
+   按下 = 线更亮一点 + 背景暗一点。预览：new-style/shell-polish_2026-11-30/view.html?t=dark
+   ===================================================================== */
+html body .m3.m3.m3.m3.m3[data-theme="dark"] {
+  --d0: #000000; --d1: #17171A; --d2: #202024; --d3: #2A2A2F;
+  --line: rgba(255,255,255,.09);
+  --dk-pnl: #0F0F11;
+  --dk-card: 0 0 0 1px rgba(255,255,255,.09);
+  --dk-ctl: 0 0 0 1px rgba(255,255,255,.12);
+  --dk-press: 0 0 0 1px rgba(255,255,255,.16);
+  background: #000 !important;
+}
+html body .m3.m3.m3.m3.m3[data-theme="dark"]:has(> .side3) { background: #000 !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] > .side3 { background: transparent !important; border-right: 0 !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] > .main3 { margin: 10px 10px 10px 0; padding: 12px 26px 20px; background: var(--dk-pnl) !important; border-radius: 18px; box-shadow: 0 0 0 1px rgba(255,255,255,.10); }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.card, .listcard, .raised > *),
+html body .m3.m3.m3.m3.m3.mw[data-theme="dark"] :is(.mw-v, .mw-v > .mw-hs, .mw-v > .mw-mini, .mw-v > .mw-add, .mw-v > .mw-qs, .mw-v > .mw-acts) > :is(.card, .mw-ev, .bnr, .att, .mw-nudge, div:not([class])) {
+  background: var(--d1) !important; box-shadow: var(--dk-card) !important; border: 0 !important; transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.card, .raised > *):active { transform: translateY(1px) scale(.995); background: #121214 !important; box-shadow: var(--dk-press) !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.lsrch, .srcs > span, .fbtn, .btn3:not(.p)),
+html body .m3.m3.m3.m3.m3.mw[data-theme="dark"] .mw-v .ib3:not(.mw-shell .ib3) { background: var(--d2) !important; box-shadow: var(--dk-ctl) !important; border: 0 !important; transition: transform .12s ease, box-shadow .12s ease; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.lsrch, .srcs > span, .fbtn, .btn3:not(.p)):active { transform: translateY(1px); background: #141416 !important; box-shadow: var(--dk-press) !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] .seg3 { background: #000 !important; box-shadow: 0 0 0 1px rgba(255,255,255,.08) !important; padding: 3px !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] .seg3 > span { background: transparent !important; box-shadow: none !important; color: #9A9AA2 !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] .seg3 > span.on { background: var(--d3) !important; color: #F2F2F4 !important; box-shadow: var(--dk-ctl) !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] .side3 a.on { background: var(--d2) !important; color: #F2F2F4 !important; box-shadow: var(--dk-ctl) !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.side3, .mw-shell) .lg { background: var(--d2) !important; box-shadow: var(--dk-ctl) !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] .btn3.p { box-shadow: none !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.pill, .pill.up) { box-shadow: none !important; border-radius: 999px !important; background: color-mix(in oklab, var(--acc) 22%, #17171A) !important; color: color-mix(in oklab, var(--acc) 40%, white) !important; padding: 0 8px !important; }
+html body .m3.m3.m3.m3.m3.mw[data-theme="dark"] { background: #000 !important; }
+html body .m3.m3.m3.m3.m3.mw[data-theme="dark"] .mw-tab { background: color-mix(in oklab, #17171A 86%, transparent) !important; -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: 0 0 0 1px rgba(255,255,255,.10) !important; }

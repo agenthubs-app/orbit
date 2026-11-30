@@ -94,7 +94,7 @@ const HEAD = {
   document.head.appendChild(st);
   /* 小切换器：一排胶囊按钮，选中的存 localStorage，写到 html[data-<attr>] */
   const optPick = (title, attr, opts, def, pos) => {
-    const key = 'orbit-skin-' + attr; let cur = new URLSearchParams(location.search).get(attr) || localStorage.getItem(key) || def;
+    const key = 'orbit-skin2-' + attr; let cur = new URLSearchParams(location.search).get(attr) || localStorage.getItem(key) || def;
     const box = document.createElement('div');
     box.style.cssText = 'position:fixed;z-index:99;' + pos + ';display:flex;flex-wrap:wrap;gap:4px;align-items:center;max-width:calc(100vw - 24px);background:rgba(255,255,255,.96);border-radius:14px;padding:6px 8px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 8px 24px -6px rgba(0,0,0,.45);font:600 12px Inter,"Noto Sans JP",system-ui,sans-serif;color:#1D1D20';
     const render = () => {
@@ -111,13 +111,13 @@ const HEAD = {
     x.textContent = 'html,body{background:#050506!important}' + (D ? 'html body #' + BID + '{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px -10px rgba(0,0,0,.9)!important}' : '') + 'body > .ns-acc{display:none!important}';
     document.head.appendChild(x);
     const ln = document.createElement('link'); ln.rel = 'stylesheet'; ln.href = ${JSON.stringify(abs('dark-g.css?t=' + Date.now()))}; document.head.appendChild(ln);
-    const on = () => { ln.disabled = false; }, off = () => { ln.disabled = true; };
-    optPick('深色', 'dk', [['now', '现在', off], ['a', 'A 中性+高光', on], ['b', 'B 暖炭', on], ['c', 'C 纯黑', on], ['d', 'D 细线', on]], 'b', D ? 'left:12px;bottom:12px' : 'left:12px;right:12px;bottom:88px');
+    const on = () => { ln.media = 'all'; }, off = () => { ln.media = 'not all'; };
+    optPick('深色', 'dk', [['now', '定稿（kit）', off], ['a', 'A 中性+高光', on], ['b', 'B 暖炭', on], ['c', 'C 纯黑', on], ['d', 'D 细线', on]], 'now', D ? 'left:12px;bottom:12px' : 'left:12px;right:12px;bottom:88px');
   } else {
     bgPick(${JSON.stringify(kind)});
     if (!D) {
       const ln = document.createElement('link'); ln.rel = 'stylesheet'; ln.href = ${JSON.stringify(abs('tabbar.css?t=' + Date.now()))}; document.head.appendChild(ln);
-      optPick('导航', 'tb', [['white', '白色'], ['well', '凹槽'], ['ink', '墨色'], ['glass', '磨砂']], 'well', 'left:12px;right:12px;bottom:88px');
+      optPick('导航', 'tb', [['white', '白色（定稿）'], ['well', '凹槽'], ['ink', '墨色'], ['glass', '磨砂']], 'white', 'left:12px;right:12px;bottom:88px');
     }
   }
 })(0);
