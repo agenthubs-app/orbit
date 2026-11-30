@@ -59,4 +59,6 @@ export interface NsNetworkVM {
   tiers: { core: number; active: number; new: number; dormant: number } | null;
   /** 手机主卡：12 个月的每月新增（百分比高度） */
   monthlyAddedBars: number[];
+  /** 只示例数据（絞り込み · 該当なし 画板）：空状态里列出的条件（设计稿电脑 / 手机画的条件不同；真实数据按当前筛选算） */
+  fixtureEmptyChips?: { desktop: NsMsg[]; mobile: NsMsg[] };
 }

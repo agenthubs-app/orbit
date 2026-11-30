@@ -15,6 +15,7 @@ import { NsContactScreen } from "../../orbit-ns/contact/NsContactScreen";
 import { nsDesignFixtureOn, nsEnabledPages, nsKeepsOld } from "../../orbit-ns/ns-routes";
 import { CX } from "../../orbit-ns/contact/contact-copy";
 import { NS_CONTACT_DESIGN_ID, NS_CONTACT_VARIANTS, nsContactDesignFixture } from "../../../../../shared/mock/ns-design/contact";
+import { NS_CONTACT_OVERLAYS, nsContactOverlayFixture } from "../../../../../shared/mock/ns-design/network-overlays";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +40,13 @@ export default async function AppContactDetailPage({ params, searchParams }: {
   if (nsEnabledPages().includes("contact") && !nsKeepsOld("contact", query)) {
     if (contactId === NS_CONTACT_DESIGN_ID && nsDesignFixtureOn("contact")) {
       const raw = query.nsfx;
+      const nsfx = Array.isArray(raw) ? raw[0] : raw;
+      // NSW4-A 浮层画板（network-detail 稿）：底页 = 默认人物，打开即在那个浮层。
+      const overlay = NS_CONTACT_OVERLAYS.find((v) => v === nsfx);
+      if (overlay) {
+        const fx = nsContactOverlayFixture(overlay, query.nsy === "2025" ? 2025 : 2026);
+        return <NsContactScreen contactId={contactId} fixtureMode fixture={nsContactDesignFixture("default")} overlayFixture={fx.overlay} actionsFixture={fx.actions} />;
+      }
       const variant = NS_CONTACT_VARIANTS.find((v) => v === (Array.isArray(raw) ? raw[0] : raw)) ?? "default";
       return <NsContactScreen contactId={contactId} fixtureMode fixture={nsContactDesignFixture(variant)} initialSheet={variant === "menu" ? "menu" : null} initialToast={variant === "copied" ? { t: CX.copied, p: { name: CX.lineName } } : null} />;
     }

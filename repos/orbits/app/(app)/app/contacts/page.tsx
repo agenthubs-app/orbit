@@ -13,16 +13,26 @@ import { getOrbitServerLanguage } from "../orbit-language-server";
 import { NetworkScreen } from "../orbit-2026/network/NetworkScreen";
 import { NsNetworkScreen } from "../orbit-ns/network/NsNetworkScreen";
 import { nsNetworkDesignFixture } from "../../../../shared/mock/ns-design/network";
+import { NS_NETWORK_OVERLAYS, nsNetworkOverlayFixture } from "../../../../shared/mock/ns-design/network-overlays";
 import { nsDesignFixtureOn, nsEnabledPages } from "../orbit-ns/ns-routes";
 
 export const dynamic = "force-dynamic";
 
-export default async function AppContactsPage() {
+export default async function AppContactsPage({ searchParams }: { searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
   const session = await auth();
   if (!session?.user?.id) redirect("/app/account/login?next=%2Fapp%2Fcontacts");
   const actor = await resolveAuthenticatedApiActorFromSession({ email: session.user.email, name: session.user.name, userId: session.user.id });
   if (!actor) throw new Error("Authenticated Orbit account membership is unavailable.");
   // 新风格试点（sprints/NS-new-style/WEB-1TO1-PLAN.md NSW1）：开关打开时走新页面；本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-network），否则读现有接口。
-  if (nsEnabledPages().includes("network")) return <NsNetworkScreen fixture={nsDesignFixtureOn("network") ? nsNetworkDesignFixture() : undefined} nowIso={new Date().toISOString()} />;
+  if (nsEnabledPages().includes("network")) {
+    if (nsDesignFixtureOn("network")) {
+      // NSW4-A 浮层画板（network-detail 稿）：?nsfx= 打开即在那个浮层（底页 = 示例人脈）。
+      const raw = (await (searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>))).nsfx;
+      const overlay = NS_NETWORK_OVERLAYS.find((v) => v === (Array.isArray(raw) ? raw[0] : raw));
+      if (overlay) { const fx = nsNetworkOverlayFixture(overlay); return <NsNetworkScreen fixture={fx.vm ?? nsNetworkDesignFixture()} overlays={fx.actions} nowIso={new Date().toISOString()} />; }
+      return <NsNetworkScreen fixture={nsNetworkDesignFixture()} nowIso={new Date().toISOString()} />;
+    }
+    return <NsNetworkScreen nowIso={new Date().toISOString()} />;
+  }
   return <NetworkScreen language={await getOrbitServerLanguage()} nowIso={new Date().toISOString()} />;
 }

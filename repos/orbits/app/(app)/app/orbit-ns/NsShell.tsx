@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useOrbitLanguage } from "../orbit-language-context";
 import { CommandPalette, useCommandPaletteShortcut } from "../orbit-2026/shell/CommandPalette";
@@ -14,6 +14,7 @@ import { useInboxDot } from "../orbit-2026/shell/Orbit2026Shell";
 import { Orbit2026Scope } from "../orbit-2026/ui";
 import { initials } from "../orbit-2026/ui/Basics";
 import { I, NsRoot, useNsText, type NsText } from "./ns-ui";
+import { useNsLayers, type NsLayers } from "./overlays/ns-overlay";
 
 type NavKey = "home" | "users" | "sparkle" | "calendar" | "task" | "inbox";
 const NAV: readonly [NavKey, NsText, string][] = [
@@ -30,8 +31,18 @@ const NAV: readonly [NavKey, NsText, string][] = [
  * mobileBare：手机整页（受信箱 · 対話 等二级整页）——不画顶部壳层与底部胶囊，mobileOverlay 放底部固定操作条 .mw-actbar。
  * mobileTop=false：手机二级列表整页（iOrbit · 会話一覧）——不画顶部壳层，底部胶囊照画。
  * rootClass：页面扩展样式的作用域类（如 ns-x-mwi），加在 .ns-root 上。
+ * layers：页面自己的浮层（人物ページ 的 編集 / 共有 / 解除 / 削除）；上层 NsNetworkActions 提供的浮层（連絡 / 招待コード / 交流を記録）自动叠加。
+ *   有手机整页（mobilePage）时：手机画框只画那一页（不画壳层与胶囊），底部操作条放在画框里；离开整页时滚回原来的位置。
  */
-export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass }: { active: NavKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string }) {
+export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass, layers }: { active: NavKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string; layers?: NsLayers }) {
+  const shared = useNsLayers();
+  const page = layers?.mobilePage ?? shared?.mobilePage ?? null;
+  const scrollBack = useRef<number | null>(null);
+  const hasPage = Boolean(page);
+  useEffect(() => {
+    if (hasPage) { scrollBack.current = window.scrollY; window.scrollTo(0, 0); return; }
+    if (scrollBack.current !== null) { const y = scrollBack.current; scrollBack.current = null; window.scrollTo(0, y); }
+  }, [hasPage]);
   const { language } = useOrbitLanguage();
   const pathname = usePathname() ?? "";
   const t = useNsText();
@@ -71,9 +82,10 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
   return (
     <>
       <NsRoot
-        desktop={<>{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{main}</section></>}
-        mobile={mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}</> : <><div className="mw-v">{mobileTop ? shellTop : null}{mobile}</div>{tab}{mobileOverlay}</>}
-        rootClass={rootClass}
+        desktop={<>{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{main}{layers?.desktop}{shared?.desktop}</section></>}
+        mobile={page ? <><div className="mw-v">{page.body}</div>{page.bar}{layers?.mobileOverlay}{shared?.mobileOverlay}</>
+          : mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</> : <><div className="mw-v">{mobileTop ? shellTop : null}{mobile}</div>{tab}{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</>}
+        rootClass={page ? [rootClass, "ns-x-network ns-x-mwn2"].filter(Boolean).join(" ") : rootClass}
       />
       <Orbit2026Scope language={language}><CommandPalette open={palette} onClose={() => setPalette(false)} /></Orbit2026Scope>
     </>

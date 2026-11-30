@@ -1,47 +1,99 @@
 "use client";
 
-// 人脈新风格页上会弹出来的东西，先挂现有组件（功能完整）：連絡 = ContactReachModal（R41 站内信 / 邮件草稿），
-// 交換用 QR / 招待コード = InviteCodeModal（R15）。这两个浮层的新样式在 network-detail 稿里，属 NSW4，届时替换。
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+// 人脈 / 人物ページ / ホーム 共用的浮层（NSW4-A 起全部是新样式，network-detail 稿）：
+//   連絡する（+ 候補の時間を選ぶ）= overlays/NsReachOverlay · 招待コード / 交換用 QR = overlays/NsInviteOverlay · 交流を記録 = NsContactLogModal
+//   · Toast（复制 / 送信 / 削除後「元に戻す」）。
+// 状态都在这里；电脑弹窗与手机整页通过 NsLayersProvider 交给 NsShell 放进对应画框（手机整页打开时代替页面内容）。
+import { Fragment, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import type { OrbitLanguage } from "../../../../../shared/contract/language";
-import { useOrbitLanguage } from "../../orbit-language-context";
-import { InviteCodeModal } from "../../orbit-2026/add/invite/InviteCodeModal";
-import { ContactReachModal } from "../../orbit-2026/network/ContactReachModal";
-import { networkApi, type ReachEligibility } from "../../orbit-2026/network/network-api";
-import { Orbit2026Scope, ToastProvider } from "../../orbit-2026/ui";
+import { useNetworkT } from "../../orbit-2026/network/ContactDrawer";
+import { networkApi } from "../../orbit-2026/network/network-api";
+import type { NsMsg } from "../ns-ui";
+import { NsLayersProvider, NsToast, useMobile, type NsLayers } from "../overlays/ns-overlay";
+import { useNsInviteSession, type NsInviteFixture } from "../overlays/NsInviteOverlay";
+import { useNsReachSession, type NsReachFixture } from "../overlays/NsReachOverlay";
+import { useNsContactLogSession, type NsLogContact, type NsLogFixture } from "./NsContactLogModal";
 
-interface NsNetworkActionsApi { reach: (contactId: string, name: string) => void; invite: () => void }
-const Ctx = createContext<NsNetworkActionsApi>({ reach: () => undefined, invite: () => undefined });
+export interface NsNetworkActionsApi {
+  reach: (contactId: string, name: string) => void;
+  invite: () => void;
+  /** 交流を記録：contact 已知 = 跳过选人。onSaved = 保存后（列表 / 时间线重读）。 */
+  log: (contact?: NsLogContact, onSaved?: () => void) => void;
+  /** 一句 Toast（2 秒；有 undo = 带「元に戻す」，5 秒）。 */
+  say: (m: NsMsg, undo?: { label: string; run: () => void }) => void;
+}
+const noop = () => undefined;
+const Ctx = createContext<NsNetworkActionsApi>({ reach: noop, invite: noop, log: noop, say: noop });
 export const useNsNetworkActions = () => useContext(Ctx);
 
-type Reach = { contactId: string; name: string; email: string; eligibility: ReachEligibility | null };
+/** 人物ページ删除后回到人脈：人脈页读到这条就出「{name}さんを削除しました · 元に戻す」（本标签页，一次）。 */
+const DELETED_KEY = "orbit.ns.contactDeleted";
+export function stashNsDeleted(contact: { id: string; name: string }) {
+  try { window.sessionStorage.setItem(DELETED_KEY, JSON.stringify(contact)); } catch { /* 存不了就不提示撤销 */ }
+}
+function takeNsDeleted(): { id: string; name: string } | null {
+  try {
+    const raw = window.sessionStorage.getItem(DELETED_KEY);
+    window.sessionStorage.removeItem(DELETED_KEY);
+    const v = raw ? (JSON.parse(raw) as { id?: unknown; name?: unknown }) : null;
+    return v && typeof v.id === "string" && typeof v.name === "string" ? { id: v.id, name: v.name } : null;
+  } catch { return null; }
+}
 
-const emailOf = (detail: Record<string, unknown>): string => {
-  const contact = (detail.contact && typeof detail.contact === "object" ? detail.contact : detail) as Record<string, unknown>;
-  return typeof contact.primaryEmail === "string" ? contact.primaryEmail : "";
-};
+/** 门禁 / 预览：打开即在某个浮层（设计稿示例数据）。 */
+export type NsActionsFixture = { reach?: NsReachFixture; invite?: NsInviteFixture; log?: NsLogFixture; toast?: { msg: NsMsg; undo?: string } };
 
-export function NsNetworkActions({ children }: { children: ReactNode }) {
-  const { language } = useOrbitLanguage();
-  const [reach, setReach] = useState<Reach | null>(null);
-  const [invite, setInvite] = useState(false);
-  // 連絡：和人物抽屉同一个判断——先读 eligibility（能不能站内发）与名刺上的邮箱，再打开。
-  const openReach = useCallback((contactId: string, name: string) => {
-    void Promise.all([networkApi.eligibility(contactId), networkApi.detail(contactId)]).then(([eligibility, detail]) => {
-      setReach({ contactId, name, email: detail.ok ? emailOf(detail.data) : "", eligibility: eligibility.ok ? eligibility.data : null });
-    });
+/**
+ * onRestored：人脈页传入（删除后「元に戻す」成功 → 重读名单）。takeDeleted：人脈页 = true（接人物ページ删除后的撤销提示）。
+ */
+export function NsNetworkActions({ children, fixture, takeDeleted = false, onRestored }: { children: ReactNode; fixture?: NsActionsFixture; takeDeleted?: boolean; onRestored?: () => void }) {
+  const mobile = useMobile();
+  const t = useNetworkT();
+  const [toast, setToast] = useState<{ msg: NsMsg; undo?: { label: string; run: () => void } } | null>(fixture?.toast ? { msg: fixture.toast.msg, ...(fixture.toast.undo ? { undo: { label: fixture.toast.undo, run: noop } } : {}) } : null);
+  const timer = useRef<number | undefined>(undefined);
+  const say = useCallback((msg: NsMsg, undo?: { label: string; run: () => void }) => {
+    window.clearTimeout(timer.current);
+    setToast({ msg, ...(undo ? { undo } : {}) });
+    timer.current = window.setTimeout(() => setToast(null), undo ? 5000 : 2000);
   }, []);
-  const api = useMemo(() => ({ reach: openReach, invite: () => setInvite(true) }), [openReach]);
-  return (
-    <Ctx.Provider value={api}>
-      {children}
-      <Orbit2026Scope language={language as OrbitLanguage}>
-        <ToastProvider>
-          {reach ? <ContactReachModal open contactId={reach.contactId} name={reach.name} email={reach.email} eligibility={reach.eligibility} onClose={() => setReach(null)} /> : null}
-          <InviteCodeModal open={invite} onClose={() => setInvite(false)} language={language as OrbitLanguage} />
-        </ToastProvider>
-      </Orbit2026Scope>
-    </Ctx.Provider>
-  );
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const reach = useNsReachSession(say);
+  const invite = useNsInviteSession(say);
+  const log = useNsContactLogSession();
+
+  // 示例数据：打开即在设计稿画的那一块。
+  useEffect(() => {
+    if (fixture?.reach) reach.startFixture(fixture.reach);
+    if (fixture?.invite) invite.start(fixture.invite);
+    if (fixture?.log) log.start({ fixture: fixture.log });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // 人物ページ删除后：撤销提示（restore 成功 → 重读名单）。
+  const restoredRef = useRef(onRestored);
+  restoredRef.current = onRestored;
+  useEffect(() => {
+    if (!takeDeleted) return;
+    const gone = takeNsDeleted();
+    if (!gone) return;
+    say(t("deleteDone", { name: gone.name }), { label: t("deleteUndo"), run: () => {
+      setToast(null);
+      void networkApi.restore(gone.id).then((r) => { say(r.ok ? t("deleteRestored") : t("deleteFailed")); if (r.ok) restoredRef.current?.(); });
+    } });
+  }, [takeDeleted]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const api = useMemo<NsNetworkActionsApi>(() => ({
+    reach: reach.start,
+    invite: () => invite.start(),
+    log: (contact, onSaved) => log.start({ ...(contact ? { contact } : {}), onSaved: () => { say(t("logSaved")); onSaved?.(); } }),
+    say,
+  }), [reach.start, invite.start, log.start, say, t]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const parts: NsLayers[] = [log.open ? log.layers(mobile) : {}, reach.open ? reach.layers(mobile) : {}, invite.open ? invite.layers(mobile) : {}];
+  const toastNode = (m: boolean) => (toast ? <NsToast msg={toast.msg} mobile={m} undo={toast.undo?.run} undoLabel={toast.undo?.label} /> : null);
+  const layers: NsLayers = {
+    desktop: <>{parts.map((p, k) => <Fragment key={k}>{p.desktop}</Fragment>)}{mobile ? null : toastNode(false)}</>,
+    mobilePage: parts.find((p) => p.mobilePage)?.mobilePage ?? null,
+    mobileOverlay: <>{parts.map((p, k) => <Fragment key={k}>{p.mobileOverlay}</Fragment>)}{mobile ? toastNode(true) : null}</>,
+  };
+  return <Ctx.Provider value={api}><NsLayersProvider value={layers}>{children}</NsLayersProvider></Ctx.Provider>;
 }

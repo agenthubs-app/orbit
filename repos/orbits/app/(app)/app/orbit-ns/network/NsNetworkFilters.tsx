@@ -88,6 +88,8 @@ export interface NsFilterPanelProps {
   tab: NsNetworkTab;
   live: boolean;
   tr: NsTextFn;
+  /** 只示例数据：「該当 N 人」（不读接口时） */
+  fixtureCount?: number;
 }
 
 /** 电脑 · Popover（.pop.nw2-at-flt）。 */
@@ -99,7 +101,7 @@ export function NsFilterPopover(props: NsFilterPanelProps & { anchor: RefObject<
   usePlace(open, anchor, pop);
   useDismiss(open, onClose, [pop, anchor]);
   if (!open) return null;
-  const n = props.live ? count ?? total : total;
+  const n = props.live ? count ?? total : props.fixtureCount ?? total;
   const set = (patch: Partial<NsNetworkFilters>) => setDraft({ ...draft, ...patch });
   return (
     <div className="pop nw2-at-flt ns-x-network" ref={pop} role="dialog" aria-label={t("filterTitle")}>
@@ -123,7 +125,7 @@ export function NsFilterSheet(props: NsFilterPanelProps & { tabs: { all: number;
   const { draft, setDraft, count } = useDraft(applied, { ...props, tab });
   const { t, industries, matched } = useOptions(summary);
   if (!open) return null;
-  const n = props.live ? count ?? total : total;
+  const n = props.live ? count ?? total : props.fixtureCount ?? total;
   const set = (patch: Partial<NsNetworkFilters>) => setDraft({ ...draft, ...patch });
   const mchip = (label: string, on: boolean, onClick: () => void, key: string, num?: number) => <span key={key} className={`mw-chip${on ? " on" : ""}`} role="checkbox" aria-checked={on} tabIndex={0} onClick={onClick}>{label}{num !== undefined ? <em>{num}</em> : null}</span>;
   const group = (label: string, chips: ReactNode) => <div className="fld"><label>{label}</label><div className="mw-choice">{chips}</div></div>;

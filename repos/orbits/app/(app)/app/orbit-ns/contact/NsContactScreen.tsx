@@ -4,67 +4,48 @@
 //   电脑 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/contact-new-style-proposal.html（html / htmlNP）
 //   手机 docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/contact-mobile.html（NAV / HD / ACT / NEXT / TL / INFO / menu / loading）
 // 改结构前先改设计稿；样式全部来自 orbit-ns/kit（不在这里写样式）。
-// 二级浮层（編集 抽屉、共有する項目、つながりを解除、削除确认、連絡する）沿用现有组件（新样式在 network-detail 稿，NSW4）。
+// 二级浮层（NSW4-A，network-detail 稿）：その他の操作 菜单 / 面板在这里；編集・共有する項目・つながりを解除・削除 = overlays/NsContactOverlays，
+// 連絡する・交流を記録 = NsNetworkActions（与人脈 / ホーム 同一套）。
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-import type { OrbitLanguage } from "../../../../../shared/contract/language";
-import { useOrbitLanguage } from "../../orbit-language-context";
 import { scheduleWithContactHref, stashScheduleContact } from "../../orbit-2026/calendar/schedule-contact-handoff";
-import { InviteShareModal, InviteUnlinkModal, useNetworkT } from "../../orbit-2026/network/ContactDrawer";
-import { ContactEditDrawer } from "../../orbit-2026/network/ContactEditDrawer";
+import { useNetworkT } from "../../orbit-2026/network/ContactDrawer";
 import { networkApi } from "../../orbit-2026/network/network-api";
-import { ConfirmDialog, Orbit2026Scope, ToastProvider } from "../../orbit-2026/ui";
 import { NsShell } from "../NsShell";
 import { I, useNsText, type NsMsg, type NsText } from "../ns-ui";
-import { NsContactLogModal } from "../network/NsContactLogModal";
-import { NsNetworkActions, useNsNetworkActions } from "../network/NsNetworkActions";
+import { NsNetworkActions, stashNsDeleted, useNsNetworkActions, type NsActionsFixture } from "../network/NsNetworkActions";
+import { J, useMobile } from "../overlays/ns-overlay";
+import { useNsContactOverlays, type NsContactOverlayFixture } from "../overlays/NsContactOverlays";
 import { useDismiss, usePlace } from "../network/NsNetworkFilters";
 import { CX } from "./contact-copy";
 import { useNsContactLive } from "./contact-live";
 import type { NsContactKv, NsContactVM } from "./contact-vm";
 
 type Sheet = "menu" | null;
-type Overlay = "edit" | "share" | "unlink" | "delete" | null;
 const go = (fn: () => void) => ({ role: "button", tabIndex: 0, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } } });
-
-/** < 1024 = 手机稿（frame.css 同一断点）。只渲染一份的浮层（交流を記録）放进看得见的那个画框。 */
-function useMobile(): boolean {
-  const [m, setM] = useState(false);
-  useEffect(() => {
-    const q = window.matchMedia("(max-width: 1023.98px)");
-    const on = () => setM(q.matches);
-    on();
-    q.addEventListener("change", on);
-    return () => q.removeEventListener("change", on);
-  }, []);
-  return m;
-}
 
 /**
  * 演示数据（门禁）：fixtureMode + fixture（null = 读取中骨架）、initialSheet / initialToast 选画板；否则读现有接口（contact-live.ts）。
  */
-export function NsContactScreen({ contactId, fixtureMode = false, fixture = null, initialSheet = null, initialToast = null }: { contactId: string; fixtureMode?: boolean; fixture?: NsContactVM | null; initialSheet?: Sheet; initialToast?: NsMsg | null }) {
+export function NsContactScreen({ contactId, fixtureMode = false, fixture = null, initialSheet = null, initialToast = null, overlayFixture, actionsFixture }: { contactId: string; fixtureMode?: boolean; fixture?: NsContactVM | null; initialSheet?: Sheet; initialToast?: NsMsg | null; overlayFixture?: NsContactOverlayFixture; actionsFixture?: NsActionsFixture }) {
   const live = useNsContactLive(contactId, !fixtureMode);
   const vm = fixtureMode ? fixture : live.vm;
   return (
-    <NsNetworkActions>
-      <NsContactView vm={vm} state={fixtureMode ? (fixture ? "ready" : "loading") : live.state} live={fixtureMode ? null : live} initialSheet={initialSheet} initialToast={initialToast} />
+    <NsNetworkActions fixture={actionsFixture}>
+      <NsContactView vm={vm} state={fixtureMode ? (fixture ? "ready" : "loading") : live.state} live={fixtureMode ? null : live} initialSheet={initialSheet} initialToast={initialToast} overlayFixture={overlayFixture} />
     </NsNetworkActions>
   );
 }
 
-function NsContactView({ vm, state, live, initialSheet, initialToast }: { vm: NsContactVM | null; state: string; live: ReturnType<typeof useNsContactLive> | null; initialSheet: Sheet; initialToast: NsMsg | null }) {
+function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFixture }: { vm: NsContactVM | null; state: string; live: ReturnType<typeof useNsContactLive> | null; initialSheet: Sheet; initialToast: NsMsg | null; overlayFixture?: NsContactOverlayFixture }) {
   const t = useNsText();
   const nt = useNetworkT();
-  const { language } = useOrbitLanguage();
   const router = useRouter();
   const actions = useNsNetworkActions();
   const mobile = useMobile();
   const [sheet, setSheet] = useState<Sheet>(initialSheet);
-  const [overlay, setOverlay] = useState<Overlay>(null);
-  const [logOpen, setLogOpen] = useState(false);
   const [toast, setToast] = useState<NsMsg | null>(initialToast);
   const toastTimer = useRef<number | undefined>(undefined);
   const moreBtn = useRef<HTMLSpanElement>(null);
@@ -79,6 +60,13 @@ function NsContactView({ vm, state, live, initialSheet, initialToast }: { vm: Ns
     toastTimer.current = window.setTimeout(() => setToast(null), 2000);
   };
 
+  const overlays = useNsContactOverlays({
+    person: { id: vm?.id ?? "", name: vm?.name ?? "", initial: vm?.initial ?? "", orgShort: vm?.orgShort ?? "", interactions: vm?.interactions ?? 0, memos: (overlayFixture?.contact ?? live?.contact)?.notes.length ?? 0 },
+    contact: live?.contact ?? null, connection: live?.connection ?? null, fixture: overlayFixture, say,
+    onChanged: () => live?.reload(),
+    onDeleted: () => { if (vm) stashNsDeleted({ id: vm.id, name: vm.name }); router.replace("/app/contacts"); },
+  });
+  const setOverlay = overlays.start;
   const backLink = (cls: string) => <Link className={cls} href="/app/contacts"><I n="left" />{t(CX.back)}</Link>;
   if (!vm) {
     const failed = state === "not_found" || state === "failed";
@@ -99,12 +87,12 @@ function NsContactView({ vm, state, live, initialSheet, initialToast }: { vm: Ns
   const menuItems: [icon: string, label: string, run: () => void][] = [
     ["pen", nt("detailEdit"), () => setOverlay("edit")],
     ...(vm.linked ? [["share", nt("detailShare"), () => setOverlay("share")], ["link", nt("detailUnlink"), () => setOverlay("unlink")]] as [string, string, () => void][] : []),
-    ["x", nt("detailDelete"), () => setOverlay("delete")],
+    ["trash", nt("detailDelete"), () => setOverlay("delete")],
   ];
   const pick = (run: () => void) => () => { setSheet(null); run(); };
   const dots = vm.strength ? <span className="dots" style={{ fontSize: 9, letterSpacing: 2 }}>{"●".repeat(vm.strength)}<em>{"●".repeat(3 - vm.strength)}</em></span> : null;
   const contactForLog = { id: vm.id, name: vm.name, sub: vm.orgShort };
-  const logModal = <NsContactLogModal open={logOpen} contact={contactForLog} onClose={() => setLogOpen(false)} onSaved={() => { setLogOpen(false); live?.reload(); say(CX.fitDone); }} />;
+  const openLog = () => actions.log(contactForLog, () => live?.reload());
   const kvValue = (row: NsContactKv) => (row.via ? t(row.via) : row.value);
 
   /* ——— 电脑 ——— */
@@ -140,7 +128,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast }: { vm: Ns
             </div>
           ) : null}
           <div className="card">
-            <div className="ch"><b>{t(CX.timeline)}</b>{vm.timeline.length ? <span style={{ font: "600 12px var(--num)", color: "var(--ink-3)" }}>{vm.timeline.length}</span> : null}<span className="sp" /><span className="btn3 xs" {...go(() => setLogOpen(true))}><I n="plus" />{t(CX.log)}</span></div>
+            <div className="ch"><b>{t(CX.timeline)}</b>{vm.timeline.length ? <span style={{ font: "600 12px var(--num)", color: "var(--ink-3)" }}>{vm.timeline.length}</span> : null}<span className="sp" /><span className="btn3 xs" {...go(openLog)}><I n="plus" />{t(CX.log)}</span></div>
             {vm.timeline.length ? (
               <div className="tl">{vm.timeline.map((e) => <div key={e.id} className="ti"><span className="ic"><I n={e.icon} /></span><div><b>{t(e.title)}</b><p>{e.body}</p></div><span className="d">{e.date}</span></div>)}</div>
             ) : <p style={{ fontSize: 12, color: "var(--ink-3)" }}>{t(CX.noTimeline)}</p>}
@@ -177,12 +165,11 @@ function NsContactView({ vm, state, live, initialSheet, initialToast }: { vm: Ns
         </div>
       </div>
       {sheet === "menu" && !mobile ? (
-        <div className="pop" ref={pop} role="menu" style={{ width: 200 }}>
-          {menuItems.map(([icon, label, run]) => <div key={icon} className="mi" role="menuitem" {...go(pick(run))}><I n={icon} />{label}</div>)}
+        <div className="pop nw2-at-more ns-x-network" ref={pop} role="menu">
+          {menuItems.map(([icon, label, run], k) => <Fragment key={icon}>{k > 0 && (icon === "link" || (icon === "trash" && !vm.linked)) ? <div className="sep" /> : null}<div className={`mi${icon === "link" || icon === "trash" ? " dng" : ""}`} role="menuitem" {...go(pick(run))}><J n={icon} />{label}</div></Fragment>)}
         </div>
       ) : null}
       {toast ? <div className="tst ns-fixed" role="status"><I n="check" /><span>{t(toast)}</span></div> : null}
-      {!mobile ? logModal : null}
     </>
   );
 
@@ -196,7 +183,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast }: { vm: Ns
         <Nums vm={vm} />
       </div>
       <div className="mw-add raised c q4">
-        {([["send", CX.reach, reach, true], ["mail", CX.mail, () => { window.location.href = `mailto:${vm.email}`; }, Boolean(vm.email)], ["phone", CX.call, () => { window.location.href = `tel:${vm.phone}`; }, Boolean(vm.phone)], ["plus", CX.logShort, () => setLogOpen(true), true]] as const).map(([icon, label, run, ok]) => (
+        {([["send", CX.reach, reach, true], ["mail", CX.mail, () => { window.location.href = `mailto:${vm.email}`; }, Boolean(vm.email)], ["phone", CX.call, () => { window.location.href = `tel:${vm.phone}`; }, Boolean(vm.phone)], ["plus", CX.logShort, openLog, true]] as const).map(([icon, label, run, ok]) => (
           <div key={icon} className={ok ? undefined : "off"} {...(ok ? go(run) : { "aria-disabled": true })}><span className="ai"><I n={icon} /></span><b>{t(label)}</b></div>
         ))}
       </div>
@@ -240,19 +227,17 @@ function NsContactView({ vm, state, live, initialSheet, initialToast }: { vm: Ns
             <span className="gr" />
             <div className="sh"><b>{t(CX.more)}</b><span className="sp" /><span className="ib3 xs" aria-label="×" {...go(() => setSheet(null))}><I n="x" /></span></div>
             <div className="mw-obj"><span className="avM">{vm.initial}</span><div className="m"><b>{vm.name}</b>{vm.orgShort ? <span>{vm.orgShort}</span> : null}</div></div>
-            <div className="mw-ml">{menuItems.map(([icon, label, run]) => <div key={icon} className="mw-mi" role="menuitem" {...go(pick(run))}><I n={icon} /><span>{label}</span></div>)}</div>
+            <div className="mw-ml">{menuItems.map(([icon, label, run]) => <div key={icon} className="mw-mi" role="menuitem" {...go(pick(run))}><J n={icon} /><span>{label}</span></div>)}</div>
           </div>
         </>
       ) : null}
       {toast ? <div className="tst mw-tst ns-fixed" role="status"><I n="check" /><span>{t(toast)}</span></div> : null}
-      {mobile ? logModal : null}
     </>
   );
 
   return (
     <>
-      <NsShell active="users" main={desktop} mobile={mobileView} mobileBare mobileOverlay={mobileOverlay} />
-      <Overlays vm={vm} live={live} overlay={overlay} setOverlay={setOverlay} language={language as OrbitLanguage} onDeleted={() => router.replace("/app/contacts")} />
+      <NsShell active="users" main={desktop} mobile={mobileView} mobileBare mobileOverlay={mobileOverlay} layers={overlays.layers(mobile)} />
     </>
   );
 }
@@ -284,30 +269,5 @@ function MobileLoading({ backLink }: { backLink: ReactNode }) {
       <div className="card mw-nudge"><div className="ctx"><span className="bone th" /><div className="mw-bones">{B("40%")}{B("64%")}</div><span /></div><div className="mw-bones">{B("80%", "t")}{B("56%")}</div></div>
       <div className="card"><div className="mw-tl">{[0, 1, 2].map((k) => <div key={k}><span className="bone c ic" /><div className="mw-bones">{B("58%")}{B("86%")}</div></div>)}</div></div>
     </>
-  );
-}
-
-/** 二级浮层：沿用现有组件（旧样式，NSW4 network-detail 稿换新）。 */
-function Overlays({ vm, live, overlay, setOverlay, language, onDeleted }: { vm: NsContactVM; live: ReturnType<typeof useNsContactLive> | null; overlay: Overlay; setOverlay: (o: Overlay) => void; language: OrbitLanguage; onDeleted: () => void }) {
-  const nt = useNetworkT();
-  const contact = live?.contact ?? null;
-  const connection = live?.connection ?? null;
-  const close = () => setOverlay(null);
-  const remove = async () => {
-    close();
-    const r = await networkApi.remove(vm.id);
-    if (r.ok) onDeleted();
-  };
-  return (
-    <Orbit2026Scope language={language}>
-      <ToastProvider>
-        {contact && overlay === "edit" ? <ContactEditDrawer contact={contact} onClose={close} onDelete={() => setOverlay("delete")} onSaved={() => { close(); live?.reload(); }} /> : null}
-        <ConfirmDialog open={overlay === "delete"} destructive icon="trash" title={nt("deleteTitle", { name: vm.name })}
-          message={nt("deleteBody", { interactions: contact?.lastInteraction ? 1 : 0, memos: contact?.notes.length ?? 0 })}
-          confirmLabel={nt("deleteConfirm")} cancelLabel={nt("deleteCancel")} onConfirm={() => void remove()} onCancel={close} />
-        {connection ? <InviteUnlinkModal open={overlay === "unlink"} name={vm.name} contactId={vm.id} onClose={close} onUnlinked={() => { close(); live?.reload(); }} /> : null}
-        {connection ? <InviteShareModal open={overlay === "share"} name={vm.name} connection={connection} onClose={close} onSaved={() => { close(); live?.reload(); }} /> : null}
-      </ToastProvider>
-    </Orbit2026Scope>
   );
 }

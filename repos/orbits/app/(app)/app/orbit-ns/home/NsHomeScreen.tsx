@@ -14,7 +14,6 @@ import { NS_LIST_SEP } from "../ns-text";
 import { ADD_SCAN_HREF } from "../../orbit-2026/add/AddContactDoors";
 import { agentHrefForPrompt } from "../../orbit-product-href";
 import { NsNetworkActions, useNsNetworkActions } from "../network/NsNetworkActions";
-import { NsContactLogModal } from "../network/NsContactLogModal";
 import { useNsHomeLive } from "./home-live";
 import type { NsHomeKpi, NsHomeKpiKey, NsHomeTodo, NsHomeVM } from "./home-vm";
 
@@ -65,7 +64,6 @@ function AskBox({ placeholder, onAsk }: { placeholder: string; onAsk: (q: string
 function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }) {
   const router = useRouter();
   const actions = useNsNetworkActions();
-  const [logOpen, setLogOpen] = useState(false);
   const [nudgeAt, setNudgeAt] = useState(0);
   const t = useNsText();
   const nav = (href: string) => () => router.push(href);
@@ -112,7 +110,7 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
               <div className="ch"><b>{t({ ja: "人脈を増やす", zh: "扩展人脉", en: "Grow your network" })}</b><span className="sp" /></div>
               <div className="adds">
                 <Link className="ad" href={ADD_SCAN_HREF}><span className="ill meishi"><i /></span><div className="m"><b>{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</b><span>{t({ ja: "撮るだけで連絡先に。複数枚まとめても OK", zh: "拍一下就存为联系人，多张一起拍也行", en: "Just snap it to save a contact. Several at once is fine" })}</span></div><I n="right" /></Link>
-                <div className="ad" {...go(() => setLogOpen(true))}><span className="ill memo"><i /></span><div className="m"><b>{t({ ja: "交流を記録", zh: "记录往来", en: "Log interaction" })}</b><span>{t({ ja: "会った・話したを、ひとことで残す", zh: "见过、聊过，一句话记下", en: "Note who you met or talked to in a line" })}</span></div><I n="right" /></div>
+                <div className="ad" {...go(() => actions.log())}><span className="ill memo"><i /></span><div className="m"><b>{t({ ja: "交流を記録", zh: "记录往来", en: "Log interaction" })}</b><span>{t({ ja: "会った・話したを、ひとことで残す", zh: "见过、聊过，一句话记下", en: "Note who you met or talked to in a line" })}</span></div><I n="right" /></div>
                 <div className="ad" {...go(actions.invite)}><span className="ill qr"><i /></span><div className="m"><b>{t({ ja: "交換用 QR", zh: "交换用 QR", en: "Swap QR" })}</b><span>{t({ ja: "相手に読んでもらうと、名刺交換が完了", zh: "让对方扫一下，名片就交换好了", en: "Have them scan it to swap cards" })}</span></div><I n="right" /></div>
               </div>
             </div>
@@ -180,14 +178,13 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
       <div className="mw-sec"><b>{t({ ja: "人脈を増やす", zh: "扩展人脉", en: "Grow your network" })}</b><span className="sp" /></div>
       <div className="mw-add raised c">
         <div {...go(nav(ADD_SCAN_HREF))}><span className="ill meishi"><i /></span><b>{t({ ja: "名刺スキャン", zh: "扫名片", en: "Scan card" })}</b><span>{t({ ja: "撮るだけ", zh: "拍一下就好", en: "Just snap" })}</span></div>
-        {/* 手机「交流を記録」是整页（network-detail-mobile，NSW4），接入前不可点——同人脈页。 */}
-        <div><span className="ill memo"><i /></span><b>{t({ ja: "交流を記録", zh: "记录往来", en: "Log interaction" })}</b><span>{t({ ja: "ひとことで", zh: "一句话记下", en: "In a word" })}</span></div>
+        <div {...go(() => actions.log())}><span className="ill memo"><i /></span><b>{t({ ja: "交流を記録", zh: "记录往来", en: "Log interaction" })}</b><span>{t({ ja: "ひとことで", zh: "一句话记下", en: "In a word" })}</span></div>
         <div {...go(actions.invite)}><span className="ill qr"><i /></span><b>{t({ ja: "交換用 QR", zh: "交换用 QR", en: "Swap QR" })}</b><span>{t({ ja: "読んでもらう", zh: "让对方扫码", en: "Let them scan" })}</span></div>
       </div>
     </>
   );
 
-  return <NsShell active="home" main={<>{desktop}<NsContactLogModal open={logOpen} onClose={() => setLogOpen(false)} onSaved={() => setLogOpen(false)} /></>} mobile={mobile} />;
+  return <NsShell active="home" main={desktop} mobile={mobile} />;
 }
 
 function Kpi({ k, t, onOpen }: { k: NsHomeKpi; t: T; onOpen?: () => void }) {

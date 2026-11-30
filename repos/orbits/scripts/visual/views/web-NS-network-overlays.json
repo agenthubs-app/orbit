@@ -1,0 +1,776 @@
+{
+ "_note": "新风格 人脈 / 人物ページ 浮层（NSW4-A · network-detail 稿 B / C / D12）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-network,ns-contact，非生产）；?nsfx= 打开即在那个浮层，&nsy=2025 = 电脑稿的星期（见 shared/mock/ns-design/network-overlays.ts）。电脑稿浅 / 深是同一块画板的稿内切换（design-click theme2）。",
+ "defaults": {
+  "app-origin": "http://localhost:3049",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+  "attribution": "scripts/visual/attribution-NS-network-overlays.json"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/network-overlays.ts",
+  "repos/orbits/shared/mock/ns-design/network.ts",
+  "repos/orbits/shared/mock/ns-design/contact.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-OV-01L",
+   "app": "/app/contacts/ns-design?nsfx=menu",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 9,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "その他の操作 · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-01D",
+   "app": "/app/contacts/ns-design?nsfx=menu",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 9,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "note": "その他の操作 · 电脑 · 深色（稿内切换）",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M01L",
+   "app": "/app/contacts/ns-design?nsfx=menu",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 18,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "その他の操作 · 手机 · 浅色",
+   "viewport-only": true,
+   "height": 844,
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .card:has(.mw-kv)",
+    ".ns-m .mw-v > .card:has(.mw-li)"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M01D",
+   "app": "/app/contacts/ns-design?nsfx=menu",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 19,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "その他の操作 · 手机 · 深色",
+   "viewport-only": true,
+   "height": 844,
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .card:has(.mw-kv)",
+    ".ns-m .mw-v > .card:has(.mw-li)"
+   ]
+  },
+  {
+   "id": "W-NS-OV-02L",
+   "app": "/app/contacts/ns-design?nsfx=edit",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 10,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "連絡先を編集 · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ],
+   "steps": [
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]').forEach((e) => { if (e.querySelector('[role=dialog]')) e.remove(); })"
+    },
+    {
+     "click": ".ns-d input[aria-label=\"役職\"]"
+    },
+    {
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-OV-02D",
+   "app": "/app/contacts/ns-design?nsfx=edit",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 10,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "note": "連絡先を編集 · 电脑 · 深色（稿内切换）",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ],
+   "steps": [
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]').forEach((e) => { if (e.querySelector('[role=dialog]')) e.remove(); })"
+    },
+    {
+     "click": ".ns-d input[aria-label=\"役職\"]"
+    },
+    {
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-OV-M02L",
+   "app": "/app/contacts/ns-design?nsfx=edit",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 20,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "連絡先を編集 · 手机 · 浅色",
+   "steps": [
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]').forEach((e) => { if (e.querySelector('[role=dialog]')) e.remove(); })"
+    },
+    {
+     "click": ".ns-m input[aria-label=\"役職\"]"
+    },
+    {
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-OV-M02D",
+   "app": "/app/contacts/ns-design?nsfx=edit",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 21,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "連絡先を編集 · 手机 · 深色",
+   "steps": [
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]').forEach((e) => { if (e.querySelector('[role=dialog]')) e.remove(); })"
+    },
+    {
+     "click": ".ns-m input[aria-label=\"役職\"]"
+    },
+    {
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "id": "W-NS-OV-03L",
+   "app": "/app/contacts/ns-design?nsfx=log",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 11,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "交流を記録 · 人物ページ · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-03D",
+   "app": "/app/contacts/ns-design?nsfx=log",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 11,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "note": "交流を記録 · 人物ページ · 电脑 · 深色（稿内切换）",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M03L",
+   "app": "/app/contacts/ns-design?nsfx=log",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 22,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "交流を記録 · 人物ページ · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-OV-M03D",
+   "app": "/app/contacts/ns-design?nsfx=log",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 23,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "交流を記録 · 人物ページ · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-OV-04L",
+   "app": "/app/contacts?nsfx=log",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 12,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "交流を記録 · 人脈 · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .card.anl .sec.two"
+   ]
+  },
+  {
+   "id": "W-NS-OV-04D",
+   "app": "/app/contacts?nsfx=log",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 12,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "note": "交流を記録 · 人脈 · 电脑 · 深色（稿内切换）",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .card.anl .sec.two"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M04L",
+   "app": "/app/contacts?nsfx=log",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 24,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "交流を記録 · 人脈 · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-OV-M04D",
+   "app": "/app/contacts?nsfx=log",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 25,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "交流を記録 · 人脈 · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-OV-05L",
+   "app": "/app/contacts/ns-design?nsfx=reach&nsy=2025",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 13,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "連絡する · メッセージ · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-05D",
+   "app": "/app/contacts/ns-design?nsfx=reach&nsy=2025",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 13,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "note": "連絡する · メッセージ · 电脑 · 深色（稿内切换）",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M05L",
+   "app": "/app/contacts/ns-design?nsfx=reach",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 26,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "連絡する · メッセージ · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-OV-M05D",
+   "app": "/app/contacts/ns-design?nsfx=reach",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 27,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "連絡する · メッセージ · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-OV-06L",
+   "app": "/app/contacts/ns-design?nsfx=slots&nsy=2025",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 14,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "候補の時間を選ぶ · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-06D",
+   "app": "/app/contacts/ns-design?nsfx=slots&nsy=2025",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 14,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "note": "候補の時間を選ぶ · 电脑 · 深色（稿内切换）",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M06L",
+   "app": "/app/contacts/ns-design?nsfx=slots",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 28,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "候補の時間を選ぶ · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-OV-M06D",
+   "app": "/app/contacts/ns-design?nsfx=slots",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 29,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "候補の時間を選ぶ · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-OV-07L",
+   "app": "/app/contacts?nsfx=mail",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 15,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "連絡する · メールの下書き · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .card.anl .sec.two"
+   ]
+  },
+  {
+   "id": "W-NS-OV-07D",
+   "app": "/app/contacts?nsfx=mail",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 15,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "note": "連絡する · メールの下書き · 电脑 · 深色（稿内切换）",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .card.anl .sec.two"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M07L",
+   "app": "/app/contacts?nsfx=mail",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 30,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "連絡する · メールの下書き · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-OV-M07D",
+   "app": "/app/contacts?nsfx=mail",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 31,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "連絡する · メールの下書き · 手机 · 深色"
+  },
+  {
+   "id": "W-NS-OV-08L",
+   "app": "/app/contacts/ns-design?nsfx=share",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 16,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "共有する項目 · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-08D",
+   "app": "/app/contacts/ns-design?nsfx=share",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 16,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "note": "共有する項目 · 电脑 · 深色（稿内切换）",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M08L",
+   "app": "/app/contacts/ns-design?nsfx=share",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 32,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "共有する項目 · 手机 · 浅色",
+   "viewport-only": true,
+   "height": 844,
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .card:has(.mw-kv)",
+    ".ns-m .mw-v > .card:has(.mw-li)"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M08D",
+   "app": "/app/contacts/ns-design?nsfx=share",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 33,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "共有する項目 · 手机 · 深色",
+   "viewport-only": true,
+   "height": 844,
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .card:has(.mw-kv)",
+    ".ns-m .mw-v > .card:has(.mw-li)"
+   ]
+  },
+  {
+   "id": "W-NS-OV-09L",
+   "app": "/app/contacts/ns-design?nsfx=unlink",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 17,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "つながりを解除 · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-09D",
+   "app": "/app/contacts/ns-design?nsfx=unlink",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 17,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "note": "つながりを解除 · 电脑 · 深色（稿内切换）",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M09L",
+   "app": "/app/contacts/ns-design?nsfx=unlink",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 34,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "つながりを解除 · 手机 · 浅色",
+   "viewport-only": true,
+   "height": 844,
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .card:has(.mw-kv)",
+    ".ns-m .mw-v > .card:has(.mw-li)"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M09D",
+   "app": "/app/contacts/ns-design?nsfx=unlink",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 35,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "つながりを解除 · 手机 · 深色",
+   "viewport-only": true,
+   "height": 844,
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .card:has(.mw-kv)",
+    ".ns-m .mw-v > .card:has(.mw-li)"
+   ]
+  },
+  {
+   "id": "W-NS-OV-10L",
+   "app": "/app/contacts/ns-design?nsfx=delete",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 18,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "削除 · 确认 · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-10D",
+   "app": "/app/contacts/ns-design?nsfx=delete",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 18,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "note": "削除 · 确认 · 电脑 · 深色（稿内切换）",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M10L",
+   "app": "/app/contacts/ns-design?nsfx=delete",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 36,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "削除 · 确认 · 手机 · 浅色",
+   "viewport-only": true,
+   "height": 844,
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .card:has(.mw-kv)",
+    ".ns-m .mw-v > .card:has(.mw-li)"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M10D",
+   "app": "/app/contacts/ns-design?nsfx=delete",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 37,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "削除 · 确认 · 手机 · 深色",
+   "viewport-only": true,
+   "height": 844,
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .card:has(.mw-kv)",
+    ".ns-m .mw-v > .card:has(.mw-li)"
+   ]
+  },
+  {
+   "id": "W-NS-OV-11L",
+   "app": "/app/contacts?nsfx=deleted",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 19,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "削除後 · Toast · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .card.anl .sec.two"
+   ]
+  },
+  {
+   "id": "W-NS-OV-11D",
+   "app": "/app/contacts?nsfx=deleted",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 19,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "note": "削除後 · Toast · 电脑 · 深色（稿内切换）",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .card.anl .sec.two"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M11L",
+   "app": "/app/contacts?nsfx=deleted",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 38,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "削除後 · Toast · 手机 · 浅色",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-OV-M11D",
+   "app": "/app/contacts?nsfx=deleted",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 39,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "削除後 · Toast · 手机 · 深色",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-OV-14L",
+   "app": "/app/contacts?nsfx=invite",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 33,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "招待コード · 电脑 · 浅色",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .card.anl .sec.two"
+   ]
+  },
+  {
+   "id": "W-NS-OV-14D",
+   "app": "/app/contacts?nsfx=invite",
+   "design": "new-style/ja-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 33,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "note": "招待コード · 电脑 · 深色（稿内切换）",
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .card.anl .sec.two"
+   ]
+  },
+  {
+   "id": "W-NS-OV-M14L",
+   "app": "/app/contacts?nsfx=invite",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 66,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "招待コード · 手机 · 浅色"
+  },
+  {
+   "id": "W-NS-OV-M14D",
+   "app": "/app/contacts?nsfx=invite",
+   "design": "new-style/ja-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 67,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "招待コード · 手机 · 深色"
+  }
+ ]
+}

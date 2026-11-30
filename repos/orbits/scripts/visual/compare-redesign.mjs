@@ -157,7 +157,7 @@ async function shootDesign(v) {
   const handle = (await page.$$(frameSel)).filter(Boolean);
   const frames = [];
   for (const h of handle) if (!(await h.evaluate((f, sel) => !!f.parentElement?.closest(sel), frameSel))) frames.push(h);
-  const frame = frames[target.index];
+  let frame = frames[target.index];
   // 先在画框里执行设计侧点击（打开抽屉 / 切页签），再处理主题与展开。
   // 画框外的稿内切换按钮（新风格电脑稿的 [data-ctl] 页签：メッセージ / 通知 / 新用户）：画框里找不到时在整页里找。
   for (const sel of many(v["design-click"])) {
@@ -166,6 +166,15 @@ async function shootDesign(v) {
     // 画框外的按钮点完把鼠标移开：否则重画后的画框里正好在鼠标下的行会带悬停样式（行内操作按钮）。
     if (!inFrame) await page.mouse.move(0, 0);
     await page.waitForTimeout(300);
+  }
+  // 稿内切换按钮会整块重画画板（network-detail 稿的 浅色 / 深色 [data-ctl="theme2"]）：点完按同一序号重新取画框，免得截到已被替换掉的旧节点。
+  if (many(v["design-click"]).length) {
+    const again = [];
+    for (const h of (await page.$$(frameSel)).filter(Boolean)) if (!(await h.evaluate((f, sel) => !!f.parentElement?.closest(sel), frameSel))) again.push(h);
+    if (again[target.index]) frame = again[target.index];
+    // 重画后画框自己的 data-theme 才是这张图的主题（实现侧按它截）。
+    const drawn = await frame.evaluate((f) => f.getAttribute("data-theme"));
+    if (drawn === "light" || drawn === "dark") target = { ...target, theme: drawn };
   }
   await frame.evaluate((f, { theme, unroll, kind, removes, asMweb }) => {
     // 画框搬到页面最顶上 (0, 0)、其余内容隐藏，不用滚动就能截：画框原位在文档深处（web.html #0 的 top = 387.25），

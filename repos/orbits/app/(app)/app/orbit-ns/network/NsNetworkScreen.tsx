@@ -8,12 +8,16 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 
 import { NsShell } from "../NsShell";
 import { I, useNsText } from "../ns-ui";
+import { OX } from "../overlays/overlay-copy";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { ADD_SCAN_HREF } from "../../orbit-2026/add/AddContactDoors";
-import { NsNetworkActions, useNsNetworkActions } from "./NsNetworkActions";
-import { NsContactLogModal } from "./NsContactLogModal";
+import { NsNetworkActions, useNsNetworkActions, type NsActionsFixture } from "./NsNetworkActions";
+import { useNetworkT } from "../../orbit-2026/network/ContactDrawer";
+import { STAGE_OPTIONS, MET_OPTIONS, industryOptionLabel } from "../../orbit-2026/network/network-model";
+import { useOrbitLanguage } from "../../orbit-language-context";
+import type { NsMsg } from "../ns-ui";
 import { NsFilterPopover, NsFilterSheet, NsSourceMenu, useChipLabel } from "./NsNetworkFilters";
 import { NS_EMPTY_FILTERS, nsFilterCount, useNsNetworkLive, type NsNetworkFilters, type NsNetworkTab } from "./network-live";
 import type { ContactCardSummaryDTO } from "../../../../../shared/contract/contact-card-page";
@@ -48,18 +52,19 @@ function SearchBox({ value, onChange, placeholder, children }: { value: string; 
 }
 
 /** 演示数据（门禁）传 fixture；否则读现有接口（network-live.ts）。 */
-export function NsNetworkScreen({ fixture, nowIso }: { fixture?: NsNetworkVM; nowIso: string }) {
+/** 示例数据（门禁）：overlays = 打开即在某个浮层；initialFilters / initialFilterOpen / fixtureMatched = 絞り込み 画板的状态。 */
+export function NsNetworkScreen({ fixture, nowIso, overlays, initialFilters, initialFilterOpen = null, fixtureMatched }: { fixture?: NsNetworkVM; nowIso: string; overlays?: NsActionsFixture; initialFilters?: NsNetworkFilters; initialFilterOpen?: "desktop" | "mobile" | null; fixtureMatched?: number }) {
   const [tab, setTab] = useState<Tab>("all");
   const [query, setQuery] = useState("");
-  const [filters, setFilters] = useState<NsNetworkFilters>(NS_EMPTY_FILTERS);
+  const [filters, setFilters] = useState<NsNetworkFilters>(initialFilters ?? NS_EMPTY_FILTERS);
   const live = useNsNetworkLive(tab, query, filters, nowIso, !fixture);
   const vm = fixture ?? live.vm;
   // 读取中：外壳照常，主区先空（骨架屏属 NSW4 全局状态稿，接入前不画近似骨架）。
   if (!vm) return <NsShell active="users" main={null} mobile={null} />;
   return (
-    <NsNetworkActions>
-      <NsNetworkView vm={vm} tab={tab} setTab={setTab} query={query} setQuery={setQuery} filterLocally={Boolean(fixture)} goPage={live.goPage} loadMore={live.loadMore}
-        filters={filters} setFilters={setFilters} summary={live.summary} reload={live.reload} />
+    <NsNetworkActions fixture={overlays} takeDeleted={!overlays} onRestored={live.reload}>
+      <NsNetworkView vm={vm} tab={tab} setTab={setTab} query={query} setQuery={setQuery} filterLocally={Boolean(fixture)} goPage={live.goPage} loadMore={fixture ? () => undefined : live.loadMore}
+        filters={filters} setFilters={setFilters} summary={live.summary} reload={live.reload} initialFilterOpen={initialFilterOpen} fixtureMatched={fixtureMatched} />
     </NsNetworkActions>
   );
 }
@@ -86,11 +91,13 @@ function pageNumbers(page: number, pages: number): (number | "gap")[] {
   return out;
 }
 
-function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage, loadMore, filters, setFilters, summary, reload }: { vm: NsNetworkVM; tab: Tab; setTab: (t: Tab) => void; query: string; setQuery: (q: string) => void; filterLocally: boolean; goPage: (page: number) => void; loadMore: () => void; filters: NsNetworkFilters; setFilters: (f: NsNetworkFilters) => void; summary: ContactCardSummaryDTO | null; reload: () => void }) {
-  const [logOpen, setLogOpen] = useState(false);
+function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage, loadMore, filters, setFilters, summary, reload, initialFilterOpen, fixtureMatched }: { vm: NsNetworkVM; tab: Tab; setTab: (t: Tab) => void; query: string; setQuery: (q: string) => void; filterLocally: boolean; goPage: (page: number) => void; loadMore: () => void; filters: NsNetworkFilters; setFilters: (f: NsNetworkFilters) => void; summary: ContactCardSummaryDTO | null; reload: () => void; initialFilterOpen: "desktop" | "mobile" | null; fixtureMatched?: number }) {
   const router = useRouter();
   const actions = useNsNetworkActions();
-  const [filterOpen, setFilterOpen] = useState<"desktop" | "mobile" | "source" | null>(null);
+  const nt = useNetworkT();
+  const { language } = useOrbitLanguage();
+  const [filterOpen, setFilterOpen] = useState<"desktop" | "mobile" | "source" | null>(initialFilterOpen);
+  const openLog = () => actions.log(undefined, reload);
   const fbtn = useRef<HTMLSpanElement>(null);
   const sbtn = useRef<HTMLSpanElement>(null);
   const chipLabel = useChipLabel();
@@ -99,7 +106,18 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
   // 名单点一行 = 进人物ページ（SPEC §四：只有一种人物详情；返回时列表状态由浏览器历史保留）。
   const openPerson = (id: string) => router.push(`/app/contacts/${encodeURIComponent(id)}`);
   const stop = (fn: () => void) => (e: React.MouseEvent) => { e.stopPropagation(); fn(); };
-  const panel = { applied: filters, onApply: setFilters, summary, total: vm.total, query, tab, live: !filterLocally, onClose: () => setFilterOpen(null) };
+  const panel = { applied: filters, onApply: setFilters, summary, total: vm.total, query, tab, live: !filterLocally, onClose: () => setFilterOpen(null), fixtureCount: fixtureMatched };
+  // 絞り込み · 該当なし（network-detail 稿 C2）：有条件（筛选或搜索）却一个也没有 → 名单卡里一句 + 当前条件（× 逐个去掉）+ クリア。
+  const STAGE_TEXT = { active: "stageActive", nurture: "stageNurture" } as const;
+  const MET_TEXT = { event: "metEvent", referral: "metReferral", visit: "metVisit", other: "metOther" } as const;
+  const condChips: { label: NsMsg; clear: () => void }[] = [
+    ...(filters.statuses.length ? [{ label: `${nt("groupStage")}：${filters.statuses.filter((k) => (STAGE_OPTIONS as readonly string[]).includes(k)).map((k) => nt(STAGE_TEXT[k as keyof typeof STAGE_TEXT])).join(" / ")}`, clear: () => setFilters({ ...filters, statuses: [] }) }] : []),
+    ...(filters.industries.length ? [{ label: `${nt("groupIndustry")}：${filters.industries.map((k) => industryOptionLabel(k, language, nt("facetOther"))).join(" / ")}`, clear: () => setFilters({ ...filters, industries: [] }) }] : []),
+    ...(filters.mets.length ? [{ label: `${nt("groupMet")}：${filters.mets.filter((k) => (MET_OPTIONS as readonly string[]).includes(k)).map((k) => nt(MET_TEXT[k as keyof typeof MET_TEXT])).join(" / ")}`, clear: () => setFilters({ ...filters, mets: [] }) }] : []),
+    ...(filters.densities.length ? [{ label: `${nt("groupDensity")}：${filters.densities.map((k) => "●".repeat(Number(k)) + "○".repeat(3 - Number(k))).join(" / ")}`, clear: () => setFilters({ ...filters, densities: [] }) }] : []),
+    ...(filters.tiers.length ? [{ label: { ja: "関係", zh: "关系", en: "Relationship" }, clear: () => setFilters({ ...filters, tiers: [] }) }] : []),
+  ];
+  const clearAll = () => { setFilters({ ...NS_EMPTY_FILTERS, chips: filters.chips }); setQuery(""); };
   const t = useNsText();
   const [structure, setStructure] = useState<"industry" | "seniority" | "met">("industry");
   const match = (person: NsNetworkPerson) => {
@@ -110,6 +128,7 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
     return !q || `${person.name} ${person.org} ${person.memo}`.includes(q);
   };
   const people = useMemo(() => vm.people.filter(match), [vm.people, tab, query]); // eslint-disable-line react-hooks/exhaustive-deps
+  const empty = people.length === 0 && (nf > 0 || query.trim() !== "" || Boolean(vm.fixtureEmptyChips));
   const mobilePeople = useMemo(() => vm.mobilePeople.filter(match), [vm.mobilePeople, tab, query]); // eslint-disable-line react-hooks/exhaustive-deps
   const a = vm.analysis;
   const st = a.strength;
@@ -138,10 +157,13 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
         <div className="col">
           <div className="card listcard">
             <div className="thead"><span>{t({ ja: "人", zh: "人", en: "people" })}</span><span>{t({ ja: "つながりのポイント", zh: "关系要点", en: "Key points" })}</span><span>{t({ ja: "最終接点", zh: "最近往来", en: "Last contact" })}</span><span /></div>
+            {empty ? <div className="nw2-in ns-x-network"><div className="none2"><I n="search" /><b>{t(OX.noMatch)}</b><span>{t(OX.noMatchBody)}</span>
+              <div className="nw3-fc">{(vm.fixtureEmptyChips?.desktop.map((label) => ({ label, clear: clearAll })) ?? condChips).map((c, k) => <span key={k} className="chipS" role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={c.clear}>{t(c.label)}<I n="x" /></span>)}</div>
+              <span className="btn3" role="button" tabIndex={0} onClick={clearAll}>{t(OX.clear)}</span></div></div> : <>
             <div className={`lbody ${many ? "scroll" : ""}`}>{people.map((x) => (
               <div key={x.id} className="crow" role="link" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => openPerson(x.id)}><div className="nm"><span className={`avM ${x.tone}`}>{x.initial}</span><div style={{ minWidth: 0 }}><b>{x.name}<span className="dots sm" title={t({ ja: "情報の濃さ", zh: "信息完整度", en: "Profile depth" })}>{dots(x.density)}</span></b><span>{x.org}</span></div></div><div className="pt">{x.tag ? <span className={`ptag ${x.tagKind}`}>{t(x.tag)}</span> : null}<span className="mm">{x.memo}</span></div><MetaCell icon={x.touchIcon} label={x.touchHow} sub={x.touchWhen} warn={x.touchWarn} /><span className="act"><span className="btn3" role="button" tabIndex={0} onClick={stop(() => actions.reach(x.id, x.name))}>{t({ ja: "連絡", zh: "联系", en: "Contact" })}</span></span></div>
             ))}
-            </div>{many ? <div className="pager"><span className="pcnt"><b className="num">{vm.paging.from}–{vm.paging.to}</b> / {vm.paging.matched} {t({ ja: "人", zh: "人", en: "people" })}</span><span className="ppg">{t({ ja: "表示", zh: "显示", en: "Show" })} <span className="sel">{t({ ja: "{n} 件", zh: "{n} 条", en: "{n}" }, { n: 20 })} <I n="down" /></span></span><span className="sp" /><span className="pg"><span className="nav" role="button" tabIndex={0} aria-label="‹" onClick={() => vm.paging.page > 1 && goPage(vm.paging.page - 1)}><I n="left" /></span>{pageNumbers(vm.paging.page, vm.paging.pages).map((n, k) => n === "gap" ? <span key={`g${k}`} className="gap">…</span> : <span key={n} className={n === vm.paging.page ? "on" : ""} role="button" tabIndex={0} onClick={() => goPage(n)}>{n}</span>)}<span className="nav" role="button" tabIndex={0} aria-label="›" onClick={() => vm.paging.page < vm.paging.pages && goPage(vm.paging.page + 1)}><I n="right" /></span></span></div> : <div className="fewfoot"><I n="scan" /><span>{t({ ja: "まだ {n} 人です。名刺をスキャンすると、ここに増えていきます。", zh: "目前 {n} 人。扫描名片后会在这里增加。", en: "{n} people so far. Scan cards to grow this list." }, { n: vm.total })}</span><span className="sp" /><Link className="btn3 p" href={ADD_SCAN_HREF}>{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</Link></div>}
+            </div>{many ? <div className="pager"><span className="pcnt"><b className="num">{vm.paging.from}–{vm.paging.to}</b> / {vm.paging.matched} {t({ ja: "人", zh: "人", en: "people" })}</span><span className="ppg">{t({ ja: "表示", zh: "显示", en: "Show" })} <span className="sel">{t({ ja: "{n} 件", zh: "{n} 条", en: "{n}" }, { n: 20 })} <I n="down" /></span></span><span className="sp" /><span className="pg"><span className="nav" role="button" tabIndex={0} aria-label="‹" onClick={() => vm.paging.page > 1 && goPage(vm.paging.page - 1)}><I n="left" /></span>{pageNumbers(vm.paging.page, vm.paging.pages).map((n, k) => n === "gap" ? <span key={`g${k}`} className="gap">…</span> : <span key={n} className={n === vm.paging.page ? "on" : ""} role="button" tabIndex={0} onClick={() => goPage(n)}>{n}</span>)}<span className="nav" role="button" tabIndex={0} aria-label="›" onClick={() => vm.paging.page < vm.paging.pages && goPage(vm.paging.page + 1)}><I n="right" /></span></span></div> : <div className="fewfoot"><I n="scan" /><span>{t({ ja: "まだ {n} 人です。名刺をスキャンすると、ここに増えていきます。", zh: "目前 {n} 人。扫描名片后会在这里增加。", en: "{n} people so far. Scan cards to grow this list." }, { n: vm.total })}</span><span className="sp" /><Link className="btn3 p" href={ADD_SCAN_HREF}>{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</Link></div>}</>}
           </div>
           <div className="card anl opp">
             <div className="ch"><b>{t({ ja: "いま連絡すると良い人", zh: "现在适合联系的人", en: "Good to contact now" })}</b><span className="sp" /><a role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => setTab("follow")}>{t({ ja: "すべて見る", zh: "查看全部", en: "See all" })}<I n="right" /></a></div>
@@ -151,7 +173,7 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
           </div>
           <div className="card addrow">
             <Link className="ad" href={ADD_SCAN_HREF}><span className="ai"><I n="scan" /></span><div className="m"><b>{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</b><span>{t({ ja: "撮るだけで連絡先に", zh: "拍一下就存进通讯录", en: "Snap to save a contact" })}</span></div></Link>
-            <div className="ad" role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => setLogOpen(true)}><span className="ai"><I n="pen" /></span><div className="m"><b>{t({ ja: "交流を記録", zh: "记录往来", en: "Log interaction" })}</b><span>{t({ ja: "会った・話したをひとことで", zh: "一句话记下见面和聊天", en: "One line on who you met" })}</span></div></div>
+            <div className="ad" role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={openLog}><span className="ai"><I n="pen" /></span><div className="m"><b>{t({ ja: "交流を記録", zh: "记录往来", en: "Log interaction" })}</b><span>{t({ ja: "会った・話したをひとことで", zh: "一句话记下见面和聊天", en: "One line on who you met" })}</span></div></div>
             <div className="ad" role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={actions.invite}><span className="ai"><I n="link" /></span><div className="m"><b>{t({ ja: "交換用 QR", zh: "交换用 QR", en: "Swap QR" })}</b><span>{t({ ja: "読んでもらうと交換完了", zh: "对方一扫就交换完成", en: "They scan, you connect" })}</span></div></div>
             <div className="ad" role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => !vm.inviteCode && actions.invite()}><span className="ai"><I n="user" /></span><div className="m"><b>{t({ ja: "招待コード", zh: "邀请码", en: "Invite code" })}</b>{vm.inviteCode ? <span className="num">{vm.inviteCode}</span> : null}</div>{vm.inviteCode ? <span className="btn3 xs" role="button" tabIndex={0} onClick={() => void navigator.clipboard?.writeText(vm.inviteCode ?? "")}>{t({ ja: "コピー", zh: "复制", en: "Copy" })}</span> : null}</div>
           </div>
@@ -204,10 +226,13 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
             <div className="mw-leg">{rows.map(([c, l, n]) => <div key={c}><span style={{ "--c": c } as React.CSSProperties}>{t(l)}</span><b>{n}</b></div>)}</div></div>;
         })() : null}
       </div>
-      <div className="mw-add raised c q4">{([["meishi", { ja: "名刺スキャン", zh: "扫名片", en: "Scan card" }, () => router.push(ADD_SCAN_HREF)], ["memo", { ja: "交流を記録", zh: "记录往来", en: "Log interaction" }, null], ["qr", { ja: "交換用 QR", zh: "交换用 QR", en: "Swap QR" }, actions.invite], ["stack", { ja: "招待コード", zh: "邀请码", en: "Invite code" }, actions.invite]] as const).map(([k, label, go]) => <div key={k} role={go ? "button" : undefined} tabIndex={go ? 0 : undefined} style={go ? { cursor: "pointer" } : undefined} onClick={go ?? undefined}><span className={`ill s ${k}`}><i /></span><b>{t(label)}</b></div>)}</div>
+      <div className="mw-add raised c q4">{([["meishi", { ja: "名刺スキャン", zh: "扫名片", en: "Scan card" }, () => router.push(ADD_SCAN_HREF)], ["memo", { ja: "交流を記録", zh: "记录往来", en: "Log interaction" }, openLog], ["qr", { ja: "交換用 QR", zh: "交换用 QR", en: "Swap QR" }, actions.invite], ["stack", { ja: "招待コード", zh: "邀请码", en: "Invite code" }, actions.invite]] as const).map(([k, label, go]) => <div key={k} role={go ? "button" : undefined} tabIndex={go ? 0 : undefined} style={go ? { cursor: "pointer" } : undefined} onClick={go ?? undefined}><span className={`ill s ${k}`}><i /></span><b>{t(label)}</b></div>)}</div>
       {many || !ins?.locked ? null : <div className="card" style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px" }}><span className="mw-ring" style={{ "--p": Math.round(vm.total / (vm.total + ins.left) * 100) } as React.CSSProperties}>{vm.total}</span><span style={{ fontSize: 12, color: "var(--ink-2)", flex: 1 }}>{t({ ja: "あと {n} 人で人脈分析が始まります", zh: "再加 {n} 人就开始人脉分析", en: "{n} more people to start network analysis" }, { n: ins.left })}</span></div>}
       <div className="mw-tool"><SearchBox value={query} onChange={setQuery} placeholder={t({ ja: "名前・会社・メモで検索", zh: "按姓名、公司、笔记搜索", en: "Search people" })} /><span className={`ib3${filterOpen === "mobile" ? " anc" : ""}`} role="button" tabIndex={0} aria-label={t({ ja: "絞り込み", zh: "筛选", en: "Filters" })} onClick={() => setFilterOpen("mobile")}><I n="sliders" />{nf ? <span className="n">{nf}</span> : null}</span></div>
       <div className="card mw-list" style={{ paddingTop: 6, paddingBottom: 10 }}>
+        {empty ? <div className="mw-empty"><span className="mw-ic"><I n="search" /></span><b>{t(OX.noMatch)}</b><span>{t(OX.noMatchBody)}</span>
+          <div className="mw-choice" style={{ justifyContent: "center" }}>{(vm.fixtureEmptyChips?.mobile.map((label) => ({ label, clear: clearAll })) ?? condChips).map((c, k) => <span key={k} className="mw-chip" role="button" tabIndex={0} onClick={c.clear}>{t(c.label)}<I n="x" /></span>)}</div>
+          <span className="btnS" role="button" tabIndex={0} onClick={clearAll}>{t(OX.clear)}</span></div> : null}
         {mobilePeople.map((x) => (
           <div key={x.id} className="mw-row" role="link" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => openPerson(x.id)}><span className="avM m">{x.initial}</span><div className="m"><b>{x.name} <span style={{ fontSize: 12, fontWeight: 400, color: "var(--ink-2)" }}>{x.org}</span></b><div className="s">{x.tag ? <span className={`ptag ${x.tagKind}`}>{t(x.tag)}</span> : null}<span>{x.memo}</span></div></div><span className="r"><b>{x.touchWhen}</b><span>{x.touchHow}</span></span></div>
         ))}
@@ -216,6 +241,6 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
     </>
   );
 
-  return <NsShell active="users" main={<>{desktop}<NsFilterPopover {...panel} open={filterOpen === "desktop"} anchor={fbtn} tr={t} /><NsContactLogModal open={logOpen} onClose={() => setLogOpen(false)} onSaved={() => { setLogOpen(false); reload(); }} /><NsSourceMenu open={filterOpen === "source"} onClose={() => setFilterOpen(null)} anchor={sbtn} summary={summary} value={chip} onChange={(c) => setFilters({ ...filters, chips: c ? [c] : [] })} allLabel={t({ ja: "すべて", zh: "全部", en: "All" })} /></>} mainStyle={{ "--rcol": "400px" } as React.CSSProperties} mobile={mobile}
+  return <NsShell active="users" main={<>{desktop}<NsFilterPopover {...panel} open={filterOpen === "desktop"} anchor={fbtn} tr={t} /><NsSourceMenu open={filterOpen === "source"} onClose={() => setFilterOpen(null)} anchor={sbtn} summary={summary} value={chip} onChange={(c) => setFilters({ ...filters, chips: c ? [c] : [] })} allLabel={t({ ja: "すべて", zh: "全部", en: "All" })} /></>} mainStyle={{ "--rcol": "400px" } as React.CSSProperties} mobile={mobile}
     mobileOverlay={<NsFilterSheet {...panel} open={filterOpen === "mobile"} tr={t} tabs={vm.tabs} onTab={setTab} />} />;
 }
