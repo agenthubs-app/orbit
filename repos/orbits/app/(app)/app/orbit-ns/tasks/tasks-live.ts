@@ -329,3 +329,66 @@ export function useNsTasksLive(scope: NsTaskScope, query: string): NsTasksLive {
 }
 
 export type { NsMsg };
+
+/**
+ * Task 二级页（NSW4-E：カレンダー / メモ / プラン / タスクの詳細）共用的页头与右栏：页头三个数 + To-do 数（readHead）、
+ * 今日の一手（AI / 退回项）、あなたの判断待ち —— 与 To-do 一级页同一批接口、同一份整理，不读 To-do 名单。
+ */
+export interface NsTaskChrome {
+  /** null = 还在读。 */
+  side: Pick<NsTasksVM, "head" | "openTotal" | "nextMoves" | "decisions" | "designOnly"> | null;
+  refresh: () => void;
+  client: ReturnType<typeof createTasksClient>;
+  decide: (key: string, action: NsDecisionAction) => Promise<boolean>;
+  todoPage: TodoPageContract | null;
+}
+export function useNsTaskChrome(enabled = true): NsTaskChrome {
+  const [clock] = useState(() => nsTaskClock());
+  const client = useMemo(() => createTasksClient(), []);
+  const decisionClient = useMemo(() => createTodoDecisionClient(), []);
+  const todo = useHomeResource(homeTodoPagePath(), todoPageSchema);
+  const profile = useHomeResource("/api/profile", profileSchema);
+  const upcoming = useHomeResource(UPCOMING_PATH, myEventsResponseSchema);
+  const summary = useHomeResource("/api/contacts/summary", contactCardSummarySchema);
+  const [version, setVersion] = useState(0);
+  const refresh = useCallback(() => { setVersion((v) => v + 1); todo.retry(); }, [todo.retry]); // eslint-disable-line react-hooks/exhaustive-deps
+  useAreaChanges(["tasks"], () => setVersion((v) => v + 1));
+  const [head, setHead] = useState<Awaited<ReturnType<typeof readHead>> | undefined>(undefined);
+  useEffect(() => {
+    if (!enabled) return;
+    const controller = new AbortController();
+    void readHead(clock, controller.signal).then((h) => { if (!controller.signal.aborted) setHead(h); });
+    return () => controller.abort();
+  }, [clock, version, enabled]);
+  const decide = useCallback(async (k: string, action: NsDecisionAction) => {
+    const page = todo.kind === "ready" ? todo.data : null;
+    const item = page?.decisions.items.find((row) => row.key === k);
+    if (!page || !item || item.sample) return false;
+    let nextVisibleAt: string | undefined;
+    if (item.source === "task_suggestion" && action === "snooze") {
+      const t = new Date(); t.setDate(t.getDate() + 1); t.setHours(9, 0, 0, 0);
+      nextVisibleAt = t.toISOString();
+    }
+    try { await decisionClient.decide(item, action, { nextVisibleAt }); } catch { return false; }
+    refresh();
+    return true;
+  }, [todo, decisionClient, refresh]);
+  const ready = <T,>(r: { kind: string; data?: T }): T | null => (r.kind === "ready" ? (r as { data: T }).data : null);
+  const todoPage = ready<TodoPageContract>(todo);
+  const loading = head === undefined || todo.kind === "loading" || [profile, upcoming, summary].some((r) => r.kind === "loading");
+  const side = useMemo((): NsTaskChrome["side"] => {
+    if (loading) return null;
+    const ai = todoPage ? aiMoves(todoPage) : [];
+    return {
+      head: { today: head?.today ?? 0, overdue: head?.overdue ?? 0, todayOnly: Math.max(0, (head?.today ?? 0) - (head?.overdue ?? 0)), doneWeek: head?.doneWeek ?? null },
+      openTotal: head?.open ?? 0,
+      nextMoves: ai.length ? ai : fallbackMoves(ready<ProfileAnswer>(profile), ready<MyEventsResponse>(upcoming), ready<ContactCardSummaryDTO>(summary), new Date()),
+      decisions: todoPage ? decisions(todoPage) : { count: 0, items: [], more: false },
+      designOnly: false,
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, head, todoPage, profile.kind, upcoming.kind, summary.kind]);
+  const last = useRef<NsTaskChrome["side"]>(null);
+  if (side) last.current = side;
+  return { side: side ?? last.current, refresh, client, decide, todoPage };
+}

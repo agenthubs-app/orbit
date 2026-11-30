@@ -5,6 +5,11 @@ export const NS_PAGES = {
   home: /^\/app\/home\/?$/u,
   events: /^\/app\/events\/?$/u,
   tasks: /^\/app\/tasks\/?$/u,
+  // Task 二级（NSW4-E · task-detail 稿）：カレンダー（?tab=calendar）/ メモ（?tab=memo）与 To-do 同一路由（プラン ?tab=plan 本批未做，仍走旧页面），
+  // 由 NS_OLD_WHEN 按页签分开；タスクの詳細（?task=<id>，/app/tasks/<id> 也重定向到这里）= To-do 上的右侧抽屉（手机整页）。
+  taskCalendar: /^\/app\/tasks\/?$/u,
+  taskMemo: /^\/app\/tasks\/?$/u,
+  taskDetail: /^\/app\/tasks\/?$/u,
   inbox: /^\/app\/inbox\/?$/u,
   agent: /^\/app\/agent\/?$/u,
   // 人脈分析（NSW4-B）：/app/contacts/dashboard；下钻名簿 /app/contacts/analysis/<维度>/<桶>。
@@ -29,12 +34,46 @@ export const NS_PAGES = {
   eventPrep: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/prep\/?$/u,
   eventPeople: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/people\/?$/u,
   eventAfter: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/after\/?$/u,
+  // 主催（NSW4-H · host 稿 + auth-host 手机稿 39–77）：主催 一级页 /app/events/center、イベントを作成 …/center/new、基本情報を編集 /app/events/<id>/edit、
+  // 運営 /app/events/<id>/operations（?tab=overview|matching|people|setup|report，&drawer=cohosts）、受付 …/operations/check-in、主催者ページ …/center/profiles(/<id>)。
+  hostCenter: /^\/app\/events\/center\/?$/u,
+  hostNew: /^\/app\/events\/center\/new\/?$/u,
+  hostEdit: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/edit\/?$/u,
+  hostOps: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
+  hostCheckin: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/check-in\/?$/u,
+  hostProfiles: /^\/app\/events\/center\/profiles(?:\/[^/]+)?\/?$/u,
+  // 認証・オンボーディング（NSW4-auth · auth-onboarding 稿 A–D）：落地页（未登录的 / 与 /app）、认证弹窗四个路由、
+  // 邮件确认落地页 /verify-email、新用户引导 /app/profile/onboarding、はじめの 2 ステップ /app/start（在新外壳里）。
+  authLanding: /^\/(?:app\/?)?$/u,
+  authLogin: /^\/app\/account\/login\/?$/u,
+  authSignup: /^\/app\/account\/signup\/?$/u,
+  authForgot: /^\/app\/account\/forgot-password\/?$/u,
+  authReset: /^\/app\/account\/reset-password\/?$/u,
+  verifyEmail: /^\/verify-email\/?$/u,
+  onboarding: /^\/app\/profile\/onboarding\/?$/u,
+  start: /^\/app\/start\/?$/u,
   contact: /^\/app\/contacts\/(?!(?:new|dashboard|analysis|card-batch-0918|ingest-v2|network-0918|compose-app-[^/]*)(?:\/|$))[^/]+\/?$/u,
+  // 設定（NSW4-G · settings 稿 + overlays-settings 手机稿）：/app/settings（电脑 = プロフィール，手机 = 設定一覧）、/app/profile、各分区一键。
+  settings: /^\/app\/settings\/?$/u,
+  profile: /^\/app\/profile\/?$/u,
+  settingsAccount: /^\/app\/settings\/account\/?$/u,
+  settingsDelete: /^\/app\/settings\/account\/delete\/?$/u,
+  settingsPlan: /^\/app\/settings\/plan\/?$/u,
+  settingsIorbit: /^\/app\/settings\/iorbit\/?$/u,
+  settingsTasks: /^\/app\/settings\/tasks(?:\/[^/]+)?\/?$/u,
+  settingsIntegrations: /^\/app\/settings\/integrations\/?$/u,
+  settingsAgent: /^\/app\/settings\/agent-connections\/?$/u,
+  settingsSchedule: /^\/app\/settings\/schedule\/?$/u,
+  settingsNotifications: /^\/app\/settings\/notifications\/?$/u,
+  settingsAppearance: /^\/app\/settings\/appearance\/?$/u,
+  settingsExports: /^\/app\/settings\/exports\/?$/u,
+  settingsHelp: /^\/app\/settings\/help\/?$/u,
+  settingsPermissions: /^\/app\/settings\/permissions\/?$/u,
 } as const;
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter"]);
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions"]);
 
 /**
  * 同一路由里还没有新风格设计的部分（查询参数决定）→ 仍走旧页面 + 旧壳。
@@ -42,6 +81,9 @@ const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "event
  *   （键没开时仍走旧页面）；私人活动面板（?privateEvent=）还在旧页面。
  * tasks：新风格只有 To-do 一级页；カレンダー / プラン / メモ（?tab=calendar|plan|memo）是二级页（task-detail 稿，NSW4），
  *   旧「タスク一覧」（?view=all|completed）与选中某条（?task=）也还在旧页面。
+ * taskCalendar / taskMemo（NSW4-E）：各管自己的页签；「追加」入口（?new=1：予定を追加 / メモを追加）与メモ的「編集」（?edit=1&memo=<id>，旧页选中那条）还没换新，仍走旧页面。
+ * taskDetail（NSW4-E）：带 ?task=<id> 的 To-do（旧「タスク一覧」带选中）；已完了一覧（?view=completed）没有新设计、編集（?edit=1，新編集抽屉不在本批）仍走旧页面。
+ *   不带 ?task= 的 ?view=all（旧「タスク一覧」）也没有新设计（新 To-do 名单就是全部未完了），仍走旧页面。
  * inbox：新风格只有 メッセージ / 通知 一级页；别的页面带来的「新会话草稿」（?compose=1，发起新对话的表单）还没有新设计，仍走旧页面。
  * contact：活动线的两个入口（面談メモ ?capture=、日程协商 ?appointmentId=）挂在旧详情页上，仍走旧页面。
  * import：イベントから（?method=event）还没有新设计，仍走旧页面。
@@ -51,6 +93,9 @@ const NS_OLD_WHEN: Partial<Record<NsPageKey, (search: URLSearchParams) => boolea
   eventGoing: (search) => search.get("tab") !== "going" || search.has("privateEvent"),
   eventAssess: (search) => search.get("tab") !== "assess" || search.has("privateEvent"),
   tasks: (search) => (search.has("tab") && search.get("tab") !== "todo") || search.has("view") || search.has("task"),
+  taskCalendar: (search) => search.get("tab") !== "calendar" || search.has("new"),
+  taskMemo: (search) => search.get("tab") !== "memo" || search.has("new") || search.has("edit"),
+  taskDetail: (search) => !search.get("task") || search.has("edit") || (search.has("tab") && search.get("tab") !== "todo") || search.get("view") === "completed",
   inbox: (search) => search.has("compose"),
   contact: (search) => search.has("capture") || search.has("appointmentId"),
   import: (search) => search.get("method") === "event",

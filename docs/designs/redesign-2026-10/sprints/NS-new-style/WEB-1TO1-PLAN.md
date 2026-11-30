@@ -186,6 +186,70 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 - **没做**：今日のレポート（#11 / 手机 12–14，E5 无接口）、まとめて人脈に追加 确认弹窗（#20 / 手机 25，E4）、面談を提案（#16 / 手机 21，E4）、申込内容を編集 抽屉（#4 / 手机 5，见决定 ①）、Web で開いたとき（#17 / 手机 22，见决定 ⑧）、手机 人のページ · 会場（話題をつくった後，帧 14，要 AI 话题）、探す 悬停卡 / テーマ / 該当なし（#33–#35 / 手机 38–41，P3 已实现テーマ与該当なし但未进本清单）。
 - **注意**：`tests/audits/product-surface-manifest.test.ts` 的「mock imports …」一条在本批前就失败（各新风格 page.tsx 引示例数据，iorbit / contact 等已在列），本批 8 个 page.tsx 同类，未处理。
 
+### NSW4-E · Task 二级（task-detail 稿，2026-11-30 深夜；未切换、未提交）
+- **设计稿**：电脑 `task-detail-new-style.html` 画板 #0–#5（カレンダー 月 多い / 少ない / 空 / 一部読めない · 週 · 日）、#13 タスクの詳細、#14 削除の確認、#44 メモ 多い、#45 メモ 空（浅 / 深 = 稿内切换 `[data-ctl="theme2"]`）；手机 `task-detail-mobile.html` 画板 1–6、14、15、45、46、47（各浅深）。门禁清单 `scripts/visual/views/web-NS-task-detail.json`（42 张）。
+- **路由 / 开关**：`ns-routes.ts` 新键 `taskCalendar`（/app/tasks?tab=calendar）、`taskMemo`（?tab=memo，可带 ?memo=<id> 选中）、`taskDetail`（带 ?task=<id> 的 To-do；/app/tasks/<id> 重定向到 `?tab=todo&view=all&task=` 同样落这里），全部 NS_LIVE_READY；仍走旧页面：プラン（?tab=plan，本批未做）、各「追加」（?new=1）、メモ 編集（?edit=1&memo=）、任务 編集（?task=&edit=1）、已完了一覧（?view=completed）、不带 ?task= 的旧タスク一覧（?view=all，无设计稿——新 To-do 名单即全部未完了）。测试 `tests/ui/ns-routes-task-detail.test.ts`。`tasks/page.tsx` 在开关开时按 calendar → memo → detail → To-do 顺序渲染新页（登录跳转不变）。
+- **新写**（`orbit-ns/tasks/` 下）：`task-frame.tsx`（四页签共用 页头 HDR + 页签 TABS、手机 ‹ Task + 页名、右栏 今日の一手 NEXT（short / full）+ あなたの判断待ち DEC 与其行为、Toast、输入框覆盖层、设计稿页内图标 info / alert / undo / trash、日期文字 {ja,zh,en}）· `calendar/`（`NsCalendarScreen.tsx` 月 / 週 / 日 电脑 + 手机两段 DOM；`calendar-vm.ts`；`calendar-live.ts`）· `memo/`（`NsMemoScreen.tsx` 名单 + 分组 + 翻页 + 右栏预览、手机名单 / 整页详情 / 種類 面板；`memo-vm.ts`；`memo-live.ts`）· `detail/NsTaskDetail.tsx`（タスクの詳細 电脑抽屉 480 / 手机整页 + 删除确认；经 `NsLayersProvider` 叠在 To-do 一级页上，To-do 页面代码不改）。`tasks-live.ts` 只新增 `useNsTaskChrome()`（页头 + 右栏用的同一批接口，不读 To-do 名单）。示例数据 `shared/mock/ns-design/tasks-{calendar,memo,detail}.ts`（`?nsfx=` 选画板：calendar many|few|empty|partial|week|day、memo many|detail|empty、detail 默认 / delete；只在 ORBIT_REDESIGN_MOCK 含 ns-<键> 且非生产，动态 import）。
+- **接现有数据（行为不变）**：カレンダー = `useCalendarPage`（/api/schedule-items?scope=calendar + /api/calendar/external-events，同旧页缓存 / 重读）+ `calendarDaysView`（按本地日切分、终日、跨日）；種類 面談 / イベント / 個人 / Google；横幅 = 未連携 / 一条都没有 / 要再連携 / Google 读取失败 / 全部失败（再読み込み）；「連携する」= 旧页同一 `/api/integrations/google_calendar/authorize?returnTo=calendar`；当前时刻线 = 浏览器本地时间。メモ = `/api/notes`（limit 20、noteKind、q、游标，同旧页）+ 选中那条没被 @ 的连络先 `/api/contacts/<id>`；関連 = 正文第一个 @（人 / 活动），否则「N 人」/ 関連なし；要点 = プラン（usedForPlan）/ 音声由来；分组 今週 / 先週 / それ以前（本周一起算），それ以前 = 总数 − 前两组。タスクの詳細 = `/api/tasks/<id>`（+ relatedContactId → `/api/contacts/<id>` 名字 / 会社）+ tasks-client `loadReminders / loadRelatedEvent / loadSourceNote / loadActivities`；写：完了 = `setCompleted`、削除 = `removeWithVersion`（带版本，冲突报错不删）。页头 / 右栏 = `useNsTaskChrome`（同 To-do 一级页）。
+- **缺（不显示，未编造；只在演示数据里画）**：日程提案的「候補」块（日历接口没有候补）；メモ 的「このメモから」卡（メモ带出的任务 / 加点无接口）、「プランの話せたに使う」的 タイプ · 問数 · 点 一句（真实数据：已用 = 不写；不满足条件 = 「面談メモと連絡先1人が必要です」）；タスクの詳細 的要点标签（同 To-do「缺」）、履歴每条的副句（活动记录只有类型与时间）。
+- **决定（按成熟产品惯例；用户睡前授权「自己决定」）**：① 予定の詳細 Popover / 底部面板（#6 / 手机 7）与 予定を追加（#7 / 手机 8）本批不做：点「参加予定のイベント」直接进イベント詳細，面談 / 個人 / Google 予定暂不可点；「＋ 予定を追加」与双击日期格进旧页的追加弹窗（?tab=calendar&new=1&date=）——对标 Google Calendar 点日期格建事件；② 週 / 日 时间轴固定 8:00–21:00（设计稿），之外的予定贴边；重叠两条左右并排（l / r）；③ 当天卡「面談 1 · … · Google 1」细分只在所有来源都读到时写（读不全时只写件数，同设计稿）；④ 空状态的「Google と連携」只在还能连时画；⑤ メモ 名单电脑按 10 条分页（读到哪页补到哪页）、手机滑到底自动读；種類 = すべて / 面談 / 自由メモ（电脑下拉、手机 sliders 面板），並び順只有更新順（接口只按更新排）；⑥ メモを追加 / 編集 抽屉（#46 / 手机 48）本批不做：QuickAdd / N 进旧页追加，編集进旧页并选中那条；开关「プランの話せたに使う」只显示状态，改要进編集；⑦ タスクの詳細：期限「編集」/ リマインダー「設定する」/「編集する」进旧タスク一覧选中那条（?view=all&task=&edit=1）；完了 / 削除 后回 To-do；Esc / 点遮罩关闭；没有关联人时不画对象预览；⑧ 右栏 今日の一手：月 / 日视图 = short（无草稿预览），週 = full（照稿）。
+- **门禁**（--no-cache，:3057）：run-01 42 张 40 过 + 2 张设计侧首张未加载（机器忙）重跑 run-02 过；补设计稿页内图标（info 等）后受影响 14 张重跑全过（run-02）；终轮 run-03 + run-04 42/42（见 §9）。raw 0.0001–0.0011，超阈 0、未归因 0。证据 `~/orbit-sprint-evidence/new-style/task-detail/`。回归：web-NS-task 12/12、web-NS-home 10/10（1 张首次设计侧未加载，单张重跑过）。
+- **真实账号走查**（qa，本机 :3057，Task 三键不用示例数据）：见 §9 本批进度行；qa 本月没有予定 → 月视图为空状态（「予定はまだありません」+ 個人の予定を追加），未連携 Google；有予定的月 / 週 / 日 与横幅各态由门禁示例数据覆盖。证据 `~/orbit-sprint-evidence/new-style/task-detail/live-01/`。
+- **删（切换后）**：`orbit-2026/calendar/CalendarWorkspace.tsx`、`CalendarPresenter.tsx`、`CalendarAgendaRail.tsx`、`CalendarNextMovesRail.tsx`、`CalendarTaskSlot.tsx`、`calendar.module.css`（`CalendarPersonalEditor.tsx` / `MeetingProposalModal.tsx` 等追加 / 面談动作换新后再删；`useCalendarPage.ts`、`calendar-range.ts`、`calendar-view-model.ts`、`calendar-read-client.ts` 保留）；`orbit-2026/memo/MemoWorkspace.tsx` + `memo.module.css`（メモ追加 / 編集抽屉换新后；`memo-model.ts` 保留）；`orbit-2026/todo/TaskListWorkspace.tsx` + `task-list.module.css`（編集 / 已完了一覧换新后）；`orbit-2026/task/TaskContainer.tsx` + `task.module.css`（プラン 也换新后）。
+- **没做（本批，按「先做最常用」）**：プラン 全部（まだない / 確定した直後 / 進行中、連絡の準備 抽屉、目標の切替、目標を編集、方案を見直す、見直し使い切り、目標を達成、達成→次、タイプ詳細 ×2、話したことを記録、面談を提案、スキップ；电脑 #21–#35、手机 22–36）；プランを作る ①–④（#36–#43、手机 37–44）；カレンダー 予定の詳細 / 予定を追加（#6 #7、手机 7 8）；To-do 浮层：下書き 抽屉 ×2、送りましたか、完了→ひとこと、Toast、期限超過をまとめて明日へ、フォロー完了、日程提案 ①③、To-do 空 / 読み込み失敗（#8–#12、#15–#20，手机 9–13、16–21）；メモを追加（#46、手机 48）。
+
+### NSW4-H · 主催（host 稿，2026-11-30 起；进行中，未切换）
+- **设计稿**：电脑 `host-new-style.html` 画板 #0–#38（浅 / 深 = 稿内切换）；手机 `auth-host-mobile.html` 画板 76–153（稿内编号 39–77，各浅深）。手机稿 54–65（公開ページ 28–33，未登录的主催者公开页 /o/<slug>）不在本组，待设计协调会话分派。
+- **做的人**：协调会话（events 主会话）拆成 5 小批，各批只改自己的目录；共用小模板在 `orbit-ns/host/host-parts.tsx`（H2 先写，别的批只读）。
+- **开关 / 本机**：`ns-routes.ts` 键 `hostCenter` `hostNew` `hostEdit` `hostOps` `hostCheckin` `hostProfiles`；dev server :3043（`.next-ns-host`，launch `orbits-ns-host`，带示例数据）；示例数据 `shared/mock/ns-design/host-*.ts`，`?nsfx=` 选画板。
+- **主办方手机端能做全部工作**（用户 11-27 定）：手机稿每页都有，不再出现「请到 PC / App」。
+
+| 批 | 画板（电脑 # / 手机稿内编号） | 路由 | 新写（`orbit-ns/host/` 下） | 接现有数据（只接不改） | 门禁清单 |
+|---|---|---|---|---|---|
+| H1 主催 一级页・作成・主催者ページ | #0–#4 主催（空 / 2 件 / 28 件 / 読み込み中 / エラー）、#5–#7 イベントを作成（読み取る・テンプレート / 読み取り後 / 公開確認）、#38 主催者ページ；手机 39–46、77 | `/app/events/center`、`/center/new`、`/app/events/<id>/edit`（没有单独画板 = 同一张表单）、`/center/profiles(/<id>)` | `center/`、`form/`、`profiles/` | `host-api.ts`（GET /api/host/center、POST /api/host/events、GET / PATCH /api/host/events/<id>、/api/host/organizer-profiles）、`host-model.ts`、`cover-upload.ts`、告知读取（付费 AI，用户点了才调，本机拦截） | `web-NS-host-center.json` |
+| H2 運営 外框・概要・確認弹窗 | #8–#10 概要（開催前 / 当日・公開後 / 下書き + ⋯）、#11–#13 中止 / 日時変更 / プロフィール未完了 確認；手机 47–52 | `/app/events/<id>/operations`（`?tab=overview`） | `host-parts.tsx`（头卡 / 页签 / 摘要带 / 进度轴，全组共用）、`console/` | `GET /api/host/events/<id>/overview`、中止 / 通知等现有写接口（`HostConsole.tsx` 用到的那些） | `web-NS-host-console.json` |
+| H3 マッチング・参加者 | #14–#20 マッチング（空 / 生成中 / 確認・調整 / 移動 / いま公開 / 公開後 / 席を変える）、#21–#25 参加者（空 / 5 名 / 48 名 ⋯ / 詳細抽屉 / 取り消す）；手机 53–64 | 同上 `?tab=matching` / `?tab=people` | `matching/`、`people/` | `HostMatching.tsx` / `HostPeople.tsx` / `HostPersonDrawer.tsx` 用到的接口（生成 = 付费 AI，只在用户点时调，本机拦截） | `web-NS-host-matching.json`、`web-NS-host-people.json` |
+| H4 受付・申込設定 | #26–#28 受付（開場前 / 当日 / オフライン）、#29–#31 申込設定（未作成 / 公開中 / 質問集）；手机 65–70 | `…/operations/check-in`（设计稿把 受付 画成運営的页签）、`?tab=setup` | `checkin/`、`setup/` | `HostKiosk.tsx` + `kiosk-store.ts`（离线队列）、`HostSetup.tsx` + `setup-model.ts` + `QuestionLibrary.tsx` 的接口 | `web-NS-host-checkin.json`、`web-NS-host-setup.json` |
+| H5 レポート・共同運営者 | #32–#35 レポート（開催前 / 全体 / 自分の視点 / プランなし）、#36–#37 共同運営者（抽屉 / 見つからない）；手机 71–76 | `?tab=report`、`&drawer=cohosts` | `report/`、`cohosts/` | `HostReport.tsx` / `HostCohosts.tsx` 用到的接口 | `web-NS-host-report.json` |
+
+- **每批开工后在这张表下面补**：缺（不显示、未编造）/ 决定（对标）/ 门禁结果 / 真实账号走查 / 删（切换后）。
+
+### NSW4-auth · 認証・オンボーディング（auth-onboarding 稿 A–D + auth-host-mobile 稿 A–D，2026-11-30 起；进行中）
+- **范围**：电脑 `auth-onboarding-new-style.html` 画板 1–27（A 落地与认证 11 / B 邮箱验证 3 / C 引导 9 / D はじめの 2 ステップ 4），浅 / 深 = 稿内切换；手机 `auth-host-mobile.html` 画板 1–27（同名，各浅深）。E 主催者公開ページ、F ヘルプ · 404 · メンテナンス、手机 H–J 主催 不在本组（主办归 host 会话；E / F 待协调会话分配）。
+- **画板 → 路由 → 组件 → 数据**
+
+| 画板（电脑 # / 手机 #） | 路由 · 开关键 | 新组件（`orbit-ns/auth/` 下） | 接现有数据 / 逻辑（行为不变） |
+|---|---|---|---|
+| 1 ランディング | `/`（未登录）· `authLanding` | `NsLanding.tsx`（顶栏 `.au-top` + Hero + 使い方 + イベント + 末尾 CTA） | `readLandingEvents()`（イベント两卡）、`enabledOAuthProviders()`；按钮 → 下面的认证弹窗路由 |
+| 2–3 ログイン / パスワード違い | `/app/account/login` · `authLogin` | `NsAuthModal.tsx`（`.ovl` + `.mdl.s` 440，四视图同一弹窗；手机 = 底部面板）+ 底下 `NsLanding` | `use-account-auth.ts`（signIn、401 / 限流文案、next 回跳）、`signInNoteFor`、Google = `signIn("google")` |
+| 4–6 新規登録 / 登録済み / 確認メール送信 | `/app/account/signup` · `authSignup` | 同上（register / taken / mailSent 视图） | `use-account-auth.ts` 注册（409 → taken）、`onMailSent` → 「わかりました」进引导 |
+| 7–8 再設定 申請 / 受付 | `/app/account/forgot-password` · `authForgot` | 同上（forgot / forgotSent） | `use-account-auth.ts` forgot（不论邮箱存在与否同一句） |
+| 9–11 新しいパスワード / 完了 / リンク無効 | `/app/account/reset-password` · `authReset` | 同上（reset / resetDone / resetInvalid） | `use-password-reset.ts`（token 校验、两次一致、过期 / 已用） |
+| 12–14 メール確認 完了 / 期限切れ / 読み込めない | `/verify-email` · `verifyEmail` | `NsVerifyEmail.tsx`（`.card.au-sheet` 440 状态卡，无左栏） | `VerifyEmailPage` 的读取（POST token、7 天过期、网络失败重试） |
+| 15–23 引导 読み込み中 / 第 1 步（名刺済み / 未入力 / QR）/ 第 2 步 / 第 3 步（生成済み / 生成中 / 失敗・回数切れ）/ 再開 | `/app/profile/onboarding` · `onboarding` | `NsOnboarding.tsx`（顶栏 `.au-top` + `.stp` 步骤条 + 左表单 / 右「相手から見えるあなた」+ 操作条）；第 1 步「マッチング情報」卡接 `profile-match/` 的模型 | `onboarding-flow.tsx` 全部状态与读写（草稿自动保存、`/api/profile` PUT 带 matchFields、名刺识别、`match-fields-inference` 只填空项、自己紹介生成 / 次数、logout 保存）、`onboarding-model.ts` 缺项规则 |
+| 24–27 はじめの 2 ステップ（人脈 3 人 / 最初のプラン / 完了 / 読み込めない） | `/app/start` · `start`（在新外壳 `NsShell` 里） | `NsStart.tsx` | `readStartGuideForActor`（`contactsStepDone` / `hasActivePlan`）、`StepPlan` 的计划生成入口；2 步不分先后、不上锁（11-30 用户定「引导可选」），旧 3 步里的「目標」不再单独显示 |
+
+- **缺 / 待定**：电脑 15「読み込み中」与 23「再開」的「（1 / 3 完了）」由现有草稿推得出；落地页 Hero 的产品画面 / 浮卡是固定插图（设计稿写死的示例人名），照画不接数据；全站邮箱未验证提醒条 `.au-vn` 在 NsShell 里（主会话的外壳），本组只在引导 / はじめの 2 ステップ 自己画。
+
+### NSW4-G · 設定 + 全局浮层（settings 稿 37 块 + global-overlays 稿 39 块 + overlays-settings 手机稿 83 块，2026-11-30 起；进行中，未切换）
+- **分批**：G1 設定（电脑 settings 稿 + 手机稿「六 · 設定」+「設定 · 一覧」）→ G2 全局浮层（电脑 global-overlays 稿 + 手机稿 一～五）。浅 / 深 = 电脑稿内切换（`[data-ctl="theme2"]`），手机稿各浅深两块。
+- **共用框架**（新写）：`orbit-ns/settings/NsSettingsFrame.tsx`（电脑 = `NsShell active="settings"` + `.st2` 左 232 分区列表（自己一行 + 4 组 + ログアウト，プラン 右侧当前档位）+ `.st2-main` 页头；手机 = 整页 `.mw-nav ‹ 設定` + `.mw-top` + `.mw-sub`，不画底栏）、`settings/settings-parts.tsx`（设计稿 row / sw / sel / card / band / tl / obj / smp / mdl / drw 等小模板）、`settings/settings-copy.ts`（ST，{ ja, zh, en }，zh / en 取 kit i18n `settings-new-style.json` 与现有 `account/settings-copy.ts` / `copy/account.ts`）。`ns-routes.ts` 加 `settings*` 键（各分区一键，见下表）。示例数据 `shared/mock/ns-design/settings-<分区>.ts`（`ORBIT_REDESIGN_MOCK=ns-<键>`，`?nsfx=` 选画板）。门禁清单 `scripts/visual/views/web-NS-settings-<组>.json`。
+
+| 画板（电脑 # / 手机） | 路由 | ns 键 | 新组件 | 接现有数据（行为不变） |
+|---|---|---|---|---|
+| 設定 · 一覧（手机新增） | /app/settings（<1024） | `settings` | `settings/NsSettingsIndex.tsx` | session（名字 / 邮箱）、`usePlanUsage`（档位） |
+| 1–5 プロフィール 使用中 / 空 / 編集抽屉 / 出错 / 破棄 | /app/profile、/app/settings（≥1024） | `settings`、`profile` | `settings/profile/*` | `AccountProfilePage` 的读写（/api/profile、ProfileEditPanel 的保存、更新の提案 计数、招待コード、头像 NsAvatarPicker） |
+| 6 アカウント · 28–33 退会 1/2・2/2・密码错・主催あり・申請済み・削除完了 | /app/settings/account、…/account/delete、/app/account/pending、/app/account/deleted | `settingsAccount`、`settingsDelete` | `settings/account/*` | `account-rights/*`（AccountOverviewPage / AccountDeletionPage 的接口、hostBlocked、30 天撤回） |
+| 7–9 プラン Free / 上限 / 読み込めない | /app/settings/plan | `settingsPlan` | `settings/plan/*` | `usePlanUsage`、`plan-copy.ts`（aiMonthlyLimitText） |
+| 10–12 iOrbit が使う情報 / 空 / メモリー削除 | /app/settings/iorbit | `settingsIorbit` | `settings/iorbit/*` | `IorbitSettings` / `MemorySettings` 的接口 |
+| 13–15 定期タスク 使用中 / 空 / 作る抽屉 | /app/settings/tasks（+ /new、/[id]） | `settingsTasks` | `settings/tasks/*` | `scheduled-tasks-client.ts` |
+| 16–18 連携 接続済み / 未接続 / 解除 · 19 外部 AI | /app/settings/integrations、…/agent-connections | `settingsIntegrations`、`settingsAgent` | `settings/integrations/*` | `integrations-api.ts`、`AgentConnectionsSettings` 的接口 |
+| 20 日程 · 21–22 通知 / 読み込めない · 23 言語と外観 | /app/settings/schedule、…/notifications、…/appearance | `settingsSchedule`、`settingsNotifications`、`settingsAppearance` | `settings/prefs/*` | `ScheduleSettings`、`notifications/model.ts`、`AppearanceSettings`（主题 / 语言；主色 / 背景 = NsRoot accent，现无存储 → 见缺） |
+| 24–27 データの書き出し 選択 / 準備中 / 完了 / エラー · 34 ヘルプ · 35 権限 | /app/settings/exports、…/help、…/permissions | `settingsExports`、`settingsHelp`、`settingsPermissions` | `settings/misc/*` | `ExportsPage` 接口、`HelpCenterBody` 的 FAQ、`AccountPreparingPage` |
+| 36–38 面談の詳細 / 動かす / キャンセル | Task › カレンダー 的面談（与 NSW4-E 协调入口） | 待定 | `settings/meeting/*` | 现有面談接口（appointment） |
+| G2 ⌘K 1–8 · iOrbit 二级 · 受信箱 二级 · 全局状态 · ホーム編集 | 全局（⌘K / 手机整页搜索）、/app/agent、/app/inbox、/app/home | `search` 等（G2 开工时补） | `orbit-ns/global/*` | `CommandPalette` 的搜索接口、iOrbit 会話接口、通知接口、home 布局接口 |
+- **缺 / 决定 / 门禁 / 走查**：各分区做完时在本节补。
+
 ### P2 以后（开工时按 P1 格式补全）
 | 页 | 路由 | 设计稿 | 现有界面（切换后删） |
 |---|---|---|---|
@@ -265,3 +329,4 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 - 2026-11-30 深夜：NSW4-B 人脈分析（/app/contacts/dashboard 構造 / 機会 / インサイト / 锁住 / 参考値 / 出错 + 名簿页 + 人脈页读取中骨架）新风格完成（门禁 36/36，raw 0–0.0012，0 未归因；pilot / network-overlays 回归全过；qa 走查 52 次无报错；「地域」按 11-29 规则不画；未切换、未提交），详见 §10 NSW4-B。
 - 2026-11-30 深夜：NSW4-C 加人流程（名刺をスキャン / まとめて追加 / 読み取り / 確認 / 完了 / 期限切れ / 手入力 / 統合 / LinkedIn・CSV・vCard 取り込み 1–3 / 4 / 更新の提案 空・少し）新风格完成（门禁 52/52，raw 0–0.0028，1 带 × 2 张归因 [data]；network-overlays 回归全过；qa 走查见 §10；不调 OCR；未切换、未提交），详见 §10 NSW4-C。
 - 2026-11-30 深夜：NSW4-D イベント二级（详情 8 状态 + ⋯ / 取消、参加登録 3 步、会場モード 受付前 / 現場 / R2 / 当日参加 / おすすめ / 全員、参加イベント（+ 参加コード）、評価 結果 / 読み取り中 / 失敗 / ポスター補完、会う準備、参加者一覧 + 手机人のページ、ふりかえり 空 / 少量 / 大量 + お礼の下書き）新风格完成（门禁 `web-NS-events-detail.json` 120/120，raw 0–0.0017，0 未归因；web-NS-events 8/8、web-NS-home 10/10 回归；qa 走查 120 次无报错；不调付费 AI、不写真实活动；今日のレポート / まとめて人脈に追加 / 面談 / 申込内容を編集 抽屉 / Web で開いたとき 未做；未切换、未提交），详见 §10 NSW4-D。
+- 2026-11-30 深夜：NSW4-E Task 二级（カレンダー 月 多い / 少ない / 空 / 一部読めない · 週 · 日、メモ 多い / 手机詳細 / 空、タスクの詳細 + 削除の確認）新风格完成（门禁 42/42：run-03 33 张一次过 + 9 张设计侧未加载 / 机器忙单独重跑 run-04 全过，raw 0.0001–0.0013，超阈 0、未归因 0；web-NS-task 12/12、web-NS-home 10/10 回归全过；qa 走查 カレンダー / メモ / タスクの詳細 × ja 1440 / 1920 / 834 / 390 浅深 + zh / en 1440 / 390 = 36 次：无页面报错、无 4xx / 5xx、无横向溢出、zh / en 下界面无日文；実測：週 / 日 切换与 ‹ ›、手机「完了」→ 回 To-do（completed）、电脑「タスクを削除」→ 確認 → 削除（临时任务，已清理）；未切换、未提交），详见 §10 NSW4-E。プラン 与其余浮层本批未做（清单见 §10 NSW4-E「没做」）。

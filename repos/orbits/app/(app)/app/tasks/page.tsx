@@ -13,6 +13,10 @@ import type { LifecyclePageSearchParams } from "./lifecycle-pages-route-service"
 import { NsTasksScreen } from "../orbit-ns/tasks/NsTasksScreen";
 import type { NsTasksFixtureVariant } from "../orbit-ns/tasks/tasks-vm";
 import { nsDesignFixtureOn, nsEnabledPages, nsKeepsOld } from "../orbit-ns/ns-routes";
+import { NsCalendarScreen } from "../orbit-ns/tasks/calendar/NsCalendarScreen";
+import type { NsCalendarFixtureVariant } from "../orbit-ns/tasks/calendar/calendar-vm";
+import { NsMemoScreen } from "../orbit-ns/tasks/memo/NsMemoScreen";
+import { NsTaskDetailLayer } from "../orbit-ns/tasks/detail/NsTaskDetail";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +30,10 @@ export const dynamic = "force-dynamic";
 // カレンダー / プラン / メモ（?tab=…）、旧タスク一覧（?view=）、选中某条（?task=）仍是旧页面（ns-routes nsKeepsOld）。
 // 本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-tasks，非生产），`?nsfx=fresh|filter|add|done` 选画板。
 const NS_VARIANTS: readonly NsTasksFixtureVariant[] = ["default", "fresh", "filter", "add", "done"];
+// NSW4-E（task-detail 稿）：ORBIT_NS 含 taskCalendar / taskMemo / taskDetail 时，对应页签 / 任务详情走新页面（ns-routes nsKeepsOld 分开）；
+// 本机门禁 ORBIT_REDESIGN_MOCK=ns-<键>（非生产），`?nsfx=` 选画板。
+const NS_CAL_VARIANTS: readonly NsCalendarFixtureVariant[] = ["many", "few", "empty", "partial", "week", "day"];
+const nsfxOf = (params: unknown) => { const raw = (params as { nsfx?: string | string[] } | undefined)?.nsfx; return Array.isArray(raw) ? raw[0] : raw; };
 export default async function AppTasksPage({ searchParams }: { searchParams?: Promise<LifecyclePageSearchParams & { tab?: string; plan?: string; new?: string; date?: string; task?: string | string[]; memo?: string; contactId?: string }> } = {}) {
   const params = await searchParams;
   const tab = taskTabFrom(params?.tab);
@@ -45,7 +53,27 @@ export default async function AppTasksPage({ searchParams }: { searchParams?: Pr
     const next = `/app/tasks${continuation.size ? `?${continuation}` : ""}`;
     redirect(`/app/account/login?${new URLSearchParams({ next })}`);
   }
-  if (nsEnabledPages().includes("tasks") && !nsKeepsOld("tasks", params as Record<string, string | string[] | undefined> | undefined)) {
+  const nsPages = nsEnabledPages();
+  const nsQuery = params as Record<string, string | string[] | undefined> | undefined;
+  if (nsPages.includes("taskCalendar") && !nsKeepsOld("taskCalendar", nsQuery)) {
+    if (!nsDesignFixtureOn("taskCalendar")) return <NsCalendarScreen initialDate={date} />;
+    const variant = NS_CAL_VARIANTS.find((v) => v === nsfxOf(params)) ?? "many";
+    const { nsCalendarDesignFixture } = await import("../../../../shared/mock/ns-design/tasks-calendar");
+    return <NsCalendarScreen fixture={nsCalendarDesignFixture(variant)} />;
+  }
+  if (nsPages.includes("taskMemo") && !nsKeepsOld("taskMemo", nsQuery)) {
+    if (!nsDesignFixtureOn("taskMemo")) return <NsMemoScreen initialSelectedId={typeof params?.memo === "string" && params.memo ? params.memo : undefined} />;
+    const variant = nsfxOf(params) === "empty" ? "empty" : nsfxOf(params) === "detail" ? "detail" : "many";
+    const { nsMemoDesignFixture } = await import("../../../../shared/mock/ns-design/tasks-memo");
+    return <NsMemoScreen fixture={nsMemoDesignFixture(variant)} mobileDetail={variant === "detail"} />;
+  }
+  if (nsPages.includes("taskDetail") && taskId && !nsKeepsOld("taskDetail", nsQuery)) {
+    if (!nsDesignFixtureOn("taskDetail")) return <NsTaskDetailLayer id={taskId}><NsTasksScreen /></NsTaskDetailLayer>;
+    const { nsTaskDetailDesignFixture } = await import("../../../../shared/mock/ns-design/tasks-detail");
+    const { nsTasksDesignFixture } = await import("../../../../shared/mock/ns-design/tasks");
+    return <NsTaskDetailLayer id={taskId} fixture={nsTaskDetailDesignFixture()} confirm={nsfxOf(params) === "delete"}><NsTasksScreen fixture={nsTasksDesignFixture("default")} /></NsTaskDetailLayer>;
+  }
+  if (nsPages.includes("tasks") && !nsKeepsOld("tasks", params as Record<string, string | string[] | undefined> | undefined)) {
     if (!nsDesignFixtureOn("tasks")) return <NsTasksScreen initialAdd={params?.new === "1"} />;
     const raw = (params as { nsfx?: string | string[] } | undefined)?.nsfx;
     const value = Array.isArray(raw) ? raw[0] : raw;
