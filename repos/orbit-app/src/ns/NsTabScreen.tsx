@@ -10,7 +10,7 @@ import { NsText } from "./NsText";
 import { UiPressable } from "../components/ui/Pressable";
 import type { MainTab } from "../view-models/app-navigation";
 import { NsAvatar, NsIconButton } from "./components";
-import { NsBrandMark } from "./human";
+import { NsBrandMark, type NsAvatarChoice } from "./human";
 import { TabPageBar } from "../components/TabPageBar";
 import { NsTabBar } from "./NsTabBar";
 import { createNsStyles } from "./theme";
@@ -31,8 +31,10 @@ export interface NsShellProps {
   onInbox: () => void;
   meLabel: string;
   meInitial: string;
-  /** 自己的人像头像 seed（"user:<账号 ID>"，同 Web useNsSelfSeed；「プロフィール画像」字段做好之前的临时规则）。门禁示例数据不给。 */
+  /** 自己的人像头像 seed（"user:<账号 ID>"，同 Web useNsSelfSeed）：没选过プロフィール画像时按它稳定挑一张。门禁示例数据不给。 */
   meSeed?: string | null | undefined;
+  /** 自己选的プロフィール画像（self-profile 副本的 publicProfile.avatar，src/ns/self-avatar.ts）；没选过 = null，回退按 meSeed。 */
+  meChoice?: NsAvatarChoice | null | undefined;
   onMe: () => void;
 }
 
@@ -46,7 +48,7 @@ export function NsShellBar(p: NsShellProps) {
       <NsIconButton testID="ns-shell-search" icon="search" label={p.searchLabel} onPress={p.onSearch} />
       <NsIconButton testID="ns-shell-inbox" icon="inbox" label={p.inboxLabel} onPress={p.onInbox} dot={p.inboxUnread} />
       <UiPressable testID="ns-shell-me" accessibilityRole="button" accessibilityLabel={p.meLabel} onPress={p.onMe} hitSlop={4} style={s.me}>
-        <NsAvatar text={p.meInitial} size={30} self seed={p.meSeed} />
+        <NsAvatar text={p.meInitial} size={30} self seed={p.meSeed} choice={p.meChoice} />
       </UiPressable>
     </View>
   );

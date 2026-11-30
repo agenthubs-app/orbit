@@ -2,6 +2,7 @@ import { useRouter, type Href } from "expo-router";
 import { AppScreen } from "../../components/AppScreen";
 import { Button, Card, OfflineBar, Skeleton, UiText, useToast } from "../../components/ui";
 import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
+import { AccountAvatarEntry } from "./AccountAvatarEntry";
 import { AccountEditorContent } from "./AccountEditorContent";
 import { accountDestination } from "./account-api";
 import { useAccountEditor } from "./useAccountEditor";
@@ -16,6 +17,7 @@ export function AccountEditScreen() {
       <Button label={t("me.retry")} onPress={state.reload} /> : null}</Card> : null}
     {!state.session && state.resource.kind !== "loading" ? <Card><UiText>{t("me.loadError")}</UiText>
       <Button label={t("me.retry")} onPress={state.refresh} /></Card> : null}
+    {state.session ? <AccountAvatarEntry name={state.baseProfile?.displayName ?? state.session.draft.displayName} disabled={state.offline} /> : null}
     {state.session ? <AccountEditorContent draft={state.session.draft} t={t} patch={state.patch} contactErrors={state.contactErrors} onTags={field => router.push(accountDestination(`/profile/tags?kind=${field}`, state.path) as Href)} /> : null}
     {state.session ?
       <Button label={t("me.preview")} variant="secondary" onPress={() => router.push(accountDestination("/profile/preview", state.path) as Href)} /> : null}

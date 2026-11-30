@@ -64,6 +64,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/showcase/ns/events.tsx', path: '/showcase/ns/events', title: 'NS イベント 像素门禁页（开发包和 TestFlight，events-mobile.html 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里；封面图读 Pexels 网图）', offline: '照常显示（封面图需联网）' },
   { file: 'app/showcase/ns/home.tsx', path: '/showcase/ns/home', title: 'NS ホーム 像素门禁页（开发包和 TestFlight，home-mobile.html 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里；封面图读 Pexels 网图）', offline: '照常显示（封面图需联网）' },
   { file: 'app/showcase/ns/task.tsx', path: '/showcase/ns/task', title: 'NS Task 像素门禁页（开发包和 TestFlight，task-mobile.html 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
+  { file: 'app/showcase/ns/avatar.tsx', path: '/showcase/ns/avatar', title: 'NS プロフィール画像 抽屉像素门禁页（开发包和 TestFlight，avatar-picker.html 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/+html.tsx', path: '(浏览器外壳)', title: '浏览器版 HTML 外壳', classification: 'device-only', reads: '无', offline: '照常加载' },
   { file: 'app/index.tsx', path: '/', title: '入口跳转', classification: 'device-only', reads: '无', offline: '跳到首页或登录页' },
   { file: 'app/help.tsx', path: '/help', title: '公开帮助与本地 FAQ（R18b）', classification: 'device-only', reads: '本地静态 FAQ；支持邮箱未配置', offline: '帮助、搜索与法务入口照常可用' },

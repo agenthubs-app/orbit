@@ -27,6 +27,7 @@ import type { NsIllKind } from "../../components";
 import { NsNetworkFilterSheet, type NsFilterGroup } from "./NsNetworkFilterSheet";
 import { NsNetworkView } from "./NsNetworkView";
 import { nsMonthly, nsNetworkRow, nsStrength, nsStrengthCounts, type NsStrength } from "./ns-network-model";
+import { useNsSelfAvatar } from "../../self-avatar";
 
 const PAGE = 30;
 const MET_COPY = { event: "network.metEvent", referral: "network.metReferral", visit: "network.metVisit", other: "network.metOther" } as const;
@@ -41,6 +42,7 @@ export function NsNetworkScreen({ scopeKey, now = () => Date.now() }: { scopeKey
   const tt = t as unknown as (key: string, values?: Record<string, string | number>) => string;
   const router = useRouter();
   const auth = useOrbitAuthSession();
+  const selfAvatar = useNsSelfAvatar();
   const nowMs = now();
   const remembered = memory.get(scopeKey);
   const [tab, setTab] = useState<NetworkTab>(remembered?.tab ?? "all");
@@ -122,7 +124,7 @@ export function NsNetworkScreen({ scopeKey, now = () => Date.now() }: { scopeKey
     <>
       <NsNetworkView
         shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push((query.trim() ? `/search?q=${encodeURIComponent(query.trim())}` : "/search") as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
-          onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, onMe: () => router.push("/profile" as Href) }}
+          onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: selfAvatar, onMe: () => router.push("/profile" as Href) }}
         total={total} addedThisMonth={header?.added ?? 0} monthly={monthly.monthly} firstMonth={monthly.firstMonth} lastMonth={monthly.lastMonth}
         strength={unlocked && strengthCounts ? strengthCounts : null}
         unlockRemaining={unlocked ? null : NETWORK_ANALYSIS_UNLOCK_CONTACTS - total} unlockAt={NETWORK_ANALYSIS_UNLOCK_CONTACTS}

@@ -104,6 +104,17 @@ export type ProfileCompletenessFieldCode =
   | "targetRelationshipTypes"
   | "preferredIntroChannels";
 
+// 2026-11-30 プロフィール画像（第一期）：本人从 8 张人像（style = 设计稿 ns.js AV_SET.id）× 8 种底色（bg = AV_BG 下标 0–7）里选一张。
+// 存在资料 payload 的 publicProfile.avatar（不需迁移）。照片（上传 + 裁剪）是之后的阶段，届时以新的 kind 追加。
+// 读时宽容：未知 / 不合法的值按「没有」处理（客户端退回按 ID 固定挑一张）。
+export type ProfileAvatarStyleCode = "m1" | "m2" | "m3" | "m4" | "f1" | "f2" | "f3" | "f4";
+export interface ProfileAvatarContract {
+  kind: "portrait";
+  style: ProfileAvatarStyleCode;
+  /** 底色下标 0–7。 */
+  bg: number;
+}
+
 // 社交联系方式；email/phone 之外的句柄。
 export interface ContactHandlesContract {
   email?: string;
@@ -151,6 +162,8 @@ export interface ManualProfileContract extends IndustrySelectionContract {
   topics?: readonly string[];
   spokenLanguages?: readonly string[];
   matchFields?: ProfileMatchFieldsContract;
+  /** 2026-11-30 プロフィール画像；没选过 = 省略（null 只出现在 PUT 里表示清除）。 */
+  avatar?: ProfileAvatarContract | null;
   updatedAt: string;
 }
 
@@ -172,6 +185,8 @@ export interface PublicProfileProjectionContract extends IndustrySelectionContra
   seeking?: readonly string[];
   topics?: readonly string[];
   spokenLanguages?: readonly string[];
+  /** 2026-11-30 プロフィール画像（他人也看得到）；没选过 = 省略。 */
+  avatar?: ProfileAvatarContract;
   updatedAt: string;
 }
 

@@ -8,6 +8,7 @@ import {
   type LastTouch, type NetworkPointKind, type NetworkRecommendationBasis,
 } from "../../../api/compute/network-list-derivations";
 import type { ContactCardDTO } from "../../../api/contract/contact-card-page";
+import { nsContactAvatarChoice } from "../../avatar-model";
 import type { NsTagTone } from "../../components";
 import type { NsNetworkRow } from "./NsNetworkView";
 
@@ -88,10 +89,12 @@ export function nsNetworkRow(card: ContactCardDTO, input: NsRowInput & { nowMs: 
     ? (point.missingFields?.length ? input.t("network.ns.missingLine", { fields: point.missingFields.map((field) => input.t(MISSING_COPY[field] ?? "network.ns.fieldRole")).join(input.t("network.ns.fieldJoin")) }) : "")
     : point.basis;
   const touch = nsLastTouchText(lastTouch(card, input.nowMs), input.t);
+  const avatarChoice = nsContactAvatarChoice(card);
   return {
     id: card.id,
     initial: Array.from(card.displayName.trim())[0] ?? "?",
     avatarSeed: card.id,
+    ...(avatarChoice ? { avatarChoice } : {}),
     name: card.displayName,
     ...(org ? { org } : {}),
     ...(point ? { tag: { label: input.t(POINT_COPY[point.kind]), tone: POINT_TONE[point.kind] } } : {}),

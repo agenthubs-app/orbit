@@ -26,6 +26,7 @@ import { NsEventsFilterSheet } from "./NsEventsFilterSheet";
 import { NsEventsView } from "./NsEventsView";
 import { conditionCount, eventsQueryFromParams, NS_EVENTS_DEFAULT_QUERY, nsDiscoverPath, nsEventsData, type EventsT } from "./ns-events-model";
 import type { ZodType } from "zod";
+import { useNsSelfAvatar } from "../../self-avatar";
 
 const UPCOMING_PATH = "/api/events/mine?range=upcoming";
 const PAST_PATH = "/api/events/mine?range=past&limit=50";
@@ -48,6 +49,7 @@ export function NsEventsScreen({ scopeKey = "default", now = () => Date.now() }:
   const tt = t as unknown as EventsT;
   const router = useRouter();
   const auth = useOrbitAuthSession();
+  const selfAvatar = useNsSelfAvatar();
   const server = useOrbitApiBaseUrl();
   const nowMs = now();
   const params = useLocalSearchParams<Record<string, string | string[]>>();
@@ -133,7 +135,7 @@ export function NsEventsScreen({ scopeKey = "default", now = () => Date.now() }:
   return (
     <NsEventsView
       shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push((q ? `/search?q=${encodeURIComponent(q)}` : "/search") as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
-        onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, onMe: () => router.push("/profile" as Href) }}
+        onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: selfAvatar, onMe: () => router.push("/profile" as Href) }}
       going={data.going}
       search={search}
       onSearch={setSearch}

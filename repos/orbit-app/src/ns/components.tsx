@@ -24,7 +24,7 @@ export function NsCard({ children, style, testID }: { children: ReactNode; style
  *  outline = .avs 叠放时 2px 卡面色外圈；well = 示例行 .mw-smp 里的浅灰底（人像盖住，只在画字时可见）。 */
 export function NsAvatar({ text, size = 32, self = false, well = false, seed, choice, outline }: {
   text: string; size?: 26 | 30 | 32; self?: boolean; well?: boolean; seed?: string | null | undefined;
-  /** 用户自选人像（publicProfile.avatar，契约接入后传）；没选过 = undefined，回退按 seed 稳定取值。 */
+  /** 用户自选人像（publicProfile.avatar / ContactCardDTO.avatar，经 avatar-model 宽容读取）；没选过 = null / undefined，回退按 seed 稳定取值。 */
   choice?: NsAvatarChoice | null | undefined; outline?: string | undefined;
 }) {
   const { s, c, dark } = useStyles();
@@ -206,14 +206,15 @@ export function NsSearchToolbar({ placeholder, value, onChangeText, filterLabel,
 }
 
 /** .mw-row：名单一行 = 头像 · 名字 + 会社（灰）/ 标签 + 一句 · 右：日期（粗）+ 方式。 */
-export function NsPersonRow({ initial, seed, name, org, tag, memo, when, how, onPress, testID }: {
-  initial: string; /** 人像头像的 seed（联系人 ID；门禁示例数据不给）。 */ seed?: string | undefined; name: string; org?: string | undefined; tag?: { label: string; tone: NsTagTone } | undefined; memo?: string | undefined;
+export function NsPersonRow({ initial, seed, choice, name, org, tag, memo, when, how, onPress, testID }: {
+  initial: string; /** 人像头像的 seed（联系人 ID；门禁示例数据不给）。 */ seed?: string | undefined;
+  /** 对方自己选的プロフィール画像（已连上的 Orbit 用户）；没有 = 按 seed 挑。 */ choice?: NsAvatarChoice | null | undefined; name: string; org?: string | undefined; tag?: { label: string; tone: NsTagTone } | undefined; memo?: string | undefined;
   when?: string | undefined; how?: string | undefined; onPress: () => void; testID?: string;
 }) {
   const { s } = useStyles();
   return (
     <UiPressable testID={testID} accessibilityRole="button" accessibilityLabel={name} onPress={onPress} style={s.row}>
-      <NsAvatar text={initial} seed={seed} />
+      <NsAvatar text={initial} seed={seed} choice={choice} />
       <View style={s.rowMain}>
         {/* 设计：<b>名字 <span>会社</span></b>——空格属于 14px 粗体的名字，不属于 12px 的会社。 */}
         <NsText numberOfLines={1} maxFontSizeMultiplier={1} style={s.rowName}>{org ? `${name} ` : name}{org ? <NsText style={s.rowOrg}>{org}</NsText> : null}</NsText>

@@ -8,7 +8,7 @@
 //     App 没有底色类（mc* / b t p a），所以是 fnv(首字 + "|")。
 //   i = h % 8（4 男 4 女），底色 = (h >>> 4) % 8。
 // 只有「首字」头像换成人像（空、超过 2 字、+3 / 数字 / … 照原样画字）。
-// 用户自选（{ style: "m1"…"f4", bg: 0–7 }，存 publicProfile.avatar）优先；按 ID 稳定取值只是「没选过」时的回退。字段接入等契约。
+// 用户自选（{ style: "m1"…"f4", bg: 0–7 }，存 publicProfile.avatar；Web 契约 3e60554b4，读取见 ./avatar-model.ts）优先；按 ID 稳定取值只是「没选过」时的回退。
 import { useId } from "react";
 import { View } from "react-native";
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path, Rect } from "../components/ui/svg";
@@ -38,7 +38,7 @@ export function nsIsInitial(text: string): boolean {
   return Boolean(t) && [...t].length <= 2 && !/^[+\d…]/u.test(t);
 }
 
-/** 用户自选人像（第一期，publicProfile.avatar，契约由 Web 会话定）：style m1–m4 / f1–f4 ↔ human(i, b) 的 i = 0–3 / 4–7
+/** 用户自选人像（第一期，publicProfile.avatar = ProfileAvatarContract 的 style / bg）：style m1–m4 / f1–f4 ↔ human(i, b) 的 i = 0–3 / 4–7
  *  （AV_SET 顺序：m1 短发 / m2 侧分 / m3 卷发 / m4 寸头胡子 / f1 长直 / f2 波波 / f3 马尾 / f4 丸子头），bg 0–7 ↔ b（NS_AV_BG 下标）。 */
 export type NsAvatarStyle = "m1" | "m2" | "m3" | "m4" | "f1" | "f2" | "f3" | "f4";
 export interface NsAvatarChoice { style: NsAvatarStyle; bg: number }

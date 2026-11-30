@@ -13,8 +13,8 @@
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 12 |
 | 只能在线 | 61 |
-| 不读账号数据（布局、跳转、本机设置） | 44 |
-| 合计（路由文件） | 145 |
+| 不读账号数据（布局、跳转、本机设置） | 45 |
+| 合计（路由文件） | 146 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -144,6 +144,7 @@
 | `/showcase/ns/events` | NS イベント 像素门禁页（开发包和 TestFlight，events-mobile.html 示例数据） | 无（示例数据打包在 App 里；封面图读 Pexels 网图） | 照常显示（封面图需联网） |
 | `/showcase/ns/home` | NS ホーム 像素门禁页（开发包和 TestFlight，home-mobile.html 示例数据） | 无（示例数据打包在 App 里；封面图读 Pexels 网图） | 照常显示（封面图需联网） |
 | `/showcase/ns/task` | NS Task 像素门禁页（开发包和 TestFlight，task-mobile.html 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
+| `/showcase/ns/avatar` | NS プロフィール画像 抽屉像素门禁页（开发包和 TestFlight，avatar-picker.html 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `(浏览器外壳)` | 浏览器版 HTML 外壳 | 无 | 照常加载 |
 | `/` | 入口跳转 | 无 | 跳到首页或登录页 |
 | `/help` | 公开帮助与本地 FAQ（R18b） | 本地静态 FAQ；支持邮箱未配置 | 帮助、搜索与法务入口照常可用 |
@@ -317,6 +318,7 @@
 | `app/showcase/components/index.tsx` | `/showcase/components` | device-only |
 | `app/showcase/copy.tsx` | `/showcase/copy` | device-only |
 | `app/showcase/icons.tsx` | `/showcase/icons` | device-only |
+| `app/showcase/ns/avatar.tsx` | `/showcase/ns/avatar` | device-only |
 | `app/showcase/ns/events.tsx` | `/showcase/ns/events` | device-only |
 | `app/showcase/ns/home.tsx` | `/showcase/ns/home` | device-only |
 | `app/showcase/ns/network.tsx` | `/showcase/ns/network` | device-only |

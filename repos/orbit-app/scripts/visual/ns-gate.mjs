@@ -4,6 +4,7 @@
 // 用法：
 //   node scripts/visual/ns-gate.mjs --suite scripts/visual/ns-views/network.json --udid <模拟器> --out <目录> [--only id,id] [--theme light|dark]
 // 清单每项：{ id, design, board（画板 id，如 b2）, path（开发开关 open-path）, regions: [{ name, design: [y, h], app: [y, h] }] }
+//   不是画板的设计稿：board 换成 designSelector（+ designRemove / designCssDark），见 ns-views/avatar.json。
 //   区域坐标都是「点」（390 宽）；design 从画板顶算，app 从屏幕顶算。App 与 Web 手机稿的系统差异（app-diff-mobile.html）
 //   ——状态栏 47 vs 44、标签栏离底 安全区+8——在清单的区域坐标里对位，不算差异。
 // 需要：designs 预览（:3320）、Metro 带 EXPO_PUBLIC_ORBIT_REDESIGN_MOCK=open-path、App 已装在 --udid 上。
@@ -40,6 +41,9 @@ async function designPng(browser, view, theme) {
   await page.waitForTimeout(1200);
   // 只为对位：比如只比底部面板时，把背后页面里带小数的高度压成整数，让面板落在整像素上（不改被比的那一块）。
   if (view.designCss) await page.addStyleTag({ content: view.designCss });
+  // 不是 kit 画板的设计稿（如 shell-polish avatar-picker.html）：designSelector 指定要截的元素，designRemove 去掉第一期不做的块，
+  // designCssDark = 设计稿没有深色时按 App 深色 token 推出来的深色（只在 dark 主题加）。截图前同样把元素挪到整数 y。
+  if (view.designSelector) return selectorPng(page, ctx, view, theme, file);
   let el = await page.$(`#${view.board} .m3.mw[data-theme=${theme}]`);
   // designSnap：画框 y 是小数（画板列表前面的文字高度带小数，如 340.5）时，Chrome 把画框内容对齐到整像素、截图却从小数处裁，
   // 整张设计图比 getComputedStyle 的坐标低约 1pt。把这块画板相对下移到整数 y 再截（只移整块，不改画框里的任何尺寸）。
@@ -52,6 +56,20 @@ async function designPng(browser, view, theme) {
   if (view.designClick) for (const sel of [].concat(view.designClick)) await el.$eval(sel, (n) => n.click());
   // 画框的 40 圆角与外描边不属于界面：截成直角（App 截图是整屏）。
   await el.evaluate((n) => { n.style.borderRadius = "0"; n.style.boxShadow = "none"; });
+  await el.screenshot({ path: file });
+  await ctx.close();
+  return lib.readPng(file);
+}
+
+async function selectorPng(page, ctx, view, theme, file) {
+  if (view.designRemove) await page.evaluate((sel) => document.querySelectorAll(sel).forEach((n) => n.remove()), view.designRemove);
+  if (theme === "dark" && view.designCssDark) await page.addStyleTag({ content: view.designCssDark });
+  await page.waitForTimeout(300);
+  let el = await page.$(view.designSelector);
+  const y = await el.evaluate((n) => n.getBoundingClientRect().y + window.scrollY);
+  const frac = y - Math.floor(y);
+  if (frac > 0.001) await page.addStyleTag({ content: `${view.designSelector} { position: relative; top: ${1 - frac}px; }` });
+  el = await page.$(view.designSelector);
   await el.screenshot({ path: file });
   await ctx.close();
   return lib.readPng(file);

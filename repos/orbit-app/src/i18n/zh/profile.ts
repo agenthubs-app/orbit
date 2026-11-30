@@ -166,4 +166,17 @@ export const profile = {
   "profile.previewConnect": "加入人脉（预览）",
   "profile.noEditSession": "编辑草稿尚未准备好，请返回资料页重试。",
   "profile.bioCount": "{count}/{limit}",
+  // 2026-11-30 プロフィール画像（第一期：人像 + 底色；抽屉 src/ns/avatar-picker.tsx，入口 資料編集）
+  "profile.avatar.title": "头像",
+  "profile.avatar.where": "会显示在名片交换和人脉里",
+  "profile.avatar.art": "插画",
+  "profile.avatar.bg": "背景色",
+  "profile.avatar.cancel": "取消",
+  "profile.avatar.save": "保存",
+  "profile.avatar.close": "关闭",
+  "profile.avatar.saved": "头像已更换",
+  "profile.avatar.failed": "没能保存，请再试一次",
+  "profile.avatar.change": "更换",
+  "profile.avatar.pick": "人像 {n}",
+  "profile.avatar.color": "背景色 {n}",
 } as const;

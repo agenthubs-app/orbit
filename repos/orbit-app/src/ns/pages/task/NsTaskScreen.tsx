@@ -50,6 +50,7 @@ import { NsTaskView, type NsTaskMoveView } from "./NsTaskView";
 import { NS_TASK_PAGE_SIZE, nsAiMoves, nsDecisions, nsFallbackMoves, nsTaskClock, nsTaskHead, nsTaskPlannedDate, nsTaskRow, nsTaskSelect, nsTaskSub,
   type NsMoveData, type NsTaskAddDue, type NsTaskRowData, type NsTaskScope, type TaskT } from "./ns-task-model";
 import { PersonalScheduleDateTimePicker } from "../../../screens/schedule/PersonalScheduleDateTimePicker";
+import { useNsSelfAvatar } from "../../self-avatar";
 
 const UPCOMING_PATH = "/api/events/mine?range=upcoming";
 const TOAST_MS = 5_000;
@@ -69,6 +70,7 @@ export function NsTaskScreen({ scopeKey = "default" }: { scopeKey?: string } = {
   const router = useRouter();
   const toastApi = useToast();
   const auth = useOrbitAuthSession();
+  const selfAvatar = useNsSelfAvatar();
   const server = useOrbitApiBaseUrl();
   const actorId = auth.actorId ?? "";
   const ready = auth.ready && auth.signedIn && server.ready && Boolean(actorId);
@@ -275,7 +277,7 @@ export function NsTaskScreen({ scopeKey = "default" }: { scopeKey?: string } = {
     <>
       <NsTaskView
         shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push("/search" as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
-          onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, onMe: () => router.push("/profile" as Href) }}
+          onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: selfAvatar, onMe: () => router.push("/profile" as Href) }}
         sub={nsTaskSub({ ...head, doneWeek: tasks ? head.doneWeek : null }, tt)}
         onTile={(segment) => openMainTab(router, `/task?seg=${segment}`)}
         move={moveView}

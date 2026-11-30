@@ -1,0 +1,20 @@
+{
+ "_note": "プロフィール画像を選ぶ（头像第一期，App 底部抽屉）。设计稿 new-style/shell-polish_2026-11-30/avatar-picker.html 不是 kit 画板 → designSelector 截右侧手机画框 .phone（390 × 760，画框圆角 / 外描边去掉：画框不属于界面），designRemove 去掉「写真をアップロード」一行（第一期不做，用户 2026-11-30 定，不是归因）。去掉后抽屉 #m 高 532.56，在画框里从 y 227.44 起。App：抽屉贴屏幕底、底部内边距 22 + 安全区 34（同 Web calc(22px + env(safe-area-inset-bottom))），比较区从 844 − 34 − 532.56 = 277.44 起、高 532.56（安全区那一截是抽屉的白底延伸，不在稿里）。示例数据同稿：人像 m2 · 底色 2 · 佐藤 健一（fixtures/ns-avatar-mobile.ts）。设计稿没有深色：designCssDark 按 App 新风格深色 token（页面 #000、卡片 #17171A + 1px .09、控件 1px .12、文字 #E6E7EF、主色填色 #6A7BDF 无投影；遮罩 rgba(0,0,0,.6)，同 Web avatar-picker.css 的深色推法）把稿里同一结构换成深色，只验深色下的结构与对位。开发包从 Metro 拉 11 MB 字体，等 20 s。",
+ "designBase": "http://localhost:3320/redesign-2026-10/new-style/shell-polish_2026-11-30/",
+ "attribution": "avatar-attribution.json",
+ "views": [
+  {
+   "id": "avatar-sheet",
+   "design": "avatar-picker.html",
+   "designSelector": ".phone",
+   "designRemove": ".up",
+   "designCss": ".phone { border-radius: 0 !important; box-shadow: none !important; }",
+   "designCssDark": "body, .phone { background: #000 !important; } #m.sheet { background: #17171A !important; box-shadow: 0 0 0 1px rgba(255,255,255,.09) !important; } #m .grab { background: #3A3A3F !important; } #m .hd h2, #m .pv b { color: #E6E7EF !important; } #m .pv .big { box-shadow: 0 0 0 1px rgba(255,255,255,.10), 0 6px 16px -6px rgba(60,40,20,.3) !important; } #m .opt { box-shadow: 0 0 0 1px rgba(255,255,255,.10) !important; } #m .opt.on { box-shadow: 0 0 0 2.5px #17171A, 0 0 0 4.5px #E6E7EF !important; } #m .sw i { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14) !important; } #m .sw i.on { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 0 0 2px #17171A, 0 0 0 4px #E6E7EF !important; } #m .btn.lift-sm { background: #17171A !important; color: #E6E7EF !important; box-shadow: 0 0 0 1px rgba(255,255,255,.12) !important; } #m .btn.p { background: #6A7BDF !important; box-shadow: none !important; }",
+   "path": "/showcase/ns/avatar",
+   "wait": 20000,
+   "regions": [
+    { "name": "sheet", "design": [227.44, 532.56], "app": [277.44, 532.56] }
+   ]
+  }
+ ]
+}

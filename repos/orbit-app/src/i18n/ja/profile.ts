@@ -166,4 +166,17 @@ export const profile = {
   "profile.previewConnect": "つながる（プレビュー）",
   "profile.noEditSession": "編集下書きを準備できません。プロフィール画面からやり直してください。",
   "profile.bioCount": "{count}/{limit}",
+  // 2026-11-30 プロフィール画像（第一期：人像 + 底色；抽屉 src/ns/avatar-picker.tsx，入口 資料編集）
+  "profile.avatar.title": "プロフィール画像",
+  "profile.avatar.where": "名刺交換・人脈に表示されます",
+  "profile.avatar.art": "イラスト",
+  "profile.avatar.bg": "背景色",
+  "profile.avatar.cancel": "キャンセル",
+  "profile.avatar.save": "保存",
+  "profile.avatar.close": "閉じる",
+  "profile.avatar.saved": "プロフィール画像を変更しました",
+  "profile.avatar.failed": "保存できませんでした。もう一度お試しください",
+  "profile.avatar.change": "変更",
+  "profile.avatar.pick": "人像 {n}",
+  "profile.avatar.color": "背景色 {n}",
 } as const;

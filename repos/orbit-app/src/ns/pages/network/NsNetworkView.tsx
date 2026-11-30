@@ -7,6 +7,7 @@ import { NsText } from "../../NsText";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
 import { NsAddTiles, NsAxis, NsBars, NsCard, NsDeltaPill, NsPersonRow, NsRing, NsSearchToolbar, NsSkeletonRow, NsStackLegend, type NsIllKind, type NsTagTone } from "../../components";
 import { NsTabScreen, type NsShellProps } from "../../NsTabScreen";
+import type { NsAvatarChoice } from "../../human";
 import { createNsStyles } from "../../theme";
 
 export interface NsNetworkRow {
@@ -14,6 +15,8 @@ export interface NsNetworkRow {
   initial: string;
   /** 人像头像的 seed（联系人 ID）；门禁示例数据不给，按设计稿规则挑。 */
   avatarSeed?: string | undefined;
+  /** 对方自己选的プロフィール画像（ContactCardDTO.avatar，只有已连上的 Orbit 用户带）；没有 = 按 avatarSeed 挑。 */
+  avatarChoice?: NsAvatarChoice | null | undefined;
   name: string;
   org?: string | undefined;
   tag?: { label: string; tone: NsTagTone } | undefined;
@@ -106,7 +109,7 @@ export function NsNetworkView(p: NsNetworkViewProps) {
       ) : null}
       <NsSearchToolbar placeholder={t("network.ns.search")} value={p.query} onChangeText={p.onQuery} filterLabel={t("network.filter")} onFilter={p.onFilter} filterCount={p.filterCount} filterOpen={p.filterOpen ?? false} />
       {p.rows.length || p.loadingMore ? <NsCard testID="ns-network-list" style={s.list}>
-        {p.rows.map((r) => <NsPersonRow key={r.id} testID={`ns-row-${r.id}`} initial={r.initial} seed={r.avatarSeed} name={r.name} org={r.org} tag={r.tag} memo={r.memo} when={r.when} how={r.how} onPress={() => p.onOpen(r.id)} />)}
+        {p.rows.map((r) => <NsPersonRow key={r.id} testID={`ns-row-${r.id}`} initial={r.initial} seed={r.avatarSeed} choice={r.avatarChoice} name={r.name} org={r.org} tag={r.tag} memo={r.memo} when={r.when} how={r.how} onPress={() => p.onOpen(r.id)} />)}
         {p.loadingMore ? <><NsSkeletonRow /><NsSkeletonRow /></> : null}
       </NsCard> : null}
     </NsTabScreen>

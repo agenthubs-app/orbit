@@ -166,4 +166,17 @@ export const profile = {
   "profile.previewConnect": "Connect (preview)",
   "profile.noEditSession": "The edit draft is not ready. Return to your profile and try again.",
   "profile.bioCount": "{count}/{limit}",
+  // 2026-11-30 プロフィール画像（第一期：人像 + 底色；抽屉 src/ns/avatar-picker.tsx，入口 資料編集）
+  "profile.avatar.title": "Profile picture",
+  "profile.avatar.where": "Shown in card exchanges and networks",
+  "profile.avatar.art": "Illustration",
+  "profile.avatar.bg": "Background",
+  "profile.avatar.cancel": "Cancel",
+  "profile.avatar.save": "Save",
+  "profile.avatar.close": "Close",
+  "profile.avatar.saved": "Profile picture updated",
+  "profile.avatar.failed": "Couldn't save. Please try again.",
+  "profile.avatar.change": "Change",
+  "profile.avatar.pick": "Portrait {n}",
+  "profile.avatar.color": "Background {n}",
 } as const;

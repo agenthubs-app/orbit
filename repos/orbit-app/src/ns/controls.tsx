@@ -2,7 +2,7 @@
 // App 差异（app-diff-mobile.html 底部面板一行）：原生可拖拽——拖抓手下拉超过 1/4 或快速下滑关闭；返回键 / VoiceOver 退出手势关闭；
 // 页面失焦或进后台自动关闭（沿用 ui/BottomSheet 的 sheet-logic）。外观照画板：贴底全宽、上圆角 20、内边距 8 24 28、间距 12。
 import { Children, cloneElement, Fragment, isValidElement, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
-import { AppState, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { AppState, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -20,6 +20,34 @@ export function NsSheet({ visible, onClose, title, subtitle, closeLabel, childre
   visible: boolean; onClose: () => void; title: string; subtitle?: string | undefined; closeLabel: string; children: ReactNode; footer?: ReactNode; testID?: string;
 }) {
   const { s, c } = useStyles();
+  return (
+    <NsSheetFrame visible={visible} onClose={onClose} title={title} closeLabel={closeLabel} {...(testID ? { testID } : {})}>
+      {/* 有副标题 = .sh > .t（标题 18/24 + 12/18，44 高）；只有标题 = .sh 24 高、标题 18/20（イベント 画板 2）。 */}
+      <View style={[s.head, !subtitle && s.headSolo]}>
+        <View style={s.headText}>
+          <NsText accessibilityRole="header" maxFontSizeMultiplier={1} style={[s.title, !subtitle && s.titleSolo]}>{title}</NsText>
+          {subtitle ? <NsText maxFontSizeMultiplier={1} style={s.subtitle}>{subtitle}</NsText> : null}
+        </View>
+        <UiPressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} hitSlop={8} style={s.close}>
+          <Icon name="x" size={13 as IconSize} color={c.ink2} />
+        </UiPressable>
+      </View>
+      <ScrollView bounces={false} contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+      {footer ? <NsButtonRow>{footer}</NsButtonRow> : null}
+    </NsSheetFrame>
+  );
+}
+
+/**
+ * 底部面板的外框（遮罩 + 贴底面板 + 抓手 + 拖拽 / 返回键 / 失焦关闭）。NsSheet 在里面画 .mw-sheet 的标题 / 正文 / 面板脚；
+ * 外观不同的面板（プロフィール画像：shell-polish avatar-picker.html 的 .sheet，圆角 24、内边距 10 18 22、抓手 #D9D4CA）
+ * 传 sheetStyle / grabStyle / grabGap / overlayColor 换外观，行为照旧。bottomInset = 面板底部再加安全区（默认不加，同 .mw-sheet 画板）。
+ */
+export function NsSheetFrame({ visible, onClose, title, closeLabel, children, testID, sheetStyle, grabStyle, grabGap, overlayColor, bottomInset = false }: {
+  visible: boolean; onClose: () => void; /** 抓手的读屏名（面板标题）。 */ title: string; closeLabel: string; children: ReactNode; testID?: string;
+  sheetStyle?: StyleProp<ViewStyle>; grabStyle?: StyleProp<ViewStyle>; /** 抓手下到内容的距离（默认 16）。 */ grabGap?: number; overlayColor?: string; bottomInset?: boolean;
+}) {
+  const { s } = useStyles();
   const reduced = useReducedMotion();
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -41,31 +69,22 @@ export function NsSheet({ visible, onClose, title, subtitle, closeLabel, childre
       if (shouldDismissSheet(event.translationY, event.velocityY, sheetHeight)) runOnJS(close)();
       else offset.value = reduced ? 0 : withTiming(0, { duration: durations.sheet });
     }), [close, offset, reduced, sheetHeight]);
-  const sheetStyle = useAnimatedStyle(() => ({ opacity: opacity.value, transform: [{ translateY: offset.value }] }));
+  const animated = useAnimatedStyle(() => ({ opacity: opacity.value, transform: [{ translateY: offset.value }] }));
   if (!visible || !fontsReady) return null;
   // 画板 844 高的画框里面板距顶至少留出状态栏下的一截；内容更长时面板内滚动。
   const maxHeight = height - insets.top - 24;
+  const bottom = bottomInset ? StyleSheet.flatten(sheetStyle)?.paddingBottom : undefined;
   return (
     <UiPortal>
       <View accessibilityViewIsModal onAccessibilityEscape={close} style={StyleSheet.absoluteFill} testID={testID}>
-        <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={close} style={[StyleSheet.absoluteFill, s.overlay]} />
+        <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={close} style={[StyleSheet.absoluteFill, s.overlay, overlayColor ? { backgroundColor: overlayColor } : null]} />
         <View pointerEvents="box-none" style={s.anchor}>
-          <Animated.View onLayout={(event) => setSheetHeight(event.nativeEvent.layout.height)} style={[s.sheet, { maxHeight }, sheetStyle]}>
+          <Animated.View onLayout={(event) => setSheetHeight(event.nativeEvent.layout.height)}
+            style={[s.sheet, sheetStyle, bottomInset ? { paddingBottom: (typeof bottom === "number" ? bottom : 0) + insets.bottom } : null, { maxHeight }, animated]}>
             <GestureDetector gesture={drag}>
-              <View accessibilityRole="adjustable" accessibilityLabel={title} style={s.grabArea}><View style={s.grab} /></View>
+              <View accessibilityRole="adjustable" accessibilityLabel={title} style={[s.grabArea, grabGap !== undefined && { paddingBottom: grabGap }]}><View style={[s.grab, grabStyle]} /></View>
             </GestureDetector>
-            {/* 有副标题 = .sh > .t（标题 18/24 + 12/18，44 高）；只有标题 = .sh 24 高、标题 18/20（イベント 画板 2）。 */}
-            <View style={[s.head, !subtitle && s.headSolo]}>
-              <View style={s.headText}>
-                <NsText accessibilityRole="header" maxFontSizeMultiplier={1} style={[s.title, !subtitle && s.titleSolo]}>{title}</NsText>
-                {subtitle ? <NsText maxFontSizeMultiplier={1} style={s.subtitle}>{subtitle}</NsText> : null}
-              </View>
-              <UiPressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={close} hitSlop={8} style={s.close}>
-                <Icon name="x" size={13 as IconSize} color={c.ink2} />
-              </UiPressable>
-            </View>
-            <ScrollView bounces={false} contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">{children}</ScrollView>
-            {footer ? <NsButtonRow>{footer}</NsButtonRow> : null}
+            {children}
           </Animated.View>
         </View>
       </View>

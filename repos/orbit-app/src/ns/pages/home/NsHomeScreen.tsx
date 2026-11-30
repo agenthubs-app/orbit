@@ -51,6 +51,7 @@ import type { NsIllKind } from "../../components";
 import type { NsMiniStat } from "../../home-components";
 import { NsHomeView } from "./NsHomeView";
 import { eventsStat, homeCard, homeEvents, homeNudges, homeTodo, homeVenue, networkStat, zonedParts, type HomeT } from "./ns-home-model";
+import { useNsSelfAvatar } from "../../self-avatar";
 
 const guideSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("hidden"), reason: z.string() }), z.object({ kind: z.literal("unavailable") }),
@@ -70,6 +71,7 @@ function parsed<T>(state: { kind: string; data?: unknown }, schema: z.ZodType<T>
 
 export function NsHomeScreen() {
   const auth = useOrbitAuthSession();
+  const selfAvatar = useNsSelfAvatar();
   const server = useOrbitApiBaseUrl();
   const actorId = auth.actorId ?? "";
   const client = useOrbitApiClient({ scopeKey: JSON.stringify([auth.actorId, server.baseUrl, auth.cookieHeader]) });
@@ -184,7 +186,7 @@ export function NsHomeScreen() {
   return (
     <NsHomeView
       shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push("/search" as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
-        onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(displayName || auth.user?.name?.trim() || auth.user?.email?.trim() || "")[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null,
+        onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(displayName || auth.user?.name?.trim() || auth.user?.email?.trim() || "")[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: selfAvatar,
         onMe: () => router.push("/profile" as Href) }}
       greeting={shellGreeting(new Date(nowMs), timeZone, null, t)}
       sub={displayName ? t("home.ns.sub", { date, name: displayName }) : date}
