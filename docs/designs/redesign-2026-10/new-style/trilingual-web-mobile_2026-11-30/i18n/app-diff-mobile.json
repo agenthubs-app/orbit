@@ -1,0 +1,382 @@
+{
+ "完了": {
+  "zh": "完成",
+  "en": "Done",
+  "src": "desktop"
+ },
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network",
+  "src": "desktop"
+ },
+ "交流を記録": {
+  "zh": "记录往来",
+  "en": "Log interaction",
+  "src": "desktop"
+ },
+ "交換用 QR": {
+  "zh": "交换用 QR",
+  "en": "Swap QR",
+  "src": "desktop"
+ },
+ "招待コード": {
+  "zh": "邀请码",
+  "en": "Invite code",
+  "src": "desktop"
+ },
+ "名前・会社・メモで検索": {
+  "zh": "按姓名、公司、笔记搜索",
+  "en": "Search people",
+  "src": "desktop"
+ },
+ "伊藤 直子": {
+  "zh": "伊藤 直子",
+  "en": "伊藤 直子",
+  "src": "desktop"
+ },
+ "ハルモニア · 事業開発": {
+  "zh": "ハルモニア · 业务拓展",
+  "en": "ハルモニア · Business development",
+  "src": "desktop"
+ },
+ "3日前": {
+  "zh": "3 天前",
+  "en": "3 days ago",
+  "src": "desktop"
+ },
+ "面談": {
+  "zh": "会面",
+  "en": "Meeting",
+  "src": "desktop"
+ },
+ "高橋 美咲": {
+  "zh": "高橋 美咲",
+  "en": "高橋 美咲",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ · VC": {
+  "zh": "青葉ベンチャーズ · VC",
+  "en": "青葉ベンチャーズ · VC",
+  "src": "desktop"
+ },
+ "交流会": {
+  "zh": "交流会",
+  "en": "Mixer",
+  "src": "desktop"
+ },
+ "山本 彩": {
+  "zh": "山本 彩",
+  "en": "山本 彩",
+  "src": "desktop"
+ },
+ "24日前": {
+  "zh": "24 天前",
+  "en": "24d ago",
+  "src": "desktop"
+ },
+ "メール": {
+  "zh": "邮件",
+  "en": "Email",
+  "src": "desktop"
+ },
+ "松井 遥": {
+  "zh": "松井 遥",
+  "en": "松井 遥",
+  "src": "desktop"
+ },
+ "ソラノテ · 代表": {
+  "zh": "ソラノテ · 负责人",
+  "en": "ソラノテ · CEO",
+  "src": "desktop"
+ },
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home",
+  "src": "desktop"
+ },
+ "イベント": {
+  "zh": "活动",
+  "en": "Events",
+  "src": "desktop"
+ },
+ "あとで": {
+  "zh": "稍后",
+  "en": "Later",
+  "src": "desktop"
+ },
+ "続ける": {
+  "zh": "继续",
+  "en": "Continue",
+  "src": "desktop"
+ },
+ "林 俊介": {
+  "zh": "林 俊介",
+  "en": "林 俊介",
+  "src": "desktop"
+ },
+ "林電機工業 · 代表取締役": {
+  "zh": "林電機工業 · 代表董事",
+  "en": "林電機工業 · CEO",
+  "src": "desktop"
+ },
+ "今日": {
+  "zh": " 今天",
+  "en": " today",
+  "src": "desktop"
+ },
+ "名刺": {
+  "zh": "名片",
+  "en": "Cards",
+  "src": "desktop"
+ },
+ "森田 恵": {
+  "zh": "森田 恵",
+  "en": "森田 恵",
+  "src": "desktop"
+ },
+ "森田精機 · 購買部 課長": {
+  "zh": "森田精機 · 采购部 课长",
+  "en": "森田精機 · Purchasing manager",
+  "src": "desktop"
+ },
+ "山口 大樹": {
+  "zh": "山口 大樹",
+  "en": "山口 大樹",
+  "src": "desktop"
+ },
+ "Kibo Ventures · パートナー": {
+  "zh": "Kibo Ventures · 合伙人",
+  "en": "Kibo Ventures · Partner",
+  "src": "desktop"
+ },
+ "今はしない": {
+  "zh": "暂不",
+  "en": "Not now",
+  "src": "desktop"
+ },
+ "11月29日（土）": {
+  "zh": "11月29日（周六）",
+  "en": "Sat, Nov 29",
+  "src": "desktop"
+ },
+ "いま": {
+  "zh": "现在",
+  "en": "Now",
+  "src": "desktop"
+ },
+ "DD 資料は 10/20 までにいただけると助かります": {
+  "zh": "DD 资料如果能在 10/20 前给我就太好了",
+  "en": "It would help to have the DD materials by 10/20",
+  "src": "desktop"
+ },
+ "次の一手": {
+  "zh": "下一步",
+  "en": "Next step",
+  "src": "desktop"
+ },
+ "人脈に追加": {
+  "zh": "加入人脉",
+  "en": "Add to network",
+  "src": "desktop"
+ },
+ "日中創業交流会 Vol.5": {
+  "zh": "日中創業交流会 Vol.5",
+  "en": "日中創業交流会 Vol.5",
+  "src": "desktop"
+ },
+ "閉じる": {
+  "zh": "关闭",
+  "en": "Close",
+  "src": "desktop"
+ },
+ "オフライン · 変更は接続後に同期されます": {
+  "zh": "离线 · 联网后同步修改",
+  "en": "Offline · changes sync when you reconnect",
+  "src": "desktop"
+ },
+ "鈴木 大輔": {
+  "zh": "鈴木 大輔",
+  "en": "鈴木 大輔",
+  "src": "desktop"
+ },
+ "北辰製作所": {
+  "zh": "北辰製作所",
+  "en": "北辰製作所",
+  "src": "desktop"
+ },
+ "陳 婷": {
+  "zh": "陳 婷",
+  "en": "陳 婷",
+  "src": "desktop"
+ },
+ "星海資本 · VP": {
+  "zh": "星海資本 · VP",
+  "en": "星海資本 · VP",
+  "src": "desktop"
+ },
+ "王 浩然": {
+  "zh": "王 浩然",
+  "en": "王 浩然",
+  "src": "desktop"
+ },
+ "星海資本 · 投資": {
+  "zh": "星海資本 · 投资",
+  "en": "星海資本 · Investment",
+  "src": "desktop"
+ },
+ "中村 由美": {
+  "zh": "中村 由美",
+  "en": "中村 由美",
+  "src": "desktop"
+ },
+ "みらい信託 · 法人営業": {
+  "zh": "みらい信託 · 企业客户销售",
+  "en": "みらい信託 · Corporate sales",
+  "src": "desktop"
+ },
+ "小林 誠": {
+  "zh": "小林 誠",
+  "en": "小林 誠",
+  "src": "desktop"
+ },
+ "K2 パートナーズ · 代表": {
+  "zh": "K2 パートナーズ · 负责人",
+  "en": "K2 パートナーズ · CEO",
+  "src": "desktop"
+ },
+ "森 恭平": {
+  "zh": "森 恭平",
+  "en": "森 恭平",
+  "src": "desktop"
+ },
+ "東雲キャピタル": {
+  "zh": "東雲キャピタル",
+  "en": "東雲キャピタル",
+  "src": "desktop"
+ },
+ "名刺スキャン": {
+  "zh": "扫描名片",
+  "en": "Scan cards",
+  "src": "claude"
+ },
+ "連続 · 3 枚": {
+  "zh": "连拍 · 3 张",
+  "en": "Burst · 3",
+  "src": "claude"
+ },
+ "枠に合わせると自動で撮ります · 裏面も続けてどうぞ": {
+  "zh": "对准框会自动拍摄 · 可接着拍背面",
+  "en": "Auto-captures when aligned · flip for the back",
+  "src": "claude"
+ },
+ "東都キャピタル": {
+  "zh": "東都キャピタル",
+  "en": "Toto Capital",
+  "src": "claude"
+ },
+ "カメラを使います": {
+  "zh": "使用相机",
+  "en": "Use the camera",
+  "src": "claude"
+ },
+ "名刺を撮って、名前・会社・連絡先を読み取ります。": {
+  "zh": "拍下名片，读取姓名、公司和联系方式。",
+  "en": "Snap a card to read the name, company and contacts.",
+  "src": "claude"
+ },
+ "撮った画像は名刺の読み取りにだけ使います": {
+  "zh": "拍下的照片只用于读取名片",
+  "en": "Photos are only used to read the card",
+  "src": "claude"
+ },
+ "お礼のタイミングを知らせますか？": {
+  "zh": "要提醒你发感谢的时机吗？",
+  "en": "Remind you when to say thanks?",
+  "src": "claude"
+ },
+ "面談の 30 分前と、申込の締切": {
+  "zh": "面谈前 30 分钟，以及报名截止",
+  "en": "30 min before meetings, and sign-up deadlines",
+  "src": "claude"
+ },
+ "連絡先からのメッセージ": {
+  "zh": "联系人发来的消息",
+  "en": "Messages from contacts",
+  "src": "claude"
+ },
+ "iOrbit が見つけた次の一手（1日1件まで）": {
+  "zh": "iOrbit 找到的下一步（每天最多 1 条）",
+  "en": "Next steps iOrbit finds (1 a day max)",
+  "src": "claude"
+ },
+ "通知をオンにする": {
+  "zh": "开启通知",
+  "en": "Turn on notifications",
+  "src": "claude"
+ },
+ "面談まで 30 分": {
+  "zh": "距面谈 30 分钟",
+  "en": "Meeting in 30 min",
+  "src": "claude"
+ },
+ "高橋 美咲さん · オンライン · 14:00 から": {
+  "zh": "高橋 美咲 · 线上 · 14:00 开始",
+  "en": "Misaki Takahashi · online · from 14:00",
+  "src": "claude"
+ },
+ "伊藤 直子さんにお礼を送りませんか · 下書きあり": {
+  "zh": "给伊藤 直子发感谢吗 · 有草稿",
+  "en": "Thank Naoko Ito? · draft ready",
+  "src": "claude"
+ },
+ "新しい通知があります": {
+  "zh": "有新通知",
+  "en": "New notifications",
+  "src": "claude"
+ },
+ "名刺を交換": {
+  "zh": "交换名片",
+  "en": "Swap cards",
+  "src": "claude"
+ },
+ "スマホの上部を、相手のスマホに近づけてください": {
+  "zh": "把手机顶部靠近对方的手机",
+  "en": "Hold the top of your phone to theirs",
+  "src": "claude"
+ },
+ "相手も Orbit の「交換」を開いている必要があります": {
+  "zh": "对方也要打开 Orbit 的「交换」",
+  "en": "They need Orbit's Swap open too",
+  "src": "claude"
+ },
+ "QR で交換する": {
+  "zh": "用 QR 交换",
+  "en": "Swap by QR",
+  "src": "claude"
+ },
+ "交換しました": {
+  "zh": "已交换",
+  "en": "Swapped",
+  "src": "claude"
+ },
+ "どこで会いましたか": {
+  "zh": "在哪里认识的",
+  "en": "Where did you meet",
+  "src": "claude"
+ },
+ "ひとこと記録": {
+  "zh": "记一句",
+  "en": "Quick note",
+  "src": "claude"
+ },
+ "名刺 3 枚 · 読み取り待ち": {
+  "zh": "名片 3 张 · 待读取",
+  "en": "3 cards · waiting to read",
+  "src": "claude"
+ },
+ "オフライン · 接続すると自動で読み取ります": {
+  "zh": "离线 · 联网后自动读取",
+  "en": "Offline · reads when you're back online",
+  "src": "claude"
+ }
+}

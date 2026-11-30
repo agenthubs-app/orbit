@@ -1,0 +1,322 @@
+{
+ "イベント": {
+  "zh": "活动",
+  "en": "Events",
+  "src": "desktop"
+ },
+ "参加予定": {
+  "zh": "将参加",
+  "en": "Going",
+  "src": "desktop"
+ },
+ "1件": {
+  "zh": "1 条",
+  "en": "1",
+  "src": "desktop"
+ },
+ "参加イベント": {
+  "zh": "我的活动",
+  "en": "My events",
+  "src": "desktop"
+ },
+ "12月": {
+  "zh": "12月",
+  "en": "Dec",
+  "src": "desktop"
+ },
+ "日中創業交流会 Vol.5 · 東京": {
+  "zh": "日中創業交流会 Vol.5 · 東京",
+  "en": "日中創業交流会 Vol.5 · 東京",
+  "src": "desktop"
+ },
+ "12/6（土）18:30 · 勝どき": {
+  "zh": "12/6（周六）18:30 · 勝どき",
+  "en": "12/6 (Sat) 18:30 · Kachidoki",
+  "src": "desktop"
+ },
+ "あなたの業界の人": {
+  "zh": "你所在行业的人",
+  "en": "People in your industry",
+  "src": "desktop"
+ },
+ "人": {
+  "zh": "人",
+  "en": " people",
+  "src": "desktop"
+ },
+ "参加 48 名": {
+  "zh": "参加 48 人",
+  "en": "48 going",
+  "src": "desktop"
+ },
+ "日中创新创业协会": {
+  "zh": "日中创新创业协会",
+  "en": "日中创新创业协会",
+  "src": "desktop"
+ },
+ "イベント名・主催・場所で検索": {
+  "zh": "按活动名、主办方、地点搜索",
+  "en": "Search event, host, place",
+  "src": "desktop"
+ },
+ "これから": {
+  "zh": "即将开始",
+  "en": "Upcoming",
+  "src": "desktop"
+ },
+ "12/11（木）19:00 · 丸の内": {
+  "zh": "12/11（周四）19:00 · 丸之内",
+  "en": "12/11 (Thu) 19:00 · Marunouchi",
+  "src": "desktop"
+ },
+ "投資家": {
+  "zh": "投资人",
+  "en": "Investors",
+  "src": "desktop"
+ },
+ "参加 62 名": {
+  "zh": "参加 62 人",
+  "en": "62 going",
+  "src": "desktop"
+ },
+ "CFO Night 実行委員会": {
+  "zh": "CFO Night 実行委員会",
+  "en": "CFO Night 実行委員会",
+  "src": "desktop"
+ },
+ "1月": {
+  "zh": "1月",
+  "en": "Jan",
+  "src": "desktop"
+ },
+ "早割あと 2 日": {
+  "zh": "早鸟价还剩 2 天",
+  "en": "Early bird: 2 days left",
+  "src": "desktop"
+ },
+ "1/15（木）終日 · 品川": {
+  "zh": "1/15（周四）全天 · 品川",
+  "en": "1/15 (Thu) all day · Shinagawa",
+  "src": "desktop"
+ },
+ "参加 410 名": {
+  "zh": "参加 410 人",
+  "en": "410 going",
+  "src": "desktop"
+ },
+ "URL で評価": {
+  "zh": "用网址评估",
+  "en": "Assess a link",
+  "src": "desktop"
+ },
+ "Peatix・connpass の URL を貼る": {
+  "zh": "粘贴 Peatix、connpass 链接",
+  "en": "Paste an event link",
+  "src": "desktop"
+ },
+ "評価": {
+  "zh": "评估",
+  "en": "Assess",
+  "src": "desktop"
+ },
+ "フォロー中の主催": {
+  "zh": "关注的主办方",
+  "en": "Hosts you follow",
+  "src": "desktop"
+ },
+ "すべて見る": {
+  "zh": "查看全部",
+  "en": "See all",
+  "src": "desktop"
+ },
+ "次回 12/6 · 申込受付中": {
+  "zh": "下一场 12/6 · 报名中",
+  "en": "Next 12/6 · open",
+  "src": "desktop"
+ },
+ "次回 12/11 · 申込受付中": {
+  "zh": "下一场 12/11 · 报名中",
+  "en": "Next 12/11 · open",
+  "src": "desktop"
+ },
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home",
+  "src": "desktop"
+ },
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network",
+  "src": "desktop"
+ },
+ "絞り込み": {
+  "zh": "筛选",
+  "en": "Filters",
+  "src": "desktop"
+ },
+ "時期": {
+  "zh": "时间",
+  "en": "Timing",
+  "src": "desktop"
+ },
+ "今週": {
+  "zh": "本周",
+  "en": "This week",
+  "src": "desktop"
+ },
+ "今月": {
+  "zh": "本月",
+  "en": "This month",
+  "src": "desktop"
+ },
+ "開催済み": {
+  "zh": "已结束",
+  "en": "Past",
+  "src": "desktop"
+ },
+ "場所": {
+  "zh": "地点",
+  "en": "Place",
+  "src": "desktop"
+ },
+ "すべて": {
+  "zh": "全部",
+  "en": "All",
+  "src": "desktop"
+ },
+ "東京": {
+  "zh": "东京",
+  "en": "Tokyo",
+  "src": "desktop"
+ },
+ "大阪": {
+  "zh": "大阪",
+  "en": "Osaka",
+  "src": "desktop"
+ },
+ "オンライン": {
+  "zh": "线上",
+  "en": "Online",
+  "src": "desktop"
+ },
+ "テーマ": {
+  "zh": "主题",
+  "en": "Theme",
+  "src": "desktop"
+ },
+ "資金調達": {
+  "zh": "融资",
+  "en": "Fundraising",
+  "src": "desktop"
+ },
+ "製造業 DX": {
+  "zh": "制造业 DX",
+  "en": "Manufacturing DX",
+  "src": "desktop"
+ },
+ "採用": {
+  "zh": "招聘",
+  "en": "Hiring",
+  "src": "desktop"
+ },
+ "経営管理": {
+  "zh": "经营管理",
+  "en": "Management",
+  "src": "desktop"
+ },
+ "ネットワーキング": {
+  "zh": "交流",
+  "en": "Networking",
+  "src": "desktop"
+ },
+ "IPO 準備": {
+  "zh": "IPO 准备",
+  "en": "IPO prep",
+  "src": "desktop"
+ },
+ "海外展開": {
+  "zh": "出海",
+  "en": "Going global",
+  "src": "desktop"
+ },
+ "形式": {
+  "zh": "形式",
+  "en": "Format",
+  "src": "desktop"
+ },
+ "登壇あり": {
+  "zh": "有演讲",
+  "en": "With talks",
+  "src": "desktop"
+ },
+ "交流会": {
+  "zh": "交流会",
+  "en": "Mixer",
+  "src": "desktop"
+ },
+ "少人数（〜30名）": {
+  "zh": "小规模（30 人以内）",
+  "en": "Small (up to 30)",
+  "src": "desktop"
+ },
+ "クリア": {
+  "zh": "清除",
+  "en": "Clear",
+  "src": "desktop"
+ },
+ "来月": {
+  "zh": "下月",
+  "en": "Next month",
+  "src": "product"
+ },
+ "名古屋": {
+  "zh": "名古屋",
+  "en": "Nagoya",
+  "src": "product"
+ },
+ "5件を表示": {
+  "zh": "显示5场",
+  "en": "Show 5",
+  "src": "product-tmpl"
+ },
+ "人 · 投資家": {
+  "zh": "人 · 投资人",
+  "en": "· investors",
+  "src": "claude"
+ },
+ "人 · 前回会った人": {
+  "zh": "人 · 上次见过的人",
+  "en": "· met before",
+  "src": "claude"
+ },
+ "人 · あなたの業界の人": {
+  "zh": "人 · 你所在行业的人",
+  "en": "· in your industry",
+  "src": "claude"
+ },
+ "日時・参加費・テーマを読み取り、あなたの予定と目標に照らします。": {
+  "zh": "读取时间・参加费・主题，对照你的日程和目标。",
+  "en": "Reads date, fee and topic, then checks your schedule and goals.",
+  "src": "claude"
+ },
+ "主催をフォローすると、次回の告知がここに出ます": {
+  "zh": "关注主办方后，下次的预告会出现在这里",
+  "en": "Follow hosts to see their next event here",
+  "src": "claude"
+ },
+ "主催の名前": {
+  "zh": "主办方名称",
+  "en": "Host name",
+  "src": "claude"
+ },
+ "次回 · 申込受付中": {
+  "zh": "下一场 · 报名中",
+  "en": "Next · open",
+  "src": "claude"
+ },
+ "次回は未定": {
+  "zh": "下一场未定",
+  "en": "Next TBD",
+  "src": "claude"
+ }
+}

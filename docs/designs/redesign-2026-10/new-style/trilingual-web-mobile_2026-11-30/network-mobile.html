@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja" data-i18n="network-mobile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人脈 · Web 手机端 · 新风格</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;family=Noto+Sans+SC:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=21"></script>
+<script src="../../kit/ns-check.js?v=36"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=106">
+<link rel="stylesheet" href="../../kit/ns-mobile.css?v=91">
+<style>
+  .doc { min-width: 980px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
+  .toc a { color: var(--plum-700); }
+  .brd { margin: 28px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); max-width: 900px; }
+</style>
+</head>
+
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-30 · 新风格 · Web 手机端（390）· 样板 2</div>
+    <h1>人脈 · 手机网页版</h1>
+    <p>页头 = 页名 + 主数字（40）+ 涨跌 + 本月新增头像叠；11-30 你定：手机不放页签——电脑版的页签「すべて / 目標に関係 / 要フォロー」并进「絞り込み」面板的第一组「表示」（单选，带人数）；原页签的位置放加人的 4 个入口（名刺スキャン / 交流を記録 / 交換用 QR / 招待コード，一行四个，插图 + 名字）；下面 = 全宽搜索框 + 「絞り込み」图标按钮（有条件时右上角带数字），点开 = 底部弹出面板。名单是一人一行（头像 · 名字 · 要点标签 + 一句 · 最终接点），一直往下滑到底：滑到末尾自动接着加载下一批（底部 2 行骨架），不放「さらに表示」和页码（对标 iOS 通讯录 / LinkedIn 人脉列表）。</p>
+  </div></div>
+  <div class="toc" id="toc"></div>
+  <div id="boards"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
+const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
+const SHELL = `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3">${I('search')}</span><span class="ib3">${I('inbox')}<span class="dot"></span></span><span class="avM xs self">佐</span></div>`;
+const P = [
+  ['伊', '伊藤 直子', 'ハルモニア · 事業開発', '提携', 'plain', '「製造業の販路を探している」と話していた', '面談', '3日前'],
+  ['高', '高橋 美咲', '青葉ベンチャーズ · VC', 'プラン', 'goal', 'Step 3 の候補 · SaaS に投資', '第4回 交流会', '6/21'],
+  ['山', '山本 彩', '東都キャピタル · アソシエイト', '約束', 'todo', 'DD 資料の最新版を送ると伝えた', 'メール', '24日前'],
+  ['松', '松井 遥', 'ソラノテ · 代表', '紹介', 'plain', '紹介できる人 2 · 共通の知人', '第4回 交流会', '6/21'],
+  ['鈴', '鈴木 大輔', '北辰製作所', '情報不足', 'plain', '役職と「求めていること」が未入力', '名刺交換', '9/12'],
+  ['陳', '陳 婷', '星海資本 · VP', 'プラン', 'goal', 'Step 3 の候補 · 投資', '第4回 交流会', '6/21'],
+  ['王', '王 浩然', '星海資本 · 投資', '紹介', 'plain', '共通の知人が 3 人', '第3回 交流会', '3/15'],
+  ['中', '中村 由美', 'みらい信託 · 法人営業', '提携', 'plain', '販路を探していると話していた', '電話', '1週間前'],
+];
+const row = ([a, n, c, tag, k, memo, how, t]) => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b>${n} <span style="font-size:12px;font-weight:400;color:var(--ink-2)">${c}</span></b><div class="s"><span class="ptag ${k}">${tag}</span><span>${memo}</span></div></div><span class="r"><b>${t}</b><span>${how}</span></span></div>`;
+const SK = `<div class="mw-sk"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>`;
+const bars = (arr) => `<div class="mw-bars">${arr.map((v, k) => `<i class="${k === arr.length - 1 ? 'on' : ''}" style="height:${Math.max(v, 4)}%"></i>`).join('')}</div>`;
+/* 11-30：没有 プラン（或 設定 › おすすめの基準 = 求めていることと業界）时，「プラン · Step の候補」换成供需标签 */
+const NOPLAN = { '高橋 美咲': ['求めている', 'goal', '投資家 · SaaS に投資'], '陳 婷': ['求めている', 'goal', '投資家 · 製造業 DX'], '中村 由美': ['提供できる', 'goal', '販路を探している · あなたの「日本市場のネットワーク」'] };
+const rowNP = (r) => NOPLAN[r[1]] ? [r[0], r[1], r[2], ...NOPLAN[r[1]], r[6], r[7]] : r;
+const net = (many, sheet, noplan) => SB + `<div class="mw-v">
+  ${SHELL}
+  <div class="mw-top"><h2>人脈</h2></div>
+  <div class="card mw-hero">
+    <span class="l">${I('users')}${many ? '全員' : 'いまの人脈'}</span>
+    <div class="v"><b>${many ? 286 : 5}<small>人</small></b><span class="d"><span class="pill up sm"><em class="ar">↑</em> ${many ? 24 : 2}</span>今月</span></div>
+    ${bars(many ? [30, 42, 25, 38, 55, 40, 62, 48, 70, 58, 90, 100] : [0, 0, 0, 0, 0, 0, 0, 20, 20, 40, 40, 100])}
+    <div class="mw-axis"><span>12月</span><span>毎月の追加</span><span>11月</span></div>
+    ${many ? `<div style="grid-column:1/-1;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><div class="mw-stk">${[['var(--acc)', 6], ['color-mix(in oklab,var(--acc) 62%,var(--card))', 22], ['var(--acc-2)', 68], ['var(--ink-4)', 4]].map(([c, w]) => `<i style="--c:${c};width:${w}%"></i>`).join('')}</div>
+      <div class="mw-leg">${[['var(--acc)', 'コア', 18], ['color-mix(in oklab,var(--acc) 62%,var(--card))', 'やりとり', 64], ['var(--acc-2)', '新しい', 192], ['var(--ink-4)', '休眠中', 12]].map(([c, l, n]) => `<div><span style="--c:${c}">${l}</span><b>${n}</b></div>`).join('')}</div></div>` : ''}
+  </div>
+  <div class="mw-add raised c q4">${[['meishi', '名刺スキャン'], ['memo', '交流を記録'], ['qr', '交換用 QR'], ['stack', '招待コード']].map(([k, t]) => `<div><span class="ill s ${k}"><i></i></span><b>${t}</b></div>`).join('')}</div>
+  ${many ? '' : `<div class="card" style="display:flex;align-items:center;gap:10px;padding:10px 14px"><span class="mw-ring" style="--p:50">5</span><span style="font-size:12px;color:var(--ink-2);flex:1">あと 5 人で人脈分析が始まります</span></div>`}
+  <div class="mw-tool"><span class="lsrch">${I('search')}<span>名前・会社・メモで検索</span></span><span class="ib3${sheet ? ' anc' : ''}">${I('sliders')}${sheet ? '<span class="n">3</span>' : ''}</span></div>
+  <div class="card mw-list" style="padding-top:6px;padding-bottom:10px">
+    ${(many ? P : P.slice(0, 5)).map((r) => row(noplan ? rowNP(r) : r)).join('')}
+    ${many ? SK + SK : ''}
+  </div>
+</div>` + TAB('users') + (sheet ? `<div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span><div class="sh"><div class="t"><b>絞り込み</b><span>同じ項目内は「または」、項目どうしは「かつ」</span></div><span class="sp"></span><span class="ib3 xs">${I('x')}</span></div>
+    ${[['表示', [['すべて', 1, 286], ['目標に関係', 0, 41], ['要フォロー', 0, 12]]], ['関係', [['コア'], ['やりとりあり'], ['新しい'], ['休眠中']]], ['業界', [['投資・金融', 1, 74], ['製造業', 1, 57], ['SaaS・IT', 0, 49], ['商社・流通', 0, 31], ['士業・コンサル', 0, 22], ['その他', 0, 53]]], ['出会った場所', [['イベント'], ['紹介'], ['訪問・商談'], ['招待コード']]]].map(([l, opts]) => `<div class="fld"><label>${l}</label><div class="mw-choice">${opts.map(([t, on, n]) => `<span class="mw-chip${on ? ' on' : ''}">${t}${n !== undefined ? `<em>${n}</em>` : ''}</span>`).join('')}</div></div>`).join('')}
+    <div class="mw-note"><span>該当 <b class="num">41</b> 人 / 286</span></div><div class="mw-btns w" style="margin-top:4px"><span class="btnS">クリア</span><span class="btnP">41人を表示</span></div></div>` : '');
+const BOARDS = [
+  ['人脈 · 少量（5 人）', '入口：底部「人脈」。主卡下面 = 加人 4 个入口；名单 5 行，分析未解锁 → 一行说明（不再放「スキャン」按钮：上面的加人入口已经有，同屏不放两个同样的按钮）', net(false)],
+  ['人脈 · 大量（286 人）', '入口：同上。v2：主卡 = 286（40）+ 每月新增柱 + 关系强度分段条与 4 档数字（原「人脈分析」卡并进来）；列表行 = 名字后跟会社 · 役職（灰），第二行 = 要点标签 + 一句备忘；右侧 = 最终接点日期（粗）+ 方式。长列表 = 一直往下滑，滑到底自动加载下一批（底部 2 行骨架），不放「さらに表示」和页码；人脈分析 = 关系强度分段条 + 4 档计数，「すべて見る ›」进分析页', net(true)],
+  ['人脈 · プランなし（求めていること × 業界）', '入口：同 大量，但没有 プラン（或 設定 › おすすめの基準 选了「求めていることと業界」）。行上原来的「プラン · Step 3 の候補」换成供需标签：「求めている」= 对方能给你要的（投資家 · SaaS に投資）；「提供できる」= 对方在找你能给的（販路を探している · あなたの「日本市場のネットワーク」）。筛选「目標に関係」照常，依据换成 注册时的目標 + 供需 + 業界', net(true, false, true)],
+  ['人脈 · 絞り込み（底部面板）', '入口：搜索框右侧的「絞り込み」图标按钮。电脑版是贴着按钮的 Popover，手机改为底部弹出面板（对标 iOS 共享面板 / Airbnb 筛选）：第一组「表示」= 电脑版的页签（すべて / 目標に関係 / 要フォロー，单选带人数），其后 関係 / 業界 / 出会った場所（11-30 删「地域」：不放地域信息，同电脑版；删「要点」：要点标签是按规则从已有字段拼出的，接口不能按它筛选，同电脑版不放）（与人脈二级同一份面板）+ 底部 クリア / 「41人を表示」（实时人数）；手机面板底部按钮等宽撑满（手机惯例，例外于电脑版「按钮随文字宽」）', net(true, true)],
+];
+const render = () => {
+  document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');
+  document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
+};
+render();
+}
+</script>
+</body>
+</html>

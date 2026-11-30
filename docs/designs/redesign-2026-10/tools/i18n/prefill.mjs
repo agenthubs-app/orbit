@@ -1,6 +1,6 @@
 // 用产品文案（product-copy.json）预填：完全一致 → 直接用；含 {变量} 的模板 → 正则匹配后代入。
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
-const DIR = '/Users/li/work/orbit/docs/designs/redesign-2026-10/new-style/trilingual-web-desktop_2026-11-29/i18n';
+const DIR = `/Users/li/work/orbit/docs/designs/redesign-2026-10/new-style/${process.env.I18N_DIR || 'trilingual-web-desktop_2026-11-29'}/i18n`;
 const pc = JSON.parse(readFileSync('/Users/li/work/orbit/docs/designs/redesign-2026-10/tools/i18n/product-copy.json', 'utf8'));
 const tmpl = Object.entries(pc).filter(([k]) => /\{\w+\}/.test(k) && k.replace(/\{\w+\}/g, '').replace(/[\s・·:：、。（）()]/g, '').length >= 3).map(([k, v]) => {
   const names = []; const src = k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{(\w+)\\?\}/g, (_, n) => { names.push(n); return '(.+?)'; });

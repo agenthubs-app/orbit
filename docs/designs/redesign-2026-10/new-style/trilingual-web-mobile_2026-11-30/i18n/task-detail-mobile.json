@@ -1,0 +1,4092 @@
+{
+ "カレンダー": {
+  "zh": "日历",
+  "en": "Calendar",
+  "src": "desktop"
+ },
+ "今日": {
+  "zh": " 今天",
+  "en": " today",
+  "src": "desktop"
+ },
+ "月": {
+  "zh": "周一",
+  "en": "Mon",
+  "src": "desktop"
+ },
+ "週": {
+  "zh": "周",
+  "en": "Week",
+  "src": "desktop"
+ },
+ "日": {
+  "zh": "日",
+  "en": "日",
+  "src": "desktop"
+ },
+ "2026年11月": {
+  "zh": "2026年11月",
+  "en": "November 2026",
+  "src": "desktop"
+ },
+ "火": {
+  "zh": "周二",
+  "en": "Tue",
+  "src": "desktop"
+ },
+ "水": {
+  "zh": "周三",
+  "en": "Wed",
+  "src": "desktop"
+ },
+ "木": {
+  "zh": "木",
+  "en": "木",
+  "src": "desktop"
+ },
+ "金": {
+  "zh": "金",
+  "en": "金",
+  "src": "desktop"
+ },
+ "土": {
+  "zh": "六",
+  "en": "Sat",
+  "src": "desktop"
+ },
+ "面談": {
+  "zh": "会面",
+  "en": "Meeting",
+  "src": "desktop"
+ },
+ "イベント": {
+  "zh": "活动",
+  "en": "Events",
+  "src": "desktop"
+ },
+ "個人": {
+  "zh": "个人",
+  "en": "Consumers",
+  "src": "desktop"
+ },
+ "11月26日（木）": {
+  "zh": "11月26日（周四）",
+  "en": "11/26 (Thu)",
+  "src": "desktop"
+ },
+ "予定を追加": {
+  "zh": "添加日程",
+  "en": "Add to calendar",
+  "src": "desktop"
+ },
+ "4 件": {
+  "zh": "4 项",
+  "en": "4 items",
+  "src": "desktop"
+ },
+ "面談 1 · イベント 1 · 個人 1 · Google 1": {
+  "zh": "面谈 1 · 活动 1 · 个人 1 · Google 1",
+  "en": "Meeting 1 · Event 1 · Personal 1 · Google 1",
+  "src": "desktop"
+ },
+ "定例 MTG": {
+  "zh": "例会",
+  "en": "Weekly sync",
+  "src": "desktop"
+ },
+ "Google カレンダー": {
+  "zh": "Google 日历",
+  "en": "Google Cal",
+  "src": "claude-390"
+ },
+ "高橋 美咲さんと面談": {
+  "zh": "与高橋 美咲 面谈",
+  "en": "Meeting with 高橋 美咲",
+  "src": "desktop"
+ },
+ "オンライン · 13:00–14:00": {
+  "zh": "线上 · 13:00–14:00",
+  "en": "Online · 13:00–14:00",
+  "src": "desktop"
+ },
+ "経理の締め": {
+  "zh": "财务结账",
+  "en": "Close the books",
+  "src": "desktop"
+ },
+ "投資家ミートアップ": {
+  "zh": "投資家ミートアップ",
+  "en": "投資家ミートアップ",
+  "src": "desktop"
+ },
+ "参加予定 · 渋谷ストリーム": {
+  "zh": "将参加 · 涩谷 Stream",
+  "en": "Going · Shibuya Stream",
+  "src": "desktop"
+ },
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home",
+  "src": "desktop"
+ },
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network",
+  "src": "desktop"
+ },
+ "Google カレンダーは未連携です": {
+  "zh": "尚未连接 Google 日历",
+  "en": "Google Calendar isn't connected",
+  "src": "desktop"
+ },
+ "連携する": {
+  "zh": "连接",
+  "en": "Connect",
+  "src": "desktop"
+ },
+ "11月29日（日）· 今日": {
+  "zh": "11月29日（周日）· 今天",
+  "en": "11/29 (Sun) · Today",
+  "src": "desktop"
+ },
+ "1 件": {
+  "zh": "1 项",
+  "en": "1 item",
+  "src": "desktop"
+ },
+ "ピッチ資料の見直し": {
+  "zh": "修改路演材料",
+  "en": "Revise pitch deck",
+  "src": "desktop"
+ },
+ "予定はまだありません": {
+  "zh": "还没有日程",
+  "en": "No events yet",
+  "src": "desktop"
+ },
+ "いつものカレンダーをつなぐと、空き時間に「次の一手」を入れられます": {
+  "zh": "连接常用的日历后，可以把「下一步」排进空闲时间",
+  "en": "Connect your calendar to fit your next step into free time",
+  "src": "desktop"
+ },
+ "個人の予定を追加": {
+  "zh": "添加个人日程",
+  "en": "Add a personal event",
+  "src": "desktop"
+ },
+ "Google と連携": {
+  "zh": "连接 Google",
+  "en": "Connect Google",
+  "src": "desktop"
+ },
+ "この期間に予定はありません": {
+  "zh": "此时段没有日程",
+  "en": "No events in this period",
+  "src": "desktop"
+ },
+ "サンプル": {
+  "zh": "示例",
+  "en": "Sample",
+  "src": "desktop"
+ },
+ "高橋さんと面談": {
+  "zh": "与高橋面谈",
+  "en": "Meeting with 高橋",
+  "src": "desktop"
+ },
+ "SaaS 交流会": {
+  "zh": "SaaS 交流会",
+  "en": "SaaS 交流会",
+  "src": "desktop"
+ },
+ "参加予定 · 渋谷": {
+  "zh": "将参加 · 涩谷",
+  "en": "Going · Shibuya",
+  "src": "desktop"
+ },
+ "Google カレンダーを再連携してください": {
+  "zh": "请重新连接 Google 日历",
+  "en": "Reconnect Google Calendar",
+  "src": "desktop"
+ },
+ "読み取れない予定を除いて表示しています": {
+  "zh": "未能读取的日程暂不显示",
+  "en": "Showing everything except events we couldn't read",
+  "src": "desktop"
+ },
+ "3 件": {
+  "zh": "3 项",
+  "en": "3 items",
+  "src": "desktop"
+ },
+ "Google カレンダーの予定は、再連携すると表示されます": {
+  "zh": "重新连接后会显示 Google 日历的日程",
+  "en": "Google Calendar events appear after you reconnect",
+  "src": "desktop"
+ },
+ "11月30日 – 12月6日": {
+  "zh": "11月30日 – 12月6日",
+  "en": "11/30 – 12/6",
+  "src": "desktop"
+ },
+ "今週の予定 12件": {
+  "zh": "本周日程 12 项",
+  "en": "12 events this week",
+  "src": "desktop"
+ },
+ "王 浩然さんと面談": {
+  "zh": "与王 浩然面谈",
+  "en": "Meeting with 王 浩然",
+  "src": "desktop"
+ },
+ "13:00–14:00 · オンライン": {
+  "zh": "13:00–14:00 · 线上",
+  "en": "13:00–14:00 · Online",
+  "src": "desktop"
+ },
+ "銀行の手続き": {
+  "zh": "去银行办手续",
+  "en": "Bank errand",
+  "src": "desktop"
+ },
+ "13:30–14:30 · 個人": {
+  "zh": "13:30–14:30 · 个人",
+  "en": "13:30–14:30 · Personal",
+  "src": "desktop"
+ },
+ "資料の最終確認": {
+  "zh": "资料最终确认",
+  "en": "Final check of materials",
+  "src": "desktop"
+ },
+ "16:00–17:00 · 個人": {
+  "zh": "16:00–17:00 · 个人",
+  "en": "16:00–17:00 · Personal",
+  "src": "desktop"
+ },
+ "VC ピッチナイト": {
+  "zh": "VC ピッチナイト",
+  "en": "VC ピッチナイト",
+  "src": "desktop"
+ },
+ "19:00–21:00 · 渋谷 · 参加予定": {
+  "zh": "19:00–21:00 · 涩谷 · 将参加",
+  "en": "19:00–21:00 · Shibuya · Going",
+  "src": "desktop"
+ },
+ "12/1（火）": {
+  "zh": "12/1（周二）",
+  "en": "12/1 (Tue)",
+  "src": "desktop"
+ },
+ "候補 · 王さん": {
+  "zh": "候选 · 王",
+  "en": "Option · 王",
+  "src": "desktop"
+ },
+ "候補": {
+  "zh": "候选",
+  "en": "Option",
+  "src": "desktop"
+ },
+ "12/2（水）": {
+  "zh": "12/2（周三）",
+  "en": "12/2 (Wed)",
+  "src": "desktop"
+ },
+ "Japan SaaS 勉強会": {
+  "zh": "Japan SaaS 勉強会",
+  "en": "Japan SaaS 勉強会",
+  "src": "desktop"
+ },
+ "15:00–17:00 · 品川": {
+  "zh": "15:00–17:00 · 品川",
+  "en": "15:00–17:00 · Shinagawa",
+  "src": "desktop"
+ },
+ "会食": {
+  "zh": "饭局",
+  "en": "Dinner",
+  "src": "desktop"
+ },
+ "12/3（木）": {
+  "zh": "12/3（周四）",
+  "en": "12/3 (Thu)",
+  "src": "desktop"
+ },
+ "森 恭平さんと面談": {
+  "zh": "与森 恭平面谈",
+  "en": "Meeting with 森 恭平",
+  "src": "desktop"
+ },
+ "12/4（金）": {
+  "zh": "12/4（周五）",
+  "en": "12/4 (Fri)",
+  "src": "desktop"
+ },
+ "ランチ": {
+  "zh": "午餐",
+  "en": "Lunch",
+  "src": "desktop"
+ },
+ "日中創業交流会 Vol.5": {
+  "zh": "日中創業交流会 Vol.5",
+  "en": "日中創業交流会 Vol.5",
+  "src": "desktop"
+ },
+ "18:30–21:30 · 勝どき · 参加予定": {
+  "zh": "18:30–21:30 · 胜哄 · 将参加",
+  "en": "18:30–21:30 · Kachidoki · Going",
+  "src": "desktop"
+ },
+ "11月30日（月）": {
+  "zh": "11月30日（周一）",
+  "en": "11/30 (Mon)",
+  "src": "desktop"
+ },
+ "10:00 定例 MTG": {
+  "zh": "10:00 例会",
+  "en": "10:00 Weekly sync",
+  "src": "desktop"
+ },
+ "11月": {
+  "zh": "11月",
+  "en": "Nov",
+  "src": "desktop"
+ },
+ "（木）13:00–14:00": {
+  "zh": "（周四）13:00–14:00",
+  "en": "(Thu) 13:00–14:00",
+  "src": "desktop"
+ },
+ "形式": {
+  "zh": "形式",
+  "en": "Format",
+  "src": "desktop"
+ },
+ "オンライン · 会議リンクあり": {
+  "zh": "线上 · 有会议链接",
+  "en": "Online · Meeting link added",
+  "src": "desktop"
+ },
+ "相手": {
+  "zh": "对方",
+  "en": "Them: ",
+  "src": "desktop"
+ },
+ "高橋 美咲 · Sora Ventures": {
+  "zh": "高橋 美咲 · Sora Ventures",
+  "en": "高橋 美咲 · Sora Ventures",
+  "src": "desktop"
+ },
+ "面談の変更は候補時間を再提案します。元の予定は合意まで変わりません。": {
+  "zh": "改面谈时间需要重新提议候选时间，双方同意前原日程不变。",
+  "en": "Changing a meeting means proposing new times. The original stays until you both agree.",
+  "src": "desktop"
+ },
+ "面談の詳細を開く": {
+  "zh": "打开面谈详情",
+  "en": "Open meeting details",
+  "src": "desktop"
+ },
+ "面談を動かす": {
+  "zh": "改面谈时间",
+  "en": "Reschedule",
+  "src": "desktop"
+ },
+ "受信箱で開く": {
+  "zh": "在收件箱中打开",
+  "en": "Open in Inbox",
+  "src": "desktop"
+ },
+ "面談をキャンセル": {
+  "zh": "取消会面",
+  "en": "Cancel meeting",
+  "src": "desktop"
+ },
+ "この日の予定": {
+  "zh": "当天日程",
+  "en": "This day",
+  "src": "desktop"
+ },
+ "点線 = いま追加する予定": {
+  "zh": "虚线 = 正在添加的日程",
+  "en": "Dotted = the event you're adding",
+  "src": "desktop"
+ },
+ "この予定と時間が重なっています": {
+  "zh": "与这个日程时间重叠",
+  "en": "Overlaps with this event",
+  "src": "desktop"
+ },
+ "13:00–14:00 王 浩然さんと面談": {
+  "zh": "13:00–14:00 与王 浩然面谈",
+  "en": "13:00–14:00 Meeting with 王 浩然",
+  "src": "desktop"
+ },
+ "予定のタイトル": {
+  "zh": "日程标题",
+  "en": "Event title",
+  "src": "desktop"
+ },
+ "開始日": {
+  "zh": "开始日期",
+  "en": "Start date",
+  "src": "desktop"
+ },
+ "開始時刻": {
+  "zh": "开始时间",
+  "en": "Start time",
+  "src": "desktop"
+ },
+ "終了日": {
+  "zh": "结束日期",
+  "en": "End date",
+  "src": "desktop"
+ },
+ "終了時刻": {
+  "zh": "结束时间",
+  "en": "End time",
+  "src": "desktop"
+ },
+ "場所": {
+  "zh": "地点",
+  "en": "Place",
+  "src": "desktop"
+ },
+ "場所（任意）": {
+  "zh": "地点（可选）",
+  "en": "Location (optional)",
+  "src": "desktop"
+ },
+ "リマインダー": {
+  "zh": "提醒",
+  "en": "Reminder",
+  "src": "desktop"
+ },
+ "15分前": {
+  "zh": "提前 15 分钟",
+  "en": "15 min before",
+  "src": "desktop"
+ },
+ "繰り返し": {
+  "zh": "重复",
+  "en": "Repeat",
+  "src": "desktop"
+ },
+ "しない": {
+  "zh": "不重复",
+  "en": "Never",
+  "src": "desktop"
+ },
+ "キャンセル": {
+  "zh": "取消",
+  "en": "Cancel",
+  "src": "desktop"
+ },
+ "このまま保存": {
+  "zh": "仍然保存",
+  "en": "Save anyway",
+  "src": "desktop"
+ },
+ "メールの下書き": {
+  "zh": "邮件草稿",
+  "en": "Email draft",
+  "src": "desktop"
+ },
+ "今日の一手から": {
+  "zh": "来自今日一步",
+  "en": "From Today's move",
+  "src": "desktop"
+ },
+ "伊藤 直子": {
+  "zh": "伊藤 直子",
+  "en": "伊藤 直子",
+  "src": "desktop"
+ },
+ "3 日前の面談 · 「製造業の販路を探している」": {
+  "zh": "3 天前面谈 · 「在找制造业的销售渠道」",
+  "en": "Met 3 days ago · \"Looking for manufacturing sales channels\"",
+  "src": "desktop"
+ },
+ "お礼": {
+  "zh": "感谢",
+  "en": "Thanks",
+  "src": "desktop"
+ },
+ "宛先": {
+  "zh": "收件人",
+  "en": "To",
+  "src": "desktop"
+ },
+ "件名": {
+  "zh": "主题",
+  "en": "Subject",
+  "src": "desktop"
+ },
+ "先日はありがとうございました": {
+  "zh": "感谢前几天的面谈",
+  "en": "Thanks for the other day",
+  "src": "desktop"
+ },
+ "本文": {
+  "zh": "正文",
+  "en": "Body",
+  "src": "desktop"
+ },
+ "伊藤さん": {
+  "zh": "伊藤，你好：",
+  "en": "Hi 伊藤,",
+  "src": "desktop"
+ },
+ "先日は面談のお時間をいただき、ありがとうございました。": {
+  "zh": "感谢你前几天抽时间面谈。",
+  "en": "Thank you for making time to meet the other day.",
+  "src": "desktop"
+ },
+ "お話にあった製造業の販路について、商社で調達を担当している知人をご紹介できるかもしれません。": {
+  "zh": "关于你提到的制造业销售渠道，我有位在商社负责采购的朋友，或许可以介绍给你。",
+  "en": "About the manufacturing sales channels you mentioned, I may be able to introduce you to a friend who handles procurement at a trading company.",
+  "src": "desktop"
+ },
+ "来週、15分ほどオンラインでお話しできればうれしいです。": {
+  "zh": "下周如果能线上聊 15 分钟左右就太好了。",
+  "en": "Would you have 15 minutes for a quick online call next week?",
+  "src": "desktop"
+ },
+ "ミライ在庫株式会社　山田": {
+  "zh": "ミライ在庫株式会社　山田",
+  "en": "ミライ在庫株式会社　山田",
+  "src": "desktop"
+ },
+ "語調": {
+  "zh": "语气",
+  "en": "Tone",
+  "src": "desktop"
+ },
+ "丁寧": {
+  "zh": "礼貌",
+  "en": "Polite",
+  "src": "desktop"
+ },
+ "親しみ": {
+  "zh": "亲切",
+  "en": "Friendly",
+  "src": "desktop"
+ },
+ "書き直す": {
+  "zh": "重写",
+  "en": "Rewrite",
+  "src": "desktop"
+ },
+ "下書きを保存": {
+  "zh": "保存草稿",
+  "en": "Save draft",
+  "src": "desktop"
+ },
+ "コピー": {
+  "zh": "复制",
+  "en": "Copy",
+  "src": "desktop"
+ },
+ "メールアプリで開く": {
+  "zh": "用邮件应用打开",
+  "en": "Open in mail app",
+  "src": "desktop"
+ },
+ "日本語の AI 下書きはまだ使えません。手動で編集できます。": {
+  "zh": "暂不支持 AI 写日语草稿，可以手动编辑。",
+  "en": "AI drafts in Japanese aren't available yet. You can edit by hand.",
+  "src": "desktop"
+ },
+ "先日はありがとうございました。": {
+  "zh": "感谢前几天的面谈。",
+  "en": "Thanks for the other day.",
+  "src": "desktop"
+ },
+ "情報が少ないため、基本の書き出しにしています。": {
+  "zh": "信息不多，先用通用的开场白。",
+  "en": "Not much to go on, so this is the basic opener.",
+  "src": "desktop"
+ },
+ "プラン": {
+  "zh": "计划",
+  "en": "Plan",
+  "src": "desktop"
+ },
+ "メモ": {
+  "zh": "笔记",
+  "en": "Notes",
+  "src": "desktop"
+ },
+ "今日の一手": {
+  "zh": "今日一步",
+  "en": "Today's move",
+  "src": "desktop"
+ },
+ "伊藤 直子さんに送りましたか？": {
+  "zh": "发给伊藤 直子了吗？",
+  "en": "Did you send it to 伊藤 直子?",
+  "src": "desktop"
+ },
+ "まだ": {
+  "zh": "还没",
+  "en": "Not yet",
+  "src": "desktop"
+ },
+ "はい、送った": {
+  "zh": "发了",
+  "en": "Yes, sent",
+  "src": "desktop"
+ },
+ "あなたの判断待ち": {
+  "zh": "等你决定",
+  "en": "Needs your decision",
+  "src": "desktop"
+ },
+ "松井さんに伊藤さんを紹介する": {
+  "zh": "把伊藤介绍给松井",
+  "en": "Introduce 伊藤 to 松井",
+  "src": "desktop"
+ },
+ "タスクにする": {
+  "zh": "设为任务",
+  "en": "Make a task",
+  "src": "desktop"
+ },
+ "高橋さんを「VC・投資家」に入れる": {
+  "zh": "把高橋归入「VC・投资人」",
+  "en": "Put 高橋 under \"VC / investors\"",
+  "src": "desktop"
+ },
+ "入れる": {
+  "zh": "归入",
+  "en": "Add",
+  "src": "desktop"
+ },
+ "鈴木さんの役職は？": {
+  "zh": "鈴木的职位是？",
+  "en": "What's 鈴木's title?",
+  "src": "desktop"
+ },
+ "答える": {
+  "zh": "回答",
+  "en": "Answer",
+  "src": "desktop"
+ },
+ "タスクを検索": {
+  "zh": "搜索任务",
+  "en": "Search tasks",
+  "src": "desktop"
+ },
+ "タスクを追加": {
+  "zh": "添加任务",
+  "en": "Add a task",
+  "src": "desktop"
+ },
+ "山本 彩さんに資料を再送": {
+  "zh": "给 山本 彩 重发资料",
+  "en": "Resend to 山本 彩",
+  "src": "claude-390"
+ },
+ "約束": {
+  "zh": "约定",
+  "en": "Promise",
+  "src": "desktop"
+ },
+ "DD 資料の最新版を送ると伝えた": {
+  "zh": "说过会发最新版 DD 资料",
+  "en": "Promised DD deck",
+  "src": "claude-390"
+ },
+ "期限切れ": {
+  "zh": "已过期",
+  "en": "Expired",
+  "src": "desktop"
+ },
+ "伊藤 直子さんにお礼を送る": {
+  "zh": "给 伊藤 直子 发感谢信",
+  "en": "Send a thank-you to 伊藤 直子",
+  "src": "desktop"
+ },
+ "3 日前の面談 · 下書きあり": {
+  "zh": "3 天前面谈过 · 已有草稿",
+  "en": "3 days ago · draft ready",
+  "src": "claude-390"
+ },
+ "高橋さんに DD 資料を送る": {
+  "zh": "给高橋发 DD 资料",
+  "en": "Send DD materials to 高橋",
+  "src": "desktop"
+ },
+ "Step 3 · 10/20 までと言われている": {
+  "zh": "Step 3 · 对方要求 10/20 前",
+  "en": "Step 3 · asked for by 10/20",
+  "src": "desktop"
+ },
+ "SaaS Summit の早割に申し込む": {
+  "zh": "报名 SaaS Summit 早鸟票",
+  "en": "Get SaaS Summit early-bird tickets",
+  "src": "desktop"
+ },
+ "申込": {
+  "zh": "已报名",
+  "en": "Signed up",
+  "src": "desktop"
+ },
+ "早割あと 2 日 · 参加予定に入っています": {
+  "zh": "早鸟还剩 2 天 · 已在将参加中",
+  "en": "Early bird: 2 days · Going",
+  "src": "claude-390"
+ },
+ "VC 5 社にメール": {
+  "zh": "给 5 家 VC 发邮件",
+  "en": "Email 5 VCs",
+  "src": "desktop"
+ },
+ "Step 3 · 投資家リストの上位 5 社": {
+  "zh": "Step 3 · 投资人名单前 5 家",
+  "en": "Step 3 · Top 5 on your investor list",
+  "src": "desktop"
+ },
+ "鈴木 大輔さんにお礼を送る": {
+  "zh": "给鈴木 大輔发感谢信",
+  "en": "Send a thank-you to 鈴木 大輔",
+  "src": "desktop"
+ },
+ "名刺交換のあと未連絡": {
+  "zh": "交换名片后还没联系",
+  "en": "No contact since swapping cards",
+  "src": "desktop"
+ },
+ "CFO Night の参加者を見ておく": {
+  "zh": "先看看 CFO Night 的参加者",
+  "en": "Check who's going to CFO Night",
+  "src": "desktop"
+ },
+ "準備": {
+  "zh": "准备",
+  "en": "Prep",
+  "src": "desktop"
+ },
+ "12/11 の交流会": {
+  "zh": "12/11 的交流会",
+  "en": "Meetup on 12/11",
+  "src": "desktop"
+ },
+ "松井 遥さんに伊藤さんを紹介": {
+  "zh": "把伊藤介绍给松井 遥",
+  "en": "Introduce 伊藤 to 松井 遥",
+  "src": "desktop"
+ },
+ "紹介": {
+  "zh": "引荐",
+  "en": "Intro",
+  "src": "desktop"
+ },
+ "iOrbit の提案から · 共通の関心": {
+  "zh": "来自 iOrbit 的建议 · 共同关注",
+  "en": "From iOrbit · Shared interest",
+  "src": "desktop"
+ },
+ "王 浩然さんと面談の日程を決める": {
+  "zh": "和王 浩然约面谈时间",
+  "en": "Set a meeting time with 王 浩然",
+  "src": "desktop"
+ },
+ "日程": {
+  "zh": "日程",
+  "en": "Schedule",
+  "src": "desktop"
+ },
+ "交換リクエストを承認済み": {
+  "zh": "已同意交换请求",
+  "en": "Exchange request accepted",
+  "src": "desktop"
+ },
+ "ピッチ資料を英語版にする": {
+  "zh": "做英文版路演材料",
+  "en": "Make an English pitch deck",
+  "src": "desktop"
+ },
+ "Step 2 · 海外 VC 向け": {
+  "zh": "Step 2 · 面向海外 VC",
+  "en": "Step 2 · For overseas VCs",
+  "src": "desktop"
+ },
+ "完了にしました": {
+  "zh": "已标记完成",
+  "en": "Marked done",
+  "src": "desktop"
+ },
+ "山本 彩": {
+  "zh": "山本 彩",
+  "en": "山本 彩",
+  "src": "desktop"
+ },
+ "ひとこと（任意）": {
+  "zh": "记一句话（可选）",
+  "en": "A note (optional)",
+  "src": "desktop"
+ },
+ "例：最新版を送った。来週返事をもらう": {
+  "zh": "例：已发最新版，下周等回复",
+  "en": "e.g. Sent latest; reply next week",
+  "src": "claude-390"
+ },
+ "山本 彩さんのやりとりに記録されます": {
+  "zh": "会记到山本 彩的往来记录里",
+  "en": "Saved to your interactions with 山本 彩",
+  "src": "desktop"
+ },
+ "スキップ": {
+  "zh": "跳过",
+  "en": "Skip",
+  "src": "desktop"
+ },
+ "記録する": {
+  "zh": "记录",
+  "en": "Log",
+  "src": "desktop"
+ },
+ "完了にしました · ひとことを山本 彩さんのやりとりに記録": {
+  "zh": "已完成 · 这句话已记到山本 彩的往来记录",
+  "en": "Done · Note saved to your interactions with 山本 彩",
+  "src": "desktop"
+ },
+ "元に戻す": {
+  "zh": "撤销",
+  "en": "Undo",
+  "src": "desktop"
+ },
+ "人脈のフォロー": {
+  "zh": "人脉跟进",
+  "en": "Network follow-up",
+  "src": "desktop"
+ },
+ "期限": {
+  "zh": "期限",
+  "en": "Time frame",
+  "src": "desktop"
+ },
+ "11月20日（金）": {
+  "zh": "11月20日（周五）",
+  "en": "11/20 (Fri)",
+  "src": "desktop"
+ },
+ "期限超過": {
+  "zh": "已逾期",
+  "en": "Overdue",
+  "src": "desktop"
+ },
+ "編集": {
+  "zh": "编辑",
+  "en": "Edit",
+  "src": "desktop"
+ },
+ "時刻": {
+  "zh": "时间",
+  "en": "Time",
+  "src": "desktop"
+ },
+ "指定なし": {
+  "zh": "未指定",
+  "en": "None",
+  "src": "desktop"
+ },
+ "設定なし": {
+  "zh": "未设置",
+  "en": "Not set",
+  "src": "desktop"
+ },
+ "設定する": {
+  "zh": "去设置",
+  "en": "Set up",
+  "src": "desktop"
+ },
+ "Japan SaaS Summit 2026 秋": {
+  "zh": "Japan SaaS Summit 2026 秋",
+  "en": "Japan SaaS Summit 2026 秋",
+  "src": "desktop"
+ },
+ "DD 資料の最新版を送ると伝えた。財務モデルの前提（解約率 1.2%）も添える。": {
+  "zh": "说好要发最新版 DD 资料，并附上财务模型的假设（流失率 1.2%）。",
+  "en": "Said you'd send the latest DD materials, with the financial model assumptions (1.2% churn).",
+  "src": "desktop"
+ },
+ "元になったメモ": {
+  "zh": "来源笔记",
+  "en": "Source note",
+  "src": "desktop"
+ },
+ "山本 彩さん · DD 資料": {
+  "zh": "山本 彩 · DD 资料",
+  "en": "山本 彩 · DD materials",
+  "src": "desktop"
+ },
+ "最新版を来週までに送る約束。財務モデルの前提も": {
+  "zh": "约好下周前发最新版，还有财务模型的假设",
+  "en": "Promised the latest version by next week, plus model assumptions",
+  "src": "desktop"
+ },
+ "履歴": {
+  "zh": "记录",
+  "en": "History",
+  "src": "desktop"
+ },
+ "作成": {
+  "zh": "创建",
+  "en": "Created",
+  "src": "desktop"
+ },
+ "面談メモから": {
+  "zh": "来自面谈笔记",
+  "en": "From meeting notes",
+  "src": "desktop"
+ },
+ "日付を変更": {
+  "zh": "改日期",
+  "en": "Change date",
+  "src": "desktop"
+ },
+ "タスクを削除": {
+  "zh": "删除任务",
+  "en": "Delete task",
+  "src": "desktop"
+ },
+ "編集する": {
+  "zh": "编辑",
+  "en": "Edit",
+  "src": "desktop"
+ },
+ "完了": {
+  "zh": "完成",
+  "en": "Done",
+  "src": "desktop"
+ },
+ "このタスクを削除しますか？": {
+  "zh": "删除这条任务？",
+  "en": "Delete this task?",
+  "src": "desktop"
+ },
+ "人脈のフォロー · 期限 11/20": {
+  "zh": "人脉跟进 · 期限 11/20",
+  "en": "Network follow-up · Due 11/20",
+  "src": "desktop"
+ },
+ "メモとやりとりは残ります。": {
+  "zh": "笔记和往来记录会保留。",
+  "en": "Notes and interactions are kept.",
+  "src": "desktop"
+ },
+ "削除する": {
+  "zh": "删除",
+  "en": "Delete",
+  "src": "desktop"
+ },
+ "件名：先日はありがとうございました": {
+  "zh": "主题：感谢前几天的见面",
+  "en": "Subject: Thank you for the other day",
+  "src": "desktop"
+ },
+ "伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について…": {
+  "zh": "伊藤，感谢前几天抽时间面谈。关于你提到的制造业销售渠道……",
+  "en": "Hi 伊藤, thanks for making time to meet the other day. About the manufacturing sales channels you mentioned…",
+  "src": "desktop"
+ },
+ "あとで": {
+  "zh": "稍后",
+  "en": "Later",
+  "src": "desktop"
+ },
+ "下書きを開く": {
+  "zh": "打开草稿",
+  "en": "Open draft",
+  "src": "desktop"
+ },
+ "期限超過のタスクを明日へ": {
+  "zh": "将逾期任务移到明天",
+  "en": "Move overdue tasks to tomorrow",
+  "src": "desktop"
+ },
+ "このページの期限超過 1件を変更します。すでに延期したタスクも再び延期されます。": {
+  "zh": "将修改本页 1 项逾期任务。已经延期过的任务也会再次延期。",
+  "en": "This changes 1 overdue task on this page. Tasks already postponed will be postponed again.",
+  "src": "desktop"
+ },
+ "明日へ変更": {
+  "zh": "移到明天",
+  "en": "Move to tomorrow",
+  "src": "desktop"
+ },
+ "フォローを完了": {
+  "zh": "完成跟进",
+  "en": "Complete follow-up",
+  "src": "desktop"
+ },
+ "今回やったこと": {
+  "zh": "这次做了什么",
+  "en": "What you did",
+  "src": "desktop"
+ },
+ "メール": {
+  "zh": "邮件",
+  "en": "Email",
+  "src": "desktop"
+ },
+ "電話": {
+  "zh": "电话",
+  "en": "Phone",
+  "src": "desktop"
+ },
+ "会った": {
+  "zh": "见面",
+  "en": "Met",
+  "src": "desktop"
+ },
+ "メッセージ": {
+  "zh": "消息",
+  "en": "Messages",
+  "src": "desktop"
+ },
+ "最新版と財務モデルの前提を送付。来週中に返事をもらう約束。": {
+  "zh": "已发最新版和财务模型假设，约好下周内回复。",
+  "en": "Sent the latest version and model assumptions. They'll reply next week.",
+  "src": "desktop"
+ },
+ "メモを保存": {
+  "zh": "保存笔记",
+  "en": "Save note",
+  "src": "desktop"
+ },
+ "次のステップ": {
+  "zh": "下一步",
+  "en": "Next step",
+  "src": "desktop"
+ },
+ "続ける": {
+  "zh": "继续",
+  "en": "Continue",
+  "src": "desktop"
+ },
+ "いまのフォローを続けます": {
+  "zh": "继续当前的跟进",
+  "en": "Keep the current follow-up going",
+  "src": "desktop"
+ },
+ "推進中へ": {
+  "zh": "转为推进中",
+  "en": "Make active",
+  "src": "desktop"
+ },
+ "目標を保存して推進中にします。次のタスクは作成しません。": {
+  "zh": "保存目标并转为推进中，不创建下一条任务。",
+  "en": "Saves the goal and marks it active. No next task is created.",
+  "src": "desktop"
+ },
+ "定期フォロー": {
+  "zh": "定期维护",
+  "en": "Nurture",
+  "src": "desktop"
+ },
+ "アーカイブ": {
+  "zh": "已归档",
+  "en": "Archived",
+  "src": "desktop"
+ },
+ "ほかの未完了フォローも終了し、関係をアーカイブします。": {
+  "zh": "其他未完成的跟进也会结束，并归档这段关系。",
+  "en": "Ends other open follow-ups and archives the relationship.",
+  "src": "desktop"
+ },
+ "次のタスク": {
+  "zh": "下一条任务",
+  "en": "Next task",
+  "src": "desktop"
+ },
+ "山本さんに DD の進み具合を確認": {
+  "zh": "向山本确认 DD 进度",
+  "en": "Check DD progress with 山本",
+  "src": "desktop"
+ },
+ "次回の日付": {
+  "zh": "下次日期",
+  "en": "Next date",
+  "src": "desktop"
+ },
+ "3日後": {
+  "zh": "3 天后",
+  "en": "In 3 days",
+  "src": "desktop"
+ },
+ "1週間後": {
+  "zh": "1 周后",
+  "en": "In 1 week",
+  "src": "desktop"
+ },
+ "2週間後": {
+  "zh": "2 周后",
+  "en": "In 2 weeks",
+  "src": "desktop"
+ },
+ "あとで決める": {
+  "zh": "稍后再决定",
+  "en": "Decide later",
+  "src": "desktop"
+ },
+ "完了して次へ": {
+  "zh": "完成并继续",
+  "en": "Complete and continue",
+  "src": "desktop"
+ },
+ "面談の日程提案": {
+  "zh": "提议会面时间",
+  "en": "Propose meeting times",
+  "src": "desktop"
+ },
+ "候補を 3〜5 件選びます": {
+  "zh": "选 3–5 个候选时间",
+  "en": "Pick 3–5 times",
+  "src": "desktop"
+ },
+ "王 浩然": {
+  "zh": "王 浩然",
+  "en": "王 浩然",
+  "src": "desktop"
+ },
+ "東亜テック CVC · 交換リクエストを承認済み": {
+  "zh": "東亜テック CVC · 已同意交换请求",
+  "en": "東亜テック CVC · Exchange request accepted",
+  "src": "desktop"
+ },
+ "候補を選ぶ": {
+  "zh": "选择候选时间",
+  "en": "Choose times",
+  "src": "desktop"
+ },
+ "形式と場所": {
+  "zh": "形式与地点",
+  "en": "Format and place",
+  "src": "desktop"
+ },
+ "送る前の確認": {
+  "zh": "发送前确认",
+  "en": "Check first",
+  "src": "claude-390"
+ },
+ "あなたの空き時間：平日 10:00–18:00 · 4時間前まで": {
+  "zh": "你的空闲时间：工作日 10:00–18:00 · 最晚提前 4 小时",
+  "en": "Your free time: weekdays 10:00–18:00 · At least 4 hours' notice",
+  "src": "desktop"
+ },
+ "変更": {
+  "zh": "修改",
+  "en": "Edit",
+  "src": "claude-390"
+ },
+ "所要時間": {
+  "zh": "时长",
+  "en": "Duration",
+  "src": "desktop"
+ },
+ "15分": {
+  "zh": "15 分钟",
+  "en": "15 min",
+  "src": "desktop"
+ },
+ "30分": {
+  "zh": "30 分钟",
+  "en": "30 min",
+  "src": "desktop"
+ },
+ "60分": {
+  "zh": "60 分钟",
+  "en": "60 min",
+  "src": "desktop"
+ },
+ "送る時間 3 件 · 各 30 分": {
+  "zh": "发送 3 个时间 · 各 30 分钟",
+  "en": "Sending 3 times · 30 min each",
+  "src": "desktop"
+ },
+ "次へ": {
+  "zh": "下一步",
+  "en": "Next",
+  "src": "desktop"
+ },
+ "オンライン · 30分": {
+  "zh": "线上 · 30 分钟",
+  "en": "Online · 30 min",
+  "src": "desktop"
+ },
+ "会議リンク": {
+  "zh": "会议链接",
+  "en": "Meeting link",
+  "src": "desktop"
+ },
+ "12/2（水）10:00–10:30": {
+  "zh": "12/2（周三）10:00–10:30",
+  "en": "12/2 (Wed) 10:00–10:30",
+  "src": "desktop"
+ },
+ "12/3（木）14:00–14:30": {
+  "zh": "12/3（周四）14:00–14:30",
+  "en": "12/3 (Thu) 14:00–14:30",
+  "src": "desktop"
+ },
+ "12/4（金）11:00–11:30": {
+  "zh": "12/4（周五）11:00–11:30",
+  "en": "12/4 (Fri) 11:00–11:30",
+  "src": "desktop"
+ },
+ "候補を提案します。日時は相手の合意後に確定します。": {
+  "zh": "将提议这些候选时间，双方同意后才会确定会面时间。",
+  "en": "Propose these times. The meeting is confirmed only after agreement.",
+  "src": "desktop"
+ },
+ "王さんの受信箱に日程の提案が届きます": {
+  "zh": "时间提议会发到王的收件箱",
+  "en": "王 gets the proposed times in their Inbox",
+  "src": "desktop"
+ },
+ "戻る": {
+  "zh": "返回",
+  "en": "Back",
+  "src": "desktop"
+ },
+ "提案を保存": {
+  "zh": "保存提议",
+  "en": "Save proposal",
+  "src": "desktop"
+ },
+ "最初の名刺をスキャンする": {
+  "zh": "扫描第一张名片",
+  "en": "Scan your first card",
+  "src": "desktop"
+ },
+ "名刺をスキャン": {
+  "zh": "扫描名片",
+  "en": "Scan cards",
+  "src": "desktop"
+ },
+ "高橋さんにお礼メールを送る": {
+  "zh": "给高橋发感谢邮件",
+  "en": "Email a thank-you to 高橋",
+  "src": "desktop"
+ },
+ "名刺を登録したあとに": {
+  "zh": "录入名片后",
+  "en": "After you add a card",
+  "src": "desktop"
+ },
+ "SaaS Summit の参加登録": {
+  "zh": "报名 SaaS Summit",
+  "en": "Register for SaaS Summit",
+  "src": "desktop"
+ },
+ "イベントを評価したあとに": {
+  "zh": "评价活动后",
+  "en": "After you rate an event",
+  "src": "desktop"
+ },
+ "渡辺さんと定期フォロー": {
+  "zh": "定期跟进渡辺",
+  "en": "Regular follow-up with 渡辺",
+  "src": "desktop"
+ },
+ "名刺の登録・面談メモ・イベントから「次にやること」が届きます。追加するかどうかは、毎回あなたが決めます。": {
+  "zh": "录入名片、写面谈笔记、参加活动后，「下一步要做的事」会出现在这里。要不要添加，每次都由你决定。",
+  "en": "Next steps come from cards you add, meeting notes and events. You decide each time whether to add them.",
+  "src": "desktop"
+ },
+ "この情報を読み込めませんでした": {
+  "zh": "无法加载这部分信息",
+  "en": "Couldn't load this information",
+  "src": "desktop"
+ },
+ "To-do を読み込めませんでした": {
+  "zh": "无法加载 To-do",
+  "en": "Couldn't load To-do",
+  "src": "desktop"
+ },
+ "入力や記録は失われていません": {
+  "zh": "已输入和记录的内容都还在",
+  "en": "Nothing you entered or logged was lost",
+  "src": "desktop"
+ },
+ "再読み込み": {
+  "zh": "重新加载",
+  "en": "Reload",
+  "src": "desktop"
+ },
+ "プランはまだありません": {
+  "zh": "还没有计划",
+  "en": "No Plan yet",
+  "src": "desktop"
+ },
+ "登録時の目標「資金調達」から、話すべき人のタイプと進め方を一緒に作ります。": {
+  "zh": "从注册时的目标「融资」出发，一起定出该聊的人的类型和推进方式。",
+  "en": "Starting from your sign-up goal \"Fundraising\", we'll work out who to talk to and how to proceed.",
+  "src": "desktop"
+ },
+ "プランをつくる": {
+  "zh": "制定计划",
+  "en": "Create plan",
+  "src": "desktop"
+ },
+ "確定すると、ここに進み具合が出ます": {
+  "zh": "确定后，这里会显示进度",
+  "en": "Progress shows here once you confirm",
+  "src": "desktop"
+ },
+ "/ 100 点": {
+  "zh": "/ 100 分",
+  "en": "/ 100 pts",
+  "src": "desktop"
+ },
+ "Step 2 / 3 · 投資家と会う": {
+  "zh": "Step 2 / 3 · 见投资人",
+  "en": "Step 2 / 3 · Meet investors",
+  "src": "desktop"
+ },
+ "完了の目安：リード候補 2 社と条件の話ができた": {
+  "zh": "完成标准：和 2 家领投候选谈到条款",
+  "en": "Done when: you've discussed terms with 2 possible leads",
+  "src": "desktop"
+ },
+ "人物タイプは、こう具体的になります": {
+  "zh": "人物类型会具体成这样",
+  "en": "Person types get this specific",
+  "src": "desktop"
+ },
+ "例 · 資金調達": {
+  "zh": "示例 · 融资",
+  "en": "Example · Fundraising",
+  "src": "desktop"
+ },
+ "シリーズA のリードを取れる VC のパートナー": {
+  "zh": "能领投 A 轮的 VC 合伙人",
+  "en": "A VC partner who can lead a Series A",
+  "src": "desktop"
+ },
+ "人脈の候補 · 会える活動 · 紹介ルート": {
+  "zh": "人脉候选 · 可见面的活动 · 引荐路径",
+  "en": "From network · Events · Intros",
+  "src": "desktop"
+ },
+ "自分で事業を売却し、いまは同じ分野の創業者に出資しているエンジェル": {
+  "zh": "自己卖过公司、现在投资同领域创始人的天使",
+  "en": "An angel who sold a company and now backs founders in the same field",
+  "src": "desktop"
+ },
+ "人脈の候補 · 会える活動": {
+  "zh": "人脉候选 · 可见面的活动",
+  "en": "From network · Events",
+  "src": "desktop"
+ },
+ "製造業 DX に出資している、事業会社 CVC の投資担当": {
+  "zh": "投资制造业 DX 的企业 CVC 投资负责人",
+  "en": "A corporate VC investor backing manufacturing DX",
+  "src": "desktop"
+ },
+ "人脈の候補 · 紹介ルート": {
+  "zh": "人脉候选 · 引荐路径",
+  "en": "From network · Intros",
+  "src": "desktop"
+ },
+ "肩書きではなく「役割 × 状況」で示します · 話した人のタイプで加点 · 満点 100 · 上限なし": {
+  "zh": "不看头衔，用「角色 × 情况」描述 · 按聊过的人的类型加分 · 满分 100 · 不封顶",
+  "en": "Role × situation, not job titles · Points by type of person you talk to · 100 is full · No cap",
+  "src": "desktop"
+ },
+ "このあとの流れ": {
+  "zh": "接下来的流程",
+  "en": "What happens next",
+  "src": "desktop"
+ },
+ "回数の上限つき": {
+  "zh": "有次数上限",
+  "en": "With set limits",
+  "src": "desktop"
+ },
+ "背景の確認": {
+  "zh": "确认背景",
+  "en": "Background",
+  "src": "desktop"
+ },
+ "わたし · チーム · 目的を AI がまとめて下書き → 順に確認": {
+  "zh": "AI 一次写好 我 · 团队 · 目的 → 依次确认",
+  "en": "AI drafts you · team · purpose at once → confirm in order",
+  "src": "desktop"
+ },
+ "質問 5つまで": {
+  "zh": "最多 5 个问题",
+  "en": "Up to 5 questions",
+  "src": "desktop"
+ },
+ "背景でわからないことだけ、一度に聞きます": {
+  "zh": "只问背景里不清楚的，一次问完",
+  "en": "Only what the background leaves open, all at once",
+  "src": "desktop"
+ },
+ "AI の初版": {
+  "zh": "AI 初稿",
+  "en": "AI first draft",
+  "src": "desktop"
+ },
+ "ステップ · 話すべき人のタイプ · 業界の現状": {
+  "zh": "步骤 · 该聊的人的类型 · 行业现状",
+  "en": "Steps · types of people to talk to · industry facts",
+  "src": "desktop"
+ },
+ "AI 修正 3回まで": {
+  "zh": "AI 修改最多 3 次",
+  "en": "Up to 3 AI revisions",
+  "src": "desktop"
+ },
+ "変更点だけを表示 · 変更なしも 1回": {
+  "zh": "只显示改动 · 没改也算 1 次",
+  "en": "Only the changes · No change still counts",
+  "src": "desktop"
+ },
+ "人数と配点を調整": {
+  "zh": "调整人数和分值",
+  "en": "Adjust people and points",
+  "src": "desktop"
+ },
+ "合計 100 にして確定": {
+  "zh": "凑满 100 分后确定",
+  "en": "Confirm once it totals 100",
+  "src": "desktop"
+ },
+ "今月の上限": {
+  "zh": "本月上限",
+  "en": "This month's limit",
+  "src": "desktop"
+ },
+ "新しい目標：今月あと 1 件": {
+  "zh": "新目标：本月还能建 1 个",
+  "en": "New goals: 1 left this month",
+  "src": "desktop"
+ },
+ "同時に進められる目標は 2 つまでです。": {
+  "zh": "最多同时推进 2 个目标。",
+  "en": "Up to 2 goals can be active at once.",
+  "src": "desktop"
+ },
+ "目標 1 / 2：シリーズA の資金調達": {
+  "zh": "目标 1 / 2：A 轮融资",
+  "en": "Goal 1 / 2: Series A fundraising",
+  "src": "desktop"
+ },
+ "進み具合": {
+  "zh": "进度",
+  "en": "Progress",
+  "src": "desktop"
+ },
+ "今日確定": {
+  "zh": "今天确定",
+  "en": "Confirmed today",
+  "src": "desktop"
+ },
+ "Step 1 / 3 · 実績をつくる": {
+  "zh": "Step 1 / 3 · 积累背书",
+  "en": "Step 1 / 3 · Build a track record",
+  "src": "desktop"
+ },
+ "完了の目安：起業家とエンジェル 3 人に話を聞けた": {
+  "zh": "完成标准：请教了 3 位创业者和天使投资人",
+  "en": "Done when: you've talked to 3 founders and angels",
+  "src": "desktop"
+ },
+ "まずはこの 3 件から": {
+  "zh": "先从这 3 项开始",
+  "en": "Start with these 3",
+  "src": "desktop"
+ },
+ "12月": {
+  "zh": "12月",
+  "en": "Dec",
+  "src": "desktop"
+ },
+ "VC ピッチナイトに参加する": {
+  "zh": "参加 VC ピッチナイト",
+  "en": "Attend VC ピッチナイト",
+  "src": "desktop"
+ },
+ "参加": {
+  "zh": "确认方式",
+  "en": "Confirmation",
+  "src": "desktop"
+ },
+ "12/4（金）19:00 · 渋谷 · VC が約 8 名（イベントページに明記）": {
+  "zh": "12/4（周五）19:00 · 涩谷 · 约 8 位 VC（活动页注明）",
+  "en": "12/4 (Fri) 19:00 · Shibuya · About 8 VCs (per event page)",
+  "src": "desktop"
+ },
+ "CFO Night Tokyo vol.18 に参加する": {
+  "zh": "参加 CFO Night Tokyo vol.18",
+  "en": "Attend CFO Night Tokyo vol.18",
+  "src": "desktop"
+ },
+ "12/11（金）19:00 · 渋谷ストリーム · Step 3 · 先にやってもよい": {
+  "zh": "12/11（周五）19:00 · 涩谷 Stream · Step 3 · 可以提前做",
+  "en": "12/11 (Fri) 19:00 · Shibuya Stream · Step 3 · OK to do early",
+  "src": "desktop"
+ },
+ "松井 遥さんに起業家の紹介を頼む": {
+  "zh": "请松井 遥引荐创业者",
+  "en": "Ask 松井 遥 for founder intros",
+  "src": "desktop"
+ },
+ "紹介ルート · 松井さんはシリーズA 経験の起業家 3 人とつながりあり": {
+  "zh": "引荐路径 · 松井认识 3 位做过 A 轮的创业者",
+  "en": "Intro path · 松井 knows 3 founders who raised a Series A",
+  "src": "desktop"
+ },
+ "下書き": {
+  "zh": "草稿",
+  "en": "Draft",
+  "src": "desktop"
+ },
+ "人脈にまだ合う人がいません。下の「知り合いたい人」から始めましょう。": {
+  "zh": "人脉里还没有合适的人，先从下面的「想认识的人」开始。",
+  "en": "No one in your network fits yet. Start with \"People to meet\" below.",
+  "src": "desktop"
+ },
+ "判断待ちはありません · 面談メモを書くと、ここで加点を確認します": {
+  "zh": "没有待决定的事项 · 写了面谈笔记后，会在这里确认加分",
+  "en": "Nothing to decide · Write meeting notes and you'll confirm points here",
+  "src": "desktop"
+ },
+ "高橋さんとの面談で 3 問中 2 問を話せた": {
+  "zh": "和高橋面谈时聊到了 3 个问题中的 2 个",
+  "en": "Covered 2 of 3 questions with 高橋",
+  "src": "desktop"
+ },
+ "知り合いたい人": {
+  "zh": "想认识的人",
+  "en": "People to meet",
+  "src": "desktop"
+ },
+ "人脈にいる 0 / 9 人": {
+  "zh": "人脉中有 0 / 9 人",
+  "en": "In network 0 / 9",
+  "src": "desktop"
+ },
+ "エンジェル投資家": {
+  "zh": "天使投资人",
+  "en": "Angel investor",
+  "src": "desktop"
+ },
+ "Step 1 · 同じ分野の創業者に出資している": {
+  "zh": "Step 1 · 投资同领域创始人",
+  "en": "Step 1 · Backs founders in your field",
+  "src": "desktop"
+ },
+ "0 / 3 人 · 1人 7点": {
+  "zh": "0 / 3 人 · 每人 7 分",
+  "en": "0 / 3 · 7 pts each",
+  "src": "desktop"
+ },
+ "0 点": {
+  "zh": "0 分",
+  "en": "0",
+  "src": "claude-390"
+ },
+ "配点 20": {
+  "zh": "分值 20",
+  "en": "20 pts",
+  "src": "desktop"
+ },
+ "VC パートナー": {
+  "zh": "VC 合伙人",
+  "en": "VC partner",
+  "src": "desktop"
+ },
+ "Step 2 · シリーズA のリードを取れる": {
+  "zh": "Step 2 · 能领投 A 轮",
+  "en": "Step 2 · Can lead a Series A",
+  "src": "desktop"
+ },
+ "0 / 3 人 · 1人 10点": {
+  "zh": "0 / 3 人 · 每人 10 分",
+  "en": "0 / 3 · 10 pts each",
+  "src": "desktop"
+ },
+ "配点 30": {
+  "zh": "分值 30",
+  "en": "30 pts",
+  "src": "desktop"
+ },
+ "CVC 投資担当": {
+  "zh": "CVC 投资负责人",
+  "en": "CVC investor",
+  "src": "desktop"
+ },
+ "Step 2 · 製造業 DX に出資している事業会社": {
+  "zh": "Step 2 · 投资制造业 DX 的企业",
+  "en": "Step 2 · Mfg-DX corporate investors",
+  "src": "claude-390"
+ },
+ "0 / 2 人 · 1人 7点": {
+  "zh": "0 / 2 人 · 每人 7 分",
+  "en": "0 / 2 · 7 pts each",
+  "src": "desktop"
+ },
+ "配点 15": {
+  "zh": "分值 15",
+  "en": "15 pts",
+  "src": "desktop"
+ },
+ "シリーズA 経験の起業家": {
+  "zh": "做过 A 轮的创业者",
+  "en": "Series A founders",
+  "src": "claude-390"
+ },
+ "Step 1 · この 3 年以内に調達した B2B SaaS": {
+  "zh": "Step 1 · 近 3 年内融过资的 B2B SaaS",
+  "en": "Step 1 · B2B SaaS raised in 3 yrs",
+  "src": "claude-390"
+ },
+ "0 / 2 人 · 1人 5点": {
+  "zh": "0 / 2 人 · 每人 5 分",
+  "en": "0 / 2 · 5 pts each",
+  "src": "desktop"
+ },
+ "配点 10": {
+  "zh": "分值 10",
+  "en": "10 pts",
+  "src": "desktop"
+ },
+ "CFO 経験者": {
+  "zh": "前 CFO",
+  "en": "Former CFO",
+  "src": "desktop"
+ },
+ "Step 3 · 上場準備を経験した財務責任者": {
+  "zh": "Step 3 · 经历过上市筹备的财务负责人",
+  "en": "Step 3 · CFOs with IPO prep",
+  "src": "claude-390"
+ },
+ "0 / 1 人 · 1人 15点": {
+  "zh": "0 / 1 人 · 每人 15 分",
+  "en": "0 / 1 · 15 pts each",
+  "src": "desktop"
+ },
+ "スコアのしくみ": {
+  "zh": "得分的规则",
+  "en": "How the score works",
+  "src": "desktop"
+ },
+ "話した人で加点": {
+  "zh": "按聊过的人加分",
+  "en": "Points for people you talk to",
+  "src": "desktop"
+ },
+ "· 面談の記録か「オフラインで話した」の自己申告": {
+  "zh": "· 面谈记录，或自报「线下聊过」",
+  "en": "· A meeting record or a self-reported offline talk",
+  "src": "desktop"
+ },
+ "タイプごとに目標人数": {
+  "zh": "每种类型有目标人数",
+  "en": "A target count per type",
+  "src": "desktop"
+ },
+ "· 超えた分は半分ずつ、上限なしで加算": {
+  "zh": "· 超出部分按一半计分，不设上限",
+  "en": "· Extra people count half, no cap",
+  "src": "desktop"
+ },
+ "詳しい分野はスキップ": {
+  "zh": "熟悉的领域可以跳过",
+  "en": "Skip areas you know well",
+  "src": "desktop"
+ },
+ "· 満点として斜線で表示。いつでも取り消せます": {
+  "zh": "· 按满分计，用斜线显示，随时可撤销",
+  "en": "· Counts as full points, shown struck through. Undo anytime",
+  "src": "desktop"
+ },
+ "加点の履歴": {
+  "zh": "加分记录",
+  "en": "Points history",
+  "src": "desktop"
+ },
+ "今日 +10": {
+  "zh": "今天 +10",
+  "en": "Today +10",
+  "src": "desktop"
+ },
+ "高橋 美咲さんに、リードの条件を聞く": {
+  "zh": "问高橋 美咲领投的条件",
+  "en": "Ask 高橋 美咲 what it takes to lead",
+  "src": "desktop"
+ },
+ "連絡": {
+  "zh": "联系",
+  "en": "Contact",
+  "src": "desktop"
+ },
+ "VC パートナー · 人脈にいる · 前回の連絡 10/28": {
+  "zh": "VC 合伙人 · 人脉中有 · 上次联系 10/28",
+  "en": "VC partner · In network · Last contact 10/28",
+  "src": "desktop"
+ },
+ "松井 遥さんに CVC の紹介を頼む": {
+  "zh": "请松井 遥引荐 CVC",
+  "en": "Ask 松井 遥 for a CVC intro",
+  "src": "desktop"
+ },
+ "紹介ルート · Step 3 · 先にやってもよい": {
+  "zh": "引荐路径 · Step 3 · 可以提前做",
+  "en": "Intro path · Step 3 · OK to do early",
+  "src": "desktop"
+ },
+ "石川 陽介さんを「CFO 経験者」の候補にする": {
+  "zh": "把石川 陽介设为「前 CFO」候选",
+  "en": "Make 石川 陽介 a \"Former CFO\" candidate",
+  "src": "desktop"
+ },
+ "候補にする": {
+  "zh": "设为候选",
+  "en": "Shortlist",
+  "src": "desktop"
+ },
+ "加点する": {
+  "zh": "加分",
+  "en": "Add points",
+  "src": "desktop"
+ },
+ "「投資家リストを作る」を完了にする": {
+  "zh": "把「整理投资人名单」标为完成",
+  "en": "Mark \"Build investor list\" as done",
+  "src": "desktop"
+ },
+ "人脈にいる 4 / 9 人": {
+  "zh": "人脉中有 4 / 9 人",
+  "en": "In network 4 / 9",
+  "src": "desktop"
+ },
+ "習熟済み · スキップ（満額）": {
+  "zh": "已熟悉 · 跳过（满分）",
+  "en": "Known · Skipped (full points)",
+  "src": "desktop"
+ },
+ "20 点": {
+  "zh": "20 分",
+  "en": "20",
+  "src": "claude-390"
+ },
+ "2 / 3 人 · 1人 10点": {
+  "zh": "2 / 3 人 · 每人 10 分",
+  "en": "2 / 3 · 10 pts each",
+  "src": "desktop"
+ },
+ "1 / 2 人 · 1人 7点": {
+  "zh": "1 / 2 人 · 每人 7 分",
+  "en": "1 / 2 · 7 pts each",
+  "src": "desktop"
+ },
+ "7 点": {
+  "zh": "7 分",
+  "en": "7",
+  "src": "claude-390"
+ },
+ "1 / 2 人 · 1人 5点": {
+  "zh": "1 / 2 人 · 每人 5 分",
+  "en": "1 / 2 · 5 pts each",
+  "src": "desktop"
+ },
+ "5 点": {
+  "zh": "5 分",
+  "en": "5",
+  "src": "claude-390"
+ },
+ "連絡の準備": {
+  "zh": "准备联系",
+  "en": "Prepare to reach out",
+  "src": "desktop"
+ },
+ "高橋 美咲 · Sora Ventures パートナー": {
+  "zh": "高橋 美咲 · Sora Ventures 合伙人",
+  "en": "高橋 美咲 · Partner, Sora Ventures",
+  "src": "desktop"
+ },
+ "どんな人": {
+  "zh": "对方是谁",
+  "en": "Who",
+  "src": "desktop"
+ },
+ "シード〜シリーズA の B2B SaaS に投資。製造業 DX の案件を担当": {
+  "zh": "投资种子轮到 A 轮的 B2B SaaS，负责制造业 DX 项目",
+  "en": "Invests in seed to Series A B2B SaaS. Covers manufacturing DX deals",
+  "src": "desktop"
+ },
+ "知り合い方": {
+  "zh": "怎么认识",
+  "en": "How you met",
+  "src": "desktop"
+ },
+ "10/16 Japan SaaS Summit 2026 秋で名刺交換": {
+  "zh": "10/16 在 Japan SaaS Summit 2026 秋 交换名片",
+  "en": "Swapped cards at Japan SaaS Summit 2026 秋 on 10/16",
+  "src": "desktop"
+ },
+ "前回の連絡": {
+  "zh": "上次联系",
+  "en": "Last contact",
+  "src": "desktop"
+ },
+ "10/28 面談 · 30 分": {
+  "zh": "10/28 面谈 · 30 分钟",
+  "en": "10/28 meeting · 30 min",
+  "src": "desktop"
+ },
+ "あなたのメモ": {
+  "zh": "你的笔记",
+  "en": "Your note",
+  "src": "desktop"
+ },
+ "「ARR 1億円がリードの目安」": {
+  "zh": "「ARR 1 亿日元是领投的门槛」",
+  "en": "\"¥100M ARR is the bar for a lead\"",
+  "src": "desktop"
+ },
+ "· 10/28 のメモ": {
+  "zh": "· 10/28 的笔记",
+  "en": "· Note from 10/28",
+  "src": "desktop"
+ },
+ "共通点": {
+  "zh": "共同点",
+  "en": "In common",
+  "src": "desktop"
+ },
+ "どちらも製造業 DX · 日本語と中国語": {
+  "zh": "都做制造业 DX · 日语和中文",
+  "en": "Both in manufacturing DX · Japanese and Chinese",
+  "src": "desktop"
+ },
+ "切り口：前回の「ARR 1億円」の話の続きから": {
+  "zh": "切入点：接着上次「ARR 1 亿日元」的话题",
+  "en": "Opener: pick up from last time's \"¥100M ARR\"",
+  "src": "desktop"
+ },
+ "あなたのメモにある具体的な数字を出すと、前回の面談を思い出してもらいやすいため": {
+  "zh": "提到你笔记里的具体数字，对方更容易想起上次的面谈",
+  "en": "A specific number from your notes helps them recall the last meeting",
+  "src": "desktop"
+ },
+ "書き出しの下書き · 下線はすべて上の情報から": {
+  "zh": "开场白草稿 · 画线的内容都来自上面的信息",
+  "en": "Draft opener · underlined parts come from the details above",
+  "src": "desktop"
+ },
+ "高橋さん、": {
+  "zh": "高橋，你好：感谢",
+  "en": "Hi 高橋, thanks for ",
+  "src": "desktop"
+ },
+ "10/28 の面談": {
+  "zh": "10/28 的面谈",
+  "en": "our meeting on 10/28",
+  "src": "desktop"
+ },
+ "ではありがとうございました。お話にあった": {
+  "zh": "。为了你提到的",
+  "en": ". Working toward the ",
+  "src": "desktop"
+ },
+ "「ARR 1億円」": {
+  "zh": "「ARR 1 亿日元」",
+  "en": "\"¥100M ARR\"",
+  "src": "desktop"
+ },
+ "に向けて、11月に": {
+  "zh": "，我们 11 月新增了 2 家",
+  "en": " you mentioned, we added 2 ",
+  "src": "desktop"
+ },
+ "製造業 DX": {
+  "zh": "制造业 DX",
+  "en": "Manufacturing DX",
+  "src": "desktop"
+ },
+ "の顧客が 2 社増えました。条件のご相談に 20 分ほどいただけないでしょうか。": {
+  "zh": "客户。想约你 20 分钟左右聊聊条款，方便吗？",
+  "en": " customers in November. Could we take 20 minutes to talk terms?",
+  "src": "desktop"
+ },
+ "そのとき話したことを一言書く": {
+  "zh": "记一句当时聊了什么",
+  "en": "Note what you talked about",
+  "src": "desktop"
+ },
+ "作り直す": {
+  "zh": "重新生成",
+  "en": "Redo",
+  "src": "desktop"
+ },
+ "目標": {
+  "zh": "目标",
+  "en": "Goal",
+  "src": "desktop"
+ },
+ "進めている目標": {
+  "zh": "进行中的目标",
+  "en": "In progress",
+  "src": "desktop"
+ },
+ "シリーズA の資金調達": {
+  "zh": "A 轮融资",
+  "en": "Series A raise",
+  "src": "claude-390"
+ },
+ "スコア 52": {
+  "zh": "得分 52",
+  "en": "Score 52",
+  "src": "desktop"
+ },
+ "製造業の販路開拓": {
+  "zh": "开拓制造业销售渠道",
+  "en": "Mfg sales channels",
+  "src": "claude-390"
+ },
+ "スコア 18": {
+  "zh": "得分 18",
+  "en": "Score 18",
+  "src": "desktop"
+ },
+ "完了した目標": {
+  "zh": "已完成的目标",
+  "en": "Completed goal",
+  "src": "desktop"
+ },
+ "エンジェルラウンド": {
+  "zh": "天使轮",
+  "en": "Angel round",
+  "src": "desktop"
+ },
+ "達成 · 78": {
+  "zh": "已达成 · 78",
+  "en": "Achieved · 78",
+  "src": "desktop"
+ },
+ "以前のプラン": {
+  "zh": "以前的计划",
+  "en": "Earlier plan",
+  "src": "desktop"
+ },
+ "閲覧のみ": {
+  "zh": "仅查看",
+  "en": "View only",
+  "src": "desktop"
+ },
+ "目標を編集": {
+  "zh": "编辑目标",
+  "en": "Edit goal",
+  "src": "desktop"
+ },
+ "方案を見直す": {
+  "zh": "调整方案",
+  "en": "Revise the plan",
+  "src": "desktop"
+ },
+ "今月あと 2 回": {
+  "zh": "本月还剩 2 次",
+  "en": "2 left this month",
+  "src": "desktop"
+ },
+ "目標を達成した": {
+  "zh": "目标已达成",
+  "en": "Goal achieved",
+  "src": "desktop"
+ },
+ "目標を追加": {
+  "zh": "添加目标",
+  "en": "Add a goal",
+  "src": "desktop"
+ },
+ "いまの目標を達成にすると、新しい目標を追加できます。": {
+  "zh": "把现在的目标标为达成后，就能添加新目标。",
+  "en": "Mark a current goal achieved to add a new one.",
+  "src": "desktop"
+ },
+ "シリーズA で 5 億円を調達する": {
+  "zh": "A 轮融资 5 亿日元",
+  "en": "Raise ¥500M in Series A",
+  "src": "desktop"
+ },
+ "3 億円 → 5 億円": {
+  "zh": "3 亿日元 → 5 亿日元",
+  "en": "¥300M → ¥500M",
+  "src": "desktop"
+ },
+ "目標タイプ": {
+  "zh": "目标类型",
+  "en": "Goal type",
+  "src": "desktop"
+ },
+ "資金調達": {
+  "zh": "融资",
+  "en": "Fundraising",
+  "src": "desktop"
+ },
+ "金額": {
+  "zh": "金额",
+  "en": "Amount",
+  "src": "desktop"
+ },
+ "5 億円": {
+  "zh": "5 亿日元",
+  "en": "¥500M",
+  "src": "desktop"
+ },
+ "ひとこと（重点）": {
+  "zh": "一句话（重点）",
+  "en": "In a line (focus)",
+  "src": "desktop"
+ },
+ "例：海外 VC も並行で当たりたい": {
+  "zh": "例：想同时接触海外 VC",
+  "en": "e.g. I'd like to approach overseas VCs too",
+  "src": "desktop"
+ },
+ "期限は設定しません · 話すべき人とスコアで進み具合を見ます": {
+  "zh": "不设期限 · 用该聊的人和得分看进度",
+  "en": "No deadline · progress is the people and the score",
+  "src": "desktop"
+ },
+ "金額の変更で、方案の作り直しをおすすめします": {
+  "zh": "金额变了，建议重新制定方案",
+  "en": "The amount changed, so rebuilding the plan is suggested",
+  "src": "desktop"
+ },
+ "獲得済みの点・面談の記録・スキップはそのまま残ります": {
+  "zh": "已得的分、面谈记录和跳过都会保留",
+  "en": "Earned points, meeting records and skips all stay",
+  "src": "desktop"
+ },
+ "作り直しを 1回使います（あと 2 → 1 回）": {
+  "zh": "将用掉 1 次重做（剩余 2 → 1 次）",
+  "en": "Uses 1 redo (2 → 1 left)",
+  "src": "desktop"
+ },
+ "目標だけ保存": {
+  "zh": "只保存目标",
+  "en": "Save goal only",
+  "src": "desktop"
+ },
+ "保存して作り直す": {
+  "zh": "保存并重新制定",
+  "en": "Save and rebuild",
+  "src": "desktop"
+ },
+ "方案を見直しますか？": {
+  "zh": "要调整方案吗？",
+  "en": "Revise the plan?",
+  "src": "desktop"
+ },
+ "前回の確定（10/02）から 8週間": {
+  "zh": "距上次确定（10/02）已 8 周",
+  "en": "8 wks since 10/02",
+  "src": "claude-390"
+ },
+ "iOrbit で前提を確かめ、AI がステップ・人物タイプ・配点の修正案を出します。獲得済みの点は失われません。": {
+  "zh": "先在 iOrbit 里确认前提，AI 会给出步骤、人物类型和分值的修改方案。已得的分不会丢失。",
+  "en": "Check your assumptions with iOrbit, and AI suggests changes to steps, person types and points. Points you've earned stay.",
+  "src": "desktop"
+ },
+ "今月の見直し": {
+  "zh": "本月调整次数",
+  "en": "Revisions this month",
+  "src": "desktop"
+ },
+ "今回参考にするデータ": {
+  "zh": "这次参考的数据",
+  "en": "What this review reads",
+  "src": "desktop"
+ },
+ "話した人 4人": {
+  "zh": "聊过 4 人",
+  "en": "Talked to 4",
+  "src": "desktop"
+ },
+ "イベント 1回": {
+  "zh": "活动 1 场",
+  "en": "1 event",
+  "src": "desktop"
+ },
+ "Step 完了 1": {
+  "zh": "完成 Step 1 个",
+  "en": "1 Step done",
+  "src": "desktop"
+ },
+ "前提を送るたびに 1回（変更がなくても 1回）· 見直すたびに手動編集 1回 · 毎月1日に 3回へ戻ります · 最初のプラン作成は回数に含みません": {
+  "zh": "每发送一次前提算 1 次（没改动也算）· 每次调整算 1 次手动编辑 · 每月 1 日恢复为 3 次 · 首次创建计划不计入",
+  "en": "Each time you send assumptions counts as 1 (even with no changes) · Each revision counts as 1 manual edit · Resets to 3 on the 1st of each month · Creating your first plan doesn't count",
+  "src": "desktop"
+ },
+ "iOrbit で見直す": {
+  "zh": "用 iOrbit 调整",
+  "en": "Revise with iOrbit",
+  "src": "desktop"
+ },
+ "今月の見直しは使い切りました": {
+  "zh": "本月调整次数已用完",
+  "en": "No revisions left this month",
+  "src": "desktop"
+ },
+ "方案の見直し": {
+  "zh": "调整方案",
+  "en": "Plan revision",
+  "src": "desktop"
+ },
+ "12月1日に戻ります（あと 2日）": {
+  "zh": "12月1日恢复（还有 2 天）",
+  "en": "Resets 12/1 (in 2 days)",
+  "src": "desktop"
+ },
+ "/ 3 回": {
+  "zh": "/ 3 次",
+  "en": "/ 3",
+  "src": "desktop"
+ },
+ "面談の記録・加点・スキップ、iOrbit への質問は、これまでどおり使えます。": {
+  "zh": "面谈记录、加分、跳过和向 iOrbit 提问都照常可用。",
+  "en": "Recording talks, points, skips and asking iOrbit all work as usual.",
+  "src": "desktop"
+ },
+ "獲得済みの点も、そのまま増え続けます。": {
+  "zh": "已得的分也会照常增加。",
+  "en": "Your score keeps growing as before.",
+  "src": "desktop"
+ },
+ "手動編集で自分で直すか、来月 1日を待ちます。": {
+  "zh": "可以手动编辑，或等到下月 1 日。",
+  "en": "Edit by hand, or wait for the 1st of next month.",
+  "src": "desktop"
+ },
+ "手動で編集": {
+  "zh": "手动编辑",
+  "en": "Edit by hand",
+  "src": "desktop"
+ },
+ "プランに戻る": {
+  "zh": "返回计划",
+  "en": "Back to plan",
+  "src": "desktop"
+ },
+ "目標を達成として記録しますか？": {
+  "zh": "要记为目标已达成吗？",
+  "en": "Record this goal as achieved?",
+  "src": "desktop"
+ },
+ "話した人 7人 · 9/01 開始": {
+  "zh": "聊过 7 人 · 9/01 开始",
+  "en": "Talked to 7 · Started 9/01",
+  "src": "desktop"
+ },
+ "スコア 82 で確定し、このプランを完了にします。達成にすると点数はこれ以上増えません。完了したプランはいつでも見返せます。": {
+  "zh": "以 82 分确定，并将此计划标为完成。达成后分数不再增加。已完成的计划随时可以回看。",
+  "en": "Confirm at a score of 82 and complete this plan. Once achieved, the score won't increase. You can review completed plans anytime.",
+  "src": "desktop"
+ },
+ "達成を記録": {
+  "zh": "记为达成",
+  "en": "Record it",
+  "src": "desktop"
+ },
+ "達成": {
+  "zh": "已达成",
+  "en": "Achieved",
+  "src": "desktop"
+ },
+ "9/01 開始 · 11/29 達成 · スコアはこれ以上増えません": {
+  "zh": "9/01 开始 · 11/29 达成 · 分数不再增加",
+  "en": "Started 9/01 · Achieved 11/29 · Score is final",
+  "src": "desktop"
+ },
+ "話した人": {
+  "zh": "聊过的人",
+  "en": "People talked to",
+  "src": "desktop"
+ },
+ "人": {
+  "zh": "人",
+  "en": " people",
+  "src": "desktop"
+ },
+ "回": {
+  "zh": "次",
+  "en": "​",
+  "src": "desktop"
+ },
+ "スキップした分野": {
+  "zh": "跳过的类型",
+  "en": "Skipped types",
+  "src": "desktop"
+ },
+ "· エンジェル投資家": {
+  "zh": "· 天使投资人",
+  "en": "· Angel investors",
+  "src": "desktop"
+ },
+ "いちばん効いたこと": {
+  "zh": "最有效的一步",
+  "en": "What helped most",
+  "src": "desktop"
+ },
+ "高橋 美咲さん（VC パートナー）との 2 回目の面談。リードの条件を先に聞けたことで、ほかの 4 社との話が早く進みました。": {
+  "zh": "与高橋 美咲（VC 合伙人）的第 2 次面谈。先问清了领投条件，和其他 4 家的沟通也快了很多。",
+  "en": "Second meeting with 高橋 美咲 (VC partner). Learning the lead terms first sped up talks with the other 4 firms.",
+  "src": "desktop"
+ },
+ "次の目標": {
+  "zh": "下一个目标",
+  "en": "Next goal",
+  "src": "desktop"
+ },
+ "選ぶまで作成されません": {
+  "zh": "选定之前不会创建",
+  "en": "Nothing is made until you choose",
+  "src": "desktop"
+ },
+ "これまでの記録から、次の目標の候補を出せます。": {
+  "zh": "可以根据过往记录给出下一个目标的候选。",
+  "en": "Your records can suggest what to aim for next.",
+  "src": "desktop"
+ },
+ "CFO を採用する": {
+  "zh": "招聘 CFO",
+  "en": "Hire a CFO",
+  "src": "desktop"
+ },
+ "シリーズA 後の資本政策 · 人脈に CFO 経験者 1 人": {
+  "zh": "A 轮后的股权规划 · 人脉中有 1 位 前 CFO",
+  "en": "Post–Series A cap table · 1 former CFO in network",
+  "src": "desktop"
+ },
+ "製造業の販路を 3 社つくる": {
+  "zh": "打通 3 家制造业销售渠道",
+  "en": "Open 3 manufacturing sales channels",
+  "src": "desktop"
+ },
+ "伊藤さん・王さんとの面談メモから": {
+  "zh": "来自与伊藤、王的面谈笔记",
+  "en": "From meeting notes with 伊藤 and 王",
+  "src": "desktop"
+ },
+ "自分で決める": {
+  "zh": "自己决定",
+  "en": "Decide myself",
+  "src": "desktop"
+ },
+ "目標を一言で入力": {
+  "zh": "用一句话写下目标",
+  "en": "Write the goal in a line",
+  "src": "desktop"
+ },
+ "期限は決めません · 初版を確認してから開始": {
+  "zh": "不设期限 · 确认初稿后再开始",
+  "en": "No deadline · start after you check the first draft",
+  "src": "desktop"
+ },
+ "この目標で具体化する": {
+  "zh": "用这个目标细化",
+  "en": "Shape this goal",
+  "src": "desktop"
+ },
+ "以前に達成した目標": {
+  "zh": "以前达成的目标",
+  "en": "Past goals",
+  "src": "desktop"
+ },
+ "同時に進められる目標": {
+  "zh": "可同时推进的目标",
+  "en": "Goals you can run in parallel",
+  "src": "desktop"
+ },
+ "進めている目標 1 / 2 · 製造業の販路開拓": {
+  "zh": "推进中的目标 1 / 2 · 开拓制造业销售渠道",
+  "en": "Active goal 1 / 2 · Manufacturing sales channels",
+  "src": "desktop"
+ },
+ "獲得": {
+  "zh": "已得",
+  "en": "Earned",
+  "src": "desktop"
+ },
+ "/ 30 点": {
+  "zh": "/ 30 分",
+  "en": "/ 30 pts",
+  "src": "desktop"
+ },
+ "/ 3 人": {
+  "zh": "/ 3 人",
+  "en": "/ 3 people",
+  "src": "desktop"
+ },
+ "人脈の候補": {
+  "zh": "人脉中的候选",
+  "en": "In your network",
+  "src": "desktop"
+ },
+ "会える活動": {
+  "zh": "能见到的活动",
+  "en": "Events to meet",
+  "src": "desktop"
+ },
+ "件": {
+  "zh": " 件",
+  "en": " ",
+  "src": "desktop"
+ },
+ "オフラインで話した": {
+  "zh": "线下聊过",
+  "en": "Talked offline",
+  "src": "desktop"
+ },
+ "なぜこの人か": {
+  "zh": "为什么是 TA",
+  "en": "Why this person",
+  "src": "desktop"
+ },
+ "シリーズA は、リードを取る VC が条件と金額を決めます。あなたの回答「まだ投資家とは 2 社しか話していない」から、リードを取れるパートナーに早めに会い、条件の相場を知ることが先です。": {
+  "zh": "A 轮的条款和金额由领投 VC 决定。根据你的回答「目前只和 2 家投资方聊过」，先尽早见能领投的合伙人，摸清条款行情。",
+  "en": "In a Series A, the lead VC sets the terms and amount. You said you've only talked to 2 investors, so first meet partners who can lead and learn the usual terms.",
+  "src": "desktop"
+ },
+ "あなたの回答 · 業界の現状": {
+  "zh": "你的回答 · 行业现状",
+  "en": "Your answers · Industry context",
+  "src": "desktop"
+ },
+ "あなたの人脈の候補": {
+  "zh": "你人脉中的候选",
+  "en": "Candidates in your network",
+  "src": "desktop"
+ },
+ "推薦度順": {
+  "zh": "按推荐度",
+  "en": "By recommendation",
+  "src": "desktop"
+ },
+ "1 人を選択中": {
+  "zh": "已选 1 人",
+  "en": "1 selected",
+  "src": "desktop"
+ },
+ "話した": {
+  "zh": "已聊过",
+  "en": "Talked",
+  "src": "desktop"
+ },
+ "面談を提案": {
+  "zh": "提议见面",
+  "en": "Suggest a meeting",
+  "src": "desktop"
+ },
+ "高橋 美咲": {
+  "zh": "高橋 美咲",
+  "en": "高橋 美咲",
+  "src": "desktop"
+ },
+ "おすすめ": {
+  "zh": "推荐",
+  "en": "Recommended",
+  "src": "desktop"
+ },
+ "リード実績あり · 前回の数字の続きから": {
+  "zh": "有领投经验 · 接着上次的数字聊",
+  "en": "Has led rounds · Pick up from last time's numbers",
+  "src": "desktop"
+ },
+ "佐藤 健": {
+  "zh": "佐藤 健",
+  "en": "佐藤 健",
+  "src": "desktop"
+ },
+ "製造業 DX に 3 件投資 · Orbit 利用中": {
+  "zh": "投过 3 个制造业 DX 项目 · 在用 Orbit",
+  "en": "3 manufacturing DX investments · Uses Orbit",
+  "src": "desktop"
+ },
+ "中村 亮": {
+  "zh": "中村 亮",
+  "en": "中村 亮",
+  "src": "desktop"
+ },
+ "可": {
+  "zh": "可",
+  "en": "OK",
+  "src": "desktop"
+ },
+ "決裁はパートナー · 紹介を頼む": {
+  "zh": "合伙人拍板 · 请人引荐",
+  "en": "Partner decides · Ask for an intro",
+  "src": "desktop"
+ },
+ "林 志明": {
+  "zh": "林 志明",
+  "en": "林 志明",
+  "src": "desktop"
+ },
+ "中国語で話せる · 前回は名刺交換のみ": {
+  "zh": "能说中文 · 上次只交换了名片",
+  "en": "Speaks Chinese · Only swapped cards last time",
+  "src": "desktop"
+ },
+ "選択中": {
+  "zh": "已选",
+  "en": "Picked",
+  "src": "desktop"
+ },
+ "聞くこと": {
+  "zh": "要问的",
+  "en": "What to ask",
+  "src": "desktop"
+ },
+ "いまのファンドで、シリーズA のリードを取る条件（ARR・成長率）は？": {
+  "zh": "现在的基金领投 A 轮的条件（ARR、增长率）是什么？",
+  "en": "What does your current fund need to lead a Series A (ARR, growth)?",
+  "src": "desktop"
+ },
+ "製造業向け SaaS で、最近検討した案件・見送った案件の理由は？": {
+  "zh": "最近看过或放弃的制造业 SaaS 项目，原因是什么？",
+  "en": "Which manufacturing SaaS deals did you recently look at or pass on, and why?",
+  "src": "desktop"
+ },
+ "リードを取るとき、ほかの投資家に声をかける順番は？": {
+  "zh": "领投时，按什么顺序找其他投资方？",
+  "en": "When you lead, in what order do you bring in other investors?",
+  "src": "desktop"
+ },
+ "参加でイベント枠 +5": {
+  "zh": "参加可得活动分 +5",
+  "en": "Attending adds +5 event points",
+  "src": "desktop"
+ },
+ "このタイプ 約 8 名（イベントページに明記）": {
+  "zh": "此类人约 8 位（活动页注明）",
+  "en": "About 8 of this type (per event page)",
+  "src": "desktop"
+ },
+ "条件付き": {
+  "zh": "有条件",
+  "en": "Depends",
+  "src": "desktop"
+ },
+ "VC は少なめ · CFO の集まり": {
+  "zh": "VC 较少 · CFO 聚会",
+  "en": "Few VCs · Mostly CFOs",
+  "src": "desktop"
+ },
+ "1月": {
+  "zh": "1月",
+  "en": "Jan",
+  "src": "desktop"
+ },
+ "このタイプ 約 30 名 · 時間とコストは大きい": {
+  "zh": "此类人约 30 位 · 时间和费用都较高",
+  "en": "About 30 of this type · Costs more time and money",
+  "src": "desktop"
+ },
+ "紹介ルート": {
+  "zh": "引荐路径",
+  "en": "Intro routes",
+  "src": "desktop"
+ },
+ "このタイプとつながっている人": {
+  "zh": "和这类人有联系的人",
+  "en": "People connected to this type",
+  "src": "desktop"
+ },
+ "松井 遥さん経由": {
+  "zh": "经松井 遥",
+  "en": "Via 松井 遥",
+  "src": "desktop"
+ },
+ "VC パートナー 2 人と面識あり · 前回の連絡 11/10": {
+  "zh": "认识 2 位 VC 合伙人 · 上次联系 11/10",
+  "en": "Knows 2 VC partners · Last contact 11/10",
+  "src": "desktop"
+ },
+ "依頼文を下書き": {
+  "zh": "写请求草稿",
+  "en": "Draft a request",
+  "src": "desktop"
+ },
+ "面談メモ · 自己申告": {
+  "zh": "面谈笔记 · 自报",
+  "en": "Meeting notes · Self-reported",
+  "src": "desktop"
+ },
+ "面談メモ": {
+  "zh": "面谈笔记",
+  "en": "Meeting notes",
+  "src": "desktop"
+ },
+ "名前なし": {
+  "zh": "未识别姓名",
+  "en": "No name",
+  "src": "desktop"
+ },
+ "自己申告": {
+  "zh": "自报",
+  "en": "Self-reported",
+  "src": "desktop"
+ },
+ "話せたの判定": {
+  "zh": "怎样算聊过",
+  "en": "What counts",
+  "src": "desktop"
+ },
+ "3問のうち 2つ以上を聞けた面談メモがある": {
+  "zh": "面谈笔记里问到了 3 个问题中的至少 2 个",
+  "en": "A meeting note shows you asked at least 2 of the 3 questions",
+  "src": "desktop"
+ },
+ "4人目を超えた分は半分ずつ、上限なし": {
+  "zh": "第 4 人以后按一半计分，不设上限",
+  "en": "Beyond the 4th person counts half, no cap",
+  "src": "desktop"
+ },
+ "名前なしの自己申告は、目標の 3人まで": {
+  "zh": "不留名的自报最多计到目标的 3 人",
+  "en": "Unnamed self-reports count up to the target of 3",
+  "src": "desktop"
+ },
+ "同じ人は同じタイプで 1回だけ数えます": {
+  "zh": "同一个人在同一类型里只算 1 次",
+  "en": "Each person counts once per type",
+  "src": "desktop"
+ },
+ "/ 15 点": {
+  "zh": "/ 15 分",
+  "en": "/ 15 pts",
+  "src": "desktop"
+ },
+ "/ 1 人": {
+  "zh": "/ 1 人",
+  "en": "/ 1 person",
+  "src": "desktop"
+ },
+ "人脈にまだいません": {
+  "zh": "人脉中还没有这类人",
+  "en": "Not in your network yet",
+  "src": "desktop"
+ },
+ "どんな人か · 何から話すか · どこで会えるかをまとめました": {
+  "zh": "整理了是什么样的人 · 从什么聊起 · 在哪能见到",
+  "en": "Who they are · how to open · where to meet them",
+  "src": "desktop"
+ },
+ "人物像": {
+  "zh": "人物画像",
+  "en": "Who they are",
+  "src": "desktop"
+ },
+ "上場準備（IPO）を一度は経験した財務責任者。監査法人・証券会社とのやりとりや、資本政策のつくり方を知っている。いまはスタートアップの社外 CFO か、顧問をしていることが多い。": {
+  "zh": "至少经历过一次上市筹备（IPO）的财务负责人。熟悉与审计机构、券商打交道，也懂股权规划怎么做。现在多在初创公司做外部 CFO 或顾问。",
+  "en": "A finance lead who's been through IPO prep at least once. Knows how to work with auditors and brokers and how to build a cap table. Often an outside CFO or advisor at startups now.",
+  "src": "desktop"
+ },
+ "開口一番": {
+  "zh": "开场白",
+  "en": "Opening line",
+  "src": "desktop"
+ },
+ "「シリーズA の次を見据えて、資本政策で最初に決めておくべきことは何でしょうか？」": {
+  "zh": "「着眼 A 轮之后，股权规划上最先要定下来的是什么？」",
+  "en": "\"Looking past the Series A, what should we settle first on the cap table?\"",
+  "src": "desktop"
+ },
+ "相手の経験を聞く質問から入ると、売り込みに聞こえにくいため": {
+  "zh": "从请教对方经验切入，不容易显得像推销",
+  "en": "Asking about their experience first sounds less like a pitch",
+  "src": "desktop"
+ },
+ "見分け方": {
+  "zh": "怎么辨认",
+  "en": "How to spot them",
+  "src": "desktop"
+ },
+ "肩書き": {
+  "zh": "头衔",
+  "en": "Title",
+  "src": "desktop"
+ },
+ "CFO · 財務責任者 · 社外取締役（財務）": {
+  "zh": "CFO · 财务负责人 · 外部董事（财务）",
+  "en": "CFO · Finance lead · Outside director (finance)",
+  "src": "desktop"
+ },
+ "経歴": {
+  "zh": "经历",
+  "en": "Career",
+  "src": "desktop"
+ },
+ "上場準備を経験 · 監査法人 / 証券会社の出身も多い": {
+  "zh": "经历过上市筹备 · 很多出身审计机构或券商",
+  "en": "IPO prep experience · Often ex-auditor or ex-broker",
+  "src": "desktop"
+ },
+ "人脈で探すなら": {
+  "zh": "在人脉里找的话",
+  "en": "To find them in your network",
+  "src": "desktop"
+ },
+ "名刺の肩書きに「CFO」「財務」があり、イベント「CFO Night」の参加者": {
+  "zh": "名片头衔含「CFO」「财务」，且参加过「CFO Night」",
+  "en": "\"CFO\" or \"Finance\" in their card title, and attended CFO Night",
+  "src": "desktop"
+ },
+ "資本政策で、シリーズA の前に決めておくべきことは？": {
+  "zh": "股权规划上，A 轮前要先定好什么？",
+  "en": "What should be settled on the cap table before a Series A?",
+  "src": "desktop"
+ },
+ "上場準備で、いちばん時間がかかったことは？": {
+  "zh": "上市筹备中，最花时间的是什么？",
+  "en": "What took the longest in IPO prep?",
+  "src": "desktop"
+ },
+ "社外 CFO に頼むなら、どの段階からが良い？": {
+  "zh": "如果请外部 CFO，从哪个阶段开始比较好？",
+  "en": "At what stage should we bring in an outside CFO?",
+  "src": "desktop"
+ },
+ "まだ記録はありません": {
+  "zh": "还没有记录",
+  "en": "No records yet",
+  "src": "desktop"
+ },
+ "2人目を超えた分は半分ずつ、上限なし": {
+  "zh": "第 2 人以后按一半计分，不设上限",
+  "en": "Beyond the 2nd person counts half, no cap",
+  "src": "desktop"
+ },
+ "名前なしの自己申告は、目標の 1人まで": {
+  "zh": "不留名的自报最多计到目标的 1 人",
+  "en": "Unnamed self-reports count up to the target of 1",
+  "src": "desktop"
+ },
+ "話したことを記録": {
+  "zh": "记录交流",
+  "en": "Log a conversation",
+  "src": "desktop"
+ },
+ "Step 2 · 1人 10点": {
+  "zh": "Step 2 · 每人 10 分",
+  "en": "Step 2 · 10 pts each",
+  "src": "desktop"
+ },
+ "記録のしかた": {
+  "zh": "记录方式",
+  "en": "How to record",
+  "src": "desktop"
+ },
+ "名前で記録": {
+  "zh": "按名字记录",
+  "en": "By name",
+  "src": "desktop"
+ },
+ "人脈から探す": {
+  "zh": "在人脉中查找",
+  "en": "Search your network",
+  "src": "desktop"
+ },
+ "佐": {
+  "zh": "佐",
+  "en": "佐",
+  "src": "desktop"
+ },
+ "佐々木 恵": {
+  "zh": "佐々木 恵",
+  "en": "佐々木 恵",
+  "src": "desktop"
+ },
+ "ミライ在庫 · 取締役": {
+  "zh": "ミライ在庫 · 董事",
+  "en": "ミライ在庫 · Director",
+  "src": "desktop"
+ },
+ "いつ": {
+  "zh": "时间",
+  "en": "When",
+  "src": "desktop"
+ },
+ "昨日": {
+  "zh": "昨天",
+  "en": "Yesterday",
+  "src": "desktop"
+ },
+ "日付を選ぶ": {
+  "zh": "选日期",
+  "en": "Pick a date",
+  "src": "desktop"
+ },
+ "プランに反映：VC パートナー +10": {
+  "zh": "计入计划：VC 合伙人 +10",
+  "en": "Added to plan: VC partner +10",
+  "src": "desktop"
+ },
+ "これで目標人数に届きます": {
+  "zh": "这样就达到目标人数了",
+  "en": "This reaches the target number",
+  "src": "desktop"
+ },
+ "VC パートナーの候補から": {
+  "zh": "从 VC 合伙人候选中选",
+  "en": "From VC partner candidates",
+  "src": "desktop"
+ },
+ "Delta Partners · パートナー": {
+  "zh": "Delta Partners · 合伙人",
+  "en": "Delta Partners · Partner",
+  "src": "desktop"
+ },
+ "名刺交換 9/30": {
+  "zh": "交换名片 9/30",
+  "en": "Swapped cards 9/30",
+  "src": "desktop"
+ },
+ "候補の日時を 3 つ選んでください。": {
+  "zh": "请选 3 个候选时间。",
+  "en": "Pick 3 possible times.",
+  "src": "desktop"
+ },
+ "候補 1 · 日付": {
+  "zh": "候选 1 · 日期",
+  "en": "Option 1 · Date",
+  "src": "desktop"
+ },
+ "12月2日（水）": {
+  "zh": "12月2日（周三）",
+  "en": "12/2 (Wed)",
+  "src": "desktop"
+ },
+ "時間": {
+  "zh": "小时",
+  "en": "h",
+  "src": "desktop"
+ },
+ "候補 2 · 日付": {
+  "zh": "候选 2 · 日期",
+  "en": "Option 2 · Date",
+  "src": "desktop"
+ },
+ "12月3日（木）": {
+  "zh": "12月3日（周四）",
+  "en": "12/3 (Thu)",
+  "src": "desktop"
+ },
+ "候補 3 · 日付": {
+  "zh": "候选 3 · 日期",
+  "en": "Option 3 · Date",
+  "src": "desktop"
+ },
+ "12月4日（金）": {
+  "zh": "12月4日（周五）",
+  "en": "12/4 (Fri)",
+  "src": "desktop"
+ },
+ "面談のお願い（シリーズA のご相談）": {
+  "zh": "面谈邀请（关于 A 轮）",
+  "en": "Meeting request (Series A)",
+  "src": "desktop"
+ },
+ "林さん": {
+  "zh": "林，你好：",
+  "en": "Hi 林,",
+  "src": "desktop"
+ },
+ "9 月の名刺交換ではありがとうございました。ミライ在庫の山田です。": {
+  "zh": "9 月交换名片时多谢了，我是ミライ在庫的山田。",
+  "en": "Thanks for swapping cards in September. This is 山田 from ミライ在庫.",
+  "src": "desktop"
+ },
+ "シリーズA の条件について、30 分ほどご相談させてください。": {
+  "zh": "想就 A 轮条款请教你 30 分钟左右。",
+  "en": "Could I have about 30 minutes to discuss Series A terms?",
+  "src": "desktop"
+ },
+ "候補：12/2（水）10:00 · 12/3（木）14:00 · 12/4（金）11:00": {
+  "zh": "候选：12/2（周三）10:00 · 12/3（周四）14:00 · 12/4（周五）11:00",
+  "en": "Options: 12/2 (Wed) 10:00 · 12/3 (Thu) 14:00 · 12/4 (Fri) 11:00",
+  "src": "desktop"
+ },
+ "この分野をスキップしますか？": {
+  "zh": "要跳过这个领域吗？",
+  "en": "Skip this area?",
+  "src": "desktop"
+ },
+ "「VC パートナー」をスキップすると満点（30点）を記録します。あとで取り消せます。話した人の点とは分けて、斜線で表示します。": {
+  "zh": "跳过「VC 合伙人」会按满分（30 分）记录，之后可撤销。与聊过的人的得分分开，用斜线显示。",
+  "en": "Skipping \"VC partner\" records full points (30). You can undo it later. It's shown struck through, separate from points for people you talked to.",
+  "src": "desktop"
+ },
+ "スキップする": {
+  "zh": "跳过",
+  "en": "Skip",
+  "src": "desktop"
+ },
+ "Task · プラン": {
+  "zh": "Task · 计划",
+  "en": "Task · Plan",
+  "src": "desktop"
+ },
+ "プランを作る": {
+  "zh": "制定计划",
+  "en": "Make a plan",
+  "src": "desktop"
+ },
+ "質問": {
+  "zh": "提问",
+  "en": "Question",
+  "src": "desktop"
+ },
+ "初版": {
+  "zh": "初稿",
+  "en": "First draft",
+  "src": "desktop"
+ },
+ "何を達成したいですか？": {
+  "zh": "想达成什么目标？",
+  "en": "What do you want to achieve?",
+  "src": "desktop"
+ },
+ "うまく言葉にならなくても大丈夫。iOrbit が、あなたとチームのことを確認しながら具体的にします。": {
+  "zh": "说不清楚也没关系。iOrbit 会一边确认你和团队的情况，一边把它变具体。",
+  "en": "It does not need to be precise. iOrbit checks your situation and your team with you and makes it concrete.",
+  "src": "desktop"
+ },
+ "シリーズA で 3 億円を調達したい": {
+  "zh": "想在 A 轮融资 3 亿日元",
+  "en": "I want to raise ¥300M in Series A",
+  "src": "desktop"
+ },
+ "上市・収益化": {
+  "zh": "上市与盈利",
+  "en": "Launch & revenue",
+  "src": "desktop"
+ },
+ "新規開拓": {
+  "zh": "开拓客户",
+  "en": "New customers",
+  "src": "desktop"
+ },
+ "採用": {
+  "zh": "招聘",
+  "en": "Hiring",
+  "src": "desktop"
+ },
+ "事業提携": {
+  "zh": "业务合作",
+  "en": "Partnerships",
+  "src": "desktop"
+ },
+ "キャリア": {
+  "zh": "职业发展",
+  "en": "Career",
+  "src": "desktop"
+ },
+ "目標タイプは文から推測 · 変えられます": {
+  "zh": "目标类型按文字推测 · 可以修改",
+  "en": "Guessed from your words · you can change it",
+  "src": "desktop"
+ },
+ "作りかけのプラン": {
+  "zh": "未完成的计划",
+  "en": "Plan in progress",
+  "src": "desktop"
+ },
+ "質問まで · 11/26": {
+  "zh": "做到提问 · 11/26",
+  "en": "Up to questions · 11/26",
+  "src": "desktop"
+ },
+ "iOrbit と具体化する": {
+  "zh": "和 iOrbit 一起细化",
+  "en": "Shape it with iOrbit",
+  "src": "desktop"
+ },
+ "目標：シリーズA で 3 億円を調達する": {
+  "zh": "目标：A 轮融资 3 亿日元",
+  "en": "Goal: Raise ¥300M in Series A",
+  "src": "desktop"
+ },
+ "違うところだけ直してください": {
+  "zh": "只改不对的地方",
+  "en": "Fix only what's wrong",
+  "src": "desktop"
+ },
+ "直す": {
+  "zh": "修改",
+  "en": "Edit",
+  "src": "desktop"
+ },
+ "最終的な目的は、どれがいちばん近い？": {
+  "zh": "最终目的最接近哪一个？",
+  "en": "Which is closest to what you are really after?",
+  "src": "desktop"
+ },
+ "上ほど大きい目的です。小さすぎ・大きすぎと感じたら 1段ずらしてください": {
+  "zh": "越往上目的越大。觉得太小或太大，就挪一级。",
+  "en": "Higher means bigger. If it feels too small or too big, move one step.",
+  "src": "desktop"
+ },
+ "製造業の在庫管理で、上場できる会社にする": {
+  "zh": "做制造业库存管理，把公司做到能上市",
+  "en": "Build an IPO-ready company in manufacturing inventory",
+  "src": "desktop"
+ },
+ "大きめ · 10年単位": {
+  "zh": "较大 · 以十年计",
+  "en": "Bigger · over 10 years",
+  "src": "desktop"
+ },
+ "シリーズA を調達し、2 年で ARR 10億円": {
+  "zh": "完成 A 轮，2 年内 ARR 10 亿日元",
+  "en": "Raise a Series A and reach ¥1B ARR in 2 years",
+  "src": "desktop"
+ },
+ "いちばん近い？": {
+  "zh": "最接近？",
+  "en": "Closest?",
+  "src": "desktop"
+ },
+ "シリーズA で 3 億円を調達する": {
+  "zh": "A 轮融资 3 亿日元",
+  "en": "Raise ¥300M in Series A",
+  "src": "desktop"
+ },
+ "最初に書いた目標": {
+  "zh": "最初写的目标",
+  "en": "What you wrote",
+  "src": "desktop"
+ },
+ "3 か月でリード投資家を決める": {
+  "zh": "3 个月内定下领投方",
+  "en": "Pick a lead investor in 3 months",
+  "src": "desktop"
+ },
+ "小さめ · 数か月": {
+  "zh": "较小 · 几个月",
+  "en": "Smaller · a few months",
+  "src": "desktop"
+ },
+ "階段は目標文と「やりたいこと」「チーム」から決まり、AI は近い段を 1つ提案するだけです": {
+  "zh": "阶梯由目标、「想做的事」和「团队」决定，AI 只建议最接近的一级",
+  "en": "The steps come from your goal, what you want to do and your team; AI only suggests the closest one",
+  "src": "desktop"
+ },
+ "わかったこと": {
+  "zh": "已了解的情况",
+  "en": "What iOrbit knows",
+  "src": "desktop"
+ },
+ "確認済み": {
+  "zh": "已确认",
+  "en": "Confirmed",
+  "src": "desktop"
+ },
+ "わたし": {
+  "zh": "我",
+  "en": "You",
+  "src": "desktop"
+ },
+ "代表・オーナー · B2B SaaS（製造業向け在庫管理）": {
+  "zh": "创始人・老板 · B2B SaaS（制造业库存管理）",
+  "en": "Founder / owner · B2B SaaS (manufacturing inventory)",
+  "src": "desktop"
+ },
+ "やりたいこと": {
+  "zh": "想做的事",
+  "en": "What you want to do",
+  "src": "desktop"
+ },
+ "製造業の中小企業に SaaS を広げる": {
+  "zh": "把 SaaS 推广到制造业中小企业",
+  "en": "Bring SaaS to small manufacturers",
+  "src": "desktop"
+ },
+ "体制": {
+  "zh": "团队",
+  "en": "Team",
+  "src": "desktop"
+ },
+ "チーム 3名（王、佐々木）": {
+  "zh": "团队 3 人（王、佐々木）",
+  "en": "Team of 3 (王, 佐々木)",
+  "src": "desktop"
+ },
+ "空白": {
+  "zh": "缺口",
+  "en": "Gaps",
+  "src": "desktop"
+ },
+ "財務 · 資本政策": {
+  "zh": "财务 · 股权规划",
+  "en": "Finance · Cap table",
+  "src": "desktop"
+ },
+ "目的": {
+  "zh": "目的",
+  "en": "Purpose",
+  "src": "desktop"
+ },
+ "確認中": {
+  "zh": "确认中",
+  "en": "Checking",
+  "src": "desktop"
+ },
+ "前提": {
+  "zh": "前提",
+  "en": "Assumptions",
+  "src": "desktop"
+ },
+ "これから": {
+  "zh": "即将开始",
+  "en": "Upcoming",
+  "src": "desktop"
+ },
+ "目的を確定": {
+  "zh": "确认目的",
+  "en": "Confirm purpose",
+  "src": "desktop"
+ },
+ "あと 3つだけ、確認させてください": {
+  "zh": "只剩 3 个问题要确认",
+  "en": "Just 3 more questions",
+  "src": "desktop"
+ },
+ "題庫「資金調達」": {
+  "zh": "题库「融资」",
+  "en": "Question set: Fundraising",
+  "src": "desktop"
+ },
+ "いま、投資家とはどこまで話していますか？": {
+  "zh": "你现在和投资方谈到哪一步了？",
+  "en": "How far along are you with investors?",
+  "src": "desktop"
+ },
+ "選んだ理由：リードを探す段階か、条件を詰める段階かで順番が変わります": {
+  "zh": "为什么问：在找领投还是在谈条款，顺序会不同",
+  "en": "Why we ask: the order depends on whether you're finding a lead or negotiating terms",
+  "src": "desktop"
+ },
+ "まだ話していない": {
+  "zh": "还没聊过",
+  "en": "Haven't talked yet",
+  "src": "desktop"
+ },
+ "2〜3 社と面談した": {
+  "zh": "见过 2–3 家",
+  "en": "Met 2–3 firms",
+  "src": "desktop"
+ },
+ "条件の話まで進んでいる": {
+  "zh": "已经在谈条款",
+  "en": "Already discussing terms",
+  "src": "desktop"
+ },
+ "調達したい時期は？": {
+  "zh": "想什么时候完成融资？",
+  "en": "When do you want to raise?",
+  "src": "desktop"
+ },
+ "選んだ理由：時期が近いほど、イベントより紹介を優先します": {
+  "zh": "为什么问：时间越近，越优先走引荐而不是活动",
+  "en": "Why we ask: the sooner it is, the more we favor intros over events",
+  "src": "desktop"
+ },
+ "3 か月以内": {
+  "zh": "3 个月内",
+  "en": "Within 3 months",
+  "src": "desktop"
+ },
+ "半年以内": {
+  "zh": "半年内",
+  "en": "Within 6 months",
+  "src": "desktop"
+ },
+ "1 年以内": {
+  "zh": "一年内",
+  "en": "Within 1 year",
+  "src": "desktop"
+ },
+ "推測": {
+  "zh": "推测",
+  "en": "Guess",
+  "src": "desktop"
+ },
+ "リードに求めることは？（複数可）": {
+  "zh": "希望领投方提供什么？（可多选）",
+  "en": "What do you want from a lead? (Pick any)",
+  "src": "desktop"
+ },
+ "選んだ理由：会うべき VC のタイプが変わります": {
+  "zh": "为什么问：该见的 VC 类型会不同",
+  "en": "Why we ask: it changes which VCs to meet",
+  "src": "desktop"
+ },
+ "業界の知見": {
+  "zh": "行业经验",
+  "en": "Industry know-how",
+  "src": "desktop"
+ },
+ "次のラウンドの支援": {
+  "zh": "下一轮的支持",
+  "en": "Help with the next round",
+  "src": "desktop"
+ },
+ "採用の支援": {
+  "zh": "招聘支持",
+  "en": "Help with hiring",
+  "src": "desktop"
+ },
+ "自由に書く（任意）": {
+  "zh": "自由填写（可选）",
+  "en": "Add a note (optional)",
+  "src": "desktop"
+ },
+ "質問のあとに、ここへまとまります": {
+  "zh": "回答问题后会汇总在这里",
+  "en": "Collected here after the questions",
+  "src": "desktop"
+ },
+ "質問中": {
+  "zh": "提问中",
+  "en": "Asking",
+  "src": "desktop"
+ },
+ "わからない質問は空欄で大丈夫です · 推測で進め、依拠に「推測」と書きます": {
+  "zh": "不确定的问题可以留空 · 会按推测进行，并在依据里注明「推测」",
+  "en": "Leave any you are unsure of blank · Orbit goes on a guess and marks it “guess”",
+  "src": "desktop"
+ },
+ "まとめて回答する（3問）": {
+  "zh": "一起回答（3 题）",
+  "en": "Answer all (3)",
+  "src": "desktop"
+ },
+ "初版をつくっています": {
+  "zh": "正在生成初稿",
+  "en": "Drafting the first version",
+  "src": "desktop"
+ },
+ "結論": {
+  "zh": "结论",
+  "en": "Conclusion",
+  "src": "desktop"
+ },
+ "会うべき人のタイプ": {
+  "zh": "该见的人物类型",
+  "en": "Types of people to meet",
+  "src": "desktop"
+ },
+ "確定した前提": {
+  "zh": "确定的前提",
+  "en": "Agreed premises",
+  "src": "desktop"
+ },
+ "前提を直す": {
+  "zh": "修改前提",
+  "en": "Change the premises",
+  "src": "desktop"
+ },
+ "投資家": {
+  "zh": "投资人",
+  "en": "Investors",
+  "src": "desktop"
+ },
+ "時期": {
+  "zh": "时间",
+  "en": "Timing",
+  "src": "desktop"
+ },
+ "リードに": {
+  "zh": "对领投方",
+  "en": "From a lead",
+  "src": "desktop"
+ },
+ "前提を直すと初版をつくり直します。回数には含みません。": {
+  "zh": "改前提会重做初稿，不计入次数。",
+  "en": "Changing a premise remakes the first draft. It does not count as a revision.",
+  "src": "desktop"
+ },
+ "初版をつくれませんでした": {
+  "zh": "没能做出初稿",
+  "en": "Could not make the first draft",
+  "src": "desktop"
+ },
+ "何も保存していません。背景と前提は保存されています。通信状況を確認して、もう一度お試しください。": {
+  "zh": "这次没有保存任何内容，背景和前提都还在。请检查网络后再试一次。",
+  "en": "Nothing new was saved. Your background and assumptions are kept. Check your connection and try again.",
+  "src": "desktop"
+ },
+ "もう一度": {
+  "zh": "再试一次",
+  "en": "Retry",
+  "src": "desktop"
+ },
+ "あなたの資料と 3 個の回答、6 個の情報源から": {
+  "zh": "依据你的资料、3 个回答和 6 个信息来源",
+  "en": "Based on your materials, 3 answers and 6 sources",
+  "src": "desktop"
+ },
+ "条件付きで実行できる · 確信度 中": {
+  "zh": "有条件可行 · 把握程度 中",
+  "en": "Doable with conditions · Confidence: medium",
+  "src": "desktop"
+ },
+ "まずエンジェルと起業家に話を聞いて実績を固め、VC はリードを取れる 5 社に絞って当たるのがおすすめです。": {
+  "zh": "建议先请教天使投资人和创业者、积累背书，VC 则锁定能领投的 5 家去接触。",
+  "en": "We suggest talking to angels and founders first to build a track record, then approaching the 5 VCs that can lead.",
+  "src": "desktop"
+ },
+ "国内のシリーズA は、ARR 1億円前後がリードの目安とされることが多い": {
+  "zh": "在日本，A 轮领投方通常以 ARR 1 亿日元左右为门槛",
+  "en": "In Japan, Series A leads often look for about ¥100M ARR",
+  "src": "desktop"
+ },
+ "。あなたの回答「まだ投資家とは 2 社しか話していない」から、最初の 1 か月は条件の相場を知ることに使います。製造業 DX は事業会社の CVC の関心が高く": {
+  "zh": "。根据你的回答「目前只和 2 家投资方聊过」，第一个月先用来摸清条款行情。企业 CVC 对制造业 DX 兴趣很高",
+  "en": ". You said you've only talked to 2 investors, so the first month goes to learning typical terms. Corporate VCs are keen on manufacturing DX",
+  "src": "desktop"
+ },
+ "、2 番手の候補になります。": {
+  "zh": "，可作为第二优先的人选。",
+  "en": ", making them a solid second option.",
+  "src": "desktop"
+ },
+ "いらないタイプは外せます · 人数と配点も変えられます": {
+  "zh": "不需要的类型可以移除 · 人数和分值也能改",
+  "en": "Remove types you don't need · Change counts and points too",
+  "src": "desktop"
+ },
+ "Step 1 · 同じ分野の創業者に出資": {
+  "zh": "Step 1 · 投资同领域创始人",
+  "en": "Step 1 · Backs founders in your field",
+  "src": "desktop"
+ },
+ "人数": {
+  "zh": "人数",
+  "en": "Qty",
+  "src": "desktop"
+ },
+ "3 人": {
+  "zh": "3 个人",
+  "en": "3",
+  "src": "claude-390"
+ },
+ "配点": {
+  "zh": "分值",
+  "en": "Pts",
+  "src": "desktop"
+ },
+ "15 点": {
+  "zh": "15 分",
+  "en": "15",
+  "src": "claude-390"
+ },
+ "25 点": {
+  "zh": "25 分",
+  "en": "25",
+  "src": "claude-390"
+ },
+ "Step 2 · 製造業 DX に出資する事業会社": {
+  "zh": "Step 2 · 投资制造业 DX 的企业",
+  "en": "Step 2 · Mfg-DX corporate investors",
+  "src": "claude-390"
+ },
+ "2 人": {
+  "zh": "2 人",
+  "en": "2",
+  "src": "claude-390"
+ },
+ "Step 1 · この 3 年以内に調達": {
+  "zh": "Step 1 · 近 3 年内融过资",
+  "en": "Step 1 · Raised in the last 3 years",
+  "src": "desktop"
+ },
+ "Step 3 · 上場準備を経験": {
+  "zh": "Step 3 · 经历过上市筹备",
+  "en": "Step 3 · IPO prep experience",
+  "src": "desktop"
+ },
+ "1 人": {
+  "zh": "1 人",
+  "en": "1",
+  "src": "claude-390"
+ },
+ "起業家": {
+  "zh": "创业者",
+  "en": "Founder",
+  "src": "desktop"
+ },
+ "5 タイプ · 11 人 · イベント 2 回（15 点）": {
+  "zh": "5 类 · 11 人 · 活动 2 场（15 分）",
+  "en": "5 types · 11 people · 2 events (15 pts)",
+  "src": "desktop"
+ },
+ "合計": {
+  "zh": "合计",
+  "en": "Total",
+  "src": "desktop"
+ },
+ "ステージ": {
+  "zh": "阶段",
+  "en": "Stages",
+  "src": "desktop"
+ },
+ "順番は目安 · 期限なし": {
+  "zh": "顺序仅供参考 · 没有期限",
+  "en": "Order is a guide · no deadlines",
+  "src": "desktop"
+ },
+ "Step 1 · 実績をつくる": {
+  "zh": "Step 1 · 积累背书",
+  "en": "Step 1 · Build a track record",
+  "src": "desktop"
+ },
+ "これができたら完了：エンジェルと起業家 3 人に話を聞けた": {
+  "zh": "完成标准：请教了 3 位天使投资人和创业者",
+  "en": "Done when: you've talked to 3 angels and founders",
+  "src": "desktop"
+ },
+ "Step 2 · 投資家と会う": {
+  "zh": "Step 2 · 见投资人",
+  "en": "Step 2 · Meet investors",
+  "src": "desktop"
+ },
+ "これができたら完了：リード候補 2 社と条件の話ができた": {
+  "zh": "完成标准：和 2 家领投候选谈到条款",
+  "en": "Done when: you've discussed terms with 2 possible leads",
+  "src": "desktop"
+ },
+ "これができたら完了：資本政策を CFO 経験者に見てもらった": {
+  "zh": "完成标准：请前 CFO 看过股权规划",
+  "en": "Done when: a former CFO has reviewed your cap table",
+  "src": "desktop"
+ },
+ "AI に直してもらう": {
+  "zh": "让 AI 修改",
+  "en": "Ask AI to revise",
+  "src": "desktop"
+ },
+ "あと 3 回": {
+  "zh": "还剩 3 次",
+  "en": "3 left",
+  "src": "desktop"
+ },
+ "現状と考えを、できるだけ一度にまとめて書いてください": {
+  "zh": "请尽量把现状和想法一次写清楚",
+  "en": "Write your situation and thinking in one go if you can",
+  "src": "desktop"
+ },
+ "例：「営業は当面 2人でやる。仲間はデザインを優先。主催者には最初の 1回は無料で試してほしい。」": {
+  "zh": "例：「销售暂时 2 个人做。找伙伴先找设计。希望主办方第一次免费试用。」",
+  "en": "e.g. \"Sales stays with the two of us for now. Find a designer first. Let hosts try it once for free.\"",
+  "src": "desktop"
+ },
+ "修正したいことを入力": {
+  "zh": "输入想修改的内容",
+  "en": "What should change?",
+  "src": "desktop"
+ },
+ "修正する": {
+  "zh": "修改",
+  "en": "Revise",
+  "src": "desktop"
+ },
+ "変更がなかった回も 1回と数えます。初版は回数に含みません。": {
+  "zh": "没有改动也算 1 次。初稿不计入次数。",
+  "en": "Counts even if nothing changes. The first version doesn't count.",
+  "src": "desktop"
+ },
+ "プランが使ったあなたの情報": {
+  "zh": "计划用到的你的信息",
+  "en": "Your info used in this plan",
+  "src": "desktop"
+ },
+ "代表取締役": {
+  "zh": "代表董事",
+  "en": "CEO",
+  "src": "desktop"
+ },
+ "会社": {
+  "zh": "公司",
+  "en": "Company",
+  "src": "desktop"
+ },
+ "ミライ在庫株式会社": {
+  "zh": "ミライ在庫株式会社",
+  "en": "ミライ在庫株式会社",
+  "src": "desktop"
+ },
+ "出身": {
+  "zh": "背景",
+  "en": "Background",
+  "src": "desktop"
+ },
+ "未記入": {
+  "zh": "未填写",
+  "en": "Not filled in",
+  "src": "desktop"
+ },
+ "補足する": {
+  "zh": "补充",
+  "en": "Add details",
+  "src": "desktop"
+ },
+ "あなたの回答": {
+  "zh": "你的回答",
+  "en": "Your answer",
+  "src": "desktop"
+ },
+ "投資家：2 社と面談済み · 時期：半年以内 · リードに求めること：業界の知見": {
+  "zh": "投资方：已见 2 家 · 时间：半年内 · 对领投方的期待：行业洞见",
+  "en": "Investors: met 2 · Timing: within 6 months · From a lead: industry insight",
+  "src": "desktop"
+ },
+ "情報源": {
+  "zh": "信息来源",
+  "en": "Sources",
+  "src": "desktop"
+ },
+ "6 個": {
+  "zh": "6 个",
+  "en": "6",
+  "src": "desktop"
+ },
+ "国内スタートアップ資金調達動向 2026 上期": {
+  "zh": "国内スタートアップ資金調達動向 2026 上期",
+  "en": "国内スタートアップ資金調達動向 2026 上期",
+  "src": "desktop"
+ },
+ "initial.inc · 11/20 取得": {
+  "zh": "initial.inc · 11/20 获取",
+  "en": "initial.inc · Retrieved 11/20",
+  "src": "desktop"
+ },
+ "シリーズA のリード条件に関する調査": {
+  "zh": "シリーズA のリード条件に関する調査",
+  "en": "シリーズA のリード条件に関する調査",
+  "src": "desktop"
+ },
+ "jvca.jp · 11/18 取得": {
+  "zh": "jvca.jp · 11/18 获取",
+  "en": "jvca.jp · Retrieved 11/18",
+  "src": "desktop"
+ },
+ "製造業 DX と CVC 投資": {
+  "zh": "製造業 DX と CVC 投資",
+  "en": "製造業 DX と CVC 投資",
+  "src": "desktop"
+ },
+ "nikkei.com · 11/12 取得": {
+  "zh": "nikkei.com · 11/12 获取",
+  "en": "nikkei.com · Retrieved 11/12",
+  "src": "desktop"
+ },
+ "確定するとプランのホームができ、追跡が始まります": {
+  "zh": "确定后生成计划主页，开始追踪",
+  "en": "Confirming creates the plan home and starts tracking",
+  "src": "desktop"
+ },
+ "この内容で確定": {
+  "zh": "按此内容确定",
+  "en": "Confirm this plan",
+  "src": "desktop"
+ },
+ "AI 修正 1 / 3 を反映 · 方案を更新しました": {
+  "zh": "已应用 AI 修改 1 / 3 · 方案已更新",
+  "en": "AI revision 1 / 3 applied · Plan updated",
+  "src": "desktop"
+ },
+ "変わらない点：ステージ・CVC・CFO": {
+  "zh": "没变的：阶段、CVC、CFO",
+  "en": "Unchanged: stages, CVC, CFO",
+  "src": "desktop"
+ },
+ "30 点": {
+  "zh": "30 分",
+  "en": "30",
+  "src": "claude-390"
+ },
+ "10 点": {
+  "zh": "10 分",
+  "en": "10",
+  "src": "claude-390"
+ },
+ "あと 2 回": {
+  "zh": "还剩 2 次",
+  "en": "2 left",
+  "src": "desktop"
+ },
+ "修正の履歴": {
+  "zh": "修改记录",
+  "en": "Revision history",
+  "src": "desktop"
+ },
+ "起業家を先に、CVC は後回しにしたい": {
+  "zh": "想先找创业者，CVC 往后放",
+  "en": "Founders first, CVC later",
+  "src": "desktop"
+ },
+ "空き = 未配分": {
+  "zh": "空白 = 未分配",
+  "en": "Blank = unassigned",
+  "src": "desktop"
+ },
+ "あと 0 回": {
+  "zh": "还剩 0 次",
+  "en": "0 left",
+  "src": "desktop"
+ },
+ "AI 修正は 3回とも使いました": {
+  "zh": "3 次 AI 修改都已用完",
+  "en": "You've used all 3 AI revisions",
+  "src": "desktop"
+ },
+ "ここからは、表の人数と配点を自分で直すか、この内容で確定します。確定後も「方案を見直す」で変更案を作れます。": {
+  "zh": "接下来可以自己改表里的人数和分值，或按现在的内容确定。确定后也能用「调整方案」生成修改方案。",
+  "en": "From here, edit the people and points in the table yourself, or confirm as is. After confirming, you can still use \"Revise the plan\" to get changes.",
+  "src": "desktop"
+ },
+ "AI 修正は使い切りました": {
+  "zh": "AI 修改已用完",
+  "en": "AI revisions are used up",
+  "src": "desktop"
+ },
+ "CFO は 1 人で十分": {
+  "zh": "CFO 有 1 位就够",
+  "en": "1 CFO is enough",
+  "src": "desktop"
+ },
+ "今回は変更しません": {
+  "zh": "这次不做修改",
+  "en": "No change this time",
+  "src": "desktop"
+ },
+ "メモを検索": {
+  "zh": "搜索笔记",
+  "en": "Search notes",
+  "src": "desktop"
+ },
+ "メモを追加": {
+  "zh": "添加笔记",
+  "en": "Add note",
+  "src": "desktop"
+ },
+ "高橋さんとの面談": {
+  "zh": "与高橋的面谈",
+  "en": "Meeting with 高橋",
+  "src": "desktop"
+ },
+ "ARR 1億円がリードの目安。製造業 DX の案件はほかに 2 件": {
+  "zh": "ARR 1 亿日元是领投门槛。制造业 DX 项目另有 2 个",
+  "en": "¥100M ARR is the bar for a lead. 2 other manufacturing DX deals",
+  "src": "desktop"
+ },
+ "王 浩然さんとの面談": {
+  "zh": "与王 浩然的面谈",
+  "en": "Meeting with 王 浩然",
+  "src": "desktop"
+ },
+ "CVC は事業部の推薦が先。年明けに担当を紹介": {
+  "zh": "CVC 要先有事业部推荐。年后介绍负责人",
+  "en": "CVC needs a business-unit referral first. Will intro the contact after New Year",
+  "src": "desktop"
+ },
+ "ピッチの構成": {
+  "zh": "路演结构",
+  "en": "Pitch structure",
+  "src": "desktop"
+ },
+ "課題 → 解決 → 市場 → トラクションの順に組み替える": {
+  "zh": "改成 问题 → 方案 → 市场 → 增长数据 的顺序",
+  "en": "Reorder to problem → solution → market → traction",
+  "src": "desktop"
+ },
+ "関連なし": {
+  "zh": "无关联",
+  "en": "None",
+  "src": "desktop"
+ },
+ "SaaS Summit で会った人": {
+  "zh": "在 SaaS Summit 见到的人",
+  "en": "People met at SaaS Summit",
+  "src": "desktop"
+ },
+ "石川さん（元 CFO）、王さん（CVC）、佐藤さん（GP）": {
+  "zh": "石川（前 CFO）、王（CVC）、佐藤（GP）",
+  "en": "石川 (former CFO), 王 (CVC), 佐藤 (GP)",
+  "src": "desktop"
+ },
+ "伊藤 直子さんとの面談": {
+  "zh": "与伊藤 直子的面谈",
+  "en": "Meeting with 伊藤 直子",
+  "src": "desktop"
+ },
+ "製造業の販路を探している。商社の知り合いを紹介": {
+  "zh": "在找制造业销售渠道。介绍商社的熟人",
+  "en": "Looking for manufacturing sales channels. Intro a trading-company contact",
+  "src": "desktop"
+ },
+ "採用の要件": {
+  "zh": "招聘要求",
+  "en": "Hiring requirements",
+  "src": "desktop"
+ },
+ "CFO 候補：上場準備の経験。社外からでもよい": {
+  "zh": "CFO 候选：有上市筹备经验，外部的也可以",
+  "en": "CFO candidate: IPO prep experience. Outside hire is fine",
+  "src": "desktop"
+ },
+ "松井 遥さんとランチ": {
+  "zh": "与松井 遥午餐",
+  "en": "Lunch with 松井 遥",
+  "src": "desktop"
+ },
+ "起業家の会を毎月主催。紹介を頼めそう": {
+  "zh": "每月办创业者聚会，可以请她引荐",
+  "en": "Hosts monthly founder meetups",
+  "src": "claude-390"
+ },
+ "松井 遥": {
+  "zh": "松井 遥",
+  "en": "松井 遥",
+  "src": "desktop"
+ },
+ "面談 · 11/27 更新": {
+  "zh": "面谈 · 11/27 更新",
+  "en": "Meeting · Updated 11/27",
+  "src": "desktop"
+ },
+ "@高橋 美咲": {
+  "zh": "@高橋 美咲",
+  "en": "@高橋 美咲",
+  "src": "desktop"
+ },
+ "さんと 30 分。ARR 1億円がリードの目安とのこと。製造業 DX の案件は、ほかに 2 件見ている。リードを取るときは、先にほかの VC 1 社に声をかけるそう。次は": {
+  "zh": "：聊了 30 分钟。她说 ARR 1 亿日元是领投的门槛。制造业 DX 项目她还在看另外 2 个。领投时会先找另 1 家 VC。下次可能在",
+  "en": ": 30 min. ¥100M ARR is the bar for a lead. Looking at 2 other manufacturing DX deals. When leading, brings in 1 other VC first. Might see her next at",
+  "src": "desktop"
+ },
+ "で会えそう。": {
+  "zh": "见到。",
+  "en": ".",
+  "src": "desktop"
+ },
+ "プランの話せたに使う": {
+  "zh": "计入计划的「聊过」",
+  "en": "Count as a plan conversation",
+  "src": "desktop"
+ },
+ "VC パートナー · 3 問中 2 問 · +10点": {
+  "zh": "VC 合伙人 · 3 个问题聊到 2 个 · +10 分",
+  "en": "VC partner · 2 of 3 questions · +10 pts",
+  "src": "desktop"
+ },
+ "このメモから": {
+  "zh": "从这条笔记",
+  "en": "From this note",
+  "src": "desktop"
+ },
+ "タスク": {
+  "zh": "任务",
+  "en": "Task",
+  "src": "desktop"
+ },
+ "VC パートナー +10": {
+  "zh": "VC 合伙人 +10",
+  "en": "VC partner +10",
+  "src": "desktop"
+ },
+ "確認待ち": {
+  "zh": "待确认",
+  "en": "Pending",
+  "src": "desktop"
+ },
+ "@高橋 美咲 · 約束したこと": {
+  "zh": "@高橋 美咲 · 约定的事",
+  "en": "@高橋 美咲 · What you promised",
+  "src": "desktop"
+ },
+ "自由メモ": {
+  "zh": "自由笔记",
+  "en": "Free notes",
+  "src": "desktop"
+ },
+ "@SaaS Summit · 名前のリスト": {
+  "zh": "@SaaS Summit · 名单",
+  "en": "@SaaS Summit · List of names",
+  "src": "desktop"
+ },
+ "伊藤さんとの面談": {
+  "zh": "与伊藤的面谈",
+  "en": "Meeting with 伊藤",
+  "src": "desktop"
+ },
+ "会った人と話したこと、約束したことを書くと、タスクやプランの加点につながります。": {
+  "zh": "写下见了谁、聊了什么、约定了什么，就能变成任务或计划加分。",
+  "en": "Write down who you met, what you discussed and what you promised. It feeds your tasks and plan points.",
+  "src": "desktop"
+ },
+ "メモでできること": {
+  "zh": "笔记能做什么",
+  "en": "What notes can do",
+  "src": "desktop"
+ },
+ "会った人と話したこと、約束したことを書く": {
+  "zh": "见完一个人，写下聊了什么、约了什么",
+  "en": "After meeting someone, write down what you talked about and agreed on",
+  "src": "desktop"
+ },
+ "特定の人に限らないアイデアやリスト": {
+  "zh": "不针对某个人的想法和清单",
+  "en": "Ideas and lists not tied to one person",
+  "src": "desktop"
+ },
+ "人とイベントをつなぐ": {
+  "zh": "关联联系人和活动",
+  "en": "Link people and events",
+  "src": "desktop"
+ },
+ "本文で @ を入力して選ぶと、メモから直接開けます": {
+  "zh": "在正文里输入 @ 选择，之后可从笔记直接打开",
+  "en": "Type @ in the body and pick one; it opens straight from the note",
+  "src": "desktop"
+ },
+ "プランに数える": {
+  "zh": "算进计划",
+  "en": "Count toward your plan",
+  "src": "desktop"
+ },
+ "連絡先が1人だけの面談は「話せた」として記録できます": {
+  "zh": "只关联 1 位联系人的面谈，可以记为「聊过」",
+  "en": "A meeting linked to just one contact can count as a conversation",
+  "src": "desktop"
+ },
+ "11月29日（日）": {
+  "zh": "11月29日（周日）",
+  "en": "11/29 (Sun)",
+  "src": "desktop"
+ },
+ "種類": {
+  "zh": "类",
+  "en": " types",
+  "src": "desktop"
+ },
+ "タイトル": {
+  "zh": "标题",
+  "en": "Title",
+  "src": "desktop"
+ },
+ "さんと 30 分。ARR 1億円がリードの目安とのこと。": {
+  "zh": "：聊了 30 分钟。她说 ARR 1 亿日元是领投的门槛。",
+  "en": ": 30 min. Lead bar is ¥100M ARR.",
+  "src": "desktop"
+ },
+ "CVC は": {
+  "zh": "CVC 找",
+  "en": "CVC → ",
+  "src": "desktop"
+ },
+ "@松": {
+  "zh": "@松",
+  "en": "@松",
+  "src": "desktop"
+ },
+ "@ のあとに入れる相手を選ぶ": {
+  "zh": "选择 @ 后要提及的人或活动",
+  "en": "Choose who or what to mention",
+  "src": "desktop"
+ },
+ "松本 健": {
+  "zh": "松本 健",
+  "en": "松本 健",
+  "src": "desktop"
+ },
+ "松山 起業家ナイト": {
+  "zh": "松山 起業家ナイト",
+  "en": "松山 起業家ナイト",
+  "src": "desktop"
+ },
+ "関連": {
+  "zh": "相关",
+  "en": "Related",
+  "src": "desktop"
+ },
+ "面談メモと連絡先1人が必要です": {
+  "zh": "需要面谈笔记和 1 位联系人",
+  "en": "Needs a meeting note and one contact",
+  "src": "desktop"
+ },
+ "保存": {
+  "zh": "保存",
+  "en": "Save",
+  "src": "desktop"
+ },
+ "エンジェル": {
+  "zh": "天使投资人",
+  "en": "Angel",
+  "src": "product"
+ },
+ "予定を読み取ります": {
+  "zh": "读取日程",
+  "en": "Read schedule",
+  "src": "claude"
+ },
+ "11/30（月）": {
+  "zh": "11/30（周一）",
+  "en": "11/30 (Mon)",
+  "src": "claude"
+ },
+ "· 今日": {
+  "zh": "· 今天",
+  "en": "· today",
+  "src": "claude"
+ },
+ "SaaS Summit 早割 締切 · 終日": {
+  "zh": "SaaS Summit 早鸟 截止 · 全天",
+  "en": "SaaS Summit early bird ends · all day",
+  "src": "claude"
+ },
+ "10:30–11:30 · 青葉ベンチャーズ": {
+  "zh": "10:30–11:30 · 青葉ベンチャーズ",
+  "en": "10:30–11:30 · Aoba Ventures",
+  "src": "claude"
+ },
+ "15:00–15:30 · 日程の提案中": {
+  "zh": "15:00–15:30 · 时间提议中",
+  "en": "15:00–15:30 · times proposed",
+  "src": "claude"
+ },
+ "14:00–14:30 · 日程の提案中": {
+  "zh": "14:00–14:30 · 时间提议中",
+  "en": "14:00–14:30 · times proposed",
+  "src": "claude"
+ },
+ "16:00–16:30 · オンライン": {
+  "zh": "16:00–16:30 · 线上",
+  "en": "16:00–16:30 · online",
+  "src": "claude"
+ },
+ "11:00–11:30 · 日程の提案中": {
+  "zh": "11:00–11:30 · 时间提议中",
+  "en": "11:00–11:30 · times proposed",
+  "src": "claude"
+ },
+ "12/5（土）": {
+  "zh": "12/5（周六）",
+  "en": "12/5 (Sat)",
+  "src": "claude"
+ },
+ "12/6（日）": {
+  "zh": "12/6（周日）",
+  "en": "12/6 (Sun)",
+  "src": "claude"
+ },
+ "予定はありません": {
+  "zh": "没有安排",
+  "en": "Nothing scheduled",
+  "src": "claude"
+ },
+ "今日 · 5 件": {
+  "zh": "今天 · 5 件",
+  "en": "Today · 5",
+  "src": "claude"
+ },
+ "個人の予定": {
+  "zh": "个人安排",
+  "en": "Personal",
+  "src": "claude"
+ },
+ "件 ·": {
+  "zh": "件 ·",
+  "en": "·",
+  "src": "claude"
+ },
+ "期限超過 1 件": {
+  "zh": "逾期 1 件",
+  "en": "1 overdue",
+  "src": "claude"
+ },
+ "· 今週の完了 5": {
+  "zh": "· 本周完成 5",
+  "en": "· 5 done this week",
+  "src": "claude"
+ },
+ "お礼のメール · 14:20 にメールアプリで開きました": {
+  "zh": "感谢邮件 · 14:20 在邮件应用里打开了",
+  "en": "Thank-you email · opened in mail app 14:20",
+  "src": "claude"
+ },
+ "iOrbit の提案 · 共通の関心：製造業の販路": {
+  "zh": "iOrbit 的建议 · 共同关心：制造业销售渠道",
+  "en": "iOrbit suggestion · shared interest: manufacturing sales",
+  "src": "claude"
+ },
+ "プランの確認 · Step 3 の候補": {
+  "zh": "确认计划 · Step 3 的候选",
+  "en": "Review plan · Step 3 candidate",
+  "src": "claude"
+ },
+ "1日1問 · 名刺に役職がありません": {
+  "zh": "每天 1 问 · 名片上没有职位",
+  "en": "1 question a day · no title on card",
+  "src": "claude"
+ },
+ "ハルモニア · 3 日前の面談 ·「製造業の販路を探している」と話していた": {
+  "zh": "ハルモニア · 3 天前的面谈 · 说过「在找制造业的销售渠道」",
+  "en": "Harmonia · met 3 days ago · said they're “seeking manufacturing sales channels”",
+  "src": "claude"
+ },
+ "Sora Ventures · 期限 11/20": {
+  "zh": "Sora Ventures · 截止 11/20",
+  "en": "Sora Ventures · due 11/20",
+  "src": "claude"
+ },
+ "会話の有無は未確認として記録します。": {
+  "zh": "聊没聊过记为未确认。",
+  "en": "Whether you talked is logged as unconfirmed.",
+  "src": "claude"
+ },
+ "次回のタスクを1件作ります。": {
+  "zh": "新建 1 个下次的任务。",
+  "en": "Creates 1 follow-up task.",
+  "src": "claude"
+ },
+ "2026年12月": {
+  "zh": "2026年12月",
+  "en": "December 2026",
+  "src": "claude"
+ },
+ "12/3（木）の空き時間": {
+  "zh": "12/3（周四）的空闲时间",
+  "en": "Free on 12/3 (Thu)",
+  "src": "claude"
+ },
+ "選んだ候補 · 3 件": {
+  "zh": "已选时间 · 3 个",
+  "en": "Picked · 3",
+  "src": "claude"
+ },
+ "12/2（水）10:00": {
+  "zh": "12/2（周三）10:00",
+  "en": "12/2 (Wed) 10:00",
+  "src": "claude"
+ },
+ "12/3（木）14:00": {
+  "zh": "12/3（周四）14:00",
+  "en": "12/3 (Thu) 14:00",
+  "src": "claude"
+ },
+ "12/4（金）11:00": {
+  "zh": "12/4（周五）11:00",
+  "en": "12/4 (Fri) 11:00",
+  "src": "claude"
+ },
+ "今日 0 件 · 今週の完了 0": {
+  "zh": "今天 0 件 · 本周完成 0",
+  "en": "Today 0 · 0 done this week",
+  "src": "claude"
+ },
+ "はじめての名刺": {
+  "zh": "第一张名片",
+  "en": "Your first card",
+  "src": "claude"
+ },
+ "いまの人脈 0 人": {
+  "zh": "现在的人脉 0 人",
+  "en": "Network: 0",
+  "src": "claude"
+ },
+ "撮るだけで連絡先になります": {
+  "zh": "拍一下就成为联系人",
+  "en": "Snap a card, get a contact",
+  "src": "claude"
+ },
+ "ありません": {
+  "zh": "没有",
+  "en": "None",
+  "src": "claude"
+ },
+ "面談メモ · +10 点": {
+  "zh": "面谈笔记 · +10 分",
+  "en": "Meeting note · +10",
+  "src": "claude"
+ },
+ "名刺 · 11/27 に登録 · 名刺の肩書き：元 CFO（上場準備）": {
+  "zh": "名片 · 11/27 登记 · 名片上的头衔：前 CFO（上市准备）",
+  "en": "Card · added 11/27 · title on card: ex-CFO (IPO prep)",
+  "src": "claude"
+ },
+ "面談メモ · 11/27 · +10 点": {
+  "zh": "面谈笔记 · 11/27 · +10 分",
+  "en": "Meeting note · 11/27 · +10",
+  "src": "claude"
+ },
+ "Step 1 の目安 · 候補 20 社をリストにした": {
+  "zh": "Step 1 的标准 · 列出 20 家候选公司",
+  "en": "Step 1 target · 20 companies listed",
+  "src": "claude-390"
+ },
+ "タイプ B · 役割 × 状況 · シリーズA のリードを取れる · 1人あたり 10 点": {
+  "zh": "类型 B · 角色 × 状态 · 能领投 A 轮 · 每人 10 分",
+  "en": "Type B · role × status · can lead Series A · 10 pts each",
+  "src": "claude"
+ },
+ "12/4（金）19:00 · 渋谷 · 無料": {
+  "zh": "12/4（周五）19:00 · 渋谷 · 免费",
+  "en": "12/4 (Fri) 19:00 · Shibuya · free",
+  "src": "claude"
+ },
+ "12/11（金）19:00 · 渋谷ストリーム · 3,000 円": {
+  "zh": "12/11（周五）19:00 · 渋谷ストリーム · 3,000 日元",
+  "en": "12/11 (Fri) 19:00 · Shibuya Stream · ¥3,000",
+  "src": "claude"
+ },
+ "1/20（水）終日 · 東京国際フォーラム · 12,000 円": {
+  "zh": "1/20（周三）全天 · 东京国际论坛 · 12,000 日元",
+  "en": "1/20 (Wed) all day · Tokyo International Forum · ¥12,000",
+  "src": "claude"
+ },
+ "タイプ E · 役割 × 状況 · 上場準備を経験した財務責任者 · 1人あたり 15 点": {
+  "zh": "类型 E · 角色 × 状态 · 有上市准备经验的财务负责人 · 每人 15 分",
+  "en": "Type E · role × status · finance lead with IPO-prep experience · 15 pts each",
+  "src": "claude"
+ },
+ "わたし · 代表・オーナー · 製造業の中小企業に SaaS を広げたい": {
+  "zh": "我 · 代表・所有人 · 想把 SaaS 推广到制造业中小企业",
+  "en": "Me · owner · bringing SaaS to small manufacturers",
+  "src": "claude"
+ },
+ "チーム · チーム 3名 · 空き：財務 · 資本政策": {
+  "zh": "团队 · 团队 3 人 · 空缺：财务 · 资本政策",
+  "en": "Team · 3 people · gaps: finance, cap table",
+  "src": "claude"
+ },
+ "数十秒かかることがあります · 初版は回数に含みません": {
+  "zh": "可能需要几十秒 · 初版不计次数",
+  "en": "Can take up to a minute · first draft doesn't count",
+  "src": "claude"
+ },
+ "Step 3 · 条件を固める": {
+  "zh": "Step 3 · 敲定条件",
+  "en": "Step 3 · Settle terms",
+  "src": "claude"
+ },
+ "配点の合計が 95 で、100 ではありません · 確定する前に 100 にしてください": {
+  "zh": "分数合计是 95，不是 100 · 确定前请调到 100",
+  "en": "Points total 95, not 100 · make it 100 before confirming",
+  "src": "claude"
+ }
+}

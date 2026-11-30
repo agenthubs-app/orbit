@@ -1,0 +1,457 @@
+{
+ "今日": {
+  "zh": " 今天",
+  "en": " today",
+  "src": "desktop"
+ },
+ "カレンダー": {
+  "zh": "日历",
+  "en": "Calendar",
+  "src": "desktop"
+ },
+ "プラン": {
+  "zh": "计划",
+  "en": "Plan",
+  "src": "desktop"
+ },
+ "メモ": {
+  "zh": "笔记",
+  "en": "Notes",
+  "src": "desktop"
+ },
+ "今日の一手": {
+  "zh": "今日一步",
+  "en": "Today's move",
+  "src": "desktop"
+ },
+ "伊藤 直子さんにお礼を送る": {
+  "zh": "给 伊藤 直子 发感谢信",
+  "en": "Send a thank-you to 伊藤 直子",
+  "src": "desktop"
+ },
+ "件名：先日はありがとうございました": {
+  "zh": "主题：感谢前几天的见面",
+  "en": "Subject: Thank you for the other day",
+  "src": "desktop"
+ },
+ "伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について…": {
+  "zh": "伊藤，感谢前几天抽时间面谈。关于你提到的制造业销售渠道……",
+  "en": "Hi 伊藤, thanks for making time to meet the other day. About the manufacturing sales channels you mentioned…",
+  "src": "desktop"
+ },
+ "あとで": {
+  "zh": "稍后",
+  "en": "Later",
+  "src": "desktop"
+ },
+ "完了": {
+  "zh": "完成",
+  "en": "Done",
+  "src": "desktop"
+ },
+ "下書きを開く": {
+  "zh": "打开草稿",
+  "en": "Open draft",
+  "src": "desktop"
+ },
+ "あなたの判断待ち": {
+  "zh": "等你决定",
+  "en": "Needs your decision",
+  "src": "desktop"
+ },
+ "3 件": {
+  "zh": "3 项",
+  "en": "3 items",
+  "src": "desktop"
+ },
+ "松井さんに伊藤さんを紹介する": {
+  "zh": "把伊藤介绍给松井",
+  "en": "Introduce 伊藤 to 松井",
+  "src": "desktop"
+ },
+ "タスクにする": {
+  "zh": "设为任务",
+  "en": "Make a task",
+  "src": "desktop"
+ },
+ "高橋さんを「VC・投資家」に入れる": {
+  "zh": "把高橋归入「VC・投资人」",
+  "en": "Put 高橋 under \"VC / investors\"",
+  "src": "desktop"
+ },
+ "入れる": {
+  "zh": "归入",
+  "en": "Add",
+  "src": "desktop"
+ },
+ "鈴木さんの役職は？": {
+  "zh": "鈴木的职位是？",
+  "en": "What's 鈴木's title?",
+  "src": "desktop"
+ },
+ "答える": {
+  "zh": "回答",
+  "en": "Answer",
+  "src": "desktop"
+ },
+ "タスクを検索": {
+  "zh": "搜索任务",
+  "en": "Search tasks",
+  "src": "desktop"
+ },
+ "タスクを追加": {
+  "zh": "添加任务",
+  "en": "Add a task",
+  "src": "desktop"
+ },
+ "山本 彩さんに資料を再送": {
+  "zh": "给 山本 彩 重发资料",
+  "en": "Resend to 山本 彩",
+  "src": "claude-390"
+ },
+ "約束": {
+  "zh": "约定",
+  "en": "Promise",
+  "src": "desktop"
+ },
+ "DD 資料の最新版を送ると伝えた": {
+  "zh": "说过会发最新版 DD 资料",
+  "en": "Promised DD deck",
+  "src": "claude-390"
+ },
+ "期限切れ": {
+  "zh": "已过期",
+  "en": "Expired",
+  "src": "desktop"
+ },
+ "お礼": {
+  "zh": "感谢",
+  "en": "Thanks",
+  "src": "desktop"
+ },
+ "3 日前の面談 · 下書きあり": {
+  "zh": "3 天前面谈过 · 已有草稿",
+  "en": "3 days ago · draft ready",
+  "src": "claude-390"
+ },
+ "高橋さんに DD 資料を送る": {
+  "zh": "给高橋发 DD 资料",
+  "en": "Send DD materials to 高橋",
+  "src": "desktop"
+ },
+ "Step 3 · 10/20 までと言われている": {
+  "zh": "Step 3 · 对方要求 10/20 前",
+  "en": "Step 3 · asked for by 10/20",
+  "src": "desktop"
+ },
+ "SaaS Summit の早割に申し込む": {
+  "zh": "报名 SaaS Summit 早鸟票",
+  "en": "Get SaaS Summit early-bird tickets",
+  "src": "desktop"
+ },
+ "申込": {
+  "zh": "已报名",
+  "en": "Signed up",
+  "src": "desktop"
+ },
+ "早割あと 2 日 · 参加予定に入っています": {
+  "zh": "早鸟还剩 2 天 · 已在将参加中",
+  "en": "Early bird: 2 days · Going",
+  "src": "claude-390"
+ },
+ "VC 5 社にメール": {
+  "zh": "给 5 家 VC 发邮件",
+  "en": "Email 5 VCs",
+  "src": "desktop"
+ },
+ "Step 3 · 投資家リストの上位 5 社": {
+  "zh": "Step 3 · 投资人名单前 5 家",
+  "en": "Step 3 · Top 5 on your investor list",
+  "src": "desktop"
+ },
+ "鈴木 大輔さんにお礼を送る": {
+  "zh": "给鈴木 大輔发感谢信",
+  "en": "Send a thank-you to 鈴木 大輔",
+  "src": "desktop"
+ },
+ "名刺交換のあと未連絡": {
+  "zh": "交换名片后还没联系",
+  "en": "No contact since swapping cards",
+  "src": "desktop"
+ },
+ "CFO Night の参加者を見ておく": {
+  "zh": "先看看 CFO Night 的参加者",
+  "en": "Check who's going to CFO Night",
+  "src": "desktop"
+ },
+ "準備": {
+  "zh": "准备",
+  "en": "Prep",
+  "src": "desktop"
+ },
+ "12/11 の交流会": {
+  "zh": "12/11 的交流会",
+  "en": "Meetup on 12/11",
+  "src": "desktop"
+ },
+ "松井 遥さんに伊藤さんを紹介": {
+  "zh": "把伊藤介绍给松井 遥",
+  "en": "Introduce 伊藤 to 松井 遥",
+  "src": "desktop"
+ },
+ "紹介": {
+  "zh": "引荐",
+  "en": "Intro",
+  "src": "desktop"
+ },
+ "iOrbit の提案から · 共通の関心": {
+  "zh": "来自 iOrbit 的建议 · 共同关注",
+  "en": "From iOrbit · Shared interest",
+  "src": "desktop"
+ },
+ "王 浩然さんと面談の日程を決める": {
+  "zh": "和王 浩然约面谈时间",
+  "en": "Set a meeting time with 王 浩然",
+  "src": "desktop"
+ },
+ "日程": {
+  "zh": "日程",
+  "en": "Schedule",
+  "src": "desktop"
+ },
+ "交換リクエストを承認済み": {
+  "zh": "已同意交换请求",
+  "en": "Exchange request accepted",
+  "src": "desktop"
+ },
+ "ピッチ資料を英語版にする": {
+  "zh": "做英文版路演材料",
+  "en": "Make an English pitch deck",
+  "src": "desktop"
+ },
+ "Step 2 · 海外 VC 向け": {
+  "zh": "Step 2 · 面向海外 VC",
+  "en": "Step 2 · For overseas VCs",
+  "src": "desktop"
+ },
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home",
+  "src": "desktop"
+ },
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network",
+  "src": "desktop"
+ },
+ "イベント": {
+  "zh": "活动",
+  "en": "Events",
+  "src": "desktop"
+ },
+ "最初の名刺をスキャンする": {
+  "zh": "扫描第一张名片",
+  "en": "Scan your first card",
+  "src": "desktop"
+ },
+ "名刺をスキャン": {
+  "zh": "扫描名片",
+  "en": "Scan cards",
+  "src": "desktop"
+ },
+ "プロフィールの「求めていること」を書く": {
+  "zh": "填写个人资料中的「在找什么」",
+  "en": "Add “Looking for” to your profile",
+  "src": "claude-390"
+ },
+ "イベントの席決めとおすすめに使われます": {
+  "zh": "用于活动排座和推荐",
+  "en": "Used for event seating and recommendations",
+  "src": "desktop"
+ },
+ "名刺を交換したり、イベントで会ったりすると、お礼やフォローがここに自動で並びます。": {
+  "zh": "交换名片或在活动上见面后，致谢和跟进会自动列在这里。",
+  "en": "After you swap cards or meet at events, thank-yous and follow-ups line up here automatically.",
+  "src": "desktop"
+ },
+ "絞り込み": {
+  "zh": "筛选",
+  "en": "Filters",
+  "src": "desktop"
+ },
+ "期限順": {
+  "zh": "按期限",
+  "en": "By due date",
+  "src": "desktop"
+ },
+ "新しい順": {
+  "zh": "最新在前",
+  "en": "Newest first",
+  "src": "desktop"
+ },
+ "種類": {
+  "zh": "类",
+  "en": " types",
+  "src": "desktop"
+ },
+ "すべて": {
+  "zh": "全部",
+  "en": "All",
+  "src": "desktop"
+ },
+ "人脈のフォロー": {
+  "zh": "人脉跟进",
+  "en": "Network follow-up",
+  "src": "desktop"
+ },
+ "タスク": {
+  "zh": "任务",
+  "en": "Task",
+  "src": "desktop"
+ },
+ "関連": {
+  "zh": "相关",
+  "en": "Related",
+  "src": "desktop"
+ },
+ "人": {
+  "zh": "人",
+  "en": " people",
+  "src": "desktop"
+ },
+ "クリア": {
+  "zh": "清除",
+  "en": "Clear",
+  "src": "desktop"
+ },
+ "期限": {
+  "zh": "期限",
+  "en": "Time frame",
+  "src": "desktop"
+ },
+ "日付を選ぶ": {
+  "zh": "选日期",
+  "en": "Pick a date",
+  "src": "desktop"
+ },
+ "キャンセル": {
+  "zh": "取消",
+  "en": "Cancel",
+  "src": "desktop"
+ },
+ "追加する": {
+  "zh": "添加",
+  "en": "Add",
+  "src": "desktop"
+ },
+ "完了にしました": {
+  "zh": "已标记完成",
+  "en": "Marked done",
+  "src": "desktop"
+ },
+ "元に戻す": {
+  "zh": "撤销",
+  "en": "Undo",
+  "src": "desktop"
+ },
+ "並び順": {
+  "zh": "排序",
+  "en": "Order",
+  "src": "product"
+ },
+ "12 件を表示": {
+  "zh": "显示12 场",
+  "en": "Show 12 ",
+  "src": "product-tmpl"
+ },
+ "明日": {
+  "zh": "明天",
+  "en": "tomorrow",
+  "src": "product"
+ },
+ "件 ·": {
+  "zh": "件 ·",
+  "en": "·",
+  "src": "claude"
+ },
+ "期限超過 1 件": {
+  "zh": "逾期 1 件",
+  "en": "1 overdue",
+  "src": "claude"
+ },
+ "· 今週の完了 5": {
+  "zh": "· 本周完成 5",
+  "en": "· 5 done this week",
+  "src": "claude"
+ },
+ "ハルモニア · 3 日前の面談 ·「製造業の販路を探している」と話していた": {
+  "zh": "ハルモニア · 3 天前的面谈 · 说过「在找制造业的销售渠道」",
+  "en": "Harmonia · met 3 days ago · said they're “seeking manufacturing sales channels”",
+  "src": "claude"
+ },
+ "iOrbit の提案 · 共通の関心：製造業の販路": {
+  "zh": "iOrbit 的建议 · 共同关心：制造业销售渠道",
+  "en": "iOrbit suggestion · shared interest: manufacturing sales",
+  "src": "claude"
+ },
+ "プランの確認 · Step 3 の候補": {
+  "zh": "确认计划 · Step 3 的候选",
+  "en": "Review plan · Step 3 candidate",
+  "src": "claude"
+ },
+ "1日1問 · 名刺に役職がありません": {
+  "zh": "每天 1 问 · 名片上没有职位",
+  "en": "1 question a day · no title on card",
+  "src": "claude"
+ },
+ "今日 1 件 · 今週の完了 0": {
+  "zh": "今天 1 件 · 本周完成 0",
+  "en": "Today 1 · 0 done this week",
+  "src": "claude"
+ },
+ "はじめての名刺": {
+  "zh": "第一张名片",
+  "en": "Your first card",
+  "src": "claude"
+ },
+ "いまの人脈 0 人": {
+  "zh": "现在的人脉 0 人",
+  "en": "Network: 0",
+  "src": "claude"
+ },
+ "撮るだけで連絡先になります": {
+  "zh": "拍一下就成为联系人",
+  "en": "Snap a card, get a contact",
+  "src": "claude"
+ },
+ "ありません": {
+  "zh": "没有",
+  "en": "None",
+  "src": "claude"
+ },
+ "要点": {
+  "zh": "要点",
+  "en": "Highlights",
+  "src": "claude"
+ },
+ "投資家向けの月次レポートを送る": {
+  "zh": "给投资人发月度报告",
+  "en": "Send investors the monthly report",
+  "src": "claude"
+ },
+ "今週中": {
+  "zh": "本周内",
+  "en": "This week",
+  "src": "claude"
+ },
+ "関連（任意）": {
+  "zh": "关联（选填）",
+  "en": "Link (optional)",
+  "src": "claude"
+ },
+ "人・プラン・イベントを選ぶ": {
+  "zh": "选择人・计划・活动",
+  "en": "Choose people, plans, events",
+  "src": "claude"
+ }
+}

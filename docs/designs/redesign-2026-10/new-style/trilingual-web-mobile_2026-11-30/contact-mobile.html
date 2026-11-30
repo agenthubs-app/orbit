@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja" data-i18n="contact-mobile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人物ページ · Web 手机端 · 新风格</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;family=Noto+Sans+SC:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=21"></script>
+<script src="../../kit/ns-check.js?v=36"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=106">
+<link rel="stylesheet" href="../../kit/ns-mobile.css?v=91">
+<link rel="stylesheet" href="../../kit/ns-mobile-ext-mwc.css?v=3">
+<style>
+  .doc { min-width: 980px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
+  .toc a { color: var(--plum-700); }
+  .brd { margin: 28px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); max-width: 900px; }
+</style>
+</head>
+
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-30 · 新风格 · Web 手机端（390）· 人脈 › 人物ページ</div>
+    <h1>人物ページ · 手机网页版</h1>
+    <p>对应电脑版 contact-new-style-proposal（人物ページ 整页）。电脑版「左宽右窄两栏」在手机上改为一列（11-30 改为不靠卡片标题分层，同人脈页）：头卡 → 四个动作块 → 次の一手（含为什么）→ 时间线 → 资料卡 → 联系方式卡。头卡右侧的 邮件 / 电话 / 連絡する 移到底部固定操作条（人物页是整页二级页，不画底部导航胶囊；顶部 ‹ 人脈 返回 + 右上 ⋯）；⋯ 菜单改为底部弹出面板。电脑版名字旁的 ●●○ 关系强度在手机上变成头卡底部三格关键数里的强度条。卡内一律不画分隔线（时间线用竖线串起图标）。组件用手机组件库（.mw-hd / .mw-nums / .mw-tl / .mw-kv / .mw-actbar 等），内容与电脑版相同。</p>
+  </div></div>
+  <div class="toc" id="toc"></div>
+  <div id="boards"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
+const NAV = (on) => `<div class="mw-nav"><span class="bk">${I('left')}人脈</span><span class="sp"></span><span class="ib3${on ? ' on' : ''}">${I('more')}</span></div>`;
+const BAR = (off) => `<div class="mw-actbar"><div class="bts"><span class="ib3">${I('mail')}</span><span class="ib3">${I('phone')}</span><span class="btnP${off ? ' off' : ''}">${I('send')}連絡する</span></div></div>`;
+const meter = (n) => `<span class="mw-pips">${[0, 1, 2].map((k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('')}</span>`;
+const stats = (talk, mutual, rel) => `<div class="mw-nums"><div><span>やりとり</span><b>${talk}<small>回</small></b></div><div><span>共通の知人</span><b>${mutual}<small>人</small></b></div><div><span>関係の強さ</span>${meter(rel)}</div></div>`;
+const HD = (L, name, co, facts, st) => `<div class="card mw-hd c">
+    <div class="id"><h2>${name}</h2><span>${co}</span></div>
+    ${st}
+  </div>`;
+const CH = (t, btn = '') => `<div class="ch"><b>${t}</b><span class="sp"></span>${btn}</div>`;
+const KVI = { '力になれること': 'hand', '求めていること': 'target', '会社 · 役職': 'building', '会社': 'building', '役職': 'user', '業界': 'brief', 'つながり': 'link' };
+const KV = (l, v, src) => `<div class="mw-kv st i"><span class="ic">${I(KVI[l] || 'note')}</span><span class="l">${l}</span>${src ? `<span class="mw-src${src === '本人' ? ' own' : ''}">${src}</span>` : '<span></span>'}<div class="v${v === '未入力' ? ' none' : ''}">${v}</div></div>`;
+const CTR = (ic, v) => `<div class="mw-li nr"><span class="mw-ic">${I(ic)}</span><div class="m"><span>${v}</span></div><span class="ib3 s" aria-label="コピー">${I('copy')}</span></div>`;
+
+/* 11-30 用户：「没有结构」「不加标题也能清楚，看人脈页」——
+   结构靠「每块长得不一样」，不靠卡片标题：头卡（居中）→ 一行四个动作块 → 次の一手（提醒卡，含为什么）→ 时间线 → 资料卡（键值 + 联系方式）。
+   底部操作条取消（动作块已经有 連絡する / メール / 電話 / 記録）；編集 在右上 ⋯。 */
+const ACT = (on) => `<div class="mw-add raised c q4">${[['send', '連絡する'], ['mail', 'メール'], ['phone', '電話'], ['plus', '記録']].map(([i, t]) => `<div${on === false ? ' class="off"' : ''}><span class="ai">${I(i)}</span><b>${t}</b></div>`).join('')}</div>`;
+
+/* —— 高橋 美咲（電脑版と同じデータ）—— */
+const HEAD = HD('高', '高橋 美咲', '青葉ベンチャーズ · パートナー（VC）', '', stats(3, 2, 2));
+const NEXT = `<div class="card mw-nudge">
+    <div class="ctx"><span class="mw-cal"><small>10月</small><b>20</b></span><div class="m"><b>次の一手</b><span>面談で約束 · あと 3 日</span></div><span></span></div>
+    <h4>DD 資料を送る</h4>
+    <p class="mw-p s">シリーズA の投資先を探していて、あなたのプラン「シリーズA で 3 億円を調達」の Step 3「投資家リスト」に合います。第4回の交流会で同じテーブルでした。</p>
+    <div class="pts"><span class="ptag goal">プラン Step 3</span><span class="ptag offer">SaaS 投資</span><span class="ptag ask">紹介 2</span></div>
+    <div class="ft"><span class="sp"></span><span class="btn3 xs">${I('calendar')}予定を追加</span><span class="btn3 xs p">${I('pen')}下書きを作成</span></div>
+  </div>`;
+const TL = `<div class="card">
+    <div class="mw-tl">
+      <div><span class="ic">${I('mail')}</span><div class="m"><b>メール：資料のお礼</b><span>ピッチ資料を送付。「DD は 10/20 までに」と返信あり。</span></div><time>10/14</time></div>
+      <div><span class="ic">${I('msg')}</span><div class="m"><b>オンライン面談 · 30 分</b><span>シリーズA の進め方。製造業の PoC 実績を聞かれた。次は数字を持って再面談。</span></div><time>9/28</time></div>
+      <div><span class="ic">${I('ticket')}</span><div class="m"><b>第4回 中日创业交流会で名刺交換</b><span>同じテーブル（3 番）。SaaS の投資テーマについて話した。</span></div><time>6/21</time></div>
+    </div>
+  </div>`;
+const CTS = `${CTR('mail', 'm.takahashi@aoba-vc.jp')}${CTR('phone', '090-xxxx-2841')}${CTR('lineapp', 'misaki_aoba')}${CTR('wechat', 'misaki_tk')}`;
+const INFO = `<div class="card">
+    ${KV('力になれること', 'シード〜シリーズA の資金調達、SaaS の事業計画レビュー', '本人')}
+    ${KV('求めていること', '製造業 × SaaS のスタートアップ', '本人')}
+    ${KV('会社 · 役職', '青葉ベンチャーズ · パートナー', '名刺')}
+    ${KV('業界', '投資・金融', '本人')}
+    ${KV('つながり', '招待コード K7Q-29M · 2026/6/21<small>共通の知人：松井 遥、伊藤 直子</small>', '')}
+  </div>
+  <div class="card">${CTS}</div>`;
+const takahashi = () => SB + `<div class="mw-v">${NAV(false)}${HEAD}${ACT()}${NEXT}${TL}${INFO}</div>`;
+/* 11-30：没有 プラン 时，次の一手 的理由写供需 + 業界（不写 Step） */
+const NEXT_NP = NEXT.replace('あなたのプラン「シリーズA で 3 億円を調達」の Step 3「投資家リスト」に合います。', 'あなたが求めている「投資家」に当てはまります（SaaS · シリーズA）。').replace('<span class="ptag goal">プラン Step 3</span>', '<span class="ptag goal">求めている · 投資家</span>');
+const takahashiNP = () => SB + `<div class="mw-v">${NAV(false)}${HEAD}${ACT()}${NEXT_NP}${TL}${INFO}</div>`;
+
+/* —— 鈴木 大輔：名刺を 1 枚スキャンしただけ（やりとり 0 · 情報不足）—— */
+const suzuki = () => SB + `<div class="mw-v">${NAV(false)}
+  ${HD('鈴', '鈴木 大輔', '北辰製作所', '', stats(0, 0, 1))}
+  ${ACT()}
+  <div class="card"><div class="mw-empty inl"><span>まだやりとりの記録はありません</span></div></div>
+  <div class="card">
+    ${KV('会社', '北辰製作所', '名刺')}
+    ${KV('役職', '未入力')}
+    ${KV('求めていること', '未入力')}
+    ${KV('つながり', '名刺交換 · 2026/9/12', '')}
+  </div>
+  <div class="card">${CTR('mail', 'd.suzuki@hokushin-mfg.co.jp')}${CTR('phone', '03-xxxx-5120')}</div>
+</div>`;
+
+/* —— 確認待ち：小林 誠（プランの必要人脈に当てはまりそう · まだ誰も確認していない）—— */
+const kobayashi = () => SB + `<div class="mw-v">${NAV(false)}
+  ${HD('小', '小林 誠', 'K2 パートナーズ', '', stats(1, 0, 1))}
+  ${ACT()}
+  <div class="card mw-fit"><span class="ic">${I('target')}</span><div class="m"><b>「VC・投資家」に当てはまりますか？</b><span>プラン「シリーズA 資金調達」· 会社と役職から</span></div>
+    <div class="mw-btns"><span class="btn3 xs">違う</span><span class="btn3 xs p">当てはまる</span></div></div>
+  <div class="card"><div class="mw-tl">
+    <div><span class="ic">${I('ticket')}</span><div class="m"><b>第4回 中日创业交流会で名刺交換</b><span>投資先の探し方について少し話した。</span></div><time>6/21</time></div>
+  </div></div>
+  <div class="card">
+    ${KV('会社', 'K2 パートナーズ', '名刺')}
+    ${KV('求めていること', '未入力')}
+    ${KV('つながり', '名刺交換 · 2026/6/21', '')}
+  </div>
+</div>`;
+
+/* —— ⋯ その他の操作（底部面板）—— */
+const menu = () => SB + `<div class="mw-v">${NAV(true)}${HEAD}${ACT()}${NEXT}</div>` + `<div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span>
+  <div class="sh"><b>その他の操作</b><span class="sp"></span><span class="ib3 xs">${I('x')}</span></div>
+  <div class="mw-obj"><span class="avM">高</span><div class="m"><b>高橋 美咲</b><span>青葉ベンチャーズ · パートナー</span></div></div>
+  <div class="mw-ml">
+    <div class="mw-mi">${I('pen')}<span>編集</span></div>
+    <div class="mw-mi">${I('share')}<span>共有する項目</span></div>
+    <div class="mw-mi">${I('link')}<span>つながりを解除</span></div>
+    <div class="mw-mi">${I('x')}<span>削除</span></div>
+  </div></div>`;
+
+/* —— コピーした直後（Toast）—— */
+const copied = () => SB + `<div class="mw-v">${NAV(false)}${TL}${INFO}</div>` + `<div class="tst mw-tst">${I('check')}<span>LINE ID をコピーしました</span></div>`;
+
+/* —— 読み込み中（骨架 = 真实布局同形）—— */
+const B = (w, c = '') => `<span class="bone${c ? ' ' + c : ''}" style="width:${w}"></span>`;
+const loading = () => SB + `<div class="mw-v">${NAV(false)}
+  <div class="card mw-hd c"><div class="mw-bones">${B('46%', 't')}${B('70%')}</div>
+    <div class="mw-nums">${[0, 1, 2].map(() => `<div><div class="mw-bones">${B('60%')}${B('40%', 't')}</div></div>`).join('')}</div></div>
+  ${ACT(false)}
+  <div class="card mw-nudge"><div class="ctx"><span class="bone th"></span><div class="mw-bones">${B('40%')}${B('64%')}</div><span></span></div><div class="mw-bones">${B('80%', 't')}${B('56%')}</div></div>
+  <div class="card"><div class="mw-tl">${[0, 1, 2].map(() => `<div><span class="bone c ic"></span><div class="mw-bones">${B('58%')}${B('86%')}</div></div>`).join('')}</div></div>
+</div>`;
+
+const BOARDS = [
+  ['人物ページ · やりとりあり（高橋 美咲）', '入口：人脈 › 名单点一行（整页二级页；顶部 ‹ 人脈 + 右上 ⋯）。11-30 改：不靠卡片标题分层，靠「每块长得不一样」（同人脈页）—— ① 头卡居中（不放头像，11-30 用户定：名字 22 · 会社 · 役職 14 · 三格数，对标 iOS 通讯录）② 一行四个动作块（連絡する / メール / 電話 / 記録，同人脈页加人入口的样子；底部操作条取消）③ 次の一手 提醒卡：日期块 + 一句 18 + 为什么（原「なぜ高橋さんか」并进来，正文 12 灰 + 依据标签）+ 予定を追加 / 下書きを作成 ④ 时间线（没有卡头，图标 + 日期自己说明是やりとり）⑤ 资料卡：键值（标签 12 灰在上、值 14 在下、来源在右）+「当てはまりそう」确认条 ⑥ 联系方式卡（图标行，整行可点，右侧复制图标）。編集 在 ⋯', takahashi()],
+  ['人物ページ · プランなし', '入口：同上，但没有 プラン（或 設定 › おすすめの基準 =「求めていることと業界」）。次の一手 的理由换成供需：「あなたが求めている「投資家」に当てはまります（SaaS · シリーズA）」，标签「プラン Step 3」→「求めている · 投資家」；对方在找你的「提供できること」时写「あなたの「…」を探しています」。「プランの確認待ち」那张不会出现', takahashiNP()],
+  ['人物ページ · 名刺だけ（鈴木 大輔 · やりとり 0）', '入口：同上（名刺スキャンで追加した直後の人）。三格数照常显示 0；没有依据就不出现 次の一手；时间线位置 = 一句「まだやりとりの記録はありません」（记录用上面的「記録」块）；资料卡没填的写浅灰「未入力」；联系方式只显示名片上有的两项', suzuki()],
+  ['人物ページ · プランの確認待ち（小林 誠）', '入口：人脈 › 名单点一行；或 人脈分析 ›「確認待ち · プランに当てはまりそうな人」点一人。出现条件：你有进行中的プラン且写了需要哪类人（如「VC・投資家」），系统按这个人的会社 / 役職判断可能属于这一类，但还没人确认过。确认条单独一块矮卡（28 圆图标 + 一句问题 + 一行依据，XS 按钮在下一行右侧；放在 次の一手 的位置：动作块下面），不塞进资料卡；点「当てはまる」= 算进计划需要的人脉，这块换成该人的 次の一手；点「違う」= 以后不再问，这块消失。已经关联到计划的人（如 高橋 美咲）不出现', kobayashi()],
+  ['その他の操作 · 底部面板', '入口：人物ページ › 右上 ⋯（按下态）。底部弹出面板：抓手 + 标题 + ×；浅灰对象预览；菜单行 48 高（編集 / 共有する項目 / つながりを解除 / 削除，同电脑版四项同顺序；破坏性项不用红，确认在下一步）', menu()],
+  ['連絡先 · コピーした直後', '入口：人物ページ › 资料卡 › LINE 行右侧的复制图标。LINE / WeChat 只复制；Toast 浮在底部 1 秒后消失。画面已滚到页面下半', copied()],
+  ['人物ページ · 読み込み中', '入口：同 1（打开时数据未到）。骨架与真实布局同形：头卡（两行 + 三格）→ 四个动作块先画出但半透明不可点 → 提醒卡 → 时间线', loading()],
+];
+const render = () => {
+  document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');
+  document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
+};
+render();
+}
+</script>
+</body>
+</html>

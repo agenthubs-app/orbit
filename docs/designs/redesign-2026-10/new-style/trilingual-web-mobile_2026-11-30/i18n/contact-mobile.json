@@ -1,0 +1,322 @@
+{
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network",
+  "src": "desktop"
+ },
+ "高橋 美咲": {
+  "zh": "高橋 美咲",
+  "en": "高橋 美咲",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ · パートナー（VC）": {
+  "zh": "青葉ベンチャーズ · 合伙人（VC）",
+  "en": "青葉ベンチャーズ · Partner (VC)",
+  "src": "desktop"
+ },
+ "やりとり": {
+  "zh": "往来记录",
+  "en": "Interactions",
+  "src": "desktop"
+ },
+ "回": {
+  "zh": "次",
+  "en": "​",
+  "src": "desktop"
+ },
+ "人": {
+  "zh": "人",
+  "en": " people",
+  "src": "desktop"
+ },
+ "関係の強さ": {
+  "zh": "关系强度",
+  "en": "Relationship strength",
+  "src": "desktop"
+ },
+ "連絡する": {
+  "zh": "联系",
+  "en": "Contact",
+  "src": "desktop"
+ },
+ "メール": {
+  "zh": "邮件",
+  "en": "Email",
+  "src": "desktop"
+ },
+ "電話": {
+  "zh": "电话",
+  "en": "Phone",
+  "src": "desktop"
+ },
+ "次の一手": {
+  "zh": "下一步",
+  "en": "Next step",
+  "src": "desktop"
+ },
+ "面談で約束 · あと 3 日": {
+  "zh": "会谈时约定 · 还剩 3 天",
+  "en": "Promised at a meeting · 3 days left",
+  "src": "desktop"
+ },
+ "シリーズA の投資先を探していて、あなたのプラン「シリーズA で 3 億円を調達」の Step 3「投資家リスト」に合います。第4回の交流会で同じテーブルでした。": {
+  "zh": "对方在找 A 轮投资标的，正好对应你的计划「A 轮融资 3 亿日元」中的 Step 3「投资人名单」。第 4 届交流会上你们同桌。",
+  "en": "They're looking for Series A deals, which fits Step 3 “Investor list” of your plan “Raise ¥300M in Series A”. You sat at the same table at Meetup #4.",
+  "src": "desktop"
+ },
+ "プラン Step 3": {
+  "zh": "计划 Step 3",
+  "en": "Plan Step 3",
+  "src": "desktop"
+ },
+ "SaaS 投資": {
+  "zh": "SaaS 投资",
+  "en": "SaaS investing",
+  "src": "desktop"
+ },
+ "紹介 2": {
+  "zh": "引荐 2",
+  "en": "Referrals 2",
+  "src": "desktop"
+ },
+ "予定を追加": {
+  "zh": "添加日程",
+  "en": "Add to calendar",
+  "src": "desktop"
+ },
+ "下書きを作成": {
+  "zh": "写草稿",
+  "en": "Write draft",
+  "src": "desktop"
+ },
+ "メール：資料のお礼": {
+  "zh": "邮件：道谢并发送资料",
+  "en": "Email: thanks and deck",
+  "src": "desktop"
+ },
+ "ピッチ資料を送付。「DD は 10/20 までに」と返信あり。": {
+  "zh": "发送了路演资料。对方回复「DD 资料请在 10/20 前提供」。",
+  "en": "Sent the pitch deck. They replied: “DD materials by 10/20.”",
+  "src": "desktop"
+ },
+ "オンライン面談 · 30 分": {
+  "zh": "线上会谈 · 30 分钟",
+  "en": "Online meeting · 30 min",
+  "src": "desktop"
+ },
+ "シリーズA の進め方。製造業の PoC 実績を聞かれた。次は数字を持って再面談。": {
+  "zh": "聊了 A 轮怎么推进，对方问到制造业的 PoC 成果。下次带着数据再谈。",
+  "en": "How to run the Series A. They asked about manufacturing PoC results. Next: meet again with numbers.",
+  "src": "desktop"
+ },
+ "第4回 中日创业交流会で名刺交換": {
+  "zh": "在 第4回 中日创业交流会 交换名片",
+  "en": "Swapped cards at 第4回 中日创业交流会",
+  "src": "desktop"
+ },
+ "同じテーブル（3 番）。SaaS の投資テーマについて話した。": {
+  "zh": "同在 3 号桌，聊了 SaaS 的投资方向。",
+  "en": "Same table (Table 3). Talked about SaaS investment themes.",
+  "src": "desktop"
+ },
+ "力になれること": {
+  "zh": "能提供",
+  "en": "Can help with",
+  "src": "desktop"
+ },
+ "本人": {
+  "zh": "本人填写",
+  "en": "Self-reported",
+  "src": "desktop"
+ },
+ "シード〜シリーズA の資金調達、SaaS の事業計画レビュー": {
+  "zh": "种子轮到 A 轮的融资、SaaS 商业计划评审",
+  "en": "Seed to Series A fundraising, SaaS business plan reviews",
+  "src": "desktop"
+ },
+ "求めていること": {
+  "zh": "在寻找",
+  "en": "Looking for",
+  "src": "desktop"
+ },
+ "製造業 × SaaS のスタートアップ": {
+  "zh": "制造业 × SaaS 的创业公司",
+  "en": "Manufacturing × SaaS startups",
+  "src": "desktop"
+ },
+ "会社 · 役職": {
+  "zh": "公司 · 职位",
+  "en": "Company · Title",
+  "src": "desktop"
+ },
+ "名刺": {
+  "zh": "名片",
+  "en": "Cards",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ · パートナー": {
+  "zh": "青葉ベンチャーズ · 合伙人",
+  "en": "青葉ベンチャーズ · Partner",
+  "src": "desktop"
+ },
+ "業界": {
+  "zh": "行业",
+  "en": "Industry",
+  "src": "desktop"
+ },
+ "投資・金融": {
+  "zh": "投资与金融",
+  "en": "Investment",
+  "src": "desktop"
+ },
+ "招待コード K7Q-29M · 2026/6/21": {
+  "zh": "邀请码 K7Q-29M · 2026/6/21",
+  "en": "Invite code K7Q-29M · 2026/6/21",
+  "src": "desktop"
+ },
+ "求めている · 投資家": {
+  "zh": "在寻找 · 投资人",
+  "en": "Looking for · Investor",
+  "src": "desktop"
+ },
+ "鈴木 大輔": {
+  "zh": "鈴木 大輔",
+  "en": "鈴木 大輔",
+  "src": "desktop"
+ },
+ "北辰製作所": {
+  "zh": "北辰製作所",
+  "en": "北辰製作所",
+  "src": "desktop"
+ },
+ "会社": {
+  "zh": "公司",
+  "en": "Company",
+  "src": "desktop"
+ },
+ "役職": {
+  "zh": "职位",
+  "en": "Title",
+  "src": "desktop"
+ },
+ "未入力": {
+  "zh": "未填写",
+  "en": "Not set",
+  "src": "desktop"
+ },
+ "小林 誠": {
+  "zh": "小林 誠",
+  "en": "小林 誠",
+  "src": "desktop"
+ },
+ "違う": {
+  "zh": "不符合",
+  "en": "Not a fit",
+  "src": "desktop"
+ },
+ "当てはまる": {
+  "zh": "符合",
+  "en": "Fits",
+  "src": "desktop"
+ },
+ "編集": {
+  "zh": "编辑",
+  "en": "Edit",
+  "src": "desktop"
+ },
+ "共有する項目": {
+  "zh": "共享内容",
+  "en": "What you share",
+  "src": "desktop"
+ },
+ "つながりを解除": {
+  "zh": "解除连接",
+  "en": "Disconnect",
+  "src": "desktop"
+ },
+ "削除": {
+  "zh": "删除",
+  "en": "Delete",
+  "src": "desktop"
+ },
+ "記録": {
+  "zh": "记录",
+  "en": "record",
+  "src": "product"
+ },
+ "つながり": {
+  "zh": "建立联系",
+  "en": "Connected",
+  "src": "product"
+ },
+ "まだやりとりの記録はありません": {
+  "zh": "还没有往来记录",
+  "en": "No interactions yet",
+  "src": "product"
+ },
+ "その他の操作": {
+  "zh": "更多操作",
+  "en": "More actions",
+  "src": "product"
+ },
+ "LINE ID をコピーしました": {
+  "zh": "已复制 LINE ID",
+  "en": "LINE ID copied",
+  "src": "product"
+ },
+ "共通の知人": {
+  "zh": "共同认识的人",
+  "en": "Mutual contacts",
+  "src": "claude"
+ },
+ "10月": {
+  "zh": "10月",
+  "en": "Oct",
+  "src": "claude"
+ },
+ "DD 資料を送る": {
+  "zh": "发送 DD 资料",
+  "en": "Send DD materials",
+  "src": "claude"
+ },
+ "共通の知人：松井 遥、伊藤 直子": {
+  "zh": "共同认识的人：松井 遥、伊藤 直子",
+  "en": "Mutual: Haruka Matsui, Naoko Ito",
+  "src": "claude"
+ },
+ "シリーズA の投資先を探していて、あなたが求めている「投資家」に当てはまります（SaaS · シリーズA）。第4回の交流会で同じテーブルでした。": {
+  "zh": "对方在找 A 轮投资标的，正符合你在找的「投资人」（SaaS · A 轮）。第 4 回交流会上你们同桌。",
+  "en": "They're looking for Series A deals, matching the investor you want (SaaS · Series A). You shared a table at the 4th meetup.",
+  "src": "claude"
+ },
+ "名刺交換 · 2026/9/12": {
+  "zh": "名片交换 · 2026/9/12",
+  "en": "Cards swapped · 2026/9/12",
+  "src": "claude"
+ },
+ "K2 パートナーズ": {
+  "zh": "K2 パートナーズ",
+  "en": "K2 Partners",
+  "src": "claude"
+ },
+ "「VC・投資家」に当てはまりますか？": {
+  "zh": "符合「VC・投资人」吗？",
+  "en": "Counts as VC / investor?",
+  "src": "claude"
+ },
+ "プラン「シリーズA 資金調達」· 会社と役職から": {
+  "zh": "计划「A 轮融资」· 根据公司和职位",
+  "en": "Plan “Series A” · from company and title",
+  "src": "claude"
+ },
+ "投資先の探し方について少し話した。": {
+  "zh": "聊了一点找投资标的的方法。",
+  "en": "Talked briefly about deal sourcing.",
+  "src": "claude"
+ },
+ "名刺交換 · 2026/6/21": {
+  "zh": "名片交换 · 2026/6/21",
+  "en": "Cards swapped · 2026/6/21",
+  "src": "claude"
+ }
+}

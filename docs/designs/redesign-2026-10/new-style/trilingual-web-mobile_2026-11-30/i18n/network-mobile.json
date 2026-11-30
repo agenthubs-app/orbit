@@ -1,0 +1,422 @@
+{
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network",
+  "src": "desktop"
+ },
+ "人": {
+  "zh": "人",
+  "en": " people",
+  "src": "desktop"
+ },
+ "今月": {
+  "zh": "本月",
+  "en": "This month",
+  "src": "desktop"
+ },
+ "12月": {
+  "zh": "12月",
+  "en": "Dec",
+  "src": "desktop"
+ },
+ "11月": {
+  "zh": "11月",
+  "en": "Nov",
+  "src": "desktop"
+ },
+ "交流を記録": {
+  "zh": "记录往来",
+  "en": "Log interaction",
+  "src": "desktop"
+ },
+ "交換用 QR": {
+  "zh": "交换用 QR",
+  "en": "Swap QR",
+  "src": "desktop"
+ },
+ "招待コード": {
+  "zh": "邀请码",
+  "en": "Invite code",
+  "src": "desktop"
+ },
+ "名前・会社・メモで検索": {
+  "zh": "按姓名、公司、笔记搜索",
+  "en": "Search people",
+  "src": "desktop"
+ },
+ "伊藤 直子": {
+  "zh": "伊藤 直子",
+  "en": "伊藤 直子",
+  "src": "desktop"
+ },
+ "ハルモニア · 事業開発": {
+  "zh": "ハルモニア · 业务拓展",
+  "en": "ハルモニア · Business development",
+  "src": "desktop"
+ },
+ "提携": {
+  "zh": "合作",
+  "en": "Partnership",
+  "src": "desktop"
+ },
+ "「製造業の販路を探している」と話していた": {
+  "zh": "说过「在找制造业的销售渠道」",
+  "en": "Said they're “looking for sales channels in manufacturing”",
+  "src": "desktop"
+ },
+ "3日前": {
+  "zh": "3 天前",
+  "en": "3 days ago",
+  "src": "desktop"
+ },
+ "面談": {
+  "zh": "会面",
+  "en": "Meeting",
+  "src": "desktop"
+ },
+ "高橋 美咲": {
+  "zh": "高橋 美咲",
+  "en": "高橋 美咲",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ · VC": {
+  "zh": "青葉ベンチャーズ · VC",
+  "en": "青葉ベンチャーズ · VC",
+  "src": "desktop"
+ },
+ "プラン": {
+  "zh": "计划",
+  "en": "Plan",
+  "src": "desktop"
+ },
+ "第4回 交流会": {
+  "zh": "第 4 届交流会",
+  "en": "Meetup #4",
+  "src": "desktop"
+ },
+ "山本 彩": {
+  "zh": "山本 彩",
+  "en": "山本 彩",
+  "src": "desktop"
+ },
+ "東都キャピタル · アソシエイト": {
+  "zh": "東都キャピタル · 投资经理",
+  "en": "東都キャピタル · Associate",
+  "src": "desktop"
+ },
+ "約束": {
+  "zh": "约定",
+  "en": "Promise",
+  "src": "desktop"
+ },
+ "DD 資料の最新版を送ると伝えた": {
+  "zh": "说过会发最新版 DD 资料",
+  "en": "Promised DD deck",
+  "src": "claude-390"
+ },
+ "24日前": {
+  "zh": "24 天前",
+  "en": "24d ago",
+  "src": "desktop"
+ },
+ "メール": {
+  "zh": "邮件",
+  "en": "Email",
+  "src": "desktop"
+ },
+ "松井 遥": {
+  "zh": "松井 遥",
+  "en": "松井 遥",
+  "src": "desktop"
+ },
+ "ソラノテ · 代表": {
+  "zh": "ソラノテ · 负责人",
+  "en": "ソラノテ · CEO",
+  "src": "desktop"
+ },
+ "紹介": {
+  "zh": "引荐",
+  "en": "Intro",
+  "src": "desktop"
+ },
+ "鈴木 大輔": {
+  "zh": "鈴木 大輔",
+  "en": "鈴木 大輔",
+  "src": "desktop"
+ },
+ "北辰製作所": {
+  "zh": "北辰製作所",
+  "en": "北辰製作所",
+  "src": "desktop"
+ },
+ "情報不足": {
+  "zh": "信息不足",
+  "en": "Incomplete",
+  "src": "desktop"
+ },
+ "役職と「求めていること」が未入力": {
+  "zh": "职位和「在寻找」还没填",
+  "en": "Title and “Looking for” are empty",
+  "src": "desktop"
+ },
+ "名刺交換": {
+  "zh": "交换名片",
+  "en": "Card swap",
+  "src": "desktop"
+ },
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home",
+  "src": "desktop"
+ },
+ "イベント": {
+  "zh": "活动",
+  "en": "Events",
+  "src": "desktop"
+ },
+ "全員": {
+  "zh": "全部以",
+  "en": "All come in at",
+  "src": "desktop"
+ },
+ "コア": {
+  "zh": "核心",
+  "en": "Core",
+  "src": "desktop"
+ },
+ "やりとり": {
+  "zh": "往来记录",
+  "en": "Interactions",
+  "src": "desktop"
+ },
+ "新しい": {
+  "zh": "新认识",
+  "en": "New",
+  "src": "desktop"
+ },
+ "休眠中": {
+  "zh": "休眠",
+  "en": "Dormant",
+  "src": "desktop"
+ },
+ "陳 婷": {
+  "zh": "陳 婷",
+  "en": "陳 婷",
+  "src": "desktop"
+ },
+ "星海資本 · VP": {
+  "zh": "星海資本 · VP",
+  "en": "星海資本 · VP",
+  "src": "desktop"
+ },
+ "王 浩然": {
+  "zh": "王 浩然",
+  "en": "王 浩然",
+  "src": "desktop"
+ },
+ "星海資本 · 投資": {
+  "zh": "星海資本 · 投资",
+  "en": "星海資本 · Investment",
+  "src": "desktop"
+ },
+ "共通の知人が 3 人": {
+  "zh": "有 3 位共同认识的人",
+  "en": "3 mutual contacts",
+  "src": "desktop"
+ },
+ "第3回 交流会": {
+  "zh": "第 3 届交流会",
+  "en": "Meetup #3",
+  "src": "desktop"
+ },
+ "中村 由美": {
+  "zh": "中村 由美",
+  "en": "中村 由美",
+  "src": "desktop"
+ },
+ "みらい信託 · 法人営業": {
+  "zh": "みらい信託 · 企业客户销售",
+  "en": "みらい信託 · Corporate sales",
+  "src": "desktop"
+ },
+ "販路を探していると話していた": {
+  "zh": "说过在找销售渠道",
+  "en": "Seeking sales channels",
+  "src": "claude-390"
+ },
+ "1週間前": {
+  "zh": "1 周前",
+  "en": "1w ago",
+  "src": "desktop"
+ },
+ "電話": {
+  "zh": "电话",
+  "en": "Phone",
+  "src": "desktop"
+ },
+ "求めている": {
+  "zh": "在找",
+  "en": "Looking for",
+  "src": "desktop"
+ },
+ "提供できる": {
+  "zh": "我能提供",
+  "en": "You can offer",
+  "src": "desktop"
+ },
+ "販路を探している · あなたの「日本市場のネットワーク」": {
+  "zh": "在找销路 · 你的「日本市场人脉」",
+  "en": "Looking for sales channels · your \"Japan market network\"",
+  "src": "desktop"
+ },
+ "絞り込み": {
+  "zh": "筛选",
+  "en": "Filters",
+  "src": "desktop"
+ },
+ "同じ項目内は「または」、項目どうしは「かつ」": {
+  "zh": "同一项内为「或」，不同项之间为「且」",
+  "en": "Within a group: any. Across groups: all.",
+  "src": "desktop"
+ },
+ "表示": {
+  "zh": "显示",
+  "en": "Show",
+  "src": "desktop"
+ },
+ "すべて": {
+  "zh": "全部",
+  "en": "All",
+  "src": "desktop"
+ },
+ "目標に関係": {
+  "zh": "与目标相关",
+  "en": "Goal-related",
+  "src": "desktop"
+ },
+ "要フォロー": {
+  "zh": "需要跟进",
+  "en": "Needs follow-up",
+  "src": "desktop"
+ },
+ "関係": {
+  "zh": "关系",
+  "en": "Relationship",
+  "src": "desktop"
+ },
+ "やりとりあり": {
+  "zh": "有往来",
+  "en": "Active",
+  "src": "desktop"
+ },
+ "業界": {
+  "zh": "行业",
+  "en": "Industry",
+  "src": "desktop"
+ },
+ "投資・金融": {
+  "zh": "投资与金融",
+  "en": "Investment",
+  "src": "desktop"
+ },
+ "製造業": {
+  "zh": "制造业",
+  "en": "Manufacturing",
+  "src": "desktop"
+ },
+ "SaaS・IT": {
+  "zh": "SaaS 与 IT",
+  "en": "SaaS & IT",
+  "src": "desktop"
+ },
+ "商社・流通": {
+  "zh": "贸易与流通",
+  "en": "Trading",
+  "src": "desktop"
+ },
+ "士業・コンサル": {
+  "zh": "专业服务与咨询",
+  "en": "Advisory",
+  "src": "desktop"
+ },
+ "その他": {
+  "zh": "其他",
+  "en": "Other",
+  "src": "desktop"
+ },
+ "出会った場所": {
+  "zh": "认识的场合",
+  "en": "Where you met",
+  "src": "desktop"
+ },
+ "訪問・商談": {
+  "zh": "拜访、商谈",
+  "en": "Visits",
+  "src": "desktop"
+ },
+ "該当": {
+  "zh": "符合",
+  "en": "Matches",
+  "src": "desktop"
+ },
+ "人 / 286": {
+  "zh": "人 / 286",
+  "en": "/ 286",
+  "src": "desktop"
+ },
+ "クリア": {
+  "zh": "清除",
+  "en": "Clear",
+  "src": "desktop"
+ },
+ "41人を表示": {
+  "zh": "显示 41 人",
+  "en": "Show 41",
+  "src": "desktop"
+ },
+ "いまの人脈": {
+  "zh": "现在的人脉",
+  "en": "Network now",
+  "src": "claude"
+ },
+ "毎月の追加": {
+  "zh": "每月新增",
+  "en": "Added per month",
+  "src": "claude"
+ },
+ "名刺スキャン": {
+  "zh": "扫描名片",
+  "en": "Scan cards",
+  "src": "claude"
+ },
+ "あと 5 人で人脈分析が始まります": {
+  "zh": "再加 5 个人就能开始人脉分析",
+  "en": "5 more to start network analysis",
+  "src": "claude"
+ },
+ "Step 3 の候補 · SaaS に投資": {
+  "zh": "Step 3 的候选 · 投资 SaaS",
+  "en": "Step 3 candidate · invests in SaaS",
+  "src": "claude"
+ },
+ "紹介できる人 2 · 共通の知人": {
+  "zh": "可介绍 2 人 · 共同认识",
+  "en": "2 can intro · mutual",
+  "src": "claude-390"
+ },
+ "Step 3 の候補 · 投資": {
+  "zh": "Step 3 的候选 · 投资",
+  "en": "Step 3 · investor",
+  "src": "claude-390"
+ },
+ "投資家 · SaaS に投資": {
+  "zh": "投资人 · 投资 SaaS",
+  "en": "Investor · SaaS",
+  "src": "claude"
+ },
+ "投資家 · 製造業 DX": {
+  "zh": "投资人 · 制造业 DX",
+  "en": "Investor · mfg DX",
+  "src": "claude-390"
+ }
+}

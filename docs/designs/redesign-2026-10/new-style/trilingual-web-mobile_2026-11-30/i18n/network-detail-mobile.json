@@ -1,0 +1,3567 @@
+{
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network",
+  "src": "desktop"
+ },
+ "人脈分析": {
+  "zh": "人脉分析",
+  "en": "Network analysis",
+  "src": "desktop"
+ },
+ "10人から使えます": {
+  "zh": "满 10 人可用",
+  "en": "From 10 people",
+  "src": "desktop"
+ },
+ "あと 5人で分析が始まります": {
+  "zh": "再加 5 人就开始分析",
+  "en": "5 more people to start the analysis",
+  "src": "desktop"
+ },
+ "いまの人脈 · 伊藤 直子、高橋 美咲 ほか": {
+  "zh": "现在的人脉 · 伊藤 直子、高橋 美咲 等",
+  "en": "Your network · 伊藤 直子, 高橋 美咲 and more",
+  "src": "desktop"
+ },
+ "名刺を追加": {
+  "zh": "添加名片",
+  "en": "Add cards",
+  "src": "desktop"
+ },
+ "分析の例": {
+  "zh": "分析示例",
+  "en": "Example",
+  "src": "desktop"
+ },
+ "構造": {
+  "zh": "结构",
+  "en": "Structure",
+  "src": "desktop"
+ },
+ "業界・役職層・出会った場所": {
+  "zh": "行业、职级、认识的场合",
+  "en": "Industry, seniority, where you met",
+  "src": "desktop"
+ },
+ "機会": {
+  "zh": "机会",
+  "en": "Opportunities",
+  "src": "desktop"
+ },
+ "再会すべき人・止まっている関係": {
+  "zh": "值得再联系的人、停滞的关系",
+  "en": "People to reconnect with, relationships gone quiet",
+  "src": "desktop"
+ },
+ "インサイト": {
+  "zh": "洞察",
+  "en": "Insight",
+  "src": "desktop"
+ },
+ "人脈の傾向と、その理由": {
+  "zh": "人脉的趋势和原因",
+  "en": "Trends in your network and why",
+  "src": "desktop"
+ },
+ "投資・金融": {
+  "zh": "投资与金融",
+  "en": "Investment",
+  "src": "desktop"
+ },
+ "製造業": {
+  "zh": "制造业",
+  "en": "Manufacturing",
+  "src": "desktop"
+ },
+ "SaaS・IT": {
+  "zh": "SaaS 与 IT",
+  "en": "SaaS & IT",
+  "src": "desktop"
+ },
+ "商社・流通": {
+  "zh": "贸易与流通",
+  "en": "Trading",
+  "src": "desktop"
+ },
+ "ほかの方法で取り込む": {
+  "zh": "用其他方式导入",
+  "en": "Import another way",
+  "src": "desktop"
+ },
+ "LinkedIn から": {
+  "zh": "来自 LinkedIn",
+  "en": "From LinkedIn",
+  "src": "desktop"
+ },
+ "書き出した CSV ファイルを読み込みます": {
+  "zh": "读取导出的 CSV 文件",
+  "en": "Read the exported CSV file",
+  "src": "desktop"
+ },
+ "連絡先（vCard）": {
+  "zh": "通讯录（vCard）",
+  "en": "Address book (vCard)",
+  "src": "desktop"
+ },
+ "iPhone や Google の連絡先から": {
+  "zh": "来自 iPhone 或 Google 通讯录",
+  "en": "From iPhone or Google contacts",
+  "src": "desktop"
+ },
+ "招待コード": {
+  "zh": "邀请码",
+  "en": "Invite code",
+  "src": "desktop"
+ },
+ "相手が自分で入力 → お互いの人脈に自動で追加": {
+  "zh": "对方自己填写 → 自动加入彼此的人脉",
+  "en": "They fill in their own details → added to both networks",
+  "src": "desktop"
+ },
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home",
+  "src": "desktop"
+ },
+ "イベント": {
+  "zh": "活动",
+  "en": "Events",
+  "src": "desktop"
+ },
+ "11/28 更新": {
+  "zh": "11/28 更新",
+  "en": "Updated 11/28",
+  "src": "desktop"
+ },
+ "構造 · 参考値": {
+  "zh": "结构 · 仅供参考",
+  "en": "Structure · indicative",
+  "src": "desktop"
+ },
+ "投資・金融がいちばん多く、SaaS・IT と製造業が続きます": {
+  "zh": "投资与金融最多，其次是 SaaS 与 IT 和制造业",
+  "en": "Investment leads, followed by SaaS & IT and manufacturing",
+  "src": "desktop"
+ },
+ "人数が少ないうちは参考値です。増えるほど「機会」「インサイト」が安定します": {
+  "zh": "人少时仅供参考，人越多，「机会」和「洞察」越稳定",
+  "en": "With few people these are rough. The more you add, the steadier “Opportunities” and “Insight” get",
+  "src": "desktop"
+ },
+ "いま 14人": {
+  "zh": "现在 14 人",
+  "en": "Now 14",
+  "src": "desktop"
+ },
+ "10人 · 分析開始": {
+  "zh": "10 人 · 开始分析",
+  "en": "10 · analysis starts",
+  "src": "desktop"
+ },
+ "30人 · 安定": {
+  "zh": "30 人 · 稳定",
+  "en": "30 · steady",
+  "src": "desktop"
+ },
+ "業界": {
+  "zh": "行业",
+  "en": "Industry",
+  "src": "desktop"
+ },
+ "未設定": {
+  "zh": "未填写",
+  "en": "Not set",
+  "src": "desktop"
+ },
+ "役職層": {
+  "zh": "职级",
+  "en": "Seniority",
+  "src": "desktop"
+ },
+ "経営層": {
+  "zh": "管理层",
+  "en": "Executive",
+  "src": "desktop"
+ },
+ "部長クラス": {
+  "zh": "管理层",
+  "en": "Managers",
+  "src": "desktop"
+ },
+ "担当者": {
+  "zh": "执行层",
+  "en": "Staff",
+  "src": "desktop"
+ },
+ "出会った場所": {
+  "zh": "认识的场合",
+  "en": "Where you met",
+  "src": "desktop"
+ },
+ "紹介": {
+  "zh": "引荐",
+  "en": "Intro",
+  "src": "desktop"
+ },
+ "訪問・商談": {
+  "zh": "拜访、商谈",
+  "en": "Visits",
+  "src": "desktop"
+ },
+ "その他": {
+  "zh": "其他",
+  "en": "Other",
+  "src": "desktop"
+ },
+ "286人 · 11/28 更新": {
+  "zh": "286 人 · 11/28 更新",
+  "en": "286 people · updated 11/28",
+  "src": "desktop"
+ },
+ "プラン「シリーズA で 3 億円を調達」に対して": {
+  "zh": "对照计划「A 轮融资 3 亿日元」",
+  "en": "For your plan “Raise ¥300M in Series A”",
+  "src": "desktop"
+ },
+ "人脈の形": {
+  "zh": "人脉的形态",
+  "en": "Shape of your network",
+  "src": "desktop"
+ },
+ "11/28 時点 · 286人": {
+  "zh": "截至 11/28 · 286 人",
+  "en": "As of 11/28 · 286 people",
+  "src": "desktop"
+ },
+ "投資・金融は": {
+  "zh": "投资与金融有",
+  "en": "Investment has",
+  "src": "desktop"
+ },
+ "74人": {
+  "zh": "74 人",
+  "en": "74 people",
+  "src": "desktop"
+ },
+ "と厚く、プランの Step 3「投資家リスト」は人数としては足りています。足りないのは Step 2 の「事業会社の購買担当」で、いまは 1人だけです。": {
+  "zh": "是最厚的一块，计划 Step 3「投资人名单」从人数上看已经够了。缺的是 Step 2 的「企业采购负责人」，目前只有 1 人。",
+  "en": "— the most of any industry, so Step 3 “Investor list” in your plan has enough people. What's missing is Step 2's “Corporate buyers”: just 1 so far.",
+  "src": "desktop"
+ },
+ "役職は部長クラス以下が 66%。決裁者（経営層）とのつながりの 8割は「新しい」のままで、名刺交換から先に進んでいません。": {
+  "zh": "职级在管理层及以下的占 66%。和决策者（决策层）的联系有八成还停在「新认识」，交换名片后没有进展。",
+  "en": "66% are managers or below. 80% of your links to decision makers are still “New” and haven't moved past a card swap.",
+  "src": "desktop"
+ },
+ "このあと 3人増えたら自動で見直します": {
+  "zh": "再增加 3 人会自动重新分析",
+  "en": "Re-runs automatically after 3 more people",
+  "src": "desktop"
+ },
+ "見直す": {
+  "zh": "重新分析",
+  "en": "Refresh",
+  "src": "desktop"
+ },
+ "プランに必要な人": {
+  "zh": "计划需要的人",
+  "en": "People your plan needs",
+  "src": "desktop"
+ },
+ "7 / 11 人": {
+  "zh": "7 / 11 人",
+  "en": "7 / 11",
+  "src": "desktop"
+ },
+ "VC・投資家": {
+  "zh": "VC / 投资人",
+  "en": "Investors",
+  "src": "claude-390"
+ },
+ "足りている": {
+  "zh": "已够",
+  "en": "Enough",
+  "src": "desktop"
+ },
+ "事業会社の購買担当": {
+  "zh": "企业采购负责人",
+  "en": "Corporate buyers",
+  "src": "desktop"
+ },
+ "あと 2人": {
+  "zh": "还差 2 人",
+  "en": "2 more",
+  "src": "desktop"
+ },
+ "製造業の経営者": {
+  "zh": "制造业经营者",
+  "en": "Manufacturing execs",
+  "src": "desktop"
+ },
+ "あと 1人": {
+  "zh": "还差 1 人",
+  "en": "1 more",
+  "src": "desktop"
+ },
+ "会計士・税理士": {
+  "zh": "会计师 / 税务师",
+  "en": "Accountants",
+  "src": "desktop"
+ },
+ "根拠：プランの必要人脈と、確認済みの関連づけ": {
+  "zh": "依据：计划所需人脉和已确认的关联",
+  "en": "Based on: the people your plan needs and confirmed links",
+  "src": "desktop"
+ },
+ "プランを見る": {
+  "zh": "查看计划",
+  "en": "View plan",
+  "src": "desktop"
+ },
+ "足りない人の探し方": {
+  "zh": "怎么找到缺的人",
+  "en": "How to find who's missing",
+  "src": "desktop"
+ },
+ "関係の強さ": {
+  "zh": "关系强度",
+  "en": "Relationship strength",
+  "src": "desktop"
+ },
+ "30日前と比べて": {
+  "zh": "与 30 天前相比",
+  "en": "vs. 30 days ago",
+  "src": "desktop"
+ },
+ "コア": {
+  "zh": "核心",
+  "en": "Core",
+  "src": "desktop"
+ },
+ "人": {
+  "zh": "人",
+  "en": " people",
+  "src": "desktop"
+ },
+ "やりとりが多く、続いている": {
+  "zh": "往来多且持续",
+  "en": "Frequent, ongoing contact",
+  "src": "desktop"
+ },
+ "やりとりあり": {
+  "zh": "有往来",
+  "en": "Active",
+  "src": "desktop"
+ },
+ "直近にやりとりがある": {
+  "zh": "最近有往来",
+  "en": "Recent contact",
+  "src": "desktop"
+ },
+ "新しい": {
+  "zh": "新认识",
+  "en": "New",
+  "src": "desktop"
+ },
+ "名刺交換のみ・1回だけ": {
+  "zh": "只交换过名片或只见过一次",
+  "en": "Card swap or one meeting only",
+  "src": "desktop"
+ },
+ "休眠中": {
+  "zh": "休眠",
+  "en": "Dormant",
+  "src": "desktop"
+ },
+ "以前は続いていて 60日途切れた": {
+  "zh": "以前有往来，已中断 60 天",
+  "en": "Used to be in touch, quiet for 60 days",
+  "src": "desktop"
+ },
+ "根拠：やりとりの記録（面談・メール・交流会・メモ）から自動で判定。手で付ける段階は使いません": {
+  "zh": "依据：根据往来记录（会谈、邮件、交流会、笔记）自动判断，不用手动标注阶段",
+  "en": "Based on: your interaction log (meetings, email, meetups, notes), judged automatically. No manual stages",
+  "src": "desktop"
+ },
+ "士業・コンサル": {
+  "zh": "专业服务与咨询",
+  "en": "Advisory",
+  "src": "desktop"
+ },
+ "気づいたこと": {
+  "zh": "发现",
+  "en": "What we noticed",
+  "src": "desktop"
+ },
+ "紹介でつながった 54人は、6割が「やりとりあり」以上。イベントでつながった人は 2割にとどまります。": {
+  "zh": "经引荐认识的 54 人中，六成达到「有往来」及以上；活动上认识的人只有两成。",
+  "en": "Of the 54 people you met through referrals, 60% are “Active” or beyond. For people met at events, it's only 20%.",
+  "src": "desktop"
+ },
+ "根拠：出会った場所 × 関係の強さ": {
+  "zh": "依据：认识的场合 × 关系强度",
+  "en": "Based on: where you met × relationship strength",
+  "src": "desktop"
+ },
+ "投資・金融の 74人のうち、経営層は 9人だけです。部長クラスが中心です。": {
+  "zh": "投资与金融的 74 人中，决策层只有 9 人，以部长级为主。",
+  "en": "Only 9 of your 74 people in investment are decision makers; most are department heads.",
+  "src": "desktop"
+ },
+ "根拠：業界 × 役職層": {
+  "zh": "依据：行业 × 职级",
+  "en": "Based on: industry × seniority",
+  "src": "desktop"
+ },
+ "この 3か月で増えた 46人のうち、経営層は 4人だけです。": {
+  "zh": "近 3 个月新增的 46 人中，决策层只有 4 人。",
+  "en": "Of the 46 people added in the last 3 months, only 4 are decision makers.",
+  "src": "desktop"
+ },
+ "根拠：月別の追加 × 役職層": {
+  "zh": "依据：每月新增 × 职级",
+  "en": "Based on: monthly additions × seniority",
+  "src": "desktop"
+ },
+ "求めていること「投資家 · 見込み顧客」と業界に対して": {
+  "zh": "对照「在寻找：投资人 · 潜在客户」和行业",
+  "en": "Against \"Looking for: investors · prospects\" and industry",
+  "src": "desktop"
+ },
+ "と厚く、「投資家」を求めるあなたには十分な層があります。もう一つの「見込み顧客」（製造業の購買担当）は 1人だけです。": {
+  "zh": "，对在找「投资人」的你来说储备充足。另一项「潜在客户」（制造业采购负责人）只有 1 人。",
+  "en": ", plenty for the \"investors\" you're looking for. Your other need, \"prospects\" (manufacturing buyers), has just 1 person.",
+  "src": "desktop"
+ },
+ "あなたが求めている人": {
+  "zh": "你在寻找的人",
+  "en": "People you're looking for",
+  "src": "desktop"
+ },
+ "登録時の「求めていること」": {
+  "zh": "注册时的「在寻找」",
+  "en": "\"Looking for\" from sign-up",
+  "src": "desktop"
+ },
+ "投資家": {
+  "zh": "投资人",
+  "en": "Investors",
+  "src": "desktop"
+ },
+ "VC · エンジェル · CVC": {
+  "zh": "VC · 天使 · CVC",
+  "en": "VC · Angel · CVC",
+  "src": "desktop"
+ },
+ "見込み顧客": {
+  "zh": "潜在客户",
+  "en": "Prospects",
+  "src": "claude-390"
+ },
+ "製造業の購買担当": {
+  "zh": "制造业采购负责人",
+  "en": "Mfg buyers",
+  "src": "claude-390"
+ },
+ "1人": {
+  "zh": "1位",
+  "en": "1",
+  "src": "desktop"
+ },
+ "製造業 · 購買": {
+  "zh": "制造业 · 采购",
+  "en": "Manufacturing · Procurement",
+  "src": "desktop"
+ },
+ "あなたを求めている人": {
+  "zh": "在找你的人",
+  "en": "People looking for you",
+  "src": "desktop"
+ },
+ "「日本市場のネットワーク」を探している人": {
+  "zh": "在找「日本市场人脉」的人",
+  "en": "Looking for \"a Japan market network\"",
+  "src": "desktop"
+ },
+ "12人": {
+  "zh": "12 人",
+  "en": "12 people",
+  "src": "desktop"
+ },
+ "提供できる": {
+  "zh": "我能提供",
+  "en": "You can offer",
+  "src": "desktop"
+ },
+ "プランをつくる": {
+  "zh": "制定计划",
+  "en": "Create plan",
+  "src": "desktop"
+ },
+ "見込み顧客の探し方": {
+  "zh": "怎么找潜在客户",
+  "en": "How to find prospects",
+  "src": "desktop"
+ },
+ "74人 · 人脈分析から": {
+  "zh": "74 人 · 来自人脉分析",
+  "en": "74 people · from network analysis",
+  "src": "desktop"
+ },
+ "この 74人について": {
+  "zh": "关于这 74 人",
+  "en": "About these 74",
+  "src": "desktop"
+ },
+ "プランの「VC・投資家」に関連づいているのは 5人。ほかに当てはまりそうな人が 3人います。": {
+  "zh": "已关联到计划「VC / 投资人」的有 5 人，另有 3 人可能符合。",
+  "en": "5 are linked to “VCs & investors” in your plan. 3 more may fit.",
+  "src": "desktop"
+ },
+ "根拠：プランの必要人脈 · 役職と会社": {
+  "zh": "依据：计划所需人脉 · 职位和公司",
+  "en": "Based on: people your plan needs · title and company",
+  "src": "desktop"
+ },
+ "人脈一覧で開く": {
+  "zh": "在人脉列表中打开",
+  "en": "Open in network list",
+  "src": "desktop"
+ },
+ "3人を確認する": {
+  "zh": "确认这 3 人",
+  "en": "Review 3 people",
+  "src": "desktop"
+ },
+ "名前・会社で検索": {
+  "zh": "按名字、公司搜索",
+  "en": "Search name or company",
+  "src": "desktop"
+ },
+ "高橋 美咲": {
+  "zh": "高橋 美咲",
+  "en": "高橋 美咲",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ · パートナー": {
+  "zh": "青葉ベンチャーズ · 合伙人",
+  "en": "青葉ベンチャーズ · Partner",
+  "src": "desktop"
+ },
+ "プラン": {
+  "zh": "计划",
+  "en": "Plan",
+  "src": "desktop"
+ },
+ "第4回 交流会": {
+  "zh": "第 4 届交流会",
+  "en": "Meetup #4",
+  "src": "desktop"
+ },
+ "山本 彩": {
+  "zh": "山本 彩",
+  "en": "山本 彩",
+  "src": "desktop"
+ },
+ "東都キャピタル · シニアアソシエイト": {
+  "zh": "東都キャピタル · 高级投资经理",
+  "en": "東都キャピタル · Senior associate",
+  "src": "desktop"
+ },
+ "約束": {
+  "zh": "约定",
+  "en": "Promise",
+  "src": "desktop"
+ },
+ "24日前": {
+  "zh": "24 天前",
+  "en": "24d ago",
+  "src": "desktop"
+ },
+ "メール": {
+  "zh": "邮件",
+  "en": "Email",
+  "src": "desktop"
+ },
+ "森 恭平": {
+  "zh": "森 恭平",
+  "en": "森 恭平",
+  "src": "desktop"
+ },
+ "東雲キャピタル · プリンシパル": {
+  "zh": "東雲キャピタル · 投资经理",
+  "en": "東雲キャピタル · Principal",
+  "src": "desktop"
+ },
+ "面談": {
+  "zh": "会面",
+  "en": "Meeting",
+  "src": "desktop"
+ },
+ "陳 婷": {
+  "zh": "陳 婷",
+  "en": "陳 婷",
+  "src": "desktop"
+ },
+ "星海資本 · VP": {
+  "zh": "星海資本 · VP",
+  "en": "星海資本 · VP",
+  "src": "desktop"
+ },
+ "王 浩然": {
+  "zh": "王 浩然",
+  "en": "王 浩然",
+  "src": "desktop"
+ },
+ "星海資本 · 投資": {
+  "zh": "星海資本 · 投资",
+  "en": "星海資本 · Investment",
+  "src": "desktop"
+ },
+ "第3回 交流会": {
+  "zh": "第 3 届交流会",
+  "en": "Meetup #3",
+  "src": "desktop"
+ },
+ "佐藤 健": {
+  "zh": "佐藤 健",
+  "en": "佐藤 健",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ · アソシエイト": {
+  "zh": "青葉ベンチャーズ · 投资经理",
+  "en": "青葉ベンチャーズ · Associate",
+  "src": "desktop"
+ },
+ "情報不足": {
+  "zh": "信息不足",
+  "en": "Incomplete",
+  "src": "desktop"
+ },
+ "名刺交換": {
+  "zh": "交换名片",
+  "en": "Card swap",
+  "src": "desktop"
+ },
+ "中村 由美": {
+  "zh": "中村 由美",
+  "en": "中村 由美",
+  "src": "desktop"
+ },
+ "みらい信託 · 法人営業": {
+  "zh": "みらい信託 · 企业客户销售",
+  "en": "みらい信託 · Corporate sales",
+  "src": "desktop"
+ },
+ "提携": {
+  "zh": "合作",
+  "en": "Partnership",
+  "src": "desktop"
+ },
+ "1週間前": {
+  "zh": "1 周前",
+  "en": "1w ago",
+  "src": "desktop"
+ },
+ "電話": {
+  "zh": "电话",
+  "en": "Phone",
+  "src": "desktop"
+ },
+ "小林 誠": {
+  "zh": "小林 誠",
+  "en": "小林 誠",
+  "src": "desktop"
+ },
+ "K2 パートナーズ · 代表": {
+  "zh": "K2 パートナーズ · 负责人",
+  "en": "K2 パートナーズ · CEO",
+  "src": "desktop"
+ },
+ "今週やること": {
+  "zh": "本周要做",
+  "en": "This week",
+  "src": "desktop"
+ },
+ "プランから": {
+  "zh": "来自计划",
+  "en": "From your plan",
+  "src": "desktop"
+ },
+ "伊藤 直子さんに購買担当の紹介を頼む": {
+  "zh": "请 伊藤 直子 引荐采购负责人",
+  "en": "Ask 伊藤 直子 for an intro to a buyer",
+  "src": "desktop"
+ },
+ "Step 2 · 期限 12/3": {
+  "zh": "Step 2 · 12/3 到期",
+  "en": "Step 2 · due 12/3",
+  "src": "desktop"
+ },
+ "陳 婷さんへ近況の連絡": {
+  "zh": "给 陳 婷 发个近况",
+  "en": "Send 陳 婷 an update",
+  "src": "desktop"
+ },
+ "Step 3 · 161日 連絡なし": {
+  "zh": "Step 3 · 161 天未联系",
+  "en": "Step 3 · no contact for 161 days",
+  "src": "desktop"
+ },
+ "小林 誠さんをプランに当てはめるか決める": {
+  "zh": "决定是否把 小林 誠 加入计划",
+  "en": "Decide whether 小林 誠 fits your plan",
+  "src": "desktop"
+ },
+ "Step 3 · 確認待ち": {
+  "zh": "Step 3 · 待确认",
+  "en": "Step 3 · to review",
+  "src": "desktop"
+ },
+ "/ 3 人": {
+  "zh": "/ 3 人",
+  "en": "/ 3 people",
+  "src": "desktop"
+ },
+ "いまの人脈に購買担当は 1人だけ。紹介してもらうのが近道です。製造業の 57人のうち、購買・調達とつながっていそうな人が 3人います。": {
+  "zh": "现在的人脉里采购负责人只有 1 位，请人引荐最快。制造业的 57 人中，有 3 人可能认识做采购的人。",
+  "en": "You have just 1 buyer in your network, so an intro is the fastest route. 3 of your 57 manufacturing contacts may know someone in purchasing.",
+  "src": "desktop"
+ },
+ "紹介を頼める人": {
+  "zh": "可以请他们引荐的人",
+  "en": "Who can introduce you",
+  "src": "desktop"
+ },
+ "伊藤 直子": {
+  "zh": "伊藤 直子",
+  "en": "伊藤 直子",
+  "src": "desktop"
+ },
+ "ハルモニア · 事業開発": {
+  "zh": "ハルモニア · 业务拓展",
+  "en": "ハルモニア · Business development",
+  "src": "desktop"
+ },
+ "「製造業の販路を探している」と話していた。前職は大手部品メーカーの調達部": {
+  "zh": "说过「在找制造业的销售渠道」。上一份工作在大型零部件厂商的采购部",
+  "en": "Said they're “looking for sales channels in manufacturing”. Used to work in purchasing at a major parts maker",
+  "src": "desktop"
+ },
+ "鈴木 大輔": {
+  "zh": "鈴木 大輔",
+  "en": "鈴木 大輔",
+  "src": "desktop"
+ },
+ "北辰製作所 · 経営企画": {
+  "zh": "北辰製作所 · 经营企划",
+  "en": "北辰製作所 · Corporate planning",
+  "src": "desktop"
+ },
+ "社内に購買部があり、9/12 の名刺交換でサプライヤー開拓の話をした": {
+  "zh": "公司有采购部，9/12 交换名片时聊过开拓供应商",
+  "en": "Their company has a purchasing team; you talked about finding suppliers when you swapped cards on 9/12",
+  "src": "desktop"
+ },
+ "根拠：伊藤 直子・鈴木 大輔のメモ / 会社の業界 · iOrbit の見立て（11/28）": {
+  "zh": "依据：伊藤 直子、鈴木 大輔 的笔记 / 公司行业 · iOrbit 的判断（11/28）",
+  "en": "Based on: notes on 伊藤 直子 and 鈴木 大輔 / company industry · iOrbit's read (11/28)",
+  "src": "desktop"
+ },
+ "人数は足りています。次は関係を進める段階です。5人のうち 2人は 60日以上やりとりがありません。": {
+  "zh": "人数已经够了，下一步是推进关系。5 人中有 2 人超过 60 天没有往来。",
+  "en": "You have enough people. Next is deepening the relationships: 2 of the 5 have had no contact for 60+ days.",
+  "src": "desktop"
+ },
+ "確認待ち · プランに当てはまりそうな人": {
+  "zh": "待确认 · 可能符合计划的人",
+  "en": "To review · may fit your plan",
+  "src": "desktop"
+ },
+ "シード〜シリーズA の SaaS に投資。9/30 に面談済み": {
+  "zh": "投资种子轮到 A 轮的 SaaS，9/30 已会谈",
+  "en": "Invests in seed to Series A SaaS. Met on 9/30",
+  "src": "desktop"
+ },
+ "当てはまる": {
+  "zh": "符合",
+  "en": "Fits",
+  "src": "desktop"
+ },
+ "声をかける順": {
+  "zh": "联系顺序",
+  "en": "Who to contact first",
+  "src": "desktop"
+ },
+ "第4回 交流会（6/21）以来 161日。シリーズA の時期を聞かれていた": {
+  "zh": "自第 4 届交流会（6/21）以来已 161 天。对方问过 A 轮的时间",
+  "en": "161 days since Meetup #4 (6/21). They asked about your Series A timing",
+  "src": "desktop"
+ },
+ "下書き": {
+  "zh": "草稿",
+  "en": "Draft",
+  "src": "desktop"
+ },
+ "11/02 の面談で「数字が出たらもう一度」と言われている": {
+  "zh": "11/02 会谈时对方说「有数据了再聊」",
+  "en": "At the 11/02 meeting they said “come back when you have numbers”",
+  "src": "desktop"
+ },
+ "予定": {
+  "zh": "日程",
+  "en": "Schedule",
+  "src": "desktop"
+ },
+ "休眠しかけている関係": {
+  "zh": "快要休眠的关系",
+  "en": "Relationships going quiet",
+  "src": "desktop"
+ },
+ "約束したまま 24日": {
+  "zh": "约定后已过 24 天",
+  "en": "Promise open for 24 days",
+  "src": "desktop"
+ },
+ "161日 やりとりなし": {
+  "zh": "161 天没有往来",
+  "en": "No contact for 161 days",
+  "src": "desktop"
+ },
+ "259日 やりとりなし": {
+  "zh": "259 天没有往来",
+  "en": "No contact for 259 days",
+  "src": "desktop"
+ },
+ "102日 やりとりなし": {
+  "zh": "102 天没有往来",
+  "en": "No contact for 102 days",
+  "src": "desktop"
+ },
+ "/ 12 人": {
+  "zh": "/ 12 人",
+  "en": "/ 12",
+  "src": "desktop"
+ },
+ "すべて見る": {
+  "zh": "查看全部",
+  "en": "See all",
+  "src": "desktop"
+ },
+ "根拠：以前は「やりとりあり」以上で、60日以上記録がない人": {
+  "zh": "依据：以前达到「有往来」及以上、但 60 天以上没有记录的人",
+  "en": "Based on: people who were “Active” or beyond but have no record for 60+ days",
+  "src": "desktop"
+ },
+ "一人ひとりの見立て": {
+  "zh": "逐个分析",
+  "en": "Person by person",
+  "src": "desktop"
+ },
+ "プランに関係する 41人": {
+  "zh": "与计划相关的 41 人",
+  "en": "41 people tied to your plan",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ · コア": {
+  "zh": "青葉ベンチャーズ · 核心",
+  "en": "青葉ベンチャーズ · Core",
+  "src": "desktop"
+ },
+ "ハルモニア · やりとりあり": {
+  "zh": "ハルモニア · 有往来",
+  "en": "ハルモニア · Active",
+  "src": "desktop"
+ },
+ "星海資本 · 休眠中": {
+  "zh": "星海資本 · 休眠",
+  "en": "星海資本 · Dormant",
+  "src": "desktop"
+ },
+ "東雲キャピタル · やりとりあり": {
+  "zh": "東雲キャピタル · 有往来",
+  "en": "東雲キャピタル · Active",
+  "src": "desktop"
+ },
+ "北辰製作所 · 新しい": {
+  "zh": "北辰製作所 · 新认识",
+  "en": "北辰製作所 · New",
+  "src": "desktop"
+ },
+ "/ 41 人": {
+  "zh": "/ 41 人",
+  "en": "/ 41",
+  "src": "desktop"
+ },
+ "出会い方で、進み方が違う": {
+  "zh": "认识方式不同，进展也不同",
+  "en": "How you met shapes how it goes",
+  "src": "desktop"
+ },
+ "投資・金融の 74人。紹介でつながった人は": {
+  "zh": "投资与金融的 74 人中，经引荐认识的人有",
+  "en": "Among the 74 in investment,",
+  "src": "desktop"
+ },
+ "が「やりとりあり」以上に進み、イベントだと 21%。": {
+  "zh": "发展到「有往来」及以上；活动上认识的只有 21%。",
+  "en": "of those met through referrals reached “Active” or beyond, versus 21% for events.",
+  "src": "desktop"
+ },
+ "紹介経由": {
+  "zh": "经引荐",
+  "en": "Via referral",
+  "src": "desktop"
+ },
+ "イベント経由": {
+  "zh": "经活动",
+  "en": "Via events",
+  "src": "desktop"
+ },
+ "根拠：74人の出会った場所と関係の強さ。相関であり、因果ではありません": {
+  "zh": "依据：74 人的认识场合与关系强度。这是相关，不是因果",
+  "en": "Based on: where the 74 met you and relationship strength. Correlation, not causation",
+  "src": "desktop"
+ },
+ "紹介でつながった人を見る": {
+  "zh": "查看经引荐认识的人",
+  "en": "See people met via referral",
+  "src": "desktop"
+ },
+ "製造業が今月 +9人": {
+  "zh": "制造业本月 +9 人",
+  "en": "Manufacturing +9 this month",
+  "src": "desktop"
+ },
+ "Step 2 で必要な業界です。11/22 の交流会で 6人増えました。": {
+  "zh": "这是 Step 2 需要的行业。11/22 的交流会上增加了 6 人。",
+  "en": "Step 2 needs this industry. You added 6 at the 11/22 meetup.",
+  "src": "desktop"
+ },
+ "6月": {
+  "zh": "6月",
+  "en": "Jun",
+  "src": "desktop"
+ },
+ "11月": {
+  "zh": "11月",
+  "en": "Nov",
+  "src": "desktop"
+ },
+ "根拠：製造業の月別の追加人数（直近 6か月）": {
+  "zh": "依据：制造业每月新增人数（近 6 个月）",
+  "en": "Based on: monthly manufacturing additions (last 6 months)",
+  "src": "desktop"
+ },
+ "人数を読み込めませんでした": {
+  "zh": "无法读取人数",
+  "en": "Couldn't load the count",
+  "src": "desktop"
+ },
+ "人脈の一覧はそのまま使えます。": {
+  "zh": "人脉列表照常可用。",
+  "en": "Your network list still works.",
+  "src": "desktop"
+ },
+ "再試行": {
+  "zh": "重试",
+  "en": "Retry",
+  "src": "desktop"
+ },
+ "交流を記録": {
+  "zh": "记录往来",
+  "en": "Log interaction",
+  "src": "desktop"
+ },
+ "交換用 QR": {
+  "zh": "交换用 QR",
+  "en": "Swap QR",
+  "src": "desktop"
+ },
+ "名前・会社・メモで検索": {
+  "zh": "按姓名、公司、笔记搜索",
+  "en": "Search people",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ · パートナー（VC）": {
+  "zh": "青葉ベンチャーズ · 合伙人（VC）",
+  "en": "青葉ベンチャーズ · Partner (VC)",
+  "src": "desktop"
+ },
+ "やりとり": {
+  "zh": "往来记录",
+  "en": "Interactions",
+  "src": "desktop"
+ },
+ "回": {
+  "zh": "次",
+  "en": "​",
+  "src": "desktop"
+ },
+ "連絡する": {
+  "zh": "联系",
+  "en": "Contact",
+  "src": "desktop"
+ },
+ "次の一手": {
+  "zh": "下一步",
+  "en": "Next step",
+  "src": "desktop"
+ },
+ "面談で約束 · あと 3 日": {
+  "zh": "会谈时约定 · 还剩 3 天",
+  "en": "Promised at a meeting · 3 days left",
+  "src": "desktop"
+ },
+ "シリーズA の投資先を探していて、あなたのプラン「シリーズA で 3 億円を調達」の Step 3「投資家リスト」に合います。第4回の交流会で同じテーブルでした。": {
+  "zh": "对方在找 A 轮投资标的，正好对应你的计划「A 轮融资 3 亿日元」中的 Step 3「投资人名单」。第 4 届交流会上你们同桌。",
+  "en": "They're looking for Series A deals, which fits Step 3 “Investor list” of your plan “Raise ¥300M in Series A”. You sat at the same table at Meetup #4.",
+  "src": "desktop"
+ },
+ "プラン Step 3": {
+  "zh": "计划 Step 3",
+  "en": "Plan Step 3",
+  "src": "desktop"
+ },
+ "SaaS 投資": {
+  "zh": "SaaS 投资",
+  "en": "SaaS investing",
+  "src": "desktop"
+ },
+ "紹介 2": {
+  "zh": "引荐 2",
+  "en": "Referrals 2",
+  "src": "desktop"
+ },
+ "予定を追加": {
+  "zh": "添加日程",
+  "en": "Add to calendar",
+  "src": "desktop"
+ },
+ "下書きを作成": {
+  "zh": "写草稿",
+  "en": "Write draft",
+  "src": "desktop"
+ },
+ "メール：資料のお礼": {
+  "zh": "邮件：道谢并发送资料",
+  "en": "Email: thanks and deck",
+  "src": "desktop"
+ },
+ "ピッチ資料を送付。「DD は 10/20 までに」と返信あり。": {
+  "zh": "发送了路演资料。对方回复「DD 资料请在 10/20 前提供」。",
+  "en": "Sent the pitch deck. They replied: “DD materials by 10/20.”",
+  "src": "desktop"
+ },
+ "オンライン面談 · 30 分": {
+  "zh": "线上会谈 · 30 分钟",
+  "en": "Online meeting · 30 min",
+  "src": "desktop"
+ },
+ "シリーズA の進め方。製造業の PoC 実績を聞かれた。次は数字を持って再面談。": {
+  "zh": "聊了 A 轮怎么推进，对方问到制造业的 PoC 成果。下次带着数据再谈。",
+  "en": "How to run the Series A. They asked about manufacturing PoC results. Next: meet again with numbers.",
+  "src": "desktop"
+ },
+ "第4回 中日创业交流会で名刺交換": {
+  "zh": "在 第4回 中日创业交流会 交换名片",
+  "en": "Swapped cards at 第4回 中日创业交流会",
+  "src": "desktop"
+ },
+ "同じテーブル（3 番）。SaaS の投資テーマについて話した。": {
+  "zh": "同在 3 号桌，聊了 SaaS 的投资方向。",
+  "en": "Same table (Table 3). Talked about SaaS investment themes.",
+  "src": "desktop"
+ },
+ "編集": {
+  "zh": "编辑",
+  "en": "Edit",
+  "src": "desktop"
+ },
+ "共有する項目": {
+  "zh": "共享内容",
+  "en": "What you share",
+  "src": "desktop"
+ },
+ "つながりを解除": {
+  "zh": "解除连接",
+  "en": "Disconnect",
+  "src": "desktop"
+ },
+ "削除": {
+  "zh": "删除",
+  "en": "Delete",
+  "src": "desktop"
+ },
+ "連絡先を編集": {
+  "zh": "编辑联系人",
+  "en": "Edit contact",
+  "src": "desktop"
+ },
+ "最終更新 11/20": {
+  "zh": "最后更新 11/20",
+  "en": "Last updated 11/20",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ · パートナー（VC） · 招待コードでつながった相手": {
+  "zh": "青葉ベンチャーズ · 合伙人（VC） · 通过邀请码建立联系",
+  "en": "青葉ベンチャーズ · Partner (VC) · connected via invite code",
+  "src": "desktop"
+ },
+ "あなたが変更したため、本人の更新は反映されません": {
+  "zh": "你改过这一项，对方的更新不再同步",
+  "en": "You changed this, so their updates no longer come in",
+  "src": "desktop"
+ },
+ "基本情報": {
+  "zh": "基本信息",
+  "en": "Basic info",
+  "src": "desktop"
+ },
+ "本人が入力した値です。変えた項目だけ右に「あなたが変更」": {
+  "zh": "这些是本人填写的值。你改过的项目右侧会标「你改过」",
+  "en": "These are their own entries. Fields you changed show “Changed by you”",
+  "src": "desktop"
+ },
+ "氏名": {
+  "zh": "姓名",
+  "en": "Name",
+  "src": "desktop"
+ },
+ "本人": {
+  "zh": "本人填写",
+  "en": "Self-reported",
+  "src": "desktop"
+ },
+ "会社": {
+  "zh": "公司",
+  "en": "Company",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ": {
+  "zh": "青葉ベンチャーズ",
+  "en": "青葉ベンチャーズ",
+  "src": "desktop"
+ },
+ "役職": {
+  "zh": "职位",
+  "en": "Title",
+  "src": "desktop"
+ },
+ "あなたが変更": {
+  "zh": "你改过",
+  "en": "Changed by you",
+  "src": "desktop"
+ },
+ "パートナー（投資担当）": {
+  "zh": "合伙人（负责投资）",
+  "en": "Partner (investments)",
+  "src": "desktop"
+ },
+ "本人の情報と違います（本人：パートナー）": {
+  "zh": "与本人信息不同（本人：合伙人）",
+  "en": "Differs from theirs (theirs: Partner)",
+  "src": "desktop"
+ },
+ "本人の値に戻す": {
+  "zh": "恢复为本人填写的",
+  "en": "Revert to theirs",
+  "src": "desktop"
+ },
+ "分類": {
+  "zh": "分类",
+  "en": "Category",
+  "src": "desktop"
+ },
+ "人脈の絞り込みと人脈分析に使います": {
+  "zh": "用于人脉筛选和人脉分析",
+  "en": "Used for filters and network analysis",
+  "src": "desktop"
+ },
+ "業界・役職層": {
+  "zh": "行业、职级",
+  "en": "Industry · seniority",
+  "src": "desktop"
+ },
+ "役職から推定": {
+  "zh": "根据职位推测",
+  "en": "Guessed from title",
+  "src": "desktop"
+ },
+ "投資・金融 · 経営層": {
+  "zh": "投资与金融 · 决策层",
+  "en": "Investment · Execs",
+  "src": "desktop"
+ },
+ "役職層は変更できます": {
+  "zh": "职级可以修改",
+  "en": "You can change the seniority",
+  "src": "desktop"
+ },
+ "段階": {
+  "zh": "阶段",
+  "en": "Stage",
+  "src": "desktop"
+ },
+ "関係構築": {
+  "zh": "建立关系",
+  "en": "Building relationship",
+  "src": "desktop"
+ },
+ "第4回 中日创业交流会（6/21）": {
+  "zh": "第4回 中日创业交流会（6/21）",
+  "en": "第4回 中日创业交流会（6/21）",
+  "src": "desktop"
+ },
+ "連絡先": {
+  "zh": "联系方式",
+  "en": "Contact info",
+  "src": "desktop"
+ },
+ "「連絡する」で使います": {
+  "zh": "用于「联系」",
+  "en": "Used by “Contact”",
+  "src": "desktop"
+ },
+ "タグ": {
+  "zh": "标签",
+  "en": "Tags",
+  "src": "desktop"
+ },
+ "シリーズA": {
+  "zh": "A 轮",
+  "en": "Series A",
+  "src": "desktop"
+ },
+ "交流会 6/21": {
+  "zh": "交流会 6/21",
+  "en": "Meetup 6/21",
+  "src": "desktop"
+ },
+ "追加": {
+  "zh": "添加",
+  "en": "Add",
+  "src": "desktop"
+ },
+ "この連絡先を削除": {
+  "zh": "删除这位联系人",
+  "en": "Delete this contact",
+  "src": "desktop"
+ },
+ "キャンセル": {
+  "zh": "取消",
+  "en": "Cancel",
+  "src": "desktop"
+ },
+ "保存": {
+  "zh": "保存",
+  "en": "Save",
+  "src": "desktop"
+ },
+ "会った・話したを、ひとことで残す": {
+  "zh": "见过、聊过，一句话记下",
+  "en": "Note who you met or talked to in a line",
+  "src": "desktop"
+ },
+ "方法": {
+  "zh": "方式",
+  "en": "Type",
+  "src": "desktop"
+ },
+ "対面": {
+  "zh": "面对面",
+  "en": "In person",
+  "src": "desktop"
+ },
+ "イベントで": {
+  "zh": "活动中",
+  "en": "At an event",
+  "src": "desktop"
+ },
+ "日付": {
+  "zh": "日期",
+  "en": "Date",
+  "src": "desktop"
+ },
+ "（今日）": {
+  "zh": "（今天）",
+  "en": "(today)",
+  "src": "desktop"
+ },
+ "話したこと": {
+  "zh": "聊到了",
+  "en": "Talked about",
+  "src": "desktop"
+ },
+ "相手": {
+  "zh": "对方",
+  "en": "Them: ",
+  "src": "desktop"
+ },
+ "提供できること": {
+  "zh": "我能提供",
+  "en": "I can offer",
+  "src": "desktop"
+ },
+ "シード〜シリーズA の資金調達": {
+  "zh": "种子轮到 A 轮融资",
+  "en": "Seed to Series A fundraising",
+  "src": "desktop"
+ },
+ "SaaS の事業計画レビュー": {
+  "zh": "SaaS 商业计划评审",
+  "en": "SaaS business plan reviews",
+  "src": "desktop"
+ },
+ "探していること": {
+  "zh": "在寻找",
+  "en": "Looking for",
+  "src": "desktop"
+ },
+ "製造業 × SaaS": {
+  "zh": "製造業 × SaaS",
+  "en": "製造業 × SaaS",
+  "src": "desktop"
+ },
+ "自分": {
+  "zh": "自己",
+  "en": "You: ",
+  "src": "desktop"
+ },
+ "製造業の PoC 先": {
+  "zh": "制造业 PoC 合作方",
+  "en": "Manufacturing PoC partners",
+  "src": "desktop"
+ },
+ "工場 DX の導入支援": {
+  "zh": "工厂 DX 落地支持",
+  "en": "Factory DX rollout",
+  "src": "desktop"
+ },
+ "投資家の紹介": {
+  "zh": "投资人介绍",
+  "en": "Investor intros",
+  "src": "desktop"
+ },
+ "話したい話題": {
+  "zh": "想聊的话题",
+  "en": "Topics to discuss",
+  "src": "desktop"
+ },
+ "資金調達": {
+  "zh": "融资",
+  "en": "Fundraising",
+  "src": "desktop"
+ },
+ "海外展開": {
+  "zh": "出海",
+  "en": "Going global",
+  "src": "desktop"
+ },
+ "採用": {
+  "zh": "招聘",
+  "en": "Hiring",
+  "src": "desktop"
+ },
+ "補助金": {
+  "zh": "补贴",
+  "en": "Grants",
+  "src": "desktop"
+ },
+ "補足": {
+  "zh": "补充",
+  "en": "Details",
+  "src": "desktop"
+ },
+ "次は数字を持って再面談。12 月前半で調整。": {
+  "zh": "下次带数据再会谈，安排在 12 月上旬。",
+  "en": "Meet again with numbers. Aim for early December.",
+  "src": "desktop"
+ },
+ "記録される内容：": {
+  "zh": "会记为：",
+  "en": "Saved as: ",
+  "src": "desktop"
+ },
+ "· 話したこと：シード〜シリーズA の資金調達、製造業の PoC 先　次は数字を持って再面談。12 月前半で調整。": {
+  "zh": "· 聊到：种子轮到 A 轮融资、制造业 PoC 合作方　下次带数据再会谈，安排在 12 月上旬。",
+  "en": "· Talked about: seed to Series A fundraising, manufacturing PoC partners. Meet again with numbers. Aim for early December.",
+  "src": "desktop"
+ },
+ "相手を変える": {
+  "zh": "换人",
+  "en": "Change person",
+  "src": "desktop"
+ },
+ "どのイベント（選ばなくても可）": {
+  "zh": "哪场活动（可不选）",
+  "en": "Which event (optional)",
+  "src": "desktop"
+ },
+ "第3回 中日创业交流会": {
+  "zh": "第3回 中日创业交流会",
+  "en": "第3回 中日创业交流会",
+  "src": "desktop"
+ },
+ "話した内容": {
+  "zh": "聊了什么",
+  "en": "What you talked about",
+  "src": "desktop"
+ },
+ "工場の検査工程を自動化したいと話していた。資料を送る約束。": {
+  "zh": "说想把工厂的检测工序自动化，约好发资料。",
+  "en": "Wants to automate factory inspection. Promised to send materials.",
+  "src": "desktop"
+ },
+ "· 第3回 中日创业交流会　工場の検査工程を自動化したいと話していた。資料を送る約束。": {
+  "zh": "· 第3回 中日创业交流会　说想把工厂的检测工序自动化，约好发资料。",
+  "en": "· 第3回 中日创业交流会. Wants to automate factory inspection. Promised to send materials.",
+  "src": "desktop"
+ },
+ "相手の Orbit 受信箱に届きます": {
+  "zh": "发送后对方在 Orbit 收件箱里看到",
+  "en": "Arrives in their Orbit inbox",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ · Orbit を利用中": {
+  "zh": "青葉ベンチャーズ · 正在使用 Orbit",
+  "en": "青葉ベンチャーズ · on Orbit",
+  "src": "desktop"
+ },
+ "メッセージ": {
+  "zh": "消息",
+  "en": "Messages",
+  "src": "desktop"
+ },
+ "候補の時間 · 30分 · オンライン": {
+  "zh": "候选时间 · 30 分钟 · 线上",
+  "en": "Proposed times · 30 min · Online",
+  "src": "desktop"
+ },
+ "修正": {
+  "zh": "修改",
+  "en": "Edit",
+  "src": "desktop"
+ },
+ "外す": {
+  "zh": "移除",
+  "en": "Remove",
+  "src": "desktop"
+ },
+ "相手が時間を選ぶと確定し、双方のカレンダーに入ります": {
+  "zh": "对方选一个时间就确定，自动写进双方日历",
+  "en": "Once they pick a time, it goes on both calendars",
+  "src": "desktop"
+ },
+ "送信": {
+  "zh": "发送",
+  "en": "Send",
+  "src": "desktop"
+ },
+ "候補の時間を選ぶ · 最大 5 件": {
+  "zh": "选择候选时间 · 最多 5 个",
+  "en": "Pick times · up to 5",
+  "src": "desktop"
+ },
+ "あなたの空き時間：月〜金 9:00–18:00 · 4時間前まで": {
+  "zh": "你的可约时间：周一至周五 9:00–18:00 · 至少提前 4 小时",
+  "en": "Free: Mon–Fri 9–18 · 4 hrs notice",
+  "src": "claude-390"
+ },
+ "青葉ベンチャーズ · メッセージに候補として入ります": {
+  "zh": "青葉ベンチャーズ · 会作为候选写进消息",
+  "en": "青葉ベンチャーズ · added to your message as options",
+  "src": "desktop"
+ },
+ "所要時間": {
+  "zh": "时长",
+  "en": "Duration",
+  "src": "desktop"
+ },
+ "30分": {
+  "zh": "30 分钟",
+  "en": "30 min",
+  "src": "desktop"
+ },
+ "45分": {
+  "zh": "45 分钟",
+  "en": "45 min",
+  "src": "desktop"
+ },
+ "60分": {
+  "zh": "60 分钟",
+  "en": "60 min",
+  "src": "desktop"
+ },
+ "形式": {
+  "zh": "形式",
+  "en": "Format",
+  "src": "desktop"
+ },
+ "オンライン": {
+  "zh": "线上",
+  "en": "Online",
+  "src": "desktop"
+ },
+ "日": {
+  "zh": "日",
+  "en": "日",
+  "src": "desktop"
+ },
+ "月": {
+  "zh": "周一",
+  "en": "Mon",
+  "src": "desktop"
+ },
+ "火": {
+  "zh": "周二",
+  "en": "Tue",
+  "src": "desktop"
+ },
+ "水": {
+  "zh": "周三",
+  "en": "Wed",
+  "src": "desktop"
+ },
+ "木": {
+  "zh": "木",
+  "en": "木",
+  "src": "desktop"
+ },
+ "金": {
+  "zh": "金",
+  "en": "金",
+  "src": "desktop"
+ },
+ "土": {
+  "zh": "六",
+  "en": "Sat",
+  "src": "desktop"
+ },
+ "空き時間から直近 3 件を選んであります": {
+  "zh": "已按可约时间预选最近 3 个空档",
+  "en": "The next 3 open times are already picked",
+  "src": "desktop"
+ },
+ "3 件を挿入": {
+  "zh": "插入 3 个时间",
+  "en": "Insert 3 times",
+  "src": "desktop"
+ },
+ "北辰製作所 · 名刺の連絡先": {
+  "zh": "北辰製作所 · 名片上的联系方式",
+  "en": "北辰製作所 · contact from card",
+  "src": "desktop"
+ },
+ "メールの下書き": {
+  "zh": "邮件草稿",
+  "en": "Email draft",
+  "src": "desktop"
+ },
+ "宛先": {
+  "zh": "收件人",
+  "en": "To",
+  "src": "desktop"
+ },
+ "· 名刺のアドレス": {
+  "zh": "· 名片上的地址",
+  "en": "· address from card",
+  "src": "desktop"
+ },
+ "件名": {
+  "zh": "主题",
+  "en": "Subject",
+  "src": "desktop"
+ },
+ "先日の交流会のお礼と、検査工程の自動化について": {
+  "zh": "感谢日前的交流会，并聊聊检测工序自动化",
+  "en": "Thanks for the meetup, and inspection automation",
+  "src": "desktop"
+ },
+ "本文": {
+  "zh": "正文",
+  "en": "Body",
+  "src": "desktop"
+ },
+ "時間を選び直す": {
+  "zh": "重新选时间",
+  "en": "Pick times again",
+  "src": "desktop"
+ },
+ "コピー": {
+  "zh": "复制",
+  "en": "Copy",
+  "src": "desktop"
+ },
+ "メールアプリで開く": {
+  "zh": "用邮件应用打开",
+  "en": "Open in mail app",
+  "src": "desktop"
+ },
+ "相手に見せる情報": {
+  "zh": "给对方看的信息",
+  "en": "What they can see",
+  "src": "desktop"
+ },
+ "オンにした項目だけが届きます": {
+  "zh": "只会发送你打开的项目",
+  "en": "Only what you turn on is shared",
+  "src": "desktop"
+ },
+ "招待コードでつながった相手 · 6/21": {
+  "zh": "通过邀请码建立联系 · 6/21",
+  "en": "Connected via invite code · 6/21",
+  "src": "desktop"
+ },
+ "名前": {
+  "zh": "名字",
+  "en": "Name",
+  "src": "desktop"
+ },
+ "常に共有": {
+  "zh": "始终共享",
+  "en": "Always shared",
+  "src": "desktop"
+ },
+ "会社・役職": {
+  "zh": "公司与职位",
+  "en": "Company",
+  "src": "claude-390"
+ },
+ "力になれること": {
+  "zh": "能提供",
+  "en": "Can help with",
+  "src": "desktop"
+ },
+ "求めていること": {
+  "zh": "在寻找",
+  "en": "Looking for",
+  "src": "desktop"
+ },
+ "あとから項目の変更やつながりの解除ができます。": {
+  "zh": "之后可以更改项目或解除联系。",
+  "en": "You can change what you share or disconnect later.",
+  "src": "desktop"
+ },
+ "つながりを解除しますか？": {
+  "zh": "要解除连接吗？",
+  "en": "Disconnect?",
+  "src": "desktop"
+ },
+ "やりとり 3件": {
+  "zh": "往来记录 3 条",
+  "en": "3 interactions",
+  "src": "desktop"
+ },
+ "相手の人脈からも、あなたが外れます（通知はしません）": {
+  "zh": "你也会从对方的人脉里移除（不会通知）",
+  "en": "You leave their network too (no notification)",
+  "src": "desktop"
+ },
+ "本人入力の情報は今後更新されません": {
+  "zh": "本人填写的信息之后不再更新",
+  "en": "Their details stop updating",
+  "src": "desktop"
+ },
+ "あなたのメモとやりとりの記録は残せます": {
+  "zh": "你的笔记和往来记录可以保留",
+  "en": "Your notes and interactions can stay",
+  "src": "desktop"
+ },
+ "名前と会社だけの連絡先として残す": {
+  "zh": "保留为只有姓名和公司的联系人",
+  "en": "Keep as a contact with just name and company",
+  "src": "desktop"
+ },
+ "つながりを解除する": {
+  "zh": "解除连接",
+  "en": "Disconnect",
+  "src": "desktop"
+ },
+ "この連絡先を削除しますか？": {
+  "zh": "要删除这位联系人吗？",
+  "en": "Delete this contact?",
+  "src": "desktop"
+ },
+ "やりとり 3件・メモ 1件は消えません。削除したあとも「元に戻す」で取り消せます。": {
+  "zh": "3 条往来记录和 1 条笔记不会消失。删除后也可以用「撤销」恢复。",
+  "en": "The 3 interactions and 1 note stay. You can still undo after deleting.",
+  "src": "desktop"
+ },
+ "削除する": {
+  "zh": "删除",
+  "en": "Delete",
+  "src": "desktop"
+ },
+ "今月": {
+  "zh": "本月",
+  "en": "This month",
+  "src": "desktop"
+ },
+ "12月": {
+  "zh": "12月",
+  "en": "Dec",
+  "src": "desktop"
+ },
+ "「製造業の販路を探している」と話していた": {
+  "zh": "说过「在找制造业的销售渠道」",
+  "en": "Said they're “looking for sales channels in manufacturing”",
+  "src": "desktop"
+ },
+ "3日前": {
+  "zh": "3 天前",
+  "en": "3 days ago",
+  "src": "desktop"
+ },
+ "東都キャピタル · アソシエイト": {
+  "zh": "東都キャピタル · 投资经理",
+  "en": "東都キャピタル · Associate",
+  "src": "desktop"
+ },
+ "DD 資料の最新版を送ると伝えた": {
+  "zh": "说过会发最新版 DD 资料",
+  "en": "Promised DD deck",
+  "src": "claude-390"
+ },
+ "松井 遥": {
+  "zh": "松井 遥",
+  "en": "松井 遥",
+  "src": "desktop"
+ },
+ "ソラノテ · 代表": {
+  "zh": "ソラノテ · 负责人",
+  "en": "ソラノテ · CEO",
+  "src": "desktop"
+ },
+ "北辰製作所": {
+  "zh": "北辰製作所",
+  "en": "北辰製作所",
+  "src": "desktop"
+ },
+ "役職と「求めていること」が未入力": {
+  "zh": "职位和「在寻找」还没填",
+  "en": "Title and “Looking for” are empty",
+  "src": "desktop"
+ },
+ "高橋 美咲さんを削除しました": {
+  "zh": "已删除 高橋 美咲",
+  "en": "Deleted 高橋 美咲",
+  "src": "desktop"
+ },
+ "元に戻す": {
+  "zh": "撤销",
+  "en": "Undo",
+  "src": "desktop"
+ },
+ "全員": {
+  "zh": "全部以",
+  "en": "All come in at",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ · VC": {
+  "zh": "青葉ベンチャーズ · VC",
+  "en": "青葉ベンチャーズ · VC",
+  "src": "desktop"
+ },
+ "共通の知人が 3 人": {
+  "zh": "有 3 位共同认识的人",
+  "en": "3 mutual contacts",
+  "src": "desktop"
+ },
+ "販路を探していると話していた": {
+  "zh": "说过在找销售渠道",
+  "en": "Seeking sales channels",
+  "src": "claude-390"
+ },
+ "絞り込み": {
+  "zh": "筛选",
+  "en": "Filters",
+  "src": "desktop"
+ },
+ "同じ項目内は「または」、項目どうしは「かつ」": {
+  "zh": "同一项内为「或」，不同项之间为「且」",
+  "en": "Within a group: any. Across groups: all.",
+  "src": "desktop"
+ },
+ "表示": {
+  "zh": "显示",
+  "en": "Show",
+  "src": "desktop"
+ },
+ "すべて": {
+  "zh": "全部",
+  "en": "All",
+  "src": "desktop"
+ },
+ "目標に関係": {
+  "zh": "与目标相关",
+  "en": "Goal-related",
+  "src": "desktop"
+ },
+ "要フォロー": {
+  "zh": "需要跟进",
+  "en": "Needs follow-up",
+  "src": "desktop"
+ },
+ "関係": {
+  "zh": "关系",
+  "en": "Relationship",
+  "src": "desktop"
+ },
+ "該当": {
+  "zh": "符合",
+  "en": "Matches",
+  "src": "desktop"
+ },
+ "人 / 286": {
+  "zh": "人 / 286",
+  "en": "/ 286",
+  "src": "desktop"
+ },
+ "クリア": {
+  "zh": "清除",
+  "en": "Clear",
+  "src": "desktop"
+ },
+ "41人を表示": {
+  "zh": "显示 41 人",
+  "en": "Show 41",
+  "src": "desktop"
+ },
+ "条件に合う人はいません": {
+  "zh": "没有符合条件的人",
+  "en": "No one matches",
+  "src": "desktop"
+ },
+ "絞り込みや検索の条件を変えてみてください。": {
+  "zh": "试试改变筛选或搜索条件。",
+  "en": "Try changing the filter or search.",
+  "src": "desktop"
+ },
+ "業界：投資・金融 / 製造業": {
+  "zh": "行业：投资与金融 / 制造业",
+  "en": "Industry: Investment / Manufacturing",
+  "src": "desktop"
+ },
+ "名刺をスキャン": {
+  "zh": "扫描名片",
+  "en": "Scan cards",
+  "src": "desktop"
+ },
+ "撮るだけで会社・役職・連絡先を読み取り。まとめて最大 100枚": {
+  "zh": "拍下即可读取公司、职位和联系方式，一次最多 100 张",
+  "en": "Photos are read for company, title and contact details · up to 100 at once",
+  "src": "desktop"
+ },
+ "前回の読み取りが続いています": {
+  "zh": "上一批读取还在进行",
+  "en": "Your last batch is still being read",
+  "src": "desktop"
+ },
+ "開く": {
+  "zh": "打开",
+  "en": "Open",
+  "src": "desktop"
+ },
+ "JPG · PNG · HEIC · 一度に最大 100枚 · 表と裏はペアにできます": {
+  "zh": "JPG · PNG · HEIC · 一次最多 100 张 · 正反面可以配对",
+  "en": "JPG · PNG · HEIC · up to 100 at once · fronts and backs can be paired",
+  "src": "desktop"
+ },
+ "ファイルを選ぶ": {
+  "zh": "选择文件",
+  "en": "Choose a file",
+  "src": "desktop"
+ },
+ "明るく、反射なしで": {
+  "zh": "光线充足、避免反光",
+  "en": "Bright, without glare",
+  "src": "desktop"
+ },
+ "スマホで撮った写真で十分です": {
+  "zh": "手机拍的照片就够了",
+  "en": "A phone photo is enough",
+  "src": "desktop"
+ },
+ "1枚に 1名刺": {
+  "zh": "一张照片一张名片",
+  "en": "One card per photo",
+  "src": "desktop"
+ },
+ "四隅が写るように撮ります": {
+  "zh": "拍到名片的四个角",
+  "en": "Keep all four corners in the frame",
+  "src": "desktop"
+ },
+ "裏は任意": {
+  "zh": "反面可选",
+  "en": "The back is optional",
+  "src": "desktop"
+ },
+ "裏の写真は「前の名刺の裏にする」でペアに": {
+  "zh": "反面照片用「设为上一张的反面」配对",
+  "en": "Pair a back with “Back of previous card”",
+  "src": "desktop"
+ },
+ "撮ったあと": {
+  "zh": "拍完之后",
+  "en": "After you upload",
+  "src": "desktop"
+ },
+ "読み取り": {
+  "zh": "已读取",
+  "en": "Imported",
+  "src": "desktop"
+ },
+ "読み終わるとそのまま人脈に入ります": {
+  "zh": "读完直接加入人脉",
+  "en": "Goes straight into your network once read",
+  "src": "desktop"
+ },
+ "例外だけ確認": {
+  "zh": "只确认例外",
+  "en": "Check exceptions",
+  "src": "desktop"
+ },
+ "確認が要るのは、重複と推測ありだけです": {
+  "zh": "只有重复和含推测的需要确认",
+  "en": "Only duplicates and guesses need a check",
+  "src": "desktop"
+ },
+ "全員 人脈へ": {
+  "zh": "全部进人脉",
+  "en": "All go to your network",
+  "src": "desktop"
+ },
+ "会った場所を付けて追加します": {
+  "zh": "标上认识的场合后加入",
+  "en": "Added with where you met",
+  "src": "desktop"
+ },
+ "手入力": {
+  "zh": "手动输入",
+  "en": "Type it in",
+  "src": "desktop"
+ },
+ "名前だけでも追加できます": {
+  "zh": "只有名字也能添加",
+  "en": "A name is enough",
+  "src": "desktop"
+ },
+ "CSV ファイル": {
+  "zh": "CSV 文件",
+  "en": "CSV file",
+  "src": "desktop"
+ },
+ "Eight や表計算ソフトから": {
+  "zh": "来自 Eight 或表格软件",
+  "en": "From Eight or a spreadsheet",
+  "src": "desktop"
+ },
+ "イベントから": {
+  "zh": "从活动添加",
+  "en": "From an event",
+  "src": "desktop"
+ },
+ "イベントで名刺を交換した人": {
+  "zh": "在活动中交换过名片的人",
+  "en": "People you swapped cards with at an event",
+  "src": "desktop"
+ },
+ "どの方法でも、最後は同じ「まとめて確認」で例外だけを見ます": {
+  "zh": "无论哪种方式，最后都在同一个「统一确认」里只看例外",
+  "en": "Every way ends in the same “Review” step, where you only check exceptions",
+  "src": "desktop"
+ },
+ "名刺をまとめて追加": {
+  "zh": "批量添加名片",
+  "en": "Add cards in bulk",
+  "src": "desktop"
+ },
+ "まだ読み取っていません": {
+  "zh": "还没开始读取",
+  "en": "Not read yet",
+  "src": "desktop"
+ },
+ "読み取りの前に": {
+  "zh": "读取之前",
+  "en": "Before reading",
+  "src": "desktop"
+ },
+ "表と裏の組み合わせを確かめてください": {
+  "zh": "请检查正反面的配对",
+  "en": "Check that fronts and backs are paired",
+  "src": "desktop"
+ },
+ "各名刺の下のボタンで付け外しできます": {
+  "zh": "用每张名片下方的按钮配对或取消",
+  "en": "Use the buttons under each card to pair or unpair",
+  "src": "desktop"
+ },
+ "表＋裏": {
+  "zh": "正面＋反面",
+  "en": "Front + back",
+  "src": "desktop"
+ },
+ "表のみ": {
+  "zh": "仅正面",
+  "en": "Front only",
+  "src": "desktop"
+ },
+ "一格 = 一人": {
+  "zh": "一格 = 一人",
+  "en": "一格 = 一人",
+  "src": "desktop"
+ },
+ "表": {
+  "zh": "正面",
+  "en": "Front",
+  "src": "desktop"
+ },
+ "裏": {
+  "zh": "反面",
+  "en": "Back",
+  "src": "desktop"
+ },
+ "裏を外す": {
+  "zh": "取消反面",
+  "en": "Unpair back",
+  "src": "desktop"
+ },
+ "前の名刺の裏にする": {
+  "zh": "设为上一张的反面",
+  "en": "Back of previous card",
+  "src": "desktop"
+ },
+ "さらに追加": {
+  "zh": "继续添加",
+  "en": "Add more",
+  "src": "desktop"
+ },
+ "うまく読み取るコツ": {
+  "zh": "读得更准的诀窍",
+  "en": "Tips for a good read",
+  "src": "desktop"
+ },
+ "表と裏": {
+  "zh": "正面与反面",
+  "en": "Front and back",
+  "src": "desktop"
+ },
+ "裏の写真は「前の名刺の裏にする」でペアにします。「裏を外す」で戻せます": {
+  "zh": "反面照片用「设为上一张的反面」配对，「取消反面」可以撤回",
+  "en": "Pair a back with “Back of previous card”; “Unpair back” undoes it",
+  "src": "desktop"
+ },
+ "1枚の写真には名刺を 1枚だけ写してください。四隅が写るときれいに読めます": {
+  "zh": "每张照片只拍一张名片，拍到四个角读得更准",
+  "en": "Keep one card per photo, with all four corners in view",
+  "src": "desktop"
+ },
+ "向き": {
+  "zh": "方向",
+  "en": "Orientation",
+  "src": "desktop"
+ },
+ "横向き・逆さまでも自動で補正します": {
+  "zh": "横着或倒着拍也会自动校正",
+  "en": "Sideways or upside-down photos are turned automatically",
+  "src": "desktop"
+ },
+ "閉じても読み取りは続きます": {
+  "zh": "关掉也会继续读取",
+  "en": "Reading continues if you close",
+  "src": "desktop"
+ },
+ "読み取りを開始（24枚）": {
+  "zh": "开始读取（24 张）",
+  "en": "Start reading (24)",
+  "src": "desktop"
+ },
+ "名刺の読み取り": {
+  "zh": "名片识别",
+  "en": "Reading cards",
+  "src": "desktop"
+ },
+ "読み取り中": {
+  "zh": "读取中",
+  "en": "Reading",
+  "src": "desktop"
+ },
+ "読み取り済み": {
+  "zh": "已读取",
+  "en": "Read",
+  "src": "desktop"
+ },
+ "/ 48枚": {
+  "zh": "/ 48 张",
+  "en": "/ 48",
+  "src": "desktop"
+ },
+ "確認が必要": {
+  "zh": "需要确认",
+  "en": "Review",
+  "src": "claude-390"
+ },
+ "枚": {
+  "zh": "张",
+  "en": " cards",
+  "src": "desktop"
+ },
+ "順番待ち": {
+  "zh": "排队中",
+  "en": "Waiting",
+  "src": "desktop"
+ },
+ "終わるまで": {
+  "zh": "剩余时间",
+  "en": "Time left",
+  "src": "desktop"
+ },
+ "約 5": {
+  "zh": "约 5",
+  "en": "About 5",
+  "src": "desktop"
+ },
+ "分": {
+  "zh": "分钟",
+  "en": "min",
+  "src": "desktop"
+ },
+ "1枚ずつの状態": {
+  "zh": "每张的状态",
+  "en": "Card by card",
+  "src": "desktop"
+ },
+ "左上から読み取り順": {
+  "zh": "从左上起按读取顺序",
+  "en": "In reading order from top left",
+  "src": "desktop"
+ },
+ "追加済み": {
+  "zh": "已加入",
+  "en": "Added",
+  "src": "desktop"
+ },
+ "ハルモニア・ホールディングス · 事業開発部 部長": {
+  "zh": "ハルモニア・ホールディングス · 业务拓展部部长",
+  "en": "ハルモニア・ホールディングス · Head of BizDev",
+  "src": "desktop"
+ },
+ "重複": {
+  "zh": "重复",
+  "en": "Duplicate",
+  "src": "desktop"
+ },
+ "確認": {
+  "zh": "确认",
+  "en": "Check",
+  "src": "desktop"
+ },
+ "推測あり": {
+  "zh": "有推测",
+  "en": "Has guesses",
+  "src": "desktop"
+ },
+ "4枚目を読み取り中": {
+  "zh": "正在读取第 4 张",
+  "en": "Reading card 4",
+  "src": "desktop"
+ },
+ "名前・会社を読んでいます…": {
+  "zh": "正在读取姓名和公司…",
+  "en": "Reading…",
+  "src": "claude-390"
+ },
+ "5枚目": {
+  "zh": "第 5 张",
+  "en": "Card 5",
+  "src": "desktop"
+ },
+ "アップロード済み · 順番待ち": {
+  "zh": "已上传 · 排队中",
+  "en": "Uploaded · waiting",
+  "src": "desktop"
+ },
+ "6枚目": {
+  "zh": "第 6 张",
+  "en": "Card 6",
+  "src": "desktop"
+ },
+ "7枚目": {
+  "zh": "第 7 张",
+  "en": "Card 7",
+  "src": "desktop"
+ },
+ "8枚目": {
+  "zh": "第 8 张",
+  "en": "Card 8",
+  "src": "desktop"
+ },
+ "終わると受信箱に届きます。": {
+  "zh": "完成后会通知到收件箱。",
+  "en": "You'll get a note in your Inbox when it's done.",
+  "src": "desktop"
+ },
+ "名刺を確認": {
+  "zh": "确认名片",
+  "en": "Check your cards",
+  "src": "desktop"
+ },
+ "確認中": {
+  "zh": "确认中",
+  "en": "Checking",
+  "src": "desktop"
+ },
+ "名刺": {
+  "zh": "名片",
+  "en": "Cards",
+  "src": "desktop"
+ },
+ "そのまま追加": {
+  "zh": "直接加入",
+  "en": "Added as is",
+  "src": "desktop"
+ },
+ "確認済み": {
+  "zh": "已确认",
+  "en": "Confirmed",
+  "src": "desktop"
+ },
+ "/ 8枚": {
+  "zh": "/ 8 张",
+  "en": "/ 8",
+  "src": "desktop"
+ },
+ "伊藤 直子 · 重複の可能性": {
+  "zh": "伊藤 直子 · 可能重复",
+  "en": "伊藤 直子 · possible duplicate",
+  "src": "desktop"
+ },
+ "1枚目": {
+  "zh": "第 1 张",
+  "en": "Card 1",
+  "src": "desktop"
+ },
+ "写真と見比べて、必要なら直してください": {
+  "zh": "对照照片看一下，需要的话直接改",
+  "en": "Compare with the photo and fix anything that is off",
+  "src": "desktop"
+ },
+ "人脈にすでにいるかもしれません": {
+  "zh": "人脉里可能已有这个人",
+  "en": "This person may already be in your network",
+  "src": "desktop"
+ },
+ "メールが一致": {
+  "zh": "邮箱一致",
+  "en": "Same email",
+  "src": "desktop"
+ },
+ "人脈にいる人": {
+  "zh": "人脉里已有",
+  "en": "In your network",
+  "src": "desktop"
+ },
+ "この名刺": {
+  "zh": "这张名片",
+  "en": "This card",
+  "src": "desktop"
+ },
+ "ハルモニア": {
+  "zh": "ハルモニア",
+  "en": "ハルモニア",
+  "src": "desktop"
+ },
+ "ハルモニア・ホールディングス": {
+  "zh": "ハルモニア・ホールディングス",
+  "en": "ハルモニア・ホールディングス",
+  "src": "desktop"
+ },
+ "会社名の表記": {
+  "zh": "公司名写法",
+  "en": "Company spelling",
+  "src": "desktop"
+ },
+ "事業開発": {
+  "zh": "业务拓展",
+  "en": "Business development",
+  "src": "desktop"
+ },
+ "事業開発部 部長": {
+  "zh": "业务拓展部部长",
+  "en": "Head of BizDev",
+  "src": "desktop"
+ },
+ "同じ人": {
+  "zh": "是同一个人",
+  "en": "Same person",
+  "src": "desktop"
+ },
+ "空いている項目を名刺で補います。違う内容はメモに残し、元の情報は変えません": {
+  "zh": "空着的字段用名片补上，不一样的内容记到备注里，原有信息不变",
+  "en": "Empty fields are filled from the card; anything different goes into notes. Nothing is overwritten",
+  "src": "desktop"
+ },
+ "別の人": {
+  "zh": "不是同一个人",
+  "en": "Someone else",
+  "src": "desktop"
+ },
+ "新しい人として追加します": {
+  "zh": "另外新建一个联系人",
+  "en": "Add them as a new person",
+  "src": "desktop"
+ },
+ "読み取った内容を見る・直す": {
+  "zh": "查看 / 修改读到的全部信息",
+  "en": "See or fix what was read",
+  "src": "desktop"
+ },
+ "この名刺は追加しない": {
+  "zh": "不要这张",
+  "en": "Leave this card out",
+  "src": "desktop"
+ },
+ "上から順に": {
+  "zh": "从上往下",
+  "en": "Top to bottom",
+  "src": "desktop"
+ },
+ "要確認": {
+  "zh": "待确认",
+  "en": "Check",
+  "src": "desktop"
+ },
+ "会社名の後半が欠けているかも": {
+  "zh": "公司名后半部分可能缺失",
+  "en": "Company name may be cut",
+  "src": "claude-390"
+ },
+ "名前なし": {
+  "zh": "未识别姓名",
+  "en": "No name",
+  "src": "desktop"
+ },
+ "名前が読み取れませんでした": {
+  "zh": "没能读出姓名",
+  "en": "No name found",
+  "src": "desktop"
+ },
+ "表と裏で内容が違います": {
+  "zh": "正反面内容不一致",
+  "en": "The two sides differ",
+  "src": "desktop"
+ },
+ "加藤 健太": {
+  "zh": "加藤 健太",
+  "en": "加藤 健太",
+  "src": "desktop"
+ },
+ "名前と会社が一致": {
+  "zh": "姓名和公司一致",
+  "en": "Name & company",
+  "src": "desktop"
+ },
+ "林 翔太": {
+  "zh": "林 翔太",
+  "en": "林 翔太",
+  "src": "desktop"
+ },
+ "メールの形式が違うかも": {
+  "zh": "邮箱格式可能不对",
+  "en": "Email format may be off",
+  "src": "desktop"
+ },
+ "読み取れず": {
+  "zh": "未识别到",
+  "en": "Unreadable",
+  "src": "desktop"
+ },
+ "画像を読み取れませんでした": {
+  "zh": "无法读取这张图片",
+  "en": "The image could not be read",
+  "src": "desktop"
+ },
+ "王 明": {
+  "zh": "王 明",
+  "en": "王 明",
+  "src": "desktop"
+ },
+ "業界を選んでください": {
+  "zh": "请选择行业",
+  "en": "Pick an industry",
+  "src": "desktop"
+ },
+ "そのまま追加済み": {
+  "zh": "已直接加入",
+  "en": "Already added",
+  "src": "desktop"
+ },
+ "人脈で見る": {
+  "zh": "在人脉中查看",
+  "en": "View in network",
+  "src": "desktop"
+ },
+ "途中でやめても、残りはあとで続けられます": {
+  "zh": "中途停下，剩下的可以之后继续",
+  "en": "Stop anytime and finish the rest later",
+  "src": "desktop"
+ },
+ "ここまでにする": {
+  "zh": "先到这里",
+  "en": "Stop here",
+  "src": "desktop"
+ },
+ "伊藤 直子 に統合して次へ": {
+  "zh": "合并到 伊藤 直子 并继续",
+  "en": "Merge into 伊藤 直子 and continue",
+  "src": "desktop"
+ },
+ "名刺 48枚 · 11/29": {
+  "zh": "名片 48 张 · 11/29",
+  "en": "48 cards · 11/29",
+  "src": "desktop"
+ },
+ "完了": {
+  "zh": "完成",
+  "en": "Done",
+  "src": "desktop"
+ },
+ "新しく追加": {
+  "zh": "新添加",
+  "en": "New",
+  "src": "desktop"
+ },
+ "既存と統合": {
+  "zh": "与已有合并",
+  "en": "Merged",
+  "src": "desktop"
+ },
+ "取り込み後の濃さ": {
+  "zh": "导入后的信息完整度",
+  "en": "How much you know after",
+  "src": "desktop"
+ },
+ "関係まで": {
+  "zh": "了解关系",
+  "en": "Relationship",
+  "src": "desktop"
+ },
+ "名刺レベル": {
+  "zh": "名片程度",
+  "en": "Card level",
+  "src": "desktop"
+ },
+ "身元だけ": {
+  "zh": "只有身份",
+  "en": "Identity only",
+  "src": "desktop"
+ },
+ "会った場所「第4回 中日创业交流会（6/21）」を全員に付けました · 情報が少ない人は「あとで補完」で少しずつ": {
+  "zh": "已给所有人标上认识的场合「第4回 中日创业交流会（6/21）」 · 信息少的人可以用「稍后补全」慢慢补",
+  "en": "Tagged everyone with where you met: “第4回 中日创业交流会 (6/21)” · fill in sparse people bit by bit with “Fill in later”",
+  "src": "desktop"
+ },
+ "次にやるといいこと": {
+  "zh": "接下来可以做的事",
+  "en": "What to do next",
+  "src": "desktop"
+ },
+ "プランに関係しそうな人 · 6人": {
+  "zh": "可能与计划相关的人 · 6 人",
+  "en": "May relate to your plan · 6",
+  "src": "desktop"
+ },
+ "プランで候補を確認できます": {
+  "zh": "可以在计划里确认候选",
+  "en": "Check the candidates in your plan",
+  "src": "desktop"
+ },
+ "読み取れなかった名刺": {
+  "zh": "没能读取的名片",
+  "en": "Cards that could not be read",
+  "src": "desktop"
+ },
+ "撮り直す / 手入力で補う": {
+  "zh": "重新拍 / 手动补全",
+  "en": "Retake / type it in",
+  "src": "desktop"
+ },
+ "撮り直す": {
+  "zh": "重新拍",
+  "en": "Retake",
+  "src": "desktop"
+ },
+ "続けて撮る": {
+  "zh": "继续拍",
+  "en": "Scan more",
+  "src": "desktop"
+ },
+ "この読み取りは期限切れです": {
+  "zh": "这次读取已过期",
+  "en": "This batch has expired",
+  "src": "desktop"
+ },
+ "人脈に入った人はそのまま残っています。もう一度スキャンすると、新しい読み取りになります。": {
+  "zh": "已加入人脉的人都还在。再扫描一次会开始新的读取。",
+  "en": "People already added stay in your network. Scanning again starts a new batch.",
+  "src": "desktop"
+ },
+ "手入力で追加": {
+  "zh": "手动添加",
+  "en": "Add manually",
+  "src": "desktop"
+ },
+ "名前だけで保存できます": {
+  "zh": "只填名字也能保存",
+  "en": "A name is enough to save",
+  "src": "desktop"
+ },
+ "メールの署名を貼り付けると、項目に分けます": {
+  "zh": "粘贴邮件签名，会自动拆成各个字段",
+  "en": "Paste an email signature to split it into fields",
+  "src": "desktop"
+ },
+ "署名やテキストを貼り付け": {
+  "zh": "粘贴签名或文字",
+  "en": "Paste a signature or text",
+  "src": "desktop"
+ },
+ "会社を入れると、同じ会社の人がわかります": {
+  "zh": "填上公司，就能看到同公司的人",
+  "en": "Add a company to see others who work there",
+  "src": "desktop"
+ },
+ "必須": {
+  "zh": "必填",
+  "en": "Required",
+  "src": "desktop"
+ },
+ "同じ人かもしれません：高橋 美咲": {
+  "zh": "可能是同一个人：高橋 美咲",
+  "en": "Might be the same person: 高橋 美咲",
+  "src": "desktop"
+ },
+ "統合": {
+  "zh": "合并",
+  "en": "Merge",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ · 人脈に 3人": {
+  "zh": "青葉ベンチャーズ · 人脉中有 3 人",
+  "en": "青葉ベンチャーズ · 3 in your network",
+  "src": "desktop"
+ },
+ "出会い": {
+  "zh": "相识",
+  "en": "How you met",
+  "src": "desktop"
+ },
+ "人脈分析の「出会った場所」に入ります": {
+  "zh": "会计入人脉分析的「认识的场合」",
+  "en": "Feeds “Where you met” in network analysis",
+  "src": "desktop"
+ },
+ "メモ": {
+  "zh": "笔记",
+  "en": "Notes",
+  "src": "desktop"
+ },
+ "「連絡する」でメールの下書きに使います": {
+  "zh": "用于「联系」时的邮件草稿",
+  "en": "Used for email drafts from “Contact”",
+  "src": "desktop"
+ },
+ "保存すると": {
+  "zh": "保存后",
+  "en": "Saved as",
+  "src": "desktop"
+ },
+ "· 出どころ「手入力」": {
+  "zh": "· 来源「手动输入」",
+  "en": "· added by hand",
+  "src": "desktop"
+ },
+ "同じ人として統合します": {
+  "zh": "作为同一个人合并",
+  "en": "Merge as the same person",
+  "src": "desktop"
+ },
+ "違う項目だけ、残す値を選んでください": {
+  "zh": "只需为不同的字段选择保留的值",
+  "en": "Pick the value to keep for each field that differs",
+  "src": "desktop"
+ },
+ "人脈にいる人 · 青葉ベンチャーズ": {
+  "zh": "人脉里已有 · 青葉ベンチャーズ",
+  "en": "In your network · 青葉ベンチャーズ",
+  "src": "desktop"
+ },
+ "青葉ベンチャーズ株式会社": {
+  "zh": "青葉ベンチャーズ株式会社",
+  "en": "青葉ベンチャーズ株式会社",
+  "src": "desktop"
+ },
+ "いま入力中": {
+  "zh": "正在输入",
+  "en": "What you entered",
+  "src": "desktop"
+ },
+ "パートナー": {
+  "zh": "合伙人",
+  "en": "Partner",
+  "src": "desktop"
+ },
+ "統合をやめる": {
+  "zh": "不合并了",
+  "en": "Don't merge",
+  "src": "desktop"
+ },
+ "統合して保存": {
+  "zh": "合并并保存",
+  "en": "Merge and save",
+  "src": "desktop"
+ },
+ "LinkedIn から取り込む": {
+  "zh": "从 LinkedIn 导入",
+  "en": "Import from LinkedIn",
+  "src": "desktop"
+ },
+ "書き出しの手順": {
+  "zh": "导出步骤",
+  "en": "How to export",
+  "src": "desktop"
+ },
+ "LinkedIn の設定を開く": {
+  "zh": "打开 LinkedIn 设置",
+  "en": "Open settings on LinkedIn",
+  "src": "desktop"
+ },
+ "設定 › データのプライバシー": {
+  "zh": "设置 › 数据隐私",
+  "en": "Settings › Data privacy",
+  "src": "desktop"
+ },
+ "データのプライバシー › データのコピーを入手": {
+  "zh": "数据隐私 › 获取数据副本",
+  "en": "Data privacy › Get a copy of your data",
+  "src": "desktop"
+ },
+ "「Connections」だけを選んでリクエスト": {
+  "zh": "只勾选「Connections」后申请",
+  "en": "Choose only “Connections” and request it",
+  "src": "desktop"
+ },
+ "Connections（つながり）": {
+  "zh": "Connections（联系人）",
+  "en": "Connections",
+  "src": "desktop"
+ },
+ "届いた ZIP の Connections.csv をここへ": {
+  "zh": "把收到的 ZIP 里的 Connections.csv 放到这里",
+  "en": "Drop the Connections.csv from the ZIP here",
+  "src": "desktop"
+ },
+ "メールが届くまで 10分〜24時間ほど · ZIP のままでも OK": {
+  "zh": "邮件大约 10 分钟到 24 小时后送达 · 直接放 ZIP 也可以",
+  "en": "The email takes 10 minutes to 24 hours · the ZIP itself is fine",
+  "src": "desktop"
+ },
+ "LinkedIn のデータについて": {
+  "zh": "关于 LinkedIn 的数据",
+  "en": "About LinkedIn data",
+  "src": "desktop"
+ },
+ "会社・役職・つながった日が入ります。メールアドレスは、相手が公開を許可した人だけ（多くは空欄）です。": {
+  "zh": "会导入公司、职位和建立联系的日期。邮箱只有对方允许公开的才有（大多为空）。",
+  "en": "Company, title and the date you connected come in. Email addresses only for people who allowed it (most are empty).",
+  "src": "desktop"
+ },
+ "名刺や面談で会うと": {
+  "zh": "交换名片或见面后会达到",
+  "en": "Swapping cards or meeting brings them to",
+  "src": "desktop"
+ },
+ "以上になります": {
+  "zh": "及以上",
+  "en": "or higher",
+  "src": "desktop"
+ },
+ "列の対応を確認": {
+  "zh": "确认列对应",
+  "en": "Check the columns",
+  "src": "desktop"
+ },
+ "LinkedIn · Connections.csv · 312行": {
+  "zh": "LinkedIn · Connections.csv · 312 行",
+  "en": "LinkedIn · Connections.csv · 312 rows",
+  "src": "desktop"
+ },
+ "CSV の列 → Orbit の項目": {
+  "zh": "CSV 的列 → Orbit 的项目",
+  "en": "CSV column → Orbit field",
+  "src": "desktop"
+ },
+ "自動で対応づけました · 変更できます": {
+  "zh": "已自动对应 · 可以修改",
+  "en": "Matched for you · you can change them",
+  "src": "desktop"
+ },
+ "名": {
+  "zh": "人",
+  "en": "​",
+  "src": "desktop"
+ },
+ "姓": {
+  "zh": "姓",
+  "en": "Last name",
+  "src": "desktop"
+ },
+ "ほぼ空": {
+  "zh": "几乎为空",
+  "en": "Mostly empty",
+  "src": "desktop"
+ },
+ "（312人中 9人のみ）": {
+  "zh": "（312 人中仅 9 人）",
+  "en": "(only 9 of 312)",
+  "src": "desktop"
+ },
+ "つながった日": {
+  "zh": "建立联系的日期",
+  "en": "Connected on",
+  "src": "desktop"
+ },
+ "使わない": {
+  "zh": "不使用",
+  "en": "Not used",
+  "src": "desktop"
+ },
+ "取り込み後のイメージ": {
+  "zh": "导入后的样子",
+  "en": "How they will look",
+  "src": "desktop"
+ },
+ "で入ります。": {
+  "zh": "级别导入。",
+  "en": "level.",
+  "src": "desktop"
+ },
+ "どこで知り合ったか・目標との関係は、あとから 1日1問で補えます。": {
+  "zh": "在哪认识、和目标的关系，之后可以通过每天一问补上。",
+  "en": "Where you met and how they fit your goals can be added later, one question a day.",
+  "src": "desktop"
+ },
+ "戻る": {
+  "zh": "返回",
+  "en": "Back",
+  "src": "desktop"
+ },
+ "まとめて確認へ（例外 7件）": {
+  "zh": "去统一确认（例外 7 条）",
+  "en": "Review (7 exceptions)",
+  "src": "desktop"
+ },
+ "まとめて確認": {
+  "zh": "统一确认",
+  "en": "Review",
+  "src": "desktop"
+ },
+ "LinkedIn · 312件 · 例外だけ表示": {
+  "zh": "LinkedIn · 312 条 · 只显示例外",
+  "en": "LinkedIn · 312 rows · exceptions only",
+  "src": "desktop"
+ },
+ "件": {
+  "zh": " 件",
+  "en": " ",
+  "src": "desktop"
+ },
+ "2件は自動で統合済み": {
+  "zh": "2 条已自动合并",
+  "en": "2 merged automatically",
+  "src": "desktop"
+ },
+ "メール・国が不確か": {
+  "zh": "邮箱、国家不确定",
+  "en": "Email or country unclear",
+  "src": "desktop"
+ },
+ "問題なし": {
+  "zh": "没有问题",
+  "en": "No problems",
+  "src": "desktop"
+ },
+ "重複 4件": {
+  "zh": "重复 4 条",
+  "en": "4 duplicates",
+  "src": "desktop"
+ },
+ "2件はメール一致で自動統合しました · 取り消す場合は各人の履歴から": {
+  "zh": "2 条因邮箱一致已自动合并 · 如需撤销，请到各人的历史记录里操作",
+  "en": "2 merged automatically by matching email · undo from each person's history",
+  "src": "desktop"
+ },
+ "既存 · 青葉ベンチャーズ": {
+  "zh": "已有 · 青葉ベンチャーズ",
+  "en": "Existing · 青葉ベンチャーズ",
+  "src": "desktop"
+ },
+ "· メールが一致": {
+  "zh": "· 邮箱一致",
+  "en": "· same email",
+  "src": "desktop"
+ },
+ "既存 · 東雲キャピタル": {
+  "zh": "已有 · 東雲キャピタル",
+  "en": "Existing · 東雲キャピタル",
+  "src": "desktop"
+ },
+ "会社が違う（転職？）": {
+  "zh": "公司不同（换工作？）",
+  "en": "Different company (moved?)",
+  "src": "desktop"
+ },
+ "東雲キャピタル": {
+  "zh": "東雲キャピタル",
+  "en": "東雲キャピタル",
+  "src": "desktop"
+ },
+ "既存 · ハルモニア": {
+  "zh": "已有 · ハルモニア",
+  "en": "Existing · ハルモニア",
+  "src": "desktop"
+ },
+ "既存 · 星海資本": {
+  "zh": "已有 · 星海資本",
+  "en": "Existing · 星海資本",
+  "src": "desktop"
+ },
+ "名前の表記": {
+  "zh": "姓名写法",
+  "en": "Name spelling",
+  "src": "desktop"
+ },
+ "別人として追加": {
+  "zh": "作为另一人加入",
+  "en": "Add as someone else",
+  "src": "desktop"
+ },
+ "選んだ 2件を統合": {
+  "zh": "合并选中的 2 条",
+  "en": "Merge 2 selected",
+  "src": "desktop"
+ },
+ "メールは 9人のみ（LinkedIn の仕様） · 情報が少ない人は「あとで補完」で少しずつ": {
+  "zh": "只有 9 人有邮箱（LinkedIn 的限制） · 信息少的人可以用「稍后补全」慢慢补",
+  "en": "Only 9 have email (a LinkedIn limit) · fill in sparse people bit by bit with “Fill in later”",
+  "src": "desktop"
+ },
+ "あとで続ける": {
+  "zh": "稍后继续",
+  "en": "Continue later",
+  "src": "desktop"
+ },
+ "308人を追加 · 2人を統合": {
+  "zh": "添加 308 人 · 合并 2 人",
+  "en": "Add 308 · merge 2",
+  "src": "desktop"
+ },
+ "相手が自分で入力 → お互いの人脈に追加（本人入力 ●●●）": {
+  "zh": "对方自己填写 → 加入彼此的人脉（本人填写 ●●●）",
+  "en": "They fill in their own details → added to both networks (self-entered ●●●)",
+  "src": "desktop"
+ },
+ "有効期限": {
+  "zh": "有效期",
+  "en": "Valid until",
+  "src": "desktop"
+ },
+ "12/6 まで": {
+  "zh": "到 12/6",
+  "en": "Until 12/6",
+  "src": "desktop"
+ },
+ "使える人数": {
+  "zh": "可用人数",
+  "en": "People who can join",
+  "src": "desktop"
+ },
+ "残り 8 / 10人": {
+  "zh": "剩余 8 / 10 人",
+  "en": "8 of 10 left",
+  "src": "desktop"
+ },
+ "リンク": {
+  "zh": "链接",
+  "en": "Link",
+  "src": "desktop"
+ },
+ "相手に届くあなたの情報": {
+  "zh": "对方会收到的你的信息",
+  "en": "What they get from you",
+  "src": "desktop"
+ },
+ "変更": {
+  "zh": "修改",
+  "en": "Edit",
+  "src": "claude-390"
+ },
+ "株式会社ミナトリンク · 代表取締役": {
+  "zh": "株式会社ミナトリンク · 代表董事",
+  "en": "株式会社ミナトリンク · CEO",
+  "src": "desktop"
+ },
+ "メッセージの下書き": {
+  "zh": "消息草稿",
+  "en": "Message draft",
+  "src": "desktop"
+ },
+ "ていねい": {
+  "zh": "正式",
+  "en": "Formal",
+  "src": "desktop"
+ },
+ "カジュアル": {
+  "zh": "轻松",
+  "en": "Casual",
+  "src": "desktop"
+ },
+ "英語": {
+  "zh": "英文",
+  "en": "English",
+  "src": "desktop"
+ },
+ "Orbit でつながりませんか。下のリンクから、お互いの人脈に追加できます（アプリなしで登録できます）。\norbit.app/i/K7Q-29M（12/6 まで）": {
+  "zh": "要不要在 Orbit 上建立联系？点下面的链接就能加入彼此的人脉（不装 App 也能注册）。\norbit.app/i/K7Q-29M（12/6 前有效）",
+  "en": "Want to connect on Orbit? Use the link below to add each other to your networks (no app needed).\norbit.app/i/K7Q-29M (until 12/6)",
+  "src": "desktop"
+ },
+ "LINE で開く": {
+  "zh": "用 LINE 打开",
+  "en": "Open in LINE",
+  "src": "desktop"
+ },
+ "下書きをコピー": {
+  "zh": "复制草稿",
+  "en": "Copy draft",
+  "src": "desktop"
+ },
+ "無効にする": {
+  "zh": "停用",
+  "en": "Turn off",
+  "src": "desktop"
+ },
+ "リンクをコピー": {
+  "zh": "复制链接",
+  "en": "Copy link",
+  "src": "desktop"
+ },
+ "プロフィール": {
+  "zh": "个人资料",
+  "en": "Profile",
+  "src": "desktop"
+ },
+ "更新の提案": {
+  "zh": "资料更新建议",
+  "en": "Profile suggestions",
+  "src": "desktop"
+ },
+ "あなたが確認するまで、プロフィールは変わりません。": {
+  "zh": "确认后才会修改你的个人资料。",
+  "en": "Your profile changes only after you confirm.",
+  "src": "desktop"
+ },
+ "いま確認する提案はありません": {
+  "zh": "目前没有待确认的建议",
+  "en": "No suggestions to review",
+  "src": "desktop"
+ },
+ "鈴木 大輔 · 役職": {
+  "zh": "鈴木 大輔 · 职位",
+  "en": "鈴木 大輔 · Title",
+  "src": "desktop"
+ },
+ "DX 推進室 課長 → DX 推進室 室長 · 新しい名刺": {
+  "zh": "DX 推进室 科长 → DX 推进室 室长 · 新名片",
+  "en": "Manager, DX Office → Head of DX Office · new card",
+  "src": "desktop"
+ },
+ "サンプル": {
+  "zh": "示例",
+  "en": "Sample",
+  "src": "desktop"
+ },
+ "伊藤 直子 · 会社": {
+  "zh": "伊藤 直子 · 公司",
+  "en": "伊藤 直子 · Company",
+  "src": "desktop"
+ },
+ "ハルモニア → ハルモニア・ホールディングス · 新しい名刺": {
+  "zh": "ハルモニア → ハルモニア・ホールディングス · 新名片",
+  "en": "ハルモニア → ハルモニア・ホールディングス · new card",
+  "src": "desktop"
+ },
+ "加藤 健太 · 役職": {
+  "zh": "加藤 健太 · 职位",
+  "en": "加藤 健太 · Title",
+  "src": "desktop"
+ },
+ "営業本部長 → 執行役員 営業本部長 · iOrbit との会話": {
+  "zh": "销售本部长 → 执行董事兼销售本部长 · iOrbit 对话",
+  "en": "Head of Sales → Executive Officer & Head of Sales · iOrbit chat",
+  "src": "desktop"
+ },
+ "新しい提案はこんな形で届きます。手元のテキストから下書きを作ることもできます。": {
+  "zh": "新的建议会像这样出现。也可以用手头的文本整理资料。",
+  "en": "New suggestions show up like this. You can also extract from text you have.",
+  "src": "desktop"
+ },
+ "2件 · 4項目 · あなたが確認するまで、プロフィールは変わりません。": {
+  "zh": "2 条 · 4 项 · 你确认后才会修改资料。",
+  "en": "2 suggestions · 4 fields · nothing changes until you confirm.",
+  "src": "desktop"
+ },
+ "✓ 1 · ✕ 0 · 未確認 3": {
+  "zh": "✓ 1 · ✕ 0 · 未确认 3",
+  "en": "✓ 1 · ✕ 0 · 3 unreviewed",
+  "src": "desktop"
+ },
+ "すべて採用": {
+  "zh": "全部采纳",
+  "en": "Accept all",
+  "src": "desktop"
+ },
+ "見送る": {
+  "zh": "跳过",
+  "en": "Skip",
+  "src": "desktop"
+ },
+ "DX 推進室 室長": {
+  "zh": "DX 推进室 室长",
+  "en": "Head of DX Office",
+  "src": "desktop"
+ },
+ "携帯": {
+  "zh": "手机",
+  "en": "Mobile",
+  "src": "desktop"
+ },
+ "根拠：10/7 にスキャンした名刺の役職欄・携帯番号欄": {
+  "zh": "依据：10/7 扫描的名片上的职位栏和手机号栏",
+  "en": "Based on: the title and mobile fields on the card scanned 10/7",
+  "src": "desktop"
+ },
+ "あなたのプロフィール": {
+  "zh": "你的个人资料",
+  "en": "Your profile",
+  "src": "desktop"
+ },
+ "経歴": {
+  "zh": "经历",
+  "en": "Career",
+  "src": "desktop"
+ },
+ "2019–2022 テクノフォージ 事業開発部長": {
+  "zh": "2019–2022 テクノフォージ 业务拓展部长",
+  "en": "2019–2022 テクノフォージ, Head of BizDev",
+  "src": "desktop"
+ },
+ "得意分野": {
+  "zh": "擅长领域",
+  "en": "Expertise",
+  "src": "desktop"
+ },
+ "製造業 SaaS · 工場 DX の導入支援": {
+  "zh": "制造业 SaaS · 工厂 DX 落地支持",
+  "en": "Manufacturing SaaS · Factory DX rollout",
+  "src": "desktop"
+ },
+ "根拠：アップロードした職務経歴書（テキスト）の「職歴」「得意分野」": {
+  "zh": "依据：上传的履历（文本）中的「工作经历」「擅长领域」",
+  "en": "Based on: “Experience” and “Expertise” in the uploaded résumé (text)",
+  "src": "desktop"
+ },
+ "すべて見送る": {
+  "zh": "全部跳过",
+  "en": "Skip all",
+  "src": "desktop"
+ },
+ "選んだ 1項目を反映": {
+  "zh": "应用选中的 1 项",
+  "en": "Apply 1 selected",
+  "src": "desktop"
+ },
+ "6件 · 10項目 · あなたが確認するまで、プロフィールは変わりません。": {
+  "zh": "6 条 · 10 项 · 你确认后才会修改资料。",
+  "en": "6 suggestions · 10 fields · nothing changes until you confirm.",
+  "src": "desktop"
+ },
+ "名前・項目で検索": {
+  "zh": "按姓名、字段搜索",
+  "en": "Search name or field",
+  "src": "desktop"
+ },
+ "渡辺 翔": {
+  "zh": "渡辺 翔",
+  "en": "渡辺 翔",
+  "src": "desktop"
+ },
+ "従業員数": {
+  "zh": "员工人数",
+  "en": "Employees",
+  "src": "desktop"
+ },
+ "約55名": {
+  "zh": "约 55 人",
+  "en": "About 55",
+  "src": "desktop"
+ },
+ "メモに追加": {
+  "zh": "加到笔记",
+  "en": "Add to notes",
+  "src": "desktop"
+ },
+ "2026年9月にシリーズA 調達済み": {
+  "zh": "2026 年 9 月已完成 A 轮融资",
+  "en": "Closed Series A in Sep 2026",
+  "src": "desktop"
+ },
+ "根拠：10/2 の会話であなたが「渡辺さんの会社、9月にシリーズA を終えて55人になった」と話した内容": {
+  "zh": "依据：你在 10/2 的对话中说「渡辺 的公司 9 月完成了 A 轮，现在 55 人」",
+  "en": "Based on: on 10/2 you said “渡辺's company closed its Series A in September and is now 55 people”",
+  "src": "desktop"
+ },
+ "選択": {
+  "zh": "已选",
+  "en": "Selected",
+  "src": "desktop"
+ },
+ "項目 · 見送る 1 · 未確認 6": {
+  "zh": "项 · 跳过 1 · 未确认 6",
+  "en": "fields · 1 skipped · 6 unreviewed",
+  "src": "desktop"
+ },
+ "選んだ 3項目を反映": {
+  "zh": "应用选中的 3 项",
+  "en": "Apply 3 selected",
+  "src": "desktop"
+ },
+ "記録": {
+  "zh": "记录",
+  "en": "record",
+  "src": "product"
+ },
+ "その他の操作": {
+  "zh": "更多操作",
+  "en": "More actions",
+  "src": "product"
+ },
+ "同期停止": {
+  "zh": "已停止同步",
+  "en": "Sync paused",
+  "src": "product"
+ },
+ "プロフィールを整える ›": {
+  "zh": "完善我的资料 ›",
+  "en": "Complete my profile ›",
+  "src": "product"
+ },
+ "統合すると両方の項目を残します": {
+  "zh": "合并后会保留双方的字段",
+  "en": "Merging keeps the details from both",
+  "src": "product"
+ },
+ "10人から、業界の偏り・足りない人・再会すべき人が見えてきます。名刺の写真はまとめて選べます。": {
+  "zh": "有 10 个人，就能看出行业偏向、缺什么人、该再见谁。名片照片可以一次选多张。",
+  "en": "With 10 people you'll see industry skew, gaps and who to reconnect with. You can pick several card photos at once.",
+  "src": "claude"
+ },
+ "行を押すと名簿": {
+  "zh": "点一行看名单",
+  "en": "Tap a row for the list",
+  "src": "claude"
+ },
+ "根拠：業界の分布（286人） · 役職層 · プランの必要人脈 4項目 · 関係の強さ": {
+  "zh": "依据：行业分布（286 人）· 职级 · 计划需要的人脉 4 项 · 关系强弱",
+  "en": "Based on: industries (286) · seniority · 4 plan needs · tie strength",
+  "src": "claude"
+ },
+ "主色 = プランで必要": {
+  "zh": "主色 = 计划需要",
+  "en": "Accent = plan needs",
+  "src": "claude"
+ },
+ "根拠：業界の分布（286人） · 役職層 · あなたの「求めていること」2項目 · 関係の強さ": {
+  "zh": "依据：行业分布（286 人）· 职级 · 你「在找的」2 项 · 关系强弱",
+  "en": "Based on: industries (286) · seniority · your 2 “looking for” · tie strength",
+  "src": "claude"
+ },
+ "主色 = 求めている業界": {
+  "zh": "主色 = 在找的行业",
+  "en": "Accent = industries you seek",
+  "src": "claude"
+ },
+ "紹介を頼む": {
+  "zh": "请人介绍",
+  "en": "Ask for an intro",
+  "src": "claude"
+ },
+ "/ 5 人": {
+  "zh": "/ 5 人",
+  "en": "/ 5",
+  "src": "claude"
+ },
+ "次の一手：DD 資料を 10/20 までに送る": {
+  "zh": "下一步：10/20 前发 DD 资料",
+  "en": "Next: send DD deck by 10/20",
+  "src": "claude"
+ },
+ "次の一手：購買担当の紹介を頼む": {
+  "zh": "下一步：请人介绍采购负责人",
+  "en": "Next: ask for a buyer intro",
+  "src": "claude"
+ },
+ "次の一手：近況を送る": {
+  "zh": "下一步：发个近况",
+  "en": "Next: send an update",
+  "src": "claude"
+ },
+ "次の一手：月次の数字を添えて日程を出す": {
+  "zh": "下一步：附上月度数据提出时间",
+  "en": "Next: propose times with monthly numbers",
+  "src": "claude"
+ },
+ "次の一手：購買部の担当者を聞く": {
+  "zh": "下一步：问采购部的负责人是谁",
+  "en": "Next: ask who handles purchasing",
+  "src": "claude"
+ },
+ "名刺スキャン": {
+  "zh": "扫描名片",
+  "en": "Scan cards",
+  "src": "claude"
+ },
+ "共通の知人": {
+  "zh": "共同认识的人",
+  "en": "Mutual contacts",
+  "src": "claude"
+ },
+ "10月": {
+  "zh": "10月",
+  "en": "Oct",
+  "src": "claude"
+ },
+ "DD 資料を送る": {
+  "zh": "发送 DD 资料",
+  "en": "Send DD materials",
+  "src": "claude"
+ },
+ "10/14 メール": {
+  "zh": "10/14 邮件",
+  "en": "10/14 email",
+  "src": "claude"
+ },
+ "複数選べます": {
+  "zh": "可多选",
+  "en": "Pick any",
+  "src": "claude"
+ },
+ "北辰製作所 · 経営企画 · 9/12 名刺交換": {
+  "zh": "北辰製作所 · 经营企划 · 9/12 交换名片",
+  "en": "Hokushin Seisakusho · corp. planning · cards 9/12",
+  "src": "claude"
+ },
+ "話したこと：あなたと相手のプロフィールに、業界・リソース・話題がまだありません。": {
+  "zh": "聊过的：你和对方的资料里还没有行业・资源・话题。",
+  "en": "Talked about: neither profile has industry, resources or topics yet.",
+  "src": "claude"
+ },
+ "高橋さん": {
+  "zh": "高橋 先生",
+  "en": "Hi Takahashi-san,",
+  "src": "claude"
+ },
+ "先日はオンライン面談のお時間をいただき、ありがとうございました。お約束の DD 資料（最新版）がまとまりましたので、数字を含めて 30 分ほどご説明させてください。下の候補からご都合のよい時間をお選びください。": {
+  "zh": "前几天感谢你抽时间线上面谈。约好的 DD 资料（最新版）已经整理好，想用 30 分钟左右连同数据一起向你说明。请从下面的时间里选一个方便的。",
+  "en": "Thanks for the online meeting the other day. The DD deck (latest) I promised is ready, and I'd like 30 minutes to walk you through it with the numbers. Please pick a time that works below.",
+  "src": "claude"
+ },
+ "12/2（水）10:00 – 10:30": {
+  "zh": "12/2（周三）10:00 – 10:30",
+  "en": "12/2 (Wed) 10:00 – 10:30",
+  "src": "claude"
+ },
+ "12/3（木）14:00 – 14:30": {
+  "zh": "12/3（周四）14:00 – 14:30",
+  "en": "12/3 (Thu) 14:00 – 14:30",
+  "src": "claude"
+ },
+ "12/4（金）11:30 – 12:00": {
+  "zh": "12/4（周五）11:30 – 12:00",
+  "en": "12/4 (Fri) 11:30 – 12:00",
+  "src": "claude"
+ },
+ "2026年12月": {
+  "zh": "2026年12月",
+  "en": "December 2026",
+  "src": "claude"
+ },
+ "12/3（木）の空き時間": {
+  "zh": "12/3（周四）的空闲时间",
+  "en": "Free on 12/3 (Thu)",
+  "src": "claude"
+ },
+ "選んだ候補 · 3 件": {
+  "zh": "已选时间 · 3 个",
+  "en": "Picked · 3",
+  "src": "claude"
+ },
+ "12/2（水）10:00": {
+  "zh": "12/2（周三）10:00",
+  "en": "12/2 (Wed) 10:00",
+  "src": "claude"
+ },
+ "12/3（木）14:00": {
+  "zh": "12/3（周四）14:00",
+  "en": "12/3 (Thu) 14:00",
+  "src": "claude"
+ },
+ "12/4（金）11:30": {
+  "zh": "12/4（周五）11:30",
+  "en": "12/4 (Fri) 11:30",
+  "src": "claude"
+ },
+ "鈴木様": {
+  "zh": "鈴木 先生",
+  "en": "Dear Suzuki-san,",
+  "src": "claude"
+ },
+ "第3回 中日创业交流会ではありがとうございました。お話しいただいた検査工程の自動化について、事例資料をお送りします。30 分ほどご説明の時間をいただけますと幸いです。": {
+  "zh": "感谢你在第 3 回中日创业交流会上的交流。关于你提到的检测工序自动化，我把案例资料发给你。如果能给我 30 分钟左右说明，就太好了。",
+  "en": "Thank you for our talk at the 3rd 中日创业交流会. I'm sending case studies on the inspection automation you mentioned. I'd be grateful for about 30 minutes to walk you through them.",
+  "src": "claude"
+ },
+ "12月2日（火）10:00 – 12:00": {
+  "zh": "12月2日（周二）10:00 – 12:00",
+  "en": "Dec 2 (Tue) 10:00 – 12:00",
+  "src": "claude"
+ },
+ "12月4日（木）14:00 – 16:00": {
+  "zh": "12月4日（周四）14:00 – 16:00",
+  "en": "Dec 4 (Thu) 14:00 – 16:00",
+  "src": "claude"
+ },
+ "（いずれも 30 分 · オンライン）": {
+  "zh": "（均为 30 分钟 · 线上）",
+  "en": "(30 min each · online)",
+  "src": "claude"
+ },
+ "いまの人脈": {
+  "zh": "现在的人脉",
+  "en": "Network now",
+  "src": "claude"
+ },
+ "毎月の追加": {
+  "zh": "每月新增",
+  "en": "Added per month",
+  "src": "claude"
+ },
+ "あと 6 人で人脈分析が始まります": {
+  "zh": "再加 6 个人就能开始人脉分析",
+  "en": "6 more to start network analysis",
+  "src": "claude"
+ },
+ "紹介できる人 2 · 共通の知人": {
+  "zh": "可介绍 2 人 · 共同认识",
+  "en": "2 can intro · mutual",
+  "src": "claude-390"
+ },
+ "Step 3 の候補 · SaaS に投資": {
+  "zh": "Step 3 的候选 · 投资 SaaS",
+  "en": "Step 3 candidate · invests in SaaS",
+  "src": "claude"
+ },
+ "Step 3 の候補 · 投資": {
+  "zh": "Step 3 的候选 · 投资",
+  "en": "Step 3 · investor",
+  "src": "claude-390"
+ },
+ "要点": {
+  "zh": "要点",
+  "en": "Highlights",
+  "src": "claude"
+ },
+ "要点：プラン": {
+  "zh": "要点：计划",
+  "en": "Highlights: plan",
+  "src": "claude"
+ },
+ "48枚中 3枚 読み取り済み": {
+  "zh": "48 张中已读取 3 张",
+  "en": "3 of 48 read",
+  "src": "claude"
+ },
+ "名刺の写真を選ぶ": {
+  "zh": "选择名片照片",
+  "en": "Choose card photos",
+  "src": "claude"
+ },
+ "11/29 開始": {
+  "zh": "11/29 开始",
+  "en": "Started 11/29",
+  "src": "claude"
+ },
+ "このタブを閉じても続きます · 確認が要るのは、重複と推測ありだけです": {
+  "zh": "关掉这个页面也会继续 · 只有重复和有推测的需要确认",
+  "en": "Keeps going if you close this tab · only duplicates and guesses need review",
+  "src": "claude"
+ },
+ "11/29 の読み取り": {
+  "zh": "11/29 的读取",
+  "en": "Reading from 11/29",
+  "src": "claude"
+ },
+ "確認した名刺はすぐ保存されます": {
+  "zh": "确认过的名片会立刻保存",
+  "en": "Reviewed cards save right away",
+  "src": "claude"
+ },
+ "44人を追加しました": {
+  "zh": "已添加 44 人",
+  "en": "Added 44 people",
+  "src": "claude"
+ },
+ "あと 5 人で人脈分析が始まります": {
+  "zh": "再加 5 个人就能开始人脉分析",
+  "en": "5 more to start network analysis",
+  "src": "claude"
+ },
+ "空いている電話は 090-xxxx-2841 で補います。やりとり・メモはそのまま残ります。": {
+  "zh": "空着的电话用 090-xxxx-2841 补上。往来和笔记都保留。",
+  "en": "The empty phone is filled with 090-xxxx-2841. Interactions and notes are kept.",
+  "src": "claude"
+ },
+ "次：列の対応を確認 · 1 / 4": {
+  "zh": "下一步：确认列对应 · 1 / 4",
+  "en": "Next: map columns · 1 / 4",
+  "src": "claude"
+ },
+ "Connections.csv または ZIP を選ぶ": {
+  "zh": "选择 Connections.csv 或 ZIP",
+  "en": "Choose Connections.csv or ZIP",
+  "src": "claude"
+ },
+ "パスワードは聞きません": {
+  "zh": "不会问你密码",
+  "en": "We never ask for your password",
+  "src": "claude"
+ },
+ "次：まとめて確認 · 2 / 4": {
+  "zh": "下一步：统一确认 · 2 / 4",
+  "en": "Next: review all · 2 / 4",
+  "src": "claude"
+ },
+ "1行目の例：Misaki": {
+  "zh": "第 1 行示例：Misaki",
+  "en": "Row 1: Misaki",
+  "src": "claude"
+ },
+ "1行目の例：Takahashi": {
+  "zh": "第 1 行示例：Takahashi",
+  "en": "Row 1: Takahashi",
+  "src": "claude"
+ },
+ "1行目の例：linkedin.com/in/misaki-takahashi": {
+  "zh": "第 1 行示例：linkedin.com/in/misaki-takahashi",
+  "en": "Row 1: linkedin.com/in/misaki-takahashi",
+  "src": "claude"
+ },
+ "1行目の例：": {
+  "zh": "第 1 行示例：",
+  "en": "Row 1:",
+  "src": "claude"
+ },
+ "1行目の例：Aoba Ventures": {
+  "zh": "第 1 行示例：Aoba Ventures",
+  "en": "Row 1: Aoba Ventures",
+  "src": "claude"
+ },
+ "1行目の例：Partner": {
+  "zh": "第 1 行示例：Partner",
+  "en": "Row 1: Partner",
+  "src": "claude"
+ },
+ "1行目の例：21 Jun 2026": {
+  "zh": "第 1 行示例：21 Jun 2026",
+  "en": "Row 1: 21 Jun 2026",
+  "src": "claude"
+ },
+ "1行目の例：（空）": {
+  "zh": "第 1 行示例：（空）",
+  "en": "Row 1: (empty)",
+  "src": "claude"
+ },
+ "次：人脈に追加 · 3 / 4": {
+  "zh": "下一步：加入人脉 · 3 / 4",
+  "en": "Next: add to network · 3 / 4",
+  "src": "claude"
+ },
+ "· 同じ名前": {
+  "zh": "· 同名",
+  "en": "· same name",
+  "src": "claude"
+ },
+ "· 名前と会社が一致": {
+  "zh": "· 姓名和公司一致",
+  "en": "· name and company match",
+  "src": "claude"
+ },
+ "届く項目：名前 · 会社・役職 · 提供できること · 求めていること（メールは届きません）": {
+  "zh": "会带过来的：姓名 · 公司・职位 · 能提供的 · 在找的（不含邮箱）",
+  "en": "You'll get: name · company & title · offers · looking for (no email)",
+  "src": "claude"
+ },
+ "テキストから作る": {
+  "zh": "从文本创建",
+  "en": "Create from text",
+  "src": "claude"
+ },
+ "新しい名刺 · 10/7 スキャン": {
+  "zh": "新名片 · 10/7 扫描",
+  "en": "New card · scanned 10/7",
+  "src": "claude"
+ },
+ "変更前：DX 推進室 課長": {
+  "zh": "修改前：DX 推进室 课长",
+  "en": "Before: DX Promotion Office manager",
+  "src": "claude"
+ },
+ "変更前：なし": {
+  "zh": "修改前：无",
+  "en": "Before: none",
+  "src": "claude"
+ },
+ "職務経歴書 · 10/5 アップロード": {
+  "zh": "履历 · 10/5 上传",
+  "en": "Résumé · uploaded 10/5",
+  "src": "claude"
+ },
+ "変更前：製造業 SaaS": {
+  "zh": "修改前：制造业 SaaS",
+  "en": "Before: manufacturing SaaS",
+  "src": "claude"
+ },
+ "iOrbit との会話 · 10/2の会話": {
+  "zh": "和 iOrbit 的对话 · 10/2 的对话",
+  "en": "iOrbit chat · 10/2",
+  "src": "claude"
+ },
+ "変更前：約30名": {
+  "zh": "修改前：约 30 人",
+  "en": "Before: about 30",
+  "src": "claude"
+ }
+}

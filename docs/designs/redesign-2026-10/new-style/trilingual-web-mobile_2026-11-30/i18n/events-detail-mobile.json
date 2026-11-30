@@ -1,0 +1,3057 @@
+{
+ "イベント": {
+  "zh": "活动",
+  "en": "Events",
+  "src": "desktop"
+ },
+ "12月": {
+  "zh": "12月",
+  "en": "Dec",
+  "src": "desktop"
+ },
+ "申込受付中": {
+  "zh": "报名中",
+  "en": "Open for sign-up",
+  "src": "desktop"
+ },
+ "日中創業交流会 Vol.5 · 東京": {
+  "zh": "日中創業交流会 Vol.5 · 東京",
+  "en": "日中創業交流会 Vol.5 · 東京",
+  "src": "desktop"
+ },
+ "日中创新创业协会 · 開催 5回": {
+  "zh": "日中创新创业协会 · 已办 5 场",
+  "en": "日中创新创业协会 · 5 events held",
+  "src": "desktop"
+ },
+ "開催まで": {
+  "zh": "距离开始",
+  "en": "Starts in",
+  "src": "desktop"
+ },
+ "日": {
+  "zh": "日",
+  "en": "日",
+  "src": "desktop"
+ },
+ "申込締切": {
+  "zh": "报名截止",
+  "en": "Sign-up closes",
+  "src": "desktop"
+ },
+ "（木）23:59": {
+  "zh": "（周四）23:59",
+  "en": " (Thu) 23:59",
+  "src": "desktop"
+ },
+ "参加登録": {
+  "zh": "报名",
+  "en": "Sign up",
+  "src": "desktop"
+ },
+ "申込": {
+  "zh": "已报名",
+  "en": "Signed up",
+  "src": "desktop"
+ },
+ "残り": {
+  "zh": "剩余",
+  "en": "Left",
+  "src": "desktop"
+ },
+ "参加": {
+  "zh": "确认方式",
+  "en": "Confirmation",
+  "src": "desktop"
+ },
+ "申し込むとすぐ確定": {
+  "zh": "报名即确认",
+  "en": "Confirmed on sign-up",
+  "src": "desktop"
+ },
+ "あなたに関係すること": {
+  "zh": "和你有关",
+  "en": "Relevant to you",
+  "src": "desktop"
+ },
+ "会いたい人 · 投資家": {
+  "zh": "想见的人 · 投资人",
+  "en": "People to meet · investors",
+  "src": "desktop"
+ },
+ "名 · 起業家 6名": {
+  "zh": " 人 · 创业者 6 人",
+  "en": " · founders 6",
+  "src": "desktop"
+ },
+ "申込者のプロフィールより": {
+  "zh": "来自报名者资料",
+  "en": "From sign-up profiles",
+  "src": "desktop"
+ },
+ "目標の「資金調達」に近いテーマ": {
+  "zh": "和目标「融资」相近的话题",
+  "en": "Topics close to your “Fundraising” goal",
+  "src": "desktop"
+ },
+ "イベント説明より": {
+  "zh": "来自活动说明",
+  "en": "From the event description",
+  "src": "desktop"
+ },
+ "紹介": {
+  "zh": "引荐",
+  "en": "Intro",
+  "src": "desktop"
+ },
+ "【Vol.5｜60名限定】日中の起業家と投資家が、テーブルで話す夜": {
+  "zh": "【Vol.5｜限 60 人】中日创业者和投资人围桌畅谈的一晚",
+  "en": "[Vol.5 | 60 seats] An evening of table talks between Chinese and Japanese founders and investors",
+  "src": "desktop"
+ },
+ "中国と日本で事業をつくる起業家、投資家、大企業の新規事業担当が集まる月例の交流会です。今回は「日本でブランドを立ち上げる」をテーマに登壇 1 本と、テーブルトークを 2 ラウンド行います。": {
+  "zh": "每月一次的交流会，汇聚在中国和日本做事业的创业者、投资人，以及大企业新业务负责人。本期主题是「在日本打造品牌」，安排 1 场演讲和 2 轮桌边交流。",
+  "en": "A monthly meetup for founders, investors and corporate new-business leads building across China and Japan. This time the theme is launching a brand in Japan: one talk and two rounds of table talks.",
+  "src": "desktop"
+ },
+ "こんな方に": {
+  "zh": "适合这些人",
+  "en": "Who it's for",
+  "src": "desktop"
+ },
+ "日本での資金調達・法人設立を考えている起業家": {
+  "zh": "考虑在日本融资或设立公司的创业者",
+  "en": "Founders thinking about raising money or setting up a company in Japan",
+  "src": "desktop"
+ },
+ "クロスボーダー案件を探している投資家・CVC": {
+  "zh": "寻找跨境项目的投资人和 CVC",
+  "en": "Investors and CVCs looking for cross-border deals",
+  "src": "desktop"
+ },
+ "中国市場との協業を検討している事業会社の方": {
+  "zh": "考虑与中国市场合作的企业",
+  "en": "Companies exploring partnerships with the Chinese market",
+  "src": "desktop"
+ },
+ "席とテーマは主催者が決めます。開始 1 時間前に Orbit でお知らせします。": {
+  "zh": "座位和话题由主办方安排，开始前 1 小时在 Orbit 通知你。",
+  "en": "The host sets seats and topics. Orbit lets you know 1 hour before it starts.",
+  "src": "desktop"
+ },
+ "続きを読む": {
+  "zh": "展开全文",
+  "en": "Read more",
+  "src": "desktop"
+ },
+ "アジェンダ": {
+  "zh": "议程",
+  "en": "Agenda",
+  "src": "desktop"
+ },
+ "受付・名刺交換": {
+  "zh": "签到 · 交换名片",
+  "en": "Check-in · card exchange",
+  "src": "desktop"
+ },
+ "開会あいさつ": {
+  "zh": "开场致辞",
+  "en": "Opening remarks",
+  "src": "desktop"
+ },
+ "日中创新创业协会 会長": {
+  "zh": "日中创新创业协会 会长",
+  "en": "Chair, 日中创新创业协会",
+  "src": "desktop"
+ },
+ "登壇：日本でブランドを立ち上げる": {
+  "zh": "演讲：在日本打造品牌",
+  "en": "Talk: Launching a brand in Japan",
+  "src": "desktop"
+ },
+ "越境 EC 創業者 · 15分 + 質疑": {
+  "zh": "跨境电商创始人 · 15 分钟 + 问答",
+  "en": "Cross-border e-commerce founder · 15 min + Q&A",
+  "src": "desktop"
+ },
+ "テーブルトーク Round 1": {
+  "zh": "桌边交流 Round 1",
+  "en": "Table talk Round 1",
+  "src": "desktop"
+ },
+ "テーマは席ごとに主催者が設定": {
+  "zh": "每桌话题由主办方设定",
+  "en": "The host sets a topic for each table",
+  "src": "desktop"
+ },
+ "テーブルトーク Round 2": {
+  "zh": "桌边交流 Round 2",
+  "en": "Table talk Round 2",
+  "src": "desktop"
+ },
+ "フリー交流": {
+  "zh": "自由交流",
+  "en": "Open networking",
+  "src": "desktop"
+ },
+ "終了": {
+  "zh": "结束",
+  "en": "End",
+  "src": "desktop"
+ },
+ "主催": {
+  "zh": "主办",
+  "en": "Host",
+  "src": "desktop"
+ },
+ "主催者ページ": {
+  "zh": "主办方页面",
+  "en": "Host page",
+  "src": "desktop"
+ },
+ "日中创新创业协会": {
+  "zh": "日中创新创业协会",
+  "en": "日中创新创业协会",
+  "src": "desktop"
+ },
+ "開催 5回 · あなたの参加 2回": {
+  "zh": "已办 5 场 · 你参加过 2 场",
+  "en": "5 events held · you went to 2",
+  "src": "desktop"
+ },
+ "フォロー中": {
+  "zh": "已关注",
+  "en": "Following",
+  "src": "desktop"
+ },
+ "過去のイベント": {
+  "zh": "以往活动",
+  "en": "Past events",
+  "src": "desktop"
+ },
+ "第4回 中日创业交流会": {
+  "zh": "第4回 中日创业交流会",
+  "en": "第4回 中日创业交流会",
+  "src": "desktop"
+ },
+ "41名": {
+  "zh": "41 人",
+  "en": "41 people",
+  "src": "desktop"
+ },
+ "第3回 中日创业交流会": {
+  "zh": "第3回 中日创业交流会",
+  "en": "第3回 中日创业交流会",
+  "src": "desktop"
+ },
+ "36名": {
+  "zh": "36 人",
+  "en": "36 people",
+  "src": "desktop"
+ },
+ "参加者": {
+  "zh": "参加者",
+  "en": "Attendees",
+  "src": "desktop"
+ },
+ "名前・会社・テーマで検索": {
+  "zh": "按名字、公司、话题搜索",
+  "en": "Search name, company, topic",
+  "src": "desktop"
+ },
+ "越境 EC · 創業者": {
+  "zh": "跨境电商 · 创始人",
+  "en": "Cross-border e-commerce · founder",
+  "src": "desktop"
+ },
+ "起業家": {
+  "zh": "创业者",
+  "en": "Founder",
+  "src": "desktop"
+ },
+ "日本の物流パートナーを探しています": {
+  "zh": "在找日本的物流伙伴",
+  "en": "Looking for a logistics partner in Japan",
+  "src": "desktop"
+ },
+ "不動産ファンド · VP": {
+  "zh": "不动产基金 · VP",
+  "en": "Real estate fund · VP",
+  "src": "desktop"
+ },
+ "投資家": {
+  "zh": "投资人",
+  "en": "Investors",
+  "src": "desktop"
+ },
+ "クロスボーダー案件に投資しています": {
+  "zh": "投资跨境项目",
+  "en": "Invests in cross-border deals",
+  "src": "desktop"
+ },
+ "王 磊": {
+  "zh": "王 磊",
+  "en": "王 磊",
+  "src": "desktop"
+ },
+ "華信キャピタル · アソシエイト": {
+  "zh": "華信キャピタル · 投资经理",
+  "en": "華信キャピタル · Associate",
+  "src": "desktop"
+ },
+ "知り合い": {
+  "zh": "认识的人",
+  "en": "People you know",
+  "src": "desktop"
+ },
+ "シード〜シリーズA の中日案件": {
+  "zh": "种子轮到 A 轮的中日项目",
+  "en": "Seed–A deals, JP–CN",
+  "src": "claude-390"
+ },
+ "佐藤 健": {
+  "zh": "佐藤 健",
+  "en": "佐藤 健",
+  "src": "desktop"
+ },
+ "ブルーム証券 · 法人営業": {
+  "zh": "ブルーム証券 · 法人业务",
+  "en": "ブルーム証券 · Corporate sales",
+  "src": "desktop"
+ },
+ "IPO 準備の相談に乗れます": {
+  "zh": "可以帮你看 IPO 准备",
+  "en": "Advises on IPO prep",
+  "src": "claude-390"
+ },
+ "ハルモニア · CEO": {
+  "zh": "ハルモニア · CEO",
+  "en": "ハルモニア · CEO",
+  "src": "desktop"
+ },
+ "シリーズA 調達済み。採用の話がしたい": {
+  "zh": "已完成 A 轮，想聊招聘",
+  "en": "Series A raised. Wants to talk hiring",
+  "src": "desktop"
+ },
+ "M&A アドバイザー": {
+  "zh": "M&A 顾问",
+  "en": "M&A advisor",
+  "src": "desktop"
+ },
+ "その他": {
+  "zh": "其他",
+  "en": "Other",
+  "src": "desktop"
+ },
+ "事業承継・M&A の相談": {
+  "zh": "事业承继和 M&A 咨询",
+  "en": "Succession and M&A advice",
+  "src": "desktop"
+ },
+ "東都ベンチャーズ · パートナー": {
+  "zh": "東都ベンチャーズ · 合伙人",
+  "en": "東都ベンチャーズ · Partner",
+  "src": "desktop"
+ },
+ "SaaS・製造業 DX に投資": {
+  "zh": "投资 SaaS 和制造业 DX",
+  "en": "Invests in SaaS, mfg DX",
+  "src": "claude-390"
+ },
+ "日新商事 · 新規事業": {
+  "zh": "日新商事 · 新业务",
+  "en": "日新商事 · New business",
+  "src": "desktop"
+ },
+ "中国市場との協業先を探す": {
+  "zh": "寻找中国市场的合作方",
+  "en": "Seeking China partners",
+  "src": "claude-390"
+ },
+ "深圳ハードウェア · 日本代表": {
+  "zh": "深圳ハードウェア · 日本代表",
+  "en": "深圳ハードウェア · Japan rep",
+  "src": "desktop"
+ },
+ "日本法人を立ち上げたばかり": {
+  "zh": "刚设立日本公司",
+  "en": "Just set up a Japan entity",
+  "src": "desktop"
+ },
+ "グロース会計事務所 · 税理士": {
+  "zh": "グロース会計事務所 · 税理士",
+  "en": "グロース会計事務所 · Tax accountant",
+  "src": "desktop"
+ },
+ "外資の会社設立と税務": {
+  "zh": "外资公司设立与税务",
+  "en": "Foreign setup & tax",
+  "src": "claude-390"
+ },
+ "1月": {
+  "zh": "1月",
+  "en": "Jan",
+  "src": "desktop"
+ },
+ "日中創業交流会 Vol.6 · 新年会": {
+  "zh": "日中創業交流会 Vol.6 · 新年会",
+  "en": "日中創業交流会 Vol.6 · 新年会",
+  "src": "desktop"
+ },
+ "/ 60人": {
+  "zh": "/ 60 人",
+  "en": "/ 60",
+  "src": "desktop"
+ },
+ "新年最初の交流会です。詳細は決まり次第お知らせします。": {
+  "zh": "新年第一场交流会，详情确定后再通知。",
+  "en": "Our first meetup of the new year. Details to follow.",
+  "src": "desktop"
+ },
+ "主催者はまだアジェンダを公開していません": {
+  "zh": "主办方还没有公布议程",
+  "en": "The host hasn't posted the agenda yet",
+  "src": "desktop"
+ },
+ "まだ申込はありません": {
+  "zh": "还没有人报名",
+  "en": "No sign-ups yet",
+  "src": "desktop"
+ },
+ "サンプル": {
+  "zh": "示例",
+  "en": "Sample",
+  "src": "desktop"
+ },
+ "参加者が公開されると、会うべき人がこう並びます": {
+  "zh": "参加者公开后，你该见的人会这样排列",
+  "en": "Once attendees are public, the people to meet will appear like this",
+  "src": "desktop"
+ },
+ "起業家の方": {
+  "zh": "创业者",
+  "en": "Founders",
+  "src": "desktop"
+ },
+ "会社 · 役職 · 申込時の一言": {
+  "zh": "公司 · 职位 · 报名时的一句话",
+  "en": "Company · title · sign-up note",
+  "src": "desktop"
+ },
+ "投資家の方": {
+  "zh": "投资人",
+  "en": "Investors",
+  "src": "desktop"
+ },
+ "知り合いの方": {
+  "zh": "认识的人",
+  "en": "People you know",
+  "src": "desktop"
+ },
+ "人脈にいる人は「知り合い」と出ます": {
+  "zh": "人脉里的人会标为「认识的人」",
+  "en": "Your contacts show as “Known”",
+  "src": "claude-390"
+ },
+ "参加確定": {
+  "zh": "已确认参加",
+  "en": "Confirmed",
+  "src": "desktop"
+ },
+ "参加予定": {
+  "zh": "将参加",
+  "en": "Going",
+  "src": "desktop"
+ },
+ "あなたの参加": {
+  "zh": "你的参加",
+  "en": "Your spot",
+  "src": "desktop"
+ },
+ "公開": {
+  "zh": "公布",
+  "en": "Out",
+  "src": "desktop"
+ },
+ "席・おすすめ": {
+  "zh": "座位 · 推荐",
+  "en": "Seats · picks",
+  "src": "desktop"
+ },
+ "受付": {
+  "zh": "签到",
+  "en": "Entry",
+  "src": "claude-390"
+ },
+ "受付番号 23": {
+  "zh": "签到号 23",
+  "en": "Check-in no. 23",
+  "src": "desktop"
+ },
+ "席 · 公開後に表示": {
+  "zh": "座位 · 公布后显示",
+  "en": "Seat · shown when out",
+  "src": "desktop"
+ },
+ "グループとおすすめは 12/6 17:30（開始 1 時間前）に公開 · 席とテーマは主催者が決めます": {
+  "zh": "分组和推荐 12/6 17:30（开始前 1 小时）公布 · 座位和话题由主办方安排",
+  "en": "Groups and picks go out 12/6 17:30 (1 hour before) · the host sets seats and topics",
+  "src": "desktop"
+ },
+ "参加者の構成": {
+  "zh": "参加者构成",
+  "en": "Who's coming",
+  "src": "desktop"
+ },
+ "起業家と投資家で 6 割 · 会いたい人はこの 2 つから": {
+  "zh": "创业者和投资人占 6 成 · 想见的人就在这两类里",
+  "en": "60% founders and investors · the people to meet are in these two groups",
+  "src": "desktop"
+ },
+ "事業会社": {
+  "zh": "企业",
+  "en": "Corporate",
+  "src": "desktop"
+ },
+ "申込時のプロフィールより": {
+  "zh": "来自报名时的资料",
+  "en": "From sign-up profiles",
+  "src": "desktop"
+ },
+ "会いたい人 · 目標に合う順": {
+  "zh": "想见的人 · 目標に合う順",
+  "en": "People you want to meet · 目標に合う順",
+  "src": "desktop"
+ },
+ "華信キャピタル · 6/21 第4回で名刺交換": {
+  "zh": "華信キャピタル · 6/21 第 4 期交换过名片",
+  "en": "華信キャピタル · swapped cards at #4 on 6/21",
+  "src": "desktop"
+ },
+ "ブルーム証券 · 10/14 にメール": {
+  "zh": "ブルーム証券 · 10/14 发过邮件",
+  "en": "ブルーム証券 · emailed 10/14",
+  "src": "desktop"
+ },
+ "会う準備へ": {
+  "zh": "去做见面准备",
+  "en": "Go to prep",
+  "src": "desktop"
+ },
+ "カレンダーを見る": {
+  "zh": "查看日历",
+  "en": "View calendar",
+  "src": "desktop"
+ },
+ "プロフィールを編集": {
+  "zh": "编辑资料",
+  "en": "Edit profile",
+  "src": "desktop"
+ },
+ "申込内容を編集": {
+  "zh": "编辑报名内容",
+  "en": "Edit sign-up",
+  "src": "desktop"
+ },
+ "参加を取り消す": {
+  "zh": "取消参加",
+  "en": "Cancel registration",
+  "src": "desktop"
+ },
+ "参加を取り消しますか？": {
+  "zh": "要取消对方的参加吗？",
+  "en": "Cancel this registration?",
+  "src": "desktop"
+ },
+ "主催者に取り消しが通知されます": {
+  "zh": "主办方会收到取消通知",
+  "en": "The host will be notified",
+  "src": "desktop"
+ },
+ "12/6（土）18:30 · 勝どきビュータワー 2F": {
+  "zh": "12/6（周六）18:30 · 勝どきビュータワー 2F",
+  "en": "12/6 (Sat) 18:30 · Kachidoki View Tower 2F",
+  "src": "desktop"
+ },
+ "参加費 ¥3,000 の返金は主催者の規定によります": {
+  "zh": "费用 ¥3,000 是否退款以主办方规定为准",
+  "en": "Whether the ¥3,000 fee is refunded depends on the host's policy",
+  "src": "desktop"
+ },
+ "会いたい人リスト（6名）と準備メモは残ります": {
+  "zh": "想见的人名单（6 人）和准备笔记会保留",
+  "en": "Your list of people to meet (6) and prep notes stay",
+  "src": "desktop"
+ },
+ "参加を続ける": {
+  "zh": "继续参加",
+  "en": "Keep my spot",
+  "src": "desktop"
+ },
+ "日中創業交流会 Vol.5": {
+  "zh": "日中創業交流会 Vol.5",
+  "en": "日中創業交流会 Vol.5",
+  "src": "desktop"
+ },
+ "いつでも編集できます": {
+  "zh": "随时可以编辑",
+  "en": "You can edit anytime",
+  "src": "desktop"
+ },
+ "12/6（土）18:30 · 参加確定": {
+  "zh": "12/6（周六）18:30 · 已确认参加",
+  "en": "12/6 (Sat) 18:30 · Confirmed",
+  "src": "desktop"
+ },
+ "参加者に表示": {
+  "zh": "对参加者显示",
+  "en": "Shown to attendees",
+  "src": "desktop"
+ },
+ "名前・会社と一緒に、参加者全員に見えます": {
+  "zh": "和名字、公司一起，对所有参加者可见",
+  "en": "Visible to all attendees with your name and company",
+  "src": "desktop"
+ },
+ "参加目的": {
+  "zh": "参加目的",
+  "en": "Purpose",
+  "src": "claude-390"
+ },
+ "資金調達の相談相手を探す": {
+  "zh": "找人商量融资",
+  "en": "Find people to talk fundraising",
+  "src": "desktop"
+ },
+ "協業先を探す": {
+  "zh": "找合作伙伴",
+  "en": "Find partners",
+  "src": "desktop"
+ },
+ "情報収集": {
+  "zh": "学习行业趋势",
+  "en": "Learn industry trends",
+  "src": "desktop"
+ },
+ "会いたい人": {
+  "zh": "想见的人",
+  "en": "To meet",
+  "src": "claude-390"
+ },
+ "投資家（VC・CVC）": {
+  "zh": "投资人（VC · CVC）",
+  "en": "Investors (VC, CVC)",
+  "src": "desktop"
+ },
+ "資金調達済みの起業家": {
+  "zh": "已融资的创业者",
+  "en": "Funded founders",
+  "src": "desktop"
+ },
+ "事業会社の新規事業": {
+  "zh": "企业新业务部门",
+  "en": "Corporate new business",
+  "src": "desktop"
+ },
+ "提供できること": {
+  "zh": "我能提供",
+  "en": "I can offer",
+  "src": "desktop"
+ },
+ "製造業の PoC 支援。日本での法人設立の経験を話せます。": {
+  "zh": "制造业 PoC 支持。可以分享在日本设立公司的经验。",
+  "en": "PoC support for manufacturers. Happy to share my experience setting up a company in Japan.",
+  "src": "desktop"
+ },
+ "自己紹介": {
+  "zh": "自我介绍",
+  "en": "Introduction",
+  "src": "desktop"
+ },
+ "回答から AI 下書き · 編集できます": {
+  "zh": "AI 根据回答起草 · 可以修改",
+  "en": "AI draft from your answers · editable",
+  "src": "desktop"
+ },
+ "製造業向け SaaS「Lineup」を作っています。シリーズA の準備中で、中日の投資家の方と話したいです。": {
+  "zh": "我在做面向制造业的 SaaS「Lineup」，正在准备 A 轮，想和中日两地的投资人聊聊。",
+  "en": "I'm building Lineup, a SaaS for manufacturers. We're preparing our Series A and I'd like to meet investors from China and Japan.",
+  "src": "desktop"
+ },
+ "グループ公開後の変更は、あなたの席とおすすめにだけ反映されます": {
+  "zh": "分组公布后再改，只会影响你的座位和推荐",
+  "en": "Changes after groups are out only affect your seat and picks",
+  "src": "desktop"
+ },
+ "キャンセル": {
+  "zh": "取消",
+  "en": "Cancel",
+  "src": "desktop"
+ },
+ "変更を保存": {
+  "zh": "保存修改",
+  "en": "Save changes",
+  "src": "desktop"
+ },
+ "申込内容より": {
+  "zh": "来自报名内容",
+  "en": "From their sign-up",
+  "src": "desktop"
+ },
+ "物流パートナー探し": {
+  "zh": "找物流伙伴",
+  "en": "Finding a logistics partner",
+  "src": "desktop"
+ },
+ "物流・倉庫の事業会社": {
+  "zh": "物流、仓储企业",
+  "en": "Logistics and warehousing companies",
+  "src": "desktop"
+ },
+ "中国 EC の販路": {
+  "zh": "中国电商渠道",
+  "en": "Chinese e-commerce channels",
+  "src": "desktop"
+ },
+ "話したいテーマ": {
+  "zh": "想聊的话题",
+  "en": "Topics",
+  "src": "desktop"
+ },
+ "越境 EC · 日本進出": {
+  "zh": "跨境电商 · 进入日本",
+  "en": "Cross-border e-commerce · entering Japan",
+  "src": "desktop"
+ },
+ "連絡先": {
+  "zh": "联系方式",
+  "en": "Contact info",
+  "src": "desktop"
+ },
+ "会場モード": {
+  "zh": "会场模式",
+  "en": "Venue mode",
+  "src": "desktop"
+ },
+ "陳 思遠": {
+  "zh": "陳 思遠",
+  "en": "陳 思遠",
+  "src": "desktop"
+ },
+ "話題": {
+  "zh": "话题",
+  "en": "Topic",
+  "src": "desktop"
+ },
+ "「越境 EC で日本の倉庫を選ぶとき、何を一番見ていますか？」": {
+  "zh": "「跨境电商在日本选仓库时，你最看重什么？」",
+  "en": "“When choosing a warehouse in Japan for cross-border e-commerce, what matters most to you?”",
+  "src": "desktop"
+ },
+ "別の話題": {
+  "zh": "换个话题",
+  "en": "Another topic",
+  "src": "desktop"
+ },
+ "人脈に追加": {
+  "zh": "加入人脉",
+  "en": "Add to network",
+  "src": "desktop"
+ },
+ "12/6（土）18:30 · 勝どき": {
+  "zh": "12/6（周六）18:30 · 勝どき",
+  "en": "12/6 (Sat) 18:30 · Kachidoki",
+  "src": "desktop"
+ },
+ "残り約2分": {
+  "zh": "约剩 2 分钟",
+  "en": "About 2 min left",
+  "src": "desktop"
+ },
+ "今回の参加目的は？": {
+  "zh": "这次参加的目的是？",
+  "en": "Why are you going?",
+  "src": "desktop"
+ },
+ "会いたいのはどんな人ですか？": {
+  "zh": "你想见什么样的人？",
+  "en": "Who do you want to meet?",
+  "src": "desktop"
+ },
+ "投資家（VC・CVC） · 資金調達済みの起業家": {
+  "zh": "投资人（VC · CVC） · 已融资的创业者",
+  "en": "Investors (VC, CVC) · Funded founders",
+  "src": "desktop"
+ },
+ "あなたが提供できることは？": {
+  "zh": "你能提供什么？",
+  "en": "What can you offer?",
+  "src": "desktop"
+ },
+ "「提供できること」を足すと、相手からも声をかけられやすくなります": {
+  "zh": "补上「我能提供」，别人也更容易来找你",
+  "en": "Add what you can offer and people will find it easier to approach you",
+  "src": "desktop"
+ },
+ "製造業の PoC 支援": {
+  "zh": "制造业 PoC 支持",
+  "en": "PoC support for manufacturers",
+  "src": "desktop"
+ },
+ "SaaS の事業計画レビュー": {
+  "zh": "SaaS 商业计划评审",
+  "en": "SaaS business plan reviews",
+  "src": "desktop"
+ },
+ "日本での法人設立の経験": {
+  "zh": "在日本设立公司的经验",
+  "en": "Experience setting up a company in Japan",
+  "src": "desktop"
+ },
+ "＋ その他": {
+  "zh": "＋ 其他",
+  "en": "+ Other",
+  "src": "desktop"
+ },
+ "参加用プロフィール": {
+  "zh": "参加资料",
+  "en": "Event profile",
+  "src": "desktop"
+ },
+ "回答に合わせて更新中": {
+  "zh": "随回答更新",
+  "en": "Updates as you answer",
+  "src": "desktop"
+ },
+ "会社・役職": {
+  "zh": "公司与职位",
+  "en": "Company",
+  "src": "claude-390"
+ },
+ "テーマ": {
+  "zh": "主题",
+  "en": "Theme",
+  "src": "desktop"
+ },
+ "このあとの流れ": {
+  "zh": "接下来的流程",
+  "en": "What happens next",
+  "src": "desktop"
+ },
+ "質問に答えてプロフィールを確認": {
+  "zh": "回答问题并确认资料",
+  "en": "Answer and check your profile",
+  "src": "desktop"
+ },
+ "申し込むとすぐ確定します": {
+  "zh": "报名后立即确认",
+  "en": "Confirmed as soon as you sign up",
+  "src": "desktop"
+ },
+ "グループ公開": {
+  "zh": "分组公布",
+  "en": "Groups out",
+  "src": "desktop"
+ },
+ "12/6 17:30 · 席とおすすめ": {
+  "zh": "12/6 17:30 · 座位和推荐",
+  "en": "12/6 17:30 · Seat and picks",
+  "src": "desktop"
+ },
+ "当日": {
+  "zh": "当天",
+  "en": "On the day",
+  "src": "desktop"
+ },
+ "受付 QR · 会場モード": {
+  "zh": "签到 QR · 会场模式",
+  "en": "Check-in QR · Venue mode",
+  "src": "desktop"
+ },
+ "自由に答える・補足する": {
+  "zh": "自由回答或补充",
+  "en": "Answer in your own words",
+  "src": "desktop"
+ },
+ "次へ（1つ選択）": {
+  "zh": "下一步（选 1 项）",
+  "en": "Next (pick 1)",
+  "src": "desktop"
+ },
+ "プロフィールを確認 · 申込前に全項目を確認・編集できます": {
+  "zh": "确认资料 · 报名前可以检查和修改每一项",
+  "en": "Check your profile · review and edit every item before signing up",
+  "src": "desktop"
+ },
+ "参加者全員に、この内容と名前・会社・業界が見えます": {
+  "zh": "所有参加者都能看到这些内容，以及你的名字、公司和行业",
+  "en": "All attendees see this along with your name, company and industry",
+  "src": "desktop"
+ },
+ "Lineup 株式会社 · CEO": {
+  "zh": "Lineup 株式会社 · CEO",
+  "en": "Lineup 株式会社 · CEO",
+  "src": "desktop"
+ },
+ "プロフィールから": {
+  "zh": "来自资料",
+  "en": "From your profile",
+  "src": "desktop"
+ },
+ "質問の回答": {
+  "zh": "问题的回答",
+  "en": "From your answers",
+  "src": "desktop"
+ },
+ "投資家（VC・CVC）· 資金調達済みの起業家": {
+  "zh": "投资人（VC · CVC）· 已融资的创业者",
+  "en": "Investors (VC, CVC) · Funded founders",
+  "src": "desktop"
+ },
+ "シリーズA · 製造業 DX": {
+  "zh": "A 轮 · 制造业 DX",
+  "en": "Series A · Manufacturing DX",
+  "src": "desktop"
+ },
+ "回答から AI 下書き": {
+  "zh": "AI 根据回答起草",
+  "en": "AI draft from answers",
+  "src": "desktop"
+ },
+ "申込先": {
+  "zh": "报名活动",
+  "en": "Signing up for",
+  "src": "desktop"
+ },
+ "申し込むと参加確定 · あとからも編集できます": {
+  "zh": "报名即确认参加 · 之后也能修改",
+  "en": "Signing up confirms your spot · you can edit later",
+  "src": "desktop"
+ },
+ "質問に戻る": {
+  "zh": "返回问题",
+  "en": "Back to questions",
+  "src": "desktop"
+ },
+ "この内容で申し込む": {
+  "zh": "按此内容报名",
+  "en": "Sign up with this",
+  "src": "desktop"
+ },
+ "参加が確定しました": {
+  "zh": "已确认参加",
+  "en": "You're in",
+  "src": "desktop"
+ },
+ "席とおすすめの人は、公開されたらアプリの通知とメールでお知らせします。": {
+  "zh": "座位和推荐的人公布后，会通过 App 通知和邮件告诉你。",
+  "en": "We'll let you know by app notification and email when your seat and picks are out.",
+  "src": "desktop"
+ },
+ "カレンダーに入れました": {
+  "zh": "已加入日历",
+  "en": "Added to your calendar",
+  "src": "desktop"
+ },
+ "12/6（土）18:30–21:30「日中創業交流会 Vol.5」": {
+  "zh": "12/6（周六）18:30–21:30「日中創業交流会 Vol.5」",
+  "en": "12/6 (Sat) 18:30–21:30 “日中創業交流会 Vol.5”",
+  "src": "desktop"
+ },
+ "外す": {
+  "zh": "移除",
+  "en": "Remove",
+  "src": "desktop"
+ },
+ "イベント詳細へ": {
+  "zh": "查看活动详情",
+  "en": "Event details",
+  "src": "desktop"
+ },
+ "地図アプリで開く": {
+  "zh": "用地图应用打开",
+  "en": "Open in maps",
+  "src": "desktop"
+ },
+ "会う準備": {
+  "zh": "见面准备",
+  "en": "Prep",
+  "src": "desktop"
+ },
+ "明日 18:30 · 勝どきビュータワー 2F": {
+  "zh": "明天 18:30 · 勝どきビュータワー 2F",
+  "en": "Tomorrow 18:30 · Kachidoki View Tower 2F",
+  "src": "desktop"
+ },
+ "準備の状況": {
+  "zh": "准备进度",
+  "en": "Prep status",
+  "src": "desktop"
+ },
+ "開始まで": {
+  "zh": "距离开始",
+  "en": "Starts in",
+  "src": "desktop"
+ },
+ "日 3時間": {
+  "zh": " 天 3 小时",
+  "en": "d 3h",
+  "src": "desktop"
+ },
+ "名刺の残りは 8 / 15 枚 · 少なめです": {
+  "zh": "名片还剩 8 / 15 张 · 偏少",
+  "en": "8 / 15 cards left · running low",
+  "src": "desktop"
+ },
+ "当日の席": {
+  "zh": "当天座位",
+  "en": "Seat on the day",
+  "src": "desktop"
+ },
+ "主催者が決めます": {
+  "zh": "由主办方安排",
+  "en": "Set by the host",
+  "src": "desktop"
+ },
+ "開始 1 時間前": {
+  "zh": "开始前 1 小时",
+  "en": "1 hour before",
+  "src": "desktop"
+ },
+ "会いたい人 · 6名": {
+  "zh": "想见的人 · 6 人",
+  "en": "People to meet · 6",
+  "src": "desktop"
+ },
+ "12/7（日）10:00 にフォロー時間を入れますか？": {
+  "zh": "要在 12/7（周日）10:00 留出跟进时间吗？",
+  "en": "Block 12/7 (Sun) 10:00 for follow-ups?",
+  "src": "desktop"
+ },
+ "やめる": {
+  "zh": "取消",
+  "en": "Cancel",
+  "src": "desktop"
+ },
+ "追加する": {
+  "zh": "添加",
+  "en": "Add",
+  "src": "desktop"
+ },
+ "準備リスト": {
+  "zh": "准备清单",
+  "en": "Prep list",
+  "src": "desktop"
+ },
+ "名刺を 15枚 用意する": {
+  "zh": "准备 15 张名片",
+  "en": "Bring 15 business cards",
+  "src": "desktop"
+ },
+ "30秒の自己紹介 · AI 下書きを確認済み": {
+  "zh": "30 秒自我介绍 · 已确认 AI 草稿",
+  "en": "30-second intro · AI draft checked",
+  "src": "desktop"
+ },
+ "共有資料 · 事業計画書 v3 のリンク": {
+  "zh": "共享资料 · 商业计划书 v3 链接",
+  "en": "Shared doc · business plan v3 link",
+  "src": "desktop"
+ },
+ "受付 QR を確認": {
+  "zh": "查看签到 QR",
+  "en": "View check-in QR",
+  "src": "desktop"
+ },
+ "帰りの時間を決める · 21:30 終了": {
+  "zh": "定好回程时间 · 21:30 结束",
+  "en": "Plan your way home · ends 21:30",
+  "src": "desktop"
+ },
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home",
+  "src": "desktop"
+ },
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network",
+  "src": "desktop"
+ },
+ "プランの「起業家」· 日本の物流パートナーを探している": {
+  "zh": "计划里的「创业者」· 在找日本的物流伙伴",
+  "en": "“Founders” in your plan · looking for a logistics partner in Japan",
+  "src": "desktop"
+ },
+ "話しかけ方 · AI 下書き": {
+  "zh": "开场白 · AI 草稿",
+  "en": "Opener · AI draft",
+  "src": "desktop"
+ },
+ "コピー": {
+  "zh": "复制",
+  "en": "Copy",
+  "src": "desktop"
+ },
+ "開始": {
+  "zh": "开始",
+  "en": "Starts",
+  "src": "desktop"
+ },
+ "今日": {
+  "zh": " 今天",
+  "en": " today",
+  "src": "desktop"
+ },
+ "席とおすすめが公開されました · 受付で QR を見せます": {
+  "zh": "座位和推荐已公布 · 在签到处出示 QR",
+  "en": "Seat and picks are out · show the QR at check-in",
+  "src": "desktop"
+ },
+ "公開済み": {
+  "zh": "已公开",
+  "en": "Published",
+  "src": "desktop"
+ },
+ "テーブル 3": {
+  "zh": "3 号桌",
+  "en": "Table 3",
+  "src": "desktop"
+ },
+ "テーブル 7": {
+  "zh": "7 号桌",
+  "en": "Table 7",
+  "src": "desktop"
+ },
+ "席とテーマは主催者が決めました · Round 1 のテーマは「資金調達」": {
+  "zh": "座位和话题已由主办方安排 · Round 1 话题是「融资」",
+  "en": "The host has set seats and topics · Round 1 topic: Fundraising",
+  "src": "desktop"
+ },
+ "今日のレポート": {
+  "zh": "今日报告",
+  "en": "Today's report",
+  "src": "desktop"
+ },
+ "12/6（土）· 開始まで 45分 · 勝どきビュータワー 2F": {
+  "zh": "12/6（周六）· 距开始 45 分钟 · 勝どきビュータワー 2F",
+  "en": "12/6 (Sat) · starts in 45 min · Kachidoki View Tower 2F",
+  "src": "desktop"
+ },
+ "参加者をまとめて人脈に追加": {
+  "zh": "把参加者一次加入人脉",
+  "en": "Add attendees to network at once",
+  "src": "desktop"
+ },
+ "あなたの席 · Round 1": {
+  "zh": "你的座位 · Round 1",
+  "en": "Your seat · Round 1",
+  "src": "desktop"
+ },
+ "テーブル": {
+  "zh": "桌号",
+  "en": "Table",
+  "src": "desktop"
+ },
+ "テーマ「資金調達」": {
+  "zh": "话题「融资」",
+  "en": "Topic: Fundraising",
+  "src": "desktop"
+ },
+ "林 美和": {
+  "zh": "林 美和",
+  "en": "林 美和",
+  "src": "desktop"
+ },
+ "人脈にいます": {
+  "zh": "已在人脉中",
+  "en": "In your network",
+  "src": "desktop"
+ },
+ "張 雨涵": {
+  "zh": "張 雨涵",
+  "en": "張 雨涵",
+  "src": "desktop"
+ },
+ "おすすめの人": {
+  "zh": "推荐的人",
+  "en": "People for you",
+  "src": "desktop"
+ },
+ "申込内容から · 8人": {
+  "zh": "来自报名内容 · 8 人",
+  "en": "From sign-ups · 8 people",
+  "src": "desktop"
+ },
+ "伊藤 直子": {
+  "zh": "伊藤 直子",
+  "en": "伊藤 直子",
+  "src": "desktop"
+ },
+ "SaaS・製造業 DX に投資。あなたのプラン「VC・投資家」に当てはまります": {
+  "zh": "投资 SaaS 和制造业 DX，符合你计划里的「VC · 投资人」",
+  "en": "Invests in SaaS and manufacturing DX. Matches “VC / investors” in your plan",
+  "src": "desktop"
+ },
+ "日本の物流パートナーを探しています。あなたの「製造業の PoC 支援」と重なります": {
+  "zh": "在找日本的物流伙伴，和你的「制造业 PoC 支持」有交集",
+  "en": "Looking for a logistics partner in Japan. Overlaps with your “PoC support for manufacturers”",
+  "src": "desktop"
+ },
+ "劉 洋": {
+  "zh": "劉 洋",
+  "en": "劉 洋",
+  "src": "desktop"
+ },
+ "日本法人を立ち上げたばかり。法人設立の経験が役に立ちます": {
+  "zh": "刚设立日本公司，你设立公司的经验能帮上忙",
+  "en": "Just set up a Japan entity. Your setup experience will help",
+  "src": "desktop"
+ },
+ "10/14 にメール。そのあと返信が止まっています": {
+  "zh": "10/14 发过邮件，之后就没有回复了",
+  "en": "Emailed 10/14. No reply since",
+  "src": "desktop"
+ },
+ "すべて見る": {
+  "zh": "查看全部",
+  "en": "See all",
+  "src": "desktop"
+ },
+ "このあと": {
+  "zh": "接下来",
+  "en": "Next",
+  "src": "desktop"
+ },
+ "受付番号 23 · QR": {
+  "zh": "签到号 23 · QR",
+  "en": "Check-in no. 23 · QR",
+  "src": "desktop"
+ },
+ "Round 1 · テーブル 3": {
+  "zh": "Round 1 · 3 号桌",
+  "en": "Round 1 · Table 3",
+  "src": "desktop"
+ },
+ "Round 2 · テーブル 7": {
+  "zh": "Round 2 · 7 号桌",
+  "en": "Round 2 · Table 7",
+  "src": "desktop"
+ },
+ "Round 2 で同席 · テーマ「日本進出」": {
+  "zh": "Round 2 同桌 · 话题「进入日本」",
+  "en": "Same table in Round 2 · topic: Entering Japan",
+  "src": "desktop"
+ },
+ "陳 思遠・伊藤 直子・林 美和": {
+  "zh": "陳 思遠、伊藤 直子、林 美和",
+  "en": "陳 思遠, 伊藤 直子, 林 美和",
+  "src": "desktop"
+ },
+ "主催者が席を動かすと、ここも自動で変わります": {
+  "zh": "主办方调整座位后，这里也会自动更新",
+  "en": "If the host moves seats, this updates automatically",
+  "src": "desktop"
+ },
+ "今日 18:30 開始 · 勝どきビュータワー 2F": {
+  "zh": "今天 18:30 开始 · 勝どきビュータワー 2F",
+  "en": "Today 18:30 · Kachidoki View Tower 2F",
+  "src": "desktop"
+ },
+ "受付 QR": {
+  "zh": "签到 QR",
+  "en": "Check-in QR",
+  "src": "desktop"
+ },
+ "受付でこの画面を見せてください": {
+  "zh": "在签到处出示这个页面",
+  "en": "Show this screen at check-in",
+  "src": "desktop"
+ },
+ "受付番号": {
+  "zh": "签到号",
+  "en": "Check-in no.",
+  "src": "desktop"
+ },
+ "QR が読めないときは「中村 拓也」と名前をお伝えください · 受付が済むと、会場モードに切り替わります": {
+  "zh": "扫不出 QR 时，报上名字「中村 拓也」即可 · 签到后自动切换到会场模式",
+  "en": "If the QR won't scan, just give your name, “中村 拓也” · venue mode opens once you're checked in",
+  "src": "desktop"
+ },
+ "今夜の流れ": {
+  "zh": "今晚流程",
+  "en": "Tonight",
+  "src": "desktop"
+ },
+ "開会": {
+  "zh": "开场",
+  "en": "Opening",
+  "src": "desktop"
+ },
+ "登壇": {
+  "zh": "演讲",
+  "en": "Talk",
+  "src": "desktop"
+ },
+ "あなたの席": {
+  "zh": "你的座位",
+  "en": "Your seat",
+  "src": "desktop"
+ },
+ "19:45 ·「資金調達」": {
+  "zh": "19:45 ·「融资」",
+  "en": "19:45 · Fundraising",
+  "src": "desktop"
+ },
+ "6名 · 申込内容から": {
+  "zh": "6 人 · 来自报名内容",
+  "en": "6 · from sign-ups",
+  "src": "desktop"
+ },
+ "会場モードを終える": {
+  "zh": "退出会场模式",
+  "en": "Exit venue mode",
+  "src": "desktop"
+ },
+ "19:53 · ラウンド 1 / 2": {
+  "zh": "19:53 · 第 1 / 2 轮",
+  "en": "19:53 · Round 1 / 2",
+  "src": "desktop"
+ },
+ "勝どきビュータワー 2F ラウンジ · 受付済み 23人": {
+  "zh": "勝どきビュータワー 2F 休息室 · 已签到 23 人",
+  "en": "Kachidoki View Tower 2F lounge · 23 checked in",
+  "src": "desktop"
+ },
+ "人": {
+  "zh": "人",
+  "en": " people",
+  "src": "desktop"
+ },
+ "おすすめ": {
+  "zh": "推荐",
+  "en": "Recommended",
+  "src": "desktop"
+ },
+ "全員": {
+  "zh": "全部以",
+  "en": "All come in at",
+  "src": "desktop"
+ },
+ "人脈に追加済み": {
+  "zh": "已加入人脉",
+  "en": "Added to network",
+  "src": "desktop"
+ },
+ "人脈にいます · 同じ席": {
+  "zh": "已在人脉中 · 同桌",
+  "en": "In your network · same table",
+  "src": "desktop"
+ },
+ "Round 2 で同席": {
+  "zh": "Round 2 同桌",
+  "en": "Same table in Round 2",
+  "src": "desktop"
+ },
+ "テーブル 5": {
+  "zh": "5 号桌",
+  "en": "Table 5",
+  "src": "desktop"
+ },
+ "小林 誠": {
+  "zh": "小林 誠",
+  "en": "小林 誠",
+  "src": "desktop"
+ },
+ "テーブル 9": {
+  "zh": "9 号桌",
+  "en": "Table 9",
+  "src": "desktop"
+ },
+ "周 婷": {
+  "zh": "周 婷",
+  "en": "周 婷",
+  "src": "desktop"
+ },
+ "受付前": {
+  "zh": "未签到",
+  "en": "Not checked in",
+  "src": "desktop"
+ },
+ "会う準備で選んだ人 · 受付していない人は会場にいない可能性があります": {
+  "zh": "见面准备里选的人 · 未签到的人可能不在会场",
+  "en": "People from your prep · those not checked in may not be here",
+  "src": "desktop"
+ },
+ "テーブル 2": {
+  "zh": "2 号桌",
+  "en": "Table 2",
+  "src": "desktop"
+ },
+ "高橋 誠": {
+  "zh": "高橋 誠",
+  "en": "高橋 誠",
+  "src": "desktop"
+ },
+ "清水 玲奈": {
+  "zh": "清水 玲奈",
+  "en": "清水 玲奈",
+  "src": "desktop"
+ },
+ "テーブル 4": {
+  "zh": "4 号桌",
+  "en": "Table 4",
+  "src": "desktop"
+ },
+ "テーブル 6": {
+  "zh": "6 号桌",
+  "en": "Table 6",
+  "src": "desktop"
+ },
+ "山本 彩": {
+  "zh": "山本 彩",
+  "en": "山本 彩",
+  "src": "desktop"
+ },
+ "20:31 · ラウンド 2 / 2": {
+  "zh": "20:31 · 第 2 / 2 轮",
+  "en": "20:31 · Round 2 / 2",
+  "src": "desktop"
+ },
+ "あなたの席 · Round 2": {
+  "zh": "你的座位 · Round 2",
+  "en": "Your seat · Round 2",
+  "src": "desktop"
+ },
+ "テーマ「日本進出」": {
+  "zh": "话题「进入日本」",
+  "en": "Topic: Entering Japan",
+  "src": "desktop"
+ },
+ "新しく": {
+  "zh": "新来",
+  "en": "New",
+  "src": "desktop"
+ },
+ "Round 1 から同じ席": {
+  "zh": "Round 1 起同桌",
+  "en": "Same table since Round 1",
+  "src": "desktop"
+ },
+ "次に話す人": {
+  "zh": "接下来聊谁",
+  "en": "Talk to next",
+  "src": "desktop"
+ },
+ "シリーズA 調達済み。採用の進め方を聞きたいと申込に書いています": {
+  "zh": "已完成 A 轮，报名时写了想请教招聘怎么做",
+  "en": "Series A raised. Wrote in sign-up that she wants hiring advice",
+  "src": "desktop"
+ },
+ "前回 10/14 にメール。そのあと返信が止まっています": {
+  "zh": "上次 10/14 发过邮件，之后就没有回复了",
+  "en": "Last emailed 10/14. No reply since",
+  "src": "desktop"
+ },
+ "日本法人を立ち上げたばかり。物流の相談先を探しています": {
+  "zh": "刚设立日本公司，在找能商量物流的人",
+  "en": "Just set up a Japan entity. Looking for logistics advice",
+  "src": "desktop"
+ },
+ "おすすめをすべて見る": {
+  "zh": "查看全部推荐",
+  "en": "See all picks",
+  "src": "desktop"
+ },
+ "伊藤 直子さんを人脈に追加しました": {
+  "zh": "已把伊藤 直子加入人脉",
+  "en": "Added 伊藤 直子 to your network",
+  "src": "desktop"
+ },
+ "見る": {
+  "zh": "查看",
+  "en": "View",
+  "src": "desktop"
+ },
+ "20:05 · ラウンド 1 / 2": {
+  "zh": "20:05 · 第 1 / 2 轮",
+  "en": "20:05 · Round 1 / 2",
+  "src": "desktop"
+ },
+ "テーマ「協業・提携」": {
+  "zh": "话题「合作 · 结盟」",
+  "en": "Topic: Partnerships",
+  "src": "desktop"
+ },
+ "受付で見せてください": {
+  "zh": "请在签到处出示",
+  "en": "Show at check-in",
+  "src": "desktop"
+ },
+ "席は主催者が決めます": {
+  "zh": "座位由主办方安排",
+  "en": "The host sets seats",
+  "src": "desktop"
+ },
+ "席が決まると、ここに出ます": {
+  "zh": "座位定了会显示在这里",
+  "en": "Your seat will show here once set",
+  "src": "desktop"
+ },
+ "面談を提案する": {
+  "zh": "提议见面",
+  "en": "Ask to meet",
+  "src": "desktop"
+ },
+ "面談を提案": {
+  "zh": "提议见面",
+  "en": "Suggest a meeting",
+  "src": "desktop"
+ },
+ "日時の候補を 3つ選びます · 30分": {
+  "zh": "选 3 个候选时间 · 30 分钟",
+  "en": "Pick 3 time options · 30 min",
+  "src": "desktop"
+ },
+ "越境 EC · 創業者 · 今日 人脈に追加": {
+  "zh": "跨境电商 · 创始人 · 今天加入人脉",
+  "en": "Cross-border e-commerce · founder · added today",
+  "src": "desktop"
+ },
+ "30分 · オンライン": {
+  "zh": "30 分钟 · 线上",
+  "en": "30 min · online",
+  "src": "desktop"
+ },
+ "前の日": {
+  "zh": "前一天",
+  "en": "Previous day",
+  "src": "desktop"
+ },
+ "次の日": {
+  "zh": "后一天",
+  "en": "Next day",
+  "src": "desktop"
+ },
+ "Orbit 利用中 · いまは下書きだけつくれます": {
+  "zh": "对方在用 Orbit · 现在只能生成草稿",
+  "en": "On Orbit · you can only draft for now",
+  "src": "desktop"
+ },
+ "下書きをつくる": {
+  "zh": "写草稿",
+  "en": "Write a draft",
+  "src": "desktop"
+ },
+ "会場モードは App で": {
+  "zh": "会场模式请用 App",
+  "en": "Venue mode works best in the app",
+  "src": "desktop"
+ },
+ "受付・おすすめ・参加者・グループは、App でいちばん使いやすく動きます": {
+  "zh": "签到、推荐、参加者、分组在 App 里最好用",
+  "en": "Check-in, picks, attendees and groups work best in the app",
+  "src": "desktop"
+ },
+ "今日 18:30 · 勝どきビュータワー 2F": {
+  "zh": "今天 18:30 · 勝どきビュータワー 2F",
+  "en": "Today 18:30 · Kachidoki View Tower 2F",
+  "src": "desktop"
+ },
+ "App が入っていれば会場モードが開きます": {
+  "zh": "装了 App 会直接打开会场模式",
+  "en": "Opens venue mode if you have the app",
+  "src": "desktop"
+ },
+ "App を開く": {
+  "zh": "打开 App",
+  "en": "Open the app",
+  "src": "desktop"
+ },
+ "今日のふりかえり": {
+  "zh": "今日回顾",
+  "en": "Today's recap",
+  "src": "desktop"
+ },
+ "12/6（土）21:30 終了": {
+  "zh": "12/6（周六）21:30 结束",
+  "en": "Ended 12/6 (Sat) 21:30",
+  "src": "desktop"
+ },
+ "会った人を人脈に入れて、次の一手につなげましょう": {
+  "zh": "把见过的人加入人脉，接上下一步",
+  "en": "Add the people you met to your network and line up next steps",
+  "src": "desktop"
+ },
+ "今日はまだ誰も人脈に追加していません。参加者一覧から選ぶか、まとめて追加できます": {
+  "zh": "今天还没有把任何人加入人脉。可以从参加者名单里选，也可以一次全部加入",
+  "en": "You haven't added anyone today. Pick from the attendee list or add them all at once",
+  "src": "desktop"
+ },
+ "参加者一覧から選ぶ": {
+  "zh": "从参加者名单选",
+  "en": "Pick from attendees",
+  "src": "desktop"
+ },
+ "記録するとこう並びます": {
+  "zh": "记录后会这样排列",
+  "en": "Once logged, it looks like this",
+  "src": "desktop"
+ },
+ "12/9（火）": {
+  "zh": "12/9（周二）",
+  "en": "12/9 (Tue)",
+  "src": "desktop"
+ },
+ "フォロー日": {
+  "zh": "跟进日",
+  "en": "Follow-up date",
+  "src": "desktop"
+ },
+ "華信キャピタル": {
+  "zh": "華信キャピタル",
+  "en": "華信キャピタル",
+  "src": "desktop"
+ },
+ "作成済み · お礼": {
+  "zh": "已写好 · 感谢",
+  "en": "Drafted · thanks",
+  "src": "desktop"
+ },
+ "12/10（水）": {
+  "zh": "12/10（周三）",
+  "en": "12/10 (Wed)",
+  "src": "desktop"
+ },
+ "名刺・メモから追加": {
+  "zh": "从名片或笔记添加",
+  "en": "Add from cards or notes",
+  "src": "desktop"
+ },
+ "もらった名刺をスキャン": {
+  "zh": "扫描收到的名片",
+  "en": "Scan cards you got",
+  "src": "desktop"
+ },
+ "スマホで撮影 → ここに反映": {
+  "zh": "用手机拍 → 显示在这里",
+  "en": "Snap on your phone → shows here",
+  "src": "desktop"
+ },
+ "最大 100枚": {
+  "zh": "最多 100 张",
+  "en": "Up to 100",
+  "src": "desktop"
+ },
+ "音声メモから": {
+  "zh": "用语音笔记",
+  "en": "From a voice memo",
+  "src": "desktop"
+ },
+ "話した内容を一言で": {
+  "zh": "一句话说说聊了什么",
+  "en": "Say what you talked about",
+  "src": "desktop"
+ },
+ "まとめて人脈に追加": {
+  "zh": "一次加入人脉",
+  "en": "Add all to network",
+  "src": "desktop"
+ },
+ "まだ人脈にいない参加者を、一度に入れられます": {
+  "zh": "还不在人脉里的参加者，可以一次加进来",
+  "en": "Add every attendee not yet in your network in one go",
+  "src": "desktop"
+ },
+ "参加者 48 名をまとめて人脈に追加": {
+  "zh": "把 48 位参加者一次加入人脉",
+  "en": "Add all 48 attendees to network",
+  "src": "desktop"
+ },
+ "詳細": {
+  "zh": "详情",
+  "en": "Details",
+  "src": "desktop"
+ },
+ "12/6（土）· 参加者 48名": {
+  "zh": "12/6（周六）· 参加者 48 人",
+  "en": "12/6 (Sat) · 48 attendees",
+  "src": "desktop"
+ },
+ "同席した人": {
+  "zh": "同桌的人",
+  "en": "Tablemates",
+  "src": "desktop"
+ },
+ "お礼の下書き": {
+  "zh": "感谢信草稿",
+  "en": "Thank-you draft",
+  "src": "desktop"
+ },
+ "件": {
+  "zh": " 件",
+  "en": " ",
+  "src": "desktop"
+ },
+ "会った人": {
+  "zh": "见过的人",
+  "en": "People met",
+  "src": "desktop"
+ },
+ "同じテーブルだった人": {
+  "zh": "同一桌的人",
+  "en": "People at your table",
+  "src": "desktop"
+ },
+ "テーマ「日本進出」· 林 美和 も同席": {
+  "zh": "话题「进入日本」· 林 美和 也同桌",
+  "en": "Topic: Entering Japan · 林 美和 also at the table",
+  "src": "desktop"
+ },
+ "東都ベンチャーズ": {
+  "zh": "東都ベンチャーズ",
+  "en": "東都ベンチャーズ",
+  "src": "desktop"
+ },
+ "今日のまとめ": {
+  "zh": "今日小结",
+  "en": "Today's summary",
+  "src": "desktop"
+ },
+ "AI 下書き · 編集できます": {
+  "zh": "AI 草稿 · 可以修改",
+  "en": "AI draft · editable",
+  "src": "desktop"
+ },
+ "編集": {
+  "zh": "编辑",
+  "en": "Edit",
+  "src": "desktop"
+ },
+ "同じテーブルの投資家 2名（林さん・伊藤さん）と話せました。伊藤さんとは 12/10 の面談候補を出しています。陳さんとは物流の話で意気投合、資料を送る約束をしました。": {
+  "zh": "和同桌的 2 位投资人（林 美和、伊藤 直子）聊上了。已给伊藤 直子发了 12/10 的面谈时间候选。和陳 思遠聊物流很投机，约好发资料给他。",
+  "en": "You talked with the 2 investors at your table (林 美和 and 伊藤 直子). You've sent 伊藤 直子 a 12/10 meeting option. You hit it off with 陳 思遠 over logistics and promised to send him some material.",
+  "src": "desktop"
+ },
+ "根拠：席の記録 · 会場のメモ 2件": {
+  "zh": "依据：座位记录 · 会场笔记 2 条",
+  "en": "Based on: seat log · 2 venue notes",
+  "src": "desktop"
+ },
+ "次の一手": {
+  "zh": "下一步",
+  "en": "Next step",
+  "src": "desktop"
+ },
+ "✓ の行だけ確定します": {
+  "zh": "只确认打 ✓ 的行",
+  "en": "Only ✓ rows are confirmed",
+  "src": "desktop"
+ },
+ "下書き": {
+  "zh": "草稿",
+  "en": "Draft",
+  "src": "desktop"
+ },
+ "あとで": {
+  "zh": "稍后",
+  "en": "Later",
+  "src": "desktop"
+ },
+ "2名分を確定する": {
+  "zh": "确认 2 人",
+  "en": "Confirm 2",
+  "src": "desktop"
+ },
+ "スキャン": {
+  "zh": "扫描",
+  "en": "Scan",
+  "src": "desktop"
+ },
+ "録音": {
+  "zh": "录音",
+  "en": "Record",
+  "src": "desktop"
+ },
+ "新しく追加": {
+  "zh": "新添加",
+  "en": "New",
+  "src": "desktop"
+ },
+ "すでに人脈にいる": {
+  "zh": "已在你的人脉里",
+  "en": "Already in your network",
+  "src": "desktop"
+ },
+ "張 雨涵・劉 洋・高橋 誠・清水 玲奈・山本 彩 ほか": {
+  "zh": "張 雨涵・劉 洋・高橋 誠・清水 玲奈・山本 彩 等",
+  "en": "張 雨涵, 劉 洋, 高橋 誠, 清水 玲奈, 山本 彩 and others",
+  "src": "desktop"
+ },
+ "どの項目が入るか": {
+  "zh": "会加入哪些信息",
+  "en": "What gets added",
+  "src": "desktop"
+ },
+ "人脈に追加する": {
+  "zh": "加入人脉",
+  "en": "Add to network",
+  "src": "desktop"
+ },
+ "名前・会社で検索": {
+  "zh": "按名字、公司搜索",
+  "en": "Search name or company",
+  "src": "desktop"
+ },
+ "すべて 24": {
+  "zh": "全部 24",
+  "en": "All 24",
+  "src": "desktop"
+ },
+ "未作成 19": {
+  "zh": "未写 19",
+  "en": "Not drafted 19",
+  "src": "desktop"
+ },
+ "ハルモニア": {
+  "zh": "ハルモニア",
+  "en": "ハルモニア",
+  "src": "desktop"
+ },
+ "作成済み · 採用の相談": {
+  "zh": "已写好 · 招聘咨询",
+  "en": "Drafted · hiring chat",
+  "src": "desktop"
+ },
+ "12/11（木）": {
+  "zh": "12/11（周四）",
+  "en": "12/11 (Thu)",
+  "src": "desktop"
+ },
+ "深圳ハードウェア": {
+  "zh": "深圳ハードウェア",
+  "en": "深圳ハードウェア",
+  "src": "desktop"
+ },
+ "グロース会計事務所": {
+  "zh": "グロース会計事務所",
+  "en": "グロース会計事務所",
+  "src": "desktop"
+ },
+ "5名分を確定する": {
+  "zh": "确认 5 人",
+  "en": "Confirm 5",
+  "src": "desktop"
+ },
+ "AI 下書き": {
+  "zh": "AI 草稿",
+  "en": "AI draft",
+  "src": "desktop"
+ },
+ "陳さんとは物流、伊藤さんとはシリーズA の話が中心でした。": {
+  "zh": "和陳 思遠主要聊了物流，和伊藤 直子主要聊了 A 轮。",
+  "en": "With 陳 思遠 it was mostly logistics; with 伊藤 直子, mostly the Series A.",
+  "src": "desktop"
+ },
+ "根拠：席の記録 · 会場のメモ": {
+  "zh": "依据：座位记录 · 会场笔记",
+  "en": "Based on: seat log · venue notes",
+  "src": "desktop"
+ },
+ "越境 EC · 創業者 · 12/6 に人脈に追加": {
+  "zh": "跨境电商 · 创始人 · 12/6 加入人脉",
+  "en": "Cross-border e-commerce · founder · added 12/6",
+  "src": "desktop"
+ },
+ "宛先": {
+  "zh": "收件人",
+  "en": "To",
+  "src": "desktop"
+ },
+ "件名": {
+  "zh": "主题",
+  "en": "Subject",
+  "src": "desktop"
+ },
+ "昨日はありがとうございました（日中創業交流会 Vol.5）": {
+  "zh": "昨天谢谢你（日中創業交流会 Vol.5）",
+  "en": "Thanks for yesterday (日中創業交流会 Vol.5)",
+  "src": "desktop"
+ },
+ "本文": {
+  "zh": "正文",
+  "en": "Body",
+  "src": "desktop"
+ },
+ "陳さん\n\n昨日はテーブル 7 でご一緒できてうれしかったです。Lineup の中村です。\nお話しした、日本の倉庫選びのチェックリストをお送りします。\n\n物流パートナーの件、もしよければ来週 30分ほどお話しできませんか。\n候補：12/9（火）10:00 / 12/10（水）14:00\n\n中村 拓也": {
+  "zh": "陳 思遠，你好：\n\n昨天在 7 号桌和你同桌很开心，我是 Lineup 的中村。\n把聊到的日本选仓库检查清单发给你。\n\n物流伙伴的事，方便的话下周能聊 30 分钟左右吗？\n候选时间：12/9（周二）10:00 / 12/10（周三）14:00\n\n中村 拓也",
+  "en": "Hi 陳 思遠,\n\nIt was great sharing Table 7 with you yesterday. This is 中村 from Lineup.\nHere's the checklist for choosing a warehouse in Japan that I mentioned.\n\nOn the logistics partner question, could we talk for about 30 minutes next week?\nOptions: 12/9 (Tue) 10:00 / 12/10 (Wed) 14:00\n\n中村 拓也",
+  "src": "desktop"
+ },
+ "根拠：会場のメモ「倉庫選び · 資料を送る」· Round 2 テーブル 7": {
+  "zh": "依据：会场笔记「选仓库 · 发资料」· Round 2 7 号桌",
+  "en": "Based on: venue note “warehouse · send material” · Round 2 Table 7",
+  "src": "desktop"
+ },
+ "メールアプリで開く": {
+  "zh": "用邮件应用打开",
+  "en": "Open in mail app",
+  "src": "desktop"
+ },
+ "6月": {
+  "zh": "6月",
+  "en": "Jun",
+  "src": "desktop"
+ },
+ "面談": {
+  "zh": "会面",
+  "en": "Meeting",
+  "src": "desktop"
+ },
+ "/ 3 確定": {
+  "zh": "/ 3 已确认",
+  "en": "/ 3 confirmed",
+  "src": "desktop"
+ },
+ "参加した": {
+  "zh": "参加了",
+  "en": "Attended",
+  "src": "desktop"
+ },
+ "6/21（土）· 受付番号 17": {
+  "zh": "6/21（周六）· 签到号 17",
+  "en": "6/21 (Sat) · check-in no. 17",
+  "src": "desktop"
+ },
+ "参加者を見る": {
+  "zh": "查看参加者",
+  "en": "See attendees",
+  "src": "desktop"
+ },
+ "M&A アドバイザー · テーブル 2": {
+  "zh": "M&A 顾问 · 2 号桌",
+  "en": "M&A advisor · Table 2",
+  "src": "desktop"
+ },
+ "日新商事 · 新規事業 · テーブル 5": {
+  "zh": "日新商事 · 新业务 · 5 号桌",
+  "en": "日新商事 · New business · Table 5",
+  "src": "desktop"
+ },
+ "第4回｜中日の資金調達、何が違う？": {
+  "zh": "第 4 期｜中日融资，到底哪里不一样？",
+  "en": "#4 | Raising money in China vs Japan: what's different?",
+  "src": "desktop"
+ },
+ "中国と日本で資金調達を経験した起業家・投資家が、テーブルごとに実例を持ち寄る回です。登壇 1 本とテーブルトーク 2 ラウンド。": {
+  "zh": "在中日两地都融过资的创业者和投资人，按桌分享真实案例。1 场演讲 + 2 轮桌边交流。",
+  "en": "Founders and investors who have raised in both China and Japan bring real cases to each table. One talk and two rounds of table talks.",
+  "src": "desktop"
+ },
+ "参加対象：起業家、投資家、事業会社の新規事業担当。": {
+  "zh": "面向：创业者、投资人、企业新业务负责人。",
+  "en": "For: founders, investors and corporate new-business leads.",
+  "src": "desktop"
+ },
+ "登壇：中日の資金調達の違い": {
+  "zh": "演讲：中日融资的差异",
+  "en": "Talk: How fundraising differs in China and Japan",
+  "src": "desktop"
+ },
+ "次回": {
+  "zh": "下一场",
+  "en": "Next",
+  "src": "desktop"
+ },
+ "第2回 中日创业交流会": {
+  "zh": "第2回 中日创业交流会",
+  "en": "第2回 中日创业交流会",
+  "src": "desktop"
+ },
+ "33名": {
+  "zh": "33 人",
+  "en": "33 people",
+  "src": "desktop"
+ },
+ "会場の記録": {
+  "zh": "会场记录",
+  "en": "Venue record",
+  "src": "desktop"
+ },
+ "ふりかえり": {
+  "zh": "回顾",
+  "en": "Recap",
+  "src": "desktop"
+ },
+ "このイベントは見つかりません": {
+  "zh": "找不到这个活动",
+  "en": "Event not found",
+  "src": "desktop"
+ },
+ "リンクが古いか、主催者が公開をやめた可能性があります": {
+  "zh": "链接可能已失效，或主办方已停止公开",
+  "en": "The link may be out of date, or the host stopped sharing it",
+  "src": "desktop"
+ },
+ "これからのイベント": {
+  "zh": "接下来的活动",
+  "en": "Upcoming events",
+  "src": "desktop"
+ },
+ "参加イベント": {
+  "zh": "我的活动",
+  "en": "My events",
+  "src": "desktop"
+ },
+ "イベント名・主催で検索": {
+  "zh": "按活动名、主办方搜索",
+  "en": "Search event or host",
+  "src": "desktop"
+ },
+ "知り合い 2": {
+  "zh": "认识的人 2",
+  "en": "People you know 2",
+  "src": "desktop"
+ },
+ "会った人 3": {
+  "zh": "见过的人 3",
+  "en": "Met 3",
+  "src": "desktop"
+ },
+ "5月": {
+  "zh": "5月",
+  "en": "May",
+  "src": "desktop"
+ },
+ "会った人 2": {
+  "zh": "见过的人 2",
+  "en": "Met 2",
+  "src": "desktop"
+ },
+ "参加コード": {
+  "zh": "参加码",
+  "en": "Event code",
+  "src": "desktop"
+ },
+ "参加コードをお持ちですか？": {
+  "zh": "有参加码吗？",
+  "en": "Have an event code?",
+  "src": "desktop"
+ },
+ "主催者からのコードで参加登録できます": {
+  "zh": "用主办方给的码报名",
+  "en": "Sign up with the code from the host",
+  "src": "desktop"
+ },
+ "入力する": {
+  "zh": "输入",
+  "en": "Enter",
+  "src": "desktop"
+ },
+ "これからの参加予定はありません": {
+  "zh": "接下来没有要参加的活动",
+  "en": "Nothing coming up",
+  "src": "desktop"
+ },
+ "まだ参加したイベントはありません": {
+  "zh": "还没有参加过的活动",
+  "en": "No past events yet",
+  "src": "desktop"
+ },
+ "探す": {
+  "zh": "发现",
+  "en": "Discover",
+  "src": "desktop"
+ },
+ "参加するとこう並びます": {
+  "zh": "参加后会这样排列",
+  "en": "Once you sign up, it looks like this",
+  "src": "desktop"
+ },
+ "イベント名": {
+  "zh": "活动名称",
+  "en": "Event name",
+  "src": "desktop"
+ },
+ "11月": {
+  "zh": "11月",
+  "en": "Nov",
+  "src": "desktop"
+ },
+ "参加コードを入力": {
+  "zh": "输入参加码",
+  "en": "Enter event code",
+  "src": "desktop"
+ },
+ "主催者から届いた 8文字のコード": {
+  "zh": "主办方发来的 8 位码",
+  "en": "The 8-character code from the host",
+  "src": "desktop"
+ },
+ "8桁のコードを入力してください": {
+  "zh": "请输入 8 位码",
+  "en": "Enter the 8-character code",
+  "src": "desktop"
+ },
+ "開く": {
+  "zh": "打开",
+  "en": "Open",
+  "src": "desktop"
+ },
+ "URL で評価": {
+  "zh": "用网址评估",
+  "en": "Assess a link",
+  "src": "desktop"
+ },
+ "調べたイベントを検索": {
+  "zh": "搜索查过的活动",
+  "en": "Search checked events",
+  "src": "desktop"
+ },
+ "調べる": {
+  "zh": "查看",
+  "en": "Check",
+  "src": "desktop"
+ },
+ "予定": {
+  "zh": "日程",
+  "en": "Schedule",
+  "src": "desktop"
+ },
+ "調べた結果": {
+  "zh": "查看结果",
+  "en": "Results",
+  "src": "desktop"
+ },
+ "元のページ": {
+  "zh": "原页面",
+  "en": "Original page",
+  "src": "desktop"
+ },
+ "peatix.com から読み取りました · 11/27": {
+  "zh": "已从 peatix.com 读取 · 11/27",
+  "en": "Read from peatix.com · 11/27",
+  "src": "desktop"
+ },
+ "シリーズA 実務勉強会 #12": {
+  "zh": "シリーズA 実務勉強会 #12",
+  "en": "シリーズA 実務勉強会 #12",
+  "src": "desktop"
+ },
+ "スタートアップ CFO 会": {
+  "zh": "スタートアップ CFO 会",
+  "en": "スタートアップ CFO 会",
+  "src": "desktop"
+ },
+ "日時": {
+  "zh": "日期",
+  "en": "Date",
+  "src": "desktop"
+ },
+ "12/12（金）19:00–21:00": {
+  "zh": "12/12（周五）19:00–21:00",
+  "en": "12/12 (Fri) 19:00–21:00",
+  "src": "desktop"
+ },
+ "場所": {
+  "zh": "地点",
+  "en": "Place",
+  "src": "desktop"
+ },
+ "オンライン": {
+  "zh": "线上",
+  "en": "Online",
+  "src": "desktop"
+ },
+ "参加費": {
+  "zh": "费用",
+  "en": "Fee",
+  "src": "desktop"
+ },
+ "見送る": {
+  "zh": "跳过",
+  "en": "Skip",
+  "src": "desktop"
+ },
+ "参加予定に追加": {
+  "zh": "标记为将参加",
+  "en": "Mark as going",
+  "src": "desktop"
+ },
+ "これまでの評価": {
+  "zh": "以往的评估",
+  "en": "Past assessments",
+  "src": "desktop"
+ },
+ "件のうち 1 件は、あなたの予定とぶつかります": {
+  "zh": " 场中有 1 场和你的日程冲突",
+  "en": " checked · 1 clashes with your schedule",
+  "src": "desktop"
+ },
+ "あなたの目標と予定に照らして読み取ります": {
+  "zh": "对照你的目标和日程来读取",
+  "en": "Read against your goal and schedule",
+  "src": "desktop"
+ },
+ "ポスター": {
+  "zh": "海报",
+  "en": "Poster",
+  "src": "desktop"
+ },
+ "調べたイベント": {
+  "zh": "查过的活动",
+  "en": "Checked events",
+  "src": "desktop"
+ },
+ "新しい順": {
+  "zh": "最新在前",
+  "en": "Newest first",
+  "src": "desktop"
+ },
+ "製造業 DX カンファレンス 大阪": {
+  "zh": "製造業 DX カンファレンス 大阪",
+  "en": "製造業 DX カンファレンス 大阪",
+  "src": "desktop"
+ },
+ "丸の内スタートアップ朝会 #42": {
+  "zh": "丸の内スタートアップ朝会 #42",
+  "en": "丸の内スタートアップ朝会 #42",
+  "src": "desktop"
+ },
+ "同じ時間に予定があります": {
+  "zh": "同一时间已有安排",
+  "en": "You have plans at that time",
+  "src": "desktop"
+ },
+ "読み取り中": {
+  "zh": "读取中",
+  "en": "Reading",
+  "src": "desktop"
+ },
+ "読み取り中…": {
+  "zh": "读取中…",
+  "en": "Reading…",
+  "src": "desktop"
+ },
+ "ページの読み取り": {
+  "zh": "读取页面",
+  "en": "Reading the page",
+  "src": "desktop"
+ },
+ "2秒": {
+  "zh": "2 秒",
+  "en": "2s",
+  "src": "desktop"
+ },
+ "読み取れませんでした": {
+  "zh": "没能读取",
+  "en": "Couldn't read",
+  "src": "desktop"
+ },
+ "ログインが必要なページ": {
+  "zh": "需要登录的页面",
+  "en": "This page needs a login",
+  "src": "desktop"
+ },
+ "会員限定のため本文を取得できません": {
+  "zh": "仅限会员，无法读取正文",
+  "en": "Members only — Orbit can't read the page",
+  "src": "desktop"
+ },
+ "別の方法で続けられます": {
+  "zh": "可以换个方式继续",
+  "en": "You can continue another way",
+  "src": "desktop"
+ },
+ "ページの本文を貼り付ける": {
+  "zh": "粘贴页面正文",
+  "en": "Paste the page text",
+  "src": "desktop"
+ },
+ "ログイン後に全文コピー → ここに貼るだけ": {
+  "zh": "登录后复制全文 → 粘贴到这里",
+  "en": "Sign in, copy all, paste here",
+  "src": "claude-390"
+ },
+ "スクリーンショットを選ぶ": {
+  "zh": "选择截图",
+  "en": "Choose a screenshot",
+  "src": "desktop"
+ },
+ "告知画面を撮って読み取ります": {
+  "zh": "截下活动页面来读取",
+  "en": "Orbit reads a screenshot of the page",
+  "src": "desktop"
+ },
+ "日時・場所・参加費だけ入力": {
+  "zh": "只填日期、地点和费用",
+  "en": "Enter just date, place and fee",
+  "src": "desktop"
+ },
+ "3項目だけで調べる（精度は下がります）": {
+  "zh": "只用 3 项查看（准确度会降低）",
+  "en": "A quick check from 3 items (less precise)",
+  "src": "desktop"
+ },
+ "別の URL を試す": {
+  "zh": "试另一个网址",
+  "en": "Try another link",
+  "src": "desktop"
+ },
+ "評価": {
+  "zh": "评估",
+  "en": "Assess",
+  "src": "desktop"
+ },
+ "ポスターの一部だけ読み取れました": {
+  "zh": "只读到海报的一部分",
+  "en": "Only part of the poster could be read",
+  "src": "desktop"
+ },
+ "調べるのに必要な3項目 · わかる範囲で大丈夫。「不明」のままでも調べられます": {
+  "zh": "查看需要这 3 项 · 知道多少填多少，保持「不明」也能查",
+  "en": "3 items needed · fill in what you know; “Unknown” still works",
+  "src": "desktop"
+ },
+ "ブレを検出": {
+  "zh": "检测到模糊",
+  "en": "Blur detected",
+  "src": "desktop"
+ },
+ "名称": {
+  "zh": "名称",
+  "en": "Name",
+  "src": "desktop"
+ },
+ "東京 Founders Night 2026 冬": {
+  "zh": "東京 Founders Night 2026 冬",
+  "en": "東京 Founders Night 2026 冬",
+  "src": "desktop"
+ },
+ "推測": {
+  "zh": "推测",
+  "en": "Guess",
+  "src": "desktop"
+ },
+ "12/13（土）19:00": {
+  "zh": "12/13（周六）19:00",
+  "en": "12/13 (Sat) 19:00",
+  "src": "desktop"
+ },
+ "ポスターの「12.13 SAT」から": {
+  "zh": "来自海报上的「12.13 SAT」",
+  "en": "From “12.13 SAT” on the poster",
+  "src": "desktop"
+ },
+ "読み取れず": {
+  "zh": "未识别到",
+  "en": "Unreadable",
+  "src": "desktop"
+ },
+ "会場名・エリア": {
+  "zh": "场地或区域",
+  "en": "Venue or area",
+  "src": "desktop"
+ },
+ "無料": {
+  "zh": "免费",
+  "en": "Free",
+  "src": "desktop"
+ },
+ "有料": {
+  "zh": "收费",
+  "en": "Paid",
+  "src": "desktop"
+ },
+ "不明": {
+  "zh": "不明",
+  "en": "Unknown",
+  "src": "desktop"
+ },
+ "この内容で調べる": {
+  "zh": "用这些内容查看",
+  "en": "Check with this",
+  "src": "desktop"
+ },
+ "イベント名・主催・場所で検索": {
+  "zh": "按活动名、主办方、地点搜索",
+  "en": "Search event, host, place",
+  "src": "desktop"
+ },
+ "1件": {
+  "zh": "1 条",
+  "en": "1",
+  "src": "desktop"
+ },
+ "あなたの業界の人": {
+  "zh": "你所在行业的人",
+  "en": "People in your industry",
+  "src": "desktop"
+ },
+ "参加 48 名": {
+  "zh": "参加 48 人",
+  "en": "48 going",
+  "src": "desktop"
+ },
+ "これから": {
+  "zh": "即将开始",
+  "en": "Upcoming",
+  "src": "desktop"
+ },
+ "12/11（木）19:00 · 丸の内": {
+  "zh": "12/11（周四）19:00 · 丸之内",
+  "en": "12/11 (Thu) 19:00 · Marunouchi",
+  "src": "desktop"
+ },
+ "参加 62 名": {
+  "zh": "参加 62 人",
+  "en": "62 going",
+  "src": "desktop"
+ },
+ "CFO Night 実行委員会": {
+  "zh": "CFO Night 実行委員会",
+  "en": "CFO Night 実行委員会",
+  "src": "desktop"
+ },
+ "早割あと 2 日": {
+  "zh": "早鸟价还剩 2 天",
+  "en": "Early bird: 2 days left",
+  "src": "desktop"
+ },
+ "1/15（木）終日 · 品川": {
+  "zh": "1/15（周四）全天 · 品川",
+  "en": "1/15 (Thu) all day · Shinagawa",
+  "src": "desktop"
+ },
+ "参加 410 名": {
+  "zh": "参加 410 人",
+  "en": "410 going",
+  "src": "desktop"
+ },
+ "Peatix・connpass の URL を貼る": {
+  "zh": "粘贴 Peatix、connpass 链接",
+  "en": "Paste an event link",
+  "src": "desktop"
+ },
+ "フォロー中の主催": {
+  "zh": "关注的主办方",
+  "en": "Hosts you follow",
+  "src": "desktop"
+ },
+ "次回 12/6 · 申込受付中": {
+  "zh": "下一场 12/6 · 报名中",
+  "en": "Next 12/6 · open",
+  "src": "desktop"
+ },
+ "次回 12/11 · 申込受付中": {
+  "zh": "下一场 12/11 · 报名中",
+  "en": "Next 12/11 · open",
+  "src": "desktop"
+ },
+ "名": {
+  "zh": "人",
+  "en": "​",
+  "src": "desktop"
+ },
+ "申込者 62名より": {
+  "zh": "来自 62 位报名者",
+  "en": "From 62 sign-ups",
+  "src": "desktop"
+ },
+ "知り合い 1名が参加予定": {
+  "zh": "有 1 位认识的人将参加",
+  "en": "1 person you know is going",
+  "src": "desktop"
+ },
+ "予算 ¥3,000 を超えています": {
+  "zh": "超出预算 ¥3,000",
+  "en": "Over your ¥3,000 budget",
+  "src": "desktop"
+ },
+ "参加費 ¥5,000": {
+  "zh": "费用 ¥5,000",
+  "en": "Fee ¥5,000",
+  "src": "desktop"
+ },
+ "開催 18回 · 平均 58人参加": {
+  "zh": "已办 18 场 · 平均 58 人参加",
+  "en": "18 held · 58 attend on average",
+  "src": "desktop"
+ },
+ "資金調達": {
+  "zh": "融资",
+  "en": "Fundraising",
+  "src": "desktop"
+ },
+ "製造業 DX": {
+  "zh": "制造业 DX",
+  "en": "Manufacturing DX",
+  "src": "desktop"
+ },
+ "採用": {
+  "zh": "招聘",
+  "en": "Hiring",
+  "src": "desktop"
+ },
+ "経営管理": {
+  "zh": "经营管理",
+  "en": "Management",
+  "src": "desktop"
+ },
+ "ネットワーキング": {
+  "zh": "交流",
+  "en": "Networking",
+  "src": "desktop"
+ },
+ "IPO 準備": {
+  "zh": "IPO 准备",
+  "en": "IPO prep",
+  "src": "desktop"
+ },
+ "海外展開": {
+  "zh": "出海",
+  "en": "Going global",
+  "src": "desktop"
+ },
+ "形式": {
+  "zh": "形式",
+  "en": "Format",
+  "src": "desktop"
+ },
+ "登壇あり": {
+  "zh": "有演讲",
+  "en": "With talks",
+  "src": "desktop"
+ },
+ "交流会": {
+  "zh": "交流会",
+  "en": "Mixer",
+  "src": "desktop"
+ },
+ "少人数（〜30名）": {
+  "zh": "小规模（30 人以内）",
+  "en": "Small (up to 30)",
+  "src": "desktop"
+ },
+ "無料のみ": {
+  "zh": "仅免费",
+  "en": "Free only",
+  "src": "desktop"
+ },
+ "クリア": {
+  "zh": "清除",
+  "en": "Clear",
+  "src": "desktop"
+ },
+ "12件を表示": {
+  "zh": "显示 12 场",
+  "en": "Show 12",
+  "src": "desktop"
+ },
+ "該当するイベントはありません": {
+  "zh": "没有符合的活动",
+  "en": "No matching events",
+  "src": "desktop"
+ },
+ "条件を広げると、もっと見つかります": {
+  "zh": "放宽条件能找到更多",
+  "en": "Widen the filters to find more",
+  "src": "desktop"
+ },
+ "期間を「来月まで」に": {
+  "zh": "把时间放宽到「下个月内」",
+  "en": "Extend dates to next month",
+  "src": "desktop"
+ },
+ "+9件": {
+  "zh": "+9 场",
+  "en": "+9",
+  "src": "desktop"
+ },
+ "変更": {
+  "zh": "修改",
+  "en": "Edit",
+  "src": "claude-390"
+ },
+ "場所に「東京」を追加": {
+  "zh": "地点加上「东京」",
+  "en": "Add Tokyo to places",
+  "src": "desktop"
+ },
+ "+2件": {
+  "zh": "+2 场",
+  "en": "+2",
+  "src": "desktop"
+ },
+ "追加": {
+  "zh": "添加",
+  "en": "Add",
+  "src": "desktop"
+ },
+ "テーマ「IPO 準備」を外す": {
+  "zh": "去掉话题「IPO 准备」",
+  "en": "Remove topic “IPO prep”",
+  "src": "desktop"
+ },
+ "+6件": {
+  "zh": "+6 场",
+  "en": "+6",
+  "src": "desktop"
+ },
+ "すべて 1": {
+  "zh": "全部 1",
+  "en": "All 1",
+  "src": "desktop"
+ },
+ "12/6（土）18:30 · 勝どき · あと 7 日": {
+  "zh": "12/6（周六）18:30 · 勝どき · 还有 7 天",
+  "en": "12/6 (Sat) 18:30 · Kachidoki · in 7 days",
+  "src": "desktop"
+ },
+ "申し込み": {
+  "zh": "报名",
+  "en": "Sign-up",
+  "src": "desktop"
+ },
+ "「求めていること」を書く": {
+  "zh": "填写「想找什么」",
+  "en": "Write what you're looking for",
+  "src": "desktop"
+ },
+ "席とおすすめ（開始 1 時間前に公開）": {
+  "zh": "座位和推荐（开始前 1 小时公布）",
+  "en": "Seat and picks (out 1 hour before)",
+  "src": "desktop"
+ },
+ "Round 2 · テーブル 7 で同席": {
+  "zh": "Round 2 · 桌号7 で同席",
+  "en": "Round 2 · table 7 で同席",
+  "src": "product-tmpl"
+ },
+ "質問 3 / 5": {
+  "zh": "问题 3 / 5",
+  "en": "Question 3 of 5",
+  "src": "product-tmpl"
+ },
+ "提供": {
+  "zh": "可提供",
+  "en": "Offers",
+  "src": "product"
+ },
+ "残り 32分": {
+  "zh": "还剩32分钟",
+  "en": "32 min left",
+  "src": "product-tmpl"
+ },
+ "残り 29分": {
+  "zh": "还剩29分钟",
+  "en": "29 min left",
+  "src": "product-tmpl"
+ },
+ "残り 20分": {
+  "zh": "还剩20分钟",
+  "en": "20 min left",
+  "src": "product-tmpl"
+ },
+ "越境 EC": {
+  "zh": "跨境电商",
+  "en": "Cross-border e-commerce",
+  "src": "product"
+ },
+ "華信キャピタル · テーブル 2": {
+  "zh": "華信キャピタル · 2桌",
+  "en": "華信キャピタル · Table 2",
+  "src": "product-tmpl"
+ },
+ "ポスター・チラシの画像を選ぶ": {
+  "zh": "选择海报或传单图片",
+  "en": "Choose a poster or flyer image",
+  "src": "product"
+ },
+ "12/6（土）18:30–21:30 · 勝どきビュータワー 2F ラウンジ": {
+  "zh": "12/6（周六）18:30–21:30 · 勝どきビュータワー 2F 休息室",
+  "en": "12/6 (Sat) 18:30–21:30 · Kachidoki View Tower 2F lounge",
+  "src": "claude"
+ },
+ "¥3,000 · 定員 60名": {
+  "zh": "¥3,000 · 限 60 人",
+  "en": "¥3,000 · 60 spots",
+  "src": "claude"
+ },
+ "1 マス ≈ 2 人": {
+  "zh": "1 格 ≈ 2 人",
+  "en": "1 cell ≈ 2 people",
+  "src": "claude"
+ },
+ "48名": {
+  "zh": "48 人",
+  "en": "48",
+  "src": "claude"
+ },
+ "陳 ●●": {
+  "zh": "陳 ●●",
+  "en": "陳 ●●",
+  "src": "claude"
+ },
+ "林 ●●": {
+  "zh": "林 ●●",
+  "en": "林 ●●",
+  "src": "claude"
+ },
+ "張 ●●": {
+  "zh": "張 ●●",
+  "en": "張 ●●",
+  "src": "claude"
+ },
+ "高橋 ●●": {
+  "zh": "高橋 ●●",
+  "en": "Takahashi ●●",
+  "src": "claude"
+ },
+ "伊藤 ●●": {
+  "zh": "伊藤 ●●",
+  "en": "Ito ●●",
+  "src": "claude"
+ },
+ "清水 ●●": {
+  "zh": "清水 ●●",
+  "en": "Shimizu ●●",
+  "src": "claude"
+ },
+ "劉 ●●": {
+  "zh": "劉 ●●",
+  "en": "劉 ●●",
+  "src": "claude"
+ },
+ "山本 ●●": {
+  "zh": "山本 ●●",
+  "en": "Yamamoto ●●",
+  "src": "claude"
+ },
+ "名前は開始 1 時間前まで姓だけ · 連絡先は会のあとに追加できます": {
+  "zh": "开始前 1 小时内只显示姓 · 联系方式会后可添加",
+  "en": "Surnames only until 1 hr before · add contacts after",
+  "src": "claude"
+ },
+ "1/24（土）14:00–17:30 · 新橋（会場は申込者に連絡）": {
+  "zh": "1/24（周六）14:00–17:30 · 新橋（会场会通知报名者）",
+  "en": "1/24 (Sat) 14:00–17:30 · Shimbashi (venue sent to sign-ups)",
+  "src": "claude"
+ },
+ "参加費 未定 · 主催者が未入力 · 定員 60名": {
+  "zh": "参加费 未定 · 主办方未填写 · 限 60 人",
+  "en": "Fee TBD · not set by host · 60 spots",
+  "src": "claude"
+ },
+ "（木）": {
+  "zh": "（周四）",
+  "en": "(Thu)",
+  "src": "claude"
+ },
+ "参加確定 · 席とおすすめは開始 1 時間前に公開": {
+  "zh": "已确认参加 · 座位和推荐在开始前 1 小时公开",
+  "en": "Confirmed · seats & picks out 1 hr before",
+  "src": "claude"
+ },
+ "あなたの会いたい「起業家」です": {
+  "zh": "是你想见的「创业者」",
+  "en": "A founder you want to meet",
+  "src": "claude"
+ },
+ "話題をつくる": {
+  "zh": "生成话题",
+  "en": "Make topics",
+  "src": "claude"
+ },
+ "押したときに申込内容から作ります": {
+  "zh": "点一下就根据报名内容生成",
+  "en": "Made from sign-up answers when tapped",
+  "src": "claude"
+ },
+ "つくる": {
+  "zh": "生成",
+  "en": "Make",
+  "src": "claude"
+ },
+ "会のあとに表示されます": {
+  "zh": "会后显示",
+  "en": "Shows after the event",
+  "src": "claude"
+ },
+ "申込内容から · AI 下書き": {
+  "zh": "根据报名内容 · AI 草稿",
+  "en": "From sign-up · AI draft",
+  "src": "claude"
+ },
+ "「物流パートナーは、もう候補がありますか？」": {
+  "zh": "「物流合作伙伴已经有人选了吗？」",
+  "en": "“Do you have a logistics partner yet?”",
+  "src": "claude"
+ },
+ "会のあとに追加されます": {
+  "zh": "会后添加",
+  "en": "Added after the event",
+  "src": "claude"
+ },
+ "会社・役職・業界は入力済みです": {
+  "zh": "公司・职位・行业已填好",
+  "en": "Company, title and industry are filled in",
+  "src": "claude"
+ },
+ "会いやすい順": {
+  "zh": "好见面的排前面",
+  "en": "Easiest to meet first",
+  "src": "claude"
+ },
+ "不動産テックへの投資を増やしたいと申込に記入": {
+  "zh": "报名时写了想加大对不动产科技的投资",
+  "en": "Wrote in sign-up: wants more proptech investment",
+  "src": "claude"
+ },
+ "6/21 の第4回以来。シリーズA の進み具合": {
+  "zh": "6/21 第 4 回之后再没见。A 轮进展如何",
+  "en": "Since the 4th meetup on 6/21. How's Series A going",
+  "src": "claude"
+ },
+ "エンジニア採用の進め方を聞きたい": {
+  "zh": "想问问工程师招聘怎么做",
+  "en": "Ask how they hire engineers",
+  "src": "claude"
+ },
+ "申込内容から · あなたに合う順": {
+  "zh": "根据报名内容 · 按和你的契合度排序",
+  "en": "From sign-up · best match first",
+  "src": "claude"
+ },
+ "名前・会社・テーブルで検索": {
+  "zh": "搜索姓名・公司・桌号",
+  "en": "Search name, company, table",
+  "src": "claude"
+ },
+ "テーブルが 3 → 7 に変わりました": {
+  "zh": "桌号从 3 改到了 7",
+  "en": "Moved from table 3 to 7",
+  "src": "claude"
+ },
+ "新しく同席：陳 思遠、伊藤 直子": {
+  "zh": "新同桌：陳 思遠、伊藤 直子",
+  "en": "New tablemates: 陳 思遠, Naoko Ito",
+  "src": "claude"
+ },
+ "日本の倉庫選び。Round 2 から同席": {
+  "zh": "日本仓库怎么选。Round 2 起同桌",
+  "en": "Choosing a warehouse in Japan. Same table from Round 2",
+  "src": "claude"
+ },
+ "SaaS・製造業 DX への投資方針": {
+  "zh": "对 SaaS・制造业 DX 的投资方向",
+  "en": "Investment focus on SaaS & manufacturing DX",
+  "src": "claude"
+ },
+ "Round 1 の続き · 不動産テック": {
+  "zh": "接着 Round 1 聊 · 不动产科技",
+  "en": "Continue from Round 1 · proptech",
+  "src": "claude"
+ },
+ "テーブル 4 に入りました": {
+  "zh": "到了 4 号桌",
+  "en": "Joined table 4",
+  "src": "claude"
+ },
+ "事業承継・M&A の相談に乗っています": {
+  "zh": "在做事业传承・M&A 方面的咨询",
+  "en": "Advises on succession and M&A",
+  "src": "claude"
+ },
+ "中国市場との協業先を探していると申込に記入": {
+  "zh": "报名时写了在找中国市场的合作方",
+  "en": "Wrote in sign-up: seeking partners for the China market",
+  "src": "claude"
+ },
+ "12/9（火）10:00": {
+  "zh": "12/9（周二）10:00",
+  "en": "12/9 (Tue) 10:00",
+  "src": "claude"
+ },
+ "12/10（水）14:00": {
+  "zh": "12/10（周三）14:00",
+  "en": "12/10 (Wed) 14:00",
+  "src": "claude"
+ },
+ "12/11（木）16:00": {
+  "zh": "12/11（周四）16:00",
+  "en": "12/11 (Thu) 16:00",
+  "src": "claude"
+ },
+ "12/12（金）11:00": {
+  "zh": "12/12（周五）11:00",
+  "en": "12/12 (Fri) 11:00",
+  "src": "claude"
+ },
+ "Web で続ける": {
+  "zh": "在 Web 上继续",
+  "en": "Continue on web",
+  "src": "claude"
+ },
+ "日新商事": {
+  "zh": "日新商事",
+  "en": "Nisshin Shoji",
+  "src": "claude"
+ },
+ "作成済み · お礼 · Step 2 · 協業先": {
+  "zh": "已生成 · 感谢 · Step 2 · 合作方",
+  "en": "Ready · thanks · Step 2",
+  "src": "claude-390"
+ },
+ "名刺画像をまとめて選ぶ": {
+  "zh": "一次选多张名片图片",
+  "en": "Pick several card photos",
+  "src": "claude"
+ },
+ "作成済み · 資料の送付 · Step 2 · 協業先": {
+  "zh": "已生成 · 发送资料 · Step 2 · 合作方",
+  "en": "Ready · send materials · Step 2 · partners",
+  "src": "claude"
+ },
+ "作成済み · 面談の候補 · Step 3 · 投資家リスト": {
+  "zh": "已生成 · 面谈候选时间 · Step 3 · 投资人名单",
+  "en": "Ready · meeting times · Step 3 · investor list",
+  "src": "claude"
+ },
+ "不動産ファンド": {
+  "zh": "不动产基金",
+  "en": "Real estate fund",
+  "src": "claude"
+ },
+ "下書きはまだ": {
+  "zh": "还没有草稿",
+  "en": "No draft yet",
+  "src": "claude"
+ },
+ "すでに人脈：王 磊・佐藤 健・今日追加した 3名": {
+  "zh": "已在人脉：王 磊・佐藤 健・今天添加的 3 人",
+  "en": "Already in network: 王 磊, Ken Sato, 3 added today",
+  "src": "claude"
+ },
+ "作成済み · お礼 · Step 3 · 投資家リスト": {
+  "zh": "已生成 · 感谢 · Step 3 · 投资人名单",
+  "en": "Ready · thanks · Step 3 · investor list",
+  "src": "claude"
+ },
+ "6/21（土）18:30–21:30 · 勝どきビュータワー 2F ラウンジ": {
+  "zh": "6/21（周六）18:30–21:30 · 勝どきビュータワー 2F 休息室",
+  "en": "6/21 (Sat) 18:30–21:30 · Kachidoki View Tower 2F lounge",
+  "src": "claude"
+ },
+ "¥3,000 · 参加 41名": {
+  "zh": "¥3,000 · 41 人参加",
+  "en": "¥3,000 · 41 attended",
+  "src": "claude"
+ },
+ "12/6（土）Vol.5": {
+  "zh": "12/6（周六）Vol.5",
+  "en": "12/6 (Sat) Vol.5",
+  "src": "claude"
+ },
+ "このイベント、行く？": {
+  "zh": "这场活动，去吗？",
+  "en": "Go to this event?",
+  "src": "claude"
+ },
+ "目標に近いか": {
+  "zh": "离目标近不近",
+  "en": "Close to your goal?",
+  "src": "claude"
+ },
+ "あなたの予定とぶつからないか": {
+  "zh": "和你的日程冲不冲突",
+  "en": "Clashes with your schedule?",
+  "src": "claude"
+ },
+ "予算": {
+  "zh": "预算",
+  "en": "Budget",
+  "src": "claude"
+ },
+ "参加費が上限内か": {
+  "zh": "参加费在上限内吗",
+  "en": "Fee within your limit?",
+  "src": "claude"
+ },
+ "予定は空いています": {
+  "zh": "那天有空",
+  "en": "You're free",
+  "src": "claude"
+ },
+ "12/12（金）· オンライン · テーマが近い": {
+  "zh": "12/12（周五）· 线上 · 主题相近",
+  "en": "12/12 (Fri) · online · similar topic",
+  "src": "claude"
+ },
+ "peatix.com · 11/27 に調べた": {
+  "zh": "peatix.com · 11/27 查过",
+  "en": "peatix.com · checked 11/27",
+  "src": "claude"
+ },
+ "12/18（木）· 大阪 · 移動が長い": {
+  "zh": "12/18（周四）· 大阪 · 路程远",
+  "en": "12/18 (Thu) · Osaka · long trip",
+  "src": "claude"
+ },
+ "connpass.com · 11/24 に調べた": {
+  "zh": "connpass.com · 11/24 查过",
+  "en": "connpass.com · checked 11/24",
+  "src": "claude"
+ },
+ "ポスターから · 11/20 に調べた": {
+  "zh": "来自海报 · 11/20 查过",
+  "en": "From poster · checked 11/20",
+  "src": "claude"
+ },
+ "日時・場所・参加費の抽出": {
+  "zh": "提取时间・地点・参加费",
+  "en": "Pull date, place and fee",
+  "src": "claude"
+ },
+ "あなたの予定と目標に照合": {
+  "zh": "对照你的日程和目标",
+  "en": "Check against your schedule and goals",
+  "src": "claude"
+ },
+ "ページを読み取り、日時・参加費・テーマを確かめています": {
+  "zh": "正在读取页面，确认时间・参加费・主题",
+  "en": "Reading the page for date, fee and topic",
+  "src": "claude"
+ },
+ "人 · 投資家": {
+  "zh": "人 · 投资人",
+  "en": "· investors",
+  "src": "claude"
+ },
+ "人 · 前回会った人": {
+  "zh": "人 · 上次见过的人",
+  "en": "· met before",
+  "src": "claude"
+ },
+ "人 · あなたの業界の人": {
+  "zh": "人 · 你所在行业的人",
+  "en": "· in your industry",
+  "src": "claude"
+ },
+ "日時・参加費・テーマを読み取り、あなたの予定と目標に照らします": {
+  "zh": "读取时间・参加费・主题，对照你的日程和目标",
+  "en": "Reads date, fee and topic, then checks your schedule and goals",
+  "src": "claude"
+ },
+ "CFO Night 実行委員会 · 開催 18回": {
+  "zh": "CFO Night 执行委员会 · 已办 18 场",
+  "en": "CFO Night committee · 18 events",
+  "src": "claude"
+ },
+ "12/11（木）19:00–21:30 · 丸の内": {
+  "zh": "12/11（周四）19:00–21:30 · 丸の内",
+  "en": "12/11 (Thu) 19:00–21:30 · Marunouchi",
+  "src": "claude"
+ }
+}

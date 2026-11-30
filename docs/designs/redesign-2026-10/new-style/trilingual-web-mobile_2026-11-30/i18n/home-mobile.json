@@ -1,0 +1,537 @@
+{
+ "人脈": {
+  "zh": "人脉",
+  "en": "Network",
+  "src": "desktop"
+ },
+ "人": {
+  "zh": "人",
+  "en": " people",
+  "src": "desktop"
+ },
+ "今月": {
+  "zh": "本月",
+  "en": "This month",
+  "src": "desktop"
+ },
+ "今月の名刺交換": {
+  "zh": "本月交换名片",
+  "en": "Cards this month",
+  "src": "claude-390"
+ },
+ "枚": {
+  "zh": "张",
+  "en": " cards",
+  "src": "desktop"
+ },
+ "先月 2 枚": {
+  "zh": "上月 2 张",
+  "en": "2 last month",
+  "src": "desktop"
+ },
+ "参加イベント": {
+  "zh": "我的活动",
+  "en": "My events",
+  "src": "desktop"
+ },
+ "回": {
+  "zh": "次",
+  "en": "​",
+  "src": "desktop"
+ },
+ "最後 6/21": {
+  "zh": "最近 6/21",
+  "en": "Last 6/21",
+  "src": "desktop"
+ },
+ "交流の記録": {
+  "zh": "往来记录",
+  "en": "Interactions",
+  "src": "desktop"
+ },
+ "今日やること": {
+  "zh": "今天要做的事",
+  "en": "To-dos today",
+  "src": "desktop"
+ },
+ "すべて": {
+  "zh": "全部",
+  "en": "All",
+  "src": "desktop"
+ },
+ "山本 彩さんに資料を再送": {
+  "zh": "给 山本 彩 重发资料",
+  "en": "Resend to 山本 彩",
+  "src": "claude-390"
+ },
+ "約束": {
+  "zh": "约定",
+  "en": "Promise",
+  "src": "desktop"
+ },
+ "DD 資料の最新版を送ると伝えた": {
+  "zh": "说过会发最新版 DD 资料",
+  "en": "Promised DD deck",
+  "src": "claude-390"
+ },
+ "期限切れ": {
+  "zh": "已过期",
+  "en": "Expired",
+  "src": "desktop"
+ },
+ "伊藤 直子さんにお礼を送る": {
+  "zh": "给 伊藤 直子 发感谢信",
+  "en": "Send a thank-you to 伊藤 直子",
+  "src": "desktop"
+ },
+ "お礼": {
+  "zh": "感谢",
+  "en": "Thanks",
+  "src": "desktop"
+ },
+ "3 日前の面談 · 下書きあり": {
+  "zh": "3 天前面谈过 · 已有草稿",
+  "en": "3 days ago · draft ready",
+  "src": "claude-390"
+ },
+ "今日": {
+  "zh": " 今天",
+  "en": " today",
+  "src": "desktop"
+ },
+ "高橋さんに DD 資料を送る": {
+  "zh": "给高橋发 DD 资料",
+  "en": "Send DD materials to 高橋",
+  "src": "desktop"
+ },
+ "プラン": {
+  "zh": "计划",
+  "en": "Plan",
+  "src": "desktop"
+ },
+ "Step 3 · 10/20 まで": {
+  "zh": "Step 3 · 10/20 前",
+  "en": "Step 3 · by 10/20",
+  "src": "desktop"
+ },
+ "これからのイベント": {
+  "zh": "接下来的活动",
+  "en": "Upcoming events",
+  "src": "desktop"
+ },
+ "2件": {
+  "zh": "2 条",
+  "en": "2",
+  "src": "desktop"
+ },
+ "12月": {
+  "zh": "12月",
+  "en": "Dec",
+  "src": "desktop"
+ },
+ "参加予定": {
+  "zh": "将参加",
+  "en": "Going",
+  "src": "desktop"
+ },
+ "日中創業交流会 Vol.5": {
+  "zh": "日中創業交流会 Vol.5",
+  "en": "日中創業交流会 Vol.5",
+  "src": "desktop"
+ },
+ "12/6（土）18:30 · 勝どき": {
+  "zh": "12/6（周六）18:30 · 勝どき",
+  "en": "12/6 (Sat) 18:30 · Kachidoki",
+  "src": "desktop"
+ },
+ "12/11（木）19:00 · 丸の内": {
+  "zh": "12/11（周四）19:00 · 丸之内",
+  "en": "12/11 (Thu) 19:00 · Marunouchi",
+  "src": "desktop"
+ },
+ "12/6（土）· あと 7 日": {
+  "zh": "12/6（周六）· 还有 7 天",
+  "en": "Sat, Dec 6 · in 7 days",
+  "src": "desktop"
+ },
+ "プランに合う投資家に、2 人会えます": {
+  "zh": "你能见到 2 位与计划相符的投资人",
+  "en": "You can meet 2 investors who fit your plan",
+  "src": "desktop"
+ },
+ "林 美和": {
+  "zh": "林 美和",
+  "en": "林 美和",
+  "src": "desktop"
+ },
+ "テーブル 3 ·": {
+  "zh": "第 3 桌 ·",
+  "en": "Table 3 ·",
+  "src": "desktop"
+ },
+ "伊藤 直子": {
+  "zh": "伊藤 直子",
+  "en": "伊藤 直子",
+  "src": "desktop"
+ },
+ "別の話題": {
+  "zh": "换个话题",
+  "en": "Another topic",
+  "src": "desktop"
+ },
+ "話題を作る": {
+  "zh": "准备话题",
+  "en": "Prepare talking points",
+  "src": "desktop"
+ },
+ "あなたの紹介カード": {
+  "zh": "你的介绍卡",
+  "en": "Your intro card",
+  "src": "desktop"
+ },
+ "編集": {
+  "zh": "编辑",
+  "en": "Edit",
+  "src": "desktop"
+ },
+ "代表取締役": {
+  "zh": "代表董事",
+  "en": "CEO",
+  "src": "desktop"
+ },
+ "佐藤 健一": {
+  "zh": "佐藤 健一",
+  "en": "佐藤 健一",
+  "src": "desktop"
+ },
+ "事業開発 · 資金調達の壁打ち": {
+  "zh": "业务拓展 · 融资参谋",
+  "en": "Business development · fundraising sparring",
+  "src": "desktop"
+ },
+ "追加": {
+  "zh": "添加",
+  "en": "Add",
+  "src": "desktop"
+ },
+ "人脈を増やす": {
+  "zh": "扩展人脉",
+  "en": "Grow your network",
+  "src": "desktop"
+ },
+ "交流を記録": {
+  "zh": "记录往来",
+  "en": "Log interaction",
+  "src": "desktop"
+ },
+ "交換用 QR": {
+  "zh": "交换用 QR",
+  "en": "Swap QR",
+  "src": "desktop"
+ },
+ "ホーム": {
+  "zh": "首页",
+  "en": "Home",
+  "src": "desktop"
+ },
+ "イベント": {
+  "zh": "活动",
+  "en": "Events",
+  "src": "desktop"
+ },
+ "下書きを開く": {
+  "zh": "打开草稿",
+  "en": "Open draft",
+  "src": "desktop"
+ },
+ "Step 3 · 投資家リスト": {
+  "zh": "Step 3 · 投资人名单",
+  "en": "Step 3 · Investor list",
+  "src": "desktop"
+ },
+ "3 人": {
+  "zh": "3 个人",
+  "en": "3 people",
+  "src": "desktop"
+ },
+ "会場モード": {
+  "zh": "会场模式",
+  "en": "Venue mode",
+  "src": "desktop"
+ },
+ "はじめの 2 ステップ": {
+  "zh": "开始的 2 步",
+  "en": "Getting started · 2 steps",
+  "src": "desktop"
+ },
+ "0 / 2 完了 · 人脈 · プラン": {
+  "zh": "已完成 0 / 2 · 人脉 · 计划",
+  "en": "0 / 2 done · Contacts · Plan",
+  "src": "desktop"
+ },
+ "まだいません": {
+  "zh": "还没有",
+  "en": "None yet",
+  "src": "desktop"
+ },
+ "名刺を登録すると、お礼や連絡の予定がここに並びます": {
+  "zh": "登记名片后，致谢和联系的安排会列在这里",
+  "en": "Add cards and your thank-yous and follow-ups will show up here",
+  "src": "desktop"
+ },
+ "名刺をスキャン": {
+  "zh": "扫描名片",
+  "en": "Scan cards",
+  "src": "desktop"
+ },
+ "過去のイベント": {
+  "zh": "以往活动",
+  "en": "Past events",
+  "src": "desktop"
+ },
+ "あなたが求めている投資家に、2 人会えます": {
+  "zh": "你在寻找的投资人，这次能见到 2 位",
+  "en": "You can meet 2 of the investors you're looking for",
+  "src": "desktop"
+ },
+ "1 / 2 完了 · 人脈 · プラン": {
+  "zh": "已完成 1 / 2 · 人脉 · 计划",
+  "en": "1 / 2 done · Contacts · Plan",
+  "src": "desktop"
+ },
+ "松井 遥さんに紹介を頼む": {
+  "zh": "请松井 遥帮忙引荐",
+  "en": "Ask 松井 遥 for an intro",
+  "src": "desktop"
+ },
+ "求めている": {
+  "zh": "在找",
+  "en": "Looking for",
+  "src": "desktop"
+ },
+ "「見込み顧客」を紹介できる人 · 製造業": {
+  "zh": "能介绍「潜在客户」的人 · 制造业",
+  "en": "Can introduce \"prospects\" · Manufacturing",
+  "src": "desktop"
+ },
+ "今週": {
+  "zh": "本周",
+  "en": "This week",
+  "src": "desktop"
+ },
+ "イベントを見る": {
+  "zh": "查看活动",
+  "en": "View event",
+  "src": "product"
+ },
+ "おはようございます": {
+  "zh": "早上好",
+  "en": "Good morning",
+  "src": "claude"
+ },
+ "11月29日（土）· 佐藤 健一さん": {
+  "zh": "11月29日（周六）· 佐藤 健一",
+  "en": "Nov 29 (Sat) · Kenichi Sato",
+  "src": "claude"
+ },
+ "会いたい人 6 · 知り合い 2": {
+  "zh": "想见的人 6 · 认识的人 2",
+  "en": "6 to meet · 2 you know",
+  "src": "claude"
+ },
+ "投資家 9 人が参加予定": {
+  "zh": "9 位投资人将参加",
+  "en": "9 investors going",
+  "src": "claude"
+ },
+ "Orbit 株式会社": {
+  "zh": "Orbit 株式会社",
+  "en": "Orbit Inc.",
+  "src": "claude"
+ },
+ "あと 1 項目：求めていること": {
+  "zh": "还差 1 项：在找的",
+  "en": "1 left: what you're looking for",
+  "src": "claude"
+ },
+ "名刺スキャン": {
+  "zh": "扫描名片",
+  "en": "Scan cards",
+  "src": "claude"
+ },
+ "撮るだけ": {
+  "zh": "拍一下就好",
+  "en": "Just snap",
+  "src": "claude"
+ },
+ "ひとことで": {
+  "zh": "一句话",
+  "en": "In a sentence",
+  "src": "claude"
+ },
+ "読んでもらう": {
+  "zh": "交给它读",
+  "en": "We read it",
+  "src": "claude"
+ },
+ "① イベント": {
+  "zh": "① 活动",
+  "en": "① Events",
+  "src": "claude"
+ },
+ "近いイベントで会える人": {
+  "zh": "在附近的活动能见到的人",
+  "en": "People at nearby events",
+  "src": "claude"
+ },
+ "② 人": {
+  "zh": "约定・感谢等跟进",
+  "en": "Follow-ups: promises, thanks",
+  "src": "claude"
+ },
+ "約束・お礼などのフォロー": {
+  "zh": "② 人",
+  "en": "② People",
+  "src": "claude"
+ },
+ "山本 彩 · 東都キャピタル": {
+  "zh": "山本 彩 · 東都キャピタル",
+  "en": "Aya Yamamoto · Toto Capital",
+  "src": "claude"
+ },
+ "名刺 · 約束から 9 日": {
+  "zh": "名片 · 约定后第 9 天",
+  "en": "Card · 9 days since promise",
+  "src": "claude"
+ },
+ "DD 資料の最新版、まだ送っていません": {
+  "zh": "DD 资料的最新版还没发",
+  "en": "Latest DD deck not sent yet",
+  "src": "claude"
+ },
+ "11/20 の面談メモ「最新版を来週までに」· 下書きあり": {
+  "zh": "11/20 面谈笔记「下周前发最新版」· 有草稿",
+  "en": "11/20 meeting note: “latest by next week” · draft ready",
+  "src": "claude"
+ },
+ "③ プラン": {
+  "zh": "③ 计划",
+  "en": "③ Plan",
+  "src": "claude"
+ },
+ "次の Step へ": {
+  "zh": "进入下一个 Step",
+  "en": "Next step",
+  "src": "claude"
+ },
+ "VC・投資家 5 / 5 人": {
+  "zh": "VC・投资人 5 / 5 人",
+  "en": "VCs & investors 5 / 5",
+  "src": "claude"
+ },
+ "VC がそろいました。次はリード候補と条件の話を": {
+  "zh": "VC 已凑齐。接下来和领投候选谈条件",
+  "en": "VCs are lined up. Next, talk terms with a lead",
+  "src": "claude"
+ },
+ "人脈にいるリード候補": {
+  "zh": "人脉中的领投候选",
+  "en": "Lead candidates in your network",
+  "src": "claude"
+ },
+ "Task にする": {
+  "zh": "设为 Task",
+  "en": "Make a task",
+  "src": "claude"
+ },
+ "③″ プランがないとき": {
+  "zh": "③″ 没有计划时",
+  "en": "③″ No plan",
+  "src": "claude"
+ },
+ "求めていること × 業界": {
+  "zh": "在找的 × 行业",
+  "en": "Looking for × industry",
+  "src": "claude"
+ },
+ "求めていること · 見込み顧客": {
+  "zh": "在找的 · 潜在客户",
+  "en": "Looking for · prospects",
+  "src": "claude"
+ },
+ "製造業 · 購買担当": {
+  "zh": "制造业 · 采购负责人",
+  "en": "Manufacturing · buyers",
+  "src": "claude"
+ },
+ "製造業の購買担当が、人脈に 3 人います": {
+  "zh": "人脉里有 3 位制造业采购负责人",
+  "en": "3 manufacturing buyers in your network",
+  "src": "claude"
+ },
+ "鈴木 大輔 · 森田 恵 · 王 硯 · 名刺交換済み": {
+  "zh": "鈴木 大輔 · 森田 恵 · 王 硯 · 已交换名片",
+  "en": "Daisuke Suzuki · Megumi Morita · 王 硯 · cards swapped",
+  "src": "claude"
+ },
+ "③′ プラン · 0 人のとき": {
+  "zh": "③′ 计划 · 0 人时",
+  "en": "③′ Plan · 0 people",
+  "src": "claude"
+ },
+ "候補がまだいない": {
+  "zh": "还没有候选",
+  "en": "No candidates yet",
+  "src": "claude"
+ },
+ "Step 2 · 購買担当と会う": {
+  "zh": "Step 2 · 见采购负责人",
+  "en": "Step 2 · meet buyers",
+  "src": "claude"
+ },
+ "事業会社の購買担当 0 / 3 人": {
+  "zh": "企业采购负责人 0 / 3 人",
+  "en": "Corporate buyers 0 / 3",
+  "src": "claude"
+ },
+ "購買担当は、まだ人脈にいません": {
+  "zh": "人脉里还没有采购负责人",
+  "en": "No buyers in your network yet",
+  "src": "claude"
+ },
+ "12/11 CFO Night に": {
+  "zh": "12/11 CFO Night 上",
+  "en": "At CFO Night 12/11,",
+  "src": "claude"
+ },
+ "購買・調達の人 4 人": {
+  "zh": "采购・调达相关的 4 人",
+  "en": "4 procurement people",
+  "src": "claude"
+ },
+ "が参加予定": {
+  "zh": "将参加",
+  "en": "are going",
+  "src": "claude"
+ },
+ "会場モード · 受付 QR": {
+  "zh": "会场模式 · 签到 QR",
+  "en": "Venue mode · check-in QR",
+  "src": "claude"
+ },
+ "日中創業交流会 Vol.5 · 18:30 開始 · 勝どき": {
+  "zh": "日中創業交流会 Vol.5 · 18:30 开始 · 勝どき",
+  "en": "日中創業交流会 Vol.5 · starts 18:30 · Kachidoki",
+  "src": "claude"
+ },
+ "日中創業交流会 Vol.5 · Round 1 · 残り 32分": {
+  "zh": "日中創業交流会 Vol.5 · Round 1 · 剩 32 分钟",
+  "en": "日中創業交流会 Vol.5 · Round 1 · 32 min left",
+  "src": "claude"
+ },
+ "4件": {
+  "zh": "4 条",
+  "en": "4",
+  "src": "claude"
+ }
+}

@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ja" data-i18n="overlays-settings-mobile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浮层与設定 · Web 手机端 · 新风格</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;family=Noto+Sans+SC:wght@400;600&amp;display=block">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/ui.css">
+<script src="../../kit/kit.js?v=20261129c"></script>
+<script src="../../kit/ns.js?v=21"></script>
+<script src="../../kit/ns-check.js?v=36"></script>
+<link rel="stylesheet" href="../../kit/ns.css?v=106">
+<link rel="stylesheet" href="../../kit/ns-mobile.css?v=91">
+<link rel="stylesheet" href="../../kit/ns-mobile-ext-mwg.css?v=4">
+<style>
+  .doc { min-width: 980px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
+  .toc a { color: var(--plum-700); }
+  .brd { margin: 28px 0 0; }
+  .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .brd .bh span { font-size: 12px; color: var(--ink-3); max-width: 900px; }
+  #boards > h2 { font-size: 18px; margin: 40px 0 0; }
+  .toc > b { flex-basis: 100%; font-size: 12px; margin-top: 6px; }
+</style>
+</head>
+
+<body>
+<div class="doc">
+  <div class="doc-head"><div>
+    <div class="doc-kicker">Orbit · 2026-11-30 · 新风格 · Web 手机端（390）· 全局浮层 / 全局状态 / iOrbit・受信箱 二级 / 首页编辑 / 設定</div>
+    <h1>浮层与設定 · 手机网页版</h1>
+    <p>对应电脑版 <code>global-overlays-new-style.html</code>（42 块）与 <code>settings-new-style.html</code>（38 块），每块电脑画板一块手机画板，另补 2 块手机才有的入口（头像菜单、設定一覧）。手机化规则：搜索 = 顶部壳层「検索」进入的整页搜索（没有键盘提示，「iOrbit に聞く」仍是最后一行）；菜单 / Popover / 筛选 / 确认框 → 底部弹出面板；右侧抽屉与大弹窗 → 整页（顶部 ‹ 返回 + 页名，底部固定操作条，按钮等宽撑满、推荐在右）；悬停 → 长按或点按；右栏 → 按「最该做的事在前」插进主列；表格 → 卡片列表；設定 的左侧分区列表 → 从头像菜单进入的「設定」一覧页。一级页与二级列表页画底栏（受信箱不属于任何页签：底栏不高亮，顶部受信箱图标显示按下态）；整页弹层、详情页与流程页不画底栏。只用主色 + 灰：电脑版的红色警示圈 / 失败红字在手机稿里改为深色（红只留给表单校验错误）。</p>
+  </div></div>
+  <div class="toc" id="toc"></div>
+  <div id="boards"></div>
+</div>
+<script>
+{
+const I = (n) => ic(n);
+const JP = {
+  alert: '<path d="M12 4 2.8 19.5h18.4Z"/><path d="M12 10v4.5M12 17.3v.2"/>',
+  wifioff: '<path d="M3 3l18 18"/><path d="M8.6 16.3a5 5 0 0 1 6.8 0M5.2 12.7a10 10 0 0 1 4-2.3M18.8 12.7a10 10 0 0 0-2.4-1.7M2.2 9.2a15 15 0 0 1 4.2-2.7M21.8 9.2a15 15 0 0 0-10.6-3.9"/><path d="M12 19.6v.2"/>',
+  trash: '<path d="M4 7h16M10 7V4.5h4V7M6.5 7l1 13h9l1-13"/>',
+  copy: '<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V5.5a1.5 1.5 0 0 0-1.5-1.5H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5h3"/>',
+  folder: '<path d="M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/>',
+  grip: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/>',
+};
+const J = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${JP[n]}</svg>`;
+const COV = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=400`;
+
+/* ---------- 壳层（照样板） ---------- */
+const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
+const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
+const SHELL = (on = '') => `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3${on === 'search' ? ' on' : ''}">${I('search')}</span><span class="ib3${on === 'inbox' ? ' on' : ''}">${I('inbox')}<span class="dot"></span></span><span class="avM xs self">佐</span></div>`;
+/* 底距由 ext 按兄弟元素自动给（有 .mw-dock / 没有底栏与操作条）；cls 只作调用处的说明 */
+const V = (inner) => `<div class="mw-v">${inner}</div>`;
+const CR = '<i class="mw-caret"></i>';
+const TOP = (t, extra = '') => `<div class="mw-top"><h2>${t}</h2><span class="sp"></span>${extra}</div>`;
+const SUB = (t) => `<div class="mw-sub">${t}</div>`;
+const NAV = (back, right = '') => `<div class="mw-nav"><span class="bk">${I('left')}${back}</span><span class="sp"></span>${right}</div>`;
+const BAR = (btns, nt = '') => `<div class="mw-actbar">${nt ? `<div class="nt">${nt}</div>` : ''}<div class="bts">${btns}</div></div>`;
+const bP = (t, c = '') => `<span class="btnP ${c}">${t}</span>`;
+const bS = (t, c = '') => `<span class="btnS ${c}">${t}</span>`;
+const B = (t, p, c = '') => `<span class="btn3 xs${p ? ' p' : ''} ${c}">${t}</span>`;
+/* 底部面板：标题行（ss = 标题下副标题 .sh .t）+ 内容 + 按钮行（.mw-btns.w 撑满）；ft 传数组 = 两行按钮叠放（推荐单独一行在最下） */
+const FT = (b) => `<div class="mw-btns w">${b}</div>`;
+const SHEET = (t, inner, ft = '', ss = '', lead = '') => `<div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span><div class="sh">${lead}${ss ? `<div class="t"><b>${t}</b><span>${ss}</span></div>` : `<b>${t}</b>`}<span class="sp"></span><span class="ib3 xs">${I('x')}</span></div>${inner}${ft ? (Array.isArray(ft) ? ft.map(FT).join('') : FT(ft)) : ''}</div>`;
+/* 卡头 = .ch（v17：浅深都不画线）；内容是 .mw-row 行列表时才加 .mw-list（标题下留 2，行自带 9） */
+const isRows = (h) => /^(<div class="mw-grp">[^<]*<\/div>)?<div class="mw-row/.test(h);
+const card = (t, right, inner, cls = '') => `<div class="${['card', ...new Set([...(isRows(inner) ? ['mw-list'] : []), ...cls.split(' ').filter(Boolean)])].join(' ')}">${t ? `<div class="ch"><b>${t}</b><span class="sp"></span>${right || ''}</div>` : ''}${inner}</div>`;
+const av = (a, c = '') => `<span class="avM ${c}">${a}</span>`;
+const gi = (n, acc) => `<span class="mw-ic${acc ? ' acc' : ''}">${I(n)}</span>`;
+const chip = (t, k = 'plain') => `<span class="ptag ${k}">${t}</span>`;
+const obj = (lead, t, s, right = '') => `<div class="mw-obj">${lead}<div class="m"><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div>${right ? `<span class="r">${right}</span>` : '<span></span>'}</div>`;
+/* 贴在页面上的对象（一级面）= 一张列表卡里一行，不用卡内块 .mw-obj */
+const objCard = (lead, t, s, right = '') => `<div class="card mw-list"><div class="mw-row">${lead}<div class="m"><b>${t}</b>${s ? `<div class="s"><span>${s}</span></div>` : ''}</div><span class="r">${right}</span></div></div>`;
+const emp = (icon, b, s, acts = '', big) => `<div class="mw-empty${big ? ' lg' : ''}"><span class="mw-ic">${icon}</span><b>${b}</b>${s ? `<span>${s}</span>` : ''}${acts ? `<div class="mw-btns">${acts}</div>` : ''}</div>`;
+const sw = (on) => `<span class="sw ${on ? 'on' : ''}"><i></i></span>`;
+const sel = (v) => `<span class="sel">${v}${I('down')}</span>`;
+/* 设定行：名称（+ 一句）+ 右侧控件 = .mw-sw（o.ic = 左图标 .mw-sw.ic）；o.st = 名称在上、控件在下（表单字段 .fld）；o.ld = 左侧图标 / 缩略 → 列表行 .mw-row（卡要带 .mw-list） */
+const sr = (label, desc, ctl, o = {}) => o.ld
+  ? `<div class="mw-row${o.on ? ' on' : ''}">${o.ld}<div class="m"><b>${label}</b>${desc ? `<div class="s"><span>${desc}</span></div>` : ''}</div><span class="r">${ctl ? `<span class="mw-line">${ctl}</span>` : ''}</span></div>`
+  : o.st ? `<div class="fld"><label>${label}</label>${desc ? `<span class="hint">${desc}</span>` : ''}<span class="mw-line">${ctl}</span></div>`
+  : `<div class="mw-sw${o.ic ? ' ic' : ''}">${o.ic ? `<span class="mw-ic">${I(o.ic)}</span>` : ''}<div class="m${desc || o.b ? '' : ' t'}">${desc || o.b ? `<b>${label}</b>` : label}${desc ? `<span>${desc}</span>` : ''}</div>${ctl ? `<span class="mw-line">${ctl}</span>` : '<span></span>'}</div>`;
+const lic = (n) => `<span class="mw-ic sq">${I(n)}</span>`;
+const st = (t, k = '') => `<span class="mw-st${k && k !== 'no' ? ' ' + k : ''}">${t}</span>`;
+const bars = (arr) => `<div class="mw-bars">${arr.map((v, k) => `<i class="${k === arr.length - 1 ? 'on' : ''}" style="height:${Math.max(v, 4)}%"></i>`).join('')}</div>`;
+const stk = (parts) => `<div class="mw-stk">${parts.map(([c, w]) => `<i style="--c:${c};width:${w}%"></i>`).join('')}</div>`;
+const lg = (parts) => `<div class="mw-lg">${parts.map(([c, l, n]) => `<span style="--c:${c}">${l}${n !== undefined ? `<b>${n}</b>` : ''}</span>`).join('')}</div>`;
+const bone = (w, h = 12, c = '') => `<span class="bone ${c}" style="width:${w};height:${h}px"></span>`;
+const skRow = (w) => `<div class="mw-sk"><span class="bone c"></span><div>${bone(w + '%')}${bone((w - 20) + '%', 10)}</div></div>`;
+
+/* ======================= ⌘K → 整页搜索 ======================= */
+/* 搜索结果行 = 标准列表行 .mw-row（.rd = 最近的搜索，标题 400；理由一行深色字） */
+const R = (lead, title, sub, right = '', on = 0, n = 0, why = '') => `<div class="mw-row${on ? ' on' : ''}${n ? ' rd' : ''}">${lead}<div class="m"><b>${title}</b>${sub ? `<div class="s"><span>${sub}</span></div>` : ''}${why ? `<div class="s k"><span>${why}</span></div>` : ''}</div><span class="r">${right}</span></div>`;
+const G = (t, right = '') => `<div class="mw-line"><span>${t}</span><span class="sp"></span>${right}</div>`;
+const hl = (t) => `<em class="mwg-hl">${t}</em>`;
+const askRow = (q, on) => G('コマンド') + R(gi('sparkle', 1), `iOrbit に聞く：「${q}」`, 'このページを文脈に含めて開きます', I('right'), on);
+const SRCH = (q, body, o = {}) => SB + V(`<div class="mwg-qb"><div class="q${q ? '' : ' ph'}">${I('search')}${q ? `<span>${q}</span>${CR}` : `<span>人・イベント・会話を検索</span>${CR}`}</div><span class="cn">キャンセル</span></div>
+  <div class="mw-tabs"><span class="seg3">${['すべて', '人', 'イベント', '会話'].map((t, i) => `<span class="${i === 0 ? 'on' : ''}">${t}</span>`).join('')}</span></div>
+  <div class="card mw-list">${body}</div>
+  ${o.lb ? `<div class="mw-note">${I('sparkle')}<span>${o.lb}</span></div>` : ''}`, 'p0');
+const K_INIT = G('最近の検索', B('消去')) + R(gi('clock'), '高橋', '', '', 0, 1) + R(gi('clock'), '製造業 販路', '', '', 0, 1) + R(gi('clock'), 'CFO Night', '', '', 0, 1)
+  + G('こんな検索もできます') + `<div class="mw-choice">${['投資家', '製造業の販路を探している人', '先月会った人', '勝どきのイベント'].map((t) => `<span class="mw-chip">${t}</span>`).join('')}</div>`;
+const K_NAME = G('人 · 2', '<span>関連度順</span>')
+  + R(av('高'), `${hl('高橋')} 美咲`, '青葉ベンチャーズ · パートナー', chip('推進中', 'goal'))
+  + R(av('高'), `${hl('高橋')} 翔太`, '北辰製作所 · 購買', chip('知り合い'))
+  + G('イベント · 1') + R(gi('ticket'), '第4回 中日创业交流会', '6/21（土）18:30 · 勝どき · 参加者から')
+  + G('会話 · 1') + R(gi('sparkle'), `${hl('高橋')}さんへの返信を考える`, 'iOrbit · 水曜')
+  + askRow('高橋');
+const SEMP = [['高', '高橋 美咲', '青葉ベンチャーズ · パートナー', '役職：パートナー（VC）'], ['王', '王 浩然', '北辰キャピタル · 投資', '会社：北辰キャピタル'], ['東', '東 健', '星海資本 · アソシエイト', '会社：星海資本'], ['林', '林 美穂', 'ソラノテ · 代表', 'メモ：エンジェル投資もしている'], ['中', '中村 健', 'Kitchen Lab · 創業者', '紹介可能：VC 2 人']];
+const RS = ([a, n, c, r]) => R(av(a), `${n} <span>${c.split(' · ')[0]}</span>`, r.startsWith('会社') ? c.split(' · ')[1] : r);
+const sem = (q, n, a, b) => `<div class="mw-stack s"><div class="mw-note acc">${I('sparkle')}<span>「${q}」に関係する <b>${n}人</b></span></div></div>`;
+const K_SEM = sem('投資家', 23, 9, 14) + G('人 · 23', '<span>関連度順</span>')
+  + SEMP.map(RS).join('')
+  + G('イベント · 1') + R(gi('ticket'), 'CFO Night 2026 冬', '12/11（木）19:00 · 渋谷 · 参加者から')
+  + askRow('投資家');
+const K_NONE = emp(I('search'), '「半導体 商社」に一致する人はいません', '286人の名前・会社・役職・メモを探しました')
+  + G('近い条件なら') + R(gi('sliders'), '製造業', '12人 · 業界で絞り込む', I('right'))
+  + G('ほかの方法') + R(gi('sparkle', 1), '紹介ルートを iOrbit に聞く', '「半導体 商社」につながりそうな人をたどる', I('right')) + R(gi('ticket'), 'イベントで探す', '半導体・商社の人が来るイベント', I('right'));
+const K_LOAD = G('人') + [72, 58, 64].map(skRow).join('') + G('イベント') + skRow(66) + askRow('伊藤');
+const K_FAIL = emp(J('alert'), '検索できませんでした。もう一度お試しください', '', '<span class="btn3 p">再試行</span>') + askRow('伊藤');
+const K_ASK = sem('製造業の販路を探している人', 12, 4, 8) + G('人 · 12', '<span>関連度順</span>')
+  + [['伊', '伊藤 直子', 'ハルモニア · 事業開発', 'メモ：製造業の販路を探している'], ['鈴', '鈴木 大輔', '北辰製作所 · 購買', '業界：製造業'], ['松', '松井 遥', 'ソラノテ · 代表', '紹介可能：製造業 3 社']].map(RS).join('')
+  + askRow('製造業の販路を探している人', 1);
+
+/* ======================= iOrbit（手机） ======================= */
+/* 输入条 = 标准 .mw-cmp；上方一行（.mw-ctx / 已选 chip / 横幅）+ 下方一句 .mw-note，一起由 .mw-dock 固定在导航胶囊上方 */
+const CMP = (ph, o = {}) => `<div class="mw-dock">${o.pre || ''}<div class="mw-cmp${o.typed ? ' ty' : ''}${o.off ? ' off' : ''}"><span class="ib3${o.plusOn ? ' on' : ''}" title="コンテキストを追加">${I('plus')}</span><span class="ta">${o.typed ? `${o.typed}${CR}` : ph}</span><span class="ib3" title="音声で入力">${I('mic')}</span><span class="go" title="質問する">${I('send')}</span></div></div>`;
+const IOTOP = (o = {}) => SHELL() + TOP('iOrbit', o.pill || `<span class="mw-chip s${o.qa ? ' on' : ''}"><span class="mw-st acc">今月あと 82 回</span></span>`)
+  + `<div class="mw-nav"><div class="t"><b>${o.t || '今、誰に連絡すべき？'}</b><span>${o.s || '今日 10:12 から · 確認待ち 1'}</span></div><span class="ib3" title="会話リスト">${I('list')}</span><span class="ib3" title="新しい会話">${I('plus')}</span></div>`;
+const ioPage = (content, cmp, o = {}) => SB + V(IOTOP(o) + content, 'pb') + cmp + TAB('sparkle') + (o.over || '');
+const Q = (t) => `<div class="msgs mw-msgs"><div class="bb me"><div class="bt">${t}</div></div></div>`;
+const item = (lead, title, meta, right = '') => `<div class="ati">${lead}<div class="tx"><b>${title}</b><span>${meta}</span></div>${right}</div>`;
+const att = (ico, title, n, ch, body, foot, extra = '') => `<div class="att"><div class="ah">${ico}<b>${title}</b>${n ? `<span class="n">${n}</span>` : ''}<span class="sp"></span>${ch || ''}</div>${body ? `<div class="ab">${body}</div>` : ''}${extra}${foot ? `<div class="af">${foot}</div>` : ''}</div>`;
+const addX = `<span class="btn3 xs">追加</span><span class="ib3 xs" title="この項目を外す">${I('x')}</span>`;
+const mkDone = `<span class="mw-st acc">追加済み</span>`;
+const mkFail = `<span class="mw-st k">保存できず</span>`;
+const lockNote = `<span class="nt"></span>`;
+const SP = '<span class="sp"></span>';
+const pips = (arr) => `<span class="mw-pips">${arr.map((c) => `<i class="${c === 'x' ? '' : 'on'}"></i>`).join('')}</span>`;
+const refs = `<div class="mw-line"><span class="mw-note">${I('book')}<span>参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」</span></span><span class="sp"></span><span class="ib3 xs" title="コピー">${J('copy')}</span></div>`;
+const TASKS3 = [['山', '山本 彩さんに DD 資料を再送', '期限 今日 · 11/20 の約束から 24 日'], ['伊', '伊藤 直子さんにお礼を送る', '期限 今日 · 下書きあり'], ['高', '高橋 美咲さんに DD 資料を送る', '期限 10/20 · プラン Step 3']];
+/* 回答（不带气泡）：结论 .mw-p + 附件卡 .att（一级面）+ 参照一行，都直接放在页面上 */
+const CONCL = '<div class="mw-band"><p>今週連絡したいのは <b>3 人</b>です。いちばん先は山本 彩さん——約束した資料の再送が 24 日止まっています。</p></div>';
+const ANS1 = `${CONCL}${att(I('task'), 'タスクに追加', '3 件', chip('確認待ち'), TASKS3.map(([a, t, m]) => item(av(a), t, m, addX)).join(''), `${lockNote}${SP}${B('変更しない')}${B('以上 3 件を確定', 1)}`)}${refs}`;
+const CHAT_STD = Q('今、誰に連絡すべきか、理由と次の一歩を教えて。') + ANS1;
+const CMP_STD = CMP('続けて質問・依頼を入力');
+const CONV = [['ピン留め', [['毎週の振り返り', '月'], ['シリーズA の進め方', '11/12']]], ['今日', [['今、誰に連絡すべき？', '10:12'], ['CFO Night に行く価値は？', '09:30']]], ['今週', [['高橋さんへの返信を考える', '水'], ['製造業の販路を探している人', '火'], ['第4回 交流会の振り返り', '月']]], ['それ以前', [['投資家リストの見直し', '11/20'], ['名刺 3 枚の整理', '11/18']]]];
+const convPage = (o = {}) => SB + V(NAV('iOrbit', `<span class="ib3" title="新しい会話">${I('plus')}</span>`) + TOP('会話')
+  + `<div class="mw-tool"><span class="lsrch">${I('search')}<span>会話を検索</span></span></div>`
+  + card('', '', CONV.map(([g, rows]) => `<div class="mw-grp">${g}</div>` + rows.map(([t, d]) => `<div class="mw-row rd${o.press === t ? ' on' : ''}"><div class="m"><b>${t}</b></div><span></span><span class="r"><span>${d}</span></span></div>`).join('')).join('') + `<div class="mw-more"><span>1–9 / 24 件</span><span class="btn3 xs">さらに表示</span></div>`, 'mw-list'), '') + TAB('sparkle') + (o.over || '');
+
+/* ======================= 受信箱（手机） ======================= */
+const BRK = [['var(--ink)', 'リマインダー', 4, 34], ['var(--acc)', '提案', 3, 25], ['var(--ink-3)', '更新', 3, 25], ['var(--ink-4)', '履歴', 2, 16]];
+const ibxHero = (n, week) => `<div class="mw-sub">${n ? `未読 <b>${n}</b> 件 · 今週 ${week} 件` : '未読はありません'}</div>`;
+const N = (ico, title, sub, kind, kc, t, unread, on) => `<div class="mw-row${unread ? '' : ' rd'}${on ? ' on' : ''}">${gi(ico, kc === 'goal')}<div class="m"><b>${title}</b><div class="s"><span class="ptag ${kc}">${kind}</span><span>${sub}</span></div></div><span class="r"><span>${t}</span>${unread ? '<i class="ud"></i>' : ''}</span></div>`;
+const NR = [
+  '今日',
+  ['clock', '高橋 美咲さんとの面談まで 30 分', 'オンライン · 14:00 から', 'リマインダー', 'todo', '13:30', 1],
+  ['sparkle', '伊藤 直子さんにお礼を送りませんか', '3 日前の面談 · 下書きあり', '提案', 'goal', '09:12', 1],
+  ['refresh', '名刺の取り込みが終わりました', '3 枚 · 新しい人 2', '更新', 'plain', '08:40', 1],
+  '昨日',
+  ['ticket', 'CFO Night の申込は 12/5 まで', '早割あと 2 日', 'リマインダー', 'todo', '18:00', 0],
+  ['note', 'メモ「製造業の販路」に合うイベントがあります', '第5回 交流会 · 12/6', '提案', 'goal', '12:05', 0],
+  '今週',
+  ['sparkle', '松井 遥さんに伊藤さんを紹介できそうです', '共通の関心：製造業の販路', '提案', 'goal', '11/26', 0],
+  ['clock', '山本 彩さんに資料を再送する期限です', '約束 · DD 資料', 'リマインダー', 'todo', '11/25', 0],
+];
+const nList = (sel) => NR.filter((r) => typeof r !== 'string').map((r) => N(...r, r[1] === sel)).join('');
+const decCard = `<div class="mw-sec"><b>確認待ち</b><span>1 件</span></div><div class="card mw-nudge"><h4>「VC・投資家」リストに高橋 美咲さんを追加</h4><p class="mw-p s">iOrbit の変更案 · Step 3 の候補 · 11/26 のやり取りから · あと 20 時間</p><div class="ft"><span class="sp"></span><span class="btn3 xs">見送る</span><span class="btn3 xs p">確認する</span></div></div>`;
+const notifList = (sel) => card('', '', nList(sel) + '<div class="mw-sk"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div>', 'mw-list');
+const nStatus = (z) => card('通知の状態', `<a>通知の設定${I('right')}</a>`, `<div class="mw-prog"><span>今日のプッシュ</span><span class="mw-pb w mw-meter lv2" style="--p:${z ? 0 : 60}%"><i></i></span><b>${z ? 0 : 3} / 5</b></div><p class="mw-p s">上限を超えた分は受信箱にだけ届きます</p>
+  ${sr('静かな時間帯', '22:00–7:30 · 面談前は例外', sw(1))}`);
+const ibxTools = (o = {}) => `<div class="mw-line"><span class="mw-chip${o.ka ? ' on' : ''}">種類：すべて${I('down')}</span><span class="sp"></span><span class="btn3">${I('check')}すべて既読</span></div>`;
+const ibxTabs = (msg, mc, nc) => `<div class="mw-tabs"><span class="seg3"><span class="${msg ? 'on' : ''}">メッセージ <i>${mc}</i></span><span class="${msg ? '' : 'on'}">通知 <i>${nc}</i></span></span></div>`;
+const inboxPage = (o = {}) => SB + V(SHELL('inbox') + TOP('受信箱') + ibxHero(o.unread ?? 5, o.week ?? 12) + ibxTabs(0, o.mc ?? 2, o.nc ?? 3) + (o.noTools ? '' : ibxTools(o)) + (o.main ?? (decCard + notifList(o.sel))) + (o.st ?? ''), '') + TAB('') + (o.over || '');
+const THREADS = [['高', '高橋 美咲', 'DD 資料は 10/20 までにいただけると助かります', '10:42', 2], ['伊', '伊藤 直子', 'ありがとうございました！販路の件、資料を送ります', '昨日', 0], ['松', '松井 遥', '伊藤さんのご紹介、ぜひお願いします', '11/26', 0], ['王', '王 浩然', '日程の候補を送りました', '11/24', 0], ['鈴', '鈴木 大輔', '名刺交換ありがとうございました', '11/20', 0], ['山', '山本 彩', 'DD 資料の件、改めてご連絡します', '11/05', 0]];
+const thr = ([a, n, last, t, u]) => `<div class="mw-row${u ? '' : ' rd'}">${av(a, 'm')}<div class="m"><b>${n}</b><div class="s"><span>${last}</span></div></div><span class="r"><span>${t}</span>${u ? `<span class="ub">${u}</span>` : ''}</span></div>`;
+const msgList = (o = {}) => SB + V(SHELL('inbox') + TOP('受信箱') + ibxHero(5, 12) + ibxTabs(1, 2, 3)
+  + `<div class="mw-line"><span class="lsrch">${I('search')}<span>スレッドを検索</span></span><span class="sp"></span><a>メッセージについて${I('right')}</a></div>`
+  + card('', '', THREADS.map(thr).join('') + `<div class="mw-more"><span>1–6 / 14 スレッド</span><span class="btn3 xs">さらに表示</span></div>`, 'mw-list'), '') + TAB('') + (o.over || '');
+const bubble = (me, text, t, extra = '') => `<div class="bb${me ? ' me' : ''}"><div class="bt">${text}</div><div class="bm">${t}</div>${extra}</div>`;
+const threadPage = (o = {}) => SB + V(`<div class="mw-nav"><span class="bk">${I('left')}</span><div class="who"><span class="avM">高</span><div><b>高橋 美咲</b><span>青葉ベンチャーズ · パートナー</span></div></div><span class="ib3${o.bell ? ' on' : ''}" title="このスレッドの通知">${I('bell')}</span></div>
+  <div class="mw-line">${chip('プラン Step 3', 'goal')}<span class="sp"></span><a>人物ページ${I('right')}</a></div>
+  <div class="msgs mw-msgs"><div class="dd">11/26</div>
+  ${bubble(0, '先日はありがとうございました。シリーズA の件、もう少し詳しくお話を伺えればと思います。', '18:20')}
+  ${bubble(1, 'こちらこそありがとうございました。来週あたりでお時間いただけますか？', '18:45')}
+  <div class="dd">今日</div>
+  ${bubble(0, 'DD 資料は 10/20 までにいただけると助かります。日程の候補も送りますね。', '10:42')}
+  ${o.fail ? bubble(1, '承知しました。資料は今週中にお送りします。', '10:51', `<div class="mw-note">${J('alert')}<span><b>オフラインのため送信できません。内容はそのまま残っています。</b></span></div>`) : ''}</div>`, '')
+  + `<div class="mw-actbar"><div class="mw-cmp"><span class="ta">高橋 美咲さんに返信</span><span class="btn3 xs">下書きを保存</span><span class="go" title="送信">${I('send')}</span></div></div>` + (o.over || '');
+const detailPage = (inner, btns) => SB + V(NAV('受信箱') + inner, 'pf') + BAR(btns);
+
+/* ======================= ホーム / 人脈（背景页） ======================= */
+const TODO = [['山本 彩さんに資料を再送', '約束', 'todo', 'DD 資料の最新版を送ると伝えた', '11/20', 1], ['伊藤 直子さんにお礼を送る', 'お礼', 'plain', '3 日前の面談 · 下書きあり', '今日', 0], ['高橋さんに DD 資料を送る', 'プラン', 'goal', 'Step 3 · 10/20 まで', '今日', 0]];
+const homePage = (o = {}) => { const sk = o.sk;
+  return SB + V(SHELL() + `<div class="mw-top"><h2>おはようございます</h2></div><div class="mw-sub">11月29日（土）· 佐藤 健一さん</div>
+  <div class="mw-mini q2">${[['人脈', 5, '人', '<span class="pill up sm"><em class="ar">↑</em> 2</span>今月'], ['今月の名刺交換', 0, '枚', '先月 2 枚'], ['参加イベント', 2, '回', '最後 6/21'], ['交流の記録', 4, '回', '<span class="pill up sm"><em class="ar">↑</em> 2</span>']].map(([l, n, u, s]) => `<div><span class="l">${l}</span>${sk ? bone('40px', 22) + bone('100%', 20) : `<b>${n}<small>${u}</small></b><span class="s">${s}</span>`}</div>`).join('')}</div>
+  <div class="card mw-list"><div class="ch"><b>今日やること</b>${sk ? '' : '<span class="cnt3">3</span>'}<span class="sp"></span><a>すべて${I('right')}</a></div>
+    ${sk ? [70, 58, 64].map(skRow).join('') : TODO.map(([t, tag, k, memo, due, hot]) => `<div class="mw-row t"><span class="ck"></span><div class="m"><b>${t}</b><div class="s"><span class="ptag ${k}">${tag}</span><span>${memo}</span></div></div><span class="r one">${hot ? `<span class="due">${due}</span><em>期限切れ</em>` : `<span>${due}</span>`}</span></div>`).join('')}</div>
+  <div class="mw-sec"><b>これからのイベント</b><span class="sp"></span><a>すべて${I('right')}</a></div>
+  <div class="mw-hs">${sk ? [0, 1].map(() => `<div class="mw-ev"><div class="cv"></div><div class="b">${bone('80%')}${bone('55%')}</div></div>`).join('') : [['31558042', '12', '6', '日中創業交流会 Vol.5', '12/6（土）18:30 · 勝どき'], ['19020778', '12', '11', 'CFO Night Tokyo vol.19', '12/11（木）19:00 · 丸の内']].map(([id, m, d, t, s]) => `<div class="mw-ev"><div class="cv" style="background-image:url('${COV(id)}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span></div><div class="b"><b>${t}</b><span>${s}</span></div></div>`).join('')}</div>`, '') + TAB('home') + (o.over || ''); };
+const NP = [['伊', '伊藤 直子', 'ハルモニア', '提携', 'plain', '「製造業の販路を探している」と話していた', '面談', '3日前'], ['高', '高橋 美咲', '青葉ベンチャーズ', 'プラン', 'goal', 'Step 3 の候補 · SaaS に投資', '交流会', '6/21'], ['山', '山本 彩', '東都キャピタル', '約束', 'todo', 'DD 資料の最新版を送ると伝えた', 'メール', '24日前'], ['松', '松井 遥', 'ソラノテ', '紹介', 'plain', '紹介できる人 2 · 共通の知人', '交流会', '6/21'], ['鈴', '鈴木 大輔', '北辰製作所', '情報不足', 'plain', '役職と「求めていること」が未入力', '名刺交換', '9/12']];
+const netPage = (o = {}) => { const sk = o.sk;
+  return SB + V(SHELL() + TOP('人脈') + `<div class="card mw-hero"><span class="l">${I('users')}全員</span><div class="v">${sk ? bone('72px', 36) + bone('64px') : '<b>286<small>人</small></b><span class="d"><span class="pill up sm"><em class="ar">↑</em> 24</span>今月</span>'}</div>${sk ? bone('100%', 56) : bars([30, 42, 25, 38, 55, 40, 62, 48, 70, 58, 90, 100])}<div class="mw-axis"><span>12月</span><span>毎月の追加</span><span>11月</span></div></div>
+  <div class="mw-add raised c q4">${[['meishi', '名刺スキャン'], ['memo', '交流を記録'], ['qr', '交換用 QR'], ['stack', '招待コード']].map(([k, t]) => `<div><span class="ill s ${k}"><i></i></span><b>${t}</b></div>`).join('')}</div>
+  <div class="mw-tool"><span class="lsrch">${I('search')}<span>名前・会社・メモで検索</span></span><span class="ib3">${I('sliders')}</span></div>
+  <div class="card mw-list">${sk ? `<div class="mw-empty inl"><span class="mw-prog run"><i class="spin"></i><span>読み込みに時間がかかっています</span></span><span class="btn3 xs">再試行</span></div>` + [60, 48, 66, 52, 58, 44].map(skRow).join('') : NP.map(([a, n, c, tag, k, memo, how, t]) => `<div class="mw-row">${av(a, 'm')}<div class="m"><b>${n} <span>${c}</span></b><div class="s"><span class="ptag ${k}">${tag}</span><span>${memo}</span></div></div><span class="r"><b>${t}</b><span>${how}</span></span></div>`).join('')}</div>`, '') + TAB('users') + (o.over || ''); };
+
+/* ======================= 首页编辑（手机） ======================= */
+const ED = (t, pv, cls = '') => `<div class="mwg-ed ${cls}"><div class="h">${J('grip')}<b>${t}</b><span class="ib3 xs" title="ホームから外す">${I('x')}</span></div><div class="pv">${pv}</div></div>`;
+const editHome = SB + V(SHELL() + TOP('ホームを編集') + SUB('長押しでドラッグして並べ替え · × でホームから外す')
+  + `<div class="mw-line"><span class="btn3">${I('plus')}ウィジェットを追加</span><span class="sp"></span><span class="btn3 p">完了</span></div>`
+  + `<div class="mw-mini q2">${[['人脈', 5, '人'], ['今月の名刺交換', 0, '枚'], ['参加イベント', 2, '回'], ['交流の記録', 4, '回']].map(([l, n, u]) => `<div><span class="l">${l}</span><b>${n}<small>${u}</small></b></div>`).join('')}</div>`
+  + ED('今日やること', `<span class="ck"></span>${bone('60%')}${bone('20%')}`)
+  + `<div class="mw-slot tgt"><b>ここに移動</b></div>`
+  + ED('過去のイベント', `<div class="mwg-cvs">${['19020778', '31409472', '29241211'].map((id) => `<i style="background-image:url('${COV(id)}')"></i>`).join('')}</div>`, 'drag')
+  + ED('iOrbit に聞く', `${I('sparkle')}${bone('70%')}`)
+  + ED('あなたの紹介カード', `<span class="mwg-wth"><u></u><u></u><u></u></span>${bone('50%')}`)
+  + ED('人脈を増やす', `${bone('30%', 28)}${bone('30%', 28)}${bone('30%', 28)}`)
+  + `<div class="mw-slot"><b>ここにウィジェットを追加</b><span>「ウィジェットを追加」から選ぶか、ここへドラッグ</span></div>`, '') + TAB('home');
+const wth = (i, cv) => cv ? `<span class="mwg-wth cv" style="background-image:url('${COV('19020778')}')"></span>` : `<span class="mwg-wth">${I(i)}<u></u><u></u><u></u></span>`;
+const widgetPage = SB + V(NAV('ホームを編集') + TOP('ウィジェットを追加') + SUB('タップで追加します。並べ替えは編集画面で')
+  + card('追加できるもの', '', [['sparkle', '判断待ち', 'iOrbit の提案のうち、あなたの判断を待っているもの'], ['calendar', '今週の予定', 'Task カレンダーの今週分'], ['note', '最近のメモ', '最後に書いたメモ 3 件'], ['flag', '次の一手', 'iOrbit が選んだ、今いちばん先にやること']].map(([i, t, d]) => sr(t, d, B('追加'), { ld: wth(i), b: 1 })).join(''), 'mw-list')
+  + card('ホームにあるもの', '', [['ticket', '過去のイベント', 1], ['task', '今日やること'], ['users', '人脈を増やす'], ['user', 'あなたの紹介カード'], ['sparkle', 'iOrbit に聞く']].map(([i, t, cv]) => sr(t, '', mkDone, { ld: wth(i, cv), b: 1 })).join(''), 'mw-list')
+  + `<div class="mw-note">${I('refresh')}<span>外したウィジェットは、ここからいつでも戻せます</span></div>`, 'p0');
+const meMenu = homePage({ over: `<div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span>${obj(av('佐', 'self'), '佐藤 健', 'k.sato@minatolink.example')}
+  <div class="mw-ml"><div class="mw-mi">${I('grid')}<span>ホームを編集</span></div><div class="mw-mi">${I('settings')}<span>設定</span></div></div><div class="mw-sep full"></div><div class="mw-ml"><div class="mw-mi">${I('out')}<span>ログアウト</span></div></div></div>` });
+
+/* ======================= 設定（手机） ======================= */
+const MENU = [
+  [['user', 'プロフィール'], ['settings', 'アカウント'], ['star', 'プラン', 'Free']],
+  [['sparkle', 'iOrbit が使う情報'], ['clock', '定期タスク']],
+  [['link', '連携'], ['msg', '外部 AI アシスタント'], ['calendar', '日程']],
+  [['bell', '通知'], ['grid', '言語と外観'], ['layers', '権限'], ['share', 'データの書き出し'], ['book', 'ヘルプ']],
+];
+const li = (i, l, x = '') => `<div class="mw-li"><span class="mw-ic sq">${I(i)}</span><div class="m t">${l}</div><em>${x}</em>${I('right')}</div>`;
+const setIndex = SB + V(NAV('ホーム') + TOP('設定') + objCard(av('佐', 'self'), '佐藤 健', 'k.sato@minatolink.example', I('right'))
+  + MENU.map((g) => card('', '', g.map(([i, l, x]) => li(i, l, x)).join(''))).join('') + card('', '', `<div class="mw-li nr"><span class="mw-ic sq">${I('out')}</span><div class="m t">ログアウト</div><em></em></div>`), 'p0');
+const PG = (title, desc, body, o = {}) => SB + V(NAV(o.back || '設定', o.navR || '') + TOP(title, o.topR || '') + (desc ? SUB(desc) : '') + body, o.bar ? 'pf' : 'p0') + (o.bar || '') + (o.over || '');
+const tst = (t, nt = 1) => `<div class="tst mw-tst${nt ? ' lo' : ''}">${I('check')}<span>${t}</span></div>`;
+/* cols = 各段时长的比例（30 日的取り消せる期間 更宽）；不传 = 等分 */
+const tl = (steps, cols) => `<div class="mw-tl h"${cols ? ` style="grid-template-columns:${cols}"` : ''}>${steps.map(([c, l, t, dot, line]) => `<div class="${c === 'n' ? 'n' : ''}"${dot || line ? ` style="${dot ? `--c:${dot};` : ''}${line ? `--l:${line}` : ''}"` : ''}><i></i><span>${l}</span><time>${t || ''}</time></div>`).join('')}</div>`;
+const band = (k, p, w, fig) => `<div class="card mw-band"><span class="mw-k">${k}</span><p>${p}</p>${w ? `<span class="w">${w}</span>` : ''}${fig ? `<div class="fig">${fig}</div>` : ''}</div>`;
+const smp = (rows) => `<div class="mw-smph">${chip('サンプル')}</div><div class="mw-smp">${rows}</div>`;
+
+/* プロフィール */
+const BIO = 'ミナトリンクで製造業向けの SaaS を作っています。シリーズA の資金調達中で、投資家と製造業の方に会いたいです。';
+const SRC = { self: ['user', '本人'], card: ['card', '名刺から'], ai: ['sparkle', 'AI 候補'] };
+const src = (k) => k ? `<span class="mw-src">${I(SRC[k][0])}${SRC[k][1]}</span>` : '<span></span>';
+/* 资料行 = 键值行 .mw-kv.t（标签 | 值 | 来源） */
+const fr = (l, v, s) => `<div class="mw-kv st"><span class="l">${l}</span>${src(s)}<div class="v">${v}</div></div>`;
+const chips = (a) => `<div class="mw-choice">${a.map((t) => `<span class="mw-chip s">${t}</span>`).join('')}</div>`;
+const MISS = (t) => `<span class="none">${t}</span>`;
+const add = (t = '追加') => B(t, 0, '') .replace('">', `">${I('plus')}`);
+const OFFER = ['製造業の知見', '工場への紹介'];
+const meishi = (empty) => `<div class="mw-paper"><div class="pc"><div class="co"><i></i>${empty ? MISS('会社 未入力') : '株式会社ミナトリンク'}</div>
+  <div class="nm">${empty ? '' : '<small>代表取締役</small>'}<b>佐藤 健</b>${empty ? '' : '<span>製造業の知見 · 工場への紹介</span>'}</div>
+  <div class="ct">${empty ? MISS('連絡先 未入力') : `<span>${I('mail')}k.sato@minatolink.example</span><span>${I('msg')}LINE ken_sato</span>`}</div></div></div>`;
+const cmpl = (empty) => card('プロフィール完成度', '', `<div class="mw-band sp2"><div class="say"><p>${empty ? 'あと4項目で、提案が具体的になります' : 'あと1項目で完成です'}</p>
+  <div class="mw-chk i">${[['会社・役職', !empty], ['力になれること', !empty], ['求めていること', false], ['自己紹介', !empty]].map(([l, ok]) => `<div class="${ok ? 'd' : ''}"><i>${ok ? I('check') : ''}</i><span>${l}</span></div>`).join('')}</div></div><div class="mw-ring" style="--p:${empty ? 20 : 80}"><span>${empty ? 20 : 80}%</span></div></div>
+  <div class="mw-btns">${add(empty ? '会社・役職を追加' : '求めていることを追加')}</div>`);
+const fields = (empty) => card('名前・会社・役職', '', fr('名前', '佐藤 健', 'self') + fr('会社', empty ? add() : '株式会社ミナトリンク', empty ? '' : 'card') + fr('役職', empty ? add() : '代表取締役', empty ? '' : 'card'))
+  + card('提供・求めていること', '', fr('力になれること', empty ? `<div class="mw-choice">${add('例：製造業の知見')}${add('紹介できる業界')}</div>` : chips(OFFER), empty ? '' : 'self')
+    + fr('求めていること', empty ? `<div class="mw-choice">${add('例：投資家')}${add('会いたい業界')}</div>` : `<div class="mw-choice">${['見込み顧客', '販売代理店・チャネルパートナー', '投資家'].map((v) => `<span class="mw-chip s">${I('plus')}${v}</span>`).join('')}${add()}</div>`, empty ? '' : 'ai'))
+  + card('自己紹介', '', (empty ? '' : `<p class="mw-p s">公開する項目でオフにしています（表示されません）</p>`) + fr('本文', empty ? add() : BIO, empty ? '' : 'self'))
+  + card('連絡先', '', fr('LINE', empty ? add() : 'ken_sato', empty ? '' : 'self') + fr('WeChat', add(), '') + fr('メール', empty ? add() : 'k.sato@minatolink.example', empty ? '' : 'card') + fr('電話', add(), ''));
+const pvc = (empty, noName) => `<div class="mw-pvc"><div class="hd">${av(noName ? '' : '佐')}<div>${noName ? `<b>${MISS('未設定')}</b>` : '<b>佐藤 健</b>'}<span>${empty ? '（表示されません）' : '株式会社ミナトリンク · 代表取締役'}</span></div></div>${empty ? '' : `<div class="tg">${OFFER.map((t) => `<span class="mw-chip s">${t}</span>`).join('')}</div>`}<span class="hid">${I('lock')}自己紹介（表示されません）</span></div>`;
+/* 公开预览的标题一行（说明在左，提示在右） */
+const pvCap = (a, b = '') => `<div class="mw-line"><span>${a}</span>${b ? `<span class="sp"></span><span>${b}</span>` : ''}</div>`;
+const VIS = (empty) => [['名前', 1, '公開'], ['会社・役職', !empty, empty ? '未設定' : '公開'], ['提供・求めていること', !empty, empty ? '未設定' : '公開'], ['自己紹介', 0, empty ? '未設定' : '表示されません'], ['連絡先', 0, empty ? '未設定' : '名刺交換後のみ']];
+const pvCard = (empty) => card('公開プレビュー', '<span>相手からの見え方</span>', `${pvCap('イベントの参加者一覧 · 人物ページ')}${pvc(empty)}<div class="mw-grp">公開する項目</div>` + VIS(empty).map(([l, on, t]) => sr(l, '', st(t, on ? 'acc' : 'no'))).join(''));
+const profilePage = (empty, over = '') => PG('プロフィール', '',
+  (empty ? '' : `<div class="bnr">${I('refresh')}<span>プロフィールの更新の提案が 2件あります（新しい名刺 · iOrbit との会話）</span>${B('確認する')}</div>`)
+  + `<div class="mw-sec"><b>Orbit 名刺</b><span class="sp"></span>${B('プロフィールを編集').replace('">', `">${I('pen')}`)}</div>` + meishi(empty) + cmpl(empty) + fields(empty) + pvCard(empty)
+  + card('参加するイベント', empty ? '' : `<a>すべて見る${I('right')}</a>`, empty ? `<div class="mw-note">${I('calendar')}<span>参加予定のイベントはありません。</span></div>` : sr('CFO Night Tokyo vol.19', '12月11日（木）19:00 · 渋谷', st('参加予定', 'acc'), { ld: lic('ticket') }) + sr('第5回 中日创业交流会', '12月20日（土）14:00 · 東京', st('参加予定', 'acc'), { ld: lic('ticket') }))
+  + (empty ? '' : card('主催したイベント', `<span>3件 · 運営中 1件</span><a>すべて見る${I('right')}</a>`, sr('ミナトリンク 製造業 DX 勉強会', '12月18日（木）19:00 · 申込 24人', st('運営中', 'acc'), { ld: lic('brief') })))
+  + card('招待コード', B('コードを作る').replace('">', `">${I('plus')}`), '<p class="mw-p s">リンク・QR · 登録するとお互いの人脈に追加</p>'), { over });
+const tagIn = (tags, ph) => `<div class="inp tg">${tags.map((t) => `<span class="mw-chip s">${t}${I('x')}</span>`).join('')}<span class="none">${ph}</span></div>`;
+const CNT = (t, bad) => `<em${bad ? ' class="err"' : ''}>${t}</em>`;
+const editPage = (err, over = '') => PG('プロフィールを編集', '',
+  `<div class="card mw-stack">${pvCap('公開プレビュー', '入力するとすぐ反映')}${pvc(false, err)}</div>`
+  + (err ? `<div class="bnr">${I('flag')}<span>保存できませんでした。通信を確認して、もう一度お試しください。</span></div>` : '')
+  + card('名前', '', `<div class="mw-form"><div class="fld"><label>名前 <span class="req">*</span></label><div class="inp ${err ? 'err' : 'focus'}">${err ? '' : '佐藤 健'}</div>${err ? '<span class="emsg">名前を入力してください</span>' : ''}</div></div>`)
+  + card('会社・役職', '<span>公開されます</span>', `<div class="mw-form"><div class="fld"><label>会社</label><div class="inp">株式会社ミナトリンク</div></div><div class="fld"><label>役職</label><div class="inp">代表取締役</div></div></div>`)
+  + card('提供・求めていること', '<span>各 5 件まで</span>', `<div class="mw-form"><div class="fld"><label>提供できること${CNT('2 / 5')}</label>${tagIn(OFFER, '追加')}</div><div class="fld"><label>求めていること${CNT('0 / 5')}</label>${tagIn([], '＋ 例：投資家')}</div></div>`)
+  + card('自己紹介', '<span>80 文字まで</span>', `<div class="mw-form"><div class="fld"><label>本文${CNT(err ? '92 / 80' : '56 / 80', err)}</label><div class="tarea ${err ? 'err' : ''}">${BIO}${err ? '工場の見学も歓迎です。お気軽にどうぞ。' : ''}</div>${err ? '<span class="emsg">あと 12 文字減らしてください</span>' : ''}</div></div>`)
+  + card('連絡先', '', `<div class="mw-stack"><div class="mw-form">${[['LINE', 'ken_sato'], ['WeChat', '例）wxid_xxxx', 1], ['メール', 'k.sato@minatolink.example'], ['電話', '例）090-1234-5678', 1]].map(([l, v, ph]) => `<div class="fld"><label>${l}</label><div class="inp${ph ? ' ph' : ''}">${v}</div></div>`).join('')}</div></div>`)
+  + card('公開する項目', '', sr('会社・役職', '', sw(1)) + sr('提供・求めていること', '', sw(1)) + sr('自己紹介', '', sw(0))),
+  { back: 'プロフィール', bar: BAR(bS('キャンセル') + bP('保存', err ? 'off' : ''), `${I('flag')}あと1項目で完成です`), over });
+
+/* アカウント / プラン */
+const accountPage = PG('アカウント', 'ログイン情報とデータの扱いを管理します。',
+  card('ログイン情報', '', `<div class="mw-kv st"><span class="l">メールアドレス</span><span class="mw-src">${I('lock')}変更できません</span><div class="v">k.sato@minatolink.example</div></div>` + fr('ログイン方法', 'パスワードでログイン', ''))
+  + card('データ', '', `<p class="mw-p s">人脈・メモ・プランを、いつでも手元に保存できます</p><div class="mw-kv st"><span class="l">書き出し</span>${B('書き出す').replace('">', `">${I('share')}`)}<div class="v">人脈 CSV / vCard · メモ · プラン · すべて（JSON）</div></div>`)
+  + card('アカウントの削除', '', tl([['', '申請', 'すぐにログアウト', 'var(--acc)', 'var(--acc-2)'], ['', '取り消せる期間', '30日間', 'var(--acc-2)', 'var(--acc-2)'], ['', 'すべて削除', '人脈・メモ・プラン・連携', 'var(--ink)']], '1fr 1.3fr 1fr') + `<div class="mw-btns"><span class="btn3">アカウントを削除…</span></div>`));
+const USE = [['iOrbit との会話', 100, '回'], ['名刺のスキャン', 30, '枚'], ['新しい計画', 1, '件']];
+/* 用量环：用完 = 深色环 .mw-ring.k；读不到 = 灰轨（--p:0） */
+const usage = (used, fail) => card('今月の利用', '<span>12月1日にリセット</span>', `<div class="mw-tiles cen">${USE.map(([l, max, u], i) => { const v = used[i], out = !fail && v >= max; return `<div><div class="mw-ring${out ? ' k' : ''}" style="--p:${fail ? 0 : Math.round(v / max * 100)}"><b>${fail ? '—' : v}</b></div><span>${l}</span><em class="${out ? 'out' : ''}">上限 ${max} ${u}</em></div>`; }).join('')}</div>`);
+const CMPR = [['iOrbit との会話', '月100回 · 1日100回', '月1,000回 · 1日100回'], ['名刺のスキャン', '月30枚', '月300枚'], ['新しい計画', '月1件', '月10件'], ['計画の修正', '月30回'], ['計画の見直し', '月3回'], ['イベントの見極め', '1日5回 · 月10回'], ['人脈の見直し', '1日3回 · 月10回'], ['連絡先の見立て（追加直後）', '1日20回 · 月60回'], ['連絡先の見立て（自動更新）', '月40回'], ['メモの読み取り', '月300回'], ['下書き（自己紹介 · 探していること · メール）', '合計 月60回']];
+const compare = (hit) => card('Free と Pro', `${chip('Pro 準備中')}` + B('お問い合わせ').replace('">', `">${I('mail')}`), CMPR.map(([l, f, p]) => sr(l, p ? `Free ${f} · Pro ${p}` : `${f} · 共通`, hit === l ? st('上限', 'acc') : '')).join('') + '<p class="mw-p s">イベントの AI · 連絡先 · 検索 · イベント参加は回数に数えません</p>');
+const planPage = (s) => PG('プラン', s === 'fail' ? '' : '現在のプラン · Free',
+  (s === 'out' ? `<div class="bnr">${I('flag')}<span>今月の利用回数を使い切りました。来月1日に戻ります。これまでの内容はいつもどおりご覧いただけます。</span></div>` : '')
+  + (s === 'fail' ? `<div class="bnr">${I('flag')}<span>読み込めませんでした。接続を確認してもう一度お試しください。</span>${B('もう一度読み込む')}</div>` : '')
+  + usage(s === 'out' ? [64, 30, 0] : [38, 12, 0], s === 'fail') + (s === 'fail' ? '' : compare(s === 'out' ? '名刺のスキャン' : '')));
+
+/* iOrbit が使う情報 */
+const MEM = [['製造業の販路を広げたい', 'メモ · 11/20'], ['投資家は SaaS に詳しい人を優先', 'iOrbit との会話 · 11/18'], ['平日の夜は 19 時以降が空いている', 'iOrbit との会話 · 11/12'], ['上海の工場とつながりがある', 'メモ · 11/02'], ['英語のピッチ資料を準備中', 'メモ · 10/28'], ['CFO Night には毎月参加している', 'iOrbit との会話 · 10/15']];
+const memX = `<span class="ib3 xs" title="削除">${I('x')}</span>`;
+const memRows = (s) => MEM.filter(([, x]) => x.startsWith(s)).map(([t, x]) => sr(t, x.split(' · ')[1], memX)).join('');
+const iorbitPage = (empty, over = '') => PG('iOrbit が使う情報', 'ここを直すと、提案・プラン・イベント評価が変わります。',
+  card('現在の目標', empty ? B('プランをつくる') : B('変更'), empty ? '<p class="mw-p">資金調達 · 製造業の販路</p><p class="mw-p s">登録時の目標 · プランはまだありません</p>' : '<p class="mw-p">シリーズA で 3 億円を調達</p>')
+  + (empty ? `<div class="att"><div class="ah">${I('sparkle')}<b>自己紹介の下書き</b><span class="sp"></span><span class="n">まだありません</span></div><div class="ab drf2"><p>名刺・メモ・プロフィールから、自己紹介の下書きを作ります。</p></div><div class="af"><span class="nt"></span>${SP}${B('下書きを生成', 1)}</div></div>`
+    : card('自己紹介', B('AI で整える').replace('">', `">${I('sparkle')}`) + B('編集').replace('">', `">${I('pen')}`), `<p class="mw-p">${BIO}</p>`))
+  + card('iOrbit が覚えていること', empty ? '' : '<span>6 件</span>', empty ? smp(MEM.slice(0, 3).map(([t, x]) => sr(t, x, memX)).join('')) + `<p class="mw-p s">メモリーはまだありません。メモ・iOrbit との会話から抽出します</p>` : `<div class="mw-grp">メモ</div>${memRows('メモ')}<div class="mw-grp">iOrbit との会話</div>${memRows('iOrbit')}`)
+  + card('おすすめの基準', '', [['プランに合わせる', empty ? 'プランがありません' : '「シリーズA で 3 億円を調達」の各 Step に必要な人', !empty, empty], ['求めていることと業界', '「求めていること」と相手の「提供できること」、業界が近い人', empty, 0]].map(([t, d, on, off]) => sr(t, d, `<div class="opt rd${on ? ' on' : ''}${off ? ' off' : ''}"><i></i></div>`)).join(''))
+  + card('メモリー', '', sr('メモリーを有効にする', '', sw(1)) + sr('会話から学習する', '', sw(1)) + sr('意味検索', '言葉の意味が近い人・イベントも探します · この端末だけの設定です', sw(0)))
+  + card('求めていること', `<a>プロフィールで編集${I('right')}</a>`, chips(['投資家', '見込み顧客'])), { over });
+
+/* 定期タスク */
+const TASKS = [['週末のイベントを 3 つ選ぶ', '毎週金曜 9:00 · その週末の公開イベント · 開始が早い順', '12/5（金）9:00', 'acc', '実行中', 1], ['しばらく連絡していない人を 5 人', '毎週月曜 8:30 · しばらく連絡していない連絡先', '12/1（月）8:30', 'acc', '実行中', 1], ['期限を過ぎたタスクのまとめ', '毎日 18:00 · 予定日を過ぎた未完了のタスク', '今日 18:00', 'acc', '実行中', 1], ['「写真、ZINE」に関連するメモ', '毎週日曜 20:00 · メモ · この言葉に関連', '11/30（日）20:00', 'k', '対応が必要', 1], ['月末のイベントをチェック', '毎週月曜 9:00 · その月の残りの公開イベント', '実行しません', 'no', '停止中', 0], ['年末の交流会を探す', '毎日 9:00 · その後7日間の公開イベント · 11/25 まで', '実行しません', 'no', '終了', 0]];
+/* 定期任务一行 = .mw-row.wrap（名称 + 条件 + 次回 · 状态 | 开关） */
+const trow = ([t, s, nx, tone, stt, on]) => `<div class="mw-row wrap al"><div class="m"><b>${t}</b><div class="s"><span>${s}</span><span></span></div><div class="s"><span>${nx === '実行しません' ? nx : `次回 ${nx}`}</span>${st(stt, tone)}</div></div><span></span><span class="r">${sw(on)}</span></div>`;
+const WEEK = [['今日', ['18:00']], ['日', ['18:00', '20:00k']], ['月', ['8:30', '18:00']], ['火', ['18:00']], ['水', ['18:00']], ['木', ['18:00']], ['金', ['9:00', '18:00']]];
+const taskBand = band('これからの7日間', '自動で実行するのは <b>10回</b>', '実行中 3件 · 対応が必要 1件（日曜 20:00 の回）', `<div class="mw-wk">${WEEK.map(([d, ts], i) => `<div class="${i === 0 ? 'pk' : ''}"><b>${d}</b>${ts.map((t) => `<span>${t.replace('k', '')}</span>`).join('')}${ts.some((t) => t.endsWith('k')) ? '<i class="k"></i>' : ''}</div>`).join('')}</div>`);
+const tasksPage = (empty, over = '') => PG('定期タスク', '時間になると Orbit が自分で実行し、結果を受信箱に届けます。Web やアプリを閉じていても動きます。',
+  empty ? card('', '', smp(TASKS.slice(0, 3).map(trow).join('')) + `<div class="mw-empty"><b>定期タスクはまだありません</b><span>iOrbit にひと言どうぞ。たとえば「毎週金曜の朝9時に、週末のイベントを3つ選んで」。</span><div class="mw-btns"><span class="btn3">フォームで作る</span><span class="btn3 p">${I('sparkle')}iOrbit に話す</span></div></div>`, 'mw-list')
+    : `<div class="mw-btns"><span class="btn3">${I('sparkle')}iOrbit に話す</span><span class="btn3 p">${I('plus')}新規</span></div>` + taskBand + card('', '', `<div class="mw-grp">対応が必要</div>${trow(TASKS[3])}<div class="mw-grp">実行中</div>${TASKS.slice(0, 3).map(trow).join('')}<div class="mw-grp">停止中・終了</div>${TASKS.slice(4).map(trow).join('')}`, 'mw-list'), { over });
+const taskCreate = PG('定期タスクを作る', '時刻のあと約10分以内に実行し、結果を受信箱に届けます。',
+  `<div class="card mw-stack">${pvCap('定期タスクの一覧での表示', '入力するとすぐ反映')}<div class="mw-pvc">${trow(['週末のイベントを 3 つ選ぶ', '毎週金曜 9:00 · その週末の公開イベント · 開始が早い順', '12/5（金）9:00', 'acc', '実行中', 1])}</div></div>`
+  + card('何をするか', '', `<div class="mw-form"><div class="fld"><label>名前</label><div class="inp ph">週末のイベントを 3 つ選ぶ</div><span class="hint">空欄なら下の内容から名前を付けます</span></div></div>`)
+  + card('いつ確認するか', '', `<div class="mw-form"><span class="seg3"><span class="on">毎週</span><span>毎日</span></span><div class="mw-choice">${['月', '火', '水', '木', '金', '土', '日'].map((d, i) => `<span class="mw-chip${i === 4 ? ' on' : ''}">${d}</span>`).join('')}</div><div class="fld"><label>時刻</label>${sel('9:00')}</div></div>`)
+  + card('どう選ぶか', '', `<div class="mw-form"><div class="fld"><label>どこから選ぶか</label>${sel('その週末の公開イベント')}</div><div class="fld"><label>何で選ぶか</label>${sel('開始が早い順')}</div><div class="fld"><label>何件</label>${sel('3件')}</div><div class="fld"><label>いつまで</label><div class="mw-line"><div class="opt rd on"><i></i>ずっと</div><div class="opt rd"><i></i>この日まで</div></div></div></div>`),
+  { back: '定期タスク', bar: BAR(bS('キャンセル') + bP('保存')) });
+
+/* 連携 / 外部 AI / 日程 / 通知 / 外観 */
+/* 服务块 = 卡内对象预览 .mw-obj（缩略 + 名称 | 状态 + 操作；下面一句 .nt） */
+const svc = (i, name, s, desc, btn) => `<div class="mw-obj"><span class="mw-th s">${I(i)}</span><div class="m"><b>${name}</b></div><span class="r">${s}${btn || ''}</span><span class="nt">${desc}</span></div>`;
+const READS = card('Orbit が読むもの・読まないもの', '', `<div class="mw-grp">読むもの</div><ul class="mw-ul"><li>${I('check')}<span>メールの件名・相手・日時</span></li><li>${I('check')}<span>予定のタイトル・時間・参加者</span></li></ul><div class="mw-grp">読まないもの</div><ul class="mw-ul"><li class="no">${I('x')}<span>メールの本文</span></li><li class="no">${I('x')}<span>添付ファイル · 予定の本文</span></li></ul>`);
+const intgPage = (ok, over = '') => PG('連携', '', card('', '', `<div class="mw-stack">${
+  svc('mail', 'Gmail', ok ? st('接続済み', 'acc') : st('未接続'), ok ? 'k.sato@minatolink.example' : '', ok ? B('連携を解除') : B('接続', 1))
+  + svc('calendar', 'Google カレンダー', ok ? st('接続済み', 'acc') : st('対応が必要', 'k'), ok ? 'k.sato@minatolink.example' : '接続の期限が切れました', ok ? B('連携を解除') : B('再接続', 1))
+  + svc('users', 'Google 連絡先', st('準備中'), '連絡先からの一括取り込み（近日対応）', '')}</div>`) + READS, { over });
+const AG = [['連絡先', '名前・会社・役職・自分で付けたタグと進み具合。電話番号とメールは含みません', 1], ['イベント', '申し込んだ・保存した・自分で追加したイベントの名前・日時・場所', 1], ['参加記録', '自分で付けた参加記録', 1], ['タスク', 'タイトル・メモ・予定日と期限・終わったかどうか', 2], ['メモ', 'タイトル・本文・日付', 0], ['予定', 'タイトル・日時・場所・メモ', 1]];
+const LVT = ['見せない', '見るだけ', '変更を提案できる'];
+const agentPage = PG('外部 AI アシスタント', '自分の Claude を Orbit につないだあと、何を見られて何を提案できるかはここにあります。',
+  `<div class="card mw-hd a"><span class="mw-th">${I('msg')}</span><div class="id"><div class="t"><h3>Claude</h3>${chip('接続中', 'goal')}</div><span>11月20日 に接続 · 最終利用 今日 9:12</span></div><span class="btn3">切断</span>
+    <div class="mw-nums">${[['見るだけ', 4], ['変更を提案できる', 1], ['見せない', 1]].map(([l, n]) => `<div><span>${l}</span><b>${n}<small>種類</small></b></div>`).join('')}</div></div>`
+  + card('見られるもの', '', AG.map(([l, d, v]) => sr(l, d, `<span class="mw-pips"><i class="${v ? 'on' : ''}"></i><i class="${v > 1 ? 'on' : ''}"></i></span><span>${LVT[v]}</span>`)).join('')));
+const rng = (a, b) => `${sel(a)}<span>–</span>${sel(b)}`;
+const daysSel = (on) => `<div class="mw-choice">${['月', '火', '水', '木', '金', '土', '日'].map((d, i) => `<span class="mw-chip${on.includes(i) ? ' on' : ''}">${d}</span>`).join('')}</div>`;
+const HRS = [10, 11, 12, 13, 14, 15, 16, 17];
+const weekGrid = `<div class="mw-big"><b>35</b><span>時間 / 週</span></div><div class="mwg-wg"><span></span>${['月', '火', '水', '木', '金', '土', '日'].map((d) => `<b>${d}</b>`).join('')}${HRS.map((h) => `<em>${h % 2 === 0 ? h + ':00' : ''}</em>${[0, 1, 2, 3, 4, 5, 6].map((d) => `<u class="${d > 4 ? '' : h === 12 ? 'lu' : 'on'}"></u>`).join('')}`).join('')}</div><div class="mw-lg sq"><span style="--c:var(--acc)">提案できる</span><span class="x">昼休み</span><span style="--c:var(--well)">提案しない</span></div>`;
+const schedPage = PG('日程', '面談の候補はこの時間から選びます · 週 35 時間',
+  card('曜日と時間帯', '', sr('曜日', '', daysSel([0, 1, 2, 3, 4]), { st: 1 }) + sr('時間帯', '', rng('10:00', '18:00')) + sr('昼休み', '', rng('12:00', '13:00') + '<span class="sp"></span>' + sw(1), { st: 1 }) + sr('タイムゾーン', '', sel('Asia/Tokyo（端末に合わせる）'), { st: 1 }))
+  + card('面談の長さと余裕', '', sr('標準の長さ', '', sel('30分')) + sr('最短の事前時間', '', sel('24時間')) + sr('前後の余裕', '', sel('15分')))
+  + card('カレンダー連携', `<a>連携を管理${I('right')}</a>`, sr('Google カレンダー', 'k.sato@minatolink.example', st('接続済み', 'acc'), { ld: lic('calendar') })), { over: tst('保存しました') });
+const quiet24 = `<div class="mwg-24">${Array.from({ length: 24 }, (_, h) => `<u class="${h >= 22 || h < 7 ? 'q' : ''}"></u>`).join('')}</div><div class="mwg-24ax"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>`;
+const sbones = (n) => Array.from({ length: n }, (_, k) => `<div class="mw-sw"><div class="m">${bone(`${60 - k * 8}%`, 14)}${bone(`${40 - k * 4}%`, 10)}</div>${bone('44px', 26)}</div>`).join('');
+const notifSet = (fail) => PG('通知', 'プッシュは見逃すと困るものだけ。ほかは受信箱に残ります。',
+  (fail ? `<div class="bnr">${I('flag')}<span>通知設定を確認できませんでした。更新してもう一度お試しください。</span>${B('設定を更新')}</div>` : '')
+  + (fail ? card('プッシュするもの', '', sbones(4)) + card('静かな時間帯', '', sbones(2))
+    : card('プッシュするもの', '', sr('連絡先のメッセージ', '', sw(1)) + sr('リマインダー', '', sw(1)) + sr('おすすめ', '', sw(1)) + sr('更新', '', sw(0)) + sr('1日の上限', '提案は 1日1件まで · 超えた分は受信箱に', sel('3件')))
+    + card('静かな時間帯', '', sr('時間帯', 'この間の通知はまとめて届きます。', rng('22:00', '7:00'), { st: 1 }) + quiet24 + sr('面談30分前は例外', '確認済みの面談だけ、静かな時間帯にも通知します。', sw(1)))
+    + card('ロック画面での表示', '', sr('通知の内容', '', '<span class="seg3"><span class="on">内容を隠す</span><span>内容を表示</span></span>', { st: 1 })))
+  + card('秘書の通知', '', '<p class="mw-p s">期限とイベントのおすすめはアプリで設定できます。</p>'));
+/* 外观选项 = 卡内小块 .mw-tiles（.on 主色细边）；迷你画面 .mwg-mini 是本页的实物小插图 */
+const mini = (cls = '', k = '') => `<div class="mwg-mini ${cls}" ${k ? `style="--k:${k}"` : ''}><i></i><div class="b"><u class="k"></u><u></u><u></u><u></u></div></div>`;
+const tile = (on, prev, label, sub = '') => `<div class="${on ? 'on' : ''}">${prev}<b>${label}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+const lang = (on, a, b) => `<div class="${on ? 'on' : ''}"><b>${a}</b><span>${b}</span></div>`;
+const ACC = [['プラム', '#6E628A'], ['インディゴ', '#4F5BD5'], ['ティール', '#1F7F73'], ['コーラル', '#C4573F'], ['グラファイト', '#3B3A42']];
+const appearPage = PG('言語と外観', 'この端末とアカウントの両方に反映されます',
+  card('言語', '', `<div class="mw-stack"><p class="mw-p s">AI の提案・下書きの言語も切り替わります</p><div class="mw-tiles">${lang(1, '日本語', 'Japanese')}${lang(0, 'English', '英語')}${lang(0, '简体中文', '中国語（簡体）')}</div></div>`)
+  + card('テーマ', '', `<div class="mw-tiles">${tile(0, mini(''), 'ライト')}${tile(0, mini('dk'), 'ダーク')}${tile(1, mini('sys'), 'システム', 'OS に合わせる')}</div>`)
+  + card('主色', '', `<div class="mw-stack"><p class="mw-p s">ボタン・選択中の項目・状態の印に使います</p><div class="mw-tiles">${ACC.map(([l, k], i) => tile(i === 0, mini('', k), l).replace('<div class="', `<div data-acc="${['plum', 'indigo', 'teal', 'coral', 'graphite'][i]}" class="`)).join('')}</div></div>`)
+  + card('背景', '', `<div class="mw-tiles c2">${tile(1, mini('tn'), '主色に合わせる', '地色に主色を少し混ぜます').replace('<div class="', '<div data-bgk="tn" class="')}${tile(0, mini('nt'), 'ニュートラル', 'グレーの地色').replace('<div class="', '<div data-bgk="nt" class="')}</div>`), { over: tst('保存しました') });
+
+/* データの書き出し */
+const fileI = (t) => `<span class="mwg-file"><b>${t}</b></span>`;
+const EXP = [['人脈', '286人 · 名刺画像は含みません', 1, 1], ['メモ', '148件 · CSV', 1], ['プラン・ログ', '目標 2件 · 進捗ログ 64件 · CSV', 1], ['イベント履歴', '参加・評価 24件 · CSV', 0], ['すべて（JSON）', 'これだけを選ぶと、全項目と名刺画像を ZIP にまとめます', 0]];
+const expSel = (btn) => card('書き出す範囲', '<span>3 / 5 項目</span>', EXP.map(([t, d, on, f]) => `<div class="mw-pick${on ? ' on' : ''}"><span class="opt cb${on ? ' on' : ''}"><i>${on ? I('check') : ''}</i></span><div class="m"><b>${t}</b><span>${d}</span></div><span></span>${f ? '<span class="seg3 x"><span class="on">CSV</span><span>vCard</span></span>' : ''}</div>`).join('') + `<div class="mw-btns">${bP(btn)}</div>`);
+const HIST = [['9月2日', 'すべて（JSON）', 'no', '期限切れ'], ['6月18日', '人脈（vCard）', 'no', '期限切れ']];
+const hist = (top = [], note = '') => card('履歴', '', `${top.concat(HIST).map(([d, t, tone, s]) => `<div class="mw-kv s"><span class="l">${d}</span><div class="v">${t}</div><span class="r">${st(s, tone)}</span></div>`).join('')}${note ? `<p class="mw-p s">${note}</p>` : ''}`);
+const expFlow = (s) => band('書き出しの流れ',
+  s === 'sel' ? '範囲を選んで、書き出しを準備します' : s === 'run' ? 'この画面を閉じても大丈夫です' : '準備したファイルを保存できます',
+  s === 'sel' ? '1日3回まで' : s === 'run' ? '準備ができたら、メールと通知でお知らせします' : '準備ができたファイルは7日間保存されます',
+  tl(s === 'sel' ? [['n', '範囲を選ぶ', 'いま'], ['', '準備', 'メールと通知でお知らせ'], ['', 'ダウンロード', '7日間']]
+    : s === 'run' ? [['d', '範囲を選ぶ', '11月29日', 'var(--acc)', 'var(--acc)'], ['n', '準備', '2 / 3 項目が完了'], ['', 'ダウンロード', '7日間']]
+    : [['d', '範囲を選ぶ', '11月29日', 'var(--acc)', 'var(--acc)'], ['d', '準備', '11月29日 21:40', 'var(--acc)', 'var(--acc)'], ['n', 'ダウンロード', '12月6日 21:40 まで']]));
+const fmtRow = (f, t, d) => `<div class="mw-row">${fileI(f)}<div class="m"><b>${t}</b><div class="s"><span>${d}</span></div></div><span class="r"></span></div>`;
+const formats = card('形式について', '', [['CSV', 'CSV', 'Excel・スプレッドシートで開けます'], ['vCard', 'vCard', 'iPhone・Google 連絡先に取り込めます'], ['JSON', 'JSON', 'すべてのデータと名刺画像（ZIP）']].map(([b, t, d]) => fmtRow(b === 'vCard' ? 'VCF' : b, t, d)).join(''));
+const expPage = (s) => PG('データの書き出し', '人脈・メモ・プランを、いつでも手元に保存できます',
+  (s === 'err' ? `<div class="bnr">${I('lock')}<span>書き出しには最近のログインが必要です。ログインし直してください。</span>${B('ログインし直す', 1)}</div>` : '')
+  + (s === 'run' ? `<div class="bnr">${I('clock')}<span>別の書き出しが進行中です。完了後にもう一度お試しください。</span></div>` : '')
+  + (s === 'err' ? '' : expFlow(s))
+  + (s === 'ready' ? card('ファイル', '', `${fmtRow('ZIP', 'orbit-export-20261129.zip', '4.2MB · 人脈 · メモ · プラン・ログ')}<div class="mw-btns">${B('ZIP をダウンロード', 1)}</div>`) : '')
+  + (s === 'run' ? card('準備中', '', sr('人脈 286人', '', st('完了', 'acc')) + sr('メモ 148件', '', st('完了', 'acc')) + sr('プラン・ログ', '', `<span class="mw-prog run"><i class="spin"></i>${st('準備中', 'no')}</span>`)) : '')
+  + expSel(s === 'ready' ? 'もう一度書き出す' : '書き出しを準備')
+  + (s === 'sel' ? formats : '')
+  + hist(s === 'ready' ? [['11月29日', '人脈 · メモ · プラン', 'acc', '準備ができました']] : s === 'err' ? [['11月29日', '人脈 · メモ · プラン', 'k', '書き出しに失敗しました']] : s === 'run' ? [['11月29日', '人脈 · メモ · プラン', 'acc', '準備中']] : [], s === 'err' ? '1日3回まで。準備ができたファイルは7日間保存されます。' : ''));
+
+/* 退会 */
+const DEL = [['人脈', '286人 · 名刺画像 · やりとりの記録'], ['メモ', '148件 · 音声メモを含む'], ['プラン', '目標 2件 · 進捗ログ 64件 · タスク'], ['連携', 'Gmail・Google カレンダーの接続と取り込んだデータ'], ['イベント・主催', '参加履歴 24件 · 主催イベントの公開ページ']];
+const stp = (n) => `<div class="mw-stp" style="--n:2"><div class="t"><b>${n > 1 ? '本人確認' : '削除されるもの'}</b><span class="sp"></span><em>${n} / 2</em></div><div class="trk"><i class="${n > 1 ? 'done' : 'cur'}"></i><i class="${n > 1 ? 'cur' : ''}"></i></div><div class="lbs"><span class="${n > 1 ? 'done' : 'cur'}">削除されるもの</span><span class="${n > 1 ? 'cur' : ''}">本人確認</span></div></div>`;
+const leavePage = PG('退会', 'アカウントと、すべてのデータを削除します', stp(1)
+  + card('削除されるもの', '', DEL.map(([t, s]) => `<div class="mw-sw"><div class="m"><b>${t}</b><span>${s}</span></div><span></span></div>`).join(''))
+  + card('30日間は取り消せます', '', tl([['', '申請', '11月29日', 'var(--acc)', 'var(--acc-2)'], ['', '取り消せる', '', 'var(--acc-2)', 'var(--acc-2)'], ['', '完全に削除', '12月29日', 'var(--ink)']], '1fr 1.3fr 1fr'))
+  + card('先にデータを書き出す', B('書き出しへ').replace('">', `">${I('share')}`), '<p class="mw-p s">人脈 CSV / vCard · メモ · プラン · 全部 JSON</p>')
+  + card('ログインと連携', '', '<p class="mw-p s">申請後はログアウトします。取り消した後、Gmail とカレンダーは再接続してください。</p>'),
+  { back: 'アカウント', bar: BAR(bS('やめる') + bP('本人確認へ進む'), '必要なデータは先に書き出してください。') });
+const verify = (err) => PG('本人確認', '退会の申請には、もう一度ログインが必要です。', stp(2)
+  + objCard(av('佐', 'self m'), '佐藤 健', '株式会社ミナトリンク · 代表取締役', st('12月29日に削除', 'k'))
+  + (err === 'host' ? `<div class="bnr">${I('flag')}<span>申込者がいる主催イベントがあります。先に中止するか共同運営者に引き継いでください。</span></div>` + objCard(lic('brief'), 'ミナトリンク 製造業 DX 勉強会', '12月18日（木）19:00 · 申込 24人', st('運営中', 'acc')) : '')
+  + card('', '', `<div class="mw-form"><div class="fld"><label>メールアドレス</label><div class="inp ph">${I('lock')}k.sato@minatolink.example</div></div>
+    <div class="fld"><label>パスワード</label><div class="inp ${err === 'pw' ? 'err' : 'focus'}">••••••••••</div>${err === 'pw' ? '<span class="emsg">パスワードを確認してください。</span>' : ''}</div>
+    <div class="opt cb on"><i>${I('check')}</i>30日後にアカウントが削除されることを理解しました</div></div>`),
+  { back: '退会', bar: BAR(bS('キャンセル') + bP('削除を申請', err === 'host' ? 'off' : '')) });
+const solo = (inner, bar) => SB + V(`<div class="mw-brand"><span class="lg">O</span>Orbit</div>${inner}`, 'pf') + bar;
+const pending = solo(`<div class="mw-done mut"><i>${I('clock')}</i><b>削除申請を受け付けました</b><span>削除予定日までは申請を取り消せます。通常の機能は利用できません。</span></div>
+  ${card('削除まで', '', `<div class="mw-stack s"><div class="mw-big"><b>30</b><span>日</span></div><span class="mw-pb w" style="--p:3%"><i></i></span><div class="mw-line"><span>11月29日 申請</span><span class="sp"></span><span>12月29日 削除</span></div></div>`)}
+  <p class="mw-p s">連携サービスは必要に応じて再接続してください。</p>`, BAR(bS('ログアウト') + bP('削除を取り消す')));
+const deleted = solo(`<div class="mw-done"><i>${I('check')}</i><b>アカウントを削除しました</b><span>これまでご利用いただき、ありがとうございました。<br>データの削除が完了しました。</span></div>`, BAR(bP('はじめの画面へ')));
+const FAQ = [['メールは自動で送信されますか？', 'いいえ。メール・メッセージは下書きまで。送信はあなたが行います。'], ['Gmail 連携で読むのはどの範囲？', '件名・相手・日時のみです。本文は読みません。'], ['名刺の読み取りが間違っているときは？', '確認画面で修正できます。すでに追加された名刺は、人脈から編集できます。']];
+const helpPage = PG('ヘルプセンター', '使い方で困ったときに', `<div class="mw-tool"><span class="lsrch">${I('search')}<span>質問を入力（例：名刺）</span></span></div>`
+  + card('よくある質問', '<span>3件</span>', `<div class="mw-ul n">${FAQ.map(([q, a]) => `<div><i>Q</i><div><b>${q}</b><span>${a}</span></div></div>`).join('')}</div>`)
+  + card('お問い合わせ', B('メールアプリを開く').replace('">', `">${I('mail')}`), '<p class="mw-p s">準備中 · 今はこの画面から送信できません。</p>')
+  + card('', '', li('book', '利用規約') + li('lock', 'プライバシー')));
+const permPage = PG('権限', '', card('', '', emp(I('layers'), '準備中', 'この設定は、もう少しで使えるようになります。')));
+
+/* 面談 */
+const TALK = [['DD 資料リストへの回答状況', '根拠：11/27 のメール「DD は 12/10 までに」'], ['1月の投資委員会までの日程', '根拠：面談メモ「IC は 1 月第 2 週」'], ['製造業の導入事例 2 社', '根拠：前回「PoC の実績を」と聞かれた']];
+const meetPage = (over = '', mv) => SB + V(NAV('カレンダー')
+  + `<div class="card mw-hd c"><div class="id"><div class="t"><h3>高橋 美咲さんと面談</h3>${chip('確認済み', 'goal')}</div><span>青葉ベンチャーズ · パートナー · iOrbit がメール（11/27）から作成 → あなたが確認</span></div>
+    <div class="mw-nums" style="--n:2">${[['日付', '12月3日（木）'], ['時間', '10:00–10:45<small>45分</small>'], ['場所', 'オンライン'], ['開始まで', '4<small>日</small>']].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div></div>`
+  + `<div class="bnr">${I('calendar')}<div class="t2"><b>取締役会（10:30–12:00）と 15分重なっています</b><span>Google カレンダー</span><div class="mw-btns">${B('このままにする')}${B('動かす', 1)}</div></div></div>`
+  + card('当日の予定', '<span>9:00–13:00</span>', `<div class="mwg-day"><div class="ln"><i class="me" style="left:25%;width:18.75%">面談</i></div><div class="ln"><i class="ot" style="left:37.5%;width:37.5%">取締役会 10:30–12:00</i></div><div class="ax"><span>9:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span></div></div>` + sr('Google Meet', 'meet.google.com/abc-defg-hij', B('コピー') + B('参加', 1), { ld: lic('video') }))
+  + card('話すこと', `<span>iOrbit が準備</span>${B('作り直す').replace('">', `">${I('refresh')}`)}`, `<div class="mw-ul n">${TALK.map(([t, w], i) => `<div><i>${i + 1}</i><div><b>${t}</b><span>${w}</span></div></div>`).join('')}</div>`)
+  + card('メモ', '', '<p class="mw-p">評価額の話は先方から出るまで待つ。DD で追加の顧客ヒアリングがあり得る。</p>')
+  + card('関連イベント', '', sr('CFO Night Tokyo vol.18', '11月27日 · この日に面談の約束', '', { ld: lic('ticket') })), 'pf')
+  + BAR(bS('面談をキャンセル') + bS(`${I('pen')}編集`)) + over;
+const DPK = (() => { const free = [1, 2, 3, 4, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18]; const picked = { 3: 1, 4: 1, 7: 1 };
+  const head = ['日', '月', '火', '水', '木', '金', '土'].map((w) => `<span class="w">${w}</span>`).join('');
+  const cells = Array.from({ length: 2 }, () => '<span></span>').join('') + Array.from({ length: 31 }, (_, i) => { const d = i + 1; const cls = [d === 3 ? 'pk' : '', free.includes(d) ? 'free' : 'off', picked[d] ? 'has' : ''].join(' '); return `<span class="${cls}">${d}</span>`; }).join('');
+  const times = [['9:00', 0], ['9:30', 0], ['13:00', 1], ['13:30', 0], ['14:00', 0], ['16:00', 0], ['16:30', 0], ['17:00', 0]];
+  return `<div class="mw-dp"><div class="hd"><b>2026年12月</b><span class="sp"></span><span class="ib3 xs">${I('left')}</span><span class="ib3 xs">${I('right')}</span></div><div class="cal">${head}${cells}</div>
+    <div class="mw-grp t">12/3（木）の空き時間</div><div class="tm">${times.map(([t, on]) => `<span class="${on ? 'on' : ''}">${t}</span>`).join('')}</div>
+    <div class="mw-grp t">選んだ候補 · 3 件</div><div class="mw-choice">${['12/3（木）13:00', '12/4（金）10:00', '12/7（月）9:00'].map((t) => `<span class="mw-chip on">${t}${I('x')}</span>`).join('')}</div></div>`; })();
+const moveSheet = SHEET('面談を動かす', obj(av('高'), '高橋 美咲さんと面談', 'いまの日程 · 12月3日（木）10:00–10:45') + DPK, bS('閉じる') + bP('日程変更を提案'), '候補を選ぶ');
+const cancelSheet = SHEET('面談をキャンセルしますか？', obj(av('高'), '高橋 美咲さんと面談', '12月3日（木）10:00–10:45 · オンライン')
+  + `<div class="mw-ul s"><div>${I('x')}<span>Orbit の予定と Google カレンダーの予定を削除します（Meet の招待は先方にも残ります）</span></div><div>${I('mail')}<span>お詫びとご連絡は下書きを作ります</span></div><div>${I('check')}<span>メモと話すことは残ります</span></div></div>`
+  + `<div class="mw-draft s">高橋様<br>いつもお世話になっております。ミナトリンクの佐藤です。大変恐縮ながら、12月3日（木）10:00 からの面談について、日程を改めてご相談させていただけますでしょうか。…</div>`
+  + ``, [bS('戻る') + bS('キャンセルのみ'), bP('キャンセルして下書きを作成')]);
+
+/* ======================= 画板 ======================= */
+/* 多选行（勾 + 头像 / 图标 + 两行字）= .mw-row.pk（18 | 32 | 内容 | 右；没勾的不变淡） */
+const ckRow = (on, lead, t, s) => `<div class="mw-row pk${on ? ' on' : ''}"><span class="ck${on ? ' on' : ''}">${on ? I('check') : ''}</span>${lead.replace('class="avM ', 'class="avM m ')}<div class="m"><b>${t}</b><div class="s"><span>${s}</span></div></div><span class="r"></span></div>`;
+const refSeg = `<div class="mw-tabs"><span class="seg3">${['すべて', '連絡先', 'イベント', 'メモ', '予定', 'タスク', '行った'].map((t, i) => `<span class="${i ? '' : 'on'}">${t}</span>`).join('')}</span></div>`;
+const BOARDS = [
+  '一 · 搜索（顶部壳层「検索」图标进入的整页搜索）',
+  ['検索 · 開いた直後', '入口：任意一级页 › 顶部壳层「検索」图标。手机：680 顶部锚定弹窗 → 整页搜索（对标 iOS Spotlight / Linear 手机版）：搜索框占顶部一行 + 右侧「キャンセル」；种类分段在下一行；键盘提示整行去掉，「意味検索 ON」改为卡下一行小字。内容照电脑版：最近の検索（消去）+ こんな検索もできます（chip 32 高可点）+ 意味検索说明', SRCH('', K_INIT)],
+  ['検索 · 名前で検索', '入口：搜索页里输入。「高橋」：人 · 2 / イベント · 1 / 会話 · 1 / コマンド；一致的字 = 主色；人的右侧 = 状态 Tag。手机没有方向键，取消「当前行」高亮与 ↵；活动的「参加者から」并入副标题', SRCH('高橋', K_NAME)],
+  ['検索 · 意味検索', '入口：同上（输入的是一类人）。卡片顶部一句「意味で検索 … 23人（一致 9 · 関連 14）」+ 下方「一致 / 関連」分段条；电脑版每行右侧的匹配理由在手机上放到第二行（深色字，处处有据），公司职位在第一行下', SRCH('投資家', K_SEM)],
+  ['検索 · 結果なし', '入口：同上。说清找过什么（286人的名前・会社・役職・メモ），再给真实去处：近い条件なら（变成筛选）/ ほかの方法（问 iOrbit 引荐路线、去活动找），每行右侧 › 表示进入', SRCH('半導体 商社', K_NONE)],
+  ['検索 · 検索中', '入口：同上（等待结果）。结果位放与结果同形的骨架行；「iOrbit に聞く」这一行不用等搜索、一直可点', SRCH('伊藤', K_LOAD, { lb: '検索中…' })],
+  ['検索 · 検索できない', '入口：同上（接口失败）。卡内一句 + 再試行（电脑版红色警示图标改为深色：手机稿红色只给表单错误）；限流时同位置写「少し待ってからもう一度」；iOrbit 那一行仍可用', SRCH('伊藤', K_FAIL)],
+  ['人脈 → 検索 → iOrbit に聞く', '入口：人脈 页 › 壳层「検索」› 结果最后一行「iOrbit に聞く：「…」」（手机上是点按，画成按下态；电脑版 = ⌘↵）。带着这页的上下文去 iOrbit（只预填，不发送）', SRCH('製造業の販路を探している人', K_ASK)],
+  ['iOrbit · 人脈の文脈つきで開いた', '入口：搜索页 ›「iOrbit に聞く」。iOrbit 新しい会話：输入条（固定在底栏上方）里是刚才那句（光标在末尾），上方一行「このページを文脈に含める · 人脈 · 業界 製造業 · 12人」+ 头像叠 + 开关；发送仍由用户按发送键（質問する）。电脑版右栏会话列表 → 会话名一行右侧「会話リスト」图标', ioPage(`<div class="mw-hello"><b>佐藤さん、何をお手伝いしましょう？</b><span>人脈やイベント、プランのこと。iOrbit に聞いてください。</span></div>
+    <div class="card"><div class="mw-tiles c2">${[['home', 'ホーム', '今日やること・判断待ちを整理します'], ['users', '人脈', '誰が何の力になれるかを答えます'], ['ticket', 'イベント', 'URL から行く価値を判定します'], ['flag', 'プラン', '話すべき人の整理と、方案の見直しを手伝います']].map(([i, t, d]) => `<div><span class="ai">${I(i)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></div>`,
+    CMP('', { typed: '製造業の販路を探している人', pre: `<div class="mw-line"><span class="mw-ctx">${I('users')}<span><b>このページを文脈に含める</b> · 人脈 · 業界 製造業 · 12人</span></span><span class="mw-avs">${['伊', '鈴', '松'].map((a) => av(a)).join('')}</span>${sw(1)}</div>` }), { t: '新しい会話', s: '「製造業の販路を探している人」 · 検索から' })],
+
+  '二 · iOrbit 二级（会話メニュー / 文脈を追加 / 生成中 / 根拠 / 実行後 / 额度 / 停用）',
+  ['会話リスト · ホバー → 操作メニュー', '入口：iOrbit › 会话名一行「会話リスト」图标 → 会話（二级列表页，底栏高亮 iOrbit）› 长按一行。手机没有悬停：长按 = 行变主色浅底 + 底部面板（对标 iOS 长按菜单）；面板标题 = 会话名（电脑版「… の操作」）；项目照产品 ContextMenu：ピン留め / 名前を変更 / 共有用にコピー / 「投資家まわり」に移動（有分组时才出现）/ 分隔线下 削除（不用红字）', convPage({ press: 'CFO Night に行く価値は？', over: SHEET('CFO Night に行く価値は？', `<div class="mw-ml"><div class="mw-mi">${I('pin')}<span>ピン留め</span></div><div class="mw-mi">${I('edit')}<span>名前を変更</span></div><div class="mw-mi">${J('copy')}<span>共有用にコピー</span></div><div class="mw-mi">${J('folder')}<span>「投資家まわり」に移動</span></div></div><div class="mw-sep full"></div><div class="mw-ml"><div class="mw-mi">${J('trash')}<span>削除</span></div></div>`, '', '今日 09:30') })],
+  ['会話リスト · 名前を変更', '入口：操作面板 ›「名前を変更」。电脑版是行内改名；手机行内输入易被键盘挡住，改为底部面板一个输入框（已选中原名）+ キャンセル / 保存（对标 iOS 文件改名）', convPage({ press: 'CFO Night に行く価値は？', over: SHEET('名前を変更', `<div class="mw-form"><div class="fld"><div class="inp focus">CFO Night 12/11 の判断${CR}</div></div></div>`, bS('キャンセル') + bP('保存')) })],
+  ['会話を削除 · ConfirmDialog（破壊的）', '入口：操作面板 ›「削除」。ConfirmDialog → 底部面板：标题左警示圈（深色，不用红）；对象预览 = 会话图标 + 名前 + 最后时间与回答开头；一句后果；キャンセル / 削除する（推荐在右，主色实心）；删除后出撤销 toast（见 Toast 堆叠）', convPage({ press: 'CFO Night に行く価値は？', over: SHEET('この会話を削除しますか？', obj(gi('sparkle', 1), 'CFO Night に行く価値は？', '今日 09:30 · 「行く価値は高いです。合いそうな人が 6 人いて…」') + '<p class="mw-p">会話内で追加したタスクや予定は削除されません。</p>', bS('キャンセル') + bP('削除する'), '', `<span class="mw-ic">${J('trash')}</span>`) })],
+  ['文脈を追加（@ 候補）', '入口：iOrbit › 输入条左「＋」或输入 @。电脑版贴着「＋」上方的候补框 → 底部面板（高 86%，下方仍看得到输入条里的「@高橋」）；种类分段可横滑；每行 = 复选框 + 头像 / 关联圆；底部「完了（1）」撑满。产品 ReferencePicker', ioPage(CHAT_STD, CMP('', { plusOn: 1, typed: '@高橋' }), { over: SHEET('文脈を追加', refSeg + `<div>${G('連絡先 · 2')}${ckRow(1, av('高'), '高橋 美咲', '青葉ベンチャーズ · パートナー')}${ckRow(0, av('高'), '高橋 翔太', '北辰製作所 · 購買')}${G('メモ · 1')}${ckRow(0, gi('note'), '高橋さんとの面談メモ', '11/26 · シリーズA の進め方')}${G('予定 · 1')}${ckRow(0, gi('calendar'), '高橋 美咲さんと面談', '12/3（木）14:00 · オンライン')}${G('タスク · 1')}${ckRow(0, gi('task'), '高橋 美咲さんに DD 資料を送る', '期限 10/20 · 未完了')}</div>`, bP('完了（1）'), '「@」のあとの文字で探します') })],
+  ['文脈を追加 · 当たる記録なし / 一部読めない', '入口：同上（搜不到 / 部分读失败）。选中的记录已放在输入条上方（× 可外す）；面板内说清哪类没有（連絡先、イベント）、哪类没读到（メモ）', ioPage(CHAT_STD, CMP('', { plusOn: 1, typed: '@半導体', pre: `<div class="mw-choice"><span class="mw-src">選んだ記録</span><span class="mw-chip s"><em>連絡先</em>高橋 美咲${I('x')}</span></div>` }), { over: SHEET('文脈を追加', refSeg + emp(I('search'), '当たる記録はありません', '連絡先、イベント：「半導体」に当たるものはありません') + `<div class="mw-note">${J('alert')}<span>メモは今回読めませんでした。少し後でもう一度。</span></div>`, bP('完了（1）')) })],
+  ['生成中', '入口：iOrbit ›「質問する」（输入条发送键）后。问题气泡下方带「文脈」chip；进度卡 = 一句当前步骤 + 停止（XS）+ 四段进度（产品 THINKING_PHASES，当前段主色细边）', ioPage(Q('高橋 美咲さんとの次の面談で、話すことを整理して。') + `<div class="mw-choice"><span class="mw-src">文脈</span><span class="mw-chip s"><em>連絡先</em>高橋 美咲</span><span class="mw-chip s"><em>予定</em>12/3 面談</span></div><div class="card mw-stack"><div class="mw-empty inl"><span class="mw-prog run"><i class="spin"></i><span>関係の深さ・タイミング・目標を照らし合わせています</span></span><span class="btn3 xs">停止</span></div><div class="mw-stk">${['d', 'cur', 'e', 'e'].map((k) => `<i class="${k === 'd' ? '' : k}" style="${k === 'd' ? '--c:var(--acc);' : ''}width:calc((100% - 6px) / 4)"></i>`).join('')}</div></div>`, CMP_STD, { t: '高橋さんとの次の面談', s: '今日 11:02 から' })],
+  ['回答 · 根拠を開いた', '入口：回答卡脚「根拠を見る」。AttachmentCard 卡内第二段「根拠」：时间轴（11/05 メッセージ → 11/20 Task → 今日，按日期比例）+ 逐条来源（点行去原记录 ›）；脚 = 根拠を閉じる / 今はしない / タスクに追加（推荐最右，放不下时换行）', ioPage(Q('今、誰に連絡すべき？') + `<div class="mw-band"><p>いちばん先は <b>山本 彩さん</b>です。約束した DD 資料の再送が 24 日止まっています。</p></div>
+    ${att(I('task'), 'タスクに追加しますか？', '', chip('確認待ち'), item(av('山'), '山本 彩さんに DD 資料を再送', '期限 今日 · 人脈のフォロー'), `${SP}${B('根拠を閉じる')}${B('今はしない')}${B('タスクに追加', 1)}`,
+      `<div class="ab">${G('根拠')}<div class="mw-tl h" style="grid-template-columns:62.5fr 37.5fr auto">${[['11/05', 'メッセージ', ''], ['11/20', 'Task 作成', ''], ['今日', '', 'n']].map(([d, t, c]) => `<div class="${c}"${c ? '' : ' style="--c:var(--acc-2)"'}><i></i><span>${d}</span><time>${t}</time></div>`).join('')}</div>${item(gi('msg'), '山本 彩さんとのメッセージ', '11/05「DD 資料の件、改めてご連絡します」', I('right'))}${item(gi('task'), 'Task「山本さんに資料を再送」', '11/20 に作成 · 未完了 · 期限なし', I('right'))}${item(gi('clock'), '最後のやり取りから 24 日', '人脈 · 最終接点 11/05', I('right'))}</div>`)}${refs}`, CMP_STD)],
+  ['実行後 · 完了', '入口：确认卡「以上 3 件を確定」后。同一张卡：卡头 3 格结果小段（主色）+ 完了 Tag；条目右侧「追加済み」（主色）；脚一句 + 「すべてのタスク」', ioPage(Q('今、誰に連絡すべきか、理由と次の一歩を教えて。') + `${CONCL}${att(I('check'), 'タスクに追加', '3 件', pips(['', '', '']) + ' ' + chip('完了', 'goal'), TASKS3.map(([a, t, m]) => item(av(a), t, m, mkDone)).join(''), `<span class="nt">${I('check')}3 件すべて完了しました。</span>${SP}${B('すべてのタスク')}`)}${refs}`, CMP_STD)],
+  ['実行後 · 一部完了（失敗あり）', '入口：同上（部分失败）。结果小段 2 格主色 + 1 格空；失败那条 =「保存できず」（深色 600，不用红）+ 原因一句；脚 =「1 件は完了できませんでした。ほかは完了しました。」+ もう一度試す（只重试失败的）。全部失败时状态 =「完了できず」', ioPage(Q('今、誰に連絡すべきか、理由と次の一歩を教えて。') + `${CONCL}${att(I('task'), 'タスクに追加', '3 件', pips(['', '', 'x']) + ' ' + chip('一部完了', 'todo'), item(av('山'), TASKS3[0][1], TASKS3[0][2], mkDone) + item(av('伊'), TASKS3[1][1], TASKS3[1][2], mkDone) + item(av('高'), TASKS3[2][1], '今回は処理できませんでした。少し待ってからもう一度押してください。', mkFail), `<span class="nt">1 件は完了できませんでした。ほかは完了しました。</span>${SP}${B('もう一度試す', 1)}`)}${refs}`, CMP_STD)],
+  ['会話中 · 長い会話（以前のメッセージ）', '入口：会話リスト › 点一个长会话。顶部「以前のメッセージを読み込む」；每轮 = 右侧问题气泡（主色浅底）+ 不带气泡的回答；页面整体滚动，输入条固定在底栏上方', ioPage(`<div class="mw-line"><span class="sp"></span>${B('以前のメッセージを読み込む')}<span class="sp"></span></div>` + Q('CFO Night 2026 冬に行く価値はある？') + `<div class="mw-band"><p>行く価値は <b>高い</b>です。合いそうな人が 6 人いて、うち 2 人はプラン Step 3 の VC です。早割は 12/5 までです。</p></div>`
+    + Q('その 2 人と、どう話を始めればいい？') + `<div class="mw-md"><p>共通の知人から入るのが自然です。</p><ul><li>高橋 美咲さん：第4回 交流会で会っている。前回の続きとして「シリーズA の進め方」から</li><li>王 浩然さん：松井 遥さんが共通の知人。先に松井さんに紹介をお願いする</li></ul></div>` + CHAT_STD, CMP_STD, { t: 'CFO Night に行く価値は？', s: '今日 09:30 から · 3 往復' })],
+  ['利用回数の内訳（ポップオーバー）', '入口：iOrbit › 页名右侧「今月あと 82 回」（按下态）。Popover → 底部面板：本月每种 AI 功能的用量与上限（数字来自服务端 ai-quota tiers）；用完的那条 = 深色条 +「今月の上限に達しました」（不用红）', ioPage(CHAT_STD, CMP_STD, { qa: 1, over: SHEET('今月の利用', `<div class="mw-stack l">${[['iOrbit との会話', 18, 100], ['名刺の読み取り', 4, 30], ['イベントの判定', 6, 10, '今日 2 / 5'], ['新しいプラン', 1, 1, '今月の上限に達しました']].map(([l, v, m, s]) => `<div class="mwg-mtr"><div class="r">${l}<em><b>${v}</b> / ${m}</em></div><div class="b"><u class="${v >= m ? 'out' : ''}" style="width:${Math.round(v / m * 100)}%"></u></div>${s ? `<span class="s">${s}</span>` : ''}</div>`).join('')}</div>`, '', '12/1 に戻ります · これまでの内容はいつでも見られます') })],
+  ['今月の上限に達した', '入口：用完本月次数后自动变为此状态。页名右侧小控件变深色点「今月の上限に達しました」；输入条停用（变淡），输入条里上方一句 = 产品 aiMonthlyLimitText；已有会话、确认卡照常可用（确认不耗次数）', ioPage(CHAT_STD, CMP('質問・依頼を入力', { off: 1, pre: `<div class="bnr">${J('alert')}<span>今月の利用回数を使い切りました。来月1日に戻ります。これまでの内容はいつもどおりご覧いただけます。</span></div>` }), { pill: '<span class="mw-chip s"><span class="mw-st k">今月の上限に達しました</span></span>' })],
+  ['iOrbit が一時的に使えない', '入口：服务降级时自动出现。DegradedCard 放进输入条上方：灰色图标（不是用户的错）+ 说清停了什么、什么照常（タスク・予定・メモ）+ 再試行；输入条停用', ioPage(CHAT_STD, CMP('質問・依頼を入力', { off: 1, pre: `<div class="bnr">${J('alert')}<div class="t2"><b>iOrbit が一時的に使えません</b><span>提案と下書きの作成は止まっています。タスク・予定・メモは通常どおり使えます。</span></div>${B('再試行')}</div>` }))],
+
+  '三 · 受信箱 二级（通知 空 / 少量 / 筛选 / 详情 / 参照元 / 设定 / 对话）',
+  ['通知 · 空（新用户）', '入口：顶部壳层「受信箱」图标（按下态；受信箱不属于底栏任何页签，底栏不高亮）› 页签「通知」。页头主数字 0 + 内訳条空轨；列表 = 3 行淡色「サンプル」示例行 + 一句；「通知の状態」不放这里（在 設定 › 通知）', inboxPage({ unread: 0, week: 0, nc: 0, mc: 0, noTools: 1, main: card('', '', smp(N('clock', '面談の30分前', '確認済みの面談 · 申込の締切', 'リマインダー', 'todo', '13:30', 0) + N('sparkle', 'iOrbit が見つけた次の一手', '承認したときだけタスクに', '提案', 'goal', '09:12', 0) + N('refresh', '名刺の取り込み完了', '参加者リストの公開', '更新', 'plain', '08:40', 0)) + `<div class="mw-note">${I('bell')}<span>通知はまだありません。見逃すと困ることだけ、ここに届きます。</span></div>`, 'mw-list'), st: nStatus(1) })],
+  ['通知 · 少量', '入口：受信箱 › 页签「通知」。2 条：列表卡按内容定高 + 下面一行说明；电脑版右栏「通知を選ぶと…」在手机上不需要（点一行直接进详情页）', inboxPage({ unread: 2, week: 2, nc: 2, mc: 0, main: card('', '', `${N('clock', '高橋 美咲さんとの面談まで 30 分', 'オンライン · 14:00 から', 'リマインダー', 'todo', '13:30', 1)}${N('refresh', '名刺の取り込みが終わりました', '3 枚 · 新しい人 2', '更新', 'plain', '08:40', 1)}<div class="mw-note">${I('bell')}<span>見逃すと困ることだけ、ここに届きます。名刺やイベントが増えると、提案も届きます。</span></div>`, 'mw-list') })],
+  ['通知 · 種類で絞り込む', '入口：受信箱 › 通知 › 工具行「種類：すべて ▾」（按下态）。菜单 → 底部面板：すべて / 秘書 / リマインダー / 提案 / 更新 / 履歴，右侧件数，选中 = 主色勾；点一项即生效并关闭（不需要按钮）', inboxPage({ ka: 1, over: SHEET('種類', `<div class="mw-ml">${[['すべて', 12, 1], ['秘書', 2], ['リマインダー', 4], ['提案', 3], ['更新', 3], ['履歴', 2]].map(([t, n, on]) => `<div class="mw-mi${on ? ' on' : ''}">${on ? I('check') : '<span class="blank"></span>'}<span>${t}</span><em>${n}</em></div>`).join('')}</div>`) })],
+  ['通知 · 提案の詳細', '入口：受信箱 › 通知 › 点一条「提案」。电脑版右栏详情卡 → 整页（‹ 受信箱）：Tag + 标题 18 + 被提案的人（对象预览）+ 理由 / この通知のもと（右侧「元の情報を開く ›」）/ 下書き；底部操作条 = 不要 / 1時間後 / タスクに追加（推荐最右）。承认才变成任务', detailPage(`<div class="mw-line">${chip('提案', 'goal')}</div><div class="mw-hello">${'<b>伊藤 直子さんにお礼を送りませんか</b>'}</div>${objCard(av('伊', 'm'), '伊藤 直子', 'ハルモニア · 事業開発', I('right'))}
+    ${card('', '', `<div class="mw-kv st"><span class="l">理由</span><span class="r"></span><div class="v">3 日前に面談 · お礼はまだ送っていません</div></div><div class="mw-kv st"><span class="l">この通知のもと</span><span class="r"><a>元の情報を開く ›</a></span><div class="v">${I('pen')}交流の記録「伊藤 直子さんと面談」· 11/26</div></div><div class="mw-kv st"><span class="l">下書き</span><span class="r"></span><div class="v">件名：先日はありがとうございました</div></div>`)}`, bS('不要') + bS('1時間後') + bP('タスクに追加'))],
+  ['通知 · 参照元を開けない', '入口：通知 › 点一条来源已失效的通知。详情页里一条横幅（深色图标，不用红）+ 再試行；通知本身仍可「不要」', detailPage(`<div class="mw-line">${chip('提案', 'goal')}</div><div class="mw-hello"><b>メモ「製造業の販路」に合うイベントがあります</b></div><div class="bnr">${J('alert')}<span>参照元が変更されたか利用できません。通知を更新してください。</span>${B('再試行')}</div>${card('', '', `<div class="mw-kv st"><span class="l">理由</span><span class="r"></span><div class="v">第5回 交流会 · 12/6 · 製造業の参加者 8 人</div></div>`)}`, bS('不要') + bP('イベントを開く'))],
+  ['通知の参照元（二级页）', '入口：通知の詳細 ›「元の情報を開く ›」。头卡 = 56 图标块 + 主色小标题「通知の参照元」+ 名前 22 + Tag + 三个数（届いた / 一致した言葉 / 合うイベント）；页头右侧文字入口「メモを開く」；原文の抜粋（命中词主色浅底）→ この通知（真实封面缩略）；底部 通知に戻る / イベントを開く', SB + V(NAV('通知の詳細', '<span class="mw-src">メモを開く ›</span>') + `<div class="card mw-hd"><span class="mw-th">${I('note')}</span><div class="id"><span class="mw-k">通知の参照元</span><div class="t"><h3>製造業の販路</h3>${chip('メモ')}</div><span>メモ · 11/18 更新</span></div><div class="mw-nums">${[['届いた', '昨日 12:05'], ['一致した言葉', '2<small>か所</small>'], ['合うイベント', '1<small>件</small>']].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div></div>`
+    + card('原文の抜粋', '', '<p class="mwg-quote">伊藤さん（ハルモニア）は <mark>製造業の販路</mark> を探している。名古屋の部品メーカー 3 社とつながりたいとのこと。12 月の交流会で <mark>製造業</mark> の人がいれば紹介したい。</p>')
+    + card('この通知', chip('提案', 'goal'), `<div class="mw-stack s"><p class="mw-p"><b>メモ「製造業の販路」に合うイベントがあります</b></p>${obj(`<span class="mw-th" style="background-image:url('${COV('31558042')}')"></span>`, '第5回 交流会', '12/6 · 製造業の参加者 8 人')}</div>`), 'pf') + BAR(bS('通知に戻る') + bP('イベントを開く'))],
+  ['通知の設定（Drawer 480）', '入口：設定 › 通知（受信箱里不再放「通知の状態」卡）。右侧抽屉 → 整页（‹ 受信箱），与 設定 › 通知 同一组件；分区一张卡：プッシュするもの（开关 44×26）/ 1日の上限 / 静かな時間帯（0–24 时间条当实时预览）/ 秘書の通知；开关即时保存，没有底部按钮', SB + V(NAV('受信箱') + TOP('通知') + SUB('プッシュは見逃すと困るものだけ。ほかは受信箱に残ります。')
+    + card('プッシュするもの', '', [['mail', '連絡先のメッセージ', '', 1], ['clock', 'リマインダー', '面談の30分前 · 申込の締切', 1], ['sparkle', 'おすすめ', 'iOrbit が見つけた次の一手。承認したときだけタスクに', 1], ['refresh', '更新', '名刺の取り込み完了 · 参加者リストの公開', 0]].map(([i, t, h, on]) => sr(t, h, sw(on), { b: 1, ic: i })).join('') + sr('ロック画面での表示', '', '<span class="seg3"><span class="on">内容を隠す</span><span>内容を表示</span></span>', { st: 1 }))
+    + card('1日の上限', '<span class="seg3"><span>1件</span><span>2件</span><span class="on">3件</span></span>', '<p class="mw-p s">提案は 1日1件まで · 超えた分は受信箱に</p>')
+    + card('静かな時間帯', sw(1), `<p class="mw-p s">この間の通知はまとめて届きます。</p><div class="mwg-24">${Array.from({ length: 24 }, (_, h) => `<u class="${h >= 22 || h < 7.5 ? 'q' : ''}"></u>`).join('')}</div><div class="mwg-24ax"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+      <div class="mw-form"><div class="frow"><div class="fld"><label>開始</label><div class="inp">22:00</div></div><div class="fld"><label>終了</label><div class="inp">07:30</div></div></div></div>${sr('面談30分前は例外', '確認済みの面談だけ、静かな時間帯にも通知します。', sw(1))}`)
+    + card('秘書の通知', '', '<p class="mw-p s">期限とイベントのおすすめはアプリで設定できます。</p>'), 'p0')],
+  ['スレッドの通知（Popover）', '入口：受信箱 › メッセージ › 点一条对话（整页，‹ 返回）› 页头铃铛（按下态）。Popover → 底部面板：对象预览（高橋 美咲 + 会社）+ 一行开关「このスレッドの通知」+ 一句（关掉也仍进受信箱）', threadPage({ bell: 1, over: SHEET('このスレッドの通知', obj(av('高'), '高橋 美咲', '青葉ベンチャーズ · パートナー') + sr('このスレッドの通知', '', sw(1), { b: 1 }) + '<p class="mw-p s">オフにしても、メッセージは受信箱に届きます。</p>') })],
+  ['メッセージについて（説明 Modal S 440）', '入口：受信箱 › メッセージ › 搜索框右侧文字入口「メッセージについて ›」。信息型弹窗 → 底部面板：三条说明各带图标圆 + 一个「わかりました」（撑满）', msgList({ over: SHEET('メッセージについて', `<div class="mw-ml">${[['users', 'つながった人とだけやり取りします', '名刺交換やイベントで Orbit でつながった相手だけが並びます。'], ['send', '返信は相手に届きます', '書きかけは下書きに保存できます。'], ['bell', '通知はスレッドごとに切り替えられます', '対話の右上のベルから。']].map(([i, b, s]) => `<div class="mw-li do">${gi(i)}<div class="m"><b>${b}</b><span>${s}</span></div><span></span></div>`).join('')}</div>`, bP('わかりました'), 'Orbit のメッセージでできること') })],
+
+  '四 · 全局状态（Toast / 状态条 / 骨架 / 出错 / 404）',
+  ['Toast 堆叠（最多 3 条）', '入口：各操作完成后自动出现（无控件）。手机位置 = 输入条 / 底栏上方、左右 14 撑满；新的在下面；成功 5 秒消失（可带「開く」）；撤销条与出错常驻、带 ×（32 可点）；出错图标用浅主色（不用红绿）', ioPage(CHAT_STD, CMP_STD, { over: `<div class="mw-tsts up"><div class="tst">${I('check')}<span>タスクに追加しました</span><span class="ta2">開く</span></div><div class="tst">${J('trash')}<span>会話を削除しました</span><span class="ta2">元に戻す</span><span class="x" title="閉じる">${I('x')}</span></div><div class="tst mw-tst">${J('alert')}<div class="t2"><b>保存できませんでした</b><span>通信状況を確認して、もう一度お試しください。</span></div><span class="ta2">再試行</span><span class="x" title="閉じる">${I('x')}</span></div></div>` })],
+  ['オフライン（状态条 + 送信できない）', '入口：断网时自动出现。对话页：状态条常驻在输入条上方「オフライン · 変更は接続後に同期されます」+ 同期待ち 2；发不出的消息就地写明（深色字，内容保留）。恢复后同位置变「同期しました」2 秒后收起', threadPage({ fail: 1, over: `<div class="tst mw-tst">${J('wifioff')}<span>オフライン · 変更は接続後に同期されます</span><span class="ta2">同期待ち 2</span></div>` })],
+  ['サンプル表示中（状态条）', '入口：新用户看示例数据时自动出现。底栏上方常驻：图标 + 一句 + XS「ガイドを始める」；写操作被拦（产品 demo-mode）', homePage({ over: `<div class="tst mw-tst">${I('flag')}<span>サンプルを表示中 · 数字や人物は架空です</span><span class="ta2">ガイドを始める</span></div>` })],
+  ['新しいバージョンがあります（状态条）', '入口：发布新版本后自动出现。同一位置（底栏上方）的状态条，提醒先确认输入再刷新', netPage({ over: `<div class="tst mw-tst">${I('refresh')}<span>新しいバージョンがあります<br>入力中なら、内容を確認してから再読み込み。</span><span class="ta2">再読み込み</span></div>` })],
+  ['骨架 · ホーム', '入口：首次进入首页（加载态）。问候、KPI 标签、卡片标题照常显示，只有数据位是骨架块（与手机版首页同形，不画闪动）', homePage({ sk: 1 })],
+  ['骨架 · 人脈（8 秒后变慢）', '入口：进入一级列表页（加载态）。页名 / 加人入口 / 搜索行先到，数字与行是骨架；超过 8 秒列表卡顶出一行「読み込みに時間がかかっています」+ 再試行', netPage({ sk: 1 })],
+  ['読み込み失敗（RetryCard，卡片级）', '入口：卡片读取失败时。只有出错的卡说出错：通知列表卡居中 = 读不出什么 + 怎么办 + 再試行；页头摘要照常', inboxPage({ noTools: 1, main: card('', '', emp(J('alert'), '通知を読み込めませんでした', '通信状況を確認して、もう一度お試しください。', `<span class="btn3 p">${I('refresh')}再試行</span>`)) })],
+  ['このページは見つかりません（404）', '入口：打开 App 内未知地址。保留壳层与底栏（不高亮），一张卡居中；一个出口「ホームへ戻る」', SB + V(SHELL() + `<div class="card">${emp(I('search'), 'このページは見つかりません', 'リンクが古いか、URL が間違っている可能性があります。', '<span class="btn3 p">ホームへ戻る</span>', 1).replace('mw-empty lg', 'mw-empty full')}</div>`, '') + TAB('')],
+  ['この画面を表示できませんでした（エラー境界）', '入口：画面渲染失败时（例：Task）。先说数据没丢，再给 ホームへ戻る / 再試行（推荐在右）；需要网络的页面断网时同位置写「この画面はインターネット接続が必要です」', SB + V(SHELL() + `<div class="card">${emp(J('alert'), 'この画面を表示できませんでした', 'データは失われていません。もう一度お試しください。', `<span class="btn3">ホームへ戻る</span><span class="btn3 p">${I('refresh')}再試行</span>`, 1).replace('mw-empty lg', 'mw-empty full')}</div>`, '') + TAB('task')],
+
+  '五 · ホーム · 編集モード（入口：头像菜单「ホームを編集」；手机首页页头不放「編集」）',
+  ['頭像メニュー（手机新增入口）', '入口：任意一级页 › 顶部壳层右端头像。手机没有左导航：设定与首页「編集」收进头像菜单（规则见 SPEC 第六节）。底部面板 = 自己一行（头像 + 名字 + 邮箱）+ ホームを編集 / 設定 / 分隔线下 ログアウト', meMenu],
+  ['ホーム · 編集モード（ドラッグ中）', '入口：头像菜单 ›「ホームを編集」。页名变「ホームを編集」+ 一句；工具行 = ウィジェットを追加 / 完了；KPI 固定不动（实线卡）；其他卡收成「标题 + 缩略」的虚线小卡（把手 + ×ホームから外す，不删数据，给撤销 toast）；长按拖动中的卡主色实线 + 浮起 + 微倾，落点主色浅底；列末一个空位。缩略用真实封面 / 名片小插图，避免一列虚线框全是字', editHome],
+  ['ホーム · ウィジェットを追加（Drawer）', '入口：編集モード › 工具行「ウィジェットを追加」。右侧抽屉 → 整页（‹ ホームを編集）：追加できるもの（判断待ち / 今週の予定 / 最近のメモ / 次の一手 —— 都是产品里已有的数据）每行左侧一张小卡缩略 + XS 追加；ホームにあるもの = 追加済み（過去のイベント 用真实封面缩略）', widgetPage],
+
+  '六 · 設定（入口：头像菜单「設定」；电脑版左侧分区列表 → 手机「設定」一覧页；各分区 = 整页，‹ 設定 返回，不画底栏）',
+  ['設定 · 一覧（手机新增）', '入口：头像菜单 ›「設定」。电脑版设置页左侧 232 分区列表在手机上变成独立一覧页（对标 iOS 设置 / Linear 手机版）：顶部自己一行；分区按产品顺序分 4 组，每组一张卡（不加组名）；プラン 右侧写「Free」；最下 ログアウト', setIndex],
+  ['プロフィール · 使用中', '入口：設定 › プロフィール。顺序 = 更新の提案 横幅 → Orbit 名刺（日本名片版式，分区标题行右侧唯一的「プロフィールを編集」）→ 完成度（48 环 + 4 项 + XS 直达缺项）→ 資料 4 个分区各一张卡（值 · 来源 两栏）→ 公開プレビュー（电脑右栏移下来）→ 参加 / 主催イベント → 招待コード', profilePage(false)],
+  ['プロフィール · 新用户（空）', '入口：同上（只填了名字的新用户）。名片上没填的写浅灰「未入力」（不画虚线）；完成度环 20% + XS「会社・役職を追加」；資料行给「＋ 追加」与「＋ 例：…」；预览写「（表示されません）」；没有主催イベント就不出那张卡；没有提案就不出横幅', profilePage(true)],
+  ['プロフィールを編集（抽屉 560）', '入口：プロフィール › 名刺标题行「プロフィールを編集」（完成度 XS / 資料行「＋ 追加」打开同一页并聚焦该栏）。抽屉 → 整页：顶部实时预览（别人看到的参加者卡）；分区各一张卡，两列输入在手机上改单列；底部操作条 = 一句「あと1項目で完成です」+ キャンセル / 保存', editPage(false)],
+  ['プロフィールを編集 · 出错', '入口：編集页 ›「保存」时。名字空着 → 红框 + 红字，「保存」变不可用，预览里名字变「未設定」；自己紹介超字数（计数红）；保存失败 → 顶部横幅', editPage(true)],
+  ['変更を破棄しますか？', '入口：編集页有改动时点 ‹ / キャンセル。确认弹窗 → 底部面板：对象预览（头像 + 名字 +「プロフィールを編集」）+ 一句 + 編集を続ける / 破棄する（主色实心，动词说清）', editPage(false, SHEET('変更を破棄しますか？', obj(av('佐', 'self'), '佐藤 健', 'プロフィールを編集') + '<p>編集中の内容は保存されません。</p>', bS('編集を続ける') + bP('破棄する')))],
+  ['アカウント', '入口：設定 › アカウント。ログイン情報（メールアドレス只读 + 锁「変更できません」）/ データ（XS 書き出す）/ アカウントの削除（30 天流程轴：申請 → 取り消せる期間 → すべて削除，替代长说明）+「アカウントを削除…」普通按钮', accountPage],
+  ['プラン · Free', '入口：設定 › プラン。今月の利用 = 3 个用量环（环心 = 已用数，下方名称 + 上限）三等分浅灰小块；Free と Pro 对照表 → 三栏紧凑列表（项目 / Free / Pro 準備中），不画结账（D55）', planPage('ok')],
+  ['プラン · 上限に達した', '入口：同上（用完某项时）。名刺のスキャン 30 / 30：那只环与「上限」字改深色（主色 + 灰，不用红）；顶部横幅用产品原句；对照列表命中行主色浅底', planPage('out')],
+  ['プラン · 読み込めない', '入口：同上（读取失败时）。横幅 + もう一度読み込む；用量环画成灰轨 +「—」，不出对照表（产品 PlanSettings 规则）', planPage('fail')],
+  ['iOrbit が使う情報', '入口：設定 › iOrbit が使う情報。11-30 加「おすすめの基準」（单选两项）：プランに合わせる（各 Step 需要的人）/ 求めていることと業界（供需 + 行业）；没有 プラン 时第一项变灰不可选、默认第二项；人脈・イベント・ホーム的推荐理由跟着这里换。摘要带（覚えていることは 6件 + 分段条 メモ 3 / iOrbit との会話 3）→ 現在の目標 → 自己紹介（AI で整える / 編集）→ 覚えていること 按来源分组（行内 ✕ 32 可点）→ メモリー开关（电脑右栏）→ 関係の目標', iorbitPage(false)],
+  ['iOrbit が使う情報 · 空', '入口：同上（新用户）。不出摘要带；每块一行真实的下一步；自己紹介の下書き = AttachmentCard；覚えていること = 3 行淡色「サンプル」+ 一句', iorbitPage(true)],
+  ['このメモリーを削除しますか？', '入口：覚えていること 行的 ✕。确认 → 底部面板：对象预览 = 被删的那条记忆（图标 + 原文 + 来源·日期）+ 一句 + キャンセル / 削除', iorbitPage(false, SHEET('このメモリーを削除しますか？', obj(lic('sparkle'), '製造業の販路を広げたい', 'メモ · 11/20') + '<p class="s">削除すると、以後の提案に使いません</p>', bS('キャンセル') + bP('削除')))],
+  ['定期タスク · 使用中', '入口：設定 › 定期タスク。页头按钮（iOrbit に話す / 新規）放说明下一行右侧；摘要带「これからの7日間」= 7 格小日历（每次实行一个时刻，今天主色浅底，要处理的那次深色粗字）；表格 → 分组卡片列表（対応が必要 / 実行中 / 停止中・終了），每行 = 名称 + 条件 + 开关，下行 次回 + 状态', tasksPage(false)],
+  ['定期タスク · 空', '入口：同上（一条都没有）。3 行淡色「サンプル」任务（与真实行同形）+ 一句 + 例句 + フォームで作る / iOrbit に話す（推荐在右）', tasksPage(true)],
+  ['定期タスクを作る（抽屉）', '入口：定期タスク ›「新規」/ 空状态「フォームで作る」。抽屉 → 整页：顶部实时预览（这条任务在一覧里的样子）；何をするか / いつ確認するか（曜日 34 方块可点）/ どう選ぶか 三张卡；底部 キャンセル / 保存', taskCreate],
+  ['連携 · 接続済み', '入口：設定 › 連携（日程「連携を管理 ›」同一页）。3 个服务 = 一张卡内三块浅灰（白底图标 + 名称 + 状态 / 读什么 / 右上 XS 操作）；电脑右栏「Orbit が読むもの・読まないもの」移到下面', intgPage(true)],
+  ['連携 · 未接続 / 対応が必要', '入口：同上。Gmail 未接続（XS 接続）；カレンダー 授权过期 = 深色点「対応が必要」+ XS 再接続；準備中 不给按钮', intgPage(false)],
+  ['この連携を解除しますか？', '入口：連携 › Gmail「連携を解除」。确认 → 底部面板：对象预览（Gmail 图标 + 账号 + 接続済み）+ キャンセル / 連携を解除（主色实心）', intgPage(true, SHEET('この連携を解除しますか？', obj(lic('mail'), 'Gmail', 'k.sato@minatolink.example', st('接続済み', 'acc')), bS('キャンセル') + bP('連携を解除'), 'Orbit はこのサービスの新しい情報を読み取らなくなります。'))],
+  ['外部 AI アシスタント', '入口：設定 › 外部 AI アシスタント。对象头卡：56 图标 + Claude 22 + 接続中 Tag + 接続日 / 最终利用 + 右上唯一操作「切断」+ 三个数（見るだけ 4 / 変更を提案できる 1 / 見せない 1 种类）；見られるもの 每行右侧权限档小格（主色格数 = 程度）；两条承诺卡', agentPage],
+  ['日程', '入口：設定 › 日程。电脑右栏「一周格子」在手机上放最前当图形锚点（35 時間 / 週 + 月–日 × 10–17 时，昼休み斜线）；表单两张卡（曜日 34 方块 / 下拉 40 高）；改了即存（Toast 在底部）', schedPage],
+  ['通知', '入口：設定 › 通知（受信箱「通知の設定」是同一组件的整页）。プッシュするもの 4 开关 + 1日の上限；静かな時間帯 + 24 时条；ロック画面；秘書の通知（电脑右栏）放最后', notifSet(false)],
+  ['通知 · 読み込めない', '入口：同上（读取失败时）。横幅 + 設定を更新；卡片用与真实行同形的骨架占位（开关位 44×26），不跳', notifSet(true)],
+  ['言語と外観', '入口：設定 › 言語と外観。言語 3 格；テーマ 3 格（迷你画面）；主色 5 预设 = 3 + 2 格（迷你画面用各自主色，名称前一个色点）；背景 2 格；改了即生效（Toast）', appearPage],
+  ['データの書き出し ① 選択', '入口：設定 › データの書き出し（アカウント「書き出す」同一页）。摘要带 = 一句 + 1日3回まで + 3 步流程轴；勾选范围（人脈 带 CSV / vCard 分段）+ 書き出しを準備；形式について 每行一个「文件」实物小插图（CSV / VCF / JSON）；履歴', expPage('sel')],
+  ['データの書き出し · 準備中', '入口：① ›「書き出しを準备」后。横幅（同时只能一个）；流程轴走到「準備 · 2 / 3 項目が完了」；準備中 卡只列各项状态；履歴 第一行 準備中', expPage('run')],
+  ['データの書き出し ② 準備完了', '入口：准备完成的邮件 / 通知链接，或回到 データの書き出し。流程轴走到「ダウンロード · 12月6日 21:40 まで」；ファイル卡 = ZIP 文件小插图 + 名称 + 大小 + XS ZIP をダウンロード；履歴「準備ができました」', expPage('ready')],
+  ['データの書き出し · エラー', '入口：①「書き出しを準備」失败时。只有横幅（ログインし直す）+ 履歴里的失败行（深色点），不出流程轴', expPage('err')],
+  ['退会 1/2 · 削除されるもの', '入口：設定 › アカウント ›「アカウントを削除…」。整页（‹ アカウント）：步骤条 1/2 → 削除されるもの 5 类（真实件数 + 灰色「削除」标记）→ 30 天流程轴 → 先にデータを書き出す → ログインと連携；底部操作条 = 一句 + やめる / 本人確認へ進む', leavePage],
+  ['退会 2/2 · 本人確認', '入口：退会 1/2 ›「本人確認へ進む」。M 弹窗 → 整页（‹ 退会）：步骤条 2/2 + 要删的账号预览（12月29日に削除）+ 邮箱（锁）/ 密码 + 勾选理解；底部 キャンセル / 削除を申請（主色实心）', verify('')],
+  ['本人確認 · パスワード違い', '入口：退会 2/2 ›「削除を申請」密码错时。出错只在字段上：红框 + 一句红字（表单错误是唯一允许的红）', verify('pw')],
+  ['本人確認 · 主催イベントあり', '入口：退会 2/2（有报名者的主办活动）。横幅（产品 hostBlocked 原句）+ 挡住申请的那场主办活动预览（运営中）；「削除を申請」不可用', verify('host')],
+  ['申請済み（取り消せる）', '入口：申请后每次登录自动进入（没有导航、没有底栏）。品牌一行 + 图标 + 标题 + 一句；削除まで 30 日（40 大数字 + 进度条 + 两端日期）；底部 ログアウト / 削除を取り消す', pending],
+  ['削除完了', '入口：30 天后再访问。结束页保持简单：图标 + 两句 + 底部「はじめの画面へ」', deleted],
+  ['ヘルプセンター', '入口：設定 › ヘルプ。搜索框 + よくある質問（主色细边 Q 圆，问答两级字）+ お問い合わせ（準備中）+ 利用規約 / プライバシー（电脑版两张小卡合成一张列表卡）', helpPage],
+  ['権限 · 準備中', '入口：設定 › 権限。产品仍是準備中页，原样：一张卡居中一句', permPage],
+  ['面談の詳細（Task › カレンダー）', '入口：Task › カレンダー › 予定の詳細「面談の詳細を開く」。详情页（‹ カレンダー，不画底栏）：对象头卡（56 头像 + 名字 22 + 確認済み + 来源一句 + 2×2 关键数字）→ 冲突横幅（このままにする / 動かす）→ 当天时间条（看得到 15 分重叠）+ Meet → 話すこと（带根据）→ メモ → 関連イベント；电脑页头的 面談をキャンセル / 編集 → 底部操作条', meetPage()],
+  ['面談を動かす（Popover）', '入口：面談の詳細 › 冲突横幅「動かす」（按下态）。Popover → 底部面板：对象预览（面談 + いまの日程）+ 说明 + 3 个空档（复选）+「3 / 5 枠を選択」+ XS 候補を追加；底部 閉じる / 日程変更を提案（对方同意前不改原日程）', meetPage(moveSheet, 1)],
+  ['面談をキャンセル（确认）', '入口：面談の詳細 › 底部「面談をキャンセル」。确认 → 底部面板：对象预览 + 三条后果 + 道歉下書き预览 + 一句「下書きまで」；三个按钮：戻る / キャンセルのみ 一行，推荐「キャンセルして下書きを作成」单独一行撑满（最靠近拇指）', meetPage(cancelSheet)],
+];
+const render = () => {
+  let n = 0, toc = '', out = '';
+  BOARDS.forEach((b) => {
+    if (typeof b === 'string') { out += `<h2>${b}</h2>`; toc += `<b>${b.split('（')[0]}</b>`; return; }
+    const [t, note, h] = b; n += 1;
+    out += `<div class="brd" id="b${n}"><div class="bh"><b>${n} · ${t}</b><span>${note}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`;
+    toc += `<a href="#b${n}">${n} ${t}</a>`;
+  });
+  document.getElementById('boards').innerHTML = out;
+  document.getElementById('toc').innerHTML = toc;
+};
+render();
+
+/* 11-30：「主色」「背景」的选中框跟着当前实际主色 / 背景走（右下角切换条改了也会跟着变） */
+const syncPick = () => { const r = document.documentElement, a = r.dataset.accent || 'plum', b = r.dataset.bg === 'neutral' ? 'nt' : 'tn';
+  document.querySelectorAll('[data-acc]').forEach((e) => e.classList.toggle('on', e.dataset.acc === a));
+  document.querySelectorAll('[data-bgk]').forEach((e) => e.classList.toggle('on', e.dataset.bgk === b)); };
+syncPick(); new MutationObserver(syncPick).observe(document.documentElement, { attributes: true, attributeFilter: ['data-accent', 'data-bg'] });
+}
+</script>
+</body>
+</html>
