@@ -76,11 +76,19 @@ export const NS_PAGES = {
   taskPlan: /^\/app\/tasks\/?$/u,
   planType: /^\/app\/plans\/(?!(?:flow|drafts|legacy)(?:\/|$))[^/]+\/types\/[^/]+\/?$/u,
   planDone: /^\/app\/plans\/(?!(?:flow|drafts|legacy)(?:\/|$))[^/]+\/done\/?$/u,
+  // NSW4-E part 3（task-detail 稿 #7 / 手机 8、#46 / 手机 48）：カレンダー「予定を追加」（?tab=calendar&new=1）与 メモ「メモを追加 / 編集」（?tab=memo&new=1 · &edit=1&memo=<id>）
+  // = 新页面 + 浮层打开（由 NS_OLD_WHEN 分开：taskCalendar / taskMemo 只管不带这些参数的页签）。
+  taskCalendarAdd: /^\/app\/tasks\/?$/u,
+  taskMemoEdit: /^\/app\/tasks\/?$/u,
+  // G1b fixture-only editor and standalone account-deletion result pages.
+  settingsProfileEditor: /^\/app\/profile\/?$/u,
+  settingsPending: /^\/app\/account\/pending\/?$/u,
+  settingsDeleted: /^\/app\/account\/deleted\/?$/u,
 } as const;
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "taskPlan", "planType", "planDone"]);
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "taskPlan", "planType", "planDone", "settingsPlan", "taskCalendarAdd", "taskMemoEdit", "settings", "profile"]);
 
 /**
  * 同一路由里还没有新风格设计的部分（查询参数决定）→ 仍走旧页面 + 旧壳。
@@ -108,6 +116,16 @@ const NS_OLD_WHEN: Partial<Record<NsPageKey, (search: URLSearchParams) => boolea
   import: (search) => search.get("method") === "event",
   // taskPlan（NSW4-E part 2）：只管 プラン 页签；目標入力（?new=1，プランを作る ① 本批未换新）仍走旧页面。
   taskPlan: (search) => search.get("tab") !== "plan" || search.has("new"),
+  settingsProfileEditor: (search) => !search.has("edit") || !["edit", "error", "discard"].includes(search.get("nsfx") ?? "") || search.has("design"),
+  // G1a: the settings-specific shared editor is pending; explicit edit links retain the legacy page and shell.
+  profile: (search) => search.has("edit") || search.has("design"),
+  // G1c: normal notifications await the daily-cap contract; keep their legacy page and shell together.
+  settingsNotifications: (search) => search.get("nsfx") !== "fail",
+  settingsPlan: (search) => search.has("design"),
+  // NSW4-E part 3：「予定を追加」「メモを追加 / 編集」入口（只在这些参数时接手；无参数的页签仍由 taskCalendar / taskMemo 管）。
+  // 人脈から（?contactId=，关联联系人）新抽屉没画，仍走旧页面。
+  taskCalendarAdd: (search) => search.get("tab") !== "calendar" || search.get("new") !== "1" || search.has("contactId"),
+  taskMemoEdit: (search) => search.get("tab") !== "memo" || !(search.get("new") === "1" || (search.get("edit") === "1" && Boolean(search.get("memo")))),
 };
 
 /** 页面（page.tsx）用：这个地址的查询参数是否仍要旧页面。 */
@@ -148,6 +166,3 @@ export function nsPageFor(pathname: string, enabled: readonly string[], search?:
   }
   return null;
 }
-
-// G1a: the settings-specific shared editor is pending; explicit edit links retain the legacy page and shell.
-NS_OLD_WHEN.profile = (search) => search.has("edit") || search.has("design");

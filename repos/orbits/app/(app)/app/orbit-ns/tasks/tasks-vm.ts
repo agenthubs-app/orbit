@@ -24,6 +24,10 @@ export interface NsTaskRow {
   /** 期限文字（今日 / 11/20 / —）；overdue = 过期（染红）。 */
   due: NsMsg;
   overdue: boolean;
+  /** 完了的分流用（NSW4-E part 3）：关联人 ID、关系生命周期任务、任务类别。演示数据可不填。 */
+  contactId?: string | null;
+  relationship?: boolean;
+  category?: string;
 }
 
 /** 今日の一手 的一条。 */
@@ -83,6 +87,13 @@ export interface NsTasksVM {
   decisions: { count: number; items: NsDecision[]; more: boolean };
   /** 演示数据专用（门禁）：设计稿上有、真实接口做不到的控件（期限順 以外的並び順、要点 / 関連 筛选、絞り込み 按钮、関連 字段）。真实数据时 false。 */
   designOnly: boolean;
+  /** NSW4-E part 3：名单读取失败（横幅 + 骨架）/ 今日の一手 读取失败 / 页头件数读不到（「–」）/ 一条都没有（淡色サンプル）。 */
+  listFailed?: boolean;
+  nextFailed?: boolean;
+  headUnknown?: boolean;
+  empty?: boolean;
+  /** 页头「まとめて明日へ（n件）」：真实数据有期限超過时画；To-do 一级页稿没画这个按钮，P4 门禁示例数据不画。 */
+  moveOverdue?: boolean;
 }
 
 /** 演示数据选画板：default 使用中 / fresh 新用户 / filter 手机絞り込み面板 / add 手机タスクを追加面板 / done 勾了一行 + Toast。 */

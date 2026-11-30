@@ -4,8 +4,7 @@
 //   电脑 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html 的 PG('calendar') / TB.cal / CALCARD / MONTH / AG / STRIP / tl / WK / 日视图
 //   手机 docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html 的 PAGE('calendar') / TB.cal / CALCARD / MONTH / AG / STRIP / TL / WEEKCARD / DAYCARD
 // 页头 / 页签 / 右栏（今日の一手 · 判断待ち）= task-frame.tsx。改结构前先改设计稿；样式全部来自 orbit-ns/kit（ns-ext-task.css / ns-mobile-ext-mwt2.css）。
-import { useRouter } from "next/navigation";
-import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import type { OrbitLanguage } from "../../../../../../shared/contract/language";
 import { useOrbitLanguage } from "../../../orbit-language-context";
@@ -16,6 +15,8 @@ import { useNsText, type NsMsg, type NsText, type NsTextFn } from "../../ns-ui";
 import { I, nsDayTitle, nsMonthTitle, nsShortDay, nsWeekTitle, nsWeekday, NsDecCard, NsNextCard, NsTaskHeadD, NsTaskToast, NsTaskTopM, TASK_RCOL, go, useNsTaskSide } from "../task-frame";
 import type { NsTaskChrome } from "../tasks-live";
 import { useNsCalendarLive } from "./calendar-live";
+import { useMobile } from "../../overlays/ns-overlay";
+import { useNsCalendarOverlays, type NsCalOverlayFixture } from "../overlays/calendar-overlays";
 import type { NsCalDay, NsCalEntry, NsCalKind, NsCalMode, NsCalendarVM } from "./calendar-vm";
 
 type T = NsTextFn;
@@ -88,31 +89,37 @@ const AXIS = ["9:00", "12:00", "15:00", "18:00", "21:00"];
 const H0 = 8 * 60;
 const clampY = (minute: number, px: number, hours: number) => Math.min(hours * px, Math.max(0, ((minute - H0) / 60) * px));
 
-export function NsCalendarScreen({ fixture, initialDate }: { fixture?: NsCalendarVM; initialDate?: string }) {
-  if (fixture) return <NsCalendarView vm={fixture} chrome={null} onDate={() => undefined} onMode={() => undefined} onRetry={() => undefined} />;
-  return <NsCalendarLiveScreen initialDate={initialDate} />;
+export function NsCalendarScreen({ fixture, initialDate, overlay, actorId = null, initialAdd = false }: { fixture?: NsCalendarVM; initialDate?: string; /** NSW4-E part 3：示例数据直接打开的浮层。 */ overlay?: NsCalOverlayFixture; /** 个人予定写入用。 */ actorId?: string | null; /** ?new=1：打开「予定を追加」。 */ initialAdd?: boolean }) {
+  if (fixture) return <NsCalendarView vm={fixture} chrome={null} onDate={() => undefined} onMode={() => undefined} onRetry={() => undefined} overlay={overlay} actorId={null} initialAdd={false} />;
+  return <NsCalendarLiveScreen initialDate={initialDate} actorId={actorId} initialAdd={initialAdd} />;
 }
 
-function NsCalendarLiveScreen({ initialDate }: { initialDate?: string }) {
+function NsCalendarLiveScreen({ initialDate, actorId, initialAdd }: { initialDate?: string; actorId: string | null; initialAdd: boolean }) {
   const { language } = useOrbitLanguage();
   const [date, setDate] = useState(() => initialDate ?? todayLocal());
   const [mode, setMode] = useState<NsCalMode>("month");
   const live = useNsCalendarLive(date, mode, language as OrbitLanguage);
-  return <NsCalendarView vm={live.vm} chrome={live.chrome} onDate={setDate} onMode={setMode} onRetry={live.refresh} />;
+  return <NsCalendarView vm={live.vm} chrome={live.chrome} onDate={setDate} onMode={setMode} onRetry={live.refresh} actorId={actorId} initialAdd={initialAdd} />;
 }
 function todayLocal() { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; }
 
-function NsCalendarView({ vm, chrome, onDate, onMode, onRetry }: { vm: NsCalendarVM; chrome: NsTaskChrome | null; onDate: (d: string) => void; onMode: (m: NsCalMode) => void; onRetry: () => void }) {
+function NsCalendarView({ vm, chrome, onDate, onMode, onRetry, overlay, actorId, initialAdd }: { vm: NsCalendarVM; chrome: NsTaskChrome | null; onDate: (d: string) => void; onMode: (m: NsCalMode) => void; onRetry: () => void; overlay?: NsCalOverlayFixture; actorId: string | null; initialAdd: boolean }) {
   const t = useNsText();
-  const router = useRouter();
-    const s = useNsTaskSide(chrome, vm.side);
+  const { language } = useOrbitLanguage();
+  const s = useNsTaskSide(chrome, vm.side);
   const live = Boolean(chrome);
+  const mobileView = useMobile();
+  // NSW4-E part 3：予定の詳細（Popover / 底部面板）与 予定を追加（Modal / 整页）。
+  const ov = useNsCalendarOverlays({ vm, live, actorId, fixture: overlay, refresh: onRetry, toast: (m) => s.showToast({ text: m }), t, lang: language as OrbitLanguage, mobile: mobileView });
+  const added = useRef(false);
+  useEffect(() => { if (initialAdd && live && !added.current) { added.current = true; ov.openAdd(vm.date); } }, [initialAdd, live, vm.date, ov]);
   const nav = (dir: -1 | 1) => { if (live) onDate(shiftCalendarDate(vm.date, vm.mode, dir)); };
-  const addHref = `/app/tasks?${new URLSearchParams({ tab: "calendar", new: "1", date: vm.date })}`;
-  const addPersonal = () => { if (live) router.push(addHref); };
-  const open = (e: NsCalEntry) => { if (live && e.href) router.push(e.href); };
-  const clickable = (e: NsCalEntry) => (live && e.href ? { ...go(() => open(e)), style: { cursor: "pointer" } as CSSProperties } : {});
-  const selectDay = (date: string) => ({ onClick: () => { if (live) onDate(date); }, onDoubleClick: () => { if (live) router.push(`/app/tasks?${new URLSearchParams({ tab: "calendar", new: "1", date })}`); } });
+  const addPersonal = () => { if (live) ov.openAdd(vm.date); };
+  const dayOf = (e: NsCalEntry) => vm.days.find((d) => d.entries.some((x) => x.key === e.key))?.date ?? vm.date;
+  const open = (e: NsCalEntry) => { if (live) void ov.open(e, dayOf(e)); };
+  const canOpen = (e: NsCalEntry) => live && e.kind !== "cand" && (e.kind !== "ev" || Boolean(e.href));
+  const clickable = (e: NsCalEntry) => (canOpen(e) ? { ...go(() => open(e)), style: { cursor: "pointer" } as CSSProperties } : {});
+  const selectDay = (date: string) => ({ onClick: () => { if (live) onDate(date); }, onDoubleClick: () => { if (live) ov.openAdd(date); } });
 
   const selected = vm.days.find((d) => d.date === vm.date) ?? vm.days[0];
   const dayEntries = selected?.entries ?? [];
@@ -156,7 +163,7 @@ function NsCalendarView({ vm, chrome, onDate, onMode, onRetry }: { vm: NsCalenda
         return (
           <div key={d.date} className={`tk2-dc${d.out ? " out" : ""}${d.date === vm.date ? " tk2-sl" : ""}`} {...selectDay(d.date)} style={live ? { cursor: "pointer" } : undefined}>
             <span className={`tk2-dn${d.date === vm.today ? " td" : ""}`}>{d.dayNumber === 1 ? `${d.month}/1` : d.dayNumber}</span>
-            {show.map((e) => <span key={e.key} className={`tk2-ev ${evCls(e.kind)}`}><em>{e.allDay ? t(CX.allDay) : e.startText}</em>{e.title}</span>)}
+            {show.map((e) => <span key={e.key} data-ns-ev={e.key} className={`tk2-ev ${evCls(e.kind)}${ov.activeKey === e.key ? " on anc" : ""}`} {...(canOpen(e) ? { role: "button", tabIndex: 0, onClick: (ev: React.MouseEvent) => { ev.stopPropagation(); open(e); } } : {})}><em>{e.allDay ? t(CX.allDay) : e.startText}</em>{e.title}</span>)}
             {list.length > 3 ? <span className="tk2-more">{t(CX.more, { n: list.length - 2 })}</span> : null}
           </div>
         );
@@ -167,7 +174,7 @@ function NsCalendarView({ vm, chrome, onDate, onMode, onRetry }: { vm: NsCalenda
     <div className="tk3-strip">{list.filter((e) => !e.allDay).map((e) => <i key={e.key} className={e.kind === "cand" ? "mt" : e.kind} style={{ left: `${STRIP_X(e.start).toFixed(2)}%`, width: `${(STRIP_X(e.end) - STRIP_X(e.start)).toFixed(2)}%` }} />)}{isToday ? <u style={{ left: `${STRIP_X(vm.nowMinute).toFixed(2)}%` }} /> : null}</div>
     <div className="tk3-ax">{AXIS.map((a) => <span key={a}>{a}</span>)}</div>
   </>;
-  const tl = (key: string, icon: string, b: string, sub: string, em: string, extra?: object) => <div key={key} className="tl2" {...extra}><span className="nic s"><I n={icon} /></span><div><b>{b}</b><span>{sub}</span></div><em>{em}</em></div>;
+  const tl = (key: string, icon: string, b: string, sub: string, em: string, extra?: object) => <div key={key} className="tl2" data-ns-ev={key} {...extra}><span className="nic s"><I n={icon} /></span><div><b>{b}</b><span>{sub}</span></div><em>{em}</em></div>;
   const tlSub = (e: NsCalEntry) => e.kind === "gg" ? t(CX.googleRo) : e.kind === "pv" ? t(CX.personalOnly) : e.kind === "ev" ? join(t(CX.going), e.location) : e.kind === "mt" ? join(e.location, e.allDay ? null : range(e)) : t(CX.proposing);
   const agendaD = (
     <div className="card">
@@ -281,7 +288,7 @@ function NsCalendarView({ vm, chrome, onDate, onMode, onRetry }: { vm: NsCalenda
     <div className="mw-axis">{AXIS.map((a) => <span key={a}>{a}</span>)}</div>
   </>;
   const tlCls = (k: NsCalKind) => (k === "cand" ? "cd" : k === "pv" ? "gy" : k);
-  const TL = (key: string, k: NsCalKind, time: string, b: string, sub: string, extra?: object) => <div key={key} {...extra}><time>{time}</time><i className={tlCls(k)} /><div><b>{b}</b><span>{sub}</span></div>{k === "cand" ? <em>{t(CX.cand)}</em> : null}</div>;
+  const TL = (key: string, k: NsCalKind, time: string, b: string, sub: string, extra?: object) => <div key={key} className={ov.activeKey === key ? "on" : undefined} {...extra}><time>{time}</time><i className={tlCls(k)} /><div><b>{b}</b><span>{sub}</span></div>{k === "cand" ? <em>{t(CX.cand)}</em> : null}</div>;
   const tlSubM = (e: NsCalEntry) => e.kind === "gg" ? t(CX.googleCal) : e.kind === "pv" ? t(CX.personal) : e.kind === "ev" ? join(t(CX.going), e.location) : e.kind === "mt" ? join(e.location, e.allDay ? null : range(e)) : t(CX.proposing);
   const agendaM = (
     <div className="card mw-list">
@@ -340,8 +347,8 @@ function NsCalendarView({ vm, chrome, onDate, onMode, onRetry }: { vm: NsCalenda
 
   return (
     <>
-      <NsShell active="task" mainStyle={TASK_RCOL} rootClass="ns-x-task ns-x-mwt2" main={desktop} mobile={mobile} mobileTop={false} mobileOverlay={<NsTaskToast s={s} mobile t={t} />} />
-      {s.drawer}
+      <NsShell active="task" mainStyle={TASK_RCOL} rootClass="ns-x-task ns-x-mwt2" main={desktop} mobile={mobile} mobileTop={false} mobileOverlay={<NsTaskToast s={s} mobile t={t} />} layers={ov.layers} />
+      {s.drawer}{ov.legacy}
     </>
   );
 }

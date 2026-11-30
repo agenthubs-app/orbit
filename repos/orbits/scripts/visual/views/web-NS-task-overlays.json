@@ -1,0 +1,674 @@
+{
+ "_note": "新风格 Task 浮层（NSW4-E part 3 · task-detail 稿 电脑 #6–#12、#15–#20、#46 / 手机 7–13、16–21、48）像素门禁清单。演示数据 = 设计稿示例（shared/mock/ns-design/tasks-overlays.ts + tasks*.ts，ORBIT_REDESIGN_MOCK 含 ns-tasks,ns-taskCalendar,ns-taskMemo，非生产）；?nsfx= 选底页、&nsov= 选浮层。电脑稿浅 / 深是稿内切换（design-click theme2）。dev server 须开 ORBIT_NS 含 tasks,taskCalendar,taskMemo,taskDetail,taskPlan,taskCalendarAdd,taskMemoEdit。",
+ "defaults": {
+  "app-origin": "http://localhost:3058",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/tasks.ts",
+  "repos/orbits/shared/mock/ns-design/tasks-calendar.ts",
+  "repos/orbits/shared/mock/ns-design/tasks-memo.ts",
+  "repos/orbits/shared/mock/ns-design/tasks-overlays.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-TKO-CALDL",
+   "app": "/app/tasks?tab=calendar&nsfx=many&nsov=detail",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "カレンダー · 予定の詳細（Popover / 底部面板） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-CALDD",
+   "app": "/app/tasks?tab=calendar&nsfx=many&nsov=detail",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "カレンダー · 予定の詳細（Popover / 底部面板） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MCALDL",
+   "app": "/app/tasks?tab=calendar&nsfx=many&nsov=detail",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 12,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 カレンダー · 予定の詳細（Popover / 底部面板） · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MCALDD",
+   "app": "/app/tasks?tab=calendar&nsfx=many&nsov=detail",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 13,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 カレンダー · 予定の詳細（Popover / 底部面板） · 深色"
+  },
+  {
+   "id": "W-NS-TKO-CALAL",
+   "app": "/app/tasks?tab=calendar&nsfx=many&nsov=add",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 7,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "カレンダー · 予定を追加（重複あり · Modal M / 整页） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-CALAD",
+   "app": "/app/tasks?tab=calendar&nsfx=many&nsov=add",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 7,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "カレンダー · 予定を追加（重複あり · Modal M / 整页） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MCALAL",
+   "app": "/app/tasks?tab=calendar&nsfx=many&nsov=add",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 14,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 カレンダー · 予定を追加（重複あり · Modal M / 整页） · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MCALAD",
+   "app": "/app/tasks?tab=calendar&nsfx=many&nsov=add",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 15,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 カレンダー · 予定を追加（重複あり · Modal M / 整页） · 深色"
+  },
+  {
+   "id": "W-NS-TKO-DRAFTL",
+   "app": "/app/tasks?nsov=draft",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 8,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "下書き（右側ドロワー / 整页） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-DRAFTD",
+   "app": "/app/tasks?nsov=draft",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 8,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "下書き（右側ドロワー / 整页） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MDRAFTL",
+   "app": "/app/tasks?nsov=draft",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 16,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 下書き（右側ドロワー / 整页） · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MDRAFTD",
+   "app": "/app/tasks?nsov=draft",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 17,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 下書き（右側ドロワー / 整页） · 深色"
+  },
+  {
+   "id": "W-NS-TKO-DRAFTAIL",
+   "app": "/app/tasks?nsov=draftai",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 9,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "下書き · AI 利用不可 · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-DRAFTAID",
+   "app": "/app/tasks?nsov=draftai",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 9,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "下書き · AI 利用不可 · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MDRAFTAIL",
+   "app": "/app/tasks?nsov=draftai",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 18,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 下書き · AI 利用不可 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MDRAFTAID",
+   "app": "/app/tasks?nsov=draftai",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 19,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 下書き · AI 利用不可 · 深色"
+  },
+  {
+   "id": "W-NS-TKO-SENTL",
+   "app": "/app/tasks?nsov=sent",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 10,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "送りましたか？（戻ってきたら） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-SENTD",
+   "app": "/app/tasks?nsov=sent",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 10,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "送りましたか？（戻ってきたら） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MSENTL",
+   "app": "/app/tasks?nsov=sent",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 20,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 送りましたか？（戻ってきたら） · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MSENTD",
+   "app": "/app/tasks?nsov=sent",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 21,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 送りましたか？（戻ってきたら） · 深色"
+  },
+  {
+   "id": "W-NS-TKO-NOTEL",
+   "app": "/app/tasks?nsov=note",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 11,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "完了 → ひとこと（Popover / 底部面板） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-NOTED",
+   "app": "/app/tasks?nsov=note",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 11,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "完了 → ひとこと（Popover / 底部面板） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MNOTEL",
+   "app": "/app/tasks?nsov=note",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 22,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 完了 → ひとこと（Popover / 底部面板） · 浅色（设计稿 SCROLLED 只画列表滚到那一行：实现侧滚到工具条、上面已滚出的块隐藏，只截一屏）",
+   "viewport-only": true,
+   "steps": [
+    {
+     "eval": "(() => { const el = document.querySelector(\".ns-m .mw-tool\"); for (let s = el.previousElementSibling; s; s = s.previousElementSibling) s.style.visibility = \"hidden\"; const y = el.getBoundingClientRect().top + window.scrollY - 8; const f = document.querySelector(\".ns-root > .m3.ns-m\"); f.style.minHeight = (y + window.innerHeight + 2) + \"px\"; window.scrollTo(0, y); })()"
+    }
+   ]
+  },
+  {
+   "id": "W-NS-TKO-MNOTED",
+   "app": "/app/tasks?nsov=note",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 23,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 完了 → ひとこと（Popover / 底部面板） · 深色（设计稿 SCROLLED 只画列表滚到那一行：实现侧滚到工具条、上面已滚出的块隐藏，只截一屏）",
+   "viewport-only": true,
+   "steps": [
+    {
+     "eval": "(() => { const el = document.querySelector(\".ns-m .mw-tool\"); for (let s = el.previousElementSibling; s; s = s.previousElementSibling) s.style.visibility = \"hidden\"; const y = el.getBoundingClientRect().top + window.scrollY - 8; const f = document.querySelector(\".ns-root > .m3.ns-m\"); f.style.minHeight = (y + window.innerHeight + 2) + \"px\"; window.scrollTo(0, y); })()"
+    }
+   ]
+  },
+  {
+   "id": "W-NS-TKO-TOASTL",
+   "app": "/app/tasks?nsov=toast",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 12,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "Toast（完了 + 元に戻す） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-TOASTD",
+   "app": "/app/tasks?nsov=toast",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 12,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "Toast（完了 + 元に戻す） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MTOASTL",
+   "app": "/app/tasks?nsov=toast",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 24,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 Toast（完了 + 元に戻す） · 浅色（设计稿 SCROLLED 只画列表滚到那一行：实现侧滚到工具条、上面已滚出的块隐藏，只截一屏）",
+   "viewport-only": true,
+   "steps": [
+    {
+     "eval": "(() => { const el = document.querySelector(\".ns-m .mw-tool\"); for (let s = el.previousElementSibling; s; s = s.previousElementSibling) s.style.visibility = \"hidden\"; const y = el.getBoundingClientRect().top + window.scrollY - 8; const f = document.querySelector(\".ns-root > .m3.ns-m\"); f.style.minHeight = (y + window.innerHeight + 2) + \"px\"; window.scrollTo(0, y); })()"
+    }
+   ]
+  },
+  {
+   "id": "W-NS-TKO-MTOASTD",
+   "app": "/app/tasks?nsov=toast",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 25,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 Toast（完了 + 元に戻す） · 深色（设计稿 SCROLLED 只画列表滚到那一行：实现侧滚到工具条、上面已滚出的块隐藏，只截一屏）",
+   "viewport-only": true,
+   "steps": [
+    {
+     "eval": "(() => { const el = document.querySelector(\".ns-m .mw-tool\"); for (let s = el.previousElementSibling; s; s = s.previousElementSibling) s.style.visibility = \"hidden\"; const y = el.getBoundingClientRect().top + window.scrollY - 8; const f = document.querySelector(\".ns-root > .m3.ns-m\"); f.style.minHeight = (y + window.innerHeight + 2) + \"px\"; window.scrollTo(0, y); })()"
+    }
+   ]
+  },
+  {
+   "id": "W-NS-TKO-MOVEL",
+   "app": "/app/tasks?nsov=move",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 15,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "期限超過をまとめて明日へ（ConfirmDialog / 底部面板） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MOVED",
+   "app": "/app/tasks?nsov=move",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 15,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "期限超過をまとめて明日へ（ConfirmDialog / 底部面板） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MMOVEL",
+   "app": "/app/tasks?nsov=move",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 30,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 期限超過をまとめて明日へ（ConfirmDialog / 底部面板） · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MMOVED",
+   "app": "/app/tasks?nsov=move",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 31,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 期限超過をまとめて明日へ（ConfirmDialog / 底部面板） · 深色"
+  },
+  {
+   "id": "W-NS-TKO-FOLLOWL",
+   "app": "/app/tasks?nsov=followup",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 16,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "フォロー完了（Modal L / 整页） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-FOLLOWD",
+   "app": "/app/tasks?nsov=followup",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 16,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "フォロー完了（Modal L / 整页） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MFOLLOWL",
+   "app": "/app/tasks?nsov=followup",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 32,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 フォロー完了（Modal L / 整页） · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MFOLLOWD",
+   "app": "/app/tasks?nsov=followup",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 33,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 フォロー完了（Modal L / 整页） · 深色"
+  },
+  {
+   "id": "W-NS-TKO-PROP1L",
+   "app": "/app/tasks?nsov=propose1",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 17,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "日程提案 ①（候補を選ぶ） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-PROP1D",
+   "app": "/app/tasks?nsov=propose1",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 17,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "日程提案 ①（候補を選ぶ） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MPROP1L",
+   "app": "/app/tasks?nsov=propose1",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 34,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 日程提案 ①（候補を選ぶ） · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MPROP1D",
+   "app": "/app/tasks?nsov=propose1",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 35,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 日程提案 ①（候補を選ぶ） · 深色"
+  },
+  {
+   "id": "W-NS-TKO-PROP3L",
+   "app": "/app/tasks?nsov=propose3",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 18,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "日程提案 ③（送る前の確認） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-PROP3D",
+   "app": "/app/tasks?nsov=propose3",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 18,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "日程提案 ③（送る前の確認） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MPROP3L",
+   "app": "/app/tasks?nsov=propose3",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 36,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 日程提案 ③（送る前の確認） · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MPROP3D",
+   "app": "/app/tasks?nsov=propose3",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 37,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 日程提案 ③（送る前の確認） · 深色"
+  },
+  {
+   "id": "W-NS-TKO-EMPTYL",
+   "app": "/app/tasks?nsfx=empty",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 19,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "To-do · 空（新用户 0 件） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-EMPTYD",
+   "app": "/app/tasks?nsfx=empty",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 19,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "To-do · 空（新用户 0 件） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MEMPTYL",
+   "app": "/app/tasks?nsfx=empty",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 38,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 To-do · 空（新用户 0 件） · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MEMPTYD",
+   "app": "/app/tasks?nsfx=empty",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 39,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 To-do · 空（新用户 0 件） · 深色"
+  },
+  {
+   "id": "W-NS-TKO-FAILL",
+   "app": "/app/tasks?nsfx=failed",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 20,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "To-do · 読み込み失敗（一部） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-FAILD",
+   "app": "/app/tasks?nsfx=failed",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 20,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "To-do · 読み込み失敗（一部） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MFAILL",
+   "app": "/app/tasks?nsfx=failed",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 40,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 To-do · 読み込み失敗（一部） · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MFAILD",
+   "app": "/app/tasks?nsfx=failed",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 41,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 To-do · 読み込み失敗（一部） · 深色"
+  },
+  {
+   "id": "W-NS-TKO-MEMOAL",
+   "app": "/app/tasks?tab=memo&nsfx=many&nsov=add",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 46,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "メモを追加（右側ドロワー / 整页 · @ で関連） · 电脑 · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MEMOAD",
+   "app": "/app/tasks?tab=memo&nsfx=many&nsov=add",
+   "design": "new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 46,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "メモを追加（右側ドロワー / 整页 · @ で関連） · 电脑 · 深色（稿内切换）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-TKO-MMEMOAL",
+   "app": "/app/tasks?tab=memo&nsfx=many&nsov=add",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 94,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 メモを追加（右側ドロワー / 整页 · @ で関連） · 浅色"
+  },
+  {
+   "id": "W-NS-TKO-MMEMOAD",
+   "app": "/app/tasks?tab=memo&nsfx=many&nsov=add",
+   "design": "new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 95,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 メモを追加（右側ドロワー / 整页 · @ で関連） · 深色"
+  }
+ ]
+}

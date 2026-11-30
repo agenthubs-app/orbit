@@ -12,8 +12,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import type { OrbitLanguage } from "../../../../../shared/contract/language";
 import { useOrbitLanguage } from "../../orbit-language-context";
 import { taskCopy } from "../../orbit-2026/copy/task";
-import { TodoDraftDrawer, type ManualTodoDraft } from "../../orbit-2026/todo/TodoDraftDrawer";
-import { Orbit2026Scope } from "../../orbit-2026/ui";
 import { tasksErrorMessage } from "../../tasks/tasks-client";
 import { NsShell } from "../NsShell";
 import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../ns-ui";
@@ -21,6 +19,10 @@ import { useDismiss, usePlace } from "../network/NsNetworkFilters";
 import { NS_TASKS_PAGE_SIZE, nsTaskClock, nsTasksMatchCount, useNsTasksLive, type NsTasksLive } from "./tasks-live";
 import type { NsDecision, NsNextMove, NsTaskRow, NsTaskScope, NsTasksVM } from "./tasks-vm";
 import { Av } from "../ns-avatar";
+import { useMobile } from "../overlays/ns-overlay";
+import { useNsTodoOverlays, type NsTodoOverlayFixture } from "./overlays/todo-overlays-live";
+import { NsNextNone, NsSentCardD, NsSentCardM, NsTodoEmptyD, NsTodoEmptyM, NsTodoFailedD, NsTodoFailedM } from "./overlays/todo-overlays";
+import { OV } from "./overlays/tk-copy";
 
 type T = NsTextFn;
 const RCOL = { "--rcol": "380px" } as CSSProperties;
@@ -123,8 +125,8 @@ function Overlay({ as = "span", cls, value, placeholder, onChange, onEnter, onEs
 }
 
 /** 演示数据（门禁）传 fixture；否则读现有接口（tasks-live.ts）。 */
-export function NsTasksScreen({ fixture, sheet, addDraft, doneId, initialAdd = false }: { fixture?: NsTasksVM; sheet?: "filter" | "add"; addDraft?: { title: string; due: AddDue }; doneId?: string; initialAdd?: boolean }) {
-  if (fixture) return <NsTasksView vm={fixture} live={null} scope="all" setScope={() => undefined} search="" setSearch={() => undefined} initialSheet={sheet ?? null} addDraft={addDraft} fixtureDoneId={doneId} initialAdd={false} />;
+export function NsTasksScreen({ fixture, sheet, addDraft, doneId, initialAdd = false, overlay }: { fixture?: NsTasksVM; sheet?: "filter" | "add"; addDraft?: { title: string; due: AddDue }; doneId?: string; initialAdd?: boolean; /** NSW4-E part 3：示例数据直接打开的浮层。 */ overlay?: NsTodoOverlayFixture }) {
+  if (fixture) return <NsTasksView vm={fixture} live={null} scope="all" setScope={() => undefined} search="" setSearch={() => undefined} initialSheet={sheet ?? null} addDraft={addDraft} fixtureDoneId={doneId} initialAdd={false} overlay={overlay} />;
   return <NsTasksLiveScreen initialAdd={initialAdd} />;
 }
 
@@ -142,7 +144,7 @@ function NsTasksLiveScreen({ initialAdd }: { initialAdd: boolean }) {
 type AddDue = "today" | "tomorrow" | "week" | "date";
 interface Toast { text: NsMsg; undo?: () => void }
 
-function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialSheet, addDraft, fixtureDoneId, initialAdd }: { vm: NsTasksVM; live: NsTasksLive | null; scope: NsTaskScope; setScope: (s: NsTaskScope) => void; search: string; setSearch: (s: string) => void; initialSheet: "filter" | "add" | null; addDraft?: { title: string; due: AddDue }; fixtureDoneId?: string; initialAdd: boolean }) {
+function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialSheet, addDraft, fixtureDoneId, initialAdd, overlay }: { vm: NsTasksVM; live: NsTasksLive | null; scope: NsTaskScope; setScope: (s: NsTaskScope) => void; search: string; setSearch: (s: string) => void; initialSheet: "filter" | "add" | null; addDraft?: { title: string; due: AddDue }; fixtureDoneId?: string; initialAdd: boolean; overlay?: NsTodoOverlayFixture }) {
   const router = useRouter();
   const { language } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
@@ -153,15 +155,13 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
   const [decOpen, setDecOpen] = useState(false);
   const [sheet, setSheet] = useState<"filter" | "add" | null>(initialSheet);
   const [kindMenu, setKindMenu] = useState(false);
-  const [toast, setToast] = useState<Toast | null>(fixtureDoneId ? { text: TX.completed, undo: () => undefined } : null);
+  const [toast, setToast] = useState<Toast | null>(overlay?.toast ? { text: overlay.toast, undo: () => undefined } : fixtureDoneId ? { text: TX.completed, undo: () => undefined } : null);
   const [doneRow, setDoneRow] = useState<{ row: NsTaskRow; index: number } | null>(() => {
     const i = vm.rows.findIndex((r) => r.id === fixtureDoneId);
     return i >= 0 ? { row: vm.rows[i]!, index: i } : null;
   });
   const [quick, setQuick] = useState("");
   const [busy, setBusy] = useState(false);
-  const [draftKey, setDraftKey] = useState<string | null>(null);
-  const [draft, setDraft] = useState<ManualTodoDraft>({ to: "", subject: "", body: "" });
   const kindBtn = useRef<HTMLSpanElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const quickInput = useRef<HTMLInputElement>(null);
@@ -193,14 +193,20 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
     toastTimer.current = window.setTimeout(() => { setToast(null); after?.(); }, 5000);
   }, []);
   const fail = (error: unknown) => showToast({ text: tasksErrorMessage(error, lang) });
+  // NSW4-E part 3：To-do 浮层（下書き / 送りましたか / ひとこと / まとめて明日へ / フォロー完了 / 日程提案）。
+  const ov = useNsTodoOverlays({ live, fixture: overlay, rows: vm.rows, moves: vm.nextMoves, t, lang, toast: (text, undo) => showToast(undo ? { text, undo } : { text }) });
+  const mobileView = useMobile();
 
   // ——— 写 ———
   const complete = async (row: NsTaskRow, index: number) => {
     if (!live || busy) return;
     setBusy(true);
+    const route = await ov.routeComplete(row);
+    if (route === "handled") { setBusy(false); return; }
     setDoneRow({ row, index });
     try { await live.client.setCompleted(row.id, true); } catch (error) { setBusy(false); setDoneRow(null); fail(error); return; }
     setBusy(false);
+    if (route === "note" && await ov.startNote(row)) { live.refresh(); return; }
     live.refresh();
     showToast({ text: TX.completed, undo: () => { void reopen(row.id); } }, () => setDoneRow(null));
   };
@@ -243,17 +249,16 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
   const primary = (m: NsNextMove) => {
     if (m.primary.kind === "link") { if (live) router.push(m.primary.href); return; }
     if (!live) return;
-    setDraft({ to: "", subject: t(m.title), body: "" });
-    setDraftKey(m.key);
+    void ov.openDraft(m);
   };
   const later = () => setMoveIndex((i) => i + 1);
 
   // ——— 名单 ———
-  const deskRows = vm.rows.filter((r) => r.id !== doneRow?.row.id || !live);
+  const deskRows = vm.rows.filter((r) => r.id !== doneRow?.row.id || !live || r.id === ov.noteRowId);
   const pages = Math.max(1, Math.ceil(vm.total / NS_TASKS_PAGE_SIZE));
   const shown = deskRows.slice((page - 1) * NS_TASKS_PAGE_SIZE, page * NS_TASKS_PAGE_SIZE);
   const from = vm.total ? (page - 1) * NS_TASKS_PAGE_SIZE + 1 : 0;
-  const to = Math.min(vm.total, page * NS_TASKS_PAGE_SIZE);
+  const to = shown.length ? from + shown.length - 1 : Math.min(vm.total, page * NS_TASKS_PAGE_SIZE);
   const mobileRows = doneRow && live && !vm.rows.some((r) => r.id === doneRow.row.id) ? [...vm.rows.slice(0, doneRow.index), doneRow.row, ...vm.rows.slice(doneRow.index)] : vm.rows;
   const filtered = scope !== "all" || Boolean(search.trim());
 
@@ -263,14 +268,17 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
     const label = r.rel.kind === "person" ? r.rel.name : t(r.rel.label);
     return <div className="tc mcell"><span className="ld">{lead}</span><span className="tx"><span className={`l1 ${tone}`}>{label}</span><em className={tone}>{t(r.due)}</em></span></div>;
   };
-  const trow2 = (r: NsTaskRow) => (
-    <div key={r.id} className="crow trow2" {...go(nav(r.href))} style={{ cursor: "pointer" }}>
-      <div className="nm"><span className="ckslot" role="checkbox" aria-checked={false} aria-label={`${t(TX.done)} ${r.title}`} onClick={stop(() => void complete(r, vm.rows.indexOf(r)))}><i className="ck" /></span><div style={{ minWidth: 0 }}><b>{r.title}</b><span>{t(r.kind)}</span></div></div>
-      <div className="pt">{r.point ? <><span className={`ptag ${r.point.kind}`}>{t(r.point.tag)}</span><span className="mm">{r.point.memo}</span></> : null}</div>
-      {meta(r)}
-      <span className="act"><span className="btn3" role="button" tabIndex={0} onClick={stop(() => void complete(r, vm.rows.indexOf(r)))}>{t(TX.done)}</span></span>
-    </div>
-  );
+  const trow2 = (r: NsTaskRow) => {
+    const hv = r.id === ov.noteRowId;
+    return (
+      <div key={r.id} data-ns-row={r.id} className={`crow trow2${hv ? " on tk2-hv" : ""}`} {...go(nav(r.href))} style={{ cursor: "pointer" }}>
+        <div className="nm"><span className="ckslot" role="checkbox" aria-checked={hv} aria-label={`${t(TX.done)} ${r.title}`} onClick={stop(() => { if (!hv) void complete(r, vm.rows.indexOf(r)); })}><i className={hv ? "ck dn" : "ck"}>{hv ? <I n="check" /> : null}</i></span><div style={{ minWidth: 0 }}><b>{r.title}</b><span>{t(r.kind)}</span></div></div>
+        <div className="pt">{r.point ? <><span className={`ptag ${r.point.kind}`}>{t(r.point.tag)}</span><span className="mm">{r.point.memo}</span></> : null}</div>
+        {meta(r)}
+        <span className={hv ? "act anc" : "act"}><span className="btn3" role="button" tabIndex={0} onClick={stop(() => { if (!hv) void complete(r, vm.rows.indexOf(r)); })}>{t(TX.done)}</span></span>
+      </div>
+    );
+  };
   const pageNumbers = (): (number | "gap")[] => {
     const keep = new Set([1, pages, page - 1, page, page + 1, ...(page <= 2 ? [2, 3] : [])].filter((n) => n >= 1 && n <= pages));
     const out: (number | "gap")[] = [];
@@ -279,16 +287,20 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
   };
 
   // ——— 电脑 ———
+  const qaddD = <Overlay as="div" cls="qadd" lead={<span className="ckslot"><i className="ck"><I n="plus" /></i></span>} textCls="ph" value={quick} onChange={setQuick} placeholder={t(TX.add)} inputRef={quickInput}
+    onEnter={() => { const v = quick; void addTask(v, nsTaskClock().today).then((ok) => { if (ok) setQuick(""); }); }} onEscape={() => { setQuick(""); quickInput.current?.blur(); }}><kbd>N</kbd></Overlay>;
+  const pagerD = moves.length > 1 ? <><span className="sp" /><span className="pg2">{(moveIndex % moves.length) + 1} / {moves.length}<span className="ib3" role="button" tabIndex={0} aria-label="›" onClick={later}><I n="right" /></span></span></> : null;
   const head = vm.head;
+  const moveN = vm.moveOverdue && !vm.headUnknown && head.overdue > 0 ? vm.rows.filter((r) => r.overdue).length : 0;
   const decisionsShown = decOpen ? vm.decisions.items : vm.decisions.items.slice(0, 3);
   const desktop = (
     <>
       <div className="phd">
         <div className="r1"><h2>{t(TX.title)}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num">{head.today}</b><span className="u">{t(TX.dueToday)}</span>{head.doneWeek === null ? null : head.doneWeek > 0 ? <span className="pill up"><em className="ar">↑</em>{" "}{t(TX.doneUp, { n: head.doneWeek })}</span> : <span className="pill flat">{t(TX.doneFlat, { n: 0 })}</span>}</div>
-          <div className="ctx"><span className="lb">{t(TX.due)}</span><span>{head.overdue > 0 ? <><em>{t(TX.overdueN, { n: head.overdue })}</em>{head.todayOnly > 0 || vm.designOnly ? t(TX.todayRest, { n: head.todayOnly }) : null}</> : t(TX.noOverdue)}</span></div></div>
+        <div className="r2"><div className="hm"><b className="num">{vm.headUnknown ? "–" : head.today}</b><span className="u">{t(TX.dueToday)}</span>{vm.headUnknown ? <span className="pill flat">{t(TX.doneFlat, { n: "–" })}</span> : head.doneWeek === null ? null : head.doneWeek > 0 ? <span className="pill up"><em className="ar">↑</em>{" "}{t(TX.doneUp, { n: head.doneWeek })}</span> : <span className="pill flat">{t(TX.doneFlat, { n: 0 })}</span>}</div>
+          <div className="ctx"><span className="lb">{t(TX.due)}</span><span>{vm.headUnknown ? t(OV.countsPartial) : head.overdue > 0 ? <><em>{t(TX.overdueN, { n: head.overdue })}</em>{head.todayOnly > 0 || vm.designOnly ? t(TX.todayRest, { n: head.todayOnly }) : null}</> : <>{t(TX.noOverdue)}{head.todayOnly > 0 ? t(TX.todayRest, { n: head.todayOnly }) : null}</>}</span>{moveN > 0 ? <span className="btn3 xs" {...go(ov.openMove)}>{t(OV.moveBtn, { n: moveN })}</span> : null}</div></div>
       </div>
-      <div className="ptabs"><span className="seg3" role="tablist"><span role="tab" aria-selected={false} {...go(nav("/app/tasks?tab=calendar"))}>{t(TX.calendar)}</span><span className="on" role="tab" aria-selected>{t(TX.todo)} <i>{vm.openTotal}</i></span><span role="tab" aria-selected={false} {...go(nav("/app/tasks?tab=plan"))}>{t(TX.plan)}</span><span role="tab" aria-selected={false} {...go(nav("/app/tasks?tab=memo"))}>{t(TX.memo)}</span></span><span className="sp" />
+      <div className="ptabs"><span className="seg3" role="tablist"><span role="tab" aria-selected={false} {...go(nav("/app/tasks?tab=calendar"))}>{t(TX.calendar)}</span><span className="on" role="tab" aria-selected>{t(TX.todo)} <i>{vm.headUnknown ? "–" : vm.openTotal}</i></span><span role="tab" aria-selected={false} {...go(nav("/app/tasks?tab=plan"))}>{t(TX.plan)}</span><span role="tab" aria-selected={false} {...go(nav("/app/tasks?tab=memo"))}>{t(TX.memo)}</span></span><span className="sp" />
         <div className="tb">
           <Overlay cls="lsrch" lead={<I n="search" />} value={search} onChange={setSearch} placeholder={t(TX.search)} inputRef={searchInput} onEscape={() => setSearch("")}><kbd>/</kbd></Overlay><span className="sp" />
           <span className="srcs"><span ref={kindBtn} className={kindMenu ? "anc" : undefined} role="button" tabIndex={0} aria-haspopup="menu" aria-expanded={kindMenu} onClick={() => setKindMenu(!kindMenu)}>{t(TX.kindIs, { v: t(scopeLabel(scope)) })}<I n="down" /></span></span>
@@ -297,21 +309,20 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
         </div></div>
       <div className="grid wide-r">
         <div className="col">
-          <div className="card listcard">
+          {vm.listFailed ? <NsTodoFailedD onRetry={() => live?.refresh()} t={t} /> : vm.empty ? <NsTodoEmptyD qadd={qaddD} t={t} /> : <div className="card listcard">
             <div className="thead"><span>{t(TX.task)}</span><span>{t(TX.colPoint)}</span><span>{t(TX.colRel)}</span><span /></div>
             <div className={`lbody ${vm.few ? "" : "scroll"}`}>
-              <Overlay as="div" cls="qadd" lead={<span className="ckslot"><i className="ck"><I n="plus" /></i></span>} textCls="ph" value={quick} onChange={setQuick} placeholder={t(TX.add)} inputRef={quickInput}
-                onEnter={() => { const v = quick; void addTask(v, nsTaskClock().today).then((ok) => { if (ok) setQuick(""); }); }} onEscape={() => { setQuick(""); quickInput.current?.blur(); }}><kbd>N</kbd></Overlay>
+              {qaddD}
               {shown.map(trow2)}
               {filtered && vm.total === 0 ? <div className="none" style={{ padding: "14px 0" }}><I n="search" />{t(TX.noMatch)}</div> : null}
             </div>
             {vm.few ? <div className="fewfoot"><I n="card" /><span>{t(TX.fewFoot)}</span><span className="sp" /><Link className="btn3 p" href="/app/contacts/new/scan">{t(TX.scan)}</Link></div>
               : vm.total > 0 ? <div className="pager"><span className="pcnt"><b className="num">{from}–{to}</b>{t(TX.ofN, { n: vm.total })}</span><span className="ppg">{t(TX.show)} <span className="sel">{t(TX.nItems, { n: NS_TASKS_PAGE_SIZE })} <I n="down" /></span></span><span className="sp" />
                 <span className="pg"><span className="nav" role="button" tabIndex={0} aria-label="‹" onClick={() => page > 1 && setPage(page - 1)}><I n="left" /></span>{pageNumbers().map((n, k) => n === "gap" ? <span key={`g${k}`} className="gap">…</span> : <span key={n} className={n === page ? "on" : ""} role="button" tabIndex={0} onClick={() => setPage(n)}>{n}</span>)}<span className="nav" role="button" tabIndex={0} aria-label="›" onClick={() => page < pages && setPage(page + 1)}><I n="right" /></span></span></div> : null}
-          </div>
+          </div>}
         </div>
         <div className="col">
-          {move ? <div className="card nm2">
+          {vm.nextFailed ? <NsNextNone mobile={false} t={t} /> : ov.sent ? <NsSentCardD vm={ov.sent} pager={pagerD} onYes={() => void ov.sentYes()} onNo={ov.sentNo} t={t} /> : move ? <div className="card nm2">
             <div className="ch"><b>{t(TX.nextMove)}</b><span className="sp" />{moves.length > 1 ? <span className="pg2">{(moveIndex % moves.length) + 1} / {moves.length}<span className="ib3" role="button" tabIndex={0} aria-label="›" onClick={later}><I n="right" /></span></span> : null}</div>
             <div className="tt">{t(move.title)}</div>
             {move.reason ? <div className="rsn"><I n={move.reasonIcon} />{t(move.reason)}</div> : null}
@@ -338,11 +349,11 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
   );
 
   // ——— 手机 ———
-  const sub = head.overdue > 0
+  const sub = vm.headUnknown ? <div className="mw-sub">{t(TX.subPlain, { n: "–" })}{t(TX.subDone, { n: "–" })}</div> : head.overdue > 0
     ? <div className="mw-sub">{t(TX.subToday)}<b>{head.today}</b>{t(TX.subUnit)} · <b>{t(TX.subOverdue, { n: head.overdue })}</b>{head.doneWeek === null ? null : t(TX.subDone, { n: head.doneWeek })}</div>
     : <div className="mw-sub">{t(TX.subPlain, { n: head.today })}{head.doneWeek === null ? null : t(TX.subDone, { n: head.doneWeek })}</div>;
   const mrow = (r: NsTaskRow, k: number) => {
-    const done = r.id === doneRow?.row.id;
+    const done = r.id === doneRow?.row.id || r.id === ov.noteRowId;
     return (
       <div key={r.id} className={`mw-row t${done ? " done" : ""}`} {...go(nav(r.href))}>
         <span className={`ck${done ? " on" : ""}`} role="checkbox" aria-checked={done} aria-label={`${t(TX.done)} ${r.title}`} onClick={stop(() => { if (!done) void complete(r, k); })}>{done ? <I n="check" /> : null}</span>
@@ -352,7 +363,7 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
     );
   };
   const dots = moves.length > 1 ? <span className="mw-dots">{moves.slice(0, 5).map((m, k) => <i key={m.key} className={k === moveIndex % moves.length ? "on" : undefined} />)}</span> : null;
-  const mobileMove = !move ? null : move.fallback ? (
+  const mobileMove = vm.nextFailed ? <NsNextNone mobile t={t} /> : ov.sent ? <NsSentCardM vm={ov.sent} dots={dots} onYes={() => void ov.sentYes()} onNo={ov.sentNo} t={t} /> : !move ? null : move.fallback ? (
     <div className="card mw-nudge">
       <div className="ch"><b>{t(TX.nextMove)}</b>{dots ? <><span className="sp" />{dots}</> : null}</div>
       {move.ctx ? <div className="ctx"><span className="th mc"><i /></span><div className="m"><b>{t(move.ctx.title)}</b><span>{t(move.ctx.sub)}</span></div><span /></div> : null}
@@ -369,6 +380,7 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
       <div className="ft"><span className="sp" />{moves.length > 1 ? <span className="btn3 xs" {...go(later)}>{t(TX.later)}</span> : null}{move.taskId ? <span className="btn3 xs" {...go(() => void completeMove(move))}><I n="check" />{t(TX.done)}</span> : null}<span className="btn3 xs p" {...go(() => primary(move))}><I n="pen" />{t(TX.openDraft)}</span></div>
     </div>
   );
+  const qaddM = <div className="mw-row add" {...go(() => setSheet("add"))}><span className="ck"><I n="plus" /></span><div className="m"><span>{t(TX.add)}</span></div></div>;
   const mobile = (
     <>
       <div className="mw-top"><h2>{t(TX.title)}</h2></div>
@@ -379,16 +391,16 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
         <div className="card mw-list mw-dec">{decisionsShown.map((d) => <div key={d.key} className="mw-row"><span className="mw-ic acc"><I n={d.mobileIcon} /></span><div className="m"><b>{d.title}</b><div className="s"><span>{d.sub ? `${t(d.src)} · ${d.sub}` : t(d.src)}</span></div></div><span className="r">{d.yes ? <span className="btn3 xs" {...go(() => decisionYes(d))}>{t(d.yes.label)}</span> : null}</span></div>)}</div></>
         : <div className="card mw-line"><b>{t(TX.decisions)}</b><span className="sp" /><span className="none"><I n="check" />{t(TX.none)}</span></div>}
       <div className="mw-tool"><Overlay cls="lsrch" lead={<I n="search" />} value={search} onChange={setSearch} placeholder={t(TX.search)} onEscape={() => setSearch("")} /><span className={`ib3${sheet === "filter" ? " on" : ""}`} role="button" tabIndex={0} aria-label={t(TX.filter)} onClick={() => setSheet("filter")}><I n="sliders" />{scope !== "all" ? <span className="n">1</span> : null}</span></div>
-      <div className="card mw-list">
-        <div className="mw-row add" {...go(() => setSheet("add"))}><span className="ck"><I n="plus" /></span><div className="m"><span>{t(TX.add)}</span></div></div>
+      {vm.listFailed ? <NsTodoFailedM onRetry={() => live?.refresh()} t={t} /> : vm.empty ? <NsTodoEmptyM qadd={qaddM} t={t} /> : <div className="card mw-list">
+        {qaddM}
         {mobileRows.map(mrow)}
         {filtered && vm.total === 0 ? <div className="mw-note"><span>{t(TX.noMatch)}</span></div> : null}
         {vm.few ? <div className="mw-note fill acc"><I n="card" /><span>{t(TX.fewFoot)}</span></div> : vm.more ? <MoreRow onVisible={() => live?.loadMore()} /> : null}
-      </div>
+      </div>}
     </>
   );
 
-  const overlay = (
+  const sheets = (
     <>
       {sheet === "filter" ? <NsTaskFilterSheet onClose={() => setSheet(null)} scope={scope} search={search} onApply={(s) => { setScope(s); setSheet(null); }} live={Boolean(live)} total={vm.total} designOnly={vm.designOnly} t={t} /> : null}
       {sheet === "add" ? <NsTaskAddSheet onClose={() => setSheet(null)} initial={addDraft} designOnly={vm.designOnly} busy={busy} onAdd={async (title, date) => { if (await addTask(title, date)) setSheet(null); }} t={t} /> : null}
@@ -396,13 +408,10 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
     </>
   );
 
-  const drawerMove = draftKey ? moves.find((m) => m.key === draftKey) : null;
-  return (
-    <>
-      <NsShell active="task" mainStyle={RCOL} main={desktop} mobile={mobile} mobileOverlay={overlay} />
-      {drawerMove && live ? <Orbit2026Scope language={lang}><TodoDraftDrawer open title={t(drawerMove.title)} reason={drawerMove.reason ? t(drawerMove.reason) : undefined} value={draft} canHandoff onChange={setDraft} onClose={() => setDraftKey(null)} /></Orbit2026Scope> : null}
-    </>
-  );
+  const ovl = ov.layers(mobileView);
+  // task-detail 稿的 To-do 状态 / 浮层用 ns-ext-task 的类（tk2- / tk3-）：只在这些状态下挂作用域，平常的 To-do 一级页（task-new-style 稿）不变。
+  const tk = vm.empty || vm.listFailed || Boolean(ov.sent) || Boolean(ov.noteRowId) || Boolean(ovl.desktop || ovl.mobilePage || ovl.mobileOverlay);
+  return <NsShell active="task" mainStyle={RCOL} rootClass={tk ? "ns-x-task ns-x-mwt2" : undefined} main={desktop} mobile={mobile} mobileOverlay={sheets} layers={ovl} />;
 }
 
 /** 手机名单最后的骨架行（设计稿 .mw-sk）：滑到这里自动读下一批。 */

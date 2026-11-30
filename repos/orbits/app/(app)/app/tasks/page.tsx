@@ -68,17 +68,29 @@ export default async function AppTasksPage({ searchParams }: { searchParams?: Pr
     const { NS_PLAN_DESIGN_EDIT, nsPlanDesignFixture } = await import("../../../../shared/mock/ns-design/tasks-plan");
     return <NsPlanScreen fixture={nsPlanDesignFixture(variant, overlay)} overlay={overlay as NsPlanOverlay} fixtureEdit={overlay === "edit" ? NS_PLAN_DESIGN_EDIT : undefined} />;
   }
+  // NSW4-E part 3：カレンダー / メモ 的浮层（予定の詳細 / 予定を追加 / メモを追加・編集）；门禁 &nsov=detail|add（カレンダー）/ add（メモ）。
+  const nsovOf = (raw: unknown) => { const v = (raw as { nsov?: string | string[] } | undefined)?.nsov; return Array.isArray(v) ? v[0] : v; };
+  const nsUser = session.user;
+  const nsActorId = async () => (await resolveAuthenticatedApiActorFromSession({ email: nsUser.email, name: nsUser.name, userId: nsUser.id }))?.id ?? null;
+  if (nsPages.includes("taskCalendarAdd") && !nsKeepsOld("taskCalendarAdd", nsQuery)) return <NsCalendarScreen initialDate={date} actorId={await nsActorId()} initialAdd />;
   if (nsPages.includes("taskCalendar") && !nsKeepsOld("taskCalendar", nsQuery)) {
-    if (!nsDesignFixtureOn("taskCalendar")) return <NsCalendarScreen initialDate={date} />;
+    if (!nsDesignFixtureOn("taskCalendar")) return <NsCalendarScreen initialDate={date} actorId={await nsActorId()} />;
     const variant = NS_CAL_VARIANTS.find((v) => v === nsfxOf(params)) ?? "many";
     const { nsCalendarDesignFixture } = await import("../../../../shared/mock/ns-design/tasks-calendar");
-    return <NsCalendarScreen fixture={nsCalendarDesignFixture(variant)} />;
+    const ov = nsovOf(params);
+    const overlay = ov === "detail" || ov === "add" ? (await import("../../../../shared/mock/ns-design/tasks-overlays")).nsCalendarOverlayDesignFixture(ov) : undefined;
+    return <NsCalendarScreen fixture={nsCalendarDesignFixture(variant)} overlay={overlay} />;
+  }
+  if (nsPages.includes("taskMemoEdit") && !nsKeepsOld("taskMemoEdit", nsQuery)) {
+    const memo = typeof params?.memo === "string" && params.memo ? params.memo : undefined;
+    return <NsMemoScreen initialSelectedId={memo} initialAdd={params?.new === "1"} initialEditId={params?.new === "1" ? undefined : memo} />;
   }
   if (nsPages.includes("taskMemo") && !nsKeepsOld("taskMemo", nsQuery)) {
     if (!nsDesignFixtureOn("taskMemo")) return <NsMemoScreen initialSelectedId={typeof params?.memo === "string" && params.memo ? params.memo : undefined} />;
     const variant = nsfxOf(params) === "empty" ? "empty" : nsfxOf(params) === "detail" ? "detail" : "many";
     const { nsMemoDesignFixture } = await import("../../../../shared/mock/ns-design/tasks-memo");
-    return <NsMemoScreen fixture={nsMemoDesignFixture(variant)} mobileDetail={variant === "detail"} />;
+    const addFixture = nsovOf(params) === "add" ? (await import("../../../../shared/mock/ns-design/tasks-overlays")).nsMemoAddDesignFixture() : undefined;
+    return <NsMemoScreen fixture={nsMemoDesignFixture(variant)} mobileDetail={variant === "detail"} addFixture={addFixture} />;
   }
   if (nsPages.includes("taskDetail") && taskId && !nsKeepsOld("taskDetail", nsQuery)) {
     if (!nsDesignFixtureOn("taskDetail")) return <NsTaskDetailLayer id={taskId}><NsTasksScreen /></NsTaskDetailLayer>;
@@ -90,6 +102,13 @@ export default async function AppTasksPage({ searchParams }: { searchParams?: Pr
     if (!nsDesignFixtureOn("tasks")) return <NsTasksScreen initialAdd={params?.new === "1"} />;
     const raw = (params as { nsfx?: string | string[] } | undefined)?.nsfx;
     const value = Array.isArray(raw) ? raw[0] : raw;
+    // NSW4-E part 3：To-do 空 / 読み込み失敗（?nsfx=empty|failed）与浮层（&nsov=draft|draftai|sent|note|toast|move|followup|propose1|propose3）。
+    const todoOv = nsovOf(params);
+    if (value === "empty" || value === "failed" || todoOv) {
+      const { nsTodoOverlayDesignFixture } = await import("../../../../shared/mock/ns-design/tasks-overlays");
+      const fx = nsTodoOverlayDesignFixture(value === "empty" || value === "failed" ? value : todoOv ?? "");
+      if (fx) return <NsTasksScreen fixture={fx.vm} overlay={fx.overlay} />;
+    }
     const variant = NS_VARIANTS.find((v) => v === value) ?? "default";
     const { NS_TASKS_DESIGN_ADD_DRAFT, NS_TASKS_DESIGN_DONE_ID, nsTasksDesignFixture } = await import("../../../../shared/mock/ns-design/tasks");
     return <NsTasksScreen fixture={nsTasksDesignFixture(variant)} sheet={variant === "filter" || variant === "add" ? variant : undefined}

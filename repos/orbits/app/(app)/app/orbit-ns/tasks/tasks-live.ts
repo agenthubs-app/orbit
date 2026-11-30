@@ -87,6 +87,7 @@ export function nsTaskRow(row: TaskRowView, clock: Clock): NsTaskRow {
     rel: contact ? { kind: "person", initial: initials(contact.namePreview) || "·", tone: toneOf(contact.id), name: contact.namePreview, seed: contact.id } : { kind: "icon", icon: cat.icon, label: cat.label },
     due: !day ? "—" : day === clock.today ? DUE_TODAY : md(day),
     overdue: Boolean(day && day < clock.today),
+    contactId: contact?.id ?? null, relationship: Boolean(row.relationship), category: row.category,
   };
 }
 
@@ -318,9 +319,11 @@ export function useNsTasksLive(scope: NsTaskScope, query: string): NsTasksLive {
       nextMoves: moves,
       decisions: todoPage ? decisions(todoPage) : { count: 0, items: [], more: false },
       designOnly: false,
+      listFailed: list.failed, nextFailed: todo.kind === "error", headUnknown: head === null,
+      empty: !filtered && !list.failed && list.total === 0, moveOverdue: true,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, head, list, todoPage, clock, scope, query, profile.kind, upcoming.kind, summary.kind]);
+  }, [loading, head, list, todoPage, clock, scope, query, profile.kind, upcoming.kind, summary.kind, todo.kind]);
 
   // 写后重读 / 换条件时：上一份视图留在屏上直到新回答到（不闪回空白；同 orbit-last-answer 的做法）。
   const last = useRef<NsTasksVM | null>(null);

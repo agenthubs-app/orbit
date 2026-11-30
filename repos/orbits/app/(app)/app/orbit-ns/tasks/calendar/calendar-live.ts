@@ -22,6 +22,7 @@ function toEntry(item: CalendarDayEntry): NsCalEntry {
     start: item.startMinute, end: Math.max(item.endMinute, item.startMinute), startText: item.allDay ? "" : item.timeLabel || hm(item.startMinute), endText: item.allDay ? "" : hm(Math.max(item.endMinute, item.startMinute)),
     location: item.location?.trim() || null,
     href: item.kind === "event" ? `/app/events/${encodeURIComponent(item.sourceId)}` : null,
+    source: { id: item.id, sourceId: item.sourceId },
   };
 }
 

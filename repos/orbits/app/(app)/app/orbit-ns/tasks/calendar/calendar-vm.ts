@@ -26,6 +26,8 @@ export interface NsCalEntry {
   location: string | null;
   /** 点开去处（参加予定のイベント = イベント詳細）；null = 不可点。 */
   href: string | null;
+  /** 读详情用（NSW4-E part 3 予定の詳細）：日历条目 id 与来源 id（面談 = appointmentId，個人 = 予定 id）。演示数据可不填。 */
+  source?: { id: string; sourceId: string };
 }
 
 export interface NsCalDay {

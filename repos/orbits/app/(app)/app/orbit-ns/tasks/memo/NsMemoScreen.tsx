@@ -3,7 +3,7 @@
 // Task › メモ · 新风格（NSW4-E）。DOM 与类名逐段照抄设计稿：
 //   电脑 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html 的 PG('memo') / TB.memo / MEMO_LIST / mrow / MEMO_VIEW / MEMO_USE / メモ · 空
 //   手机 docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html 的 PAGE('memo') / TB.memo / MEMO_LIST / mrow / メモ · 詳細 / メモ · 空
-// メモを追加 / 編集 的新抽屉（电脑 #46 / 手机 48）本批未做：两个入口暂时跳到旧メモ页（?tab=memo&new=1 / ?tab=memo&edit=1&memo=<id>）。
+// メモを追加 / 編集 = overlays/memo-add.tsx（NSW4-E part 3：电脑抽屉 560 / 手机整页；?new=1 / ?edit=1&memo=<id> 打开同一个）。
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -11,9 +11,12 @@ import { memoCopy } from "../../../orbit-2026/copy/memo";
 import { useDismiss, usePlace } from "../../network/NsNetworkFilters";
 import { NsShell } from "../../NsShell";
 import { Av } from "../../ns-avatar";
-import { useNsText, type NsText, type NsTextFn } from "../../ns-ui";
+import { useNsText, type NsMsg, type NsText, type NsTextFn } from "../../ns-ui";
 import { I, NsInputOverlay, NsTaskHeadD, TASK_RCOL, go } from "../task-frame";
 import { useNsMemoLive } from "./memo-live";
+import { useNsMemoAdd } from "../overlays/memo-add";
+import type { NsMemoAddVM } from "../overlays/overlays-vm";
+import { nsTaskClock } from "../tasks-live";
 import type { NsMemoDetail, NsMemoRow, NsMemoScope, NsMemoVM } from "./memo-vm";
 
 type T = NsTextFn;
@@ -64,12 +67,12 @@ const SAMPLES: [NsText, NsText, NsText, "plain" | "goal", string][] = [
 const SCOPES: [NsMemoScope, NsText, string][] = [["all", MX.all, "note"], ["meeting", MX.meeting, "users"], ["free", MX.free, "pen"]];
 const kindLabel = (k: NsMemoDetail["kind"]) => (k === "meeting" ? MX.meeting : k === "voice" ? MX.voice : MX.free);
 
-export function NsMemoScreen({ fixture, mobileDetail = false, initialSelectedId }: { fixture?: NsMemoVM; mobileDetail?: boolean; initialSelectedId?: string }) {
-  if (fixture) return <NsMemoView vm={fixture} live={null} scope="all" setScope={() => undefined} search="" setSearch={() => undefined} selectedId={fixture.selected?.id ?? null} setSelectedId={() => undefined} initialMobileDetail={mobileDetail} />;
-  return <NsMemoLiveScreen initialSelectedId={initialSelectedId} />;
+export function NsMemoScreen({ fixture, mobileDetail = false, initialSelectedId, addFixture, initialAdd = false, initialEditId }: { fixture?: NsMemoVM; mobileDetail?: boolean; initialSelectedId?: string; /** NSW4-E part 3：示例数据直接打开「メモを追加」。 */ addFixture?: NsMemoAddVM; /** ?new=1 / ?edit=1&memo=<id>：打开追加 / 編集 抽屉。 */ initialAdd?: boolean; initialEditId?: string }) {
+  if (fixture) return <NsMemoView vm={fixture} live={null} scope="all" setScope={() => undefined} search="" setSearch={() => undefined} selectedId={fixture.selected?.id ?? null} setSelectedId={() => undefined} initialMobileDetail={mobileDetail} addFixture={addFixture} initialAdd={false} />;
+  return <NsMemoLiveScreen initialSelectedId={initialSelectedId} initialAdd={initialAdd} initialEditId={initialEditId} />;
 }
 
-function NsMemoLiveScreen({ initialSelectedId }: { initialSelectedId?: string }) {
+function NsMemoLiveScreen({ initialSelectedId, initialAdd, initialEditId }: { initialSelectedId?: string; initialAdd: boolean; initialEditId?: string }) {
   const [scope, setScope] = useState<NsMemoScope>("all");
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
@@ -77,16 +80,24 @@ function NsMemoLiveScreen({ initialSelectedId }: { initialSelectedId?: string })
   useEffect(() => { const id = window.setTimeout(() => setQuery(search), 250); return () => window.clearTimeout(id); }, [search]);
   const live = useNsMemoLive(scope, query, selectedId);
   if (!live.vm) return <NsShell active="task" mainStyle={TASK_RCOL} rootClass="ns-x-task ns-x-mwt2" main={<NsTaskHeadD tab="memo" head={live.chrome.side?.head ?? null} openTotal={live.chrome.side?.openTotal ?? null} />} mobile={null} mobileTop={false} />;
-  return <NsMemoView vm={live.vm} live={live} scope={scope} setScope={setScope} search={search} setSearch={setSearch} selectedId={selectedId} setSelectedId={setSelectedId} initialMobileDetail={false} />;
+  return <NsMemoView vm={live.vm} live={live} scope={scope} setScope={setScope} search={search} setSearch={setSearch} selectedId={selectedId} setSelectedId={setSelectedId} initialMobileDetail={false} initialAdd={initialAdd} initialEditId={initialEditId} />;
 }
 
-function NsMemoView({ vm, live, scope, setScope, search, setSearch, selectedId, setSelectedId, initialMobileDetail }: { vm: NsMemoVM; live: ReturnType<typeof useNsMemoLive> | null; scope: NsMemoScope; setScope: (s: NsMemoScope) => void; search: string; setSearch: (s: string) => void; selectedId: string | null; setSelectedId: (id: string) => void; initialMobileDetail: boolean }) {
+function NsMemoView({ vm, live, scope, setScope, search, setSearch, selectedId, setSelectedId, initialMobileDetail, addFixture, initialAdd, initialEditId }: { vm: NsMemoVM; live: ReturnType<typeof useNsMemoLive> | null; scope: NsMemoScope; setScope: (s: NsMemoScope) => void; search: string; setSearch: (s: string) => void; selectedId: string | null; setSelectedId: (id: string) => void; initialMobileDetail: boolean; addFixture?: NsMemoAddVM; initialAdd: boolean; initialEditId?: string }) {
   const t = useNsText();
   const router = useRouter();
+  const [note, setNote] = useState<NsMsg | null>(null);
+  useEffect(() => { if (!note) return; const id = window.setTimeout(() => setNote(null), 5000); return () => window.clearTimeout(id); }, [note]);
+  // NSW4-E part 3：メモを追加 / 編集 抽屉（手机整页）。
+  const memoAdd = useNsMemoAdd({ live: Boolean(live), fixture: addFixture, today: nsTaskClock().today, t, toast: setNote, onSaved: (id) => { if (id) setSelectedId(id); live?.retry(); } });
+  const started = useRef(false);
+  useEffect(() => { if (!live || started.current) return; started.current = true; if (initialEditId) memoAdd.openEdit(initialEditId); else if (initialAdd) memoAdd.openAdd(); }, [live, initialAdd, initialEditId, memoAdd]);
   const [page, setPage] = useState(1);
   const [kindMenu, setKindMenu] = useState(false);
   const [kindSheet, setKindSheet] = useState(false);
   const [mDetail, setMDetail] = useState(initialMobileDetail);
+  const addRef = useRef(() => memoAdd.openAdd());
+  addRef.current = () => memoAdd.openAdd();
   const kindBtn = useRef<HTMLSpanElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   useEffect(() => { setPage(1); }, [scope, search]);
@@ -95,7 +106,7 @@ function NsMemoView({ vm, live, scope, setScope, search, setSearch, selectedId, 
       const el = e.target as HTMLElement | null;
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || el?.closest("input, textarea, select, [contenteditable]")) return;
       if (e.key === "/") { e.preventDefault(); searchInput.current?.focus(); }
-      else if (e.key.toLowerCase() === "n" && live && window.matchMedia("(min-width: 1024px)").matches) { e.preventDefault(); router.push("/app/tasks?tab=memo&new=1"); }
+      else if (e.key.toLowerCase() === "n" && live && window.matchMedia("(min-width: 1024px)").matches) { e.preventDefault(); addRef.current(); }
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
@@ -103,8 +114,8 @@ function NsMemoView({ vm, live, scope, setScope, search, setSearch, selectedId, 
   const need = page * PAGE;
   useEffect(() => { if (live && vm.rows.length < need && vm.more) live.loadMore(); }, [live, vm.rows.length, vm.more, need]);
 
-  const add = () => { if (live) router.push("/app/tasks?tab=memo&new=1"); };
-  const edit = (id: string) => { if (live) router.push(`/app/tasks?${new URLSearchParams({ tab: "memo", edit: "1", memo: id })}`); };
+  const add = () => { if (live) memoAdd.openAdd(); };
+  const edit = (id: string) => { if (live) memoAdd.openEdit(id); };
   const select = (id: string) => {
     if (!live) return;
     setSelectedId(id);
@@ -233,7 +244,8 @@ function NsMemoView({ vm, live, scope, setScope, search, setSearch, selectedId, 
     <div className="mw-sheet" role="dialog" aria-modal="true" aria-label={t(MX.kind)}><span className="gr" /><div className="sh"><b>{t(MX.kind)}</b><span className="sp" /><span className="ib3 xs" aria-label={t(MX.close)} {...go(() => setKindSheet(false))}><I n="x" /></span></div>
       <div className="mw-choice">{SCOPES.map(([k, l]) => <span key={k} className={`mw-chip${scope === k ? " on" : ""}`} role="radio" aria-checked={scope === k} tabIndex={0} onClick={() => { setScope(k); setKindSheet(false); }}>{t(l)}</span>)}</div></div>
   </> : null;
-  return <NsShell active="task" mainStyle={TASK_RCOL} rootClass="ns-x-task ns-x-mwt2" main={desktop} mobile={mobile} mobileTop={false} mobileOverlay={kindSheetM} />;
+  const toastM = note ? <div className="tst mw-tst ns-fixed" role="status"><I n="check" /><span>{t(note)}</span></div> : null;
+  return <NsShell active="task" mainStyle={TASK_RCOL} rootClass="ns-x-task ns-x-mwt2" main={<>{desktop}{note ? <div className="tst ns-fixed" role="status"><I n="check" /><span>{t(note)}</span></div> : null}</>} mobile={mobile} mobileTop={false} mobileOverlay={<>{kindSheetM}{toastM}</>} layers={memoAdd.layers} />;
 }
 
 function TopM({ t }: { t: T }) {
