@@ -77,6 +77,8 @@ import {
   type T,
 } from "./onboarding-steps";
 import { LEGACY_REPAIR_COPY, ONBOARDING_COPY } from "../copy/onboarding";
+import { EMPTY_MATCH_DRAFT, editMatch, inferredOf, matchDraftOf, matchUpdateOf, missingMatchFields, type MatchDraft, type MatchInferred } from "../profile-match/match-fields-model";
+import { fetchMatchFieldsInference } from "../profile-match/match-fields-client";
 import { PROFILE_CONTACT_METHODS, invalidProfileContactMethods, profileContactMethods, profileContactMethodsValid } from "../../../../../shared/compute/profile-contact-methods";
 import { aiMonthlyLimitText, CARD_SCAN_LIMIT_CODE, quotaNoticeText } from "../copy/ai-monthly-limit";
 import styles from "./OnboardingFlow.module.css";
@@ -138,6 +140,12 @@ export function OnboardingFlow({ actorKey, cardScanAvailable, next, todayIso }: 
   const [basic, setBasic] = useState<BasicDraft>(EMPTY_BASIC);
   const [origins, setOrigins] = useState<Origins>({});
   const [scan, setScan] = useState<{ ai: number; card: number } | null>(null);
+  // 匹配资料五项（11-28）：取代「行业」「行业详细」。「推断」= 扫名片后按本人的字推出来、本人还没动过的项。
+  const [match, setMatch] = useState<MatchDraft>(EMPTY_MATCH_DRAFT);
+  const [matchInferred, setMatchInferred] = useState<MatchInferred>({});
+  const matchRef = useRef(match);
+  matchRef.current = match;
+  const matchTouchedRef = useRef<Set<keyof MatchDraft>>(new Set());
   const [goalText, setGoalText] = useState("");
   const [goalChoices, setGoalChoices] = useState<string[]>([]);
   const [offer, setOffer] = useState<string[]>([]);
@@ -206,6 +214,9 @@ export function OnboardingFlow({ actorKey, cardScanAvailable, next, todayIso }: 
         const fields = draft?.fields;
         const draftBasic = done < 1 || !complete ? basicFromDraft(fields?.basic) : null;
         setBasic(draftBasic ?? savedBasic);
+        const draftMatch = draftBasic ? fields?.match : undefined;
+        setMatch(draftMatch?.draft ?? matchDraftOf(profile?.matchFields));
+        setMatchInferred(draftMatch?.inferred ?? inferredOf(profile?.matchFields));
         setExpectedUpdatedAt(profile?.updatedAt ?? null);
         setOffer(done < 3 && fields?.offer ? fields.offer : [...(profile?.offering ?? [])]);
         setSeek(done < 3 && fields?.seek ? fields.seek : [...(profile?.seeking ?? [])]);
@@ -249,7 +260,7 @@ export function OnboardingFlow({ actorKey, cardScanAvailable, next, todayIso }: 
 
   useEffect(() => {
     if (!loaded || repair) return;
-    const fields = { basic, offer, seek, topics, bio };
+    const fields = { basic, offer, seek, topics, bio, match: { draft: match, inferred: matchInferred } };
     const written = writeOnboardingDraft(actorKey, {
       view, goalText, goalChoices, horizon: "", introRegenerations, fields,
       ...(scan || offerFromAi || topicsFromAi ? { scan: { ai: scan?.ai ?? 0, card: scan?.card ?? 0, offerFromAi, origins, topicsFromAi } } : {}),
@@ -257,7 +268,7 @@ export function OnboardingFlow({ actorKey, cardScanAvailable, next, todayIso }: 
     const input = JSON.stringify([goalText, goalChoices, fields]);
     if (draftBaselineRef.current === null) draftBaselineRef.current = input;
     else if (written && input !== draftBaselineRef.current) setDraftSaved(true);
-  }, [actorKey, goalText, goalChoices, introRegenerations, loaded, view, basic, offer, seek, topics, bio, scan, origins, offerFromAi, topicsFromAi, repair]);
+  }, [actorKey, goalText, goalChoices, introRegenerations, loaded, view, basic, offer, seek, topics, bio, scan, origins, offerFromAi, topicsFromAi, repair, match, matchInferred]);
 
   function go(nextView: OnboardingView) {
     setError("");
@@ -272,7 +283,7 @@ export function OnboardingFlow({ actorKey, cardScanAvailable, next, todayIso }: 
   const birthValid = !basic.birthDate || isValidProfileBirthDate(basic.birthDate, todayIso);
   const bioCount = bioCounter(bio);
   const missing: OnboardingMissing[] = view === "basics"
-    ? missingBasics({ birthValid, industryValid, name: basic.name, primaryIndustryId: basic.primaryIndustryId, contacts: basic, legacyRepair: Boolean(repair) })
+    ? missingBasics({ birthValid, industryValid, name: basic.name, primaryIndustryId: basic.primaryIndustryId, contacts: basic, legacyRepair: Boolean(repair), match: missingMatchFields(match) })
     : view === "goals" ? (goalChoices.length ? [] : ["goal"])
       : missingIntro({ bio, bioOver: bioCount.over, generating: introStatus === "generating", headlineOver: visibleCharacterCount(headline.trim()) > HEADLINE_LIMIT });
   // 缺项点「次へ / 保存」之后才标；补资料页的旧生日无效（如未来日期）一进来就标（UR-R5）。
@@ -387,10 +398,10 @@ export function OnboardingFlow({ actorKey, cardScanAvailable, next, todayIso }: 
       birthDate: basic.birthDate || null,
       displayName: name,
       handles,
+      // 行业不再单独问：服务端按主营细类带出（投资人、学生、其他不问行业）。保存即本人确认。
+      matchFields: matchUpdateOf(match),
       organization: basic.company.trim(),
-      primaryIndustryId: basic.primaryIndustryId as IndustryIdCode,
       role: basic.title.trim(),
-      secondaryIndustryId: basic.secondaryIndustryId as SecondaryIndustryIdCode,
       homeMarket: basic.homeMarket.trim(),
       seniorityLevel: basic.seniorityLevel || null,
     };
@@ -452,8 +463,9 @@ export function OnboardingFlow({ actorKey, cardScanAvailable, next, todayIso }: 
     try {
       if (loaded && !repair) {
         if (view === "basics" && name) {
-          const { birthDate, handles, primaryIndustryId, secondaryIndustryId, ...rest } = basicsFields();
-          await saveProfileFields({ ...rest, ...(profileContactMethodsValid(basic) ? { handles } : {}), ...(birthValid ? { birthDate } : {}), ...(industryValid ? { primaryIndustryId, secondaryIndustryId } : {}) }, expectedUpdatedAt);
+          const { birthDate, handles, matchFields, ...rest } = basicsFields();
+          // 匹配资料要填齐才存（存了就算本人确认）。
+          await saveProfileFields({ ...rest, ...(profileContactMethodsValid(basic) ? { handles } : {}), ...(birthValid ? { birthDate } : {}), ...(missingMatchFields(match).length ? {} : { matchFields }) }, expectedUpdatedAt);
         } else if (view === "goals") await saveProfileFields(goalsFields(), expectedUpdatedAt);
         else if (view === "intro" && bio.trim() && !bioCount.over) await saveProfileFields(introFields(), expectedUpdatedAt);
       }
@@ -475,6 +487,41 @@ export function OnboardingFlow({ actorKey, cardScanAvailable, next, todayIso }: 
     });
   }
 
+  function editMatchFields(patch: Partial<MatchDraft>) {
+    for (const key of Object.keys(patch)) matchTouchedRef.current.add(key as keyof MatchDraft);
+    const next = editMatch(matchRef.current, matchInferred, patch);
+    setMatch(next.draft);
+    setMatchInferred(next.inferred);
+  }
+
+  /** 扫完名片：按名片上的字推断匹配资料，只填还空着、本人没动过的项（「推断」+ 依据）。 */
+  async function inferMatch(from: BasicDraft): Promise<void> {
+    const organization = from.company.trim();
+    const role = from.title.trim();
+    if (!organization && !role) return;
+    const result = await fetchMatchFieldsInference({ organization, role });
+    if (result.status !== "inferred") return;
+    const current = matchRef.current;
+    const patch: Partial<MatchDraft> = {};
+    const why: MatchInferred = {};
+    const take = <K extends keyof MatchDraft>(key: K, value: MatchDraft[K] | null | undefined) => {
+      const empty = Array.isArray(current[key]) ? !(current[key] as unknown[]).length : !current[key];
+      const has = Array.isArray(value) ? value.length > 0 : Boolean(value);
+      if (!has || !empty || matchTouchedRef.current.has(key)) return;
+      patch[key] = value as MatchDraft[K];
+      why[key] = result.fields.evidence?.[key] ?? "";
+    };
+    take("identity", result.fields.identity);
+    take("businessCategoryIds", result.fields.businessCategoryIds ? [...result.fields.businessCategoryIds] : null);
+    take("sellsTo", result.fields.sellsTo);
+    take("customerIndustryIds", result.fields.customerIndustryIds ? [...result.fields.customerIndustryIds] : null);
+    take("investStages", result.fields.investStages ? [...result.fields.investStages] : null);
+    if (!Object.keys(patch).length) return;
+    setMatch(value => ({ ...value, ...patch }));
+    setMatchInferred(value => ({ ...value, ...why }));
+    setScan(value => (value ? { ...value, ai: value.ai + Object.keys(patch).length } : value));
+  }
+
   async function infer(from: BasicDraft): Promise<void> {
     const company = from.company.trim();
     const title = from.title.trim();
@@ -486,12 +533,6 @@ export function OnboardingFlow({ actorKey, cardScanAvailable, next, todayIso }: 
       ...(from.primaryIndustryId && from.secondaryIndustryId ? { primaryIndustryId: from.primaryIndustryId, secondaryIndustryId: from.secondaryIndustryId } : {}),
     });
     if (result.status !== "ready") return;
-    if (result.primaryIndustryId && result.secondaryIndustryId && !touchedRef.current.industry && !basicRef.current.primaryIndustryId) {
-      const pair = { primaryIndustryId: result.primaryIndustryId, secondaryIndustryId: result.secondaryIndustryId };
-      setBasic(current => (current.primaryIndustryId ? current : { ...current, ...pair }));
-      setOrigins(current => ({ ...current, primaryIndustryId: "ai", secondaryIndustryId: "ai" }));
-      setScan(current => (current ? { ...current, ai: current.ai + 2 } : current));
-    }
     const level = result.seniorityLevel;
     if (level && !touchedRef.current.seniority && !basicRef.current.seniorityLevel) {
       setBasic(current => (current.seniorityLevel ? current : { ...current, seniorityLevel: level }));
@@ -512,15 +553,16 @@ export function OnboardingFlow({ actorKey, cardScanAvailable, next, todayIso }: 
       const printed = ([["name", card.name], ["company", card.company], ["title", card.title], ["homeMarket", card.region ? regionDisplayName({ city: card.region.city ?? null, countryCode: card.region.countryCode }, language) : ""], ...PROFILE_CONTACT_METHODS.map(method => [method, basicRef.current[method]?.trim() ? "" : scanned[method]] as const)] as const).filter(([, value]) => value);
       if (!printed.length) throw new Error("empty card");
       cardHandlesRef.current = card.handles.website ? { website: card.handles.website } : {};
-      const filled: BasicDraft = { ...basicRef.current, ...Object.fromEntries(printed), ...(card.industry ?? {}), ...(card.seniorityLevel ? { seniorityLevel: card.seniorityLevel } : {}) };
+      // 行业不再单独问（由「公司做什么」带出）：名片读到的行业不填进来。
+      const filled: BasicDraft = { ...basicRef.current, ...Object.fromEntries(printed), ...(card.seniorityLevel ? { seniorityLevel: card.seniorityLevel } : {}) };
       const nextOrigins: Origins = { ...origins };
       for (const [key] of printed) nextOrigins[key] = "card";
-      if (card.industry) { nextOrigins.primaryIndustryId = "ai"; nextOrigins.secondaryIndustryId = "ai"; touchedRef.current.industry = false; }
       if (card.seniorityLevel) { nextOrigins.seniorityLevel = "ai"; touchedRef.current.seniority = false; }
       setBasic(filled);
       setOrigins(nextOrigins);
-      setScan({ ai: (card.industry ? 2 : 0) + (card.seniorityLevel ? 1 : 0), card: printed.length });
+      setScan({ ai: card.seniorityLevel ? 1 : 0, card: printed.length });
       void infer(filled);
+      void inferMatch(filled);
     } catch (caught) {
       // 2026-11-27 分档：这个月的扫名片张数用完了——写出张数、恢复日期和 Pro 的张数，不说「重试」。
       const limit = (caught as { code?: string; context?: unknown }).code === CARD_SCAN_LIMIT_CODE ? quotaNoticeText(language, (caught as { context?: unknown }).context) : null;
@@ -664,7 +706,8 @@ export function OnboardingFlow({ actorKey, cardScanAvailable, next, todayIso }: 
           <section className={styles.card}>
             {view === "basics" ? <ProfileStep basic={basic} cameraRef={cameraRef} cardScanAvailable={cardScanAvailable} disabled={saving} fileRef={fileRef} language={language} missing={shown}
               onCardDrop={(file) => void scanCard(file)} onCardFile={(event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; event.target.value = ""; void scanCard(file); }} onQr={() => setQrOpen(true)}
-              onUserEdit={editBasic} origins={origins} repair={repair} scan={scan} scanning={scanning} t={t} todayIso={todayIso} /> : null}
+              onUserEdit={editBasic} origins={origins} repair={repair} scan={scan} scanning={scanning} t={t} todayIso={todayIso}
+              match={match} matchInferred={matchInferred} onMatchEdit={editMatchFields} /> : null}
             {view === "goals" ? <>
               <GoalsStep error={shown.includes("goal")} goals={goalChoices} setGoals={setGoalChoices} setGoalText={setGoalText} t={t} text={goalText} />
               <div className={styles.inline}><StrengthGroups {...groups} /></div>
@@ -688,7 +731,7 @@ export function OnboardingFlow({ actorKey, cardScanAvailable, next, todayIso }: 
           </section>
 
           {repair ? <aside className={styles.aside}><RepairAside basic={basic} initial={initial} language={language} t={t} /></aside> : <aside className={styles.aside}>
-            {view === "basics" ? <ProfileAside basic={basic} initial={initial} language={language} t={t} /> : null}
+            {view === "basics" ? <ProfileAside basic={basic} initial={initial} language={language} match={match} t={t} /> : null}
             {view === "goals" ? <div className={styles.sideCard}><StrengthGroups {...groups} /></div> : null}
             {view === "intro" ? <IntroAside bio={bio} t={t} /> : null}
           </aside>}

@@ -9,8 +9,8 @@ import { PROFILE_ONBOARDING_GOALS } from "../../../../../shared/compute/profile-
 import { INDUSTRY_CATALOG, industryLabel, listSecondaryIndustries, secondaryIndustryLabel } from "../../../../../shared/domain/industries";
 import { SENIORITY_LEVELS, SENIORITY_LEVEL_LABELS } from "../../../../../shared/compute/seniority-group";
 import { BottomSheet, Button, Icon, MacTile, WhyBody, WhyButton } from "../ui";
-import { NsAvatarEntry } from "../../orbit-ns/overlays/NsAvatarPicker";
 import type { AvatarTone } from "../ui/Basics";
+import { NsAvatarEntry } from "../../orbit-ns/overlays/NsAvatarPicker";
 import { LEGACY_REPAIR_COPY, ONBOARDING_COPY, ONBOARDING_SCREEN_LABELS } from "../copy/onboarding";
 import { LINE_PLACEHOLDER, WECHAT_PLACEHOLDER, contactMethodsCopy } from "../copy/contact-methods";
 import {
@@ -31,6 +31,9 @@ import {
 import styles from "./OnboardingFlow.module.css";
 import { aiMonthlyLimitText } from "../copy/ai-monthly-limit";
 import { invalidProfileContactMethods } from "../../../../../shared/compute/profile-contact-methods";
+import { MatchFieldsGroup, matchFieldTarget } from "../profile-match/MatchFieldsEditor";
+import { matchCopy } from "../profile-match/match-fields-copy";
+import { derivedIndustryLabel, type MatchDraft, type MatchFieldKey, type MatchInferred } from "../profile-match/match-fields-model";
 
 export type T = (copy: Copy) => string;
 export type Lang = "zh" | "en" | "ja";
@@ -60,6 +63,11 @@ export const MISSING_TARGETS: Record<OnboardingMissing, string> = {
   headlineOver: "onb-intro",
   industry: "onb-industry",
   industryDetail: "onb-industry-detail",
+  "match:identity": matchFieldTarget("onb", "identity"),
+  "match:business": matchFieldTarget("onb", "business"),
+  "match:sellsTo": matchFieldTarget("onb", "sellsTo"),
+  "match:investIndustries": matchFieldTarget("onb", "investIndustries"),
+  "match:investStages": matchFieldTarget("onb", "investStages"),
   introEmpty: "onb-intro",
   introGenerating: "onb-intro",
   introOver: "onb-intro",
@@ -73,6 +81,11 @@ export const MISSING_LABELS: Record<OnboardingMissing, Copy> = {
   headlineOver: { ja: "自己紹介", zh: "自我介绍", en: "Introduction" },
   industry: { ja: "業界", zh: "行业", en: "Industry" },
   industryDetail: { ja: "業界の詳細", zh: "细分行业", en: "Industry detail" },
+  "match:identity": matchCopy.identity,
+  "match:business": matchCopy.business,
+  "match:sellsTo": matchCopy.sellsTo,
+  "match:investIndustries": matchCopy.investIndustries,
+  "match:investStages": matchCopy.investStages,
   introEmpty: { ja: "自己紹介", zh: "自我介绍", en: "Introduction" },
   introGenerating: { ja: "自己紹介", zh: "自我介绍", en: "Introduction" },
   introOver: { ja: "自己紹介", zh: "自我介绍", en: "Introduction" },
@@ -270,9 +283,13 @@ export function ProfileStep(props: Parameters<typeof BasicsStep>[0]) {
 }
 
 function BasicsStep({
-  basic, cameraRef, cardScanAvailable, disabled, fileRef, language, missing, onCardDrop, onCardFile, onQr, onUserEdit, origins, repair, scan, scanning, t, todayIso,
+  basic, cameraRef, cardScanAvailable, disabled, fileRef, language, match, matchInferred, missing, onCardDrop, onCardFile, onMatchEdit, onQr, onUserEdit, origins, repair, scan, scanning, t, todayIso,
 }: {
   basic: BasicDraft;
+  /** 匹配资料五项（2026-11-28 取代「行业」「行业详细」）。 */
+  match: MatchDraft;
+  matchInferred: MatchInferred;
+  onMatchEdit: (patch: Partial<MatchDraft>) => void;
   cameraRef: RefObject<HTMLInputElement | null>;
   cardScanAvailable: boolean;
   disabled: boolean;
@@ -305,11 +322,9 @@ function BasicsStep({
     : t({ ja: `名刺から ${scan.card} 項目`, zh: `名片读到 ${scan.card} 项`, en: `${scan.card} from your card` }) : "";
   const errors = {
     birthDate: missing.includes("birthDate") ? t(ONBOARDING_COPY.flow074) : undefined,
-    industry: missing.includes("industry") ? t({ ja: "業界を選んでください", zh: "请选择行业", en: "Choose an industry" }) : undefined,
-    industryDetail: missing.includes("industryDetail") ? t({ ja: "業界の詳細を選んでください", zh: "请选择细分行业", en: "Choose the industry detail" }) : undefined,
     name: missing.includes("name") ? t({ ja: "氏名を入力してください", zh: "请填写姓名", en: "Enter your name" }) : undefined,
   };
-  const detailHint = basic.primaryIndustryId ? t({ ja: "選択してください", zh: "请选择", en: "Select" }) : t({ ja: "先に業界を選択", zh: "先选行业", en: "Choose an industry first" });
+  const matchErrors = missing.filter(item => item.startsWith("match:")).map(item => item.slice("match:".length) as MatchFieldKey);
   const anotherImage = t({ ja: "別の画像にする", zh: "换一张图片", en: "Use another image" });
   return (
     <div data-screen-label={ONBOARDING_SCREEN_LABELS.basics}>
@@ -362,20 +377,6 @@ function BasicsStep({
           <span className={styles.wrap}><input className={`${styles.input} ${styles.date} ${basic.birthDate ? "" : styles.empty}`} disabled={disabled} id="onb-birth" max={todayIso} onChange={text("birthDate")} type="date" value={basic.birthDate} {...invalid("onb-birth", errors.birthDate)} />{basic.birthDate ? null : <span className={styles.hint} aria-hidden>{t({ ja: "年 / 月 / 日", zh: "年 / 月 / 日", en: "YYYY / MM / DD" })}</span>}<Icon name="calendar" size={16} /></span>
           {repair && basic.birthDate ? <button className={`btn ${styles.ghost}`} type="button" disabled={disabled} onClick={() => onUserEdit({ birthDate: "" })}>{t(LEGACY_REPAIR_COPY.clearBirth)}</button> : null}
         </Field> : null}
-        <Field className={`${styles.fIndustry} ${styles.half}`} error={errors.industry} id="onb-industry" label={{ ja: "業界", zh: "行业", en: "Industry" }} origin={origins.primaryIndustryId} t={t}>
-          {<span className={styles.wrap}><select className={`${styles.input} ${basic.primaryIndustryId ? "" : styles.empty}`} disabled={disabled} id="onb-industry" value={basic.primaryIndustryId} {...invalid("onb-industry", errors.industry)}
-            onChange={event => onUserEdit({ primaryIndustryId: event.target.value as IndustryIdCode | "", secondaryIndustryId: "" })}>
-            <option value="">{t({ ja: "選択してください", zh: "请选择", en: "Select" })}</option>
-            {INDUSTRY_CATALOG.map(item => <option key={item.id} value={item.id}>{industryLabel(item.id, language)}</option>)}
-          </select>{basic.primaryIndustryId ? null : <SelectHint wide={t({ ja: "選択してください", zh: "请选择", en: "Select" })} phone={t({ ja: "選択", zh: "请选择", en: "Select" })} />}<Icon name="down" size={16} /></span>}
-        </Field>
-        <Field className={`${styles.fDetail} ${styles.half}`} error={errors.industryDetail} id="onb-industry-detail" label={{ ja: "業界の詳細", zh: "细分行业", en: "Industry detail" }} origin={origins.secondaryIndustryId} phoneLabel={{ ja: "詳細", zh: "细分", en: "Detail" }} t={t}>
-          {<span className={styles.wrap}><select className={`${styles.input} ${basic.secondaryIndustryId ? "" : styles.empty}`} disabled={disabled || !basic.primaryIndustryId} id="onb-industry-detail" value={basic.secondaryIndustryId} {...invalid("onb-industry-detail", errors.industryDetail)}
-            onChange={event => onUserEdit({ secondaryIndustryId: event.target.value as SecondaryIndustryIdCode | "" })}>
-            <option value="">{detailHint}</option>
-            {(basic.primaryIndustryId ? listSecondaryIndustries(basic.primaryIndustryId) : []).map(item => <option key={item.id} value={item.id}>{secondaryIndustryLabel(item.id, language)}</option>)}
-          </select>{basic.secondaryIndustryId ? null : <SelectHint wide={detailHint} phone={basic.primaryIndustryId ? t({ ja: "選択", zh: "请选择", en: "Select" }) : "—"} />}<Icon name="down" size={16} /></span>}
-        </Field>
         {repair ? null : <>
         <Field className={styles.fSeniority} id="onb-seniority" label={origins.seniorityLevel ? { ja: "役職層", zh: "职级", en: "Level" } : { ja: "役職層（任意）", zh: "职级（选填）", en: "Level (optional)" }} origin={origins.seniorityLevel} t={t}>
           <span className={styles.wrap}><select className={`${styles.input} ${basic.seniorityLevel ? "" : styles.empty}`} disabled={disabled} id="onb-seniority" value={basic.seniorityLevel}
@@ -389,6 +390,7 @@ function BasicsStep({
         </Field>
         </>}
       </div>
+      {repair ? null : <MatchFieldsGroup draft={match} inferred={matchInferred} lang={language} t={t} onChange={onMatchEdit} errors={matchErrors} disabled={disabled} idPrefix="onb" />}
       {repair ? null : <ContactGroup basic={basic} disabled={disabled} missing={missing.includes("contact")} onUserEdit={onUserEdit} origins={origins} t={t} />}
     </div>
   );
@@ -659,12 +661,11 @@ function GhostRow({ children }: { children: ReactNode }) {
   return <div className={styles.ghostRow}><i aria-hidden />{children}</div>;
 }
 
-export function ProfileAside({ basic, initial, language, t }: { basic: BasicDraft; initial: string; language: Lang; t: T }) {
+export function ProfileAside({ basic, initial, language, match, t }: { basic: BasicDraft; initial: string; language: Lang; match: MatchDraft; t: T }) {
   const name = basic.name.trim();
   const line = [basic.company.trim(), basic.title.trim()].filter(Boolean).join(" · ");
-  const industry = basic.primaryIndustryId
-    ? [industryLabel(basic.primaryIndustryId, language), basic.secondaryIndustryId ? secondaryIndustryLabel(basic.secondaryIndustryId, language) : ""].filter(Boolean).join(" › ")
-    : "";
+  // 行业由「公司做什么」的主营细类带出（11-28 已定 1）。
+  const industry = derivedIndustryLabel(match.businessCategoryIds, language);
   return <>
     <div className={styles.asideLabel}>{t({ ja: "相手から見えるあなた", zh: "对方看到的你", en: "How others see you" })}</div>
     <div className={styles.asideCard}>
@@ -681,6 +682,9 @@ export function ProfileAside({ basic, initial, language, t }: { basic: BasicDraf
     </div>
     <div className={`${styles.asideCard} ${styles.flat}`}>
       <div className={styles.row}><MacTile emoji="🔒" tone="lav" size="sm" /><div className={styles.sub}>{t(CONTACT_PRIVACY)}</div></div>
+    </div>
+    <div className={`${styles.asideCard} ${styles.flat}`} data-match-aside="">
+      <div className={styles.row}><MacTile emoji="🎯" tone="lav" size="sm" /><div className={styles.sub}>{t(matchCopy.asidePrivacy)}</div></div>
     </div>
   </>;
 }

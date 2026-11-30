@@ -12,6 +12,7 @@ import {
 import { OFFER_OPTIONS, SEEK_OPTIONS, TOPIC_OPTIONS } from "../../profile/profile-tag-options";
 import { profileBioLimit, profileVisibleLength } from "../../../../../shared/api-schema/profile-bio";
 import { profileContactMethodsValid, type ProfileContactMethods } from "../../../../../shared/compute/profile-contact-methods";
+import { EMPTY_MATCH_DRAFT, PROFILE_IDENTITY_CODES, PROFILE_INVEST_STAGE_CODES, PROFILE_SELLS_TO_CODES, type MatchDraft, type MatchFieldKey, type MatchInferred } from "../profile-match/match-fields-model";
 
 export type Copy = { zh: string; en: string; ja?: string };
 export type Lang = "zh" | "en" | "ja";
@@ -47,14 +48,18 @@ export function migrateOnboardingView(value: unknown): OnboardingView {
 }
 
 // ── 缺项（「次へ」始终可点；点了才提示）──
-export type OnboardingMissing = "name" | "birthDate" | "industry" | "industryDetail" | "contact" | "goal" | "introGenerating" | "introEmpty" | "introOver" | "headlineOver";
+/** 匹配资料五项的缺项（2026-11-28：引导第①步不再问「行业」「行业详细」，行业由主营细类带出）。 */
+export type MatchMissing = `match:${Exclude<MatchFieldKey, "customers">}`;
+export type OnboardingMissing = "name" | "birthDate" | "industry" | "industryDetail" | "contact" | MatchMissing | "goal" | "introGenerating" | "introEmpty" | "introOver" | "headlineOver";
 
-export function missingBasics(input: { name: string; birthValid: boolean; primaryIndustryId: string; industryValid: boolean; contacts: ProfileContactMethods; legacyRepair?: boolean }): OnboardingMissing[] {
+export function missingBasics(input: { name: string; birthValid: boolean; primaryIndustryId: string; industryValid: boolean; contacts: ProfileContactMethods; legacyRepair?: boolean; match?: readonly MatchFieldKey[] }): OnboardingMissing[] {
   return [
     ...(input.name.trim() ? [] : ["name" as const]),
     ...(input.birthValid ? [] : ["birthDate" as const]),
-    // 没选一级时细分还不能选：引导里只算一项；补资料页（UR-R3 / R8）两项都列出（「あと 2 項目：業界、業界の詳細」）。
-    ...(!input.primaryIndustryId ? (input.legacyRepair ? ["industry" as const, "industryDetail" as const] : ["industry" as const]) : input.industryValid ? [] : ["industryDetail" as const]),
+    // 补资料页（UR-R3 / R8）仍问行业两项（「あと 2 項目：業界、業界の詳細」）；引导改问匹配资料。
+    ...(input.legacyRepair
+      ? (!input.primaryIndustryId ? ["industry" as const, "industryDetail" as const] : input.industryValid ? [] : ["industryDetail" as const])
+      : (input.match ?? []).filter((key): key is Exclude<MatchFieldKey, "customers"> => key !== "customers").map((key) => `match:${key}` as const)),
     ...(input.legacyRepair || profileContactMethodsValid(input.contacts) ? [] : ["contact" as const]),
   ];
 }
@@ -143,6 +148,8 @@ export interface OnboardingDraftFields {
   seek?: string[];
   topics?: string[];
   bio?: string;
+  /** 匹配资料五项与还算「推断」的项（值 = 依据）。 */
+  match?: { draft: MatchDraft; inferred: MatchInferred };
 }
 
 /** 扫描带来的附加信息：各项来源、读到 / 推断到几项、AI 预选还没被动过的两组。 */
@@ -179,7 +186,27 @@ function draftFields(value: unknown): OnboardingDraftFields | undefined {
     seek: strings(raw.seek),
     topics: strings(raw.topics),
     bio: typeof raw.bio === "string" ? raw.bio : undefined,
+    match: draftMatch(raw.match),
   };
+}
+
+/** 本地草稿里的匹配资料：只留目录里的值（目录改了也不会带进坏值）。 */
+function draftMatch(value: unknown): OnboardingDraftFields["match"] {
+  if (!value || typeof value !== "object") return undefined;
+  const raw = value as Record<string, unknown>;
+  const d = raw.draft && typeof raw.draft === "object" ? raw.draft as Record<string, unknown> : {};
+  const pick = <T extends string>(item: unknown, codes: readonly T[]): T | "" => (codes.includes(item as T) ? item as T : "");
+  const draft: MatchDraft = {
+    ...EMPTY_MATCH_DRAFT,
+    businessCategoryIds: (strings(d.businessCategoryIds) ?? []).slice(0, 2),
+    customerIndustryIds: (strings(d.customerIndustryIds) ?? []).slice(0, 3),
+    identity: pick(d.identity, PROFILE_IDENTITY_CODES),
+    investStages: (strings(d.investStages) ?? []).filter((code): code is MatchDraft["investStages"][number] => (PROFILE_INVEST_STAGE_CODES as readonly string[]).includes(code)),
+    sellsTo: pick(d.sellsTo, PROFILE_SELLS_TO_CODES),
+  };
+  const inferredRaw = raw.inferred && typeof raw.inferred === "object" ? raw.inferred as Record<string, unknown> : {};
+  const inferred = Object.fromEntries(Object.entries(inferredRaw).filter(([key, why]) => ["identity", "businessCategoryIds", "sellsTo", "customerIndustryIds", "investStages"].includes(key) && typeof why === "string")) as MatchInferred;
+  return { draft, inferred };
 }
 
 function draftScan(value: unknown): OnboardingScanDraft | undefined {
@@ -198,9 +225,9 @@ function draftScan(value: unknown): OnboardingScanDraft | undefined {
 
 /** 草稿里有没有人填的内容（打开页面就会写一份空草稿，不算）。 */
 export function hasDraftInput(draft: OnboardingDraft): boolean {
-  const { basic, offer, seek, topics, bio } = draft.fields ?? {};
-  return [draft.goalText, bio ?? "", ...Object.values(basic ?? {})].some(value => value?.trim())
-    || [draft.goalChoices, offer, seek, topics].some(values => Boolean(values?.length));
+  const { basic, offer, seek, topics, bio, match } = draft.fields ?? {};
+  return [draft.goalText, bio ?? "", match?.draft.identity ?? "", match?.draft.sellsTo ?? "", ...Object.values(basic ?? {})].some(value => value?.trim())
+    || [draft.goalChoices, offer, seek, topics, match?.draft.businessCategoryIds].some(values => Boolean(values?.length));
 }
 
 /**

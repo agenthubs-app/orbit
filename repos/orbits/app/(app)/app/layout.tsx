@@ -23,6 +23,7 @@ import { OrbitThemeRuntime, OrbitThemeStyles } from "./orbit-theme";
 import { OrbitWebTiming } from "./orbit-web-timing";
 import { EmailVerificationNotice } from "./orbit-2026/email-verification/EmailVerificationNotice";
 import { Orbit2026Shell } from "./orbit-2026/shell/Orbit2026Shell";
+import { MatchFieldsConfirmHost } from "./orbit-2026/profile-match/MatchFieldsConfirm";
 import { NsAvatarMode } from "./orbit-ns/ns-avatar";
 import { nsDesignAvatarsOn, nsEnabledPages } from "./orbit-ns/ns-routes";
 
@@ -62,6 +63,8 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           </NsAvatarMode>
           {/* 全站名片解析提醒：上传/识别在后台继续，完成后在任意页面弹出（新用户引导.dc.html 621–650）。 */}
           <CardBatchHost />
+          {/* 2026-11-28 老用户登录后确认一次匹配资料（不能跳过；确认过的不再读）。 */}
+          <MatchFieldsConfirmHost />
           {/* W0059：记下站内去联系人详情的一次性导航意图，详情关闭时据此后退回原页。 */}
           <ContactDetailReturnRecorder />
         </OrbitAskProvider>

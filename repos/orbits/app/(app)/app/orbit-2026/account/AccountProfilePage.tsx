@@ -2,6 +2,7 @@
 
 import { useCallback, useContext, useEffect, useRef, useState, type CSSProperties } from "react";
 import { SessionContext } from "next-auth/react";
+import { NsAvatarEntry, NsSelfAvatarFace } from "../../orbit-ns/overlays/NsAvatarPicker";
 
 import type { ManualProfileUpdateInput, ProfilePayload } from "../../../../../features/profile/contract";
 import { profileBioWithinLimit } from "../../../../../shared/api-schema/profile-bio";
@@ -20,6 +21,7 @@ import { PROFILE_ANSWER_KEY, cardProgress, previewForProfile, profileSaveInput, 
 import { normalizeProfileTagValues } from "./profile-tag-normalization";
 import { PROFILE_CONTACT_METHODS, type ProfileContactMethod } from "../../../../../shared/compute/profile-contact-methods";
 import { ProfileEditPanel, type ProfileEditDraft } from "./ProfileEditPanel";
+import { MatchFieldsCard } from "../profile-match/MatchFieldsCard";
 import s from "./AccountProfilePage.module.css";
 
 type Envelope = { success: boolean; data?: ProfilePayload };
@@ -94,7 +96,7 @@ function ProfilePreview({ profile, draft, t, onVisibility, busy }: { profile: Ma
   return <section className={s.preview} aria-label={t("preview")}>
     <h2 className={s.previewHeading}><Icon name="user" size={16} />{t("preview")}<span>{t("previewSub")}</span></h2>
     <div className={`${s.previewCard} ${s.previewIdentity}`}>
-      <span className={s.avatar}>{projected.displayName.slice(0, 1)}</span>
+      <NsSelfAvatarFace className={s.avatar} initial={projected.displayName.slice(0, 1)} />
       <strong>{projected.displayName}</strong>
       {projected.organization || projected.role ? <span>{[projected.organization, projected.role].filter(Boolean).join(" · ")}</span> : null}
       {projected.bio ? <p>{projected.bio}</p> : null}
@@ -265,15 +267,18 @@ function ProfileContent({ initialPayload, design, active = "profile", edit, sugg
           <div className={s.cardTop}><span className={s.orbitMark}>O</span><span>{t("card")}</span>
             <button type="button" className={`btn ${s.shareButton}`} aria-label={t("inviteCreate")} onClick={() => setInviteOpen(true)}><Icon name="share" size={16} /></button></div>
           <button type="button" className={`btn ${s.identity}`} aria-label={t("editProfile")} data-profile-edit onClick={() => setDraft(draftOf(profile))}>
-            <span className={s.avatar} aria-hidden>{profile.displayName.slice(0, 1)}</span>
+            <NsSelfAvatarFace className={s.avatar} initial={profile.displayName.slice(0, 1)} />
             <span className={s.identityText}><strong>{profile.displayName}</strong><span>{profile.organization && profile.role ? `${profile.organization} · ${profile.role}` : t("missingCompany")}</span></span>
           </button>
+          {design ? null : <NsAvatarEntry name={profile.displayName} className="ns-avp-entry-card" />}
           {profile.handles?.email || profile.industry ? <div className={s.cardFoot}>{profile.handles?.email ? <><Icon name="mail" size={16} /><span>{profile.handles.email}</span></> : null}{profile.industry ? <span className={s.industry}><Chip label={profile.industry} /></span> : null}</div> : null}
         </section>
         <section className={s.progressCard}>
           <div className={s.progressHead}><div className={s.ring} style={{ "--score": `${progress.score}%` } as CSSProperties}><strong>{progress.score}<small>%</small></strong></div><div><small>{t("completeness")}</small><strong>{progress.score === 100 ? t("complete") : t(pending.length && progress.missing.includes("seeking") ? "missingReviewSeek" : "missingMany").replace("{n}", String(progress.missing.length))}</strong></div></div>
           {progress.hasCard && progress.missing.length ? <div className={s.missingList}>{progress.missing.map(key => <button key={key} type="button" className="btn" onClick={() => setDraft(draftOf(profile))}><span>＋</span>{key === "seeking" && pending.length ? t("seekCandidates").replace("{n}", String(pending.length)) : t(missingLabels[key])}<em>+25%</em></button>)}</div> : null}
         </section>
+        {/* 2026-11-28 匹配资料（match-fields-proposal C1–C3）：名片卡下面一张卡，原位编辑；只用于配对、不公开。 */}
+        {design ? null : <MatchFieldsCard lang={language} profile={profile} t={copy => copy[language]} onSaved={next => { setPayload(next); rememberAnswer(PROFILE_ANSWER_KEY, next); setSaved(count => count + 1); }} />}
         {/* No edit button on the board: the card itself opens the editor (the name card does too, by keyboard). */}
         <section className={s.detailsCard} onClick={event => { if (!(event.target as HTMLElement).closest("button")) setDraft(draftOf(profile)); }}>
           <small>{t("whatOffer")}</small>

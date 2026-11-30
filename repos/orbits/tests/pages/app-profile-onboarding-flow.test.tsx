@@ -29,9 +29,10 @@ test("three steps over the server's five screens: ① = 1, ② = 2 + 3, ③ = 4 
   assert.deepEqual(["profile", "goals", "persona", "intro", "import", "welcome", "home"].map(migrateOnboardingView), ["basics", "goals", "goals", "intro", "intro", "basics", "basics"]);
 });
 
-test("missing items: the industry detail only counts once an industry is chosen; intro reasons are exclusive", () => {
-  assert.deepEqual(missingBasics({ birthValid: true, industryValid: false, name: " ", primaryIndustryId: "", contacts: {} }), ["name", "industry", "contact"]);
-  assert.deepEqual(missingBasics({ birthValid: false, industryValid: false, name: "a", primaryIndustryId: "other", contacts: { lineId: "a-line" } }), ["birthDate", "industryDetail"]);
+test("missing items: onboarding asks the matching fields instead of the industry (the repair page still asks both industry items); intro reasons are exclusive", () => {
+  // 2026-11-28：引导第①步不再问「行业」「行业详细」，改问匹配资料；「客户在哪些行业」选填，不算缺项。
+  assert.deepEqual(missingBasics({ birthValid: true, industryValid: false, name: " ", primaryIndustryId: "", contacts: {}, match: ["identity", "business", "sellsTo", "customers"] }), ["name", "match:identity", "match:business", "match:sellsTo", "contact"]);
+  assert.deepEqual(missingBasics({ birthValid: false, industryValid: false, name: "a", primaryIndustryId: "", contacts: { lineId: "a-line" } }), ["birthDate"], "no industry is asked on this step");
   const basic = { birthValid: true, industryValid: true, name: "a", primaryIndustryId: "other" };
   for (const contacts of [{ lineId: "a-line" }, { wechatId: "a-wechat" }, { email: "a@example.com" }, { phone: "+81 90 1234 5678" }]) {
     assert.deepEqual(missingBasics({ ...basic, contacts }), []);
@@ -153,6 +154,7 @@ function stubProfileApi(t: { mock: { method: (target: object, name: string, impl
   const puts: Record<string, unknown>[] = [];
   const commands: Record<string, unknown>[] = [];
   const inferences: Record<string, unknown>[] = [];
+  const matchInferences: Record<string, unknown>[] = [];
   const seeks: Record<string, unknown>[] = [];
   let progressReads = 0;
   let profile: Record<string, unknown> = { displayName: "张三", handles: { wechatId: "zhang" }, relationshipGoal, offering: [], seeking: [], topics: [], bio: "", headline: "", updatedAt: "2026-09-28T00:00:00.000Z", ...extra };
@@ -191,14 +193,18 @@ function stubProfileApi(t: { mock: { method: (target: object, name: string, impl
       return Response.json({ success: true, data: { profile, mutationId, onboarding: { status: profile.secondaryIndustryId || extra.assumeComplete !== false ? "complete" : "incomplete", missingFields: [], policyVersion: 2 } } });
     }
     if (url === "/api/profile/seek-suggestions") { seeks.push(JSON.parse(String(init?.body))); return Response.json({ success: true, data: { suggestions: ["投资人"] } }); }
+    if (url === "/api/profile/match-fields-inference") { matchInferences.push(JSON.parse(String(init?.body))); return extra.matchInference ? Response.json({ success: true, data: extra.matchInference }) : Response.json({ success: false }, { status: 500 }); }
     if (url === "/api/profile/autofill-inference") { inferences.push(JSON.parse(String(init?.body))); return extra.inference ? Response.json({ success: true, data: extra.inference }) : Response.json({ success: false }, { status: 500 }); }
     if (url === "/api/contact-drafts/business-card/scan") return extra.card ? Response.json({ success: true, data: extra.card }) : Response.json({ success: false, error: { code: "X", message: "server words" } }, { status: 503 });
     if (url === "/api/profile/intro-draft" && !introFailureMessage) return Response.json({ success: true, data: { bio: "写好的介绍。", headline: "一句话" } });
     if (url === "/api/profile/intro-draft" && introFailureMessage) return Response.json({ success: false, error: { code: introFailureCode, message: introFailureMessage } }, { status: 503 });
     return Response.json({ success: false }, { status: 404 });
   });
-  return { puts, commands, inferences, seeks, progressReads: () => progressReads, progress: () => flow, saved: () => String(profile.relationshipGoal) };
+  return { puts, commands, inferences, matchInferences, seeks, progressReads: () => progressReads, progress: () => flow, saved: () => String(profile.relationshipGoal) };
 }
+
+/** 匹配资料已经填好（学生只问身份这一项）：第①步其余项齐了就能往下走。 */
+const STUDENT = { matchFields: { identity: "student", sources: { identity: "confirmed" } } };
 
 async function mountFlow(actorKey: string, next = "/app/home") {
   let root!: ReactTestRenderer;
@@ -255,6 +261,7 @@ test("onboarding goal choices and sentence read back after reload without a loca
   const store = new Map<string, string>();
   stubWindow(t, store);
   const api = stubProfileApi(t, "", {
+    ...STUDENT,
     birthDate: "1990-01-02",
     primaryIndustryId: "technology_internet",
     secondaryIndustryId: "technology_internet.enterprise_software",
@@ -402,24 +409,27 @@ test("次へ is never disabled: missing items are named, marked for screen reade
   const root = await mountFlow("u-missing");
   assert.ok(!nextButton(root).props.disabled);
   await click(root, nextButton(root));
-  assert.deepEqual(alerts(root), ["还差 2 项：姓名、行业"]);
+  assert.deepEqual(alerts(root), ["还差 4 项：姓名、身份、公司做什么、卖给谁"]);
   assert.equal(field(root, "onb-name")!.props["aria-invalid"], true);
   assert.equal(field(root, "onb-name")!.props["aria-describedby"], "onb-name-msg");
   assert.equal(textOf(field(root, "onb-name-msg")!), "请填写姓名");
-  assert.equal(field(root, "onb-industry")!.props["aria-invalid"], true);
+  const identity = () => root.root.findAll(node => node.props["data-match-field"] === "onb-mf-identity")[0]!;
+  assert.equal(identity().props["aria-invalid"], true);
+  assert.match(output(root), /选一个身份/);
   assert.equal(api.puts.length, 0, "nothing is saved while something is missing");
   await act(async () => { field(root, "onb-name")!.props.onChange({ target: { value: "张三" } }); });
-  assert.deepEqual(alerts(root), ["还差 1 项：行业"]);
-  await act(async () => { field(root, "onb-industry")!.props.onChange({ target: { value: "technology_internet" } }); });
-  assert.deepEqual(alerts(root), ["还差 1 项：细分行业"]);
-  await act(async () => { field(root, "onb-industry-detail")!.props.onChange({ target: { value: "technology_internet.ai_data" } }); });
-  assert.deepEqual(alerts(root), []);
+  assert.deepEqual(alerts(root), ["还差 3 项：身份、公司做什么、卖给谁"]);
+  await click(root, button(root, "企业里负责业务的人"));
+  await click(root, button(root, "企业"));
+  assert.deepEqual(alerts(root), ["还差 1 项：公司做什么"], "the customers' industries are optional");
+  await click(root, button(root, "学生或求职"));
+  assert.deepEqual(alerts(root), [], "a student is only asked who they are");
   act(() => root.unmount());
 });
 
 test("a completed basic profile still needs one contact method before continuing", async (t) => {
   stubWindow(t, new Map());
-  const api = stubProfileApi(t, "", { displayName: "张三", primaryIndustryId: "other", secondaryIndustryId: "other.other", handles: {} });
+  const api = stubProfileApi(t, "", { ...STUDENT, displayName: "张三", primaryIndustryId: "other", secondaryIndustryId: "other.other", handles: {} });
   const root = await mountFlow("u-contact");
   await click(root, nextButton(root));
   assert.equal(api.puts.length, 0);
@@ -435,7 +445,7 @@ test("a completed basic profile still needs one contact method before continuing
 
 test("contact: an email in the wrong format marks only that field and says so; the group opens by itself when email or phone has a value", async (t) => {
   stubWindow(t, new Map());
-  const api = stubProfileApi(t, "", { displayName: "张三", primaryIndustryId: "other", secondaryIndustryId: "other.other", handles: { email: "zhang@example" } });
+  const api = stubProfileApi(t, "", { ...STUDENT, displayName: "张三", primaryIndustryId: "other", secondaryIndustryId: "other.other", handles: { email: "zhang@example" } });
   const root = await mountFlow("u-contact-format");
   assert.ok(field(root, "onb-email"), "a stored email opens the email / phone pair");
   await click(root, nextButton(root));
@@ -446,9 +456,10 @@ test("contact: an email in the wrong format marks only that field and says so; t
   act(() => root.unmount());
 });
 
-test("scan: printed items are 来自名片, the industry is AI 推断, a user edit drops the mark, and handles merge instead of replacing", async (t) => {
+test("scan: printed items are 来自名片, the level is AI 推断, matching fields are 推断 with their basis, a user edit drops the mark, and handles merge instead of replacing", async (t) => {
   stubWindow(t, new Map());
-  const api = stubProfileApi(t, "", { ...BLANK, card: CARD, inference: INFERENCE });
+  const matchInference = { status: "inferred", fields: { identity: "founder", businessCategoryIds: ["saas_business"], sellsTo: null, customerIndustryIds: [], investStages: [], evidence: { identity: "代表取締役 CEO", businessCategoryIds: "株式会社ミナトリンク" } } };
+  const api = stubProfileApi(t, "", { ...BLANK, card: CARD, inference: INFERENCE, matchInference });
   const root = await mountFlow("u-scan");
   await scanCard(root);
   assert.equal(field(root, "onb-name")!.props.value, "佐藤 健一");
@@ -456,20 +467,29 @@ test("scan: printed items are 来自名片, the industry is AI 推断, a user ed
   assert.match(output(root), /名片读到 6 项，AI 推断 3 项/);
   const count = (text: string) => root.root.findAll(node => typeof node.type === "string" && node.children.length === 1 && node.children[0] === text).length;
   assert.equal(count("来自名片"), 6);
-  assert.equal(count("AI 推断"), 3);
+  assert.equal(count("AI 推断"), 1, "the card's industry is no longer filled in: the business category brings it");
+  assert.equal(count("推断"), 2, "identity and business are inferred");
+  assert.match(output(root), /依据：「代表取締役 CEO」/);
   assert.deepEqual([field(root, "onb-seniority")!.props.value, field(root, "onb-place")!.props.value], ["c_level", "日本 · 东京"]);
   await act(async () => { field(root, "onb-company")!.props.onChange({ target: { value: "ミナトリンク" } }); });
   assert.equal(count("来自名片"), 5);
   await act(async () => { field(root, "onb-seniority")!.props.onChange({ target: { value: "founder" } }); });
-  assert.equal(count("AI 推断"), 2, "changing the level drops its mark");
-  assert.deepEqual(api.inferences[0], { displayName: "佐藤 健一", language: "zh", organization: "株式会社ミナトリンク", primaryIndustryId: "technology_internet", role: "代表取締役 CEO", secondaryIndustryId: "technology_internet.enterprise_software" });
+  assert.equal(count("AI 推断"), 0, "changing the level drops its mark");
+  assert.deepEqual(api.inferences[0], { displayName: "佐藤 健一", language: "zh", organization: "株式会社ミナトリンク", role: "代表取締役 CEO" });
+  assert.deepEqual(api.matchInferences, [{ organization: "株式会社ミナトリンク", role: "代表取締役 CEO" }]);
   assert.equal(api.puts.length, 0, "a scan only fills the form");
+  await click(root, nextButton(root));
+  assert.deepEqual(alerts(root), ["还差 1 项：卖给谁"], "what the card cannot tell stays empty");
+  await click(root, button(root, "企业"));
+  await click(root, button(root, "创业者或经营者"));
+  assert.equal(count("推断"), 1, "picking a value drops its mark");
   await click(root, nextButton(root));
   const saved = api.puts[0]!;
   assert.deepEqual(saved.handles, { email: "sato@minatolink.example", phone: "03-5555-0142", wechatId: "keep-me" });
   assert.equal(saved.seniorityLevel, "founder");
   assert.match(String(saved.homeMarket), /东京/);
-  assert.equal(saved.secondaryIndustryId, "technology_internet.enterprise_software");
+  assert.ok(!("secondaryIndustryId" in saved), "the server takes the industry from the main business");
+  assert.deepEqual(saved.matchFields, { identity: "founder", businessCategoryIds: ["saas_business"], sellsTo: "business", customerIndustryIds: [] });
   assert.deepEqual(api.commands.map(command => [command.action, command.screen, command.contactMethodsConfirmed]), [["initialize", undefined, undefined], ["confirm", 1, true]]);
   // ② carries the AI's picks, marked until the person changes that group.
   assert.equal(root.root.findAll(node => node.props["data-onboarding-view"] === "goals").length, 1);
@@ -483,7 +503,7 @@ test("scan: printed items are 来自名片, the industry is AI 推断, a user ed
 
 test("level and place are optional: empty ones never block 下一步 and are saved as cleared", async (t) => {
   stubWindow(t, new Map());
-  const api = stubProfileApi(t, "", { ...BLANK, displayName: "张三", homeMarket: "大阪", primaryIndustryId: "other", secondaryIndustryId: "other.other", seniorityLevel: "manager" });
+  const api = stubProfileApi(t, "", { ...BLANK, ...STUDENT, displayName: "张三", homeMarket: "大阪", primaryIndustryId: "other", secondaryIndustryId: "other.other", seniorityLevel: "manager" });
   const root = await mountFlow("u-optional");
   assert.deepEqual([field(root, "onb-seniority")!.props.value, field(root, "onb-place")!.props.value], ["manager", "大阪"]);
   await act(async () => { field(root, "onb-seniority")!.props.onChange({ target: { value: "" } }); });
@@ -505,12 +525,13 @@ test("scan failure keeps the form usable and never shows the server's words", as
   act(() => root.unmount());
 });
 
-test("without a scan the company is asked about once on 下一步, and the industry the person picked stays", async (t) => {
+test("without a scan the company is asked about once on 下一步; the step saves the matching fields, not an industry", async (t) => {
   stubWindow(t, new Map());
-  const api = stubProfileApi(t, "", { ...BLANK, displayName: "张三", inference: { ...INFERENCE, primaryIndustryId: "finance_investment", secondaryIndustryId: "finance_investment.banking" }, organization: "港联", primaryIndustryId: "other", secondaryIndustryId: "other.other" });
+  const api = stubProfileApi(t, "", { ...BLANK, ...STUDENT, displayName: "张三", inference: { ...INFERENCE, primaryIndustryId: "finance_investment", secondaryIndustryId: "finance_investment.banking" }, organization: "港联", primaryIndustryId: "other", secondaryIndustryId: "other.other" });
   const root = await mountFlow("u-late");
   await click(root, nextButton(root));
-  assert.equal(api.puts[0]!.secondaryIndustryId, "other.other");
+  assert.ok(!("secondaryIndustryId" in api.puts[0]!));
+  assert.deepEqual(api.puts[0]!.matchFields, { identity: "student" });
   assert.equal(api.inferences.length, 1, "without a scan the company is enough to ask once");
   act(() => root.unmount());
 });
@@ -561,8 +582,7 @@ test("a finished flow whose required fields went missing stays on step 1 and lea
   const root = await mountFlow("u-finished");
   assert.equal(root.root.findAll(node => node.props["data-onboarding-view"] === "basics").length, 1);
   assert.deepEqual(assignments, []);
-  await act(async () => { field(root, "onb-industry")!.props.onChange({ target: { value: "other" } }); });
-  await act(async () => { field(root, "onb-industry-detail")!.props.onChange({ target: { value: "other.other" } }); });
+  await click(root, button(root, "学生或求职"));
   await click(root, nextButton(root));
   assert.equal(api.puts.length, 1);
   assert.deepEqual(assignments, ["/app/home"]);
