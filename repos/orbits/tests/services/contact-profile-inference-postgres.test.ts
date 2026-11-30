@@ -53,8 +53,8 @@ function providerStub(): Stub {
     const insights = user.contacts.map((contact) => ({
       contactId: contact.id,
       evidence: [],
-      goalRelation: { en: `${String(contact.name)} can open channel doors.`, zh: `${String(contact.name)} 能帮你打开渠道。` },
-      nextStep: { en: `Invite ${String(contact.name)} for coffee.`, zh: `约 ${String(contact.name)} 喝咖啡。` },
+      goalRelation: { en: `${String(contact.name)} can open channel doors.`, ja: `${String(contact.name)}さんは販路を開けます。`, zh: `${String(contact.name)} 能帮你打开渠道。` },
+      nextStep: { en: `Invite ${String(contact.name)} for coffee.`, ja: `${String(contact.name)}さんをお茶に誘いましょう。`, zh: `约 ${String(contact.name)} 喝咖啡。` },
       profile: {
         offering: [
           ...(contact.title ? [{ basis: "title", text: { en: "Japan channel building", zh: "日本渠道开拓" } }] : []),

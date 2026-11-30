@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import type { PlanService } from "../../../../../features/plans/contract";
 import type { PlanMatchCandidatesView, PlanMatchingService } from "../../../../../features/plans/matching-service";
+import { insightTextLanguage, type InsightTextLanguage } from "../../../../../features/contacts/insights/text-language";
 import { readContactValueInsights } from "../../../../../features/contacts/insights/value-lines";
 import { getConfiguredPlanMatchingRuntime } from "../../../../../features/plans/matching-runtime";
 import { resolvePlanService } from "../../../../../features/plans/service-factory";
@@ -65,8 +66,9 @@ function optionalId(value: unknown, field: string): string | null {
 
 type ItemContext = { params: Promise<{ itemId: string }> };
 
-function valueLanguage(value: unknown): "zh" | "en" {
-  return value === "zh" ? "zh" : "en";
+/** 一句话的语言：zh／ja／en（ja 旧行没有日文时由读取方回落 en）。 */
+function valueLanguage(value: unknown): InsightTextLanguage {
+  return insightTextLanguage(value);
 }
 
 export function createPlanCandidateRouteHandlers(dependencies: PlanCandidateRouteDependencies = {}) {
@@ -79,7 +81,7 @@ export function createPlanCandidateRouteHandlers(dependencies: PlanCandidateRout
    * W0061：给本次返回的候选（≤20 位联系人）批量附上一句话（一次洞察窄读 + 一次依据解析）。
    * 读失败只是不附，候选列表照常返回。
    */
-  async function withValues<T extends PlanMatchCandidatesView>(actorId: string, view: T, language: "zh" | "en"): Promise<T> {
+  async function withValues<T extends PlanMatchCandidatesView>(actorId: string, view: T, language: InsightTextLanguage): Promise<T> {
     const contactIds = [...new Set(view.candidates.map((candidate) => candidate.contactId))];
     if (!contactIds.length) return view;
     const values = await readValues({ actorId, contactIds, language }).catch(() => null);

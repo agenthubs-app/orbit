@@ -7,6 +7,8 @@
  * - 拒绝空洞套话（服务端黑名单，归一后整条等于或只由黑名单词组成即拒）、与公司名／职位原文相同的条目、带 id／别名的条目；
  * - 推不出来就是空数组（正确结果）。
  * 写入联系人时值取用户目标文字的语言（含 CJK 即 zh，否则 en），中英原文另存在来源记录 `bilingual`（W58-3）。
+ * 2026-12-01：模型同时给日文 `ja`（可选；提示词要求 ≤20 字，服务端放宽到 30）。ja 不合格（超长、套话、带 id）只去掉 ja，
+ * 不丢整条（推测写回仍只用 zh／en）。
  */
 import type { ContactInsightText } from "../../../shared/contract/contact-insight";
 import { snapshotTextLeaksIds } from "../../network-analysis/snapshot-validator";
@@ -15,7 +17,7 @@ import type { EnrichedValue, ProfileListEnrichmentField } from "../enrichment/ap
 export const PROFILE_INFERENCE_FIELDS: readonly ProfileListEnrichmentField[] = ["offering", "seeking", "topics"];
 export const PROFILE_INFERENCE_BASES = ["title", "company", "card_notes", "industry"] as const;
 export type ProfileInferenceBasis = (typeof PROFILE_INFERENCE_BASES)[number];
-export const PROFILE_INFERENCE_LIMITS = { itemsPerField: 3, zhChars: 20, enChars: 60, cardNotesChars: 200 } as const;
+export const PROFILE_INFERENCE_LIMITS = { itemsPerField: 3, zhChars: 20, enChars: 60, jaChars: 30, cardNotesChars: 200 } as const;
 
 export interface ProfileInferenceItem {
   text: ContactInsightText;
@@ -129,6 +131,8 @@ export function parseProfileInference(raw: unknown, source: ProfileInferenceSour
       const text = isRecord(entry.text) ? entry.text : null;
       const zh = cleanText(text?.zh);
       const en = cleanText(text?.en);
+      const rawJa = cleanText(text?.ja);
+      const ja = rawJa && Array.from(rawJa).length <= PROFILE_INFERENCE_LIMITS.jaChars && !isProfileBoilerplate(rawJa) && !snapshotTextLeaksIds(rawJa, ids) ? rawJa : "";
       const valid =
         basis !== null && PROFILE_INFERENCE_BASES.includes(basis) && available[basis] !== null &&
         zh.length > 0 && en.length > 0 &&
@@ -142,7 +146,7 @@ export function parseProfileInference(raw: unknown, source: ProfileInferenceSour
         continue;
       }
       seen.add(key);
-      profile[field].push({ basis: basis!, text: { en, zh } });
+      profile[field].push({ basis: basis!, text: ja ? { en, ja, zh } : { en, zh } });
     }
   }
   return { dropped, profile };
@@ -194,8 +198,9 @@ export function readStoredProfileInference(value: unknown): StoredProfileInferen
       if (!isRecord(entry) || !isRecord(entry.text)) continue;
       const zh = cleanText(entry.text.zh);
       const en = cleanText(entry.text.en);
+      const ja = cleanText(entry.text.ja);
       const basis = entry.basis as ProfileInferenceBasis;
-      if (zh && en && PROFILE_INFERENCE_BASES.includes(basis)) result[field].push({ basis, text: { en, zh } });
+      if (zh && en && PROFILE_INFERENCE_BASES.includes(basis)) result[field].push({ basis, text: ja ? { en, ja, zh } : { en, zh } });
     }
   }
   return result;

@@ -7,12 +7,14 @@
  * - 越权：联系人按本人归属读取，他人的 id 静默丢弃（不返回、不报错）。
  * - 状态（不额外读关系目标）：没有洞察行 → pending（生成中）；`blocked_no_goal` → no_goal；ready 但没有当前语言的
  *   文字按 pending 处理。
+ * - 2026-12-01（方案 A）：语言认 zh／en／ja；ja 旧行（还没补生成）回落 en 并带 `missingJa: true`，不出空。
  */
 import type { ContactInsightState } from "../../../shared/contract/contact-insight";
 import { resolveModuleMode } from "../../../shared/services/module-mode";
 import { createConfiguredTransactionalPostgresRuntime } from "../../../shared/storage/transactional-postgres";
 import { resolveInsightEvidenceLabels, type EvidenceSqlExecutor, type InsightEvidenceLabel } from "./evidence-labels";
 import { createPostgresContactInsightRepository, type ContactInsightValueLineRow } from "./repository";
+import type { InsightTextLanguage } from "./text-language";
 
 /**
  * 一句话的洞察部分（单语言）；三处共用（详情由已读到的洞察视图换算成同一形状）。
@@ -25,6 +27,8 @@ export interface ContactValueInsight {
   /** ready 洞察的下一步（只在首页请求时带，用作「为什么现在」的第二顺位）。 */
   nextStep?: string | null;
   evidence?: InsightEvidenceLabel[];
+  /** 请求 ja 但这条洞察还没有日文：文字是 en 回落，待补生成（只在为 true 时出现）。 */
+  missingJa?: boolean;
 }
 
 /** `GET /api/contacts/value-lines` 的一项：洞察部分 + 退化用的姓名与「公司 · 职位」。 */
@@ -63,7 +67,7 @@ function cleanIds(contactIds: readonly string[], max: number): string[] {
 
 /** 洞察 + 依据（两条只读语句）；不带联系人资料。候选接口用（候选自带姓名、公司职位）。 */
 export async function readContactValueInsights(
-  input: { actorId: string; contactIds: readonly string[]; language: "zh" | "en"; withNextStep?: boolean },
+  input: { actorId: string; contactIds: readonly string[]; language: InsightTextLanguage; withNextStep?: boolean },
   deps: ValueLineDeps | null = configuredDeps(),
   options: { onlyExisting?: boolean } = {},
 ): Promise<Map<string, ContactValueInsight>> {
@@ -88,6 +92,7 @@ export async function readContactValueInsights(
     result.set(id, {
       ...(evidence.length ? { evidence } : {}),
       ...(row.nextStep ? { nextStep: row.nextStep } : {}),
+      ...(row.missingJa ? { missingJa: true } : {}),
       relation: row.relation,
       state,
     });
@@ -113,7 +118,7 @@ function text(value: unknown): string {
  * 返回顺序与请求顺序一致。
  */
 export async function readContactValueLines(
-  input: { actorId: string; contactIds: readonly string[]; language: "zh" | "en" },
+  input: { actorId: string; contactIds: readonly string[]; language: InsightTextLanguage },
   deps: ValueLineDeps | null = configuredDeps(),
 ): Promise<ContactValueLineData[]> {
   const ids = cleanIds(input.contactIds, VALUE_LINES_MAX_IDS);
@@ -139,7 +144,7 @@ export async function readContactValueLines(
  * 按 actor 隔离：只返回本人有洞察行的 id，他人或还没有行的 id 不返回（客户端保持「生成中」）。
  */
 export async function readContactValueInsightLines(
-  input: { actorId: string; contactIds: readonly string[]; language: "zh" | "en" },
+  input: { actorId: string; contactIds: readonly string[]; language: InsightTextLanguage },
   deps: ValueLineDeps | null = configuredDeps(),
 ): Promise<ContactValueLineData[]> {
   const ids = cleanIds(input.contactIds, VALUE_LINES_MAX_IDS);

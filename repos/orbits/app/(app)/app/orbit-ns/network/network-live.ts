@@ -18,6 +18,7 @@ import { EMPTY_FILTERS, filterCount, industryOptionLabel, networkQuery, type Net
 import { bucketLabel, useAnalysisT, type AnalysisT } from "../../orbit-2026/network-analysis/analysis-labels";
 import { initials } from "../../orbit-2026/ui/Basics";
 import { lastTouch, monthlyAddedFromCounts, networkPoint, type LastTouchDate, type NetworkPointKind } from "../../../../../shared/compute/network-list-derivations";
+import { pickInsightText } from "../../../../../features/contacts/insights/text-language";
 import { NS_LIST_SEP, nsText, type NsText } from "../ns-text";
 import type { NsAvatarTone, NsNetworkPerson, NsNetworkVM, NsTagKind } from "./network-vm";
 
@@ -35,7 +36,7 @@ const GAP_TITLE: NsText = { ja: "プランとのギャップ", zh: "与计划的
 const FIELD_KEY = { role: "detailFieldRole", organization: "detailFieldCompany" } as const;
 
 function point(card: ContactCardDTO, link: ContactGoalRelatedLinkDTO | undefined, hasPlan: boolean, language: OrbitLanguage, t: NetworkT): { tag: NsText | null; kind: NsTagKind; memo: string } {
-  const insight = card.insightPreview ? (language === "en" ? card.insightPreview.en : card.insightPreview.zh) : "";
+  const insight = pickInsightText(card.insightPreview, language);
   const next = card.nextActionPreview.trim();
   const missing = (["role", "organization"] as const).filter((f) => !card[f].trim());
   const p = networkPoint({

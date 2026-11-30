@@ -37,7 +37,7 @@ const actor = (id: string | null) => async () => (id ? ({ id } as never) : null)
 
 test("SC-W0061-04: value-lines requires a session, caps ids at 20, maps lang and turns read failures into 503", async () => {
   const seen: { contactIds: readonly string[]; language: string }[] = [];
-  const readLines = async (input: { actorId: string; contactIds: readonly string[]; language: "zh" | "en" }) => {
+  const readLines = async (input: { actorId: string; contactIds: readonly string[]; language: "zh" | "en" | "ja" }) => {
     seen.push(input);
     return [];
   };
@@ -50,7 +50,13 @@ test("SC-W0061-04: value-lines requires a session, caps ids at 20, maps lang and
   assert.deepEqual(await empty.json(), success({ lines: [] }));
   await createContactValueLinesHandler({ readLines, resolveActor: actor(ALICE) })(new Request("https://orbit.test/api/contacts/value-lines?ids=a,b,a&lang=zh"));
   await createContactValueLinesHandler({ readLines, resolveActor: actor(ALICE) })(new Request("https://orbit.test/api/contacts/value-lines?ids=a&lang=ja"));
-  assert.deepEqual(seen, [{ actorId: ALICE, contactIds: ["a", "b"], language: "zh" }, { actorId: ALICE, contactIds: ["a"], language: "en" }]);
+  await createContactValueLinesHandler({ readLines, resolveActor: actor(ALICE) })(new Request("https://orbit.test/api/contacts/value-lines?ids=a&lang=ko"));
+  // 2026-12-01：lang=ja 原样传到读取层（读取层有 ja 给 ja、旧行回落 en）；其余未知语言按 en。
+  assert.deepEqual(seen, [
+    { actorId: ALICE, contactIds: ["a", "b"], language: "zh" },
+    { actorId: ALICE, contactIds: ["a"], language: "ja" },
+    { actorId: ALICE, contactIds: ["a"], language: "en" },
+  ]);
   const broken = await createContactValueLinesHandler({ readLines: async () => { throw new Error("db down"); }, resolveActor: actor(ALICE) })(new Request("https://orbit.test/api/contacts/value-lines?ids=a"));
   assert.equal(broken.status, 503);
   assert.deepEqual(parseValueLineIds(" a , ,b"), ["a", "b"]);
@@ -221,6 +227,11 @@ test("SC-W0061-04: value lines read only the actor's contacts, resolve evidence,
     assert.ok(["c-pending", "c-none", "c-nogoal", "c-failed"].every((id) => byId.get(id)!.relation === undefined && byId.get(id)!.evidence === undefined));
     const english = await readContactValueLines({ actorId: ALICE, contactIds: ["c-card"], language: "en" }, deps);
     assert.equal(english[0]!.relation, EN_RELATION);
+    assert.equal(english[0]!.missingJa, undefined);
+    // 2026-12-01：旧行没有 ja → 日文界面回落 en，并标 missingJa（待补生成）；不出空。
+    const jaFallback = await readContactValueLines({ actorId: ALICE, contactIds: ["c-card"], language: "ja" }, deps);
+    assert.deepEqual([jaFallback[0]!.relation, jaFallback[0]!.nextStep, jaFallback[0]!.missingJa], [EN_RELATION, EN_NEXT, true]);
+    assert.equal((await readContactValueLines({ actorId: ALICE, contactIds: ["c-card"], language: "zh" }, deps))[0]!.missingJa, undefined);
     // 他人联系人：bob 自己读得到，alice 读不到。
     assert.equal((await readContactValueLines({ actorId: BOB, contactIds: ["c-bob", "c-card"], language: "zh" }, deps)).map((line) => line.contactId).join(), "c-bob");
     // 候选卡重取（只读洞察）：只返回本人有洞察行的 id；他人与还没有行的 id 不返回，也不带姓名。
@@ -228,6 +239,20 @@ test("SC-W0061-04: value lines read only the actor's contacts, resolve evidence,
     assert.deepEqual(insightOnly.map((line) => [line.contactId, line.state, line.name]), [["c-card", "ready", undefined], ["c-pending", "pending", undefined]]);
 
     assert.equal(await insightSnapshot(pool), before, "reading never writes or marks contact_insights dirty");
+    // 有 ja 的行：日文界面直接取 ja，不带 missingJa；候选卡重取同一口径。
+    await pool.query(
+      `update contact_insights set goal_relation = goal_relation || '{"ja":"恵子さんは日本の販路を持つ投資先を紹介できます。"}'::jsonb,
+         next_step = next_step || '{"ja":"来週お茶に誘い、投資先を1社紹介してもらいましょう。"}'::jsonb
+       where actor_id = $1 and contact_id = 'c-card'`,
+      [ALICE],
+    );
+    const japanese = await readContactValueLines({ actorId: ALICE, contactIds: ["c-card", "c-manual"], language: "ja" }, deps);
+    assert.deepEqual(japanese.map((line) => [line.relation, line.nextStep, line.missingJa ?? false]), [
+      ["恵子さんは日本の販路を持つ投資先を紹介できます。", "来週お茶に誘い、投資先を1社紹介してもらいましょう。", false],
+      [EN_RELATION, EN_NEXT, true],
+    ]);
+    const jaInsightOnly = await readContactValueInsightLines({ actorId: ALICE, contactIds: ["c-card", "c-pending"], language: "ja" }, deps);
+    assert.deepEqual(jaInsightOnly.map((line) => [line.contactId, line.relation ?? null, line.missingJa ?? false]), [["c-card", "恵子さんは日本の販路を持つ投資先を紹介できます。", false], ["c-pending", null, false]]);
     assert.deepEqual(providerCalls, [], "0 provider calls");
   });
 });

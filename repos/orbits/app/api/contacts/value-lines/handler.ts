@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { insightTextLanguage } from "../../../../features/contacts/insights/text-language";
 import { readContactValueInsightLines, readContactValueLines, VALUE_LINES_MAX_IDS } from "../../../../features/contacts/insights/value-lines";
 import { failure, runtimeBoundaryHeaders, success } from "../../../../shared/api/envelope";
 import { resolveFeatureMode } from "../../../../shared/config/feature-mode";
@@ -11,7 +12,7 @@ import { authenticatedApiActorRequiredResponse, resolveAuthenticatedApiActor, ty
  * 「TA 能帮你」一句话（本人范围、只读、0 次模型调用）。
  *
  * - ids 逗号分隔、去重，最多 20 个；他人或不存在的 id 静默丢弃（不返回）。
- * - lang 取 zh／en（其余按 en），只返回这一种语言的文字（D39 窄读）。
+ * - lang 取 zh／en／ja（其余按 en），只返回这一种语言的文字（D39 窄读）；ja 旧行没有日文时回落 en 并标 `missingJa`。
  * - `fields=insight`（候选卡重取）：不读联系人资料，只返回本人有洞察行的 id。
  * - 不 import 生成器、执行器、配额（`tests/architecture/contact-value-line-read-paths.test.ts`）。
  */
@@ -42,7 +43,7 @@ export function createContactValueLinesHandler(dependencies: ContactValueLinesDe
     if (ids === null) {
       return NextResponse.json(failure(new AppError("VALIDATION_ERROR", `ids must list at most ${VALUE_LINES_MAX_IDS} contact ids.`)), { headers, status: 400 });
     }
-    const language = params.get("lang") === "zh" ? "zh" : "en";
+    const language = insightTextLanguage(params.get("lang"));
     if (!ids.length) return NextResponse.json(success({ lines: [] }), { headers });
     try {
       const read = params.get("fields") === "insight" ? readInsightLines : readLines;

@@ -20,6 +20,7 @@ import { networkApi } from "../../orbit-2026/network/network-api";
 import { analysisListHref, bucketLabel, industryName, monthLabel, tokyoMonthDay, useAnalysisT, type AnalysisT } from "../../orbit-2026/network-analysis/analysis-labels";
 import { initials } from "../../orbit-2026/ui/Basics";
 import { NS_EMPTY_FILTERS, nsNetworkQuery, type NsNetworkFilters, type NsNetworkTab } from "../network/network-live";
+import { pickInsightText } from "../../../../../features/contacts/insights/text-language";
 import { nsText, type NsMsg, type NsText } from "../ns-text";
 import { AX } from "./analysis-copy";
 import type { NsAnalysisBar, NsAnalysisOppCard, NsAnalysisPaging, NsAnalysisPerson, NsAnalysisTrend, NsAnalysisVM, NsTierKey } from "./analysis-vm";
@@ -123,7 +124,7 @@ async function readContacts(qs: string): Promise<{ items: ContactCardDTO[]; next
   return r.ok ? { items: r.data.items, next: r.data.nextCursor } : null;
 }
 
-const pickLine = (preview: { zh: string; en: string } | undefined, language: OrbitLanguage) => (preview ? (language === "zh" ? preview.zh : preview.en) : "");
+const pickLine = (preview: { zh: string; en: string; ja?: string } | undefined, language: OrbitLanguage) => pickInsightText(preview, language);
 
 function insightPerson(card: ContactCardDTO, language: OrbitLanguage): NsAnalysisPerson {
   const next = card.nextActionPreview?.trim() ? localizeNextActionText(card.nextActionPreview.trim(), language) : "";

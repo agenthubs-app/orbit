@@ -19,6 +19,7 @@ import {
 } from "../../../../../features/contacts/insights/evidence-labels";
 import type { RelationshipTimelineItem } from "../../../../../shared/contract/relationship-timeline";
 import type { ContactValueInsight } from "../../../../../features/contacts/insights/value-lines";
+import { pickInsightText } from "../../../../../features/contacts/insights/text-language";
 
 type Copy = { ja: string; en: string; zh: string };
 
@@ -34,7 +35,7 @@ export function contactNextStep(input: {
 }): string | null {
   const insight = input.insight;
   if (insight && insight.state === "ready" && insight.nextStep) {
-    const text = (input.language === "zh" ? insight.nextStep.zh : insight.nextStep.en).trim();
+    const text = pickInsightText(insight.nextStep, input.language).trim();
     if (text) return text;
   }
   const fallback = input.nextAction?.text?.trim() ?? "";

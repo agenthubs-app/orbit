@@ -82,7 +82,9 @@ function json(value: unknown): unknown {
 function textPair(value: unknown): ContactInsightText | null {
   const parsed = json(value) as Record<string, unknown> | null;
   if (!parsed || typeof parsed !== "object") return null;
-  return typeof parsed.zh === "string" && typeof parsed.en === "string" ? { en: parsed.en, zh: parsed.zh } : null;
+  if (typeof parsed.zh !== "string" || typeof parsed.en !== "string") return null;
+  // 2026-12-01：ja 可选（之前生成的旧行没有）。
+  return typeof parsed.ja === "string" && parsed.ja.trim() ? { en: parsed.en, ja: parsed.ja, zh: parsed.zh } : { en: parsed.en, zh: parsed.zh };
 }
 
 function evidenceList(value: unknown): ContactInsightEvidence[] {
@@ -344,12 +346,14 @@ export interface ContactInsightValueLineRow {
   relation: string | null;
   nextStep: string | null;
   evidence: ContactInsightEvidence[];
+  /** 2026-12-01：请求 ja 但这行还没有 ja（旧行），文字回落成 en；待补生成。 */
+  missingJa?: boolean;
 }
 
 export interface ContactInsightRepository {
   /** 只读：本人这些联系人的洞察行（他人的 id 读不到）。 */
   readRows(actorId: string, contactIds: readonly string[]): Promise<Map<string, ContactInsightRow>>;
-  /** 只读（列表用，D39 窄读）：「和你目标的关系」中英各取前 61 字（调用方截到 60 + 省略号）。 */
+  /** 只读（列表用，D39 窄读）：「和你目标的关系」中英（有 ja 时连同 ja）各取前 61 字（调用方截到 60 + 省略号）。 */
   readPreviews(actorId: string, contactIds: readonly string[]): Promise<Map<string, ContactInsightText>>;
   /** 只读（待唤醒用，D39 窄读）：状态与下一步。 */
   readNextSteps(actorId: string, contactIds: readonly string[]): Promise<Map<string, { status: ContactInsightRowStatus; nextStep: ContactInsightText | null }>>;
@@ -360,7 +364,7 @@ export interface ContactInsightRepository {
   readValueLines(
     actorId: string,
     contactIds: readonly string[],
-    options: { language: "zh" | "en"; withNextStep: boolean },
+    options: { language: "zh" | "en" | "ja"; withNextStep: boolean },
   ): Promise<Map<string, ContactInsightValueLineRow>>;
   /** 进程中途退出（租约过期）的 started 行标 failed（W0057：纳入同一重试排期）。 */
   sweepInterrupted(now: Date): Promise<number>;
@@ -476,12 +480,16 @@ export function createPostgresContactInsightRepository(input: { client: InsightS
       if (!actorId.trim() || !ids.length) return result;
       try {
         const rows = await client.query<Row>(
-          `/* contact-insights:read-previews */ select contact_id, left(goal_relation->>'zh', 61) as zh, left(goal_relation->>'en', 61) as en
+          `/* contact-insights:read-previews */ select contact_id, left(goal_relation->>'zh', 61) as zh, left(goal_relation->>'en', 61) as en,
+             left(goal_relation->>'ja', 61) as ja
            from contact_insights where workspace_id = $1 and actor_id = $2 and contact_id = any($3::text[]) and goal_relation is not null`,
           [workspaceId, actorId, ids],
         );
         for (const row of rows.rows) {
-          if (typeof row.zh === "string" && typeof row.en === "string" && row.zh && row.en) result.set(String(row.contact_id), { en: row.en, zh: row.zh });
+          if (typeof row.zh === "string" && typeof row.en === "string" && row.zh && row.en) {
+            const ja = typeof row.ja === "string" && row.ja.trim() ? row.ja : null;
+            result.set(String(row.contact_id), ja ? { en: row.en, ja, zh: row.zh } : { en: row.en, zh: row.zh });
+          }
         }
       } catch (error) {
         if (!isUndefinedTable(error)) throw error;
@@ -508,14 +516,16 @@ export function createPostgresContactInsightRepository(input: { client: InsightS
       const ids = [...new Set(contactIds.filter((id) => typeof id === "string" && id.length > 0 && id.length <= 512))].slice(0, 50);
       const result = new Map<string, ContactInsightValueLineRow>();
       if (!actorId.trim() || !ids.length) return result;
-      const lang = language === "en" ? "en" : "zh";
+      const lang = language === "en" ? "en" : language === "ja" ? "ja" : "zh";
       try {
         // D39 窄读：回传请求中的位置序号（不回传联系人 id）；只有 ready 行才带文字与依据；依据只留可解析的三种来源，
         // 压成按行拼接的紧凑形式：`c`（本人这位联系人的建立记录）、`m~{memo 后缀}`／`m{完整 id}`、`p{计划条目 id}`。
+        // 2026-12-01：请求语言的文字缺失（ja 旧行）回落 en，并回传 missing_ja 标记（只在请求 ja 时可能为 true）。
         const rows = await client.query<Row>(
           `/* contact-insights:read-value-lines */ select u.ord, i.status,
-             case when i.status = 'ready' then i.goal_relation->>$4 end as relation,
-             ${withNextStep ? "case when i.status = 'ready' then i.next_step->>$4 end" : "null::text"} as next_step,
+             case when i.status = 'ready' then coalesce(nullif(btrim(i.goal_relation->>$4::text), ''), i.goal_relation->>'en') end as relation,
+             ${withNextStep ? "case when i.status = 'ready' then coalesce(nullif(btrim(i.next_step->>$4::text), ''), i.next_step->>'en') end" : "null::text"} as next_step,
+             case when i.status = 'ready' and $4::text = 'ja' and nullif(btrim(i.goal_relation->>'ja'), '') is null then true end as missing_ja,
              case when i.status = 'ready' then (select string_agg(case e.value->>'source'
                  when 'capture' then case when e.value->>'id' = 'capture:' || i.contact_id then 'c' end
                  when 'memo' then 'm' || regexp_replace(e.value->>'id', '^memo:note:live-contact-detail-update:', '~')
@@ -533,6 +543,7 @@ export function createPostgresContactInsightRepository(input: { client: InsightS
             nextStep: typeof row.next_step === "string" && row.next_step.trim() ? row.next_step : null,
             relation: typeof row.relation === "string" && row.relation.trim() ? row.relation : null,
             status: row.status as ContactInsightRowStatus,
+            ...(row.missing_ja === true ? { missingJa: true } : {}),
           });
         }
       } catch (error) {

@@ -7,6 +7,7 @@ import test from "node:test";
 
 import {
   buildInsightPromptInput,
+  CONTACT_INSIGHT_SYSTEM_PROMPT,
   createConfiguredContactInsightGenerator,
   createDeepseekContactInsightGenerator,
   createMockContactInsightGenerator,
@@ -18,6 +19,7 @@ import { CONTACT_INSIGHT_RELEVANCE_WEIGHTS, contactInsightRelevance, type Contac
 import { contactInsightSourceVersion, type ContactInsightVersionInput } from "../../features/contacts/insights/source-version";
 import { contactInsightPreview, contactInsightView } from "../../features/contacts/insights/view";
 import { contactInsightGoalHash, type ContactInsightRow } from "../../features/contacts/insights/repository";
+import { insightTextLanguage, pickInsightText } from "../../features/contacts/insights/text-language";
 
 const INPUT: InsightGenerationInput = {
   contacts: [
@@ -60,7 +62,7 @@ test("DeepSeek generator: one HTTP per batch, json_object, aliases restored, usa
     apiKey: "k",
     fetchImplementation: (async (_url: string, init: RequestInit) => {
       bodies.push(JSON.parse(String(init.body)));
-      return okResponse({ insights: [{ contactId: "C1", evidence: ["R1", "N1"], goalRelation: { en: "Tanaka runs BD.", zh: "田中负责 BD。" }, nextStep: { en: "Ask for an intro.", zh: "请他引荐。" } }] });
+      return okResponse({ insights: [{ contactId: "C1", evidence: ["R1", "N1"], goalRelation: { en: "Tanaka runs BD.", ja: "田中さんはBDを担当しています。", zh: "田中负责 BD。" }, nextStep: { en: "Ask for an intro.", ja: "紹介をお願いしましょう。", zh: "请他引荐。" } }] });
     }) as typeof fetch,
   });
   const result = await generator.generate(INPUT);
@@ -78,10 +80,10 @@ test("output validation: foreign contacts and evidence not belonging to that con
   const content = JSON.stringify({
     insights: [
       // 依据里夹带佐藤的记录、未知 id：丢弃；本人记录与已关联需求保留。
-      { contactId: "contact:tanaka", evidence: ["memo:note:live-contact-detail-update:aaa", "encounter:enc-1", "item:need-1", "R9"], goalRelation: { en: "Tanaka can open channels.", zh: "田中能打开渠道。" }, nextStep: { en: "Coffee next week.", zh: "下周喝咖啡。" } },
+      { contactId: "contact:tanaka", evidence: ["memo:note:live-contact-detail-update:aaa", "encounter:enc-1", "item:need-1", "R9"], goalRelation: { en: "Tanaka can open channels.", ja: "田中さんは販路を開けます。", zh: "田中能打开渠道。" }, nextStep: { en: "Coffee next week.", ja: "来週お茶に誘いましょう。", zh: "下周喝咖啡。" } },
       // 佐藤引用需求（他没关联）：丢弃该依据；文字带别名：整条丢弃。
-      { contactId: "contact:sato", evidence: ["item:need-1"], goalRelation: { en: "See C1 for details.", zh: "见 C1。" }, nextStep: { en: "x", zh: "x" } },
-      { contactId: "contact:other-actor", evidence: [], goalRelation: { en: "x", zh: "x" }, nextStep: { en: "x", zh: "x" } },
+      { contactId: "contact:sato", evidence: ["item:need-1"], goalRelation: { en: "See C1 for details.", ja: "詳しくはC1を。", zh: "见 C1。" }, nextStep: { en: "x", ja: "x", zh: "x" } },
+      { contactId: "contact:other-actor", evidence: [], goalRelation: { en: "x", ja: "x", zh: "x" }, nextStep: { en: "x", ja: "x", zh: "x" } },
     ],
   });
   const parsed = parseInsightOutput(content, INPUT);
@@ -94,11 +96,19 @@ test("output validation: foreign contacts and evidence not belonging to that con
   assert.equal(parsed.dropped.unsafeText, 1);
   assert.equal(parsed.dropped.foreignEvidence, 2);
   // 只有一种语言：不收。
-  assert.equal(parseInsightOutput(JSON.stringify({ insights: [{ contactId: "contact:tanaka", evidence: [], goalRelation: { zh: "只有中文" }, nextStep: { en: "a", zh: "b" } }] }), INPUT).insights.size, 0);
+  assert.equal(parseInsightOutput(JSON.stringify({ insights: [{ contactId: "contact:tanaka", evidence: [], goalRelation: { zh: "只有中文" }, nextStep: { en: "a", ja: "c", zh: "b" } }] }), INPUT).insights.size, 0);
+  // 2026-12-01：新输出必须带 ja；缺 ja 的条目不收。
+  assert.equal(parseInsightOutput(JSON.stringify({ insights: [{ contactId: "contact:tanaka", evidence: [], goalRelation: { en: "a", zh: "甲" }, nextStep: { en: "b", ja: "乙です", zh: "乙" } }] }), INPUT).insights.size, 0);
+  assert.equal(parseInsightOutput(JSON.stringify({ insights: [{ contactId: "contact:tanaka", evidence: [], goalRelation: { en: "a", ja: "甲です", zh: "甲" }, nextStep: { en: "b", zh: "乙" } }] }), INPUT).insights.size, 0);
+  // ja 里带 id／别名：整条丢弃（ID 泄漏检查覆盖 ja）。
+  const jaLeak = parseInsightOutput(JSON.stringify({ insights: [{ contactId: "contact:tanaka", evidence: [], goalRelation: { en: "Tanaka helps.", ja: "C1さんが助けになります。", zh: "田中能帮忙。" }, nextStep: { en: "b", ja: "乙です", zh: "乙" } }] }), INPUT);
+  assert.deepEqual([jaLeak.insights.size, jaLeak.dropped.unsafeText], [0, 1]);
+  assert.deepEqual(parsed.insights.get("contact:tanaka")?.goalRelation, { en: "Tanaka can open channels.", ja: "田中さんは販路を開けます。", zh: "田中能打开渠道。" });
   assert.throws(() => parseInsightOutput("not json", INPUT), /not JSON/);
   // 超长文字截到 120 字。
-  const long = parseInsightOutput(JSON.stringify({ insights: [{ contactId: "contact:tanaka", evidence: [], goalRelation: { en: "a".repeat(300), zh: "长".repeat(300) }, nextStep: { en: "b", zh: "c" } }] }), INPUT);
+  const long = parseInsightOutput(JSON.stringify({ insights: [{ contactId: "contact:tanaka", evidence: [], goalRelation: { en: "a".repeat(300), ja: "長".repeat(300), zh: "长".repeat(300) }, nextStep: { en: "b", ja: "で", zh: "c" } }] }), INPUT);
   assert.equal(Array.from(long.insights.get("contact:tanaka")!.goalRelation.zh).length, 120);
+  assert.equal(Array.from(long.insights.get("contact:tanaka")!.goalRelation.ja!).length, 120);
 });
 
 test("generator factory: production default is mock (no HTTP); DeepSeek only with the explicit switch and a key", async () => {
@@ -111,6 +121,15 @@ test("generator factory: production default is mock (no HTTP); DeepSeek only wit
   const parsed = parseInsightOutput((await mock.generate(INPUT)).content, INPUT);
   assert.equal(parsed.insights.size, 2);
   assert.match(parsed.insights.get("contact:tanaka")!.goalRelation.zh, /日本市场的渠道伙伴/);
+  // 2026-12-01：mock 也出三语（ja 带「さん」的日文句子）。
+  assert.match(parsed.insights.get("contact:tanaka")!.goalRelation.ja ?? "", /田中さん/);
+  assert.match(parsed.insights.get("contact:sato")!.nextStep.ja ?? "", /佐藤さん/);
+});
+
+test("2026-12-01 prompt asks for zh / en / ja with natural Japanese business prose", () => {
+  assert.match(CONTACT_INSIGHT_SYSTEM_PROMPT, /Japanese \"ja\"/);
+  assert.match(CONTACT_INSIGHT_SYSTEM_PROMPT, /natural Japanese business prose/);
+  assert.match(CONTACT_INSIGHT_SYSTEM_PROMPT, /"goalRelation":\{"zh":"\.\.\.","en":"\.\.\.","ja":"\.\.\."\}/);
 });
 
 const base: ContactInsightRelevanceInput = { industryMatchesNeed: false, lastSignalAt: null, now: new Date("2026-10-03T00:00:00.000Z"), pendingCandidate: false, planLink: null, tier: null };
@@ -196,6 +215,20 @@ test("view states: no goal / none / ready / stale / goal updated / deferred / fa
   assert.equal(Array.from(preview.zh).length, 60);
   assert.ok(preview.zh.endsWith("…"));
   assert.equal(contactInsightPreview({ ...ROW, goalRelation: null }), undefined);
+  // 2026-12-01：有 ja 时列表一句连同 ja 截到 60；旧行没有 ja 就不带。
+  assert.equal("ja" in preview, false);
+  const jaPreview = contactInsightPreview({ ...ROW, goalRelation: { ...ROW.goalRelation!, ja: "関".repeat(80) } })!;
+  assert.equal(Array.from(jaPreview.ja!).length, 60);
+});
+
+test("2026-12-01 text language: ja prefers ja and falls back to en; zh / en unchanged; unknown → en", () => {
+  const old = { en: "E", zh: "中" };
+  const full = { en: "E", ja: "日", zh: "中" };
+  assert.deepEqual(["zh", "en", "ja", "ko", null].map((lang) => pickInsightText(full, lang)), ["中", "E", "日", "E", "E"]);
+  assert.deepEqual(["zh", "en", "ja"].map((lang) => pickInsightText(old, lang)), ["中", "E", "E"]);
+  assert.equal(pickInsightText({ ...full, ja: "  " }, "ja"), "E");
+  assert.equal(pickInsightText(null, "ja"), "");
+  assert.deepEqual(["zh", "ja", "en", "fr", undefined].map(insightTextLanguage), ["zh", "ja", "en", "en", "en"]);
 });
 
 test("review P2: the regenerate idempotency key hashes the full contact id and always keeps the full version digest", async () => {

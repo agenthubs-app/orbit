@@ -109,10 +109,10 @@ function deepseekStub(options: { onRequest?: (body: Record<string, unknown>) => 
     const insights = user.contacts.map((contact, index) => ({
       contactId: contact.id,
       evidence: [...(contact.records?.[0] ? [contact.records[0].id] : []), ...(contact.needs?.[0] ? [contact.needs[0].need] : []), ...(index === 0 ? [foreignRecord, "R999"] : [])],
-      goalRelation: { en: `${contact.name} can open channel doors in Japan.`, zh: `${contact.name} 能帮你打开日本渠道。` },
-      nextStep: { en: `Invite ${contact.name} for coffee next week.`, zh: `下周约 ${contact.name} 喝咖啡。` },
+      goalRelation: { en: `${contact.name} can open channel doors in Japan.`, ja: `${contact.name}さんは日本の販路を開けます。`, zh: `${contact.name} 能帮你打开日本渠道。` },
+      nextStep: { en: `Invite ${contact.name} for coffee next week.`, ja: `来週${contact.name}さんをお茶に誘いましょう。`, zh: `下周约 ${contact.name} 喝咖啡。` },
     }));
-    insights.push({ contactId: "C999", evidence: [], goalRelation: { en: "Ghost", zh: "幽灵" }, nextStep: { en: "Ghost", zh: "幽灵" } });
+    insights.push({ contactId: "C999", evidence: [], goalRelation: { en: "Ghost", ja: "幽霊", zh: "幽灵" }, nextStep: { en: "Ghost", ja: "幽霊", zh: "幽灵" } });
     return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ insights }) } }], usage: { completion_tokens: 50, prompt_tokens: 100 } }), { status: 200 });
   }) as typeof fetch;
   return { fetchImplementation, requests };

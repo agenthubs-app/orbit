@@ -25,6 +25,7 @@ import { ContactReachModal, reachPathOf } from "./ContactReachModal";
 import { monthDayOf, timelineWithSystemEntries, timelineChannelOf, timelineDay, timelineOriginOf, type TimelineNote } from "./contact-log-model";
 import { networkApi, type ReachEligibility } from "./network-api";
 import { tokyoMonthDay, regionLabel, type NetworkCityKey } from "./network-model";
+import { insightTextLanguage } from "../../../../../features/contacts/insights/text-language";
 import styles from "./network.module.css";
 
 type Key = keyof typeof networkCopy;
@@ -98,7 +99,8 @@ export function ContactAvatar({ name, large = false }: { name: string; large?: b
 }
 
 type ValueLine = { relation?: string | null; evidence?: string[] };
-const valueLineLang = (language: string) => (language === "zh" ? "zh" : "en");
+/** value-lines 认 zh / en / ja（ja 旧行由服务端回落 en）。 */
+const valueLineLang = (language: string) => insightTextLanguage(language);
 const valueLineKey = (contactId: string, lang: string) => `network:value-line:${contactId}:${lang}`;
 /** The last answer for this person (null = read, nothing to say); undefined = never read on this page. */
 const cachedValueLine = (contactId: string, language: string) => lastAnswer<ValueLine | null>(valueLineKey(contactId, valueLineLang(language)));

@@ -24,6 +24,7 @@ import { industryLabel, isIndustryIdCode, secondaryIndustryLabel } from "../../.
 import type { OrbitLanguage } from "../../../../../shared/contract/language";
 import type { RelationshipTimelineSource } from "../../../../../shared/contract/relationship-timeline";
 import type { ContactInsightState, ContactInsightText } from "../../../../../shared/contract/contact-insight";
+import { pickInsightText } from "../../../../../features/contacts/insights/text-language";
 import { pickCopy, type NetworkCopy } from "./network-copy";
 import { PLAN_HREF } from "./opportunities-report-card";
 import type { EvidencePerson } from "./structure-tab-model";
@@ -103,7 +104,7 @@ export function applyDormantInsights(rows: readonly DormantRow[], insights: Read
   return rows.map((row) => {
     const insight = insights.get(row.recordId ?? row.contactId);
     // AI 洞察只有 zh／en 两种（AI 内容语言，另行处理）；日文界面先用英文。
-    if (insight?.state === "ready" && insight.nextStep) return { ...row, why: language === "zh" ? insight.nextStep.zh : insight.nextStep.en, whySource: "insight" };
+    if (insight?.state === "ready" && insight.nextStep) return { ...row, why: pickInsightText(insight.nextStep, language), whySource: "insight" };
     return { ...row, whySource: "rule" };
   });
 }

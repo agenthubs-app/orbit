@@ -11,7 +11,8 @@
  */
 import { createHash } from "node:crypto";
 
-export const CONTACT_INSIGHT_PROMPT_VERSION = "contact-insight@2";
+/** 2026-12-01 升 @3：输出加日文 ja（同样不让存量行过期；存量 ja 由一次性补生成脚本补）。 */
+export const CONTACT_INSIGHT_PROMPT_VERSION = "contact-insight@3";
 
 const PROFILE_LIST_FIELDS = ["offering", "seeking", "topics"] as const;
 

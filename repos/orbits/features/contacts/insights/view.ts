@@ -85,8 +85,13 @@ function clip(value: string, limit: number): string {
   return chars.length > limit ? `${chars.slice(0, limit - 1).join("")}…` : chars.join("");
 }
 
-/** 列表里的洞察一句：「和你目标的关系」中英各截 60 字；没有文字时不给。 */
+/** 列表里的洞察一句：「和你目标的关系」中英（有 ja 时连同 ja）各截 60 字；没有文字时不给。 */
 export function contactInsightPreview(row: Pick<ContactInsightRow, "goalRelation"> | null | undefined): ContactInsightText | undefined {
   if (!row?.goalRelation) return undefined;
-  return { en: clip(row.goalRelation.en, CONTACT_INSIGHT_PREVIEW_LIMIT), zh: clip(row.goalRelation.zh, CONTACT_INSIGHT_PREVIEW_LIMIT) };
+  const ja = row.goalRelation.ja?.trim() ? clip(row.goalRelation.ja, CONTACT_INSIGHT_PREVIEW_LIMIT) : null;
+  return {
+    en: clip(row.goalRelation.en, CONTACT_INSIGHT_PREVIEW_LIMIT),
+    ...(ja ? { ja } : {}),
+    zh: clip(row.goalRelation.zh, CONTACT_INSIGHT_PREVIEW_LIMIT),
+  };
 }

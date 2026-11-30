@@ -65,7 +65,7 @@ export const proxy = auth(async (request) => {
   const language = parseOrbitLanguage(request.nextUrl.searchParams.get("lang"));
   const requestHeaders = new Headers(request.headers);
   // 只有页面地址里的 `?lang=` 是「用户选了语言」，才写进 cookie。API 的 `?lang=` 是数据参数（例如
-  // value-lines 只分 zh/en，日文界面也传 en）：若也写 cookie，日文界面会被悄悄改成英文——导航栏（布局首次加载
+  // value-lines 曾只分 zh/en、日文界面传 en；12-01 起已认 ja）：若也写 cookie，日文界面会被悄悄改成英文——导航栏（布局首次加载
   // 时定）还是日文，之后每次换页的页面主体却变英文（2026-11-21 会場の記録 中日英混杂的根因）。
   const rememberLanguage = request.nextUrl.pathname.startsWith("/api/") ? null : language;
 

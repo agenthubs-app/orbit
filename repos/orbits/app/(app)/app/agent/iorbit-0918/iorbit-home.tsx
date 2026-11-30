@@ -82,6 +82,7 @@ import {
   fetchContactValueLines,
   type ContactValueLineItem,
 } from "../../contacts/network-0918/contact-value-line";
+import { insightTextLanguage } from "../../../../../features/contacts/insights/text-language";
 import { useSharedReadAccount } from "../../orbit-shared-read-account";
 import { usePendingCards } from "./use-pending-cards";
 import { formatHomeEventReason, IOrbitTodayEvents } from "./iorbit-today-events";
@@ -874,19 +875,21 @@ export function IOrbitHome({
         .join("\n"),
     [items],
   );
+  // value-lines 认 zh / en / ja（ja 旧行没有日文时服务端回落 en）；页面其余文案仍按 lang（zh / en）。
+  const valueLang = insightTextLanguage(language);
   const [valueLines, setValueLines] = useState<{ lang: string; lines: ReadonlyMap<string, ContactValueLineItem> }>({
-    lang,
+    lang: valueLang,
     lines: new Map(),
   });
-  const requestedValueIds = useRef<{ lang: string; ids: Set<string> }>({ ids: new Set(), lang });
+  const requestedValueIds = useRef<{ lang: string; ids: Set<string> }>({ ids: new Set(), lang: valueLang });
   useEffect(() => {
     if (typeof window === "undefined" || demoActive || !itemsSettledForValues || !personIdsKey) return;
-    if (requestedValueIds.current.lang !== lang) requestedValueIds.current = { ids: new Set(), lang };
+    if (requestedValueIds.current.lang !== valueLang) requestedValueIds.current = { ids: new Set(), lang: valueLang };
     const missing = personIdsKey.split("\n").filter((id) => !requestedValueIds.current.ids.has(id));
     if (!missing.length) return;
     const requested = requestedValueIds.current;
     for (const id of missing) requested.ids.add(id);
-    const requestLang = lang;
+    const requestLang = valueLang;
     const controller = new AbortController();
     let settled = false;
     // review P2：语言切换或卸载时取消在途请求；旧语言的应答不落地；失败或取消的 id 从「已请求」里移除。
@@ -912,10 +915,10 @@ export function IOrbitHome({
         for (const id of missing) requested.ids.delete(id);
       }
     };
-  }, [demoActive, itemsSettledForValues, lang, personIdsKey]);
+  }, [demoActive, itemsSettledForValues, valueLang, personIdsKey]);
   const valueModelOf = (item: TodayItem): ContactValueLineModel | null => {
     const person = item.person;
-    if (!person || valueLines.lang !== lang) return null;
+    if (!person || valueLines.lang !== valueLang) return null;
     const line = valueLines.lines.get(person.contactId);
     if (!line) return null;
     return contactValueLine(

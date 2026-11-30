@@ -13,6 +13,8 @@ import type { RelationshipTimelineSource } from "./relationship-timeline";
 export interface ContactInsightText {
   zh: string;
   en: string;
+  /** 2026-12-01 起生成时同出日文；此前生成的旧行没有（读取方 ja 缺失时回落 en）。 */
+  ja?: string;
 }
 
 /** 依据来源：W0046 时间线的来源，或计划里的人脉需求条目。 */

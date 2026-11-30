@@ -22,6 +22,7 @@ import { tokyoMonthDay } from "../../orbit-2026/network/network-model";
 import { initials } from "../../orbit-2026/ui/Basics";
 import type { NsMsg } from "../ns-text";
 import type { NsAvatarTone } from "../network/network-vm";
+import { insightTextLanguage } from "../../../../../features/contacts/insights/text-language";
 import { CX } from "./contact-copy";
 import type { NsContactEntry, NsContactKv, NsContactMethod, NsContactTag, NsContactVM } from "./contact-vm";
 
@@ -29,8 +30,8 @@ const TONES: NsAvatarTone[] = ["mc1", "mc2", "mc3", "mc4", "mc5"];
 const toneOf = (id: string): NsAvatarTone => TONES[[...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % TONES.length]!;
 
 type ValueLine = { relation?: string | null; evidence?: string[] };
-/** value-lines 只有 zh / en 两种（旧抽屉同一规则：ja 读 en）。 */
-const valueLineLang = (language: string) => (language === "zh" ? "zh" : "en");
+/** value-lines 认 zh / en / ja（ja 旧行没有日文时服务端回落 en）。 */
+const valueLineLang = (language: string) => insightTextLanguage(language);
 
 /** 东京日期 YYYY/M/D（つながり方）。 */
 function tokyoYmd(iso: string | undefined): string {

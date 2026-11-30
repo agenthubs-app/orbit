@@ -14,6 +14,7 @@ import type { ReactNode } from "react";
 import { useOrbitLanguage } from "../../orbit-language-context";
 import { insightEvidenceKind } from "../../../../../features/contacts/insights/evidence-labels";
 import type { ContactValueLineData } from "../../../../../features/contacts/insights/value-lines";
+import type { InsightTextLanguage } from "../../../../../features/contacts/insights/text-language";
 import type { ContactValueLineEvidence, ContactValueLineModel } from "./contact-value";
 
 export const CONTACT_VALUE_LINE_STYLES = `
@@ -115,7 +116,8 @@ export type ContactValueLineItem = ContactValueLineData;
  */
 export async function fetchContactValueLines(
   contactIds: readonly string[],
-  language: "zh" | "en",
+  /** ja：服务端有日文给日文，旧行回落 en。 */
+  language: InsightTextLanguage,
   signal?: AbortSignal,
   options: { insightOnly?: boolean } = {},
 ): Promise<ContactValueLineItem[]> {

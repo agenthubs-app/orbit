@@ -137,7 +137,7 @@ test("SC-03 parseInsightOutput keeps grounded profile items and drops boilerplat
   const content = JSON.stringify({
     insights: [
       {
-        contactId: "C1", evidence: [], goalRelation: { en: "a", zh: "甲" }, nextStep: { en: "b", zh: "乙" },
+        contactId: "C1", evidence: [], goalRelation: { en: "a", ja: "甲です", zh: "甲" }, nextStep: { en: "b", ja: "乙です", zh: "乙" },
         profile: {
           offering: [
             item("冷链物流专线", "Cold-chain freight lanes", "card_notes"),
@@ -159,10 +159,10 @@ test("SC-03 parseInsightOutput keeps grounded profile items and drops boilerplat
         },
       },
       {
-        contactId: "C2", evidence: [], goalRelation: { en: "a", zh: "甲" }, nextStep: { en: "b", zh: "乙" },
+        contactId: "C2", evidence: [], goalRelation: { en: "a", ja: "甲です", zh: "甲" }, nextStep: { en: "b", ja: "乙です", zh: "乙" },
         profile: { offering: [item("工程实践", "Engineering practice", "company"), item("云原生架构", "Cloud-native design", "card_notes")], seeking: [], topics: [] },
       },
-      { contactId: "C9", evidence: [], goalRelation: { en: "a", zh: "甲" }, nextStep: { en: "b", zh: "乙" }, profile: { offering: [item("幽灵", "Ghost", "title")] } },
+      { contactId: "C9", evidence: [], goalRelation: { en: "a", ja: "甲です", zh: "甲" }, nextStep: { en: "b", ja: "乙です", zh: "乙" }, profile: { offering: [item("幽灵", "Ghost", "title")] } },
     ],
   });
   const { payload, aliases } = buildInsightPromptInput(INPUT);
@@ -173,12 +173,13 @@ test("SC-03 parseInsightOutput keeps grounded profile items and drops boilerplat
   assert.deepEqual(tanaka.offering.map((entry) => entry.basis), ["card_notes", "title", "company"]);
   assert.deepEqual(tanaka.seeking.map((entry) => entry.text.en), ["Japanese distributors"]);
   assert.deepEqual(tanaka.topics.map((entry) => entry.text.zh), ["物流行业动态"], "verbatim company name dropped (case-insensitive)");
+  assert.equal(tanaka.offering[0]!.text.ja, undefined, "no ja given → item kept without ja");
   const sato = parsed.insights.get("contact:sato")!.profile;
   assert.deepEqual(sato, { offering: [], seeking: [], topics: [] }, "basis pointing at an empty company / card-notes field is dropped");
   assert.equal(parsed.insights.has("C9"), false);
   assert.ok(parsed.dropped.profileItems >= 10, `dropped ${parsed.dropped.profileItems}`);
   // 推不出时为空（没有 profile 也不影响洞察）。
-  const bare = parseInsightOutput(JSON.stringify({ insights: [{ contactId: "contact:sato", evidence: [], goalRelation: { en: "a", zh: "甲" }, nextStep: { en: "b", zh: "乙" } }] }), INPUT);
+  const bare = parseInsightOutput(JSON.stringify({ insights: [{ contactId: "contact:sato", evidence: [], goalRelation: { en: "a", ja: "甲です", zh: "甲" }, nextStep: { en: "b", ja: "乙です", zh: "乙" } }] }), INPUT);
   assert.deepEqual(bare.insights.get("contact:sato")!.profile, { offering: [], seeking: [], topics: [] });
   for (const phrase of ["人脉资源", "Business Opportunities", "industry  experience", "资源对接 / 合作机会", "Networking & Resources", "collaboration"]) {
     assert.equal(isProfileBoilerplate(phrase), true, phrase);
@@ -227,8 +228,8 @@ const VERSION: ContactInsightVersionInput = {
   enrichmentFields: { industry: prov("ai", "card_ocr") }, goalHash: contactInsightGoalHash("目标"), memos: [], organization: "Acme", planLinks: [], role: "BD",
 };
 
-test("SC-04 source_data_version ignores card_inference values (written-back inference does not look like new data) but counts memo / user values; prompt version is contact-insight@2", () => {
-  assert.equal(CONTACT_INSIGHT_PROMPT_VERSION, "contact-insight@2");
+test("SC-04 source_data_version ignores card_inference values (written-back inference does not look like new data) but counts memo / user values; prompt version is contact-insight@3", () => {
+  assert.equal(CONTACT_INSIGHT_PROMPT_VERSION, "contact-insight@3");
   const base = contactInsightSourceVersion(VERSION);
   const afterInference = contactInsightSourceVersion({
     ...VERSION,
@@ -290,4 +291,29 @@ test("SC-02 provider write path: card_inference only via applyContactCardInferen
   // memo 写入口不接受 card_inference 值，推测写入口不接受 memo 值。
   assert.deepEqual(await provider.applyContactMemoExtraction!("c2", "a", values, AT), []);
   assert.deepEqual(await provider.applyContactCardInference!("c2", "a", [{ ...values[0]!, via: "memo_extraction" }], AT), []);
+});
+
+test("2026-12-01 profile items carry an optional ja: kept when valid, only ja dropped when over-long or leaking, round-trips in storage", () => {
+  const content = JSON.stringify({
+    insights: [
+      {
+        contactId: "C1", evidence: [], goalRelation: { en: "a", ja: "甲です", zh: "甲" }, nextStep: { en: "b", ja: "乙です", zh: "乙" },
+        profile: {
+          offering: [
+            { basis: "card_notes", text: { en: "Cold-chain freight lanes", ja: "コールドチェーン輸送", zh: "冷链物流专线" } },
+            { basis: "title", text: { en: "Overseas channel building", ja: "海外販路の開拓".repeat(6), zh: "海外渠道开拓" } },
+            { basis: "company", text: { en: "Freight quotes", ja: "C2の運賃見積", zh: "物流报价" } },
+          ],
+          seeking: [], topics: [],
+        },
+      },
+    ],
+  });
+  const { aliases } = buildInsightPromptInput(INPUT);
+  const offering = parseInsightOutput(restoreInsightAliases(content, aliases), INPUT).insights.get("contact:tanaka")!.profile.offering;
+  assert.deepEqual(offering.map((entry) => [entry.text.zh, entry.text.ja ?? null]), [["冷链物流专线", "コールドチェーン輸送"], ["海外渠道开拓", null], ["物流报价", null]]);
+  const stored = { language: "zh" as const, offering, seeking: [], topics: [] };
+  assert.deepEqual(readStoredProfileInference(JSON.stringify(stored)), stored);
+  // 写回联系人仍只用 zh／en（bilingual 不带 ja）。
+  assert.deepEqual(profileInferenceValues(stored)[0]!.bilingual, { en: ["Cold-chain freight lanes", "Overseas channel building", "Freight quotes"], zh: ["冷链物流专线", "海外渠道开拓", "物流报价"] });
 });
