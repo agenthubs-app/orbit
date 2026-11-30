@@ -1,48 +1,69 @@
-/* 深色 · 外壳 G 草案（11-30）：深色里阴影看不见，改用「越浮起越亮 + 顶部 1px 细高光 + 极淡细边」。
-   层级：页面 / 侧栏 0 → 内容面板 1 → 卡片 2 → 控件（选中页签、按钮、搜索框、侧栏选中）3；按下 = 暗一档 + 去掉高光、变内凹。
-   颜色用中性深灰（不再混主色），主色只留给操作。对标 Material 深色高度 / iOS 深色 / Linear、Raycast 的顶部高光。 */
+/* 深色 · 外壳 G 草案（11-30）：四套，用 html[data-dk] 切换（view.html ?t=dark 右下 / 底部有切换器）。
+   结构统一：页面/侧栏 → 内容面板 → 卡片 → 控件（选中页签、按钮、搜索框、侧栏选中）逐层；按下 = 暗一档、内凹。
+   每套只换下面这组变量。 */
 html body .m3.m3.m3.m3.m3[data-theme="dark"] {
-  --d0: #0E0E10;   /* 页面 / 侧栏 */
-  --d1: #1B1B1E;   /* 卡片 */
-  --d2: #26262A;   /* 控件 */
-  --d3: #313136;   /* 选中 / 更高 */
-  --pnl: #141416;  /* 内容面板 */
-  --hl: inset 0 1px 0 rgba(255,255,255,.07);
-  --hl2: inset 0 1px 0 rgba(255,255,255,.10);
-  --rim: 0 0 0 1px rgba(255,255,255,.06);
-  --lift-d: var(--hl), var(--rim), 0 10px 24px -10px rgba(0,0,0,.7);
-  --lift-d2: var(--hl2), 0 0 0 1px rgba(255,255,255,.08), 0 3px 8px -2px rgba(0,0,0,.7);
-  --press-d: inset 0 1px 3px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.05);
-  --line: rgba(255,255,255,.07);
-  background: var(--d0) !important;
+  background: var(--dg-page) !important;
+  --d0: var(--dg-page); --d1: var(--dg-card); --d2: var(--dg-ctl); --d3: var(--dg-sel);
+  --line: var(--dg-line);
 }
-/* 电脑：侧栏贴底，内容放进面板 */
-html body .m3.m3.m3.m3.m3[data-theme="dark"]:has(> .side3) { background: #0B0B0C !important; }
+
+/* A · 中性灰 + 顶部高光（上一版）：Material 深色高度 + Raycast 式高光 */
+html[data-dk="a"] body .m3.m3.m3.m3.m3[data-theme="dark"] {
+  --dg-page: #0E0E10; --dg-rail: #0B0B0C; --dg-pnl: #141416; --dg-card: #1B1B1E; --dg-ctl: #26262A; --dg-sel: #313136; --dg-well: #0C0C0D; --dg-line: rgba(255,255,255,.07);
+  --dg-pnl-sh: 0 0 0 1px rgba(255,255,255,.06), inset 0 1px 0 rgba(255,255,255,.07);
+  --dg-card-sh: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px rgba(255,255,255,.06), 0 10px 24px -10px rgba(0,0,0,.7);
+  --dg-ctl-sh: inset 0 1px 0 rgba(255,255,255,.10), 0 0 0 1px rgba(255,255,255,.08), 0 3px 8px -2px rgba(0,0,0,.7);
+  --dg-press: inset 0 1px 3px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.05); --dg-press-bg: #161618;
+  --dg-logo: #313136;
+}
+/* B · 暖炭（和白天的米色是一家）：Claude / Things / Bear 的暖深色。不用白高光，靠暖色亮度分层 + 很淡的暖边 */
+html[data-dk="b"] body .m3.m3.m3.m3.m3[data-theme="dark"] {
+  --dg-page: #1A1917; --dg-rail: #161513; --dg-pnl: #201F1D; --dg-card: #292826; --dg-ctl: #34322F; --dg-sel: #3E3C38; --dg-well: #161513; --dg-line: rgba(255,240,220,.07);
+  --dg-pnl-sh: 0 0 0 1px rgba(255,240,220,.05);
+  --dg-card-sh: 0 0 0 1px rgba(255,240,220,.06), 0 1px 2px rgba(0,0,0,.35), 0 12px 28px -12px rgba(0,0,0,.6);
+  --dg-ctl-sh: 0 0 0 1px rgba(255,240,220,.08), 0 1px 2px rgba(0,0,0,.4), 0 4px 10px -4px rgba(0,0,0,.55);
+  --dg-press: inset 0 1px 3px rgba(0,0,0,.45), 0 0 0 1px rgba(255,240,220,.05); --dg-press-bg: #23221F;
+  --dg-logo: #F3F1EC; --dg-logo-ink: 1;
+}
+/* C · 纯黑（Apple / iOS OLED）：底纯黑，卡片 #1C1C1E，控件 #2C2C2E，不画边、不画影，只靠亮度 */
+html[data-dk="c"] body .m3.m3.m3.m3.m3[data-theme="dark"] {
+  --dg-page: #000000; --dg-rail: #000000; --dg-pnl: #0B0B0C; --dg-card: #1C1C1E; --dg-ctl: #2C2C2E; --dg-sel: #3A3A3C; --dg-well: #000000; --dg-line: rgba(255,255,255,.08);
+  --dg-pnl-sh: none;
+  --dg-card-sh: none;
+  --dg-ctl-sh: none;
+  --dg-press: none; --dg-press-bg: #141415;
+  --dg-logo: #2C2C2E;
+}
+/* D · 极简细线（Linear / Vercel）：几乎同色，卡片只比底亮一点，靠 1px 细线和选中块分层 */
+html[data-dk="d"] body .m3.m3.m3.m3.m3[data-theme="dark"] {
+  --dg-page: #0B0B0C; --dg-rail: #0B0B0C; --dg-pnl: #101012; --dg-card: #141416; --dg-ctl: #1C1C1F; --dg-sel: #242428; --dg-well: #0B0B0C; --dg-line: rgba(255,255,255,.08);
+  --dg-pnl-sh: 0 0 0 1px rgba(255,255,255,.07);
+  --dg-card-sh: 0 0 0 1px rgba(255,255,255,.09);
+  --dg-ctl-sh: 0 0 0 1px rgba(255,255,255,.11);
+  --dg-press: 0 0 0 1px rgba(255,255,255,.14); --dg-press-bg: #18181A;
+  --dg-logo: #1C1C1F;
+}
+
+/* ===== 共用结构 ===== */
+html body .m3.m3.m3.m3.m3[data-theme="dark"]:has(> .side3) { background: var(--dg-rail) !important; }
 html body .m3.m3.m3.m3.m3[data-theme="dark"] > .side3 { background: transparent !important; border-right: 0 !important; }
-html body .m3.m3.m3.m3.m3[data-theme="dark"] > .main3 { margin: 10px 10px 10px 0; padding: 12px 26px 20px; background: var(--pnl) !important; border-radius: 18px; box-shadow: var(--rim), var(--hl); }
-/* 卡片 = 第 2 层 */
+html body .m3.m3.m3.m3.m3[data-theme="dark"] > .main3 { margin: 10px 10px 10px 0; padding: 12px 26px 20px; background: var(--dg-pnl) !important; border-radius: 18px; box-shadow: var(--dg-pnl-sh); }
 html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.card, .listcard, .raised > *),
 html body .m3.m3.m3.m3.m3.mw[data-theme="dark"] :is(.mw-v, .mw-v > .mw-hs, .mw-v > .mw-mini, .mw-v > .mw-add, .mw-v > .mw-qs, .mw-v > .mw-acts) > :is(.card, .mw-ev, .bnr, .att, .mw-nudge, div:not([class])) {
-  background: var(--d1) !important; box-shadow: var(--lift-d) !important; border: 0 !important; transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+  background: var(--dg-card) !important; box-shadow: var(--dg-card-sh) !important; border: 0 !important; transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
 }
-html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.card, .raised > *):active { transform: translateY(1px) scale(.995); background: #161618 !important; box-shadow: var(--press-d) !important; }
-/* 卡片里面的块：不浮起，比卡片暗一点（下凹） */
-html body .m3.m3.m3.m3.m3[data-theme="dark"] .card :is(.nw2-in, .none2, .well, .bnr) { background: #161618 !important; box-shadow: inset 0 1px 2px rgba(0,0,0,.4) !important; }
-/* 控件 = 第 3 层 */
+html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.card, .raised > *):active { transform: translateY(1px) scale(.995); background: var(--dg-press-bg) !important; box-shadow: var(--dg-press) !important; }
 html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.lsrch, .srcs > span, .fbtn, .btn3:not(.p)),
-html body .m3.m3.m3.m3.m3.mw[data-theme="dark"] .mw-v .ib3:not(.mw-shell .ib3) { background: var(--d2) !important; box-shadow: var(--lift-d2) !important; border: 0 !important; transition: transform .12s ease, box-shadow .12s ease; }
-html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.lsrch, .srcs > span, .fbtn, .btn3:not(.p)):active { transform: translateY(1px); background: #1E1E21 !important; box-shadow: var(--press-d) !important; }
-html body .m3.m3.m3.m3.m3[data-theme="dark"] .btn3.p { box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 0 1px rgba(255,255,255,.06), 0 4px 12px -4px color-mix(in oklab, var(--acc) 60%, transparent) !important; }
-/* 页签：底槽下凹（比面板暗），选中块浮起（第 3 层） */
-html body .m3.m3.m3.m3.m3[data-theme="dark"] .seg3 { background: #0C0C0D !important; box-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.04) !important; padding: 3px !important; }
+html body .m3.m3.m3.m3.m3.mw[data-theme="dark"] .mw-v .ib3:not(.mw-shell .ib3) { background: var(--dg-ctl) !important; box-shadow: var(--dg-ctl-sh) !important; border: 0 !important; transition: transform .12s ease, box-shadow .12s ease; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.lsrch, .srcs > span, .fbtn, .btn3:not(.p)):active { transform: translateY(1px); background: var(--dg-press-bg) !important; box-shadow: var(--dg-press) !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] .seg3 { background: var(--dg-well) !important; box-shadow: inset 0 1px 2px rgba(0,0,0,.5), 0 0 0 1px var(--dg-line) !important; padding: 3px !important; }
 html body .m3.m3.m3.m3.m3[data-theme="dark"] .seg3 > span { background: transparent !important; box-shadow: none !important; color: #9A9AA2 !important; }
-html body .m3.m3.m3.m3.m3[data-theme="dark"] .seg3 > span.on { background: var(--d3) !important; color: #F2F2F4 !important; box-shadow: var(--lift-d2) !important; }
-/* 侧栏选中 = 第 3 层 */
-html body .m3.m3.m3.m3.m3[data-theme="dark"] .side3 a.on { background: var(--d2) !important; color: #F2F2F4 !important; box-shadow: var(--lift-d2) !important; }
-/* Logo：深色里墨色块看不见 → 深灰浮起块 + 白色轨道 */
-html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.side3, .mw-shell) .lg { background: var(--d3) !important; box-shadow: var(--lift-d2) !important; }
-/* 增量标签 */
-html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.pill, .pill.up) { box-shadow: none !important; border-radius: 999px !important; background: color-mix(in oklab, var(--acc) 22%, #1B1B1E) !important; color: color-mix(in oklab, var(--acc) 40%, white) !important; padding: 0 8px !important; }
-/* 手机 */
-html body .m3.m3.m3.m3.m3.mw[data-theme="dark"] { background: var(--d0) !important; }
-html body .m3.m3.m3.m3.m3.mw[data-theme="dark"] .mw-tab { background: color-mix(in oklab, #1B1B1E 82%, transparent) !important; -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: var(--hl2), 0 0 0 1px rgba(255,255,255,.07), 0 10px 30px -8px rgba(0,0,0,.8) !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] .seg3 > span.on { background: var(--dg-sel) !important; color: #F2F2F4 !important; box-shadow: var(--dg-ctl-sh) !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] .side3 a.on { background: var(--dg-ctl) !important; color: #F2F2F4 !important; box-shadow: var(--dg-ctl-sh) !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.side3, .mw-shell) .lg { background: var(--dg-logo) !important; box-shadow: var(--dg-ctl-sh) !important; }
+html[data-dk="b"] body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.side3, .mw-shell) .lg svg * { stroke: #1A1917; fill: #1A1917; }
+html[data-dk="b"] body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.side3, .mw-shell) .lg svg ellipse { fill: none; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] .btn3.p { box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 4px 12px -4px color-mix(in oklab, var(--acc) 55%, transparent) !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.pill, .pill.up) { box-shadow: none !important; border-radius: 999px !important; background: color-mix(in oklab, var(--acc) 22%, var(--dg-card)) !important; color: color-mix(in oklab, var(--acc) 40%, white) !important; padding: 0 8px !important; }
+html body .m3.m3.m3.m3.m3.mw[data-theme="dark"] { background: var(--dg-page) !important; }
+html body .m3.m3.m3.m3.m3.mw[data-theme="dark"] .mw-tab { background: color-mix(in oklab, var(--dg-ctl) 84%, transparent) !important; -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 10px 30px -8px rgba(0,0,0,.8) !important; }

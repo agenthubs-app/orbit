@@ -92,17 +92,34 @@ const HEAD = {
       'body > .ns-acc{display:none!important}' +
       'html body .m3.mw .mw-tab{position:fixed!important;bottom:14px!important;left:max(14px,calc(50% - 306px))!important;right:max(14px,calc(50% - 306px))!important;width:auto!important;z-index:20}';
   document.head.appendChild(st);
+  /* 小切换器：一排胶囊按钮，选中的存 localStorage，写到 html[data-<attr>] */
+  const optPick = (title, attr, opts, def, pos) => {
+    const key = 'orbit-skin-' + attr; let cur = new URLSearchParams(location.search).get(attr) || localStorage.getItem(key) || def;
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;z-index:99;' + pos + ';display:flex;flex-wrap:wrap;gap:4px;align-items:center;max-width:calc(100vw - 24px);background:rgba(255,255,255,.96);border-radius:14px;padding:6px 8px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 8px 24px -6px rgba(0,0,0,.45);font:600 12px Inter,"Noto Sans JP",system-ui,sans-serif;color:#1D1D20';
+    const render = () => {
+      document.documentElement.dataset[attr] = cur; localStorage.setItem(key, cur);
+      box.innerHTML = '<span style="color:#8A8A91;margin-right:2px">' + title + '</span>' + opts.map(([v, t]) => '<span data-v="' + v + '" style="cursor:pointer;padding:4px 9px;border-radius:9px;' + (v === cur ? 'background:#1D1D20;color:#fff' : 'background:#F1F1F3') + '">' + t + '</span>').join('');
+      const h = opts.find((o) => o[0] === cur); if (h && h[2]) h[2]();
+    };
+    box.addEventListener('click', (e) => { const s = e.target.closest('[data-v]'); if (s) { cur = s.dataset.v; render(); } });
+    document.body.appendChild(box); render();
+  };
+  const D = ${JSON.stringify(kind)} === 'd';
   if (${JSON.stringify(dark)}) {
-    const D = ${JSON.stringify(kind)} === 'd';
     const x = document.createElement('style');
     x.textContent = 'html,body{background:#050506!important}' + (D ? 'html body #' + BID + '{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px -10px rgba(0,0,0,.9)!important}' : '') + 'body > .ns-acc{display:none!important}';
     document.head.appendChild(x);
     const ln = document.createElement('link'); ln.rel = 'stylesheet'; ln.href = ${JSON.stringify(abs('dark-g.css?t=' + Date.now()))}; document.head.appendChild(ln);
-    const b = document.createElement('button');
-    b.style.cssText = 'position:fixed;z-index:99;' + (D ? 'left:12px;bottom:12px' : 'left:50%;transform:translateX(-50%);bottom:92px') + ';border:0;border-radius:999px;padding:8px 14px;font:600 12px Inter,"Noto Sans JP",sans-serif;background:#fff;color:#111;box-shadow:0 4px 16px rgba(0,0,0,.5);cursor:pointer';
-    const lbl = () => { b.textContent = ln.disabled ? '深色：现在（点切到新方案）' : '深色：新方案（点切回现在）'; };
-    b.onclick = () => { ln.disabled = !ln.disabled; lbl(); }; lbl(); document.body.appendChild(b);
-  } else bgPick(${JSON.stringify(kind)});
+    const on = () => { ln.disabled = false; }, off = () => { ln.disabled = true; };
+    optPick('深色', 'dk', [['now', '现在', off], ['a', 'A 中性+高光', on], ['b', 'B 暖炭', on], ['c', 'C 纯黑', on], ['d', 'D 细线', on]], 'b', D ? 'left:12px;bottom:12px' : 'left:12px;right:12px;bottom:88px');
+  } else {
+    bgPick(${JSON.stringify(kind)});
+    if (!D) {
+      const ln = document.createElement('link'); ln.rel = 'stylesheet'; ln.href = ${JSON.stringify(abs('tabbar.css?t=' + Date.now()))}; document.head.appendChild(ln);
+      optPick('导航', 'tb', [['white', '白色'], ['well', '凹槽'], ['ink', '墨色'], ['glass', '磨砂']], 'well', 'left:12px;right:12px;bottom:88px');
+    }
+  }
 })(0);
 <\/script>`;
   html = html.replace(/<head>/i, `<head><base href="${abs(src)}"><meta name="viewport" content="width=device-width, initial-scale=1">`)

@@ -1,0 +1,24 @@
+/* 浅色手机底部导航 · 四种做法（html[data-tb]，view.html 切换）。问题：白色胶囊和白卡片一样，没有边界感。 */
+/* white：现在 kit 里的（半透明白 + 模糊 + 浮起）——对照用 */
+
+/* well · 凹槽导航（推荐）：导航条比底色深一档、往里凹，选中项是白色浮起块——和页签（底槽 + 浮起选中块）同一套语言 */
+html[data-tb="well"] body .m3.m3.m3.m3.mw.refined:not([data-theme="dark"]) .mw-tab {
+  background: color-mix(in oklab, #E6E1D8 90%, transparent) !important; -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: inset 0 1px 3px rgba(60,40,20,.14), 0 0 0 1px rgba(60,40,20,.06), 0 10px 24px -10px rgba(60,40,20,.25) !important;
+}
+html[data-tb="well"] body .m3.m3.m3.m3.mw.refined:not([data-theme="dark"]) .mw-tab a.on { background: #fff !important; color: var(--ink) !important; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(60,40,20,.10), 0 1px 2px rgba(60,40,20,.12), 0 4px 8px -2px rgba(60,40,20,.16) !important; }
+html[data-tb="well"] body .m3.m3.m3.m3.mw.refined:not([data-theme="dark"]) .mw-tab a.on svg { color: var(--acc); }
+
+/* ink · 墨色胶囊：浅色里放一条深色导航，和白卡片反差最大（Arc 手机、Revolut、不少新 App 的浮动导航） */
+html[data-tb="ink"] body .m3.m3.m3.m3.mw.refined:not([data-theme="dark"]) .mw-tab {
+  background: rgba(29,29,32,.94) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 28px -8px rgba(30,20,10,.45) !important;
+}
+html[data-tb="ink"] body .m3.m3.m3.m3.mw.refined:not([data-theme="dark"]) .mw-tab a { color: #A9A9B0 !important; }
+html[data-tb="ink"] body .m3.m3.m3.m3.mw.refined:not([data-theme="dark"]) .mw-tab a.on { background: rgba(255,255,255,.14) !important; color: #fff !important; }
+
+/* glass · 磨砂玻璃：大半透明，透出下面的内容并强模糊，像 iOS 的玻璃材质；和不透明的白卡片靠「透」区分 */
+html[data-tb="glass"] body .m3.m3.m3.m3.mw.refined:not([data-theme="dark"]) .mw-tab {
+  background: rgba(243,241,236,.55) !important; -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.35), 0 0 0 1px rgba(60,40,20,.10), 0 12px 30px -8px rgba(60,40,20,.28) !important;
+}
