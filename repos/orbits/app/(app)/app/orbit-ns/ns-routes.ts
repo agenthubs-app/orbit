@@ -42,6 +42,8 @@ export const NS_PAGES = {
   hostOps: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
   hostCheckin: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/check-in\/?$/u,
   hostProfiles: /^\/app\/events\/center\/profiles(?:\/[^/]+)?\/?$/u,
+  // 主催者の公開ページ（NSW4-H · H6 · auth-onboarding 稿 E / auth-host-mobile 稿 F）：/o/<slug>（在 /app 之外、未登录可看；/app/o/<slug> 只是跳转）。
+  organizerPublic: /^\/o\/[^/]+\/?$/u,
   // 認証・オンボーディング（NSW4-auth · auth-onboarding 稿 A–D）：落地页（未登录的 / 与 /app）、认证弹窗四个路由、
   // 邮件确认落地页 /verify-email、新用户引导 /app/profile/onboarding、はじめの 2 ステップ /app/start（在新外壳里）。
   authLanding: /^\/(?:app\/?)?$/u,
@@ -73,7 +75,7 @@ export const NS_PAGES = {
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions"]);
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start"]);
 
 /**
  * 同一路由里还没有新风格设计的部分（查询参数决定）→ 仍走旧页面 + 旧壳。

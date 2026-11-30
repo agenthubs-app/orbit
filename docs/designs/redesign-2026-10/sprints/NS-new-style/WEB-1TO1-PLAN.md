@@ -230,6 +230,13 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 | 24–27 はじめの 2 ステップ（人脈 3 人 / 最初のプラン / 完了 / 読み込めない） | `/app/start` · `start`（在新外壳 `NsShell` 里） | `NsStart.tsx` | `readStartGuideForActor`（`contactsStepDone` / `hasActivePlan`）、`StepPlan` 的计划生成入口；2 步不分先后、不上锁（11-30 用户定「引导可选」），旧 3 步里的「目標」不再单独显示 |
 
 - **缺 / 待定**：电脑 15「読み込み中」与 23「再開」的「（1 / 3 完了）」由现有草稿推得出；落地页 Hero 的产品画面 / 浮卡是固定插图（设计稿写死的示例人名），照画不接数据；全站邮箱未验证提醒条 `.au-vn` 在 NsShell 里（主会话的外壳），本组只在引导 / はじめの 2 ステップ 自己画。
+- **已完成（2026-11-30 夜，接手会话；提交 c68e18757，未切换）**：
+  - 新写：`orbit-ns/auth/`（`NsLanding` / `NsAuthModal` 四视图 / `NsVerifyEmail` / `auth-copy` / `auth-vm`）、`orbit-ns/onboarding/`（`NsOnboarding` + copy / vm / live）、`orbit-ns/start/`（`NsStart` + copy / vm）；示例数据 `shared/mock/ns-design/{auth,onboarding,start}.ts`；引导状态与读写抽到 `orbit-2026/onboarding/use-onboarding-flow.ts`（旧 OnboardingFlow 与 NsOnboarding 共用，行为不变，impact LOW，auth / onboarding / start 相关单测 185 条全过）。`NsShell` 加 `desktopTop` / `frameClass`，`NsRoot` 加 `frameClass`（不传时 DOM 不变）。
+  - 开关：8 个键进 `NS_LIVE_READY`（ns-routes.ts，待主会话提交；`tests/ui/ns-routes-auth.test.ts` 已改为 live-ready 断言，ns-routes.ts 提交前这条会失败）。
+  - 门禁（--no-cache，:3042）：`web-NS-auth.json` 56/56（run-03 + run-04 单张缺块重跑），raw 0–0.0027；`web-NS-start.json` 16/16（run-01 + run-02），raw 0–0.0016；`web-NS-onboarding.json`（新建，电脑 #14–#22 / 手机 28–45）35/36，raw 0–0.0007，0 未归因。证据 `~/orbit-sprint-evidence/new-style/{auth,onboarding,start}/`。
+  - 修的问题：① :3042 首次编译时 Google 字体没下载成功，next/font 把 Inter 落成「Inter Fallback」并缓存进 `.next-ns-auth`（手机稿整批 0.02–0.05 超阈）——删构建目录重起即好（**以后门禁成片失败先查 `--ns-font-inter` 是不是 'Inter'**）；② 手机稿自己紹介正文多包了一层 span，kit `.mw .att > .ab:not(:has(> *))` 的 10px 12px / 22px 失效；③ `ns-x-network` 只挂电脑画框（手机稿不载 ns-ext-network，`.card > .att:only-child { margin:-2px }` 漏到手机）；④ 中 / 英文下「JPG・PNG・HEIC」与格式错误分隔符的日文中点。
+  - 真实账号走查（:3042 不带示例数据，qa）：落地页 / 4 个认证路由 / `/verify-email?token=` 假令牌（未登录）+ 引导 / はじめの（登录）× ja 四宽浅深 + zh / en 390 / 1440 浅深与 834 / 1024 浅 = 180 次；无页面报错、无 4xx / 5xx、无横向溢出；zh / en 下剩下的日文只在活动数据（会場名）里。证据 `~/orbit-sprint-evidence/new-style/auth/live-01/`。
+- **待用户定 / 下一步**：① `W-NS-OB-D08D`（第 3 步 生成できなかった · 电脑深色）：设计稿深色的 `.tarea.focus` 被深色底色规则盖掉（kit 层叠），产品 `product.css` 的真实焦点框照浅色稿画——要么认这是设计稿深色的漏画（推荐，对标所有成熟产品深色也有焦点框），要么产品深色去掉焦点框；② /app/start 上 qa 账号会叠出旧风格的「プロフィールを確認してください」（MatchFieldsConfirm，全局，不属本组）——归 NSW4-G2 全局浮层换新；③ 引导「修复模式」（迁移账号补资料）设计稿没画，仍用旧 OnboardingFlowView；④ 切换上线与删旧文件等用户点头。
 
 ### NSW4-G · 設定 + 全局浮层（settings 稿 37 块 + global-overlays 稿 39 块 + overlays-settings 手机稿 83 块，2026-11-30 起；进行中，未切换）
 - **分批**：G1 設定（电脑 settings 稿 + 手机稿「六 · 設定」+「設定 · 一覧」）→ G2 全局浮层（电脑 global-overlays 稿 + 手机稿 一～五）。浅 / 深 = 电脑稿内切换（`[data-ctl="theme2"]`），手机稿各浅深两块。
@@ -249,6 +256,25 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 | 36–38 面談の詳細 / 動かす / キャンセル | Task › カレンダー 的面談（与 NSW4-E 协调入口） | 待定 | `settings/meeting/*` | 现有面談接口（appointment） |
 | G2 ⌘K 1–8 · iOrbit 二级 · 受信箱 二级 · 全局状态 · ホーム編集 | 全局（⌘K / 手机整页搜索）、/app/agent、/app/inbox、/app/home | `search` 等（G2 开工时补） | `orbit-ns/global/*` | `CommandPalette` 的搜索接口、iOrbit 会話接口、通知接口、home 布局接口 |
 - **缺 / 决定 / 门禁 / 走查**：各分区做完时在本节补。
+
+#### NSW4-H 交接说明（2026-11-30 晚，协调会话收尾；用户定：由新会话接手本组）
+- **现状：没有一张画板过门禁，没有任何提交。** 三个后台小批（H1 / H2 / H6）开工约 20 分钟后随会话重启中断，H3 / H4 / H5 没开工。
+- **已定、可直接用**：上面的分批表（H1–H5）+ H6 主催者の公開ページ（手机稿 `.m3` 54–65 = 稿内 28–33，设计协调会话 11-30 定归本组；电脑画板据 H6 的注释在 auth-onboarding 稿 E，接手后先核对）。`ns-routes.ts` 已加 7 个键：`hostCenter` `hostNew` `hostEdit` `hostOps` `hostCheckin` `hostProfiles` `organizerPublic`（都不在 `NS_LIVE_READY`）。`.claude/launch.json` 有 `orbits-ns-host`（:3043，`.next-ns-host`，带示例数据）与 `orbits-ns-host-live`（:3044，`.next-ns-host-live`，不带）两项；`orbits-ns-host` 的环境变量里还没有 `organizerPublic` / `ns-organizerPublic`，做 H6 前要加。
+- **工作区里未提交的半成品（类型检查无报错，门禁没跑过，未自查）**：
+  - H1 主催一级页：`orbit-ns/host/center/`（`NsHostCenterScreen.tsx` 352 行、`center-live.ts`、`center-vm.ts`、`center-copy.ts`、`hc-date.ts`）、`shared/mock/ns-design/host-center.ts`、`scripts/visual/views/web-NS-host-center.json` + `attribution-NS-host-center.json`、`app/(app)/app/events/center/page.tsx` 的开关分支。门禁只起了个头（`~/orbit-sprint-evidence/new-style/host-center/run-01/` 两个空目录）。
+  - H1 イベントを作成：只有 `orbit-ns/host/form/form-copy.ts`（文案表）；`host/profiles/` 是空目录。
+  - H6 公開ページ：`orbit-ns/host/public/`（`NsOrganizerPublic.tsx` 257 行、`public-vm.ts`、`public-copy.ts`）、`shared/mock/ns-design/host-public.ts`、`app/o/[slug]/page.tsx` 的开关分支。没有门禁清单。
+  - H2 運営外框：**什么都没落盘**（`host-parts.tsx`、`console/`、各页签占位文件、`host/README.md` 都不存在）。
+- **下一步从哪开始**：① 先做 H2 的運営外框（头卡 / 页签 / 摘要带 `host-parts.tsx` + `NsHostConsole` + 各页签占位文件与签名），H3 / H4 / H5 都依赖它；② 同时把 H1 主催一级页接着做到过门禁（先把半成品对着画板逐段核对，不要默认它是对的）；③ H1 作成 / 主催者ページ、H6 与外框无关，可并行。
+- **给执行者的说明原文**在协调会话的临时目录（重启可能被清）：`/private/tmp/claude-501/-Users-li-work-orbit/a5b812f3-6de3-4990-b20e-6ef16ddba9bb/scratchpad/host-brief.md`；要点：只改自己目录、共用文件只追加且不提交（`ns-routes.ts`、本文件由 Web 主会话统一提交）、示例数据只动态 import、文字 `{ ja, zh, en }`、不跑付费 AI（告知读取 / マッチング生成用 `page.route` 拦截）。
+- **踩过的坑**：
+  - 设计稿是 JS 生成的，画板没有 id / 标题属性：用 Playwright 打开后按 `.m3` 序号取（电脑 39 张；手机稿 154 张里偶数浅、奇数深，主催 = 76–153，公開ページ = 54–65）。
+  - `ns-ext-host.css` / `ns-mobile-ext-mwh.css` 的规则只作用于带 `ns-x-<区>` 类的元素，页面根和借用的浮层根都要加。
+  - 受付 在设计稿里是運営的一个页签，现有路由是独立的 `/operations/check-in`（不挂壳的 kiosk）：外框要能被那个路由复用。
+  - `/app/events/<id>/edit` 没有单独画板：按「编辑 = 同一张表单预填」处理（对标成熟产品），要不要单独设计待用户定。
+  - `/o/<slug>` 在 /app 之外：`organizerPublic` 键的正则不是 /app 路径，kit 样式与 `NsRoot` 的挂法要照 auth-onboarding 组的未登录页面先例。
+  - :3043 首次编译慢（首个请求 2 分钟以上）；后台子任务会随会话重启中断且不留完成记录——接手的会话最好自己做或分小段提交。
+  - :3052（`.next-ns-all`，用户预览）和 :3057（`.next-ns-tkd`）是别人的 server，不要碰。
 
 ### P2 以后（开工时按 P1 格式补全）
 | 页 | 路由 | 设计稿 | 现有界面（切换后删） |
@@ -330,3 +356,4 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 - 2026-11-30 深夜：NSW4-C 加人流程（名刺をスキャン / まとめて追加 / 読み取り / 確認 / 完了 / 期限切れ / 手入力 / 統合 / LinkedIn・CSV・vCard 取り込み 1–3 / 4 / 更新の提案 空・少し）新风格完成（门禁 52/52，raw 0–0.0028，1 带 × 2 张归因 [data]；network-overlays 回归全过；qa 走查见 §10；不调 OCR；未切换、未提交），详见 §10 NSW4-C。
 - 2026-11-30 深夜：NSW4-D イベント二级（详情 8 状态 + ⋯ / 取消、参加登録 3 步、会場モード 受付前 / 現場 / R2 / 当日参加 / おすすめ / 全員、参加イベント（+ 参加コード）、評価 結果 / 読み取り中 / 失敗 / ポスター補完、会う準備、参加者一覧 + 手机人のページ、ふりかえり 空 / 少量 / 大量 + お礼の下書き）新风格完成（门禁 `web-NS-events-detail.json` 120/120，raw 0–0.0017，0 未归因；web-NS-events 8/8、web-NS-home 10/10 回归；qa 走查 120 次无报错；不调付费 AI、不写真实活动；今日のレポート / まとめて人脈に追加 / 面談 / 申込内容を編集 抽屉 / Web で開いたとき 未做；未切换、未提交），详见 §10 NSW4-D。
 - 2026-11-30 深夜：NSW4-E Task 二级（カレンダー 月 多い / 少ない / 空 / 一部読めない · 週 · 日、メモ 多い / 手机詳細 / 空、タスクの詳細 + 削除の確認）新风格完成（门禁 42/42：run-03 33 张一次过 + 9 张设计侧未加载 / 机器忙单独重跑 run-04 全过，raw 0.0001–0.0013，超阈 0、未归因 0；web-NS-task 12/12、web-NS-home 10/10 回归全过；qa 走查 カレンダー / メモ / タスクの詳細 × ja 1440 / 1920 / 834 / 390 浅深 + zh / en 1440 / 390 = 36 次：无页面报错、无 4xx / 5xx、无横向溢出、zh / en 下界面无日文；実測：週 / 日 切换与 ‹ ›、手机「完了」→ 回 To-do（completed）、电脑「タスクを削除」→ 確認 → 削除（临时任务，已清理）；未切换、未提交），详见 §10 NSW4-E。プラン 与其余浮层本批未做（清单见 §10 NSW4-E「没做」）。
+- 2026-11-30 夜：NSW4-auth 認証・オンボーディング（落地页 / 认证弹窗 4 路由 / メール確認 / 新用户引导 / はじめの 2 ステップ）新风格完成并提交 c68e18757（门禁 auth 56/56、start 16/16、onboarding 35/36，raw 0–0.0027，0 未归因；1 张待用户定深色焦点框；接真实数据，三语 / 四宽度 / 浅深走查 180 次无报错；未切换），详见 §10 NSW4-auth。
