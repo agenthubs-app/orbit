@@ -7,13 +7,16 @@ export const NS_PAGES = {
   tasks: /^\/app\/tasks\/?$/u,
   inbox: /^\/app\/inbox\/?$/u,
   agent: /^\/app\/agent\/?$/u,
+  // 人脈分析（NSW4-B）：/app/contacts/dashboard；下钻名簿 /app/contacts/analysis/<维度>/<桶>。
+  analysis: /^\/app\/contacts\/dashboard\/?$/u,
+  drill: /^\/app\/contacts\/analysis\/[^/]+\/[^/]+\/?$/u,
   // 人物ページ /app/contacts/<id>：排除同层的非人物路由（new / dashboard / analysis，以及旧原型目录名）。
   contact: /^\/app\/contacts\/(?!(?:new|dashboard|analysis|card-batch-0918|ingest-v2|network-0918|compose-app-[^/]*)(?:\/|$))[^/]+\/?$/u,
 } as const;
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact"]);
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill"]);
 
 /**
  * 同一路由里还没有新风格设计的部分（查询参数决定）→ 仍走旧页面 + 旧壳。

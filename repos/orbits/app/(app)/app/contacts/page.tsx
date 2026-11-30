@@ -29,6 +29,8 @@ export default async function AppContactsPage({ searchParams }: { searchParams?:
       // NSW4-A 浮层画板（network-detail 稿）：?nsfx= 打开即在那个浮层（底页 = 示例人脈）。
       const raw = (await (searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>))).nsfx;
       const overlay = NS_NETWORK_OVERLAYS.find((v) => v === (Array.isArray(raw) ? raw[0] : raw));
+      // NSW4-B：network-detail 稿 A7「人脈 · 読み込み中（骨架）」。
+      if ((Array.isArray(raw) ? raw[0] : raw) === "loading") return <NsNetworkScreen fixture={nsNetworkDesignFixture()} loading nowIso={new Date().toISOString()} />;
       if (overlay) { const fx = nsNetworkOverlayFixture(overlay); return <NsNetworkScreen fixture={fx.vm ?? nsNetworkDesignFixture()} overlays={fx.actions} nowIso={new Date().toISOString()} />; }
       return <NsNetworkScreen fixture={nsNetworkDesignFixture()} nowIso={new Date().toISOString()} />;
     }

@@ -4,6 +4,7 @@
 //   电脑 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/network-new-style-proposal.html 的 build()
 //   手机 docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/network-mobile.html 的 net()
 // 改结构前先改设计稿；样式全部来自 orbit-ns/kit（不在这里写样式）。
+import "../kit/ns-ext-network.css";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { NsShell } from "../NsShell";
@@ -36,7 +37,7 @@ function MetaCell({ icon, label, sub, warn }: { icon: string; label: string; sub
  * 设计稿的搜索框是一段文字（.lsrch 宽度随文字）。产品要能输入：文字照样画出来（空 = 提示语，有值 = 输入的字），
  * 一个透明的 input 盖在整个框上接收输入（只露光标），这样宽度、字形与设计稿一致。
  */
-function SearchBox({ value, onChange, placeholder, children }: { value: string; onChange: (v: string) => void; placeholder: string; children?: ReactNode }) {
+export function SearchBox({ value, onChange, placeholder, children }: { value: string; onChange: (v: string) => void; placeholder: string; children?: ReactNode }) {
   const text = useRef<HTMLSpanElement>(null);
   const box = useRef<HTMLSpanElement>(null);
   // 光标起点 = 文字起点（图标宽 + 间距 + 内边距随画框不同，量出来）。
@@ -53,20 +54,43 @@ function SearchBox({ value, onChange, placeholder, children }: { value: string; 
 
 /** 演示数据（门禁）传 fixture；否则读现有接口（network-live.ts）。 */
 /** 示例数据（门禁）：overlays = 打开即在某个浮层；initialFilters / initialFilterOpen / fixtureMatched = 絞り込み 画板的状态。 */
-export function NsNetworkScreen({ fixture, nowIso, overlays, initialFilters, initialFilterOpen = null, fixtureMatched }: { fixture?: NsNetworkVM; nowIso: string; overlays?: NsActionsFixture; initialFilters?: NsNetworkFilters; initialFilterOpen?: "desktop" | "mobile" | null; fixtureMatched?: number }) {
+export function NsNetworkScreen({ fixture, nowIso, overlays, initialFilters, initialFilterOpen = null, fixtureMatched, loading = false }: { fixture?: NsNetworkVM; nowIso: string; overlays?: NsActionsFixture; initialFilters?: NsNetworkFilters; initialFilterOpen?: "desktop" | "mobile" | null; fixtureMatched?: number; /** 示例数据：读取中骨架画板 */ loading?: boolean }) {
   const [tab, setTab] = useState<Tab>("all");
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<NsNetworkFilters>(initialFilters ?? NS_EMPTY_FILTERS);
-  const live = useNsNetworkLive(tab, query, filters, nowIso, !fixture);
+  const live = useNsNetworkLive(tab, query, filters, nowIso, !fixture && !loading);
   const vm = fixture ?? live.vm;
-  // 读取中：外壳照常，主区先空（骨架屏属 NSW4 全局状态稿，接入前不画近似骨架）。
-  if (!vm) return <NsShell active="users" main={null} mobile={null} />;
+  // 读取中：network-detail 稿 A7「人脈 · 読み込み中（骨架）」（页名 / 页签 / 工具条先出，名单与分析是同高骨架）。
+  if (!vm || loading) return <NsNetworkSkeleton />;
   return (
     <NsNetworkActions fixture={overlays} takeDeleted={!overlays} onRestored={live.reload}>
       <NsNetworkView vm={vm} tab={tab} setTab={setTab} query={query} setQuery={setQuery} filterLocally={Boolean(fixture)} goPage={live.goPage} loadMore={fixture ? () => undefined : live.loadMore}
         filters={filters} setFilters={setFilters} summary={live.summary} reload={live.reload} initialFilterOpen={initialFilterOpen} fixtureMatched={fixtureMatched} />
     </NsNetworkActions>
   );
+}
+
+/** network-detail 稿 A7（电脑）/ network-detail-mobile 稿 A7（手机）：人脈 · 読み込み中。 */
+function NsNetworkSkeleton() {
+  const t = useNsText();
+  const bn = (k: number) => <div key={k} className="nw2-bn"><div className="nm"><span className="bone c" /><div><span className="bone w60" /><span className="bone w45 h8" /></div></div><div className="nw2-bone-g"><span className="bone w30" /><span className="bone w80 h8" /></div><div className="nw2-bone-g"><span className="bone w60" /><span className="bone w45 h8" /></div><span /></div>;
+  const sk = (k: number) => <div key={k} className="mw-sk"><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>;
+  const search = t({ ja: "名前・会社・メモで検索", zh: "按姓名、公司、笔记搜索", en: "Search people" });
+  const desktop = <>
+    <div className="phd"><div className="r1"><h2>{t({ ja: "人脈", zh: "人脉", en: "Network" })}</h2><span className="sp" /></div><div className="r2"><span className="bone h40" style={{ width: 160 }} /></div></div>
+    <div className="ptabs"><span className="seg3"><span className="on">{t({ ja: "すべて", zh: "全部", en: "All" })}</span><span>{t({ ja: "目標に関係", zh: "与目标相关", en: "Goal-related" })}</span><span>{t({ ja: "要フォロー", zh: "需要跟进", en: "Needs follow-up" })}</span></span><span className="sp" />
+      <div className="tb"><span className="lsrch"><I n="search" />{search}<kbd>/</kbd></span><span className="sp" /><span className="srcs"><span><I n="card" />{t({ ja: "出どころ：すべて", zh: "来源：全部", en: "Source: All" })}<I n="down" /></span></span><span className="fbtn"><I n="sliders" />{t({ ja: "絞り込み", zh: "筛选", en: "Filters" })}</span></div></div>
+    <div className="grid">
+      <div className="col"><div className="card listcard"><div className="thead"><span>{t({ ja: "人", zh: "人", en: "people" })}</span><span>{t({ ja: "つながりのポイント", zh: "关系要点", en: "Key points" })}</span><span>{t({ ja: "最終接点", zh: "最近往来", en: "Last contact" })}</span><span /></div>{Array.from({ length: 7 }, (_, k) => bn(k))}</div></div>
+      <div className="col"><div className="card"><div className="ch"><b>{t({ ja: "人脈分析", zh: "人脉分析", en: "Network analysis" })}</b><span className="sp" /></div><div className="nw2-bone-g"><span className="bone w30" />{[80, 60, 45, 30].map((w) => <span key={w} className={`bone w${w} h8`} />)}<span className="bone w30" style={{ marginTop: 12 }} /><span className="bone h40" /><span className="bone h40" /></div></div></div>
+    </div></>;
+  const mobile = <>
+    <div className="mw-top"><h2>{t({ ja: "人脈", zh: "人脉", en: "Network" })}</h2></div>
+    <div className="card mw-bones"><span className="bone t w40" /><span className="bone b w40" /><span className="bone b" /></div>
+    <div className="mw-add raised c q4">{([["meishi", { ja: "名刺スキャン", zh: "扫名片", en: "Scan card" }], ["memo", { ja: "交流を記録", zh: "记录往来", en: "Log interaction" }], ["qr", { ja: "交換用 QR", zh: "交换用 QR", en: "Swap QR" }], ["stack", { ja: "招待コード", zh: "邀请码", en: "Invite code" }]] as const).map(([k, label]) => <div key={k}><span className={`ill s ${k}`}><i /></span><b>{t(label)}</b></div>)}</div>
+    <div className="mw-tool"><span className="lsrch"><I n="search" /><span>{search}</span></span><span className="ib3"><I n="sliders" /></span></div>
+    <div className="card mw-list" style={{ paddingTop: 6, paddingBottom: 10 }}>{Array.from({ length: 7 }, (_, k) => sk(k))}</div></>;
+  return <NsShell active="users" rootClass="ns-x-network" main={desktop} mobile={mobile} mainStyle={{ "--rcol": "400px" } as React.CSSProperties} />;
 }
 
 /** 设计稿 SK：手机名单滑到底时的骨架行（network-mobile.html）。第一行进入视口 → 读下一批。 */

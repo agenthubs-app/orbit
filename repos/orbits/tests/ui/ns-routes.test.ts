@@ -71,3 +71,17 @@ test("ns-routes: /app/contacts/<id> (人物ページ) is new style and live-read
   assert.equal(nsKeepsOld("contact", {}), false);
   assert.equal(nsPageFor("/app/contacts/abc", ["network"]), null);
 });
+
+test("ns-routes: 人脈分析 (/app/contacts/dashboard) and its 名簿 (/app/contacts/analysis/<dim>/<bucket>) are new style and live-ready", () => {
+  assert.deepEqual(nsEnabledPages({ ORBIT_NS: "analysis,drill", NODE_ENV: "production" }), ["analysis", "drill"]);
+  const on = ["network", "analysis", "drill", "contact"];
+  assert.equal(nsPageFor("/app/contacts/dashboard", on), "analysis");
+  assert.equal(nsPageFor("/app/contacts/dashboard", on, new URLSearchParams("tab=insight")), "analysis");
+  assert.equal(nsPageFor("/app/contacts/analysis/industry/finance", on), "drill");
+  assert.equal(nsPageFor("/app/contacts/analysis/opportunity/reconnect/", on), "drill");
+  assert.equal(nsPageFor("/app/contacts/analysis", on), null);
+  assert.equal(nsPageFor("/app/contacts/analysis/industry", on), null);
+  assert.equal(nsPageFor("/app/contacts", on), "network");
+  assert.equal(nsPageFor("/app/contacts/abc", on), "contact");
+  assert.equal(nsPageFor("/app/contacts/dashboard", ["network", "contact"]), null);
+});

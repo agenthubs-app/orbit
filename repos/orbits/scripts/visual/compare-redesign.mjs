@@ -176,7 +176,7 @@ async function shootDesign(v) {
     const drawn = await frame.evaluate((f) => f.getAttribute("data-theme"));
     if (drawn === "light" || drawn === "dark") target = { ...target, theme: drawn };
   }
-  await frame.evaluate((f, { theme, unroll, kind, removes, asMweb }) => {
+  await frame.evaluate((f, { theme, unroll, kind, removes, evals, asMweb }) => {
     // 画框搬到页面最顶上 (0, 0)、其余内容隐藏，不用滚动就能截：画框原位在文档深处（web.html #0 的 top = 387.25），
     // 带 backdrop-filter 的合成层（.rail）在原位按另一套亚像素对齐栅格化文字，同一行字和实现差出整整 1px 行
     // （R07 返工实测：DOM 位置完全一致；原位清边距也不行，搬到顶部后差异为 0）。b12 等按分组类名用 CSS 嵌套
@@ -210,6 +210,9 @@ async function shootDesign(v) {
     }
     if (kind === "ns1440") f.style.width = "1440px";
     for (const sel of removes) for (const el of f.querySelectorAll(sel)) el.remove();
+    // 套件 view 的 "design-eval"：去画框之后在画框上执行的一小段 JS（参数 f = 画框）。只用于把用户定的规则同样施加到设计侧
+    // （NSW4-B：人脈分析「地域」卡 / 例文按 11-29 规则不画 → 设计侧同样去掉并把三列卡改成两列），不用于掩盖差异。
+    for (const code of evals) new Function("f", code)(f);
     // --design-as-mweb：手机画框（.phone）里画的是手机浏览器网页（如 b11 招待コード接收方 /i/<码>），按 mweb390 同样去掉系统 / 浏览器外壳。
     if (kind === "mweb390" || asMweb) {
       // 手机浏览器画框：状态栏、Safari 地址栏、Home 指示条是浏览器 / 系统外壳，不是网页内容。
@@ -237,7 +240,7 @@ async function shootDesign(v) {
         if (scroll) { scroll.style.position = "relative"; scroll.style.inset = "auto"; scroll.style.overflow = "visible"; scroll.style.minHeight = `${f.getBoundingClientRect().height}px`; }
       }
     }
-  }, { theme, unroll: fullPage && v["design-unroll"] !== "false", kind: target.kind, removes: many(v["design-remove"]), asMweb: v["design-as-mweb"] === true || v["design-as-mweb"] === "true" });
+  }, { theme, unroll: fullPage && v["design-unroll"] !== "false", kind: target.kind, removes: many(v["design-remove"]), evals: many(v["design-eval"]), asMweb: v["design-as-mweb"] === true || v["design-as-mweb"] === "true" });
   await page.waitForTimeout(300);
   const naturalHeight = await frame.evaluate((f) => Math.ceil(f.getBoundingClientRect().height));
   return { ctx, page, frame, board: target, naturalHeight };
@@ -493,7 +496,7 @@ async function runView(v) {
   const pageMode = v["design-page"] === true || v["design-page"] === "true";
   // 新风格设计稿（new-style/ 下，.m3 画框）另起 v: 3，旧画板的缓存键不变。
   const nsDesign = !pageMode && local && /(^|\/)new-style\//.test(resolveDesignPath(DESIGN_DIR, String(v.design).split("?")[0]));
-  const cache = hash ? designCache({ v: pageMode ? 2 : nsDesign ? 3 : 1, hash, design: v.design, board: v.board ?? null, boardIndex: v["board-index"] ?? null, kind: v["board-kind"] ?? null, nth: v["board-nth"] ?? null, width: v.width, theme: v.theme, fullPage: v.fullPage, click: many(v["design-click"]), remove: many(v["design-remove"]), unroll: v["design-unroll"] ?? null, ...(v["design-scroll-anchor"] ? { scrollAnchor: v["design-scroll-anchor"] } : {}), ...(v["design-as-mweb"] ? { asMweb: true } : {}), ...(pageMode ? { page: true, clip: v["design-clip"] ?? null, clipBottom: v["design-clip-bottom"] ?? null } : {}) }) : null;
+  const cache = hash ? designCache({ v: pageMode ? 2 : nsDesign ? 3 : 1, hash, design: v.design, board: v.board ?? null, boardIndex: v["board-index"] ?? null, kind: v["board-kind"] ?? null, nth: v["board-nth"] ?? null, width: v.width, theme: v.theme, fullPage: v.fullPage, click: many(v["design-click"]), remove: many(v["design-remove"]), ...(v["design-eval"] ? { eval: many(v["design-eval"]) } : {}), unroll: v["design-unroll"] ?? null, ...(v["design-scroll-anchor"] ? { scrollAnchor: v["design-scroll-anchor"] } : {}), ...(v["design-as-mweb"] ? { asMweb: true } : {}), ...(pageMode ? { page: true, clip: v["design-clip"] ?? null, clipBottom: v["design-clip-bottom"] ?? null } : {}) }) : null;
   const meta = cache?.meta();
   let d = null, board, designNatural, designPng = null, cached = false, designStyles = null;
   v.regionBox = v.region ? String(v.region).split(",").map(Number) : null;

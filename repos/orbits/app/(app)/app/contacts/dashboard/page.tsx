@@ -14,6 +14,9 @@ import { getOrbitServerLanguage } from "../../orbit-language-server";
 import { NetworkAnalysisScreen } from "../../orbit-2026/network-analysis/NetworkAnalysisScreen";
 import { analysisTabFrom } from "../../orbit-2026/network-analysis/analysis-labels";
 import { loadNetworkAnalysisPage } from "../../../../../features/network-analysis/analysis-page-loader";
+import { NsAnalysisScreen } from "../../orbit-ns/analysis/NsAnalysisScreen";
+import { nsDesignFixtureOn, nsEnabledPages } from "../../orbit-ns/ns-routes";
+import { NS_ANALYSIS_VARIANTS, nsAnalysisDesignFixture } from "../../../../../shared/mock/ns-design/analysis";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +29,18 @@ export default async function AppContactsDashboardPage({ searchParams }: {
   if (!actor) throw new Error("Authenticated Orbit account membership is unavailable.");
   const [params, language] = await Promise.all([searchParams, getOrbitServerLanguage()]);
   const initialTab = analysisTabFrom(typeof params?.tab === "string" ? params.tab : null);
+  // 新风格 NSW4-B（sprints/NS-new-style/WEB-1TO1-PLAN.md §10）：ORBIT_NS 含 analysis 时走新页面；
+  // 本机门禁：非生产且 ORBIT_REDESIGN_MOCK 含 ns-analysis 时用设计稿示例数据（?nsfx=locked|ref|noplan|error 选画板，?tab= 选页签），不读库。
+  if (nsEnabledPages().includes("analysis")) {
+    const nowIso = new Date().toISOString();
+    if (nsDesignFixtureOn("analysis")) {
+      const raw = params?.nsfx;
+      const variant = NS_ANALYSIS_VARIANTS.find((v) => v === (Array.isArray(raw) ? raw[0] : raw)) ?? "default";
+      return <NsAnalysisScreen view={null} snapshot={null} evidenceNames={{}} nowIso={nowIso} initialTab={initialTab} fixture={nsAnalysisDesignFixture(variant)} />;
+    }
+    const data = await loadNetworkAnalysisPage({ id: actor.id, workspaceId: actor.workspaceId }, language);
+    return <NsAnalysisScreen view={data.view} snapshot={data.snapshot} evidenceNames={data.evidenceNames} nowIso={nowIso} initialTab={initialTab} />;
+  }
   const data = await loadNetworkAnalysisPage({ id: actor.id, workspaceId: actor.workspaceId }, language);
   return <NetworkAnalysisScreen language={language} view={data.view} snapshot={data.snapshot} evidenceNames={data.evidenceNames} initialRail={data.rail} initialTab={initialTab} />;
 }
