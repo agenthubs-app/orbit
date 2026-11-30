@@ -5970,6 +5970,11 @@
               "optional": false,
               "kind": "text",
               "type": "string"
+            },
+            "ja": {
+              "optional": true,
+              "kind": "text",
+              "type": "string"
             }
           }
         },
@@ -7304,6 +7309,11 @@
         },
         "en": {
           "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "ja": {
+          "optional": true,
           "kind": "text",
           "type": "string"
         }
