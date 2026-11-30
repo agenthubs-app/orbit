@@ -10,6 +10,8 @@
  *   （typed delivery）按每日频控转成推送。
  * - mock / 测试：进程内存储（写操作串行；失败时码与连接表回滚到写之前）。
  */
+import { readProfileAvatar } from "../../shared/api-schema/profile-account";
+import type { ProfileAvatarContract } from "../../shared/contract/profile";
 import { resolveModuleMode } from "../../shared/services/module-mode";
 import { createMemoryLiveRecordStore, type LiveRecordStoreLike } from "../../shared/storage/live-record-store";
 import { createPostgresLiveRecordStore } from "../../shared/storage/postgres-live-record-store";
@@ -225,6 +227,40 @@ export async function inviteLinkedContactIds(actorId: string): Promise<string[]>
   const runtime = getConfiguredInviteCodeRuntime();
   if (!runtime) return [];
   return runtime.service.linkedContactIds(actorId);
+}
+
+/**
+ * 2026-11-30 プロフィール画像：给定的（本页上 sourceChip = self 的）联系人 → 对方 Orbit 资料里选的头像（publicProfile.avatar）。
+ * 一次查询：生效招待连接找到对方的用户 ID，每人按主键顺序取最新一份资料（同 GET /api/profile 的资料记录）。只回合法且选过的。
+ */
+export const INVITE_LINKED_AVATARS_SQL = `with peers as (
+  select inviter_contact_id as contact_id, redeemer_actor_id as peer_id from invite_connections
+   where workspace_id = $1 and unlinked_at is null and inviter_actor_id = $2 and inviter_contact_id = any($3::text[])
+  union all
+  select redeemer_contact_id, inviter_actor_id from invite_connections
+   where workspace_id = $1 and unlinked_at is null and redeemer_actor_id = $2 and redeemer_contact_id = any($3::text[])
+)
+select peers.contact_id, profile.avatar
+  from peers
+  cross join lateral (
+    select p.payload->'publicProfile'->'avatar' as avatar from orbit_records p
+     where p.workspace_id = $1 and p.collection_name = 'profiles' and p.lifecycle_state <> 'deleted'
+       and p.payload->'accountId' = to_jsonb(peers.peer_id) and (p.user_id is null or p.user_id = peers.peer_id)
+     order by coalesce(p.occurred_at, p.updated_at) desc, p.updated_at desc
+     limit 1
+  ) profile
+ where profile.avatar is not null`;
+
+export async function inviteLinkedContactAvatars(actorId: string, contactIds: readonly string[]): Promise<Map<string, ProfileAvatarContract>> {
+  const avatars = new Map<string, ProfileAvatarContract>();
+  const runtime = getConfiguredInviteCodeRuntime();
+  if (!runtime || contactIds.length === 0) return avatars;
+  const { rows } = await runtime.client.query<{ contact_id: string; avatar: unknown }>(INVITE_LINKED_AVATARS_SQL, [runtime.workspaceId, actorId, [...new Set(contactIds)]]);
+  for (const row of rows) {
+    const avatar = readProfileAvatar(row.avatar);
+    if (avatar) avatars.set(String(row.contact_id), avatar);
+  }
+  return avatars;
 }
 
 /** 测试用：内存实现（不连库）。 */

@@ -2,6 +2,7 @@
 // 每个字段对应设计稿上的一处文字 / 数字；数据来源对照见 sprints/NS-new-style/WEB-1TO1-PLAN.md §10。
 // 界面文字（标签、标题）= NsText { ja, zh, en }；数据（人名、公司、备忘、已按语言排好的字）= string。
 // 设计稿示例数据在 shared/mock/ns-design/network.ts。
+import type { ProfileAvatarContract } from "../../../../../shared/contract/profile";
 import type { NsMsg, NsText } from "../ns-text";
 
 export type NsTagKind = "goal" | "offer" | "todo" | "ask" | "plain";
@@ -14,6 +15,8 @@ export interface NsNetworkPerson {
   /** 「会社 · 役職」 */
   org: string;
   tone: NsAvatarTone;
+  /** 2026-11-30 プロフィール画像：已连上的 Orbit 用户选的头像（卡片的 avatar）；没有 = 按 ID 挑。 */
+  avatar?: ProfileAvatarContract;
   density: 1 | 2 | 3;
   /** 要点标签；没有可说的 → null（只显示备忘） */
   tag: NsText | null;
@@ -30,7 +33,7 @@ export interface NsNetworkVM {
   total: number;
   addedThisMonth: number;
   /** 今月追加：头像叠最多 3 个 + 名字（多于 2 人时「ほか N 人」） */
-  addedPeople: { id: string; initial: string; tone: NsAvatarTone; name: string }[];
+  addedPeople: { id: string; initial: string; tone: NsAvatarTone; name: string; avatar?: ProfileAvatarContract }[];
   addedOthers: number;
   tabs: { all: number; goal: number; follow: number };
   people: NsNetworkPerson[];
@@ -40,7 +43,7 @@ export interface NsNetworkVM {
   many: boolean;
   /** 电脑翻页（many 时）：当前页（1 起）、总页数、本页起止、匹配总数；手机滑到底：还有没有下一批 */
   paging: { page: number; pages: number; from: number; to: number; matched: number; mobileHasMore: boolean };
-  opportunities: { id?: string; initial: string; tone: NsAvatarTone; name: string; tag: NsText; tagKind: NsTagKind; reason: string }[];
+  opportunities: { id?: string; initial: string; tone: NsAvatarTone; avatar?: ProfileAvatarContract; name: string; tag: NsText; tagKind: NsTagKind; reason: string }[];
   /** 招待コード；还没有码 → null */
   inviteCode: string | null;
   analysis: {

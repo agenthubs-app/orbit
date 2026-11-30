@@ -80,7 +80,7 @@ function person(card: ContactCardDTO, links: ReadonlyMap<string, ContactGoalRela
   const base = card.density === 2 || card.density === 3 ? card.density : 1;
   return {
     id: card.id, initial: initials(card.displayName), name: card.displayName,
-    org: [card.organization.trim(), card.role.trim()].filter(Boolean).join(" · "), tone: toneOf(card.id),
+    org: [card.organization.trim(), card.role.trim()].filter(Boolean).join(" · "), tone: toneOf(card.id), ...(card.avatar ? { avatar: card.avatar } : {}),
     density: card.goalRelated ? 3 : base, tag: p.tag, tagKind: p.kind, memo: p.memo,
     touchIcon: tc.icon, touchHow: tc.how, touchWhen: tc.when, touchWarn: p.kind === "todo",
   };
@@ -260,14 +260,14 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
     return {
       total,
       addedThisMonth,
-      addedPeople: addedPeople.map((c) => ({ id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), name: c.displayName })),
+      addedPeople: addedPeople.map((c) => ({ id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), name: c.displayName, ...(c.avatar ? { avatar: c.avatar } : {}) })),
       addedOthers: Math.max(0, addedThisMonth - Math.min(2, addedPeople.length)),
       tabs: { all: total, goal: summary.tabCounts?.goalRelated ?? 0, follow: summary.tabCounts?.needsFollowUp ?? 0 },
       people,
       mobilePeople: (mobile?.items ?? list).map((c) => person(c, links, hasPlan, nowMs, t, language)),
       many: total > NS_NETWORK_PAGE,
       paging: { page, pages: Math.max(1, Math.ceil(matchedTotal / NS_NETWORK_PAGE)), from: list.length ? (page - 1) * NS_NETWORK_PAGE + 1 : 0, to: (page - 1) * NS_NETWORK_PAGE + list.length, matched: matchedTotal, mobileHasMore: Boolean(mobile?.cursor) },
-      opportunities: base.follow.map((c) => { const p = point(c, links.get(c.id), hasPlan, language, t); return { id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), name: c.displayName, tag: p.tag ?? POINT.promise[0], tagKind: p.tag ? p.kind : "todo", reason: c.nextActionPreview.trim() || p.memo }; }),
+      opportunities: base.follow.map((c) => { const p = point(c, links.get(c.id), hasPlan, language, t); return { id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), ...(c.avatar ? { avatar: c.avatar } : {}), name: c.displayName, tag: p.tag ?? POINT.promise[0], tagKind: p.tag ? p.kind : "todo", reason: c.nextActionPreview.trim() || p.memo }; }),
       inviteCode: invite,
       analysis: analysis(summary, view, language, t, at),
       tiers: summary.tierGroupCounts ?? null,

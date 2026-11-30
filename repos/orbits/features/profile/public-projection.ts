@@ -33,6 +33,7 @@ export function projectPublicProfile(
     ...(profile.spokenLanguages !== undefined
       ? { spokenLanguages: [...profile.spokenLanguages] }
       : {}),
+    ...(profile.avatar ? { avatar: { ...profile.avatar } } : {}),
     updatedAt: profile.updatedAt,
   };
 }

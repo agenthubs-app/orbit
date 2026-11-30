@@ -2,6 +2,7 @@
  * Owner: 乙 (R11a 人脈; list cards since sprint 0116). Used by: Web 人脈 (/app/contacts), App 人脈 (sync mirror), R10 home.
  * The R11a fields are optional and read tolerantly (contract rule 10); older deployments omit them.
  */
+import type { ProfileAvatarContract } from "./profile";
 import type { RelationshipTierGroup } from "./relationship-strength";
 
 export type ContactCardSourceChip = "meishi" | "linkedin" | "phone" | "manual" | "self" | "event";
@@ -60,6 +61,11 @@ export interface ContactCardDTO {
    * 列表页与 App 同步镜像都带；还没算出强度的人不带。未知值读作没有。
    */
   relationshipTierGroup?: RelationshipTierGroup | undefined;
+  /**
+   * 2026-11-30 プロフィール画像：联系人是已连上的 Orbit 用户（生效招待连接，sourceChip = self）且对方选过头像时，带对方资料里的
+   * `publicProfile.avatar`。列表页与 App 同步镜像都带；没注册的名片联系人不带（客户端按联系人 ID 固定挑一张）。读时宽容，不合法 = 没有。
+   */
+  avatar?: ProfileAvatarContract | undefined;
   /** R11a: linked to an active plan goal. Only on GET /api/contacts/page (not in the sync mirror). */
   goalRelated?: boolean | undefined;
 }

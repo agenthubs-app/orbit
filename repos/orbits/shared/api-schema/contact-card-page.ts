@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { contactInsightPreviewSchema } from "./contact-insight";
+import { profileAvatarReadSchema } from "./profile-account";
 import { tolerantEnum } from "./tolerant";
 
 const count = z.number().int().nonnegative().safe();
@@ -27,6 +28,8 @@ export const contactCardSchema = z.object({
   lastInteractionAt: z.string().datetime({ offset: true }).optional(),
   lastInteractionChannel: tolerantEnum(["meeting", "call", "event", "email", "calendar", "referral", "note", "other"], "note").optional(),
   relationshipTierGroup: z.enum(["core", "active", "new", "dormant"]).optional().catch(undefined),
+  /** 2026-11-30 プロフィール画像（已连上的 Orbit 用户）；不合法 = 没有。 */
+  avatar: profileAvatarReadSchema,
   goalRelated: z.boolean().optional(),
 });
 export const contactCardPageSchema = z.object({

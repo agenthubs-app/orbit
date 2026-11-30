@@ -5972,6 +5972,11 @@
           "kind": "text",
           "type": "RelationshipTierGroup | undefined"
         },
+        "avatar": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileAvatarContract"
+        },
         "goalRelated": {
           "optional": true,
           "kind": "text",
@@ -18022,6 +18027,8 @@
         "PortraitSourceAnswer",
         "ProfileAutofillInferenceContract",
         "ProfileAutofillInferenceRequestContract",
+        "ProfileAvatarContract",
+        "ProfileAvatarStyleCode",
         "ProfileCardCompletenessContract",
         "ProfileCompletenessContract",
         "ProfileCompletenessFieldCode",
@@ -26145,6 +26152,39 @@
         "'targetRelationshipTypes'"
       ]
     },
+    "profile.ts::ProfileAvatarStyleCode": {
+      "kind": "enum",
+      "values": [
+        "'f1'",
+        "'f2'",
+        "'f3'",
+        "'f4'",
+        "'m1'",
+        "'m2'",
+        "'m3'",
+        "'m4'"
+      ]
+    },
+    "profile.ts::ProfileAvatarContract": {
+      "kind": "object",
+      "members": {
+        "kind": {
+          "optional": false,
+          "kind": "text",
+          "type": "'portrait'"
+        },
+        "style": {
+          "optional": false,
+          "kind": "text",
+          "type": "ProfileAvatarStyleCode"
+        },
+        "bg": {
+          "optional": false,
+          "kind": "text",
+          "type": "number"
+        }
+      }
+    },
     "profile.ts::ContactHandlesContract": {
       "kind": "object",
       "members": {
@@ -26353,6 +26393,11 @@
           "kind": "text",
           "type": "ProfileMatchFieldsContract"
         },
+        "avatar": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileAvatarContract | null"
+        },
         "updatedAt": {
           "optional": false,
           "kind": "text",
@@ -26447,6 +26492,11 @@
           "optional": true,
           "kind": "text",
           "type": "readonly string[]"
+        },
+        "avatar": {
+          "optional": true,
+          "kind": "text",
+          "type": "ProfileAvatarContract"
         },
         "updatedAt": {
           "optional": false,

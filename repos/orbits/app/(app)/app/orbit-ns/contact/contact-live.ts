@@ -133,7 +133,7 @@ function build(r: Raw, t: NetworkT): NsContactVM {
 
   const tier = card?.relationshipTierGroup;
   return {
-    id: c.id, name: c.displayName, initial: initials(c.displayName) || "·", tone: toneOf(c.id),
+    id: c.id, name: c.displayName, initial: initials(c.displayName) || "·", tone: toneOf(c.id), ...(card?.avatar ? { avatar: card.avatar } : {}),
     org: [org, role].filter(Boolean).join(" · "), orgShort: [org, role].filter(Boolean).join(" · "),
     strength: tier ? STRENGTH[tier] : null,
     facts, email, phone, linked: Boolean(conn), why,

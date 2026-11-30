@@ -1,5 +1,6 @@
 import type { DomainChange } from "../../shared/contract/universal-read";
 import type { ContactSyncPayload } from "../../shared/contract/contact-local-directory";
+import type { ProfileAvatarContract } from "../../shared/contract/profile";
 import { createPostgresLiveRecordStore, type LiveRecordSqlClient } from "../../shared/storage/postgres-live-record-store";
 import { contactDetailPayloadFromGraph } from "../contacts/live-detail-service";
 import { readContactSyncListRows } from "../contacts/storage/contact-list-postgres-reader";
@@ -139,6 +140,24 @@ export function setSyncInviteLinkedContactIdsForTests(reader: typeof syncInviteL
   syncInviteLinkedContactIds = reader;
 }
 
+/**
+ * 2026-11-30 プロフィール画像：同步卡片与列表卡同一规则（sourceChip = self 的联系人带对方选的头像；一批一次查询）。
+ * 读不到时按「没有」并留日志。注意：对方改头像不会推进这条联系人的同步版本，App 镜像要等这条联系人下次变化才跟上。
+ */
+export let syncLinkedContactAvatars: (actorId: string, contactIds: readonly string[]) => Promise<ReadonlyMap<string, ProfileAvatarContract>> = async (actorId, contactIds) => {
+  if (contactIds.length === 0) return new Map();
+  try {
+    const { inviteLinkedContactAvatars } = await import("../invite-codes/configured");
+    return await inviteLinkedContactAvatars(actorId, contactIds);
+  } catch (error) {
+    console.warn(JSON.stringify({ event: "contact_sync_linked_avatars_unavailable", error: error instanceof Error ? error.name : "unknown" }));
+    return new Map();
+  }
+};
+export function setSyncLinkedContactAvatarsForTests(reader: typeof syncLinkedContactAvatars): void {
+  syncLinkedContactAvatars = reader;
+}
+
 async function payloads(client: LiveRecordSqlClient, input: { workspaceId: string; actorId: string; recordIds: readonly string[]; issuedAt: string }): Promise<Map<string, ContactSyncPayload>> {
   const built = new Map<string, ContactSyncPayload>();
   if (input.recordIds.length === 0) return built;
@@ -154,6 +173,7 @@ async function payloads(client: LiveRecordSqlClient, input: { workspaceId: strin
     }),
   ]);
   const contacts = new Map(detailInputs.graph.contacts.map((contact) => [contact.id, contact]));
+  const avatars = await syncLinkedContactAvatars(input.actorId, listRows.filter((row) => row.card.sourceChip === "self").map((row) => row.card.id));
   for (const row of listRows) {
     const contact = contacts.get(row.contactId);
     const detail = contact
@@ -168,7 +188,7 @@ async function payloads(client: LiveRecordSqlClient, input: { workspaceId: strin
       : null;
     const payload: ContactSyncPayload = {
       id: row.recordId,
-      card: row.card,
+      card: avatars.has(row.card.id) ? { ...row.card, avatar: avatars.get(row.card.id) } : row.card,
       tags: row.tags,
       search: { text: row.searchText, occurredAt: row.sortOccurredAt, updatedAt: row.sortUpdatedAt, error: row.errorCode },
       detail: detail ? deviceContactDetail(detail as unknown as Record<string, unknown>) : null,

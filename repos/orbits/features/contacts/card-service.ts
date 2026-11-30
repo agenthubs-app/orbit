@@ -4,6 +4,8 @@ import { AppError } from "../../shared/errors/app-error";
 import { resolveSharedReadBudgetGate } from "../sync/read-budget-gate";
 import { createPostgresContactCardReader, GOAL_RELATED_IDS_LIMIT, GOAL_RELATED_READ_IDS_LIMIT, INVITE_LINKED_IDS_LIMIT } from "./storage/contact-list-postgres-reader";
 import type { ContactsListSearchFilterInput } from "./contract";
+import type { ContactCardDTO } from "../../shared/contract/contact-card-page";
+import type { ProfileAvatarContract } from "../../shared/contract/profile";
 
 export type ContactCardService = ReturnType<typeof createPostgresContactCardReader>;
 export interface ContactCardActor { id: string; workspaceId?: string }
@@ -16,6 +18,8 @@ export interface ContactCardActor { id: string; workspaceId?: string }
 export interface ContactNetworkMergeSources {
   goalRelatedIds(actorId: string): Promise<readonly string[]>;
   inviteLinkedIds(actorId: string): Promise<readonly string[]>;
+  /** 2026-11-30 プロフィール画像：本页 sourceChip = self 的联系人 → 对方选的头像（没有这一项 = 不带头像）。 */
+  linkedAvatars?(actorId: string, contactIds: readonly string[]): Promise<ReadonlyMap<string, ProfileAvatarContract>>;
 }
 
 function logMergeFailure(event: string, error: unknown): void {
@@ -41,7 +45,28 @@ export const defaultContactNetworkMergeSources: ContactNetworkMergeSources = {
       return [];
     }
   },
+  async linkedAvatars(actorId, contactIds) {
+    try {
+      const { inviteLinkedContactAvatars } = await import("../invite-codes/configured");
+      return await inviteLinkedContactAvatars(actorId, contactIds);
+    } catch (error) {
+      logMergeFailure("contact_network_linked_avatars_unavailable", error);
+      return new Map();
+    }
+  },
 };
+
+/**
+ * 2026-11-30 プロフィール画像：本页里已连上的 Orbit 用户（sourceChip = self）带上对方选的头像。没有这样的人时不查；
+ * 一页一次查询（不是每人一次）。读不到时按「没有」（客户端按 ID 挑一张）。
+ */
+export async function withLinkedAvatars<TPage extends { items: ContactCardDTO[] }>(page: TPage, actorId: string, merge: ContactNetworkMergeSources): Promise<TPage> {
+  const linked = page.items.filter((item) => item.sourceChip === "self").map((item) => item.id);
+  if (linked.length === 0 || !merge.linkedAvatars) return page;
+  const avatars = await merge.linkedAvatars(actorId, linked);
+  if (avatars.size === 0) return page;
+  return { ...page, items: page.items.map((item) => (avatars.has(item.id) ? { ...item, avatar: avatars.get(item.id) } : item)) };
+}
 
 /** Goal-related ids for one request: sorted, de-duplicated, capped (`truncated` when the cap cut some off). */
 export function boundedGoalRelatedIds(ids: readonly string[]): { ids: string[]; truncated: boolean } {
@@ -134,7 +159,7 @@ export function wrapContactCardReader(reader: ContactCardService, actor: Contact
       inviteLinkedContactIds: [...new Set(invite)].slice(0, INVITE_LINKED_IDS_LIMIT) };
   };
   return {
-    async page(query, actorId) { check(actorId); return reader.page(await merged(query, actorId), actorId); },
+    async page(query, actorId) { check(actorId); return withLinkedAvatars(await reader.page(await merged(query, actorId), actorId), actorId, merge); },
     async summary(query, actorId) { check(actorId); return reader.summary(await merged(query, actorId), actorId); },
   };
 }

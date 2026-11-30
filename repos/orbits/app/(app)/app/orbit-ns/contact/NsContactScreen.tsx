@@ -102,7 +102,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
     <>
       {backLink("back")}
       <div className="card pf">
-        <Av cls={`avM ${vm.tone} xl`} t={vm.initial} seed={vm.id} />
+        <Av cls={`avM ${vm.tone} xl`} t={vm.initial} seed={vm.id} avatar={vm.avatar} />
         <div className="m"><h2>{vm.name} {dots}</h2>{vm.org ? <div className="co">{vm.org}</div> : null}
           {vm.facts.length ? <div className="tg">{vm.facts.map((f, k) => <span key={k} className={`chipS${f.self ? " self" : ""}`}><I n={f.icon} />{t(f.text)}</span>)}</div> : null}</div>
         <div className="acts">
@@ -227,7 +227,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
           <div className="mw-sheet" role="dialog" aria-label={t(CX.more)}>
             <span className="gr" />
             <div className="sh"><b>{t(CX.more)}</b><span className="sp" /><span className="ib3 xs" aria-label="×" {...go(() => setSheet(null))}><I n="x" /></span></div>
-            <div className="mw-obj"><Av cls="avM" t={vm.initial} seed={vm.id} /><div className="m"><b>{vm.name}</b>{vm.orgShort ? <span>{vm.orgShort}</span> : null}</div></div>
+            <div className="mw-obj"><Av cls="avM" t={vm.initial} seed={vm.id} avatar={vm.avatar} /><div className="m"><b>{vm.name}</b>{vm.orgShort ? <span>{vm.orgShort}</span> : null}</div></div>
             <div className="mw-ml">{menuItems.map(([icon, label, run]) => <div key={icon} className="mw-mi" role="menuitem" {...go(pick(run))}><J n={icon} /><span>{label}</span></div>)}</div>
           </div>
         </>

@@ -160,6 +160,8 @@ export interface ManualProfileUpdateInput extends IndustrySelectionContract, Pro
    * and source; null clears the field.
    */
   matchFields?: ProfileMatchFieldsUpdate | null;
+  /** 2026-11-30 プロフィール画像：人像 + 底色；null = 清除；省略 = 不变。 */
+  avatar?: import("../../shared/contract/profile").ProfileAvatarContract | null;
 }
 
 export type ProfileMatchFieldsUpdate = {

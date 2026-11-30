@@ -617,3 +617,5 @@ export type { EmailVerificationConfirmInput, EmailVerificationConfirmResult, Ema
 export type { AccountRegisterConsent, AccountRegisterEmailVerification, AccountRegisterRequest } from "./account-register";
 export type { SignupFunnelClient, SignupFunnelEventName, SignupFunnelOpenedInput, SignupFunnelSource } from "./signup-funnel";
 export type { AccountTierContract, AccountUsageContract, AccountUsageFeatureContract, AccountUsageItemContract, AccountUsageTierLimitContract, AccountUsageUnitContract } from "./account-usage";
+// 2026-11-30 プロフィール画像（第一期：人像 + 底色；GET/PUT /api/profile、人脈カード）
+export type { ProfileAvatarContract, ProfileAvatarStyleCode } from "./profile";

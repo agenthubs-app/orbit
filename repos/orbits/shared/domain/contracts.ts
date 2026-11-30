@@ -73,6 +73,8 @@ export interface PublicProfileDTO extends IndustrySelectionContract {
   conversationPrompts?: readonly string[];
   /** 2026-11-28 matching fields (identity, business, customers); private to the owner and the matching program. */
   matchFields?: import("../contract/profile").ProfileMatchFieldsContract;
+  /** 2026-11-30 プロフィール画像（第一期：人像 + 底色）。读时经 readProfileAvatar 校验，不合法 = 没有。 */
+  avatar?: import("../contract/profile").ProfileAvatarContract;
 }
 
 export type NetworkPersonKind = "platform_user" | "external_contact";

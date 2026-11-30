@@ -1,0 +1,35 @@
+{
+ "_note": "プロフィール画像を選ぶ（第一期，WEB-1TO1-PLAN §11.x）像素门禁清单。设计稿 shell-polish_2026-11-30/avatar-picker.html 不是 kit 画板 → 整页模式（--design-page）+ clip：设计侧只截弹窗 #d（电脑 480）/ 抽屉 #m（手机），实现侧只截 [data-ns-avatar-picker] [role=dialog]。实现侧从 設定 › プロフィール 的入口打开，选到设计稿的状态（人像 2 = m2、底色 3 = 下标 2）。「写真をアップロード」一行第一期不做：设计侧用 design-remove 去掉再比（用户 2026-11-30 定，不是归因）。设计稿没有深色：深色只截图留档（不进门禁）。名字是数据（设计稿 佐藤 健一 / qa = Orbit QA）。",
+ "defaults": {
+  "app-origin": "http://localhost:3055",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "attribution": "scripts/visual/attribution-NS-avatar-picker.json",
+  "design-page": true,
+  "app-clip": "[data-ns-avatar-picker] [role=\"dialog\"]",
+  "design-remove": ".up",
+  "themes": ["light"],
+  "steps": [
+   { "waitFor": "[data-ns-avatar-entry]" },
+   { "wait": 1500 },
+   { "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach((n) => n.remove())" },
+   { "click": "[data-ns-avatar-entry]" },
+   { "waitFor": "[data-ns-avatar-picker] [role=\"dialog\"]" },
+   { "click": "[data-ns-avatar-picker] .opt[data-a=\"1\"]" },
+   { "click": "[data-ns-avatar-picker] .sw i[data-b=\"2\"]" },
+   { "wait": 400 }
+  ]
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/overlays/NsAvatarPicker.tsx",
+  "repos/orbits/app/(app)/app/orbit-ns/overlays/avatar-picker.css",
+  "repos/orbits/app/(app)/app/orbit-ns/ns-avatar.tsx",
+  "repos/orbits/app/(app)/app/orbit-ns/kit/avatars.generated.ts",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs"
+ ],
+ "views": [
+  { "id": "W-NS-AVP-01L", "app": "/app/profile", "design": "new-style/shell-polish_2026-11-30/avatar-picker.html", "design-clip": "#d", "width": 1440, "note": "电脑弹窗 480 · 浅色" },
+  { "id": "W-NS-AVP-M01L", "app": "/app/profile", "design": "new-style/shell-polish_2026-11-30/avatar-picker.html", "design-clip": "#m", "width": 390, "height": 844, "note": "手机底部抽屉 · 浅色" }
+ ]
+}

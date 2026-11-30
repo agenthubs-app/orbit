@@ -214,7 +214,7 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
     - 名单不再等人脈分析接口：分析与邀请码单独读（分析接口冷启动很慢时名单先出）。
   - 仍未做：「表示 20 件」切换（只有 20）；連絡 / 招待コード 弹窗换新样式（NSW4）；人物ページ（P6）；286 人 / プランなし / 絞り込み 画板进门禁（演示数据只有 5 人一套）。
 
-### 11.x 头像字段方案（外壳 G「プロフィール画像」，2026-11-30；新功能，未实施，待用户定）
+### 11.x 头像字段方案（外壳 G「プロフィール画像」，2026-11-30；**第一期已实施**（人像 + 底色，用户定「暂不让大家上传照片」）；照片 = 第二期）
 - **现状**：本人资料存在 `orbit_records`（profile 实体，payload jsonb；`features/profile/storage/profile-actor-postgres-reader.ts` / `profile-live-record-provider.ts`），对外可见的部分在 payload 的 `publicProfile`（行业、bio、matchFields…）；`GET/PUT /api/profile` → `features/profile/live-service.ts` 组装 `ManualProfileContract`（`shared/contract/profile.ts`）。现在没有任何头像 / 照片字段。
 - **建议字段**：`publicProfile.avatar`（payload 内，**不需要数据库迁移**）：
   `type ProfileAvatarContract = { kind: "portrait"; style: "m1"|"m2"|"m3"|"m4"|"f1"|"f2"|"f3"|"f4"; bg: 0|1|2|3|4|5|6|7 } | { kind: "photo"; url: string; updatedAt: string }`；
@@ -223,8 +223,17 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 - **契约**：只加可选字段（App 读时宽容），更新契约快照 `.snapshot.json`；App 另会话跟。
 - **照片**：要上传（生产 Blob 是 private，需签名读取）与裁剪，建议第二期。
 - **界面**：设定 › プロフィール画像（设计稿 `new-style/shell-polish_2026-11-30/avatar-picker.html`）；选完 `<Av>` 优先用字段，没有字段再按 ID 挑。
+- **第一期已做（2026-11-30 深夜，未提交）**：
+  - 契约：`ProfileAvatarContract = { kind: "portrait"; style: "m1"…"f4"; bg: number(0–7) }`、`ProfileAvatarStyleCode`（`shared/contract/profile.ts`，index 导出）；`ManualProfileContract.avatar?: ProfileAvatarContract | null`、`PublicProfileProjectionContract.avatar?`、`ContactCardDTO.avatar?`（`shared/contract/contact-card-page.ts`）；快照只增（`.snapshot.json`）。没有 photo 分支（以后按新 kind 追加）。
+  - 校验：`shared/api-schema/profile-account.ts` 的 `PROFILE_AVATAR_STYLES` / `profileAvatarObject` / `profileAvatarWriteSchema`（PUT：严格，null = 清除）/ `profileAvatarReadSchema`（读：不合法 = 没有）/ `readProfileAvatar`；`accountProfileObject.avatar`、`contactCardSchema.avatar` 宽容读；schema-parity 加一条。
+  - 存取：`features/profile/live-service.ts` 存在 `publicProfile.avatar`（省略 = 不变、null = 清除、不合法 = PROFILE_MUTATION_INVALID）；`public-projection.ts` 对外带出；`PublicProfileDTO.avatar`。不需迁移。
+  - 人脈卡片：`features/contacts/card-service.ts` `withLinkedAvatars`（本页 sourceChip = self 的人，一页一次查询；没有这种人不查）← `features/invite-codes/configured.ts` `inviteLinkedContactAvatars`（`INVITE_LINKED_AVATARS_SQL`：生效招待连接找到对方用户 → 对方最新资料的 publicProfile.avatar，走 orbit_records 索引）。同步镜像同规则（`features/sync/contact-domain-reader.ts` `syncLinkedContactAvatars`；对方改头像不推进同步版本，App 镜像等这条联系人下次变化才跟上）。联系人详情接口不加：人物ページ 用同一张列表卡的 avatar。
+  - 画：`orbit-ns/ns-avatar.tsx` `<Av avatar>` 优先用存下的头像；`seed === user:<本人>` 的头像自动读本人头像（与ホーム共用 `/api/profile` 的 use-home-resource 缓存；保存时乐观覆盖，写后自动重读）；设计稿示例数据模式不读存下的头像（门禁不变）。人脈 名单 / 今月追加 / いま連絡すると良い人、人物ページ 头卡接卡片的 avatar。
+  - 选择浮层：`orbit-ns/overlays/NsAvatarPicker.tsx` + `avatar-picker.css`（DOM / 样式照设计稿，删「写真をアップロード」行；电脑 480 弹窗，< 1024 底部抽屉；浮层挂 body、不进 .ns-root / .m3，旧样式页也能用；深色按外壳 G 推）。保存 = PUT /api/profile { avatar } + Toast，失败撤回。入口：設定 › プロフィール 名刺卡（`NsAvatarEntry`，名刺卡与公開プレビュー的头像换成本人人像）、引导「基本情報」（名字还没存时连名字一起存）。AccountLayout（CRITICAL）没改：手机设定首页账号卡仍是首字头像。
+  - 门禁：`scripts/visual/views/web-NS-avatar-picker.json` 2/2 PASS（整页模式 clip；电脑 raw 0.0085、手机 0.0135，名字一带归因 [data]，`attribution-NS-avatar-picker.json`；设计侧 design-remove `.up` = 第一期不做的上传行）；设计稿无深色，深色只截图留档。回归 web-NS-pilot 4/4、web-NS-home 10/10。证据 `~/orbit-sprint-evidence/new-style/avatar-picker/`。
 
 ## 9. 进度
+- 2026-11-30 深夜：§11.x プロフィール画像 第一期（人像 8 × 底色 8，无照片）完成：契约 / 校验 / `publicProfile.avatar` 存取 / 人脈卡片与同步镜像（已连上的 Orbit 用户）/ `<Av>` 用存下的头像 / 选择浮层（设定 › プロフィール、引导「基本情報」）。门禁 2/2（[data] 名字 1 带），pilot 4/4、home 10/10 回归通过；qa 浅深 × 1440 / 390、引导、zh / en 走查保存实测。未提交，App 另会话跟契约。
 - 2026-11-30 深夜：外壳 G（米色底 / 浮起 / 墨色轨道 Logo / 大标题页头 / 人像头像）+ 深色细线纯黑 + 深色主色三分 + 「地域」清理，全部新风格页面跟上（kit 重新同步；sync 脚本补 `html body` 作用域与 Logo / 人像生成；人脈分析 構造小卡改两列、気づいたこと #2 换新句、編集 段階单独一行；门禁清单的临时 design-eval 删除）。门禁见本次汇报表（证据 `~/orbit-sprint-evidence/new-style/shell-g/`）。未提交。
 - 2026-11-30 深夜：P7 人物ページ（`/app/contacts/[id]`）新风格页完成（门禁 18/18，raw 0–0.0051，1 带归因 [data]；接真实数据，三语 / 四宽度 / 浅深走查无报错，交流を記録 在 qa 联系人上保存实测；未切换、未提交），详见 §10 P7。
 - 2026-11-30 深夜：P6 iOrbit（一级页 + 回答卡）新风格页完成（门禁 36/36，raw 0–0.0047，回答卡由产品映射函数画、11 种过门禁；接真实数据，三语 / 四宽度 / 浅深走查无报错，打开已有会话只读；未切换、未提交），详见 §10 P6。

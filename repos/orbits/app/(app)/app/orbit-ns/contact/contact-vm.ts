@@ -1,6 +1,7 @@
 // 人物ページ（/app/contacts/[id]，新风格 P7）的视图数据。设计稿：contact-new-style-proposal.html（电脑）/ contact-mobile.html（手机）。
 // 每个字段对应设计稿上的一处文字 / 数字；数据来源对照见 sprints/NS-new-style/WEB-1TO1-PLAN.md §10 P7。
 // 界面文字 = NsText / NsMsg；数据（人名、公司、备忘、接口给的句子）= string。设计稿示例数据在 shared/mock/ns-design/contact.ts。
+import type { ProfileAvatarContract } from "../../../../../shared/contract/profile";
 import type { NsMsg, NsText } from "../ns-text";
 import type { NsAvatarTone, NsTagKind } from "../network/network-vm";
 
@@ -18,6 +19,8 @@ export interface NsContactVM {
   name: string;
   initial: string;
   tone: NsAvatarTone;
+  /** 2026-11-30 プロフィール画像：已连上的 Orbit 用户选的头像（列表卡的 avatar）；没有 = 按 ID 挑。 */
+  avatar?: ProfileAvatarContract;
   /** 「会社 · 役職」（电脑头卡 .co；手机头卡第二行） */
   org: string;
   /** 「会社 · 役職」（手机 その他の操作 面板的对象预览；设计稿这里不带括号补充） */

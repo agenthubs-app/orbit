@@ -9,6 +9,7 @@ import { PROFILE_ONBOARDING_GOALS } from "../../../../../shared/compute/profile-
 import { INDUSTRY_CATALOG, industryLabel, listSecondaryIndustries, secondaryIndustryLabel } from "../../../../../shared/domain/industries";
 import { SENIORITY_LEVELS, SENIORITY_LEVEL_LABELS } from "../../../../../shared/compute/seniority-group";
 import { BottomSheet, Button, Icon, MacTile, WhyBody, WhyButton } from "../ui";
+import { NsAvatarEntry } from "../../orbit-ns/overlays/NsAvatarPicker";
 import type { AvatarTone } from "../ui/Basics";
 import { LEGACY_REPAIR_COPY, ONBOARDING_COPY, ONBOARDING_SCREEN_LABELS } from "../copy/onboarding";
 import { LINE_PLACEHOLDER, WECHAT_PLACEHOLDER, contactMethodsCopy } from "../copy/contact-methods";
@@ -313,6 +314,7 @@ function BasicsStep({
   return (
     <div data-screen-label={ONBOARDING_SCREEN_LABELS.basics}>
       <h2 className={`${styles.title} ${styles.basicsTitle}`}>{t({ ja: "まずは、あなたのことを", zh: "先从你开始", en: "Let's start with you" })}</h2>
+      {repair ? null : <NsAvatarEntry name={basic.name} fallbackName={basic.name} className="ns-avp-entry-onb" />}
       {!repair && cardScanAvailable ? <>
         {scan && !scanning ? <div className={`${styles.scan} ${styles.scanDone}`} data-onboarding-scanned="" {...drag}>
           <span className={styles.tile} aria-hidden>📇</span>

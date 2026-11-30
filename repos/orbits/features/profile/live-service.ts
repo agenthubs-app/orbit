@@ -24,7 +24,7 @@ import { mergeIndustrySelection, validateIndustrySelection } from "../../shared/
 import { calculateProfileOnboarding, isValidProfileBirthDate } from "./onboarding";
 import { ProfileMutationError, validateProfileMutation } from "./storage/profile-mutations";
 import { profileBioWithinLimit } from "../../shared/api-schema/profile-bio";
-import { profilePublicFieldsWriteSchema } from "../../shared/api-schema/profile-account";
+import { profileAvatarWriteSchema, profilePublicFieldsWriteSchema, readProfileAvatar } from "../../shared/api-schema/profile-account";
 
 export interface LiveProfileServiceOptions {
   now?: () => string;
@@ -145,6 +145,7 @@ function manualProfileFor(input: {
     seeking: publicProfile?.seeking,
     topics: publicProfile?.topics,
     ...(readMatchFields(publicProfile?.matchFields) ? { matchFields: readMatchFields(publicProfile?.matchFields) } : {}),
+    ...avatarEntry(readProfileAvatar(publicProfile?.avatar)),
     spokenLanguages: input.profile.spokenLanguages,
     homeMarket: input.profile.homeMarket ?? "",
     relationshipGoal: input.profile.relationshipGoal ?? "",
@@ -299,6 +300,11 @@ function matchFieldsEntry(current: ManualProfile["matchFields"], update: ManualP
   return merged ? { matchFields: merged } : {};
 }
 
+/** 2026-11-30 プロフィール画像：有就带上，没有就不出现。 */
+function avatarEntry(avatar: ManualProfile["avatar"]) {
+  return avatar ? { avatar } : {};
+}
+
 function mergeProfile(input: {
   actorId: string;
   base: LiveProfileRecord | null;
@@ -391,6 +397,8 @@ function mergeProfile(input: {
         baseManual?.topics ?? [],
       ),
       ...matchFieldsEntry(baseManual?.matchFields, input.update.matchFields),
+      // 省略 = 不变；null = 清除。
+      ...avatarEntry(input.update.avatar === undefined ? baseManual?.avatar : input.update.avatar),
     },
     evidenceIds: input.base?.evidenceIds ?? [`evidence:profile:${profileId}`],
     createdAt: input.base?.createdAt ?? input.updatedAt,
@@ -502,6 +510,10 @@ export function createLiveProfileService({
         } catch {
           return failure("PROFILE_MUTATION_INVALID", { collectedAt, provider });
         }
+      }
+
+      if (input.avatar !== undefined && !profileAvatarWriteSchema.safeParse(input.avatar).success) {
+        return failure("PROFILE_MUTATION_INVALID", { collectedAt, provider });
       }
 
       if (input.birthDate !== undefined && input.birthDate !== null && !isValidProfileBirthDate(input.birthDate, collectedAt.slice(0, 10))) {

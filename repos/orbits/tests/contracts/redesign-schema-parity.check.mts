@@ -78,10 +78,11 @@ type Parity<Contract, Schema extends z.ZodTypeAny> = Same<DeepMutable<Contract>,
 function expectParity<T extends true>(): T | undefined { return undefined; }
 
 // R18a: optional parallel profile fields retain exact contract/schema shape.
-import type { ProfileCardCompletenessContract, ProfilePublicFieldsContract } from "../../shared/contract/profile";
-import type { profileCardCompletenessObject, profilePublicFieldsObject } from "../../shared/api-schema/profile-account";
+import type { ProfileAvatarContract, ProfileCardCompletenessContract, ProfilePublicFieldsContract } from "../../shared/contract/profile";
+import type { profileAvatarObject, profileCardCompletenessObject, profilePublicFieldsObject } from "../../shared/api-schema/profile-account";
 expectParity<Parity<ProfileCardCompletenessContract, typeof profileCardCompletenessObject>>();
 expectParity<Parity<ProfilePublicFieldsContract, typeof profilePublicFieldsObject>>();
+expectParity<Parity<ProfileAvatarContract, typeof profileAvatarObject>>();
 
 expectParity<Parity<HomeLayoutContract, typeof homeLayoutObject>>();
 expectParity<Parity<HomeLayoutUpdateInput, typeof homeLayoutUpdateInputObject>>();
