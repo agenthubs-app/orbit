@@ -4,36 +4,38 @@
 <meta charset="utf-8">
 <title>并排看 · 电脑 + 手机</title>
 <style>
-  html, body { margin: 0; height: 100%; font: 13px/1.5 system-ui, sans-serif; background: #f1eef0; }
-  .bar { height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-bottom: 1px solid #e2dde0; background: #fff; }
-  .bar a { color: #6E628A; font-weight: 700; text-decoration: none; }
+  html, body { margin: 0; font: 13px/1.5 system-ui, sans-serif; background: #f1eef0; }
+  .bar { position: sticky; top: 0; z-index: 5; height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-bottom: 1px solid #e2dde0; background: #fff; }
+  .bar a { color: #4F5BD5; font-weight: 700; text-decoration: none; }
   .bar span { color: #7a7480; }
-  .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); height: calc(100% - 41px); }
-  iframe { border: 0; background: #fff; transform-origin: 0 0; }
-  .wrap > div { overflow: hidden; position: relative; }
-  .wrap > div { min-width: 0; border-right: 1px solid #e2dde0; }
+  /* 整页只有一根滚动条：两栏都按内容全长展开，并排一起往下走 */
+  .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+  .wrap > div { min-width: 0; overflow: hidden; position: relative; border-right: 1px solid #e2dde0; }
+  iframe { border: 0; background: #fff; transform-origin: 0 0; display: block; position: absolute; left: 0; top: 0; }
 </style>
 </head>
 <body>
 <div class="bar"><a href="index.html">‹ 总目录</a><span id="t"></span></div>
-<div class="wrap"><div><iframe id="d"></iframe></div><div><iframe id="m"></iframe></div></div>
+<div class="wrap"><div><iframe id="d" scrolling="no"></iframe></div><div><iframe id="m" scrolling="no"></iframe></div></div>
 <script>
 const q = new URLSearchParams(location.search);
 document.getElementById('d').src = q.get('d'); document.getElementById('m').src = q.get('m');
-/* 两边都按原宽度渲染再整体缩放到栏宽：电脑 1560、手机 900 */
-const fit = () => [['d', 1560], ['m', 900]].forEach(([id, w]) => { const f = document.getElementById(id), box = f.parentElement, k = Math.min(1, box.clientWidth / w); f.style.width = w + 'px'; f.style.height = (box.clientHeight / k) + 'px'; f.style.transform = `scale(${k})`; });
-fit(); addEventListener('resize', fit);
-document.getElementById('t').textContent = `左 = 电脑版 ${q.get('d')} · 右 = 手机 ${q.get('m')}（两边一起滚动，按页面长度比例对齐）`;
-/* 两边一起滚：滚哪边，另一边按「滚到全长的百分之几」跟上 */
-let lock = null;
-const pct = (w) => { const d = w.document.documentElement; const max = d.scrollHeight - w.innerHeight; return max > 0 ? w.scrollY / max : 0; };
-const go = (w, p) => { const d = w.document.documentElement; w.scrollTo(0, p * (d.scrollHeight - w.innerHeight)); };
-const hook = (a, b) => {
-  const fa = document.getElementById(a), fb = document.getElementById(b);
-  const bind = () => { try { fa.contentWindow.addEventListener('scroll', () => { if (lock && lock !== a) return; lock = a; go(fb.contentWindow, pct(fa.contentWindow)); clearTimeout(hook[a]); hook[a] = setTimeout(() => { lock = null; }, 120); }, { passive: true }); } catch (e) {} };
-  fa.addEventListener('load', bind);
-};
-hook('d', 'm'); hook('m', 'd');
+document.getElementById('t').textContent = `左 = 电脑版 ${q.get('d')} · 右 = 手机 ${q.get('m')}（整页一起滚动）`;
+/* 两边都按原宽度渲染（电脑 1560、手机 900），iframe 高度 = 页面全长，再整体缩放到栏宽 */
+const W = { d: 1560, m: 900 };
+const fit = () => ['d', 'm'].forEach((id) => {
+  const f = document.getElementById(id), box = f.parentElement, k = Math.min(1, box.clientWidth / W[id]);
+  let h = 1000; try { h = f.contentDocument.documentElement.scrollHeight; } catch (e) {}
+  f.style.width = W[id] + 'px'; f.style.height = h + 'px'; f.style.transform = `scale(${k})`;
+  box.style.height = Math.ceil(h * k) + 'px';
+});
+['d', 'm'].forEach((id) => document.getElementById(id).addEventListener('load', () => {
+  fit();
+  /* 页面里的脚本画完、字体到位后高度会变，跟着再量几次；之后有变化（切换按钮等）也跟上 */
+  [300, 1000, 2500].forEach((t) => setTimeout(fit, t));
+  try { new ResizeObserver(fit).observe(document.getElementById(id).contentDocument.body); } catch (e) {}
+}));
+addEventListener('resize', fit);
 </script>
 </body>
 </html>
