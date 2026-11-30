@@ -231,8 +231,9 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
   );
 
   const fresh = vm.follows.length === 0;
-  const followRow = (key: string, initial: string, name: string, sub: string, href: string | null) => (
-    <div key={key} className="mw-row" {...(href ? go(nav(href)) : {})}><Av cls="avM m" t={initial} /><div className="m"><b>{name}</b><div className="s"><span>{sub}</span></div></div><span className="r"><I n="right" /></span></div>
+  // seed：真实关注的主办方 = user:<主办方 ID>（与电脑版 / App 同一张头像）；示例行不传（按设计稿规则挑）。
+  const followRow = (key: string, initial: string, name: string, sub: string, href: string | null, seed?: string) => (
+    <div key={key} className="mw-row" {...(href ? go(nav(href)) : {})}><Av cls="avM m" t={initial} {...(seed ? { seed } : {})} /><div className="m"><b>{name}</b><div className="s"><span>{sub}</span></div></div><span className="r"><I n="right" /></span></div>
   );
   const cnt = conditionCount(query);
   const mobile = (
@@ -249,7 +250,7 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
           <div className="mw-note"><span>{assessNote ?? t({ ja: "日時・参加費・テーマを読み取り、あなたの予定と目標に照らします。", zh: "读取时间、费用和主题，对照你的日程和目标。", en: "Reads the date, fee and theme, and checks them against your schedule and goals." })}</span></div></div></div>
       <div className="card mw-list"><div className="ch"><b>{t({ ja: "フォロー中の主催", zh: "关注的主办方", en: "Hosts you follow" })}</b><span className="sp" />{fresh || live ? null : <a>{t({ ja: "すべて見る", zh: "查看全部", en: "See all" })}<I n="right" /></a>}</div>
         {fresh ? <><div className="mw-note"><span>{t({ ja: "主催をフォローすると、次回の告知がここに出ます", zh: "关注主办方后，下一场的通知会出现在这里", en: "Follow an organizer to see their next event here" })}</span></div><div className="mw-smp">{followRow("s1", t({ ja: "日", zh: "日", en: "O" }), t({ ja: "主催の名前", zh: "主办方名称", en: "Organizer name" }), t({ ja: "次回 · 申込受付中", zh: "下一场 · 报名中", en: "Next · Open" }), null)}{followRow("s2", "C", t({ ja: "主催の名前", zh: "主办方名称", en: "Organizer name" }), t({ ja: "次回は未定", zh: "下一场未定", en: "Next: TBD" }), null)}</div></>
-          : vm.follows.map((o) => followRow(o.key, o.initial, o.name, o.sub, o.href))}</div>
+          : vm.follows.map((o) => followRow(o.key, o.initial, o.name, o.sub, o.href, `user:${o.key}`))}</div>
     </>
   );
 
