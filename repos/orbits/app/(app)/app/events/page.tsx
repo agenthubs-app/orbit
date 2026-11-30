@@ -14,7 +14,8 @@ import { getOrbitServerLanguage } from "../orbit-language-server";
 import { EventsScreen } from "../orbit-2026/events/EventsScreen";
 import { PublicEventList } from "../orbit-2026/events/PublicEvents";
 import { NsEventsScreen } from "../orbit-ns/events/NsEventsScreen";
-import { nsEventsDesignFixture, type NsEventsFixtureVariant } from "../orbit-ns/events/events-vm";
+import { nsEventsDesignFixture } from "../../../../shared/mock/ns-design/events";
+import type { NsEventsFixtureVariant } from "../orbit-ns/events/events-vm";
 import { nsDesignFixtureOn, nsEnabledPages, nsKeepsOld } from "../orbit-ns/ns-routes";
 
 export const dynamic = "force-dynamic";

@@ -23,6 +23,7 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 3. **保留的东西**：路由（`app/(app)/app/**/page.tsx` 只换渲染的组件）、登录与鉴权、接口与 `*-api.ts` / `*-model.ts`（数据整理、查询参数、时间换算等非界面逻辑）、三语文案（现有 `orbit-2026/copy/*.ts` 有的词沿用；新出现的词加进同一个文案表，zh / en 取设计稿三语词典 `trilingual-web-desktop_2026-11-29/i18n/<页>.json`）、测试（数据 / 模型测试原样保留；界面测试改指新页面，断言的行为不变）。
 4. **画框适配只有一小段**（`orbit-ns/frame.css`，人工维护、写明每条原因）：设计画框是「1440 / 390 的一张图」，产品是整窗口——去掉画框圆角 / 外投影 / 固定宽，`.mw-tab` 改 `position: fixed`，手机内容最宽 640 居中，状态栏 `.mw-sb` 不渲染。门禁对设计侧做同样的去画框处理，所以这段不产生像素差。
 5. **运行时只保留设计稿里真的会动的部分**：主色 `html[data-accent]`、背景 `html[data-bg]`、主题 `data-theme`（与产品现有主题设置同源，首屏前注入不闪）、弹出层贴触发控件（`NS.place` 的同等实现）。`ns.js` 里的演示开关（右下角主色 / 背景 / 语言切换条）不搬。
+6. **页面文字一律写成 `{ ja, zh, en }`**（2026-11-30 起，仓库规则 `tests/ui/no-hardcoded-copy.test.ts`：`app/(app)/app` 下不许写死日文字串，新文件 0/0、不进豁免表）。`orbit-ns/ns-text.ts` 定义 `NsText` / `NsMsg`（带参数 = `{ t, p }`，几句连起来 = `{ j }`），组件里 `const t = useNsText()`（`ns-ui.tsx`）按当前语言取并填 `{n}` 等参数；**普通 string = 数据**（人名、公司、备忘、接口给的已按语言排好的字），原样显示。不再在运行时「按日文原文查三语词典」（旧 `useNsT` / `NsDict` 已删）：kit `i18n/<页>.json`（sync-ns-kit 照常生成）只是写这些对象时的 zh / en 出处；现有 `orbit-2026/copy/*.ts` 有的词（`useNetworkT` 等）照旧用。视图数据里属于界面的字段（要点标签、区块标题、条件选项…）是 `NsText`，数据字段是 string。设计稿示例数据（门禁 / 预览用的 `ns*DesignFixture`）放在 `repos/orbits/shared/mock/ns-design/{network,home,events}.ts`（不在 app/ 下，不受该规则扫描），其中的界面文字同样写成 `NsText`，`ja` = 设计稿原文。
 
 ## 2. 断点、外壳
 - **< 1024 = 手机稿**（`.m3.mw`，内容最宽 640 居中，底部胶囊 5 个主页签，顶栏不吸顶不加底色）；**≥ 1024 = 电脑稿**（左 84 图标栏 `.side3` + 主区 `.main3`）。现在产品是 768，统一改到 1024（SPEC 6.y）。
@@ -136,6 +137,7 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 仍未做：「表示 20 件」切换（只有 20）；連絡 / 招待コード 弹窗换新样式（NSW4）；人物ページ（P6）；286 人 / プランなし / 絞り込み 画板进门禁（演示数据只有 5 人一套）。
 
 ## 9. 进度
+- 2026-11-30 深夜：三页（人脈 / ホーム / イベント）+ 外壳的文字改成 `{ ja, zh, en }`（§1.6；`useNsT` / `NsDict` 删除，`useNsText` + `ns-text.ts`；示例数据移到 `shared/mock/ns-design/`），`no-hardcoded-copy` 里 orbit-ns 全部 0/0；ホーム 活动卡链接补 `/app` 前缀、AskBox 的内联 zIndex 改 `product.css .ns-raise`。门禁不变：人脈 4/4、ホーム 10/10、イベント 8/8 PASS（raw ≤ 0.0026），证据 `~/orbit-sprint-evidence/new-style/copy-refactor/`。未提交。
 - 2026-11-30 深夜：P3 イベント（探す）新风格页完成（门禁 8/8，raw 0.0003–0.0006，接真实数据，未切换、未提交），详见 §10 P3。
 - 2026-11-30 夜：P2 ホーム 新风格页完成（门禁 10/10，接真实数据，未切换、未提交），详见 §10 P2。
 - 2026-11-30 晚：标准主色改为インディゴ #4F5BD5（用户定，设计稿 6d09d4fe5）。产品画框带 `data-accent`（`NsRoot` 的 `accent`，默认 indigo；設定 › 言語と外観 的选择接入时从这里传）；重跑门禁 4/4 通过（run-03，设计侧与产品 Logo 取色同为 #4F5BD5）。

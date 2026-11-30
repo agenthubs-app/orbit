@@ -18,6 +18,7 @@ import { EMPTY_FILTERS, filterCount, industryOptionLabel, networkQuery, type Net
 import { bucketLabel, useAnalysisT, type AnalysisT } from "../../orbit-2026/network-analysis/analysis-labels";
 import { initials } from "../../orbit-2026/ui/Basics";
 import { lastTouch, monthlyAddedFromCounts, networkPoint, type LastTouchDate, type NetworkPointKind } from "../../../../../shared/compute/network-list-derivations";
+import { NS_LIST_SEP, nsText, type NsText } from "../ns-text";
 import type { NsAvatarTone, NsNetworkPerson, NsNetworkVM, NsTagKind } from "./network-vm";
 
 /** 设计稿电脑版名单不翻页时最多显示的人数；超过即「多」的状态（翻页 / 手机滑到底）。 */
@@ -25,14 +26,15 @@ export const NS_NETWORK_PAGE = 20;
 const TONES: NsAvatarTone[] = ["mc1", "mc2", "mc3", "mc4", "mc5"];
 const toneOf = (id: string): NsAvatarTone => TONES[[...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % TONES.length]!;
 
-// 2026-11-30 两端共用定义：shared/compute/network-list-derivations.ts（③ 要点 / ④ 最終接点 / ① 每月新增）。这里只把结果换成文字。
-const POINT: Record<NetworkPointKind, [ja: string, tone: NsTagKind]> = {
-  promise: ["約束", "todo"], plan: ["プラン", "goal"], seeking: ["求めている", "goal"], offering: ["提供できる", "goal"],
-  referral: ["紹介", "ask"], partnership: ["提携", "offer"], thin: ["情報不足", "plain"],
+// 2026-11-30 两端共用定义：shared/compute/network-list-derivations.ts（③ 要点 / ④ 最終接点 / ① 每月新增）。这里只把结果换成文字（要点标签 = { ja, zh, en }）。
+const POINT: Record<NetworkPointKind, [label: NsText, tone: NsTagKind]> = {
+  promise: [{ ja: "約束", zh: "约定", en: "Promise" }, "todo"], plan: [{ ja: "プラン", zh: "计划", en: "Plan" }, "goal"], seeking: [{ ja: "求めている", zh: "在找", en: "Looking for" }, "goal"], offering: [{ ja: "提供できる", zh: "我能提供", en: "You can offer" }, "goal"],
+  referral: [{ ja: "紹介", zh: "引荐", en: "Referral" }, "ask"], partnership: [{ ja: "提携", zh: "合作", en: "Partnership" }, "offer"], thin: [{ ja: "情報不足", zh: "信息不足", en: "Missing info" }, "plain"],
 };
+const GAP_TITLE: NsText = { ja: "プランとのギャップ", zh: "与计划的差距", en: "Gap vs. plan" };
 const FIELD_KEY = { role: "detailFieldRole", organization: "detailFieldCompany" } as const;
 
-function point(card: ContactCardDTO, link: ContactGoalRelatedLinkDTO | undefined, hasPlan: boolean, language: OrbitLanguage, t: NetworkT): { tag: string | null; kind: NsTagKind; memo: string } {
+function point(card: ContactCardDTO, link: ContactGoalRelatedLinkDTO | undefined, hasPlan: boolean, language: OrbitLanguage, t: NetworkT): { tag: NsText | null; kind: NsTagKind; memo: string } {
   const insight = card.insightPreview ? (language === "en" ? card.insightPreview.en : card.insightPreview.zh) : "";
   const next = card.nextActionPreview.trim();
   const missing = (["role", "organization"] as const).filter((f) => !card[f].trim());
@@ -45,7 +47,7 @@ function point(card: ContactCardDTO, link: ContactGoalRelatedLinkDTO | undefined
   });
   if (!p) return { tag: null, kind: "plain", memo: insight || next };
   const [tag, kind] = POINT[p.kind];
-  const memo = p.kind === "thin" ? (missing.length ? t("pointThin", { fields: missing.map((f) => t(FIELD_KEY[f])).join("・") }) : insight || next) : p.basis;
+  const memo = p.kind === "thin" ? (missing.length ? t("pointThin", { fields: missing.map((f) => t(FIELD_KEY[f])).join(nsText(NS_LIST_SEP, language)) }) : insight || next) : p.basis;
   return { tag, kind, memo };
 }
 
@@ -106,7 +108,7 @@ function analysis(summary: ContactCardSummaryDTO, view: NetworkAnalysisViewDTO |
     structure: { industry, seniority, met },
     strength: null,
     talked: null,
-    gap: gaps ? { title: "プランとのギャップ", rows: gaps.slice(0, 3).map((g) => [g.title, g.linkedCount, g.targetCount] as [string, number, number]), reading: null } : null,
+    gap: gaps ? { title: GAP_TITLE, rows: gaps.slice(0, 3).map((g) => [g.title, g.linkedCount, g.targetCount] as [string, number, number]), reading: null } : null,
     insight,
   };
 }
@@ -265,7 +267,7 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
       mobilePeople: (mobile?.items ?? list).map((c) => person(c, links, hasPlan, nowMs, t, language)),
       many: total > NS_NETWORK_PAGE,
       paging: { page, pages: Math.max(1, Math.ceil(matchedTotal / NS_NETWORK_PAGE)), from: list.length ? (page - 1) * NS_NETWORK_PAGE + 1 : 0, to: (page - 1) * NS_NETWORK_PAGE + list.length, matched: matchedTotal, mobileHasMore: Boolean(mobile?.cursor) },
-      opportunities: base.follow.map((c) => { const p = point(c, links.get(c.id), hasPlan, language, t); return { id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), name: c.displayName, tag: p.tag ?? "約束", tagKind: p.tag ? p.kind : "todo", reason: c.nextActionPreview.trim() || p.memo }; }),
+      opportunities: base.follow.map((c) => { const p = point(c, links.get(c.id), hasPlan, language, t); return { id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), name: c.displayName, tag: p.tag ?? POINT.promise[0], tagKind: p.tag ? p.kind : "todo", reason: c.nextActionPreview.trim() || p.memo }; }),
       inviteCode: invite,
       analysis: analysis(summary, view, language, t, at),
       tiers: summary.tierGroupCounts ?? null,

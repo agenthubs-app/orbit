@@ -7,3 +7,5 @@
 /* 日期框：设计稿画的是一行文字（.inp），透明的 date input 盖在上面；藏掉浏览器自带的日历图标（点整行即弹出日期选择）。 */
 .ns-root .ns-srch > input.ns-srch-in[type="date"]::-webkit-calendar-picker-indicator { opacity: 0; }
 .ns-root .ns-srch > input.ns-srch-in[type="date"]::-webkit-datetime-edit { opacity: 0; }
+/* 盖着透明 input 的框里，要能点的按钮浮在 input 之上（「ほかに聞きたいこと」的送信）。 */
+.ns-root .ns-raise { position: relative; z-index: 1; }

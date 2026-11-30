@@ -22,6 +22,8 @@ import { nextGoing } from "../../orbit-2026/events/events-model";
 import { discoverQueryString } from "../../orbit-2026/events/journey-api";
 import { useHomeResource } from "../../orbit-2026/home/use-home-resource";
 import type { NsAvatarTone } from "../home/home-vm";
+import { nsText, type NsText } from "../ns-text";
+import { NS_AREA_LABEL, NS_PERIOD_LABEL, NS_THEME_LABEL } from "./events-copy";
 import type { NsEventCard, NsEventFact, NsEventsVM, NsEventsWiden, NsMsg } from "./events-vm";
 
 /** 默认条件 = これから · 場所 不限 · テーマ 未选（探す 时期规则 10-29）。sort=date 让路径与ホーム的 discover 读取相同（すべて 一律按日期，sort 不影响结果）。 */
@@ -38,6 +40,29 @@ const profileSchema = z.object({
   }).passthrough().optional().catch(undefined),
 }).passthrough();
 type ProfileAnswer = z.infer<typeof profileSchema>;
+
+// ——— 界面文字 ———
+const ALL_DAY: NsText = { ja: "終日", zh: "全天", en: "all day" };
+const TODAY: NsText = { ja: "今日", zh: "今天", en: "today" };
+const DAYS_LEFT: NsText = { ja: "あと {n} 日", zh: "还有 {n} 天", en: "in {n} days" };
+const NEXT_ON: NsText = { ja: "次回 {date}", zh: "下一场 {date}", en: "Next {date}" };
+const ENDED: NsText = { ja: "終了", zh: "已结束", en: "Ended" };
+const GOING: NsText = { ja: "参加予定", zh: "将参加", en: "Going" };
+const ATTENDED: NsText = { ja: "参加しました", zh: "已参加", en: "Attended" };
+const KNOWN: NsText = { ja: "知り合い", zh: "认识的人", en: "You know" };
+const TOPIC_NEAR: NsText = { ja: "テーマが近い", zh: "主题相近", en: "Related topic" };
+const UPCOMING_TITLE: NsText = { ja: "これから", zh: "即将开始", en: "Upcoming" };
+const PAST_TITLE: NsText = { ja: "開催済み", zh: "已结束", en: "Past" };
+const SEARCH_TITLE: NsText = { ja: "検索結果", zh: "搜索结果", en: "Results" };
+const WIDEN_PERIOD: NsText = { ja: "期間を「{v}」に", zh: "时间改为「{v}」", en: "Change period to \"{v}\"" };
+const WIDEN_AREA: NsText = { ja: "場所に「{v}」を追加", zh: "地点加上「{v}」", en: "Add \"{v}\" to places" };
+const WIDEN_THEME: NsText = { ja: "テーマに「{v}」を追加", zh: "主题加上「{v}」", en: "Add \"{v}\" to themes" };
+const CHANGE: NsText = { ja: "変更", zh: "更改", en: "Change" };
+const ADD: NsText = { ja: "追加", zh: "添加", en: "Add" };
+const CHECK_SIGNUP: NsText = { ja: "申し込み", zh: "报名", en: "Sign-up" };
+const CHECK_INTRO: NsText = { ja: "自己紹介", zh: "自我介绍", en: "Introduction" };
+const CHECK_SEEKING: NsText = { ja: "「求めていること」を書く", zh: "填写「想找什么」", en: "Write what you're looking for" };
+const CHECK_SEATS: NsText = { ja: "席とおすすめ（開始 1 時間前に公開）", zh: "座位和推荐（开始前 1 小时公开）", en: "Seats & picks (shown 1 hour before)" };
 
 // ——— 日期（东京时间；日文与设计稿同格式）———
 const TOKYO = 9 * 3_600_000;
@@ -59,15 +84,14 @@ export function nsDay(iso: string, lang: OrbitLanguage): string {
 export function nsWhen(iso: string, venue: string | null | undefined, lang: OrbitLanguage, allDay = false): string {
   const p = tk(iso);
   if (!p) return venue ?? "";
-  const clock = allDay ? (lang === "ja" ? "終日" : lang === "zh" ? "全天" : "all day") : `${p.hh}:${String(p.mm).padStart(2, "0")}`;
+  const clock = allDay ? nsText(ALL_DAY, lang) : `${p.hh}:${String(p.mm).padStart(2, "0")}`;
   return `${nsDay(iso, lang)}${lang === "en" ? " " : ""}${clock}${venue ? ` · ${venue}` : ""}`;
 }
 /** 「あと 7 日」/「今日」。 */
 export function nsDaysLeft(iso: string, nowMs: number, lang: OrbitLanguage): string {
   const p = tk(iso);
   const n = p ? p.day - Math.floor((nowMs + TOKYO) / DAY) : 0;
-  if (n <= 0) return lang === "ja" ? "今日" : lang === "zh" ? "今天" : "today";
-  return lang === "ja" ? `あと ${n} 日` : lang === "zh" ? `还有 ${n} 天` : `in ${n} days`;
+  return nsText(n <= 0 ? TODAY : DAYS_LEFT, lang, { n });
 }
 
 const appHref = (href: string) => (href.startsWith("/app/") ? href : `/app${href}`);
@@ -80,17 +104,17 @@ const attended = (item: MyEventItem) => item.status === "attended" || Boolean(it
 function facts(row: EventDiscoverRow): NsEventFact[] {
   const r = row.relevance;
   if (!r) return [];
-  const out: NsEventFact[] = r.people.map((p) => ({ icon: "target", label: p.label, n: p.count, unit: p.source === "exhibitors" ? "社" : "人" }));
-  if (r.known && r.known.count > 0) out.push({ icon: "hand", label: "知り合い", n: r.known.count, unit: "人" });
-  if (!r.people.length && r.topic?.labels.length) out.push({ icon: "layers", label: "テーマが近い", n: null });
+  const out: NsEventFact[] = r.people.map((p) => ({ icon: "target", label: p.label, n: p.count, unit: p.source === "exhibitors" ? "companies" : "people" }));
+  if (r.known && r.known.count > 0) out.push({ icon: "hand", label: KNOWN, n: r.known.count, unit: "people" });
+  if (!r.people.length && r.topic?.labels.length) out.push({ icon: "layers", label: TOPIC_NEAR, n: null });
   return out.slice(0, 3);
 }
 
 function rowCard(row: EventDiscoverRow, mine: ReadonlyMap<string, MyEventItem>, attendedIds: ReadonlySet<string>, ended: boolean, lang: OrbitLanguage): NsEventCard {
   const p = tk(row.startsAt);
   const my = mine.get(row.eventId);
-  const badge: NsEventCard["badge"] = ended ? { kind: "ended", text: "終了" } : my && GOING_STATUS.has(my.status) ? { kind: "going", text: "参加予定" } : null;
-  const f = ended ? (attendedIds.has(row.eventId) ? [{ icon: "check", label: "参加しました", n: null }] : []) : facts(row);
+  const badge: NsEventCard["badge"] = ended ? { kind: "ended", text: ENDED } : my && GOING_STATUS.has(my.status) ? { kind: "going", text: GOING } : null;
+  const f = ended ? (attendedIds.has(row.eventId) ? [{ icon: "check", label: ATTENDED, n: null }] : []) : facts(row);
   return {
     id: row.eventId, href: appHref(row.href), cover: row.coverUrl ?? null, month: p?.m ?? 0, day: p?.d ?? 0, title: row.title,
     when: nsWhen(row.startsAt, row.venue, lang), badge, facts: f, count: row.registrationCount ?? null, host: row.organizerName ?? null, past: ended,
@@ -101,19 +125,15 @@ function rowCard(row: EventDiscoverRow, mine: ReadonlyMap<string, MyEventItem>, 
 function mineCard(item: MyEventItem, lang: OrbitLanguage): NsEventCard {
   const p = tk(item.startsAt);
   return { id: item.eventId, href: item.href, cover: item.coverUrl ?? null, month: p?.m ?? 0, day: p?.d ?? 0, title: item.title, when: nsWhen(item.startsAt, item.venue, lang, item.allDay === true),
-    badge: GOING_STATUS.has(item.status) ? { kind: "going", text: "参加予定" } : null, facts: [], count: null, host: null, past: false };
+    badge: GOING_STATUS.has(item.status) ? { kind: "going", text: GOING } : null, facts: [], count: null, host: null, past: false };
 }
 
 const WIDEN_ICON = { period: "calendar", area: "pin", theme: "sliders" } as const;
-const PERIOD_JA = { upcoming: "これから", this_week: "今週", this_month: "今月", next_month: "来月", past: "開催済み", custom: "日付を指定" } as const;
-const AREA_JA = { online: "オンライン", tokyo: "東京", osaka: "大阪", nagoya: "名古屋" } as const;
-const THEME_JA = { funding: "資金調達", saas: "SaaS", manufacturing_dx: "製造業 DX", hiring: "採用", management: "経営管理", networking: "ネットワーキング", ipo: "IPO 準備", global: "海外展開" } as const;
-
 function widen(data: EventDiscoverResponse, query: EventDiscoverQuery): NsEventsWiden[] {
   return (data.widen ?? []).map((w): NsEventsWiden => {
-    if (w.kind === "period") return { icon: WIDEN_ICON.period, label: { k: "期間を「{v}」に", p: { v: PERIOD_JA[w.value as keyof typeof PERIOD_JA] ?? w.value } }, extra: w.extra, action: "変更", patch: { period: w.value as EventDiscoverQuery["period"] } };
-    if (w.kind === "area") return { icon: WIDEN_ICON.area, label: { k: "場所に「{v}」を追加", p: { v: AREA_JA[w.value as keyof typeof AREA_JA] ?? w.value } }, extra: w.extra, action: "追加", patch: { areas: [...(query.areas ?? []), w.value as never] } };
-    return { icon: WIDEN_ICON.theme, label: { k: "テーマに「{v}」を追加", p: { v: THEME_JA[w.value as keyof typeof THEME_JA] ?? w.value } }, extra: w.extra, action: "追加", patch: { themes: [...(query.themes ?? []), w.value as never] } };
+    if (w.kind === "period") return { icon: WIDEN_ICON.period, label: { t: WIDEN_PERIOD, p: { v: NS_PERIOD_LABEL[w.value as keyof typeof NS_PERIOD_LABEL] ?? w.value } }, extra: w.extra, action: CHANGE, patch: { period: w.value as EventDiscoverQuery["period"] } };
+    if (w.kind === "area") return { icon: WIDEN_ICON.area, label: { t: WIDEN_AREA, p: { v: NS_AREA_LABEL[w.value as keyof typeof NS_AREA_LABEL] ?? w.value } }, extra: w.extra, action: ADD, patch: { areas: [...(query.areas ?? []), w.value as never] } };
+    return { icon: WIDEN_ICON.theme, label: { t: WIDEN_THEME, p: { v: NS_THEME_LABEL[w.value as keyof typeof NS_THEME_LABEL] ?? w.value } }, extra: w.extra, action: ADD, patch: { themes: [...(query.themes ?? []), w.value as never] } };
   });
 }
 
@@ -172,18 +192,18 @@ export function useNsEventsLive(query: EventDiscoverQuery, search: string): NsEv
     let cards: NsEventCard[];
     let empty: NsEventsVM["empty"] = null;
     let recentPast: NsEventsVM["recentPast"] = null;
-    let mobileTitle: NsMsg = pastMode ? "開催済み" : "これから";
+    let mobileTitle: NsMsg = pastMode ? PAST_TITLE : UPCOMING_TITLE;
     const known = new Map([...disc.all, ...(disc.past ?? [])].map((r) => [r.eventId, r] as const));
     if (q) {
-      mobileTitle = "検索結果";
+      mobileTitle = SEARCH_TITLE;
       cards = (hitData?.events ?? []).map((h) => {
         const row = known.get(h.eventId);
         const ended = Date.parse(h.startsAt) < nowMs - DAY / 4;
         if (row) return rowCard(row, mine, attendedIds, ended, lang);
         const p = tk(h.startsAt);
-        const status = h.myStatus === "registered" || h.myStatus === "pending_review" ? { kind: "going" as const, text: "参加予定" } : ended ? { kind: "ended" as const, text: "終了" } : null;
+        const status = h.myStatus === "registered" || h.myStatus === "pending_review" ? { kind: "going" as const, text: GOING } : ended ? { kind: "ended" as const, text: ENDED } : null;
         return { id: h.eventId, href: appHref(h.href), cover: null, month: p?.m ?? 0, day: p?.d ?? 0, title: h.title, when: nsWhen(h.startsAt, h.venue, lang), badge: status,
-          facts: h.myStatus === "attended" ? [{ icon: "check", label: "参加しました", n: null }] : [], count: null, host: null, past: ended };
+          facts: h.myStatus === "attended" ? [{ icon: "check", label: ATTENDED, n: null }] : [], count: null, host: null, past: ended };
       });
       if (hits?.q === q && !cards.length) empty = { widen: [] };
     } else {
@@ -206,11 +226,11 @@ export function useNsEventsLive(query: EventDiscoverQuery, search: string): NsEv
         month: p?.m ?? 0, day: p?.d ?? 0, title: next.title, href: next.href, total: goingCount,
         sub: `${nsWhen(next.startsAt, next.venue, lang, next.allDay === true)} · ${nsDaysLeft(next.startsAt, nowMs, lang)}`,
         checks: orbitEvent ? [
-          { state: next.status === "registered" || next.status === "pending_review" || next.status === "attended" ? "d" : "", label: "申し込み", edit: null },
-          { state: intro ? "d" : "", label: "自己紹介", edit: intro ? null : "/app/profile?edit=card" },
-          { state: seeking ? "d" : "", label: "「求めていること」を書く", edit: seeking ? null : "/app/profile?edit=tags" },
+          { state: next.status === "registered" || next.status === "pending_review" || next.status === "attended" ? "d" : "", label: CHECK_SIGNUP, edit: null },
+          { state: intro ? "d" : "", label: CHECK_INTRO, edit: intro ? null : "/app/profile?edit=card" },
+          { state: seeking ? "d" : "", label: CHECK_SEEKING, edit: seeking ? null : "/app/profile?edit=tags" },
           // 席・おすすめ = 开始 1 小时前公开（活动流程 11-29；events-detail 稿同句）。
-          { state: "wait", label: "席とおすすめ（開始 1 時間前に公開）", edit: null },
+          { state: "wait", label: CHECK_SEATS, edit: null },
         ] : null,
       };
     })() : null;
@@ -225,7 +245,7 @@ export function useNsEventsLive(query: EventDiscoverQuery, search: string): NsEv
       const name = row.organizerName ?? "";
       const day = tk(row.startsAt);
       follows.push({ key: row.organizerId, initial: [...name.trim()][0]?.toUpperCase() ?? "·", tone: toneOf(row.organizerId), name, href: `/app/o/${encodeURIComponent(row.eventId)}`,
-        sub: day ? (lang === "ja" ? `次回 ${day.m}/${day.d}` : lang === "zh" ? `下一场 ${day.m}/${day.d}` : `Next ${day.m}/${day.d}`) : "" });
+        sub: day ? nsText(NEXT_ON, lang, { date: `${day.m}/${day.d}` }) : "" });
     }
 
     return {

@@ -13,25 +13,23 @@ import { CommandPalette, useCommandPaletteShortcut } from "../orbit-2026/shell/C
 import { useInboxDot } from "../orbit-2026/shell/Orbit2026Shell";
 import { Orbit2026Scope } from "../orbit-2026/ui";
 import { initials } from "../orbit-2026/ui/Basics";
-import { I, NsRoot, useNsT, type NsDict } from "./ns-ui";
-import NETWORK_DICT from "./kit/i18n/network-new-style-proposal.json";
+import { I, NsRoot, useNsText, type NsText } from "./ns-ui";
 
 type NavKey = "home" | "users" | "sparkle" | "calendar" | "task" | "inbox";
-const NAV: readonly [NavKey, string, string][] = [
-  ["home", "ホーム", "/app/home"],
-  ["users", "人脈", "/app/contacts"],
-  ["sparkle", "iOrbit", "/app/agent"],
-  ["calendar", "イベント", "/app/events"],
-  ["task", "Task", "/app/tasks"],
-  ["inbox", "受信箱", "/app/inbox"],
+const NAV: readonly [NavKey, NsText, string][] = [
+  ["home", { ja: "ホーム", zh: "首页", en: "Home" }, "/app/home"],
+  ["users", { ja: "人脈", zh: "人脉", en: "Network" }, "/app/contacts"],
+  ["sparkle", { ja: "iOrbit", zh: "iOrbit", en: "iOrbit" }, "/app/agent"],
+  ["calendar", { ja: "イベント", zh: "活动", en: "Events" }, "/app/events"],
+  ["task", { ja: "Task", zh: "Task", en: "Task" }, "/app/tasks"],
+  ["inbox", { ja: "受信箱", zh: "收件箱", en: "Inbox" }, "/app/inbox"],
 ];
-const SHELL_DICT: NsDict = { ...(NETWORK_DICT as NsDict), 検索: { zh: "搜索", en: "Search" }, 主催: { zh: "主办", en: "Host" }, 設定: { zh: "设置", en: "Settings" } };
 
 /** mobileOverlay：手机画框里压在胶囊之上的底部面板等（设计稿画在 .mw-tab 之后）。 */
 export function NsShell({ active, main, mobile, mainStyle, mobileOverlay }: { active: NavKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode }) {
   const { language } = useOrbitLanguage();
   const pathname = usePathname() ?? "";
-  const t = useNsT(SHELL_DICT);
+  const t = useNsText();
   const dot = useInboxDot(language, pathname);
   const [palette, setPalette] = useState(false);
   useCommandPaletteShortcut(() => setPalette(true));
@@ -40,21 +38,21 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay }: { ac
   const side = (
     <aside className="side3">
       <div className="lg">O</div>
-      <a className="ns-sch" title={`${t("検索")}（⌘K）`} role="button" tabIndex={0} onClick={() => setPalette(true)}><I n="search" />{t("検索")}</a>
+      <a className="ns-sch" title={`${t({ ja: "検索", zh: "搜索", en: "Search" })}（⌘K）`} role="button" tabIndex={0} onClick={() => setPalette(true)}><I n="search" />{t({ ja: "検索", zh: "搜索", en: "Search" })}</a>
       {NAV.map(([icon, label, href]) => (
         <Link key={icon} href={href} className={active === icon ? "on" : ""} aria-current={active === icon ? "page" : undefined}><I n={icon} />{t(label)}</Link>
       ))}
       <span className="sp" />
-      <Link href="/app/events/center"><I n="brief" />{t("主催")}</Link>
-      <Link href="/app/settings"><I n="settings" />{t("設定")}</Link>
+      <Link href="/app/events/center"><I n="brief" />{t({ ja: "主催", zh: "主办", en: "Host" })}</Link>
+      <Link href="/app/settings"><I n="settings" />{t({ ja: "設定", zh: "设置", en: "Settings" })}</Link>
     </aside>
   );
   const shellTop = (
     <div className="mw-shell">
       <span className="lg">O</span>
       <span className="sp" />
-      <a className="ib3" role="button" tabIndex={0} aria-label={t("検索")} onClick={() => setPalette(true)}><I n="search" /></a>
-      <Link className="ib3" href="/app/inbox" aria-label={t("受信箱")}><I n="inbox" />{dot ? <span className="dot" /> : null}</Link>
+      <a className="ib3" role="button" tabIndex={0} aria-label={t({ ja: "検索", zh: "搜索", en: "Search" })} onClick={() => setPalette(true)}><I n="search" /></a>
+      <Link className="ib3" href="/app/inbox" aria-label={t({ ja: "受信箱", zh: "收件箱", en: "Inbox" })}><I n="inbox" />{dot ? <span className="dot" /> : null}</Link>
       <Link className="avM xs self" href="/app/profile">{initials(me) || "·"}</Link>
     </div>
   );

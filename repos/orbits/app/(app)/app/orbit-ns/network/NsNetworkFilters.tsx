@@ -12,13 +12,13 @@ import type { ContactCardSummaryDTO } from "../../../../../shared/contract/conta
 import { useOrbitLanguage } from "../../orbit-language-context";
 import { DENSITY_OPTIONS, MET_OPTIONS, STAGE_OPTIONS, TOP_INDUSTRIES, industryOptionLabel, toggle, topFacetOptions } from "../../orbit-2026/network/network-model";
 import { useNetworkT } from "../../orbit-2026/network/ContactDrawer";
-import { I } from "../ns-ui";
+import { I, type NsTextFn } from "../ns-ui";
 import { NS_EMPTY_FILTERS, nsNetworkMatchCount, type NsNetworkFilters, type NsNetworkTab } from "./network-live";
 
 const STAGE_KEY = { active: "stageActive", nurture: "stageNurture" } as const;
 const MET_KEY = { event: "metEvent", referral: "metReferral", visit: "metVisit", other: "metOther" } as const;
 const DENSITY_KEY = { 1: "density1", 2: "density2", 3: "density3" } as const;
-const TIERS = [["core", "コア"], ["active", "やりとりあり"], ["new", "新しい"], ["dormant", "休眠中"]] as const;
+const TIERS = [["core", { ja: "コア", zh: "核心", en: "Core" }], ["active", { ja: "やりとりあり", zh: "有往来", en: "In touch" }], ["new", { ja: "新しい", zh: "新认识", en: "New" }], ["dormant", { ja: "休眠中", zh: "休眠中", en: "Dormant" }]] as const;
 
 /** 草稿条件 + 实时「該当 N 人」（演示数据时不读接口）。 */
 function useDraft(applied: NsNetworkFilters, input: { open: boolean; query: string; tab: NsNetworkTab; summary: ContactCardSummaryDTO | null; live: boolean }) {
@@ -87,7 +87,7 @@ export interface NsFilterPanelProps {
   query: string;
   tab: NsNetworkTab;
   live: boolean;
-  tr: (ja: string, n?: number) => string;
+  tr: NsTextFn;
 }
 
 /** 电脑 · Popover（.pop.nw2-at-flt）。 */
@@ -133,8 +133,8 @@ export function NsFilterSheet(props: NsFilterPanelProps & { tabs: { all: number;
       <div className="mw-sheet" role="dialog" aria-label={t("filterTitle")}>
         <span className="gr" />
         <div className="sh"><div className="t"><b>{t("filterTitle")}</b><span>{t("filterHint")}</span></div><span className="sp" /><span className="ib3 xs" role="button" tabIndex={0} aria-label="×" onClick={onClose}><I n="x" /></span></div>
-        {group(tr("表示"), ([["all", "すべて", tabs.all], ["goal", "目標に関係", tabs.goal], ["follow", "要フォロー", tabs.follow]] as const).map(([k, l, c]) => mchip(tr(l), tab === k, () => setTab(k), k, c)))}
-        {group(tr("関係"), TIERS.map(([k, l]) => mchip(tr(l), draft.tiers.includes(k), () => set({ tiers: toggle(draft.tiers, k) }), k)))}
+        {group(tr({ ja: "表示", zh: "显示", en: "Show" }), ([["all", { ja: "すべて", zh: "全部", en: "All" }, tabs.all], ["goal", { ja: "目標に関係", zh: "与目标相关", en: "Goal-related" }, tabs.goal], ["follow", { ja: "要フォロー", zh: "需要跟进", en: "Needs follow-up" }, tabs.follow]] as const).map(([k, l, c]) => mchip(tr(l), tab === k, () => setTab(k), k, c)))}
+        {group(tr({ ja: "関係", zh: "关系", en: "Relationship" }), TIERS.map(([k, l]) => mchip(tr(l), draft.tiers.includes(k), () => set({ tiers: toggle(draft.tiers, k) }), k)))}
         {industries.length ? group(t("groupIndustry"), industries.map((o) => mchip(o.label, draft.industries.includes(o.key), () => set({ industries: toggle(draft.industries, o.key) }), o.key, o.n))) : null}
         {group(t("groupMet"), MET_OPTIONS.map((k) => mchip(t(MET_KEY[k]), draft.mets.includes(k), () => set({ mets: toggle(draft.mets, k) }), k)))}
         <div className="mw-note"><span>{matched(n, total)}</span></div>

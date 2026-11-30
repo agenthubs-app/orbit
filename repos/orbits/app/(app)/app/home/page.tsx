@@ -12,7 +12,8 @@ import { redirect } from "next/navigation";
 import { auth } from "../../../../auth";
 import { HomePlaceholder } from "../orbit-2026/home/HomePlaceholder";
 import { NsHomeScreen } from "../orbit-ns/home/NsHomeScreen";
-import { nsHomeDesignFixture, type NsHomeFixtureVariant } from "../orbit-ns/home/home-vm";
+import { nsHomeDesignFixture } from "../../../../shared/mock/ns-design/home";
+import type { NsHomeFixtureVariant } from "../orbit-ns/home/home-vm";
 import { nsDesignFixtureOn, nsEnabledPages } from "../orbit-ns/ns-routes";
 
 export const dynamic = "force-dynamic";

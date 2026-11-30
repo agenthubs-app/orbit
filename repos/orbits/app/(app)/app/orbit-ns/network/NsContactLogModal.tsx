@@ -17,11 +17,9 @@ import {
 } from "../../orbit-2026/network/contact-log-model";
 import { networkApi } from "../../orbit-2026/network/network-api";
 import { initials } from "../../orbit-2026/ui/Basics";
-import { I, useNsT, type NsDict } from "../ns-ui";
-import DICT from "../kit/i18n/network-detail-new-style.json";
+import { I, useNsText } from "../ns-ui";
 import { NS_EMPTY_FILTERS, nsNetworkQuery } from "./network-live";
 
-const EXTRA: NsDict = { 相手を選ぶ: { zh: "选择对象", en: "Choose a person" } };
 const CHANNEL_KEY = { meeting: "logChannelMeeting", call: "logChannelCall", event: "logChannelEvent", other: "logChannelOther" } as const;
 const GROUP_KEY = { theirIndustry: "logGroupIndustry", theirOffering: "logGroupOffering", theirSeeking: "logGroupSeeking", myOffering: "logGroupOffering", mySeeking: "logGroupSeeking", myTopics: "logGroupTopics" } as const;
 
@@ -54,7 +52,7 @@ export function NsContactLogModal({ open, onClose, onSaved }: { open: boolean; o
 
 function Session({ onClose, onSaved }: { onClose: () => void; onSaved: () => void }) {
   const t = useNetworkT();
-  const d = useNsT(DICT as NsDict, EXTRA);
+  const d = useNsText();
   const me = useMyProfile();
   const [target, setTarget] = useState<Target | null>(null);
   const [picking, setPicking] = useState(true);
@@ -134,7 +132,7 @@ function Session({ onClose, onSaved }: { onClose: () => void; onSaved: () => voi
 
   const pickerBody = (
     <>
-      <span className="lsrch ns-srch" style={{ width: "100%" }}><I n="search" /><span style={q ? { color: "var(--ink)" } : undefined}>{q || d("名前・会社・メモで検索")}</span><input ref={searchRef} className="ns-srch-in" aria-label={d("相手を選ぶ")} value={q} onChange={(e) => setQ(e.target.value)} style={{ paddingLeft: 30 }} /></span>
+      <span className="lsrch ns-srch" style={{ width: "100%" }}><I n="search" /><span style={q ? { color: "var(--ink)" } : undefined}>{q || d({ ja: "名前・会社・メモで検索", zh: "按姓名、公司、笔记搜索", en: "Search people" })}</span><input ref={searchRef} className="ns-srch-in" aria-label={d({ ja: "相手を選ぶ", zh: "选择对象", en: "Choose a person" })} value={q} onChange={(e) => setQ(e.target.value)} style={{ paddingLeft: 30 }} /></span>
       {(candidates ?? []).map((c) => (
         <div key={c.id} className="nw3-obj" role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => choose(c)}><span className="avM m">{initials(c.name)}</span><div className="t"><b>{c.name}</b><span>{c.sub}</span></div></div>
       ))}
@@ -143,7 +141,7 @@ function Session({ onClose, onSaved }: { onClose: () => void; onSaved: () => voi
 
   const formBody = target ? (
     <>
-      <div className="nw3-obj"><span className="avM m">{initials(target.name)}</span><div className="t"><b>{target.name}</b><span>{target.sub}</span></div><span className="btn3 xs" role="button" tabIndex={0} onClick={() => setPicking(true)}>{d("相手を変える")}</span></div>
+      <div className="nw3-obj"><span className="avM m">{initials(target.name)}</span><div className="t"><b>{target.name}</b><span>{target.sub}</span></div><span className="btn3 xs" role="button" tabIndex={0} onClick={() => setPicking(true)}>{d({ ja: "相手を変える", zh: "换人", en: "Change person" })}</span></div>
       <div className="fld"><label>{t("logChannel")}</label><div><span className="seg3">{CONTACT_LOG_CHANNELS.map((k) => <span key={k} className={channel === k ? "on" : ""} role="radio" aria-checked={channel === k} tabIndex={0} onClick={() => setChannel(k)}>{t(CHANNEL_KEY[k])}</span>)}</span></div></div>
       <div className="fld"><label>{t("logDate")}</label><div className="inp ns-srch"><I n="calendar" /><span>{fmtDate(date)}</span><span className="nw2-s">{date === today ? t("logToday") : ""}</span><input className="ns-srch-in" type="date" onClick={(e) => { try { e.currentTarget.showPicker(); } catch { /* 旧浏览器：照常聚焦 */ } }} aria-label={t("logDate")} value={date} max={today} onChange={(e) => e.target.value && setDate(e.target.value)} /></div></div>
       {dayEvents.length ? <div className="fld"><label>{t("logEvent")}</label><div className="nw2-chips">{dayEvents.map((e) => chip(e.title, eventId === e.eventId, () => setEventId(eventId === e.eventId ? null : e.eventId), e.eventId))}</div></div> : null}
@@ -158,8 +156,8 @@ function Session({ onClose, onSaved }: { onClose: () => void; onSaved: () => voi
 
   return (
     <div className="ovl ns-x-network ns-fixed" onClick={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
-      <div className="mdl" role="dialog" aria-modal="true" aria-label={d("交流を記録")}>
-        <div className="mh"><div className="t"><b>{d("交流を記録")}</b><span>{d("会った・話したを、ひとことで残す")}</span></div><span className="ib3 xs" role="button" tabIndex={0} aria-label="×" onClick={() => !busy && onClose()}><I n="x" /></span></div>
+      <div className="mdl" role="dialog" aria-modal="true" aria-label={d({ ja: "交流を記録", zh: "记录往来", en: "Log interaction" })}>
+        <div className="mh"><div className="t"><b>{d({ ja: "交流を記録", zh: "记录往来", en: "Log interaction" })}</b><span>{d({ ja: "会った・話したを、ひとことで残す", zh: "见过、聊过，一句话记下", en: "Note who you met or talked to in a line" })}</span></div><span className="ib3 xs" role="button" tabIndex={0} aria-label="×" onClick={() => !busy && onClose()}><I n="x" /></span></div>
         <div className="mb">{picking || !target ? pickerBody : formBody}</div>
         <div className="mf"><span className="sp" /><span className="btn3" role="button" tabIndex={0} onClick={() => !busy && onClose()}>{t("logCancel")}</span><span className="btn3 p" role="button" tabIndex={0} aria-disabled={!canSave} style={canSave ? undefined : { opacity: 0.5, pointerEvents: "none" }} onClick={() => void save()}>{t("logSave")}</span></div>
       </div>

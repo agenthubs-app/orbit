@@ -1,6 +1,6 @@
 "use client";
 
-// 新风格 1:1 的最底层：根节点（.ns-root + 字体变量 + kit CSS）、画框（.m3）、图标、三语查词。
+// 新风格 1:1 的最底层：根节点（.ns-root + 字体变量 + kit CSS）、画框（.m3）、图标、界面文字（{ ja, zh, en }，ns-text.ts）。
 // 组件输出与设计稿同样的标签和类名（WEB-1TO1-PLAN §1.2）；样式全部来自 ./kit（sync-ns-kit.mjs 生成，不手改）。
 import "./kit/tokens.css";
 import "./kit/ui.css";
@@ -15,23 +15,20 @@ import type { OrbitLanguage } from "../../../../shared/contract/language";
 import { useOrbitLanguage } from "../orbit-language-context";
 import { NS_FONT_CLASSES } from "./fonts";
 import { NS_ICONS } from "./kit/icons.generated";
+import { nsText, type NsMsg, type NsTextFn, type NsVars } from "./ns-text";
 
 /** kit `ic(name)`：同一段 SVG。 */
 export function I({ n, cls = "" }: { n: string; cls?: string }) {
   return <svg className={`i ${cls}`} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NS_ICONS[n] ?? "" }} />;
 }
 
-export type NsDict = Readonly<Record<string, { zh: string; en: string }>>;
+export type { NsMsg, NsText, NsTextFn, NsVars } from "./ns-text";
+export { NS_LIST_SEP } from "./ns-text";
 
-/** 设计稿三语词典：按日文原文查 zh / en（trilingual-web-desktop_2026-11-29/i18n/<页>.json）；查不到就用原文。 */
-export function useNsT(...dicts: NsDict[]): (ja: string) => string {
+/** 界面文字按当前语言取（{ ja, zh, en }；带 {参数} 时填 vars）；string = 数据，原样显示。 */
+export function useNsText(): NsTextFn {
   const language = useOrbitLanguage().language as OrbitLanguage;
-  return useCallback((ja: string) => {
-    if (language === "ja") return ja;
-    for (const d of dicts) { const hit = d[ja]; if (hit) return language === "zh" ? hit.zh : hit.en; }
-    return ja;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [language, ...dicts]);
+  return useCallback((m: NsMsg, vars?: NsVars) => nsText(m, language, vars), [language]);
 }
 
 /**

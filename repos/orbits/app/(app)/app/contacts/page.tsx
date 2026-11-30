@@ -12,7 +12,7 @@ import { resolveAuthenticatedApiActorFromSession } from "../../../api/_shared/au
 import { getOrbitServerLanguage } from "../orbit-language-server";
 import { NetworkScreen } from "../orbit-2026/network/NetworkScreen";
 import { NsNetworkScreen } from "../orbit-ns/network/NsNetworkScreen";
-import { nsNetworkDesignFixture } from "../orbit-ns/network/network-vm";
+import { nsNetworkDesignFixture } from "../../../../shared/mock/ns-design/network";
 import { nsDesignFixtureOn, nsEnabledPages } from "../orbit-ns/ns-routes";
 
 export const dynamic = "force-dynamic";

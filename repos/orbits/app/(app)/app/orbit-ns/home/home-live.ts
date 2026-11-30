@@ -26,11 +26,14 @@ import { homeTodoPagePath } from "../../orbit-2026/home/home-model";
 import { visibleSecretaryItems } from "../../orbit-2026/home/secretary-model";
 import { useHomeResource } from "../../orbit-2026/home/use-home-resource";
 import { initials } from "../../orbit-2026/ui/Basics";
+import { nsText, type NsText } from "../ns-text";
 import type { NsAvatarTone, NsHomeEvent, NsHomeKpi, NsHomeNudge, NsHomeTodo, NsHomeVM, NsMsg } from "./home-vm";
 
 const TONES: NsAvatarTone[] = ["mc1", "mc2", "mc3", "mc4", "mc5"];
 const toneOf = (id: string): NsAvatarTone => TONES[[...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % TONES.length]!;
 const DAY = 86_400_000;
+/** discover 行的 href 是 /events/<id>（两端共用）；Web 站内要加 /app（同 events-live）。 */
+const appHref = (href: string) => (href.startsWith("/app/") ? href : `/app${href}`);
 
 const profileSchema = z.object({
   profile: z.object({
@@ -58,9 +61,13 @@ const wdOf = (d: Date, lang: OrbitLanguage) => (lang === "en" ? ` (${WD.en[d.get
 const sameDay = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 
+const HEAD_DATE: NsText = { ja: "{m}月{d}日{wd}", zh: "{m}月{d}日{wd}", en: "{day}, {mon} {d}" };
+const TODAY: NsText = { ja: "今日", zh: "今天", en: "today" };
+const DAYS_LEFT: NsText = { ja: "あと {n} 日", zh: "还有 {n} 天", en: "in {n} days" };
+const VENUE_PRE: NsText = { ja: "{title} · {start} 開始{venue}", zh: "{title} · {start} 开始{venue}", en: "{title} · starts {start}{venue}" };
+
 function headDate(now: Date, lang: OrbitLanguage): string {
-  if (lang === "en") return `${WD.en[now.getDay()]}, ${MON_EN[now.getMonth()]} ${now.getDate()}`;
-  return `${now.getMonth() + 1}月${now.getDate()}日${wdOf(now, lang)}`;
+  return nsText(HEAD_DATE, lang, { m: now.getMonth() + 1, d: now.getDate(), wd: wdOf(now, lang), day: WD.en[now.getDay()]!, mon: MON_EN[now.getMonth()]! });
 }
 function eventWhen(startsAt: string, venue: string | null | undefined, allDay: boolean, lang: OrbitLanguage): string {
   const d = new Date(startsAt);
@@ -69,7 +76,7 @@ function eventWhen(startsAt: string, venue: string | null | undefined, allDay: b
 function daysLeft(startsAt: string, now: Date, lang: OrbitLanguage): string {
   const d = new Date(startsAt);
   const n = Math.round((startOfDay(d) - startOfDay(now)) / DAY);
-  const left = n <= 0 ? (lang === "ja" ? "今日" : lang === "zh" ? "今天" : "today") : lang === "ja" ? `あと ${n} 日` : lang === "zh" ? `还有 ${n} 天` : `in ${n} days`;
+  const left = nsText(n <= 0 ? TODAY : DAYS_LEFT, lang, { n });
   return `${md(d)}${wdOf(d, lang)}${lang === "en" ? " " : ""}· ${left}`;
 }
 
@@ -78,17 +85,22 @@ function heights(counts: number[]): number[] {
   const max = Math.max(0, ...counts);
   return counts.map((c) => (max ? Math.round((c / max) * 100) : 0));
 }
-const CHIP_PHRASE: Record<string, string> = {
-  meishi: "名刺から {n} 人", event: "イベントで {n} 人", linkedin: "LinkedIn から {n} 人", phone: "電話帳から {n} 人", manual: "手入力で {n} 人", self: "招待コードで {n} 人",
+const CHIP_PHRASE: Record<string, NsText> = {
+  meishi: { ja: "名刺から {n} 人", zh: "名片 {n} 人", en: "{n} from cards" }, event: { ja: "イベントで {n} 人", zh: "活动 {n} 人", en: "{n} from events" }, linkedin: { ja: "LinkedIn から {n} 人", zh: "LinkedIn {n} 人", en: "{n} from LinkedIn" },
+  phone: { ja: "電話帳から {n} 人", zh: "通讯录 {n} 人", en: "{n} from phone contacts" }, manual: { ja: "手入力で {n} 人", zh: "手动添加 {n} 人", en: "{n} added by hand" }, self: { ja: "招待コードで {n} 人", zh: "邀请码 {n} 人", en: "{n} via invite code" },
 };
+const NOTE_NETWORK_EMPTY: NsText = { ja: "名刺を撮ると、ここに数えられます", zh: "拍下名片后会计入这里", en: "Photograph a card and it's counted here" };
+const THIS_MONTH: NsText = { ja: "今月", zh: "本月", en: "this month" };
+const NONE_PEOPLE: NsText = { ja: "まだいません", zh: "还没有", en: "None yet" };
+const NONE_YET: NsText = { ja: "まだありません", zh: "还没有", en: "None yet" };
 
 function networkKpi(summary: ContactCardSummaryDTO, nowMs: number): NsHomeKpi {
   const counts = monthlyAddedFromCounts(summary.addedByMonth, nowMs).map((m) => m.count);
   const added = summary.addedThisMonth ?? 0;
   const chips = Object.entries(summary.sourceChips ?? {}).filter(([k, n]) => n > 0 && CHIP_PHRASE[k]).sort((a, b) => b[1] - a[1]).slice(0, 2);
-  const note: NsMsg = summary.total === 0 || !chips.length ? "名刺を撮ると、ここに数えられます" : { j: chips.map(([k, n]) => ({ k: CHIP_PHRASE[k]!, p: { n } })) };
-  const pill: NsHomeKpi["pill"] = added > 0 ? { kind: "up", n: added, tail: "今月" } : { kind: "flat", text: summary.total === 0 ? "まだいません" : { k: "今月 {n} 人", p: { n: 0 } } };
-  const mobileSub: NsHomeKpi["mobileSub"] = added > 0 ? { kind: "up", n: added, tail: "今月" } : { kind: "text", text: pill.kind === "flat" ? pill.text : "" };
+  const note: NsMsg = summary.total === 0 || !chips.length ? NOTE_NETWORK_EMPTY : { j: chips.map(([k, n]) => ({ t: CHIP_PHRASE[k]!, p: { n } })) };
+  const pill: NsHomeKpi["pill"] = added > 0 ? { kind: "up", n: added, tail: THIS_MONTH } : { kind: "flat", text: summary.total === 0 ? NONE_PEOPLE : { t: { ja: "今月 {n} 人", zh: "本月 {n} 人", en: "{n} this month" }, p: { n: 0 } } };
+  const mobileSub: NsHomeKpi["mobileSub"] = added > 0 ? { kind: "up", n: added, tail: THIS_MONTH } : { kind: "text", text: pill.kind === "flat" ? pill.text : "" };
   const h = heights(counts);
   return { key: "network", value: summary.total, spark: h, bars: h, pill, note, mobileSub };
 }
@@ -99,8 +111,8 @@ function eventsKpi(past: MyEventsResponse, nowMs: number): NsHomeKpi {
   const attended = past.items.filter(attendedItem).sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt));
   const h = heights(monthlyAddedFromDates(attended.map((e) => e.startsAt), nowMs).map((m) => m.count));
   const last = attended[0];
-  if (!last) return { key: "events", value: 0, spark: h, bars: h, pill: { kind: "flat", text: "まだありません" }, note: "申し込んだイベントが、ここに数えられます", mobileSub: { kind: "text", text: "—" } };
-  const lastText: NsMsg = { k: "最後 {date}", p: { date: md(new Date(last.startsAt)) } };
+  if (!last) return { key: "events", value: 0, spark: h, bars: h, pill: { kind: "flat", text: NONE_YET }, note: { ja: "申し込んだイベントが、ここに数えられます", zh: "报名的活动会计入这里", en: "Events you sign up for are counted here" }, mobileSub: { kind: "text", text: "—" } };
+  const lastText: NsMsg = { t: { ja: "最後 {date}", zh: "最近 {date}", en: "Last {date}" }, p: { date: md(new Date(last.startsAt)) } };
   return { key: "events", value: attended.length, spark: h, bars: h, pill: { kind: "flat", text: lastText }, note: last.title, mobileSub: { kind: "text", text: lastText } };
 }
 
@@ -118,18 +130,22 @@ function homeEvents(discover: EventDiscoverResponse, upcoming: MyEventsResponse,
     let note: NsMsg | null = null;
     if (mode === "upcoming") {
       if (status === "registered") {
-        const parts: string[] = [];
-        const p: Record<string, number> = {};
-        if (mine?.meetCount) { parts.push("会いたい人 {m}"); p.m = mine.meetCount; }
-        if (row.knownAttendees?.length) { parts.push("知り合い {k}"); p.k = row.knownAttendees.length; }
-        note = parts.length ? { k: parts.join(" · "), p } : null;
-      } else if (row.registrationCount) note = { k: "{n} 人が参加予定", p: { n: row.registrationCount } };
+        const parts: NsMsg[] = [];
+        if (mine?.meetCount) parts.push({ t: { ja: "会いたい人 {m}", zh: "想见的人 {m}", en: "{m} to meet" }, p: { m: mine.meetCount } });
+        if (row.knownAttendees?.length) parts.push({ t: { ja: "知り合い {k}", zh: "熟人 {k}", en: "{k} you know" }, p: { k: row.knownAttendees.length } });
+        note = parts.length ? { j: parts } : null;
+      } else if (row.registrationCount) note = { t: { ja: "{n} 人が参加予定", zh: "{n} 人报名", en: "{n} going" }, p: { n: row.registrationCount } };
     }
-    return { id: row.eventId, href: row.href, cover: row.coverUrl ?? null, month: d.getMonth() + 1, day: d.getDate(), title: row.title,
+    return { id: row.eventId, href: appHref(row.href), cover: row.coverUrl ?? null, month: d.getMonth() + 1, day: d.getDate(), title: row.title,
       when: eventWhen(row.startsAt, row.venue, false, lang), organizer: row.organizerName ?? null, mine: status, note };
   });
   return { mode, total: mode === "upcoming" ? discover.total : discover.pastTotal ?? rows.length, href: mode === "upcoming" ? "/app/events" : "/app/events?period=past", items };
 }
+
+const TAG_PROMISE: NsText = { ja: "約束", zh: "约定", en: "Promise" };
+const TAG_PLAN: NsText = { ja: "プラン", zh: "计划", en: "Plan" };
+const DUE_TODAY: NsText = { ja: "今日", zh: "今天", en: "Today" };
+const NEXT_MOVE: NsText = { ja: "今日の一手", zh: "今日下一步", en: "Next move" };
 
 // ——— 今日やること：跟进（过期在前）→ 今日の一手。「決めること」属 Task 页，不进首页。———
 function homeTodo(data: TodoPageContract, now: Date): { total: number; rows: NsHomeTodo[] } {
@@ -137,19 +153,19 @@ function homeTodo(data: TodoPageContract, now: Date): { total: number; rows: NsH
   const lead = (id: string | undefined, name: string | undefined, icon: string): NsHomeTodo["lead"] => (name ? { initial: initials(name), tone: toneOf(id ?? name) } : { icon });
   const follow = [...data.followups.items].sort((a, b) => Number(b.overdue) - Number(a.overdue)).map((item): NsHomeTodo => {
     const due = item.dueAt ? new Date(item.dueAt) : null;
-    return { key: item.key, href: `${todo}&task=${encodeURIComponent(item.taskId)}`, title: item.titlePreview, tag: item.kind === "task" ? "約束" : null, tagKind: "todo", memo: "",
-      lead: lead(item.contactId, item.contactNamePreview, "task"), who: item.contactNamePreview ?? "Task", due: !due || sameDay(due, now) ? "今日" : md(due), overdue: item.overdue };
+    return { key: item.key, href: `${todo}&task=${encodeURIComponent(item.taskId)}`, title: item.titlePreview, tag: item.kind === "task" ? TAG_PROMISE : null, tagKind: "todo", memo: "",
+      lead: lead(item.contactId, item.contactNamePreview, "task"), who: item.contactNamePreview ?? "Task", due: !due || sameDay(due, now) ? DUE_TODAY : md(due), overdue: item.overdue };
   });
   const moves = data.nextMoves.items.map((item): NsHomeTodo => {
     const plan = item.source === "plan_today_chance" || item.source === "plan_pending";
-    return { key: item.key, href: item.taskId ? `${todo}&task=${encodeURIComponent(item.taskId)}` : todo, title: item.titlePreview, tag: plan ? "プラン" : null, tagKind: plan ? "goal" : "plain",
-      memo: item.reasonPreview ?? "", lead: lead(item.contactId, item.contactNamePreview, "sparkle"), who: item.contactNamePreview ?? "今日の一手", due: "今日", overdue: false };
+    return { key: item.key, href: item.taskId ? `${todo}&task=${encodeURIComponent(item.taskId)}` : todo, title: item.titlePreview, tag: plan ? TAG_PLAN : null, tagKind: plan ? "goal" : "plain",
+      memo: item.reasonPreview ?? "", lead: lead(item.contactId, item.contactNamePreview, "sparkle"), who: item.contactNamePreview ?? NEXT_MOVE, due: DUE_TODAY, overdue: false };
   });
   const rows = [...follow, ...moves].slice(0, 3);
   return { total: Math.max(rows.length, data.counts.followups + data.counts.nextMoves), rows };
 }
 
-const MISSING: Record<string, string> = { companyRole: "会社・役職", offering: "できること", seeking: "求めていること", intro: "自己紹介" };
+const MISSING: Record<string, NsText> = { companyRole: { ja: "会社・役職", zh: "公司・职位", en: "Company & role" }, offering: { ja: "できること", zh: "我能提供", en: "I can help with" }, seeking: { ja: "求めていること", zh: "在寻找", en: "Looking for" }, intro: { ja: "自己紹介", zh: "自我介绍", en: "Intro" } };
 function homeMe(answer: ProfileAnswer | null, sessionName: string): NsHomeVM["me"] {
   const p = answer?.profile;
   const name = p?.displayName?.trim() || sessionName;
@@ -181,7 +197,7 @@ function homeNudges(secretary: SecretaryPreviewDTO | null, events: Map<string, {
       key: item.key, href: n.target.href!, headline: copy?.title ?? n.title,
       ctx: ev ? { cover: ev.coverUrl ?? null, title: ev.title, sub: daysLeft(ev.startsAt, now, lang) } : null,
       np: reason ? { avatars: [], parts: [{ t: reason }] } : null,
-      prompt: { k: "「{title}」で会う人との話題を作って", p: { title: ev?.title ?? n.object?.name ?? n.title } },
+      prompt: { t: { ja: "「{title}」で会う人との話題を作って", zh: "帮我准备在「{title}」上和人聊的话题", en: "Help me prepare topics for the people I'll meet at \"{title}\"" }, p: { title: ev?.title ?? n.object?.name ?? n.title } },
     };
   });
 }
@@ -193,7 +209,7 @@ function homeVenue(upcoming: MyEventsResponse, now: Date, lang: OrbitLanguage): 
   const pre = today.status !== "attended";
   const start = hm(new Date(today.startsAt));
   const venue = today.venue ? ` · ${today.venue}` : "";
-  const sub = pre ? (lang === "en" ? `${today.title} · starts ${start}${venue}` : `${today.title} · ${start} ${lang === "ja" ? "開始" : "开始"}${venue}`) : today.title;
+  const sub = pre ? nsText(VENUE_PRE, lang, { title: today.title, start, venue }) : today.title;
   return { pre, cover: today.coverUrl ?? null, sub, href: `/app/events/${encodeURIComponent(today.eventId)}/live` };
 }
 
