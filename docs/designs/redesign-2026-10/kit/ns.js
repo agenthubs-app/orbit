@@ -212,7 +212,7 @@ NS.meta = (lead, label, sub, tone = '') => `<div class="tc mcell"><span class="l
   window.NS = window.NS || {};
   NS.human = human; NS.AV_SET = AV_SET; NS.AV_BG = AV_BG;
   const apply = () => {
-    document.querySelectorAll('.m3 .side3 .lg:not(.g), .m3 .mw-shell .lg:not(.g)').forEach((l) => { l.classList.add('g'); l.innerHTML = GLYPH; });
+    document.querySelectorAll('.m3 :is(.side3, .mw-shell, .mw-brand, .st2-brand) .lg:not(.g), .m3 .au-lg:not(.g)').forEach((l) => { l.classList.add('g'); l.innerHTML = GLYPH; });
     document.querySelectorAll('.m3 :is(.avM, .avL):not(.hum)').forEach((a) => {
       const t = (a.textContent || '').trim();
       if (!t || t.length > 2 || /^[+\d…]/.test(t) || a.querySelector('img, svg')) return;   // 只换「首字」头像；组头像、+3 之类不动
