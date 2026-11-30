@@ -1,6 +1,5 @@
 {
- "_note": "NS Task（task-mobile.html，外壳 G 改版 b3f3385b6 之前的版本：designBase 指向 git archive b3f3385b6^ 导出的副本，本机 python http.server :3321 提供）。App 状态栏 47 比画板 44 多 3：页面区 app = design + 3；滚动后 App 固定顶栏到 y 149，比较区从 150 起，design = 147 + 滚动量。标签栏：画板 1/3/4/5 y 1592、画板 2 y 837，App 844 − 42 − 62 = 740。底部面板贴屏幕底：画板 3 高 469 → 375、画板 4 高 383 → 461。画板 5 Toast：画板 1534（标签栏上 14），App 标签栏上 14 = 682；滚到 855 让 Toast 背后的内容与画板同位。开发包从 Metro 拉 11 MB 字体，等 20 s。",
- "designBase": "http://localhost:3321/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/",
+ "_note": "NS Task（task-mobile.html，外壳 G 之后的最新稿，默认 :3320）。App 状态栏 47 比画板 44 多 3：页面区 app = design + 3；滚动后 App 固定顶栏到 y 149，比较区从 150 起，design = 147 + 滚动量。标签栏：画板 1/3/4/5 y 1592、画板 2 y 837，App 844 − 42 − 62 = 740。底部面板贴屏幕底：画板 3 高 469 → 375、画板 4 高 383 → 461。画板 5 Toast：画板 1534（标签栏上 14），App 标签栏上 14 = 682；滚到 855 让 Toast 背后的内容与画板同位。开发包从 Metro 拉 11 MB 字体，等 20 s。",
  "attribution": "task-attribution.json",
  "views": [
   {

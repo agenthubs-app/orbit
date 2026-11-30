@@ -109,14 +109,14 @@ export function NsSample({ children }: { children: ReactNode }) {
   return <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.smp}>{children}</View>;
 }
 
-/** .mw-row（头像 · 名字 / 一句灰字 · 右 ›）——フォロー中の主催 一行。sample = 示例行（头像浅灰底）。 */
-export function NsLinkRow({ initial, title, sub, onPress, sample = false, testID }: {
-  initial: string; title: string; sub: string; onPress?: (() => void) | undefined; sample?: boolean; testID?: string;
+/** .mw-row（头像 · 名字 / 一句灰字 · 右 ›）——フォロー中の主催 一行。sample = 示例行（头像浅灰底）。seed = 人像头像（主办方 "user:<ID>"）。 */
+export function NsLinkRow({ initial, seed, title, sub, onPress, sample = false, testID }: {
+  initial: string; seed?: string | undefined; title: string; sub: string; onPress?: (() => void) | undefined; sample?: boolean; testID?: string;
 }) {
   const { s, c } = useStyles();
   const body = (
     <>
-      <NsAvatar text={initial} well={sample} />
+      <NsAvatar text={initial} seed={seed} well={sample} />
       <View style={s.rowMain}>
         <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.rowTitle}>{title}</NsText>
         <View style={s.rowSub}><NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.small}>{sub}</NsText></View>
@@ -160,9 +160,8 @@ export function NsEventsEmpty({ title, hint, widen }: {
 const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   grow: { flex: 1 },
   shrink: { flexShrink: 1 },
-  // --sh-card 的最后一层是 inset 1px 白色高光：Chrome 把它画在子元素下面（被封面盖住），iOS 画在子元素上面（封面顶上多出 1pt 白线，门禁实测）。
-  // 封面卡顶上总是封面，去掉这层与设计稿一致。
-  cover: { borderRadius: 16, backgroundColor: c.card, ...(c.cardShadow ? { boxShadow: c.cardShadow.split(", inset ")[0] } : {}) },
+  // --lift 的顶部白高光 Chrome 画在封面下面（看不见），iOS 的 inset 阴影画在子视图上面——c.lift 本来就不含这层（见 tokens.ts）。
+  cover: { borderRadius: 16, backgroundColor: c.card, boxShadow: c.lift },
   clip: { borderRadius: 16, overflow: "hidden" },
   cv: { height: 140, backgroundColor: c.well },
   // .dtc：左上 12，最小宽 40，内边距 3 6 4，圆角 8，卡面色底（深色画板月份字 = 主色）。
@@ -193,7 +192,8 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   ph: { position: "absolute", left: 36, right: 14, top: 12, height: 20 },
   phText: { color: c.ink, fontSize: 14, lineHeight: 20 },
   btnP: { height: 44, paddingHorizontal: 16, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: c.acc },
-  btnPText: { color: dark ? c.pg : "#FFFFFF", fontSize: 14, lineHeight: 20, fontWeight: "600" },
+  // 深色主色三分法：填色上一律白字。
+  btnPText: { color: "#FFFFFF", fontSize: 14, lineHeight: 20, fontWeight: "600" },
   note: { color: c.ink2, fontSize: 12, lineHeight: 18 },
   smp: { opacity: 0.45 },
   row: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9, minHeight: 60 },

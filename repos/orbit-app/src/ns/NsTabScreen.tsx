@@ -10,6 +10,7 @@ import { NsText } from "./NsText";
 import { UiPressable } from "../components/ui/Pressable";
 import type { MainTab } from "../view-models/app-navigation";
 import { NsAvatar, NsIconButton } from "./components";
+import { NsBrandMark } from "./human";
 import { TabPageBar } from "../components/TabPageBar";
 import { NsTabBar } from "./NsTabBar";
 import { createNsStyles } from "./theme";
@@ -30,20 +31,22 @@ export interface NsShellProps {
   onInbox: () => void;
   meLabel: string;
   meInitial: string;
+  /** 自己的人像头像 seed（"user:<账号 ID>"，同 Web useNsSelfSeed；「プロフィール画像」字段做好之前的临时规则）。门禁示例数据不给。 */
+  meSeed?: string | null | undefined;
   onMe: () => void;
 }
 
-/** .mw-shell：左 Orbit 标志，右 検索 / 受信箱（未读点）/ 自己的头像。 */
+/** .mw-shell：左 Orbit 标志（外壳 G：墨色圆角块 + 白色轨道图形），右 検索 / 受信箱（未读点）/ 自己的人像头像。 */
 export function NsShellBar(p: NsShellProps) {
-  const { s } = useStyles();
+  const { s, c } = useStyles();
   return (
     <View style={s.shell}>
-      <View style={s.logo}><NsText maxFontSizeMultiplier={1} style={s.logoText}>O</NsText></View>
+      <NsBrandMark bg={c.logoBg} ring={c.logoRing} />
       <View style={s.grow} />
       <NsIconButton testID="ns-shell-search" icon="search" label={p.searchLabel} onPress={p.onSearch} />
       <NsIconButton testID="ns-shell-inbox" icon="inbox" label={p.inboxLabel} onPress={p.onInbox} dot={p.inboxUnread} />
       <UiPressable testID="ns-shell-me" accessibilityRole="button" accessibilityLabel={p.meLabel} onPress={p.onMe} hitSlop={4} style={s.me}>
-        <NsAvatar text={p.meInitial} size={30} self />
+        <NsAvatar text={p.meInitial} size={30} self seed={p.meSeed} />
       </UiPressable>
     </View>
   );
@@ -108,8 +111,6 @@ const useStyles = createNsStyles((c) => StyleSheet.create({
   headerBg: { boxShadow: `0 1px 0 0 ${c.line}` },
   grow: { flex: 1 },
   shell: { flexDirection: "row", alignItems: "center", gap: 4, height: SHELL_H, marginBottom: TITLE_GAP },
-  logo: { width: 28, height: 28, borderRadius: 8, backgroundColor: c.logoBg, alignItems: "center", justifyContent: "center" },
-  logoText: { color: c.logoInk, fontSize: 12, lineHeight: 16, fontWeight: "600" },
   me: { marginLeft: 4 },
   top: { height: TITLE_H, flexDirection: "row", alignItems: "center", paddingHorizontal: nsSize.textInset },
   title: { color: c.ink, fontSize: 22, lineHeight: 28, fontWeight: "600" },

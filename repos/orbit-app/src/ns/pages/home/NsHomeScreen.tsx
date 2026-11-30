@@ -184,7 +184,7 @@ export function NsHomeScreen() {
   return (
     <NsHomeView
       shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push("/search" as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
-        onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(displayName || auth.user?.name?.trim() || auth.user?.email?.trim() || "")[0]?.toUpperCase() ?? "",
+        onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(displayName || auth.user?.name?.trim() || auth.user?.email?.trim() || "")[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null,
         onMe: () => router.push("/profile" as Href) }}
       greeting={shellGreeting(new Date(nowMs), timeZone, null, t)}
       sub={displayName ? t("home.ns.sub", { date, name: displayName }) : date}

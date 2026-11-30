@@ -122,7 +122,7 @@ export function NsNetworkScreen({ scopeKey, now = () => Date.now() }: { scopeKey
     <>
       <NsNetworkView
         shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push((query.trim() ? `/search?q=${encodeURIComponent(query.trim())}` : "/search") as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
-          onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", onMe: () => router.push("/profile" as Href) }}
+          onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, onMe: () => router.push("/profile" as Href) }}
         total={total} addedThisMonth={header?.added ?? 0} monthly={monthly.monthly} firstMonth={monthly.firstMonth} lastMonth={monthly.lastMonth}
         strength={unlocked && strengthCounts ? strengthCounts : null}
         unlockRemaining={unlocked ? null : NETWORK_ANALYSIS_UNLOCK_CONTACTS - total} unlockAt={NETWORK_ANALYSIS_UNLOCK_CONTACTS}

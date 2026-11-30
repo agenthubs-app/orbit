@@ -52,8 +52,8 @@ export function NsIconTiles({ items }: { items: readonly { icon: IconName; label
   return (
     <View style={s.tiles}>
       {items.map((it) => (
-        <UiPressable key={it.label} testID={it.testID} accessibilityRole="button" accessibilityLabel={it.label} onPress={it.onPress} style={s.tile}>
-          <View style={s.ai}><Icon name={it.icon} size={15} color={dark ? "#A5B3ED" : "#4551B4"} /></View>
+        <UiPressable key={it.label} testID={it.testID} accessibilityRole="button" accessibilityLabel={it.label} onPress={it.onPress} style={({ pressed }) => [s.tile, pressed && s.tilePressed]}>
+          <View style={s.ai}><Icon name={it.icon} size={15} color={dark ? "#7E8FE3" : "#4551B4"} /></View>
           <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.tileText}>{it.label}</NsText>
         </UiPressable>
       ))}
@@ -223,7 +223,7 @@ export function NsFillNote({ icon, text }: { icon: NsTaskIconName; text: string 
 /** .tst.mw-tst：底部胶囊上方的 Toast（深色底 44 高 · ✓ 15 · 14 白字 · 右「元に戻す」）。bottom = 离屏幕底的距离。 */
 export function NsToast({ text, actionLabel, onAction, bottom, testID }: { text: string; actionLabel?: string | undefined; onAction?: (() => void) | undefined; bottom: number; testID?: string }) {
   const { s, dark } = useStyles();
-  const tone = dark ? "#CFD7F8" : "#A9B7F0";
+  const tone = dark ? "#B8C4F4" : "#A9B7F0";
   // 画在 NsTabScreen 外面：字体没加载完时先不画（RN 的 Text 用了还没注册的字体会落到系统字，且加载后不重画）。
   const fontsReady = useNsFontsReady();
   if (!fontsReady) return null;
@@ -286,7 +286,7 @@ export function NsField({ label, children }: { label: string; children: ReactNod
 }
 
 const useStyles = createNsStyles((c, dark) => {
-  const shadow = c.cardShadow ? { boxShadow: c.cardShadow } : {};
+  const shadow = { boxShadow: c.lift };
   return StyleSheet.create({
     grow: { flex: 1 },
     shrink: { flexShrink: 1 },
@@ -297,7 +297,9 @@ const useStyles = createNsStyles((c, dark) => {
     subBold: { color: c.ink, fontWeight: "600" },
     tiles: { flexDirection: "row", gap: 8 },
     tile: { flex: 1, minWidth: 0, alignItems: "center", gap: 4, paddingTop: 14, paddingHorizontal: 8, paddingBottom: 12, borderRadius: 14, backgroundColor: c.card, ...shadow },
-    ai: { width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: dark ? "rgba(150, 168, 237, 0.22)" : "#E4E9FB" },
+    tilePressed: { boxShadow: c.press, ...(c.pressBg ? { backgroundColor: c.pressBg } : {}) },
+    // .ai：深色 = 填色 #6A7BDF 22% 透明底 + 图标 #7E8FE3（画板实测，a43faf9c0 主色三分法之后）。
+    ai: { width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: dark ? "rgba(106, 123, 223, 0.22)" : "#E4E9FB" },
     tileText: { color: c.ink, fontSize: 12, lineHeight: 16, fontWeight: "600", textAlign: "center" },
     move: { gap: 10, paddingVertical: 12, paddingHorizontal: 14 },
     // .ch 31 高、标题居中落在 5.5：Chrome 取整到 6（同 NsListCard）。下边距 10。
@@ -319,8 +321,9 @@ const useStyles = createNsStyles((c, dark) => {
     draft: { paddingVertical: 10, paddingHorizontal: 12, borderRadius: 10, backgroundColor: c.well },
     draftSubject: { color: c.ink, fontSize: 12, lineHeight: 18, fontWeight: "600", marginBottom: 2 },
     ft: { flexDirection: "row", alignItems: "center", gap: 8, paddingTop: 10 },
+    // 浅色 = 主色浅底；深色 = 浮起控件（#202024 + 1px .12）+ 主色字（外壳 G 深色细线）。
     tint: { height: 24, flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 8, borderRadius: 6, flexShrink: 0,
-      backgroundColor: dark ? "rgba(150, 168, 237, 0.22)" : "#E4E9FB" },
+      backgroundColor: dark ? c.ctlBg : "#E4E9FB", ...(dark ? { boxShadow: c.liftSm } : {}) },
     tintText: { color: dark ? c.acc : c.accInk, fontSize: 12, lineHeight: 20, fontWeight: "600" },
     list: { paddingVertical: 12, paddingHorizontal: 14 },
     row: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9, minHeight: 60 },

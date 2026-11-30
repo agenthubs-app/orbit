@@ -14,7 +14,7 @@ import { NsTabScreen, type NsShellProps } from "../../NsTabScreen";
 import { createNsStyles } from "../../theme";
 import type { IconName } from "../../../components/ui/Icon";
 
-export interface NsFollowRowData { key: string; initial: string; name: string; sub: string }
+export interface NsFollowRowData { key: string; initial: string; name: string; sub: string; /** 人像头像 seed（"user:<主办方 ID>"，同 Web 电脑版）；门禁示例数据不给。 */ avatarSeed?: string | undefined }
 
 export interface NsEventsViewProps {
   shell: NsShellProps;
@@ -73,7 +73,7 @@ export function NsEventsView(p: NsEventsViewProps) {
         </NsTitledCard>
         <NsListCard testID="ns-events-follows" title={t("events.ns.follows")} {...(p.follows.length && p.onFollowsAll ? { allLabel: t("events.ns.seeAll"), onAll: p.onFollowsAll } : {})}>
           {p.follows.length ? p.follows.map((f) => (
-            <NsLinkRow key={f.key} testID={`ns-events-follow-${f.key}`} initial={f.initial} title={f.name} sub={f.sub} onPress={p.onFollow ? () => p.onFollow!(f.key) : undefined} />
+            <NsLinkRow key={f.key} testID={`ns-events-follow-${f.key}`} initial={f.initial} seed={f.avatarSeed} title={f.name} sub={f.sub} onPress={p.onFollow ? () => p.onFollow!(f.key) : undefined} />
           )) : (
             <>
               <NsCardNote text={t("events.ns.followsEmpty")} />

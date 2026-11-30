@@ -7,7 +7,7 @@ import { Image, ScrollView, StyleSheet, View } from "react-native";
 import { Icon, type IconName, type IconSize } from "../components/ui/Icon";
 import { UiPressable } from "../components/ui/Pressable";
 import Svg, { Path } from "../components/ui/svg";
-import { NsCard, NsDeltaPill, NsIll, NsTag, type NsIllKind, type NsTagTone } from "./components";
+import { NsAvatar, NsCard, NsDeltaPill, NsIll, NsTag, type NsIllKind, type NsTagTone } from "./components";
 import { interHas } from "./inter-coverage";
 import { NsText } from "./NsText";
 import { createNsStyles } from "./theme";
@@ -41,7 +41,7 @@ export function NsSmallButton({ label, icon, primary = false, onPress, testID }:
   const { s, c } = useStyles();
   const color = primary ? "#FFFFFF" : c.ink;
   return (
-    <UiPressable testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={8} style={[s.btn, primary ? s.btnP : s.btnS]}>
+    <UiPressable testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={8} style={({ pressed }) => [s.btn, primary ? s.btnP : s.btnS, pressed && !primary && s.btnSPressed]}>
       {icon ? <Icon name={icon as IconName} size={px(12)} color={color} /> : null}
       <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.btnText, { color }]}>{label}</NsText>
     </UiPressable>
@@ -115,7 +115,7 @@ export function NsMiniStats({ items }: { items: readonly NsMiniStat[] }) {
                 <NsMiniBars values={it.bars} />
                 <View style={[s.miniSub, pill && !afterHalf && { height: 20.5 }]}>
                   {it.sub.kind === "up"
-                    ? <><NsDeltaPill value={it.sub.n} />{it.sub.tail ? <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.small2}>{it.sub.tail}</NsText> : null}</>
+                    ? <><NsDeltaPill value={it.sub.n} />{it.sub.tail ? <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.small2, s.pillTail]}>{it.sub.tail}</NsText> : null}</>
                     : <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.small2}>{it.sub.text}</NsText>}
                 </View>
               </UiPressable>
@@ -325,7 +325,7 @@ export function NsNudgeCard({ data, sourceLabel, otherLabel, onOther, onPrimary,
       <NsText maxFontSizeMultiplier={1} style={s.h4}>{data.headline}</NsText>
       {m ? (
         <View style={s.np}>
-          {m.kind === "people" ? <View style={s.avs}>{m.initials.map((a, i) => <View key={`${a}${i}`} style={[s.av, i > 0 && s.avNext]}><NsText maxFontSizeMultiplier={1} style={s.avText}>{a}</NsText></View>)}</View> : null}
+          {m.kind === "people" ? <View style={s.avs}>{m.initials.map((a, i) => <View key={`${a}${i}`} style={i > 0 && s.avNext}><NsAvatar text={a} size={26} outline={c.card} /></View>)}</View> : null}
           {m.kind === "note" ? <Icon name="note" size={16} color={c.ink2} /> : null}
           {m.kind === "cover" ? <View style={s.th2}>{m.uri ? <Image source={{ uri: m.uri }} resizeMode="cover" style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors /> : null}</View> : null}
           {/* 文字行固定 20 高再居中（含粗体内联段时 RN 的文字盒比 20 高，居中会低 1.33）。 */}
@@ -405,7 +405,7 @@ export function NsAddRaised({ items }: { items: readonly { kind: NsIllKind; labe
 }
 
 const useStyles = createNsStyles((c, dark) => {
-  const shadow = c.cardShadow ? { boxShadow: c.cardShadow } : {};
+  const shadow = { boxShadow: c.lift };
   return StyleSheet.create({
     grow: { flex: 1 },
     shrink: { flexShrink: 1 },
@@ -414,8 +414,10 @@ const useStyles = createNsStyles((c, dark) => {
     sub: { height: 20, marginTop: -8, paddingHorizontal: 14 },
     subText: { color: c.ink2, fontSize: 12, lineHeight: 20 },
     btn: { height: 24, flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 8, borderRadius: 6, flexShrink: 0 },
-    btnS: { backgroundColor: dark ? "transparent" : c.card, boxShadow: `inset 0 0 0 1px ${dark ? "rgba(255, 255, 255, 0.18)" : c.line2}` },
-    btnP: { backgroundColor: c.acc },
+    // 外壳 G：次要按钮浮起（--lift-sm；深色 #202024 + 1px .12），主按钮主色 + 主色投影（深色无投影）。
+    btnS: { backgroundColor: c.ctlBg, boxShadow: c.liftSm },
+    btnP: { backgroundColor: c.acc, ...(c.primaryShadow ? { boxShadow: c.primaryShadow } : {}) },
+    btnSPressed: { boxShadow: c.press, ...(c.pressBg ? { backgroundColor: c.pressBg } : {}) },
     btnText: { fontSize: 12, lineHeight: 20, fontWeight: "600" },
     live: { paddingVertical: 10, paddingHorizontal: 14 },
     liveRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9, height: 60 },
@@ -426,7 +428,8 @@ const useStyles = createNsStyles((c, dark) => {
     liveMain: { flex: 1, minWidth: 0, gap: 2 },
     liveTitle: { color: c.ink, fontSize: 14, lineHeight: 20, fontWeight: "600" },
     liveEnd: { flexDirection: "row", alignItems: "center", gap: 8 },
-    ibXs: { width: 24, height: 24, borderRadius: 6, alignItems: "center", justifyContent: "center", backgroundColor: dark ? c.well : c.card, ...(dark ? {} : { boxShadow: `inset 0 0 0 1px ${c.line}` }) },
+    // .mw-v 里的 .ib3.xs = 浮起控件（外壳 G）。
+    ibXs: { width: 24, height: 24, borderRadius: 6, alignItems: "center", justifyContent: "center", backgroundColor: c.ctlBg, boxShadow: c.liftSm },
     mini: { gap: 8 },
     miniRow: { flexDirection: "row", gap: 8, alignItems: "stretch" },
     miniCell: { flex: 1, minWidth: 0, gap: 2, paddingTop: 10, paddingHorizontal: 10, paddingBottom: 9, borderRadius: 14, backgroundColor: c.card, ...shadow },
@@ -435,6 +438,8 @@ const useStyles = createNsStyles((c, dark) => {
     // 「人」12px：基线与 26 行的数字同在 21（15 行高基线 12 + 上补 9）。
     miniUnit: { color: c.ink2, fontSize: 12, lineHeight: 15, marginTop: 9, marginLeft: 2 },
     miniSub: { height: 20, flexDirection: "row", alignItems: "flex-start" },
+    // 胶囊后的「今月」：Chrome 的行盒按胶囊基线撑到 20.5，字比 RN 顶对齐低 2/3pt（3x 实测）。
+    pillTail: { transform: [{ translateY: 2 / 3 }] },
     mbars: { flexDirection: "row", alignItems: "flex-end", gap: 2, height: 18, marginVertical: 2 },
     mbar: { flex: 1, borderRadius: 2, backgroundColor: c.bar },
     barOn: { backgroundColor: c.acc },
@@ -496,10 +501,7 @@ const useStyles = createNsStyles((c, dark) => {
     np: { flexDirection: "row", alignItems: "center", gap: 8 },
     npBold: { color: c.ink, fontWeight: "600" },
     avs: { flexDirection: "row" },
-    av: { width: 26, height: 26, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: c.chipBg,
-      boxShadow: `0 0 0 2px ${c.card}, inset 0 0 0 1px ${dark ? "rgba(255, 255, 255, 0.14)" : c.line2}` },
     avNext: { marginLeft: -6 },
-    avText: { color: c.chipInk, fontSize: 12, lineHeight: 12, fontWeight: "600", textAlign: "center" },
     th2: { width: 32, height: 24, borderRadius: 5, overflow: "hidden", backgroundColor: c.well },
     ft: { flexDirection: "row", alignItems: "center", gap: 8, paddingTop: 10 },
     paper: { paddingRight: 6, paddingBottom: 10 },

@@ -91,6 +91,7 @@ export function nsNetworkRow(card: ContactCardDTO, input: NsRowInput & { nowMs: 
   return {
     id: card.id,
     initial: Array.from(card.displayName.trim())[0] ?? "?",
+    avatarSeed: card.id,
     name: card.displayName,
     ...(org ? { org } : {}),
     ...(point ? { tag: { label: input.t(POINT_COPY[point.kind]), tone: POINT_TONE[point.kind] } } : {}),

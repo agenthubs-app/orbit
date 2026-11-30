@@ -203,7 +203,8 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   btnDisabled: { opacity: 0.4 },
   measure: { position: "absolute", left: 0, top: 0, opacity: 0 },
   btnText: { color: c.ink, fontSize: 14, lineHeight: 20, fontWeight: "600" },
-  btnTextP: { color: dark ? c.pg : "#FFFFFF" },
+  // 深色主色三分法：填色上一律白字。
+  btnTextP: { color: "#FFFFFF" },
   note: { paddingHorizontal: 12 },
   noteText: { color: c.ink2, fontSize: 12, lineHeight: 18 },
   // .num：Inter + tnum + 字距 −0.02em。

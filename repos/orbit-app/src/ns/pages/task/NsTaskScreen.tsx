@@ -275,7 +275,7 @@ export function NsTaskScreen({ scopeKey = "default" }: { scopeKey?: string } = {
     <>
       <NsTaskView
         shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push("/search" as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
-          onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", onMe: () => router.push("/profile" as Href) }}
+          onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, onMe: () => router.push("/profile" as Href) }}
         sub={nsTaskSub({ ...head, doneWeek: tasks ? head.doneWeek : null }, tt)}
         onTile={(segment) => openMainTab(router, `/task?seg=${segment}`)}
         move={moveView}

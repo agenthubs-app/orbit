@@ -208,7 +208,7 @@ export function nsEventsData(input: {
     seen.add(row.organizerId);
     const name = publicOrganizerName(row.organizerName) ?? "";
     const p = tokyo(row.startsAt);
-    follows.push({ key: row.organizerId, initial: [...name.trim()][0]?.toUpperCase() ?? "·", name, sub: p ? t("events.ns.nextOn", { date: `${p.month}/${p.day}` }) : "",
+    follows.push({ key: row.organizerId, initial: [...name.trim()][0]?.toUpperCase() ?? "·", avatarSeed: `user:${row.organizerId}`, name, sub: p ? t("events.ns.nextOn", { date: `${p.month}/${p.day}` }) : "",
       href: row.href.startsWith("/") ? row.href : `/events/${encodeURIComponent(row.eventId)}` });
   }
 
