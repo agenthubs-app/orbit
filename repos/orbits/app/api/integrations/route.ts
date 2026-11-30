@@ -26,6 +26,7 @@ export async function GET(): Promise<Response> {
         capabilities: [],
         healthStatus: "unavailable",
         healthMessage: "Provider configuration is unavailable.",
+        accountEmail: null,
       })),
     });
   }

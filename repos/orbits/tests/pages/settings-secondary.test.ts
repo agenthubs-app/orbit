@@ -36,6 +36,7 @@ test("integration list uses the existing API and rejects malformed responses", a
   const records = await listIntegrations(fetcher);
   assert.deepEqual(calls, ["/api/integrations"]);
   assert.equal(records[0]?.provider, "gmail");
+  assert.equal(records[0]?.accountEmail, null);
   await assert.rejects(() => listIntegrations(async () => ({ ok: true, json: async () => ({ data: {} }) }) as Response));
 });
 

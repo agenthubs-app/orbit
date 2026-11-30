@@ -25,7 +25,9 @@ export async function listIntegrations(fetcher: Fetcher = fetch): Promise<Integr
   return (body as { data: unknown[] }).data.filter((value): value is IntegrationAuthorization =>
     !!value && typeof value === "object" && typeof (value as IntegrationAuthorization).provider === "string"
     && typeof (value as IntegrationAuthorization).status === "string"
-    && typeof (value as IntegrationAuthorization).healthStatus === "string");
+    && typeof (value as IntegrationAuthorization).healthStatus === "string")
+    // Older servers/cached answers lack accountEmail; anything non-string reads as unknown.
+    .map((value) => ({ ...value, accountEmail: typeof value.accountEmail === "string" && value.accountEmail ? value.accountEmail : null }));
 }
 
 export async function checkIntegration(provider: OrbitIntegrationProvider, fetcher: Fetcher = fetch): Promise<void> {

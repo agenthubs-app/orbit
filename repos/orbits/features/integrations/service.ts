@@ -138,6 +138,49 @@ function normalizedScope(scope: string): string {
     .replace(/^auth\//, "");
 }
 
+const GOOGLE_ID_TOKEN_ISSUERS = new Set([
+  "accounts.google.com",
+  "https://accounts.google.com",
+]);
+
+/**
+ * Reads the account email from an OIDC id_token that came straight from the
+ * provider's token endpoint over TLS. Per OIDC Core §3.1.3.7 the signature
+ * check may be skipped for that channel; audience, issuer and
+ * email_verified are still enforced. Returns undefined on any mismatch.
+ * Never log the token or the result.
+ */
+export function googleAccountEmailFromIdToken(
+  idToken: unknown,
+  clientId: string,
+): string | undefined {
+  const raw = text(idToken);
+  const segments = raw?.split(".");
+  if (!segments || segments.length !== 3 || !segments[1]) return undefined;
+  let claims: Record<string, unknown>;
+  try {
+    claims = object(
+      JSON.parse(Buffer.from(segments[1], "base64url").toString("utf8")),
+    );
+  } catch {
+    return undefined;
+  }
+  const audience = claims.aud;
+  const audienceMatches =
+    typeof audience === "string"
+      ? audience === clientId
+      : Array.isArray(audience) &&
+        audience.includes(clientId) &&
+        (audience.length === 1 || claims.azp === clientId);
+  if (!audienceMatches) return undefined;
+  if (!GOOGLE_ID_TOKEN_ISSUERS.has(text(claims.iss) ?? "")) return undefined;
+  if (claims.email_verified === false || claims.email_verified === "false") {
+    return undefined;
+  }
+  const email = text(claims.email);
+  return email && /^[^\s@]+@[^\s@]+$/.test(email) ? email : undefined;
+}
+
 class IntegrationApiError extends Error {
   constructor(
     readonly provider: OrbitIntegrationProvider,
@@ -237,6 +280,9 @@ export function createOrbitIntegrationService(input: {
     }
     const expiresIn =
       typeof body.expires_in === "number" ? body.expires_in : undefined;
+    const accountEmail =
+      googleAccountEmailFromIdToken(body.id_token, providerConfig.clientId) ??
+      value.accountEmail;
     const refreshed: IntegrationToken = {
       accessToken,
       connectionVersion: value.connectionVersion,
@@ -246,6 +292,7 @@ export function createOrbitIntegrationService(input: {
         : value.expiresAt,
       scopes: text(body.scope)?.split(/\s+/) ?? value.scopes,
       tokenType: text(body.token_type) ?? value.tokenType,
+      ...(accountEmail ? { accountEmail } : {}),
     };
     await input.vault.save(provider, refreshed, new Date().toISOString());
     return refreshed;
@@ -328,6 +375,7 @@ export function createOrbitIntegrationService(input: {
       createdAt: now,
       updatedAt: lastHealth?.checkedAt ?? now,
       expiresAt: providerToken?.expiresAt,
+      accountEmail: providerToken?.accountEmail ?? null,
     };
   }
 
@@ -400,6 +448,11 @@ export function createOrbitIntegrationService(input: {
         scopes: text(body.scope)?.split(/\s+/) ?? providerConfig.scopes,
         tokenType: text(body.token_type) ?? "Bearer",
       };
+      const accountEmail = googleAccountEmailFromIdToken(
+        body.id_token,
+        providerConfig.clientId,
+      );
+      if (accountEmail) integrationToken.accountEmail = accountEmail;
       await input.vault.save(provider, integrationToken, now);
       await healthStore.remove(provider, now);
     },

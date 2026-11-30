@@ -36,6 +36,13 @@ export const ORBIT_INTEGRATION_SCOPES = {
   ],
 } as const;
 
+/**
+ * Identity-only scopes requested alongside Google Calendar so the token
+ * endpoint returns an OIDC id_token naming the connected Google account.
+ * They grant no calendar/mail data access.
+ */
+export const GOOGLE_IDENTITY_SCOPES = ["openid", "email"] as const;
+
 export interface IntegrationAuthorization {
   authorizationId: string;
   /** Opaque generation for one OAuth connection; rotates on a new authorization. */
@@ -50,6 +57,12 @@ export interface IntegrationAuthorization {
   createdAt: string;
   updatedAt: string;
   expiresAt?: string;
+  /**
+   * Email of the connected provider account (from the OIDC id_token).
+   * null when not connected, or for connections made before identity
+   * scopes were requested (known after the user reconnects).
+   */
+  accountEmail?: string | null;
 }
 
 export interface IntegrationHealthRecord {
@@ -67,6 +80,8 @@ export interface IntegrationToken {
   expiresAt?: string;
   scopes: readonly string[];
   tokenType: string;
+  /** Connected account email, read from the id_token; stored encrypted. */
+  accountEmail?: string;
 }
 
 export interface ExternalCalendarEventSummary {

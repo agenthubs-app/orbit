@@ -1,5 +1,5 @@
 import { createConfiguredPostgresLiveRecordStore } from "../../shared/storage/configured-live-record-store";
-import type { OrbitIntegrationProvider } from "./contract";
+import { GOOGLE_IDENTITY_SCOPES, type OrbitIntegrationProvider } from "./contract";
 import { createOrbitIntegrationService, type OrbitIntegrationProviderConfig, type OrbitIntegrationService } from "./service";
 import { createEncryptedIntegrationTokenVault } from "./token-vault";
 import {
@@ -25,6 +25,10 @@ export function validateIntegrationScopes(
       "calendar.events.readonly",
       "calendar.events",
       "calendar.events.write",
+      // Identity-only (OIDC): lets the token response carry the account email.
+      "openid",
+      "email",
+      "userinfo.email",
     ]),
     gmail: new Set(["gmail.metadata", "gmail.metadata.readonly"]),
     microsoft_graph: new Set([
@@ -42,6 +46,32 @@ export function validateIntegrationScopes(
     );
   }
   return normalizedScopes;
+}
+
+/**
+ * Google Calendar always asks for the identity scopes too, so the connected
+ * account email can be shown even when the env scope list only names
+ * calendar scopes. An env list that already includes them is kept as is.
+ */
+export function withRequiredIdentityScopes(
+  provider: OrbitIntegrationProvider,
+  scopes: readonly string[],
+): readonly string[] {
+  if (provider !== "google_calendar") return scopes;
+  const normalized = new Set(
+    scopes.map((scope) =>
+      scope
+        .toLowerCase()
+        .replace(/^https?:\/\/[^/]+\//, "")
+        .replace(/^auth\//, ""),
+    ),
+  );
+  const missing = GOOGLE_IDENTITY_SCOPES.filter(
+    (scope) =>
+      !normalized.has(scope) &&
+      !(scope === "email" && normalized.has("userinfo.email")),
+  );
+  return [...missing, ...scopes];
 }
 
 function configFor(
@@ -75,7 +105,8 @@ function configFor(
   ) {
     return null;
   }
-  validateIntegrationScopes(provider, scopes);
+  const requestedScopes = withRequiredIdentityScopes(provider, scopes);
+  validateIntegrationScopes(provider, requestedScopes);
   return {
     authorizationEndpoint,
     tokenEndpoint,
@@ -83,7 +114,7 @@ function configFor(
     clientId,
     clientSecret,
     redirectUri,
-    scopes,
+    scopes: requestedScopes,
   };
 }
 
