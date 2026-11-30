@@ -268,6 +268,7 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
       opportunities: base.follow.map((c) => { const p = point(c, links.get(c.id), hasPlan, language, t); return { id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), name: c.displayName, tag: p.tag ?? "約束", tagKind: p.tag ? p.kind : "todo", reason: c.nextActionPreview.trim() || p.memo }; }),
       inviteCode: invite,
       analysis: analysis(summary, view, language, t, at),
+      tiers: summary.tierGroupCounts ?? null,
       monthlyAddedBars: monthBars(summary.addedByMonth, nowMs),
     };
   }, [base, list, mobile, page, matched, tab, view, invite, nowMs, t, at, language]);

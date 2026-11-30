@@ -52,6 +52,8 @@ export interface NsNetworkVM {
     /** インサイト：锁住时 = 还差几人；解锁后 = 一句结论 + 依据 */
     insight: { locked: true; left: number } | { locked: false; text: string; evidence: { icon: string; text: string }[] } | null;
   };
+  /** 手机主卡（人多时）：关系强度 4 档人数（summary.tierGroupCounts）；没有 = null 不画 */
+  tiers: { core: number; active: number; new: number; dormant: number } | null;
   /** 手机主卡：12 个月的每月新增（百分比高度） */
   monthlyAddedBars: number[];
 }
@@ -95,6 +97,7 @@ export function nsNetworkDesignFixture(): NsNetworkVM {
       gap: { title: "プランとのギャップ · Step 3 投資家リスト", rows: [["VC・投資家", 1, 7], ["事業会社の購買担当", 0, 3], ["紹介者", 1, 2]], reading: "足りないのは「事業会社の購買担当」。次のイベントで探せます。" },
       insight: { locked: true, left: 5 },
     },
+    tiers: null,
     monthlyAddedBars: [0, 0, 0, 0, 0, 0, 0, 20, 20, 40, 40, 100],
   };
 }

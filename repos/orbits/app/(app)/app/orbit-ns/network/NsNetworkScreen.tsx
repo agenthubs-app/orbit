@@ -43,6 +43,7 @@ const EXTRA: NsDict = {
   やりとりあり: { zh: "有往来", en: "In touch" },
   新しい: { zh: "新认识", en: "New" },
   休眠中: { zh: "休眠中", en: "Dormant" },
+  やりとり: { zh: "有往来", en: "In touch" },
   "11月": { zh: "11月", en: "Nov" },
 };
 
@@ -223,6 +224,14 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
         <div className="v"><b>{vm.total}<small>{t("人")}</small></b><span className="d"><span className="pill up sm"><em className="ar">↑</em> {vm.addedThisMonth}</span>{t("今月")}</span></div>
         <div className="mw-bars">{vm.monthlyAddedBars.map((v, k, arr) => <i key={k} className={k === arr.length - 1 ? "on" : ""} style={{ height: `${Math.max(v, 4)}%` }} />)}</div>
         <div className="mw-axis"><span>{t("12月")}</span><span>{t("毎月の追加")}</span><span>{t("11月")}</span></div>
+        {many && vm.tiers ? (() => {
+          // network-mobile 画板 2：关系强度分段条 + 4 档人数（コア / やりとり / 新しい / 休眠中）。
+          const tiers = vm.tiers;
+          const sum = Math.max(1, tiers.core + tiers.active + tiers.new + tiers.dormant);
+          const rows = [["var(--acc)", "コア", tiers.core], ["color-mix(in oklab,var(--acc) 62%,var(--card))", "やりとり", tiers.active], ["var(--acc-2)", "新しい", tiers.new], ["var(--ink-4)", "休眠中", tiers.dormant]] as const;
+          return <div style={{ gridColumn: "1/-1", marginTop: 12, paddingTop: 12, borderTop: "1px solid var(--line)" }}><div className="mw-stk">{rows.map(([c, l, n]) => <i key={l} style={{ "--c": c, width: `${Math.round(n / sum * 100)}%` } as React.CSSProperties} />)}</div>
+            <div className="mw-leg">{rows.map(([c, l, n]) => <div key={l}><span style={{ "--c": c } as React.CSSProperties}>{t(l)}</span><b>{n}</b></div>)}</div></div>;
+        })() : null}
       </div>
       <div className="mw-add raised c q4">{([["meishi", "名刺スキャン", () => router.push(ADD_SCAN_HREF)], ["memo", "交流を記録", null], ["qr", "交換用 QR", actions.invite], ["stack", "招待コード", actions.invite]] as const).map(([k, label, go]) => <div key={k} role={go ? "button" : undefined} tabIndex={go ? 0 : undefined} style={go ? { cursor: "pointer" } : undefined} onClick={go ?? undefined}><span className={`ill s ${k}`}><i /></span><b>{t(label)}</b></div>)}</div>
       {many || !ins?.locked ? null : <div className="card" style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px" }}><span className="mw-ring" style={{ "--p": Math.round(vm.total / (vm.total + ins.left) * 100) } as React.CSSProperties}>{vm.total}</span><span style={{ fontSize: 12, color: "var(--ink-2)", flex: 1 }}>{t("あと {n} 人で人脈分析が始まります", ins.left)}</span></div>}
