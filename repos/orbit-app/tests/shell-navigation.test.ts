@@ -39,7 +39,7 @@ test("the shell's tab-page list is the navigation model's", () => {
 
 test("every way into a tab page goes through openMainTab", () => {
   const read = (file: string) => readFileSync(join(root, file), "utf8");
-  assert.match(read("src/components/OrbitTabBar.tsx"), /openMainTab\(router, MAIN_TAB_PATHS\[tab\.id\]\)/u, "tab bar");
+  assert.match(read("src/ns/NsTabBar.tsx"), /openMainTab\(router, MAIN_TAB_PATHS\[tab\.id\]\)/u, "tab bar (NS: OrbitTabBar draws src/ns/NsTabBar)");
   assert.match(read("app/_layout.tsx"), /trackRootNavigationState\(useRootNavigationState\(\)\)/u, "the root layout mirrors the root state, signed in or out");
   assert.match(read("src/screens/home/HomeDashboardScreen.tsx"), /if \(isTabPageHref\(href\)\) openMainTab\(router, href\)/u, "home shortcuts");
   assert.match(read("src/components/OrbitNotificationsCoordinator.tsx"), /openMainTab\(router, href\)/u, "notifications");

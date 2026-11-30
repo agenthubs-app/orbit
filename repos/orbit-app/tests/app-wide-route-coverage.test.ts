@@ -265,6 +265,8 @@ const integratedFeatureRoutes = [
   "/showcase/components/[section]",
   "/showcase/copy",
   "/showcase/icons",
+  // NS-app 像素门禁：新风格页面用画板示例数据渲染（开发包和 TestFlight）。
+  "/showcase/ns/network",
   "/profile/tags",
   "/task"
 ] as const;

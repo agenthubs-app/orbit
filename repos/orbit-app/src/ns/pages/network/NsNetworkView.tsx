@@ -1,0 +1,129 @@
+// 人脈 一级页（NS 新风格）。设计稿：new-style/ja-web-mobile_2026-11-30/network-mobile.html 画板 1（少量）/ 2（大量）/ 3（プランなし），
+// App 顶栏固定见 app-diff-mobile.html 画板 9。只负责画；数据由 NsNetworkScreen 从原来的 人脈 数据源接进来。
+import { RefreshControl, StyleSheet, View } from "react-native";
+
+import { Icon, type IconSize } from "../../../components/ui/Icon";
+import { NsText } from "../../NsText";
+import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
+import { NsAddTiles, NsAxis, NsBars, NsCard, NsDeltaPill, NsPersonRow, NsRing, NsSearchToolbar, NsSkeletonRow, NsStackLegend, type NsIllKind, type NsTagTone } from "../../components";
+import { NsTabScreen, type NsShellProps } from "../../NsTabScreen";
+import { createNsStyles } from "../../theme";
+
+export interface NsNetworkRow {
+  id: string;
+  initial: string;
+  name: string;
+  org?: string | undefined;
+  tag?: { label: string; tone: NsTagTone } | undefined;
+  memo?: string | undefined;
+  when?: string | undefined;
+  how?: string | undefined;
+}
+
+export interface NsNetworkViewProps {
+  shell: NsShellProps;
+  total: number;
+  addedThisMonth: number;
+  /** 12 个月的新增（旧 → 新），按最大值折成 0–100。 */
+  monthly: number[];
+  /** 坐标轴两端的月份（1–12）。 */
+  firstMonth: number;
+  lastMonth: number;
+  /** 关系强度四档；未解锁人脈分析时为 null（卡里不画分段条）。 */
+  strength: { core: number; active: number; fresh: number; dormant: number } | null;
+  /** 未解锁时：离解锁还差几人（画「あと n 人で人脈分析が始まります」一行）。 */
+  unlockRemaining: number | null;
+  unlockAt: number;
+  rows: NsNetworkRow[];
+  /** 滑到底还在加载下一批：名单最后画 2 行骨架。 */
+  loadingMore: boolean;
+  onEndReached?: (() => void) | undefined;
+  filterCount: number;
+  onAdd: (kind: NsIllKind) => void;
+  /** 本页搜索（本机名单，同旧页）。 */
+  query: string;
+  onQuery: (text: string) => void;
+  onFilter: () => void;
+  onOpen: (id: string) => void;
+  /** 下拉刷新（app-diff：一级列表支持下拉刷新）。 */
+  onRefresh?: (() => void) | undefined;
+  refreshing?: boolean;
+  /** showcase 门禁页：自己画标签栏（不在一级页路由上）。 */
+  ownTabBar?: boolean;
+  /** showcase 门禁用的初始滚动位置。 */
+  initialOffset?: number;
+}
+
+export function NsNetworkView(p: NsNetworkViewProps) {
+  const { s, c } = useStyles();
+  const { t } = useOrbitLocale();
+  const max = Math.max(...p.monthly, 0);
+  const bars = p.monthly.map((v) => (max > 0 ? Math.round((v / max) * 100) : 0));
+  return (
+    <NsTabScreen testID="ns-network" tab="contacts" title={t("network.title")} shell={p.shell} ownTabBar={p.ownTabBar ?? false} {...(p.initialOffset ? { initialOffset: p.initialOffset } : {})}
+      onEndReached={p.onEndReached} {...(p.onRefresh ? { refreshControl: <RefreshControl refreshing={p.refreshing ?? false} onRefresh={p.onRefresh} tintColor={c.ink2} /> } : {})}>
+      <NsCard testID="ns-network-hero" style={s.hero}>
+        <View style={s.heroLabel}>
+          <Icon name="users" size={14 as IconSize} color={c.ink2} />
+          <NsText maxFontSizeMultiplier={1} style={s.small2}>{t(p.unlockRemaining === null ? "network.ns.heroAll" : "network.ns.heroFew")}</NsText>
+        </View>
+        <View style={s.heroRow}>
+          <View style={s.heroValue}>
+            <NsText maxFontSizeMultiplier={1} style={s.big}>{p.total}<NsText style={s.unit}>{` ${t("network.peopleUnit")}`}</NsText></NsText>
+            <View style={s.delta}><NsDeltaPill value={p.addedThisMonth} /><NsText maxFontSizeMultiplier={1} style={s.small2}>{t("network.thisMonth")}</NsText></View>
+          </View>
+          <View style={s.heroChart}>
+            <NsBars values={bars} />
+            <NsAxis items={[t("network.ns.month", { m: p.firstMonth }), t("network.ns.axisMid"), t("network.ns.month", { m: p.lastMonth })]} />
+          </View>
+        </View>
+        {p.strength ? (
+          <View style={s.split}>
+            <NsStackLegend parts={[
+              { color: c.acc, label: t("network.ns.strengthCore"), value: p.strength.core },
+              { color: c.accMid, label: t("network.ns.strengthActive"), value: p.strength.active },
+              { color: c.acc2, label: t("network.ns.strengthNew"), value: p.strength.fresh },
+              { color: c.ink4, label: t("network.ns.strengthDormant"), value: p.strength.dormant },
+            ]} />
+          </View>
+        ) : null}
+      </NsCard>
+      <NsAddTiles items={[
+        { kind: "meishi", label: t("network.ns.addScan"), onPress: () => p.onAdd("meishi"), testID: "ns-add-scan" },
+        { kind: "memo", label: t("network.ns.addLog"), onPress: () => p.onAdd("memo"), testID: "ns-add-log" },
+        { kind: "qr", label: t("network.ns.addQr"), onPress: () => p.onAdd("qr"), testID: "ns-add-qr" },
+        { kind: "stack", label: t("network.ns.addInvite"), onPress: () => p.onAdd("stack"), testID: "ns-add-invite" },
+      ]} />
+      {p.unlockRemaining !== null ? (
+        <NsCard testID="ns-network-unlock" style={s.unlock}>
+          <NsRing percent={Math.round((p.total / p.unlockAt) * 100)} label={String(p.total)} />
+          <NsText maxFontSizeMultiplier={1} style={[s.small2, s.grow]}>{t("network.ns.unlock", { n: p.unlockRemaining })}</NsText>
+        </NsCard>
+      ) : null}
+      <NsSearchToolbar placeholder={t("network.ns.search")} value={p.query} onChangeText={p.onQuery} filterLabel={t("network.filter")} onFilter={p.onFilter} filterCount={p.filterCount} />
+      {p.rows.length || p.loadingMore ? <NsCard testID="ns-network-list" style={s.list}>
+        {p.rows.map((r) => <NsPersonRow key={r.id} testID={`ns-row-${r.id}`} initial={r.initial} name={r.name} org={r.org} tag={r.tag} memo={r.memo} when={r.when} how={r.how} onPress={() => p.onOpen(r.id)} />)}
+        {p.loadingMore ? <><NsSkeletonRow /><NsSkeletonRow /></> : null}
+      </NsCard> : null}
+    </NsTabScreen>
+  );
+}
+
+const useStyles = createNsStyles((c) => StyleSheet.create({
+  grow: { flex: 1 },
+  small2: { color: c.ink2, fontSize: 12, lineHeight: 20 },
+  // .mw-hero：padding 12 14；第一行标签 20；第二行 左数字（87.5 宽）+ 右迷你柱，底对齐；坐标轴另起一行。
+  hero: { paddingVertical: 12, paddingHorizontal: 14 },
+  heroLabel: { flexDirection: "row", alignItems: "center", gap: 6, height: 20 },
+  heroRow: { flexDirection: "row", alignItems: "flex-end", gap: 14 },
+  // 数字列与柱底对齐：坐标轴（4 + 17）在柱子那一列下面另起一行（.mw-axis 在网格第 3 行）。
+  heroValue: { paddingTop: 2, gap: 4, marginBottom: 21 },
+  heroChart: { flex: 1 },
+  // CSS：b 40/44，内联的「人」(12) 继承 44 行高把行盒撑到 54、基线在顶下 36.6；RN 用 44 行高 + 下补 10 得到同一基线。
+  big: { color: c.ink, fontSize: 40, lineHeight: 44, marginBottom: 10, fontWeight: "600", letterSpacing: -1.2 },
+  unit: { color: c.ink2, fontSize: 12, fontWeight: "400", letterSpacing: 0 },
+  delta: { flexDirection: "row", alignItems: "center", gap: 6, height: 20 },
+  split: { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: c.line },
+  unlock: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 10, paddingHorizontal: 14 },
+  list: { paddingTop: 6, paddingBottom: 10, paddingHorizontal: 14 },
+}));

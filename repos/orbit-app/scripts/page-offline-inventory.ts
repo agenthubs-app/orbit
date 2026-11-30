@@ -60,6 +60,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/showcase/components/[section].tsx', path: '/showcase/components/[section]', title: '组件库展示页 · 单个规格格小节（开发包和 TestFlight，R31a 逐件对照）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/copy.tsx', path: '/showcase/copy', title: '标准用词展示页（开发包和 TestFlight，R03）', classification: 'device-only', reads: '无（标准用词打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/icons.tsx', path: '/showcase/icons', title: '图标展示页（开发包和 TestFlight，R02）', classification: 'device-only', reads: '无（图标源打包在 App 里）', offline: '照常显示' },
+  { file: 'app/showcase/ns/network.tsx', path: '/showcase/ns/network', title: 'NS 人脈 像素门禁页（开发包和 TestFlight，network-mobile.html 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/+html.tsx', path: '(浏览器外壳)', title: '浏览器版 HTML 外壳', classification: 'device-only', reads: '无', offline: '照常加载' },
   { file: 'app/index.tsx', path: '/', title: '入口跳转', classification: 'device-only', reads: '无', offline: '跳到首页或登录页' },
   { file: 'app/help.tsx', path: '/help', title: '公开帮助与本地 FAQ（R18b）', classification: 'device-only', reads: '本地静态 FAQ；支持邮箱未配置', offline: '帮助、搜索与法务入口照常可用' },

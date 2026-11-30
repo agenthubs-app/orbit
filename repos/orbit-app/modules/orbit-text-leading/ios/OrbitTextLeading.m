@@ -46,6 +46,21 @@ static BOOL OrbitIsHiragino(UIFont *font)
   return [font.fontName hasPrefix:@"HiraginoSans"];
 }
 
+// NS (new style, 2026-11-30): the App bundles the design's own faces — Inter for Latin letters /
+// digits and Noto Sans JP / SC for the rest (src/ns/NsText.tsx), on the CSS stack
+// "Inter, Noto Sans JP". Chrome puts a fixed-line-height line on the primary font's strut (Inter);
+// glyphs it falls back to (Noto) do not open inline boxes of their own, so they never move the
+// baseline. Blink rounds the metrics first: A = round(ascender), D = round(|descender|), baseline =
+// floor((lineHeight − (A + D)) / 2) + A (measured on the design page 2026-11-30: 14/20 → 15,
+// 12/20 → 14, 12/16 → 12, 22/28 → 22). A line mixing sizes (「286」+「人」) takes the largest
+// size's strut. TextKit instead uses lineHeight − the largest descender (Noto's), ~1.7pt lower.
+// Only lines made entirely of these bundled faces are moved; screens on the old fonts are untouched.
+static BOOL OrbitIsNsFont(UIFont *font)
+{
+  NSString *name = font.fontName;
+  return [name hasPrefix:@"Inter-"] || [name hasPrefix:@"NotoSansJP-"] || [name hasPrefix:@"NotoSansSC-"];
+}
+
 @implementation OrbitTextLeadingDelegate
 
 - (BOOL)layoutManager:(NSLayoutManager *)layoutManager
@@ -66,6 +81,38 @@ static BOOL OrbitIsHiragino(UIFont *font)
   if (lineHeight <= 0 || style.minimumLineHeight != lineHeight ||
       fabs(lineFragmentRect->size.height - lineHeight) > 0.01) {
     return NO;
+  }
+
+  __block BOOL nsLine = YES;
+  __block BOOL nsAny = NO;
+  __block CGFloat nsSize = 0;
+  [storage enumerateAttributesInRange:range
+                              options:0
+                           usingBlock:^(NSDictionary<NSAttributedStringKey, id> *attrs, __unused NSRange r, BOOL *stop) {
+                             UIFont *font = attrs[NSFontAttributeName];
+                             if (attrs[NSAttachmentAttributeName] || !font || !OrbitIsNsFont(font)) {
+                               nsLine = NO;
+                               *stop = YES;
+                               return;
+                             }
+                             nsAny = YES;
+                             nsSize = MAX(nsSize, font.pointSize);
+                           }];
+  UIFont *nsStrut = nsLine && nsAny ? [UIFont fontWithName:@"Inter-Regular" size:nsSize] : nil;
+  if (nsStrut) {
+    CGFloat ascent = round(nsStrut.ascender);
+    CGFloat descent = round(-nsStrut.descender);
+    CGFloat nsShift = [[storage attribute:NSBaselineOffsetAttributeName atIndex:range.location effectiveRange:NULL] doubleValue];
+    CGFloat nsTarget = floor((lineHeight - ascent - descent) / 2) + ascent + nsShift;
+    if (fabs(nsTarget - *baselineOffset) <= 0.01) {
+      return NO;
+    }
+    if (OrbitTextLeadingLogging) {
+      NSLog(@"[OrbitTextLeading] NS L=%.2f base %.2f→%.2f «%@»", lineHeight, *baselineOffset, nsTarget,
+            [storage.string substringWithRange:range]);
+    }
+    *baselineOffset = nsTarget;
+    return YES;
   }
 
   __block BOOL eligible = YES;

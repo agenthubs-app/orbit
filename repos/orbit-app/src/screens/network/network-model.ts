@@ -89,6 +89,10 @@ export function tokyoMonthStart(nowMs: number): string {
 
 export type NetworkChipKey = "meishi" | "linkedin" | "phone" | "manual" | "self" | "event";
 
+/** app.html :336 SRC — the kit .chip icon and copy for each source label (moved here from the old 人脈 list screen). */
+export const NETWORK_CHIP_ICON = { meishi: "scan", linkedin: "link", phone: "phone", manual: "pen", self: "check", event: "calendar" } as const;
+export const NETWORK_CHIP_COPY = { meishi: "network.chipMeishi", linkedin: "network.chipLinkedin", phone: "network.chipPhone", manual: "network.chipManual", self: "network.chipSelf", event: "network.chipEvent" } as const;
+
 export interface NetworkRow {
   id: string;
   name: string;

@@ -73,7 +73,9 @@ export function legacyCounts(source: string, fileName: string): LegacyCounts {
 // The three sanctioned tab lists (and only these files): the library's Segmented /
 // SwipeSegments, its CategoryTabs, and the tab bar (R04 review M4 narrowed this).
 // R31a adds the library's UnderlineTabs (kit .utabs) and configurable TabBar (kit .tabbar, 会場 .livebar).
-const TABLIST_OWNERS = [/^src\/components\/ui\/Segmented\.tsx$/, /^src\/components\/ui\/Filters\.tsx$/, /^src\/components\/ui\/UnderlineTabs\.tsx$/, /^src\/components\/ui\/TabBar\.tsx$/, /^src\/components\/OrbitTabBar\.tsx$/];
+const TABLIST_OWNERS = [/^src\/components\/ui\/Segmented\.tsx$/, /^src\/components\/ui\/Filters\.tsx$/, /^src\/components\/ui\/UnderlineTabs\.tsx$/, /^src\/components\/ui\/TabBar\.tsx$/, /^src\/components\/OrbitTabBar\.tsx$/,
+  // NS（2026-11-30）：底部胶囊标签栏的实现挪到 src/ns/NsTabBar（OrbitTabBar 只是转调），它就是那个标签列表。
+  /^src\/ns\/NsTabBar\.tsx$/];
 
 export function legacyByFile(appRoot: string): Record<string, LegacyCounts> {
   const result: Record<string, LegacyCounts> = {};

@@ -43,6 +43,8 @@ export const useGlobalSearchParams = () => window.fixture.params ?? {};
 export const usePathname = () => "/contacts";
 export const useRouter = () => ({ canGoBack: () => false, back() { state.navigation.push("back"); }, push(href) { state.navigation.push(typeof href === "string" ? href : JSON.stringify(href)); }, navigate(href) { state.navigation.push(typeof href === "string" ? href : JSON.stringify(href)); }, replace(href) { state.navigation.push("replace:" + href); } });
 export const useFocusEffect = () => undefined;
+export const useIsFocused = () => true;
+export const useNavigation = () => ({ addListener: () => () => undefined });
 // LF12: the device session's outbox for contact deletes (the coordinator's own rules are tested in lf12-contact-delete-outbox).
 const outboxSession = {
   async enqueueOfflineContactDelete(mutation) { (state.outbox ??= []).push({ id: mutation.id, contactId: JSON.parse(mutation.requestJson).contactId }); },
@@ -105,7 +107,7 @@ test.before(async () => {
   const result = await build({
     stdin: {
       contents: `import React from "react"; import { createRoot } from "react-dom/client";
-        import { NetworkScreen } from "./src/screens/network/NetworkScreen";
+        import { NsNetworkScreen } from "./src/ns/pages/network/NsNetworkScreen";
         import { NetworkContactScreen } from "./src/screens/network/NetworkContactScreen";
         import { ContactEditScreen } from "./src/screens/network/ContactEditScreen";
         import { ToastProvider, UiPortalHost } from "./src/components/ui";
@@ -118,7 +120,7 @@ test.before(async () => {
           const [screen, setScreen] = React.useState(window.initialFixture?.screen ?? "list");
           window.showScreen = setScreen;
           const id = window.initialFixture?.params?.id ?? "c-ito";
-          return screen === "detail" ? <NetworkContactScreen contactId={id} now={now} /> : screen === "edit" ? <ContactEditScreen contactId={id} now={now} /> : <NetworkScreen scopeKey="scope" now={now} />;
+          return screen === "detail" ? <NetworkContactScreen contactId={id} now={now} /> : screen === "edit" ? <ContactEditScreen contactId={id} now={now} /> : <NsNetworkScreen scopeKey="scope" now={now} />;
         }
         createRoot(document.getElementById("root")).render(<OrbitLocaleContext.Provider value={locale}><UiPortalHost><ToastProvider><Root /></ToastProvider></UiPortalHost></OrbitLocaleContext.Provider>);`,
       resolveDir: process.cwd(), loader: "tsx",
@@ -131,6 +133,11 @@ test.before(async () => {
       setup(plugin) {
         plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: "native", namespace: "network-native" }));
         plugin.onResolve({ filter: /^react-native-safe-area-context$|^expo-router$|\/(useApiResource|usePageCopyResource|useOrbitApiClient|useSyncedCollection|AuthSessionProvider|ApiBaseUrlProvider)$|^@react-native-async-storage\/async-storage$/ }, () => ({ path: "fixture", namespace: "network-native" }));
+        // NS：内置字体在测试里不加载（useFonts 直接就绪），.ttf 资源换成占位。
+        plugin.onResolve({ filter: /^expo-font$/ }, () => ({ path: "font", namespace: "network-native" }));
+        plugin.onLoad({ filter: /^font$/, namespace: "network-native" }, () => ({ contents: "export const useFonts = () => [true, null]; export const loadAsync = async () => {};", loader: "js" }));
+        plugin.onResolve({ filter: /\.ttf$/ }, () => ({ path: "ttf", namespace: "network-native" }));
+        plugin.onLoad({ filter: /^ttf$/, namespace: "network-native" }, () => ({ contents: "module.exports = 1;", loader: "js" }));
         plugin.onResolve({ filter: /^react-native-reanimated$|^react-native-gesture-handler$|^expo-haptics$|^expo-blur$|^react-native-svg$/ }, (args) => ({ path: `${process.cwd()}/tests/helpers/stubs/${args.path}.js` }));
         plugin.onResolve({ filter: /^@expo\/vector-icons$|^expo-crypto$|^expo-camera$|^expo-image-picker$|^expo-clipboard$|^expo-sharing$|^expo-linking$|^expo-web-browser$/ }, () => ({ path: "icons", namespace: "network-native" }));
         plugin.onLoad({ filter: /^fixture$/, namespace: "network-native" }, () => ({ contents: fixture, loader: "jsx", resolveDir: process.cwd() }));
@@ -165,136 +172,121 @@ async function open(t: { after(fn: () => Promise<void>): void }, patch: Record<s
 
 const requests = (page: Page) => page.evaluate(() => (window as any).fixture.requests as string[]);
 const navigation = (page: Page) => page.evaluate(() => (window as any).fixture.navigation as string[]);
-const listNames = (page: Page) => page.locator("[data-testid^='network-row-']").evaluateAll((rows) => rows.map((row) => row.getAttribute("data-testid")!.replace("network-row-", "")));
+const listNames = (page: Page) => page.locator("[data-testid^='ns-row-']").evaluateAll((rows) => rows.map((row) => row.getAttribute("data-testid")!.replace("ns-row-", "")));
+const openFilter = async (page: Page) => { await page.getByTestId("ns-filter").click(); await page.getByTestId("ns-network-filter").waitFor(); };
 
-test("the list renders from the device copy: header, tabs with counts, chips; no /api/contacts page or summary read", async (t) => {
+// NS（2026-11-30）：人脈一级页换成新风格（src/ns/pages/network，network-mobile.html）；下面是同一批行为在新页上的测试。
+test("the list renders from the device copy: hero, add tiles, rows; no /api/contacts page or summary read", async (t) => {
   const page = await open(t);
-  await page.getByText("伊藤 直子", { exact: true }).waitFor();
-  await page.getByText("5人 · 今月 +3", { exact: true }).waitFor();
+  await page.getByTestId("ns-row-c-ito").waitFor();
   assert.deepEqual(await listNames(page), ["c-ito", "c-takahashi", "c-suzuki", "c-ishikawa", "c-legacy"]);
-  const firstRow = await page.getByTestId("network-row-c-ito").boundingBox();
-  assert.ok(firstRow && firstRow.height >= 65, "a contact row has the board's 66-point touch height");
-  await page.getByRole("tab", { name: "すべて" }).waitFor();
-  assert.equal(await page.getByRole("tab", { name: "目標に関係" }).innerText().then((text) => text.replace(/\s+/g, "")), "目標に関係1");
-  assert.equal(await page.getByRole("tab", { name: "要フォロー" }).innerText().then((text) => text.replace(/\s+/g, "")), "要フォロー2", "the task mirror (c-ishikawa) + cached lifecycle ids (c-suzuki)");
-  await page.getByText("🎯 VC パートナー · 話した", { exact: true }).waitFor();
-  await page.getByText("本人入力", { exact: true }).waitFor();
-  await page.getByText("会社・役職 未登録", { exact: true }).waitFor();
-  assert.equal(await page.getByTestId("network-invite-card").count(), 1, "fewer than 10 people: the invite card (app.html #7)");
-  // 人脈分析 entry below 10 people (RD-33, app.html:469): 「10人から使えます · あと N人」 → the locked page; N from the header total.
-  await page.getByTestId("network-analysis-locked").getByText("10人から使えます · あと 5人", { exact: true }).waitFor();
-  await page.getByTestId("network-analysis-locked").click();
-  assert.deepEqual(await navigation(page), ["/contacts/dashboard"]);
+  await page.getByTestId("ns-network-hero").getByText("いまの人脈", { exact: true }).waitFor();
+  for (const label of ["名刺スキャン", "交流を記録", "交換用 QR", "招待コード"]) await page.getByRole("button", { name: label }).waitFor();
+  // 10 人未満：完成度环 +「あと n 人で人脈分析が始まります」（画板 1）
+  await page.getByTestId("ns-network-unlock").getByText("あと 5 人で人脈分析が始まります", { exact: true }).waitFor();
+  // 名字后跟 会社 · 役職；计划关联的人 = プラン + 计划标签；有跟进的人 = 約束
+  await page.getByTestId("ns-row-c-ito").getByText("ハルモニア", { exact: false }).first().waitFor();
+  await page.getByTestId("ns-row-c-takahashi").getByText("プラン", { exact: true }).waitFor();
+  await page.getByTestId("ns-row-c-takahashi").getByText("VC パートナー", { exact: true }).waitFor();
+  await page.getByTestId("ns-row-c-suzuki").getByText("約束", { exact: true }).waitFor();
   const reads = await requests(page);
   assert.deepEqual(reads.filter((path) => /\/api\/contacts\/(page|summary)/.test(path)), []);
   assert.deepEqual(reads.filter((path) => path.startsWith("get:")), ["get:/api/contacts/goal-related-ids"]);
 });
 
-test("the loading screen keeps the search, summary, tabs, and six contact placeholders", async (t) => {
+test("loading: the list card shows skeleton rows until the device copy arrives", async (t) => {
   const page = await open(t, { status: "loading", lastSyncedAt: null, contacts: [] });
-  await page.getByTestId("network-loading").waitFor();
-  await page.getByText("読み込み中…", { exact: true }).waitFor();
-  assert.equal(await page.getByTestId("network-loading-search").count(), 1);
-  assert.equal(await page.getByTestId("network-loading-summary").count(), 1);
-  assert.equal(await page.getByTestId("network-loading-tabs").count(), 1);
-  assert.equal(await page.locator("[data-testid^='network-loading-row-']").count(), 6);
+  await page.getByTestId("ns-network-list").waitFor();
+  assert.equal(await page.locator("[data-testid^='ns-row-']").count(), 0);
 });
 
-test("tabs: 目標に関係 keeps the plan-related people, 要フォロー the people with an open follow-up", async (t) => {
+test("表示 (the old tabs, now the first group of 絞り込み): 目標に関係 keeps the plan-related people, 要フォロー the open follow-ups", async (t) => {
   const page = await open(t);
-  await page.getByText("伊藤 直子", { exact: true }).waitFor();
-  await page.getByRole("tab", { name: "目標に関係" }).click();
-  await page.waitForFunction(() => document.querySelectorAll("[data-testid^='network-row-']").length === 1);
+  await page.getByTestId("ns-row-c-ito").waitFor();
+  await openFilter(page);
+  await page.getByRole("checkbox", { name: "目標に関係 1" }).click();
+  await page.getByTestId("ns-filter-apply").click();
+  await page.waitForFunction(() => document.querySelectorAll("[data-testid^='ns-row-']").length === 1);
   assert.deepEqual(await listNames(page), ["c-takahashi"]);
-  await page.getByRole("tab", { name: "要フォロー" }).click();
-  await page.waitForFunction(() => document.querySelectorAll("[data-testid^='network-row-']").length === 2);
+  await openFilter(page);
+  await page.getByRole("checkbox", { name: "要フォロー 2" }).click();
+  await page.getByTestId("ns-filter-apply").click();
+  await page.waitForFunction(() => document.querySelectorAll("[data-testid^='ns-row-']").length === 2);
   assert.deepEqual(await listNames(page), ["c-suzuki", "c-ishikawa"]);
-  await page.getByText("5人 · 今月 +3", { exact: true }).waitFor();
 });
 
-test("the search box filters the network on the device; 🔍 opens the global search with the typed words", async (t) => {
+test("the search box filters the network on the device; 検索 in the shell opens the global search with the typed words", async (t) => {
   const page = await open(t);
-  await page.getByText("伊藤 直子", { exact: true }).waitFor();
-  await page.getByRole("textbox").fill("ハルモニア");
-  await page.waitForFunction(() => document.querySelectorAll("[data-testid^='network-row-']").length === 1);
+  await page.getByTestId("ns-row-c-ito").waitFor();
+  await page.getByTestId("ns-search").fill("ハルモニア");
+  await page.waitForFunction(() => document.querySelectorAll("[data-testid^='ns-row-']").length === 1);
   assert.deepEqual(await listNames(page), ["c-ito"]);
-  await page.getByRole("button", { name: "すべてを検索" }).click();
+  await page.getByTestId("ns-shell-search").click();
   assert.deepEqual(await navigation(page), ["/search?q=%E3%83%8F%E3%83%AB%E3%83%A2%E3%83%8B%E3%82%A2"]);
 });
 
-test("絞り込み: groups with counts; 出会った場所 narrows the list; /contacts?industry= preselects the industry", async (t) => {
+test("絞り込み: 表示 / 業界 / 出会った場所 (no 地域 or 要点, 11-30); 出会った場所 narrows the list; /contacts?industry= preselects the industry", async (t) => {
   const page = await open(t);
-  await page.getByText("伊藤 直子", { exact: true }).waitFor();
-  await page.getByRole("button", { name: "絞り込み" }).click();
-  await page.getByTestId("network-filter-sheet").waitFor();
-  for (const label of ["段階", "業界", "地域", "出会った場所", "情報の濃さ"]) await page.getByTestId("network-filter-sheet").getByText(label, { exact: true }).first().waitFor();
-  assert.equal(await page.getByRole("checkbox", { name: /^要フォロー/ }).count(), 0, "段階 has no 要フォロー option (the tab covers it)");
-  assert.equal(await page.getByRole("checkbox", { name: /^推進中/ }).count(), 0, "推進中 / 協業中 are not shown (代定 12)");
-  await page.getByRole("checkbox", { name: /^紹介/ }).click();
+  await page.getByTestId("ns-row-c-ito").waitFor();
+  await openFilter(page);
+  for (const label of ["表示", "業界", "出会った場所"]) await page.getByTestId("ns-network-filter").getByText(label, { exact: true }).first().waitFor();
+  for (const label of ["地域", "要点"]) assert.equal(await page.getByTestId("ns-network-filter").getByText(label, { exact: true }).count(), 0);
+  await page.getByTestId("ns-filter-met-referral").click();
   await page.getByRole("button", { name: "1人を表示" }).click();
   assert.deepEqual(await listNames(page), ["c-suzuki"]);
 
   const preselected = await open(t, { params: { industry: "manufacturing_supply_chain" } });
-  await preselected.getByText("鈴木 大輔", { exact: true }).waitFor();
+  await preselected.getByTestId("ns-row-c-suzuki").waitFor();
   assert.deepEqual(await listNames(preselected), ["c-suzuki"]);
 });
 
-test("「＋」 opens 人脈を追加 over the list; rows open the contact", async (t) => {
+test("add tiles open the add flows; rows open the contact; the shell opens 受信箱 and マイページ", async (t) => {
   const page = await open(t);
-  await page.getByText("伊藤 直子", { exact: true }).waitFor();
-  await page.getByRole("button", { name: "人脈を追加" }).first().click();
-  await page.getByTestId("add-contact-sheet").waitFor();
-  assert.equal(await page.getByTestId("network-list").count(), 1, "the list stays behind the sheet");
-  const fresh = await open(t);
-  await fresh.getByText("伊藤 直子", { exact: true }).click();
-  assert.deepEqual(await navigation(fresh), ["/contacts/c-ito"]);
+  await page.getByTestId("ns-row-c-ito").waitFor();
+  await page.getByRole("button", { name: "名刺スキャン" }).click();
+  await page.getByRole("button", { name: "招待コード" }).click();
+  await page.getByTestId("ns-row-c-ito").click();
+  await page.getByTestId("ns-shell-inbox").click();
+  await page.getByTestId("ns-shell-me").click();
+  assert.deepEqual(await navigation(page), ["/contacts/new/scan", "/contacts/new/invite", "/contacts/c-ito", "/inbox", "/profile"]);
 });
 
-
-test("offline (airplane mode): the list, tabs and search still work from the device copy and the last cached plan ids", async (t) => {
+test("offline (airplane mode): the list, 表示 and search still work from the device copy and the last cached plan ids", async (t) => {
   const page = await open(t, { status: "stale", online: false });
-  await page.getByText("伊藤 直子", { exact: true }).waitFor();
-  await page.getByRole("tab", { name: "要フォロー" }).click();
-  await page.waitForFunction(() => document.querySelectorAll("[data-testid^='network-row-']").length === 1);
+  await page.getByTestId("ns-row-c-ito").waitFor();
+  await openFilter(page);
+  await page.getByRole("checkbox", { name: /^要フォロー/ }).click();
+  await page.getByTestId("ns-filter-apply").click();
+  await page.waitForFunction(() => document.querySelectorAll("[data-testid^='ns-row-']").length === 1);
   assert.deepEqual(await listNames(page), ["c-ishikawa"], "offline without a cache: the task mirror only");
-  await page.getByRole("textbox").fill("石川");
+  await page.getByTestId("ns-search").fill("石川");
   assert.deepEqual(await listNames(page), ["c-ishikawa"]);
 });
 
-test("rows do not show where a card came from (UX K2); only 本人入力 keeps its chip", async (t) => {
+test("the right column is the last touch: date + how (no interaction yet → where they came from)", async (t) => {
   const page = await open(t);
-  const legacy = page.getByTestId("network-row-c-legacy");
-  await legacy.waitFor();
-  assert.equal(await legacy.getByText("イベント", { exact: true }).count(), 0);
-  assert.equal(await page.getByTestId("network-row-c-ito").getByText("名刺", { exact: true }).count(), 0);
-  assert.equal(await page.getByTestId("network-row-c-ishikawa").getByText("手入力", { exact: true }).count(), 0);
-  await page.getByTestId("network-row-c-suzuki").getByText("本人入力", { exact: true }).waitFor();
+  const ito = page.getByTestId("ns-row-c-ito");
+  await ito.waitFor();
+  await ito.getByText("名刺交換", { exact: true }).waitFor();
+  await page.getByTestId("ns-row-c-ishikawa").getByText("手入力", { exact: true }).waitFor();
 });
 
-test("no contacts yet: the guide, the two tiles and the sample rows (app.html #6)", async (t) => {
+test("no contacts yet: hero 0, the add tiles and the unlock line; no list card", async (t) => {
   const page = await open(t, { contacts: [] });
-  await page.getByTestId("network-empty").waitFor();
-  await page.getByText("最初のつながりを追加", { exact: true }).waitFor();
-  await page.getByText("まだ登録がありません", { exact: true }).waitFor();
-  const scan = page.getByRole("button", { name: "名刺をスキャン" });
-  const guide = await page.getByTestId("network-empty").locator("[data-testid='network-guide']").boundingBox();
-  const scanBox = await scan.boundingBox();
-  assert.ok(guide && scanBox && scanBox.width >= guide.width - 45, "the primary scan action spans the guide card");
-  await scan.click();
+  await page.getByRole("button", { name: "名刺スキャン" }).waitFor();
+  await page.getByTestId("ns-network-unlock").getByText("あと 10 人で人脈分析が始まります", { exact: true }).waitFor();
+  assert.equal(await page.getByTestId("ns-network-list").count(), 0);
+  await page.getByRole("button", { name: "名刺スキャン" }).click();
   assert.deepEqual(await navigation(page), ["/contacts/new/scan"]);
 });
 
-test("ten or more people: the density card with plain levels 名前だけ / 名刺の情報あり / やりとりあり, no extra hint line (app.html #8)", async (t) => {
+test("ten or more people: no unlock line; without the server's relationship tiers the 4-tier bar is not drawn (no device recomputation)", async (t) => {
   const many = Array.from({ length: 12 }, (_, n) => ({ id: `m${n}`, card: { id: `m${n}`, displayName: `名前 ${n}`, organization: "会社", role: "役職", sourceType: "manual", status: "active", pendingInitialization: false, nextActionPreview: "", valueTypes: [], updatedAt: "2026-10-01T00:00:00.000Z", density: (n % 3) + 1, sourceChip: "manual", metKind: "other", addedAt: "2026-09-01T00:00:00.000Z" }, tags: [], search: { text: `名前 ${n}`, occurredAt: `2026-10-01T00:00:${String(n).padStart(2, "0")}.000000Z`, updatedAt: `2026-10-01T00:00:${String(n).padStart(2, "0")}.000000Z`, error: null }, detail: null }));
   const page = await open(t, { contacts: many, tasks: [] });
-  await page.getByTestId("network-density-card").waitFor();
-  for (const label of ["名前だけ", "名刺の情報あり", "やりとりあり"]) await page.getByText(label, { exact: true }).waitFor();
-  assert.equal(await page.getByText(/1日1問/).count(), 0, "UX K1: the wrapping 1日1問 hint is gone");
-  await page.getByText("12人 · 今月 +0", { exact: true }).waitFor();
-  assert.equal(await page.getByTestId("network-invite-card").count(), 0);
-  assert.equal(await page.getByTestId("network-analysis-locked").count(), 0, "10 or more: the normal 人脈分析 › entry in the density card");
-  await page.getByRole("link", { name: "人脈分析" }).click();
-  assert.deepEqual(await navigation(page), ["/contacts/dashboard"]);
+  await page.getByTestId("ns-row-m0").waitFor();
+  await page.getByTestId("ns-network-hero").getByText("全員", { exact: true }).waitFor();
+  assert.equal(await page.getByTestId("ns-network-unlock").count(), 0);
+  assert.equal(await page.getByText("コア", { exact: true }).count(), 0);
 });
 
 test("detail (app.html #29): head card, the type confirm card, why (value line), next step, offering / seeking, interactions, 以前の値", async (t) => {
@@ -443,12 +435,12 @@ test("delete online: confirm → DELETE → back to the list, gone, with 元に�
   await page.waitForFunction(() => (window as any).fixture.requests.includes("delete:/api/contacts/c-ito"));
   assert.ok((await navigation(page)).includes("/contacts"));
   await page.evaluate(() => (window as any).showScreen("list"));
-  await page.getByText("高橋 美咲", { exact: true }).waitFor();
-  assert.equal(await page.getByTestId("network-row-c-ito").count(), 0, "gone from the list");
+  await page.getByTestId("ns-row-c-takahashi").waitFor();
+  assert.equal(await page.getByTestId("ns-row-c-ito").count(), 0, "gone from the list");
   await page.getByText("伊藤 直子さんを削除しました", { exact: true }).waitFor();
   await page.getByRole("button", { name: "元に戻す" }).click();
   await page.waitForFunction(() => (window as any).fixture.requests.includes("post:/api/contacts/c-ito/restore"));
-  await page.getByTestId("network-row-c-ito").waitFor();
+  await page.getByTestId("ns-row-c-ito").waitFor();
 });
 
 test("delete offline goes to the sync outbox (LF12): hidden now, sent by the next sync round, 元に戻す drops it", async (t) => {
@@ -461,11 +453,11 @@ test("delete offline goes to the sync outbox (LF12): hidden now, sent by the nex
   assert.deepEqual(await page.evaluate(() => (window as any).fixture.outbox.map((item: { contactId: string }) => item.contactId)), ["c-ishikawa"]);
   await page.evaluate(() => (window as any).showScreen("list"));
   await page.getByText("オンラインになったら削除します", { exact: true }).waitFor();
-  assert.equal(await page.getByTestId("network-row-c-ishikawa").count(), 0);
+  assert.equal(await page.getByTestId("ns-row-c-ishikawa").count(), 0);
   assert.equal((await page.evaluate(() => (window as any).fixture.requests as string[])).filter((path) => path === "delete:/api/contacts/c-ishikawa").length, 1, "only the first online attempt; the list no longer sends it");
   await page.getByRole("button", { name: "元に戻す" }).click();
   await page.waitForFunction(() => (window as any).fixture.outbox.length === 0);
-  await page.getByTestId("network-row-c-ishikawa").waitFor();
+  await page.getByTestId("ns-row-c-ishikawa").waitFor();
 });
 
 test("edit (b5 #42 / #43): fields → PATCH …/fields, industry / level / stage / tags → PATCH …/:id; offline cannot save", async (t) => {

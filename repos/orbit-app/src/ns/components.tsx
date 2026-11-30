@@ -1,0 +1,283 @@
+// NS（新风格）手机组件，App 版。每个组件对应 kit/ns-mobile.css 里的同名类（注释里写类名），
+// 尺寸 / 颜色照 Web 手机稿逐项转写（数值来源见 ./tokens.ts）。页面只拼这些组件，不另写样式。
+import type { ReactNode } from "react";
+import { StyleSheet, TextInput, View, type StyleProp, type ViewStyle } from "react-native";
+import Svg, { Circle } from "../components/ui/svg";
+
+import { Icon, type IconName, type IconSize } from "../components/ui/Icon";
+import { UiPressable } from "../components/ui/Pressable";
+import { NsText } from "./NsText";
+import { createNsStyles } from "./theme";
+import { nsPillDarkRing, nsSize, nsTagDark } from "./tokens";
+
+const px = (n: number) => n as IconSize;
+
+/** .card：一级面（白卡 16 圆角 + --sh-card；深色无投影）。 */
+export function NsCard({ children, style, testID }: { children: ReactNode; style?: StyleProp<ViewStyle>; testID?: string }) {
+  const { s } = useStyles();
+  return <View testID={testID} style={[s.card, style]}>{children}</View>;
+}
+
+/** .avM：首字头像（m = 32，xs = 30；self = 自己，主色描边）。 */
+export function NsAvatar({ text, size = 32, self = false }: { text: string; size?: 30 | 32; self?: boolean }) {
+  const { s, c } = useStyles();
+  const ring = self ? `inset 0 0 0 ${c.selfRingWidth}px ${c.selfRing}` : `inset 0 0 0 1px ${c.chipRing}`;
+  return (
+    <View style={[s.avatar, { width: size, height: size, borderRadius: size / 2, boxShadow: ring }]}>
+      <NsText maxFontSizeMultiplier={1} style={[s.avatarText, self && { color: c.selfInk }]}>{text}</NsText>
+    </View>
+  );
+}
+
+export type NsTagTone = "plain" | "goal" | "todo";
+/** .ptag：标签 = 白底细边 + 7px 圆点，20 高 / 12 / 6 圆角（SPEC v17）。 */
+export function NsTag({ label, tone = "plain" }: { label: string; tone?: NsTagTone }) {
+  const { s, c } = useStyles();
+  const dot = tone === "goal" ? c.acc : tone === "todo" ? c.ink : s.tagDotPlain.backgroundColor;
+  return (
+    <View style={s.tag}>
+      <View style={[s.tagDot, { backgroundColor: dot }]} />
+      <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.tagText}>{label}</NsText>
+    </View>
+  );
+}
+
+/** .pill.up.sm：涨跌胶囊（↑ 主色 + 数字）。 */
+export function NsDeltaPill({ value }: { value: number }) {
+  const { s } = useStyles();
+  return (
+    <View style={s.pill}>
+      <NsText maxFontSizeMultiplier={1} style={s.pillArrow}>↑</NsText>
+      <NsText maxFontSizeMultiplier={1} style={s.pillText}>{value}</NsText>
+    </View>
+  );
+}
+
+/** .mw-bars：12 根迷你柱（最后一根主色），高 56，柱宽均分、间距 3。values = 0–100。 */
+export function NsBars({ values }: { values: number[] }) {
+  const { s } = useStyles();
+  return (
+    <View style={s.bars}>
+      {values.map((v, i) => <View key={i} style={[s.bar, i === values.length - 1 && s.barOn, { height: `${Math.max(v, 4)}%` }]} />)}
+    </View>
+  );
+}
+
+/** .mw-axis：迷你柱下的坐标轴（左 · 中 · 右）。 */
+export function NsAxis({ items }: { items: [string, string, string] }) {
+  const { s } = useStyles();
+  return <View style={s.axis}>{items.map((t, i) => <NsText key={i} maxFontSizeMultiplier={1} style={s.axisText}>{t}</NsText>)}</View>;
+}
+
+/** .mw-stk + .mw-leg：分段条 + 图例四格。 */
+export function NsStackLegend({ parts }: { parts: { color: string; label: string; value: number }[] }) {
+  const { s } = useStyles();
+  const sum = parts.reduce((a, p) => a + p.value, 0) || 1;
+  return (
+    <View>
+      <View style={s.stk}>{parts.map((p, i) => <View key={i} style={{ flex: p.value / sum, minWidth: p.value > 0 ? 1 : 0, backgroundColor: p.color }} />)}</View>
+      <View style={s.leg}>
+        {parts.map((p, i) => (
+          <View key={i} style={s.legItem}>
+            <View style={s.legLabel}><View style={[s.legDot, { backgroundColor: p.color }]} /><NsText maxFontSizeMultiplier={1} style={s.legText}>{p.label}</NsText></View>
+            <NsText maxFontSizeMultiplier={1} style={s.legNum}>{p.value}</NsText>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/** .mw-ring：完成度环（48，环宽 4，--p%）+ 中间数字 12/600。 */
+export function NsRing({ percent, label }: { percent: number; label: string }) {
+  const { s, c } = useStyles();
+  const r = 22; const len = 2 * Math.PI * r;
+  return (
+    <View style={s.ring}>
+      <Svg width={48} height={48} style={StyleSheet.absoluteFill}>
+        <Circle cx={24} cy={24} r={r} stroke={c.well} strokeWidth={4} fill="none" />
+        <Circle cx={24} cy={24} r={r} stroke={c.acc} strokeWidth={4} fill="none" strokeDasharray={`${(len * percent) / 100} ${len}`} transform="rotate(-90 24 24)" />
+      </Svg>
+      <NsText maxFontSizeMultiplier={1} style={s.ringText}>{label}</NsText>
+    </View>
+  );
+}
+
+export type NsIllKind = "meishi" | "memo" | "qr" | "stack";
+/** .ill.s：实物小插图（40 画布按 0.8 缩到 32；在格子里占 32 × 25.6，下留 1.6）。 */
+export function NsIll({ kind }: { kind: NsIllKind }) {
+  const { s, c } = useStyles();
+  const ink = "#3A3640"; const mid = "#9A96A0"; const light = "#B4B0BA";
+  const bar = (w: number, h: number, x: number, y: number, color: string) => <View style={{ position: "absolute", left: x, top: y, width: w, height: h, backgroundColor: color }} />;
+  let body: ReactNode = null;
+  if (kind === "meishi") body = <View style={[s.paper, { backgroundColor: c.paper, width: 32, height: 20, transform: [{ rotate: "-7deg" }] }]}>{bar(12, 2.5, 4, 5, ink)}{bar(9, 1.5, 4, 9, mid)}{bar(16, 1.5, 4, 14, light)}{bar(5, 5, 23, 4, c.acc)}</View>;
+  if (kind === "memo") body = <View style={[s.paper, { backgroundColor: c.paper, width: 24, height: 28, overflow: "hidden", transform: [{ rotate: "4deg" }] }]}>{bar(24, 4, 0, 0, c.acc)}{bar(14, 1.5, 4, 9, mid)}{bar(16, 1.5, 4, 14, light)}{bar(11, 1.5, 4, 19, light)}</View>;
+  if (kind === "qr") body = (
+    <View style={[s.paper, { backgroundColor: c.paper, width: 26, height: 26, borderRadius: 3, transform: [{ rotate: "-4deg" }] }]}>
+      {bar(8, 8, 3, 3, ink)}{bar(4, 4, 5, 5, "#FBFBFA")}{bar(8, 8, 15, 3, ink)}{bar(4, 4, 17, 5, "#FBFBFA")}{bar(8, 8, 3, 15, c.acc)}{bar(4, 4, 5, 17, "#FBFBFA")}
+      {bar(3, 3, 15, 15, ink)}{bar(3, 3, 20, 18, ink)}{bar(3, 3, 15, 20, ink)}{bar(3, 3, 19, 14, c.acc)}
+    </View>
+  );
+  if (kind === "stack") body = (
+    <View style={[s.paper, { backgroundColor: c.paper, width: 30, height: 19, transform: [{ rotate: "-9deg" }, { translateX: -3 }, { translateY: 3 }] }]}>
+      {bar(11, 2.5, 4, 5, ink)}{bar(15, 1.5, 4, 12, light)}{bar(5, 5, 21, 4, c.acc)}
+      {/* ::before（z-index -1 在有 transform 的 i 里画在它的底色之上）：后面那张名片 */}
+      <View style={[s.paperBack, { transform: [{ rotate: "14deg" }, { translateX: 6 }, { translateY: -8 }] }]} />
+    </View>
+  );
+  return <View style={s.illBox}><View style={s.illCanvas}>{body}</View></View>;
+}
+
+/** .mw-add.raised.c.q4：一行四个入口块（插图 + 名字）。 */
+export function NsAddTiles({ items }: { items: { kind: NsIllKind; label: string; onPress: () => void; testID?: string }[] }) {
+  const { s } = useStyles();
+  return (
+    <View style={s.tiles}>
+      {items.map((it) => (
+        <UiPressable key={it.label} testID={it.testID} accessibilityRole="button" accessibilityLabel={it.label} onPress={it.onPress} style={s.tile}>
+          <NsIll kind={it.kind} />
+          <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.tileText}>{it.label}</NsText>
+        </UiPressable>
+      ))}
+    </View>
+  );
+}
+
+/** .ib3：图标按钮（顶栏 36 无底；工具条 40 白底细边）。 */
+export function NsIconButton({ icon, label, onPress, size = 36, filled = false, dot = false, count, testID }: {
+  icon: IconName; label: string; onPress: () => void; size?: 36 | 40; filled?: boolean; dot?: boolean; count?: number; testID?: string;
+}) {
+  const { s, c } = useStyles();
+  return (
+    <UiPressable testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={4}
+      style={[s.iconBtn, { width: size, height: size }, filled && s.iconBtnFilled]}>
+      <Icon name={icon} size={px(16)} color={c.ink2} />
+      {dot ? <View style={s.dot} /> : null}
+      {count ? <View style={s.count}><NsText maxFontSizeMultiplier={1} style={s.countText}>{count}</NsText></View> : null}
+    </UiPressable>
+  );
+}
+
+/** .mw-tool：全宽搜索框（32 胶囊，在本页名单里搜）+ 「絞り込み」图标按钮（有条件时右上角带数字）。 */
+export function NsSearchToolbar({ placeholder, value, onChangeText, filterLabel, onFilter, filterCount }: {
+  placeholder: string; value: string; onChangeText: (text: string) => void; filterLabel: string; onFilter: () => void; filterCount?: number;
+}) {
+  const { s, c } = useStyles();
+  return (
+    <View style={s.tool}>
+      <View style={s.search}>
+        <Icon name="search" size={px(14)} color={c.ink2} />
+        {/* 输入框只能指定一个字体：占位与输入多为日文，用 Noto（拉丁字母在 Noto 里也有）。 */}
+        <TextInput testID="ns-search" value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={c.ink2}
+          accessibilityLabel={placeholder} returnKeyType="search" clearButtonMode="while-editing" autoCorrect={false}
+          maxFontSizeMultiplier={1} style={s.searchInput} />
+      </View>
+      <NsIconButton testID="ns-filter" icon="sliders" label={filterLabel} onPress={onFilter} size={40} filled {...(filterCount ? { count: filterCount } : {})} />
+    </View>
+  );
+}
+
+/** .mw-row：名单一行 = 头像 · 名字 + 会社（灰）/ 标签 + 一句 · 右：日期（粗）+ 方式。 */
+export function NsPersonRow({ initial, name, org, tag, memo, when, how, onPress, testID }: {
+  initial: string; name: string; org?: string | undefined; tag?: { label: string; tone: NsTagTone } | undefined; memo?: string | undefined;
+  when?: string | undefined; how?: string | undefined; onPress: () => void; testID?: string;
+}) {
+  const { s } = useStyles();
+  return (
+    <UiPressable testID={testID} accessibilityRole="button" accessibilityLabel={name} onPress={onPress} style={s.row}>
+      <NsAvatar text={initial} />
+      <View style={s.rowMain}>
+        {/* 设计：<b>名字 <span>会社</span></b>——空格属于 14px 粗体的名字，不属于 12px 的会社。 */}
+        <NsText numberOfLines={1} maxFontSizeMultiplier={1} style={s.rowName}>{org ? `${name} ` : name}{org ? <NsText style={s.rowOrg}>{org}</NsText> : null}</NsText>
+        <View style={s.rowSub}>
+          {tag ? <NsTag label={tag.label} tone={tag.tone} /> : null}
+          {memo ? <NsText numberOfLines={1} maxFontSizeMultiplier={1} style={s.rowMemo}>{memo}</NsText> : null}
+        </View>
+      </View>
+      {when || how ? (
+        <View style={s.rowEnd}>
+          {when ? <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.rowWhen}>{when}</NsText> : null}
+          {how ? <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.rowHow}>{how}</NsText> : null}
+        </View>
+      ) : null}
+    </UiPressable>
+  );
+}
+
+/** .mw-sk：滑到底加载下一批时的骨架行（52 高）。 */
+export function NsSkeletonRow() {
+  const { s } = useStyles();
+  return (
+    <View style={s.sk}>
+      <View style={[s.bone, s.boneCircle]} />
+      <View style={s.skLines}><View style={s.bone} /><View style={[s.bone, { width: "60%" }]} /></View>
+      <View style={[s.bone, { width: 48 }]} />
+    </View>
+  );
+}
+
+const useStyles = createNsStyles((c, dark) => StyleSheet.create({
+  card: { backgroundColor: c.card, borderRadius: nsSize.cardRadius, ...(c.cardShadow ? { boxShadow: c.cardShadow } : {}) },
+  avatar: { backgroundColor: c.chipBg, alignItems: "center", justifyContent: "center" },
+  avatarText: { color: c.chipInk, fontSize: 12, lineHeight: 14, fontWeight: "600", textAlign: "center" },
+  tag: { flexDirection: "row", alignItems: "center", gap: 5, height: 20, paddingHorizontal: 7, borderRadius: 6, flexShrink: 0,
+    backgroundColor: dark ? nsTagDark.bg : c.chipBg, boxShadow: `inset 0 0 0 1px ${dark ? nsTagDark.ring : c.chipRing}` },
+  tagDot: { width: 7, height: 7, borderRadius: 3.5 },
+  tagDotPlain: { backgroundColor: c.ink3 === c.ink2 ? c.ink2 : c.ink3 },
+  tagText: { color: dark ? nsTagDark.ink : c.ink, fontSize: 12, lineHeight: 20 },
+  pill: { flexDirection: "row", alignItems: "center", gap: 3, height: 20, paddingHorizontal: 7, borderRadius: 6,
+    backgroundColor: dark ? "transparent" : c.chipBg, boxShadow: `inset 0 0 0 1px ${dark ? nsPillDarkRing : c.chipRing}` },
+  // .m3.f1 .pill：Inter + font-feature-settings "tnum"（等宽数字）。
+  pillArrow: { color: c.acc, fontSize: 12, lineHeight: 15, fontWeight: "600", fontVariant: ["tabular-nums"] },
+  pillText: { color: dark ? "#EEEEF0" : c.ink, fontSize: 12, lineHeight: 20, fontVariant: ["tabular-nums"] },
+  bars: { flexDirection: "row", alignItems: "flex-end", gap: 3, height: 56 },
+  bar: { flex: 1, borderRadius: 3, backgroundColor: c.bar },
+  barOn: { backgroundColor: c.acc },
+  axis: { flexDirection: "row", justifyContent: "space-between", marginTop: 4 },
+  // .mw-axis 是 line-height: normal：回退字体 Noto 也参与行高（ascent 14 / descent 3 → 高 17、基线 14）。
+  // 固定行高的基线规则（orbit-text-leading）在 17 上会落到 13，所以用 15 行高 + 上补 2 得到同一基线与高度。
+  axisText: { color: c.ink3, fontSize: 12, lineHeight: 15, paddingTop: 2 },
+  stk: { flexDirection: "row", gap: 2, height: 10, borderRadius: 5, overflow: "hidden" },
+  leg: { flexDirection: "row", gap: 6, marginTop: 10 },
+  legItem: { flex: 1 },
+  legLabel: { flexDirection: "row", alignItems: "center", gap: 4, height: 20 },
+  legDot: { width: 7, height: 7, borderRadius: 3.5 },
+  legText: { color: c.ink2, fontSize: 12, lineHeight: 20 },
+  legNum: { color: c.ink, fontSize: 18, lineHeight: 24, fontWeight: "600" },
+  ring: { width: 48, height: 48, alignItems: "center", justifyContent: "center" },
+  ringText: { color: c.ink, fontSize: 12, lineHeight: 16, fontWeight: "600" },
+  // 设计 32 × 25.6（40 画布 zoom .8）使入口块高 71.2；RN 把布局取整到 3x 像素（71.33），下面所有内容低 1 个设备像素，
+  // 而 Chrome 把下方文字落在整点上。格高取 25.4 → 入口块 71.0，下方内容与设计稿逐像素重合（门禁实测 2026-11-30）。
+  illBox: { width: 32, height: 25.4, marginBottom: 1.6, alignItems: "center", justifyContent: "center", alignSelf: "center" },
+  illCanvas: { width: 40, height: 40, alignItems: "center", justifyContent: "center", transform: [{ scale: 0.8 }] },
+  paper: { borderRadius: 2, boxShadow: "0 2px 5px -1px rgba(30, 20, 50, 0.28), 0 0 0 0.5px rgba(30, 20, 50, 0.08)" },
+  paperBack: { position: "absolute", left: 0, top: 0, right: 0, bottom: 0, borderRadius: 2, backgroundColor: "#F3F1F5", boxShadow: "0 2px 4px -1px rgba(30, 20, 50, 0.25)" },
+  tiles: { flexDirection: "row", gap: 8 },
+  tile: { flex: 1, alignItems: "center", gap: 6, paddingTop: 12, paddingHorizontal: 4, paddingBottom: 10, borderRadius: nsSize.tileRadius, backgroundColor: c.card,
+    ...(c.cardShadow ? { boxShadow: c.cardShadow } : {}) },
+  tileText: { color: c.ink, fontSize: 12, lineHeight: 16, fontWeight: "600", textAlign: "center" },
+  iconBtn: { borderRadius: 10, alignItems: "center", justifyContent: "center" },
+  iconBtnFilled: { backgroundColor: c.iconBtnBg, ...(c.iconBtnRing ? { boxShadow: `inset 0 0 0 1px ${c.iconBtnRing}` } : {}) },
+  dot: { position: "absolute", left: 22, top: 7, width: 7, height: 7, borderRadius: 3.5, backgroundColor: c.acc, boxShadow: `0 0 0 2px ${c.pg}` },
+  count: { position: "absolute", right: -4, top: -4, minWidth: 16, height: 16, borderRadius: 8, paddingHorizontal: 4, backgroundColor: c.acc, alignItems: "center", justifyContent: "center" },
+  countText: { color: c.logoInk, fontSize: 12, lineHeight: 16, fontWeight: "600" },
+  tool: { flexDirection: "row", alignItems: "center", gap: 8, height: 40 },
+  search: { flex: 1, height: 32, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, borderRadius: 999,
+    backgroundColor: c.fieldBg, boxShadow: `inset 0 0 0 1px ${c.fieldRing}` },
+  // 原生输入框按 Noto 的 ascent / descent 垂直居中（基线在框顶下 22.1），设计稿 14/20 的文字基线在框顶下 21（Inter 支柱）：上移 4/3pt。
+  searchInput: { flex: 1, height: 32, padding: 0, color: c.ink, fontSize: 14, fontFamily: "NotoSansJP-Regular", transform: [{ translateY: -4 / 3 }] },
+  row: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9 },
+  rowMain: { flex: 1, minWidth: 0, gap: 2 },
+  // CSS：名字 14/20 后跟 12px 的会社，行盒撑到 21，基线仍按 20 的行（顶下 15）→ RN 用 20 行高 + 下补 1。
+  rowName: { color: c.ink, fontSize: 14, lineHeight: 20, marginBottom: 1, fontWeight: "600" },
+  rowOrg: { color: c.ink2, fontSize: 12, fontWeight: "400" },
+  rowSub: { flexDirection: "row", alignItems: "center", gap: 6, height: 20 },
+  rowMemo: { color: c.ink2, fontSize: 12, lineHeight: 20, flexShrink: 1 },
+  rowEnd: { alignItems: "flex-end", gap: 1, flexShrink: 0 },
+  rowWhen: { color: c.ink, fontSize: 14, lineHeight: 20, fontWeight: "600" },
+  rowHow: { color: c.ink2, fontSize: 12, lineHeight: 20 },
+  sk: { flexDirection: "row", alignItems: "center", gap: 10, height: 52 },
+  skLines: { flex: 1, gap: 6 },
+  bone: { height: 12, borderRadius: 6, backgroundColor: c.well },
+  boneCircle: { width: 32, height: 32, borderRadius: 16 },
+}));

@@ -32,7 +32,7 @@ import { useInviteApi } from "../add/invite/invite-api";
 import { LinearGradient } from "../plan/plan-svg";
 import { ContactRelationshipInitializer, useContactInitialization } from "../contacts/ContactRelationshipInitializer";
 import { useNotesListSource } from "../notes/notes-source";
-import { NETWORK_CHIP_COPY } from "./NetworkScreen";
+import { NETWORK_CHIP_COPY } from "./network-model";
 import { detailContactFrom, detailHeaderChips, fitCandidate, localizedCardNotes, previousValues, recentSelfUpdates, tokyoMonthDay, type DetailContact, type DetailFieldHistoryEntry } from "./contact-detail-model";
 import { ContactLogSheet } from "./ContactLogSheet";
 import { AppointmentProposalCard } from "../inbox/AppointmentProposalCard";

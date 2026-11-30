@@ -1,0 +1,118 @@
+// NS（新风格）App 像素门禁：Web 手机稿画板（.m3.mw，390 宽）↔ iOS 模拟器真实截图，按区域逐带比对。
+// 复用 repos/orbits/scripts/visual/redesign-pixel-lib.mjs（compareImages：--grid 逐带 + [data]/[raster] 归因），不改 Web 仓库。
+//
+// 用法：
+//   node scripts/visual/ns-gate.mjs --suite scripts/visual/ns-views/network.json --udid <模拟器> --out <目录> [--only id,id] [--theme light|dark]
+// 清单每项：{ id, design, board（画板 id，如 b2）, path（开发开关 open-path）, regions: [{ name, design: [y, h], app: [y, h] }] }
+//   区域坐标都是「点」（390 宽）；design 从画板顶算，app 从屏幕顶算。App 与 Web 手机稿的系统差异（app-diff-mobile.html）
+//   ——状态栏 47 vs 44、标签栏离底 安全区+8——在清单的区域坐标里对位，不算差异。
+// 需要：designs 预览（:3320）、Metro 带 EXPO_PUBLIC_ORBIT_REDESIGN_MOCK=open-path、App 已装在 --udid 上。
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join, resolve } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
+
+const here = dirname(new URL(import.meta.url).pathname);
+const repo = resolve(here, "../../../..");
+const lib = await import(join(repo, "repos/orbits/scripts/visual/redesign-pixel-lib.mjs"));
+const { chromium } = createRequire(join(repo, "repos/orbits/package.json"))("playwright");
+
+const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith("--") ? [...acc, [a.slice(2), all[i + 1] && !all[i + 1].startsWith("--") ? all[i + 1] : true]] : acc), []));
+const suite = JSON.parse(readFileSync(resolve(args.suite), "utf8"));
+const only = args.only ? String(args.only).split(",") : null;
+const themes = args.theme ? [args.theme] : ["light", "dark"];
+const out = resolve(args.out);
+const udid = args.udid;
+const bundle = "app.agenthubs.orbit";
+const designBase = args["design-base"] ?? "http://localhost:3320/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/";
+mkdirSync(out, { recursive: true });
+
+const sh = (cmd, a) => execFileSync(cmd, a, { encoding: "utf8" });
+
+async function designPng(browser, view, theme) {
+  const file = join(out, `${view.id}-${theme}-design.png`);
+  const ctx = await browser.newContext({ viewport: { width: 1700, height: 1100 }, deviceScaleFactor: 3, locale: "ja-JP" });
+  const page = await ctx.newPage();
+  await page.goto(designBase + view.design, { waitUntil: "load" });
+  await page.evaluate(() => document.fonts?.ready);
+  await page.waitForTimeout(1200);
+  // 只为对位：比如只比底部面板时，把背后页面里带小数的高度压成整数，让面板落在整像素上（不改被比的那一块）。
+  if (view.designCss) await page.addStyleTag({ content: view.designCss });
+  const el = await page.$(`#${view.board} .m3.mw[data-theme=${theme}]`);
+  if (view.designClick) for (const sel of [].concat(view.designClick)) await el.$eval(sel, (n) => n.click());
+  // 画框的 40 圆角与外描边不属于界面：截成直角（App 截图是整屏）。
+  await el.evaluate((n) => { n.style.borderRadius = "0"; n.style.boxShadow = "none"; });
+  await el.screenshot({ path: file });
+  await ctx.close();
+  return lib.readPng(file);
+}
+
+function appPng(view, theme) {
+  sh("xcrun", ["simctl", "ui", udid, "appearance", theme]);
+  try { sh("xcrun", ["simctl", "terminate", udid, bundle]); } catch {}
+  const container = sh("xcrun", ["simctl", "get_app_container", udid, bundle, "data"]).trim();
+  const dir = join(container, "Library/Application Support", bundle, "RCTAsyncLocalStorage_V1");
+  mkdirSync(dir, { recursive: true });
+  const manifest = join(dir, "manifest.json");
+  const data = existsSync(manifest) ? JSON.parse(readFileSync(manifest, "utf8")) : {};
+  data["orbit.dev.openPath"] = view.path;
+  writeFileSync(manifest, JSON.stringify(data));
+  sh("xcrun", ["simctl", "launch", udid, bundle]);
+  return view.wait ?? 12000;
+}
+
+const browser = await chromium.launch({ channel: "chrome" });
+const summary = [];
+for (const view of suite.views) {
+  if (only && !only.includes(view.id)) continue;
+  for (const theme of view.themes ?? themes) {
+    const design = await designPng(browser, view, theme);
+    const shot = join(out, `${view.id}-${theme}-app@3x.png`);
+    let app;
+    for (let opened = 0; opened < 3; opened++) {
+    await sleep(appPng(view, theme));
+    // 冷启动 / Metro 重新打包时会截到白屏或空骨架：墨迹不到设计的一半就每 6 s 重截，最多 5 次（同 compare-redesign-app 的加载判定）。
+    for (let attempt = 0; ; attempt++) {
+      sh("xcrun", ["simctl", "io", udid, "screenshot", shot]);
+      const raw = lib.readPng(shot);
+      app = raw;
+      const ratio = lib.contentInk(lib.resize(raw, 390, Math.round(raw.height / 3))) / Math.max(1e-6, lib.contentInk(lib.resize(design, 390, Math.round(design.height / 3))));
+      // 稳定判定：推入动画 / 字体加载还没走完时会截到偏 1pt 的画面——1.2 s 后再拍一张，完全一样才收下。
+      await sleep(1200);
+      sh("xcrun", ["simctl", "io", udid, "screenshot", shot + ".again.png"]);
+      const stable = Buffer.compare(lib.readPng(shot + ".again.png").data, raw.data) === 0;
+      if (!stable && attempt < 5) continue;
+      if (ratio >= 0.5 || attempt >= 5) { if (ratio < 0.5) console.log(`${view.id}-${theme}: 实现侧内容只有设计的 ${ratio.toFixed(2)}，像是还在加载`); break; }
+      await sleep(6000);
+    }
+    // 开发开关偶尔没把 App 带到目标页（停在欢迎页 / 上一页）：整张差得离谱就重新打开（最多 3 次）。
+    const whole = lib.resize(app, 390, Math.round(app.height / 3));
+    const d1 = lib.resize(design, 390, Math.round(design.height / 3));
+    const probe = view.regions[0];
+    const cmp = (png, y, h) => lib.crop(png, 0, Math.round(y), 390, Math.round(h));
+    let off = 0, n = 0;
+    const dd = cmp(d1, probe.design[0], probe.design[1]), aa = cmp(whole, probe.app[0], probe.app[1]);
+    for (let i = 0; i < Math.min(dd.data.length, aa.data.length); i += 16) { n++; if (Math.abs(dd.data[i] - aa.data[i]) > 40) off++; }
+    if (off / n < 0.12) break;
+    console.log(`${view.id}-${theme}: 画面像是不在目标页（${(off / n).toFixed(2)}），重新打开`);
+    }
+    for (const r of view.regions) {
+      const dir = join(out, `${view.id}-${theme}-${r.name}`);
+      mkdirSync(dir, { recursive: true });
+      // 先在 3x 原图上裁（区域可写小数点，如画板里 676.2 起的底部面板），再按面积平均缩到 1x。
+      const cut = (png, y, h) => lib.resize(lib.crop(png, 0, Math.round(y * 3), 1170, Math.round(h * 3)), 390, Math.round(h));
+      const d = cut(design, r.design[0], r.design[1]);
+      const a = cut(app, r.app[0], r.app[1]);
+      lib.writePng(join(dir, "design.png"), d);
+      lib.writePng(join(dir, "app.png"), a);
+      const key = `${view.id}-${theme}-${r.name}`;
+      const res = lib.compareImages({ design: d, app: a, out: dir, grid: Number(args.grid ?? 30), threshold: 0.02, rawThreshold: 1, attributionPath: suite.attribution ? resolve(dirname(resolve(args.suite)), suite.attribution) : undefined, viewKey: key, meta: { theme } });
+      summary.push({ key, raw: res.raw, overBands: res.overBands, unattributed: res.unattributed, pass: res.pass });
+      console.log(`${key}: raw ${res.raw} · 超阈带 ${res.overBands} · 未归因 ${res.unattributed} · ${res.pass ? "PASS" : "FAIL"}`);
+      if (res.bandsReport) console.log(typeof res.bandsReport === "string" ? res.bandsReport : JSON.stringify(res.bandsReport));
+    }
+  }
+}
+await browser.close();
+writeFileSync(join(out, "summary.json"), JSON.stringify(summary, null, 2));

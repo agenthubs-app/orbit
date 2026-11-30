@@ -7,8 +7,8 @@ import { contactDetailToSummary, contactSearchFilterSections, contactsSearchToVi
 import { relationshipSearchToView } from "../src/view-models/relationship-search";
 
 const targetScreens = [
-  // R11a: the 人脈 list and detail (src/screens/network) replaced ContactsScreen / ContactDetailScreen.
-  "src/screens/network/NetworkScreen.tsx",
+  // R11a: the 人脈 list and detail replaced ContactsScreen / ContactDetailScreen; NS (2026-11-30): the list is src/ns/pages/network.
+  "src/ns/pages/network/NsNetworkScreen.tsx",
   "src/screens/network/NetworkContactScreen.tsx",
   "src/screens/add/ScanBatchScreen.tsx",
 ] as const;

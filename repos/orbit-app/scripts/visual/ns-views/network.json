@@ -1,0 +1,79 @@
+{
+ "_note": "NS 人脈（network-mobile.html）。App 状态栏 47（16e）比画板 44 多 3：页面区 app = design + 3。标签栏：画板离底 14（整版画板 y 1175），App 离底 安全区 34 + 8 → 844 − 42 − 62 = 740（app-diff-mobile 安全区一行）。 底部面板：画板贴整版画板底（y 746.2，高 505；11-30 删了要点组），App 贴屏幕底 → 844 − 505 = 339。开发包从 Metro 拉 11 MB 字体，等 20 s。",
+ "attribution": "network-attribution.json",
+ "views": [
+  {
+   "id": "net-many",
+   "design": "network-mobile.html",
+   "board": "b2",
+   "path": "/showcase/ns/network?board=2",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      1175,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ],
+   "wait": 20000
+  },
+  {
+   "id": "net-few",
+   "design": "network-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/network?board=1",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    }
+   ],
+   "wait": 20000
+  },
+  {
+   "id": "net-filter",
+   "design": "network-mobile.html",
+   "board": "b4",
+   "path": "/showcase/ns/network?board=4",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "sheet",
+     "design": [
+      747,
+      505
+     ],
+     "app": [
+      339,
+      505
+     ]
+    }
+   ],
+   "designCss": "html .m3.mw .mw-add.q4 > div { padding-bottom: 9.8px !important; }",
+   "_note": "背后页面的入口块 71.2 → 71.0（只为让面板落在整数 y=746；面板本身不改）"
+  }
+ ]
+}

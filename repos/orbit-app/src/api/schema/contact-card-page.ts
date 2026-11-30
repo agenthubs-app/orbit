@@ -25,6 +25,7 @@ export const contactCardSchema = z.object({
   metKind: tolerantEnum(["event", "referral", "visit", "other"], "other").optional(),
   addedAt: z.string().datetime({ offset: true }).optional(),
   lastInteractionAt: z.string().datetime({ offset: true }).optional(),
+  lastInteractionChannel: tolerantEnum(["meeting", "call", "event", "email", "calendar", "referral", "note", "other"], "note").optional(),
   goalRelated: z.boolean().optional(),
 });
 export const contactCardPageSchema = z.object({
@@ -43,6 +44,7 @@ export const contactCardSummarySchema = z.object({
   asOf: z.string().datetime({ offset: true }),
   densityCounts: z.object({ 1: count, 2: count, 3: count }).optional(),
   addedThisMonth: count.optional(),
+  addedByMonth: z.record(z.string().regex(/^\d{4}-\d{2}$/u), count).optional(),
   tabCounts: z.object({ goalRelated: count, needsFollowUp: count }).optional(),
   sourceChips: z.record(z.string(), count).optional(),
   industries: z.record(z.string(), count).optional(),
