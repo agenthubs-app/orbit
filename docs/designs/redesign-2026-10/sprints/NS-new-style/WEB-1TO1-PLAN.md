@@ -81,6 +81,17 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 - **删（切换后）**：`orbit-2026/home/HomePlaceholder.tsx` 及只给它用的界面文件；`HomeCards.tsx` 里的 `useGuideProgress` / `useSecretaryPreview`、`home-model.ts`、`secretary-model.ts`、`use-home-resource.ts` 新页在用，保留（迁到 orbit-ns 或 shared 时再删旧位置）。
 - **仍未做**：ホーム 的 編集（卡片排序）弹窗、提案卡「別の話題 / 話題を作る」以外的交互细节归 NSW4；切换（去开关）待用户看过 Preview。
 
+### P3 · イベント 一级页 · 探す（`/app/events`，2026-11-30 新风格页已写、过门禁、接真实数据；未切换）
+- **设计稿**：电脑 `events-new-style-proposal.html` 画板 #0 浅 / #1 深（探す）；手机 `events-mobile.html` 画板 1 探す / 2 絞り込み（底部面板）/ 3 新用户（参加 0），各浅深。一级稿没画的状态照 `events-detail-new-style.html` / `events-detail-mobile.html` 的同名画板：テーマ Popover（`.pop.ev2-p-theme`）、該当なし + 条件を広げると（电脑 `.ev2-empty` / 手机 `.mw-empty` + `.mw-row`）、URL で評価 读取中按钮「読み取り中」。
+- **新写**：`orbit-ns/events/NsEventsScreen.tsx`（电脑 + 手机两段 DOM；場所 下拉 = `.pop` + `.mi`（同人脈 出どころ），テーマ 弹层，手机底部面板）、`events-vm.ts`（视图数据 + 设计稿示例数据，`?nsfx=fresh|sheet` 选画板，只在 `ORBIT_REDESIGN_MOCK=ns-events` 非生产）、`events-live.ts`（接现有接口）；`events/page.tsx` 在 `ORBIT_NS` 含 events 时渲染新页；`ns-routes.ts` 加 events（NS_LIVE_READY）+ `nsKeepsOld`：`?tab=going|assess`、`?privateEvent=` 仍走旧页面与旧壳（`Orbit2026Shell` 把查询参数传给 `nsPageFor`）；测试 `tests/ui/ns-routes.test.ts`。门禁清单 `scripts/visual/views/web-NS-events.json`（8 张；底部面板画板是一屏 844、不画胶囊 → `viewport-only` + `height: 844`）。扩展样式 `ns-ext-events.css` 只给借来的 `.ev2-*` 浮层 / 空状态（根上加 `ns-x-events`）。
+- **接现有数据**（读取走 `useHomeResource`，默认条件的 discover 路径与ホーム相同 = 共用一份缓存）：`/api/events/discover`（条件：時期 / 場所 / テーマ / 形式 / 無料のみ，写回地址栏 `?period=&areas=&themes=&formats=&freeOnly=&q=`；`all` = 卡片（按日期）、`past` 前 3 张 = 「最近終わったイベント」、`pastTotal` 决定「開催済みをすべて見る」、`widen` = 条件を広げると、`community`（following）= フォロー中の主催、卡上事实 = `relevance`（想见的人类型 + 人数 / 知り合い / テーマが近い，不打分）、`registrationCount` = 参加 N 名、`organizerName`、`coverUrl`）· `/api/events/mine?range=upcoming`（主数字「件 参加予定」= upcomingCount、下一场 = 页头「次」+ 右列参加予定卡 + 手机「参加予定」区、卡上「参加予定」牌）· `/api/events/mine?range=past&limit=50`（「参加 N 回」、開催済み卡的「参加しました」）· `/api/events/search`（搜索框，limit 20；命中的活动在 discover 里有就用同一张卡，否则只有名称 / 日期 / 场所）· `/api/profile`（准备清单 自己紹介 / 求めていること 的完成度，未完成的行带「編集」→ `/app/profile?edit=card|tags`）· `/api/events/assessments/availability`（AI 读取关着时「評価」去旧評価页手动输入）· URL で評価 = 旧評価页同一 `eventsApi.create` + `pollAssessment`，读完进 `/app/events/assessments/<id>`（旧样式结果页）；次数用完写出上限文字（`eventAssessmentLimitText`）。
+- **缺（不显示，未编造）**：卡上「あなたの業界の人 N 人」「前回会った人 N 人」、開催済み卡的「会った人 N 人」（没有按活动算的业界人数 / 见过的人接口）；「早割あと N 日」牌（活动没有早割截止字段）；フォロー中の主催 的「申込受付中」（discover 行没有报名开放状态，只写「次回 12/6」）、关注了但没有下一场的主办方（community 只含有下一场的）、卡片右上「すべて見る」（没有「关注的主办方」列表页，真实数据时不画）；活动没封面时卡头只有日期块。要补需新只读接口，待用户定。
+- **决定（按成熟产品惯例，用户睡前授权「自己决定」）**：① 参加イベント / 評価 页签与手机「参加イベント ›」跳旧页面（11-30 起它们是二级页，NSW4 再换）；② 准备清单最后一行用 events-detail 稿的新句「席とおすすめ（開始 1 時間前に公開）」（与活动流程 11-29「开场前 1 小时公开」一致；一级稿的「当日の席（前日に決まります）」已过时，只留在演示数据里供门禁）；外部评估 / 私人活动不画清单（没有这几步）；③ 场所 下拉可多选、すべて = 不限（与旧 探す 和接口一致）；④ 没有报名的活动 → 电脑右列不画参加予定卡、页头不画「次」、0 回不画「参加 N 回」（同 events-detail「参加イベント · 空」的页头规则）；没有关注的主办方 → 电脑不画该卡，手机按画板 3 画说明 + 两行淡色示例；⑤ 搜索走 `/api/events/search`（discover 不支持关键词）；⑥ 「/」聚焦搜索框（设计稿 kbd）；⑦ 卡片单击直接进详情（events-detail「探す · カードにマウスを置く」：单击 = 详情；悬停概要卡归 NSW4）。
+- **门禁**（2026-11-30 run-04，--no-cache）：8/8 通过，raw 0.0003–0.0006，超阈 0，证据 `~/orbit-sprint-evidence/new-style/events/run-04/`。run-01 电脑两张不通过 = 主区少了设计稿的 `style="--rcol:340px"`（右列 360 → 340），NsShell `mainStyle` 补上即过。
+- **真实账号走查**（qa，本机 :3043，`ORBIT_NS=network,home,events`，イベント 不用示例数据）：1440 / 1024 / 834 / 390 浅深共 8 次均渲染、无页面报错、无接口 4xx/5xx、无横向溢出。交互实测：テーマ 弹层选「資金調達」→ 実時件数 → 应用后地址 `?themes=funding`、0 件出該当なし；場所 菜单 5 项；「/」聚焦搜索、输入「验收」出 2 张；`?period=past` 6 张終了卡；页签「参加イベント」→ 旧页面 + 旧壳；手机絞り込み面板选「今月」→ 应用后 `?period=this_month`、按钮带数字 1。
+- **删（切换后）**：`orbit-2026/events/DiscoverTab.tsx` 里只给 探す 用的界面部分、`discover.module.css`；`EventsScreen.tsx` / `events.module.css` 等 参加イベント / 評価 / 评估结果页还在用，等 NSW4 二级页切换时再删。`events-api.ts`、`events-model.ts`、`journey-api.ts` 保留（新页在用）。
+- **仍未做**：悬停概要卡、参加イベント / 評価 二级页、主办方页的新样式（NSW4）；切换（去开关）待用户看过 Preview。
+
 ### P2 以后（开工时按 P1 格式补全）
 | 页 | 路由 | 设计稿 | 现有界面（切换后删） |
 |---|---|---|---|
@@ -125,6 +136,7 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 仍未做：「表示 20 件」切换（只有 20）；連絡 / 招待コード 弹窗换新样式（NSW4）；人物ページ（P6）；286 人 / プランなし / 絞り込み 画板进门禁（演示数据只有 5 人一套）。
 
 ## 9. 进度
+- 2026-11-30 深夜：P3 イベント（探す）新风格页完成（门禁 8/8，raw 0.0003–0.0006，接真实数据，未切换、未提交），详见 §10 P3。
 - 2026-11-30 夜：P2 ホーム 新风格页完成（门禁 10/10，接真实数据，未切换、未提交），详见 §10 P2。
 - 2026-11-30 晚：标准主色改为インディゴ #4F5BD5（用户定，设计稿 6d09d4fe5）。产品画框带 `data-accent`（`NsRoot` 的 `accent`，默认 indigo；設定 › 言語と外観 的选择接入时从这里传）；重跑门禁 4/4 通过（run-03，设计侧与产品 Logo 取色同为 #4F5BD5）。
 - 2026-11-30：计划起草；NSW0 基建完成（sync-ns-kit 脚本 + kit 副本 / 字体 / 画框适配 / 外壳 / 门禁认 .m3 画框）；NSW1 人脈试点 4 张画板（电脑 5 人浅深、手机少量浅深，演示数据）**全部过门禁**：raw 0.0001 / 0.0001 / 0.0006 / 0.0006（门槛 0.02），证据 `~/orbit-sprint-evidence/new-style/network/run-02/`。

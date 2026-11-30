@@ -1,0 +1,111 @@
+{
+ "_note": "新风格 イベント（P3 · 探す）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-events，非生产）；?nsfx= 选画板（sheet 底部面板 / fresh 新用户）。画板序号见 --list。",
+ "defaults": {
+  "app-origin": "http://localhost:3043",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/app/(app)/app/orbit-2026/ui/**",
+  "repos/orbits/app/(app)/app/orbit-2026/tokens.css",
+  "repos/orbits/shared/design/tokens.json",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs"
+ ],
+ "views": [
+  {
+   "id": "W-NS-EV-01L",
+   "app": "/app/events",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "イベント · 探す · 浅色"
+  },
+  {
+   "id": "W-NS-EV-01D",
+   "app": "/app/events",
+   "design": "new-style/ja-web-desktop_2026-11-29/events-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "イベント · 探す · 深色（B+）"
+  },
+  {
+   "id": "W-NS-EV-M01L",
+   "app": "/app/events",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 1 · 探す · 浅色"
+  },
+  {
+   "id": "W-NS-EV-M01D",
+   "app": "/app/events",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 1 · 探す · 深色"
+  },
+  {
+   "id": "W-NS-EV-M02L",
+   "app": "/app/events?nsfx=sheet",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 2 · 絞り込み（底部面板） · 浅色；画板是一屏（844，不画胶囊）→ 只比视口",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-EV-M02D",
+   "app": "/app/events?nsfx=sheet",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 3,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 2 · 絞り込み（底部面板） · 深色；画板是一屏（844，不画胶囊）→ 只比视口",
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-EV-M03L",
+   "app": "/app/events?nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 3 · 新用户（参加 0） · 浅色"
+  },
+  {
+   "id": "W-NS-EV-M03D",
+   "app": "/app/events?nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 5,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 3 · 新用户（参加 0） · 深色"
+  }
+ ]
+}

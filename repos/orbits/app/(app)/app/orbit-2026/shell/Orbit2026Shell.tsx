@@ -56,8 +56,10 @@ export function Orbit2026Shell({ language, signedIn, currentBuildId, nsPages = [
   useEffect(() => { installWriteWatch(); }, []);
   // Signed in: one small change-cursor question replaces each list's own timer (orbit-change-watch).
   useEffect(() => { if (signedIn) installChangeWatch(); }, [signedIn]);
-  const returnTo = useSearchParams()?.get("returnTo") ?? null;
-  if (!shellAppliesTo(pathname, signedIn) || nsPageFor(pathname, nsPages)) return <>{children}</>;
+  const search = useSearchParams();
+  const returnTo = search?.get("returnTo") ?? null;
+  // 新风格页让开旧壳；同一路由里还没新设计的部分（如 /app/events?tab=going）仍用旧壳（ns-routes nsKeepsOld）。
+  if (!shellAppliesTo(pathname, signedIn) || nsPageFor(pathname, nsPages, search ? new URLSearchParams(search.toString()) : null)) return <>{children}</>;
   const focus = returnTo && onboardingImportFocus(pathname, returnTo) ? <OnboardingImportHeader returnTo={returnTo} /> : null;
   return (
     <ShellSlotsProvider>
