@@ -2,6 +2,8 @@
  * Owner: 乙 (R11a 人脈; list cards since sprint 0116). Used by: Web 人脈 (/app/contacts), App 人脈 (sync mirror), R10 home.
  * The R11a fields are optional and read tolerantly (contract rule 10); older deployments omit them.
  */
+import type { RelationshipTierGroup } from "./relationship-strength";
+
 export type ContactCardSourceChip = "meishi" | "linkedin" | "phone" | "manual" | "self" | "event";
 export type ContactCardMetKind = "event" | "referral" | "visit" | "other";
 /**
@@ -53,6 +55,11 @@ export interface ContactCardDTO {
    * （面談 meeting / 電話 call / イベント event / その他 other），都没有 = note。只在 GET /api/contacts/page（不进同步镜像）；未知值读作 note。
    */
   lastInteractionChannel?: ContactCardInteractionChannel | undefined;
+  /**
+   * 2026-11-30 关系强度档位（features/relationship-strength，规则 rs-2026-10-v1；= relationshipTierGroup：dormant 优先，否则 tier）。
+   * 列表页与 App 同步镜像都带；还没算出强度的人不带。未知值读作没有。
+   */
+  relationshipTierGroup?: RelationshipTierGroup | undefined;
   /** R11a: linked to an active plan goal. Only on GET /api/contacts/page (not in the sync mirror). */
   goalRelated?: boolean | undefined;
 }
@@ -83,6 +90,8 @@ export interface ContactCardSummaryDTO {
   addedThisMonth?: number | undefined;
   /** 2026-11-30 新风格手机人脈主卡「毎月の追加」：近 12 个东京月（含本月）每月新增人数，键 `YYYY-MM`，没有人的月份不出现。 */
   addedByMonth?: Record<string, number> | undefined;
+  /** 2026-11-30 人脈主卡 4 档人数（按全体人脈，与其他 facet 一样不随搜索 / 筛选 / 页签变）；没算出强度的人不计入。 */
+  tierGroupCounts?: { core: number; active: number; new: number; dormant: number } | undefined;
   /**
    * R11a: the 人脈 tabs. Like the other facets, counted over every contact (not narrowed by the query,
    * filters or tab): goal-related people, and people with an open follow-up (shared/compute/follow-up-task.ts).

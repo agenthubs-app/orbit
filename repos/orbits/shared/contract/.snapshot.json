@@ -5967,6 +5967,11 @@
           "kind": "text",
           "type": "ContactCardInteractionChannel | undefined"
         },
+        "relationshipTierGroup": {
+          "optional": true,
+          "kind": "text",
+          "type": "RelationshipTierGroup | undefined"
+        },
         "goalRelated": {
           "optional": true,
           "kind": "text",
@@ -6101,6 +6106,32 @@
           "kind": "object",
           "members": {
             "[string]": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            }
+          }
+        },
+        "tierGroupCounts": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "core": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "active": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "new": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "dormant": {
               "optional": false,
               "kind": "text",
               "type": "number"

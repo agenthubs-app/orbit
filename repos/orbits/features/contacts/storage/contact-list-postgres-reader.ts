@@ -111,7 +111,8 @@ function contactCardJsonSql(p: string, output: "cards" | "sync" = "cards"): stri
       'secondaryIndustryId', left(${p}.secondary_industry_id, 64),
       'metKind', ${p}.met_kind,
       'addedAt', ${p}.added_at_text,
-      'lastInteractionAt', ${p}.last_interaction_at_text${output === "cards" ? `,
+      'lastInteractionAt', ${p}.last_interaction_at_text,
+      'relationshipTierGroup', case when ${p}.tier_group in ('core', 'active', 'new', 'dormant') then ${p}.tier_group end${output === "cards" ? `,
       'lastInteractionChannel', ${p}.last_interaction_channel,
       'goalRelated', ${p}.goal_related` : ""}
     ))
@@ -193,6 +194,14 @@ function contactNetworkFactsSql(c: string): string {
     coalesce((interaction_lookup.facts -> (${c}.payload->>'id') ->> 'interacted')::boolean, false) as has_interaction,
     interaction_lookup.facts -> (${c}.payload->>'id') ->> 'last_at' as last_interaction_at_text,
     interaction_lookup.facts -> (${c}.payload->>'id') ->> 'channel' as last_interaction_channel,
+    -- 2026-11-30 关系强度档位（ContactCardDTO.relationshipTierGroup）：读已存的强度记录（同 contactTierFilterSql，主键查找），
+    -- dormant 优先，否则 tier（= relationshipTierGroup）；没有记录 = null（字段不出现）。
+    (select case when (strength.payload->>'dormant')::boolean then 'dormant' else strength.payload->>'tier' end
+      from orbit_records strength
+      where strength.workspace_id = $1 and strength.collection_name = 'relationship_strengths'
+        and strength.record_id = 'relationship-strength:' || $4 || ':' || ${c}.record_id
+        and strength.user_id = $4 and strength.lifecycle_state <> 'deleted'
+      limit 1) as tier_group,
     ${isoTextSql(`least(coalesce(${safeTimestampSql(`${c}.payload->>'createdAt'`)}, ${c}.created_at), ${safeTimestampSql(str("linkedinConnectedAt"))})`)} as added_at_text`;
 }
 
@@ -249,6 +258,8 @@ const NETWORK_SUMMARY_SQL = `(select jsonb_build_object(
     '1', count(*) filter (where n.eff = 1), '2', count(*) filter (where n.eff = 2), '3', count(*) filter (where n.eff = 3))
     from (select case when goal_related then 3 else density_base end as eff from contact_dto) n) as density_counts,
   (select count(*)::integer from contact_dto where added_this_month) as added_this_month,
+  (select jsonb_build_object('core', count(*) filter (where tier_group = 'core'), 'active', count(*) filter (where tier_group = 'active'),
+    'new', count(*) filter (where tier_group = 'new'), 'dormant', count(*) filter (where tier_group = 'dormant')) from contact_dto) as tier_group_counts,
   coalesce((select jsonb_object_agg(k, n) from (select to_char(added_at_text::timestamptz at time zone 'Asia/Tokyo', 'YYYY-MM') as k, count(*)::integer as n
     from contact_dto where added_at_text::timestamptz >= (($26::timestamptz at time zone 'Asia/Tokyo') - interval '11 months') at time zone 'Asia/Tokyo' group by 1) x), '{}'::jsonb) as added_by_month,
   (select count(*)::integer from contact_dto where goal_related) as tab_goal_related,
@@ -1509,7 +1520,7 @@ export function createPostgresContactCardReader(input: {
       return contactCardSummarySchema.parse({ total: Number(row.total), sources: row.sources,
         statuses: row.statuses, values: row.values, tags: row.tags, hasMoreTags: row.has_more_tags,
         asOf: new Date(now()).toISOString(),
-        densityCounts: row.density_counts, addedThisMonth: Number(row.added_this_month), addedByMonth: row.added_by_month,
+        densityCounts: row.density_counts, addedThisMonth: Number(row.added_this_month), addedByMonth: row.added_by_month, tierGroupCounts: row.tier_group_counts,
         tabCounts: { goalRelated: Number(row.tab_goal_related), needsFollowUp: Number(row.tab_needs_follow_up) },
         sourceChips: row.source_chips, industries: row.industries, regions: row.regions, metKinds: row.met_kinds });
     },
