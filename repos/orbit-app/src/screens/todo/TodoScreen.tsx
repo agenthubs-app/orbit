@@ -1,8 +1,8 @@
 import * as Crypto from "expo-crypto";
 import * as Clipboard from "expo-clipboard";
-import { type Href, useGlobalSearchParams, useRouter } from "expo-router";
+import { type Href, useRouter } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Linking, Platform, Pressable, RefreshControl, StyleSheet, View } from "react-native";
+import { Linking, Platform, RefreshControl, StyleSheet, View } from "react-native";
 
 import { taskPath } from "../../api/endpoints";
 import { useOrbitApiBaseUrl } from "../../api/ApiBaseUrlProvider";
@@ -23,7 +23,7 @@ import { localParts, shiftCalendarDate } from "../../time/date-time";
 import { taskDateReceiptMatches } from "../../view-models/task-dates";
 import { readTaskListItems } from "../../view-models/task-list-scope";
 import { PersonalScheduleDateTimePicker } from "../schedule/PersonalScheduleDateTimePicker";
-import { TasksScreen } from "../tasks/TasksScreen";
+import { openMainTab } from "../../components/shell-navigation";
 import { TodoSections } from "./TodoSections";
 import { TodoManualDraft, todoManualDraftForScope, todoManualMailto } from "./TodoManualDraft";
 import { TODO_SENT_ENCOUNTER_NOTE, todoHandoffTarget, todoHandoffRetryTarget, todoHandoffTaskReceipt, todoEncounterReceipt } from "./todo-handoff-request";
@@ -32,43 +32,19 @@ import { beginTodoHandoffConfirmation, clearTodoHandoff, markTodoHandoff, markTo
 import { laterTaskDatePatch, todoDecisionHref, todoFollowupHref, todoLifecycleResolvePath, todoLifecycleResolvedHref, todoNativeDecisionReceipt, todoNativeDecisionRequest, todoNativeSnoozeReceipt, todoNativeSnoozeRequest, todoSuggestionDecisionRequest, todoSuggestionDecisionReceipt, todoSuggestionSnoozeRequest, todoSuggestionSnoozeReceipt, todoTaskCompletionReceipt } from "./todo-actions";
 import { appendTodoSourcePage, todoAggregateHidden } from "./todo-page-model";
 import { useTodoPage } from "./useTodoPage";
-import { Icon } from "../../components/ui/Icon";
-import { UiText as Text } from "../../components/ui/Text";
-import { useOrbitTheme } from "../../design/theme";
 
 /**
- * UX-7: the To-do tab opens on the one Reminders-style list; suggestions (decisions and next moves
- * from Orbit and iOrbit) are one row above it that opens the suggestion page.
+ * The old To-do suggestions page (decisions and next moves with drafts, the 「送った？」 check, defer): since 2026-11-30 the
+ * Task tab is the NS To-do page (src/ns/pages/task); this page stays for 「下書きを開く」 and old addresses
+ * (/task?view=suggestions, ?entry=, ?section=decisions) until the task-detail design (NSA-2) replaces it.
  */
-export function TodoTaskSlot() {
-  const params = useGlobalSearchParams<{ view?: string | string[]; entry?: string | string[] }>();
+export function TodoSuggestionsPage({ entry }: { entry?: string | undefined }) {
   const router = useRouter();
   const { t } = useOrbitLocale();
-  const entry = Array.isArray(params.entry) ? params.entry[0] : params.entry;
-  const [view, setView] = useState<"list" | "suggestions">(() => entry ? "suggestions" : "list");
-  useEffect(() => { if (entry) setView("suggestions"); }, [entry]);
-  if (view === "suggestions") return <View style={slotStyles.list}>
-    <View style={slotStyles.back}><Button label={t("todo.backToTodo")} icon="left" onPress={() => { setView("list"); router.setParams({ view: "open", entry: undefined }); }} variant="ghost" /></View>
+  return <View style={slotStyles.list}>
+    <View style={slotStyles.back}><Button label={t("todo.backToTodo")} icon="left" onPress={() => openMainTab(router, "/task")} variant="ghost" /></View>
     <TodoScreen focusedEntryId={entry} hideFollowups />
   </View>;
-  return <TasksScreen listHeader={<TodoSuggestionsRow onOpen={() => setView("suggestions")} />} />;
-}
-
-function TodoSuggestionsRow({ onOpen }: { onOpen: () => void }) {
-  const { timeZone } = useOrbitTimeZone();
-  const locale = useOrbitLocale();
-  const { colors } = useOrbitTheme();
-  const date = localParts(new Date(), timeZone).date;
-  const { page } = useTodoPage(timeZone, date);
-  const count = page ? page.counts.decisions + page.counts.nextMoves : 0;
-  if (!page || count === 0) return null;
-  return <Pressable accessibilityRole="button" accessibilityLabel={locale.t("todo.suggestionsRow", { count })} onPress={onOpen}
-    style={({ pressed }) => [slotStyles.suggestions, { backgroundColor: colors.surface }, pressed && { opacity: 0.7 }]}>
-    <View style={[slotStyles.suggestionIcon, { backgroundColor: colors.accentSoft }]}><Icon name="sparkle" size={16} color={colors.accentText} /></View>
-    <Text style={[slotStyles.suggestionText, { color: colors.ink }]}>{locale.t("todo.suggestionsTitle")}</Text>
-    <Text style={[slotStyles.suggestionCount, { color: colors.ink3Text }]}>{page.countsCapped.decisions || page.countsCapped.nextMoves ? `${count}+` : count}</Text>
-    <Icon name="right" size={16} color={colors.ink3Text} />
-  </Pressable>;
 }
 
 /** The first To-do page is a read-only aggregate; actions still use their owning source. */
@@ -523,7 +499,4 @@ export function TodoScreen({ onShowTasks, focusedEntryId, hideFollowups = false 
   </AppScreen>;
 }
 
-const slotStyles = StyleSheet.create({ list: { flex: 1 }, back: { paddingHorizontal: 16, paddingTop: 8 }, allTasks: { paddingHorizontal: 16, paddingBottom: 20 },
-  suggestions: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingHorizontal: 14, borderRadius: 14 },
-  suggestionIcon: { width: 30, height: 30, borderRadius: 8, alignItems: "center", justifyContent: "center" },
-  suggestionText: { flex: 1, fontSize: 17 }, suggestionCount: { fontSize: 17 } });
+const slotStyles = StyleSheet.create({ list: { flex: 1 }, back: { paddingHorizontal: 16, paddingTop: 8 }, allTasks: { paddingHorizontal: 16, paddingBottom: 20 } });

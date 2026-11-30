@@ -7,7 +7,7 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Icon, type IconSize } from "../components/ui/Icon";
+import { Icon, type IconName, type IconSize } from "../components/ui/Icon";
 import { durations, useReducedMotion } from "../components/ui/motion";
 import { UiPortal, UiRouteContext } from "../components/ui/Portal";
 import { UiPressable } from "../components/ui/Pressable";
@@ -100,11 +100,12 @@ export function NsChoiceGroup({ label, children }: { label: string; children: Re
   );
 }
 
-/** .mw-chip：可点选项（32 高 / 12 字 / 8 圆角；选中 = 主色浅底 + 主色细边 + 600），可带计数。 */
-export function NsChip({ label, count, selected, onPress, testID }: { label: string; count?: number | undefined; selected: boolean; onPress: () => void; testID?: string }) {
-  const { s } = useStyles();
+/** .mw-chip：可点选项（32 高 / 12 字 / 8 圆角；选中 = 主色浅底 + 主色细边 + 600），可带计数；icon = 前置 14 图标（Task 追加面板「日付を選ぶ」）。 */
+export function NsChip({ label, count, selected, onPress, testID, icon }: { label: string; count?: number | undefined; selected: boolean; onPress: () => void; testID?: string; icon?: IconName | undefined }) {
+  const { s, c, dark } = useStyles();
   return (
     <UiPressable testID={testID} accessibilityRole="checkbox" accessibilityState={{ checked: selected }} accessibilityLabel={count === undefined ? label : `${label} ${count}`} onPress={onPress} style={[s.chip, selected && s.chipOn]}>
+      {icon ? <Icon name={icon} size={14 as IconSize} color={selected ? (dark ? c.acc : c.accInk) : c.ink2} /> : null}
       <NsText maxFontSizeMultiplier={1} style={[s.chipText, selected && s.chipTextOn]}>{label}</NsText>
       {count !== undefined ? <NsText maxFontSizeMultiplier={1} style={s.chipCount}>{count}</NsText> : null}
     </UiPressable>

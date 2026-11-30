@@ -269,6 +269,7 @@ const integratedFeatureRoutes = [
   "/showcase/ns/network",
   "/showcase/ns/home",
   "/showcase/ns/events",
+  "/showcase/ns/task",
   "/profile/tags",
   "/task"
 ] as const;

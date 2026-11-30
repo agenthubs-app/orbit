@@ -25,7 +25,8 @@ const themes = args.theme ? [args.theme] : ["light", "dark"];
 const out = resolve(args.out);
 const udid = args.udid;
 const bundle = "app.agenthubs.orbit";
-const designBase = args["design-base"] ?? "http://localhost:3320/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/";
+// 清单可写 designBase（如 Task 页用外壳 G 之前的设计稿副本）；--design-base 优先。
+const designBase = args["design-base"] ?? suite.designBase ?? "http://localhost:3320/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/";
 mkdirSync(out, { recursive: true });
 
 const sh = (cmd, a) => execFileSync(cmd, a, { encoding: "utf8" });

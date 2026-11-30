@@ -6,7 +6,7 @@ const [,, file, boardId, theme = "light", out = "board"] = process.argv; // шо╛ш
 const browser = await chromium.launch({ channel: "chrome" });
 const ctx = await browser.newContext({ viewport: { width: 1700, height: 1100 }, deviceScaleFactor: 3, locale: "ja-JP" });
 const page = await ctx.newPage();
-await page.goto(`http://localhost:3320/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/${file}`, { waitUntil: "load" });
+await page.goto(`${process.env.NS_DESIGN_BASE ?? "http://localhost:3320/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/"}${file}`, { waitUntil: "load" });
 await page.evaluate(() => document.fonts?.ready);
 await page.waitForTimeout(1500);
 const sel = `#${boardId} .m3.mw[data-theme=${theme}]`;

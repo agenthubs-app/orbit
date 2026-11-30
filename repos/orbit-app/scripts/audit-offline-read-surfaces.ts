@@ -28,12 +28,17 @@ const computedPathFamilies: Readonly<Record<string, readonly string[]>> = {
   'src/screens/tasks/TaskDetailScreen.tsx:90': ['/api/tasks/:id'],
   'src/screens/tasks/TaskDetailScreen.tsx:91': ['/api/reminders'],
   // R20 exact-task lifecycle resolver builds its actor-scoped path before transport.
-  'src/screens/todo/TodoScreen.tsx:319': ['/api/relationship-tasks/:id/resolve'],
+  'src/screens/todo/TodoScreen.tsx:295': ['/api/relationship-tasks/:id/resolve'],
   // R20 To-do decision builders validate source and action before this single transport call.
-  'src/screens/todo/TodoScreen.tsx:345': [
+  'src/screens/todo/TodoScreen.tsx:321': [
     '/api/agent/actions/:id/accept', '/api/agent/actions/:id/dismiss', '/api/agent/ledger/:id/transition',
     '/api/agent/plans/v2/pending/:id/accept', '/api/agent/plans/v2/pending/:id/dismiss',
     '/api/task-suggestions/:id/accept', '/api/task-suggestions/:id/dismiss', '/api/task-suggestions/:id/snooze',
+  ],
+  // NS Task（2026-11-30）：判断待ち 的主动作 = 同一组 To-do 决定写法（todo-actions 的 accept 请求）。
+  'src/ns/pages/task/NsTaskScreen.tsx:202': [
+    '/api/agent/actions/:id/accept', '/api/agent/actions/:id/dismiss', '/api/agent/plans/v2/pending/:id/accept',
+    '/api/agent/plans/v2/pending/:id/dismiss', '/api/task-suggestions/:id/accept', '/api/task-suggestions/:id/dismiss',
   ],
 };
 

@@ -144,15 +144,16 @@ export function NsAddTiles({ items }: { items: { kind: NsIllKind; label: string;
   );
 }
 
-/** .ib3：图标按钮（顶栏 36 无底；工具条 40 白底细边）。anchored = .anc（它打开的面板正开着：浅灰底）。 */
-export function NsIconButton({ icon, label, onPress, size = 36, filled = false, anchored = false, dot = false, count, testID }: {
-  icon: IconName; label: string; onPress: () => void; size?: 36 | 40; filled?: boolean; anchored?: boolean; dot?: boolean; count?: number; testID?: string;
+/** .ib3：图标按钮（顶栏 36 无底；工具条 40 白底细边）。anchored = .anc（它打开的面板正开着：浅灰底）；
+ *  active = .on（同「按钮开着」：主色浅底 + 主色细边 + 主色图标，Task 画板 3）。 */
+export function NsIconButton({ icon, label, onPress, size = 36, filled = false, anchored = false, active = false, dot = false, count, testID }: {
+  icon: IconName; label: string; onPress: () => void; size?: 36 | 40; filled?: boolean; anchored?: boolean; active?: boolean; dot?: boolean; count?: number; testID?: string;
 }) {
-  const { s, c } = useStyles();
+  const { s, c, dark } = useStyles();
   return (
     <UiPressable testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={4}
-      style={[s.iconBtn, { width: size, height: size }, filled && s.iconBtnFilled, anchored && { backgroundColor: c.well }]}>
-      <Icon name={icon} size={px(16)} color={c.ink2} />
+      style={[s.iconBtn, { width: size, height: size }, filled && s.iconBtnFilled, anchored && { backgroundColor: c.well }, active && s.iconBtnOn]}>
+      <Icon name={icon} size={px(16)} color={active ? (dark ? c.acc : c.accInk) : c.ink2} />
       {dot ? <View style={s.dot} /> : null}
       {count ? <View style={s.count}><NsText maxFontSizeMultiplier={1} style={s.countText}>{count}</NsText></View> : null}
     </UiPressable>
@@ -160,10 +161,12 @@ export function NsIconButton({ icon, label, onPress, size = 36, filled = false, 
 }
 
 /** .mw-tool：全宽搜索框（32 胶囊，在本页名单里搜）+ 「絞り込み」图标按钮（有条件时右上角带数字）。 */
-export function NsSearchToolbar({ placeholder, value, onChangeText, filterLabel, onFilter, filterCount, filterOpen = false }: {
+export function NsSearchToolbar({ placeholder, value, onChangeText, filterLabel, onFilter, filterCount, filterOpen = false, filterActive = false }: {
   placeholder: string; value: string; onChangeText: (text: string) => void; filterLabel: string; onFilter: () => void; filterCount?: number;
   /** 絞り込み 面板开着（按钮 .anc）。 */
   filterOpen?: boolean;
+  /** 絞り込み 面板开着、画板写成 .on（Task 画板 3）。 */
+  filterActive?: boolean;
 }) {
   const { s, c } = useStyles();
   return (
@@ -175,7 +178,7 @@ export function NsSearchToolbar({ placeholder, value, onChangeText, filterLabel,
           accessibilityLabel={placeholder} returnKeyType="search" clearButtonMode="while-editing" autoCorrect={false}
           maxFontSizeMultiplier={1} style={s.searchInput} />
       </View>
-      <NsIconButton testID="ns-filter" icon="sliders" label={filterLabel} onPress={onFilter} size={40} filled anchored={filterOpen} {...(filterCount ? { count: filterCount } : {})} />
+      <NsIconButton testID="ns-filter" icon="sliders" label={filterLabel} onPress={onFilter} size={40} filled anchored={filterOpen} active={filterActive} {...(filterCount ? { count: filterCount } : {})} />
     </View>
   );
 }
@@ -262,6 +265,7 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   tileText: { color: c.ink, fontSize: 12, lineHeight: 16, fontWeight: "600", textAlign: "center" },
   iconBtn: { borderRadius: 10, alignItems: "center", justifyContent: "center" },
   iconBtnFilled: { backgroundColor: c.iconBtnBg, ...(c.iconBtnRing ? { boxShadow: `inset 0 0 0 1px ${c.iconBtnRing}` } : {}) },
+  iconBtnOn: { backgroundColor: c.accSoft, boxShadow: `inset 0 0 0 1px ${c.acc}` },
   dot: { position: "absolute", left: 22, top: 7, width: 7, height: 7, borderRadius: 3.5, backgroundColor: c.acc, boxShadow: `0 0 0 2px ${c.pg}` },
   // .ib3 .n：18 高胶囊（左右 5、圆角 9），字 12/18 白（深色画板也是白字）。人脈 / イベント 画板实测。
   count: { position: "absolute", right: -4, top: -4, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 5, backgroundColor: c.acc, alignItems: "center", justifyContent: "center" },

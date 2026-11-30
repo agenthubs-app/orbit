@@ -3,20 +3,20 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
-test("Task keeps quick add and mounts the new To-do first page with the preserved task-list view", () => {
-  const source = readFileSync(join(import.meta.dirname, "../src/screens/task/TaskScreen.tsx"), "utf8");
-  assert.match(source, /<TaskQuickAdd ref=\{quickAdd\} onCreated=\{onCreated\} \/>/u);
-  assert.match(source, /<TodoTaskSlot key=\{revision\} \/>/u);
-  assert.doesNotMatch(source, /<TasksScreen key=\{revision\} \/>/u);
+test("the Task tab is the NS To-do page; old suggestion addresses and the old segments keep their old pages", () => {
+  const route = readFileSync(join(import.meta.dirname, "../app/task.tsx"), "utf8");
+  assert.match(route, /<NsTaskScreen key=\{scopeKey\} scopeKey=\{scopeKey\} \/>/u);
+  assert.match(route, /first\(params\.view\) === "suggestions" \|\| entry \|\| first\(params\.section\) === "decisions"\) return <TodoSuggestionsPage entry=\{entry\} \/>/u);
+  const task = readFileSync(join(import.meta.dirname, "../src/screens/task/TaskScreen.tsx"), "utf8");
+  assert.doesNotMatch(task, /import [^\n]*(TaskQuickAdd|TodoTaskSlot|TaskPlanDemoNotice)|<(TaskQuickAdd|TodoTaskSlot|TaskPlanDemoNotice)\b/u);
 });
 
-test("the To-do tab opens on the one task list with a suggestions row, and returning from suggestions keeps an explicit list URL", () => {
+test("the old suggestions page returns to the NS To-do page", () => {
   const source = readFileSync(join(import.meta.dirname, "../src/screens/todo/TodoScreen.tsx"), "utf8");
-  assert.match(source, /return <TasksScreen listHeader=\{<TodoSuggestionsRow onOpen=\{\(\) => setView\("suggestions"\)\} \/>\} \/>;/u);
-  assert.match(source, /setView\("list"\); router\.setParams\(\{ view: "open", entry: undefined \}\);/u);
-  assert.match(source, /useState<"list" \| "suggestions">\(\(\) => entry \? "suggestions" : "list"\)/u);
+  assert.match(source, /export function TodoSuggestionsPage\(/u);
+  assert.match(source, /onPress=\{\(\) => openMainTab\(router, "\/task"\)\}/u);
+  assert.match(source, /<TodoScreen focusedEntryId=\{entry\} hideFollowups \/>/u);
   assert.doesNotMatch(source, /onShowTasks=\{/u);
-  assert.doesNotMatch(source, /setView\("tasks"\)/u);
 });
 
 test("Task mounts the unified calendar in its frozen calendar slot", () => {

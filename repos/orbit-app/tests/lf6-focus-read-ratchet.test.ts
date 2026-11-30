@@ -11,7 +11,6 @@ const ALLOWED: Readonly<Record<string, string>> = {
   "src/screens/guide/StartGuideScreen.tsx": "onboarding only (a new account, a few visits)",
   "src/screens/home/use-home-widget-snapshot.ts": "throttled to WIDGET_REFRESH_INTERVAL_MS (LF1), WidgetKit builds only",
   "src/screens/plan/PlanSegment.tsx": "reads through page copies with PLAN_COPY_FRESH_MS (LF9)",
-  "src/screens/task/TaskScreen.tsx": "the demo decision reads through its page copy with PLAN_COPY_FRESH_MS (LF9)",
 };
 
 const root = join(import.meta.dirname, "..");

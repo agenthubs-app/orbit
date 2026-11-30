@@ -13,8 +13,8 @@
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 12 |
 | 只能在线 | 61 |
-| 不读账号数据（布局、跳转、本机设置） | 43 |
-| 合计（路由文件） | 144 |
+| 不读账号数据（布局、跳转、本机设置） | 44 |
+| 合计（路由文件） | 145 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -51,7 +51,7 @@
 | `/notes/:id/edit` | 编辑笔记 | 0108 | 域 notes | 表单显示本机内容；保存需要联网 |
 | `/notes/new` | 新建笔记 | 0108 | 域 notes（草稿存本机） | 可以写草稿；保存需要联网 |
 | `/home` | 首页（2026-11-30 NS 新风格 home-mobile.html：问候 · 会場モード / はじめの 2 ステップ横条 · 人脈 / 参加イベント小数字 · 今日やること · 活动横滑 · iOrbit 提醒卡 · 紹介カード · 人脈を増やす） | 0131 | 人脈读域 contacts（共用目录规则算总数、本月新增、12 个月新增）；iOrbit 提醒卡读域 inbox-notifications（共用 buildSecretaryPreview）；今日やること读页面副本 todo-page；紹介カード与问候里的名字读页面副本 self-profile；はじめの 2 ステップ读页面副本 home-guide-progress（新鲜期内不重读）+ 在线读 /api/guide/state；参加イベント / 会場モード读 /api/events/mine，活动横滑读 /api/events/discover（快照缓存）；浏览器无本机库时人脈 / 提醒卡退回在线读 | 本机域与页面副本照常显示，在线读的块显示上次快照或不画；× 关引导要联网 |
-| `/task` | Task：カレンダー / To-do / プラン / メモ 四段（R05）；日历段 = 原日程页，To-do 段 = 添加框 + 原待办页，プラン段 = 目標入力、プラン概要或以前のプラン卡（R23 / R24 / R25），メモ段 = 原笔记页 | R05 | 日历段读域 registered-events、tasks、personal-schedule（0115），约谈读页面副本 calendar-meetings、3 分钟内不重读，Google 日历按显示的范围读、同一范围内换日子不重读（LF10）；To-do 段读域 tasks、页面副本 todo-page（R20a 首屏）以及旧 relationship-tasks、task-suggestions（0131，旧屏退役前）；メモ段读域 notes（0108）；プラン段经页面副本读 /api/agent/plans/v2/summary、/api/agent/plans/intakes（与首页、iOrbit 共用 home-plan-summary、plan-intakes）、/api/agent/plans/v2/:planId（plan-overview）、/api/agent/plans/legacy（plan-legacy）与示例状态 /api/tasks/demo-status（task-demo-status），3 分钟内不重读（LF9）；/api/agent/plans/v2/quota（R25）在线 | 日历、To-do、メモ三段照常可读；To-do 显示上次副本和「截至」，跨本地零点整块标「以前の情報」；普通跟进任务可离线完成/延期入队，lifecycle 禁止；プラン段显示上次的副本和「截至」（没打开过的计划详情用概要卡代替，LF9）；没有副本时显示「オフラインでは見られません」 |
+| `/task` | Task：To-do = NS 新风格一级页（2026-11-30，task-mobile.html；本机任务镜像 + todo-page 副本，?view=suggestions / entry= 仍进旧提案页）；カレンダー / プラン / メモ 三段仍为旧容器（/task?seg=…，R05）；日历段 = 原日程页，プラン段 = 目標入力、プラン概要或以前のプラン卡（R23 / R24 / R25），メモ段 = 原笔记页 | R05 | 日历段读域 registered-events、tasks、personal-schedule（0115），约谈读页面副本 calendar-meetings、3 分钟内不重读，Google 日历按显示的范围读、同一范围内换日子不重读（LF10）；To-do 段读域 tasks、页面副本 todo-page（R20a 首屏）以及旧 relationship-tasks、task-suggestions（0131，旧屏退役前）；メモ段读域 notes（0108）；プラン段经页面副本读 /api/agent/plans/v2/summary、/api/agent/plans/intakes（与首页、iOrbit 共用 home-plan-summary、plan-intakes）、/api/agent/plans/v2/:planId（plan-overview）、/api/agent/plans/legacy（plan-legacy）3 分钟内不重读（LF9）；/api/agent/plans/v2/quota（R25）在线 | 日历、To-do、メモ三段照常可读；To-do 显示上次副本和「截至」，跨本地零点整块标「以前の情報」；普通跟进任务可离线完成/延期入队，lifecycle 禁止；プラン段显示上次的副本和「截至」（没打开过的计划详情用概要卡代替，LF9）；没有副本时显示「オフラインでは見られません」 |
 | `/tasks/:id` | 待办详情 | 0131 | 域 tasks 的这一行；活动记录和提醒读网络 | 「截至」；待办内容来自本机；活动记录、提醒和所有修改需要联网 |
 | `/tasks/relationship/:id` | 关系待办详情（关系下一步） | 0131 | 页面副本 relationship-lifecycle（/api/connections/:id/lifecycle，按关系保存最近打开的 20 个） | 「截至」；打开过的关系显示本机副本；确认下一步需要联网；没打开过的显示「需要联网」 |
 | `/profile` | マイページ（R18a） | 0131 | 页面副本 self-profile（/api/profile）；LF8：收件箱未读数读本机（与首页铃铛同一个数），参加数用活动页「参加予定」的页面副本 events-mine，主办摘要是页面副本 host-summary（10 分钟内不重读） | 「截至」；三行显示上次的数，不再消失；编辑、上传名片或简历、建议需要联网 |
@@ -143,6 +143,7 @@
 | `/showcase/ns/network` | NS 人脈 像素门禁页（开发包和 TestFlight，network-mobile.html 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/events` | NS イベント 像素门禁页（开发包和 TestFlight，events-mobile.html 示例数据） | 无（示例数据打包在 App 里；封面图读 Pexels 网图） | 照常显示（封面图需联网） |
 | `/showcase/ns/home` | NS ホーム 像素门禁页（开发包和 TestFlight，home-mobile.html 示例数据） | 无（示例数据打包在 App 里；封面图读 Pexels 网图） | 照常显示（封面图需联网） |
+| `/showcase/ns/task` | NS Task 像素门禁页（开发包和 TestFlight，task-mobile.html 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `(浏览器外壳)` | 浏览器版 HTML 外壳 | 无 | 照常加载 |
 | `/` | 入口跳转 | 无 | 跳到首页或登录页 |
 | `/help` | 公开帮助与本地 FAQ（R18b） | 本地静态 FAQ；支持邮箱未配置 | 帮助、搜索与法务入口照常可用 |
@@ -319,6 +320,7 @@
 | `app/showcase/ns/events.tsx` | `/showcase/ns/events` | device-only |
 | `app/showcase/ns/home.tsx` | `/showcase/ns/home` | device-only |
 | `app/showcase/ns/network.tsx` | `/showcase/ns/network` | device-only |
+| `app/showcase/ns/task.tsx` | `/showcase/ns/task` | device-only |
 | `app/start.tsx` | `/start` | online-only |
 | `app/task.tsx` | `/task` | local-first (R05) |
 | `app/tasks.tsx` | `/tasks` | device-only |

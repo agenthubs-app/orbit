@@ -1,0 +1,230 @@
+{
+ "_note": "NS Task（task-mobile.html，外壳 G 改版 b3f3385b6 之前的版本：designBase 指向 git archive b3f3385b6^ 导出的副本，本机 python http.server :3321 提供）。App 状态栏 47 比画板 44 多 3：页面区 app = design + 3；滚动后 App 固定顶栏到 y 149，比较区从 150 起，design = 147 + 滚动量。标签栏：画板 1/3/4/5 y 1592、画板 2 y 837，App 844 − 42 − 62 = 740。底部面板贴屏幕底：画板 3 高 469 → 375、画板 4 高 383 → 461。画板 5 Toast：画板 1534（标签栏上 14），App 标签栏上 14 = 682；滚到 855 让 Toast 背后的内容与画板同位。开发包从 Metro 拉 11 MB 字体，等 20 s。",
+ "designBase": "http://localhost:3321/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/",
+ "attribution": "task-attribution.json",
+ "views": [
+  {
+   "id": "task-use",
+   "design": "task-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/task?board=1",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "task-use-mid",
+   "design": "task-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/task?board=1&y=430",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      577,
+      587
+     ],
+     "app": [
+      150,
+      587
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "task-use-end",
+   "design": "task-mobile.html",
+   "board": "b1",
+   "path": "/showcase/ns/task?board=1&y=850",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      997,
+      587
+     ],
+     "app": [
+      150,
+      587
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      1592,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "task-fresh",
+   "design": "task-mobile.html",
+   "board": "b2",
+   "path": "/showcase/ns/task?board=2",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "task-fresh-end",
+   "design": "task-mobile.html",
+   "board": "b2",
+   "path": "/showcase/ns/task?board=2&y=100",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      247,
+      587
+     ],
+     "app": [
+      150,
+      587
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      837,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "task-filter",
+   "design": "task-mobile.html",
+   "board": "b3",
+   "path": "/showcase/ns/task?board=3&y=500",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      647,
+      225
+     ],
+     "app": [
+      150,
+      225
+     ]
+    },
+    {
+     "name": "sheet",
+     "design": [
+      1199,
+      469
+     ],
+     "app": [
+      375,
+      469
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "task-add",
+   "design": "task-mobile.html",
+   "board": "b4",
+   "path": "/showcase/ns/task?board=4",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      414
+     ],
+     "app": [
+      47,
+      414
+     ]
+    },
+    {
+     "name": "sheet",
+     "design": [
+      1285,
+      383
+     ],
+     "app": [
+      461,
+      383
+     ]
+    }
+   ],
+   "designSnap": true
+  },
+  {
+   "id": "task-done",
+   "design": "task-mobile.html",
+   "board": "b5",
+   "path": "/showcase/ns/task?board=5&y=855",
+   "wait": 20000,
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      1002,
+      530
+     ],
+     "app": [
+      150,
+      530
+     ]
+    },
+    {
+     "name": "toast",
+     "design": [
+      1534,
+      44
+     ],
+     "app": [
+      682,
+      44
+     ]
+    }
+   ],
+   "designSnap": true
+  }
+ ]
+}
