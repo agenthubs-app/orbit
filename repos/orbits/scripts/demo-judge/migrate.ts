@@ -1,3 +1,4 @@
+// @ts-nocheck — demo seed script run with tsx; excluded from the app build type check.
 import { Client } from 'pg';
 import { assertDemoDatabase } from './fixture';
 assertDemoDatabase(process.env.ORBIT_EVENT_DATABASE_URL ?? '');

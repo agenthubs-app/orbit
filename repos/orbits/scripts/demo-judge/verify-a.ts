@@ -1,3 +1,4 @@
+// @ts-nocheck — demo seed script run with tsx; excluded from the app build type check.
 import assert from "node:assert/strict";
 import { Client } from "pg";
 import { readFile } from "node:fs/promises";

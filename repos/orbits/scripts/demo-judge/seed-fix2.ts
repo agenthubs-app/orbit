@@ -1,3 +1,4 @@
+// @ts-nocheck — demo seed script run with tsx; excluded from the app build type check.
 /** Repair the existing local judge data after seed-a / seed-b. No external services. */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";

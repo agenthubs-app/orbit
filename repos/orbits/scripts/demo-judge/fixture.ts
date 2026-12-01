@@ -1,3 +1,4 @@
+// @ts-nocheck — demo seed script run with tsx; excluded from the app build type check.
 /** Fictional judge-demo fixtures. COMMON.md is the scope authority. */
 export const DEMO_DB_NAME = "orbit_demo_judge_20261202";
 export const DEMO_PASSWORD_ENV = "ORBIT_DEMO_JUDGE_PASSWORD";

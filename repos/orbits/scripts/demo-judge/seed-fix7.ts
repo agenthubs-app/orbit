@@ -1,3 +1,4 @@
+// @ts-nocheck — demo seed script run with tsx; excluded from the app build type check.
 /** Add upcoming public events to the local judge database without AI generation. */
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";

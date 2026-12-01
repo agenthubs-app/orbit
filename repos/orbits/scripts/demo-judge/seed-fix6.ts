@@ -1,3 +1,4 @@
+// @ts-nocheck — demo seed script run with tsx; excluded from the app build type check.
 /** Local judge demo publication repair. Run through run.mjs fix6. */
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";

@@ -1,3 +1,4 @@
+// @ts-nocheck — demo seed script run with tsx; excluded from the app build type check.
 /** Confirm three accepted relationships, then run only the contact insight maintenance task. */
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";

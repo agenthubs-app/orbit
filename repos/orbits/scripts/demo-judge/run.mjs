@@ -31,8 +31,8 @@ if (mode === 'fix4') {
   env.ORBIT_CONTACT_INSIGHT_GENERATOR = 'deepseek';
   env.ORBIT_DEMO_JUDGE_DEEPSEEK_ONLY = '1';
 }
-const entry = { migrate: 'scripts/demo-judge/migrate.ts', seed: 'scripts/demo-judge/seed-a.ts', fix: 'scripts/demo-judge/seed-a-fix.ts', fix2: 'scripts/demo-judge/seed-fix2.ts', fix3: 'scripts/demo-judge/seed-fix3.ts', fix4: 'scripts/demo-judge/seed-fix4.ts', fix5: 'scripts/demo-judge/seed-fix5.ts', fix6: 'scripts/demo-judge/seed-fix6.ts', fix7: 'scripts/demo-judge/seed-fix7.ts', verify7: 'scripts/demo-judge/verify-fix7.ts', verify: 'scripts/demo-judge/verify-a.ts', verify2: 'scripts/demo-judge/verify-fix2.ts', verify3: 'scripts/demo-judge/verify-fix3.ts', smoke: 'scripts/demo-judge/smoke-a.ts' }[mode];
-if (!entry && mode !== 'server') throw Error('Use migrate|seed|fix|fix2|fix3|fix4|fix5|fix6|fix7|verify|verify2|verify3|verify7|smoke|server');
+const entry = { migrate: 'scripts/demo-judge/migrate.ts', seed: 'scripts/demo-judge/seed-a.ts', fix: 'scripts/demo-judge/seed-a-fix.ts', fix2: 'scripts/demo-judge/seed-fix2.ts', fix3: 'scripts/demo-judge/seed-fix3.ts', fix4: 'scripts/demo-judge/seed-fix4.ts', fix5: 'scripts/demo-judge/seed-fix5.ts', fix6: 'scripts/demo-judge/seed-fix6.ts', fix7: 'scripts/demo-judge/seed-fix7.ts', fix8: 'scripts/demo-judge/seed-fix8.ts', verify7: 'scripts/demo-judge/verify-fix7.ts', verify: 'scripts/demo-judge/verify-a.ts', verify2: 'scripts/demo-judge/verify-fix2.ts', verify3: 'scripts/demo-judge/verify-fix3.ts', smoke: 'scripts/demo-judge/smoke-a.ts' }[mode];
+if (!entry && mode !== 'server') throw Error('Use migrate|seed|fix|fix2|fix3|fix4|fix5|fix6|fix7|fix8|verify|verify2|verify3|verify7|smoke|server');
 const args = mode === 'server' ? ['node_modules/next/dist/bin/next','dev','--webpack','--hostname','127.0.0.1'] : ['--import','tsx',entry,...process.argv.slice(3)];
 const child = spawn(process.execPath, args, { env, stdio: 'inherit' });
 for (const signal of ['SIGINT','SIGTERM']) process.on(signal, () => child.kill(signal));

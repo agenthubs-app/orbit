@@ -1,3 +1,4 @@
+// @ts-nocheck — demo seed script run with tsx; excluded from the app build type check.
 /** FIX5: local-only contact correction and model-free candidate prefilter check. */
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";

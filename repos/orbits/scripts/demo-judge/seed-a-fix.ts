@@ -1,3 +1,4 @@
+// @ts-nocheck — demo seed script run with tsx; excluded from the app build type check.
 /** Repair only the local judge demo's onboarding and email verification data. */
 import assert from "node:assert/strict";
 import { Client } from "pg";

@@ -1,3 +1,4 @@
+// @ts-nocheck — demo seed script run with tsx; excluded from the app build type check.
 /** Synthetic, local-only judge demo seed. Run through run.mjs seed. */
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";

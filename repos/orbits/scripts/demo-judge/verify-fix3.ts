@@ -1,3 +1,4 @@
+// @ts-nocheck — demo seed script run with tsx; excluded from the app build type check.
 /** Read-only verification of the local FIX3 dataset; never invokes a model. */
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";

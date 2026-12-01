@@ -1,3 +1,4 @@
+// @ts-nocheck — demo seed script run with tsx; excluded from the app build type check.
 // 原文来自交接文档 §6、§7；虚构演示数据，日语原样保留。
 export const DATA_B = {
   "relationships": [
