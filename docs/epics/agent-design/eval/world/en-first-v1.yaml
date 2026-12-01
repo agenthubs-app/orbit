@@ -303,7 +303,7 @@ anchors:
       questions: [What is your allocation to emerging managers?, When does your committee meet?, Who else should we talk to?]
       why: Talking to these people tells you which LPs to prioritise.
       personTypes:
-        - { key: family_office, label: Family office LP, emoji: "🏛️", role: A family office that backs emerging venture managers, allocation: 35, target: 6 }
+        - { key: family_office, label: Family office LP, emoji: "🏛️", role: A family office that backs emerging venture managers, allocation: 35, target: 5 }
         - { key: fund_of_funds, label: Fund of funds, emoji: "🧺", role: A fund of funds with an Asia allocation, allocation: 25, target: 3 }
         - { key: anchor, label: Anchor LP, emoji: "⚓", role: An institution that could commit $20M or more, allocation: 20, target: 1 }
         - { key: placement, label: Placement adviser, emoji: "🧭", role: An adviser who knows LPs in Europe, allocation: 5, target: 1 }

@@ -9,6 +9,7 @@ import { test } from "node:test";
 import { generateBulkWorld, verifyWorldFacts, worldRecords } from "./lib/bulk-generator";
 import { checkAreaFiles, createCheckerContext } from "./lib/case-checker";
 import type { AreaFile } from "./lib/cases";
+import { validateAllocations } from "../../shared/compute/plan-allocation";
 import { personaStats } from "./lib/persona-generator";
 import { WORLD_FOR_ACCOUNT } from "./lib/vocabulary";
 import { listWorldNames, loadWorld, PERSONA_WORLDS } from "./lib/world";
@@ -37,6 +38,13 @@ for (const name of PERSONA_WORLDS) {
     const stats = personaStats(world, worldRecords(world));
     for (const kind of ["contact", "memo", "todo", "followup", "schedule", "platform_event", "my_event", "attendance", "memory", "rule", "conversation", "profile", "notification_setting", "relationship_tier", "inbox_item", "plan", "card_scan", "quota"]) {
       assert.ok((stats.byKind[kind] ?? 0) > 0, `${kind} is empty`);
+    }
+    // A plan's allocation must pass the plan service's own check (5-point steps, total 100, people per type in range).
+    for (const plan of worldRecords(world).filter((record) => record.kind === "plan")) {
+      const types = plan.data.personTypes as { key: string; allocation: number; target: number }[];
+      const event = plan.data.event as { allocation: number; target: number };
+      const slots = [...types.map((type, index) => ({ allocation: type.allocation, earnedBase: 0, key: type.key, metCount: 0, skipped: false, targetCount: type.target, templateIndex: index })), { allocation: event.allocation, earnedBase: 0, isEvent: true, key: "event", metCount: 0, skipped: false, targetCount: event.target, templateIndex: types.length }];
+      assert.equal(validateAllocations(slots as never).ok, true, `${plan.id}: ${JSON.stringify(validateAllocations(slots as never))}`);
     }
     // Account B has look-alike records for the isolation checks.
     assert.ok(worldRecords(world).some((record) => record.account === "B" && record.kind === "contact"));

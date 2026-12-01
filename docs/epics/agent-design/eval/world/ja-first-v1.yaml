@@ -301,13 +301,13 @@ anchors:
       questions: [会議室は足りていますか？, 予算はいつ決まりますか？, ほかに同じ悩みの会社はありますか？]
       why: このタイプの方と話すと、次に誰に会うべきかが分かります。
       personTypes:
-        - { key: facility_head, label: 総務部長, emoji: "🏢", role: 会議室とオフィスの決裁を持つ総務部長, allocation: 35, target: 6 }
+        - { key: facility_head, label: 総務部長, emoji: "🏢", role: 会議室とオフィスの決裁を持つ総務部長, allocation: 35, target: 5 }
         - { key: it_lead, label: 情報システム責任者, emoji: "💻", role: センサー導入の技術判断をする情シス, allocation: 20, target: 3 }
         - { key: partner, label: 代理店, emoji: "🤝", role: 紹介をくれる販売代理店, allocation: 15, target: 2 }
         - { key: property, label: 不動産管理会社, emoji: "🏙️", role: テナントに紹介できるビル管理会社, allocation: 15, target: 2 }
       event: { allocation: 15, target: 3 }
       steps:
-        - { key: step-1, title: 決裁者と話す, done: 総務部長 6 名と話す, types: [facility_head, it_lead] }
+        - { key: step-1, title: 決裁者と話す, done: 総務部長 5 名と話す, types: [facility_head, it_lead] }
         - { key: step-2, title: 紹介の経路を作る, done: 代理店と不動産管理会社から紹介を 2 件, types: [partner, property] }
       talked:
         - { type: facility_head, contact: JC01 }
