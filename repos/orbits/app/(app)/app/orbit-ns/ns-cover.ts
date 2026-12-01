@@ -52,3 +52,11 @@ export function nsCoverStyle(cover: string | null | undefined, seed: string, opt
     backgroundSize: "cover",
   };
 }
+
+/** `<img>` 缩略图沿用原尺寸 / object-fit；透明占位让同一默认封面背景可见，已有图片保持原样。 */
+export function nsCoverImageProps(cover: string | null | undefined, seed: string) {
+  return {
+    src: cover || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'/%3E",
+    style: cover ? undefined : nsCoverStyle(null, seed, { withIcon: false }),
+  };
+}

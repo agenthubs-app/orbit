@@ -250,7 +250,7 @@ export function NsEventDetailScreen({ vm, status, actions, overlay: initialOverl
     <div className="ovl ns-fixed" onClick={(e) => { if (e.target === e.currentTarget && !actions.cancelBusy) setOverlay(null); }}>
       <div className="mdl s" role="dialog" aria-modal="true" aria-label={t(DX.cTitle)}>
         <div className="mh"><div className="t"><b>{t(DX.cTitle)}</b><span>{t(DX.cSub)}</span></div><span className="ib3 xs" aria-label={t(DX.cKeepGoing)} {...go(() => setOverlay(null), actions.cancelBusy)}><I n="x" /></span></div>
-        <div className="mb"><ObE cv={vm.cover} t={vm.title} s={vm.cancel.sub} />{vm.cancel.fee ? <Rel icon="wallet" main={t(DX.cFee, { fee: vm.cancel.fee.toLocaleString("en-US") })} /> : null}<Rel icon="check" main={t(DX.cKeep, { n: vm.cancel.wanted })} /></div>
+        <div className="mb"><ObE cv={vm.cover} eventId={vm.eventId} t={vm.title} s={vm.cancel.sub} />{vm.cancel.fee ? <Rel icon="wallet" main={t(DX.cFee, { fee: vm.cancel.fee.toLocaleString("en-US") })} /> : null}<Rel icon="check" main={t(DX.cKeep, { n: vm.cancel.wanted })} /></div>
         <div className="mf"><span className="sp" /><span className="btn3" {...go(() => setOverlay(null), actions.cancelBusy)}>{t(DX.cKeepGoing)}</span><span className="btn3 p dng" style={off(actions.cancelBusy)} {...go(doCancel, actions.cancelBusy)}>{t(DX.cDo)}</span></div>
       </div>
     </div>

@@ -16,6 +16,7 @@ import { Av } from "../../ns-avatar";
 import { I, useNsText, type NsMsg, type NsTextFn } from "../../ns-ui";
 import { NsToast, go, nsCopy, useEscape, useMobile, type NsLayers } from "../../overlays/ns-overlay";
 import { Back, Ch, EV_ROOT, NavM, ObE, Ph, Pr, See } from "../detail/ev-parts";
+import { nsCoverStyle } from "../../ns-cover";
 import { TextBox } from "../going/NsGoingScreen";
 import { NsLoading, NsMissing } from "../prep/state-parts";
 import { AX } from "./after-copy";
@@ -132,7 +133,7 @@ function AfterView({ vm, design = false, onToggle, onConfirm, busy = false, toas
       {vm.voice ? <div className="ev2-rel"><i className=""><I n="mic" /></i><div><p>{t(AX.voice)}</p><span>{t(AX.voiceSub)}</span></div><span className="btn3 xs">{t(AX.recBtn)}</span></div> : null}
       <p className="ev2-note" /></div>
   );
-  const eventD = <div className="card"><Ch title={t(AX.event)} right={<See label={t(AX.detail)} href={back} />} /><ObE cv={vm.event.cover} t={vm.event.title} s={t(vm.event.sub)} /></div>;
+  const eventD = <div className="card"><Ch title={t(AX.event)} right={<See label={t(AX.detail)} href={back} />} /><ObE cv={vm.event.cover} eventId={vm.eventId} t={vm.event.title} s={t(vm.event.sub)} /></div>;
   const sampleRows = vm.layout === "empty" && vm.steps.length ? <><div className="ev4-smph"><span className="ptag plain">{t(AX.sample)}</span>{t(AX.sampleSub)}</div><div className="ev2-ns ev4-smp">{head}{vm.steps.map(rowD)}</div></> : null;
   const emptyD = (
     <div className="card ev2-empty s"><div className="none2"><I n="users" /><b>{t(AX.emptyTitle)}</b><span>{t(AX.emptySub)}</span><Link className="btn3 p" href={`${back}/people`}>{t(AX.pick)}</Link></div>{sampleRows}</div>
@@ -189,7 +190,7 @@ function AfterView({ vm, design = false, onToggle, onConfirm, busy = false, toas
         {vm.voice ? <div className="mw-li nr"><span className="mw-ic acc"><I n="mic" /></span><div className="m"><b>{t(AX.voice)}</b><span>{t(AX.voiceSub)}</span></div><span className="btn3 xs">{t(AX.recBtn)}</span></div> : null}
       </>}</div></div></div>
   );
-  const eventM = <div className="card mw-list"><Ch title={t(AX.event)} right={<See label={t(AX.detail)} href={back} />} /><div className="mw-obj"><span className="mw-th" style={vm.event.cover ? { backgroundImage: `url('${vm.event.cover}')` } : undefined} /><div className="m"><b>{vm.event.title}</b><span>{t(vm.event.sub)}</span></div></div></div>;
+  const eventM = <div className="card mw-list"><Ch title={t(AX.event)} right={<See label={t(AX.detail)} href={back} />} /><div className="mw-obj"><span className="mw-th" style={nsCoverStyle(vm.event.cover, vm.eventId, { withIcon: false })} /><div className="m"><b>{vm.event.title}</b><span>{t(vm.event.sub)}</span></div></div></div>;
   const emptyM = (
     <div className="card mw-list"><div className="mw-empty"><span className="mw-ic"><I n="users" /></span><b>{t(AX.emptyTitle)}</b><span>{t(AX.emptySub)}</span><Link className="btnP" href={`${back}/people`}>{t(AX.pick)}</Link></div>
       {vm.steps.length ? <><div className="mw-smph"><span className="ptag plain">{t(AX.sample)}</span><span>{t(AX.sampleSub)}</span></div><div className="mw-smp">{vm.steps.map(rowM)}</div></> : null}</div>

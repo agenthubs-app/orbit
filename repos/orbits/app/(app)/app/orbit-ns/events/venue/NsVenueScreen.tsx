@@ -13,6 +13,7 @@ import { createPortal } from "react-dom";
 import type { OrbitLanguage } from "../../../../../../shared/contract/language";
 import { useOrbitLanguage } from "../../../orbit-language-context";
 import { journeyTranslator } from "../../../orbit-2026/events/DiscoverTab";
+import { nsCoverImageProps, nsCoverStyle } from "../../ns-cover";
 import { VenueRecordView } from "../../../orbit-2026/events/VenueRecord";
 import { Orbit2026Scope, ToastProvider } from "../../../orbit-2026/ui";
 import { NsShell } from "../../NsShell";
@@ -160,7 +161,7 @@ function desktopView(vm: NsVenueVM, t: T, tab: number, setTab: (n: number) => vo
   const flow = vm.flow;
   const liveCard = lv ? (
     <div className="card ev2v-live">
-      <div className="ev2v-top">{lv.cover ? <img src={lv.cover} alt="" /> : null}<div className="m"><b>{vm.title}</b>{lv.place ? <span>{t(lv.place)}</span> : null}</div><span className="sp" />
+      <div className="ev2v-top"><img {...nsCoverImageProps(lv.cover, vm.eventId)} alt="" /><div className="m"><b>{vm.title}</b>{lv.place ? <span>{t(lv.place)}</span> : null}</div><span className="sp" />
         {lv.added !== null ? <div className="ev2v-st"><div><span>{t(VX.add)}</span><b className="num">{lv.added}<small>{t(VX.people)}</small></b></div></div> : null}</div>
       {flow ? <div className="ev2v-tl">{flow.items.map((it, i) => (
         <div key={i} style={{ flex: it.flex }} className={i < lv.now ? "done" : i === lv.now ? "now" : ""}>
@@ -238,7 +239,7 @@ function mobileView(vm: NsVenueVM, t: T, tab: number, setTab: (n: number) => voi
   const nowItem = lv && flow ? flow.items[lv.now] : undefined;
   const liveCard = lv ? (
     <div className="card mw-list">
-      <div className="mw-row">{lv.coverM ?? lv.cover ? <span className="mw-th" style={{ backgroundImage: `url('${lv.coverM ?? lv.cover}')` }} /> : null}<div className="m"><b>{vm.title}</b>{lv.place ? <div className="s"><span>{t(lv.place)}</span></div> : null}</div>
+      <div className="mw-row"><span className="mw-th" style={nsCoverStyle(lv.coverM ?? lv.cover, vm.eventId, { withIcon: false })} /><div className="m"><b>{vm.title}</b>{lv.place ? <div className="s"><span>{t(lv.place)}</span></div> : null}</div>
         {lv.added !== null ? <span className="r"><span>{t(VX.add)}</span><b>{lv.added}<small>{t(VX.people)}</small></b></span> : null}</div>
       {nowItem ? <div className="mw-line"><b>{nowItem.label}</b>{lv.remain !== null ? <span className="rem">{t({ t: VX.remain, p: { m: lv.remain } })}</span> : null}</div> : null}
       {flow ? <Strip items={flow.items} now={lv.now} pct={lv.pct} start={flow.start} end={flow.end} /> : null}
