@@ -30,8 +30,8 @@
   "src": "desktop"
  },
  "日": {
-  "zh": "日",
-  "en": "日",
+  "zh": " 天",
+  "en": " days",
   "src": "desktop"
  },
  "申込締切": {
@@ -236,7 +236,7 @@
  },
  "41名": {
   "zh": "41 人",
-  "en": "41 people",
+  "en": "41",
   "src": "desktop"
  },
  "第3回 中日创业交流会": {
@@ -246,7 +246,7 @@
  },
  "36名": {
   "zh": "36 人",
-  "en": "36 people",
+  "en": "36",
   "src": "desktop"
  },
  "参加者": {
@@ -495,8 +495,8 @@
   "src": "desktop"
  },
  "グループとおすすめは 12/6 17:30（開始 1 時間前）に公開 · 席とテーマは主催者が決めます": {
-  "zh": "分组和推荐 12/6 17:30（开始前 1 小时）公布 · 座位和话题由主办方安排",
-  "en": "Groups and picks go out 12/6 17:30 (1 hour before) · the host sets seats and topics",
+  "zh": "分组和推荐在 12/6 17:30（开始前 1 小时）公布 · 座位和主题由主办方决定",
+  "en": "Groups and picks go out at 12/6 17:30 (1 hour before start) · the host sets seats and themes",
   "src": "desktop"
  },
  "参加者の構成": {
@@ -856,7 +856,7 @@
  },
  "12/6 17:30 · 席とおすすめ": {
   "zh": "12/6 17:30 · 座位和推荐",
-  "en": "12/6 17:30 · Seat and picks",
+  "en": "12/6 17:30 · seats and picks",
   "src": "desktop"
  },
  "当日": {
@@ -1971,7 +1971,7 @@
  },
  "33名": {
   "zh": "33 人",
-  "en": "33 people",
+  "en": "33",
   "src": "desktop"
  },
  "会場の記録": {
@@ -2631,7 +2631,7 @@
  },
  "質問 3 / 5": {
   "zh": "问题 3 / 5",
-  "en": "Question 3 of 5",
+  "en": "Question 3 / 5",
   "src": "product-tmpl"
  },
  "提供": {
@@ -2676,7 +2676,7 @@
  },
  "¥3,000 · 定員 60名": {
   "zh": "¥3,000 · 限 60 人",
-  "en": "¥3,000 · 60 spots",
+  "en": "¥3,000 · 60 seats",
   "src": "claude"
  },
  "1 マス ≈ 2 人": {
@@ -2741,7 +2741,7 @@
  },
  "参加費 未定 · 主催者が未入力 · 定員 60名": {
   "zh": "参加费 未定 · 主办方未填写 · 限 60 人",
-  "en": "Fee TBD · not set by host · 60 spots",
+  "en": "Fee TBD · not set by host · 60 seats",
   "src": "claude"
  },
  "（木）": {
@@ -2796,7 +2796,7 @@
  },
  "会社・役職・業界は入力済みです": {
   "zh": "公司・职位・行业已填好",
-  "en": "Company, title and industry are filled in",
+  "en": "company, title, industry: already filled in",
   "src": "claude"
  },
  "会いやすい順": {

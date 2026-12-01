@@ -6,7 +6,7 @@
  },
  "今日": {
   "zh": " 今天",
-  "en": " today",
+  "en": "Today",
   "src": "desktop"
  },
  "月": {
@@ -21,7 +21,7 @@
  },
  "日": {
   "zh": "日",
-  "en": "日",
+  "en": "Sun",
   "src": "desktop"
  },
  "2026年11月": {
@@ -46,7 +46,7 @@
  },
  "金": {
   "zh": "金",
-  "en": "金",
+  "en": "Fri",
   "src": "desktop"
  },
  "土": {
@@ -66,7 +66,7 @@
  },
  "個人": {
   "zh": "个人",
-  "en": "Consumers",
+  "en": "Personal",
   "src": "desktop"
  },
  "11月26日（木）": {
@@ -86,7 +86,7 @@
  },
  "面談 1 · イベント 1 · 個人 1 · Google 1": {
   "zh": "面谈 1 · 活动 1 · 个人 1 · Google 1",
-  "en": "Meeting 1 · Event 1 · Personal 1 · Google 1",
+  "en": "Meeting 1 · Events 1 · Personal 1 · Google 1",
   "src": "desktop"
  },
  "定例 MTG": {
@@ -3910,12 +3910,12 @@
   "src": "claude"
  },
  "件 ·": {
-  "zh": "件 ·",
+  "zh": "项 ·",
   "en": "·",
   "src": "claude"
  },
  "期限超過 1 件": {
-  "zh": "逾期 1 件",
+  "zh": "逾期 1 项",
   "en": "1 overdue",
   "src": "claude"
  },
@@ -3935,13 +3935,13 @@
   "src": "claude"
  },
  "プランの確認 · Step 3 の候補": {
-  "zh": "确认计划 · Step 3 的候选",
-  "en": "Review plan · Step 3 candidate",
+  "zh": "计划确认 · Step 3 的候选",
+  "en": "Plan check · Step 3 candidate",
   "src": "claude"
  },
  "1日1問 · 名刺に役職がありません": {
-  "zh": "每天 1 问 · 名片上没有职位",
-  "en": "1 question a day · no title on card",
+  "zh": "每天一问 · 名片上没有职位",
+  "en": "One question a day · no title on card",
   "src": "claude"
  },
  "ハルモニア · 3 日前の面談 ·「製造業の販路を探している」と話していた": {

@@ -41,7 +41,7 @@
  },
  "人": {
   "zh": "人",
-  "en": " people",
+  "en": "​",
   "src": "desktop"
  },
  "参加 48 名": {
@@ -281,17 +281,17 @@
  },
  "人 · 投資家": {
   "zh": "人 · 投资人",
-  "en": "· investors",
+  "en": "· Investors",
   "src": "claude"
  },
  "人 · 前回会った人": {
   "zh": "人 · 上次见过的人",
-  "en": "· met before",
+  "en": "· People you met before",
   "src": "claude"
  },
  "人 · あなたの業界の人": {
   "zh": "人 · 你所在行业的人",
-  "en": "· in your industry",
+  "en": "· People in your industry",
   "src": "claude"
  },
  "日時・参加費・テーマを読み取り、あなたの予定と目標に照らします。": {
@@ -318,5 +318,10 @@
   "zh": "下一场未定",
   "en": "Next TBD",
   "src": "claude"
+ },
+ "SaaS": {
+  "zh": "SaaS",
+  "en": "SaaS tools",
+  "src": "product"
  }
 }

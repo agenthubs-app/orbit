@@ -1,7 +1,7 @@
 {
  "今日": {
   "zh": " 今天",
-  "en": " today",
+  "en": "Today",
   "src": "desktop"
  },
  "カレンダー": {
@@ -61,7 +61,7 @@
  },
  "3 件": {
   "zh": "3 项",
-  "en": "3 items",
+  "en": "3",
   "src": "desktop"
  },
  "松井さんに伊藤さんを紹介する": {
@@ -290,8 +290,8 @@
   "src": "desktop"
  },
  "種類": {
-  "zh": "类",
-  "en": " types",
+  "zh": "类型",
+  "en": "Type",
   "src": "desktop"
  },
  "すべて": {
@@ -316,7 +316,7 @@
  },
  "人": {
   "zh": "人",
-  "en": " people",
+  "en": "People",
   "src": "desktop"
  },
  "クリア": {
@@ -360,8 +360,8 @@
   "src": "product"
  },
  "12 件を表示": {
-  "zh": "显示12 场",
-  "en": "Show 12 ",
+  "zh": "显示 12 项",
+  "en": "Show 12",
   "src": "product-tmpl"
  },
  "明日": {
@@ -370,12 +370,12 @@
   "src": "product"
  },
  "件 ·": {
-  "zh": "件 ·",
+  "zh": "项 ·",
   "en": "·",
   "src": "claude"
  },
  "期限超過 1 件": {
-  "zh": "逾期 1 件",
+  "zh": "逾期 1 项",
   "en": "1 overdue",
   "src": "claude"
  },
@@ -395,17 +395,17 @@
   "src": "claude"
  },
  "プランの確認 · Step 3 の候補": {
-  "zh": "确认计划 · Step 3 的候选",
-  "en": "Review plan · Step 3 candidate",
+  "zh": "计划确认 · Step 3 的候选",
+  "en": "Plan check · Step 3 candidate",
   "src": "claude"
  },
  "1日1問 · 名刺に役職がありません": {
-  "zh": "每天 1 问 · 名片上没有职位",
-  "en": "1 question a day · no title on card",
+  "zh": "每天一问 · 名片上没有职位",
+  "en": "One question a day · no title on card",
   "src": "claude"
  },
  "今日 1 件 · 今週の完了 0": {
-  "zh": "今天 1 件 · 本周完成 0",
+  "zh": "今天 1 项 · 本周完成 0",
   "en": "Today 1 · 0 done this week",
   "src": "claude"
  },
