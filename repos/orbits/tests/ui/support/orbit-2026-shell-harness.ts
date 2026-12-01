@@ -9,6 +9,7 @@ export const SHELL_STUBS: Record<string, string> = {
     const f = () => window.shellFixture;
     const record = (entry) => f().calls.push(entry);
     export const usePathname = () => f().path;
+    export const useParams = () => f().params ?? {};
     export const useRouter = () => ({ push: (href) => record({ push: href }), replace: (href) => record({ replace: href }), back() {}, refresh() {} });
     export const useSearchParams = () => new URLSearchParams(location.search);
     export const redirect = (href) => record({ redirect: href });

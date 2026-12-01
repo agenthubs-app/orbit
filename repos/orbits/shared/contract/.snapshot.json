@@ -580,6 +580,83 @@
         }
       }
     },
+    "account.ts::AccountExportScopeProgress": {
+      "kind": "object",
+      "members": {
+        "scope": {
+          "optional": false,
+          "kind": "text",
+          "type": "AccountExportScope"
+        },
+        "status": {
+          "optional": false,
+          "kind": "text",
+          "type": "'queued' | 'running' | 'failed' | 'complete'"
+        },
+        "count": {
+          "optional": true,
+          "kind": "text",
+          "type": "number"
+        }
+      }
+    },
+    "account.ts::AccountExportSummaryContract": {
+      "kind": "object",
+      "members": {
+        "categoryCounts": {
+          "optional": false,
+          "kind": "object",
+          "members": {
+            "contacts": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "notes": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "tasks": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "events": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "plans": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            }
+          }
+        },
+        "planBreakdown": {
+          "optional": false,
+          "kind": "object",
+          "members": {
+            "goals": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "logs": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            }
+          }
+        },
+        "asOf": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        }
+      }
+    },
     "account.ts::AccountExportCreateInput": {
       "kind": "object",
       "members": {
@@ -4521,6 +4598,137 @@
           "optional": true,
           "kind": "text",
           "type": "MeetingScheduleContextContract"
+        }
+      }
+    },
+    "appointments.ts::MeetingScheduleContextContract": {
+      "kind": "object",
+      "members": {
+        "visibility": {
+          "optional": false,
+          "kind": "text",
+          "type": "'private'"
+        },
+        "from": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "to": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "timezone": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "coverage": {
+          "optional": false,
+          "kind": "text",
+          "type": "'complete' | 'partial' | 'unavailable'"
+        },
+        "external": {
+          "optional": false,
+          "kind": "text",
+          "type": "'unavailable' | 'connected' | 'not_connected' | 'needs_reconnect' | 'off'"
+        },
+        "dayWindow": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "from": {
+              "optional": false,
+              "kind": "text",
+              "type": "string"
+            },
+            "to": {
+              "optional": false,
+              "kind": "text",
+              "type": "string"
+            }
+          }
+        },
+        "items": {
+          "optional": true,
+          "kind": "array",
+          "readonly": true,
+          "element": {
+            "kind": "object",
+            "members": {
+              "source": {
+                "optional": false,
+                "kind": "text",
+                "type": "'google_calendar' | 'orbit'"
+              },
+              "title": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "startsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "endsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              }
+            }
+          }
+        },
+        "conflicts": {
+          "optional": false,
+          "kind": "array",
+          "readonly": true,
+          "element": {
+            "kind": "object",
+            "members": {
+              "source": {
+                "optional": false,
+                "kind": "text",
+                "type": "'google_calendar' | 'orbit'"
+              },
+              "startsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "endsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "overlapMinutes": {
+                "optional": false,
+                "kind": "text",
+                "type": "number"
+              }
+            }
+          }
+        },
+        "free": {
+          "optional": false,
+          "kind": "array",
+          "readonly": true,
+          "element": {
+            "kind": "object",
+            "members": {
+              "startsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "endsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },
@@ -16023,6 +16231,36 @@
         }
       }
     },
+    "host-console.ts::HostReportContribution": {
+      "kind": "object",
+      "members": {
+        "label": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "delta": {
+          "optional": false,
+          "kind": "text",
+          "type": "number"
+        },
+        "goal": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "have": {
+          "optional": false,
+          "kind": "text",
+          "type": "number"
+        },
+        "target": {
+          "optional": false,
+          "kind": "text",
+          "type": "number"
+        }
+      }
+    },
     "host-console.ts::HostReportMine": {
       "kind": "object",
       "members": {
@@ -16080,6 +16318,16 @@
           "optional": false,
           "kind": "text",
           "type": "string | null"
+        },
+        "contributions": {
+          "optional": true,
+          "kind": "text",
+          "type": "readonly HostReportContribution[]"
+        },
+        "hasPlan": {
+          "optional": true,
+          "kind": "text",
+          "type": "boolean"
         },
         "unfollowed": {
           "optional": false,
@@ -26615,7 +26863,7 @@
             "status": {
               "optional": false,
               "kind": "text",
-              "type": "'pending' | 'complete'"
+              "type": "'complete' | 'pending'"
             },
             "missingFields": {
               "optional": false,
@@ -31223,214 +31471,6 @@
           "optional": false,
           "kind": "text",
           "type": "'partial' | 'verified' | 'not-downloaded' | 'failure'"
-        }
-      }
-    },
-    "account.ts::AccountExportScopeProgress": {
-      "kind": "object",
-      "members": {
-        "scope": {
-          "optional": false,
-          "kind": "text",
-          "type": "AccountExportScope"
-        },
-        "status": {
-          "optional": false,
-          "kind": "text",
-          "type": "'queued' | 'running' | 'failed' | 'complete'"
-        },
-        "count": {
-          "optional": true,
-          "kind": "text",
-          "type": "number"
-        }
-      }
-    },
-    "account.ts::AccountExportSummaryContract": {
-      "kind": "object",
-      "members": {
-        "categoryCounts": {
-          "optional": false,
-          "kind": "object",
-          "members": {
-            "contacts": {
-              "optional": false,
-              "kind": "text",
-              "type": "number"
-            },
-            "notes": {
-              "optional": false,
-              "kind": "text",
-              "type": "number"
-            },
-            "tasks": {
-              "optional": false,
-              "kind": "text",
-              "type": "number"
-            },
-            "events": {
-              "optional": false,
-              "kind": "text",
-              "type": "number"
-            },
-            "plans": {
-              "optional": false,
-              "kind": "text",
-              "type": "number"
-            }
-          }
-        },
-        "planBreakdown": {
-          "optional": false,
-          "kind": "object",
-          "members": {
-            "goals": {
-              "optional": false,
-              "kind": "text",
-              "type": "number"
-            },
-            "logs": {
-              "optional": false,
-              "kind": "text",
-              "type": "number"
-            }
-          }
-        },
-        "asOf": {
-          "optional": false,
-          "kind": "text",
-          "type": "string"
-        }
-      }
-    },
-    "appointments.ts::MeetingScheduleContextContract": {
-      "kind": "object",
-      "members": {
-        "visibility": {
-          "optional": false,
-          "kind": "text",
-          "type": "'private'"
-        },
-        "from": {
-          "optional": false,
-          "kind": "text",
-          "type": "string"
-        },
-        "to": {
-          "optional": false,
-          "kind": "text",
-          "type": "string"
-        },
-        "timezone": {
-          "optional": false,
-          "kind": "text",
-          "type": "string"
-        },
-        "coverage": {
-          "optional": false,
-          "kind": "text",
-          "type": "'complete' | 'partial' | 'unavailable'"
-        },
-        "external": {
-          "optional": false,
-          "kind": "text",
-          "type": "'unavailable' | 'connected' | 'not_connected' | 'needs_reconnect' | 'off'"
-        },
-        "dayWindow": {
-          "optional": true,
-          "kind": "object",
-          "members": {
-            "from": {
-              "optional": false,
-              "kind": "text",
-              "type": "string"
-            },
-            "to": {
-              "optional": false,
-              "kind": "text",
-              "type": "string"
-            }
-          }
-        },
-        "items": {
-          "optional": true,
-          "kind": "array",
-          "readonly": true,
-          "element": {
-            "kind": "object",
-            "members": {
-              "source": {
-                "optional": false,
-                "kind": "text",
-                "type": "'google_calendar' | 'orbit'"
-              },
-              "title": {
-                "optional": false,
-                "kind": "text",
-                "type": "string"
-              },
-              "startsAt": {
-                "optional": false,
-                "kind": "text",
-                "type": "string"
-              },
-              "endsAt": {
-                "optional": false,
-                "kind": "text",
-                "type": "string"
-              }
-            }
-          }
-        },
-        "conflicts": {
-          "optional": false,
-          "kind": "array",
-          "readonly": true,
-          "element": {
-            "kind": "object",
-            "members": {
-              "source": {
-                "optional": false,
-                "kind": "text",
-                "type": "'google_calendar' | 'orbit'"
-              },
-              "startsAt": {
-                "optional": false,
-                "kind": "text",
-                "type": "string"
-              },
-              "endsAt": {
-                "optional": false,
-                "kind": "text",
-                "type": "string"
-              },
-              "overlapMinutes": {
-                "optional": false,
-                "kind": "text",
-                "type": "number"
-              }
-            }
-          }
-        },
-        "free": {
-          "optional": false,
-          "kind": "array",
-          "readonly": true,
-          "element": {
-            "kind": "object",
-            "members": {
-              "startsAt": {
-                "optional": false,
-                "kind": "text",
-                "type": "string"
-              },
-              "endsAt": {
-                "optional": false,
-                "kind": "text",
-                "type": "string"
-              }
-            }
-          }
         }
       }
     }

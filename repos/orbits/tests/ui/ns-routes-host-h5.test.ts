@@ -18,7 +18,8 @@ test("H5 fixture route and shell select report and cohosts without enabling prod
 });
 test("H5 report retains privacy suppression and does not infer counts from percentages",()=>{
  const data={view:"all",mine:null,all:{state:"after",trend:[],trendLabels:[],applied:10,checkedIn:null,checkInRate:null,exchanges:null,exchangesPerPerson:null,exchangeRate:null,tables:[{round:1,exchanges:null},{round:2,exchanges:9}],funnel:{exchanged:null,drafted:null,followed:null,meetings:null},standing:[{label:"Role",percent:null},{label:"Role2",percent:60}],suppressedBelow:5}} as unknown as HostReportResponse;
- const vm=reportVM(data,consoleVM);assert.equal(vm.checkInRate,null);assert.equal(vm.checkedIn,null);assert.equal(vm.absent,null);assert.deepEqual(vm.tables,[null]);assert.deepEqual(vm.funnel,[null,null,null,null]);assert.equal(vm.standing[0].value,null);assert.equal(vm.standing[1].value,60);assert.equal(vm.standing[1].unit,"%");assert.equal(vm.suppressedBelow,5);assert.equal(vm.sample,true);
+ // N6 reads real report records: suppressed aggregates remain null, not sample data.
+ const vm=reportVM(data,consoleVM);assert.equal(vm.checkInRate,null);assert.equal(vm.checkedIn,null);assert.equal(vm.absent,null);assert.deepEqual(vm.tables,[null]);assert.deepEqual(vm.funnel,[null,null,null,null]);assert.equal(vm.standing[0].value,null);assert.equal(vm.standing[1].value,60);assert.equal(vm.standing[1].unit,"%");assert.equal(vm.suppressedBelow,5);assert.equal(vm.sample,false);
 });
 test("H5 mine uses the current personal response and leaves unsupported no-plan facts absent",()=>{
  const data={view:"mine",all:null,mine:{met:9,exchanged:9,followed:4,followTotal:9,contributionLabel:null,unfollowed:[{name:"Person",initial:"P",org:null,role:null,table:null,contactId:null}],daysSinceExchange:null}} as unknown as HostReportResponse;

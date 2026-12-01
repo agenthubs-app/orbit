@@ -7,8 +7,9 @@ import { act, create } from "react-test-renderer";
 import { transformSync } from "esbuild";
 import type { NsIOrbitVM } from "../../app/(app)/app/orbit-ns/iorbit/iorbit-vm";
 
-const require = createRequire(import.meta.url);
-const source = readFileSync(new URL("../../app/(app)/app/orbit-ns/iorbit/NsIOrbitScreen.tsx", import.meta.url), "utf8");
+const sourceUrl = new URL("../../app/(app)/app/orbit-ns/iorbit/NsIOrbitScreen.tsx", import.meta.url);
+const require = createRequire(sourceUrl);
+const source = readFileSync(sourceUrl, "utf8");
 const code = transformSync(source, { loader: "tsx", format: "cjs", jsx: "automatic" }).code;
 const text = (message: any, params?: Record<string, string | number>): string => {
   let value = typeof message === "string" ? message : message.ja;
@@ -23,6 +24,9 @@ const mocks: Record<string, unknown> = {
   "../NsShell": { NsShell: ({ main, mobile }: any) => React.createElement(React.Fragment, null, React.createElement("section", { "data-desktop": true }, main), React.createElement("section", { "data-mobile": true }, mobile)) },
   "../ns-ui": { I: ({ n }: any) => React.createElement("svg", { "data-icon": n }), useNsText: () => text },
   "../ns-avatar": { Av: () => null },
+  "../overlays/ns-overlay": { useMobile: () => false },
+  "./NsIOrbitUsage": {},
+  "./iorbit-secondary-icon": { IOrbitSecondaryIcon: ({ name }: any) => React.createElement("svg", { "data-icon": name }) },
   "../ns-pages-context": { useNsPages: () => [], nsUsesNewPalette: () => false },
   "../ns-routes": { nsDesignFixtureOn: () => false },
   "../global/NsSearchIOrbitLanding": {},
