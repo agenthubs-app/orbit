@@ -222,6 +222,10 @@ export function createWorldWriter(world: string, clock: string) {
     const region = typeof data.region === "string" ? data.region : null;
     const tags = [...((data.tags as string[] | undefined) ?? [])];
     if (industry) tags.push(`行业:${industry}`);
+    // PROBE-1 (PRB.yaml prb-sparse-owner): a contact may say how it came in (`source: business_card_ocr`) and its stage
+    // (`stage: captured`, as the business-card and event acquisitions leave it); without them it is a manual, active one.
+    const sourceType = (typeof data.source === "string" ? data.source : "manual") as ContactDTO["source"]["type"];
+    const stage = (typeof data.stage === "string" ? data.stage : "active") as ContactDTO["stage"];
     const contact: ContactDTO = {
       createdAt: updatedAt,
       customTags: tags,
@@ -237,8 +241,8 @@ export function createWorldWriter(world: string, clock: string) {
       ...(data.phone ? { primaryPhone: String(data.phone) } : {}),
       ...(industry && INDUSTRIES[industry] ? { primaryIndustryId: INDUSTRIES[industry] } : {}),
       ...(data.notes ? { notes: String(data.notes) } : {}),
-      source: { id: `agent-eval:${world}`, label: "Agent eval fixture", type: "manual" },
-      stage: "active",
+      source: { id: `agent-eval:${world}`, label: sourceType === "business_card_ocr" ? "Business card scan" : "Agent eval fixture", type: sourceType },
+      stage,
       updatedAt,
     };
     const connection: ConnectionDTO = {
@@ -249,12 +253,12 @@ export function createWorldWriter(world: string, clock: string) {
       id: productId("connection", world, record.id),
       lifecycleInitialization: "ready",
       source: contact.source,
-      stage: "active",
+      stage: stage as ConnectionDTO["stage"],
       summary: "",
       updatedAt,
       valueTypes: ["community_context"],
     };
-    await contactWriter.saveEvidence({ confidence: 1, createdBy: actorId, id: evidenceId, occurredAt: updatedAt, sourceId: `agent-eval:${world}`, sourceType: "manual", summary: "Agent eval fixture contact." }, actorId);
+    await contactWriter.saveEvidence({ confidence: 1, createdBy: actorId, id: evidenceId, occurredAt: updatedAt, sourceId: `agent-eval:${world}`, sourceType, summary: "Agent eval fixture contact." }, actorId);
     await contactWriter.initializeAcquiredRelationship!({ connection, contact }, actorId);
     report.ids[record.id] = id;
     count(report, record.account, "contacts");

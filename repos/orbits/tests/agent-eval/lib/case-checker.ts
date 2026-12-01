@@ -156,7 +156,8 @@ export function checkCase(testCase: EvalCase, areaFile: AreaFile, context: Check
   }
   // AG19 (answer layout, added 2026-11-19) is the first sprint past AG18.
   const sprintPattern = /^AG(0\d|1[0-9])$/u;
-  if (typeof testCase.sprint === "string" && !sprintPattern.test(testCase.sprint)) push("sprint", `unknown sprint "${testCase.sprint}"`);
+  // PROBE-1 (2026-12-01): `sprint: PROBE` marks a probe case that is no sprint's gate (run with --case or --all only).
+  if (typeof testCase.sprint === "string" && !sprintPattern.test(testCase.sprint) && testCase.sprint !== "PROBE") push("sprint", `unknown sprint "${testCase.sprint}"`);
   if (testCase.gate !== undefined) {
     if (typeof testCase.gate !== "string" || !sprintPattern.test(testCase.gate)) push("gate", `unknown sprint "${testCase.gate}"`);
     else if (typeof testCase.sprint === "string" && sprintPattern.test(testCase.sprint) && laterOrSame(testCase.sprint, testCase.gate)) push("gate", "gate must be later than sprint (in the execution order)");

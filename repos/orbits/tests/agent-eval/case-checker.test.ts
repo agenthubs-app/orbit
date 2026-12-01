@@ -118,9 +118,10 @@ test("all visible area files pass the checker", () => {
   const files = loadAreaFiles();
   const cases = files.flatMap((file) => file.cases);
   // AG19 added the ANS area (answer layout and record cards).
-  assert.equal(files.length, 22);
+  // PROBE-1 (2026-12-01) added the PRB area (65 probe cases, sprint PROBE).
+  assert.equal(files.length, 23);
   // Hotfix 2026-11-20 added AE-RD-011～013, and AE-ANS-012～038 (every suggested question of the App and the Web).
-  assert.equal(cases.length, 285);
+  assert.equal(cases.length, 350);
   assert.deepEqual(checkAreaFiles(files, context), []);
 });
 
