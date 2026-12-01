@@ -51,6 +51,10 @@ export interface AgentRecordAccess {
   attendance?: Pick<AttendanceService, "list">;
   /** Record ids that may not be read now (the same deny list the reader applies; the record finder's World uses it). */
   deniedReads?(): ReadonlySet<string>;
+  /** Tool-use engine (ORBIT_AGENT_ENGINE=tools): list_contacts filters, counts and group-by in the store (absent: computed from `source`). */
+  contactQuery?: import("../tools/contact-query").ContactQueryStore;
+  /** Tool-use engine: the SQL client behind the store (account-level reads: plans, inbox counts, quota). */
+  sql?: import("../../../shared/storage/postgres-live-record-store").LiveRecordSqlClient;
 }
 
 /** A reference of this turn as intake keeps it: named when accessible; `accessible: false` when not (AG05). */
@@ -94,6 +98,8 @@ export interface AgentGraphDependencies {
   memory?: AgentMemoryAccess;
   /** AG15: the account's own scheduled tasks (to pause, resume, change or remove one by its name; absent: said as unavailable). */
   rules?: { list(actorId: string): Promise<readonly RuleSnapshot[]> };
+  /** Tool-use engine: account-level reads (own profile, plan tier and usage, inbox, plans, card scans; absent: said as unavailable). */
+  account?: import("../tools/account").ToolAccountAccess;
 }
 
 export interface AgentGraphInput {
