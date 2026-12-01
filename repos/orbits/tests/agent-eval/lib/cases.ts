@@ -181,3 +181,12 @@ export function readGateAreas(file = SPRINTS_MD): Map<string, Set<string>> {
   }
   return out;
 }
+
+/**
+ * RSI p1: true when the repo's case folder holds a curated dev subset written by scripts/agent-eval/rsi/subset.ts (each
+ * file starts with its "# RSI <phase> dev side" line). Tests that pin the full visible set of the sprints skip then.
+ */
+export function rsiSubsetActive(dir = CASES_DIR): boolean {
+  return fs.readdirSync(dir).some((name) => name.endsWith(".yaml") && fs.readFileSync(path.join(dir, name), "utf8").startsWith("# RSI "));
+}
+export const RSI_SUBSET_SKIP = "the case folder holds the RSI dev subset (scripts/agent-eval/rsi/subset.ts); the full visible set lives in the RSI pool";

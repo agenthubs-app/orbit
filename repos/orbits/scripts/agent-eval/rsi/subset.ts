@@ -17,6 +17,7 @@
  * The pool is the source of truth; re-running with a changed subset file rewrites both sides from it.
  */
 import fs from "node:fs";
+import yaml from "js-yaml";
 import path from "node:path";
 
 import { checkAreaFiles, createCheckerContext, formatIssue } from "../../../tests/agent-eval/lib/case-checker";
@@ -37,12 +38,15 @@ export function caseBlocks(source: string): { header: string; blocks: { id: stri
   const header = lines.slice(0, casesAt + 1).join("\n");
   const blocks: { id: string; text: string }[] = [];
   let current: { id: string; lines: string[] } | null = null;
+  // The list items of `cases:` may sit at any indentation (blind batches use 0 or 2); the first item fixes it.
+  let indent: string | null = null;
   const pending: string[] = [];
   for (const line of lines.slice(casesAt + 1)) {
-    const start = line.match(/^ {2}- id: (AE-[A-Z]+-\d{3})\b/u);
+    const start = (indent === null ? line.match(/^( *)- id: (AE-[A-Z]+-\d{3})\b/u) : line.startsWith(`${indent}- id: `) ? line.match(/^( *)- id: (AE-[A-Z]+-\d{3})\b/u) : null);
+    if (start && indent === null) indent = start[1];
     if (start) {
       if (current) blocks.push({ id: current.id, text: current.lines.join("\n") });
-      current = { id: start[1], lines: [line] };
+      current = { id: start[2], lines: [line] };
       continue;
     }
     if (current) current.lines.push(line);
@@ -54,7 +58,9 @@ export function caseBlocks(source: string): { header: string; blocks: { id: stri
 
 /** The block with its `split:` value set to the side it is written to. */
 function onSide(text: string, side: "dev" | "heldout"): string {
-  return /^ {4}split:/mu.test(text) ? text.replace(/^( {4}split:)\s*\S+/mu, `$1 ${side}`) : text;
+  const indent = `${text.match(/^( *)- id:/u)?.[1] ?? ""}  `;
+  const pattern = new RegExp(`^(${indent}split:)[ \\t]*\\S+`, "mu");
+  return pattern.test(text) ? text.replace(pattern, `$1 ${side}`) : text;
 }
 
 export function quickDev(dev: readonly string[], groupOf: (id: string) => string, size = QUICK_DEV_SIZE, seed = QUICK_DEV_SEED): string[] {
@@ -115,17 +121,34 @@ function main(argv: readonly string[]): void {
   const files = new Map<string, PoolEntry[]>();
   for (const entry of Object.values(index)) if (side.has(entry.id)) files.set(entry.file, [...(files.get(entry.file) ?? []), entry]);
   const outputs: { dir: string; name: string; text: string }[] = [];
+  const writtenIds = new Set<string>();
   for (const [file] of files) {
     const source = fs.readFileSync(path.join(RSI_HOME, file), "utf8");
     const { header, blocks } = caseBlocks(source);
+    const parsed = loadAreaFile(path.join(RSI_HOME, file)).cases.map((item) => item.id);
+    if (JSON.stringify(blocks.map((block) => block.id)) !== JSON.stringify(parsed)) throw new Error(`${file}: the case-block cut found ${blocks.length} case(s), the file holds ${parsed.length}`);
+    for (const block of blocks) if (side.has(block.id)) writtenIds.add(block.id);
     const area = path.basename(file, ".yaml");
     for (const which of ["dev", "heldout"] as const) {
       const chosen = blocks.filter((block) => side.get(block.id) === which);
       if (!chosen.length) continue;
       const note = `# RSI ${PHASE} ${which} side, written by scripts/agent-eval/rsi/subset.ts from ${file} (pool) — edit the pool copy, not this file.\n`;
-      outputs.push({ dir: which === "dev" ? CASES_DIR : HELDOUT_DIR, name: `${area}.yaml`, text: `${note}${header}\n${chosen.map((block) => onSide(block.text, which)).join("\n")}\n`.replace(/\n{3,}/gu, "\n\n") });
+      // A file whose cases share YAML anchors (blind batches written by a YAML dumper) cannot be cut as text: its chosen
+      // cases are written again from the parsed file, aliases expanded (comments of such files are lost; the pool keeps them).
+      const anchored = /(^|[\s:\[,-])[&*][A-Za-z_][\w-]*/mu.test(source.slice(source.search(/^cases:/mu)));
+      const text = anchored
+        ? (() => {
+            const raw = loadAreaFile(path.join(RSI_HOME, file)).raw as Record<string, unknown>;
+            const ids = new Set(chosen.map((block) => block.id));
+            const cases = (raw.cases as Record<string, unknown>[]).filter((item) => ids.has(String(item.id))).map((item) => ("split" in item ? { ...item, split: which } : item));
+            return `${note}${yaml.dump({ ...raw, cases }, { lineWidth: -1, noRefs: true })}`;
+          })()
+        : `${note}${header}\n${chosen.map((block) => onSide(block.text, which)).join("\n")}\n`.replace(/\n{3,}/gu, "\n\n");
+      outputs.push({ dir: which === "dev" ? CASES_DIR : HELDOUT_DIR, name: `${area}.yaml`, text });
     }
   }
+  const lost = [...side.keys()].filter((id) => !writtenIds.has(id));
+  if (lost.length) throw new Error(`${lost.length} chosen case(s) would not be written: ${lost.slice(0, 10).join(", ")}`);
   const names = (dir: string) => new Set(outputs.filter((item) => item.dir === dir).map((item) => item.name));
   for (const dir of [CASES_DIR, HELDOUT_DIR]) {
     const dupes = outputs.filter((item) => item.dir === dir).map((item) => item.name).filter((name, at, all) => all.indexOf(name) !== at);

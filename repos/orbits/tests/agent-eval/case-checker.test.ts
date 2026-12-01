@@ -5,7 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import yaml from "js-yaml";
 
-import { listAreaFiles, loadAreaFile, loadAreaFiles, selectCases } from "./lib/cases";
+import { listAreaFiles, loadAreaFile, loadAreaFiles, RSI_SUBSET_SKIP, rsiSubsetActive, selectCases } from "./lib/cases";
 import { checkAreaFiles, collectRecordReferences, createCheckerContext } from "./lib/case-checker";
 
 const context = createCheckerContext();
@@ -108,7 +108,7 @@ test("record references are found in nested values and prefixed tokens", () => {
   assert.deepEqual(refs.map((ref) => ref.id).sort(), ["C17", "M31"]);
 });
 
-test("the sealed set is not read unless asked for", () => {
+test("the sealed set is not read unless asked for", { skip: rsiSubsetActive() && RSI_SUBSET_SKIP }, () => {
   const visible = listAreaFiles();
   assert.ok(visible.length >= 21);
   assert.ok(visible.every((file) => !file.includes(`${path.sep}sealed${path.sep}`)));
@@ -119,13 +119,15 @@ test("all visible area files pass the checker", () => {
   const cases = files.flatMap((file) => file.cases);
   // AG19 added the ANS area (answer layout and record cards).
   // PROBE-1 (2026-12-01) added the PRB area (65 probe cases, sprint PROBE).
-  assert.equal(files.length, 23);
-  // Hotfix 2026-11-20 added AE-RD-011～013, and AE-ANS-012～038 (every suggested question of the App and the Web).
-  assert.equal(cases.length, 350);
+  if (!rsiSubsetActive()) {
+    assert.equal(files.length, 23);
+    // Hotfix 2026-11-20 added AE-RD-011～013, and AE-ANS-012～038 (every suggested question of the App and the Web).
+    assert.equal(cases.length, 350);
+  }
   assert.deepEqual(checkAreaFiles(files, context), []);
 });
 
-test("gate selection: AG00 is the H area, AE-H-006 must run alone, no invariants before AG02", () => {
+test("gate selection: AG00 is the H area, AE-H-006 must run alone, no invariants before AG02", { skip: rsiSubsetActive() && RSI_SUBSET_SKIP }, () => {
   const files = loadAreaFiles();
   const selection = selectCases(files, { gate: "AG00" });
   assert.deepEqual(selection.cases.map((item) => item.id), ["AE-H-001", "AE-H-002", "AE-H-003", "AE-H-004", "AE-H-005", "AE-H-007", "AE-H-008"]);
@@ -145,6 +147,7 @@ test("gate selection (AG03): a case with a rubric item gated to the sprint runs 
   assert.deepEqual(selectCases(files, { gate: "AG05" }).cases.map((item) => item.id), ["AE-X-031", "AE-X-041"], "AG05 items pull both in");
   const invariantToo = [rubricGated("AG03", "AG01", { invariant: true })] as never;
   assert.deepEqual(selectCases(invariantToo, { gate: "AG03" }).cases.map((item) => item.id), ["AE-X-031"], "listed once even when it is also an invariant");
+  if (rsiSubsetActive()) return; // RSI_SUBSET_SKIP: the real AG03 cases are not all in the dev subset
   const real = selectCases(loadAreaFiles(), { gate: "AG03" });
   assert.ok(real.cases.some((item) => item.id === "AE-ENT-003"), "AE-ENT-003 R3 is gated to AG03");
   assert.ok(!real.cases.some((item) => item.id === "AE-ENT-002"), "ENT-002's later items do not pull it into AG03");

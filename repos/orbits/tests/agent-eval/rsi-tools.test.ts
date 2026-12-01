@@ -90,3 +90,10 @@ test("meter: held-out queries stop at the budget and at 2 per round; baseline ru
   assert.throws(() => meter.assertBudget("r9"), /budget/u);
   assert.equal(meter.roundBudget("baseline-p1"), 40);
 });
+
+test("caseBlocks: list items at column 0 (blind batches) are cut too", async () => {
+  const { caseBlocks } = await import("../../scripts/agent-eval/rsi/subset");
+  const source = "area: X\ncases:\n- id: AE-X-001\n  title: a\n  steps:\n    - user: hi\n- id: AE-X-002\n  title: b\n";
+  const { blocks } = caseBlocks(source);
+  assert.deepEqual(blocks.map((block) => block.id), ["AE-X-001", "AE-X-002"]);
+});
