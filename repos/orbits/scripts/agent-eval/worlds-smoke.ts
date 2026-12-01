@@ -7,6 +7,9 @@
  * Prints one line per check and a JSON summary; exits 1 on any mismatch. Needs the snapshots (agent-eval:seed or
  * agent-eval:env -- --build); the eval server must be stopped (restoring replaces the database).
  */
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+
 import pg from "pg";
 
 import { worldRecords } from "../../tests/agent-eval/lib/bulk-generator";
@@ -103,7 +106,6 @@ async function smoke(world: string, checks: Check[]): Promise<Record<string, unk
   push("notification settings stored", true, typeof settings.notifications === "object");
   const tiers = (await runtime.client.query<{ n: string }>("select count(*) as n from orbit_records where workspace_id = $1 and user_id = $2 and collection_name ilike '%strength%'", [runtime.workspaceId, actorId])).rows[0];
   push("relationship tiers computed", true, Number(tiers.n) > 0);
-  await runtime.client.close?.();
   return { counts: rows[main], inbox: inbox.items.length, plans: goals.length, scans: scans?.waiting, stats, tier: usage.tier, usage: usage.items };
 }
 
@@ -113,7 +115,17 @@ async function main(): Promise<void> {
   if (state && processAlive(state.pid)) throw new Error(`The eval server is running (pid ${state.pid}); stop it first: npm run agent-eval:env -- --stop`);
   applyEvalEnvironment(environment);
   const index = process.argv.indexOf("--world");
-  const worlds = index >= 0 ? [process.argv[index + 1]] : PERSONA_WORLDS;
+  if (index < 0) {
+    // One process per world: restoring a snapshot replaces the database under the product's pooled connections.
+    let failed = false;
+    for (const world of PERSONA_WORLDS) {
+      const result = spawnSync(process.execPath, ["--import", "tsx", path.join("scripts", "agent-eval", "worlds-smoke.ts"), "--world", world], { stdio: "inherit" });
+      if (result.status !== 0) failed = true;
+    }
+    if (failed) process.exitCode = 1;
+    return;
+  }
+  const worlds = [process.argv[index + 1]];
   const checks: Check[] = [];
   const summary: Record<string, unknown> = {};
   for (const world of worlds) summary[world] = await smoke(world, checks);
