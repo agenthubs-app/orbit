@@ -274,6 +274,9 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 | G2 ⌘K 1–8 · iOrbit 二级 · 受信箱 二级 · 全局状态 · ホーム編集 | 全局（⌘K / 手机整页搜索）、/app/agent、/app/inbox、/app/home | `search` 等（G2 开工时补） | `orbit-ns/global/*` | `CommandPalette` 的搜索接口、iOrbit 会話接口、通知接口、home 布局接口 |
 - **缺 / 决定 / 门禁 / 走查**：各分区做完时在本节补。
 
+- **M1 手机体验修复（2026-12-01）**：根 viewport 直接输出 `maximumScale: 1`，移除旧 iOS 动态补写脚本，不改字号。密码框 WebKit 检查：聚焦 / 粘贴前后为同一 input、无失焦、无实际 type 切换（React 重复写入相同 password），粘贴裁空白正常；未发现独立的重挂载 / 类型来回切换原因，真机键盘和系统长按菜单不由模拟测试证明。设计源 `kit/ns.css` 仅收窄浅深两条整卡 `:active`（自身为 a / button / role=button 且无可点子项）并新增可点行的 70ms 底色反馈；人脉、受信箱、Task、活动参与 / 人员、設定 / 定期任务，以及首页、iOrbit / 搜索 / 浮层与主催列表共用规则，行内按钮 / 开关不带动父行。浅色取 `--press` 阴影同款暖棕 rgba(60,40,20,.09)，深色 #121214，行不缩放不加阴影。同步产品 kit 后 `--check` 通过。
+- **M1 验证 / 交接**：只跑 viewport 单测 **1/1**、WebKit 结构按下检查 **18/18**、iPhone 13 模拟的 contacts / inbox / tasks / settings 浅深实页按下 **8/8** 与密码聚焦 / 粘贴 **1/1**；截图已逐项保存，卡片和兄弟行的背景 / 阴影 / 位置尺寸保持。活动发现页是单体可点卡片，保留原整卡反馈；列表结构由源码盘点覆盖。仅 `web-NS-pilot.json` 经 gate-lock、`:3043`、`--no-cache --workers 1` **4/4，raw 0.0001–0.0022，超阈 / 归因 0**。证据 `/Users/li/orbit-sprint-evidence/new-style/M1/`（`pilot-run-01/summary.json`、`mobile-check.json`、`password-check.json`、`press-contract.json`、`*-pressed.png`、`login-password-focused.png`）。通用测试 / 整套门禁未跑，无本批剩余实施项；App / API / 契约未改，不标跨端业务对齐。GitNexus impact 的 UNKNOWN 已补源码核对；全工作区 detect_changes 56 文件 / 62 符号 / 17 流程、CRITICAL，包含并行 App / host 改动，无 partial / truncated，不称本批零风险。仅提交 M1 文件及本段 / §9 追加，不推送；本代理未停 / 重启 :3043，验证期间观察到监听 PID 由 26698 变为 21244，服务恢复后完成验收。
+
 - **G2d 手机菜单挂载完成（2026-12-01，授权续跑）**：头像改为打开既有底部面板，内容为自己一行 → プロフィール、ホームを編集、設定、分隔线下 ログアウト；沿用 session 与 `signOutAndForget`。`NsSheet` 只增加默认关闭的无标题、scope、焦点管理能力；其它调用方默认 DOM 不变。首页编辑入口在获准的 `NsMeMenu*` 内复用既有布局模型 / `useHomeLayout` / 拖拽与版本冲突处理，没有改首页、API 或共享契约。关闭（遮罩 / Escape / 编辑完成）回到头像。
 - **G2d 门禁 / 验证范围**：三套分别经 gate-lock、`:3043`、`--only`、workers=1：菜单 **2/2**（#78/79，raw **0–0.0002**）、home **10/10**、pilot **4/4**；合计 **16/16，raw 0–0.0034，超阈 / 归因 0**。证据 `/Users/li/orbit-sprint-evidence/new-style/settings/G2d/finish/`。相关单测 **9/9**、浏览器交互 **9/9**、定向 tsc **0 诊断**；通用测试沿用协调者结果，未重跑。浏览器布局 / 退出写请求全部拦截，未写真实业务数据；首页编辑画板和跨端业务不是本批像素验收范围。GitNexus Web 符号 UNKNOWN 已补查调用点；完整 all 检测包含并行改动且为 HIGH，无 partial / truncated，不称本批影响全清。仅提交本批改动（共享浮层文件只取 NsSheet 段，共享计划只取本批追加）；无 App / CSS / kit / 比较规则改动，未推送，未停或重启共用 :3043。本批无剩余项。
 
@@ -476,6 +479,8 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 门禁：`scripts/visual/views/web-NS-avatar-picker.json` 2/2 PASS（整页模式 clip；电脑 raw 0.0085、手机 0.0135，名字一带归因 [data]，`attribution-NS-avatar-picker.json`；设计侧 design-remove `.up` = 第一期不做的上传行）；设计稿无深色，深色只截图留档。回归 web-NS-pilot 4/4、web-NS-home 10/10。证据 `~/orbit-sprint-evidence/new-style/avatar-picker/`。
 
 ## 9. 进度
+
+- 2026-12-01：M1 手机输入 / 列表按下修复完成；pilot **4/4，raw 0.0001–0.0022，归因 0**；viewport **1/1**、WebKit 结构 **18/18**、实页按下 **8/8**、密码聚焦 / 粘贴 **1/1**，kit 同步一致。仅本批提交、不推送，本代理未停重启 :3043；证据 `/Users/li/orbit-sprint-evidence/new-style/M1/`，详见 §10。
 
 - 2026-12-01：NSW4-G · G2d 手机头像菜单挂载完成；菜单 **2/2**、home **10/10**、pilot **4/4**，合计 **16/16，raw 0–0.0034，归因 0**；单测9/9、浏览器9/9、定向tsc0，通用测试未重跑，:3043保持运行；证据 `/Users/li/orbit-sprint-evidence/new-style/settings/G2d/finish/`，详见 §10。
 

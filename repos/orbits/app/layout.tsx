@@ -6,15 +6,14 @@
 import { orbitHtmlLang, resolveRequestOrbitLanguage, type OrbitLanguage } from "./(app)/app/orbit-language-core";
 import "./(app)/app/orbit-2026/tokens.css";
 import { ORBIT_THEME_INIT_SCRIPT } from "./(app)/app/orbit-theme-init";
-import { ORBIT_IOS_INPUT_ZOOM_SCRIPT } from "./(app)/app/orbit-ios-input-zoom";
 import {
   ACCOUNT_APPEARANCE_COOKIE,
   accountAppearanceHtmlAttributes,
   parseAccountAppearanceCookie,
 } from "../features/account-appearance/cookie";
 
-/** 显式写出（与 Next 默认相同）；iOS 上由 ORBIT_IOS_INPUT_ZOOM_SCRIPT 追加 maximum-scale=1。 */
-export const viewport = { width: "device-width", initialScale: 1 };
+/** iOS Safari：阻止小字号输入框聚焦时自动放大，直接由 Next 输出，避免运行时补写。 */
+export const viewport = { width: "device-width", initialScale: 1, maximumScale: 1 };
 
 export const metadata = {
   title: "Orbit",
@@ -313,7 +312,6 @@ export default async function RootLayout({ children }) {
     <html lang={htmlLang} {...appearanceAttributes} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: ORBIT_THEME_INIT_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: ORBIT_IOS_INPUT_ZOOM_SCRIPT }} />
         {/* R01 / RD-09: the one place web fonts load. Japanese and Chinese UI
             fall back to Noto Sans JP / SC where Hiragino / PingFang are missing;
             English uses system fonts (orbit-2026/tokens.css --font-*). */}
