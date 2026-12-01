@@ -383,6 +383,8 @@ export const hostReportMineObject = z.object({
   contributionTarget: count.nullable(),
   contributionGoal: z.string().nullable(),
   contributionDetail: z.string().nullable(),
+  contributions: z.array(z.object({ label: z.string(), delta: count, goal: z.string(), have: count, target: count })).optional(),
+  hasPlan: z.boolean().optional(),
   unfollowed: readableItems(reportPerson),
   daysSinceExchange: z.number().int().nullable(),
   logSuggestion: z.string().nullable(),

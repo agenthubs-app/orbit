@@ -1,5 +1,6 @@
 import type { NsText } from "../../ns-text";
 export const RX = {
+ mineRecordsWhy:{ja:"主催者のあなた個人の人脈だけを集計します",zh:"只统计你作为主办方本人的人脉",en:"Counts only your own network as host"},
  contributed:{ja:"{label} +{n}名",zh:"{label} +{n}人",en:"{label} +{n} people"},since:{ja:"終了から",zh:"结束已",en:"Since it ended"},participation:{ja:"参加",zh:"报名",en:"Signed up"},
  report:{ja:"レポート",zh:"报告",en:"Report"},all:{ja:"全体",zh:"整体",en:"Overall"},mine:{ja:"自分の視点",zh:"我的视角",en:"My view"},before:{ja:"レポート · 開催前",zh:"报告 · 活动前",en:"Report · before the event"},
  beforeSay:{ja:"開催後に、当日と会後の数字が集まります",zh:"活动结束后，会汇总当天和会后的数据",en:"Day-of and follow-up numbers come in after the event"},beforeWhy:{ja:"いまは申込の推移だけ確認できます",zh:"目前只能查看报名趋势",en:"For now you can only see the sign-up trend"},
