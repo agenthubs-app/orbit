@@ -187,6 +187,8 @@ async function applyPatches(testCase: EvalCase, world: WorldFixture, filePatches
         else if (record.kind === "profile") await writer.writeProfile(record);
         else if (record.kind === "notification_setting") await writer.writeNotificationSetting(record);
         else if (record.kind === "relationship_tier") await writer.writeRelationshipTiers(record);
+        else if (record.kind === "inbox_item") await writer.writeInboxItem(record);
+        else if (record.kind === "plan") await writer.writePlan(record);
         else if (record.kind === "attendance") await writer.writeAttendance(record);
         // AG16: a phone or a browser registered for notifications (PSH.yaml push-device-app).
         else if (record.kind === "push_device") await writer.writePushDevice(record, serverPort);

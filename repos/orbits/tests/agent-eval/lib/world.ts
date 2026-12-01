@@ -24,6 +24,9 @@ export const SECTION_KINDS = {
   profiles: "profile",
   notification_settings: "notification_setting",
   relationship_tiers: "relationship_tier",
+  // RSI p1 (PRB fixture gaps): inbox items with a live source, an active goal plan.
+  inbox_items: "inbox_item",
+  plans: "plan",
 } as const;
 
 export type RecordKind = (typeof SECTION_KINDS)[keyof typeof SECTION_KINDS];

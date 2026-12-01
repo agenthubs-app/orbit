@@ -704,6 +704,78 @@ export function createWorldWriter(world: string, clock: string) {
     count(report, record.account, "relationship_tiers");
   }
 
+  /**
+   * RSI p1 (PRB fixture gap): an inbox item, written by the product's inbox upserter (the path every producer uses) with a
+   * live source, so the inbox list shows it. `source: { todo: <id> }` is a reminder of a seeded to-do (its current version
+   * is the source revision); `source: { event: <id> }` is an organiser's notice about a platform event (always available).
+   * Fields: title, reason, at (occurredAt), due (a reminder's time; default: the to-do's due or plan), read (true / false).
+   */
+  async function writeInboxItem(record: FixtureRecord): Promise<void> {
+    const actorId = actorOf(record.account);
+    const data = record.data;
+    const { createConfiguredTransactionalPostgresRuntime } = await import("../../../shared/storage/transactional-postgres");
+    const runtime = createConfiguredTransactionalPostgresRuntime();
+    if (!runtime) throw new Error("no transactional Postgres runtime");
+    const { createInboxRecordUpserter } = await import("../../../features/notifications/inbox-record-service");
+    const { createPostgresInboxRecordTransaction } = await import("../../../features/notifications/storage/inbox-record-repository");
+    const { acquireSyncCommitOrderLock } = await import("../../../features/sync/commit-order-lock");
+    const at = String(data.at ?? new Date(Date.parse(clock) - 3_600_000).toISOString());
+    const source = (data.source ?? {}) as { todo?: string; event?: string };
+    const text = { reason: String(data.reason ?? ""), title: String(data.title ?? "") };
+    let item: Record<string, unknown>;
+    if (source.todo) {
+      const taskId = idOf(String(source.todo));
+      if (!taskId) throw new Error(`inbox item : to-do  is not seeded`);
+      const row = (await runtime.client.query<{ payload: Record<string, any>; updated_at: unknown }>("select payload, updated_at from orbit_records where workspace_id = $1 and collection_name = 'tasks' and record_id = $2 and user_id = $3", [runtime.workspaceId, taskId, actorId])).rows[0];
+      if (!row) throw new Error(`inbox item : to-do  not found`);
+      const entity = (row.payload.task ?? row.payload) as Record<string, any>;
+      const revision = String(entity.version ?? entity.updatedAt ?? (row.updated_at instanceof Date ? row.updated_at.toISOString() : row.updated_at));
+      const due = String(data.due ?? entity.dueAt ?? (entity.plannedDate ? `${entity.plannedDate}T09:00:00+09:00` : at));
+      item = { actions: ["read", "dismiss"], dueAt: new Date(due).toISOString(), kind: "reminder", object: { id: taskId, name: String(entity.title ?? text.title) }, origin: "user", sources: [{ occurredAt: at, readAt: at, sourceId: taskId, sourceKind: "task", sourceRevision: revision }], target: { id: taskId, kind: "task", status: "available" } };
+    } else if (source.event) {
+      const eventId = idOf(String(source.event)) ?? String(source.event);
+      item = { actions: ["read", "dismiss"], kind: "update", object: { id: eventId, name: text.title }, origin: "business", sources: [{ objectId: eventId, occurredAt: at, readAt: at, sourceId: `agent-eval:${record.id}`, sourceKind: "event_host_notice", sourceRevision: "change" }], target: { href: `/app/events/${encodeURIComponent(eventId)}`, id: eventId, kind: "event", status: "available" } };
+    } else throw new Error(`inbox item ${record.id}: source must name a todo or an event`);
+    const upsert = createInboxRecordUpserter({
+      now: () => at,
+      transaction: (owner, operation) => runtime.client.transaction(async (executor) => {
+        await acquireSyncCommitOrderLock(executor);
+        return operation(await createPostgresInboxRecordTransaction({ actorId: owner, executor, workspaceId: runtime.workspaceId }));
+      }),
+    });
+    const saved = await upsert({ ...item, actorId, occurredAt: at, reason: text.reason, semanticKey: `agent-eval:${record.id}`, title: text.title, ...(data.read === true ? { readAt: at } : {}) } as never);
+    report.ids[record.id] = (saved as { id: string }).id;
+    count(report, record.account, "inbox_items");
+  }
+
+  /**
+   * RSI p1 (PRB fixture gap): an active goal plan, created through the plan service's own entry for a confirmed draft
+   * (createPlanFromDraft). Fields: goal (text), kind (a goal kind), types: [{ label, target, allocation }] (allocations and
+   * the event block's add up to 100, steps of 5), event: { target, allocation }.
+   */
+  async function writePlan(record: FixtureRecord): Promise<void> {
+    const actorId = actorOf(record.account);
+    const data = record.data;
+    const { resolvePlanV2Service } = await import("../../../features/plans/v2/service-factory");
+    const resolved = resolvePlanV2Service({ actorId, mode: "live" } as never);
+    if (!resolved.success) throw new Error("the plan service is not configured");
+    const types = ((data.types ?? []) as { label: string; target?: number; allocation: number }[]).map((type, index) => ({
+      allocation: Number(type.allocation), countRule: "", emoji: "", introRoutes: [], key: `t${index + 1}`, questions: [], recognizeHints: [], roleSituation: String(type.label), shortLabel: String(type.label), shortLabelId: "custom", slot: "custom", targetCount: Number(type.target ?? 1), why: "",
+    }));
+    const event = (data.event ?? { allocation: 0, target: 1 }) as { allocation: number; target?: number };
+    const created = await (resolved as { service: { createPlanFromDraft: (input: unknown) => Promise<{ plan: { id?: string; planId?: string } }> } }).service.createPlanFromDraft({
+      content: { allocationReasons: [], basis: [], citations: [], conclusion: String(data.goal), diagnosis: "", event: { allocation: Number(event.allocation), targetCount: Number(event.target ?? 1) }, personTypes: types, steps: [{ doneCriteria: "", key: "s1", personTypeKeys: types.map((type) => type.key), title: String(data.goal), why: "" }] },
+      creationKey: `agent-eval:${record.id}`,
+      goalId: `agent-eval-goal:${record.id}`,
+      goalKind: String(data.kind ?? "sales"),
+      goalText: String(data.goal),
+      manualEditAvailable: true,
+      premise: [],
+    });
+    report.ids[record.id] = String(created.plan.planId ?? created.plan.id ?? record.id);
+    count(report, record.account, "plans");
+  }
+
   async function writeAll(records: readonly FixtureRecord[], labels: Record<string, string>, onProgress?: (message: string) => void): Promise<SeedReport> {
     for (const [label, name] of Object.entries(labels)) await ensureAccount(accountIdentity(label, name));
     const byKind = (kind: FixtureRecord["kind"]) => records.filter((record) => record.kind === kind);
@@ -747,6 +819,9 @@ export function createWorldWriter(world: string, clock: string) {
     await step("notification_setting", 1, writeNotificationSetting);
     // after every record the tiers are computed from
     await step("relationship_tier", 1, writeRelationshipTiers);
+    // RSI p1: inbox items point at seeded to-dos; plans stand alone.
+    await step("inbox_item", 1, writeInboxItem);
+    await step("plan", 1, writePlan);
     for (const kind of ["connection", "card"] as const) {
       // AG17: an external connection is not seeded; the runner makes it through the product's authorization flow when a case uses it.
       for (const record of byKind(kind)) gap(report, record.id, kind, kind === "connection" ? "made by the runner through the product's authorization flow when a case uses it (AG17), not by the seed" : `${kind} cannot be written by the current product; arrives in a later sprint`);
@@ -791,7 +866,7 @@ export function createWorldWriter(world: string, clock: string) {
     await Promise.allSettled([configured.client.close(), runtime.client.close(), events.client.close()]);
   }
 
-  return { actorOf, close, ensureAccount, report, setMemorySettings, writeNotificationSetting, writeProfile, writeRelationshipTiers, updatePlatformEvent, updateRule, updateTodo, writePushDevice, writeAll, writeAttendance, writeContact, writeConversation, writeMemo, writeMemory, writePrivateEvent, writeRule, writeSchedule, writeTodo };
+  return { actorOf, close, ensureAccount, report, setMemorySettings, writeInboxItem, writeNotificationSetting, writePlan, writeProfile, writeRelationshipTiers, updatePlatformEvent, updateRule, updateTodo, writePushDevice, writeAll, writeAttendance, writeContact, writeConversation, writeMemo, writeMemory, writePrivateEvent, writeRule, writeSchedule, writeTodo };
 }
 
 export type WorldWriter = ReturnType<typeof createWorldWriter>;
