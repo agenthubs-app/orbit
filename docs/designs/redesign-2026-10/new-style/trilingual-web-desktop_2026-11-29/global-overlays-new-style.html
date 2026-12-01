@@ -67,7 +67,7 @@ const JP = {
   grip: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/>',
 };
 const J = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${JP[n]}</svg>`;
-const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
+const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch${on === 'search' ? ' on' : ''}" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
 const B = (t, p) => `<span class="btn3 xs${p ? ' p' : ''}">${t}</span>`;
 const chip = (t, k = 'plain') => `<span class="ptag ${k}">${t}</span>`;
 const av = (a) => `<span class="avM xs">${a}</span>`;
@@ -99,7 +99,8 @@ const netRight = (sk) => `<div class="card"><div class="ch"><b>人脈分析</b><
   ${sk ? '<div class="gl-skc"><span class="bone"></span><span class="bone" style="width:80%"></span><span class="bone" style="width:60%"></span><span class="bone" style="width:70%"></span></div>' : `<div class="kv2"><div class="l"><span>多い業界</span></div><div class="v">投資・金融 74 · 製造業 57 · SaaS・IT 49</div></div>
   <div class="kv2"><div class="l"><span>出会った場所</span></div><div class="v">イベント 142 · 紹介 61 · 訪問・商談 52</div></div>
   <div class="kv2"><div class="l"><span>情報の濃さ</span></div><div class="v">濃い 41 · ふつう 171 · 薄い 74</div></div>`}</div>`;
-const netPage = (o = {}) => side('users') + `<section class="main3" style="--rcol:400px">${netHead(o)}<div class="grid"><div class="col">${o.list || netList()}</div><div class="col">${netRight(o.sk)}</div></div></section>`;
+/* 12-01 用户定（产品 G2f）：⌘K 开着时左栏高亮「検索」，不再高亮所在页 */
+const netPage = (o = {}) => side(o.search ? 'search' : 'users') + `<section class="main3" style="--rcol:400px">${netHead(o)}<div class="grid"><div class="col">${o.list || netList()}</div><div class="col">${netRight(o.sk)}</div></div></section>`;
 
 /* ======================= ⌘K ======================= */
 const cmdk = (q, body, o = {}) => `<div class="ovl gl-top"><div class="mdl gl-cmdk">
@@ -309,13 +310,13 @@ const mfModal = (k) => {
 /* ======================= 画板 ======================= */
 const BOARDS = [
   '一 · ⌘K 全局搜索（入口：任何页面按 ⌘K / Ctrl+K；鼠标入口目前只有 iOrbit 页签行「⌘K どこからでも」——产品的页头 🔍 圆钮在新风格里没画，待定）',
-  ['⌘K · 開いた直後', '入口：任意页面按 ⌘K / Ctrl+K（鼠标 = iOrbit 页签行「⌘K どこからでも」）。入力前：入力前：最近の検索（消去できる）+ こんな検索もできます + 意味検索の説明。产品 copy/search.ts recent / examples / semanticHint。手法：空状态 = 真实示例（最近の検索 + こんな検索もできます），面板不加装饰', netPage() + cmdk('', K_INIT)],
-  ['⌘K · 名前で検索', '入口：⌘K 面板里输入。「高橋」：人 · 2 / イベント · 1 / 会話 · 1 / コマンド。一致した文字 = 主色字；人の右 = 状態（推進中 / 知り合い）；当前行 = 主色浅底 + ↵。手法：结果行自带图形（头像 / 关联圆）+ 状态 Tag 分主次；不加预览栏（产品面板没有预览区）', netPage() + cmdk('高橋', K_NAME)],
-  ['⌘K · 意味検索', '入口：同上（输入的是一类人）。「投資家」：先一句「意味で検索 … 23人（一致 9 · 関連 14）」，每行右侧写匹配理由（役職 / 会社 / メモ / 紹介可能）——处处有据。手法：图形锚点 = 那一句右端「一致 / 関連」分段条（主色 / 主色浅，数字只在句中出现一次）', netPage() + cmdk('投資家', K_SEM, { lb: '意味検索' })],
-  ['⌘K · 結果なし', '入口：同上。说清找过什么（286 人的名前・会社・役職・メモ），再给两组真实去处：近い条件なら（变成筛选）/ ほかの方法（问 iOrbit 引荐路线、去活动找）。手法：空 = 真实下一步（变成筛选 / 问 iOrbit / 去活动找），不放示例行', netPage() + cmdk('半導体 商社', K_NONE)],
-  ['⌘K · 検索中', '入口：同上（等待结果）。结果位先放骨架行，「iOrbit に聞く」这一行不用等搜索、一直可用。手法：加载保持简单：与结果同形的骨架行', netPage() + cmdk('伊藤', K_LOAD, { lb: '検索中…' })],
-  ['⌘K · 検索できない', '入口：同上（接口失败）。接口失败：一句 + 再試行；限流时同一位置写「少し待ってからもう一度」。iOrbit 那一行仍可用。手法：出错保持简单：一句 + 再試行', netPage() + cmdk('伊藤', K_FAIL)],
-  ['人脈 → ⌘K → iOrbit に聞く', '入口：人脈 页按 ⌘K › 结果最后一行「iOrbit に聞く：「…」」/ ⌘↵。带着这页的上下文去 iOrbit（只预填，不发送）。手法：图形锚点 = 同一个「一致 / 関連」分段条', netPage() + cmdk('製造業の販路を探している人', K_ASK, { lb: '意味検索' })],
+  ['⌘K · 開いた直後', '入口：任意页面按 ⌘K / Ctrl+K（鼠标 = iOrbit 页签行「⌘K どこからでも」）。入力前：入力前：最近の検索（消去できる）+ こんな検索もできます + 意味検索の説明。产品 copy/search.ts recent / examples / semanticHint。手法：空状态 = 真实示例（最近の検索 + こんな検索もできます），面板不加装饰', netPage({ search: 1 }) + cmdk('', K_INIT)],
+  ['⌘K · 名前で検索', '入口：⌘K 面板里输入。「高橋」：人 · 2 / イベント · 1 / 会話 · 1 / コマンド。一致した文字 = 主色字；人の右 = 状態（推進中 / 知り合い）；当前行 = 主色浅底 + ↵。手法：结果行自带图形（头像 / 关联圆）+ 状态 Tag 分主次；不加预览栏（产品面板没有预览区）', netPage({ search: 1 }) + cmdk('高橋', K_NAME)],
+  ['⌘K · 意味検索', '入口：同上（输入的是一类人）。「投資家」：先一句「意味で検索 … 23人（一致 9 · 関連 14）」，每行右侧写匹配理由（役職 / 会社 / メモ / 紹介可能）——处处有据。手法：图形锚点 = 那一句右端「一致 / 関連」分段条（主色 / 主色浅，数字只在句中出现一次）', netPage({ search: 1 }) + cmdk('投資家', K_SEM, { lb: '意味検索' })],
+  ['⌘K · 結果なし', '入口：同上。说清找过什么（286 人的名前・会社・役職・メモ），再给两组真实去处：近い条件なら（变成筛选）/ ほかの方法（问 iOrbit 引荐路线、去活动找）。手法：空 = 真实下一步（变成筛选 / 问 iOrbit / 去活动找），不放示例行', netPage({ search: 1 }) + cmdk('半導体 商社', K_NONE)],
+  ['⌘K · 検索中', '入口：同上（等待结果）。结果位先放骨架行，「iOrbit に聞く」这一行不用等搜索、一直可用。手法：加载保持简单：与结果同形的骨架行', netPage({ search: 1 }) + cmdk('伊藤', K_LOAD, { lb: '検索中…' })],
+  ['⌘K · 検索できない', '入口：同上（接口失败）。接口失败：一句 + 再試行；限流时同一位置写「少し待ってからもう一度」。iOrbit 那一行仍可用。手法：出错保持简单：一句 + 再試行', netPage({ search: 1 }) + cmdk('伊藤', K_FAIL)],
+  ['人脈 → ⌘K → iOrbit に聞く', '入口：人脈 页按 ⌘K › 结果最后一行「iOrbit に聞く：「…」」/ ⌘↵。带着这页的上下文去 iOrbit（只预填，不发送）。手法：图形锚点 = 同一个「一致 / 関連」分段条', netPage({ search: 1 }) + cmdk('製造業の販路を探している人', K_ASK, { lb: '意味検索' })],
   ['iOrbit · 人脈の文脈つきで開いた', '入口：⌘K ›「iOrbit に聞く」。⌘K 交过来的样子：新しい会話，输入条里是刚才那句（光标在末尾），上方「このページを文脈に含める」开关 = 人脈 · 業界 製造業 · 12人；关掉 =「オフ · 人脈ページの情報は送信しません」。发送仍由用户按「質問する」。手法：对象预览 = 文脈行加头像叠（这页的人），开关在最右', ioPage(ioHome({ typed: '製造業の販路を探している人', pre: `<div class="gl-ctx">${I('users')}<div class="tx"><b>このページを文脈に含める</b><span>人脈 · 業界 製造業 · 12人</span></div>${stk(['伊', '鈴', '松'])}<span class="sw on"><i></i></span></div>` }), { cvt: CVT('新しい会話', '人脈・イベント・予定を知っている秘書'), ctx: '「製造業の販路を探している人」 · ⌘K から', conv: { on: 'none' } })],
 
   '二 · iOrbit 二级（会話メニュー / 文脈を追加 / 生成中 / 根拠 / 実行後 / 额度 / 停用）',

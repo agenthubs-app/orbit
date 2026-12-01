@@ -215,7 +215,22 @@ NS.meta = (lead, label, sub, tone = '') => `<div class="tc mcell"><span class="l
   const GLYPH = '<svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="12.5" ry="6" transform="rotate(-28 16 16)" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="16" cy="16" r="4.6" fill="#fff"/><circle cx="26.4" cy="10.3" r="2.4" fill="#fff"/></svg>';
   window.NS = window.NS || {};
   NS.human = human; NS.AV_SET = AV_SET; NS.AV_BG = AV_BG;
+  /* 12-02 · 电脑左栏账号入口（产品 NsShell G2e，0c43a01c0）：「設定」正上方 = 本人头像 + 名字，点开账号菜单（.pop/.mi/.sep）。
+     DOM 与产品一致：<a role="button" data-ns-me-trigger><span class="avM xs self">佐</span><span>名字</span></a>；样式沿用 .side3 a。 */
+  const ME = '佐藤 健';
+  const rail = () => {
+    document.querySelectorAll('.m3 .side3').forEach((s) => {
+      if (s.querySelector('[data-ns-me-trigger]')) return;
+      const links = s.querySelectorAll(':scope > a'); const set = links[links.length - 1];
+      if (!set || set.classList.contains('ns-sch')) return;
+      const a = document.createElement('a');
+      a.setAttribute('role', 'button'); a.setAttribute('data-ns-me-trigger', ''); a.setAttribute('aria-haspopup', 'menu'); a.title = ME;
+      a.innerHTML = `<span class="avM xs self">${ME[0]}</span><span>${ME}</span>`;
+      s.insertBefore(a, set);
+    });
+  };
   const apply = () => {
+    rail();
     document.querySelectorAll('.m3 :is(.side3, .mw-shell, .mw-brand, .st2-brand) .lg:not(.g), .m3 .au-lg:not(.g)').forEach((l) => { l.classList.add('g'); l.innerHTML = GLYPH; });
     document.querySelectorAll('.m3 :is(.avM, .avL):not(.hum)').forEach((a) => {
       const t = (a.textContent || '').trim();
