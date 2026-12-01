@@ -25,6 +25,7 @@ import {
   type OrbitAiEventRecommendationResult,
 } from "./event-recommendation-service";
 import type { OrbitAgentArtifactTaskService } from "./service";
+import { LANGUAGE_VARIANT_SLASH } from "../../shared/compute/language-variants";
 
 export const ORBIT_AGENT_EVENT_RECOMMENDATION_ARTIFACT_SOURCE =
   "runtime:features/orbit-ai/event-recommendation-artifact-service.ts" as const;
@@ -175,7 +176,7 @@ function confidenceLabelFor(
 // 模型输入前按语言挑出单一段。
 export function bilingualSegment(text: string, locale: ArtifactLocale): string {
   const segments = text
-    .split(/\s*\/\s*/)
+    .split(LANGUAGE_VARIANT_SLASH)
     .map((segment) => segment.trim())
     .filter(Boolean);
 

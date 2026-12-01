@@ -31,6 +31,7 @@ import {
 } from "./contact-recommendation-matching";
 import type { SearchTermExtractionResult } from "./language-normalization-service";
 import type { OrbitAgentArtifactTaskService } from "./service";
+import { LANGUAGE_VARIANT_SLASH } from "../../shared/compute/language-variants";
 
 // 查询侧的英文检索词抽取能力（由 language-normalization-service 提供）。
 // 注入它 = 启用"模型抽词 + 确定性搜索"；不注入 = 保持纯正则、同步行为。
@@ -205,7 +206,7 @@ function localizeRecommendationContext(
 
   const withoutDiagnostic = raw.split(RELATIONSHIP_SEARCH_DIAGNOSTIC).join(" ");
   const segments = withoutDiagnostic
-    .split(/\s*\/\s*/)
+    .split(LANGUAGE_VARIANT_SLASH)
     .map((segment) => humanizeIdentifiers(segment).replace(/\s+/g, " ").trim())
     .filter(Boolean);
   const localized = Array.from(

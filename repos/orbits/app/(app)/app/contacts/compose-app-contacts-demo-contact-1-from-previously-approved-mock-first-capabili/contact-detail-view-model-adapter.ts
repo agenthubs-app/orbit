@@ -18,6 +18,7 @@ import type {
   OrbitContactView,
 } from "../../orbit-contacts-route-view-model";
 import type { OrbitLanguage } from "../../orbit-language-core";
+import { LANGUAGE_VARIANT_SLASH } from "../../../../../shared/compute/language-variants";
 
 function strengthFromScore(score: number): OrbitContactStrength {
   if (score >= 75) {
@@ -339,7 +340,7 @@ function segmentMatchesLanguage(
 
 function displaySegment(value: string, language: OrbitLanguage): string {
   const segments = value
-    .split(/\s*\/\s*/)
+    .split(LANGUAGE_VARIANT_SLASH)
     .map((segment) => segment.replace(/\s+/g, " ").trim())
     .filter(Boolean);
 

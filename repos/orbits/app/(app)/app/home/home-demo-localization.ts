@@ -7,6 +7,7 @@
 // 只做展示层兜底，不改动 profile service / 契约 / 测试。
 
 import type { OrbitLanguage } from "../orbit-language-core";
+import { LANGUAGE_VARIANT_SLASH } from "../../../../shared/compute/language-variants";
 
 function active(language: OrbitLanguage): boolean {
   return language !== "en";
@@ -74,7 +75,7 @@ function lookup(value: string, language: OrbitLanguage): string | null {
 // 双语 "中文 / English" 里挑出中文段和英文段。
 function pickBilingualSegments(value: string): { chinese: string; english: string } | null {
   const segments = value
-    .split(/\s*\/\s*/)
+    .split(LANGUAGE_VARIANT_SLASH)
     .map((segment) => segment.trim())
     .filter(Boolean);
   if (segments.length < 2) {
