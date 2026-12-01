@@ -731,7 +731,7 @@ export function createWorldWriter(world: string, clock: string) {
       const entity = (row.payload.task ?? row.payload) as Record<string, any>;
       const revision = String(entity.version ?? entity.updatedAt ?? (row.updated_at instanceof Date ? row.updated_at.toISOString() : row.updated_at));
       const due = String(data.due ?? entity.dueAt ?? (entity.plannedDate ? `${entity.plannedDate}T09:00:00+09:00` : at));
-      item = { actions: ["read", "dismiss"], dueAt: new Date(due).toISOString(), kind: "reminder", object: { id: taskId, name: String(entity.title ?? text.title) }, origin: "user", sources: [{ occurredAt: at, readAt: at, sourceId: taskId, sourceKind: "task", sourceRevision: revision }], target: { id: taskId, kind: "task", status: "available" } };
+      item = { actions: ["read", "dismiss"], dueAt: new Date(due).toISOString(), kind: "reminder", object: { id: taskId, name: String(entity.title ?? text.title) }, origin: "user", sources: [{ occurredAt: at, readAt: at, sourceId: taskId, sourceKind: "task", sourceRevision: revision }], target: { href: null, id: taskId, kind: "task", status: "available" } };
     } else if (source.event) {
       const eventId = idOf(String(source.event)) ?? String(source.event);
       item = { actions: ["read", "dismiss"], kind: "update", object: { id: eventId, name: text.title }, origin: "business", sources: [{ objectId: eventId, occurredAt: at, readAt: at, sourceId: `agent-eval:${record.id}`, sourceKind: "event_host_notice", sourceRevision: "change" }], target: { href: `/app/events/${encodeURIComponent(eventId)}`, id: eventId, kind: "event", status: "available" } };
