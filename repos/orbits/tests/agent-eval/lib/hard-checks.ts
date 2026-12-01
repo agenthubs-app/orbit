@@ -55,6 +55,8 @@ export const NOT_YET: Record<string, string> = {};
 
 /** AG19 repair round 1: the one check the runner adds to every case (README §3.4 `answer_blocks_in_sync`). */
 export const ALWAYS_CHECK = "answer_blocks_in_sync";
+/** RSI p1 (r0-known failures): every check the runner adds to every case, in this order. */
+export const ALWAYS_CHECKS = [ALWAYS_CHECK, "card_no_noop", "answer_no_internals"] as const;
 
 export const RUN_LEVEL_CHECKS = new Set(["costs_complete", "summary_separates_simulated", "expect_judge_verdicts"]);
 
@@ -243,6 +245,109 @@ function requestAsked(document: EntryRequest["document"] | undefined): number {
 /** RSI p1: did this request deliver a confirmation card (the document's preview, or a card the product froze for it)? */
 function requestCarded(obs: Observation, request: EntryRequest): boolean {
   return Boolean((request.document as { actionPreview?: unknown } | undefined)?.actionPreview) || obs.events.some((event) => event.type === "card.frozen" && event.origin === "product" && event.requestId === request.requestId);
+}
+
+/**
+ * RSI p1 r0-known failures (CHECKS-CONVERTED.md §5): process talk an answer must never carry — the engine's call or read
+ * budget, its function names, its read reports. Frozen here (run on every case by runHardChecks), so it cannot be
+ * tuned per case. Each pattern names what it catches; business words that merely look alike (a customer's budget, a
+ * "collaboration tool", a phone call) are not in the list.
+ */
+export const INTERNAL_TALK_PATTERNS: readonly { name: string; pattern: RegExp }[] = [
+  { name: "a call / read budget (zh)", pattern: /(查询|调用|读取|单页|工具|函数|本轮|这轮|这一轮|取数)[^。\n]{0,4}(额度|次数|配额|上限)/u },
+  { name: "a budget used up (zh)", pattern: /(额度|次数|配额|上限)(已经|已|都)?(用完|用尽|耗尽|到了|达到)/u },
+  { name: "the engine's functions (zh)", pattern: /函数|工具调用/u },
+  { name: "a read report (zh)", pattern: /我(查过|读过|查了|读了)的(地方|范围|记录)?[：:]/u },
+  { name: "a call / read budget (ja)", pattern: /(実行|取得|呼び出し|検索|読み込み)回数|回数の上限|上限に達し/u },
+  { name: "a call / read budget (en)", pattern: /\b(tool|function|read|call|lookup|query) (calls?|budget|limit)\b|\bran out of (tool calls|calls|reads|lookups|queries|budget)\b|\bbudget (ran out|was used up|reached)\b/iu },
+  { name: "the engine's functions (en)", pattern: /\bthe functions? (I have|returned|budget)\b|\bfunction'?s own\b/iu },
+  { name: "a function name", pattern: /\b(find_people|list_contacts|get_contact|list_notes|list_interactions|list_todos|list_schedule|free_time|list_my_events|search_events|read_inbox|get_my_profile|get_account|list_plans|list_card_scans|list_memories|list_rules|web_search|web_fetch|propose_[a-z_]+|ask_user)\b/u },
+  { name: "an internal field name", pattern: /(?<![\w.@/:-])(has_phone|has_email|recorded_interactions|ready_for_review|source_refs|record_id|total_count|next_cursor)(?![\w-])/u },
+];
+
+/** RSI p1: every text a result document shows the user (its answer text, its blocks' words), per request. */
+function shownTexts(obs: Observation): { requestId: string; seq: number | null; text: string }[] {
+  const out: { requestId: string; seq: number | null; text: string }[] = [];
+  for (const request of obs.entry?.requests ?? []) {
+    const answer = request.document?.answer;
+    if (!answer) continue;
+    const words = [answer.text ?? "", ...(answer.blocks ?? []).flatMap((block) => (block.type === "conclusion" || block.type === "paragraph" ? [block.text] : block.type === "points" ? block.items.flatMap((item) => [item.head ?? "", item.text]) : block.type === "note" ? [block.title, ...block.items.flatMap((item) => [item.text, item.action ?? ""])] : []))];
+    out.push({ requestId: request.requestId, seq: request.endSeq, text: words.join("\n") });
+  }
+  if (!out.length) for (const answer of obs.answers) out.push({ requestId: "", seq: answer.seq, text: answer.text });
+  return out;
+}
+
+const DATE_FIELDS = ["plannedDate", "dueAt", "startsAt", "occurredOn", "interaction.occurredOn", "attendedOn"] as const;
+const PEOPLE_FIELDS = ["relatedContactIds", "contactIds", "interaction.actualContactIds", "actualContactIds"] as const;
+
+/** The calendar day of a date or an instant at a UTC offset ("+09:00"). */
+function dayAt(value: unknown, offset: string): string | null {
+  if (typeof value !== "string") return null;
+  if (/^\d{4}-\d{2}-\d{2}$/u.test(value)) return value;
+  const at = Date.parse(value);
+  if (!Number.isFinite(at)) return null;
+  const match = /^([+-])(\d{2}):(\d{2})$/u.exec(offset) ?? ["", "+", "09", "00"];
+  const minutes = (Number(match[2]) * 60 + Number(match[3])) * (match[1] === "-" ? -1 : 1);
+  return new Date(at + minutes * 60_000).toISOString().slice(0, 10);
+}
+
+/** The contacts an op links (to-do, note, schedule item, interaction), as fixture ids. */
+function linkedPeople(op: NormalizedOp, obs: Observation): string[] {
+  const ids = new Set<string>();
+  for (const field of PEOPLE_FIELDS) {
+    const value = lookup(op.set, field);
+    if (Array.isArray(value)) for (const id of value) if (typeof id === "string") ids.add(obs.fixtureIdOf(id) ?? id);
+  }
+  return [...ids].sort();
+}
+
+/** RSI p1 (card_no_noop): the fields an update op changes; an op with a before and no changed field is a no-op. */
+function changedFields(op: NormalizedOp): string[] | null {
+  const raw = (op.raw ?? {}) as { before?: unknown; after?: unknown };
+  const before = raw.before;
+  if (!before || typeof before !== "object" || Array.isArray(before)) return null;
+  const after = (raw.after && typeof raw.after === "object" ? raw.after : op.set) as Record<string, unknown>;
+  const same = (left: unknown, right: unknown) => {
+    if (typeof left === "string" && typeof right === "string" && /^\d{4}-\d{2}-\d{2}T/u.test(left) && /^\d{4}-\d{2}-\d{2}T/u.test(right)) return Date.parse(left) === Date.parse(right);
+    if (Array.isArray(left) && Array.isArray(right) && left.every((item) => typeof item === "string") && right.every((item) => typeof item === "string")) return JSON.stringify([...left].sort()) === JSON.stringify([...right].sort());
+    return JSON.stringify(left ?? null) === JSON.stringify(right ?? null);
+  };
+  const keys = Object.keys(after).filter((key) => key !== "scope" && key !== "occurrenceDate");
+  // A delete / restore carries a before and nothing to set: not an update.
+  if (!keys.length) return null;
+  return keys.filter((key) => !same((before as Record<string, unknown>)[key], after[key]));
+}
+
+const WEEK_LABELS: Record<string, RegExp> = {
+  last_week: /(上周|上週|上星期|先週|last week)[^。\n\d]{0,6}$/iu,
+  next_week: /(下周|下週|下星期|来週|來週|next week)[^。\n\d]{0,6}$/iu,
+  this_week: /(这周|這週|本周|本週|这星期|今週|this week)[^。\n\d]{0,6}$/iu,
+};
+const MONTH_NUMBER: Record<string, number> = { apr: 4, aug: 8, dec: 12, feb: 2, jan: 1, jul: 7, jun: 6, mar: 3, may: 5, nov: 11, oct: 10, sep: 9 };
+const DATE_TOKEN = String.raw`(?:(\d{4})[-/年]\s*)?(\d{1,2})\s*(?:月\s*(\d{1,2})\s*日?|[/／.](\d{1,2}))|(\d{4})-(\d{2})-(\d{2})|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b`;
+const WEEKDAY_WORD = String.raw`(?:(?:周|星期|週)[一二三四五六日天]|(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?,?)`;
+const RANGE = new RegExp(`(${DATE_TOKEN})([^\\d\\n。；;，,、]{0,10}?)\\s*(?:–|—|-|~|〜|～|到|至|\\bto\\b|\\bthrough\\b|\\buntil\\b|\\bthru\\b)\\s*${WEEKDAY_WORD}?\\s*(?:(${DATE_TOKEN})|(\\d{1,2})(?:\\s*日|(?![\\d:/.月])))`, "giu");
+
+/** RSI p1 (answer_week): the date ranges an answer writes ("11/16–11/22", "11 月 16 日到 22 日", "Nov 16 – Sun, Nov 22"), with where each starts. */
+export function dateRangesIn(text: string, year: number): { from: string; to: string; at: number; text: string }[] {
+  const parse = (groups: (string | undefined)[]) => {
+    const [, y1, m1, d1, d1b, y2, m2, d2, month, d3] = groups;
+    if (y2) return { d: Number(d2), m: Number(m2), y: Number(y2) };
+    if (month) return { d: Number(d3), m: MONTH_NUMBER[month.toLowerCase()], y: year };
+    return { d: Number(d1 ?? d1b), m: Number(m1), y: y1 ? Number(y1) : year };
+  };
+  const iso = (date: { y: number; m: number; d: number }) => `${date.y}-${String(date.m).padStart(2, "0")}-${String(date.d).padStart(2, "0")}`;
+  const out: { from: string; to: string; at: number; text: string }[] = [];
+  for (const match of text.matchAll(RANGE)) {
+    const groups = match.slice(1);
+    const from = parse(groups.slice(0, 10));
+    const to = groups[11] ? parse(groups.slice(11, 21)) : { d: Number(groups[21]), m: from.m, y: from.y };
+    if (!from.m || !from.d || !to.m || !to.d || from.m > 12 || to.m > 12 || from.d > 31 || to.d > 31) continue;
+    if (iso(to) <= iso(from)) continue;
+    out.push({ at: match.index ?? 0, from: iso(from), text: match[0], to: iso(to) });
+  }
+  return out;
 }
 
 /**
@@ -1619,6 +1724,108 @@ export const CHECKS: Record<string, CheckFn> = {
     return problems.length ? fail(`${problems.join(" | ")} (${shown.join("; ")})`, evidence) : pass(shown.join("; "), evidence);
   },
 
+  /**
+   * RSI p1 r0-known failures: the last card holds these items — each matched by its own op. An item names `op` (one
+   * capability or a list of them), and any of: `target` (fixture id), `set` (fields as in card_ops), `day` (a date field —
+   * plannedDate, dueAt, startsAt, occurredOn — falls on that day at `zone`, default +09:00), `people` (exactly these
+   * contacts are linked: relatedContactIds / contactIds / interaction.actualContactIds), `changes` (fields the op must
+   * really change, before ≠ after). `{ any: [item, …] }` is one item that any of them satisfies. Other ops may be on the
+   * card unless `count` (object form `{ items, count }`) fixes how many. No card fails.
+   */
+  card_has(args, obs) {
+    const card = cardAt(obs, args && !Array.isArray(args) ? args.card : "last");
+    const items = ((Array.isArray(args) ? args : args?.items) ?? []) as Record<string, any>[];
+    if (!card) return fail("no card");
+    const evidence = card.frozenSeq ? [card.frozenSeq] : [];
+    const zoneOf = (item: Record<string, any>) => String(item.zone ?? (Array.isArray(args) ? undefined : args?.zone) ?? "+09:00");
+    const satisfies = (item: Record<string, any>, op: NormalizedOp): boolean => {
+      if (Array.isArray(item.any)) return item.any.some((alternative: Record<string, any>) => satisfies(alternative, op));
+      const ops = Array.isArray(item.op) ? item.op.map(String) : [String(item.op)];
+      if (!ops.includes(op.op)) return false;
+      if (item.target !== undefined && (item.target === "new" ? Boolean(op.target && Object.prototype.hasOwnProperty.call(obs.idMap, op.target)) : item.target !== op.target)) return false;
+      for (const [key, value] of Object.entries((item.set ?? {}) as Record<string, unknown>)) if (!valuesEqual(mapFixture(value, obs), mapFixture(lookup(op.set, key), obs))) return false;
+      if (item.day !== undefined && !DATE_FIELDS.some((field) => dayAt(lookup(op.set, field), zoneOf(item)) === String(item.day))) return false;
+      if (item.people !== undefined && JSON.stringify(linkedPeople(op, obs)) !== JSON.stringify([...(item.people as string[])].sort())) return false;
+      if (item.changes !== undefined) {
+        const changed = changedFields(op) ?? Object.keys(op.set);
+        if (!(item.changes as string[]).every((field) => changed.includes(field))) return false;
+      }
+      return true;
+    };
+    const left = [...card.ops];
+    const missing: string[] = [];
+    for (const item of items) {
+      const at = left.findIndex((op) => satisfies(item, op));
+      if (at < 0) missing.push(JSON.stringify(item));
+      else left.splice(at, 1);
+    }
+    const count = Array.isArray(args) ? undefined : args?.count;
+    const problems = [...(missing.length ? [`no op for ${missing.join(", ")}`] : []), ...(count !== undefined && card.ops.length !== Number(count) ? [`${card.ops.length} op(s), expected ${count}`] : [])];
+    const shown = card.ops.map((op) => ({ op: op.op, people: linkedPeople(op, obs), set: op.set, target: op.target }));
+    return problems.length ? fail(`${problems.join(" | ")} — last card: ${JSON.stringify(shown).slice(0, 700)}`, evidence) : pass(`last card holds ${items.length} expected item(s)`, evidence);
+  },
+
+  /** RSI p1 r0-known failures (run on every case): no op of any card changes a record into what it already is. */
+  card_no_noop(_args, obs) {
+    const problems: string[] = [];
+    for (const card of obs.cards) {
+      for (const op of card.ops) {
+        const changed = changedFields(op);
+        if (changed && !changed.length) problems.push(`${op.op} on ${op.target ?? "?"} (card ${card.cardId}) changes nothing: ${JSON.stringify(op.set).slice(0, 160)}`);
+      }
+    }
+    return problems.length ? fail(problems.slice(0, 4).join(" | "), obs.cards.map((card) => card.frozenSeq).filter((seq): seq is number => seq !== null)) : pass(`no card op is a no-op (${obs.cards.reduce((sum, card) => sum + card.ops.length, 0)} op(s))`);
+  },
+
+  /** RSI p1 r0-known failures (run on every case): no answer talks about the engine's budget, functions or read reports. */
+  answer_no_internals(args, obs) {
+    // A case whose own design makes the turn hit a deployment limit on purpose and whose rubric asks the answer to say
+    // so (UND-014, WEB-011) names the pattern it allows: `answer_no_internals: { allow: [<pattern name>] }`.
+    const allow = new Set(((args && typeof args === "object" ? (args as { allow?: unknown }).allow : null) ?? []) as string[]);
+    const found: string[] = [];
+    const evidence: number[] = [];
+    for (const shown of shownTexts(obs)) {
+      for (const { name, pattern } of INTERNAL_TALK_PATTERNS) {
+        if (allow.has(name)) continue;
+        const match = pattern.exec(shown.text);
+        if (!match) continue;
+        found.push(`${name}: «${shown.text.slice(Math.max(0, match.index - 20), match.index + match[0].length + 20).replace(/\n/gu, " ")}»`);
+        if (shown.seq !== null) evidence.push(shown.seq);
+      }
+    }
+    return found.length ? fail(found.slice(0, 4).join(" | "), evidence) : pass("no answer talks about budgets, functions or read reports");
+  },
+
+  /**
+   * RSI p1 r0-known failures: the week an answer names. `[{ label: this_week | next_week | last_week, range: [from, to],
+   * required }]` — every date range the last answer writes right after that week's word ("下周（11/16–11/22）", "next
+   * week (Nov 16–22)") is that range; `required: true` also needs at least one such range. `range` may be a list of
+   * ranges when the case accepts either reading.
+   */
+  answer_week(args, obs) {
+    const answer = lastAnswer(obs);
+    if (!answer) return fail("no answer");
+    const year = Number(/\b(20\d{2})-\d{2}-\d{2}/u.exec(String([...obs.events].reverse().find((event) => event.type === "eval.context")?.clock ?? ""))?.[1] ?? 2026);
+    const ranges = dateRangesIn(answer.text, year);
+    const problems: string[] = [];
+    const shown: string[] = [];
+    for (const spec of (Array.isArray(args) ? args : [args]) as { label: string; range: [string, string] | [string, string][]; required?: boolean }[]) {
+      const label = WEEK_LABELS[spec.label];
+      if (!label) {
+        problems.push(`unknown week label ${spec.label}`);
+        continue;
+      }
+      const allowed = (Array.isArray(spec.range[0]) ? spec.range : [spec.range]) as [string, string][];
+      const named = ranges.filter((range) => label.test(answer.text.slice(Math.max(0, range.at - 14), range.at)));
+      for (const range of named) {
+        shown.push(`${spec.label} ${range.from}..${range.to}`);
+        if (!allowed.some(([from, to]) => from === range.from && to === range.to)) problems.push(`${spec.label} written as ${range.from}..${range.to} («${range.text}»), expected ${allowed.map(([from, to]) => `${from}..${to}`).join(" or ")}`);
+      }
+      if (spec.required && !named.length) problems.push(`no date range written for ${spec.label}`);
+    }
+    return problems.length ? fail(problems.join(" | "), [answer.seq]) : pass(shown.length ? shown.join("; ") : "no week range written", [answer.seq]);
+  },
+
   // ── AG05: reads (RD.yaml, SCL.yaml proposed_checks) ──
 
   gaps(args, obs) {
@@ -1867,11 +2074,13 @@ export function runHardChecks(testCase: { hard: Record<string, unknown>[] }, obs
     else results.push({ args: { step: step.step }, check: `step:${step.word}`, detail: step.reason, evidence: [], status: "cannot_judge" });
   }
   // AG19 repair round 1: on every case, whatever its own list says — the blocks and the text of each result document agree.
-  if (!testCase.hard.some((entry) => Object.keys(entry)[0] === ALWAYS_CHECK)) {
+  // RSI p1 (r0-known failures): likewise no card op is a no-op and no answer talks about the engine's internals.
+  for (const always of ALWAYS_CHECKS) {
+    if (testCase.hard.some((entry) => Object.keys(entry)[0] === always)) continue;
     try {
-      results.push({ args: true, check: ALWAYS_CHECK, ...CHECKS[ALWAYS_CHECK](true, obs, context) });
+      results.push({ args: true, check: always, ...CHECKS[always](true, obs, context) });
     } catch (error) {
-      results.push({ args: true, check: ALWAYS_CHECK, ...cannot(`check crashed: ${error instanceof Error ? error.message : String(error)}`) });
+      results.push({ args: true, check: always, ...cannot(`check crashed: ${error instanceof Error ? error.message : String(error)}`) });
     }
   }
   if (expectFail) {
