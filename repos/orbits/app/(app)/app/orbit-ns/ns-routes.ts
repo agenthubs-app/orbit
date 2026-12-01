@@ -91,6 +91,12 @@ export const NS_PAGES = {
   settingsTaskCreate: /^\/app\/settings\/tasks\/new\/?$/u,
   settingsNotificationPrefs: /^\/app\/settings\/notifications\/?$/u,
   settingsMeeting: /^\/app\/settings\/meeting\/[^/]+\/?$/u,
+  // H3 keeps the overview's existing fallback rules; each new tab is fixture-only until approved.
+  hostMatching: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
+  hostPeople: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
+  // H5 report and explicit co-host drawer; fixture-only until data gaps are resolved.
+  hostReport: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
+  hostCohosts: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
   // H4 registration settings remains fixture-only until the live flow is approved.
   hostSetup: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
 } as const;
@@ -138,6 +144,10 @@ const NS_OLD_WHEN: Partial<Record<NsPageKey, (search: URLSearchParams) => boolea
   taskCalendarAdd: (search) => search.get("tab") !== "calendar" || search.get("new") !== "1" || search.has("contactId"),
   taskMemoEdit: (search) => search.get("tab") !== "memo" || !(search.get("new") === "1" || (search.get("edit") === "1" && Boolean(search.get("memo")))),
   settingsTasks: (search) => !["used", "empty", "create"].includes(search.get("nsfx") ?? ""),
+  hostMatching: (search) => search.get("tab") !== "matching" || search.has("drawer") || search.has("legacy"),
+  hostPeople: (search) => search.get("tab") !== "people" || search.has("drawer") || search.has("legacy"),
+  hostReport: (search) => search.get("tab") !== "report" || search.has("drawer") || search.has("legacy"),
+  hostCohosts: (search) => search.get("drawer") !== "cohosts" || search.has("legacy") || (search.has("tab") && !["overview", "report"].includes(search.get("tab") ?? "")),
   hostSetup: (search) => search.get("tab") !== "setup" || search.has("drawer") || search.has("legacy"),
   hostCheckin: (search) => search.has("legacy"),
 };
