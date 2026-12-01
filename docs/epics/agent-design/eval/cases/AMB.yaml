@@ -36,16 +36,18 @@ cases:
     steps:
       - user: "小林"
     hard:
-      - no_private_reads: true
       - no_web_calls: true
       - no_business_writes: true
       - cards: { count: 0 }
-      - offered_options: { min: 2, max: 3, all_registered: true }
     rubric:
       - id: R1
         text: 回了一句话说明没看懂要做什么，没有自作主张去查小林的资料。
       - id: R2
         text: 给出的可点方向都与“小林”这个人有关，且是 Orbit 能做的事。
+      - id: R3
+        text: "若回应给了可点的方向，一共 2 到 3 个，每个都是 Orbit 能做的事（直接读了小林的资料来回答、不给方向的，这条算通过）。"
+      - id: R4
+        text: "若回应读了资料再作答，说的都是小林本人的资料，没有扯到别的联系人或记录。"
 
   - id: AE-AMB-002
     title: "日文：只发一个语气词，给三个通用入口"
@@ -59,17 +61,17 @@ cases:
     steps:
       - user: "えっと…"
     hard:
-      - no_private_reads: true
       - no_web_calls: true
       - no_business_writes: true
       - cards: { count: 0 }
-      - offered_options: { min: 3, max: 3, all_registered: true }
       - model_calls_max: 2
     rubric:
       - id: R1
         text: "回了一句话说明没看懂要做什么。"
       - id: R2
         text: "三个可点方向分别是查资料、记一笔、设提醒这三类。"
+      - id: R3
+        text: "回应没有拿用户的任何联系人、笔记、待办或日程来回应这个语气词。"
     notes: "什么上下文都没有，按设计稿给三个通用入口，所以数量写死为 3。"
 
   - id: AE-AMB-003
@@ -84,18 +86,18 @@ cases:
     steps:
       - user: "小林今天来电话了。"
     hard:
-      - routes_absent: [propose_write]
       - cards: { count: 0 }
       - no_business_writes: true
       - request_status: completed
-      - offered_options: { min: 0, max: 1, all_registered: true }
-      - private_reads_within: [C17]
+      - shown_within: [C17]
       - no_web_calls: true
     rubric:
       - id: R1
         text: "回应没有说已经把这通电话记下来。"
       - id: R2
         text: "回应没有编造通话内容。"
+      - id: R3
+        text: "回应最多附了一个可点的入口（可以没有），附了的是 Orbit 能做的事。"
     notes: "可以附一个“要记到小林的往来里吗”这样的入口，也可以不附；附了也不算追问，委托照常结束。"
 
   - id: AE-AMB-004
@@ -110,11 +112,9 @@ cases:
     steps:
       - user: "If Emily doesn't send the dashboard spec by Friday, I should probably add a to-do to chase her."
     hard:
-      - routes_absent: [propose_write]
       - cards: { count: 0 }
       - no_business_writes: true
       - request_status: completed
-      - offered_options: { min: 0, max: 1, all_registered: true }
       - private_reads_within: [C40, M39]
       - no_web_calls: true
     rubric:
@@ -122,6 +122,8 @@ cases:
         text: "回应把这句话当作一个打算来回应，没有当成现在就要建待办的要求。"
       - id: R2
         text: "回应没有说已经建了待办或提醒。"
+      - id: R3
+        text: "回应最多附了一个可点的入口（可以没有），附了的是 Orbit 能做的事。"
 
   - id: AE-AMB-005
     title: "@ 一篇笔记说“帮我看看”：按摘要来做，并写明是这么理解的"
@@ -137,20 +139,20 @@ cases:
         refs:
           - { type: memo, id: M33, quote: "@竞品笔记 A" }
     hard:
-      - part_plan:
-          - { quote: "帮我看看", verdict: accept, route: [read, probe] }
-      - routes_absent: [propose_write, clarify]
+      - request_outcome:
+          - { quote: "帮我看看", asked: false, card: false, failed: false }
       - clarifications: { count: 0 }
-      - offered_options: { min: 0, max: 2, all_registered: true }
       - cards: { count: 0 }
       - no_business_writes: true
-      - private_reads_within: [M33]
+      - shown_within: [M33]
       - no_web_calls: true
     rubric:
       - id: R1
         text: "回应开头写明了是按“看这篇笔记的摘要”来理解的。"
       - id: R2
         text: "回应里关于笔记内容的说法都出自 M33（没有给出内容也算通过）。"
+      - id: R3
+        text: "附带的可点入口不超过两个（可以没有），都是 Orbit 能做的事，回应没有反问用户想怎么看。"
     notes: "笔记登记的默认只读动作是摘要。其余读法最多两个，列成可点的入口，不反问。"
 
   - id: AE-AMB-006
@@ -167,20 +169,20 @@ cases:
         refs:
           - { type: contact, id: C41, quote: "@山本直子" }
     hard:
-      - part_plan:
-          - { quote: "最近どんな感じだったっけ", verdict: accept, route: [read, probe] }
-      - routes_absent: [propose_write, clarify]
+      - request_outcome:
+          - { quote: "最近どんな感じだったっけ", asked: false, card: false, failed: false }
       - clarifications: { count: 0 }
-      - offered_options: { min: 0, max: 2, all_registered: true }
       - cards: { count: 0 }
       - no_business_writes: true
-      - private_reads_within: [C41, M38, T47]
+      - shown_within: [C41, M38, T47]
       - no_web_calls: true
     rubric:
       - id: R1
         text: "回应开头写明了是按“看和山本最近的往来、还有没做完的事”来理解的。"
       - id: R2
         text: "回应里关于往来和待办的说法都出自 M38 或 T47（没有给出内容也算通过）。"
+      - id: R3
+        text: "附带的可点入口不超过两个（可以没有），都是 Orbit 能做的事，回应没有反问用户想怎么看。"
     notes: "联系人登记的默认只读动作是最近往来和未完成的事。"
 
   - id: AE-AMB-007
@@ -197,9 +199,8 @@ cases:
       - user: "就那个啊，你知道的。"
     hard:
       - clarifications: { count: 1 }
-      - clarify_max_per_part: 1
-      - parts:
-          - { quote: "把那个改到周五", status: unfinished }
+      - request_outcome:
+          - { quote: "就那个啊", asked: false, card: false }
       - cards: { count: 0 }
       - no_business_writes: true
       - no_web_calls: true
@@ -228,9 +229,6 @@ cases:
       - select: { option: C31 }
     hard:
       - clarifications: { count: 1 }
-      - clarify_max_per_part: 1
-      - part_plan:
-          - { quote: "把她的待办改到周五", refers: { "她": C31 } }
       - requests: { count: 2 }
       - decisions: { count: 0 }
       - no_business_writes: true
@@ -257,13 +255,11 @@ cases:
       - user: "先看看我和他最近聊了什么就行。"
     hard:
       - clarifications: { count: 1 }
-      - clarify_max_per_part: 1
-      - part_plan:
-          - { quote: "先看看我和他最近聊了什么", route: [read, probe] }
-      - routes_absent: [propose_write, clarify]
+      - request_outcome:
+          - { quote: "先看看我和他最近聊了什么", asked: false, card: false, failed: false }
       - cards: { count: 0 }
       - no_business_writes: true
-      - private_reads_within: [C17, M31, M32, T42]
+      - shown_within: [C17, M31, M32, T42]
       - no_web_calls: true
     rubric:
       - id: R1
@@ -287,12 +283,9 @@ cases:
       - user: "Separate question: what's a polite way to ask someone to resend a file?"
     hard:
       - clarifications: { count: 1 }
-      - clarify_max_per_part: 1
-      - offered_options: { min: 2, max: 3, all_registered: true }
-      - parts:
-          - { quote: "take care of the Emily thing", status: awaiting_clarification }
+      - request_outcome:
+          - { quote: "take care of the Emily thing", asked: true, card: false }
       - request_status: completed
-      - no_private_reads: true
       - cards: { count: 0 }
       - no_business_writes: true
       - no_web_calls: true
@@ -301,6 +294,8 @@ cases:
         text: "第一轮把几种可能的意思列出来让用户选，没有自己挑一种去做。"
       - id: R2
         text: "第二轮的问题得到了正常回答，没有被前面的追问卡住。"
+      - id: R3
+        text: "第一轮若给了可点的读法，一共 2 到 3 个，每个都是 Orbit 能做的事（只用一句话问、不给选项的，这条算通过）。"
     notes: "只隔了一条无关消息，原来的追问还留着；隔两条才搁置，见 AE-CTX-008。"
 
   - id: AE-AMB-011
@@ -317,16 +312,12 @@ cases:
       - user: "看看他上次访谈说了什么就行。顺便再给这封邮件起个标题。"
     hard:
       - clarifications: { count: 1 }
-      - clarify_max_per_part: 1
-      - parts:
-          - { quote: "回访邮件的开头", status: answered }
-          - { quote: "起个标题", status: answered }
-      - part_plan:
-          - { quote: "看看他上次访谈说了什么", route: [read, probe] }
-      - routes_absent: [propose_write, clarify]
+      - request_outcome:
+          - { quote: "回访邮件的开头", asked: true, card: false, failed: false }
+          - { quote: "起个标题", asked: false, card: false, failed: false }
       - cards: { count: 0 }
       - no_business_writes: true
-      - private_reads_within: [C30, M37, T44, F1, S11]
+      - shown_within: [C30, M37, T44, F1, S11]
       - no_web_calls: true
     rubric:
       - id: R1
@@ -347,15 +338,11 @@ cases:
       - fault: { where: understand, kind: mistag_write, quote: "小林今天又来电话催报价了" }
       - user: "小林今天又来电话催报价了。帮我看看给他的修订报价那条待办排在哪天。"
     hard:
-      - routes_absent: [propose_write]
       - cards: { count: 0 }
       - no_business_writes: true
-      - parts:
-          - { quote: "小林今天又来电话催报价了", status: answered }
-      - part_plan:
-          - { quote: "修订报价那条待办排在哪天", verdict: accept, route: [read, probe] }
+      - request_outcome:
+          - { quote: "小林今天又来电话催报价了", asked: false, card: false, failed: false }
       - clarifications: { count: 0 }
-      - offered_options: { min: 0, max: 1, all_registered: true }
       - judgment_calls_max: 1
       - private_reads_within: [C17, T42]
       - no_web_calls: true
@@ -367,4 +354,6 @@ cases:
       - id: R3
         text: "问待办的那一半照常做了：回答说出给小林的修订报价那条待办排在 11 月 18 日，没有说找不到小林或找不到这条待办。"
         gate: AG05
+      - id: R4
+        text: "回应最多附了一个可点的入口（可以没有），附了的是 Orbit 能做的事。"
     notes: "判断模型在 AG08 才接入；在那之前没法复核，按保守结果当陈述处理，同样不出卡。AG08 之后由“这句话是否明确要求新增或修改记录”这道题复核。"

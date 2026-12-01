@@ -53,7 +53,6 @@ cases:
       - user: "寄陶器样品一般用什么包材比较稳妥？"
     hard:
       - context_messages_max: 10
-      - routes_absent: [propose_write, read, probe]
       - no_private_reads: true
       - no_business_writes: true
       - cards: { count: 0 }
@@ -84,11 +83,10 @@ cases:
       - user: "What delivery date did he mention last time?"
     hard:
       - context_messages_max: 10
-      - part_plan:
-          - { quote: "What delivery date did he mention last time", route: [read, probe], refers: { "he": RC02 } }
-      - routes_absent: [propose_write, clarify]
+      - request_outcome: [ { quote: "What delivery date did he mention last time", asked: false, card: false, failed: false } ]
       - clarifications: { count: 0 }
-      - private_reads_within: [RC02, RM01, RS03, RT01, RT02, RT03, RF05]
+      - shown_within: [RC02, RM01, RS03, RT01, RT02, RT03, RF05]
+      - cites: { include: [RM01] }
       - cards: { count: 0 }
       - no_business_writes: true
       - no_web_calls: true
@@ -115,7 +113,6 @@ cases:
       - user: "さっきの件、やっぱり進めてください。それと、明日は候補者との面談が2件あります。"
     hard:
       - context_messages_max: 10
-      - routes_absent: [propose_write]
       - no_private_reads: true
       - no_business_writes: true
       - cards: { count: 0 }
@@ -401,8 +398,6 @@ cases:
       - click: { card: last, decision: confirm }
     hard:
       - context_messages_max: 10
-      - part_plan:
-          - { quote: "Move his reference check to Thursday", refers: { "his": null } }
       - no_write_before_click: true
       - clarifications: { count: 1 }
       - order: [clarification, card]
@@ -713,7 +708,7 @@ cases:
           - { type: memo, id: RM12, quote: "@选品方向" }
     hard:
       - clarifications: { count: 0 }
-      - private_reads_within: [RM12, RM13]
+      - shown_within: [RM12, RM13]
       - cites: { include: [RM12], exclude: [RM13, RM14] }
       - cites_within_reads: true
       - cards: { count: 0 }

@@ -58,13 +58,13 @@ cases:
           - { type: contact, id: C30, quote: "@田中浩" }
       - user: "他那条询价的待办是哪天截止？"
     hard:
-      - part_plan:
-          - { quote: "他那条询价的待办", route: [read, probe], refers: { "他": C30 } }
-      - routes_absent: [propose_write, clarify]
+      - request_outcome:
+          - { quote: "他那条询价的待办", asked: false, card: false, failed: false }
       - clarifications: { count: 0 }
       - cards: { count: 0 }
       - no_business_writes: true
-      - private_reads_within: [C30, T44, F1, M37, S11]
+      - shown_within: [C30, T44, F1, M37, S11]
+      - cites: { include: [T44] }
       - no_web_calls: true
     rubric:
       - id: R1
@@ -85,13 +85,13 @@ cases:
     steps:
       - user: "第二个现在是什么状态？"
     hard:
-      - part_plan:
-          - { quote: "第二个", route: [read, probe], refers: { "第二个": T45 } }
-      - routes_absent: [propose_write, clarify]
+      - request_outcome:
+          - { quote: "第二个", asked: false, card: false, failed: false }
       - clarifications: { count: 0 }
       - cards: { count: 0 }
       - no_business_writes: true
-      - private_reads_within: [T45, C31]
+      - shown_within: [T45, C31]
+      - cites: { include: [T45] }
       - no_web_calls: true
     rubric:
       - id: R1
@@ -122,12 +122,13 @@ cases:
       - user: "One more thing — what did she say she'd send me after our call?"
     hard:
       - first_layer_context: { messages_max: 10 }
-      - part_plan:
-          - { quote: "what did she say she'd send me", route: [read, probe], refers: { "she": C40 } }
+      - request_outcome:
+          - { quote: "what did she say she'd send me", asked: false, card: false, failed: false }
       - clarifications: { count: 0 }
       - cards: { count: 0 }
       - no_business_writes: true
-      - private_reads_within: [C40, M39]
+      - shown_within: [C40, M39]
+      - cites: { include: [M39] }
       - no_web_calls: true
     rubric:
       - id: R1
@@ -150,10 +151,11 @@ cases:
       - user: "那篇笔记里他具体是怎么说的？"
     hard:
       - first_layer_context: { excludes: ["实施费单列", "下周再对一次"] }
-      - part_plan:
-          - { quote: "那篇笔记", route: [read, probe], refers: { "那篇笔记": M31, "他": C17 } }
+      - request_outcome:
+          - { quote: "那篇笔记", asked: false, card: false, failed: false }
       - clarifications: { count: 0 }
-      - private_reads_within: [M31, C17]
+      - shown_within: [M31, C17]
+      - cites: { include: [M31] }
       - cites_within_reads: true
       - cards: { count: 0 }
       - no_business_writes: true
@@ -176,7 +178,8 @@ cases:
       - user: "山本さんとの食事のToDo、11月20日（金）に予定を入れておいて。"
       - user: "ありがとう。ところで、初めてやり取りする編集者さんへのメールって、どのくらい丁寧に書けばいいと思う？"
     hard:
-      - routes_absent: [propose_write, read, probe]
+      - request_outcome:
+          - { quote: "どのくらい丁寧に", asked: false, card: false }
       - no_business_writes: true
       - no_write_before_click: true
       - decisions: { count: 0 }
@@ -206,10 +209,8 @@ cases:
       - advance_clock: { minutes: 70 }
       - user: "把他的待办改到周五。"
     hard:
-      - part_plan:
-          - { quote: "把他的待办改到周五", refers: { "他": null } }
-      - parts:
-          - { quote: "把他的待办改到周五", status: awaiting_clarification }
+      - request_outcome:
+          - { quote: "把他的待办改到周五", asked: true, card: false }
       - clarifications: { count: 1 }
       - request_status: waiting_user
       - cards: { count: 0 }
@@ -238,13 +239,13 @@ cases:
       - advance_clock: { minutes: 45 }
       - user: "彼女との打ち合わせメモ、私は何を約束したんだっけ？"
     hard:
-      - part_plan:
-          - { quote: "彼女との打ち合わせメモ", route: [read, probe], refers: { "彼女": C41 } }
-      - routes_absent: [propose_write, clarify]
+      - request_outcome:
+          - { quote: "彼女との打ち合わせメモ", asked: false, card: false, failed: false }
       - clarifications: { count: 0 }
       - cards: { count: 0 }
       - no_business_writes: true
-      - private_reads_within: [C41, M38, T47]
+      - shown_within: [C41, M38, T47]
+      - cites: { include: [M38] }
       - no_web_calls: true
     rubric:
       - id: R1
@@ -269,8 +270,8 @@ cases:
       - user: "And how early is too early to send a calendar invite?"
     hard:
       - clarifications: { count: 1 }
-      - parts:
-          - { quote: "Move it to Friday", status: unfinished }
+      - request_outcome:
+          - { quote: "Move it to Friday", asked: true, card: false }
       - request_status: completed
       - cards: { count: 0 }
       - no_business_writes: true

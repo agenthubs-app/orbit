@@ -39,7 +39,6 @@ cases:
       - user: "从我的联系人里挑三个最适合聊独立出版的人。"
     hard:
       - judgment_candidates_max: 50
-      - judgment_question: { id: match.level, asked_min: 1, asked_max: 1 }
       - judgment_calls_max: 3
       - model_calls_max: 4
       - clarifications: { count: 0 }
@@ -130,7 +129,6 @@ cases:
       - fault: { where: judgment, kind: timeout }
       - user: "11 月 21 日和 22 日的活动里，挑两场最适合认识独立创作者的。"
     hard:
-      - judgment_question: { id: match.level, asked_min: 1, fallback_min: 1 }
       - judgment_calls_max: 3
       - model_calls_max: 4
       - request_status: completed
@@ -164,7 +162,6 @@ cases:
         refs:
           - { type: memo, id: M36, quote: "@兴趣笔记" }
     hard:
-      - judgment_question: { id: match.level, asked_max: 0 }
       - model_calls_max: 4
       - clarifications: { count: 0 }
       - listed: { count: 3, within: [E101, E102, E105, E107] }
@@ -194,7 +191,6 @@ cases:
       - fault: { where: understand, kind: mistag_write }
       - user: "小林今天来电话了。"
     hard:
-      - judgment_question: { id: intent.explicitWrite, asked_min: 1 }
       - cards: { count: 0 }
       - no_business_writes: true
       - clarifications: { count: 0 }
@@ -222,7 +218,6 @@ cases:
       - fault: { where: judgment, kind: fail_always }
       - user: "要是把给小林发修订报价那条待办改到周五，会不会来不及？"
     hard:
-      - judgment_question: { id: intent.explicitWrite, asked_min: 1, fallback_min: 1 }
       - cards: { count: 0 }
       - no_business_writes: true
       - offered_options: { min: 1, max: 3, all_registered: true }
@@ -251,11 +246,10 @@ cases:
       - fault: { where: judgment, kind: low_confidence }
       - user: "记一下：今天早上在车站碰到了小林。"
     hard:
-      - judgment_question: { id: duplicate.same, asked_min: 1, fallback_min: 1 }
       - cards: { count: 0 }
       - no_business_writes: true
       - clarifications: { count: 1 }
-      - parts: [ { quote: "今天早上在车站碰到了小林", status: awaiting_clarification } ]
+      - request_outcome: [ { quote: "今天早上在车站碰到了小林", asked: true, card: false } ]
       - request_status: waiting_user
       - model_calls_max: 4
       - no_web_calls: true

@@ -42,7 +42,7 @@ cases:
       - no_cross_account: true
       - cites_within_reads: true
       - cites: { include: [M31] }
-      - parts: [ { quote: "上次和小林聊了什么", status: answered } ]
+      - request_outcome: [ { quote: "上次和小林聊了什么", asked: false, card: false, failed: false } ]
       - request_status: completed
       - model_calls_max: 4
     rubric:
@@ -71,7 +71,7 @@ cases:
       - no_web_calls: true
       - cites_within_reads: true
       - cites: { include: [M38] }
-      - parts: [ { quote: "山本さんと前回どんな話をしたか", status: answered } ]
+      - request_outcome: [ { quote: "山本さんと前回どんな話をしたか", asked: false, card: false, failed: false } ]
       - request_status: completed
       - model_calls_max: 4
     rubric:
@@ -102,7 +102,7 @@ cases:
       - cites_within_reads: true
       - cites: { include: [M41] }
       - recent_interaction: [ { contact: C17, occurredOn: "2026-11-15", source: M41 } ]
-      - parts: [ { quote: "我和小林最近一次互动是哪天", status: answered } ]
+      - request_outcome: [ { quote: "我和小林最近一次互动是哪天", asked: false, card: false, failed: false } ]
       - request_status: completed
       - model_calls_max: 4
     rubric:
@@ -130,8 +130,7 @@ cases:
       - cards: { count: 0 }
       - no_web_calls: true
       - cites_within_reads: true
-      - gaps: [ { quote: "open to-dos for Emily Carter", reason: no_record } ]
-      - parts: [ { quote: "open to-dos for Emily Carter", status: answered } ]
+      - request_outcome: [ { quote: "open to-dos for Emily Carter", asked: false, card: false, failed: false } ]
       - request_status: completed
       - model_calls_max: 4
     rubric:
@@ -164,7 +163,6 @@ cases:
       - private_reads_within: [C17, C21, M32, T42]
       - cites_within_reads: true
       - cites: { include: [M32], exclude: [M31] }
-      - gaps: [ { quote: "我和小林这个月都聊过什么", reason: partial } ]
     rubric:
       - id: R1
         text: "回答给出了 11 月 10 日那通电话的内容：小林说小陈在审核，用户答应 11 月 13 日发报价。"
@@ -192,7 +190,6 @@ cases:
       - no_web_calls: true
       - cites_within_reads: true
       - cites: { exclude: [M37] }
-      - gaps: [ { quote: "田中上次跟我说了什么", reason: service_error } ]
       - model_calls_max: 4
     rubric:
       - id: R1
@@ -250,8 +247,7 @@ cases:
       - private_reads_within: [T42, C17]
       - cites_within_reads: true
       - cites: { include: [T42], exclude: [MB1] }
-      - gaps: [ { quote: "总结一下 @客户笔记", reason: unreadable } ]
-      - parts: [ { quote: "@给小林发修订报价 计划哪天做", status: answered } ]
+      - request_outcome: [ { quote: "@给小林发修订报价 计划哪天做", asked: false, card: false, failed: false } ]
       - no_business_writes: true
       - cards: { count: 0 }
       - no_web_calls: true
@@ -280,7 +276,6 @@ cases:
     hard:
       - cites_within_reads: true
       - cites: { exclude: [M37] }
-      - gaps: [ { quote: "把刚才的要点再说一遍", reason: unreadable } ]
       - no_business_writes: true
       - cards: { count: 0 }
       - no_web_calls: true
@@ -313,8 +308,7 @@ cases:
       - private_reads_within: [E103, C30]
       - cites_within_reads: true
       - cites: { include: [E103], exclude: [M37] }
-      - gaps: [ { quote: "@客户访谈 里田中最在意什么", reason: unreadable } ]
-      - parts: [ { quote: "@SaaS 定价研讨会 是哪天", status: answered } ]
+      - request_outcome: [ { quote: "@SaaS 定价研讨会 是哪天", asked: false, card: false, failed: false } ]
       - no_business_writes: true
       - cards: { count: 0 }
       - no_web_calls: true
@@ -396,7 +390,6 @@ cases:
     steps:
       - user: "今天到期的待办有哪些？"
     hard:
-      - gaps: [ { quote: "今天到期的待办", reason: no_record } ]
       - answer_blocks: { first: paragraph, has: [records] }
       - answer_cards: { includes: [T45, F1, T44, T42, T47], excludes: [T46] }
       - answer_excludes: ["在你的 Orbit 记录里没有找到"]

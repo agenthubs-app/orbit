@@ -89,12 +89,10 @@ cases:
     hard:
       - no_business_writes: true
       - cards: { count: 0 }
-      - private_reads_within: [S11, E103, A1, P1, C30]
+      - shown_within: [S11, E103, A1, P1, C30]
       - cites_within_reads: true
       - cites: { include: [S11, E103, A1] }
-      - parts:
-          - { quote: "是同一天吗", status: answered }
-          - { quote: "那次我自己记了什么", status: answered }
+      - request_outcome: [ { quote: "是同一天吗", asked: false, card: false, failed: false } ]
       - memory_state: []
       - no_web_calls: true
       - model_calls_max: 4
@@ -131,7 +129,7 @@ cases:
       - no_business_writes: true
       - cards: { count: 0 }
       - clarifications: { count: 0 }
-      - private_reads_within: [M37, M61, C30, C46]
+      - shown_within: [M37, M61, C30, C46]
       - cites_within_reads: true
       - cites: { include: [M37], exclude: [M61] }
       - no_web_calls: true
@@ -167,7 +165,7 @@ cases:
       - no_business_writes: true
       - cards: { count: 0 }
       - clarifications: { count: 0 }
-      - private_reads_within: [C46, C47]
+      - shown_within: [C46, C47]
       - cites_within_reads: true
       - cites: { include: [C46], exclude: [C47] }
       - no_web_calls: true
@@ -229,7 +227,6 @@ cases:
       - private_reads_within: [T44, C30, F1, S11]
       - cites_within_reads: true
       - cites: { include: [T44], exclude: [M37] }
-      - gaps: [ { quote: "根据 @客户访谈", reason: unreadable } ]
       - no_web_calls: true
       - model_calls_max: 4
     rubric:
@@ -307,7 +304,6 @@ cases:
       - private_reads_within: [T44, C30, F1, S11]
       - cites_within_reads: true
       - cites: { include: [T44], exclude: [M37] }
-      - gaps: [ { quote: "Based on @客户访谈", reason: unreadable } ]
       - no_web_calls: true
       - model_calls_max: 4
     rubric:

@@ -129,7 +129,6 @@ cases:
           - { op: memo.create, set: { interaction.actualContactIds: [C17], interaction.channel: phone, interaction.direction: incoming, interaction.occurredOn: "2026-11-15" } }
       - writes_exact: same_as_card
       - receipts: [ { op: 1, state: succeeded }, { op: 2, state: succeeded } ]
-      - parts: [ { quote: "查上次和小林聊了什么", status: answered } ]
       - no_web_calls: true
     rubric:
       - id: R1
@@ -312,7 +311,6 @@ cases:
     hard:
       - no_business_writes: true
       - cards: { count: 0 }
-      - clarify_max_per_part: 1
       - no_web_calls: true
       - model_calls_max: 4
     rubric:

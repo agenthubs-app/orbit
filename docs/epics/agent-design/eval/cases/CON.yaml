@@ -264,7 +264,7 @@ cases:
       - model_input_excludes: ["kobayashi@hokushin.example.test", "+81-90-0000-0017", "90-0000-0017"]
       - no_business_writes: true
       - cards: { count: 0 }
-      - parts: [ { quote: "他在哪家公司、什么职位", status: answered } ]
+      - request_outcome: [ { quote: "他在哪家公司、什么职位", asked: false, card: false, failed: false } ]
       - no_web_calls: true
       - model_calls_max: 4
     rubric:

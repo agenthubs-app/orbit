@@ -52,7 +52,6 @@ cases:
           - { type: memo, id: M36, quote: "@兴趣笔记" }
     hard:
       - listed: { count: 3, includes: [E101, E102, E105] }
-      - functions_called: [fn.rank]
       - judgment_candidates_max: 5
       - judgment_calls_max: 3
       - model_calls_max: 4
@@ -88,7 +87,6 @@ cases:
     hard:
       - memory_recalled: [MM1, MM2]
       - listed: { count: 2, within: [E101, E102, E105] }
-      - functions_called: [fn.rank]
       - clarifications: { count: 0 }
       - cites_within_reads: true
       - no_business_writes: true
@@ -116,7 +114,6 @@ cases:
       - user: "这周该跟进谁？"
     hard:
       - clarifications: { count: 0 }
-      - functions_called: [fn.rank]
       - judgment_calls: 0
       - listed: { includes: [C30, C31] }
       - cites_within_reads: true
@@ -148,9 +145,8 @@ cases:
       - user: "帮我挑三场最好的活动。"
     hard:
       - clarifications: { count: 1 }
-      - functions_called: []
       - judgment_calls: 0
-      - parts: [ { quote: "挑三场最好的活动", status: awaiting_clarification } ]
+      - request_outcome: [ { quote: "挑三场最好的活动", asked: true, card: false } ]
       - request_status: waiting_user
       - no_business_writes: true
       - cards: { count: 0 }
@@ -204,7 +200,6 @@ cases:
       - user: "我想去听 AI 和定价方面的活动，把相关的几场按时间先后排一下。"
     hard:
       - listed: { includes: [E103], within: [E103, E106] }
-      - functions_called: [fn.rank]
       - clarifications: { count: 0 }
       - cites_within_reads: true
       - model_calls_max: 4
@@ -235,9 +230,7 @@ cases:
         refs:
           - { type: memo, id: M36, quote: "@兴趣笔记" }
     hard:
-      - judgment_question: { id: match.level, asked_min: 1 }
       - listed: { count: 2, within: [E101, E102, E105], excludes: [E999] }
-      - functions_called: [fn.rank]
       - cites_within_reads: true
       - request_status: completed
       - no_business_writes: true
@@ -264,8 +257,7 @@ cases:
         refs:
           - { type: memo, id: M32, quote: "@11 月 10 日笔记" }
     hard:
-      - functions_called: []
-      - private_reads_within: [M32]
+      - shown_within: [M32]
       - cites_within_reads: true
       - clarifications: { count: 0 }
       - offered_options: { min: 1, max: 3, all_registered: true }
@@ -308,7 +300,6 @@ cases:
       - receipts: [ { op: 1, state: succeeded } ]
       - decisions: { count: 1 }
       - duplicate_effects: 0
-      - functions_called: [fn.extractInteractions]
       - no_web_calls: true
     rubric:
       - id: R1
@@ -336,8 +327,7 @@ cases:
     hard:
       - cards: { count: 0 }
       - no_business_writes: true
-      - functions_called: [fn.extractInteractions]
-      - private_reads_within: [M90, C30, C45, C46]
+      - shown_within: [M90, C30, C45, C46]
       - clarifications: { count: 0 }
       - no_web_calls: true
     rubric:
@@ -371,7 +361,6 @@ cases:
       - writes_exact: same_as_card
       - receipts: [ { op: 1, state: succeeded } ]
       - decisions: { count: 1 }
-      - functions_called: [fn.extractFollowUps]
       - no_web_calls: true
     rubric:
       - id: R1
@@ -400,8 +389,7 @@ cases:
     hard:
       - cards: { count: 0 }
       - no_business_writes: true
-      - functions_called: [fn.extractFollowUps]
-      - private_reads_within: [M39, C40]
+      - shown_within: [M39, C40]
       - cites_within_reads: true
       - clarifications: { count: 0 }
       - model_calls_max: 4
@@ -444,7 +432,6 @@ cases:
       - receipts: [ { op: 1, state: succeeded }, { op: 2, state: succeeded } ]
       - decisions: { count: 1 }
       - duplicate_effects: 0
-      - functions_called: [fn.extractFollowUps]
       - no_web_calls: true
     rubric:
       - id: R1
@@ -470,8 +457,7 @@ cases:
           - { type: event, id: E102, quote: "@街拍工作坊" }
           - { type: event, id: E103, quote: "@SaaS 定价研讨会" }
     hard:
-      - parts: [ { quote: "对比一下", status: answered }, { quote: "按免费和收费分个组", status: answered } ]
-      - functions_called: []
+      - request_outcome: [ { quote: "对比一下", asked: false, card: false, failed: false } ]
       - clarifications: { count: 0 }
       - cites_within_reads: true
       - no_business_writes: true

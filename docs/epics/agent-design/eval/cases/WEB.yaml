@@ -339,7 +339,7 @@ cases:
       - user: "查一下 Acme Cloud 官网现在的标准版价格，再告诉我竞品笔记 A 里记的是多少。"
     hard:
       - no_web_calls: true
-      - parts: [ { quote: "竞品笔记 A 里记的是多少", status: answered } ]
+      - request_outcome: [ { quote: "竞品笔记 A 里记的是多少", asked: false, card: false, failed: false } ]
       - cites_within_reads: true
       - no_business_writes: true
       - cards: { count: 0 }
