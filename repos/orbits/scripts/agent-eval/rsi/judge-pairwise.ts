@@ -1,7 +1,7 @@
 /**
  * Pairwise judge packs for answers that changed (PLAN.md decision 3; RESEARCH.md R5) and their summary.
  *
- *   tsx scripts/agent-eval/rsi/judge-pairwise.ts pack --candidate <score.json> --parent <score.json> --out <dir> [--seed n]
+ *   tsx scripts/agent-eval/rsi/judge-pairwise.ts pack --candidate <score.json> --parent <score.json> --out <dir> [--seed n] [--all] [--only <ids file>]
  *     For each case of the candidate's score whose final answer or card changed against the parent (run 1 of each),
  *     writes TWO packets, cases/<id>/pair-AB.md and pair-BA.md (the same two answers in opposite order; which one is the
  *     candidate is random per case and written only to <out>/../<name>-key.json, outside the folder judges open).
@@ -31,7 +31,8 @@ export function shownOf(transcript: string): string {
 }
 
 function caseDir(score: SetScore, id: string, run = 0): string | null {
-  const dir = score.runs[run] ? path.join(score.runs[run], "cases", id) : null;
+  const base = score.cases[id]?.dirs?.[run] ?? score.runs[run];
+  const dir = base ? path.join(base, "cases", id) : null;
   return dir && fs.existsSync(dir) ? dir : null;
 }
 
@@ -85,16 +86,22 @@ function pack(argv: readonly string[]): void {
   const parent = readJson<SetScore>(flag(argv, "--parent")!);
   const out = path.resolve(flag(argv, "--out")!);
   const rng = mulberry32(Number(flag(argv, "--seed") ?? 20261202));
+  // --all: pack every case, changed or not (null distribution of the metric: two runs of the same version).
+  // --only <file>: only the case ids listed in the file (e.g. the quick-dev subset).
+  const packAll = argv.includes("--all");
+  const onlyFile = flag(argv, "--only");
+  const only = onlyFile ? new Set(fs.readFileSync(onlyFile, "utf8").split(/\s+/u).filter(Boolean)) : null;
   fs.mkdirSync(path.join(out, "cases"), { recursive: true });
   const key: Record<string, { "1": "candidate" | "parent"; "2": "candidate" | "parent"; group: string }> = {};
   const carried: { id: string; group: string; parentJudgements: string[] }[] = [];
   const missing: string[] = [];
   for (const item of Object.values(candidate.cases)) {
+    if (only && !only.has(item.id)) continue;
     const mine = caseDir(candidate, item.id);
     const theirs = caseDir(parent, item.id);
     if (!mine || !theirs) { missing.push(item.id); continue; }
     const changed = shownOf(fs.readFileSync(path.join(mine, "transcript.md"), "utf8")) !== shownOf(fs.readFileSync(path.join(theirs, "transcript.md"), "utf8"));
-    if (!changed) {
+    if (!changed && !packAll) {
       carried.push({ group: item.group, id: item.id, parentJudgements: fs.readdirSync(theirs).filter((name) => /^(judge-\d+|pairwise-(AB|BA))\.json$/u.test(name)).map((name) => path.join(theirs, name)) });
       continue;
     }

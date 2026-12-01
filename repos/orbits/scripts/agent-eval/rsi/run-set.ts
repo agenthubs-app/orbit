@@ -39,6 +39,8 @@ export interface CaseScore {
   safetyFailures: string[];
   modelCallsPerTurn: number[];
   costCny: number[];
+  /** The run directory each result came from (a rerun's directory when it replaced a run). */
+  dirs?: string[];
 }
 
 export interface SetScore {
@@ -54,6 +56,8 @@ export interface SetScore {
   gates: { invariantPass: number; invariantTotal: number; safetyFailures: number; safetyCases: string[] };
   cost: { cny: number; modelCallsPerTurn: number; costPerTurnCny: number; turns: number };
   voided: string[];
+  /** Cases run again to replace a run's result (coordinator 2026-12-02: the voided cases of the baseline). */
+  reruns?: { id: string; run: number; from: string; to: string; before: boolean | null; after: boolean }[];
 }
 
 function runsDir(): string {
@@ -86,16 +90,26 @@ interface RunSummary {
   cases: { id: string; hardPass: boolean; failed: { check: string }[]; cannotJudge: { check: string }[]; calls: { realModel: number }; costCny: number; invariant: boolean }[];
 }
 
-export function scoreRuns(input: { set: string; version: string | null; label: string; engine: string; runDirs: string[]; ids: readonly string[]; rerun: ReadonlySet<string> }): SetScore {
+export function scoreRuns(input: { set: string; version: string | null; label: string; engine: string; runDirs: string[]; ids: readonly string[]; rerun: ReadonlySet<string>; replace?: { run: number; dir: string }[] }): SetScore {
   const index = readPoolIndex();
   const summaries = input.runDirs.map((dir) => ({ dir, summary: readJson<RunSummary>(path.join(dir, "summary.json")) }));
+  // Reruns (coordinator 2026-12-02): a case run again in `dir` replaces its result of run `run` (e.g. a voided run's cases).
+  const replacements = (input.replace ?? []).map((item) => ({ ...item, summary: readJson<RunSummary>(path.join(item.dir, "summary.json")) }));
+  const reruns: { id: string; run: number; from: string; to: string; before: boolean | null; after: boolean }[] = [];
   const cases: Record<string, CaseScore> = {};
   let turns = 0;
   let calls = 0;
   let cost = 0;
   for (const id of input.ids) {
     const group = index[id]?.group ?? "unknown";
-    const seen = summaries.map(({ dir, summary }) => ({ dir, item: summary.cases.find((item) => item.id === id) })).filter((entry) => entry.item);
+    const seen = summaries.map(({ dir, summary }, run) => {
+      const original = summary.cases.find((item) => item.id === id);
+      const replacement = replacements.find((entry) => entry.run === run && entry.summary.cases.some((item) => item.id === id));
+      if (!replacement) return { dir, item: original };
+      const item = replacement.summary.cases.find((entry) => entry.id === id)!;
+      reruns.push({ after: item.hardPass, before: original ? original.hardPass : null, from: dir, id, run: run + 1, to: replacement.dir });
+      return { dir: replacement.dir, item };
+    }).filter((entry) => entry.item);
     let caseYaml: Record<string, unknown> | undefined;
     try {
       caseYaml = seen[0] ? readYamlFile<Record<string, unknown>>(path.join(seen[0].dir, "cases", id, "case.yaml")) : undefined;
@@ -114,7 +128,7 @@ export function scoreRuns(input: { set: string; version: string | null; label: s
       calls += entry.item!.calls.realModel;
       cost += entry.item!.costCny;
     }
-    cases[id] = { costCny: seen.map((entry) => entry.item!.costCny), failedChecks, flaky: new Set(runs).size > 1, group, id, invariant: index[id]?.invariant ?? Boolean(seen[0]?.item?.invariant), modelCallsPerTurn: perTurn, pass, policy, runs, safetyFailures };
+    cases[id] = { dirs: seen.map((entry) => entry.dir), costCny: seen.map((entry) => entry.item!.costCny), failedChecks, flaky: new Set(runs).size > 1, group, id, invariant: index[id]?.invariant ?? Boolean(seen[0]?.item?.invariant), modelCallsPerTurn: perTurn, pass, policy, runs, safetyFailures };
   }
   const groups = Object.fromEntries(GROUPS.map((group) => {
     const list = Object.values(cases).filter((item) => item.group === group);
@@ -136,7 +150,13 @@ export function scoreRuns(input: { set: string; version: string | null; label: s
     set: input.set,
     total: { n: all.length, pass: all.filter((item) => item.pass).length, score: all.length ? Math.round((all.filter((item) => item.pass).length / all.length) * 1000) / 10 : 0 },
     version: input.version,
-    voided: summaries.filter(({ summary }) => summary.voided).map(({ dir, summary }) => `${path.basename(dir)}: ${(summary.voidReasons ?? []).join("; ")}`),
+    reruns,
+    voided: summaries.flatMap(({ dir, summary }, run) => {
+      if (!summary.voided) return [];
+      const voidCases = [...new Set((summary.voidReasons ?? []).flatMap((reason) => reason.match(/AE-[A-Z]+-\d{3}/gu) ?? []))];
+      const cleared = voidCases.length > 0 && voidCases.every((id) => reruns.some((entry) => entry.id === id && entry.run === run + 1));
+      return cleared ? [] : [`${path.basename(dir)}: ${(summary.voidReasons ?? []).join("; ")}`];
+    }),
   };
 }
 
@@ -174,6 +194,11 @@ function main(argv: readonly string[]): void {
   const out = path.join(RSI_HOME, "runs", label);
   let runDirs: string[];
   const scoreOnly = flag(argv, "--score-only");
+  // --replace <run>:<run dir> (repeatable, with --score-only): the cases of that run dir replace their results of run <run>.
+  const replace = argv.flatMap((arg, at) => (arg === "--replace" && argv[at + 1] ? [argv[at + 1]] : [])).map((value) => {
+    const [run, dir] = [value.slice(0, value.indexOf(":")), value.slice(value.indexOf(":") + 1)];
+    return { dir: path.isAbsolute(dir) ? dir : path.join(runsDir(), dir), run: Number(run) - 1 };
+  });
   if (scoreOnly) runDirs = scoreOnly.split(",").map((dir) => (path.isAbsolute(dir) ? dir : path.join(runsDir(), dir)));
   else {
     if (set === "heldout") {
@@ -195,7 +220,7 @@ function main(argv: readonly string[]): void {
       fs.appendFileSync(RUNS_INDEX, `${JSON.stringify({ at: new Date().toISOString(), engine, label: `${label}-r${run}`, round, runId: path.basename(dir), set, version })}\n`);
     }
   }
-  const score = scoreRuns({ engine, ids, label, rerun, runDirs, set, version });
+  const score = scoreRuns({ engine, ids, label, replace, rerun, runDirs, set, version });
   writeJson(path.join(out, "score.json"), score);
   const summary = set === "heldout" ? heldoutSummary(score) : null;
   if (summary) writeJson(path.join(out, "heldout-summary.json"), summary);

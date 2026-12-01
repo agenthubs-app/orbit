@@ -120,7 +120,7 @@ function main(argv: readonly string[]): void {
     if (heldout.has(item.id)) { refused += 1; continue; }
     const doc: string[] = [`# ${item.id} — ${item.group} — ${item.pass ? "PASS" : "FAIL"}${item.flaky ? " (FLAKY)" : ""} (${item.policy}, runs ${item.runs.map((ok) => (ok ? "✓" : "✗")).join("")})`, ""];
     const classes: { cls: Taxonomy; why: string; run: number }[] = [];
-    score.runs.forEach((runDir, runIndex) => {
+    (item.dirs ?? score.runs).forEach((runDir, runIndex) => {
       const dir = path.join(runDir, "cases", item.id);
       if (!fs.existsSync(dir)) return;
       const events = fs.readFileSync(path.join(dir, "trace.jsonl"), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line) as Event);
