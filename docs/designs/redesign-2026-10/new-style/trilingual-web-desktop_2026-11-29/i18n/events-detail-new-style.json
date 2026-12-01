@@ -2929,8 +2929,8 @@
   "en": "People"
  },
  "会いたい人 · 目標に合う順": {
-  "zh": "想见的人 · 目標に合う順",
-  "en": "People you want to meet · 目標に合う順",
+  "zh": "想见的人 · 按目标匹配",
+  "en": "People you want to meet · Best fit",
   "src": "product-tmpl"
  },
  "目標に合う": {
