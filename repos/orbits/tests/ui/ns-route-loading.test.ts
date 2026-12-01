@@ -6,7 +6,7 @@ import test from "node:test";
 
 import { build } from "esbuild";
 
-import { nsLoadingActive } from "../../app/(app)/app/orbit-ns/NsRouteLoading";
+import { nsLoadingActive } from "../../app/(app)/app/orbit-ns/ns-loading-active";
 import { nsEnabledPages, type NsPageKey } from "../../app/(app)/app/orbit-ns/ns-routes";
 
 // 12-01：路由读取中（app/(app)/app/loading.tsx）。
@@ -34,7 +34,7 @@ test("loading.tsx import graph carries no new-style kit CSS (kit stays in layout
 test("every live-ready new-style key has a new-style loading state (shell tab, or blank for shell-less pages)", () => {
   const keys = nsEnabledPages({ ORBIT_NS: "all", NODE_ENV: "production" }) as NsPageKey[];
   assert.ok(keys.length >= 50, `expected the live-ready list, got ${keys.length}`);
-  const shellLess = new Set<NsPageKey>(["authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "organizerPublic"]);
+  const shellLess = new Set<NsPageKey>(["search", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "organizerPublic"]);
   for (const key of keys) {
     const active = nsLoadingActive(key);
     if (shellLess.has(key)) assert.equal(active, null, `${key}: no NsShell → blank while loading`);

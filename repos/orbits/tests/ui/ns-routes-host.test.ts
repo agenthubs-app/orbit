@@ -14,7 +14,8 @@ test("host H1 keeps unfinished tabs, cohosts and explicit legacy navigation in t
   assert.equal(nsKeepsOld("hostOps",new URLSearchParams(query)),true);
   assert.equal(nsPageFor("/app/events/e/operations",enabled,new URLSearchParams(query)),null);
  }
- assert.ok(!nsEnabledPages({ORBIT_NS:"hostOps,hostCenter",NODE_ENV:"production",ORBIT_REDESIGN_MOCK:"all"}).includes("hostOps"));
+ // 12-02：H1–H4 进 NS_LIVE_READY（用户「没有真实用户，可以先开」）：生产里开关打开即生效，示例数据仍关。
+ assert.ok(nsEnabledPages({ORBIT_NS:"hostOps,hostCenter",NODE_ENV:"production",ORBIT_REDESIGN_MOCK:"all"}).includes("hostOps"));
 });
 
 test("host center next-event date resolves the nested date in all three languages",()=>{

@@ -35,6 +35,8 @@ export interface NsEventCard {
 export interface NsEventsWiden { icon: string; label: NsMsg; extra: number; action: NsMsg; patch: Partial<EventDiscoverQuery> }
 
 export interface NsEventsVM {
+  /** 首次读取按卡独立；不把其他卡的慢请求当成本卡的 loading。 */
+  pending?: { head: boolean; cards: boolean; prep: boolean; follows: boolean; assessment: boolean };
   /** 页头：主数字 = 参加予定件数；pill = 参加 N 回（0 不显示）；ctx = 下一场。 */
   head: { going: number; attended: number; next: { date: string; rest: string } | null };
   /** 页签「参加イベント <i>n</i>」（0 不显示数字）。 */

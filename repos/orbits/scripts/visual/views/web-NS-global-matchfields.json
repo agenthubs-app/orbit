@@ -1,6 +1,7 @@
 {
   "_note": "G2b forced MatchFieldsConfirm, desktop #41–44 and mobile #82–85. Browser-local confirmed marker prevents the real QA profile host; no profile writes.",
   "defaults": {
+    "keep-match-confirm": true,
     "app-origin": "http://localhost:3045",
     "login": "qa@orbit.test",
     "grid": 100,

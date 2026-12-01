@@ -4,6 +4,7 @@ import "../../kit/ns-mobile-ext-mwh.css";
 import {useLayoutEffect,useRef,type CSSProperties,type ReactNode} from "react";
 import { useRouter } from "next/navigation";
 import { NsShell } from "../../NsShell";
+import { NsBone } from "../../ns-loading";
 import { I, useNsText, type NsMsg } from "../../ns-ui";
 import { go } from "../../overlays/ns-overlay";
 import { HostHeader, HostTabs, HOST_SCOPE } from "../host-parts";
@@ -13,7 +14,7 @@ import type { HostHeadVM, HostTab } from "../console/console-vm";
 export const css=(value:Record<string,string|number>)=>value as CSSProperties;
 export function H4Title({eventId,head,title}:{eventId:string;head:HostHeadVM;title:NsMsg}) {
  const t=useNsText(),router=useRouter();
- return <><div className="mw-nav"><span className="bk" {...go(()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations`))}><I n="left" />{head.title}</span><span className="sp" /><span className="ib3" aria-label={t(HX.cohosts)} {...go(()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations?drawer=cohosts`))}><I n="users" /></span><span className="ib3" aria-label={t(HX.more)} {...go(()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations?legacy=1`))}><I n="more" /></span></div><div className="mw-top"><h2>{t(title)}</h2></div><div className="mw-sub">{t(head.when)}</div></>;
+ return <><div className="mw-nav"><span className="bk" {...go(()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations`))}><I n="left" />{head.title || <NsBone w="10em" h="1em" />}</span><span className="sp" /><span className="ib3" aria-label={t(HX.cohosts)} {...go(()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations?drawer=cohosts`))}><I n="users" /></span><span className="ib3" aria-label={t(HX.more)} {...go(()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations?legacy=1`))}><I n="more" /></span></div><div className="mw-top"><h2>{t(title)}</h2></div><div className="mw-sub">{head.title ? t(head.when) : <NsBone w="12em" h="1em" />}</div></>;
 }
 export function H4Frame({eventId,head,tab,desktop,mobile,toolbar,bar,overlay,rcol=340}:{eventId:string;head:HostHeadVM;tab:HostTab;desktop:ReactNode;mobile:ReactNode;toolbar?:ReactNode;bar?:ReactNode;overlay?:ReactNode;rcol?:number}) {
  const t=useNsText(),router=useRouter();

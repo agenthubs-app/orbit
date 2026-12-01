@@ -10,7 +10,9 @@ test("H2 routes remain isolated behind their fixture gates and retain legacy ren
  const enabled = nsEnabledPages({NODE_ENV:"development",ORBIT_NS:"hostNew,hostEdit,hostProfiles",ORBIT_REDESIGN_MOCK:"ns-hostNew,ns-hostEdit,ns-hostProfiles"});
  for (const [path,key] of [["/app/events/center/new","hostNew"],["/app/events/private%2Fid/edit","hostEdit"],["/app/events/center/profiles","hostProfiles"],["/app/events/center/profiles/one","hostProfiles"]]) assert.equal(nsPageFor(path,enabled),key);
  const prod=nsEnabledPages({NODE_ENV:"production",ORBIT_NS:"hostNew,hostEdit,hostProfiles",ORBIT_REDESIGN_MOCK:"all"});
- assert.deepEqual(prod,[]);
+ // 12-02：H2 进 NS_LIVE_READY，生产开关打开即生效。
+ assert.deepEqual(prod,["hostNew","hostEdit","hostProfiles"].filter((k)=>prod.includes(k as never)));
+ assert.equal(prod.length,3);
  for(const path of ["center/new","[id]/edit","center/profiles","center/profiles/[id]"]) {
   const source=readFileSync(`app/(app)/app/events/${path}/page.tsx`,"utf8");
   assert.ok(source.indexOf('if (!session?.user?.id)') < source.indexOf('nsEnabledPages().includes('));

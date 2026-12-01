@@ -103,7 +103,11 @@ export const NS_PAGES = {
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "taskPlan", "planType", "planDone", "settingsPlan", "taskCalendarAdd", "taskMemoEdit", "settings", "profile", "settingsTaskList", "settingsTaskCreate", "settingsIntegrations", "settingsAgent", "settingsNotificationPrefs", "settingsAppearance", "settingsSchedule", "settingsIorbit", "settingsAccount", "settingsDelete", "settingsPending", "settingsDeleted", "settingsHelp"]);
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "taskPlan", "planType", "planDone", "settingsPlan", "taskCalendarAdd", "taskMemoEdit", "settings", "profile", "settingsTaskList", "settingsTaskCreate", "settingsIntegrations", "settingsAgent", "settingsNotificationPrefs", "settingsAppearance", "settingsSchedule", "settingsIorbit", "settingsAccount", "settingsDelete", "settingsPending", "settingsDeleted", "settingsHelp",
+  // 12-01 用户：「没有真实用户，可以先开」——主办方 H1–H4 接真实数据后放开（H5 报告 / 共同运营仍只用示例数据）。
+  "hostCenter", "hostNew", "hostEdit", "hostOps", "hostProfiles", "hostMatching", "hostPeople", "hostCheckin", "hostSetup",
+  // 12-01：新风格 ⌘K（G2a / G2c）接真实搜索后放开。
+  "search"]);
 
 /**
  * 同一路由里还没有新风格设计的部分（查询参数决定）→ 仍走旧页面 + 旧壳。

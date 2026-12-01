@@ -366,6 +366,12 @@ async function shootApp(v, designHeight) {
   });
   // 主题靠 colorScheme（实现默认「自動」跟随系统，RD-05）；不写 localStorage，否则头像菜单的「外観」会显示成手动选了浅 / 深。
   await ctx.addInitScript(() => { try { localStorage.removeItem("orbit-theme"); } catch {} });
+  // 12-01：测试账号资料匹配字段没填时，新风格「プロフィールを確認してください」弹窗（G2b NsMatchFieldsConfirm）会盖住每一页。
+  // 它是账号状态，不是页面设计：实现侧默认藏掉（电脑：遮罩 .ovl 是弹窗的父元素；手机：遮罩 .mw-ovl 是前一个兄弟）（弹窗本身的画板在 web-NS-global* 里用 nsfx 单独比，不受影响——那些 view 设 "keep-match-confirm": true）。
+  if (!v["keep-match-confirm"]) await ctx.addInitScript(() => {
+    const hide = () => { for (const el of document.querySelectorAll("[data-match-confirm]")) { const d = el.closest('[role="dialog"]'); if (!d) continue; const host = d.parentElement?.classList.contains("ovl") ? d.parentElement : d; if (host.style.display !== "none") { host.style.display = "none"; const ov = d.previousElementSibling; if (ov && ov.classList.contains("mw-ovl")) ov.style.display = "none"; } } };
+    new MutationObserver(hide).observe(document, { childList: true, subtree: true });
+  });
   // 套件 view 的 "init-script"：页面任何脚本之前执行（例：R28 把付费的 /api/profile/intro-draft 换成固定草稿，截图不调模型）。
   if (v["init-script"]) await ctx.addInitScript({ content: v["init-script"] });
   // --lang（NSW5 三语）：产品语言 = cookie orbit-lang（根 layout 首屏按它定 <html lang> 与界面语言）。

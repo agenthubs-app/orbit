@@ -19,6 +19,7 @@ import { useOrbitLanguage } from "../../orbit-language-context";
 import { eventAssessmentLimitText } from "../../orbit-2026/copy/ai-monthly-limit";
 import { translator as assessTranslator } from "../../orbit-2026/events/AssessmentDetail";
 import { eventsApi, newIdempotencyKey, pollAssessment } from "../../orbit-2026/events/events-api";
+import { NsBone } from "../ns-loading";
 import { NsShell } from "../NsShell";
 import { I, NS_LIST_SEP, useNsText, type NsText, type NsTextFn } from "../ns-ui";
 import { nsCoverStyle } from "../ns-cover";
@@ -110,13 +111,17 @@ function NsEventsLiveScreen() {
     const id = window.setTimeout(() => router.replace(queryUrl(query, search, all), { scroll: false }), 300);
     return () => window.clearTimeout(id);
   }, [query, search, all, router]);
-  // 读取中：外壳照常，主区先空（骨架屏属 NSW4 全局状态稿，接入前不画近似骨架）——同人脈 / ホーム。
-  if (!live.vm) return <NsShell active="calendar" mainStyle={{ "--rcol": "340px" } as CSSProperties} main={null} mobile={null} />;
-  return <NsEventsView vm={live.vm} live query={query} setQuery={setQuery} search={search} setSearch={setSearch} all={all} setAll={setAll} />;
+  return <NsEventsView vm={live.vm ?? pendingEvents(query)} loading={!live.vm} live query={query} setQuery={setQuery} search={search} setSearch={setSearch} all={all} setAll={setAll} />;
 }
 
-function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search, setSearch, all = false, setAll = () => undefined }: { vm: NsEventsVM; live: boolean; initialSheet?: boolean; query: EventDiscoverQuery; setQuery: (q: EventDiscoverQuery) => void; search: string; setSearch: (s: string) => void; all?: boolean; setAll?: (all: boolean) => void }) {
-  const desktopFresh = !vm.goingCard && !vm.follows.length && (!live || (vm.head.going === 0 && vm.head.attended === 0));
+function NsEventsView({ vm, live, loading = false, initialSheet = false, query, setQuery, search, setSearch, all = false, setAll = () => undefined }: { vm: NsEventsVM; live: boolean; loading?: boolean; initialSheet?: boolean; query: EventDiscoverQuery; setQuery: (q: EventDiscoverQuery) => void; search: string; setSearch: (s: string) => void; all?: boolean; setAll?: (all: boolean) => void }) {
+  const cardsLoading = loading || vm.pending?.cards;
+  const headLoading = loading || vm.pending?.head;
+  const followsLoading = loading || vm.pending?.follows;
+  const desktopFresh = !headLoading && !followsLoading && !vm.goingCard && !vm.follows.length && (!live || (vm.head.going === 0 && vm.head.attended === 0));
+  const cards = cardsLoading ? pendingEvents(query).cards : vm.cards;
+  const mobileCards = cardsLoading ? pendingEvents(query).mobileCards : vm.mobileCards;
+  const empty = cardsLoading ? null : vm.empty;
   const router = useRouter();
   const { language } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
@@ -158,6 +163,7 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
   const [assessing, setAssessing] = useState(false);
   const [assessNote, setAssessNote] = useState<string | null>(null);
   const assess = async () => {
+    if (loading || vm.pending?.assessment) return;
     if (!vm.assessAi) { router.push("/app/events?tab=assess"); return; }
     const value = url.trim();
     if (!/^https?:\/\//u.test(value)) { setAssessNote(t({ ja: "https:// から始まる URL を貼ってください", zh: "请粘贴以 https:// 开头的网址", en: "Paste a link starting with https://" })); return; }
@@ -182,18 +188,18 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
   const factText = (f: NsEventCard["facts"][number]) => (f.n === null ? null : <>{" "}<b>{f.n}</b>{" "}{t(UNIT[f.unit ?? "people"])}</>);
   const dcard = (c: NsEventCard) => (
     <div key={c.id} className={`card hov ec ${c.past ? "past" : ""}`} {...go(nav(c.href))}>
-      <div className="cv" style={nsCoverStyle(c.cover, c.id)}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: c.month } })}</small><b>{c.day}</b></span>{c.badge ? <span className={`st ${c.badge.kind === "ended" ? "" : c.badge.kind}`}>{t(c.badge.text)}</span> : null}</div>
-      <div className="bd"><b>{c.title}</b><span className="w"><I n="clock" />{c.when}</span>
-        <div className="fx">{c.facts.filter((f) => !desktopFresh || (f.icon !== "hand" && f.icon !== "check")).map((f, i) => <span key={i}><I n={f.icon} />{t(f.label)}{factText(f)}</span>)}</div>
-        <div className="ft"><span>{c.count !== null ? t({ t: { ja: "参加 {n} 名", zh: "{n} 人参加", en: "{n} going" }, p: { n: c.count } }) : ""}</span><span>{c.host ?? ""}</span></div></div>
+      <div className="cv" style={cardsLoading ? undefined : nsCoverStyle(c.cover, c.id)}>{cardsLoading ? <NsBone w="100%" h="100%" /> : null}<span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: cardsLoading ? "" : c.month } })}</small><b>{cardsLoading ? <NsBone w="1em" h="1em" /> : c.day}</b></span>{c.badge ? <span className={`st ${c.badge.kind === "ended" ? "" : c.badge.kind}`}>{t(c.badge.text)}</span> : null}</div>
+      <div className="bd"><b>{cardsLoading ? <NsBone w="85%" h="1em" /> : c.title}</b><span className="w"><I n="clock" />{cardsLoading ? <NsBone w="75%" h="1em" /> : c.when}</span>
+        <div className="fx">{cardsLoading ? <NsBone w="80%" h="1em" /> : c.facts.filter((f) => !desktopFresh || (f.icon !== "hand" && f.icon !== "check")).map((f, i) => <span key={i}><I n={f.icon} />{t(f.label)}{factText(f)}</span>)}</div>
+        <div className="ft"><span>{c.count !== null ? t({ t: { ja: "参加 {n} 名", zh: "{n} 人参加", en: "{n} going" }, p: { n: c.count } }) : ""}</span><span>{cardsLoading ? <NsBone w="5em" h="1em" /> : c.host ?? ""}</span></div></div>
     </div>
   );
   const mcard = (c: NsEventCard) => (
     <div key={c.id} className="card mw-cover" {...go(nav(c.href))}>
-      <div className="cv" style={nsCoverStyle(c.cover, c.id)}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: c.month } })}</small><b>{c.day}</b></span>{c.badge ? <span className="st">{t(c.badge.text)}</span> : null}</div>
-      <div className="bd"><b>{c.title}</b><p className="mw-p s">{c.when}</p>
+      <div className="cv" style={cardsLoading ? undefined : nsCoverStyle(c.cover, c.id)}>{cardsLoading ? <NsBone w="100%" h="100%" /> : null}<span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: cardsLoading ? "" : c.month } })}</small><b>{cardsLoading ? <NsBone w="1em" h="1em" /> : c.day}</b></span>{c.badge ? <span className="st">{t(c.badge.text)}</span> : null}</div>
+      <div className="bd"><b>{cardsLoading ? <NsBone w="85%" h="1em" /> : c.title}</b><p className="mw-p s">{cardsLoading ? <NsBone w="75%" h="1em" /> : c.when}</p>
         {c.facts.length ? <p className="mw-p s">{c.facts.map((f, i) => <span key={i} style={{ display: "contents" }}>{i ? " · " : ""}{t(f.label)}{factText(f)}</span>)}</p> : null}
-        <div className="mw-line"><span>{c.count !== null ? t({ t: { ja: "参加 {n} 名", zh: "{n} 人参加", en: "{n} going" }, p: { n: c.count } }) : ""}</span><span className="sp" /><span>{c.host ?? ""}</span></div></div>
+        <div className="mw-line"><span>{c.count !== null ? t({ t: { ja: "参加 {n} 名", zh: "{n} 人参加", en: "{n} going" }, p: { n: c.count } }) : ""}</span><span className="sp" /><span>{cardsLoading ? <NsBone w="5em" h="1em" /> : c.host ?? ""}</span></div></div>
     </div>
   );
 
@@ -206,7 +212,7 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
     <>
       <div className="phd">
         <div className="r1"><h2>{t({ ja: "イベント", zh: "活动", en: "Events" })}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num">{(desktopFresh ? 0 : vm.head.going)}</b><span className="u">{t({ ja: "件 参加予定", zh: " 场待参加", en: " upcoming" })}</span>{!desktopFresh && vm.head.attended ? <span className="pill flat">{t({ t: { ja: "参加 {n} 回", zh: "参加过 {n} 次", en: "Attended {n}" }, p: { n: vm.head.attended } })}</span> : null}</div>
+        <div className="r2"><div className="hm"><b className="num">{headLoading ? <NsBone w="2em" h="1em" /> : (desktopFresh ? 0 : vm.head.going)}</b><span className="u">{t({ ja: "件 参加予定", zh: " 场待参加", en: " upcoming" })}</span>{!desktopFresh && vm.head.attended ? <span className="pill flat">{t({ t: { ja: "参加 {n} 回", zh: "参加过 {n} 次", en: "Attended {n}" }, p: { n: vm.head.attended } })}</span> : null}</div>
           {!desktopFresh && vm.head.next ? <div className="ctx"><span className="lb">{t({ ja: "次", zh: "下一场", en: "Next" })}</span><span><b className="num" style={{ color: "var(--ink)" }}>{vm.head.next.date}</b> {vm.head.next.rest}</span></div> : null}</div>
       </div>
       <div className="ptabs"><span className="seg3" role="tablist"><span className="on" role="tab" aria-selected>{t({ ja: "探す", zh: "发现", en: "Discover" })}</span><span role="tab" aria-selected={false} {...go(nav("/app/events?tab=going"))}>{t({ ja: "参加イベント", zh: "我的活动", en: "My events" })}{vm.tabCount ? <>{" "}<i>{vm.tabCount}</i></> : null}</span><span role="tab" aria-selected={false} {...go(nav("/app/events?tab=assess"))}>{t({ ja: "評価", zh: "评估", en: "Assess" })}</span></span><span className="sp" />
@@ -220,9 +226,9 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
         </div></div>
       <div className={`grid${desktopFresh ? " em0 ns-x-empty0" : ""}`}>
         <div className="col">
-          {vm.empty ? <div className="card ev2-empty ns-x-events"><div className="none2 ev2-w"><I n="search" /><b>{t(vm.empty.widen.length || !past ? NO_MATCH : emptyLine)}</b>{vm.empty.widen.length ? <span>{t({ ja: "条件を広げると、もっと見つかります", zh: "放宽条件，能找到更多", en: "Widen the filters to find more" })}</span> : null}
-            {vm.empty.widen.length ? <div className="ev2-widen">{vm.empty.widen.map((w, i) => <div key={i}><I n={w.icon} />{t(w.label)}<em>{t({ t: { ja: "+{n}件", zh: "+{n} 场", en: "+{n}" }, p: { n: w.extra } })}</em><span className="btn3 xs" role="button" tabIndex={0} onClick={() => set(w.patch)}>{t(w.action)}</span></div>)}</div> : null}</div></div>
-            : <div className="evgrid">{vm.cards.map(dcard)}{vm.recentPast?.cards.length ? <><div className="gdiv"><span>{t({ ja: "最近終わったイベント", zh: "最近结束的活动", en: "Recently ended" })}</span>{vm.recentPast.more ? <a role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => set({ period: "past" })}>{t({ ja: "開催済みをすべて見る", zh: "查看全部已结束", en: "See all past" })}<I n="right" /></a> : null}</div>{vm.recentPast.cards.map(dcard)}</> : null}</div>}
+          {empty ? <div className="card ev2-empty ns-x-events"><div className="none2 ev2-w"><I n="search" /><b>{t(empty.widen.length || !past ? NO_MATCH : emptyLine)}</b>{empty.widen.length ? <span>{t({ ja: "条件を広げると、もっと見つかります", zh: "放宽条件，能找到更多", en: "Widen the filters to find more" })}</span> : null}
+            {empty.widen.length ? <div className="ev2-widen">{empty.widen.map((w, i) => <div key={i}><I n={w.icon} />{t(w.label)}<em>{t({ t: { ja: "+{n}件", zh: "+{n} 场", en: "+{n}" }, p: { n: w.extra } })}</em><span className="btn3 xs" role="button" tabIndex={0} onClick={() => set(w.patch)}>{t(w.action)}</span></div>)}</div> : null}</div></div>
+            : <div className="evgrid">{cards.map(dcard)}{!cardsLoading && vm.recentPast?.cards.length ? <><div className="gdiv"><span>{t({ ja: "最近終わったイベント", zh: "最近结束的活动", en: "Recently ended" })}</span>{vm.recentPast.more ? <a role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => set({ period: "past" })}>{t({ ja: "開催済みをすべて見る", zh: "查看全部已结束", en: "See all past" })}<I n="right" /></a> : null}</div>{vm.recentPast.cards.map(dcard)}</> : null}</div>}
         </div>
         <div className="col">
           {!desktopFresh && vm.prep ? <div className="card hov prep">
@@ -240,7 +246,7 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
           {vm.follows.length ? <div className="card">
             <div className="ch"><b>{t({ ja: "フォロー中の主催", zh: "关注的主办方", en: "Hosts you follow" })}</b><span className="sp" />{live ? null : <a>{t({ ja: "すべて見る", zh: "查看全部", en: "See all" })}<I n="right" /></a>}</div>
             {vm.follows.map((o) => <div key={o.key} className="hostf" {...(o.href ? go(nav(o.href)) : {})}><Av cls={`avM ${o.tone}`} t={o.initial} seed={`user:${o.key}`} /><div className="m"><b>{o.name}</b><span>{o.sub}</span></div></div>)}
-          </div> : <div className="card ns-x-empty0">
+          </div> : followsLoading ? null : <div className="card ns-x-empty0">
             <div className="ch"><b>{t({ ja: "フォロー中の主催", zh: "关注的主办方", en: "Hosts you follow" })}</b><span className="sp" /></div>
             <p className="em0-note">{t({ ja: "主催をフォローすると、次回の告知がここに出ます", zh: "关注主办方后，下次的预告会出现在这里", en: "Follow hosts to see their next event here" })}</p>
             <div className="em0-smp">{[{ ja: "次回 · 申込受付中", zh: "下一场 · 报名中", en: "Next · open" }, { ja: "次回は未定", zh: "下一场未定", en: "Next TBD" }].map((sub, k) => <div key={k} className="hostf"><span className="avM" /><div className="m"><b>{t({ ja: "主催の名前", zh: "主办方名称", en: "Host name" })}</b><span>{t(sub)}</span></div></div>)}</div>
@@ -265,14 +271,14 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
       <div className="mw-tool"><TextBox cls="lsrch" icon="search" value={search} onChange={setSearch} placeholder={t({ ja: "イベント名・主催・場所で検索", zh: "按活动名、主办方、地点搜索", en: "Search event, host, place" })} /><span className={`ib3${sheet ? " anc" : ""}`} role="button" tabIndex={0} aria-label={t({ ja: "絞り込み", zh: "筛选", en: "Filters" })} onClick={() => setSheet(true)}><I n="sliders" />{cnt ? <span className="n">{cnt}</span> : null}</span></div>
       {/* 时期一排（手机）：直接看得到、点一下就换；搜索时显示「検索結果」标题。 */}
       {search.trim() ? <div className="mw-sec"><b>{t(vm.mobileTitle)}</b></div> : <div className="mw-tabs"><span className="seg3" role="tablist">{PERIOD_TABS.map(([k, label, on]) => <span key={k} className={on ? "on" : ""} role="tab" aria-selected={on} tabIndex={0} onClick={() => pickPeriod(k)}>{t(label)}</span>)}</span></div>}
-      {vm.empty ? <div className="card mw-list"><div className="mw-empty"><span className="mw-ic"><I n="search" /></span><b>{t(vm.empty.widen.length || !past ? NO_MATCH : emptyLine)}</b>{vm.empty.widen.length ? <span>{t({ ja: "条件を広げると、もっと見つかります", zh: "放宽条件，能找到更多", en: "Widen the filters to find more" })}</span> : null}</div>
-        {vm.empty.widen.map((w, i) => <div key={i} className="mw-row"><span className="mw-ic"><I n={w.icon} /></span><div className="m"><b>{t(w.label)}</b><div className="s"><span>{t({ t: { ja: "+{n}件", zh: "+{n} 场", en: "+{n}" }, p: { n: w.extra } })}</span></div></div><span className="r"><span className="btn3 xs" role="button" tabIndex={0} onClick={() => set(w.patch)}>{t(w.action)}</span></span></div>)}</div>
-        : vm.mobileCards.map(mcard)}
+      {empty ? <div className="card mw-list"><div className="mw-empty"><span className="mw-ic"><I n="search" /></span><b>{t(empty.widen.length || !past ? NO_MATCH : emptyLine)}</b>{empty.widen.length ? <span>{t({ ja: "条件を広げると、もっと見つかります", zh: "放宽条件，能找到更多", en: "Widen the filters to find more" })}</span> : null}</div>
+        {empty.widen.map((w, i) => <div key={i} className="mw-row"><span className="mw-ic"><I n={w.icon} /></span><div className="m"><b>{t(w.label)}</b><div className="s"><span>{t({ t: { ja: "+{n}件", zh: "+{n} 场", en: "+{n}" }, p: { n: w.extra } })}</span></div></div><span className="r"><span className="btn3 xs" role="button" tabIndex={0} onClick={() => set(w.patch)}>{t(w.action)}</span></span></div>)}</div>
+        : mobileCards.map(mcard)}
       <div className="card"><div className="ch"><b>{t({ ja: "URL で評価", zh: "用网址评估", en: "Assess a link" })}</b><span className="sp" /></div>
         <div className="mw-stack"><div className="mw-inb"><TextBox cls="inp" icon="link" value={url} onChange={(v) => { setUrl(v); setAssessNote(null); }} placeholder={t({ ja: "Peatix・connpass の URL を貼る", zh: "粘贴 Peatix、connpass 链接", en: "Paste an event link" })} onEnter={() => void assess()} /><span className="btnP" role="button" tabIndex={0} onClick={() => void assess()}>{assessing ? t({ ja: "読み取り中", zh: "读取中", en: "Reading" }) : t({ ja: "評価", zh: "评估", en: "Assess" })}</span></div>
           <div className="mw-note"><span>{assessNote ?? t({ ja: "日時・参加費・テーマを読み取り、あなたの予定と目標に照らします。", zh: "读取时间・参加费・主题，对照你的日程和目标。", en: "Reads date, fee and topic, then checks your schedule and goals." })}</span></div></div></div>
       <div className="card mw-list"><div className="ch"><b>{t({ ja: "フォロー中の主催", zh: "关注的主办方", en: "Hosts you follow" })}</b><span className="sp" />{fresh || live ? null : <a>{t({ ja: "すべて見る", zh: "查看全部", en: "See all" })}<I n="right" /></a>}</div>
-        {fresh ? <><div className="mw-note"><span>{t({ ja: "主催をフォローすると、次回の告知がここに出ます", zh: "关注主办方后，下次的预告会出现在这里", en: "Follow hosts to see their next event here" })}</span></div><div className="mw-smp">{followRow("s1", t({ ja: "日", zh: "日", en: "O" }), t({ ja: "主催の名前", zh: "主办方名称", en: "Host name" }), t({ ja: "次回 · 申込受付中", zh: "下一场 · 报名中", en: "Next · open" }), null)}{followRow("s2", "C", t({ ja: "主催の名前", zh: "主办方名称", en: "Host name" }), t({ ja: "次回は未定", zh: "下一场未定", en: "Next TBD" }), null)}</div></>
+        {followsLoading ? <div className="mw-row"><NsBone w={36} h={36} r="50%" /><div className="m"><b><NsBone w="8em" h="1em" /></b></div></div> : fresh ? <><div className="mw-note"><span>{t({ ja: "主催をフォローすると、次回の告知がここに出ます", zh: "关注主办方后，下次的预告会出现在这里", en: "Follow hosts to see their next event here" })}</span></div><div className="mw-smp">{followRow("s1", t({ ja: "日", zh: "日", en: "O" }), t({ ja: "主催の名前", zh: "主办方名称", en: "Host name" }), t({ ja: "次回 · 申込受付中", zh: "下一场 · 报名中", en: "Next · open" }), null)}{followRow("s2", "C", t({ ja: "主催の名前", zh: "主办方名称", en: "Host name" }), t({ ja: "次回は未定", zh: "下一场未定", en: "Next TBD" }), null)}</div></>
           : vm.follows.map((o) => followRow(o.key, o.initial, o.name, o.sub, o.href, `user:${o.key}`))}</div>
     </>
   );
@@ -368,4 +374,15 @@ function NsEventsSheet({ open, onClose, query, all, onApply, live, total, t }: {
       </div>
     </>
   );
+}
+
+function pendingEvents(query: EventDiscoverQuery): NsEventsVM {
+  const cards: NsEventCard[] = Array.from({ length: 3 }, (_, i): NsEventCard => ({ id: `ns-loading:${i}`, href: "/app/events", cover: null, month: 0, day: 0, title: "", when: "", badge: null, facts: [], count: null, host: null, past: query.period === "past" }));
+  return { head: { going: 0, attended: 0, next: null }, tabCount: 0, query, total: 0, cards, mobileCards: cards, recentPast: null, empty: null, goingCard: null, mobileTitle: "", prep: null, follows: [], assessAi: false };
+}
+
+export function NsEventsLoading() {
+  const params = useSearchParams();
+  const query = queryFrom(params ? new URLSearchParams(params.toString()) : null);
+  return <NsEventsView vm={pendingEvents(query)} live loading query={query} setQuery={() => undefined} search={params?.get("q") ?? ""} setSearch={() => undefined} />;
 }

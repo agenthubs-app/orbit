@@ -8,6 +8,7 @@ import "../kit/ns-ext-network.css";
 import "../kit/ns-ext-empty0.css";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
+import { NsBone } from "../ns-loading";
 import { NsShell } from "../NsShell";
 import { I, useNsText } from "../ns-ui";
 import { OX } from "../overlays/overlay-copy";
@@ -73,10 +74,9 @@ export function NsNetworkScreen({ fixture, nowIso, overlays, initialFilters, ini
   } : undefined, [fixture, params]);
   const vm = emptyFixture ?? fixture ?? live.vm;
   // 读取中：network-detail 稿 A7「人脈 · 読み込み中（骨架）」（页名 / 页签 / 工具条先出，名单与分析是同高骨架）。
-  if (!vm || loading) return <NsNetworkSkeleton />;
   return (
     <NsNetworkActions fixture={overlays} takeDeleted={!overlays} onRestored={live.reload} startManual={startManual} startInvite={startInvite}>
-      <NsNetworkView vm={vm} tab={tab} setTab={setTab} query={query} setQuery={setQuery} filterLocally={Boolean(fixture)} goPage={live.goPage} loadMore={fixture ? () => undefined : live.loadMore}
+      <NsNetworkView vm={loading ? PENDING_NETWORK : vm ?? PENDING_NETWORK} pending={loading || !vm} tab={tab} setTab={setTab} query={query} setQuery={setQuery} filterLocally={Boolean(fixture)} goPage={live.goPage} loadMore={fixture ? () => undefined : live.loadMore}
         filters={filters} setFilters={setFilters} summary={live.summary} reload={live.reload} initialFilterOpen={initialFilterOpen} fixtureMatched={fixtureMatched} />
     </NsNetworkActions>
   );
@@ -85,25 +85,7 @@ export function NsNetworkScreen({ fixture, nowIso, overlays, initialFilters, ini
 /** network-detail 稿 A7（电脑）/ network-detail-mobile 稿 A7（手机）：人脈 · 読み込み中。 */
 /** 人脈 读取中骨架（network-detail 稿「読み込み中（骨架）」）；路由读取中（NsRouteLoading）也用它。 */
 export function NsNetworkSkeleton() {
-  const t = useNsText();
-  const bn = (k: number) => <div key={k} className="nw2-bn"><div className="nm"><span className="bone c" /><div><span className="bone w60" /><span className="bone w45 h8" /></div></div><div className="nw2-bone-g"><span className="bone w30" /><span className="bone w80 h8" /></div><div className="nw2-bone-g"><span className="bone w60" /><span className="bone w45 h8" /></div><span /></div>;
-  const sk = (k: number) => <div key={k} className="mw-sk"><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>;
-  const search = t({ ja: "名前・会社・メモで検索", zh: "按姓名、公司、笔记搜索", en: "Search people" });
-  const desktop = <>
-    <div className="phd"><div className="r1"><h2>{t({ ja: "人脈", zh: "人脉", en: "Network" })}</h2><span className="sp" /></div><div className="r2"><span className="bone h40" style={{ width: 160 }} /></div></div>
-    <div className="ptabs"><span className="seg3"><span className="on">{t({ ja: "すべて", zh: "全部", en: "All" })}</span><span>{t({ ja: "目標に関係", zh: "与目标相关", en: "Goal-related" })}</span><span>{t({ ja: "要フォロー", zh: "需要跟进", en: "Needs follow-up" })}</span></span><span className="sp" />
-      <div className="tb"><span className="lsrch"><I n="search" />{search}<kbd>/</kbd></span><span className="sp" /><span className="srcs"><span><I n="card" />{t({ ja: "出どころ：すべて", zh: "来源：全部", en: "Source: All" })}<I n="down" /></span></span><span className="fbtn"><I n="sliders" />{t({ ja: "絞り込み", zh: "筛选", en: "Filters" })}</span></div></div>
-    <div className="grid">
-      <div className="col"><div className="card listcard"><div className="thead"><span>{t({ ja: "人", zh: "人", en: "people" })}</span><span>{t({ ja: "つながりのポイント", zh: "关系要点", en: "Key points" })}</span><span>{t({ ja: "最終接点", zh: "最近往来", en: "Last contact" })}</span><span /></div>{Array.from({ length: 7 }, (_, k) => bn(k))}</div></div>
-      <div className="col"><div className="card"><div className="ch"><b>{t({ ja: "人脈分析", zh: "人脉分析", en: "Network analysis" })}</b><span className="sp" /></div><div className="nw2-bone-g"><span className="bone w30" />{[80, 60, 45, 30].map((w) => <span key={w} className={`bone w${w} h8`} />)}<span className="bone w30" style={{ marginTop: 12 }} /><span className="bone h40" /><span className="bone h40" /></div></div></div>
-    </div></>;
-  const mobile = <>
-    <div className="mw-top"><h2>{t({ ja: "人脈", zh: "人脉", en: "Network" })}</h2></div>
-    <div className="card mw-bones"><span className="bone t w40" /><span className="bone b w40" /><span className="bone b" /></div>
-    <div className="mw-add raised c q4">{([["meishi", { ja: "名刺スキャン", zh: "扫描名片", en: "Scan cards" }], ["memo", { ja: "交流を記録", zh: "记录往来", en: "Log interaction" }], ["qr", { ja: "交換用 QR", zh: "交换用 QR", en: "Swap QR" }], ["stack", { ja: "招待コード", zh: "邀请码", en: "Invite code" }]] as const).map(([k, label]) => <div key={k}><span className={`ill s ${k}`}><i /></span><b>{t(label)}</b></div>)}</div>
-    <div className="mw-tool"><span className="lsrch"><I n="search" /><span>{search}</span></span><span className="ib3"><I n="sliders" /></span></div>
-    <div className="card mw-list" style={{ paddingTop: 6, paddingBottom: 10 }}>{Array.from({ length: 7 }, (_, k) => sk(k))}</div></>;
-  return <NsShell active="users" rootClass="ns-x-network" main={desktop} mobile={mobile} mainStyle={{ "--rcol": "400px" } as React.CSSProperties} />;
+  return <NsNetworkActions><NsNetworkView vm={PENDING_NETWORK} pending tab="all" setTab={() => undefined} query="" setQuery={() => undefined} filterLocally={false} goPage={() => undefined} loadMore={() => undefined} filters={NS_EMPTY_FILTERS} setFilters={() => undefined} summary={null} reload={() => undefined} initialFilterOpen={null} /></NsNetworkActions>;
 }
 
 /** 设计稿 SK：手机名单滑到底时的骨架行（network-mobile.html）。第一行进入视口 → 读下一批。 */
@@ -128,7 +110,7 @@ function pageNumbers(page: number, pages: number): (number | "gap")[] {
   return out;
 }
 
-function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage, loadMore, filters, setFilters, summary, reload, initialFilterOpen, fixtureMatched }: { vm: NsNetworkVM; tab: Tab; setTab: (t: Tab) => void; query: string; setQuery: (q: string) => void; filterLocally: boolean; goPage: (page: number) => void; loadMore: () => void; filters: NsNetworkFilters; setFilters: (f: NsNetworkFilters) => void; summary: ContactCardSummaryDTO | null; reload: () => void; initialFilterOpen: "desktop" | "mobile" | null; fixtureMatched?: number }) {
+function NsNetworkView({ vm, pending = false, tab, setTab, query, setQuery, filterLocally, goPage, loadMore, filters, setFilters, summary, reload, initialFilterOpen, fixtureMatched }: { vm: NsNetworkVM; pending?: boolean; tab: Tab; setTab: (t: Tab) => void; query: string; setQuery: (q: string) => void; filterLocally: boolean; goPage: (page: number) => void; loadMore: () => void; filters: NsNetworkFilters; setFilters: (f: NsNetworkFilters) => void; summary: ContactCardSummaryDTO | null; reload: () => void; initialFilterOpen: "desktop" | "mobile" | null; fixtureMatched?: number }) {
   const router = useRouter();
   const actions = useNsNetworkActions();
   const nt = useNetworkT();
@@ -141,7 +123,7 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
   const chip = filters.chips[0] ?? null;
   const nf = nsFilterCount(filters);
   // 名单点一行 = 进人物ページ（SPEC §四：只有一种人物详情；返回时列表状态由浏览器历史保留）。
-  const openPerson = (id: string) => router.push(`/app/contacts/${encodeURIComponent(id)}`);
+  const openPerson = (id: string) => { if (!pending) router.push(`/app/contacts/${encodeURIComponent(id)}`); };
   const stop = (fn: () => void) => (e: React.MouseEvent) => { e.stopPropagation(); fn(); };
   const panel = { applied: filters, onApply: setFilters, summary, total: vm.total, query, tab, live: !filterLocally, onClose: () => setFilterOpen(null), fixtureCount: fixtureMatched };
   // 絞り込み · 該当なし（network-detail 稿 C2）：有条件（筛选或搜索）却一个也没有 → 名单卡里一句 + 当前条件（× 逐个去掉）+ クリア。
@@ -174,7 +156,7 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
   // tsconfig.build 不开 strictNullChecks，布尔判别不收窄：解锁后的那支单独取出。
   const open = ins && !ins.locked ? (ins as Extract<NonNullable<typeof ins>, { locked: false }>) : null;
   const strengthTotal = st ? Math.max(1, st.strong + st.some + st.nameOnly) : 1;
-  const bars = (structure === "seniority" ? a.structure.seniority : structure === "met" ? a.structure.met : a.structure.industry) ?? [];
+  const bars: [NsMsg, number][] = pending ? [["", 0], ["", 0], ["", 0]] : (structure === "seniority" ? a.structure.seniority : structure === "met" ? a.structure.met : a.structure.industry) ?? [];
   const barMax = Math.max(1, ...bars.map(([, n]) => n));
   const many = vm.many;
   const addedNames = vm.addedPeople.slice(0, 2).map((x) => x.name).join("、") + (vm.addedOthers ? t({ ja: " ほか {n} 人", zh: " 等 {n} 人", en: " and {n} more" }, { n: vm.addedOthers }) : "");
@@ -183,12 +165,12 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
     <>
       <div className="phd">
         <div className="r1"><h2>{t({ ja: "人脈", zh: "人脉", en: "Network" })}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num">{vm.total}</b><span className="u">{t({ ja: "人", zh: "人", en: "people" })}</span>{fresh ? null : <span className="pill up"><em className="ar">↑</em> {t({ ja: "{n} 今月", zh: "本月 {n} 人", en: "{n} this month" }, { n: vm.addedThisMonth })}</span>}</div>
+        <div className="r2"><div className="hm"><b className="num">{pending ? <NsBone w="2em" h="1em" /> : vm.total}</b><span className="u">{t({ ja: "人", zh: "人", en: "people" })}</span>{fresh ? null : <span className="pill up"><em className="ar">↑</em> {pending ? <NsBone w="6em" h="1em" /> : t({ ja: "{n} 今月", zh: "本月 {n} 人", en: "{n} this month" }, { n: vm.addedThisMonth })}</span>}</div>
           {!fresh && vm.addedPeople.length ? <div className="ctx"><span className="avs2">{vm.addedPeople.slice(0, 3).map((x) => <Av key={x.id} cls={`avM ${x.tone}`} t={x.initial} seed={x.id} avatar={x.avatar} />)}</span><span>{addedNames}</span></div> : null}</div>
       </div>
       <div className="ptabs"><span className="seg3">
         {([["all", { ja: "すべて", zh: "全部", en: "All" }, vm.tabs.all], ["goal", { ja: "目標に関係", zh: "与目标相关", en: "Goal-related" }, vm.tabs.goal], ["follow", { ja: "要フォロー", zh: "需要跟进", en: "Needs follow-up" }, vm.tabs.follow]] as const).map(([key, label, n]) => (
-          <span key={key} className={tab === key ? "on" : ""} role="tab" aria-selected={tab === key} tabIndex={0} onClick={() => setTab(key)}>{t(label)} <i>{n}</i></span>
+          <span key={key} className={tab === key ? "on" : ""} role="tab" aria-selected={tab === key} tabIndex={0} onClick={() => setTab(key)}>{t(label)} <i>{pending ? <NsBone w="1em" h="1em" /> : n}</i></span>
         ))}
       </span><span className="sp" />{fresh ? null : <div className="tb"><SearchBox value={query} onChange={setQuery} placeholder={t({ ja: "名前・会社・メモで検索", zh: "按姓名、公司、笔记搜索", en: "Search people" })}><kbd>/</kbd></SearchBox><span className="sp" /><span className="srcs"><span ref={sbtn} className={filterOpen === "source" ? "anc" : undefined} role="button" tabIndex={0} aria-haspopup="menu" aria-expanded={filterOpen === "source"} onClick={() => setFilterOpen(filterOpen === "source" ? null : "source")}><I n="card" />{chip ? `${t({ ja: "出どころ：", zh: "来源：", en: "Source: " })}${chipLabel(chip)}` : t({ ja: "出どころ：すべて", zh: "来源：全部", en: "Source: All" })}<I n="down" /></span></span><span ref={fbtn} className={`fbtn${nf ? " on" : ""}${filterOpen === "desktop" ? " anc" : ""}`} role="button" tabIndex={0} aria-expanded={filterOpen === "desktop"} onClick={() => setFilterOpen(filterOpen === "desktop" ? null : "desktop")}><I n="sliders" />{t({ ja: "絞り込み", zh: "筛选", en: "Filters" })}{nf ? <> <i>{nf}</i></> : null}</span></div>}</div>
       <div className={`grid${fresh ? " em0 ns-x-empty0" : ""}`}>
@@ -200,14 +182,14 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
               <div className="nw3-fc">{(vm.fixtureEmptyChips?.desktop.map((label) => ({ label, clear: clearAll })) ?? condChips).map((c, k) => <span key={k} className="chipS" role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={c.clear}>{t(c.label)}<I n="x" /></span>)}</div>
               <span className="btn3" role="button" tabIndex={0} onClick={clearAll}>{t(OX.clear)}</span></div></div> : <>
             <div className={`lbody ${many ? "scroll" : ""}`}>{people.map((x) => (
-              <div key={x.id} className="crow" role="link" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => openPerson(x.id)}><div className="nm"><Av cls={`avM ${x.tone}`} t={x.initial} seed={x.id} avatar={x.avatar} /><div style={{ minWidth: 0 }}><b>{x.name}<span className="dots sm" title={t({ ja: "情報の濃さ", zh: "信息完整度", en: "How much you know" })}>{dots(x.density)}</span></b><span>{x.org}</span></div></div><div className="pt">{x.tag ? <span className={`ptag ${x.tagKind}`}>{t(x.tag)}</span> : null}<span className="mm">{x.memo}</span></div><MetaCell icon={x.touchIcon} label={x.touchHow} sub={x.touchWhen} warn={x.touchWarn} /><span className="act"><span className="btn3" role="button" tabIndex={0} onClick={stop(() => actions.reach(x.id, x.name))}>{t({ ja: "連絡", zh: "联系", en: "Contact" })}</span></span></div>
+              <div key={x.id} className="crow" role="link" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => openPerson(x.id)}><div className="nm">{pending ? <NsBone w="var(--av-m)" h="var(--av-m)" r="50%" /> : <Av cls={`avM ${x.tone}`} t={x.initial} seed={x.id} avatar={x.avatar} />}<div style={{ minWidth: 0 }}><b>{pending ? <NsBone w="7em" h="1em" /> : x.name}<span className="dots sm" title={t({ ja: "情報の濃さ", zh: "信息完整度", en: "How much you know" })}>{dots(x.density)}</span></b><span>{pending ? <NsBone w="10em" h="1em" /> : x.org}</span></div></div><div className="pt">{x.tag ? <span className={`ptag ${x.tagKind}`}>{t(x.tag)}</span> : null}<span className="mm">{pending ? <NsBone w="8em" h="1em" /> : x.memo}</span></div>{pending ? <div className="tc mcell"><NsBone w={32} h={32} r="50%" /><NsBone w={64} h={12} /></div> : <MetaCell icon={x.touchIcon} label={x.touchHow} sub={x.touchWhen} warn={x.touchWarn} />}<span className="act"><span className="btn3" role="button" tabIndex={0} onClick={stop(() => { if (!pending) actions.reach(x.id, x.name); })}>{t({ ja: "連絡", zh: "联系", en: "Contact" })}</span></span></div>
             ))}
             </div>{many ? <div className="pager"><span className="pcnt"><b className="num">{vm.paging.from}–{vm.paging.to}</b> / {vm.paging.matched} {t({ ja: "人", zh: "人", en: "people" })}</span><span className="ppg">{t({ ja: "表示", zh: "显示", en: "Show" })} <span className="sel">{t({ ja: "{n} 件", zh: "{n} 条", en: "{n}" }, { n: 20 })} <I n="down" /></span></span><span className="sp" /><span className="pg"><span className="nav" role="button" tabIndex={0} aria-label="‹" onClick={() => vm.paging.page > 1 && goPage(vm.paging.page - 1)}><I n="left" /></span>{pageNumbers(vm.paging.page, vm.paging.pages).map((n, k) => n === "gap" ? <span key={`g${k}`} className="gap">…</span> : <span key={n} className={n === vm.paging.page ? "on" : ""} role="button" tabIndex={0} onClick={() => goPage(n)}>{n}</span>)}<span className="nav" role="button" tabIndex={0} aria-label="›" onClick={() => vm.paging.page < vm.paging.pages && goPage(vm.paging.page + 1)}><I n="right" /></span></span></div> : <div className="fewfoot"><I n="scan" /><span>{t({ ja: "まだ {n} 人です。名刺をスキャンすると、ここに増えていきます。", zh: "目前只有 {n} 人。扫描名片后，这里会越来越多。", en: "Just {n} people so far. Scan cards and they'll show up here." }, { n: vm.total })}</span><span className="sp" /><Link className="btn3 p" href={ADD_SCAN_HREF}>{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</Link></div>}</>}</>}
           </div>
           {fresh ? null : <div className="card anl opp">
             <div className="ch"><b>{t({ ja: "いま連絡すると良い人", zh: "现在适合联系的人", en: "Good to contact now" })}</b><span className="sp" /><a role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => setTab("follow")}>{t({ ja: "すべて見る", zh: "查看全部", en: "See all" })}<I n="right" /></a></div>
             <div className="opg">{vm.opportunities.map((x) => (
-              <div key={x.id ?? x.name} className="oc" role="link" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => x.id && openPerson(x.id)}><Av cls={`avM ${x.tone}`} t={x.initial} seed={x.id} avatar={x.avatar} /><div className="m"><div className="r"><b>{x.name}</b><span className={`ptag ${x.tagKind}`}>{t(x.tag)}</span></div><small>{x.reason}</small></div><span className="go" role="button" tabIndex={0} aria-label={t({ ja: "連絡", zh: "联系", en: "Contact" })} onClick={stop(() => x.id && actions.reach(x.id, x.name))}><I n="send" /></span></div>
+              <div key={x.id ?? x.name} className="oc" role="link" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => x.id && openPerson(x.id)}>{pending ? <NsBone w="var(--av-m)" h="var(--av-m)" r="50%" /> : <Av cls={`avM ${x.tone}`} t={x.initial} seed={x.id} avatar={x.avatar} />}<div className="m"><div className="r"><b>{pending ? <NsBone w="7em" h="1em" /> : x.name}</b>{pending ? <NsBone w="4em" h="1em" /> : <span className={`ptag ${x.tagKind}`}>{t(x.tag)}</span>}</div><small>{pending ? <NsBone w="12em" h="1em" /> : x.reason}</small></div><span className="go" role="button" tabIndex={0} aria-label={t({ ja: "連絡", zh: "联系", en: "Contact" })} onClick={stop(() => { if (!pending && x.id) actions.reach(x.id, x.name); })}><I n="send" /></span></div>
             ))}</div>
           </div>}
           <div className="card addrow">
@@ -222,7 +204,7 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
             <div className="ch"><b>{t({ ja: "人脈分析", zh: "人脉分析", en: "Network analysis" })}</b><span className="sp" />{fresh ? null : <Link href="/app/contacts/dashboard">{t({ ja: "すべて見る", zh: "查看全部", en: "See all" })}<I n="right" /></Link>}</div>
             {fresh ? <div className="sec"><div className="gp"><span>{t({ ja: "登録した人", zh: "已添加的人", en: "People added" })}</span><i><b style={{ width: "0%" }} /></i><em>0 / 10</em></div><p className="rd">{t({ ja: "あと {n} 人で人脈分析が始まります", zh: "再加 {n} 人就开始人脉分析", en: "{n} more to start network analysis" }, { n: 10 })}</p></div> : <>
             <div className="sec"><div className="kh"><span className="k">{t({ ja: "構造", zh: "结构", en: "Structure" })}</span><span className="mt">{([["industry", { ja: "業界", zh: "行业", en: "Industry" }], ["seniority", { ja: "役職層", zh: "职级", en: "Seniority" }], ["met", { ja: "出会った場所", zh: "认识的场合", en: "Where you met" }]] as const).map(([key, label]) => <span key={key} className={structure === key ? "on" : ""} role="tab" aria-selected={structure === key} tabIndex={0} onClick={() => setStructure(key)}>{t(label)}</span>)}</span></div>
-              {bars.map(([label, n], k) => <div key={t(label)} className="hb"><span>{t(label)}</span><i><b style={{ width: `${many ? n / barMax * 100 : n * 45}%`, ...(k ? {} : { background: "var(--acc)" }) }} /></i><em>{n}</em></div>)}
+              {bars.map(([label, n], k) => <div key={pending ? k : t(label)} className="hb"><span>{pending ? <NsBone w="80%" h="1em" /> : t(label)}</span><i>{pending ? <NsBone w="100%" h="100%" /> : <b style={{ width: `${many ? n / barMax * 100 : n * 45}%`, ...(k ? {} : { background: "var(--acc)" }) }} />}</i><em>{pending ? <NsBone w="1em" h="1em" /> : n}</em></div>)}
             </div>
             {st || a.talked ? <div className="sec two">
               {st ? <div><span className="k">{t({ ja: "関係の濃さ", zh: "关系深浅", en: "Relationship depth" })}</span>
@@ -255,8 +237,8 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
       <div className="mw-top"><h2>{t({ ja: "人脈", zh: "人脉", en: "Network" })}</h2></div>
       {fresh ? null : <div className="card mw-hero">
         <span className="l"><I n="users" />{t(many ? { ja: "全員", zh: "全部", en: "Everyone" } : { ja: "いまの人脈", zh: "现在的人脉", en: "Network now" })}</span>
-        <div className="v"><b>{vm.total}<small>{t({ ja: "人", zh: "人", en: "people" })}</small></b><span className="d"><span className="pill up sm"><em className="ar">↑</em> {vm.addedThisMonth}</span>{t({ ja: "今月", zh: "本月", en: "This month" })}</span></div>
-        <div className="mw-bars">{vm.monthlyAddedBars.map((v, k, arr) => <i key={k} className={k === arr.length - 1 ? "on" : ""} style={{ height: `${Math.max(v, 4)}%` }} />)}</div>
+        <div className="v"><b>{pending ? <NsBone w="2em" h="1em" /> : vm.total}<small>{t({ ja: "人", zh: "人", en: "people" })}</small></b><span className="d"><span className="pill up sm"><em className="ar">↑</em> {pending ? <NsBone w="2em" h="1em" /> : vm.addedThisMonth}</span>{t({ ja: "今月", zh: "本月", en: "This month" })}</span></div>
+        <div className="mw-bars">{pending ? <NsBone w="100%" h="100%" /> : vm.monthlyAddedBars.map((v, k, arr) => <i key={k} className={k === arr.length - 1 ? "on" : ""} style={{ height: `${Math.max(v, 4)}%` }} />)}</div>
         <div className="mw-axis"><span>{t({ ja: "12月", zh: "12月", en: "Dec" })}</span><span>{t({ ja: "毎月の追加", zh: "每月新增", en: "Added per month" })}</span><span>{t({ ja: "11月", zh: "11月", en: "Nov" })}</span></div>
         {many && vm.tiers ? (() => {
           // network-mobile 画板 2：关系强度分段条 + 4 档人数（コア / やりとり / 新しい / 休眠中）。
@@ -276,7 +258,7 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
           <div className="mw-choice" style={{ justifyContent: "center" }}>{(vm.fixtureEmptyChips?.mobile.map((label) => ({ label, clear: clearAll })) ?? condChips).map((c, k) => <span key={k} className="mw-chip" role="button" tabIndex={0} onClick={c.clear}>{t(c.label)}<I n="x" /></span>)}</div>
           <span className="btnS" role="button" tabIndex={0} onClick={clearAll}>{t(OX.clear)}</span></div> : null}
         {mobilePeople.map((x) => (
-          <div key={x.id} className="mw-row" role="link" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => openPerson(x.id)}><Av cls="avM m" t={x.initial} seed={x.id} avatar={x.avatar} /><div className="m"><b>{x.name} <span style={{ fontSize: 12, fontWeight: 400, color: "var(--ink-2)" }}>{x.org}</span></b><div className="s">{x.tag ? <span className={`ptag ${x.tagKind}`}>{t(x.tag)}</span> : null}<span>{x.memo}</span></div></div><span className="r"><b>{x.touchWhen}</b><span>{x.touchHow}</span></span></div>
+          <div key={x.id} className="mw-row" role="link" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => openPerson(x.id)}>{pending ? <NsBone w="var(--av-m)" h="var(--av-m)" r="50%" /> : <Av cls="avM m" t={x.initial} seed={x.id} avatar={x.avatar} />}<div className="m"><b>{pending ? <NsBone w="7em" h="1em" /> : x.name} <span style={{ fontSize: 12, fontWeight: 400, color: "var(--ink-2)" }}>{pending ? <NsBone w="10em" h="1em" /> : x.org}</span></b><div className="s">{x.tag ? <span className={`ptag ${x.tagKind}`}>{t(x.tag)}</span> : null}<span>{pending ? <NsBone w="8em" h="1em" /> : x.memo}</span></div></div><span className="r"><b>{pending ? <NsBone w={40} h={12} /> : x.touchWhen}</b><span>{pending ? <NsBone w={40} h={12} /> : x.touchHow}</span></span></div>
         ))}
         {vm.paging.mobileHasMore ? <MoreSkeleton onVisible={loadMore} /> : null}
       </div>
@@ -286,3 +268,11 @@ function NsNetworkView({ vm, tab, setTab, query, setQuery, filterLocally, goPage
   return <NsShell active="users" main={<>{desktop}<NsFilterPopover {...panel} open={filterOpen === "desktop"} anchor={fbtn} tr={t} /><NsSourceMenu open={filterOpen === "source"} onClose={() => setFilterOpen(null)} anchor={sbtn} summary={summary} value={chip} onChange={(c) => setFilters({ ...filters, chips: c ? [c] : [] })} allLabel={t({ ja: "すべて", zh: "全部", en: "All" })} /></>} mainStyle={{ "--rcol": "400px" } as React.CSSProperties} mobile={mobile}
     mobileOverlay={<NsFilterSheet {...panel} open={filterOpen === "mobile"} tr={t} tabs={vm.tabs} onTab={setTab} />} />;
 }
+
+const PENDING_NETWORK: NsNetworkVM = {
+  total: 0, addedThisMonth: 0, addedPeople: [], addedOthers: 0, tabs: { all: 0, goal: 0, follow: 0 },
+  people: Array.from({ length: 20 }, (_, i): NsNetworkPerson => ({ id: `ns-loading:${i}`, initial: "", name: "", org: "", tone: "mc1", density: 1, tag: null, tagKind: "plain", memo: "", touchIcon: "", touchHow: "", touchWhen: "", touchWarn: false })),
+  mobilePeople: [], many: true, paging: { page: 1, pages: 1, from: 0, to: 0, matched: 0, mobileHasMore: false },
+  opportunities: Array.from({ length: 3 }, (_, i): NsNetworkVM["opportunities"][number] => ({ id: `ns-loading-opp:${i}`, initial: "", tone: "mc1", name: "", tag: { ja: "—", zh: "—", en: "—" } /* 读取中不显示（标签位画灰条） */, tagKind: "plain", reason: "" })), inviteCode: null, analysis: { structure: { industry: [], seniority: null, met: [] }, strength: null, talked: null, gap: null, insight: null }, tiers: null, monthlyAddedBars: [],
+};
+PENDING_NETWORK.mobilePeople = PENDING_NETWORK.people;

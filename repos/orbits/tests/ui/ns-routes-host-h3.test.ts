@@ -13,11 +13,13 @@ test("H3 route and shell agree on both tabs while preserving legacy fallbacks",(
  assert.equal(nsPageFor(path,enabled,new URLSearchParams("tab=matching")),"hostMatching");
  assert.equal(nsPageFor(path,enabled,new URLSearchParams("tab=people")),"hostPeople");
  assert.equal(nsPageFor(path,enabled,new URLSearchParams("tab=overview")),"hostOps");
- for(const query of ["tab=matching&legacy=", "tab=people&drawer=", "tab=setup", "tab=report"])
+ for(const query of ["tab=matching&legacy=", "tab=people&drawer=", "tab=report"])
   assert.equal(nsPageFor(path,enabled,new URLSearchParams(query)),null);
+ // 12-02：hostSetup（H4）进 NS_LIVE_READY 后，ORBIT_NS=all 时 申込設定 页签由它接手。
+ assert.equal(nsPageFor(path,enabled,new URLSearchParams("tab=setup")),"hostSetup");
  for(const key of ["hostMatching","hostPeople"]){
-  assert.ok(!nsEnabledPages({NODE_ENV:"production",ORBIT_NS:"all",ORBIT_REDESIGN_MOCK:"all"}).includes(key as "hostMatching"|"hostPeople"));
-  assert.ok(!nsEnabledPages({NODE_ENV:"development",ORBIT_NS:"all"}).includes(key as "hostMatching"|"hostPeople"));
+  assert.ok(nsEnabledPages({NODE_ENV:"production",ORBIT_NS:"all",ORBIT_REDESIGN_MOCK:"all"}).includes(key as "hostMatching"|"hostPeople")); // 12-02：H3 进 NS_LIVE_READY
+  assert.ok(nsEnabledPages({NODE_ENV:"development",ORBIT_NS:"all"}).includes(key as "hostMatching"|"hostPeople"));
  }
 });
 

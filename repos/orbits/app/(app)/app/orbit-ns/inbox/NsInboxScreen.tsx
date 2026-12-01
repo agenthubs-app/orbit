@@ -15,6 +15,7 @@ import { Orbit2026Scope } from "../../orbit-2026/ui";
 import { AgentEntryDetail } from "../../inbox/agent-inbox-entries";
 import { ExternalProposalPane, isExternalProposal } from "../../inbox/external-proposal-entry";
 import { filterMessageCards } from "../../inbox/bounded-contact-messages-view-model";
+import { NsBone } from "../ns-loading";
 import { NsShell } from "../NsShell";
 import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../ns-ui";
 import { useDismiss, usePlace } from "../network/NsNetworkFilters";
@@ -146,15 +147,13 @@ function NsInboxLiveScreen() {
   // 别的页面「メールを下書き」带来的新会话草稿（sessionStorage，inbox-bridge）：新风格还没有发起新会话的画板 → 交给旧页面（?compose=1，ns-routes nsKeepsOld）。
   useEffect(() => { try { if (sessionStorage.getItem("orbit:inbox:pending-compose")) router.replace("/app/inbox?compose=1"); } catch { /* 没有存储 = 没有草稿 */ } }, [router]);
   const live = useNsInboxLive();
-  // 读取中：外壳照常，主区先空（骨架屏属 NSW4 全局状态稿）——同其他新风格页。
-  if (!live.vm) return <NsShell active="inbox" mainStyle={{ ["--rcol" as string]: "0px" }} main={null} mobile={null} />;
-  return <NsInboxView vm={live.vm} live={live} initialTab={live.tab} initialSheet={null} initialThread={Boolean(live.vm.selectedThread) && hasThreadParam()} />;
+  return <NsInboxView vm={live.vm ?? PENDING_INBOX} loading={!live.vm} live={live} initialTab={live.tab} initialSheet={null} initialThread={Boolean(live.vm?.selectedThread) && hasThreadParam()} />;
 }
 const hasThreadParam = () => { try { return new URLSearchParams(window.location.search).has("thread"); } catch { return false; } };
 
 interface Toast { text: NsMsg }
 
-function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm: NsInboxVM; live: NsInboxLive | null; initialTab: NsInboxTab; initialSheet: "kind" | "det" | null; initialThread: boolean }) {
+function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, initialThread }: { vm: NsInboxVM; live: NsInboxLive | null; loading?: boolean; initialTab: NsInboxTab; initialSheet: "kind" | "det" | null; initialThread: boolean }) {
   const router = useRouter();
   const { language } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
@@ -214,6 +213,7 @@ function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm
     return () => window.removeEventListener("popstate", pop);
   }, []);
   const openThread = (id: string, mobile: boolean) => {
+    if (loading) return;
     live?.pickThread(id);
     if (!mobile) return;
     setMobileOpen(true);
@@ -252,8 +252,8 @@ function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm
   // ——— 电脑 · メッセージ ———
   const thread = (r: NsThreadRow) => (
     <div key={r.id} className={`crow cmp thr${r.id === vm.selectedThread ? " on" : ""}`} {...go(() => openThread(r.id, false))}>
-      <div className="nm"><Av cls={`avM ${r.tone}`} t={r.initial} seed={r.id} /><div style={{ minWidth: 0 }}><b>{r.name}</b><div className="sub2"><span className="mm">{r.preview}</span></div></div></div>
-      <div className="tm"><span>{t(r.time)}</span>{r.unread ? <i className="ub">{r.unread}</i> : null}</div>
+      <div className="nm">{loading ? <NsBone w="var(--av-m)" h="var(--av-m)" r="50%" /> : <Av cls={`avM ${r.tone}`} t={r.initial} seed={r.id} />}<div style={{ minWidth: 0 }}><b>{loading ? <NsBone w="7em" h="1em" /> : r.name}</b><div className="sub2"><span className="mm">{loading ? <NsBone w="12em" h="1em" /> : r.preview}</span></div></div></div>
+      <div className="tm"><span>{loading ? <NsBone w={32} h={12} /> : t(r.time)}</span>{r.unread ? <i className="ub">{r.unread}</i> : null}</div>
     </div>
   );
   const bell = (cls: string) => <span className={cls} role="button" tabIndex={0} aria-pressed={live?.muted === false} title={t(live?.muted ? TX.bellOff : TX.bellOn)} aria-label={t(live?.muted ? TX.bellOff : TX.bellOn)} style={live?.muted ? { opacity: 0.45 } : undefined} onClick={() => live?.toggleMute()}><I n="bell" /></span>;
@@ -298,7 +298,7 @@ function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm
   const N = (r: NsNotifRow) => (
     <div key={r.id} className={`crow cmp nrow${r.id === vm.selectedNotif ? " on" : ""}`} {...go(() => live?.pickNotif(r.id, true))}>
       <div className="nm"><span className="nic"><I n={r.icon} /></span><div style={{ minWidth: 0 }}><b>{r.title}</b><div className="sub2"><span className={`ptag ${r.kc}`}>{t(r.kind)}</span><span className="mm">{r.sub}</span></div></div></div>
-      <div className="tm"><span>{t(r.time)}</span><i className={`ud${r.unread ? "" : " off"}`} />{r.act ? <span className="act"><span className="btn3" role="button" tabIndex={0} onClick={stop(() => live?.act(r.id, r.act!.key))}>{t(r.act.label)}</span></span> : null}</div>
+      <div className="tm"><span>{loading ? <NsBone w={32} h={12} /> : t(r.time)}</span><i className={`ud${r.unread ? "" : " off"}`} />{r.act ? <span className="act"><span className="btn3" role="button" tabIndex={0} onClick={stop(() => live?.act(r.id, r.act!.key))}>{t(r.act.label)}</span></span> : null}</div>
     </div>
   );
   const grouped = (rows: NsNotifRow[]) => {
@@ -350,8 +350,8 @@ function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm
 
   const tabsSeg = (
     <span className="seg3" role="tablist">
-      <span className={notif ? "" : "on"} role="tab" aria-selected={!notif} {...go(() => setTab("msg"))}>{t(TX.msg)} <i>{vm.counts.msg}</i></span>
-      <span className={notif ? "on" : ""} role="tab" aria-selected={notif} {...go(() => setTab("notif"))}>{t(TX.notif)} <i>{vm.counts.notif}</i></span>
+      <span className={notif ? "" : "on"} role="tab" aria-selected={!notif} {...go(() => setTab("msg"))}>{t(TX.msg)} <i>{loading ? <NsBone w="1em" h="1em" /> : vm.counts.msg}</i></span>
+      <span className={notif ? "on" : ""} role="tab" aria-selected={notif} {...go(() => setTab("notif"))}>{t(TX.notif)} <i>{loading ? <NsBone w="1em" h="1em" /> : vm.counts.notif}</i></span>
     </span>
   );
   const tools = notif
@@ -362,8 +362,8 @@ function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm
     <>
       <div className="phd">
         <div className="r1"><h2>{t(TX.title)}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num">{vm.unread}</b><span className="u">{t(TX.unreadU)}</span>{!emptyNotif && vm.week !== null ? <span className="pill flat">{t(TX.weekN, { n: vm.week })}</span> : null}</div>
-          {emptyNotif ? null : <div className="ctx"><span className="lb">{t(TX.latest)}</span><span>{vm.latest ? t(vm.latest) : t(TX.notYet)}</span></div>}</div>
+        <div className="r2"><div className="hm"><b className="num">{loading ? <NsBone w="2em" h="1em" /> : vm.unread}</b><span className="u">{t(TX.unreadU)}</span>{!emptyNotif && vm.week !== null ? <span className="pill flat">{t(TX.weekN, { n: vm.week })}</span> : null}</div>
+          {emptyNotif ? null : <div className="ctx"><span className="lb">{t(TX.latest)}</span><span>{loading ? <NsBone w="12em" h="1em" /> : vm.latest ? t(vm.latest) : t(TX.notYet)}</span></div>}</div>
       </div>
       <div className="ptabs">{tabsSeg}<span className="sp" />{freshMsg ? null : tools}</div>
       <div className={`grid${emptyNotif ? " em0 ns-x-empty0" : ""}`}>
@@ -376,10 +376,10 @@ function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm
   );
 
   // ——— 手机 ———
-  const mobileSub = <div className="mw-sub">{vm.unread ? <>{t(TX.mUnread)}<b>{vm.unread}</b>{t(TX.mUnreadU)}{!emptyNotif && vm.week !== null ? t(TX.mWeek, { n: vm.week }) : null}</> : t(TX.mNone)}</div>;
+  const mobileSub = <div className="mw-sub">{loading ? <NsBone w="12em" h="1em" /> : vm.unread ? <>{t(TX.mUnread)}<b>{loading ? <NsBone w="2em" h="1em" /> : vm.unread}</b>{t(TX.mUnreadU)}{!emptyNotif && vm.week !== null ? t(TX.mWeek, { n: vm.week }) : null}</> : t(TX.mNone)}</div>;
   const mobileTabs = <div className="mw-tabs">{tabsSeg}</div>;
   const mThread = (r: { id: string; initial: string; name: string; preview: string; time: NsMsg; unread: number }, onClick?: () => void) => (
-    <div key={r.id} className="mw-row" {...(onClick ? go(onClick) : {})}><Av cls="avM m" t={r.initial} seed={r.id} /><div className="m"><b>{r.name}</b><div className="s"><span>{r.preview}</span></div></div><span className="r">{r.unread ? <><b>{t(r.time)}</b><span className="ub">{r.unread}</span></> : <span>{t(r.time)}</span>}</span></div>
+    <div key={r.id} className="mw-row" {...(onClick ? go(onClick) : {})}>{loading ? <NsBone w="var(--av-m)" h="var(--av-m)" r="50%" /> : <Av cls="avM m" t={r.initial} seed={r.id} />}<div className="m"><b>{loading ? <NsBone w="7em" h="1em" /> : r.name}</b><div className="s"><span>{loading ? <NsBone w="12em" h="1em" /> : r.preview}</span></div></div><span className="r">{r.unread ? <><b>{loading ? <NsBone w={32} h={12} /> : t(r.time)}</b><span className="ub">{r.unread}</span></> : <span>{loading ? <NsBone w={32} h={12} /> : t(r.time)}</span>}</span></div>
   );
   const mRows = threadRows.slice(0, mobileShown);
   const mMore = threadRows.length > mobileShown || (vm.threadsMore && !search.trim());
@@ -399,7 +399,7 @@ function NsInboxView({ vm, live, initialTab, initialSheet, initialThread }: { vm
     </div>
   </>;
   const mN = (r: NsNotifRow) => (
-    <div key={r.id} className="mw-row" {...go(() => { live?.pickNotif(r.id, true); setSheet("det"); })}><span className="mw-ic"><I n={r.icon} /></span><div className="m"><b>{r.title}</b><div className="s"><span className={`ptag ${r.kc}`}>{t(r.kind)}</span><span>{r.sub}</span></div></div><span className="r"><span>{t(r.time)}</span>{r.unread ? <i className="ud" /> : null}</span></div>
+    <div key={r.id} className="mw-row" {...go(() => { live?.pickNotif(r.id, true); setSheet("det"); })}><span className="mw-ic"><I n={r.icon} /></span><div className="m"><b>{r.title}</b><div className="s"><span className={`ptag ${r.kc}`}>{t(r.kind)}</span><span>{r.sub}</span></div></div><span className="r"><span>{loading ? <NsBone w={32} h={12} /> : t(r.time)}</span>{r.unread ? <i className="ud" /> : null}</span></div>
   );
   const [mNotifShown, setMNotifShown] = useState(20);
   const mNotifRows = vm.notifs.slice(0, mNotifShown);
@@ -523,3 +523,13 @@ function Sheet({ title, onClose, children, t }: { title: NsText; onClose: () => 
   </>;
 }
 
+
+const PENDING_INBOX: NsInboxVM = {
+  designOnly: false, unread: 0, week: null, latest: null, counts: { msg: 0, notif: 0 }, fresh: false,
+  threads: Array.from({ length: 3 }, (_, i): NsThreadRow => ({ id: `ns-loading:${i}`, initial: "", tone: "mc1", name: "", preview: "", time: "", unread: 0 })),
+  threadTotal: null, threadsMore: false, selectedThread: null, thread: null, notifs: [], notifTotal: null, notifsMore: false,
+  notifPageSize: 10, decisions: [], selectedNotif: null, detail: null, status: null,
+};
+export function NsInboxLoading() {
+  return <NsInboxView vm={PENDING_INBOX} loading live={null} initialTab="msg" initialSheet={null} initialThread={false} />;
+}

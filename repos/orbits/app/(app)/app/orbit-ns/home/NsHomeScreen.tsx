@@ -8,6 +8,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 
+import { useOrbitLanguage } from "../../orbit-language-context";
+import { NsBone } from "../ns-loading";
+import { emptyNsHomeFrame, nsHomeFrame, type NsHomeFrameVM } from "./home-loading";
 import { NsShell } from "../NsShell";
 import { I, useNsText, type NsText, type NsTextFn } from "../ns-ui";
 import { nsCoverStyle } from "../ns-cover";
@@ -15,8 +18,8 @@ import { NS_LIST_SEP } from "../ns-text";
 import { ADD_SCAN_HREF } from "../../orbit-2026/add/AddContactDoors";
 import { agentHrefForPrompt } from "../../orbit-product-href";
 import { NsNetworkActions, useNsNetworkActions } from "../network/NsNetworkActions";
-import { useNsHomeLive } from "./home-live";
-import type { NsHomeKpi, NsHomeKpiKey, NsHomeTodo, NsHomeVM } from "./home-vm";
+import { headDate, useNsHomeLive } from "./home-live";
+import type { NsHomeEvent, NsHomeKpi, NsHomeKpiKey, NsHomeTodo, NsHomeVM } from "./home-vm";
 import { Av, useNsSelfSeed } from "../ns-avatar";
 
 type T = NsTextFn;
@@ -45,8 +48,6 @@ export function NsHomeScreen({ fixture }: { fixture?: NsHomeVM }) {
 
 function NsHomeLiveScreen() {
   const live = useNsHomeLive();
-  // 读取中：外壳照常，主区先空（骨架屏属 NSW4 全局状态稿，接入前不画近似骨架）——同人脈页。
-  if (!live.vm) return <NsHomeSkeleton />;
   return <NsNetworkActions><NsHomeView vm={live.vm} closeGuide={live.closeGuide} /></NsNetworkActions>;
 }
 
@@ -63,7 +64,8 @@ function AskBox({ placeholder, onAsk }: { placeholder: string; onAsk: (q: string
   );
 }
 
-function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }) {
+function NsHomeView({ vm: input, closeGuide }: { vm: NsHomeVM | NsHomeFrameVM; closeGuide: () => void }) {
+  const { vm, pending } = nsHomeFrame(input);
   const router = useRouter();
   const actions = useNsNetworkActions();
   const selfSeed = useNsSelfSeed();
@@ -73,7 +75,7 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
   const nudge = vm.nudges.length ? vm.nudges[nudgeAt % vm.nudges.length]! : null;
   const ask = (q: string) => router.push(agentHrefForPrompt(q));
   const nextNudge = () => setNudgeAt((n) => n + 1);
-  const fresh = !vm.todo;
+  const fresh = !vm.todo && !pending.todo;
   const kpiGrid: CSSProperties | undefined = vm.kpis.length && vm.kpis.length < 4 ? { gridTemplateColumns: ["1.25fr", ...Array(vm.kpis.length - 1).fill("1fr")].join(" ") } : undefined;
   const guideText = vm.guide ? t({ t: { ja: "{n} / 2 完了 · 人脈 · プラン", zh: "已完成 {n} / 2 · 人脉 · 计划", en: "{n} / 2 done · Contacts · Plan" }, p: { n: vm.guide.done } }) : "";
   const evTitle = vm.events.mode === "upcoming" ? { ja: "これからのイベント", zh: "接下来的活动", en: "Upcoming events" } : { ja: "過去のイベント", zh: "以往活动", en: "Past events" };
@@ -83,33 +85,40 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
   const todoLead = (row: NsHomeTodo) => ("icon" in row.lead ? <span className="lic"><I n={row.lead.icon} /></span> : <Av cls={`avM ${row.lead.tone}`} t={row.lead.initial} seed={row.lead.seed} />);
   const missingText = vm.me.missing.length ? t({ t: { ja: "あと {n} 項目：{items}", zh: "还差 {n} 项：{items}", en: "{n} left: {items}" }, p: { n: vm.me.missing.length, items: vm.me.missing.map((m) => t(m)).join(t(NS_LIST_SEP)) } }) : null;
 
+  const hasName = Boolean(vm.surname.trim());
+  const hasFullName = Boolean(vm.fullName.trim());
+  const mobileNameParts = t({ t: { ja: "{date}· {name}さん", zh: "{date} · {name}", en: "{date} · {name}" }, p: { date: t(vm.date), name: "\uffff" } }).split("\uffff");
+  const greeting = t(GREET[vm.greeting]);
+  const greetingName = t(GREET_NAME[vm.greeting], { name: vm.surname }).slice(greeting.length);
+  const todos = pending.todo ? [null, null, null] : vm.todo?.rows ?? [];
+  const events = pending.events ? [null, null, null] : vm.events.items;
+  const todoD = (r: NsHomeTodo | null, key: number) => <div key={r?.key ?? key} className="crow cmp" {...(r ? go(nav(r.href)) : {})}><div className="nm"><span className="ckslot"><i className="ck" /></span><div style={{ minWidth: 0 }}><b>{r ? r.title : <NsBone w="12em" h="1em" />}</b>{!r || r.tag || r.memo ? <div className="sub2">{r?.tag ? <span className={`ptag ${r.tagKind}`}>{t(r.tag)}</span> : null}<span className="mm">{r ? r.memo : <NsBone w="8em" h="1em" />}</span></div> : null}</div></div>{r ? <MetaCell lead={todoLead(r)} label={t(r.who)} sub={t(r.due)} warn={r.overdue} /> : <div className="tc mcell"><span className="ld"><NsBone w="var(--av-m)" h="var(--av-m)" r="50%" /></span><span className="tx"><span className="l1"><NsBone w="4em" h="1em" /></span><em><NsBone w="3em" h="1em" /></em></span></div>}</div>;
+  const todoM = (r: NsHomeTodo | null, key: number) => <div key={r?.key ?? key} className="mw-row t" {...(r ? go(nav(r.href)) : {})}><span className="ck" /><div className="m"><b>{r ? r.title : <NsBone w="12em" h="1em" />}</b>{!r || r.tag || r.memo ? <div className="s">{r?.tag ? <span className={`ptag ${r.tagKind}`}>{t(r.tag)}</span> : null}<span>{r ? r.memo : <NsBone w="8em" h="1em" />}</span></div> : null}</div><span className="r one">{r?.overdue ? <><span className="due">{t(r.due)}</span><em>{t({ ja: "期限切れ", zh: "已过期", en: "Expired" })}</em></> : <span>{r ? t(r.due) : <NsBone w="3em" h="1em" />}</span>}</span></div>;
+  const eventD = (e: NsHomeEvent | null, key: number) => <div key={e?.id ?? key} className={`evc${vm.events.mode === "past" ? " past" : ""}`} {...(e ? go(nav(e.href)) : {})}><div className="cov" style={e ? e.cover ? { background: `center/cover no-repeat url('${e.cover}')` } : nsCoverStyle(null, e.id) : undefined}>{e ? <><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: e.month } })}</small><b>{e.day}</b></span>{vm.events.mode === "past" ? <span className="endc">{t({ ja: "終了", zh: "已结束", en: "Ended" })}</span> : null}</> : <NsBone w="100%" h="100%" />}</div><div className="eb"><b>{e ? e.title : <NsBone w="80%" h="1em" />}</b><span>{e ? t(e.when) : <NsBone w="70%" h="1em" />}</span><div className="ef"><span>{e ? e.organizer ?? "" : <NsBone w="6em" h="1em" />}</span>{e ? evStatus(e.mine) : null}</div></div></div>;
+  const eventM = (e: NsHomeEvent | null, key: number) => <div key={e?.id ?? key} className="mw-ev" {...(e ? go(nav(e.href)) : {})}><div className="cv" style={e ? nsCoverStyle(e.cover, e.id) : undefined}>{e ? <><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: e.month } })}</small><b>{e.day}</b></span>{e.mine === "registered" ? <span className="st">{t({ ja: "参加予定", zh: "将参加", en: "Going" })}</span> : null}</> : <NsBone w="100%" h="100%" />}</div><div className="b"><b>{e ? e.title : <NsBone w="80%" h="1em" />}</b><span>{e ? t(e.when) : <NsBone w="70%" h="1em" />}</span>{e?.note ? <em>{t(e.note)}</em> : null}</div></div>;
   const desktop = (
     <>
-      <div className="top"><h2>{t(GREET_NAME[vm.greeting], { name: vm.surname })}</h2><span className="sub">{t(vm.date)}</span><span className="sp" /><span className="btn3"><I n="grid" />{" "}{t({ ja: "編集", zh: "编辑", en: "Edit" })}</span></div>
-      <div className="card kpis" style={kpiGrid}>
-        {vm.kpis.map((k) => <Kpi key={k.key} k={k} t={t} onOpen={KPI_HEAD[k.key][4] ? nav(KPI_HEAD[k.key][4]!) : undefined} />)}
+      <div className="top"><h2>{greeting}{!pending.me && hasName ? <span data-ns-data-slot>{greetingName}</span> : null}</h2><span className="sub">{t(vm.date)}</span><span className="sp" /><span className="btn3"><I n="grid" />{" "}{t({ ja: "編集", zh: "编辑", en: "Edit" })}</span></div>
+      <div className="card kpis" data-ns-card="home-kpis" style={kpiGrid}>
+        {vm.kpis.map((k, i) => <Kpi pending={pending.kpis[i]} key={k.key} k={k} t={t} onOpen={KPI_HEAD[k.key][4] ? nav(KPI_HEAD[k.key][4]!) : undefined} />)}
       </div>
       {vm.guide ? <div className="card hov" style={{ marginTop: 14, padding: "6px 12px" }}><div className="ad" {...go(nav(vm.guide.href))}><span className="ai"><I n="flag" /></span><div className="m"><b>{t({ ja: "はじめの 2 ステップ", zh: "开始的 2 步", en: "Getting started · 2 steps" })}</b><span>{guideText}</span></div><span className="ib3 xs" title={t({ ja: "閉じる", zh: "关闭", en: "Close" })} role="button" tabIndex={0} onClick={stop(closeGuide)}><I n="x" /></span><I n="right" /></div></div> : null}
       <div className="grid">
         <div className="col">
-          {vm.events.items.length ? <div className="card hov">
-            <div className="ch"><b>{t(evTitle)}</b>{vm.events.mode === "past" ? <span style={{ fontSize: 12, color: "var(--ink-3)" }}>{t({ ja: "次の開催が決まると「これからのイベント」に替わります", zh: "下一场确定后，这里会换成「接下来的活动」", en: "Switches to Upcoming events once the next one is set" })}</span> : null}<span className="sp" /><Link href={vm.events.href}>{t({ t: { ja: "すべて {n}", zh: "全部 {n}", en: "All {n}" }, p: { n: vm.events.total } })}<I n="right" /></Link></div>
+          {pending.events || vm.events.items.length ? <div className="card hov" data-ns-card="home-events">
+            <div className="ch"><b>{t(evTitle)}</b>{vm.events.mode === "past" ? <span style={{ fontSize: 12, color: "var(--ink-3)" }}>{t({ ja: "次の開催が決まると「これからのイベント」に替わります", zh: "下一场确定后，这里会换成「接下来的活动」", en: "Switches to Upcoming events once the next one is set" })}</span> : null}<span className="sp" /><Link href={vm.events.href}>{t({ t: { ja: "すべて {n}", zh: "全部 {n}", en: "All {n}" }, p: { n: pending.events ? "" : vm.events.total } })}<I n="right" /></Link></div>
             <div className="evs">
-              {vm.events.items.map((e) => (
-                <div key={e.id} className={`evc${vm.events.mode === "past" ? " past" : ""}`} {...go(nav(e.href))}><div className="cov" style={e.cover ? { background: `center/cover no-repeat url('${e.cover}')` } : nsCoverStyle(null, e.id)}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: e.month } })}</small><b>{e.day}</b></span>{vm.events.mode === "past" ? <span className="endc">{t({ ja: "終了", zh: "已结束", en: "Ended" })}</span> : null}</div><div className="eb"><b>{e.title}</b><span>{t(e.when)}</span><div className="ef"><span>{e.organizer ?? ""}</span>{evStatus(e.mine)}</div></div></div>
-              ))}
+              {events.map(eventD)}
             </div>
           </div> : null}
           <div className="split">
-            <div className="card hov">
+            <div className="card hov" data-ns-card="home-todo">
               {fresh ? <><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="sp" /></div>
                 <div className="few"><I n="task" /><span>{t(vm.hasContacts ? { ja: "今日やることはありません", zh: "今天没有要做的事", en: "Nothing to do today" } : { ja: "名刺を登録すると、お礼や連絡の予定がここに並びます", zh: "登记名片后，致谢和联系的安排会列在这里", en: "Add cards and your thank-yous and follow-ups will show up here" })}</span><span className="sp" />{vm.hasContacts ? null : <Link className="btn3 xs p" style={{ flex: "none" }} href={ADD_SCAN_HREF}><I n="scan" />{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</Link>}</div></>
-                : <><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="cnt3">{vm.todo!.total}</span><span className="sp" /><Link href="/app/tasks?tab=todo">{t({ t: { ja: "すべて {n}", zh: "全部 {n}", en: "All {n}" }, p: { n: vm.todo!.total } })}<I n="right" /></Link></div>
-                <div className="lbody">{vm.todo!.rows.map((r) => (
-                  <div key={r.key} className="crow cmp" {...go(nav(r.href))}><div className="nm"><span className="ckslot"><i className="ck" /></span><div style={{ minWidth: 0 }}><b>{r.title}</b>{r.tag || r.memo ? <div className="sub2">{r.tag ? <span className={`ptag ${r.tagKind}`}>{t(r.tag)}</span> : null}<span className="mm">{r.memo}</span></div> : null}</div></div><MetaCell lead={todoLead(r)} label={t(r.who)} sub={t(r.due)} warn={r.overdue} /></div>
-                ))}</div></>}
+                : <><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="cnt3">{pending.todo ? <NsBone w={14} h={12} /> : vm.todo!.total}</span><span className="sp" /><Link href="/app/tasks?tab=todo">{t({ t: { ja: "すべて {n}", zh: "全部 {n}", en: "All {n}" }, p: { n: vm.todo?.total ?? "" } })}<I n="right" /></Link></div>
+                <div className="lbody">{todos.map(todoD)}</div></>}
             </div>
-            <div className="card hov">
+            <div className="card hov" data-ns-card="home-add">
               <div className="ch"><b>{t({ ja: "人脈を増やす", zh: "扩展人脉", en: "Grow your network" })}</b><span className="sp" /></div>
               <div className="adds">
                 <Link className="ad" href={ADD_SCAN_HREF}><span className="ill meishi"><i /></span><div className="m"><b>{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</b><span>{t({ ja: "撮るだけで連絡先に。複数枚まとめても OK", zh: "拍一下就存为联系人，多张一起拍也行", en: "Just snap it to save a contact. Several at once is fine" })}</span></div><I n="right" /></Link>
@@ -120,14 +129,14 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
           </div>
         </div>
         <div className="col">
-          <div className="card hov lift">
+          <div className="card hov lift" data-ns-card="home-me">
             <div className="ch"><b>{t({ ja: "あなたの紹介カード", zh: "你的介绍卡", en: "Your intro card" })}</b><span className="sp" /><Link className="btn3 xs" href={vm.me.editHref}><I n="pen" />{t({ ja: "編集", zh: "编辑", en: "Edit" })}</Link></div>
-            <div className="me"><Av cls="avM self" t={vm.me.initial} seed={selfSeed} /><div className="m"><b>{vm.me.name}</b><span>{vm.me.orgLine}</span></div></div>
-            <div className="mekv"><span>{t({ ja: "できること", zh: "我能提供", en: "I can help with" })}</span>{vm.me.offering ? <b>{vm.me.offering}</b> : <b className="miss">{t({ ja: "まだ空いています", zh: "还没填写", en: "Not filled in yet" })}</b>}</div>
-            <div className="mekv"><span>{t({ ja: "求めていること", zh: "在寻找", en: "Looking for" })}</span>{vm.me.seeking ? <b>{vm.me.seeking}</b> : <b className="miss">{t({ ja: "まだ空いています", zh: "还没填写", en: "Not filled in yet" })}</b>}</div>
+            <div className="me">{pending.me ? <NsBone w="var(--av-m)" h="var(--av-m)" r="50%" /> : <Av cls="avM self" t={vm.me.initial} seed={selfSeed} />}<div className="m"><b>{pending.me ? <NsBone w="6em" h="1em" /> : vm.me.name}</b><span>{pending.me ? <NsBone w="9em" h="1em" /> : vm.me.orgLine}</span></div></div>
+            <div className="mekv"><span>{t({ ja: "できること", zh: "我能提供", en: "I can help with" })}</span>{pending.me ? <b><NsBone w="80%" h="1em" /></b> : vm.me.offering ? <b>{vm.me.offering}</b> : <b className="miss">{t({ ja: "まだ空いています", zh: "还没填写", en: "Not filled in yet" })}</b>}</div>
+            <div className="mekv"><span>{t({ ja: "求めていること", zh: "在寻找", en: "Looking for" })}</span>{pending.me ? <b><NsBone w="80%" h="1em" /></b> : vm.me.seeking ? <b>{vm.me.seeking}</b> : <b className="miss">{t({ ja: "まだ空いています", zh: "还没填写", en: "Not filled in yet" })}</b>}</div>
             <div className="mehint">{t({ ja: "イベントの参加者は、このカードであなたを見ます。", zh: "活动参加者会通过这张卡认识你。", en: "Event attendees see you through this card." })}</div>
           </div>
-          <div className="card hov io-card">
+          <div className="card hov io-card" data-ns-card="home-iorbit">
             <div className="ch"><b>{t({ ja: "iOrbit に聞く", zh: "问 iOrbit", en: "Ask iOrbit" })}</b><span className="sp" /><Link href="/app/agent">{t({ ja: "会話へ", zh: "去对话", en: "Open chat" })}<I n="right" /></Link></div>
             {nudge ? <div className="nudge">
               {nudge.ctx ? <div className="ctx" {...go(nav(nudge.href))}><span className="th" style={nudge.ctx.cover ? { backgroundImage: `url('${nudge.ctx.cover}')` } : undefined} /><div className="m"><b>{nudge.ctx.title}</b><span>{t(nudge.ctx.sub)}</span></div><span /></div> : null}
@@ -145,26 +154,22 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
   const mobile = (
     <>
       <div className="mw-top"><h2>{t(GREET[vm.greeting])}</h2></div>
-      <div className="mw-sub">{t({ t: { ja: "{date}· {name}さん", zh: "{date} · {name}", en: "{date} · {name}" }, p: { date: t(vm.date), name: vm.fullName } })}</div>
+      <div className="mw-sub">{pending.me || !hasFullName ? t(vm.date) : <>{mobileNameParts[0]}<span data-ns-data-slot>{vm.fullName}</span>{mobileNameParts[1]}</>}</div>
       {vm.venue ? <div className="card mw-list mw-live"><div className="mw-row" {...go(nav(vm.venue.href))}><span className="mw-th" style={vm.venue.cover ? { backgroundImage: `url('${vm.venue.cover}')` } : undefined} /><div className="m"><b>{t(vm.venue.pre ? { ja: "会場モード · 受付 QR", zh: "会场模式 · 签到 QR", en: "Venue mode · check-in QR" } : { ja: "会場モード", zh: "会场模式", en: "Venue mode" })}</b><div className="s"><span>{t(vm.venue.sub)}</span></div></div><span className="r"><I n="right" /></span></div></div> : null}
       {vm.guide ? <div className="card mw-list mw-live"><div className="mw-row" {...go(nav(vm.guide.href))}><span className="mw-ic acc"><I n="flag" /></span><div className="m"><b>{t({ ja: "はじめの 2 ステップ", zh: "开始的 2 步", en: "Getting started · 2 steps" })}</b><div className="s"><span>{guideText}</span></div></div><span className="r"><span className="ib3 xs" title={t({ ja: "閉じる", zh: "关闭", en: "Close" })} role="button" tabIndex={0} onClick={stop(closeGuide)}><I n="x" /></span><I n="right" /></span></div></div> : null}
       <div className="mw-mini q2">
-        {vm.kpis.map((k) => (
-          <div key={k.key} {...(KPI_HEAD[k.key][4] ? go(nav(KPI_HEAD[k.key][4]!)) : {})}><span className="l">{t(KPI_HEAD[k.key][2])}</span><b>{k.value}<small>{t(KPI_HEAD[k.key][3])}</small></b>
-            <div className="mw-bars">{k.bars.map((v, i, arr) => <i key={i} className={i === arr.length - 1 ? "on" : ""} style={{ height: `${Math.max(v, 4)}%` }} />)}</div>
-            <span className="s">{k.mobileSub.kind === "up" ? <><span className="pill up sm"><em className="ar">↑</em> {k.mobileSub.n}</span>{k.mobileSub.tail ? t(k.mobileSub.tail) : null}</> : t(k.mobileSub.text)}</span></div>
+        {vm.kpis.map((k, i) => (
+          <div key={k.key} {...(KPI_HEAD[k.key][4] ? go(nav(KPI_HEAD[k.key][4]!)) : {})}><span className="l">{t(KPI_HEAD[k.key][2])}</span><b>{pending.kpis[i] ? <NsBone w="2em" h="1em" /> : k.value}<small>{t(KPI_HEAD[k.key][3])}</small></b>
+            <div className="mw-bars">{pending.kpis[i] ? <NsBone w="100%" h="100%" /> : k.bars.map((v, i, arr) => <i key={i} className={i === arr.length - 1 ? "on" : ""} style={{ height: `${Math.max(v, 4)}%` }} />)}</div>
+            <span className="s">{pending.kpis[i] ? <NsBone w="70%" h="1em" /> : k.mobileSub.kind === "up" ? <><span className="pill up sm"><em className="ar">↑</em> {k.mobileSub.n}</span>{k.mobileSub.tail ? t(k.mobileSub.tail) : null}</> : t(k.mobileSub.text)}</span></div>
         ))}
       </div>
       {fresh ? <div className="card mw-list"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="sp" /></div><div className="mw-empty inl"><span>{t(vm.hasContacts ? { ja: "今日やることはありません", zh: "今天没有要做的事", en: "Nothing to do today" } : { ja: "名刺を登録すると、お礼や連絡の予定がここに並びます", zh: "登记名片后，致谢和联系的安排会列在这里", en: "Add cards and your thank-yous and follow-ups will show up here" })}</span>{vm.hasContacts ? null : <Link className="btn3 xs p" href={ADD_SCAN_HREF}><I n="scan" />{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</Link>}</div></div>
-        : <div className="card mw-list"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="cnt3">{vm.todo!.total}</span><span className="sp" /><Link href="/app/tasks?tab=todo">{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
-          {vm.mobileTodo.map((r) => (
-            <div key={r.key} className="mw-row t" {...go(nav(r.href))}><span className="ck" /><div className="m"><b>{r.title}</b>{r.tag || r.memo ? <div className="s">{r.tag ? <span className={`ptag ${r.tagKind}`}>{t(r.tag)}</span> : null}<span>{r.memo}</span></div> : null}</div><span className="r one">{r.overdue ? <><span className="due">{t(r.due)}</span><em>{t({ ja: "期限切れ", zh: "已过期", en: "Expired" })}</em></> : <span>{t(r.due)}</span>}</span></div>
-          ))}</div>}
-      {vm.mobileEvents.items.length ? <>
-        <div className="mw-sec"><b>{t(vm.mobileEvents.mode === "past" ? { ja: "過去のイベント", zh: "以往活动", en: "Past events" } : { ja: "これからのイベント", zh: "接下来的活动", en: "Upcoming events" })}</b><span>{t({ t: { ja: "{n}件", zh: "{n} 个", en: "{n}" }, p: { n: vm.mobileEvents.total } })}</span><span className="sp" /><Link href={vm.mobileEvents.href}>{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
-        <div className="mw-hs">{vm.mobileEvents.items.map((e) => (
-          <div key={e.id} className="mw-ev" {...go(nav(e.href))}><div className="cv" style={nsCoverStyle(e.cover, e.id)}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: e.month } })}</small><b>{e.day}</b></span>{e.mine === "registered" ? <span className="st">{t({ ja: "参加予定", zh: "将参加", en: "Going" })}</span> : null}</div><div className="b"><b>{e.title}</b><span>{t(e.when)}</span>{e.note ? <em>{t(e.note)}</em> : null}</div></div>
-        ))}</div>
+        : <div className="card mw-list"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="cnt3">{pending.todo ? <NsBone w={14} h={12} /> : vm.todo!.total}</span><span className="sp" /><Link href="/app/tasks?tab=todo">{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
+          {(pending.todo ? todos : vm.mobileTodo).map(todoM)}</div>}
+      {pending.events || vm.mobileEvents.items.length ? <>
+        <div className="mw-sec"><b>{t(vm.mobileEvents.mode === "past" ? { ja: "過去のイベント", zh: "以往活动", en: "Past events" } : { ja: "これからのイベント", zh: "接下来的活动", en: "Upcoming events" })}</b><span>{t({ t: { ja: "{n}件", zh: "{n} 个", en: "{n}" }, p: { n: pending.events ? "" : vm.mobileEvents.total } })}</span><span className="sp" /><Link href={vm.mobileEvents.href}>{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
+        <div className="mw-hs">{(pending.events ? events : vm.mobileEvents.items).map(eventM)}</div>
       </> : null}
       {nudge ? <div className="card mw-nudge">
         {nudge.ctx ? <div className="ctx" {...go(nav(nudge.href))}><span className="th" style={nudge.ctx.cover ? { backgroundImage: `url('${nudge.ctx.cover}')` } : undefined} /><div className="m"><b>{nudge.ctx.title}</b><span>{t(nudge.ctx.sub)}</span></div><span className="src"><I n="sparkle" />iOrbit</span></div> : null}
@@ -172,10 +177,10 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
         {npRow}
         {nudgeFoot}
       </div> : null}
-      <div className="mw-sec x"><b>{t({ ja: "あなたの紹介カード", zh: "你的介绍卡", en: "Your intro card" })}</b><span className="sp" /><span className="pg"><i style={{ "--p": `${vm.me.score}%` } as CSSProperties}><u /></i>{vm.me.score}%</span><Link className="btn3 xs" href={vm.me.editHref}><I n="pen" />{t({ ja: "編集", zh: "编辑", en: "Edit" })}</Link></div>
+      <div className="mw-sec x"><b>{t({ ja: "あなたの紹介カード", zh: "你的介绍卡", en: "Your intro card" })}</b><span className="sp" /><span className="pg"><i style={{ "--p": `${vm.me.score}%` } as CSSProperties}><u /></i>{pending.me ? <NsBone w={32} h={12} /> : `${vm.me.score}%`}</span><Link className="btn3 xs" href={vm.me.editHref}><I n="pen" />{t({ ja: "編集", zh: "编辑", en: "Edit" })}</Link></div>
       <div className="mw-paper" {...go(nav(vm.me.editHref))}><div className="pc">
-        <div className="co"><i />{vm.me.company}</div>
-        <div className="nm"><small>{vm.me.role}</small><b>{vm.me.name}</b><span>{vm.me.offering ?? ""}</span></div>
+        <div className="co"><i />{pending.me ? <NsBone w="8em" h="1em" /> : vm.me.company}</div>
+        <div className="nm"><small>{pending.me ? <NsBone w="5em" h="1em" /> : vm.me.role}</small><b>{pending.me ? <NsBone w="6em" h="1em" /> : vm.me.name}</b><span>{pending.me ? <NsBone w="12em" h="1em" /> : vm.me.offering ?? ""}</span></div>
         <div className="ct">{vm.me.contacts.map((c) => <span key={c.text}><I n={c.icon} />{c.text}</span>)}</div></div></div>
       {missingText ? <div className="mw-papernote"><span>{missingText}</span><span className="sp" /><Link className="btn3 xs" href={vm.me.missingHref}><I n="plus" />{t({ ja: "追加", zh: "添加", en: "Add" })}</Link></div> : null}
       <div className="mw-sec"><b>{t({ ja: "人脈を増やす", zh: "扩展人脉", en: "Grow your network" })}</b><span className="sp" /></div>
@@ -190,50 +195,20 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
   return <NsShell active="home" main={desktop} mobile={mobile} />;
 }
 
-function Kpi({ k, t, onOpen }: { k: NsHomeKpi; t: T; onOpen?: () => void }) {
+function Kpi({ k, t, onOpen, pending = false }: { k: NsHomeKpi; t: T; onOpen?: () => void; pending?: boolean }) {
   const [icon, label, , unit] = KPI_HEAD[k.key];
   return (
-    <div className="kpi" {...(onOpen ? go(onOpen) : {})}><div className="l"><I n={icon} />{t(label)}</div><div className="v"><b>{k.value}</b><span>{t(unit)}</span></div>
-      <div className="spark">{k.spark.map((v, i) => <i key={i} className={v > 0 ? "h" : ""} style={{ height: `${v}%` }} />)}</div>
-      {k.pill.kind === "up" ? <div className="dl"><span className="pill up"><em className="ar">↑</em> {k.pill.n}</span>{k.pill.tail ? t(k.pill.tail) : null}</div> : <div className="dl"><span className="pill flat">{t(k.pill.text)}</span></div>}
-      <div className="note">{t(k.note)}</div></div>
+    <div className="kpi" {...(onOpen ? go(onOpen) : {})}><div className="l"><I n={icon} />{t(label)}</div><div className="v"><b>{pending ? <NsBone w="2em" h="1em" /> : k.value}</b><span>{t(unit)}</span></div>
+      <div className="spark">{pending ? <NsBone w="100%" h="100%" /> : k.spark.map((v, i) => <i key={i} className={v > 0 ? "h" : ""} style={{ height: `${v}%` }} />)}</div>
+      {pending ? <div className="dl"><span className="pill flat"><NsBone w="5em" h="1em" /></span></div> : k.pill.kind === "up" ? <div className="dl"><span className="pill up"><em className="ar">↑</em> {k.pill.n}</span>{k.pill.tail ? t(k.pill.tail) : null}</div> : <div className="dl"><span className="pill flat">{t(k.pill.text)}</span></div>}
+      <div className="note">{pending ? <NsBone w="75%" h="1em" /> : t(k.note)}</div></div>
   );
 }
 
-/**
- * ホーム 读取中骨架（12-01，评委演示前补：首次打开主区 2–3 秒空白）。设计稿没画首页的读取中，照 人脈 骨架的做法：
- * 版面和读完后一致（页头 · 指标卡 · 左列 今日やること / 人脈を増やす · 右列 紹介カード / iOrbit；手机 指标 · 今日 · 名片），
- * 固定的卡片标题照常显示，数据处画 .bone。路由读取中（NsRouteLoading）也用它。
- */
-export function NsHomeSkeleton() {
-  const t = useNsText();
-  const bar = (w: string | number, h = 12, k?: number) => <span key={k} className="bone" style={{ width: w, height: h, borderRadius: h > 12 ? 8 : 6 }} />;
-  const stack = (...items: ReactNode[]) => <div style={{ display: "grid", gap: 10, padding: "6px 0" }}>{items}</div>;
-  const row = (k: number) => <div key={k} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 0" }}><span className="bone c" /><div style={{ flex: 1, display: "grid", gap: 8 }}>{bar("58%")}{bar("36%", 8)}</div></div>;
-  const kpi = (k: number) => <div key={k}>{stack(bar("34%"), bar(84, 32), bar("100%", 40))}</div>;
-  const desktop = <>
-    <div className="top">{bar(240, 28)}<span className="sp" /></div>
-    <div className="card kpis" style={{ gridTemplateColumns: "1.25fr 1fr" }}>{[0, 1].map(kpi)}</div>
-    <div className="grid">
-      <div className="col">
-        <div className="split">
-          <div className="card"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="sp" /></div>{[0, 1, 2].map(row)}</div>
-          <div className="card"><div className="ch"><b>{t({ ja: "人脈を増やす", zh: "扩展人脉", en: "Grow your network" })}</b><span className="sp" /></div>{[0, 1, 2].map(row)}</div>
-        </div>
-      </div>
-      <div className="col">
-        <div className="card"><div className="ch"><b>{t({ ja: "あなたの紹介カード", zh: "你的介绍卡", en: "Your intro card" })}</b><span className="sp" /></div>{row(0)}{stack(bar("80%"), bar("64%"))}</div>
-        <div className="card"><div className="ch"><b>{t({ ja: "iOrbit に聞く", zh: "问 iOrbit", en: "Ask iOrbit" })}</b><span className="sp" /></div>{stack(bar("70%", 16), bar("90%"), bar("100%", 40))}</div>
-      </div>
-    </div>
-  </>;
-  const sk = (k: number) => <div key={k} className="mw-sk"><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>;
-  const mobile = <>
-    <div className="mw-top">{bar("48%", 28)}</div>
-    <div className="card mw-bones"><span className="bone t w40" /><span className="bone b" /></div>
-    <div className="card mw-list"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="sp" /></div>{[0, 1, 2].map(sk)}</div>
-    <div className="card mw-bones"><span className="bone t" /><span className="bone b" /><span className="bone b" /></div>
-  </>;
-  return <NsShell active="home" main={desktop} mobile={mobile} />;
+/** 路由读取中直接使用真实首页布局；所有数据槽尚未回答。 */
+export function NsHomeLoading() {
+  const { language } = useOrbitLanguage();
+  const now = new Date();
+  const vm = { ...emptyNsHomeFrame(now), date: headDate(now, language) };
+  return <NsNetworkActions><NsHomeView vm={vm} closeGuide={() => undefined} /></NsNetworkActions>;
 }
-

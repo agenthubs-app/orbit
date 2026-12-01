@@ -13,7 +13,8 @@ test("H4 route selection and shell preserve legacy, other tabs and production",(
  assert.equal(nsPageFor('/app/events/e/operations/check-in',enabled,new URLSearchParams()),'hostCheckin');
  for(const query of ['tab=setup&legacy=1','tab=setup&drawer=cohosts','tab=report'])assert.equal(nsPageFor('/app/events/e/operations',enabled,new URLSearchParams(query)),null);
  assert.equal(nsPageFor('/app/events/e/operations/check-in',enabled,new URLSearchParams('legacy=1')),null);
- for(const NODE_ENV of ['development','production'])for(const key of ['hostSetup','hostCheckin'])assert.ok(!nsEnabledPages({NODE_ENV,ORBIT_NS:'all'}).includes(key as 'hostSetup'));
+ // 12-02：H4 进 NS_LIVE_READY：开关打开即生效（开发、生产都一样）。
+ for(const NODE_ENV of ['development','production'])for(const key of ['hostSetup','hostCheckin'])assert.ok(nsEnabledPages({NODE_ENV,ORBIT_NS:'all'}).includes(key as 'hostSetup'));
 });
 test("H4 check-in uses durable pending queue without inventing newcomers or seats",()=>{
  const row={participantId:'p',initial:'P',name:'Person',org:null,role:null,status:'not_arrived',receptionNumber:null,undoable:false};

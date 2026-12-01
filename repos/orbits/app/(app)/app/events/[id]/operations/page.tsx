@@ -6,8 +6,10 @@ import { redirect } from "next/navigation";
 
 import { auth } from "../../../../../../auth";
 import { getOrbitServerLanguage } from "../../../orbit-language-server";
+import { renderHostH5 } from "../../../orbit-ns/host/report/h5-route";
 import { renderHostH4Setup } from "../../../orbit-ns/host/setup/h4-route";
 import { NsHostConsole } from "../../../orbit-ns/host/console/NsHostConsole";
+import { renderHostH3 } from "../../../orbit-ns/host/matching/h3-route";
 import { nsDesignFixtureOn, nsEnabledPages, nsKeepsOld } from "../../../orbit-ns/ns-routes";
 import { HostConsole } from "../../../orbit-2026/host/HostConsole";
 
@@ -28,8 +30,12 @@ export default async function AppEventOperationsAdminPage({ params, searchParams
     redirect(`/app/account/login?next=${encodeURIComponent(`/app/events/${eventId}/operations`)}`);
   }
   const search = await searchParams ?? {};
+  const h5 = await renderHostH5(eventId, search);
+  if (h5) return h5;
   const h4 = await renderHostH4Setup(eventId, search);
   if (h4) return h4;
+  const h3 = await renderHostH3(eventId, search);
+  if (h3) return h3;
   if (nsEnabledPages().includes("hostOps") && !nsKeepsOld("hostOps", search)) {
     if (nsDesignFixtureOn("hostOps")) {
       const { nsHostConsoleDesignFixture } = await import("../../../../../../shared/mock/ns-design/host-console");

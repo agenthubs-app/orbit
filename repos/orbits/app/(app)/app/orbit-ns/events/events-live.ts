@@ -174,11 +174,15 @@ export function useNsEventsLive(query: EventDiscoverQuery, search: string, all =
 
   const ready = <T,>(r: { kind: string; data?: T }): T | null => (r.kind === "ready" ? (r as { data: T }).data : null);
   const core = [discover, upcoming, past, profile, availability];
-  const loading = core.some((r) => r.kind === "loading");
+  const pending = {
+    head: [upcoming, past].some(r => r.kind === "loading"),
+    cards: [discover, upcoming, past].some(r => r.kind === "loading"),
+    prep: [upcoming, profile].some(r => r.kind === "loading"),
+    follows: base.kind === "loading", assessment: availability.kind === "loading",
+  };
   const searching = Boolean(q) && hits?.q !== q;
 
   const vm = useMemo((): NsEventsVM | null => {
-    if (loading) return null;
     const disc = ready<EventDiscoverResponse>(discover) ?? { all: [], community: [], planFit: [], planFitTotal: 0, popularityFallback: true, total: 0 };
     const up = ready<MyEventsResponse>(upcoming);
     const before = ready<MyEventsResponse>(past);
@@ -258,6 +262,7 @@ export function useNsEventsLive(query: EventDiscoverQuery, search: string, all =
     }
 
     return {
+      pending,
       head: { going: goingCount, attended: attendedCount, next: next ? { date: nsDay(next.startsAt, lang), rest: `${next.title} · ${nsDaysLeft(next.startsAt, nowMs, lang)}` } : null },
       tabCount: goingCount + attendedCount,
       query, total: q ? hitData?.eventsTotal ?? cards.length : disc.total + (all && query.period === "upcoming" ? disc.pastTotal ?? 0 : 0),
@@ -265,7 +270,7 @@ export function useNsEventsLive(query: EventDiscoverQuery, search: string, all =
       assessAi: avail?.aiReadAvailable !== false,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, nowMs, lang, q, path, hits, all, ...[...core, base].map((r) => (r.kind === "ready" ? r.data : r.kind))]);
+  }, [nowMs, lang, q, path, hits, all, ...[...core, base].map((r) => (r.kind === "ready" ? r.data : r.kind))]);
 
   return { vm, searching };
 }
