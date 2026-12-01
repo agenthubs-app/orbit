@@ -99,6 +99,7 @@ export const NS_PAGES = {
   hostCohosts: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
   // H4 registration settings remains fixture-only until the live flow is approved.
   hostSetup: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
+  inboxSource: /^\/app\/inbox\/sources\/[^/]+\/?$/u,
 } as const;
 export type NsPageKey = keyof typeof NS_PAGES;
 
