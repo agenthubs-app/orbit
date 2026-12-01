@@ -612,6 +612,8 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
           protocolVersion: 3,
           references: contactRefs,
           sessionId: conversation.sessionId,
+          // eval/worlds-p1: a world whose owner lives outside Tokyo sends its zone as the device's (AG20a); Tokyo worlds send none, as before.
+          ...(world.timezone && world.timezone !== "Asia/Tokyo" ? { timeZone: world.timezone } : {}),
         };
         conversation.started = true;
         sentBodies.set(index, v3Body);

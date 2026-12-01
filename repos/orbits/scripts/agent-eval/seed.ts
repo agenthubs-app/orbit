@@ -20,10 +20,10 @@ import { evalPaths, ORBITS_ROOT } from "../../tests/agent-eval/lib/paths";
 import { patchSha256, replacingSnapshots, resolveSnapshotKey, snapshotRecords } from "../../tests/agent-eval/lib/patched-world";
 import { createWorldWriter } from "../../tests/agent-eval/lib/seed";
 import { dumpSnapshot, recreateDatabase } from "../../tests/agent-eval/lib/snapshot";
-import { loadWorld } from "../../tests/agent-eval/lib/world";
+import { loadWorld, PERSONA_WORLDS } from "../../tests/agent-eval/lib/world";
 import { fileSha256, sha256, stableStringify } from "../../tests/agent-eval/lib/yaml";
 
-const WORLDS = ["base-v1", "regular-v1", "large-v1"];
+const WORLDS = ["base-v1", "regular-v1", "large-v1", ...PERSONA_WORLDS];
 const MIGRATIONS = ["scripts/migrate-web-runtime.ts", "scripts/migrate-sync-revision.ts"];
 
 function accountLabels(world: string): Record<string, string> {

@@ -24,6 +24,11 @@ export const SECTION_KINDS = {
   profiles: "profile",
   notification_settings: "notification_setting",
   relationship_tiers: "relationship_tier",
+  // eval/worlds-p1: the account-level collections the tool-use engine reads (tools/account.ts).
+  inbox: "inbox_item",
+  plans: "plan",
+  card_scans: "card_scan",
+  quota: "quota",
 } as const;
 
 export type RecordKind = (typeof SECTION_KINDS)[keyof typeof SECTION_KINDS];
@@ -143,7 +148,17 @@ export interface WorldFixture {
   bulk?: Record<string, any>;
 }
 
-export const WORLD_FILES = { "base-v1": "base-v1.yaml", "regular-v1": "regular-v1.yaml", "large-v1": "large-v1.yaml" } as const;
+export const WORLD_FILES = {
+  "base-v1": "base-v1.yaml",
+  "regular-v1": "regular-v1.yaml",
+  "large-v1": "large-v1.yaml",
+  // eval/worlds-p1: three persona worlds (a China-based founder, a Tokyo salesperson, an international investor).
+  "zh-first-v1": "zh-first-v1.yaml",
+  "ja-first-v1": "ja-first-v1.yaml",
+  "en-first-v1": "en-first-v1.yaml",
+} as const;
+/** The persona worlds; their bulk records come from persona-generator.ts. */
+export const PERSONA_WORLDS: readonly string[] = ["zh-first-v1", "ja-first-v1", "en-first-v1"];
 export type WorldName = keyof typeof WORLD_FILES;
 
 function recordsFromSections(sections: Record<string, unknown> | undefined, account: string, origin: FixtureRecord["origin"]): FixtureRecord[] {

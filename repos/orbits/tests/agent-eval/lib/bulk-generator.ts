@@ -4,6 +4,7 @@
  * Bulk text is built from neutral templates and never names an anchor person, company or story word
  * (`bulk.must_not_produce`); `verifyWorldFacts` scans every generated string to prove it.
  */
+import { generatePersonaWorld, verifyPersonaWorld } from "./persona-generator";
 import type { FixtureRecord, WorldFixture } from "./world";
 
 export function mulberry32(seed: number): () => number {
@@ -647,6 +648,8 @@ export interface GeneratedWorld {
 /** Bulk records of a regular or large world; base-v1 has none. Anchor conversations are materialized too. */
 export function generateBulkWorld(world: WorldFixture): GeneratedWorld {
   if (!world.bulk) return { records: [] };
+  // eval/worlds-p1: the persona worlds have their own generator, driven by the world file's templates.
+  if (world.bulk.generator === "persona") return { records: generatePersonaWorld(world) };
   const size = world.version.startsWith("regular") ? "regular" : "large";
   const ctx: Ctx = { account: world.mainAccount, bulk: world.bulk, out: [], rng: new Rng(Number(world.bulk.seed)), size, world };
   const contacts = generateContacts(ctx);
@@ -689,6 +692,7 @@ function containsForbidden(text: string, word: string): boolean {
 export function verifyWorldFacts(world: WorldFixture, generated = generateBulkWorld(world)): string[] {
   const problems: string[] = [];
   if (!world.bulk || !world.scale) return problems;
+  if (world.bulk.generator === "persona") return verifyPersonaWorld(world, worldRecords(world, generated));
   const account = world.mainAccount;
   const all = worldRecords(world, generated);
   const mine = (kind: FixtureRecord["kind"]) => all.filter((record) => record.kind === kind && record.account === account);
