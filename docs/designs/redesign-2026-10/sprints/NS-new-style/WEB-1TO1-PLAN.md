@@ -290,6 +290,11 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 - **G2e 归因 / 验证**：`attribution-NS-global-memenu-desktop.json` 已记录实际看过三联图的 pilot 浅深、home 01L/02L/03L 第7/8带「用户 12-01 定：电脑加账号菜单」：新增本人行、主催上移、設定保留和 QA 姓名；均未超 0.02，仅追踪获准差异。相关单测 **4/4**、实际 App 交互 **10/10**、最终桌面组件独立浏览器交互 **4/4**、定向 tsc **0诊断**；通用测试依本批规则未跑。布局保存、注销请求均拦截，无真实业务写入。App、API、共享契约和 CSS 未改，不标跨端业务对齐。
 - **G2e 精确阻塞 / 收尾**：剩余 home **01D、M01D、M03L、M04L、M05L、M06L** 的门禁依赖共用 `:3043` 恢复应用/API响应：`/app/home` 连续10秒无响应，`/api/auth/session` 多次10秒、最终15秒超时；监听 PID 21244 未变，采样约10.5GB且在GC，不能证明由本批造成。按用户限制未停 / 重启服务，只终止本批挂起的比较与排队进程；额外手机菜单 / 桌面最终重跑未执行，不算通过。范围内代码、可独立验证、归因与台账已完成；继续门禁必须先恢复该外部依赖，不改范围外服务器配置或伪造结果。GitNexus 已跑 impact、索引刷新和完整 all detect_changes；CRITICAL / UNKNOWN / 部分上游展开已补文本核对，全工作区结果含并行改动，不称本批零风险。仅按路径提交本批8文件（共享计划只取本批追加）、带指定 Codex trailer，未推送；不能标 G2e 全部完成。
 
+- **G2f 搜索选中 / 按下（2026-12-01，实现已交付、像素验收部分完成）**：仅改 `NsShell.tsx`，新旧搜索面板共用现有 palette 状态；搜索打开 / 按住时复用 `.on`，当前电脑导航、手机顶栏受信箱及底栏暂时取消高亮，关闭后按原 active 恢复。释放、移出、取消和失焦清理临时按下状态；Enter / Space 可打开。未改 CSS、kit、搜索接口、面板组件或共享契约。既有新版手机搜索会整页替换原顶栏，打开后原搜索图标不在 DOM；本批只改 active 判断，未擅自保留 / 新增顶栏。若要求新版整页打开期间仍可见该图标，需要协调者明确对应结构。
+- **G2f 门禁 / 证据**：指定两套各自经 gate-lock、`:3043`、`--no-cache --workers 1`：pilot **4/4，raw 0.0006–0.0032，超阈 / 未归因 0**；搜索 #1 电脑 / 手机浅深 **0/4，raw 0.0687–0.3219**，超阈带分别 **8 / 6 / 4 / 4**（DL/DD/ML/MD）。合计 **4/8**，不能标搜索画板通过。额外浅色电脑单张 `--style-diff` 复核 **0/1，raw 0.3201、8 条未归因带**。证据 `/Users/li/orbit-sprint-evidence/new-style/settings/G2f/`：`pilot-02/`、`search-02/`、`search-style-03/`、`verified-summary.json`、`not-done-bands.json`。首轮搜索因缓存会话探针超时、随后登录页已跳到 home 却仍等表单而挂起，本批终止自己的比较进程；保留取消记录和原始错误，随后各套使用独立新 storage 正常登录重试。长期排队均等待，未绕过锁；无 2-worker 结果。
+- **G2f 精确缺项 / 归因**：实际共用 dist 为 `.next-ns-host/dev`；编译后的搜索模块仍读取未注入的 `process.env.NEXT_PUBLIC_ORBIT_NS_GLOBAL_FIXTURE`，所以没有启用 `ns-search` 示例。三联图显示实际为空最近搜索 / 另一组 live 示例、完整人脉背景，与既有搜索 fixture 画板不同。浅色设计截图还把查询文字放在 y=310、宽600的普通行，实际为 y=80.5、高24的查询控件；直接设计探针可读到正确 `.gl-top` padding-top=72、`.gl-cmdk` width=680，且捕获过设计资源连接重置，故不修改产品去抵消设计加载 / 截图异常。恢复共用 fixture 与有效设计渲染后，搜索四张及左栏纯差异带仍须补验；本批禁止停 / 重启 :3043，未改其配置。`attribution-NS-global-search-active.json` 已按「用户 12-01 定：搜索打开时搜索项选中」记录看过三联图的左栏 x=12–72、y=68–124 / 198–254 差异；这些整带还含范围外问题，故只记录区域观察，不给混合超阈带写豁免或伪造通过。
+- **G2f 验证 / 提交边界**：真实 NsShell + 新旧 palette 的独立组件检查 **516 个断言通过**（路由、数据、根容器、旧 Modal 边界 mock，具体边界见 `component-check.json`）；真实电脑页按下、打开、Esc / 点外恢复 **4 项通过**，选结果未找到目标行、手机导航超时未算通过；写请求全部拦截（仅观察到 telemetry 尝试）。NsShell 定向 tsc **0诊断**；相关 `ns-routes-global-search.test.ts` **4/5**，唯一失败在第38行：范围外并行 `ns-routes.ts` 已启用 production search，旧测试仍预期关闭，未改该文件或测试。通用测试依本批规则未跑。GitNexus impact / context 及刷新后的索引仍找不到 NsShell，保持 UNKNOWN，已补实际调用文本核对；索引刷新曾等外部进程10分钟超时，该进程随后完成（index `3229c97`），完整 all detect_changes 重跑 **57文件 / 28符号 / 0流程，无 partial / truncated**，不把未映射的零流程当作无影响。只按路径提交 NsShell、上述归因观察文件和本段 / §9 追加，保留其他会话改动，带 Codex trailer、不推送。未启动 / 停止 / 重启 :3043；App / API / 共享契约和真实业务写入未改，不标跨端对齐。
+
 **G2a 画板 → 路由 → 组件 → 数据（2026-12-01，开工盘点）**
 
 | 画板 | 路由 / 入口 | 组件 | 数据来源 |
@@ -489,6 +494,8 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 门禁：`scripts/visual/views/web-NS-avatar-picker.json` 2/2 PASS（整页模式 clip；电脑 raw 0.0085、手机 0.0135，名字一带归因 [data]，`attribution-NS-avatar-picker.json`；设计侧 design-remove `.up` = 第一期不做的上传行）；设计稿无深色，深色只截图留档。回归 web-NS-pilot 4/4、web-NS-home 10/10。证据 `~/orbit-sprint-evidence/new-style/avatar-picker/`。
 
 ## 9. 进度
+
+- 2026-12-01：NSW4-G · G2f 搜索选中 / 按下状态已实现（新旧面板共用，复用 on）；pilot **4/4**，搜索 #1 **0/4**，指定门禁合计 **4/8，raw 0.0006–0.3219**，单张样式复核仍失败。组件516断言通过、NsShell定向tsc0、相关测试4/5（范围外开关预期过时）；共用搜索fixture未注入及设计侧渲染异常待协调者，获准左栏差异仅记录观察、未豁免混合带。新版手机整页无原顶栏的结构边界保留。:3043未停重启，仅本批路径提交、不推送；证据 `~/orbit-sprint-evidence/new-style/settings/G2f/verified-summary.json`，详见 §10。
 
 - 2026-12-01：NSW4-G · G2g iOrbit 新用户状态完成；新门禁 **4/4**、iOrbit 回归 **36/36**，合计 **40/40、raw 0–0.0061、新增归因 0**；单测5/5、定向tsc0、浏览器11/11，通用未跑，:3043未停 / 重启，未推送。C16既有缺块提示及首轮中断 / 补跑记录见 §10；证据 `/Users/li/orbit-sprint-evidence/new-style/settings/G2g/verified-summary.json`。
 

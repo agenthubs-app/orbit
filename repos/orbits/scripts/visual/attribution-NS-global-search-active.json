@@ -1,0 +1,23 @@
+{
+  "_note": "G2f 只追踪用户明确批准的左栏状态差异。以下为区域观察记录，不是逐带豁免：当前超阈带还混有搜索示例未启用、背景不同及设计侧面板样式/位置异常；未向这些混合带写 [data]/[raster] 覆盖，门禁没有加载本文件，失败结果完整保留。",
+  "_approved_observations": [
+    {
+      "views": [
+        "W-NS-GL-01DL-1440-light",
+        "W-NS-GL-01DD-1440-dark"
+      ],
+      "bands": [
+        0,
+        1,
+        2
+      ],
+      "region": "side3 only: x=12–72; search y=68–124, current-page navigation y=198–254",
+      "reason": "[data] 用户 12-01 定：搜索打开时搜索项选中。已核对电脑浅深三联图和 style-diff：搜索控件 x=12–72、y=68–124 使用既有 on 的字重、底色与阴影；人脉控件 x=12–72、y=198–254 暂时取消 on，关闭后恢复。此项是用户批准的交互状态差异，不是字体残差。",
+      "evidence": [
+        "settings/G2f/search-02/*/triptych.png",
+        "settings/G2f/search-style-03/W-NS-GL-01DL-1440-light/styles.json",
+        "settings/G2f/search-style-findings.json"
+      ]
+    }
+  ]
+}
