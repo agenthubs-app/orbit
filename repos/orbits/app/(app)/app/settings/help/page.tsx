@@ -1,16 +1,13 @@
-"use client";
-
-import { useOrbitLanguage } from "../../orbit-language-context";
-import { AccountLayout } from "../../orbit-2026/account/AccountLayout";
-import { HelpCenterBody } from "../../orbit-2026/auth-public/PublicInfoPage";
-import { publicCopy } from "../../orbit-2026/copy/public";
-import { pickCopy } from "../../orbit-2026/copy/types";
-
-// 設定 › ヘルプ (b7 #57): the help center inside the settings frame, not a jump to the public /help page
-// (which dropped the shell, and Back landed on this route and was sent to /help again).
+import { nsDesignFixtureOn, nsEnabledPages } from "../../orbit-ns/ns-routes";
+import LegacySettingsHelpPage from "./LegacySettingsHelpPage";
+async function newHelp() {
+ const {NsHelpScreen}=await import("../../orbit-ns/settings/misc/NsHelpScreen");
+ if(nsDesignFixtureOn("settingsHelp")) {
+  const {NS_SETTINGS_DESIGN_ME}=await import("../../../../../shared/mock/ns-design/settings-misc");
+  return <NsHelpScreen me={NS_SETTINGS_DESIGN_ME}/>;
+ }
+ return <NsHelpScreen/>;
+}
 export default function SettingsHelpPage() {
-  const { language } = useOrbitLanguage();
-  return <AccountLayout active="help" title={pickCopy(publicCopy.helpTitle, language)} subtitle={pickCopy(publicCopy.helpIntro, language)}>
-    <HelpCenterBody language={language} layout="settings" />
-  </AccountLayout>;
+ return nsEnabledPages().includes("settingsHelp")?newHelp():<LegacySettingsHelpPage/>;
 }

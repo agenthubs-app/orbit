@@ -1944,3 +1944,536 @@ export const ST_G1E = {
  saveFailed: {ja:"保存できませんでした。最新の設定を確認して、もう一度お試しください。",zh:"保存未确认，请检查最新设置后重试。",en:"Save unconfirmed. Review the latest settings and try again."},
  retry: {ja:"もう一度試す",zh:"重试",en:"Retry"},
 } as const;
+
+// G1g: settings export and help boards.
+export const ST_G1G = {
+  noticeStep: {ja:"メールと通知でお知らせ",zh:"邮件和通知告知",en:"Email and alert"},
+  "exports": {
+    "ja": "データの書き出し",
+    "zh": "导出数据",
+    "en": "Export data"
+  },
+  "exportSub": {
+    "ja": "人脈・メモ・プランを、いつでも手元に保存できます",
+    "zh": "随时把人脉、笔记和计划保存到本地",
+    "en": "Save your network, notes and plans anytime"
+  },
+  "scope": {
+    "ja": "書き出す範囲",
+    "zh": "导出范围",
+    "en": "What to export"
+  },
+  "contacts": {
+    "ja": "人脈",
+    "zh": "人脉",
+    "en": "Network"
+  },
+  "notes": {
+    "ja": "メモ",
+    "zh": "笔记",
+    "en": "Notes"
+  },
+  "plans": {
+    "ja": "プラン・ログ",
+    "zh": "计划 · 记录",
+    "en": "Plans and logs"
+  },
+  "events": {
+    "ja": "イベント履歴",
+    "zh": "活动记录",
+    "en": "Event history"
+  },
+  "all": {
+    "ja": "すべて（JSON）",
+    "zh": "全部（JSON）",
+    "en": "Everything (JSON)"
+  },
+  "allSub": {
+    "ja": "これだけを選ぶと、全項目と名刺画像を ZIP にまとめます",
+    "zh": "只选这一项时，会把全部内容和名片图片打包成 ZIP",
+    "en": "Choose this alone to zip everything with card images"
+  },
+  "prepare": {
+    "ja": "書き出しを準備",
+    "zh": "准备导出",
+    "en": "Prepare export"
+  },
+  "again": {
+    "ja": "もう一度書き出す",
+    "zh": "重新导出",
+    "en": "Export again"
+  },
+  "flow": {
+    "ja": "書き出しの流れ",
+    "zh": "导出流程",
+    "en": "How export works"
+  },
+  "selectSub": {
+    "ja": "範囲を選んで、書き出しを準備します",
+    "zh": "选好范围，然后准备导出",
+    "en": "Choose what to include, then prepare the export"
+  },
+  "runSub": {
+    "ja": "この画面を閉じても大丈夫です",
+    "zh": "可以关闭此页面",
+    "en": "You can close this page"
+  },
+  "readySub": {
+    "ja": "準備したファイルを保存できます",
+    "zh": "可以保存准备好的文件",
+    "en": "Your file is ready to save"
+  },
+  "quota": {
+    "ja": "1日3回まで",
+    "zh": "每天最多 3 次",
+    "en": "Up to 3 a day"
+  },
+  "notice": {
+    "ja": "準備ができたら、メールと通知でお知らせします",
+    "zh": "准备好后会通过邮件和通知告诉你",
+    "en": "We'll tell you by email and notification when it's ready"
+  },
+  "retention": {
+    "ja": "準備ができたファイルは7日間保存されます",
+    "zh": "准备好的文件保留 7 天",
+    "en": "Ready files are kept for 7 days"
+  },
+  "select": {
+    "ja": "範囲を選ぶ",
+    "zh": "选择范围",
+    "en": "Choose"
+  },
+  "now": {
+    "ja": "いま",
+    "zh": "现在",
+    "en": "Now"
+  },
+  "preparing": {
+    "ja": "準備",
+    "zh": "准备",
+    "en": "Prepare"
+  },
+  "download": {
+    "ja": "ダウンロード",
+    "zh": "下载",
+    "en": "Download"
+  },
+  "sevenDays": {
+    "ja": "7日間",
+    "zh": "7 天",
+    "en": "7 days"
+  },
+  "formats": {
+    "ja": "形式について",
+    "zh": "关于格式",
+    "en": "About the formats"
+  },
+  "csvSub": {
+    "ja": "Excel・スプレッドシートで開けます",
+    "zh": "可用 Excel 或表格软件打开",
+    "en": "Opens in Excel or any spreadsheet"
+  },
+  "vcardSub": {
+    "ja": "iPhone・Google 連絡先に取り込めます",
+    "zh": "可导入 iPhone 或 Google 通讯录",
+    "en": "Imports into iPhone or Google Contacts"
+  },
+  "jsonSub": {
+    "ja": "すべてのデータと名刺画像（ZIP）",
+    "zh": "全部数据和名片图片（ZIP）",
+    "en": "All data and card images (ZIP)"
+  },
+  "history": {
+    "ja": "履歴",
+    "zh": "记录",
+    "en": "History"
+  },
+  "expired": {
+    "ja": "期限切れ",
+    "zh": "已过期",
+    "en": "Expired"
+  },
+  "running": {
+    "ja": "準備中",
+    "zh": "准备中",
+    "en": "Coming soon"
+  },
+  "complete": {
+    "ja": "完了",
+    "zh": "已完成",
+    "en": "Done"
+  },
+  "ready": {
+    "ja": "準備ができました",
+    "zh": "已准备好",
+    "en": "Ready"
+  },
+  "failed": {
+    "ja": "書き出しに失敗しました",
+    "zh": "导出失败",
+    "en": "Export failed"
+  },
+  "active": {
+    "ja": "別の書き出しが進行中です。完了後にもう一度お試しください。",
+    "zh": "另一个导出正在进行，请完成后重试。",
+    "en": "Another export is in progress. Try again when it finishes."
+  },
+  "fresh": {
+    "ja": "書き出しには最近のログインが必要です。ログインし直してください。",
+    "zh": "导出需要重新登录。",
+    "en": "Sign in again to export your data."
+  },
+  "login": {
+    "ja": "ログインし直す",
+    "zh": "重新登录",
+    "en": "Sign in again"
+  },
+  "file": {
+    "ja": "ファイル",
+    "zh": "文件",
+    "en": "File"
+  },
+  "downloadZip": {
+    "ja": "ZIP をダウンロード",
+    "zh": "下载 ZIP",
+    "en": "Download ZIP"
+  },
+  "errorNote": {
+    "ja": "1日3回まで。準備ができたファイルは7日間保存されます。",
+    "zh": "每天最多 3 次。准备好的文件保留 7 天。",
+    "en": "Up to 3 a day. Ready files are kept for 7 days."
+  },
+  "help": {
+    "ja": "ヘルプセンター",
+    "zh": "帮助中心",
+    "en": "Help center"
+  },
+  "helpSub": {
+    "ja": "使い方で困ったときに",
+    "zh": "使用中遇到问题？",
+    "en": "Help with using Orbit"
+  },
+  "search": {
+    "ja": "質問を入力（例：名刺）",
+    "zh": "搜索问题（例如：名片）",
+    "en": "Search questions (e.g. business cards)"
+  },
+  "faq": {
+    "ja": "よくある質問",
+    "zh": "常见问题",
+    "en": "FAQ"
+  },
+  "contact": {
+    "ja": "お問い合わせ",
+    "zh": "联系我们",
+    "en": "Contact us"
+  },
+  "mail": {
+    "ja": "メールアプリを開く",
+    "zh": "打开邮件应用",
+    "en": "Open mail app"
+  },
+  "contactSub": {
+    "ja": "準備中 · 今はこの画面から送信できません。",
+    "zh": "正在准备 · 暂时无法从此页面发送消息。",
+    "en": "Coming soon · You cannot send a message from this page yet."
+  },
+  "terms": {
+    "ja": "利用規約",
+    "zh": "使用条款",
+    "en": "Terms"
+  },
+  "privacy": {
+    "ja": "プライバシー",
+    "zh": "隐私",
+    "en": "Privacy"
+  },
+  "open": {
+    "ja": "開く",
+    "zh": "打开",
+    "en": "Open"
+  },
+  "sendQ": {
+    "ja": "メールは自動で送信されますか？",
+    "zh": "邮件会自动发送吗？",
+    "en": "Does Orbit send emails automatically?"
+  },
+  "sendA": {
+    "ja": "いいえ。メール・メッセージは下書きまで。送信はあなたが行います。",
+    "zh": "不会。Orbit 只准备邮件或消息草稿，发送由你决定。",
+    "en": "No. Orbit prepares a draft; you choose when to send it."
+  },
+  "gmailQ": {
+    "ja": "Gmail 連携で読むのはどの範囲？",
+    "zh": "连接 Gmail 后会读取哪些信息？",
+    "en": "What does the Gmail connection read?"
+  },
+  "gmailA": {
+    "ja": "件名・相手・日時のみです。本文は読みません。",
+    "zh": "只读主题、对方和时间，不读正文。",
+    "en": "Only subjects, people and dates. Never the body."
+  },
+  "cardQ": {
+    "ja": "名刺の読み取りが間違っているときは？",
+    "zh": "名片识别有误怎么办？",
+    "en": "What if a business card was read incorrectly?"
+  },
+  "cardA": {
+    "ja": "確認画面で修正できます。すでに追加された名刺は、人脈から編集できます。",
+    "zh": "可以在确认时修改；已经添加的名片也可以在人脉中编辑。",
+    "en": "You can correct it during review. For an added card, edit it in your network."
+  },
+  "selectedCount": {
+    "ja": "{n} / 5 項目",
+    "zh": "{n} / 5 项",
+    "en": "{n} / 5 items"
+  },
+  "faqCount": {
+    "ja": "{n}件",
+    "zh": "{n}项",
+    "en": "{n} items"
+  }
+} satisfies Record<string, NsText>;
+
+export const ST_G1G_MEETING = {
+  "m1": {
+    "ja": "カレンダー",
+    "zh": "日历",
+    "en": "Calendar"
+  },
+  "m2": {
+    "ja": "確認済み",
+    "zh": "已确认",
+    "en": "Confirmed"
+  },
+  "m3": {
+    "ja": "面談をキャンセル",
+    "zh": "取消会面",
+    "en": "Cancel meeting"
+  },
+  "m4": {
+    "ja": "編集",
+    "zh": "编辑",
+    "en": "Edit"
+  },
+  "m5": {
+    "ja": "日付",
+    "zh": "日期",
+    "en": "Date"
+  },
+  "m6": {
+    "ja": "時間",
+    "zh": "时间",
+    "en": "Time"
+  },
+  "m7": {
+    "ja": "場所",
+    "zh": "地点",
+    "en": "Place"
+  },
+  "m8": {
+    "ja": "オンライン",
+    "zh": "线上",
+    "en": "Online"
+  },
+  "m9": {
+    "ja": "開始まで",
+    "zh": "距离开始",
+    "en": "Starts in"
+  },
+  "m10": {
+    "ja": "日",
+    "zh": "日",
+    "en": "Sun"
+  },
+  "m11": {
+    "ja": "Google カレンダー",
+    "zh": "Google 日历",
+    "en": "Google Cal"
+  },
+  "m12": {
+    "ja": "このままにする",
+    "zh": "保持原样",
+    "en": "Keep as it is"
+  },
+  "m13": {
+    "ja": "動かす",
+    "zh": "改时间",
+    "en": "Move"
+  },
+  "m14": {
+    "ja": "当日の予定",
+    "zh": "当天日程",
+    "en": "That day"
+  },
+  "m15": {
+    "ja": "面談",
+    "zh": "会面",
+    "en": "Meeting"
+  },
+  "m16": {
+    "ja": "コピー",
+    "zh": "复制",
+    "en": "Copy"
+  },
+  "m17": {
+    "ja": "参加",
+    "zh": "加入",
+    "en": "Join"
+  },
+  "m18": {
+    "ja": "話すこと",
+    "zh": "要谈的事",
+    "en": "To discuss"
+  },
+  "m19": {
+    "ja": "iOrbit が準備",
+    "zh": "iOrbit 已准备",
+    "en": "Prepared by iOrbit"
+  },
+  "m20": {
+    "ja": "作り直す",
+    "zh": "重新生成",
+    "en": "Redo"
+  },
+  "m21": {
+    "ja": "メモ",
+    "zh": "笔记",
+    "en": "Notes"
+  },
+  "m22": {
+    "ja": "自分だけに表示",
+    "zh": "仅自己可见",
+    "en": "Only you"
+  },
+  "m23": {
+    "ja": "関連イベント",
+    "zh": "相关活动",
+    "en": "Related events"
+  },
+  "m24": {
+    "ja": "面談を動かす · 候補を選ぶ",
+    "zh": "改会面时间 · 选候选时段",
+    "en": "Move meeting · pick times"
+  },
+  "m25": {
+    "ja": "Google カレンダーの空き時間から選びました。高橋さんの予定は見ていません。3〜5 枠を選んで日程変更を提案します。",
+    "zh": "从 Google 日历的空闲时间里挑出，没有看 高橋 的日程。选 3–5 个时段来提议改期。",
+    "en": "Picked from free time in your Google Calendar; 高橋's calendar wasn't checked. Choose 3–5 slots to propose a new time."
+  },
+  "m26": {
+    "ja": "同じ日・午後",
+    "zh": "同一天 · 下午",
+    "en": "Same day · afternoon"
+  },
+  "m27": {
+    "ja": "翌日・同じ時間帯",
+    "zh": "第二天 · 同一时段",
+    "en": "Next day · same time"
+  },
+  "m28": {
+    "ja": "同じ週",
+    "zh": "同一周",
+    "en": "Same week"
+  },
+  "m29": {
+    "ja": "3 / 5 枠を選択",
+    "zh": "已选 3 / 5 个时段",
+    "en": "3 / 5 slots chosen"
+  },
+  "m30": {
+    "ja": "候補を追加",
+    "zh": "添加候选",
+    "en": "Add slot"
+  },
+  "m31": {
+    "ja": "3 枠の変更提案と連絡文を下書きします。面談は先方の了承まで変更しません。",
+    "zh": "会起草 3 个时段的改期提议和联系文字。对方同意前，会面不会改动。",
+    "en": "Drafts a reschedule request with 3 slots. The meeting stays as is until they agree."
+  },
+  "m32": {
+    "ja": "閉じる",
+    "zh": "关闭",
+    "en": "Close"
+  },
+  "m33": {
+    "ja": "日程変更を提案",
+    "zh": "提议改期",
+    "en": "Propose new time"
+  },
+  "m34": {
+    "ja": "Orbit の予定と Google カレンダーの予定を削除します（Meet の招待は先方にも残ります）",
+    "zh": "会删除 Orbit 和 Google 日历中的日程（Meet 邀请在对方那边仍会保留）",
+    "en": "Deletes it from Orbit and Google Calendar (the Meet invite stays on their side)"
+  },
+  "m35": {
+    "ja": "お詫びとご連絡は下書きを作ります",
+    "zh": "会起草致歉和说明",
+    "en": "An apology note is drafted"
+  },
+  "m36": {
+    "ja": "メモと話すことは残ります",
+    "zh": "笔记和要谈的事会保留",
+    "en": "Notes and talking points are kept"
+  },
+  "m37": {
+    "ja": "戻る",
+    "zh": "返回",
+    "en": "Back"
+  },
+  "m38": {
+    "ja": "キャンセルのみ",
+    "zh": "仅取消",
+    "en": "Cancel only"
+  },
+  "m39": {
+    "ja": "キャンセルして下書きを作成",
+    "zh": "取消并起草",
+    "en": "Cancel and draft"
+  },
+  "m40": {
+    "ja": "月",
+    "zh": "一",
+    "en": "Mon"
+  },
+  "m41": {
+    "ja": "火",
+    "zh": "二",
+    "en": "Tue"
+  },
+  "m42": {
+    "ja": "水",
+    "zh": "三",
+    "en": "Wed"
+  },
+  "m43": {
+    "ja": "木",
+    "zh": "周四",
+    "en": "Thu"
+  },
+  "m44": {
+    "ja": "金",
+    "zh": "五",
+    "en": "Fri"
+  },
+  "m45": {
+    "ja": "土",
+    "zh": "六",
+    "en": "Sat"
+  },
+  "m46": {
+    "ja": "面談を動かす",
+    "zh": "调整面谈",
+    "en": "Reschedule meeting"
+  },
+  "m47": {
+    "ja": "候補を選ぶ",
+    "zh": "选择候选时间",
+    "en": "Choose times"
+  },
+  "m48": {
+    "ja": "面談をキャンセルしますか？",
+    "zh": "要取消这次会面吗？",
+    "en": "Cancel this meeting?"
+  }
+} satisfies Record<string,NsText>;
