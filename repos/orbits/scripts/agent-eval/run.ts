@@ -131,6 +131,9 @@ async function main(argv: readonly string[]): Promise<void> {
     label,
     // AG01: which entry the clients used (on = protocol 3 for web/app; app_old stays on protocol 2).
     agentV1Mode: environment.env.ORBIT_AGENT_V1_MODE ?? "off",
+    // Tool-use rewrite r0: which engine the server ran (ORBIT_AGENT_ENGINE in the eval env file; legacy when unset).
+    agentEngine: environment.env.ORBIT_AGENT_ENGINE ?? "legacy",
+    conversationMode: environment.env.ORBIT_AGENT_CONVERSATION ?? "shadow",
     model: { judgment: "gemini-decision-1 (not called by the current agent)", main: environment.env.ORBIT_DEEPSEEK_MODEL ?? "deepseek-v4-flash (product default)", provider: environment.env.ORBIT_AGENT_PROVIDER },
     promptVersions: "current product prompts (no versioned prompt set before AG03)",
     runId,

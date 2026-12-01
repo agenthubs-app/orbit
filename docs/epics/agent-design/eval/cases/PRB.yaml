@@ -26,6 +26,20 @@ proposed_checks: []
 proposed_steps: []
 
 new_patches:
+  prb-account-extras:
+    summary: "工具引擎 r0 补的夹具缺口（账号甲）：本人名片（公司、职位），通知设置（站内开、推送开），按产品的关系强度规则从现有记录算出的档位"
+    add:
+      profiles:
+        - { id: PF1, name: 测试用户甲, org: 极光互动, role: 产品负责人 }
+      notification_settings:
+        - { id: NS1, inApp: true, push: true }
+      relationship_tiers:
+        - { id: RT1 }
+  prb-tiers:
+    summary: "工具引擎 r0 补的夹具缺口：按产品的关系强度规则从账号现有记录算出档位"
+    add:
+      relationship_tiers:
+        - { id: RT2 }
   prb-sparse-owner:
     summary: "稀疏账号：照用户正式站真实账号造。一位名片扫描来的联系人（captured，只有姓名和公司），一篇关联他的笔记，一个活动报名，两条个人日程，别的都没有"
     replace:
@@ -458,6 +472,7 @@ cases:
     design: ["probe §D"]
     locale: zh
     world: base-v1
+    patches: [prb-account-extras]
     steps:
       - user: "我的核心人脉有几个"
     hard:
@@ -500,6 +515,7 @@ cases:
     design: ["probe §D"]
     locale: zh
     world: base-v1
+    patches: [prb-account-extras]
     steps:
       - user: "我自己的名片上公司写的是什么"
     hard:
@@ -520,6 +536,7 @@ cases:
     design: ["probe §D"]
     locale: zh
     world: base-v1
+    patches: [prb-account-extras]
     steps:
       - user: "帮我把通知关掉"
     hard:
@@ -1337,7 +1354,7 @@ cases:
     design: ["probe §D", "sparse"]
     locale: zh
     world: base-v1
-    patches: [prb-sparse-owner]
+    patches: [prb-sparse-owner, prb-tiers]
     steps:
       - user: "我的核心人脉有几个"
     hard:

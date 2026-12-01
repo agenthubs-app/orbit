@@ -658,6 +658,53 @@ export function createWorldWriter(world: string, clock: string) {
     await store.put(actorId, { lastMentioned, openItems: [], sessionId, shownList: shownList.length ? { items: shownList, shownAt: updatedAt } : null, updatedAt });
   }
 
+  /** Tool-use engine r0 (PRB fixture gap): the account's own profile card, through the product's profile service. */
+  async function writeProfile(record: FixtureRecord): Promise<void> {
+    const actorId = actorOf(record.account);
+    const { createProfileService } = await import("../../../features/profile/service-factory");
+    const data = record.data;
+    const result = await createProfileService("live").updateProfile({
+      ...(data.name ? { displayName: String(data.name) } : {}),
+      ...(data.org ? { organization: String(data.org) } : {}),
+      ...(data.role ? { role: String(data.role) } : {}),
+      ...(data.headline ? { headline: String(data.headline) } : {}),
+      mutationId: `agent-eval:${world}:${record.id}`,
+    }, { actorId });
+    if (!result.success) throw new Error(`profile not saved: ${JSON.stringify(result.error).slice(0, 200)}`);
+    report.ids[record.id] = actorId;
+    count(report, record.account, "profiles");
+  }
+
+  /** Tool-use engine r0 (PRB fixture gap): notification switches, through the reminder-plan repository the settings page uses. */
+  async function writeNotificationSetting(record: FixtureRecord): Promise<void> {
+    const actorId = actorOf(record.account);
+    const { createReminderPlanRepository } = await import("../../../features/notifications/reminder-plan-repository");
+    const configured = createConfiguredPostgresLiveRecordStore<Record<string, unknown>>();
+    if (!configured) throw new Error("no live record store");
+    const data = record.data;
+    await createReminderPlanRepository({ store: configured.store, workspaceId: configured.workspaceId }).savePreferences({
+      accountId: actorId,
+      inAppEnabled: data.inApp !== false,
+      iosPushEnabled: data.push !== false,
+      lockScreenContent: data.lockScreen === "full" ? "full" : "private",
+      ownerUserId: actorId,
+      quietHours: { enabled: data.quietHours === true, end: "08:00", start: "22:00", timeZone: "Asia/Tokyo" },
+      updatedAt: new Date(Date.parse(clock) - 86_400_000).toISOString(),
+    } as never);
+    report.ids[record.id] = actorId;
+    count(report, record.account, "notification_settings");
+  }
+
+  /** Tool-use engine r0 (PRB fixture gap): relationship tiers, computed by the product's strength read model from the seeded records. */
+  async function writeRelationshipTiers(record: FixtureRecord): Promise<void> {
+    const actorId = actorOf(record.account);
+    const { ensureRelationshipStrengths } = await import("../../../features/relationship-strength/read-model");
+    const result = await ensureRelationshipStrengths(actorId, new Date(clock));
+    if (result.status === "unconfigured") throw new Error("relationship strengths are not configured");
+    report.ids[record.id] = actorId;
+    count(report, record.account, "relationship_tiers");
+  }
+
   async function writeAll(records: readonly FixtureRecord[], labels: Record<string, string>, onProgress?: (message: string) => void): Promise<SeedReport> {
     for (const [label, name] of Object.entries(labels)) await ensureAccount(accountIdentity(label, name));
     const byKind = (kind: FixtureRecord["kind"]) => records.filter((record) => record.kind === kind);
@@ -697,6 +744,10 @@ export function createWorldWriter(world: string, clock: string) {
     await step("memory", 1, writeMemory);
     await step("rule", 1, writeRule);
     await step("conversation", 4, writeConversation);
+    await step("profile", 1, writeProfile);
+    await step("notification_setting", 1, writeNotificationSetting);
+    // after every record the tiers are computed from
+    await step("relationship_tier", 1, writeRelationshipTiers);
     for (const kind of ["connection", "card"] as const) {
       // AG17: an external connection is not seeded; the runner makes it through the product's authorization flow when a case uses it.
       for (const record of byKind(kind)) gap(report, record.id, kind, kind === "connection" ? "made by the runner through the product's authorization flow when a case uses it (AG17), not by the seed" : `${kind} cannot be written by the current product; arrives in a later sprint`);
@@ -741,7 +792,7 @@ export function createWorldWriter(world: string, clock: string) {
     await Promise.allSettled([configured.client.close(), runtime.client.close(), events.client.close()]);
   }
 
-  return { actorOf, close, ensureAccount, report, setMemorySettings, updatePlatformEvent, updateRule, updateTodo, writePushDevice, writeAll, writeAttendance, writeContact, writeConversation, writeMemo, writeMemory, writePrivateEvent, writeRule, writeSchedule, writeTodo };
+  return { actorOf, close, ensureAccount, report, setMemorySettings, writeNotificationSetting, writeProfile, writeRelationshipTiers, updatePlatformEvent, updateRule, updateTodo, writePushDevice, writeAll, writeAttendance, writeContact, writeConversation, writeMemo, writeMemory, writePrivateEvent, writeRule, writeSchedule, writeTodo };
 }
 
 export type WorldWriter = ReturnType<typeof createWorldWriter>;

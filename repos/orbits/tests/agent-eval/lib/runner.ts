@@ -181,6 +181,9 @@ async function applyPatches(testCase: EvalCase, world: WorldFixture, filePatches
         else if (record.kind === "schedule") await writer.writeSchedule(record);
         // AG13: private events and «我去过».
         else if (record.kind === "private_event") await writer.writePrivateEvent(record);
+        else if (record.kind === "profile") await writer.writeProfile(record);
+        else if (record.kind === "notification_setting") await writer.writeNotificationSetting(record);
+        else if (record.kind === "relationship_tier") await writer.writeRelationshipTiers(record);
         else if (record.kind === "attendance") await writer.writeAttendance(record);
         // AG16: a phone or a browser registered for notifications (PSH.yaml push-device-app).
         else if (record.kind === "push_device") await writer.writePushDevice(record, serverPort);

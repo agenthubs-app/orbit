@@ -20,6 +20,10 @@ export const SECTION_KINDS = {
   cards: "card",
   push_devices: "push_device",
   conversations: "conversation",
+  // Tool-use engine r0 (PRB fixture gaps): the account's own profile card, notification switches, relationship tiers.
+  profiles: "profile",
+  notification_settings: "notification_setting",
+  relationship_tiers: "relationship_tier",
 } as const;
 
 export type RecordKind = (typeof SECTION_KINDS)[keyof typeof SECTION_KINDS];
