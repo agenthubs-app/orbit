@@ -274,6 +274,20 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 | G2 ⌘K 1–8 · iOrbit 二级 · 受信箱 二级 · 全局状态 · ホーム編集 | 全局（⌘K / 手机整页搜索）、/app/agent、/app/inbox、/app/home | `search` 等（G2 开工时补） | `orbit-ns/global/*` | `CommandPalette` 的搜索接口、iOrbit 会話接口、通知接口、home 布局接口 |
 - **缺 / 决定 / 门禁 / 走查**：各分区做完时在本节补。
 
+- **N4 历史交接补记（按 N4b 授权追加，后续接线以 N4b 记录为准）**：
+- N4：导出分类数量、逐范围完成状态与 SQL 预览后端、可选契约及快照完成；真实导出 / 面談组件已准备，导出和面談路由、共享响应 schema、live-ready 开关仍待共享接线。面談 opt-in GET 补来源 / 话题依据 / 本人日历冲突与空档；取消复用既有版本化命令，道歉仅内存草稿、不发送。既有 Google DELETE 使用 sendUpdates=all，可能由 Google 发日历更新通知；本批未新增或执行外部写。
+- 定向单测24/24、相关回归16/16；定向类型本批0错误、依赖29错误；18项对应契约只增无破坏。通用必跑测试按本批要求未跑。门禁最新逐视图28/28（gate-02的26张 + gate-03定向2张退出0），raw 0–0.0019，无新增归因；这只是fixture回归，不代表live布局/业务验收。首轮服务超时和次轮2项失败原始证据均保留。
+- 证据：/Users/li/orbit-sprint-evidence/new-style/settings/N4/。每套单独gate-lock，origin :3043，单worker；未起停重启服务，观察到外部PID从21244变为7662。部署完成信号已于2026-12-01T18:53:41Z观察到；提交 90295b0bd9deb3e91eb3ebf9560587838dd48173，身份与精确27文件见commit-receipt.json。
+- 设计缺项跳过：无 email-origin / iOrbit 生成话题证据，不编造；private memo无独立来源；desktop候补加日期picker及无冲突改期入口未画；改期联络信无现有动作。App同步、共享入口与真实业务 / 跨端验收未做。只提交N4 27文件；不推送、不部署、无生产写入 / 迁移 / 付费AI。
+- 图分析全范围报告不得解读为风险全清：CRITICAL跨工作区变更；新hook/client影响展开仍部分、屏幕UNKNOWN已查文本调用点；FTS因invalid UTF-8未启用。详见detect-changes-full.json和verified-summary.json。
+
+- **N4b（2026-12-02，路由 / 响应 schema 接线完成；共享入口 / 原生 live 验收仍开放）**：应用并理解 N4 的四文件补丁，导出 / 面談只在新风格 enabled 后挂现有 live 组件，设计 fixture 继续动态加载、旧页面 / 联系人回退保留；未追加 `NS_LIVE_READY`。两个 Web 响应 schema 保留导出真实分类数量 / 逐范围进度与面談来源 / 话题依据 / 本人私人日历上下文；未知导出 scope 跳过、未知状态按 running，旧响应兼容。没有改 API 实现、App、CSS / kit、共享 shell / overlays、推荐算法或迁移。
+- **N4b 验证**：门禁最终逐视图 **28/28、raw 0–0.0011、新增归因 0**，证据 `/Users/li/orbit-sprint-evidence/new-style/settings/N4b/`；每次独立 gate-lock、origin :3043、实际单 worker（参数 01，避免锁脚本改成2）。首轮手机深色面談详情设计侧挤成窄列的失败三联图 / 26条超阈带保留，单张带 style-diff 复验见 gate-02，未改产品抵消设计渲染异常，未豁免。相关测试 **32/32**（初轮 schema / 路由8 + N4回归23 + opt-in本机闭环1，重跑不重复计数）；本批7个根文件定向 tsc **0诊断**、依赖33条本批外诊断另存，通用测试按要求未跑。
+- **N4b 本机业务证据及边界**：读取本机库既有 `qa@orbit.test` actor和真实来源数据（联系人92、笔记0、plans88、tasks6），live组件 / 真实 answer hook → HTTP handlers / schema → PostgreSQL / 实际worker，导出queued→1/3分组完成→ready，9403字节ZIP和actor下载授权通过；面談详情 / 真实改期409 / 独立重读 / 取消后保留说明与原提案 / 内存道歉草稿“未发送”通过。所有写入只在随机 `n4b-qa:*` workspace，finally清理后四表残留均0；未执行迁移。UI shell/context和auth/runtime为测试注入，不冒称原生页面完整E2E；:3043实测认证QA成功但导出仍返回mock `demo-export-1`。取消仍入既有calendar.cancel outbox，测试不运行configured worker，Google删除只在本机mock记录1次、外部请求 / 邮件 / 聊天发送0；真实Google sendUpdates=all通知行为未改。
+- **N4b needs_from_shared / 未完**：日历“打开面談详情”仍指联系人，目标文件 `tasks/overlays/calendar-overlays.tsx` 受本批共用浮层禁改边界保护，最小两处补丁存 `needs-from-shared-calendar.patch`（未应用；图影响4项 / 1流程 / LOW）；协调者审阅接入后补日历测试与门禁。协调者另决定两个live-ready、非fixture且关闭account-lifecycle mock的本机原生入口验收；App schema同步及跨端联验未做。N4设计未画的desktop日期picker / 无冲突改期入口、联络信动作与无来源话题 / 私有memo保持跳过，不编造。
+- **N4b 版本 / 收尾**：N4基线 `90295b0bd`；本批精确版本见 `commit-receipt.json`，范围及验证边界见 `handoff.md` / `verified-summary.json`。GitNexus已绑定orbit并刷新 / impact / 完整all分析，Web符号UNKNOWN补文本调用核对，全工作区初次CRITICAL、最终HIGH（partial=false / truncated=false），包含并行批次，不称零影响。提交前确认部署信号存在，只提交本批8路径（共享台账只纳N4 / N4b追加），未推送 / 部署 / 付费AI / 生产写入，未启停或重启:3043，无新示例键。
+
+
 - **N2 · 受信箱二级（2026-12-02，部分完成，11/32）**：完整清单 `web-NS-inbox-2.json` 保留电脑 #23–30 / 手机第三节浅深 32 视图，#22（G2h）未重做。#23 少量通知按完整的 1–2 条列表定高且不自动选中；#26 复用现有 note 所有者 / 来源版本与 actor 前后校验，失效提示可重读，独立目标经原地址校验打开；#29 铃铛先开 Popover / Sheet，开关仍调用原 muteConversation；#30 复用 NsModal / NsSheet 三条说明。只接现有通知 / 会话接口，无 API / App / 契约 / CSS / kit / NsShell / overlays 改动。沿用服务端已授权的 `ns-inbox` fixture，`nsfx=n2-*` 只在传入设计 fixture 时动态加载，无新环境键、无需重启。
 - **N2 门禁 / 验证 / 交接**：每次独立经 gate-lock、`:3043`、--no-cache；最终逐视图 **11/32**（已实施 **11/16**、其余 **16** 未实施），raw **0–0.0262**、新增归因 **0**。#26 四张全过；#23 电脑浅深 / 手机浅色、#29–30 手机浅深通过。来源为 run-02 + run-03 单张，不能称整套退出 0；早期设计样式未加载 / fixture 尚在骨架的截图、run-01 被锁自动升为 2 workers 的记录全部保留，后续参数 `01` 实际 1 worker，未绕过排队。定向单元 **8/8**（身份 / owner / revision / 取消 / 安全目标跳转 / fixture 隔离）、实际组件回调 **4/4**（路由 / shell / live 等边界 mock）、实际页面走查最终逐项 **10/10**（qa-retry 的 7 项 + qa-final 的 3 项补跑；三语 / 390 / 834 / 1024 / 1194 / 1440，pageerror / 横溢 / 业务写请求 0）、定向 tsc **0 诊断**，通用测试跳过。#23 手机深色第0带 0.021 为共用 QA 头像 / 未读点；#29 / #30 电脑四张因共享 kit 的 `[style*="--rcol:0px"]` 不匹配 React 的 `--rcol: 0px`，实测列宽 1280px+0px / 14px gap（设计单列1294px），正文偏左7px，按边界未改共享或加豁免。#24 六类计数缺只读投影且稿中总数 / 未读口径待定；#25 缺提案草稿 / 对象资料字段；#27 来源页路由不在本批写入范围且缺命中词 / 计数 / 活动封面投影；#28 需設定负责人导出同一个可复用表单内容，未复制第二套。这四块共16视图跳过，另5视图未过，具体带表见 `not-done-bands.json`。Web 基线 `90295b0bd`；App / 生产库 / 真实消息或通知写入 / 跨端联验未做，不标业务对齐。GitNexus 已更新索引并跑 impact / 完整 all 检查，FTS / Web UID 仍 UNKNOWN，已补源码调用核对，不称零风险。生产完成信号已确认存在；仅按本批路径提交（共享计划仅本段及§9追加），不推送、不部署，本代理未启动 / 停止 / 重启 :3043。证据 `/Users/li/orbit-sprint-evidence/new-style/inbox/N2/verified-summary.json`。
 - **N2 最终图检查 / 运行时观察**：提交前完整 all 返回 **66 文件 / 17 符号 / 437 受影响项，CRITICAL**，`partial=false / truncated=false`，含并行批次，Web UID 的 UNKNOWN 仍保留；未以此声明本批零风险。最后观察共享 :3043 PID 从7662外部变为36457，本批门禁 / 页面走查采样在前者，本代理未启停任何服务；不把外部重启后的运行时另称已验。
@@ -510,6 +524,10 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 门禁：`scripts/visual/views/web-NS-avatar-picker.json` 2/2 PASS（整页模式 clip；电脑 raw 0.0085、手机 0.0135，名字一带归因 [data]，`attribution-NS-avatar-picker.json`；设计侧 design-remove `.up` = 第一期不做的上传行）；设计稿无深色，深色只截图留档。回归 web-NS-pilot 4/4、web-NS-home 10/10。证据 `~/orbit-sprint-evidence/new-style/avatar-picker/`。
 
 ## 9. 进度
+
+- 2026-12-02：NSW4-G N4 后端与live组件准备完成，入口/schema/开关待共享；fixture门禁逐视图28/28、raw 0–0.0019、定向测试24+16通过；具体版本见N4 commit-receipt.json，不能标完整闭环。
+
+- 2026-12-02：NSW4-G N4b 路由 / 响应schema接线完成，fixture最终逐视图28/28、raw 0–0.0011、归因0；相关32/32、定向tsc本批0；本机QA隔离UI→HTTP→PG导出 / 面談409 / 草稿取消通过。共享日历入口、live-ready与原生非fixture / App联验仍待协调者，不能标完整业务闭环；证据 `/Users/li/orbit-sprint-evidence/new-style/settings/N4b/`。
 
 - 2026-12-02：N2 受信箱二级最终逐视图 **11/32**（实施11/16，另16缺项跳过），raw **0–0.0262**、归因0；单元8/8、组件4/4、页面走查10/10、定向tsc0；共享单列 / 顶栏差异5张待处理，§10列明字段及入口缺项。通用未跑，:3043未停重启、未推送；证据 `/Users/li/orbit-sprint-evidence/new-style/inbox/N2/verified-summary.json`。
 

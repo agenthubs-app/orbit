@@ -15,6 +15,9 @@ export const accountExportObject = z.object({
   contactsFormat: tolerantEnum(["csv", "vcard"], "csv").optional(),
   completedItems: z.number().int().nonnegative().optional(),
   totalItems: z.number().int().positive().optional(),
+  categoryCounts: z.object({ contacts: z.number().int().nonnegative().optional(), notes: z.number().int().nonnegative().optional(), plans: z.number().int().nonnegative().optional(), tasks: z.number().int().nonnegative().optional(), events: z.number().int().nonnegative().optional() }).optional(),
+  scopeProgress: z.array(z.object({ scope: z.string(), status: tolerantEnum(["queued", "running", "complete", "failed"], "running"), count: z.number().int().nonnegative().optional() }))
+    .transform(items => items.flatMap(item => { const known = scope.safeParse(item.scope); return known.success ? [{ ...item, scope: known.data }] : []; })).optional(),
   readyAt: instant.optional(),
   fileName: z.string().min(1).optional(),
   fileSizeBytes: z.number().int().nonnegative().optional(),
