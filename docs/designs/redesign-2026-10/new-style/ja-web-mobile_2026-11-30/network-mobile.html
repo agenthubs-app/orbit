@@ -76,11 +76,21 @@ const net = (many, sheet, noplan) => SB + `<div class="mw-v">
 </div>` + TAB('users') + (sheet ? `<div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span><div class="sh"><div class="t"><b>絞り込み</b><span>同じ項目内は「または」、項目どうしは「かつ」</span></div><span class="sp"></span><span class="ib3 xs">${I('x')}</span></div>
     ${[['表示', [['すべて', 1, 286], ['目標に関係', 0, 41], ['要フォロー', 0, 12]]], ['関係', [['コア'], ['やりとりあり'], ['新しい'], ['休眠中']]], ['業界', [['投資・金融', 1, 74], ['製造業', 1, 57], ['SaaS・IT', 0, 49], ['商社・流通', 0, 31], ['士業・コンサル', 0, 22], ['その他', 0, 53]]], ['出会った場所', [['イベント'], ['紹介'], ['訪問・商談'], ['招待コード']]]].map(([l, opts]) => `<div class="fld"><label>${l}</label><div class="mw-choice">${opts.map(([t, on, n]) => `<span class="mw-chip${on ? ' on' : ''}">${t}${n !== undefined ? `<em>${n}</em>` : ''}</span>`).join('')}</div></div>`).join('')}
     <div class="mw-note"><span>該当 <b class="num">41</b> 人 / 286</span></div><div class="mw-btns w" style="margin-top:4px"><span class="btnS">クリア</span><span class="btnP">41人を表示</span></div></div>` : '');
+/* 12-01 补画 · 0 人（新用户，没有筛选）：主卡（0 人 + 空柱）与搜索不画；名单卡 = 一句「まだ誰もいません」 */
+const net0 = () => SB + `<div class="mw-v">
+  ${SHELL}
+  <div class="mw-top"><h2>人脈</h2></div>
+  <div class="mw-add raised c q4">${[['meishi', '名刺スキャン'], ['memo', '交流を記録'], ['qr', '交換用 QR'], ['stack', '招待コード']].map(([k, t]) => `<div><span class="ill s ${k}"><i></i></span><b>${t}</b></div>`).join('')}</div>
+  <div class="card" style="display:flex;align-items:center;gap:10px;padding:10px 14px"><span class="mw-ring" style="--p:0">0</span><span style="font-size:12px;color:var(--ink-2);flex:1">あと 10 人で人脈分析が始まります</span></div>
+  <div class="card mw-list"><div class="mw-empty"><span class="mw-ic">${I('users')}</span><b>まだ誰もいません</b></div></div>
+</div>` + TAB('users');
 const BOARDS = [
   ['人脈 · 少量（5 人）', '入口：底部「人脈」。主卡下面 = 加人 4 个入口；名单 5 行，分析未解锁 → 一行说明（不再放「スキャン」按钮：上面的加人入口已经有，同屏不放两个同样的按钮）', net(false)],
   ['人脈 · 大量（286 人）', '入口：同上。v2：主卡 = 286（40）+ 每月新增柱 + 关系强度分段条与 4 档数字（原「人脈分析」卡并进来）；列表行 = 名字后跟会社 · 役職（灰），第二行 = 要点标签 + 一句备忘；右侧 = 最终接点日期（粗）+ 方式。长列表 = 一直往下滑，滑到底自动加载下一批（底部 2 行骨架），不放「さらに表示」和页码；人脈分析 = 关系强度分段条 + 4 档计数，「すべて見る ›」进分析页', net(true)],
   ['人脈 · プランなし（求めていること × 業界）', '入口：同 大量，但没有 プラン（或 設定 › おすすめの基準 选了「求めていることと業界」）。行上原来的「プラン · Step 3 の候補」换成供需标签：「求めている」= 对方能给你要的（投資家 · SaaS に投資）；「提供できる」= 对方在找你能给的（販路を探している · あなたの「日本市場のネットワーク」）。筛选「目標に関係」照常，依据换成 注册时的目標 + 供需 + 業界', net(true, false, true)],
   ['人脈 · 絞り込み（底部面板）', '入口：搜索框右侧的「絞り込み」图标按钮。电脑版是贴着按钮的 Popover，手机改为底部弹出面板（对标 iOS 共享面板 / Airbnb 筛选）：第一组「表示」= 电脑版的页签（すべて / 目標に関係 / 要フォロー，单选带人数），其后 関係 / 業界 / 出会った場所（11-30 删「地域」：不放地域信息，同电脑版；删「要点」：要点标签是按规则从已有字段拼出的，接口不能按它筛选，同电脑版不放）（与人脈二级同一份面板）+ 底部 クリア / 「41人を表示」（实时人数）；手机面板底部按钮等宽撑满（手机惯例，例外于电脑版「按钮随文字宽」）', net(true, true)],
+  /* 12-01 补画（只追加在末尾，画板 5） */
+  ['人脈 · 0 人（新用户）', '入口：注册后第一次点底部「人脈」，或删光所有人之后（条件：名单读完为 0 人、没有搜索和筛选；有条件却 0 人 = 名单里「該当なし」）。产品现状：主卡 0 人 + 12 根空柱、搜索框、一张没有行的空名单卡。对标 iOS 通讯录 / Attio 手机版的空联系人页：一句「还没有人」+ 添加入口，没有可搜的就不放搜索。主卡（0 人 + 12 根空柱）不画（规则 6.x-30：没有可陪衬的主数字卡不用卡；0 人由名单卡那一句说清）；加人 4 个入口照常（这就是下一步，不再另放按钮）；分析进度一行照常（环 0、「あと 10 人で人脈分析が始まります」）；搜索 + 絞り込み 不画（没有可搜可筛的）；名单卡留在原位，只放一句「まだ誰もいません」（第一个人加进来后，行就出现在这里，版面不跳；同电脑版）', net0()],
 ];
 const render = () => {
   document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');

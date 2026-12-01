@@ -418,5 +418,13 @@
   "zh": "投资人 · 制造业 DX",
   "en": "Investor · mfg DX",
   "src": "claude-390"
+ },
+ "あと 10 人で人脈分析が始まります": {
+  "zh": "再加 10 人就开始人脉分析",
+  "en": "10 more to start network analysis"
+ },
+ "まだ誰もいません": {
+  "zh": "还没有人",
+  "en": "No one yet"
  }
 }

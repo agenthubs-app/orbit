@@ -11,6 +11,7 @@
 <script src="../../kit/ns.js?v=21"></script>
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
+<link rel="stylesheet" href="../../kit/ns-ext-empty0.css?v=1">
 </head>
 <body>
 <div class="doc">
@@ -51,6 +52,24 @@
   <div style="height:18px"></div>
   <div class="lab n">人脈 · プランなし · 深色（B+）</div>
   <div class="m3 norail refined dkB dkB2 f1" id="nNPD" data-theme="dark"></div>
+  <div style="height:28px"></div>
+  <div class="box">
+    <h3>12-01 补画 · 人脈 0 人（新用户，没有筛选）</h3>
+    <ol>
+      <li>入口：注册后第一次点左导航「人脈」，或删光所有人之后。条件：名单读完为 0 人、没有搜索和筛选（有条件却 0 人 = 另一块「該当なし」，见 network-detail）。</li>
+      <li>问题（产品现状）：名单卡只剩表头没有行，下面还挂着「まだ 0 人です…」；「いま連絡すると良い人」是空卡；人脈分析里構造是空的、インサイト 模糊锁「10 人で解放」。</li>
+      <li>对标 Attio / HubSpot / Folk 的空联系人页：列表处一句「还没有人」，下一步就是已有的导入 / 添加入口；依赖数据算出来的卡（推荐联系谁、分析图）在有数据之前不画，只留「还差多少」。</li>
+      <li>页头：主数字 0 人；「↑ 0 今月」和今月追加的头像不画（没有可说的）。页签照常（すべて 0 / 目標に関係 0 / 要フォロー 0，位置不跳）；右侧 搜索 · 出どころ · 絞り込み 不画（没有可搜可筛的）。</li>
+      <li>左列：名单卡 = 一句「まだ誰もいません」（不画表头、不画「まだ 0 人です」那行和第二个「名刺をスキャン」按钮）；紧接着就是页面已有的加人一排（名刺をスキャン / 交流を記録 / 交換用 QR / 招待コード），这就是下一步，同屏不重复放按钮。「いま連絡すると良い人」不画（第一个要跟进的人出现时再出现）。</li>
+      <li>右列：人脈分析卡只留「还差多少」——「登録した人 0 / 10」+ 一句「あと 10 人で人脈分析が始まります」（与手机现有文案同一句）；有 プラン 时下面照常列「プランとのギャップ」（0 / 7 等，来自计划，0 人时也是真实的：告诉你该加什么人）；没有 プラン 时这一段不画。構造 / 関係の濃さ / インサイト 模糊锁 都不画；「すべて見る ›」不画（分析页同样没有内容）。</li>
+    </ol>
+  </div>
+  <div style="height:16px"></div>
+  <div class="lab n">人脈 · 0 人（新用户）· 浅色</div>
+  <div class="m3 norail refined f1" id="nL0" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab n">人脈 · 0 人（新用户）· 深色（B+）</div>
+  <div class="m3 norail refined dkB dkB2 f1" id="nD0" data-theme="dark"></div>
 </div>
 <script>
 {
@@ -147,6 +166,46 @@ const render = (many) => { document.getElementById('nL').innerHTML = build(many)
 render(false);
 document.getElementById('nNP').innerHTML = build(true, true); document.getElementById('nNPD').innerHTML = build(true, true);
 document.querySelectorAll('[data-ctl="many"] button').forEach(b => b.onclick = () => { render(!!b.dataset.v); b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+}
+</script>
+<script>
+/* 12-01 补画 · 人脈 0 人（新用户，没有筛选）：只追加在末尾 */
+{
+const I = (n) => ic(n);
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈', 1], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+const zero = () => side + `
+<section class="main3" style="--rcol:400px">
+  <div class="phd">
+    <div class="r1"><h2>人脈</h2><span class="sp"></span></div>
+    <div class="r2"><div class="hm"><b class="num">0</b><span class="u">人</span></div></div>
+  </div>
+  <div class="ptabs"><span class="seg3"><span class="on">すべて <i>0</i></span><span>目標に関係 <i>0</i></span><span>要フォロー <i>0</i></span></span><span class="sp"></span></div>
+  <div class="grid em0">
+    <div class="col">
+      <div class="card listcard"><div class="em0-none">${I('users')}<b>まだ誰もいません</b></div></div>
+      <div class="card addrow">
+        <div class="ad"><span class="ai">${I('scan')}</span><div class="m"><b>名刺をスキャン</b><span>撮るだけで連絡先に</span></div></div>
+        <div class="ad"><span class="ai">${I('pen')}</span><div class="m"><b>交流を記録</b><span>会った・話したをひとことで</span></div></div>
+        <div class="ad"><span class="ai">${I('link')}</span><div class="m"><b>交換用 QR</b><span>読んでもらうと交換完了</span></div></div>
+        <div class="ad"><span class="ai">${I('user')}</span><div class="m"><b>招待コード</b><span class="num">K7Q-29M</span></div><span class="btn3 xs">コピー</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card anl">
+        <div class="ch"><b>人脈分析</b><span class="sp"></span></div>
+        <div class="sec">
+          <div class="gp"><span>登録した人</span><i><b style="width:0%"></b></i><em>0 / 10</em></div>
+          <p class="rd">あと 10 人で人脈分析が始まります</p>
+        </div>
+        <div class="sec"><span class="k">プランとのギャップ · Step 3 投資家リスト</span>
+          ${[['VC・投資家', 0, 7], ['事業会社の購買担当', 0, 3], ['紹介者', 0, 2]].map(([l, h, n]) => `<div class="gp"><span>${l}</span><i><b style="width:${Math.min(100, h / n * 100)}%"></b></i><em>${h} / ${n}</em></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+document.getElementById('nL0').innerHTML = zero();
+document.getElementById('nD0').innerHTML = zero();
 }
 </script>
 </body>
