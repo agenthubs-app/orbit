@@ -11,6 +11,7 @@
 <script src="../../kit/ns.js?v=21"></script>
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
+<link rel="stylesheet" href="../../kit/ns-ext-iorbit.css?v=1">
 </head>
 <body>
 <div class="doc">
@@ -38,6 +39,24 @@
   <div style="height:18px"></div>
   <div class="lab n">iOrbit · 深色（B+）</div>
   <div class="m3 norail refined dkB dkB2 f1" id="oD" data-theme="dark"></div>
+  <div style="height:28px"></div>
+  <div class="box">
+    <h3>12-01 补画 · 新用户（还没有会话）· 取代上面切换里的「新用户」</h3>
+    <ol>
+      <li>入口：注册后第一次点左导航「iOrbit」，或会话全部删除后。条件：会话列表读完且为 0 条、没有在搜索。</li>
+      <li>问题：上面「新用户」只是把「新しい会話」原样搬过来——问候和输入框被垂直居中在 700 高的白卡中间，右列是一张同样高的空卡。</li>
+      <li>对标 Claude.ai / ChatGPT 新对话页：问候 + 输入框 + 建议放在内容区顶部（视线落点），卡片按内容定高；没有历史时不画大块空列表。</li>
+      <li>主卡只留三样：问候（带名字）→ 输入框 → 4 个建议 chip（产品现有那 4 句，点了直接发问）。删掉：问候下的介绍句（AI 腔）、「下書きまで」说明句（防御性说明，规则 6.x-20）、「iOrbit ができること」四格（和 4 个建议说的是同一件事）。</li>
+      <li>页头：主数字 0 回 + 今月あと 100 回；「最新：まだ会話はありません」删掉（没有可说的上下文）。页签行只留「新しい会話」+ ⌘K 提示；「＋ 新しい会話」按钮不画（你已经在新会话里，同屏不放第二个开始入口）。</li>
+      <li>右列：「会話」卡缩成标题 + 一行「まだありません」（保留标题 = 第一条会话出现时版面不跳）；下面放「iOrbit が使う情報」（与 設定 › iOrbit が使う情報 同一来源：現在の目標 / 求めていること，「設定 ›」去那里改）。对标 Claude Projects / ChatGPT Projects 空项目页右侧显示「这里会用到的资料」。覚えていること 0 件时不画这一行。</li>
+    </ol>
+  </div>
+  <div style="height:16px"></div>
+  <div class="lab n">iOrbit · 新用户（还没有会话）· 浅色</div>
+  <div class="m3 norail refined f1" id="oL0" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab n">iOrbit · 新用户（还没有会话）· 深色</div>
+  <div class="m3 norail refined dkB dkB2 f1" id="oD0" data-theme="dark"></div>
 </div>
 <script>
 {
@@ -114,6 +133,38 @@ const build = (mode) => {
 const render = (mode) => { document.getElementById('oL').innerHTML = build(mode); document.getElementById('oD').innerHTML = build(mode); };
 render('chat');
 document.querySelectorAll('[data-ctl="mode"] button').forEach(b => b.onclick = () => { render(b.dataset.v); b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+}
+</script>
+<script>
+/* 12-01 补画 · 新用户（还没有会话）：画板 3 / 4（板序号 2 / 3），只追加在末尾 */
+{
+const I = (n) => ic(n);
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit', 1], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+const SUG = [['users', '今、誰に連絡すべき？'], ['ticket', '参加する価値があるイベントは？'], ['task', '関係の次の行動を整理して'], ['flag', '新しいプランを考えたい']];
+const fresh0 = () => side + `
+<section class="main3" style="--rcol:340px">
+  <div class="phd">
+    <div class="r1"><h2>iOrbit</h2><span class="sp"></span></div>
+    <div class="r2"><div class="hm"><b class="num">0</b><span class="u">回 今月</span><span class="pill flat">今月あと 100 回</span></div></div>
+  </div>
+  <div class="ptabs"><div class="cvt"><b>新しい会話</b></div><span class="sp"></span><div class="tb"><span class="kbh"><kbd>⌘K</kbd>どこからでも</span></div></div>
+  <div class="grid io0">
+    <div class="col"><div class="card io home">
+      <div class="hello"><h3>佐藤さん、何をお手伝いしましょう？</h3></div>
+      <div class="cbot top"><div class="cmpz"><span class="ib3 xs" title="コンテキストを追加">${I('plus')}</span><div class="ta">質問・依頼を入力</div><span class="ib3 xs" title="音声で入力">${I('mic')}</span><span class="btn3 p">${I('send')}質問する</span></div></div>
+      <div class="sugs">${SUG.map(([i, t]) => `<span class="sug">${I(i)}${t}</span>`).join('')}</div>
+    </div></div>
+    <div class="col">
+      <div class="card listcard conv"><div class="ch"><b>会話</b></div><p class="io0-empty">まだありません</p></div>
+      <div class="card"><div class="ch"><b>iOrbit が使う情報</b><span class="sp"></span><a>設定${I('right')}</a></div>
+        <div class="kv2"><div class="l"><span>現在の目標</span></div><div class="v">資金調達 · 製造業の販路</div></div>
+        <div class="kv2"><div class="l"><span>求めていること</span></div><div class="v">投資家 · 見込み顧客</div></div>
+      </div>
+    </div>
+  </div>
+</section>`;
+document.getElementById('oL0').innerHTML = fresh0();
+document.getElementById('oD0').innerHTML = fresh0();
 }
 </script>
 </body>
