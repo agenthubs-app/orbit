@@ -1,0 +1,56 @@
+{
+  "_note": "G2d mobile avatar menu. Boards #78/79, exact meMenu DOM. Mounting awaits a headerless NsSheet option and the existing home editor entry; do not claim acceptance until both are connected.",
+  "defaults": {
+    "app-origin": "http://localhost:3043",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "lang": "ja",
+    "wait-for": ".ns-root[data-ns-shell-ready]",
+    "steps": [
+      {
+        "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+      },
+      {
+        "reload": true
+      },
+      {
+        "waitFor": ".ns-root[data-ns-shell-ready]"
+      },
+      {
+        "click": ".ns-root .mw-shell a[href='/app/profile']"
+      },
+      {
+        "waitFor": ".ns-root .mw-sheet:has(.mw-mi)"
+      }
+    ]
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/global/**",
+    "repos/orbits/app/(app)/app/orbit-ns/NsShell.tsx",
+    "repos/orbits/shared/mock/ns-design/global-memenu.ts"
+  ],
+  "views": [
+    {
+      "id": "W-NS-GL-MEMENU-ML",
+      "app": "/app/home?nsg=memenu",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 78,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "Mobile avatar menu · light"
+    },
+    {
+      "id": "W-NS-GL-MEMENU-MD",
+      "app": "/app/home?nsg=memenu",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 79,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "Mobile avatar menu · dark"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import { useOrbitLanguage } from "../../orbit-language-context";
 import { accountCopy } from "../copy/account";
 import { pickCopy } from "../copy/types";
 import { signOutAndForget } from "../../orbit-sign-out";
+import { returnFromProfile } from "../../orbit-ns/global/memenu-navigation";
 import { ShellPage } from "../shell/slots";
 import { Avatar, Bone, Icon, Orbit2026Scope, ToastProvider, type IconName } from "../ui";
 import s from "./AccountLayout.module.css";
@@ -68,6 +69,9 @@ export function AccountLayout({ active, title, subtitle, phoneSubtitle, children
   const { language } = useOrbitLanguage();
   const t = (key: keyof typeof accountCopy) => pickCopy(accountCopy[key], language);
   const home = active === "home";
+  const profileBack = active === "profile" && !back
+    ? () => returnFromProfile({ back: () => window.history.back(), replace: href => window.location.replace(href) }, window.history.length)
+    : undefined;
   // Read the context directly: outside a SessionProvider (tests, static renders) there is simply no account card.
   const account = useContext(SessionContext)?.data?.user;
   const tierLabel = account?.tier === "pro" ? "Pro" : "Free";
@@ -76,7 +80,7 @@ export function AccountLayout({ active, title, subtitle, phoneSubtitle, children
       <ToastProvider>
         {/* 2026-11-23 手机顶栏：外壳画「‹ · 分区标题」（设置首页是「设置」，返回首页）；页面自己的手机顶栏和正文里的同名大标题不再画。 */}
         {shell ? <ShellPage title={t("settings")} rightRail={railPending ? undefined : rightRail ?? false} phoneFold phoneBare
-          phoneTitle={home ? t("settings") : back ? back.label : title ?? ""} phoneBack={home ? "/app/home" : back?.href ?? "/app/settings"}
+          phoneTitle={home ? t("settings") : back ? back.label : title ?? ""} phoneBack={home ? "/app/home" : profileBack ?? back?.href ?? "/app/settings"}
           {...(phoneSubtitle ? { phoneSubtitle } : {})} /> : null}
         <div className={s.grid} data-account-section={active}>
           {/* b12 W-R18a-20 (390): kit .topbar「‹ 設定」, the account card, then one .sgroup card of rows. */}
@@ -97,7 +101,7 @@ export function AccountLayout({ active, title, subtitle, phoneSubtitle, children
           </nav>
           <main className={s.content}>
             {/* b12 W-R18a-2x (390): a detail page is full screen with the kit .topbar — back + centred title. */}
-            <div className={s.phoneTopbar}><Link className={`btn ${s.phoneBack}`} href={back?.href ?? "/app/settings"} aria-label={back?.label ?? t("backToSettings")}><Icon name="left" size={20} /></Link><b>{back ? back.label : title}</b><span /></div>
+            <div className={s.phoneTopbar}><Link className={`btn ${s.phoneBack}`} href={profileBack ? "/app/home" : back?.href ?? "/app/settings"} aria-label={back?.label ?? t("backToSettings")} onClick={profileBack ? event => { event.preventDefault(); profileBack(); } : undefined}><Icon name="left" size={20} /></Link><b>{back ? back.label : title}</b><span /></div>
             {back ? <Link prefetch className={s.sectionBack} href={back.href}><Icon name="left" size={16} />{back.label}</Link> : null}
             {title ? <div className={`${s.heading} ${largeTitle ? s.largeTitle : ""} ${phoneSubtitle ? s.headingPhoneShell : ""}`}><h1>{title}</h1>{subtitle ? <p>{subtitle}</p> : null}</div>
               : <div className={s.heading} aria-hidden><span className={s.headingBone}><Bone width={96} height={20} /></span><span className={s.subheadingBone}><Bone width={260} height={13} /></span></div>}
