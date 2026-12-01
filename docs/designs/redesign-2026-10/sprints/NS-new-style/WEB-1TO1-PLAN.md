@@ -274,6 +274,9 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 | G2 ⌘K 1–8 · iOrbit 二级 · 受信箱 二级 · 全局状态 · ホーム編集 | 全局（⌘K / 手机整页搜索）、/app/agent、/app/inbox、/app/home | `search` 等（G2 开工时补） | `orbit-ns/global/*` | `CommandPalette` 的搜索接口、iOrbit 会話接口、通知接口、home 布局接口 |
 - **缺 / 决定 / 门禁 / 走查**：各分区做完时在本节补。
 
+- **G2d 手机菜单挂载完成（2026-12-01，授权续跑）**：头像改为打开既有底部面板，内容为自己一行 → プロフィール、ホームを編集、設定、分隔线下 ログアウト；沿用 session 与 `signOutAndForget`。`NsSheet` 只增加默认关闭的无标题、scope、焦点管理能力；其它调用方默认 DOM 不变。首页编辑入口在获准的 `NsMeMenu*` 内复用既有布局模型 / `useHomeLayout` / 拖拽与版本冲突处理，没有改首页、API 或共享契约。关闭（遮罩 / Escape / 编辑完成）回到头像。
+- **G2d 门禁 / 验证范围**：三套分别经 gate-lock、`:3043`、`--only`、workers=1：菜单 **2/2**（#78/79，raw **0–0.0002**）、home **10/10**、pilot **4/4**；合计 **16/16，raw 0–0.0034，超阈 / 归因 0**。证据 `/Users/li/orbit-sprint-evidence/new-style/settings/G2d/finish/`。相关单测 **9/9**、浏览器交互 **9/9**、定向 tsc **0 诊断**；通用测试沿用协调者结果，未重跑。浏览器布局 / 退出写请求全部拦截，未写真实业务数据；首页编辑画板和跨端业务不是本批像素验收范围。GitNexus Web 符号 UNKNOWN 已补查调用点；完整 all 检测包含并行改动且为 HIGH，无 partial / truncated，不称本批影响全清。仅提交本批改动（共享浮层文件只取 NsSheet 段，共享计划只取本批追加）；无 App / CSS / kit / 比较规则改动，未推送，未停或重启共用 :3043。本批无剩余项。
+
 **G2a 画板 → 路由 → 组件 → 数据（2026-12-01，开工盘点）**
 
 | 画板 | 路由 / 入口 | 组件 | 数据来源 |
@@ -473,6 +476,8 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 门禁：`scripts/visual/views/web-NS-avatar-picker.json` 2/2 PASS（整页模式 clip；电脑 raw 0.0085、手机 0.0135，名字一带归因 [data]，`attribution-NS-avatar-picker.json`；设计侧 design-remove `.up` = 第一期不做的上传行）；设计稿无深色，深色只截图留档。回归 web-NS-pilot 4/4、web-NS-home 10/10。证据 `~/orbit-sprint-evidence/new-style/avatar-picker/`。
 
 ## 9. 进度
+
+- 2026-12-01：NSW4-G · G2d 手机头像菜单挂载完成；菜单 **2/2**、home **10/10**、pilot **4/4**，合计 **16/16，raw 0–0.0034，归因 0**；单测9/9、浏览器9/9、定向tsc0，通用测试未重跑，:3043保持运行；证据 `/Users/li/orbit-sprint-evidence/new-style/settings/G2d/finish/`，详见 §10。
 
 - 2026-12-01：NSW4-H · H6 公開ページ六态电脑 / 手机浅深最终 **24/24、raw 全 0、超阈 / 归因 0**；定向复验仅两个弹层 8 张及单张，H6 单测4/4、定向tsc0，通用131/131沿用协调者且未重跑；共享弹层插槽 / 封面 / 历史分页缺项和真实业务未验边界见 §10。共用 :3043 未动，仅提交 H6，不推送，证据 `/Users/li/orbit-sprint-evidence/new-style/host/H6/resume-3/verified-summary.json`。
 

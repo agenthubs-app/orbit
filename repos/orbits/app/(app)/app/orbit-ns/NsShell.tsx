@@ -19,6 +19,7 @@ import { I, NsRoot, useNsText, type NsText } from "./ns-ui";
 import { useNsCommandPalette } from "./global/NsCommandPalette";
 import { useNsMatchFieldsFixture } from "./global/matchfields-fixture";
 import { useNsGlobalFrames } from "./global/ns-global-frames";
+import { useNsMeMenu } from "./global/NsMeMenu";
 import { nsUsesNewPalette, useNsPages } from "./ns-pages-context";
 import { useNsLayers, type NsLayers } from "./overlays/ns-overlay";
 
@@ -50,9 +51,10 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
   // ⌘K：search 键开着才用新面板（G2a）；没开时与生产一致，仍是旧 CommandPalette。
   const newPalette = nsUsesNewPalette(useNsPages());
   const global = useNsCommandPalette(newPalette && palette, () => setPalette(false), newPalette);
+  const meMenu = useNsMeMenu(newPalette);
   const matchFixture = useNsMatchFieldsFixture(newPalette);
   const shared = useNsLayers();
-  const page = global.mobilePage ?? layers?.mobilePage ?? shared?.mobilePage ?? null;
+  const page = global.mobilePage ?? meMenu.mobilePage ?? layers?.mobilePage ?? shared?.mobilePage ?? null;
   const scrollBack = useRef<number | null>(null);
   const hasPage = Boolean(page);
   useEffect(() => {
@@ -85,7 +87,7 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
       <span className="sp" />
       <a className="ib3" role="button" tabIndex={0} aria-label={t({ ja: "検索", zh: "搜索", en: "Search" })} onClick={() => setPalette(true)}><I n="search" /></a>
       <Link className={`ib3${active === "inbox" ? " on" : ""}`} href="/app/inbox" aria-current={active === "inbox" ? "page" : undefined} aria-label={t({ ja: "受信箱", zh: "收件箱", en: "Inbox" })}><I n="inbox" />{dot ? <span className="dot" /> : null}</Link>
-      <Av cls="avM xs self" t={initials(me) || "·"} seed={user?.id ? `user:${user.id}` : null} href="/app/profile" />
+      <span role="button" tabIndex={0} data-ns-me-trigger aria-label={meMenu.title} aria-haspopup="dialog" aria-expanded={meMenu.open} onClick={event => meMenu.show(event.currentTarget)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); meMenu.show(event.currentTarget); } }}><Av cls="avM xs self" t={initials(me) || "·"} seed={user?.id ? `user:${user.id}` : null} /></span>
     </div>
   );
   const tab = (
@@ -99,10 +101,10 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
     <>
       <NsRoot
         desktop={<>{desktopTop}{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{matchFixture.desktop ?? global.fixtureDesktop ?? main}{layers?.desktop}{shared?.desktop}{global.desktop}</section></>}
-        mobile={matchFixture.mobile ?? (page ? <><div className="mw-v">{page.body}</div>{page.bar}{layers?.mobileOverlay}{shared?.mobileOverlay}</>
-          : mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</> : <><div className="mw-v">{mobileTop ? shellTop : null}{mobile}</div>{tab}{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</>)}
+        mobile={matchFixture.mobile ?? (meMenu.fixtureMobile ? <>{meMenu.fixtureMobile}{meMenu.overlay}</> : page ? <><div className="mw-v">{page.body}</div>{page.bar}{layers?.mobileOverlay}{shared?.mobileOverlay}</>
+          : mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</> : <><div className="mw-v">{mobileTop ? shellTop : null}{mobile}</div>{tab}{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}{meMenu.overlay}</>)}
         frameClass={frameClass}
-        rootClass={[page ? [rootClass, "ns-x-network ns-x-mwn2"].filter(Boolean).join(" ") : rootClass, global.rootClass, matchFixture.desktop ? "ns-x-global ns-x-mwg" : ""].filter(Boolean).join(" ")}
+        rootClass={[page ? [rootClass, "ns-x-network ns-x-mwn2"].filter(Boolean).join(" ") : rootClass, global.rootClass, matchFixture.desktop ? "ns-x-global ns-x-mwg" : "", meMenu.open || meMenu.mobilePage ? "ns-x-mwg" : ""].filter(Boolean).join(" ")}
       />
       {newPalette ? null : <Orbit2026Scope language={language}><CommandPalette open={palette} onClose={() => setPalette(false)} /></Orbit2026Scope>}
     </>

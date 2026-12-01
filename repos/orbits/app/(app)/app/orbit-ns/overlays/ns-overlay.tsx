@@ -116,15 +116,35 @@ export function NsDrawer({ title, sub, children, foot, onClose, busy = false, wi
 }
 
 /** 手机 SHEET(title, sub, body, btns, note)：遮罩 + 底部面板；脚 = 说明一句 + 撑满的按钮。 */
-export function NsSheet({ title, sub, children, btns, note, onClose, busy = false }: { title: string; sub?: string; children: ReactNode; btns?: ReactNode; note?: ReactNode; onClose: () => void; busy?: boolean }) {
+export function NsSheet({ title, sub, children, btns, note, onClose, busy = false, hideHeader = false, scope = "ns-x-mwn2", manageFocus = false }: { title: string; sub?: string; children: ReactNode; btns?: ReactNode; note?: ReactNode; onClose: () => void; busy?: boolean; hideHeader?: boolean; scope?: string; manageFocus?: boolean }) {
   const t = useNsText();
   useEscape(true, onClose, busy);
+  const sheet = useRef<HTMLDivElement>(null);
+  // Opt-in for headerless sheets: focus stays inside the dialog and returns to its trigger.
+  useLayoutEffect(() => {
+    if (!manageFocus) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const element = sheet.current;
+    const controls = () => Array.from(element?.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]') ?? []).filter(el => el.getClientRects().length && el.getAttribute("aria-disabled") !== "true");
+    controls()[0]?.focus({ preventScroll: true });
+    const key = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const items = controls();
+      if (!items.length) { event.preventDefault(); return; }
+      const first = items[0]!, last = items[items.length - 1]!;
+      if (!element?.contains(document.activeElement) || (event.shiftKey ? document.activeElement === first : document.activeElement === last)) {
+        event.preventDefault(); (event.shiftKey ? last : first).focus();
+      }
+    };
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("keydown", key); if (previous?.isConnected) previous.focus({ preventScroll: true }); };
+  }, [manageFocus]);
   return (
     <>
       <div className="mw-ovl" onClick={() => !busy && onClose()} />
-      <div className="mw-sheet ns-x-mwn2" role="dialog" aria-modal="true" aria-label={title}>
+      <div ref={sheet} className={`mw-sheet ${scope}`} role="dialog" aria-modal="true" aria-label={title}>
         <span className="gr" />
-        <div className="sh">{sub ? <div className="t"><b>{title}</b><span>{sub}</span></div> : <b>{title}</b>}<span className="sp" /><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>
+        {hideHeader ? null : <div className="sh">{sub ? <div className="t"><b>{title}</b><span>{sub}</span></div> : <b>{title}</b>}<span className="sp" /><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>}
         {children}
         {btns ? <>{note ? <div className="mw-note"><span>{note}</span></div> : null}<div className="mw-btns w" style={{ marginTop: 4 }}>{btns}</div></> : null}
       </div>

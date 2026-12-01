@@ -1,5 +1,5 @@
 {
-  "_note": "G2d mobile avatar menu. Boards #78/79, exact meMenu DOM. Mounting awaits a headerless NsSheet option and the existing home editor entry; do not claim acceptance until both are connected.",
+  "_note": "G2d mobile avatar menu. Boards #78/79, exact meMenu DOM. Mounted through NsShell; headerless NsSheet retains the existing default for other callers.",
   "defaults": {
     "app-origin": "http://localhost:3043",
     "login": "qa@orbit.test",
@@ -17,7 +17,7 @@
         "waitFor": ".ns-root[data-ns-shell-ready]"
       },
       {
-        "click": ".ns-root .mw-shell a[href='/app/profile']"
+        "click": ".ns-root .mw-shell [data-ns-me-trigger]"
       },
       {
         "waitFor": ".ns-root .mw-sheet:has(.mw-mi)"
