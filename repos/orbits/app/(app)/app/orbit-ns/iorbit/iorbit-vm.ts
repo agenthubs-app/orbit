@@ -84,6 +84,8 @@ export type NsConvGroupKey = "pinned" | "today" | "week" | "older";
 export interface NsConvGroup { key: NsConvGroupKey; rows: NsConvRow[] }
 
 export interface NsIOrbitVM {
+  /** 新用户信息卡：設定 › iOrbit が使う情報 的目标 / 求助；读取失败或未读到时不画。 */
+  information?: { goal: string | null; asks: string[] } | null;
   /** 本月对话次数 / 剩余（/api/account/usage 的 agent_chat）；读不到 = 不画。 */
   usage: { used: number; left: number; pct: number } | null;
   /** 页头「最新」：最近一次会话的标题 + 时间；null = まだ会話はありません。 */

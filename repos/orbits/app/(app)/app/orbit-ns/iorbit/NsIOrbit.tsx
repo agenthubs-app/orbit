@@ -7,6 +7,7 @@ import type { NsIOrbitFixtureVariant } from "../../../../../shared/mock/ns-desig
 import { useNsIOrbitLive } from "./iorbit-live";
 import type { NsIOrbitVM } from "./iorbit-vm";
 import { NsIOrbitView, type NsIOrbitActions } from "./NsIOrbitScreen";
+import { useNsIOrbitInformation } from "./iorbit-empty-live";
 
 /** fixture = 演示数据的画板名（数据里带回调，只能在客户端组装；只在示例分支动态加载，生产包里没有示例数据）。 */
 export function NsIOrbit({ fixture, accountName = null, agentV1 = false, initialHistoryOpen = false }: { fixture?: NsIOrbitFixtureVariant; accountName?: string | null; agentV1?: boolean; initialHistoryOpen?: boolean }) {
@@ -16,7 +17,8 @@ export function NsIOrbit({ fixture, accountName = null, agentV1 = false, initial
 
 function NsIOrbitLive(props: { accountName: string | null; agentV1: boolean; initialHistoryOpen: boolean }) {
   const { vm, act } = useNsIOrbitLive(props);
-  return <NsIOrbitView vm={vm} act={act} />;
+  const information = useNsIOrbitInformation(vm.noConversations && !vm.inChat);
+  return <NsIOrbitView vm={{ ...vm, information }} act={act} />;
 }
 
 /** 示例数据按需加载（`import()`），加载完才画。 */

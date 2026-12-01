@@ -6,6 +6,8 @@
 //   手机 docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html 的 ioChat / ioHome(fresh) / ioList
 // 数据与读写见 iorbit-live.tsx（沿用旧 iOrbit 的会话、发送、停止、实时通道、确认卡接口）。样式全部来自 orbit-ns/kit（不在这里写样式）。
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
+import "../kit/ns-ext-iorbit.css";
 
 import { Orbit2026Scope } from "../../orbit-2026/ui";
 import { useOrbitLanguage } from "../../orbit-language-context";
@@ -71,6 +73,12 @@ export const IO_TX = {
   undo: { ja: "元に戻す", zh: "撤销", en: "Undo" },
   pageContext: { ja: "このページを文脈に含める", zh: "将此页面加入上下文", en: "Include this page as context" },
   back: { ja: "iOrbit", zh: "iOrbit", en: "iOrbit" },
+  noneYet: { ja: "まだありません", zh: "暂无", en: "None yet" },
+  information: { ja: "iOrbit が使う情報", zh: "iOrbit 使用的信息", en: "Information iOrbit uses" },
+  settings: { ja: "設定", zh: "设置", en: "Settings" },
+  currentGoal: { ja: "現在の目標", zh: "当前目标", en: "Current goal" },
+  lookingFor: { ja: "求めていること", zh: "在寻找", en: "Looking for" },
+  monthSummary: { ja: "今月 {used} 回 · あと {left} 回", zh: "本月 {used} 次 · 还剩 {left} 次", en: "{used} this month · {left} left" },
 } satisfies Record<string, NsText>;
 
 const GROUP_TX: Record<string, NsText> = {
@@ -357,6 +365,20 @@ function ConvCard({ vm, act, t, searchRef }: { vm: NsIOrbitVM; act: NsIOrbitActi
   );
 }
 
+/** 12-01 new-user board: read-only projection of the settings sources. */
+function InformationCard({ information, mobile = false, t }: { information: NsIOrbitVM["information"]; mobile?: boolean; t: T }) {
+  if (!information) return null;
+  const rows = [
+    { key: "goal", label: IO_TX.currentGoal, value: information.goal },
+    { key: "asks", label: IO_TX.lookingFor, value: information.asks.join(" · ") },
+  ];
+  return <div className="card"><div className="ch"><b>{t(IO_TX.information)}</b><span className="sp" /><Link prefetch href="/app/settings/iorbit">{t(IO_TX.settings)}<I n="right" /></Link></div>
+    {rows.filter(row => row.value).map(row => <div key={row.key} className={mobile ? "mw-kv" : "kv2"}>
+      {mobile ? <span className="l">{t(row.label)}</span> : <div className="l"><span>{t(row.label)}</span></div>}<div className="v">{row.value}</div>
+    </div>)}
+  </div>;
+}
+
 /* ── 手机 ──────────────────────────────────────────────────────────── */
 
 /** hl=false：新会话页「会話」卡里的摘要行不标当前会话（手机稿 ioHome 的 convRows(…, false)）。 */
@@ -467,6 +489,7 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
   ) : null;
   const composerD = (ph: NsText) => <>{c.chips}<Composer c={c} t={t} placeholder={ph} /><div className="note2"><I n="lock" />{t(IO_TX.privacy)}</div>{context}</>;
   const usage = vm.usage;
+  const fresh = vm.noConversations && !vm.inChat;
   const landing = searchEnabled && !vm.inChat ? act.searchLanding : null;
   const landingProps = landing ? { vm, act, context: landing.context, query: landing.query, text: IO_TX, suggestions: IO_SUGGESTIONS, capabilities: CAN,
     conversations: <ConvCard vm={vm} act={act} t={t} searchRef={searchRef} /> } : null;
@@ -475,17 +498,17 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
     <div className="phd">
       <div className="r1"><h2>iOrbit</h2><span className="sp" /></div>
       <div className="r2">{usage ? <div className="hm"><b className="num">{usage.used}</b><span className="u">{t(IO_TX.timesMonth)}</span><span className="pill flat">{t(IO_TX.leftMonth, { n: usage.left })}</span></div> : null}
-        <div className="ctx"><span className="lb">{t(IO_TX.latest)}</span><span>{vm.latest ? t(IO_TX.latestLine, { stamp: vm.latest.stamp, title: vm.latest.title }) : t(IO_TX.noConv)}</span></div></div>
+        {fresh ? null : <div className="ctx"><span className="lb">{t(IO_TX.latest)}</span><span>{vm.latest ? t(IO_TX.latestLine, { stamp: vm.latest.stamp, title: vm.latest.title }) : t(IO_TX.noConv)}</span></div>}</div>
     </div>
   );
-  const cvt = vm.inChat && vm.chat ? <div className="cvt"><b>{vm.chat.title}</b>{vm.chat.sub ? <span>{t(vm.chat.sub)}</span> : null}</div> : <div className="cvt"><b>{t(IO_TX.newChat)}</b><span>{t(IO_TX.subtitle)}</span></div>;
+  const cvt = vm.inChat && vm.chat ? <div className="cvt"><b>{vm.chat.title}</b>{vm.chat.sub ? <span>{t(vm.chat.sub)}</span> : null}</div> : <div className="cvt"><b>{t(IO_TX.newChat)}</b>{fresh ? null : <span>{t(IO_TX.subtitle)}</span>}</div>;
   const greet = vm.name ? t(IO_TX.greetName, { name: vm.name }) : t(IO_TX.greet);
   const homeMain = (
     <div className="card io home">
-      <div className="hello"><h3>{greet}</h3><p>{t(IO_TX.intro)}</p></div>
-      <div className="cbot top">{composerD(IO_TX.placeholder)}</div>
+      <div className="hello"><h3>{greet}</h3>{fresh ? null : <p>{t(IO_TX.intro)}</p>}</div>
+      <div className="cbot top">{fresh ? <>{c.chips}<Composer c={c} t={t} placeholder={IO_TX.placeholder} /></> : composerD(IO_TX.placeholder)}</div>
       <div className="sugs">{IO_SUGGESTIONS.map((s) => <span key={s.icon} className="sug" {...go(() => act.suggest(t(s.q)), c.disabled)}><I n={s.icon} />{t(s.label)}</span>)}</div>
-      <div className="can"><div className="cl">{t(IO_TX.can)}</div><div className="cg">{CAN.map(([icon, label, detail]) => <div key={icon} className="ci"><span className="nic s"><I n={icon} /></span><div><b>{t(label)}</b><span>{t(detail)}</span></div></div>)}</div></div>
+      {fresh ? null : <div className="can"><div className="cl">{t(IO_TX.can)}</div><div className="cg">{CAN.map(([icon, label, detail]) => <div key={icon} className="ci"><span className="nic s"><I n={icon} /></span><div><b>{t(label)}</b><span>{t(detail)}</span></div></div>)}</div></div>}
     </div>
   );
   const earlier = vm.earlier ? <div className="morex ns-earlier"><Btn b={vm.earlier} t={t} /></div> : null;
@@ -499,10 +522,10 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
 
   const desktop = <>
     {header}
-    <div className="ptabs">{cvt}<span className="sp" /><div className="tb"><span className="kbh"><kbd>{shortcut}</kbd>{t(IO_TX.anywhere)}</span><span className="btn3" {...go(act.newChat)}><I n="plus" />{t(IO_TX.newChat)}</span></div></div>
-    <div className="grid">
+    <div className="ptabs">{cvt}<span className="sp" /><div className="tb"><span className="kbh"><kbd>{shortcut}</kbd>{t(IO_TX.anywhere)}</span>{fresh ? null : <span className="btn3" {...go(act.newChat)}><I n="plus" />{t(IO_TX.newChat)}</span>}</div></div>
+    <div className={fresh ? "grid io0" : "grid"}>
       <div className="col">{vm.inChat ? chatMain : homeMain}</div>
-      <div className="col"><ConvCard vm={vm} act={act} t={t} searchRef={searchRef} /></div>
+      <div className="col">{fresh ? <><div className="card listcard conv"><div className="ch"><b>{t(IO_TX.conv)}</b></div><p className="io0-empty">{t(IO_TX.noneYet)}</p></div><InformationCard information={vm.information} t={t} /></> : <ConvCard vm={vm} act={act} t={t} searchRef={searchRef} />}</div>
     </div>
     {toast("")}
   </>;
@@ -516,25 +539,25 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
   const homeRows = recent.length ? recent : allRows.slice(0, 3);
   const mobileHome = <>
     <div className="mw-top"><h2>iOrbit</h2></div>
-    {nav}
-    {usage ? <div className="card mw-hero">
+    {fresh ? null : nav}
+    {fresh ? (usage ? <div className="mw-sub">{t(IO_TX.monthSummary, { used: usage.used, left: usage.left })}</div> : null) : usage ? <div className="card mw-hero">
       <span className="l"><I n="sparkle" />{t(IO_TX.monthChats)}</span>
       <div className="v"><b>{usage.used}<small>{t(IO_TX.timesU)}</small></b><span className="d"><span className="pill flat">{t(IO_TX.leftN, { n: usage.left })}</span></span></div>
       <span className="mw-pb w mw-meter lv1" style={{ ["--p" as string]: `${usage.pct}%` }}><i /></span>
     </div> : null}
     <div className="card mw-stack">
-      <div className="mw-hello"><b>{greet}</b><span>{t(IO_TX.intro)}</span></div>
+      <div className="mw-hello"><b>{greet}</b>{fresh ? null : <span>{t(IO_TX.intro)}</span>}</div>
       {c.chips}
       <Composer c={c} t={t} placeholder={IO_TX.placeholder} mobile />
-      {context}
+      {fresh ? null : context}
       <div>{IO_SUGGESTIONS.map((s) => <div key={s.icon} className="mw-q" {...go(() => act.suggest(t(s.q)), c.disabled)}><span className="qi"><I n={s.icon} /></span><span>{t(s.label)}</span><I n="right" /></div>)}</div>
     </div>
-    <div className="card"><div className="ch"><b>{t(IO_TX.can)}</b><span className="sp" /></div>
+    {fresh ? <InformationCard information={vm.information} mobile t={t} /> : <><div className="card"><div className="ch"><b>{t(IO_TX.can)}</b><span className="sp" /></div>
       <div className="mw-tiles c2">{CAN.map(([icon, label, detail]) => <div key={icon}><span className="ai"><I n={icon} /></span><b>{t(label)}</b><span>{t(detail)}</span></div>)}</div></div>
     <div className="card mw-list"><div className="ch"><b>{t(IO_TX.conv)}</b><span className="sp" />{vm.noConversations ? null : <a {...go(() => act.setMobileList(true))}>{t(IO_TX.all)}<I n="right" /></a>}</div>
       {vm.noConversations ? <div className="mw-empty"><span className="mw-ic"><I n="sparkle" /></span><b>{t(IO_TX.noConv)}</b><span>{t(IO_TX.noConvAbove)}</span></div>
         : homeRows.map(({ g, row }) => <MobileRow key={row.id} row={row} act={act} t={t} groupKey={g} onMenu={setSheetRow} hl={false} />)}
-    </div>
+    </div></>}
   </>;
   const mobileChat = <>
     <div className="mw-top"><h2>iOrbit</h2></div>
@@ -556,7 +579,7 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
   const mobile = act.mobileList ? mobileList : vm.inChat ? mobileChat : mobileHome;
   return (
     <>
-      <NsShell active="sparkle" rootClass={landingProps ? "ns-x-mwi ns-x-global ns-x-mwg" : "ns-x-mwi"} mainStyle={{ ["--rcol" as string]: "340px" }}
+      <NsShell active="sparkle" rootClass={landingProps ? "ns-x-mwi ns-x-global ns-x-mwg" : fresh ? "ns-x-mwi ns-x-iorbit" : "ns-x-mwi"} mainStyle={{ ["--rcol" as string]: "340px" }}
         main={landingProps ? <><NsSearchIOrbitLandingDesktop {...landingProps} />{act.context?.error ? context : null}{toast("")}</> : desktop}
         mobile={landingProps && !act.mobileList ? <NsSearchIOrbitLandingMobile {...landingProps} /> : mobile} mobileTop={!act.mobileList}
         mobileOverlay={<>{landingProps && !act.mobileList ? <><NsSearchIOrbitLandingDock {...landingProps} />{act.context?.error ? context : null}</> : dock}{sheet}{toast("mw-tst")}</>} />

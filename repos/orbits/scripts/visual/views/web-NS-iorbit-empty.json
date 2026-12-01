@@ -1,0 +1,73 @@
+{
+ "_note": "G2g · iOrbit 新用户（0 会话、不在搜索）· 0d47ac155 新稿 · 电脑/手机浅深四张。fixture=nsfx=fresh。",
+ "defaults": {
+  "app-origin": "http://localhost:3043",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "attribution": "scripts/visual/attribution-NS-iorbit-empty.json",
+  "steps": [
+   {
+    "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+   },
+   {
+    "reload": true
+   },
+   {
+    "waitFor": ".ns-root[data-ns-shell-ready]"
+   }
+  ],
+  "wait-for": ".ns-root[data-ns-shell-ready]"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/iorbit.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-IO-EMPTY-03L",
+   "app": "/app/agent?nsfx=fresh",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G2g · 新用户（0 会话） · 12-01 新稿"
+  },
+  {
+   "id": "W-NS-IO-EMPTY-03D",
+   "app": "/app/agent?nsfx=fresh",
+   "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 3,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G2g · 新用户（0 会话） · 12-01 新稿"
+  },
+  {
+   "id": "W-NS-IO-EMPTY-M10L",
+   "app": "/app/agent?nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 20,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G2g · 新用户（0 会话） · 12-01 新稿"
+  },
+  {
+   "id": "W-NS-IO-EMPTY-M10D",
+   "app": "/app/agent?nsfx=fresh",
+   "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 21,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G2g · 新用户（0 会话） · 12-01 新稿"
+  }
+ ]
+}
