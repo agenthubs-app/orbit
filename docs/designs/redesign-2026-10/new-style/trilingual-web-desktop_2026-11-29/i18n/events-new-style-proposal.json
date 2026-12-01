@@ -291,5 +291,13 @@
  "このイベントに行く価値があるか、あなたの目標と参加者の情報から確かめます。": {
   "zh": "根据你的目标和参加者信息，判断这场活动值不值得去。",
   "en": "Checks whether this event is worth it, based on your goal and who's attending."
+ },
+ "すべて": {
+  "zh": "全部",
+  "en": "All"
+ },
+ "場所": {
+  "zh": "地点",
+  "en": "Place"
  }
 }

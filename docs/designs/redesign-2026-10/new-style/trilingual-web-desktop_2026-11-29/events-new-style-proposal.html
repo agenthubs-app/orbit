@@ -25,7 +25,7 @@
     <h3>和现在比，改了什么</h3>
     <ol>
       <li><b>页头</b>：「イベント」+ 主数字「1 件 参加予定」+「参加 2 回」，上下文写下一场「12/6（土）日中創業交流会 Vol.5 · あと 7 日」；右上只有搜索（11-29 你定：「URL で評価」不在页头重复，入口只在右列卡片）。</li>
-      <li><b>页签</b>：探す / 参加イベント 3 / 評価，同色系分段，选中实心主色；右边是 探す 的筛选：これから · 開催済み（已定：默认これから、場所不限；開催済み = 过去 1 年）、場所、テーマ。</li>
+      <li><b>页签</b>：探す / 参加イベント 3 / 評価，同色系分段，选中实心主色；右边是 探す 的筛选：时期三选一 これから · 開催済み · すべて（12-01 用户定：时期直接摆在页面上一点就切，不藏进筛选；默认これから、場所不限；開催済み = 过去 1 年；对标 Luma / Peatix 的时期页签）、場所、テーマ（場所 未选时只写「場所」，和 テーマ 一样不带「：すべて」，免得和时期的「すべて」并排撞词，也让一行放得下）。</li>
       <li><b>活动卡</b>（3 列）：真实封面 + 日期方块 + 右上状态（参加予定 / 早割あと 2 日 / 終了）；标题两行、地点时间；下面一组「合う理由」的事实（あなたの業界 12 人 · 投資家 4 人 · 前回会った人 2 人），不显示分数；底部 参加人数 + 主催。已结束的封面降饱和。「これから」一行 3 张，下面一行 3 张「最近終わったイベント」，用一条分隔线隔开，右边「開催済みをすべて見る ›」。</li>
       <li><b>右列</b>：<b>参加予定</b>（日期方块 + 名前 + あと 7 日，下面准备清单：申し込み ✓ / 自己紹介 ✓ / 求めていること 未 / 当日の席は前日に）；<b>URL で評価</b>（一个粘贴框 + 一句说明）；<b>フォロー中の主催</b>（主办方 + 下一场是否公布）。</li>
     </ol>
@@ -61,7 +61,7 @@ const html = side + `
     <div class="r2"><div class="hm"><b class="num">1</b><span class="u">件 参加予定</span><span class="pill flat">参加 2 回</span></div>
       <div class="ctx"><span class="lb">次</span><span><b class="num" style="color:var(--ink)">12/6（土）</b> 日中創業交流会 Vol.5 · あと 7 日</span></div></div>
   </div>
-  <div class="ptabs"><span class="seg3"><span class="on">探す</span><span>参加イベント <i>3</i></span><span>評価</span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}イベント名・主催・場所で検索<kbd>/</kbd></span><span class="srcs"><span class="on">これから</span><span>開催済み</span><span>${I('pin')}場所：すべて</span></span><span class="fbtn">${I('sliders')}テーマ</span></div></div>
+  <div class="ptabs"><span class="seg3"><span class="on">探す</span><span>参加イベント <i>3</i></span><span>評価</span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}イベント名・主催・場所で検索<kbd>/</kbd></span><span class="srcs"><span class="on">これから</span><span>開催済み</span><span>すべて</span><span>${I('pin')}場所</span></span><span class="fbtn">${I('sliders')}テーマ</span></div></div>
   <div class="grid">
     <div class="col"><div class="evgrid">${EV.slice(0, 3).map(card).join('')}<div class="gdiv"><span>最近終わったイベント</span><a>開催済みをすべて見る${I('right')}</a></div>${EV.slice(3).map(card).join('')}</div></div>
     <div class="col">

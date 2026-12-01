@@ -74,7 +74,7 @@ const page = (fresh) => SB + `<div class="mw-v">
   <div class="mw-top"><h2>イベント</h2></div>
   ${fresh ? '' : GOING()}
   ${TOOL(0)}
-  <div class="mw-sec"><b>これから</b></div>
+  <div class="mw-tabs"><span class="seg3"><span class="on">これから</span><span>開催済み</span><span>すべて</span></span></div>
   ${(fresh ? upFresh : UP.slice(1)).map(card).join('')}
   <div class="card"><div class="ch"><b>URL で評価</b><span class="sp"></span></div>
     <div class="mw-stack"><div class="mw-inb"><span class="inp">${I('link')}<span>Peatix・connpass の URL を貼る</span></span><span class="btnP">評価</span></div>
@@ -93,7 +93,7 @@ const sheetPage = () => SB + `<div class="mw-v">
   ${GRP.map(([l, opts, on]) => `<div class="fld"><label>${l}</label><div class="mw-choice">${opts.map((o, k) => `<span class="mw-chip${on.includes(k) ? ' on' : ''}">${o}</span>`).join('')}</div></div>`).join('')}
   <div class="mw-btns w" style="margin-top:4px"><span class="btnS">クリア</span><span class="btnP">5件を表示</span></div></div>`;
 const BOARDS = [
-  ['イベント · 探す', '入口：底部「イベント」。11-30 用户定：顶部不放「参加予定 n 件」大数字和准备清单（报了名的人不会准备到一半），直接放「参加予定」区 = 报名了的活动卡本身（同一张活动卡，右上「参加予定」），区标题右侧「参加イベント ›」进全部参加记录；下面 = 搜索 +「絞り込み」→ これから（不重复参加予定那场）→ URL で評価 → フォロー中の主催（11-30 去掉「最近終わったイベント」：自己参加过的在「参加イベント ›」，所有开过的在 絞り込み「開催済み」）。活动卡的事实不带小图标，写成两行灰字', page(false)],
+  ['イベント · 探す', '入口：底部「イベント」。11-30 用户定：顶部不放「参加予定 n 件」大数字和准备清单（报了名的人不会准备到一半），直接放「参加予定」区 = 报名了的活动卡本身（同一张活动卡，右上「参加予定」），区标题右侧「参加イベント ›」进全部参加记录；下面 = 搜索 +「絞り込み」→ 时期页签 これから · 開催済み · すべて（12-01 用户定：时期直接摆在页面上一点就切，默认これから；今週 / 今月 / 来月 仍在 絞り込み 里；对标 Luma / Peatix）→ 活动卡（これから 时不重复参加予定那场）→ URL で評価 → フォロー中の主催（11-30 去掉「最近終わったイベント」：自己参加过的在「参加イベント ›」，所有开过的在时期页签「開催済み」）。活动卡的事实不带小图标，写成两行灰字', page(false)],
   ['イベント · 絞り込み（底部面板）', '入口：搜索框右侧「絞り込み」图标按钮（按下态）。电脑版页签行右侧的「これから · 開催済み」「場所：すべて」「テーマ」三个控件，在手机上合成一个底部面板：時期 / 場所 / テーマ / 形式 四组 chip（32 高，文案照产品 eventsJourney），底部「クリア」+「5件を表示」（实时件数）等宽撑满、推荐在右；有条件时图标按钮带数字（テーマ 2 个 → 2）', sheetPage()],
   ['イベント · 新用户（参加 0）', '入口：注册 + 引导后第一次点底部「イベント」。没有报名的活动 → 不出现「参加予定」区，页面直接从搜索开始；活动卡照常；フォロー中の主催 = 一句说明 + 两行淡色示例', page(true)],
 ];
