@@ -253,8 +253,8 @@ export function createPostgresContactQuery(client: LiveRecordSqlClient): Contact
     async group(scope, filter, by, denied, timeZone) {
       const values: unknown[] = [scope.workspaceId, scope.accountId, [...denied]];
       const where = whereOf(filter, values);
-      values.push(timeZone);
-      const key = { company: "company", month_added: `to_char((added_at::timestamptz) at time zone $${values.length}, 'YYYY-MM')`, source: "source", stage: "stage", tier: "tier" }[by];
+      if (by === "month_added") values.push(timeZone);
+      const key = { company: "company", month_added: `to_char((added_at::timestamptz) at time zone \$${values.length}, 'YYYY-MM')`, source: "source", stage: "stage", tier: "tier" }[by];
       const result = await client.query<{ group_key: string | null; total: number }>(`${FACTS_SQL}\nselect ${key} as group_key, count(*)::int as total from f where ${where} group by 1 order by 2 desc, 1 asc nulls last`, values);
       return result.rows.map((row) => ({ count: Number(row.total), key: row.group_key ?? null }));
     },

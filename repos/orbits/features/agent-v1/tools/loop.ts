@@ -338,7 +338,11 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
       });
     }
   }
-  if (cardLine) text = [text, cardLine].filter(Boolean).join("\n");
+  if (cardLine) {
+    text = [text, cardLine].filter(Boolean).join("\n");
+    // the card line is shown as its own paragraph (clients that draw the card leave it out by cardLine)
+    blocks = [...blocks, { text: cardLine, type: "paragraph" }];
+  }
   const sourceRefs = built?.refs ?? [];
   const sources = new Map<string, ReadSource>();
   for (const ref of sourceRefs) {
