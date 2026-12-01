@@ -1,5 +1,6 @@
 "use client";
 
+import "../kit/ns-ext-global.css";
 import { useState } from "react";
 import type { HomeLayoutContract, HomeWidgetKey, HomeWidgetSlot } from "../../../../../shared/contract/home-layout";
 import { homeCopy } from "../../orbit-2026/home/home-copy";
@@ -26,15 +27,15 @@ const COPY = {
 };
 
 /** The avatar entry adapts the existing editor's model and versioned service; it owns no new persistence. */
-export function NsMeMenuHomeEditor({ onClose }: { onClose: () => void }) {
+export function NsMeMenuHomeEditor({ onClose, desktop = false }: { onClose: () => void; desktop?: boolean }) {
   const resource = useHomeLayout();
   const t = useNsText();
-  if (resource.state === "loading") return <><div className="mw-top"><h2>{t(ME_MENU.editHome)}</h2></div><div className="mw-note" role="status">{t(homeCopy.loading)}</div></>;
-  if (resource.state === "error") return <><div className="mw-nav"><span className="bk" {...go(onClose)}><I n="left" />{t(ME_MENU.editHome)}</span></div><div className="mw-note" role="alert">{t(homeCopy.unavailable)}</div><span className="btn3" {...go(() => void resource.reload())}>{t(homeCopy.retry)}</span></>;
-  return <Editor layout={resource.layout} save={resource.save} saving={resource.saving} onClose={onClose} />;
+  if (resource.state === "loading") return <>{desktop ? null : <div className="mw-top"><h2>{t(ME_MENU.editHome)}</h2></div>}<div className={desktop ? "prog" : "mw-note"} role="status">{t(homeCopy.loading)}</div></>;
+  if (resource.state === "error") return <>{desktop ? null : <div className="mw-nav"><span className="bk" {...go(onClose)}><I n="left" />{t(ME_MENU.editHome)}</span></div>}<div className={desktop ? "prog" : "mw-note"} role="alert">{t(homeCopy.unavailable)}</div><span className="btn3" {...go(() => void resource.reload())}>{t(homeCopy.retry)}</span></>;
+  return <Editor desktop={desktop} layout={resource.layout} save={resource.save} saving={resource.saving} onClose={onClose} />;
 }
 
-function Editor({ layout, save, saving, onClose }: { layout: HomeLayoutContract; save: ReturnType<typeof useHomeLayout>["save"]; saving: boolean; onClose: () => void }) {
+function Editor({ layout, save, saving, onClose, desktop }: { layout: HomeLayoutContract; save: ReturnType<typeof useHomeLayout>["save"]; saving: boolean; onClose: () => void; desktop: boolean }) {
   const t = useNsText();
   // Snapshot once, as HomeWorkspace.enter does. Focus refreshes must not overwrite a draft/revision.
   const [base, setBase] = useState(layout);
@@ -54,6 +55,16 @@ function Editor({ layout, save, saving, onClose }: { layout: HomeLayoutContract;
     }
   };
   const title = (key: HomeWidgetKey) => t(homeCopy[TITLE[key]]);
+  if (desktop) return <>
+    <div className="top"><span>{t(homeCopy.dragHint)}</span><span className="sp" /><span className="btn3" {...go(() => setLibrary(value => !value), saving)}><I n="plus" />{t(homeCopy.add)}</span><span className="btn3 p" {...go(() => void finish(), saving)}>{t(homeCopy.done)}</span></div>
+    {error ? <div className="prog" role="alert"><span>{t(homeCopy.unavailable)}</span><span className="btn3 xs" {...go(() => void finish(), saving)}>{t(homeCopy.retry)}</span></div> : null}
+    {library ? <><div className="sect">{t(COPY.available)}</div>{HOME_CATALOG.filter(item => !draft.some(slot => slot.key === item.key)).map(item => <div className="ocard gl-w" key={item.key}><I n="grid" /><div><b>{title(item.key)}</b><span>{t(homeCopy[item.description])}</span></div><span className="btn3 xs" {...go(() => setDraft(current => addHomeWidget(current, { key: item.key, size: item.size })), draft.length >= 10 || saving)}>{t(homeCopy.add)}</span></div>)}</> : null}
+    <div className="sect">{t(homeCopy.onHome)}</div>
+    {draft.map((slot, index) => <div className={`card gl-ed${drag.dragging === slot.key ? " gl-drag" : ""}`} key={slot.key} {...drag.bind(slot.key)} style={off(saving)}><div className="ch">
+      <span role="button" tabIndex={saving ? -1 : 0} aria-label={`${title(slot.key)} · ${t(homeCopy.moveUp)} / ${t(homeCopy.moveDown)}`} onKeyDown={event => { if (saving || !["ArrowUp", "ArrowDown"].includes(event.key)) return; event.preventDefault(); setDraft(current => moveHomeWidget(current, slot.key, index + (event.key === "ArrowUp" ? -1 : 1))); }}><I n="grid" /></span><b>{title(slot.key)}</b><span className="sp" /><span className="ib3 xs" data-no-drag aria-label={`${title(slot.key)} · ${t(COPY.remove)}`} {...go(() => { setRemoved(draft); setDraft(removeHomeWidget(draft, slot.key)); }, saving)}><I n="x" /></span>
+    </div></div>)}
+    {removed ? <div className="prog" role="status"><span>{t(COPY.remove)}</span><span className="btn3 xs" {...go(() => { setDraft(removed); setRemoved(null); }, saving)}>{t(homeCopy.undo)}</span></div> : null}
+  </>;
   const header = <div className="mw-nav"><span className="bk" {...go(library ? () => setLibrary(false) : () => void finish(), saving)}><I n="left" />{t(ME_MENU.editHome)}</span></div>;
   if (library) return <>{header}<div className="mw-top"><h2>{t(homeCopy.add)}</h2></div><div className="mw-sub">{t(COPY.addHint)}</div>
     <div className="card mw-list"><div className="ch"><b>{t(COPY.available)}</b></div>{HOME_CATALOG.filter(item => !draft.some(slot => slot.key === item.key)).map(item => <div className="mw-row" key={item.key}><span className="mwg-wth"><I n="grid" /><u /><u /><u /></span><div className="m"><b>{title(item.key)}</b><div className="s"><span>{t(homeCopy[item.description])}</span></div></div><span className="btn3 xs" {...go(() => setDraft(current => addHomeWidget(current, { key: item.key, size: item.size })), draft.length >= 10 || saving)}>{t(homeCopy.add)}</span></div>)}</div>

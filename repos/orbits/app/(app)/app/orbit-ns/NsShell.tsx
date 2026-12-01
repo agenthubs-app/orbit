@@ -78,6 +78,10 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
       ))}
       <span className="sp" />
       <Link href="/app/events/center" className={active === "host" ? "on" : ""} aria-current={active === "host" ? "page" : undefined}><I n="brief" />{t({ ja: "主催", zh: "主办", en: "Host" })}</Link>
+      <a role="button" tabIndex={0} data-ns-me-trigger aria-label={`${meMenu.me.name} · ${meMenu.title}`} title={meMenu.me.name} aria-haspopup="menu" aria-expanded={meMenu.open}
+        onClick={event => meMenu.show(event.currentTarget)} onKeyDown={event => { if (["Enter", " ", "ArrowDown", "ArrowUp"].includes(event.key)) { event.preventDefault(); meMenu.show(event.currentTarget, event.key === "ArrowUp"); } }}>
+        <Av cls="avM xs self" t={initials(meMenu.me.name) || "·"} seed={meMenu.me.seed} /><span>{meMenu.me.name}</span>
+      </a>
       <Link href="/app/settings" className={active === "settings" ? "on" : ""} aria-current={active === "settings" ? "page" : undefined}><I n="settings" />{t({ ja: "設定", zh: "设置", en: "Settings" })}</Link>
     </aside>
   );
@@ -100,7 +104,7 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
   return (
     <>
       <NsRoot
-        desktop={<>{desktopTop}{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{matchFixture.desktop ?? global.fixtureDesktop ?? main}{layers?.desktop}{shared?.desktop}{global.desktop}</section></>}
+        desktop={<>{desktopTop}{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{matchFixture.desktop ?? global.fixtureDesktop ?? main}{layers?.desktop}{shared?.desktop}{global.desktop}</section>{meMenu.desktopOverlay}{meMenu.desktopEditor}</>}
         mobile={matchFixture.mobile ?? (meMenu.fixtureMobile ? <>{meMenu.fixtureMobile}{meMenu.overlay}</> : page ? <><div className="mw-v">{page.body}</div>{page.bar}{layers?.mobileOverlay}{shared?.mobileOverlay}</>
           : mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</> : <><div className="mw-v">{mobileTop ? shellTop : null}{mobile}</div>{tab}{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}{meMenu.overlay}</>)}
         frameClass={frameClass}

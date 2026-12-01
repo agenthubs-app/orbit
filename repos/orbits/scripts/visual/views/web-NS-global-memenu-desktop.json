@@ -1,0 +1,58 @@
+{
+  "_note": "G2e — 用户 12-01 定：电脑加账号菜单。新状态以 network #1/2 为背景，用 design-eval 仅向设计侧应用获准的账号行和 kit .pop/.mi/.sep；不改设计源文件、kit、CSS 或比较规则。菜单样式来源 global-overlays 会話操作菜单。",
+  "defaults": {
+    "app-origin": "http://localhost:3043",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "lang": "ja",
+    "wait-for": ".ns-root[data-ns-shell-ready]",
+    "steps": [
+      {
+        "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+      },
+      {
+        "reload": true
+      },
+      {
+        "waitFor": ".ns-root[data-ns-shell-ready]"
+      },
+      {
+        "click": ".ns-root .side3 [data-ns-me-trigger]"
+      },
+      {
+        "waitFor": ".ns-root .pop[role=\"menu\"]"
+      }
+    ]
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/global/**",
+    "repos/orbits/app/(app)/app/orbit-ns/NsShell.tsx",
+    "repos/orbits/shared/mock/ns-design/global-memenu.ts"
+  ],
+  "views": [
+    {
+      "id": "W-NS-GL-MEMENU-DL",
+      "app": "/app/contacts?nsg=memenu",
+      "design": "new-style/ja-web-desktop_2026-11-29/network-new-style-proposal.html",
+      "board-index": 1,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-eval": "const side=f.querySelector('.side3');const settings=side.lastElementChild;const av='<span class=\"avM xs self\">佐</span>';const row=document.createElement('a');row.innerHTML=av+'<span>佐藤 健</span>';side.insertBefore(row,settings);const menu=document.createElement('div');menu.className='pop';menu.innerHTML='<div class=\"mi\">'+av+'<span>佐藤 健</span></div><div class=\"mi\">'+ic('grid')+'ホームを編集</div><div class=\"mi\">'+ic('settings')+'設定</div><div class=\"sep\"></div><div class=\"mi\">'+ic('out')+'ログアウト</div>';f.appendChild(menu);const r=row.getBoundingClientRect(),p=f.getBoundingClientRect();menu.style.left=Math.round(r.right-p.left+4)+'px';menu.style.bottom=Math.round(p.bottom-r.bottom)+'px';",
+      "note": "用户 12-01 定：电脑加账号菜单 · light"
+    },
+    {
+      "id": "W-NS-GL-MEMENU-DD",
+      "app": "/app/contacts?nsg=memenu",
+      "design": "new-style/ja-web-desktop_2026-11-29/network-new-style-proposal.html",
+      "board-index": 2,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-eval": "const side=f.querySelector('.side3');const settings=side.lastElementChild;const av='<span class=\"avM xs self\">佐</span>';const row=document.createElement('a');row.innerHTML=av+'<span>佐藤 健</span>';side.insertBefore(row,settings);const menu=document.createElement('div');menu.className='pop';menu.innerHTML='<div class=\"mi\">'+av+'<span>佐藤 健</span></div><div class=\"mi\">'+ic('grid')+'ホームを編集</div><div class=\"mi\">'+ic('settings')+'設定</div><div class=\"sep\"></div><div class=\"mi\">'+ic('out')+'ログアウト</div>';f.appendChild(menu);const r=row.getBoundingClientRect(),p=f.getBoundingClientRect();menu.style.left=Math.round(r.right-p.left+4)+'px';menu.style.bottom=Math.round(p.bottom-r.bottom)+'px';",
+      "note": "用户 12-01 定：电脑加账号菜单 · dark"
+    }
+  ]
+}

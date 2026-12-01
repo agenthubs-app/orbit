@@ -282,6 +282,11 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 - **G2d 手机菜单挂载完成（2026-12-01，授权续跑）**：头像改为打开既有底部面板，内容为自己一行 → プロフィール、ホームを編集、設定、分隔线下 ログアウト；沿用 session 与 `signOutAndForget`。`NsSheet` 只增加默认关闭的无标题、scope、焦点管理能力；其它调用方默认 DOM 不变。首页编辑入口在获准的 `NsMeMenu*` 内复用既有布局模型 / `useHomeLayout` / 拖拽与版本冲突处理，没有改首页、API 或共享契约。关闭（遮罩 / Escape / 编辑完成）回到头像。
 - **G2d 门禁 / 验证范围**：三套分别经 gate-lock、`:3043`、`--only`、workers=1：菜单 **2/2**（#78/79，raw **0–0.0002**）、home **10/10**、pilot **4/4**；合计 **16/16，raw 0–0.0034，超阈 / 归因 0**。证据 `/Users/li/orbit-sprint-evidence/new-style/settings/G2d/finish/`。相关单测 **9/9**、浏览器交互 **9/9**、定向 tsc **0 诊断**；通用测试沿用协调者结果，未重跑。浏览器布局 / 退出写请求全部拦截，未写真实业务数据；首页编辑画板和跨端业务不是本批像素验收范围。GitNexus Web 符号 UNKNOWN 已补查调用点；完整 all 检测包含并行改动且为 HIGH，无 partial / truncated，不称本批影响全清。仅提交本批改动（共享浮层文件只取 NsSheet 段，共享计划只取本批追加）；无 App / CSS / kit / 比较规则改动，未推送，未停或重启共用 :3043。本批无剩余项。
 
+- **G2e 电脑账号菜单（2026-12-01，实现完成、门禁部分完成；用户 12-01 定：电脑加账号菜单）**：左栏「設定」上方新增本人头像＋名字，保留原「設定」；复用 G2d 身份、三语、プロフィール / 設定导航、`signOutAndForget` 和版本化首页布局模型。电脑弹层使用 global-overlays #8 的 `.pop / .mi / .sep`；上下键循环、Home / End、Enter / Space、Tab / Escape / 点外关闭和焦点回归已接通。首页编辑仅给既有 G2d 编辑器增加电脑 kit 容器 / 展示分支，不改首页文件、API 或持久化真源。检查后移除仅为关闭监听而引入的人脉筛选 / 编辑器依赖，最终关闭监听在 global 组件内，未新增 CSS。
+- **G2e 门禁 / 已有证据**：桌面菜单浅深 **2/2**（raw 0.0001 / 0.0002）、pilot **4/4**、home **4/10**（电脑01L/02L/03L、手机M01L）；指定三套逐视图 **10/16，raw 0.0001–0.0022，已通过视图超阈 / 未归因 0**。各套独立经 gate-lock、`:3043`、workers=1；早期 home 被脚本自动改成 2 workers 的运行已取消，未采用其结果。home 电脑深色最初报 `DESIGN_UNSTYLED`，随后服务失去应用/API响应；最后一个手机深色停在请求中，其余未执行。原始结果、取消记录、逐视图来源和精确缺项见 `/Users/li/orbit-sprint-evidence/new-style/settings/G2e/verified-summary.json`。桌面像素证据在最后一次纯依赖清理前取得，清理未改 JSX / 定位 / CSS；最终组件交互另有 **4/4**。新状态用既有 `design-eval` 明确向 network 背景应用用户批准的本人行及 kit 菜单，未改设计源、kit、阈值或比较工具。
+- **G2e 归因 / 验证**：`attribution-NS-global-memenu-desktop.json` 已记录实际看过三联图的 pilot 浅深、home 01L/02L/03L 第7/8带「用户 12-01 定：电脑加账号菜单」：新增本人行、主催上移、設定保留和 QA 姓名；均未超 0.02，仅追踪获准差异。相关单测 **4/4**、实际 App 交互 **10/10**、最终桌面组件独立浏览器交互 **4/4**、定向 tsc **0诊断**；通用测试依本批规则未跑。布局保存、注销请求均拦截，无真实业务写入。App、API、共享契约和 CSS 未改，不标跨端业务对齐。
+- **G2e 精确阻塞 / 收尾**：剩余 home **01D、M01D、M03L、M04L、M05L、M06L** 的门禁依赖共用 `:3043` 恢复应用/API响应：`/app/home` 连续10秒无响应，`/api/auth/session` 多次10秒、最终15秒超时；监听 PID 21244 未变，采样约10.5GB且在GC，不能证明由本批造成。按用户限制未停 / 重启服务，只终止本批挂起的比较与排队进程；额外手机菜单 / 桌面最终重跑未执行，不算通过。范围内代码、可独立验证、归因与台账已完成；继续门禁必须先恢复该外部依赖，不改范围外服务器配置或伪造结果。GitNexus 已跑 impact、索引刷新和完整 all detect_changes；CRITICAL / UNKNOWN / 部分上游展开已补文本核对，全工作区结果含并行改动，不称本批零风险。仅按路径提交本批8文件（共享计划只取本批追加）、带指定 Codex trailer，未推送；不能标 G2e 全部完成。
+
 **G2a 画板 → 路由 → 组件 → 数据（2026-12-01，开工盘点）**
 
 | 画板 | 路由 / 入口 | 组件 | 数据来源 |
@@ -481,6 +486,8 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 门禁：`scripts/visual/views/web-NS-avatar-picker.json` 2/2 PASS（整页模式 clip；电脑 raw 0.0085、手机 0.0135，名字一带归因 [data]，`attribution-NS-avatar-picker.json`；设计侧 design-remove `.up` = 第一期不做的上传行）；设计稿无深色，深色只截图留档。回归 web-NS-pilot 4/4、web-NS-home 10/10。证据 `~/orbit-sprint-evidence/new-style/avatar-picker/`。
 
 ## 9. 进度
+
+- 2026-12-01：NSW4-G · G2e 电脑账号菜单实现完成、门禁部分完成：菜单2/2、pilot4/4、home4/10，合计 **10/16，raw 0.0001–0.0022**；相关单测4/4、App交互10/10、最终桌面组件4/4、定向tsc0。home剩余6张受共用:3043应用/API无响应阻塞，未停 / 重启服务；仅本批路径提交、未推送。详见 §10 与 `~/orbit-sprint-evidence/new-style/settings/G2e/verified-summary.json`。
 
 - 2026-12-01：H3x 共享 Toast 低位 / Drawer 头像状态头部补齐，H3 剩余 **4/4**（复用原 44 张后视觉 **48/48**）；network / task 各抽样 **6/6**，本批 **16/16、raw 0–0.0177**，新增归因 0（network 抽屉沿用两条既有第9带授权）。单元15/15、定向tsc0；通用不重跑，本会话未停重启 :3043、未推送。证据 `/Users/li/orbit-sprint-evidence/new-style/host/H3x/verified-summary.json`，详情见 §10 NSW4-G 共享浮层记录。
 
