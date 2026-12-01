@@ -14,9 +14,6 @@ import { NsShell } from "../NsShell";
 import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../ns-ui";
 import type { NsAtt, NsAttItem, NsBtn, NsConvRow, NsIOrbitVM, NsPart, NsRich, NsTurn } from "./iorbit-vm";
 import { Av } from "../ns-avatar";
-import { nsUsesNewPalette, useNsPages } from "../ns-pages-context";
-import { nsDesignFixtureOn } from "../ns-routes";
-import { NsSearchIOrbitLandingDesktop, NsSearchIOrbitLandingMobile, NsSearchIOrbitLandingDock, type NsSearchLandingContext } from "../global/NsSearchIOrbitLanding";
 
 type T = NsTextFn;
 
@@ -268,8 +265,6 @@ export interface NsIOrbitActions {
   menu: NsConvMenu | null;
   composer: NsComposer;
   context: { on: boolean; text: NsMsg; toggle(): void; error?: NsMsg | null } | null;
-  /** Search prefill only; the owner retains the composer and context loader. */
-  searchLanding?: { query: string; context: NsSearchLandingContext };
   toast: { text: NsMsg; undo?: () => void; tone?: "bad" } | null;
   /** 删除确认（旧 ConfirmDialog，NSW4 global-overlays 换新）。 */
   dialogs?: ReactNode;
@@ -402,31 +397,7 @@ function MoreSentinel({ onMore }: { onMore(): void }) {
 
 /* ── 页面 ──────────────────────────────────────────────────────────── */
 
-export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { vm: NsIOrbitVM; act: NsIOrbitActions; autoMore?: boolean }) {
-  const searchEnabled = nsUsesNewPalette(useNsPages());
-  // search is fixture-only in nsEnabledPages(): its server-provided key also
-  // carries the nsDesignFixtureOn("search") decision on shared dev servers.
-  const fixtureOn = nsDesignFixtureOn("search", { NODE_ENV: process.env.NODE_ENV, ORBIT_REDESIGN_MOCK: process.env.NEXT_PUBLIC_ORBIT_NS_GLOBAL_FIXTURE ?? (searchEnabled ? "ns-search" : "") });
-  const [searchFixture, setSearchFixture] = useState<{ vm: NsIOrbitVM; context: NsSearchLandingContext; query: string } | null>(null);
-  const [fixtureValue, setFixtureValue] = useState("");
-  const [fixtureContextOn, setFixtureContextOn] = useState(true);
-  const [fixtureClosed, setFixtureClosed] = useState(false);
-  useEffect(() => {
-    if (!searchEnabled || !fixtureOn || new URLSearchParams(window.location.search).get("nsg") !== "prefill") return;
-    let alive = true;
-    void import("../../../../../shared/mock/ns-design/global-search-landing").then(({ nsGlobalSearchLandingFixture }) => nsGlobalSearchLandingFixture()).then((fixture) => {
-      if (alive) { setSearchFixture(fixture); setFixtureValue(fixture.query); }
-    });
-    return () => { alive = false; };
-  }, [searchEnabled, fixtureOn]);
-  const fixture = searchEnabled && !fixtureClosed ? searchFixture : null;
-  const vm = fixture?.vm ?? ownerVM;
-  const act: NsIOrbitActions = fixture ? {
-    ...ownerAct,
-    composer: { ...ownerAct.composer, value: fixtureValue, set: setFixtureValue },
-    newChat: () => { setFixtureClosed(true); ownerAct.newChat(); },
-    searchLanding: { query: fixture.query, context: { ...fixture.context, on: fixtureContextOn, toggle: () => setFixtureContextOn((on) => !on) } },
-  } : ownerAct;
+export function NsIOrbitView({ vm, act, autoMore = true }: { vm: NsIOrbitVM; act: NsIOrbitActions; autoMore?: boolean }) {
   const t = useNsText();
   const searchRef = useRef<HTMLInputElement>(null);
   const [sheetRow, setSheetRow] = useState<NsConvRow | null>(null);
@@ -467,9 +438,6 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
   ) : null;
   const composerD = (ph: NsText) => <>{c.chips}<Composer c={c} t={t} placeholder={ph} /><div className="note2"><I n="lock" />{t(IO_TX.privacy)}</div>{context}</>;
   const usage = vm.usage;
-  const landing = searchEnabled && !vm.inChat ? act.searchLanding : null;
-  const landingProps = landing ? { vm, act, context: landing.context, query: landing.query, text: IO_TX, suggestions: IO_SUGGESTIONS, capabilities: CAN,
-    conversations: <ConvCard vm={vm} act={act} t={t} searchRef={searchRef} /> } : null;
 
   const header = (
     <div className="phd">
@@ -556,10 +524,8 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
   const mobile = act.mobileList ? mobileList : vm.inChat ? mobileChat : mobileHome;
   return (
     <>
-      <NsShell active="sparkle" rootClass={landingProps ? "ns-x-mwi ns-x-global ns-x-mwg" : "ns-x-mwi"} mainStyle={{ ["--rcol" as string]: "340px" }}
-        main={landingProps ? <><NsSearchIOrbitLandingDesktop {...landingProps} />{act.context?.error ? context : null}{toast("")}</> : desktop}
-        mobile={landingProps && !act.mobileList ? <NsSearchIOrbitLandingMobile {...landingProps} /> : mobile} mobileTop={!act.mobileList}
-        mobileOverlay={<>{landingProps && !act.mobileList ? <><NsSearchIOrbitLandingDock {...landingProps} />{act.context?.error ? context : null}</> : dock}{sheet}{toast("mw-tst")}</>} />
+      <NsShell active="sparkle" rootClass="ns-x-mwi" mainStyle={{ ["--rcol" as string]: "340px" }} main={desktop} mobile={mobile} mobileTop={!act.mobileList}
+        mobileOverlay={<>{dock}{sheet}{toast("mw-tst")}</>} />
       {act.dialogs}
     </>
   );
