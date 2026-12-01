@@ -2466,5 +2466,10 @@
  "6 件": {
   "zh": "6 条",
   "en": "6 items"
+ },
+ "プロフィール画像": {
+  "zh": "头像",
+  "en": "Profile picture",
+  "src": "product-1201"
  }
 }

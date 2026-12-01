@@ -12,7 +12,7 @@
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
-<link rel="stylesheet" href="../../kit/ns-ext-global.css?v=gl3a">
+<link rel="stylesheet" href="../../kit/ns-ext-global.css?v=gl3b">
 <style>
   .doc { min-width: 1520px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -287,6 +287,25 @@ const homePage = (o = {}) => {
     <div class="col">${me}${o.drag ? slot('ここに移動', 1) + ask : ask}</div></div></section>`;
 };
 
+/* ======================= マッチング情報の確認（MatchFieldsConfirm） ======================= */
+/* 字段 / 文案照产品 orbit-2026/profile-match/match-fields-copy.ts + features/profile/match-fields.ts；行 = [标签, 值, 推定?, 根拠, 状态] */
+const MF_INF = `<span class="ptag goal">推定</span>`;
+const mfRow = ([l, v, inf, why, st = ''], body = '') => `<div class="gl-mfw${st === 'err' ? ' err' : ''}${body ? ' open' : ''}"><div class="gl-mfr"><div class="tx"><span class="lb">${l}${inf ? MF_INF : ''}</span>${v ? `<b>${v}</b>` : '<b class="ph">未入力</b>'}${why ? `<span class="bs">根拠：「${why}」</span>` : ''}${st === 'err' ? `<span class="em">主な事業を1つ選んでください</span>` : ''}</div>${I(body ? 'down' : 'right')}</div>${body ? `<div class="gl-mfe">${body}</div>` : ''}</div>`;
+const mfEdit = `<div class="gl-togs"><span class="gl-tog on">業務SaaS・業務システム${I('x')}</span></div>
+  <div class="inp focus">${I('search')}RPA</div>
+  <div class="gl-mfres" data-i18n-ctx="mf"><div class="cap">1 件</div><div class="r on"><div class="tx"><b>業務自動化・<em>RPA</em></b><span>テクノロジー・インターネット</span></div>${I('plus')}</div><div class="r">${I('grid')}<div class="tx"><b>業界から探す</b></div><span class="n">129</span>${I('right')}</div></div>
+  <span class="bs">業界：テクノロジー・インターネット</span>`;
+const mfModal = (k) => {
+  const rows = k === 'fail' ? [['立場', '投資家（自ら出資）'], ['投資する業界', '企業向けソフトウェア・SaaS、フィンテック'], ['投資ステージ', 'シード、シリーズA']]
+    : k === 'miss' ? [['立場', '起業家・経営者'], ['会社の事業', '', 0, '', 'err'], ['誰に売るか', '企業'], ['顧客の業界', '']]
+    : [['立場', '起業家・経営者', 1, '代表取締役'], ['会社の事業', k === 'edit' ? '' : '業務SaaS・業務システム、DX推進支援', 1, '製造業向けの SaaS を作っています'], ['誰に売るか', '企業', 1, '製造業向けの SaaS'], ['顧客の業界', '製造・サプライチェーン', 1, '']];
+  const list = rows.map((r) => (k === 'edit' && r[0] === '会社の事業' ? mfRow([r[0], '業務SaaS・業務システム', 0, ''], mfEdit) : mfRow(r))).join('');
+  const nt = k === 'miss' ? `<span class="nt gl-mferr">${I('flag')}あと 1 項目：会社の事業</span>` : k === 'fail' ? `<span class="nt gl-mfbad">${I('flag')}保存できませんでした。もう一度お試しください。</span>` : '';
+  return `<div class="ovl"><div class="mdl"><div class="mh"><div class="t"><b>プロフィールを確認してください</b><span>イベントごとに、この内容で相手を探します。</span></div></div>
+    <div class="mb">${k === 'fail' ? obj('<span class="avM self">山</span>', '山本 彩', '東都キャピタル · パートナー') : obj('<span class="avM self">佐</span>', '佐藤 健', '株式会社ミナトリンク · 代表取締役')}<div class="gl-mf">${list}</div></div>
+    <div class="mf">${nt}<span class="sp"></span><span class="btn3 p">確認</span></div></div></div>`;
+};
+
 /* ======================= 画板 ======================= */
 const BOARDS = [
   '一 · ⌘K 全局搜索（入口：任何页面按 ⌘K / Ctrl+K；鼠标入口目前只有 iOrbit 页签行「⌘K どこからでも」——产品的页头 🔍 圆钮在新风格里没画，待定）',
@@ -388,6 +407,11 @@ const BOARDS = [
     <div class="mb"><div class="sect">追加できるもの</div>${[['sparkle', '判断待ち', 'iOrbit の提案のうち、あなたの判断を待っているもの'], ['calendar', '今週の予定', 'Task カレンダーの今週分'], ['note', '最近のメモ', '最後に書いたメモ 3 件'], ['flag', '次の一手', 'iOrbit が選んだ、今いちばん先にやること']].map(([i, t, d]) => `<div class="ocard gl-w">${thumb(i)}<div><b>${t}</b><span>${d}</span></div>${B('追加')}</div>`).join('')}
       <div class="sect">ホームにあるもの</div>${[['ticket', '過去のイベント'], ['task', '今日やること'], ['users', '人脈を増やす'], ['user', 'あなたの紹介カード'], ['sparkle', 'iOrbit に聞く']].map(([i, t]) => `<div class="ocard gl-w">${thumb(i)}<div><b>${t}</b></div><span class="gl-done">${I('check')}追加済み</span></div>`).join('')}</div>
     <div class="mf"><span class="nt">外したウィジェットは、ここからいつでも戻せます</span><span class="sp"></span><span class="btn3">閉じる</span></div></div></div>`],
+  '六 · マッチング情報の確認（登录后全局弹窗 MatchFieldsConfirm：GET /api/profile 的 onboarding.matchFields.status = pending 时压在当前页上；不能跳过）',
+  ['マッチング情報の確認 · 推定あり', '入口：登录后自动出现（无控件）：资料里匹配 5 项还没确认（onboarding.matchFields.status = pending，引导已完成），每次整页载入检查一次；受付端末 / 引导 / 設定 › アカウント / 管理台不弹。产品 orbit-2026/profile-match/MatchFieldsConfirm.tsx（旧风格 560）→ 新风格 Modal M。项目按「立場」决定（visibleMatchFields）：一般 = 立場 / 会社の事業 / 誰に売るか（+ 卖给企业或两者时 顧客の業界，选填）；投資家 = 立場 / 投資する業界 / 投資ステージ；学生 = 只有立場。每行 = 标签 + 「推定」Tag（sources = inferred）+ 值 + 「根拠：「本人原话」」（evidence，没有就不写）；点一行原位展开编辑。没有 ×、点背景不关、没有「あとで」（11-28 定）；脚只有一个「確認」= 保存这几项并全部变为已确认，之后不再出现。顶部对象预览 = 本人（头像 + 名前 + 会社・役職）。对标 LinkedIn「Is this still accurate?」资料确认卡、Notion 首次登录的 workspace 资料确认（逐项值 + 点开改）', homePage() + mfModal('def')],
+  ['マッチング情報の確認 · 編集中', '入口：同上 › 点「会社の事業」一行。原位展开（chevron 朝下）：已选的事业 = 主色 Tag（第一个带「メイン」，× 外す）+ 搜索框（中文・日本語・English 都能搜）→ 结果列表（命中字主色，第二行 = 业界；没命中名称时写「キーワード …」）+ 最后一行「業界から探す 129」；下面一行「業界：…」= 由主营事业带出的业界（只读）。最多 2 个，满了搜索框消失。改过的项「推定」Tag 与根拠随即消失（这里已外した「DX推進支援」，正在搜「RPA」）', homePage() + mfModal('edit')],
+  ['マッチング情報の確認 · 未入力あり', '入口：同上 › 有必填项空着时点「確認」。空着的必填项整行红框 + 一句该做什么（产品 errBusiness 等原句），脚左「あと 1 項目：会社の事業」红字（表单校验，红色唯一用处）；顧客の業界 选填，空着只写「未入力」不报错', homePage() + mfModal('miss')],
+  ['マッチング情報の確認 · 保存できない（投資家）', '入口：同上 › 点「確認」保存失败时。立場 = 投資家 时项目换成 投資する業界（3つまで）/ 投資ステージ（复选）；保存失败 = 脚左深色一句（产品 saveError 原句，不是表单错误所以不用红）+「確認」仍可再点；值保持不变、已改的项不再带「推定」', homePage() + mfModal('fail')],
 ];
 
 const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;

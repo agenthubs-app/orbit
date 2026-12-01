@@ -4533,5 +4533,165 @@
   "zh": "一直承蒙关照。我是 ミナトリンク 的佐藤。非常抱歉，关于 12月3日（周四）10:00 开始的面谈，能否和你商量改个时间？…",
   "en": "Thank you as always. This is Sato from Minato Link. I'm very sorry, but could we discuss moving our meeting on Dec 3 (Thu) from 10:00?…",
   "src": "claude"
+ },
+ "プロフィール画像": {
+  "zh": "头像",
+  "en": "Profile picture",
+  "src": "product-1201"
+ },
+ "プロフィールを確認してください": {
+  "zh": "确认一下你的资料",
+  "en": "Check your details",
+  "src": "product-1201"
+ },
+ "イベントごとに、この内容で相手を探します。": {
+  "zh": "每场活动都按这些给你找人。",
+  "en": "Every event uses these to find people for you.",
+  "src": "product-1201"
+ },
+ "立場": {
+  "zh": "身份",
+  "en": "Your role",
+  "src": "product-1201"
+ },
+ "推定": {
+  "zh": "推断",
+  "en": "Inferred",
+  "src": "product-1201"
+ },
+ "起業家・経営者": {
+  "zh": "创业者或经营者",
+  "en": "Founder or business owner",
+  "src": "product-1201"
+ },
+ "根拠：「代表取締役」": {
+  "zh": "依据：「代表取締役」",
+  "en": "Based on: “代表取締役”",
+  "src": "product-1201"
+ },
+ "会社の事業": {
+  "zh": "公司做什么",
+  "en": "What your company does",
+  "src": "product-1201"
+ },
+ "業務SaaS・業務システム、DX推進支援": {
+  "zh": "企业 SaaS 与业务软件、数字化转型支持",
+  "en": "Business SaaS, Digital transformation services",
+  "src": "product-1201"
+ },
+ "根拠：「製造業向けの SaaS を作っています」": {
+  "zh": "依据：「製造業向けの SaaS を作っています」",
+  "en": "Based on: “製造業向けの SaaS を作っています”",
+  "src": "product-1201"
+ },
+ "誰に売るか": {
+  "zh": "卖给谁",
+  "en": "Who you sell to",
+  "src": "product-1201"
+ },
+ "企業": {
+  "zh": "企业",
+  "en": "Businesses",
+  "src": "product-1201"
+ },
+ "根拠：「製造業向けの SaaS」": {
+  "zh": "依据：「製造業向けの SaaS」",
+  "en": "Based on: “製造業向けの SaaS”",
+  "src": "product-1201"
+ },
+ "顧客の業界": {
+  "zh": "客户在哪些行业",
+  "en": "Your customers' industries",
+  "src": "product-1201"
+ },
+ "製造・サプライチェーン": {
+  "zh": "制造与供应链",
+  "en": "Manufacturing & Supply Chain",
+  "src": "product-1201"
+ },
+ "確認": {
+  "zh": "确认",
+  "en": "Confirm",
+  "src": "product-1201"
+ },
+ "業務SaaS・業務システム": {
+  "zh": "企业 SaaS 与业务软件",
+  "en": "Business SaaS",
+  "src": "product-1201"
+ },
+ "1 件@mf": {
+  "zh": "1 个结果",
+  "en": "1 result",
+  "src": "product-1201"
+ },
+ "業務自動化・": {
+  "zh": "业务自动化与 ",
+  "en": "Business automation & ",
+  "src": "product-1201"
+ },
+ "テクノロジー・インターネット": {
+  "zh": "科技与互联网",
+  "en": "Technology & Internet",
+  "src": "product-1201"
+ },
+ "業界から探す": {
+  "zh": "按行业浏览",
+  "en": "Browse by industry",
+  "src": "product-1201"
+ },
+ "業界：テクノロジー・インターネット": {
+  "zh": "行业：科技与互联网",
+  "en": "Industry: Technology & Internet",
+  "src": "product-1201"
+ },
+ "未入力": {
+  "zh": "待填写",
+  "en": "Not filled in",
+  "src": "product-1201"
+ },
+ "主な事業を1つ選んでください": {
+  "zh": "选一个主营业务",
+  "en": "Choose your main business",
+  "src": "product-1201"
+ },
+ "あと 1 項目：会社の事業": {
+  "zh": "还差 1 项：公司做什么",
+  "en": "1 left: What your company does",
+  "src": "product-1201"
+ },
+ "東都キャピタル · パートナー": {
+  "zh": "東都キャピタル · 合伙人",
+  "en": "Toto Capital · Partner",
+  "src": "product-1201"
+ },
+ "投資家（自ら出資）": {
+  "zh": "投资人（自己出资）",
+  "en": "Investor (own capital)",
+  "src": "product-1201"
+ },
+ "投資する業界": {
+  "zh": "投哪些行业",
+  "en": "Industries you invest in",
+  "src": "product-1201"
+ },
+ "企業向けソフトウェア・SaaS、フィンテック": {
+  "zh": "企业软件与 SaaS、金融科技",
+  "en": "Enterprise Software & SaaS, Fintech",
+  "src": "product-1201"
+ },
+ "投資ステージ": {
+  "zh": "投资阶段",
+  "en": "Investment stages",
+  "src": "product-1201"
+ },
+ "シード、シリーズA": {
+  "zh": "种子轮、A 轮",
+  "en": "Seed, Series A",
+  "src": "product-1201"
+ },
+ "保存できませんでした。もう一度お試しください。": {
+  "zh": "没能保存，请重试。",
+  "en": "Couldn't save. Please try again.",
+  "src": "product-1201"
  }
 }

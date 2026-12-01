@@ -12,7 +12,7 @@
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <link rel="stylesheet" href="../../kit/ns-mobile.css?v=91">
-<link rel="stylesheet" href="../../kit/ns-mobile-ext-mwg.css?v=4">
+<link rel="stylesheet" href="../../kit/ns-mobile-ext-mwg.css?v=5">
 <style>
   .doc { min-width: 980px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -263,7 +263,9 @@ const meishi = (empty) => `<div class="mw-paper"><div class="pc"><div class="co"
 const cmpl = (empty) => card('プロフィール完成度', '', `<div class="mw-band sp2"><div class="say"><p>${empty ? 'あと4項目で、提案が具体的になります' : 'あと1項目で完成です'}</p>
   <div class="mw-chk i">${[['会社・役職', !empty], ['力になれること', !empty], ['求めていること', false], ['自己紹介', !empty]].map(([l, ok]) => `<div class="${ok ? 'd' : ''}"><i>${ok ? I('check') : ''}</i><span>${l}</span></div>`).join('')}</div></div><div class="mw-ring" style="--p:${empty ? 20 : 80}"><span>${empty ? 20 : 80}%</span></div></div>
   <div class="mw-btns">${add(empty ? '会社・役職を追加' : '求めていることを追加')}</div>`);
-const fields = (empty) => card('名前・会社・役職', '', fr('名前', '佐藤 健', 'self') + fr('会社', empty ? add() : '株式会社ミナトリンク', empty ? '' : 'card') + fr('役職', empty ? add() : '代表取締役', empty ? '' : 'card'))
+/* 12-01：プロフィール画像の入口（产品 NsAvatarEntry → 选头像底部抽屉 shell-polish_2026-11-30/avatar-picker.html；无照片上传） */
+const avRow = `<div class="mw-kv st"><span class="l">プロフィール画像</span>${B('変更').replace('">', `">${I('pen')}`)}<div class="v">${av('佐', 'self')}</div></div>`;
+const fields = (empty) => card('名前・会社・役職', '', fr('名前', '佐藤 健', 'self') + avRow + fr('会社', empty ? add() : '株式会社ミナトリンク', empty ? '' : 'card') + fr('役職', empty ? add() : '代表取締役', empty ? '' : 'card'))
   + card('提供・求めていること', '', fr('力になれること', empty ? `<div class="mw-choice">${add('例：製造業の知見')}${add('紹介できる業界')}</div>` : chips(OFFER), empty ? '' : 'self')
     + fr('求めていること', empty ? `<div class="mw-choice">${add('例：投資家')}${add('会いたい業界')}</div>` : `<div class="mw-choice">${['見込み顧客', '販売代理店・チャネルパートナー', '投資家'].map((v) => `<span class="mw-chip s">${I('plus')}${v}</span>`).join('')}${add()}</div>`, empty ? '' : 'ai'))
   + card('自己紹介', '', (empty ? '' : `<p class="mw-p s">公開する項目でオフにしています（表示されません）</p>`) + fr('本文', empty ? add() : BIO, empty ? '' : 'self'))
@@ -458,6 +460,20 @@ const cancelSheet = SHEET('面談をキャンセルしますか？', obj(av('高
 /* 多选行（勾 + 头像 / 图标 + 两行字）= .mw-row.pk（18 | 32 | 内容 | 右；没勾的不变淡） */
 const ckRow = (on, lead, t, s) => `<div class="mw-row pk${on ? ' on' : ''}"><span class="ck${on ? ' on' : ''}">${on ? I('check') : ''}</span>${lead.replace('class="avM ', 'class="avM m ')}<div class="m"><b>${t}</b><div class="s"><span>${s}</span></div></div><span class="r"></span></div>`;
 const refSeg = `<div class="mw-tabs"><span class="seg3">${['すべて', '連絡先', 'イベント', 'メモ', '予定', 'タスク', '行った'].map((t, i) => `<span class="${i ? '' : 'on'}">${t}</span>`).join('')}</span></div>`;
+/* ======================= マッチング情報の確認（MatchFieldsConfirm · 底部面板） ======================= */
+const mfRow = ([l, v, inf, why, st = ''], body = '') => `<div class="mwg-mfw${st === 'err' ? ' err' : ''}"><div class="mwg-mfr"><div class="tx"><span class="lb">${l}${inf ? chip('推定', 'goal') : ''}</span>${v ? `<b>${v}</b>` : '<b class="ph">未入力</b>'}${why ? `<span class="bs">根拠：「${why}」</span>` : ''}${st === 'err' ? '<span class="em">主な事業を1つ選んでください</span>' : ''}</div>${I(body ? 'down' : 'right')}</div>${body ? `<div class="mwg-mfe">${body}</div>` : ''}</div>`;
+const mfEdit = `<div class="mw-choice"><span class="mw-chip on">業務SaaS・業務システム${I('x')}</span></div><div class="inp focus">${I('search')}RPA</div>
+  <div class="mwg-mfres" data-i18n-ctx="mf"><span class="cap">1 件</span><div class="r"><div class="tx"><b>業務自動化・<em>RPA</em></b><span>テクノロジー・インターネット</span></div>${I('plus')}</div><div class="r">${I('grid')}<div class="tx"><b>業界から探す</b></div><span class="n">129</span>${I('right')}</div></div><span class="bs">業界：テクノロジー・インターネット</span>`;
+const mfSheet = (k) => {
+  const rows = k === 'fail' ? [['立場', '投資家（自ら出資）'], ['投資する業界', '企業向けソフトウェア・SaaS、フィンテック'], ['投資ステージ', 'シード、シリーズA']]
+    : k === 'miss' ? [['立場', '起業家・経営者'], ['会社の事業', '', 0, '', 'err'], ['誰に売るか', '企業'], ['顧客の業界', '']]
+    : [['立場', '起業家・経営者', 1, '代表取締役'], ['会社の事業', '業務SaaS・業務システム、DX推進支援', 1, '製造業向けの SaaS を作っています'], ['誰に売るか', '企業', 1, '製造業向けの SaaS'], ['顧客の業界', '製造・サプライチェーン', 1, '']];
+  const list = rows.map((r) => (k === 'edit' && r[0] === '会社の事業' ? mfRow([r[0], '業務SaaS・業務システム', 0, ''], mfEdit) : mfRow(r))).join('');
+  const nt = k === 'miss' ? `<div class="mwg-mfnt err">${I('flag')}あと 1 項目：会社の事業</div>` : k === 'fail' ? `<div class="mwg-mfnt">${I('flag')}保存できませんでした。もう一度お試しください。</div>` : '';
+  return `<div class="mw-ovl"></div><div class="mw-sheet"><div class="sh"><div class="t"><b>プロフィールを確認してください</b><span>イベントごとに、この内容で相手を探します。</span></div></div>
+    ${k === 'fail' ? obj(av('山', 'self'), '山本 彩', '東都キャピタル · パートナー') : obj(av('佐', 'self'), '佐藤 健', '株式会社ミナトリンク · 代表取締役')}<div class="mwg-mf">${list}</div>${nt}${FT(bP('確認'))}</div>`;
+};
+
 const BOARDS = [
   '一 · 搜索（顶部壳层「検索」图标进入的整页搜索）',
   ['検索 · 開いた直後', '入口：任意一级页 › 顶部壳层「検索」图标。手机：680 顶部锚定弹窗 → 整页搜索（对标 iOS Spotlight / Linear 手机版）：搜索框占顶部一行 + 右侧「キャンセル」；种类分段在下一行；键盘提示整行去掉，「意味検索 ON」改为卡下一行小字。内容照电脑版：最近の検索（消去）+ こんな検索もできます（chip 32 高可点）+ 意味検索说明', SRCH('', K_INIT)],
@@ -526,7 +542,7 @@ const BOARDS = [
 
   '六 · 設定（入口：头像菜单「設定」；电脑版左侧分区列表 → 手机「設定」一覧页；各分区 = 整页，‹ 設定 返回，不画底栏）',
   ['設定 · 一覧（手机新增）', '入口：头像菜单 ›「設定」。电脑版设置页左侧 232 分区列表在手机上变成独立一覧页（对标 iOS 设置 / Linear 手机版）：顶部自己一行；分区按产品顺序分 4 组，每组一张卡（不加组名）；プラン 右侧写「Free」；最下 ログアウト', setIndex],
-  ['プロフィール · 使用中', '入口：設定 › プロフィール。顺序 = 更新の提案 横幅 → Orbit 名刺（日本名片版式，分区标题行右侧唯一的「プロフィールを編集」）→ 完成度（48 环 + 4 项 + XS 直达缺项）→ 資料 4 个分区各一张卡（值 · 来源 两栏）→ 公開プレビュー（电脑右栏移下来）→ 参加 / 主催イベント → 招待コード', profilePage(false)],
+  ['プロフィール · 使用中', '入口：設定 › プロフィール。「名前・会社・役職」卡第二行 = プロフィール画像（当前头像 + XS「変更」→ 选头像底部抽屉，8 人像 × 8 底色；12-01 补）。顺序 = 更新の提案 横幅 → Orbit 名刺（日本名片版式，分区标题行右侧唯一的「プロフィールを編集」）→ 完成度（48 环 + 4 项 + XS 直达缺项）→ 資料 4 个分区各一张卡（值 · 来源 两栏）→ 公開プレビュー（电脑右栏移下来）→ 参加 / 主催イベント → 招待コード', profilePage(false)],
   ['プロフィール · 新用户（空）', '入口：同上（只填了名字的新用户）。名片上没填的写浅灰「未入力」（不画虚线）；完成度环 20% + XS「会社・役職を追加」；資料行给「＋ 追加」与「＋ 例：…」；预览写「（表示されません）」；没有主催イベント就不出那张卡；没有提案就不出横幅', profilePage(true)],
   ['プロフィールを編集（抽屉 560）', '入口：プロフィール › 名刺标题行「プロフィールを編集」（完成度 XS / 資料行「＋ 追加」打开同一页并聚焦该栏）。抽屉 → 整页：顶部实时预览（别人看到的参加者卡）；分区各一张卡，两列输入在手机上改单列；底部操作条 = 一句「あと1項目で完成です」+ キャンセル / 保存', editPage(false)],
   ['プロフィールを編集 · 出错', '入口：編集页 ›「保存」时。名字空着 → 红框 + 红字，「保存」变不可用，预览里名字变「未設定」；自己紹介超字数（计数红）；保存失败 → 顶部横幅', editPage(true)],
@@ -564,6 +580,11 @@ const BOARDS = [
   ['面談の詳細（Task › カレンダー）', '入口：Task › カレンダー › 予定の詳細「面談の詳細を開く」。详情页（‹ カレンダー，不画底栏）：对象头卡（56 头像 + 名字 22 + 確認済み + 来源一句 + 2×2 关键数字）→ 冲突横幅（このままにする / 動かす）→ 当天时间条（看得到 15 分重叠）+ Meet → 話すこと（带根据）→ メモ → 関連イベント；电脑页头的 面談をキャンセル / 編集 → 底部操作条', meetPage()],
   ['面談を動かす（Popover）', '入口：面談の詳細 › 冲突横幅「動かす」（按下态）。Popover → 底部面板：对象预览（面談 + いまの日程）+ 说明 + 3 个空档（复选）+「3 / 5 枠を選択」+ XS 候補を追加；底部 閉じる / 日程変更を提案（对方同意前不改原日程）', meetPage(moveSheet, 1)],
   ['面談をキャンセル（确认）', '入口：面談の詳細 › 底部「面談をキャンセル」。确认 → 底部面板：对象预览 + 三条后果 + 道歉下書き预览 + 一句「下書きまで」；三个按钮：戻る / キャンセルのみ 一行，推荐「キャンセルして下書きを作成」单独一行撑满（最靠近拇指）', meetPage(cancelSheet)],
+  '七 · マッチング情報の確認（登录后全局确认 MatchFieldsConfirm；电脑版 Modal → 底部面板，不能关）',
+  ['マッチング情報の確認 · 推定あり', '入口：登录后自动出现（无控件）：匹配资料还没确认（onboarding.matchFields.status = pending），每次整页载入检查一次。电脑版 Modal M → 底部面板（盖住底栏）；不能跳过 = 不画抓手、不画 ×、点背景不关。项目按「立場」决定：一般 = 立場 / 会社の事業 / 誰に売るか（+ 卖给企业或两者时 顧客の業界，选填）。每行 = 标签 +「推定」Tag + 值 +「根拠：「本人原话」」，点一行原位展开；底部只有一个「確認」撑满', homePage({ over: mfSheet('def') })],
+  ['マッチング情報の確認 · 編集中', '入口：同上 › 点「会社の事業」。原位展开：已选事业 = 主色 chip（× 外す）+ 填充式搜索框（中文・日本語・English）+ 结果块（命中字主色 · 第二行业界）+「業界から探す 129」+ 一行「業界：…」（由主营事业带出，只读）；改过的项「推定」与根拠消失', homePage({ over: mfSheet('edit') })],
+  ['マッチング情報の確認 · 未入力あり', '入口：同上 › 必填项空着时点「確認」。空着的那行标签与一句红字（errBusiness 原句），按钮上方「あと 1 項目：会社の事業」红字；顧客の業界 选填，空着不报错', homePage({ over: mfSheet('miss') })],
+  ['マッチング情報の確認 · 保存できない（投資家）', '入口：同上 › 保存失败时。立場 = 投資家：投資する業界 / 投資ステージ；按钮上方深色一句（saveError 原句，不是表单错误所以不用红），「確認」可再点', homePage({ over: mfSheet('fail') })],
 ];
 const render = () => {
   let n = 0, toc = '', out = '';

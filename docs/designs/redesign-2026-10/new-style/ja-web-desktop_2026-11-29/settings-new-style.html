@@ -109,8 +109,10 @@ const hero = (empty) => card('Orbit 名刺', xs('プロフィールを編集', '
 </div>`);
 const banner = `<div class="bnr">${I('refresh')}<span>プロフィールの更新の提案が 2件あります（新しい名刺 · iOrbit との会話）</span><span class="sp"></span><span class="btn3 xs">確認する</span></div>`;
 const add = (t = '追加') => xs(t, '', 'plus');
+/* 12-01：プロフィール画像の入口（产品 NsAvatarEntry「プロフィール画像 · 変更」→ 选头像浮层 shell-polish_2026-11-30/avatar-picker.html；8 人像 × 8 底色，无照片上传） */
+const avRow = `<div class="st3-r"><span class="l">プロフィール画像</span><div class="v"><span class="avM m self">佐</span></div><span class="st3-src">${xs('変更', '', 'pen')}</span></div>`;
 const profileFields = (empty) => card('プロフィール', '', sec('名前・会社・役職', '会社・役職が公開されます。',
-    fr('名前', '佐藤 健', 'self') + fr('会社', empty ? add() : '株式会社ミナトリンク', empty ? '' : 'card') + fr('役職', empty ? add() : '代表取締役', empty ? '' : 'card'))
+    fr('名前', '佐藤 健', 'self') + avRow + fr('会社', empty ? add() : '株式会社ミナトリンク', empty ? '' : 'card') + fr('役職', empty ? add() : '代表取締役', empty ? '' : 'card'))
   + sec('提供・求めていること', 'ここが埋まると、iOrbit が「あなたが力になれる相手」も見つけます',
     fr('力になれること', empty ? `<div class="st2-tags">${add('例：製造業の知見')}${add('紹介できる業界')}</div>` : chips(OFFER), empty ? '' : 'self')
     + fr('求めていること', empty ? `<div class="st2-tags">${add('例：投資家')}${add('会いたい業界')}</div>` : `<div class="st2-tags">${['見込み顧客', '販売代理店・チャネルパートナー', '投資家'].map((v, i) => `<span class="st3-sug${i === 0 ? ' hv' : ''}">${I('plus')}${v}${i === 0 ? `<i>${I('x')}</i>` : ''}</span>`).join('')}${add()}</div>`, empty ? '' : 'ai'))
@@ -322,7 +324,7 @@ const cancelModal = mdl('', '面談をキャンセルしますか？', '', `${ob
   `<span class="nt">${I('lock')}</span><span class="sp"></span><span class="btn3">戻る</span><span class="btn3">キャンセルのみ</span><span class="btn3 p">キャンセルして下書きを作成</span>`);
 
 const BOARDS = [
-  ['プロフィール · 使用中', '入口：左导航「設定」（默认页）/ 設定 子导航「プロフィール」。顶部横幅「更新の提案が 2件あります · 確認する」= 更新の提案 页的唯一入口（只在有提案时出现，页面画在 人脈 · 二级 E 组）。【二级样板手法】：①头卡 = 灰底舞台上一张真的 Orbit 名刺（72 self 头像 + 名字 22 + 会社·役職 + 力になれること / 求めていること）当主视觉，右侧完成度环 + 4 项清单 +「あと1項目で完成です」+ XS 直达缺项（对标 LinkedIn Profile strength、Notion 头卡）；②資料按 4 个分区（主色 12/600 小标题 + 产品原句说明），每行 名称 · 值 · 来源（本人 / 名刺から）三栏对齐，缺的项 =「＋ 追加」，AI 候补用 AttachmentCard；③右栏公開プレビュー = 别人在 参加者一覧 / 人物ページ 看到的那张卡（36 头像 + 名字 + 会社·役職 + 标签，隐藏项虚线 + 锁）+ 每项公开与否（对标 LinkedIn「View as」）；完成度并进头卡，不再单独一张卡', profilePage(false)],
+  ['プロフィール · 使用中', '入口：左导航「設定」（默认页）/ 設定 子导航「プロフィール」。資料「名前・会社・役職」第二行 = プロフィール画像（当前头像 +「変更」XS → 打开选头像浮层 8 人像 × 8 底色，见 shell-polish_2026-11-30/avatar-picker.html；对标 GitHub Public profile「Profile picture · Edit」、Slack プロフィール写真；12-01 补）。顶部横幅「更新の提案が 2件あります · 確認する」= 更新の提案 页的唯一入口（只在有提案时出现，页面画在 人脈 · 二级 E 组）。【二级样板手法】：①头卡 = 灰底舞台上一张真的 Orbit 名刺（72 self 头像 + 名字 22 + 会社·役職 + 力になれること / 求めていること）当主视觉，右侧完成度环 + 4 项清单 +「あと1項目で完成です」+ XS 直达缺项（对标 LinkedIn Profile strength、Notion 头卡）；②資料按 4 个分区（主色 12/600 小标题 + 产品原句说明），每行 名称 · 值 · 来源（本人 / 名刺から）三栏对齐，缺的项 =「＋ 追加」，AI 候补用 AttachmentCard；③右栏公開プレビュー = 别人在 参加者一覧 / 人物ページ 看到的那张卡（36 头像 + 名字 + 会社·役職 + 标签，隐藏项虚线 + 锁）+ 每项公开与否（对标 LinkedIn「View as」）；完成度并进头卡，不再单独一张卡', profilePage(false)],
   ['プロフィール · 新用户（空）', '入口：同上（只填了名字的新用户）。只填了名字：完成度环 20% + 4 项全空，XS 直达「会社・役職を追加」；名刺上没填的项 = 虚线「未設定」占位；資料行给真实的下一步（＋例：… / ＋ 追加）；预览里没填的写「（表示されません）」、公開する項目 写「未設定」；没有主催イベント就不出那张卡；没有提案就不出横幅', profilePage(true)],
   ['プロフィールを編集（抽屉 560）', '入口：設定 › プロフィール › 名刺卡「プロフィールを編集」（完成度「求めていることを追加」/ 資料行「＋ 追加」打开同一抽屉并聚焦该栏）。【手法】：顶部 = 实时预览条（别人看到的参加者卡缩略，随输入变，对标 GitHub Public profile 预览、LinkedIn 编辑时的卡片预览）；表单按分区小标题（主色 12/600）分组：名前（必填，可改名，11-28 已上线）→ 会社・役職 → 提供・求めていること（各 5 个）→ 自己紹介 80 字 → 連絡先（4 种，产品原句）→ 公開する項目；底栏 キャンセル / 保存（推荐最右）', profilePage(false, editDrawer(false))],
   ['プロフィールを編集 · 出错', '入口：編集抽屉 ›「保存」时。名字空着 → 字段报错且「保存」不可用，预览条里名字变「未設定」；自己紹介超字数；保存失败 → 抽屉内横幅', profilePage(false, editDrawer(true))],
