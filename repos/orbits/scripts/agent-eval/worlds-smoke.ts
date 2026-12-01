@@ -102,7 +102,7 @@ async function smoke(world: string, checks: Check[]): Promise<Record<string, unk
   const profile = await access.profile(actorId, fixture.accounts[main].locale);
   const profileFixture = records.find((r) => r.account === main && r.kind === "profile")!.data;
   push("own profile organization", profileFixture.org, (profile as Record<string, unknown> | null)?.organization ?? null);
-  const settings = await access.account(actorId);
+  const settings = await access.account(actorId, clock.toISOString());
   push("notification settings stored", true, typeof settings.notifications === "object");
   const tiers = (await runtime.client.query<{ n: string }>("select count(*) as n from orbit_records where workspace_id = $1 and user_id = $2 and collection_name ilike '%strength%'", [runtime.workspaceId, actorId])).rows[0];
   push("relationship tiers computed", true, Number(tiers.n) > 0);
