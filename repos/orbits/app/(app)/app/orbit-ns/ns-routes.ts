@@ -1,6 +1,8 @@
 // 新风格开关（WEB-1TO1-PLAN §3）：服务端环境变量 ORBIT_NS = 逗号分隔的页面键（network …）或 all；默认全关。
 // 开着的页面由新外壳 NsShell + 新页面渲染，旧壳 Orbit2026Shell 让开（见 Orbit2026Shell 的 nsPages）。
 export const NS_PAGES = {
+  // G2a: global overlay fixture key; entry belongs to NsShell, no new page route.
+  search: /^$/u,
   network: /^\/app\/contacts\/?$/u,
   home: /^\/app\/home\/?$/u,
   events: /^\/app\/events\/?$/u,

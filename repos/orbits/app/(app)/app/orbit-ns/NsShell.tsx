@@ -16,6 +16,8 @@ import { initials } from "../orbit-2026/ui/Basics";
 import { NS_LOGO_GLYPH } from "./kit/avatars.generated";
 import { Av } from "./ns-avatar";
 import { I, NsRoot, useNsText, type NsText } from "./ns-ui";
+import { useNsCommandPalette } from "./global/NsCommandPalette";
+import { nsUsesNewPalette, useNsPages } from "./ns-pages-context";
 import { useNsLayers, type NsLayers } from "./overlays/ns-overlay";
 
 type NavKey = "home" | "users" | "sparkle" | "calendar" | "task" | "inbox";
@@ -41,8 +43,12 @@ const NAV: readonly [NavKey, NsText, string][] = [
  *   有手机整页（mobilePage）时：手机画框只画那一页（不画壳层与胶囊），底部操作条放在画框里；离开整页时滚回原来的位置。
  */
 export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass, layers, desktopTop, frameClass }: { active: ActiveKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string; layers?: NsLayers; desktopTop?: ReactNode; frameClass?: string }) {
+  const [palette, setPalette] = useState(false);
+  // ⌘K：search 键开着才用新面板（G2a）；没开时与生产一致，仍是旧 CommandPalette。
+  const newPalette = nsUsesNewPalette(useNsPages());
+  const global = useNsCommandPalette(newPalette && palette, () => setPalette(false), newPalette);
   const shared = useNsLayers();
-  const page = layers?.mobilePage ?? shared?.mobilePage ?? null;
+  const page = global.mobilePage ?? layers?.mobilePage ?? shared?.mobilePage ?? null;
   const scrollBack = useRef<number | null>(null);
   const hasPage = Boolean(page);
   useEffect(() => {
@@ -53,7 +59,6 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
   const pathname = usePathname() ?? "";
   const t = useNsText();
   const dot = useInboxDot(language, pathname);
-  const [palette, setPalette] = useState(false);
   useCommandPaletteShortcut(() => setPalette(true));
   const user = useSession().data?.user;
   const me = user?.name ?? "";
@@ -89,13 +94,13 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
   return (
     <>
       <NsRoot
-        desktop={<>{desktopTop}{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{main}{layers?.desktop}{shared?.desktop}</section></>}
+        desktop={<>{desktopTop}{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{global.fixtureDesktop ?? main}{layers?.desktop}{shared?.desktop}{global.desktop}</section></>}
         mobile={page ? <><div className="mw-v">{page.body}</div>{page.bar}{layers?.mobileOverlay}{shared?.mobileOverlay}</>
           : mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</> : <><div className="mw-v">{mobileTop ? shellTop : null}{mobile}</div>{tab}{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</>}
         frameClass={frameClass}
-        rootClass={page ? [rootClass, "ns-x-network ns-x-mwn2"].filter(Boolean).join(" ") : rootClass}
+        rootClass={[page ? [rootClass, "ns-x-network ns-x-mwn2"].filter(Boolean).join(" ") : rootClass, global.rootClass].filter(Boolean).join(" ")}
       />
-      <Orbit2026Scope language={language}><CommandPalette open={palette} onClose={() => setPalette(false)} /></Orbit2026Scope>
+      {newPalette ? null : <Orbit2026Scope language={language}><CommandPalette open={palette} onClose={() => setPalette(false)} /></Orbit2026Scope>}
     </>
   );
 }

@@ -1,0 +1,835 @@
+{
+  "_note": "G2a: #1–7 (28 views). #8 (iOrbit landing presenter, 4 views) is not done and stays out of the committed list until it passes. Search fixtures use a browser-local confirmed-profile precondition; no DOM removal or server profile write.",
+  "defaults": {
+    "app-origin": "http://localhost:3045",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "lang": "ja"
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/global/**",
+    "repos/orbits/shared/mock/ns-design/global-search.ts",
+    "repos/orbits/app/(app)/app/orbit-ns/NsShell.tsx"
+  ],
+  "views": [
+    {
+      "id": "W-NS-GL-01DL",
+      "app": "/app/contacts?nsfx=large&nsg=initial",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 0,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 1 initial desktop light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-01DD",
+      "app": "/app/contacts?nsfx=large&nsg=initial",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 0,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 1 initial desktop dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-01ML",
+      "app": "/app/contacts?nsfx=large&nsg=initial",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 0,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 1 initial mobile light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-01MD",
+      "app": "/app/contacts?nsfx=large&nsg=initial",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 1,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 1 initial mobile dark",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-02DL",
+      "app": "/app/contacts?nsfx=large&nsg=name",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 1,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 2 name desktop light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-02DD",
+      "app": "/app/contacts?nsfx=large&nsg=name",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 1,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 2 name desktop dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-02ML",
+      "app": "/app/contacts?nsfx=large&nsg=name",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 2,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 2 name mobile light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-02MD",
+      "app": "/app/contacts?nsfx=large&nsg=name",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 3,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 2 name mobile dark",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-03DL",
+      "app": "/app/contacts?nsfx=large&nsg=semantic",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 2,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 3 semantic desktop light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-03DD",
+      "app": "/app/contacts?nsfx=large&nsg=semantic",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 2,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 3 semantic desktop dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-03ML",
+      "app": "/app/contacts?nsfx=large&nsg=semantic",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 4,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 3 semantic mobile light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-03MD",
+      "app": "/app/contacts?nsfx=large&nsg=semantic",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 5,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 3 semantic mobile dark",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-04DL",
+      "app": "/app/contacts?nsfx=large&nsg=empty",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 3,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 4 empty desktop light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-04DD",
+      "app": "/app/contacts?nsfx=large&nsg=empty",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 3,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 4 empty desktop dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-04ML",
+      "app": "/app/contacts?nsfx=large&nsg=empty",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 6,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 4 empty mobile light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-04MD",
+      "app": "/app/contacts?nsfx=large&nsg=empty",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 7,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 4 empty mobile dark",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-05DL",
+      "app": "/app/contacts?nsfx=large&nsg=loading",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 4,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 5 loading desktop light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-05DD",
+      "app": "/app/contacts?nsfx=large&nsg=loading",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 4,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 5 loading desktop dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-05ML",
+      "app": "/app/contacts?nsfx=large&nsg=loading",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 8,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 5 loading mobile light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-05MD",
+      "app": "/app/contacts?nsfx=large&nsg=loading",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 9,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 5 loading mobile dark",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-06DL",
+      "app": "/app/contacts?nsfx=large&nsg=failed",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 5,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 6 failed desktop light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-06DD",
+      "app": "/app/contacts?nsfx=large&nsg=failed",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 5,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 6 failed desktop dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-06ML",
+      "app": "/app/contacts?nsfx=large&nsg=failed",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 10,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 6 failed mobile light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-06MD",
+      "app": "/app/contacts?nsfx=large&nsg=failed",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 11,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 6 failed mobile dark",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-07DL",
+      "app": "/app/contacts?nsfx=large&nsg=ask",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 6,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 7 ask desktop light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-07DD",
+      "app": "/app/contacts?nsfx=large&nsg=ask",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 6,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 7 ask desktop dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-07ML",
+      "app": "/app/contacts?nsfx=large&nsg=ask",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 12,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 7 ask mobile light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-07MD",
+      "app": "/app/contacts?nsfx=large&nsg=ask",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 13,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 7 ask mobile dark",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    }
+  ]
+}

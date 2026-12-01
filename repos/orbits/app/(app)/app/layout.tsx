@@ -27,6 +27,7 @@ import { EmailVerificationNotice } from "./orbit-2026/email-verification/EmailVe
 import { Orbit2026Shell } from "./orbit-2026/shell/Orbit2026Shell";
 import { MatchFieldsConfirmHost } from "./orbit-2026/profile-match/MatchFieldsConfirm";
 import { NsAvatarMode } from "./orbit-ns/ns-avatar";
+import { NsPagesProvider } from "./orbit-ns/ns-pages-context";
 import { nsDesignAvatarsOn, nsEnabledPages } from "./orbit-ns/ns-routes";
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
@@ -41,6 +42,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   // Capture the build that produced this page, before the live endpoint can change.
   const build = process.env.VERCEL_GIT_COMMIT_SHA?.trim();
   const currentBuildId = build && /^[a-f\d]{7,40}$/iu.test(build) ? build : undefined;
+  const nsPages = nsEnabledPages();
 
   return (
     <SessionProvider refetchOnWindowFocus={false} session={session}>
@@ -64,9 +66,12 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
               页面不再自己挂顶栏。壳自己按路由决定是否出现（公开页、登录页、管理台不出现）。 */}
           {/* 新风格人像头像：本机设计稿示例数据模式下按设计稿规则挑（门禁逐像素一致）；其余按联系人 / 用户 ID。 */}
           <NsAvatarMode design={nsDesignAvatarsOn()}>
-            <Orbit2026Shell language={language} signedIn={Boolean(session?.user)} currentBuildId={currentBuildId} nsPages={nsEnabledPages()}>
-              {children}
-            </Orbit2026Shell>
+            {/* 新风格开关的客户端副本（NsShell 据 search 键决定 ⌘K 用新面板还是旧 CommandPalette）。 */}
+            <NsPagesProvider pages={nsPages}>
+              <Orbit2026Shell language={language} signedIn={Boolean(session?.user)} currentBuildId={currentBuildId} nsPages={nsPages}>
+                {children}
+              </Orbit2026Shell>
+            </NsPagesProvider>
           </NsAvatarMode>
           {/* 全站名片解析提醒：上传/识别在后台继续，完成后在任意页面弹出（新用户引导.dc.html 621–650）。 */}
           <CardBatchHost />
