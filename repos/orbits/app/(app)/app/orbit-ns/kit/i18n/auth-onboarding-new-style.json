@@ -185,7 +185,7 @@
  },
  "変更してログインへ": {
   "zh": "修改密码并返回登录",
-  "en": "Change password and return to sign in"
+  "en": "Save & sign in"
  },
  "パスワードを更新しました": {
   "zh": "密码已更新",
@@ -477,11 +477,11 @@
  },
  "決裁者・購買担当": {
   "zh": "决策者、采购负责人",
-  "en": "Decision makers · buyers"
+  "en": "Buyers"
  },
  "候補者・紹介者": {
   "zh": "候选人、推荐人",
-  "en": "Candidates · referrers"
+  "en": "Candidates"
  },
  "提携先探し": {
   "zh": "寻找合作伙伴",
@@ -549,7 +549,7 @@
  },
  "見込み顧客": {
   "zh": "潜在客户",
-  "en": "Potential customers"
+  "en": "Prospects"
  },
  "販売代理店・チャネルパートナー": {
   "zh": "渠道合作伙伴",
@@ -1169,7 +1169,7 @@
  },
  "VC・投資家": {
   "zh": "VC / 投资人",
-  "en": "VCs & investors"
+  "en": "Investors"
  },
  "購買担当": {
   "zh": "采购负责人",
@@ -1609,7 +1609,7 @@
  },
  "変更": {
   "zh": "修改",
-  "en": "Change"
+  "en": "Edit"
  },
  "質問": {
   "zh": "提问",

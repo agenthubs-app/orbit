@@ -49,7 +49,7 @@ const DRAFT_CARD: NsAtt = {
   icon: "mail",
   key: "draft",
   mobile: {
-    chip: { kind: "plain", label: { ja: "未送信", zh: "未发送", en: "Not sent" } },
+    chip: { kind: "plain", label: { ja: "未送信", zh: "未发送", en: "Unsent" } },
     foot: { buttons: [{ label: { ja: "書き直す", zh: "重写", en: "Rewrite" } }, { label: { ja: "コピー", zh: "复制", en: "Copy" } }, { icon: "pen", label: { ja: "開く", zh: "打开", en: "Open" }, primary: true }], note: "伊藤 直子さん宛" },
     n: undefined,
   },

@@ -24,12 +24,12 @@ export function nsGoingDesignFixture(variant: NsGoingFixtureVariant = "default")
     }],
     past: [
       { id: "e4", href: "/app/events", month: 6, day: 21, past: true, title: "第4回 中日创业交流会", sub: "6/21（土）· 勝どき", tag: { k: "plain", l: { ja: "参加した", zh: "参加了", en: "Attended" } },
-        mm: { ja: "次の一手 2 / 3", zh: "下一步 2 / 3", en: "Next step 2 / 3" }, people: { initials: ["王", "高", "清"], label: { ja: "会った人 3", zh: "见过的人 3", en: "People met 3" } }, act: { label: { ja: "ふりかえり", zh: "回顾", en: "Recap" }, href: "/app/events" } },
+        mm: { ja: "次の一手 2 / 3", zh: "下一步 2 / 3", en: "Next step 2 / 3" }, people: { initials: ["王", "高", "清"], label: { ja: "会った人 3", zh: "见过的人 3", en: "Met 3" } }, act: { label: { ja: "ふりかえり", zh: "回顾", en: "Recap" }, href: "/app/events" } },
       { id: "e3", href: "/app/events", month: 5, day: 24, past: true, title: "第3回 中日创业交流会", sub: "5/24（日）· 銀座", tag: { k: "plain", l: { ja: "参加した", zh: "参加了", en: "Attended" } },
-        mm: { ja: "次の一手 確定済み", zh: "下一步 已确定", en: "Next step done" }, people: { initials: ["伊", "佐"], label: { ja: "会った人 2", zh: "见过的人 2", en: "People met 2" } }, act: { label: { ja: "ふりかえり", zh: "回顾", en: "Recap" }, href: "/app/events" } },
+        mm: { ja: "次の一手 確定済み", zh: "下一步 已确定", en: "Next step done" }, people: { initials: ["伊", "佐"], label: { ja: "会った人 2", zh: "见过的人 2", en: "Met 2" } }, act: { label: { ja: "ふりかえり", zh: "回顾", en: "Recap" }, href: "/app/events" } },
     ],
     // 一级稿的准备清单末行是旧句「当日の席（前日に決まります）」；events-detail 稿是新句（开始 1 小时前公开）。
-    prep: (() => { const p = nsEventsDesignFixture("default").prep; return p ? { ...p, checks: p.checks?.map((c) => (c.state === "wait" ? { ...c, label: { ja: "席とおすすめ（開始 1 時間前に公開）", zh: "座位和推荐（开始前 1 小时公开）", en: "Seats & picks (shown 1 hour before)" } } : c)) ?? null } : null; })(),
+    prep: (() => { const p = nsEventsDesignFixture("default").prep; return p ? { ...p, checks: p.checks?.map((c) => (c.state === "wait" ? { ...c, label: { ja: "席とおすすめ（開始 1 時間前に公開）", zh: "座位和推荐（开始前 1 小时公布）", en: "Seat and picks (out 1 hour before)" } } : c)) ?? null } : null; })(),
   };
 }
 
@@ -55,7 +55,7 @@ export function nsAssessDesignFixture(variant: NsAssessFixtureVariant = "default
       kind: "result", id: "a1", src: { t: { ja: "{v} から読み取りました · {d}", zh: "已从 {v} 读取 · {d}", en: "Read from {v} · {d}" }, p: { v: "peatix.com", d: "11/27" } }, url: "https://peatix.com",
       month: 12, day: 12, title: "シリーズA 実務勉強会 #12", org: "スタートアップ CFO 会",
       kv: [
-        { l: { ja: "日時", zh: "日期", en: "Date" }, v: "12/12（金）19:00–21:00", r: { ja: "予定は空いています", zh: "当天日程空着", en: "You're free then" } },
+        { l: { ja: "日時", zh: "日期", en: "Date" }, v: "12/12（金）19:00–21:00", r: { ja: "予定は空いています", zh: "那天有空", en: "You're free" } },
         { l: { ja: "場所", zh: "地点", en: "Place" }, v: "オンライン" },
         { l: { ja: "参加費", zh: "费用", en: "Fee" }, v: "¥3,000" },
         { l: { ja: "登壇", zh: "演讲", en: "Talk" }, v: "3名", s: "VC 2 · 弁護士 1", desktopOnly: true },
@@ -65,7 +65,7 @@ export function nsAssessDesignFixture(variant: NsAssessFixtureVariant = "default
         { icon: "target", main: "目標の「資金調達」に近いテーマ", basis: "イベント説明より", warn: false },
       ],
       relM: [{ icon: "target", main: "目標の「資金調達」に近いテーマ", basis: "イベント説明より", warn: false }],
-      note: { t: { ja: "読み取れなかった項目：{v}", zh: "没读到的项目：{v}", en: "Couldn't read: {v}" }, p: { v: { ja: "参加者の構成", zh: "参加者构成", en: "who's attending" } } },
+      note: { t: { ja: "読み取れなかった項目：{v}", zh: "没读到的项目：{v}", en: "Couldn't read: {v}" }, p: { v: { ja: "参加者の構成", zh: "参加者构成", en: "Who's coming" } } },
       decision: null,
     },
   };

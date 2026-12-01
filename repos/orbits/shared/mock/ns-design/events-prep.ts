@@ -4,7 +4,7 @@ import type { NsPrepFixtureVariant, NsPrepPerson, NsPrepVM } from "../../../app/
 import { PX } from "../../../app/(app)/app/orbit-ns/events/prep/prep-copy";
 
 const goal = { k: "goal", l: { ja: "起業家", zh: "创业者", en: "Founder" } };
-const inv = { k: "goal", l: { ja: "投資家", zh: "投资人", en: "Investor" } };
+const inv = { k: "goal", l: { ja: "投資家", zh: "投资人", en: "Investors" } };
 const known = { k: "offer", l: PX.known };
 const p = (id: string, a: string, name: string, nameM: string, sub: string, tag: NsPrepPerson["tag"], why: string, hist: NsPrepPerson["hist"]): NsPrepPerson => ({
   id, a, seed: null, name, nameM, sub, tag, why, hist,

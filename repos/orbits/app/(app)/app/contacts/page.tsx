@@ -24,12 +24,14 @@ export default async function AppContactsPage({ searchParams }: { searchParams?:
   // 新风格试点（sprints/NS-new-style/WEB-1TO1-PLAN.md NSW1）：开关打开时走新页面；本机门禁用设计稿示例数据（ORBIT_REDESIGN_MOCK=ns-network），否则读现有接口。
   if (nsEnabledPages().includes("network")) {
     if (nsDesignFixtureOn("network")) {
-      const { nsNetworkDesignFixture } = await import("../../../../shared/mock/ns-design/network");
+      const { nsNetworkDesignFixture, nsNetworkLargeFixture } = await import("../../../../shared/mock/ns-design/network");
       const { NS_NETWORK_OVERLAYS, nsNetworkOverlayFixture } = await import("../../../../shared/mock/ns-design/network-overlays");
       // NSW4-A 浮层画板（network-detail 稿）：?nsfx= 打开即在那个浮层（底页 = 示例人脈）。
       const raw = (await (searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>))).nsfx;
       const overlay = NS_NETWORK_OVERLAYS.find((v) => v === (Array.isArray(raw) ? raw[0] : raw));
       // NSW4-B：network-detail 稿 A7「人脈 · 読み込み中（骨架）」。
+      // NSW5 手机三语：network-mobile 稿「人脈 · 大量（286 人）」。
+      if ((Array.isArray(raw) ? raw[0] : raw) === "large") return <NsNetworkScreen fixture={nsNetworkLargeFixture()} nowIso={new Date().toISOString()} />;
       if ((Array.isArray(raw) ? raw[0] : raw) === "loading") return <NsNetworkScreen fixture={nsNetworkDesignFixture()} loading nowIso={new Date().toISOString()} />;
       if (overlay) { const fx = nsNetworkOverlayFixture(overlay); return <NsNetworkScreen fixture={fx.vm ?? nsNetworkDesignFixture()} overlays={fx.actions} nowIso={new Date().toISOString()} />; }
       return <NsNetworkScreen fixture={nsNetworkDesignFixture()} nowIso={new Date().toISOString()} />;

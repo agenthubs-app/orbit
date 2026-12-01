@@ -121,7 +121,7 @@
  },
  "山本 彩さんに資料を再送": {
   "zh": "给 山本 彩 重发资料",
-  "en": "Resend materials to 山本 彩"
+  "en": "Resend to 山本 彩"
  },
  "約束": {
   "zh": "约定",
@@ -129,7 +129,7 @@
  },
  "DD 資料の最新版を送ると伝えた": {
   "zh": "说过会发最新版 DD 资料",
-  "en": "Said you'd send the latest DD materials"
+  "en": "Promised DD deck"
  },
  "山本 彩": {
   "zh": "山本 彩",
@@ -145,7 +145,7 @@
  },
  "3 日前の面談 · 下書きあり": {
   "zh": "3 天前面谈过 · 已有草稿",
-  "en": "Met 3 days ago · draft ready"
+  "en": "3 days ago · draft ready"
  },
  "高橋さんに DD 資料を送る": {
   "zh": "给高橋发 DD 资料",
@@ -161,7 +161,7 @@
  },
  "早割あと 2 日 · 参加予定に入っています": {
   "zh": "早鸟还剩 2 天 · 已在将参加中",
-  "en": "Early bird ends in 2 days · In your Going list"
+  "en": "Early bird: 2 days · Going"
  },
  "VC 5 社にメール": {
   "zh": "给 5 家 VC 发邮件",
@@ -253,7 +253,7 @@
  },
  "共通の関心：製造業の販路": {
   "zh": "共同关注：制造业销售渠道",
-  "en": "Shared interest: manufacturing sales channels"
+  "en": "Shared: mfg sales channels"
  },
  "プランの確認": {
   "zh": "计划确认",
@@ -289,7 +289,7 @@
  },
  "プロフィールの「求めていること」を書く": {
   "zh": "填写个人资料中的「在找什么」",
-  "en": "Fill in \"What you're looking for\" on your profile"
+  "en": "Add “Looking for” to your profile"
  },
  "イベントの席決めとおすすめに使われます": {
   "zh": "用于活动排座和推荐",

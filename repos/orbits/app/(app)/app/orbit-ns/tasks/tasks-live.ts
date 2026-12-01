@@ -137,14 +137,14 @@ type ProfileAnswer = z.infer<typeof profileSchema>;
 const UPCOMING_PATH = "/api/events/mine?range=upcoming";
 const MISSING: Record<string, NsText> = { companyRole: { ja: "会社・役職", zh: "公司・职位", en: "Company & role" }, offering: { ja: "できること", zh: "我能提供", en: "I can help with" }, seeking: { ja: "求めていること", zh: "在寻找", en: "Looking for" }, intro: { ja: "自己紹介", zh: "自我介绍", en: "Intro" } };
 const SCAN: NsText = { ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" };
-const SNAP: NsText = { ja: "撮るだけで連絡先になります", zh: "拍一下就能变成联系人", en: "Snap a card to add a contact" };
+const SNAP: NsText = { ja: "撮るだけで連絡先になります", zh: "拍一下就成为联系人", en: "Snap a card, get a contact" };
 const WD = { ja: ["日", "月", "火", "水", "木", "金", "土"], zh: ["日", "一", "二", "三", "四", "五", "六"], en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] } as const;
 
 function fallbackMoves(profile: ProfileAnswer | null, upcoming: MyEventsResponse | null, summary: ContactCardSummaryDTO | null, now: Date): NsNextMove[] {
   const out: NsNextMove[] = [];
   const missing = (profile?.completeness?.card?.items ?? []).filter((i) => !i.done && MISSING[i.key]).map((i) => i.key);
   if (missing.includes("seeking")) {
-    out.push({ key: "fb:seeking", title: { ja: "プロフィールの「求めていること」を書く", zh: "填写个人资料中的「在找什么」", en: "Fill in \"What you're looking for\" on your profile" },
+    out.push({ key: "fb:seeking", title: { ja: "プロフィールの「求めていること」を書く", zh: "填写个人资料中的「在找什么」", en: "Add “Looking for” to your profile" },
       reason: { ja: "イベントの席決めとおすすめに使われます", zh: "用于活动排座和推荐", en: "Used for event seating and recommendations" }, reasonIcon: "user", draft: null,
       primary: { kind: "link", href: "/app/profile?edit=tags", icon: "pen", label: { ja: "書く", zh: "去填写", en: "Write" } }, taskId: null, ctx: null, fallback: true });
   } else if (missing.length) {
@@ -166,7 +166,7 @@ function fallbackMoves(profile: ProfileAnswer | null, upcoming: MyEventsResponse
     ? { key: "fb:scan-first", title: { ja: "最初の名刺をスキャンする", zh: "扫描第一张名片", en: "Scan your first card" },
       reason: { ja: "まだ人脈が 0 人です。撮るだけで連絡先になります", zh: "人脉还是 0 人。拍一下就能变成联系人", en: "Your network is empty. Snap a card to add a contact" }, mobileReason: SNAP, reasonIcon: "card", draft: null,
       primary: { kind: "link", href: "/app/contacts/new/scan", icon: "scan", label: SCAN }, taskId: null,
-      ctx: { title: { ja: "はじめての名刺", zh: "第一张名片", en: "Your first card" }, sub: { ja: "いまの人脈 0 人", zh: "现在人脉 0 人", en: "0 people in your network" } }, fallback: true }
+      ctx: { title: { ja: "はじめての名刺", zh: "第一张名片", en: "Your first card" }, sub: { ja: "いまの人脈 0 人", zh: "现在的人脉 0 人", en: "Network: 0" } }, fallback: true }
     : { key: "fb:scan", title: { ja: "名刺をスキャンする", zh: "扫描名片", en: "Scan a card" }, reason: SNAP, reasonIcon: "card", draft: null,
       primary: { kind: "link", href: "/app/contacts/new/scan", icon: "scan", label: SCAN }, taskId: null, ctx: null, fallback: true });
   return out;

@@ -6,6 +6,7 @@
 //   2) 字体名 "Inter" / "Noto Sans JP" / "Noto Sans SC" → next/font 变量（同一份 Google 字体文件，构建时自托管）。
 //   3) `[data-theme="x"]` 同时认 html[data-theme]（themeSelector）。
 //   4) 文件头写来源与内容哈希（--check 比对用）。
+//   5) 三语字体的 `html[data-i18n][lang…]` → `html[lang][lang…]`（产品 <html> 只有 lang，见 i18nSelector）。
 // 用法：node scripts/design/sync-ns-kit.mjs           写入 app/(app)/app/orbit-ns/kit/
 //       node scripts/design/sync-ns-kit.mjs --check   只检查产品副本是否与 kit 一致（不一致退出码 1）
 import { createHash } from "node:crypto";
@@ -91,6 +92,15 @@ export function themeSelector(sel) {
 }
 
 /**
+ * 三语字体（NSW5）：设计稿三语页在 <html data-i18n="页名" lang="ja|zh-CN|en"> 上切字体栈（ns.css「三语字体」一节）。
+ * 产品的 <html> 没有 data-i18n，但 lang 由根 layout / OrbitLanguageProvider 按当前语言写好（ja / zh-CN / en）。
+ * 把 `html[data-i18n]` 换成 `html[lang]`：同样一个属性选择器，特异度不变；ja 不命中 zh / en 两条，日文像素不变。
+ */
+export function i18nSelector(sel) {
+  return sel.replace(/^html\[data-i18n\](?=\[lang)/u, "html[lang]");
+}
+
+/**
  * 页面扩展样式（ns-ext-<区>.css / ns-mobile-ext-<区>.css）在设计稿里只被自己那一页加载；产品里 CSS 是全局的，
  * 所以给它们的主体（最后一节）加 `:where(.ns-x-<区>, .ns-x-<区> *)`（零特异度）：只作用于标了 ns-x-<区> 的元素及其子孙。
  * 用法：借用别页的浮层（如 人脈 的絞り込み Popover 来自 network-detail 稿）时，在浮层根元素上加 ns-x-network。
@@ -110,7 +120,7 @@ function transform(css, from) {
   const ext = extScope(from);
   root.walkRules((rule) => {
     if (rule.parent?.type === "atrule" && /keyframes$/u.test(rule.parent.name)) return;
-    rule.selector = splitList(rule.selector).map(scopeSelector).map(themeSelector).map((sel) => (ext ? subjectScoped(sel, ext) : sel)).join(",\n");
+    rule.selector = splitList(rule.selector).map(i18nSelector).map(scopeSelector).map(themeSelector).map((sel) => (ext ? subjectScoped(sel, ext) : sel)).join(",\n");
   });
   root.walkDecls((decl) => {
     if (decl.prop === "font-family" || decl.prop === "font" || decl.prop.startsWith("--")) {

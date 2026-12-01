@@ -6,7 +6,7 @@ import { NsSettingsPage, type NsSettingsMe } from "../NsSettingsFrame";
 
 const PT = {
   title: { ja: "権限", zh: "权限", en: "Permissions" },
-  soon: { ja: "準備中", zh: "正在准备", en: "Coming soon" },
+  soon: { ja: "準備中", zh: "准备中", en: "Coming soon" },
   body: { ja: "この設定は、もう少しで使えるようになります。", zh: "这项设置还需要一点时间。", en: "This setting will be available soon." },
 } satisfies Record<string, NsText>;
 

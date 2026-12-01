@@ -57,7 +57,7 @@ export function nsInboxDesignFixture(variant: NsInboxFixtureVariant = "default")
     thread: fresh ? null : {
       id: "c1", name: "高橋 美咲", initial: "高", tone: "mc1", org: "青葉ベンチャーズ · パートナー",
       tags: [{ kind: "goal", text: { ja: "プラン Step 3", zh: "计划 Step 3", en: "Plan Step 3" } }, { kind: "offer", text: { ja: "SaaS 投資", zh: "SaaS 投资", en: "SaaS investing" } }],
-      facts: [{ label: { ja: "求めていること", zh: "在找", en: "Looking for" }, value: "製造業 × SaaS のスタートアップ" }, { label: { ja: "出会い", zh: "相识", en: "Met at" }, value: "第4回 中日创业交流会 · 6/21" }],
+      facts: [{ label: { ja: "求めていること", zh: "在寻找", en: "Looking for" }, value: "製造業 × SaaS のスタートアップ" }, { label: { ja: "出会い", zh: "相识", en: "How you met" }, value: "第4回 中日创业交流会 · 6/21" }],
       profileHref: "/app/contacts",
       days: [
         { key: "d1", label: "11/26", items: [
@@ -79,7 +79,7 @@ export function nsInboxDesignFixture(variant: NsInboxFixtureVariant = "default")
     decisions: fresh ? [] : [{
       id: "dec1",
       src: { ja: "iOrbit からの変更案 · あと 20 時間有効", zh: "来自 iOrbit 的修改建议 · 20 小时后失效", en: "Change suggested by iOrbit · expires in 20 hours" },
-      mobileSrc: { ja: "iOrbit の変更案 · 11/26 のやり取りから · あと 20 時間", zh: "iOrbit 的修改建议 · 来自 11/26 的往来记录 · 还剩 20 小时", en: "iOrbit change · from your 11/26 interaction · 20 h left" },
+      mobileSrc: { ja: "iOrbit の変更案 · 11/26 のやり取りから · あと 20 時間", zh: "iOrbit 的修改建议 · 来自 11/26 的对话 · 还剩 20 小时", en: "iOrbit change proposal · from 11/26 chat · 20 hrs left" },
       title: "「VC・投資家」リストに高橋 美咲さんを追加", sub: "Step 3 の候補 · 11/26 のやり取りから", canSkip: true,
     }],
     selectedNotif: fresh ? null : "n1",

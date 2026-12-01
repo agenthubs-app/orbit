@@ -42,7 +42,7 @@ const LIVE_TX = {
   copiedLink: { ja: "リンクをコピーしました", zh: "已复制链接", en: "Link copied" },
   deleted: { ja: "削除しました", zh: "已删除", en: "Deleted" },
   composing: { ja: "回答をまとめています…", zh: "正在整理回答…", en: "Putting the answer together…" },
-  usually: { ja: "通常 1 分以内です", zh: "通常 1 分钟以内", en: "Usually under a minute" },
+  usually: { ja: "通常 1 分以内です", zh: "通常不到 1 分钟", en: "Usually under a minute" },
   sources: { ja: "参照：{list}", zh: "参考：{list}", en: "Sources: {list}" },
   contextOn: { ja: "{route} · {n}人", zh: "{route} · {n}位联系人", en: "{route} · {n} people" },
   contextOff: { ja: "オフ · 人脈ページの情報は送信しません", zh: "关闭 · 不发送人脉页面信息", en: "Off · Contact page data is excluded" },

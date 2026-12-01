@@ -15,6 +15,13 @@ import { NS_REG_LABEL, useNsRegisterLive } from "./register-live";
 import type { NsRegEvent, NsRegFixture, NsRegItem, NsRegSession } from "./register-vm";
 
 const SHORT: Record<NsRegItem["key"], NsText> = { company: RG.iCompany, purpose: RG.iPurpose, target: RG.iTarget, offer: RG.sOffer, topics: RG.sTopics };
+/** 「会社・役職・業界は…」：最后两项之间用 pfAnd（英文 "A, B and C"），句首大写（英文；中日无影响）。 */
+function prefilledLine(t: NsTextFn, items: readonly NsText[]): string {
+  const xs = items.map((x) => t(x));
+  const list = xs.length > 1 ? `${xs.slice(0, -1).join(t(RG.pfSep))}${t(RG.pfAnd)}${xs[xs.length - 1]}` : xs[0] ?? "";
+  const line = t(RG.prefilled, { items: list });
+  return line.charAt(0).toUpperCase() + line.slice(1);
+}
 const pct = (i: number, n: number) => `${Math.round((Math.max(0, i) / Math.max(1, n)) * 100)}%`;
 
 /** FLOW(cur)：申込 → 参加確定 → グループ公開 → 当日。 */
@@ -97,7 +104,7 @@ function RegisterView({ s, toast }: { s: NsRegSession; toast: NsText | null }) {
     left = (
       <div className="card">
         {s.step ? <div className="ev2-prog"><span>{t(RG.questionNum)}<b>{s.step.index}</b> / {s.step.total}</span><div className="ev2-bar"><i style={{ width: pct(s.step.index, s.step.total) }} /></div><span>{t(RG.remain, { m: s.step.remaining })}</span></div> : null}
-        {s.prefilled && s.step ? <div className="bnr ok"><I n="check" /><span>{t(RG.prefilled, { items: s.prefilled.map((x) => t(x)).join(t(RG.pfSep)) })}</span></div> : null}
+        {s.prefilled && s.step ? <div className="bnr ok"><I n="check" /><span>{prefilledLine(t, s.prefilled)}</span></div> : null}
         {s.step ? <div className="ev2-gap" /> : null}
         <div className="msgs ev2-thr">
           {s.history.map((h, i) => <HistoryPair key={i} prompt={h.prompt} answer={h.answer} />)}

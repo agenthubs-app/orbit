@@ -18,7 +18,7 @@ import { NS_EMPTY_FILTERS, nsNetworkMatchCount, type NsNetworkFilters, type NsNe
 const STAGE_KEY = { active: "stageActive", nurture: "stageNurture" } as const;
 const MET_KEY = { event: "metEvent", referral: "metReferral", visit: "metVisit", other: "metOther" } as const;
 const DENSITY_KEY = { 1: "density1", 2: "density2", 3: "density3" } as const;
-const TIERS = [["core", { ja: "コア", zh: "核心", en: "Core" }], ["active", { ja: "やりとりあり", zh: "有往来", en: "In touch" }], ["new", { ja: "新しい", zh: "新认识", en: "New" }], ["dormant", { ja: "休眠中", zh: "休眠中", en: "Dormant" }]] as const;
+const TIERS = [["core", { ja: "コア", zh: "核心", en: "Core" }], ["active", { ja: "やりとりあり", zh: "有往来", en: "Active" }], ["new", { ja: "新しい", zh: "新认识", en: "New" }], ["dormant", { ja: "休眠中", zh: "休眠", en: "Dormant" }]] as const;
 
 /** 草稿条件 + 实时「該当 N 人」（演示数据时不读接口）。 */
 function useDraft(applied: NsNetworkFilters, input: { open: boolean; query: string; tab: NsNetworkTab; summary: ContactCardSummaryDTO | null; live: boolean }) {

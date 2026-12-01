@@ -36,7 +36,7 @@ export const IX = {
   week: { ja: "今週", zh: "本周", en: "This week" },
   earlier: { ja: "それ以前", zh: "更早", en: "Earlier" },
   latest: { ja: "{name}：「{text}」 · {time}", zh: "{name}：「{text}」 · {time}", en: "{name}: “{text}” · {time}" },
-  secretary: { ja: "秘書", zh: "秘书", en: "Secretary" },
+  secretary: { ja: "秘書", zh: "助手", en: "Assistant" },
   reminder: { ja: "リマインダー", zh: "提醒", en: "Reminder" },
   suggestion: { ja: "提案", zh: "建议", en: "Suggestion" },
   update: { ja: "更新", zh: "更新", en: "Update" },

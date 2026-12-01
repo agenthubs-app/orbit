@@ -1,0 +1,1665 @@
+{
+ "_note": "NSW5 三语（电脑 1440）像素门禁：从各 web-NS-*.json 挑代表画板（每页 2–4 张浅色 + 1 张深色），设计侧 = trilingual-web-desktop_2026-11-29（kit ns.js 按 localStorage orbit-ns-lang 翻译），实现侧 = cookie orbit-lang（compare-redesign 的 lang 字段）；每条 init-script 追加：移除异步弹出的「资料匹配字段 确认」弹窗；实现侧 data-i18n（compare-redesign）：只把整段恰好出现在 shared/mock/ns-design 源码里、又在该页词典里的文本节点按同一份词典换成 zh / en（示例数据在产品里是数据、不随界面语言变，设计稿却会翻译它；界面文字不碰，所以界面文案与词典不一致仍会被抓到）。各条的 steps / wait-for / app-remove 原样取自来源清单（defaults 已展开到每条，app-origin 用命令行 --app-origin）。生成脚本见 WEB-1TO1-PLAN §10 NSW5。",
+ "defaults": {
+  "app-origin": "http://localhost:3058",
+  "grid": 100,
+  "data-i18n": "repos/orbits/shared/mock/ns-design",
+  "attribution": "scripts/visual/attribution-NS-trilingual-desktop.json"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/app/(app)/app/orbit-2026/ui/**",
+  "repos/orbits/app/(app)/app/orbit-2026/tokens.css",
+  "repos/orbits/shared/design/tokens.json",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/analysis.ts",
+  "repos/orbits/shared/mock/ns-design/network-overlays.ts",
+  "repos/orbits/shared/mock/ns-design/network.ts",
+  "repos/orbits/shared/mock/ns-design/contact.ts",
+  "repos/orbits/shared/mock/ns-design/add.ts",
+  "repos/orbits/shared/mock/ns-design/events-after.ts",
+  "repos/orbits/shared/mock/ns-design/events-detail.ts",
+  "repos/orbits/shared/mock/ns-design/events-going.ts",
+  "repos/orbits/shared/mock/ns-design/events-people.ts",
+  "repos/orbits/shared/mock/ns-design/events-prep.ts",
+  "repos/orbits/shared/mock/ns-design/events-register.ts",
+  "repos/orbits/shared/mock/ns-design/events-venue.ts",
+  "repos/orbits/shared/mock/ns-design/events.ts",
+  "repos/orbits/shared/mock/ns-design/tasks.ts",
+  "repos/orbits/shared/mock/ns-design/tasks-calendar.ts",
+  "repos/orbits/shared/mock/ns-design/tasks-memo.ts",
+  "repos/orbits/shared/mock/ns-design/tasks-detail.ts",
+  "repos/orbits/shared/mock/ns-design/tasks-plan.ts",
+  "repos/orbits/shared/mock/ns-design/tasks-plan-type.ts",
+  "repos/orbits/shared/mock/ns-design/tasks-overlays.ts",
+  "repos/orbits/shared/mock/ns-design/inbox.ts",
+  "repos/orbits/shared/mock/ns-design/iorbit.ts",
+  "repos/orbits/shared/mock/ns-design/auth.ts",
+  "repos/orbits/shared/mock/ns-design/onboarding.ts",
+  "repos/orbits/shared/mock/ns-design/start.ts",
+  "repos/orbits/shared/mock/ns-design/settings.ts",
+  "repos/orbits/shared/mock/ns-design/settings-profile.ts",
+  "repos/orbits/shared/mock/ns-design/settings-plan.ts",
+  "repos/orbits/shared/mock/ns-design/settings-account.ts",
+  "repos/orbits/shared/mock/ns-design/host-center.ts",
+  "repos/orbits/shared/mock/ns-design/host-form.ts",
+  "repos/orbits/shared/mock/ns-design/host-profiles.ts"
+ ],
+ "views": [
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-01L-ZH",
+   "app": "/app/home",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/home-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] ホーム · 浅色（使用中，5 人） （出自 web-NS-home.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-02L-ZH",
+   "app": "/app/home?nsfx=fresh",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/home-new-style-proposal.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] ホーム · 新用户（引导 0 / 2） （出自 web-NS-home.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-01D-ZH",
+   "app": "/app/home",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/home-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] ホーム · 深色（B+） （出自 web-NS-home.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-01L-EN",
+   "app": "/app/home",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/home-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] ホーム · 浅色（使用中，5 人） （出自 web-NS-home.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-02L-EN",
+   "app": "/app/home?nsfx=fresh",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/home-new-style-proposal.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] ホーム · 新用户（引导 0 / 2） （出自 web-NS-home.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-01D-EN",
+   "app": "/app/home",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/home-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] ホーム · 深色（B+） （出自 web-NS-home.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-NET-01L-ZH",
+   "app": "/app/contacts",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/network-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 人脈 · 浅色（5 人，画板默认状态） （出自 web-NS-pilot.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-NET-01D-ZH",
+   "app": "/app/contacts",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/network-new-style-proposal.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 人脈 · 深色（B+） （出自 web-NS-pilot.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-NET-01L-EN",
+   "app": "/app/contacts",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/network-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 人脈 · 浅色（5 人，画板默认状态） （出自 web-NS-pilot.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-NET-01D-EN",
+   "app": "/app/contacts",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/network-new-style-proposal.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 人脈 · 深色（B+） （出自 web-NS-pilot.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AN-01L-ZH",
+   "app": "/app/contacts/dashboard?nsfx=locked",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 人脈分析 · まだ使えない（5 人） · 电脑 · 浅色 （出自 web-NS-network-analysis.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AN-01D-ZH",
+   "app": "/app/contacts/dashboard?nsfx=locked",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 人脈分析 · まだ使えない（5 人） · 电脑 · 深色（稿内切换） （出自 web-NS-network-analysis.json）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AN-01L-EN",
+   "app": "/app/contacts/dashboard?nsfx=locked",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 人脈分析 · まだ使えない（5 人） · 电脑 · 浅色 （出自 web-NS-network-analysis.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AN-01D-EN",
+   "app": "/app/contacts/dashboard?nsfx=locked",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 人脈分析 · まだ使えない（5 人） · 电脑 · 深色（稿内切换） （出自 web-NS-network-analysis.json）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ],
+   "id": "W-NS-OV-01L-ZH",
+   "app": "/app/contacts/ns-design?nsfx=menu",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 9,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] その他の操作 · 电脑 · 浅色 （出自 web-NS-network-overlays.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-d .grid.p2 .card:has(.kv2)",
+    ".ns-d .grid.p2 .card.via"
+   ],
+   "id": "W-NS-OV-01L-EN",
+   "app": "/app/contacts/ns-design?nsfx=menu",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 9,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] その他の操作 · 电脑 · 浅色 （出自 web-NS-network-overlays.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AD-01L-ZH",
+   "app": "/app/contacts/new/scan",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 22,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 名刺をスキャン · 选照片 · 电脑 · 浅色 （出自 web-NS-network-add.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AD-01L-EN",
+   "app": "/app/contacts/new/scan",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/network-detail-new-style.html",
+   "board-index": 22,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 名刺をスキャン · 选照片 · 电脑 · 浅色 （出自 web-NS-network-add.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-CT-01L-ZH",
+   "app": "/app/contacts/ns-design",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/contact-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 人物ページ · 浅色 （出自 web-NS-contact.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-CT-02L-ZH",
+   "app": "/app/contacts/ns-design?nsfx=noplan",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/contact-new-style-proposal.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 人物ページ · プランなし · 浅色 （出自 web-NS-contact.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-CT-01D-ZH",
+   "app": "/app/contacts/ns-design",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/contact-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 人物ページ · 深色（B+） （出自 web-NS-contact.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-CT-01L-EN",
+   "app": "/app/contacts/ns-design",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/contact-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 人物ページ · 浅色 （出自 web-NS-contact.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-CT-02L-EN",
+   "app": "/app/contacts/ns-design?nsfx=noplan",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/contact-new-style-proposal.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 人物ページ · プランなし · 浅色 （出自 web-NS-contact.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-CT-01D-EN",
+   "app": "/app/contacts/ns-design",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/contact-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 人物ページ · 深色（B+） （出自 web-NS-contact.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EV-01L-ZH",
+   "app": "/app/events",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] イベント · 探す · 浅色 （出自 web-NS-events.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EV-01D-ZH",
+   "app": "/app/events",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] イベント · 探す · 深色（B+） （出自 web-NS-events.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EV-01L-EN",
+   "app": "/app/events",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] イベント · 探す · 浅色 （出自 web-NS-events.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EV-01D-EN",
+   "app": "/app/events",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] イベント · 探す · 深色（B+） （出自 web-NS-events.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-D01L-ZH",
+   "app": "/app/events/fx-event",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] イベント詳細 · 申込前 · 电脑 · 浅色 （出自 web-NS-events-detail.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-R01L-ZH",
+   "app": "/app/events/fx-event/register",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 参加登録 · 質問に答える · 电脑 · 浅色 （出自 web-NS-events-detail.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-V01L-ZH",
+   "app": "/app/events/e5/live?nsfx=before",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 12,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 会場モード · 受付前 · 电脑 · 浅色 （出自 web-NS-events-detail.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-G01L-ZH",
+   "app": "/app/events?tab=going",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 26,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 参加イベント（少量） · 电脑 · 浅色 （出自 web-NS-events-detail.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-D01D-ZH",
+   "app": "/app/events/fx-event",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] イベント詳細 · 申込前 · 电脑 · 深色（稿内切换） （出自 web-NS-events-detail.json）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-D01L-EN",
+   "app": "/app/events/fx-event",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] イベント詳細 · 申込前 · 电脑 · 浅色 （出自 web-NS-events-detail.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-R01L-EN",
+   "app": "/app/events/fx-event/register",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 参加登録 · 質問に答える · 电脑 · 浅色 （出自 web-NS-events-detail.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-V01L-EN",
+   "app": "/app/events/e5/live?nsfx=before",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 12,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 会場モード · 受付前 · 电脑 · 浅色 （出自 web-NS-events-detail.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-G01L-EN",
+   "app": "/app/events?tab=going",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 26,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 参加イベント（少量） · 电脑 · 浅色 （出自 web-NS-events-detail.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-D01D-EN",
+   "app": "/app/events/fx-event",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] イベント詳細 · 申込前 · 电脑 · 深色（稿内切换） （出自 web-NS-events-detail.json）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TK-01L-ZH",
+   "app": "/app/tasks",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] Task · To-do · 使用中 · 浅色 （出自 web-NS-task.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TK-01D-ZH",
+   "app": "/app/tasks",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] Task · To-do · 使用中 · 深色（B+） （出自 web-NS-task.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TK-01L-EN",
+   "app": "/app/tasks",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] Task · To-do · 使用中 · 浅色 （出自 web-NS-task.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TK-01D-EN",
+   "app": "/app/tasks",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] Task · To-do · 使用中 · 深色（B+） （出自 web-NS-task.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-DET1L-ZH",
+   "app": "/app/tasks?task=t1",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 13,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] タスクの詳細（电脑抽屉 / 手机整页） · 电脑 · 浅色 （出自 web-NS-task-detail.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-CAL1L-ZH",
+   "app": "/app/tasks?tab=calendar&nsfx=many",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] カレンダー · 月（多い） · 电脑 · 浅色 （出自 web-NS-task-detail.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-DET1D-ZH",
+   "app": "/app/tasks?task=t1",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 13,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] タスクの詳細（电脑抽屉 / 手机整页） · 电脑 · 深色（稿内切换） （出自 web-NS-task-detail.json）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-DET1L-EN",
+   "app": "/app/tasks?task=t1",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 13,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] タスクの詳細（电脑抽屉 / 手机整页） · 电脑 · 浅色 （出自 web-NS-task-detail.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-CAL1L-EN",
+   "app": "/app/tasks?tab=calendar&nsfx=many",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] カレンダー · 月（多い） · 电脑 · 浅色 （出自 web-NS-task-detail.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-DET1D-EN",
+   "app": "/app/tasks?task=t1",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 13,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] タスクの詳細（电脑抽屉 / 手机整页） · 电脑 · 深色（稿内切换） （出自 web-NS-task-detail.json）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKP-PROGL-ZH",
+   "app": "/app/tasks?tab=plan&nsfx=progress",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 23,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] プラン · 進行中 · 电脑 · 浅色 （出自 web-NS-task-plan.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKP-PROGL-EN",
+   "app": "/app/tasks?tab=plan&nsfx=progress",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 23,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] プラン · 進行中 · 电脑 · 浅色 （出自 web-NS-task-plan.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKO-DRAFTL-ZH",
+   "app": "/app/tasks?nsov=draft",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 8,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 下書き（右側ドロワー / 整页） · 电脑 · 浅色 （出自 web-NS-task-overlays.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKO-DRAFTL-EN",
+   "app": "/app/tasks?nsov=draft",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/task-detail-new-style.html",
+   "board-index": 8,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 下書き（右側ドロワー / 整页） · 电脑 · 浅色 （出自 web-NS-task-overlays.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IB-01L-ZH",
+   "app": "/app/inbox",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/inbox-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 受信箱 · メッセージ · 浅色 （出自 web-NS-inbox.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IB-02L-ZH",
+   "app": "/app/inbox?tab=notifications",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/inbox-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 受信箱 · 通知（稿内切换按钮）· 浅色 （出自 web-NS-inbox.json）",
+   "design-click": "[data-ctl=\"tab\"] button[data-v=\"notif\"]",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IB-01D-ZH",
+   "app": "/app/inbox",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/inbox-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 受信箱 · メッセージ · 深色（B+） （出自 web-NS-inbox.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IB-01L-EN",
+   "app": "/app/inbox",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/inbox-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 受信箱 · メッセージ · 浅色 （出自 web-NS-inbox.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IB-02L-EN",
+   "app": "/app/inbox?tab=notifications",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/inbox-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 受信箱 · 通知（稿内切换按钮）· 浅色 （出自 web-NS-inbox.json）",
+   "design-click": "[data-ctl=\"tab\"] button[data-v=\"notif\"]",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IB-01D-EN",
+   "app": "/app/inbox",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/inbox-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 受信箱 · メッセージ · 深色（B+） （出自 web-NS-inbox.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-01L-ZH",
+   "app": "/app/agent?nsfx=chat",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] iOrbit · 会話中 · 浅色 （出自 web-NS-iorbit.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-02L-ZH",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] iOrbit · 新しい会話（稿内切换按钮） · 浅色 （出自 web-NS-iorbit.json）",
+   "design-click": "[data-ctl=\"mode\"] button[data-v=\"home\"]",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-01D-ZH",
+   "app": "/app/agent?nsfx=chat",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] iOrbit · 会話中 · 深色（B+） （出自 web-NS-iorbit.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-C01L-ZH",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,22,1388,176",
+   "region": "26,22,1388,176",
+   "note": "[zh] 回答卡 1 · タスク提案（1 件 · 旧协议 taskInteraction） · 浅色 （出自 web-NS-iorbit.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-C04L-ZH",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,824,1388,116",
+   "region": "26,522,1388,116",
+   "note": "[zh] 回答卡 4 · 実行中（确认卡 executing） · 浅色 （出自 web-NS-iorbit.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-C01D-ZH",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,22,1388,176",
+   "region": "26,22,1388,176",
+   "note": "[zh] 回答卡 1 · タスク提案（1 件 · 旧协议 taskInteraction） · 深色 （出自 web-NS-iorbit.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-01L-EN",
+   "app": "/app/agent?nsfx=chat",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] iOrbit · 会話中 · 浅色 （出自 web-NS-iorbit.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-02L-EN",
+   "app": "/app/agent?nsfx=home",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] iOrbit · 新しい会話（稿内切换按钮） · 浅色 （出自 web-NS-iorbit.json）",
+   "design-click": "[data-ctl=\"mode\"] button[data-v=\"home\"]",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-01D-EN",
+   "app": "/app/agent?nsfx=chat",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] iOrbit · 会話中 · 深色（B+） （出自 web-NS-iorbit.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-C01L-EN",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,22,1388,176",
+   "region": "26,22,1388,176",
+   "note": "[en] 回答卡 1 · タスク提案（1 件 · 旧协议 taskInteraction） · 浅色 （出自 web-NS-iorbit.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-C04L-EN",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-region": "26,824,1388,116",
+   "region": "26,522,1388,116",
+   "note": "[en] 回答卡 4 · 実行中（确认卡 executing） · 浅色 （出自 web-NS-iorbit.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-C01D-EN",
+   "app": "/app/agent?nsfx=cards",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/iorbit-cards-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-region": "26,22,1388,176",
+   "region": "26,22,1388,176",
+   "note": "[en] 回答卡 1 · タスク提案（1 件 · 旧协议 taskInteraction） · 深色 （出自 web-NS-iorbit.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "",
+   "grid": 100,
+   "id": "W-NS-AU-D01L-ZH",
+   "app": "/",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] ランディング · 电脑 · 浅色 （出自 web-NS-auth.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "",
+   "grid": 100,
+   "id": "W-NS-AU-D03L-ZH",
+   "app": "/app/account/login?nsfx=bad",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] ログイン · パスワード違い · 电脑 · 浅色 （出自 web-NS-auth.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "",
+   "grid": 100,
+   "id": "W-NS-AU-D01D-ZH",
+   "app": "/",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] ランディング · 电脑 · 深色（稿内切换） （出自 web-NS-auth.json）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "",
+   "grid": 100,
+   "id": "W-NS-AU-D01L-EN",
+   "app": "/",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] ランディング · 电脑 · 浅色 （出自 web-NS-auth.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "",
+   "grid": 100,
+   "id": "W-NS-AU-D03L-EN",
+   "app": "/app/account/login?nsfx=bad",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 2,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] ログイン · パスワード違い · 电脑 · 浅色 （出自 web-NS-auth.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "",
+   "grid": 100,
+   "id": "W-NS-AU-D01D-EN",
+   "app": "/",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] ランディング · 电脑 · 深色（稿内切换） （出自 web-NS-auth.json）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-OB-D01L-ZH",
+   "app": "/app/profile/onboarding?nsfx=loading",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 14,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 引導 読み込み中 · 电脑 · 浅色 （出自 web-NS-onboarding.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-OB-D01L-EN",
+   "app": "/app/profile/onboarding?nsfx=loading",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 14,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 引導 読み込み中 · 电脑 · 浅色 （出自 web-NS-onboarding.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-ST-D01L-ZH",
+   "app": "/app/start?nsfx=contacts",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 23,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] はじめの 2 ステップ · 人脈を 3 人確認 · 电脑 · 浅色 （出自 web-NS-start.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-ST-D01L-EN",
+   "app": "/app/start?nsfx=contacts",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+   "board-index": 23,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] はじめの 2 ステップ · 人脈を 3 人確認 · 电脑 · 浅色 （出自 web-NS-start.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1a-W1-L-ZH",
+   "app": "/app/profile?nsfx=used",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] G1a profile 1 used W light （出自 web-NS-settings-profile.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1a-W1-D-ZH",
+   "app": "/app/profile?nsfx=used",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] G1a profile 1 used W dark （出自 web-NS-settings-profile.json）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1a-W1-L-EN",
+   "app": "/app/profile?nsfx=used",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] G1a profile 1 used W light （出自 web-NS-settings-profile.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1a-W1-D-EN",
+   "app": "/app/profile?nsfx=used",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] G1a profile 1 used W dark （出自 web-NS-settings-profile.json）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-ST-07L-ZH",
+   "app": "/app/settings/plan?nsfx=free",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] G1c settings #7 （出自 web-NS-settings-prefs.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-ST-07L-EN",
+   "app": "/app/settings/plan?nsfx=free",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 6,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] G1c settings #7 （出自 web-NS-settings-prefs.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1b-W6-L-ZH",
+   "app": "/app/settings/account",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 5,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "lang": "zh",
+   "note": "[zh]  （出自 web-NS-settings-account.json）",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1b-W6-L-EN",
+   "app": "/app/settings/account",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 5,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "lang": "en",
+   "note": "[en]  （出自 web-NS-settings-account.json）",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-ST-35L-ZH",
+   "app": "/app/settings/permissions",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 34,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 権限 · 準備中 · 电脑 · 浅色 （出自 web-NS-settings-frame.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-ST-35L-EN",
+   "app": "/app/settings/permissions",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 34,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 権限 · 準備中 · 电脑 · 浅色 （出自 web-NS-settings-frame.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HC-C0L-ZH",
+   "app": "/app/events/center?nsfx=empty",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 主催 · はじめて（空） · 电脑 · 浅色 （出自 web-NS-host-center.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HC-C1L-ZH",
+   "app": "/app/events/center?nsfx=few",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 主催 · 少量 2 件 · 电脑 · 浅色 （出自 web-NS-host-center.json）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HC-C0D-ZH",
+   "app": "/app/events/center?nsfx=empty",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 主催 · はじめて（空） · 电脑 · 深色（稿内切换） （出自 web-NS-host-center.json）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HC-C0L-EN",
+   "app": "/app/events/center?nsfx=empty",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 主催 · はじめて（空） · 电脑 · 浅色 （出自 web-NS-host-center.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HC-C1L-EN",
+   "app": "/app/events/center?nsfx=few",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 1,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 主催 · 少量 2 件 · 电脑 · 浅色 （出自 web-NS-host-center.json）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HC-C0D-EN",
+   "app": "/app/events/center?nsfx=empty",
+   "design": "new-style/trilingual-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 0,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 主催 · はじめて（空） · 电脑 · 深色（稿内切换） （出自 web-NS-host-center.json）",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  }
+ ]
+}

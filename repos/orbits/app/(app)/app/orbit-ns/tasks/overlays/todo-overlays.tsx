@@ -252,7 +252,7 @@ export function proposeLayers(vm: NsProposeVM, h: ProposeHandlers, t: T): NsLaye
   // ——— 手机 ———
   const dpM = <div className="mw-dp">
     <div className="hd"><b>{vm.month.title}</b><span className="sp" /><span className="ib3 xs" {...go(h.onPrevMonth)}><I n="left" /></span><span className="ib3 xs" {...go(h.onNextMonth)}><I n="right" /></span></div>
-    <div className="cal">{[{ ja: "日", zh: "日", en: "S" }, { ja: "月", zh: "一", en: "M" }, { ja: "火", zh: "二", en: "T" }, { ja: "水", zh: "三", en: "W" }, { ja: "木", zh: "四", en: "T" }, { ja: "金", zh: "五", en: "F" }, { ja: "土", zh: "六", en: "S" }].map((w, k) => <span key={`w${k}`} className="w">{t(w)}</span>)}
+    <div className="cal">{[{ ja: "日", zh: "日", en: "S" }, { ja: "月", zh: "一", en: "M" }, { ja: "火", zh: "二", en: "T" }, { ja: "水", zh: "三", en: "W" }, { ja: "木", zh: "周四", en: "Thu" }, { ja: "金", zh: "五", en: "F" }, { ja: "土", zh: "六", en: "S" }].map((w, k) => <span key={`w${k}`} className="w">{t(w)}</span>)}
       {Array.from({ length: vm.month.lead }, (_, k) => <span key={`l${k}`} />)}
       {vm.month.days.map((d) => <span key={d.d} className={[d.on ? "pk" : "", d.free ? "free" : "off", d.has ? "has" : ""].join(" ")} {...(d.free ? go(() => h.onDay(d.d)) : {})}>{d.d}</span>)}</div>
     <div className="mw-grp t">{vm.month.dayTitle}</div><div className="tm">{vm.month.times.map((x, k) => <span key={x.t} className={x.on ? "on" : ""} {...go(() => h.onTime(k))}>{x.t}</span>)}</div>
@@ -282,9 +282,9 @@ export function proposeLayers(vm: NsProposeVM, h: ProposeHandlers, t: T): NsLaye
 
 // ———————————————————————— To-do 空 / 読み込み失敗 ————————————————————————
 const GHOST: [{ ja: string; zh: string; en: string }, { ja: string; zh: string; en: string }, { ja: string; zh: string; en: string }, "plain" | "goal"][] = [
-  [{ ja: "高橋さんにお礼メールを送る", zh: "给高橋发感谢邮件", en: "Send Takahashi a thank-you email" }, { ja: "名刺を登録したあとに", zh: "登记名片之后", en: "After you add a card" }, { ja: "お礼", zh: "致谢", en: "Thanks" }, "plain"],
-  [{ ja: "SaaS Summit の参加登録", zh: "报名 SaaS Summit", en: "Register for SaaS Summit" }, { ja: "イベントを評価したあとに", zh: "评估活动之后", en: "After you assess an event" }, { ja: "申込", zh: "报名", en: "Sign-up" }, "plain"],
-  [{ ja: "渡辺さんと定期フォロー", zh: "与渡边定期维护", en: "Regular follow-up with Watanabe" }, { ja: "面談メモから", zh: "来自面谈笔记", en: "From a meeting note" }, { ja: "プラン", zh: "计划", en: "Plan" }, "goal"],
+  [{ ja: "高橋さんにお礼メールを送る", zh: "给高橋发感谢邮件", en: "Send Takahashi a thank-you email" }, { ja: "名刺を登録したあとに", zh: "录入名片后", en: "After you add a card" }, { ja: "お礼", zh: "感谢", en: "Thanks" }, "plain"],
+  [{ ja: "SaaS Summit の参加登録", zh: "报名 SaaS Summit", en: "Register for SaaS Summit" }, { ja: "イベントを評価したあとに", zh: "评价活动后", en: "After you rate an event" }, { ja: "申込", zh: "报名", en: "Sign-up" }, "plain"],
+  [{ ja: "渡辺さんと定期フォロー", zh: "与渡边定期维护", en: "Regular follow-up with Watanabe" }, { ja: "面談メモから", zh: "来自面谈笔记", en: "From meeting notes" }, { ja: "プラン", zh: "计划", en: "Plan" }, "goal"],
 ];
 export function NsTodoEmptyD({ qadd, t }: { qadd: ReactNode; t: T }) {
   return (

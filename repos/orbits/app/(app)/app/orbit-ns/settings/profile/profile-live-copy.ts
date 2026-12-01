@@ -14,5 +14,5 @@ export const PL = {
   draft: { ja: "下書き", zh: "草稿", en: "Draft" },
   ended: { ja: "終了", zh: "已结束", en: "Ended" },
   loadFail: { ja: "プロフィールを読み込めませんでした", zh: "无法读取资料", en: "Couldn't load your profile" },
-  retry: { ja: "再読み込み", zh: "重新读取", en: "Retry" },
+  retry: { ja: "再読み込み", zh: "重新加载", en: "Reload" },
 } satisfies Record<string, NsText>;

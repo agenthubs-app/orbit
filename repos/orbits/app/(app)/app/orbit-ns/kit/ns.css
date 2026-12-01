@@ -2081,12 +2081,12 @@ html :where(.ns-root) .m3 .ev2-badge,
 html :where(.ns-root) .m3 .ev2-badge.going,
 html :where(.ns-root) .m3:is([data-theme="dark"], :where(html[data-theme="dark"]) *) .ev2-badge.going { background: rgba(20, 18, 24, .66) !important; color: #fff !important; box-shadow: none !important; backdrop-filter: blur(4px); }
 /* 三语字体（11-29）：中文用简体字形 Noto Sans SC（不能借日文字形），英文 Inter，日文 Noto Sans JP；数字一律 Inter */
-html[data-i18n][lang^="zh"] :where(.ns-root) .m3.f1,
-html[data-i18n][lang^="zh"] :where(.ns-root) .m3.f1 * { font-family: var(--ns-font-inter), var(--ns-font-sc), sans-serif !important; }
-html[data-i18n][lang="en"] :where(.ns-root) .m3.f1,
-html[data-i18n][lang="en"] :where(.ns-root) .m3.f1 * { font-family: var(--ns-font-inter), var(--ns-font-jp), sans-serif !important; }
-html[data-i18n][lang^="zh"] :where(.ns-root) .m3.f1 .num,
-html[data-i18n][lang="en"] :where(.ns-root) .m3.f1 .num { font-family: var(--ns-font-inter), sans-serif !important; }
+html[lang][lang^="zh"] :where(.ns-root) .m3.f1,
+html[lang][lang^="zh"] :where(.ns-root) .m3.f1 * { font-family: var(--ns-font-inter), var(--ns-font-sc), sans-serif !important; }
+html[lang][lang="en"] :where(.ns-root) .m3.f1,
+html[lang][lang="en"] :where(.ns-root) .m3.f1 * { font-family: var(--ns-font-inter), var(--ns-font-jp), sans-serif !important; }
+html[lang][lang^="zh"] :where(.ns-root) .m3.f1 .num,
+html[lang][lang="en"] :where(.ns-root) .m3.f1 .num { font-family: var(--ns-font-inter), sans-serif !important; }
 html :where(.ns-root) .m3.f1 svg.i,
 html :where(.ns-root) .m3.f1 svg.i * { font-family: inherit !important; }
 

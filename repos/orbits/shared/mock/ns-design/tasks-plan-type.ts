@@ -29,7 +29,7 @@ export function nsPlanTypeDesignFixture(variant: NsPlanTypeFixtureVariant): NsPl
   const none = variant === "none";
   return {
     allocation: none ? 15 : 30, candidates: none ? [] : CANDS, designOnly: true, earned: none ? 0 : 20, eventPer: 5, events: EVENTS,
-    hints: [{ label: { ja: "肩書き", zh: "头衔", en: "Title" }, value: "CFO · 財務責任者 · 社外取締役（財務）" }, { label: { ja: "経歴", zh: "经历", en: "Background" }, value: "上場準備を経験 · 監査法人 / 証券会社の出身も多い" }, { label: { ja: "人脈で探すなら", zh: "在人脉中找的话", en: "In your network" }, value: "名刺の肩書きに「CFO」「財務」があり、イベント「CFO Night」の参加者" }],
+    hints: [{ label: { ja: "肩書き", zh: "头衔", en: "Title" }, value: "CFO · 財務責任者 · 社外取締役（財務）" }, { label: { ja: "経歴", zh: "经历", en: "Career" }, value: "上場準備を経験 · 監査法人 / 証券会社の出身も多い" }, { label: { ja: "人脈で探すなら", zh: "在人脉里找的话", en: "To find them in your network" }, value: "名刺の肩書きに「CFO」「財務」があり、イベント「CFO Night」の参加者" }],
     itemId: NS_PLAN_TYPE_DESIGN_ID, letter: none ? "E" : "B", met: none ? 0 : 2, name: none ? "CFO 経験者" : "VC パートナー", next: none ? 15 : 10,
     opener: "「シリーズA の次を見据えて、資本政策で最初に決めておくべきことは何でしょうか？」", openerWhy: "相手の経験を聞く質問から入ると、売り込みに聞こえにくいため",
     per: none ? 15 : 10, persona: "上場準備（IPO）を一度は経験した財務責任者。監査法人・証券会社とのやりとりや、資本政策のつくり方を知っている。いまはスタートアップの社外 CFO か、顧問をしていることが多い。",
@@ -40,7 +40,7 @@ export function nsPlanTypeDesignFixture(variant: NsPlanTypeFixtureVariant): NsPl
     talked: none ? [] : [{ at: "11/27", initial: "高", kind: TX.memo, key: "t1", name: "高橋 美咲", seed: null }, { at: "11/20", initial: "—", kind: TX.self, key: "t2", name: null, seed: null }],
     target: none ? 1 : 3,
     why: "シリーズA は、リードを取る VC が条件と金額を決めます。あなたの回答「まだ投資家とは 2 社しか話していない」から、リードを取れるパートナーに早めに会い、条件の相場を知ることが先です。",
-    whyBasis: { label: { ja: "あなたの回答 · 業界の現状", zh: "你的回答 · 行业现状", en: "Your answers · Industry facts" }, refs: ["2", "5"] },
+    whyBasis: { label: { ja: "あなたの回答 · 業界の現状", zh: "你的回答 · 行业现状", en: "Your answers · Industry context" }, refs: ["2", "5"] },
   };
 }
 

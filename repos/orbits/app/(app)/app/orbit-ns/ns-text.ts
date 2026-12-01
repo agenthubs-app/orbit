@@ -3,7 +3,8 @@
 // 设计稿三语词典 kit/i18n/*.json 是写这些对象时的出处（sync-ns-kit.mjs 生成），运行时不再按日文查词。
 import type { OrbitLanguage } from "../../../../shared/contract/language";
 
-export type NsText = { readonly ja: string; readonly zh: string; readonly en: string };
+/** enShort：只有英文手机（.ns-m 画框）用的短写（12-01 设计协调：孤立数字「N 点 / N 人」、加减器标签 人数 / 配点、受付系），ja / zh 不分电脑手机。 */
+export type NsText = { readonly ja: string; readonly zh: string; readonly en: string; readonly enShort?: string };
 export type NsVars = Readonly<Record<string, string | number>>;
 /** 一句文字：界面文字（NsText）/ 数据（string）/ 带参数的界面文字（参数可再是一句文字）/ 几句用「 · 」连起来。 */
 export type NsMsg = string | NsText | { readonly t: NsText; readonly p: Readonly<Record<string, string | number | NsText>> } | { readonly j: readonly NsMsg[] };
@@ -11,18 +12,18 @@ export type NsMsg = string | NsText | { readonly t: NsText; readonly p: Readonly
 const fill = (text: string, vars: Readonly<Record<string, string | number>> | undefined) =>
   vars ? Object.entries(vars).reduce((s, [k, v]) => s.split(`{${k}}`).join(String(v)), text) : text;
 
-export const pickNsText = (text: NsText, language: OrbitLanguage | string): string => (language === "ja" ? text.ja : language === "zh" ? text.zh : text.en);
+export const pickNsText = (text: NsText, language: OrbitLanguage | string, compact = false): string => (language === "ja" ? text.ja : language === "zh" ? text.zh : compact && text.enShort !== undefined ? text.enShort : text.en);
 
 /** 按语言取一句文字；NsText 里的 {参数} 用 vars 填。 */
-export function nsText(m: NsMsg, language: OrbitLanguage | string, vars?: NsVars): string {
+export function nsText(m: NsMsg, language: OrbitLanguage | string, vars?: NsVars, compact = false): string {
   if (typeof m === "string") return m;
-  if ("j" in m) return m.j.map((x) => nsText(x, language)).join(" · ");
+  if ("j" in m) return m.j.map((x) => nsText(x, language, undefined, compact)).join(" · ");
   if ("t" in m) {
     const p: Record<string, string | number> = {};
-    for (const [k, v] of Object.entries(m.p)) p[k] = typeof v === "object" ? pickNsText(v, language) : v;
-    return fill(pickNsText(m.t, language), { ...p, ...vars });
+    for (const [k, v] of Object.entries(m.p)) p[k] = typeof v === "object" ? pickNsText(v, language, compact) : v;
+    return fill(pickNsText(m.t, language, compact), { ...p, ...vars });
   }
-  return fill(pickNsText(m, language), vars);
+  return fill(pickNsText(m, language, compact), vars);
 }
 
 export type NsTextFn = (m: NsMsg, vars?: NsVars) => string;

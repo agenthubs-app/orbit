@@ -7,7 +7,7 @@ export const SX = {
   title: { ja: "はじめの 2 ステップ", zh: "开始的 2 步", en: "Getting started · 2 steps" },
   progress: { ja: "{n} / 2 完了", zh: "已完成 {n} / 2", en: "{n} / 2 done" },
   either: { ja: "どちらからでも始められます。", zh: "先做哪一步都可以。", en: "Start with either one." },
-  eitherM: { ja: "どちらからでも始められます", zh: "先做哪一步都可以", en: "Start with either one" },
+  eitherM: { ja: "どちらからでも始められます", zh: "从哪一个开始都可以", en: "Start with either" },
   // 两张步骤卡（= 页签）
   stepContacts: { ja: "人脈", zh: "人脉", en: "Network" },
   stepPlan: { ja: "プラン", zh: "计划", en: "Plan" },
@@ -18,7 +18,7 @@ export const SX = {
   // 人脈 卡
   contactsTitle: { ja: "人脈を 3 人確認しましょう", zh: "确认 3 位联系人", en: "Confirm 3 contacts" },
   contactsSub: { ja: "名刺をスキャンするか、取り込んだ人を確認します。", zh: "扫描名片，或确认已导入的人。", en: "Scan cards, or confirm people you imported." },
-  contactsSubM: { ja: "名刺をスキャンするか、取り込んだ人を確認します", zh: "扫描名片，或确认已导入的人", en: "Scan cards, or confirm people you imported" },
+  contactsSubM: { ja: "名刺をスキャンするか、取り込んだ人を確認します", zh: "扫描名片，或确认已导入的人", en: "Scan cards, or review people you imported" },
   confirmed: { ja: "確認済み", zh: "已确认", en: "Confirmed" },
   slot: { ja: "人脈 {n}", zh: "人脉 {n}", en: "Network {n}" },
   importContacts: { ja: "人脈を取り込む", zh: "导入人脉", en: "Import contacts" },
@@ -26,7 +26,7 @@ export const SX = {
   // プラン 卡
   planTitle: { ja: "最初のプランをつくる", zh: "制定第一份计划", en: "Create your first plan" },
   planSub: { ja: "登録時の目標から、進め方を一緒に考えます。", zh: "从注册时填写的目标出发，一起想怎么推进。", en: "We'll work out the steps from the goal you set at sign-up." },
-  planSubM: { ja: "登録時の目標から、進め方を一緒に考えます", zh: "从注册时填写的目标出发，一起想怎么推进", en: "We'll work out the steps from the goal you set at sign-up" },
+  planSubM: { ja: "登録時の目標から、進め方を一緒に考えます", zh: "根据注册时的目标，一起想推进方式", en: "We'll plan next steps from your sign-up goals" },
   planReads: { ja: "プランに使う情報：目標 · 連絡先", zh: "计划用到的信息：目标 · 联系人", en: "Plan uses: goal · contacts" },
   signupGoal: { ja: "登録時の目標", zh: "注册时的目标", en: "Goal from sign-up" },
   noGoal: { ja: "まず目標を一文で書いてください。", zh: "还没有目标，先写一句再问。", en: "No goal yet — write one before asking." },

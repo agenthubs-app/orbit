@@ -49,7 +49,7 @@ const TX = {
   follow: { ja: "人脈のフォロー", zh: "人脉跟进", en: "Network follow-up" },
   task: { ja: "タスク", zh: "任务", en: "Task" },
   byDue: { ja: "期限順", zh: "按期限", en: "By due date" },
-  newest: { ja: "新しい順", zh: "最新优先", en: "Newest first" },
+  newest: { ja: "新しい順", zh: "最新在前", en: "Newest first" },
   filter: { ja: "絞り込み", zh: "筛选", en: "Filters" },
   colPoint: { ja: "ポイント", zh: "要点", en: "Key point" },
   colRel: { ja: "関連 · 期限", zh: "相关 · 期限", en: "Related · Due" },
@@ -70,15 +70,15 @@ const TX = {
   noDecisions: { ja: "判断待ちはありません", zh: "没有待决定的事项", en: "Nothing to decide" },
   none: { ja: "ありません", zh: "没有", en: "None" },
   nCount: { ja: "{n} 件", zh: "{n} 项", en: "{n}" },
-  overdueTag: { ja: "期限切れ", zh: "已逾期", en: "Overdue" },
+  overdueTag: { ja: "期限切れ", zh: "已过期", en: "Expired" },
   clear: { ja: "クリア", zh: "清除", en: "Clear" },
   showN: { ja: "{n} 件を表示", zh: "显示 {n} 项", en: "Show {n}" },
-  sortOrder: { ja: "並び順", zh: "排序", en: "Sort" },
+  sortOrder: { ja: "並び順", zh: "排序", en: "Order" },
   kind: { ja: "種類", zh: "类型", en: "Type" },
-  point: { ja: "要点", zh: "要点", en: "Key point" },
+  point: { ja: "要点", zh: "要点", en: "Highlights" },
   related: { ja: "関連", zh: "相关", en: "Related" },
-  relOptional: { ja: "関連（任意）", zh: "相关（可选）", en: "Related (optional)" },
-  relPick: { ja: "人・プラン・イベントを選ぶ", zh: "选择人、计划或活动", en: "Choose a person, plan or event" },
+  relOptional: { ja: "関連（任意）", zh: "关联（选填）", en: "Link (optional)" },
+  relPick: { ja: "人・プラン・イベントを選ぶ", zh: "选择人・计划・活动", en: "Choose people, plans, events" },
   taskName: { ja: "タスク", zh: "任务", en: "Task" },
   taskPh: { ja: "やることを入力", zh: "输入要做的事", en: "What needs doing?" },
   today: { ja: "今日", zh: "今天", en: "Today" },
@@ -90,13 +90,13 @@ const TX = {
   completed: { ja: "完了にしました", zh: "已标记完成", en: "Marked done" },
   undo: { ja: "元に戻す", zh: "撤销", en: "Undo" },
   close: { ja: "閉じる", zh: "关闭", en: "Close" },
-  subToday: { ja: "今日 ", zh: "今天 ", en: "Today " },
+  subToday: { ja: "今日 ", zh: "今天 ", en: "today " },
   subUnit: { ja: " 件", zh: " 项", en: "" },
-  subOverdue: { ja: "期限超過 {n} 件", zh: "已逾期 {n} 项", en: "{n} overdue" },
+  subOverdue: { ja: "期限超過 {n} 件", zh: "逾期 {n} 项", en: "{n} overdue" },
   subDone: { ja: " · 今週の完了 {n}", zh: " · 本周完成 {n}", en: " · {n} done this week" },
   subPlain: { ja: "今日 {n} 件", zh: "今天 {n} 项", en: "Today {n}" },
 } satisfies Record<string, NsText>;
-const POINTS: NsText[] = [{ ja: "約束", zh: "约定", en: "Promise" }, { ja: "お礼", zh: "致谢", en: "Thanks" }, { ja: "プラン", zh: "计划", en: "Plan" }, { ja: "申込", zh: "报名", en: "Sign-up" }, { ja: "準備", zh: "准备", en: "Prep" }, { ja: "紹介", zh: "引荐", en: "Intro" }, { ja: "日程", zh: "约时间", en: "Schedule" }];
+const POINTS: NsText[] = [{ ja: "約束", zh: "约定", en: "Promise" }, { ja: "お礼", zh: "感谢", en: "Thanks" }, { ja: "プラン", zh: "计划", en: "Plan" }, { ja: "申込", zh: "报名", en: "Sign-up" }, { ja: "準備", zh: "准备", en: "Prep" }, { ja: "紹介", zh: "引荐", en: "Intro" }, { ja: "日程", zh: "日程", en: "Schedule" }];
 const RELS: NsText[] = [{ ja: "人", zh: "人", en: "People" }, { ja: "プラン", zh: "计划", en: "Plan" }, { ja: "イベント", zh: "活动", en: "Events" }];
 const SCOPES: readonly [NsTaskScope, NsText, string][] = [["all", TX.all, "task"], ["relationship", TX.follow, "users"], ["personal", TX.task, "check"]];
 const scopeLabel = (s: NsTaskScope) => SCOPES.find(([k]) => k === s)![1];

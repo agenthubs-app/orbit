@@ -38,5 +38,5 @@ export function nsMemoDesignFixture(variant: NsMemoFixtureVariant = "many"): NsM
   if (variant === "empty") return { rows: [], total: 0, more: false, selected: null, empty: true, side, designOnly: true };
   return { rows: ROWS, total: 48, more: true, selected: DETAIL, empty: false, side, designOnly: true, mobileShown: 8,
     fromMemo: [{ icon: "task", title: "高橋さんに DD 資料を送る", sub: null, mobileSub: { ja: "タスク", zh: "任务", en: "Task" }, date: { ja: "今日", zh: "今天", en: "Today" } },
-      { icon: "flag", title: "VC パートナー +10", sub: { ja: "確認待ち", zh: "待确认", en: "Awaiting confirmation" }, mobileSub: { ja: "確認待ち", zh: "待确认", en: "Awaiting confirmation" }, date: "11/27" }] };
+      { icon: "flag", title: "VC パートナー +10", sub: { ja: "確認待ち", zh: "待确认", en: "Pending" }, mobileSub: { ja: "確認待ち", zh: "待确认", en: "Pending" }, date: "11/27" }] };
 }

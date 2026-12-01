@@ -23,8 +23,8 @@ const GREET: Record<NsHomeVM["greeting"], NsText> = { morning: { ja: "おはよ�
 const GREET_NAME: Record<NsHomeVM["greeting"], NsText> = { morning: { ja: "おはようございます、{name}さん", zh: "早上好，{name}", en: "Good morning, {name}" }, day: { ja: "こんにちは、{name}さん", zh: "你好，{name}", en: "Hello, {name}" }, evening: { ja: "こんばんは、{name}さん", zh: "晚上好，{name}", en: "Good evening, {name}" } };
 const KPI_HEAD: Record<NsHomeKpiKey, [icon: string, label: NsText, mobileLabel: NsText, unit: NsText, href: string | null]> = {
   network: ["users", { ja: "人脈", zh: "人脉", en: "Network" }, { ja: "人脈", zh: "人脉", en: "Network" }, { ja: "人", zh: "人", en: " people" }, "/app/contacts"],
-  cards: ["card", { ja: "今月の名刺交換", zh: "本月交换名片", en: "Cards exchanged this month" }, { ja: "今月の名刺交換", zh: "本月交换名片", en: "Cards exchanged this month" }, { ja: "枚", zh: "张", en: " cards" }, null],
-  events: ["ticket", { ja: "参加したイベント", zh: "参加过的活动", en: "Events you went to" }, { ja: "参加イベント", zh: "参加的活动", en: "Events" }, { ja: "回", zh: "次", en: "\u200b" }, "/app/events?period=past"],
+  cards: ["card", { ja: "今月の名刺交換", zh: "本月交换名片", en: "Cards this month" }, { ja: "今月の名刺交換", zh: "本月交换名片", en: "Cards this month" }, { ja: "枚", zh: "张", en: " cards" }, null],
+  events: ["ticket", { ja: "参加したイベント", zh: "参加过的活动", en: "Events you went to" }, { ja: "参加イベント", zh: "我的活动", en: "My events" }, { ja: "回", zh: "次", en: "\u200b" }, "/app/events?period=past"],
   logs: ["pen", { ja: "交流の記録", zh: "往来记录", en: "Interactions" }, { ja: "交流の記録", zh: "往来记录", en: "Interactions" }, { ja: "回", zh: "次", en: "\u200b" }, null],
 };
 const go = (fn: () => void) => ({ role: "button" as const, tabIndex: 0, style: { cursor: "pointer" } as CSSProperties, onClick: fn });
@@ -74,8 +74,8 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
   const nextNudge = () => setNudgeAt((n) => n + 1);
   const fresh = !vm.todo;
   const kpiGrid: CSSProperties | undefined = vm.kpis.length && vm.kpis.length < 4 ? { gridTemplateColumns: ["1.25fr", ...Array(vm.kpis.length - 1).fill("1fr")].join(" ") } : undefined;
-  const guideText = vm.guide ? t({ t: { ja: "{n} / 2 完了 · 人脈 · プラン", zh: "已完成 {n} / 2 · 人脉 · 计划", en: "{n} / 2 done · Network · Plan" }, p: { n: vm.guide.done } }) : "";
-  const evTitle = vm.events.mode === "upcoming" ? { ja: "これからのイベント", zh: "即将举行的活动", en: "Upcoming events" } : { ja: "過去のイベント", zh: "以往活动", en: "Past events" };
+  const guideText = vm.guide ? t({ t: { ja: "{n} / 2 完了 · 人脈 · プラン", zh: "已完成 {n} / 2 · 人脉 · 计划", en: "{n} / 2 done · Contacts · Plan" }, p: { n: vm.guide.done } }) : "";
+  const evTitle = vm.events.mode === "upcoming" ? { ja: "これからのイベント", zh: "接下来的活动", en: "Upcoming events" } : { ja: "過去のイベント", zh: "以往活动", en: "Past events" };
   const evStatus = (mine: string) => mine === "attended" ? <span className="ok3"><I n="check" />{t({ ja: "参加済み", zh: "已参加", en: "Attended" })}</span> : mine === "registered" ? <span className="ok3"><I n="check" />{t({ ja: "参加予定", zh: "将参加", en: "Going" })}</span> : vm.events.mode === "past" ? <span>{t({ ja: "未参加", zh: "未参加", en: "Didn't attend" })}</span> : null;
   const npRow = nudge?.np ? <div className="np">{nudge.np.avatars.length ? <span className="avs">{nudge.np.avatars.map((a) => <Av key={a} cls="avM" t={a} />)}</span> : null}<span>{nudge.np.parts.map((p, k) => p.b ? <b key={k}>{p.b}</b> : <Fragment key={k}>{p.t}</Fragment>)}</span></div> : null;
   const nudgeFoot = nudge ? <div className="ft"><span className="sp" />{vm.nudges.length > 1 ? <span className="btn3 xs" {...go(nextNudge)}><I n="refresh" />{t({ ja: "別の話題", zh: "换个话题", en: "Another topic" })}</span> : null}<span className="btn3 xs p" {...go(() => ask(t(nudge.prompt)))}>{t({ ja: "話題を作る", zh: "准备话题", en: "Prepare talking points" })}</span></div> : null;
@@ -145,7 +145,7 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
     <>
       <div className="mw-top"><h2>{t(GREET[vm.greeting])}</h2></div>
       <div className="mw-sub">{t({ t: { ja: "{date}· {name}さん", zh: "{date} · {name}", en: "{date} · {name}" }, p: { date: t(vm.date), name: vm.fullName } })}</div>
-      {vm.venue ? <div className="card mw-list mw-live"><div className="mw-row" {...go(nav(vm.venue.href))}><span className="mw-th" style={vm.venue.cover ? { backgroundImage: `url('${vm.venue.cover}')` } : undefined} /><div className="m"><b>{t(vm.venue.pre ? { ja: "会場モード · 受付 QR", zh: "会场模式 · 签到二维码", en: "Venue mode · Check-in QR" } : { ja: "会場モード", zh: "会场模式", en: "Venue mode" })}</b><div className="s"><span>{t(vm.venue.sub)}</span></div></div><span className="r"><I n="right" /></span></div></div> : null}
+      {vm.venue ? <div className="card mw-list mw-live"><div className="mw-row" {...go(nav(vm.venue.href))}><span className="mw-th" style={vm.venue.cover ? { backgroundImage: `url('${vm.venue.cover}')` } : undefined} /><div className="m"><b>{t(vm.venue.pre ? { ja: "会場モード · 受付 QR", zh: "会场模式 · 签到 QR", en: "Venue mode · check-in QR" } : { ja: "会場モード", zh: "会场模式", en: "Venue mode" })}</b><div className="s"><span>{t(vm.venue.sub)}</span></div></div><span className="r"><I n="right" /></span></div></div> : null}
       {vm.guide ? <div className="card mw-list mw-live"><div className="mw-row" {...go(nav(vm.guide.href))}><span className="mw-ic acc"><I n="flag" /></span><div className="m"><b>{t({ ja: "はじめの 2 ステップ", zh: "开始的 2 步", en: "Getting started · 2 steps" })}</b><div className="s"><span>{guideText}</span></div></div><span className="r"><span className="ib3 xs" title={t({ ja: "閉じる", zh: "关闭", en: "Close" })} role="button" tabIndex={0} onClick={stop(closeGuide)}><I n="x" /></span><I n="right" /></span></div></div> : null}
       <div className="mw-mini q2">
         {vm.kpis.map((k) => (
@@ -157,10 +157,10 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
       {fresh ? <div className="card mw-list"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="sp" /></div><div className="mw-empty inl"><span>{t(vm.hasContacts ? { ja: "今日やることはありません", zh: "今天没有要做的事", en: "Nothing to do today" } : { ja: "名刺を登録すると、お礼や連絡の予定がここに並びます", zh: "登记名片后，致谢和联系的安排会列在这里", en: "Add cards and your thank-yous and follow-ups will show up here" })}</span>{vm.hasContacts ? null : <Link className="btn3 xs p" href={ADD_SCAN_HREF}><I n="scan" />{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</Link>}</div></div>
         : <div className="card mw-list"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="cnt3">{vm.todo!.total}</span><span className="sp" /><Link href="/app/tasks?tab=todo">{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
           {vm.mobileTodo.map((r) => (
-            <div key={r.key} className="mw-row t" {...go(nav(r.href))}><span className="ck" /><div className="m"><b>{r.title}</b>{r.tag || r.memo ? <div className="s">{r.tag ? <span className={`ptag ${r.tagKind}`}>{t(r.tag)}</span> : null}<span>{r.memo}</span></div> : null}</div><span className="r one">{r.overdue ? <><span className="due">{t(r.due)}</span><em>{t({ ja: "期限切れ", zh: "已逾期", en: "Overdue" })}</em></> : <span>{t(r.due)}</span>}</span></div>
+            <div key={r.key} className="mw-row t" {...go(nav(r.href))}><span className="ck" /><div className="m"><b>{r.title}</b>{r.tag || r.memo ? <div className="s">{r.tag ? <span className={`ptag ${r.tagKind}`}>{t(r.tag)}</span> : null}<span>{r.memo}</span></div> : null}</div><span className="r one">{r.overdue ? <><span className="due">{t(r.due)}</span><em>{t({ ja: "期限切れ", zh: "已过期", en: "Expired" })}</em></> : <span>{t(r.due)}</span>}</span></div>
           ))}</div>}
       {vm.mobileEvents.items.length ? <>
-        <div className="mw-sec"><b>{t(vm.mobileEvents.mode === "past" ? { ja: "過去のイベント", zh: "以往活动", en: "Past events" } : { ja: "これからのイベント", zh: "即将举行的活动", en: "Upcoming events" })}</b><span>{t({ t: { ja: "{n}件", zh: "{n} 个", en: "{n}" }, p: { n: vm.mobileEvents.total } })}</span><span className="sp" /><Link href={vm.mobileEvents.href}>{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
+        <div className="mw-sec"><b>{t(vm.mobileEvents.mode === "past" ? { ja: "過去のイベント", zh: "以往活动", en: "Past events" } : { ja: "これからのイベント", zh: "接下来的活动", en: "Upcoming events" })}</b><span>{t({ t: { ja: "{n}件", zh: "{n} 个", en: "{n}" }, p: { n: vm.mobileEvents.total } })}</span><span className="sp" /><Link href={vm.mobileEvents.href}>{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
         <div className="mw-hs">{vm.mobileEvents.items.map((e) => (
           <div key={e.id} className="mw-ev" {...go(nav(e.href))}><div className="cv" style={e.cover ? { backgroundImage: `url('${e.cover}')` } : undefined}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: e.month } })}</small><b>{e.day}</b></span>{e.mine === "registered" ? <span className="st">{t({ ja: "参加予定", zh: "将参加", en: "Going" })}</span> : null}</div><div className="b"><b>{e.title}</b><span>{t(e.when)}</span>{e.note ? <em>{t(e.note)}</em> : null}</div></div>
         ))}</div>
@@ -179,8 +179,8 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
       {missingText ? <div className="mw-papernote"><span>{missingText}</span><span className="sp" /><Link className="btn3 xs" href={vm.me.missingHref}><I n="plus" />{t({ ja: "追加", zh: "添加", en: "Add" })}</Link></div> : null}
       <div className="mw-sec"><b>{t({ ja: "人脈を増やす", zh: "扩展人脉", en: "Grow your network" })}</b><span className="sp" /></div>
       <div className="mw-add raised c">
-        <div {...go(nav(ADD_SCAN_HREF))}><span className="ill meishi"><i /></span><b>{t({ ja: "名刺スキャン", zh: "扫名片", en: "Scan card" })}</b><span>{t({ ja: "撮るだけ", zh: "拍一下就好", en: "Just snap" })}</span></div>
-        <div {...go(() => actions.log())}><span className="ill memo"><i /></span><b>{t({ ja: "交流を記録", zh: "记录往来", en: "Log interaction" })}</b><span>{t({ ja: "ひとことで", zh: "一句话记下", en: "In a word" })}</span></div>
+        <div {...go(nav(ADD_SCAN_HREF))}><span className="ill meishi"><i /></span><b>{t({ ja: "名刺スキャン", zh: "扫描名片", en: "Scan cards" })}</b><span>{t({ ja: "撮るだけ", zh: "拍一下就好", en: "Just snap" })}</span></div>
+        <div {...go(() => actions.log())}><span className="ill memo"><i /></span><b>{t({ ja: "交流を記録", zh: "记录往来", en: "Log interaction" })}</b><span>{t({ ja: "ひとことで", zh: "一句话", en: "In a sentence" })}</span></div>
         <div {...go(actions.invite)}><span className="ill qr"><i /></span><b>{t({ ja: "交換用 QR", zh: "交换用 QR", en: "Swap QR" })}</b><span>{t({ ja: "読んでもらう", zh: "让对方扫码", en: "Let them scan" })}</span></div>
       </div>
     </>

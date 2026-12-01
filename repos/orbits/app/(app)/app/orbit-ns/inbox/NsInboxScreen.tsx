@@ -64,8 +64,8 @@ const TX = {
   openNetwork: { ja: "人脈を開く", zh: "打开人脉", en: "Open network" },
   scan: { ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" },
   sample: { ja: "サンプル", zh: "示例", en: "Sample" },
-  sampleName: { ja: "相手の名前", zh: "对方的名字", en: "Their name" },
-  sampleLast: { ja: "届いたメッセージの最後の一文", zh: "收到的消息的最后一句", en: "The last line of their message" },
+  sampleName: { ja: "相手の名前", zh: "对方姓名", en: "Their name" },
+  sampleLast: { ja: "届いたメッセージの最後の一文", zh: "收到消息的最后一句", en: "Last line of the message" },
   yesterday: { ja: "昨日", zh: "昨天", en: "Yesterday" },
   mUnread: { ja: "未読 ", zh: "未读 ", en: "" },
   mUnreadU: { ja: " 件", zh: " 条", en: " unread" },
@@ -91,12 +91,12 @@ const TX = {
   back: { ja: "受信箱", zh: "收件箱", en: "Inbox" },
 } satisfies Record<string, NsText>;
 const KINDS: readonly [NsNotifFilter, NsText][] = [
-  ["all", { ja: "すべて", zh: "全部", en: "All" }], ["secretary", { ja: "秘書", zh: "秘书", en: "Secretary" }], ["reminder", { ja: "リマインダー", zh: "提醒", en: "Reminders" }],
-  ["suggestion", { ja: "提案", zh: "建议", en: "Suggestions" }], ["update", { ja: "更新", zh: "更新", en: "Updates" }], ["history", { ja: "履歴", zh: "记录", en: "History" }],
+  ["all", { ja: "すべて", zh: "全部", en: "All" }], ["secretary", { ja: "秘書", zh: "助手", en: "Assistant" }], ["reminder", { ja: "リマインダー", zh: "提醒", en: "Reminder" }],
+  ["suggestion", { ja: "提案", zh: "建议", en: "Suggestion" }], ["update", { ja: "更新", zh: "更新", en: "Update" }], ["history", { ja: "履歴", zh: "记录", en: "History" }],
 ];
 const WEEK_KINDS: readonly ["reminder" | "suggestion" | "update" | "history", string, NsText][] = [
-  ["reminder", "todo", { ja: "リマインダー", zh: "提醒", en: "Reminders" }], ["suggestion", "goal", { ja: "提案", zh: "建议", en: "Suggestions" }],
-  ["update", "plain", { ja: "更新", zh: "更新", en: "Updates" }], ["history", "plain", { ja: "履歴", zh: "记录", en: "History" }],
+  ["reminder", "todo", { ja: "リマインダー", zh: "提醒", en: "Reminder" }], ["suggestion", "goal", { ja: "提案", zh: "建议", en: "Suggestion" }],
+  ["update", "plain", { ja: "更新", zh: "更新", en: "Update" }], ["history", "plain", { ja: "履歴", zh: "记录", en: "History" }],
 ];
 const MOBILE_STEP = 8;
 

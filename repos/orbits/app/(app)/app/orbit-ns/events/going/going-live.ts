@@ -32,7 +32,7 @@ type ProfileAnswer = z.infer<typeof profileSchema>;
 const CHECK_SIGNUP: NsText = { ja: "申し込み", zh: "报名", en: "Sign-up" };
 const CHECK_INTRO: NsText = { ja: "自己紹介", zh: "自我介绍", en: "Introduction" };
 const CHECK_SEEKING: NsText = { ja: "「求めていること」を書く", zh: "填写「想找什么」", en: "Write what you're looking for" };
-const CHECK_SEATS: NsText = { ja: "席とおすすめ（開始 1 時間前に公開）", zh: "座位和推荐（开始前 1 小时公开）", en: "Seats & picks (shown 1 hour before)" };
+const CHECK_SEATS: NsText = { ja: "席とおすすめ（開始 1 時間前に公開）", zh: "座位和推荐（开始前 1 小时公布）", en: "Seat and picks (out 1 hour before)" };
 
 const TOKYO = 9 * 3_600_000;
 export function nsMonthDay(iso: string | null | undefined): { m: number; d: number } | null {

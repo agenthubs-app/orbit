@@ -236,7 +236,7 @@ const DF = {
   short: { ja: "{m}/{d}（{w}）", zh: "{m}/{d}（周{w}）", en: "{w} {m}/{d}" },
 } satisfies Record<string, NsText>;
 const dp = (date: string) => ({ y: Number(date.slice(0, 4)), m: Number(date.slice(5, 7)), d: Number(date.slice(8, 10)), w: new Date(`${date}T12:00:00Z`).getUTCDay() });
-export const nsWeekday = (w: number): NsText => WEEKDAY[w]!;
+export const nsWeekday = (w: number): NsText => w === 4 ? { ja: "木", zh: "周四", en: "Thu" } : WEEKDAY[w]!;
 export const nsDayTitle = (date: string, t: NsTextFn) => { const p = dp(date); return t(DF.day, { m: p.m, d: p.d, w: t(WEEKDAY[p.w]!) }); };
 export const nsMonthTitle = (date: string, t: NsTextFn) => { const p = dp(date); return t(DF.month, { y: p.y, m: p.m, mn: EN_MONTH[p.m - 1]! }); };
 export const nsWeekTitle = (first: string, last: string, t: NsTextFn) => { const a = dp(first), b = dp(last); return t(DF.week, { am: a.m, ad: a.d, bm: b.m, bd: b.d }); };

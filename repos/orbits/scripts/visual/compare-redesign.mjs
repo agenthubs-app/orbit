@@ -32,7 +32,8 @@
 //               --app-clip 实现侧同样只截该元素；两侧按同一块比，导航壳不在比对范围内（壳另有自己的门禁）。
 //
 // 退出码：0 通过；2 用法错误；3 画板 / 元素找不到；5 有超阈值带未以 [data] / [raster] / [contrast] 归因；6 整屏 raw > --raw-threshold（RD-29 起默认不卡 raw；批量取各张最大值）。
-import { chmodSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { chromium } from "playwright";
 import { resolveDesignPath } from "./redesign-pixel-lib.mjs";
@@ -67,6 +68,8 @@ const NS_KINDS = new Set(["ns1440", "nsm390"]);
 // ---------- 设计稿：画板定位 ----------
 async function openDesign(v, viewportWidth) {
   const ctx = await browser.newContext({ viewport: { width: viewportWidth, height: 1100 }, deviceScaleFactor: 1, locale: "ja-JP" });
+  // 三语稿（NSW5）：--lang zh|en 时先写 kit ns.js 读的 localStorage orbit-ns-lang，页面载入后按 i18n/<页>.json 翻译画框文字、切 html lang。
+  if (v.lang && v.lang !== "ja") await ctx.addInitScript((l) => { try { localStorage.setItem("orbit-ns-lang", l); } catch {} }, String(v.lang));
   const page = await ctx.newPage();
   await page.goto(designUrl(v.design), { waitUntil: "load" });
   await page.evaluate(() => document.fonts?.ready);
@@ -332,7 +335,8 @@ async function ensureLogin(v) {
       await lp.locator('input[type="email"]').first().waitFor({ timeout: 120000 });
       await lp.locator('input[type="email"]').first().fill(v.login);
       await lp.locator('input[type="password"]').first().fill(password);
-      await lp.locator('form button[type="submit"]').first().click();
+      // 新风格登录页（ORBIT_NS 开 authLogin）表单里第一个 submit 是隐藏的 .ns-sr：用密码框回车提交，新旧登录页都适用。
+      await lp.locator('input[type="password"]').first().press("Enter");
       const deadline = Date.now() + 90000;
       while (Date.now() < deadline && new URL(lp.url()).pathname.startsWith("/app/account/login")) await lp.waitForTimeout(250);
       if (new URL(lp.url()).pathname.startsWith("/app/account/login")) {
@@ -364,6 +368,8 @@ async function shootApp(v, designHeight) {
   await ctx.addInitScript(() => { try { localStorage.removeItem("orbit-theme"); } catch {} });
   // 套件 view 的 "init-script"：页面任何脚本之前执行（例：R28 把付费的 /api/profile/intro-draft 换成固定草稿，截图不调模型）。
   if (v["init-script"]) await ctx.addInitScript({ content: v["init-script"] });
+  // --lang（NSW5 三语）：产品语言 = cookie orbit-lang（根 layout 首屏按它定 <html lang> 与界面语言）。
+  if (v.lang) await ctx.addCookies([{ name: "orbit-lang", value: String(v.lang), url: new URL(v.app).origin }]);
   const page = await ctx.newPage();
   try { await page.goto(v.app, { waitUntil: "networkidle", timeout: 30000 }); }
   catch { await page.waitForTimeout(1500); }
@@ -395,6 +401,13 @@ async function shootApp(v, designHeight) {
     if (step.reload) { await page.reload(); await hideDevIndicator(); if (v["wait-for"]) await page.waitForSelector(v["wait-for"], { timeout: 20000 }).catch(() => console.warn(`warn: [${v.key}] reload 后 wait-for 超时`)); }
     await page.waitForTimeout(step.wait ?? 400);
   }
+  // --data-i18n <示例数据源码目录>（NSW5 三语）：设计稿三语页把画框里的示例数据也按词典翻译；产品里示例数据是数据、不随界面语言变。
+  // 只把「整段文字恰好出现在该目录源码里、且在该页词典 i18n/<页>.json 里」的文本节点换成 --lang 的译文；界面文字不碰。
+  if (v["data-i18n"] && v.lang && v.lang !== "ja") await page.evaluate((dict) => {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const ns = [];
+    for (let n = w.nextNode(); n; n = w.nextNode()) ns.push(n);
+    for (const n of ns) { const o = n.nodeValue; const k = o.trim(); if (k && dict[k]) n.nodeValue = o.replace(k, dict[k]); }
+  }, dataDict(v));
   for (const sel of many(v["app-remove"])) await page.locator(sel).evaluateAll((els) => els.forEach((e) => e.remove()));
   await page.waitForTimeout(Number(v["app-wait"] ?? 800));
   const naturalHeight = await page.evaluate(() => Math.ceil(document.scrollingElement?.scrollHeight ?? document.body.scrollHeight));
@@ -485,6 +498,27 @@ async function runSpecView(v) {
 }
 
 // 一张图：设计稿走缓存（键 = 画板 + 设计文件与 kit 的内容哈希 + 宽度 + 主题 + 截图参数，渲染高度另作后缀）。
+// 三语稿的词典（同目录 i18n/<页>.json）不在 designInputsHash 里：语言非 ja 时把词典内容哈希并入缓存键。
+function designDictHash(design) {
+  const file = resolveDesignPath(DESIGN_DIR, String(design).split("?")[0]);
+  const dict = join(DESIGN_DIR, dirname(file), "i18n", `${file.split("/").pop().replace(/\.html$/u, "")}.json`);
+  return existsSync(dict) ? createHash("sha1").update(readFileSync(dict)).digest("hex").slice(0, 16) : null;
+}
+
+const dataDictMemo = new Map();
+function dataDict(v) {
+  const file = resolveDesignPath(DESIGN_DIR, String(v.design).split("?")[0]);
+  const key = `${file}|${v.lang}|${v["data-i18n"]}`;
+  if (dataDictMemo.has(key)) return dataDictMemo.get(key);
+  const dictFile = join(DESIGN_DIR, dirname(file), "i18n", `${file.split("/").pop().replace(/\.html$/u, "")}.json`);
+  const dir = resolve(REPO_ROOT, String(v["data-i18n"]));
+  const src = readdirSync(dir).filter((f) => /\.[jt]sx?$/u.test(f)).map((f) => readFileSync(join(dir, f), "utf8")).join("\n");
+  const out = {};
+  if (existsSync(dictFile)) for (const [k, t] of Object.entries(JSON.parse(readFileSync(dictFile, "utf8")))) if (/[\u3040-\u30ff\u3400-\u9fff]/u.test(k) && t?.[v.lang] && src.includes(k)) out[k] = t[v.lang];
+  dataDictMemo.set(key, out);
+  return out;
+}
+
 // 命中元数据时先截实现、算出渲染高度，再找同高度的设计截图；都命中就完全不开设计稿页面。
 async function runView(v) {
   if (v.section !== undefined) return runSpecView(v);
@@ -497,7 +531,7 @@ async function runView(v) {
   const pageMode = v["design-page"] === true || v["design-page"] === "true";
   // 新风格设计稿（new-style/ 下，.m3 画框）另起 v: 3，旧画板的缓存键不变。
   const nsDesign = !pageMode && local && /(^|\/)new-style\//.test(resolveDesignPath(DESIGN_DIR, String(v.design).split("?")[0]));
-  const cache = hash ? designCache({ v: pageMode ? 2 : nsDesign ? 3 : 1, hash, design: v.design, board: v.board ?? null, boardIndex: v["board-index"] ?? null, kind: v["board-kind"] ?? null, nth: v["board-nth"] ?? null, width: v.width, theme: v.theme, fullPage: v.fullPage, click: many(v["design-click"]), remove: many(v["design-remove"]), ...(v["design-eval"] ? { eval: many(v["design-eval"]) } : {}), unroll: v["design-unroll"] ?? null, ...(v["design-scroll-anchor"] ? { scrollAnchor: v["design-scroll-anchor"] } : {}), ...(v["design-as-mweb"] ? { asMweb: true } : {}), ...(pageMode ? { page: true, clip: v["design-clip"] ?? null, clipBottom: v["design-clip-bottom"] ?? null } : {}) }) : null;
+  const cache = hash ? designCache({ v: pageMode ? 2 : nsDesign ? 3 : 1, hash, design: v.design, board: v.board ?? null, boardIndex: v["board-index"] ?? null, kind: v["board-kind"] ?? null, nth: v["board-nth"] ?? null, width: v.width, theme: v.theme, fullPage: v.fullPage, click: many(v["design-click"]), remove: many(v["design-remove"]), ...(v["design-eval"] ? { eval: many(v["design-eval"]) } : {}), unroll: v["design-unroll"] ?? null, ...(v["design-scroll-anchor"] ? { scrollAnchor: v["design-scroll-anchor"] } : {}), ...(v["design-as-mweb"] ? { asMweb: true } : {}), ...(v.lang && v.lang !== "ja" ? { lang: v.lang, dict: designDictHash(v.design) } : {}), ...(pageMode ? { page: true, clip: v["design-clip"] ?? null, clipBottom: v["design-clip-bottom"] ?? null } : {}) }) : null;
   const meta = cache?.meta();
   let d = null, board, designNatural, designPng = null, cached = false, designStyles = null;
   v.regionBox = v.region ? String(v.region).split(",").map(Number) : null;

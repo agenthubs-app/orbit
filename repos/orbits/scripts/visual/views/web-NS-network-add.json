@@ -325,7 +325,8 @@
    "themes": [
     "light"
    ],
-   "note": "手入力で追加（同じ人かも） · 手机 · 浅色"
+   "note": "手入力で追加（同じ人かも） · 手机 · 浅色",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
   },
   {
    "id": "W-NS-AD-M07D",
@@ -336,7 +337,8 @@
    "themes": [
     "dark"
    ],
-   "note": "手入力で追加（同じ人かも） · 手机 · 深色"
+   "note": "手入力で追加（同じ人かも） · 手机 · 深色",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
   },
   {
    "id": "W-NS-AD-08L",

@@ -34,7 +34,7 @@ const AX = {
   saved: { ja: "プロフィール画像を変更しました", zh: "头像已更换", en: "Profile picture updated" },
   failed: { ja: "保存できませんでした。もう一度お試しください", zh: "没能保存，请再试一次", en: "Couldn't save. Please try again." },
   needName: { ja: "先にお名前を入力してください", zh: "请先填写姓名", en: "Enter your name first" },
-  change: { ja: "変更", zh: "更换", en: "Change" },
+  change: { ja: "変更", zh: "修改", en: "Edit" },
   pick: { ja: "人像 {n}", zh: "人像 {n}", en: "Portrait {n}" },
   color: { ja: "背景色 {n}", zh: "背景色 {n}", en: "Background {n}" },
 } satisfies Record<string, NsText>;

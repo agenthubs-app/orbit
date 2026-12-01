@@ -97,7 +97,7 @@ function build(r: Raw, t: NetworkT): NsContactVM {
   if (r.link?.label) tags.push({ text: { t: CX.planTag, p: { label: r.link.label } }, kind: "goal" });
   if (card?.status === "needs_follow_up" && c.nextAction.trim()) tags.push({ text: { ja: "約束", zh: "约定", en: "Promise" }, kind: "todo" });
   if (card?.valueTypes?.includes("commercial_opportunity")) tags.push({ text: { ja: "提携", zh: "合作", en: "Partnership" }, kind: "offer" });
-  if (card?.valueTypes?.includes("referral_path")) tags.push({ text: { ja: "紹介", zh: "引荐", en: "Referral" }, kind: "ask" });
+  if (card?.valueTypes?.includes("referral_path")) tags.push({ text: { ja: "紹介", zh: "引荐", en: "Intro" }, kind: "ask" });
   const relation = r.valueLine?.relation?.trim() ?? "";
   const surname = c.displayName.trim().split(/\s+/u)[0] ?? c.displayName;
   const why = relation || tags.length ? { title: { t: CX.why, p: { name: surname } }, tags, text: relation, basis: (r.valueLine?.evidence ?? []).map(basisOf) } : null;

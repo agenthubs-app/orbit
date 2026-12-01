@@ -28,7 +28,7 @@ import type { NsAddScheduleVM, NsEventDetailVM } from "./overlays-vm";
 
 type T = NsTextFn;
 const CX = {
-  with: { ja: "相手", zh: "对方", en: "With" },
+  with: { ja: "相手", zh: "对方", en: "Them: " },
   online: { ja: "オンライン", zh: "线上", en: "Online" },
   linkYes: { ja: "会議リンクあり", zh: "有会议链接", en: "Meeting link added" },
   phone: { ja: "電話", zh: "电话", en: "Phone" },

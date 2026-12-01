@@ -1,0 +1,1491 @@
+{
+ "_note": "T1 NSW5 mobile: nsm390, zh/en. Existing suite steps and selectors retained; only mock data text translated through existing data-i18n. No thresholds/DOM/CSS changes.",
+ "_not_applicable": [
+  {
+   "design": "app-diff-mobile.html",
+   "reason": "All nine boards are native-only camera/permissions/lock-screen/NFC/offline/fixed App top bar. No equivalent Web route; orbit-app is outside T1 write scope. Not counted as a passed Web gate."
+  }
+ ],
+ "defaults": {
+  "app-origin": "http://localhost:3058",
+  "grid": 100,
+  "data-i18n": "repos/orbits/shared/mock/ns-design",
+  "attribution": "scripts/visual/attribution-NS-trilingual-mobile.json"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-2026/tokens.css",
+  "repos/orbits/app/(app)/app/orbit-2026/ui/**",
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/design/tokens.json",
+  "repos/orbits/shared/mock/ns-design/analysis.ts",
+  "repos/orbits/shared/mock/ns-design/auth.ts",
+  "repos/orbits/shared/mock/ns-design/contact.ts",
+  "repos/orbits/shared/mock/ns-design/events-after.ts",
+  "repos/orbits/shared/mock/ns-design/events-detail.ts",
+  "repos/orbits/shared/mock/ns-design/events-going.ts",
+  "repos/orbits/shared/mock/ns-design/events-people.ts",
+  "repos/orbits/shared/mock/ns-design/events-prep.ts",
+  "repos/orbits/shared/mock/ns-design/events-register.ts",
+  "repos/orbits/shared/mock/ns-design/events-venue.ts",
+  "repos/orbits/shared/mock/ns-design/events.ts",
+  "repos/orbits/shared/mock/ns-design/inbox.ts",
+  "repos/orbits/shared/mock/ns-design/iorbit.ts",
+  "repos/orbits/shared/mock/ns-design/onboarding.ts",
+  "repos/orbits/shared/mock/ns-design/settings-profile.ts",
+  "repos/orbits/shared/mock/ns-design/settings.ts",
+  "repos/orbits/shared/mock/ns-design/tasks-calendar.ts",
+  "repos/orbits/shared/mock/ns-design/tasks-detail.ts",
+  "repos/orbits/shared/mock/ns-design/tasks-memo.ts",
+  "repos/orbits/shared/mock/ns-design/tasks.ts"
+ ],
+ "views": [
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-M01L-ZH",
+   "app": "/app/home",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 1 · ホーム · 使用中 · 浅色 · source web-NS-home.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-M01L-EN",
+   "app": "/app/home",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 1 · ホーム · 使用中 · 浅色 · source web-NS-home.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-M01D-ZH",
+   "app": "/app/home",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 手机 1 · ホーム · 使用中 · 深色 · source web-NS-home.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-M01D-EN",
+   "app": "/app/home",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 手机 1 · ホーム · 使用中 · 深色 · source web-NS-home.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-M03L-ZH",
+   "app": "/app/home?nsfx=pre",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 3 · 活動当日 · 受付前 · 浅色 · source web-NS-home.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-M03L-EN",
+   "app": "/app/home?nsfx=pre",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 3 · 活動当日 · 受付前 · 浅色 · source web-NS-home.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-M06L-ZH",
+   "app": "/app/home?nsfx=noplan",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 10,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 6 · プランなし · 浅色 · source web-NS-home.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-HOME-M06L-EN",
+   "app": "/app/home?nsfx=noplan",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/home-mobile.html",
+   "board-index": 10,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 6 · プランなし · 浅色 · source web-NS-home.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-NET-M01L-ZH",
+   "app": "/app/contacts",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 1 · 人脈 · 少量（5 人）· 浅色；去掉 .mw-sb 状态栏，保留 .mw-tab 胶囊 · source web-NS-pilot.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-NET-M01L-EN",
+   "app": "/app/contacts",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 1 · 人脈 · 少量（5 人）· 浅色；去掉 .mw-sb 状态栏，保留 .mw-tab 胶囊 · source web-NS-pilot.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-NET-M01D-ZH",
+   "app": "/app/contacts",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 手机 1 · 人脈 · 少量（5 人）· 深色 · source web-NS-pilot.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-NET-M01D-EN",
+   "app": "/app/contacts",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 手机 1 · 人脈 · 少量（5 人）· 深色 · source web-NS-pilot.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AN-M01L-ZH",
+   "app": "/app/contacts/dashboard?nsfx=locked",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 人脈分析 · まだ使えない（5 人） · 手机 · 浅色 · source web-NS-network-analysis.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AN-M01L-EN",
+   "app": "/app/contacts/dashboard?nsfx=locked",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 人脈分析 · まだ使えない（5 人） · 手机 · 浅色 · source web-NS-network-analysis.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AN-M01D-ZH",
+   "app": "/app/contacts/dashboard?nsfx=locked",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 人脈分析 · まだ使えない（5 人） · 手机 · 深色 · source web-NS-network-analysis.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AN-M01D-EN",
+   "app": "/app/contacts/dashboard?nsfx=locked",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 人脈分析 · まだ使えない（5 人） · 手机 · 深色 · source web-NS-network-analysis.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AN-M03L-ZH",
+   "app": "/app/contacts/dashboard",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 人脈分析 · 構造（286 人） · 手机 · 浅色 · source web-NS-network-analysis.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AN-M03L-EN",
+   "app": "/app/contacts/dashboard",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 人脈分析 · 構造（286 人） · 手机 · 浅色 · source web-NS-network-analysis.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AN-M05L-ZH",
+   "app": "/app/contacts/analysis/industry/ns-design",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 8,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 人脈分析 · 名簿（点業界 投資・金融） · 手机 · 浅色 · source web-NS-network-analysis.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-AN-M05L-EN",
+   "app": "/app/contacts/analysis/industry/ns-design",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-detail-mobile.html",
+   "board-index": 8,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 人脈分析 · 名簿（点業界 投資・金融） · 手机 · 浅色 · source web-NS-network-analysis.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-CT-M01L-ZH",
+   "app": "/app/contacts/ns-design",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 1 · やりとりあり（高橋 美咲） · 浅色 · source web-NS-contact.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-CT-M01L-EN",
+   "app": "/app/contacts/ns-design",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 1 · やりとりあり（高橋 美咲） · 浅色 · source web-NS-contact.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-CT-M01D-ZH",
+   "app": "/app/contacts/ns-design",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 手机 1 · やりとりあり（高橋 美咲） · 深色 · source web-NS-contact.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-CT-M01D-EN",
+   "app": "/app/contacts/ns-design",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 手机 1 · やりとりあり（高橋 美咲） · 深色 · source web-NS-contact.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-CT-M04L-ZH",
+   "app": "/app/contacts/ns-design?nsfx=fit",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 6,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 4 · プランの確認待ち（小林 誠） · 浅色 · source web-NS-contact.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-CT-M04L-EN",
+   "app": "/app/contacts/ns-design?nsfx=fit",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 6,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 4 · プランの確認待ち（小林 誠） · 浅色 · source web-NS-contact.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .card:not(.mw-hd):not(.mw-nudge)"
+   ],
+   "id": "W-NS-CT-M05L-ZH",
+   "app": "/app/contacts/ns-design?nsfx=menu",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 8,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 5 · その他の操作 · 底部面板 · 浅色。设计稿这一张只画到 次の一手（下面被面板挡住，不画时间线 / 资料卡），实现侧同样移除下面两块后比 · source web-NS-contact.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": [
+    "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    ".ns-m .mw-v > .card:not(.mw-hd):not(.mw-nudge)"
+   ],
+   "id": "W-NS-CT-M05L-EN",
+   "app": "/app/contacts/ns-design?nsfx=menu",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/contact-mobile.html",
+   "board-index": 8,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 5 · その他の操作 · 底部面板 · 浅色。设计稿这一张只画到 次の一手（下面被面板挡住，不画时间线 / 资料卡），实现侧同样移除下面两块后比 · source web-NS-contact.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EV-M01L-ZH",
+   "app": "/app/events",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 1 · 探す · 浅色 · source web-NS-events.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EV-M01L-EN",
+   "app": "/app/events",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 1 · 探す · 浅色 · source web-NS-events.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EV-M01D-ZH",
+   "app": "/app/events",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 手机 1 · 探す · 深色 · source web-NS-events.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EV-M01D-EN",
+   "app": "/app/events",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 手机 1 · 探す · 深色 · source web-NS-events.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EV-M02L-ZH",
+   "app": "/app/events?nsfx=sheet",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 2 · 絞り込み（底部面板） · 浅色；画板是一屏（844，不画胶囊）→ 只比视口 · source web-NS-events.json",
+   "viewport-only": true,
+   "height": 844,
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EV-M02L-EN",
+   "app": "/app/events?nsfx=sheet",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 2 · 絞り込み（底部面板） · 浅色；画板是一屏（844，不画胶囊）→ 只比视口 · source web-NS-events.json",
+   "viewport-only": true,
+   "height": 844,
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EV-M03L-ZH",
+   "app": "/app/events?nsfx=fresh",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 3 · 新用户（参加 0） · 浅色 · source web-NS-events.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EV-M03L-EN",
+   "app": "/app/events?nsfx=fresh",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 3 · 新用户（参加 0） · 浅色 · source web-NS-events.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-DM01L-ZH",
+   "app": "/app/events/fx-event",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 0 · 申込前 · 浅色 · source web-NS-events-detail.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-DM01L-EN",
+   "app": "/app/events/fx-event",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 0 · 申込前 · 浅色 · source web-NS-events-detail.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-DM01D-ZH",
+   "app": "/app/events/fx-event",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 手机 0 · 申込前 · 深色 · source web-NS-events-detail.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-DM01D-EN",
+   "app": "/app/events/fx-event",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 手机 0 · 申込前 · 深色 · source web-NS-events-detail.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-DM03L-ZH",
+   "app": "/app/events/fx-event?nsfx=going",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 2 · 参加確定 · 浅色 · source web-NS-events-detail.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-DM03L-EN",
+   "app": "/app/events/fx-event?nsfx=going",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 2 · 参加確定 · 浅色 · source web-NS-events-detail.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-RM01L-ZH",
+   "app": "/app/events/fx-event/register",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 16,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 · 参加登録 · 質問に答える · 浅色 · source web-NS-events-detail.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-EVD-RM01L-EN",
+   "app": "/app/events/fx-event/register",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 16,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 · 参加登録 · 質問に答える · 浅色 · source web-NS-events-detail.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TK-M01L-ZH",
+   "app": "/app/tasks",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 1 · 使用中 · 浅色 · source web-NS-task.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TK-M01L-EN",
+   "app": "/app/tasks",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 1 · 使用中 · 浅色 · source web-NS-task.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TK-M01D-ZH",
+   "app": "/app/tasks",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 手机 1 · 使用中 · 深色 · source web-NS-task.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TK-M01D-EN",
+   "app": "/app/tasks",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 手机 1 · 使用中 · 深色 · source web-NS-task.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TK-M02L-ZH",
+   "app": "/app/tasks?nsfx=fresh",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 2 · 新用户 · 浅色 · source web-NS-task.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TK-M02L-EN",
+   "app": "/app/tasks?nsfx=fresh",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 2 · 新用户 · 浅色 · source web-NS-task.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TK-M03L-ZH",
+   "app": "/app/tasks?nsfx=filter",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 3 · 絞り込み（底部面板） · 浅色 · source web-NS-task.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TK-M03L-EN",
+   "app": "/app/tasks?nsfx=filter",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-mobile.html",
+   "board-index": 4,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 3 · 絞り込み（底部面板） · 浅色 · source web-NS-task.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-MCAL1L-ZH",
+   "app": "/app/tasks?tab=calendar&nsfx=many",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 カレンダー · 月（多い） · 浅色 · source web-NS-task-detail.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-MCAL1L-EN",
+   "app": "/app/tasks?tab=calendar&nsfx=many",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 カレンダー · 月（多い） · 浅色 · source web-NS-task-detail.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-MCAL1D-ZH",
+   "app": "/app/tasks?tab=calendar&nsfx=many",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 手机 カレンダー · 月（多い） · 深色 · source web-NS-task-detail.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-MCAL1D-EN",
+   "app": "/app/tasks?tab=calendar&nsfx=many",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 手机 カレンダー · 月（多い） · 深色 · source web-NS-task-detail.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-MDET1L-ZH",
+   "app": "/app/tasks?task=t1",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 26,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 タスクの詳細（电脑抽屉 / 手机整页） · 浅色 · source web-NS-task-detail.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-MDET1L-EN",
+   "app": "/app/tasks?task=t1",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 26,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 タスクの詳細（电脑抽屉 / 手机整页） · 浅色 · source web-NS-task-detail.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-MMEMO2L-ZH",
+   "app": "/app/tasks?tab=memo&nsfx=detail",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 90,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 メモ · 詳細（手机整页） · 浅色 · source web-NS-task-detail.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-TKD-MMEMO2L-EN",
+   "app": "/app/tasks?tab=memo&nsfx=detail",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/task-detail-mobile.html",
+   "board-index": 90,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 メモ · 詳細（手机整页） · 浅色 · source web-NS-task-detail.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IB-M01L-ZH",
+   "app": "/app/inbox",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 1 · メッセージ · 浅色 · source web-NS-inbox.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IB-M01L-EN",
+   "app": "/app/inbox",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 0,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 1 · メッセージ · 浅色 · source web-NS-inbox.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IB-M01D-ZH",
+   "app": "/app/inbox",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 手机 1 · メッセージ · 深色 · source web-NS-inbox.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IB-M01D-EN",
+   "app": "/app/inbox",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 1,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 手机 1 · メッセージ · 深色 · source web-NS-inbox.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-M07L-ZH",
+   "app": "/app/agent?nsfx=chat",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 12,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 7 · 会話中（悬浮输入条） · 浅色 · source web-NS-iorbit.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-M07L-EN",
+   "app": "/app/agent?nsfx=chat",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 12,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 7 · 会話中（悬浮输入条） · 浅色 · source web-NS-iorbit.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-M09L-ZH",
+   "app": "/app/agent?nsfx=list",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 16,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 9 · 会話一覧（整页） · 浅色 · source web-NS-iorbit.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-IO-M09L-EN",
+   "app": "/app/agent?nsfx=list",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
+   "board-index": 16,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 9 · 会話一覧（整页） · 浅色 · source web-NS-iorbit.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "",
+   "grid": 100,
+   "id": "W-NS-AU-M02L-ZH",
+   "app": "/app/account/login",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 1 · ログイン · 浅色 · source web-NS-auth.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "",
+   "grid": 100,
+   "id": "W-NS-AU-M02L-EN",
+   "app": "/app/account/login",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 1 · ログイン · 浅色 · source web-NS-auth.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "",
+   "grid": 100,
+   "id": "W-NS-AU-M02D-ZH",
+   "app": "/app/account/login",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 3,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] 手机 1 · ログイン · 深色 · source web-NS-auth.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "",
+   "grid": 100,
+   "id": "W-NS-AU-M02D-EN",
+   "app": "/app/account/login",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 3,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] 手机 1 · ログイン · 深色 · source web-NS-auth.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-OB-M02L-ZH",
+   "app": "/app/profile/onboarding?nsfx=filled",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 30,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 16 · ステップ 1 · 名刺から入力済み · 浅色 · source web-NS-onboarding.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-OB-M02L-EN",
+   "app": "/app/profile/onboarding?nsfx=filled",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 30,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 16 · ステップ 1 · 名刺から入力済み · 浅色 · source web-NS-onboarding.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-OB-M06L-ZH",
+   "app": "/app/profile/onboarding?nsfx=step3",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 38,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 20 · ステップ 3 · 自己紹介（生成済み） · 浅色 · source web-NS-onboarding.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-OB-M06L-EN",
+   "app": "/app/profile/onboarding?nsfx=step3",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 38,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 20 · ステップ 3 · 自己紹介（生成済み） · 浅色 · source web-NS-onboarding.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1a-M1-L-ZH",
+   "app": "/app/profile?nsfx=used",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 86,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] G1a profile 1 used M light · source web-NS-settings-profile.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1a-M1-L-EN",
+   "app": "/app/profile?nsfx=used",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 86,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] G1a profile 1 used M light · source web-NS-settings-profile.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1a-M1-D-ZH",
+   "app": "/app/profile?nsfx=used",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 87,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[zh] G1a profile 1 used M dark · source web-NS-settings-profile.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1a-M1-D-EN",
+   "app": "/app/profile?nsfx=used",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 87,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "[en] G1a profile 1 used M dark · source web-NS-settings-profile.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1a-M3-L-ZH",
+   "app": "/app/profile?nsfx=edit&edit=1",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 90,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] G1a profile 3 edit M light · source web-NS-settings-profile.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1a-M3-L-EN",
+   "app": "/app/profile?nsfx=edit&edit=1",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 90,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] G1a profile 3 edit M light · source web-NS-settings-profile.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1a-INDEX-L-ZH",
+   "app": "/app/settings",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 84,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] G1a mobile settings index · source web-NS-settings-profile.json",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "steps": [
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach(e => e.remove()); const e = document.querySelector(innerWidth < 1024 ? '.ns-m .fld input' : '.ns-d :is(.drw,.mdl) .fld input'); if (e && e.getAttribute('aria-invalid') !== 'true') e.focus();"
+    }
+   ],
+   "id": "NS-G1a-INDEX-L-EN",
+   "app": "/app/settings",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 84,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] G1a mobile settings index · source web-NS-settings-profile.json",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-NET-M02L-ZH",
+   "app": "/app/contacts?nsfx=large",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[zh] 手机 3 · 人脈 · 大量（286 人） · 浅色 · 示例数据 nsNetworkLargeFixture（nsfx=large）",
+   "lang": "zh",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  },
+  {
+   "login": "qa@orbit.test",
+   "grid": 100,
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+   "id": "W-NS-NET-M02L-EN",
+   "app": "/app/contacts?nsfx=large",
+   "design": "new-style/trilingual-web-mobile_2026-11-30/network-mobile.html",
+   "board-index": 2,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "[en] 手机 3 · 人脈 · 大量（286 人） · 浅色 · 示例数据 nsNetworkLargeFixture（nsfx=large）",
+   "lang": "en",
+   "init-script": "new MutationObserver(() => { for (const el of document.querySelectorAll('[data-orbit-2026-host]')) if (el.querySelector('[data-match-confirm-title]')) el.remove(); }).observe(document, { childList: true, subtree: true });"
+  }
+ ]
+}

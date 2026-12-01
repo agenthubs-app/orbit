@@ -10,7 +10,7 @@ import type { NsMemoAddVM, NsProposeCell, NsProposeVM, NsTkTag } from "../../../
 import { nsTasksDesignFixture } from "./tasks";
 
 const FOLLOW: NsMsg = { ja: "人脈のフォロー", zh: "人脉跟进", en: "Network follow-up" };
-const THANKS: NsTkTag = { label: { ja: "お礼", zh: "致谢", en: "Thanks" }, kind: "offer", mobileKind: "plain" };
+const THANKS: NsTkTag = { label: { ja: "お礼", zh: "感谢", en: "Thanks" }, kind: "offer", mobileKind: "plain" };
 const PROMISE: NsTkTag = { label: { ja: "約束", zh: "约定", en: "Promise" }, kind: "todo", mobileKind: "todo" };
 const ITO = { id: null, initial: "伊", name: "伊藤 直子", sub: "3 日前の面談 · 「製造業の販路を探している」" };
 const YAMA = { id: null, initial: "山", name: "山本 彩", sub: "Sora Ventures" };

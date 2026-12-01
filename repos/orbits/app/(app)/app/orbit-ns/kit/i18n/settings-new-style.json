@@ -89,7 +89,7 @@
  },
  "会社・役職": {
   "zh": "公司与职位",
-  "en": "Company & title"
+  "en": "Company"
  },
  "自己紹介": {
   "zh": "自我介绍",
@@ -113,7 +113,7 @@
  },
  "見込み顧客": {
   "zh": "潜在客户",
-  "en": "Potential customers"
+  "en": "Prospects"
  },
  "販売代理店・チャネルパートナー": {
   "zh": "渠道合作伙伴",
@@ -517,7 +517,7 @@
  },
  "Google カレンダー": {
   "zh": "Google 日历",
-  "en": "Google Calendar"
+  "en": "Google Cal"
  },
  "予定のタイトル・時間・参加者のみ読み取ります。予定の作成には確認が必要です。": {
   "zh": "仅读取日程标题、时间和参加者；创建日程须由你确认。",
@@ -573,7 +573,7 @@
  },
  "変更を提案できる": {
   "zh": "可以提修改",
-  "en": "Can propose changes"
+  "en": "Can suggest"
  },
  "見せない": {
   "zh": "不给看",
@@ -1173,7 +1173,7 @@
  },
  "人脈・メモ・プラン・連携": {
   "zh": "人脉 · 笔记 · 计划 · 连接",
-  "en": "Network · notes · plans · connections"
+  "en": "Network · notes · plans · apps"
  },
  "上限 100 回": {
   "zh": "上限 100 次",
@@ -1261,7 +1261,7 @@
  },
  "製造業の販路を広げたい": {
   "zh": "想拓展制造业销售渠道",
-  "en": "Wants more sales channels in manufacturing"
+  "en": "Wants mfg sales channels"
  },
  "上海の工場とつながりがある": {
   "zh": "和上海的工厂有联系",
@@ -1293,7 +1293,7 @@
  },
  "製造業の販路": {
   "zh": "制造业销售渠道",
-  "en": "Manufacturing sales channels"
+  "en": "Mfg sales channels"
  },
  "名刺・メモ・プロフィールから、自己紹介の下書きを作ります。": {
   "zh": "根据名片、笔记和个人资料生成自我介绍草稿。",
@@ -2056,8 +2056,8 @@
   "en": "Notes"
  },
  "変更": {
-  "zh": "更改",
-  "en": "Change"
+  "zh": "修改",
+  "en": "Edit"
  },
  "編集": {
   "zh": "编辑",
@@ -2100,7 +2100,7 @@
   "en": "Wed"
  },
  "木": {
-  "zh": "四",
+  "zh": "周四",
   "en": "Thu"
  },
  "金": {

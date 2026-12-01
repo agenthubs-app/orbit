@@ -4,7 +4,7 @@ import { PPX } from "../../../app/(app)/app/orbit-ns/events/people/people-copy";
 import type { NsPeopleFixtureVariant, NsPeoplePerson, NsPeopleVM } from "../../../app/(app)/app/orbit-ns/events/people/people-vm";
 
 const FOUNDER = { ja: "起業家", zh: "创业者", en: "Founder" };
-const INVESTOR = { ja: "投資家", zh: "投资人", en: "Investor" };
+const INVESTOR = { ja: "投資家", zh: "投资人", en: "Investors" };
 const p = (id: string, a: string, name: string, sub: string, group: NsPeoplePerson["group"], tag: NsPeoplePerson["tag"]["l"], note: string, hist: NsPeoplePerson["hist"] = null): NsPeoplePerson =>
   ({ id, a, seed: null, name, nameM: name, sub, group, tag: { k: group === "goal" ? "goal" : group === "known" ? "offer" : "plain", l: tag }, note, hist, act: group === "known" ? "in" : "add" });
 

@@ -9,7 +9,7 @@ import "./kit/ns-mobile.css";
 import "./frame.css";
 import "./product.css";
 
-import { useCallback, type CSSProperties, type ReactNode } from "react";
+import { createContext, useCallback, useContext, type CSSProperties, type ReactNode } from "react";
 
 import type { OrbitLanguage } from "../../../../shared/contract/language";
 import { useOrbitLanguage } from "../orbit-language-context";
@@ -25,10 +25,19 @@ export function I({ n, cls = "" }: { n: string; cls?: string }) {
 export type { NsMsg, NsText, NsTextFn, NsVars } from "./ns-text";
 export { NS_LIST_SEP } from "./ns-text";
 
-/** 界面文字按当前语言取（{ ja, zh, en }；带 {参数} 时填 vars）；string = 数据，原样显示。 */
+/** 手机画框（NsRoot 的 mobile 一侧）里为 true：英文取 NsText.enShort（有的话）。 */
+const NsCompactContext = createContext(false);
+
+/** 界面文字按当前语言取（{ ja, zh, en }；带 {参数} 时填 vars）；string = 数据，原样显示。手机画框里英文用 enShort（有的话）。 */
 export function useNsText(): NsTextFn {
   const language = useOrbitLanguage().language as OrbitLanguage;
-  return useCallback((m: NsMsg, vars?: NsVars) => nsText(m, language, vars), [language]);
+  const compact = useContext(NsCompactContext);
+  return useCallback((m: NsMsg, vars?: NsVars) => nsText(m, language, vars, compact), [language, compact]);
+}
+
+/** 在渲染处取文字：页面顶层 useNsText() 在 NsRoot 外求值（compact=false），手机 JSX 里要用 enShort 的词条写成 <NsT m={…} />。 */
+export function NsT({ m, vars }: { m: NsMsg; vars?: NsVars }) {
+  return <>{useNsText()(m, vars)}</>;
 }
 
 /**
@@ -50,7 +59,7 @@ export function NsRoot({ desktop, mobile, desktopStyle, accent, rootClass, frame
   return (
     <div className={`ns-root ${NS_FONT_CLASSES}${rootClass ? ` ${rootClass}` : ""}`}>
       <div className={`m3 norail refined dkB dkB2 f1 ns-d${frameClass ? ` ${frameClass}` : ""}`} data-accent={accentAttr} style={desktopStyle}>{desktop}</div>
-      <div className="m3 norail refined f1 mw dkB dkB2 ns-m" data-accent={accentAttr}>{mobile}</div>
+      <div className="m3 norail refined f1 mw dkB dkB2 ns-m" data-accent={accentAttr}><NsCompactContext.Provider value>{mobile}</NsCompactContext.Provider></div>
     </div>
   );
 }

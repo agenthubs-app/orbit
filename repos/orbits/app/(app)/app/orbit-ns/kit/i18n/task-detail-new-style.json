@@ -393,7 +393,7 @@
  },
  "送る前の確認": {
   "zh": "发送前确认",
-  "en": "Review before sending"
+  "en": "Check first"
  },
  "所要時間": {
   "zh": "时长",
@@ -1477,7 +1477,7 @@
  },
  "共通の関心：製造業の販路": {
   "zh": "共同关注：制造业销售渠道",
-  "en": "Shared interest: manufacturing sales channels"
+  "en": "Shared: mfg sales channels"
  },
  "プランの確認": {
   "zh": "计划确认",
@@ -1589,7 +1589,7 @@
  },
  "山本 彩さんに資料を再送": {
   "zh": "给 山本 彩 重发资料",
-  "en": "Resend materials to 山本 彩"
+  "en": "Resend to 山本 彩"
  },
  "約束": {
   "zh": "约定",
@@ -1597,7 +1597,7 @@
  },
  "DD 資料の最新版を送ると伝えた": {
   "zh": "说过会发最新版 DD 资料",
-  "en": "Said you'd send the latest DD materials"
+  "en": "Promised DD deck"
  },
  "山本 彩": {
   "zh": "山本 彩",
@@ -1609,7 +1609,7 @@
  },
  "3 日前の面談 · 下書きあり": {
   "zh": "3 天前面谈过 · 已有草稿",
-  "en": "Met 3 days ago · draft ready"
+  "en": "3 days ago · draft ready"
  },
  "高橋さんに DD 資料を送る": {
   "zh": "给高橋发 DD 资料",
@@ -1625,7 +1625,7 @@
  },
  "早割あと 2 日 · 参加予定に入っています": {
   "zh": "早鸟还剩 2 天 · 已在将参加中",
-  "en": "Early bird ends in 2 days · In your Going list"
+  "en": "Early bird: 2 days · Going"
  },
  "VC 5 社にメール": {
   "zh": "给 5 家 VC 发邮件",
@@ -1745,7 +1745,7 @@
  },
  "例：最新版を送った。来週返事をもらう": {
   "zh": "例：已发最新版，下周等回复",
-  "en": "e.g. Sent the latest version. Reply due next week"
+  "en": "e.g. Sent latest; reply next week"
  },
  "山本 彩さんのやりとりに記録されます": {
   "zh": "会记到山本 彩的往来记录里",
@@ -2037,7 +2037,7 @@
  },
  "Step 2 · 製造業 DX に出資している事業会社": {
   "zh": "Step 2 · 投资制造业 DX 的企业",
-  "en": "Step 2 · Corporates investing in manufacturing DX"
+  "en": "Step 2 · Mfg-DX corporate investors"
  },
  "配点 15": {
   "zh": "分值 15",
@@ -2045,11 +2045,11 @@
  },
  "シリーズA 経験の起業家": {
   "zh": "做过 A 轮的创业者",
-  "en": "Founders who've raised a Series A"
+  "en": "Series A founders"
  },
  "Step 1 · この 3 年以内に調達した B2B SaaS": {
   "zh": "Step 1 · 近 3 年内融过资的 B2B SaaS",
-  "en": "Step 1 · B2B SaaS that raised in the last 3 years"
+  "en": "Step 1 · B2B SaaS raised in 3 yrs"
  },
  "配点 10": {
   "zh": "分值 10",
@@ -2057,7 +2057,7 @@
  },
  "Step 3 · 上場準備を経験した財務責任者": {
   "zh": "Step 3 · 经历过上市筹备的财务负责人",
-  "en": "Step 3 · Finance leads with IPO prep experience"
+  "en": "Step 3 · CFOs with IPO prep"
  },
  "選ぶまで点は入りません": {
   "zh": "选定前不计分",
@@ -2217,11 +2217,11 @@
  },
  "シリーズA の資金調達": {
   "zh": "A 轮融资",
-  "en": "Series A fundraising"
+  "en": "Series A raise"
  },
  "製造業の販路開拓": {
   "zh": "开拓制造业销售渠道",
-  "en": "Manufacturing sales channels"
+  "en": "Mfg sales channels"
  },
  "エンジェルラウンド": {
   "zh": "天使轮",
@@ -2253,7 +2253,7 @@
  },
  "前回の確定（10/02）から 8週間": {
   "zh": "距上次确定（10/02）已 8 周",
-  "en": "8 weeks since last confirmed (10/02)"
+  "en": "8 wks since 10/02"
  },
  "方案の見直し": {
   "zh": "调整方案",
@@ -2749,7 +2749,7 @@
  },
  "Step 2 · 製造業 DX に出資する事業会社": {
   "zh": "Step 2 · 投资制造业 DX 的企业",
-  "en": "Step 2 · Corporates investing in manufacturing DX"
+  "en": "Step 2 · Mfg-DX corporate investors"
  },
  "2 人": {
   "zh": "2 人",
@@ -2973,7 +2973,7 @@
  },
  "起業家の会を毎月主催。紹介を頼めそう": {
   "zh": "每月办创业者聚会，可以请她引荐",
-  "en": "Hosts a monthly founders' meetup. Could ask for intros"
+  "en": "Hosts monthly founder meetups"
  },
  "鈴木 大輔さん": {
   "zh": "鈴木 大輔",
@@ -3248,8 +3248,8 @@
   "en": "Your free time: weekdays 10:00–18:00 · At least 4 hours' notice"
  },
  "変更": {
-  "zh": "更改",
-  "en": "Change"
+  "zh": "修改",
+  "en": "Edit"
  },
  "送る時間 3 件 · 各 30 分": {
   "zh": "发送 3 个时间 · 各 30 分钟",
@@ -3600,8 +3600,8 @@
   "en": "Wed"
  },
  "木": {
-  "zh": "木",
-  "en": "K"
+  "zh": "周四",
+  "en": "Thu"
  },
  "金": {
   "zh": "周五",

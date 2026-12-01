@@ -17,7 +17,7 @@ import { enc, v2Path } from "../../../orbit-2026/plan/plan-v2-actions";
 import { useDismiss, usePlace } from "../../network/NsNetworkFilters";
 import { NsShell } from "../../NsShell";
 import { Av } from "../../ns-avatar";
-import { useNsText, type NsMsg, type NsTextFn } from "../../ns-ui";
+import { NsT, useNsText, type NsMsg, type NsTextFn } from "../../ns-ui";
 import { useEscape, useMobile } from "../../overlays/ns-overlay";
 import { I, NsInputOverlay, TASK_RCOL, go } from "../task-frame";
 import { typeIcon } from "./plan-vm";
@@ -240,7 +240,7 @@ function NsPlanTypeView({ vm, live, initialOverlay, input }: { vm: NsPlanTypeVM;
       <div className="mw-nums fill" style={{ "--n": 2 } as CSSProperties}>
         <div><span>{t(TX.earned)}</span><b>{vm.earned}<small>{t({ t: TX.ofPts, p: { n: vm.allocation } })}</small></b><span className="mw-pb w" style={{ "--p": `${pct(vm.earned, vm.allocation)}%` } as CSSProperties}><i /></span></div>
         <div><span>{t(TX.people)}</span><b>{vm.met}<small>{t({ t: TX.ofPeople, p: { n: vm.target } })}</small></b><Seats s={vm.seats} m /></div>
-        <div><span>{t(TX.cands)}</span><b>{vm.candidates.length}<small>{t(TX.nin)}</small></b></div>
+        <div><span>{t(TX.cands)}</span><b>{vm.candidates.length}<small><NsT m={TX.nin} /></small></b></div>
         <div><span>{t(TX.events)}</span><b>{vm.events.length}<small>{t(TX.ken)}</small></b></div></div>
       <div className="mw-btns w"><span className="btnP " style={off(vm.skipped)} {...go(() => setOverlay("record"))}><I n="plus" />{t(TX.talkedOffline)}</span></div></div>
   );

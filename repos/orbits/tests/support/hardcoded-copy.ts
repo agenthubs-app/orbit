@@ -20,7 +20,7 @@ function propertyName(node: ts.ObjectLiteralElementLike, file: ts.SourceFile) {
 function isTranslationObject(node: ts.Node, file: ts.SourceFile): node is ts.ObjectLiteralExpression {
   if (!ts.isObjectLiteralExpression(node)) return false;
   const names = node.properties.map((p) => propertyName(p, file));
-  return names.includes("zh") && names.includes("en") && names.every((n) => n !== undefined && (LANGS.has(n) || n === "kind"));
+  return names.includes("zh") && names.includes("en") && names.every((n) => n !== undefined && (LANGS.has(n) || n === "kind" || n === "enShort"));
 }
 
 export function scanCopy(source: string, fileName = "file.tsx") {

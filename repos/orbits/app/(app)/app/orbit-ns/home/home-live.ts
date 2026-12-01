@@ -90,7 +90,7 @@ const CHIP_PHRASE: Record<string, NsText> = {
   phone: { ja: "電話帳から {n} 人", zh: "通讯录 {n} 人", en: "{n} from phone contacts" }, manual: { ja: "手入力で {n} 人", zh: "手动添加 {n} 人", en: "{n} added by hand" }, self: { ja: "招待コードで {n} 人", zh: "邀请码 {n} 人", en: "{n} via invite code" },
 };
 const NOTE_NETWORK_EMPTY: NsText = { ja: "名刺を撮ると、ここに数えられます", zh: "拍下名片后会计入这里", en: "Photograph a card and it's counted here" };
-const THIS_MONTH: NsText = { ja: "今月", zh: "本月", en: "this month" };
+const THIS_MONTH: NsText = { ja: "今月", zh: "本月", en: "This month" };
 const NONE_PEOPLE: NsText = { ja: "まだいません", zh: "还没有", en: "None yet" };
 const NONE_YET: NsText = { ja: "まだありません", zh: "还没有", en: "None yet" };
 

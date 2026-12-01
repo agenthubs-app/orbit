@@ -58,7 +58,7 @@ export interface NsReachFixture {
 type ReachError = "reachSendFailed" | "reachOffline" | "reachStale" | "reachMeetingUnavailable";
 const ERROR_TEXT: Record<ReachError, NsMsg> = {
   reachSendFailed: { ja: "送信できませんでした。内容はそのまま残っています。", zh: "没能发送，内容已保留。", en: "Couldn't send. Your text is still here." },
-  reachOffline: { ja: "オフラインのため送信できません。内容はそのまま残っています。", zh: "离线状态无法发送，内容已保留。", en: "You're offline. Your text is still here." },
+  reachOffline: { ja: "オフラインのため送信できません。内容はそのまま残っています。", zh: "离线，无法发送。内容已保留。", en: "You're offline, so this can't be sent. Your text is kept." },
   reachStale: { ja: "相手とのつながりが変わりました。閉じて開き直してください。", zh: "和对方的关系有变化，请关闭后重新打开。", en: "Your connection changed. Close and open this again." },
   reachMeetingUnavailable: { ja: "この相手には日程を提案できません。時間を外して送信してください。", zh: "无法向这位联系人提议日程，请移除时间后发送。", en: "You can't propose times to this person. Remove the times and send." },
 };

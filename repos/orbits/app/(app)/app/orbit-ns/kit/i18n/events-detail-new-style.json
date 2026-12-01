@@ -93,7 +93,7 @@
  },
  "会いたい人": {
   "zh": "想见的人",
-  "en": "People to meet"
+  "en": "To meet"
  },
  "当日の流れ": {
   "zh": "当天流程",
@@ -145,7 +145,7 @@
  },
  "参加目的": {
   "zh": "参加目的",
-  "en": "Why you're going"
+  "en": "Purpose"
  },
  "情報収集": {
   "zh": "了解行情",
@@ -233,7 +233,7 @@
  },
  "会社・役職": {
   "zh": "公司与职位",
-  "en": "Company & title"
+  "en": "Company"
  },
  "プロフィールから": {
   "zh": "来自资料",
@@ -649,7 +649,7 @@
  },
  "ログイン後に全文コピー → ここに貼るだけ": {
   "zh": "登录后复制全文 → 粘贴到这里",
-  "en": "Copy the page after signing in, then paste it here"
+  "en": "Sign in, copy all, paste here"
  },
  "スクリーンショットを選ぶ": {
   "zh": "选择截图",
@@ -953,7 +953,7 @@
  },
  "人脈にいる人は「知り合い」と出ます": {
   "zh": "人脉里的人会标为「认识的人」",
-  "en": "People in your network are marked “People you know”"
+  "en": "Your contacts show as “Known”"
  },
  "あなたの参加": {
   "zh": "你的参加",
@@ -1137,7 +1137,7 @@
  },
  "SaaS・製造業 DX に投資": {
   "zh": "投资 SaaS 和制造业 DX",
-  "en": "Invests in SaaS and manufacturing DX"
+  "en": "Invests in SaaS, mfg DX"
  },
  "劉": {
   "zh": "劉",
@@ -1161,7 +1161,7 @@
  },
  "シード〜シリーズA の中日案件": {
   "zh": "种子轮到 A 轮的中日项目",
-  "en": "Seed to Series A deals across China and Japan"
+  "en": "Seed–A deals, JP–CN"
  },
  "6/21 第4回": {
   "zh": "6/21 第 4 期",
@@ -1177,7 +1177,7 @@
  },
  "IPO 準備の相談に乗れます": {
   "zh": "可以帮你看 IPO 准备",
-  "en": "Can advise on IPO prep"
+  "en": "Advises on IPO prep"
  },
  "高橋 誠": {
   "zh": "高橋 誠",
@@ -1201,7 +1201,7 @@
  },
  "中国市場との協業先を探す": {
   "zh": "寻找中国市场的合作方",
-  "en": "Looking for partners in the Chinese market"
+  "en": "Seeking China partners"
  },
  "山本 彩": {
   "zh": "山本 彩",
@@ -1213,7 +1213,7 @@
  },
  "外資の会社設立と税務": {
   "zh": "外资公司设立与税务",
-  "en": "Foreign company setup and tax"
+  "en": "Foreign setup & tax"
  },
  "/ 48 名": {
   "zh": "/ 48 人",
@@ -2777,7 +2777,7 @@
  },
  "変更": {
   "zh": "修改",
-  "en": "Change"
+  "en": "Edit"
  },
  "場所に「東京」を追加": {
   "zh": "地点加上「东京」",
@@ -2796,8 +2796,8 @@
   "en": "People"
  },
  "会いたい人 · 目標に合う順": {
-  "zh": "想见的人 · 目標に合う順",
-  "en": "People you want to meet · 目標に合う順"
+  "zh": "想见的人 · 按目标匹配",
+  "en": "People you want to meet · Best fit"
  },
  "目標に合う": {
   "zh": "符合目标",

@@ -26,7 +26,7 @@ export const planCopy = {
 /** 对照表的 11 项，按设计稿的顺序；label 三语。 */
 export const PLAN_COMPARE_ROWS: readonly { feature: TierFeature; label: Record<OrbitLanguage, string> }[] = [
   { feature: "agent_chat", label: { en: "iOrbit conversations", ja: "iOrbit との会話", zh: "iOrbit 对话" } },
-  { feature: "card_scan", label: { en: "Business card scans", ja: "名刺のスキャン", zh: "扫名片" } },
+  { feature: "card_scan", label: { en: "Card scans", ja: "名刺のスキャン", zh: "扫名片" } },
   { feature: "plan_new_goal", label: { en: "New plans", ja: "新しい計画", zh: "新建计划" } },
   { feature: "plan_revise", label: { en: "Plan edits", ja: "計画の修正", zh: "计划修改" } },
   { feature: "plan_review", label: { en: "Plan reviews", ja: "計画の見直し", zh: "计划复盘" } },
@@ -57,8 +57,8 @@ const number = (value: number, language: OrbitLanguage) => new Intl.NumberFormat
  * 一格上限：「月100回」「1日5回」，两段时用 ` · ` 连（对话先月后日，其余先日后月，照设计稿）；草稿类前面加「合計」。
  * 返回各段，调用方决定一行（桌面）还是分行（窄屏）。
  */
-const PER_MONTH = { ja: "月{n}{u}", zh: "每月 {n} {u}", en: "{n} a month" };
-const PER_DAY = { ja: "1日{n}{u}", zh: "每天 {n} {u}", en: "{n} a day" };
+const PER_MONTH = { ja: "月{n}{u}", zh: "每月 {n} {u}", en: "{n}/month" };
+const PER_DAY = { ja: "1日{n}{u}", zh: "每天 {n} {u}", en: "{n}/day" };
 const TOTAL = { ja: "合計 ", zh: "合计 ", en: "Total " };
 const fill = (template: string, n: string, u: string) => template.replace("{n}", n).replace("{u}", u);
 

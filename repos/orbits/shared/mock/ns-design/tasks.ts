@@ -17,11 +17,11 @@ const row = (id: string, title: string, kind: NsMsg, tag: NsMsg, tk: NsTagKind, 
   ({ id, href: "/app/tasks", title, kind, point: { tag, kind: tk, mobileKind: mk, memo }, rel, due, overdue });
 
 const PROMISE: NsMsg = { ja: "約束", zh: "约定", en: "Promise" };
-const THANKS: NsMsg = { ja: "お礼", zh: "致谢", en: "Thanks" };
-const SIGNUP: NsMsg = { ja: "申込", zh: "报名", en: "Sign-up" };
+const THANKS: NsMsg = { ja: "お礼", zh: "感谢", en: "Thanks" };
+const SIGNUP: NsMsg = { ja: "申込", zh: "已报名", en: "Signed up" };
 const PREP: NsMsg = { ja: "準備", zh: "准备", en: "Prep" };
 const INTRO: NsMsg = { ja: "紹介", zh: "引荐", en: "Intro" };
-const SCHEDULE: NsMsg = { ja: "日程", zh: "约时间", en: "Schedule" };
+const SCHEDULE: NsMsg = { ja: "日程", zh: "日程", en: "Schedule" };
 
 const TASKS: NsTaskRow[] = [
   row("t1", "山本 彩さんに資料を再送", FOLLOW, PROMISE, "todo", "todo", "DD 資料の最新版を送ると伝えた", person("山", "mc3", "山本 彩"), "11/20", true),
@@ -49,9 +49,9 @@ const MOVE: NsNextMove = {
 const SCAN_FIRST: NsNextMove = {
   key: "scan", title: "最初の名刺をスキャンする",
   reason: { ja: "まだ人脈が 0 人です。撮るだけで連絡先になります", zh: "人脉还是 0 人。拍一下就能变成联系人", en: "Your network is empty. Snap a card to add a contact" }, reasonIcon: "card",
-  mobileReason: { ja: "撮るだけで連絡先になります", zh: "拍一下就能变成联系人", en: "Snap a card to add a contact" },
+  mobileReason: { ja: "撮るだけで連絡先になります", zh: "拍一下就成为联系人", en: "Snap a card, get a contact" },
   draft: null, primary: { kind: "link", href: "/app/contacts/new/scan", icon: "scan", label: { ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" } },
-  taskId: null, ctx: { title: { ja: "はじめての名刺", zh: "第一张名片", en: "Your first card" }, sub: { ja: "いまの人脈 0 人", zh: "现在人脉 0 人", en: "0 people in your network" } }, fallback: true,
+  taskId: null, ctx: { title: { ja: "はじめての名刺", zh: "第一张名片", en: "Your first card" }, sub: { ja: "いまの人脈 0 人", zh: "现在的人脉 0 人", en: "Network: 0" } }, fallback: true,
 };
 
 const DECISIONS: NsDecision[] = [

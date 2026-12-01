@@ -23,7 +23,7 @@ export const PX = {
   leftUnit: { ja: "つ", zh: " 项", en: " left" },
   meet: { ja: "会いたい人 · {n}名", zh: "想见的人 · {n} 人", en: "People to meet · {n}" },
   easyClick: { ja: "会いやすい順 · 行をクリックで詳細", zh: "按容易见到排序 · 点行看详情", en: "Easiest first · click a row for details" },
-  easy: { ja: "会いやすい順", zh: "按容易见到排序", en: "Easiest first" },
+  easy: { ja: "会いやすい順", zh: "好见面的排前面", en: "Easiest to meet first" },
   colPerson: { ja: "人", zh: "人", en: "Person" },
   colWhy: { ja: "なぜ", zh: "原因", en: "Why" },
   colHist: { ja: "これまで", zh: "过往", en: "History" },
