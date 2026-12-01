@@ -46,12 +46,12 @@ const NAV: readonly [NavKey, NsText, string][] = [
  * layers：页面自己的浮层（人物ページ 的 編集 / 共有 / 解除 / 削除）；上层 NsNetworkActions 提供的浮层（連絡 / 招待コード / 交流を記録）自动叠加。
  *   有手机整页（mobilePage）时：手机画框只画那一页（不画壳层与胶囊），底部操作条放在画框里；离开整页时滚回原来的位置。
  */
-export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass, layers, desktopTop, frameClass }: { active: ActiveKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string; layers?: NsLayers; desktopTop?: ReactNode; frameClass?: string }) {
+export function NsShell({ active, noActiveNav = false, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass, layers, desktopTop, frameClass }: { active: ActiveKey; /** Unknown app routes can leave every navigation destination unselected. */ noActiveNav?: boolean; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string; layers?: NsLayers; desktopTop?: ReactNode; frameClass?: string }) {
   useNsGlobalFrames();
   const [palette, setPalette] = useState(false);
   const [searchPressed, setSearchPressed] = useState(false);
   const searchOn = palette || searchPressed;
-  const navActive = searchOn ? null : active;
+  const navActive = searchOn || noActiveNav ? null : active;
   const searchTrigger = {
     "aria-expanded": palette,
     "aria-haspopup": "dialog" as const,

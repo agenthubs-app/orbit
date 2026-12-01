@@ -1,5 +1,5 @@
 {
-  "_note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+  "_note": "N3b #39–40: additive keys approved, but shared/contract/home-layout.ts and shared/api-schema/home-layout.ts are outside this batch. Current response drops new keys and strict PUT rejects them. Await shared additive keys/schema before implementing or gating; no persistence-format migration needed.",
   "defaults": {
     "app-origin": "http://localhost:3043",
     "login": "qa@orbit.test",
@@ -30,7 +30,7 @@
       "themes": [
         "light"
       ],
-      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "note": "N3b #39–40: additive keys approved, but shared/contract/home-layout.ts and shared/api-schema/home-layout.ts are outside this batch. Current response drops new keys and strict PUT rejects them. Await shared additive keys/schema before implementing or gating; no persistence-format migration needed.",
       "steps": [
         {
           "waitFor": ".ns-root[data-ns-shell-ready]"
@@ -52,7 +52,7 @@
       "themes": [
         "dark"
       ],
-      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "note": "N3b #39–40: additive keys approved, but shared/contract/home-layout.ts and shared/api-schema/home-layout.ts are outside this batch. Current response drops new keys and strict PUT rejects them. Await shared additive keys/schema before implementing or gating; no persistence-format migration needed.",
       "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
       "steps": [
         {
@@ -75,7 +75,7 @@
       "themes": [
         "light"
       ],
-      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "note": "N3b #39–40: additive keys approved, but shared/contract/home-layout.ts and shared/api-schema/home-layout.ts are outside this batch. Current response drops new keys and strict PUT rejects them. Await shared additive keys/schema before implementing or gating; no persistence-format migration needed.",
       "steps": [
         {
           "waitFor": ".ns-root[data-ns-shell-ready]"
@@ -97,7 +97,7 @@
       "themes": [
         "dark"
       ],
-      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "note": "N3b #39–40: additive keys approved, but shared/contract/home-layout.ts and shared/api-schema/home-layout.ts are outside this batch. Current response drops new keys and strict PUT rejects them. Await shared additive keys/schema before implementing or gating; no persistence-format migration needed.",
       "steps": [
         {
           "waitFor": ".ns-root[data-ns-shell-ready]"
@@ -119,7 +119,7 @@
       "themes": [
         "light"
       ],
-      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "note": "N3b #39–40: additive keys approved, but shared/contract/home-layout.ts and shared/api-schema/home-layout.ts are outside this batch. Current response drops new keys and strict PUT rejects them. Await shared additive keys/schema before implementing or gating; no persistence-format migration needed.",
       "steps": [
         {
           "waitFor": ".ns-root[data-ns-shell-ready]"
@@ -144,7 +144,7 @@
       "themes": [
         "dark"
       ],
-      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "note": "N3b #39–40: additive keys approved, but shared/contract/home-layout.ts and shared/api-schema/home-layout.ts are outside this batch. Current response drops new keys and strict PUT rejects them. Await shared additive keys/schema before implementing or gating; no persistence-format migration needed.",
       "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
       "steps": [
         {
@@ -170,7 +170,7 @@
       "themes": [
         "light"
       ],
-      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "note": "N3b #39–40: additive keys approved, but shared/contract/home-layout.ts and shared/api-schema/home-layout.ts are outside this batch. Current response drops new keys and strict PUT rejects them. Await shared additive keys/schema before implementing or gating; no persistence-format migration needed.",
       "steps": [
         {
           "waitFor": ".ns-root[data-ns-shell-ready]"
@@ -195,7 +195,7 @@
       "themes": [
         "dark"
       ],
-      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "note": "N3b #39–40: additive keys approved, but shared/contract/home-layout.ts and shared/api-schema/home-layout.ts are outside this batch. Current response drops new keys and strict PUT rejects them. Await shared additive keys/schema before implementing or gating; no persistence-format migration needed.",
       "steps": [
         {
           "waitFor": ".ns-root[data-ns-shell-ready]"

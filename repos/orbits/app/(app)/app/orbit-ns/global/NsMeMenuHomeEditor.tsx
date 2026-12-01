@@ -10,6 +10,7 @@ import { useHomeLayout } from "../../orbit-2026/home/use-home-layout";
 import { I, useNsText } from "../ns-ui";
 import { go, off } from "../overlays/ns-overlay";
 import { ME_MENU } from "./memenu-copy";
+import { NsGlobalFailureCard } from "./NsGlobalStates";
 
 const TITLE: Record<HomeWidgetKey, keyof typeof homeCopy> = {
   today: "today", pending: "pending", week: "week", planScore: "planScore", nextEvent: "nextEvent",
@@ -31,7 +32,7 @@ export function NsMeMenuHomeEditor({ onClose, desktop = false }: { onClose: () =
   const resource = useHomeLayout();
   const t = useNsText();
   if (resource.state === "loading") return <>{desktop ? null : <div className="mw-top"><h2>{t(ME_MENU.editHome)}</h2></div>}<div className={desktop ? "prog" : "mw-note"} role="status">{t(homeCopy.loading)}</div></>;
-  if (resource.state === "error") return <>{desktop ? null : <div className="mw-nav"><span className="bk" {...go(onClose)}><I n="left" />{t(ME_MENU.editHome)}</span></div>}<div className={desktop ? "prog" : "mw-note"} role="alert">{t(homeCopy.unavailable)}</div><span className="btn3" {...go(() => void resource.reload())}>{t(homeCopy.retry)}</span></>;
+  if (resource.state === "error") return <>{desktop ? null : <div className="mw-nav"><span className="bk" {...go(onClose)}><I n="left" />{t(ME_MENU.editHome)}</span></div>}<NsGlobalFailureCard kind="retry" mobile={!desktop} title={homeCopy.unavailable} onRetry={() => void resource.reload()} /></>;
   return <Editor desktop={desktop} layout={resource.layout} save={resource.save} saving={resource.saving} onClose={onClose} />;
 }
 
