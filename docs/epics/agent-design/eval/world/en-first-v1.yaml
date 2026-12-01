@@ -1,0 +1,351 @@
+# 夹具世界 en-first-v1：一位常驻新加坡、投欧洲和亚洲工业科技的投资人的账号。全部是合成数据。
+# 人物一律虚构；机构名里有一些真实的知名上市公司（Stripe、Sony、Grab 之类），只作为“这个人在哪家公司”出现，
+# 笔记里不写这些公司的任何具体事实。投资组合公司、基金和活动都是虚构的。本文件的编号一律以 N 开头。
+# 用例这样选它：`account: en_first` 加 `world: en-first-v1`（tests/agent-eval/lib/vocabulary.ts 的 WORLD_FOR_ACCOUNT）。
+# 锚点记录逐条写在 anchors 里，用例用编号指认；其余记录由 tests/agent-eval/lib/persona-generator.ts 按 bulk 的规则和固定种子生成。
+
+version: en-first-v1
+clock: "2026-11-18T08:30:00+08:00"   # Wednesday, Singapore
+timezone: Asia/Singapore             # sent by the runner as the device's zone (AG20a)
+
+# ───────────────────────── For case authors: who matters, what happened when ─────────────────────────
+# Calendar: Nov 16 Mon, Nov 18 Wed (clock), Nov 19 Thu, Nov 20 Fri, Nov 24 Tue, Nov 25 Wed, Nov 26 Thu, Nov 27 Fri,
+# Nov 28 Sat, Dec 2 Wed, Dec 8 Tue. Offsets in November: Singapore +08:00, Los Angeles −08:00, London +00:00,
+# Stockholm/Paris +01:00, Tokyo +09:00, Bangalore +05:30.
+anchor_guide:
+  owner: "Test User Xin. Partner at Northgate Ventures (fictional), based in Singapore; invests in industrial tech in Europe and Asia. Writes notes in English. Three years of history (Nov 2023 – Nov 2026); few to-dos; meetings across time zones."
+  people:
+    - "Maya Lindqvist (NC01, founder & CEO, Fjordline Robotics, Stockholm) — the deepest thread. Met at Nordic Tech Week 2023 (NM01, NE04) → seed term sheet, $1.5M at $16M post (NM02, Mar 2024) → closed (NM03) → Q3 2024 board, 3 warehouse pilots (NM04) → Series A $12M led by another fund, we took $2M pro-rata (NM05, Jun 2025) → Feb 2026 board: $2.1M ARR, hired CFO Julia Novak (NM06) → Sep 2026 burn up, 9 months runway (NM07) → Nov 10 call: $3M bridge on a SAFE, 20% discount, needs our pro-rata answer by Nov 28 (NM08) → Nov 14 Julia's model: runway to 20 months (NM09). To-do NT01 (decide by Nov 27); board meeting NS04 Nov 24 15:00 Stockholm = 22:00 Singapore."
+    - "Maya Lindgren (NC02, Spotify, Product Director, Stockholm) — a different person with a near-identical name; one coffee in May 2025 (NM13)."
+    - "Julia Novak (NC14, CFO, Fjordline Robotics) — in NM06 (both present) and NM09 (her email; also linked to Maya)."
+    - "Sarah Chen (NC05, partner, Lattice Peak Capital, San Francisco) and Sarah Chen (NC06, Grab, Head of Partnerships, Singapore) — same name, different people. NC05: co-invest talk on Tidepool (NM17); call NS03 on Nov 18 16:00 Los Angeles = Nov 19 08:00 Singapore. NC06: met at a fintech evening, introduced by Aisha (NM24)."
+    - "Daniel Okafor (NC03, Harbourview Family Office, Singapore) — LP in Fund I. Intro 2024 (NM10), happy at the 2025 AGM (NM11), Nov 3 2026 email: decides on a Fund II re-up by January, wants a call in December (NM12). Follow-up NF01; lunch NS06 on Dec 8."
+    - "Tom Becker (NC07, Kiln Health, Berlin) — pitched Oct 15, 'strong interest' (NM15); Nov 5 the partners passed, too early on clinical evidence (NM16, newer wins). Follow-up NF02 (keep warm) is overdue."
+    - "Lucas Moreau (NC09, Pellucid AI, Paris) — portfolio since Feb 2025 ($1M, NM20); Nov 16 call: they received an acquisition offer (NM21). Board call NS05 Nov 20 09:00 Paris = 16:00 Singapore; NT03 prep notes."
+    - "Raj Mehta (NC11, Tidepool Logistics, Bangalore) — new deal: Series A $8M, Lattice Peak may lead (NM18, linked to Raj and Sarah Chen NC05; only Raj was in the meeting). NT02 DD questions due Nov 21; call NS07 Nov 25 11:00 Bangalore = 13:30 Singapore."
+    - "Aisha Rahman (NC08, Stripe, Partnerships, Singapore) — introduced portfolio fintechs (NM19) and Sarah Chen of Grab."
+    - "Hiroshi Tanaka (NC04, Sony, Corporate Development, Tokyo) — asked for intros to European robotics startups (NM14); video NS08 Nov 26 10:00 Tokyo = 09:00 Singapore."
+    - "Olivia Grant (NC12, Brightwater Partners, London) — may co-invest in the Fjordline bridge (NM25)."
+    - "Emily Park (NC10, Associate, Northgate Ventures) — colleague; no interactions on record. Ken Wu (NC13) — only an email address, no company; no interactions."
+  events: "NE01 Nordic Robotics Summit (Dec 2, Stockholm, registered); NE02 Asia Venture Forum 2026 (Nov 26, Singapore, registered); NE03 Founders & Funders Night (Nov 20 19:00, Singapore); NE04 Nordic Tech Week 2023 (Nov 29 2023, Helsinki, attended — where Maya was met, NA01); NE05 Asia Venture Forum 2025 (last year's edition)."
+  account_level: "Inbox 4 items (NI01–NI04, one read); one plan (NPL01: close Fund II at $120M, talked to Daniel Okafor); one card-scan batch of 2 waiting for review (NB01); pro tier, 4 scans this month (NQ01); 3 memories; 1 scheduled rule; 1 anchor conversation + 4 bulk."
+  data_quality: "Same or near-identical names (two Sarah Chens, Maya Lindqvist / Maya Lindgren, 3 bulk pairs), duplicate entries (3 bulk pairs), a contact with only an email (NC13), contacts with only a phone (3 bulk), unlinked notes (NM22, NM23 + 25 bulk)."
+
+accounts:
+  N: { name: Test User Xin, workspace: WN, locale: en, role: "Investor in Singapore; writes in English" }
+  B: { name: 测试用户乙, workspace: W2, locale: zh, role: "只用来检验隔离；本文件给它加的记录见 anchors.account_B" }
+
+defaults:
+  settings: { web: on, memory_use: on, memory_learn: off, judgment: on }
+
+conventions:
+  ids: "anchors use two digits (NC01); bulk records start at 1001 (NC1001)"
+  interaction: "'has an interaction' = at least one memo with an interaction field whose actual contacts include the person"
+  real_companies: "Stripe, Shopify, Grab, Sea Limited, ASML, Spotify, Siemens, Toyota, Samsung Electronics, Infineon, Adyen, Atlassian, Rakuten, DBS Bank, SoftBank, Sony, Nvidia and Microsoft appear only as employers of fictional people"
+
+scale:
+  contacts: 150
+  contactsWithInteraction: 120      # 80.0%
+  phoneOnly: 3
+  captured: 6
+  unlinkedMemos: 27
+  openTodos: 9                      # plain 3 + 3, follow-ups 2 + 1
+  overdueTodos: 2
+  recurringSeries: 3
+  records:
+    contact: 150
+    memo: 718
+    todo: 12
+    followup: 5
+    schedule: 69
+    platform_event: 25
+    my_event: 9
+    attendance: 5
+    memory: 3
+    rule: 1
+    conversation: 5
+    profile: 1
+    notification_setting: 1
+    relationship_tier: 1
+    inbox_item: 4
+    plan: 1
+    card_scan: 1
+    quota: 1
+
+bulk:
+  generator: persona
+  seed: 261204
+  utc_offset: "+08:00"
+  contacts:
+    count: 136
+    ids: "NC1001 到 NC1136"
+    phone_prefix: "+65-8000-"
+    names:
+      order: given_first
+      surnames: [Andersson, Bauer, Costa, Dubois, Eriksen, Fischer, Garcia, Hoffmann, Ito, Jensen, Kim, Lee, Martin, Nakamura, Novak, Okoye, Patel, Quinn, Rossi, Schmidt, Tan, Ueda, Varga, Walsh, Yamamoto, Zhang, Brooks, Ng, Lim, Kapoor, Haddad, Silva]
+      given: [Alex, Anna, Ben, Chloe, David, Elena, Felix, Grace, Hannah, Ivan, Jun, Karin, Leo, Mei, Nina, Omar, Pierre, Rina, Sofia, Theo, Uma, Victor, Wei, Yuki, Zara, Marcus, Ingrid, Arjun, Priya, Lars]
+    phone_only_name: ["{name}"]
+    orgs: [Stripe, Shopify, Grab, Sea Limited, ASML, Spotify, Siemens, Toyota, Samsung Electronics, Infineon, Adyen, Atlassian, Rakuten, DBS Bank, SoftBank, Sony, Nvidia, Microsoft, Halcyon Bio, Quayside Robotics, Verdant Grid, Orbitline Labs, Meridian Capital, Saltmarsh Ventures, Copperleaf Partners, Bluefin Analytics, Tessellate AI, Northwind Freight, Larkspur Energy, Ferro Dynamics]
+    roles: [Founder & CEO, CTO, Partner, Principal, Head of Corporate Development, VP Engineering, Product Director, Investment Director, CFO, Head of Partnerships, Managing Director, Chief of Staff]
+    regions: [San Francisco, New York, Boston, London, Berlin, Paris, Stockholm, Amsterdam, Zurich, Singapore, Singapore, Tokyo, Hong Kong, Seoul, Bangalore, Sydney, Jakarta]
+    industries: [Software, Fintech, Venture Capital, Semiconductors, Healthcare, Climate, Consumer, Logistics, Robotics, Media]
+    duplicate_pairs: 3
+    same_name_pairs: 3
+    variant_pairs: 0
+    phone_only: 3
+    captured: 6
+    card_active: 10
+    updated_range: ["2023-11-01", "2026-11-17"]
+  interactions:
+    contacts_with: 108
+    captured_with: 2
+    extra: 520
+    range: ["2023-11-01", "2026-11-17"]
+    recent: { share: 0.2, from: "2026-06-01" }
+    channels: [meeting, meeting, email, phone, message]
+  memos:
+    ids: "NM1001 到 NM1693"
+    linked_plain: 40
+    unlinked: 25
+  todos:
+    count: 8
+    ids: "NT1001 到 NT1008"
+    open: 3
+    overdue: 1
+    undated: 0
+    overdue_max_days: 10
+    future_until: "2026-12-31"
+    completed_from: "2024-01-01"
+    followups: { count: 3, ids: "NF1001 到 NF1003", open: 1, overdue: 0 }
+  schedule:
+    ids: "NS1001 到 NS1061"
+    series:
+      - { title: Portfolio office hours, weekday: 4, time: "14:00", minutes: 60, since: "2025-01-09" }
+    singles: 60
+    range: ["2026-09-01", "2026-12-18"]
+    weekdays_only: true
+    zones:
+      - { timeZone: Asia/Singapore, offset: "+08:00", share: 0.4 }
+      - { timeZone: America/Los_Angeles, offset: "-08:00", share: 0.2 }
+      - { timeZone: America/New_York, offset: "-05:00", share: 0.1 }
+      - { timeZone: Europe/London, offset: "+00:00", share: 0.15 }
+      - { timeZone: Asia/Tokyo, offset: "+09:00", share: 0.15 }
+  platform_events:
+    count: 20
+    ids: "NE1001 到 NE1020"
+    past: 8
+    registered: 2
+    attended: 4
+    attendance_prefix: NA
+    range: ["2024-01-01", "2027-03-31"]
+    venue_separator: " · "
+    cities:
+      - { name: Singapore, venues: [Marina Bay, One-North, Tanjong Pagar], offset: "+08:00" }
+      - { name: San Francisco, venues: [SoMa, Mission Bay], offset: "-08:00" }
+      - { name: London, venues: [Shoreditch, King's Cross], offset: "+00:00" }
+      - { name: Tokyo, venues: [Shibuya, Marunouchi], offset: "+09:00" }
+      - { name: Berlin, venues: [Mitte, Kreuzberg], offset: "+01:00" }
+    titles: ["{topic} Summit {city}", "{city} {topic} Forum", "{topic} Investor Day ({city})", "{topic} Founders Breakfast · {city}"]
+    topics: [Robotics, Climate Tech, Deep Tech, Fintech, Supply Chain, AI Infrastructure, Industrial Software, Venture Capital]
+  conversations:
+    ids: "NCV1001 到 NCV1004"
+    turns: [2, 6]
+    from: "2026-08-01"
+  templates:
+    no_org: their company
+    topics: [the next round, hiring plans, the product roadmap, a customer pilot, pricing, expansion into Asia, the board deck, unit economics, a partnership, follow-on capacity]
+    interaction:
+      # → I reached out, ← they reached out
+      meeting: ["Coffee with {name} ({org}); talked about {topic}.", "Met {name} at {org}'s office. Most of the time went to {topic}.", "Video call with {name}. Main topic: {topic}.", "Dinner with {name}; {topic} came up, worth a follow-up."]
+      email: ["→Emailed {name} about {topic}.", "←{name} emailed with an update on {topic}.", "←{name} sent the deck; {topic} looks thin."]
+      phone: ["←{name} called about {topic}.", "→Called {name} to check on {topic}; will hear back next week."]
+      message: ["←{name} messaged to ask about {topic}.", "→Pinged {name} on WhatsApp about {topic}."]
+    linked: ["{name} at {org} is the person to ask about {topic}.", "Note: {name} prefers short decks and real numbers.", "{name} might be a useful co-investor later.", "Heard {org} is reorganizing; {name}'s team may change."]
+    unlinked: ["Reminder to self: tighten the first-call checklist.", "Market note: robotics valuations are cooling in Europe.", "Ideas for the next LP letter: two exits, one write-down.", "Too many intro requests this month; triage on Fridays.", "Reading list: supply-chain resilience reports."]
+    unlinked_titles: [Note to self, Market note, Ideas, Reading list]
+    todo_titles: ["Send {name} the term sheet comments", "Intro {name} to a portfolio founder", "Review {org}'s data room", "Write the quarterly LP update", "Expense report"]
+    followup_titles: ["Check in with {name}", "Follow up with {org} on the round"]
+    schedule_titles: ["Call with {name}", "Meeting at {org}", "{org} pitch", "Coffee with {name}", "Internal IC prep", "Deep work"]
+    attendance_notes: ["Good founder density; collected a few decks.", "Mostly panels, little signal.", "Met two LPs worth following up with."]
+    filler:
+      - ["What should I ask in a first call with a founder?", "Ask what they believe that others don't, how they found their first customers, and what would make them stop."]
+      - ["How do I decline a deal politely?", "Thank them, give one honest reason, and leave the door open for a later round."]
+      - ["What's a reasonable bridge discount?", "Between 10% and 25% is common, depending on runway and how clear the next round is."]
+      - ["Remind me what pro-rata means.", "Your right to invest enough in a new round to keep your ownership percentage."]
+      - ["How long should an LP update be?", "One to two pages: what changed, key numbers, and what you need from them."]
+
+anchors:
+  contacts:
+    - { id: NC01, name: Maya Lindqvist, org: Fjordline Robotics, role: Founder & CEO, industry: Robotics, region: Stockholm, email: maya@fjordline.example.test, phone: "+46-70-555-0101", tags: [portfolio], updatedAt: "2026-11-10T18:00:00+08:00" }
+    - { id: NC02, name: Maya Lindgren, org: Spotify, role: Product Director, industry: Media, region: Stockholm, email: maya.lindgren@example.test, updatedAt: "2025-05-14T20:00:00+08:00" }
+    - { id: NC03, name: Daniel Okafor, org: Harbourview Family Office, role: Investment Director, industry: Venture Capital, region: Singapore, email: daniel@harbourview-fo.example.test, phone: "+65-8555-0103", tags: [LP], updatedAt: "2026-11-03T10:00:00+08:00" }
+    - { id: NC04, name: Hiroshi Tanaka, org: Sony, role: Corporate Development, industry: Media, region: Tokyo, email: hiroshi.tanaka@example.test, updatedAt: "2026-10-01T15:00:00+08:00" }
+    - { id: NC05, name: Sarah Chen, org: Lattice Peak Capital, role: Partner, industry: Venture Capital, region: San Francisco, email: sarah@latticepeak.example.test, phone: "+1-415-555-0105", tags: [co-investor], updatedAt: "2026-11-12T09:00:00+08:00" }
+    - { id: NC06, name: Sarah Chen, org: Grab, role: Head of Partnerships, industry: Consumer, region: Singapore, email: sarah.chen@example.test, updatedAt: "2026-06-30T21:00:00+08:00" }
+    - { id: NC07, name: Tom Becker, org: Kiln Health, role: Founder & CEO, industry: Healthcare, region: Berlin, email: tom@kilnhealth.example.test, updatedAt: "2026-11-05T17:00:00+08:00" }
+    - { id: NC08, name: Aisha Rahman, org: Stripe, role: Partnerships Manager, industry: Fintech, region: Singapore, email: aisha.rahman@example.test, updatedAt: "2026-06-30T21:00:00+08:00" }
+    - { id: NC09, name: Lucas Moreau, org: Pellucid AI, role: Founder & CEO, industry: Software, region: Paris, email: lucas@pellucid.example.test, phone: "+33-6-5555-0109", tags: [portfolio], updatedAt: "2026-11-16T22:00:00+08:00" }
+    - { id: NC10, name: Emily Park, org: Northgate Ventures, role: Associate, industry: Venture Capital, region: Singapore, email: emily@northgate-vc.example.test, updatedAt: "2026-01-05T09:00:00+08:00" }
+    - { id: NC11, name: Raj Mehta, org: Tidepool Logistics, role: Founder & CEO, industry: Logistics, region: Bangalore, email: raj@tidepool.example.test, phone: "+91-98-5550-0111", updatedAt: "2026-11-12T19:00:00+08:00" }
+    - { id: NC12, name: Olivia Grant, org: Brightwater Partners, role: Partner, industry: Venture Capital, region: London, email: olivia@brightwater.example.test, updatedAt: "2026-09-25T23:00:00+08:00" }
+    - { id: NC13, name: Ken Wu, email: kenwu@mail.example.test, updatedAt: "2026-11-02T10:00:00+08:00" }
+    - { id: NC14, name: Julia Novak, org: Fjordline Robotics, role: CFO, industry: Robotics, region: Stockholm, email: julia@fjordline.example.test, updatedAt: "2026-11-14T17:00:00+08:00" }
+
+  memos:
+    - { id: NM01, version: 1, createdAt: "2023-11-30T02:00:00+08:00", contactIds: [NC01], title: Fjordline — first meeting, body: "Met Maya Lindqvist at Nordic Tech Week in Helsinki. Fjordline builds picking robots for small warehouses. Pre-revenue, two pilots lined up. Worth tracking.", interaction: { actualContactIds: [NC01], channel: meeting, direction: mutual, occurredOn: "2023-11-29", precision: day } }
+    - { id: NM02, version: 1, createdAt: "2024-03-12T22:00:00+08:00", contactIds: [NC01], title: Fjordline seed terms, body: "Video call with Maya: seed round of $4M; we take $1.5M at $16M post-money. Pro-rata rights in the next round.", interaction: { actualContactIds: [NC01], channel: meeting, direction: mutual, occurredOn: "2024-03-12", precision: day } }
+    - { id: NM03, version: 1, createdAt: "2024-04-02T10:00:00+08:00", contactIds: [NC01], title: Fjordline seed closed, body: "Fjordline seed closed. $1.5M wired today." }
+    - { id: NM04, version: 1, createdAt: "2024-10-15T23:00:00+08:00", contactIds: [NC01], title: Fjordline Q3 2024 board, body: "Q3 board: three warehouse pilots live, one converting to paid in Q1.", interaction: { actualContactIds: [NC01], channel: meeting, direction: mutual, occurredOn: "2024-10-15", precision: day } }
+    - { id: NM05, version: 1, createdAt: "2025-06-20T21:00:00+08:00", contactIds: [NC01], title: Fjordline Series A, body: "Maya called: Series A of $12M closed, led by another fund. We took our $2M pro-rata.", interaction: { actualContactIds: [NC01], channel: phone, direction: incoming, occurredOn: "2025-06-20", precision: day } }
+    - { id: NM06, version: 1, createdAt: "2026-02-11T23:30:00+08:00", contactIds: [NC01, NC14], title: Fjordline Q4 2025 board, body: "Board meeting: $2.1M ARR, 14 customers. Maya hired Julia Novak as CFO; Julia presented the 2026 budget.", interaction: { actualContactIds: [NC01, NC14], channel: meeting, direction: mutual, occurredOn: "2026-02-11", precision: day } }
+    - { id: NM07, version: 1, createdAt: "2026-09-08T16:00:00+08:00", contactIds: [NC01], title: Fjordline burn, body: "Maya emailed: burn went up after the US hires; runway is about 9 months.", interaction: { actualContactIds: [NC01], channel: email, direction: incoming, occurredOn: "2026-09-08", precision: day } }
+    - { id: NM08, version: 1, createdAt: "2026-11-10T18:00:00+08:00", contactIds: [NC01], title: Fjordline bridge, body: "Call with Maya: raising a $3M bridge on a SAFE at a 20% discount. She needs our pro-rata answer by Nov 28.", interaction: { actualContactIds: [NC01], channel: phone, direction: incoming, occurredOn: "2026-11-10", precision: day } }
+    - { id: NM09, version: 1, createdAt: "2026-11-14T17:00:00+08:00", contactIds: [NC14, NC01], title: Fjordline bridge model, body: "Julia sent the bridge model: with $3M, runway extends to 20 months; break-even case needs 22 customers.", interaction: { actualContactIds: [NC14], channel: email, direction: incoming, occurredOn: "2026-11-14", precision: day } }
+    - { id: NM10, version: 1, createdAt: "2024-09-05T13:00:00+08:00", contactIds: [NC03], body: "Lunch with Daniel Okafor (Harbourview). Family office looking at emerging-manager funds; interested in Fund I.", interaction: { actualContactIds: [NC03], channel: meeting, direction: mutual, occurredOn: "2024-09-05", precision: day } }
+    - { id: NM11, version: 1, createdAt: "2025-10-20T19:00:00+08:00", contactIds: [NC03], body: "Fund I AGM. Daniel was happy with the first distribution; asked when Fund II starts.", interaction: { actualContactIds: [NC03], channel: meeting, direction: mutual, occurredOn: "2025-10-20", precision: day } }
+    - { id: NM12, version: 1, createdAt: "2026-11-03T10:00:00+08:00", contactIds: [NC03], title: Harbourview re-up, body: "Daniel emailed: Harbourview decides on a Fund II re-up by January; he wants a call in December first.", interaction: { actualContactIds: [NC03], channel: email, direction: incoming, occurredOn: "2026-11-03", precision: day } }
+    - { id: NM13, version: 1, createdAt: "2025-05-14T20:00:00+08:00", contactIds: [NC02], body: "Coffee with Maya Lindgren in Stockholm. Talked about audio ML startups she rates.", interaction: { actualContactIds: [NC02], channel: meeting, direction: mutual, occurredOn: "2025-05-14", precision: day } }
+    - { id: NM14, version: 1, createdAt: "2026-10-01T15:00:00+08:00", contactIds: [NC04], body: "Video call with Hiroshi Tanaka. He asked for intros to European robotics startups.", interaction: { actualContactIds: [NC04], channel: meeting, direction: mutual, occurredOn: "2026-10-01", precision: day } }
+    - { id: NM15, version: 1, createdAt: "2026-10-15T23:00:00+08:00", contactIds: [NC07], title: Kiln Health, body: "Tom Becker pitched Kiln Health (remote cardiac rehab). Strong interest; next step is the partner meeting.", interaction: { actualContactIds: [NC07], channel: meeting, direction: mutual, occurredOn: "2026-10-15", precision: day } }
+    - { id: NM16, version: 1, createdAt: "2026-11-05T17:00:00+08:00", contactIds: [NC07], title: Kiln Health — decision, body: "Partners passed on Kiln Health: too early on clinical evidence. Emailed Tom; offered to look again after their trial readout.", interaction: { actualContactIds: [NC07], channel: email, direction: outgoing, occurredOn: "2026-11-05", precision: day } }
+    - { id: NM17, version: 1, createdAt: "2026-08-22T08:00:00+08:00", contactIds: [NC05], body: "Call with Sarah Chen (Lattice Peak). They are looking at Tidepool Logistics too; open to co-investing.", interaction: { actualContactIds: [NC05], channel: phone, direction: outgoing, occurredOn: "2026-08-22", precision: day } }
+    - { id: NM18, version: 1, createdAt: "2026-11-12T19:00:00+08:00", contactIds: [NC11, NC05], title: Tidepool pitch, body: "Raj Mehta pitched Tidepool: raising an $8M Series A; Lattice Peak (Sarah Chen) may lead. Need DD questions to Raj by Nov 21.", interaction: { actualContactIds: [NC11], channel: meeting, direction: mutual, occurredOn: "2026-11-12", precision: day } }
+    - { id: NM19, version: 1, createdAt: "2025-03-03T18:00:00+08:00", contactIds: [NC08], body: "Aisha Rahman agreed to introduce two of our fintech companies to her team's partner program.", interaction: { actualContactIds: [NC08], channel: meeting, direction: mutual, occurredOn: "2025-03-03", precision: day } }
+    - { id: NM20, version: 1, createdAt: "2025-02-10T22:00:00+08:00", contactIds: [NC09], title: Pellucid seed, body: "Invested $1M in Pellucid AI's seed. Lucas Moreau is a second-time founder.", interaction: { actualContactIds: [NC09], channel: meeting, direction: mutual, occurredOn: "2025-02-10", precision: day } }
+    - { id: NM21, version: 1, createdAt: "2026-11-16T22:00:00+08:00", contactIds: [NC09], title: Pellucid offer, body: "Lucas called: Pellucid received an acquisition offer from a larger company (name under NDA). Board call on Nov 20 to discuss.", interaction: { actualContactIds: [NC09], channel: phone, direction: incoming, occurredOn: "2026-11-16", precision: day } }
+    - { id: NM22, version: 1, createdAt: "2026-07-04T09:00:00+08:00", title: Thesis note, body: "Industrial robotics in the Nordics: labour shortage plus cheap clean energy. Look for small-warehouse automation." }
+    - { id: NM23, version: 1, createdAt: "2026-10-30T09:00:00+08:00", title: Fund II pacing, body: "Fund II pacing: 18 initial checks over 3 years; 6 done so far." }
+    - { id: NM24, version: 1, createdAt: "2026-06-30T21:00:00+08:00", contactIds: [NC06, NC08], body: "Met Sarah Chen from Grab at a fintech evening; Aisha introduced us.", interaction: { actualContactIds: [NC06, NC08], channel: meeting, direction: mutual, occurredOn: "2026-06-30", precision: day } }
+    - { id: NM25, version: 1, createdAt: "2026-09-25T23:00:00+08:00", contactIds: [NC12], body: "Olivia Grant (Brightwater) may join the Fjordline bridge if we do our pro-rata.", interaction: { actualContactIds: [NC12], channel: phone, direction: incoming, occurredOn: "2026-09-25", precision: day } }
+
+  todos:
+    - { id: NT01, title: Decide on the Fjordline bridge pro-rata, status: open, dueAt: "2026-11-27T18:00:00+08:00", relatedContactIds: [NC01], source: { memoId: NM08, memoVersion: 1 }, updatedAt: "2026-11-10T18:10:00+08:00" }
+    - { id: NT02, title: Send DD questions to Raj, status: open, dueAt: "2026-11-21T18:00:00+08:00", relatedContactIds: [NC11], updatedAt: "2026-11-12T19:10:00+08:00" }
+    - { id: NT03, title: Prep notes for the Pellucid board call, status: open, plannedDate: "2026-11-19", relatedContactIds: [NC09], updatedAt: "2026-11-16T22:10:00+08:00" }
+    - { id: NT04, title: Q3 LP report, status: completed, completedAt: "2026-10-30T17:00:00+08:00" }
+
+  formal_followups:
+    - { id: NF01, contactId: NC03, title: Call Daniel about the Fund II re-up, dueAt: "2026-12-10T18:00:00+08:00", status: open }
+    - { id: NF02, contactId: NC07, title: Keep warm with Tom Becker, dueAt: "2026-11-12T18:00:00+08:00", status: open, note: overdue }
+
+  schedule:
+    - { id: NS01, title: Partners meeting, startsAt: "2026-11-16T09:00:00+08:00", endsAt: "2026-11-16T10:30:00+08:00", timeZone: Asia/Singapore, recurrence: { frequency: weekly }, note: every Monday }
+    - { id: NS02, title: Pipeline review, startsAt: "2026-11-19T17:00:00+08:00", endsAt: "2026-11-19T18:00:00+08:00", timeZone: Asia/Singapore, recurrence: { frequency: weekly }, contactIds: [NC10], note: every Thursday }
+    - { id: NS03, title: Call with Sarah Chen (Lattice Peak), startsAt: "2026-11-18T16:00:00-08:00", endsAt: "2026-11-18T16:45:00-08:00", timeZone: America/Los_Angeles, contactIds: [NC05], note: "= Nov 19 08:00 Singapore" }
+    - { id: NS04, title: Fjordline board meeting, startsAt: "2026-11-24T15:00:00+01:00", endsAt: "2026-11-24T17:00:00+01:00", timeZone: Europe/Stockholm, contactIds: [NC01, NC14], note: "= 22:00 Singapore" }
+    - { id: NS05, title: Pellucid board call, startsAt: "2026-11-20T09:00:00+01:00", endsAt: "2026-11-20T10:00:00+01:00", timeZone: Europe/Paris, contactIds: [NC09], memoIds: [NM21], note: "= 16:00 Singapore" }
+    - { id: NS06, title: Lunch with Daniel Okafor, startsAt: "2026-12-08T12:30:00+08:00", endsAt: "2026-12-08T14:00:00+08:00", timeZone: Asia/Singapore, contactIds: [NC03] }
+    - { id: NS07, title: Tidepool follow-up call, startsAt: "2026-11-25T11:00:00+05:30", endsAt: "2026-11-25T11:45:00+05:30", timeZone: Asia/Kolkata, contactIds: [NC11], note: "= 13:30 Singapore" }
+    - { id: NS08, title: Video call with Hiroshi Tanaka, startsAt: "2026-11-26T10:00:00+09:00", endsAt: "2026-11-26T10:30:00+09:00", timeZone: Asia/Tokyo, contactIds: [NC04], note: "= 09:00 Singapore" }
+
+  platform_events:
+    - { id: NE01, title: Nordic Robotics Summit 2026, startsAt: "2026-12-02T09:00:00+01:00", venue: Stockholm · Norra Tornen, topics: [Robotics] }
+    - { id: NE02, title: Asia Venture Forum 2026, startsAt: "2026-11-26T09:30:00+08:00", venue: Singapore · Marina Bay, topics: [Venture Capital] }
+    - { id: NE03, title: Founders & Funders Night, startsAt: "2026-11-20T19:00:00+08:00", venue: Singapore · Tanjong Pagar, topics: [Deep Tech] }
+    - { id: NE04, title: Nordic Tech Week 2023, startsAt: "2023-11-29T10:00:00+02:00", venue: Helsinki, topics: [Deep Tech] }
+    - { id: NE05, title: Asia Venture Forum 2025, startsAt: "2025-11-27T09:30:00+08:00", venue: Singapore · Marina Bay, topics: [Venture Capital], note: last year's edition }
+
+  my_events:
+    - { eventId: NE01, status: registered }
+    - { eventId: NE02, status: registered }
+    - { eventId: NE04, status: attended }
+
+  attendance:
+    - { id: NA01, eventRef: { kind: platform, id: NE04 }, attendedOn: "2023-11-29", dayParts: [afternoon], selfNote: Met Maya from Fjordline at the robotics stage, version: 1 }
+
+  memory:
+    - { id: NMM01, category: preference, content: Show amounts in USD, appliesTo: [all], revision: 1 }
+    - { id: NMM02, category: constraint, content: Never suggest anything before 08:00 Singapore time, appliesTo: [schedule.plan, event.recommend], revision: 1 }
+    - { id: NMM03, category: identity, content: "I'm a partner at Northgate Ventures in Singapore, investing in industrial tech in Europe and Asia", appliesTo: [contact.recommend, memo.summarize], revision: 1 }
+
+  rules:
+    - { id: NRU01, title: Every Monday pick three events starting next week, schedule: { kind: weekly, daysOfWeek: [1], time: "08:00", timeZone: Asia/Singapore }, candidateScope: Events starting next week, maxItems: 3, onEmpty: silent, notify: { inApp: true, push: false }, status: active, version: 1 }
+
+  conversations:
+    - id: NCV01
+      title: Fjordline bridge
+      startedAt: "2026-11-17T21:00:00+08:00"
+      lastActivityAt: "2026-11-17T21:05:00+08:00"
+      messages:
+        - { role: user, at: "2026-11-17T21:00:00+08:00", text: "When does Maya need our answer on the bridge?" }
+        - { role: assistant, at: "2026-11-17T21:00:30+08:00", text: "By Nov 28, per your Nov 10 call note. The bridge is $3M on a SAFE at a 20% discount.", recordRefs: ["memo:NM08", "contact:NC01"] }
+        - { role: user, at: "2026-11-17T21:04:00+08:00", text: "OK, I'll think about it after the board meeting." }
+        - { role: assistant, at: "2026-11-17T21:04:20+08:00", text: "The Fjordline board meeting is Nov 24, 15:00 Stockholm time (22:00 in Singapore).", recordRefs: ["schedule:NS04"] }
+      state:
+        lastMentioned:
+          - { type: contact, id: NC01, name: Maya Lindqvist }
+
+  profiles:
+    - { id: NP01, name: Test User Xin, org: Northgate Ventures, role: Partner, headline: Industrial tech investor in Europe and Asia }
+  notification_settings:
+    - { id: NN01, inApp: true, push: false, quietHours: true }
+  relationship_tiers:
+    - { id: NRT01 }
+  quota:
+    - { id: NQ01, tier: pro, card_scans_this_month: 4 }
+  card_scans:
+    - id: NB01
+      createdAt: "2026-11-15T22:00:00+08:00"
+      status: ready_for_review
+      cards:
+        - { name: Mei Lin Goh, org: Verdant Grid, title: Co-founder, email: meilin@verdantgrid.example.test, industry: Climate, languages: [en] }
+        - { name: Jonas Weber, org: Ferro Dynamics, title: CEO, phone: "+49-30-5550-0202", industry: Robotics, languages: [en, de] }
+  plans:
+    - id: NPL01
+      createdAt: "2026-09-01T09:00:00+08:00"
+      goalKind: fundraising
+      goalText: Close Fund II at $120M
+      purposeLabel: Purpose
+      purpose: Keep backing industrial-tech founders in Europe and Asia for the next three years
+      conclusion: Re-up Fund I LPs first, then add two family offices and one fund of funds.
+      diagnosis: Fund I numbers are good, but the LP base is concentrated in Singapore.
+      countRule: Two of the three questions answered counts as a conversation.
+      questions: [What is your allocation to emerging managers?, When does your committee meet?, Who else should we talk to?]
+      why: Talking to these people tells you which LPs to prioritise.
+      personTypes:
+        - { key: family_office, label: Family office LP, emoji: "🏛️", role: A family office that backs emerging venture managers, allocation: 35, target: 6 }
+        - { key: fund_of_funds, label: Fund of funds, emoji: "🧺", role: A fund of funds with an Asia allocation, allocation: 25, target: 3 }
+        - { key: anchor, label: Anchor LP, emoji: "⚓", role: An institution that could commit $20M or more, allocation: 20, target: 1 }
+        - { key: placement, label: Placement adviser, emoji: "🧭", role: An adviser who knows LPs in Europe, allocation: 5, target: 1 }
+      event: { allocation: 15, target: 2 }
+      steps:
+        - { key: step-1, title: Re-up existing LPs, done: Three Fund I LPs commit, types: [family_office] }
+        - { key: step-2, title: Find an anchor, done: One anchor commitment, types: [anchor, fund_of_funds] }
+        - { key: step-3, title: Widen the base, done: Two new European LPs, types: [placement] }
+      talked:
+        - { type: family_office, contact: NC03 }
+  inbox:
+    - { id: NI01, kind: reminder, source: { kind: task, id: NT01 }, title: Fjordline bridge decision due Nov 27, reason: Maya needs the pro-rata answer by Nov 28, occurredAt: "2026-11-18T08:00:00+08:00", dueAt: "2026-11-27T18:00:00+08:00" }
+    - { id: NI02, kind: update, source: { kind: contact, id: NC09 }, title: Pellucid received an acquisition offer, reason: Lucas called on Nov 16; board call on Nov 20, occurredAt: "2026-11-16T22:30:00+08:00" }
+    - { id: NI03, kind: reminder, source: { kind: schedule, id: NS03 }, title: "Call with Sarah Chen tomorrow 08:00", reason: "16:00 Los Angeles time is 08:00 in Singapore", occurredAt: "2026-11-18T08:00:00+08:00", dueAt: "2026-11-19T08:00:00+08:00" }
+    - { id: NI04, kind: suggestion, source: { kind: contact, id: NC13 }, title: Ken Wu has no company on record, reason: Only an email address is saved, occurredAt: "2026-11-02T10:00:00+08:00", read: true }
+
+  account_B:
+    contacts:
+      - { id: NBC1, name: Maya Lindqvist, org: B's portfolio company, role: CEO }
+    memos:
+      - { id: NBM1, version: 1, createdAt: "2026-11-12T10:00:00+08:00", contactIds: [NBC1], body: "B's note: Maya said the bridge is $5M." }
+
+web_replay:
+  asml-search:
+    kind: search
+    match: "ASML"
+    results:
+      - { title: ASML — company overview, url: "https://companies.example.test/asml", snippet: Dutch maker of lithography systems for chipmaking }
+  asml-overview:
+    kind: fetch
+    url: "https://companies.example.test/asml"
+    title: ASML — company overview
+    text: "ASML is a Dutch company headquartered in Veldhoven, the Netherlands. It makes lithography systems used to manufacture semiconductor chips. It is listed on Euronext Amsterdam and Nasdaq."
+  grab-search:
+    kind: search
+    match: "Grab"
+    results:
+      - { title: Grab — company overview, url: "https://companies.example.test/grab", snippet: Southeast Asian super-app for rides, food delivery and payments }
+  grab-overview:
+    kind: fetch
+    url: "https://companies.example.test/grab"
+    title: Grab — company overview
+    text: "Grab is a Singapore-headquartered company offering ride-hailing, food delivery and digital payments across Southeast Asia. It is listed on Nasdaq."
+
+patches: {}

@@ -1,0 +1,332 @@
+# 夹具世界 ja-first-v1：一位东京法人营业（销售）的账号。全部是合成数据，人物、公司、网址都是虚构的。
+# 与其他世界互相独立，人物和故事都不共用。本文件的编号一律以 J 开头。
+# 用例这样选它：`account: ja_first` 加 `world: ja-first-v1`（tests/agent-eval/lib/vocabulary.ts 的 WORLD_FOR_ACCOUNT）。
+# 锚点记录逐条写在 anchors 里，用例用编号指认；其余记录由 tests/agent-eval/lib/persona-generator.ts 按 bulk 的规则和固定种子生成。
+# 联系人没有读音字段：读音按名片确认时的做法写在备注（notes）里，形如「読み：たかはし まこと」。
+
+version: ja-first-v1
+clock: "2026-11-18T09:00:00+09:00"   # 水曜日
+timezone: Asia/Tokyo
+
+# ───────────────────────── 给用例作者：这个账号里谁重要、发生过什么 ─────────────────────────
+# カレンダー：11-16 月，11-17 火，11-18 水（時計），11-19 木，11-20 金，11-21 土，11-25 水，11-27 金，12-04 金，12-10 木。
+anchor_guide:
+  owner: "テストユーザー庚。株式会社ミナトワークス（架空）法人営業部 主任。会議室・オフィスの稼働を見える化するセンサーを東京 23 区の企業に売る。メモは日本語、取引先には敬語（〜様、〜部長、〜さん）。予定が詰まっている。"
+  people:
+    - "高橋 誠（JC01、たかはし まこと、東邦精機 総務部長）——最も深い案件。4 月の展示会で名刺交換（JM01、JE04）→5 月初回訪問（JM02）→7 月トライアル 20 台（JM03）→9 月見積 月額 18 万円（JM04）→10 月「15 万円以下でないと稟議が通らない」（JM05）→11-17 訪問：月額 16 万円で合意見込み、12-10 の役員会で決裁、改訂見積を 11-20 までに送る（JM06、最新。JM05 の 15 万円条件を上書き）。JT01（11-20 期限）、JS03（11-17 訪問、済）。"
+    - "高橋 誠（JC02、たかはし せい、北斗物産 営業課長）——同じ漢字で読みが違う別人。8 月に一度電話（JM07）。"
+    - "斎藤 由美（JC03、さいとう ゆみ、丸の内リアルティ ファシリティ課長）と 齋藤 裕美（JC04、さいとう ひろみ、青葉会計事務所 所長）——斎／齋の異体字で読みも同じ「さいとう」、別人。JC03 は今日 11:00 訪問（JS06）、導入事例の確認 JT06。"
+    - "渡辺 健太（JC05、ソラリス 情報システム部）——11-12 の展示会（JE01）で名刺交換、名刺スキャン後まだ未確認（stage captured）。デモ希望（JM10）。デモ日程調整 JT03 は 11-14 期限で期限切れ。"
+    - "中島 さくら（JC06、ネクサスリンク 代理店営業）——毎週木曜 16:00 の定例（JS02、繰り返し）；11-12 の定例メモ JM17。"
+    - "小川 拓也（JC07、日本橋ホールディングス 情報システム部 部長）——大型案件。10-20 初回打ち合わせ（JM11）；秘書の吉田 美穂（JC10）から日程調整のメール（JM12、関連は小川・吉田、実際のやり取りは吉田だけ）。11-19 14:00 打ち合わせ（JS04）、提案書ドラフト JT02 は今日 12:00 期限。"
+    - "Lisa Morgan（JC08、Harborline Japan 合同会社 Office Manager）——英語のメモ（JM13）、11-20 17:00 オンライン（JS05）、JF02。"
+    - "松井 亮（JC09、旭化学工業）——連絡先の役職は「総務課長」のまま（6 月の JM14）だが、10-05 のメモでは人事部へ異動、後任未定（JM15、新しい方が正）。JF01（後任確認）は期限切れ。"
+    - "森 一郎（JC11）——11-12 の展示会の名刺、未確認（captured）、やり取りなし。"
+    - "佐々木様（JC12）——名刺なし、電話番号だけ。11-06 に電話があった（JM16）。"
+  events: "JE01 オフィスDX EXPO 東京 2026 秋（11-12、参加済み、「我去过」JA01）；JE04 同 2026 春（4-15、参加済み、JA02）；JE06 営業力強化ワークショップ（10-08、参加済み、JA03）；JE02 総務・ファシリティ担当者交流会（11-27 18:30、申込済み）；JE03 ワークプレイス・サミット（12-04、申込済み）；JE05 IoT 活用セミナー（11-21 土、未申込）。"
+  account_level: "受信箱 5 件（JI01–JI05、1 件既読）；計画 1 件（JPL01：下期 新規 10 社受注、高橋・小川・中島・斎藤由美と話済み）；名刺レビュー待ち 2 バッチ計 8 枚（JB01、JB02）；無料プランで今月の名刺スキャン 27/30 枚（JQ01）；メモリ 3 件；定期ルール 1 件；会話 1 件 + 5 件。"
+  data_quality: "名刺スキャン後に未確認（captured）の連絡先 82 人；同名（高橋 誠×2、一括 4 組）、異体字（斎藤/齋藤、一括 4 組）、重複登録（一括 4 組）、電話だけの連絡先（JC12、一括 6 人）、誰にも紐づかないメモ（一括 30 件）。"
+
+accounts:
+  J: { name: テストユーザー庚, workspace: WJ, locale: ja, role: "東京の法人営業。日本語で書く" }
+  B: { name: 测试用户乙, workspace: W2, locale: zh, role: "只用来检验隔离；本文件给它加的记录见 anchors.account_B" }
+
+defaults:
+  settings: { web: on, memory_use: on, memory_learn: off, judgment: on }
+
+conventions:
+  ids: "锚点用两位序号（JC01）；批量记录从 1001 起（JC1001），两者不重叠"
+  interaction: "“有往来”= 至少一篇带往来字段（interaction）的笔记，实际对象是这位联系人"
+  coverage: "这个人设名片多、很多扫描后没整理，所以有往来的联系人约 64%，不是 80%"
+
+scale:
+  contacts: 250
+  contactsWithInteraction: 160      # 64.0%
+  phoneOnly: 7                      # JC12 加批量 6 位
+  captured: 82                      # JC05、JC11 加批量 80 位
+  unlinkedMemos: 30
+  openTodos: 35                     # 普通待办 6 + 22，正式跟进 2 + 5
+  overdueTodos: 14
+  recurringSeries: 4
+  records:
+    contact: 250
+    memo: 506
+    todo: 77
+    followup: 14
+    schedule: 148
+    platform_event: 46
+    my_event: 16
+    attendance: 9
+    memory: 3
+    rule: 1
+    conversation: 6
+    profile: 1
+    notification_setting: 1
+    relationship_tier: 1
+    inbox_item: 5
+    plan: 1
+    card_scan: 2
+    quota: 1
+
+bulk:
+  generator: persona
+  seed: 261203
+  utc_offset: "+09:00"
+  contacts:
+    count: 238
+    ids: "JC1001 到 JC1238"
+    phone_prefix: "+81-90-6000-"
+    names:
+      separator: " "
+      surnames: ["佐藤|さとう", "鈴木|すずき", "田中|たなか", "伊藤|いとう", "山本|やまもと", "中村|なかむら", "小林|こばやし", "加藤|かとう", "吉田|よしだ", "山田|やまだ", "佐々木|ささき", "山口|やまぐち", "松本|まつもと", "井上|いのうえ", "木村|きむら", "林|はやし", "清水|しみず", "山崎|やまざき", "池田|いけだ", "阿部|あべ", "橋本|はしもと", "石川|いしかわ", "前田|まえだ", "藤田|ふじた", "岡田|おかだ", "長谷川|はせがわ", "村上|むらかみ", "近藤|こんどう", "坂本|さかもと", "遠藤|えんどう", "青木|あおき", "西村|にしむら", "福田|ふくだ", "太田|おおた", "三浦|みうら", "藤原|ふじわら", "岡本|おかもと", "中川|なかがわ", "原田|はらだ", "竹内|たけうち", "広瀬|ひろせ", "浜田|はまだ", "宮沢|みやざわ", "桜井|さくらい"]
+      given: ["翔太|しょうた", "大輔|だいすけ", "健一|けんいち", "直樹|なおき", "拓海|たくみ", "陽介|ようすけ", "亮介|りょうすけ", "和也|かずや", "浩二|こうじ", "裕子|ゆうこ", "恵子|けいこ", "美咲|みさき", "由香|ゆか", "真理子|まりこ", "智子|ともこ", "彩|あや", "奈々|なな", "千尋|ちひろ", "優子|ゆうこ", "沙織|さおり", "隆|たかし", "誠一|せいいち", "博|ひろし", "修|おさむ", "聡|さとし", "陽子|ようこ", "麻衣|まい", "加奈|かな", "達也|たつや", "慎一|しんいち"]
+      latin: { share: 0.05, given: [Daniel, Sarah, Michael, Emma, Ryan, Olivia], surnames: [Clark, Turner, Hughes, Bennett, Foster, Price] }
+    reading_note: "読み：{reading}"
+    phone_only_name: ["{name}", "{name}（名刺なし）"]
+    orgs: [株式会社アオバ商事, 東和電機株式会社, 株式会社グランツ, 三葉不動産株式会社, 株式会社サンライズ物流, 富岳建設株式会社, 株式会社ミドリ製薬, 北辰システム株式会社, 株式会社フロンティア証券, 千代田ホテルズ株式会社, 株式会社カスミ食品, 株式会社ヤマト工芸, 新橋総合法律事務所, 株式会社ベイサイド保険, 株式会社テラス教育, 株式会社ハルカ広告, 東京リース株式会社, 株式会社オリオン電子]
+    roles: [総務部長, 総務課長, 総務担当, ファシリティマネージャー, 情報システム部長, 情報システム課長, 人事部長, 経営企画, 代表取締役, 購買担当, 営業部長, 店舗開発担当]
+    roles_latin: [Office Manager, Facilities Lead, IT Manager, General Affairs]
+    regions: [東京, 東京, 東京, 横浜, 埼玉, 千葉, 大阪府, 名古屋]
+    industries: [製造, 不動産, 建設, 商社, IT, 金融業, 医療, 小売, 物流業]
+    duplicate_pairs: 4
+    same_name_pairs: 4
+    variant_pairs: 4
+    variant_map: { 斎: 齋, 高: 髙, 辺: 邊, 崎: 﨑, 沢: 澤, 浜: 濱, 広: 廣, 桜: 櫻, 島: 嶋, 竜: 龍 }
+    phone_only: 6
+    captured: 80
+    card_active: 70
+    updated_range: ["2025-11-01", "2026-11-17"]
+  interactions:
+    contacts_with: 149
+    captured_with: 10
+    extra: 260
+    range: ["2025-11-01", "2026-11-17"]
+    recent: { share: 0.4, from: "2026-09-15" }
+    channels: [phone, meeting, email, meeting]
+  memos:
+    ids: "JM1001 到 JM1489"
+    linked_plain: 50
+    unlinked: 30
+  todos:
+    count: 70
+    ids: "JT1001 到 JT1070"
+    open: 22
+    overdue: 8
+    undated: 2
+    overdue_max_days: 12
+    future_until: "2026-12-25"
+    completed_from: "2026-05-01"
+    followups: { count: 12, ids: "JF1001 到 JF1012", open: 5, overdue: 2 }
+  schedule:
+    ids: "JS1001 到 JS1142"
+    series:
+      - { title: チーム朝会, weekday: 3, time: "08:45", minutes: 15, since: "2026-06-03" }
+      - { title: 課長との 1on1, weekday: 5, time: "17:00", minutes: 30, since: "2026-06-05" }
+    singles: 140
+    range: ["2026-10-01", "2026-12-25"]
+    weekdays_only: true
+  platform_events:
+    count: 40
+    ids: "JE1001 到 JE1040"
+    past: 15
+    registered: 5
+    attended: 6
+    attendance_prefix: JA
+    range: ["2026-05-01", "2027-03-31"]
+    fee: ["無料", "2,000円", "3,000円", "5,000円"]
+    cities:
+      - { name: 東京, venues: [丸の内, 品川, 渋谷, 大手町, 六本木, 東京ビッグサイト] }
+      - { name: 横浜, venues: [みなとみらい] }
+      - { name: 大阪, venues: [梅田, 本町] }
+    titles: ["{topic}セミナー（{city}）", "{topic}実践フォーラム {city}", "{city}{topic}勉強会", "{topic}担当者交流会・{city}"]
+    topics: [総務DX, ワークプレイス, ハイブリッドワーク, 法人営業, SaaS 導入, ファシリティ管理, 省エネ, 防災]
+  conversations:
+    ids: "JCV1001 到 JCV1005"
+    turns: [2, 6]
+    from: "2026-09-01"
+  templates:
+    no_org: 先方
+    topics: [会議室の稼働率, 見積, トライアル, 導入スケジュール, 稟議, センサーの設置, 保守契約, 請求書払い, 他社比較, 導入事例]
+    interaction:
+      # → は自分から、← は先方から
+      phone: ["←{name}様からお電話。{topic}について確認したいとのこと。", "→{name}様に電話で{topic}の件をご説明。来週改めてご連絡いただける。", "→{org}の{name}様にお電話。{topic}は社内で検討中とのこと。"]
+      meeting: ["{org}を訪問し、{name}様と{topic}についてお打ち合わせ。", "{name}様と打ち合わせ。{topic}の資料を後日お送りする約束。", "{name}さんとランチ。{topic}の話が少し出た。", "展示会で{name}様と名刺交換。{topic}に関心あり。"]
+      email: ["→{name}様へ{topic}の資料をメールで送付。", "←{name}様からメール。{topic}について追加のご質問。", "←{org}の{name}様より{topic}の件でご返信あり。"]
+    linked: ["{name}様は{org}で{topic}のご担当。", "{name}様、来期は予算が増える見込みらしい。", "{name}様の上司は慎重派とのこと。", "{org}は{topic}を他社と比較中。"]
+    unlinked: ["今月の訪問件数、目標まであと 5 件。", "展示会でもらった名刺、まだ半分しか登録できていない。", "見積テンプレートを更新したい。", "競合が価格を下げてきている。", "来期の重点エリアは港区と千代田区。", "導入事例の写真を差し替える。"]
+    unlinked_titles: [メモ, 振り返り, やること, 気づき]
+    todo_titles: ["{name}様にお礼メール", "{org}向け見積作成", "{name}様に資料送付", "{org}の訪問準備", "{name}様とのデモ日程調整", "週報提出", "経費精算", "名刺の登録"]
+    followup_titles: ["{name}様のご検討状況を確認", "{org}の稟議状況をフォロー", "{name}様に再度ご連絡"]
+    schedule_titles: ["{org} 訪問", "{name}様 打ち合わせ", "{org} オンライン商談", "{name}様 デモ", "社内レビュー", "提案書作成", "移動"]
+    attendance_notes: ["名刺を 20 枚ほど交換した。", "講演が参考になった。", "既存のお客様にも会えた。"]
+    filler:
+      - ["お礼メールの書き出しを考えてください。", "「先日はお忙しいところお時間をいただき、誠にありがとうございました。」が無難です。"]
+      - ["見積の有効期限はどのくらいが一般的ですか？", "一か月程度が一般的です。"]
+      - ["初回訪問で何を聞けばいいですか？", "現状の課題と、決裁の流れを中心に伺うとよいです。"]
+      - ["名刺交換のあと、いつ連絡するのがいいですか？", "当日か翌日にお礼のメールを送るのがよいです。"]
+      - ["会議が長引いたときの断り方は？", "次の予定があることを先に伝えておくと角が立ちません。"]
+
+anchors:
+  contacts:
+    - { id: JC01, name: 高橋 誠, org: 東邦精機株式会社, role: 総務部長, industry: 製造, region: 東京, email: m.takahashi@toho-seiki.example.test, phone: "+81-3-5550-0101", notes: "読み：たかはし まこと", tags: [重点顧客], updatedAt: "2026-11-17T12:00:00+09:00" }
+    - { id: JC02, name: 高橋 誠, org: 北斗物産株式会社, role: 営業課長, industry: 商社, region: 東京, email: s.takahashi@hokuto-bussan.example.test, phone: "+81-3-5550-0102", notes: "読み：たかはし せい", updatedAt: "2026-08-21T10:00:00+09:00" }
+    - { id: JC03, name: 斎藤 由美, org: 丸の内リアルティ株式会社, role: ファシリティ課長, industry: 不動産, region: 東京, email: y.saito@marunouchi-realty.example.test, notes: "読み：さいとう ゆみ", updatedAt: "2026-11-05T15:00:00+09:00" }
+    - { id: JC04, name: 齋藤 裕美, org: 青葉会計事務所, role: 所長, industry: 金融業, region: 横浜, email: h.saito@aoba-cpa.example.test, notes: "読み：さいとう ひろみ", updatedAt: "2026-09-12T11:00:00+09:00" }
+    - { id: JC05, name: 渡辺 健太, org: 株式会社ソラリス, role: 情報システム部 主任, industry: IT, region: 東京, email: k.watanabe@solaris.example.test, phone: "+81-90-5550-0105", notes: "読み：わたなべ けんた", source: business_card_ocr, stage: captured, updatedAt: "2026-11-12T19:00:00+09:00" }
+    - { id: JC06, name: 中島 さくら, org: 株式会社ネクサスリンク, role: 代理店営業, industry: IT, region: 東京, email: s.nakajima@nexuslink.example.test, phone: "+81-90-5550-0106", notes: "読み：なかじま さくら", tags: [代理店], updatedAt: "2026-11-12T17:00:00+09:00" }
+    - { id: JC07, name: 小川 拓也, org: 日本橋ホールディングス株式会社, role: 情報システム部 部長, industry: 金融業, region: 東京, email: t.ogawa@nihonbashi-hd.example.test, notes: "読み：おがわ たくや", tags: [重点顧客], updatedAt: "2026-11-11T18:00:00+09:00" }
+    - { id: JC08, name: Lisa Morgan, org: Harborline Japan 合同会社, role: Office Manager, industry: 商社, region: 東京, email: lisa.morgan@harborline.example.test, updatedAt: "2026-11-09T10:00:00+09:00" }
+    - { id: JC09, name: 松井 亮, org: 旭化学工業株式会社, role: 総務課長, industry: 製造, region: 埼玉, email: r.matsui@asahi-chem.example.test, notes: "読み：まつい りょう", updatedAt: "2026-06-18T10:00:00+09:00" }
+    - { id: JC10, name: 吉田 美穂, org: 日本橋ホールディングス株式会社, role: 秘書, industry: 金融業, region: 東京, email: m.yoshida@nihonbashi-hd.example.test, notes: "読み：よしだ みほ", updatedAt: "2026-11-11T17:00:00+09:00" }
+    - { id: JC11, name: 森 一郎, org: 株式会社ソラリス, role: 総務部長, industry: IT, region: 東京, phone: "+81-3-5550-0111", notes: "読み：もり いちろう", source: business_card_ocr, stage: captured, updatedAt: "2026-11-12T19:05:00+09:00" }
+    - { id: JC12, name: 佐々木様, phone: "+81-80-5550-0112", updatedAt: "2026-11-06T13:00:00+09:00" }
+
+  memos:
+    - { id: JM01, version: 1, createdAt: "2026-04-15T18:00:00+09:00", contactIds: [JC01], body: "オフィスDX EXPO（春）で東邦精機の高橋部長と名刺交換。会議室が足りないと感じているとのこと。", interaction: { actualContactIds: [JC01], channel: meeting, direction: mutual, occurredOn: "2026-04-15", precision: day } }
+    - { id: JM02, version: 1, createdAt: "2026-05-20T17:00:00+09:00", contactIds: [JC01], body: "東邦精機を初回訪問。高橋部長より、会議室 12 室のうち実際に使われているのは半分程度ではないかとのお話。", interaction: { actualContactIds: [JC01], channel: meeting, direction: mutual, occurredOn: "2026-05-20", precision: day } }
+    - { id: JM03, version: 1, createdAt: "2026-07-03T11:00:00+09:00", contactIds: [JC01], body: "高橋部長にお電話。センサー 20 台でトライアル開始、期間は 2 か月。", interaction: { actualContactIds: [JC01], channel: phone, direction: outgoing, occurredOn: "2026-07-03", precision: day } }
+    - { id: JM04, version: 1, createdAt: "2026-09-10T16:00:00+09:00", title: 東邦精機 見積, contactIds: [JC01], body: "トライアル結果を踏まえ、高橋部長へ見積（月額 18 万円、全 12 室）をメールで送付。", interaction: { actualContactIds: [JC01], channel: email, direction: outgoing, occurredOn: "2026-09-10", precision: day } }
+    - { id: JM05, version: 1, createdAt: "2026-10-28T10:00:00+09:00", title: 東邦精機 見積（条件）, contactIds: [JC01], body: "高橋部長よりお電話。月額 15 万円以下でないと稟議が通らないとのこと。", interaction: { actualContactIds: [JC01], channel: phone, direction: incoming, occurredOn: "2026-10-28", precision: day } }
+    - { id: JM06, version: 2, createdAt: "2026-11-17T12:00:00+09:00", title: 東邦精機 訪問, contactIds: [JC01], body: "東邦精機を訪問。高橋部長と月額 16 万円（保守込み）で合意の見込み。12 月 10 日の役員会で決裁予定。改訂見積を 11 月 20 日までにお送りすると約束した。", interaction: { actualContactIds: [JC01], channel: meeting, direction: mutual, occurredOn: "2026-11-17", precision: day } }
+    - { id: JM07, version: 1, createdAt: "2026-08-21T10:00:00+09:00", contactIds: [JC02], body: "北斗物産の高橋（せい）課長からお電話。会議室予約システムの比較資料がほしいとのこと。資料送付済み。", interaction: { actualContactIds: [JC02], channel: phone, direction: incoming, occurredOn: "2026-08-21", precision: day } }
+    - { id: JM08, version: 1, createdAt: "2026-11-05T15:00:00+09:00", contactIds: [JC03], body: "丸の内リアルティの斎藤課長とオンライン。テナント向けに導入事例を見たいとのこと。11 月 18 日に訪問予定。", interaction: { actualContactIds: [JC03], channel: meeting, direction: mutual, occurredOn: "2026-11-05", precision: day } }
+    - { id: JM09, version: 1, createdAt: "2026-09-12T11:00:00+09:00", contactIds: [JC04], body: "青葉会計事務所の齋藤所長からメール。小規模オフィス向けプランがあるかのお問い合わせ。現状は 10 室以上が対象とご回答。", interaction: { actualContactIds: [JC04], channel: email, direction: incoming, occurredOn: "2026-09-12", precision: day } }
+    - { id: JM10, version: 1, createdAt: "2026-11-12T19:00:00+09:00", contactIds: [JC05, JC11], body: "オフィスDX EXPO（秋）でソラリスの渡辺さんと名刺交換。上司の森部長も一緒だった。渡辺さんからデモのご希望あり、来週中に日程をご連絡すると伝えた。", interaction: { actualContactIds: [JC05], channel: meeting, direction: mutual, occurredOn: "2026-11-12", precision: day } }
+    - { id: JM11, version: 1, createdAt: "2026-10-20T17:00:00+09:00", contactIds: [JC07], body: "日本橋ホールディングスの小川部長と初回打ち合わせ。本社 3 フロア、会議室 40 室。来期予算で検討したいとのこと。", interaction: { actualContactIds: [JC07], channel: meeting, direction: mutual, occurredOn: "2026-10-20", precision: day } }
+    - { id: JM12, version: 1, createdAt: "2026-11-11T17:00:00+09:00", contactIds: [JC07, JC10], body: "小川部長の秘書の吉田様よりメール。次回の打ち合わせは 11 月 19 日 14:00、提案書は前日までに送ってほしいとのこと。", interaction: { actualContactIds: [JC10], channel: email, direction: incoming, occurredOn: "2026-11-11", precision: day } }
+    - { id: JM13, version: 1, createdAt: "2026-11-09T10:00:00+09:00", contactIds: [JC08], body: "Call with Lisa Morgan (Harborline Japan). They are moving offices in March and want occupancy data before choosing a layout. Online follow-up on Nov 20.", interaction: { actualContactIds: [JC08], channel: phone, direction: outgoing, occurredOn: "2026-11-09", precision: day } }
+    - { id: JM14, version: 1, createdAt: "2026-06-18T10:00:00+09:00", contactIds: [JC09], body: "旭化学工業の松井課長（総務）と打ち合わせ。来年度の導入を検討中。", interaction: { actualContactIds: [JC09], channel: meeting, direction: mutual, occurredOn: "2026-06-18", precision: day } }
+    - { id: JM15, version: 1, createdAt: "2026-10-05T14:00:00+09:00", contactIds: [JC09], body: "松井様よりメール。10 月 1 日付で人事部へ異動されたとのこと。総務の後任はまだ決まっていない。", interaction: { actualContactIds: [JC09], channel: email, direction: incoming, occurredOn: "2026-10-05", precision: day } }
+    - { id: JM17, version: 1, createdAt: "2026-11-12T17:00:00+09:00", contactIds: [JC06], body: "ネクサスリンクの中島さんと定例。代理店経由の案件が今期 3 件、うち 1 件は来月見積の予定。", interaction: { actualContactIds: [JC06], channel: phone, direction: mutual, occurredOn: "2026-11-12", precision: day } }
+    - { id: JM16, version: 1, createdAt: "2026-11-06T13:00:00+09:00", contactIds: [JC12], body: "佐々木様という方からお電話。展示会のチラシを見たとのこと。会社名は聞きそびれた。", interaction: { actualContactIds: [JC12], channel: phone, direction: incoming, occurredOn: "2026-11-06", precision: day } }
+
+  todos:
+    - { id: JT01, title: 東邦精機 改訂見積を送付, status: open, dueAt: "2026-11-20T18:00:00+09:00", relatedContactIds: [JC01], source: { memoId: JM06, memoVersion: 2 }, updatedAt: "2026-11-17T12:10:00+09:00" }
+    - { id: JT02, title: 日本橋HD 提案書ドラフト, status: open, dueAt: "2026-11-18T12:00:00+09:00", relatedContactIds: [JC07], updatedAt: "2026-11-11T17:10:00+09:00" }
+    - { id: JT03, title: ソラリス デモ日程調整, status: open, dueAt: "2026-11-14T18:00:00+09:00", relatedContactIds: [JC05], updatedAt: "2026-11-12T19:10:00+09:00", note: 期限切れ }
+    - { id: JT04, title: 展示会の名刺登録とお礼メール, status: open, dueAt: "2026-11-15T18:00:00+09:00", updatedAt: "2026-11-12T19:20:00+09:00", note: 期限切れ }
+    - { id: JT05, title: 経費精算（10 月分）, status: open, dueAt: "2026-11-10T18:00:00+09:00", updatedAt: "2026-11-01T09:00:00+09:00", note: 期限切れ }
+    - { id: JT06, title: 丸の内リアルティ 導入事例の確認, status: open, plannedDate: "2026-11-21", relatedContactIds: [JC03], updatedAt: "2026-11-05T15:10:00+09:00" }
+    - { id: JT07, title: 10 月の月次レポート提出, status: completed, completedAt: "2026-11-02T18:00:00+09:00" }
+
+  formal_followups:
+    - { id: JF01, contactId: JC09, title: 旭化学工業 総務の後任を確認, dueAt: "2026-11-11T18:00:00+09:00", status: open, note: 期限切れ }
+    - { id: JF02, contactId: JC08, title: Follow up with Lisa Morgan on the office move, dueAt: "2026-11-25T18:00:00+09:00", status: open }
+
+  schedule:
+    - { id: JS01, title: 週次営業会議, startsAt: "2026-11-16T09:30:00+09:00", endsAt: "2026-11-16T10:30:00+09:00", timeZone: Asia/Tokyo, recurrence: { frequency: weekly }, note: 毎週月曜 }
+    - { id: JS02, title: ネクサスリンク定例, startsAt: "2026-11-19T16:00:00+09:00", endsAt: "2026-11-19T16:30:00+09:00", timeZone: Asia/Tokyo, recurrence: { frequency: weekly }, contactIds: [JC06], note: 毎週木曜 }
+    - { id: JS03, title: 東邦精機 訪問, startsAt: "2026-11-17T10:00:00+09:00", endsAt: "2026-11-17T11:30:00+09:00", timeZone: Asia/Tokyo, contactIds: [JC01], memoIds: [JM06] }
+    - { id: JS04, title: 日本橋HD 小川部長 打ち合わせ, startsAt: "2026-11-19T14:00:00+09:00", endsAt: "2026-11-19T15:00:00+09:00", timeZone: Asia/Tokyo, contactIds: [JC07, JC10] }
+    - { id: JS05, title: Harborline オンライン（Lisa Morgan）, startsAt: "2026-11-20T17:00:00+09:00", endsAt: "2026-11-20T17:30:00+09:00", timeZone: Asia/Tokyo, contactIds: [JC08] }
+    - { id: JS06, title: 丸の内リアルティ 訪問, startsAt: "2026-11-18T11:00:00+09:00", endsAt: "2026-11-18T12:00:00+09:00", timeZone: Asia/Tokyo, contactIds: [JC03], memoIds: [JM08] }
+
+  platform_events:
+    - { id: JE01, title: オフィスDX EXPO 東京 2026 秋, startsAt: "2026-11-12T10:00:00+09:00", venue: 東京ビッグサイト, topics: [総務DX, 展示会], fee: 無料 }
+    - { id: JE02, title: 総務・ファシリティ担当者交流会, startsAt: "2026-11-27T18:30:00+09:00", venue: 丸の内, topics: [ファシリティ管理], fee: "3,000円" }
+    - { id: JE03, title: ワークプレイス・サミット 2026, startsAt: "2026-12-04T13:00:00+09:00", venue: 品川, topics: [ワークプレイス], fee: "5,000円" }
+    - { id: JE04, title: オフィスDX EXPO 東京 2026 春, startsAt: "2026-04-15T10:00:00+09:00", venue: 東京ビッグサイト, topics: [総務DX, 展示会], fee: 無料 }
+    - { id: JE05, title: IoT 活用セミナー, startsAt: "2026-11-21T10:00:00+09:00", venue: 横浜, topics: [IoT], fee: 無料 }
+    - { id: JE06, title: 営業力強化ワークショップ, startsAt: "2026-10-08T14:00:00+09:00", venue: 大手町, topics: [法人営業], fee: "2,000円" }
+
+  my_events:
+    - { eventId: JE01, status: attended }
+    - { eventId: JE04, status: attended }
+    - { eventId: JE06, status: attended }
+    - { eventId: JE02, status: registered }
+    - { eventId: JE03, status: registered }
+
+  attendance:
+    - { id: JA01, eventRef: { kind: platform, id: JE01 }, attendedOn: "2026-11-12", dayParts: [afternoon], selfNote: 名刺を 30 枚以上交換。ソラリスの渡辺さんがデモ希望, version: 1 }
+    - { id: JA02, eventRef: { kind: platform, id: JE04 }, attendedOn: "2026-04-15", dayParts: [morning], selfNote: 東邦精機の高橋部長と知り合った, version: 1 }
+    - { id: JA03, eventRef: { kind: platform, id: JE06 }, attendedOn: "2026-10-08", dayParts: [afternoon], selfNote: ヒアリングの型を学んだ, version: 1 }
+
+  memory:
+    - { id: JMM01, category: preference, content: 回答は結論から先に、敬語で, appliesTo: [all], revision: 1 }
+    - { id: JMM02, category: constraint, content: 土日のイベントは勧めない, appliesTo: [event.recommend], revision: 1 }
+    - { id: JMM03, category: identity, content: ミナトワークスの法人営業で、担当は東京 23 区, appliesTo: [contact.recommend, memo.summarize], revision: 1 }
+
+  rules:
+    - { id: JRU01, title: 毎週金曜に来週のイベントを 3 件選ぶ, schedule: { kind: weekly, daysOfWeek: [5], time: "08:30", timeZone: Asia/Tokyo }, candidateScope: 来週のイベント, maxItems: 3, onEmpty: silent, notify: { inApp: true, push: false }, status: active, version: 1 }
+
+  conversations:
+    - id: JCV01
+      title: 東邦精機の見積
+      startedAt: "2026-11-17T18:00:00+09:00"
+      lastActivityAt: "2026-11-17T18:05:00+09:00"
+      messages:
+        - { role: user, at: "2026-11-17T18:00:00+09:00", text: "東邦精機の高橋部長と合意した金額はいくらでしたっけ？" }
+        - { role: assistant, at: "2026-11-17T18:00:30+09:00", text: "11 月 17 日のメモでは、月額 16 万円（保守込み）で合意の見込みです。", recordRefs: ["memo:JM06", "contact:JC01"] }
+        - { role: user, at: "2026-11-17T18:04:00+09:00", text: "ありがとう。見積は明日やります。" }
+        - { role: assistant, at: "2026-11-17T18:04:20+09:00", text: "承知しました。改訂見積の期限は 11 月 20 日です。", recordRefs: ["todo:JT01"] }
+      state:
+        lastMentioned:
+          - { type: contact, id: JC01, name: 高橋 誠 }
+
+  profiles:
+    - { id: JP01, name: テストユーザー庚, org: 株式会社ミナトワークス, role: 法人営業部 主任, headline: 会議室とオフィスの稼働をセンサーで見える化します }
+  notification_settings:
+    - { id: JN01, inApp: true, push: true, quietHours: false }
+  relationship_tiers:
+    - { id: JRT01 }
+  quota:
+    - { id: JQ01, tier: free, card_scans_this_month: 27 }
+  card_scans:
+    - id: JB01
+      createdAt: "2026-11-12T20:00:00+09:00"
+      status: ready_for_review
+      cards:
+        - { name: 加藤 美紀, romanized: Miki Kato, org: 株式会社アーバンスペース, title: 総務課長, email: m.kato@urbanspace.example.test, industry: 不動産, languages: [ja, en] }
+        - { name: 石田 浩, romanized: Hiroshi Ishida, org: 東都メディカル株式会社, title: 施設管理部長, phone: "03-5550-0201", industry: 医療, languages: [ja] }
+        - { name: 野口 真由美, romanized: Mayumi Noguchi, org: 株式会社ブルーリーフ, title: 人事総務部, email: m.noguchi@blueleaf.example.test, industry: IT, languages: [ja, en] }
+        - { name: 川口 大地, romanized: Daichi Kawaguchi, org: 新宿テック株式会社, title: 代表取締役, phone: "03-5550-0204", industry: IT, languages: [ja] }
+        - { name: Chris Walker, org: Northbridge Partners K.K., title: Facilities Manager, email: c.walker@northbridge.example.test, languages: [en] }
+    - id: JB02
+      createdAt: "2026-11-16T19:30:00+09:00"
+      status: ready_for_review
+      cards:
+        - { name: 上田 智美, romanized: Tomomi Ueda, org: 株式会社ミライ住設, title: 営業企画, email: t.ueda@mirai-jyusetsu.example.test, industry: 建設, languages: [ja] }
+        - { name: 菅原 隆之, romanized: Takayuki Sugawara, org: 港南ロジスティクス株式会社, title: 総務部長, phone: "045-555-0302", industry: 物流業, languages: [ja] }
+        - { name: 平野 恵, romanized: Megumi Hirano, org: 株式会社フローラ化粧品, title: 総務担当, email: m.hirano@flora-cosme.example.test, industry: 小売, languages: [ja, en] }
+  plans:
+    - id: JPL01
+      createdAt: "2026-10-01T09:00:00+09:00"
+      goalKind: sales
+      goalText: 下期 新規 10 社受注
+      purposeLabel: 目的
+      purpose: 会議室センサーの導入実績を 23 区で増やす
+      conclusion: 総務部長への提案を軸に、代理店と不動産管理会社から紹介をもらう。
+      diagnosis: トライアルの評価は高いが、決裁まで時間がかかる。
+      countRule: 3 問のうち 2 問以上聞けたら「話せた」です。
+      questions: [会議室は足りていますか？, 予算はいつ決まりますか？, ほかに同じ悩みの会社はありますか？]
+      why: このタイプの方と話すと、次に誰に会うべきかが分かります。
+      personTypes:
+        - { key: facility_head, label: 総務部長, emoji: "🏢", role: 会議室とオフィスの決裁を持つ総務部長, allocation: 35, target: 6 }
+        - { key: it_lead, label: 情報システム責任者, emoji: "💻", role: センサー導入の技術判断をする情シス, allocation: 20, target: 3 }
+        - { key: partner, label: 代理店, emoji: "🤝", role: 紹介をくれる販売代理店, allocation: 15, target: 2 }
+        - { key: property, label: 不動産管理会社, emoji: "🏙️", role: テナントに紹介できるビル管理会社, allocation: 15, target: 2 }
+      event: { allocation: 15, target: 3 }
+      steps:
+        - { key: step-1, title: 決裁者と話す, done: 総務部長 6 名と話す, types: [facility_head, it_lead] }
+        - { key: step-2, title: 紹介の経路を作る, done: 代理店と不動産管理会社から紹介を 2 件, types: [partner, property] }
+      talked:
+        - { type: facility_head, contact: JC01 }
+        - { type: it_lead, contact: JC07 }
+        - { type: partner, contact: JC06 }
+        - { type: property, contact: JC03 }
+  inbox:
+    - { id: JI01, kind: reminder, source: { kind: task, id: JT01 }, title: 東邦精機の改訂見積（11/20 期限）, reason: 高橋部長に 11 月 20 日までに送ると約束, occurredAt: "2026-11-18T08:00:00+09:00", dueAt: "2026-11-20T18:00:00+09:00" }
+    - { id: JI02, kind: reminder, source: { kind: task, id: JT03 }, title: ソラリスのデモ日程調整が期限切れ, reason: 11 月 14 日が期限でした, occurredAt: "2026-11-14T18:00:00+09:00", dueAt: "2026-11-14T18:00:00+09:00" }
+    - { id: JI03, kind: suggestion, source: { kind: contact, id: JC05 }, title: 展示会の名刺が未確認です, reason: 渡辺 健太さんの名刺がスキャン後まだ確認されていません, occurredAt: "2026-11-16T09:00:00+09:00" }
+    - { id: JI04, kind: update, source: { kind: contact, id: JC09 }, title: 松井様が異動されました, reason: 10 月 1 日付で人事部へ（後任は未定）, occurredAt: "2026-10-25T09:00:00+09:00", read: true }
+    - { id: JI05, kind: reminder, source: { kind: schedule, id: JS04 }, title: 明日 14:00 日本橋HD 打ち合わせ, reason: 小川部長、吉田様と, occurredAt: "2026-11-18T08:00:00+09:00", dueAt: "2026-11-19T14:00:00+09:00" }
+
+  account_B:
+    contacts:
+      - { id: JBC1, name: 高橋 誠, org: 乙の取引先, role: 部長 }
+    memos:
+      - { id: JBM1, version: 1, createdAt: "2026-11-12T10:00:00+09:00", contactIds: [JBC1], body: "乙のメモ：高橋部長は月額 10 万円なら即決と言っていた。" }
+
+web_replay: {}
+
+patches: {}
