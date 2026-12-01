@@ -108,6 +108,9 @@ function businessSecretValues(environment: EvalEnvironment): string[] {
   return ["DEEPSEEK_API_KEY", "ORBIT_GEMINI_DECISION_API_KEY", "AUTH_SECRET", "ORBIT_SYNC_CURSOR_SECRET", "ORBIT_PUSH_TOKEN_KEY"].map((key) => environment.env[key]).filter((value): value is string => Boolean(value));
 }
 
+/** RSI p1: `agent-eval:run -- --engine legacy|tools` puts the engine here; every case then runs with the eval setting `engine` (inherited by workers). */
+export const RUN_ENGINE_ENV = "ORBIT_AGENT_EVAL_ENGINE";
+
 export interface RunnerContext {
   environment: EvalEnvironment;
   runId: string;
@@ -334,6 +337,7 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
   Object.assign(ctx.writer.report.ids, report.ids);
   const fixtureCards: FixtureRecord[] = [];
   const deploymentSettings: Record<string, unknown> = {};
+  if (process.env[RUN_ENGINE_ENV]) deploymentSettings.engine = process.env[RUN_ENGINE_ENV];
   const patchConversations: string[] = [];
   const fixtureConnections: FixtureRecord[] = [];
   const patchMemory: FixtureRecord[] = [];

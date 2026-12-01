@@ -42,13 +42,23 @@ export interface AreaFile {
   raw: Record<string, any>;
 }
 
+/**
+ * RSI p1 (tools-rsi/HOW-TO-RUN.md): case files kept OUTSIDE the repository (the held-out side of the split) are read
+ * only when a run names their folders — `agent-eval:run -- --cases-dir <dir>` sets this variable (absolute paths,
+ * separated by ":"), and forked workers inherit it. Without it nothing outside `cases/` is read.
+ */
+export const EXTRA_CASES_DIRS_ENV = "ORBIT_AGENT_EVAL_CASES_DIRS";
+
+export function extraCaseDirs(env: Record<string, string | undefined> = process.env): string[] {
+  return (env[EXTRA_CASES_DIRS_ENV] ?? "").split(":").map((dir) => dir.trim()).filter(Boolean).map((dir) => path.resolve(dir));
+}
+
 /** Visible area files; the sealed set is read only when asked for explicitly. */
 export function listAreaFiles(options: { sealed?: boolean; dir?: string } = {}): string[] {
   const dir = options.dir ?? CASES_DIR;
-  const files = fs
-    .readdirSync(dir)
-    .filter((name) => name.endsWith(".yaml"))
-    .map((name) => path.join(dir, name))
+  const extra = options.dir ? [] : extraCaseDirs().filter((folder) => fs.existsSync(folder) && path.resolve(folder) !== path.resolve(dir));
+  const files = [dir, ...extra]
+    .flatMap((folder) => fs.readdirSync(folder).filter((name) => name.endsWith(".yaml")).map((name) => path.join(folder, name)))
     .sort();
   if (!options.sealed) return files;
   const sealedDir = options.dir ? path.join(options.dir, "sealed") : SEALED_DIR;
