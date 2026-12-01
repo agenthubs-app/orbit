@@ -327,6 +327,12 @@ anchors:
     memos:
       - { id: JBM1, version: 1, createdAt: "2026-11-12T10:00:00+09:00", contactIds: [JBC1], body: "乙のメモ：高橋部長は月額 10 万円なら即決と言っていた。" }
 
-web_replay: {}
+web_replay:
+  # RSI p1: answers any search no named replay matches (world.ts withCompanionPages, fallback).
+  empty-search:
+    kind: search
+    match: "*"
+    fallback: true
+    results: []
 
 patches: {}

@@ -126,6 +126,12 @@ export interface ReplayDefinition {
    * itself, so an engine that opens any search result reads a recorded page (an unrecorded fetch still voids the run).
    */
   companion?: boolean;
+  /**
+   * RSI p1 (coordinator 2026-12-02): a search replay marked `fallback: true` comes along with EVERY case of the world, after
+   * the named and companion replays, so a search no named replay matches returns its (empty) results instead of leaving the
+   * machine. Unrecorded fetches still void the run.
+   */
+  fallback?: boolean;
 }
 
 /** The named replays plus the companion page of every result URL of a named search that has no named fetch (see `companion`). */
@@ -143,6 +149,7 @@ export function withCompanionPages(named: readonly (ReplayDefinition & { name: s
       out.push({ ...companion[1], name: companion[0] });
     }
   }
+  for (const [name, replay] of Object.entries(all)) if (replay.kind === "search" && replay.fallback === true && !out.some((item) => item.name === name)) out.push({ ...replay, name });
   return out;
 }
 

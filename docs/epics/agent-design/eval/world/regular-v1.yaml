@@ -402,6 +402,12 @@ web_replay:
     updated: "2026-10-15"
     text: "陶器专用缓冲箱 S 号：每个 180 日元（含税，100 个起订，2026 年 10 月 15 日起）。M 号：每个 240 日元。"
   # RSI p1 (R0 harness problem 1): the recorded page of the other search result (companion: true, see base-v1.yaml).
+  # RSI p1: answers any search no named replay matches (world.ts withCompanionPages, fallback).
+  empty-search:
+    kind: search
+    match: "*"
+    fallback: true
+    results: []
   kasane-cases:
     kind: fetch
     companion: true

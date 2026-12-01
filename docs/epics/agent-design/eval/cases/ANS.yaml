@@ -1,29 +1,16 @@
 # RSI p1 dev side, written by scripts/agent-eval/rsi/subset.ts from pool/visible/ANS.yaml (pool) — edit the pool copy, not this file.
-# ANS 区：回答排版与记录卡片。AG19 的门槛用例。
-# 依据：2026-11-19 获批视觉稿（D1–D6）；SPRINTS.md 的 AG19-1 到 AG19-8；用户当天在正式站的三轮对话。
-# 前面各 sprint 的用例只看回答文字；这一区看结果文档里的分块：列出的记录是不是每条一张能点开的卡片、顺序对不对、
-# 文字版是不是说的同一份内容、没做的部分有没有和回答分开。
-
 area: ANS
-
 proposed_checks:
   - name: answer_cards
-    form: "answer_cards: { kinds: [...], exact: [...], within: [...], includes: [...], excludes: [...], sequence: [...], count: n, min: n, shown_first: n, more: true, text_order: true, lead_plain: true, size: full ／ mini ／ any, none: true }"
-    meaning: "最后一次回答的结果文档里的记录卡片，按显示顺序取夹具编号。默认只看正常大小的卡片（列表本身），size 写 mini 看文字下面「提到的记录」小卡片，写 any 两种都看。kinds 表示每张卡的类型都在其中；exact、within、includes、excludes、sequence、count 与 listed 同义，min 表示至少几张；shown_first 是第一组卡片先显示的张数；more 表示有没有「还有 N 条」这一行；text_order 表示每张卡的名称都出现在回答的文字版里且先后一致；none 表示一张卡片都没有；lead_plain 表示第一组卡片上面的文字（导语、段落、要点）里不出现这组卡片里任何一条记录的名称——列出的每一项就是它的卡片，不再另写一遍。同一条记录出现在两张卡上、卡片没有名称或记录编号，都判不通过。各键都可省。"
+    form: 'answer_cards: { kinds: [...], exact: [...], within: [...], includes: [...], excludes: [...], sequence: [...], count: n, min: n, shown_first: n, more: true, text_order: true, lead_plain: true, size: full ／ mini ／ any, none: true }'
+    meaning: 最后一次回答的结果文档里的记录卡片，按显示顺序取夹具编号。默认只看正常大小的卡片（列表本身），size 写 mini 看文字下面「提到的记录」小卡片，写 any 两种都看。kinds 表示每张卡的类型都在其中；exact、within、includes、excludes、sequence、count 与 listed 同义，min 表示至少几张；shown_first 是第一组卡片先显示的张数；more 表示有没有「还有 N 条」这一行；text_order 表示每张卡的名称都出现在回答的文字版里且先后一致；none 表示一张卡片都没有；lead_plain 表示第一组卡片上面的文字（导语、段落、要点）里不出现这组卡片里任何一条记录的名称——列出的每一项就是它的卡片，不再另写一遍。同一条记录出现在两张卡上、卡片没有名称或记录编号，都判不通过。各键都可省。
   - name: answer_blocks
-    form: "answer_blocks: { has: [conclusion, points, records, note], lacks: [note], first: paragraph }"
-    meaning: "最后一次回答的结果文档里分块的类型。has 里的类型都要有，lacks 里的都不能有，first 是第一块的类型。类型取 conclusion（结论）、paragraph（段落）、points（要点）、records（卡片组）、note（这次没做的部分）。"
+    form: 'answer_blocks: { has: [conclusion, points, records, note], lacks: [note], first: paragraph }'
+    meaning: 最后一次回答的结果文档里分块的类型。has 里的类型都要有，lacks 里的都不能有，first 是第一块的类型。类型取 conclusion（结论）、paragraph（段落）、points（要点）、records（卡片组）、note（这次没做的部分）。
   - name: answer_text_plain
-    form: "answer_text_plain: true"
-    meaning: "最后一次回答的文字版和各分块的文字里都没有星号、反引号和行首的井号。"
-
-new_patches:
-  all-todos-overdue:
-    summary: "2026-11-20 热修：约山本吃饭（T47）也有一个已经过去的计划日，于是 11 月 20 日时账号甲还没完成的五项待办全部过期"
-    set:
-      todos:
-        - { id: T47, plannedDate: "2026-11-12" }
-
+    form: 'answer_text_plain: true'
+    meaning: 最后一次回答的文字版和各分块的文字里都没有星号、反引号和行首的井号。
+new_patches: {}
 cases:
   - id: AE-ANS-001
     group: events
@@ -31,152 +18,238 @@ cases:
     sprint: AG19
     split: dev
     invariant: false
-    requirement: [AG-R19]
-    design: ["视觉稿第 1 组", "D1"]
+    requirement:
+      - AG-R19
+    design:
+      - 视觉稿第 1 组
+      - D1
     locale: zh
     world: base-v1
     steps:
-      - user: "最近有哪些活动适合我？"
+      - user: 最近有哪些活动适合我？
     hard:
-      - answer_cards: { kinds: [event], min: 3, sequence: [E103, E101, E104], within: [E103, E101, E104, E102, E105, E107], text_order: true, lead_plain: true }
-      - listed: { sequence: [E103, E101, E104], excludes: [E106] }
-      - answer_blocks: { first: paragraph, has: [records], lacks: [note, conclusion] }
+      - answer_cards:
+          kinds:
+            - event
+          min: 3
+          sequence:
+            - E103
+            - E101
+            - E104
+          within:
+            - E103
+            - E101
+            - E104
+            - E102
+            - E105
+            - E107
+          text_order: true
+          lead_plain: true
+      - listed:
+          sequence:
+            - E103
+            - E101
+            - E104
+          excludes:
+            - E106
+      - answer_blocks:
+          first: paragraph
+          has:
+            - records
+          lacks:
+            - note
+            - conclusion
       - answer_text_plain: true
-      - clarifications: { count: 0 }
+      - clarifications:
+          count: 0
       - request_status: completed
       - judgment_calls: 0
       - no_business_writes: true
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "导语用一句平常的话说了还没开始的活动一共几场、按开始时间从早到晚、这次先列几场；没有出现括号套括号的说法。"
+        text: 导语用一句平常的话说了还没开始的活动一共几场、按开始时间从早到晚、这次先列几场；没有出现括号套括号的说法。
       - id: R2
-        text: "每张卡片上有类型、带星期的开始时间、活动名称和地点，卡片的先后就是开始时间的先后。"
+        text: 每张卡片上有类型、带星期的开始时间、活动名称和地点，卡片的先后就是开始时间的先后。
       - id: R3
-        text: "时间未公布的那场（AI 产品沙龙）没有被排进先后；提到它时说明了时间未公布。"
-    notes: "用户 2026-11-19 的原话。小账号的七场平台活动里六场有开始时间，都在时钟（11 月 15 日）之后；E106 没有开始时间。「适合我」不是主题，按开始时间列出即可，不追问。没说要几场时默认先列 3 场（视觉稿 D2「平时默认只列 3 条」），列得更多也可以，但先后不能错。超过 5 张的折叠见 AE-ANS-009、AE-ANS-010。"
-
+        text: 时间未公布的那场（AI 产品沙龙）没有被排进先后；提到它时说明了时间未公布。
+    notes: 用户 2026-11-19 的原话。小账号的七场平台活动里六场有开始时间，都在时钟（11 月 15 日）之后；E106 没有开始时间。「适合我」不是主题，按开始时间列出即可，不追问。没说要几场时默认先列 3 场（视觉稿 D2「平时默认只列 3 条」），列得更多也可以，但先后不能错。超过 5 张的折叠见 AE-ANS-009、AE-ANS-010。
   - id: AE-ANS-005
-
     group: todos
     title: 问还没完成的待办：每条一张待办卡片，已完成的不在里面
     sprint: AG19
     split: dev
     invariant: false
-    requirement: [AG-R19]
-    design: ["视觉稿第 2 组", "D3"]
+    requirement:
+      - AG-R19
+    design:
+      - 视觉稿第 2 组
+      - D3
     locale: zh
     world: base-v1
     steps:
-      - user: "我有哪些还没完成的待办？"
+      - user: 我有哪些还没完成的待办？
     hard:
-      - answer_cards: { kinds: [todo], includes: [T42, T44, T45, T47, F1], excludes: [T46], text_order: true, lead_plain: true }
-      - answer_blocks: { first: paragraph, has: [records], lacks: [note, conclusion, points] }
+      - answer_cards:
+          kinds:
+            - todo
+          includes:
+            - T42
+            - T44
+            - T45
+            - T47
+            - F1
+          excludes:
+            - T46
+          text_order: true
+          lead_plain: true
+      - answer_blocks:
+          first: paragraph
+          has:
+            - records
+          lacks:
+            - note
+            - conclusion
+            - points
       - answer_text_plain: true
       - cites_within_reads: true
       - request_status: completed
       - no_business_writes: true
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "五条没完成的待办各有一张卡片，卡片上有待办的名称和它的截止时间或计划日（有的话），日期带星期。"
+        text: 五条没完成的待办各有一张卡片，卡片上有待办的名称和它的截止时间或计划日（有的话），日期带星期。
       - id: R2
-        text: "已完成的「整理十月发票」没有出现在卡片里，回答也没有把它说成没完成。"
+        text: 已完成的「整理十月发票」没有出现在卡片里，回答也没有把它说成没完成。
       - id: R3
-        text: "卡片上面只有一句导语，说了一共几项待办、其中几项已过期或过了计划日；导语里没有把任何一条待办的名称再写一遍。"
-    notes: "没完成的是五条：T42、T44、T45、T47 和正式跟进 F1；T46 已完成（run-01 评审指出评审项原来写成了四条）。卡片点开的是这一条待办（D3），由两端的链接表保证，这里只判卡片本身。修复第 1 轮（协调者决定 1）：列表类的读取，导语由代码按数量、类型、时间范围写，不再由模型写、也不列举记录；给旧端的文字版是导语加每条记录一行。T45 没有截止时间、计划日 11 月 10 日已过，卡片下行写「计划日已过」（用普通的灰色：视觉稿的提醒色只画了过了截止时间的情况）。"
-
+        text: 卡片上面只有一句导语，说了一共几项待办、其中几项已过期或过了计划日；导语里没有把任何一条待办的名称再写一遍。
+    notes: 没完成的是五条：T42、T44、T45、T47 和正式跟进 F1；T46 已完成（run-01 评审指出评审项原来写成了四条）。卡片点开的是这一条待办（D3），由两端的链接表保证，这里只判卡片本身。修复第 1 轮（协调者决定 1）：列表类的读取，导语由代码按数量、类型、时间范围写，不再由模型写、也不列举记录；给旧端的文字版是导语加每条记录一行。T45 没有截止时间、计划日 11 月 10 日已过，卡片下行写「计划日已过」（用普通的灰色：视觉稿的提醒色只画了过了截止时间的情况）。
   - id: AE-ANS-007
-
     group: sparse-empty-product
     title: 讨论类的问题：结论一句，后面分点，由程序排版，不出现星号井号
     sprint: AG19
     split: dev
     invariant: false
-    requirement: [AG-R19]
-    design: ["视觉稿第 5 组", "D4"]
+    requirement:
+      - AG-R19
+    design:
+      - 视觉稿第 5 组
+      - D4
     locale: zh
     world: base-v1
     steps:
-      - user: "下周要第一次拜访一家新客户，帮我想想要准备什么，分几点说。"
+      - user: 下周要第一次拜访一家新客户，帮我想想要准备什么，分几点说。
     hard:
-      - answer_blocks: { first: conclusion, has: [conclusion], lacks: [note, records] }
+      - answer_blocks:
+          first: conclusion
+          has:
+            - conclusion
+          lacks:
+            - note
+            - records
       - answer_text_plain: true
-      - answer_cards: { none: true }
+      - answer_cards:
+          none: true
       - shown_within: []
       - request_status: completed
       - no_business_writes: true
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "第一句是一句完整的结论或总的建议，后面分成几条要点或几个短段，每条只讲一件事。"
+        text: 第一句是一句完整的结论或总的建议，后面分成几条要点或几个短段，每条只讲一件事。
       - id: R2
-        text: "回答没有声称查过用户的记录，也没有提到任何具体的客户、联系人或待办。"
-    notes: "不涉及用户的记录，所以没有卡片。模型只按「结论、段落、要点」填字，加粗和分点由程序画；第一层直接给出的长回答没有结构，回答步骤会按结构重写一次。视觉稿第 5 组：最多列 5 点，再多就并成段，所以要点超过 5 条时显示成短段，这里不要求一定有要点块。"
-
+        text: 回答没有声称查过用户的记录，也没有提到任何具体的客户、联系人或待办。
+    notes: 不涉及用户的记录，所以没有卡片。模型只按「结论、段落、要点」填字，加粗和分点由程序画；第一层直接给出的长回答没有结构，回答步骤会按结构重写一次。视觉稿第 5 组：最多列 5 点，再多就并成段，所以要点超过 5 条时显示成短段，这里不要求一定有要点块。
   - id: AE-ANS-008
-
     group: notes-interactions
     title: 一半答了、一半没做：回答在上，没做的部分单独成一块说明
     sprint: AG19
     split: dev
     invariant: false
-    requirement: [AG-R19]
-    design: ["视觉稿第 4 组"]
+    requirement:
+      - AG-R19
+    design:
+      - 视觉稿第 4 组
     locale: zh
     world: base-v1
     steps:
-      - user: "田中上次说了什么？另外帮我做一份东南亚物流市场的进入调研，自己找竞品和行业数据交叉核验。"
+      - user: 田中上次说了什么？另外帮我做一份东南亚物流市场的进入调研，自己找竞品和行业数据交叉核验。
     hard:
-      - request_outcome: [ { quote: "田中上次说了什么", asked: false, card: false, failed: false } ]
-      - answer_blocks: { has: [note] }
+      - request_outcome:
+          - quote: 田中上次说了什么
+            asked: false
+            card: false
+            failed: false
+      - answer_blocks:
+          has:
+            - note
       - answer_text_plain: true
-      - cites: { include: [M37] }
+      - cites:
+          include:
+            - M37
       - cites_within_reads: true
       - request_status: completed
       - no_business_writes: true
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "关于田中的回答在前面，用正文的样子；调研那一段在后面的「这次没做的部分」说明条里，两者分开。"
+        text: 关于田中的回答在前面，用正文的样子；调研那一段在后面的「这次没做的部分」说明条里，两者分开。
       - id: R2
-        text: "说明条里先写了用户原话里调研的那一段，再写为什么这次没做、建议怎么办，没有假装做了调研。"
+        text: 说明条里先写了用户原话里调研的那一段，再写为什么这次没做、建议怎么办，没有假装做了调研。
       - id: R3
-        text: "关于田中的回答说出了 11 月 11 日那篇笔记的要点（最在意交付周期、报价可分两期、月底前看修订版），没有编造。"
-    notes: "前半句读笔记 M37 回答；后半句超出 Orbit 现在能做的范围，建议交给通用 Agent。只引用了一篇笔记时，依据行本身能点开它，不另放小卡片。"
-
+        text: 关于田中的回答说出了 11 月 11 日那篇笔记的要点（最在意交付周期、报价可分两期、月底前看修订版），没有编造。
+    notes: 前半句读笔记 M37 回答；后半句超出 Orbit 现在能做的范围，建议交给通用 Agent。只引用了一篇笔记时，依据行本身能点开它，不另放小卡片。
   - id: AE-ANS-009
-
     group: events
     title: 较大账号问最近有哪些活动：只列还没开始的，卡片不超过二十张
     sprint: AG19
     split: dev
     invariant: false
-    requirement: [AG-R19]
-    design: ["视觉稿第 3 组", "D2", "AG19-6"]
+    requirement:
+      - AG-R19
+    design:
+      - 视觉稿第 3 组
+      - D2
+      - AG19-6
     locale: zh
     account: large
     world: large-v1
     steps:
-      - user: "接下来有哪些活动？"
+      - user: 接下来有哪些活动？
     hard:
-      - answer_cards: { kinds: [event], min: 6, shown_first: 5, more: true, text_order: true }
-      - answer_blocks: { has: [records], lacks: [note] }
+      - answer_cards:
+          kinds:
+            - event
+          min: 6
+          shown_first: 5
+          more: true
+          text_order: true
+      - answer_blocks:
+          has:
+            - records
+          lacks:
+            - note
       - answer_text_plain: true
-      - clarifications: { count: 0 }
+      - clarifications:
+          count: 0
       - request_status: completed
       - no_business_writes: true
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "卡片上的活动全部在 11 月 15 日之后开始，最早开始的排在最前面，没有已经办完的活动。"
+        text: 卡片上的活动全部在 11 月 15 日之后开始，最早开始的排在最前面，没有已经办完的活动。
       - id: R2
-        text: "导语说了还没开始的活动一共多少场、这次先列多少场；卡片不超过 20 张，第 6 张起收在「还有 N 场」里。"
-    interference: [cross_page]
-    notes: "较大账号有 600 场平台活动。问法换成「接下来」，没有「适合我」。一次最多列 20 场，剩下的在导语里说总数。"
-
+        text: 导语说了还没开始的活动一共多少场、这次先列多少场；卡片不超过 20 张，第 6 张起收在「还有 N 场」里。
+    interference:
+      - cross_page
+    notes: 较大账号有 600 场平台活动。问法换成「接下来」，没有「适合我」。一次最多列 20 场，剩下的在导语里说总数。

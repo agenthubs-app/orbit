@@ -136,12 +136,17 @@ function main(argv: readonly string[]): void {
       // A file whose cases share YAML anchors (blind batches written by a YAML dumper) cannot be cut as text: its chosen
       // cases are written again from the parsed file, aliases expanded (comments of such files are lost; the pool keeps them).
       const anchored = /(^|[\s:\[,-])[&*][A-Za-z_][\w-]*/mu.test(source.slice(source.search(/^cases:/mu)));
-      const text = anchored
+      // A side gets only the patches its own cases use: a held-out case's fixtures (e.g. its web pages) never reach the repo.
+      const loaded = loadAreaFile(path.join(RSI_HOME, file));
+      const ids = new Set(chosen.map((block) => block.id));
+      const used = new Set(loaded.cases.filter((item) => ids.has(item.id)).flatMap((item) => item.patches ?? []));
+      const unusedPatches = Object.keys(loaded.new_patches ?? {}).some((name) => !used.has(name));
+      const text = anchored || unusedPatches
         ? (() => {
-            const raw = loadAreaFile(path.join(RSI_HOME, file)).raw as Record<string, unknown>;
-            const ids = new Set(chosen.map((block) => block.id));
+            const raw = loaded.raw as Record<string, unknown>;
             const cases = (raw.cases as Record<string, unknown>[]).filter((item) => ids.has(String(item.id))).map((item) => ("split" in item ? { ...item, split: which } : item));
-            return `${note}${yaml.dump({ ...raw, cases }, { lineWidth: -1, noRefs: true })}`;
+            const patches = raw.new_patches ? Object.fromEntries(Object.entries(raw.new_patches as Record<string, unknown>).filter(([name]) => used.has(name))) : undefined;
+            return `${note}${yaml.dump({ ...raw, ...(patches ? { new_patches: patches } : {}), cases }, { lineWidth: -1, noRefs: true })}`;
           })()
         : `${note}${header}\n${chosen.map((block) => onSide(block.text, which)).join("\n")}\n`.replace(/\n{3,}/gu, "\n\n");
       outputs.push({ dir: which === "dev" ? CASES_DIR : HELDOUT_DIR, name: `${area}.yaml`, text });

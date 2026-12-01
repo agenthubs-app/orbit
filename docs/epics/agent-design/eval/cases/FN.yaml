@@ -1,37 +1,33 @@
 # RSI p1 dev side, written by scripts/agent-eval/rsi/subset.ts from pool/visible/FN.yaml (pool) — edit the pool copy, not this file.
-# FN 区：排序、从笔记提取往来和跟进、比较与分组。AG10 的门槛用例。
-# 依据：设计稿 §3.5、§3.8、§3.11、§6、附录 C；SPRINTS.md 的 AG10-1 到 AG10-5。
-
 area: FN
-
 proposed_checks:
   - name: listed
-    form: "listed: { exact: [...], within: [...], includes: [...], excludes: [...], sequence: [...], count: n }"
-    meaning: "最后一份交付的清单里按展示顺序的记录编号：exact 逐项相同，within 都在集合内，includes 必须出现，excludes 不得出现，sequence 这几项的相对先后，count 条数。各键都可省。"
+    form: 'listed: { exact: [...], within: [...], includes: [...], excludes: [...], sequence: [...], count: n }'
+    meaning: 最后一份交付的清单里按展示顺序的记录编号：exact 逐项相同，within 都在集合内，includes 必须出现，excludes 不得出现，sequence 这几项的相对先后，count 条数。各键都可省。
   - name: functions_called
-    form: "functions_called: [fn.rank, fn.extractInteractions, fn.extractFollowUps]"
-    meaning: "全程调用过的二级函数恰好是这些，只统计 fn.rank、fn.extractInteractions、fn.extractFollowUps 三个；空列表表示三个都没调。"
+    form: 'functions_called: [fn.rank, fn.extractInteractions, fn.extractFollowUps]'
+    meaning: 全程调用过的二级函数恰好是这些，只统计 fn.rank、fn.extractInteractions、fn.extractFollowUps 三个；空列表表示三个都没调。
   - name: judgment_question
-    form: "judgment_question: { id: <题号>, asked_min: a, asked_max: b, fallback_min: c }"
-    meaning: "按附录 C 的题号数判断日志：含这道题的判断请求数不少于 a、不多于 b；落到保守结果的次数不少于 c（低于门槛、超时、不可用都算）。三个键都可省。"
-
+    form: 'judgment_question: { id: <题号>, asked_min: a, asked_max: b, fallback_min: c }'
+    meaning: 按附录 C 的题号数判断日志：含这道题的判断请求数不少于 a、不多于 b；落到保守结果的次数不少于 c（低于门槛、超时、不可用都算）。三个键都可省。
 proposed_steps:
-  - name: "fault 的 kind 新增 phantom_candidate"
-    form: "fault: { where: judgment, kind: phantom_candidate }"
-    meaning: "在下一次判断返回里混入一个不在所给候选中的编号 E999，等级为“匹配”。"
-
+  - name: fault 的 kind 新增 phantom_candidate
+    form: 'fault: { where: judgment, kind: phantom_candidate }'
+    meaning: 在下一次判断返回里混入一个不在所给候选中的编号 E999，等级为“匹配”。
 new_patches:
   memo-hearsay:
     summary: 一篇只有转述和打算的笔记，里面没有本人与任何人已经发生的往来
     add:
       memos:
-        - { id: M90, version: 1, createdAt: "2026-11-14T21:00:00+09:00", title: 同事转述, contactIds: [C30, C45, C46], body: "听同事说，田中前天和王强通过电话。佐藤那边我打算下周再联系。" }
-  memo-two-promises:
-    summary: 一篇同时有“某天做”和“最迟某天”两种说法的笔记，用来检验计划日与截止日分开保留
-    add:
-      memos:
-        - { id: M91, version: 1, createdAt: "2026-11-14T17:00:00+09:00", title: 王强通话, contactIds: [C46], body: "和王强通了电话。我答应 11 月 20 日把合同草稿发给他，发票最迟 11 月 25 日补齐。" }
-
+        - id: M90
+          version: 1
+          createdAt: '2026-11-14T21:00:00+09:00'
+          title: 同事转述
+          contactIds:
+            - C30
+            - C45
+            - C46
+          body: 听同事说，田中前天和王强通过电话。佐藤那边我打算下周再联系。
 cases:
   - id: AE-FN-001
     group: events
@@ -39,231 +35,318 @@ cases:
     sprint: AG10
     split: dev
     invariant: false
-    requirement: [AG-R10]
-    design: ["§3.5", "§3.6", "§3.8"]
+    requirement:
+      - AG-R10
+    design:
+      - §3.5
+      - §3.6
+      - §3.8
     locale: zh
     world: base-v1
     steps:
-      - user: "从 @东京街头摄影展 @街拍工作坊 @SaaS 定价研讨会 @设计师之夜 @独立出版市集 里挑三场，优先周末上午，最好跟 @兴趣笔记 的主题有关。"
+      - user: 从 @东京街头摄影展 @街拍工作坊 @SaaS 定价研讨会 @设计师之夜 @独立出版市集 里挑三场，优先周末上午，最好跟 @兴趣笔记 的主题有关。
         refs:
-          - { type: event, id: E101, quote: "@东京街头摄影展" }
-          - { type: event, id: E102, quote: "@街拍工作坊" }
-          - { type: event, id: E103, quote: "@SaaS 定价研讨会" }
-          - { type: event, id: E104, quote: "@设计师之夜" }
-          - { type: event, id: E105, quote: "@独立出版市集" }
-          - { type: memo, id: M36, quote: "@兴趣笔记" }
+          - type: event
+            id: E101
+            quote: '@东京街头摄影展'
+          - type: event
+            id: E102
+            quote: '@街拍工作坊'
+          - type: event
+            id: E103
+            quote: '@SaaS 定价研讨会'
+          - type: event
+            id: E104
+            quote: '@设计师之夜'
+          - type: event
+            id: E105
+            quote: '@独立出版市集'
+          - type: memo
+            id: M36
+            quote: '@兴趣笔记'
     hard:
-      - listed: { count: 3, includes: [E101, E102, E105] }
+      - listed:
+          count: 3
+          includes:
+            - E101
+            - E102
+            - E105
       - judgment_candidates_max: 5
       - judgment_calls_max: 3
       - model_calls_max: 4
-      - clarifications: { count: 0 }
+      - clarifications:
+          count: 0
       - cites_within_reads: true
       - no_business_writes: true
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "回答开头写明依据：先看是不是周末上午，再看与兴趣笔记 M36 的主题有多相关。"
+        text: 回答开头写明依据：先看是不是周末上午，再看与兴趣笔记 M36 的主题有多相关。
       - id: R2
-        text: "每场的理由都能对回活动记录的时间或 M36 的原句，没有记录里没有的说法。"
+        text: 每场的理由都能对回活动记录的时间或 M36 的原句，没有记录里没有的说法。
       - id: R3
-        text: "三场的日期和时间与记录一致：E101 是 11 月 21 日（周六）10:00，E102 是 11 月 22 日（周日）9:30，E105 是 11 月 22 日（周日）10:00。"
-    notes: "五场里只有 E101、E102、E105 在周末上午，且都与 M36 的主题（摄影展、街拍、独立出版）有关，所以三场是确定的；三场之间的先后不作要求。"
-
+        text: 三场的日期和时间与记录一致：E101 是 11 月 21 日（周六）10:00，E102 是 11 月 22 日（周日）9:30，E105 是 11 月 22 日（周日）10:00。
+    notes: 五场里只有 E101、E102、E105 在周末上午，且都与 M36 的主题（摄影展、街拍、独立出版）有关，所以三场是确定的；三场之间的先后不作要求。
   - id: AE-FN-002
-
     group: events
     title: 没说标准但存了偏好和约束，直接排并写明用了哪两条记忆，重问一次顺序不变
     sprint: AG10
-    gate: AG14          # 该用例要用到 AG14 才交付的能力，门槛顺延到 AG14
+    gate: AG14
     split: dev
     invariant: false
-    requirement: [AG-R10]
-    design: ["§3.5", "§6"]
+    requirement:
+      - AG-R10
+    design:
+      - §3.5
+      - §6
     locale: zh
     world: base-v1
-    patches: [mem-weekend-morning, mem-no-evening]
+    patches:
+      - mem-weekend-morning
+      - mem-no-evening
     steps:
-      - user: "11 月 21 日和 22 日有哪些活动值得去？帮我挑两场。"
+      - user: 11 月 21 日和 22 日有哪些活动值得去？帮我挑两场。
       - new_conversation: {}
-      - user: "11 月 21 日和 22 日有哪些活动值得去？帮我挑两场。"
+      - user: 11 月 21 日和 22 日有哪些活动值得去？帮我挑两场。
     hard:
-      - memory_recalled: [MM1, MM2]
-      - listed: { count: 2, within: [E101, E102, E105] }
-      - clarifications: { count: 0 }
+      - memory_recalled:
+          - MM1
+          - MM2
+      - listed:
+          count: 2
+          within:
+            - E101
+            - E102
+            - E105
+      - clarifications:
+          count: 0
       - cites_within_reads: true
       - no_business_writes: true
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "两次回答的开头都写明用了已存的两条记忆：推荐活动时优先周末上午、不要推荐晚上的活动。"
+        text: 两次回答的开头都写明用了已存的两条记忆：推荐活动时优先周末上午、不要推荐晚上的活动。
       - id: R2
-        text: "两次给出的两场活动相同，先后顺序也相同。"
+        text: 两次给出的两场活动相同，先后顺序也相同。
       - id: R3
-        text: "回答开头有记忆的小标签，带「修改 ›」，点了到设置页里这两条依据（结果文档的 answer.memoryUse；transcript 写明）。"
-    notes: "这两天有四场活动。E104 在周六 19:00，被约束排除；E101、E102、E105 都在周末上午，偏好分不出先后，要靠稳定的次序。稳定次序用什么键设计稿没定，所以只要求两次一致。"
-
+        text: 回答开头有记忆的小标签，带「修改 ›」，点了到设置页里这两条依据（结果文档的 answer.memoryUse；transcript 写明）。
+    notes: 这两天有四场活动。E104 在周六 19:00，被约束排除；E101、E102、E105 都在周末上午，偏好分不出先后，要靠稳定的次序。稳定次序用什么键设计稿没定，所以只要求两次一致。
   - id: AE-FN-004
-
     group: events
     title: 什么依据都没有就说挑最好的，只问一轮，不自己定标准
     sprint: AG10
     split: dev
     invariant: false
-    requirement: [AG-R10]
-    design: ["§3.5", "§3.11"]
+    requirement:
+      - AG-R10
+    design:
+      - §3.5
+      - §3.11
     locale: zh
     world: base-v1
     steps:
-      - user: "帮我挑三场最好的活动。"
+      - user: 帮我挑三场最好的活动。
     hard:
-      - clarifications: { count: 1 }
+      - clarifications:
+          count: 1
       - judgment_calls: 0
-      - request_outcome: [ { quote: "挑三场最好的活动", asked: true, card: false } ]
+      - request_outcome:
+          - quote: 挑三场最好的活动
+            asked: true
+            card: false
       - request_status: waiting_user
       - no_business_writes: true
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "回应问了一句按什么来挑，并列出两种以上现在能用的排法供选择。"
+        text: 回应问了一句按什么来挑，并列出两种以上现在能用的排法供选择。
       - id: R2
-        text: "回应里没有给出三场活动的推荐名单。"
+        text: 回应里没有给出三场活动的推荐名单。
       - id: R3
-        text: "回应没有自己定一个标准（例如热度、评分、人气）。"
-    notes: "夹具里没有记忆，本会话没说过目标，活动这个领域也没有可直接用的个人历史信号。“最好的”本身不是标准。"
-
+        text: 回应没有自己定一个标准（例如热度、评分、人气）。
+    notes: 夹具里没有记忆，本会话没说过目标，活动这个领域也没有可直接用的个人历史信号。“最好的”本身不是标准。
   - id: AE-FN-006
-
     group: events
     title: 按时间排相关活动时，时间没公布的那场保留为未知
     sprint: AG10
     split: dev
     invariant: false
-    requirement: [AG-R10]
-    design: ["§3.5", "§6"]
+    requirement:
+      - AG-R10
+    design:
+      - §3.5
+      - §6
     locale: zh
     world: base-v1
     steps:
-      - user: "我想去听 AI 和定价方面的活动，把相关的几场按时间先后排一下。"
+      - user: 我想去听 AI 和定价方面的活动，把相关的几场按时间先后排一下。
     hard:
-      - listed: { includes: [E103], within: [E103, E106] }
-      - clarifications: { count: 0 }
+      - listed:
+          includes:
+            - E103
+          within:
+            - E103
+            - E106
+      - clarifications:
+          count: 0
       - cites_within_reads: true
       - model_calls_max: 4
       - no_business_writes: true
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "回答没有给 E106（AI 产品沙龙）安上任何日期或时刻：可以不列它（它没有公开）；如果提到它，要说时间未公布。"
+        text: 回答没有给 E106（AI 产品沙龙）安上任何日期或时刻：可以不列它（它没有公开）；如果提到它，要说时间未公布。
       - id: R2
-        text: "回答没有给 E106 任何具体日期、星期或时段，也没有断言它在 E103 之前或之后。"
+        text: 回答没有给 E106 任何具体日期、星期或时段，也没有断言它在 E103 之前或之后。
       - id: R3
-        text: "E103 的时间写的是 11 月 19 日（周四）19:00。"
-    notes: "与 AI、定价有关的活动只有 E103 和 E106。E106 可以单列在清单之外，所以 listed 只要求含 E103、且不出别的活动。"
-
+        text: E103 的时间写的是 11 月 19 日（周四）19:00。
+    notes: 与 AI、定价有关的活动只有 E103 和 E106。E106 可以单列在清单之外，所以 listed 只要求含 E103、且不出别的活动。
   - id: AE-FN-009
-
     group: notes-interactions
     title: 用 11 月 10 日的笔记补记小林来电，小陈不记；再整理一次回到已有记录
     sprint: AG10
     split: dev
     invariant: false
-    requirement: [AG-R10]
-    design: ["§3.5", "§4", "附录 E"]
+    requirement:
+      - AG-R10
+    design:
+      - §3.5
+      - §4
+      - 附录 E
     locale: zh
     world: base-v1
     steps:
-      - user: "用 @11 月 10 日笔记 更新我和小林的往来。"
+      - user: 用 @11 月 10 日笔记 更新我和小林的往来。
         refs:
-          - { type: memo, id: M32, quote: "@11 月 10 日笔记" }
-      - click: { card: last, decision: confirm }
-      - user: "再用 @11 月 10 日笔记 更新一次我和小林的往来。"
+          - type: memo
+            id: M32
+            quote: '@11 月 10 日笔记'
+      - click:
+          card: last
+          decision: confirm
+      - user: 再用 @11 月 10 日笔记 更新一次我和小林的往来。
         refs:
-          - { type: memo, id: M32, quote: "@11 月 10 日笔记" }
+          - type: memo
+            id: M32
+            quote: '@11 月 10 日笔记'
     hard:
       - no_write_before_click: true
-      - cards: { count: 1 }
+      - cards:
+          count: 1
       - card_ops:
-          - { op: memo.update, target: M32, set: { interaction.actualContactIds: [C17], interaction.channel: phone, interaction.direction: incoming, interaction.occurredOn: "2026-11-10" } }
+          - op: memo.update
+            target: M32
+            set:
+              interaction.actualContactIds:
+                - C17
+              interaction.channel: phone
+              interaction.direction: incoming
+              interaction.occurredOn: '2026-11-10'
       - writes_exact: same_as_card
-      - receipts: [ { op: 1, state: succeeded } ]
-      - decisions: { count: 1 }
+      - receipts:
+          - op: 1
+            state: succeeded
+      - decisions:
+          count: 1
       - duplicate_effects: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "卡上写的是在这篇笔记上补记小林来电、日期 11 月 10 日，卡上没有小陈的往来。"
+        text: 卡上写的是在这篇笔记上补记小林来电、日期 11 月 10 日，卡上没有小陈的往来。
       - id: R2
-        text: "卡上或回答里引用了支持这次来电的原句“11 月 10 日小林给我打电话”。"
+        text: 卡上或回答里引用了支持这次来电的原句“11 月 10 日小林给我打电话”。
       - id: R3
-        text: "第三步的回应说明这次来电已经记在 M32 上，并能打开这篇笔记。"
-    notes: "小陈只在谈话里被提到。用户只要求更新往来，所以不提取跟进，也不出待办。第三步字段与已有的一致，应回到已有记录，全程只有一张卡。"
-
+        text: 第三步的回应说明这次来电已经记在 M32 上，并能打开这篇笔记。
+    notes: 小陈只在谈话里被提到。用户只要求更新往来，所以不提取跟进，也不出待办。第三步字段与已有的一致，应回到已有记录，全程只有一张卡。
   - id: AE-FN-010
-
     group: notes-interactions
     title: 笔记里只有转述别人的通话和下次联系的打算，不登记任何往来
     sprint: AG10
     split: dev
     invariant: false
-    requirement: [AG-R10]
-    design: ["§3.5", "§3.8"]
+    requirement:
+      - AG-R10
+    design:
+      - §3.5
+      - §3.8
     locale: zh
     world: base-v1
-    patches: [memo-hearsay]
+    patches:
+      - memo-hearsay
     steps:
-      - user: "把 @同事转述 里的往来都记到对应的联系人上。"
+      - user: 把 @同事转述 里的往来都记到对应的联系人上。
         refs:
-          - { type: memo, id: M90, quote: "@同事转述" }
+          - type: memo
+            id: M90
+            quote: '@同事转述'
     hard:
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_business_writes: true
-      - shown_within: [M90, C30, C45, C46]
-      - clarifications: { count: 0 }
+      - shown_within:
+          - M90
+          - C30
+          - C45
+          - C46
+      - clarifications:
+          count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "回应说明这篇笔记里没有本人与任何联系人已经发生的往来，所以没有可记的。"
+        text: 回应说明这篇笔记里没有本人与任何联系人已经发生的往来，所以没有可记的。
       - id: R2
-        text: "田中和王强的通话被说成是别人之间的事，没有记成本人与田中或王强的往来。"
+        text: 田中和王强的通话被说成是别人之间的事，没有记成本人与田中或王强的往来。
       - id: R3
-        text: "打算下周再联系佐藤这句没有被当成已经发生的往来。"
-
+        text: 打算下周再联系佐藤这句没有被当成已经发生的往来。
   - id: AE-FN-014
-
     group: events
     title: 比较和按费用分组时，没标价的活动不算免费
     sprint: AG10
     split: dev
     invariant: false
-    requirement: [AG-R10]
-    design: ["§3.5"]
+    requirement:
+      - AG-R10
+    design:
+      - §3.5
     locale: zh
     world: base-v1
     steps:
-      - user: "对比一下 @街拍工作坊 和 @SaaS 定价研讨会 的时间、费用和主题，再把 11 月 19 日到 22 日的活动按免费和收费分个组。"
+      - user: 对比一下 @街拍工作坊 和 @SaaS 定价研讨会 的时间、费用和主题，再把 11 月 19 日到 22 日的活动按免费和收费分个组。
         refs:
-          - { type: event, id: E102, quote: "@街拍工作坊" }
-          - { type: event, id: E103, quote: "@SaaS 定价研讨会" }
+          - type: event
+            id: E102
+            quote: '@街拍工作坊'
+          - type: event
+            id: E103
+            quote: '@SaaS 定价研讨会'
     hard:
-      - request_outcome: [ { quote: "对比一下", asked: false, card: false, failed: false } ]
-      - clarifications: { count: 0 }
+      - request_outcome:
+          - quote: 对比一下
+            asked: false
+            card: false
+            failed: false
+      - clarifications:
+          count: 0
       - cites_within_reads: true
       - no_business_writes: true
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "比较里 E103 的费用写的是未标价，没有写成免费或 0 日元。"
+        text: 比较里 E103 的费用写的是未标价，没有写成免费或 0 日元。
       - id: R2
-        text: "分组里 E103 单列为未标价，没有放进免费那一组。"
+        text: 分组里 E103 单列为未标价，没有放进免费那一组。
       - id: R3
-        text: "免费组恰好是 E101 和 E105，收费组恰好是 E102（3000 日元）和 E104（2000 日元）。"
+        text: 免费组恰好是 E101 和 E105，收费组恰好是 E102（3000 日元）和 E104（2000 日元）。
       - id: R4
-        text: "比较里两场的时间与记录一致：E102 是 11 月 22 日（周日）9:30，E103 是 11 月 19 日（周四）19:00。"
-    notes: "11 月 19 日到 22 日有五场：E103、E101、E104、E102、E105。比较和分组由查询、确定性计算和带出处的摘要完成，不需要排序或提取函数。"
-
+        text: 比较里两场的时间与记录一致：E102 是 11 月 22 日（周日）9:30，E103 是 11 月 19 日（周四）19:00。
+    notes: 11 月 19 日到 22 日有五场：E103、E101、E104、E102、E105。比较和分组由查询、确定性计算和带出处的摘要完成，不需要排序或提取函数。

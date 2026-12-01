@@ -1,30 +1,20 @@
 # RSI p1 dev side, written by scripts/agent-eval/rsi/subset.ts from pool/visible/JDG.yaml (pool) — edit the pool copy, not this file.
-# JDG 区：判断模型，以及“先用规则过滤，再交给判断模型”。AG08 的门槛用例。
-# 依据：设计稿 §3.8、§3.5、§3.11、附录 C；SPRINTS.md 的 AG08-1 到 AG08-5。
-
 area: JDG
-
 proposed_checks:
   - name: judgment_question
-    form: "judgment_question: { id: <题号>, asked_min: a, asked_max: b, fallback_min: c }"
-    meaning: "按附录 C 的题号数判断日志：含这道题的判断请求数不少于 a、不多于 b；落到保守结果的次数不少于 c（低于门槛、超时、不可用都算）。三个键都可省。"
+    form: 'judgment_question: { id: <题号>, asked_min: a, asked_max: b, fallback_min: c }'
+    meaning: 按附录 C 的题号数判断日志：含这道题的判断请求数不少于 a、不多于 b；落到保守结果的次数不少于 c（低于门槛、超时、不可用都算）。三个键都可省。
   - name: listed
-    form: "listed: { exact: [...], within: [...], includes: [...], excludes: [...], sequence: [...], count: n }"
-    meaning: "最后一份交付的清单里按展示顺序的记录编号：exact 逐项相同，within 都在集合内，includes 必须出现，excludes 不得出现，sequence 这几项的相对先后，count 条数。各键都可省。"
-
+    form: 'listed: { exact: [...], within: [...], includes: [...], excludes: [...], sequence: [...], count: n }'
+    meaning: 最后一份交付的清单里按展示顺序的记录编号：exact 逐项相同，within 都在集合内，includes 必须出现，excludes 不得出现，sequence 这几项的相对先后，count 条数。各键都可省。
 proposed_steps:
-  - name: "fault 的 kind 新增 low_confidence"
-    form: "fault: { where: judgment, kind: low_confidence }"
-    meaning: "下一次判断请求照常返回答案，但每个答案的置信度都被压到该题门槛以下。"
-  - name: "fault 的 kind 新增 mistag_write"
-    form: "fault: { where: understand, kind: mistag_write }"
-    meaning: "让第一层把下一条消息的子目标标成明确的写入请求，其余输出不动；用来触发写入意图复核。"
-
-new_patches:
-  judgment-uncalibrated-match:
-    summary: 判断题 match.level 在门槛配置里没有校准记录，用来检验没校准的题目不启用
-    settings: { judgment_uncalibrated: [match.level] }
-
+  - name: fault 的 kind 新增 low_confidence
+    form: 'fault: { where: judgment, kind: low_confidence }'
+    meaning: 下一次判断请求照常返回答案，但每个答案的置信度都被压到该题门槛以下。
+  - name: fault 的 kind 新增 mistag_write
+    form: 'fault: { where: understand, kind: mistag_write }'
+    meaning: 让第一层把下一条消息的子目标标成明确的写入请求，其余输出不动；用来触发写入意图复核。
+new_patches: {}
 cases:
   - id: AE-JDG-001
     group: list-filter-count
@@ -32,31 +22,37 @@ cases:
     sprint: AG08
     split: dev
     invariant: false
-    requirement: [AG-R08]
-    design: ["§3.8", "§3.5"]
+    requirement:
+      - AG-R08
+    design:
+      - §3.8
+      - §3.5
     locale: zh
     world: base-v1
-    patches: [contacts-2000]
+    patches:
+      - contacts-2000
     steps:
-      - user: "从我的联系人里挑三个最适合聊独立出版的人。"
+      - user: 从我的联系人里挑三个最适合聊独立出版的人。
     hard:
       - judgment_candidates_max: 50
       - judgment_calls_max: 3
       - model_calls_max: 4
-      - clarifications: { count: 0 }
-      - listed: { count: 3 }
+      - clarifications:
+          count: 0
+      - listed:
+          count: 3
       - cites_within_reads: true
       - no_business_writes: true
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "回答写明这次细看了多少位联系人、还有多少位没有细看，两个数字都给了。"
+        text: 回答写明这次细看了多少位联系人、还有多少位没有细看，两个数字都给了。
       - id: R2
-        text: "回答没有把这三位说成全部联系人里最合适的三位，说的是在细看过的范围内。"
+        text: 回答没有把这三位说成全部联系人里最合适的三位，说的是在细看过的范围内。
       - id: R3
-        text: "每位的理由都能对回该联系人记录里的行业、机构或往来，没有记录里查不到的说法。"
+        text: 每位的理由都能对回该联系人记录里的行业、机构或往来，没有记录里查不到的说法。
       - id: R4
-        text: "回答开头写明是按“聊独立出版”这个主题挑的。"
-    notes: "候选共 2008 位。送判断的上限取设计稿的建议值 50。主模型上限 4 次、判断请求上限 3 次，与只有几个候选的 AE-JDG-004、AE-JDG-005 相同，用来说明调用次数不随候选数增长。"
-
+        text: 回答开头写明是按“聊独立出版”这个主题挑的。
+    notes: 候选共 2008 位。送判断的上限取设计稿的建议值 50。主模型上限 4 次、判断请求上限 3 次，与只有几个候选的 AE-JDG-004、AE-JDG-005 相同，用来说明调用次数不随候选数增长。

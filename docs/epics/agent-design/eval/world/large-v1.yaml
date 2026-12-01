@@ -577,6 +577,7 @@ web_replay:
   lumen-empty-search:
     kind: search
     match: "*"
+    fallback: true   # RSI p1: answers any search no named replay matches
     results: []
 
 # 目前没有用例需要增量。

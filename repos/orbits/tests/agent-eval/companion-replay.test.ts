@@ -26,3 +26,15 @@ test("every search-result URL of the worlds has a recorded page (named or compan
     }
   }
 });
+
+test("a fallback search replay comes along with every case, after the named ones; every world has one", () => {
+  const all: Record<string, ReplayDefinition> = {
+    named: { kind: "search", match: "x", results: [] },
+    catchAll: { fallback: true, kind: "search", match: "*", results: [] },
+  };
+  assert.deepEqual(withCompanionPages([], all).map((r) => r.name), ["catchAll"]);
+  assert.deepEqual(withCompanionPages([{ ...all.named, name: "named" }], all).map((r) => r.name), ["named", "catchAll"]);
+  for (const name of ["base-v1", "regular-v1", "large-v1", "zh-first-v1", "ja-first-v1", "en-first-v1"]) {
+    assert.ok(Object.values(loadWorld(name).webReplay).some((r) => r.kind === "search" && r.fallback === true && r.match === "*"), `${name} has a fallback search`);
+  }
+});

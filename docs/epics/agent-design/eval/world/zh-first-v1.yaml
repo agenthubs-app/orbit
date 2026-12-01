@@ -327,6 +327,12 @@ anchors:
       - { id: ZBM1, version: 1, createdAt: "2026-11-12T10:00:00+08:00", contactIds: [ZBC1], body: "乙的笔记：周敏说合同金额是 30 万。" }
 
 web_replay:
+  # RSI p1: answers any search no named replay matches (world.ts withCompanionPages, fallback).
+  empty-search:
+    kind: search
+    match: "*"
+    fallback: true
+    results: []
   jiguang-search:
     kind: search
     match: "极光工联"

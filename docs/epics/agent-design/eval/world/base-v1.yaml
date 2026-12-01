@@ -288,4 +288,5 @@ web_replay:
   empty-search:
     kind: search
     match: "*"
+    fallback: true   # RSI p1: answers any search no named replay matches (world.ts withCompanionPages)
     results: []

@@ -327,6 +327,12 @@ anchors:
       - { id: NBM1, version: 1, createdAt: "2026-11-12T10:00:00+08:00", contactIds: [NBC1], body: "B's note: Maya said the bridge is $5M." }
 
 web_replay:
+  # RSI p1: answers any search no named replay matches (world.ts withCompanionPages, fallback).
+  empty-search:
+    kind: search
+    match: "*"
+    fallback: true
+    results: []
   asml-search:
     kind: search
     match: "ASML"

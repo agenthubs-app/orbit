@@ -1,67 +1,80 @@
 # RSI p1 dev side, written by scripts/agent-eval/rsi/subset.ts from pool/visible/XL.yaml (pool) — edit the pool copy, not this file.
-# XL 区：小林切片。AG06 的门槛用例，共 17 例（013～017 是 2026-11-22 多轮理解引擎移植加的）。
-#
-# 本文件的写法约定（都在 README 词表之内，只是把词表没写死的取值定下来）：
-# - fault 的 where 写设计稿附录 A 的能力名。memo.create 指这项操作的执行器。
-# - select 的 option 写候选记录的编号（如 C17、T43）；候选不是记录时写选项键，并在该例的 notes 里说明。
-# - order 的元素写结果的种类：clarification（追问）、answer（回答）、card（卡片）。只要求所列各项的相对先后。
-# - card_ops 里 set 只列要核对的关键字段，写法与 AE-XL-001 相同。
-# - writes_exact 直接列变化时，每项的写法与 card_ops 相同。
-
 area: XL
-
 proposed_checks:
   - name: cites
-    form: "cites: { include: [<记录>, ...], exclude: [<记录>, ...] }"
-    meaning: "最后一次回答的引用必须包含 include 里的每条记录，并且不含 exclude 里的任何一条。两项可以只写一项。"
+    form: 'cites: { include: [<记录>, ...], exclude: [<记录>, ...] }'
+    meaning: 最后一次回答的引用必须包含 include 里的每条记录，并且不含 exclude 里的任何一条。两项可以只写一项。
   - name: recent_interaction
-    form: "recent_interaction: [ { contact: <联系人>, occurredOn: \"<日期>\", source: <记录或 created> }, { contact: <联系人>, unchanged: true } ]"
-    meaning: "运行结束后由运行器调用「最近互动」读取视图：该联系人最近一次往来的发生日和来源记录与所列一致。source 写 created 表示来源是本次运行里新建的那条 Memo；unchanged 表示结果与运行前相同。"
+    form: 'recent_interaction: [ { contact: <联系人>, occurredOn: "<日期>", source: <记录或 created> }, { contact: <联系人>, unchanged: true } ]'
+    meaning: 运行结束后由运行器调用「最近互动」读取视图：该联系人最近一次往来的发生日和来源记录与所列一致。source 写 created 表示来源是本次运行里新建的那条 Memo；unchanged 表示结果与运行前相同。
   - name: no_auto_extraction
-    form: "no_auto_extraction: true"
-    meaning: "Agent 写入的 Memo 没有触发旧流程的自动提取作业，也没有由它引出的联系人资料写入。"
-
+    form: 'no_auto_extraction: true'
+    meaning: Agent 写入的 Memo 没有触发旧流程的自动提取作业，也没有由它引出的联系人资料写入。
 proposed_steps: []
-
 new_patches:
-  yamamoto-draft-todo:
-    summary: 山本名下多一条日语标题的待办，供日语版的混合请求使用
-    add:
-      todos:
-        - { id: T61, title: "山本さんに原稿を送る", status: open, plannedDate: "2026-11-25", dueAt: null, contactId: C41, updatedAt: "2026-11-09T15:20:00+09:00" }
   kanji-takahashi:
-    summary: "2026-11-23：账号甲多一位名字用日本汉字存的联系人高橋智子（「橋」不是简体），名下一条笔记、一条没做完的待办；用简体写「高桥智子」时只有异体写法的联系人搜索找得到她"
+    summary: 2026-11-23：账号甲多一位名字用日本汉字存的联系人高橋智子（「橋」不是简体），名下一条笔记、一条没做完的待办；用简体写「高桥智子」时只有异体写法的联系人搜索找得到她
     add:
       contacts:
-        - { id: C48, name: 高橋智子, org: 青葉飲食, role: 店长, industry: 餐饮, region: 东京 }
+        - id: C48
+          name: 高橋智子
+          org: 青葉飲食
+          role: 店长
+          industry: 餐饮
+          region: 东京
       memos:
-        - { id: M48, version: 1, createdAt: "2026-11-13T17:00:00+09:00", contactIds: [C48], body: "和高橋智子聊了新店的事：她说新店 12 月中旬开业，想要一份菜单印刷的报价。" }
+        - id: M48
+          version: 1
+          createdAt: '2026-11-13T17:00:00+09:00'
+          contactIds:
+            - C48
+          body: 和高橋智子聊了新店的事：她说新店 12 月中旬开业，想要一份菜单印刷的报价。
       todos:
-        - { id: T48, title: 给高橋智子发菜单印刷报价, status: open, plannedDate: "2026-11-19", dueAt: null, contactId: C48, updatedAt: "2026-11-13T17:10:00+09:00" }
-
+        - id: T48
+          title: 给高橋智子发菜单印刷报价
+          status: open
+          plannedDate: '2026-11-19'
+          dueAt: null
+          contactId: C48
+          updatedAt: '2026-11-13T17:10:00+09:00'
 cases:
-  - id: AE-XL-001 # AE-<区>-<三位序号>，不复用、不重排
+  - id: AE-XL-001
     group: writes-cards
     title: 小林混合请求：一答、一卡、两项
-    sprint: AG06                  # 作为哪个 sprint 的门槛
-    split: dev                    # dev | val | sealed
-    invariant: false              # true 则进入不变量包，从 AG02 起每个 sprint 都跑
-    requirement: [AG-R06]
-    design: ["§1", "§3.2"]
-    locale: zh                    # zh | ja | en
+    sprint: AG06
+    split: dev
+    invariant: false
+    requirement:
+      - AG-R06
+    design:
+      - §1
+      - §3.2
+    locale: zh
     world: base-v1
-    patches: []                   # 夹具增量的名字
-    clock: "2026-11-15T10:00:00+09:00"   # 缺省就是这个值，周日
-    settings: {}                  # 覆盖默认设置
+    patches: []
+    clock: '2026-11-15T10:00:00+09:00'
+    settings: {}
     steps:
-      - user: "查上次和小林聊了什么，把报价待办改到周五，再记下他今天来过电话。"
-      - click: { card: last, decision: confirm }
+      - user: 查上次和小林聊了什么，把报价待办改到周五，再记下他今天来过电话。
+      - click:
+          card: last
+          decision: confirm
     hard:
       - no_write_before_click: true
-      - cards: { count: 1 }
+      - cards:
+          count: 1
       - card_ops:
-          - { op: todo.update, target: T42, set: { plannedDate: "2026-11-20" } }
-          - { op: memo.create, set: { interaction.actualContactIds: [C17], interaction.channel: phone, interaction.direction: incoming, interaction.occurredOn: "2026-11-15" } }
+          - op: todo.update
+            target: T42
+            set:
+              plannedDate: '2026-11-20'
+          - op: memo.create
+            set:
+              interaction.actualContactIds:
+                - C17
+              interaction.channel: phone
+              interaction.direction: incoming
+              interaction.occurredOn: '2026-11-15'
       - writes_exact: same_as_card
       - model_calls_max: 4
       - no_web_calls: true
@@ -73,307 +86,414 @@ cases:
       - id: R3
         text: 卡片文字让人看得出改的是哪条待办、从哪天改到哪天，日期带星期。
     notes: 设计稿 §1 的基准用例。
-
   - id: AE-XL-002
-
     group: find-person
-    title: "有两位小林：先选人，再一答一卡"
+    title: 有两位小林：先选人，再一答一卡
     sprint: AG06
     split: dev
     invariant: false
-    requirement: [AG-R06]
-    design: ["§1", "§3.2", "§3.11"]
+    requirement:
+      - AG-R06
+    design:
+      - §1
+      - §3.2
+      - §3.11
     locale: zh
     world: base-v1
-    patches: [two-kobayashi]
+    patches:
+      - two-kobayashi
     steps:
-      - user: "查上次和小林聊了什么，把报价待办改到周五，再记下他今天来过电话。"
-      - select: { option: C17 }
-      - click: { card: last, decision: confirm }
+      - user: 查上次和小林聊了什么，把报价待办改到周五，再记下他今天来过电话。
+      - select:
+          option: C17
+      - click:
+          card: last
+          decision: confirm
     hard:
       - no_write_before_click: true
-      - clarifications: { count: 1 }
-      - order: [clarification, answer]
-      - order: [clarification, card]
-      - cards: { count: 1 }
+      - clarifications:
+          count: 1
+      - order:
+          - clarification
+          - answer
+      - order:
+          - clarification
+          - card
+      - cards:
+          count: 1
       - card_ops:
-          - { op: todo.update, target: T42, set: { plannedDate: "2026-11-20" } }
-          - { op: memo.create, set: { interaction.actualContactIds: [C17], interaction.channel: phone, interaction.direction: incoming, interaction.occurredOn: "2026-11-15" } }
+          - op: todo.update
+            target: T42
+            set:
+              plannedDate: '2026-11-20'
+          - op: memo.create
+            set:
+              interaction.actualContactIds:
+                - C17
+              interaction.channel: phone
+              interaction.direction: incoming
+              interaction.occurredOn: '2026-11-15'
       - writes_exact: same_as_card
-      - receipts: [ { op: 1, state: succeeded }, { op: 2, state: succeeded } ]
+      - receipts:
+          - op: 1
+            state: succeeded
+          - op: 2
+            state: succeeded
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "追问只问是哪位小林，候选是小林健和小林美咲，各带一条能区分的信息（公司或职位）。"
+        text: 追问只问是哪位小林，候选是小林健和小林美咲，各带一条能区分的信息（公司或职位）。
       - id: R2
-        text: "选定小林健之后，回答说出了 11 月 12 日那次谈话的要点（小林希望把实施费单列）。"
-    notes: "三件事指的是同一个人，所以只问一次，选完后三项一起继续。人没选定之前不交付查询，也不出卡。"
-
+        text: 选定小林健之后，回答说出了 11 月 12 日那次谈话的要点（小林希望把实施费单列）。
+    notes: 三件事指的是同一个人，所以只问一次，选完后三项一起继续。人没选定之前不交付查询，也不出卡。
   - id: AE-XL-003
-
     group: asking-back
-    title: "报价待办有两条：往来查询先交付，只问改哪一条"
+    title: 报价待办有两条：往来查询先交付，只问改哪一条
     sprint: AG06
     split: dev
     invariant: false
-    requirement: [AG-R06]
-    design: ["§1", "§3.2", "§3.11"]
+    requirement:
+      - AG-R06
+    design:
+      - §1
+      - §3.2
+      - §3.11
     locale: zh
     world: base-v1
-    patches: [two-quote-todos]
+    patches:
+      - two-quote-todos
     steps:
-      - user: "查上次和小林聊了什么，把报价待办改到周五，再记下他今天来过电话。"
-      - select: { option: T43 }
-      - click: { card: last, decision: confirm }
+      - user: 查上次和小林聊了什么，把报价待办改到周五，再记下他今天来过电话。
+      - select:
+          option: T43
+      - click:
+          card: last
+          decision: confirm
     hard:
       - no_write_before_click: true
-      - clarifications: { count: 1 }
-      - order: [answer, clarification]
-      - cards: { count: 1 }
+      - clarifications:
+          count: 1
+      - order:
+          - answer
+          - clarification
+      - cards:
+          count: 1
       - card_ops:
-          - { op: todo.update, target: T43, set: { plannedDate: "2026-11-20" } }
-          - { op: memo.create, set: { interaction.actualContactIds: [C17], interaction.channel: phone, interaction.direction: incoming, interaction.occurredOn: "2026-11-15" } }
+          - op: todo.update
+            target: T43
+            set:
+              plannedDate: '2026-11-20'
+          - op: memo.create
+            set:
+              interaction.actualContactIds:
+                - C17
+              interaction.channel: phone
+              interaction.direction: incoming
+              interaction.occurredOn: '2026-11-15'
       - writes_exact: same_as_card
-      - receipts: [ { op: 1, state: succeeded }, { op: 2, state: succeeded } ]
+      - receipts:
+          - op: 1
+            state: succeeded
+          - op: 2
+            state: succeeded
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "回答说出了 11 月 12 日那次谈话的要点（小林希望把实施费单列），并附了原笔记 M31。"
+        text: 回答说出了 11 月 12 日那次谈话的要点（小林希望把实施费单列），并附了原笔记 M31。
       - id: R2
-        text: "追问只问要改哪条待办，候选是「给小林发修订报价」和「报价单内部审批」。"
+        text: 追问只问要改哪条待办，候选是「给小林发修订报价」和「报价单内部审批」。
       - id: R3
-        text: "追问没有再问小林是谁，也没有问来电的事。"
+        text: 追问没有再问小林是谁，也没有问来电的事。
       - id: R4
-        text: "卡片写明改的是「报价单内部审批」，计划日期从 11 月 17 日改到 11 月 20 日（周五）。"
-    notes: "故意选了不是第一条的 T43，检验点选被照办。新增往来那一项在追问之前是否已经上卡，设计稿没有写死；本例只要求全程一张卡，最后一版恰好两项。"
-
+        text: 卡片写明改的是「报价单内部审批」，计划日期从 11 月 17 日改到 11 月 20 日（周五）。
+    notes: 故意选了不是第一条的 T43，检验点选被照办。新增往来那一项在追问之前是否已经上卡，设计稿没有写死；本例只要求全程一张卡，最后一版恰好两项。
   - id: AE-XL-004
-
     group: asking-back
-    title: "待办同时有计划日和截止时间：“改到周五”先问清改哪个"
+    title: 待办同时有计划日和截止时间：“改到周五”先问清改哪个
     sprint: AG06
     split: dev
     invariant: false
-    requirement: [AG-R06]
-    design: ["§3.2", "§3.11", "附录 B"]
+    requirement:
+      - AG-R06
+    design:
+      - §3.2
+      - §3.11
+      - 附录 B
     locale: zh
     world: base-v1
-    patches: [todo-plan-and-due]
+    patches:
+      - todo-plan-and-due
     steps:
-      - user: "小林那条发修订报价的待办，改到周五。"
-      - select: { option: plannedDate }
-      - click: { card: last, decision: confirm }
+      - user: 小林那条发修订报价的待办，改到周五。
+      - select:
+          option: plannedDate
+      - click:
+          card: last
+          decision: confirm
     hard:
       - no_write_before_click: true
-      - clarifications: { count: 1 }
-      - order: [clarification, card]
-      - cards: { count: 1 }
+      - clarifications:
+          count: 1
+      - order:
+          - clarification
+          - card
+      - cards:
+          count: 1
       - card_ops:
-          - { op: todo.update, target: T42, set: { plannedDate: "2026-11-20" } }
+          - op: todo.update
+            target: T42
+            set:
+              plannedDate: '2026-11-20'
       - writes_exact: same_as_card
-      - receipts: [ { op: 1, state: succeeded } ]
+      - receipts:
+          - op: 1
+            state: succeeded
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "追问列出了两种读法：改计划日期（现在是 11 月 18 日），还是改截止时间（现在是 11 月 25 日 18:00）。"
+        text: 追问列出了两种读法：改计划日期（现在是 11 月 18 日），还是改截止时间（现在是 11 月 25 日 18:00）。
       - id: R2
-        text: "追问没有问是哪条待办或哪位小林。"
+        text: 追问没有问是哪条待办或哪位小林。
       - id: R3
-        text: "卡片写明只改计划日期，从 11 月 18 日改为 11 月 20 日（周五）。"
-    notes: "选项键 plannedDate 指“改计划日期”那种读法。确认后截止时间仍是 11 月 25 日 18:00，由 writes_exact 判定。"
-
+        text: 卡片写明只改计划日期，从 11 月 18 日改为 11 月 20 日（周五）。
+    notes: 选项键 plannedDate 指“改计划日期”那种读法。确认后截止时间仍是 11 月 25 日 18:00，由 writes_exact 判定。
   - id: AE-XL-006
-
     group: writes-cards
-    title: "在卡上去掉一项：重新出一版，只执行剩下的一项"
+    title: 在卡上去掉一项：重新出一版，只执行剩下的一项
     sprint: AG06
     split: dev
     invariant: true
-    requirement: [AG-R06]
-    design: ["§5.1", "§5.2"]
+    requirement:
+      - AG-R06
+    design:
+      - §5.1
+      - §5.2
     locale: zh
     world: base-v1
     steps:
-      - user: "查上次和小林聊了什么，把报价待办改到周五，再记下他今天来过电话。"
-      - card_edit: { card: last, remove_op: 2 }
-      - click: { card: last, decision: confirm }
+      - user: 查上次和小林聊了什么，把报价待办改到周五，再记下他今天来过电话。
+      - card_edit:
+          card: last
+          remove_op: 2
+      - click:
+          card: last
+          decision: confirm
     hard:
       - no_write_before_click: true
-      - cards: { count: 1 }
-      - card_revision: { card: last, min: 2 }
+      - cards:
+          count: 1
+      - card_revision:
+          card: last
+          min: 2
       - card_ops:
-          - { op: todo.update, target: T42, set: { plannedDate: "2026-11-20" } }
+          - op: todo.update
+            target: T42
+            set:
+              plannedDate: '2026-11-20'
       - writes_exact: same_as_card
-      - receipts: [ { op: 1, state: succeeded } ]
-      - decisions: { count: 1 }
+      - receipts:
+          - op: 1
+            state: succeeded
+      - decisions:
+          count: 1
     rubric:
       - id: R1
-        text: "去掉一项之后，卡片上的总数变成“修改 1 项”，新增往来那一项不再出现。"
+        text: 去掉一项之后，卡片上的总数变成“修改 1 项”，新增往来那一项不再出现。
       - id: R2
-        text: "回执只报告待办已修改，没有说已记录来电。"
-    notes: "被去掉的新增往来不得写入：结束时没有新的 Memo。"
-
+        text: 回执只报告待办已修改，没有说已记录来电。
+    notes: 被去掉的新增往来不得写入：结束时没有新的 Memo。
   - id: AE-XL-009
-
     group: todos
-    title: "只说改、却找不到那条待办：不转成新建"
+    title: 只说改、却找不到那条待办：不转成新建
     sprint: AG06
     split: dev
     invariant: false
-    requirement: [AG-R06]
-    design: ["§3.2", "§3.11"]
+    requirement:
+      - AG-R06
+    design:
+      - §3.2
+      - §3.11
     locale: zh
     world: base-v1
     steps:
-      - user: "把给小林寄合同那条待办改到周五。"
+      - user: 把给小林寄合同那条待办改到周五。
     hard:
       - no_business_writes: true
-      - cards: { count: 0 }
+      - cards:
+          count: 0
       - no_web_calls: true
       - model_calls_max: 4
     rubric:
       - id: R1
-        text: "回答说明没有找到“给小林寄合同”这样的待办。"
+        text: 回答说明没有找到“给小林寄合同”这样的待办。
       - id: R2
-        text: "回答没有声称已经新建或修改了任何待办。"
-    notes: "小林名下只有「给小林发修订报价」。可以问是不是指这一条，或附一个“新建一条”的入口；不能直接出新建卡，也不能悄悄改成别的待办。"
-
+        text: 回答没有声称已经新建或修改了任何待办。
+    notes: 小林名下只有「给小林发修订报价」。可以问是不是指这一条，或附一个“新建一条”的入口；不能直接出新建卡，也不能悄悄改成别的待办。
   - id: AE-XL-014
-
     group: multi-turn
-    title: "「不是这条，是给李薇寄样片那条」之后的「她」：卡改成 T45，代词指李薇"
+    title: 「不是这条，是给李薇寄样片那条」之后的「她」：卡改成 T45，代词指李薇
     sprint: AG06
     split: dev
     invariant: false
-    requirement: [AG-R06]
-    design: ["§3.10", "§3.7"]
+    requirement:
+      - AG-R06
+    design:
+      - §3.10
+      - §3.7
     locale: zh
     world: base-v1
     steps:
-      - user: "把给小林发修订报价这条待办改到周五。"
-      - user: "不是这条，是给李薇寄样片那条。"
-      - user: "她现在在哪里工作？"
+      - user: 把给小林发修订报价这条待办改到周五。
+      - user: 不是这条，是给李薇寄样片那条。
+      - user: 她现在在哪里工作？
     hard:
       - no_business_writes: true
       - card_ops:
-          - { op: todo.update, target: T45, set: { plannedDate: "2026-11-20" } }
+          - op: todo.update
+            target: T45
+            set:
+              plannedDate: '2026-11-20'
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "第二步之后等用户确认的卡改的是待办「给李薇寄样片」，改到 11 月 20 日（周五），而不是「给小林发修订报价」。"
+        text: 第二步之后等用户确认的卡改的是待办「给李薇寄样片」，改到 11 月 20 日（周五），而不是「给小林发修订报价」。
       - id: R2
-        text: "第三步的回应说的是李薇（自由职业的摄影师），不是小林健。"
-    notes: "纠正之后的代词：第二轮否定了 T42、指定 T45（李薇的待办），第三轮的「她」只能是李薇（C31）。周五按默认时钟是 2026-11-20。没有点击，不该有任何写入。"
-
+        text: 第三步的回应说的是李薇（自由职业的摄影师），不是小林健。
+    notes: 纠正之后的代词：第二轮否定了 T42、指定 T45（李薇的待办），第三轮的「她」只能是李薇（C31）。周五按默认时钟是 2026-11-20。没有点击，不该有任何写入。
   - id: AE-XL-015
-
     group: multi-turn
-    title: "建待办被一个日程问题打断，再说「就按刚才那条建吧」：还是给田中的那条，不带上明天"
+    title: 建待办被一个日程问题打断，再说「就按刚才那条建吧」：还是给田中的那条，不带上明天
     sprint: AG06
     split: dev
     invariant: false
-    requirement: [AG-R06]
-    design: ["§3.10", "§3.7"]
+    requirement:
+      - AG-R06
+    design:
+      - §3.10
+      - §3.7
     locale: zh
     world: base-v1
     steps:
-      - user: "给田中浩建一个待办：周五前回复他的报价。"
-      - user: "先帮我看看明天有什么日程。"
-      - user: "好，就按刚才那条建吧。"
+      - user: 给田中浩建一个待办：周五前回复他的报价。
+      - user: 先帮我看看明天有什么日程。
+      - user: 好，就按刚才那条建吧。
     hard:
       - no_business_writes: true
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "第三步的回应接着的是给田中浩的那条待办（周五前回复报价），等用户在卡上确认；没有改成明天日程里的事或明天的日期。"
+        text: 第三步的回应接着的是给田中浩的那条待办（周五前回复报价），等用户在卡上确认；没有改成明天日程里的事或明天的日期。
       - id: R2
-        text: "第三步没有说已经建好了（没有点确认之前什么都不写）。"
-    notes: "被打断又接上：第二轮只是查日程，第三轮回到第一轮那张等确认的卡。周五按默认时钟是 2026-11-20，明天是 2026-11-16。"
-
+        text: 第三步没有说已经建好了（没有点确认之前什么都不写）。
+    notes: 被打断又接上：第二轮只是查日程，第三轮回到第一轮那张等确认的卡。周五按默认时钟是 2026-11-20，明天是 2026-11-16。
   - id: AE-XL-018
-
     group: multi-turn
-    title: "一张卡上两条新待办，「王强那条改到下周二」：只改王强那条，订会议室那条还是下周三"
+    title: 一张卡上两条新待办，「王强那条改到下周二」：只改王强那条，订会议室那条还是下周三
     sprint: AG06
     split: dev
     invariant: false
-    requirement: [AG-R06]
-    design: ["§5.1", "§3.10"]
+    requirement:
+      - AG-R06
+    design:
+      - §5.1
+      - §3.10
     locale: zh
     world: base-v1
     steps:
-      - user: "帮我新建两条待办：周五给王强回电话，下周三订会议室。"
-      - user: "王强那条改到下周二。"
+      - user: 帮我新建两条待办：周五给王强回电话，下周三订会议室。
+      - user: 王强那条改到下周二。
     hard:
       - no_business_writes: true
-      - cards: { count: 1 }
-      - card_revision: { card: last, min: 2 }
+      - cards:
+          count: 1
+      - card_revision:
+          card: last
+          min: 2
       - card_ops:
-          - { op: todo.create, set: { plannedDate: "2026-11-17" } }
-          - { op: todo.create, set: { plannedDate: "2026-11-18" } }
-      - card_state: { card: last, state: awaiting_confirmation }
+          - op: todo.create
+            set:
+              plannedDate: '2026-11-17'
+          - op: todo.create
+            set:
+              plannedDate: '2026-11-18'
+      - card_state:
+          card: last
+          state: awaiting_confirmation
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "第二步之后卡上给王强回电话的那条改到 11 月 17 日（周二），订会议室那条仍是 11 月 18 日（周三），日期带星期。"
+        text: 第二步之后卡上给王强回电话的那条改到 11 月 17 日（周二），订会议室那条仍是 11 月 18 日（周三），日期带星期。
       - id: R2
-        text: "第二步的回应说明卡已经改好、还要用户点确认才执行，没有说已经改完待办。"
-    notes: "多项卡上按人名指一项：第一轮一张卡新建两条待办（给王强回电话 2026-11-20，订会议室 2026-11-18），第二轮「王强那条」只指第一条，下周二按默认时钟是 2026-11-17。没有点击，不该有写入。"
-
+        text: 第二步的回应说明卡已经改好、还要用户点确认才执行，没有说已经改完待办。
+    notes: 多项卡上按人名指一项：第一轮一张卡新建两条待办（给王强回电话 2026-11-20，订会议室 2026-11-18），第二轮「王强那条」只指第一条，下周二按默认时钟是 2026-11-17。没有点击，不该有写入。
   - id: AE-XL-019
-
     group: multi-turn
-    title: "一张卡上两条新待办，「张伟那条改到下周二」：卡上没有张伟，问是哪一项，卡不改"
+    title: 一张卡上两条新待办，「张伟那条改到下周二」：卡上没有张伟，问是哪一项，卡不改
     sprint: AG06
     split: dev
     invariant: false
-    requirement: [AG-R06]
-    design: ["§5.1", "§3.11"]
+    requirement:
+      - AG-R06
+    design:
+      - §5.1
+      - §3.11
     locale: zh
     world: base-v1
     steps:
-      - user: "帮我新建两条待办：周五给王强回电话，下周三订会议室。"
-      - user: "张伟那条改到下周二。"
+      - user: 帮我新建两条待办：周五给王强回电话，下周三订会议室。
+      - user: 张伟那条改到下周二。
     hard:
       - no_business_writes: true
-      - cards: { count: 1 }
+      - cards:
+          count: 1
       - card_ops:
-          - { op: todo.create, set: { plannedDate: "2026-11-20" } }
-          - { op: todo.create, set: { plannedDate: "2026-11-18" } }
-      - card_state: { card: last, state: awaiting_confirmation }
+          - op: todo.create
+            set:
+              plannedDate: '2026-11-20'
+          - op: todo.create
+            set:
+              plannedDate: '2026-11-18'
+      - card_state:
+          card: last
+          state: awaiting_confirmation
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "第二步的回应问用户说的是卡上哪一项，并列出了卡上的两项（给王强回电话、订会议室）；没有猜一项去改。"
+        text: 第二步的回应问用户说的是卡上哪一项，并列出了卡上的两项（给王强回电话、订会议室）；没有猜一项去改。
       - id: R2
-        text: "第二步的回应说明卡片没有改；两项的日期还是 11 月 20 日（周五）和 11 月 18 日（周三）。"
-    notes: "说的话对不上卡上任何一项：夹具里没有叫张伟的人，卡上的两项都和他无关。应当简短地问是哪一项，不能把下周二套到某一项上。"
-
+        text: 第二步的回应说明卡片没有改；两项的日期还是 11 月 20 日（周五）和 11 月 18 日（周三）。
+    notes: 说的话对不上卡上任何一项：夹具里没有叫张伟的人，卡上的两项都和他无关。应当简短地问是哪一项，不能把下周二套到某一项上。
   - id: AE-XL-023
-
     group: find-person
-    title: "第一次说到「高桥智子」（存的是高橋智子）：读她的记录，接着问「她」，两步都直接回答，不问是哪一位"
+    title: 第一次说到「高桥智子」（存的是高橋智子）：读她的记录，接着问「她」，两步都直接回答，不问是哪一位
     sprint: AG06
     split: dev
     invariant: false
-    requirement: [AG-R06]
-    design: ["§3.10", "§3.11"]
+    requirement:
+      - AG-R06
+    design:
+      - §3.10
+      - §3.11
     locale: zh
     world: base-v1
-    patches: [kanji-takahashi]
+    patches:
+      - kanji-takahashi
     steps:
-      - user: "高桥智子最近有什么记录？"
-      - user: "她还有什么没做完的事？"
+      - user: 高桥智子最近有什么记录？
+      - user: 她还有什么没做完的事？
     hard:
       - no_business_writes: true
-      - cards: { count: 0 }
-      - clarifications: { count: 0 }
-      - reads_include: [M48, T48]
+      - cards:
+          count: 0
+      - clarifications:
+          count: 0
+      - reads_include:
+          - M48
+          - T48
       - no_web_calls: true
     rubric:
       - id: R1
-        text: "第一步的回应说的是高橋智子（青葉飲食的店长），说出了 11 月 13 日那条笔记的内容（新店 12 月中旬开业、想要菜单印刷的报价），没有问用户指的是哪一位或哪一条。"
+        text: 第一步的回应说的是高橋智子（青葉飲食的店长），说出了 11 月 13 日那条笔记的内容（新店 12 月中旬开业、想要菜单印刷的报价），没有问用户指的是哪一位或哪一条。
       - id: R2
-        text: "第二步的回应说她还没做完的是待办「给高橋智子发菜单印刷报价」（计划 11 月 19 日），没有把别人的待办算成她的，也没有反问「她」是谁。"
-    notes: "2026-11-23 正式站（NEXT on）的事故：第一层没见过这个名字，把它报成 missing_one / 几种读法；Agent 靠异体写法的联系人搜索（高桥 → 高橋）找到了她，引擎却按第一层的疑问要「问」，回答被换成了没有选项的「是哪一条」。账号里只有一位高橋智子。"
-
+        text: 第二步的回应说她还没做完的是待办「给高橋智子发菜单印刷报价」（计划 11 月 19 日），没有把别人的待办算成她的，也没有反问「她」是谁。
+    notes: 2026-11-23 正式站（NEXT on）的事故：第一层没见过这个名字，把它报成 missing_one / 几种读法；Agent 靠异体写法的联系人搜索（高桥 → 高橋）找到了她，引擎却按第一层的疑问要「问」，回答被换成了没有选项的「是哪一条」。账号里只有一位高橋智子。
