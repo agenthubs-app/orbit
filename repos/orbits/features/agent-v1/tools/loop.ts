@@ -216,7 +216,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     if (last && modelCalls > 0) messages.push({ content: "(Budget reached: answer now with the reply function from what you have read; say plainly what you did not read.)", role: "user" });
     modelCalls += 1;
     const result = await callToolModel({ deadline, fetchImplementation: deps.fetchImplementation, messages, requestId: input.requestId, toolChoice: "auto", tools: last ? [REPLY] : ALL_TOOLS });
-    if (!result.ok) {
+    if (result.ok === false) {
       failure = result.reason;
       emitTrace({ error: result.message, reason: result.reason, type: "tools.model_failed" });
       failures += 1;

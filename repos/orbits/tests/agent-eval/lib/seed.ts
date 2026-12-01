@@ -670,7 +670,7 @@ export function createWorldWriter(world: string, clock: string) {
       ...(data.headline ? { headline: String(data.headline) } : {}),
       mutationId: `agent-eval:${world}:${record.id}`,
     }, { actorId });
-    if (!result.success) throw new Error(`profile not saved: ${JSON.stringify(result.error).slice(0, 200)}`);
+    if (!result.success) throw new Error(`profile not saved: ${JSON.stringify(result).slice(0, 200)}`);
     report.ids[record.id] = actorId;
     count(report, record.account, "profiles");
   }

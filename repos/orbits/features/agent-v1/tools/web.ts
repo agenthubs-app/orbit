@@ -36,7 +36,7 @@ export async function webSearch(turn: ToolTurn, args: Args): Promise<Record<stri
   const query = str(args.query);
   if (!query) throw new ToolArgumentError("query is required");
   const open = await opened(turn);
-  if (!open.ok) return { reason: open.reason, sent: false };
+  if (open.ok === false) return { reason: open.reason, sent: false };
   const words = query.split(/\s+/u).filter(Boolean);
   const tokens: QueryToken[] = words.map((word) => ({ origin: turn.input.message.includes(word) ? "message" : isVocabularyWord(word) ? "vocabulary" : ("model" as never), text: word }));
   const candidate: QueryCandidate = { builtBy: "code", needsConfirmation: false, partId: PART, text: words.join(" "), tokens };
@@ -63,7 +63,7 @@ export async function webFetch(turn: ToolTurn, args: Args): Promise<Record<strin
   const url = str(args.url);
   if (!url) throw new ToolArgumentError("url is required");
   const open = await opened(turn);
-  if (!open.ok) return { reason: open.reason, sent: false };
+  if (open.ok === false) return { reason: open.reason, sent: false };
   const searchUrls = turn.webRequest!.ledger().calls.flatMap((call) => (call.results ?? []).map((item) => item.url));
   const gate = fetchGate(url, { ...gateContext(turn, new Set()), messageUrls: urlsIn(turn.input.message), searchUrls });
   if (gate.verdict !== "send") return { reason: gate.verdict === "block" ? "only a URL the user wrote or a search of this turn returned can be opened" : gate.verdict === "budget" ? "the fetch budget of this turn is used up" : "web is off", sent: false };

@@ -350,7 +350,7 @@ export function cardHistoryOf(runtime: AgentRuntimeService, now: () => string): 
       if (!action) continue;
       const run = await runtime.getRun(action.runId).catch(() => null);
       const preview = agentCardPreview(action, run, now());
-      const receipts = new Map((run?.receipts ?? []).map((receipt) => [receipt.operationId, receipt]));
+      const receipts = new Map<string, { resultRef?: string }>((run?.receipts ?? []).map((receipt: { operationId: string; resultRef?: string }) => [receipt.operationId, receipt]));
       out.push({
         operations: preview.operations.map((op) => ({ capability: op.capability, status: op.status, text: op.text, ...(op.target ? { target: op.target } : {}), ...(receipts.get(op.operationId)?.resultRef ? { resultRef: receipts.get(op.operationId)!.resultRef! } : {}) })),
         requestId,

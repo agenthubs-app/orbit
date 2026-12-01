@@ -135,7 +135,7 @@ export async function proposeNote(turn: ToolTurn, args: Args): Promise<Record<st
       interactionSet = { actualContactIds: met.map((person) => person.id), channel, direction, occurredOn: day, precision: "day" };
     }
     const contactIds = [...new Set(people.map((person) => person.id))].sort();
-    push(turn, { capability: "memo.create", set: { body, contactIds, ...(interactionSet ? { interaction: interactionSet } : {}), names: Object.fromEntries(people.map((person) => [person.id, person.name])), title } } as CardOperationIntent, `new note "${title}"`);
+    push(turn, { capability: "memo.create", set: { body, contactIds, ...(interactionSet ? { interaction: interactionSet } : {}), names: Object.fromEntries(people.map((person) => [person.id, person.name])), title } } as unknown as CardOperationIntent, `new note "${title}"`);
   }
   return done(turn, ops.length);
 }
