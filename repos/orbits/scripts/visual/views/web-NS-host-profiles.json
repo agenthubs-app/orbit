@@ -1,0 +1,57 @@
+{
+  "_note": "H2: host create #5–7 / organizer profile #38; paid reads guarded by page.route in external gate preload.",
+  "defaults": {
+    "app-origin": "http://localhost:3046",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    "attribution": "scripts/visual/attribution-NS-host-profiles.json"
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/host/profiles/**",
+    "repos/orbits/shared/mock/ns-design/host-profiles.ts"
+  ],
+  "views": [
+    {
+      "id": "W-NS-H2-profiles-38WL",
+      "app": "/app/events/center/profiles",
+      "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+      "board-index": 38,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H2-profiles-38WD",
+      "app": "/app/events/center/profiles",
+      "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+      "board-index": 38,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-H2-profiles-38ML",
+      "app": "/app/events/center/profiles",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 152,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H2-profiles-38MD",
+      "app": "/app/events/center/profiles",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 153,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    }
+  ]
+}

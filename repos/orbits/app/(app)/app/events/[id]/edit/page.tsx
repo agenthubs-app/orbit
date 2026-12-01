@@ -8,6 +8,9 @@ import { auth } from "../../../../../../auth";
 import { getOrbitServerLanguage } from "../../../orbit-language-server";
 import { HostEventForm } from "../../../orbit-2026/host/HostEventForm";
 
+import { NsHostEventForm } from "../../../orbit-ns/host/form/NsHostEventForm";
+import { nsDesignFixtureOn, nsEnabledPages } from "../../../orbit-ns/ns-routes";
+
 export const dynamic = "force-dynamic";
 
 function routeEventId(value: string): string {
@@ -23,6 +26,12 @@ export default async function HostEventEditPage({ params }: { params: Promise<{ 
   const eventId = routeEventId(routeId);
   if (!session?.user?.id) {
     redirect(`/app/account/login?next=${encodeURIComponent(`/app/events/${encodeURIComponent(eventId)}/edit`)}`);
+  }
+  if (nsEnabledPages().includes("hostEdit")) {
+    if (!nsDesignFixtureOn("hostEdit")) return <NsHostEventForm mode="edit" eventId={eventId} />;
+    const state = "publish";
+    const { nsHostFormDesignFixture } = await import("../../../../../../shared/mock/ns-design/host-form");
+    return <NsHostEventForm mode="edit" eventId={eventId} fixture={{ ...nsHostFormDesignFixture(state), read: null, savedTime: null, publishOpen: false }} />;
   }
   return <HostEventForm mode="edit" eventId={eventId} language={language} />;
 }
