@@ -624,3 +624,5 @@ export type { AccountAccentCode, AccountAppearancePreferenceContract, AccountApp
 
 // G1e: account recommendation basis (App needs sync:contract).
 export type { AccountRecommendationBasisCode, AccountRecommendationBasisPreferenceContract, AccountRecommendationBasisPreferenceSaveReceiptContract } from "./account-recommendation-basis";
+
+export type { AccountDeletionSummaryContract } from "./account-deletion-summary";

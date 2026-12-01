@@ -1,3 +1,4 @@
+import { NsAccountLive } from "../../../orbit-ns/settings/account/NsAccountLive";
 import { NsAccountFixtureScreen } from "../../../orbit-ns/settings/account/NsAccountFixtureScreen";
 import { nsDesignFixtureOn, nsEnabledPages } from "../../../orbit-ns/ns-routes";
 import { AccountDeletionPage } from "../../../orbit-2026/account-rights/AccountDeletionPage";
@@ -11,5 +12,6 @@ export default async function AccountDeletionSettingsPage({ searchParams }: { se
     const variant = fx === "verify" || fx === "password" || fx === "host" ? fx : "leave";
     return <NsAccountFixtureScreen vm={fixture.nsSettingsAccountFixture} variant={variant} />;
   }
+  if (nsEnabledPages().includes("settingsDelete")) return <NsAccountLive variant="leave" />;
   return <AccountDeletionPage />;
 }

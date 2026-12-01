@@ -63,6 +63,115 @@
         }
       }
     },
+    "account-deletion-summary.ts::AccountDeletionSummaryContract": {
+      "kind": "object",
+      "members": {
+        "contacts": {
+          "optional": false,
+          "kind": "object",
+          "members": {
+            "count": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "withCardImages": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            }
+          }
+        },
+        "memos": {
+          "optional": false,
+          "kind": "object",
+          "members": {
+            "count": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "voice": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            }
+          }
+        },
+        "plans": {
+          "optional": false,
+          "kind": "object",
+          "members": {
+            "goals": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "progressLogs": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "tasks": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            }
+          }
+        },
+        "connections": {
+          "optional": false,
+          "kind": "text",
+          "type": "readonly ('gmail' | 'google_calendar' | 'microsoft')[]"
+        },
+        "events": {
+          "optional": false,
+          "kind": "object",
+          "members": {
+            "attended": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "hosted": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            }
+          }
+        },
+        "hostBlockers": {
+          "optional": false,
+          "kind": "array",
+          "readonly": true,
+          "element": {
+            "kind": "object",
+            "members": {
+              "eventId": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "title": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "startsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string | null"
+              },
+              "registered": {
+                "optional": false,
+                "kind": "text",
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
     "account-language-preference.ts::OrbitLanguagePreferenceContract": {
       "kind": "alias",
       "type": "OrbitLanguagePreferenceContract"
@@ -17488,6 +17597,7 @@
         "AccountContactsFormat",
         "AccountDeletionCreateInput",
         "AccountDeletionRequestContract",
+        "AccountDeletionSummaryContract",
         "AccountExportContract",
         "AccountExportCreateInput",
         "AccountExportMode",

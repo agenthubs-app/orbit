@@ -3,10 +3,10 @@ import test from "node:test";
 import { nsDesignFixtureOn, nsEnabledPages, nsPageFor } from "../../app/(app)/app/orbit-ns/ns-routes";
 
 const keys = ["settingsAccount", "settingsDelete", "settingsPending", "settingsDeleted", "settingsProfileEditor"] as const;
-test("G1b fixture-only routes never replace production account rights or the live profile editor", () => {
+test("G1f account rights routes are live-ready; profile editor remains fixture-only", () => {
   const env = { NODE_ENV: "production", ORBIT_NS: "all", ORBIT_REDESIGN_MOCK: keys.map(k => `ns-${k}`).join(",") };
   for (const key of keys) {
-    assert.equal(nsEnabledPages(env).includes(key), false);
+    assert.equal(nsEnabledPages(env).includes(key), key !== "settingsProfileEditor");
     assert.equal(nsDesignFixtureOn(key, env), false);
   }
 });

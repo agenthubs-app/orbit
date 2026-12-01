@@ -1,3 +1,4 @@
+import type { LiveRecordStoreLike } from "../../shared/storage/live-record-store";
 import { createConfiguredPostgresLiveRecordStore } from "../../shared/storage/configured-live-record-store";
 import { GOOGLE_IDENTITY_SCOPES, type OrbitIntegrationProvider } from "./contract";
 import { createOrbitIntegrationService, type OrbitIntegrationProviderConfig, type OrbitIntegrationService } from "./service";
@@ -122,6 +123,8 @@ export function createConfiguredOrbitIntegrationService(
   input: {
     actorId?: string;
     env?: NodeJS.ProcessEnv;
+    /** Request-scoped read snapshot; keeps authorization projection unchanged without N+1 reads. */
+    readStore?: Pick<LiveRecordStoreLike, "getRecord">;
   } = {},
 ): OrbitIntegrationService | null {
   const actorId = input.actorId?.trim();
@@ -131,7 +134,7 @@ export function createConfiguredOrbitIntegrationService(
   const encryptionKeyBase64 = env.ORBIT_INTEGRATION_TOKEN_KEY?.trim();
   if (!configuredStore || !encryptionKeyBase64) return null;
   const cacheKey = `${configuredStore.workspaceId}\u0000${actorId}`;
-  if (env === process.env) {
+  if (env === process.env && !input.readStore) {
     const cached = cachedServices.get(cacheKey);
     if (cached) return cached;
   }
@@ -147,15 +150,16 @@ export function createConfiguredOrbitIntegrationService(
       return config ? [[provider, config]] : [];
     }),
   );
+  const store = input.readStore ? { ...configuredStore.store, getRecord: input.readStore.getRecord } : configuredStore.store;
   const service = createOrbitIntegrationService({
     configs,
     healthStore: createIntegrationHealthStore({
-      store: configuredStore.store,
+      store,
       workspaceId: configuredStore.workspaceId,
       userId: actorId,
     }),
     oauthStates: createIntegrationOAuthStateStore({
-      store: configuredStore.store,
+      store,
       workspaceId: configuredStore.workspaceId,
       userId: actorId,
       atomicConsume: createPostgresIntegrationOAuthStateAtomicConsume({
@@ -165,11 +169,11 @@ export function createConfiguredOrbitIntegrationService(
     }),
     vault: createEncryptedIntegrationTokenVault({
       encryptionKeyBase64,
-      store: configuredStore.store,
+      store,
       workspaceId: configuredStore.workspaceId,
       userId: actorId,
     }),
   });
-  if (env === process.env) cachedServices.set(cacheKey, service);
+  if (env === process.env && !input.readStore) cachedServices.set(cacheKey, service);
   return service;
 }

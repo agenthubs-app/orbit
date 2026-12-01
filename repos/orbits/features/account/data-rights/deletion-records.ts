@@ -1,3 +1,4 @@
+import { readAccountHostBlockers } from "./host-blockers";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 
 import { invalidateAccountRightsAccessState } from "./access-policy";
@@ -40,19 +41,7 @@ async function read(sql: TransactionalSqlExecutor, workspaceId: string, actorId:
 }
 
 async function hasActiveHostRegistrations(sql: TransactionalSqlExecutor, workspaceId: string, actorId: string): Promise<boolean> {
-  const legacy = await sql.query(`select 1 from orbit_records e join orbit_records r
-    on r.workspace_id=e.workspace_id and r.collection_name='event_registrations' and r.lifecycle_state<>'deleted'
-    and r.payload->'registration'->>'eventId'=e.record_id and r.payload->'registration'->>'status'='rsvped'
-    and r.user_id<>$2
-    where e.workspace_id=$1 and e.collection_name='events' and e.lifecycle_state<>'deleted'
-    and (e.user_id=$2 or e.payload->'accountId'=to_jsonb($2::text)) limit 1`, [workspaceId, actorId]);
-  if (legacy.rows.length) return true;
-  const available = await sql.query<{ present: string | null }>(`select to_regclass('event_ops_events')::text as present`);
-  if (!available.rows[0]?.present) return false;
-  const canonical = await sql.query(`select 1 from event_ops_events e join event_ops_membership_heads h
-    on h.workspace_id=e.workspace_id and h.event_id=e.event_id and h.status='rsvped' and h.actor_id<>$2
-    where e.workspace_id=$1 and e.organizer_actor_id=$2 and e.lifecycle_state='active' limit 1`, [workspaceId, actorId]);
-  return canonical.rows.length > 0;
+  return (await readAccountHostBlockers(sql, workspaceId, actorId)).length > 0;
 }
 
 /** LF4: a request, cancellation or purge claim changes the gate state; this instance drops its cached copy. */

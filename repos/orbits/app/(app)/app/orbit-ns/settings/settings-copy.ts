@@ -448,6 +448,30 @@ export const ST_G1C = {
 
 /** G1b: profile fixture editor and account / deletion views. */
 export const ST_G1B = {
+  "peopleCount": {"ja": "{n}人 · やりとりの記録", "zh": "{n} 人 · 互动记录", "en": "{n} people · interaction history"},
+  "peopleCardCount": {"ja": "{n}人 · 名刺画像 {images}件 · やりとりの記録", "zh": "{n} 人 · {images} 张名片图片 · 互动记录", "en": "{n} people · {images} card images · interaction history"},
+  "memoCount": {"ja": "{n}件", "zh": "{n} 条", "en": "{n} notes"},
+  "memoVoiceCount": {"ja": "{n}件 · 音声メモ {voice}件を含む", "zh": "{n} 条 · 含 {voice} 条语音笔记", "en": "{n} notes · including {voice} voice memos"},
+  "planCount": {"ja": "目標 {goals}件 · 進捗ログ {logs}件 · タスク {tasks}件", "zh": "{goals} 个目标 · {logs} 条进展记录 · {tasks} 项任务", "en": "{goals} goals · {logs} progress logs · {tasks} tasks"},
+  "linksCount": {"ja": "{services}の接続と取り込んだデータ", "zh": "{services} 的连接及导入数据", "en": "{services} connections and imported data"},
+  "noLinks": {"ja": "接続中のサービスはありません", "zh": "没有已连接的服务", "en": "No connected services"},
+  "calendarService": {"ja": "Google カレンダー", "zh": "Google 日历", "en": "Google Calendar"},
+  "eventCount": {"ja": "参加履歴 {n}件 · 主催イベント {hosted}件の公開ページ", "zh": "{n} 条参加记录 · {hosted} 场主办活动的公开页面", "en": "{n} past events · public pages for {hosted} hosted events"},
+  "purgeDate": {"ja": "{date}に削除", "zh": "{date} 删除", "en": "Deleted on {date}"},
+  "requestedDate": {"ja": "{date} 申請", "zh": "{date} 申请", "en": "Requested {date}"},
+  "deletedDate": {"ja": "{date} 削除", "zh": "{date} 删除", "en": "Deletion {date}"},
+  "hostRegistered": {"ja": "申込 {n}人", "zh": "{n} 人报名", "en": "{n} registered"},
+  "googleLogin": {"ja": "Google でログイン", "zh": "Google 登录", "en": "Google sign-in"},
+  "googleVerify": {"ja": "Google で本人確認", "zh": "使用 Google 验证身份", "en": "Verify with Google"},
+  "googleReady": {"ja": "本人確認が完了しました", "zh": "身份验证已完成", "en": "Identity verified"},
+  "loading": {"ja": "読み込み中…", "zh": "正在加载…", "en": "Loading…"},
+  "loadError": {"ja": "アカウント情報を読み込めませんでした。", "zh": "无法加载账户信息。", "en": "Could not load account information."},
+  "retry": {"ja": "再試行", "zh": "重试", "en": "Retry"},
+  "generalError": {"ja": "処理を完了できませんでした。もう一度お試しください。", "zh": "操作未完成，请重试。", "en": "Could not complete the action. Please try again."},
+  "rateLimited": {"ja": "少し待ってから、もう一度お試しください。", "zh": "请稍后重试。", "en": "Please wait and try again."},
+  "cancelTooLate": {"ja": "削除処理が始まったため、取り消せません。", "zh": "删除已开始，无法撤销。", "en": "Deletion has started and can no longer be cancelled."},
+  "unsynced": {"ja": "未送信の下書きがあります。退会前に確認してください。", "zh": "有尚未发送的草稿，请在退会前确认。", "en": "You have unsent drafts. Review them before deleting your account."},
+
   "account": {
     "ja": "アカウント",
     "zh": "账户",

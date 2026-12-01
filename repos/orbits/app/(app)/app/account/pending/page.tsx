@@ -1,3 +1,4 @@
+import { NsAccountLive } from "../../orbit-ns/settings/account/NsAccountLive";
 import { NsAccountFixtureScreen } from "../../orbit-ns/settings/account/NsAccountFixtureScreen";
 import { nsDesignFixtureOn, nsEnabledPages } from "../../orbit-ns/ns-routes";
 import { redirect } from "next/navigation";
@@ -14,5 +15,6 @@ export default async function AccountPendingPage() {
     const fixture = await import("../../../../../shared/mock/ns-design/settings-account");
     return <NsAccountFixtureScreen vm={fixture.nsSettingsAccountFixture} variant="pending" />;
   }
+  if (nsEnabledPages().includes("settingsPending")) return <NsAccountLive variant="pending" />;
   return <PendingPage />;
 }

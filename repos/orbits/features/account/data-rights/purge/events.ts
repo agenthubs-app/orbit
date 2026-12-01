@@ -1,3 +1,4 @@
+import { readAccountHostBlockers } from "../host-blockers";
 import { createHash } from "node:crypto";
 
 import type { TransactionalPostgresClient, TransactionalSqlExecutor } from "../../../../shared/storage/transactional-postgres";
@@ -272,10 +273,10 @@ export async function purgeAccountEvents(db: TransactionalPostgresClient, worksp
     let deleted = 0;
     const hostedCanonical = await sql.query<{ event_id: string }>(`select event_id from event_ops_events
       where workspace_id=$1 and organizer_actor_id=$2 for update`, [workspaceId, actorId]);
+    const hosted = await sql.query<{ record_id: string }>(`select record_id from orbit_records where workspace_id=$1 and collection_name='events'
+      and (user_id=$2 or payload->>'accountId'=$2) for update`, [workspaceId, actorId]);
+    if ((await readAccountHostBlockers(sql, workspaceId, actorId, true)).length) throw new Error("HOST_EVENT_HAS_REGISTRATIONS");
     for (const host of hostedCanonical.rows) {
-      const others = await sql.query(`select 1 from event_ops_membership_heads where workspace_id=$1 and event_id=$2
-        and actor_id<>$3 and status='rsvped' limit 1`, [workspaceId, host.event_id, actorId]);
-      if (others.rows.length) throw new Error("HOST_EVENT_HAS_REGISTRATIONS");
       // An unregistered hosted event has no counterpart to preserve.
       deleted += await removeHostedCanonicalEvent(sql, workspaceId, host.event_id, actorId);
     }
@@ -326,13 +327,7 @@ export async function purgeAccountEvents(db: TransactionalPostgresClient, worksp
       [workspaceId, actorId]);
       if (found.rows.length) throw new Error(`EVENT_OPS_REDACTION_REQUIRED:${table.table_name}`);
     }
-    const hosted = await sql.query<{ record_id: string }>(`select record_id from orbit_records where workspace_id=$1 and collection_name='events'
-      and (user_id=$2 or payload->>'accountId'=$2) for update`, [workspaceId, actorId]);
     for (const host of hosted.rows) {
-      const others = await sql.query(`select 1 from orbit_records where workspace_id=$1 and collection_name='event_registrations'
-        and payload->'registration'->>'eventId'=$2 and user_id<>$3 and payload->'registration'->>'status'='rsvped' limit 1`,
-      [workspaceId, host.record_id, actorId]);
-      if (others.rows.length) throw new Error("HOST_EVENT_HAS_REGISTRATIONS");
       deleted += await remove(sql, `delete from orbit_records where workspace_id=$1 and collection_name='event_registrations'
         and payload->'registration'->>'eventId'=$2`, [workspaceId, host.record_id]);
       deleted += await remove(sql, `delete from orbit_records where workspace_id=$1 and collection_name='events' and record_id=$2`,
