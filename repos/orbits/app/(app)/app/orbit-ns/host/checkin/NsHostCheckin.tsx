@@ -28,7 +28,7 @@ export function NsHostCheckin({eventId,fixture}:{eventId:string;fixture?:Checkin
  const action=(row:CheckinRowVM)=>{if(row.action==="undo"){setUndo(row);return;}if(row.action==="retry"){retry();return;}if(row.action==="move"){router.push(`/app/events/${encodeURIComponent(eventId)}/operations?tab=matching`);return;}if(fixture&&local)setLocal({...local,before:false,checked:local.checked+1,rows:local.rows.map(r=>r.id===row.id?{...r,state:local.online?"checked":"pending",status:local.online?KX.checked:KX.pending,action:local.online?"undo":"retry",undoable:true}:r)});else void live.arrive(row.id);};
  const confirmUndo=()=>{if(undo){if(fixture&&local)setLocal({...local,checked:Math.max(0,local.checked-1),rows:local.rows.map(r=>r.id===undo.id?{...r,state:"waiting",status:KX.notArrived,action:"arrive"}:r)});else void live.undo(undo.id);}setUndo(null);};
  const scan=async(payload:string)=>{const ok=fixture?true:await live.scan(payload);if(ok)setDialog(null);return ok;};
- const head=vm?.head??{title:eventId,when:"",cover:null,status:"",tone:"plain",numbers:[]};
+ const head=vm?.head??{title:"",when:"",cover:null,status:"",tone:"plain",numbers:[]};
  const fail=<div className="prog"><span className="spin" /><span>{t(live.failed?KX.error:KX.loading)}</span>{live.failed&&<span className="btn3" {...go(()=>void live.reload())}>{t(KX.retry)}</span>}</div>;
  if(!vm)return <H4Frame eventId={eventId} head={head} tab="checkin" desktop={<div className="card">{fail}</div>} mobile={<><H4Title eventId={eventId} head={head} title={KX.title} /><div className="card">{fail}</div></>} />;
  const rows=fixture?vm.rows.filter(r=>!q||`${r.name} ${r.company}`.includes(q)):vm.rows;
