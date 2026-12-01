@@ -13,7 +13,7 @@ import { ST_G1D as C } from "../settings-copy";
 export type NsNotificationsFixture={me:NsSettingsMe;data:InboxDeliveryPreferencesDTO};
 const endpoint="/api/inbox/delivery/preferences";
 const TIMES=Array.from({length:48},(_,i)=>`${String(Math.floor(i/2)).padStart(2,"0")}:${i%2?"30":"00"}`);
-export function NsNotificationsScreen({fixture}:{fixture?:NsNotificationsFixture}) {
+export function useNsNotificationsForm(fixture?:NsNotificationsFixture) {
  const t=useNsText();const [data,setData]=useState<InboxDeliveryPreferencesDTO|null>(fixture?.data??null),[error,setError]=useState(false),[attempt,setAttempt]=useState(0),[busy,setBusy]=useState(false);
  const controller=useRef<AbortController|null>(null),lock=useRef(false);
  useEffect(()=>{if(fixture)return;const scope=new AbortController();controller.current=scope;setData(null);setError(false);lock.current=false;
@@ -30,5 +30,9 @@ export function NsNotificationsScreen({fixture}:{fixture?:NsNotificationsFixture
  const bones=(n:number,mobile:boolean)=>Array.from({length:n},(_,i)=>mobile?<div className="mw-sw" key={i}><div className="m"><span className="bone" style={{width:`${60-i*8}%`,height:14}}/><span className="bone" style={{width:`${40-i*4}%`,height:10}}/></div><span className="bone" style={{width:44,height:26}}/></div>:<div className="st2-bones" key={i}><span className="bone t"/><span className="bone m"/></div>);
  const rail=(mobile:boolean)=><SettingsCard title={C.secretary}><p className={mobile?"mw-p s":"st2-s12"}>{t(C.d183)}</p></SettingsCard>;
  const banner=(mobile:boolean)=>error?<div className={mobile?"bnr":"bnr bad"} role="alert"><I n="flag"/>{mobile?<span>{t(C.notificationFailed)}</span>:t(C.notificationFailed)}{mobile?null:<span className="sp"/>}<span className="btn3 xs" {...go(()=>setAttempt(v=>v+1))}>{t(C.d161)}</span></div>:null;
+ return {cards,banner,rail};
+}
+export function NsNotificationsScreen({fixture}:{fixture?:NsNotificationsFixture}) {
+ const {cards,banner,rail}=useNsNotificationsForm(fixture);
  return <NsSettingsPage on="notifications" title={C.notifications} desc={C.notificationDesc} me={fixture?.me} body={<>{banner(false)}<GCols main={cards(false)} rail={rail(false)}/></>} mobile={<>{banner(true)}{cards(true)}{rail(true)}</>}/>;
 }

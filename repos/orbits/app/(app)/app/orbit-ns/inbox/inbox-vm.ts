@@ -4,6 +4,7 @@
 // 每个字段对应设计稿上的一处文字 / 数字；数据来源见 sprints/NS-new-style/WEB-1TO1-PLAN.md §10 P5。
 // 界面文字 = NsText { ja, zh, en }（带参数 = { t, p }）；数据（人名、消息正文、通知标题…）= string，原样显示。
 // 设计稿示例数据在 shared/mock/ns-design/inbox.ts。
+import type { InboxNotificationUnreadByKind } from "../../../../../shared/contract/inbox-summary";
 import type { NsMsg } from "../ns-text";
 import type { NsAvatarTone, NsTagKind } from "../home/home-vm";
 
@@ -88,6 +89,10 @@ export interface NsNotifDetail {
   legacy: boolean;
   /** Verified original note failed its owner/revision check (N2). */
   sourceUnavailable?: boolean;
+  object?: { name: string; initial: string; org?: string };
+  draft?: string;
+  sourceHref?: string;
+  fullPage?: boolean;
 }
 
 /** 確認待ち（电脑 .dec / 手机 .mw-nudge）。 */
@@ -110,6 +115,7 @@ export interface NsInboxVM {
   /** 页头「最新」一句；还没有消息 = null（写 まだ届いていません）。 */
   latest: NsMsg | null;
   counts: { msg: number; notif: number };
+  notificationUnreadByKind?: InboxNotificationUnreadByKind;
   /** 还没有任何对话（新用户画板）。 */
   fresh: boolean;
   threads: NsThreadRow[];

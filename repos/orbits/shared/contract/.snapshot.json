@@ -17784,6 +17784,41 @@
         }
       }
     },
+    "inbox-summary.ts::InboxNotificationUnreadByKind": {
+      "kind": "object",
+      "members": {
+        "all": {
+          "optional": false,
+          "kind": "text",
+          "type": "number"
+        },
+        "secretary": {
+          "optional": false,
+          "kind": "text",
+          "type": "number"
+        },
+        "reminder": {
+          "optional": false,
+          "kind": "text",
+          "type": "number"
+        },
+        "suggestion": {
+          "optional": false,
+          "kind": "text",
+          "type": "number"
+        },
+        "update": {
+          "optional": false,
+          "kind": "text",
+          "type": "number"
+        },
+        "history": {
+          "optional": false,
+          "kind": "text",
+          "type": "number"
+        }
+      }
+    },
     "inbox-summary.ts::InboxSummaryDTO": {
       "kind": "object",
       "members": {
@@ -17816,6 +17851,42 @@
           "optional": false,
           "kind": "text",
           "type": "number"
+        },
+        "notificationUnreadByKind": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "all": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "secretary": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "reminder": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "suggestion": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "update": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "history": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            }
+          }
         }
       }
     },

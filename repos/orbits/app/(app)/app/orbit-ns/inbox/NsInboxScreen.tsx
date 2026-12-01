@@ -29,6 +29,11 @@ import { NsModal, NsSheet, useMobile } from "../overlays/ns-overlay";
 import { N2 } from "./inbox-2-copy";
 import { useInboxSourceUnavailable } from "./inbox-source-live";
 import { inboxOriginalTargetHref } from "./inbox-source-reader";
+import { NsInboxPreferences } from "./NsInboxPreferences";
+import { NsInboxSourceScreen } from "./NsInboxSourceScreen";
+import type { inboxSecondaryFixture } from "./inbox-secondary-fixture";
+import type { NsNotificationsFixture } from "../settings/prefs/NsNotificationsScreen";
+import { N2B } from "./inbox-secondary-copy";
 
 type T = NsTextFn;
 
@@ -136,15 +141,16 @@ function ReplyBox({ value, placeholder, onChange, disabled }: { value: string; p
 /** 演示数据（门禁）传 fixture；否则读现有接口（inbox-live.ts）。 */
 export function NsInboxScreen({ fixture, fixtureTab = "msg", sheet, mobileThread = false }: { fixture?: NsInboxVM; fixtureTab?: NsInboxTab; sheet?: "kind" | "det"; mobileThread?: boolean }) {
   const params = useSearchParams();
+  const { language } = useOrbitLanguage();
   const state = params?.get("nsfx")?.replace(/^n2-/, "") ?? "";
-  const n2 = params?.get("nsfx")?.startsWith("n2-") && ["few", "source-error", "thread-notifications", "about"].includes(state) && fixture?.designOnly;
-  const [n2Fixture, setN2Fixture] = useState<{ state: string; vm: NsInboxVM } | null>(null);
+  const n2 = params?.get("nsfx")?.startsWith("n2-") && ["few", "source-error", "thread-notifications", "about", "kind", "proposal", "source", "preferences"].includes(state) && fixture?.designOnly;
+  const [n2Fixture, setN2Fixture] = useState<({ state: string } & Awaited<ReturnType<typeof inboxSecondaryFixture>>) | null>(null);
   useEffect(() => {
     if (!n2 || !fixture) return;
     let active = true;
-    void import("../../../../../shared/mock/ns-design/inbox-2").then(({ nsInbox2DesignFixture }) => { if (active) setN2Fixture({ state, vm: nsInbox2DesignFixture(fixture, state) }); });
+    void import("./inbox-secondary-fixture").then(({ inboxSecondaryFixture }) => inboxSecondaryFixture(fixture, state, language as OrbitLanguage)).then(value => { if (active) setN2Fixture({ state, ...value }); });
     return () => { active = false; };
-  }, [n2, fixture, state]);
+  }, [n2, fixture, state, language]);
   if (n2 && n2Fixture?.state !== state) return <NsInboxLoading />;
   // Clear an existing design fixture without introducing sample data into the live branch.
   const emptyFixture: NsInboxVM | undefined = fixture && params?.get("nsfx") === "notif0" ? {
@@ -154,7 +160,9 @@ export function NsInboxScreen({ fixture, fixtureTab = "msg", sheet, mobileThread
     status: fixture.status ? { ...fixture.status, push: fixture.status.push ? { ...fixture.status.push, used: 0 } : null,
       week: fixture.status.week ? { reminder: 0, suggestion: 0, update: 0, history: 0 } : null } : null,
   } : undefined;
-  if (fixture) return <NsInboxView key={n2 ? state : "inbox"} vm={emptyFixture ?? (n2 ? n2Fixture!.vm : fixture)} live={null} initialTab={n2 ? state === "about" || state === "thread-notifications" ? "msg" : "notif" : fixtureTab} initialSheet={sheet ?? null} initialThread={mobileThread || Boolean(n2 && state === "thread-notifications")} n2State={n2 ? state : undefined} />;
+  if (n2 && state === "source" && n2Fixture?.source) return <NsInboxSourceScreen fixture={n2Fixture.source} />;
+  if (!fixture && params?.get("source")) return <NsInboxSourceScreen notificationId={params.get("source")!} />;
+  if (fixture) return <NsInboxView preferencesFixture={n2Fixture?.preferences} key={n2 ? state : "inbox"} vm={emptyFixture ?? (n2 ? n2Fixture!.vm : fixture)} live={null} initialTab={n2 ? state === "about" || state === "thread-notifications" ? "msg" : "notif" : fixtureTab} initialSheet={sheet ?? null} initialThread={mobileThread || Boolean(n2 && state === "thread-notifications")} n2State={n2 ? state : undefined} />;
   return <NsInboxLiveScreen />;
 }
 
@@ -169,7 +177,7 @@ const hasThreadParam = () => { try { return new URLSearchParams(window.location.
 
 interface Toast { text: NsMsg }
 
-function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, initialThread, n2State }: { n2State?: string; vm: NsInboxVM; live: NsInboxLive | null; loading?: boolean; initialTab: NsInboxTab; initialSheet: "kind" | "det" | null; initialThread: boolean }) {
+function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, initialThread, n2State, preferencesFixture }: { preferencesFixture?: NsNotificationsFixture; n2State?: string; vm: NsInboxVM; live: NsInboxLive | null; loading?: boolean; initialTab: NsInboxTab; initialSheet: "kind" | "det" | null; initialThread: boolean }) {
   const router = useRouter();
   const { language } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
@@ -185,15 +193,18 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
   const [threadPage, setThreadPage] = useState(1);
   const [notifPage, setNotifPage] = useState(1);
   const [mobileShown, setMobileShown] = useState(MOBILE_STEP);
-  const [sheet, setSheet] = useState<"kind" | "det" | null>(initialSheet);
+  const [sheet, setSheet] = useState<"kind" | "det" | null>(n2State === "kind" ? "kind" : initialSheet);
   const [mobileOpen, setMobileOpen] = useState(initialThread);
-  const [kindMenu, setKindMenu] = useState(false);
+  const [kindMenu, setKindMenu] = useState(n2State === "kind");
+  const [preferencesOpen, setPreferencesOpen] = useState(n2State === "preferences");
+  const [fixtureFilter, setFixtureFilter] = useState<NsNotifFilter>("all");
   const [aboutOpen, setAboutOpen] = useState(n2State === "about");
   const [threadNotifications, setThreadNotifications] = useState(n2State === "thread-notifications");
   const [fixtureMuted, setFixtureMuted] = useState(false);
   const mobile = useMobile();
   const bellAnchor = useRef<HTMLSpanElement>(null);
   const [sourceAttempt, setSourceAttempt] = useState(0);
+  useEffect(() => { if (vm.detail?.fullPage || vm.detail?.object) setSheet(null); }, [vm.detail?.id, vm.detail?.fullPage, vm.detail?.object]);
   const sourceUnavailable = useInboxSourceUnavailable(live && vm.detail ? live.raw(vm.detail.id) : null, sourceAttempt) || Boolean(vm.detail?.sourceUnavailable);
   const detailAction = (id: string, key: string) => {
     if (live?.busy) return;
@@ -201,6 +212,10 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
       const record = live.raw(id), href = record ? inboxOriginalTargetHref(record) : null;
       if (href) router.push(href);
       return;
+    }
+    if (key === "open" && live) {
+      const record = live.raw(id);
+      if (record?.sources.some(s => s.objectId === "discovery")) { router.push(`/app/inbox?source=${encodeURIComponent(id)}`); return; }
     }
     live?.act(id, key);
   };
@@ -256,7 +271,7 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
   };
 
   const nav = (href: string) => () => { if (live) router.push(href); };
-  const kindLabel = KINDS.find(([k]) => k === (live?.filter ?? "all"))![1];
+  const kindLabel = KINDS.find(([k]) => k === (live?.filter ?? fixtureFilter))![1];
 
   // ——— 对话列表 / 翻页 ———
   const threadRows: NsThreadRow[] = live && search.trim() ? (() => { const keep = new Set(filterMessageCards(vm.threads.map((r) => ({ id: r.id, name: r.name, preview: r.preview, unread: r.unread, updatedAt: "" })), search).map((c) => c.id)); return vm.threads.filter((r) => keep.has(r.id)); })() : vm.threads;
@@ -329,7 +344,7 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
   const N = (r: NsNotifRow) => (
     <div key={r.id} className={`crow cmp nrow${r.id === vm.selectedNotif ? " on" : ""}`} {...go(() => live?.pickNotif(r.id, true))}>
       <div className="nm"><span className="nic"><I n={r.icon} /></span><div style={{ minWidth: 0 }}><b>{r.title}</b><div className="sub2"><span className={`ptag ${r.kc}`}>{t(r.kind)}</span><span className="mm">{r.sub}</span></div></div></div>
-      <div className="tm"><span>{loading ? <NsBone w={32} h={12} /> : t(r.time)}</span><i className={`ud${r.unread ? "" : " off"}`} />{r.act ? <span className="act"><span className="btn3" role="button" tabIndex={0} onClick={stop(() => live?.act(r.id, r.act!.key))}>{t(r.act.label)}</span></span> : null}</div>
+      <div className="tm"><span>{loading ? <NsBone w={32} h={12} /> : t(r.time)}</span><i className={`ud${r.unread ? "" : " off"}`} />{r.act ? <span className="act"><span className="btn3" role="button" tabIndex={0} onClick={stop(() => detailAction(r.id, r.act!.key))}>{t(r.act.label)}</span></span> : null}</div>
     </div>
   );
   const grouped = (rows: NsNotifRow[]) => {
@@ -367,13 +382,16 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
       {d.legacy ? legacyDetail(d.id) : <>
         <div className="tt2">{d.title}</div>
         {sourceUnavailable ? <div className="bnr bad"><SourceAlert /><span>{t(N2.sourceFailed)}</span><span className="sp" /><span className="btn3 xs" {...go(() => { setSourceAttempt(v => v + 1); live?.refreshNotifs(); })}>{t(N2.retry)}</span></div> : null}
+        {d.object ? <div className="gl3-obj"><Av cls="avM" t={d.object.initial} /><div className="tx"><b>{d.object.name}</b>{d.object.org ? <span>{d.object.org}</span> : null}</div></div> : null}
         {d.reason ? <div className="kv2" style={sourceUnavailable ? { marginTop: 10 } : undefined}><div className="l"><span>{t(TX.why)}</span></div><div className="v">{d.reason}</div></div> : null}
         {d.source && !sourceUnavailable ? <div className="kv2"><div className="l"><span>{t(TX.source)}</span></div><div className="v"><I n={d.source.icon} />{" "}{t(d.source.text)}</div></div> : null}
+        {d.draft ? <div className="kv2"><div className="l"><span>{t(N2B.draft)}</span></div><div className="v">{d.draft}</div></div> : null}
+        {d.sourceHref ? <a {...go(nav(d.sourceHref))}>{t(N2B.original)} ›</a> : null}
         {d.buttons.length ? <div className="acts2">{d.buttons.map((b) => <span key={b.key} className={`btn3${b.primary ? " p" : ""}`} role="button" tabIndex={0} aria-disabled={live?.busy} onClick={() => { detailAction(d.id, b.key); }}>{t(b.label)}</span>)}</div> : null}
       </>}
     </div> : few ? <div className="card gl-mid" style={{ minHeight: 220 }}><div className="none2"><I n="inbox" /><span>{t(N2.choose)}</span></div></div> : null}
     {st && (st.push || st.quiet || hasWeek) ? <div className="card nst">
-      <div className="ch"><b>{t(TX.status)}</b><span className="sp" /><a {...go(nav("/app/settings/notifications"))}>{t(TX.settings)} <I n="right" /></a></div>
+      <div className="ch"><b>{t(TX.status)}</b><span className="sp" /><a {...go(() => setPreferencesOpen(true))}>{t(TX.settings)} <I n="right" /></a></div>
       {st.push ? <div className="kv2"><div className="l"><span>{t(TX.push)}</span><span className="num2"><b>{st.push.used}</b> / {st.push.cap}</span></div><div className="bar2"><i style={{ width: `${Math.round(Math.min(1, st.push.used / st.push.cap) * 100)}%` }} /></div><div className="v sub">{t(TX.capNote)}</div></div> : null}
       {st.quiet ? <div className="kv2"><div className="l"><span>{t(TX.quiet)}</span><span className={`sw${st.quiet.on ? " on" : ""}`} role="switch" aria-checked={st.quiet.on} aria-label={t(TX.quiet)} tabIndex={0} onClick={() => live?.setQuiet(!st.quiet!.on)}><i /></span></div><div className="v">{t(st.quiet.text)}</div></div> : null}
       {hasWeek ? <div className="kv2"><div className="l"><span>{t(N2.week)}</span></div>
@@ -402,9 +420,10 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
       <div className={`grid${emptyNotif ? " em0 ns-x-empty0" : ""}`}>
         {notif ? <><div className="col">{notifMain}</div><div className="col">{notifRight}</div></> : <div className="col wide">{msgMain}</div>}
       </div>
-      <NsKindMenu open={kindMenu && notif} onClose={() => setKindMenu(false)} anchor={kindBtn} value={live?.filter ?? "all"} onChange={(v) => { live?.setFilter(v); setKindMenu(false); }} t={t} />
+      <NsKindMenu counts={vm.notificationUnreadByKind} open={kindMenu && notif && !mobile} onClose={() => setKindMenu(false)} anchor={kindBtn} value={live?.filter ?? fixtureFilter} onChange={(v) => { if(live) live.setFilter(v); else setFixtureFilter(v); setKindMenu(false); }} t={t} />
       <NsAbout open={aboutOpen && !notif && !mobile} onClose={() => setAboutOpen(false)} t={t} />
       {threadNotifications && !notif && !mobile && vm.thread ? <ThreadNotifications thread={vm.thread} anchor={bellAnchor} onClose={() => setThreadNotifications(false)} muted={live ? live.muted : fixtureMuted} busy={Boolean(live?.busy)} toggle={() => live ? live.toggleMute() : setFixtureMuted(v => !v)} /> : null}
+      {preferencesOpen && !mobile ? <NsInboxPreferences mobile={false} onClose={() => setPreferencesOpen(false)} fixture={preferencesFixture} /> : null}
       {toast ? <div className="tst ns-fixed" role="status"><I n="check" /><span>{t(toast.text)}</span></div> : null}
     </>
   );
@@ -460,7 +479,7 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
   const closeSheet = () => setSheet(null);
   const sheetEl = sheet === "kind" && notif ? (
     <Sheet title={TX.kind} onClose={closeSheet} t={t}>
-      <div className="mw-ml">{KINDS.map(([k, l]) => { const on = (live?.filter ?? "all") === k; return <div key={k} className={`mw-mi${on ? " on" : ""}`} role="menuitemradio" aria-checked={on} tabIndex={0} onClick={() => { live?.setFilter(k); closeSheet(); }}><span>{t(l)}</span>{on ? <em><I n="check" /></em> : null}</div>; })}</div>
+      <div className="mw-ml">{KINDS.map(([k, l]) => { const on = (live?.filter ?? fixtureFilter) === k; return <div key={k} className={`mw-mi${on ? " on" : ""}`} role="menuitemradio" aria-checked={on} tabIndex={0} onClick={() => { if(live) live.setFilter(k); else setFixtureFilter(k); closeSheet(); }}>{on ? <I n="check" /> : <span className="blank" />}<span>{t(l)}</span>{vm.notificationUnreadByKind ? <em>{vm.notificationUnreadByKind[k]}</em> : null}</div>; })}</div>
     </Sheet>
   ) : sheet === "det" && notif && d ? (
     <Sheet title={TX.detail} onClose={closeSheet} t={t}>
@@ -480,7 +499,7 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
   ) : null;
   const threadSheet = threadNotifications && !notif && mobile && vm.thread ? <NsSheet scope="ns-x-mwg" title={t(N2.threadTitle)} onClose={() => setThreadNotifications(false)}><div className="mw-obj"><Av cls="avM" t={vm.thread.initial} seed={vm.thread.id} /><div className="m"><b>{vm.thread.name}</b><span>{vm.thread.org}</span></div></div><div className="mw-sw"><div className="m"><b>{t(N2.threadTitle)}</b></div><span className={`sw${(live ? live.muted === false : !fixtureMuted) ? " on" : ""}`} aria-checked={live ? live.muted === false : !fixtureMuted} aria-label={t(N2.threadTitle)} aria-disabled={Boolean(live?.busy) || Boolean(live && live.muted === null)} {...go(() => { if (live) { if (!live.busy && live.muted !== null) live.toggleMute(); } else setFixtureMuted(v => !v); })} role="switch"><i /></span></div><p className="mw-p s">{t(N2.threadNote)}</p></NsSheet> : null;
   const aboutSheet = aboutOpen && !notif && mobile ? <NsSheet scope="ns-x-mwg" title={t(TX.about)} sub={t(N2.aboutSub)} onClose={() => setAboutOpen(false)} ><AboutLines mobile t={t} /><div className="mw-btns w"><span className="btnP" {...go(() => setAboutOpen(false))}>{t(N2.gotIt)}</span></div></NsSheet> : null;
-  const sourcePage = notif && d && sourceUnavailable ? { body: <><div className="mw-nav"><span className="bk" {...go(() => { live?.pickNotif(null, false); setSheet(null); })}><I n="left" />{t(TX.back)}</span></div><div className="mw-line"><span className={`ptag ${d.kc}`}>{t(d.kind)}</span></div><div className="mw-hello"><b>{d.title}</b></div><div className="bnr"><SourceAlert /><span>{t(N2.sourceFailed)}</span><span className="btn3 xs" {...go(() => { setSourceAttempt(v => v + 1); live?.refreshNotifs(); })}>{t(N2.retry)}</span></div><div className="card"><div className="mw-kv st"><span className="l">{t(TX.why)}</span><span className="r" /><div className="v">{d.reason}</div></div></div></>, bar: <div className="mw-actbar"><div className="bts">{[...d.buttons].sort((a, b) => Number(a.primary) - Number(b.primary)).map(b => <span key={b.key} className={b.primary ? "btnP" : "btnS"} {...go(() => { detailAction(d.id, b.key); })}>{t(b.label)}</span>)}</div></div> } : null;
+  const sourcePage = notif && d && (sourceUnavailable || d.fullPage) ? { body: <><div className="mw-nav"><span className="bk" {...go(() => { live?.pickNotif(null, false); setSheet(null); })}><I n="left" />{t(TX.back)}</span></div><div className="mw-line"><span className={`ptag ${d.kc}`}>{t(d.kind)}</span></div><div className="mw-hello"><b>{d.title}</b></div>{d.object ? <div className="card mw-list"><div className="mw-row"><Av cls="avM m" t={d.object.initial} /><div className="m"><b>{d.object.name}</b>{d.object.org ? <div className="s"><span>{d.object.org}</span></div> : null}</div><span className="r" /></div></div> : null}{sourceUnavailable ? <div className="bnr"><SourceAlert /><span>{t(N2.sourceFailed)}</span><span className="btn3 xs" {...go(() => { setSourceAttempt(v => v + 1); live?.refreshNotifs(); })}>{t(N2.retry)}</span></div> : null}<div className="card"><div className="mw-kv st"><span className="l">{t(TX.why)}</span><span className="r" /><div className="v">{d.reason}</div></div>{d.source ? <div className="mw-kv st"><span className="l">{t(TX.source)}</span><span className="r">{d.sourceHref ? <a {...go(nav(d.sourceHref))}>{t(N2B.original)} ›</a> : null}</span><div className="v"><I n={d.source.icon} />{t(d.source.text)}</div></div> : null}{d.draft ? <div className="mw-kv st"><span className="l">{t(N2B.draft)}</span><span className="r" /><div className="v">{d.draft}</div></div> : null}</div></>, bar: <div className="mw-actbar"><div className="bts">{[...d.buttons].sort((a, b) => Number(a.primary) - Number(b.primary) || (a.key === "dismiss" ? -1 : b.key === "dismiss" ? 1 : 0)).map(b => <span key={b.key} className={b.primary ? "btnP" : "btnS"} {...go(() => { detailAction(d.id, b.key); })}>{t(b.label)}</span>)}</div></div> } : null;
   const mobileToast = toast ? <div className="tst mw-tst ns-fixed" role="status"><I n="check" /><span>{t(toast.text)}</span></div> : null;
 
   // 手机整页对话（画板 2）
@@ -496,7 +515,7 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
       <div className="bts"><span className="btnS" role="button" tabIndex={0} aria-disabled={!live || live.draftSaving} onClick={() => live?.saveDraft()}>{t(live?.draftSaving ? TX.saving : TX.saveDraft)}</span><span className="btnP" role="button" tabIndex={0} aria-disabled={live ? !canSend : undefined} onClick={() => { if (canSend) live!.send(); }}><I n="send" />{t(sendLabel)}</span></div></div>;
     return <NsShell rootClass="ns-x-global ns-x-mwg" active="inbox" mainStyle={{ ["--rcol" as string]: "0px" }} main={desktop} mobile={page} mobileBare mobileOverlay={<>{actbar}{threadSheet}{mobileToast}</>} />;
   }
-  return <NsShell rootClass="ns-x-global ns-x-mwg" active="inbox" mainStyle={{ ["--rcol" as string]: notif ? "340px" : "0px" }} main={desktop} mobile={mobileList} layers={sourcePage ? { mobilePage: sourcePage } : undefined} mobileOverlay={<>{sheetEl}{aboutSheet}{mobileToast}</>} />;
+  return <NsShell rootClass="ns-x-global ns-x-mwg" active="inbox" mainStyle={{ ["--rcol" as string]: notif ? "340px" : "0px" }} main={desktop} mobile={mobileList} layers={preferencesOpen && mobile ? { mobilePage: {body:<NsInboxPreferences mobile onClose={() => setPreferencesOpen(false)} fixture={preferencesFixture} />} } : sourcePage ? { mobilePage: sourcePage } : undefined} mobileOverlay={<>{sheetEl}{aboutSheet}{mobileToast}</>} />;
 }
 
 /** 手机名单最后的骨架行（设计稿 .mw-sk）：滑到这里自动读下一批（同 Task / 人脈页）。 */
@@ -515,15 +534,26 @@ function MoreRow({ onVisible }: { onVisible: () => void }) {
 }
 
 /** 电脑 · 種類 下拉：.pop 菜单（global-overlays 稿的 .mi 行，选中 = .on；同 Task 页）。 */
-function NsKindMenu({ open, onClose, anchor, value, onChange, t }: { open: boolean; onClose: () => void; anchor: React.RefObject<HTMLElement | null>; value: NsNotifFilter; onChange: (v: NsNotifFilter) => void; t: T }) {
+function NsKindMenu({ open, onClose, anchor, value, onChange, t, counts }: { counts?: NsInboxVM["notificationUnreadByKind"]; open: boolean; onClose: () => void; anchor: React.RefObject<HTMLElement | null>; value: NsNotifFilter; onChange: (v: NsNotifFilter) => void; t: T }) {
   const pop = useRef<HTMLDivElement>(null);
-  usePlace(open, anchor, pop);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const place = () => {
+      const p=pop.current,a=anchor.current;if(!p||!a)return;
+      const o=(p.offsetParent??document.body).getBoundingClientRect(),r=a.getBoundingClientRect();
+      let top=r.bottom-o.top+4;
+      const next=a.closest(".ptabs")?.nextElementSibling;
+      if(next){const nt=next.getBoundingClientRect().top;if(nt-r.bottom>=0&&nt-r.bottom<=40)top=nt-o.top;}
+      p.style.right="auto";p.style.bottom="auto";p.style.left=`${Math.round(r.left-o.left)}px`;p.style.top=`${Math.round(top)}px`;
+    };
+    place();window.addEventListener("resize",place);return()=>window.removeEventListener("resize",place);
+  },[open,anchor,pop]);
   useDismiss(open, onClose, [pop, anchor]);
   if (!open) return null;
   return (
-    <div className="pop" ref={pop} role="menu" style={{ width: 200 }}>
-      {KINDS.map(([k, l]) => <div key={k} className={`mi${value === k ? " on" : ""}`} role="menuitemradio" aria-checked={value === k} tabIndex={0} onClick={() => onChange(k)}>{t(l)}</div>)}
-    </div>
+    <><div className="ovl gl-clear" onClick={onClose} /><div className="pop" ref={pop} role="menu" data-align="left" style={{ width: 220 }}>
+      {KINDS.map(([k, l]) => <div key={k} className={`mi${value === k ? " on" : ""}`} role="menuitemradio" aria-checked={value === k} tabIndex={0} onClick={() => onChange(k)}>{value === k ? <I n="check" /> : <svg className="i" viewBox="0 0 24 24" />}{t(l)}{counts ? <em>{counts[k]}</em> : null}</div>)}
+    </div></>
   );
 }
 

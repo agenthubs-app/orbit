@@ -1332,7 +1332,7 @@ html .m3 .ct .btn3.xs + .btn3.xs { margin-left: 6px; }
 html .m3 .addrow .ad .btn3.xs { margin-left: auto; }
 /* 受信箱 · メッセージ：主卡占整宽（列表 340 | 对话），卡高随内容，不在中间截断气泡 */
 html .m3 .main3[style*="--rcol:0px"] > .ptabs { padding-right: 0; }
-html .m3 .main3[style*="--rcol:0px"] > .grid { grid-template-columns: minmax(0, 1fr) !important; }
+html .m3 .main3:is([style*="--rcol:0px"], [style*="--rcol: 0px"]) > .grid { grid-template-columns: minmax(0, 1fr) !important; }
 html .m3 .card.ibx:not(.empty) { height: auto; grid-template-columns: 340px minmax(0, 1fr); }
 html .m3 .ibx .tl .lbody { max-height: 560px; }
 html .m3 .ibx .msgs { overflow: visible; padding: 8px 0 16px; }
