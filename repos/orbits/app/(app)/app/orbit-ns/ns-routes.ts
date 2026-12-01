@@ -109,6 +109,8 @@ const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "event
  * import：イベントから（?method=event）还没有新设计，仍走旧页面。
  */
 const NS_OLD_WHEN: Partial<Record<NsPageKey, (search: URLSearchParams) => boolean>> = {
+  // H1 only migrates the overview; other host tabs and co-hosts keep their existing page and shell.
+  hostOps: (search) => (search.has("tab") && search.get("tab") !== "overview") || search.has("drawer") || search.has("legacy"),
   events: (search) => ["going", "assess"].includes(search.get("tab") ?? "") || search.has("privateEvent"),
   eventGoing: (search) => search.get("tab") !== "going" || search.has("privateEvent"),
   eventAssess: (search) => search.get("tab") !== "assess" || search.has("privateEvent"),

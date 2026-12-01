@@ -1,0 +1,21 @@
+import { HX } from "../../../app/(app)/app/orbit-ns/host/console/console-copy";
+import { CX } from "../../../app/(app)/app/orbit-ns/host/center/center-copy";
+import type { HostConsoleVM, HostStepVM } from "../../../app/(app)/app/orbit-ns/host/console/console-vm";
+const W = (ja: string, zh: string, en: string) => ({ja,zh,en});
+const PX = (w: number) => `https://images.pexels.com/photos/29241211/pexels-photo-29241211.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+export const NS_HOST_CONSOLE_FIXTURES = ["pre", "day", "draft", "cancel", "change", "notice"] as const;
+export function nsHostConsoleDesignFixture(name = "pre"): HostConsoleVM {
+ const draft = name === "draft", day = name === "day";
+ const steps: HostStepVM[] = [HX.registration, HX.generation, HX.review, draft ? HX.result : HX.automatic, HX.dayCheckin].map((label,i) => ({label,flex:i===0?3:2,state:(i<(day?4:draft?0:1)?"done":i===(day?4:draft?0:1)?"now":""),time: (day?[{t:HX.publishedOn,p:{d:"11/12"}},"12/4","12/5","17:30",HX.now]:draft?[HX.unpublished,"","","","12/20 18:00"]:[{t:HX.publishedOn,p:{d:"11/12"}},HX.now,"","12/6 17:30","18:30"])[i]}));
+ return {
+  eventId:"fx-vol5", draft, day, menu:draft, dialog: name === "cancel" || name === "change" ? name : name === "notice" ? "notice" : null,
+  head:{title:draft?"日中創業 忘年会 2026":"日中創業交流会 Vol.5",when:draft?W("12/20（日）18:00 · 新宿","12/20（周日）18:00 · 新宿","12/20 (Sun) 18:00 · Shinjuku"):day?W("本日 18:30 開場 · 勝どきサンスクエア 3F","今天 18:30 开场 · 胜哄 Sun Square 3F","Today doors 18:30 · Kachidoki Sun Square 3F"):W("12/6（土）18:30 · 勝どきサンスクエア 3F","12/6（周六）18:30 · 胜哄 Sun Square 3F","12/6 (Sat) 18:30 · Kachidoki Sun Square 3F"),cover:draft?null:PX(400),coverM:draft?null:PX(800),tone:draft?"plain":day?"offer":"goal",status:draft?CX.sDraft:day?CX.sLive:CX.sPublished,numbers: draft?[{label:HX.applied,value:"—",unit:HX.unpublished},{label:HX.capacity,value:"40",unit:HX.peopleUnit},{label:HX.until,value:"21",unit:HX.days}]:[{label:HX.planned,value:day?"53":"48",unit:HX.peopleUnit},{label:HX.checkin,value:day?"31":"—",unit:day?HX.peopleUnit:W("12/6 開場","12/6 开场","Doors 12/6"),mobileUnit:day?HX.peopleUnit:"12/6"},{label:HX.capacity,value:"60",unit:HX.peopleUnit},{label:day?HX.since:HX.until,value:day?"28":"7",unit:day?HX.minutes:HX.days}]},
+  progress:{count:day?4:draft?0:1,say:draft?HX.first:HX.next,why:draft?HX.draftExplain:day?HX.publishedExplain:{t:HX.autoExplain,p:{at:"12/6 17:30"}},steps,mobileNow:"",mobileEnd:draft?{t:HX.checkinAt,p:{at:"12/20 18:00"}}:day?{t:HX.autoDone,p:{at:"17:30"}}:{t:HX.autoAt,p:{at:"12/6 17:30"}}},
+  actions:draft?[]:day?[{kind:"newcomers",icon:"users",title:{t:HX.newcomers,p:{n:3}},sub:HX.newcomersSub,button:HX.seat,initials:["石","范","金"],detail:{t:HX.sinceAt,p:{at:"18:41"}}},{kind:"checkin",icon:"scan",title:{t:HX.notArrived,p:{n:22}},sub:{t:HX.arrivalSub,p:{n:2}},button:HX.openCheckin,count:31,total:53}]:[{kind:"matching",icon:"sparkle",title:HX.missing,sub:{t:HX.generateSub,p:{at:"17:30"}},button:HX.generate,detail:{t:HX.minimum,p:{n:6}}},{kind:"notice",icon:"user",title:{t:HX.incomplete,p:{n:7}},sub:HX.noticeSub,button:HX.notice,count:41,total:48}],
+  trend:draft||day?null:{values:[2,1,4,3,2,9,5,1,2,3,1,2,1,2],from:"11/16",to:"11/29",week:12,previous:26,peak:"11/21・9"},
+  mix:day||draft?null:[[W("創業者","创业者","Founders"),18,"var(--acc)"],[W("事業会社","企业","Companies"),12,"color-mix(in oklab, var(--acc) 72%, var(--card))"],[W("投資家","投资者","Investors"),7,"color-mix(in oklab, var(--acc) 52%, var(--card))"],[W("士業","专业人士","Professionals"),4,"var(--acc-2)"],[W("学生・研究者","学生・研究者","Students / researchers"),4,"color-mix(in oklab, var(--acc) 26%, var(--card))"],[W("その他","其他","Other"),3,"var(--bar)"]].map(([label,count,color])=>({label,count,color})) as HostConsoleVM["mix"],
+  link:draft?null:"/e/nicchu-vol5",linkLabel:draft?null:"orbit.app/e/nicchu-vol5",code:draft?null:"NC5-8Q2",absent:day?[{initial:"岡",name:"岡田 真理子",detail:"テーブル 5 · 15:20 連絡 · 席はそのまま"}]:[],cohosts:2,
+  notice:{kind:"profile_incomplete",recipients:7,channels:["inbox","email"],title:"",body:"",hostNote:null,remainingSends:2,initials:["伊","李","張","松","山","鈴","劉"],names:"伊藤 直子・李 明・張 亮 ほか",organizer:"日中创新创业协会"},
+  change:{beforeStart:"18:30",afterStart:"19:00",beforeEnd:"21:30",afterEnd:"22:00",when:W("12/6（土）· 勝どきサンスクエア 3F","12/6（周六）· 胜哄 Sun Square 3F","12/6 (Sat) · Kachidoki Sun Square 3F")}
+ };
+}
