@@ -59,7 +59,7 @@ const HERO = (h = {}) => `<div class="mw-sub">${h.z ? '今日 0 件 · 今週の
 const H0 = { n: 0, z: 1 };
 const TABS = (on, cnt = 5) => `<div class="mw-tabs"><span class="seg3">${[['calendar', 'カレンダー'], ['todo', `To-do <i>${cnt}</i>`], ['plan', 'プラン'], ['memo', 'メモ']].map(([k, l]) => `<span class="${on === k ? 'on' : ''}">${l}</span>`).join('')}</span></div>`;
 const TB = {
-  cal: (v) => `<div class="mw-tool s"><span class="btn3">今日</span><span class="ib3">${I('left')}</span><span class="ib3">${I('right')}</span><span class="sp"></span><span class="seg3">${['月', '週', '日'].map((x) => `<span class="${x === v ? 'on' : ''}">${x}</span>`).join('')}</span></div>`,
+  cal: (v) => `<div class="mw-tool s"><span class="btn3">今日</span><span class="ib3">${I('left')}</span><span class="ib3">${I('right')}</span><span class="sp"></span><span class="seg3" data-i18n-ctx="view">${['月', '週', '日'].map((x) => `<span class="${x === v ? 'on' : ''}">${x}</span>`).join('')}</span></div>`,
   todo: (anc) => `<div class="mw-tool"><span class="lsrch">${I('search')}<span>タスクを検索</span></span><span class="ib3${anc ? ' anc' : ''}">${I('sliders')}</span></div>`,
   plan: (anc) => `<div class="mw-tool"><span class="sel${anc ? ' anc' : ''}">${I('flag')}<span>目標 1 / 2：シリーズA の資金調達</span>${I('down')}</span></div>`,
   memo: `<div class="mw-tool"><span class="lsrch">${I('search')}<span>メモを検索</span></span><span class="ib3">${I('sliders')}</span></div>`,

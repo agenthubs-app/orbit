@@ -119,7 +119,7 @@ NS.meta = (lead, label, sub, tone = '') => `<div class="tc mcell"><span class="l
 })();
 
 /* 11-29 · 三语切换（只在 <html data-i18n="页面名"> 的页面启用，如 new-style/trilingual-web-desktop_…/）
-   词典 = 同目录 i18n/<页面名>.json：{ "日文原文": { "zh": "…", "en": "…" } }，键是画框（.m3）里一个文本节点去掉首尾空白后的全文。
+   词典 = 同目录 i18n/<页面名>.json：{ "日文原文": { "zh": "…", "en": "…" } }，键是画框（.m3）里一个文本节点去掉首尾空白后的全文；同页同字不同义时，给祖先元素加 data-i18n-ctx="x"，先查「全文@x」再查全文（12-01）。
    切换：浮动条「言語」或 localStorage orbit-ns-lang（ja / zh / en）；页面重绘（切主题等）后自动再翻译。 */
 (function () {
   const page = document.documentElement.dataset.i18n; if (!page) return;
@@ -134,7 +134,8 @@ NS.meta = (lead, label, sub, tone = '') => `<div class="tc mcell"><span class="l
       for (let n = w.nextNode(); n; n = w.nextNode()) {
         if (!orig.has(n)) orig.set(n, n.nodeValue);
         const o = orig.get(n); const k = o.trim(); if (!k) continue;
-        const t = lang === 'ja' ? null : dict[k] && dict[k][lang];
+        const cx = n.parentElement && n.parentElement.closest('[data-i18n-ctx]'); const ck = cx ? `${k}@${cx.dataset.i18nCtx}` : null;
+        const t = lang === 'ja' ? null : (ck && dict[ck] && dict[ck][lang]) || (dict[k] && dict[k][lang]);
         const v = t ? o.replace(k, t) : o;
         if (n.nodeValue !== v) n.nodeValue = v;
       }

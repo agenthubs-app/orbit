@@ -20,7 +20,7 @@
   "src": "desktop"
  },
  "日": {
-  "zh": "日",
+  "zh": "周日",
   "en": "Sun",
   "src": "desktop"
  },
@@ -4088,5 +4088,17 @@
   "zh": "分数合计是 95，不是 100 · 确定前请调到 100",
   "en": "Points total 95, not 100 · make it 100 before confirming",
   "src": "claude"
+ },
+ "月@view": {
+  "zh": "月",
+  "en": "Month"
+ },
+ "日@view": {
+  "zh": "日",
+  "en": "Day"
+ },
+ "週@view": {
+  "zh": "周",
+  "en": "Week"
  }
 }
