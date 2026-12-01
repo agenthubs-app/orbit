@@ -58,7 +58,7 @@ const row = ([t, tag, k, memo, due, bad], done) => `<div class="mw-row t${done ?
 // 今週の完了（月–日，今日 = 土）：合計 5
 const WEEK = (fresh) => { const v = fresh ? [0, 0, 0, 0, 0, 0, 0] : [1, 0, 2, 1, 0, 1, 0]; return `<div class="mw-bars">${v.map((n, k) => `<i class="${k === 5 && !fresh ? 'on' : (n ? 'soft' : '')}" style="height:${Math.max(n * 50, 6)}%"></i>`).join('')}</div>`; };
 /* 11-30 用户：右侧空的主卡不要 → 标题下一行摘要 */
-const hero = (fresh) => `<div class="mw-sub">${fresh ? '今日 1 件 · 今週の完了 0' : '今日 <b>3</b> 件 · <b>期限超過 1 件</b> · 今週の完了 5'}</div>`;
+const hero = (fresh) => `<div class="mw-sub" data-i18n-ctx="sub">${fresh ? '今日 1 件 · 今週の完了 0' : '今日 <b>3</b> 件 · <b>期限超過 1 件</b> · 今週の完了 5'}</div>`;
 const tabs = (fresh) => `<div class="mw-add raised c">${[['calendar', 'カレンダー'], ['target', 'プラン'], ['note', 'メモ']].map(([i, t]) => `<div><span class="ai">${I(i)}</span><b>${t}</b></div>`).join('')}</div>`;
 const nextMove = (fresh) => fresh ? `<div class="card mw-nudge">
     <div class="ch"><b>今日の一手</b></div>
@@ -103,7 +103,7 @@ const FILTER = SHEET('絞り込み', [
   ['種類', ['すべて', '人脈のフォロー', 'タスク'], 0],
   ['要点', ['約束', 'お礼', 'プラン', '申込', '準備', '紹介', '日程'], -1],
   ['関連', ['人', 'プラン', 'イベント'], -1],
-].map(([l, opts, on]) => `<div class="fld"><label>${l}</label>${chips(opts, on)}</div>`).join('').replace(/^/, '<div class="mw-form">') + '</div>', `<span class="btnS">クリア</span><span class="btnP">12 件を表示</span>`);
+].map(([l, opts, on]) => `<div class="fld"><label>${l}</label>${chips(opts, on)}</div>`).join('').replace(/^/, '<div class="mw-form" data-i18n-ctx="filter">') + '</div>', `<span class="btnS">クリア</span><span class="btnP">12 件を表示</span>`);
 const ADD = SHEET('タスクを追加', `<div class="mw-form"><div class="fld"><label>タスク</label><div class="inp">投資家向けの月次レポートを送る</div></div>
   <div class="fld"><label>期限</label>${chips(['今日', '明日', '今週中', `${I('calendar')}日付を選ぶ`], 2)}</div>
   <div class="fld"><label>関連（任意）</label><div class="sel ph">${I('users')}人・プラン・イベントを選ぶ<span class="sp" style="flex:1"></span>${I('down')}</div></div></div>`, `<span class="btnS">キャンセル</span><span class="btnP">追加する</span>`);

@@ -4,6 +4,10 @@
   "en": "Today",
   "src": "desktop"
  },
+ "今日@sub": {
+  "zh": "今天",
+  "en": "today"
+ },
  "カレンダー": {
   "zh": "日历",
   "en": "Calendar",
@@ -153,6 +157,10 @@
   "zh": "已报名",
   "en": "Signed up",
   "src": "desktop"
+ },
+ "申込@filter": {
+  "zh": "报名",
+  "en": "Sign-up"
  },
  "早割あと 2 日 · 参加予定に入っています": {
   "zh": "早鸟还剩 2 天 · 已在将参加中",
