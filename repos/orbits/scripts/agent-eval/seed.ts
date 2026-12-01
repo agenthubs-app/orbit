@@ -14,7 +14,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
-import { loadAreaFiles } from "../../tests/agent-eval/lib/cases";
+import { EXTRA_CASES_DIRS_ENV, loadAreaFiles } from "../../tests/agent-eval/lib/cases";
 import { applyEvalEnvironment, loadEvalEnvironment, PRELOAD, processAlive, readServerState } from "../../tests/agent-eval/lib/eval-env";
 import { evalPaths, ORBITS_ROOT } from "../../tests/agent-eval/lib/paths";
 import { patchSha256, replacingSnapshots, resolveSnapshotKey, snapshotRecords } from "../../tests/agent-eval/lib/patched-world";
@@ -55,6 +55,8 @@ function parent(worlds: readonly string[], sealed: boolean): void {
   const paths = evalPaths(environment.env);
   fs.mkdirSync(paths.snapshots, { recursive: true });
   const childEnv = { ...environment.env, NODE_OPTIONS: `--require ${PRELOAD}` } as unknown as NodeJS.ProcessEnv;
+  // RSI p1: case files outside the repo (--cases-dir) also define patches the child seeds.
+  if (process.env[EXTRA_CASES_DIRS_ENV]) childEnv[EXTRA_CASES_DIRS_ENV] = process.env[EXTRA_CASES_DIRS_ENV];
   for (const key of ["DEEPSEEK_API_KEY", "ORBIT_GEMINI_DECISION_API_KEY"]) childEnv[key] = "";
   delete childEnv.ORBIT_AGENT_TRACE_DIR;
   // A world a case's replacing patch changes gets its own snapshot <world>+<patch> after the world's own.
@@ -83,6 +85,9 @@ function parent(worlds: readonly string[], sealed: boolean): void {
 }
 
 const argv = process.argv.slice(2);
+// RSI p1: --cases-dir <dir>[:<dir>] also reads case files kept outside the repository (their replacing patches get snapshots).
+const casesDirs = argv.flatMap((arg, index) => (arg === "--cases-dir" ? (argv[index + 1] ?? "").split(":") : [])).filter(Boolean).map((dir) => path.resolve(dir));
+if (casesDirs.length) process.env[EXTRA_CASES_DIRS_ENV] = casesDirs.join(":");
 if (argv[0] === "--child") {
   child(argv[1]).catch((error) => {
     console.error(error instanceof Error ? error.stack ?? error.message : error);
