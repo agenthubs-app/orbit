@@ -17,7 +17,7 @@ import {
   WORLD_FOR_ACCOUNT,
 } from "./vocabulary";
 import { casePatchDefinitions, replacingPatchOf } from "./patched-world";
-import { idInRanges, loadWorld, patchProblems, patchRecords, worldWithPatches, type WorldFixture } from "./world";
+import { idInRanges, listWorldNames, loadWorld, patchProblems, patchRecords, worldWithPatches, type WorldFixture } from "./world";
 
 export interface CheckIssue {
   file: string;
@@ -61,7 +61,7 @@ const laterOrSame = (left: string, right: string) => sprintOrderSafe(right) <= s
 export function createCheckerContext(options: { worlds?: Map<string, WorldFixture>; gateAreas?: Map<string, Set<string>> } = {}): CheckerContext {
   return {
     gateAreas: options.gateAreas ?? readGateAreas(),
-    worlds: options.worlds ?? new Map(["base-v1", "regular-v1", "large-v1"].map((name) => [name, loadWorld(name)])),
+    worlds: options.worlds ?? new Map(listWorldNames().map((name) => [name, loadWorld(name)])),
   };
 }
 

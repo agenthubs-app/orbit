@@ -185,11 +185,15 @@ export const GROUPS = ["list-filter-count", "find-person", "notes-interactions",
 /** RSI rounds: `sprint: RSI-P1` (phase 1) marks a case written for the tool-use RSI, no sprint's gate. */
 export const RSI_SPRINT = /^RSI-P\d+$/u;
 export const LOCALES = ["zh", "ja", "en"] as const;
-export const ACCOUNTS = ["small", "regular", "large"] as const;
+export const ACCOUNTS = ["small", "regular", "large", "zh_first", "ja_first", "en_first"] as const;
 export const WORLD_FOR_ACCOUNT: Record<(typeof ACCOUNTS)[number], string> = {
   small: "base-v1",
   regular: "regular-v1",
   large: "large-v1",
+  // eval/worlds-p1: persona accounts.
+  zh_first: "zh-first-v1",
+  ja_first: "ja-first-v1",
+  en_first: "en-first-v1",
 };
 export const DEFAULT_CLOCK = "2026-11-15T10:00:00+09:00";
 /** README §3: web on, memory use on, learning off, judgment on. */

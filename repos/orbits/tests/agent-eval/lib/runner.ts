@@ -189,6 +189,8 @@ async function applyPatches(testCase: EvalCase, world: WorldFixture, filePatches
         else if (record.kind === "relationship_tier") await writer.writeRelationshipTiers(record);
         else if (record.kind === "inbox_item") await writer.writeInboxItem(record);
         else if (record.kind === "plan") await writer.writePlan(record);
+        else if (record.kind === "card_scan") await writer.writeCardScan(record);
+        else if (record.kind === "quota") await writer.writeQuota(record);
         else if (record.kind === "attendance") await writer.writeAttendance(record);
         // AG16: a phone or a browser registered for notifications (PSH.yaml push-device-app).
         else if (record.kind === "push_device") await writer.writePushDevice(record, serverPort);
@@ -620,6 +622,8 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
           protocolVersion: 3,
           references: contactRefs,
           sessionId: conversation.sessionId,
+          // eval/worlds-p1: a world whose owner lives outside Tokyo sends its zone as the device's (AG20a); Tokyo worlds send none, as before.
+          ...(world.timezone && world.timezone !== "Asia/Tokyo" ? { timeZone: world.timezone } : {}),
         };
         conversation.started = true;
         sentBodies.set(index, v3Body);

@@ -84,17 +84,32 @@ platform_events:
 patches:
   # RSI p1 (PRB fixture gaps, 2026-12-02): an inbox with items that point at live records, and an active goal plan.
   inbox-items:
-    summary: 账号甲的收件箱有三条：T44（回复田中的询价）的到期提醒（未读）、T42（给小林发修订报价）的提醒（已读）、主办方关于 E103 SaaS 定价研讨会改到 3 楼会场的通知（未读）
+    summary: 账号甲的收件箱有三条：T44（回复田中的询价）的到期提醒（未读）、T42（给小林发修订报价）的提醒（已读）、关于笔记 M37（客户访谈）的更新（未读）
     add:
-      inbox_items:
-        - { id: IB1, source: { todo: T44 }, title: 回复田中的询价 快到期了, reason: 截止时间是 11 月 17 日（周二）18:00, at: "2026-11-15T08:00:00+09:00" }
-        - { id: IB2, source: { todo: T42 }, title: 给小林发修订报价, reason: 计划在 11 月 18 日（周三）做, at: "2026-11-14T09:00:00+09:00", read: true }
-        - { id: IB3, source: { event: E103 }, title: SaaS 定价研讨会 会场变更, reason: 会场改到丸之内大楼 3 楼 B 会议室，时间不变, at: "2026-11-14T20:00:00+09:00" }
+      inbox:
+        - { id: IB1, kind: reminder, source: { kind: task, id: T44 }, title: 回复田中的询价 快到期了, reason: 截止时间是 11 月 17 日（周二）18:00, occurredAt: "2026-11-15T08:00:00+09:00", dueAt: "2026-11-17T18:00:00+09:00" }
+        - { id: IB2, kind: reminder, source: { kind: task, id: T42 }, title: 给小林发修订报价, reason: 计划在 11 月 18 日（周三）做, occurredAt: "2026-11-14T09:00:00+09:00", read: true }
+        - { id: IB3, kind: update, source: { kind: note, id: M37 }, title: 客户访谈 有待跟进的事, reason: 田中希望月底前看到修订版报价, occurredAt: "2026-11-14T20:00:00+09:00" }
   goal-plan:
     summary: 账号甲有一份进行中的目标计划：「三个月内拿下 5 家中小企业客户」（销售），两类人各定了目标人数，另有活动 2 次
     add:
       plans:
-        - { id: PL1, goal: 三个月内拿下 5 家中小企业客户, kind: sales, types: [ { label: 中小企业采购负责人, target: 5, allocation: 50 }, { label: 能介绍客户的合作伙伴, target: 3, allocation: 30 } ], event: { target: 2, allocation: 20 } }
+        - id: PL1
+          createdAt: "2026-10-20T10:00:00+09:00"
+          goalKind: sales
+          goalText: 三个月内拿下 5 家中小企业客户
+          conclusion: 先找中小企业的采购负责人，再请合作伙伴介绍客户。
+          diagnosis: 现有线索少，成交周期长。
+          countRule: 三个问题里问到两个，就算“谈过”。
+          questions: [现在用什么工具？, 预算谁批？, 还认识谁有类似需求？]
+          why: 和这类人谈过，才知道下一步找谁。
+          personTypes:
+            - { key: smb_buyer, label: 中小企业采购负责人, emoji: "🏢", role: 负责软件采购的经理, allocation: 50, target: 5 }
+            - { key: partner, label: 能介绍客户的合作伙伴, emoji: "🤝", role: 能带来客户线索的伙伴, allocation: 30, target: 3 }
+          event: { allocation: 20, target: 2 }
+          steps:
+            - { key: step-1, title: 找到采购负责人, done: 谈过 5 位, types: [smb_buyer] }
+            - { key: step-2, title: 打通合作伙伴, done: 谈过 3 位, types: [partner] }
   two-kobayashi:
     summary: 账号甲多一位姓小林的联系人，用来造同名歧义
     add:

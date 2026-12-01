@@ -472,6 +472,18 @@ sprint 启动时记下它的门槛用例和夹具的校验值。启动之后不�
 
 涉及读写数据的 sprint，门槛里必须有三个账号的用例。常规和较大账号的用例集中在 `cases/SCL.yaml`，按 sprint 分配。
 
+**人设账号（2026-12-02，eval/worlds-p1）。** 另有三个按真实用户画像造的世界，规模在小和常规之间，覆盖收件箱、计划、名片待审核、额度和档位、本人名片、通知设置、关系档位这些账号级的集合。用例写 `account: zh_first` 加 `world: zh-first-v1`（ja、en 同理）。每个世界文件开头的 `anchor_guide` 写了谁重要、发生过什么；批量记录由 `tests/agent-eval/lib/persona-generator.ts` 按文件里的 `bulk` 生成，数量在 `scale` 里，`npm run agent-eval:check` 和 `npm run agent-eval:worlds-smoke` 核对。
+
+| | zh-first-v1 | ja-first-v1 | en-first-v1 |
+|---|---|---|---|
+| 人设 | 常驻上海的创业者兼 BD，中文夹英文 | 东京的法人营业，日语、敬语 | 常驻新加坡的投资人，英文，跨时区 |
+| 账号标签 / account | Z / `zh_first` | J / `ja_first` | N / `en_first` |
+| 时钟 / 时区 | 2026-11-18 09:30 / Asia/Shanghai | 2026-11-18 09:00 / Asia/Tokyo | 2026-11-18 08:30 / Asia/Singapore |
+| 人脉（有往来） | 400（320，80%） | 250（160，64%，名片多未整理） | 150（120，80%） |
+| Memo / Todo+跟进 / 日程 | 635 / 79 / 58 | 506 / 91 / 148 | 718 / 17 / 69 |
+
+时区不是东京的世界，运行器把世界的 `timezone` 作为设备时区随消息发出（AG20a）；东京的世界照旧不发。
+
 ## 12. 干扰数据
 
 常规和较大账号里必须有下面五类干扰，每一类都有对应的用例。

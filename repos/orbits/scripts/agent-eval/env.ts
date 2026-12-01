@@ -5,6 +5,8 @@
  * starts the eval server on 127.0.0.1:3110 with the eval preload (outbound guard, anchored clock,
  * model recording, fault injection, web replay, push simulator, trace), then runs the start-of-run
  * self-check and writes ~/orbit-sprint-evidence/agent-eval/env/env.json.
+ * eval/worlds-p1: with --build, a persona world (zh-first-v1, ja-first-v1, en-first-v1) whose snapshot is missing or was
+ * made from an older fixture is seeded first (agent-eval:seed --world <name>, server stopped), so the build serves it.
  * Refuses to start for a remote or wrongly named database, port 3000/3100, or VERCEL_ENV=production.
  */
 import { spawnSync } from "node:child_process";
@@ -17,6 +19,21 @@ import { evalPaths, ORBITS_ROOT } from "../../tests/agent-eval/lib/paths";
 import { runSelfCheck } from "../../tests/agent-eval/lib/selfcheck";
 import { startServer, stopServer } from "../../tests/agent-eval/lib/server";
 import { databaseArgs } from "../../tests/agent-eval/lib/snapshot";
+import { loadWorld, PERSONA_WORLDS } from "../../tests/agent-eval/lib/world";
+import { fileSha256 } from "../../tests/agent-eval/lib/yaml";
+
+/** Persona worlds without a snapshot of their current fixture. */
+function stalePersonaWorlds(snapshots: string): string[] {
+  return PERSONA_WORLDS.filter((world) => {
+    const file = path.join(snapshots, `${world}.seed.json`);
+    if (!fs.existsSync(file)) return true;
+    try {
+      return JSON.parse(fs.readFileSync(file, "utf8")).fixtureSha256 !== fileSha256(loadWorld(world).file);
+    } catch {
+      return true;
+    }
+  });
+}
 
 function databaseExists(url: string): boolean {
   const { args, name } = databaseArgs(url);
@@ -46,6 +63,15 @@ async function main(argv: readonly string[]): Promise<void> {
   }
   // AG04 run-02: --build replaces a running server (stop → build → identity → start), never leaves the old one serving.
   const build = argv.includes("--build") || !fs.existsSync(path.join(ORBITS_ROOT, ".next", "BUILD_ID"));
+  const stale = argv.includes("--build") ? stalePersonaWorlds(evalPaths(environment.env).snapshots) : [];
+  if (stale.length) {
+    if (await stopServer(environment)) console.log("agent-eval:env: stopped the running eval server before seeding.");
+    for (const world of stale) {
+      console.log(`agent-eval:env: seeding ${world} (no snapshot of its current fixture)…`);
+      const seeded = spawnSync(process.execPath, ["--import", "tsx", path.join("scripts", "agent-eval", "seed.ts"), "--world", world], { cwd: ORBITS_ROOT, stdio: "inherit" });
+      if (seeded.status !== 0) throw new Error(`seeding ${world} failed (exit ${seeded.status})`);
+    }
+  }
   await refreshServer({
     build: async () => {
       console.log("agent-eval:env: next build --webpack (no preload, paid keys blanked)…");
@@ -77,7 +103,7 @@ async function main(argv: readonly string[]): Promise<void> {
     const state = readServerState(environment);
     if (state) console.log(`agent-eval:env: server running (pid ${state.pid}).`);
   }
-  const worlds = ["base-v1", "regular-v1", "large-v1"].filter((world) => fs.existsSync(path.join(evalPaths(environment.env).snapshots, `${world}.seed.json`)));
+  const worlds = ["base-v1", "regular-v1", "large-v1", ...PERSONA_WORLDS].filter((world) => fs.existsSync(path.join(evalPaths(environment.env).snapshots, `${world}.seed.json`)));
   const result = await runSelfCheck(environment, worlds);
   const out = path.join(evalPaths(environment.env).envDir, "env.json");
   fs.writeFileSync(out, JSON.stringify(result, null, 2));
