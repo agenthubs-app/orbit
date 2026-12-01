@@ -1,0 +1,320 @@
+/**
+ * Write proposals (tool-use rewrite r0). The model decides the kind of change, the title and the values; code only
+ * validates (targets exist and are the account's, people are the account's contacts, days and times parse) and builds
+ * the same card intents the legacy engine builds (features/agent/runtime/card-operations.ts). Every proposal of a turn
+ * goes on ONE card, frozen after the loop through the ledger (graph/executor.ts ledgerCardAccess), whose executor
+ * writes only after the user clicks the card's button. Nothing here writes a record.
+ */
+import type { CardOperationIntent } from "../../agent/runtime/card-operations";
+import type { AgentMemoryCategory, AgentMemoryTask } from "../../agent/memory/contract";
+import { AGENT_MEMORY_CATEGORIES, AGENT_MEMORY_TASKS } from "../../agent/memory/contract";
+import { instantOf } from "../propose/dates";
+import { compact } from "./present";
+import { idOf, readOne, type Args } from "./records";
+import { str, strList, ToolArgumentError, type ToolTurn } from "./turn";
+
+/** A card of an earlier turn in this session, as the ledger has it now (for the conversation state and propose_undo). */
+export interface ToolCardRecord {
+  requestId: string;
+  status: string;
+  title: string;
+  operations: { capability: string; text: string; status: string; target?: { collection: string; id: string }; resultRef?: string }[];
+}
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/u;
+const DAY_TIME = /^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})/u;
+
+function opsOf(args: Args): Record<string, unknown>[] {
+  const ops = Array.isArray(args.ops) ? args.ops : [args];
+  const out = ops.filter((op): op is Record<string, unknown> => Boolean(op) && typeof op === "object");
+  if (!out.length) throw new ToolArgumentError("ops must hold at least one operation");
+  if (out.length > 10) throw new ToolArgumentError("at most 10 operations per proposal");
+  return out;
+}
+
+function dayOf(value: unknown, field: string): string | undefined {
+  const text = str(value);
+  if (!text) return undefined;
+  if (!DAY.test(text) || !Number.isFinite(Date.parse(`${text}T00:00:00Z`))) throw new ToolArgumentError(`${field} must be YYYY-MM-DD`);
+  return text;
+}
+
+/** "YYYY-MM-DD HH:MM" → instant in the user's zone; a bare day → that day at `fallbackTime`. */
+function instantFrom(turn: ToolTurn, value: unknown, field: string, fallbackTime?: string): { at: string; dayOnly: boolean } | undefined {
+  const text = str(value);
+  if (!text) return undefined;
+  const match = text.match(DAY_TIME);
+  if (match) return { at: instantOf(match[1], `${match[2].padStart(2, "0")}:${match[3]}`, turn.timeZone), dayOnly: false };
+  if (DAY.test(text) && fallbackTime) return { at: instantOf(text, fallbackTime, turn.timeZone), dayOnly: true };
+  throw new ToolArgumentError(`${field} must be "YYYY-MM-DD HH:MM"${fallbackTime ? " or YYYY-MM-DD" : ""} in the user's time zone`);
+}
+
+/** Contacts the account has, by ref; names for the card. Unknown ids are refused (never invented people). */
+async function peopleOf(turn: ToolTurn, value: unknown): Promise<{ id: string; name: string }[]> {
+  const out: { id: string; name: string }[] = [];
+  for (const raw of strList(value)) {
+    const id = idOf(raw, "contact");
+    const view = turn.views.get(`contact:${id}`) ?? (await readOne(turn, "contact", id));
+    if (!view) throw new ToolArgumentError(`${raw} is not one of the user's contacts; find the person with find_people first`);
+    out.push({ id, name: String(view.fields.displayName ?? "") });
+  }
+  return out;
+}
+
+function push(turn: ToolTurn, intent: CardOperationIntent, line: string): void {
+  turn.intents.push({ ...intent, partId: "p1" } as CardOperationIntent);
+  turn.proposed.push(line);
+}
+
+function done(turn: ToolTurn, count: number): Record<string, unknown> {
+  return { card_items_so_far: turn.proposed, note: "Added to this turn's confirmation card. Nothing is written until the user presses the card's confirm button; say so, do not say it is done.", ok: true, proposed_now: count };
+}
+
+/* ── to-dos ────────────────────────────────────────────────────────── */
+
+export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
+  const ops = opsOf(args);
+  for (const op of ops) {
+    const action = str(op.action) ?? "create";
+    if (action === "create") {
+      const title = str(op.title);
+      if (!title) throw new ToolArgumentError("a new to-do needs a title");
+      const planned = dayOf(op.planned_day, "planned_day");
+      const due = instantFrom(turn, op.due, "due", "23:59");
+      const people = await peopleOf(turn, op.people);
+      const set: Record<string, unknown> = { title, ...(planned ? { plannedDate: planned } : {}), ...(due ? { dueAt: due.at } : {}), ...(people.length ? { relatedContactIds: people.map((person) => person.id) } : {}) };
+      const shown = { ...(people.length ? { names: Object.fromEntries(people.map((person) => [person.id, person.name])) } : {}), ...(due?.dayOnly ? { dueDayOnly: true } : {}) };
+      push(turn, { capability: "todo.create", set, ...(Object.keys(shown).length ? { shown } : {}) } as CardOperationIntent, `new to-do "${title}"`);
+      continue;
+    }
+    const ref = str(op.ref);
+    if (!ref) throw new ToolArgumentError(`${action} needs the to-do's ref`);
+    const view = await readOne(turn, "todo", idOf(ref, "todo"));
+    if (!view) throw new ToolArgumentError(`${ref} is not one of the user's to-dos (it may have been deleted)`);
+    const title = String(view.fields.title ?? "");
+    const status = String(view.fields.status ?? "open");
+    if (action === "update") {
+      const set: Record<string, string | null> = {};
+      if (str(op.title)) set.title = str(op.title)!;
+      if (op.planned_day !== undefined) set.plannedDate = op.planned_day === null ? null : dayOf(op.planned_day, "planned_day") ?? null;
+      if (op.due !== undefined) set.dueAt = op.due === null ? null : instantFrom(turn, op.due, "due", typeof view.fields.dueAt === "string" ? new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", minute: "2-digit", timeZone: turn.timeZone }).format(new Date(view.fields.dueAt)) : "23:59")?.at ?? null;
+      if (!Object.keys(set).length) throw new ToolArgumentError("update needs title, planned_day or due");
+      push(turn, { capability: "todo.update", set, targetId: view.id } as CardOperationIntent, `change to-do "${title}"`);
+    } else if (action === "complete" || action === "reopen" || action === "delete") {
+      if (action === "complete" && status === "completed") throw new ToolArgumentError(`"${title}" is already completed`);
+      if (action === "reopen" && status !== "completed") throw new ToolArgumentError(`"${title}" is not completed`);
+      push(turn, { capability: `todo.${action}`, shown: { status, title }, targetId: view.id } as CardOperationIntent, `${action} to-do "${title}"`);
+    } else throw new ToolArgumentError("action is create, update, complete, reopen or delete");
+  }
+  return done(turn, ops.length);
+}
+
+/* ── notes ─────────────────────────────────────────────────────────── */
+
+const CHANNELS = ["phone", "meeting", "message", "email", "other"];
+const DIRECTIONS = ["incoming", "outgoing", "mutual"];
+
+export async function proposeNote(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
+  const ops = opsOf(args);
+  for (const op of ops) {
+    const body = str(op.body);
+    if (!body) throw new ToolArgumentError("a note needs a body (the user's own words)");
+    const title = str(op.title) ?? body.split(/(?<=[。.!！？?])\s*/u)[0].slice(0, 40);
+    const people = await peopleOf(turn, op.people);
+    const interaction = op.interaction && typeof op.interaction === "object" ? (op.interaction as Record<string, unknown>) : null;
+    let interactionSet: Record<string, unknown> | undefined;
+    if (interaction) {
+      const met = await peopleOf(turn, interaction.people);
+      if (!met.length) throw new ToolArgumentError("an interaction needs the people the user actually met / called / wrote to");
+      for (const person of met) if (!people.some((item) => item.id === person.id)) people.push(person);
+      const channel = str(interaction.channel) ?? "other";
+      const direction = str(interaction.direction) ?? "mutual";
+      if (!CHANNELS.includes(channel)) throw new ToolArgumentError(`channel is one of ${CHANNELS.join(", ")}`);
+      if (!DIRECTIONS.includes(direction)) throw new ToolArgumentError(`direction is one of ${DIRECTIONS.join(", ")}`);
+      const day = dayOf(interaction.day, "interaction.day") ?? new Intl.DateTimeFormat("en-CA", { day: "2-digit", month: "2-digit", timeZone: turn.timeZone, year: "numeric" }).format(new Date(turn.now));
+      interactionSet = { actualContactIds: met.map((person) => person.id), channel, direction, occurredOn: day, precision: "day" };
+    }
+    const contactIds = [...new Set(people.map((person) => person.id))].sort();
+    push(turn, { capability: "memo.create", set: { body, contactIds, ...(interactionSet ? { interaction: interactionSet } : {}), names: Object.fromEntries(people.map((person) => [person.id, person.name])), title } } as CardOperationIntent, `new note "${title}"`);
+  }
+  return done(turn, ops.length);
+}
+
+/* ── schedule items and private events ────────────────────────────── */
+
+export async function proposeSchedule(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
+  const ops = opsOf(args);
+  for (const op of ops) {
+    const action = str(op.action) ?? "create";
+    const kind = str(op.kind) ?? "schedule";
+    if (kind !== "schedule" && kind !== "private_event") throw new ToolArgumentError("kind is schedule or private_event");
+    if (action === "create") {
+      const title = str(op.title);
+      if (!title) throw new ToolArgumentError("a new item needs a title");
+      const allDay = op.all_day === true;
+      const start = instantFrom(turn, op.starts, "starts", allDay ? "00:00" : undefined);
+      if (!start) throw new ToolArgumentError("starts is required");
+      const end = instantFrom(turn, op.ends, "ends");
+      if (end && Date.parse(end.at) <= Date.parse(start.at)) throw new ToolArgumentError("ends must be after starts");
+      if (kind === "private_event") {
+        push(turn, { capability: "privateEvent.create", set: { startsAt: start.at, title, ...(end ? { endsAt: end.at } : {}), ...(str(op.location) ? { venue: str(op.location) } : {}), ...(allDay || start.dayOnly ? { allDay: true } : {}) } } as CardOperationIntent, `new private event "${title}"`);
+      } else {
+        const people = await peopleOf(turn, op.people);
+        push(turn, { capability: "schedule.create", set: { startsAt: start.at, timeZone: turn.timeZone, title, ...(end ? { endsAt: end.at } : {}), ...(allDay || start.dayOnly ? { allDay: true } : {}), ...(people.length ? { contactIds: people.map((person) => person.id) } : {}) }, shown: { events: [], ...(people.length ? { names: Object.fromEntries(people.map((person) => [person.id, person.name])) } : {}) } } as CardOperationIntent, `new schedule item "${title}"`);
+      }
+      continue;
+    }
+    const ref = str(op.ref);
+    if (!ref) throw new ToolArgumentError(`${action} needs the item's ref`);
+    if (kind === "private_event") {
+      const id = idOf(ref, "event");
+      const event = await turn.records?.privateEvents?.get(turn.input.actorId, id).catch(() => null);
+      if (!event) throw new ToolArgumentError(`${ref} is not one of the user's private events`);
+      if (action === "delete") {
+        const references = await turn.records?.privateEvents?.references(turn.input.actorId, id).catch(() => []);
+        push(turn, { capability: "privateEvent.delete", expectedVersion: event.version, shown: { references: references?.length ?? 0, startsAt: event.startsAt, title: event.title, ...(event.allDay ? { allDay: true } : {}) }, targetId: id } as CardOperationIntent, `delete private event "${event.title}"`);
+      } else if (action === "update") {
+        const start = instantFrom(turn, op.starts, "starts");
+        const end = instantFrom(turn, op.ends, "ends");
+        const set = { ...(str(op.title) ? { title: str(op.title) } : {}), ...(start ? { startsAt: start.at } : {}), ...(end ? { endsAt: end.at } : {}), ...(str(op.location) ? { venue: str(op.location) } : {}) };
+        if (!Object.keys(set).length) throw new ToolArgumentError("update needs title, starts, ends or location");
+        push(turn, { capability: "privateEvent.update", expectedVersion: event.version, set, shown: { before: { endsAt: event.endsAt ?? null, startsAt: event.startsAt, title: event.title, venue: event.venue ?? null }, title: event.title }, targetId: id } as CardOperationIntent, `change private event "${event.title}"`);
+      } else throw new ToolArgumentError("action is create, update or delete");
+      continue;
+    }
+    const view = await readOne(turn, "schedule", idOf(ref, "schedule"));
+    if (!view) throw new ToolArgumentError(`${ref} is not one of the user's schedule items`);
+    const repeats = typeof view.fields.recurrence === "string" ? (view.fields.recurrence as "daily" | "weekly" | "monthly") : null;
+    const zone = typeof view.fields.timeZone === "string" ? view.fields.timeZone : turn.timeZone;
+    const title = String(view.fields.title ?? "");
+    const scope = str(op.scope) ?? (repeats ? null : "single");
+    if (repeats && scope !== "this_occurrence" && scope !== "whole_series") throw new ToolArgumentError(`"${title}" repeats ${repeats}: say scope this_occurrence (with occurrence_day) or whole_series; ask the user if they did not say`);
+    const occurrenceDate = dayOf(op.occurrence_day, "occurrence_day");
+    if (scope === "this_occurrence" && !occurrenceDate) throw new ToolArgumentError("this_occurrence needs occurrence_day");
+    if (action === "delete") {
+      push(turn, { capability: "schedule.delete", set: { scope: scope as "single", ...(occurrenceDate ? { occurrenceDate } : {}) }, shown: { repeats, startsAt: String(view.fields.startsAt), timeZone: zone, title }, targetId: view.id } as CardOperationIntent, `delete schedule item "${title}"`);
+    } else if (action === "update") {
+      const start = instantFrom(turn, op.starts, "starts");
+      const end = instantFrom(turn, op.ends, "ends");
+      if (!start && !end) throw new ToolArgumentError("update needs starts or ends");
+      push(turn, { capability: "schedule.update", set: { scope: (scope === "single" ? "whole_series" : scope) as "whole_series", ...(occurrenceDate ? { occurrenceDate } : {}), ...(start ? { startsAt: start.at } : {}), ...(end ? { endsAt: end.at } : {}) }, shown: { before: { endsAt: typeof view.fields.endsAt === "string" ? view.fields.endsAt : null, startsAt: String(view.fields.startsAt) }, repeats, timeZone: zone, title }, targetId: view.id } as CardOperationIntent, `change schedule item "${title}"`);
+    } else throw new ToolArgumentError("action is create, update or delete");
+  }
+  return done(turn, ops.length);
+}
+
+/* ── contacts ──────────────────────────────────────────────────────── */
+
+const FIELD_OF: Record<string, string> = { company: "organization", email: "email", name: "displayName", phone: "phone", title: "role" };
+
+export async function proposeContact(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
+  const ops = opsOf(args);
+  for (const op of ops) {
+    const action = str(op.action) ?? "create";
+    const values: Record<string, string> = {};
+    for (const [said, field] of Object.entries(FIELD_OF)) if (str(op[said])) values[field] = str(op[said])!;
+    if (action === "create") {
+      if (!values.displayName) throw new ToolArgumentError("a new contact needs a name");
+      push(turn, { capability: "contact.create", set: { ...values, displayName: values.displayName } } as CardOperationIntent, `new contact "${values.displayName}"`);
+      continue;
+    }
+    const ref = str(op.ref);
+    if (!ref) throw new ToolArgumentError(`${action} needs the contact's ref`);
+    const view = await readOne(turn, "contact", idOf(ref, "contact"));
+    if (!view) throw new ToolArgumentError(`${ref} is not one of the user's contacts`);
+    const name = String(view.fields.displayName ?? "");
+    if (action === "update") {
+      if (!Object.keys(values).length) throw new ToolArgumentError("update needs name, company, title, email or phone");
+      push(turn, { capability: "contact.update", set: values, targetId: view.id } as CardOperationIntent, `change contact "${name}"`);
+    } else if (action === "delete") {
+      push(turn, { capability: "contact.delete", effects: [], targetId: view.id } as CardOperationIntent, `delete contact "${name}" (their notes and to-dos are kept)`);
+    } else throw new ToolArgumentError("action is create, update or delete");
+  }
+  return done(turn, ops.length);
+}
+
+/* ── memory and scheduled tasks ────────────────────────────────────── */
+
+export async function proposeMemoryOrRule(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
+  const ops = opsOf(args);
+  for (const op of ops) {
+    const action = str(op.action) ?? "remember";
+    if (action === "remember") {
+      const content = str(op.content);
+      if (!content) throw new ToolArgumentError("remember needs content");
+      const category = (str(op.category) ?? "preference") as AgentMemoryCategory;
+      if (!AGENT_MEMORY_CATEGORIES.includes(category)) throw new ToolArgumentError(`category is one of ${AGENT_MEMORY_CATEGORIES.join(", ")}`);
+      const appliesTo = (strList(op.applies_to).length ? strList(op.applies_to) : ["all"]) as AgentMemoryTask[];
+      if (appliesTo.some((task) => !AGENT_MEMORY_TASKS.includes(task))) throw new ToolArgumentError(`applies_to items are ${AGENT_MEMORY_TASKS.join(", ")}`);
+      push(turn, { capability: "memory.create", set: { appliesTo, category, content, structured: null }, sourceMessageRef: `agent-request:${turn.input.requestId}` } as CardOperationIntent, `remember "${content}"`);
+      continue;
+    }
+    const ref = str(op.ref);
+    if (!ref) throw new ToolArgumentError(`${action} needs a ref from list_memories or list_rules`);
+    if (action === "change_memory" || action === "forget") {
+      const id = ref.replace(/^memory:/u, "");
+      const entry = turn.memory?.entries.find((item) => item.memoryId === id && item.status === "active");
+      if (!entry) throw new ToolArgumentError(`${ref} is not a saved memory entry`);
+      const shown = { appliesTo: entry.appliesTo, category: entry.category, content: entry.content, structured: entry.structured, ...(entry.validUntil ? { validUntil: entry.validUntil } : {}) };
+      if (action === "forget") push(turn, { capability: "memory.delete", expectedRevision: entry.revision, shown, targetId: id } as CardOperationIntent, `forget "${entry.content}"`);
+      else {
+        const content = str(op.content);
+        if (!content) throw new ToolArgumentError("change_memory needs the new content");
+        push(turn, { capability: "memory.update", expectedRevision: entry.revision, set: { content }, shown, targetId: id } as CardOperationIntent, `change memory "${entry.content}" → "${content}"`);
+      }
+      continue;
+    }
+    const capability = { cancel_rule: "rule.cancel", pause_rule: "rule.pause", resume_rule: "rule.resume" }[action];
+    if (!capability) throw new ToolArgumentError("action is remember, change_memory, forget, pause_rule, resume_rule or cancel_rule (new scheduled tasks are not made here in this version)");
+    const id = ref.replace(/^rule:/u, "");
+    const rule = (await turn.deps.rules?.list(turn.input.actorId))?.find((item) => item.automationId === id);
+    if (!rule) throw new ToolArgumentError(`${ref} is not one of the user's scheduled tasks`);
+    push(turn, { capability, expectedVersion: rule.version, shown: rule, targetId: id } as CardOperationIntent, `${action.replace("_rule", "")} scheduled task "${rule.title}"`);
+  }
+  return done(turn, ops.length);
+}
+
+/* ── undo ──────────────────────────────────────────────────────────── */
+
+/**
+ * The opposite of a confirmed card item of this session, as a new card: a created to-do / schedule item / private event /
+ * contact is deleted, a completed to-do reopened, a changed to-do changed back. Other items cannot be undone here.
+ */
+export async function proposeUndo(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
+  const history = turn.deps.cardHistory ? await turn.deps.cardHistory((turn.sessionState?.toolCards ?? []).map((item) => item.requestId)) : [];
+  const wanted = str(args.card);
+  const card = wanted ? history.find((item) => item.requestId === wanted) : [...history].reverse().find((item) => item.operations.some((op) => op.status === "succeeded" || op.status === "completed"));
+  if (!card) return { ok: false, note: "No confirmed card in this conversation to undo." };
+  const undone: string[] = [];
+  const skipped: string[] = [];
+  for (const op of card.operations) {
+    if (op.status !== "succeeded" && op.status !== "completed") continue;
+    const created = op.resultRef ?? op.target?.id;
+    if (op.capability === "todo.create" && created) {
+      const view = await readOne(turn, "todo", created.replace(/^(todo|tasks?):/u, ""));
+      if (view) {
+        push(turn, { capability: "todo.delete", shown: { status: String(view.fields.status ?? "open"), title: String(view.fields.title ?? "") }, targetId: view.id } as CardOperationIntent, `delete to-do "${view.fields.title}" (undo)`);
+        undone.push(op.text);
+        continue;
+      }
+    }
+    if (op.capability === "todo.complete" && op.target) {
+      const view = await readOne(turn, "todo", op.target.id);
+      if (view && view.fields.status === "completed") {
+        push(turn, { capability: "todo.reopen", shown: { status: "completed", title: String(view.fields.title ?? "") }, targetId: view.id } as CardOperationIntent, `reopen to-do "${view.fields.title}" (undo)`);
+        undone.push(op.text);
+        continue;
+      }
+    }
+    if (op.capability === "contact.create" && created) {
+      const view = await readOne(turn, "contact", created.replace(/^contacts?:/u, ""));
+      if (view) {
+        push(turn, { capability: "contact.delete", effects: [], targetId: view.id } as CardOperationIntent, `delete contact "${view.fields.displayName}" (undo)`);
+        undone.push(op.text);
+        continue;
+      }
+    }
+    skipped.push(op.text);
+  }
+  return compact({ cannot_undo_here: skipped, note: undone.length ? "The undo is on this turn's confirmation card; nothing changes until the user confirms it." : "None of that card's items can be undone from the conversation.", ok: undone.length > 0, undoing: undone });
+}

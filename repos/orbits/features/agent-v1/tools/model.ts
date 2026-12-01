@@ -42,6 +42,8 @@ export interface ToolModelCall {
   /** The turn's deadline (epoch ms): the call's timeout never runs past it. */
   deadline?: number;
   apiKey?: string | null;
+  /** "auto" by default; "none" or a named function to force the last answer. */
+  toolChoice?: "auto" | "none" | "required" | { type: "function"; function: { name: string } };
 }
 
 function scrubbed(messages: readonly ChatMessage[], requestId: string): { messages: ChatMessage[]; withheld: number } {
@@ -74,7 +76,7 @@ export async function callToolModel(call: ToolModelCall): Promise<ToolModelResul
   const model = mainModelName();
   const { messages, withheld } = scrubbed(call.messages, call.requestId);
   if (withheld) emitTrace({ node: "tools", requestId: call.requestId, type: "model.contact_methods_withheld", withheld });
-  const body = { messages, model, stream: false, tool_choice: "auto", tools: call.tools, temperature: 0.2 };
+  const body = { messages, model, stream: false, temperature: 0.2, ...(call.tools.length ? { tool_choice: call.toolChoice ?? "auto", tools: call.tools } : {}) };
   const fetchImplementation = call.fetchImplementation ?? fetch;
   const left = call.deadline ? Math.max(1_000, call.deadline - Date.now()) : Number.POSITIVE_INFINITY;
   const timeoutMs = Math.min(call.timeoutMs ?? TOOL_MODEL_TIMEOUT_MS, left);

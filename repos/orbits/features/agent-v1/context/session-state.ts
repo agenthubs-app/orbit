@@ -114,6 +114,8 @@ export interface AgentSessionState {
    * reading and the reply as references and names (conversation/bridge.ts; at most 30 turns). Absent under legacy.
    */
   conversation?: import("../conversation/bridge").ConversationLog;
+  /** ORBIT_AGENT_ENGINE=tools: the requests of this session that froze a card, newest last (at most 10); their state is read from the ledger. */
+  toolCards?: { requestId: string; at: string }[];
 }
 
 /**
@@ -182,6 +184,7 @@ function normalizeState(sessionId: string, value: unknown): AgentSessionState | 
     ...(raw.lastRanking && typeof raw.lastRanking.requestId === "string" && Array.isArray(raw.lastRanking.listed) && Array.isArray(raw.lastRanking.memories) ? { lastRanking: { ...raw.lastRanking, listed: raw.lastRanking.listed.filter((ref) => typeof ref === "string"), memories: raw.lastRanking.memories.filter((item) => item && typeof item.memoryId === "string" && typeof item.revision === "number") } } : {}),
     ...(lastListOf(raw.lastList) ? { lastList: lastListOf(raw.lastList)! } : {}),
     ...(normalizeLog(raw.conversation) ? { conversation: normalizeLog(raw.conversation)! } : {}),
+    ...(Array.isArray(raw.toolCards) ? { toolCards: raw.toolCards.filter((item) => item && typeof item.requestId === "string").map((item) => ({ at: String(item.at ?? ""), requestId: item.requestId })).slice(-10) } : {}),
     ...(raw.noteGoal && typeof raw.noteGoal === "object" ? { noteGoal: { followUps: raw.noteGoal.followUps === true, interactions: raw.noteGoal.interactions === true, setAt: String(raw.noteGoal.setAt ?? "") } } : {}),
   };
 }

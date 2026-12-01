@@ -100,6 +100,8 @@ export interface AgentGraphDependencies {
   rules?: { list(actorId: string): Promise<readonly RuleSnapshot[]> };
   /** Tool-use engine: account-level reads (own profile, plan tier and usage, inbox, plans, card scans; absent: said as unavailable). */
   account?: import("../tools/account").ToolAccountAccess;
+  /** Tool-use engine: this session's earlier cards as the ledger has them now (by request id). */
+  cardHistory?: (requestIds: readonly string[]) => Promise<import("../tools/writes").ToolCardRecord[]>;
 }
 
 export interface AgentGraphInput {

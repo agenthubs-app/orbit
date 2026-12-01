@@ -119,7 +119,7 @@ export async function getContact(turn: ToolTurn, args: Args): Promise<Record<str
 /* ── find_people ────────────────────────────────────────────────────── */
 
 const WHY: Record<PersonCandidate["why"], string> = {
-  about: "named in the words",
+  about: "the saved name holds these words",
   alias: "a saved nickname",
   company: "the company said",
   full: "the full name",
@@ -176,6 +176,15 @@ export async function findPeople(turn: ToolTurn, args: Args): Promise<Record<str
   try {
     const world = await loader.personWorld(input);
     candidates = resolvePerson(input, world);
+    // a name that holds the words ("小林" → 小林健), honorifics taken off, from the contacts the search returned
+    if (!candidates.some((item) => item.why !== "near")) {
+      const bare = said.replace(/^@/u, "").replace(/(さん|様|さま|先生|老师|老師|总|總|经理|經理|女士|先生|部長|课长|課長|社長|san|sama)$/iu, "").trim().toLocaleLowerCase();
+      if ([...bare].length >= 2) {
+        const world = await loader.personWorld({ ...input, mention: bare });
+        const holding = world.contacts.filter((item) => item.name.toLocaleLowerCase().replace(/\s+/gu, "").includes(bare.replace(/\s+/gu, "")));
+        if (holding.length) candidates = [...holding.map((item) => ({ contactId: item.id, why: "about" as PersonCandidate["why"] })), ...candidates];
+      }
+    }
     // variant spellings (traditional / simplified / Japanese forms) when the typed form found no one
     if (!candidates.some((item) => item.why !== "near")) {
       for (const spelling of variantSpellings(said, 4)) {
