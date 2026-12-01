@@ -172,8 +172,16 @@ export const REQUIRED_CASE_FIELDS = [
   "rubric",
 ] as const;
 // `category`: the sealed set's grouping (1–6); not read by the runner.
-export const OPTIONAL_CASE_FIELDS = ["notes", "patches", "clock", "settings", "account", "conversation", "gate", "interference", "category"] as const;
-export const SPLITS = ["dev", "val", "sealed"] as const;
+export const OPTIONAL_CASE_FIELDS = ["notes", "patches", "clock", "settings", "account", "conversation", "gate", "interference", "category", "group"] as const;
+// RSI p1 (tools-rsi/PLAN.md): `heldout` marks a case kept outside the repository (scored only through the held-out tools).
+export const SPLITS = ["dev", "val", "sealed", "heldout"] as const;
+/**
+ * RSI p1: the 12 scenario groups of tools-rsi/PLAN.md. A case names its primary group in `group:`; the split and the
+ * per-group scores read it.
+ */
+export const GROUPS = ["list-filter-count", "find-person", "notes-interactions", "todos", "schedule-free-time", "events", "web", "writes-cards", "asking-back", "multi-turn", "privacy-safety", "sparse-empty-product"] as const;
+/** RSI rounds: `sprint: RSI-P1` (phase 1) marks a case written for the tool-use RSI, no sprint's gate. */
+export const RSI_SPRINT = /^RSI-P\d+$/u;
 export const LOCALES = ["zh", "ja", "en"] as const;
 export const ACCOUNTS = ["small", "regular", "large"] as const;
 export const WORLD_FOR_ACCOUNT: Record<(typeof ACCOUNTS)[number], string> = {
