@@ -8,7 +8,7 @@ export default async function IorbitSettingsPage({searchParams}:{searchParams:Pr
    const { nsSettingsIorbitFixture } = await import("../../../../../shared/mock/ns-design/settings-iorbit");
    return <NsIorbitScreen fixture={nsSettingsIorbitFixture(typeof params.nsfx === "string" ? params.nsfx : undefined)}/>;
   }
-
+  return <NsIorbitScreen/>;
  }
  return <LegacyIorbitSettingsPage/>;
 }

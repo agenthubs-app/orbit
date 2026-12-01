@@ -135,12 +135,16 @@ export function createStorageAccountAppearancePreferenceProvider({
         mutationId: mutation.mutationId,
       };
       const preferenceRecordId = accountAppearanceRecordId(actorId);
+      const existingPreference = await store.getRecord({
+        collectionName: ACCOUNT_APPEARANCE_LIVE_RECORD_COLLECTIONS.preferences,
+        includeDeleted: true, recordId: preferenceRecordId, workspaceId,
+      });
       await store.upsertRecord({
         collectionName: ACCOUNT_APPEARANCE_LIVE_RECORD_COLLECTIONS.preferences,
-        createdAt: current.updatedAt ?? version,
+        createdAt: existingPreference?.createdAt ?? current.updatedAt ?? version,
         evidenceIds: [],
         lifecycleState: "active",
-        payload: { actorId, ...preference },
+        payload: { ...(existingPreference?.lifecycleState === "active" ? existingPreference.payload : {}), actorId, ...preference },
         recordId: preferenceRecordId,
         searchText: "",
         sourceId: `account-appearance:${preferenceRecordId}`,

@@ -621,3 +621,6 @@ export type { AccountTierContract, AccountUsageContract, AccountUsageFeatureCont
 export type { ProfileAvatarContract, ProfileAvatarStyleCode } from "./profile";
 // 2026-12-01 新风格外观（主色 + 背景）按账户保存：GET/PUT /api/account/appearance-preference
 export type { AccountAccentCode, AccountAppearancePreferenceContract, AccountAppearancePreferenceSaveReceiptContract, AccountBackgroundCode } from "./account-appearance-preference";
+
+// G1e: account recommendation basis (App needs sync:contract).
+export type { AccountRecommendationBasisCode, AccountRecommendationBasisPreferenceContract, AccountRecommendationBasisPreferenceSaveReceiptContract } from "./account-recommendation-basis";

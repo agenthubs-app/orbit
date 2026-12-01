@@ -1911,3 +1911,12 @@ export const ST_G1D = {
   },
   hoursCount: {ja:"{n}時間",zh:"{n} 小时",en:"{n} hours"}
 } satisfies Record<string, NsText>;
+
+// G1e: real iOrbit reads/mutations (append-only during T1 translation work).
+export const ST_G1E = {
+ manualMemory: {ja:"自分で追加",zh:"自行添加",en:"Added by you"},
+ loading: {ja:"読み込み中",zh:"加载中",en:"Loading"},
+ loadFailed: {ja:"読み込めませんでした。接続を確認してもう一度お試しください。",zh:"加载失败，请检查网络后重试。",en:"Could not load this. Check your connection and try again."},
+ saveFailed: {ja:"保存できませんでした。最新の設定を確認して、もう一度お試しください。",zh:"保存未确认，请检查最新设置后重试。",en:"Save unconfirmed. Review the latest settings and try again."},
+ retry: {ja:"もう一度試す",zh:"重试",en:"Retry"},
+} as const;

@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { nsEnabledPages, nsPageFor } from "../../app/(app)/app/orbit-ns/ns-routes";
 
-test("G1d keeps the unresolved iOrbit recommendation preference fixture-only", () => {
+test("G1e opens real iOrbit settings only behind its live-ready flag", () => {
  const live=nsEnabledPages({NODE_ENV:"production",ORBIT_NS:"all",ORBIT_REDESIGN_MOCK:"all"});
- assert.equal(nsPageFor("/app/settings/iorbit",live),null);
+ assert.equal(nsPageFor("/app/settings/iorbit",live),"settingsIorbit");
  const fixture=nsEnabledPages({NODE_ENV:"development",ORBIT_NS:"all",ORBIT_REDESIGN_MOCK:"ns-settingsIorbit"});
  assert.equal(nsPageFor("/app/settings/iorbit",fixture),"settingsIorbit");
 });

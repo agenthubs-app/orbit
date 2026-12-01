@@ -96,6 +96,48 @@
       "kind": "alias",
       "type": "AccountLanguagePreferenceSaveReceiptContract"
     },
+    "account-recommendation-basis.ts::AccountRecommendationBasisCode": {
+      "kind": "enum",
+      "values": [
+        "'plan'",
+        "'supply_demand'"
+      ]
+    },
+    "account-recommendation-basis.ts::AccountRecommendationBasisPreferenceContract": {
+      "kind": "object",
+      "members": {
+        "basis": {
+          "optional": false,
+          "kind": "text",
+          "type": "AccountRecommendationBasisCode"
+        },
+        "updatedAt": {
+          "optional": false,
+          "kind": "text",
+          "type": "string | null"
+        }
+      }
+    },
+    "account-recommendation-basis.ts::AccountRecommendationBasisPreferenceSaveReceiptContract": {
+      "kind": "object",
+      "members": {
+        "basis": {
+          "optional": false,
+          "kind": "text",
+          "type": "AccountRecommendationBasisCode"
+        },
+        "mutationId": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "updatedAt": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        }
+      }
+    },
     "account-register.ts::AccountRegisterConsent": {
       "kind": "object",
       "members": {
@@ -17452,6 +17494,9 @@
         "AccountExportScope",
         "AccountLanguagePreferenceSaveContract",
         "AccountLanguagePreferenceSaveReceiptContract",
+        "AccountRecommendationBasisCode",
+        "AccountRecommendationBasisPreferenceContract",
+        "AccountRecommendationBasisPreferenceSaveReceiptContract",
         "AccountRegisterConsent",
         "AccountRegisterEmailVerification",
         "AccountRegisterRequest",
