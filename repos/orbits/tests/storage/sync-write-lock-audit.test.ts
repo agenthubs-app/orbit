@@ -25,6 +25,9 @@ export const SYNC_WRITE_MANIFEST: Readonly<Record<string, SyncWritePolicy>> = {
   "features/account/controlled-ops/email-change.ts": { policy: "non-sync", statements: 2, collections: "auth_users (re-keyed sign-in row) and the account's own profile contact email; takes the commit-order lock" },
   // 2026-11-27 分档：build-time operator script only (scripts/account-ops.ts set-tier); one auth_users row (payload.tier).
   "features/account/controlled-ops/account-tier.ts": { policy: "non-sync", statements: 1, collections: "auth_users (payload.tier); takes the commit-order lock" },
+  // 2026-11-28 改名：build-time operator script only (scripts/account-ops.ts rename). The profile name goes through the
+  // product's profile service (live record store, locked); the one direct statement re-names the auth_users row.
+  "features/account/controlled-ops/display-name.ts": { policy: "non-sync", statements: 1, collections: "auth_users (payload.displayName, only when it still equals the old name)" },
   // Build-time operator script only (scripts/account-ops.ts merge): one transaction behind the commit-order lock.
   "features/account/controlled-ops/account-merge.ts": { policy: "locked", statements: 6, how: "runControlledAccountMerge takes acquireSyncCommitOrderLock before moving the old account's records (delete + insert under the owner guard)" },
   "features/account/data-rights/reauth.ts": { policy: "non-sync", statements: 2, collections: "account_reauth_receipts and account_reauth_limits" },

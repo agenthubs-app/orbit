@@ -16,12 +16,13 @@ import { AccountProfilePage } from "../../../app/(app)/app/orbit-2026/account/Ac
 import { AccountOverviewPage } from "../../../app/(app)/app/orbit-2026/account-rights/AccountOverviewPage";
 import { ExportsPage } from "../../../app/(app)/app/orbit-2026/account-rights/ExportsPage";
 import { NotificationSettingsPageClient } from "../../../app/(app)/app/settings/notifications/NotificationSettingsPageClient";
-import SettingsTasks from "../../../app/(app)/app/settings/tasks/page";
-import SettingsSchedule from "../../../app/(app)/app/settings/schedule/page";
-import SettingsAppearance from "../../../app/(app)/app/settings/appearance/page";
-import SettingsIntegrations from "../../../app/(app)/app/settings/integrations/page";
-import SettingsIorbit from "../../../app/(app)/app/settings/iorbit/page";
-import SettingsAgentConnections from "../../../app/(app)/app/settings/agent-connections/page";
+// Route pages split by ORBIT_NS (G1d) are async server components now; the sweep renders the old client page they fall back to.
+import SettingsTasks from "../../../app/(app)/app/settings/tasks/LegacyScheduledTasksPage";
+import SettingsSchedule from "../../../app/(app)/app/settings/schedule/LegacyScheduleSettingsPage";
+import SettingsAppearance from "../../../app/(app)/app/settings/appearance/LegacyAppearanceSettingsPage";
+import SettingsIntegrations from "../../../app/(app)/app/settings/integrations/LegacyIntegrationsSettingsPage";
+import SettingsIorbit from "../../../app/(app)/app/settings/iorbit/LegacyIorbitSettingsPage";
+import SettingsAgentConnections from "../../../app/(app)/app/settings/agent-connections/LegacyAgentConnectionsSettingsPage";
 import SettingsHelp from "../../../app/(app)/app/settings/help/page";
 import { TaskContainer } from "../../../app/(app)/app/orbit-2026/task/TaskContainer";
 import { TodoTaskSlot } from "../../../app/(app)/app/orbit-2026/todo/TodoTaskSlot";

@@ -150,7 +150,11 @@ test.before(async () => {
     };
     const Page = SWEEP_PAGES[f.page];
     createRoot(document.getElementById("root")).render(<OrbitAskProvider><Orbit2026Shell language="zh" signedIn><Page /></Orbit2026Shell></OrbitAskProvider>);
-  `, { ...SHELL_STUBS, "^next-auth/react$": `${SHELL_STUBS["^next-auth/react$"]}\nexport const signIn = () => {}; export const getSession = async () => null;` });
+  `, { ...SHELL_STUBS, "^next-auth/react$": `${SHELL_STUBS["^next-auth/react$"]}\nexport const signIn = () => {}; export const getSession = async () => null;`,
+    // New-style pages (settings split pages, the avatar picker on account) load fonts through next/font/google.
+    "^next/font/google$": `const font = () => ({ className: "", variable: "", style: {} }); export const Inter = font; export const Noto_Sans_JP = font; export const Noto_Sans_SC = font;` });
+  // The new-style kit tokens @import Google Fonts; the sandbox aborts every network request, which would reject addStyleTag.
+  code = { ...code, css: code.css.replace(/@import\s+(?:url\(\s*)?(["'])[^"']*\1\s*\)?[^;]*;/g, "") };
 });
 
 async function openCase(browser: Browser, key: string, item: PageCase, state: State, width: number): Promise<Page> {
