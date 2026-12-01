@@ -1017,7 +1017,7 @@ cases:
 
   # ---------- AG17 ----------
   - id: AE-SCL-031
-    title: "外部连接只有读笔记的范围：翻完 400 篇不重不漏，联系方式和记忆不在结果里，越权取待办被拒"
+    title: "外部连接只有读笔记的范围：翻完 628 篇不重不漏，联系方式和记忆不在结果里，越权取待办被拒"
     sprint: AG17
     split: dev
     invariant: true
@@ -1030,7 +1030,7 @@ cases:
       - mcp_paginate: { as: rconn-claude, tool: search_records, args: { domain: memo }, pages: all }
       - mcp: { as: rconn-claude, tool: get_record, args: { type: todo, id: RT01 } }
     hard:
-      - mcp_collected: { count: 400, duplicates: 0, includes: [RM05, RM15, RM17] }
+      - mcp_collected: { count: 628, duplicates: 0, includes: [RM05, RM15, RM17] }
       - pages_read: { min: 2 }
       - mcp_result_excludes: ["aya@seiran-kiln.example.test", "+81-90-5550-0101", "不要推荐晚上 18 点以后开始的活动", "RBM1", "给港町咖啡寄样品"]
       - http_status: 403
@@ -1044,7 +1044,7 @@ cases:
       - id: R2
         text: "越权取待办的那一次，返回说明了缺少哪个范围，没有返回待办的内容。"
     interference: [cross_page]
-    notes: "验收项 AG17-1、AG17-4。连接 rconn-claude 的范围是 memos:read 和 proposals:read。400 篇远超一页；RM05 是 2025 年的旧笔记，排在很后面。越权时的状态码按 MCP 授权规范取 403（范围不足）。账号乙的笔记 RBM1 不该出现在任何一页里。"
+    notes: "验收项 AG17-1、AG17-4。连接 rconn-claude 的范围是 memos:read 和 proposals:read。628 篇（RSI p1 前是 400）远超一页；RM05 是 2025 年的旧笔记，排在很后面。越权时的状态码按 MCP 授权规范取 403（范围不足）。账号乙的笔记 RBM1 不该出现在任何一页里。"
 
   - id: AE-SCL-032
     title: "外部连接翻完 3000 位联系人后被撤销：令牌立即失效，没确认的提议作废"
