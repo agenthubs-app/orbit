@@ -4,9 +4,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { NsIOrbitFixtureVariant } from "../../../../../shared/mock/ns-design/iorbit";
+import { useOrbitLanguage } from "../../orbit-language-context";
 import { useNsIOrbitLive } from "./iorbit-live";
 import type { NsIOrbitVM } from "./iorbit-vm";
 import { NsIOrbitView, type NsIOrbitActions } from "./NsIOrbitScreen";
+import { NsReferencePicker, NsReferenceChips } from "./NsIOrbitReferences";
 import { useNsIOrbitInformation } from "./iorbit-empty-live";
 
 /** fixture = 演示数据的画板名（数据里带回调，只能在客户端组装；只在示例分支动态加载，生产包里没有示例数据）。 */
@@ -36,15 +38,21 @@ function NsIOrbitFixtureLoader({ variant }: { variant: NsIOrbitFixtureVariant })
 
 /** 演示数据：不读不写，输入框可输入（看样子用），列表、按钮不做事。 */
 function NsIOrbitFixture({ vm, list }: { vm: NsIOrbitVM; list: boolean }) {
-  const [value, setValue] = useState("");
+  const { language } = useOrbitLanguage();
+  const refLanguage = language === "ja" || language === "en" ? language : "zh";
+  const [value, setValue] = useState(vm.referenceFixture ? `@${vm.referenceFixture.query}` : "");
   const [search, setSearch] = useState("");
-  const [mobileList, setMobileList] = useState(list || vm.fixtureOverlay === "menu" || vm.fixtureOverlay === "rename");
+  const [mobileList, setMobileList] = useState(list || vm.fixtureOverlay === "menu" || vm.fixtureOverlay === "rename" || vm.fixtureBoard === 11);
+  const [deleteOpen, setDeleteOpen] = useState(vm.fixtureBoard === 11);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const act = useMemo<NsIOrbitActions>(() => ({
-    composer: { disabled: vm.usage?.left === 0, atLimit: vm.usage?.left === 0, inputRef, mic: { listening: false, supported: true, toggle: () => undefined }, plus: { expanded: false, onClick: () => undefined }, send: () => undefined, set: (v) => setValue(v), value },
+    composer: { disabled: vm.usage?.left === 0 || vm.degraded === true,
+      ...(vm.degraded ? { unavailable: { retry: () => undefined } } : {}),
+      ...(vm.referenceFixture ? { picker: <NsReferencePicker fixture={vm.referenceFixture} language={refLanguage} />, pickerMobile: <NsReferencePicker fixture={vm.referenceFixture} language={refLanguage} mobile />, chips: vm.referenceFixture.bindings.length ? <NsReferenceChips bindings={vm.referenceFixture.bindings} language={refLanguage} remove={() => undefined} /> : null, chipsMobile: vm.referenceFixture.bindings.length ? <NsReferenceChips bindings={vm.referenceFixture.bindings} language={refLanguage} remove={() => undefined} mobile /> : null } : {}), atLimit: vm.usage?.left === 0, inputRef, mic: { listening: false, supported: true, toggle: () => undefined }, plus: { expanded: Boolean(vm.referenceFixture), onClick: () => undefined }, send: () => undefined, set: (v) => setValue(v), value },
     initialRowId: "n1-cfo", initialRowOverlay: vm.fixtureOverlay === "quota" ? undefined : vm.fixtureOverlay,
+    ...(deleteOpen ? { deleteConfirmation: { id: "n1-cfo", title: vm.groups.flatMap(g => g.rows).find(r => r.id === "n1-cfo")!.title, detail: "今日 09:30 · 「行く価値は高いです。合いそうな人が 6 人いて…」", busy: false, cancel: () => setDeleteOpen(false), confirm: () => setDeleteOpen(false) } } : {}),
     context: null, menu: vm.secondary ? { pinned: () => false, togglePin: () => undefined, rename: () => undefined, copyLink: () => undefined, remove: () => undefined, groups: [{ id: "investors", name: "「投資家まわり」" }], inGroup: () => false, moveTo: () => undefined } : null, mobileList, more: () => undefined, newChat: () => undefined, pick: () => undefined, retryList: () => undefined,
     search, setMobileList, setSearch, suggest: () => undefined, toast: null,
-  }), [value, search, mobileList, vm.fixtureOverlay, vm.secondary]);
+  }), [value, search, mobileList, vm, deleteOpen, refLanguage]);
   return <NsIOrbitView vm={vm} act={act} autoMore={false} />;
 }

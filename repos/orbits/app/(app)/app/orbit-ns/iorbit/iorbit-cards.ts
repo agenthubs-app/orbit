@@ -147,7 +147,7 @@ export function attOfCard(card: AgentActionPreviewContract, words: AgentCardWord
     case "partially_failed":
     case "failed":
       // 卡 6 · 失敗：结果一句；有一部分做成了时列出每项的结果。
-      return { ...base, chip: { kind: "todo", label: view.chip.label }, icon: "x", ...(view.status === "partially_failed" || view.reviewButtons ? { items: items(true, false), foot: { buttons: [], note: footer } } : { n: footer }) };
+      return { ...base, chip: { kind: "todo", label: view.chip.label }, icon: state.secondary ? icon : "x", ...(state.secondary || view.status === "partially_failed" || view.reviewButtons ? { items: items(true, false), ...(state.secondary ? { n: { t: CARD_TX.items, p: { n: view.items.length } }, results: card.operations.map(op => op.status === "succeeded" || op.status === "user_confirmed") } : {}), foot: { buttons: [], note: footer } } : { n: footer }) };
     default:
       if (view.reviewButtons) return { ...base, chip: { kind: "todo", label: view.chip.label }, foot: { buttons: [], note: footer }, icon, items: items(true, false) };
       // 取り消し / 元に戻した：结果一句。

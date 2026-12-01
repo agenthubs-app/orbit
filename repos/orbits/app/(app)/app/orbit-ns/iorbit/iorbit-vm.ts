@@ -50,6 +50,7 @@ export interface NsAtt {
   /** 跟进草稿正文（.ab.drf2）：只在演示数据里出现（现有回答没有草稿卡）。 */
   draft?: { subject: string; body: string };
   foot?: { note?: NsMsg; noteIcon?: "lock" | "spin" | "check"; link?: NsBtn; buttons: NsBtn[] };
+  basis?: { links: readonly { title: string; icon: string; go(): void }[] };
   dim?: boolean;
   results?: readonly boolean[];
   /** 卡下的一行（期限切れの説明 / 操作失败）。 */
@@ -89,6 +90,9 @@ export interface NsIOrbitVM {
   secondary?: boolean;
   fixtureOverlay?: "menu" | "rename" | "quota";
   quota?: NsIOrbitUsageVM;
+  referenceFixture?: import("./NsIOrbitReferences").NsReferenceFixture;
+  fixtureBoard?: number;
+  degraded?: boolean;
   mobileGroups?: NsConvGroup[];
   historyCount?: NsMsg;
   /** 新用户信息卡：設定 › iOrbit が使う情報 的目标 / 求助；读取失败或未读到时不画。 */

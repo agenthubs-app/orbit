@@ -41,7 +41,7 @@ export function NsIOrbitUsage({ fixture, anchor, close }: { fixture?: NsIOrbitUs
     const goal = items.find(item => item.feature === "plan_new_goal");
     const dailyLimit = assessment.dailyLimit ?? plan.usage.tiers[plan.usage.tier]?.event_assessment?.day;
     const timestamp = chat ? Date.parse(chat.retryOn) : NaN;
-    if (chat && scan && goal && Number.isFinite(timestamp) && typeof dailyLimit === "number") {
+    if (chat && scan && goal && [chat.limit, scan.limit, goal.limit, assessment.limit].every(limit => Number.isFinite(limit) && limit > 0) && Number.isFinite(timestamp) && typeof dailyLimit === "number") {
       const date = new Intl.DateTimeFormat(language === "ja" ? "ja-JP" : language === "zh" ? "zh-CN" : "en-US", { month: "numeric", day: "numeric", timeZone: "Asia/Tokyo" }).format(new Date(timestamp));
       vm = { reset: { t: IO2.resets, p: { date } }, rows: [
         { key: "agent_chat", label: IO2.chatUsage, used: chat.used, limit: chat.limit },

@@ -17,15 +17,17 @@ import type { AgentTaskInteractionView } from "../../agent/agent-task-interactio
 import { groupTodosByContact } from "../../agent/iorbit-0918/iorbit-model";
 import { useAgentChat } from "../../agent/iorbit-0918/use-agent-chat";
 import { useAgentHistory } from "../../agent/iorbit-0918/use-agent-history";
-import { checkPickedReferences, ReferenceChips, ReferencePicker, useReferenceComposer, type PickerKeys } from "../../agent/iorbit-2026/ReferencePicker";
+import { checkPickedReferences, ReferenceChips, type PickerKeys } from "../../agent/iorbit-2026/ReferencePicker";
 import refStyles from "../../agent/iorbit-2026/IOrbit2026.module.css";
+import { NsReferencePicker, NsReferenceChips, useNsReferenceComposer } from "./NsIOrbitReferences";
+import { IO2 } from "./iorbit-secondary-copy";
 import type { OrbitAgentConnectionView, OrbitAgentEventView, OrbitAgentHistoryView, OrbitAgentSuggestView, OrbitAgentTodoResultView } from "../../orbit-agent-route-view-model";
 import { standardCopyFor } from "../../orbit-2026/copy/standard";
 import { agentLinkHref, agentRecordHref, cancelAgentV1, decideAgentCard, latestCard, memorySettingsHref, regenerateAgentCard, removeAgentCardItem, requestIdOfAssistantMessage, selectAgentOption, useAgentV1Session, useAnswerRecordsGone } from "../../orbit-2026/iorbit/action-preview-client";
 import { answerTextOf } from "../../orbit-2026/iorbit/confirmation-card";
 import { readIOrbitEntityDraft, type IOrbitEntityDraft } from "../../orbit-2026/iorbit/entity-draft";
 import { contactPageContextSource, createContactPageContextLoader } from "../../orbit-2026/iorbit/page-context";
-import { ConfirmDialog, Orbit2026Scope } from "../../orbit-2026/ui";
+import { Orbit2026Scope } from "../../orbit-2026/ui";
 import { useOrbitLanguage } from "../../orbit-language-context";
 import { tasksErrorMessage } from "../../tasks/tasks-client";
 import type { NsMsg, NsText } from "../ns-text";
@@ -165,9 +167,9 @@ function useChatUsage(refreshKey: unknown) {
       .then((response) => (response.ok ? response.json() : null))
       .then((body: { data?: { items?: { feature: string; used: number; limit: number }[] } } | null) => {
         const item = body?.data?.items?.find((entry) => entry.feature === "agent_chat");
-        if (!item || !(item.limit > 0)) return;
+        if (!item || !Number.isFinite(item.limit) || !(item.limit > 0)) { setUsage(null); return; }
         setUsage({ left: Math.max(0, item.limit - item.used), pct: Math.min(100, Math.round((item.used / item.limit) * 100)), used: item.used });
-      }).catch(() => undefined);
+      }).catch(() => { if (!controller.signal.aborted) setUsage(null); });
     return () => controller.abort();
   }, [refreshKey]);
   return usage;
@@ -300,7 +302,7 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
   // ——— 输入条：@ 记录（协议 3）、语音、⌘Z ———
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const refLanguage: ReferenceLanguage = lang === "ja" || lang === "en" ? lang : "zh";
-  const refs = useReferenceComposer(chat.chatDraft, chat.setChatDraft, refLanguage);
+  const refs = useNsReferenceComposer(chat.chatDraft, chat.setChatDraft, refLanguage);
   const pickerKeys = useRef<PickerKeys | null>(null);
   const refBindings = refs.bindings;
   const markGone = refs.markGone;
@@ -344,25 +346,27 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
   const reset = () => { chat.setAgentPrefill(null); setPrefillOrigin(null); refs.clear(); resetContext(); setSource(null); setRequestedDraftId(null); setMobileListState(false); };
   const newChat = () => { reset(); chat.newChat(); };
   const dictation = useDictation(lang, (text) => { chat.setChatDraft(`${chat.chatDraft}${chat.chatDraft ? " " : ""}${text}`); inputRef.current?.focus(); });
-  const refPicker = agentV1 && refs.picker ? <Orbit2026Scope language={lang} className={`${refStyles.scope} ns-refs`}><ReferencePicker composer={refs} language={refLanguage} t={oldT} keysRef={pickerKeys} onPicked={placeCaret} /></Orbit2026Scope> : null;
-  const refChips = agentV1 && refs.bindings.length ? <Orbit2026Scope language={lang} className={`${refStyles.scope} ns-refs-chips`}><ReferenceChips composer={refs} language={refLanguage} t={oldT} onRemoved={() => inputRef.current?.focus()} /></Orbit2026Scope> : null;
+  const referencePicker = (mobile: boolean) => agentV1 && refs.picker ? <NsReferencePicker key={refs.picker.mode} composer={refs} language={refLanguage} keysRef={pickerKeys} onPicked={placeCaret} mobile={mobile} /> : null;
+  const referenceChips = (mobile: boolean) => agentV1 && refs.bindings.length ? refs.bindings.some(binding => binding.gone) ? <Orbit2026Scope language={lang} className={`${refStyles.scope} ns-refs-chips`}><ReferenceChips composer={refs} language={refLanguage} t={oldT} onRemoved={() => inputRef.current?.focus()} /></Orbit2026Scope> : <NsReferenceChips bindings={refs.bindings} language={refLanguage} mobile={mobile} remove={binding => { refs.remove(binding); inputRef.current?.focus(); }} /> : null;
   const usage = useChatUsage(chat.thinking ? "busy" : `${chat.messages.length}`);
   const composer: NsComposer = {
     atLimit: usage?.left === 0,
-    chips: refChips,
+    chips: referenceChips(false),
+    chipsMobile: referenceChips(true),
     disabled: chat.thinking || usage?.left === 0 || (contextEnabled && !pageContext),
     inputRef,
     mic: { listening: dictation.listening, supported: dictation.supported, toggle: dictation.toggle },
     onKeyDown: (e) => {
-      if (agentV1 && refs.picker?.mode === "at" && pickerKeys.current?.onKeyDown(e)) return true;
+      if (agentV1 && refs.picker && pickerKeys.current?.onKeyDown(e)) return true;
       if (agentV1 && (e.metaKey || e.ctrlKey) && e.key === "z" && !e.shiftKey && refs.undo(chat.chatDraft)) { e.preventDefault(); return true; }
       return false;
     },
-    picker: refPicker,
-    ...(agentV1 ? { plus: { expanded: refs.picker?.mode === "plus", onClick: () => (refs.picker ? refs.close() : refs.openPlus(inputRef.current?.selectionStart ?? chat.chatDraft.length)) } } : {}),
+    picker: referencePicker(false),
+    pickerMobile: referencePicker(true),
+    ...(agentV1 ? { plus: { expanded: Boolean(refs.picker), onClick: () => { if (refs.picker) refs.close(); else { refs.openPlus(inputRef.current?.selectionStart ?? chat.chatDraft.length); inputRef.current?.focus(); } } } } : {}),
     send,
-    set: (value, caret) => (agentV1 ? refs.onTextChange(value, caret ?? value.length) : chat.setChatDraft(value)),
-    value: chat.chatDraft,
+    set: (value, caret) => { if (agentV1) { if (refs.picker?.mode === "plus") refs.setPlusQuery(value); else refs.onTextChange(value, caret ?? value.length); } else chat.setChatDraft(value); },
+    value: agentV1 && refs.picker?.mode === "plus" ? refs.query : chat.chatDraft,
   };
 
   // ——— 会话列表 ———
@@ -447,7 +451,7 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
         }
         if (card) {
           if (card.status === "awaiting_confirmation" || card.status === "deferred") waiting += 1;
-          parts.push({ node: <NsAgentCard secondary key={card.actionId} card={card} language={lang} online={v1.online} navigate={navigate}
+          parts.push({ node: <NsAgentCard secondary basis={doc.answer?.basis} key={card.actionId} card={card} language={lang} online={v1.online} navigate={navigate}
             onDecide={async (decision, operationId) => { const r = await decideAgentCard(card, decision, operationId); v1.noteCard(r.card); return r.ok; }}
             onRegenerate={async () => { const r = await regenerateAgentCard(card); v1.noteCard(r.card); return r.ok; }}
             onRemove={async (operationId) => { const r = await removeAgentCardItem(card, operationId); v1.noteCard(r.card); return r.ok; }} />, t: "el" });
@@ -509,6 +513,7 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
     earlier: chat.earlier.hasMore || chat.earlier.status === "error" ? { disabled: chat.earlier.status === "loading", label: chat.earlier.status === "error" ? LIVE_TX.earlierRetry : LIVE_TX.earlier, onClick: () => void chat.loadEarlier() } : undefined,
     groups,
     hasMore: history.historyPageHasMore,
+    ...(typeof history.historyPageTotal === "number" && history.storedSessions.length ? { historyCount: { t: IO2.historyCount, p: { shown: history.storedSessions.length, total: history.historyPageTotal } } } : {}),
     inChat,
     latest,
     listState: history.historyReadError ? "error" : history.historyPageLoading && !history.storedHistory.length ? "loading" : "ready",
@@ -523,11 +528,10 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
   const shownToast = history.pendingUndo ? { text: LIVE_TX.deleted, undo: () => void history.undoDeletedHistorySession() }
     : history.historyDeleteError ? { text: history.historyDeleteError, tone: "bad" as const }
       : feedback ? { text: feedback.text, ...(feedback.kind === "error" ? { tone: "bad" as const } : {}) } : toast;
-  const dialogs: ReactNode = (
-    <Orbit2026Scope language={lang}>
-      <ConfirmDialog open={Boolean(history.pendingDeleteHistory)} title={pick(LIVE_TX.deleteTitle)} message={pick(LIVE_TX.deleteMessage)} confirmLabel={pick(LIVE_TX.delete)} cancelLabel={pick(LIVE_TX.cancel)} destructive icon="trash" onConfirm={() => void history.confirmDeleteHistorySession()} onCancel={() => history.setPendingDeleteHistory(null)} />
-    </Orbit2026Scope>
-  );
+  const pendingDelete = history.pendingDeleteHistory;
+  const deleteSummary = history.storedSessions.find(session => session.id === pendingDelete?.sessionId);
+  const deleteStamp = deleteSummary ? stampOf(deleteSummary.updatedAt, lang) : null;
+  const deleteDetail = [deleteStamp ? (deleteStamp.section === "today" ? `${pick({ ja: "今日", zh: "今天", en: "Today" })} ${deleteStamp.stamp}` : deleteStamp.stamp) : "", deleteSummary?.lastMessagePreview ? `「${deleteSummary.lastMessagePreview}」` : ""].filter(Boolean).join(" · ");
   const act: NsIOrbitActions = {
     composer,
     ...(searchEnabled && chat.agentPrefill && source ? { searchLanding: {
@@ -543,7 +547,7 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
       },
     } } : {}),
     context: source ? { error: contextError ? LIVE_TX.contextFailed : null, on: contextEnabled, text: contextEnabled && pageContext ? { p: { n: pageContext.count, route: `${pageContext.route}${source.length ? ` · ${source.join(", ")}` : ""}` }, t: LIVE_TX.contextOn } : LIVE_TX.contextOff, toggle: () => void enableContext(!contextEnabled) } : null,
-    dialogs,
+    ...(pendingDelete ? { deleteConfirmation: { id: pendingDelete.id, title: pendingDelete.title, detail: deleteDetail, busy: Boolean(history.historyMutationSessionId), confirm: () => void history.confirmDeleteHistorySession(), cancel: () => history.setPendingDeleteHistory(null) } } : {}),
     menu,
     mobileList,
     more: () => { if (!history.historyPageLoading) void history.loadMoreHistory(); },

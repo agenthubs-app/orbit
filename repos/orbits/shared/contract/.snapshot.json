@@ -3738,6 +3738,11 @@
     "ai-session-page.ts::AiSessionSummaryPageContract": {
       "kind": "object",
       "members": {
+        "total": {
+          "optional": true,
+          "kind": "text",
+          "type": "number"
+        },
         "items": {
           "optional": false,
           "kind": "text",

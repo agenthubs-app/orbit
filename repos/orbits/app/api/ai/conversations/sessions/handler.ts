@@ -104,6 +104,7 @@ export function createOrbitAgentChatSessionsHandlers(
         return NextResponse.json(
           success({
             items: [],
+            total: 0,
             nextCursor: null,
             hasMore: false,
             storage: { configured: false, persisted: false },

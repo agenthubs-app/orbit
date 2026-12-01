@@ -12,6 +12,8 @@ export interface AiSessionSummaryItemContract {
 }
 
 export interface AiSessionSummaryPageContract {
+  /** Read-only count of all matching owned sessions, before the cursor; absent on older servers. */
+  total?: number;
   items: AiSessionSummaryItemContract[];
   nextCursor: string | null;
   hasMore: boolean;

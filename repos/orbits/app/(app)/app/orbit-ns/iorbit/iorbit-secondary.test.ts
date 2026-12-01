@@ -142,3 +142,18 @@ test("renaming from the open mobile list does not push a duplicate list history 
     assert.equal(page.root.root.findByType("aside").props["aria-label"], mod.exports.IO_TX.rename.ja);
   } finally { await page.close(); }
 });
+
+
+test("delete confirmation delegates confirm and cancel, and blocks both while busy", async () => {
+  const calls: string[] = [];
+  let root!: ReturnType<typeof create>;
+  const confirmation = { title: "A conversation", detail: "Last reply", busy: false, confirm: () => calls.push("confirm"), cancel: () => calls.push("cancel") };
+  await act(async () => { root = create(React.createElement(mod.exports.NsIOrbitDelete, { confirmation, mobile: true })); });
+  try {
+    await act(async () => root.root.find(n => n.type === "span" && n.props.className === "btnS").props.onClick());
+    await act(async () => root.root.find(n => n.type === "span" && n.props.className === "btnP").props.onClick());
+    assert.deepEqual(calls, ["cancel", "confirm"]);
+    await act(async () => root.update(React.createElement(mod.exports.NsIOrbitDelete, { confirmation: { ...confirmation, busy: true }, mobile: true })));
+    assert.ok(root.root.findAll(n => n.type === "span" && ["btnS", "btnP"].includes(n.props.className)).every(n => !n.props.onClick && n.props["aria-disabled"]));
+  } finally { await act(async () => root.unmount()); }
+});

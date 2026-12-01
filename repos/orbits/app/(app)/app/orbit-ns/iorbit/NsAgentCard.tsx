@@ -13,10 +13,13 @@ import { useMobile } from "../overlays/ns-overlay";
 import { useNsText } from "../ns-ui";
 import { attOfCard } from "./iorbit-cards";
 import { Att } from "./NsIOrbitScreen";
+import { agentLinkHref } from "../../orbit-2026/iorbit/action-preview-client";
+import { IO2 } from "./iorbit-secondary-copy";
 
 type Decision = "confirm" | "reject" | "retry" | "mark_done" | "abandon";
 
-export function NsAgentCard({ card, language, online, onDecide, onRegenerate, onRemove, onOpenCard, navigate, initials, secondary = false }: {
+export function NsAgentCard({ card, language, online, onDecide, onRegenerate, onRemove, onOpenCard, navigate, initials, secondary = false, basis }: {
+  basis?: { text: string; links: readonly import("../../../../../shared/contract/agent-v1").AgentAnswerLinkContract[] };
   secondary?: boolean;
   card: AgentActionPreviewContract;
   language: OrbitLanguage;
@@ -33,6 +36,7 @@ export function NsAgentCard({ card, language, online, onDecide, onRegenerate, on
   const mobile = useMobile();
   const [timeZone] = useState(deviceTimeZone);
   const [busy, setBusy] = useState(false);
+  const [basisOpen, setBasisOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   const run = (action: () => Promise<boolean>) => {
     if (busy) return;
@@ -49,6 +53,10 @@ export function NsAgentCard({ card, language, online, onDecide, onRegenerate, on
     regenerate: () => run(onRegenerate),
     remove: (operationId) => run(() => onRemove(operationId)),
   });
+  if (basis?.links.length && (card.status === "awaiting_confirmation" || card.status === "deferred")) {
+    att.foot = { ...att.foot, buttons: [{ label: basisOpen ? IO2.basisClose : IO2.basisOpen, onClick: () => setBasisOpen(open => !open) }, ...(att.foot?.buttons ?? [])] };
+    if (basisOpen) att.basis = { links: basis.links.flatMap(link => { const href = agentLinkHref(link); return href && navigate ? [{ title: link.label, icon: { memo: "note", todo: "task", schedule: "calendar", contact: "users", event: "ticket" }[link.type], go: () => navigate(href) }] : []; }) };
+  }
   const shown = initials && att.items ? { ...att, items: att.items.map((it, i) => ({ ...it, initial: initials[i] })) } : att;
   return <Att a={shown} t={t} m={mobile} secondary={secondary} />;
 }

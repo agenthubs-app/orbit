@@ -36,8 +36,47 @@ export function nsIOrbitSecondaryFixture(board: number): NsIOrbitVM {
     { key: "a0", who: "ai", parts: [{ t: "concl", text: ["行く価値は ", { b: "高い" }, "です。合いそうな人が 6 人いて、うち 2 人はプラン Step 3 の VC です。早割は 12/5 までです。"] }] },
     { key: "q1", who: "me", text: "その 2 人と、どう話を始めればいい？" },
     { key: "a1", who: "ai", parts: [{ t: "p", text: "共通の知人から入るのが自然です。" }, { t: "pts", items: [{ text: "高橋 美咲さん：第4回 交流会で会っている。前回の続きとして「シリーズA の進め方」から" }, { text: "王 浩然さん：松井 遥さんが共通の知人。先に松井さんに紹介をお願いする" }] }] });
+  if (board === 15) {
+    turns.splice(0, turns.length, { key: "q", who: "me", text: "今、誰に連絡すべき？" }, { key: "a", who: "ai", parts: [
+      { t: "concl", text: ["いちばん先は ", { b: "山本 彩さん" }, "です。約束した DD 資料の再送が 24 日止まっています。"] },
+      { t: "att", att: { key: "n1b-basis", icon: "task", title: { ja: "タスクに追加しますか？", zh: "添加到任务？", en: "Add to Task?" }, chip: { label: { ja: "確認待ち", zh: "待确认", en: "Pending" }, kind: "plain" }, items: [{ key: "1", initial: "山", title: "山本 彩さんに DD 資料を再送", meta: "期限 今日 · 人脈のフォロー" }],
+        basis: { links: [{ title: "山本 彩さんとのメッセージ", icon: "msg", go: () => undefined }, { title: "Task「山本さんに資料を再送」", icon: "task", go: () => undefined }] },
+        foot: { buttons: [{ label: { ja: "根拠を閉じる", zh: "收起依据", en: "Hide basis" } }, { label: { ja: "今はしない", zh: "暂不添加", en: "Not now" } }, { label: { ja: "タスクに追加", zh: "添加到任务", en: "Add to Task" }, primary: true }] } } },
+      { t: "refs", text: "参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」", copy: "N1b fixture" },
+    ] });
+  }
+  if (board === 17) {
+    const part = turns[1]!.who === "ai" ? turns[1]!.parts.find(p => p.t === "att") : null;
+    if (part?.t === "att") {
+      const a = part.att;
+      a.results = [true, true, false]; a.chip = { label: { ja: "一部完了", zh: "部分完成", en: "Partially completed" }, kind: "todo" };
+      a.items = a.items?.map((it, index) => ({ ...it, add: undefined, remove: undefined, ...(index === 2 ? { meta: "今回は処理できませんでした。少し待ってからもう一度押してください。" } : {}), status: { label: index === 2 ? { ja: "保存できず", zh: "未能保存", en: "Could not save" } : { ja: "追加済み", zh: "已添加", en: "Added" }, kind: index === 2 ? "todo" : "offer" } }));
+      a.foot = { note: { ja: "1 件は完了できませんでした。ほかは完了しました。", zh: "1项未完成，其余已完成。", en: "One item could not be completed. The others are done." }, buttons: [] };
+    }
+  }
+  const referenceFixture: NsIOrbitVM["referenceFixture"] = board === 12 || board === 13 ? {
+    query: board === 12 ? "高橋" : "半導体", chosen: [], bindings: [],
+    result: { query: board === 12 ? "高橋" : "半導体", groups: [] },
+  } : undefined;
+  if (referenceFixture) {
+    const contact = { type: "contact" as const, id: "contact1", name: "高橋 美咲", detail: { company: "青葉ベンチャーズ", role: "パートナー" } };
+    if (board === 12) {
+      referenceFixture.chosen = [contact];
+      referenceFixture.result.groups = [
+        { type: "contact", more: false, items: [contact, { type: "contact", id: "contact2", name: "高橋 翔太", detail: { company: "北辰製作所", role: "購買" } }] },
+        { type: "memo", more: false, items: [{ type: "memo", id: "memo1", name: "高橋さんとの面談メモ", detail: {} }] },
+        { type: "schedule", more: false, items: [{ type: "schedule", id: "schedule1", name: "高橋 美咲さんと面談", detail: {} }] },
+        { type: "todo", more: false, items: [{ type: "todo", id: "todo1", name: "高橋 美咲さんに DD 資料を送る", detail: {} }] },
+      ];
+      referenceFixture.details = { "memo:memo1": "11/26 · シリーズA の進め方", "schedule:schedule1": "12/3（水）14:00 · オンライン", "todo:todo1": "期限 10/20 · 未完了" };
+      referenceFixture.mobileDetails = { "schedule:schedule1": "12/3（木）14:00 · オンライン" };
+    } else {
+      referenceFixture.bindings = [{ type: "contact", id: contact.id, name: contact.name, start: 0, end: 6 }];
+      referenceFixture.result.groups = [{ type: "contact", more: false, items: [] }, { type: "event", more: false, items: [] }, { type: "memo", more: false, items: [], unavailable: true }];
+    }
+  }
   const mobileGroups = groups.map(g => ({ ...g, rows: g.rows.filter(row => row.id !== "old2").map(row => ({ ...row, on: false })) }));
-  return { secondary: true, mobileGroups, ...(board === 19 ? { quota: { reset: { ja: "12/1 に戻ります · これまでの内容はいつでも見られます", zh: "12/1恢复 · 以往内容可随时查看", en: "Resets 12/1 · Previous content is always available" }, rows: [
+  return { secondary: true, fixtureBoard: board, degraded: board === 21, referenceFixture, mobileGroups, ...(board === 19 ? { quota: { reset: { ja: "12/1 に戻ります · これまでの内容はいつでも見られます", zh: "12/1恢复 · 以往内容可随时查看", en: "Resets 12/1 · Previous content is always available" }, rows: [
     { key: "chat", label: { ja: "iOrbit との会話", zh: "与iOrbit对话", en: "Chats with iOrbit" }, used: 18, limit: 100 },
     { key: "scan", label: { ja: "名刺の読み取り", zh: "名片识别", en: "Card scans" }, used: 4, limit: 30 },
     { key: "event", label: { ja: "イベントの判定", zh: "活动评估", en: "Event assessments" }, used: 6, limit: 10, note: { ja: "今日 2 / 5", zh: "今天 2 / 5", en: "Today 2 / 5" } },

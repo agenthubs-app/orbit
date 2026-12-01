@@ -70,7 +70,7 @@ export interface AgentHistoryChatBridge {
 
 /** The unfiltered first page of conversations, remembered per account so a revisit shows the list at once (orbit-last-answer). */
 export const FIRST_PAGE_KEY = "agent:history:first-page";
-export type AgentHistoryFirstPage = { items: AgentSessionSummary[]; nextCursor: string | null; hasMore: boolean; groups: AiSessionGroupContract[] };
+export type AgentHistoryFirstPage = { total?: number; items: AgentSessionSummary[]; nextCursor: string | null; hasMore: boolean; groups: AiSessionGroupContract[] };
 
 export function useAgentHistory() {
   const { language, t } = useOrbitLanguage();
@@ -96,6 +96,8 @@ export function useAgentHistory() {
   storedSessionsRef.current = storedSessions;
   const [selectedSessionGroupId, setSelectedSessionGroupId] = useState<string | null>(null);
   const [historyQuery, setHistoryQuery] = useState("");
+  const [historyPageTotal, setHistoryPageTotal] = useState<number | null>(() => remembered?.total ?? null);
+  const countSessionIds = useRef(new Set(remembered?.items.map(item => item.id) ?? []));
   const [historyPageHasMore, setHistoryPageHasMore] = useState(() => remembered?.hasMore ?? false);
   const [historyPageCursor, setHistoryPageCursor] = useState<string | null>(() => remembered?.nextCursor ?? null);
   // Not read yet counts as loading, so the list is not first drawn as 「まだ会話はありません」.
@@ -124,6 +126,13 @@ export function useAgentHistory() {
     [language, selectedSessionGroupId, sessionGroups, storedSessions],
   );
 
+  // A local create/delete/undo changes membership before the next server read.
+  // Do not keep presenting that previous count as current, or infer a new DB count from cached rows.
+  useEffect(() => {
+    const ids = new Set(storedSessions.map(item => item.id));
+    if (historyPageTotal !== null && (ids.size !== countSessionIds.current.size || [...ids].some(id => !countSessionIds.current.has(id)))) setHistoryPageTotal(null);
+  }, [storedSessions, historyPageTotal]);
+
   useEffect(() => {
     let cancelled = false;
     const refreshAcrossClients = (clearCurrentPage: boolean) => {
@@ -135,6 +144,7 @@ export function useAgentHistory() {
         setStoredSessions([]);
         setHistoryPageCursor(null);
         setHistoryPageHasMore(false);
+        setHistoryPageTotal(null);
       }
       setHistoryReadError(null);
       setHistoryPageLoading(true);
@@ -144,15 +154,18 @@ export function useAgentHistory() {
       ]).then(([page, groups]) => {
         if (cancelled || generation !== historyPageGenerationRef.current) return;
         if (page) {
+          countSessionIds.current = new Set(page.items.map(item => item.id));
           storedSessionsRef.current = page.items;
           setStoredSessions(page.items);
           setHistoryPageCursor(page.nextCursor);
           setHistoryPageHasMore(page.hasMore);
+          setHistoryPageTotal(page.total ?? null);
           setHistoryReadError(null);
           if (!selectedSessionGroupId && !historyQuery) {
-            rememberAnswer<AgentHistoryFirstPage>(FIRST_PAGE_KEY, { items: page.items, nextCursor: page.nextCursor, hasMore: page.hasMore, groups });
+            rememberAnswer<AgentHistoryFirstPage>(FIRST_PAGE_KEY, { total: page.total, items: page.items, nextCursor: page.nextCursor, hasMore: page.hasMore, groups });
           }
         } else {
+          setHistoryPageTotal(null);
           setHistoryReadError("page");
         }
         setSessionGroups(groups);
@@ -184,10 +197,12 @@ export function useAgentHistory() {
       const merged = [...storedSessionsRef.current];
       const existing = new Set(merged.map((session) => session.id));
       for (const session of page.items) if (!existing.has(session.id)) merged.push(session);
+      countSessionIds.current = new Set(merged.map(item => item.id));
       storedSessionsRef.current = merged;
       setStoredSessions(merged);
       setHistoryPageCursor(page.nextCursor);
       setHistoryPageHasMore(page.hasMore);
+      setHistoryPageTotal(page.total ?? null);
       setHistoryReadError(null);
     } finally {
       if (generation === historyPageGenerationRef.current) setHistoryPageLoading(false);
@@ -475,6 +490,7 @@ export function useAgentHistory() {
     historyFeedback,
     historyMutationQueue,
     historyMutationSessionId,
+    historyPageTotal,
     historyPageHasMore,
     historyPageLoading,
     historyReadError,

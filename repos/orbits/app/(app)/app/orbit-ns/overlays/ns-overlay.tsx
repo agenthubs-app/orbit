@@ -86,13 +86,13 @@ export function NsMObjP({ initial, name, sub, right, seed }: { initial: string; 
 
 /** 设计稿 mdl(size, title, sub, body, foot)：.ovl > .mdl（s 440 / 默认 600 / l 800）。点遮罩、Esc、× 关闭。 */
 /** scope：浮层根的 kit 扩展作用域类（默认 ns-x-network；設定 = ns-x-settings）；bodyCls：.mb 上的设计稿类（設定 表单 = st2-form）。不传时 DOM 不变。 */
-export function NsModal({ size = "", title, sub, children, foot, onClose, busy = false, scope = "ns-x-network", bodyCls }: { size?: "" | "s" | "l"; title: ReactNode; sub?: ReactNode; children: ReactNode; foot: ReactNode; onClose: () => void; busy?: boolean; scope?: string; bodyCls?: string }) {
+export function NsModal({ size = "", title, sub, headerStart, children, foot, onClose, busy = false, scope = "ns-x-network", bodyCls }: { size?: "" | "s" | "l"; title: ReactNode; sub?: ReactNode; headerStart?: ReactNode; children: ReactNode; foot: ReactNode; onClose: () => void; busy?: boolean; scope?: string; bodyCls?: string }) {
   const t = useNsText();
   useEscape(true, onClose, busy);
   return (
     <div className={`ovl ${scope} ns-fixed`} onClick={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
       <div className={`mdl${size ? ` ${size}` : ""}`} role="dialog" aria-modal="true" aria-label={typeof title === "string" ? title : undefined}>
-        <div className="mh"><div className="t"><b>{title}</b>{sub ? <span>{sub}</span> : null}</div><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>
+        <div className="mh">{headerStart}<div className="t"><b>{title}</b>{sub ? <span>{sub}</span> : null}</div><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>
         <div className={bodyCls ? `mb ${bodyCls}` : "mb"}>{children}</div>
         <div className="mf">{foot}</div>
       </div>
@@ -116,7 +116,7 @@ export function NsDrawer({ title, sub, headerStart, headerEnd, children, foot, o
 }
 
 /** 手机 SHEET(title, sub, body, btns, note)：遮罩 + 底部面板；脚 = 说明一句 + 撑满的按钮。 */
-export function NsSheet({ title, sub, children, btns, note, onClose, busy = false, hideHeader = false, scope = "ns-x-mwn2", manageFocus = false }: { title: string; sub?: string; children: ReactNode; btns?: ReactNode; note?: ReactNode; onClose: () => void; busy?: boolean; hideHeader?: boolean; scope?: string; manageFocus?: boolean }) {
+export function NsSheet({ title, sub, headerStart, children, btns, note, onClose, busy = false, hideHeader = false, scope = "ns-x-mwn2", manageFocus = false }: { title: string; sub?: string; headerStart?: ReactNode; children: ReactNode; btns?: ReactNode; note?: ReactNode; onClose: () => void; busy?: boolean; hideHeader?: boolean; scope?: string; manageFocus?: boolean }) {
   const t = useNsText();
   useEscape(true, onClose, busy);
   const sheet = useRef<HTMLDivElement>(null);
@@ -144,7 +144,7 @@ export function NsSheet({ title, sub, children, btns, note, onClose, busy = fals
       <div className="mw-ovl" onClick={() => !busy && onClose()} />
       <div ref={sheet} className={`mw-sheet ${scope}`} role="dialog" aria-modal="true" aria-label={title}>
         <span className="gr" />
-        {hideHeader ? null : <div className="sh">{sub ? <div className="t"><b>{title}</b><span>{sub}</span></div> : <b>{title}</b>}<span className="sp" /><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>}
+        {hideHeader ? null : <div className="sh">{headerStart}{sub ? <div className="t"><b>{title}</b><span>{sub}</span></div> : <b>{title}</b>}<span className="sp" /><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>}
         {children}
         {btns ? <>{note ? <div className="mw-note"><span>{note}</span></div> : null}<div className="mw-btns w" style={{ marginTop: 4 }}>{btns}</div></> : null}
       </div>
