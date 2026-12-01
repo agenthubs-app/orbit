@@ -1,0 +1,343 @@
+{
+ "defaults": {
+  "app-origin": "http://localhost:3043",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "attribution": "scripts/visual/attribution-NS-host-matching.json",
+  "init-script": "try { if(location.origin === \"http://localhost:3043\") localStorage.setItem(\"orbit.match-fields.confirmed:user_orbit_primary_qa\", \"1\"); } catch {}"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/host/matching/**",
+  "repos/orbits/shared/mock/ns-design/host-matching.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-H3-matching-D14L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=empty",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 14,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-D14D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=empty",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 14,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000,
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-H3-matching-M14L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=empty",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 104,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-M14D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=empty",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 105,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-D15L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=gen",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 15,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-D15D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=gen",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 15,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000,
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-H3-matching-M15L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=gen",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 106,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-M15D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=gen",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 107,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-D16L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=draft",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 16,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-D16D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=draft",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 16,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000,
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-H3-matching-M16L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=draft",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 108,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-M16D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=draft",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 109,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-D17L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=move",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 17,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-D17D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=move",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 17,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000,
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-H3-matching-M17L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=move",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 110,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000,
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-H3-matching-M17D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=move",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 111,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000,
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-H3-matching-D18L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=publish",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 18,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-D18D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=publish",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 18,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000,
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-H3-matching-M18L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=publish",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 112,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000,
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-H3-matching-M18D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=publish",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 113,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000,
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-H3-matching-D19L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=pub",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 19,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-D19D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=pub",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 19,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000,
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-H3-matching-M19L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=pub",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 114,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-M19D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=pub",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 115,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-D20L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=seat",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 20,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000
+  },
+  {
+   "id": "W-NS-H3-matching-D20D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=seat",
+   "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+   "board-index": 20,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000,
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-H3-matching-M20L",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=seat",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 116,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "design-wait": 5000,
+   "viewport-only": true,
+   "height": 844
+  },
+  {
+   "id": "W-NS-H3-matching-M20D",
+   "app": "/app/events/fx-vol5/operations?tab=matching&nsfx=seat",
+   "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+   "board-index": 117,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "design-wait": 5000,
+   "viewport-only": true,
+   "height": 844
+  }
+ ],
+ "_note": "H3 screenshots model an already-confirmed QA browser using the existing local marker; no profile save. AI requests are fulfilled by the external page.route guard."
+}

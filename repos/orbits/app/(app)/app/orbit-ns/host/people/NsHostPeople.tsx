@@ -1,0 +1,56 @@
+"use client";
+import "../../kit/ns-ext-host.css";
+import "../../kit/ns-mobile-ext-mwh.css";
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { NsShell } from "../../NsShell";
+import { I, useNsText, type NsMsg } from "../../ns-ui";
+import { go, NsDrawer, NsSheet, NsToast, nsCopy, useMobile } from "../../overlays/ns-overlay";
+import { SearchBox } from "../../network/NsNetworkScreen";
+import { usePlace, useDismiss } from "../../network/NsNetworkFilters";
+import { hostApi, type HostPeopleQuery } from "../../../orbit-2026/host/host-api";
+import { HOST_SCOPE } from "../host-parts";
+import { H3Card, H3Page, H3Title } from "../matching/MatchingView";
+import { MX } from "../matching/matching-copy";
+import { useHostRead } from "../matching/matching-live";
+import { personVM, useHostPeople } from "./people-live";
+import type { PeopleVM, PersonRowVM } from "./people-vm";
+import { PeopleBand, PeopleBuckets, PeopleCancelNote, PeopleHead, PeopleLink, PeopleRow } from "./PeopleView";
+import { CancelParticipation, PersonDetails } from "./PersonDetails";
+
+export function NsHostPeople({eventId,fixture}:{eventId:string;fixture?:PeopleVM}){
+ const t=useNsText(),mobile=useMobile(),router=useRouter();
+ const [query,setQuery]=useState<HostPeopleQuery>({bucket:"approved",q:"",incomplete:false}),[page,setPage]=useState(1),live=useHostPeople(eventId,query,!fixture),[local,setLocal]=useState(fixture??null),vm=fixture?local:live.vm;
+ const [dialog,setDialog]=useState<PeopleVM["dialog"]>(fixture?.dialog),[selected,setSelected]=useState<PersonRowVM|null>(fixture?.rows[fixture.dialog==="menu"?1:4]??null),[toast,setToast]=useState<NsMsg|null>(null),[error,setError]=useState<NsMsg|null>(null);
+ const detail=useHostRead(`host-person:${eventId}:${selected?.id??""}`,!fixture&&dialog==="detail"&&Boolean(selected),()=>hostApi.person(eventId,selected?.id??""));
+ const person=fixture?vm?.person:detail.value?personVM(detail.value,live.publishAt):null;
+ const anchor=useRef<HTMLSpanElement>(null),pop=useRef<HTMLDivElement>(null);
+ usePlace(dialog==="menu"&&!mobile,anchor,pop);useDismiss(dialog==="menu"&&!mobile,()=>setDialog(undefined),[anchor,pop]);
+ useEffect(()=>{if(!toast)return;const timer=window.setTimeout(()=>setToast(null),2200);return()=>window.clearTimeout(timer);},[toast]);
+ const copy=async()=>{if(vm?.link&&await nsCopy(new URL(vm.link,window.location.origin).href))setToast(MX.detailCopy13);};
+ const choose=(row:PersonRowVM,kind:"menu"|"detail")=>{setSelected(row);setDialog(kind);};
+ const bucket=(b:"approved"|"rejected")=>{if(fixture&&vm){setLocal({...vm,bucket:b});return;}setPage(1);setQuery({...query,bucket:b,cursor:null});};
+ const search=(q:string)=>{setPage(1);setQuery({...query,q,cursor:null});};
+ const next=()=>{if(vm?.cursor){setQuery({...query,cursor:vm.cursor});setPage(p=>p+1);}};
+ const filter=()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations?legacy=1&tab=people`);
+ if(!vm)return <NsShell active="host" rootClass={HOST_SCOPE} mobileBare main={<div className="card"><div className="prog"><span className="spin" /><span>{t(live.failed?MX.error:MX.people)}</span>{live.failed&&<span className="btn3" {...go(()=>void live.reload())}>{t(MX.retry)}</span>}</div></div>} mobile={<div className="card mw-stack"><div className="mw-prog run"><i className="spin" /><b>{t(live.failed?MX.error:MX.people)}</b></div>{live.failed&&<span className="btnS" {...go(()=>void live.reload())}>{t(MX.retry)}</span>}</div>} />;
+ const empty=vm.planned===0&&!query.q,few=vm.mode==="few";
+ const rows=fixture?vm.rows.filter(r=>!query.q||`${r.name} ${r.detail} ${r.answer}`.includes(query.q)):vm.rows;
+ const row=(p:PersonRowVM,m:boolean,sample=false)=><PeopleRow key={p.id} row={p} mobile={m} fixture={vm.fixture} showDate={few} sample={sample} active={dialog==="menu"&&selected?.id===p.id} onOpen={()=>choose(p,"detail")} onMenu={()=>choose(p,"menu")} menuRef={!m&&selected?.id===p.id?anchor:undefined} />;
+ const groupedRows=(m:boolean)=>{
+  if(!vm.fixture||few)return rows.map(p=>row(p,m));
+  const first=rows.filter(p=>p.date==="11/28"),rest=rows.filter(p=>p.date!=="11/28").sort((a,b)=>(b.date??"").localeCompare(a.date??""));
+  return <>{m?<div className="mw-grp">{t(MX.yesterday,{d:"11/28"})}<em>{t(MX.peopleN,{n:first.length})}</em></div>:<div className="hs4-grp"><b>{t(MX.yesterday,{d:"11/28"})}</b><span>{t(MX.peopleN,{n:first.length})}</span></div>}{first.map(p=>row(p,m))}{m?<div className="mw-grp">{t(MX.beforeDate,{d:"11/27"})}<em>{t(MX.peopleN,{n:rest.length})}</em></div>:<div className="hs4-grp"><b>{t(MX.beforeDate,{d:"11/27"})}</b><span>{t(MX.peopleN,{n:rest.length})}</span></div>}{rest.map(p=>row(p,m))}</>;
+ };
+ const toolbar=(m:boolean)=><><SearchBox value={query.q} onChange={search} placeholder={t(MX.searchPeople)}>{!m&&<kbd>/</kbd>}</SearchBox><span className={m?"ib3":"fbtn"} aria-label={t(MX.filter)} {...go(filter)}><I n="sliders" />{!m&&t(MX.filter)}</span></>;
+ const setup=(m:boolean)=><H3Card title={MX.setup} mobile={m} right={<a {...go(()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations?tab=setup`))}>{t(MX.confirm)}<I n="right" /></a>}>{[[MX.questions,{t:MX.questionsN,p:{n:vm.questionCount}}],[MX.confirmation,MX.instant],[MX.deadline,MX.untilEnd]].map(([label,value],i)=><div className={m?"mw-kv st":"hs2-kv"} key={i}><span className="l">{t(label as NsMsg)}</span>{m?<><span /><div className="v">{t(value as NsMsg)}</div></>:<span className="v">{t(value as NsMsg)}</span>}</div>)}</H3Card>;
+ const importCard=(m:boolean)=><H3Card title={MX.import} mobile={m}><p className={m?"mw-p s":"hs2-t2 mut"} style={m?undefined:{WebkitLineClamp:4}}>{t(MX.importBody)}</p><div className={m?"mw-btns":"hs2-foot"}>{!m&&<span className="sp" />}<span className={m?"btnS":"btn3"} {...go(()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations?legacy=1&tab=people`))}>{t(MX.chooseCsv)}</span></div></H3Card>;
+ const sample=(m:boolean)=>vm.sampleRows?<H3Card title={MX.peopleSample} mobile={m} cls={m?"mw-list":"listcard hs5-apl hs4-smp"} tag={<span className="ptag plain">{t(MX.sample)}</span>}>{!m&&<PeopleHead />}<div className={m?"mw-smp":"lbody"}>{vm.sampleRows.map(p=>row(p,m,true))}</div></H3Card>:null;
+ const pager=<div className="pager"><span className="pcnt"><b className="num">{(page-1)*20+1}–{fixture?20:(page-1)*20+rows.length}</b> / {vm.planned} {t(MX.detailCopy14)}</span><span className="ppg">{t(MX.show)} <span className="sel">{t(MX.perPage)} <I n="down" /></span></span><span className="sp" /><span className="pg"><span className="nav" {...go(()=>{if(page>1){setPage(1);setQuery({...query,cursor:null});}},page<=1)}><I n="left" /></span>{Array.from({length:Math.ceil(vm.planned/20)},(_,i)=><span key={i} className={i+1===page?"on":""} {...go(next,i+1!==page+1||!vm.cursor)}>{i+1}</span>)}<span className="nav" {...go(next,!vm.cursor)}><I n="right" /></span></span></div>;
+ const list=(m:boolean)=><div className={m?"card mw-list":"card listcard hs5-apl hs2-on"}><PeopleBuckets vm={vm} mobile={m} onBucket={bucket} />{!m&&<PeopleHead />}{m?groupedRows(true):<div className={`lbody${few?"":" scroll"}`}>{groupedRows(false)}</div>}{few?m?<div className="mw-li do"><span className="mw-ic"><I n="link" /></span><div className="m"><span>{t(MX.shareNote)}</span></div><span className="btn3 xs" {...go(()=>void copy())}>{t(MX.copyLink)}</span></div>:<div className="fewfoot"><I n="link" /><span>{t(MX.shareNote)}</span><span className="sp" /><span className="btn3" {...go(()=>void copy())}>{t(MX.copyLink)}</span></div>:m?<div className="mw-sk" {...go(next,!vm.cursor)}><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>:pager}</div>;
+ const desktop=<><PeopleBand vm={vm} /><div className="grid"><div className="col">{empty?<>{sample(false)}<PeopleLink vm={vm} onCopy={()=>void copy()} /></>:list(false)}</div><div className="col">{empty?<>{setup(false)}{importCard(false)}</>:<PeopleCancelNote />}</div></div></>;
+ const mobileMain=dialog==="detail"&&person?<PersonDetails person={person} mobile onClose={()=>setDialog(undefined)} onCancel={()=>setDialog("cancel")} />:<><H3Title head={vm.head} tab={MX.people} onBack={()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations`)} /><PeopleBand vm={vm} mobile />{empty?<>{sample(true)}<PeopleLink vm={vm} mobile onCopy={()=>void copy()} />{setup(true)}{importCard(true)}</>:<><div className="mw-tool">{toolbar(true)}</div>{list(true)}<PeopleCancelNote mobile /></>}</>;
+ const menuItems=<><div className={mobile?"mw-mi":"mi"} {...go(()=>setDialog("detail"))}><I n="user" />{mobile?<span>{t(MX.viewApplication)}</span>:t(MX.viewApplication)}</div>{!mobile&&<div className="sep" />}<div className={mobile?"mw-mi":"mi"} aria-disabled={!fixture} {...go(()=>setDialog("cancel"),!fixture)}><I n="x" />{mobile?<span>{t(MX.revoke)}</span>:t(MX.revoke)}</div></>;
+ const overlay=dialog==="menu"?mobile?<NsSheet title={selected?.name??""} onClose={()=>setDialog(undefined)}>{selected&&<p className="mw-p s">{`${selected.detail} · ${selected.date?t(MX.submittedOn,{d:selected.date}):""} · ${t(selected.attendance)}`}</p>}<div className="mw-ml">{menuItems}</div></NsSheet>:<div className="pop" ref={pop}>{menuItems}</div>:dialog==="detail"?person?!mobile?<PersonDetails person={person} mobile={false} onClose={()=>setDialog(undefined)} onCancel={()=>setDialog("cancel")} />:null:mobile?<NsSheet title={t(detail.failed?MX.error:MX.answers)} onClose={()=>setDialog(undefined)}>{detail.failed&&<span className="btnS" {...go(()=>void detail.reload())}>{t(MX.retry)}</span>}</NsSheet>:<NsDrawer scope={HOST_SCOPE} wide title={t(detail.failed?MX.error:MX.answers)} onClose={()=>setDialog(undefined)} foot={null}>{detail.failed?<span className="btn3" {...go(()=>void detail.reload())}>{t(MX.retry)}</span>:<span className="bone w60" />}</NsDrawer>:dialog==="cancel"&&person?<CancelParticipation person={person} mobile={mobile} busy={false} onClose={()=>setDialog(undefined)} onConfirm={()=>{if(fixture){setLocal({...vm,rows:vm.rows.filter(r=>r.id!==person.id)});setDialog(undefined);}else setError(MX.unavailable);}} />:null;
+ return <H3Page eventId={eventId} head={vm.head} tab="people" toolbar={empty?undefined:toolbar(false)} desktop={<>{desktop}{error&&<div role="alert">{t(error)}</div>}</>} mobile={mobileMain} overlay={!mobile?<>{overlay}{toast&&<NsToast mobile={false} msg={toast} />}</>:null} mobileOverlay={<>{mobile&&overlay}{mobile&&toast&&<NsToast mobile msg={toast} />}</>} fixed={Boolean(dialog&&dialog!=="detail")} />;
+}
