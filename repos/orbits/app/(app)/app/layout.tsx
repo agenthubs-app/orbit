@@ -26,6 +26,7 @@ import { OrbitWebTiming } from "./orbit-web-timing";
 import { EmailVerificationNotice } from "./orbit-2026/email-verification/EmailVerificationNotice";
 import { Orbit2026Shell } from "./orbit-2026/shell/Orbit2026Shell";
 import { MatchFieldsConfirmHost } from "./orbit-2026/profile-match/MatchFieldsConfirm";
+import { NsLoadingProvider } from "./orbit-ns/NsLoadingProvider";
 import { NsAvatarMode } from "./orbit-ns/ns-avatar";
 import { NsPagesProvider } from "./orbit-ns/ns-pages-context";
 import { nsDesignAvatarsOn, nsEnabledPages } from "./orbit-ns/ns-routes";
@@ -68,9 +69,12 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <NsAvatarMode design={nsDesignAvatarsOn()}>
             {/* 新风格开关的客户端副本（NsShell 据 search 键决定 ⌘K 用新面板还是旧 CommandPalette）。 */}
             <NsPagesProvider pages={nsPages}>
+              {/* 12-01：新风格页的路由读取中画面由这里提供给 loading.tsx（orbit-ns/NsLoadingProvider：kit 样式留在 layout.css，不进 loading.css）。 */}
+              <NsLoadingProvider>
               <Orbit2026Shell language={language} signedIn={Boolean(session?.user)} currentBuildId={currentBuildId} nsPages={nsPages}>
                 {children}
               </Orbit2026Shell>
+              </NsLoadingProvider>
             </NsPagesProvider>
           </NsAvatarMode>
           {/* 全站名片解析提醒：上传/识别在后台继续，完成后在任意页面弹出（新用户引导.dc.html 621–650）。 */}

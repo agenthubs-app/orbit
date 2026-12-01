@@ -42,7 +42,7 @@ const NO_PAST: NsText = { ja: "過去1年に終わったイベントはありま
 const go = (fn: () => void) => ({ role: "button" as const, tabIndex: 0, style: { cursor: "pointer" } as CSSProperties, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter") fn(); } });
 const toggle = <V,>(list: readonly V[] | undefined, v: V): V[] => ((list ?? []).includes(v) ? (list ?? []).filter((x) => x !== v) : [...(list ?? []), v]);
 /** 条件个数（手机「絞り込み」按钮上的数字）。 */
-const conditionCount = (q: EventDiscoverQuery) => (q.period && q.period !== "upcoming" ? 1 : 0) + (q.areas?.length ?? 0) + (q.themes?.length ?? 0) + (q.formats?.length ?? 0) + (q.freeOnly ? 1 : 0);
+const conditionCount = (q: EventDiscoverQuery, all = false) => (all || (q.period && q.period !== "upcoming") ? 1 : 0) + (q.areas?.length ?? 0) + (q.themes?.length ?? 0) + (q.formats?.length ?? 0) + (q.freeOnly ? 1 : 0);
 
 // ——— URL ⇄ 条件（可分享；与旧 探す 同参数名）———
 function queryFrom(params: URLSearchParams | null): EventDiscoverQuery {
@@ -55,9 +55,11 @@ function queryFrom(params: URLSearchParams | null): EventDiscoverQuery {
     ...(params?.get("freeOnly") === "1" ? { freeOnly: true } : {}),
   };
 }
-function queryUrl(q: EventDiscoverQuery, search: string): string {
+function queryUrl(q: EventDiscoverQuery, search: string, all: boolean): string {
   const p = new URLSearchParams();
-  if (q.period && q.period !== "upcoming") p.set("period", q.period);
+  // 默认 = これから（不写）；すべて = period=all（只在页面这边用，接口仍读 upcoming + 开催済み一年）。
+  if (all) p.set("period", "all");
+  else if (q.period && q.period !== "upcoming") p.set("period", q.period);
   if (q.areas?.length) p.set("areas", q.areas.join(","));
   if (q.themes?.length) p.set("themes", q.themes.join(","));
   if (q.formats?.length) p.set("formats", q.formats.join(","));
@@ -96,20 +98,23 @@ function NsEventsLiveScreen() {
   const router = useRouter();
   const [query, setQuery] = useState<EventDiscoverQuery>(() => queryFrom(params ? new URLSearchParams(params.toString()) : null));
   const [search, setSearch] = useState(() => params?.get("q") ?? "");
-  const live = useNsEventsLive(query, search);
+  // 12-01 用户定（第二次）：打开活动页默认停在「これから」，页面上一排 これから · 開催済み · すべて 直接切换（Luma / Peatix 同做法）；
+  // すべて = これから（近的在前）接着 開催済み（过去一年，新的在前），地址 ?period=all。
+  const [all, setAll] = useState(() => params?.get("period") === "all");
+  const live = useNsEventsLive(query, search, all);
   // 条件写回地址栏（可分享、返回时还在）；不加历史记录。
   const first = useRef(true);
   useEffect(() => {
     if (first.current) { first.current = false; return; }
-    const id = window.setTimeout(() => router.replace(queryUrl(query, search), { scroll: false }), 300);
+    const id = window.setTimeout(() => router.replace(queryUrl(query, search, all), { scroll: false }), 300);
     return () => window.clearTimeout(id);
-  }, [query, search, router]);
+  }, [query, search, all, router]);
   // 读取中：外壳照常，主区先空（骨架屏属 NSW4 全局状态稿，接入前不画近似骨架）——同人脈 / ホーム。
   if (!live.vm) return <NsShell active="calendar" mainStyle={{ "--rcol": "340px" } as CSSProperties} main={null} mobile={null} />;
-  return <NsEventsView vm={live.vm} live query={query} setQuery={setQuery} search={search} setSearch={setSearch} />;
+  return <NsEventsView vm={live.vm} live query={query} setQuery={setQuery} search={search} setSearch={setSearch} all={all} setAll={setAll} />;
 }
 
-function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search, setSearch }: { vm: NsEventsVM; live: boolean; initialSheet?: boolean; query: EventDiscoverQuery; setQuery: (q: EventDiscoverQuery) => void; search: string; setSearch: (s: string) => void }) {
+function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search, setSearch, all = false, setAll = () => undefined }: { vm: NsEventsVM; live: boolean; initialSheet?: boolean; query: EventDiscoverQuery; setQuery: (q: EventDiscoverQuery) => void; search: string; setSearch: (s: string) => void; all?: boolean; setAll?: (all: boolean) => void }) {
   const router = useRouter();
   const { language } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
@@ -122,6 +127,17 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
   const searchInput = useRef<HTMLInputElement>(null);
   const set = (patch: Partial<EventDiscoverQuery>) => setQuery({ ...query, ...patch });
   const past = query.period === "past";
+  const showAll = all && query.period === "upcoming";
+  /** 时期一排（これから · 開催済み · すべて）：单选。 */
+  const pickPeriod = (period: "upcoming" | "past" | "all") => {
+    if (period === "all") { setAll(true); set({ period: "upcoming" }); return; }
+    setAll(false); set({ period });
+  };
+  const PERIOD_TABS: readonly ["upcoming" | "past" | "all", NsText, boolean][] = [
+    ["upcoming", { ja: "これから", zh: "即将开始", en: "Upcoming" }, !past && !showAll],
+    ["past", { ja: "開催済み", zh: "已结束", en: "Past" }, past],
+    ["all", { ja: "すべて", zh: "全部", en: "All" }, showAll],
+  ];
 
   // 「/」= 搜索（设计稿搜索框里的 kbd）；输入框里不接管。
   useEffect(() => {
@@ -195,9 +211,8 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
         <div className="tb">
           <TextBox cls="lsrch" icon="search" value={search} onChange={setSearch} placeholder={t({ ja: "イベント名・主催・場所で検索", zh: "按活动名、主办方、地点搜索", en: "Search event, host, place" })} inputRef={searchInput}><kbd>/</kbd></TextBox>
           <span className="srcs">
-            <span className={past ? "" : "on"} role="button" tabIndex={0} onClick={() => set({ period: "upcoming" })}>{t({ ja: "これから", zh: "即将开始", en: "Upcoming" })}</span>
-            <span className={past ? "on" : ""} role="button" tabIndex={0} onClick={() => set({ period: "past" })}>{t({ ja: "開催済み", zh: "已结束", en: "Past" })}</span>
-            <span ref={placeBtn} className={pop === "place" ? "anc" : undefined} role="button" tabIndex={0} aria-haspopup="menu" aria-expanded={pop === "place"} onClick={() => setPop(pop === "place" ? null : "place")}><I n="pin" />{areaText ? t({ t: { ja: "場所：{v}", zh: "地点：{v}", en: "Place: {v}" }, p: { v: areaText } }) : t({ ja: "場所：すべて", zh: "地点：全部", en: "Place: all" })}</span>
+            {PERIOD_TABS.map(([k, label, on]) => <span key={k} className={on ? "on" : ""} role="button" tabIndex={0} aria-pressed={on} onClick={() => pickPeriod(k)}>{t(label)}</span>)}
+            <span ref={placeBtn} className={pop === "place" ? "anc" : undefined} role="button" tabIndex={0} aria-haspopup="menu" aria-expanded={pop === "place"} onClick={() => setPop(pop === "place" ? null : "place")}><I n="pin" />{areaText ? t({ t: { ja: "場所：{v}", zh: "地点：{v}", en: "Place: {v}" }, p: { v: areaText } }) : t({ ja: "場所", zh: "地点", en: "Place" })}</span>
           </span>
           <span ref={themeBtn} className={`fbtn${pop === "theme" ? " anc" : ""}`} role="button" tabIndex={0} aria-expanded={pop === "theme"} onClick={() => setPop(pop === "theme" ? null : "theme")}><I n="sliders" />{themeN ? t({ t: { ja: "テーマ：{n}", zh: "主题：{n}", en: "Theme: {n}" }, p: { n: themeN } }) : t({ ja: "テーマ", zh: "主题", en: "Theme" })}</span>
         </div></div>
@@ -227,7 +242,7 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
         </div>
       </div>
       <NsPlaceMenu open={pop === "place"} onClose={() => setPop(null)} anchor={placeBtn} value={query.areas ?? []} onChange={(areas) => set({ areas })} t={t} />
-      <NsThemePop open={pop === "theme"} onClose={() => setPop(null)} anchor={themeBtn} query={query} onApply={(patch) => { set(patch); setPop(null); }} live={live} total={vm.total} t={t} />
+      <NsThemePop open={pop === "theme"} onClose={() => setPop(null)} anchor={themeBtn} query={query} onApply={(patch) => { set(patch); setPop(null); }} live={live} total={vm.total} all={showAll} t={t} />
     </>
   );
 
@@ -236,13 +251,14 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
   const followRow = (key: string, initial: string, name: string, sub: string, href: string | null, seed?: string) => (
     <div key={key} className="mw-row" {...(href ? go(nav(href)) : {})}><Av cls="avM m" t={initial} {...(seed ? { seed } : {})} /><div className="m"><b>{name}</b><div className="s"><span>{sub}</span></div></div><span className="r"><I n="right" /></span></div>
   );
-  const cnt = conditionCount(query);
+  const cnt = conditionCount(query, all);
   const mobile = (
     <>
       <div className="mw-top"><h2>{t({ ja: "イベント", zh: "活动", en: "Events" })}</h2></div>
       {vm.goingCard ? <><div className="mw-sec"><b>{t({ ja: "参加予定", zh: "将参加", en: "Going" })}</b><span>{t({ t: { ja: "{n}件", zh: "{n} 场", en: "{n}" }, p: { n: vm.goingCard.count } })}</span><span className="sp" /><Link href="/app/events?tab=going">{t({ ja: "参加イベント", zh: "我的活动", en: "My events" })}<I n="right" /></Link></div>{mcard(vm.goingCard.card)}</> : null}
       <div className="mw-tool"><TextBox cls="lsrch" icon="search" value={search} onChange={setSearch} placeholder={t({ ja: "イベント名・主催・場所で検索", zh: "按活动名、主办方、地点搜索", en: "Search event, host, place" })} /><span className={`ib3${sheet ? " anc" : ""}`} role="button" tabIndex={0} aria-label={t({ ja: "絞り込み", zh: "筛选", en: "Filters" })} onClick={() => setSheet(true)}><I n="sliders" />{cnt ? <span className="n">{cnt}</span> : null}</span></div>
-      <div className="mw-sec"><b>{t(vm.mobileTitle)}</b></div>
+      {/* 时期一排（手机）：直接看得到、点一下就换；搜索时显示「検索結果」标题。 */}
+      {search.trim() ? <div className="mw-sec"><b>{t(vm.mobileTitle)}</b></div> : <div className="mw-tabs"><span className="seg3" role="tablist">{PERIOD_TABS.map(([k, label, on]) => <span key={k} className={on ? "on" : ""} role="tab" aria-selected={on} tabIndex={0} onClick={() => pickPeriod(k)}>{t(label)}</span>)}</span></div>}
       {vm.empty ? <div className="card mw-list"><div className="mw-empty"><span className="mw-ic"><I n="search" /></span><b>{t(vm.empty.widen.length || !past ? NO_MATCH : emptyLine)}</b>{vm.empty.widen.length ? <span>{t({ ja: "条件を広げると、もっと見つかります", zh: "放宽条件，能找到更多", en: "Widen the filters to find more" })}</span> : null}</div>
         {vm.empty.widen.map((w, i) => <div key={i} className="mw-row"><span className="mw-ic"><I n={w.icon} /></span><div className="m"><b>{t(w.label)}</b><div className="s"><span>{t({ t: { ja: "+{n}件", zh: "+{n} 场", en: "+{n}" }, p: { n: w.extra } })}</span></div></div><span className="r"><span className="btn3 xs" role="button" tabIndex={0} onClick={() => set(w.patch)}>{t(w.action)}</span></span></div>)}</div>
         : vm.mobileCards.map(mcard)}
@@ -255,7 +271,7 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
     </>
   );
 
-  return <NsShell active="calendar" mainStyle={{ "--rcol": "340px" } as CSSProperties} main={desktop} mobile={mobile} mobileOverlay={<NsEventsSheet open={sheet} onClose={() => setSheet(false)} query={query} onApply={(q) => { setQuery(q); setSheet(false); }} live={live} total={vm.total} t={t} />} />;
+  return <NsShell active="calendar" mainStyle={{ "--rcol": "340px" } as CSSProperties} main={desktop} mobile={mobile} mobileOverlay={<NsEventsSheet open={sheet} onClose={() => setSheet(false)} query={query} all={showAll} onApply={(q, nextAll) => { setAll(nextAll); setQuery(q); setSheet(false); }} live={live} total={vm.total} t={t} />} />;
 }
 
 /** 电脑 URL 框里的文字（in2 本身是框，透明 input 盖在整个 in2 上，按钮 z-index 在上）。 */
@@ -271,16 +287,16 @@ function TextBoxInline({ value, onChange, placeholder, onEnter }: { value: strin
 }
 
 /** 草稿条件的实时件数（演示数据时 = 视图里的件数）。 */
-function useDraftCount(open: boolean, draft: EventDiscoverQuery, live: boolean, total: number): number {
+function useDraftCount(open: boolean, draft: EventDiscoverQuery, live: boolean, total: number, all = false): number {
   const [count, setCount] = useState<number | null>(null);
   const key = JSON.stringify(draft);
   useEffect(() => {
     if (!open || !live) return;
     let alive = true;
-    const id = window.setTimeout(() => { void nsEventsMatchCount(draft).then((n) => { if (alive) setCount(n); }); }, 150);
+    const id = window.setTimeout(() => { void nsEventsMatchCount(draft, all).then((n) => { if (alive) setCount(n); }); }, 150);
     return () => { alive = false; window.clearTimeout(id); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, live, key]);
+  }, [open, live, key, all]);
   return live ? count ?? total : total;
 }
 
@@ -299,11 +315,11 @@ function NsPlaceMenu({ open, onClose, anchor, value, onChange, t }: { open: bool
 }
 
 /** 电脑 · テーマ 弹层：events-detail 稿「探す · テーマ（ポップオーバー）」（.pop.ev2-p-theme）：テーマ / 形式 多选 + 無料のみ；クリア + 「N件を表示」。 */
-function NsThemePop({ open, onClose, anchor, query, onApply, live, total, t }: { open: boolean; onClose: () => void; anchor: React.RefObject<HTMLElement | null>; query: EventDiscoverQuery; onApply: (patch: Partial<EventDiscoverQuery>) => void; live: boolean; total: number; t: T }) {
+function NsThemePop({ open, onClose, anchor, query, onApply, live, total, all = false, t }: { open: boolean; onClose: () => void; anchor: React.RefObject<HTMLElement | null>; query: EventDiscoverQuery; onApply: (patch: Partial<EventDiscoverQuery>) => void; live: boolean; total: number; all?: boolean; t: T }) {
   const pop = useRef<HTMLDivElement>(null);
   const [draft, setDraft] = useState<Pick<EventDiscoverQuery, "themes" | "formats" | "freeOnly">>({});
   useEffect(() => { if (open) setDraft({ themes: query.themes ?? [], formats: query.formats ?? [], freeOnly: Boolean(query.freeOnly) }); }, [open, query]);
-  const n = useDraftCount(open, { ...query, ...draft }, live, total);
+  const n = useDraftCount(open, { ...query, ...draft }, live, total, all);
   usePlace(open, anchor, pop);
   useDismiss(open, onClose, [pop, anchor]);
   if (!open) return null;
@@ -319,10 +335,11 @@ function NsThemePop({ open, onClose, anchor, query, onApply, live, total, t }: {
 }
 
 /** 手机 · 絞り込み 底部面板（events-mobile 画板 2）：時期 / 場所 / テーマ / 形式；クリア + 「N件を表示」（实时件数）。 */
-function NsEventsSheet({ open, onClose, query, onApply, live, total, t }: { open: boolean; onClose: () => void; query: EventDiscoverQuery; onApply: (q: EventDiscoverQuery) => void; live: boolean; total: number; t: T }) {
+function NsEventsSheet({ open, onClose, query, all, onApply, live, total, t }: { open: boolean; onClose: () => void; query: EventDiscoverQuery; all: boolean; onApply: (q: EventDiscoverQuery, all: boolean) => void; live: boolean; total: number; t: T }) {
   const [draft, setDraft] = useState<EventDiscoverQuery>(query);
-  useEffect(() => { if (open) setDraft(query); }, [open, query]);
-  const n = useDraftCount(open, draft, live, total);
+  const [draftAll, setDraftAll] = useState(all);
+  useEffect(() => { if (open) { setDraft(query); setDraftAll(all); } }, [open, query, all]);
+  const n = useDraftCount(open, draft, live, total, draftAll);
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -337,11 +354,11 @@ function NsEventsSheet({ open, onClose, query, onApply, live, total, t }: { open
     <>
       <div className="mw-ovl" onClick={onClose} />
       <div className="mw-sheet" role="dialog" aria-label={t({ ja: "絞り込み", zh: "筛选", en: "Filters" })}><span className="gr" /><div className="sh"><b>{t({ ja: "絞り込み", zh: "筛选", en: "Filters" })}</b><span className="sp" /><span className="ib3 xs" role="button" tabIndex={0} aria-label="×" onClick={onClose}><I n="x" /></span></div>
-        {group({ ja: "時期", zh: "时间", en: "Timing" }, PERIODS.map(([k, l]) => chip(l, period === k, () => setDraft({ ...draft, period: k }), k)))}
+        {group({ ja: "時期", zh: "时间", en: "Timing" }, PERIODS.map(([k, l]) => chip(l, period === k && !(k === "upcoming" && draftAll), () => { setDraftAll(false); setDraft({ ...draft, period: k }); }, k)))}
         {group({ ja: "場所", zh: "地点", en: "Place" }, [chip({ ja: "すべて", zh: "全部", en: "All" }, !draft.areas?.length, () => setDraft({ ...draft, areas: [] }), "all"), ...AREAS.map(([k, l]) => chip(l, Boolean(draft.areas?.includes(k)), () => setDraft({ ...draft, areas: toggle(draft.areas, k) }), k))])}
         {group({ ja: "テーマ", zh: "主题", en: "Theme" }, THEMES.map(([k, l]) => chip(l, Boolean(draft.themes?.includes(k)), () => setDraft({ ...draft, themes: toggle(draft.themes, k) }), k)))}
         {group({ ja: "形式", zh: "形式", en: "Format" }, FORMATS.map(([k, l]) => chip(l, Boolean(draft.formats?.includes(k)), () => setDraft({ ...draft, formats: toggle(draft.formats, k) }), k)))}
-        <div className="mw-btns w" style={{ marginTop: 4 }}><span className="btnS" role="button" tabIndex={0} onClick={() => setDraft({ ...NS_EVENTS_DEFAULT_QUERY, areas: [], themes: [], formats: [] })}>{t({ ja: "クリア", zh: "清除", en: "Clear" })}</span><span className="btnP" role="button" tabIndex={0} onClick={() => onApply(draft)}>{t({ t: { ja: "{n}件を表示", zh: "显示{n}场", en: "Show {n}" }, p: { n } })}</span></div>
+        <div className="mw-btns w" style={{ marginTop: 4 }}><span className="btnS" role="button" tabIndex={0} onClick={() => { setDraftAll(false); setDraft({ ...NS_EVENTS_DEFAULT_QUERY, areas: [], themes: [], formats: [] }); }}>{t({ ja: "クリア", zh: "清除", en: "Clear" })}</span><span className="btnP" role="button" tabIndex={0} onClick={() => onApply(draft, draftAll)}>{t({ t: { ja: "{n}件を表示", zh: "显示{n}场", en: "Show {n}" }, p: { n } })}</span></div>
       </div>
     </>
   );

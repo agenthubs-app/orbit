@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { descriptionToMarkdown } from "../../../orbit-2026/events/EventDescription";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -53,7 +54,8 @@ function Md({ text, t, mobile, fold: allowFold = true }: { text: string; t: T; m
     if (!el) return;
     setState(allowFold && el.scrollHeight > el.clientHeight + 1 ? "fold" : "short");
   }, [state, text, allowFold]);
-  const md = text.replace(/\r\n?/gu, "\n").trim();
+  // 主办方贴的长文：单个换行照样换行、「•」转成列表（与旧页 EventDescription 同一套规则，descriptionToMarkdown）。
+  const md = descriptionToMarkdown(text);
   const last = md.length;
   const fold = state === "measure" || state === "fold";
   const body = (
@@ -226,7 +228,7 @@ export function NsEventDetailScreen({ vm, status, actions, overlay: initialOverl
   })() : null;
   const endedD = vm.ended ? (
     <div className="card"><Ch title={t(DX.joined)} />
-      <div className="ev2-sts">{vm.ended.attended ? <Tag k="offer" l={t(DX.attended)} /> : null}<span>{dateNo(vm, t)}</span></div>
+      <div className="ev2-sts">{vm.ended.attended ? <Tag k="offer" l={t(DX.attended)} /> : <Tag k="plain" l={t(DX.notCheckedIn)} />}<span>{dateNo(vm, t)}</span></div>
       {vm.ended.record || vm.ended.recap ? <div className="ev2-acts">{vm.ended.record ? <Link className={vm.ended.recap ? "btnS" : "btnP"} href={`/app/events/${id}/live?view=record`}>{t(DX.venueRecord)}</Link> : null}{vm.ended.recap ? <Link className="btnP" href={`/app/events/${id}/after`}>{t(DX.recap)}</Link> : null}</div> : null}
     </div>
   ) : null;
@@ -333,7 +335,7 @@ export function NsEventDetailScreen({ vm, status, actions, overlay: initialOverl
     </div>
   ) : null;
   const knownM = vm.known.length ? <div className="card mw-list"><Ch title={t(DX.kKnown)} />{vm.known.map((p) => <div key={p.id} className="mw-row"><Av cls="avM m" t={p.a} seed={p.seed} /><div className="m"><b>{p.name}</b><div className="s"><span>{p.sub}</span></div></div><span className="r" /></div>)}</div> : null;
-  const endedM = vm.ended ? <div className="card mw-list"><Ch title={t(DX.joined)} /><div className="mw-line">{vm.ended.attended ? <Tag k="offer" l={t(DX.attended)} /> : null}<span>{dateNo(vm, t)}</span></div></div> : null;
+  const endedM = vm.ended ? <div className="card mw-list"><Ch title={t(DX.joined)} /><div className="mw-line">{vm.ended.attended ? <Tag k="offer" l={t(DX.attended)} /> : <Tag k="plain" l={t(DX.notCheckedIn)} />}<span>{dateNo(vm, t)}</span></div></div> : null;
   const metM = vm.ended?.met.length ? <div className="card mw-list"><Ch title={t(DX.metCard)} right={<See label={t(DX.seeAttendees)} href={`/app/events/${id}/people`} />} />{vm.ended.met.map((p) => <div key={p.id} className="mw-row"><Av cls="avM m" t={p.a} seed={p.seed} /><div className="m"><b>{p.name}</b><div className="s"><span>{p.sub}</span></div></div><span className="r"><span className="mw-st acc">{t(DX.inNetwork)}</span></span></div>)}</div> : null;
 
   let bodyM: ReactNode;

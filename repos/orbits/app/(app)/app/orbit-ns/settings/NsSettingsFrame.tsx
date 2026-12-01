@@ -18,7 +18,7 @@ import { initials } from "../../orbit-2026/ui/Basics";
 import { useAccountAppearanceRefresh } from "../../orbit-appearance-sync";
 import { NsShell } from "../NsShell";
 import { Av } from "../ns-avatar";
-import { I, useNsText, type NsMsg, type NsText } from "../ns-ui";
+import { I, nsCanGoBack, useNsText, type NsMsg, type NsText } from "../ns-ui";
 import { go } from "../overlays/ns-overlay";
 
 export type NsSettingsSection =
@@ -112,7 +112,7 @@ export function NsSettingsPage(p: NsSettingsPageProps) {
   const mobileDesc = p.mobileDesc === undefined ? p.desc : p.mobileDesc;
   const mobile = p.mobileRaw ?? (
     <>
-      <div className="mw-nav"><span className="bk" {...go(() => router.push(back.href))}><I n="left" />{t(back.label)}</span><span className="sp" />{p.navRight}</div>
+      <div className="mw-nav"><span className="bk" {...go(() => (nsCanGoBack() ? router.back() : router.push(back.href)))}><I n="left" />{t(back.label)}</span><span className="sp" />{p.navRight}</div>
       <div className="mw-top"><h2>{t(p.mobileTitle ?? p.title)}</h2><span className="sp" />{p.topRight}</div>
       {mobileDesc ? <div className="mw-sub">{t(mobileDesc)}</div> : null}
       {p.mobile}

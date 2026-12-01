@@ -115,6 +115,8 @@ export const DX = {
   // 終了
   joined: { ja: "参加", zh: "参加", en: "Attendance" },
   attended: { ja: "参加した", zh: "参加了", en: "Attended" },
+  // 报名了但没签到的已结束活动（「参加」卡）：同 参加イベント 名单的状态标签（eventsCopy.notCheckedIn）。
+  notCheckedIn: { ja: "未受付", zh: "未签到", en: "Not checked in" },
   checkInNo: { ja: "受付番号 {n}", zh: "签到号 {n}", en: "Check-in no. {n}" },
   venueRecord: { ja: "会場の記録", zh: "会场记录", en: "Venue record" },
   recap: { ja: "ふりかえり", zh: "回顾", en: "Recap" },

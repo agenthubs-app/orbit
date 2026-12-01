@@ -9,7 +9,8 @@ import "./kit/ns-mobile.css";
 import "./frame.css";
 import "./product.css";
 
-import { createContext, useCallback, useContext, type CSSProperties, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { createContext, useCallback, useContext, useEffect, type CSSProperties, type ReactNode } from "react";
 
 import type { OrbitLanguage } from "../../../../shared/contract/language";
 import { useOrbitLanguage } from "../orbit-language-context";
@@ -51,7 +52,18 @@ export const NS_DEFAULT_ACCENT: NsAccent = "indigo";
 
 /** rootClass：页面扩展样式的作用域类（ns-x-<区>，kit ns-ext-* / ns-mobile-ext-* 只作用于它下面）。 */
 /** frameClass：电脑画框 .m3 上的设计稿画框类（如认证区的 `au-f au-vnf`）；不传时 DOM 不变。 */
+// 站内走过几步新风格页面（地址变了才算）：手机「返回」有站内上一页时退回去，没有时才去上级页（nsCanGoBack）。
+let nsLastPath: string | null = null;
+let nsInAppSteps = 0;
+/** 本次打开网站以后，是否从别的新风格页面走到了现在这页（是 → 手机返回用浏览器后退，回到来的地方）。 */
+export const nsCanGoBack = () => nsInAppSteps > 0 && typeof window !== "undefined" && window.history.length > 1;
+
 export function NsRoot({ desktop, mobile, desktopStyle, accent, rootClass, frameClass }: { desktop: ReactNode; mobile: ReactNode; desktopStyle?: CSSProperties; accent?: NsAccent; rootClass?: string; frameClass?: string }) {
+  const pathname = usePathname();
+  useEffect(() => {
+    if (nsLastPath !== null && nsLastPath !== pathname) nsInAppSteps += 1;
+    nsLastPath = pathname;
+  }, [pathname]);
   // kit 里 plum 是 --brand 的初始值（没有 data-accent），其余四个用 .m3[data-accent=…]。
   // 12-01 主色按账号保存：平时不在画框上写 data-accent，由根 layout 在 <html> 上直出账号的主色（features/account-appearance/cookie.ts；
   // 默认 indigo 也写、plum = 不写 → kit 初始 --brand）。只有显式传 accent（设计稿示例、色板预览）时才在画框上固定。

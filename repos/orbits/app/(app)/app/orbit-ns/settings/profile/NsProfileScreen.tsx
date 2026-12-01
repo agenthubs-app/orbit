@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Av } from "../../ns-avatar";
 import { I, useNsText, type NsMsg } from "../../ns-ui";
 import { go } from "../../overlays/ns-overlay";
+import { NS_AVATAR_ROW_LABEL, NsAvatarChangeButton } from "../../overlays/NsAvatarPicker";
 import { NsSettingsPage } from "../NsSettingsFrame";
 import { NsSettingsIndexMobile } from "../NsSettingsIndex";
 import { SettingsButton, SettingsCard } from "../settings-parts";
@@ -15,7 +16,8 @@ const labels = [ST.companyRole, ST.offer, ST.seek, ST.bio];
 const srcLabels = { self: ST.selfSource, card: ST.cardSource, ai: ST.aiSource };
 const srcIcons = { self: "user", card: "card", ai: "sparkle" };
 
-export function NsProfileScreen({ vm, index = false, onEdit }: { vm: NsProfileVM; index?: boolean; onEdit?: () => void }) {
+/** avatarEntry（12-01，默认画；设计稿也画）：「名前・会社・役職」第二行 = プロフィール画像（当前头像 + XS「変更」→ 选头像浮层；settings 稿 avRow）。 */
+export function NsProfileScreen({ vm, index = false, onEdit, avatarEntry = true }: { vm: NsProfileVM; index?: boolean; onEdit?: () => void; avatarEntry?: boolean }) {
   const t = useNsText();
   const router = useRouter();
   // Fixture callers can open the design editor; live callers retain the existing editor.
@@ -32,9 +34,12 @@ export function NsProfileScreen({ vm, index = false, onEdit }: { vm: NsProfileVM
   const section = (title: NsMsg, desc: NsMsg | null, children: ReactNode, mobile: boolean) => mobile
     ? <SettingsCard title={title}>{desc && title === ST.bio ? <p className="mw-p s">{t(desc)}</p> : null}{children}</SettingsCard>
     : <div className="st3-sec"><div className="st3-sh"><b>{t(title)}</b>{desc ? <span>{t(desc)}</span> : null}</div>{children}</div>;
+  const avatarRow = (mobile: boolean) => !avatarEntry ? null : mobile
+    ? <div className="mw-kv st"><span className="l">{t(NS_AVATAR_ROW_LABEL)}</span><NsAvatarChangeButton name={vm.me.name} /><div className="v"><Av cls="avM self" t={initial} seed={vm.me.seed} /></div></div>
+    : <div className="st3-r"><span className="l">{t(NS_AVATAR_ROW_LABEL)}</span><div className="v"><Av cls="avM m self" t={initial} seed={vm.me.seed} /></div><span className="st3-src"><NsAvatarChangeButton name={vm.me.name} /></span></div>;
   const fields = (mobile: boolean) => {
     const sections = <>
-      {section(ST.names, ST.companyHint, <>{row(ST.name, vm.me.name, vm.sources.name, mobile)}{row(ST.company, vm.organization || button(ST.add, mobile), vm.sources.organization, mobile)}{row(ST.role, vm.role || button(ST.add, mobile), vm.sources.role, mobile)}</>, mobile)}
+      {section(ST.names, ST.companyHint, <>{row(ST.name, vm.me.name, vm.sources.name, mobile)}{avatarRow(mobile)}{row(ST.company, vm.organization || button(ST.add, mobile), vm.sources.organization, mobile)}{row(ST.role, vm.role || button(ST.add, mobile), vm.sources.role, mobile)}</>, mobile)}
       {section(ST.offerSeek, ST.offerHint, <>{row(ST.offer, vm.offering.length ? chips(vm.offering, mobile) : <div className={mobile ? "mw-choice" : "st2-tags"}>{button(ST.offerExample, mobile)}{button(ST.industryOffer, mobile)}</div>, vm.sources.offering, mobile)}
         {row(ST.seek, vm.seeking.length ? chips(vm.seeking, mobile) : vm.suggestions.length ? <div className={mobile ? "mw-choice" : "st2-tags"}>{vm.suggestions.map((v,i) => mobile
           ? <span className="mw-chip s" key={v} {...go(edit)}><I n="plus" />{v}</span>
@@ -52,8 +57,8 @@ export function NsProfileScreen({ vm, index = false, onEdit }: { vm: NsProfileVM
     ? <SettingsCard title={ST.completeness}><div className="mw-band sp2"><div className="say"><p>{t(vm.progress)}</p>{checks(true)}</div><div className="mw-ring" style={{ "--p": vm.score } as CSSProperties}><span>{vm.score}%</span></div></div><div className="mw-btns">{button(addMissing, true)}</div></SettingsCard>
     : <div className="st3-cmp"><div className="st3-ring"><svg viewBox="0 0 88 88" aria-hidden="true"><circle className="tr" cx="44" cy="44" r="36" /><circle className="ar" cx="44" cy="44" r="36" strokeDasharray={`${(2*Math.PI*36*vm.score/100).toFixed(1)} ${(2*Math.PI*36).toFixed(1)}`} transform="rotate(-90 44 44)" /></svg><b>{vm.score}%</b></div><div className="t"><span className="k">{t(ST.completeness)}</span><p>{t(vm.progress)}</p>{checks(false)}<div>{button(addMissing)}</div></div></div>;
   const previewMini = (mobile: boolean) => mobile
-    ? <div className="mw-pvc"><div className="hd"><Av cls="avM" t={initial} seed={null} /><div><b>{vm.me.name}</b><span>{companyRole || t(ST.hiddenParen)}</span></div></div>{vm.offering.length ? <div className="tg">{vm.offering.map(v => <span className="mw-chip s" key={v}>{v}</span>)}</div> : null}<span className="hid"><I n="lock" />{t(ST.bioHidden)}</span></div>
-    : <div className="st3-pvc"><div className="hd"><Av cls="avM" t={initial} seed={null} /><div className="m"><b>{vm.me.name}</b><span>{companyRole || t(ST.hiddenParen)}</span></div></div>{vm.offering.length ? chips(vm.offering, false) : null}<div className="hid"><I n="lock" />{t(ST.bioHidden)}</div></div>;
+    ? <div className="mw-pvc"><div className="hd"><Av cls="avM" t={initial} seed={vm.me.seed} /><div><b>{vm.me.name}</b><span>{companyRole || t(ST.hiddenParen)}</span></div></div>{vm.offering.length ? <div className="tg">{vm.offering.map(v => <span className="mw-chip s" key={v}>{v}</span>)}</div> : null}<span className="hid"><I n="lock" />{t(ST.bioHidden)}</span></div>
+    : <div className="st3-pvc"><div className="hd"><Av cls="avM" t={initial} seed={vm.me.seed} /><div className="m"><b>{vm.me.name}</b><span>{companyRole || t(ST.hiddenParen)}</span></div></div>{vm.offering.length ? chips(vm.offering, false) : null}<div className="hid"><I n="lock" />{t(ST.bioHidden)}</div></div>;
   const vis = [
     [ST.name, true, ST.public], [ST.companyRole, Boolean(companyRole), companyRole ? ST.public : ST.unset],
     [ST.offerSeek, vm.offering.length > 0, vm.offering.length ? ST.public : ST.unset],
@@ -75,7 +80,7 @@ export function NsProfileScreen({ vm, index = false, onEdit }: { vm: NsProfileVM
   };
   const invite = (mobile: boolean) => <SettingsCard title={ST.invite} right={<SettingsButton text={ST.createCode} icon="plus" mobile={mobile} onClick={() => router.push("/app/contacts/new?add=invite")} />}><p className={mobile ? "mw-p s" : "st2-s12"}>{t(ST.inviteHint)}</p></SettingsCard>;
   const banner = (mobile: boolean) => vm.suggestionNotice ? <div className="bnr"><I n="refresh" /><span>{t(vm.suggestionNotice)}</span>{mobile ? null : <span className="sp" />}<SettingsButton text={ST.review} mobile={mobile} onClick={() => router.push("/app/profile/suggestions")} /></div> : null;
-  const desktop = <>{banner(false)}<SettingsCard title={ST.card} right={<SettingsButton text={ST.edit} icon="pen" onClick={edit} />}><div className="st3-hero"><div className="st3-stage"><div className="st3-nc"><div className="nh"><Av cls="avM l self" t={initial} seed={null} /><div className="m"><b>{vm.me.name}</b>{companyRole ? <span>{companyRole}</span> : miss(ST.addCompany)}</div></div><div className="nb"><div className="ng"><span className="l">{t(ST.offer)}</span>{vm.offering.length ? chips(vm.offering,false) : <div>{miss()}</div>}</div><div className="ng"><span className="l">{t(ST.seek)}</span><div>{miss()}</div></div></div></div></div>{progress(false)}</div></SettingsCard><div className="st2-cols"><div className="st2-col">{fields(false)}{events(false,false)}{events(true,false)}</div><div className="st2-col">{preview(false)}{invite(false)}</div></div></>;
+  const desktop = <>{banner(false)}<SettingsCard title={ST.card} right={<SettingsButton text={ST.edit} icon="pen" onClick={edit} />}><div className="st3-hero"><div className="st3-stage"><div className="st3-nc"><div className="nh"><Av cls="avM l self" t={initial} seed={vm.me.seed} /><div className="m"><b>{vm.me.name}</b>{companyRole ? <span>{companyRole}</span> : miss(ST.addCompany)}</div></div><div className="nb"><div className="ng"><span className="l">{t(ST.offer)}</span>{vm.offering.length ? chips(vm.offering,false) : <div>{miss()}</div>}</div><div className="ng"><span className="l">{t(ST.seek)}</span><div>{miss()}</div></div></div></div></div>{progress(false)}</div></SettingsCard><div className="st2-cols"><div className="st2-col">{fields(false)}{events(false,false)}{events(true,false)}</div><div className="st2-col">{preview(false)}{invite(false)}</div></div></>;
   const mobile = <>{banner(true)}<div className="mw-sec"><b>{t(ST.card)}</b><span className="sp" /><SettingsButton text={ST.edit} icon="pen" mobile onClick={edit} /></div><div className="mw-paper"><div className="pc"><div className="co"><i />{vm.organization || miss(ST.companyEmpty,true)}</div><div className="nm">{vm.role ? <small>{vm.role}</small> : null}<b>{vm.me.name}</b>{vm.offering.length ? <span>{vm.offering.join(" · ")}</span> : null}</div><div className="ct">{vm.contacts.email || vm.contacts.lineId ? <>{vm.contacts.email ? <span><I n="mail" />{vm.contacts.email}</span> : null}{vm.contacts.lineId ? <span><I n="msg" />LINE {vm.contacts.lineId}</span> : null}</> : miss(ST.contactsEmpty,true)}</div></div></div>{progress(true)}{fields(true)}{preview(true)}{events(false,true)}{events(true,true)}{invite(true)}</>;
   return <NsSettingsPage on="profile" title={ST.profile} desc={ST.intro} mobileDesc={null} me={vm.me} body={desktop} mobile={mobile} mobileRaw={index ? <NsSettingsIndexMobile me={vm.me} /> : undefined} />;
 }

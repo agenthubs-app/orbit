@@ -53,6 +53,7 @@ const KNOWN: NsText = { ja: "知り合い", zh: "认识的人", en: "You know" }
 const TOPIC_NEAR: NsText = { ja: "テーマが近い", zh: "主题相近", en: "Related topic" };
 const UPCOMING_TITLE: NsText = { ja: "これから", zh: "即将开始", en: "Upcoming" };
 const PAST_TITLE: NsText = { ja: "開催済み", zh: "已结束", en: "Past" };
+const ALL_TITLE: NsText = { ja: "すべてのイベント", zh: "全部活动", en: "All events" };
 const SEARCH_TITLE: NsText = { ja: "検索結果", zh: "搜索结果", en: "Results" };
 const WIDEN_PERIOD: NsText = { ja: "期間を「{v}」に", zh: "时间改为「{v}」", en: "Change period to \"{v}\"" };
 const WIDEN_AREA: NsText = { ja: "場所に「{v}」を追加", zh: "地点加上「{v}」", en: "Add \"{v}\" to places" };
@@ -140,7 +141,11 @@ function widen(data: EventDiscoverResponse, query: EventDiscoverQuery): NsEvents
 export interface NsEventsLive { vm: NsEventsVM | null; searching: boolean }
 
 /** 页面的全部读取；条件 / 搜索变了只重读 discover / search（其余共享缓存）。读失败的块按「没有数据」处理。 */
-export function useNsEventsLive(query: EventDiscoverQuery, search: string): NsEventsLive {
+/**
+ * all（12-01 用户定）：时期一排的「すべて」——これから（近的在前）接着 開催済み（过去一年，新的在前），不分段、没有「最近終わった」分隔。
+ * 默认仍是「これから」；all 只在 period = upcoming 时生效。
+ */
+export function useNsEventsLive(query: EventDiscoverQuery, search: string, all = false): NsEventsLive {
   const { language } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
   const path = discoverPath(query);
@@ -206,6 +211,10 @@ export function useNsEventsLive(query: EventDiscoverQuery, search: string): NsEv
           facts: h.myStatus === "attended" ? [{ icon: "check", label: ATTENDED, n: null }] : [], count: null, host: null, past: ended };
       });
       if (hits?.q === q && !cards.length) empty = { widen: [] };
+    } else if (all && query.period === "upcoming") {
+      mobileTitle = ALL_TITLE;
+      cards = [...disc.all.map((r) => rowCard(r, mine, attendedIds, false, lang)), ...(disc.past ?? []).map((r) => rowCard(r, mine, attendedIds, true, lang))];
+      if (!cards.length) empty = { widen: widen(disc, query) };
     } else {
       cards = disc.all.map((r) => rowCard(r, mine, attendedIds, pastMode, lang));
       if (!cards.length) empty = { widen: pastMode ? [] : widen(disc, query) };
@@ -251,21 +260,23 @@ export function useNsEventsLive(query: EventDiscoverQuery, search: string): NsEv
     return {
       head: { going: goingCount, attended: attendedCount, next: next ? { date: nsDay(next.startsAt, lang), rest: `${next.title} · ${nsDaysLeft(next.startsAt, nowMs, lang)}` } : null },
       tabCount: goingCount + attendedCount,
-      query, total: q ? hitData?.eventsTotal ?? cards.length : disc.total,
+      query, total: q ? hitData?.eventsTotal ?? cards.length : disc.total + (all && query.period === "upcoming" ? disc.pastTotal ?? 0 : 0),
       cards, recentPast, empty, goingCard, mobileCards, mobileTitle, prep, follows,
       assessAi: avail?.aiReadAvailable !== false,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, nowMs, lang, q, path, hits, ...[...core, base].map((r) => (r.kind === "ready" ? r.data : r.kind))]);
+  }, [loading, nowMs, lang, q, path, hits, all, ...[...core, base].map((r) => (r.kind === "ready" ? r.data : r.kind))]);
 
   return { vm, searching };
 }
 
 /** 底部面板 / テーマ 弹层的「{n}件を表示」：草稿条件的件数（读 discover，共享缓存）。 */
-export async function nsEventsMatchCount(query: EventDiscoverQuery): Promise<number | null> {
+export async function nsEventsMatchCount(query: EventDiscoverQuery, all = false): Promise<number | null> {
   try {
     const response = await fetch(discoverPath(query), { cache: "no-store" });
-    const body = (await response.json()) as { data?: { total?: unknown } } | null;
-    return typeof body?.data?.total === "number" ? body.data.total : null;
+    const body = (await response.json()) as { data?: { total?: unknown; pastTotal?: unknown } } | null;
+    if (typeof body?.data?.total !== "number") return null;
+    // 全部（all）= これから + 開催済み（过去一年）。
+    return body.data.total + (all && query.period === "upcoming" && typeof body.data.pastTotal === "number" ? body.data.pastTotal : 0);
   } catch { return null; }
 }

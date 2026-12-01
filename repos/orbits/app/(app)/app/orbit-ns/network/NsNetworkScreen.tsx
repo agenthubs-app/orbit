@@ -72,7 +72,8 @@ export function NsNetworkScreen({ fixture, nowIso, overlays, initialFilters, ini
 }
 
 /** network-detail 稿 A7（电脑）/ network-detail-mobile 稿 A7（手机）：人脈 · 読み込み中。 */
-function NsNetworkSkeleton() {
+/** 人脈 读取中骨架（network-detail 稿「読み込み中（骨架）」）；路由读取中（NsRouteLoading）也用它。 */
+export function NsNetworkSkeleton() {
   const t = useNsText();
   const bn = (k: number) => <div key={k} className="nw2-bn"><div className="nm"><span className="bone c" /><div><span className="bone w60" /><span className="bone w45 h8" /></div></div><div className="nw2-bone-g"><span className="bone w30" /><span className="bone w80 h8" /></div><div className="nw2-bone-g"><span className="bone w60" /><span className="bone w45 h8" /></div><span /></div>;
   const sk = (k: number) => <div key={k} className="mw-sk"><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>;

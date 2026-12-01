@@ -46,7 +46,7 @@ export function NsHomeScreen({ fixture }: { fixture?: NsHomeVM }) {
 function NsHomeLiveScreen() {
   const live = useNsHomeLive();
   // 读取中：外壳照常，主区先空（骨架屏属 NSW4 全局状态稿，接入前不画近似骨架）——同人脈页。
-  if (!live.vm) return <NsShell active="home" main={null} mobile={null} />;
+  if (!live.vm) return <NsHomeSkeleton />;
   return <NsNetworkActions><NsHomeView vm={live.vm} closeGuide={live.closeGuide} /></NsNetworkActions>;
 }
 
@@ -199,3 +199,41 @@ function Kpi({ k, t, onOpen }: { k: NsHomeKpi; t: T; onOpen?: () => void }) {
       <div className="note">{t(k.note)}</div></div>
   );
 }
+
+/**
+ * ホーム 读取中骨架（12-01，评委演示前补：首次打开主区 2–3 秒空白）。设计稿没画首页的读取中，照 人脈 骨架的做法：
+ * 版面和读完后一致（页头 · 指标卡 · 左列 今日やること / 人脈を増やす · 右列 紹介カード / iOrbit；手机 指标 · 今日 · 名片），
+ * 固定的卡片标题照常显示，数据处画 .bone。路由读取中（NsRouteLoading）也用它。
+ */
+export function NsHomeSkeleton() {
+  const t = useNsText();
+  const bar = (w: string | number, h = 12, k?: number) => <span key={k} className="bone" style={{ width: w, height: h, borderRadius: h > 12 ? 8 : 6 }} />;
+  const stack = (...items: ReactNode[]) => <div style={{ display: "grid", gap: 10, padding: "6px 0" }}>{items}</div>;
+  const row = (k: number) => <div key={k} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 0" }}><span className="bone c" /><div style={{ flex: 1, display: "grid", gap: 8 }}>{bar("58%")}{bar("36%", 8)}</div></div>;
+  const kpi = (k: number) => <div key={k}>{stack(bar("34%"), bar(84, 32), bar("100%", 40))}</div>;
+  const desktop = <>
+    <div className="top">{bar(240, 28)}<span className="sp" /></div>
+    <div className="card kpis" style={{ gridTemplateColumns: "1.25fr 1fr" }}>{[0, 1].map(kpi)}</div>
+    <div className="grid">
+      <div className="col">
+        <div className="split">
+          <div className="card"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="sp" /></div>{[0, 1, 2].map(row)}</div>
+          <div className="card"><div className="ch"><b>{t({ ja: "人脈を増やす", zh: "扩展人脉", en: "Grow your network" })}</b><span className="sp" /></div>{[0, 1, 2].map(row)}</div>
+        </div>
+      </div>
+      <div className="col">
+        <div className="card"><div className="ch"><b>{t({ ja: "あなたの紹介カード", zh: "你的介绍卡", en: "Your intro card" })}</b><span className="sp" /></div>{row(0)}{stack(bar("80%"), bar("64%"))}</div>
+        <div className="card"><div className="ch"><b>{t({ ja: "iOrbit に聞く", zh: "问 iOrbit", en: "Ask iOrbit" })}</b><span className="sp" /></div>{stack(bar("70%", 16), bar("90%"), bar("100%", 40))}</div>
+      </div>
+    </div>
+  </>;
+  const sk = (k: number) => <div key={k} className="mw-sk"><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>;
+  const mobile = <>
+    <div className="mw-top">{bar("48%", 28)}</div>
+    <div className="card mw-bones"><span className="bone t w40" /><span className="bone b" /></div>
+    <div className="card mw-list"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="sp" /></div>{[0, 1, 2].map(sk)}</div>
+    <div className="card mw-bones"><span className="bone t" /><span className="bone b" /><span className="bone b" /></div>
+  </>;
+  return <NsShell active="home" main={desktop} mobile={mobile} />;
+}
+

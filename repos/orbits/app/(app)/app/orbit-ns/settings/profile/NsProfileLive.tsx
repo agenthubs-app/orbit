@@ -13,7 +13,7 @@ export function NsProfileLive({ index = false }: { index?: boolean }) {
   const me = useNsSettingsMe(null);
   const { language } = useOrbitLanguage();
   const { state, reload } = useNsProfileLive(me, language);
-  if (state.kind === "ready") return <NsProfileScreen vm={state.vm} index={index} />;
+  if (state.kind === "ready") return <NsProfileScreen vm={state.vm} index={index} avatarEntry />;
   const body = state.kind === "error"
     ? <SettingsCard title={PL.loadFail} right={<SettingsButton text={PL.retry} icon="refresh" onClick={reload} />}>{null}</SettingsCard>
     : null;

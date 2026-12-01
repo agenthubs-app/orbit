@@ -37,7 +37,7 @@ export const SUPERSEDED_ORGANIZER_NAMES: readonly string[] = ["中日创业交�
 type AgendaItem = { at: string; title: string };
 
 /** Event id → expected title fragment + agenda (times inside each event's own start–end range). */
-export const TARGETS: Readonly<Record<string, { title: string; agenda: readonly AgendaItem[] }>> = {
+export const TARGETS: Readonly<Record<string, { title: string; agenda: readonly AgendaItem[]; agendaOnly?: true }>> = {
   // 第1回 · 2026-03-22 18:00–21:00 · ザ 東京タワーズ シータワー
   "00000000-0000-0000-0000-000000000001": {
     title: "第1回 中日创业交流会",
@@ -85,15 +85,30 @@ export const TARGETS: Readonly<Record<string, { title: string; agenda: readonly 
       { at: "21:00", title: "结束" },
     ],
   },
+  // 2026-12-01 用户要求（「直接写到生产数据库」）：第六期 · 2026-11-28 14:00 受付 / 14:30 开始，议程排到 18:00（简介「最晚可延长至18:00」）。
+  // 主办方建的活动（evt_…），主办方资料已有，只补议程（agendaOnly：不加 organizerName）。样式照第4回。
+  "evt_4176514ffa2c47e9b4a0": {
+    title: "第六期 中日创业交流会",
+    agendaOnly: true,
+    agenda: [
+      { at: "14:00", title: "签到・入场" },
+      { at: "14:30", title: "开场・特邀嘉宾介绍" },
+      { at: "14:45", title: "AI 需求分析与分组" },
+      { at: "15:15", title: "小主题分组讨论" },
+      { at: "16:30", title: "自由交流・资源链接" },
+      { at: "18:00", title: "结束" },
+    ],
+  },
 };
 
 const hasAgenda = (payload: Readonly<Record<string, unknown>>) => (Array.isArray(payload.agenda) && payload.agenda.length > 0) || (Array.isArray(payload.timetable) && payload.timetable.length > 0);
 const hasOrganizerName = (payload: Readonly<Record<string, unknown>>) => ["organizerName", "organizer", "hostName", "host"].some((key) => typeof payload[key] === "string" && String(payload[key]).trim() !== "");
 
 /** The keys to merge into `source_payload`; null when the event already has both. Never overwrites a value that is there. */
-export function planPatch(payload: Readonly<Record<string, unknown>>, agenda: readonly AgendaItem[], organizerName = ORGANIZER_NAME): Record<string, unknown> | null {
+export function planPatch(payload: Readonly<Record<string, unknown>>, agenda: readonly AgendaItem[], organizerName = ORGANIZER_NAME, agendaOnly = false): Record<string, unknown> | null {
   const patch: Record<string, unknown> = {};
   if (!hasAgenda(payload)) patch.agenda = agenda;
+  if (agendaOnly) return Object.keys(patch).length ? patch : null;
   const current = typeof payload.organizerName === "string" ? payload.organizerName.trim() : "";
   if (!hasOrganizerName(payload) || (current !== organizerName && SUPERSEDED_ORGANIZER_NAMES.includes(current))) patch.organizerName = organizerName;
   return Object.keys(patch).length ? patch : null;
@@ -101,14 +116,14 @@ export function planPatch(payload: Readonly<Record<string, unknown>>, agenda: re
 
 type Row = { event_id: string; title: string | null; event_version: number | string; source_payload: unknown };
 
-async function fixOne(executor: EventOperationsSqlExecutor, workspaceId: string, eventId: string, expectedTitle: string | null, agenda: readonly AgendaItem[]) {
+async function fixOne(executor: EventOperationsSqlExecutor, workspaceId: string, eventId: string, expectedTitle: string | null, agenda: readonly AgendaItem[], agendaOnly = false) {
   await acquireSyncCommitOrderLock(executor);
   const found = await executor.query<Row>(`select event_id, title, event_version, coalesce(source_payload, '{}'::jsonb) as source_payload from event_ops_events where workspace_id = $1 and event_id = $2 for update`, [workspaceId, eventId]);
   const row = found.rows[0];
   if (!row) return { eventId, status: "not_found" as const };
   if (expectedTitle && (row.title ?? "").trim() !== expectedTitle) return { eventId, status: "title_mismatch" as const, title: row.title };
   const payload = (typeof row.source_payload === "string" ? JSON.parse(row.source_payload) : row.source_payload ?? {}) as Record<string, unknown>;
-  const patch = planPatch(payload, agenda);
+  const patch = planPatch(payload, agenda, ORGANIZER_NAME, agendaOnly);
   if (!patch) return { eventId, status: "already_complete" as const, version: Number(row.event_version) };
   const version = Number(row.event_version);
   const updated = await executor.query<{ event_version: number | string; source_payload: unknown; title: string | null; description: string | null; venue: string | null; starts_at: unknown; ends_at: unknown; lifecycle_state_v2: string | null; organizer_actor_id: string; public_code: string | null; timezone: string | null }>(
@@ -157,12 +172,12 @@ async function main(argv: readonly string[]) {
         const found = await client.query<Row>(`select event_id, title, event_version, coalesce(source_payload, '{}'::jsonb) as source_payload from event_ops_events where workspace_id = $1 and event_id = $2`, [config.workspaceId, eventId]);
         const row = found.rows[0];
         const payload = row ? ((typeof row.source_payload === "string" ? JSON.parse(row.source_payload) : row.source_payload ?? {}) as Record<string, unknown>) : null;
-        results.push(row ? { eventId, title: row.title, version: Number(row.event_version), plan: planPatch(payload!, target.agenda) } : { eventId, status: "not_found" });
+        results.push(row ? { eventId, title: row.title, version: Number(row.event_version), plan: planPatch(payload!, target.agenda, ORGANIZER_NAME, Boolean(target.agendaOnly)) } : { eventId, status: "not_found" });
         continue;
       }
       try {
         await client.transaction(async (executor) => {
-          const result = await fixOne(executor, config.workspaceId, eventId, target.title, target.agenda);
+          const result = await fixOne(executor, config.workspaceId, eventId, target.title, target.agenda, Boolean((target as { agendaOnly?: true }).agendaOnly));
           results.push(rollback ? { ...result, rolledBack: true } : result);
           if (rollback) throw new Rollback();
         });
