@@ -398,6 +398,14 @@ web_replay:
     title: Kasane Pack 价格表
     updated: "2026-10-15"
     text: "陶器专用缓冲箱 S 号：每个 180 日元（含税，100 个起订，2026 年 10 月 15 日起）。M 号：每个 240 日元。"
+  # RSI p1 (R0 harness problem 1): the recorded page of the other search result (companion: true, see base-v1.yaml).
+  kasane-cases:
+    kind: fetch
+    companion: true
+    url: "https://kasane-pack.example.test/cases"
+    title: Kasane Pack 导入事例
+    updated: "2026-09-30"
+    text: "导入事例：益子的一家陶器店用 M 号缓冲箱发货，破损率从 3% 降到 0.5%。价格请见价格表页面。"
 
 # 目前没有用例需要增量。
 patches: {}

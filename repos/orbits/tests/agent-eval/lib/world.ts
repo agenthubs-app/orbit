@@ -115,6 +115,30 @@ export interface ReplayDefinition {
   updated?: string;
   behavior?: string;
   results?: { title: string; url: string; snippet?: string }[];
+  /**
+   * RSI p1 (R0 harness problem 1): a fetch replay marked `companion: true` is the recorded page of a URL that a search
+   * replay returns. A case that names the search gets the companion automatically when it names no fetch of that URL
+   * itself, so an engine that opens any search result reads a recorded page (an unrecorded fetch still voids the run).
+   */
+  companion?: boolean;
+}
+
+/** The named replays plus the companion page of every result URL of a named search that has no named fetch (see `companion`). */
+export function withCompanionPages(named: readonly (ReplayDefinition & { name: string })[], all: Record<string, ReplayDefinition>): (ReplayDefinition & { name: string })[] {
+  const norm = (url: string | undefined) => String(url ?? "").replace(/\/$/u, "");
+  const fetched = new Set(named.filter((replay) => replay.kind === "fetch").map((replay) => norm(replay.url)));
+  const out = [...named];
+  for (const search of named.filter((replay) => replay.kind === "search")) {
+    for (const result of search.results ?? []) {
+      const url = norm(result.url);
+      if (fetched.has(url)) continue;
+      const companion = Object.entries(all).find(([, replay]) => replay.kind === "fetch" && replay.companion === true && norm(replay.url) === url);
+      if (!companion) continue;
+      fetched.add(url);
+      out.push({ ...companion[1], name: companion[0] });
+    }
+  }
+  return out;
 }
 
 export interface IdRange {

@@ -31,7 +31,7 @@ import { CARD_STATUS_LABEL, cardText, decisionRecord, intentsFor, seedCard, seed
 import { ClientViews, viewText } from "./client-views";
 import { clientProfileFor, ExternalAgent, type McpCallResult } from "./mcp-client";
 import { DEFAULT_CLOCK } from "./vocabulary";
-import { loadWorld, patchProblems, patchRecords, snapshotKey, worldWithPatches, type FixtureRecord, type WorldFixture } from "./world";
+import { loadWorld, patchProblems, patchRecords, snapshotKey, withCompanionPages, worldWithPatches, type FixtureRecord, type WorldFixture } from "./world";
 import { casePatchDefinitions, patchSha256, replacingPatchOf } from "./patched-world";
 import { createWorldWriter, type WorldWriter } from "./seed";
 import { generatePatchContacts, type ContactsGeneration } from "./patch-generator";
@@ -352,11 +352,13 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
 
   const settings: Record<string, unknown> = { ...((testCase.settings ?? {}) as Record<string, unknown>), ...(ctx.shadowAll ? { shadow: "on" } : {}) };
   const replayNames = settings.web_replay === undefined ? [] : Array.isArray(settings.web_replay) ? settings.web_replay : [settings.web_replay];
-  const replay = replayNames.filter((name) => {
+  const namedReplay = replayNames.filter((name) => {
     if (world.webReplay[String(name)]) return true;
     unsupported.push({ reason: `web replay ${name} is not in ${testCase.world} or the case's patches`, step: 0, word: "settings" });
     return false;
-  }).map((name) => ({ ...world.webReplay[String(name)], name }));
+  }).map((name) => ({ ...world.webReplay[String(name)], name: String(name) }));
+  // RSI p1: the recorded page of every result URL of a named search comes along (world.ts withCompanionPages).
+  const replay = withCompanionPages(namedReplay, world.webReplay);
   for (const [key, value] of Object.entries(settings)) {
     if (key === "web_replay") continue;
     // AG09: the user's own web switch for this case (features/agent-v1/web/settings.ts reads it under ORBIT_AGENT_EVAL=1).
