@@ -10,6 +10,9 @@ import type { ContactGoalRelatedLinkDTO } from "../../../../../shared/contract/c
 import type { NetworkAnalysisViewDTO } from "../../../../../shared/contract/network-analysis-view";
 import type { OrbitLanguage } from "../../../../../shared/contract/language";
 import { useOrbitLanguage } from "../../orbit-language-context";
+import { readAccountRecommendationBasis } from "../../../../../features/account-recommendation-basis/client";
+import type { AccountRecommendationBasisCode } from "../../../../../shared/contract/account-recommendation-basis";
+import { onAnswersStale } from "../../orbit-last-answer";
 import { useAreaChanges } from "../../orbit-change-watch";
 import { readCurrentInviteCode } from "../../orbit-2026/add/invite/invite-api";
 import { useNetworkT, type NetworkT } from "../../orbit-2026/network/ContactDrawer";
@@ -30,20 +33,20 @@ const toneOf = (id: string): NsAvatarTone => TONES[[...id].reduce((h, ch) => (h 
 // 2026-11-30 两端共用定义：shared/compute/network-list-derivations.ts（③ 要点 / ④ 最終接点 / ① 每月新增）。这里只把结果换成文字（要点标签 = { ja, zh, en }）。
 const POINT: Record<NetworkPointKind, [label: NsText, tone: NsTagKind]> = {
   promise: [{ ja: "約束", zh: "约定", en: "Promise" }, "todo"], plan: [{ ja: "プラン", zh: "计划", en: "Plan" }, "goal"], seeking: [{ ja: "求めている", zh: "在找", en: "Looking for" }, "goal"], offering: [{ ja: "提供できる", zh: "我能提供", en: "You can offer" }, "goal"],
-  referral: [{ ja: "紹介", zh: "引荐", en: "Referral" }, "ask"], partnership: [{ ja: "提携", zh: "合作", en: "Partnership" }, "offer"], thin: [{ ja: "情報不足", zh: "信息不足", en: "Missing info" }, "plain"],
+  referral: [{ ja: "紹介", zh: "引荐", en: "Intro" }, "ask"], partnership: [{ ja: "提携", zh: "合作", en: "Partnership" }, "offer"], thin: [{ ja: "情報不足", zh: "信息不足", en: "Incomplete" }, "plain"],
 };
 const GAP_TITLE: NsText = { ja: "プランとのギャップ", zh: "与计划的差距", en: "Gap vs. plan" };
 const FIELD_KEY = { role: "detailFieldRole", organization: "detailFieldCompany" } as const;
 
-function point(card: ContactCardDTO, link: ContactGoalRelatedLinkDTO | undefined, hasPlan: boolean, language: OrbitLanguage, t: NetworkT): { tag: NsText | null; kind: NsTagKind; memo: string } {
+function point(card: ContactCardDTO, link: ContactGoalRelatedLinkDTO | undefined, hasPlan: boolean, language: OrbitLanguage, t: NetworkT, basis: AccountRecommendationBasisCode): { tag: NsText | null; kind: NsTagKind; memo: string } {
   const insight = pickInsightText(card.insightPreview, language);
   const next = card.nextActionPreview.trim();
   const missing = (["role", "organization"] as const).filter((f) => !card[f].trim());
   const p = networkPoint({
     // Web 列表没有逐人的跟进标题：「要跟进」状态 + 下一步提示 = 未完成的约定。
     openFollowUp: card.status === "needs_follow_up" && next ? { title: next } : null,
-    // 「おすすめの基準」设定还没做：一律按 プラン；没有计划时走供需（Web 列表暂无供需匹配数据 → 不出该标签）。
-    basis: "plan", hasPlan, planLink: card.goalRelated || link?.label ? { label: link?.label ?? insight } : null, demand: null,
+    // The existing shared selector calls supply/demand "needs". The API uses supply_demand.
+    basis: basis === "plan" ? "plan" : "needs", hasPlan, planLink: card.goalRelated || link?.label ? { label: link?.label ?? insight } : null, demand: null,
     valueTypes: card.valueTypes ?? [], insightPreview: insight, nextActionPreview: next, density: card.density ?? 1, missingFields: missing,
   });
   if (!p) return { tag: null, kind: "plain", memo: insight || next };
@@ -75,8 +78,8 @@ function touch(card: ContactCardDTO, nowMs: number, t: NetworkT): { icon: string
   return { icon, how: key ? t(key) : "LinkedIn", when: dateText(lt.date, t) };
 }
 
-function person(card: ContactCardDTO, links: ReadonlyMap<string, ContactGoalRelatedLinkDTO>, hasPlan: boolean, nowMs: number, t: NetworkT, language: OrbitLanguage): NsNetworkPerson {
-  const p = point(card, links.get(card.id), hasPlan, language, t);
+function person(card: ContactCardDTO, links: ReadonlyMap<string, ContactGoalRelatedLinkDTO>, hasPlan: boolean, nowMs: number, t: NetworkT, language: OrbitLanguage, basis: AccountRecommendationBasisCode): NsNetworkPerson {
+  const p = point(card, links.get(card.id), hasPlan, language, t, basis);
   const tc = touch(card, nowMs, t);
   const base = card.density === 2 || card.density === 3 ? card.density : 1;
   return {
@@ -158,7 +161,7 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
   const nowMs = useMemo(() => Date.parse(nowIso), [nowIso]);
   const [moved, setMoved] = useState(0);
   useAreaChanges(["contacts"], () => setMoved((v) => v + 1));
-  const [base, setBase] = useState<{ summary: ContactCardSummaryDTO; links: ReadonlyMap<string, ContactGoalRelatedLinkDTO>; added: ContactCardDTO[]; follow: ContactCardDTO[] } | null>(null);
+  const [base, setBase] = useState<{ basis: AccountRecommendationBasisCode; summary: ContactCardSummaryDTO; links: ReadonlyMap<string, ContactGoalRelatedLinkDTO>; added: ContactCardDTO[]; follow: ContactCardDTO[] } | null>(null);
   // 电脑：按页（游标翻页，cursors[k] = 第 k+1 页的游标）；手机：一直往下加（mobile）。
   const [list, setList] = useState<ContactCardDTO[] | null>(null);
   const [page, setPage] = useState(1);
@@ -173,15 +176,18 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
     if (!enabled) return;
     let live = true;
     void (async () => {
-      const [summary, links, added, follow] = await Promise.all([
+      const [summary, links, added, follow, preference] = await Promise.all([
         networkApi.summary(),
         networkApi.goalRelated(),
         networkApi.page(new URLSearchParams({ sort: "added", limit: "3" }).toString()),
         networkApi.page(nsNetworkQuery({ query: "", tab: "follow", filters: NS_EMPTY_FILTERS, facets: null, limit: 3 })),
+        readAccountRecommendationBasis().catch(() => null),
       ]);
       if (!live) return;
       if (!summary.ok) { setFailed(true); return; }
       setBase({
+        // 推荐依据读不到时按标准（プラン）显示，不让人脈页因此整页失败。
+        basis: preference?.basis ?? "plan",
         summary: summary.data,
         links: new Map(links.ok ? (links.data.links ?? []).map((l) => [l.contactId, l]) : []),
         added: added.ok ? added.data.items : [],
@@ -190,6 +196,17 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
     })();
     return () => { live = false; };
   }, [moved, enabled]);
+
+  useEffect(() => {
+    if (!enabled) return;
+    // 设定里改了推荐依据等写操作 → 整体重读；窗口回到前台只重读推荐依据（一个请求），名单与计数不动。
+    const off = onAnswersStale(() => setMoved(v => v + 1));
+    const onFocus = () => {
+      void readAccountRecommendationBasis().then((p) => setBase((b) => (b && p.basis !== b.basis ? { ...b, basis: p.basis } : b))).catch(() => {});
+    };
+    window.addEventListener("focus", onFocus);
+    return () => { off(); window.removeEventListener("focus", onFocus); };
+  }, [enabled]);
 
   // 人脈分析与邀请码各自读，不挡名单（分析接口冷启动可能很慢）；回来前分析卡按「没有数据」显示。
   const [view, setView] = useState<NetworkAnalysisViewDTO | null>(null);
@@ -248,14 +265,14 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
 
   const vm = useMemo<NsNetworkVM | null>(() => {
     if (!base || !list) return null;
-    const { summary, links } = base;
+    const { summary, links, basis } = base;
     const counts = summary.densityCounts;
     const total = counts ? counts[1] + counts[2] + counts[3] : summary.total;
     const monthStart = (() => { const d = new Date(nowMs + 9 * 3_600_000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) - 9 * 3_600_000; })();
     const addedPeople = base.added.filter((c) => c.addedAt && Date.parse(c.addedAt) >= monthStart);
     const addedThisMonth = summary.addedThisMonth ?? 0;
     const hasPlan = links.size > 0 || (summary.tabCounts?.goalRelated ?? 0) > 0 || Boolean(view?.structure?.hasPlan);
-    const people = list.map((c) => person(c, links, hasPlan, nowMs, t, language));
+    const people = list.map((c) => person(c, links, hasPlan, nowMs, t, language, basis));
     const tabTotal = tab === "goal" ? summary.tabCounts?.goalRelated ?? 0 : tab === "follow" ? summary.tabCounts?.needsFollowUp ?? 0 : total;
     const matchedTotal = matched ?? tabTotal;
     return {
@@ -265,10 +282,10 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
       addedOthers: Math.max(0, addedThisMonth - Math.min(2, addedPeople.length)),
       tabs: { all: total, goal: summary.tabCounts?.goalRelated ?? 0, follow: summary.tabCounts?.needsFollowUp ?? 0 },
       people,
-      mobilePeople: (mobile?.items ?? list).map((c) => person(c, links, hasPlan, nowMs, t, language)),
+      mobilePeople: (mobile?.items ?? list).map((c) => person(c, links, hasPlan, nowMs, t, language, basis)),
       many: total > NS_NETWORK_PAGE,
       paging: { page, pages: Math.max(1, Math.ceil(matchedTotal / NS_NETWORK_PAGE)), from: list.length ? (page - 1) * NS_NETWORK_PAGE + 1 : 0, to: (page - 1) * NS_NETWORK_PAGE + list.length, matched: matchedTotal, mobileHasMore: Boolean(mobile?.cursor) },
-      opportunities: base.follow.map((c) => { const p = point(c, links.get(c.id), hasPlan, language, t); return { id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), ...(c.avatar ? { avatar: c.avatar } : {}), name: c.displayName, tag: p.tag ?? POINT.promise[0], tagKind: p.tag ? p.kind : "todo", reason: c.nextActionPreview.trim() || p.memo }; }),
+      opportunities: base.follow.map((c) => { const p = point(c, links.get(c.id), hasPlan, language, t, basis); return { id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), ...(c.avatar ? { avatar: c.avatar } : {}), name: c.displayName, tag: p.tag ?? POINT.promise[0], tagKind: p.tag ? p.kind : "todo", reason: c.nextActionPreview.trim() || p.memo }; }),
       inviteCode: invite,
       analysis: analysis(summary, view, language, t, at),
       tiers: summary.tierGroupCounts ?? null,
