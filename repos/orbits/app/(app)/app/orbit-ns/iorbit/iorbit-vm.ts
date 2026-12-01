@@ -49,8 +49,9 @@ export interface NsAtt {
   pl?: string[];
   /** 跟进草稿正文（.ab.drf2）：只在演示数据里出现（现有回答没有草稿卡）。 */
   draft?: { subject: string; body: string };
-  foot?: { note?: NsMsg; noteIcon?: "lock" | "spin"; link?: NsBtn; buttons: NsBtn[] };
+  foot?: { note?: NsMsg; noteIcon?: "lock" | "spin" | "check"; link?: NsBtn; buttons: NsBtn[] };
   dim?: boolean;
+  results?: readonly boolean[];
   /** 卡下的一行（期限切れの説明 / 操作失败）。 */
   after?: { text: NsMsg; tone?: "bad" };
   /** 记录列表折叠：「还有 N 条」。 */
@@ -66,7 +67,7 @@ export type NsPart =
   | { t: "p"; text: string }
   | { t: "pts"; items: readonly { head?: string; text: string }[] }
   | { t: "att"; att: NsAtt }
-  | { t: "prog"; text: NsMsg; note: NsMsg; stop?: () => void }
+  | { t: "prog"; text: NsMsg; note: NsMsg; phase?: number; stop?: () => void }
   | { t: "clar"; question?: string; options: readonly { key: string; label: string; on: boolean; onClick?: () => void }[]; disabled?: boolean; hint?: NsMsg }
   | { t: "refs"; text?: string; go?: () => void; chips?: readonly { key: string; text: string; go?: () => void }[]; copy?: string }
   | { t: "line"; text: NsMsg; tone?: "bad" }
@@ -79,11 +80,17 @@ export type NsTurn =
   | { key: string; who: "me"; text: string; queued?: NsMsg }
   | { key: string; who: "ai"; parts: NsPart[] };
 
-export interface NsConvRow { id: string; title: string; stamp: string; on: boolean; pinned: boolean }
+export interface NsConvRow { menuStamp?: string; id: string; title: string; stamp: string; on: boolean; pinned: boolean }
 export type NsConvGroupKey = "pinned" | "today" | "week" | "older";
 export interface NsConvGroup { key: NsConvGroupKey; rows: NsConvRow[] }
 
 export interface NsIOrbitVM {
+  /** Secondary-board DOM; live data keeps the existing chat and history owners. */
+  secondary?: boolean;
+  fixtureOverlay?: "menu" | "rename" | "quota";
+  quota?: NsIOrbitUsageVM;
+  mobileGroups?: NsConvGroup[];
+  historyCount?: NsMsg;
   /** 新用户信息卡：設定 › iOrbit が使う情報 的目标 / 求助；读取失败或未读到时不画。 */
   information?: { goal: string | null; asks: string[] } | null;
   /** 本月对话次数 / 剩余（/api/account/usage 的 agent_chat）；读不到 = 不画。 */
@@ -94,6 +101,7 @@ export interface NsIOrbitVM {
   name: string | null;
   inChat: boolean;
   chat: { title: string; sub: NsMsg | null } | null;
+  mobileChat?: { title: string; sub: NsMsg | null };
   turns: NsTurn[];
   /** 「以前のメッセージを読み込む」。 */
   earlier?: NsBtn;
@@ -103,4 +111,9 @@ export interface NsIOrbitVM {
   listState: "ready" | "loading" | "error";
   hasMore: boolean;
   loadingMore?: boolean;
+}
+
+export interface NsIOrbitUsageVM {
+  reset: NsMsg;
+  rows: readonly { key: string; label: NsMsg; used: number; limit: number; note?: NsMsg }[];
 }

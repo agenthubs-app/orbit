@@ -9,13 +9,15 @@ import { deviceTimeZone } from "../../orbit-2026/iorbit/confirmation-card";
 import type { AgentActionPreviewContract } from "../../../../../shared/contract/agent-v1";
 import type { OrbitLanguage } from "../../../../../shared/contract/language";
 import { standardCopyFor } from "../../orbit-2026/copy/standard";
+import { useMobile } from "../overlays/ns-overlay";
 import { useNsText } from "../ns-ui";
 import { attOfCard } from "./iorbit-cards";
 import { Att } from "./NsIOrbitScreen";
 
 type Decision = "confirm" | "reject" | "retry" | "mark_done" | "abandon";
 
-export function NsAgentCard({ card, language, online, onDecide, onRegenerate, onRemove, onOpenCard, navigate, initials }: {
+export function NsAgentCard({ card, language, online, onDecide, onRegenerate, onRemove, onOpenCard, navigate, initials, secondary = false }: {
+  secondary?: boolean;
   card: AgentActionPreviewContract;
   language: OrbitLanguage;
   online: boolean;
@@ -28,6 +30,7 @@ export function NsAgentCard({ card, language, online, onDecide, onRegenerate, on
   initials?: readonly string[];
 }) {
   const t = useNsText();
+  const mobile = useMobile();
   const [timeZone] = useState(deviceTimeZone);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -39,7 +42,7 @@ export function NsAgentCard({ card, language, online, onDecide, onRegenerate, on
   };
   const words = standardCopyFor(card.locale ?? language).aiCard;
   const ui = standardCopyFor(language).aiCard;
-  const att = attOfCard(card, words, ui, { busy, failed, online, timeZone }, {
+  const att = attOfCard(card, words, ui, { busy, failed, online, timeZone, secondary }, {
     decide: (decision, operationId) => run(() => onDecide(decision, operationId)),
     open: navigate,
     openCard: onOpenCard,
@@ -47,5 +50,5 @@ export function NsAgentCard({ card, language, online, onDecide, onRegenerate, on
     remove: (operationId) => run(() => onRemove(operationId)),
   });
   const shown = initials && att.items ? { ...att, items: att.items.map((it, i) => ({ ...it, initial: initials[i] })) } : att;
-  return <Att a={shown} t={t} />;
+  return <Att a={shown} t={t} m={mobile} secondary={secondary} />;
 }

@@ -346,9 +346,11 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
   const dictation = useDictation(lang, (text) => { chat.setChatDraft(`${chat.chatDraft}${chat.chatDraft ? " " : ""}${text}`); inputRef.current?.focus(); });
   const refPicker = agentV1 && refs.picker ? <Orbit2026Scope language={lang} className={`${refStyles.scope} ns-refs`}><ReferencePicker composer={refs} language={refLanguage} t={oldT} keysRef={pickerKeys} onPicked={placeCaret} /></Orbit2026Scope> : null;
   const refChips = agentV1 && refs.bindings.length ? <Orbit2026Scope language={lang} className={`${refStyles.scope} ns-refs-chips`}><ReferenceChips composer={refs} language={refLanguage} t={oldT} onRemoved={() => inputRef.current?.focus()} /></Orbit2026Scope> : null;
+  const usage = useChatUsage(chat.thinking ? "busy" : `${chat.messages.length}`);
   const composer: NsComposer = {
+    atLimit: usage?.left === 0,
     chips: refChips,
-    disabled: chat.thinking || (contextEnabled && !pageContext),
+    disabled: chat.thinking || usage?.left === 0 || (contextEnabled && !pageContext),
     inputRef,
     mic: { listening: dictation.listening, supported: dictation.supported, toggle: dictation.toggle },
     onKeyDown: (e) => {
@@ -362,8 +364,6 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
     set: (value, caret) => (agentV1 ? refs.onTextChange(value, caret ?? value.length) : chat.setChatDraft(value)),
     value: chat.chatDraft,
   };
-
-  const usage = useChatUsage(chat.thinking ? "busy" : `${chat.messages.length}`);
 
   // ——— 会话列表 ———
   const byId = useMemo(() => new Map(history.storedHistory.map((item) => [item.id, item])), [history.storedHistory]);
@@ -447,7 +447,7 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
         }
         if (card) {
           if (card.status === "awaiting_confirmation" || card.status === "deferred") waiting += 1;
-          parts.push({ node: <NsAgentCard key={card.actionId} card={card} language={lang} online={v1.online} navigate={navigate}
+          parts.push({ node: <NsAgentCard secondary key={card.actionId} card={card} language={lang} online={v1.online} navigate={navigate}
             onDecide={async (decision, operationId) => { const r = await decideAgentCard(card, decision, operationId); v1.noteCard(r.card); return r.ok; }}
             onRegenerate={async () => { const r = await regenerateAgentCard(card); v1.noteCard(r.card); return r.ok; }}
             onRemove={async (operationId) => { const r = await removeAgentCardItem(card, operationId); v1.noteCard(r.card); return r.ok; }} />, t: "el" });
@@ -504,6 +504,7 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
   const titlePending = !activeTitle && Boolean(chat.activeSessionId) && history.historyPageLoading && !history.storedHistory.length;
 
   const vm: NsIOrbitVM = {
+    secondary: inChat || mobileList || usage?.left === 0,
     chat: inChat ? { sub, title: activeTitle || (titlePending ? " " : firstQuestion || pick(LIVE_TX.inConversation)) } : null,
     earlier: chat.earlier.hasMore || chat.earlier.status === "error" ? { disabled: chat.earlier.status === "loading", label: chat.earlier.status === "error" ? LIVE_TX.earlierRetry : LIVE_TX.earlier, onClick: () => void chat.loadEarlier() } : undefined,
     groups,

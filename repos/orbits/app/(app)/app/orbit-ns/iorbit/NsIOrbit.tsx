@@ -26,7 +26,9 @@ function NsIOrbitFixtureLoader({ variant }: { variant: NsIOrbitFixtureVariant })
   const [vm, setVm] = useState<NsIOrbitVM | null>(null);
   useEffect(() => {
     let live = true;
-    void import("../../../../../shared/mock/ns-design/iorbit").then((m) => { if (live) setVm(m.nsIOrbitDesignFixture(variant)); });
+    const board = Number(new URLSearchParams(window.location.search).get("nsio"));
+    if (board >= 9 && board <= 21) void import("../../../../../shared/mock/ns-design/iorbit-secondary").then(m => { if (live) setVm(m.nsIOrbitSecondaryFixture(board)); });
+    else void import("../../../../../shared/mock/ns-design/iorbit").then((m) => { if (live) setVm(m.nsIOrbitDesignFixture(variant)); });
     return () => { live = false; };
   }, [variant]);
   return vm ? <NsIOrbitFixture vm={vm} list={variant === "list"} /> : null;
@@ -36,12 +38,13 @@ function NsIOrbitFixtureLoader({ variant }: { variant: NsIOrbitFixtureVariant })
 function NsIOrbitFixture({ vm, list }: { vm: NsIOrbitVM; list: boolean }) {
   const [value, setValue] = useState("");
   const [search, setSearch] = useState("");
-  const [mobileList, setMobileList] = useState(list);
+  const [mobileList, setMobileList] = useState(list || vm.fixtureOverlay === "menu" || vm.fixtureOverlay === "rename");
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const act = useMemo<NsIOrbitActions>(() => ({
-    composer: { disabled: false, inputRef, mic: { listening: false, supported: true, toggle: () => undefined }, plus: { expanded: false, onClick: () => undefined }, send: () => undefined, set: (v) => setValue(v), value },
-    context: null, menu: null, mobileList, more: () => undefined, newChat: () => undefined, pick: () => undefined, retryList: () => undefined,
+    composer: { disabled: vm.usage?.left === 0, atLimit: vm.usage?.left === 0, inputRef, mic: { listening: false, supported: true, toggle: () => undefined }, plus: { expanded: false, onClick: () => undefined }, send: () => undefined, set: (v) => setValue(v), value },
+    initialRowId: "n1-cfo", initialRowOverlay: vm.fixtureOverlay === "quota" ? undefined : vm.fixtureOverlay,
+    context: null, menu: vm.secondary ? { pinned: () => false, togglePin: () => undefined, rename: () => undefined, copyLink: () => undefined, remove: () => undefined, groups: [{ id: "investors", name: "「投資家まわり」" }], inGroup: () => false, moveTo: () => undefined } : null, mobileList, more: () => undefined, newChat: () => undefined, pick: () => undefined, retryList: () => undefined,
     search, setMobileList, setSearch, suggest: () => undefined, toast: null,
-  }), [value, search, mobileList]);
+  }), [value, search, mobileList, vm.fixtureOverlay, vm.secondary]);
   return <NsIOrbitView vm={vm} act={act} autoMore={false} />;
 }
