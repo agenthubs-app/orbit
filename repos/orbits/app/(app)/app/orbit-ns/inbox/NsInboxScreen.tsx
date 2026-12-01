@@ -110,7 +110,7 @@ const WEEK_KINDS: readonly ["reminder" | "suggestion" | "update" | "history", st
   ["reminder", "todo", { ja: "リマインダー", zh: "提醒", en: "Reminder" }], ["suggestion", "goal", { ja: "提案", zh: "建议", en: "Suggestion" }],
   ["update", "plain", { ja: "更新", zh: "更新", en: "Update" }], ["history", "plain", { ja: "履歴", zh: "记录", en: "History" }],
 ];
-const MOBILE_STEP = 6;
+const MOBILE_STEP = 8;
 
 const go = (fn: () => void) => ({ role: "button" as const, tabIndex: 0, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter") fn(); } });
 const stop = (fn: () => void) => (e: React.MouseEvent) => { e.stopPropagation(); fn(); };
@@ -308,7 +308,7 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
       {th.older && !th.history ? <div className="dd"><span {...go(() => live?.olderMessages())}>{t(TX.earlierMsgs)}</span></div> : null}
       {th.history ? <div className="dd"><span {...go(() => live?.latestMessages())}>{t(TX.latestMsgs)}</span></div> : null}
       {th.days.map((d) => [
-        <div key={`d:${d.key}`} className="dd">{mobile ? t(d.label) : <span>{t(d.label)}</span>}</div>,
+        <div key={`d:${d.key}`} className="dd"><span>{t(d.label)}</span></div>,
         ...d.items.flatMap((b) => [
           b.text.trim() ? <div key={b.id} className={`bb ${b.me ? "me" : ""}`}><div className="bt">{b.text}</div><div className="bm">{b.time}</div></div> : null,
           b.appointmentId ? <NsAppointmentCard key={`a:${b.id}`} appointmentId={b.appointmentId} mobile={mobile} /> : null,
@@ -429,10 +429,11 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
   );
 
   // ——— 手机 ———
+  // Page DOM follows inbox-iorbit-mobile.html; global-overlays backdrops are illustrative.
   const mobileSub = <div className="mw-sub">{loading ? <NsBone w="12em" h="1em" /> : vm.unread ? <>{t(TX.mUnread)}<b>{loading ? <NsBone w="2em" h="1em" /> : vm.unread}</b>{t(TX.mUnreadU)}{!emptyNotif && vm.week !== null ? t(TX.mWeek, { n: vm.week }) : null}</> : t(TX.mNone)}</div>;
   const mobileTabs = <div className="mw-tabs">{tabsSeg}</div>;
   const mThread = (r: { id: string; initial: string; name: string; preview: string; time: NsMsg; unread: number }, onClick?: () => void) => (
-    <div key={r.id} className={`mw-row${r.unread ? "" : " rd"}`} {...(onClick ? go(onClick) : {})}>{loading ? <NsBone w="var(--av-m)" h="var(--av-m)" r="50%" /> : <Av cls="avM m" t={r.initial} seed={r.id} />}<div className="m"><b>{loading ? <NsBone w="7em" h="1em" /> : r.name}</b><div className="s"><span>{loading ? <NsBone w="12em" h="1em" /> : r.preview}</span></div></div><span className="r"><span>{loading ? <NsBone w={32} h={12} /> : t(r.time)}</span>{r.unread ? <span className="ub">{r.unread}</span> : null}</span></div>
+    <div key={r.id} className="mw-row" {...(onClick ? go(onClick) : {})}>{loading ? <NsBone w="var(--av-m)" h="var(--av-m)" r="50%" /> : <Av cls="avM m" t={r.initial} seed={r.id} />}<div className="m"><b>{loading ? <NsBone w="7em" h="1em" /> : r.name}</b><div className="s"><span>{loading ? <NsBone w="12em" h="1em" /> : r.preview}</span></div></div><span className="r">{r.unread ? <><b>{loading ? <NsBone w={32} h={12} /> : t(r.time)}</b><span className="ub">{r.unread}</span></> : <span>{loading ? <NsBone w={32} h={12} /> : t(r.time)}</span>}</span></div>
   );
   const mRows = threadRows.slice(0, mobileShown);
   const mMore = threadRows.length > mobileShown || (vm.threadsMore && !search.trim());
@@ -444,11 +445,11 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
         <div className="mw-btns"><span className="btnS" {...go(nav("/app/contacts/new/scan"))}><I n="scan" />{t(TX.scan)}</span><span className="btnP" {...go(nav("/app/contacts"))}>{t(TX.openNetwork)}</span></div></div>
     </div>
   ) : <>
-    <div className="mw-line"><SearchBox cls="lsrch" value={search} placeholder={t(TX.searchThreads)} onChange={setSearch} /><span className="sp" /><a {...go(() => setAboutOpen(true))}>{t(TX.about)}<I n="right" /></a></div>
+    <div className="mw-tool"><SearchBox cls="lsrch" value={search} placeholder={t(TX.searchThreads)} onChange={setSearch} /></div>
     <div className="card mw-list">
       {mRows.map((r) => mThread(r, () => openThread(r.id, true)))}
       {!mRows.length && search.trim() ? <div className="mw-empty"><b>{t(TX.noMatch)}</b></div> : null}
-      {mMore ? <div className="mw-more"><span>{`1–${mRows.length}`}{t(TX.ofThreads, { n: totalText(threadTotal, threadRows.length) })}</span><span className="btn3 xs" {...go(() => { if (threadRows.length > mobileShown) setMobileShown(n => n + MOBILE_STEP); else live?.loadMoreThreads(); })}>{t({ ja: "さらに表示", zh: "显示更多", en: "Show more" })}</span></div> : null}
+      {mMore ? <MoreRow onVisible={() => { if (!live) return; if (threadRows.length > mobileShown) setMobileShown((n) => n + MOBILE_STEP); else live?.loadMoreThreads(); }} /> : null}
     </div>
   </>;
   const mN = (r: NsNotifRow) => (
@@ -457,7 +458,7 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
   const [mNotifShown, setMNotifShown] = useState(20);
   const mNotifRows = vm.notifs.slice(0, mNotifShown);
   const mobileNotif = <>
-    {noNotifs ? null : <div className="mw-line"><span className={`mw-chip${sheet === "kind" ? " on" : ""}`} {...go(() => setSheet("kind"))}>{t(TX.kindIs, { v: t(kindLabel) })}<I n="down" /></span><span className="sp" /><span className="btn3" {...go(() => live?.markAll())}><I n="check" />{t(TX.markAll)}</span></div>}
+    {noNotifs ? null : <div className={few ? "mw-line" : "mw-tool"}><span className={few ? `mw-chip${sheet === "kind" ? " on" : ""}` : `btn3${sheet === "kind" ? " anc" : ""}`} {...go(() => setSheet("kind"))}>{t(TX.kindIs, { v: t(kindLabel) })}<I n="down" /></span><span className="sp" /><span className="btn3" {...go(() => live?.markAll())}><I n="check" />{t(TX.markAll)}</span></div>}
     {vm.decisions.length ? <>
       <div className="mw-sec"><b>{t(TX.waiting)}</b><span>{t(TX.nCount, { n: vm.decisions.length })}</span></div>
       {vm.decisions.map((dd) => <div key={dd.id} className="card mw-nudge"><h4>{dd.title}</h4><p className="mw-p s">{t(dd.mobileSrc)}</p><div className="ft"><span className="sp" />{dd.canSkip ? <span className="btn3 xs" {...go(() => live?.skip(dd.id))}>{t(TX.skip)}</span> : null}<span className="btn3 xs p" {...go(() => { live?.review(dd.id); setSheet("det"); })}>{t(TX.review)}</span></div></div>)}
@@ -479,7 +480,7 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
   const closeSheet = () => setSheet(null);
   const sheetEl = sheet === "kind" && notif ? (
     <Sheet title={TX.kind} onClose={closeSheet} t={t}>
-      <div className="mw-ml">{KINDS.map(([k, l]) => { const on = (live?.filter ?? fixtureFilter) === k; return <div key={k} className={`mw-mi${on ? " on" : ""}`} role="menuitemradio" aria-checked={on} tabIndex={0} onClick={() => { if(live) live.setFilter(k); else setFixtureFilter(k); closeSheet(); }}>{on ? <I n="check" /> : <span className="blank" />}<span>{t(l)}</span>{vm.notificationUnreadByKind ? <em>{vm.notificationUnreadByKind[k]}</em> : null}</div>; })}</div>
+      <div className="mw-ml">{KINDS.map(([k, l]) => { const on = (live?.filter ?? fixtureFilter) === k; return <div key={k} className={`mw-mi${on ? " on" : ""}`} role="menuitemradio" aria-checked={on} tabIndex={0} onClick={() => { if(live) live.setFilter(k); else setFixtureFilter(k); closeSheet(); }}>{vm.notificationUnreadByKind ? <>{on ? <I n="check" /> : <span className="blank" />}<span>{t(l)}</span><em>{vm.notificationUnreadByKind[k]}</em></> : <><span>{t(l)}</span>{on ? <em><I n="check" /></em> : null}</>}</div>; })}</div>
     </Sheet>
   ) : sheet === "det" && notif && d ? (
     <Sheet title={TX.detail} onClose={closeSheet} t={t}>
@@ -507,8 +508,12 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
     const th = vm.thread;
     const facts = th && (th.tags.length || th.facts.length || th.profileHref);
     const page = <>
-      <div className="mw-nav"><span className="bk" aria-label={t(TX.back)} {...go(closeThread)}><I n="left" /></span>{th ? <div className="who"><Av cls="avM" t={th.initial} seed={th.id} /><div><b>{th.name}</b>{th.org ? <span>{th.org}</span> : null}</div></div> : <div className="who" />}{bell("ib3")}</div>
-      {th && facts ? <div className="mw-line">{th.tags.slice(0, 1).map((g, k) => <span key={k} className={`ptag ${g.kind}`}>{t(g.text)}</span>)}<span className="sp" />{th.profileHref ? <a {...go(nav(th.profileHref))}>{t(TX.profile)}<I n="right" /></a> : null}</div> : null}
+      <div className="mw-nav"><span className="bk" {...go(closeThread)}><I n="left" />{t(TX.back)}</span>{th ? <div className="who"><Av cls="avM" t={th.initial} seed={th.id} /><div><b>{th.name}</b>{th.org ? <span>{th.org}</span> : null}</div></div> : <div className="who" />}{bell("ib3")}</div>
+      {th && facts ? <div className="card">
+        {th.tags.length ? <div className="mw-line">{th.tags.map((g, k) => <span key={k} className={`ptag ${g.kind}`}>{t(g.text)}</span>)}</div> : null}
+        {th.facts.map((f, k) => <div key={k} className="mw-kv"><span className="l">{t(f.label)}</span><div className="v">{f.value}</div></div>)}
+        {th.profileHref ? <div className="mw-line"><span className="sp" /><a {...go(nav(th.profileHref))}>{t(TX.profile)} <I n="right" /></a></div> : null}
+      </div> : null}
       {th ? messages(th, true) : null}
     </>;
     const actbar = <div className="mw-actbar"><div className={`mw-cmp${live?.body ? " ty" : ""}`}>{live ? <ReplyBox value={live.body} placeholder={replyPh} onChange={live.setBody} disabled={live.sending} /> : <span className="ta">{replyPh}</span>}</div>

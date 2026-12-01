@@ -1,5 +1,5 @@
 {
-  "_note": "N2/N2b/N2c #23–30: all 32 views retained; N2c uses natural 1033px viewport for #24 mobile and drawer presentation for #28. Data attributions: attribution-NS-inbox-2.json.",
+  "_note": "N2/N2b/N2c #23–30: all 32 views retained; N2c uses natural 1033px viewport for #24 mobile and drawer presentation for #28. Data attributions: attribution-NS-inbox-2.json. R1: 页面 DOM 以 inbox-iorbit-mobile.html 为准；attributions 记录协调者裁定的 [design-conflict]，仅适用于浮层背后的页面区域，不作为比较器的 [data]/[raster] 放行。原始门禁结果保留。",
   "defaults": {
     "app-origin": "http://localhost:3043",
     "login": "qa@orbit.test",
@@ -420,5 +420,36 @@
       "height": 844,
       "wait-for": ".ns-m .mw-sheet"
     }
-  ]
+  ],
+  "attributions": {
+    "W-NS-IB2-24ML-390-light": {
+      "1": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。通知工具行按页面画板保留 mw-tool / btn3，替代示意背景中的 mw-line / mw-chip；确认待ち与列表因此下移 8px。第6带只有 y600–655 的背景不同，y656 起的種類面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-24ML-390-light/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "6": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。通知工具行按页面画板保留 mw-tool / btn3，替代示意背景中的 mw-line / mw-chip；确认待ち与列表因此下移 8px。第6带只有 y600–655 的背景不同，y656 起的種類面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-24ML-390-light/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。"
+    },
+    "W-NS-IB2-24MD-390-dark": {
+      "1": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。通知工具行按页面画板保留 mw-tool / btn3，替代示意背景中的 mw-line / mw-chip；确认待ち与列表因此下移 8px。第6带只有 y600–655 的背景不同，y656 起的種類面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-24MD-390-dark/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "6": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。通知工具行按页面画板保留 mw-tool / btn3，替代示意背景中的 mw-line / mw-chip；确认待ち与列表因此下移 8px。第6带只有 y600–655 的背景不同，y656 起的種類面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-24MD-390-dark/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。"
+    },
+    "W-NS-IB2-29ML-390-light": {
+      "0": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。对话页依页面画板恢复「受信箱」返回文字、完整信息卡（标签、求めていること、出会い、人物ページ）与日期 span；global-overlays 背景为压缩示意，导致上方对话位置不同。y600 起的スレッドの通知面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-29ML-390-light/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "1": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。对话页依页面画板恢复「受信箱」返回文字、完整信息卡（标签、求めていること、出会い、人物ページ）与日期 span；global-overlays 背景为压缩示意，导致上方对话位置不同。y600 起的スレッドの通知面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-29ML-390-light/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "2": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。对话页依页面画板恢复「受信箱」返回文字、完整信息卡（标签、求めていること、出会い、人物ページ）与日期 span；global-overlays 背景为压缩示意，导致上方对话位置不同。y600 起的スレッドの通知面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-29ML-390-light/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "3": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。对话页依页面画板恢复「受信箱」返回文字、完整信息卡（标签、求めていること、出会い、人物ページ）与日期 span；global-overlays 背景为压缩示意，导致上方对话位置不同。y600 起的スレッドの通知面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-29ML-390-light/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "4": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。对话页依页面画板恢复「受信箱」返回文字、完整信息卡（标签、求めていること、出会い、人物ページ）与日期 span；global-overlays 背景为压缩示意，导致上方对话位置不同。y600 起的スレッドの通知面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-29ML-390-light/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "5": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。对话页依页面画板恢复「受信箱」返回文字、完整信息卡（标签、求めていること、出会い、人物ページ）与日期 span；global-overlays 背景为压缩示意，导致上方对话位置不同。y600 起的スレッドの通知面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-29ML-390-light/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。"
+    },
+    "W-NS-IB2-29MD-390-dark": {
+      "0": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。对话页依页面画板恢复「受信箱」返回文字、完整信息卡（标签、求めていること、出会い、人物ページ）与日期 span；global-overlays 背景为压缩示意，导致上方对话位置不同。y600 起的スレッドの通知面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-29MD-390-dark/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "1": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。对话页依页面画板恢复「受信箱」返回文字、完整信息卡（标签、求めていること、出会い、人物ページ）与日期 span；global-overlays 背景为压缩示意，导致上方对话位置不同。y600 起的スレッドの通知面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-29MD-390-dark/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "2": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。对话页依页面画板恢复「受信箱」返回文字、完整信息卡（标签、求めていること、出会い、人物ページ）与日期 span；global-overlays 背景为压缩示意，导致上方对话位置不同。y600 起的スレッドの通知面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-29MD-390-dark/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "3": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。对话页依页面画板恢复「受信箱」返回文字、完整信息卡（标签、求めていること、出会い、人物ページ）与日期 span；global-overlays 背景为压缩示意，导致上方对话位置不同。y600 起的スレッドの通知面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-29MD-390-dark/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "4": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。对话页依页面画板恢复「受信箱」返回文字、完整信息卡（标签、求めていること、出会い、人物ページ）与日期 span；global-overlays 背景为压缩示意，导致上方对话位置不同。y600 起的スレッドの通知面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-29MD-390-dark/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "5": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。对话页依页面画板恢复「受信箱」返回文字、完整信息卡（标签、求めていること、出会い、人物ページ）与日期 span；global-overlays 背景为压缩示意，导致上方对话位置不同。y600 起的スレッドの通知面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-29MD-390-dark/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。"
+    },
+    "W-NS-IB2-30ML-390-light": {
+      "1": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。消息列表依页面画板恢复全宽搜索、已读行/未读时间字重、八行列表与骨架续载，不放「メッセージについて」页面链接；global-overlays 背景仍为六行、窄搜索和附加链接。第4带差异仅在 y400–487；y488 起的说明面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-30ML-390-light/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "2": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。消息列表依页面画板恢复全宽搜索、已读行/未读时间字重、八行列表与骨架续载，不放「メッセージについて」页面链接；global-overlays 背景仍为六行、窄搜索和附加链接。第4带差异仅在 y400–487；y488 起的说明面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-30ML-390-light/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。",
+      "4": "[design-conflict] R1 协调者裁定：页面本身以 inbox-iorbit-mobile.html 为准，global-overlays 浮层背后页面仅为示意。消息列表依页面画板恢复全宽搜索、已读行/未读时间字重、八行列表与骨架续载，不放「メッセージについて」页面链接；global-overlays 背景仍为六行、窄搜索和附加链接。第4带差异仅在 y400–487；y488 起的说明面板不属此归因。 已查看 inbox2-run-01/W-NS-IB2-30ML-390-light/triptych.png；原比较库单独验证浮层通过（overlay-check/summary.json），不归因任何浮层自身差异。"
+    }
+  }
 }
