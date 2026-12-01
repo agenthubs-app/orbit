@@ -1,0 +1,154 @@
+{
+ "_note": "G1d settings tasks",
+ "defaults": {
+  "app-origin": "http://localhost:3041",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/settings.ts",
+  "repos/orbits/shared/mock/ns-design/settings-tasks.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-ST-13L",
+   "app": "/app/settings/tasks?nsfx=used",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 12,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #13"
+  },
+  {
+   "id": "W-NS-ST-13D",
+   "app": "/app/settings/tasks?nsfx=used",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 12,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #13",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-M13L",
+   "app": "/app/settings/tasks?nsfx=used",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 110,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #13"
+  },
+  {
+   "id": "W-NS-ST-M13D",
+   "app": "/app/settings/tasks?nsfx=used",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 111,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #13"
+  },
+  {
+   "id": "W-NS-ST-14L",
+   "app": "/app/settings/tasks?nsfx=empty",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 13,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #14"
+  },
+  {
+   "id": "W-NS-ST-14D",
+   "app": "/app/settings/tasks?nsfx=empty",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 13,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #14",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-M14L",
+   "app": "/app/settings/tasks?nsfx=empty",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 112,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #14"
+  },
+  {
+   "id": "W-NS-ST-M14D",
+   "app": "/app/settings/tasks?nsfx=empty",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 113,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #14; select the standard indigo with the design control after its asynchronous initialization",
+   "design-click": ".ns-acc button[data-k=\"indigo\"]"
+  },
+  {
+   "id": "W-NS-ST-15L",
+   "app": "/app/settings/tasks/new?nsfx=create",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 14,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #15"
+  },
+  {
+   "id": "W-NS-ST-15D",
+   "app": "/app/settings/tasks/new?nsfx=create",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 14,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #15",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-M15L",
+   "app": "/app/settings/tasks/new?nsfx=create",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 114,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #15"
+  },
+  {
+   "id": "W-NS-ST-M15D",
+   "app": "/app/settings/tasks/new?nsfx=create",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 115,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #15"
+  }
+ ]
+}

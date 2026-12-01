@@ -84,11 +84,15 @@ export const NS_PAGES = {
   settingsProfileEditor: /^\/app\/profile\/?$/u,
   settingsPending: /^\/app\/account\/pending\/?$/u,
   settingsDeleted: /^\/app\/account\/deleted\/?$/u,
+  // G1d live list/create keep scheduled-task detail on the legacy route.
+  settingsTaskList: /^\/app\/settings\/tasks\/?$/u,
+  settingsTaskCreate: /^\/app\/settings\/tasks\/new\/?$/u,
+  settingsNotificationPrefs: /^\/app\/settings\/notifications\/?$/u,
 } as const;
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "taskPlan", "planType", "planDone", "settingsPlan", "taskCalendarAdd", "taskMemoEdit", "settings", "profile"]);
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "taskPlan", "planType", "planDone", "settingsPlan", "taskCalendarAdd", "taskMemoEdit", "settings", "profile", "settingsTaskList", "settingsTaskCreate", "settingsIntegrations", "settingsAgent", "settingsNotificationPrefs", "settingsAppearance", "settingsSchedule"]);
 
 /**
  * 同一路由里还没有新风格设计的部分（查询参数决定）→ 仍走旧页面 + 旧壳。
@@ -126,6 +130,7 @@ const NS_OLD_WHEN: Partial<Record<NsPageKey, (search: URLSearchParams) => boolea
   // 人脈から（?contactId=，关联联系人）新抽屉没画，仍走旧页面。
   taskCalendarAdd: (search) => search.get("tab") !== "calendar" || search.get("new") !== "1" || search.has("contactId"),
   taskMemoEdit: (search) => search.get("tab") !== "memo" || !(search.get("new") === "1" || (search.get("edit") === "1" && Boolean(search.get("memo")))),
+  settingsTasks: (search) => !["used", "empty", "create"].includes(search.get("nsfx") ?? ""),
 };
 
 /** 页面（page.tsx）用：这个地址的查询参数是否仍要旧页面。 */

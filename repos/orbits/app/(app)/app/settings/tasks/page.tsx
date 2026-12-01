@@ -1,13 +1,14 @@
-"use client";
-
-import { useOrbitLanguage } from "../../orbit-language-context";
-import { AccountLayout } from "../../orbit-2026/account/AccountLayout";
-import { ScheduledTaskList } from "../../orbit-2026/account/ScheduledTasks";
-import { scheduledTaskCopy } from "../../orbit-2026/account/scheduled-tasks-copy";
-
-// agent-design AG15 (approved draft 15-3, D15-1): 设置 › 定时任务.
-export default function ScheduledTasksPage() {
-  const { language } = useOrbitLanguage();
-  const t = scheduledTaskCopy(language);
-  return <AccountLayout active="tasks" title={t("title")} subtitle={t("subtitle")}><ScheduledTaskList /></AccountLayout>;
+import { NsTasksScreen } from "../../orbit-ns/settings/tasks/NsTasksScreen";
+import { nsDesignFixtureOn, nsEnabledPages } from "../../orbit-ns/ns-routes";
+import LegacyScheduledTasksPage from "./LegacyScheduledTasksPage";
+export default async function ScheduledTasksPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
+ const params=await searchParams;
+ if(nsEnabledPages().includes("settingsTaskList")) {
+  if(nsDesignFixtureOn("settingsTasks")) {
+   const { nsSettingsTasksFixture } = await import("../../../../../shared/mock/ns-design/settings-tasks");
+   return <NsTasksScreen fixture={nsSettingsTasksFixture(typeof params.nsfx === "string" ? params.nsfx : undefined)}/>;
+  }
+  return <NsTasksScreen/>;
+ }
+ return <LegacyScheduledTasksPage/>;
 }

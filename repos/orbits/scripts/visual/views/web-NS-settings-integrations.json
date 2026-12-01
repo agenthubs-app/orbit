@@ -1,0 +1,200 @@
+{
+ "_note": "G1d settings integrations",
+ "defaults": {
+  "app-origin": "http://localhost:3041",
+  "login": "qa@orbit.test",
+  "grid": 100,
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+ },
+ "sources": [
+  "repos/orbits/app/(app)/app/orbit-ns/**",
+  "repos/orbits/scripts/visual/compare-redesign.mjs",
+  "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
+  "repos/orbits/shared/mock/ns-design/settings.ts",
+  "repos/orbits/shared/mock/ns-design/settings-integrations.ts"
+ ],
+ "views": [
+  {
+   "id": "W-NS-ST-16L",
+   "app": "/app/settings/integrations",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 15,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #16"
+  },
+  {
+   "id": "W-NS-ST-16D",
+   "app": "/app/settings/integrations",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 15,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #16",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-M16L",
+   "app": "/app/settings/integrations",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 116,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #16"
+  },
+  {
+   "id": "W-NS-ST-M16D",
+   "app": "/app/settings/integrations",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 117,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #16"
+  },
+  {
+   "id": "W-NS-ST-17L",
+   "app": "/app/settings/integrations?nsfx=empty",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 16,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #17"
+  },
+  {
+   "id": "W-NS-ST-17D",
+   "app": "/app/settings/integrations?nsfx=empty",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 16,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #17",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-M17L",
+   "app": "/app/settings/integrations?nsfx=empty",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 118,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #17"
+  },
+  {
+   "id": "W-NS-ST-M17D",
+   "app": "/app/settings/integrations?nsfx=empty",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 119,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #17"
+  },
+  {
+   "id": "W-NS-ST-18L",
+   "app": "/app/settings/integrations?nsfx=unlink",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 17,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #18"
+  },
+  {
+   "id": "W-NS-ST-18D",
+   "app": "/app/settings/integrations?nsfx=unlink",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 17,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #18",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-M18L",
+   "app": "/app/settings/integrations?nsfx=unlink",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 120,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #18; wait for the real design accent control and select standard indigo",
+   "design-click": ".ns-acc button[data-k=\"indigo\"]"
+  },
+  {
+   "id": "W-NS-ST-M18D",
+   "app": "/app/settings/integrations?nsfx=unlink",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 121,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #18; wait for the real design accent control and select standard indigo",
+   "design-click": ".ns-acc button[data-k=\"indigo\"]"
+  },
+  {
+   "id": "W-NS-ST-19L",
+   "app": "/app/settings/agent-connections",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 18,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #19"
+  },
+  {
+   "id": "W-NS-ST-19D",
+   "app": "/app/settings/agent-connections",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 18,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #19",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-M19L",
+   "app": "/app/settings/agent-connections",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 122,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1d settings #19"
+  },
+  {
+   "id": "W-NS-ST-M19D",
+   "app": "/app/settings/agent-connections",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 123,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d settings #19"
+  }
+ ]
+}

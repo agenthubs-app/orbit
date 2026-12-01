@@ -1,0 +1,32 @@
+"use client";
+import { Fragment, useEffect, useState } from "react";
+import type { AgentConnectionListContract, AgentConnectionContract } from "../../../../../../shared/contract/agent-v1";
+import { agentConnectionListSchema } from "../../../../../../shared/api-schema/agent-v1";
+import { useOrbitLanguage } from "../../../orbit-language-context";
+import { dateText, whenText } from "../../../orbit-2026/agent-connections/parts";
+import { AgentConnectionsSettings } from "../../../orbit-2026/account/AgentConnectionsSettings";
+import { agentConnectionsWords } from "../../../orbit-2026/copy/agent-connections";
+import { I, useNsText } from "../../ns-ui";
+import { NsModal, go } from "../../overlays/ns-overlay";
+import { NsSettingsPage, type NsSettingsMe } from "../NsSettingsFrame";
+import { SettingsCard } from "../settings-parts";
+import { GCols, GRow } from "../g1d-parts";
+import { ST_G1D as C } from "../settings-copy";
+export type NsAgentFixture={me:NsSettingsMe;list:AgentConnectionListContract;when:string};
+export function NsAgentScreen({fixture}:{fixture?:NsAgentFixture}) {
+ const t=useNsText(),{language}=useOrbitLanguage(),words=agentConnectionsWords(language);
+ const [list,setList]=useState<AgentConnectionListContract|null>(fixture?.list??null),[failed,setFailed]=useState(false),[removing,setRemoving]=useState<AgentConnectionContract|null>(null),[busy,setBusy]=useState(false);
+ const read=async()=>{const r=await fetch("/api/agent/connections",{cache:"no-store",credentials:"same-origin"});const b=await r.json();const p=agentConnectionListSchema.safeParse(b.data);if(!r.ok||!p.success)throw Error();setList(p.data);};
+ useEffect(()=>{if(!fixture)void read().catch(()=>setFailed(true));},[fixture]);
+ const disconnect=async()=>{if(!removing||busy)return;setBusy(true);try{if(fixture)setList({...list!,connections:list!.connections.filter(v=>v.id!==removing.id)});else{const r=await fetch(`/api/agent/connections/${encodeURIComponent(removing.id)}`,{method:"DELETE",credentials:"same-origin"});if(!r.ok)throw Error();await read();}setRemoving(null);}catch{setFailed(true);}finally{setBusy(false);}};
+ const domains=[{key:"contacts",label:C.contacts,desc:C.contactsAccess},{key:"events",label:C.events,desc:C.eventsAccess},{key:"attendance",label:C.attendance,desc:C.attendanceAccess},{key:"todos",label:C.task,desc:C.tasksAccess},{key:"memos",label:C.memo,desc:C.memosAccess},{key:"schedule",label:C.calendarAgenda,desc:C.scheduleAccess}];
+ const level=(c:AgentConnectionContract,key:string)=>{const option=list?.options.find(o=>o.domain===key);return option?.propose&&c.scopes.includes(option.propose)?2:option&&c.scopes.includes(option.read)?1:0;};
+ const labels=[C.hidden,C.readOnly,C.propose];
+ const header=(c:AgentConnectionContract,mobile:boolean)=>{const nums=[1,2,0].map(n=>({label:labels[n],n:domains.filter(d=>level(c,d.key)===n).length}));const when=fixture?.when??`${words("connectedOn",{date:dateText(c.createdAt,language)})} · ${c.lastUsedAt?words("lastUsed",{time:whenText(c.lastUsedAt,language)}):words("neverUsed")}`;const button=<span className={mobile?"btn3":"btnS"} {...go(()=>setRemoving(c))}>{t(C.d165)}</span>;return mobile?<div className="card mw-hd a"><span className="mw-th"><I n="msg"/></span><div className="id"><div className="t"><h3>{c.clientName}</h3><span className="ptag goal">{t(C.d166)}</span></div><span>{when}</span></div>{button}<div className="mw-nums">{nums.map((v,i)=><div key={i}><span>{t(v.label)}</span><b>{v.n}<small>{t(C.d167)}</small></b></div>)}</div></div>:<div className="card st4-hd"><div className="lead"><span className="st4-i72"><I n="msg"/></span></div><div className="id"><div className="t"><h2>{c.clientName}</h2><span className="st4-tag">{t(C.d166)}</span></div><span>{when}</span></div><div className="bt">{button}</div><div className="nums">{nums.map((v,i)=><div key={i}><span>{t(v.label)}</span><b>{v.n}<small>{t(C.d167)}</small></b></div>)}</div></div>;};
+ const access=(c:AgentConnectionContract,mobile:boolean)=><SettingsCard title={C.canSee}>{domains.map(d=>{const v=level(c,d.key);return <GRow key={d.key} mobile={mobile} label={t(d.label)} desc={t(d.desc)}>{mobile?<><span className="mw-pips"><i className={v?"on":""}/><i className={v>1?"on":""}/></span><span>{t(labels[v])}</span></>:<span className={`st4-lv l${v} ${v===0?"mut":""}`}><i><u/><u/></i>{t(labels[v])}</span>}</GRow>;})}</SettingsCard>;
+ const rail=<><SettingsCard title={C.neverShare}><p className="st2-s12">{t(C.d168)}</p></SettingsCard><SettingsCard title={C.cannotChange}><p className="st2-s12">{t(C.d169)}</p></SettingsCard></>;
+ const body=(mobile:boolean)=>list?.connections.length?list.connections.map(c=><Fragment key={c.id}>{header(c,mobile)}{mobile?access(c,true):<GCols main={access(c,false)} rail={rail}/>}</Fragment>):list?<AgentConnectionsSettings/>:null;
+ const confirm=removing?<NsModal scope="ns-x-settings" bodyCls="st2-form" size="s" title={words("disconnectTitle",{client:removing.clientName})} onClose={()=>setRemoving(null)} busy={busy} foot={<><span className="sp"/><span className="btn3" {...go(()=>setRemoving(null),busy)}>{t(C.d159)}</span><span className="btn3 p" {...go(()=>void disconnect(),busy)}>{t(C.d165)}</span></>}><p className="st2-s12">{words("disconnectNow",{client:removing.clientName})}</p>{removing.waitingProposals?<p className="st2-s12">{words("disconnectVoid",{n:removing.waitingProposals})}</p>:null}<p className="st2-s12">{words("disconnectKeep")}</p></NsModal>:null;
+ const error=failed?<div className="bnr" role="alert"><I n="flag"/>{t(C.d160)}<span className="btn3 xs" {...go(()=>void read().then(()=>setFailed(false)).catch(()=>setFailed(true)))}>{t(C.d161)}</span></div>:null;
+ return <NsSettingsPage on="agent" title={C.externalAi} desc={C.externalAiDesc} me={fixture?.me} body={<>{error}{body(false)}</>} mobile={<>{error}{body(true)}</>} over={confirm} mobileOver={confirm}/>;
+}

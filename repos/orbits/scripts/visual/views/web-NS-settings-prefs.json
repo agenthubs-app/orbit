@@ -1,5 +1,5 @@
 {
- "_note": "G1c: settings #7–9, #20–23. All 28 planned views retained. Run #7–9 and #22 (16 views); #20 lacks the connected calendar email, #21 requires dailyCap=5 beyond the existing 1|2|3 contract, and #23 lacks accent/background persistence. Those 12 views remain unimplemented/unrun; see WEB-1TO1-PLAN §10.",
+ "_note": "G1c #7–9/#22 + G1d #20/#21/#23: all planned 28 views retained. G1d adds live schedule, notification daily cap 1/2/3, and account appearance preferences. See WEB-1TO1-PLAN §10 for per-batch evidence.",
  "defaults": {
   "app-origin": "http://localhost:3041",
   "login": "qa@orbit.test",
@@ -11,7 +11,8 @@
   "repos/orbits/scripts/visual/compare-redesign.mjs",
   "repos/orbits/scripts/visual/redesign-pixel-lib.mjs",
   "repos/orbits/shared/mock/ns-design/settings.ts",
-  "repos/orbits/shared/mock/ns-design/settings-plan.ts"
+  "repos/orbits/shared/mock/ns-design/settings-plan.ts",
+  "repos/orbits/shared/mock/ns-design/settings-prefs.ts"
  ],
  "views": [
   {
@@ -193,6 +194,145 @@
     "dark"
    ],
    "note": "G1c settings #22"
+  },
+  {
+   "id": "W-NS-ST-M20L",
+   "app": "/app/settings/schedule",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 124,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #20"
+  },
+  {
+   "id": "W-NS-ST-M20D",
+   "app": "/app/settings/schedule",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 125,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #20"
+  },
+  {
+   "id": "W-NS-ST-M21L",
+   "app": "/app/settings/notifications",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 126,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #21"
+  },
+  {
+   "id": "W-NS-ST-M21D",
+   "app": "/app/settings/notifications",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 127,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #21"
+  },
+  {
+   "id": "W-NS-ST-M23L",
+   "app": "/app/settings/appearance",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 130,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #23; select standard indigo once the real design control has initialized",
+   "design-click": ".ns-acc button[data-k=\"indigo\"]"
+  },
+  {
+   "id": "W-NS-ST-M23D",
+   "app": "/app/settings/appearance",
+   "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+   "board-index": 131,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #23"
+  },
+  {
+   "id": "W-NS-ST-20L",
+   "app": "/app/settings/schedule",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 19,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #20"
+  },
+  {
+   "id": "W-NS-ST-20D",
+   "app": "/app/settings/schedule",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 19,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #20",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-21L",
+   "app": "/app/settings/notifications",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 20,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #21"
+  },
+  {
+   "id": "W-NS-ST-21D",
+   "app": "/app/settings/notifications",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 20,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1c settings #21",
+   "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+  },
+  {
+   "id": "W-NS-ST-23L",
+   "app": "/app/settings/appearance",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 22,
+   "width": 1440,
+   "themes": [
+    "light"
+   ],
+   "note": "G1c settings #23"
+  },
+  {
+   "id": "W-NS-ST-23D",
+   "app": "/app/settings/appearance",
+   "design": "new-style/ja-web-desktop_2026-11-29/settings-new-style.html",
+   "board-index": 22,
+   "width": 1440,
+   "themes": [
+    "dark"
+   ],
+   "note": "G1d #23: after theme rerender, select the standard indigo through the design control to synchronize syncPick.",
+   "design-click": [
+    "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+    ".ns-acc button[data-k=\"indigo\"]"
+   ]
   }
  ]
 }

@@ -1,13 +1,14 @@
-"use client";
-
-import { useOrbitLanguage } from "../../orbit-language-context";
-import { AccountLayout } from "../../orbit-2026/account/AccountLayout";
-import { AgentConnectionsSettings } from "../../orbit-2026/account/AgentConnectionsSettings";
-import { agentConnectionsWords } from "../../orbit-2026/copy/agent-connections";
-
-// agent-design AG17（视觉稿第 7、8 组，D3）：设置 › 外部 AI 助手。
-export default function AgentConnectionsSettingsPage() {
-  const { language } = useOrbitLanguage();
-  const t = agentConnectionsWords(language);
-  return <AccountLayout active="agentConnections" title={t("settingsTitle")} subtitle={t("settingsIntro")}><AgentConnectionsSettings /></AccountLayout>;
+import { NsAgentScreen } from "../../orbit-ns/settings/integrations/NsAgentScreen";
+import { nsDesignFixtureOn, nsEnabledPages } from "../../orbit-ns/ns-routes";
+import LegacyAgentConnectionsSettingsPage from "./LegacyAgentConnectionsSettingsPage";
+export default async function AgentConnectionsSettingsPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
+ const params=await searchParams;
+ if(nsEnabledPages().includes("settingsAgent")) {
+  if(nsDesignFixtureOn("settingsAgent")) {
+   const { nsSettingsAgentFixture } = await import("../../../../../shared/mock/ns-design/settings-integrations");
+   return <NsAgentScreen fixture={nsSettingsAgentFixture}/>;
+  }
+  return <NsAgentScreen/>;
+ }
+ return <LegacyAgentConnectionsSettingsPage/>;
 }

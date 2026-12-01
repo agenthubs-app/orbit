@@ -1,12 +1,14 @@
-"use client";
-
-import { useOrbitLanguage } from "../../orbit-language-context";
-import { AccountLayout } from "../../orbit-2026/account/AccountLayout";
-import { AppearanceSettings } from "../../orbit-2026/account/AppearanceSettings";
-import { settingsCopy } from "../../orbit-2026/account/settings-copy";
-
-export default function AppearanceSettingsPage() {
-  const { language } = useOrbitLanguage();
-  const t = settingsCopy(language);
-  return <AccountLayout active="appearance" title={t("appearance")} subtitle={t("appearanceIntro")}><AppearanceSettings /></AccountLayout>;
+import { NsAppearanceScreen } from "../../orbit-ns/settings/prefs/NsAppearanceScreen";
+import { nsDesignFixtureOn, nsEnabledPages } from "../../orbit-ns/ns-routes";
+import LegacyAppearanceSettingsPage from "./LegacyAppearanceSettingsPage";
+export default async function AppearanceSettingsPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
+ const params=await searchParams;
+ if(nsEnabledPages().includes("settingsAppearance")) {
+  if(nsDesignFixtureOn("settingsAppearance")) {
+   const { nsSettingsPrefsMe } = await import("../../../../../shared/mock/ns-design/settings-prefs");
+   return <NsAppearanceScreen me={nsSettingsPrefsMe}/>;
+  }
+  return <NsAppearanceScreen/>;
+ }
+ return <LegacyAppearanceSettingsPage/>;
 }

@@ -1,3 +1,4 @@
+import { NsNotificationsScreen } from "../../orbit-ns/settings/prefs/NsNotificationsScreen";
 import { NsNotificationFailureScreen } from '../../orbit-ns/settings/prefs/NsNotificationFailureScreen';
 import { nsDesignFixtureOn, nsEnabledPages } from '../../orbit-ns/ns-routes';
 import {redirect} from 'next/navigation';
@@ -12,6 +13,13 @@ export default async function NotificationSettingsPage({ searchParams }: { searc
  if (nsEnabledPages().includes('settingsNotifications') && nsDesignFixtureOn('settingsNotifications') && params.nsfx === 'fail') {
   const { NS_SETTINGS_DESIGN_ME } = await import('../../../../../shared/mock/ns-design/settings');
   return <NsNotificationFailureScreen me={NS_SETTINGS_DESIGN_ME}/>;
+ }
+ if(nsEnabledPages().includes('settingsNotificationPrefs')) {
+  if(nsDesignFixtureOn('settingsNotifications')) {
+   const {nsSettingsNotificationsFixture}=await import('../../../../../shared/mock/ns-design/settings-prefs');
+   return <NsNotificationsScreen fixture={nsSettingsNotificationsFixture}/>;
+  }
+  return <NsNotificationsScreen/>;
  }
  return <NotificationSettingsPageClient/>;
 }
