@@ -6,7 +6,7 @@
 // 数据：venue-live.ts（与旧 VenuePage 同一接口与缓存）或示例数据（shared/mock/ns-design/events-venue.ts）。
 // 结束后的「会場の記録」没有新画板：旧 VenueRecordView 原样放进新外壳（见 WEB-1TO1-PLAN §10 NSW4-D）。
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useLayoutEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
@@ -336,11 +336,15 @@ function Msg({ eventId, title, text, after, retry }: { eventId: string; title: s
 
 function Loading({ eventId }: { eventId: string }) {
   const t = useNsText();
+  // 2026-12-01 演示走查：加载时先写「会場モード」、数据到了变「会場の記録」会闪。入口说了是記録就直接用最终标题；
+  // 不知道（直接打开地址）时标题位先留空，不先猜一个。详情页入口：会場の記録 带 ?view=record，会場モード 带 ?view=live。
+  const view = useSearchParams()?.get("view");
+  const heading = view === "record" ? t(VX.venueRecord) : view === "live" ? t(VX.title) : "\u00a0";
   const bones = <div className="card"><div className="ev2-bones"><span className="bone t" /><span className="bone w80" /><span className="bone w60" /><span className="bone w80" /></div></div>;
   return (
     <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={rcol(360)} mobileBare
-      main={<><Back href={detailHref(eventId)} label={t(VX.toDetail)} /><Ph title={t(VX.title)} /><div className="grid"><div className="col">{bones}{bones}</div><div className="col">{bones}</div></div></>}
-      mobile={<><NavM href={detailHref(eventId)} label={t(VX.toDetail)} /><div className="mw-top"><h2>{t(VX.title)}</h2><span className="sp" /></div><div className="card mw-list">{[0, 1, 2].map((i) => <div className="mw-sk" key={i}><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>)}</div></>} />
+      main={<><Back href={detailHref(eventId)} label={t(VX.toDetail)} /><Ph title={heading} /><div className="grid"><div className="col">{bones}{bones}</div><div className="col">{bones}</div></div></>}
+      mobile={<><NavM href={detailHref(eventId)} label={t(VX.toDetail)} /><div className="mw-top"><h2>{heading}</h2><span className="sp" /></div><div className="card mw-list">{[0, 1, 2].map((i) => <div className="mw-sk" key={i}><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>)}</div></>} />
   );
 }
 

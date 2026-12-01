@@ -218,7 +218,7 @@ export function NsEventDetailScreen({ vm, status, actions, overlay: initialOverl
           {m.prep ? <div className="ev3-prep"><span>{t(DX.prep)}</span><b className="num">{m.prep.done}<small>/ {m.prep.total}</small></b><span className="ev3-pips">{Array.from({ length: m.prep.total }, (_, i) => <i key={i} className={i < m.prep!.done ? "d" : ""} />)}</span>{m.prep.next ? <span className="nx">{t(DX.prepNext, { x: t(m.prep.next) })}</span> : null}</div> : null}
           <span className="sp" />
           {m.report ? <span className="btnS">{t(DX.report)}</span> : null}
-          {m.venueMode ? <Link className="btnP" href={`/app/events/${id}/live`}>{t(DX.venueMode)}</Link> : m.goPrep ? <Link className="btnP" href={`/app/events/${id}/prep`}>{t(DX.goPrep)}</Link> : null}
+          {m.venueMode ? <Link className="btnP" href={`/app/events/${id}/live?view=live`}>{t(DX.venueMode)}</Link> : m.goPrep ? <Link className="btnP" href={`/app/events/${id}/prep`}>{t(DX.goPrep)}</Link> : null}
         </div>
       </div>
     );
@@ -226,7 +226,7 @@ export function NsEventDetailScreen({ vm, status, actions, overlay: initialOverl
   const endedD = vm.ended ? (
     <div className="card"><Ch title={t(DX.joined)} />
       <div className="ev2-sts">{vm.ended.attended ? <Tag k="offer" l={t(DX.attended)} /> : null}<span>{dateNo(vm, t)}</span></div>
-      {vm.ended.record || vm.ended.recap ? <div className="ev2-acts">{vm.ended.record ? <Link className={vm.ended.recap ? "btnS" : "btnP"} href={`/app/events/${id}/live`}>{t(DX.venueRecord)}</Link> : null}{vm.ended.recap ? <Link className="btnP" href={`/app/events/${id}/after`}>{t(DX.recap)}</Link> : null}</div> : null}
+      {vm.ended.record || vm.ended.recap ? <div className="ev2-acts">{vm.ended.record ? <Link className={vm.ended.recap ? "btnS" : "btnP"} href={`/app/events/${id}/live?view=record`}>{t(DX.venueRecord)}</Link> : null}{vm.ended.recap ? <Link className="btnP" href={`/app/events/${id}/after`}>{t(DX.recap)}</Link> : null}</div> : null}
     </div>
   ) : null;
   const metD = vm.ended?.met.length ? <div className="card"><Ch title={t(DX.metCard)} right={<See label={t(DX.seeAttendees)} href={`/app/events/${id}/people`} />} />{vm.ended.met.map((p) => <Pr key={p.id} a={p.a} n={p.name} sub={p.sub} seed={p.seed} tail={<span className="ev2v-ok"><I n="check" />{t(DX.inNetwork)}</span>} />)}</div> : null;
@@ -344,9 +344,9 @@ export function NsEventDetailScreen({ vm, status, actions, overlay: initialOverl
   const actM: ReactNode[] = [];
   if (vm.state === "open" && vm.join) actM.push(vm.join.action === "full" ? <span key="f" className="btnP" style={off(true)}>{t(DX.full)}</span> : <Link key="r" className="btnP" href={actions.register}>{t(vm.join.action === "waitlist" ? DX.waitlist : DX.join)}</Link>);
   if (vm.mine?.report) actM.push(<span key="rep" className="btnS">{t(DX.report)}</span>);
-  if (vm.mine?.venueMode) actM.push(<Link key="v" className="btnP" href={`/app/events/${id}/live`}>{t(DX.venueMode)}</Link>);
+  if (vm.mine?.venueMode) actM.push(<Link key="v" className="btnP" href={`/app/events/${id}/live?view=live`}>{t(DX.venueMode)}</Link>);
   else if (vm.mine?.goPrep) actM.push(<Link key="p" className="btnP" href={`/app/events/${id}/prep`}>{t(DX.goPrep)}</Link>);
-  if (vm.ended?.record) actM.push(<Link key="rc" className={vm.ended.recap ? "btnS" : "btnP"} href={`/app/events/${id}/live`}>{t(DX.venueRecord)}</Link>);
+  if (vm.ended?.record) actM.push(<Link key="rc" className={vm.ended.recap ? "btnS" : "btnP"} href={`/app/events/${id}/live?view=record`}>{t(DX.venueRecord)}</Link>);
   if (vm.ended?.recap) actM.push(<Link key="rp" className="btnP" href={`/app/events/${id}/after`}>{t(DX.recap)}</Link>);
   const sheetOpen = mobile && overlay !== null;
   const mobileTop = <NavM href="/app/events" label={t(DX.back)} right={<><span className="ib3 " aria-label={t(DX.share)} {...go(actions.share)}><I n="share" /></span>{vm.menu ? <span className={`ib3 ${overlay === "menu" && mobile ? "on" : ""}`} aria-label={t(DX.more)} {...go(() => setOverlay("menu"))}><I n="more" /></span> : null}</>} />;
