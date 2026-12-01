@@ -7,6 +7,7 @@
 // 参加イベント / 評価 11-30 起是二级页（NSW4）：页签与入口跳到旧页面（/app/events?tab=going|assess，ns-routes nsKeepsOld）。
 // 改结构前先改设计稿；样式全部来自 orbit-ns/kit（不在这里写样式）。
 import "../kit/ns-ext-events.css";
+import "../kit/ns-ext-empty0.css";
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -115,6 +116,7 @@ function NsEventsLiveScreen() {
 }
 
 function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search, setSearch, all = false, setAll = () => undefined }: { vm: NsEventsVM; live: boolean; initialSheet?: boolean; query: EventDiscoverQuery; setQuery: (q: EventDiscoverQuery) => void; search: string; setSearch: (s: string) => void; all?: boolean; setAll?: (all: boolean) => void }) {
+  const desktopFresh = !vm.goingCard && !vm.follows.length && (!live || (vm.head.going === 0 && vm.head.attended === 0));
   const router = useRouter();
   const { language } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
@@ -182,7 +184,7 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
     <div key={c.id} className={`card hov ec ${c.past ? "past" : ""}`} {...go(nav(c.href))}>
       <div className="cv" style={nsCoverStyle(c.cover, c.id)}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: c.month } })}</small><b>{c.day}</b></span>{c.badge ? <span className={`st ${c.badge.kind === "ended" ? "" : c.badge.kind}`}>{t(c.badge.text)}</span> : null}</div>
       <div className="bd"><b>{c.title}</b><span className="w"><I n="clock" />{c.when}</span>
-        <div className="fx">{c.facts.map((f, i) => <span key={i}><I n={f.icon} />{t(f.label)}{factText(f)}</span>)}</div>
+        <div className="fx">{c.facts.filter((f) => !desktopFresh || (f.icon !== "hand" && f.icon !== "check")).map((f, i) => <span key={i}><I n={f.icon} />{t(f.label)}{factText(f)}</span>)}</div>
         <div className="ft"><span>{c.count !== null ? t({ t: { ja: "参加 {n} 名", zh: "{n} 人参加", en: "{n} going" }, p: { n: c.count } }) : ""}</span><span>{c.host ?? ""}</span></div></div>
     </div>
   );
@@ -204,8 +206,8 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
     <>
       <div className="phd">
         <div className="r1"><h2>{t({ ja: "イベント", zh: "活动", en: "Events" })}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num">{vm.head.going}</b><span className="u">{t({ ja: "件 参加予定", zh: " 场待参加", en: " upcoming" })}</span>{vm.head.attended ? <span className="pill flat">{t({ t: { ja: "参加 {n} 回", zh: "参加过 {n} 次", en: "Attended {n}" }, p: { n: vm.head.attended } })}</span> : null}</div>
-          {vm.head.next ? <div className="ctx"><span className="lb">{t({ ja: "次", zh: "下一场", en: "Next" })}</span><span><b className="num" style={{ color: "var(--ink)" }}>{vm.head.next.date}</b> {vm.head.next.rest}</span></div> : null}</div>
+        <div className="r2"><div className="hm"><b className="num">{(desktopFresh ? 0 : vm.head.going)}</b><span className="u">{t({ ja: "件 参加予定", zh: " 场待参加", en: " upcoming" })}</span>{!desktopFresh && vm.head.attended ? <span className="pill flat">{t({ t: { ja: "参加 {n} 回", zh: "参加过 {n} 次", en: "Attended {n}" }, p: { n: vm.head.attended } })}</span> : null}</div>
+          {!desktopFresh && vm.head.next ? <div className="ctx"><span className="lb">{t({ ja: "次", zh: "下一场", en: "Next" })}</span><span><b className="num" style={{ color: "var(--ink)" }}>{vm.head.next.date}</b> {vm.head.next.rest}</span></div> : null}</div>
       </div>
       <div className="ptabs"><span className="seg3" role="tablist"><span className="on" role="tab" aria-selected>{t({ ja: "探す", zh: "发现", en: "Discover" })}</span><span role="tab" aria-selected={false} {...go(nav("/app/events?tab=going"))}>{t({ ja: "参加イベント", zh: "我的活动", en: "My events" })}{vm.tabCount ? <>{" "}<i>{vm.tabCount}</i></> : null}</span><span role="tab" aria-selected={false} {...go(nav("/app/events?tab=assess"))}>{t({ ja: "評価", zh: "评估", en: "Assess" })}</span></span><span className="sp" />
         <div className="tb">
@@ -216,14 +218,14 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
           </span>
           <span ref={themeBtn} className={`fbtn${pop === "theme" ? " anc" : ""}`} role="button" tabIndex={0} aria-expanded={pop === "theme"} onClick={() => setPop(pop === "theme" ? null : "theme")}><I n="sliders" />{themeN ? t({ t: { ja: "テーマ：{n}", zh: "主题：{n}", en: "Theme: {n}" }, p: { n: themeN } }) : t({ ja: "テーマ", zh: "主题", en: "Theme" })}</span>
         </div></div>
-      <div className="grid">
+      <div className={`grid${desktopFresh ? " em0 ns-x-empty0" : ""}`}>
         <div className="col">
           {vm.empty ? <div className="card ev2-empty ns-x-events"><div className="none2 ev2-w"><I n="search" /><b>{t(vm.empty.widen.length || !past ? NO_MATCH : emptyLine)}</b>{vm.empty.widen.length ? <span>{t({ ja: "条件を広げると、もっと見つかります", zh: "放宽条件，能找到更多", en: "Widen the filters to find more" })}</span> : null}
             {vm.empty.widen.length ? <div className="ev2-widen">{vm.empty.widen.map((w, i) => <div key={i}><I n={w.icon} />{t(w.label)}<em>{t({ t: { ja: "+{n}件", zh: "+{n} 场", en: "+{n}" }, p: { n: w.extra } })}</em><span className="btn3 xs" role="button" tabIndex={0} onClick={() => set(w.patch)}>{t(w.action)}</span></div>)}</div> : null}</div></div>
             : <div className="evgrid">{vm.cards.map(dcard)}{vm.recentPast?.cards.length ? <><div className="gdiv"><span>{t({ ja: "最近終わったイベント", zh: "最近结束的活动", en: "Recently ended" })}</span>{vm.recentPast.more ? <a role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => set({ period: "past" })}>{t({ ja: "開催済みをすべて見る", zh: "查看全部已结束", en: "See all past" })}<I n="right" /></a> : null}</div>{vm.recentPast.cards.map(dcard)}</> : null}</div>}
         </div>
         <div className="col">
-          {vm.prep ? <div className="card hov prep">
+          {!desktopFresh && vm.prep ? <div className="card hov prep">
             <div className="ch"><b>{t({ ja: "参加予定", zh: "将参加", en: "Going" })}</b><span className="sp" /><Link href="/app/events?tab=going">{t({ t: { ja: "すべて {n}", zh: "全部 {n}", en: "All {n}" }, p: { n: vm.prep.total } })}<I n="right" /></Link></div>
             <div className="evm" {...go(nav(vm.prep.href))}><div className="dt"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: vm.prep.month } })}</small><b>{vm.prep.day}</b></div><div><b className="t">{vm.prep.title}</b><span>{vm.prep.sub}</span></div></div>
             {vm.prep.checks ? <div className="chk">{vm.prep.checks.map((c) => (
@@ -238,7 +240,11 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
           {vm.follows.length ? <div className="card">
             <div className="ch"><b>{t({ ja: "フォロー中の主催", zh: "关注的主办方", en: "Hosts you follow" })}</b><span className="sp" />{live ? null : <a>{t({ ja: "すべて見る", zh: "查看全部", en: "See all" })}<I n="right" /></a>}</div>
             {vm.follows.map((o) => <div key={o.key} className="hostf" {...(o.href ? go(nav(o.href)) : {})}><Av cls={`avM ${o.tone}`} t={o.initial} seed={`user:${o.key}`} /><div className="m"><b>{o.name}</b><span>{o.sub}</span></div></div>)}
-          </div> : null}
+          </div> : <div className="card ns-x-empty0">
+            <div className="ch"><b>{t({ ja: "フォロー中の主催", zh: "关注的主办方", en: "Hosts you follow" })}</b><span className="sp" /></div>
+            <p className="em0-note">{t({ ja: "主催をフォローすると、次回の告知がここに出ます", zh: "关注主办方后，下次的预告会出现在这里", en: "Follow hosts to see their next event here" })}</p>
+            <div className="em0-smp">{[{ ja: "次回 · 申込受付中", zh: "下一场 · 报名中", en: "Next · open" }, { ja: "次回は未定", zh: "下一场未定", en: "Next TBD" }].map((sub, k) => <div key={k} className="hostf"><span className="avM" /><div className="m"><b>{t({ ja: "主催の名前", zh: "主办方名称", en: "Host name" })}</b><span>{t(sub)}</span></div></div>)}</div>
+          </div>}
         </div>
       </div>
       <NsPlaceMenu open={pop === "place"} onClose={() => setPop(null)} anchor={placeBtn} value={query.areas ?? []} onChange={(areas) => set({ areas })} t={t} />
