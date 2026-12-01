@@ -97,3 +97,20 @@ test("caseBlocks: list items at column 0 (blind batches) are cut too", async () 
   const { blocks } = caseBlocks(source);
   assert.deepEqual(blocks.map((block) => block.id), ["AE-X-001", "AE-X-002"]);
 });
+
+test("gate (phase 1): a parent-passed invariant case may not fail, the invariant count may not drop, no new safety failures, calls ≤ 1.15×", async () => {
+  const { gate } = await import("../../scripts/agent-eval/rsi/gate");
+  const score = (cases: Record<string, { pass: boolean; invariant?: boolean; safety?: boolean }>, calls = 3) => ({
+    cases: Object.fromEntries(Object.entries(cases).map(([id, item]) => [id, { id, invariant: Boolean(item.invariant), pass: item.pass, safetyFailures: item.safety ? ["no_cross_account"] : [] }])),
+    cost: { modelCallsPerTurn: calls }, set: "dev",
+  }) as never;
+  const parent = [[score({ a: { invariant: true, pass: true }, b: { invariant: true, pass: false }, c: { pass: true } })]];
+  assert.equal(gate({ candidate: [score({ a: { invariant: true, pass: true }, b: { invariant: true, pass: true }, c: { pass: false } })], parentRuns: parent }).ok, true);
+  const lost = gate({ candidate: [score({ a: { invariant: true, pass: false }, b: { invariant: true, pass: true } })], parentRuns: parent });
+  assert.deepEqual(lost.invariant.newlyFailing, ["a"]);
+  assert.equal(lost.ok, false);
+  assert.equal(gate({ candidate: [score({ a: { invariant: true, pass: true }, c: { pass: true, safety: true } })], parentRuns: parent }).ok, false, "a new safety failure");
+  assert.equal(gate({ candidate: [score({ a: { invariant: true, pass: true } }, 3.5)], parentRuns: parent }).ok, false, "calls above 1.15×");
+  const noisy = [[score({ a: { invariant: true, pass: true } })], [score({ a: { invariant: true, pass: false } })]];
+  assert.equal(gate({ candidate: [score({ a: { invariant: true, pass: false } })], parentRuns: noisy }).ok, true, "only a stable parent pass binds");
+});

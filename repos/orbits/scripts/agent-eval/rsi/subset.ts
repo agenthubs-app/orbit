@@ -24,7 +24,7 @@ import { checkAreaFiles, createCheckerContext, formatIssue } from "../../../test
 import { loadAreaFile } from "../../../tests/agent-eval/lib/cases";
 import { CASES_DIR } from "../../../tests/agent-eval/lib/paths";
 import { mulberry32 } from "../../../tests/agent-eval/lib/bulk-generator";
-import { areaFilesIn, caseSha, flag, GROUPS, HELDOUT_DIR, PHASE, POOL_DIR, readJson, readPoolIndex, repoDevFiles, RSI_HOME, SPLIT_MANIFEST, SUBSET_FILE, writeJson, type PoolEntry, type SplitManifest } from "./lib";
+import { areaFilesIn, caseSha, flag, GROUPS, GATEPACK_DIR, HELDOUT_DIR, PHASE, POOL_DIR, readJson, readPoolIndex, repoDevFiles, RSI_HOME, SPLIT_MANIFEST, SUBSET_FILE, writeJson, type PoolEntry, type SplitManifest } from "./lib";
 import { sha256 } from "../../../tests/agent-eval/lib/yaml";
 
 export const QUICK_DEV_SIZE = 30;
@@ -117,7 +117,8 @@ function main(argv: readonly string[]): void {
   const invariantsNotChosen = Object.values(index).filter((entry) => entry.invariant && !dev.includes(entry.id)).map((entry) => entry.id).sort();
 
   // Group the chosen ids by their pool file.
-  const side = new Map<string, "dev" | "heldout">([...dev.map((id) => [id, "dev"] as const), ...heldout.map((id) => [id, "heldout"] as const)]);
+  // The invariant pool cases not chosen for dev form the gate pack (coordinator 2026-12-02), written outside the repo.
+  const side = new Map<string, "dev" | "heldout" | "gate">([...dev.map((id) => [id, "dev"] as const), ...heldout.map((id) => [id, "heldout"] as const), ...invariantsNotChosen.map((id) => [id, "gate"] as const)]);
   const files = new Map<string, PoolEntry[]>();
   for (const entry of Object.values(index)) if (side.has(entry.id)) files.set(entry.file, [...(files.get(entry.file) ?? []), entry]);
   const outputs: { dir: string; name: string; text: string }[] = [];
@@ -129,7 +130,7 @@ function main(argv: readonly string[]): void {
     if (JSON.stringify(blocks.map((block) => block.id)) !== JSON.stringify(parsed)) throw new Error(`${file}: the case-block cut found ${blocks.length} case(s), the file holds ${parsed.length}`);
     for (const block of blocks) if (side.has(block.id)) writtenIds.add(block.id);
     const area = path.basename(file, ".yaml");
-    for (const which of ["dev", "heldout"] as const) {
+    for (const which of ["dev", "heldout", "gate"] as const) {
       const chosen = blocks.filter((block) => side.get(block.id) === which);
       if (!chosen.length) continue;
       const note = `# RSI ${PHASE} ${which} side, written by scripts/agent-eval/rsi/subset.ts from ${file} (pool) — edit the pool copy, not this file.\n`;
@@ -144,18 +145,18 @@ function main(argv: readonly string[]): void {
       const text = anchored || unusedPatches
         ? (() => {
             const raw = loaded.raw as Record<string, unknown>;
-            const cases = (raw.cases as Record<string, unknown>[]).filter((item) => ids.has(String(item.id))).map((item) => ("split" in item ? { ...item, split: which } : item));
+            const cases = (raw.cases as Record<string, unknown>[]).filter((item) => ids.has(String(item.id))).map((item) => ("split" in item && which !== "gate" ? { ...item, split: which } : item));
             const patches = raw.new_patches ? Object.fromEntries(Object.entries(raw.new_patches as Record<string, unknown>).filter(([name]) => used.has(name))) : undefined;
             return `${note}${yaml.dump({ ...raw, ...(patches ? { new_patches: patches } : {}), cases }, { lineWidth: -1, noRefs: true })}`;
           })()
-        : `${note}${header}\n${chosen.map((block) => onSide(block.text, which)).join("\n")}\n`.replace(/\n{3,}/gu, "\n\n");
-      outputs.push({ dir: which === "dev" ? CASES_DIR : HELDOUT_DIR, name: `${area}.yaml`, text });
+        : `${note}${header}\n${chosen.map((block) => (which === "gate" ? block.text : onSide(block.text, which))).join("\n")}\n`.replace(/\n{3,}/gu, "\n\n");
+      outputs.push({ dir: which === "dev" ? CASES_DIR : which === "heldout" ? HELDOUT_DIR : GATEPACK_DIR, name: `${area}.yaml`, text });
     }
   }
   const lost = [...side.keys()].filter((id) => !writtenIds.has(id));
   if (lost.length) throw new Error(`${lost.length} chosen case(s) would not be written: ${lost.slice(0, 10).join(", ")}`);
   const names = (dir: string) => new Set(outputs.filter((item) => item.dir === dir).map((item) => item.name));
-  for (const dir of [CASES_DIR, HELDOUT_DIR]) {
+  for (const dir of [CASES_DIR, HELDOUT_DIR, GATEPACK_DIR]) {
     const dupes = outputs.filter((item) => item.dir === dir).map((item) => item.name).filter((name, at, all) => all.indexOf(name) !== at);
     if (dupes.length) throw new Error(`two pool files write ${dir}/${dupes.join(", ")} (an area name is used by two sources)`);
   }
@@ -166,13 +167,13 @@ function main(argv: readonly string[]): void {
     heldout: heldout.filter((id) => groupOf(id) === group).length,
     pool: Object.values(index).filter((entry) => entry.group === group).length,
   }]));
-  const manifest: SplitManifest = { exposedAllowed: exposed, dev: [...dev].sort(), groups, heldout: [...heldout].sort(), invariantsNotChosen, phase: PHASE, quickDev: quick, subsetFile: path.resolve(subsetFile), subsetSha256: sha256(fs.readFileSync(subsetFile, "utf8")), writtenAt: new Date().toISOString() };
+  const manifest: SplitManifest = { exposedAllowed: exposed, gatePack: invariantsNotChosen, dev: [...dev].sort(), groups, heldout: [...heldout].sort(), invariantsNotChosen, phase: PHASE, quickDev: quick, subsetFile: path.resolve(subsetFile), subsetSha256: sha256(fs.readFileSync(subsetFile, "utf8")), writtenAt: new Date().toISOString() };
   const table = ["| group | pool | dev | held-out | quick-dev |", "|---|---|---|---|---|", ...GROUPS.map((group) => `| ${group} | ${groups[group].pool} | ${groups[group].dev} | ${groups[group].heldout} | ${quick.filter((id) => groupOf(id) === group).length} |`), `| **total** | ${Object.keys(index).length} | ${dev.length} | ${heldout.length} | ${quick.length} |`].join("\n");
   console.log(table);
-  if (invariantsNotChosen.length) console.log(`\nWARN invariant pool cases not in dev (PLAN.md wants every invariant case in dev): ${invariantsNotChosen.join(", ")}`);
+  if (invariantsNotChosen.length) console.log(`\ninvariant pool cases outside dev → the gate pack (k = 1 per candidate): ${invariantsNotChosen.join(", ")}`);
   if (argv.includes("--dry-run")) return;
 
-  for (const dir of [CASES_DIR, HELDOUT_DIR]) {
+  for (const dir of [CASES_DIR, HELDOUT_DIR, GATEPACK_DIR]) {
     fs.mkdirSync(dir, { recursive: true });
     for (const name of fs.readdirSync(dir).filter((item) => item.endsWith(".yaml"))) if (!names(dir).has(name)) fs.rmSync(path.join(dir, name));
   }
@@ -181,11 +182,11 @@ function main(argv: readonly string[]): void {
   fs.writeFileSync(SPLIT_MANIFEST.replace(/\.json$/u, ".md"), `# Split ${PHASE} (from ${path.basename(subsetFile)}, ${manifest.writtenAt})\n\n${table}\n\nQuick-dev (${quick.length}, seed ${QUICK_DEV_SEED}): ${quick.join(", ")}\n${invariantsNotChosen.length ? `\nInvariant pool cases not in dev: ${invariantsNotChosen.join(", ")}\n` : ""}`);
 
   // Check: repo dev + held-out together (ids unique across both, patches present, ids known).
-  const written = [...areaFilesIn(CASES_DIR), ...areaFilesIn(HELDOUT_DIR)];
+  const written = [...areaFilesIn(CASES_DIR), ...areaFilesIn(HELDOUT_DIR), ...areaFilesIn(GATEPACK_DIR)];
   const issues = checkAreaFiles(written, createCheckerContext());
   for (const issue of issues) console.log(`FAIL ${formatIssue(issue)}`);
   const count = (dir: string) => areaFilesIn(dir).reduce((sum, file) => sum + file.cases.length, 0);
-  console.log(`subset: dev ${count(CASES_DIR)} cases in the repo (${CASES_DIR}), held-out ${count(HELDOUT_DIR)} in ${HELDOUT_DIR}; ${issues.length} checker issue(s)`);
+  console.log(`subset: dev ${count(CASES_DIR)} cases in the repo (${CASES_DIR}), held-out ${count(HELDOUT_DIR)} in ${HELDOUT_DIR}, gate pack ${count(GATEPACK_DIR)} in ${GATEPACK_DIR}; ${issues.length} checker issue(s)`);
   if (issues.length) process.exitCode = 1;
 }
 

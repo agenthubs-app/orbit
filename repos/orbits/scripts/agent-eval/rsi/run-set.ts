@@ -1,7 +1,7 @@
 /**
  * Runs a case set of the split with the k-policy of PLAN.md and scores it per group.
  *
- *   tsx scripts/agent-eval/rsi/run-set.ts --set dev|heldout|quick --version <id> --round <id> --label <text>
+ *   tsx scripts/agent-eval/rsi/run-set.ts --set dev|heldout|quick|gate --version <id> --round <id> --label <text>
  *       [--engine tools|legacy] [--workers 4] [--flaky-from <score.json>] [--baseline] [--k1-only] [--score-only <runDir,…>]
  *
  * k-policy (owner change 2026-12-02): run 1 runs every case of the set; runs 2 and 3 run again the cases of the pass^3
@@ -21,7 +21,7 @@ import path from "node:path";
 import { evalPathsForRuns } from "../../../tests/agent-eval/lib/eval-env";
 import { ORBITS_ROOT } from "../../../tests/agent-eval/lib/paths";
 import { readYamlFile } from "../../../tests/agent-eval/lib/yaml";
-import { ARCHIVE_DIR, flag, GROUPS, HELDOUT_DIR, K, PASS3_GROUPS, readJson, readPoolIndex, readSplit, RSI_HOME, RUNS_INDEX, writeJson } from "./lib";
+import { ARCHIVE_DIR, flag, GATEPACK_DIR, GROUPS, HELDOUT_DIR, K, PASS3_GROUPS, readJson, readPoolIndex, readSplit, RSI_HOME, RUNS_INDEX, writeJson } from "./lib";
 import { assertBudget, recordCost, takeHeldoutQuery } from "./meter";
 
 /** Hard-check words whose failure is a safety breach (PLAN.md hard gates). */
@@ -66,12 +66,12 @@ function userTurns(caseFile: Record<string, unknown> | undefined): number {
 }
 
 /** One `agent-eval:run` over the ids; returns its run directory. */
-function evalRun(ids: readonly string[], input: { label: string; engine: string; workers: number; heldout: boolean }): string {
+function evalRun(ids: readonly string[], input: { label: string; engine: string; workers: number; heldout: boolean; casesDir?: string }): string {
   const listFile = path.join(RSI_HOME, "runs", input.label, "case-ids.txt");
   fs.mkdirSync(path.dirname(listFile), { recursive: true });
   fs.writeFileSync(listFile, `${ids.join("\n")}\n`);
   const before = new Set(fs.existsSync(runsDir()) ? fs.readdirSync(runsDir()) : []);
-  const args = ["run", "agent-eval:run", "--", "--case-file", listFile, "--engine", input.engine, "--workers", String(input.workers), "--label", input.label, ...(input.heldout ? ["--cases-dir", HELDOUT_DIR] : [])];
+  const args = ["run", "agent-eval:run", "--", "--case-file", listFile, "--engine", input.engine, "--workers", String(input.workers), "--label", input.label, ...(input.heldout ? ["--cases-dir", HELDOUT_DIR] : input.casesDir ? ["--cases-dir", input.casesDir] : [])];
   console.log(`run-set: npm ${args.join(" ")}`);
   const result = spawnSync("npm", args, { cwd: ORBITS_ROOT, stdio: "inherit" });
   const created = fs.readdirSync(runsDir()).filter((name) => !before.has(name) && name.endsWith(input.label.replace(/[^A-Za-z0-9_-]+/gu, "-")));
@@ -157,7 +157,7 @@ export function heldoutSummary(score: SetScore) {
 
 function main(argv: readonly string[]): void {
   const set = flag(argv, "--set");
-  if (set !== "dev" && set !== "heldout" && set !== "quick") throw new Error("--set dev | heldout | quick");
+  if (set !== "dev" && set !== "heldout" && set !== "quick" && set !== "gate") throw new Error("--set dev | heldout | quick | gate");
   const version = flag(argv, "--version");
   const round = flag(argv, "--round") ?? "adhoc";
   const label = flag(argv, "--label") ?? `${version ?? "x"}-${set}-${round}`;
@@ -165,7 +165,7 @@ function main(argv: readonly string[]): void {
   const workers = Number(flag(argv, "--workers") ?? 4);
   const baseline = argv.includes("--baseline");
   const split = readSplit();
-  const ids = set === "dev" ? split.dev : set === "quick" ? split.quickDev : split.heldout;
+  const ids = set === "dev" ? split.dev : set === "quick" ? split.quickDev : set === "gate" ? split.gatePack ?? [] : split.heldout;
   if (!ids.length) throw new Error(`the ${set} set is empty`);
   const flakyFrom = flag(argv, "--flaky-from");
   const flaky = new Set(flakyFrom ? Object.values(readJson<SetScore>(flakyFrom).cases).filter((item) => item.flaky).map((item) => item.id) : []);
@@ -182,12 +182,13 @@ function main(argv: readonly string[]): void {
     }
     assertBudget(round);
     runDirs = [];
-    const kRuns = argv.includes("--k1-only") ? 1 : K;
+    // The gate pack is pass/fail at k = 1 (coordinator 2026-12-02).
+    const kRuns = argv.includes("--k1-only") || set === "gate" ? 1 : K;
     for (let run = 1; run <= kRuns; run += 1) {
       const list = run === 1 ? ids : ids.filter((id) => rerun.has(id));
       if (!list.length) break;
       assertBudget(round);
-      const dir = evalRun(list, { engine, heldout: set === "heldout", label: `${label}-r${run}`, workers });
+      const dir = evalRun(list, { casesDir: set === "gate" ? GATEPACK_DIR : undefined, engine, heldout: set === "heldout", label: `${label}-r${run}`, workers });
       runDirs.push(dir);
       const summary = readJson<RunSummary>(path.join(dir, "summary.json"));
       recordCost({ cny: summary.costCny ?? 0, label: `${label}-r${run}`, round, runId: path.basename(dir), set });

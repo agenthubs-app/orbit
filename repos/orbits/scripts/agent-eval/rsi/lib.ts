@@ -21,6 +21,8 @@ export const REPO_ROOT = path.resolve(ORBITS_ROOT, "..", "..");
 export const POOL_DIR = path.join(RSI_HOME, "pool");
 export const POOL_INDEX = path.join(POOL_DIR, "INDEX.json");
 export const HELDOUT_DIR = path.join(RSI_HOME, "heldout", PHASE);
+/** Coordinator 2026-12-02: invariant pool cases outside the dev subset run as an extra pass/fail gate pack (k = 1). */
+export const GATEPACK_DIR = path.join(RSI_HOME, "gatepack", PHASE);
 export const SUBSET_FILE = path.join(RSI_HOME, `SUBSET-${PHASE}.json`);
 export const SPLIT_MANIFEST = path.join(RSI_HOME, `split-${PHASE}.json`);
 export const ARCHIVE_DIR = path.join(RSI_HOME, "archive");
@@ -117,6 +119,8 @@ export interface SplitManifest {
   invariantsNotChosen: string[];
   /** Held-out cases whose wording is visible in a sandbox, kept with --allow-exposed. */
   exposedAllowed?: string[];
+  /** Invariant pool cases outside dev: the gate pack (GATEPACK_DIR), run k = 1 for every candidate. */
+  gatePack?: string[];
 }
 
 export function readSplit(): SplitManifest {
