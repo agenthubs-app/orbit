@@ -32,7 +32,7 @@ conventions:
 # 第 11 节规定的数量。anchors_plus_bulk 写的是 [锚点数, 批量数]，两者相加等于总数。
 scale:
   contacts: 300
-  memos: 400
+  memos: 628   # 400 before RSI p1 + 228 interaction supplements (bulk.memos.interaction_supplements)
   todos: { total: 120, formal_followups: 20 }
   schedule: { total: 80, recurring_series: 8 }
   private_events: 12
@@ -41,7 +41,7 @@ scale:
   conversations: { total: 15, longest_turns: 40 }
   anchors_plus_bulk:
     contacts: [15, 285]
-    memos: [18, 382]
+    memos: [18, 610]
     todos_plain: [8, 92]
     formal_followups: [7, 13]
     schedule: [3, 77]
@@ -75,6 +75,8 @@ bulk:
   memos:
     count: 382
     ids: "RM1001 到 RM1382"
+    # RSI p1 (2026-12-02): the eight in ten bulk contacts with a last interaction get it as an interaction memo (see rules).
+    interaction_supplements: { count: 228, ids: "RM2001 到 RM2228" }
     date_range: ["2025-06-01", "2026-11-14"]
     over_time: "2025 年 6 月到 12 月每月 10 篇；2026 年 1 月到 10 月每月 29 篇；2026 年 11 月 1 日到 14 日共 22 篇"
     over_contacts:
@@ -83,6 +85,7 @@ bulk:
       - "除 RC01 外，批量笔记不关联任何锚点联系人，也不关联任何锚点活动"
     rules:
       - "三成带往来字段，实际对象是它关联的联系人之一"
+      - "补记（RSI p1，2026-12-02）：带 lastInteractionOn 的 228 位批量联系人各补一篇一句话的往来笔记（RM2001 到 RM2228，带往来字段，发生日就是 lastInteractionOn），使「最近互动」等于该值、八成联系人有往来记录；补记计入笔记总数（400 → 628），不改其他记录"
       - "正文一到三句，讲订单数量、付款、拜访、展位、物流时效、库存这类事"
       - "正文里不出现邮箱、电话和网址"
       - "标题不与任何锚点笔记的标题相同或只差括号里的字"

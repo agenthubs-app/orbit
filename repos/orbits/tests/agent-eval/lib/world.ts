@@ -215,6 +215,9 @@ function bulkRanges(bulk: Record<string, any> | undefined, account: string): IdR
   if (plain) ranges.push(plain);
   const followups = parseIdRange(bulk.todos?.formal_followups?.ids, "followup", account);
   if (followups) ranges.push(followups);
+  // RSI p1: the interaction supplements of the regular world (bulk-generator.ts generateInteractionSupplements).
+  const supplements = parseIdRange(bulk.memos?.interaction_supplements?.ids, "memo", account);
+  if (supplements) ranges.push(supplements);
   return ranges;
 }
 
