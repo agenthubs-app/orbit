@@ -274,6 +274,21 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 | G2 ⌘K 1–8 · iOrbit 二级 · 受信箱 二级 · 全局状态 · ホーム編集 | 全局（⌘K / 手机整页搜索）、/app/agent、/app/inbox、/app/home | `search` 等（G2 开工时补） | `orbit-ns/global/*` | `CommandPalette` 的搜索接口、iOrbit 会話接口、通知接口、home 布局接口 |
 - **缺 / 决定 / 门禁 / 走查**：各分区做完时在本节补。
 
+- **N2c（2026-12-02，接 N2b 96fa3992c）**：#24 手机按设计自然高度1033调整门禁 viewport；#28 在原通知表单 hook 增加可选 drawer 呈现，照稿 DOM / 类名，设置页不传时保持原 DOM 与读写逻辑。完整合法时间继续走同一 PUT / expectedRevision / actor 保护，未完成输入只留在抽屉输入控件；不改通知策略、匹配或推荐算法。#28 手机设计自然高度991，同样修正原清单844截断。两条高度均未改阈值或比较器。N2b 归因逐字迁到 attribution-NS-inbox-2.json，并由清单默认引用；9视图29带均为既有 data 裁定，本轮抽看#25L/#27ML三联图，无新增归因。授权的 ptabs 单列选择器同步设计源与产品副本，最终 kit --check 22文件一致；不提交其他会话的 i18n/全局文件。
+- **N2c 验证**：剩余目标6/6；设置通知4/4、消息页2/2、全局离线页2/2、归因视图9/9，最终逐视图23/23，raw 0–0.1135。来源 gate-01 #24ML + gate-02 #24MD + gate-03 #28L/D/ML + gate-05 #28MD，不能说完整 inbox-2 32视图套件退出0。首轮手机截断已按真实自然高度修正；其他失败截图为浏览器加载失败页或设计CSS丢失收缩，原结果/带表/三联图全部保留。定向单元3/3、实际表单隔离交互4/4（本地fetch/身份边界桩，无业务写入）、定向类型本批及依赖0诊断；通用不跑。证据 /Users/li/orbit-sprint-evidence/new-style/inbox/N2c/verified-summary.json。
+- **N2c 未完成 / 交接**：canonical /app/inbox/sources/[id] 的候选路由已隔离验证4/4，但 ns-routes.ts 的 inbox 正则只认根路径，nsPageFor返回null且旧壳适用，会双壳。依边界未改共享规则，候选补丁保存为 source-route-candidate.patch 后撤回；须协调者将该补丁和共享路径规则一起落地，保留开关关/compose旧行为并验单壳。App/API/契约/生产库无改动、无跨端验收，不标业务对齐。全工作区图all检查完整列出60文件/58符号/63受影响项、CRITICAL，含并行批；新Web符号仍UNKNOWN，已补源码核对，不称零风险。无新示例键，无迁移、付费AI、推送或部署，未启停重启3043。部署完成信号与仅6文件提交回执见 commit-receipt.json。
+
+- **N1d 历史交接（07ee4c720；后续 #14 门禁以 N7 为准）**：依设计763ac7d01将电脑/手机进度条改成三段，手机宽 calc((100% - 4px) / 3)，live仅映射既有 reading/web/composing 为0/1/2，沿用 aiCard 三语；queued/running、停止、协议和匹配/找人/推荐不变。fixture适配层共用文案，无新键/launch修改；仅提交授权的 global-overlays i18n，kit check22文件一致。历史门禁最终逐视图4/8（回归4/4，#14为0/4），raw0.0016–0.0811；#14浅/深/手机浅/手机深为0.0422/0.0091/0.0583/0.0811，超阈2/1/2/2带，归因0。根因是历史消息仅marks偏移、缺引用类型/名字，引用行省略导致进度卡电脑上移32px/手机34px，未扩展协议或猜名字。三阶段/secondary测试10/10、N1b6/6、empty model4/4；范围外empty-view mock缺overlay导出失败保留。本批四文件类型0诊断、依赖生成声明6诊断，不能称全类型通过。图UNKNOWN/FTS限制和全工作区CRITICAL保留；App/真实写入未验，未操作3043、推送或部署。证据 `/Users/li/orbit-sprint-evidence/new-style/iorbit/N1d/verified-summary.json`、原始带表/三联图；原清单#14的skip注记仍待允许编辑suite的协调者更新。
+
+- N6：H5 #32–37 从设计 fixture 接真实只读来源。报告新增本人交换／完成的关系跟进、已有成功会后草稿产物／确认面谈聚合、多项本场计划贡献（回执精确关联且排除撤销）；本人名单含当前已发布第一轮桌号。按 5 人阈值抑制，不以 overview 数字绕过 null；无数据行不画。共同运营者成员／权限／历史与已有改角色／移除接口保留，邀请不能替代稿内账号查找后立即添加；真实添加区和无来源需求分组暂不画。
+- 门禁：web-NS-host-report.json 完整单套 24/24，退出0；raw 0–0.0012，超阈带／归因0；gate-lock + :3043 + 实际 workers1。证据 /Users/li/orbit-sprint-evidence/new-style/host/N6/verified-summary.json。专项4/4，相关路由2/2；定向 tsc0诊断；通用测试按本批规则跳过。
+- QA：本机库 orbit_newui_events_20260922 的 QA live service 在只读事务中通过 overview／report all+mine／cohosts 契约；共享 :3043 host API 仍 sample:true，真实活动 HTTP404，浏览器使用外部 GET 提供真实读取结果验证。报告5宽度展示通过；report 背景 cohosts 390／1440可读。原始 QA 资料确认浮层仍挡住操作，未改资料／验证角色写成功／跨端业务。
+- 共享依赖：概要背景 cohosts 因 ConsoleActions 对可选 detail 调 t(undefined) 崩溃（matchable0）；须共享侧在缺数据时不画该可选详情。App需同步 host-console.ts 可选 contributions／hasPlan 并合并契约快照。H5不加入 NS_LIVE_READY；旧页保留。未改共享组件／CSS／算法／生产库，未启停 :3043，外部PID变化已记录；不推送／部署。
+
+- **N1c 交接补记（f86cd5024）**：完成 #21 真实失败分类与重试接线；可选 failureKind 区分 network/server5xx/unavailable503/other，503优先，网络错误只取fetch边界TypeError，不从文案/在线状态推断。sendAgentV1默认调用结果不变，includeFailure可选；重试复用原消息及ID/locale/origin/pageContext/references，防重复点击，换会话清旧忙碌。最终逐视图4/4、raw0.0006–0.0025、归因0；首轮3/4与电脑深色单张补验退出0合并，原始失败保留，不能称一次整套退出0。定向49/49、最后发送边界22/22、定向类型0；证据 `/Users/li/orbit-sprint-evidence/new-style/iorbit/N1c/verified-summary.json`。无服务端API/跨端契约/App变更，真实服务故障、模型调用和App联验未执行；图UNKNOWN/全工作区CRITICAL保留，未操作3043、推送/部署或通用测试。
+
+- **N7（2026-12-02，代码0318ef159）**：NS_PAGES仅追加inboxSource canonical单段正则，来源page与壳共同使用nsEnabledPages的inboxSource键；未加NS_LIVE_READY。开关关/缺fixture/生产均保留旧页旧壳，inbox根与compose规则不变。定向路由测试12/12（真实page/解析器/开关，鉴权及presenter边界替身；实际旧壳浏览器让位），共享3043来源页1440/390均HTTP200、1新根/0旧壳、pageerror0；不代表真实来源业务数据或App联验。#14四张三联图逐张核对，按缺引用类型/名字不画引用行裁定在iorbit-2新增7带[data]，复验4/4、raw0.0091–0.0811、未归因0；缺块提示4/5/3/2保留，未补占位/更改三阶段或算法。证据 `/Users/li/orbit-sprint-evidence/new-style/N7/iorbit-02/`（单套退出0、gate-lock、3043、实际workers1、no-cache/style-diff）；首轮workers等号参数未解析的运行已终止并保留，不作最终证据。通用测试未跑。图索引刷新后FTS失败、路由符号UNKNOWN已补源码调用核对；完整all为33文件/44符号/63流程CRITICAL、无partial/truncated，含并行改动，不作零影响结论。生产完成信号提交前已确认；代码仅4路径，台账仅本批追加另提交，既有其他改动保留；无新fixture键，未改launch，未起停重启3043、推送/部署/付费AI/生产写入/迁移，未改匹配/找人/推荐。
+
 - **N1b 交接补记（6676ed80b）**：N1b 接N1 94c6df57e：#11删除确认复用NsModal/NsSheet，仅新增可选headerStart；#12–13 @/+多选完成后提交，沿用引用计算/API；#15只显示basis实际链接，缺日期/原话/时间轴/末次接点行省略；#17保留needs_review单项核对，无批量重试；#9–10增加只读total数据库count，过滤/cursor/limit不变，缓存成员变化时旧count隐藏；用量失败/unlimited隐藏。#21新画面/重试入口视觉4/4，但精确live触发需共享客户端暴露网络/HTTP失败分类。#14四张按裁定跳过。iOrbit24/28 +浮层4/4；归因见attribution-NS-iorbit-2.json，raw最大0.1445来自获准#15省略。定向47/47、tsc0、只读浏览器14/14，未做真实写入或App联验。图检查全工作区HIGH（182符号、无partial/truncated），NsAgentCard CRITICAL/partial与逐函数impact时序缺口保留。仅本批23文件提交6676ed80b，快照仅会话页total条目，不夹带并行改动；部署信号提交前已确认，未推送/部署/生产写入/迁移/付费AI、未停重启:3043。
 - **N3（2026-12-02，全局状态 + 首页编辑；部分完成，未切换）**：已完整抽取电脑 #31–33 / #36–40 与对应手机源码（不重做 #34–35 骨架）。新增 `global/NsGlobalStates.tsx`、三语 `global-state-copy.ts`、动态 `shared/mock/ns-design/global-state.ts`，提供 Toast 堆叠、离线 / 新版本条、RetryCard / 404 / 错误卡。`app/(app)/app/error.tsx` 仅对 `nsPageFor` 已启用的新风格路由换渲染、复用原 reset；旧路径继续抛给父边界。**NsShell 仅一处挂载**：第22行 import，第123 / 132行用 `NsGlobalStateHost` 替换原 Fragment；未改导航、搜索、公共 props、CSS / kit 或 API。复用既有本机 ns-search fixture gate，无新示例键，:3043 未启动 / 停止 / 重启。
 - **N3 门禁 / 验证**：两份清单保留全部 **32张**（六类状态24张 + 首页8张），各次门禁独立经 gate-lock，显式 :3043 / no-cache / 实际 workers=1。最终逐视图 **24/32**（已实施六类状态 **24/24**），raw **0–0.001**、超阈带 / 归因0；7张取 `run-03` 的有效结果，17张取 `run-04`（本次补跑退出0），不冒称曾完整执行24张退出0。源码 / 三联图 / style-diff 定位并修正手机误套桌面暗色规则、系统状态栏重复、稿内图标和 `--rcol:0px` 字面选择器被 React 空格破坏的问题，最终失败视图均已定向复验通过。首轮 fixture未进入、设计侧未加载样式 / 找不到画板、30秒 / 60秒导航及版本条reload超时和本批取消比较原件保留；服务恢复后继续补齐，未因中间检查点结束。证据 `/Users/li/orbit-sprint-evidence/new-style/settings/N3/verified-summary.json`、`not-done-bands.json`、`run-01/02/03/04`。定向现有测试9/9、独立组件8/8、Host适配12/12、错误边界4/4，合计 **33项**；最终定向tsc0。五宽无溢出与早期实页事件6项另留诊断，不作为最终默认接管已启用的证明。通用测试依批次规则未跑。
@@ -546,6 +561,16 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 门禁：`scripts/visual/views/web-NS-avatar-picker.json` 2/2 PASS（整页模式 clip；电脑 raw 0.0085、手机 0.0135，名字一带归因 [data]，`attribution-NS-avatar-picker.json`；设计侧 design-remove `.up` = 第一期不做的上传行）；设计稿无深色，深色只截图留档。回归 web-NS-pilot 4/4、web-NS-home 10/10。证据 `~/orbit-sprint-evidence/new-style/avatar-picker/`。
 
 ## 9. 进度
+
+- 2026-12-02：N2c 受信箱剩余目标6/6、相关回归17/17，最终逐视图23/23、raw 0–0.1135；既有data归因9视图29带原样迁入、无新增。canonical来源入口需共享路径规则一起落地，候选补丁/台账交协调者；本批类型0、单元3/3、表单4/4、kit check通过。详见§10与N2c证据。
+
+- 2026-12-02：N1d三阶段实现提交07ee4c720，历史逐视图4/8（#14当时0/4），raw0.0016–0.0811、无归因；10+6+4项定向通过，empty-view mock与依赖类型缺项保留。缺引用行的四张已由N7按获准[data]裁定复验4/4，不将历史失败抹除；详见§10与N1d证据。
+
+- 2026-12-02：N6：H5 真实读取实现／像素24/24已完成；展示验收有上述共享与运行时缺项，未切live-ready；提交SHA见同目录 commit.txt。
+
+- 2026-12-02：N1c iOrbit #21完成，逐视图4/4、raw0.0006–0.0025、归因0、相关49/49与边界22/22、定向类型0；提交f86cd5024，3043未停重启、未推送/部署、通用未跑，真实故障/模型/App未验，见§10与N1c证据。
+
+- 2026-12-02：N7来源canonical路由开关/单壳接通（生产仍旧），路由12/12、3043两宽2/2；#14四张7带[data]归因后4/4、raw0.0091–0.0811，缺块提示保留。N2c/N1d/N6/N1c交接按本批授权追加§10/§9，接在N3c后、不重复旧记录。代码0318ef159，台账单独提交且隔离既有改动；通用未跑、3043未操作、未推送/部署，证据 `/Users/li/orbit-sprint-evidence/new-style/N7/verified-summary.json`。
 
 - 2026-12-02 N1b：iOrbit 剩余画面24/28（#14四张按裁定跳过）+共享浮层回归4/4，逐视图28/32，raw 0–0.1445、未归因0；47项定向测试、tsc0、只读浏览器14/14。#15/#17获准数据差异已逐带归因；#21 live信号需共享暴露。提交6676ed80b，未推送/部署，:3043未操作。证据 /Users/li/orbit-sprint-evidence/new-style/iorbit/N1b/verified-summary.json。
 - 2026-12-02：N3 部分完成：全局六状态组件 / 错误边界与32张清单就绪；最终逐视图24/32（六状态24/24）、raw0–0.001、超阈 / 归因0；定向33项 / tsc0。首页模型映射、404双壳、状态来源 / Toast固定适配待共享，默认不接管真实Toast；:3043未停重启，独立8文件提交、共享台账追加待协调者合并。证据 `~/orbit-sprint-evidence/new-style/settings/N3/`，见§10。
