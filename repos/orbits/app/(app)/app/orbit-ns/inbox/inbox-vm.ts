@@ -86,6 +86,8 @@ export interface NsNotifDetail {
   buttons: { key: string; label: NsMsg; primary: boolean }[];
   /** iOrbit / 外部工具的确认卡、定期タスク的结果：沿用旧受信箱的详情组件（NSW4 换新）。 */
   legacy: boolean;
+  /** Verified original note failed its owner/revision check (N2). */
+  sourceUnavailable?: boolean;
 }
 
 /** 確認待ち（电脑 .dec / 手机 .mw-nudge）。 */

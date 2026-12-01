@@ -609,7 +609,7 @@ export function useNsInboxLive(): NsInboxLive {
         title: n.title, sub, canSkip: Boolean(cardStates?.get(n.target.id)) && agentEntryKind(n) === "card",
       };
     });
-    const pickedNotif = selectedNotif && notifs?.items.some((n) => n.id === selectedNotif) ? selectedNotif : autoNotif && isDesktop() ? rows[0]?.id ?? null : null;
+    const pickedNotif = selectedNotif && notifs?.items.some((n) => n.id === selectedNotif) ? selectedNotif : autoNotif && isDesktop() && (notifs?.nextCursor || rows.length > 2 || decisions.length) ? rows[0]?.id ?? null : null;
     const chosen = pickedNotif ? notifs?.items.find((n) => n.id === pickedNotif) ?? null : null;
     let notifDetail: NsNotifDetail | null = null;
     if (chosen) {
