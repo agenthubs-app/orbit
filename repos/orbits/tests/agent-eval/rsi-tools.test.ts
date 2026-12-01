@@ -1,0 +1,92 @@
+/**
+ * RSI p1 tooling (scripts/agent-eval/rsi/): the case-block cut of an area file, the stratified quick-dev pick, the
+ * archive's Pareto front and parent sampler, the pairwise "changed" test, the group insertion of the pool, and the
+ * held-out counter / cost meter limits.
+ */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+
+import { loadAreaFile } from "./lib/cases";
+import { CASES_DIR } from "./lib/paths";
+import { readYamlFile } from "./lib/yaml";
+
+const TEMP_HOME = fs.mkdtempSync(path.join(os.tmpdir(), "rsi-home-"));
+process.env.ORBIT_RSI_HOME = TEMP_HOME;
+
+test("caseBlocks: header + every block parses back to exactly the file's cases", async () => {
+  const { caseBlocks } = await import("../../scripts/agent-eval/rsi/subset");
+  for (const name of fs.readdirSync(CASES_DIR).filter((item) => item.endsWith(".yaml"))) {
+    const source = fs.readFileSync(path.join(CASES_DIR, name), "utf8");
+    const { header, blocks } = caseBlocks(source);
+    const file = path.join(TEMP_HOME, name);
+    fs.writeFileSync(file, `${header}\n${blocks.map((block) => block.text).join("\n")}\n`);
+    assert.deepEqual(readYamlFile(file), readYamlFile(path.join(CASES_DIR, name)), name);
+    assert.deepEqual(blocks.map((block) => block.id), loadAreaFile(path.join(CASES_DIR, name)).cases.map((item) => item.id), name);
+  }
+});
+
+test("quickDev: 30 ids, at least one per group, stratified, same seed same pick", async () => {
+  const { quickDev } = await import("../../scripts/agent-eval/rsi/subset");
+  const ids = Array.from({ length: 180 }, (_, index) => `AE-T-${String(index).padStart(3, "0")}`);
+  const groupOf = (id: string) => ["a", "b", "c", "d", "e", "f"][Number(id.slice(-3)) % 6 === 5 && Number(id.slice(-3)) > 170 ? 5 : Number(id.slice(-3)) % 5];
+  const picked = quickDev(ids, groupOf);
+  assert.equal(picked.length, 30);
+  assert.deepEqual(quickDev(ids, groupOf), picked);
+  for (const group of new Set(ids.map(groupOf))) assert.ok(picked.some((id) => groupOf(id) === group), `group ${group} has a quick-dev case`);
+});
+
+test("archive: dominance, the per-group front, and the sampler's child discount", async () => {
+  const { dominates, front, groupsLed, sampleParents } = await import("../../scripts/agent-eval/rsi/archive");
+  const { GROUPS } = await import("./lib/vocabulary");
+  const vec = (base: number, bump: Record<string, number> = {}) => Object.fromEntries(GROUPS.map((group) => [group, bump[group] ?? base]));
+  const vectors = { t00: vec(50), t01: vec(50, { web: 70 }), t02: vec(50, { todos: 60 }), t03: vec(40) };
+  assert.ok(dominates(vectors.t01, vectors.t00));
+  assert.ok(!dominates(vectors.t01, vectors.t02));
+  assert.deepEqual(front(vectors).sort(), ["t01", "t02"]);
+  const led = groupsLed(vectors, ["t01", "t02"]);
+  assert.ok(led.t01 > 1 && led.t02 > 1);
+  const many = sampleParents({ children: { t01: 9 }, n: 200, seed: 1, vectors: { t01: vectors.t01, t02: vectors.t02 } });
+  assert.equal(many.picks.length, 200);
+  const counts = { t01: many.picks.filter((pick) => pick === "t01").length, t02: many.picks.filter((pick) => pick === "t02").length };
+  assert.ok(counts.t02 > counts.t01, `the parent with 9 children is picked less (${JSON.stringify(counts)})`);
+});
+
+test("pairwise: an answer that changed is compared; ids and timings are not a change", async () => {
+  const { shownOf } = await import("../../scripts/agent-eval/rsi/judge-pairwise");
+  const a = "### 接收顺序 #3：「问」\n- requestId：agreq_abc123\n- 回答：你有 5 条待办。\n";
+  const b = "### 接收顺序 #7：「问」\n- requestId：agreq_ffff00\n- 回答：你有 5 条待办。\n";
+  const c = "### 接收顺序 #7：「问」\n- 回答：你有 6 条待办。\n";
+  assert.equal(shownOf(a), shownOf(b));
+  assert.notEqual(shownOf(a), shownOf(c));
+});
+
+test("pool: a group line goes under each case id; a case without a group is refused", async () => {
+  const { withGroups } = await import("../../scripts/agent-eval/rsi/pool");
+  const source = "area: X\ncases:\n  - id: AE-X-001\n    title: a\n  - id: AE-X-002 # note\n    title: b\n";
+  const out = withGroups(source, (id) => (id === "AE-X-001" ? "todos" : "web"), "X.yaml");
+  assert.match(out, /- id: AE-X-001\n {4}group: todos\n/u);
+  assert.match(out, /- id: AE-X-002 # note\n {4}group: web\n/u);
+  assert.equal(withGroups(out, (id) => (id === "AE-X-001" ? "events" : "web"), "X.yaml").match(/group:/gu)?.length, 2, "re-tagging replaces, never duplicates");
+  assert.throws(() => withGroups(source, () => null, "X.yaml"), /no group/u);
+});
+
+test("meter: held-out queries stop at the budget and at 2 per round; baseline runs take none; costs stop a round", async () => {
+  const meter = await import("../../scripts/agent-eval/rsi/meter");
+  fs.writeFileSync(path.join(TEMP_HOME, "heldout-queries.json"), JSON.stringify({ baseline: [], budget: 3, count: 0, phase: "p1", queries: [] }));
+  meter.takeHeldoutQuery({ baseline: true, label: "T00-NOISE-1", round: "baseline-p1", version: "t00" });
+  meter.takeHeldoutQuery({ baseline: false, label: "a", round: "r1", version: "t01" });
+  meter.takeHeldoutQuery({ baseline: false, label: "b", round: "r1", version: "t02" });
+  assert.throws(() => meter.takeHeldoutQuery({ baseline: false, label: "c", round: "r1", version: "t03" }), /≤ 2 per round/u);
+  meter.takeHeldoutQuery({ baseline: false, label: "d", round: "r2", version: "t04" });
+  assert.throws(() => meter.takeHeldoutQuery({ baseline: false, label: "e", round: "r3", version: "t05" }), /budget spent/u);
+  assert.equal(meter.readCounter().count, 3);
+  assert.equal(meter.readCounter().baseline.length, 1);
+  meter.recordCost({ cny: 19.5, label: "x", round: "r9", runId: "x", set: "dev" });
+  assert.doesNotThrow(() => meter.assertBudget("r9"));
+  meter.recordCost({ cny: 1, label: "y", round: "r9", runId: "y", set: "dev" });
+  assert.throws(() => meter.assertBudget("r9"), /budget/u);
+  assert.equal(meter.roundBudget("baseline-p1"), 40);
+});

@@ -138,7 +138,8 @@ async function main(argv: readonly string[]): Promise<void> {
     fixtures: Object.fromEntries(worlds.map((world) => [world, fileSha256(loadWorld(world).file)])),
     gate: gate ?? null,
     invariantPack: selection.invariants.map((testCase) => testCase.id),
-    judgePrompt: { sha256: fileSha256(JUDGE_PROMPT), version: Number(fs.readFileSync(JUDGE_PROMPT, "utf8").match(/版本\s*(\d+)/u)?.[1] ?? 1) },
+    // RSI p1: an optimiser sandbox has no judge prompt on disk (sparse checkout); its runs record null.
+    judgePrompt: fs.existsSync(JUDGE_PROMPT) ? { sha256: fileSha256(JUDGE_PROMPT), version: Number(fs.readFileSync(JUDGE_PROMPT, "utf8").match(/版本\s*(\d+)/u)?.[1] ?? 1) } : null,
     label,
     // AG01: which entry the clients used (on = protocol 3 for web/app; app_old stays on protocol 2).
     agentV1Mode: environment.env.ORBIT_AGENT_V1_MODE ?? "off",
