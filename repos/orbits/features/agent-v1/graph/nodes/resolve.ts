@@ -844,7 +844,10 @@ export function resolveNode(scope: NodeScope): GraphNode {
       // A profile alone may be out of date (设计稿 §4: newer wins): a person's latest notes are read with it.
       // run-03 repair 1 (AE-CTX-007): those notes only check the profile — none found is not "no record".
       const notesBesideProfile = ![...kinds].some((kind) => kind !== "contact");
-      if (notesBesideProfile) kinds.add("memo");
+      // 2026-12-01 live (「我现在有几个人脉」): a question about contacts that names no one is about the account's contacts
+      // themselves — they are read as the list (counted, narrowed by the part's words), never notes in their place.
+      const listsContacts = notesBesideProfile && kinds.has("contact") && !contacts.length && !part.refs.some((ref) => ref.recordId || recordKindOf(ref.entity) === "contact");
+      if (notesBesideProfile && !listsContacts) kinds.add("memo");
       const boundIds = new Map<DomainKind, string[]>();
       for (const ref of part.refs) {
         const kind = recordKindOf(ref.entity);
@@ -876,6 +879,26 @@ export function resolveNode(scope: NodeScope): GraphNode {
           }
         } catch (error) {
           const gap = gapOfReadError(error, { byId: true });
+          if (gap === "service_error") failures.push("contact");
+          else read.gaps.add("unreadable");
+        }
+      }
+      if (listsContacts) {
+        read.wantsRecords = true;
+        try {
+          // The words are a name, else a company (「東京商事的人脉」), as the person lookup reads them.
+          let pages = await readPages(records.reader, "contact", accountScope, text ? { text } : {}, Math.max(maxPages, records.maxPages));
+          if (text && !pages.items.length && !pages.withheld) pages = await readPages(records.reader, "contact", accountScope, { status: "company" as never, text }, Math.max(maxPages, records.maxPages));
+          withheld += pages.withheld;
+          for (const view of pages.items) {
+            push(view);
+            run.readNames.set(view.id, { name: String(view.fields.displayName ?? ""), type: "contact" });
+          }
+          read.coverage.push({ complete: pages.complete, kind: "contact", pagesRead: pages.pagesRead, seen: pages.items.length, total: pages.total ?? (pages.complete ? pages.items.length : null) });
+          read.notes.push(`These are the user's contacts${text ? ` matching "${text}"` : ""} (${pages.complete ? `all ${pages.total ?? pages.items.length}` : `the first ${pages.items.length}${pages.total ? ` of ${pages.total}` : ""}`}). A question of how many is answered with that number.`);
+          emitTrace({ found: pages.items.length, partId: part.localId, text: text ?? null, total: pages.total, type: "resolve.contacts_listed" });
+        } catch (error) {
+          const gap = gapOfReadError(error, { byId: false });
           if (gap === "service_error") failures.push("contact");
           else read.gaps.add("unreadable");
         }
@@ -1244,7 +1267,7 @@ export function resolveNode(scope: NodeScope): GraphNode {
         read.views = [...kept.values()];
         read.wantsRecords = true;
       }
-      const recordViews = read.views.filter((view) => view.kind !== "contact");
+      const recordViews = read.views.filter((view) => view.kind !== "contact" || listsContacts);
       if (failures.length) {
         read.gaps.add("service_error");
         read.lines.push(words.serviceError(quote));
