@@ -24,6 +24,7 @@ import { lastTouch, monthlyAddedFromCounts, networkPoint, type LastTouchDate, ty
 import { pickInsightText } from "../../../../../features/contacts/insights/text-language";
 import { NS_LIST_SEP, nsText, type NsText } from "../ns-text";
 import type { NsAvatarTone, NsNetworkPerson, NsNetworkVM, NsTagKind } from "./network-vm";
+import { networkPlanGapRows, readNetworkPlanNeeds, type NsActivePlanNeeds } from "./network-plan-gaps";
 
 /** 设计稿电脑版名单不翻页时最多显示的人数；超过即「多」的状态（翻页 / 手机滑到底）。 */
 export const NS_NETWORK_PAGE = 20;
@@ -92,12 +93,13 @@ function person(card: ContactCardDTO, links: ReadonlyMap<string, ContactGoalRela
 
 const top = (counts: Record<string, number> | undefined, n: number) => Object.entries(counts ?? {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, n);
 
-function analysis(summary: ContactCardSummaryDTO, view: NetworkAnalysisViewDTO | null, language: OrbitLanguage, t: NetworkT, at: AnalysisT): NsNetworkVM["analysis"] {
+function analysis(summary: ContactCardSummaryDTO, view: NetworkAnalysisViewDTO | null, language: OrbitLanguage, t: NetworkT, at: AnalysisT, planNeeds: NsActivePlanNeeds | null): NsNetworkVM["analysis"] {
   const s = view?.structure;
   const industry = top(summary.industries, 4).map(([k, v]) => [k === "none" ? at("seniorityUnset") : industryOptionLabel(k, language, t("facetOther")), v] as [string, number]);
   const met = top(summary.metKinds, 4).map(([k, v]) => [t(({ event: "metEvent", referral: "metReferral", visit: "metVisit", other: "metOther" } as const)[k as "event"] ?? "metOther"), v] as [string, number]);
   const seniority = s ? s.seniority.buckets.filter((b) => b.count > 0).map((b) => [bucketLabel("seniority", b.id, at, language), b.count] as [string, number]) : null;
   const gaps = s?.hasPlan && s.gaps?.length ? s.gaps : null;
+  const rows = summary.total === 0 ? networkPlanGapRows(planNeeds) : gaps?.slice(0, 3).map((g) => [g.title, g.linkedCount, g.targetCount] as [string, number, number]);
   const lock = view?.lock;
   const first = view?.insights?.[0];
   let insight: NsNetworkVM["analysis"]["insight"] = null;
@@ -112,7 +114,7 @@ function analysis(summary: ContactCardSummaryDTO, view: NetworkAnalysisViewDTO |
     structure: { industry, seniority, met },
     strength: null,
     talked: null,
-    gap: gaps ? { title: GAP_TITLE, rows: gaps.slice(0, 3).map((g) => [g.title, g.linkedCount, g.targetCount] as [string, number, number]), reading: null } : null,
+    gap: rows?.length ? { title: GAP_TITLE, rows, reading: null } : null,
     insight,
   };
 }
@@ -161,7 +163,7 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
   const nowMs = useMemo(() => Date.parse(nowIso), [nowIso]);
   const [moved, setMoved] = useState(0);
   useAreaChanges(["contacts"], () => setMoved((v) => v + 1));
-  const [base, setBase] = useState<{ basis: AccountRecommendationBasisCode; summary: ContactCardSummaryDTO; links: ReadonlyMap<string, ContactGoalRelatedLinkDTO>; added: ContactCardDTO[]; follow: ContactCardDTO[] } | null>(null);
+  const [base, setBase] = useState<{ basis: AccountRecommendationBasisCode; summary: ContactCardSummaryDTO; links: ReadonlyMap<string, ContactGoalRelatedLinkDTO>; added: ContactCardDTO[]; follow: ContactCardDTO[]; planNeeds: NsActivePlanNeeds | null } | null>(null);
   // 电脑：按页（游标翻页，cursors[k] = 第 k+1 页的游标）；手机：一直往下加（mobile）。
   const [list, setList] = useState<ContactCardDTO[] | null>(null);
   const [page, setPage] = useState(1);
@@ -185,7 +187,10 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
       ]);
       if (!live) return;
       if (!summary.ok) { setFailed(true); return; }
+      const planNeeds = summary.data.total === 0 ? await readNetworkPlanNeeds(moved > 0).catch(() => null) : null;
+      if (!live) return;
       setBase({
+        planNeeds,
         // 推荐依据读不到时按标准（プラン）显示，不让人脈页因此整页失败。
         basis: preference?.basis ?? "plan",
         summary: summary.data,
@@ -211,6 +216,13 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
   // 人脈分析与邀请码各自读，不挡名单（分析接口冷启动可能很慢）；回来前分析卡按「没有数据」显示。
   const [view, setView] = useState<NetworkAnalysisViewDTO | null>(null);
   const [invite, setInvite] = useState<string | null>(null);
+  useEffect(() => {
+    if (!enabled || base?.summary.total !== 0) return;
+    let live = true;
+    const refresh = () => { void readNetworkPlanNeeds(true).then((planNeeds) => { if (live) setBase((b) => b?.summary.total === 0 ? { ...b, planNeeds } : b); }).catch(() => undefined); };
+    window.addEventListener("focus", refresh);
+    return () => { live = false; window.removeEventListener("focus", refresh); };
+  }, [enabled, base?.summary.total]);
   useEffect(() => {
     if (!enabled) return;
     let live = true;
@@ -287,7 +299,7 @@ export function useNsNetworkLive(tab: NsNetworkTab, query: string, filters: NsNe
       paging: { page, pages: Math.max(1, Math.ceil(matchedTotal / NS_NETWORK_PAGE)), from: list.length ? (page - 1) * NS_NETWORK_PAGE + 1 : 0, to: (page - 1) * NS_NETWORK_PAGE + list.length, matched: matchedTotal, mobileHasMore: Boolean(mobile?.cursor) },
       opportunities: base.follow.map((c) => { const p = point(c, links.get(c.id), hasPlan, language, t, basis); return { id: c.id, initial: initials(c.displayName), tone: toneOf(c.id), ...(c.avatar ? { avatar: c.avatar } : {}), name: c.displayName, tag: p.tag ?? POINT.promise[0], tagKind: p.tag ? p.kind : "todo", reason: c.nextActionPreview.trim() || p.memo }; }),
       inviteCode: invite,
-      analysis: analysis(summary, view, language, t, at),
+      analysis: analysis(summary, view, language, t, at, base.planNeeds),
       tiers: summary.tierGroupCounts ?? null,
       monthlyAddedBars: monthBars(summary.addedByMonth, nowMs),
     };

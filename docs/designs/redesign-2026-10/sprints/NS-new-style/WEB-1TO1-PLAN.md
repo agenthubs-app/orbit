@@ -274,6 +274,11 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 | G2 ⌘K 1–8 · iOrbit 二级 · 受信箱 二级 · 全局状态 · ホーム編集 | 全局（⌘K / 手机整页搜索）、/app/agent、/app/inbox、/app/home | `search` 等（G2 开工时补） | `orbit-ns/global/*` | `CommandPalette` 的搜索接口、iOrbit 会話接口、通知接口、home 布局接口 |
 - **缺 / 决定 / 门禁 / 走查**：各分区做完时在本节补。
 
+- **N5b（2026-12-02，N5 三项续接完成）**：① 等 `runs/N3/finished`（04:28:42）出现后，只改 `home/NsHomeScreen.tsx` 原提醒缩略图一处，复用 `nsCoverStyle(..., {withIcon:false})`；从既有 `/events/<id>` / `/app/events/<id>` 地址取并解码同一个活动 ID，已有封面与加载态保留。② 新增认证只读 `GET /api/agent/plans/active-needs`，仅选择当前 workspace + actor 的生效 v1/v2 计划已存 needs 的 ID / 标题 / 目标数 / 关联数，排除跳过项；不经计划详情 / 生成服务，不调 AI、不排队、不写库。网络页只在真实 0 人时读该投影，沿用账号隔离内存答案 / 新鲜期 / 写后失效及 focus 刷新；有计划按既有缺口顺序展示，没有生效计划仍照 G2h 不显示，分析锁保留；无计划 200 与读取失败 503 区分。③ discover 只增可选 `sameIndustryCount` 及宽容 schema / 快照：在既有分组排序完成后，一条 SQL 按当前用户与有效 canonical 报名者公开资料的 `primaryIndustryId` 相等去重 count，排除本人、取消 / 审核中 / 已删除资料及其他 workspace；缺本人行业为 null、已知 0 保留，界面无字段时不画行业行。每日候选与匹配 / 推荐逻辑未改；fresh 历史前两卡的唯一行业事实补 7 / 6，普通 fixture 保留。
+- **N5b 门禁 / 验证 / 交接**：相关空态 **8/8**（网络 / 活动电脑手机浅深）、首页指定电脑 **4/4**，最终逐视图 **12/12，raw 0.0005–0.0023，超阈 / 新增归因 0**；两套分别经 gate-lock 独立脚本、实际 `--workers 1`、`:3043`、`--no-cache`。首轮空态 7/8 退出 5，手机活动深色设计被挤成约 60px 窄列，27 条超阈带 / 三联图完整保留；未改代码，单张 `--style-diff` + 设计等待 10 秒复验退出 0、raw 0.0013，无缺块。样式匹配器的日期 small 父节点误配已对照三联图核实，未加豁免。定向单元 **8/8**（含独立本地 PostgreSQL 临时 schema 的隔离 / 计数验证）、活动路由回归 **12/12**、实际网络 hook **4/4**、首页渲染 **5/5**，定向 tsc **0 诊断**、契约快照一致，`:3043` 新路由未登录实际 **401**；通用测试按本批规则跳过。网络 hook / 首页渲染的 API、文案、外壳等边界为替身，未冒称真实业务端到端。GitNexus 刷新后服务 / 网络分析为 CRITICAL，网络 hook 仍有 partial / 乱码 UID，已警示并补源码调用核对；提交前完整 all 检查原始 JSON 另存，无 partial / truncated，不将并行工作区 CRITICAL 当成本批零风险。已把 N5 原 ledger 追加本节与 §9；只提交本批 18 路径（共用计划仅本批追加、快照仅本字段），提交前确认生产完成信号，未推送 / 部署 / 付费 AI / 生产写入 / 迁移，未启动 / 停止 / 重启 :3043，无新 fixture 键。**needs_from_shared**：App 负责人同步新增可选 discover 契约并按端验证；本批未改 App，不标跨端业务对齐，无需新表 / 列。证据 `/Users/li/orbit-sprint-evidence/new-style/settings/N5b/verified-summary.json`，提交号见同目录 `report.json`。
+
+- **N5（2026-12-02，部分完成）**：提交 b37ac70c3；只改 events/** 与默认封面 ns-cover.ts 共6文件。报名电脑/手机、会场电脑/手机、回顾电脑/手机、取消弹窗缩略图接入现成按活动ID固定的默认封面，小图用既有 withIcon:false，原封面保留。events-detail 选定视图最终逐视图 **16/16，raw 0.0002–0.0016，新增归因0**；首轮14/16退出5，电脑浅取消背景详情折叠差异、手机浅报名设计侧窄列异常的三联图/带表保留，仅两张 --style-diff + 双侧等待5000ms复验2/2退出0，未改代码/门禁规则/归因。定向单测3/3、无封面渲染9/9、六文件及依赖定向tsc0，通用未跑。GitNexus已刷新并做impact/完整all分析，FTS构建失败、TSX符号UNKNOWN已补源码调用核对；最终全工作区66文件17符号75流程CRITICAL、无partial/truncated，不把无本批符号映射当作无风险。**仍缺**：0人locked分析没有计划needs只读投影，plan detail GET可能触发schedulePlanHome；summary无needs，旧dashboard gap不是计划缺口。活动discover没有当前用户同行业人数，relevance.people不可替代；fresh mock历史两卡也缺7/6。API/契约/shared/mock和home提醒小图均超出本批边界，交共享方，详见 needs-from-shared.json。未改匹配/推荐算法、未调用付费AI/生产写入/迁移/推送/部署；:3043未停未重启，运行时all无需新fixture键。提交前已确认生产部署信号存在。Web本地提交如上，App/API/契约未改，未声称跨端业务对齐。证据：/Users/li/orbit-sprint-evidence/new-style/settings/N5/verified-summary.json。
+
 - **N4 历史交接补记（按 N4b 授权追加，后续接线以 N4b 记录为准）**：
 - N4：导出分类数量、逐范围完成状态与 SQL 预览后端、可选契约及快照完成；真实导出 / 面談组件已准备，导出和面談路由、共享响应 schema、live-ready 开关仍待共享接线。面談 opt-in GET 补来源 / 话题依据 / 本人日历冲突与空档；取消复用既有版本化命令，道歉仅内存草稿、不发送。既有 Google DELETE 使用 sendUpdates=all，可能由 Google 发日历更新通知；本批未新增或执行外部写。
 - 定向单测24/24、相关回归16/16；定向类型本批0错误、依赖29错误；18项对应契约只增无破坏。通用必跑测试按本批要求未跑。门禁最新逐视图28/28（gate-02的26张 + gate-03定向2张退出0），raw 0–0.0019，无新增归因；这只是fixture回归，不代表live布局/业务验收。首轮服务超时和次轮2项失败原始证据均保留。
@@ -524,6 +529,10 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 门禁：`scripts/visual/views/web-NS-avatar-picker.json` 2/2 PASS（整页模式 clip；电脑 raw 0.0085、手机 0.0135，名字一带归因 [data]，`attribution-NS-avatar-picker.json`；设计侧 design-remove `.up` = 第一期不做的上传行）；设计稿无深色，深色只截图留档。回归 web-NS-pilot 4/4、web-NS-home 10/10。证据 `~/orbit-sprint-evidence/new-style/avatar-picker/`。
 
 ## 9. 进度
+
+- 2026-12-02：N5b 三项续接完成：0 人计划 needs 只读投影、discover 同行业 count / fresh 历史 7/6、N3 完成后的首页默认封面一处；相关门禁最终逐视图 **12/12、raw 0.0005–0.0023、归因 0**，定向 8/8、路由 12/12、hook 4/4、渲染 5/5、tsc0、快照一致，通用未跑。N5 原 ledger 已补 §9 / §10；只提交本批路径，App 契约同步待共享，:3043 未停重启、未推送。证据 `/Users/li/orbit-sprint-evidence/new-style/settings/N5b/verified-summary.json`，详见 §10 N5b。
+
+- 2026-12-02：N5 部分完成，events内缩略默认封面提交 b37ac70c3；定向门禁16/16（最终raw0.0002–0.0016，首轮失败记录保留）、单测3/3、渲染9/9、定向tsc0、归因0，通用未跑；0人计划缺口与历史活动同行业人数仍待共享契约，home缩略越界交接；:3043未停重启，未推送。证据 /Users/li/orbit-sprint-evidence/new-style/settings/N5/verified-summary.json，详见§10 N5。
 
 - 2026-12-02：NSW4-G N4 后端与live组件准备完成，入口/schema/开关待共享；fixture门禁逐视图28/28、raw 0–0.0019、定向测试24+16通过；具体版本见N4 commit-receipt.json，不能标完整闭环。
 

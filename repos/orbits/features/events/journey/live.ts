@@ -68,6 +68,7 @@ import {
 } from "./live-mapping";
 import type { JourneyContact, JourneyEvent, JourneyLivePorts, MyEventStatus } from "./ports";
 import { PAST_DAYS } from "./discover-core";
+import { readDiscoverIndustryCounts } from "./discover-industry-counts";
 
 type Query = (sql: string, values?: readonly unknown[]) => Promise<{ rows: Array<Record<string, unknown>> }>;
 
@@ -298,6 +299,8 @@ export function createJourneyLivePorts(): JourneyLivePorts | null {
       }
       return null;
     },
+
+    discoverIndustryCounts: (actorId, eventIds) => readDiscoverIndustryCounts(query, workspaceId, actorId, eventIds),
 
     async publicAttendees(eventId) {
       const event = await publishedEvent(eventId).catch(warned("r27_journey_event_read_failed", null, { eventId }));

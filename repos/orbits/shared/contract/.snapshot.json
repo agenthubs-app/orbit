@@ -9980,6 +9980,11 @@
           "kind": "text",
           "type": "number | null"
         },
+        "sameIndustryCount": {
+          "optional": true,
+          "kind": "text",
+          "type": "number | null"
+        },
         "relevance": {
           "optional": true,
           "kind": "text",

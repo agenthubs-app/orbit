@@ -23,6 +23,7 @@ import { eventDiscoverQueryObject, type EventDiscoverParsedQuery } from "../../.
 import { buildAfter } from "./after-core";
 import type { createEventFeedbackService, createOrganizerFollowService, createPrepChecklistService, createVenueMemoService } from "./attendee-records";
 import { buildDiscover, eventArea, eventThemes, type DiscoverCandidate } from "./discover-core";
+import { withDiscoverIndustryCounts } from "./discover-industry-counts";
 import type { JourneyContact, JourneyEvent, JourneyLivePorts } from "./ports";
 import { attendeeAnswerInLanguage } from "./attendee-answer-language";
 import { buildPrep, meetingSlotsAfter, type JourneyLanguage, type PrepAttendee } from "./prep-core";
@@ -154,7 +155,15 @@ export function createJourneyService(deps: { ports: JourneyLivePorts; records: J
   }
 
   return {
-    discover: (actorId, query, language) => discoverRows(actorId, query, language),
+    async discover(actorId, query, language) {
+      const response = await discoverRows(actorId, query, language);
+      if (!actorId || !ports.discoverIndustryCounts) return response;
+      // Optional display facts never change rankings or break the existing discover read.
+      return withDiscoverIndustryCounts(response, actorId, ports.discoverIndustryCounts).catch(() => {
+        console.warn(JSON.stringify({ event: "discover_industry_counts_unavailable" }));
+        return response;
+      });
+    },
     async dailyCandidates(actorId, language) {
       return (await discoverRows(actorId, eventDiscoverQueryObject.parse({ sort: 'recommended' }), language, true)).planFit;
     },

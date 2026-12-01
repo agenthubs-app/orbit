@@ -139,7 +139,7 @@ function NsHomeView({ vm: input, closeGuide }: { vm: NsHomeVM | NsHomeFrameVM; c
           <div className="card hov io-card" data-ns-card="home-iorbit">
             <div className="ch"><b>{t({ ja: "iOrbit に聞く", zh: "问 iOrbit", en: "Ask iOrbit" })}</b><span className="sp" /><Link href="/app/agent">{t({ ja: "会話へ", zh: "去对话", en: "Open chat" })}<I n="right" /></Link></div>
             {nudge ? <div className="nudge">
-              {nudge.ctx ? <div className="ctx" {...go(nav(nudge.href))}><span className="th" style={nudge.ctx.cover ? { backgroundImage: `url('${nudge.ctx.cover}')` } : undefined} /><div className="m"><b>{nudge.ctx.title}</b><span>{t(nudge.ctx.sub)}</span></div><span /></div> : null}
+              {nudge.ctx ? <div className="ctx" {...go(nav(nudge.href))}><span className="th" style={nsCoverStyle(nudge.ctx.cover, decodeURIComponent(nudge.href.match(/^\/(?:app\/)?events\/([^/?#]+)/)?.[1] ?? nudge.key), { withIcon: false })} /><div className="m"><b>{nudge.ctx.title}</b><span>{t(nudge.ctx.sub)}</span></div><span /></div> : null}
               <h4 {...go(nav(nudge.href))}>{nudge.headline}</h4>
               {npRow}
               {nudgeFoot}

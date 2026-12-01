@@ -33,6 +33,7 @@ export const eventDiscoverRowObject = z.object({
   knownAttendees: z.array(z.string()).max(10).optional().catch(undefined),
   relevance: optionalRelevance,
   registrationCount: z.number().int().min(0).nullable().optional().catch(null),
+  sameIndustryCount: z.number().int().min(0).nullable().optional().catch(null),
   href: z.string().min(1),
   sample: z.literal(true).optional(),
 });

@@ -4,7 +4,7 @@
 // useHomeResource（按路径共享、SWR、写后刷新）——默认条件的 discover 路径与ホーム相同，两页共用一份缓存：
 //   /api/events/discover（条件随页面）· /api/events/mine?range=upcoming / past · /api/events/search（输入时）·
 //   /api/profile（准备清单）· /api/events/assessments/availability（URL で評価 是否可用）
-// 设计稿上有、接口没有的（あなたの業界の人、前回会った人 / 会った人、早割の締切、主催的「申込受付中」…）不显示，见 §10 P3「缺」。
+// 设计稿上有、接口没有的（前回会った人 / 会った人、早割の締切、主催的「申込受付中」…）不显示，见 §10 P3「缺」。行业人数只消费 discover 的只读计数。
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 
@@ -50,6 +50,7 @@ const ENDED: NsText = { ja: "終了", zh: "已结束", en: "Ended" };
 const GOING: NsText = { ja: "参加予定", zh: "将参加", en: "Going" };
 const ATTENDED: NsText = { ja: "参加しました", zh: "已参加", en: "Attended" };
 const KNOWN: NsText = { ja: "知り合い", zh: "认识的人", en: "You know" };
+const SAME_INDUSTRY: NsText = { ja: "あなたの業界の人", zh: "你所在行业的人", en: "People in your industry" };
 const TOPIC_NEAR: NsText = { ja: "テーマが近い", zh: "主题相近", en: "Related topic" };
 const UPCOMING_TITLE: NsText = { ja: "これから", zh: "即将开始", en: "Upcoming" };
 const PAST_TITLE: NsText = { ja: "開催済み", zh: "已结束", en: "Past" };
@@ -111,11 +112,12 @@ function facts(row: EventDiscoverRow): NsEventFact[] {
   return out.slice(0, 3);
 }
 
-function rowCard(row: EventDiscoverRow, mine: ReadonlyMap<string, MyEventItem>, attendedIds: ReadonlySet<string>, ended: boolean, lang: OrbitLanguage): NsEventCard {
+export function rowCard(row: EventDiscoverRow, mine: ReadonlyMap<string, MyEventItem>, attendedIds: ReadonlySet<string>, ended: boolean, lang: OrbitLanguage): NsEventCard {
   const p = tk(row.startsAt);
   const my = mine.get(row.eventId);
   const badge: NsEventCard["badge"] = ended ? { kind: "ended", text: ENDED } : my && GOING_STATUS.has(my.status) ? { kind: "going", text: GOING } : null;
   const f = ended ? (attendedIds.has(row.eventId) ? [{ icon: "check", label: ATTENDED, n: null }] : []) : facts(row);
+  if (row.sameIndustryCount != null) f.unshift({ icon: "users", label: SAME_INDUSTRY, n: row.sameIndustryCount });
   return {
     id: row.eventId, href: appHref(row.href), cover: row.coverUrl ?? null, month: p?.m ?? 0, day: p?.d ?? 0, title: row.title,
     when: nsWhen(row.startsAt, row.venue, lang), badge, facts: f, count: row.registrationCount ?? null, host: row.organizerName ?? null, past: ended,
