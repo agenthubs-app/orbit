@@ -101,13 +101,13 @@ export function NsModal({ size = "", title, sub, children, foot, onClose, busy =
 }
 
 /** 设计稿抽屉：.ovl.right > .drw（480；wide = .drw.w 560）。scope / bodyCls 同 NsModal。不传时 DOM 不变。 */
-export function NsDrawer({ title, sub, children, foot, onClose, busy = false, wide = false, scope = "ns-x-network", bodyCls }: { title: string; sub?: ReactNode; children: ReactNode; foot: ReactNode; onClose: () => void; busy?: boolean; wide?: boolean; scope?: string; bodyCls?: string }) {
+export function NsDrawer({ title, sub, headerStart, headerEnd, children, foot, onClose, busy = false, wide = false, scope = "ns-x-network", bodyCls }: { title: string; sub?: ReactNode; /** 设计稿头部：标题前的头像、标题后的状态。省略时不增加节点。 */ headerStart?: ReactNode; headerEnd?: ReactNode; children: ReactNode; foot: ReactNode; onClose: () => void; busy?: boolean; wide?: boolean; scope?: string; bodyCls?: string }) {
   const t = useNsText();
   useEscape(true, onClose, busy);
   return (
     <div className={`ovl right ${scope} ns-fixed`} onClick={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
       <div className={wide ? "drw w" : "drw"} role="dialog" aria-modal="true" aria-label={title}>
-        <div className="mh"><div className="t"><b>{title}</b>{sub ? <span>{sub}</span> : null}</div><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>
+        <div className="mh">{headerStart}<div className="t"><b>{title}</b>{sub ? <span>{sub}</span> : null}</div>{headerEnd}<span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>
         <div className={bodyCls ? `mb ${bodyCls}` : "mb"}>{children}</div>
         <div className="mf">{foot}</div>
       </div>
@@ -161,9 +161,10 @@ export function nsFullPage({ title, sub, body, btns, note, fit = false, onBack, 
 }
 
 /** Toast（设计稿 .tst；手机 .tst.mw-tst）：一句 + 可选「元に戻す」。 */
-export function NsToast({ msg, mobile, undo, undoLabel }: { msg: NsMsg; mobile: boolean; undo?: () => void; undoLabel?: string }) {
+export function NsToast({ msg, mobile, low = false, undo, undoLabel }: { msg: NsMsg; mobile: boolean; /** 手机无底栏的设计稿 .lo：bottom 24px。 */ low?: boolean; undo?: () => void; undoLabel?: string }) {
   const t = useNsText();
-  return <div className={`tst${mobile ? " mw-tst" : ""} ns-fixed`} role="status"><I n="check" /><span>{t(msg)}</span>{undo && undoLabel ? <span className="ta2" {...go(undo)}>{undoLabel}</span> : null}</div>;
+  // frame 的固定定位规则预留了底栏 90px；低位变体按 kit 的 .lo 数值显式覆盖。
+  return <div className={`tst${mobile ? ` mw-tst${low ? " lo" : ""}` : ""} ns-fixed`} style={mobile && low ? { bottom: 24 } : undefined} role="status"><I n="check" /><span>{t(msg)}</span>{undo && undoLabel ? <span className="ta2" {...go(undo)}>{undoLabel}</span> : null}</div>;
 }
 
 /** 设计稿 .tarea（一段字的框）→ 同类名 textarea，高度随内容（设计稿的框按字数撑高）。 */

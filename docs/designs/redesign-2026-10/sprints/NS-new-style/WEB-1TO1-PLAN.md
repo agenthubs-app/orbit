@@ -274,6 +274,8 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 | G2 ⌘K 1–8 · iOrbit 二级 · 受信箱 二级 · 全局状态 · ホーム編集 | 全局（⌘K / 手机整页搜索）、/app/agent、/app/inbox、/app/home | `search` 等（G2 开工时补） | `orbit-ns/global/*` | `CommandPalette` 的搜索接口、iOrbit 会話接口、通知接口、home 布局接口 |
 - **缺 / 决定 / 门禁 / 走查**：各分区做完时在本节补。
 
+- **H3x 共享浮层补齐（2026-12-01）**：按授权只补 `NsToast.low`（手机设计稿 `.mw-tst.lo`、bottom 24px）和 `NsDrawer.headerStart/headerEnd`，仅 H3 已公开匹配 / 参加者详情调用启用，现有默认 DOM 与样式保留；未改 CSS / kit / 比较规则。H3 剩余四张 **4/4**（matching 手机 #19 浅深 raw **0.0008 / 0.0008**；people 电脑 #24 浅深 **0 / 0**），复用 H3 原已过 44 张后视觉合计 **48/48**，不改变原业务契约缺项或 live-ready。network / task 浮层各抽样 **6/6**，本批逐视图 **16/16、raw 0–0.0177、未归因超阈 0**；network 编辑抽屉浅深第 9 带沿用既有用户授权的固定脚部归因，已看三联图，新增归因 **0**。每次均独立经 gate-lock、:3043、workers=1、--only；原始结果及逐视图来源见 `/Users/li/orbit-sprint-evidence/new-style/host/H3x/verified-summary.json`。首轮全局资料确认遮挡后使用私有浏览器本地确认标记；共享服务监听 PID 在运行中外部变化、登录等待 / 浏览器中断及手机深色设计样式未加载的失败记录均保留，只定向复验，未用归因掩盖。相关单元 **15/15**、四个改动根文件及依赖定向 tsc **0 诊断**；通用测试沿用协调者结果未重跑。额外旧 H3 路由测试 1 项与 H4 setup 已落地预期冲突，未改范围外测试。GitNexus 已跑 impact / 刷新 / detect-changes；共享符号仍 UNKNOWN、FTS 失败，NsHostMatching 曾报 CRITICAL，已补调用文本核对，不称零风险；原始完整变更分析及限制见证据。App / API / 共享契约与生产写入未改，未声称跨端业务联验。本会话未启动 / 停止 / 重启 :3043；按路径仅提交 H3x 改动、不夹带并行台账 / NsSheet 内容，提交号见同目录 `report.json`，未推送。
+
 - **M1 手机体验修复（2026-12-01）**：根 viewport 直接输出 `maximumScale: 1`，移除旧 iOS 动态补写脚本，不改字号。密码框 WebKit 检查：聚焦 / 粘贴前后为同一 input、无失焦、无实际 type 切换（React 重复写入相同 password），粘贴裁空白正常；未发现独立的重挂载 / 类型来回切换原因，真机键盘和系统长按菜单不由模拟测试证明。设计源 `kit/ns.css` 仅收窄浅深两条整卡 `:active`（自身为 a / button / role=button 且无可点子项）并新增可点行的 70ms 底色反馈；人脉、受信箱、Task、活动参与 / 人员、設定 / 定期任务，以及首页、iOrbit / 搜索 / 浮层与主催列表共用规则，行内按钮 / 开关不带动父行。浅色取 `--press` 阴影同款暖棕 rgba(60,40,20,.09)，深色 #121214，行不缩放不加阴影。同步产品 kit 后 `--check` 通过。
 - **M1 验证 / 交接**：只跑 viewport 单测 **1/1**、WebKit 结构按下检查 **18/18**、iPhone 13 模拟的 contacts / inbox / tasks / settings 浅深实页按下 **8/8** 与密码聚焦 / 粘贴 **1/1**；截图已逐项保存，卡片和兄弟行的背景 / 阴影 / 位置尺寸保持。活动发现页是单体可点卡片，保留原整卡反馈；列表结构由源码盘点覆盖。仅 `web-NS-pilot.json` 经 gate-lock、`:3043`、`--no-cache --workers 1` **4/4，raw 0.0001–0.0022，超阈 / 归因 0**。证据 `/Users/li/orbit-sprint-evidence/new-style/M1/`（`pilot-run-01/summary.json`、`mobile-check.json`、`password-check.json`、`press-contract.json`、`*-pressed.png`、`login-password-focused.png`）。通用测试 / 整套门禁未跑，无本批剩余实施项；App / API / 契约未改，不标跨端业务对齐。GitNexus impact 的 UNKNOWN 已补源码核对；全工作区 detect_changes 56 文件 / 62 符号 / 17 流程、CRITICAL，包含并行 App / host 改动，无 partial / truncated，不称本批零风险。仅提交 M1 文件及本段 / §9 追加，不推送；本代理未停 / 重启 :3043，验证期间观察到监听 PID 由 26698 变为 21244，服务恢复后完成验收。
 
@@ -479,6 +481,8 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 门禁：`scripts/visual/views/web-NS-avatar-picker.json` 2/2 PASS（整页模式 clip；电脑 raw 0.0085、手机 0.0135，名字一带归因 [data]，`attribution-NS-avatar-picker.json`；设计侧 design-remove `.up` = 第一期不做的上传行）；设计稿无深色，深色只截图留档。回归 web-NS-pilot 4/4、web-NS-home 10/10。证据 `~/orbit-sprint-evidence/new-style/avatar-picker/`。
 
 ## 9. 进度
+
+- 2026-12-01：H3x 共享 Toast 低位 / Drawer 头像状态头部补齐，H3 剩余 **4/4**（复用原 44 张后视觉 **48/48**）；network / task 各抽样 **6/6**，本批 **16/16、raw 0–0.0177**，新增归因 0（network 抽屉沿用两条既有第9带授权）。单元15/15、定向tsc0；通用不重跑，本会话未停重启 :3043、未推送。证据 `/Users/li/orbit-sprint-evidence/new-style/host/H3x/verified-summary.json`，详情见 §10 NSW4-G 共享浮层记录。
 
 - 2026-12-01：M1 手机输入 / 列表按下修复完成；pilot **4/4，raw 0.0001–0.0022，归因 0**；viewport **1/1**、WebKit 结构 **18/18**、实页按下 **8/8**、密码聚焦 / 粘贴 **1/1**，kit 同步一致。仅本批提交、不推送，本代理未停重启 :3043；证据 `/Users/li/orbit-sprint-evidence/new-style/M1/`，详见 §10。
 
