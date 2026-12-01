@@ -148,3 +148,13 @@ test("proposals: validated against the account, ONE list of intents, nothing wri
   assert.deepEqual(created.set.relatedContactIds, ["contact:c17"]);
   await assert.rejects(proposeTodo(turn, { ops: [{ action: "delete", ref: "todo:task:tb1" }] }), ToolArgumentError);
 });
+
+test("get_account: the quota period is read at the turn's clock, not the machine clock (RSI p1 harness fix)", async () => {
+  const { getAccount } = await import("../../features/agent-v1/tools/account");
+  const turn = turnOf(smallWorld(), "2026-11-15T01:00:00.000Z");
+  const seen: string[] = [];
+  turn.deps = { ...turn.deps, account: { account: async (_actor: string, now: string) => { seen.push(now); return { plan_tier: "free" }; }, cardScans: async () => null, inbox: async () => null, plans: async () => null, profile: async () => null } };
+  const result = await getAccount(turn);
+  assert.deepEqual(seen, ["2026-11-15T01:00:00.000Z"]);
+  assert.equal(result.plan_tier, "free");
+});

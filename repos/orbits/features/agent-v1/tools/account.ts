@@ -18,7 +18,8 @@ import { localWhen } from "./present";
 
 export interface ToolAccountAccess {
   profile(actorId: string, locale: string): Promise<Record<string, unknown> | null>;
-  account(actorId: string): Promise<Record<string, unknown>>;
+  /** `now`: the turn's clock (the quota period is the one containing it), never the machine clock. */
+  account(actorId: string, now: string): Promise<Record<string, unknown>>;
   inbox(actorId: string, input: { limit: number; locale: string }): Promise<{ items: Record<string, unknown>[]; unreadCount: number } | null>;
   plans(actorId: string): Promise<Record<string, unknown>[] | null>;
   cardScans(actorId: string): Promise<{ batches: Record<string, unknown>[]; waiting: number } | null>;
@@ -33,7 +34,7 @@ export function configuredAccountAccess(mode: FeatureMode): ToolAccountAccess {
     return createConfiguredTransactionalPostgresRuntime();
   };
   return {
-    async account(actorId) {
+    async account(actorId, now) {
       const runtime = await tx();
       const out: Record<string, unknown> = {};
       if (runtime) {
@@ -41,7 +42,7 @@ export function configuredAccountAccess(mode: FeatureMode): ToolAccountAccess {
         const row = (await runtime.client.query<{ tier: unknown }>("select payload->>'tier' as tier from orbit_records where workspace_id = $1 and collection_name = 'auth_users' and user_id = $2 and lifecycle_state <> 'deleted' limit 1", [runtime.workspaceId, actorId]).catch(() => ({ rows: [] as { tier: unknown }[] }))).rows[0];
         const tier = accountTierOf(row?.tier);
         const { readAccountUsage } = await import("../../ai-quota/usage-read");
-        const usage = await readAccountUsage(runtime.client, { actorId, now: new Date(), tier, workspaceId: runtime.workspaceId }).catch(() => null);
+        const usage = await readAccountUsage(runtime.client, { actorId, now: new Date(now), tier, workspaceId: runtime.workspaceId }).catch(() => null);
         out.plan_tier = tier;
         out.ai_usage_this_month = usage ? usage.items.map((item) => ({ feature: item.feature, limit: item.limit, period: item.period, resets_on: item.retryOn, unit: item.unit, used: item.used })) : "unavailable";
       }
@@ -122,7 +123,7 @@ export async function getMyProfile(turn: ToolTurn): Promise<Record<string, unkno
 }
 
 export async function getAccount(turn: ToolTurn): Promise<Record<string, unknown>> {
-  return compact(await access(turn).account(turn.input.actorId));
+  return compact(await access(turn).account(turn.input.actorId, turn.now));
 }
 
 export async function readInbox(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
