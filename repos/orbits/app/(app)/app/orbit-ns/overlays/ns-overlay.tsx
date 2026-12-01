@@ -154,8 +154,9 @@ export function NsTextArea({ value, onChange, cls = "", style, label, placeholde
 }
 
 /** 设计稿 sel(v)：.sel（文字 + ▾）；透明的原生 select 盖在上面接收选择。 */
-export function NsSelect({ text, value, onChange, label, children, disabled = false, placeholder = false }: { text: string; value: string; onChange: (v: string) => void; label: string; children: ReactNode; disabled?: boolean; placeholder?: boolean }) {
-  return <div className={`sel ns-sel${placeholder ? " ph" : ""}`}><select aria-label={label} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>{children}</select><span>{text}</span><I n="down" /></div>;
+/** cls：设计稿 .sel 上的附加类（如 設定 #20 时区的 `.w` = 260 宽）；不传时 DOM 不变。 */
+export function NsSelect({ text, value, onChange, label, children, disabled = false, placeholder = false, cls }: { text: string; value: string; onChange: (v: string) => void; label: string; children: ReactNode; disabled?: boolean; placeholder?: boolean; cls?: string }) {
+  return <div className={`sel ns-sel${cls ? ` ${cls}` : ""}${placeholder ? " ph" : ""}`}><select aria-label={label} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>{children}</select><span>{text}</span><I n="down" /></div>;
 }
 
 /** 复制到剪贴板（成功 true）。 */

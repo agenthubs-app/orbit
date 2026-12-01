@@ -50,3 +50,9 @@ html .ns-root input.ns-tagin { height: 28px; width: 120px; margin: 0; border: 0;
 /* 人を追加する（NSW4-C）：隐藏的文件选择框；名刺缩略里的真实照片（设计稿画示意卡，产品盖一张照片在上面，圆角随外框）。 */
 .ns-root .ns-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
 .ns-root .ns-ph-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+/* 12-01 抽屉（NsDrawer）在矮屏（1440×900 等）上：正文区自己滚动、标题与脚部（保存 / 取消）固定可按。
+   kit 的 .drw 是纵向 flex、.mb 已是 overflow:auto + flex:1，但 flex 子项默认 min-height:auto 不肯缩，内容一长就把 .mf 推出视口。
+   内容不超出时尺寸不变（与设计稿一致）。 */
+html .ns-root .m3 .ovl.ns-fixed > .drw { max-height: 100vh; max-height: 100dvh; }
+html .ns-root .m3 .ovl.ns-fixed > .drw > .mb { min-height: 0; }
+html .ns-root .m3 .ovl.ns-fixed > .drw > .mh, html .ns-root .m3 .ovl.ns-fixed > .drw > .mf { flex: none; }
