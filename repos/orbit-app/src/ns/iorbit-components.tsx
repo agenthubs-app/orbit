@@ -303,7 +303,8 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   unit: { color: c.ink2, fontSize: 12, fontWeight: "400", letterSpacing: 0 },
   heroD: { flexDirection: "row", alignItems: "center", height: 20 },
   pill: { height: 20, paddingHorizontal: 8, borderRadius: 999, justifyContent: "center", backgroundColor: dark ? c.accSoft : "rgba(68, 34, 17, 0.06)" },
-  pillText: { color: dark ? c.accInk : c.ink2, fontSize: 12, lineHeight: 20, fontWeight: "600" },
+  // .m3 .pill 带 font-feature-settings: "tnum"（ns.css），等宽数字的「1」比比例字宽。
+  pillText: { color: dark ? c.accInk : c.ink2, fontSize: 12, lineHeight: 20, fontWeight: "600", fontVariant: ["tabular-nums"] },
   meter: { flex: 1, height: 8, borderRadius: 4, overflow: "hidden", backgroundColor: dark ? "#2A2A2F" : c.well, marginBottom: 0 },
   meterFill: { height: 8, borderRadius: 4, backgroundColor: dark ? "#424C7F" : "#97A7EC" },
   hello: { gap: 4, paddingTop: 12, paddingHorizontal: 2, paddingBottom: 4 },

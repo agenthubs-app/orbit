@@ -56,3 +56,15 @@
 
 ## 7. 交付说明（Codex 做完输出）
 改动文件清单（新增 / 修改 / 删除）；每张画板 × 浅/深 的 raw 与超阈带、归因；接了哪些现有数据；数据缺口与真实页显示；需要改共用层的需求；测试结果；拿不准、需要用户决定的事；门禁截图目录。
+
+## 8. 停在哪（2026-12-01，用户定：先做 Web 部署，App 往后放）
+- **NSA-1 一级页全部完成**（未 push 的提交随 chat-agent 推送情况而定）：人脈 b9fee41de、ホーム e85b7848f、イベント 506355394、Task a84f084bb、外壳 G c4554d490 + c33b84dc8、头像第一期 61ba79953、人物ページ 1d24e0320、受信箱 / iOrbit 1d863e043、契约同步 57ec5bc42 + 115e52870、iOrbit 胶囊等宽数字（tnum）修复（本节同批提交；**门禁未复跑成功**：模拟器重启后开发包停在欢迎页、进不了 showcase，24 个视图都截到欢迎页。新会话第一件事：修好 open-path 后复跑 `ns-views/iorbit.json`，io-fresh 两张应比之前更贴设计稿）。
+- **还没做 / 下一步**（新会话接手时按顺序）：
+  1. NSA-2 二级页按本文件 §1 分组派给 Codex，Claude 复核提交；建议从 C 组 `tasks/[id]` 试点。
+  2. `/ai/[id]` 单个会话页：新视图 + 门禁已做（showcase/ns/iorbit 画板 7），只差切路由。
+  3. 仍走旧页的入口：`/inbox?deliveryId|participantName|organization|contactId`、`/inbox/notifications/[id]`、`/events?tab=going` / `?privateEvent=`、`/task?seg=calendar|plan|memo`、`?view=suggestions`。
+  4. 资料字段来源：引导保存带 `fieldSources`（card/ai）——等引导文件（OnboardingSteps / ProfileOnboardingScreen / profile-onboarding*.ts，别的会话未提交）落地后做；资料页来源显示与「言語と外観」（GET/PUT /api/account/appearance-preference）归 D 组。
+  5. 头像入口：引导「基本情報」与 マイページ 待那边文件提交后接。
+  6. 旧死代码清理：`TasksScreen.tsx`、`HomeScreen.tsx`、`HomeDashboardScreen.tsx`（无路由，只剩测试引用）；服务端 `/api/home/layout` 无人读（删接口需问用户）。
+  7. TestFlight 前：字体加载改 expo-font config plugin（需重编原生包）；打包 / 推送先问用户。
+- 交接便签（坑与每页细节）：`~/Library/Application Support/Claude/side-session-notes/local_d7022554-412d-4e18-8e44-9a1e8eee28c3/ns-app-pilot-2026-11-30.md`。
