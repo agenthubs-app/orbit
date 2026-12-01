@@ -1,0 +1,150 @@
+{
+  "defaults": {
+    "app-origin": "http://localhost:3043",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "attribution": "scripts/visual/attribution-NS-host-checkin.json",
+    "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/host/checkin/**",
+    "repos/orbits/shared/mock/ns-design/host-checkin.ts"
+  ],
+  "views": [
+    {
+      "id": "W-NS-H4-checkin-D26L",
+      "app": "/app/events/fx-vol5/operations/check-in?nsfx=before",
+      "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+      "board-index": 26,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-wait": 5000
+    },
+    {
+      "id": "W-NS-H4-checkin-D26D",
+      "app": "/app/events/fx-vol5/operations/check-in?nsfx=before",
+      "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+      "board-index": 26,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-wait": 5000,
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-H4-checkin-M26L",
+      "app": "/app/events/fx-vol5/operations/check-in?nsfx=before",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 128,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "design-wait": 5000
+    },
+    {
+      "id": "W-NS-H4-checkin-M26D",
+      "app": "/app/events/fx-vol5/operations/check-in?nsfx=before",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 129,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "design-wait": 5000
+    },
+    {
+      "id": "W-NS-H4-checkin-D27L",
+      "app": "/app/events/fx-vol5/operations/check-in?nsfx=day",
+      "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+      "board-index": 27,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-wait": 5000
+    },
+    {
+      "id": "W-NS-H4-checkin-D27D",
+      "app": "/app/events/fx-vol5/operations/check-in?nsfx=day",
+      "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+      "board-index": 27,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-wait": 5000,
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-H4-checkin-M27L",
+      "app": "/app/events/fx-vol5/operations/check-in?nsfx=day",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 130,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "design-wait": 5000
+    },
+    {
+      "id": "W-NS-H4-checkin-M27D",
+      "app": "/app/events/fx-vol5/operations/check-in?nsfx=day",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 131,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "design-wait": 5000
+    },
+    {
+      "id": "W-NS-H4-checkin-D28L",
+      "app": "/app/events/fx-vol5/operations/check-in?nsfx=offline",
+      "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+      "board-index": 28,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-wait": 5000
+    },
+    {
+      "id": "W-NS-H4-checkin-D28D",
+      "app": "/app/events/fx-vol5/operations/check-in?nsfx=offline",
+      "design": "new-style/ja-web-desktop_2026-11-29/host-new-style.html",
+      "board-index": 28,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-wait": 5000,
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-H4-checkin-M28L",
+      "app": "/app/events/fx-vol5/operations/check-in?nsfx=offline",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 132,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "design-wait": 5000
+    },
+    {
+      "id": "W-NS-H4-checkin-M28D",
+      "app": "/app/events/fx-vol5/operations/check-in?nsfx=offline",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 133,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "design-wait": 5000
+    }
+  ]
+}

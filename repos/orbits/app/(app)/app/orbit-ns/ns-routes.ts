@@ -91,6 +91,8 @@ export const NS_PAGES = {
   settingsTaskCreate: /^\/app\/settings\/tasks\/new\/?$/u,
   settingsNotificationPrefs: /^\/app\/settings\/notifications\/?$/u,
   settingsMeeting: /^\/app\/settings\/meeting\/[^/]+\/?$/u,
+  // H4 registration settings remains fixture-only until the live flow is approved.
+  hostSetup: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
 } as const;
 export type NsPageKey = keyof typeof NS_PAGES;
 
@@ -136,6 +138,8 @@ const NS_OLD_WHEN: Partial<Record<NsPageKey, (search: URLSearchParams) => boolea
   taskCalendarAdd: (search) => search.get("tab") !== "calendar" || search.get("new") !== "1" || search.has("contactId"),
   taskMemoEdit: (search) => search.get("tab") !== "memo" || !(search.get("new") === "1" || (search.get("edit") === "1" && Boolean(search.get("memo")))),
   settingsTasks: (search) => !["used", "empty", "create"].includes(search.get("nsfx") ?? ""),
+  hostSetup: (search) => search.get("tab") !== "setup" || search.has("drawer") || search.has("legacy"),
+  hostCheckin: (search) => search.has("legacy"),
 };
 
 /** 页面（page.tsx）用：这个地址的查询参数是否仍要旧页面。 */
