@@ -131,7 +131,7 @@ export interface NsComposer {
   pickerMobile?: ReactNode;
   chips?: ReactNode;
   chipsMobile?: ReactNode;
-  unavailable?: { retry(): void };
+  unavailable?: { busy?: boolean; retry(): void };
 }
 
 function ComposerInput({ c, placeholder }: { c: NsComposer; placeholder: string }) {
@@ -546,7 +546,7 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
       {act.context.error ? <span className="ns-bad" role="alert">{t(act.context.error)}</span> : null}
     </div>
   ) : null;
-  const limitBanner = (mobile: boolean) => c.unavailable ? <div className={mobile ? "bnr" : "bnr gl-mute"} style={mobile ? undefined : { marginBottom: 8 }} role="alert"><IOrbitSecondaryIcon name="alert" /><div className={mobile ? "t2" : "gl-t2"}><b>{t(IO2.degradedTitle)}</b><span>{t(IO2.degradedNote)}</span></div><span className="btn3 xs" {...go(c.unavailable.retry)}>{t(IO_TX.retry)}</span></div> : c.atLimit ? <div className={mobile ? "bnr" : "bnr warn"} style={mobile ? undefined : { marginBottom: 8 }}><IOrbitSecondaryIcon name="alert" /><span>{t(IO2.limitNote)}</span></div> : null;
+  const limitBanner = (mobile: boolean) => c.unavailable ? <div className={mobile ? "bnr" : "bnr gl-mute"} style={mobile ? undefined : { marginBottom: 8 }} role="alert"><IOrbitSecondaryIcon name="alert" /><div className={mobile ? "t2" : "gl-t2"}><b>{t(IO2.degradedTitle)}</b><span>{t(IO2.degradedNote)}</span></div><span className="btn3 xs" {...go(c.unavailable.retry, c.unavailable.busy)}>{t(IO_TX.retry)}</span></div> : c.atLimit ? <div className={mobile ? "bnr" : "bnr warn"} style={mobile ? undefined : { marginBottom: 8 }}><IOrbitSecondaryIcon name="alert" /><span>{t(IO2.limitNote)}</span></div> : null;
   const composerD = (ph: NsText) => <>{limitBanner(false)}{c.chips}<Composer c={c} t={t} placeholder={c.atLimit || c.unavailable ? IO_TX.placeholder : ph} /><div className="note2"><I n="lock" />{t(IO_TX.privacy)}</div>{context}</>;
   const usage = vm.usage;
   const fresh = vm.noConversations && !vm.inChat;

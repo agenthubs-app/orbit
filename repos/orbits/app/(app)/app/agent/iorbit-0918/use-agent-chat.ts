@@ -25,7 +25,7 @@ import type {
   AiPageContextContract,
 } from "../../../../../shared/contract/ai-sessions";
 import { reliableAiSendReceiptSchema } from "../../../../../shared/api-schema/ai-sessions";
-import { sendAgentV1 } from "../../orbit-2026/iorbit/action-preview-client";
+import { agentSendFailureKind, sendAgentV1, type AgentSendFailureKind, type AgentV1SendInput } from "../../orbit-2026/iorbit/action-preview-client";
 import type {
   OrbitAgentHistoryView,
   OrbitAgentViewModel,
@@ -92,6 +92,7 @@ export interface AgentEarlierMessages {
 }
 type EarlierState = { cursor: string | null; hasMore: boolean; loadedPages: number; status: AgentEarlierMessages["status"] };
 const NO_EARLIER: EarlierState = { cursor: null, hasMore: false, loadedPages: 0, status: "idle" };
+type AgentChatMessage = AgentMessage & { failureKind?: AgentSendFailureKind };
 
 export function useAgentChat({ history, suggests, agentV1 = false }: { history: AgentChatHistoryStore; suggests: OrbitAgentViewModel["suggests"]; /** AG07: ORBIT_AGENT_V1_MODE=on — send protocol 3, show the result documents. */ agentV1?: boolean }) {
   const {
@@ -105,7 +106,10 @@ export function useAgentChat({ history, suggests, agentV1 = false }: { history: 
   // dashboard ⇄ 对话页：有消息（或点了「新对话」）即进入对话页，返回键回 dashboard。
   const [chatOpen, setChatOpen] = useState(false);
   const [agentPrefill, setAgentPrefill] = useState<OrbitAgentPrefill | null>(null);
-  const [messages, setMessages] = useState<AgentMessage[]>([]);
+  const [messages, setMessages] = useState<AgentChatMessage[]>([]);
+  const failedV1Sends = useRef(new WeakMap<AgentMessage, AgentV1SendInput>());
+  const retryingV1Sends = useRef(new WeakSet<AgentV1SendInput>());
+  const [retryingSend, setRetryingSend] = useState<AgentMessage | null>(null);
   const taskSuggestions = useAgentTaskSuggestions((original, next) => {
     // Object identity confines a delayed response to its original message.
     // Switching sessions or starting a new chat must not patch the new thread.
@@ -336,7 +340,10 @@ export function useAgentChat({ history, suggests, agentV1 = false }: { history: 
   // (it arrives on the session channel). The composer stays open: a message sent while another runs waits its turn
   // ("已收到，等前一条处理完"). The server writes the session's messages; this page does not persist them.
   // AG11: the @ references picked in the composer go with the message (protocol 3 only), each with its marker's place.
-  const askV1 = useCallback(async (query: string, originOverride?: AiSessionOriginInputContract, pageContext?: AiPageContextContract, references: readonly AiSessionReferenceContract[] = []) => {
+  const askV1 = useCallback(async (query: string, originOverride?: AiSessionOriginInputContract, pageContext?: AiPageContextContract, references: readonly AiSessionReferenceContract[] = [], retryAssistantIndex?: number) => {
+    const failedMessage = typeof retryAssistantIndex === "number" ? messagesRef.current[retryAssistantIndex] : undefined;
+    const retryInput = failedMessage ? failedV1Sends.current.get(failedMessage) : undefined;
+    if (retryInput && retryingV1Sends.current.has(retryInput)) return;
     const sessionId = activeSessionIdRef.current ?? createAgentSessionId();
     const clientMessageId = `message:${globalThis.crypto?.randomUUID?.() ?? createAgentSessionId()}`;
     const started = messagesRef.current.some((message) => message.role === "user");
@@ -344,9 +351,9 @@ export function useAgentChat({ history, suggests, agentV1 = false }: { history: 
     activeSessionIdRef.current = sessionId;
     setActiveSessionId(sessionId);
     const marks = references.flatMap((reference) => (typeof reference.start === "number" && typeof reference.end === "number" ? [{ end: reference.end, start: reference.start }] : []));
-    setMessages((current) => [...current, { id: clientMessageId, role: "user", text: query, ...(marks.length ? { marks } : {}) }]);
+    if (!retryInput) setMessages((current) => [...current, { id: clientMessageId, role: "user", text: query, ...(marks.length ? { marks } : {}) }]);
     const language = languageRef.current === "ja" || languageRef.current === "zh" ? languageRef.current : "en";
-    const receipt = await sendAgentV1({
+    const input: AgentV1SendInput = retryInput ?? {
       clientMessageId,
       locale: language,
       message: query,
@@ -354,13 +361,19 @@ export function useAgentChat({ history, suggests, agentV1 = false }: { history: 
       sessionId,
       ...(started ? {} : { origin: originOverride ?? { entryClient: "web", entryPointId: "ai.new_chat", initialGroupId: initialGroupIdRef.current, kind: "manual", template: null } }),
       ...(pageContext ? { pageContext } : {}),
-    }).catch(() => null);
+    };
+    if (retryInput && failedMessage) { retryingV1Sends.current.add(retryInput); setRetryingSend(failedMessage); }
+    const { receipt, failureKind } = await sendAgentV1(input, undefined, { includeFailure: true }).finally(() => {
+      if (retryInput) { retryingV1Sends.current.delete(retryInput); setRetryingSend((current) => current === failedMessage ? null : current); }
+    });
     if (activeSessionIdRef.current !== sessionId) return;
+    const reply: AgentChatMessage = receipt
+      ? { id: `assistant:${receipt.requestId}`, items: [], kind: "people", panelTitle: "", role: "assistant", text: "", v1RequestId: receipt.requestId }
+      : { failureKind, items: [], kind: "people", panelTitle: "", retryRequest: query, role: "assistant", text: { en: "The agent could not complete this reply. Please try again.", ja: "iOrbit は今回の返信を完了できませんでした。少し待ってからもう一度お試しください。", zh: "iOrbit 暂时无法完成这次回复，请稍后再试。" }[language] };
+    if (!receipt) failedV1Sends.current.set(reply, input);
     setMessages((current) => [
-      ...current,
-      receipt
-        ? { id: `assistant:${receipt.requestId}`, items: [], kind: "people", panelTitle: "", role: "assistant", text: "", v1RequestId: receipt.requestId }
-        : { items: [], kind: "people", panelTitle: "", retryRequest: query, role: "assistant", text: { en: "The agent could not complete this reply. Please try again.", ja: "iOrbit は今回の返信を完了できませんでした。少し待ってからもう一度お試しください。", zh: "iOrbit 暂时无法完成这次回复，请稍后再试。" }[language] },
+      ...current.filter((message) => !retryInput || message !== failedMessage),
+      reply,
     ]);
   }, []);
 
@@ -373,7 +386,7 @@ export function useAgentChat({ history, suggests, agentV1 = false }: { history: 
     pageContext?: AiPageContextContract,
     references?: readonly AiSessionReferenceContract[],
   ) => {
-    if (agentV1) return askV1(query, originOverride, pageContext, references);
+    if (agentV1) return askV1(query, originOverride, pageContext, references, retryAssistantIndex);
     // A second click can arrive before React paints `thinking`. Keep the
     // reliable request and its billable execution single-flight per screen.
     if (requestInFlightRef.current) return;
@@ -462,11 +475,15 @@ export function useAgentChat({ history, suggests, agentV1 = false }: { history: 
     setThinking(true);
     // 等待回复期间保留现有侧边栏；新回复带结果时才替换。
 
+    let transportFailure: AgentSendFailureKind = "other";
     try {
       const response = await fetchAgentConversation(
         JSON.stringify({ history, ...reliableRequest }),
         requestController.signal,
-      );
+      ).catch((error: unknown) => {
+        transportFailure = agentSendFailureKind(undefined, error);
+        throw error;
+      });
       if (requestRun !== requestRunRef.current) return;
       const payload = (await response.json().catch(() => null)) as {
         data?: {
@@ -535,6 +552,7 @@ export function useAgentChat({ history, suggests, agentV1 = false }: { history: 
             retryRequest: query,
             role: "assistant",
             text: errorText,
+            failureKind: agentSendFailureKind(response.status),
           },
         ]);
         return;
@@ -667,6 +685,7 @@ export function useAgentChat({ history, suggests, agentV1 = false }: { history: 
             retryRequest: query,
           role: "assistant",
           text: requestFailureText,
+          failureKind: transportFailure,
         },
       ]);
     } finally {
@@ -885,6 +904,7 @@ export function useAgentChat({ history, suggests, agentV1 = false }: { history: 
     panel,
     pickHistory,
     restoreSession,
+    retryingSend: retryingSend !== null && messages.at(-1) === retryingSend,
     setActiveQ,
     setActiveSessionId,
     setAgentPrefill,

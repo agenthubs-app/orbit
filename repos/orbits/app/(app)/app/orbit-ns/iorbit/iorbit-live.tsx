@@ -349,11 +349,14 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
   const referencePicker = (mobile: boolean) => agentV1 && refs.picker ? <NsReferencePicker key={refs.picker.mode} composer={refs} language={refLanguage} keysRef={pickerKeys} onPicked={placeCaret} mobile={mobile} /> : null;
   const referenceChips = (mobile: boolean) => agentV1 && refs.bindings.length ? refs.bindings.some(binding => binding.gone) ? <Orbit2026Scope language={lang} className={`${refStyles.scope} ns-refs-chips`}><ReferenceChips composer={refs} language={refLanguage} t={oldT} onRemoved={() => inputRef.current?.focus()} /></Orbit2026Scope> : <NsReferenceChips bindings={refs.bindings} language={refLanguage} mobile={mobile} remove={binding => { refs.remove(binding); inputRef.current?.focus(); }} /> : null;
   const usage = useChatUsage(chat.thinking ? "busy" : `${chat.messages.length}`);
+  const lastMessage = chat.messages.at(-1);
+  const unavailable = lastMessage?.role === "assistant" && lastMessage.retryRequest && lastMessage.failureKind && lastMessage.failureKind !== "other";
   const composer: NsComposer = {
     atLimit: usage?.left === 0,
     chips: referenceChips(false),
     chipsMobile: referenceChips(true),
-    disabled: chat.thinking || usage?.left === 0 || (contextEnabled && !pageContext),
+    disabled: Boolean(unavailable) || chat.thinking || usage?.left === 0 || (contextEnabled && !pageContext),
+    ...(unavailable ? { unavailable: { busy: chat.retryingSend || chat.thinking, retry: () => { if (!chat.thinking && !chat.retryingSend) void chat.ask(lastMessage.retryRequest!, chat.messages.length - 1); } } } : {}),
     inputRef,
     mic: { listening: dictation.listening, supported: dictation.supported, toggle: dictation.toggle },
     onKeyDown: (e) => {

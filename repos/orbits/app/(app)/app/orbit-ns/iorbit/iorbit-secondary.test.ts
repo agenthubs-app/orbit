@@ -34,7 +34,7 @@ const mocks: Record<string, unknown> = {
 const mod = { exports: {} as any };
 new Function("require", "module", "exports", code)((id: string) => id.endsWith(".css") ? {} : mocks[id] ?? require(id), mod, mod.exports);
 
-async function mount(board: number) {
+async function mount(board: number, unavailable?: { busy?: boolean; retry(): void }) {
   const previous = globalThis.window;
   const target = new EventTarget() as any;
   target.matchMedia = () => ({ matches: true });
@@ -44,11 +44,31 @@ async function mount(board: number) {
   const vm = nsIOrbitSecondaryFixture(board);
   const calls: unknown[][] = [];
   const action = (name: string) => (...args: unknown[]) => calls.push([name, ...args]);
-  const actions = { initialRowId: "n1-cfo", initialRowOverlay: vm.fixtureOverlay, composer: { value: "", set() {}, send() {}, disabled: false, inputRef: { current: null } }, search: "", setSearch() {}, newChat() {}, suggest() {}, context: null, mobileList: true, setMobileList: action("setMobileList"), menu: { pinned: () => false, inGroup: () => false, groups: [], rename: action("rename"), togglePin: action("pin"), copyLink: action("copy"), remove: action("delete"), moveTo: action("move") } };
+  const actions = { initialRowId: "n1-cfo", initialRowOverlay: vm.fixtureOverlay, composer: { value: "", set() {}, send() {}, disabled: Boolean(unavailable), unavailable, inputRef: { current: null } }, search: "", setSearch() {}, newChat() {}, suggest() {}, context: null, mobileList: board !== 21, setMobileList: action("setMobileList"), menu: { pinned: () => false, inGroup: () => false, groups: [], rename: action("rename"), togglePin: action("pin"), copyLink: action("copy"), remove: action("delete"), moveTo: action("move") } };
   let root!: ReturnType<typeof create>;
   await act(async () => { root = create(React.createElement(mod.exports.NsIOrbitView, { vm, act: actions, autoMore: false })); });
   return { root, calls, vm, async close() { await act(async () => root.unmount()); globalThis.window = previous; } };
 }
+
+test("#21 renders the same unavailable banner on desktop and mobile, retries and disables busy retries", async () => {
+  let retries = 0;
+  for (const busy of [false, true]) {
+    const page = await mount(21, { busy, retry: () => { retries += 1; } });
+    try {
+      const banners = page.root.root.findAll(n => n.type === "div" && n.props.role === "alert");
+      assert.equal(banners.length, 2);
+      for (const banner of banners) {
+        assert.equal(banner.findByType("b").children.join(""), IO2.degradedTitle.ja);
+        const retry = banner.find(n => n.type === "span" && n.props.className === "btn3 xs");
+        assert.equal(Boolean(retry.props["aria-disabled"]), busy);
+        if (!busy) await act(async () => retry.props.onClick());
+        else assert.equal(retry.props.onClick, undefined);
+      }
+      assert.ok(page.root.root.findAllByType("textarea").every(n => n.props.disabled));
+    } finally { await page.close(); }
+  }
+  assert.equal(retries, 2);
+});
 
 test("conversation menu delegates pin to the existing owner and closes", async () => {
   const page = await mount(9);
