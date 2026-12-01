@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 
-import type { AccountContactsFormat, AccountExportCreateInput, AccountExportMode, AccountExportScope } from "../../../shared/contract/account";
+import type { AccountContactsFormat, AccountExportCreateInput, AccountExportMode, AccountExportScope, AccountExportScopeProgress } from "../../../shared/contract/account";
 import type { TransactionalPostgresClient, TransactionalSqlExecutor } from "../../../shared/storage/transactional-postgres";
 
 const EXPORTS = "account_exports";
@@ -22,6 +22,8 @@ export interface AccountExportRecord {
   version: number;
   completedItems: number;
   totalItems: number;
+  categoryCounts?: Partial<Record<AccountExportScope, number>>;
+  scopeProgress?: AccountExportScopeProgress[];
   readyAt?: string;
   expiresAt?: string;
   fileKey?: string;
@@ -36,6 +38,11 @@ export interface AccountExportRecord {
 
 type Created = { kind: "accepted" | "existing"; export: AccountExportRecord } | { kind: "active" | "quota" };
 type Row = { payload: AccountExportRecord | string };
+
+// This is also the archive's fixed all-json order. Request order is retained for selected exports.
+function exportScopes(record: Pick<AccountExportRecord, "mode" | "scope"> | AccountExportCreateInput): AccountExportScope[] {
+  return record.mode === "all-json" ? ["contacts", "notes", "plans", "tasks", "events"] : [...record.scope];
+}
 
 function digest(value: string): string {
   return createHash("sha256").update(value).digest("hex");
@@ -92,6 +99,7 @@ export function createAccountExportRecordStore(input: { db: TransactionalPostgre
         const record: AccountExportRecord = {
           id, actorId, scope: [...request.scope], mode: request.mode ?? "selected", contactsFormat: request.contactsFormat ?? "csv",
           status: "queued", requestedAt, requestedDay, quotaCharged: true, version: 0, completedItems: 0, totalItems: request.mode === "all-json" ? 5 : request.scope.length,
+          categoryCounts: {}, scopeProgress: exportScopes(request).map(scope => ({ scope, status: "queued" })),
         };
         await sql.query(`insert into orbit_records (workspace_id,collection_name,record_id,user_id,source_type,source_id,payload,created_at,updated_at)
           values ($1,$2,$3,$4,'account-rights',$3,$5::jsonb,$6,$6)`, [workspaceId, EXPORTS, id, actorId, JSON.stringify(record), requestedAt]);
@@ -121,18 +129,27 @@ export function createAccountExportRecordStore(input: { db: TransactionalPostgre
         const record = fromRow(row);
         const leaseToken = randomUUID();
         const next: AccountExportRecord = { ...record, status: "running", completedItems: 0,
+          categoryCounts: {}, scopeProgress: exportScopes(record).map((scope, index) => ({ scope, status: index === 0 ? "running" : "queued" })),
           leaseToken, leaseUntil: new Date(now().getTime() + LEASE_MILLIS).toISOString(),
           attempts: (record.attempts ?? 0) + 1, version: record.version + 1 };
         if (!await replaceCurrent(sql, workspaceId, row.user_id, next, record.version)) throw new Error("EXPORT_CLAIM_CONFLICT");
         return { record: next, leaseToken };
       }, { isolation: "read committed" });
     },
-    async markProgress(actorId: string, id: string, leaseToken: string, completedItems: number): Promise<boolean> {
+    async markProgress(actorId: string, id: string, leaseToken: string, completedItems: number, completedScope?: { scope: AccountExportScope; count: number }): Promise<boolean> {
       return db.transaction(async sql => {
         const record = await readOne(sql, workspaceId, actorId, id, true);
         if (!record || record.status !== "running" || record.leaseToken !== leaseToken || !record.leaseUntil || record.leaseUntil <= now().toISOString()) return false;
         if (!Number.isInteger(completedItems) || completedItems < record.completedItems || completedItems > record.totalItems) return false;
+        const scopes = exportScopes(record);
+        if (completedScope && (scopes[completedItems - 1] !== completedScope.scope || completedItems !== record.completedItems + 1 || !Number.isSafeInteger(completedScope.count) || completedScope.count < 0)) return false;
+        const categoryCounts = { ...record.categoryCounts, ...(completedScope ? { [completedScope.scope]: completedScope.count } : {}) };
+        const scopeProgress = scopes.map((scope, index): AccountExportScopeProgress => ({ scope,
+          status: index < completedItems ? "complete" : index === completedItems ? "running" : "queued",
+          ...(categoryCounts[scope] !== undefined ? { count: categoryCounts[scope] } : {}),
+        }));
         return replaceCurrent(sql, workspaceId, actorId, { ...record, completedItems,
+          categoryCounts, scopeProgress,
           leaseUntil: new Date(now().getTime() + LEASE_MILLIS).toISOString(), version: record.version + 1 }, record.version);
       }, { isolation: "read committed" });
     },
@@ -143,6 +160,7 @@ export function createAccountExportRecordStore(input: { db: TransactionalPostgre
         const readyAt = now().toISOString();
         const changed = await replaceCurrent(sql, workspaceId, actorId, {
           ...record, ...file, status: "ready", completedItems: record.totalItems, readyAt, leaseToken: undefined, leaseUntil: undefined,
+          scopeProgress: record.scopeProgress?.map(item => ({ ...item, status: "complete" })),
           expiresAt: new Date(Date.parse(readyAt) + SEVEN_DAYS).toISOString(), version: record.version + 1,
         }, record.version);
         if (!changed) return false;
@@ -159,6 +177,7 @@ export function createAccountExportRecordStore(input: { db: TransactionalPostgre
         if (!record || record.status !== "running" || record.leaseToken !== leaseToken || !record.leaseUntil || record.leaseUntil <= now().toISOString()) return false;
         return replaceCurrent(sql, workspaceId, actorId, {
           ...record, status: "failed", failureKind, quotaCharged: failureKind !== "system", leaseToken: undefined, leaseUntil: undefined, version: record.version + 1,
+          scopeProgress: record.scopeProgress?.map(item => item.status === "running" ? { ...item, status: "failed" } : item),
         }, record.version);
       }, { isolation: "read committed" });
     },

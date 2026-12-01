@@ -26,14 +26,19 @@ export async function runAccountExportOnce(input: {
   if (!claim) return { kind: "idle" };
   const { record, leaseToken } = claim;
   const { actorId, id } = record;
+  let completedScope: { scope: AccountExportScope; count: number } | undefined;
   try {
     const archive = await buildAccountExportArchive({
       scope: record.scope, mode: record.mode, contactsFormat: record.contactsFormat,
       generatedAt: record.requestedAt, maxBytes: input.maxBytes,
-      read: scope => input.read(actorId, scope),
+      read: async scope => {
+        const rows = await input.read(actorId, scope);
+        completedScope = rows === null ? undefined : { scope, count: rows.length };
+        return rows;
+      },
       readImages: input.readImages ? () => input.readImages!(actorId) : undefined,
       onProgress: async completed => {
-        if (!await input.records.markProgress(actorId, id, leaseToken, completed)) throw new LostLease();
+        if (!await input.records.markProgress(actorId, id, leaseToken, completed, completedScope)) throw new LostLease();
       },
     });
     const key = await input.storage.put(actorId, id, archive);

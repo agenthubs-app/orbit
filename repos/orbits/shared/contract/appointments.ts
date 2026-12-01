@@ -1,3 +1,4 @@
+// Owner: Web appointments (N4). Consumers: Web settings / App (sync deferred).
 export type MeetingDetailsActorRole = "you" | "other";
 
 export type MeetingDetailsMedium =
@@ -34,6 +35,30 @@ export interface MeetingDetailsContract {
   updatedAt: string;
   version: number;
   visibility: "participants" | "private";
+  /** Factual provenance; absent in older responses. No generated recommendation is implied. */
+  source?: { kind: "event" | "contact"; eventId: string | null; referenceId: string };
+  talkingPoints?: readonly {
+    text: string;
+    basis: { kind: "proposal_note"; revision: number; recordedAt: string };
+  }[];
+  /** Only the current actor's schedule is read. Unknown coverage never means free. */
+  scheduleContext?: MeetingScheduleContextContract;
+}
+
+export interface MeetingScheduleContextContract {
+  /** This enrichment is private to the requesting actor, unlike the shared appointment. */
+  visibility: "private";
+  from: string;
+  to: string;
+  timezone: string;
+  coverage: "complete" | "partial" | "unavailable";
+  external: "connected" | "not_connected" | "needs_reconnect" | "unavailable" | "off";
+  /** Design day-focus window, emitted only when calendar coverage includes it completely. */
+  dayWindow?: { from: string; to: string };
+  items?: readonly { source: "orbit" | "google_calendar"; title: string; startsAt: string; endsAt: string }[];
+  conflicts: readonly { source: "orbit" | "google_calendar"; startsAt: string; endsAt: string; overlapMinutes: number }[];
+  /** Maximal free intervals, without ranking or the counterparty's private calendar. */
+  free: readonly { startsAt: string; endsAt: string }[];
 }
 
 export interface MeetingDetailsMutationContract extends MeetingDetailsContract {

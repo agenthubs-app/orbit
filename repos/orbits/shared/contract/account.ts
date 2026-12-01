@@ -13,12 +13,29 @@ export interface AccountExportContract {
   contactsFormat?: AccountContactsFormat;
   completedItems?: number;
   totalItems?: number;
+  /** Counts of rows actually included; old jobs omit these fields. */
+  categoryCounts?: Partial<Record<AccountExportScope, number>>;
+  scopeProgress?: readonly AccountExportScopeProgress[];
   readyAt?: string;
   fileName?: string;
   fileSizeBytes?: number;
   /** Generated when read. This URL expires in five minutes; the file lasts seven days after ready. */
   downloadUrl?: string;
   expiresAt?: string;
+}
+
+/** N4 — owner Web account-rights; consumers Web settings / App (sync pending). */
+export interface AccountExportScopeProgress {
+  scope: AccountExportScope;
+  status: "queued" | "running" | "complete" | "failed";
+  count?: number;
+}
+
+/** Read-only preview, using the archive's ownership predicates. */
+export interface AccountExportSummaryContract {
+  categoryCounts: Record<AccountExportScope, number>;
+  planBreakdown: { goals: number; logs: number };
+  asOf: string;
 }
 
 /** POST /api/account/exports. */

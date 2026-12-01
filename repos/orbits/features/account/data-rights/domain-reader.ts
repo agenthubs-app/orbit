@@ -1,4 +1,4 @@
-import type { AccountExportScope } from "../../../shared/contract/account";
+import type { AccountExportScope, AccountExportSummaryContract } from "../../../shared/contract/account";
 import type { TransactionalSqlExecutor } from "../../../shared/storage/transactional-postgres";
 
 const MAX_ROWS_PER_DOMAIN = 10_000;
@@ -60,6 +60,30 @@ const PLANS_QUERY = `select item from (
     'createdAt',to_char(created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')) as item
     from plan_log where workspace_id=$1 and actor_id=$2
 ) domain order by rank,id limit 10001`;
+
+/** Count in SQL: preview never fetches/export all personal payloads into memory. */
+export function createAccountExportCategoryCountReader(input: { db: TransactionalSqlExecutor; workspaceId: string; now?: () => Date }) {
+  return async (actorId: string): Promise<AccountExportSummaryContract> => {
+    if (!input.workspaceId.trim() || !actorId.trim()) throw new Error("Export actor required");
+    const unbounded = (query: string) => query.replace(/ limit 10001\s*$/u, "");
+    const union = (["contacts", "notes", "tasks", "events"] as const).map(scope =>
+      `select '${scope}' as scope,count(*)::text as n from (${unbounded(RECORD_QUERIES[scope])}) owned_${scope}`);
+    union.push(`select case item->>'kind' when 'plan' then 'goals' when 'log' then 'logs' else 'steps' end as scope,count(*)::text as n from (${unbounded(PLANS_QUERY)}) owned_plans group by 1`);
+    const counts = await input.db.query<{ scope: string; n: string }>(union.join(" union all "), [input.workspaceId, actorId]);
+    const byScope = Object.fromEntries(counts.rows.map(row => [row.scope, Number(row.n)]));
+    const sources = await input.db.query<{ events: string | null; memberships: string | null }>(
+      `select to_regclass('event_ops_events')::text as events,to_regclass('event_ops_membership_heads')::text as memberships`);
+    if (Boolean(sources.rows[0]?.events) !== Boolean(sources.rows[0]?.memberships)) throw new Error("EVENT_HISTORY_SOURCE_UNAVAILABLE");
+    if (sources.rows[0]?.events) {
+      const canonical = await input.db.query<{ n: string }>(`select count(*)::text as n from (${unbounded(CANONICAL_EVENTS_QUERY)}) canonical_history`, [input.workspaceId, actorId]);
+      byScope.events = (byScope.events ?? 0) + Number(canonical.rows[0]?.n ?? 0);
+    }
+    if (Object.values(byScope).some(count => !Number.isSafeInteger(count) || count < 0)) throw new Error("INVALID_EXPORT_COUNTS");
+    return { categoryCounts: { contacts: byScope.contacts ?? 0, notes: byScope.notes ?? 0, tasks: byScope.tasks ?? 0,
+      events: byScope.events ?? 0, plans: (byScope.goals ?? 0) + (byScope.logs ?? 0) + (byScope.steps ?? 0) },
+      planBreakdown: { goals: byScope.goals ?? 0, logs: byScope.logs ?? 0 }, asOf: (input.now?.() ?? new Date()).toISOString() };
+  };
+}
 
 export function createAccountExportDomainReader({ db, workspaceId, actorId }: {
   db: TransactionalSqlExecutor;

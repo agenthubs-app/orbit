@@ -517,6 +517,42 @@
           "kind": "text",
           "type": "number"
         },
+        "categoryCounts": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "contacts": {
+              "optional": true,
+              "kind": "text",
+              "type": "number"
+            },
+            "notes": {
+              "optional": true,
+              "kind": "text",
+              "type": "number"
+            },
+            "tasks": {
+              "optional": true,
+              "kind": "text",
+              "type": "number"
+            },
+            "events": {
+              "optional": true,
+              "kind": "text",
+              "type": "number"
+            },
+            "plans": {
+              "optional": true,
+              "kind": "text",
+              "type": "number"
+            }
+          }
+        },
+        "scopeProgress": {
+          "optional": true,
+          "kind": "text",
+          "type": "readonly AccountExportScopeProgress[]"
+        },
         "readyAt": {
           "optional": true,
           "kind": "text",
@@ -4418,6 +4454,68 @@
           "optional": false,
           "kind": "text",
           "type": "'private' | 'participants'"
+        },
+        "source": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "kind": {
+              "optional": false,
+              "kind": "text",
+              "type": "'event' | 'contact'"
+            },
+            "eventId": {
+              "optional": false,
+              "kind": "text",
+              "type": "string | null"
+            },
+            "referenceId": {
+              "optional": false,
+              "kind": "text",
+              "type": "string"
+            }
+          }
+        },
+        "talkingPoints": {
+          "optional": true,
+          "kind": "array",
+          "readonly": true,
+          "element": {
+            "kind": "object",
+            "members": {
+              "text": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "basis": {
+                "optional": false,
+                "kind": "object",
+                "members": {
+                  "kind": {
+                    "optional": false,
+                    "kind": "text",
+                    "type": "'proposal_note'"
+                  },
+                  "revision": {
+                    "optional": false,
+                    "kind": "text",
+                    "type": "number"
+                  },
+                  "recordedAt": {
+                    "optional": false,
+                    "kind": "text",
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "scheduleContext": {
+          "optional": true,
+          "kind": "text",
+          "type": "MeetingScheduleContextContract"
         }
       }
     },
@@ -4558,6 +4656,68 @@
           "optional": false,
           "kind": "text",
           "type": "'private' | 'participants'"
+        },
+        "source": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "kind": {
+              "optional": false,
+              "kind": "text",
+              "type": "'event' | 'contact'"
+            },
+            "eventId": {
+              "optional": false,
+              "kind": "text",
+              "type": "string | null"
+            },
+            "referenceId": {
+              "optional": false,
+              "kind": "text",
+              "type": "string"
+            }
+          }
+        },
+        "talkingPoints": {
+          "optional": true,
+          "kind": "array",
+          "readonly": true,
+          "element": {
+            "kind": "object",
+            "members": {
+              "text": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "basis": {
+                "optional": false,
+                "kind": "object",
+                "members": {
+                  "kind": {
+                    "optional": false,
+                    "kind": "text",
+                    "type": "'proposal_note'"
+                  },
+                  "revision": {
+                    "optional": false,
+                    "kind": "text",
+                    "type": "number"
+                  },
+                  "recordedAt": {
+                    "optional": false,
+                    "kind": "text",
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "scheduleContext": {
+          "optional": true,
+          "kind": "text",
+          "type": "MeetingScheduleContextContract"
         }
       }
     },
@@ -4693,6 +4853,68 @@
           "optional": false,
           "kind": "text",
           "type": "'private' | 'participants'"
+        },
+        "source": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "kind": {
+              "optional": false,
+              "kind": "text",
+              "type": "'event' | 'contact'"
+            },
+            "eventId": {
+              "optional": false,
+              "kind": "text",
+              "type": "string | null"
+            },
+            "referenceId": {
+              "optional": false,
+              "kind": "text",
+              "type": "string"
+            }
+          }
+        },
+        "talkingPoints": {
+          "optional": true,
+          "kind": "array",
+          "readonly": true,
+          "element": {
+            "kind": "object",
+            "members": {
+              "text": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "basis": {
+                "optional": false,
+                "kind": "object",
+                "members": {
+                  "kind": {
+                    "optional": false,
+                    "kind": "text",
+                    "type": "'proposal_note'"
+                  },
+                  "revision": {
+                    "optional": false,
+                    "kind": "text",
+                    "type": "number"
+                  },
+                  "recordedAt": {
+                    "optional": false,
+                    "kind": "text",
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "scheduleContext": {
+          "optional": true,
+          "kind": "text",
+          "type": "MeetingScheduleContextContract"
         }
       }
     },
@@ -30900,6 +31122,214 @@
           "optional": false,
           "kind": "text",
           "type": "'partial' | 'verified' | 'not-downloaded' | 'failure'"
+        }
+      }
+    },
+    "account.ts::AccountExportScopeProgress": {
+      "kind": "object",
+      "members": {
+        "scope": {
+          "optional": false,
+          "kind": "text",
+          "type": "AccountExportScope"
+        },
+        "status": {
+          "optional": false,
+          "kind": "text",
+          "type": "'queued' | 'running' | 'failed' | 'complete'"
+        },
+        "count": {
+          "optional": true,
+          "kind": "text",
+          "type": "number"
+        }
+      }
+    },
+    "account.ts::AccountExportSummaryContract": {
+      "kind": "object",
+      "members": {
+        "categoryCounts": {
+          "optional": false,
+          "kind": "object",
+          "members": {
+            "contacts": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "notes": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "tasks": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "events": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "plans": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            }
+          }
+        },
+        "planBreakdown": {
+          "optional": false,
+          "kind": "object",
+          "members": {
+            "goals": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            },
+            "logs": {
+              "optional": false,
+              "kind": "text",
+              "type": "number"
+            }
+          }
+        },
+        "asOf": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        }
+      }
+    },
+    "appointments.ts::MeetingScheduleContextContract": {
+      "kind": "object",
+      "members": {
+        "visibility": {
+          "optional": false,
+          "kind": "text",
+          "type": "'private'"
+        },
+        "from": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "to": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "timezone": {
+          "optional": false,
+          "kind": "text",
+          "type": "string"
+        },
+        "coverage": {
+          "optional": false,
+          "kind": "text",
+          "type": "'complete' | 'partial' | 'unavailable'"
+        },
+        "external": {
+          "optional": false,
+          "kind": "text",
+          "type": "'unavailable' | 'connected' | 'not_connected' | 'needs_reconnect' | 'off'"
+        },
+        "dayWindow": {
+          "optional": true,
+          "kind": "object",
+          "members": {
+            "from": {
+              "optional": false,
+              "kind": "text",
+              "type": "string"
+            },
+            "to": {
+              "optional": false,
+              "kind": "text",
+              "type": "string"
+            }
+          }
+        },
+        "items": {
+          "optional": true,
+          "kind": "array",
+          "readonly": true,
+          "element": {
+            "kind": "object",
+            "members": {
+              "source": {
+                "optional": false,
+                "kind": "text",
+                "type": "'google_calendar' | 'orbit'"
+              },
+              "title": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "startsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "endsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              }
+            }
+          }
+        },
+        "conflicts": {
+          "optional": false,
+          "kind": "array",
+          "readonly": true,
+          "element": {
+            "kind": "object",
+            "members": {
+              "source": {
+                "optional": false,
+                "kind": "text",
+                "type": "'google_calendar' | 'orbit'"
+              },
+              "startsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "endsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "overlapMinutes": {
+                "optional": false,
+                "kind": "text",
+                "type": "number"
+              }
+            }
+          }
+        },
+        "free": {
+          "optional": false,
+          "kind": "array",
+          "readonly": true,
+          "element": {
+            "kind": "object",
+            "members": {
+              "startsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              },
+              "endsAt": {
+                "optional": false,
+                "kind": "text",
+                "type": "string"
+              }
+            }
+          }
         }
       }
     }
