@@ -80,7 +80,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           {/* 全站名片解析提醒：上传/识别在后台继续，完成后在任意页面弹出（新用户引导.dc.html 621–650）。 */}
           <CardBatchHost />
           {/* 2026-11-28 老用户登录后确认一次匹配资料（不能跳过；确认过的不再读）。 */}
-          <MatchFieldsConfirmHost />
+          <MatchFieldsConfirmHost nsPages={nsPages} />
           {/* W0059：记下站内去联系人详情的一次性导航意图，详情关闭时据此后退回原页。 */}
           <ContactDetailReturnRecorder />
         </OrbitAskProvider>

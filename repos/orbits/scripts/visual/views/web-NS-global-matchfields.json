@@ -1,0 +1,424 @@
+{
+  "_note": "G2b forced MatchFieldsConfirm, desktop #41–44 and mobile #82–85. Browser-local confirmed marker prevents the real QA profile host; no profile writes.",
+  "defaults": {
+    "app-origin": "http://localhost:3045",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "lang": "ja"
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/global/**",
+    "repos/orbits/shared/mock/ns-design/global-matchfields.ts",
+    "repos/orbits/app/(app)/app/orbit-2026/profile-match/MatchFieldsConfirm.tsx",
+    "repos/orbits/app/(app)/app/orbit-ns/NsShell.tsx",
+    "repos/orbits/app/(app)/app/layout.tsx",
+    "repos/orbits/app/(app)/app/orbit-ns/kit/ns-ext-global.css",
+    "repos/orbits/app/(app)/app/orbit-ns/kit/ns-mobile-ext-mwg.css"
+  ],
+  "views": [
+    {
+      "id": "W-NS-MF-41DL",
+      "app": "/app/home?nsmf=inferred",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 40,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "W-NS-MF-41DD",
+      "app": "/app/home?nsmf=inferred",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 40,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-MF-41ML",
+      "app": "/app/home?nsmf=inferred",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 162,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "W-NS-MF-41MD",
+      "app": "/app/home?nsmf=inferred",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 163,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "W-NS-MF-42DL",
+      "app": "/app/home?nsmf=edit",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 41,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "W-NS-MF-42DD",
+      "app": "/app/home?nsmf=edit",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 41,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-MF-42ML",
+      "app": "/app/home?nsmf=edit",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 164,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "W-NS-MF-42MD",
+      "app": "/app/home?nsmf=edit",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 165,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "W-NS-MF-43DL",
+      "app": "/app/home?nsmf=miss",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 42,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "W-NS-MF-43DD",
+      "app": "/app/home?nsmf=miss",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 42,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-MF-43ML",
+      "app": "/app/home?nsmf=miss",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 166,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "W-NS-MF-43MD",
+      "app": "/app/home?nsmf=miss",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 167,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "W-NS-MF-44DL",
+      "app": "/app/home?nsmf=fail",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 43,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "W-NS-MF-44DD",
+      "app": "/app/home?nsmf=fail",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 43,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-MF-44ML",
+      "app": "/app/home?nsmf=fail",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 168,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "W-NS-MF-44MD",
+      "app": "/app/home?nsmf=fail",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 169,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "wait-for": ".ns-root [data-match-confirm]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root [data-match-confirm]"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    }
+  ]
+}

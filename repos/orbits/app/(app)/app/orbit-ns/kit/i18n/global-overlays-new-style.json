@@ -2166,5 +2166,145 @@
  "人脈を増やす": {
   "zh": "扩展人脉",
   "en": "Grow your network"
+ },
+ "プロフィール画像": {
+  "zh": "头像",
+  "en": "Profile picture"
+ },
+ "プロフィールを確認してください": {
+  "zh": "确认一下你的资料",
+  "en": "Check your details"
+ },
+ "イベントごとに、この内容で相手を探します。": {
+  "zh": "每场活动都按这些给你找人。",
+  "en": "Every event uses these to find people for you."
+ },
+ "立場": {
+  "zh": "身份",
+  "en": "Your role"
+ },
+ "推定": {
+  "zh": "推断",
+  "en": "Inferred"
+ },
+ "起業家・経営者": {
+  "zh": "创业者或经营者",
+  "en": "Founder or business owner"
+ },
+ "根拠：「代表取締役」": {
+  "zh": "依据：「代表取締役」",
+  "en": "Based on: “代表取締役”"
+ },
+ "会社の事業": {
+  "zh": "公司做什么",
+  "en": "What your company does"
+ },
+ "業務SaaS・業務システム、DX推進支援": {
+  "zh": "企业 SaaS 与业务软件、数字化转型支持",
+  "en": "Business SaaS, Digital transformation services"
+ },
+ "根拠：「製造業向けの SaaS を作っています」": {
+  "zh": "依据：「製造業向けの SaaS を作っています」",
+  "en": "Based on: “製造業向けの SaaS を作っています”"
+ },
+ "誰に売るか": {
+  "zh": "卖给谁",
+  "en": "Who you sell to"
+ },
+ "企業": {
+  "zh": "企业",
+  "en": "Businesses"
+ },
+ "根拠：「製造業向けの SaaS」": {
+  "zh": "依据：「製造業向けの SaaS」",
+  "en": "Based on: “製造業向けの SaaS”"
+ },
+ "顧客の業界": {
+  "zh": "客户在哪些行业",
+  "en": "Your customers' industries"
+ },
+ "製造・サプライチェーン": {
+  "zh": "制造与供应链",
+  "en": "Manufacturing & Supply Chain"
+ },
+ "確認": {
+  "zh": "确认",
+  "en": "Confirm"
+ },
+ "業務SaaS・業務システム": {
+  "zh": "企业 SaaS 与业务软件",
+  "en": "Business SaaS"
+ },
+ "1 件@mf": {
+  "zh": "1 个结果",
+  "en": "1 result"
+ },
+ "業務自動化・": {
+  "zh": "业务自动化与 ",
+  "en": "Business automation & "
+ },
+ "テクノロジー・インターネット": {
+  "zh": "科技与互联网",
+  "en": "Technology & Internet"
+ },
+ "業界から探す": {
+  "zh": "按行业浏览",
+  "en": "Browse by industry"
+ },
+ "業界：テクノロジー・インターネット": {
+  "zh": "行业：科技与互联网",
+  "en": "Industry: Technology & Internet"
+ },
+ "未入力": {
+  "zh": "待填写",
+  "en": "Not filled in"
+ },
+ "主な事業を1つ選んでください": {
+  "zh": "选一个主营业务",
+  "en": "Choose your main business"
+ },
+ "あと 1 項目：会社の事業": {
+  "zh": "还差 1 项：公司做什么",
+  "en": "1 left: What your company does"
+ },
+ "東都キャピタル · パートナー": {
+  "zh": "東都キャピタル · 合伙人",
+  "en": "Toto Capital · Partner"
+ },
+ "投資家（自ら出資）": {
+  "zh": "投资人（自己出资）",
+  "en": "Investor (own capital)"
+ },
+ "投資する業界": {
+  "zh": "投哪些行业",
+  "en": "Industries you invest in"
+ },
+ "企業向けソフトウェア・SaaS、フィンテック": {
+  "zh": "企业软件与 SaaS、金融科技",
+  "en": "Enterprise Software & SaaS, Fintech"
+ },
+ "投資ステージ": {
+  "zh": "投资阶段",
+  "en": "Investment stages"
+ },
+ "シード、シリーズA": {
+  "zh": "种子轮、A 轮",
+  "en": "Seed, Series A"
+ },
+ "保存できませんでした。もう一度お試しください。": {
+  "zh": "没能保存，请重试。",
+  "en": "Couldn't save. Please try again."
+ },
+ "佐藤 健": {
+  "zh": "佐藤 健",
+  "en": "佐藤 健"
+ },
+ "株式会社ミナトリンク · 代表取締役": {
+  "zh": "株式会社ミナトリンク · 代表董事",
+  "en": "株式会社ミナトリンク · CEO"
+ },
+ "1 件": {
+  "zh": "1 个结果",
+  "en": "1 result"
  }
 }
