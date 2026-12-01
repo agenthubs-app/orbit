@@ -196,7 +196,7 @@ export function VenueRecordView({ data, eventId, language, t }: { data: EventVen
     body = (
       <>
         {tabsRow}
-        <div className={`${styles.span12} ${styles.cardH} ${r.recsHead}`}><h3>{t("recsTitleN", { n: data.recommendations.length })}</h3><span className={styles.lbl}>{t("recordRecsHint")}</span></div>
+        <div className={`${styles.span12} ${styles.cardH} ${r.recsHead}`}><h3>{t("recsTitleN", { n: data.recommendations.length })}</h3><span className={styles.lbl}>{t(wide ? "recordRecsHint" : "recordRecsHintPhone")}</span></div>
         {data.recommendations.map((person) => personCard(person, true))}
         {data.nextOrder.length ? (
           <div className={`${styles.card} ${styles.span12}`} data-record-next="">

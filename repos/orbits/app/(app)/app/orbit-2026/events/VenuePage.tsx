@@ -351,7 +351,7 @@ function VenueInner({ eventId, language }: { eventId: string; language: OrbitLan
                 {openers.map((opener) => <div key={opener} className={v.ice}><span>💬</span><span>{t("openerQuote", { text: opener })}</span></div>)}
               </div>
             ) : null}
-            <div className={`${styles.span12} ${styles.cardH} ${v.recsHead}`}><h3>{t("recsTitle")}</h3><span className={styles.lbl}>{t("recsHint")}</span></div>
+            <div className={`${styles.span12} ${styles.cardH} ${v.recsHead}`}><h3>{t("recsTitle")}</h3><span className={styles.lbl}>{t(wide ? "recsHint" : "recsHintPhone")}</span></div>
             {recCards(data.recommendations)}
             {map}
             {agenda}

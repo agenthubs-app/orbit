@@ -429,6 +429,7 @@ export const eventsJourneyCopy = {
   openersMore: { ja: "別の話題", zh: "换一批", en: "Other starters", kind: "label" },
   recsTitle: { ja: "あなたへのおすすめ", zh: "给你的推荐", en: "For you", kind: "cardTitle" },
   recsHint: { ja: "クリックで右に詳細", zh: "点击在右侧看详情", en: "Click for details on the right", kind: "label" },
+  recsHintPhone: { ja: "タップで詳細", zh: "点一下看详情", en: "Tap for details", kind: "label" },
   exIncoming: { ja: "申請が届いています", zh: "收到了申请", en: "Wants to swap", kind: "label" },
   exRequested: { ja: "申請中", zh: "已申请", en: "Requested", kind: "chip" },
   exExchanged: { ja: "交換済み", zh: "已交换", en: "Swapped", kind: "chip" },
@@ -647,6 +648,8 @@ export const eventsJourneyCopy = {
   roundTable: { ja: "Round {r} · テーブル {t}", zh: "Round {r} · 桌号{t}", en: "Round {r} · table {t}", kind: "label" },
   recsTitleN: { ja: "あなたへのおすすめ · {n}名", zh: "给你的推荐 · {n}人", en: "For you · {n}", kind: "cardTitle" },
   recordRecsHint: { ja: "当日の推薦と理由 · クリックで右に詳細", zh: "当天的推荐和理由 · 点击在右侧看详情", en: "Suggestions from the day · click for details", kind: "label" },
+  // 2026-12-01 演示走查：手机/窄屏没有右栏，点一下是打开全屏详情。
+  recordRecsHintPhone: { ja: "当日の推薦と理由 · タップで詳細", zh: "当天的推荐和理由 · 点一下看详情", en: "Suggestions from the day · tap for details", kind: "label" },
   nextOrderTitle: { ja: "次に話すと良かった順", zh: "当时建议接着聊的人", en: "Who to talk to next", kind: "cardTitle" },
   nextOrderHint: { ja: "当日の表示のまま", zh: "保持当天的显示", en: "As shown on the day", kind: "label" },
   otherTablesRound: { ja: "ほかのテーブル · Round {n}", zh: "其他桌 · Round {n}", en: "Other tables · Round {n}", kind: "cardTitle" },
