@@ -10,7 +10,7 @@
   "src": "desktop"
  },
  "月": {
-  "zh": "周一",
+  "zh": "一",
   "en": "Mon",
   "src": "desktop"
  },
@@ -20,7 +20,7 @@
   "src": "desktop"
  },
  "日": {
-  "zh": "周日",
+  "zh": "日",
   "en": "Sun",
   "src": "desktop"
  },
@@ -30,22 +30,22 @@
   "src": "desktop"
  },
  "火": {
-  "zh": "周二",
+  "zh": "二",
   "en": "Tue",
   "src": "desktop"
  },
  "水": {
-  "zh": "周三",
+  "zh": "三",
   "en": "Wed",
   "src": "desktop"
  },
  "木": {
-  "zh": "周四",
+  "zh": "四",
   "en": "Thu",
   "src": "desktop"
  },
  "金": {
-  "zh": "金",
+  "zh": "五",
   "en": "Fri",
   "src": "desktop"
  },
@@ -2221,7 +2221,7 @@
  },
  "回": {
   "zh": "次",
-  "en": "​",
+  "en": "",
   "src": "desktop"
  },
  "スキップした分野": {

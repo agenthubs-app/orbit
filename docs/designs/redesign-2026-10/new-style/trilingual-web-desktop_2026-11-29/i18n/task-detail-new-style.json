@@ -3323,7 +3323,7 @@
   "en": "Today"
  },
  "月": {
-  "zh": "月",
+  "zh": "一",
   "en": "Month"
  },
  "週": {
@@ -3820,27 +3820,27 @@
   "en": "Sat"
  },
  "火": {
-  "zh": "周二",
+  "zh": "二",
   "en": "Tue",
   "src": "product"
  },
  "水": {
-  "zh": "周三",
+  "zh": "三",
   "en": "Wed",
   "src": "product"
  },
  "木": {
-  "zh": "周四",
+  "zh": "四",
   "en": "Thu",
   "src": "product"
  },
  "金": {
-  "zh": "周五",
+  "zh": "五",
   "en": "Fri",
   "src": "product"
  },
  "土": {
-  "zh": "周六",
+  "zh": "六",
   "en": "Sat",
   "src": "product"
  },

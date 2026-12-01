@@ -136,8 +136,11 @@ NS.meta = (lead, label, sub, tone = '') => `<div class="tc mcell"><span class="l
         const o = orig.get(n); const k = o.trim(); if (!k) continue;
         const cx = n.parentElement && n.parentElement.closest('[data-i18n-ctx]'); const ck = cx ? `${k}@${cx.dataset.i18nCtx}` : null;
         const t = lang === 'ja' ? null : (ck && dict[ck] && dict[ck][lang]) || (dict[k] && dict[k][lang]);
-        const v = t ? o.replace(k, t) : o;
+        // 词条译文写成空串 = 该语言不显示（如英文去掉单位「人」「回」）：清空文字并隐藏只装它的元素（12-01）
+        const blank = lang !== 'ja' && dict[ck || ''] ? dict[ck][lang] === '' : lang !== 'ja' && dict[k] && dict[k][lang] === '';
+        const v = blank ? '' : t ? o.replace(k, t) : o;
         if (n.nodeValue !== v) n.nodeValue = v;
+        const pe = n.parentElement; if (pe && pe !== f) { if (blank && !pe.textContent.trim()) pe.hidden = true; else if (pe.hidden && pe.dataset.i18nHid !== undefined) pe.hidden = false; if (blank) pe.dataset.i18nHid = ''; }
       }
     });
     busy = false;
