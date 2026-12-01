@@ -33,6 +33,11 @@ import { attOfEntityDraft, attOfRecords, attOfReplyFailure, attOfTaskInteraction
 import type { NsAtt, NsConvGroup, NsConvGroupKey, NsIOrbitVM, NsPart, NsTurn } from "./iorbit-vm";
 import { NsAgentCard } from "./NsAgentCard";
 import { IO_SUGGESTIONS, type NsComposer, type NsConvMenu, type NsIOrbitActions } from "./NsIOrbitScreen";
+import { nsUsesNewPalette, useNsPages } from "../ns-pages-context";
+import type { NsSearchLandingContext } from "../global/NsSearchIOrbitLanding";
+import { networkApi } from "../../orbit-2026/network/network-api";
+import { initials } from "../../orbit-2026/ui/Basics";
+import { industryLabel, isIndustryIdCode } from "../../../../../shared/domain/industries";
 
 const LIVE_TX = {
   inConversation: { ja: "会話中", zh: "对话中", en: "In conversation" },
@@ -46,6 +51,9 @@ const LIVE_TX = {
   sources: { ja: "参照：{list}", zh: "参考：{list}", en: "Sources: {list}" },
   contextOn: { ja: "{route} · {n}人", zh: "{route} · {n}位联系人", en: "{route} · {n} people" },
   contextOff: { ja: "オフ · 人脈ページの情報は送信しません", zh: "关闭 · 不发送人脉页面信息", en: "Off · Contact page data is excluded" },
+  searchContext: { ja: "人脈{industry} · {n}人", zh: "人脉{industry} · {n}人", en: "Network{industry} · {n} people" },
+  searchIndustry: { ja: " · 業界 {industry}", zh: " · 行业 {industry}", en: " · Industry {industry}" },
+  industryUnset: { ja: "未設定", zh: "未设置", en: "Not set" },
   contextFailed: { ja: "このページの人数を確認できません。もう一度お試しください。", zh: "无法确认此页面的人数，请重试。", en: "Could not verify this page's count. Try again." },
   draftReadFailed: { ja: "下書きを確認できません。ページを更新してもう一度お試しください。", zh: "无法读取草稿，请刷新页面后重试。", en: "Could not read the draft. Refresh and try again." },
   draftActionFailed: { ja: "下書きの操作を確認できません。もう一度お試しください。", zh: "无法确认草稿操作，请重试。", en: "Could not confirm the draft action. Try again." },
@@ -193,6 +201,7 @@ function legacyPanel(message: Extract<ChatMessage, { role: "assistant" }>, key: 
 }
 
 export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { accountName: string | null; agentV1: boolean; initialHistoryOpen: boolean }): { vm: NsIOrbitVM; act: NsIOrbitActions } {
+  const searchEnabled = nsUsesNewPalette(useNsPages());
   const { language, t: oldT } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
   const pick = (text: NsText) => (lang === "ja" ? text.ja : lang === "zh" ? text.zh : text.en);
@@ -242,6 +251,18 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
   useEffect(() => () => loader.clear(), [loader]);
   const [source, setSource] = useState<string[] | null>(null);
   const [prefillOrigin, setPrefillOrigin] = useState<NonNullable<typeof chat.agentPrefill>["origin"]>(null);
+  const [searchPeople, setSearchPeople] = useState<NsSearchLandingContext["people"]>([]);
+  useEffect(() => {
+    setSearchPeople([]);
+    if (!searchEnabled || !chat.agentPrefill || !contextEnabled || !pageContext || !source) return;
+    let alive = true;
+    const params = new URLSearchParams({ limit: "3" });
+    for (const industry of source) params.append("industry", industry);
+    void networkApi.page(params.toString()).then((result) => {
+      if (alive && result.ok) setSearchPeople(result.data.items.map((person) => ({ id: person.id, initial: initials(person.displayName), avatar: person.avatar })));
+    });
+    return () => { alive = false; };
+  }, [searchEnabled, chat.agentPrefill, contextEnabled, pageContext, source]);
   const [draft, setDraft] = useState<IOrbitEntityDraft | null>(null);
   const [draftLoaded, setDraftLoaded] = useState(false);
   const [draftError, setDraftError] = useState<NsText | null>(null);
@@ -508,6 +529,18 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
   );
   const act: NsIOrbitActions = {
     composer,
+    ...(searchEnabled && chat.agentPrefill && source ? { searchLanding: {
+      query: chat.agentPrefill.query,
+      context: {
+        on: contextEnabled,
+        label: contextError ? LIVE_TX.contextFailed : contextEnabled && pageContext ? { t: LIVE_TX.searchContext, p: {
+          n: pageContext.count,
+          industry: source.length ? pick(LIVE_TX.searchIndustry).replace("{industry}", source.map((id) => isIndustryIdCode(id) ? industryLabel(id, lang) : pick(LIVE_TX.industryUnset)).join(", ")) : "",
+        } } : LIVE_TX.contextOff,
+        people: contextEnabled ? searchPeople : [],
+        toggle: () => void enableContext(!contextEnabled),
+      },
+    } } : {}),
     context: source ? { error: contextError ? LIVE_TX.contextFailed : null, on: contextEnabled, text: contextEnabled && pageContext ? { p: { n: pageContext.count, route: `${pageContext.route}${source.length ? ` · ${source.join(", ")}` : ""}` }, t: LIVE_TX.contextOn } : LIVE_TX.contextOff, toggle: () => void enableContext(!contextEnabled) } : null,
     dialogs,
     menu,

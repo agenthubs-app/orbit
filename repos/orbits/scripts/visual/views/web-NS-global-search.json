@@ -1,5 +1,5 @@
 {
-  "_note": "G2a: #1–7 (28 views). #8 (iOrbit landing presenter, 4 views) is not done and stays out of the committed list until it passes. Search fixtures use a browser-local confirmed-profile precondition; no DOM removal or server profile write.",
+  "_note": "G2c: #8 is mounted by the iOrbit owner with its existing composer/actions and actor-scoped context. Full 32-view scope retained; G2c verifies only #8 (4 views). Browser-local confirmed-profile precondition; no profile write.",
   "defaults": {
     "app-origin": "http://localhost:3045",
     "login": "qa@orbit.test",
@@ -9,7 +9,10 @@
   "sources": [
     "repos/orbits/app/(app)/app/orbit-ns/global/**",
     "repos/orbits/shared/mock/ns-design/global-search.ts",
-    "repos/orbits/app/(app)/app/orbit-ns/NsShell.tsx"
+    "repos/orbits/app/(app)/app/orbit-ns/NsShell.tsx",
+    "repos/orbits/shared/mock/ns-design/global-search-landing.ts",
+    "repos/orbits/app/(app)/app/orbit-ns/iorbit/NsIOrbitScreen.tsx",
+    "repos/orbits/app/(app)/app/orbit-ns/iorbit/iorbit-live.tsx"
   ],
   "views": [
     {
@@ -830,6 +833,95 @@
         }
       ],
       "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-08DL",
+      "app": "/app/agent?nsfx=large&nsg=prefill",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 7,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 8 prefill desktop light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GL-08DD",
+      "app": "/app/agent?nsfx=large&nsg=prefill",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 7,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 8 prefill desktop dark",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GL-08ML",
+      "app": "/app/agent?nsfx=large&nsg=prefill",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 14,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "G2a 8 prefill mobile light",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GL-08MD",
+      "app": "/app/agent?nsfx=large&nsg=prefill",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 15,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "G2a 8 prefill mobile dark",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        }
+      ]
     }
   ]
 }
