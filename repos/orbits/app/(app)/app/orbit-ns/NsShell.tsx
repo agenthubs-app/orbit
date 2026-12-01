@@ -19,6 +19,7 @@ import { I, NsRoot, useNsText, type NsText } from "./ns-ui";
 import { useNsCommandPalette } from "./global/NsCommandPalette";
 import { useNsMatchFieldsFixture } from "./global/matchfields-fixture";
 import { useNsGlobalFrames } from "./global/ns-global-frames";
+import { NsGlobalStateHost } from "./global/NsGlobalStateHost";
 import { useNsMeMenu } from "./global/NsMeMenu";
 import { nsUsesNewPalette, useNsPages } from "./ns-pages-context";
 import { useNsLayers, type NsLayers } from "./overlays/ns-overlay";
@@ -119,7 +120,7 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
     </nav>
   );
   return (
-    <>
+    <NsGlobalStateHost>
       <NsRoot
         desktop={<>{desktopTop}{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{matchFixture.desktop ?? global.fixtureDesktop ?? main}{layers?.desktop}{shared?.desktop}{global.desktop}</section>{meMenu.desktopOverlay}{meMenu.desktopEditor}</>}
         mobile={matchFixture.mobile ?? (meMenu.fixtureMobile ? <>{meMenu.fixtureMobile}{meMenu.overlay}</> : page ? <><div className="mw-v">{page.body}</div>{page.bar}{layers?.mobileOverlay}{shared?.mobileOverlay}</>
@@ -128,6 +129,6 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
         rootClass={[page ? [rootClass, "ns-x-network ns-x-mwn2"].filter(Boolean).join(" ") : rootClass, global.rootClass, matchFixture.desktop ? "ns-x-global ns-x-mwg" : "", meMenu.open || meMenu.mobilePage ? "ns-x-mwg" : ""].filter(Boolean).join(" ")}
       />
       {newPalette ? null : <Orbit2026Scope language={language}><CommandPalette open={palette} onClose={() => setPalette(false)} /></Orbit2026Scope>}
-    </>
+    </NsGlobalStateHost>
   );
 }

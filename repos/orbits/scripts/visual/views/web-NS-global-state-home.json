@@ -1,0 +1,215 @@
+{
+  "_note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+  "defaults": {
+    "app-origin": "http://localhost:3043",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "lang": "ja",
+    "wait-for": ".ns-root[data-ns-shell-ready]",
+    "steps": [
+      {
+        "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+      },
+      {
+        "reload": true
+      }
+    ]
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/global/NsGlobalState*",
+    "repos/orbits/app/(app)/app/orbit-ns/global/global-state*",
+    "repos/orbits/shared/mock/ns-design/global-state*"
+  ],
+  "views": [
+    {
+      "id": "W-NS-GS-home-edit-DL",
+      "app": "/app/home",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 38,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "click": ".ns-root .side3 [data-ns-me-trigger]"
+        },
+        {
+          "click": "[role=\"menu\"] .mi:nth-child(2)"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-edit-DD",
+      "app": "/app/home",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 38,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "click": ".ns-root .side3 [data-ns-me-trigger]"
+        },
+        {
+          "click": "[role=\"menu\"] .mi:nth-child(2)"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-edit-ML",
+      "app": "/app/home",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 80,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "click": ".ns-root .mw-shell [data-ns-me-trigger]"
+        },
+        {
+          "click": ".mw-sheet .mw-mi:first-child"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-edit-MD",
+      "app": "/app/home",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 81,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "click": ".ns-root .mw-shell [data-ns-me-trigger]"
+        },
+        {
+          "click": ".mw-sheet .mw-mi:first-child"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-widgets-DL",
+      "app": "/app/home",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 39,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "click": ".ns-root .side3 [data-ns-me-trigger]"
+        },
+        {
+          "click": "[role=\"menu\"] .mi:nth-child(2)"
+        },
+        {
+          "click": ".ns-d .mdl .top .btn3:first-of-type"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-widgets-DD",
+      "app": "/app/home",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 39,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "click": ".ns-root .side3 [data-ns-me-trigger]"
+        },
+        {
+          "click": "[role=\"menu\"] .mi:nth-child(2)"
+        },
+        {
+          "click": ".ns-d .mdl .top .btn3:first-of-type"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-widgets-ML",
+      "app": "/app/home",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 82,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "click": ".ns-root .mw-shell [data-ns-me-trigger]"
+        },
+        {
+          "click": ".mw-sheet .mw-mi:first-child"
+        },
+        {
+          "click": ".ns-m .mw-line .btn3:first-of-type"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-widgets-MD",
+      "app": "/app/home",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 83,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "N3 #39–40: blocked, intentionally not executed. Existing HomeWidgetKey has no intro-card / next-action key; new-style Home does not consume the saved layout. Requires product/shared mapping before implementation.",
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "click": ".ns-root .mw-shell [data-ns-me-trigger]"
+        },
+        {
+          "click": ".mw-sheet .mw-mi:first-child"
+        },
+        {
+          "click": ".ns-m .mw-line .btn3:first-of-type"
+        }
+      ]
+    }
+  ]
+}
