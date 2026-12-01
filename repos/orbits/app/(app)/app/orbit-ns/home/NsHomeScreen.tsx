@@ -10,6 +10,7 @@ import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 
 import { NsShell } from "../NsShell";
 import { I, useNsText, type NsText, type NsTextFn } from "../ns-ui";
+import { nsCoverStyle } from "../ns-cover";
 import { NS_LIST_SEP } from "../ns-text";
 import { ADD_SCAN_HREF } from "../../orbit-2026/add/AddContactDoors";
 import { agentHrefForPrompt } from "../../orbit-product-href";
@@ -95,7 +96,7 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
             <div className="ch"><b>{t(evTitle)}</b>{vm.events.mode === "past" ? <span style={{ fontSize: 12, color: "var(--ink-3)" }}>{t({ ja: "次の開催が決まると「これからのイベント」に替わります", zh: "下一场确定后，这里会换成「接下来的活动」", en: "Switches to Upcoming events once the next one is set" })}</span> : null}<span className="sp" /><Link href={vm.events.href}>{t({ t: { ja: "すべて {n}", zh: "全部 {n}", en: "All {n}" }, p: { n: vm.events.total } })}<I n="right" /></Link></div>
             <div className="evs">
               {vm.events.items.map((e) => (
-                <div key={e.id} className={`evc${vm.events.mode === "past" ? " past" : ""}`} {...go(nav(e.href))}><div className="cov" style={e.cover ? { background: `center/cover no-repeat url('${e.cover}')` } : undefined}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: e.month } })}</small><b>{e.day}</b></span>{vm.events.mode === "past" ? <span className="endc">{t({ ja: "終了", zh: "已结束", en: "Ended" })}</span> : null}</div><div className="eb"><b>{e.title}</b><span>{t(e.when)}</span><div className="ef"><span>{e.organizer ?? ""}</span>{evStatus(e.mine)}</div></div></div>
+                <div key={e.id} className={`evc${vm.events.mode === "past" ? " past" : ""}`} {...go(nav(e.href))}><div className="cov" style={e.cover ? { background: `center/cover no-repeat url('${e.cover}')` } : nsCoverStyle(null, e.id)}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: e.month } })}</small><b>{e.day}</b></span>{vm.events.mode === "past" ? <span className="endc">{t({ ja: "終了", zh: "已结束", en: "Ended" })}</span> : null}</div><div className="eb"><b>{e.title}</b><span>{t(e.when)}</span><div className="ef"><span>{e.organizer ?? ""}</span>{evStatus(e.mine)}</div></div></div>
               ))}
             </div>
           </div> : null}
@@ -162,7 +163,7 @@ function NsHomeView({ vm, closeGuide }: { vm: NsHomeVM; closeGuide: () => void }
       {vm.mobileEvents.items.length ? <>
         <div className="mw-sec"><b>{t(vm.mobileEvents.mode === "past" ? { ja: "過去のイベント", zh: "以往活动", en: "Past events" } : { ja: "これからのイベント", zh: "接下来的活动", en: "Upcoming events" })}</b><span>{t({ t: { ja: "{n}件", zh: "{n} 个", en: "{n}" }, p: { n: vm.mobileEvents.total } })}</span><span className="sp" /><Link href={vm.mobileEvents.href}>{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
         <div className="mw-hs">{vm.mobileEvents.items.map((e) => (
-          <div key={e.id} className="mw-ev" {...go(nav(e.href))}><div className="cv" style={e.cover ? { backgroundImage: `url('${e.cover}')` } : undefined}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: e.month } })}</small><b>{e.day}</b></span>{e.mine === "registered" ? <span className="st">{t({ ja: "参加予定", zh: "将参加", en: "Going" })}</span> : null}</div><div className="b"><b>{e.title}</b><span>{t(e.when)}</span>{e.note ? <em>{t(e.note)}</em> : null}</div></div>
+          <div key={e.id} className="mw-ev" {...go(nav(e.href))}><div className="cv" style={nsCoverStyle(e.cover, e.id)}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: e.month } })}</small><b>{e.day}</b></span>{e.mine === "registered" ? <span className="st">{t({ ja: "参加予定", zh: "将参加", en: "Going" })}</span> : null}</div><div className="b"><b>{e.title}</b><span>{t(e.when)}</span>{e.note ? <em>{t(e.note)}</em> : null}</div></div>
         ))}</div>
       </> : null}
       {nudge ? <div className="card mw-nudge">

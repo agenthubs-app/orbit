@@ -13,6 +13,7 @@ import remarkGfm from "remark-gfm";
 import { NsShell } from "../../NsShell";
 import { Av } from "../../ns-avatar";
 import { I, useNsText, type NsMsg, type NsTextFn } from "../../ns-ui";
+import { nsCoverStyle } from "../../ns-cover";
 import { usePlace, useDismiss } from "../../network/NsNetworkFilters";
 import { NsToast, go, off, useEscape, useMobile } from "../../overlays/ns-overlay";
 import { Avs, Back, Ch, Dots, EV_ROOT, Hd4, Kpi, Kv, KvM, Mosaic, NavM, ObE, Pr, Rel, Seats, See, Tag, rcol } from "./ev-parts";
@@ -159,7 +160,7 @@ export function NsEventDetailScreen({ vm, status, actions, overlay: initialOverl
   const kpiD = vm.kpis.length ? <div className={`ev3-kpi${vm.kpis.length === 3 ? " n3" : ""}`}>{vm.kpis.map((k, i) => kpiCell(k, t, i))}</div> : null;
   const hero = (
     <div className="card ev3-hero">
-      <div className={`ev2-cv ev3-cv${past ? " past" : ""}`} style={vm.cover ? { backgroundImage: `url('${vm.cover}')` } : undefined}><span className="dtc"><small>{vm.month}{t({ ja: "月", zh: "月", en: "/" })}</small><b>{vm.day}</b></span><span className={`ev2-badge${badge.cls ? ` ${badge.cls}` : ""}`}>{t(badge.text)}</span></div>
+      <div className={`ev2-cv ev3-cv${past ? " past" : ""}`} style={nsCoverStyle(vm.cover, vm.eventId)}><span className="dtc"><small>{vm.month}{t({ ja: "月", zh: "月", en: "/" })}</small><b>{vm.day}</b></span><span className={`ev2-badge${badge.cls ? ` ${badge.cls}` : ""}`}>{t(badge.text)}</span></div>
       <div className="ev3-hm">
         <div className="tr"><h2>{vm.title}</h2><span className="ib3 xs" aria-label={t(DX.share)} {...go(actions.share)}><I n="share" /></span>{vm.menu ? <span ref={more} className={`ib3 xs${menuOpen ? " anc" : ""}`} aria-label={t(DX.more)} aria-haspopup="menu" aria-expanded={menuOpen} {...go(() => setOverlay(menuOpen ? null : "menu"))}><I n="more" /></span> : null}</div>
         <div className="ev2-host"><Av cls="avM xs" t={vm.host.a} seed={vm.host.seed} />{hostLine(vm, t)}</div>
@@ -267,7 +268,7 @@ export function NsEventDetailScreen({ vm, status, actions, overlay: initialOverl
   // ================= 手机 =================
   const coverM = (
     <div className="card mw-cover">
-      <div className={`cv${past ? " past" : " "}`} style={vm.cover ? { backgroundImage: `url('${vm.cover}')` } : undefined}><span className="dtc"><small>{vm.month}{t({ ja: "月", zh: "月", en: "/" })}</small><b>{vm.day}</b></span><span className="st">{t(badge.text)}</span></div>
+      <div className={`cv${past ? " past" : " "}`} style={nsCoverStyle(vm.cover, vm.eventId)}><span className="dtc"><small>{vm.month}{t({ ja: "月", zh: "月", en: "/" })}</small><b>{vm.day}</b></span><span className="st">{t(badge.text)}</span></div>
       <div className="bd"><h2>{vm.title}</h2>
         <div className="mw-line"><span className="mw-avs"><Av cls="avM" t={vm.host.a} seed={vm.host.seed} /></span><span>{hostLine(vm, t)}</span></div>
         <p className="mw-p s">{[vm.when, vm.venue ?? t(DX.venueTbd)].join(" · ")}</p>
@@ -361,7 +362,7 @@ export function NsEventDetailScreen({ vm, status, actions, overlay: initialOverl
       ) : (
         <div className="mw-sheet" role="dialog" aria-modal="true" aria-label={t(DX.cTitle)}><span className="gr" />
           <div className="sh"><div className="t"><b>{t(DX.cTitle)}</b><span>{t(DX.cSub)}</span></div><span className="sp" /><span className="ib3 xs" aria-label={t(DX.cKeepGoing)} {...go(() => setOverlay(null), actions.cancelBusy)}><I n="x" /></span></div>
-          <div className="mw-obj"><span className="mw-th" style={vm.cover ? { backgroundImage: `url('${vm.cover}')` } : undefined} /><div className="m"><b>{vm.title}</b><span>{vm.cancel.sub}</span></div></div>
+          <div className="mw-obj"><span className="mw-th" style={nsCoverStyle(vm.cover, vm.eventId, { withIcon: false })} /><div className="m"><b>{vm.title}</b><span>{vm.cancel.sub}</span></div></div>
           <div className="mw-ul">{vm.cancel.fee ? <div><I n="wallet" /><span>{t(DX.cFee, { fee: vm.cancel.fee.toLocaleString("en-US") })}</span></div> : null}<div><I n="check" /><span>{t(DX.cKeep, { n: vm.cancel.wanted })}</span></div></div>
           <div className="mw-btns w"><span className="btnS" {...go(() => setOverlay(null), actions.cancelBusy)}>{t(DX.cKeepGoing)}</span><span className="btnP" style={off(actions.cancelBusy)} {...go(doCancel, actions.cancelBusy)}>{t(DX.cDo)}</span></div>
         </div>

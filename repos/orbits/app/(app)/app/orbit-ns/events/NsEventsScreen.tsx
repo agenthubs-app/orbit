@@ -20,6 +20,7 @@ import { translator as assessTranslator } from "../../orbit-2026/events/Assessme
 import { eventsApi, newIdempotencyKey, pollAssessment } from "../../orbit-2026/events/events-api";
 import { NsShell } from "../NsShell";
 import { I, NS_LIST_SEP, useNsText, type NsText, type NsTextFn } from "../ns-ui";
+import { nsCoverStyle } from "../ns-cover";
 import { useDismiss, usePlace } from "../network/NsNetworkFilters";
 import { NS_EVENTS_DEFAULT_QUERY, nsEventsMatchCount, useNsEventsLive } from "./events-live";
 import { NS_AREA_LABEL, NS_FORMAT_LABEL, NS_PERIOD_LABEL, NS_THEME_LABEL } from "./events-copy";
@@ -163,7 +164,7 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
   const factText = (f: NsEventCard["facts"][number]) => (f.n === null ? null : <>{" "}<b>{f.n}</b>{" "}{t(UNIT[f.unit ?? "people"])}</>);
   const dcard = (c: NsEventCard) => (
     <div key={c.id} className={`card hov ec ${c.past ? "past" : ""}`} {...go(nav(c.href))}>
-      <div className="cv" style={c.cover ? { backgroundImage: `url('${c.cover}')` } : undefined}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: c.month } })}</small><b>{c.day}</b></span>{c.badge ? <span className={`st ${c.badge.kind === "ended" ? "" : c.badge.kind}`}>{t(c.badge.text)}</span> : null}</div>
+      <div className="cv" style={nsCoverStyle(c.cover, c.id)}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: c.month } })}</small><b>{c.day}</b></span>{c.badge ? <span className={`st ${c.badge.kind === "ended" ? "" : c.badge.kind}`}>{t(c.badge.text)}</span> : null}</div>
       <div className="bd"><b>{c.title}</b><span className="w"><I n="clock" />{c.when}</span>
         <div className="fx">{c.facts.map((f, i) => <span key={i}><I n={f.icon} />{t(f.label)}{factText(f)}</span>)}</div>
         <div className="ft"><span>{c.count !== null ? t({ t: { ja: "参加 {n} 名", zh: "{n} 人参加", en: "{n} going" }, p: { n: c.count } }) : ""}</span><span>{c.host ?? ""}</span></div></div>
@@ -171,7 +172,7 @@ function NsEventsView({ vm, live, initialSheet = false, query, setQuery, search,
   );
   const mcard = (c: NsEventCard) => (
     <div key={c.id} className="card mw-cover" {...go(nav(c.href))}>
-      <div className="cv" style={c.cover ? { backgroundImage: `url('${c.cover}')` } : undefined}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: c.month } })}</small><b>{c.day}</b></span>{c.badge ? <span className="st">{t(c.badge.text)}</span> : null}</div>
+      <div className="cv" style={nsCoverStyle(c.cover, c.id)}><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: c.month } })}</small><b>{c.day}</b></span>{c.badge ? <span className="st">{t(c.badge.text)}</span> : null}</div>
       <div className="bd"><b>{c.title}</b><p className="mw-p s">{c.when}</p>
         {c.facts.length ? <p className="mw-p s">{c.facts.map((f, i) => <span key={i} style={{ display: "contents" }}>{i ? " · " : ""}{t(f.label)}{factText(f)}</span>)}</p> : null}
         <div className="mw-line"><span>{c.count !== null ? t({ t: { ja: "参加 {n} 名", zh: "{n} 人参加", en: "{n} going" }, p: { n: c.count } }) : ""}</span><span className="sp" /><span>{c.host ?? ""}</span></div></div>
