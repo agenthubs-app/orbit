@@ -1,10 +1,11 @@
 {
-  "_note": "N2 full scope #23–30, 32 views retained; #22 remains G2h. Only #23/#26/#29/#30 implemented. #24/#25/#27/#28 are blocked and must not be counted as passed; exact dependencies in the N2 handoff.",
+  "_note": "N2/N2b/N2c #23–30: all 32 views retained; N2c uses natural 1033px viewport for #24 mobile and drawer presentation for #28. Data attributions: attribution-NS-inbox-2.json.",
   "defaults": {
     "app-origin": "http://localhost:3043",
     "login": "qa@orbit.test",
     "grid": 100,
-    "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+    "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+    "attribution": "scripts/visual/attribution-NS-inbox-2.json"
   },
   "sources": [
     "repos/orbits/app/(app)/app/orbit-ns/inbox/**",
@@ -73,7 +74,7 @@
       "themes": [
         "light"
       ],
-      "note": "N2 #24 BLOCKED: see handoff; not counted as implemented"
+      "note": "N2b/N2c #24"
     },
     {
       "id": "W-NS-IB2-24D",
@@ -84,7 +85,7 @@
       "themes": [
         "dark"
       ],
-      "note": "N2 #24 BLOCKED: see handoff; not counted as implemented",
+      "note": "N2b/N2c #24",
       "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
     },
     {
@@ -96,9 +97,9 @@
       "themes": [
         "light"
       ],
-      "note": "N2 #24 BLOCKED: see handoff; not counted as implemented",
+      "note": "N2b/N2c #24",
       "viewport-only": true,
-      "height": 844
+      "height": 1033
     },
     {
       "id": "W-NS-IB2-24MD",
@@ -109,9 +110,9 @@
       "themes": [
         "dark"
       ],
-      "note": "N2 #24 BLOCKED: see handoff; not counted as implemented",
+      "note": "N2b/N2c #24",
       "viewport-only": true,
-      "height": 844
+      "height": 1033
     },
     {
       "id": "W-NS-IB2-25L",
@@ -122,7 +123,7 @@
       "themes": [
         "light"
       ],
-      "note": "N2 #25 BLOCKED: see handoff; not counted as implemented"
+      "note": "N2b/N2c #25"
     },
     {
       "id": "W-NS-IB2-25D",
@@ -133,7 +134,7 @@
       "themes": [
         "dark"
       ],
-      "note": "N2 #25 BLOCKED: see handoff; not counted as implemented",
+      "note": "N2b/N2c #25",
       "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
     },
     {
@@ -145,7 +146,7 @@
       "themes": [
         "light"
       ],
-      "note": "N2 #25 BLOCKED: see handoff; not counted as implemented",
+      "note": "N2b/N2c #25",
       "viewport-only": true,
       "height": 844
     },
@@ -158,7 +159,7 @@
       "themes": [
         "dark"
       ],
-      "note": "N2 #25 BLOCKED: see handoff; not counted as implemented",
+      "note": "N2b/N2c #25",
       "viewport-only": true,
       "height": 844
     },
@@ -224,7 +225,7 @@
       "themes": [
         "light"
       ],
-      "note": "N2 #27 BLOCKED: see handoff; not counted as implemented"
+      "note": "N2b/N2c #27"
     },
     {
       "id": "W-NS-IB2-27D",
@@ -235,7 +236,7 @@
       "themes": [
         "dark"
       ],
-      "note": "N2 #27 BLOCKED: see handoff; not counted as implemented",
+      "note": "N2b/N2c #27",
       "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
     },
     {
@@ -247,7 +248,7 @@
       "themes": [
         "light"
       ],
-      "note": "N2 #27 BLOCKED: see handoff; not counted as implemented",
+      "note": "N2b/N2c #27",
       "viewport-only": true,
       "height": 844
     },
@@ -260,7 +261,7 @@
       "themes": [
         "dark"
       ],
-      "note": "N2 #27 BLOCKED: see handoff; not counted as implemented",
+      "note": "N2b/N2c #27",
       "viewport-only": true,
       "height": 844
     },
@@ -273,7 +274,7 @@
       "themes": [
         "light"
       ],
-      "note": "N2 #28 BLOCKED: see handoff; not counted as implemented"
+      "note": "N2b/N2c #28"
     },
     {
       "id": "W-NS-IB2-28D",
@@ -284,7 +285,7 @@
       "themes": [
         "dark"
       ],
-      "note": "N2 #28 BLOCKED: see handoff; not counted as implemented",
+      "note": "N2b/N2c #28",
       "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
     },
     {
@@ -296,9 +297,9 @@
       "themes": [
         "light"
       ],
-      "note": "N2 #28 BLOCKED: see handoff; not counted as implemented",
+      "note": "N2b/N2c #28",
       "viewport-only": true,
-      "height": 844
+      "height": 991
     },
     {
       "id": "W-NS-IB2-28MD",
@@ -309,9 +310,9 @@
       "themes": [
         "dark"
       ],
-      "note": "N2 #28 BLOCKED: see handoff; not counted as implemented",
+      "note": "N2b/N2c #28",
       "viewport-only": true,
-      "height": 844
+      "height": 991
     },
     {
       "id": "W-NS-IB2-29L",
