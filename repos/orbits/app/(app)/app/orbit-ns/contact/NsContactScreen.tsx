@@ -228,7 +228,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
             <span className="gr" />
             <div className="sh"><b>{t(CX.more)}</b><span className="sp" /><span className="ib3 xs" aria-label="×" {...go(() => setSheet(null))}><I n="x" /></span></div>
             <div className="mw-obj"><Av cls="avM" t={vm.initial} seed={vm.id} avatar={vm.avatar} /><div className="m"><b>{vm.name}</b>{vm.orgShort ? <span>{vm.orgShort}</span> : null}</div></div>
-            <div className="mw-ml">{menuItems.map(([icon, label, run]) => <div key={icon} className="mw-mi" role="menuitem" {...go(pick(run))}><J n={icon} /><span>{label}</span></div>)}</div>
+            <div className="mw-ml">{menuItems.map(([icon, label, run]) => <div key={icon} className="mw-mi" role="menuitem" {...go(pick(run))}><J n={icon === "trash" ? "x" : icon} /><span>{label}</span></div>)}</div>
           </div>
         </>
       ) : null}

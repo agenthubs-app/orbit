@@ -514,7 +514,8 @@ function dataDict(v) {
   const dir = resolve(REPO_ROOT, String(v["data-i18n"]));
   const src = readdirSync(dir).filter((f) => /\.[jt]sx?$/u.test(f)).map((f) => readFileSync(join(dir, f), "utf8")).join("\n");
   const out = {};
-  if (existsSync(dictFile)) for (const [k, t] of Object.entries(JSON.parse(readFileSync(dictFile, "utf8")))) if (/[\u3040-\u30ff\u3400-\u9fff]/u.test(k) && t?.[v.lang] && src.includes(k)) out[k] = t[v.lang];
+  // \u5355\u5b57\uff08\u6708 / \u65e5 \u2026\uff09\u548c\u5e26\u4e0a\u4e0b\u6587\u7684\u952e\uff08key@ctx\uff09\u662f\u754c\u9762\u6587\u5b57\uff0c\u4e0d\u662f\u793a\u4f8b\u6570\u636e\uff1a\u5355\u5b57\u5728\u6e90\u7801\u91cc\u5fc5\u7136\u300c\u51fa\u73b0\u300d\uff0c\u4f1a\u628a\u4ea7\u54c1\u7684\u754c\u9762\u6587\u5b57\u6362\u6210\u8bcd\u5178\u91cc\u522b\u5904\u7684\u8bd1\u6587\u3002
+  if (existsSync(dictFile)) for (const [k, t] of Object.entries(JSON.parse(readFileSync(dictFile, "utf8")))) if ([...k].length > 1 && !k.includes("@") && /[\u3040-\u30ff\u3400-\u9fff]/u.test(k) && t?.[v.lang] && src.includes(k)) out[k] = t[v.lang];
   dataDictMemo.set(key, out);
   return out;
 }

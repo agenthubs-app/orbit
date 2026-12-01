@@ -90,7 +90,7 @@ const TX = {
   completed: { ja: "完了にしました", zh: "已标记完成", en: "Marked done" },
   undo: { ja: "元に戻す", zh: "撤销", en: "Undo" },
   close: { ja: "閉じる", zh: "关闭", en: "Close" },
-  subToday: { ja: "今日 ", zh: "今天 ", en: "today " },
+  subToday: { ja: "今日 ", zh: "今天 ", en: "Today " },
   subUnit: { ja: " 件", zh: " 项", en: "" },
   subOverdue: { ja: "期限超過 {n} 件", zh: "逾期 {n} 项", en: "{n} overdue" },
   subDone: { ja: " · 今週の完了 {n}", zh: " · 本周完成 {n}", en: " · {n} done this week" },
