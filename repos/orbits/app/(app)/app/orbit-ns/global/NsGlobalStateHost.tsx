@@ -1,24 +1,26 @@
 "use client";
 
-import { createElement, Fragment, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { createElement, Fragment, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, useSearchParams } from "next/navigation";
 import { SHELL_TOAST_EVENT } from "../../orbit-2026/shell/shell-toast-bridge";
-import { createToast, pushToast, removeToast, type ToastInput, type ToastState } from "../../orbit-2026/ui/toast-model";
+import { createToast, type ToastInput, type ToastState } from "../../orbit-2026/ui/toast-model";
 import { nsDesignFixtureOn } from "../ns-routes";
 import { useNsPages } from "../ns-pages-context";
 import { NsRoot, useNsText } from "../ns-ui";
 import { useMobile } from "../overlays/ns-overlay";
 import { NsGlobalFixtureBackdrop, type NsDesignNode } from "./NsGlobalFixtureBackdrop";
 import { NsGlobalFailureCard, NsGlobalToastStack, NsOfflineStateBar, NsVersionStateBar } from "./NsGlobalStates";
+import { installNsToastSink, nsToastSnapshot, nsToastServerSnapshot, subscribeNsToasts, setNsToastAccount, pushNsToast, dismissNsToast } from "./global-toast-bridge";
+import { observeNsDeployment } from "./version-live";
 import { GLOBAL_STATE as C } from "./global-state-copy";
 
 type Fixture = typeof import("../../../../../shared/mock/ns-design/global-state");
 type Scenario = keyof Fixture["globalStateBoards"];
 const SCENARIOS: readonly string[] = ["toast", "offline", "version", "retry", "notFound", "error"];
 
-/** One NsShell mount. Live integration awaits the shared viewport anchoring for stacks. */
-export function NsGlobalStateHost({ children, enableToasts = false }: { children: ReactNode; enableToasts?: boolean }) {
+/** One NsShell mount owns the visible viewport stack and factual connectivity/version states. */
+export function NsGlobalStateHost({ children, enableToasts = false, enableStatus = false, accountId }: { children: ReactNode; enableToasts?: boolean; enableStatus?: boolean; accountId?: string | null }) {
   const pages = useNsPages();
   const mobile = useMobile();
   const search = useSearchParams();
@@ -28,7 +30,8 @@ export function NsGlobalStateHost({ children, enableToasts = false }: { children
   const fixtureOn = nsDesignFixtureOn("search", { NODE_ENV: process.env.NODE_ENV, ORBIT_REDESIGN_MOCK: process.env.NEXT_PUBLIC_ORBIT_NS_GLOBAL_FIXTURE ?? (pages.includes("search") ? "ns-search" : "") });
   const specimen = fixtureOn && pages.includes("search") && SCENARIOS.includes(scenario) ? scenario as Scenario : null;
   const [fixture, setFixture] = useState<Fixture | null>(null);
-  const [stack, setStack] = useState<ToastState[]>([]);
+  const stack = useSyncExternalStore(subscribeNsToasts, nsToastSnapshot, nsToastServerSnapshot);
+  useLayoutEffect(() => { if (!specimen && enableToasts) setNsToastAccount(accountId); }, [accountId, specimen, enableToasts]);
   const [frames, setFrames] = useState<{ desktop: Element; mobile: Element } | null>(null);
   useEffect(() => {
     if (!specimen) { setFixture(null); return; }
@@ -36,27 +39,42 @@ export function NsGlobalStateHost({ children, enableToasts = false }: { children
     void import("../../../../../shared/mock/ns-design/global-state").then(value => { if (alive) setFixture(value); });
     return () => { alive = false; };
   }, [specimen]);
+  const [offline, setOffline] = useState(false);
+  const [deployment, setDeployment] = useState<string | null>(null);
   useEffect(() => {
-    // .gl-tsts / .mw-tsts are absolute in kit. Do not consume an event and suppress
-    // its existing fallback until the shared frame can anchor the stack to the viewport.
-    if (specimen || !enableToasts) return;
+    if (specimen || !enableStatus) return;
+    const update = () => setOffline(navigator.onLine === false);
+    update();
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    const stopVersion = observeNsDeployment(setDeployment);
+    return () => { window.removeEventListener("online", update); window.removeEventListener("offline", update); stopVersion(); };
+  }, [specimen, enableStatus]);
+  useEffect(() => {
+    if (specimen || (!enableToasts && !enableStatus)) return;
     const root = Array.from(document.querySelectorAll(".ns-root")).find(element => element.getClientRects().length);
     const desktop = root?.querySelector(".m3.ns-d");
     const mobile = root?.querySelector(".m3.ns-m");
     setFrames(desktop && mobile ? { desktop, mobile } : null);
+    if (!enableToasts) return;
+    const uninstall = installNsToastSink();
     const receive = (event: Event) => {
       const detail = (event as CustomEvent<{ input: ToastInput; handled: boolean }>).detail;
       if (!detail?.input?.message || detail.handled) return;
       detail.handled = true;
-      setStack(current => pushToast(current, createToast({ ...detail.input, keep: detail.input.keep || Boolean(detail.input.undo) }, 0)));
+      pushNsToast(detail.input, 0);
     };
     window.addEventListener(SHELL_TOAST_EVENT, receive);
-    return () => window.removeEventListener(SHELL_TOAST_EVENT, receive);
-  }, [specimen, pathname, enableToasts]);
-  const dismiss = (id: number) => setStack(current => removeToast(current, id));
+    return () => { window.removeEventListener(SHELL_TOAST_EVENT, receive); uninstall(); };
+  }, [specimen, pathname, enableToasts, enableStatus]);
+  const dismiss = dismissNsToast;
   if (specimen && fixture) return <GlobalStateSpecimen key={specimen} scenario={specimen} boards={fixture.globalStateBoards[specimen]} />;
   // Only the visible frame owns countdowns; a hidden copy must not dismiss a hovered toast.
-  return <>{children}{frames && stack.length ? createPortal(<NsGlobalToastStack stack={stack} mobile={mobile} dismiss={dismiss} />, mobile ? frames.mobile : frames.desktop) : null}</>;
+  return <>{children}{frames ? createPortal(<>
+    {stack.length ? <NsGlobalToastStack stack={stack} mobile={mobile} dismiss={dismiss} /> : null}
+    {enableStatus && offline ? <NsOfflineStateBar mobile={mobile} pending={0} viewport />
+      : enableStatus && deployment ? <NsVersionStateBar mobile={mobile} onReload={() => window.location.reload()} viewport /> : null}
+  </>, mobile ? frames.mobile : frames.desktop) : null}</>;
 }
 
 // Replace only explicit specimen slots, leaving the existing generic backdrop renderer unchanged.

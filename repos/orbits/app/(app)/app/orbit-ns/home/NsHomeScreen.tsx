@@ -11,7 +11,8 @@ import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 import { useOrbitLanguage } from "../../orbit-language-context";
 import { NsBone } from "../ns-loading";
 import { emptyNsHomeFrame, nsHomeFrame, type NsHomeFrameVM } from "./home-loading";
-import { NsShell } from "../NsShell";
+import { NsHomeWorkspace } from "../global/NsMeMenuHomeEditor";
+import { useHomeLayout } from "../../orbit-2026/home/use-home-layout";
 import { I, useNsText, type NsText, type NsTextFn } from "../ns-ui";
 import { nsCoverStyle } from "../ns-cover";
 import { NS_LIST_SEP } from "../ns-text";
@@ -42,13 +43,18 @@ function MetaCell({ lead, label, sub, warn }: { lead: ReactNode; label: string; 
 
 /** 演示数据（门禁）传 fixture；否则读现有接口（home-live.ts）。 */
 export function NsHomeScreen({ fixture }: { fixture?: NsHomeVM }) {
-  if (fixture) return <NsNetworkActions><NsHomeView vm={fixture} closeGuide={() => undefined} /></NsNetworkActions>;
+  if (fixture) return <NsNetworkActions><NsHomeView vm={fixture} closeGuide={() => undefined} design /></NsNetworkActions>;
   return <NsHomeLiveScreen />;
 }
 
 function NsHomeLiveScreen() {
   const live = useNsHomeLive();
-  return <NsNetworkActions><NsHomeView vm={live.vm} closeGuide={live.closeGuide} /></NsNetworkActions>;
+  const layout = useHomeLayout();
+  const { language } = useOrbitLanguage();
+  const now = new Date();
+  // Do not paint the default cards and then move them after a cold customized-layout read.
+  const vm = layout.state === "loading" ? { ...emptyNsHomeFrame(now), date: headDate(now, language) } : live.vm;
+  return <NsNetworkActions><NsHomeView vm={vm} closeGuide={live.closeGuide} /></NsNetworkActions>;
 }
 
 /** 「ほかに聞きたいこと」：设计稿是一行文字；透明 input 盖在整行上（同人脈 SearchBox），Enter / 送信 → iOrbit。 */
@@ -64,7 +70,7 @@ function AskBox({ placeholder, onAsk }: { placeholder: string; onAsk: (q: string
   );
 }
 
-function NsHomeView({ vm: input, closeGuide }: { vm: NsHomeVM | NsHomeFrameVM; closeGuide: () => void }) {
+function NsHomeView({ vm: input, closeGuide, design = false }: { vm: NsHomeVM | NsHomeFrameVM; closeGuide: () => void; design?: boolean }) {
   const { vm, pending } = nsHomeFrame(input);
   const router = useRouter();
   const actions = useNsNetworkActions();
@@ -164,27 +170,27 @@ function NsHomeView({ vm: input, closeGuide }: { vm: NsHomeVM | NsHomeFrameVM; c
             <span className="s">{pending.kpis[i] ? <NsBone w="70%" h="1em" /> : k.mobileSub.kind === "up" ? <><span className="pill up sm"><em className="ar">↑</em> {k.mobileSub.n}</span>{k.mobileSub.tail ? t(k.mobileSub.tail) : null}</> : t(k.mobileSub.text)}</span></div>
         ))}
       </div>
-      {fresh ? <div className="card mw-list"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="sp" /></div><div className="mw-empty inl"><span>{t(vm.hasContacts ? { ja: "今日やることはありません", zh: "今天没有要做的事", en: "Nothing to do today" } : { ja: "名刺を登録すると、お礼や連絡の予定がここに並びます", zh: "登记名片后，致谢和联系的安排会列在这里", en: "Add cards and your thank-yous and follow-ups will show up here" })}</span>{vm.hasContacts ? null : <Link className="btn3 xs p" href={ADD_SCAN_HREF}><I n="scan" />{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</Link>}</div></div>
-        : <div className="card mw-list"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="cnt3">{pending.todo ? <NsBone w={14} h={12} /> : vm.todo!.total}</span><span className="sp" /><Link href="/app/tasks?tab=todo">{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
+      {fresh ? <div className="card mw-list" data-ns-home-key="today"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="sp" /></div><div className="mw-empty inl"><span>{t(vm.hasContacts ? { ja: "今日やることはありません", zh: "今天没有要做的事", en: "Nothing to do today" } : { ja: "名刺を登録すると、お礼や連絡の予定がここに並びます", zh: "登记名片后，致谢和联系的安排会列在这里", en: "Add cards and your thank-yous and follow-ups will show up here" })}</span>{vm.hasContacts ? null : <Link className="btn3 xs p" href={ADD_SCAN_HREF}><I n="scan" />{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</Link>}</div></div>
+        : <div className="card mw-list" data-ns-home-key="today"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="cnt3">{pending.todo ? <NsBone w={14} h={12} /> : vm.todo!.total}</span><span className="sp" /><Link href="/app/tasks?tab=todo">{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
           {(pending.todo ? todos : vm.mobileTodo).map(todoM)}</div>}
       {pending.events || vm.mobileEvents.items.length ? <>
-        <div className="mw-sec"><b>{t(vm.mobileEvents.mode === "past" ? { ja: "過去のイベント", zh: "以往活动", en: "Past events" } : { ja: "これからのイベント", zh: "接下来的活动", en: "Upcoming events" })}</b><span>{t({ t: { ja: "{n}件", zh: "{n} 个", en: "{n}" }, p: { n: pending.events ? "" : vm.mobileEvents.total } })}</span><span className="sp" /><Link href={vm.mobileEvents.href}>{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
-        <div className="mw-hs">{(pending.events ? events : vm.mobileEvents.items).map(eventM)}</div>
+        <div className="mw-sec" data-ns-home-key="pastEvents"><b>{t(vm.mobileEvents.mode === "past" ? { ja: "過去のイベント", zh: "以往活动", en: "Past events" } : { ja: "これからのイベント", zh: "接下来的活动", en: "Upcoming events" })}</b><span>{t({ t: { ja: "{n}件", zh: "{n} 个", en: "{n}" }, p: { n: pending.events ? "" : vm.mobileEvents.total } })}</span><span className="sp" /><Link href={vm.mobileEvents.href}>{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
+        <div className="mw-hs" data-ns-home-key="pastEvents">{(pending.events ? events : vm.mobileEvents.items).map(eventM)}</div>
       </> : null}
-      {nudge ? <div className="card mw-nudge">
+      {nudge ? <div className="card mw-nudge" data-ns-home-key="askOrbit">
         {nudge.ctx ? <div className="ctx" {...go(nav(nudge.href))}><span className="th" style={nudge.ctx.cover ? { backgroundImage: `url('${nudge.ctx.cover}')` } : undefined} /><div className="m"><b>{nudge.ctx.title}</b><span>{t(nudge.ctx.sub)}</span></div><span className="src"><I n="sparkle" />iOrbit</span></div> : null}
         <h4 {...go(nav(nudge.href))}>{nudge.headline}</h4>
         {npRow}
         {nudgeFoot}
       </div> : null}
-      <div className="mw-sec x"><b>{t({ ja: "あなたの紹介カード", zh: "你的介绍卡", en: "Your intro card" })}</b><span className="sp" /><span className="pg"><i style={{ "--p": `${vm.me.score}%` } as CSSProperties}><u /></i>{pending.me ? <NsBone w={32} h={12} /> : `${vm.me.score}%`}</span><Link className="btn3 xs" href={vm.me.editHref}><I n="pen" />{t({ ja: "編集", zh: "编辑", en: "Edit" })}</Link></div>
-      <div className="mw-paper" {...go(nav(vm.me.editHref))}><div className="pc">
+      <div className="mw-sec x" data-ns-home-key="intro"><b>{t({ ja: "あなたの紹介カード", zh: "你的介绍卡", en: "Your intro card" })}</b><span className="sp" /><span className="pg"><i style={{ "--p": `${vm.me.score}%` } as CSSProperties}><u /></i>{pending.me ? <NsBone w={32} h={12} /> : `${vm.me.score}%`}</span><Link className="btn3 xs" href={vm.me.editHref}><I n="pen" />{t({ ja: "編集", zh: "编辑", en: "Edit" })}</Link></div>
+      <div className="mw-paper" data-ns-home-key="intro" {...go(nav(vm.me.editHref))}><div className="pc">
         <div className="co"><i />{pending.me ? <NsBone w="8em" h="1em" /> : vm.me.company}</div>
         <div className="nm"><small>{pending.me ? <NsBone w="5em" h="1em" /> : vm.me.role}</small><b>{pending.me ? <NsBone w="6em" h="1em" /> : vm.me.name}</b><span>{pending.me ? <NsBone w="12em" h="1em" /> : vm.me.offering ?? ""}</span></div>
         <div className="ct">{vm.me.contacts.map((c) => <span key={c.text}><I n={c.icon} />{c.text}</span>)}</div></div></div>
-      {missingText ? <div className="mw-papernote"><span>{missingText}</span><span className="sp" /><Link className="btn3 xs" href={vm.me.missingHref}><I n="plus" />{t({ ja: "追加", zh: "添加", en: "Add" })}</Link></div> : null}
-      <div className="mw-sec"><b>{t({ ja: "人脈を増やす", zh: "扩展人脉", en: "Grow your network" })}</b><span className="sp" /></div>
-      <div className="mw-add raised c">
+      {missingText ? <div className="mw-papernote" data-ns-home-key="intro"><span>{missingText}</span><span className="sp" /><Link className="btn3 xs" href={vm.me.missingHref}><I n="plus" />{t({ ja: "追加", zh: "添加", en: "Add" })}</Link></div> : null}
+      <div className="mw-sec" data-ns-home-key="growNetwork"><b>{t({ ja: "人脈を増やす", zh: "扩展人脉", en: "Grow your network" })}</b><span className="sp" /></div>
+      <div className="mw-add raised c" data-ns-home-key="growNetwork">
         <div {...go(nav(ADD_SCAN_HREF))}><span className="ill meishi"><i /></span><b>{t({ ja: "名刺スキャン", zh: "扫描名片", en: "Scan cards" })}</b><span>{t({ ja: "撮るだけ", zh: "拍一下就好", en: "Just snap" })}</span></div>
         <div {...go(() => actions.log())}><span className="ill memo"><i /></span><b>{t({ ja: "交流を記録", zh: "记录往来", en: "Log interaction" })}</b><span>{t({ ja: "ひとことで", zh: "一句话", en: "In a sentence" })}</span></div>
         <div {...go(actions.invite)}><span className="ill qr"><i /></span><b>{t({ ja: "交換用 QR", zh: "交换用 QR", en: "Swap QR" })}</b><span>{t({ ja: "読んでもらう", zh: "让对方扫码", en: "Let them scan" })}</span></div>
@@ -192,7 +198,7 @@ function NsHomeView({ vm: input, closeGuide }: { vm: NsHomeVM | NsHomeFrameVM; c
     </>
   );
 
-  return <NsShell active="home" main={desktop} mobile={mobile} />;
+  return <NsHomeWorkspace main={desktop} mobile={mobile} visualFixture={design} />;
 }
 
 function Kpi({ k, t, onOpen, pending = false }: { k: NsHomeKpi; t: T; onOpen?: () => void; pending?: boolean }) {

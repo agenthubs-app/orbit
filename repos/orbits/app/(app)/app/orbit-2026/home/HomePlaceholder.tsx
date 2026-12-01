@@ -31,7 +31,7 @@ import { RailAsk, RecentSessions, useRecentSessions } from "./RailParts";
 import shellStyles from "../shell/shell.module.css";
 
 type T = (key: keyof typeof homeCopy) => string;
-const TITLE: Record<HomeWidgetKey, keyof typeof homeCopy> = {
+const TITLE: Partial<Record<HomeWidgetKey, keyof typeof homeCopy>> = {
   today: "today", pending: "pending", week: "week", planScore: "planScore", nextEvent: "nextEvent",
   eventPick: "eventPick", network: "network", secretary: "secretary", memo: "memo", deadline: "week",
 };
@@ -67,7 +67,7 @@ function HomeWorkspace() {
   const onboardingFlow = useProfileOnboardingFlow();
   const onboarding = unfinishedOnboarding(onboardingFlow);
   const contactCopy = homeContactCopyKeys(guide.kind === "ready" && guide.data.kind === "progress" ? guide.data : null);
-  const items = editing ? draft ?? [...layout.web] : layout.web;
+  const items = (editing ? draft ?? [...layout.web] : layout.web).filter(slot => !slot.hidden && TITLE[slot.key]);
   const recommendations = homeRailSuggestions({
     secretary: secretary.kind === "ready" ? secretary.data : null,
     todo: railTodo.kind === "ready" ? railTodo.data : null,
@@ -81,7 +81,7 @@ function HomeWorkspace() {
   const enter = () => { if (state === "error") return; setDraft([...layout.web]); setEditRevision(layout.revision); setEditing(true); };
   const finish = async () => {
     if (!draft || JSON.stringify(draft) === JSON.stringify(layout.web)) { setEditing(false); return; }
-    const result = await save({ web: draft }, editRevision ?? undefined);
+    const result = await save({ web: [...draft.filter(slot => TITLE[slot.key]), ...layout.web.filter(slot => !TITLE[slot.key])] }, editRevision ?? undefined);
     if (result.kind === "saved") setEditing(false);
     else if (result.kind === "conflict") { setDraft(null); setEditing(false); toast.error(t("unavailable")); }
     else toast.error(t("unavailable"), { action: { label: t("retry"), onSelect: () => void finish() } });
@@ -89,7 +89,7 @@ function HomeWorkspace() {
   const remove = (key: HomeWidgetKey) => {
     const before = [...items];
     setDraft(removeHomeWidget(before, key));
-    toast.info(t(TITLE[key]), { undo: () => setDraft(before) });
+    toast.info(t(TITLE[key] ?? "today"), { undo: () => setDraft(before) });
   };
   const dismissHint = async () => {
     setHintHidden(true);
@@ -132,26 +132,26 @@ function HomeWorkspace() {
       {state !== "error" && state !== "loading" ? <>
         {!editing && !layout.hintDismissedAt && !hintHidden ? <div className={styles.hint}><Icon name="grid" size={16} /><span><span className={styles.hintPointer}>{t("hint")}</span><span className={styles.hintTouch}>{t("hintTouch")}</span></span><button type="button" className={`btn ${styles.hintClose}`} aria-label={t("close")} onClick={() => void dismissHint()}><Icon name="x" size={16} /></button></div> : null}
         {editing ? <div className={styles.hint}><Icon name="grid" size={16} /><span>{t("dragHint")}</span><button type="button" className={`btn ${styles.hintClose}`} aria-label={t("done")} onClick={() => void finish()}><Icon name="x" size={16} /></button></div> : null}
-        <div className={`${styles.grid} ${homeOpeningGeometry(layout) && JSON.stringify(items) === JSON.stringify(layout.web) ? styles.opening : ""}`}>
-          {items.map((slot, index) => <section key={slot.key} className={`${styles.card} ${slot.size === "m" ? styles.medium : styles.small} ${editing ? styles.editing : ""} ${drag.dragging === slot.key ? styles.dragging : ""}`} data-widget={slot.key} aria-label={t(TITLE[slot.key])}
+        <div className={`${styles.grid} ${homeOpeningGeometry(layout) && JSON.stringify(items) === JSON.stringify(layout.web.filter(slot => !slot.hidden && TITLE[slot.key])) ? styles.opening : ""}`}>
+          {items.map((slot, index) => <section key={slot.key} className={`${styles.card} ${slot.size === "m" ? styles.medium : styles.small} ${editing ? styles.editing : ""} ${drag.dragging === slot.key ? styles.dragging : ""}`} data-widget={slot.key} aria-label={t(TITLE[slot.key] ?? "today")}
             {...dragProps(slot.key)}
             onClickCapture={(event) => { if (!editing) return; event.preventDefault(); if (drag.consumeClick()) { event.stopPropagation(); return; } if (!(event.target as HTMLElement).closest("button")) setSizing(slot.key); }}
             // 2026-11-23：点卡片空白处也进对应的页（手机上只有右上角小箭头和行能点）：卡里标了 data-home-card-target 的链接优先（下一场活动 → 那场活动），否则卡头那页。
             onClick={(event) => {
               if (editing || (event.target as HTMLElement).closest("a, button, input, textarea, select, label, [role=button], [role=link]")) return;
               if (window.getSelection()?.toString()) return;
-              const target = event.currentTarget.querySelector<HTMLAnchorElement>("a[data-home-card-target]")?.getAttribute("href") ?? HOME_HEAD[slot.key].href;
+              const target = event.currentTarget.querySelector<HTMLAnchorElement>("a[data-home-card-target]")?.getAttribute("href") ?? HOME_HEAD[slot.key]?.href ?? "/app/home";
               router.push(target);
             }}>
             {editing ? <>
               {/* b11 #25: the − badge removes; clicking the card opens 小 4 列 / 中 8 列. ↑↓ stay for the keyboard (visible on focus). */}
-              <button type="button" data-no-drag="" className={`btn ${styles.minus}`} aria-label={`${t(TITLE[slot.key])} ${t("remove")}`} onClick={() => remove(slot.key)}>−</button>
+              <button type="button" data-no-drag="" className={`btn ${styles.minus}`} aria-label={`${t(TITLE[slot.key] ?? "today")} ${t("remove")}`} onClick={() => remove(slot.key)}>−</button>
               <div className={styles.controls} data-no-drag="">
-                <button type="button" className="btn" aria-label={`${t(TITLE[slot.key])} ${t("moveUp")}`} disabled={index === 0} onClick={() => setDraft(moveHomeWidget(items, slot.key, index - 1))}>↑</button>
-                <button type="button" className="btn" aria-label={`${t(TITLE[slot.key])} ${t("moveDown")}`} disabled={index === items.length - 1} onClick={() => setDraft(moveHomeWidget(items, slot.key, index + 1))}>↓</button>
-                <button type="button" className="btn" aria-label={`${t(TITLE[slot.key])} ${t("size")}`} aria-haspopup="menu" aria-expanded={sizing === slot.key} onClick={() => setSizing(slot.key)}>{slot.size === "s" ? t("small") : t("medium")}</button>
+                <button type="button" className="btn" aria-label={`${t(TITLE[slot.key] ?? "today")} ${t("moveUp")}`} disabled={index === 0} onClick={() => setDraft(moveHomeWidget(items, slot.key, index - 1))}>↑</button>
+                <button type="button" className="btn" aria-label={`${t(TITLE[slot.key] ?? "today")} ${t("moveDown")}`} disabled={index === items.length - 1} onClick={() => setDraft(moveHomeWidget(items, slot.key, index + 1))}>↓</button>
+                <button type="button" className="btn" aria-label={`${t(TITLE[slot.key] ?? "today")} ${t("size")}`} aria-haspopup="menu" aria-expanded={sizing === slot.key} onClick={() => setSizing(slot.key)}>{slot.size === "s" ? t("small") : t("medium")}</button>
               </div>
-              {sizing === slot.key ? <div className={styles.szpop} data-no-drag="" role="menu" aria-label={`${t(TITLE[slot.key])} ${t("size")}`}>
+              {sizing === slot.key ? <div className={styles.szpop} data-no-drag="" role="menu" aria-label={`${t(TITLE[slot.key] ?? "today")} ${t("size")}`}>
                 {(["s", "m"] as const).map((size) => <button key={size} type="button" role="menuitemradio" aria-checked={slot.size === size} className={`btn ${slot.size === size ? styles.on : ""}`}
                   onClick={() => { setDraft(resizeHomeWidget(items, slot.key, size)); setSizing(null); }}>{t(size === "s" ? "small" : "medium")}<small>{t(size === "s" ? "cols4" : "cols8")}</small></button>)}
               </div> : null}

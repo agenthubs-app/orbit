@@ -1,0 +1,25 @@
+/* N3c: viewport adaptation only, deliberately separate from generated kit copies.
+   A centred 1440px desktop frame has an 84px rail: content centre is viewport centre + 42px. */
+html :where(.ns-root) .m3 .gl-tsts:where(.ns-x-global, .ns-x-global *),
+html :where(.ns-root) .m3 .gl-sbar:where(.ns-x-global, .ns-x-global *) {
+  position: fixed;
+  left: calc(50% + 42px);
+}
+html :where(.ns-root) .m3.mw .mw-tsts.ns-x-global,
+html :where(.ns-root) .m3.mw .ns-global-status.ns-x-global {
+  position: fixed;
+  left: max(14px, calc(50% - 322px));
+  right: max(14px, calc(50% - 322px));
+  bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  transform: none;
+}
+html :where(.ns-root) .m3.mw .mw-tsts.up.ns-x-global {
+  bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+}
+/* The mobile board does not load the desktop global extension. Adding the viewport
+   scope must retain ns.css's authored mobile capsule, including in dark mode. */
+html :where(.ns-root) .m3.mw .mw-tsts.ns-x-global .tst,
+html :where(.ns-root) .m3.mw .ns-global-status.ns-x-global {
+  background: #1F1F22;
+  box-shadow: 0 12px 30px -10px rgba(0,0,0,.4);
+}

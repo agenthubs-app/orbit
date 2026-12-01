@@ -7,6 +7,8 @@ import { Icon, type IconName } from "./Icon";
 import { useOverlayHost, useStandardCopy } from "./Scope";
 import { createToast, disarmOwner, pushToast, removeToast, type ToastInput, type ToastState } from "./toast-model";
 import styles from "./Toast.module.css";
+import { useNsPages } from "../../orbit-ns/ns-pages-context";
+import { nsToastSink, releaseNsToastOwner } from "../../orbit-ns/global/global-toast-bridge";
 
 type ToastApi = { show: (input: ToastInput, owner: number) => void; dismiss: (id?: number) => void; release: (owner: number) => void };
 
@@ -17,11 +19,23 @@ let nextOwner = 1;
 // renders in the scope's overlay host: bottom-right 24, 420 wide, at most 3.
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [stack, setStack] = useState<ToastState[]>([]);
+  const newStyle = useNsPages().includes("search");
+  const source = useRef(Symbol("toast-provider")).current;
   const api = useMemo<ToastApi>(() => ({
-    show: (input, owner) => setStack((current) => pushToast(current, createToast(input, owner))),
-    dismiss: (id) => setStack((current) => (id === undefined ? current.slice(0, -1) : removeToast(current, id))),
-    release: (owner) => setStack((current) => disarmOwner(current, owner)),
-  }), []);
+    show: (input, owner) => {
+      const sink = newStyle ? nsToastSink() : null;
+      if (sink) sink.show(input, owner, source);
+      else setStack(current => pushToast(current, createToast(input, owner)));
+    },
+    dismiss: (id) => {
+      if (newStyle) nsToastSink()?.dismiss(source, id);
+      setStack(current => id === undefined ? current.slice(0, -1) : removeToast(current, id));
+    },
+    release: (owner) => {
+      if (newStyle) releaseNsToastOwner(owner);
+      setStack(current => disarmOwner(current, owner));
+    },
+  }), [newStyle, source]);
   const host = useOverlayHost();
   const view = (
     <div className={styles.stack} aria-live="polite" aria-relevant="additions">

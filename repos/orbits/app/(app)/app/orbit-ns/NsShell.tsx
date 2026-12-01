@@ -120,7 +120,7 @@ export function NsShell({ active, noActiveNav = false, main, mobile, mainStyle, 
     </nav>
   );
   return (
-    <NsGlobalStateHost>
+    <NsGlobalStateHost enableToasts={newPalette} enableStatus={newPalette} accountId={user?.id ?? null}>
       <NsRoot
         desktop={<>{desktopTop}{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{matchFixture.desktop ?? global.fixtureDesktop ?? main}{layers?.desktop}{shared?.desktop}{global.desktop}</section>{meMenu.desktopOverlay}{meMenu.desktopEditor}</>}
         mobile={matchFixture.mobile ?? (meMenu.fixtureMobile ? <>{meMenu.fixtureMobile}{meMenu.overlay}</> : page ? <><div className="mw-v">{page.body}</div>{page.bar}{layers?.mobileOverlay}{shared?.mobileOverlay}</>

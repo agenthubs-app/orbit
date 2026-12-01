@@ -7,10 +7,10 @@ import { useEffect, useRef, useState } from "react";
 import { signOutAndForget } from "../../orbit-sign-out";
 import { useNsText } from "../ns-ui";
 import { nsDesignFixtureOn } from "../ns-routes";
-import { NsModal, NsSheet, useMobile } from "../overlays/ns-overlay";
+import { NsSheet, useMobile } from "../overlays/ns-overlay";
 import { NsGlobalFixtureBackdrop } from "./NsGlobalFixtureBackdrop";
 import { NsMeMenuContent } from "./NsMeMenuContent";
-import { NsMeMenuHomeEditor } from "./NsMeMenuHomeEditor";
+import { NS_EDIT_HOME_EVENT } from "./home-edit-event";
 import { NsMeMenuDesktop } from "./NsMeMenuDesktop";
 import { ME_MENU } from "./memenu-copy";
 
@@ -24,7 +24,6 @@ export function useNsMeMenu(searchEnabled: boolean) {
   const mobile = useMobile();
   const user = useSession().data?.user;
   const [open, setOpen] = useState(false);
-  const [editing, setEditing] = useState(false);
   const [initialLast, setInitialLast] = useState(false);
   const [fixture, setFixture] = useState<Fixture | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
@@ -36,8 +35,8 @@ export function useNsMeMenu(searchEnabled: boolean) {
     void import("../../../../../shared/mock/ns-design/global-memenu").then(value => { if (alive) setFixture(value); });
     return () => { alive = false; };
   }, [scenario]);
-  useEffect(() => { setOpen(false); setEditing(false); }, [pathname]);
-  useEffect(() => { setOpen(false); setEditing(false); }, [mobile]);
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => { setOpen(false); }, [mobile]);
   const restore = () => requestAnimationFrame(() => {
     const target = trigger.current?.isConnected && trigger.current.getClientRects().length ? trigger.current : Array.from(document.querySelectorAll<HTMLElement>("[data-ns-me-trigger]")).find(element => element.getClientRects().length);
     target?.focus({ preventScroll: true });
@@ -46,21 +45,20 @@ export function useNsMeMenu(searchEnabled: boolean) {
   const me = fixture?.nsMeMenuPerson ?? { name: user?.name ?? "", email: user?.email ?? "", seed: user?.id ? `user:${user.id}` : null };
   const content = <NsMeMenuContent me={me} desktop={!mobile}
       onProfile={() => { close(); router.push("/app/profile"); }}
-      onEditHome={() => { setOpen(false); setEditing(true); }}
+      onEditHome={() => { setOpen(false); const detail = { handled: false }; window.dispatchEvent(new CustomEvent(NS_EDIT_HOME_EVENT, { detail })); if (!detail.handled) router.push("/app/home?edit=1"); }}
       onSettings={() => { close(); router.push("/app/settings"); }}
       onSignOut={() => { close(); void signOutAndForget("/app"); }} />;
   const overlay = open && (!scenario || fixture) ? mobile
     ? <NsSheet title={t(ME_MENU.title)} hideHeader scope="ns-x-mwg" manageFocus onClose={close}>{content}</NsSheet>
     : <NsMeMenuDesktop anchor={trigger} title={t(ME_MENU.title)} initialLast={initialLast} onClose={close}>{content}</NsMeMenuDesktop>
     : null;
-  const finishEditing = () => { setEditing(false); restore(); };
   return {
     title: t(ME_MENU.title), open, me,
     show: (element: HTMLElement, last = false) => { trigger.current = element; element.focus({ preventScroll: true }); setInitialLast(last); setOpen(value => !value); },
     overlay: mobile ? overlay : null,
     desktopOverlay: !mobile ? overlay : null,
-    desktopEditor: !mobile && editing ? <NsModal title={t(ME_MENU.editHome)} scope="ns-x-global" foot={null} onClose={finishEditing}><NsMeMenuHomeEditor desktop onClose={finishEditing} /></NsModal> : null,
+    desktopEditor: null,
     fixtureMobile: mobile && open && fixture ? <NsGlobalFixtureBackdrop nodes={fixture.nsMeMenuBackground} /> : null,
-    mobilePage: mobile && editing ? { body: <NsMeMenuHomeEditor onClose={finishEditing} />, bar: undefined } : null,
+    mobilePage: null,
   };
 }

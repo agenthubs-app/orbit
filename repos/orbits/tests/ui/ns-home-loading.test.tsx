@@ -51,8 +51,9 @@ test("home omits the name and its punctuation while loading or when the ready na
     stdin: { contents: `export {NsHomeScreen,NsHomeLoading} from './app/(app)/app/orbit-ns/home/NsHomeScreen';`, resolveDir: process.cwd(), loader: "tsx" },
     outfile: "/private/tmp/orbit-L2/home-presenter-test.cjs", bundle: true, packages: "external", format: "cjs", write: false, loader: { ".css": "empty" }, jsx: "automatic", logLevel: "silent",
     plugins: [{ name: "home-presenter-boundaries", setup(b) {
-      b.onResolve({ filter: /(?:NsShell|NsNetworkActions|ns-ui|ns-avatar|home-live|AddContactDoors|orbit-language-context|next\/navigation|next\/link)$/ }, args => ({ path: args.path, namespace: "presenter-test" }));
+      b.onResolve({ filter: /(?:NsShell|NsMeMenuHomeEditor|NsNetworkActions|ns-ui|ns-avatar|home-live|AddContactDoors|orbit-language-context|next\/navigation|next\/link)$/ }, args => ({ path: args.path, namespace: "presenter-test" }));
       b.onLoad({ filter: /.*/, namespace: "presenter-test" }, args => ({ contents:
+        args.path.endsWith("NsMeMenuHomeEditor") ? `export const NsHomeWorkspace=({main,mobile})=><><div data-screen="desktop">{main}</div><div data-screen="mobile">{mobile}</div></>;` :
         args.path.endsWith("NsShell") ? `export const NsShell=({main,mobile})=><><div data-screen="desktop">{main}</div><div data-screen="mobile">{mobile}</div></>;` :
         args.path.endsWith("NsNetworkActions") ? `export const NsNetworkActions=({children})=>children;export const useNsNetworkActions=()=>({log(){},invite(){}});` :
         args.path.endsWith("ns-ui") ? `import {nsText} from ${JSON.stringify(resolve("app/(app)/app/orbit-ns/ns-text.ts"))};export const useNsText=()=>(text,params)=>nsText(text,'ja',params);export const I=()=>null;` :

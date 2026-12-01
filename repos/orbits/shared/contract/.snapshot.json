@@ -13789,11 +13789,16 @@
     "home-layout.ts::HomeWidgetKey": {
       "kind": "enum",
       "values": [
+        "'askOrbit'",
         "'deadline'",
         "'eventPick'",
+        "'growNetwork'",
+        "'intro'",
         "'memo'",
         "'network'",
+        "'nextAction'",
         "'nextEvent'",
+        "'pastEvents'",
         "'pending'",
         "'planScore'",
         "'secretary'",
@@ -13813,6 +13818,11 @@
           "optional": false,
           "kind": "text",
           "type": "'s' | 'm'"
+        },
+        "hidden": {
+          "optional": true,
+          "kind": "text",
+          "type": "boolean"
         }
       }
     },
@@ -13821,6 +13831,11 @@
       "members": {
         "revision": {
           "optional": false,
+          "kind": "text",
+          "type": "number"
+        },
+        "schemaVersion": {
+          "optional": true,
           "kind": "text",
           "type": "number"
         },
@@ -13851,6 +13866,11 @@
       "members": {
         "expectedRevision": {
           "optional": false,
+          "kind": "text",
+          "type": "number"
+        },
+        "schemaVersion": {
+          "optional": true,
           "kind": "text",
           "type": "number"
         },

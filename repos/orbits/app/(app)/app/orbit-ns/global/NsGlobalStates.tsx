@@ -2,28 +2,30 @@
 
 import "../kit/ns-ext-global.css";
 import "../kit/ns-mobile-ext-mwg.css";
+import "./ns-ext-global-viewport.css";
 import { useEffect, useRef, useState } from "react";
 import type { ToastState } from "../../orbit-2026/ui/toast-model";
+import type { NsToastEntry } from "./global-toast-bridge";
 import { I, useNsText, type NsMsg } from "../ns-ui";
 import { go } from "../overlays/ns-overlay";
 import { GLOBAL_STATE as C } from "./global-state-copy";
 
 export function NsGlobalToastStack({ stack, mobile, dismiss, preview = false }: { stack: readonly ToastState[]; mobile: boolean; dismiss: (id: number) => void; preview?: boolean }) {
-  return <div className={mobile ? "mw-tsts up ns-x-mwg" : "gl-tsts ns-x-global"} aria-live="polite" aria-relevant="additions">
+  return <div className={mobile ? "mw-tsts up ns-x-mwg ns-x-global" : "gl-tsts ns-x-global"} aria-live="polite" aria-relevant="additions">
     {stack.map(toast => <GlobalToast key={toast.id} toast={toast} mobile={mobile} dismiss={dismiss} preview={preview} />)}
   </div>;
 }
 function GlobalToast({ toast, mobile, dismiss, preview }: { toast: ToastState; mobile: boolean; dismiss: (id: number) => void; preview: boolean }) {
   const t = useNsText();
   const [paused, setPaused] = useState(false);
-  const remaining = useRef(toast.autoDismissMs ?? 0);
+  const remaining = useRef((toast as NsToastEntry).clock?.remaining ?? toast.autoDismissMs ?? 0);
   const close = useRef(dismiss);
   close.current = dismiss;
   useEffect(() => {
     if (preview || paused || toast.autoDismissMs === null) return;
     const started = Date.now();
     const timer = setTimeout(() => close.current(toast.id), remaining.current);
-    return () => { clearTimeout(timer); remaining.current = Math.max(0, remaining.current - (Date.now() - started)); };
+    return () => { clearTimeout(timer); remaining.current = Math.max(0, remaining.current - (Date.now() - started)); const clock = (toast as NsToastEntry).clock; if (clock) clock.remaining = remaining.current; };
   }, [toast.id, toast.autoDismissMs, paused, preview]);
   const persistent = toast.autoDismissMs === null;
   const action = toast.undo ? { label: t(C.undo), onSelect: toast.undo } : toast.action;
@@ -38,13 +40,13 @@ function GlobalToast({ toast, mobile, dismiss, preview }: { toast: ToastState; m
 }
 
 /** The owner supplies actual queue/replay facts; connectivity alone is not proof of synchronization. */
-export function NsOfflineStateBar({ mobile, pending, synced = false }: { mobile: boolean; pending: number; synced?: boolean }) {
+export function NsOfflineStateBar({ mobile, pending, synced = false, viewport = false }: { mobile: boolean; pending: number; synced?: boolean; viewport?: boolean }) {
   const t = useNsText();
-  return <div className={mobile ? "tst mw-tst ns-x-mwg" : `bnr${synced ? "" : " warn"} gl-sbar ns-x-global`} role="status"><StateIcon n={synced ? "check" : "wifioff"} /><span>{t(synced ? C.synced : C.offline)}</span>{!synced && pending > 0 ? <span className={mobile ? "ta2" : "pill flat"}>{t(C.pending, { n: pending })}</span> : null}</div>;
+  return <div className={mobile ? `tst mw-tst ns-x-mwg${viewport ? " ns-x-global ns-global-status" : ""}` : `bnr${synced ? "" : " warn"} gl-sbar ns-x-global`} role="status"><StateIcon n={synced ? "check" : "wifioff"} /><span>{t(synced ? C.synced : C.offline)}</span>{!synced && pending > 0 ? <span className={mobile ? "ta2" : "pill flat"}>{t(C.pending, { n: pending })}</span> : null}</div>;
 }
-export function NsVersionStateBar({ mobile, onReload }: { mobile: boolean; onReload: () => void }) {
+export function NsVersionStateBar({ mobile, onReload, viewport = false }: { mobile: boolean; onReload: () => void; viewport?: boolean }) {
   const t = useNsText();
-  return <div className={mobile ? "tst mw-tst ns-x-mwg" : "bnr gl-sbar ns-x-global"} role="status"><I n="refresh" />{mobile ? <span>{t(C.version)}<br />{t(C.versionBody)}</span> : <><span>{t(C.version)}</span><span className="sub">{t(C.versionBody)}</span></>}<span className={mobile ? "ta2" : "btn3 xs p"} {...go(onReload)}>{t(C.reload)}</span></div>;
+  return <div className={mobile ? `tst mw-tst ns-x-mwg${viewport ? " ns-x-global ns-global-status" : ""}` : "bnr gl-sbar ns-x-global"} role="status"><I n="refresh" />{mobile ? <span>{t(C.version)}<br />{t(C.versionBody)}</span> : <><span>{t(C.version)}</span><span className="sub">{t(C.versionBody)}</span></>}<span className={mobile ? "ta2" : "btn3 xs p"} {...go(onReload)}>{t(C.reload)}</span></div>;
 }
 
 export function NsGlobalFailureCard({ kind, mobile, onRetry, onHome, title }: { kind: "retry" | "notFound" | "error"; mobile: boolean; onRetry?: () => void; onHome?: () => void; title?: NsMsg }) {

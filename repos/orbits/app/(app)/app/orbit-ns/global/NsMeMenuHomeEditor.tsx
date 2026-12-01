@@ -1,84 +1,156 @@
 "use client";
-
 import "../kit/ns-ext-global.css";
-import { useState } from "react";
+import { Fragment, Children, cloneElement, isValidElement, useEffect, useRef, useState, type ReactElement, type ReactNode, type HTMLAttributes } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { HomeLayoutContract, HomeWidgetKey, HomeWidgetSlot } from "../../../../../shared/contract/home-layout";
+import { completeHomeWidgetSlots } from "../../../../../shared/api-schema/home-layout";
 import { homeCopy } from "../../orbit-2026/home/home-copy";
-import { addHomeWidget, HOME_CATALOG, moveHomeWidget, removeHomeWidget } from "../../orbit-2026/home/home-model";
+import { moveHomeWidget } from "../../orbit-2026/home/home-model";
 import { useCardDrag } from "../../orbit-2026/home/use-card-drag";
 import { useHomeLayout } from "../../orbit-2026/home/use-home-layout";
+import { showShellToast } from "../../orbit-2026/shell/shell-toast-bridge";
+import { nsToastSink, pushNsToast, dismissNsToast } from "./global-toast-bridge";
+import { NsShell } from "../NsShell";
 import { I, useNsText } from "../ns-ui";
-import { go, off } from "../overlays/ns-overlay";
-import { ME_MENU } from "./memenu-copy";
+import { nsDesignFixtureOn } from "../ns-routes";
+import { useNsPages } from "../ns-pages-context";
+import { NsDrawer, go, useMobile } from "../overlays/ns-overlay";
+import { NsGlobalFixtureBackdrop } from "./NsGlobalFixtureBackdrop";
 import { NsGlobalFailureCard } from "./NsGlobalStates";
+import { HOME_EDITOR as C, NS_HOME_WIDGETS } from "./home-editor-copy";
 
-const TITLE: Record<HomeWidgetKey, keyof typeof homeCopy> = {
-  today: "today", pending: "pending", week: "week", planScore: "planScore", nextEvent: "nextEvent",
-  eventPick: "eventPick", network: "network", secretary: "secretary", memo: "memo", deadline: "week",
-};
-const COPY = {
-  hint: { ja: "長押しでドラッグして並べ替え · × でホームから外す", zh: "长按拖动排序 · × 从首页移除", en: "Press and hold to reorder · × to remove from Home" },
-  addHint: { ja: "タップで追加します。並べ替えは編集画面で", zh: "点击添加，在编辑页调整顺序", en: "Tap to add. Reorder on the edit screen." },
-  available: { ja: "追加できるもの", zh: "可添加", en: "Available to add" },
-  added: { ja: "追加済み", zh: "已添加", en: "Added" },
-  restore: { ja: "外したウィジェットは、ここからいつでも戻せます", zh: "移除的小组件可随时从这里恢复", en: "You can always restore removed widgets here." },
-  remove: { ja: "ホームから外す", zh: "从首页移除", en: "Remove from Home" },
-  slot: { ja: "ここにウィジェットを追加", zh: "在这里添加小组件", en: "Add a widget here" },
-  slotHint: { ja: "「ウィジェットを追加」から選ぶか、ここへドラッグ", zh: "从“添加小组件”中选择，或拖到这里", en: "Choose Add widget, or drag one here" },
-};
-
-/** The avatar entry adapts the existing editor's model and versioned service; it owns no new persistence. */
-export function NsMeMenuHomeEditor({ onClose, desktop = false }: { onClose: () => void; desktop?: boolean }) {
-  const resource = useHomeLayout();
-  const t = useNsText();
-  if (resource.state === "loading") return <>{desktop ? null : <div className="mw-top"><h2>{t(ME_MENU.editHome)}</h2></div>}<div className={desktop ? "prog" : "mw-note"} role="status">{t(homeCopy.loading)}</div></>;
-  if (resource.state === "error") return <>{desktop ? null : <div className="mw-nav"><span className="bk" {...go(onClose)}><I n="left" />{t(ME_MENU.editHome)}</span></div>}<NsGlobalFailureCard kind="retry" mobile={!desktop} title={homeCopy.unavailable} onRetry={() => void resource.reload()} /></>;
-  return <Editor desktop={desktop} layout={resource.layout} save={resource.save} saving={resource.saving} onClose={onClose} />;
+import { NS_EDIT_HOME_EVENT } from "./home-edit-event";
+type Fixture = typeof import("../../../../../shared/mock/ns-design/global-home-editor")["homeEditorFixture"];
+type Widget = typeof NS_HOME_WIDGETS[number]["key"];
+type ElementProps = HTMLAttributes<HTMLElement> & { className?: string; children?: ReactNode; "data-ns-card"?: string; "data-ns-home-key"?: Widget };
+const CARD_KEYS: Record<string, Widget> = { "home-events": "pastEvents", "home-todo": "today", "home-add": "growNetwork", "home-me": "intro", "home-iorbit": "askOrbit" };
+const initialSlots = (): HomeWidgetSlot[] => completeHomeWidgetSlots(NS_HOME_WIDGETS.map((item, i) => ({ key: item.key, size: "m", hidden: i > 4 })), "web");
+const known = (key: HomeWidgetKey): key is Widget => NS_HOME_WIDGETS.some(item => item.key === key);
+const flatten = (nodes: ReactNode): ReactElement<ElementProps>[] => Children.toArray(nodes).flatMap(node => isValidElement<ElementProps>(node) ? typeof node.type === "symbol" ? flatten(node.props.children) : [node] : []);
+function findCards(nodes: ReactNode, result = new Map<Widget, ReactElement<ElementProps>>()) {
+  for (const node of flatten(nodes)) {
+    const key = CARD_KEYS[node.props["data-ns-card"] ?? ""];
+    if (key) result.set(key, node); else if (node.props.children) findCards(node.props.children, result);
+  }
+  return result;
+}
+function visibleTree(nodes: ReactNode, slots: readonly HomeWidgetSlot[]): ReactNode {
+  return Children.map(nodes, node => {
+    if (!isValidElement<ElementProps>(node)) return node;
+    const key = node.props["data-ns-home-key"] ?? CARD_KEYS[node.props["data-ns-card"] ?? ""];
+    if (key && slots.find(slot => slot.key === key)?.hidden) return null;
+    return node.props.children ? cloneElement(node, {}, visibleTree(node.props.children, slots)) : node;
+  });
 }
 
-function Editor({ layout, save, saving, onClose, desktop }: { layout: HomeLayoutContract; save: ReturnType<typeof useHomeLayout>["save"]; saving: boolean; onClose: () => void; desktop: boolean }) {
+/** Home owns its draft/revision, so background reads cannot replace an edit in progress. */
+export function NsHomeWorkspace({ main, mobile: mobileContent, visualFixture = false }: { main: ReactNode; mobile: ReactNode; visualFixture?: boolean }) {
+  const resource = useHomeLayout();
+  const mobile = useMobile();
+  const pages = useNsPages();
+  const search = useSearchParams();
+  const router = useRouter();
   const t = useNsText();
-  // Snapshot once, as HomeWorkspace.enter does. Focus refreshes must not overwrite a draft/revision.
-  const [base, setBase] = useState(layout);
-  const [draft, setDraft] = useState<HomeWidgetSlot[]>(() => [...layout.web]);
+  const fixtureOn = nsDesignFixtureOn("search", { NODE_ENV: process.env.NODE_ENV, ORBIT_REDESIGN_MOCK: process.env.NEXT_PUBLIC_ORBIT_NS_GLOBAL_FIXTURE ?? (pages.includes("search") ? "ns-search" : "") }) && search?.get("nsgHome") === "1";
+  const [fixture, setFixture] = useState<Fixture | null>(null);
+  const [draft, setDraft] = useState<HomeWidgetSlot[] | null>(null);
+  const base = useRef<HomeLayoutContract | null>(null);
   const [library, setLibrary] = useState(false);
   const [error, setError] = useState(false);
-  const [removed, setRemoved] = useState<HomeWidgetSlot[] | null>(null);
-  const drag = useCardDrag({ enabled: !saving, order: draft.map(slot => slot.key), onMove: (key, to) => setDraft(current => moveHomeWidget(current, key, to)) });
-  const finish = async () => {
-    if (saving) return;
-    if (JSON.stringify(draft) === JSON.stringify(base.web)) { onClose(); return; }
-    const result = await save({ web: draft }, base.revision);
-    if (result.kind === "saved") onClose();
-    else {
-      setError(true);
-      if (result.kind === "conflict" && result.layout) { setBase(result.layout); setDraft([...result.layout.web]); setRemoved(null); }
-    }
+  const removalToasts = useRef<number[]>([]);
+  const clearRemovalToasts = () => { for (const id of removalToasts.current) dismissNsToast(id); removalToasts.current = []; };
+  useEffect(() => () => clearRemovalToasts(), []);
+  const [requested, setRequested] = useState(search?.get("edit") === "1");
+  useEffect(() => {
+    if (!fixtureOn) { setFixture(null); return; }
+    let alive = true;
+    void import("../../../../../shared/mock/ns-design/global-home-editor").then(value => { if (alive) setFixture(value.homeEditorFixture); });
+    return () => { alive = false; };
+  }, [fixtureOn]);
+  const enter = () => {
+    setRequested(true);
+    if (resource.state === "loading" || resource.state === "error") return;
+    base.current = resource.layout;
+    const next = fixtureOn ? initialSlots() : [...resource.layout.web];
+    const phoneDefault: readonly HomeWidgetKey[] = ["today", "pastEvents", "askOrbit", "intro", "growNetwork"];
+    setDraft(mobile && !resource.layout.webCustomizedAt
+      ? [...phoneDefault.flatMap(key => next.filter(slot => slot.key === key)), ...next.filter(slot => !phoneDefault.includes(slot.key))]
+      : next);
   };
-  const title = (key: HomeWidgetKey) => t(homeCopy[TITLE[key]]);
-  if (desktop) return <>
-    <div className="top"><span>{t(homeCopy.dragHint)}</span><span className="sp" /><span className="btn3" {...go(() => setLibrary(value => !value), saving)}><I n="plus" />{t(homeCopy.add)}</span><span className="btn3 p" {...go(() => void finish(), saving)}>{t(homeCopy.done)}</span></div>
-    {error ? <div className="prog" role="alert"><span>{t(homeCopy.unavailable)}</span><span className="btn3 xs" {...go(() => void finish(), saving)}>{t(homeCopy.retry)}</span></div> : null}
-    {library ? <><div className="sect">{t(COPY.available)}</div>{HOME_CATALOG.filter(item => !draft.some(slot => slot.key === item.key)).map(item => <div className="ocard gl-w" key={item.key}><I n="grid" /><div><b>{title(item.key)}</b><span>{t(homeCopy[item.description])}</span></div><span className="btn3 xs" {...go(() => setDraft(current => addHomeWidget(current, { key: item.key, size: item.size })), draft.length >= 10 || saving)}>{t(homeCopy.add)}</span></div>)}</> : null}
-    <div className="sect">{t(homeCopy.onHome)}</div>
-    {draft.map((slot, index) => <div className={`card gl-ed${drag.dragging === slot.key ? " gl-drag" : ""}`} key={slot.key} {...drag.bind(slot.key)} style={off(saving)}><div className="ch">
-      <span role="button" tabIndex={saving ? -1 : 0} aria-label={`${title(slot.key)} · ${t(homeCopy.moveUp)} / ${t(homeCopy.moveDown)}`} onKeyDown={event => { if (saving || !["ArrowUp", "ArrowDown"].includes(event.key)) return; event.preventDefault(); setDraft(current => moveHomeWidget(current, slot.key, index + (event.key === "ArrowUp" ? -1 : 1))); }}><I n="grid" /></span><b>{title(slot.key)}</b><span className="sp" /><span className="ib3 xs" data-no-drag aria-label={`${title(slot.key)} · ${t(COPY.remove)}`} {...go(() => { setRemoved(draft); setDraft(removeHomeWidget(draft, slot.key)); }, saving)}><I n="x" /></span>
-    </div></div>)}
-    {removed ? <div className="prog" role="status"><span>{t(COPY.remove)}</span><span className="btn3 xs" {...go(() => { setDraft(removed); setRemoved(null); }, saving)}>{t(homeCopy.undo)}</span></div> : null}
-  </>;
-  const header = <div className="mw-nav"><span className="bk" {...go(library ? () => setLibrary(false) : () => void finish(), saving)}><I n="left" />{t(ME_MENU.editHome)}</span></div>;
-  if (library) return <>{header}<div className="mw-top"><h2>{t(homeCopy.add)}</h2></div><div className="mw-sub">{t(COPY.addHint)}</div>
-    <div className="card mw-list"><div className="ch"><b>{t(COPY.available)}</b></div>{HOME_CATALOG.filter(item => !draft.some(slot => slot.key === item.key)).map(item => <div className="mw-row" key={item.key}><span className="mwg-wth"><I n="grid" /><u /><u /><u /></span><div className="m"><b>{title(item.key)}</b><div className="s"><span>{t(homeCopy[item.description])}</span></div></div><span className="btn3 xs" {...go(() => setDraft(current => addHomeWidget(current, { key: item.key, size: item.size })), draft.length >= 10 || saving)}>{t(homeCopy.add)}</span></div>)}</div>
-    <div className="card mw-list"><div className="ch"><b>{t(homeCopy.onHome)}</b></div>{draft.map(item => <div className="mw-row" key={item.key}><span className="mwg-wth"><I n="grid" /><u /><u /><u /></span><div className="m"><b>{title(item.key)}</b></div><span>{t(COPY.added)}</span></div>)}</div>
-    <div className="mw-note"><I n="refresh" /><span>{t(COPY.restore)}</span></div></>;
-  return <>{header}<div className="mw-top"><h2>{t(ME_MENU.editHome)}</h2></div><div className="mw-sub">{t(COPY.hint)}</div>
-    <div className="mw-line"><span className="btn3" {...go(() => setLibrary(true), saving)}><I n="plus" />{t(homeCopy.add)}</span><span className="sp" /><span className="btn3 p" {...go(() => void finish(), saving)}>{t(homeCopy.done)}</span></div>
-    {error ? <div className="mw-note" role="alert"><span>{t(homeCopy.unavailable)}</span><span className="btn3 xs" {...go(() => void finish(), saving)}>{t(homeCopy.retry)}</span></div> : null}
-    {draft.map((slot, index) => <div className={`mwg-ed${drag.dragging === slot.key ? " drag" : ""}`} key={slot.key} {...drag.bind(slot.key)} style={off(saving)}>
-      <div className="h"><span role="button" tabIndex={saving ? -1 : 0} aria-label={`${title(slot.key)} · ${t(homeCopy.moveUp)} / ${t(homeCopy.moveDown)}`} onKeyDown={event => { if (saving || !["ArrowUp", "ArrowDown"].includes(event.key)) return; event.preventDefault(); setDraft(current => moveHomeWidget(current, slot.key, index + (event.key === "ArrowUp" ? -1 : 1))); }}><svg className="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" strokeWidth="3" /></svg></span><b>{title(slot.key)}</b><span className="ib3 xs" data-no-drag title={t(COPY.remove)} aria-label={`${title(slot.key)} · ${t(COPY.remove)}`} {...go(() => { setRemoved(draft); setDraft(removeHomeWidget(draft, slot.key)); }, saving)}><I n="x" /></span></div>
-      <div className="pv"><span className="mwg-wth"><u /><u /><u /></span><span>{t(homeCopy[HOME_CATALOG.find(item => item.key === slot.key)?.description ?? "descWeek"])}</span></div>
-    </div>)}
-    <div className="mw-slot" {...go(() => setLibrary(true), saving)}><b>{t(COPY.slot)}</b><span>{t(COPY.slotHint)}</span></div>
-    {removed ? <div className="tst mw-tst" role="status"><I n="check" /><span>{t(COPY.remove)}</span><span className="ta2" {...go(() => { setDraft(removed); setRemoved(null); }, saving)}>{t(homeCopy.undo)}</span></div> : null}
-  </>;
+  useEffect(() => {
+    const receive = (event: Event) => { (event as CustomEvent<{ handled: boolean }>).detail.handled = true; enter(); };
+    window.addEventListener(NS_EDIT_HOME_EVENT, receive);
+    return () => window.removeEventListener(NS_EDIT_HOME_EVENT, receive);
+  });
+  useEffect(() => { if (requested && !draft && (resource.state === "ready" || resource.state === "fallback")) enter(); }, [requested, resource.state]);
+  const editing = requested;
+  const slots = draft ?? (visualFixture ? initialSlots() : resource.layout.web);
+  const visible = slots.filter(slot => !slot.hidden && known(slot.key));
+  const reorder = (key: HomeWidgetKey, to: number) => setDraft(current => {
+    if (!current) return current;
+    const shown = current.filter(slot => !slot.hidden && known(slot.key));
+    return [...moveHomeWidget(shown, key, to), ...current.filter(slot => slot.hidden || !known(slot.key))];
+  });
+  const drag = useCardDrag({ enabled: editing && !resource.saving, order: visible.map(slot => slot.key), onMove: reorder });
+  const dismiss = () => { clearRemovalToasts(); setDraft(null); setRequested(false); setLibrary(false); setError(false); if (search?.has("edit")) router.replace("/app/home", { scroll: false }); };
+  const finish = async () => {
+    if (fixtureOn) { dismiss(); return; }
+    if (!draft || resource.saving) return;
+    const result = await resource.save({ web: draft }, base.current?.revision);
+    if (result.kind === "saved") dismiss();
+    else { setError(true); if (result.kind === "conflict" && result.layout) { clearRemovalToasts(); base.current = result.layout; setDraft([...result.layout.web]); } }
+  };
+  const remove = (key: HomeWidgetKey) => {
+    if (!draft || resource.saving) return;
+    const before = draft;
+    setDraft(draft.map(slot => slot.key === key ? { ...slot, hidden: true } : slot));
+    const input = { message: t(C.remove), undo: () => setDraft(before) };
+    if (nsToastSink()) removalToasts.current.push(pushNsToast(input, 0));
+    else showShellToast(input);
+  };
+  const add = (key: HomeWidgetKey) => setDraft(current => current && [...current.filter(slot => slot.key !== key), { key, size: "m", hidden: false }]);
+  const title = (key: Widget) => t(C[key]);
+  const item = (key: Widget) => NS_HOME_WIDGETS.find(item => item.key === key)!;
+  const thumb = (key: Widget, small = false) => small ? <span className="mwg-wth"><I n={item(key).icon} /><u /><u /><u /></span> : <i className={`gl3-th${key === "pastEvents" ? " cv" : ""}`}><I n={item(key).icon} /><u /><u /><u /></i>;
+  const grip = (key: Widget, index: number) => <svg className={mobile ? "i" : "i gl-grip"} viewBox="0 0 24 24" role="button" tabIndex={resource.saving ? -1 : 0} aria-label={`${title(key)} · ${t(homeCopy.moveUp)} / ${t(homeCopy.moveDown)}`} onKeyDown={event => { if (resource.saving || !["ArrowUp", "ArrowDown"].includes(event.key)) return; event.preventDefault(); reorder(key, index + (event.key === "ArrowUp" ? -1 : 1)); }}><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" strokeWidth="3" /></svg>;
+  const close = (key: Widget) => <span className="ib3 xs" data-no-drag title={t(C.remove)} aria-label={`${title(key)} · ${t(C.remove)}`} {...go(() => remove(key), resource.saving)}><I n="x" /></span>;
+  const slot = (target = false) => <div className={mobile ? `mw-slot${target ? " tgt" : ""}` : `drop gl-slot${target ? " gl-tgt" : ""}`} {...go(() => setLibrary(true), resource.saving)}>{mobile ? null : <I n="plus" />}<b>{t(target ? C.move : C.slot)}</b>{target ? null : <span>{t(C.slotHint)}</span>}</div>;
+  const original = findCards(main);
+  const previewDrag = fixtureOn && !library;
+  const card = (key: Widget, index: number) => {
+    const source = original.get(key);
+    const body = fixture?.desktopBodies[key] ? <NsGlobalFixtureBackdrop nodes={fixture.desktopBodies[key]!} /> : source ? flatten(source.props.children).filter(node => node.props.className !== "ch") : null;
+    // The added widgets have no expanded new-style body in the supplied design.
+    // Keep their saved slots; do not invent data or an expanded card design.
+    if (!body) return null;
+    return <div key={key} data-ns-home-widget={key} className={`card gl-ed${drag.dragging === key || (previewDrag && key === "askOrbit") ? " gl-drag" : ""}`} {...(!mobile ? drag.bind(key) : {})}><div className="ch">{grip(key, index)}<b>{title(key)}</b><span className="sp" />{close(key)}</div>{body}</div>;
+  };
+  const canAdd = (key: Widget) => fixtureOn || original.has(key);
+  const catalog = (small: boolean) => {
+    const row = (key: Widget, added: boolean) => small ? <div className="mw-row" key={key}>{key === "pastEvents" && fixture ? <span className="mwg-wth cv" style={{ backgroundImage: `url('https://images.pexels.com/photos/19020778/pexels-photo-19020778.jpeg?auto=compress&cs=tinysrgb&w=800')` }} /> : thumb(key, true)}<div className="m"><b>{title(key)}</b>{"description" in item(key) ? <div className="s"><span>{t(C[(item(key) as {description: "descPending"}).description])}</span></div> : null}</div>{added ? <span className="r"><span className="mw-st acc">{t(C.added)}</span></span> : <span className="btn3 xs" {...go(() => add(key), resource.saving || !canAdd(key))}>{t(C.addOne)}</span>}</div>
+      : <div className="ocard gl-w" key={key}>{thumb(key)}<div><b>{title(key)}</b>{"description" in item(key) ? <span>{t(C[(item(key) as {description: "descPending"}).description])}</span> : null}</div>{added ? <span className="gl-done"><I n="check" />{t(C.added)}</span> : <span className="btn3 xs" {...go(() => add(key), resource.saving || !canAdd(key))}>{t(C.addOne)}</span>}</div>;
+    const added = NS_HOME_WIDGETS.filter(widget => visible.some(slot => slot.key === widget.key));
+    const available = NS_HOME_WIDGETS.filter(widget => !visible.some(slot => slot.key === widget.key));
+    return small ? <><div className="card mw-list"><div className="ch"><b>{t(C.available)}</b></div>{available.map(widget => row(widget.key, false))}</div><div className="card mw-list"><div className="ch"><b>{t(C.onHome)}</b></div>{added.map(widget => row(widget.key, true))}</div><div className="mw-note"><I n="refresh" /><span>{t(C.restore)}</span></div></>
+      : <><div className="sect">{t(C.available)}</div>{available.map(widget => row(widget.key, false))}<div className="sect">{t(C.onHome)}</div>{added.map(widget => row(widget.key, true))}</>;
+  };
+  const mainParts = flatten(main);
+  const oldTop = mainParts.find(node => node.props.className === "top");
+  const greeting = fixture?.greeting ?? flatten(oldTop?.props.children)[0]?.props.children;
+  const toolbar = <div className="top"><h2>{greeting}</h2><span className="sub">{t(C.editing)}</span><span className="sp" /><span className="btn3" {...go(() => setLibrary(true), resource.saving)}><I n="plus" />{t(C.add)}</span><span className="btn3 p" {...go(() => void finish(), resource.saving)}>{t(homeCopy.done)}</span></div>;
+  const cards = visible.filter(slot => original.has(slot.key as Widget) || fixture?.desktopBodies[slot.key]);
+  const left = cards.slice(0, 3), right = cards.slice(3);
+  const desktopEdit = <>{toolbar}{fixture ? <NsGlobalFixtureBackdrop nodes={fixture.desktopKpis} /> : mainParts.find(node => node.props["data-ns-card"] === "home-kpis")}<div className="grid"><div className="col">{left[0] ? card(left[0].key as Widget, 0) : null}<div className="split">{left.slice(1).map((slot, index) => card(slot.key as Widget, index + 1))}</div>{slot()}</div><div className="col">{right.map((entry, index) => <Fragment key={entry.key}>{previewDrag && entry.key === "askOrbit" ? slot(true) : null}{card(entry.key as Widget, index + 3)}</Fragment>)}</div></div></>;
+  const mobileOrder: Widget[] = fixture ? ["today", "pastEvents", "askOrbit", "intro", "growNetwork", ...visible.map(slot => slot.key).filter((key): key is Widget => known(key) && !["today", "pastEvents", "askOrbit", "intro", "growNetwork"].includes(key))] : visible.map(slot => slot.key as Widget);
+  const mobileEdit = <>{library ? <div className="mw-nav"><span className="bk" {...go(() => setLibrary(false))}><I n="left" />{t(C.edit)}</span></div> : null}<div className="mw-top"><h2>{t(library ? C.add : C.edit)}</h2></div><div className="mw-sub">{t(library ? C.tapHint : C.hint)}</div>{library ? catalog(true) : <><div className="mw-line"><span className="btn3" {...go(() => setLibrary(true), resource.saving)}><I n="plus" />{t(C.add)}</span><span className="sp" /><span className="btn3 p" {...go(() => void finish(), resource.saving)}>{t(homeCopy.done)}</span></div>{fixture ? <NsGlobalFixtureBackdrop nodes={fixture.mobileKpis} /> : <div className="mw-mini q2">{flatten(mobileContent).find(node => node.props.className === "mw-mini q2")?.props.children && flatten(flatten(mobileContent).find(node => node.props.className === "mw-mini q2")!.props.children).map((node, i) => <div key={i}>{flatten(node.props.children).slice(0, 2)}</div>)}</div>}{mobileOrder.filter(key => visible.some(slot => slot.key === key)).map((key, index) => <Fragment key={key}>{previewDrag && key === "pastEvents" ? slot(true) : null}<div className={`mwg-ed${drag.dragging === key || (previewDrag && key === "pastEvents") ? " drag" : ""}`} data-ns-home-widget={key} {...(mobile ? drag.bind(key) : {})}><div className="h">{grip(key, index)}<b>{title(key)}</b>{close(key)}</div><div className="pv">{fixture?.mobilePreviews[key] ? <NsGlobalFixtureBackdrop nodes={fixture.mobilePreviews[key]!} /> : thumb(key, true)}</div></div></Fragment>)}{slot()}</>}</>;
+  const failure = (small: boolean) => <NsGlobalFailureCard kind="retry" mobile={small} title={homeCopy.unavailable} onRetry={() => void resource.reload()} />;
+  const alert = error ? <div className="prog" role="alert"><span>{t(homeCopy.unavailable)}</span><span className="btn3 xs" {...go(() => void finish(), resource.saving)}>{t(homeCopy.retry)}</span></div> : null;
+  const orderedCards = slots.filter(slot => !slot.hidden && known(slot.key) && original.has(slot.key)).map(slot => original.get(slot.key as Widget)!);
+  const savedGrid = resource.layout.webCustomizedAt && !visualFixture ? <div className="grid"><div className="col">{orderedCards[0]}<div className="split">{orderedCards.slice(1,3)}</div></div><div className="col">{orderedCards.slice(3)}</div></div> : null;
+  const normalMain = Children.map(main, node => isValidElement<ElementProps>(node) && typeof node.type === "symbol" ? cloneElement(node, {}, Children.map(node.props.children, child => isValidElement<ElementProps>(child) && child.props.className === "top" ? cloneElement(child, {}, Children.map(child.props.children, button => isValidElement<ElementProps>(button) && button.props.className === "btn3" ? cloneElement(button, go(enter)) : button)) : isValidElement<ElementProps>(child) && child.props.className === "grid" && savedGrid ? savedGrid : child)) : node);
+  const mobileParts = flatten(mobileContent);
+  const normalMobile = resource.layout.webCustomizedAt && !visualFixture
+    ? <>{mobileParts.filter(node => !node.props["data-ns-home-key"])}{slots.filter(slot => !slot.hidden).flatMap(slot => mobileParts.filter(node => node.props["data-ns-home-key"] === slot.key))}</>
+    : mobileContent;
+  return <NsShell active="home" rootClass={editing ? "ns-x-global ns-x-mwg" : undefined} mobileTop={!library} mobileBare={editing && library} main={editing ? <>{resource.state === "error" && !fixture ? failure(false) : desktopEdit}{alert}{library ? <NsDrawer title={t(C.add)} sub={t(C.addHint)} scope="ns-x-global" foot={<><span className="nt">{t(C.restore)}</span><span className="sp" /><span className="btn3" {...go(() => setLibrary(false))}>{t(homeCopy.close)}</span></>} onClose={() => setLibrary(false)}>{catalog(false)}</NsDrawer> : null}</> : visibleTree(normalMain, slots)} mobile={editing ? <>{resource.state === "error" && !fixture ? failure(true) : mobileEdit}{alert}</> : visibleTree(normalMobile, slots)} />;
 }
