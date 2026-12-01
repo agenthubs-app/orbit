@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { NsIOrbitFixtureVariant } from "../../../../../shared/mock/ns-design/iorbit";
 import { useOrbitLanguage } from "../../orbit-language-context";
+import { standardCopyFor } from "../../orbit-2026/copy/standard";
 import { useNsIOrbitLive } from "./iorbit-live";
 import type { NsIOrbitVM } from "./iorbit-vm";
 import { NsIOrbitView, type NsIOrbitActions } from "./NsIOrbitScreen";
@@ -54,5 +55,7 @@ function NsIOrbitFixture({ vm, list }: { vm: NsIOrbitVM; list: boolean }) {
     context: null, menu: vm.secondary ? { pinned: () => false, togglePin: () => undefined, rename: () => undefined, copyLink: () => undefined, remove: () => undefined, groups: [{ id: "investors", name: "「投資家まわり」" }], inGroup: () => false, moveTo: () => undefined } : null, mobileList, more: () => undefined, newChat: () => undefined, pick: () => undefined, retryList: () => undefined,
     search, setMobileList, setSearch, suggest: () => undefined, toast: null,
   }), [value, search, mobileList, vm, deleteOpen, refLanguage]);
-  return <NsIOrbitView vm={vm} act={act} autoMore={false} />;
+  const progressCopy = standardCopyFor(language).aiCard;
+  const shown = vm.fixtureBoard === 14 ? { ...vm, turns: vm.turns.map(turn => turn.who === "ai" ? { ...turn, parts: turn.parts.map(part => part.t === "prog" ? { ...part, text: part.phase === 0 ? progressCopy.progressReading : part.phase === 1 ? progressCopy.progressWeb : progressCopy.progressComposing } : part) } : turn) } : vm;
+  return <NsIOrbitView vm={shown} act={act} autoMore={false} />;
 }

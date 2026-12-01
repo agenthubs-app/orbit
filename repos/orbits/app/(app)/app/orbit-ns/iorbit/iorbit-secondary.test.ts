@@ -34,6 +34,56 @@ const mocks: Record<string, unknown> = {
 const mod = { exports: {} as any };
 new Function("require", "module", "exports", code)((id: string) => id.endsWith(".css") ? {} : mocks[id] ?? require(id), mod, mod.exports);
 
+test("generation shows three phases on both layouts and keeps the existing stop action", async () => {
+  (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
+  for (const mobile of [false, true]) for (const phase of [0, 1, 2]) {
+    let stopped = 0;
+    let root!: ReturnType<typeof create>;
+    await act(async () => { root = create(React.createElement(mod.exports.Part, { secondary: true, m: mobile, t: (v: any) => nsText(v, "ja"), p: { t: "prog", phase, text: "Current stage", note: "Progress note", stop: () => stopped++ } })); });
+    try {
+      const bar = root.root.find(n => n.props.className === (mobile ? "mw-stk" : "gl3-ph"));
+      const segments = bar.findAllByType("i");
+      assert.equal(segments.length, 3);
+      assert.deepEqual(segments.map(n => n.props.className), [0, 1, 2].map(i => mobile ? i < phase ? "" : i === phase ? "cur" : "e" : i < phase ? "d" : i === phase ? "n" : ""));
+      if (mobile) assert.ok(segments.every(n => n.props.style.width === "calc((100% - 4px) / 3)"));
+      await act(async () => root.root.find(n => n.type === "span" && n.props.className === "btn3 xs").props.onClick());
+      assert.equal(stopped, 1);
+      assert.ok(JSON.stringify(root.toJSON()).includes("Current stage"));
+    } finally { await act(async () => root.unmount()); }
+  }
+});
+
+test("live generation passes the existing reading, web and composing stages through to the view", async () => {
+  const ts = require("typescript") as typeof import("typescript");
+  const source = readFileSync(new URL("./iorbit-live.tsx", import.meta.url), "utf8");
+  const ast = ts.createSourceFile("iorbit-live.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  let callback = "";
+  const visit = (node: import("typescript").Node) => {
+    if (ts.isCallExpression(node) && node.expression.getText(ast) === "chat.messages.forEach") callback = node.arguments[0]!.getText(ast);
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  assert.ok(callback);
+  const compiled = transformSync(`const map = ${callback};`, { loader: "tsx", format: "cjs", jsx: "automatic" }).code;
+  const { standardCopyFor } = await import("../../orbit-2026/copy/standard");
+  for (const lang of ["ja", "zh", "en"] as const) for (const [stage, phase, key] of [["reading", 0, "progressReading"], ["web", 1, "progressWeb"], ["composing", 2, "progressComposing"], [null, 2, "progressComposing"]] as const) {
+    for (const status of ["running", "queued"] as const) {
+      const turns: any[] = [];
+      const cancelled: string[] = [];
+      const v1 = { documents: new Map([["request", { status }]]), stages: new Map([["request", stage]]) };
+      new Function("require", "v1", "v1Of", "latestCard", "standardCopyFor", "lang", "turns", "cancelAgentV1", `${compiled}\nmap({ role: "assistant", id: "answer" }, 0);`)(require, v1, () => "request", () => undefined, standardCopyFor, lang, turns, (id: string) => cancelled.push(id));
+      if (status === "queued") assert.equal(turns.length, 0);
+      else {
+        const progress = turns[0].parts[0];
+        assert.equal(progress.phase, phase);
+        assert.equal(progress.text, standardCopyFor(lang).aiCard[key]);
+        progress.stop();
+        assert.deepEqual(cancelled, ["request"]);
+      }
+    }
+  }
+});
+
 async function mount(board: number, unavailable?: { busy?: boolean; retry(): void }) {
   const previous = globalThis.window;
   const target = new EventTarget() as any;

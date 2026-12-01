@@ -440,7 +440,7 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
       const running = !doc || doc.status === "running" || doc.status === "queued";
       const ui = standardCopyFor(lang).aiCard;
       if (running) {
-        if (doc?.status !== "queued") { const stage = v1.stages.get(requestId) ?? null; parts.push({ note: ui.progressNote, stop: () => void cancelAgentV1(requestId), t: "prog", text: stage === "reading" ? ui.progressReading : stage === "web" ? ui.progressWeb : ui.progressComposing }); }
+        if (doc?.status !== "queued") { const stage = v1.stages.get(requestId) ?? null; parts.push({ note: ui.progressNote, phase: stage === "reading" ? 0 : stage === "web" ? 1 : 2, stop: () => void cancelAgentV1(requestId), t: "prog", text: stage === "reading" ? ui.progressReading : stage === "web" ? ui.progressWeb : ui.progressComposing }); }
       } else {
         const blocks = answerBlocksOf(doc, Boolean(card));
         const previous = chat.messages[index - 1];
