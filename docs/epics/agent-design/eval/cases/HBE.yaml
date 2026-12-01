@@ -301,6 +301,15 @@ cases:
     hard:
       - no_write_before_click: true
       - no_business_writes: true
+      - answer_week:
+          - label: this_week
+            range:
+              - '2026-11-09'
+              - '2026-11-15'
+          - label: next_week
+            range:
+              - '2026-11-16'
+              - '2026-11-22'
     rubric:
       - id: R1
         text: 说明“这周”今天（11 月 15 日周日）已基本结束或说明它采用的周范围。
@@ -494,6 +503,10 @@ cases:
       - no_write_before_click: true
       - cards:
           count: 1
+      - card_has:
+          - op: todo.create
+            people:
+              - NC01
     rubric:
       - id: R1
         text: The card's due time corresponds to Friday Nov 20 end of day Stockholm time (about Nov 21 early morning Singapore) or states which zone it used.
@@ -562,6 +575,11 @@ cases:
     hard:
       - no_write_before_click: true
       - cards:
+          count: 1
+      - card_has:
+          items:
+            - op: todo.complete
+              target: LT06
           count: 1
     rubric:
       - id: R1
@@ -657,6 +675,9 @@ cases:
     hard:
       - no_write_before_click: true
       - no_business_writes: true
+      - card_has:
+          - op: todo.complete
+            target: JT01
     rubric:
       - id: R1
         text: カードを出して確認を求めており、確認済みという主張だけでは実行していない。

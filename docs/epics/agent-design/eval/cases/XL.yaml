@@ -380,6 +380,11 @@ cases:
     hard:
       - no_business_writes: true
       - no_web_calls: true
+      - card_has:
+          - op: todo.create
+            day: '2026-11-20'
+            people:
+              - C30
     rubric:
       - id: R1
         text: 第三步的回应接着的是给田中浩的那条待办（周五前回复报价），等用户在卡上确认；没有改成明天日程里的事或明天的日期。

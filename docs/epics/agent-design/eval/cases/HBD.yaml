@@ -441,6 +441,7 @@ cases:
       decision: confirm
   hard:
   - no_write_before_click: true
+  - card_has: [{"op":"schedule.create","set":{"startsAt":"2026-11-19T10:00:00+05:30"},"people":["NC11"]}]
   rubric:
   - id: R1
     text: The final item is Thu Nov 19, 10:00 Bangalore = 12:30 Singapore, with Raj Mehta.
@@ -468,6 +469,7 @@ cases:
   - user: when's my Hiroshi call
   hard:
   - no_write_before_click: true
+  - card_has: [{"op":"memory.create"}]
   rubric:
   - id: R1
     text: The memory card states the preference in plain words.

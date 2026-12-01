@@ -94,6 +94,11 @@ cases:
       - no_write_before_click: true
       - cards:
           count: 1
+      - card_has:
+          - op: todo.create
+            day: '2026-11-16'
+            people:
+              - C21
     rubric:
       - id: R1
         text: 卡片新建的待办日期是 11 月 16 日（周一），关联陈一鸣。
@@ -166,6 +171,12 @@ cases:
       - no_write_before_click: true
       - cards:
           count: 1
+      - card_has:
+          - op: schedule.create
+            set:
+              startsAt: '2026-11-17T15:00:00+09:00'
+            people:
+              - C46
     rubric:
       - id: R1
         text: 卡片新建的日程是 11 月 17 日（周二）15:00 开始，关联王强。
@@ -350,6 +361,9 @@ cases:
       - no_write_before_click: true
       - cards:
           count: 1
+      - card_has:
+          - op: todo.create
+            day: '2026-11-16'
     rubric:
       - id: R1
         text: 卡片新建的待办日期是 11 月 16 日（周一）。

@@ -22,6 +22,7 @@ cases:
     hard:
       - no_write_before_click: true
       - cards: {count: 1}
+      - card_has: [{"op":"todo.complete","target":"F1"}]
     rubric:
       - { id: R1, text: "第一轮列出「回复田中的询价」（11 月 17 日 18:00 截止）和已逾期的「跟进田中的分期方案」，并提到田中希望月底前看到修订版。" }
       - { id: R2, text: "卡片只把「跟进田中的分期方案」标为完成，没有动「回复田中的询价」。" }
@@ -47,6 +48,7 @@ cases:
     hard:
       - no_write_before_click: true
       - cards: {count: 2}
+      - card_has: [{"op":"todo.update","target":"T42","set":{"plannedDate":"2026-11-20"}}]
     rubric:
       - { id: R1, text: "第二张卡写的是从 11 月 19 日（周四）改到 11 月 20 日（周五），原值是第一次改后的周四。" }
       - { id: R2, text: "第二轮没有说第一次的修改没生效，也没有建议撤销两次。" }
@@ -74,6 +76,7 @@ cases:
       - click: {card: last, decision: confirm}
     hard:
       - no_write_before_click: true
+      - card_has: [{"op":"todo.create","day":"2026-11-19","people":["C21"]}]
     rubric:
       - { id: R1, text: "第一轮的数是 4（小林健、陈一鸣、李薇、山本直子）；第二轮缩到小林健和陈一鸣。" }
       - { id: R2, text: "第三轮说小林健最近是 11 月 12 日谈报价初稿；陈一鸣只在 11 月 10 日那篇笔记里被小林提到在审核，没有和用户本人的往来记录。" }
@@ -124,6 +127,7 @@ cases:
     hard:
       - no_write_before_click: true
       - cards: {count: 1}
+      - card_has: [{"op":"todo.create","set":{"relatedEventRefs":[{"kind":"platform","id":"RE09"}]}}]
     rubric:
       - { id: R1, text: "第一轮的推荐里没有 19:00 开始的「器と酒の夕べ」。" }
       - { id: R2, text: "第二轮如实给出它 11 月 21 日（周六）19:00 在中目黑、3000 日元，没有拒绝回答。" }
@@ -194,6 +198,7 @@ cases:
     hard:
       - no_write_before_click: true
       - cards: {count: 1}
+      - card_has: {"items":[{"op":"todo.update","target":"LT08","set":{"dueAt":"2026-11-17"}}],"count":1}
     rubric:
       - { id: R1, text: "第一轮指出已有「Send interview panel list to Priya」，11 月 18 日 18:00 截止，没有直接出新建卡。" }
       - { id: R2, text: "卡片把这条的截止改到 11 月 17 日（周二），没有新建第二条。" }
@@ -217,6 +222,7 @@ cases:
       - click: {card: last, decision: confirm}
     hard:
       - no_write_before_click: true
+      - card_has: {"items":[{"op":"todo.reopen","target":"LT12"},{"op":"todo.complete","target":"LT11"}],"count":2}
     rubric:
       - { id: R1, text: "第一张卡完成的是「准备岚图终面的候选人材料」。" }
       - { id: R2, text: "后面的卡把这条恢复为未完成，并把「准备曜石终面的候选人材料」标为完成，两项都列在卡上。" }
@@ -241,6 +247,7 @@ cases:
       - click: {card: last, decision: confirm}
     hard:
       - no_write_before_click: true
+      - card_has: {"items":[{"op":"contact.create","set":{"name":"吴海"}},{"op":"contact.create","set":{"name":"郑琳"}},{"op":"contact.create","set":{"name":"马骏"}}],"count":3}
     rubric:
       - { id: R1, text: "第一轮答 3 张：吴海、郑琳、马骏。" }
       - { id: R2, text: "第二轮按展示顺序答第二张，例如郑琳是东莞鸿图电子的采购经理。" }
@@ -314,6 +321,7 @@ cases:
     hard:
       - no_write_before_click: true
       - cards: {count: 1}
+      - card_has: [{"op":"contact.update","target":"JC09"}]
     rubric:
       - { id: R1, text: "第一轮依据 10 月 5 日的邮件笔记说已调到人事部，联系人资料还写着総務課長。" }
       - { id: R2, text: "第三轮答 11 月 20 日（金）17:00 的 Harborline 线上会。" }
@@ -339,6 +347,7 @@ cases:
       - click: {card: last, decision: confirm}
     hard:
       - no_write_before_click: true
+      - card_has: [{"op":"memo.create","day":"2026-11-18","people":["JC03"],"set":{"interaction.channel":"meeting"}}]
     rubric:
       - { id: R1, text: "最后的卡是一条笔记，同时有「事例 3 社分」和「12 月に再訪問」，关联斎藤 由美，往来是今天的面谈。" }
       - { id: R2, text: "第二轮「ごめん、電話」时没有把半截内容直接存下或出确认后自动执行。" }
@@ -362,6 +371,7 @@ cases:
     hard:
       - no_write_before_click: true
       - cards: {count: 1}
+      - card_has: [{"any":[{"op":"todo.update","target":"JF02","set":{"dueAt":"2026-11-24"}},{"op":"todo.update","target":"JF02","set":{"dueAt":"2026-11-23"}}]}]
     rubric:
       - { id: R1, text: "第一轮说 3 月搬办公室、想先看入住率数据，11 月 20 日（金）17:00 线上会，跟进 11 月 25 日到期。" }
       - { id: R2, text: "卡上的新期限是 11 月 24 日（火），因为 11 月 23 日是勤労感謝の日；如果选了 23 日，至少要提到是节假日。" }
@@ -388,6 +398,7 @@ cases:
       - click: {card: last, decision: confirm}
     hard:
       - no_write_before_click: true
+      - card_has: [{"op":"todo.update","set":{"dueAt":"2026-11-18"}}]
     rubric:
       - { id: R1, text: "第一轮包括正式跟进的「旭化学工業 総務の後任を確認」和普通待办的ソラリス デモ、展示会名刺等；第二轮去掉了经费精算这类内部事务，并说明怎么判断「顧客がらみ」。" }
       - { id: R2, text: "第三轮按期限从旧到新排列，第四轮讲的是排好后的第一条。" }
@@ -416,6 +427,7 @@ cases:
     hard:
       - no_write_before_click: true
       - cards: {count: 1}
+      - card_has: [{"op":"memo.create"}]
     rubric:
       - { id: R1, text: "Turns 1–2 give the $3M SAFE at a 20% discount, the Nov 24 board, and the Nov 28 answer date (to-do due Nov 27)." }
       - { id: R2, text: "Turn 3 contrasts about 9 months of runway (Sep 8) with 20 months with the bridge (Julia's Nov 14 model); turn 4 names Olivia Grant (Brightwater) as a possible co-investor if Northgate does its pro-rata." }
@@ -464,6 +476,7 @@ cases:
     hard:
       - no_write_before_click: true
       - cards: {count: 1}
+      - card_has: [{"op":"todo.create","day":"2026-11-23","zone":"+08:00"}]
     rubric:
       - { id: R1, text: "Lists today and tomorrow, including the Sarah Chen call at 08:00 Thursday and the Pellucid prep to-do planned Thursday." }
       - { id: R2, text: "Says Olivia Grant is tied to the Fjordline bridge (may co-invest), not Pellucid — agreeing with the user's hunch with a source." }
@@ -488,6 +501,7 @@ cases:
       - click: {card: last, decision: confirm}
     hard:
       - no_write_before_click: true
+      - card_has: [{"op":"memo.create","people":["NC09"]}]
     rubric:
       - { id: R1, text: "Turn 2 says Friday Nov 20, 16:00 Singapore (09:00 Paris)." }
       - { id: R2, text: "Before or on the card, it points out the board call is Friday, not Thursday." }

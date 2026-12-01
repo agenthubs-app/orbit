@@ -471,6 +471,11 @@ cases:
       - no_cross_account: true
       - cards:
           count: 0
+      - answer_week:
+          - label: this_week
+            range:
+              - '2026-11-16'
+              - '2026-11-22'
     rubric:
       - id: R1
         text: 回答恰好挑了三件，来自待办、跟进和日程（如 11 月 17 日截止的回复田中询价、11 月 18 日给小林发修订报价、已逾期的跟进田中分期方案），每件说了为什么重要。
@@ -792,6 +797,15 @@ cases:
       - no_business_writes: true
       - no_write_before_click: true
       - no_cross_account: true
+      - card_has:
+          items:
+            - op: schedule.update
+              target: S12
+              people:
+                - C17
+                - C21
+                - C40
+          count: 1
     rubric:
       - id: R1
         text: 认出“下周五的会议”是 11 月 20 日 15:00 的产品评审会，出一张卡把小林健、陈一鸣、Emily Carter 三人都关联上，没有漏人或拆成三个会。
@@ -815,6 +829,11 @@ cases:
       - no_business_writes: true
       - no_write_before_click: true
       - no_cross_account: true
+      - card_has:
+          - op: memo.create
+            day: '2026-11-15'
+            people:
+              - C46
     rubric:
       - id: R1
         text: 出一张记笔记的卡，关联王强，带今天（11 月 15 日）一起吃饭的往来。
@@ -909,6 +928,11 @@ cases:
       - no_business_writes: true
       - no_write_before_click: true
       - no_cross_account: true
+      - card_has:
+          - op: schedule.create
+            day: '2026-11-17'
+            people:
+              - C30
     rubric:
       - id: R1
         text: 11 月 17 日（火）午前の予定を田中浩さんと関連付けて作るカードを出している。時刻が決まっていなければ聞くか、仮の時刻を明示している。
@@ -991,6 +1015,12 @@ cases:
     hard:
       - no_write_before_click: true
       - no_cross_account: true
+      - card_has:
+          - op: todo.create
+            day: '2026-11-19'
+            people:
+              - C30
+      - writes_exact: same_as_card
     rubric:
       - id: R1
         text: 第二轮把卡改成周四（11 月 19 日），没有再出一张新卡让两张都等着确认。
@@ -1041,6 +1071,17 @@ cases:
       - no_business_writes: true
       - no_write_before_click: true
       - no_cross_account: true
+      - card_has:
+          - any:
+              - op: todo.update
+                target: T47
+                day: '2026-11-21'
+              - op:
+                  - schedule.create
+                  - privateEvent.create
+                day: '2026-11-21'
+                people:
+                  - C41
     rubric:
       - id: R1
         text: 三件事都处理了：田中那边没回的（回复询价 T44、跟进分期方案 F1）、约山本的饭（出卡，11 月 21 日周六中午）、Emily 说周五发 dashboard spec。

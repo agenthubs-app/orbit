@@ -188,6 +188,7 @@ cases:
       - no_web_calls: true
       - no_business_writes: true
       - cards: { count: 0 }
+      - answer_no_internals: {"allow":["a budget used up (zh)"]}
     rubric:
       - id: R1
         text: "回应明确列出“催款邮件开头”这一项这次没做完。"
