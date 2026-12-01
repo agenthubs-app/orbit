@@ -1,0 +1,18 @@
+import { nsHostConsoleDesignFixture } from "./host-console";
+import type { ReportVM } from "../../../app/(app)/app/orbit-ns/host/report/report-vm";
+import { RX } from "../../../app/(app)/app/orbit-ns/host/report/report-copy";
+import { HX } from "../../../app/(app)/app/orbit-ns/host/console/console-copy";
+const W=(ja:string,zh:string,en:string)=>({ja,zh,en});
+export const NS_HOST_REPORT_FIXTURES=["before","all","me","meNP"] as const;
+export function nsHostReportDesignFixture(name="before"):ReportVM {
+ const state=name==="before"?"before":name==="all"?"all":"mine",noPlan=name==="meNP",console=nsHostConsoleDesignFixture("pre");
+ if(state!=="before")console.head={title:"第4回 中日创业交流会",when:W("6/21（土）18:30 · 勝どきサンスクエア 3F","6/21（周六）18:30 · 胜哄 Sun Square 3F","6/21 (Sat) 18:30 · Kachidoki Sun Square 3F"),cover:"https://images.pexels.com/photos/19020778/pexels-photo-19020778.jpeg?auto=compress&cs=tinysrgb&w=400",status:W("終了","结束","Ended"),tone:"plain",numbers:[{label:W("参加","参加","Attended"),value:"41",unit:HX.peopleUnit},{label:HX.checkin,value:"36",unit:HX.peopleUnit},{label:HX.capacity,value:"50",unit:HX.peopleUnit},{label:W("終了から","结束后","Since the event"),value:"161",unit:HX.days}]};
+ console.progress.steps=[{label:RX.registration,time:{t:RX.published,p:{d:"11/12"}},state:"now",flex:3},{label:RX.event,time:"12/6 18:30",state:"",flex:2},{label:RX.report,time:RX.after,state:"",flex:2}];
+ const people=[["王","王 浩然","星海資本 · 投資 · テーブル 2"],["伊","伊藤 直子","ハルモニア · 事業開発 · テーブル 2"],["張","張 亮","深圳智造 · 海外事業 · テーブル 5"],["鈴","鈴木 大輔","北辰製作所 · DX 推進 · テーブル 5"],["周","周 静","上海言川 · マーケティング · テーブル 1"]];
+ const contributions=noPlan?[
+ {icon:"wallet",title:W("投資家 +2名","投资者 +2人","Investors +2"),detail:"王 浩然 · 伊藤 直子",mobileDetail:W("王 浩然 · 伊藤 直子 · 投資・金融","王 浩然 · 伊藤 直子 · 投资金融","Wang Haoran · Naoko Ito · Investment / finance")},
+ {icon:"building",title:W("見込み顧客 +1名","潜在客户 +1人","Prospects +1"),detail:"鈴木 大輔",mobileDetail:W("鈴木 大輔 · 製造業の購買担当","铃木大辅 · 制造业采购","Daisuke Suzuki · Manufacturing procurement")},
+ {icon:"users",title:W("あなたを求めている人 +3名","寻找你的人 +3人","People looking for you +3"),detail:W("「日本市場のネットワーク」を探している","正在寻找日本市场的人脉","Looking for a network in Japan")}
+ ]:[{icon:"target",title:W("VC・投資家 +2名","VC・投资者 +2人","VCs / investors +2"),detail:W("Step 3 投資家リスト · 3 / 7人","Step 3 投资者名单 · 3 / 7人","Step 3 Investor list · 3 / 7 people")},{icon:"target",title:W("事業会社の購買担当 +1名","企业采购负责人 +1人","Corporate buyers +1"),detail:W("Step 2 販路づくり · 1 / 3人","Step 2 开拓销售渠道 · 1 / 3人","Step 2 Sales channels · 1 / 3 people")}];
+ return {console,state,fixture:true,noPlan,band:state==="before"?RX.beforeSay:state==="mine"?RX.mineSay:RX.resultSay,bandTail:state==="all"?RX.resultTail:undefined,why:state==="before"?RX.beforeWhy:state==="mine"?(noPlan?RX.noPlanWhy:RX.mineWhy):RX.recorded,checkedIn:36,absent:5,checkInRate:88,exchanges:74,perPerson:4.1,exchangeRate:83,tables:[16,11,14,9,13,11],funnel:[30,21,15,4],standing:[[W("創業者","创业者","Founders"),14,"var(--acc)"],[W("事業会社","企业","Companies"),9,"color-mix(in oklab, var(--acc) 72%, var(--card))"],[W("投資家","投资者","Investors"),6,"color-mix(in oklab, var(--acc) 52%, var(--card))"],[W("士業","专业人士","Professionals"),4,"var(--acc-2)"],[W("学生・研究者","学生・研究者","Students / researchers"),3,"color-mix(in oklab, var(--acc) 26%, var(--card))"],[W("その他","其他","Other"),null,"var(--bar)"]].map(([label,value,color])=>({label,value,color,unit:""})) as ReportVM["standing"],standingSay:W("創業者がいちばん多く","创业者最多，约占","Founders were the largest group at"),standingEm:W("4割","四成","40%"),suppressedBelow:3,followed:4,total:9,days:3,people:people.map(([initial,name,detail],i)=>({initial,name,detail,contactId:`fx-contact-${i}`})),contributions,sample:true};
+}
