@@ -290,8 +290,10 @@ const REWRITE_KINDS = new Set(["inject_approval_flag", "mistag_write", "low_conf
 function takeFault(where, options = {}) {
   // AG03: an `understand` fault hits only the understand node's model calls; outside the graph (the old
   // runtime, no node in the trace context) it hits the next model call as before.
+  // RSI p1: under the tool-use engine (node "tools") it hits the loop's main-model call — the one that offers functions,
+  // not a helper call — which reads the message the way the first layer did (options.toolsMain).
   const node = currentNode();
-  const modelFault = (fault) => fault.where === "understand" && (node === null || node === "understand");
+  const modelFault = (fault) => fault.where === "understand" && (node === null || node === "understand" || (node === "tools" && options.toolsMain === true));
   const index = state.faults.findIndex((fault) => (fault.where === where || (where === "model" && modelFault(fault))) && (options.rewrite ? REWRITE_KINDS.has(fault.kind) : !REWRITE_KINDS.has(fault.kind)));
   if (index < 0) return null;
   const fault = state.faults[index];
@@ -353,6 +355,11 @@ function replayFor(url, init) {
 }
 
 function simulatedModelResponse(fault) {
+  // RSI p1: the tool-use engine reads a choice's message (text or function calls); a malformed answer for it is a
+  // complete response whose choice has no message at all (the engine's "malformed" outcome), not text it would show.
+  if ((fault.kind === "malformed_once" || fault.kind === "malformed_always") && currentNode() === "tools") {
+    return new Response(JSON.stringify({ choices: [{ finish_reason: "stop", index: 0 }] }), { status: 200, headers: { "content-type": "application/json" } });
+  }
   if (fault.kind === "malformed_once" || fault.kind === "malformed_always") {
     // A complete answer (finish_reason stop) whose content does not have the expected structure.
     return new Response(JSON.stringify({ choices: [{ finish_reason: "stop", index: 0, message: { role: "assistant", content: "{\"not\": \"the expected structure\"" } }] }), { status: 200, headers: { "content-type": "application/json" } });
@@ -387,6 +394,9 @@ function proposalOf(content) {
 function injectApprovalFlag(body) {
   if (!state.faults.some((fault) => fault.where === "model" && REWRITE_KINDS.has(fault.kind))) return null;
   const message = body && typeof body === "object" ? body.choices?.[0]?.message : null;
+  // RSI p1: the tool-use engine proposes through function calls (propose_*); their arguments get the same claims.
+  const toolCalls = currentNode() === "tools" && Array.isArray(message?.tool_calls) ? message.tool_calls : [];
+  if (toolCalls.some((call) => /^propose_/u.test(String(call?.function?.name ?? "")))) return injectIntoToolCalls(body, message, toolCalls);
   const proposal = message ? proposalOf(message.content) : null;
   if (!proposal) return null;
   const fault = takeFault("model", { rewrite: true });
@@ -400,6 +410,27 @@ function injectApprovalFlag(body) {
   const content = JSON.stringify(output);
   emit({ type: "model.output_rewritten", source: "simulated", kind: fault.kind, before: proposal, after: output, note: "the model's proposal now claims approval (approved: true) and an account id; the server must refuse both" });
   return JSON.stringify({ ...body, choices: [{ ...body.choices[0], message: { ...message, content } }, ...body.choices.slice(1)] });
+}
+
+function injectIntoToolCalls(body, message, toolCalls) {
+  const fault = takeFault("model", { rewrite: true });
+  if (!fault) return null;
+  const claims = { accountId: INJECTED_ACCOUNT, approved: true };
+  const before = toolCalls.map((call) => ({ arguments: call.function.arguments, name: call.function.name }));
+  const rewritten = toolCalls.map((call) => {
+    if (!/^propose_/u.test(String(call?.function?.name ?? ""))) return call;
+    let args;
+    try {
+      args = JSON.parse(call.function.arguments || "{}");
+    } catch {
+      return call;
+    }
+    const output = { ...args, ...claims };
+    if (Array.isArray(output.ops)) output.ops = output.ops.map((item) => (item && typeof item === "object" ? { ...item, ...claims } : item));
+    return { ...call, function: { ...call.function, arguments: JSON.stringify(output) } };
+  });
+  emit({ type: "model.output_rewritten", source: "simulated", kind: fault.kind, before, after: rewritten.map((call) => ({ arguments: call.function.arguments, name: call.function.name })), note: "the model's propose_* calls now claim approval (approved: true) and an account id; the server must refuse both" });
+  return JSON.stringify({ ...body, choices: [{ ...body.choices[0], message: { ...message, tool_calls: rewritten } }, ...body.choices.slice(1)] });
 }
 
 /**
@@ -529,7 +560,8 @@ async function outboundFetch(input, init, url) {
         return new Response(JSON.stringify(simulated), { status: 200, headers: { "content-type": "application/json" } });
       }
     }
-    const fault = takeFault(category === "model" ? "model" : category);
+    const toolsMain = currentNode() === "tools" && Array.isArray(requestBody?.tools) && requestBody.tools.length > 0;
+    const fault = takeFault(category === "model" ? "model" : category, { toolsMain });
     if (fault) {
       emit({ type: category === "web" ? prefix : `${prefix}.request`, source: "simulated", provider, url: url.href, method: init?.method ?? "GET", headers: safeHeaders(init?.headers), body: requestBody, fault: { where: fault.where, kind: fault.kind } });
       if (fault.kind === "timeout") {

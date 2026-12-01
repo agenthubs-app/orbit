@@ -1474,10 +1474,10 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
     const allMemoryKeys = [...after.records.values()].filter((row) => row.collection === "agentMemories");
     const allMemoryPayloads = await readPayloads(db, allMemoryKeys);
     memoryEntries = allMemoryKeys.flatMap((row) => {
-      const payload = allMemoryPayloads.get(recordKey(row)) as { kind?: string; __lifecycleState?: string; memory?: { status?: string; revision?: number; category?: string; appliesTo?: string[] } } | undefined;
+      const payload = allMemoryPayloads.get(recordKey(row)) as { kind?: string; __lifecycleState?: string; memory?: { status?: string; revision?: number; category?: string; appliesTo?: string[]; content?: string } } | undefined;
       if (!payload || payload.kind !== "memory" || payload.__lifecycleState === "deleted") return [];
       const memory = payload.memory ?? {};
-      return [{ account: accountByActor.get(ownerOfMemory(row)) ?? null, appliesTo: Array.isArray(memory.appliesTo) ? memory.appliesTo : [], category: String(memory.category ?? ""), fixtureId: fixtureIdOf(row.id), id: row.id, revision: Number(memory.revision ?? 1), status: memory.status === "deleted" ? "deleted" as const : "active" as const }];
+      return [{ account: accountByActor.get(ownerOfMemory(row)) ?? null, appliesTo: Array.isArray(memory.appliesTo) ? memory.appliesTo : [], category: String(memory.category ?? ""), ...(typeof memory.content === "string" ? { content: memory.content } : {}), fixtureId: fixtureIdOf(row.id), id: row.id, revision: Number(memory.revision ?? 1), status: memory.status === "deleted" ? "deleted" as const : "active" as const }];
     });
     memoryAfter = memoryEntries.filter((entry) => entry.status === "active" && entry.account === account).map((entry) => ({ id: entry.id }));
     // AG14 (settings_memory_list): what the settings API lists for each account named, with that account's own sign-in.

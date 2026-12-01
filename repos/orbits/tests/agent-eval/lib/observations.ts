@@ -182,6 +182,8 @@ export interface MemoryEntryObservation {
   revision: number;
   category: string;
   appliesTo: string[];
+  /** RSI p1: the entry's words (memory_recalled under the tool-use engine finds a standing rule handed to the model by them). */
+  content?: string;
 }
 
 export interface RecentInteractionObservation {
