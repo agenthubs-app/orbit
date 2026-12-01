@@ -174,7 +174,7 @@ export const REQUIRED_CASE_FIELDS = [
   "rubric",
 ] as const;
 // `category`: the sealed set's grouping (1–6); not read by the runner.
-export const OPTIONAL_CASE_FIELDS = ["notes", "patches", "clock", "settings", "account", "conversation", "gate", "interference", "category", "group"] as const;
+export const OPTIONAL_CASE_FIELDS = ["notes", "patches", "clock", "settings", "account", "conversation", "gate", "interference", "category", "group", "why"] as const;
 // RSI p1 (tools-rsi/PLAN.md): `heldout` marks a case kept outside the repository (scored only through the held-out tools).
 export const SPLITS = ["dev", "val", "sealed", "heldout"] as const;
 /**

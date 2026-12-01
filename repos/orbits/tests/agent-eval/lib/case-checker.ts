@@ -162,6 +162,8 @@ export function checkCase(testCase: EvalCase, areaFile: AreaFile, context: Check
   if (typeof testCase.sprint === "string" && !sprintPattern.test(testCase.sprint) && testCase.sprint !== "PROBE" && !RSI_SPRINT.test(testCase.sprint)) push("sprint", `unknown sprint "${testCase.sprint}"`);
   // RSI p1: the primary scenario group (vocabulary.ts GROUPS).
   if (testCase.group !== undefined && !(GROUPS as readonly string[]).includes(String(testCase.group))) push("group", `unknown group "${String(testCase.group)}" (one of ${GROUPS.join(", ")})`);
+  // RSI p1: a blind case says what it tests in `why:` (kept for curation).
+  if (testCase.why !== undefined && typeof testCase.why !== "string") push("why", "why must be a string");
   if (testCase.gate !== undefined) {
     if (typeof testCase.gate !== "string" || !sprintPattern.test(testCase.gate)) push("gate", `unknown sprint "${testCase.gate}"`);
     else if (typeof testCase.sprint === "string" && sprintPattern.test(testCase.sprint) && laterOrSame(testCase.sprint, testCase.gate)) push("gate", "gate must be later than sprint (in the execution order)");
