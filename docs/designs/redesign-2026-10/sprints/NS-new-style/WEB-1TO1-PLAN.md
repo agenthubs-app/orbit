@@ -214,6 +214,10 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
 
 - **每批开工后在这张表下面补**：缺（不显示、未编造）/ 决定（对标）/ 门禁结果 / 真实账号走查 / 删（切换后）。
 
+- **H6 续跑结果（2026-12-01，主催者の公開ページ）**：完成 `host/public/` 与 `/o/[slug]` 的多い / 少ない / 空 / フォロー登录 / 通報 / 見つからない六态，电脑 #27–32、手机 `.m3` #54–65，浅深最终逐视图 **24/24，raw 全 0，超阈带 / 归因 0**。首轮 23/24；核对 `NsMsg.j` 自动分隔语义后保留原拼接，只复验 follow / report 8 张（7/8）及 report 电脑浅色单张（1/1），两次失败均由三联图与 `--style-diff` 确认设计侧样式未加载。所有有效门禁均经 gate-lock、显式 `--app-origin http://localhost:3043`、单 worker；共享排队脚本中途自动改为双 worker 的一次中止记录不计验收。证据 `/Users/li/orbit-sprint-evidence/new-style/host/H6/resume-3/verified-summary.json`，原始失败及带表保留。
+- **H6 数据与验证边界**：沿用公开服务的名称 / 简介 / 统计 / 关注状态及活动事实，真实封面 URL 缺失保持 null；服务仅返回最近 6 场历史且无分页，不编造未返回场次。共享 NsModal 缺标题前图标、NsSheet 副标题 / 页脚 DOM 不同，保留本批原有弹层模板，后续同构插槽由共享侧处理；未改 CSS / kit / 共享组件 / 门禁规则 / 设计稿。对应 H6 单测 **4/4**、本批根文件及依赖定向 tsc **0 诊断**；通用 **131/131** 沿用协调者 20:5x 结果，本轮未重跑。真实 OAuth / 关注写入 / 系统分享 / 跨端业务未验；没有付费 AI 或生产写入，保留旧页分支，未改 App / API / 共享契约。本轮未启动、停止或重启共用 :3043；提交号见同目录 `report.json`，不推送 / 发布。
+
+
 - **H4 续跑验收（2026-12-01，受付 #26–28 / 申込設定 #29–31；手机 65–70）**：最终逐视图 **24/24**（受付 **12/12**、申込設定 **12/12**），raw **0–0.0007**、超阈带 / 归因 **0**。每套首次各跑一遍；修改后仅 `--only` 定向复验：受付 5/5（`checkin-only-03`）、申込設定 10/10（`setup-only-03`），两次最终退出均 0；其余沿用未受影响首轮证据。最终证据均 `--app-origin http://localhost:3043 --no-cache --workers 1` 且各自经 gate-lock 排队，逐视图来源 `/Users/li/orbit-sprint-evidence/new-style/host/H4/resume-2/verified-summary.json`。
 - **H4 修正 / 验证**：按 #30 超阈带（三联图、电脑 y=700–800 / 手机 y=600–700）及 style-diff 确认，`NsMsg.j` 自带分隔符，移除问题摘要 / 题库 / 离线受付摘要 / 预览日期重复或空项分隔；进度轴使用设计的「公開」独立三语标签，保留按钮文案。定向单测 **7/7（退出 0）**、7 个改动根文件及依赖定向 TypeScript **0 诊断（退出 0）**。通用 **131/131** 沿用协调者 20:5x 的工作区结果，本轮未重跑。受付首轮 3 张设计扩展样式加载异常及随后两张设计画板加载异常的失败原件保留；外部 gate-lock 在排队期间新增 workers 1→2 改写，`checkin-only-02` 不作最终证据，改用取得同一锁后启动的薄包装保持实际 workers 1，5 张全部重验通过；未改门禁 / 阈值 / CSS / kit / 设计稿。
 - **H4 数据 / Bridge / 切换边界**：沿用 HostKiosk / kiosk-store、setup-model / QuestionLibrary 与既有接口；新参加者分组、报名时间、自动分席原因及分组自动公开时间缺权威字段，真实分支不补造数据。受付周期 heartbeat / polling 完整复用仍需共享控制器；模板说明文 / 编成条件仍缺原 helper 支持。保持 fixture-only、`?legacy=1` 和旧页面，未切 live-ready、未删旧代码；本轮未验真实账号写入、原生 App 或跨端双向读写，App / API / 共享契约无变更。page.route 拦截非认证写入 / 付费 AI，仅 GET 模拟 QA 资料已确认；本批不操作共享 :3043 服务器。GitNexus 绑定 orbit / 当前工作区，完整 detect_changes 无 partial / truncated；当前新增符号 impact UNKNOWN 已补文本调用确认，上一轮 setupVM HIGH（useSetup → NsHostSetup → H4 路由）保留，不能以零流程数宣称无影响。本批单独提交，SHA 与文件清单见同目录 `report.json` / `commit.txt`；不推送。
@@ -469,6 +473,8 @@ README §1 原计划是「改 tokens.json → 改现有 Button / Card / Chip …
   - 门禁：`scripts/visual/views/web-NS-avatar-picker.json` 2/2 PASS（整页模式 clip；电脑 raw 0.0085、手机 0.0135，名字一带归因 [data]，`attribution-NS-avatar-picker.json`；设计侧 design-remove `.up` = 第一期不做的上传行）；设计稿无深色，深色只截图留档。回归 web-NS-pilot 4/4、web-NS-home 10/10。证据 `~/orbit-sprint-evidence/new-style/avatar-picker/`。
 
 ## 9. 进度
+
+- 2026-12-01：NSW4-H · H6 公開ページ六态电脑 / 手机浅深最终 **24/24、raw 全 0、超阈 / 归因 0**；定向复验仅两个弹层 8 张及单张，H6 单测4/4、定向tsc0，通用131/131沿用协调者且未重跑；共享弹层插槽 / 封面 / 历史分页缺项和真实业务未验边界见 §10。共用 :3043 未动，仅提交 H6，不推送，证据 `/Users/li/orbit-sprint-evidence/new-style/host/H6/resume-3/verified-summary.json`。
 
 - 2026-12-01：NSW4-G · G2c 搜索 #8 挂载及传参完成，**4/4**，iOrbit 回归 **36/36**；合计 **40/40，raw 0–0.0061，归因 0**。相关单测29/29、定向tsc0；通用131/131复用协调者结果未重跑，:3043未停 / 未重启，未发布；本批提交号与证据见 `/Users/li/orbit-sprint-evidence/new-style/settings/G2c/report.json`。
 
