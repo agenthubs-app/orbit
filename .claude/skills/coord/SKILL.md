@@ -1,6 +1,6 @@
 ---
-name: orbit-coordinate
-description: Orbit 的「Claude 协调 + Codex 干活 + Claude 独立复核」做法。任何多步任务都适用（UI 1:1 替换、修 bug、算法、新功能、数据/迁移）；当用户说「按 orbit-coordinate 来」「照通宵那样做」「交给 Codex 做、你来把控」，或任务大到需要拆批并行时使用。
+name: coord
+description: Orbit 的「Claude 协调 + Codex 干活 + Claude 独立复核」做法。任何多步任务都适用（UI 1:1 替换、修 bug、算法、新功能、数据/迁移）；当用户说「按 coord 来」「照通宵那样做」「交给 Codex 做、你来把控」，或任务大到需要拆批并行时使用。
 ---
 
 # Orbit 协调做法（Claude 协调 / Codex 干活 / Claude 复核）
