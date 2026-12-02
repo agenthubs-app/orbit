@@ -74,7 +74,7 @@ export function toAnthropicMessages(messages: readonly ChatMessage[]): { system:
       else out.push({ content: message.content, role: "user" });
       continue;
     }
-    // assistant
+    if (message.role !== "assistant") continue;
     if (message.anthropic?.length) {
       out.push({ content: message.anthropic as Anthropic.ContentBlockParam[], role: "assistant" });
       continue;
