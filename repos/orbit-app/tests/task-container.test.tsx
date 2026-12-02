@@ -248,6 +248,6 @@ test("the old route files stay as private redirects; the Task route is private a
   assert.match(readFileSync(join(root, "app/notes/index.tsx"), "utf8"), /LegacyTaskRedirect fallback=\{NotesRoute\}/u);
   const route = readFileSync(join(root, "app/task.tsx"), "utf8");
   assert.match(route, /withOrbitPrivateRoute\(TaskRoute\)/u);
-  assert.match(route, /seg === "calendar" \|\| seg === "plan" \|\| seg === "memo"\) return <TaskScreen \/>/u);
+  assert.match(route, /seg === "plan" \|\| seg === "memo"\) return <TaskScreen \/>/u);
   assert.match(route, /<NsTaskScreen key=\{scopeKey\} scopeKey=\{scopeKey\} \/>/u);
 });
