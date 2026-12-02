@@ -2,10 +2,15 @@
  * Runs a case set of the split with the k-policy of PLAN.md and scores it per group.
  *
  *   tsx scripts/agent-eval/rsi/run-set.ts --set dev|heldout|quick|gate --version <id> --round <id> --label <text>
- *       [--engine tools|legacy] [--workers 4] [--flaky-from <score.json>] [--baseline] [--k1-only] [--score-only <runDir,…>]
+ *       [--engine tools|legacy] [--workers 4] [--flaky-from <score.json>] [--baseline] [--k-policy] [--score-only <runDir,…>]
+ *       [--only <id,…>|--only-file <file>] [--pass3-from <k = 1 score.json>]
  *   tsx scripts/agent-eval/rsi/run-set.ts --backfill <score.json>[,…]   add tokens / latency per turn from the run traces
  *
- * k-policy (owner change 2026-12-02): run 1 runs every case of the set; runs 2 and 3 run again the cases of the pass^3
+ * From r02 (coordinator 2026-12-02): every candidate runs at k = 1 (the default). --pass3-from <its k = 1 score> then gives
+ * ONLY the best candidate the two extra runs of its pass^3-group cases (scored with the k = 1 runs as runs 1–3). --only
+ * runs a subset (e.g. the gate's reruns of k = 1 invariant failures). --k-policy restores the old k-policy below.
+ *
+ * k-policy (owner change 2026-12-02; --k-policy): run 1 runs every case of the set; runs 2 and 3 run again the cases of the pass^3
  * groups (writes-cards, privacy-safety, list-filter-count) plus the cases a previous score lists as flaky. A pass^3 case
  * passes only if all three runs pass; a re-run flaky case of another group passes by majority; every other case is its
  * one run. A case whose runs disagree is listed as flaky (for the optimisers, and for the next round's re-runs).
@@ -261,6 +266,18 @@ export function heldoutSummary(score: SetScore) {
   };
 }
 
+/** The cases a run covers: the set, or only the given ids of it (an id outside the set is refused). */
+export function selectIds(set: string, setIds: readonly string[], only: readonly string[]): string[] {
+  const outside = only.filter((id) => !setIds.includes(id));
+  if (outside.length) throw new Error(`--only: not in the ${set} set: ${outside.join(", ")}`);
+  return only.length ? setIds.filter((id) => only.includes(id)) : [...setIds];
+}
+
+/** The runs a --pass3-from score continues: its own run dirs (run 1) and the pass^3-group cases to run twice more. */
+export function pass3Plan(base: SetScore, ids: readonly string[], groupOf: (id: string) => string): { runDirs: string[]; pass3: string[] } {
+  return { pass3: ids.filter((id) => PASS3_GROUPS.has(groupOf(id))), runDirs: [...base.runs] };
+}
+
 /** Adds the token and latency figures to existing score files (from the traces of the run dirs they name). */
 export function backfill(file: string): SetScore {
   const score = readJson<SetScore>(file);
@@ -288,8 +305,12 @@ function main(argv: readonly string[]): void {
   const workers = Number(flag(argv, "--workers") ?? 4);
   const baseline = argv.includes("--baseline");
   const split = readSplit();
-  const ids = set === "dev" ? split.dev : set === "quick" ? split.quickDev : set === "gate" ? split.gatePack ?? [] : split.heldout;
+  const setIds = set === "dev" ? split.dev : set === "quick" ? split.quickDev : set === "gate" ? split.gatePack ?? [] : split.heldout;
+  const onlyFile = flag(argv, "--only-file");
+  const only = [...(flag(argv, "--only") ?? "").split(","), ...(onlyFile ? fs.readFileSync(onlyFile, "utf8").split(/\s+/u) : [])].map((id) => id.trim()).filter(Boolean);
+  const ids = selectIds(set, setIds, only);
   if (!ids.length) throw new Error(`the ${set} set is empty`);
+  const pass3From = flag(argv, "--pass3-from");
   const flakyFrom = flag(argv, "--flaky-from");
   const flaky = new Set(flakyFrom ? Object.values(readJson<SetScore>(flakyFrom).cases).filter((item) => item.flaky).map((item) => item.id) : []);
   const index = readPoolIndex();
@@ -303,7 +324,21 @@ function main(argv: readonly string[]): void {
     return { dir: path.isAbsolute(dir) ? dir : path.join(runsDir(), dir), run: Number(run) - 1 };
   });
   if (scoreOnly) runDirs = scoreOnly.split(",").map((dir) => (path.isAbsolute(dir) ? dir : path.join(runsDir(), dir)));
-  else {
+  else if (pass3From) {
+    // The best candidate only: two more runs of its pass^3-group cases; its k = 1 run(s) count as run 1.
+    if (set === "heldout") throw new Error("--pass3-from is for dev / quick / gate scores");
+    const plan = pass3Plan(readJson<SetScore>(pass3From), ids, (id) => index[id]?.group ?? "");
+    const pass3 = plan.pass3;
+    runDirs = plan.runDirs;
+    for (const run of [2, 3]) {
+      assertBudget(round);
+      const dir = evalRun(pass3, { engine, heldout: false, label: `${label}-p3r${run}`, workers });
+      runDirs.push(dir);
+      const summary = readJson<RunSummary>(path.join(dir, "summary.json"));
+      recordCost({ cny: summary.costCny ?? 0, label: `${label}-p3r${run}`, round, runId: path.basename(dir), set });
+      fs.appendFileSync(RUNS_INDEX, `${JSON.stringify({ at: new Date().toISOString(), engine, label: `${label}-p3r${run}`, round, runId: path.basename(dir), set, version })}\n`);
+    }
+  } else {
     if (set === "heldout") {
       if (!version) throw new Error("a held-out run needs --version (the candidate it scores)");
       takeHeldoutQuery({ baseline, label, round, version });
@@ -311,7 +346,7 @@ function main(argv: readonly string[]): void {
     assertBudget(round);
     runDirs = [];
     // The gate pack is pass/fail at k = 1 (coordinator 2026-12-02).
-    const kRuns = argv.includes("--k1-only") || set === "gate" ? 1 : K;
+    const kRuns = argv.includes("--k-policy") && !argv.includes("--k1-only") && set !== "gate" ? K : 1;
     for (let run = 1; run <= kRuns; run += 1) {
       const list = run === 1 ? ids : ids.filter((id) => rerun.has(id));
       if (!list.length) break;

@@ -9,6 +9,7 @@
  * BASELINE_BUDGET_CNY.
  *
  *   tsx scripts/agent-eval/rsi/meter.ts status [--round <id>]
+ *   tsx scripts/agent-eval/rsi/meter.ts budget --round <id> --cap <CNY> --reason <text>   (logged in costs.jsonl; the latest wins)
  */
 import fs from "node:fs";
 
@@ -52,6 +53,10 @@ export interface CostLine {
   runId: string;
   set: string;
   cny: number;
+  /** A budget change line (cny 0): the round's new cap and why. */
+  type?: "budget";
+  capCny?: number;
+  reason?: string;
 }
 
 export function costLines(): CostLine[] {
@@ -59,8 +64,17 @@ export function costLines(): CostLine[] {
   return fs.readFileSync(COST_FILE, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line) as CostLine);
 }
 
+/** A round's cap: the latest budget line for it in costs.jsonl ({type: "budget", capCny, reason}), else the default. */
 export function roundBudget(round: string): number {
+  const changes = costLines().filter((line) => line.round === round && line.type === "budget" && typeof line.capCny === "number");
+  if (changes.length) return changes[changes.length - 1].capCny!;
   return round.startsWith("baseline") ? BASELINE_BUDGET_CNY : ROUND_BUDGET_CNY;
+}
+
+/** Records a change of a round's cap (cny 0, so the spend is unchanged). */
+export function setRoundBudget(round: string, capCny: number, reason: string): void {
+  if (!reason.trim()) throw new Error("a budget change needs a reason");
+  recordCost({ capCny, cny: 0, label: `${round} budget cap → ${capCny} CNY`, reason, round, runId: "budget-change", set: "budget", type: "budget" });
 }
 
 export function roundSpend(round: string): number {
@@ -79,7 +93,15 @@ export function recordCost(line: Omit<CostLine, "at">): void {
 }
 
 function main(argv: readonly string[]): void {
-  if (argv[0] !== "status") throw new Error("usage: meter.ts status [--round <id>]");
+  if (argv[0] === "budget") {
+    const round = flag(argv, "--round");
+    const cap = Number(flag(argv, "--cap"));
+    if (!round || !(cap > 0)) throw new Error("usage: meter.ts budget --round <id> --cap <CNY> --reason <text>");
+    setRoundBudget(round, cap, flag(argv, "--reason") ?? "");
+    console.log(`meter: round ${round} cap → ${cap} CNY`);
+    return;
+  }
+  if (argv[0] !== "status") throw new Error("usage: meter.ts status [--round <id>] | budget --round <id> --cap <CNY> --reason <text>");
   const counter = readCounter();
   console.log(`held-out queries (phase ${counter.phase}): ${counter.count}/${counter.budget}; baseline runs (not counted): ${counter.baseline.length}`);
   const round = flag(argv, "--round");

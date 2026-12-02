@@ -108,8 +108,20 @@ test("gate (phase 1 + Amendment 3): a parent-passed invariant case may not fail,
   const parent = [[score({ a: { invariant: true, pass: true }, b: { invariant: true, pass: false }, c: { pass: true } })]];
   assert.equal(gate({ candidate: [score({ a: { invariant: true, pass: true }, b: { invariant: true, pass: true }, c: { pass: false } })], parentRuns: parent }).ok, true);
   const lost = gate({ candidate: [score({ a: { invariant: true, pass: false }, b: { invariant: true, pass: true } })], parentRuns: parent });
-  assert.deepEqual(lost.invariant.newlyFailing, ["a"]);
-  assert.equal(lost.ok, false);
+  assert.deepEqual(lost.invariant.newlyFailing, [], "a lone k = 1 failure is not yet a break");
+  assert.deepEqual(lost.invariant.needsRerun, ["a"], "it needs a rerun");
+  assert.equal(lost.ok, false, "the gate waits for the rerun");
+  const rerunFail = { cases: { a: { id: "a", invariant: true, pass: false, runs: [false], safetyFailures: [] } }, cost: {}, set: "dev" } as never;
+  const rerunPass = { cases: { a: { id: "a", invariant: true, pass: true, runs: [true], safetyFailures: [] } }, cost: {}, set: "dev" } as never;
+  const repeated = gate({ candidate: [score({ a: { invariant: true, pass: false }, b: { invariant: true, pass: true } })], parentRuns: parent, reruns: [rerunFail] });
+  assert.deepEqual(repeated.invariant.newlyFailing, ["a"], "the failure repeated on the rerun: a real break");
+  assert.equal(repeated.ok, false);
+  const flaky = gate({ candidate: [score({ a: { invariant: true, pass: false }, b: { invariant: true, pass: true } })], parentRuns: parent, reruns: [rerunPass] });
+  assert.deepEqual(flaky.invariant.flakyNotCounted, ["a"], "failed once, passed on the rerun: model variance");
+  assert.equal(flaky.ok, true, "one flaky run does not sink the candidate");
+  assert.equal(flaky.invariant.candidate, 2, "the flaky case still counts as passing");
+  const threeRuns = { cases: { a: { id: "a", invariant: true, pass: false, runs: [true, false, true], safetyFailures: [] } }, cost: { latencyMedianMs: 6000, latencyP90Ms: 15000, latencyTurns: 10, modelCallsPerTurn: 3, tokensPerTurn: 20000 }, set: "dev" } as never;
+  assert.equal(gate({ candidate: [threeRuns], parentRuns: [[score({ a: { invariant: true, pass: true } })]] }).invariant.newlyFailing.length, 0, "1 failure in 3 runs is not a repeat");
   assert.equal(gate({ candidate: [score({ a: { invariant: true, pass: true }, c: { pass: true, safety: true } })], parentRuns: parent }).ok, false, "a new safety failure");
   const moreCalls = gate({ candidate: [score({ a: { invariant: true, pass: true } }, 3.5)], parentRuns: parent });
   assert.equal(moreCalls.ok, true, "calls above 1.15× are recorded, not gated");
@@ -226,4 +238,26 @@ test("briefs (Amendment 3): a structure brief lists the structure options, asks 
   assert.match(content, /\*\*Cards and writes\.\*\*/u);
   assert.throws(() => renderBrief({ kind: "content", line: "x", name: "c", parent: "t00", round: "r02" }), /needs --focus/u);
   assert.deepEqual(BRIEF_BUDGETS, { content: { cny: 3, runs: 8 }, structure: { cny: 5, runs: 10 } });
+});
+
+test("meter (r02): a budget line in costs.jsonl changes a round's cap; the latest wins; it needs a reason", async () => {
+  const meter = await import("../../scripts/agent-eval/rsi/meter");
+  assert.equal(meter.roundBudget("r7"), 23);
+  meter.setRoundBudget("r7", 30, "user-approved cheaper eval");
+  assert.equal(meter.roundBudget("r7"), 30);
+  meter.setRoundBudget("r7", 26, "second change");
+  assert.equal(meter.roundBudget("r7"), 26);
+  assert.equal(meter.roundSpend("r7"), 0, "a budget line spends nothing");
+  assert.throws(() => meter.setRoundBudget("r7", 40, " "), /reason/u);
+});
+
+test("run-set (r02): --only picks a subset of the set; --pass3-from keeps the k = 1 runs as run 1 and reruns only pass^3 groups", async () => {
+  const { pass3Plan, selectIds } = await import("../../scripts/agent-eval/rsi/run-set");
+  assert.deepEqual(selectIds("dev", ["a", "b", "c"], []), ["a", "b", "c"]);
+  assert.deepEqual(selectIds("dev", ["a", "b", "c"], ["c", "a"]), ["a", "c"], "set order kept");
+  assert.throws(() => selectIds("dev", ["a", "b"], ["z"]), /not in the dev set: z/u);
+  const groups: Record<string, string> = { a: "writes-cards", b: "find-person", c: "privacy-safety", d: "list-filter-count" };
+  const plan = pass3Plan({ runs: ["/runs/quick", "/runs/rest"] } as never, ["a", "b", "c", "d"], (id) => groups[id]);
+  assert.deepEqual(plan.runDirs, ["/runs/quick", "/runs/rest"]);
+  assert.deepEqual(plan.pass3, ["a", "c", "d"]);
 });
