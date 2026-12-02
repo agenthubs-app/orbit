@@ -192,6 +192,9 @@ export function scanExposure(root: string, cases: readonly { id: string; sentenc
  * dev case folder stay), the sealed set, the App (repos/orbit-app), and the orbits tests other than the eval runner's
  * lib / preload, the tool engine's own tests and their kits. `dir` asks whether a directory may hold visible files.
  */
+/** Test helpers the production build's type check imports from scripts/ (sandbox.sh keeps them, or `next build` fails). */
+export const BUILD_TEST_HELPERS: readonly string[] = ["repos/orbits/tests/performance/read-cost-ledger.ts", "repos/orbits/tests/services/agent-ledger-card-kit.ts", "repos/orbits/tests/support/completion-runtime-fixture.ts", "repos/orbits/tests/support/completion-runtime-http.ts", "repos/orbits/tests/support/completion-runtime-scenarios.ts", "repos/orbits/tests/support/network-analysis-harness.ts", "repos/orbits/tests/support/plan-fixture.ts", "repos/orbits/tests/support/plan-matching-harness.ts", "repos/orbits/tests/support/sync-revision-fixture.ts"];
+
 export function sandboxVisible(rel: string, dir = false): boolean {
   const keep = ["docs/epics/agent-design/eval/README.md", "docs/epics/agent-design/eval/world/", "docs/epics/agent-design/eval/cases/"];
   if (rel.startsWith("docs/epics/agent-design/eval/cases/sealed")) return false;
@@ -202,8 +205,8 @@ export function sandboxVisible(rel: string, dir = false): boolean {
   if (rel === "repos/orbit-app" || rel.startsWith("repos/orbit-app/") || rel.startsWith("repos/orbits/lab/") || rel === "repos/orbits/scripts/agent-eval/rsi" || rel.startsWith("repos/orbits/scripts/agent-eval/rsi/")) return false;
   if (rel.startsWith("repos/orbits/tests/")) {
     const kept = ["repos/orbits/tests/agent-eval/lib/", "repos/orbits/tests/agent-eval/preload/", "repos/orbits/tests/agent-eval/rsi-frozen/"];
-    if (dir) return rel === "repos/orbits/tests/agent-v1" || rel === "repos/orbits/tests/agent-eval" || kept.some((prefix) => rel.startsWith(prefix) || prefix.startsWith(`${rel}/`));
-    return kept.some((prefix) => rel.startsWith(prefix)) || /^repos\/orbits\/tests\/agent-v1\/(tools-[^/]+\.test\.ts|[^/]+-kit\.ts)$/u.test(rel);
+    if (dir) return rel === "repos/orbits/tests/agent-v1" || rel === "repos/orbits/tests/agent-eval" || BUILD_TEST_HELPERS.some((file) => file.startsWith(`${rel}/`)) || kept.some((prefix) => rel.startsWith(prefix) || prefix.startsWith(`${rel}/`));
+    return kept.some((prefix) => rel.startsWith(prefix)) || /^repos\/orbits\/tests\/agent-v1\/(tools-[^/]+\.test\.ts|[^/]+-kit\.ts)$/u.test(rel) || BUILD_TEST_HELPERS.includes(rel);
   }
   return true;
 }
