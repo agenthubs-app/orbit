@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
+import { importSingleEventAttendeeLive } from "../../../../../features/acquisition/single-event-attendee-import-live";
+import { AppError } from "../../../../../shared/errors/app-error";
 
 import {
   eventAttendeeImportFailureContext,
@@ -85,6 +88,7 @@ async function readEventAttendeeImportInput(
 
 export function createEventAttendeeDraftImportPostHandler(
   resolveActor: ResolveAuthenticatedApiActor = resolveAuthenticatedApiActor,
+  singleImport = importSingleEventAttendeeLive,
 ) {
   return async function POST(request: Request): Promise<Response> {
     const mode = resolveFeatureMode(
@@ -94,6 +98,22 @@ export function createEventAttendeeDraftImportPostHandler(
 
     if (!actor) {
       return authenticatedApiActorRequiredResponse(mode);
+    }
+
+    if ((request.headers.get("content-type") ?? "").includes("application/json")) {
+      const body: unknown = await request.clone().json().catch(() => null);
+      if (isRecord(body) && "attendeeId" in body) {
+        const input = z.object({ eventId: z.string().trim().min(1).max(500), attendeeId: z.string().trim().min(1).max(500) }).strict().safeParse(body);
+        if (!input.success) return NextResponse.json(failure(new AppError("VALIDATION_ERROR", "Invalid attendee import")), { status: 400 });
+        if (mode !== "live") return NextResponse.json(failure(new AppError("SERVICE_UNAVAILABLE", "Single attendee import needs live storage")), { status: 503 });
+        try {
+          const data = await singleImport(actor.id, input.data.eventId, input.data.attendeeId);
+          return NextResponse.json(success(data), { headers: runtimeBoundaryHeaders(mode) });
+        } catch (error) {
+          const appError = error instanceof AppError ? error : new AppError("SERVICE_UNAVAILABLE", "Could not add attendee");
+          return NextResponse.json(failure(appError), { status: getHttpStatusForAppErrorCode(appError.code) });
+        }
+      }
     }
 
     const importService = createEventAttendeeImportServiceForActor(

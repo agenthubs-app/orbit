@@ -49,6 +49,7 @@ export interface NsVenueQr { cells: boolean[]; size: number; number: string | nu
 export type NsVenueMobileCard = "table" | "want" | "next" | "qr" | "later";
 
 export interface NsVenueVM {
+  record?: { full: import("./record-vm").RecordVM; empty: import("./record-vm").RecordVM };
   eventId: string;
   /** 活动全名（现場卡）。 */
   title: string;

@@ -467,6 +467,15 @@ export function createJourneyLivePorts(): JourneyLivePorts | null {
     async venueWorkspace(actorId, eventId, language) {
       const workspace = await attendeeWorkspace(actorId, eventId);
       if (!workspace) return null;
+      const ended = Date.now() >= Date.parse(workspace.configuration.eventEndsAt);
+      const recordFields = async (mapped: ReturnType<typeof venueWorkspaceFrom>) => {
+        if (!ended || !mapped.directory.length) return mapped;
+        // Include host-added late joiners: query the final display directory, not the published one.
+        const ids = mapped.directory.map(person => person.participantId);
+        const checked = await query(`/* events:venue-record:checkins */ select participant_id from event_ops_checkins where workspace_id=$1 and event_id=$2 and participant_id=any($3::text[]) limit $4`, [workspaceId, eventId, ids, ids.length]);
+        const checkedIds = new Set(checked.rows.map(row => String(row.participant_id)));
+        return { ...mapped, directory: mapped.directory.map(person => ({ ...person, checkedIn: checkedIds.has(person.participantId) })) };
+      };
       const published = workspace.resultsState === "ready"
         ? await publishedResult(eventId).catch(warned("r27_journey_published_result_failed", null, { eventId }))
         : null;
@@ -480,14 +489,14 @@ export function createJourneyLivePorts(): JourneyLivePorts | null {
           const directory = new Map(workspace.directory.map((person) => [person.participantId, person]));
           // Late joiners are not in the published directory; their names come from the host's list.
           for (const person of host.participants) if (!directory.has(person.participantId)) directory.set(person.participantId, person);
-          return venueWorkspaceFrom(
+          return recordFields(venueWorkspaceFrom(
             { ...workspace, directory: [...directory.values()], roundOneTable: mine(host.roundOne) ?? workspace.roundOneTable, roundTwoTable: mine(host.roundTwo) ?? workspace.roundTwoTable },
             { ...published, grouping: { roundOne: host.roundOne, roundTwo: host.roundTwo } },
             language,
-          );
+          ));
         }
       }
-      return venueWorkspaceFrom(workspace, published, language);
+      return recordFields(venueWorkspaceFrom(workspace, published, language));
     },
 
     // R17（host/DESIGN.md §2.6）：受付 QR v2（签名令牌）+ 受付番号。admitted 事务里已分配的直接读；

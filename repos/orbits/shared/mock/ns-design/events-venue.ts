@@ -6,6 +6,8 @@ import type { NsMsg } from "../../../app/(app)/app/orbit-ns/ns-text";
 import { VX } from "../../../app/(app)/app/orbit-ns/events/venue/venue-copy";
 import type { NsVenueAct, NsVenueFixtureVariant, NsVenueFlowItem, NsVenuePerson, NsVenueQr, NsVenueTable, NsVenueVM, NsVenueWantRow } from "../../../app/(app)/app/orbit-ns/events/venue/venue-vm";
 
+import { nsVenueRecordFixture } from "./events-venue-record";
+
 const PX = (id: number, w = 800) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
 /** 设计稿 QR()：三个定位角 + 伪随机（同一串，与画板逐格一致）。 */
@@ -96,7 +98,7 @@ const T1 = table(1, "19:45–20:25", "3", "資金調達", MATES1, "中");
 const T2 = table(2, "20:25–21:00", "7", "日本進出", MATES2, "中", { icon: "refresh", title: { t: VX.changed, p: { a: "3", b: "7" } }, sub: { t: VX.newMates, p: { names: "陳 思遠、伊藤 直子" } } });
 const TL = table(1, "19:45–20:25", "4", "協業・提携", MATES_L, "岡", { icon: "check", title: { t: VX.joined, p: { n: "4" } }, sub: VX.hostPlaced, subDesktopOnly: true });
 
-const BASE = { eventId: "e5", title: "日中創業交流会 Vol.5 · 東京", short: "日中創業交流会 Vol.5" };
+const BASE = { record: { full: nsVenueRecordFixture(), empty: nsVenueRecordFixture(true) }, eventId: "e5", title: "日中創業交流会 Vol.5 · 東京", short: "日中創業交流会 Vol.5" };
 const live = (added: number, now: number, pct: number, remain: number) => ({ cover: PX(31558042), coverM: PX(31558042, 200), place: { t: VX.placeChecked, p: { place: "勝どきビュータワー 2F ラウンジ", n: 23 } }, added, now, pct, remain });
 const liveSub = (time: string, i: number): NsMsg => ({ j: [time, { t: VX.roundOf, p: { i, n: 2 } }] });
 const EMPTY = { qr: null, flow: { range: "18:30–21:30", start: "18:30", end: "21:30", items: FLOW }, seats: [], recBrief: null, live: null, counts: { recs: 8, all: 48 }, table: null, rounds: [T1, T2], next: null, wanted: null, later: null, recs: RECS5, all: ALL, allSkeleton: 2, mobileCards: [], mobileTab: 0, toast: null, msg: null } satisfies Partial<NsVenueVM>;

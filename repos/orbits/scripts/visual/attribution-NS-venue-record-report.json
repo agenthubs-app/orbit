@@ -1,0 +1,102 @@
+{
+  "batch": "V1",
+  "passed": 20,
+  "total": 24,
+  "status": "not_passed",
+  "unresolved": [
+    {
+      "view": "V1-known-1440-light-1440-light",
+      "raw": 0.0103,
+      "bands": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "mismatch": 0.0426,
+          "classification": "unresolved-structure",
+          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "mismatch": 0.0386,
+          "classification": "unresolved-structure",
+          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+        },
+        {
+          "band": 14,
+          "y": "1400-1461",
+          "mismatch": 0.0607,
+          "classification": "unresolved-structure",
+          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+        }
+      ]
+    },
+    {
+      "view": "V1-known-1440-dark-1440-dark",
+      "raw": 0.0072,
+      "bands": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "mismatch": 0.0488,
+          "classification": "unresolved-structure",
+          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "mismatch": 0.0335,
+          "classification": "unresolved-structure",
+          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+        }
+      ]
+    },
+    {
+      "view": "V1-new-1440-light-1440-light",
+      "raw": 0.0101,
+      "bands": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "mismatch": 0.0426,
+          "classification": "unresolved-structure",
+          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "mismatch": 0.0386,
+          "classification": "unresolved-structure",
+          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+        },
+        {
+          "band": 14,
+          "y": "1400-1461",
+          "mismatch": 0.0569,
+          "classification": "unresolved-structure",
+          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+        }
+      ]
+    },
+    {
+      "view": "V1-new-1440-dark-1440-dark",
+      "raw": 0.007,
+      "bands": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "mismatch": 0.0488,
+          "classification": "unresolved-structure",
+          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "mismatch": 0.0335,
+          "classification": "unresolved-structure",
+          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+        }
+      ]
+    }
+  ]
+}

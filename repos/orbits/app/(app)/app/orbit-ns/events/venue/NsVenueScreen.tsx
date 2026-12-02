@@ -4,7 +4,7 @@
 //   电脑 events-detail-new-style.html #12 受付前 / #13 現場 Round 1 / #14 Round 2 テーブル替え / #15 当日参加（LIVE / TABLE / NX / WANT / QR）；
 //   手机 events-detail-mobile.html 15–20（VHEAD / LIVE / VT / TABLE / WANT / NEXTC / VREC / VALL / QR('s')）。
 // 数据：venue-live.ts（与旧 VenuePage 同一接口与缓存）或示例数据（shared/mock/ns-design/events-venue.ts）。
-// 结束后的「会場の記録」没有新画板：旧 VenueRecordView 原样放进新外壳（见 WEB-1TO1-PLAN §10 NSW4-D）。
+// V1: ended venues render the finalized record screen on the same /live route.
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useLayoutEffect, useState, type CSSProperties, type ReactNode } from "react";
@@ -12,10 +12,8 @@ import { createPortal } from "react-dom";
 
 import type { OrbitLanguage } from "../../../../../../shared/contract/language";
 import { useOrbitLanguage } from "../../../orbit-language-context";
-import { journeyTranslator } from "../../../orbit-2026/events/DiscoverTab";
+import { NsVenueRecord, NsVenueRecordLive } from "./NsVenueRecord";
 import { nsCoverImageProps, nsCoverStyle } from "../../ns-cover";
-import { VenueRecordView } from "../../../orbit-2026/events/VenueRecord";
-import { Orbit2026Scope, ToastProvider } from "../../../orbit-2026/ui";
 import { NsShell } from "../../NsShell";
 import { NsBone } from "../../ns-loading";
 import { NsCountSkeleton } from "../../ns-count-skeleton";
@@ -372,19 +370,14 @@ function Live({ eventId }: { eventId: string }) {
   if (data.state === "not_registered") return <Msg eventId={eventId} title={data.title} text={VX.notRegistered} />;
   if (data.state === "ended") {
     if (!data.readOnly) return <Msg eventId={eventId} title={data.title} text={VX.ended} after />;
-    // 会場の記録：没有新画板 → 旧界面原样放进新外壳。
-    const jt = journeyTranslator(lang);
-    const record = <Orbit2026Scope language={lang}><ToastProvider><VenueRecordView data={data} eventId={eventId} language={lang} t={jt} /></ToastProvider></Orbit2026Scope>;
-    return (
-      <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={rcol(360)} mobileBare
-        main={<><Back href={detailHref(eventId)} label={data.title} /><Ph title={t(VX.venueRecord)} />{record}</>}
-        mobile={<><NavM href={detailHref(eventId)} label={data.title} /><div className="mw-top"><h2>{t(VX.venueRecord)}</h2><span className="sp" /></div>{record}</>} />
-    );
+    return <NsVenueRecordLive data={data} language={lang} />;
   }
   return vm ? <Screen vm={vm} /> : <Loading eventId={eventId} />;
 }
 
 export function NsVenueScreen({ eventId, fixture }: { eventId: string; fixture?: NsVenueVM }) {
+  const search = useSearchParams();
+  if (fixture?.record && search?.get("view") === "record") return <NsVenueRecord vm={search.get("empty") === "1" ? fixture.record.empty : fixture.record.full} />;
   return fixture ? <Screen vm={fixture} /> : <Live eventId={eventId} />;
 }
 

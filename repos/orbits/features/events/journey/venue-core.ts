@@ -15,6 +15,8 @@ export interface VenueParticipant {
   needs: readonly string[];
   offers: readonly string[];
   topics: readonly string[];
+  /** V1 read-only attendance fact; absent when the projection is unavailable. */
+  checkedIn?: boolean;
 }
 
 export interface VenueTable {
@@ -207,6 +209,7 @@ export function buildVenue(input: VenueInput): EventVenueResponse {
     const why = participant.experienceHighlight ?? participant.offers[0] ?? null;
     return {
       attendeeId: participant.participantId,
+      ...(ended && typeof participant.checkedIn === "boolean" ? { checkedIn: participant.checkedIn } : {}),
       contactId,
       exchange,
       initial: participant.displayName.trim().charAt(0),
@@ -227,7 +230,7 @@ export function buildVenue(input: VenueInput): EventVenueResponse {
   const stateOrder: Record<EventVenuePerson["exchange"], number> = { exchanged: 1, incoming: 3, none: 0, requested: 2 };
   const attendees = [...people].sort((a, b) => stateOrder[b.exchange] - stateOrder[a.exchange] || Number(b.wanted) - Number(a.wanted) || a.name.localeCompare(b.name, "ja"));
   const recommendations = (ws.recommendations?.recommendations ?? [])
-    .map((item) => people.find((person) => person.participantId === item.targetParticipantId))
+    .map((item) => { const person = people.find((person) => person.participantId === item.targetParticipantId); return person && ended ? { ...person, why: item.reasons[0] ?? null } : person; })
     // 会場の記録（结束后只读）：推荐名单原样保留（已交换的人也在，回看「当天推荐了谁」）。
     .filter((person): person is EventVenuePerson => Boolean(person) && (ended || person!.exchange !== "exchanged"));
   const nextOrder = [...recommendations].sort((a, b) => Number(b.exchange === "incoming") - Number(a.exchange === "incoming")).slice(0, 4);
@@ -283,6 +286,7 @@ export function venueRecordView(venue: EventVenueResponse): EventVenueResponse {
     ...(p.org ? { org: p.org } : {}), ...(p.role ? { role: p.role } : {}), ...(p.table ? { table: p.table } : {}), ...(p.why ? { why: p.why } : {}),
     ...(p.requestId ? { requestId: p.requestId, requestRevision: p.requestRevision ?? null } : {}),
     ...(p.contactId ? { contactId: p.contactId } : {}),
+    ...(typeof (p as EventVenuePerson & { checkedIn?: boolean }).checkedIn === "boolean" ? { checkedIn: (p as EventVenuePerson & { checkedIn?: boolean }).checkedIn } : {}),
   });
   const { checkIn: _checkIn, round: _round, seats: _seats, mySeat: _mySeat, nextRound: _nextRound, groups: _groups, mutualHint: _mutualHint, agendaTip: _agendaTip, meetingSlots: _meetingSlots, ...rest } = venue;
   return { ...rest, attendees: venue.attendees.map(person), nextOrder: venue.nextOrder.map(person), openers: [], recommendations: venue.recommendations.map(person) };
