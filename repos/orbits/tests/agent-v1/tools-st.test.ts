@@ -9,7 +9,7 @@ import test from "node:test";
 import { runToolsTurn } from "../../features/agent-v1/tools/loop";
 import { offeredTools } from "../../features/agent-v1/tools/registry";
 import { graphKit, recordAccessOf } from "./graph-kit";
-import { A, smallWorld } from "./read-kit";
+import { A, smallWorld, todo } from "./read-kit";
 
 type Call = { name: string; args: Record<string, unknown> };
 
@@ -97,4 +97,52 @@ test("the changes group carries the reads a forget / pause needs, once (no dupli
   assert.equal(both.length, new Set(both).size);
   const first = offeredTools(new Set()).map((tool) => tool.function.name);
   assert.ok(!first.includes("list_memories") && !first.some((name) => name.startsWith("propose_")));
+});
+
+test("a plain-text answer after reading records is sent back once to go through reply (cards and citations)", async () => {
+  const answers: (Call[] | string)[] = [
+    [{ args: { in_ids: ["todo:task:t42"] }, name: "list_todos" }],
+    "报价待办计划 11 月 18 日做。",
+    reply("报价待办计划 11 月 18 日做。").map((call) => ({ ...call, args: { ...call.args, blocks: [...(call.args.blocks as unknown[]), { refs: ["todo:task:t42"], type: "records" }] } })),
+  ];
+  const bodies: Record<string, unknown>[] = [];
+  const fetchImplementation = (async (_url: unknown, init?: RequestInit) => {
+    const index = bodies.length;
+    bodies.push(JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>);
+    const step = answers[index];
+    if (step === undefined) throw new Error(`unexpected model call #${index + 1}`);
+    const message = typeof step === "string" ? { content: step, role: "assistant" } : { content: "", role: "assistant", tool_calls: step.map((call, n) => ({ function: { arguments: JSON.stringify(call.args), name: call.name }, id: `c${index}_${n}`, type: "function" })) };
+    return new Response(JSON.stringify({ choices: [{ finish_reason: "stop", index: 0, message }], usage: { completion_tokens: 10, prompt_tokens: 100 } }), { headers: { "content-type": "application/json" }, status: 200 });
+  }) as typeof fetch;
+  const kit = kitOf(fetchImplementation);
+  const result = await runToolsTurn(kit.deps, kit.input("报价待办什么时候做？"));
+  assert.equal(bodies.length, 3);
+  assert.match(JSON.stringify(bodies[2].messages), /through the reply function/u);
+  assert.deepEqual(result.sourceRefs, ["todo:task:t42"]);
+});
+
+test("a reply while a held item is outstanding is sent back once; a question then keeps the held plain option's key", async () => {
+  const both = todo(A, "task:t50", "发合同", { dueAt: "2026-11-25T09:00:00.000Z", plannedDate: "2026-11-18" });
+  const steps: Call[][] = [
+    [{ args: { ops: [{ action: "update", planned_day: "2026-11-20", ref: "todo:task:t50" }] }, name: "propose_todo" }],
+    reply("已经放到确认卡上了。"),
+    [{ args: { options: [{ label: "计划日" }, { label: "截止" }], question: "改计划日还是截止？" }, name: "ask_user" }],
+  ];
+  const stub = toolStub(steps);
+  const world = smallWorld();
+  world.records.push(both);
+  const kit = graphKit(stub.fetchImplementation, { now: "2026-11-15T01:00:00.000Z", records: recordAccessOf(world) });
+  const result = await runToolsTurn(kit.deps, { actorId: A, cardPrepared: false, locale: "zh", message: "发合同那条改到周五", references: [], requestId: "agreq_held", sessionId: "session:a" } as never);
+  assert.match(toolResults(stub.bodies[2]).at(-1)!, /held, NOT on the card/u);
+  assert.equal(result.actionPreview, null);
+  assert.deepEqual(result.clarifications[0].options.map((option) => option.optionId), ["plannedDate", "dueAt"]);
+});
+
+test("list_memories: applies_to all lists every active entry, a task lists that task's (and the everywhere) entries", async () => {
+  const { listMemories } = await import("../../features/agent-v1/tools/account");
+  const entry = (memoryId: string, appliesTo: string[]) => ({ appliesTo, category: "preference", content: memoryId, memoryId, revision: 1, status: "active" });
+  const turn = { memory: { entries: [entry("m1", ["event.recommend"]), entry("m2", ["all"]), entry("m3", ["todo.plan"])], settings: { allowConversationLearning: false, enabled: true } }, totals: [] } as never;
+  assert.equal(((await listMemories(turn, { applies_to: "all" })) as { total: number }).total, 3);
+  assert.equal(((await listMemories(turn, {})) as { total: number }).total, 3);
+  assert.equal(((await listMemories(turn, { applies_to: "event.recommend" })) as { total: number }).total, 2);
 });

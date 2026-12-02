@@ -150,7 +150,9 @@ export async function listCardScans(turn: ToolTurn): Promise<Record<string, unkn
 export async function listMemories(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
   const memory = turn.memory;
   if (!memory) return { available: false };
-  const task = str(args.applies_to);
+  // "all" names no task: every active entry (entries that apply everywhere are in every task's list anyway)
+  const asked = str(args.applies_to);
+  const task = asked && !["all", "any", "*"].includes(asked.trim().toLowerCase()) ? asked : undefined;
   const entries = memory.entries.filter((entry) => entry.status === "active" && (!task || entry.appliesTo.includes(task as never) || entry.appliesTo.includes("all")));
   turn.totals.push({ tool: "list_memories", total: entries.length });
   return compact({

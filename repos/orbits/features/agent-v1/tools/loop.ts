@@ -288,6 +288,8 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   let built: Built | null = null;
   let asked: { question: string; options: { label: string; ref?: string; id?: string }[] } | null = null;
   let repaired = false;
+  let textSentBack = false;
+  let heldSentBack = false;
   let failure: string | null = null;
   let failures = 0;
   const numbers = new Set<number>();
@@ -308,6 +310,14 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       continue;
     }
     if (!result.toolCalls.length) {
+      // An answer written as plain text after reading records skips the exit's cards and citations: sent back once while a call is left.
+      if (result.content.trim() && turn.views.size > 0 && !textSentBack && modelCalls < limits.modelCalls && Date.now() < deadline - 6_000) {
+        textSentBack = true;
+        emitTrace({ type: "tools.text_answer_sent_back" });
+        messages.push({ content: result.content, role: "assistant", ...(result.anthropic ? { anthropic: result.anthropic } : {}) });
+        messages.push({ content: "(Give this answer through the reply function: a conclusion block, then paragraphs / points, and a records block with the refs of the records you mention. Do not write the answer as plain text.)", role: "user" });
+        continue;
+      }
       if (result.content.trim()) built = buildReply(turn, { blocks: [{ text: result.content, type: "paragraph" }] }, fallbackLanguage);
       else failure = "empty";
       break;
@@ -331,6 +341,13 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
           repaired = true;
           emitTrace({ counts: wrong, totals: turn.totals, type: "tools.number_sent_back" });
           messages.push({ content: JSON.stringify({ error: `the answer says ${wrong.join(", ")} but no function returned that number (totals this turn: ${turn.totals.map((item) => `${item.tool}=${item.total}`).join(", ")}). Correct the numbers and call reply again.` }), role: "tool", tool_call_id: call.id });
+          continue;
+        }
+        const outstanding = turn.held.filter((item) => !turn.proposed.includes(item.item)).map((item) => item.item);
+        if (outstanding.length && !heldSentBack && modelCalls < limits.modelCalls && Date.now() < deadline - 5_000) {
+          heldSentBack = true;
+          emitTrace({ held: outstanding, type: "tools.held_reply_sent_back" });
+          messages.push({ content: JSON.stringify({ error: `held, NOT on the card: ${[...new Set(outstanding)].join("; ")}. Do what the held item's ask says (usually ask_user with its options, which ends the turn without a card), or, if the user's words already settle it, propose it again settled. Never say a held item is on the card.` }), role: "tool", tool_call_id: call.id });
           continue;
         }
         if (!candidate.blocks.length) {
@@ -359,6 +376,11 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
           messages.push({ content: JSON.stringify({ error: unknown.length ? `options may only point at records returned by a function this turn; not: ${unknown.map((item) => item.ref).join(", ")}` : "question is required" }), role: "tool", tool_call_id: call.id });
           continue;
         }
+        // A held item's question offers plain choices with keys; when the model dropped the keys but kept the same
+        // number of plain choices, they get the keys in the order the function gave them.
+        const keyed = [...turn.held].reverse().find((item) => item.optionIds.length && !turn.proposed.includes(item.item));
+        const plain = options.filter((option) => !option.ref);
+        if (keyed && plain.length === keyed.optionIds.length && plain.every((option) => !option.id)) plain.forEach((option, index) => (option.id = keyed.optionIds[index]));
         asked = { options: options.slice(0, 5), question: args.question.trim() };
         messages.push({ content: "{\"ok\":true}", role: "tool", tool_call_id: call.id });
         continue;
@@ -380,7 +402,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
         const fresh = wanted.filter((group) => !open.has(group));
         for (const group of wanted) open.add(group);
         emitTrace({ groups: wanted, type: "tools.groups_opened", via: "open_tools" });
-        messages.push({ content: JSON.stringify({ ok: true, now_available: wanted.flatMap((group) => TOOL_GROUPS[group].map((tool) => tool.function.name)), ...(fresh.includes("changes") ? { rules: CHANGE_RULES } : {}) }), role: "tool", tool_call_id: call.id });
+        messages.push({ content: JSON.stringify({ ok: true, now_available: [...new Set(wanted.flatMap((group) => TOOL_GROUPS[group].map((tool) => tool.function.name)))], ...(fresh.includes("changes") ? { rules: CHANGE_RULES } : {}) }), role: "tool", tool_call_id: call.id });
         continue;
       }
       // a function of a group not opened yet, called by name: the group opens (the model decided it needs it)

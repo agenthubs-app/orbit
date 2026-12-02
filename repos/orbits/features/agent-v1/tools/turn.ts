@@ -61,6 +61,8 @@ export interface ToolTurn {
   peopleCandidates: string[][];
   /** Kinds of the @ references of this message that are not accessible (another account's, revoked): no listing of that kind looks for them. */
   unavailableKinds: Set<string>;
+  /** Items the write stage held back this turn (not on the card), with the keys of the plain options their question offers. */
+  held: { item: string; optionIds: string[] }[];
 }
 
 export function newToolTurn(deps: AgentGraphDependencies, input: ToolTurnInput, timeZone: string): ToolTurn {
@@ -86,6 +88,7 @@ export function newToolTurn(deps: AgentGraphDependencies, input: ToolTurnInput, 
     timeZone,
     totals: [],
     unavailableKinds: new Set(),
+    held: [],
     views: new Map(),
     web: { pages: [], queries: [] },
   };

@@ -51,7 +51,7 @@ export const READ_TOOLS: ToolSpec[] = [
   fn("get_account", "The user's plan tier and this month's AI usage and limits, notification switches, memory switches, web search switch.", {}),
   fn("list_plans", "The user's plans (我的计划): goal, status, progress score, people talked to.", {}),
   fn("list_card_scans", "Business-card scans and how many cards wait for review.", {}),
-  fn("list_memories", "What the user asked Orbit to remember (saved memory entries) and the memory switches.", { applies_to: s("string", "all | event.recommend | contact.recommend | memo.summarize | todo.plan | schedule.plan") }),
+  fn("list_memories", "What the user asked Orbit to remember (saved memory entries) and the memory switches.", { applies_to: s("string", "omit (or all) for every entry; or only the entries used for one task: event.recommend | contact.recommend | memo.summarize | todo.plan | schedule.plan") }),
   fn("list_rules", "The user's scheduled tasks (recurring checks Orbit runs).", {}),
   fn("web_search", "Search the public web. Every word must be the user's own words from their message (or a common search word like 官网, price, 评价); nothing private. At most 2 per turn.", { query: s("string") }, ["query"]),
   fn("web_fetch", "Open one web page: a URL the user wrote or one a search of this turn returned. At most 2 per turn.", { url: s("string") }, ["url"]),

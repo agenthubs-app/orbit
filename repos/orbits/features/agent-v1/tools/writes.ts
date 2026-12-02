@@ -80,6 +80,7 @@ interface Held {
 
 function done(turn: ToolTurn, count: number, held: readonly Held[] = []): Record<string, unknown> {
   const added = count - held.length;
+  for (const item of held) turn.held.push({ item: item.item, optionIds: (item.options ?? []).flatMap((option) => (typeof option.id === "string" && !option.ref ? [option.id] : [])) });
   if (!held.length) return { card_items_so_far: turn.proposed, note: "Added to this turn's confirmation card. Nothing is written until the user presses the card's confirm button; say so, do not say it is done.", ok: true, proposed_now: count };
   return { card_items_so_far: turn.proposed, held, note: `${added ? `${added} item(s) added to the card. ` : ""}The held item(s) are NOT on the card: do what \`ask\` says (ask_user ends the turn without a card), do not propose them differently.`, ok: added > 0, proposed_now: added };
 }
