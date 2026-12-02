@@ -118,7 +118,7 @@ export function NsFilterPopover(props: NsFilterPanelProps & { anchor: RefObject<
 }
 
 /** 手机 · 底部面板（.mw-ovl + .mw-sheet）。第一组「表示」= 电脑版页签（单选，带人数）。 */
-export function NsFilterSheet(props: NsFilterPanelProps & { tabs: { all: number; goal: number; follow: number }; onTab: (tab: NsNetworkTab) => void }) {
+export function NsFilterSheet(props: NsFilterPanelProps & { tabs: { all: number; goal: number | undefined; follow: number }; onTab: (tab: NsNetworkTab) => void }) {
   const { open, onClose, applied, onApply, summary, total, tr, tabs } = props;
   const [tab, setTab] = useState(props.tab);
   useEffect(() => { if (open) setTab(props.tab); }, [open, props.tab]);

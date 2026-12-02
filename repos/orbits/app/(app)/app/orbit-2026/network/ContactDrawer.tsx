@@ -381,7 +381,7 @@ export function ContactDrawer({ contactId, onClose, initial = null, onChanged, g
 }
 
 /** 「上次互动」的摘要是某条记录正文（或其第一行）时不再单列一行。 */
-const WAY_KEY = { meeting: "logChannelMeeting", call: "logChannelCall", event: "logChannelEvent", other: "logChannelOther" } as const;
+const WAY_KEY = { meeting: "logChannelMeeting", call: "logChannelCall", event: "logChannelEvent", email: "logChannelEmail", message: "logChannelMessage", other: "logChannelOther" } as const;
 
 /** 往来的一行：用户记的交流前面是方式标签（lav），名片原文／系统说明前面是灰色来源标签。 */
 function TimelineRow({ note, t }: { note: TimelineNote; t: NetworkT }) {

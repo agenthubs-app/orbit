@@ -260,8 +260,8 @@ export interface ContactDetailNote {
 }
 
 export type ContactDetailNoteOrigin = "user" | "card" | "system";
-/** 面谈／电话／活动上遇到／其他。 */
-export type ContactDetailMemoChannel = "meeting" | "call" | "event" | "other";
+/** 面谈／电话／活动上遇到／邮件／聊天／其他（旧 other 不改写）。 */
+export type ContactDetailMemoChannel = import("../../shared/contract/relationship-timeline").ContactMemoChannelCode;
 
 // PublicProfile 是可展示的公开关系资料摘要。
 // 它和私密关系上下文分开建模，方便 UI 明确哪些内容来自公开介绍。

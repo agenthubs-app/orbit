@@ -59,7 +59,7 @@ test("readMemoTopics：去空、trim、去重；超过 12 个或单个超过 80 
 test("channel／topics 不合法时整条 PATCH 400、零写入；非 memo 带这两个字段也拒绝", async (t) => {
   const { patch, writes } = harness(t);
   for (const bad of [
-    log({ channel: "email" }),
+    log({ channel: "fax" }),
     log({ channel: 1 }),
     log({ topics: "渠道" }),
     log({ topics: ["x".repeat(81)] }),
@@ -158,4 +158,14 @@ test("generatedInteraction：记了交流后仍带出系统背景说明；名片
   assert.notEqual(detail.generatedInteraction?.summary, "聊到：A");
   assert.equal(detail.generatedInteraction?.occurredAt, AT);
   assert.equal(detail.notes.find((note) => note.origin === "card")?.createdAt, AT);
+});
+
+for (const channel of ["email", "message"]) test(`${channel} memo survives API write, read and later patch`, async (t) => {
+  const {patch, stored} = harness(t);
+  const response = await patch(log({channel}));
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.equal(payload.data.contact.notes.find((n: {channel?: string}) => n.channel === channel)?.channel, channel);
+  assert.equal((await patch({addTags: ["followup"]})).status, 200);
+  assert.equal((await stored()).notes.find(n => n.body === "聊到：渠道、招聘")?.channel, channel);
 });

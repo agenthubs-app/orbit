@@ -26,7 +26,7 @@ import { OX } from "../overlays/overlay-copy";
 import { NS_EMPTY_FILTERS, nsNetworkQuery } from "./network-live";
 import { Av } from "../ns-avatar";
 
-const CHANNEL_KEY = { meeting: "logChannelMeeting", call: "logChannelCall", event: "logChannelEvent", other: "logChannelOther" } as const;
+const CHANNEL_KEY = { meeting: "logChannelMeeting", call: "logChannelCall", event: "logChannelEvent", email: "logChannelEmail", message: "logChannelMessage", other: "logChannelOther" } as const;
 const GROUP_KEY = { theirIndustry: "logGroupIndustry", theirOffering: "logGroupOffering", theirSeeking: "logGroupSeeking", myOffering: "logGroupOffering", mySeeking: "logGroupSeeking", myTopics: "logGroupTopics" } as const;
 
 type MyProfile = { offering: string[]; seeking: string[]; topics: string[] };
@@ -183,7 +183,8 @@ export function useNsContactLogSession(): NsLogSession {
         {hidden > 0 ? <span className={`${cls} more`} {...go(() => setExpanded((cur) => new Set([...cur, g.key])))}>{t("logMore", { count: hidden })}</span> : null}</>;
     };
     const groupLabel = (g: (typeof groups)[number]) => <><b>{t(g.side === "them" ? "logWhoThem" : "logWhoMe")}</b>{t(GROUP_KEY[g.key])}</>;
-    const seg = <span className="seg3">{CONTACT_LOG_CHANNELS.map((k) => <span key={k} className={channel === k ? "on" : ""} role="radio" aria-checked={channel === k} tabIndex={0} onClick={() => setChannel(k)}>{t(CHANNEL_KEY[k])}</span>)}</span>;
+    // ALG-C: the approved NS segmented control has four slots. Email/message entry awaits the shared six-option design; the API and read labels already support them.
+    const seg = <span className="seg3">{CONTACT_LOG_CHANNELS.filter((k) => k !== "email" && k !== "message").map((k) => <span key={k} className={channel === k ? "on" : ""} role="radio" aria-checked={channel === k} tabIndex={0} onClick={() => setChannel(k)}>{t(CHANNEL_KEY[k])}</span>)}</span>;
     const dateInput = <input className="ns-srch-in" type="date" onClick={(e) => { try { e.currentTarget.showPicker(); } catch { /* 旧浏览器：照常聚焦 */ } }} aria-label={t("logDate")} value={date} max={today} onChange={(e) => e.target.value && setDay(e.target.value)} />;
     const textarea = <NsTextArea label={t(noChips ? "logContent" : "logExtra")} value={extra} maxLength={2000} placeholder={t(noChips ? "logContentPlaceholder" : "logExtraPlaceholder")} onChange={(v) => { setExtra(v); if (failed) setFailed(false); }} />;
     const profileLink = t("logCompleteProfile").replace(/\s*›$/u, "");

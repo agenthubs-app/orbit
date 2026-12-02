@@ -154,7 +154,7 @@ function homeTodo(data: TodoPageContract, now: Date): { total: number; rows: NsH
   const lead = (id: string | undefined, name: string | undefined, icon: string): NsHomeTodo["lead"] => (name ? { initial: initials(name), tone: toneOf(id ?? name), ...(id ? { seed: id } : {}) } : { icon });
   const follow = [...data.followups.items].sort((a, b) => Number(b.overdue) - Number(a.overdue)).map((item): NsHomeTodo => {
     const due = item.dueAt ? new Date(item.dueAt) : null;
-    return { key: item.key, href: `${todo}&task=${encodeURIComponent(item.taskId)}`, title: item.titlePreview, tag: item.kind === "task" ? TAG_PROMISE : null, tagKind: "todo", memo: "",
+    return { key: item.key, href: `${todo}&task=${encodeURIComponent(item.taskId)}`, title: item.titlePreview, tag: item.isPromise === true ? TAG_PROMISE : null, tagKind: "todo", memo: "",
       lead: lead(item.contactId, item.contactNamePreview, "task"), who: item.contactNamePreview ?? "Task", due: !due || sameDay(due, now) ? DUE_TODAY : md(due), overdue: item.overdue };
   });
   const moves = data.nextMoves.items.map((item): NsHomeTodo => {

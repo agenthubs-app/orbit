@@ -41,8 +41,8 @@ function tokyoYmd(iso: string | undefined): string {
   return `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}`;
 }
 
-const CHANNEL_ICON = { meeting: "msg", call: "phone", event: "ticket", other: "note" } as const;
-const CHANNEL_KEY = { meeting: "logChannelMeeting", call: "logChannelCall", event: "logChannelEvent", other: "logChannelOther" } as const;
+const CHANNEL_ICON = { meeting: "msg", call: "phone", event: "ticket", email: "mail", message: "msg", other: "note" } as const;
+const CHANNEL_KEY = { meeting: "logChannelMeeting", call: "logChannelCall", event: "logChannelEvent", email: "logChannelEmail", message: "logChannelMessage", other: "logChannelOther" } as const;
 const SOURCE_FACT: Record<string, [icon: string, key: Parameters<NetworkT>[0] | null]> = {
   meishi: ["card", "chipMeishi"], event: ["ticket", "chipEvent"], phone: ["phone", "chipPhone"], manual: ["pen", "chipManual"], linkedin: ["link", null],
 };
@@ -69,7 +69,7 @@ function basisOf(label: string): { icon: string; text: NsMsg } {
 }
 
 interface Raw {
-  contact: DrawerContact; payload: Record<string, unknown>; card: ContactCardDTO | null; link: ContactGoalRelatedLinkDTO | null;
+  contact: DrawerContact; payload: Record<string, unknown>; card: ContactCardDTO | null; link: ContactGoalRelatedLinkDTO | null; goalBasis?: "plan" | "profile" | "none";
   valueLine: ValueLine | null; fit: PlanContactFit | null; connection: InviteConnectionView | null; shared: ProfileContactMethods | null;
 }
 
@@ -94,8 +94,8 @@ function build(r: Raw, t: NetworkT): NsContactVM {
   if (conn) facts.push({ icon: "check", text: CX.selfFact, self: true });
 
   const tags: NsContactTag[] = [];
-  if (r.link?.label) tags.push({ text: { t: CX.planTag, p: { label: r.link.label } }, kind: "goal" });
-  if (card?.status === "needs_follow_up" && c.nextAction.trim()) tags.push({ text: { ja: "約束", zh: "约定", en: "Promise" }, kind: "todo" });
+  if (r.link?.label) tags.push({ text: r.goalBasis === "profile" ? { ja: "求めている", zh: "在找", en: "Looking for" } : { t: CX.planTag, p: { label: r.link.label } }, kind: "goal" });
+  if (card?.hasOpenPromise === true) tags.push({ text: { ja: "約束", zh: "约定", en: "Promise" }, kind: "todo" });
   if (card?.valueTypes?.includes("commercial_opportunity")) tags.push({ text: { ja: "提携", zh: "合作", en: "Partnership" }, kind: "offer" });
   if (card?.valueTypes?.includes("referral_path")) tags.push({ text: { ja: "紹介", zh: "引荐", en: "Intro" }, kind: "ask" });
   const relation = r.valueLine?.relation?.trim() ?? "";
@@ -182,7 +182,7 @@ export function useNsContactLive(contactId: string, on: boolean): NsContactLive 
       const connection = card?.sourceChip === "self" ? await networkApi.connection(contactId) : null;
       if (!alive) return;
       setRaw({
-        contact, payload: detail.data, card,
+        contact, payload: detail.data, card, goalBasis: links.ok ? links.data.basis : undefined,
         link: links.ok ? (links.data.links ?? []).find((l) => l.contactId === contactId) ?? null : null,
         valueLine: valueLine.ok ? valueLine.data.lines.find((l) => l.contactId === contactId) ?? null : null,
         fit: fit.ok && Array.isArray(fit.data?.fits) ? fit.data : null,

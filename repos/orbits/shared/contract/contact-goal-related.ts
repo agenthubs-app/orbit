@@ -5,13 +5,15 @@
  */
 export interface ContactGoalRelatedLinkDTO {
   contactId: string;
-  /** The person type (人物タイプ) title of the first plan need that links this contact. */
+  /** The first linked plan need title, or the matched profile goal/seeking text when basis=profile. */
   label: string;
-  /** The link is established (話した). */
+  /** The plan link is established (話した); profile fallback does not infer a conversation. */
   talked: boolean;
 }
 
 export interface ContactGoalRelatedIdsDTO {
+  /** plan: active plan; profile: profile goal/seeking fallback; none: prompt the user to add either. */
+  basis?: "plan" | "profile" | "none";
   /** Sorted, de-duplicated contact ids, at most GOAL_RELATED_IDS_LIMIT. */
   ids: string[];
   /** True when the cap cut some ids off. */

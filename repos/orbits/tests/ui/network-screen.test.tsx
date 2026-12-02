@@ -22,7 +22,7 @@ const SUMMARY = { total: 286, sources: {}, statuses: { active: 172, nurture: 64 
   sourceChips: { meishi: 204, phone: 41, linkedin: 22, event: 8, manual: 8, self: 3 }, industries: { finance_investment: 105, manufacturing_supply_chain: 83, none: 21 }, regions: { Tokyo: 188, Osaka: 41, none: 24 }, metKinds: { event: 142, referral: 61, visit: 52, other: 31 } };
 const DETAIL = { state: "success", contact: { id: "c-ito", displayName: "伊藤 直子", organization: "株式会社ハルモニア", role: "CFO", status: "nurture", primaryIndustryLabel: "金融・投資", region: { countryCode: "JP", city: "Tokyo" },
   primaryEmail: "ito@example.test", primaryPhone: "", nextAction: "決算資料のお礼を送る", tags: [], publicProfile: { offering: ["資本政策の助言"], seeking: ["製造業 SaaS"] },
-  notes: [{ noteId: "n1", body: "DD の資料リストを受領", createdAt: "2026-10-06T01:00:00.000Z" }], lastInteraction: null, updatedAt: "2026-10-06T00:00:00.000Z",
+  notes: [{ noteId: "n1", body: "DD の資料リストを受領", origin: "user", createdAt: "2026-10-06T01:00:00.000Z" }], lastInteraction: null, updatedAt: "2026-10-06T00:00:00.000Z",
   fieldHistory: [{ field: "offering", previous: "資本政策", next: "資本政策の助言", source: "invite_sync", at: "2026-10-12T00:00:00.000Z" }] } };
 // 「最近」= 30 天内（ContactDrawer），按运行当天往前 5 天。
 const RECENT_SYNC_AT = new Date(Date.now() - 5 * 86_400_000).toISOString();
@@ -192,7 +192,7 @@ test("「やりとりを記録」（contact-log-2026-11 ①–③）: the 往来
   await first.getByText("来月工場の担当者を紹介してくれる", { exact: true }).waitFor();
   assert.equal(await first.getAttribute("data-timeline-origin"), "user");
   assert.match(await first.innerText(), /^11\/16\s*電話話したこと：資本政策の助言、中日市場進入/u);
-  await drawer.locator("[data-timeline-origin='card']").getByText("名刺読み取り", { exact: true }).waitFor();
+  assert.equal(await drawer.locator("[data-timeline-origin='card']").count(), 0, "card evidence stays in data, not the exchange timeline");
   if (process.env.ORBIT_2026_SCREENSHOTS) await drawer.locator("[data-network-interactions]").screenshot({ path: `${process.env.ORBIT_2026_SCREENSHOTS}/contact-log-timeline.png` });
 });
 
@@ -298,4 +298,21 @@ test("model: ?industry= preselects, the query carries tab / filters, 最終接�
   const now = Date.parse("2026-10-18T03:00:00.000Z");
   assert.deepEqual(lastTouch({ lastInteractionAt: "2026-10-17T03:00:00.000Z", addedAt: null, chip: "manual" }, now), { kind: "yesterday" });
   assert.deepEqual(lastTouch({ lastInteractionAt: null, addedAt: "2026-10-03T01:00:00.000Z", chip: "manual" }, now), { kind: "added", date: "10/3" });
+});
+
+for (const [channel, label] of [["email", "メール"], ["message", "メッセージ"]]) test(`ALG-C legacy Web log saves ${channel} as its own channel`, async (t) => {
+  const page = await screen(t, {handlers: [
+    {method: "GET", url: "^/api/profile$", reply: ok({state: "success", profile: {displayName: "Me", offering: [], seeking: [], topics: []}})},
+    {method: "PATCH", url: "^/api/contacts/c-ito$", reply: ok(DETAIL)}, ...HANDLERS,
+  ]});
+  await page.locator("[data-network-row='c-ito']").click();
+  const drawer = page.locator("[data-contact-drawer='c-ito']");
+  await drawer.getByRole("button", {name: "＋ やりとりを記録"}).click();
+  const modal = page.locator("[data-contact-log]");
+  await modal.getByRole("button", {name: label!, exact: true}).click();
+  await modal.locator("textarea").fill("The real exchange");
+  await page.locator("[data-contact-log-save]").click();
+  await page.waitForFunction(() => !document.querySelector("[data-contact-log]"));
+  const patch = (await fetches(page)).find(call => call.method === "PATCH");
+  assert.equal(patch?.body.note.channel, channel);
 });

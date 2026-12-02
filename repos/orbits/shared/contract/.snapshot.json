@@ -6485,6 +6485,7 @@
         "'email'",
         "'event'",
         "'meeting'",
+        "'message'",
         "'note'",
         "'other'",
         "'referral'"
@@ -6634,6 +6635,11 @@
           "optional": true,
           "kind": "text",
           "type": "boolean | undefined"
+        },
+        "hasOpenPromise": {
+          "optional": true,
+          "kind": "text",
+          "type": "boolean"
         }
       }
     },
@@ -7104,6 +7110,11 @@
     "contact-goal-related.ts::ContactGoalRelatedIdsDTO": {
       "kind": "object",
       "members": {
+        "basis": {
+          "optional": true,
+          "kind": "text",
+          "type": "'plan' | 'none' | 'profile'"
+        },
         "ids": {
           "optional": false,
           "kind": "text",
@@ -28843,6 +28854,17 @@
         }
       }
     },
+    "relationship-timeline.ts::ContactMemoChannelCode": {
+      "kind": "enum",
+      "values": [
+        "'call'",
+        "'email'",
+        "'event'",
+        "'meeting'",
+        "'message'",
+        "'other'"
+      ]
+    },
     "relationship-timeline.ts::ContactMemoNoteInputContract": {
       "kind": "object",
       "members": {
@@ -28870,6 +28892,16 @@
           "optional": true,
           "kind": "text",
           "type": "'memo' | null"
+        },
+        "channel": {
+          "optional": true,
+          "kind": "text",
+          "type": "ContactMemoChannelCode"
+        },
+        "topics": {
+          "optional": true,
+          "kind": "text",
+          "type": "readonly string[]"
         }
       }
     },
@@ -30750,6 +30782,11 @@
     "todo-page.ts::TodoFollowupItem": {
       "kind": "object",
       "members": {
+        "isPromise": {
+          "optional": true,
+          "kind": "text",
+          "type": "boolean"
+        },
         "kind": {
           "optional": false,
           "kind": "text",
