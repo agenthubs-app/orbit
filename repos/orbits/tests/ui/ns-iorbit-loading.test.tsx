@@ -10,7 +10,7 @@ async function bundle(entry: string, stubs: Record<string, string>) {
   const result = await build({
     stdin: { contents: entry, resolveDir: process.cwd(), loader: "tsx" },
     bundle: true, packages: "external", format: "cjs", write: false,
-    loader: { ".css": "empty" }, jsx: "automatic", logLevel: "silent",
+    loader: { ".css": "empty", ".module.css": "empty" }, jsx: "automatic", logLevel: "silent",
     plugins: [{ name: "loading-boundaries", setup(b) {
       b.onResolve({ filter: /.*/ }, args => {
         const key = Object.keys(stubs).find(key => args.path.endsWith(key));
@@ -75,9 +75,17 @@ test("the shared route slot selects the iOrbit skeleton for /app/agent", async (
     "/NsShell": `export const NsShell=()=> <div data-shell-only />;`,
     "/NsHomeScreen": `export const NsHomeLoading=()=>null;`,
     "/NsEventsScreen": `export const NsEventsLoading=()=>null;`,
+    "/NsGoingScreen": `export const NsGoingLoading=()=>null;`,
+    "/NsAssessScreen": `export const NsAssessLoading=()=>null;`,
+    "/NsPrepScreen": `export const NsPrepLoading=()=>null;`,
+    "/state-parts": `export const NsLoading=()=>null;`,
     "/NsTasksScreen": `export const NsTasksLoading=()=>null;`,
+    "/task-frame": `export const NsTaskHeadD=()=>null;export const NsTaskTopM=()=>null;export const TASK_RCOL={};`,
     "/NsInboxScreen": `export const NsInboxLoading=()=>null;`,
+    "/NsPlanScreen": `export const NsPlanLoading=()=>null;`,
     "/NsProfileScreen": `export const NsProfileLoading=()=>null;`,
+    "/NsSettingsFrame": `export const NsSettingsPage=()=>null;`,
+    "/host-loading": `export const NsHostCenterLoading=()=>null;export const NsHostFormLoading=()=>null;export const NsHostSectionLoading=()=>null;`,
     "/NsNetworkScreen": `export const NsNetworkSkeleton=()=>null;`,
     "/NsEventDetailScreen": `export const NsEventDetailScreen=()=>null;`,
   });

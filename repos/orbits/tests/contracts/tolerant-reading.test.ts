@@ -63,11 +63,12 @@ test("the redesign responses read tolerantly; their request bodies stay strict",
   const layout = homeLayoutSchema.parse({ ...demoHomeLayout, app: [...demoHomeLayout.app, { key: "weather", size: "xl" }], web: [{ key: "today", size: "xl" }], theme: "x" }) as unknown as Record<string, unknown> & typeof demoHomeLayout;
   assert.equal(layout.app.length, demoHomeLayout.app.length, "an unknown widget is skipped");
   // N3c upgrades legacy Web layouts on read; retain the size fallback and skip
-  // unknown widgets while adding the five new cards and keeping absent old cards hidden.
+  // unknown widgets while adding the four default new-style cards. Unselected
+  // optional widgets (including nextAction) and absent old cards stay hidden.
   assert.equal(layout.schemaVersion, 2);
   assert.deepEqual(layout.web.find(item => item.key === "today"), { key: "today", size: "s", hidden: false });
-  assert.deepEqual(layout.web.filter(item => !item.hidden).map(item => item.key), ["pastEvents", "today", "growNetwork", "intro", "askOrbit", "nextAction"]);
-  assert.deepEqual(layout.web.filter(item => item.hidden).map(item => item.key), ["planScore", "nextEvent", "network", "secretary", "pending", "week", "eventPick", "memo", "deadline"]);
+  assert.deepEqual(layout.web.filter(item => !item.hidden).map(item => item.key), ["pastEvents", "today", "growNetwork", "intro", "askOrbit"]);
+  assert.deepEqual(layout.web.filter(item => item.hidden).map(item => item.key), ["nextAction", "planScore", "nextEvent", "network", "secretary", "pending", "week", "eventPick", "memo", "deadline"]);
   assert.equal(layout.web.some(item => (item.key as string) === "weather"), false);
   assert.equal("theme" in layout, false);
   assert.equal(homeLayoutUpdateInputSchema.safeParse({ expectedRevision: 1, mutationId: "m", app: [], web: [], theme: "x" }).success, false);
