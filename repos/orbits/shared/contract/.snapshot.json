@@ -34,7 +34,7 @@
         "updatedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -160,7 +160,7 @@
               "startsAt": {
                 "optional": false,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               },
               "registered": {
                 "optional": false,
@@ -182,7 +182,7 @@
         "expectedUpdatedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "language": {
           "optional": false,
@@ -223,7 +223,7 @@
         "updatedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -298,7 +298,7 @@
         "language": {
           "optional": true,
           "kind": "text",
-          "type": "'zh' | 'en' | 'ja'"
+          "type": "'en' | 'ja' | 'zh'"
         },
         "visitorId": {
           "optional": true,
@@ -383,7 +383,7 @@
         "upgradeLimit": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "retryOn": {
           "optional": false,
@@ -490,7 +490,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'queued' | 'running' | 'ready' | 'failed' | 'expired'"
+          "type": "'expired' | 'failed' | 'queued' | 'ready' | 'running'"
         },
         "requestedAt": {
           "optional": false,
@@ -591,7 +591,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'queued' | 'running' | 'failed' | 'complete'"
+          "type": "'complete' | 'failed' | 'queued' | 'running'"
         },
         "count": {
           "optional": true,
@@ -718,7 +718,7 @@
         "status": {
           "optional": true,
           "kind": "text",
-          "type": "'pending' | 'purging' | 'deleted' | 'cancelled'"
+          "type": "'cancelled' | 'deleted' | 'pending' | 'purging'"
         }
       }
     },
@@ -1026,7 +1026,7 @@
             "dateKind": {
               "optional": true,
               "kind": "text",
-              "type": "'due' | 'at' | 'on' | 'written' | undefined"
+              "type": "'at' | 'due' | 'on' | 'written' | undefined"
             },
             "place": {
               "optional": true,
@@ -1105,7 +1105,7 @@
               "name": {
                 "optional": false,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               }
             }
           }
@@ -1223,7 +1223,7 @@
         "readStatus": {
           "optional": false,
           "kind": "text",
-          "type": "'ok' | 'empty' | 'timeout' | 'provider_error'"
+          "type": "'empty' | 'ok' | 'provider_error' | 'timeout'"
         }
       }
     },
@@ -1248,7 +1248,7 @@
         "type": {
           "optional": false,
           "kind": "text",
-          "type": "'event' | 'contact' | 'memo' | 'todo' | 'schedule'"
+          "type": "'contact' | 'event' | 'memo' | 'schedule' | 'todo'"
         },
         "id": {
           "optional": false,
@@ -1691,7 +1691,7 @@
         "change": {
           "optional": false,
           "kind": "text",
-          "type": "'update' | 'create' | 'delete' | 'restore'"
+          "type": "'create' | 'delete' | 'restore' | 'update'"
         },
         "record": {
           "optional": false,
@@ -1721,7 +1721,7 @@
         "key": {
           "optional": false,
           "kind": "text",
-          "type": "'when' | 'pick' | 'after'"
+          "type": "'after' | 'pick' | 'when'"
         },
         "label": {
           "optional": false,
@@ -1843,7 +1843,7 @@
         "origin": {
           "optional": true,
           "kind": "text",
-          "type": "{ kind: 'conversation'; conversationId: string; requestId: string; } | { kind: 'automation'; ruleId: string; firedAt: string; } | { kind: 'connection'; connectionId: string; externalRequestKey: string; } | undefined"
+          "type": "undefined | { kind: 'automation'; ruleId: string; firedAt: string; } | { kind: 'connection'; connectionId: string; externalRequestKey: string; } | { kind: 'conversation'; conversationId: string; requestId: string; }"
         },
         "title": {
           "optional": false,
@@ -1853,7 +1853,7 @@
         "locale": {
           "optional": true,
           "kind": "text",
-          "type": "'zh' | 'en' | 'ja' | undefined"
+          "type": "'en' | 'ja' | 'zh' | undefined"
         },
         "summary": {
           "optional": false,
@@ -1903,7 +1903,7 @@
         "transition": {
           "optional": false,
           "kind": "text",
-          "type": "'confirm' | 'reject' | 'retry' | 'mark_done' | 'abandon'"
+          "type": "'abandon' | 'confirm' | 'mark_done' | 'reject' | 'retry'"
         },
         "revision": {
           "optional": false,
@@ -1948,7 +1948,7 @@
         "decision": {
           "optional": false,
           "kind": "text",
-          "type": "'confirm' | 'reject' | 'retry' | 'mark_done' | 'abandon'"
+          "type": "'abandon' | 'confirm' | 'mark_done' | 'reject' | 'retry'"
         },
         "operationId": {
           "optional": true,
@@ -2018,7 +2018,7 @@
         "locale": {
           "optional": false,
           "kind": "text",
-          "type": "'zh' | 'en' | 'ja'"
+          "type": "'en' | 'ja' | 'zh'"
         },
         "message": {
           "optional": false,
@@ -2343,17 +2343,17 @@
         "preferredDays": {
           "optional": true,
           "kind": "text",
-          "type": "readonly ('Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun')[]"
+          "type": "readonly ('Fri' | 'Mon' | 'Sat' | 'Sun' | 'Thu' | 'Tue' | 'Wed')[]"
         },
         "dayPart": {
           "optional": true,
           "kind": "text",
-          "type": "'morning' | 'afternoon' | 'evening' | undefined"
+          "type": "'afternoon' | 'evening' | 'morning' | undefined"
         },
         "strength": {
           "optional": true,
           "kind": "text",
-          "type": "'prefer' | 'only' | 'avoid' | undefined"
+          "type": "'avoid' | 'only' | 'prefer' | undefined"
         },
         "topics": {
           "optional": true,
@@ -2363,7 +2363,7 @@
         "replyLanguage": {
           "optional": true,
           "kind": "text",
-          "type": "'zh' | 'en' | 'ja' | undefined"
+          "type": "'en' | 'ja' | 'zh' | undefined"
         }
       }
     },
@@ -2388,7 +2388,7 @@
         "source": {
           "optional": false,
           "kind": "text",
-          "type": "'manual' | 'conversation'"
+          "type": "'conversation' | 'manual'"
         },
         "createdAt": {
           "optional": false,
@@ -2408,7 +2408,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'deleted' | 'active'"
+          "type": "'active' | 'deleted'"
         },
         "appliesTo": {
           "optional": false,
@@ -2423,22 +2423,22 @@
         "validFrom": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "validUntil": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "sourceMessageRef": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "deletedAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null | undefined"
+          "type": "null | string | undefined"
         }
       }
     },
@@ -2513,12 +2513,12 @@
         "validFrom": {
           "optional": true,
           "kind": "text",
-          "type": "string | null | undefined"
+          "type": "null | string | undefined"
         },
         "validUntil": {
           "optional": true,
           "kind": "text",
-          "type": "string | null | undefined"
+          "type": "null | string | undefined"
         }
       }
     },
@@ -2548,12 +2548,12 @@
         "validFrom": {
           "optional": true,
           "kind": "text",
-          "type": "string | null | undefined"
+          "type": "null | string | undefined"
         },
         "validUntil": {
           "optional": true,
           "kind": "text",
-          "type": "string | null | undefined"
+          "type": "null | string | undefined"
         },
         "expectedRevision": {
           "optional": true,
@@ -2718,7 +2718,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'skipped' | 'used' | 'rule'"
+          "type": "'rule' | 'skipped' | 'used'"
         },
         "memoryId": {
           "optional": false,
@@ -2738,7 +2738,7 @@
         "domain": {
           "optional": false,
           "kind": "text",
-          "type": "'contacts' | 'events' | 'schedule' | 'attendance' | 'todos' | 'memos'"
+          "type": "'attendance' | 'contacts' | 'events' | 'memos' | 'schedule' | 'todos'"
         },
         "read": {
           "optional": false,
@@ -2748,7 +2748,7 @@
         "propose": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -2783,7 +2783,7 @@
         "lastUsedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "waitingProposals": {
           "optional": true,
@@ -2808,7 +2808,7 @@
         "connectAddress": {
           "optional": true,
           "kind": "text",
-          "type": "string | null | undefined"
+          "type": "null | string | undefined"
         }
       }
     },
@@ -2862,19 +2862,19 @@
             "name": {
               "optional": false,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "email": {
               "optional": false,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             }
           }
         },
         "current": {
           "optional": true,
           "kind": "text",
-          "type": "{ scopes: readonly string[]; connectedAt: string; } | null | undefined"
+          "type": "null | undefined | { scopes: readonly string[]; connectedAt: string; }"
         }
       }
     },
@@ -3011,7 +3011,7 @@
               "kind": {
                 "optional": false,
                 "kind": "text",
-                "type": "'event' | 'contact' | 'todo'"
+                "type": "'contact' | 'event' | 'todo'"
               },
               "id": {
                 "optional": false,
@@ -3085,7 +3085,7 @@
             "state": {
               "optional": false,
               "kind": "text",
-              "type": "'pending' | 'cancelled' | 'delivered' | 'none'"
+              "type": "'cancelled' | 'delivered' | 'none' | 'pending'"
             },
             "attempts": {
               "optional": false,
@@ -3100,7 +3100,7 @@
             "cancelReason": {
               "optional": true,
               "kind": "text",
-              "type": "'rule_paused' | 'rule_changed' | 'rule_removed' | 'reference_unreadable' | undefined"
+              "type": "'reference_unreadable' | 'rule_changed' | 'rule_paused' | 'rule_removed' | undefined"
             }
           }
         },
@@ -3137,7 +3137,7 @@
             "state": {
               "optional": false,
               "kind": "text",
-              "type": "'failed' | 'pending' | 'skipped' | 'delivered' | 'not_requested'"
+              "type": "'delivered' | 'failed' | 'not_requested' | 'pending' | 'skipped'"
             },
             "attempts": {
               "optional": false,
@@ -3162,7 +3162,7 @@
             "line": {
               "optional": true,
               "kind": "text",
-              "type": "string | null | undefined"
+              "type": "null | string | undefined"
             },
             "targets": {
               "optional": true,
@@ -3183,7 +3183,7 @@
             "time": {
               "optional": false,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "text": {
               "optional": false,
@@ -3193,12 +3193,12 @@
             "skippedNote": {
               "optional": false,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "opens": {
               "optional": false,
               "kind": "text",
-              "type": "'result' | 'card' | null"
+              "type": "'card' | 'result' | null"
             }
           }
         }
@@ -3220,12 +3220,12 @@
         "domain": {
           "optional": false,
           "kind": "text",
-          "type": "'event' | 'contact' | 'todo'"
+          "type": "'contact' | 'event' | 'todo'"
         },
         "window": {
           "optional": true,
           "kind": "text",
-          "type": "'month' | 'weekend' | 'week' | 'upcoming' | undefined"
+          "type": "'month' | 'upcoming' | 'week' | 'weekend' | undefined"
         },
         "scopeText": {
           "optional": true,
@@ -3235,7 +3235,7 @@
         "basis": {
           "optional": false,
           "kind": "text",
-          "type": "{ kind: 'note'; noteId: string; title: string; } | { kind: 'field'; field: 'startsAt' | 'lastInteraction' | 'dueAt' | 'plannedDate'; } | { kind: 'topic'; words: string; }"
+          "type": "{ kind: 'field'; field: 'dueAt' | 'lastInteraction' | 'plannedDate' | 'startsAt'; } | { kind: 'note'; noteId: string; title: string; } | { kind: 'topic'; words: string; }"
         },
         "maxItems": {
           "optional": false,
@@ -3245,7 +3245,7 @@
         "validUntil": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "push": {
           "optional": false,
@@ -3270,7 +3270,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'completed' | 'active' | 'paused'"
+          "type": "'active' | 'completed' | 'paused'"
         },
         "version": {
           "optional": false,
@@ -3280,12 +3280,12 @@
         "nextRunAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "timeZone": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "rows": {
           "optional": false,
@@ -3351,7 +3351,7 @@
         "domain": {
           "optional": true,
           "kind": "text",
-          "type": "'event' | 'contact' | 'todo' | null | undefined"
+          "type": "'contact' | 'event' | 'todo' | null | undefined"
         },
         "summary": {
           "optional": true,
@@ -3370,7 +3370,7 @@
             "attention": {
               "optional": false,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             }
           }
         },
@@ -3382,12 +3382,12 @@
         "next": {
           "optional": true,
           "kind": "text",
-          "type": "{ day: string; time: string; } | null | undefined"
+          "type": "null | undefined | { day: string; time: string; }"
         },
         "last": {
           "optional": true,
           "kind": "text",
-          "type": "{ runId: string; when: string; text: string; opens: 'result' | 'card' | null; } | null | undefined"
+          "type": "null | undefined | { runId: string; when: string; text: string; opens: 'card' | 'result' | null; }"
         },
         "form": {
           "optional": true,
@@ -3449,12 +3449,12 @@
         "platform": {
           "optional": false,
           "kind": "text",
-          "type": "'web' | 'ios' | 'android'"
+          "type": "'android' | 'ios' | 'web'"
         },
         "state": {
           "optional": false,
           "kind": "text",
-          "type": "'rejected' | 'retry' | 'delivered' | 'revoked' | 'unknown'"
+          "type": "'delivered' | 'rejected' | 'retry' | 'revoked' | 'unknown'"
         }
       }
     },
@@ -3464,7 +3464,7 @@
         "state": {
           "optional": false,
           "kind": "text",
-          "type": "'failed' | 'pending' | 'skipped' | 'delivered' | 'not_requested'"
+          "type": "'delivered' | 'failed' | 'not_requested' | 'pending' | 'skipped'"
         },
         "attempts": {
           "optional": false,
@@ -3489,7 +3489,7 @@
         "line": {
           "optional": true,
           "kind": "text",
-          "type": "string | null | undefined"
+          "type": "null | string | undefined"
         },
         "targets": {
           "optional": true,
@@ -3509,7 +3509,7 @@
         "locale": {
           "optional": true,
           "kind": "text",
-          "type": "'zh' | 'en' | 'ja' | undefined"
+          "type": "'en' | 'ja' | 'zh' | undefined"
         }
       }
     },
@@ -3524,12 +3524,12 @@
         "platform": {
           "optional": false,
           "kind": "text",
-          "type": "'web' | 'ios' | 'android'"
+          "type": "'android' | 'ios' | 'web'"
         },
         "permission": {
           "optional": false,
           "kind": "text",
-          "type": "'granted' | 'provisional' | 'denied' | 'undetermined'"
+          "type": "'denied' | 'granted' | 'provisional' | 'undetermined'"
         },
         "active": {
           "optional": false,
@@ -3554,7 +3554,7 @@
         "publicKey": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -3625,7 +3625,7 @@
         "contactHref": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -3723,7 +3723,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'ready' | 'unavailable' | 'oversized'"
+          "type": "'oversized' | 'ready' | 'unavailable'"
         },
         "artifacts": {
           "optional": false,
@@ -3828,7 +3828,7 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "hasMore": {
           "optional": false,
@@ -3869,7 +3869,7 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "limit": {
           "optional": false,
@@ -3943,7 +3943,7 @@
         "entryClient": {
           "optional": false,
           "kind": "text",
-          "type": "'web' | 'app'"
+          "type": "'app' | 'web'"
         },
         "entryPointId": {
           "optional": false,
@@ -3953,7 +3953,7 @@
         "initialGroupId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "kind": {
           "optional": false,
@@ -3968,7 +3968,7 @@
         "template": {
           "optional": false,
           "kind": "text",
-          "type": "{ id: string; version: number; } | null"
+          "type": "null | { id: string; version: number; }"
         }
       }
     },
@@ -4024,7 +4024,7 @@
         "entryClient": {
           "optional": false,
           "kind": "text",
-          "type": "'web' | 'app'"
+          "type": "'app' | 'web'"
         },
         "entryPointId": {
           "optional": false,
@@ -4034,7 +4034,7 @@
         "initialGroupId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "kind": {
           "optional": false,
@@ -4049,7 +4049,7 @@
         "template": {
           "optional": false,
           "kind": "text",
-          "type": "{ id: string; version: number; } | null"
+          "type": "null | { id: string; version: number; }"
         }
       }
     },
@@ -4118,12 +4118,12 @@
         "customTitle": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "groupId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "pinned": {
           "optional": false,
@@ -4187,12 +4187,12 @@
             "customTitle": {
               "optional": true,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "groupId": {
               "optional": true,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "pinned": {
               "optional": true,
@@ -4284,7 +4284,7 @@
         "locale": {
           "optional": false,
           "kind": "text",
-          "type": "'zh' | 'en' | 'ja'"
+          "type": "'en' | 'ja' | 'zh'"
         },
         "message": {
           "optional": false,
@@ -4415,12 +4415,12 @@
         "confirmed": {
           "optional": false,
           "kind": "text",
-          "type": "{ durationMinutes: number; medium: MeetingDetailsMedium; startsAtUtc: string; timezone: string; } | null"
+          "type": "null | { durationMinutes: number; medium: MeetingDetailsMedium; startsAtUtc: string; timezone: string; }"
         },
         "contactId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "details": {
           "optional": false,
@@ -4430,7 +4430,7 @@
         "detailsUpdatedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "detailsUpdatedBy": {
           "optional": false,
@@ -4440,12 +4440,12 @@
         "eventId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "pendingProposalRevision": {
           "optional": true,
           "kind": "text",
-          "type": "number | null | undefined"
+          "type": "null | number | undefined"
         },
         "proposals": {
           "optional": false,
@@ -4515,7 +4515,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'cancelled' | 'completed' | 'draft' | 'awaiting_response' | 'negotiating' | 'confirmed' | 'reschedule_pending'"
+          "type": "'awaiting_response' | 'cancelled' | 'completed' | 'confirmed' | 'draft' | 'negotiating' | 'reschedule_pending'"
         },
         "title": {
           "optional": false,
@@ -4535,7 +4535,7 @@
         "visibility": {
           "optional": false,
           "kind": "text",
-          "type": "'private' | 'participants'"
+          "type": "'participants' | 'private'"
         },
         "source": {
           "optional": true,
@@ -4544,12 +4544,12 @@
             "kind": {
               "optional": false,
               "kind": "text",
-              "type": "'event' | 'contact'"
+              "type": "'contact' | 'event'"
             },
             "eventId": {
               "optional": false,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "referenceId": {
               "optional": false,
@@ -4632,7 +4632,7 @@
         "external": {
           "optional": false,
           "kind": "text",
-          "type": "'unavailable' | 'connected' | 'not_connected' | 'needs_reconnect' | 'off'"
+          "type": "'connected' | 'needs_reconnect' | 'not_connected' | 'off' | 'unavailable'"
         },
         "dayWindow": {
           "optional": true,
@@ -4748,12 +4748,12 @@
         "confirmed": {
           "optional": false,
           "kind": "text",
-          "type": "{ durationMinutes: number; medium: MeetingDetailsMedium; startsAtUtc: string; timezone: string; } | null"
+          "type": "null | { durationMinutes: number; medium: MeetingDetailsMedium; startsAtUtc: string; timezone: string; }"
         },
         "contactId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "details": {
           "optional": false,
@@ -4763,7 +4763,7 @@
         "detailsUpdatedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "detailsUpdatedBy": {
           "optional": false,
@@ -4773,12 +4773,12 @@
         "eventId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "pendingProposalRevision": {
           "optional": true,
           "kind": "text",
-          "type": "number | null | undefined"
+          "type": "null | number | undefined"
         },
         "proposals": {
           "optional": false,
@@ -4848,7 +4848,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'cancelled' | 'completed' | 'draft' | 'awaiting_response' | 'negotiating' | 'confirmed' | 'reschedule_pending'"
+          "type": "'awaiting_response' | 'cancelled' | 'completed' | 'confirmed' | 'draft' | 'negotiating' | 'reschedule_pending'"
         },
         "title": {
           "optional": false,
@@ -4868,7 +4868,7 @@
         "visibility": {
           "optional": false,
           "kind": "text",
-          "type": "'private' | 'participants'"
+          "type": "'participants' | 'private'"
         },
         "source": {
           "optional": true,
@@ -4877,12 +4877,12 @@
             "kind": {
               "optional": false,
               "kind": "text",
-              "type": "'event' | 'contact'"
+              "type": "'contact' | 'event'"
             },
             "eventId": {
               "optional": false,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "referenceId": {
               "optional": false,
@@ -4950,7 +4950,7 @@
         "contactId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "details": {
           "optional": false,
@@ -4960,7 +4960,7 @@
         "detailsUpdatedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "detailsUpdatedBy": {
           "optional": false,
@@ -4970,12 +4970,12 @@
         "eventId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "pendingProposalRevision": {
           "optional": true,
           "kind": "text",
-          "type": "number | null | undefined"
+          "type": "null | number | undefined"
         },
         "proposals": {
           "optional": false,
@@ -5045,7 +5045,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'cancelled' | 'completed' | 'draft' | 'awaiting_response' | 'negotiating' | 'confirmed' | 'reschedule_pending'"
+          "type": "'awaiting_response' | 'cancelled' | 'completed' | 'confirmed' | 'draft' | 'negotiating' | 'reschedule_pending'"
         },
         "title": {
           "optional": false,
@@ -5065,7 +5065,7 @@
         "visibility": {
           "optional": false,
           "kind": "text",
-          "type": "'private' | 'participants'"
+          "type": "'participants' | 'private'"
         },
         "source": {
           "optional": true,
@@ -5074,12 +5074,12 @@
             "kind": {
               "optional": false,
               "kind": "text",
-              "type": "'event' | 'contact'"
+              "type": "'contact' | 'event'"
             },
             "eventId": {
               "optional": false,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "referenceId": {
               "optional": false,
@@ -5216,7 +5216,7 @@
         "label": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "value": {
           "optional": false,
@@ -5236,7 +5236,7 @@
         "label": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "value": {
           "optional": false,
@@ -5251,22 +5251,22 @@
         "fullName": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "nativeFullName": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "romanizedFullName": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "organization": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "departments": {
           "optional": false,
@@ -5276,7 +5276,7 @@
         "title": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "emails": {
           "optional": false,
@@ -5291,7 +5291,7 @@
         "website": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "addresses": {
           "optional": false,
@@ -5326,12 +5326,12 @@
         "regionCountryCode": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "regionCity": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "otherText": {
           "optional": true,
@@ -5542,7 +5542,7 @@
         "sourcePage": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "status": {
           "optional": false,
@@ -5552,7 +5552,7 @@
         "imagePath": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "imageDigest": {
           "optional": false,
@@ -5592,17 +5592,17 @@
         "leaseOwner": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "leasedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "confirmedContactId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "createdAt": {
           "optional": false,
@@ -5851,7 +5851,7 @@
         "statusReason": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "createdAt": {
           "optional": false,
@@ -5866,7 +5866,7 @@
         "finalizedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "expiresAt": {
           "optional": false,
@@ -5936,17 +5936,17 @@
         "imageDigest": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "derivativeObjectKey": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "derivativeSize": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "extraction": {
           "optional": false,
@@ -5956,7 +5956,7 @@
         "extractionSchemaVersion": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "reviewIssues": {
           "optional": false,
@@ -5971,7 +5971,7 @@
         "confirmedContactId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "confirmedFieldSources": {
           "optional": true,
@@ -5996,12 +5996,12 @@
         "nextRetryAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "leaseExpiresAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "errorStage": {
           "optional": false,
@@ -6212,32 +6212,32 @@
         "displayName": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "organization": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "email": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "phone": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "address": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -6282,7 +6282,7 @@
         "matchedOn": {
           "optional": false,
           "kind": "text",
-          "type": "readonly ('phone' | 'email' | 'name_organization' | 'name')[]"
+          "type": "readonly ('email' | 'name' | 'name_organization' | 'phone')[]"
         },
         "identical": {
           "optional": false,
@@ -6332,12 +6332,12 @@
         "regionCountryCode": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "regionCity": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "displayName": {
           "optional": false,
@@ -6431,7 +6431,7 @@
         "connection": {
           "optional": false,
           "kind": "text",
-          "type": "'unavailable' | 'connected' | 'not_connected' | 'needs_reconnect' | 'off'"
+          "type": "'connected' | 'needs_reconnect' | 'not_connected' | 'off' | 'unavailable'"
         },
         "provider": {
           "optional": false,
@@ -6522,7 +6522,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'active' | 'needs_follow_up' | 'nurture' | 'archived'"
+          "type": "'active' | 'archived' | 'needs_follow_up' | 'nurture'"
         },
         "pendingInitialization": {
           "optional": false,
@@ -6537,7 +6537,7 @@
         "valueTypes": {
           "optional": true,
           "kind": "text",
-          "type": "('strategic_fit' | 'commercial_opportunity' | 'knowledge_exchange' | 'referral_path' | 'community_context')[]"
+          "type": "('commercial_opportunity' | 'community_context' | 'knowledge_exchange' | 'referral_path' | 'strategic_fit')[]"
         },
         "updatedAt": {
           "optional": false,
@@ -6568,7 +6568,7 @@
         "density": {
           "optional": true,
           "kind": "text",
-          "type": "3 | 1 | 2 | undefined"
+          "type": "1 | 2 | 3 | undefined"
         },
         "sourceChip": {
           "optional": true,
@@ -6597,7 +6597,7 @@
             "city": {
               "optional": true,
               "kind": "text",
-              "type": "string | null | undefined"
+              "type": "null | string | undefined"
             }
           }
         },
@@ -6654,7 +6654,7 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "hasMore": {
           "optional": false,
@@ -6922,7 +6922,7 @@
         "sourceChip": {
           "optional": true,
           "kind": "text",
-          "type": "'manual' | 'event' | 'phone' | 'meishi' | 'linkedin' | 'self'"
+          "type": "'event' | 'linkedin' | 'manual' | 'meishi' | 'phone' | 'self'"
         },
         "kind": {
           "optional": true,
@@ -6932,7 +6932,7 @@
         "densityIfAnswered": {
           "optional": true,
           "kind": "text",
-          "type": "3 | 1 | 2"
+          "type": "1 | 2 | 3"
         }
       }
     },
@@ -6972,7 +6972,7 @@
         "densityAfter": {
           "optional": true,
           "kind": "text",
-          "type": "3 | 1 | 2"
+          "type": "1 | 2 | 3"
         }
       }
     },
@@ -7031,27 +7031,27 @@
             "phone": {
               "optional": true,
               "kind": "text",
-              "type": "string | null | undefined"
+              "type": "null | string | undefined"
             },
             "email": {
               "optional": true,
               "kind": "text",
-              "type": "string | null | undefined"
+              "type": "null | string | undefined"
             },
             "organization": {
               "optional": true,
               "kind": "text",
-              "type": "string | null | undefined"
+              "type": "null | string | undefined"
             },
             "displayName": {
               "optional": true,
               "kind": "text",
-              "type": "string | null | undefined"
+              "type": "null | string | undefined"
             },
             "role": {
               "optional": true,
               "kind": "text",
-              "type": "string | null | undefined"
+              "type": "null | string | undefined"
             }
           }
         },
@@ -7113,7 +7113,7 @@
         "basis": {
           "optional": true,
           "kind": "text",
-          "type": "'plan' | 'none' | 'profile'"
+          "type": "'none' | 'plan' | 'profile'"
         },
         "ids": {
           "optional": false,
@@ -7237,62 +7237,62 @@
         "notes": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "phone": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "email": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "name": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "organization": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "role": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "firstName": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "lastName": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "location": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "country": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "linkedinUrl": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "connectedOn": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         }
       }
     },
@@ -7482,7 +7482,7 @@
         "failureReason": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "fileName": {
           "optional": false,
@@ -7492,7 +7492,7 @@
         "sourceEventId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "rowCount": {
           "optional": false,
@@ -7531,7 +7531,7 @@
             "enrichmentDeferredUntil": {
               "optional": false,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             }
           }
         },
@@ -7543,7 +7543,7 @@
         "completedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "expiresAt": {
           "optional": false,
@@ -7573,7 +7573,7 @@
         "inFileDuplicateOf": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "candidate": {
           "optional": false,
@@ -7588,7 +7588,7 @@
         "mergeIntoContactId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "status": {
           "optional": false,
@@ -7598,7 +7598,7 @@
         "contactId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -7657,7 +7657,7 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         }
       }
     },
@@ -7692,7 +7692,7 @@
         "startsAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "lastExchangeAt": {
           "optional": false,
@@ -7761,62 +7761,62 @@
             "notes": {
               "optional": true,
               "kind": "text",
-              "type": "number | null | undefined"
+              "type": "null | number | undefined"
             },
             "phone": {
               "optional": true,
               "kind": "text",
-              "type": "number | null | undefined"
+              "type": "null | number | undefined"
             },
             "email": {
               "optional": true,
               "kind": "text",
-              "type": "number | null | undefined"
+              "type": "null | number | undefined"
             },
             "name": {
               "optional": true,
               "kind": "text",
-              "type": "number | null | undefined"
+              "type": "null | number | undefined"
             },
             "organization": {
               "optional": true,
               "kind": "text",
-              "type": "number | null | undefined"
+              "type": "null | number | undefined"
             },
             "role": {
               "optional": true,
               "kind": "text",
-              "type": "number | null | undefined"
+              "type": "null | number | undefined"
             },
             "firstName": {
               "optional": true,
               "kind": "text",
-              "type": "number | null | undefined"
+              "type": "null | number | undefined"
             },
             "lastName": {
               "optional": true,
               "kind": "text",
-              "type": "number | null | undefined"
+              "type": "null | number | undefined"
             },
             "location": {
               "optional": true,
               "kind": "text",
-              "type": "number | null | undefined"
+              "type": "null | number | undefined"
             },
             "country": {
               "optional": true,
               "kind": "text",
-              "type": "number | null | undefined"
+              "type": "null | number | undefined"
             },
             "linkedinUrl": {
               "optional": true,
               "kind": "text",
-              "type": "number | null | undefined"
+              "type": "null | number | undefined"
             },
             "connectedOn": {
               "optional": true,
               "kind": "text",
-              "type": "number | null | undefined"
+              "type": "null | number | undefined"
             }
           }
         }
@@ -8055,7 +8055,7 @@
         "error": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -8095,27 +8095,27 @@
         "query": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "sourceFilters": {
           "optional": true,
           "kind": "text",
-          "type": "readonly string[] | null"
+          "type": "null | readonly string[]"
         },
         "statusFilters": {
           "optional": true,
           "kind": "text",
-          "type": "readonly string[] | null"
+          "type": "null | readonly string[]"
         },
         "tagFilters": {
           "optional": true,
           "kind": "text",
-          "type": "readonly string[] | null"
+          "type": "null | readonly string[]"
         },
         "valueFilters": {
           "optional": true,
           "kind": "text",
-          "type": "readonly string[] | null"
+          "type": "null | readonly string[]"
         },
         "goalRelated": {
           "optional": true,
@@ -8130,42 +8130,42 @@
         "industryFilters": {
           "optional": true,
           "kind": "text",
-          "type": "readonly string[] | null"
+          "type": "null | readonly string[]"
         },
         "regionFilters": {
           "optional": true,
           "kind": "text",
-          "type": "readonly string[] | null"
+          "type": "null | readonly string[]"
         },
         "metFilters": {
           "optional": true,
           "kind": "text",
-          "type": "readonly string[] | null"
+          "type": "null | readonly string[]"
         },
         "densityFilters": {
           "optional": true,
           "kind": "text",
-          "type": "readonly string[] | null"
+          "type": "null | readonly string[]"
         },
         "goalRelatedIds": {
           "optional": true,
           "kind": "text",
-          "type": "readonly string[] | null"
+          "type": "null | readonly string[]"
         },
         "followUpContactIds": {
           "optional": true,
           "kind": "text",
-          "type": "readonly string[] | null"
+          "type": "null | readonly string[]"
         },
         "monthStart": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "sort": {
           "optional": true,
           "kind": "text",
-          "type": "'recent' | 'added' | null"
+          "type": "'added' | 'recent' | null"
         }
       }
     },
@@ -8369,7 +8369,7 @@
         "lifecycleInitialization": {
           "optional": true,
           "kind": "text",
-          "type": "'ready' | 'pending'"
+          "type": "'pending' | 'ready'"
         },
         "primaryIndustryId": {
           "optional": true,
@@ -8394,12 +8394,12 @@
         "density": {
           "optional": true,
           "kind": "text",
-          "type": "3 | 1 | 2"
+          "type": "1 | 2 | 3"
         },
         "sourceChip": {
           "optional": true,
           "kind": "text",
-          "type": "'manual' | 'event' | 'phone' | 'meishi' | 'linkedin' | 'self'"
+          "type": "'event' | 'linkedin' | 'manual' | 'meishi' | 'phone' | 'self'"
         },
         "databaseQueryExecuted": {
           "optional": false,
@@ -8682,7 +8682,7 @@
         "language": {
           "optional": true,
           "kind": "text",
-          "type": "'zh' | 'en' | 'ja'"
+          "type": "'en' | 'ja' | 'zh'"
         }
       }
     },
@@ -8731,7 +8731,7 @@
         "outcome": {
           "optional": false,
           "kind": "text",
-          "type": "'expired' | 'verified' | 'already'"
+          "type": "'already' | 'expired' | 'verified'"
         }
       }
     },
@@ -8850,7 +8850,7 @@
         "contactId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "name": {
           "optional": false,
@@ -8860,7 +8860,7 @@
         "org": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "initial": {
           "optional": false,
@@ -8875,12 +8875,12 @@
         "planType": {
           "optional": true,
           "kind": "text",
-          "type": "{ key: string; label: string; } | null"
+          "type": "null | { key: string; label: string; }"
         },
         "thanksDraft": {
           "optional": true,
           "kind": "text",
-          "type": "{ subject: string; body: string; } | null"
+          "type": "null | { subject: string; body: string; }"
         },
         "alreadyCounted": {
           "optional": true,
@@ -9001,7 +9001,7 @@
                   "org": {
                     "optional": true,
                     "kind": "text",
-                    "type": "string | null"
+                    "type": "null | string"
                   }
                 }
               }
@@ -9016,7 +9016,7 @@
         "summary": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "aiDraft": {
           "optional": false,
@@ -9031,7 +9031,7 @@
         "score": {
           "optional": true,
           "kind": "text",
-          "type": "{ goal: string; before: number; after: number; detail: string; } | null"
+          "type": "null | { goal: string; before: number; after: number; detail: string; }"
         },
         "scoreSlots": {
           "optional": true,
@@ -9041,7 +9041,7 @@
         "confirmedAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "sample": {
           "optional": true,
@@ -9073,7 +9073,7 @@
               "planTypeKey": {
                 "optional": true,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               }
             }
           }
@@ -9111,7 +9111,7 @@
         "scoreAfter": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "confirmedAt": {
           "optional": false,
@@ -9386,7 +9386,7 @@
         "source": {
           "optional": true,
           "kind": "text",
-          "type": "'speakers' | 'exhibitors' | 'registrants' | 'known'"
+          "type": "'exhibitors' | 'known' | 'registrants' | 'speakers'"
         },
         "names": {
           "optional": true,
@@ -9401,7 +9401,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'other' | 'calendar' | 'fee' | 'off_target_session' | 'travel'"
+          "type": "'calendar' | 'fee' | 'off_target_session' | 'other' | 'travel'"
         },
         "text": {
           "optional": false,
@@ -9773,7 +9773,7 @@
         "unknownFields": {
           "optional": true,
           "kind": "text",
-          "type": "readonly ('startsAt' | 'venue' | 'price')[]"
+          "type": "readonly ('price' | 'startsAt' | 'venue')[]"
         }
       }
     },
@@ -9793,12 +9793,12 @@
         "planId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "planItemId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -9838,22 +9838,22 @@
         "monthlyLeft": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "monthlyLimit": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "dailyLeft": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "dailyLimit": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "aiReadAvailable": {
           "optional": false,
@@ -9888,17 +9888,17 @@
         "org": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "intro": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "answers": {
           "optional": false,
@@ -9952,12 +9952,12 @@
             "why": {
               "optional": true,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "whyDetail": {
               "optional": true,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             }
           }
         },
@@ -9969,22 +9969,22 @@
         "requestId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "requestRevision": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "contactId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "memo": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "canRequestExchange": {
           "optional": false,
@@ -9994,12 +9994,12 @@
         "exchangeClosedReason": {
           "optional": true,
           "kind": "text",
-          "type": "'not_started' | 'ended' | null"
+          "type": "'ended' | 'not_started' | null"
         },
         "exchangeUntil": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -10014,7 +10014,7 @@
         "eventId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "sample": {
           "optional": true,
@@ -10107,12 +10107,12 @@
         "endsAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "venue": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "area": {
           "optional": true,
@@ -10122,7 +10122,7 @@
         "priceYen": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "emoji": {
           "optional": false,
@@ -10132,22 +10132,22 @@
         "coverUrl": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "organizerId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "organizerName": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "score": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "verdict": {
           "optional": true,
@@ -10157,12 +10157,12 @@
         "reason": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "reasonDetail": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "badges": {
           "optional": true,
@@ -10202,12 +10202,12 @@
         "registrationCount": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "sameIndustryCount": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "relevance": {
           "optional": true,
@@ -10282,7 +10282,7 @@
         "planGoal": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "widen": {
           "optional": true,
@@ -10362,12 +10362,12 @@
         "id": {
           "optional": false,
           "kind": "text",
-          "type": "'target_attendees' | 'value_offered' | 'desired_outcome' | 'follow_up_preference' | 'positioning'"
+          "type": "'desired_outcome' | 'follow_up_preference' | 'positioning' | 'target_attendees' | 'value_offered'"
         },
         "intent": {
           "optional": false,
           "kind": "text",
-          "type": "'target_attendees' | 'value_offered' | 'desired_outcome' | 'follow_up_preference' | 'positioning'"
+          "type": "'desired_outcome' | 'follow_up_preference' | 'positioning' | 'target_attendees' | 'value_offered'"
         },
         "options": {
           "optional": false,
@@ -10377,7 +10377,7 @@
         "participantProfileField": {
           "optional": false,
           "kind": "text",
-          "type": "'positioning' | 'industry' | 'targetAttendees' | 'valueOffered' | 'desiredOutcome' | 'energyStyle' | 'experienceHighlight' | 'followUpPreference'"
+          "type": "'desiredOutcome' | 'energyStyle' | 'experienceHighlight' | 'followUpPreference' | 'industry' | 'positioning' | 'targetAttendees' | 'valueOffered'"
         },
         "prompt": {
           "optional": false,
@@ -10412,17 +10412,17 @@
         "coverAssetId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "introduction": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "accentColor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "questionSet": {
           "optional": false,
@@ -10477,7 +10477,7 @@
         "draftVersion": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "eventId": {
           "optional": false,
@@ -10487,17 +10487,17 @@
         "frozenAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "publishedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "publishedVersion": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "revision": {
           "optional": false,
@@ -10570,7 +10570,7 @@
         "help": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "options": {
           "optional": false,
@@ -10585,7 +10585,7 @@
         "max": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "allowCustom": {
           "optional": false,
@@ -10705,22 +10705,22 @@
         "selfIntro": {
           "optional": true,
           "kind": "text",
-          "type": "{ text: string; source: 'ai_draft' | 'profile'; } | null"
+          "type": "null | { text: string; source: 'ai_draft' | 'profile'; }"
         },
         "selfIntroBasis": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "editableUntil": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "reviewUntil": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "review": {
           "optional": false,
@@ -10752,7 +10752,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'cancelled' | 'rejected' | 'none' | 'registered' | 'pending_review' | 'waitlisted'"
+          "type": "'cancelled' | 'none' | 'pending_review' | 'registered' | 'rejected' | 'waitlisted'"
         },
         "blocked": {
           "optional": false,
@@ -10772,7 +10772,7 @@
         "selfIntro": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -10787,7 +10787,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'registered' | 'pending_review'"
+          "type": "'pending_review' | 'registered'"
         },
         "submittedAt": {
           "optional": false,
@@ -10797,7 +10797,7 @@
         "reviewUntil": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "startsAt": {
           "optional": false,
@@ -10807,17 +10807,17 @@
         "endsAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "tentative": {
           "optional": true,
           "kind": "text",
-          "type": "{ startsAt: string; endsAt: string; title: string; } | null"
+          "type": "null | { startsAt: string; endsAt: string; title: string; }"
         },
         "calendar": {
           "optional": true,
           "kind": "text",
-          "type": "{ scheduleItemId: string; title: string; final: boolean; } | null"
+          "type": "null | { scheduleItemId: string; title: string; final: boolean; }"
         },
         "hostContact": {
           "optional": true,
@@ -10904,17 +10904,17 @@
         "org": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "note": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "initial": {
           "optional": false,
@@ -10959,7 +10959,7 @@
         "coverUrl": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "startsAt": {
           "optional": false,
@@ -10969,27 +10969,27 @@
         "endsAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "venue": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "priceYen": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "capacity": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "remaining": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "waitlistEnabled": {
           "optional": true,
@@ -11009,7 +11009,7 @@
         "description": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "agenda": {
           "optional": false,
@@ -11031,7 +11031,7 @@
               "detail": {
                 "optional": true,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               }
             }
           }
@@ -11043,7 +11043,7 @@
             "organizerId": {
               "optional": true,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "name": {
               "optional": false,
@@ -11058,17 +11058,17 @@
             "slug": {
               "optional": true,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "emoji": {
               "optional": true,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "since": {
               "optional": true,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "monthly": {
               "optional": true,
@@ -11078,22 +11078,22 @@
             "editions": {
               "optional": true,
               "kind": "text",
-              "type": "number | null"
+              "type": "null | number"
             },
             "averageAttendance": {
               "optional": true,
               "kind": "text",
-              "type": "number | null"
+              "type": "null | number"
             },
             "typeShare": {
               "optional": true,
               "kind": "text",
-              "type": "{ label: string; percent: number; } | null"
+              "type": "null | { label: string; percent: number; }"
             },
             "myAttendance": {
               "optional": true,
               "kind": "text",
-              "type": "number | null"
+              "type": "null | number"
             },
             "following": {
               "optional": true,
@@ -11103,12 +11103,12 @@
             "next": {
               "optional": true,
               "kind": "text",
-              "type": "{ eventId: string; title: string; startsAt: string; } | null"
+              "type": "null | { eventId: string; title: string; startsAt: string; }"
             },
             "bio": {
               "optional": true,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "past": {
               "optional": true,
@@ -11135,7 +11135,7 @@
                   "attendance": {
                     "optional": false,
                     "kind": "text",
-                    "type": "number | null"
+                    "type": "null | number"
                   }
                 }
               }
@@ -11145,7 +11145,7 @@
         "assessment": {
           "optional": true,
           "kind": "text",
-          "type": "{ score: number; verdict: EventAssessmentVerdict; display: { goalFit: number; people: number; timeCost: number; }; basis: string; assessmentId?: string | null | undefined; relevance?: EventRelevance | null | undefined; } | null"
+          "type": "null | { score: number; verdict: EventAssessmentVerdict; display: { goalFit: number; people: number; timeCost: number; }; basis: string; assessmentId?: null | string | undefined; relevance?: EventRelevance | null | undefined; }"
         },
         "assessmentPeopleUnknown": {
           "optional": true,
@@ -11190,17 +11190,17 @@
         "knownNote": {
           "optional": true,
           "kind": "text",
-          "type": "{ text: string; detail?: string | null | undefined; } | null"
+          "type": "null | { text: string; detail?: null | string | undefined; }"
         },
         "attendeesPublicAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "registrationClosesAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "hosting": {
           "optional": true,
@@ -11287,7 +11287,7 @@
         "venueRecord": {
           "optional": true,
           "kind": "text",
-          "type": "{ tablemates: number; recommended: number; exchanged: number; checkedIn: boolean; } | null"
+          "type": "null | { tablemates: number; recommended: number; exchanged: number; checkedIn: boolean; }"
         },
         "signedOut": {
           "optional": true,
@@ -11320,7 +11320,7 @@
         "contactId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "name": {
           "optional": false,
@@ -11330,12 +11330,12 @@
         "org": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "relation": {
           "optional": false,
@@ -11385,7 +11385,7 @@
         "label": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "done": {
           "optional": false,
@@ -11410,7 +11410,7 @@
         "detail": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -11435,22 +11435,22 @@
         "endsAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "venue": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "access": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "mapUrl": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "now": {
           "optional": false,
@@ -11475,12 +11475,12 @@
         "selfIntro": {
           "optional": true,
           "kind": "text",
-          "type": "{ text: string; source: 'profile' | 'registration_draft'; } | null"
+          "type": "null | { text: string; source: 'profile' | 'registration_draft'; }"
         },
         "followupSuggestion": {
           "optional": true,
           "kind": "text",
-          "type": "{ startsAt: string; endsAt: string; title: string; } | null"
+          "type": "null | { startsAt: string; endsAt: string; title: string; }"
         },
         "agenda": {
           "optional": true,
@@ -11490,7 +11490,7 @@
         "seatHint": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "sample": {
           "optional": true,
@@ -11597,7 +11597,7 @@
         "language": {
           "optional": false,
           "kind": "text",
-          "type": "'zh' | 'en'"
+          "type": "'en' | 'zh'"
         },
         "options": {
           "optional": false,
@@ -11668,22 +11668,22 @@
         "questionSource": {
           "optional": false,
           "kind": "text",
-          "type": "'legacy_unknown' | 'ai_adaptive' | 'registration_question'"
+          "type": "'ai_adaptive' | 'legacy_unknown' | 'registration_question'"
         },
         "generation": {
           "optional": false,
           "kind": "text",
-          "type": "{ method: string; model: string | null; provider: string | null; promptVersion: number; } | null"
+          "type": "null | { method: string; model: null | string; provider: null | string; promptVersion: number; }"
         },
         "source": {
           "optional": false,
           "kind": "text",
-          "type": "'registration_question' | 'signed_question' | 'registration' | 'portrait'"
+          "type": "'portrait' | 'registration' | 'registration_question' | 'signed_question'"
         },
         "sourceVersion": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -11769,7 +11769,7 @@
         "sourceRegistrationFingerprint": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "answersVersion": {
           "optional": false,
@@ -11784,17 +11784,17 @@
         "sourceQuestionSetHash": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "sourceQuestionSetVersion": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "sourceRegistrationVersion": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "generatedAt": {
           "optional": false,
@@ -11844,7 +11844,7 @@
         "sourceRegistrationFingerprint": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "answersVersion": {
           "optional": false,
@@ -11859,17 +11859,17 @@
         "sourceQuestionSetHash": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "sourceQuestionSetVersion": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "sourceRegistrationVersion": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "generatedAt": {
           "optional": false,
@@ -11899,7 +11899,7 @@
         "expectedPortraitVersion": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "generationToken": {
           "optional": false,
@@ -11969,7 +11969,7 @@
         "sourceRegistrationVersion": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -12062,7 +12062,7 @@
         "source": {
           "optional": false,
           "kind": "text",
-          "type": "'speakers' | 'exhibitors' | 'registrants'"
+          "type": "'exhibitors' | 'registrants' | 'speakers'"
         }
       }
     },
@@ -12086,12 +12086,12 @@
         "known": {
           "optional": false,
           "kind": "text",
-          "type": "{ count: number; names: readonly string[]; } | null"
+          "type": "null | { count: number; names: readonly string[]; }"
         },
         "topic": {
           "optional": false,
           "kind": "text",
-          "type": "{ labels: readonly string[]; } | null"
+          "type": "null | { labels: readonly string[]; }"
         },
         "warnings": {
           "optional": false,
@@ -12121,7 +12121,7 @@
         "venue": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "emoji": {
           "optional": false,
@@ -12131,22 +12131,22 @@
         "priceYen": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "myStatus": {
           "optional": true,
           "kind": "text",
-          "type": "'attended' | 'registered' | 'pending_review' | 'planned' | null"
+          "type": "'attended' | 'pending_review' | 'planned' | 'registered' | null"
         },
         "badges": {
           "optional": true,
           "kind": "text",
-          "type": "readonly ('members_only' | 'early_access')[]"
+          "type": "readonly ('early_access' | 'members_only')[]"
         },
         "score": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "href": {
           "optional": false,
@@ -12201,12 +12201,12 @@
         "org": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "eventCount": {
           "optional": false,
@@ -12276,7 +12276,7 @@
         "coverUrl": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "startsAt": {
           "optional": false,
@@ -12286,37 +12286,37 @@
         "endsAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "venue": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "priceYen": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "description": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "capacity": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "remaining": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "registrationClosesAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "waitlistEnabled": {
           "optional": false,
@@ -12345,7 +12345,7 @@
             "organizerId": {
               "optional": false,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "name": {
               "optional": false,
@@ -12372,12 +12372,12 @@
         "met": {
           "optional": true,
           "kind": "text",
-          "type": "{ count: number; notInContacts: number; initials: readonly string[]; hasRecord: boolean; } | null"
+          "type": "null | { count: number; notInContacts: number; initials: readonly string[]; hasRecord: boolean; }"
         },
         "next": {
           "optional": true,
           "kind": "text",
-          "type": "{ eventId: string; title: string; startsAt: string; venue: string | null; coverUrl: string | null; emoji: string; } | null"
+          "type": "null | { eventId: string; title: string; startsAt: string; venue: null | string; coverUrl: null | string; emoji: string; }"
         }
       }
     },
@@ -12429,12 +12429,12 @@
         "org": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "initial": {
           "optional": false,
@@ -12444,7 +12444,7 @@
         "table": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "exchange": {
           "optional": false,
@@ -12454,17 +12454,17 @@
         "requestId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "requestRevision": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "requestedAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "wanted": {
           "optional": false,
@@ -12479,17 +12479,17 @@
         "why": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "whyDetail": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "contactId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "isOrbitUser": {
           "optional": true,
@@ -12499,7 +12499,7 @@
         "memo": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -12514,7 +12514,7 @@
         "title": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "table": {
           "optional": false,
@@ -12524,17 +12524,17 @@
         "theme": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "why": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "whyDetail": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "tablemates": {
           "optional": false,
@@ -12561,12 +12561,12 @@
               "org": {
                 "optional": true,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               },
               "role": {
                 "optional": true,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               }
             }
           }
@@ -12596,7 +12596,7 @@
               "theme": {
                 "optional": true,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               },
               "members": {
                 "optional": false,
@@ -12623,12 +12623,12 @@
                     "org": {
                       "optional": true,
                       "kind": "text",
-                      "type": "string | null"
+                      "type": "null | string"
                     },
                     "role": {
                       "optional": true,
                       "kind": "text",
-                      "type": "string | null"
+                      "type": "null | string"
                     }
                   }
                 }
@@ -12649,7 +12649,7 @@
         "memo": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -12684,17 +12684,17 @@
         "endsAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "checkIn": {
           "optional": true,
           "kind": "text",
-          "type": "{ displayName: string; receptionNumber?: string | null | undefined; qrPayload?: string | null | undefined; available: boolean; } | null"
+          "type": "null | { displayName: string; receptionNumber?: null | string | undefined; qrPayload?: null | string | undefined; available: boolean; }"
         },
         "round": {
           "optional": true,
           "kind": "text",
-          "type": "{ index: number; total: number; title: string; startsAt: string; endsAt: string; theme?: string | null | undefined; remainingMinutes: number; } | null"
+          "type": "null | { index: number; total: number; title: string; startsAt: string; endsAt: string; theme?: null | string | undefined; remainingMinutes: number; }"
         },
         "seats": {
           "optional": true,
@@ -12719,17 +12719,17 @@
         "mySeat": {
           "optional": true,
           "kind": "text",
-          "type": "{ table: string; why?: string | null | undefined; whyDetail?: string | null | undefined; tablemates: readonly { attendeeId: string; name: string; initial: string; org?: string | null | undefined; role?: string | null | undefined; }[]; } | null"
+          "type": "null | { table: string; why?: null | string | undefined; whyDetail?: null | string | undefined; tablemates: readonly { attendeeId: string; name: string; initial: string; org?: null | string | undefined; role?: null | string | undefined; }[]; }"
         },
         "me": {
           "optional": true,
           "kind": "text",
-          "type": "{ name: string; initial: string; org?: string | null | undefined; role?: string | null | undefined; } | null"
+          "type": "null | { name: string; initial: string; org?: null | string | undefined; role?: null | string | undefined; }"
         },
         "nextRound": {
           "optional": true,
           "kind": "text",
-          "type": "{ at: string; round: number; table: string; names: string; } | null"
+          "type": "null | { at: string; round: number; table: string; names: string; }"
         },
         "openers": {
           "optional": false,
@@ -12785,12 +12785,12 @@
         "groups": {
           "optional": true,
           "kind": "text",
-          "type": "{ round: number; others: readonly { table: string; theme?: string | null | undefined; count: number; initials: readonly string[]; }[]; myTheme?: string | null | undefined; } | null"
+          "type": "null | { round: number; others: readonly { table: string; theme?: null | string | undefined; count: number; initials: readonly string[]; }[]; myTheme?: null | string | undefined; }"
         },
         "mutualHint": {
           "optional": true,
           "kind": "text",
-          "type": "{ name: string; via: string; } | null"
+          "type": "null | { name: string; via: string; }"
         },
         "agenda": {
           "optional": false,
@@ -12812,7 +12812,7 @@
               "detail": {
                 "optional": true,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               },
               "now": {
                 "optional": true,
@@ -12822,7 +12822,7 @@
               "myTable": {
                 "optional": true,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               }
             }
           }
@@ -12830,7 +12830,7 @@
         "agendaTip": {
           "optional": true,
           "kind": "text",
-          "type": "{ text: string; detail?: string | null | undefined; } | null"
+          "type": "null | { text: string; detail?: null | string | undefined; }"
         },
         "meetingSlots": {
           "optional": true,
@@ -12904,12 +12904,12 @@
         "endsAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "venue": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "emoji": {
           "optional": false,
@@ -12919,7 +12919,7 @@
         "coverUrl": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "status": {
           "optional": false,
@@ -12929,7 +12929,7 @@
         "meetCount": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "meetInitials": {
           "optional": true,
@@ -12939,12 +12939,12 @@
         "assessmentId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "score": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "href": {
           "optional": false,
@@ -12994,7 +12994,7 @@
         "selfNote": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -13004,7 +13004,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'memo' | 'todo' | 'schedule'"
+          "type": "'memo' | 'schedule' | 'todo'"
         },
         "id": {
           "optional": false,
@@ -13454,7 +13454,7 @@
         "contactId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "connectionId": {
           "optional": false,
@@ -13562,7 +13562,7 @@
         "field": {
           "optional": false,
           "kind": "text",
-          "type": "'title' | 'subtitle'"
+          "type": "'subtitle' | 'title'"
         },
         "start": {
           "optional": false,
@@ -13597,22 +13597,22 @@
         "org": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "status": {
           "optional": true,
           "kind": "text",
-          "type": "'in_progress' | 'acquaintance' | null"
+          "type": "'acquaintance' | 'in_progress' | null"
         },
         "reason": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "related": {
           "optional": true,
@@ -13687,7 +13687,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'iorbit' | 'inbox'"
+          "type": "'inbox' | 'iorbit'"
         },
         "title": {
           "optional": false,
@@ -13770,7 +13770,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'events' | 'ask_iorbit'"
+          "type": "'ask_iorbit' | 'events'"
         },
         "emoji": {
           "optional": false,
@@ -13910,7 +13910,7 @@
         "completedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "confirmedContacts": {
           "optional": false,
@@ -13920,7 +13920,7 @@
         "currentStep": {
           "optional": false,
           "kind": "text",
-          "type": "3 | 1 | 2 | null"
+          "type": "1 | 2 | 3 | null"
         },
         "grandfathered": {
           "optional": false,
@@ -13952,12 +13952,12 @@
               "organization": {
                 "optional": false,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               },
               "role": {
                 "optional": false,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               }
             }
           }
@@ -14036,7 +14036,7 @@
         "size": {
           "optional": false,
           "kind": "text",
-          "type": "'s' | 'm'"
+          "type": "'m' | 's'"
         },
         "hidden": {
           "optional": true,
@@ -14144,12 +14144,12 @@
         "org": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": false,
           "kind": "text",
-          "type": "HostCohostRole | 'owner'"
+          "type": "'owner' | HostCohostRole"
         },
         "isMe": {
           "optional": false,
@@ -14179,7 +14179,7 @@
         "inviteeLabel": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "expiresAt": {
           "optional": false,
@@ -14204,12 +14204,12 @@
         "action": {
           "optional": false,
           "kind": "text",
-          "type": "'revoked' | 'granted' | 'changed' | 'invited'"
+          "type": "'changed' | 'granted' | 'invited' | 'revoked'"
         },
         "role": {
           "optional": false,
           "kind": "text",
-          "type": "HostCohostRole | 'owner' | null"
+          "type": "'owner' | HostCohostRole | null"
         },
         "reason": {
           "optional": false,
@@ -14274,7 +14274,7 @@
         "target": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "idempotencyKey": {
           "optional": false,
@@ -14354,22 +14354,22 @@
         "eventId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "eventTitle": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "organizerName": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "inviterName": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": false,
@@ -14379,7 +14379,7 @@
         "expiresAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "sample": {
           "optional": true,
@@ -14439,17 +14439,17 @@
         "emoji": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "startsAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "venue": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -14494,7 +14494,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'review_pending' | 'profile_incomplete'"
+          "type": "'profile_incomplete' | 'review_pending'"
         },
         "count": {
           "optional": false,
@@ -14504,7 +14504,7 @@
         "walkInSlots": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         }
       }
     },
@@ -14524,7 +14524,7 @@
         "capacity": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "matchable": {
           "optional": false,
@@ -14539,12 +14539,12 @@
         "arrivalRate": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "doorsOpenAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "pendingReview": {
           "optional": false,
@@ -14554,7 +14554,7 @@
         "recommendationRate": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "recommendationsPerPerson": {
           "optional": false,
@@ -14609,17 +14609,17 @@
         "checkInRate": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "exchangeRate": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "followupRate": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "checkedIn": {
           "optional": false,
@@ -14634,7 +14634,7 @@
         "exchanges": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "asOf": {
           "optional": false,
@@ -14723,17 +14723,17 @@
         "org": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "standing": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "placedByHost": {
           "optional": false,
@@ -14758,7 +14758,7 @@
         "theme": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "members": {
           "optional": false,
@@ -14768,7 +14768,7 @@
         "why": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "absent": {
           "optional": false,
@@ -14868,7 +14868,7 @@
         "generationId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "overridesVersion": {
           "optional": false,
@@ -14898,7 +14898,7 @@
         "toTable": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -14995,17 +14995,17 @@
         "org": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "answer": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "profileScore": {
           "optional": false,
@@ -15095,7 +15095,7 @@
         "org": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -15115,12 +15115,12 @@
         "theme": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "why": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "mates": {
           "optional": false,
@@ -15150,17 +15150,17 @@
         "org": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "reason": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -15190,12 +15190,12 @@
         "org": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "status": {
           "optional": false,
@@ -15210,17 +15210,17 @@
         "submittedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "checkedInAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "receptionNumber": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "attendCount": {
           "optional": false,
@@ -15281,7 +15281,7 @@
         "matching": {
           "optional": false,
           "kind": "text",
-          "type": "{ published: boolean; tables: readonly HostPersonTable[]; recommendations: readonly HostPersonRecommendation[]; } | null"
+          "type": "null | { published: boolean; tables: readonly HostPersonTable[]; recommendations: readonly HostPersonRecommendation[]; }"
         },
         "profileScore": {
           "optional": true,
@@ -15291,17 +15291,17 @@
         "missing": {
           "optional": true,
           "kind": "text",
-          "type": "readonly ('company' | 'purpose' | 'topics' | 'target' | 'offer')[]"
+          "type": "readonly ('company' | 'offer' | 'purpose' | 'target' | 'topics')[]"
         },
         "intro": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "applicationVersion": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "sample": {
           "optional": true,
@@ -15331,17 +15331,17 @@
         "capacity": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "remaining": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "answerLabel": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "rows": {
           "optional": false,
@@ -15356,12 +15356,12 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "applyPath": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "questionCount": {
           "optional": false,
@@ -15411,7 +15411,7 @@
         "receptionNumber": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "notified": {
           "optional": false,
@@ -15454,17 +15454,17 @@
         "kana": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "org": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "status": {
           "optional": false,
@@ -15474,17 +15474,17 @@
         "checkedInAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "table": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "receptionNumber": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "undoable": {
           "optional": false,
@@ -15514,7 +15514,7 @@
         "org": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "at": {
           "optional": false,
@@ -15524,12 +15524,12 @@
         "table": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "receptionNumber": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -15554,7 +15554,7 @@
         "venue": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "staffName": {
           "optional": false,
@@ -15574,7 +15574,7 @@
         "doorsOpenAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "checkedIn": {
           "optional": false,
@@ -15624,7 +15624,7 @@
         "capacity": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "cacheUntil": {
           "optional": false,
@@ -15719,17 +15719,17 @@
         "checkedInAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "receptionNumber": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "table": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "name": {
           "optional": false,
@@ -15843,7 +15843,7 @@
         "basisTitle": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "basisCount": {
           "optional": false,
@@ -15883,12 +15883,12 @@
         "capacity": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "registrationClosesAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "admissionMode": {
           "optional": false,
@@ -15903,7 +15903,7 @@
         "applyPath": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "unpublishedChanges": {
           "optional": false,
@@ -15913,7 +15913,7 @@
         "savedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "suggestion": {
           "optional": false,
@@ -15928,7 +15928,7 @@
         "hostNote": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "revision": {
           "optional": false,
@@ -15963,12 +15963,12 @@
         "capacity": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "registrationClosesAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "admissionMode": {
           "optional": false,
@@ -15998,7 +15998,7 @@
         "hostNote": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -16023,22 +16023,22 @@
         "exchanged": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "drafted": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "followed": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "meetings": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         }
       }
     },
@@ -16058,7 +16058,7 @@
         "exchanges": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         }
       }
     },
@@ -16073,7 +16073,7 @@
         "percent": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         }
       }
     },
@@ -16093,22 +16093,22 @@
         "capacity": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "daysToStart": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "daysSincePublish": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "daysPublishToEvent": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "trend": {
           "optional": false,
@@ -16133,37 +16133,37 @@
         "checkInRate": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "checkedIn": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "exchanges": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "exchangesPerPerson": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "exchangeRate": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "followups": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "followupRate": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "followupWindowDays": {
           "optional": false,
@@ -16183,12 +16183,12 @@
         "tableNote": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "standingQuestion": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "standing": {
           "optional": false,
@@ -16218,27 +16218,27 @@
         "org": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "table": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "standing": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "contactId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -16298,37 +16298,37 @@
         "contributionLabel": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "contributionDelta": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "contributionScore": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "contributionHave": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "contributionTarget": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "contributionGoal": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "contributionDetail": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "contributions": {
           "optional": true,
@@ -16348,12 +16348,12 @@
         "daysSinceExchange": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "logSuggestion": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -16561,17 +16561,17 @@
         "count": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "rate": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "at": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -16591,7 +16591,7 @@
         "emoji": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "status": {
           "optional": false,
@@ -16601,17 +16601,17 @@
         "startsAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "endsAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "venue": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "applied": {
           "optional": false,
@@ -16621,17 +16621,17 @@
         "capacity": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "matched": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "checkedIn": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "note": {
           "optional": false,
@@ -16671,17 +16671,17 @@
         "appliedDeltaVsLastMonth": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "averageCheckInRate": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "followupRate": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "followupEndedCount": {
           "optional": false,
@@ -16711,12 +16711,12 @@
         "count": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "daysLeft": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         }
       }
     },
@@ -16726,7 +16726,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'review_pending' | 'open_check_in' | 'publish_form' | 'generate_matching' | 'publish_matching' | 'send_followup'"
+          "type": "'generate_matching' | 'open_check_in' | 'publish_form' | 'publish_matching' | 'review_pending' | 'send_followup'"
         },
         "done": {
           "optional": false,
@@ -16736,17 +16736,17 @@
         "doneAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "count": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "threshold": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         }
       }
     },
@@ -16886,7 +16886,7 @@
         "startsAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "applied": {
           "optional": false,
@@ -16896,7 +16896,7 @@
         "capacity": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "pendingReview": {
           "optional": false,
@@ -16936,17 +16936,17 @@
         "wechatId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "lineId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "note": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -16956,17 +16956,17 @@
         "wechatId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "lineId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "note": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -16986,7 +16986,7 @@
         "detail": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -17016,17 +17016,17 @@
         "emoji": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "startsAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "endsAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "timezone": {
           "optional": false,
@@ -17036,12 +17036,12 @@
         "venueName": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "venueArea": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "online": {
           "optional": false,
@@ -17056,52 +17056,52 @@
         "feeAmountYen": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "feeUrl": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "capacity": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "description": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "organizerProfileId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "organizerName": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "organizerEmoji": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "organizerSlug": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "publicSlug": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "participationCode": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "admissionMode": {
           "optional": false,
@@ -17111,7 +17111,7 @@
         "registrationClosesAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "followerCount": {
           "optional": false,
@@ -17156,12 +17156,12 @@
         "cancelledAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "archivedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "version": {
           "optional": false,
@@ -17181,7 +17181,7 @@
         "coverUrl": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "sample": {
           "optional": true,
@@ -17196,7 +17196,7 @@
         "coverUrl": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -17211,7 +17211,7 @@
         "emoji": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "startsAt": {
           "optional": false,
@@ -17231,12 +17231,12 @@
         "venueName": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "venueArea": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "online": {
           "optional": true,
@@ -17251,22 +17251,22 @@
         "feeAmountYen": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "feeUrl": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "capacity": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "description": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "organizerProfileId": {
           "optional": false,
@@ -17276,7 +17276,7 @@
         "templateId": {
           "optional": true,
           "kind": "text",
-          "type": "'mixer' | 'study' | 'roundtable' | null"
+          "type": "'mixer' | 'roundtable' | 'study' | null"
         },
         "questions": {
           "optional": true,
@@ -17311,7 +17311,7 @@
         "emoji": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "startsAt": {
           "optional": true,
@@ -17326,12 +17326,12 @@
         "venueName": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "venueArea": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "online": {
           "optional": true,
@@ -17346,22 +17346,22 @@
         "feeAmountYen": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "feeUrl": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "capacity": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "description": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "organizerProfileId": {
           "optional": true,
@@ -17401,22 +17401,22 @@
         "beforeStartsAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "afterStartsAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "beforeVenue": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "afterVenue": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "approvedCount": {
           "optional": false,
@@ -17471,7 +17471,7 @@
         "hostNote": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -17602,7 +17602,7 @@
         "hostNote": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "remainingSends": {
           "optional": false,
@@ -17764,7 +17764,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'event' | 'batch' | 'schedule' | 'conversation' | 'automation' | 'card' | 'task' | 'appointment' | 'source'"
+          "type": "'appointment' | 'automation' | 'batch' | 'card' | 'conversation' | 'event' | 'schedule' | 'source' | 'task'"
         },
         "id": {
           "optional": false,
@@ -17774,12 +17774,12 @@
         "href": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'unavailable' | 'changed' | 'available'"
+          "type": "'available' | 'changed' | 'unavailable'"
         }
       }
     },
@@ -17870,7 +17870,7 @@
         "readAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "dueAt": {
           "optional": true,
@@ -17984,7 +17984,7 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "asOf": {
           "optional": false,
@@ -19264,7 +19264,7 @@
         "status": {
           "optional": true,
           "kind": "text",
-          "type": "'expired' | 'active' | 'full'"
+          "type": "'active' | 'expired' | 'full'"
         },
         "inviterAlreadyConnected": {
           "optional": true,
@@ -19309,7 +19309,7 @@
         "outcome": {
           "optional": false,
           "kind": "text",
-          "type": "'connected' | 'merged' | 'already_connected'"
+          "type": "'already_connected' | 'connected' | 'merged'"
         },
         "contactId": {
           "optional": false,
@@ -19647,7 +19647,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'event' | 'other' | 'intro'"
+          "type": "'event' | 'intro' | 'other'"
         },
         "eventId": {
           "optional": true,
@@ -19758,7 +19758,7 @@
         "outcome": {
           "optional": false,
           "kind": "text",
-          "type": "'created' | 'merged' | 'duplicate_review'"
+          "type": "'created' | 'duplicate_review' | 'merged'"
         },
         "contactId": {
           "optional": true,
@@ -19878,7 +19878,7 @@
         "dimension": {
           "optional": false,
           "kind": "text",
-          "type": "'industry' | 'met' | 'seniority' | 'region'"
+          "type": "'industry' | 'met' | 'region' | 'seniority'"
         },
         "total": {
           "optional": false,
@@ -20132,7 +20132,7 @@
         "primaryIndustryId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "targetCount": {
           "optional": false,
@@ -20271,7 +20271,7 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -20331,7 +20331,7 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "asOf": {
           "optional": false,
@@ -20366,7 +20366,7 @@
         "entityType": {
           "optional": true,
           "kind": "text",
-          "type": "'event' | 'contact'"
+          "type": "'contact' | 'event'"
         },
         "eventId": {
           "optional": true,
@@ -20496,12 +20496,12 @@
         "channel": {
           "optional": false,
           "kind": "text",
-          "type": "'other' | 'phone' | 'email' | 'meeting' | 'message'"
+          "type": "'email' | 'meeting' | 'message' | 'other' | 'phone'"
         },
         "direction": {
           "optional": false,
           "kind": "text",
-          "type": "'incoming' | 'outgoing' | 'mutual'"
+          "type": "'incoming' | 'mutual' | 'outgoing'"
         },
         "occurredOn": {
           "optional": true,
@@ -20602,7 +20602,7 @@
         "lockScreenContent": {
           "optional": false,
           "kind": "text",
-          "type": "'private' | 'full'"
+          "type": "'full' | 'private'"
         },
         "quietHoursEnabled": {
           "optional": false,
@@ -20632,7 +20632,7 @@
         "dailyCap": {
           "optional": true,
           "kind": "text",
-          "type": "3 | 1 | 2"
+          "type": "1 | 2 | 3"
         },
         "secretaryMail": {
           "optional": true,
@@ -20687,7 +20687,7 @@
         "lockScreenContent": {
           "optional": true,
           "kind": "text",
-          "type": "'private' | 'full'"
+          "type": "'full' | 'private'"
         },
         "quietHoursEnabled": {
           "optional": true,
@@ -20723,7 +20723,7 @@
         "dailyCap": {
           "optional": true,
           "kind": "text",
-          "type": "3 | 1 | 2"
+          "type": "1 | 2 | 3"
         },
         "secretaryMail": {
           "optional": true,
@@ -20803,7 +20803,7 @@
         "language": {
           "optional": false,
           "kind": "text",
-          "type": "'zh' | 'en' | 'ja'"
+          "type": "'en' | 'ja' | 'zh'"
         },
         "revision": {
           "optional": false,
@@ -20843,12 +20843,12 @@
         "lastRoundAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "lastError": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "counts": {
           "optional": false,
@@ -20905,7 +20905,7 @@
         "language": {
           "optional": true,
           "kind": "text",
-          "type": "'zh' | 'en' | 'ja'"
+          "type": "'en' | 'ja' | 'zh'"
         }
       }
     },
@@ -21213,7 +21213,7 @@
         "baseRevision": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "patch": {
           "optional": false,
@@ -21481,7 +21481,7 @@
         "state": {
           "optional": false,
           "kind": "text",
-          "type": "'failed' | 'created' | 'suggested' | 'needs_date_confirmation'"
+          "type": "'created' | 'failed' | 'needs_date_confirmation' | 'suggested'"
         },
         "title": {
           "optional": false,
@@ -21556,7 +21556,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'event' | 'contact' | 'note' | 'schedule' | 'task'"
+          "type": "'contact' | 'event' | 'note' | 'schedule' | 'task'"
         },
         "id": {
           "optional": false,
@@ -21642,7 +21642,7 @@
         "followedAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -21674,12 +21674,12 @@
         "emoji": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "bio": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "visibility": {
           "optional": false,
@@ -21729,12 +21729,12 @@
         "emoji": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "bio": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "visibility": {
           "optional": true,
@@ -21744,7 +21744,7 @@
         "slug": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -21784,7 +21784,7 @@
         "emoji": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "startsAt": {
           "optional": false,
@@ -21794,22 +21794,22 @@
         "venue": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "feeKind": {
           "optional": false,
           "kind": "text",
-          "type": "'free' | 'amount' | 'pay_at_door' | 'external_link'"
+          "type": "'amount' | 'external_link' | 'free' | 'pay_at_door'"
         },
         "feeAmountYen": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "remainingSeats": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "registrationOpen": {
           "optional": false,
@@ -21839,7 +21839,7 @@
         "emoji": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "startsAt": {
           "optional": false,
@@ -22059,7 +22059,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'record' | 'premise' | 'landscape' | 'template'"
+          "type": "'landscape' | 'premise' | 'record' | 'template'"
         },
         "ref": {
           "optional": false,
@@ -22094,7 +22094,7 @@
         "why": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "personTypeKeys": {
           "optional": false,
@@ -22104,7 +22104,7 @@
         "completedAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -22194,12 +22194,12 @@
         "persona": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "opener": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "introRoutes": {
           "optional": false,
@@ -22214,7 +22214,7 @@
         "stepKey": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -22309,7 +22309,7 @@
         "schemaVersion": {
           "optional": true,
           "kind": "text",
-          "type": "3 | 2"
+          "type": "2 | 3"
         },
         "outcome": {
           "optional": true,
@@ -22459,27 +22459,27 @@
         "kind": {
           "optional": true,
           "kind": "text",
-          "type": "'event' | 'candidate'"
+          "type": "'candidate' | 'event'"
         },
         "basis": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "actionLabel": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "progressLabel": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "eventId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -22554,7 +22554,7 @@
         "lastOpenedAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "sample": {
           "optional": true,
@@ -22676,7 +22676,7 @@
         "purposeText": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "startsOn": {
           "optional": false,
@@ -22706,7 +22706,7 @@
         "achievedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "sample": {
           "optional": true,
@@ -22767,12 +22767,12 @@
         "goalBackground": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "goalNote": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "recommendedEvents": {
           "optional": true,
@@ -22812,7 +22812,7 @@
         "basis": {
           "optional": false,
           "kind": "text",
-          "type": "'talked' | 'self_report'"
+          "type": "'self_report' | 'talked'"
         },
         "idempotencyKey": {
           "optional": false,
@@ -22827,7 +22827,7 @@
         "awardLogId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "points": {
           "optional": false,
@@ -22842,7 +22842,7 @@
         "reason": {
           "optional": true,
           "kind": "text",
-          "type": "'skipped' | 'anonymous_over_target' | 'already_counted'"
+          "type": "'already_counted' | 'anonymous_over_target' | 'skipped'"
         },
         "score": {
           "optional": false,
@@ -22902,7 +22902,7 @@
         "completedAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -22970,7 +22970,7 @@
         "retryOn": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -23016,7 +23016,7 @@
         "headline": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "source": {
           "optional": false,
@@ -23031,7 +23031,7 @@
         "contactId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "capabilities": {
           "optional": false,
@@ -23051,7 +23051,7 @@
         "basis": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -23066,7 +23066,7 @@
         "headline": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "stance": {
           "optional": false,
@@ -23121,17 +23121,17 @@
         "suggestedLevel": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "reason": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "selectedLevel": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         }
       }
     },
@@ -23146,7 +23146,7 @@
         "confirmedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       },
       "typeParams": [
@@ -23159,7 +23159,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'goal' | 'profile' | 'network' | 'capabilities'"
+          "type": "'capabilities' | 'goal' | 'network' | 'profile'"
         },
         "detail": {
           "optional": false,
@@ -23184,7 +23184,7 @@
         "guess": {
           "optional": false,
           "kind": "text",
-          "type": "{ values: readonly string[]; text: string | null; } | null"
+          "type": "null | { values: readonly string[]; text: null | string; }"
         }
       }
     },
@@ -23204,7 +23204,7 @@
         "text": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "guessed": {
           "optional": false,
@@ -23290,17 +23290,17 @@
         "questions": {
           "optional": false,
           "kind": "text",
-          "type": "readonly PlanIntakeQuestion[] | null"
+          "type": "null | readonly PlanIntakeQuestion[]"
         },
         "answers": {
           "optional": false,
           "kind": "text",
-          "type": "readonly PlanIntakeAnswer[] | null"
+          "type": "null | readonly PlanIntakeAnswer[]"
         },
         "premise": {
           "optional": false,
           "kind": "text",
-          "type": "readonly PlanPremiseRow[] | null"
+          "type": "null | readonly PlanPremiseRow[]"
         },
         "premiseVersion": {
           "optional": false,
@@ -23310,12 +23310,12 @@
         "draftId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "planId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "aiSteps": {
           "optional": false,
@@ -23436,17 +23436,17 @@
         "before": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "after": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "reason": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "id": {
           "optional": true,
@@ -23486,7 +23486,7 @@
         "noChangeReason": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "at": {
           "optional": false,
@@ -23496,7 +23496,7 @@
         "userText": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -23556,22 +23556,22 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'review' | 'initial'"
+          "type": "'initial' | 'review'"
         },
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'open' | 'confirmed' | 'discarded'"
+          "type": "'confirmed' | 'discarded' | 'open'"
         },
         "intakeId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "planId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "goal": {
           "optional": false,
@@ -23586,7 +23586,7 @@
         "purposeText": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "premise": {
           "optional": false,
@@ -23691,7 +23691,7 @@
         "archivedV1PlanId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "replayed": {
           "optional": false,
@@ -23721,7 +23721,7 @@
         "source": {
           "optional": false,
           "kind": "text",
-          "type": "'rule' | 'ai'"
+          "type": "'ai' | 'rule'"
         }
       }
     },
@@ -23756,7 +23756,7 @@
         "block": {
           "optional": false,
           "kind": "text",
-          "type": "'purpose' | 'team' | 'me'"
+          "type": "'me' | 'purpose' | 'team'"
         },
         "me": {
           "optional": true,
@@ -23858,12 +23858,12 @@
         "organization": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "cofounder": {
           "optional": false,
@@ -23960,7 +23960,7 @@
               "text": {
                 "optional": false,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               }
             }
           }
@@ -24025,7 +24025,7 @@
               "key": {
                 "optional": false,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               },
               "title": {
                 "optional": false,
@@ -24055,7 +24055,7 @@
               "key": {
                 "optional": false,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               },
               "slot": {
                 "optional": true,
@@ -24185,22 +24185,22 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'review' | 'initial'"
+          "type": "'initial' | 'review'"
         },
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'open' | 'confirmed' | 'discarded'"
+          "type": "'confirmed' | 'discarded' | 'open'"
         },
         "intakeId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "planId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "goal": {
           "optional": false,
@@ -24215,7 +24215,7 @@
         "purposeText": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "premise": {
           "optional": false,
@@ -24405,7 +24405,7 @@
         "itemId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "typeKey": {
           "optional": false,
@@ -24440,12 +24440,12 @@
         "contactName": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "eventTitle": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "at": {
           "optional": false,
@@ -24483,7 +24483,7 @@
         "itemId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "title": {
           "optional": false,
@@ -24493,12 +24493,12 @@
         "detail": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "contactId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "answered": {
           "optional": true,
@@ -24523,12 +24523,12 @@
         "organization": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "createdAt": {
           "optional": false,
@@ -24608,12 +24608,12 @@
         "company": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "role": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "recommendScore": {
           "optional": false,
@@ -24623,12 +24623,12 @@
         "reason": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "opener": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "isOrbitUser": {
           "optional": false,
@@ -24638,7 +24638,7 @@
         "lastContactAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "basis": {
           "optional": false,
@@ -24658,12 +24658,12 @@
         "contactId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "name": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "anonymous": {
           "optional": false,
@@ -24733,17 +24733,17 @@
         "venue": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "expectedCount": {
           "optional": false,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "fee": {
           "optional": true,
           "kind": "text",
-          "type": "number | null"
+          "type": "null | number"
         },
         "score": {
           "optional": false,
@@ -24758,12 +24758,12 @@
         "fitLabel": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "assessmentHref": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "display": {
           "optional": true,
@@ -24788,7 +24788,7 @@
         "verdict": {
           "optional": false,
           "kind": "text",
-          "type": "'skip' | 'recommend' | 'conditional'"
+          "type": "'conditional' | 'recommend' | 'skip'"
         },
         "scoreBreakdown": {
           "optional": false,
@@ -24818,7 +24818,7 @@
         "dueDate": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -24898,7 +24898,7 @@
         "skippedAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "stepKeys": {
           "optional": false,
@@ -24928,12 +24928,12 @@
         "persona": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "opener": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "next": {
           "optional": false,
@@ -25076,7 +25076,7 @@
               "company": {
                 "optional": false,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               }
             }
           }
@@ -25089,7 +25089,7 @@
         "createdContactId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -25124,12 +25124,12 @@
         "requestId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "draft": {
           "optional": true,
           "kind": "text",
-          "type": "{ subject: string; body: string; } | null"
+          "type": "null | { subject: string; body: string; }"
         }
       }
     },
@@ -25239,7 +25239,7 @@
               "reason": {
                 "optional": true,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               }
             }
           }
@@ -25287,12 +25287,12 @@
         "suggested": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "reason": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -25353,7 +25353,7 @@
         "lastConfirmedAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -25393,7 +25393,7 @@
         "text": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "idempotencyKey": {
           "optional": false,
@@ -25513,7 +25513,7 @@
         "bestMove": {
           "optional": false,
           "kind": "text",
-          "type": "{ text: string; basis: readonly PlanBasisRef[]; } | null"
+          "type": "null | { text: string; basis: readonly PlanBasisRef[]; }"
         },
         "skippedAreas": {
           "optional": false,
@@ -25528,7 +25528,7 @@
         "startsOn": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -25553,7 +25553,7 @@
         "subtitle": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -25568,7 +25568,7 @@
         "source": {
           "optional": false,
           "kind": "text",
-          "type": "'none' | 'ai'"
+          "type": "'ai' | 'none'"
         }
       }
     },
@@ -25588,17 +25588,17 @@
         "goalBackground": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "goalNote": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "mode": {
           "optional": false,
           "kind": "text",
-          "type": "'save_only' | 'save_and_rebuild'"
+          "type": "'save_and_rebuild' | 'save_only'"
         },
         "expectedRevision": {
           "optional": false,
@@ -25628,7 +25628,7 @@
         "reviewDraftId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -25658,7 +25658,7 @@
         "archivedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "needs": {
           "optional": false,
@@ -25703,7 +25703,7 @@
         "title": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -25723,7 +25723,7 @@
         "analysisSummary": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "items": {
           "optional": false,
@@ -25735,7 +25735,7 @@
               "kind": {
                 "optional": false,
                 "kind": "text",
-                "type": "'event' | 'action' | 'network_need' | 'info'"
+                "type": "'action' | 'event' | 'info' | 'network_need'"
               },
               "title": {
                 "optional": false,
@@ -25750,27 +25750,27 @@
               "phase": {
                 "optional": false,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               },
               "phaseNumber": {
                 "optional": true,
                 "kind": "text",
-                "type": "number | null"
+                "type": "null | number"
               },
               "detail": {
                 "optional": true,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               },
               "contactName": {
                 "optional": true,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               },
               "organization": {
                 "optional": true,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               }
             }
           }
@@ -25798,7 +25798,7 @@
         "archivedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "needs": {
           "optional": false,
@@ -25966,7 +25966,7 @@
         "typeKey": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -26100,7 +26100,7 @@
         "schemaVersion": {
           "optional": true,
           "kind": "text",
-          "type": "3 | 2"
+          "type": "2 | 3"
         },
         "outcome": {
           "optional": true,
@@ -26194,7 +26194,7 @@
         "key": {
           "optional": false,
           "kind": "text",
-          "type": "'met' | 'who' | 'last_contact' | 'common' | 'when_where' | 'about' | 'plan_fit'"
+          "type": "'about' | 'common' | 'last_contact' | 'met' | 'plan_fit' | 'when_where' | 'who'"
         },
         "value": {
           "optional": false,
@@ -26224,12 +26224,12 @@
         "date": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "memoId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -26292,7 +26292,7 @@
         "staleSince": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "fallback": {
           "optional": false,
@@ -26312,17 +26312,17 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'event' | 'contact'"
+          "type": "'contact' | 'event'"
         },
         "contactId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "eventId": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "title": {
           "optional": false,
@@ -26342,7 +26342,7 @@
         "typeKey": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "done": {
           "optional": false,
@@ -26372,12 +26372,12 @@
         "state": {
           "optional": false,
           "kind": "text",
-          "type": "'ready' | 'failed' | 'pending'"
+          "type": "'failed' | 'pending' | 'ready'"
         },
         "lead": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "actions": {
           "optional": false,
@@ -26409,7 +26409,7 @@
               "contactId": {
                 "optional": false,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               },
               "name": {
                 "optional": false,
@@ -26419,7 +26419,7 @@
               "note": {
                 "optional": false,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               }
             }
           }
@@ -26427,7 +26427,7 @@
         "meetAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -26462,12 +26462,12 @@
         "state": {
           "optional": false,
           "kind": "text",
-          "type": "'ready' | 'failed' | 'pending'"
+          "type": "'failed' | 'pending' | 'ready'"
         },
         "lead": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "actions": {
           "optional": false,
@@ -26532,7 +26532,7 @@
         "draft": {
           "optional": false,
           "kind": "text",
-          "type": "{ displayName: string; organization: string; role: string; email: string; phone: string; } | null"
+          "type": "null | { displayName: string; organization: string; role: string; email: string; phone: string; }"
         },
         "ocr": {
           "optional": false,
@@ -26560,12 +26560,12 @@
                 "regionCountryCode": {
                   "optional": true,
                   "kind": "text",
-                  "type": "string | null"
+                  "type": "null | string"
                 },
                 "regionCity": {
                   "optional": true,
                   "kind": "text",
-                  "type": "string | null"
+                  "type": "null | string"
                 },
                 "contactPoints": {
                   "optional": true,
@@ -26590,7 +26590,7 @@
                 "website": {
                   "optional": true,
                   "kind": "text",
-                  "type": "string | null"
+                  "type": "null | string"
                 }
               }
             }
@@ -26896,17 +26896,17 @@
         "currentScreen": {
           "optional": false,
           "kind": "text",
-          "type": "3 | 1 | 2 | 4 | 5 | null"
+          "type": "1 | 2 | 3 | 4 | 5 | null"
         },
         "lastConfirmedScreen": {
           "optional": false,
           "kind": "text",
-          "type": "0 | 3 | 1 | 2 | 4 | 5"
+          "type": "0 | 1 | 2 | 3 | 4 | 5"
         },
         "finishedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "deferred": {
           "optional": false,
@@ -26945,7 +26945,7 @@
         "expectedUpdatedAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "mutationId": {
           "optional": true,
@@ -27175,7 +27175,7 @@
         "birthDate": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "displayName": {
           "optional": false,
@@ -27486,7 +27486,7 @@
         "lastSavedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "dirtyFields": {
           "optional": false,
@@ -27563,7 +27563,7 @@
         "activeAppointmentId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "qualificationVersion": {
           "optional": true,
@@ -27663,7 +27663,7 @@
         "activeAppointmentId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "qualificationVersion": {
           "optional": true,
@@ -27713,7 +27713,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'expired' | 'pending' | 'accepted' | 'revoked'"
+          "type": "'accepted' | 'expired' | 'pending' | 'revoked'"
         },
         "canAccept": {
           "optional": false,
@@ -27763,7 +27763,7 @@
         "appointmentId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null | undefined"
+          "type": "null | string | undefined"
         }
       }
     },
@@ -27839,7 +27839,7 @@
         "nextCursor": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "unreadTotal": {
           "optional": true,
@@ -27955,7 +27955,7 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "hasMore": {
           "optional": false,
@@ -28037,12 +28037,12 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "newestCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "hasMore": {
           "optional": false,
@@ -28052,7 +28052,7 @@
         "direction": {
           "optional": false,
           "kind": "text",
-          "type": "'older' | 'newer'"
+          "type": "'newer' | 'older'"
         },
         "asOf": {
           "optional": false,
@@ -28082,7 +28082,7 @@
         "retireDraftThrough": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "proposal": {
           "optional": true,
@@ -28111,7 +28111,7 @@
             "medium": {
               "optional": false,
               "kind": "text",
-              "type": "{ kind: 'in_person'; location: string; } | { kind: 'video'; provider: 'other' | 'google_meet'; joinUrl: string | null; } | { kind: 'phone'; phoneHint: string | null; }"
+              "type": "{ kind: 'in_person'; location: string; } | { kind: 'phone'; phoneHint: null | string; } | { kind: 'video'; provider: 'google_meet' | 'other'; joinUrl: null | string; }"
             },
             "note": {
               "optional": false,
@@ -28188,7 +28188,7 @@
         "updatedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -28231,7 +28231,7 @@
             "activeGoal": {
               "optional": false,
               "kind": "text",
-              "type": "string | null"
+              "type": "null | string"
             },
             "version": {
               "optional": false,
@@ -28285,7 +28285,7 @@
               "status": {
                 "optional": false,
                 "kind": "text",
-                "type": "'completed' | 'open' | 'dismissed' | 'scheduled'"
+                "type": "'completed' | 'dismissed' | 'open' | 'scheduled'"
               },
               "purpose": {
                 "optional": false,
@@ -28382,12 +28382,12 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'completed' | 'open' | 'dismissed' | 'scheduled'"
+          "type": "'completed' | 'dismissed' | 'open' | 'scheduled'"
         },
         "dueAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -28444,12 +28444,12 @@
               "status": {
                 "optional": false,
                 "kind": "text",
-                "type": "'completed' | 'open' | 'dismissed' | 'scheduled'"
+                "type": "'completed' | 'dismissed' | 'open' | 'scheduled'"
               },
               "dueAt": {
                 "optional": false,
                 "kind": "text",
-                "type": "string | null"
+                "type": "null | string"
               }
             }
           }
@@ -28462,7 +28462,7 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "hasMore": {
           "optional": false,
@@ -28582,7 +28582,7 @@
         "lastSignalAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "signals": {
           "optional": false,
@@ -28678,7 +28678,7 @@
         "earliestCaptureAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "contactCount": {
           "optional": false,
@@ -28876,17 +28876,17 @@
         "authorLabel": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "occurredAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "eventId": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "kind": {
           "optional": true,
@@ -28959,7 +28959,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'failed' | 'cancelled' | 'delivered' | 'scheduled'"
+          "type": "'cancelled' | 'delivered' | 'failed' | 'scheduled'"
         },
         "channels": {
           "optional": false,
@@ -28984,7 +28984,7 @@
         "createdBy": {
           "optional": false,
           "kind": "text",
-          "type": "'user' | 'agent_confirmed'"
+          "type": "'agent_confirmed' | 'user'"
         },
         "deliveredAt": {
           "optional": true,
@@ -29044,7 +29044,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'active' | 'revoked' | 'invalid'"
+          "type": "'active' | 'invalid' | 'revoked'"
         },
         "lastVerifiedAt": {
           "optional": false,
@@ -29159,7 +29159,7 @@
         "timeZone": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -29169,7 +29169,7 @@
         "updatedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "weekdays": {
           "optional": false,
@@ -29214,7 +29214,7 @@
         "timeZone": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -29264,7 +29264,7 @@
         "timeZone": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -29517,7 +29517,7 @@
         "deletedAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "payload": {
           "optional": false,
@@ -29651,7 +29651,7 @@
         "locationPreview": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "status": {
           "optional": false,
@@ -29661,7 +29661,7 @@
         "category": {
           "optional": false,
           "kind": "text",
-          "type": "'event' | 'other' | 'meeting' | 'relationship' | 'work' | 'personal'"
+          "type": "'event' | 'meeting' | 'other' | 'personal' | 'relationship' | 'work'"
         },
         "priority": {
           "optional": false,
@@ -29671,12 +29671,12 @@
         "plannedDate": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "dueAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "updatedAt": {
           "optional": false,
@@ -29686,7 +29686,7 @@
         "completedAt": {
           "optional": true,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "deferralCount": {
           "optional": true,
@@ -29696,7 +29696,7 @@
         "relatedContact": {
           "optional": false,
           "kind": "text",
-          "type": "{ id: string; namePreview: string; organizationPreview: string; } | null"
+          "type": "null | { id: string; namePreview: string; organizationPreview: string; }"
         },
         "relationship": {
           "optional": true,
@@ -29721,7 +29721,7 @@
         "scope": {
           "optional": false,
           "kind": "text",
-          "type": "'all' | 'relationship' | 'personal'"
+          "type": "'all' | 'personal' | 'relationship'"
         },
         "query": {
           "optional": false,
@@ -29778,7 +29778,7 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "asOf": {
           "optional": false,
@@ -29808,7 +29808,7 @@
         "category": {
           "optional": false,
           "kind": "text",
-          "type": "'event' | 'other' | 'meeting' | 'relationship' | 'work' | 'personal'"
+          "type": "'event' | 'meeting' | 'other' | 'personal' | 'relationship' | 'work'"
         },
         "updatedAt": {
           "optional": false,
@@ -29843,7 +29843,7 @@
         "nextCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "hasMore": {
           "optional": false,
@@ -29937,7 +29937,7 @@
         "source": {
           "optional": false,
           "kind": "text",
-          "type": "'manual' | 'event' | 'contact' | 'inbox' | 'ai_confirmed'"
+          "type": "'ai_confirmed' | 'contact' | 'event' | 'inbox' | 'manual'"
         },
         "relatedContactId": {
           "optional": true,
@@ -30012,7 +30012,7 @@
         "completionSource": {
           "optional": true,
           "kind": "text",
-          "type": "'user' | 'agent_confirmed' | 'notification_action'"
+          "type": "'agent_confirmed' | 'notification_action' | 'user'"
         },
         "createdAt": {
           "optional": false,
@@ -30082,7 +30082,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'expired' | 'pending' | 'accepted' | 'dismissed' | 'snoozed'"
+          "type": "'accepted' | 'dismissed' | 'expired' | 'pending' | 'snoozed'"
         },
         "suggestedPlannedDate": {
           "optional": true,
@@ -30157,7 +30157,7 @@
         "state": {
           "optional": false,
           "kind": "text",
-          "type": "'cancelled' | 'upcoming' | 'ended' | 'ongoing'"
+          "type": "'cancelled' | 'ended' | 'ongoing' | 'upcoming'"
         },
         "title": {
           "optional": false,
@@ -30196,7 +30196,7 @@
             "frequency": {
               "optional": false,
               "kind": "text",
-              "type": "'daily' | 'weekly' | 'monthly'"
+              "type": "'daily' | 'monthly' | 'weekly'"
             },
             "until": {
               "optional": true,
@@ -30208,7 +30208,7 @@
         "reminderMinutes": {
           "optional": true,
           "kind": "text",
-          "type": "0 | 5 | 30 | 60 | 15 | 1440"
+          "type": "0 | 1440 | 15 | 30 | 5 | 60"
         },
         "seriesId": {
           "optional": true,
@@ -30233,7 +30233,7 @@
         "meetingMethod": {
           "optional": true,
           "kind": "text",
-          "type": "'phone' | 'in_person' | 'video' | 'unspecified'"
+          "type": "'in_person' | 'phone' | 'unspecified' | 'video'"
         },
         "meetingUrl": {
           "optional": true,
@@ -30308,7 +30308,7 @@
         "state": {
           "optional": false,
           "kind": "text",
-          "type": "'cancelled' | 'upcoming' | 'ended' | 'ongoing'"
+          "type": "'cancelled' | 'ended' | 'ongoing' | 'upcoming'"
         },
         "title": {
           "optional": false,
@@ -30452,12 +30452,12 @@
         "plannedDate": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         },
         "dueAt": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -30487,7 +30487,7 @@
         "state": {
           "optional": false,
           "kind": "text",
-          "type": "'cancelled' | 'upcoming' | 'ended' | 'ongoing'"
+          "type": "'cancelled' | 'ended' | 'ongoing' | 'upcoming'"
         },
         "startsAt": {
           "optional": false,
@@ -30497,7 +30497,7 @@
         "locationPreview": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -30790,7 +30790,7 @@
         "kind": {
           "optional": false,
           "kind": "text",
-          "type": "'task' | 'lifecycle'"
+          "type": "'lifecycle' | 'task'"
         },
         "taskId": {
           "optional": false,
@@ -31015,52 +31015,52 @@
             "agent_action": {
               "optional": true,
               "kind": "text",
-              "type": "'ok' | 'unavailable' | 'not_implemented' | undefined"
+              "type": "'not_implemented' | 'ok' | 'unavailable' | undefined"
             },
             "task": {
               "optional": true,
               "kind": "text",
-              "type": "'ok' | 'unavailable' | 'not_implemented' | undefined"
+              "type": "'not_implemented' | 'ok' | 'unavailable' | undefined"
             },
             "task_suggestion": {
               "optional": true,
               "kind": "text",
-              "type": "'ok' | 'unavailable' | 'not_implemented' | undefined"
+              "type": "'not_implemented' | 'ok' | 'unavailable' | undefined"
             },
             "plan_pending": {
               "optional": true,
               "kind": "text",
-              "type": "'ok' | 'unavailable' | 'not_implemented' | undefined"
+              "type": "'not_implemented' | 'ok' | 'unavailable' | undefined"
             },
             "entity_draft": {
               "optional": true,
               "kind": "text",
-              "type": "'ok' | 'unavailable' | 'not_implemented' | undefined"
+              "type": "'not_implemented' | 'ok' | 'unavailable' | undefined"
             },
             "contact_draft": {
               "optional": true,
               "kind": "text",
-              "type": "'ok' | 'unavailable' | 'not_implemented' | undefined"
+              "type": "'not_implemented' | 'ok' | 'unavailable' | undefined"
             },
             "completion_question": {
               "optional": true,
               "kind": "text",
-              "type": "'ok' | 'unavailable' | 'not_implemented' | undefined"
+              "type": "'not_implemented' | 'ok' | 'unavailable' | undefined"
             },
             "agent_signal": {
               "optional": true,
               "kind": "text",
-              "type": "'ok' | 'unavailable' | 'not_implemented' | undefined"
+              "type": "'not_implemented' | 'ok' | 'unavailable' | undefined"
             },
             "plan_today_chance": {
               "optional": true,
               "kind": "text",
-              "type": "'ok' | 'unavailable' | 'not_implemented' | undefined"
+              "type": "'not_implemented' | 'ok' | 'unavailable' | undefined"
             },
             "relationship_task": {
               "optional": true,
               "kind": "text",
-              "type": "'ok' | 'unavailable' | 'not_implemented' | undefined"
+              "type": "'not_implemented' | 'ok' | 'unavailable' | undefined"
             }
           }
         }
@@ -31447,7 +31447,7 @@
         "membershipCursor": {
           "optional": false,
           "kind": "text",
-          "type": "string | null"
+          "type": "null | string"
         }
       }
     },
@@ -31507,7 +31507,7 @@
         "status": {
           "optional": false,
           "kind": "text",
-          "type": "'partial' | 'verified' | 'not-downloaded' | 'failure'"
+          "type": "'failure' | 'not-downloaded' | 'partial' | 'verified'"
         }
       }
     }

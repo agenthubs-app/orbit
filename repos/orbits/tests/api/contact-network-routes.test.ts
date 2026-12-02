@@ -76,11 +76,18 @@ test("R11a: links come from the merged plan needs — first need names the perso
   const snapshot = { items: [need("VC パートナー", [{ contactId: "c2", state: "linked" }, { contactId: "c1", state: "linked" }]), { kind: "task", title: "x", contactLinks: [] }, need("CFO 経験者", [{ contactId: "c1", state: "established" }])] } as never;
   assert.deepEqual(goalRelatedLinks(snapshot), [{ contactId: "c2", label: "VC パートナー", talked: false }, { contactId: "c1", label: "VC パートナー", talked: true }]);
   const many = Array.from({ length: 503 }, (_, n) => ({ contactId: `c${String(n).padStart(4, "0")}`, state: "linked" as const }));
-  const result = await readContactGoalRelated("a", () => new Date("2026-10-18T00:00:00.000Z"), { readV1: async () => ({ items: [need("T", many)] } as never), readV2: async () => null });
+  // ALG-C only uses active plans; an absent/inactive plan intentionally falls back to profile goals.
+  const result = await readContactGoalRelated("a", () => new Date("2026-10-18T00:00:00.000Z"), {
+    readV1: async () => ({ plan: { status: "active" }, items: [need("T", many)] } as never),
+    readV2: async () => null,
+    readProfile: async () => { throw new Error("an active plan must not fall back to profile goals"); },
+  });
+  assert.equal(result.basis, "plan");
   assert.equal(result.ids.length, 500);
   assert.equal(result.truncated, true);
   assert.equal(result.links?.length, 500);
   assert.ok(contactGoalRelatedIdsSchema.safeParse(result).success);
   const none = await readContactGoalRelated("a", undefined, { readV1: async () => null, readV2: async () => null });
   assert.deepEqual([none.ids, none.truncated], [[], false]);
+  assert.equal(none.basis, "none");
 });
