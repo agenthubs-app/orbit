@@ -371,6 +371,9 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
           const ref = typeof option?.ref === "string" && option.ref ? option.ref : undefined;
           return typeof option?.label === "string" && option.label.trim() ? [{ label: option.label.trim(), ...(ref ? { ref } : {}), ...(!ref && id ? { id } : {}) } as { label: string; ref?: string; id?: string }] : [];
         });
+        // The same record on several options is not a choice between records (e.g. which date of one to-do to move): those options are plain choices.
+        const repeated = new Set(options.flatMap((option, index) => (option.ref && options.findIndex((other) => other.ref === option.ref) !== index ? [option.ref] : [])));
+        for (const option of options) if (option.ref && repeated.has(option.ref)) delete option.ref;
         const unknown = options.filter((option) => option.ref && !turn.views.has(option.ref));
         if (typeof args.question !== "string" || !args.question.trim() || unknown.length) {
           messages.push({ content: JSON.stringify({ error: unknown.length ? `options may only point at records returned by a function this turn; not: ${unknown.map((item) => item.ref).join(", ")}` : "question is required" }), role: "tool", tool_call_id: call.id });

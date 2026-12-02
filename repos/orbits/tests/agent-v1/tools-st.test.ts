@@ -146,3 +146,16 @@ test("list_memories: applies_to all lists every active entry, a task lists that 
   assert.equal(((await listMemories(turn, {})) as { total: number }).total, 3);
   assert.equal(((await listMemories(turn, { applies_to: "event.recommend" })) as { total: number }).total, 2);
 });
+
+test("ask_user: options that all point at the same record are plain choices (and take a held item's keys)", async () => {
+  const both = todo(A, "task:t51", "交报告", { dueAt: "2026-11-27T09:00:00.000Z", plannedDate: "2026-11-19" });
+  const stub = toolStub([
+    [{ args: { ops: [{ action: "update", due: "2026-11-21", ref: "todo:task:t51" }] }, name: "propose_todo" }],
+    [{ args: { options: [{ label: "the planned day", ref: "todo:task:t51" }, { label: "the deadline", ref: "todo:task:t51" }], question: "Which date?" }, name: "ask_user" }],
+  ]);
+  const world = smallWorld();
+  world.records.push(both);
+  const kit = graphKit(stub.fetchImplementation, { now: "2026-11-15T01:00:00.000Z", records: recordAccessOf(world) });
+  const result = await runToolsTurn(kit.deps, { actorId: A, cardPrepared: false, locale: "en", message: "move the report to-do to Saturday", references: [], requestId: "agreq_same_ref", sessionId: "session:a" } as never);
+  assert.deepEqual(result.clarifications[0].options.map((option) => [option.optionId, option.ref ?? null]), [["plannedDate", null], ["dueAt", null]]);
+});
