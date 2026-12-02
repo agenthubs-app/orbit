@@ -11,7 +11,7 @@
 <script src="../../kit/ns.js?v=21"></script>
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
-<link rel="stylesheet" href="../../kit/ns-mobile.css?v=91">
+<link rel="stylesheet" href="../../kit/ns-mobile.css?v=92">
 <link rel="stylesheet" href="../../kit/ns-mobile-ext-mwg.css?v=6">
 <style>
   .doc { min-width: 980px; }
@@ -192,12 +192,14 @@ const threadPage = (o = {}) => SB + V(`<div class="mw-nav"><span class="bk">${I(
 const detailPage = (inner, btns) => SB + V(NAV('受信箱') + inner, 'pf') + BAR(btns);
 
 /* ======================= ホーム / 人脈（背景页） ======================= */
-const TODO = [['山本 彩さんに資料を再送', '約束', 'todo', 'DD 資料の最新版を送ると伝えた', '11/20', 1], ['伊藤 直子さんにお礼を送る', 'お礼', 'plain', '3 日前の面談 · 下書きあり', '今日', 0], ['高橋さんに DD 資料を送る', 'プラン', 'goal', 'Step 3 · 10/20 まで', '今日', 0]];
+/* 12-02：首页「今日やること」每行固定一行（44 高，.mw-row.t.l1），骨架同高（.mw-sk.l1）——同 home-mobile */
+const TODO = [['山本 彩さんに資料を再送', '約束', 'todo', '11/20', 1], ['伊藤 直子さんにお礼を送る', 'お礼', 'plain', '今日', 0], ['高橋さんに DD 資料を送る', 'プラン', 'goal', '今日', 0]];
+const skRow1 = (w) => `<div class="mw-sk l1"><span class="bone c"></span>${bone(w + '%')}${bone('32px')}</div>`;
 const homePage = (o = {}) => { const sk = o.sk;
   return SB + V(SHELL() + `<div class="mw-top"><h2>おはようございます</h2></div><div class="mw-sub">11月29日（土）· 佐藤 健一さん</div>
   <div class="mw-mini q2">${[['人脈', 5, '人', '<span class="pill up sm"><em class="ar">↑</em> 2</span>今月'], ['今月の名刺交換', 0, '枚', '先月 2 枚'], ['参加イベント', 2, '回', '最後 6/21'], ['交流の記録', 4, '回', '<span class="pill up sm"><em class="ar">↑</em> 2</span>']].map(([l, n, u, s]) => `<div><span class="l">${l}</span>${sk ? bone('40px', 22) + bone('100%', 20) : `<b>${n}<small>${u}</small></b><span class="s">${s}</span>`}</div>`).join('')}</div>
   <div class="card mw-list"><div class="ch"><b>今日やること</b>${sk ? '' : '<span class="cnt3">3</span>'}<span class="sp"></span><a>すべて${I('right')}</a></div>
-    ${sk ? [70, 58, 64].map(skRow).join('') : TODO.map(([t, tag, k, memo, due, hot]) => `<div class="mw-row t"><span class="ck"></span><div class="m"><b>${t}</b><div class="s"><span class="ptag ${k}">${tag}</span><span>${memo}</span></div></div><span class="r one">${hot ? `<span class="due">${due}</span><em>期限切れ</em>` : `<span>${due}</span>`}</span></div>`).join('')}</div>
+    ${sk ? [70, 58, 64].map(skRow1).join('') : TODO.map(([t, tag, k, due, hot]) => `<div class="mw-row t l1"><span class="ck"></span><div class="m"><span class="ptag ${k}">${tag}</span><b>${t}</b></div><span class="r one">${hot ? `<span class="due">${due}</span><em>期限切れ</em>` : `<span>${due}</span>`}</span></div>`).join('')}</div>
   <div class="mw-sec"><b>これからのイベント</b><span class="sp"></span><a>すべて${I('right')}</a></div>
   <div class="mw-hs">${sk ? [0, 1].map(() => `<div class="mw-ev"><div class="cv"></div><div class="b">${bone('80%')}${bone('55%')}</div></div>`).join('') : [['31558042', '12', '6', '日中創業交流会 Vol.5', '12/6（土）18:30 · 勝どき'], ['19020778', '12', '11', 'CFO Night Tokyo vol.19', '12/11（木）19:00 · 丸の内']].map(([id, m, d, t, s]) => `<div class="mw-ev"><div class="cv" style="background-image:url('${COV(id)}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span></div><div class="b"><b>${t}</b><span>${s}</span></div></div>`).join('')}</div>`, '') + TAB('home') + (o.over || ''); };
 const NP = [['伊', '伊藤 直子', 'ハルモニア', '提携', 'plain', '「製造業の販路を探している」と話していた', '面談', '3日前'], ['高', '高橋 美咲', '青葉ベンチャーズ', 'プラン', 'goal', 'Step 3 の候補 · SaaS に投資', '交流会', '6/21'], ['山', '山本 彩', '東都キャピタル', '約束', 'todo', 'DD 資料の最新版を送ると伝えた', 'メール', '24日前'], ['松', '松井 遥', 'ソラノテ', '紹介', 'plain', '紹介できる人 2 · 共通の知人', '交流会', '6/21'], ['鈴', '鈴木 大輔', '北辰製作所', '情報不足', 'plain', '役職と「求めていること」が未入力', '名刺交換', '9/12']];
@@ -552,7 +554,7 @@ const BOARDS = [
   ['オフライン（状态条 + 送信できない）', '入口：断网时自动出现。对话页：状态条常驻在输入条上方「オフライン · 変更は接続後に同期されます」+ 同期待ち 2；发不出的消息就地写明（深色字，内容保留）。恢复后同位置变「同期しました」2 秒后收起', threadPage({ fail: 1, over: `<div class="tst mw-tst">${J('wifioff')}<span>オフライン · 変更は接続後に同期されます</span><span class="ta2">同期待ち 2</span></div>` })],
   ['サンプル表示中（状态条）', '入口：新用户看示例数据时自动出现。底栏上方常驻：图标 + 一句 + XS「ガイドを始める」；写操作被拦（产品 demo-mode）', homePage({ over: `<div class="tst mw-tst">${I('flag')}<span>サンプルを表示中 · 数字や人物は架空です</span><span class="ta2">ガイドを始める</span></div>` })],
   ['新しいバージョンがあります（状态条）', '入口：发布新版本后自动出现。同一位置（底栏上方）的状态条，提醒先确认输入再刷新', netPage({ over: `<div class="tst mw-tst">${I('refresh')}<span>新しいバージョンがあります<br>入力中なら、内容を確認してから再読み込み。</span><span class="ta2">再読み込み</span></div>` })],
-  ['骨架 · ホーム', '入口：首次进入首页（加载态）。问候、KPI 标签、卡片标题照常显示，只有数据位是骨架块（与手机版首页同形，不画闪动）', homePage({ sk: 1 })],
+  ['骨架 · ホーム', '入口：首次进入首页（加载态）。问候、KPI 标签、卡片标题照常显示，只有数据位是骨架块（与手机版首页同形，不画闪动）；今日やること 骨架行 = 18 圆 + 标题条 + 期限条，44 高与真行一样（12-02），加载→内容不跳', homePage({ sk: 1 })],
   ['骨架 · 人脈（8 秒后变慢）', '入口：进入一级列表页（加载态）。页名 / 加人入口 / 搜索行先到，数字与行是骨架；超过 8 秒列表卡顶出一行「読み込みに時間がかかっています」+ 再試行', netPage({ sk: 1 })],
   ['読み込み失敗（RetryCard，卡片级）', '入口：卡片读取失败时。只有出错的卡说出错：通知列表卡居中 = 读不出什么 + 怎么办 + 再試行；页头摘要照常', inboxPage({ noTools: 1, main: card('', '', emp(J('alert'), '通知を読み込めませんでした', '通信状況を確認して、もう一度お試しください。', `<span class="btn3 p">${I('refresh')}再試行</span>`)) })],
   ['このページは見つかりません（404）', '入口：打开 App 内未知地址。保留壳层与底栏（不高亮），一张卡居中；一个出口「ホームへ戻る」', SB + V(SHELL() + `<div class="card">${emp(I('search'), 'このページは見つかりません', 'リンクが古いか、URL が間違っている可能性があります。', '<span class="btn3 p">ホームへ戻る</span>', 1).replace('mw-empty lg', 'mw-empty full')}</div>`, '') + TAB('')],
