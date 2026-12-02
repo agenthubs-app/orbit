@@ -12,7 +12,7 @@ async function presenter(area) {
  const extras=area==='events'?'NsEventsView,pendingEvents':area==='inbox'?'NsInboxView,PENDING_INBOX':area==='tasks'?'NsTasksView,PENDING_TASKS':'Nums,MobileLoading,NsContactView';
  const bundle=await build({stdin:{contents:source+`\nexport {${extras}};`,loader:'tsx',resolveDir:path.dirname(file)},bundle:true,packages:'external',format:'cjs',write:false,loader:{'.css':'empty'},jsx:'automatic',logLevel:'silent',plugins:[{name:'boundaries',setup(b){
   b.onResolve({filter:/.*/},a=>{
-   if(a.path.startsWith('react')||a.path.endsWith('.css')||/ns-loading$|ns-text(?:\.ts)?$|events-copy$|contact-copy$/.test(a.path))return;
+   if(a.path.startsWith('react')||a.path.endsWith('.css')||/ns-count-skeleton$|ns-loading$|ns-text(?:\.ts)?$|events-copy$|contact-copy$/.test(a.path))return;
    return {path:a.path,namespace:'stub'};
   });
   b.onLoad({filter:/.*/,namespace:'stub'},a=>({contents:

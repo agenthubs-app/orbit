@@ -9,6 +9,7 @@ import "../kit/ns-ext-empty0.css";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { NsBone } from "../ns-loading";
+import { NsCountSkeleton } from "../ns-count-skeleton";
 import { NsShell } from "../NsShell";
 import { I, useNsText } from "../ns-ui";
 import { OX } from "../overlays/overlay-copy";
@@ -125,7 +126,7 @@ function NsNetworkView({ vm, pending = false, tab, setTab, query, setQuery, filt
   // 名单点一行 = 进人物ページ（SPEC §四：只有一种人物详情；返回时列表状态由浏览器历史保留）。
   const openPerson = (id: string) => { if (!pending) router.push(`/app/contacts/${encodeURIComponent(id)}`); };
   const stop = (fn: () => void) => (e: React.MouseEvent) => { e.stopPropagation(); fn(); };
-  const panel = { applied: filters, onApply: setFilters, summary, total: vm.total, query, tab, live: !filterLocally, onClose: () => setFilterOpen(null), fixtureCount: fixtureMatched };
+  const panel = { loading: pending, applied: filters, onApply: setFilters, summary, total: vm.total, query, tab, live: !filterLocally, onClose: () => setFilterOpen(null), fixtureCount: fixtureMatched };
   // 絞り込み · 該当なし（network-detail 稿 C2）：有条件（筛选或搜索）却一个也没有 → 名单卡里一句 + 当前条件（× 逐个去掉）+ クリア。
   const STAGE_TEXT = { active: "stageActive", nurture: "stageNurture" } as const;
   const MET_TEXT = { event: "metEvent", referral: "metReferral", visit: "metVisit", other: "metOther" } as const;
@@ -181,7 +182,7 @@ function NsNetworkView({ vm, pending = false, tab, setTab, query, setQuery, filt
       </div>
       <div className="ptabs"><span className="seg3">
         {([["all", { ja: "すべて", zh: "全部", en: "All" }, vm.tabs.all], ["goal", { ja: "目標に関係", zh: "与目标相关", en: "Goal-related" }, vm.tabs.goal], ["follow", { ja: "要フォロー", zh: "需要跟进", en: "Needs follow-up" }, vm.tabs.follow]] as const).map(([key, label, n]) => (
-          <span key={key} className={tab === key ? "on" : ""} role="tab" aria-selected={tab === key} tabIndex={0} onClick={() => setTab(key)}>{t(label)} <i>{key === "goal" && needsGoal ? "—" : pending ? <NsBone w="1em" h="1em" /> : n}</i></span>
+          <span key={key} className={tab === key ? "on" : ""} role="tab" aria-selected={tab === key} tabIndex={0} onClick={() => setTab(key)}>{t(label)} <i><NsCountSkeleton loading={pending}>{key === "goal" && needsGoal ? "—" : n}</NsCountSkeleton></i></span>
         ))}
       </span><span className="sp" />{fresh ? null : <div className="tb"><SearchBox value={query} onChange={setQuery} placeholder={t({ ja: "名前・会社・メモで検索", zh: "按姓名、公司、笔记搜索", en: "Search people" })}><kbd>/</kbd></SearchBox><span className="sp" /><span className="srcs"><span ref={sbtn} className={filterOpen === "source" ? "anc" : undefined} role="button" tabIndex={0} aria-haspopup="menu" aria-expanded={filterOpen === "source"} onClick={() => setFilterOpen(filterOpen === "source" ? null : "source")}><I n="card" />{chip ? `${t({ ja: "出どころ：", zh: "来源：", en: "Source: " })}${chipLabel(chip)}` : t({ ja: "出どころ：すべて", zh: "来源：全部", en: "Source: All" })}<I n="down" /></span></span><span ref={fbtn} className={`fbtn${nf ? " on" : ""}${filterOpen === "desktop" ? " anc" : ""}`} role="button" tabIndex={0} aria-expanded={filterOpen === "desktop"} onClick={() => setFilterOpen(filterOpen === "desktop" ? null : "desktop")}><I n="sliders" />{t({ ja: "絞り込み", zh: "筛选", en: "Filters" })}{nf ? <> <i>{nf}</i></> : null}</span></div>}</div>
       <div className={`grid${fresh ? " em0 ns-x-empty0" : ""}`}>
@@ -276,7 +277,7 @@ function NsNetworkView({ vm, pending = false, tab, setTab, query, setQuery, filt
     </>
   );
 
-  return <NsShell active="users" main={<>{desktop}<NsFilterPopover {...panel} open={filterOpen === "desktop"} anchor={fbtn} tr={t} /><NsSourceMenu open={filterOpen === "source"} onClose={() => setFilterOpen(null)} anchor={sbtn} summary={summary} value={chip} onChange={(c) => setFilters({ ...filters, chips: c ? [c] : [] })} allLabel={t({ ja: "すべて", zh: "全部", en: "All" })} /></>} mainStyle={{ "--rcol": "400px" } as React.CSSProperties} mobile={mobile}
+  return <NsShell active="users" main={<>{desktop}<NsFilterPopover {...panel} open={filterOpen === "desktop"} anchor={fbtn} tr={t} /><NsSourceMenu loading={pending} open={filterOpen === "source"} onClose={() => setFilterOpen(null)} anchor={sbtn} summary={summary} value={chip} onChange={(c) => setFilters({ ...filters, chips: c ? [c] : [] })} allLabel={t({ ja: "すべて", zh: "全部", en: "All" })} /></>} mainStyle={{ "--rcol": "400px" } as React.CSSProperties} mobile={mobile}
     mobileOverlay={<NsFilterSheet {...panel} open={filterOpen === "mobile"} tr={t} tabs={{...vm.tabs, goal: needsGoal ? undefined : vm.tabs.goal}} onTab={setTab} />} />;
 }
 

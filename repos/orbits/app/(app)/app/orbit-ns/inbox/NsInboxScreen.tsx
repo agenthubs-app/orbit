@@ -18,6 +18,7 @@ import { AgentEntryDetail } from "../../inbox/agent-inbox-entries";
 import { ExternalProposalPane, isExternalProposal } from "../../inbox/external-proposal-entry";
 import { filterMessageCards } from "../../inbox/bounded-contact-messages-view-model";
 import { NsBone } from "../ns-loading";
+import { NsCountSkeleton } from "../ns-count-skeleton";
 import { NsShell } from "../NsShell";
 import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../ns-ui";
 import { useDismiss, usePlace } from "../network/NsNetworkFilters";
@@ -401,8 +402,8 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
 
   const tabsSeg = (
     <span className="seg3" role="tablist">
-      <span className={notif ? "" : "on"} role="tab" aria-selected={!notif} {...go(() => setTab("msg"))}>{t(TX.msg)} <i>{loading ? <NsBone w="1em" h="1em" /> : vm.counts.msg}</i></span>
-      <span className={notif ? "on" : ""} role="tab" aria-selected={notif} {...go(() => setTab("notif"))}>{t(TX.notif)} <i>{loading ? <NsBone w="1em" h="1em" /> : vm.counts.notif}</i></span>
+      <span className={notif ? "" : "on"} role="tab" aria-selected={!notif} {...go(() => setTab("msg"))}>{t(TX.msg)} <i><NsCountSkeleton loading={loading}>{vm.counts.msg}</NsCountSkeleton></i></span>
+      <span className={notif ? "on" : ""} role="tab" aria-selected={notif} {...go(() => setTab("notif"))}>{t(TX.notif)} <i><NsCountSkeleton loading={loading}>{vm.counts.notif}</NsCountSkeleton></i></span>
     </span>
   );
   const tools = notif
@@ -413,7 +414,7 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
     <>
       <div className="phd">
         <div className="r1"><h2>{t(TX.title)}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="inbox-unread" data-ns-loading-type="number">{loading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : vm.unread}</b><span className="u">{t(TX.unreadU)}</span>{!emptyNotif && vm.week !== null ? <span className="pill flat">{t(TX.weekN, { n: vm.week })}</span> : null}</div>
+        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="inbox-unread" data-ns-loading-type="number">{loading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : vm.unread}</b><span className="u">{t(TX.unreadU)}</span>{loading || !emptyNotif && vm.week !== null ? <span className="pill flat"><NsCountSkeleton loading={loading} sample={t(TX.weekN, { n: 0 })}>{t(TX.weekN, { n: vm.week ?? 0 })}</NsCountSkeleton></span> : null}</div>
           {emptyNotif ? null : <div className="ctx"><span className="lb">{t(TX.latest)}</span><span>{loading ? <NsBone w="12em" h="1em" /> : vm.latest ? t(vm.latest) : t(TX.notYet)}</span></div>}</div>
       </div>
       <div className="ptabs">{tabsSeg}<span className="sp" />{freshMsg ? null : tools}</div>

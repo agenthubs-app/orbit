@@ -10,6 +10,7 @@ import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 
 import { useOrbitLanguage } from "../../orbit-language-context";
 import { NsBone } from "../ns-loading";
+import { NsCountSkeleton } from "../ns-count-skeleton";
 import { emptyNsHomeFrame, nsHomeFrame, type NsHomeFrameVM } from "./home-loading";
 import { NsHomeWorkspace } from "../global/NsMeMenuHomeEditor";
 import { useHomeLayout } from "../../orbit-2026/home/use-home-layout";
@@ -126,7 +127,7 @@ function NsHomeView({ vm: input, closeGuide, design = false }: { vm: NsHomeVM | 
             <div className="card hov" data-ns-card="home-todo">
               {fresh ? <><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="sp" /></div>
                 <div className="few"><I n="task" /><span>{t(vm.hasContacts ? { ja: "今日やることはありません", zh: "今天没有要做的事", en: "Nothing to do today" } : { ja: "名刺を登録すると、お礼や連絡の予定がここに並びます", zh: "登记名片后，致谢和联系的安排会列在这里", en: "Add cards and your thank-yous and follow-ups will show up here" })}</span><span className="sp" />{vm.hasContacts ? null : <Link className="btn3 xs p" style={{ flex: "none" }} href={ADD_SCAN_HREF}><I n="scan" />{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</Link>}</div></>
-                : <><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="cnt3">{pending.todo ? <NsBone w={14} h={12} /> : vm.todo!.total}</span><span className="sp" /><Link href="/app/tasks?tab=todo">{t({ t: { ja: "すべて {n}", zh: "全部 {n}", en: "All {n}" }, p: { n: vm.todo?.total ?? "" } })}<I n="right" /></Link></div>
+                : <><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="cnt3"><NsCountSkeleton loading={pending.todo}>{vm.todo?.total}</NsCountSkeleton></span><span className="sp" /><Link href="/app/tasks?tab=todo">{t({ t: { ja: "すべて {n}", zh: "全部 {n}", en: "All {n}" }, p: { n: vm.todo?.total ?? "" } })}<I n="right" /></Link></div>
                 <div className="lbody">{todos.map(todoD)}</div></>}
             </div>
             <div className="card hov" data-ns-card="home-add">
@@ -176,7 +177,7 @@ function NsHomeView({ vm: input, closeGuide, design = false }: { vm: NsHomeVM | 
         ))}
       </div>
       {fresh ? <div className="card mw-list" data-ns-home-key="today"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="sp" /></div><div className="mw-empty inl"><span>{t(vm.hasContacts ? { ja: "今日やることはありません", zh: "今天没有要做的事", en: "Nothing to do today" } : { ja: "名刺を登録すると、お礼や連絡の予定がここに並びます", zh: "登记名片后，致谢和联系的安排会列在这里", en: "Add cards and your thank-yous and follow-ups will show up here" })}</span>{vm.hasContacts ? null : <Link className="btn3 xs p" href={ADD_SCAN_HREF}><I n="scan" />{t({ ja: "名刺をスキャン", zh: "扫描名片", en: "Scan cards" })}</Link>}</div></div>
-        : <div className="card mw-list" data-ns-home-key="today"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="cnt3">{pending.todo ? <NsBone w={14} h={12} /> : vm.todo!.total}</span><span className="sp" /><Link href="/app/tasks?tab=todo">{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
+        : <div className="card mw-list" data-ns-home-key="today"><div className="ch"><b>{t({ ja: "今日やること", zh: "今天要做的事", en: "To-dos today" })}</b><span className="cnt3"><NsCountSkeleton loading={pending.todo}>{vm.todo?.total}</NsCountSkeleton></span><span className="sp" /><Link href="/app/tasks?tab=todo">{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>
           {(pending.todo ? todos : vm.mobileTodo).map(todoM)}</div>}
       {pending.events || vm.mobileEvents.items.length ? <>
         <div className="mw-sec" data-ns-home-key="pastEvents"><b>{t(vm.mobileEvents.mode === "past" ? { ja: "過去のイベント", zh: "以往活动", en: "Past events" } : { ja: "これからのイベント", zh: "接下来的活动", en: "Upcoming events" })}</b><span>{t({ t: { ja: "{n}件", zh: "{n} 个", en: "{n}" }, p: { n: pending.events ? "" : vm.mobileEvents.total } })}</span><span className="sp" /><Link href={vm.mobileEvents.href}>{t({ ja: "すべて", zh: "全部", en: "All" })}<I n="right" /></Link></div>

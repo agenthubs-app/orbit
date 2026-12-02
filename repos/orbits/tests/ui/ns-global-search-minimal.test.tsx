@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import type { Browser, Page } from "playwright";
 import { bundle, errorsOf, launch, open } from "./support/orbit-2026-harness";
 
@@ -143,5 +144,24 @@ test('minimal empty copy uses the active Chinese and English dictionaries',async
  for(const [language,text] of [['zh','没有与「empty」匹配的结果'],['en','No results match “empty”']]){
   const page=await palette(t,1440,[],language);
   await page.getByRole('combobox').fill('empty');await page.getByText(text,{exact:true}).waitFor();
+ }
+});
+
+// Include the shipped kit: the generic .ph page header must not style search text.
+test('search text and native caret share the design centre in every locale and theme',async t=>{
+ const css=['kit/tokens.css','kit/ui.css','kit/ns.css','kit/ns-mobile.css','frame.css','product.css'].map(p=>readFileSync(`app/(app)/app/orbit-ns/${p}`,'utf8')).join('\n');
+ for(const width of [1440,390])for(const language of ['ja','zh','en'])for(const theme of ['light','dark']){
+  const page=await palette(t,width,[],language);
+  await page.evaluate(css=>{const style=document.createElement("style");style.textContent=css;document.head.append(style);},css);
+  await page.evaluate(({width,theme})=>{document.documentElement.dataset.theme=theme;const root=document.getElementById('root')!;root.className='ns-root ns-x-global ns-x-mwg';const surface=document.createElement('div');surface.className=width===390?'m3 mw':'m3';while(root.firstChild)surface.append(root.firstChild);root.append(surface);},{width,theme});
+  const input=page.getByRole('combobox');
+  for(const text of ['',language==='en'?'People':'人']){
+   await input.fill(text);
+   const metrics=await input.evaluate(el=>{const rect=el.getBoundingClientRect(),q=el.closest('.q')!,bar=q.closest('.gl-qbar,.mwg-qb')!,b=bar.getBoundingClientRect(),box=q.getBoundingClientRect(),style=getComputedStyle(el);return {delta:rect.y+rect.height/2-b.y-b.height/2,qDelta:box.y+box.height/2-b.y-b.height/2,barHeight:b.height,lineHeight:style.lineHeight,padding:style.padding};});
+   assert.ok(Math.abs(metrics.delta)<=0.5,`${width}/${language}/${theme}/${text}: ${JSON.stringify(metrics)}`);
+   assert.ok(Math.abs(metrics.qDelta)<=0.5);
+   assert.equal(metrics.barHeight,width===1440?56:52);
+   if(width===1440)assert.equal(metrics.lineHeight,'24px');
+  }
  }
 });

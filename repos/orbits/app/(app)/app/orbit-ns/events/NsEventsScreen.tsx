@@ -20,6 +20,7 @@ import { eventAssessmentLimitText } from "../../orbit-2026/copy/ai-monthly-limit
 import { translator as assessTranslator } from "../../orbit-2026/events/AssessmentDetail";
 import { eventsApi, newIdempotencyKey, pollAssessment } from "../../orbit-2026/events/events-api";
 import { NsBone } from "../ns-loading";
+import { NsCountSkeleton } from "../ns-count-skeleton";
 import { NsShell } from "../NsShell";
 import { I, NS_LIST_SEP, useNsText, type NsText, type NsTextFn } from "../ns-ui";
 import { nsCoverStyle } from "../ns-cover";
@@ -212,10 +213,10 @@ function NsEventsView({ vm, live, loading = false, initialSheet = false, query, 
     <>
       <div className="phd">
         <div className="r1"><h2>{t({ ja: "イベント", zh: "活动", en: "Events" })}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="events-going" data-ns-loading-type="number">{headLoading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : (desktopFresh ? 0 : vm.head.going)}</b><span className="u">{t({ ja: "件 参加予定", zh: " 场待参加", en: " upcoming" })}</span>{!desktopFresh && vm.head.attended ? <span className="pill flat">{t({ t: { ja: "参加 {n} 回", zh: "参加过 {n} 次", en: "Attended {n}" }, p: { n: vm.head.attended } })}</span> : null}</div>
+        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="events-going" data-ns-loading-type="number">{headLoading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : (desktopFresh ? 0 : vm.head.going)}</b><span className="u">{t({ ja: "件 参加予定", zh: " 场待参加", en: " upcoming" })}</span>{<span className="pill flat" style={{ visibility: !headLoading && (desktopFresh || !vm.head.attended) ? "hidden" : undefined }}><NsCountSkeleton loading={!!headLoading} sample={t({ ja: "参加 {n} 回", zh: "参加过 {n} 次", en: "Attended {n}" }, { n: 0 })}>{t({ t: { ja: "参加 {n} 回", zh: "参加过 {n} 次", en: "Attended {n}" }, p: { n: vm.head.attended } })}</NsCountSkeleton></span>}</div>
           {!desktopFresh && vm.head.next ? <div className="ctx"><span className="lb">{t({ ja: "次", zh: "下一场", en: "Next" })}</span><span><b className="num" style={{ color: "var(--ink)" }}>{vm.head.next.date}</b> {vm.head.next.rest}</span></div> : null}</div>
       </div>
-      <div className="ptabs"><span className="seg3" role="tablist"><span className="on" role="tab" aria-selected>{t({ ja: "探す", zh: "发现", en: "Discover" })}</span><span role="tab" aria-selected={false} {...go(nav("/app/events?tab=going"))}>{t({ ja: "参加イベント", zh: "我的活动", en: "My events" })}{vm.tabCount ? <>{" "}<i>{vm.tabCount}</i></> : null}</span><span role="tab" aria-selected={false} {...go(nav("/app/events?tab=assess"))}>{t({ ja: "評価", zh: "评估", en: "Assess" })}</span></span><span className="sp" />
+      <div className="ptabs"><span className="seg3" role="tablist"><span className="on" role="tab" aria-selected>{t({ ja: "探す", zh: "发现", en: "Discover" })}</span><span role="tab" aria-selected={false} {...go(nav("/app/events?tab=going"))}>{t({ ja: "参加イベント", zh: "我的活动", en: "My events" })}{<>{" "}<i style={{ visibility: !headLoading && !vm.tabCount ? "hidden" : undefined }}><NsCountSkeleton loading={!!headLoading}>{vm.tabCount}</NsCountSkeleton></i></>}</span><span role="tab" aria-selected={false} {...go(nav("/app/events?tab=assess"))}>{t({ ja: "評価", zh: "评估", en: "Assess" })}</span></span><span className="sp" />
         <div className="tb">
           <TextBox cls="lsrch" icon="search" value={search} onChange={setSearch} placeholder={t({ ja: "イベント名・主催・場所で検索", zh: "按活动名、主办方、地点搜索", en: "Search event, host, place" })} inputRef={searchInput}><kbd>/</kbd></TextBox>
           <span className="srcs">

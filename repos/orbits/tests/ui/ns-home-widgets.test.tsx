@@ -54,10 +54,11 @@ test("each card renders success, empty, loading header and a read failure with r
   for (const mobile of [false, true]) for (const widget of ["pending", "week", "memo", "nextAction"] as const) {
     const render = (state: unknown) => renderToStaticMarkup(createElement(Card, { widget, mobile, state, retry() {}, actions: { draft() {}, async decide() {}, async complete() {} } }));
     const ready = render(full[widget]); assert.match(ready, /すべて/); assert.doesNotMatch(ready, /再試行/);
-    const blank = render(empty[widget]); assert.doesNotMatch(blank, /すべて/); assert.doesNotMatch(blank, /class="cnt3"/);
+    const blank = render(empty[widget]); assert.doesNotMatch(blank, /すべて/); assert.doesNotMatch(blank, /aria-busy="true"/);
     if (widget === "nextAction") { assert.match(blank, /求めていること/); assert.doesNotMatch(blank, />完了</); assert.match(ready, /下書きを開く/); }
     else assert.match(blank, /ありません/);
     const failed = render({ kind: "error" }); assert.match(failed, /role="alert"/); assert.match(failed, /再試行/); assert.doesNotMatch(failed, /すべて/);
-    const loading = render({ kind: "loading" }); assert.match(loading, /bone/); assert.doesNotMatch(loading, /すべて|cnt3/);
+    const loading = render({ kind: "loading" }); assert.match(loading, /bone/); assert.doesNotMatch(loading, /すべて/);
+    if (widget === "pending" || widget === "week" || mobile && widget === "memo") assert.match(loading, /data-ns-count-slot="" aria-busy="true"/);
   }
 });

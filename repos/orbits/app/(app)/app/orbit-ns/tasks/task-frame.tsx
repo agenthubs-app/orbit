@@ -1,5 +1,7 @@
 "use client";
 
+import { NsCountSkeleton } from "../ns-count-skeleton";
+
 // Task 二级页（NSW4-E · task-detail 稿）共用的外框：电脑 页头 HDR + 页签 TABS（四个页签共用，切页签时不跳）、右栏 次の一手 NEXT / あなたの判断待ち DEC；
 // 手机 二级页顶部（‹ Task + 页名）。DOM 照抄 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html 的
 // HDR / TABS / NEXT / DEC 与 ja-web-mobile_2026-11-30/task-detail-mobile.html 的 PAGE（非 To-do 页签）。样式全部来自 orbit-ns/kit。
@@ -79,11 +81,11 @@ export function NsTaskHeadD({ tab, head, openTotal, tools, designOnly = false }:
     <>
       <div className="phd">
         <div className="r1"><h2>{t(TF.title)}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num">{head ? head.today : "—"}</b><span className="u">{t(TF.dueToday)}</span>{!head || head.doneWeek === null ? null : head.doneWeek > 0 ? <span className="pill up"><em className="ar">↑</em>{" "}{t(TF.doneUp, { n: head.doneWeek })}</span> : <span className="pill flat">{t(TF.doneFlat, { n: 0 })}</span>}</div>
+        <div className="r2"><div className="hm"><b className="num">{head ? head.today : "—"}</b><span className="u">{t(TF.dueToday)}</span>{!head ? <span className="pill flat"><NsCountSkeleton loading sample={t(TF.doneFlat, { n: 0 })} /></span> : head.doneWeek === null ? null : head.doneWeek > 0 ? <span className="pill up"><em className="ar">↑</em>{" "}{t(TF.doneUp, { n: head.doneWeek })}</span> : <span className="pill flat">{t(TF.doneFlat, { n: 0 })}</span>}</div>
           <div className="ctx"><span className="lb">{t(TF.due)}</span><span>{!head ? "—" : head.overdue > 0 ? <><em>{t(TF.overdueN, { n: head.overdue })}</em>{head.todayOnly > 0 || designOnly ? t(TF.todayRest, { n: head.todayOnly }) : null}</> : t(TF.noOverdue)}</span></div></div>
       </div>
       <div className="ptabs"><span className="seg3" role="tablist">{(["calendar", "todo", "plan", "memo"] as const).map((k) => (
-        <span key={k} className={k === tab ? "on" : ""} role="tab" aria-selected={k === tab} {...(k === tab ? {} : go(() => router.push(TAB_HREF[k])))}>{t(TAB_LABEL[k])}{k === "todo" ? <>{" "}<i>{openTotal ?? "—"}</i></> : null}</span>
+        <span key={k} className={k === tab ? "on" : ""} role="tab" aria-selected={k === tab} {...(k === tab ? {} : go(() => router.push(TAB_HREF[k])))}>{t(TAB_LABEL[k])}{k === "todo" ? <>{" "}<i><NsCountSkeleton loading={openTotal === null}>{openTotal}</NsCountSkeleton></i></> : null}</span>
       ))}</span><span className="sp" />{tools ? <div className="tb">{tools}</div> : null}</div>
     </>
   );

@@ -9,12 +9,13 @@ import { Fragment, useMemo, useState, type CSSProperties, type ReactNode } from 
 
 import type { EventOverviewResponse } from "../../../../../../shared/contract/event-overview";
 import { NsShell } from "../../NsShell";
+import { NsCountSkeleton } from "../../ns-count-skeleton";
 import { Av } from "../../ns-avatar";
-import { I, useNsText } from "../../ns-ui";
+import { I, useNsText, type NsMsg } from "../../ns-ui";
 import { go, useMobile } from "../../overlays/ns-overlay";
 import { Back, Ch, EV_ROOT, Kv, NavM, Ph, Rel } from "../detail/ev-parts";
 import { TextBox } from "../going/NsGoingScreen";
-import { NsLoading, NsMissing } from "../prep/state-parts";
+import { NsMissing } from "../prep/state-parts";
 import { PPX } from "./people-copy";
 import { nsPeopleDetail, nsPeopleVM, useNsAttendeeAnswer, useNsPeopleAnswer } from "./people-live";
 import type { NsPeopleDetail, NsPeopleFilter, NsPeoplePerson, NsPeopleVM } from "./people-vm";
@@ -37,9 +38,21 @@ function PeopleLive({ eventId }: { eventId: string }) {
   if (answer.failure === "not_found") return <NsMissing back={back} backHref={detailHref(eventId)} title={PPX.notFound} action={{ label: PPX.events, href: "/app/events" }} />;
   if (!vm || !data) {
     if (answer.failure) return <NsMissing back={back} backHref={detailHref(eventId)} title={PPX.failed} action={{ label: PPX.retry, onClick: () => void answer.reload() }} />;
-    return <NsLoading back={back} backHref={detailHref(eventId)} title={PPX.title} sub={PPX.publicOnly} />;
+    return <PeopleLoading back={back} eventId={eventId} />;
   }
   return <PeopleView vm={vm} data={data} />;
+}
+
+/** Use the real filter slots while the roster and its counts are being read. */
+function PeopleLoading({ back, eventId }: { back: NsMsg; eventId: string }) {
+  const t = useNsText();
+  const labels = [PPX.goal, PPX.known, PPX.all];
+  const filters = (mobile: boolean) => labels.map((label, i) => <span key={i} className={mobile ? `mw-chip${i === 2 ? " on" : ""}` : i === 2 ? "on" : undefined} aria-disabled="true">{t(label)} {mobile ? <NsCountSkeleton loading /> : <i><NsCountSkeleton loading /></i>}</span>);
+  const bones = <div className="ev2-bones"><span className="bone t" /><span className="bone" /><span className="bone w80" /><span className="bone w60" /></div>;
+  const search = <span className="lsrch"><I n="search" />{t(PPX.search)}<kbd>/</kbd></span>;
+  return <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={RCOL} mobileTop={false}
+    main={<><Back href={detailHref(eventId)} label={t(back)} /><Ph title={t(PPX.title)} sub={t(PPX.publicOnly)} /><div className="ptabs"><span className="seg3">{filters(false)}</span><span className="sp" /><div className="tb">{search}</div></div><div className="grid"><div className="col"><div className="card listcard ev2-l"><div className="thead"><span>{t(PPX.colPerson)}</span><span>{t(PPX.colNote)}</span><span>{t(PPX.colTouch)}</span><span /></div>{bones}</div></div><div className="col"><div className="card">{bones}</div></div></div></>}
+    mobile={<><NavM href={detailHref(eventId)} label={t(back)} /><div className="mw-top"><h2>{t(PPX.title)}</h2><span className="sp" /></div><div className="mw-sub">{t(PPX.publicOnly)}</div><div className="card mw-list"><div className="mw-choice">{filters(true)}</div><div className="inp mw-isrch"><I n="search" /><span>{t(PPX.search)}</span></div>{[0, 1, 2].map(i => <div className="mw-sk" key={i}><span className="bone c" /><div><span className="bone" /><span className="bone" /></div></div>)}</div></>} />;
 }
 
 /** 真实数据的「参加者の詳細」：选中的人单独读一次（与旧页同一缓存）。 */

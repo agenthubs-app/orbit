@@ -11,6 +11,7 @@ import { draftMailto } from "../../orbit-2026/todo/TodoDraftDrawer";
 import { createTasksClient } from "../../tasks/tasks-client";
 import { I, useNsText, type NsMsg } from "../ns-ui";
 import { NsBone } from "../ns-loading";
+import { NsCountSkeleton } from "../ns-count-skeleton";
 import { Av } from "../ns-avatar";
 import { go, type NsLayers } from "../overlays/ns-overlay";
 import { HOME_EDITOR } from "../global/home-editor-copy";
@@ -90,7 +91,7 @@ export function HomeWidgetCard({ widget, mobile, header, state, retry, actions, 
   const total = value?.total ?? 0;
   const counted = value && total > 0 && !empty;
   const more = counted ? <Link prefetch href={HREF[widget]}>{t(mobile ? W.allMobile : W.all, { n: total })}<I n="right" /></Link> : null;
-  const heading = header ?? <div className={mobile && widget === "pending" && !empty ? "mw-sec" : "ch"}><b>{t(HOME_EDITOR[widget])}</b>{counted && (widget === "pending" || widget === "week" || mobile && widget === "memo") ? <span className={mobile && widget === "pending" ? undefined : "cnt3"}>{mobile && widget === "pending" ? t(W.count, { n: total }) : total}</span> : null}<span className="sp" />{more}</div>;
+  const heading = header ?? <div className={mobile && widget === "pending" && !empty ? "mw-sec" : "ch"}><b>{t(HOME_EDITOR[widget])}</b>{(widget === "pending" || widget === "week" || mobile && widget === "memo") ? <span className={mobile && widget === "pending" ? undefined : "cnt3"} style={{ visibility: state.kind !== "loading" && !counted ? "hidden" : undefined }}><NsCountSkeleton loading={state.kind === "loading"} sample={mobile && widget === "pending" ? t(W.count, { n: 0 }) : "0"}>{mobile && widget === "pending" ? t(W.count, { n: total }) : total}</NsCountSkeleton></span> : null}<span className="sp" />{more}</div>;
   const perform = async (operation: () => Promise<void>) => { if (busy) return; setBusy(true); setWriteFailed(false); try { await operation(); retry(); } catch { setWriteFailed(true); } finally { setBusy(false); } };
   const btn = (label: NsMsg, action: () => void, cls = "btn3") => <span className={cls} {...go(action, busy)}>{t(label)}</span>;
   const fail = <div className="none" role="alert"><span>{t(state.kind === "error" ? W.failed : W.writeFailed)}</span>{btn(W.retry, retry, "btn3 xs")}</div>;

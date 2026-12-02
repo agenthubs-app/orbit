@@ -31,12 +31,12 @@ async function renderView(basis: "none" | "profile") {
 }
 test("a missing goal guides on desktop and mobile and hides the misleading zero",async()=>{
   const html=await renderView("none");
-  assert.match(html,/目標に関係 <i>—<\/i>/u);
+  assert.match(html.replace(/<span aria-hidden="true"[^>]*>.*?<\/span>/gu, "").replace(/<[^>]+>/gu, ""),/目標に関係 —/u);
   assert.equal((html.match(/目標を追加しましょう/gu)??[]).length,2);
   assert.match(html,/プロフィールを編集/u);
 });
 test("a real profile matching basis may show an honest zero",async()=>{
   const html=await renderView("profile");
-  assert.match(html,/目標に関係 <i>0<\/i>/u);
+  assert.match(html.replace(/<span aria-hidden="true"[^>]*>.*?<\/span>/gu, "").replace(/<[^>]+>/gu, ""),/目標に関係 0/u);
   assert.doesNotMatch(html,/目標を追加しましょう/u);
 });

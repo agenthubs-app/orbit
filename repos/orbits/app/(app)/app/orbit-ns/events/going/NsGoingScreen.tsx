@@ -12,6 +12,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { NsShell } from "../../NsShell";
 import { Av } from "../../ns-avatar";
 import { NsBone } from "../../ns-loading";
+import { NsCountSkeleton } from "../../ns-count-skeleton";
 import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../../ns-ui";
 import { NsModal, go, useEscape, useMobile, type NsLayers } from "../../overlays/ns-overlay";
 import { EV_ROOT } from "../detail/ev-parts";
@@ -27,12 +28,7 @@ const PENDING_GOING: NsGoingVM = {
 
 /** Keep the existing event header and tabs visible while their counts load. */
 export function NsEventsLoadingHead({ on, tools }: { head?: NsEventsHead; on: "going" | "assess"; tools?: ReactNode }) {
-  const t = useNsText();
-  const router = useRouter();
-  return <>
-    <div className="phd"><div className="r1"><h2>{t(GX.events)}</h2><span className="sp" /></div><div className="r2"><div className="hm"><b className="num" data-ns-loading-key="events-participating" data-ns-loading-type="number"><span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span></b><span className="u">{t(GX.headUnit)}</span></div></div></div>
-    <div className="ptabs"><span className="seg3" role="tablist">{([["discover", GX.discover], ["going", GX.going], ["assess", GX.assess]] as const).map(([key, label]) => <span key={key} className={on === key ? "on" : ""} role="tab" aria-selected={on === key} {...(on === key ? {} : go(() => router.push(key === "discover" ? "/app/events" : `/app/events?tab=${key}`)))}>{t(label)}</span>)}</span><span className="sp" />{tools}</div>
-  </>;
+  return <EvHead head={PENDING_GOING.head} on={on} tools={tools} loading />;
 }
 
 const MONTH: NsText = { ja: "{n}月", zh: "{n}月", en: "{n}" };
@@ -68,17 +64,17 @@ export function InlineText({ value, onChange, placeholder, onEnter, type = "text
 }
 
 /** 电脑页头（phd：イベント + 参加予定 N 件 · 参加 N 回 · 次）+ 页签（探す / 参加イベント / 評価）+ 右侧工具。 */
-export function EvHead({ head, on, tools }: { head: NsEventsHead; on: "going" | "assess"; tools?: ReactNode }) {
+export function EvHead({ head, on, tools, loading = false }: { head: NsEventsHead; on: "going" | "assess"; tools?: ReactNode; loading?: boolean }) {
   const t = useNsText();
   const router = useRouter();
   const tab = (key: "discover" | "going" | "assess", label: NsText, n?: number) => (
-    <span className={on === key ? "on" : ""} role="tab" aria-selected={on === key} {...(on === key ? {} : go(() => router.push(key === "discover" ? "/app/events" : `/app/events?tab=${key}`)))}>{t(label)}{n ? <>{" "}<i>{n}</i></> : null}</span>
+    <span className={on === key ? "on" : ""} role="tab" aria-selected={on === key} {...(on === key ? {} : go(() => router.push(key === "discover" ? "/app/events" : `/app/events?tab=${key}`)))}>{t(label)}{n !== undefined ? <>{" "}<i style={{ visibility: !loading && !n ? "hidden" : undefined }}><NsCountSkeleton loading={loading}>{n}</NsCountSkeleton></i></> : null}</span>
   );
   return (
     <>
       <div className="phd">
         <div className="r1"><h2>{t(GX.events)}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num">{head.going}</b><span className="u">{t(GX.headUnit)}</span>{head.attended ? <span className="pill flat">{t(GX.attendedN, { n: head.attended })}</span> : null}</div>
+        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="events-participating" data-ns-loading-type="number">{loading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : head.going}</b><span className="u">{t(GX.headUnit)}</span>{<span className="pill flat" style={{ visibility: !loading && !head.attended ? "hidden" : undefined }}><NsCountSkeleton loading={loading} sample={t(GX.attendedN, { n: 0 })}>{t(GX.attendedN, { n: head.attended })}</NsCountSkeleton></span>}</div>
           {head.next ? <div className="ctx"><span className="lb">{t(GX.next)}</span><span><b className="num" style={{ color: "var(--ink)" }}>{head.next.date}</b> {head.next.rest}</span></div> : null}</div>
       </div>
       <div className="ptabs"><span className="seg3" role="tablist">{tab("discover", GX.discover)}{tab("going", GX.going, head.tabCount)}{tab("assess", GX.assess)}</span><span className="sp" />{tools}</div>
