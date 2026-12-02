@@ -19,6 +19,8 @@ import { joinGoalAmount, splitGoalAmount } from "../../../orbit-2026/plan/review
 import { enc, v2Path } from "../../../orbit-2026/plan/plan-v2-actions";
 import { useDismiss, usePlace } from "../../network/NsNetworkFilters";
 import { NsShell } from "../../NsShell";
+import { NsBone } from "../../ns-loading";
+import { NsCountSkeleton } from "../../ns-count-skeleton";
 import { Av } from "../../ns-avatar";
 import { useNsText, type NsMsg, type NsTextFn } from "../../ns-ui";
 import { useEscape, useMobile } from "../../overlays/ns-overlay";
@@ -49,6 +51,21 @@ function NsPlanLiveScreen({ planId }: { planId: string | null }) {
 
 type Live = ReturnType<typeof useNsPlanLive>;
 interface Toast { text: NsMsg; undo?: () => void }
+
+function PlanDecisionLoading({ mobile = false }: { mobile?: boolean }) {
+  const t = useNsText();
+  return <div className="card" aria-busy="true"><div className="ch"><b>{t(PX.decisions)}</b><span className="cnt3"><NsCountSkeleton loading sample="00" /></span><span className="sp" /></div>
+    {mobile ? <div className="mw-row"><span className="mw-ic acc"><I n="sparkle" /></span><div className="m"><b><NsBone w="80%" h={14} /></b><div className="s"><span><NsBone w="8em" h={12} /></span></div></div><span className="r"><span className="btn3 xs"><NsBone w={72} h={12} /></span></span></div>
+      : <div className="tk2-dq"><span className="src"><I n="sparkle" /><NsBone w="6em" h={10} /></span><b><NsBone w="80%" h={14} /></b><div className="r"><NsBone w="8em" h={12} /><span className="sp" /><span className="btn3 xs"><NsBone w={40} h={12} /></span><span className="btn3 xs p"><NsBone w={72} h={12} /></span></div></div>}
+  </div>;
+}
+
+/** Reusable by the route fallback; one typical conditional decision card. */
+export function NsTaskPlanLoading() {
+  return <NsShell active="task" mainStyle={TASK_RCOL} rootClass="ns-x-task ns-x-mwt2" mobileTop={false}
+    main={<><NsTaskHeadD tab="plan" head={null} openTotal={null} /><div className="grid"><div className="col" /><div className="col"><PlanDecisionLoading /></div></div></>}
+    mobile={<><NsTaskTopM tab="plan" /><PlanDecisionLoading mobile /></>} />;
+}
 
 // ——— 小模板 ———
 const Lead = ({ l, m }: { l: NsPlanLead; m: boolean }) => {
@@ -251,7 +268,7 @@ function NsPlanView({ vm, live, initialOverlay, fixtureEdit }: { vm: NsPlanVM; l
       <div className="card"><div className="ch"><b>{t(PX.how)}</b></div><div className="tk2-li">{how.map(([i, a, s]) => <span key={i}><I n={i} /><b>{t(a)}</b>{t(s)}</span>)}</div></div>
       <div className="tk2-fn">{t(PX.disclaimer)}</div>
     </> : <>
-      <div className="card"><div className="ch"><b>{t(PX.decisions)}</b><span className="cnt3">{b.decisions.length}</span><span className="sp" /><span>{t(PX.noPointsYet)}</span></div>
+      <div className="card"><div className="ch"><b>{t(PX.decisions)}</b><span className="cnt3"><NsCountSkeleton loading={false} sample="00">{b.decisions.length}</NsCountSkeleton></span><span className="sp" /><span>{t(PX.noPointsYet)}</span></div>
         {b.decisions.map(dqD)}</div>
       <div className="tk2-fn">{t(PX.disclaimer)}</div>
     </>;
@@ -278,7 +295,7 @@ function NsPlanView({ vm, live, initialOverlay, fixtureEdit }: { vm: NsPlanVM; l
       <div className="card"><div className="ch"><b>{t(PX.decisions)}</b><span className="sp" /></div>
         <div className="mw-stack s"><div className="none"><I n="check" />{t(PX.noDecisionsM)}</div><div className="mw-smph"><span className="ptag">{t(PX.sample)}</span></div><div className="mw-smp"><div>{dqM({ icon: "note", id: "sample", kind: "memo", no: PX.noAward, src: PX.sampleMemoSrc, sub: { t: PX.plusPts, p: { n: 10 } }, title: PX.sampleMemo, yes: PX.award }, true)}</div></div></div></div>
     ) : (
-      <div className="card"><div className="ch"><b>{t(PX.decisions)}</b><span className="cnt3">{b.decisions.length}</span><span className="sp" /></div><div>{b.decisions.map((d) => dqM(d))}</div></div>
+      <div className="card"><div className="ch"><b>{t(PX.decisions)}</b><span className="cnt3"><NsCountSkeleton loading={false} sample="00">{b.decisions.length}</NsCountSkeleton></span><span className="sp" /></div><div>{b.decisions.map((d) => dqM(d))}</div></div>
     );
     const seatsM = (
       <div className="card mw-list"><div className="ch"><b>{t(PX.people)}</b><span className="sp" /><span>{t({ t: PX.inNetwork, p: { m: b.need, n: b.found } })}</span></div>
@@ -299,10 +316,10 @@ function NsPlanView({ vm, live, initialOverlay, fixtureEdit }: { vm: NsPlanVM; l
   const desktop = (
     <>
       <NsTaskHeadD tab="plan" head={vm.side?.head ?? null} openTotal={vm.side?.openTotal ?? null} tools={toolsD} designOnly={vm.designOnly} />
-      {vm.state === "loading" ? null : <div className="grid"><div className="col">{leftD}</div><div className="col">{rightD}</div></div>}
+      <div className="grid"><div className="col">{leftD}</div><div className="col">{vm.state === "loading" ? <PlanDecisionLoading /> : rightD}</div></div>
     </>
   );
-  const mobileBody = <><NsTaskTopM tab="plan" />{toolM}{vm.state === "loading" ? null : bodyM}</>;
+  const mobileBody = <><NsTaskTopM tab="plan" />{toolM}{vm.state === "loading" ? <PlanDecisionLoading mobile /> : bodyM}</>;
   return <NsShell active="task" mainStyle={TASK_RCOL} rootClass="ns-x-task ns-x-mwt2" main={desktop} mobile={mobileBody} mobileTop={false}
     layers={{ desktop: <>{layers.desktop}{mobile ? null : toastEl}</>, mobilePage: layers.mobilePage, mobileOverlay: <>{layers.mobileOverlay}{mobile ? toastEl : null}</> }} />;
 }

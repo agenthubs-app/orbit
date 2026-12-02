@@ -109,7 +109,7 @@ export function NsFilterPopover(props: NsFilterPanelProps & { anchor: RefObject<
     <div className="pop nw2-at-flt ns-x-network" ref={pop} role="dialog" aria-label={t("filterTitle")}>
       <div className="nw2-fb">
         {fg(t("groupStage"), <div className="nw2-chips">{STAGE_OPTIONS.map((k) => chip(t(STAGE_KEY[k]), draft.statuses.includes(k), () => set({ statuses: toggle(draft.statuses, k) }), k))}</div>)}
-        {industries.length ? fg(t("groupIndustry"), <div className="nw2-cbl">{industries.map((o) => { const on = draft.industries.includes(o.key); return <div key={o.key} className={`opt cb${on ? " on" : ""}`} role="checkbox" aria-checked={on} tabIndex={0} onClick={() => set({ industries: toggle(draft.industries, o.key) })}><i>{on ? <I n="check" /> : null}</i>{o.label}<em><NsCountSkeleton loading={Boolean(props.loading)}>{o.n}</NsCountSkeleton></em></div>; })}</div>) : null}
+        {industries.length ? fg(t("groupIndustry"), <div className="nw2-cbl">{industries.map((o) => { const on = draft.industries.includes(o.key); return <div key={o.key} className={`opt cb${on ? " on" : ""}`} role="checkbox" aria-checked={on} tabIndex={0} onClick={() => set({ industries: toggle(draft.industries, o.key) })}><i>{on ? <I n="check" /> : null}</i>{o.label}<em><NsCountSkeleton loading={Boolean(props.loading)} sample="00">{o.n}</NsCountSkeleton></em></div>; })}</div>) : null}
         {fg(t("groupMet"), <div className="nw2-chips">{MET_OPTIONS.map((k) => chip(t(MET_KEY[k]), draft.mets.includes(k), () => set({ mets: toggle(draft.mets, k) }), k))}</div>)}
         {fg(t("groupDensity"), <div className="nw2-chips">{DENSITY_OPTIONS.map((k) => chip(`${"●".repeat(Number(k))}${"○".repeat(3 - Number(k))} ${t(DENSITY_KEY[k])}`, draft.densities.includes(k), () => set({ densities: toggle(draft.densities, k) }), k))}</div>)}
         <span className="nw2-s">{t("filterHint")}</span>
@@ -129,7 +129,7 @@ export function NsFilterSheet(props: NsFilterPanelProps & { tabs: { all: number;
   if (!open) return null;
   const n = props.live ? count ?? total : props.fixtureCount ?? total;
   const set = (patch: Partial<NsNetworkFilters>) => setDraft({ ...draft, ...patch });
-  const mchip = (label: string, on: boolean, onClick: () => void, key: string, num?: number) => <span key={key} className={`mw-chip${on ? " on" : ""}`} role="checkbox" aria-checked={on} tabIndex={0} onClick={onClick}>{label}{num !== undefined ? <em><NsCountSkeleton loading={Boolean(props.loading)}>{num}</NsCountSkeleton></em> : null}</span>;
+  const mchip = (label: string, on: boolean, onClick: () => void, key: string, num?: number) => <span key={key} className={`mw-chip${on ? " on" : ""}`} role="checkbox" aria-checked={on} tabIndex={0} onClick={onClick}>{label}{num !== undefined ? <em><NsCountSkeleton loading={Boolean(props.loading)} sample="00">{num}</NsCountSkeleton></em> : null}</span>;
   const group = (label: string, chips: ReactNode) => <div className="fld"><label>{label}</label><div className="mw-choice">{chips}</div></div>;
   return (
     <>
@@ -161,7 +161,7 @@ export function NsSourceMenu({ open, onClose, anchor, summary, value, onChange, 
   const pick = (chip: string | null) => { onChange(chip); onClose(); };
   return (
     <div className="pop" ref={pop} role="menu" style={{ width: 232 }}>
-      <div className={`mi${value === null ? " on" : ""}`} role="menuitemradio" aria-checked={value === null} tabIndex={0} onClick={() => pick(null)}><I n="card" />{allLabel}<em><NsCountSkeleton loading={loading}>{summary?.total ?? ""}</NsCountSkeleton></em></div>
+      <div className={`mi${value === null ? " on" : ""}`} role="menuitemradio" aria-checked={value === null} tabIndex={0} onClick={() => pick(null)}><I n="card" />{allLabel}<em><NsCountSkeleton loading={loading} sample="00">{summary?.total ?? ""}</NsCountSkeleton></em></div>
       {CHIPS.filter(([k]) => (counts[k] ?? 0) > 0).map(([k, icon, key]) => (
         <div key={k} className={`mi${value === k ? " on" : ""}`} role="menuitemradio" aria-checked={value === k} tabIndex={0} onClick={() => pick(k)}><I n={icon} />{key ? t(key) : "LinkedIn"}<em>{counts[k]}</em></div>
       ))}

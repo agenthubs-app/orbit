@@ -152,7 +152,7 @@ export function NsInboxScreen({ fixture, fixtureTab = "msg", sheet, mobileThread
     void import("./inbox-secondary-fixture").then(({ inboxSecondaryFixture }) => inboxSecondaryFixture(fixture, state, language as OrbitLanguage)).then(value => { if (active) setN2Fixture({ state, ...value }); });
     return () => { active = false; };
   }, [n2, fixture, state, language]);
-  if (n2 && n2Fixture?.state !== state) return <NsInboxLoading />;
+  if (n2 && n2Fixture?.state !== state) return <NsInboxLoading initialTab={state === "about" || state === "thread-notifications" ? "msg" : "notif"} />;
   // Clear an existing design fixture without introducing sample data into the live branch.
   const emptyFixture: NsInboxVM | undefined = fixture && params?.get("nsfx") === "notif0" ? {
     ...fixture, unread: 0, week: 0, latest: null, counts: { msg: 0, notif: 0 }, fresh: true,
@@ -354,9 +354,9 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
     for (const r of rows) { if (r.group !== prev) { out.push(<div key={`g:${t(r.group)}:${r.id}`} className="grp3">{t(r.group)}</div>); prev = r.group; } out.push(N(r)); }
     return out;
   };
-  const decisionsDesk = vm.decisions.length ? <>
-    <div className="ch"><b>{t(TX.waiting)}</b><span className="cnt3">{vm.decisions.length}</span><span className="sp" /></div>
-    {vm.decisions.map((d) => <div key={d.id} className="dec"><span className="src"><I n="sparkle" />{t(d.src)}</span><b>{d.title}</b>{d.sub ? <p>{d.sub}</p> : null}<div className="acts"><span className="btn3 p" {...go(() => live?.review(d.id))}>{t(TX.review)}</span>{d.canSkip ? <span className="btn3" {...go(() => live?.skip(d.id))}>{t(TX.skip)}</span> : null}</div></div>)}
+  const decisionsDesk = loading || vm.decisions.length ? <>
+    <div className="ch"><b>{t(TX.waiting)}</b><span className="cnt3"><NsCountSkeleton loading={loading} sample="00">{vm.decisions.length}</NsCountSkeleton></span><span className="sp" /></div>
+    {loading ? <div className="dec" aria-busy="true"><span className="src"><I n="sparkle" /><NsBone w="6em" h={10} /></span><b><NsBone w="80%" h={12} /></b><p><NsBone w="60%" h={10} /></p><div className="acts"><span className="btn3 p"><NsBone w={72} h={12} /></span><span className="btn3"><NsBone w={40} h={12} /></span></div></div> : vm.decisions.map((d) => <div key={d.id} className="dec"><span className="src"><I n="sparkle" />{t(d.src)}</span><b>{d.title}</b>{d.sub ? <p>{d.sub}</p> : null}<div className="acts"><span className="btn3 p" {...go(() => live?.review(d.id))}>{t(TX.review)}</span>{d.canSkip ? <span className="btn3" {...go(() => live?.skip(d.id))}>{t(TX.skip)}</span> : null}</div></div>)}
   </> : null;
   const notifEmpty = <div className={noNotifs ? "em0-none" : "none2"}><I n="bell" /><b>{t(live && live.filter !== "all" ? TX.noKind : TX.noNotifs)}</b></div>;
   const few = vm.notifTotal !== null && vm.notifTotal > 0 && vm.notifTotal <= 2 && !vm.notifsMore && !vm.decisions.length;
@@ -402,8 +402,8 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
 
   const tabsSeg = (
     <span className="seg3" role="tablist">
-      <span className={notif ? "" : "on"} role="tab" aria-selected={!notif} {...go(() => setTab("msg"))}>{t(TX.msg)} <i><NsCountSkeleton loading={loading}>{vm.counts.msg}</NsCountSkeleton></i></span>
-      <span className={notif ? "on" : ""} role="tab" aria-selected={notif} {...go(() => setTab("notif"))}>{t(TX.notif)} <i><NsCountSkeleton loading={loading}>{vm.counts.notif}</NsCountSkeleton></i></span>
+      <span className={notif ? "" : "on"} role="tab" aria-selected={!notif} {...go(() => setTab("msg"))}>{t(TX.msg)} <i><NsCountSkeleton loading={loading} sample="00">{vm.counts.msg}</NsCountSkeleton></i></span>
+      <span className={notif ? "on" : ""} role="tab" aria-selected={notif} {...go(() => setTab("notif"))}>{t(TX.notif)} <i><NsCountSkeleton loading={loading} sample="00">{vm.counts.notif}</NsCountSkeleton></i></span>
     </span>
   );
   const tools = notif
@@ -414,7 +414,7 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
     <>
       <div className="phd">
         <div className="r1"><h2>{t(TX.title)}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="inbox-unread" data-ns-loading-type="number">{loading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : vm.unread}</b><span className="u">{t(TX.unreadU)}</span>{loading || !emptyNotif && vm.week !== null ? <span className="pill flat"><NsCountSkeleton loading={loading} sample={t(TX.weekN, { n: 0 })}>{t(TX.weekN, { n: vm.week ?? 0 })}</NsCountSkeleton></span> : null}</div>
+        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="inbox-unread" data-ns-loading-type="number">{loading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : vm.unread}</b><span className="u">{t(TX.unreadU)}</span>{loading || !emptyNotif && vm.week !== null ? <span className="pill flat"><NsCountSkeleton loading={loading} sample={t(TX.weekN, { n: "00" })}>{t(TX.weekN, { n: vm.week ?? 0 })}</NsCountSkeleton></span> : null}</div>
           {emptyNotif ? null : <div className="ctx"><span className="lb">{t(TX.latest)}</span><span>{loading ? <NsBone w="12em" h="1em" /> : vm.latest ? t(vm.latest) : t(TX.notYet)}</span></div>}</div>
       </div>
       <div className="ptabs">{tabsSeg}<span className="sp" />{freshMsg ? null : tools}</div>
@@ -460,9 +460,9 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
   const mNotifRows = vm.notifs.slice(0, mNotifShown);
   const mobileNotif = <>
     {noNotifs ? null : <div className={few ? "mw-line" : "mw-tool"}><span className={few ? `mw-chip${sheet === "kind" ? " on" : ""}` : `btn3${sheet === "kind" ? " anc" : ""}`} {...go(() => setSheet("kind"))}>{t(TX.kindIs, { v: t(kindLabel) })}<I n="down" /></span><span className="sp" /><span className="btn3" {...go(() => live?.markAll())}><I n="check" />{t(TX.markAll)}</span></div>}
-    {vm.decisions.length ? <>
-      <div className="mw-sec"><b>{t(TX.waiting)}</b><span>{t(TX.nCount, { n: vm.decisions.length })}</span></div>
-      {vm.decisions.map((dd) => <div key={dd.id} className="card mw-nudge"><h4>{dd.title}</h4><p className="mw-p s">{t(dd.mobileSrc)}</p><div className="ft"><span className="sp" />{dd.canSkip ? <span className="btn3 xs" {...go(() => live?.skip(dd.id))}>{t(TX.skip)}</span> : null}<span className="btn3 xs p" {...go(() => { live?.review(dd.id); setSheet("det"); })}>{t(TX.review)}</span></div></div>)}
+    {loading || vm.decisions.length ? <>
+      <div className="mw-sec"><b>{t(TX.waiting)}</b><span><NsCountSkeleton loading={loading} sample={t(TX.nCount, { n: "00" })}>{t(TX.nCount, { n: vm.decisions.length })}</NsCountSkeleton></span></div>
+      {loading ? <div className="card mw-nudge" aria-busy="true"><h4><NsBone w="80%" h={18} /></h4><p className="mw-p s"><NsBone w="60%" h={12} /></p><div className="ft"><span className="sp" /><span className="btn3 xs"><NsBone w={40} h={12} /></span><span className="btn3 xs p"><NsBone w={72} h={12} /></span></div></div> : vm.decisions.map((dd) => <div key={dd.id} className="card mw-nudge"><h4>{dd.title}</h4><p className="mw-p s">{t(dd.mobileSrc)}</p><div className="ft"><span className="sp" />{dd.canSkip ? <span className="btn3 xs" {...go(() => live?.skip(dd.id))}>{t(TX.skip)}</span> : null}<span className="btn3 xs p" {...go(() => { live?.review(dd.id); setSheet("det"); })}>{t(TX.review)}</span></div></div>)}
     </> : null}
     <div className="card mw-list">
       {mNotifRows.map(mN)}
@@ -610,6 +610,8 @@ const PENDING_INBOX: NsInboxVM = {
   threadTotal: null, threadsMore: false, selectedThread: null, thread: null, notifs: [], notifTotal: null, notifsMore: false,
   notifPageSize: 10, decisions: [], selectedNotif: null, detail: null, status: null,
 };
-export function NsInboxLoading() {
-  return <NsInboxView vm={PENDING_INBOX} loading live={null} initialTab="msg" initialSheet={null} initialThread={false} />;
+export function NsInboxLoading({ initialTab }: { initialTab?: NsInboxTab } = {}) {
+  const params = useSearchParams();
+  const tab = initialTab ?? (params?.get("tab") === "notifications" ? "notif" : "msg");
+  return <NsInboxView vm={PENDING_INBOX} loading live={null} initialTab={tab} initialSheet={null} initialThread={false} />;
 }

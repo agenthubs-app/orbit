@@ -68,13 +68,13 @@ export function EvHead({ head, on, tools, loading = false }: { head: NsEventsHea
   const t = useNsText();
   const router = useRouter();
   const tab = (key: "discover" | "going" | "assess", label: NsText, n?: number) => (
-    <span className={on === key ? "on" : ""} role="tab" aria-selected={on === key} {...(on === key ? {} : go(() => router.push(key === "discover" ? "/app/events" : `/app/events?tab=${key}`)))}>{t(label)}{n !== undefined ? <>{" "}<i style={{ visibility: !loading && !n ? "hidden" : undefined }}><NsCountSkeleton loading={loading}>{n}</NsCountSkeleton></i></> : null}</span>
+    <span className={on === key ? "on" : ""} role="tab" aria-selected={on === key} {...(on === key ? {} : go(() => router.push(key === "discover" ? "/app/events" : `/app/events?tab=${key}`)))}>{t(label)}{n !== undefined ? <>{" "}<i style={{ visibility: !loading && !n ? "hidden" : undefined }}><NsCountSkeleton loading={loading} sample="00">{n}</NsCountSkeleton></i></> : null}</span>
   );
   return (
     <>
       <div className="phd">
         <div className="r1"><h2>{t(GX.events)}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="events-participating" data-ns-loading-type="number">{loading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : head.going}</b><span className="u">{t(GX.headUnit)}</span>{<span className="pill flat" style={{ visibility: !loading && !head.attended ? "hidden" : undefined }}><NsCountSkeleton loading={loading} sample={t(GX.attendedN, { n: 0 })}>{t(GX.attendedN, { n: head.attended })}</NsCountSkeleton></span>}</div>
+        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="events-participating" data-ns-loading-type="number">{loading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : head.going}</b><span className="u">{t(GX.headUnit)}</span>{<span className="pill flat" style={{ visibility: !loading && !head.attended ? "hidden" : undefined }}><NsCountSkeleton loading={loading} sample={t(GX.attendedN, { n: "00" })}>{t(GX.attendedN, { n: head.attended })}</NsCountSkeleton></span>}</div>
           {head.next ? <div className="ctx"><span className="lb">{t(GX.next)}</span><span><b className="num" style={{ color: "var(--ink)" }}>{head.next.date}</b> {head.next.rest}</span></div> : null}</div>
       </div>
       <div className="ptabs"><span className="seg3" role="tablist">{tab("discover", GX.discover)}{tab("going", GX.going, head.tabCount)}{tab("assess", GX.assess)}</span><span className="sp" />{tools}</div>

@@ -47,7 +47,7 @@ function PeopleLive({ eventId }: { eventId: string }) {
 function PeopleLoading({ back, eventId }: { back: NsMsg; eventId: string }) {
   const t = useNsText();
   const labels = [PPX.goal, PPX.known, PPX.all];
-  const filters = (mobile: boolean) => labels.map((label, i) => <span key={i} className={mobile ? `mw-chip${i === 2 ? " on" : ""}` : i === 2 ? "on" : undefined} aria-disabled="true">{t(label)} {mobile ? <NsCountSkeleton loading /> : <i><NsCountSkeleton loading /></i>}</span>);
+  const filters = (mobile: boolean) => labels.map((label, i) => <span key={i} className={mobile ? `mw-chip${i === 2 ? " on" : ""}` : i === 2 ? "on" : undefined} aria-disabled="true">{t(label)} {mobile ? <NsCountSkeleton loading sample="00" /> : <i><NsCountSkeleton loading sample="00" /></i>}</span>);
   const bones = <div className="ev2-bones"><span className="bone t" /><span className="bone" /><span className="bone w80" /><span className="bone w60" /></div>;
   const search = <span className="lsrch"><I n="search" />{t(PPX.search)}<kbd>/</kbd></span>;
   return <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={RCOL} mobileTop={false}
@@ -113,7 +113,7 @@ function PeopleView({ vm, data, design = false }: { vm: NsPeopleVM; data?: Event
       <Ph title={t(PPX.title)} sub={t(PPX.publicOnly)} acts={vm.bulk ? <span className="btnS"><I n="users" />{t(PPX.bulk)}</span> : undefined} />
       {vm.locked ? <div className="card ev2-empty"><div className="none2"><I n="lock" /><b>{t(vm.locked)}</b></div></div> : (
         <>
-          <div className="ptabs"><span className="seg3">{segs.map(([k, l, n]) => <span key={k} className={filter === k ? "on" : ""} {...go(() => { setFilter(k); setPage(0); })}>{t(l)} <i>{n}</i></span>)}</span><span className="sp" /><div className="tb">{search}</div></div>
+          <div className="ptabs"><span className="seg3">{segs.map(([k, l, n]) => <span key={k} className={filter === k ? "on" : ""} {...go(() => { setFilter(k); setPage(0); })}>{t(l)} <i><NsCountSkeleton loading={false} sample="00">{n}</NsCountSkeleton></i></span>)}</span><span className="sp" /><div className="tb">{search}</div></div>
           <div className="grid"><div className="col">{mix}
             <div className="card listcard ev2-l"><div className="thead"><span>{t(PPX.colPerson)}</span><span>{t(PPX.colNote)}</span><span>{t(PPX.colTouch)}</span><span /></div>
               <div className="lbody scroll">{shown.length ? listBody : <div className="none2"><b>{t(PPX.noMatch)}</b></div>}</div>
@@ -146,7 +146,7 @@ function PeopleView({ vm, data, design = false }: { vm: NsPeopleVM; data?: Event
       <div className="mw-top"><h2>{t(PPX.title)}</h2><span className="sp" /></div><div className="mw-sub">{t(PPX.publicOnly)}</div>
       {vm.locked ? <div className="card"><div className="mw-empty"><span className="mw-ic"><I n="lock" /></span><b>{t(vm.locked)}</b></div></div> : (
         <div className="card mw-list">
-          <div className="mw-choice">{segs.map(([k, l, n]) => <span key={k} className={`mw-chip${filter === k ? " on" : ""}`} {...go(() => setFilter(k))}>{t(l)} {n}</span>)}</div>
+          <div className="mw-choice">{segs.map(([k, l, n]) => <span key={k} className={`mw-chip${filter === k ? " on" : ""}`} {...go(() => setFilter(k))}>{t(l)} <NsCountSkeleton loading={false} sample="00">{n}</NsCountSkeleton></span>)}</div>
           {design ? <div className="inp mw-isrch"><I n="search" /><span>{t(PPX.search)}</span></div> : <TextBox cls="inp mw-isrch" icon="search" value={q} onChange={setQ} placeholder={t(PPX.search)} />}
           {filtered.length ? filtered.map((p) => (
             <div key={p.id} className="mw-row" {...go(() => { setSelId(p.id); setPersonOpen(true); window.scrollTo(0, 0); })}><Av cls="avM m" t={p.a} seed={p.seed} /><div className="m"><b>{p.nameM} <span>{p.sub}</span></b><div className="s"><span className={`ptag ${p.tag.k}`}>{t(p.tag.l)}</span>{p.note ? <span>{p.note}</span> : null}</div></div><span className="r"><I n="right" /></span></div>

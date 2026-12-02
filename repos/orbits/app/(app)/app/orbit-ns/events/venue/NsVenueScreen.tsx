@@ -17,6 +17,8 @@ import { nsCoverImageProps, nsCoverStyle } from "../../ns-cover";
 import { VenueRecordView } from "../../../orbit-2026/events/VenueRecord";
 import { Orbit2026Scope, ToastProvider } from "../../../orbit-2026/ui";
 import { NsShell } from "../../NsShell";
+import { NsBone } from "../../ns-loading";
+import { NsCountSkeleton } from "../../ns-count-skeleton";
 import { Av } from "../../ns-avatar";
 import { I, useNsText, type NsMsg, type NsTextFn } from "../../ns-ui";
 import { go } from "../../overlays/ns-overlay";
@@ -189,7 +191,7 @@ function desktopView(vm: NsVenueVM, t: T, tab: number, setTab: (n: number) => vo
   }
   return (
     <>{head}
-      <div className="ptabs"><span className="seg3">{tabs.map(([l, n], i) => <span key={i} className={i === tab ? "on" : ""} {...go(() => setTab(i))}>{t(l)}{n ? <> <i>{n}</i></> : null}</span>)}</span><span className="sp" />
+      <div className="ptabs"><span className="seg3">{tabs.map(([l, n], i) => <span key={i} className={i === tab ? "on" : ""} {...go(() => setTab(i))}>{t(l)}{n !== null ? <> <i style={{ visibility: n ? undefined : "hidden" }}><NsCountSkeleton loading={false} sample="00">{n}</NsCountSkeleton></i></> : null}</span>)}</span><span className="sp" />
         <Link className="btn3" href={detailHref(vm.eventId)}><I n="x" />{t(VX.exit)}</Link></div>
       {body}
     </>
@@ -293,7 +295,7 @@ function mobileView(vm: NsVenueVM, t: T, tab: number, setTab: (n: number) => voi
   }
   return (
     <>{nav}{top}{liveCard}
-      <div className="mw-tabs"><span className="seg3">{tabs.map(([l, n], i) => <span key={i} className={i === tab ? "on" : ""} {...go(() => setTab(i))}>{t(l)}{n ? <> <i>{n}</i></> : null}</span>)}</span></div>
+      <div className="mw-tabs"><span className="seg3">{tabs.map(([l, n], i) => <span key={i} className={i === tab ? "on" : ""} {...go(() => setTab(i))}>{t(l)}{n !== null ? <> <i style={{ visibility: n ? undefined : "hidden" }}><NsCountSkeleton loading={false} sample="00">{n}</NsCountSkeleton></i></> : null}</span>)}</span></div>
       {body}
     </>
   );
@@ -342,10 +344,16 @@ function Loading({ eventId }: { eventId: string }) {
   const view = useSearchParams()?.get("view");
   const heading = view === "record" ? t(VX.venueRecord) : view === "live" ? t(VX.title) : "\u00a0";
   const bones = <div className="card"><div className="ev2-bones"><span className="bone t" /><span className="bone w80" /><span className="bone w60" /><span className="bone w80" /></div></div>;
+  // Mode and round metadata arrive together. Reserve one typical round, not a guessed round count.
+  const tabs = (mobile: boolean) => view === "record" ? null : <div className={mobile ? "mw-tabs" : "ptabs"}><span className="seg3">
+    <span className="on" aria-disabled="true">{mobile ? <NsBone w={58} h={12} /> : t(VX.tabNow)}</span>
+    {([VX.tabRecs, mobile ? VX.tabAll : VX.tabPeople] as const).map((label, i) => <span key={i} aria-disabled="true">{t(label)} <i><NsCountSkeleton loading sample="00" /></i></span>)}
+    {mobile ? null : <span aria-disabled="true">{t(VX.tabAgenda)}</span>}
+  </span>{mobile ? null : <span className="sp" />}</div>;
   return (
     <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={rcol(360)} mobileBare
-      main={<><Back href={detailHref(eventId)} label={t(VX.toDetail)} /><Ph title={heading} /><div className="grid"><div className="col">{bones}{bones}</div><div className="col">{bones}</div></div></>}
-      mobile={<><NavM href={detailHref(eventId)} label={t(VX.toDetail)} /><div className="mw-top"><h2>{heading}</h2><span className="sp" /></div><div className="card mw-list">{[0, 1, 2].map((i) => <div className="mw-sk" key={i}><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>)}</div></>} />
+      main={<><Back href={detailHref(eventId)} label={t(VX.toDetail)} /><Ph title={heading} />{tabs(false)}<div className="grid"><div className="col">{bones}{bones}</div><div className="col">{bones}</div></div></>}
+      mobile={<><NavM href={detailHref(eventId)} label={t(VX.toDetail)} /><div className="mw-top"><h2>{heading}</h2><span className="sp" /></div>{tabs(true)}<div className="card mw-list">{[0, 1, 2].map((i) => <div className="mw-sk" key={i}><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>)}</div></>} />
   );
 }
 
@@ -379,3 +387,6 @@ function Live({ eventId }: { eventId: string }) {
 export function NsVenueScreen({ eventId, fixture }: { eventId: string; fixture?: NsVenueVM }) {
   return fixture ? <Screen vm={fixture} /> : <Live eventId={eventId} />;
 }
+
+// Shared route fallback can reserve the same venue count slots.
+export { Loading as NsVenueLoading };
