@@ -14,6 +14,7 @@ import { scheduleWithContactHref, stashScheduleContact } from "../../orbit-2026/
 import { useNetworkT } from "../../orbit-2026/network/ContactDrawer";
 import { networkApi } from "../../orbit-2026/network/network-api";
 import { NsShell } from "../NsShell";
+import { NsBone } from "../ns-loading";
 import { I, useNsText, type NsMsg, type NsText } from "../ns-ui";
 import { NsNetworkActions, stashNsDeleted, useNsNetworkActions, type NsActionsFixture } from "../network/NsNetworkActions";
 import { J, useMobile } from "../overlays/ns-overlay";
@@ -249,11 +250,13 @@ function BasisItem({ first, icon, text }: { first: boolean; icon: string; text: 
 }
 
 /** 手机头卡三格：やりとり 回 / 共通の知人 人 / 関係の強さ（没有数据的格不画）。 */
-function Nums({ vm }: { vm: NsContactVM }) {
+function Nums({ vm }: { vm: NsContactVM | null }) {
   const t = useNsText();
-  const cells: ReactNode[] = [<div key="talk"><span>{t(CX.numTalk)}</span><b>{vm.interactions}{t(CX.numTalkUnit) ? <small>{t(CX.numTalkUnit)}</small> : null}</b></div>];
-  if (vm.mutual !== null) cells.push(<div key="mutual"><span>{t(CX.numMutual)}</span><b>{vm.mutual}{t(CX.numMutualUnit) ? <small>{t(CX.numMutualUnit)}</small> : null}</b></div>);
-  if (vm.strength) cells.push(<div key="rel"><span>{t(CX.numStrength)}</span><span className="mw-pips">{[0, 1, 2].map((k) => <i key={k} className={k < vm.strength! ? "on" : ""} />)}</span></div>);
+  const pending = vm === null;
+  const count = (value: number | undefined, key: string) => <span data-ns-loading-key={key} data-ns-loading-type="number" style={{display:"inline-block",position:"relative",font:"inherit",letterSpacing:"inherit"}}>{pending?<><span aria-hidden="true" style={{visibility:"hidden",font:"inherit"}}>0</span><span style={{position:"absolute",left:0,right:0,top:"50%",height:"1em",transform:"translateY(-50%)",display:"flex",font:"inherit"}}><NsBone w="100%" h="100%" r={3}/></span></>:value}</span>;
+  const cells: ReactNode[] = [<div key="talk"><span>{t(CX.numTalk)}</span><b>{count(vm?.interactions,"contact-interactions")}{t(CX.numTalkUnit) ? <small>{t(CX.numTalkUnit)}</small> : null}</b></div>];
+  if (pending || vm?.mutual !== null) cells.push(<div key="mutual"><span>{t(CX.numMutual)}</span><b>{count(vm?.mutual ?? undefined,"contact-mutual")}{t(CX.numMutualUnit) ? <small>{t(CX.numMutualUnit)}</small> : null}</b></div>);
+  if (pending || vm?.strength) cells.push(<div key="rel"><span>{t(CX.numStrength)}</span><span className="mw-pips">{[0, 1, 2].map((k) => <i key={k} className={!pending && k < (vm?.strength ?? 0) ? "on" : ""}>{pending?<NsBone w="100%" h="100%" r="50%"/>:null}</i>)}</span></div>);
   return <div className="mw-nums" style={cells.length === 3 ? undefined : ({ ["--n" as string]: cells.length } as React.CSSProperties)}>{cells}</div>;
 }
 
@@ -265,7 +268,7 @@ function MobileLoading({ backLink }: { backLink: ReactNode }) {
     <>
       <div className="mw-nav">{backLink}<span className="sp" /><span className="ib3"><I n="more" /></span></div>
       <div className="card mw-hd c"><div className="mw-bones">{B("46%", "t")}{B("70%")}</div>
-        <div className="mw-nums">{[0, 1, 2].map((k) => <div key={k}><div className="mw-bones">{B("60%")}{B("40%", "t")}</div></div>)}</div></div>
+        <Nums vm={null} /></div>
       <div className="mw-add raised c q4">{([["send", CX.reach], ["mail", CX.mail], ["phone", CX.call], ["plus", CX.logShort]] as const).map(([icon, label]) => <div key={icon} className="off"><span className="ai"><I n={icon} /></span><b>{t(label)}</b></div>)}</div>
       <div className="card mw-nudge"><div className="ctx"><span className="bone th" /><div className="mw-bones">{B("40%")}{B("64%")}</div><span /></div><div className="mw-bones">{B("80%", "t")}{B("56%")}</div></div>
       <div className="card"><div className="mw-tl">{[0, 1, 2].map((k) => <div key={k}><span className="bone c ic" /><div className="mw-bones">{B("58%")}{B("86%")}</div></div>)}</div></div>

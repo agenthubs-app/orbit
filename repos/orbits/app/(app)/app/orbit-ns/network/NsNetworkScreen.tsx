@@ -163,11 +163,16 @@ function NsNetworkView({ vm, pending = false, tab, setTab, query, setQuery, filt
   const many = vm.many;
   const addedNames = vm.addedPeople.slice(0, 2).map((x) => x.name).join("、") + (vm.addedOthers ? t({ ja: " ほか {n} 人", zh: " 等 {n} 人", en: " and {n} more" }, { n: vm.addedOthers }) : "");
 
+  // Keep the numeric text baseline while its glyphs are unknown. An inline
+  // bone's middle alignment otherwise changes the line box and hero height.
+  const addedLabel = t({ ja: "{n} 今月", zh: "本月 {n} 人", en: "{n} this month" }, { n: "{n}" }).split("{n}");
+  const total = <span data-ns-loading-key="network-total" data-ns-loading-type="number" style={{ display: "inline-block", position: "relative" }}>{pending ? <><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center" }}><NsBone w="100%" h="1em" r={3} /></span></> : vm.total}</span>;
+
   const desktop = (
     <>
       <div className="phd">
         <div className="r1"><h2>{t({ ja: "人脈", zh: "人脉", en: "Network" })}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num">{pending ? <NsBone w="2em" h="1em" /> : vm.total}</b><span className="u">{t({ ja: "人", zh: "人", en: "people" })}</span>{fresh ? null : <span className="pill up"><em className="ar">↑</em> {pending ? <NsBone w="6em" h="1em" /> : t({ ja: "{n} 今月", zh: "本月 {n} 人", en: "{n} this month" }, { n: vm.addedThisMonth })}</span>}</div>
+        <div className="r2"><div className="hm"><b className="num">{total}</b><span className="u">{t({ ja: "人", zh: "人", en: "people" })}</span>{fresh ? null : <span className="pill up"><em className="ar">↑</em> {pending ? <>{addedLabel[0]}<NsBone w="1ch" h="1em" />{addedLabel[1]}</> : t({ ja: "{n} 今月", zh: "本月 {n} 人", en: "{n} this month" }, { n: vm.addedThisMonth })}</span>}</div>
           {!fresh && vm.addedPeople.length ? <div className="ctx"><span className="avs2">{vm.addedPeople.slice(0, 3).map((x) => <Av key={x.id} cls={`avM ${x.tone}`} t={x.initial} seed={x.id} avatar={x.avatar} />)}</span><span>{addedNames}</span></div> : null}</div>
       </div>
       <div className="ptabs"><span className="seg3">
@@ -239,8 +244,8 @@ function NsNetworkView({ vm, pending = false, tab, setTab, query, setQuery, filt
       <div className="mw-top"><h2>{t({ ja: "人脈", zh: "人脉", en: "Network" })}</h2></div>
       {fresh ? null : <div className="card mw-hero">
         <span className="l"><I n="users" />{t(many ? { ja: "全員", zh: "全部", en: "Everyone" } : { ja: "いまの人脈", zh: "现在的人脉", en: "Network now" })}</span>
-        <div className="v"><b>{pending ? <NsBone w="2em" h="1em" /> : vm.total}<small>{t({ ja: "人", zh: "人", en: "people" })}</small></b><span className="d"><span className="pill up sm"><em className="ar">↑</em> {pending ? <NsBone w="2em" h="1em" /> : vm.addedThisMonth}</span>{t({ ja: "今月", zh: "本月", en: "This month" })}</span></div>
-        <div className="mw-bars">{pending ? <NsBone w="100%" h="100%" /> : vm.monthlyAddedBars.map((v, k, arr) => <i key={k} className={k === arr.length - 1 ? "on" : ""} style={{ height: `${Math.max(v, 4)}%` }} />)}</div>
+        <div className="v"><b>{total}<small>{t({ ja: "人", zh: "人", en: "people" })}</small></b><span className="d"><span className="pill up sm"><em className="ar">↑</em> {pending ? <NsBone w="1ch" h="1em" /> : vm.addedThisMonth}</span>{t({ ja: "今月", zh: "本月", en: "This month" })}</span></div>
+        <div className="mw-bars">{(pending ? Array.from({ length: 12 }, () => 40) : vm.monthlyAddedBars).map((v, k, arr) => <i key={k} className={!pending && k === arr.length - 1 ? "on" : ""} style={{ height: `${Math.max(v, 4)}%`, ...(pending ? { background: "transparent" } : {}) }}>{pending ? <NsBone w="100%" h="100%" r={3} /> : null}</i>)}</div>
         <div className="mw-axis"><span>{t({ ja: "12月", zh: "12月", en: "Dec" })}</span><span>{t({ ja: "毎月の追加", zh: "每月新增", en: "Added per month" })}</span><span>{t({ ja: "11月", zh: "11月", en: "Nov" })}</span></div>
         {many && vm.tiers ? (() => {
           // network-mobile 画板 2：关系强度分段条 + 4 档人数（コア / やりとり / 新しい / 休眠中）。

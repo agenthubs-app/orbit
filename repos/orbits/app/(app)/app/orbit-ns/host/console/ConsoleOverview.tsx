@@ -31,9 +31,22 @@ export function ConsoleTrend({ vm, mobile }: {vm:HostConsoleVM;mobile?:boolean})
  const empty=mobile?<div className="mw-empty"><span className="mw-ic"><I n="chart" /></span><b>{t(HX.noSignups)}</b><span>{t(HX.noSignupsSub)}</span></div>:<div className="sec"><div className="hs2-emp h120"><div className="none2"><I n="chart" /><b>{t(HX.noSignups)}</b><span>{t(HX.noSignupsSub)}</span></div></div></div>;
  if(!tr)return <ConsoleCard title={HX.trend} right={<span>{t(HX.sincePublish)}</span>} mobile={mobile} cls={mobile?"":"anl hs2-trend"}>{empty}</ConsoleCard>;
  const max=Math.max(1,...tr.values);
- const bars=tr.values.map((n,i)=><i key={i} className={n?(i===tr.values.indexOf(max)?"on":""):"z"} style={{height:`${Math.max(4,n/max*100)}%`}} />);
- const peak=<>{t(HX.most)} <b className="num">{t(tr.peak)}{t(HX.peopleUnit)}</b></>;
- return <ConsoleCard title={HX.trend} right={<span>{t(HX.fourteen)}</span>} mobile={mobile} cls={mobile?"mw-stack s":"anl hs2-trend hs3-trend"}>{mobile?<><div className="mw-big m"><b>{vm.loading?<NsBone w="2em" h="1em" />:tr.week}</b><small>{t(HX.thisWeek)}</small><span className="sp" /><span className="pill flat sm">{t(HX.lastWeek,{n:tr.previous})}</span></div><div><div className="mw-bars">{vm.loading?<NsBone w="100%" h="100%" />:bars}</div><div className="mw-axis"><span>{tr.from}</span><span>{tr.to}</span></div></div><div className="mw-note"><span>{peak}</span></div></>:<div className="sec"><div className="hs3-tn"><b className="num">{vm.loading?<NsBone w="2em" h="1em" />:tr.week}</b><small>{t(HX.thisWeek)}</small><span className="pill flat">{t(HX.lastWeek,{n:tr.previous})}</span></div><div className="mcol">{vm.loading?<NsBone w="100%" h="100%" />:bars}</div><div className="mx"><span>{tr.from}</span><span>{tr.to}</span></div><div className="ms">{peak}</div></div>}</ConsoleCard>;
+ const values=vm.loading?Array.from({length:14},()=>0):tr.values;
+ const bars=values.map((n,i)=><i key={i} className={vm.loading?"":n?(i===tr.values.indexOf(max)?"on":""):"z"} style={{height:`${vm.loading?40:Math.max(4,n/max*100)}%`,...(vm.loading?{background:"transparent"}:{})}}>{vm.loading?<NsBone w="100%" h="100%" r={3} />:null}</i>);
+ const count=<TrendSlot pending={vm.loading} sample="00" slot="host-trend-week" type="number">{tr.week}</TrendSlot>;
+ const previousParts=t(HX.lastWeek,{n:"__NS_COUNT__"}).split("__NS_COUNT__");
+ const previous=<>{previousParts[0]}<TrendSlot pending={vm.loading} sample="00" slot="host-trend-previous" type="number">{tr.previous}</TrendSlot>{previousParts[1]}</>;
+ const from=<TrendSlot pending={vm.loading} sample="00/00" slot="host-trend-from">{tr.from}</TrendSlot>;
+ const to=<TrendSlot pending={vm.loading} sample="00/00" slot="host-trend-to">{tr.to}</TrendSlot>;
+ const peak=<>{t(HX.most)} <b className="num"><TrendSlot pending={vm.loading} sample="00/00 · 00" slot="host-trend-peak">{t(tr.peak)}</TrendSlot>{t(HX.peopleUnit)}</b></>;
+ return <ConsoleCard title={HX.trend} right={<span>{t(HX.fourteen)}</span>} mobile={mobile} cls={mobile?"mw-stack s":"anl hs2-trend hs3-trend"}>{mobile?<><div className="mw-big m"><b>{count}</b><small>{t(HX.thisWeek)}</small><span className="sp" /><span className="pill flat sm">{previous}</span></div><div><div className="mw-bars">{bars}</div><div className="mw-axis"><span>{from}</span><span>{to}</span></div></div><div className="mw-note"><span>{peak}</span></div></>:<div className="sec"><div className="hs3-tn"><b className="num">{count}</b><small>{t(HX.thisWeek)}</small><span className="pill flat">{previous}</span></div><div className="mcol">{bars}</div><div className="mx"><span>{from}</span><span>{to}</span></div><div className="ms">{peak}</div></div>}</ConsoleCard>;
+}
+
+// Reserve the actual text line, including its baseline, rather than introducing
+// an inline bone's own line box. Mobile .mw-big span rules need font inheritance.
+function TrendSlot({pending,sample,slot,type="text",children}:{pending?:boolean;sample:string;slot:string;type?:"text"|"number";children:ReactNode}) {
+ const font={font:"inherit",letterSpacing:"inherit"};
+ return <span data-ns-loading-key={slot} data-ns-loading-type={type} style={{display:"inline-block",position:"relative",...font}}>{pending?<><span aria-hidden="true" style={{visibility:"hidden",...font}}>{sample}</span><span style={{position:"absolute",left:0,right:0,top:"50%",height:"1em",transform:"translateY(-50%)",display:"flex",...font}}><NsBone w="100%" h="100%" r={3}/></span></>:children}</span>;
 }
 
 export function ConsoleMix({vm,mobile}:{vm:HostConsoleVM;mobile?:boolean}) {
