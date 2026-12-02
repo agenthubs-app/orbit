@@ -183,7 +183,7 @@
       "id": "W-NS-HW-M-pair-light",
       "app": "/app/home?nsgHome=1&nsgWidgets=pair",
       "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-      "board-index": 85,
+      "board-index": 170,
       "width": 390,
       "themes": [
         "light"
@@ -192,13 +192,14 @@
         {
           "waitFor": ".ns-m [data-ns-widget=\"week\"][data-ns-widget-state=\"ready\"]"
         }
-      ]
+      ],
+      "note": "手机逻辑画板 #86；每画板浅深两帧，工具使用帧索引。"
     },
     {
       "id": "W-NS-HW-M-pair-dark",
       "app": "/app/home?nsgHome=1&nsgWidgets=pair",
       "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-      "board-index": 85,
+      "board-index": 171,
       "width": 390,
       "themes": [
         "dark"
@@ -207,43 +208,46 @@
         {
           "waitFor": ".ns-m [data-ns-widget=\"week\"][data-ns-widget-state=\"ready\"]"
         }
-      ]
+      ],
+      "note": "手机逻辑画板 #86；每画板浅深两帧，工具使用帧索引。"
     },
     {
       "id": "W-NS-HW-M-notes-light",
       "app": "/app/home?nsgHome=1&nsgWidgets=notes",
       "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-      "board-index": 86,
+      "board-index": 172,
       "width": 390,
       "themes": [
         "light"
       ],
       "steps": [
         {
-          "waitFor": ".ns-d [data-ns-widget=\"nextAction\"]"
+          "waitFor": ".ns-m [data-ns-widget=\"nextAction\"][data-ns-widget-state=\"ready\"]"
         }
-      ]
+      ],
+      "note": "手机逻辑画板 #87；每画板浅深两帧，工具使用帧索引。"
     },
     {
       "id": "W-NS-HW-M-notes-dark",
       "app": "/app/home?nsgHome=1&nsgWidgets=notes",
       "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-      "board-index": 86,
+      "board-index": 173,
       "width": 390,
       "themes": [
         "dark"
       ],
       "steps": [
         {
-          "waitFor": ".ns-d [data-ns-widget=\"nextAction\"]"
+          "waitFor": ".ns-m [data-ns-widget=\"nextAction\"][data-ns-widget-state=\"ready\"]"
         }
-      ]
+      ],
+      "note": "手机逻辑画板 #87；每画板浅深两帧，工具使用帧索引。"
     },
     {
       "id": "W-NS-HW-M-empty-light",
       "app": "/app/home?nsgHome=1&nsgWidgets=empty",
       "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-      "board-index": 87,
+      "board-index": 174,
       "width": 390,
       "themes": [
         "light"
@@ -252,13 +256,14 @@
         {
           "waitFor": ".ns-m .mw-line"
         }
-      ]
+      ],
+      "note": "手机逻辑画板 #88；每画板浅深两帧，工具使用帧索引。"
     },
     {
       "id": "W-NS-HW-M-empty-dark",
       "app": "/app/home?nsgHome=1&nsgWidgets=empty",
       "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-      "board-index": 87,
+      "board-index": 175,
       "width": 390,
       "themes": [
         "dark"
@@ -267,43 +272,46 @@
         {
           "waitFor": ".ns-m .mw-line"
         }
-      ]
+      ],
+      "note": "手机逻辑画板 #88；每画板浅深两帧，工具使用帧索引。"
     },
     {
       "id": "W-NS-HW-M-loading-light",
       "app": "/app/home?nsgHome=1&nsgWidgets=loading",
       "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-      "board-index": 88,
+      "board-index": 176,
       "width": 390,
       "themes": [
         "light"
       ],
       "steps": [
         {
-          "waitFor": ".ns-d [data-ns-widget=\"nextAction\"]"
+          "waitFor": ".ns-m [data-ns-widget=\"nextAction\"][data-ns-widget-state=\"loading\"]"
         }
-      ]
+      ],
+      "note": "手机逻辑画板 #89；每画板浅深两帧，工具使用帧索引。"
     },
     {
       "id": "W-NS-HW-M-loading-dark",
       "app": "/app/home?nsgHome=1&nsgWidgets=loading",
       "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-      "board-index": 88,
+      "board-index": 177,
       "width": 390,
       "themes": [
         "dark"
       ],
       "steps": [
         {
-          "waitFor": ".ns-d [data-ns-widget=\"nextAction\"]"
+          "waitFor": ".ns-m [data-ns-widget=\"nextAction\"][data-ns-widget-state=\"loading\"]"
         }
-      ]
+      ],
+      "note": "手机逻辑画板 #89；每画板浅深两帧，工具使用帧索引。"
     },
     {
       "id": "W-NS-HW-M-edit-light",
       "app": "/app/home?nsgHome=1&nsgWidgets=edit&edit=1",
       "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-      "board-index": 89,
+      "board-index": 178,
       "width": 390,
       "themes": [
         "light"
@@ -312,13 +320,14 @@
         {
           "waitFor": ".ns-m .mwg-ed"
         }
-      ]
+      ],
+      "note": "手机逻辑画板 #90；每画板浅深两帧，工具使用帧索引。"
     },
     {
       "id": "W-NS-HW-M-edit-dark",
       "app": "/app/home?nsgHome=1&nsgWidgets=edit&edit=1",
       "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
-      "board-index": 89,
+      "board-index": 179,
       "width": 390,
       "themes": [
         "dark"
@@ -327,7 +336,8 @@
         {
           "waitFor": ".ns-m .mwg-ed"
         }
-      ]
+      ],
+      "note": "手机逻辑画板 #90；每画板浅深两帧，工具使用帧索引。"
     }
   ]
 }

@@ -97,7 +97,7 @@ export function homeNotes(answer: HomeNotesAnswer): { total: number; items: Home
   return { total: answer.total, items: answer.notes.slice(0, 3).map(row => {
     const rel = row.mentions.find(m => m.contactId) ?? row.mentions.find(m => m.eventId);
     return { key: row.id, title: row.title.trim() || row.body.split(/\r?\n/u).find(line => line.trim())?.trim() || "", body: row.body.replace(/\s+/gu, " ").trim(), plan: Boolean(row.usedForPlan), date: md(new Date(row.updatedAt)),
-      relation: rel ? { icon: rel.eventId ? "ticket" : "users", name: rel.displayText.replace(/^@/u, ""), id: rel.contactId, eventId: rel.eventId } : row.contactIds[0] ? { icon: "users", id: row.contactIds[0], name: null } : row.eventIds[0] ? { icon: "ticket", eventId: row.eventIds[0], name: null } : { icon: "note", name: W.unrelated }, href: `/app/tasks?tab=memo&note=${encodeURIComponent(row.id)}` };
+      relation: rel ? { icon: rel.eventId ? "ticket" : "users", name: rel.displayText.replace(/^@/u, ""), id: rel.contactId, eventId: rel.eventId } : row.contactIds[0] ? { icon: "users", id: row.contactIds[0], name: null } : row.eventIds[0] ? { icon: "ticket", eventId: row.eventIds[0], name: null } : { icon: "note", name: W.unrelated }, href: `/app/tasks?tab=memo&memo=${encodeURIComponent(row.id)}` };
   }) };
 }
 

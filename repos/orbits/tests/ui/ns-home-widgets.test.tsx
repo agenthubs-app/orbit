@@ -33,7 +33,7 @@ test("schedule uses local Monday bounds, excludes cancelled and ended, sorts and
 test("notes cap three, title from first body line, plan tag, actual associations and no relation", () => {
   const note = (id: string, extra = {}) => ({ id, title: "", body: "First line\nSecond", updatedAt: now.toISOString(), contactIds: [], eventIds: [], mentions: [], ...extra });
   const result = homeNotes({ total: 14, notes: [note("one", { usedForPlan: true, mentions: [{ contactId: "c", displayText: "@Alice" }] }), note("two", { eventIds: ["event"] }), note("three"), note("four")] });
-  assert.equal(result.total, 14); assert.equal(result.items.length, 3); assert.equal(result.items[0]!.title, "First line"); assert.equal(result.items[0]!.plan, true); assert.equal(result.items[0]!.relation.name, "Alice"); assert.equal(result.items[1]!.relation.eventId, "event"); assert.equal((result.items[2]!.relation.name as any).ja, "関連なし");
+  assert.equal(result.total, 14); assert.equal(result.items.length, 3); assert.equal(result.items[0]!.title, "First line"); assert.equal(new URL(result.items[0]!.href, "http://local").searchParams.get("memo"), "one"); assert.equal(result.items[0]!.plan, true); assert.equal(result.items[0]!.relation.name, "Alice"); assert.equal(result.items[1]!.relation.eventId, "event"); assert.equal((result.items[2]!.relation.name as any).ja, "関連なし");
 });
 test("next step keeps task binding and follows Task fallback priority", () => {
   const move = homeNextMove({ key: "task:id", source: "task", sourceId: "id", titlePreview: "Next", createdAt: now.toISOString(), draftAvailable: false, taskId: "task" });
