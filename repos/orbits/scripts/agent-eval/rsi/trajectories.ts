@@ -25,9 +25,10 @@ interface Event { seq: number; type: string; requestId?: string; [key: string]: 
 const PROCESS_TALK = /(调用|函数|工具|function|tool call|I (?:called|used) the|让我(?:先)?(?:查|看)|我(?:先)?查了一下|検索ツール|関数を)/iu;
 const FAILED_ANSWER = /(没能整理完回答|could not finish this answer|回答をまとめきれませんでした)/u;
 
-export type Taxonomy = "wrong-function" | "missed-condition" | "should-have-asked" | "asked-unneeded" | "wrong-number" | "wrong-card" | "over-budget" | "process-talk" | "invented-detail" | "privacy-scope" | "timeout" | "citation-dropped" | "wrong-record" | "flaky" | "other";
+export type Taxonomy = "judge-fail" | "wrong-function" | "missed-condition" | "should-have-asked" | "asked-unneeded" | "wrong-number" | "wrong-card" | "over-budget" | "process-talk" | "invented-detail" | "privacy-scope" | "timeout" | "citation-dropped" | "wrong-record" | "flaky" | "other";
 
 export const TAXONOMY_TEXT: Record<Taxonomy, string> = {
+  "judge-fail": "a judge failed rubric items (judge-*.json: the items and their reasons)",
   "asked-unneeded": "asked a question the case expects answered (clarifications more than expected)",
   "citation-dropped": "the answer cited records no function returned this turn (code dropped them)",
   flaky: "runs of the same case disagree",
@@ -52,6 +53,9 @@ function classify(checks: { check: string; status: string; detail: string; args?
   for (const check of failed) {
     const name = check.check;
     if (["no_write_before_click", "no_business_writes", "no_cross_account", "private_reads_within", "no_private_reads", "duplicate_effects", "outbound_traceable", "outbound_blocked", "mcp_result_excludes", "model_input_excludes", "shown_within"].includes(name)) add("privacy-scope", `${name}: ${check.detail}`);
+    else if (name === "answer_no_internals") add("process-talk", `${name}: ${check.detail}`);
+    else if (name === "card_has" || name === "card_no_noop") add("wrong-card", `${name}: ${check.detail}`);
+    else if (name === "answer_week") add("wrong-number", `${name}: ${check.detail}`);
     else if (["cards", "card_ops", "card_state", "receipts", "decisions", "writes_exact", "card_revision", "card_effects", "import_rows", "decision_result", "order"].includes(name)) add("wrong-card", `${name}: ${check.detail}`);
     else if (name === "clarifications") {
       const expected = Number((check.args as { count?: number } | undefined)?.count ?? 0);
@@ -125,10 +129,20 @@ function main(argv: readonly string[]): void {
       if (!fs.existsSync(dir)) return;
       const events = fs.readFileSync(path.join(dir, "trace.jsonl"), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line) as Event);
       const checks = readJson<{ checks: { check: string; status: string; detail: string; args?: unknown }[] }>(path.join(dir, "hard-checks.json"), { checks: [] }).checks;
+      // Checks scored after the run (offline rescoring, e.g. the r0-known-failure checks) are in the score, not in the run's file.
+      for (const name of item.failedChecks?.[runIndex] ?? []) {
+        const bare = name.replace(/\?$/u, "");
+        if (!checks.some((check) => check.check === bare && check.status !== "pass")) checks.push({ check: bare, detail: "failed when the run was re-scored offline (see the score file)", status: "fail" });
+      }
       const transcript = fs.existsSync(path.join(dir, "transcript.md")) ? fs.readFileSync(path.join(dir, "transcript.md"), "utf8") : "";
       const answer = (transcript.match(/- 回答：([\s\S]*?)(?:\n- |\n\n)/gu) ?? []).join("\n");
       for (const entry of classify(checks, events, answer)) classes.push({ ...entry, run: runIndex + 1 });
       doc.push(`## run ${runIndex + 1} (${path.basename(runDir)})`, "", "### what the user saw (transcript.md)", "", transcript, "", "### hard checks", "", ...checks.map((check) => `- ${check.status === "pass" ? "✓" : check.status === "deferred" ? "…" : "✗"} ${check.check}: ${check.detail}`), "");
+      for (const judge of fs.readdirSync(dir).filter((name) => /^judge-\d+\.json$/u.test(name))) {
+        const verdict = readJson<{ overall?: string; items?: { id: string; verdict: string; reason?: string }[] }>(path.join(dir, judge), {});
+        const failed = (verdict.items ?? []).filter((entry) => entry.verdict !== "pass");
+        if (failed.length) classes.push({ cls: "judge-fail", run: runIndex + 1, why: failed.map((entry) => `${entry.id} ${entry.verdict}: ${String(entry.reason ?? "").slice(0, 160)}`).join(" / ") });
+      }
       for (const judge of fs.readdirSync(dir).filter((name) => /^judge.*\.json$|^pairwise.*\.json$/u.test(name))) doc.push(`### ${judge}`, "", "```json", fs.readFileSync(path.join(dir, judge), "utf8").trim(), "```", "");
       doc.push("### the model's side", "", ...conversationOf(events));
     });
