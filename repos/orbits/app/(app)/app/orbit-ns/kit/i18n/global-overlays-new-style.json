@@ -83,33 +83,13 @@
   "zh": "最近搜索",
   "en": "Recent searches"
  },
- "こんな検索もできます": {
-  "zh": "也可以这样搜",
-  "en": "You can also search for"
- },
  "投資家": {
   "zh": "投资人",
   "en": "Investors"
  },
- "言葉の意味でも探します。「投資家」で VC・CVC・エンジェルもヒットします": {
-  "zh": "也按词义搜索：搜「投资人」也能找到 VC、CVC 和天使投资人",
-  "en": "Searches by meaning too: “Investors” also finds VCs, CVCs and angels"
- },
- "種類を切替": {
-  "zh": "切换类型",
-  "en": "Switch type"
- },
  "iOrbit に聞く": {
   "zh": "问 iOrbit",
   "en": "Ask iOrbit"
- },
- "意味検索 ON": {
-  "zh": "语义搜索：开",
-  "en": "Semantic search on"
- },
- "関連度順": {
-  "zh": "按相关度",
-  "en": "By relevance"
  },
  "推進中": {
   "zh": "推进中",
@@ -123,37 +103,13 @@
   "zh": "来自参加者",
   "en": "From attendees"
  },
- "コマンド": {
-  "zh": "命令",
-  "en": "Commands"
- },
- "意味検索": {
-  "zh": "语义搜索",
-  "en": "Semantic"
- },
  "高橋 美咲": {
   "zh": "高橋 美咲",
   "en": "高橋 美咲"
  },
- "近い条件なら": {
-  "zh": "试试相近的条件",
-  "en": "Try a close match"
- },
  "製造業": {
   "zh": "制造业",
   "en": "Manufacturing"
- },
- "ほかの方法": {
-  "zh": "其他办法",
-  "en": "Other ways"
- },
- "検索中…": {
-  "zh": "正在搜索…",
-  "en": "Searching…"
- },
- "検索できませんでした。もう一度お試しください": {
-  "zh": "搜索失败，请重试",
-  "en": "Search failed. Try again."
  },
  "再試行": {
   "zh": "重试",
@@ -663,18 +619,6 @@
   "zh": "在找制造业销售渠道的人",
   "en": "Seeking mfg sales channels"
  },
- "先月会った人": {
-  "zh": "上个月见过的人",
-  "en": "People I met last month"
- },
- "勝どきのイベント": {
-  "zh": "勝どき的活动",
-  "en": "Events in Kachidoki"
- },
- "人 · 2": {
-  "zh": "人 · 2",
-  "en": "People · 2"
- },
  "美咲": {
   "zh": "美咲",
   "en": "美咲"
@@ -691,10 +635,6 @@
   "zh": "6/21（周六）18:30 · 勝どき",
   "en": "6/21 (Sat) 18:30 · Kachidoki"
  },
- "会話 · 1": {
-  "zh": "对话 · 1",
-  "en": "Chats · 1"
- },
  "さんへの返信を考える": {
   "zh": "：想想怎么回复",
   "en": ": work out a reply"
@@ -702,22 +642,6 @@
  "iOrbit · 水曜": {
   "zh": "iOrbit · 周三",
   "en": "iOrbit · Wed"
- },
- "意味で検索：「投資家」に関係する": {
-  "zh": "语义搜索：与「投资人」相关的",
-  "en": "Semantic search: related to “Investors”"
- },
- "23人": {
-  "zh": "23 人",
-  "en": "23 people"
- },
- "（一致 9 · 関連 14）": {
-  "zh": "（匹配 9 · 相关 14）",
-  "en": " (9 matches · 14 related)"
- },
- "人 · 23": {
-  "zh": "人 · 23",
-  "en": "People · 23"
  },
  "役職：パートナー（VC）": {
   "zh": "职位：合伙人（VC）",
@@ -775,41 +699,9 @@
   "zh": "半导体 贸易公司",
   "en": "semiconductor trading"
  },
- "紹介ルートを iOrbit に聞く": {
-  "zh": "问 iOrbit 找引荐路径",
-  "en": "Ask iOrbit for an intro path"
- },
- "「半導体 商社」につながりそうな人をたどる": {
-  "zh": "顺着人脉找可能连到「半导体 贸易公司」的人",
-  "en": "Find links to “semiconductor trading”"
- },
- "イベントで探す": {
-  "zh": "在活动中找",
-  "en": "Find at events"
- },
- "半導体・商社の人が来るイベント": {
-  "zh": "半导体、贸易公司的人会来的活动",
-  "en": "Events with chip & trading people"
- },
  "伊藤": {
   "zh": "伊藤",
   "en": "伊藤"
- },
- "意味で検索：「製造業の販路を探している人」に関係する": {
-  "zh": "语义搜索：与「在找制造业销售渠道的人」相关的",
-  "en": "Semantic search: related to “People looking for manufacturing sales channels”"
- },
- "12人": {
-  "zh": "12 人",
-  "en": "12 people"
- },
- "（一致 4 · 関連 8）": {
-  "zh": "（匹配 4 · 相关 8）",
-  "en": " (4 matches · 8 related)"
- },
- "人 · 12": {
-  "zh": "人 · 12",
-  "en": "People · 12"
  },
  "メモ：製造業の販路を探している": {
   "zh": "笔记：在找制造业销售渠道",
@@ -1995,17 +1887,9 @@
   "zh": "清除",
   "en": "Clear"
  },
- "移動": {
-  "zh": "移动",
-  "en": "Move"
- },
  "開く": {
   "zh": "打开",
   "en": "Open"
- },
- "イベント · 1": {
-  "zh": "活动 · 1",
-  "en": "Events · 1"
  },
  "iOrbit に聞く：「高橋」": {
   "zh": "问 iOrbit：「高橋」",
@@ -2014,18 +1898,6 @@
  "iOrbit に聞く：「投資家」": {
   "zh": "问 iOrbit：「投资人」",
   "en": "Ask iOrbit: “Investors”"
- },
- "「半導体 商社」に一致する人はいません": {
-  "zh": "没有与「半导体 贸易公司」匹配的人",
-  "en": "No one matches “semiconductor trading”"
- },
- "286人の名前・会社・役職・メモを探しました": {
-  "zh": "已搜索 286 人的姓名、公司、职位和笔记",
-  "en": "Searched names, companies, titles and notes of 286 people"
- },
- "12人 · 業界で絞り込む": {
-  "zh": "12 人 · 按行业筛选",
-  "en": "12 people · filter by industry"
  },
  "iOrbit に聞く：「伊藤」": {
   "zh": "问 iOrbit：「伊藤」",
@@ -2434,5 +2306,17 @@
  "書く": {
   "zh": "去填写",
   "en": "Write"
+ },
+ "検索できませんでした": {
+  "zh": "搜索失败",
+  "en": "Search failed"
+ },
+ "iOrbit に聞く：「半導体 商社」": {
+  "zh": "问 iOrbit：「半导体 贸易公司」",
+  "en": "Ask iOrbit: “semiconductor trading”"
+ },
+ "「半導体 商社」に一致する結果はありません": {
+  "zh": "没有与「半导体 贸易公司」匹配的结果",
+  "en": "No results for “semiconductor trading”"
  }
 }

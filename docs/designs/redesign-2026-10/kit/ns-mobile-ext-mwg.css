@@ -31,6 +31,10 @@ html .m3.mw .mwg-qb .cn { font-size: 14px; color: var(--acc-ink); flex: none; }
 html .m3.mw[data-theme="dark"] .mwg-qb .cn { color: var(--acc); }
 /* 搜索命中的字（主色） */
 html .m3.mw .mwg-hl { font-style: normal; color: var(--acc-ink); }
+/* 12-02 搜索极简：結果なし / 検索できない = 卡里一句安静的话（+ 主色文字「再試行」），高度同一行列表行 */
+html .m3.mw .mwg-q1 { display: flex; align-items: center; gap: 12px; min-height: 50px; font-size: 14px; color: var(--ink-2); }
+html .m3.mw .mwg-q1 a { color: var(--acc-ink); }
+html .m3.mw[data-theme="dark"] .mwg-q1 a { color: var(--acc); }
 html .m3.mw[data-theme="dark"] .mwg-hl { color: var(--acc); }
 
 /* 利用回数の内訳：一项 = 名称 + 已用 / 上限 + 细条（用完 = 深色条）+ 一句 */
