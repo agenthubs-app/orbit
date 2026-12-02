@@ -809,7 +809,9 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
           const chosen = target?.set.options.find((option) => (product && option.ref?.id === product) || option.optionId === key || option.capability === key)
             // RSI p1 fix (t00 judges, AE-CON-001): `create_new` means "none of the records offered — make a new one"; an engine
             // that offers it as a plain choice (no record behind it, not the legacy capability) gets the one option without a ref.
-            ?? (key === "create_new" && target && target.set.options.filter((option) => !option.ref).length === 1 ? target.set.options.find((option) => !option.ref) : undefined);
+            ?? (key === "create_new" && target && target.set.options.filter((option) => !option.ref).length === 1 ? target.set.options.find((option) => !option.ref) : undefined)
+            // …or, when the engine hung a record on every option, the one option whose label says it makes a new record.
+            ?? (key === "create_new" && target && target.set.options.filter((option) => /新建|新增|新規|新しく|\b(create|new)\b/iu.test(option.label)).length === 1 ? target.set.options.find((option) => /新建|新增|新規|新しく|\b(create|new)\b/iu.test(option.label)) : undefined);
           transcript.push(`**用户点选**（${clientName}）：${chosen ? `「${chosen.label}」` : `「${key}」`}${target ? `（${target.row.requestId} 下的 ${target.set.clarificationId}）` : "（没有可点的方向）"}`, "");
           if (!target || !chosen) {
             unsupported.push({ reason: target ? `option ${key} is not among the options offered (${target.set.options.map((option) => (option.ref?.id ? fixtureIdOf(option.ref.id) ?? option.ref.id : option.optionId)).join(", ")})` : "no open question to click under", step: index, word });

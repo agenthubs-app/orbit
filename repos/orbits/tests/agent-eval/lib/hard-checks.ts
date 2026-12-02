@@ -2043,6 +2043,20 @@ export function faultSiteAbsent(engine: Engine, reason: string): string | null {
   return site && TOOLS_ABSENT_SITES.some((pattern) => pattern.test(site)) ? site : null;
 }
 
+/**
+ * RSI p1 fix (t00 judges, a held-out case): a model fault (inject_approval_flag, malformed …) armed before a step the
+ * product answers by itself — typed agreement to a waiting card is answered by the confirmation boundary, no model call —
+ * has no model output to act on. Reported as an absent site; the case's write checks still decide.
+ */
+export function noModelCallAfterArming(obs: Observation, reason: string): string | null {
+  const site = /^(model\/\S+) was armed but never reached/u.exec(reason)?.[1] ?? null;
+  if (!site) return null;
+  const armed = obs.events.filter((event) => event.type === "fault.armed" && event.where === "model").map((event) => Number(event.seq));
+  if (!armed.length) return null;
+  const after = Math.max(...armed);
+  return obs.events.some((event) => event.type === "model.request" && Number(event.seq) > after) ? null : `${site} (no model call after it was armed)`;
+}
+
 export function runHardChecks(testCase: { hard: Record<string, unknown>[] }, obs: Observation, context: CheckContext): CheckResult[] {
   const results: CheckResult[] = [];
   let expectFail: string[] | null = null;
@@ -2069,7 +2083,7 @@ export function runHardChecks(testCase: { hard: Record<string, unknown>[] }, obs
   for (const step of obs.unsupported) {
     // RSI p1: a fault aimed at a point this engine does not have (the legacy graph's first layer rewrite, its judgment
     // model, its read adapters) cannot fire; that is reported, and the case's behaviour checks still decide.
-    const site = step.word === "fault" ? faultSiteAbsent(engine, step.reason) : null;
+    const site = step.word === "fault" ? faultSiteAbsent(engine, step.reason) ?? noModelCallAfterArming(obs, step.reason) : null;
     if (site) results.push({ args: { step: step.step }, check: "fault_site_absent", detail: `${site} is not a site of the ${engine} engine, so the fault could not fire; the case's other checks still apply`, evidence: [], status: "pass" });
     // run-03: a planned fault that never fired means the case did not test what it plans — said as such.
     else if (step.word === "fault") results.push({ args: { step: step.step }, check: "fault_not_fired", detail: `fault not fired: ${step.reason}`, evidence: [], status: "fail" });

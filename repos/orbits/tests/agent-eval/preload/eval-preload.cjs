@@ -687,9 +687,10 @@ function observePg() {
     if (!kind || !tables.length || tables.every((table) => table.startsWith("pg_") || table.startsWith("information_schema"))) return Reflect.apply(original, this, arguments);
     const params = (Array.isArray(values) ? values : Array.isArray(config?.values) ? config.values : []).map(shortParam);
     // RSI p1 fix (t00 judges): a `<kind>.read` fault reaches the tool-use engine at its own read: a SELECT on orbit_records
-    // for that collection made while the engine runs (node "tools") fails with a source error, as the legacy read adapter
+    // for that collection made while the case runs on the tools engine fails with a source error, as the legacy read adapter
     // did. The engine's functions report the source as unreadable.
-    if (kind === "read" && currentNode() === "tools" && tables.includes("orbit_records")) {
+    // (pg queries run outside the request's node context, so the engine is told by the case's eval setting.)
+    if (kind === "read" && state.settings?.engine === "tools" && tables.includes("orbit_records")) {
       const rawParams = Array.isArray(values) ? values : Array.isArray(config?.values) ? config.values : [];
       const READ_COLLECTIONS = { "memo.read": "notes", "todo.read": "tasks", "contact.read": "contacts", "schedule.read": "personal_schedule_items" };
       const hit = Object.entries(READ_COLLECTIONS).find(([where, collection]) => state.faults.some((fault) => fault.where === where) && (rawParams.some((value) => value === collection || (Array.isArray(value) && value.includes(collection))) || new RegExp(`'${collection}'`, "u").test(text)));
