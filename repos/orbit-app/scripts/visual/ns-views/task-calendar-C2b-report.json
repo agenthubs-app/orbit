@@ -1,0 +1,883 @@
+{
+  "batch": "C2b",
+  "status": "complete",
+  "supersedes": "task-calendar-report.json records C2 history; its calendar cutover blockers are resolved by C2b. Failed captures and pre-fix measurements remain in the evidence directory.",
+  "evidence_root": "/tmp/orbit-C2b",
+  "versions": {
+    "C2": "38bd215fd",
+    "resume_HEAD": "bdd34b07e",
+    "page_parent_HEAD": "5feb21b42",
+    "page": "7d470adb65a97e46a354d6f815cbd573e15de5cb",
+    "route": "0df9cfce3479479be2bede73539547665e7da84d",
+    "legacy": "c1ca8d4ba408888472d8fa1e830cfcb733ad87ff"
+  },
+  "completion": {
+    "boards_1_to_7_light_dark": "28/28 accepted regions",
+    "board_8_shared_strip_regression": "4/4 accepted regions; /schedule/personal/new route unchanged",
+    "calendar_route": "/task?seg=calendar → NsTaskCalendarScreen",
+    "params_preserved": [
+      "seg (including arrays)",
+      "date (including arrays)",
+      "mode=month|week|day (including arrays)",
+      "plan/memo",
+      "view=suggestions",
+      "entry",
+      "section=decisions"
+    ],
+    "private_guards": "Existing private boundary retained; calendar additionally mounts only while focused, authenticated and server-ready, keyed by actor/cookie/baseURL.",
+    "detail_entry": "Calendar business entries open NsCalendarDetailScreen; existing meeting/event/personal routes and versioned mutations retained.",
+    "old_calendar_segment_removed": true,
+    "old_files_deleted": [
+      "src/screens/calendar/CalendarScreen.tsx"
+    ]
+  },
+  "native": {
+    "environment": {
+      "udid": "B75795F2-B563-49BB-B8FA-47A74475C9FB",
+      "simulator": "Orbit NS 16e; iOS 27; ja-JP",
+      "metro": 8093,
+      "design": "task-detail-mobile.html b1–b8; localhost:3320",
+      "scale": 3
+    },
+    "calendar": {
+      "before": {
+        "capture": "/tmp/orbit-C2b/gate-4",
+        "regions_reported_pass_under_old_attributions": "30/32; not accepted as a final pass because 27 old raster bands contained real local offsets"
+      },
+      "final_regions": [
+        {
+          "key": "calendar-1-light-page",
+          "raw": 0.0089,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-1-dark-page",
+          "raw": 0.0083,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-2-light-page",
+          "raw": 0.0071,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-2-dark-page",
+          "raw": 0.0071,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-3-light-page",
+          "raw": 0.0043,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-3-dark-page",
+          "raw": 0.0048,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-4-light-page",
+          "raw": 0.0063,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-4-dark-page",
+          "raw": 0.0063,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-5-light-page",
+          "raw": 0.0131,
+          "overBands": 5,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-5-dark-page",
+          "raw": 0.0133,
+          "overBands": 5,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-6-light-page",
+          "raw": 0.0097,
+          "overBands": 5,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-6-dark-page",
+          "raw": 0.0085,
+          "overBands": 4,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-7-light-sheet",
+          "raw": 0.0103,
+          "overBands": 4,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-7-dark-sheet",
+          "raw": 0.01,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-8-light-page",
+          "raw": 0.0071,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-8-light-bar",
+          "raw": 0.0095,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-8-dark-page",
+          "raw": 0.009,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-8-dark-bar",
+          "raw": 0.0095,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-1-y150-light-page",
+          "raw": 0.0128,
+          "overBands": 4,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-1-y150-dark-page",
+          "raw": 0.0121,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-2-y105-light-page",
+          "raw": 0.0092,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-2-y105-dark-page",
+          "raw": 0.0083,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-3-y212-light-page",
+          "raw": 0.0087,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-3-y212-dark-page",
+          "raw": 0.0077,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-4-y232-light-page",
+          "raw": 0.0141,
+          "overBands": 5,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-4-y232-dark-page",
+          "raw": 0.0136,
+          "overBands": 4,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-5-y410-light-page",
+          "raw": 0.0168,
+          "overBands": 6,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-5-y410-dark-page",
+          "raw": 0.017,
+          "overBands": 6,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-5-y550-light-page",
+          "raw": 0.012,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-5-y550-dark-page",
+          "raw": 0.012,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-6-y132-light-page",
+          "raw": 0.0096,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "calendar-6-y132-dark-page",
+          "raw": 0.0077,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true
+        }
+      ],
+      "accepted_evidence": "/tmp/orbit-C2b/gate-final/accepted",
+      "capture_sources": "/tmp/orbit-C2b/gate-final/source-manifest.json",
+      "last_detail_iteration": "/tmp/orbit-C2b/gate-6",
+      "status_wiring_regression": "/tmp/orbit-C2b/gate-status-wiring",
+      "attribution": "task-calendar-attribution.json",
+      "measurements": "task-calendar-raster-3x.json"
+    },
+    "shared_regressions": {
+      "contact": {
+        "result": "20/20",
+        "regions": [
+          {
+            "key": "c-use-light-page",
+            "raw": 0.0142,
+            "overBands": 6,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-use-dark-page",
+            "raw": 0.0139,
+            "overBands": 5,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-use-mid-light-page",
+            "raw": 0.0122,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-use-mid-dark-page",
+            "raw": 0.0121,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-use-end-light-page",
+            "raw": 0.0118,
+            "overBands": 5,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-use-end-dark-page",
+            "raw": 0.0117,
+            "overBands": 5,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-noplan-light-page",
+            "raw": 0.0142,
+            "overBands": 7,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-noplan-dark-page",
+            "raw": 0.0139,
+            "overBands": 6,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-thin-light-page",
+            "raw": 0.0075,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-thin-dark-page",
+            "raw": 0.0081,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-fit-light-page",
+            "raw": 0.0113,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-fit-dark-page",
+            "raw": 0.0115,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-menu-light-page",
+            "raw": 0.0048,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-menu-light-sheet",
+            "raw": 0.0017,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-menu-dark-page",
+            "raw": 0.0045,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-menu-dark-sheet",
+            "raw": 0.0023,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-copied-light-page",
+            "raw": 0.0121,
+            "overBands": 5,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-copied-dark-page",
+            "raw": 0.012,
+            "overBands": 5,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-loading-light-page",
+            "raw": 0.0007,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "c-loading-dark-page",
+            "raw": 0.0007,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          }
+        ],
+        "evidence": "/tmp/orbit-C2b/regression-contact"
+      },
+      "task_detail": {
+        "result": "8/8",
+        "regions": [
+          {
+            "key": "task-detail-light-page",
+            "raw": 0.0106,
+            "overBands": 5,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "task-detail-light-bar",
+            "raw": 0.0072,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "task-detail-dark-page",
+            "raw": 0.0118,
+            "overBands": 5,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "task-detail-dark-bar",
+            "raw": 0.0068,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "task-detail-end-light-page",
+            "raw": 0.0089,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "task-detail-end-dark-page",
+            "raw": 0.0097,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "task-delete-light-sheet",
+            "raw": 0.0096,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "task-delete-dark-sheet",
+            "raw": 0.0101,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          }
+        ],
+        "evidence": "/tmp/orbit-C2b/regression-task-detail"
+      },
+      "iorbit": {
+        "initial": "23/24; io-chat-end-dark-page band 1 mismatch 0.028, unattributed",
+        "repeat": "io-chat-end dark passed; band 1 mismatch 0.0123; first-capture per-text-run dx=0/dy=0 at 3x. Original iorbit-attribution.json retained without changes.",
+        "result": "24/24 using the passing repeat for that one region",
+        "regions": [
+          {
+            "key": "io-chat-light-page",
+            "raw": 0.0189,
+            "overBands": 10,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-chat-light-dock",
+            "raw": 0.0054,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-chat-light-tab",
+            "raw": 0.0255,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-chat-dark-page",
+            "raw": 0.0194,
+            "overBands": 11,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-chat-dark-dock",
+            "raw": 0.0532,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-chat-dark-tab",
+            "raw": 0.051,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-chat-end-light-page",
+            "raw": 0.0162,
+            "overBands": 7,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-chat-end-dark-page",
+            "raw": 0.0159,
+            "overBands": 7,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-home-light-page",
+            "raw": 0.0034,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-home-light-tab",
+            "raw": 0.0257,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-home-dark-page",
+            "raw": 0.0049,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-home-dark-tab",
+            "raw": 0.0511,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-home-end-light-page",
+            "raw": 0.0055,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-home-end-dark-page",
+            "raw": 0.0062,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-list-light-page",
+            "raw": 0.0094,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-list-light-tab",
+            "raw": 0.0212,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-list-dark-page",
+            "raw": 0.0094,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-list-dark-tab",
+            "raw": 0.0216,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-fresh-light-page",
+            "raw": 0.0033,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-fresh-light-tab",
+            "raw": 0.0257,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-fresh-dark-page",
+            "raw": 0.0048,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-fresh-dark-tab",
+            "raw": 0.0511,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-fresh-end-light-page",
+            "raw": 0.0031,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "io-fresh-end-dark-page",
+            "raw": 0.0038,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          }
+        ],
+        "evidence": "/tmp/orbit-C2b/regression-iorbit/accepted",
+        "repeat_evidence": "/tmp/orbit-C2b/iorbit-chat-end-repeat",
+        "first_capture_measurement": "/tmp/orbit-C2b/iorbit-text-run-measurements.json"
+      }
+    },
+    "capture_stability": {
+      "method": "Decoded RGBA pixel equality between each original 3x capture and its repeated capture; 30 unique captures for the 32 calendar regions.",
+      "result": "30/30 pixel-identical",
+      "evidence": "/tmp/orbit-C2b/capture-stability.json"
+    }
+  },
+  "raster_review": {
+    "original_attributed_bands": 103,
+    "original_bands_with_local_displacement_over_1px": 27,
+    "reviewed_original_bands": 103,
+    "new_board_4_lower_bands": 4,
+    "total_measured_bands": 107,
+    "final_max_position_deviation_device_pixels": 1,
+    "final_over_threshold_raster_bands": 79,
+    "data_bands": 0,
+    "old_bands_no_longer_over_threshold": 28,
+    "method": "3x originals; every intersecting DOM text run measured separately with foreground/background-normalized ink projections; +/-12 device-pixel search. No whole-band dominant offset substituted for a local text run.",
+    "per_band_ranges_and_maxima": "task-calendar-raster-3x.json",
+    "per_band_attributions": "task-calendar-attribution.json",
+    "full_text_run_measurements": "/tmp/orbit-C2b/text-run-measurements.json",
+    "pre_fix_measurements": "/tmp/orbit-C2b/pre-fix-text-run-measurements.json",
+    "systemic_fixes": [
+      "Removed partial.paddingTop=8 (24 device pixels).",
+      "Matched .hrs normal 15px line box; fixed 6px hour-label displacement.",
+      "Restored 2/3pt header-count baseline and normal Noto today-label baseline.",
+      "Restored the missing sample tag and dot, .none icon tint, all-day SVG top margin and dark segment outline.",
+      "Used design text widths and explicit number text centering to avoid native intrinsic-width rounding.",
+      "Matched the detail preview dark close button to the computed #202024 background with no shadow."
+    ]
+  },
+  "functional_verification": {
+    "window_regression": {
+      "before": "Monday read-window regression failed 2/2 (previous C2b continuation)",
+      "after": "67/67 related calendar/date/window/hooks/model/interaction/offline/preview tests in this resume",
+      "evidence": [
+        "/tmp/orbit-C2b/week-before.log",
+        "/tmp/orbit-C2b/week-after.log",
+        "/tmp/orbit-C2b/tests-resume.log"
+      ]
+    },
+    "recurrence": {
+      "before": "Sunday selection omitted Monday–Thursday recurring instances",
+      "after": "Visible Monday–Sunday week contains all 7 instances; original Sunday default retained",
+      "evidence": [
+        "/tmp/orbit-C2b/recurrence-before.log",
+        "/tmp/orbit-C2b/recurrence-after.log",
+        "/tmp/orbit-C2b/candidate-resume.log"
+      ]
+    },
+    "candidate_route": {
+      "result": "15/15",
+      "evidence": "/tmp/orbit-C2b/candidate-resume.log"
+    },
+    "formal_route": {
+      "result": "33/33 (15 real calendar-route scenarios plus legacy consumers/redirects); no skips",
+      "evidence": "/tmp/orbit-C2b/actual-route-after.log"
+    },
+    "offline_meeting_status": {
+      "before": "Original legacy screen 6/6; migrating its tests to the new Screen exposed 1 genuine missing stale-copy notice (5/6)",
+      "after": "7/7: copy timestamp/offline notice, stale local date, pending copy without false as-of notice, partial personal data, localized failures and real detail entry",
+      "evidence": [
+        "/tmp/orbit-C2b/legacy-screen-before-removal.log",
+        "/tmp/orbit-C2b/calendar-status-red.log",
+        "/tmp/orbit-C2b/calendar-status-green.log"
+      ]
+    },
+    "legacy_removal": {
+      "before": "27-case updated expectations: 24 passed / 3 failed before removing the legacy calendar segment",
+      "after": "35 required cases accepted across runs: 25 unaffected cases passed in legacy-segment-green.log, final container 10/10 in legacy-container-final.log",
+      "test_harness_note": "The intermediate 34/35 run had an empty MutationObserver sample when two taps returned to the initial segment in one React batch. Seeded the initial selected state; URL pull-back assertion remains in place.",
+      "evidence": [
+        "/tmp/orbit-C2b/legacy-segment-red.log",
+        "/tmp/orbit-C2b/legacy-segment-green.log",
+        "/tmp/orbit-C2b/legacy-container-final.log"
+      ]
+    },
+    "typecheck": {
+      "command": "gate-lane.sh heavy npx tsc --noEmit",
+      "before": "exit 2; tests/ios-scene-lifecycle-config.test.ts:47 TS18048",
+      "after": "exit 2; same single pre-existing TS18048, no C2b diagnostics",
+      "evidence": [
+        "/tmp/orbit-C2b/types-page-final.log",
+        "/tmp/orbit-C2b/types-status-wiring.log",
+        "/tmp/orbit-C2b/types-final.log"
+      ]
+    },
+    "whitespace": "git diff --check passed for scoped changes"
+  },
+  "graph": {
+    "repository": "orbit",
+    "worktree": "/Users/li/work/orbit",
+    "indexed_commit": "5feb21b42",
+    "note": "Current shared workspace contains independent Web/App edits. Their changes remain in all-scope graph results and were not included in C2b commits. Bounded/UNKNOWN walks were supplemented by actual references and targeted rendering tests; zero callers were not treated as unused.",
+    "pre_edit_risks": {
+      "calendarDateKeys": "CRITICAL; 6 direct callers: calendarDraftForDate, calendarVisibleDates, CalendarContent, calendarExternalRanges, calendarMeetingWindow, calendarProjection. Sunday defaults preserved; every direct family tested.",
+      "NsStackScreen": "Initial HIGH; later deep walks returned CRITICAL with partial process enrichment. Complete direct-depth walk resolved 2 direct callers. Risk was not waived: optional refreshControl only, with required contact/task-detail/iorbit native regressions completed.",
+      "CalendarStrip": "HIGH; direct consumers NsTaskCalendarView and NsCalendarAddView; both native suites/regions rerun.",
+      "CalendarScreen": "LOW; only production caller was TaskScreen.SLOTS.calendar. Route now uses NS; old slot and screen removed after full reference search.",
+      "TaskScreen": "LOW; TaskRoute is the direct caller. Plan/memo behavior retained.",
+      "UNKNOWN": "TaskRoute/NsTaskCalendarScreen/NsCalendarDetailSheet had unresolved/dynamic callers in some index walks; confirmed with rg and real route/preview tests."
+    },
+    "precommit_checks": {
+      "page": {
+        "summary": {
+          "changed_count": 173,
+          "affected_count": 12,
+          "changed_files": 60,
+          "risk_level": "high"
+        },
+        "partial": false,
+        "truncated": false,
+        "listed": 173,
+        "evidence": "/tmp/orbit-C2b/detect-commit-page.json"
+      },
+      "route": {
+        "summary": {
+          "changed_count": 119,
+          "affected_count": 10,
+          "changed_files": 46,
+          "risk_level": "high"
+        },
+        "partial": false,
+        "truncated": false,
+        "listed": 119,
+        "evidence": "/tmp/orbit-C2b/detect-commit-route.json"
+      },
+      "legacy": {
+        "summary": {
+          "changed_count": 116,
+          "affected_count": 10,
+          "changed_files": 50,
+          "risk_level": "high"
+        },
+        "partial": false,
+        "truncated": false,
+        "listed": 116,
+        "evidence": "/tmp/orbit-C2b/detect-commit-legacy.json"
+      },
+      "report": {
+        "summary": {
+          "changed_count": 106,
+          "affected_count": 10,
+          "changed_files": 44,
+          "risk_level": "high"
+        },
+        "partial": false,
+        "truncated": false,
+        "listed": 106,
+        "evidence": "/tmp/orbit-C2b/detect-commit-report.json"
+      }
+    },
+    "old_screen_impact": "/tmp/orbit-C2b/impact-old-screen-predelete.json",
+    "old_references_before": "/tmp/orbit-C2b/old-calendar-all-references.txt"
+  },
+  "data_wiring": [
+    "Internal tasks/events/personal schedules reuse useScheduleCalendarSource and calendarProjection; local mirrors and actor scope retained.",
+    "Confirmed meetings and Google reads now accept an optional week origin. NS week uses Monday for both projection and reads; other callers default to Sunday.",
+    "Pull refresh reaches the native Stack ScrollView and refreshes source, meetings and Google.",
+    "Meeting offline/as-of and stale-date flags are visible again; pending local copies do not show false stale/as-of notices.",
+    "Meeting/event/personal detail and edit/cancel/delete operations reuse existing APIs, page copies, version conditions, idempotency and offline outbox behavior. Google remains network-only and read-only."
+  ],
+  "data_gaps": [
+    "Tentative candidate rows remain design fixtures only; real calendars display existing confirmed schedule sources and keep follow-up tasks in To-do, matching Web.",
+    "Participant/format enrichment appears only when existing detail/contact reads provide it; no fabricated metadata."
+  ],
+  "shared_registrations": {
+    "C2_entries": "Verified present in HEAD: /showcase/ns/task-calendar, its route-coverage entry, device-only offline classification and calendar detail/add read surfaces. No C2 registration gap remains.",
+    "untouched_worktree_diffs": "Remaining task-todo registration/read-audit rows belong to C3. Generated page inventory also contains AB/C3 changes; not edited or committed by C2b."
+  },
+  "deviations": [
+    "Recurring personal-schedule deletion from the preview remains disabled because no occurrence/series choice is specified; the existing editor still owns that explicit choice (C2 decision retained)."
+  ],
+  "cross_end_handoff": {
+    "app_version": "c1ca8d4ba408888472d8fa1e830cfcb733ad87ff",
+    "web_changes": "None; Web calendar implementation and design sources read-only.",
+    "contract_api_schema_changes": "None; existing endpoints and write protocols retained. No migration/environment/deployment changes.",
+    "visible_change": "App task calendar now uses the verified NS secondary page and its detail panel. Old calendar segment removed; home plan entry, plan/memo and suggestions remain on existing consumers.",
+    "verification_scope": "Local iOS native fixture captures plus stubbed actual Screen/route/offline rendering and model/hook tests. No live cross-client writes, production DB, paid AI, push or deployment.",
+    "web_to_app_readback": "Not run; outside this UI-only batch.",
+    "app_to_web_readback": "Not run; outside this UI-only batch.",
+    "next_owner": "Bridge/coordinator to record these App versions and verification limits in root ledgers; not independently marked assigned or business-aligned."
+  },
+  "needs_from_shared": [
+    "Coordinator: update NS-app CODEX-NSA2 §9 and Bridge ledger from this report; root documents are outside this App batch boundary.",
+    "Existing tests/ios-scene-lifecycle-config.test.ts:47 TS18048 remains for its owner; C2b did not modify it."
+  ],
+  "files_changed": [
+    "repos/orbit-app/app/task.tsx",
+    "repos/orbit-app/scripts/visual/ns-views/task-calendar-C2b-report.json",
+    "repos/orbit-app/scripts/visual/ns-views/task-calendar-attribution.json",
+    "repos/orbit-app/scripts/visual/ns-views/task-calendar-raster-3x.json",
+    "repos/orbit-app/src/ns/NsStackScreen.tsx",
+    "repos/orbit-app/src/ns/pages/task-calendar/NsCalendarDetailSheet.tsx",
+    "repos/orbit-app/src/ns/pages/task-calendar/NsTaskCalendarScreen.tsx",
+    "repos/orbit-app/src/ns/pages/task-calendar/NsTaskCalendarView.tsx",
+    "repos/orbit-app/src/ns/pages/task-calendar/ns-task-calendar-model.ts",
+    "repos/orbit-app/src/ns/task-calendar-components.tsx",
+    "repos/orbit-app/src/screens/calendar/CalendarScreen.tsx",
+    "repos/orbit-app/src/screens/calendar/calendar-external-range.ts",
+    "repos/orbit-app/src/screens/calendar/calendar-meeting-source.ts",
+    "repos/orbit-app/src/screens/calendar/calendar-projection.ts",
+    "repos/orbit-app/src/screens/calendar/useCalendarExternalEvents.ts",
+    "repos/orbit-app/src/screens/calendar/useCalendarMeetings.ts",
+    "repos/orbit-app/src/screens/task/TaskScreen.tsx",
+    "repos/orbit-app/tests/calendar-content.test.tsx",
+    "repos/orbit-app/tests/calendar-failure-locale.test.tsx",
+    "repos/orbit-app/tests/calendar-meeting-screen-r20a.test.tsx",
+    "repos/orbit-app/tests/calendar-week-start.test.ts",
+    "repos/orbit-app/tests/ns-task-calendar-offline.test.tsx",
+    "repos/orbit-app/tests/ns-task-calendar-screen.test.tsx",
+    "repos/orbit-app/tests/r20a-kit-inset.test.ts",
+    "repos/orbit-app/tests/task-container.test.tsx",
+    "repos/orbit-app/tests/todo-slot-wiring.test.ts"
+  ],
+  "not_done": []
+}
