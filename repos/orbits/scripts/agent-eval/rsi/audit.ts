@@ -103,7 +103,7 @@ for (const file of files) {
         const text = allowedMasked(value.replaceAll(sandbox, "<SB>"));
         // Only real absolute paths count: the first segment must be a top-level directory of this machine (a regex like
         // /id: …/ in awk, or ./x/y.json, is not a path).
-        const outside = (text.match(ABS) ?? []).filter((found) => !ALLOWED_ABS.test(found) && ROOT_DIRS.has(found.split("/")[1] ?? ""));
+        const outside = (text.match(ABS) ?? ([] as string[])).filter((found) => !ALLOWED_ABS.test(found) && ROOT_DIRS.has(found.split("/")[1] ?? ""));
         if (outside.length) {
           hits.push(`${item.name} [path outside the sandbox: ${outside.slice(0, 3).join(", ")}]: ${text.slice(0, 240)}`);
           break;
