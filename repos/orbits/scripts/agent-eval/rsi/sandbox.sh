@@ -5,6 +5,8 @@
 # runs never touch the coordinator's eval, and the reading pack in rsi-notes/.
 #
 #   scripts/agent-eval/rsi/sandbox.sh <name> <line> <port> <parent commit> <round> <feedback dir> [<brief file>]
+#     the brief: render it first with brief.ts (Amendment 3: one structure brief per round, ≈ 5 CNY / ≤ 10 runs;
+#     content briefs ≈ 3 CNY / ≤ 8 runs), e.g. tsx scripts/agent-eval/rsi/brief.ts --kind structure --round r02 --name a --line opta --parent t01b --out BRIEF-a.md
 #     name: a short label (a, b, c, merge); line: 2–12 lower-case letters/digits (e.g. opta); port: e.g. 3140
 #
 # After it: the optimiser works only inside the sandbox (audit.ts checks its transcript), commits on its branch, and the

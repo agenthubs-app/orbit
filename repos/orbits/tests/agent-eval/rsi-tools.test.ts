@@ -206,3 +206,23 @@ test("guard exit check (Amendment 3): turn results and cards only in deliver(); 
   const real = Object.fromEntries(fs.readdirSync(path.join(__dirname, "..", "..", "features", "agent-v1", "tools")).filter((name) => name.endsWith(".ts")).map((name) => [name, fs.readFileSync(path.join(__dirname, "..", "..", "features", "agent-v1", "tools", name), "utf8")]));
   assert.deepEqual(exitProblems(real, modelCallSites(real)), [], "the current tools pass");
 });
+
+test("briefs (Amendment 3): a structure brief lists the structure options, asks for failures addressed and token / latency / call predictions, 5 CNY and 10 runs; content briefs keep 3 CNY and 8 runs", async () => {
+  const { BRIEF_BUDGETS, renderBrief } = await import("../../scripts/agent-eval/rsi/brief");
+  const structure = renderBrief({ kind: "structure", line: "opta", name: "a", parent: "t01b", round: "r02" });
+  for (const option of ["Routing to specialist flows", "Staged function exposure", "Plan, then execute", "answer check pass", "separate write flow", "Your own proposal"]) assert.ok(structure.includes(option), option);
+  assert.match(structure, /failure types[\s\S]*addresses/u);
+  assert.match(structure, /tokens per turn[\s\S]*median and p90 latency[\s\S]*model calls per turn/u);
+  assert.match(structure, /At most \*\*10 dev eval runs\*\*/u);
+  assert.match(structure, /about \*\*5 CNY\*\*/u);
+  assert.match(structure, /TOOL_FLOWS/u);
+  assert.match(structure, /≤ 8 model calls/u);
+  assert.match(structure, /slot\.sh run heavy opta/u);
+  assert.ok(!/\{\{[A-Z]+\}\}/u.test(structure), "no placeholder left");
+  const content = renderBrief({ focus: "**Cards and writes.**", kind: "content", line: "optb", name: "b", parent: "t01b", round: "r02" });
+  assert.match(content, /At most \*\*8 dev eval runs\*\*/u);
+  assert.match(content, /about \*\*3 CNY\*\*/u);
+  assert.match(content, /\*\*Cards and writes\.\*\*/u);
+  assert.throws(() => renderBrief({ kind: "content", line: "x", name: "c", parent: "t00", round: "r02" }), /needs --focus/u);
+  assert.deepEqual(BRIEF_BUDGETS, { content: { cny: 3, runs: 8 }, structure: { cny: 5, runs: 10 } });
+});

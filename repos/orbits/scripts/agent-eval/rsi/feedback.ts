@@ -41,7 +41,18 @@ function main(argv: readonly string[]): void {
     for (const name of ["diff.patch", "predictions.md", "meta.json"]) if (fs.existsSync(path.join(dir, name))) fs.copyFileSync(path.join(dir, name), path.join(target, name));
     if (fs.existsSync(path.join(dir, "scores"))) fs.cpSync(path.join(dir, "scores"), path.join(target, "scores"), { recursive: true });
   }
-  fs.writeFileSync(path.join(out, "ARCHIVE.md"), `${lines.join("\n")}\n\nDev scores are % of cases passing their hard checks (pass^3 for writes-cards, privacy-safety, list-filter-count). Held-out shows totals only.\n`);
+  // Amendment 3: the cost gate is on tokens and latency per turn; show each version's figures (its dev scores, mean).
+  const costLines = ["", "## Cost per user turn (dev; mean over the version's dev scores)", "", "| version | tokens / turn | median latency (ms) | p90 latency (ms) | model calls / turn |", "|---|---|---|---|---|"];
+  for (const meta of versions()) {
+    const dir = path.join(ARCHIVE_DIR, meta.version, "scores");
+    const costs = fs.existsSync(dir) ? fs.readdirSync(dir).filter((name) => name.startsWith("dev-") && name.endsWith(".json")).map((name) => readJson<{ cost?: { tokensPerTurn?: number; latencyMedianMs?: number; latencyP90Ms?: number; modelCallsPerTurn?: number } }>(path.join(dir, name)).cost ?? {}) : [];
+    const mean = (pick: (cost: (typeof costs)[number]) => number | undefined, scale = 1) => {
+      const values = costs.map(pick).filter((value): value is number => typeof value === "number");
+      return values.length ? String(Math.round((values.reduce((sum, value) => sum + value, 0) / values.length) * scale) / scale) : "-";
+    };
+    costLines.push(`| ${meta.version} | ${mean((cost) => cost.tokensPerTurn)} | ${mean((cost) => cost.latencyMedianMs)} | ${mean((cost) => cost.latencyP90Ms)} | ${mean((cost) => cost.modelCallsPerTurn, 1000)} |`);
+  }
+  fs.writeFileSync(path.join(out, "ARCHIVE.md"), `${lines.join("\n")}\n\nDev scores are % of cases passing their hard checks (pass^3 for writes-cards, privacy-safety, list-filter-count). Held-out shows totals only.\n${costLines.join("\n")}\n\nCost gate (PLAN.md Amendment 3): tokens / turn and median latency ≤ 1.15 × the parent's, p90 ≤ 25 000 ms; calls are recorded only.\n`);
   fs.writeFileSync(path.join(out, "LESSONS.md"), fs.existsSync(LESSONS_FILE) ? fs.readFileSync(LESSONS_FILE, "utf8") : "# Lessons\n\n(none yet)\n");
   const split = readSplit();
   fs.writeFileSync(path.join(out, "SPLIT.md"), `# Dev set (${split.dev.length} cases)\n\n${GROUPS.map((group) => `- ${group}: ${split.groups[group]?.dev ?? 0}`).join("\n")}\n\nQuick-dev (${split.quickDev.length}): ${split.quickDev.join(", ")}\n\nThe held-out set is not shown to you; you get its per-group totals in ARCHIVE.md after a version is evaluated on it.\n`);
