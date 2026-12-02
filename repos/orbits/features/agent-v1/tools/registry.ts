@@ -60,7 +60,7 @@ export const READ_TOOLS: ToolSpec[] = [
 const ops = (description: string, item: Schema) => ({ ops: s("array", description, { items: { properties: item, type: "object" } }) });
 
 export const WRITE_TOOLS: ToolSpec[] = [
-  fn("propose_todo", "Propose to-do changes for the confirmation card (nothing is written until the user presses confirm).", ops("one or more operations", { action: s("string", "create | update | complete | reopen | delete"), due: s("string", "deadline 'YYYY-MM-DD HH:MM' or YYYY-MM-DD (null to clear)"), people: refs("contact refs the to-do is about"), planned_day: s("string", "day to do it, YYYY-MM-DD (null to clear)"), ref: s("string", "the to-do's ref (not for create)"), title: s("string") }), ["ops"]),
+  fn("propose_todo", "Propose to-do changes for the confirmation card (nothing is written until the user presses confirm).", ops("one or more operations", { action: s("string", "create | update | complete | reopen | delete"), due: s("string", "deadline 'YYYY-MM-DD HH:MM' or YYYY-MM-DD (null to clear)"), field_named_by_user: s("boolean", "moving a date of a to-do that has both a planned day and a deadline: true only when the user's own words say which of the two"), people: refs("contact refs the to-do is about"), planned_day: s("string", "day to do it, YYYY-MM-DD (null to clear)"), ref: s("string", "the to-do's ref (not for create)"), title: s("string") }), ["ops"]),
   fn("propose_note", "Propose new notes for the confirmation card. Use interaction when the user actually met / called / messaged someone.", ops("one or more notes", { body: s("string", "the user's own words"), interaction: { properties: { channel: s("string", "phone | meeting | message | email | other"), day: s("string", "YYYY-MM-DD"), direction: s("string", "incoming | outgoing | mutual"), people: refs("contact refs actually met / called") }, type: "object" }, people: refs("contact refs the note is about"), title: s("string") }), ["ops"]),
   fn("propose_schedule", "Propose schedule items or private events for the confirmation card.", ops("one or more operations", { action: s("string", "create | update | delete"), all_day: s("boolean"), ends: s("string", "'YYYY-MM-DD HH:MM'"), kind: s("string", "schedule (default) | private_event"), location: s("string"), occurrence_day: s("string", "YYYY-MM-DD, for one occurrence of a repeating item"), people: refs("contact refs"), ref: s("string", "the item's ref (not for create)"), scope: s("string", "this_occurrence | whole_series (repeating items)"), starts: s("string", "'YYYY-MM-DD HH:MM' (or YYYY-MM-DD with all_day)"), title: s("string") }), ["ops"]),
   fn("propose_contact", "Propose contact changes for the confirmation card.", ops("one or more operations", { action: s("string", "create | update | delete"), company: s("string"), email: s("string", "only when the user typed it"), name: s("string"), phone: s("string", "only when the user typed it"), ref: s("string", "the contact's ref (not for create)"), title: s("string", "job title") }), ["ops"]),
@@ -68,7 +68,7 @@ export const WRITE_TOOLS: ToolSpec[] = [
   fn("propose_undo", "Propose undoing a confirmed card of this conversation (the last one by default), as a new confirmation card.", { card: s("string", "the card's request id from the conversation state (optional)") }),
 ];
 
-export const ASK_USER: ToolSpec = fn("ask_user", "Ask the user one short question and end the turn. Options are records returned by a function this turn (give their ref) or plain choices. Use only when you cannot go on without the answer.", { options: s("array", "2–5 options", { items: { properties: { label: s("string"), ref: s("string", "a record ref returned this turn") }, required: ["label"], type: "object" } }), question: s("string") }, ["question"]);
+export const ASK_USER: ToolSpec = fn("ask_user", "Ask the user one short question and end the turn. Options are records returned by a function this turn (give their ref) or plain choices. Use only when you cannot go on without the answer.", { options: s("array", "2–5 options", { items: { properties: { id: s("string", "for a plain choice: the key a function gave for it (e.g. in held options), if any"), label: s("string"), ref: s("string", "a record ref returned this turn") }, required: ["label"], type: "object" } }), question: s("string") }, ["question"]);
 
 export const REPLY: ToolSpec = fn("reply", "Give the final answer and end the turn. Write it in the user's language. Put the records you talk about as refs in a records block so the user gets cards.", {
   blocks: s("array", "the answer in order", { items: { properties: { items: s("array", "for points: [{head?, text}]", { items: { properties: { head: s("string"), text: s("string") }, type: "object" } }), refs: refs("for records: refs returned by functions this turn"), text: s("string", "for conclusion / paragraph"), type: s("string", "conclusion (first sentence, the answer itself) | paragraph | points | records") }, required: ["type"], type: "object" } }),
@@ -86,4 +86,34 @@ export const HANDLERS: Record<string, Handler> = {
   web_fetch: webFetch, web_search: webSearch,
 };
 
-export const ALL_TOOLS: ToolSpec[] = [...READ_TOOLS, ...WRITE_TOOLS, ASK_USER, REPLY];
+/* ── stages (r02 s): what the model is offered on its first call, and the groups it opens when it needs them ── */
+
+const ACCOUNT_NAMES = ["read_inbox", "get_my_profile", "get_account", "list_plans", "list_card_scans", "list_memories", "list_rules"];
+
+/** Groups of functions not offered until the model opens them (open_tools) or calls one of them by name. */
+/** The reads a change needs its refs from that stage one does not offer (forgetting a memory, pausing a scheduled task). */
+const CHANGE_READ_NAMES = ["list_memories", "list_rules"];
+
+export const TOOL_GROUPS = {
+  account: READ_TOOLS.filter((tool) => ACCOUNT_NAMES.includes(tool.function.name)),
+  changes: [...WRITE_TOOLS, ...READ_TOOLS.filter((tool) => CHANGE_READ_NAMES.includes(tool.function.name))],
+} as const;
+export type ToolGroup = keyof typeof TOOL_GROUPS;
+
+export const OPEN_TOOLS: ToolSpec = fn("open_tools", "Open more functions for this turn; they are offered from your next step on. Reads of contacts, notes, to-dos, schedule, events and the web are already available and need nothing opened; a draft, advice or a request Orbit cannot do needs nothing opened either. You may call it in the same step as your first reads. changes = propose creating / changing / completing / deleting to-dos, notes, recorded calls and meetings, schedule items, private events, contacts, memory entries, scheduled tasks, or undoing a card — open it only when the user asks for a change now. account = the user's own profile, plan and AI usage, settings and switches, saved memory, scheduled tasks, inbox, plans (我的计划), business-card scans.", { groups: s("array", "changes | account", { items: s("string") }) }, ["groups"]);
+
+/** The functions of the first call: the everyday reads, the web, open_tools and the two endings. */
+export const STAGE_ONE_TOOLS: ToolSpec[] = [...READ_TOOLS.filter((tool) => !ACCOUNT_NAMES.includes(tool.function.name)), OPEN_TOOLS, ASK_USER, REPLY];
+
+export function groupOfTool(name: string): ToolGroup | null {
+  for (const [group, tools] of Object.entries(TOOL_GROUPS)) if (tools.some((tool) => tool.function.name === name)) return group as ToolGroup;
+  return null;
+}
+
+/** The functions offered on a call, given the groups opened so far (the order keeps the first call's prefix stable). */
+export function offeredTools(open: ReadonlySet<ToolGroup>): ToolSpec[] {
+  const extra = [...new Set((Object.keys(TOOL_GROUPS) as ToolGroup[]).filter((group) => open.has(group)).flatMap((group) => TOOL_GROUPS[group]))];
+  return [...STAGE_ONE_TOOLS.slice(0, -2), ...extra, ASK_USER, REPLY];
+}
+
+export const ALL_TOOLS: ToolSpec[] = [...READ_TOOLS, ...WRITE_TOOLS, OPEN_TOOLS, ASK_USER, REPLY];

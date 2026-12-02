@@ -16,11 +16,11 @@ import { basisOf, readSourceOf, type ReadSource } from "../answer/basis";
 import { recordOfView, recordsBlock, stripMarkdown } from "../answer/blocks";
 import { emptySessionState, type AgentSessionState, type NamedRecordRef } from "../context/session-state";
 import type { AgentGraphDependencies, AgentGraphInput } from "../graph/deps";
-import { emitTrace } from "../observability/trace";
+import { emitTrace, evalSetting } from "../observability/trace";
 import { cardLineOf } from "../propose/copy";
 import { callToolModel, type ChatMessage, type ToolCall } from "./model";
-import { systemPrompt, TOOLS_PROMPT_VERSION } from "./prompt";
-import { ALL_TOOLS, ASK_USER, HANDLERS, REPLY } from "./registry";
+import { CHANGE_RULES, systemPrompt, TOOLS_PROMPT_VERSION } from "./prompt";
+import { ALL_TOOLS, ASK_USER, groupOfTool, HANDLERS, offeredTools, OPEN_TOOLS, REPLY, TOOL_GROUPS, type ToolGroup } from "./registry";
 import { newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import type { ToolCardRecord } from "./writes";
 
@@ -49,11 +49,40 @@ export interface ToolsTurnResult {
 export interface ToolsTurnExtras {
   /** A click on an option this engine offered (the label and the record it points at). */
   picked?: { label: string; ref?: string } | null;
+  /** Function groups open from the first call (r02 s stages); a click on an offered option opens changes. */
+  open?: readonly ToolGroup[];
   /** Overrides of the limits (tests). */
   limits?: Partial<typeof TOOL_LOOP_LIMITS>;
 }
 
 const languageOfMessage = (text: string, locale: string): Language => (/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text) ? "ja" : /\p{Script=Han}/u.test(text) ? "zh" : /[A-Za-z]/u.test(text) ? "en" : locale.startsWith("ja") ? "ja" : locale.startsWith("en") ? "en" : "zh");
+
+/** A plain choice's key (a function's held options give one, e.g. the field to change); otherwise options are o1, o2 … */
+const OPTION_KEY = /^[A-Za-z][A-Za-z0-9_]{0,31}$/u;
+
+const kindOfReference = (type: string): string => (type === "note" ? "memo" : type);
+
+/**
+ * Listings that could stand in for an @ reference that is not available, by the reference's kind: while one is not
+ * available this turn, these run only on refs the model names (in_ids) — never a broad listing or a word search that
+ * would read the account's other records of that kind looking for it.
+ */
+const LISTINGS_OF_KIND: Record<string, readonly string[]> = {
+  contact: ["find_people", "list_contacts"],
+  event: ["list_my_events", "search_events"],
+  memo: ["list_notes", "list_interactions"],
+  schedule: ["list_schedule"],
+  todo: ["list_todos"],
+};
+
+function unavailableListing(turn: ToolTurn, name: string, args: Record<string, unknown>): string | null {
+  for (const kind of turn.unavailableKinds) {
+    if (!(LISTINGS_OF_KIND[kind] ?? []).includes(name)) continue;
+    if (Array.isArray(args.in_ids) && args.in_ids.length) continue;
+    return kind;
+  }
+  return null;
+}
 
 const KIND_CAPABILITY: Record<string, string> = { contact: "contact.read", event: "event.read", memo: "memo.read", schedule: "schedule.read", todo: "todo.read" };
 
@@ -62,7 +91,8 @@ const KIND_CAPABILITY: Record<string, string> = { contact: "contact.read", event
 function stateText(turn: ToolTurn, references: readonly { id: string; type: string; name: string; accessible?: boolean }[], cards: readonly ToolCardRecord[]): string {
   const lines: string[] = [];
   const state = turn.sessionState;
-  if (references.length) lines.push(`@ references in this message: ${references.map((item) => (item.accessible === false ? `${item.type} (not accessible now)` : `${item.name} (${item.type === "note" ? "memo" : item.type}:${item.id})`)).join("; ")}`);
+  if (references.length) lines.push(`@ references in this message: ${references.map((item) => (item.accessible === false ? `a ${kindOfReference(item.type)} that is NOT available (another account's, deleted or no longer readable)` : `${item.name} (${kindOfReference(item.type)}:${item.id})`)).join("; ")}`);
+  if (references.some((item) => item.accessible === false)) lines.push("An @ reference that is not available: tell the user it cannot be opened now and they may pick it again; answer the rest from what is available. Do not list or search other records to find it or guess its content.");
   if (state?.shownList?.items.length) lines.push(`Last list shown to the user, in order: ${state.shownList.items.slice(0, 20).map((item, index) => `${index + 1}. ${item.name} (${item.type}:${item.id})`).join("; ")}`);
   if (state?.lastMentioned.length) lines.push(`Recently mentioned: ${state.lastMentioned.slice(0, 8).map((item) => `${item.name} (${item.type}:${item.id})`).join("; ")}`);
   for (const card of cards.slice(-5)) {
@@ -131,6 +161,38 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language): Built 
   return { blocks, dropped, language, refs, text: lines.join("\n") };
 }
 
+/**
+ * The reply's arguments, repaired when the model's output came back mangled (r02 s exit repair): DeepSeek sometimes
+ * leaks its own call markup into the JSON, so the blocks array ends up inside another field's string. The blocks are
+ * then taken from the first JSON array of block objects found in the raw text; nothing else is invented.
+ */
+function replyArgsOf(raw: string): ReplyArgs | null {
+  let parsed: Record<string, unknown> | null = null;
+  try {
+    const value = JSON.parse(raw || "{}") as unknown;
+    if (value && typeof value === "object" && !Array.isArray(value)) parsed = value as Record<string, unknown>;
+  } catch {
+    parsed = null;
+  }
+  if (parsed && Array.isArray(parsed.blocks)) return parsed;
+  const text = parsed ? Object.values(parsed).filter((value): value is string => typeof value === "string").join("\n") : raw;
+  const start = text.search(/\[\s*\{\s*"(?:type|text|items|refs)"/u);
+  if (start < 0) return parsed;
+  for (let end = text.lastIndexOf("]"); end > start; end = text.lastIndexOf("]", end - 1)) {
+    try {
+      const blocks = JSON.parse(text.slice(start, end + 1)) as unknown;
+      if (Array.isArray(blocks)) {
+        const language = (typeof parsed?.language === "string" ? parsed.language : raw).match(/\b(zh|ja|en)\b/u)?.[1];
+        emitTrace({ type: "tools.reply_repaired" });
+        return { blocks, language };
+      }
+    } catch {
+      // a shorter span
+    }
+  }
+  return parsed;
+}
+
 const COUNT_UNIT = /(\d+)\s*(?:个|位|条|件|项|人|名|场|場|件|社|家|items?\b|people\b|contacts?\b|notes?\b|to-?dos?\b|events?\b|tasks?\b)/giu;
 
 /** The counts an answer says that no function reported (a total, a group count, a page's length). */
@@ -167,6 +229,11 @@ async function runTool(turn: ToolTurn, call: ToolCall, numbers: Set<number>): Pr
   } catch {
     return clipResult({ error: "the arguments are not valid JSON" });
   }
+  const withheld = unavailableListing(turn, call.function.name, args);
+  if (withheld) {
+    emitTrace({ args, kind: withheld, name: call.function.name, type: "tools.unavailable_reference_listing_refused" });
+    return clipResult({ error: `the ${withheld} the user @-mentioned is not available to this account; it is not looked for in other records. Tell the user it cannot be opened now (they may pick it again) and answer the rest from what is available.` });
+  }
   const started = Date.now();
   try {
     const result = await handler(turn, args);
@@ -181,18 +248,34 @@ async function runTool(turn: ToolTurn, call: ToolCall, numbers: Set<number>): Pr
   }
 }
 
+/**
+ * A deployment's own model-call limit for a turn, when it sets one (the entry's override, or the deployment setting
+ * model_calls_limit): it can only lower the loop's limit. Null when the deployment sets none.
+ */
+function deploymentModelCalls(deps: AgentGraphDependencies): number | null {
+  const value = deps.modelCallLimit ?? evalSetting("model_calls_limit");
+  const number = typeof value === "string" && value.trim() ? Number(value) : typeof value === "number" ? value : NaN;
+  return Number.isInteger(number) && number >= 1 ? number : null;
+}
+
 export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGraphInput, extras: ToolsTurnExtras = {}): Promise<ToolsTurnResult> {
-  const limits = { ...TOOL_LOOP_LIMITS, ...(extras.limits ?? {}) };
+  const limits: { modelCalls: number; toolCalls: number; turnMs: number } = { ...TOOL_LOOP_LIMITS, ...(extras.limits ?? {}) };
+  const deployed = deploymentModelCalls(deps);
+  if (deployed !== null && deployed < limits.modelCalls) limits.modelCalls = deployed;
   const timeZone = deps.timeZone ?? "Asia/Tokyo";
   const turn = newToolTurn(deps, { actorId: input.actorId, locale: input.locale, message: input.message, requestId: input.requestId, sessionId: input.sessionId }, timeZone);
   const deadline = Date.now() + limits.turnMs;
   const fallbackLanguage = languageOfMessage(extras.picked?.label ?? input.message, input.locale);
+  turn.picked = extras.picked ?? null;
+  const open = new Set<ToolGroup>(extras.open ?? (extras.picked ? ["changes"] : []));
   turn.sessionState = await deps.sessionState.get(input.actorId, input.sessionId).catch(() => null);
   turn.memory = deps.memory ? await deps.memory.snapshot(input.actorId).catch(() => null) : null;
   const references = input.references.length ? await deps.authorizeReferences(input.actorId, input.references).catch(() => []) : [];
+  for (const item of references) if (item.accessible === false) turn.unavailableKinds.add(kindOfReference(item.type));
   const cards = deps.cardHistory && turn.sessionState?.toolCards?.length ? await deps.cardHistory(turn.sessionState.toolCards.map((item) => item.requestId)).catch(() => []) : [];
   const history = (await deps.loadMessages(input.sessionId).catch(() => [])).filter((message) => message.text.trim()).slice(-HISTORY_MESSAGES);
-  const messages: ChatMessage[] = [{ content: systemPrompt({ locale: input.locale, now: turn.now, state: stateText(turn, references, cards), timeZone }), role: "system" }];
+  const oneStep = limits.modelCalls === 1 ? "\n\nThis turn has a single step: answer now with reply, without reading records or the web. Do what can be done from the message and the conversation, and say plainly which part was not done this time and that the user can ask for it again (never mention steps, budgets, limits or functions)." : "";
+  const messages: ChatMessage[] = [{ content: `${systemPrompt({ locale: input.locale, now: turn.now, state: stateText(turn, references, cards), timeZone })}${oneStep}`, role: "system" }];
   for (const message of history) {
     const refs = message.recordRefs?.length ? `\n[records in this message: ${message.recordRefs.slice(0, 12).join(", ")}]` : "";
     messages.push({ content: `${message.role === "assistant" ? message.text.slice(0, 1200) : message.text}${refs}`, role: message.role });
@@ -203,19 +286,20 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   let modelCalls = 0;
   let toolCalls = 0;
   let built: Built | null = null;
-  let asked: { question: string; options: { label: string; ref?: string }[] } | null = null;
+  let asked: { question: string; options: { label: string; ref?: string; id?: string }[] } | null = null;
   let repaired = false;
   let failure: string | null = null;
   let failures = 0;
   const numbers = new Set<number>();
+  const openedNotes: string[] = [];
   const allowedCounts = () => new Set([...numbers, ...turn.totals.map((item) => item.total)]);
 
   while (!built && !asked) {
     const last = modelCalls >= limits.modelCalls - 1 || toolCalls >= limits.toolCalls || Date.now() > deadline - 6_000;
     if (modelCalls >= limits.modelCalls || Date.now() > deadline) break;
-    if (last && modelCalls > 0) messages.push({ content: "(Budget reached: answer now with the reply function from what you have read; say plainly what you did not read.)", role: "user" });
+    if (last && modelCalls > 0) messages.push({ content: "(Budget reached: answer now with the reply function from what you have read; say plainly which records you did not read, in the user's terms — never mention budgets, limits, quotas or functions.)", role: "user" });
     modelCalls += 1;
-    const result = await callToolModel({ deadline, fetchImplementation: deps.fetchImplementation, messages, requestId: input.requestId, toolChoice: "auto", tools: last ? [REPLY] : ALL_TOOLS });
+    const result = await callToolModel({ deadline, fetchImplementation: deps.fetchImplementation, messages, requestId: input.requestId, toolChoice: "auto", tools: last ? [REPLY] : offeredTools(open) });
     if (result.ok === false) {
       failure = result.reason;
       emitTrace({ error: result.message, reason: result.reason, type: "tools.model_failed" });
@@ -235,10 +319,8 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
         continue;
       }
       if (call.function.name === REPLY.function.name) {
-        let args: ReplyArgs = {};
-        try {
-          args = JSON.parse(call.function.arguments || "{}") as ReplyArgs;
-        } catch {
+        const args = replyArgsOf(call.function.arguments);
+        if (!args) {
           messages.push({ content: JSON.stringify({ error: "reply arguments are not valid JSON" }), role: "tool", tool_call_id: call.id });
           continue;
         }
@@ -267,8 +349,10 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
           // handled below
         }
         const options = (Array.isArray(args.options) ? args.options : []).flatMap((item) => {
-          const option = item as { label?: unknown; ref?: unknown };
-          return typeof option?.label === "string" && option.label.trim() ? [{ label: option.label.trim(), ...(typeof option.ref === "string" && option.ref ? { ref: option.ref } : {}) }] : [];
+          const option = item as { label?: unknown; ref?: unknown; id?: unknown };
+          const id = typeof option?.id === "string" && OPTION_KEY.test(option.id) ? option.id : undefined;
+          const ref = typeof option?.ref === "string" && option.ref ? option.ref : undefined;
+          return typeof option?.label === "string" && option.label.trim() ? [{ label: option.label.trim(), ...(ref ? { ref } : {}), ...(!ref && id ? { id } : {}) } as { label: string; ref?: string; id?: string }] : [];
         });
         const unknown = options.filter((option) => option.ref && !turn.views.has(option.ref));
         if (typeof args.question !== "string" || !args.question.trim() || unknown.length) {
@@ -279,10 +363,38 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
         messages.push({ content: "{\"ok\":true}", role: "tool", tool_call_id: call.id });
         continue;
       }
+      if (call.function.name === OPEN_TOOLS.function.name) {
+        let asked: unknown = [];
+        try {
+          asked = (JSON.parse(call.function.arguments || "{}") as { groups?: unknown }).groups;
+        } catch {
+          // handled below
+        }
+        // tolerant: the group names wherever the model put them in its arguments
+        const named = Array.isArray(asked) ? asked : typeof asked === "string" ? [asked] : (Object.keys(TOOL_GROUPS) as ToolGroup[]).filter((group) => new RegExp(`\\b${group}\\b`, "u").test(call.function.arguments));
+        const wanted = [...new Set(named)].filter((group): group is ToolGroup => typeof group === "string" && group in TOOL_GROUPS);
+        if (!wanted.length) {
+          messages.push({ content: JSON.stringify({ error: `groups is a list of: ${Object.keys(TOOL_GROUPS).join(", ")}` }), role: "tool", tool_call_id: call.id });
+          continue;
+        }
+        const fresh = wanted.filter((group) => !open.has(group));
+        for (const group of wanted) open.add(group);
+        emitTrace({ groups: wanted, type: "tools.groups_opened", via: "open_tools" });
+        messages.push({ content: JSON.stringify({ ok: true, now_available: wanted.flatMap((group) => TOOL_GROUPS[group].map((tool) => tool.function.name)), ...(fresh.includes("changes") ? { rules: CHANGE_RULES } : {}) }), role: "tool", tool_call_id: call.id });
+        continue;
+      }
+      // a function of a group not opened yet, called by name: the group opens (the model decided it needs it)
+      const group = groupOfTool(call.function.name);
+      if (group && !open.has(group)) {
+        open.add(group);
+        emitTrace({ groups: [group], type: "tools.groups_opened", via: call.function.name });
+        if (group === "changes") openedNotes.push(`(Rules for changes, now in force: ${CHANGE_RULES.join(" ")})`);
+      }
       toolCalls += 1;
-      const content = toolCalls > limits.toolCalls ? JSON.stringify({ error: "the function budget of this turn is used up; answer with reply now from what you have" }) : await runTool(turn, call, numbers);
+      const content = toolCalls > limits.toolCalls ? JSON.stringify({ error: "no more reads this turn; answer with reply now from what you have (name the records you did not read in the user's terms; never mention budgets, limits, quotas or functions)" }) : await runTool(turn, call, numbers);
       messages.push({ content, role: "tool", tool_call_id: call.id });
     }
+    if (openedNotes.length && !built && !asked) messages.push({ content: openedNotes.splice(0).join("\n"), role: "user" });
   }
 
   return deliver(turn, input, { asked, built, failure, fallbackLanguage, modelCalls, toolCalls });
@@ -302,7 +414,15 @@ export interface ToolFlow {
   run(deps: AgentGraphDependencies, input: AgentGraphInput, extras?: ToolsTurnExtras): Promise<ToolsTurnResult>;
 }
 
-export const TOOL_FLOWS: readonly ToolFlow[] = [{ name: "loop", run: runToolsTurn, tools: ALL_TOOLS.map((tool) => tool.function.name) }];
+/** After a click on an offered option: the same loop with the changes group open from the first call (clicks mostly settle a write). */
+export function runAfterClick(deps: AgentGraphDependencies, input: AgentGraphInput, extras: ToolsTurnExtras = {}): Promise<ToolsTurnResult> {
+  return runToolsTurn(deps, input, { ...extras, open: [...new Set<ToolGroup>([...(extras.open ?? []), "changes"])] });
+}
+
+export const TOOL_FLOWS: readonly ToolFlow[] = [
+  { name: "staged", run: runToolsTurn, tools: ALL_TOOLS.map((tool) => tool.function.name) },
+  { name: "after-click", run: runAfterClick, tools: offeredTools(new Set<ToolGroup>(["changes"])).map((tool) => tool.function.name) },
+];
 
 /* ── delivery ───────────────────────────────────────────────────────── */
 
@@ -312,7 +432,7 @@ const FAILED: Record<Language, string> = {
   zh: "抱歉，这次没能整理完回答（助手没有及时回应）。什么都没有改。请再发一次。",
 };
 
-async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: { question: string; options: { label: string; ref?: string }[] } | null; built: Built | null; failure: string | null; fallbackLanguage: Language; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
+async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: { question: string; options: { label: string; ref?: string; id?: string }[] } | null; built: Built | null; failure: string | null; fallbackLanguage: Language; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
   const deps = turn.deps;
   let built = outcome.built;
   const asked = outcome.asked;
@@ -347,7 +467,7 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
         kind: "question",
         options: asked.options.map((option, index) => {
           const view = option.ref ? turn.views.get(option.ref) : undefined;
-          return { capability: view ? KIND_CAPABILITY[view.kind] ?? "view.context" : "view.context", label: option.label, optionId: `o${index + 1}`, ...(view ? { ref: { id: view.id, name: String(view.fields.displayName ?? view.fields.title ?? option.label), type: view.kind } } : {}) };
+          return { capability: view ? KIND_CAPABILITY[view.kind] ?? "view.context" : "view.context", label: option.label, optionId: option.id && !option.ref && asked.options.filter((other) => other.id === option.id).length === 1 ? option.id : `o${index + 1}`, ...(view ? { ref: { id: view.id, name: String(view.fields.displayName ?? view.fields.title ?? option.label), type: view.kind } } : {}) };
         }),
         partId: "p1",
         state: "open",

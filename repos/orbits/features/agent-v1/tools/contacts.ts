@@ -218,5 +218,21 @@ export async function findPeople(turn: ToolTurn, args: Args): Promise<Record<str
   const ranked = await rankCandidates(turn, said, context, shown);
   if (ranked.pick !== null) return { other_candidates: shown.filter((_, index) => index !== ranked.pick).map((item) => ({ company: item.company, name: item.name, ref: item.ref })), person: shown[ranked.pick], result: "found", why: ranked.why || "the details the user gave" };
   turn.lastListed = shown.map((item) => String(item.ref));
+  turn.peopleCandidates.push(shown.map((item) => String(item.ref)));
   return { candidates: shown, note: strong.length > shown.length ? `${strong.length} people match; the 5 most recent are shown.` : undefined, result: "candidates", total: strong.length };
+}
+
+/* ── same-name check (the write stage) ──────────────────────────────── */
+
+const nameKey = (value: unknown): string => (typeof value === "string" ? value.normalize("NFKC").toLocaleLowerCase().replace(/[\s・·.\-_]/gu, "") : "");
+
+/** Saved contacts whose name is the same as `name` (spacing, width and case aside), described like a candidate and kept for options. */
+export async function sameNameContacts(turn: ToolTurn, name: string): Promise<Record<string, unknown>[]> {
+  const key = nameKey(name);
+  if (!key) return [];
+  const { records, scope } = requireRecords(turn);
+  const facts = new Map<string, ContactFact>();
+  for (const text of new Set([name.trim(), name.replace(/\s+/gu, "")])) for (const fact of await contactQueryOf(turn).page(scope, { text }, "name", 0, 20, deniedOf(records))) facts.set(fact.row.id, fact);
+  const same = [...facts.values()].filter((fact) => nameKey(fact.name) === key && factView(fact));
+  return Promise.all(same.slice(0, 5).map((fact) => described(turn, fact, WHY.full ?? "the full name")));
 }

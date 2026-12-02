@@ -55,6 +55,12 @@ export interface ToolTurn {
   /** The request's web ledger, opened on the first web call. */
   webRequest?: import("../web/service").RequestWeb;
   fetchImplementation?: typeof fetch;
+  /** The option the user clicked to start this turn (a record ref, or a plain choice without one). */
+  picked: { label: string; ref?: string } | null;
+  /** Each find_people answer of this turn that left several people (their refs): a write about one of them waits for the user. */
+  peopleCandidates: string[][];
+  /** Kinds of the @ references of this message that are not accessible (another account's, revoked): no listing of that kind looks for them. */
+  unavailableKinds: Set<string>;
 }
 
 export function newToolTurn(deps: AgentGraphDependencies, input: ToolTurnInput, timeZone: string): ToolTurn {
@@ -71,12 +77,15 @@ export function newToolTurn(deps: AgentGraphDependencies, input: ToolTurnInput, 
     memory: null,
     names: new Map(),
     now: deps.now(),
+    peopleCandidates: [],
+    picked: null,
     proposed: [],
     records,
     scope: records ? records.scope(input.actorId) : null,
     sessionState: null,
     timeZone,
     totals: [],
+    unavailableKinds: new Set(),
     views: new Map(),
     web: { pages: [], queries: [] },
   };
