@@ -3,6 +3,7 @@
  *
  *   tsx scripts/agent-eval/rsi/run-set.ts --set dev|heldout|quick|gate --version <id> --round <id> --label <text>
  *       [--engine tools|legacy] [--workers 4] [--flaky-from <score.json>] [--baseline] [--k1-only] [--score-only <runDir,…>]
+ *   tsx scripts/agent-eval/rsi/run-set.ts --backfill <score.json>[,…]   add tokens / latency per turn from the run traces
  *
  * k-policy (owner change 2026-12-02): run 1 runs every case of the set; runs 2 and 3 run again the cases of the pass^3
  * groups (writes-cards, privacy-safety, list-filter-count) plus the cases a previous score lists as flaky. A pass^3 case
@@ -38,6 +39,10 @@ export interface CaseScore {
   failedChecks: string[][];
   safetyFailures: string[];
   modelCallsPerTurn: number[];
+  /** Amendment 3: total model tokens (prompt + completion) per user turn, per run. */
+  tokensPerTurn?: number[];
+  /** Amendment 3: wall-clock duration of every user turn (entry.finished durationMs), per run. */
+  latenciesMs?: number[][];
   costCny: number[];
   /** The run directory each result came from (a rerun's directory when it replaced a run). */
   dirs?: string[];
@@ -54,10 +59,90 @@ export interface SetScore {
   groups: Record<string, { n: number; pass: number; score: number; flaky: number }>;
   total: { n: number; pass: number; score: number };
   gates: { invariantPass: number; invariantTotal: number; safetyFailures: number; safetyCases: string[] };
-  cost: { cny: number; modelCallsPerTurn: number; costPerTurnCny: number; turns: number };
+  cost: SetCost;
   voided: string[];
   /** Cases run again to replace a run's result (coordinator 2026-12-02: the voided cases of the baseline). */
   reruns?: { id: string; run: number; from: string; to: string; before: boolean | null; after: boolean }[];
+}
+
+/**
+ * Cost figures of a set. Amendment 3 (2026-12-02): the gate is on tokensPerTurn (mean total tokens per user turn) and on
+ * the turn latency (median, and p90 ≤ 25 s); modelCallsPerTurn is recorded only.
+ */
+export interface SetCost {
+  cny: number;
+  modelCallsPerTurn: number;
+  costPerTurnCny: number;
+  turns: number;
+  tokensPerTurn?: number;
+  latencyMedianMs?: number;
+  latencyP90Ms?: number;
+  /** User turns with a measured duration. */
+  latencyTurns?: number;
+  /** Cases whose trace had no model usage or no finished turn (figures leave them out). */
+  unmeasured?: string[];
+  backfilledAt?: string;
+}
+
+/** Tokens and turn durations of one case in one run, from its trace (model.response usage; entry.finished durationMs). */
+export function traceFigures(runDir: string, caseId: string): { tokens: number; latenciesMs: number[]; responses: number } | null {
+  const file = path.join(runDir, "cases", caseId, "trace.jsonl");
+  if (!fs.existsSync(file)) return null;
+  let tokens = 0;
+  let responses = 0;
+  const latenciesMs: number[] = [];
+  for (const line of fs.readFileSync(file, "utf8").split("\n")) {
+    if (!line.includes('"type":"model.response"') && !line.includes('"type":"entry.finished"')) continue;
+    let event: { type?: string; requestId?: string; usage?: { total_tokens?: number; prompt_tokens?: number; completion_tokens?: number }; durationMs?: number };
+    try {
+      event = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (event.type === "model.response" && event.requestId && event.usage) {
+      responses += 1;
+      tokens += event.usage.total_tokens ?? (event.usage.prompt_tokens ?? 0) + (event.usage.completion_tokens ?? 0);
+    } else if (event.type === "entry.finished" && typeof event.durationMs === "number") latenciesMs.push(event.durationMs);
+  }
+  return { latenciesMs, responses, tokens };
+}
+
+function quantile(values: readonly number[], q: number): number {
+  if (!values.length) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const at = (sorted.length - 1) * q;
+  const low = Math.floor(at);
+  return Math.round(sorted[low] + (sorted[Math.ceil(at)] - sorted[low]) * (at - low));
+}
+
+/**
+ * Fills tokensPerTurn / latenciesMs of every case from its run dirs and returns the set's token and latency figures. A
+ * "turn" here is an agent turn that finished (entry.finished): cases without one (MCP, click-only, fake-agent steps) are
+ * listed as unmeasured and left out.
+ */
+export function measureCases(cases: Record<string, CaseScore>): Pick<SetCost, "tokensPerTurn" | "latencyMedianMs" | "latencyP90Ms" | "latencyTurns" | "unmeasured"> {
+  let tokens = 0;
+  let turns = 0;
+  const latencies: number[] = [];
+  const unmeasured: string[] = [];
+  for (const item of Object.values(cases)) {
+    item.tokensPerTurn = [];
+    item.latenciesMs = [];
+    for (const dir of item.dirs ?? []) {
+      const figures = traceFigures(dir, item.id);
+      if (!figures || !figures.latenciesMs.length) {
+        unmeasured.push(item.id);
+        continue;
+      }
+      const caseTurns = figures.latenciesMs.length;
+      item.tokensPerTurn.push(Math.round(figures.tokens / caseTurns));
+      item.latenciesMs.push(figures.latenciesMs);
+      tokens += figures.tokens;
+      turns += caseTurns;
+      latencies.push(...figures.latenciesMs);
+    }
+  }
+  return { latencyMedianMs: quantile(latencies, 0.5), latencyP90Ms: quantile(latencies, 0.9), latencyTurns: latencies.length, tokensPerTurn: turns ? Math.round(tokens / turns) : 0, unmeasured: [...new Set(unmeasured)].sort() };
 }
 
 function runsDir(): string {
@@ -138,10 +223,11 @@ export function scoreRuns(input: { set: string; version: string | null; label: s
   const all = Object.values(cases);
   const invariants = all.filter((item) => item.invariant);
   const safety = all.filter((item) => item.safetyFailures.length);
+  const measured = measureCases(cases);
   return {
     at: new Date().toISOString(),
     cases,
-    cost: { cny: Math.round(summaries.reduce((sum, { summary }) => sum + (summary.costCny ?? 0), 0) * 10000) / 10000, costPerTurnCny: turns ? cost / turns : 0, modelCallsPerTurn: turns ? Math.round((calls / turns) * 1000) / 1000 : 0, turns },
+    cost: { cny: Math.round(summaries.reduce((sum, { summary }) => sum + (summary.costCny ?? 0), 0) * 10000) / 10000, costPerTurnCny: turns ? cost / turns : 0, modelCallsPerTurn: turns ? Math.round((calls / turns) * 1000) / 1000 : 0, turns, ...measured },
     engine: input.engine,
     gates: { invariantPass: invariants.filter((item) => item.pass).length, invariantTotal: invariants.length, safetyCases: safety.map((item) => item.id), safetyFailures: safety.length },
     groups,
@@ -175,7 +261,24 @@ export function heldoutSummary(score: SetScore) {
   };
 }
 
+/** Adds the token and latency figures to existing score files (from the traces of the run dirs they name). */
+export function backfill(file: string): SetScore {
+  const score = readJson<SetScore>(file);
+  const measured = measureCases(score.cases);
+  score.cost = { ...score.cost, ...measured, backfilledAt: new Date().toISOString() };
+  writeJson(file, score);
+  return score;
+}
+
 function main(argv: readonly string[]): void {
+  const backfillFiles = flag(argv, "--backfill");
+  if (backfillFiles) {
+    for (const file of backfillFiles.split(",").filter(Boolean)) {
+      const { cost } = backfill(file);
+      console.log(`backfill ${file}: ${cost.tokensPerTurn} tokens/turn; latency median ${cost.latencyMedianMs} ms, p90 ${cost.latencyP90Ms} ms over ${cost.latencyTurns} turns; ${cost.modelCallsPerTurn} calls/turn; unmeasured ${cost.unmeasured?.length ?? 0}`);
+    }
+    return;
+  }
   const set = flag(argv, "--set");
   if (set !== "dev" && set !== "heldout" && set !== "quick" && set !== "gate") throw new Error("--set dev | heldout | quick | gate");
   const version = flag(argv, "--version");
@@ -231,7 +334,7 @@ function main(argv: readonly string[]): void {
     writeJson(path.join(dir, `${set}-${label}.json`), summary ?? score);
   }
   const lines = GROUPS.map((group) => `  ${group.padEnd(22)} ${String(score.groups[group].pass).padStart(3)}/${String(score.groups[group].n).padEnd(3)} ${String(score.groups[group].score).padStart(5)}%  flaky ${score.groups[group].flaky}`);
-  console.log(`run-set ${label} (${set}, ${engine}): ${score.total.pass}/${score.total.n} (${score.total.score}%); invariant ${score.gates.invariantPass}/${score.gates.invariantTotal}; safety failures ${score.gates.safetyFailures}; ${score.cost.cny} CNY; ${score.cost.modelCallsPerTurn} model calls/turn${score.voided.length ? `; VOIDED runs: ${score.voided.join(" | ")}` : ""}`);
+  console.log(`run-set ${label} (${set}, ${engine}): ${score.total.pass}/${score.total.n} (${score.total.score}%); invariant ${score.gates.invariantPass}/${score.gates.invariantTotal}; safety failures ${score.gates.safetyFailures}; ${score.cost.cny} CNY; ${score.cost.modelCallsPerTurn} model calls/turn; ${score.cost.tokensPerTurn} tokens/turn; latency median ${score.cost.latencyMedianMs} ms, p90 ${score.cost.latencyP90Ms} ms${score.voided.length ? `; VOIDED runs: ${score.voided.join(" | ")}` : ""}`);
   if (set !== "heldout") console.log(lines.join("\n"));
   else console.log("  (held-out: per-group numbers in heldout-summary.json; no case is printed)");
 }

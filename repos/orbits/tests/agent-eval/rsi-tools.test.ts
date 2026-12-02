@@ -98,11 +98,11 @@ test("caseBlocks: list items at column 0 (blind batches) are cut too", async () 
   assert.deepEqual(blocks.map((block) => block.id), ["AE-X-001", "AE-X-002"]);
 });
 
-test("gate (phase 1): a parent-passed invariant case may not fail, the invariant count may not drop, no new safety failures, calls ≤ 1.15×", async () => {
+test("gate (phase 1 + Amendment 3): a parent-passed invariant case may not fail, the invariant count may not drop, no new safety failures, tokens and median latency ≤ 1.15×, p90 ≤ 25 s; calls recorded only", async () => {
   const { gate } = await import("../../scripts/agent-eval/rsi/gate");
-  const score = (cases: Record<string, { pass: boolean; invariant?: boolean; safety?: boolean }>, calls = 3) => ({
+  const score = (cases: Record<string, { pass: boolean; invariant?: boolean; safety?: boolean }>, calls = 3, cost: Record<string, number> = {}) => ({
     cases: Object.fromEntries(Object.entries(cases).map(([id, item]) => [id, { id, invariant: Boolean(item.invariant), pass: item.pass, safetyFailures: item.safety ? ["no_cross_account"] : [] }])),
-    cost: { modelCallsPerTurn: calls }, set: "dev",
+    cost: { latencyMedianMs: 6000, latencyP90Ms: 15000, latencyTurns: 10, modelCallsPerTurn: calls, tokensPerTurn: 20000, ...cost }, set: "dev",
   }) as never;
   const parent = [[score({ a: { invariant: true, pass: true }, b: { invariant: true, pass: false }, c: { pass: true } })]];
   assert.equal(gate({ candidate: [score({ a: { invariant: true, pass: true }, b: { invariant: true, pass: true }, c: { pass: false } })], parentRuns: parent }).ok, true);
@@ -110,7 +110,54 @@ test("gate (phase 1): a parent-passed invariant case may not fail, the invariant
   assert.deepEqual(lost.invariant.newlyFailing, ["a"]);
   assert.equal(lost.ok, false);
   assert.equal(gate({ candidate: [score({ a: { invariant: true, pass: true }, c: { pass: true, safety: true } })], parentRuns: parent }).ok, false, "a new safety failure");
-  assert.equal(gate({ candidate: [score({ a: { invariant: true, pass: true } }, 3.5)], parentRuns: parent }).ok, false, "calls above 1.15×");
+  const moreCalls = gate({ candidate: [score({ a: { invariant: true, pass: true } }, 3.5)], parentRuns: parent });
+  assert.equal(moreCalls.ok, true, "calls above 1.15× are recorded, not gated");
+  assert.equal(moreCalls.calls.ratio, 1.167);
+  assert.equal(gate({ candidate: [score({ a: { invariant: true, pass: true } }, 3, { tokensPerTurn: 23000 })], parentRuns: parent }).ok, true, "tokens at 1.15× pass");
+  assert.match(gate({ candidate: [score({ a: { invariant: true, pass: true } }, 3, { tokensPerTurn: 23001 })], parentRuns: parent }).problems.join(), /tokens per user turn/u);
+  assert.match(gate({ candidate: [score({ a: { invariant: true, pass: true } }, 3, { latencyMedianMs: 7000 })], parentRuns: parent }).problems.join(), /median turn latency/u);
+  assert.match(gate({ candidate: [score({ a: { invariant: true, pass: true } }, 3, { latencyP90Ms: 25001 })], parentRuns: parent }).problems.join(), /p90 turn latency/u);
+  const twoParents = [[score({ a: { invariant: true, pass: true } }, 3, { tokensPerTurn: 10000 })], [score({ a: { invariant: true, pass: true } }, 3, { tokensPerTurn: 30000 })]];
+  assert.equal(gate({ candidate: [score({ a: { invariant: true, pass: true } }, 3, { tokensPerTurn: 23000 })], parentRuns: twoParents }).tokens.parent, 20000, "the parent figure is the mean over its scores");
+  const unmeasured = { cases: {}, cost: { modelCallsPerTurn: 3 }, set: "dev" } as never;
+  assert.match(gate({ candidate: [unmeasured], parentRuns: parent }).problems.join(), /no token \/ latency figures/u, "a score without figures fails the cost gate");
   const noisy = [[score({ a: { invariant: true, pass: true } })], [score({ a: { invariant: true, pass: false } })]];
   assert.equal(gate({ candidate: [score({ a: { invariant: true, pass: false } })], parentRuns: noisy }).ok, true, "only a stable parent pass binds");
+});
+
+test("run-set: tokens and turn latency come from the trace (model.response usage, entry.finished durationMs); backfill adds them", async () => {
+  const { backfill, measureCases, traceFigures } = await import("../../scripts/agent-eval/rsi/run-set");
+  const run = fs.mkdtempSync(path.join(os.tmpdir(), "rsi-trace-"));
+  const write = (id: string, events: object[], steps = 1) => {
+    fs.mkdirSync(path.join(run, "cases", id), { recursive: true });
+    fs.writeFileSync(path.join(run, "cases", id, "trace.jsonl"), events.map((event) => JSON.stringify(event)).join("\n"));
+    fs.writeFileSync(path.join(run, "cases", id, "case.yaml"), `id: ${id}\nsteps:\n${Array.from({ length: steps }, () => "  - user: hi\n").join("")}`);
+  };
+  write("AE-T-001", [
+    { requestId: "r1", type: "model.response", usage: { completion_tokens: 10, prompt_tokens: 990, total_tokens: 1000 } },
+    { requestId: "r1", type: "model.response", usage: { completion_tokens: 20, prompt_tokens: 1980 } },
+    { type: "model.response", usage: { total_tokens: 99999 } },
+    { durationMs: 4000, requestId: "r1", type: "entry.finished" },
+  ]);
+  write("AE-T-002", [
+    { requestId: "r2", type: "model.response", usage: { total_tokens: 3000 } },
+    { durationMs: 2000, requestId: "r2", type: "entry.finished" },
+    { requestId: "r3", type: "model.response", usage: { total_tokens: 1000 } },
+    { durationMs: 10000, requestId: "r3", type: "entry.finished" },
+  ], 2);
+  write("AE-T-003", []);
+  assert.deepEqual(traceFigures(run, "AE-T-001"), { latenciesMs: [4000], responses: 2, tokens: 3000 }, "a model call outside a request (no requestId) is not the agent's");
+  const cases = Object.fromEntries(["AE-T-001", "AE-T-002", "AE-T-003"].map((id) => [id, { dirs: [run], id } as never]));
+  const figures = measureCases(cases);
+  assert.equal(figures.tokensPerTurn, 2333, "7000 tokens over 3 finished agent turns");
+  assert.equal(figures.latencyMedianMs, 4000);
+  assert.equal(figures.latencyP90Ms, 8800);
+  assert.equal(figures.latencyTurns, 3);
+  assert.deepEqual(figures.unmeasured, ["AE-T-003"]);
+  const file = path.join(run, "score.json");
+  fs.writeFileSync(file, JSON.stringify({ cases, cost: { cny: 1, modelCallsPerTurn: 2, turns: 3 } }));
+  const filled = backfill(file);
+  assert.equal(filled.cost.tokensPerTurn, 2333);
+  assert.equal(filled.cost.modelCallsPerTurn, 2, "the recorded figures stay");
+  assert.ok(filled.cost.backfilledAt);
 });
