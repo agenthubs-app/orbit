@@ -12,6 +12,7 @@ import { NsTasksLoading } from "./tasks/NsTasksScreen";
 import { NsInboxLoading } from "./inbox/NsInboxScreen";
 import { NsProfileLoading } from "./settings/profile/NsProfileScreen";
 import { NsHomeLoading } from "./home/NsHomeScreen";
+import { NsIOrbitLoading } from "./iorbit/NsIOrbitScreen";
 import { NsNetworkSkeleton } from "./network/NsNetworkScreen";
 import { nsPageFor, type NsPageKey } from "./ns-routes";
 
@@ -28,6 +29,7 @@ export function NsRouteLoading({ enabled, fallback }: { enabled: readonly string
   if (!active) return null;
   if (key === "network") return <NsNetworkSkeleton />;
   if (key === "home") return <NsHomeLoading />;
+  if (key === "agent") return <NsIOrbitLoading />;
   if (key === "events") return <NsEventsLoading />;
   if (key === "tasks") return <NsTasksLoading />;
   if (key === "inbox") return <NsInboxLoading />;

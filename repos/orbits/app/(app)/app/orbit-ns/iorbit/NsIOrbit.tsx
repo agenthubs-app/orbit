@@ -8,7 +8,7 @@ import { useOrbitLanguage } from "../../orbit-language-context";
 import { standardCopyFor } from "../../orbit-2026/copy/standard";
 import { useNsIOrbitLive } from "./iorbit-live";
 import type { NsIOrbitVM } from "./iorbit-vm";
-import { NsIOrbitView, type NsIOrbitActions } from "./NsIOrbitScreen";
+import { NsIOrbitLoading, NsIOrbitView, type NsIOrbitActions } from "./NsIOrbitScreen";
 import { NsReferencePicker, NsReferenceChips } from "./NsIOrbitReferences";
 import { useNsIOrbitInformation } from "./iorbit-empty-live";
 import { useNsText } from "../ns-ui";
@@ -35,7 +35,7 @@ function NsIOrbitFixtureLoader({ variant }: { variant: NsIOrbitFixtureVariant })
     else void import("../../../../../shared/mock/ns-design/iorbit").then((m) => { if (live) setVm(m.nsIOrbitDesignFixture(variant)); });
     return () => { live = false; };
   }, [variant]);
-  return vm ? <NsIOrbitFixture vm={vm} list={variant === "list"} /> : null;
+  return vm ? <NsIOrbitFixture vm={vm} list={variant === "list"} /> : <NsIOrbitLoading />;
 }
 
 /** 演示数据：不读不写，输入框可输入（看样子用），列表、按钮不做事。 */

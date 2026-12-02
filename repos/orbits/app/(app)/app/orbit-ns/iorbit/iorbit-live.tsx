@@ -161,6 +161,7 @@ function useDictation(language: string, onText: (text: string) => void) {
 /** 本月和 iOrbit 的对话次数（GET /api/account/usage 的 agent_chat：已用 / 上限）。读不到 = null（页头不画）。 */
 function useChatUsage(refreshKey: unknown) {
   const [usage, setUsage] = useState<NsIOrbitVM["usage"]>(null);
+  const [pending, setPending] = useState(true);
   useEffect(() => {
     const controller = new AbortController();
     void fetch("/api/account/usage", { cache: "no-store", credentials: "same-origin", signal: controller.signal })
@@ -169,10 +170,11 @@ function useChatUsage(refreshKey: unknown) {
         const item = body?.data?.items?.find((entry) => entry.feature === "agent_chat");
         if (!item || !Number.isFinite(item.limit) || !(item.limit > 0)) { setUsage(null); return; }
         setUsage({ left: Math.max(0, item.limit - item.used), pct: Math.min(100, Math.round((item.used / item.limit) * 100)), used: item.used });
-      }).catch(() => { if (!controller.signal.aborted) setUsage(null); });
+      }).catch(() => { if (!controller.signal.aborted) setUsage(null); })
+      .finally(() => { if (!controller.signal.aborted) setPending(false); });
     return () => controller.abort();
   }, [refreshKey]);
-  return usage;
+  return { usage, pending };
 }
 
 function legacyPanel(message: Extract<ChatMessage, { role: "assistant" }>, key: string, navigate: (href: string) => void): NsAtt | null {
@@ -348,7 +350,7 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
   const dictation = useDictation(lang, (text) => { chat.setChatDraft(`${chat.chatDraft}${chat.chatDraft ? " " : ""}${text}`); inputRef.current?.focus(); });
   const referencePicker = (mobile: boolean) => agentV1 && refs.picker ? <NsReferencePicker key={refs.picker.mode} composer={refs} language={refLanguage} keysRef={pickerKeys} onPicked={placeCaret} mobile={mobile} /> : null;
   const referenceChips = (mobile: boolean) => agentV1 && refs.bindings.length ? refs.bindings.some(binding => binding.gone) ? <Orbit2026Scope language={lang} className={`${refStyles.scope} ns-refs-chips`}><ReferenceChips composer={refs} language={refLanguage} t={oldT} onRemoved={() => inputRef.current?.focus()} /></Orbit2026Scope> : <NsReferenceChips bindings={refs.bindings} language={refLanguage} mobile={mobile} remove={binding => { refs.remove(binding); inputRef.current?.focus(); }} /> : null;
-  const usage = useChatUsage(chat.thinking ? "busy" : `${chat.messages.length}`);
+  const { usage, pending: usagePending } = useChatUsage(chat.thinking ? "busy" : `${chat.messages.length}`);
   const lastMessage = chat.messages.at(-1);
   const unavailable = lastMessage?.role === "assistant" && lastMessage.retryRequest && lastMessage.failureKind && lastMessage.failureKind !== "other";
   const composer: NsComposer = {
@@ -525,6 +527,7 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
     noConversations: !history.historyPageLoading && !history.historyReadError && !history.storedHistory.length && !history.historyQuery && !search,
     turns,
     usage,
+    usagePending,
   };
 
   const feedback = history.historyFeedback;

@@ -99,6 +99,8 @@ export interface NsIOrbitVM {
   information?: { goal: string | null; asks: string[] } | null;
   /** 本月对话次数 / 剩余（/api/account/usage 的 agent_chat）；读不到 = 不画。 */
   usage: { used: number; left: number; pct: number } | null;
+  /** Initial usage read only; a failed/empty response is settled, not loading. */
+  usagePending?: boolean;
   /** 页头「最新」：最近一次会话的标题 + 时间；null = まだ会話はありません。 */
   latest: { title: string; stamp: string } | null;
   /** 问候里的名字；null = こんにちは、 */

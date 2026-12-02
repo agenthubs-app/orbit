@@ -15,6 +15,7 @@ import { Orbit2026Scope } from "../../orbit-2026/ui";
 import { useOrbitLanguage } from "../../orbit-language-context";
 import { useDismiss, usePlace } from "../network/NsNetworkFilters";
 import { NsShell } from "../NsShell";
+import { NsBone } from "../ns-loading";
 import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../ns-ui";
 import type { NsAtt, NsAttItem, NsBtn, NsConvRow, NsIOrbitVM, NsPart, NsRich, NsTurn } from "./iorbit-vm";
 import { Av } from "../ns-avatar";
@@ -394,7 +395,7 @@ function ConvCard({ vm, act, t, searchRef }: { vm: NsIOrbitVM; act: NsIOrbitActi
     <div className="card listcard conv" aria-label={t(IO_TX.list)}>
       <div className="ch"><b>{t(IO_TX.conv)}</b><span className="sp" /><span className="btn3 xs" {...go(act.newChat)}><I n="plus" />{t(IO_TX.newShort)}</span></div>
       {/* 读取中（还不知道有没有对话）：只留标题行，不先画搜索框和空列表（12-01：首次打开会先闪一个空的搜索框）。 */}
-      {vm.noConversations ? <div className="none2 sm"><I n="sparkle" /><b>{t(IO_TX.noConv)}</b><span>{t(IO_TX.noConvLeft)}</span></div> : vm.listState === "loading" && !vm.groups.length ? null : <>
+      {vm.noConversations ? <div className="none2 sm"><I n="sparkle" /><b>{t(IO_TX.noConv)}</b><span>{t(IO_TX.noConvLeft)}</span></div> : vm.listState === "loading" && !vm.groups.length ? <ConversationBones /> : <>
         <SearchBox cls="lsrch in" value={act.search} placeholder={t(IO_TX.search)} onChange={act.setSearch} inputRef={searchRef}><kbd>/</kbd></SearchBox>
         <div className="lbody scroll" style={{ maxHeight: "none" }}>
           {vm.listState === "error" ? <div className="note2 ns-bad" role="alert">{t(IO_TX.readFailed)}<span className="btn3 xs" {...go(act.retryList)}>{t(IO_TX.retry)}</span></div> : null}
@@ -478,6 +479,22 @@ function MoreSentinel({ onMore }: { onMore(): void }) {
 
 /* ── 页面 ──────────────────────────────────────────────────────────── */
 
+function ConversationBones({ mobile = false }: { mobile?: boolean }) {
+  return <div aria-busy="true" data-ns-iorbit-loading="conversations">{[0, 1, 2].map(key => mobile
+    ? <div className="mw-sk" key={key}><NsBone w={32} h={32} r="50%" /><div><NsBone w="80%" h={12} /><NsBone w="60%" h={12} /></div><NsBone w={32} h={12} /></div>
+    : <div className="cvr" key={key}><NsBone w="70%" h="1lh" /><em><NsBone w="3em" h="1lh" /></em></div>)}</div>;
+}
+
+/** Same presenter as the live page, with no history or sending side effects. */
+export function NsIOrbitLoading() {
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const noop = () => undefined;
+  return <NsIOrbitView autoMore={false} vm={{ usage: null, usagePending: true, latest: null, name: null, inChat: false, chat: null, turns: [], groups: [], noConversations: false, listState: "loading", hasMore: false }} act={{
+    newChat: noop, pick: noop, suggest: noop, search: "", setSearch: noop, more: noop, retryList: noop, menu: null, context: null, toast: null, mobileList: false, setMobileList: noop,
+    composer: { value: "", set: noop, send: noop, disabled: true, inputRef },
+  }} />;
+}
+
 export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { vm: NsIOrbitVM; act: NsIOrbitActions; autoMore?: boolean }) {
   const searchEnabled = nsUsesNewPalette(useNsPages());
   // search is fixture-only in nsEnabledPages(): its server-provided key also
@@ -549,6 +566,7 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
   const limitBanner = (mobile: boolean) => c.unavailable ? <div className={mobile ? "bnr" : "bnr gl-mute"} style={mobile ? undefined : { marginBottom: 8 }} role="alert"><IOrbitSecondaryIcon name="alert" /><div className={mobile ? "t2" : "gl-t2"}><b>{t(IO2.degradedTitle)}</b><span>{t(IO2.degradedNote)}</span></div><span className="btn3 xs" {...go(c.unavailable.retry, c.unavailable.busy)}>{t(IO_TX.retry)}</span></div> : c.atLimit ? <div className={mobile ? "bnr" : "bnr warn"} style={mobile ? undefined : { marginBottom: 8 }}><IOrbitSecondaryIcon name="alert" /><span>{t(IO2.limitNote)}</span></div> : null;
   const composerD = (ph: NsText) => <>{limitBanner(false)}{c.chips}<Composer c={c} t={t} placeholder={c.atLimit || c.unavailable ? IO_TX.placeholder : ph} /><div className="note2"><I n="lock" />{t(IO_TX.privacy)}</div>{context}</>;
   const usage = vm.usage;
+  const usagePending = vm.usagePending === true;
   const fresh = vm.noConversations && !vm.inChat;
   const landing = searchEnabled && !vm.inChat ? act.searchLanding : null;
   const landingProps = landing ? { vm, act, context: landing.context, query: landing.query, text: IO_TX, suggestions: IO_SUGGESTIONS, capabilities: CAN,
@@ -557,8 +575,8 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
   const header = (
     <div className="phd">
       <div className="r1"><h2>iOrbit</h2><span className="sp" /></div>
-      <div className="r2">{usage ? <div className="hm"><b className="num">{usage.used}</b><span className="u">{t(IO_TX.timesMonth)}</span><span ref={usageAnchor} className={`pill flat${usageOpen ? " anc" : ""}`} {...(vm.secondary ? go(() => setUsageOpen(true)) : {})}>{vm.secondary ? <i className={`gl-qd${c.atLimit ? " out" : ""}`} /> : null}{c.atLimit ? t(IO2.limit) : t(IO_TX.leftMonth, { n: usage.left })}</span></div> : null}
-        {fresh ? null : <div className="ctx"><span className="lb">{t(IO_TX.latest)}</span><span>{vm.latest ? t(IO_TX.latestLine, { stamp: vm.latest.stamp, title: vm.latest.title }) : t(IO_TX.noConv)}</span></div>}</div>
+      <div className="r2">{usage || usagePending ? <div className="hm" aria-busy={usagePending || undefined}><b className="num">{usagePending ? <NsBone w="2em" h="1lh" /> : usage!.used}</b><span className="u">{t(IO_TX.timesMonth)}</span><span ref={usageAnchor} className={`pill flat${usageOpen ? " anc" : ""}`} {...(vm.secondary ? go(() => setUsageOpen(true)) : {})}>{vm.secondary ? <i className={`gl-qd${c.atLimit ? " out" : ""}`} /> : null}{usagePending ? <NsBone w="7em" h="1lh" /> : c.atLimit ? t(IO2.limit) : t(IO_TX.leftMonth, { n: usage!.left })}</span></div> : null}
+        {fresh ? null : <div className="ctx"><span className="lb">{t(IO_TX.latest)}</span><span>{vm.latest ? t(IO_TX.latestLine, { stamp: vm.latest.stamp, title: vm.latest.title }) : vm.listState === "loading" ? <NsBone w="12em" h="1lh" /> : t(IO_TX.noConv)}</span></div>}</div>
     </div>
   );
   const cvt = vm.inChat && vm.chat ? <div className="cvt"><b>{vm.chat.title}</b>{vm.chat.sub ? <span>{t(vm.chat.sub)}</span> : null}</div> : <div className="cvt"><b>{t(IO_TX.newChat)}</b>{fresh ? null : <span>{t(IO_TX.subtitle)}</span>}</div>;
@@ -606,10 +624,10 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
   const mobileHome = <>
     <div className="mw-top"><h2>iOrbit</h2></div>
     {fresh ? null : nav}
-    {fresh ? (usage ? <div className="mw-sub">{t(IO_TX.monthSummary, { used: usage.used, left: usage.left })}</div> : null) : usage ? <div className="card mw-hero">
+    {fresh ? (usagePending ? <div className="mw-sub"><NsBone w="12em" h="1lh" /></div> : usage ? <div className="mw-sub">{t(IO_TX.monthSummary, { used: usage.used, left: usage.left })}</div> : null) : usage || usagePending ? <div className="card mw-hero" aria-busy={usagePending || undefined}>
       <span className="l"><I n="sparkle" />{t(IO_TX.monthChats)}</span>
-      <div className="v"><b>{usage.used}<small>{t(IO_TX.timesU)}</small></b><span className="d"><span className="pill flat">{t(IO_TX.leftN, { n: usage.left })}</span></span></div>
-      <span className="mw-pb w mw-meter lv1" style={{ ["--p" as string]: `${usage.pct}%` }}><i /></span>
+      <div className="v"><b>{usagePending ? <NsBone w="2em" h="1lh" /> : usage!.used}<small>{t(IO_TX.timesU)}</small></b><span className="d"><span className="pill flat">{usagePending ? <NsBone w="5em" h="1lh" /> : t(IO_TX.leftN, { n: usage!.left })}</span></span></div>
+      <span className="mw-pb w mw-meter lv1" style={{ ["--p" as string]: `${usage?.pct ?? 0}%` }}>{usagePending ? <NsBone w="100%" h="100%" /> : <i />}</span>
     </div> : null}
     <div className="card mw-stack">
       <div className="mw-hello"><b>{greet}</b>{fresh ? null : <span>{t(IO_TX.intro)}</span>}</div>
@@ -622,7 +640,7 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
       <div className="mw-tiles c2">{CAN.map(([icon, label, detail]) => <div key={icon}><span className="ai"><I n={icon} /></span><b>{t(label)}</b><span>{t(detail)}</span></div>)}</div></div>
     <div className="card mw-list"><div className="ch"><b>{t(IO_TX.conv)}</b><span className="sp" />{vm.noConversations ? null : <a {...go(() => act.setMobileList(true))}>{t(IO_TX.all)}<I n="right" /></a>}</div>
       {vm.noConversations ? <div className="mw-empty"><span className="mw-ic"><I n="sparkle" /></span><b>{t(IO_TX.noConv)}</b><span>{t(IO_TX.noConvAbove)}</span></div>
-        : homeRows.map(({ g, row }) => <MobileRow key={row.id} row={row} act={act} t={t} groupKey={g} onMenu={setSheetRow} hl={false} />)}
+        : vm.listState === "loading" && !homeRows.length ? <ConversationBones mobile /> : homeRows.map(({ g, row }) => <MobileRow key={row.id} row={row} act={act} t={t} groupKey={g} onMenu={setSheetRow} hl={false} />)}
     </div></>}
   </>;
   const mobileChat = <>
@@ -637,6 +655,7 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
     <div className="card mw-list">
       {vm.listState === "error" ? <div className="mw-p s ns-bad" role="alert">{t(IO_TX.readFailed)} <span className="btn3 xs" {...go(act.retryList)}>{t(IO_TX.retry)}</span></div> : null}
       {vm.listState === "ready" && !vm.groups.length ? <div className="mw-empty"><span className="mw-ic"><I n="sparkle" /></span><b>{t(act.search ? IO_TX.noMatch : IO_TX.noConv)}</b>{act.search ? null : <span>{t(IO_TX.noConvAbove)}</span>}</div> : null}
+      {vm.listState === "loading" && !allRows.length ? <ConversationBones mobile /> : null}
       {allRows.map(({ g, row }, index) => <Fragment key={row.id}>{vm.secondary && (index === 0 || allRows[index - 1]?.g !== g) ? <div className="mw-grp">{t(GROUP_TX[g]!)}</div> : null}{(<MobileRow key={row.id} row={{ ...row, on: row.on || sheetRow?.id === row.id || renamingId === row.id || act.deleteConfirmation?.id === row.id }} act={act} t={t} groupKey={g} onMenu={setSheetRow} />)}</Fragment>)}
       {vm.secondary && (vm.hasMore || vm.loadingMore) ? <div className="mw-more"><span>{vm.historyCount ? t(vm.historyCount) : ""}</span><span className="btn3 xs" {...go(act.more, vm.loadingMore)}>{t(vm.loadingMore ? IO_TX.loadingMore : IO2.more)}</span></div> : vm.hasMore || vm.loadingMore ? (autoMore ? <MoreSentinel onMore={act.more} /> : <div className="mw-sk"><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>) : null}
     </div>
