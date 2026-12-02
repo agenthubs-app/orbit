@@ -1,0 +1,1114 @@
+{
+  "batch": "C3",
+  "status": "partial: C3 shared ellipsis validation and required Home gate block route cutover and retirement",
+  "scope": "App v2 task-detail-mobile.html boards 9–13,16–21; no Web/API/shared-shell changes",
+  "version": {
+    "base": "f3c4d19fd",
+    "pagesCommit": "ec0a11e58d84e560d92231e2953b6b25546f71b6",
+    "web": "unchanged by C3",
+    "bridgeLedgers": "App-only batch: coordinator must update bridge/status.md, bridge/handoffs.md and CODEX-NSA2.md from this report"
+  },
+  "visual": {
+    "before": {
+      "regions": 48,
+      "pass": 19,
+      "fail": 29,
+      "source": "/tmp/orbit-C3-v2/baseline/summary.json"
+    },
+    "after": {
+      "regions": 48,
+      "pass": 34,
+      "fail": 14,
+      "rawMin": 0.0025,
+      "rawMax": 0.0216
+    },
+    "regions": [
+      {
+        "key": "todo-9-light-page",
+        "board": "b9",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-9-light-page",
+        "raw": 0.0093,
+        "overBands": 3,
+        "unattributed": 1,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "3 日前の面談 · 「製造業の販路を探している」",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-9-light-bar",
+        "board": "b9",
+        "theme": "light",
+        "region": "bar",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-9-light-bar",
+        "raw": 0.0124,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-9-dark-page",
+        "board": "b9",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-9-dark-page",
+        "raw": 0.0095,
+        "overBands": 3,
+        "unattributed": 1,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "3 日前の面談 · 「製造業の販路を探している」",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-9-dark-bar",
+        "board": "b9",
+        "theme": "dark",
+        "region": "bar",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-9-dark-bar",
+        "raw": 0.011,
+        "overBands": 0,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-9-end-light-page",
+        "board": "b9",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round2/todo-9-end-light-page",
+        "raw": 0.0071,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-9-end-dark-page",
+        "board": "b9",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round2/todo-9-end-dark-page",
+        "raw": 0.0076,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-10-light-page",
+        "board": "b10",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-10-light-page",
+        "raw": 0.0052,
+        "overBands": 2,
+        "unattributed": 1,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "3 日前の面談 · 「製造業の販路を探している」",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-10-light-bar",
+        "board": "b10",
+        "theme": "light",
+        "region": "bar",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-10-light-bar",
+        "raw": 0.0124,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-10-dark-page",
+        "board": "b10",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-10-dark-page",
+        "raw": 0.0053,
+        "overBands": 2,
+        "unattributed": 1,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "3 日前の面談 · 「製造業の販路を探している」",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-10-dark-bar",
+        "board": "b10",
+        "theme": "dark",
+        "region": "bar",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-10-dark-bar",
+        "raw": 0.0111,
+        "overBands": 0,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-10-end-light-page",
+        "board": "b10",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round2/todo-10-end-light-page",
+        "raw": 0.0025,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-10-end-dark-page",
+        "board": "b10",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round2/todo-10-end-dark-page",
+        "raw": 0.0025,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-11-light-page",
+        "board": "b11",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/actual-view/todo-11-light-page",
+        "raw": 0.0133,
+        "overBands": 7,
+        "unattributed": 2,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "松井さんに伊藤さんを紹介する",
+            "max": 13
+          },
+          {
+            "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-11-dark-page",
+        "board": "b11",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/actual-view/todo-11-dark-page",
+        "raw": 0.0135,
+        "overBands": 8,
+        "unattributed": 2,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "松井さんに伊藤さんを紹介する",
+            "max": 13
+          },
+          {
+            "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-12-light-page",
+        "board": "b12",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-12-light-page",
+        "raw": 0.0114,
+        "overBands": 4,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-12-light-sheet",
+        "board": "b12",
+        "theme": "light",
+        "region": "sheet",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-12-light-sheet",
+        "raw": 0.0045,
+        "overBands": 0,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-12-dark-page",
+        "board": "b12",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-12-dark-page",
+        "raw": 0.0104,
+        "overBands": 4,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-12-dark-sheet",
+        "board": "b12",
+        "theme": "dark",
+        "region": "sheet",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-12-dark-sheet",
+        "raw": 0.0052,
+        "overBands": 0,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-13-light-page",
+        "board": "b13",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-13-light-page",
+        "raw": 0.0216,
+        "overBands": 7,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-13-light-toast",
+        "board": "b13",
+        "theme": "light",
+        "region": "toast",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-13-light-toast",
+        "raw": 0.0108,
+        "overBands": 0,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-13-dark-page",
+        "board": "b13",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-13-dark-page",
+        "raw": 0.0212,
+        "overBands": 7,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-13-dark-toast",
+        "board": "b13",
+        "theme": "dark",
+        "region": "toast",
+        "source": "/tmp/orbit-C3-v2/baseline/todo-13-dark-toast",
+        "raw": 0.0097,
+        "overBands": 0,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-16-light-sheet",
+        "board": "b16",
+        "theme": "light",
+        "region": "sheet",
+        "source": "/tmp/orbit-C3-v2/actual-view/todo-16-light-sheet",
+        "raw": 0.0099,
+        "overBands": 2,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-16-dark-sheet",
+        "board": "b16",
+        "theme": "dark",
+        "region": "sheet",
+        "source": "/tmp/orbit-C3-v2/actual-view/todo-16-dark-sheet",
+        "raw": 0.0096,
+        "overBands": 2,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-17-light-page",
+        "board": "b17",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round3/todo-17-light-page",
+        "raw": 0.0052,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-17-light-bar",
+        "board": "b17",
+        "theme": "light",
+        "region": "bar",
+        "source": "/tmp/orbit-C3-v2/round3/todo-17-light-bar",
+        "raw": 0.0119,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-17-dark-page",
+        "board": "b17",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round3/todo-17-dark-page",
+        "raw": 0.0059,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-17-dark-bar",
+        "board": "b17",
+        "theme": "dark",
+        "region": "bar",
+        "source": "/tmp/orbit-C3-v2/round3/todo-17-dark-bar",
+        "raw": 0.0109,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-17-end-light-page",
+        "board": "b17",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round3/todo-17-end-light-page",
+        "raw": 0.0059,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-17-end-dark-page",
+        "board": "b17",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round3/todo-17-end-dark-page",
+        "raw": 0.0061,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-18-light-page",
+        "board": "b18",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round5/todo-18-light-page",
+        "raw": 0.0094,
+        "overBands": 2,
+        "unattributed": 1,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "東亜テック CVC · 交換リクエストを承認済み",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-18-light-bar",
+        "board": "b18",
+        "theme": "light",
+        "region": "bar",
+        "source": "/tmp/orbit-C3-v2/round5/todo-18-light-bar",
+        "raw": 0.0099,
+        "overBands": 0,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-18-dark-page",
+        "board": "b18",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round5/todo-18-dark-page",
+        "raw": 0.0114,
+        "overBands": 4,
+        "unattributed": 1,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "東亜テック CVC · 交換リクエストを承認済み",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-18-dark-bar",
+        "board": "b18",
+        "theme": "dark",
+        "region": "bar",
+        "source": "/tmp/orbit-C3-v2/round5/todo-18-dark-bar",
+        "raw": 0.0091,
+        "overBands": 0,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-18-end-light-page",
+        "board": "b18",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round5/todo-18-end-light-page",
+        "raw": 0.0114,
+        "overBands": 3,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-18-end-dark-page",
+        "board": "b18",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round5/todo-18-end-dark-page",
+        "raw": 0.0135,
+        "overBands": 4,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-19-light-page",
+        "board": "b19",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round3/todo-19-light-page",
+        "raw": 0.0099,
+        "overBands": 5,
+        "unattributed": 1,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "東亜テック CVC · 交換リクエストを承認済み",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-19-light-bar",
+        "board": "b19",
+        "theme": "light",
+        "region": "bar",
+        "source": "/tmp/orbit-C3-v2/round3/todo-19-light-bar",
+        "raw": 0.0114,
+        "overBands": 0,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-19-dark-page",
+        "board": "b19",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round3/todo-19-dark-page",
+        "raw": 0.0095,
+        "overBands": 5,
+        "unattributed": 1,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "東亜テック CVC · 交換リクエストを承認済み",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-19-dark-bar",
+        "board": "b19",
+        "theme": "dark",
+        "region": "bar",
+        "source": "/tmp/orbit-C3-v2/round3/todo-19-dark-bar",
+        "raw": 0.0095,
+        "overBands": 0,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-20-light-page",
+        "board": "b20",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round4/todo-20-light-page",
+        "raw": 0.0034,
+        "overBands": 0,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-20-dark-page",
+        "board": "b20",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round4/todo-20-dark-page",
+        "raw": 0.0036,
+        "overBands": 0,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-20-end-light-page",
+        "board": "b20",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round4/todo-20-end-light-page",
+        "raw": 0.0051,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-20-end-dark-page",
+        "board": "b20",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round4/todo-20-end-dark-page",
+        "raw": 0.005,
+        "overBands": 1,
+        "unattributed": 0,
+        "gatePass": true,
+        "manualGlyphChecks": [],
+        "pass": true
+      },
+      {
+        "key": "todo-21-light-page",
+        "board": "b21",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round4/todo-21-light-page",
+        "raw": 0.0129,
+        "overBands": 5,
+        "unattributed": 1,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "松井さんに伊藤さんを紹介する",
+            "max": 13
+          },
+          {
+            "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-21-dark-page",
+        "board": "b21",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round4/todo-21-dark-page",
+        "raw": 0.0134,
+        "overBands": 5,
+        "unattributed": 1,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "松井さんに伊藤さんを紹介する",
+            "max": 13
+          },
+          {
+            "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-21-end-light-page",
+        "board": "b21",
+        "theme": "light",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round4/todo-21-end-light-page",
+        "raw": 0.0104,
+        "overBands": 5,
+        "unattributed": 1,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "松井さんに伊藤さんを紹介する",
+            "max": 13
+          },
+          {
+            "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+            "max": 12
+          }
+        ],
+        "pass": false
+      },
+      {
+        "key": "todo-21-end-dark-page",
+        "board": "b21",
+        "theme": "dark",
+        "region": "page",
+        "source": "/tmp/orbit-C3-v2/round4/todo-21-end-dark-page",
+        "raw": 0.0104,
+        "overBands": 5,
+        "unattributed": 1,
+        "gatePass": false,
+        "manualGlyphChecks": [
+          {
+            "text": "松井さんに伊藤さんを紹介する",
+            "max": 13
+          },
+          {
+            "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+            "max": 12
+          }
+        ],
+        "pass": false
+      }
+    ],
+    "rasterEvidence": "task-todo-raster-3x.json",
+    "attribution": "task-todo-attribution.json",
+    "rasterRule": "90 accepted raster bands measured on 3x originals, projection displacement <=1 plus triptych review; 40 heading glyph checks <=1 and six calendar color samples pass. Sixteen bands intersecting shared ellipses were rejected after per-dot 12–13px measurements. No accepted page/theme exceeds 20 raster bands. No claim that projection alone proves a glyph is within tolerance.",
+    "ellipsisEvidence": "task-todo-ellipsis-3x.json",
+    "sharedGlyphBlocker": {
+      "sampleCount": 16,
+      "maxDevicePixels": 13,
+      "allowedDevicePixels": 2,
+      "rejectedBands": 16,
+      "root": "Shared NsText mixed-font / native RNText truncation path; exact native token selection requires shared-layer repair and verification.",
+      "impact": {
+        "risk": "CRITICAL",
+        "upstream": 269,
+        "directCallers": 184,
+        "processes": 9
+      },
+      "evidence": [
+        "/tmp/orbit-C3-v2/all-ellipsis-bounds.json",
+        "/tmp/orbit-C3-v2/impact-NsText-shared-verified.json"
+      ]
+    },
+    "dataAttribution": "Board 21 counters display – when unknown, following the explicit Web decision; the design sample is 0."
+  },
+  "regression": {
+    "task": {
+      "regions": 26,
+      "pass": 26,
+      "source": "/tmp/orbit-C3-v2/task-regression/summary.json"
+    },
+    "home": {
+      "regions": [
+        {
+          "key": "home-use-light-page",
+          "raw": 0.1671,
+          "overBands": 10,
+          "unattributed": 7,
+          "pass": false
+        },
+        {
+          "key": "home-use-dark-page",
+          "raw": 0.1737,
+          "overBands": 9,
+          "unattributed": 7,
+          "pass": false
+        },
+        {
+          "key": "home-use-mid-light-page",
+          "raw": 0.4298,
+          "overBands": 20,
+          "unattributed": 18,
+          "pass": false
+        },
+        {
+          "key": "home-use-mid-dark-page",
+          "raw": 0.4824,
+          "overBands": 20,
+          "unattributed": 18,
+          "pass": false
+        },
+        {
+          "key": "home-use-end-light-page",
+          "raw": 0.2943,
+          "overBands": 20,
+          "unattributed": 15,
+          "pass": false
+        },
+        {
+          "key": "home-use-end-light-tab",
+          "raw": 0.5007,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "home-use-end-dark-page",
+          "raw": 0.4493,
+          "overBands": 20,
+          "unattributed": 15,
+          "pass": false
+        },
+        {
+          "key": "home-use-end-dark-tab",
+          "raw": 0.2328,
+          "overBands": 3,
+          "unattributed": 1,
+          "pass": false
+        },
+        {
+          "key": "home-nudges-light-page",
+          "raw": 0.0133,
+          "overBands": 7,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "home-nudges-dark-page",
+          "raw": 0.014,
+          "overBands": 8,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "home-nudges-end-light-page",
+          "raw": 0.0138,
+          "overBands": 9,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "home-nudges-end-dark-page",
+          "raw": 0.0139,
+          "overBands": 9,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "home-venue-pre-light-page",
+          "raw": 0.0714,
+          "overBands": 7,
+          "unattributed": 4,
+          "pass": false
+        },
+        {
+          "key": "home-venue-pre-dark-page",
+          "raw": 0.0704,
+          "overBands": 6,
+          "unattributed": 4,
+          "pass": false
+        },
+        {
+          "key": "home-venue-in-light-page",
+          "raw": 0.0708,
+          "overBands": 7,
+          "unattributed": 4,
+          "pass": false
+        },
+        {
+          "key": "home-venue-in-dark-page",
+          "raw": 0.0698,
+          "overBands": 6,
+          "unattributed": 4,
+          "pass": false
+        },
+        {
+          "key": "home-fresh-light-page",
+          "raw": 0.0036,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "home-fresh-dark-page",
+          "raw": 0.0038,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "home-fresh-mid-light-page",
+          "raw": 0.0103,
+          "overBands": 4,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "home-fresh-mid-dark-page",
+          "raw": 0.0102,
+          "overBands": 4,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "home-noplan-light-page",
+          "raw": 0.0706,
+          "overBands": 7,
+          "unattributed": 3,
+          "pass": false
+        },
+        {
+          "key": "home-noplan-dark-page",
+          "raw": 0.0704,
+          "overBands": 6,
+          "unattributed": 3,
+          "pass": false
+        },
+        {
+          "key": "home-noplan-mid-light-page",
+          "raw": 0.4728,
+          "overBands": 20,
+          "unattributed": 16,
+          "pass": false
+        },
+        {
+          "key": "home-noplan-mid-dark-page",
+          "raw": 0.502,
+          "overBands": 20,
+          "unattributed": 16,
+          "pass": false
+        }
+      ],
+      "pass": 9,
+      "fail": 15,
+      "source": "/tmp/orbit-C3-v2/home-regression/summary.json",
+      "blocker": {
+        "cause": {
+          "commit": "6c64eb47c0bec8181d5bc3f39c31814182c6a932",
+          "design": "home-mobile.html b1/b3/b4/b6",
+          "expected": "44px single-line, memo omitted",
+          "actual": "NsTodoRow renders title and a tag/memo subrow; overdue date and label on separate lines"
+        },
+        "files": [
+          {
+            "path": "repos/orbit-app/src/ns/home-components.tsx",
+            "unchangedFromHead": true,
+            "blob": "140480924baf4a0fe7837abb4e9f762a63101493"
+          },
+          {
+            "path": "repos/orbit-app/src/ns/pages/home/NsHomeView.tsx",
+            "unchangedFromHead": true,
+            "blob": "cdd0d79f3305979e515cc04d2a3463a8c3d6d63a"
+          },
+          {
+            "path": "repos/orbit-app/app/showcase/ns/home.tsx",
+            "unchangedFromHead": true,
+            "blob": "240552db61db4b917c693ad01e3e6cc8332374b4"
+          },
+          {
+            "path": "repos/orbit-app/fixtures/ns-home-mobile.ts",
+            "unchangedFromHead": true,
+            "blob": "5f96d8146d613e7504ceee35e63b4228cb5ac4c2"
+          },
+          {
+            "path": "repos/orbit-app/src/ns/NsTabScreen.tsx",
+            "unchangedFromHead": true,
+            "blob": "48371ee8becd7881f7198ea0712019ae5f724b2f"
+          },
+          {
+            "path": "repos/orbit-app/src/screens/todo/useTodoPage.ts",
+            "unchangedFromHead": true,
+            "blob": "51c4b80a80c531ccd63eedbf20de72800be8b978"
+          }
+        ],
+        "actionRequired": "Coordinator / Home owner updates Home NsTodoRow to the already approved design and reruns full Home suite. C3 scope explicitly excludes these files."
+      },
+      "note": "Home uses its static fixture and unchanged Home View/components; the C3 Task screens are absent from this render. Existing Home attributions were not edited or newly endorsed. Structural differences remain failures."
+    }
+  },
+  "behavior": {
+    "reads": [
+      "Existing useTodoPage and task mirror/outbox unchanged.",
+      "Lifecycle tasks: existing owned cursor endpoint /api/relationship-tasks/page?mode=open&limit=30; later pages only on scrolling; scope/owner checks and refresh revoke in-flight paging.",
+      "Contact labels loaded only for the active note/proposal person, with existing local-card fallback.",
+      "Scheduling rules, busy availability, lifecycle snapshots and proposal eligibility reuse existing clients."
+    ],
+    "writes": [
+      "Manual draft stays in current page memory and is identity scoped; no body persisted. Clipboard and mailto use system handoff, never send.",
+      "Sent confirmation reuses durable task/encounter checkpoints and receipt validation; retry after a completed task vanishes retains the original idempotency key and does not repeat task completion.",
+      "Lifecycle completion retains CAS versions and archive confirmation.",
+      "Eligible meeting task opens the proposal without completing the task; other related task opens note only after confirmed completion; undo reopens through existing writes.",
+      "Proposal write reuses the existing initial-proposal validator and idempotency key; no paid AI invoked."
+    ],
+    "gaps": [
+      "Live aggregate has no recipient, draft body, object preview or relation tag: leave absent/blank and permit manual entry; AI unavailable.",
+      "Sent card uses supplied person preview or draft subject; no fabricated email-kind label or dot count.",
+      "Follow completion has no promise/tag data: omit those blocks."
+    ],
+    "productDecisions": [
+      "Phone bulk-move has no entry, matching the explicit Web decision. Its scoped sheet and write path are implemented and tested.",
+      "Proposal step 2 uses the existing format/place form, as specified by Web.",
+      "Failed header counters are –; this is data attribution, not raster."
+    ]
+  },
+  "routes": {
+    "changed": [],
+    "retained": "/task?view=suggestions, ?entry= and ?section=decisions still use TodoSuggestionsPage because the mandatory Home gate and C3 ellipsis checks are not clean.",
+    "preparedPatch": "/tmp/orbit-C3-v2/pending-cutover.patch",
+    "next": [
+      "Shared typography owner repairs mixed-font native ellipsis; remeasure all 16 samples (<=2 device pixels), rerun C3 and shared-layer dependent suites. Do not restore the rejected attributions before that.",
+      "Home owner updates the already-approved 44px single-line Home rows and reruns home.json.",
+      "Re-run/verify required Task and Home gates; then apply the prepared suggestions-only route change.",
+      "Remove the three explicit skips in ns-task-todo-cutover.test.tsx; all eight route/inline tests must pass. Update the existing calendar route assertion.",
+      "Run impact on TodoSuggestionsPage again, remove its wrapper after the route has no callers, and replace obsolete slot-wiring assertions."
+    ],
+    "oldEntry": "Retained because TaskRoute is still its live caller; deleting now breaks authorized existing URLs.",
+    "otherOldCode": "TodoScreen/useTodoPage and handoff helpers still support existing consumers/regression coverage; no whole old file deletion."
+  },
+  "tests": [
+    {
+      "name": "C3 model/handoff/screen/View/followup and existing Task/sent/offline/slot regressions",
+      "before": "C3 initial 22/22; protocol 26/26 recorded separately",
+      "after": "43/43",
+      "evidence": "/tmp/orbit-C3-v2/functional-final.log"
+    },
+    {
+      "name": "Actual Task route with stub transport; inline dispatch and manual mail",
+      "before": "5 passed / 3 failed before deferred cutover",
+      "after": "5 passed / 3 explicitly skipped pending Home prerequisite; NOT an 8/8 route pass",
+      "evidence": [
+        "/tmp/orbit-C3-v2/cutover-blocked.log",
+        "/tmp/orbit-C3-v2/cutover-deferred.log"
+      ]
+    },
+    {
+      "name": "C3 View interactions after final calendar colors",
+      "after": "5/5",
+      "evidence": "/tmp/orbit-C3-v2/views-final.log"
+    },
+    {
+      "name": "Full App typecheck (heavy lane)",
+      "after": "Fails only tests/ios-scene-lifecycle-config.test.ts:47 TS18048; no C3 error",
+      "evidence": "/tmp/orbit-C3-v2/types-final.log"
+    },
+    {
+      "name": "Registration/copy audit",
+      "after": "Registration suite 48 passed / 3 failed; copy QA 123 missing copy-kind entries + 4 warnings; not clean",
+      "evidence": [
+        "/tmp/orbit-C3-v2/registrations-final.log",
+        "/tmp/orbit-C3-v2/copy-before.json",
+        "/tmp/orbit-C3-v2/read-audit-after-registration.json"
+      ]
+    }
+  ],
+  "sharedNeeds": [
+    "Repair shared NsText/native ellipsis: 16 measured blocks on C3 boards 9/10/11/18/19/21 differ by 12–13 device pixels; CRITICAL graph impact with 184 direct callers and 9 processes. No shared text/module files edited by C3.",
+    "Restore Home to design commit 6c64eb47c (44px single-line rows; no memo, inline overdue) and its gate; C3 scope excludes Home files.",
+    "Register 123 taskTodoNs copy kinds in the common registry; review the three English sender-wording false positives and zh 形式 same-as-ja warning.",
+    "Reconcile mixed docs/offline/page-inventory.md (AB + C3 changes); this file was not committed by C3.",
+    "Reconcile the old NsTaskScreen offline audit line 202 anchor displaced by C3 source additions (not an unrelated baseline failure); the new C3 write anchor is 285. Other uncovered surfaces and the obsolete NetworkScreen anchor belong to shared/other batches.",
+    "Existing typecheck scene-test undefined error, agent-ledger copy budget (46 >42), unregistered app/events/[id]/people.tsx and other uncovered native reads remain outside C3."
+  ],
+  "boundaries": {
+    "productionWrites": false,
+    "paidAI": false,
+    "pushed": false,
+    "deployed": false,
+    "unrelatedWorkspaceChanges": "Preserved; explicit C3 paths only",
+    "nativeGateSourceIsolation": true
+  },
+  "evidence": {
+    "scratch": "/tmp/orbit-C3-v2",
+    "durable": "/Users/li/orbit-sprint-evidence/new-style/app-C3-v2",
+    "graph": {
+      "allBeforePages": "/tmp/orbit-C3-v2/detect-pre-page-full.json",
+      "stagedBeforePages": "/tmp/orbit-C3-v2/detect-pre-page-staged-full.json",
+      "beforeReport": "/tmp/orbit-C3-v2/detect-pre-report-full.json",
+      "complete": true,
+      "pageRisk": "critical",
+      "allSummary": {
+        "symbols": 507,
+        "flows": 36,
+        "files": 63
+      },
+      "stagedSummary": {
+        "symbols": 435,
+        "flows": 36,
+        "files": 34
+      },
+      "attribution": "Changed steps are update/useStyles, the new showcase and NsTaskScreen. Expanded same-name dynamic edges were checked against lexical private function scope and real module references; no shared implementation edited. Critical result retained, not waived by riskSharedAxes.",
+      "sourceProof": [
+        "/tmp/orbit-C3-v2/context-draft-update.json",
+        "/tmp/orbit-C3-v2/draft-module-references.txt"
+      ]
+    }
+  },
+  "notDone": [
+    "Boards 9/10/11/18/19/21 are not fully accepted: shared ellipsis exceeds the 2px exception; 34/48 regions pass, 14 fail.",
+    "Route cutover: blocked by C3 ellipsis and required Home regression failures.",
+    "Retire TodoSuggestionsPage: depends on route cutover; currently has a live TaskRoute caller."
+  ]
+}
