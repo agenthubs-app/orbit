@@ -28,7 +28,8 @@ description: Orbit 的「Claude 协调 + Codex 干活 + Claude 独立复核」�
 
 | 类型 | 说明模板 | Codex 先做什么 | 验收（复核时看） | 特别注意 |
 |---|---|---|---|---|
-| UI 1:1 替换 | `templates/brief-ui.md` | 抽画板源码照写 JSX | 像素门禁逐带归因；未归因 = 不过 | 不写新 CSS；设计稿没画的跳过写 deviations；**两张画板冲突时以页面本身的画板为准** |
+| UI 1:1 替换（Web） | `templates/brief-ui.md` | 抽画板源码照写 JSX | 像素门禁逐带归因；未归因 = 不过 | 不写新 CSS；设计稿没画的跳过写 deviations；**两张画板冲突时以页面本身的画板为准** |
+| UI 1:1 替换（App 原生） | `templates/brief-app.md` | ns-dump 抽值照写 RN；先 View 后接数据 | 浅深全过 + **路由已切**；[raster] 每条附 3x 实测，单页 >20 条先找系统原因 | **同一时间只一批 App**（Metro 热更新会截到别批半成品）；允许改的一级页 / 公用层写进说明，改了复跑各页门禁；说明里必须有页面专属表 |
 | 修 bug | `templates/brief-bug.md` | 先写能复现的失败测试 | 复现测试转绿 + 相关全组不新增失败 | 写清现象/证据路径；根因不清就只查不修，回报告 |
 | 算法 / 推荐 / AI | `templates/brief-algo.md` | 每条先写回归用例（用演示数据或同形状小数据） | 用例全绿 + agent-v1 全组 0 失败 | 不调付费 AI（桩/录制）；真实回放先问用户；**演示/上线前不部署算法改动** |
 | 新功能 | `templates/brief-feature.md` | 先列字段表（谁填/上限/缺失显示） | 单测（成功/空/冲突）+ 门禁或手测截图 | 新表新列只写迁移不执行；契约只增并更新快照；App 端写 needs_from_shared |

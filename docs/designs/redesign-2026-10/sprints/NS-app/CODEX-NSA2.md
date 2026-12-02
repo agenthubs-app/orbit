@@ -1,6 +1,6 @@
 # NSA-2 二级页 · Codex 实施说明（App，repos/orbit-app）
 
-> 派活：设计协调会话 → Codex CLI。复核、提交：App 新风格会话（Claude）。Codex **不提交、不 push**，只在工作区改文件，做完列出改动的文件。
+> 派活：设计协调会话 → Codex CLI。复核、提交：App 新风格会话（Claude）。Codex **按批说明自己提交（只提交本批文件）、不 push**。（12-03 起以 `.claude/skills/coord/templates/brief-app.md` 为准，它覆盖本文 §3 禁区里「不许改已完成页面」——允许改的范围由每批说明列出。）
 > 每次只做一组（下表一行，太大可按画板再切），做完一组停下交给复核。
 
 ## 0. 目标与原则（必须遵守）
@@ -155,3 +155,39 @@ C2 收口：App 提交 `38bd215fd`（基线 `86068d276`）；仅 `/schedule/pers
 - `calendarDateKeys` impact HIGH：5 个直接调用、13 个上游项；新稿周一开周，既有 meetings / Google hooks 固定周日读窗，会漏掉新周最后一天。需要共享层提供显式周起始参数，保留旧调用默认值。`NsStackScreen` 还需可选 refreshControl 插槽，接回原下拉刷新。这些共用文件本批未改；两项及画板 4 未过均阻塞日历主入口切换。
 - 本批要合并的 APP_ROUTES / route-coverage `/showcase/ns/task-calendar`、device-only 清单和 16 个 consumer/endpoint/method 行，以及完整版本、另一端影响、未完成事项、验证范围，都在 `repos/orbit-app/scripts/visual/ns-views/task-calendar-report.json`。共享文件均保留未提交，不覆盖 AA。
 - 重复个人日程的面板删除未定义 occurrence/series 选择，本批不代选范围，保持禁用；原 edit 入口保留该选择。
+
+
+### C2b · Task 日历收尾（2026-12-02，进行中）
+
+| 画板 | 路由 | 本批文件 | 接的现有数据 | 可删旧文件 |
+| --- | --- | --- | --- | --- |
+| 1–6，重点 4 下部浅/深 | `/task?seg=calendar`，保留 date/mode 与旧入口参数 | C2 的 `task-calendar` View / Screen / model / components、showcase、fixture、ns-views 清单与对应测试；共享读取窗口仅新增可选周起始参数；`NsStackScreen` 仅新增可选 refreshControl | 原 schedule-calendar-source、calendarProjection、meetings / Google hooks、原刷新动作；Google 仍 network-only | 旧 CalendarScreen / TaskScreen 保留，仍有测试和 plan/memo 消费者 |
+| 7 详情面板、8 添加个人日程 | 日历业务条目 → 原 C2 详情 Screen；既有 `/schedule/*` 保留 | C2 的 NsCalendarDetailScreen / Sheet、NsPersonalScheduleScreen / NsCalendarAddView，现有 showcase / fixture / ns-views | 原详情读取、版本化写入及离线队列；不新增接口 | 无 |
+
+配套清单：`src/ns/pages/task-calendar/` 的 View / Screen / model、`src/ns/task-calendar-components.tsx`；`app/showcase/ns/task-calendar.tsx`；`fixtures/ns-task-calendar-mobile.ts`；`scripts/visual/ns-views/task-calendar{,-attribution,-raster-3x,-report}.json`。先移除 partial.paddingTop=8 并验证真实布局；随机抽查 C2 103 个 raster 带中的 5 带，3x 原图量测 ≤1 设备像素；浅深验收后才切业务路由。
+
+
+### AB · 人脈二级收尾（2026-12-02，进行中）
+
+| 画板（浅/深） | 路由 / 入口 | 本批文件 | 接的现有数据 | 可删旧文件 |
+| --- | --- | --- | --- | --- |
+| 9–22，剩余 42 区 | network-detail showcase；验收后切 edit/reach/log | AA 已有 network-detail View / Screen / model、network-detail-components、fixture、showcase、ns-views | AA 已有联系人镜像、字段写入、规范 note、草稿/outbox、预约与 Invite 契约 | 旧屏有测试/其他消费者，保留 |
+| 10、12/13、17–19 | 人物页菜单、交流记录与动作面板 | `src/ns/pages/contact/` 既有文件；`app/contacts/` | 原删除队列、connection 回读、身份与路由守卫 | 不删 |
+| 9、20–22 | 人脈一级页加载、空态、Toast 与记录入口 | `src/ns/pages/network/` 既有文件 | 原镜像、筛选控制器与删除/撤销队列 | 不删 |
+
+配套沿用 AA 的每页 View / Screen / model、`app/showcase/ns/network-detail.tsx`、`fixtures/ns-network-detail-mobile.ts`、`scripts/visual/ns-views/network-detail{,-attribution,-report,-raster-3x}.json`。原生验收完成前不切路由；改入口后复验 network/contact。45 分钟与要点筛选按现有契约不做；copy kind 48 项交共享登记。原始证据 `/tmp/orbit-AB/`。
+
+
+### C3 · To-do 浮层 9–13、16–21（2026-12-02，进行中）
+
+| 画板（浅/深） | 路由 / 入口 | 新文件 | 接的现有数据 | 可删旧文件 |
+| --- | --- | --- | --- | --- |
+| 9/10 下書き | `/task?view=suggestions&entry=` 候选；原 decisions 地址保留 | task-todo/NsTaskDraftView、NsTaskDraftScreen、ns-task-todo-model | useTodoPage 的 nextMoves、手工草稿、复制/mailto、原 handoff 状态及回执 | 原 TodoScreen 保留（其他判断待ち与测试） |
+| 11 送りましたか | 次の一手原位（需共享接线） | task-todo/NsTaskSentCard + handoff 接入 | todo-handoff-state/storage/request，24h 失效，用户确认后写 encounter/task | 无 |
+| 12/13 完了后ひとこと / Toast | 一级页完成分流（需共享接线） | task-todo/NsTaskNoteSheet、NsTaskTodoToast、NsTaskNoteScreen | 原任务 complete/reopen；buildContactLogPatch | 无 |
+| 16 期限超過をまとめて明日へ | 手机无入口（沿用 Web 裁定） | task-todo/NsTaskMoveSheet、ns-task-todo-model | 当前页 overdue 项；taskTomorrowPatch / 版本回执；不扩大全量 | 无 |
+| 17 フォロー完了 | `/tasks/relationship/[id]`（保留 taskId/contactId）候选 | task-todo/NsTaskFollowView、NsTaskFollowScreen | 原 lifecycle snapshot/page-copy/CAS completion、独立 encounter note | 原 RelationshipLifecycleScreen 保留 |
+| 18/19 日程提案①③ | task-todo/NsTaskProposalScreen 候选；一级页需共享接线 | task-todo/NsTaskProposalView、ns-task-todo-model | 原 initial-proposal availability/post/readback、scheduling availability；保存不完了任务 | 原 MeetingProposalSheet 保留（范围外消费者） |
+| 20/21 空 / 部分读取失败 | `/task` | task/NsTaskView、NsTaskScreen（仅空/失败）；task-todo/NsTaskEmptyState / NsTaskReadFailure | 本机任务镜像真实读取状态；未知计数用 –；decisions 独立保留 | 无 |
+
+所有页面配套：`src/ns/task-todo-components.tsx`、`fixtures/ns-task-todo-mobile.ts`、`app/showcase/ns/task-todo.tsx`、`scripts/visual/ns-views/task-todo{,-attribution}.json`、`src/i18n/{ja,zh,en}/taskTodoNs.ts`、model/行为测试。对应浅深通过后才切路由。14/15 不重做。原始证据 `/tmp/orbit-C3/`。
