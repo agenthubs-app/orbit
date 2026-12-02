@@ -1,12 +1,12 @@
 import type { ScheduleItemContract } from "../../api/contract/tasks";
 import { localDayStart, shiftCalendarDate, validTimeZone } from "../../time/date-time";
-import { calendarDateKeys, type CalendarMode } from "./calendar-projection";
+import { calendarDateKeys, type CalendarMode, type CalendarWeekStart } from "./calendar-projection";
 
 const MAX_WINDOW_MS = 43 * 86_400_000;
 
 /** The appointment read uses the same visible local-date grid as the calendar. */
-export function calendarMeetingWindow(dateKey: string, mode: CalendarMode, timeZone: string): { from: string; to: string; variant: string } | null {
-  const keys = calendarDateKeys(dateKey, mode);
+export function calendarMeetingWindow(dateKey: string, mode: CalendarMode, timeZone: string, weekStartsOn: CalendarWeekStart = 0): { from: string; to: string; variant: string } | null {
+  const keys = calendarDateKeys(dateKey, mode, weekStartsOn);
   if (!keys.length || !validTimeZone(timeZone)) return null;
   const start = localDayStart(keys[0]!, timeZone);
   const end = localDayStart(shiftCalendarDate(keys.at(-1)!, 1), timeZone);

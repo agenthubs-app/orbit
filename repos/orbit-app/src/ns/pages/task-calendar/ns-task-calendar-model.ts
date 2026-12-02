@@ -14,11 +14,7 @@ export type CalendarDay = { date: string; out: boolean; entries: CalendarEntry[]
 export type CalendarData = { date: string; today: string; mode: CalendarMode; days: CalendarDay[]; nowMinute: number; banner: 'empty' | 'notConnected' | 'reconnect' | 'failed' | 'googleFailed' | null; canConnect: boolean; complete: boolean; loading: boolean; fixtureWeekCount?: number };
 export const calendarHM = (n: number) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
 export function calendarVisibleDates(date: string, mode: CalendarMode): string[] {
-  if (mode !== 'week') return calendarDateKeys(date, mode);
-  if (!calendarDateKeys(date, 'day').length) return [];
-  const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
-  const monday = shiftScheduleDateKey(date, -((weekday + 6) % 7));
-  return Array.from({ length: 7 }, (_, i) => shiftScheduleDateKey(monday, i));
+  return calendarDateKeys(date, mode, mode === 'week' ? 1 : 0);
 }
 export function calendarItemEntry(item: ScheduleTimelineItem, language: OrbitLanguage): CalendarEntry | null {
   // Follow-up tasks have their own To-do entry; the calendar design shows confirmed schedules only (same as Web).

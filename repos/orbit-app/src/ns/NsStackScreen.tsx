@@ -4,7 +4,7 @@
 // （同 NsTabScreen）；返回 = ‹ 文字 + iOS 左滑 / Android 返回键（原生栈）。
 import { BlurView } from "expo-blur";
 import { useState, type ReactNode } from "react";
-import { Platform, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
+import { Platform, ScrollView, StyleSheet, View, type ScrollViewProps, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Icon, type IconName, type IconSize } from "../components/ui/Icon";
@@ -39,12 +39,13 @@ export function NsNavBar({ backLabel, onBack, actions = [] }: { backLabel: strin
   );
 }
 
-export function NsStackScreen({ nav, children, testID, initialOffset = 0, scrollEnabled = true }: {
+export function NsStackScreen({ nav, children, testID, initialOffset = 0, scrollEnabled = true, refreshControl }: {
   nav: { backLabel: string; onBack: () => void; actions?: readonly NsNavAction[] };
   children: ReactNode; testID?: string;
   /** 像素门禁（showcase）用：一打开就滚到这个位置。 */
   initialOffset?: number;
   scrollEnabled?: boolean;
+  refreshControl?: ScrollViewProps["refreshControl"];
 }) {
   const { s, c, dark } = useStyles();
   const insets = useSafeAreaInsets();
@@ -62,6 +63,7 @@ export function NsStackScreen({ nav, children, testID, initialOffset = 0, scroll
         onScroll={onScroll}
         scrollEventThrottle={16}
         scrollEnabled={scrollEnabled}
+        refreshControl={refreshControl}
         {...(initialOffset > 0 ? { contentOffset: { x: 0, y: initialOffset } } : {})}
         scrollIndicatorInsets={{ top: headerBottom - insets.top }}
         // .mw-v：padding 8 14 112、间距 10；nav 下 −2。

@@ -1,786 +1,2599 @@
 {
-  "source": "/tmp/orbit-C2/gate-3",
-  "method": "3× originals; each over-threshold 30pt band, ink row/column projection, search ±36 device pixels. Known real-layout bands are excluded even if a dominant projection happens to align.",
+  "batch": "C2b",
+  "source": "/tmp/orbit-C2b/gate-final",
+  "method": "3x originals; every intersecting DOM text run measured separately with foreground/background-normalized ink projections; +/-12 device-pixel search. No whole-band dominant offset substituted for a local text run.",
+  "coordinateScale": 3,
+  "bandHeightPoints": 30,
+  "systemicReview": {
+    "previousRasterBands": 103,
+    "previousBandsWithRealLocalOffsets": 27,
+    "fontReadiness": "Design waits document.fonts.ready; native NsStackScreen waits useNsFontsReady; stable native captures retained. Both use Inter/Noto. No unready-font or whole-page displacement explanation used.",
+    "fixed": [
+      "Removed partial.paddingTop=8 (24 device pixels).",
+      "Matched .hrs normal 15px line box; fixed 6px hour-label displacement.",
+      "Restored 2/3pt header-count baseline and normal Noto today-label baseline.",
+      "Restored the missing sample tag and dot, .none icon tint, all-day SVG top margin and dark segment outline.",
+      "Used design text widths and explicit number text centering to avoid native intrinsic-width rounding.",
+      "Matched the detail preview dark close button to the computed #202024 background with no shadow."
+    ],
+    "perPageRasterLimitReview": "Reviewed the repeated week/day bands as one systemic baseline problem before recording any final attributions; no bulk acceptance of old whole-band projections."
+  },
   "measurements": [
     {
       "key": "calendar-1-light-page",
-      "band": 18,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": -1,
-      "raw": 0.0452
-    },
-    {
-      "key": "calendar-1-light-page",
-      "band": 21,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0308
+      "band": 10,
+      "yRangePoints": [
+        300,
+        330
+      ],
+      "designYRangeDevicePixels": [
+        1032,
+        1122
+      ],
+      "appYRangeDevicePixels": [
+        1041,
+        1131
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-1-light-page",
       "band": 13,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0226
+      "yRangePoints": [
+        390,
+        420
+      ],
+      "designYRangeDevicePixels": [
+        1302,
+        1392
+      ],
+      "appYRangeDevicePixels": [
+        1311,
+        1401
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-1-light-page",
-      "band": 10,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0222
-    },
-    {
-      "key": "calendar-1-dark-page",
       "band": 18,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": -1,
-      "raw": 0.0438
+      "yRangePoints": [
+        540,
+        570
+      ],
+      "designYRangeDevicePixels": [
+        1752,
+        1842
+      ],
+      "appYRangeDevicePixels": [
+        1761,
+        1851
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-1-light-page",
+      "band": 21,
+      "yRangePoints": [
+        630,
+        660
+      ],
+      "designYRangeDevicePixels": [
+        2022,
+        2112
+      ],
+      "appYRangeDevicePixels": [
+        2031,
+        2121
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-1-dark-page",
-      "band": 21,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0228
+      "band": 10,
+      "yRangePoints": [
+        300,
+        330
+      ],
+      "designYRangeDevicePixels": [
+        1032,
+        1122
+      ],
+      "appYRangeDevicePixels": [
+        1041,
+        1131
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-1-dark-page",
       "band": 13,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0217
+      "yRangePoints": [
+        390,
+        420
+      ],
+      "designYRangeDevicePixels": [
+        1302,
+        1392
+      ],
+      "appYRangeDevicePixels": [
+        1311,
+        1401
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-1-dark-page",
-      "band": 10,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0211
+      "band": 18,
+      "yRangePoints": [
+        540,
+        570
+      ],
+      "designYRangeDevicePixels": [
+        1752,
+        1842
+      ],
+      "appYRangeDevicePixels": [
+        1761,
+        1851
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
-      "key": "calendar-2-light-page",
+      "key": "calendar-1-dark-page",
       "band": 21,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": -1,
-      "raw": 0.0515
+      "yRangePoints": [
+        630,
+        660
+      ],
+      "designYRangeDevicePixels": [
+        2022,
+        2112
+      ],
+      "appYRangeDevicePixels": [
+        2031,
+        2121
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-2-light-page",
       "band": 16,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0201
+      "yRangePoints": [
+        480,
+        510
+      ],
+      "designYRangeDevicePixels": [
+        1572,
+        1662
+      ],
+      "appYRangeDevicePixels": [
+        1581,
+        1671
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-2-light-page",
+      "band": 21,
+      "yRangePoints": [
+        630,
+        660
+      ],
+      "designYRangeDevicePixels": [
+        2022,
+        2112
+      ],
+      "appYRangeDevicePixels": [
+        2031,
+        2121
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-2-dark-page",
       "band": 21,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0497
+      "yRangePoints": [
+        630,
+        660
+      ],
+      "designYRangeDevicePixels": [
+        2022,
+        2112
+      ],
+      "appYRangeDevicePixels": [
+        2031,
+        2121
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-3-light-page",
       "band": 17,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0201
+      "yRangePoints": [
+        510,
+        540
+      ],
+      "designYRangeDevicePixels": [
+        1662,
+        1752
+      ],
+      "appYRangeDevicePixels": [
+        1671,
+        1761
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-4-light-page",
       "band": 15,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0225
+      "yRangePoints": [
+        450,
+        480
+      ],
+      "designYRangeDevicePixels": [
+        1482,
+        1572
+      ],
+      "appYRangeDevicePixels": [
+        1491,
+        1581
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-4-dark-page",
       "band": 15,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0222
+      "yRangePoints": [
+        450,
+        480
+      ],
+      "designYRangeDevicePixels": [
+        1482,
+        1572
+      ],
+      "appYRangeDevicePixels": [
+        1491,
+        1581
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-light-page",
       "band": 6,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0576
-    },
-    {
-      "key": "calendar-5-light-page",
-      "band": 13,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0346
-    },
-    {
-      "key": "calendar-5-light-page",
-      "band": 21,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0338
-    },
-    {
-      "key": "calendar-5-light-page",
-      "band": 12,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0324
-    },
-    {
-      "key": "calendar-5-light-page",
-      "band": 20,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0268
+      "yRangePoints": [
+        180,
+        210
+      ],
+      "designYRangeDevicePixels": [
+        672,
+        762
+      ],
+      "appYRangeDevicePixels": [
+        681,
+        771
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 0,
+      "textRunCount": 9,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 2,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-light-page",
       "band": 8,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0245
+      "yRangePoints": [
+        240,
+        270
+      ],
+      "designYRangeDevicePixels": [
+        852,
+        942
+      ],
+      "appYRangeDevicePixels": [
+        861,
+        951
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-light-page",
       "band": 9,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0233
+      "yRangePoints": [
+        270,
+        300
+      ],
+      "designYRangeDevicePixels": [
+        942,
+        1032
+      ],
+      "appYRangeDevicePixels": [
+        951,
+        1041
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-5-light-page",
+      "band": 12,
+      "yRangePoints": [
+        360,
+        390
+      ],
+      "designYRangeDevicePixels": [
+        1212,
+        1302
+      ],
+      "appYRangeDevicePixels": [
+        1221,
+        1311
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-5-light-page",
+      "band": 13,
+      "yRangePoints": [
+        390,
+        420
+      ],
+      "designYRangeDevicePixels": [
+        1302,
+        1392
+      ],
+      "appYRangeDevicePixels": [
+        1311,
+        1401
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-5-light-page",
+      "band": 20,
+      "yRangePoints": [
+        600,
+        630
+      ],
+      "designYRangeDevicePixels": [
+        1932,
+        2022
+      ],
+      "appYRangeDevicePixels": [
+        1941,
+        2031
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-5-light-page",
+      "band": 21,
+      "yRangePoints": [
+        630,
+        660
+      ],
+      "designYRangeDevicePixels": [
+        2022,
+        2112
+      ],
+      "appYRangeDevicePixels": [
+        2031,
+        2121
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-dark-page",
       "band": 6,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0573
-    },
-    {
-      "key": "calendar-5-dark-page",
-      "band": 21,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0344
-    },
-    {
-      "key": "calendar-5-dark-page",
-      "band": 13,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0338
-    },
-    {
-      "key": "calendar-5-dark-page",
-      "band": 12,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0322
-    },
-    {
-      "key": "calendar-5-dark-page",
-      "band": 20,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0264
+      "yRangePoints": [
+        180,
+        210
+      ],
+      "designYRangeDevicePixels": [
+        672,
+        762
+      ],
+      "appYRangeDevicePixels": [
+        681,
+        771
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 0,
+      "textRunCount": 9,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 2,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-dark-page",
       "band": 8,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0247
+      "yRangePoints": [
+        240,
+        270
+      ],
+      "designYRangeDevicePixels": [
+        852,
+        942
+      ],
+      "appYRangeDevicePixels": [
+        861,
+        951
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-dark-page",
       "band": 9,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0231
+      "yRangePoints": [
+        270,
+        300
+      ],
+      "designYRangeDevicePixels": [
+        942,
+        1032
+      ],
+      "appYRangeDevicePixels": [
+        951,
+        1041
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-dark-page",
       "band": 10,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0215
+      "yRangePoints": [
+        300,
+        330
+      ],
+      "designYRangeDevicePixels": [
+        1032,
+        1122
+      ],
+      "appYRangeDevicePixels": [
+        1041,
+        1131
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
-      "key": "calendar-6-light-page",
+      "key": "calendar-5-dark-page",
+      "band": 12,
+      "yRangePoints": [
+        360,
+        390
+      ],
+      "designYRangeDevicePixels": [
+        1212,
+        1302
+      ],
+      "appYRangeDevicePixels": [
+        1221,
+        1311
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-5-dark-page",
       "band": 13,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 1,
-      "raw": 0.0594
+      "yRangePoints": [
+        390,
+        420
+      ],
+      "designYRangeDevicePixels": [
+        1302,
+        1392
+      ],
+      "appYRangeDevicePixels": [
+        1311,
+        1401
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
-      "key": "calendar-6-light-page",
-      "band": 16,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0454
+      "key": "calendar-5-dark-page",
+      "band": 20,
+      "yRangePoints": [
+        600,
+        630
+      ],
+      "designYRangeDevicePixels": [
+        1932,
+        2022
+      ],
+      "appYRangeDevicePixels": [
+        1941,
+        2031
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-5-dark-page",
+      "band": 21,
+      "yRangePoints": [
+        630,
+        660
+      ],
+      "designYRangeDevicePixels": [
+        2022,
+        2112
+      ],
+      "appYRangeDevicePixels": [
+        2031,
+        2121
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-6-light-page",
       "band": 6,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0402
-    },
-    {
-      "key": "calendar-6-light-page",
-      "band": 20,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.033
+      "yRangePoints": [
+        180,
+        210
+      ],
+      "designYRangeDevicePixels": [
+        672,
+        762
+      ],
+      "appYRangeDevicePixels": [
+        681,
+        771
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 2,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-6-light-page",
       "band": 7,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0263
+      "yRangePoints": [
+        210,
+        240
+      ],
+      "designYRangeDevicePixels": [
+        762,
+        852
+      ],
+      "appYRangeDevicePixels": [
+        771,
+        861
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 1,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-6-light-page",
       "band": 11,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0226
+      "yRangePoints": [
+        330,
+        360
+      ],
+      "designYRangeDevicePixels": [
+        1122,
+        1212
+      ],
+      "appYRangeDevicePixels": [
+        1131,
+        1221
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
-      "key": "calendar-6-dark-page",
+      "key": "calendar-6-light-page",
       "band": 13,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 1,
-      "raw": 0.0571
+      "yRangePoints": [
+        390,
+        420
+      ],
+      "designYRangeDevicePixels": [
+        1302,
+        1392
+      ],
+      "appYRangeDevicePixels": [
+        1311,
+        1401
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 1,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-6-light-page",
+      "band": 16,
+      "yRangePoints": [
+        480,
+        510
+      ],
+      "designYRangeDevicePixels": [
+        1572,
+        1662
+      ],
+      "appYRangeDevicePixels": [
+        1581,
+        1671
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 4,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-6-light-page",
+      "band": 20,
+      "yRangePoints": [
+        600,
+        630
+      ],
+      "designYRangeDevicePixels": [
+        1932,
+        2022
+      ],
+      "appYRangeDevicePixels": [
+        1941,
+        2031
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-6-dark-page",
       "band": 6,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0403
-    },
-    {
-      "key": "calendar-6-dark-page",
-      "band": 16,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0397
+      "yRangePoints": [
+        180,
+        210
+      ],
+      "designYRangeDevicePixels": [
+        672,
+        762
+      ],
+      "appYRangeDevicePixels": [
+        681,
+        771
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 2,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-6-dark-page",
       "band": 7,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.03
+      "yRangePoints": [
+        210,
+        240
+      ],
+      "designYRangeDevicePixels": [
+        762,
+        852
+      ],
+      "appYRangeDevicePixels": [
+        771,
+        861
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 1,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-6-dark-page",
+      "band": 13,
+      "yRangePoints": [
+        390,
+        420
+      ],
+      "designYRangeDevicePixels": [
+        1302,
+        1392
+      ],
+      "appYRangeDevicePixels": [
+        1311,
+        1401
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 1,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-6-dark-page",
+      "band": 16,
+      "yRangePoints": [
+        480,
+        510
+      ],
+      "designYRangeDevicePixels": [
+        1572,
+        1662
+      ],
+      "appYRangeDevicePixels": [
+        1581,
+        1671
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 4,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-6-dark-page",
       "band": 20,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0298
+      "yRangePoints": [
+        600,
+        630
+      ],
+      "designYRangeDevicePixels": [
+        1932,
+        2022
+      ],
+      "appYRangeDevicePixels": [
+        1941,
+        2031
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-7-light-sheet",
       "band": 1,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": -1,
-      "raw": 0.0632
-    },
-    {
-      "key": "calendar-7-light-sheet",
-      "band": 5,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0322
+      "yRangePoints": [
+        30,
+        60
+      ],
+      "designYRangeDevicePixels": [
+        1209,
+        1299
+      ],
+      "appYRangeDevicePixels": [
+        1209,
+        1299
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 10,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-7-light-sheet",
       "band": 2,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": -1,
-      "raw": 0.0252
+      "yRangePoints": [
+        60,
+        90
+      ],
+      "designYRangeDevicePixels": [
+        1299,
+        1389
+      ],
+      "appYRangeDevicePixels": [
+        1299,
+        1389
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 10,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-7-light-sheet",
       "band": 4,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0207
+      "yRangePoints": [
+        120,
+        150
+      ],
+      "designYRangeDevicePixels": [
+        1479,
+        1569
+      ],
+      "appYRangeDevicePixels": [
+        1479,
+        1569
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 10,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-7-light-sheet",
+      "band": 5,
+      "yRangePoints": [
+        150,
+        180
+      ],
+      "designYRangeDevicePixels": [
+        1569,
+        1659
+      ],
+      "appYRangeDevicePixels": [
+        1569,
+        1659
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 6,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-7-dark-sheet",
       "band": 1,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": -1,
-      "raw": 0.0638
-    },
-    {
-      "key": "calendar-7-dark-sheet",
-      "band": 5,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0268
+      "yRangePoints": [
+        30,
+        60
+      ],
+      "designYRangeDevicePixels": [
+        1209,
+        1299
+      ],
+      "appYRangeDevicePixels": [
+        1209,
+        1299
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 10,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-7-dark-sheet",
       "band": 2,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0264
+      "yRangePoints": [
+        60,
+        90
+      ],
+      "designYRangeDevicePixels": [
+        1299,
+        1389
+      ],
+      "appYRangeDevicePixels": [
+        1299,
+        1389
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 10,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-7-dark-sheet",
+      "band": 5,
+      "yRangePoints": [
+        150,
+        180
+      ],
+      "designYRangeDevicePixels": [
+        1569,
+        1659
+      ],
+      "appYRangeDevicePixels": [
+        1569,
+        1659
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 6,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-8-light-page",
       "band": 3,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0584
+      "yRangePoints": [
+        90,
+        120
+      ],
+      "designYRangeDevicePixels": [
+        402,
+        492
+      ],
+      "appYRangeDevicePixels": [
+        411,
+        501
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 9,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-8-light-page",
       "band": 9,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0302
+      "yRangePoints": [
+        270,
+        300
+      ],
+      "designYRangeDevicePixels": [
+        942,
+        1032
+      ],
+      "appYRangeDevicePixels": [
+        951,
+        1041
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 1,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-8-light-bar",
       "band": 1,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0215
+      "yRangePoints": [
+        30,
+        60
+      ],
+      "designYRangeDevicePixels": [
+        2358,
+        2448
+      ],
+      "appYRangeDevicePixels": [
+        2283,
+        2373
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-8-dark-page",
       "band": 3,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0736
-    },
-    {
-      "key": "calendar-8-dark-page",
-      "band": 9,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0295
+      "yRangePoints": [
+        90,
+        120
+      ],
+      "designYRangeDevicePixels": [
+        402,
+        492
+      ],
+      "appYRangeDevicePixels": [
+        411,
+        501
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 9,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-8-dark-page",
       "band": 6,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.025
+      "yRangePoints": [
+        180,
+        210
+      ],
+      "designYRangeDevicePixels": [
+        672,
+        762
+      ],
+      "appYRangeDevicePixels": [
+        681,
+        771
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
-      "key": "calendar-1-y150-light-page",
-      "band": 6,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": -1,
-      "raw": 0.0452
-    },
-    {
-      "key": "calendar-1-y150-light-page",
-      "band": 11,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0318
-    },
-    {
-      "key": "calendar-1-y150-light-page",
+      "key": "calendar-8-dark-page",
       "band": 9,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0309
-    },
-    {
-      "key": "calendar-1-y150-light-page",
-      "band": 10,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0249
+      "yRangePoints": [
+        270,
+        300
+      ],
+      "designYRangeDevicePixels": [
+        942,
+        1032
+      ],
+      "appYRangeDevicePixels": [
+        951,
+        1041
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 1,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-1-y150-light-page",
       "band": 1,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0201
+      "yRangePoints": [
+        30,
+        60
+      ],
+      "designYRangeDevicePixels": [
+        1290,
+        1380
+      ],
+      "appYRangeDevicePixels": [
+        849,
+        939
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-1-y150-light-page",
+      "band": 6,
+      "yRangePoints": [
+        180,
+        210
+      ],
+      "designYRangeDevicePixels": [
+        1740,
+        1830
+      ],
+      "appYRangeDevicePixels": [
+        1299,
+        1389
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-1-y150-light-page",
+      "band": 9,
+      "yRangePoints": [
+        270,
+        300
+      ],
+      "designYRangeDevicePixels": [
+        2010,
+        2100
+      ],
+      "appYRangeDevicePixels": [
+        1569,
+        1659
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-1-y150-light-page",
+      "band": 10,
+      "yRangePoints": [
+        300,
+        330
+      ],
+      "designYRangeDevicePixels": [
+        2100,
+        2190
+      ],
+      "appYRangeDevicePixels": [
+        1659,
+        1749
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-1-y150-light-page",
+      "band": 11,
+      "yRangePoints": [
+        330,
+        360
+      ],
+      "designYRangeDevicePixels": [
+        2190,
+        2280
+      ],
+      "appYRangeDevicePixels": [
+        1749,
+        1839
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-1-y150-dark-page",
       "band": 6,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": -1,
-      "raw": 0.0434
-    },
-    {
-      "key": "calendar-1-y150-dark-page",
-      "band": 11,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0311
+      "yRangePoints": [
+        180,
+        210
+      ],
+      "designYRangeDevicePixels": [
+        1740,
+        1830
+      ],
+      "appYRangeDevicePixels": [
+        1299,
+        1389
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-1-y150-dark-page",
       "band": 10,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0251
+      "yRangePoints": [
+        300,
+        330
+      ],
+      "designYRangeDevicePixels": [
+        2100,
+        2190
+      ],
+      "appYRangeDevicePixels": [
+        1659,
+        1749
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
-      "key": "calendar-2-y105-light-page",
-      "band": 9,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0515
-    },
-    {
-      "key": "calendar-2-y105-light-page",
-      "band": 12,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0287
+      "key": "calendar-1-y150-dark-page",
+      "band": 11,
+      "yRangePoints": [
+        330,
+        360
+      ],
+      "designYRangeDevicePixels": [
+        2190,
+        2280
+      ],
+      "appYRangeDevicePixels": [
+        1749,
+        1839
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-2-y105-light-page",
       "band": 4,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0201
+      "yRangePoints": [
+        120,
+        150
+      ],
+      "designYRangeDevicePixels": [
+        1560,
+        1650
+      ],
+      "appYRangeDevicePixels": [
+        1254,
+        1344
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-2-y105-light-page",
+      "band": 9,
+      "yRangePoints": [
+        270,
+        300
+      ],
+      "designYRangeDevicePixels": [
+        2010,
+        2100
+      ],
+      "appYRangeDevicePixels": [
+        1704,
+        1794
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-2-y105-light-page",
+      "band": 12,
+      "yRangePoints": [
+        360,
+        390
+      ],
+      "designYRangeDevicePixels": [
+        2280,
+        2370
+      ],
+      "appYRangeDevicePixels": [
+        1974,
+        2064
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-2-y105-dark-page",
       "band": 9,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0497
+      "yRangePoints": [
+        270,
+        300
+      ],
+      "designYRangeDevicePixels": [
+        2010,
+        2100
+      ],
+      "appYRangeDevicePixels": [
+        1704,
+        1794
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-3-y212-light-page",
+      "band": 4,
+      "yRangePoints": [
+        120,
+        150
+      ],
+      "designYRangeDevicePixels": [
+        1680,
+        1770
+      ],
+      "appYRangeDevicePixels": [
+        1053,
+        1143
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-3-y212-light-page",
       "band": 9,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0515
-    },
-    {
-      "key": "calendar-3-y212-light-page",
-      "band": 12,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0341
+      "yRangePoints": [
+        270,
+        300
+      ],
+      "designYRangeDevicePixels": [
+        2130,
+        2220
+      ],
+      "appYRangeDevicePixels": [
+        1503,
+        1593
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-3-y212-light-page",
       "band": 11,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0274
+      "yRangePoints": [
+        330,
+        360
+      ],
+      "designYRangeDevicePixels": [
+        2310,
+        2400
+      ],
+      "appYRangeDevicePixels": [
+        1683,
+        1773
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 6,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-3-y212-light-page",
-      "band": 4,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0201
+      "band": 12,
+      "yRangePoints": [
+        360,
+        390
+      ],
+      "designYRangeDevicePixels": [
+        2400,
+        2490
+      ],
+      "appYRangeDevicePixels": [
+        1773,
+        1863
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 12,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-3-y212-dark-page",
       "band": 9,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0497
+      "yRangePoints": [
+        270,
+        300
+      ],
+      "designYRangeDevicePixels": [
+        2130,
+        2220
+      ],
+      "appYRangeDevicePixels": [
+        1503,
+        1593
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-3-y212-dark-page",
       "band": 12,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0338
-    },
-    {
-      "key": "calendar-4-y232-light-page",
-      "band": 16,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 24,
-      "raw": 0.0814
+      "yRangePoints": [
+        360,
+        390
+      ],
+      "designYRangeDevicePixels": [
+        2400,
+        2490
+      ],
+      "appYRangeDevicePixels": [
+        1773,
+        1863
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 12,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-4-y232-light-page",
       "band": 8,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": -1,
-      "raw": 0.0452
-    },
-    {
-      "key": "calendar-4-y232-light-page",
-      "band": 15,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0448
-    },
-    {
-      "key": "calendar-4-y232-light-page",
-      "band": 11,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0318
+      "yRangePoints": [
+        240,
+        270
+      ],
+      "designYRangeDevicePixels": [
+        2100,
+        2190
+      ],
+      "appYRangeDevicePixels": [
+        1413,
+        1503
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-4-y232-light-page",
       "band": 10,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0288
+      "yRangePoints": [
+        300,
+        330
+      ],
+      "designYRangeDevicePixels": [
+        2280,
+        2370
+      ],
+      "appYRangeDevicePixels": [
+        1593,
+        1683
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 5,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
-      "key": "calendar-4-y232-dark-page",
-      "band": 16,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 24,
-      "raw": 0.0831
+      "key": "calendar-4-y232-light-page",
+      "band": 11,
+      "yRangePoints": [
+        330,
+        360
+      ],
+      "designYRangeDevicePixels": [
+        2370,
+        2460
+      ],
+      "appYRangeDevicePixels": [
+        1683,
+        1773
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
-      "key": "calendar-4-y232-dark-page",
+      "key": "calendar-4-y232-light-page",
       "band": 15,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0456
+      "yRangePoints": [
+        450,
+        480
+      ],
+      "designYRangeDevicePixels": [
+        2730,
+        2820
+      ],
+      "appYRangeDevicePixels": [
+        2043,
+        2133
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": false,
+      "beforeMaxDeviationDevicePixels": null,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-4-y232-light-page",
+      "band": 16,
+      "yRangePoints": [
+        480,
+        503
+      ],
+      "designYRangeDevicePixels": [
+        2820,
+        2889
+      ],
+      "appYRangeDevicePixels": [
+        2133,
+        2202
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 1,
+      "previouslyAttributed": false,
+      "beforeMaxDeviationDevicePixels": null,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-4-y232-dark-page",
       "band": 8,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": -1,
-      "raw": 0.0434
+      "yRangePoints": [
+        240,
+        270
+      ],
+      "designYRangeDevicePixels": [
+        2100,
+        2190
+      ],
+      "appYRangeDevicePixels": [
+        1413,
+        1503
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 1,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-4-y232-dark-page",
       "band": 11,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0311
+      "yRangePoints": [
+        330,
+        360
+      ],
+      "designYRangeDevicePixels": [
+        2370,
+        2460
+      ],
+      "appYRangeDevicePixels": [
+        1683,
+        1773
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 7,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-4-y232-dark-page",
+      "band": 15,
+      "yRangePoints": [
+        450,
+        480
+      ],
+      "designYRangeDevicePixels": [
+        2730,
+        2820
+      ],
+      "appYRangeDevicePixels": [
+        2043,
+        2133
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": false,
+      "beforeMaxDeviationDevicePixels": null,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-4-y232-dark-page",
+      "band": 16,
+      "yRangePoints": [
+        480,
+        503
+      ],
+      "designYRangeDevicePixels": [
+        2820,
+        2889
+      ],
+      "appYRangeDevicePixels": [
+        2133,
+        2202
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 1,
+      "previouslyAttributed": false,
+      "beforeMaxDeviationDevicePixels": null,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-y410-light-page",
       "band": 4,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.047
-    },
-    {
-      "key": "calendar-5-y410-light-page",
-      "band": 8,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0356
-    },
-    {
-      "key": "calendar-5-y410-light-page",
-      "band": 12,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0345
-    },
-    {
-      "key": "calendar-5-y410-light-page",
-      "band": 13,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0292
-    },
-    {
-      "key": "calendar-5-y410-light-page",
-      "band": 16,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0238
+      "yRangePoints": [
+        120,
+        150
+      ],
+      "designYRangeDevicePixels": [
+        2010,
+        2100
+      ],
+      "appYRangeDevicePixels": [
+        789,
+        879
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-y410-light-page",
       "band": 6,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0214
+      "yRangePoints": [
+        180,
+        210
+      ],
+      "designYRangeDevicePixels": [
+        2190,
+        2280
+      ],
+      "appYRangeDevicePixels": [
+        969,
+        1059
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 1,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-5-y410-light-page",
+      "band": 8,
+      "yRangePoints": [
+        240,
+        270
+      ],
+      "designYRangeDevicePixels": [
+        2370,
+        2460
+      ],
+      "appYRangeDevicePixels": [
+        1149,
+        1239
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-5-y410-light-page",
+      "band": 12,
+      "yRangePoints": [
+        360,
+        390
+      ],
+      "designYRangeDevicePixels": [
+        2730,
+        2820
+      ],
+      "appYRangeDevicePixels": [
+        1509,
+        1599
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 4,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-5-y410-light-page",
+      "band": 13,
+      "yRangePoints": [
+        390,
+        420
+      ],
+      "designYRangeDevicePixels": [
+        2820,
+        2910
+      ],
+      "appYRangeDevicePixels": [
+        1599,
+        1689
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-5-y410-light-page",
+      "band": 16,
+      "yRangePoints": [
+        480,
+        510
+      ],
+      "designYRangeDevicePixels": [
+        3090,
+        3180
+      ],
+      "appYRangeDevicePixels": [
+        1869,
+        1959
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 0,
+      "textRunCount": 4,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 0,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-y410-dark-page",
       "band": 4,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0474
+      "yRangePoints": [
+        120,
+        150
+      ],
+      "designYRangeDevicePixels": [
+        2010,
+        2100
+      ],
+      "appYRangeDevicePixels": [
+        789,
+        879
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-y410-dark-page",
-      "band": 12,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0354
+      "band": 6,
+      "yRangePoints": [
+        180,
+        210
+      ],
+      "designYRangeDevicePixels": [
+        2190,
+        2280
+      ],
+      "appYRangeDevicePixels": [
+        969,
+        1059
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 1,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-y410-dark-page",
       "band": 8,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0349
+      "yRangePoints": [
+        240,
+        270
+      ],
+      "designYRangeDevicePixels": [
+        2370,
+        2460
+      ],
+      "appYRangeDevicePixels": [
+        1149,
+        1239
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-5-y410-dark-page",
+      "band": 12,
+      "yRangePoints": [
+        360,
+        390
+      ],
+      "designYRangeDevicePixels": [
+        2730,
+        2820
+      ],
+      "appYRangeDevicePixels": [
+        1509,
+        1599
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 4,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-y410-dark-page",
       "band": 13,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0287
+      "yRangePoints": [
+        390,
+        420
+      ],
+      "designYRangeDevicePixels": [
+        2820,
+        2910
+      ],
+      "appYRangeDevicePixels": [
+        1599,
+        1689
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-y410-dark-page",
       "band": 16,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0241
-    },
-    {
-      "key": "calendar-5-y410-dark-page",
-      "band": 6,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0218
+      "yRangePoints": [
+        480,
+        510
+      ],
+      "designYRangeDevicePixels": [
+        3090,
+        3180
+      ],
+      "appYRangeDevicePixels": [
+        1869,
+        1959
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 0,
+      "textRunCount": 4,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 0,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-y550-light-page",
       "band": 0,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.035
+      "yRangePoints": [
+        0,
+        30
+      ],
+      "designYRangeDevicePixels": [
+        2850,
+        2940
+      ],
+      "appYRangeDevicePixels": [
+        1209,
+        1299
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-y550-light-page",
       "band": 7,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0205
+      "yRangePoints": [
+        210,
+        240
+      ],
+      "designYRangeDevicePixels": [
+        3480,
+        3570
+      ],
+      "appYRangeDevicePixels": [
+        1839,
+        1929
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 0,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 0,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-y550-dark-page",
       "band": 0,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0345
+      "yRangePoints": [
+        0,
+        30
+      ],
+      "designYRangeDevicePixels": [
+        2850,
+        2940
+      ],
+      "appYRangeDevicePixels": [
+        1209,
+        1299
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 1,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-5-y550-dark-page",
       "band": 7,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0209
-    },
-    {
-      "key": "calendar-6-y132-light-page",
-      "band": 10,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0362
-    },
-    {
-      "key": "calendar-6-y132-light-page",
-      "band": 3,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0355
-    },
-    {
-      "key": "calendar-6-y132-light-page",
-      "band": 11,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0288
+      "yRangePoints": [
+        210,
+        240
+      ],
+      "designYRangeDevicePixels": [
+        3480,
+        3570
+      ],
+      "appYRangeDevicePixels": [
+        1839,
+        1929
+      ],
+      "maxDxDevicePixels": 0,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 0,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 0,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-6-y132-light-page",
       "band": 2,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0252
+      "yRangePoints": [
+        60,
+        90
+      ],
+      "designYRangeDevicePixels": [
+        1500,
+        1590
+      ],
+      "appYRangeDevicePixels": [
+        1113,
+        1203
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 4,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-6-y132-light-page",
-      "band": 7,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0242
+      "band": 3,
+      "yRangePoints": [
+        90,
+        120
+      ],
+      "designYRangeDevicePixels": [
+        1590,
+        1680
+      ],
+      "appYRangeDevicePixels": [
+        1203,
+        1293
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 4,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-6-y132-light-page",
       "band": 6,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0233
+      "yRangePoints": [
+        180,
+        210
+      ],
+      "designYRangeDevicePixels": [
+        1860,
+        1950
+      ],
+      "appYRangeDevicePixels": [
+        1473,
+        1563
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
-      "key": "calendar-6-y132-dark-page",
-      "band": 10,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0309
-    },
-    {
-      "key": "calendar-6-y132-dark-page",
-      "band": 3,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0305
-    },
-    {
-      "key": "calendar-6-y132-dark-page",
-      "band": 11,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0236
-    },
-    {
-      "key": "calendar-6-y132-dark-page",
+      "key": "calendar-6-y132-light-page",
       "band": 7,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 0,
-      "raw": 0.0218
+      "yRangePoints": [
+        210,
+        240
+      ],
+      "designYRangeDevicePixels": [
+        1950,
+        2040
+      ],
+      "appYRangeDevicePixels": [
+        1563,
+        1653
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-6-y132-light-page",
+      "band": 10,
+      "yRangePoints": [
+        300,
+        330
+      ],
+      "designYRangeDevicePixels": [
+        2220,
+        2310
+      ],
+      "appYRangeDevicePixels": [
+        1833,
+        1923
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-6-y132-light-page",
+      "band": 11,
+      "yRangePoints": [
+        330,
+        360
+      ],
+      "designYRangeDevicePixels": [
+        2310,
+        2400
+      ],
+      "appYRangeDevicePixels": [
+        1923,
+        2013
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     },
     {
       "key": "calendar-6-y132-dark-page",
       "band": 2,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0205
+      "yRangePoints": [
+        60,
+        90
+      ],
+      "designYRangeDevicePixels": [
+        1500,
+        1590
+      ],
+      "appYRangeDevicePixels": [
+        1113,
+        1203
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 4,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-6-y132-dark-page",
+      "band": 3,
+      "yRangePoints": [
+        90,
+        120
+      ],
+      "designYRangeDevicePixels": [
+        1590,
+        1680
+      ],
+      "appYRangeDevicePixels": [
+        1203,
+        1293
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 4,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-6-y132-dark-page",
+      "band": 7,
+      "yRangePoints": [
+        210,
+        240
+      ],
+      "designYRangeDevicePixels": [
+        1950,
+        2040
+      ],
+      "appYRangeDevicePixels": [
+        1563,
+        1653
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-6-y132-dark-page",
+      "band": 10,
+      "yRangePoints": [
+        300,
+        330
+      ],
+      "designYRangeDevicePixels": [
+        2220,
+        2310
+      ],
+      "appYRangeDevicePixels": [
+        1833,
+        1923
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 3,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": true,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
+    },
+    {
+      "key": "calendar-6-y132-dark-page",
+      "band": 11,
+      "yRangePoints": [
+        330,
+        360
+      ],
+      "designYRangeDevicePixels": [
+        2310,
+        2400
+      ],
+      "appYRangeDevicePixels": [
+        1923,
+        2013
+      ],
+      "maxDxDevicePixels": 1,
+      "maxDyDevicePixels": 0,
+      "maxDeviationDevicePixels": 1,
+      "textRunCount": 2,
+      "previouslyAttributed": true,
+      "beforeMaxDeviationDevicePixels": 6,
+      "overThreshold": false,
+      "evidence": "/tmp/orbit-C2b/text-run-measurements.json"
     }
   ],
-  "known_layout_exclusions": [
-    {
-      "key": "calendar-4-y232-light-page",
-      "band": 16,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 24,
-      "raw": 0.0814
-    },
-    {
-      "key": "calendar-4-y232-light-page",
-      "band": 15,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0448
-    },
-    {
-      "key": "calendar-4-y232-dark-page",
-      "band": 16,
-      "dxDevicePixels": -1,
-      "dyDevicePixels": 24,
-      "raw": 0.0831
-    },
-    {
-      "key": "calendar-4-y232-dark-page",
-      "band": 15,
-      "dxDevicePixels": 0,
-      "dyDevicePixels": 0,
-      "raw": 0.0456
-    }
-  ],
-  "accepted_raster_bands": 103
+  "accepted_raster_bands": 79,
+  "accepted_data_bands": 0,
+  "oldBandsNoLongerOverThreshold": 28,
+  "newlyMeasuredBoard4Bands": 4,
+  "fullTextRunMeasurements": "/tmp/orbit-C2b/text-run-measurements.json",
+  "designTextGeometry": "/tmp/orbit-C2b/text-geometry.json",
+  "captureHashes": "/tmp/orbit-C2b/gate-final/accepted/capture-sha256.json",
+  "sourceManifest": "/tmp/orbit-C2b/gate-final/source-manifest.json"
 }

@@ -11,7 +11,7 @@ import { useApiResource } from "../../hooks/useApiResource";
 import { usePageCopySession } from "../../hooks/usePageCopySession";
 import { calendarDate, localParts } from "../../time/date-time";
 import type { CalendarPart } from "../schedule/schedule-calendar-source-mirror";
-import type { CalendarMode } from "./calendar-projection";
+import type { CalendarMode, CalendarWeekStart } from "./calendar-projection";
 import { calendarMeetingWindow, readCalendarMeetings } from "./calendar-meeting-source";
 
 const COPY_ID = "calendar-meetings";
@@ -36,7 +36,7 @@ function queueCopyOperation(queue: Map<string, Promise<void>>, scope: string, op
 }
 
 /** The native calendar keeps only meeting previews from an actor-authenticated calendar read. */
-export function useCalendarMeetings(dateKey: string, mode: CalendarMode, timeZone: string, language: OrbitLanguage): {
+export function useCalendarMeetings(dateKey: string, mode: CalendarMode, timeZone: string, language: OrbitLanguage, weekStartsOn: CalendarWeekStart = 0): {
   part: CalendarPart;
   copy: MeetingCopyStatus | null;
   refreshing: boolean;
@@ -44,7 +44,7 @@ export function useCalendarMeetings(dateKey: string, mode: CalendarMode, timeZon
 } {
   const auth = useOrbitAuthSession();
   const server = useOrbitApiBaseUrl();
-  const range = calendarMeetingWindow(dateKey, mode, timeZone);
+  const range = calendarMeetingWindow(dateKey, mode, timeZone, weekStartsOn);
   const ready = server.ready && auth.ready && auth.signedIn && Boolean(auth.actorId) && Boolean(range);
   const copyEnabled = ready && Platform.OS !== "web";
   const variant = range ? `${range.variant}|${language}` : "invalid";
