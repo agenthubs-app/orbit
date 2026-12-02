@@ -30,7 +30,7 @@ export interface ToolCall {
 
 export type ChatMessage =
   | { role: "system" | "user"; content: string }
-  | { role: "assistant"; content: string | null; tool_calls?: ToolCall[]; /** Haiku only: the model's own content blocks, sent back unchanged. */ anthropic?: unknown[] }
+  | { role: "assistant"; content: string | null; tool_calls?: ToolCall[]; /** Haiku only: the model's own content blocks, sent back unchanged. */ anthropic?: unknown }
   | { role: "tool"; tool_call_id: string; content: string };
 
 export interface ToolSpec {
@@ -39,7 +39,7 @@ export interface ToolSpec {
 }
 
 export type ToolModelResult =
-  | { ok: true; content: string; toolCalls: ToolCall[]; usage: { inputTokens: number; outputTokens: number } | null; anthropic?: unknown[] }
+  | { ok: true; content: string; toolCalls: ToolCall[]; usage: { inputTokens: number; outputTokens: number } | null; anthropic?: unknown }
   | { ok: false; reason: "timeout" | "http" | "network" | "malformed" | "no_key"; message: string; status?: number };
 
 export interface ToolModelCall {

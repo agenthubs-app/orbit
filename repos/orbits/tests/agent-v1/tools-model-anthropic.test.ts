@@ -23,12 +23,12 @@ test("messages: system goes top-level; a step's tool results are ONE user messag
     { content: "SYSTEM PROMPT", role: "system" },
     { content: "earlier answer", role: "assistant" },
     { content: "小林是谁", role: "user" },
-    { anthropic: [thinking, toolUse, toolUse2], content: null, role: "assistant", tool_calls: [{ function: { arguments: "{\"text\":\"小林\"}", name: "find_people" }, id: "toolu_1", type: "function" }, { function: { arguments: "{}", name: "list_todos" }, id: "toolu_2", type: "function" }] },
+    { anthropic: { blocks: [thinking, toolUse, toolUse2], tools: "find_people,list_todos,reply" }, content: null, role: "assistant", tool_calls: [{ function: { arguments: "{\"text\":\"小林\"}", name: "find_people" }, id: "toolu_1", type: "function" }, { function: { arguments: "{}", name: "list_todos" }, id: "toolu_2", type: "function" }] },
     { content: "{\"people\":[]}", role: "tool", tool_call_id: "toolu_1" },
     { content: "{\"todos\":[]}", role: "tool", tool_call_id: "toolu_2" },
     { content: "(Budget reached: answer now)", role: "user" },
   ];
-  const { messages: out, system } = toAnthropicMessages(messages);
+  const { messages: out, system } = toAnthropicMessages(messages, "find_people,list_todos,reply");
   assert.equal(system, "SYSTEM PROMPT");
   assert.deepEqual(out[0], { content: "(earlier conversation)", role: "user" }, "the first message is the user's");
   assert.deepEqual(out[1], { content: [{ text: "earlier answer", type: "text" }], role: "assistant" });
@@ -43,6 +43,19 @@ test("messages: system goes top-level; a step's tool results are ONE user messag
     ],
     role: "user",
   });
+});
+
+test("messages: a call with a different tool list (the last call offers only reply) drops the earlier thinking blocks, keeps the rest", () => {
+  const thinking = { signature: "sig-1", thinking: "…", type: "thinking" };
+  const redacted = { data: "x", type: "redacted_thinking" };
+  const toolUse = { id: "toolu_1", input: {}, name: "find_people", type: "tool_use" };
+  const history: ChatMessage[] = [
+    { content: "q", role: "user" },
+    { anthropic: { blocks: [thinking, redacted, toolUse], tools: "find_people,reply" }, content: null, role: "assistant", tool_calls: [{ function: { arguments: "{}", name: "find_people" }, id: "toolu_1", type: "function" }] },
+    { content: "r", role: "tool", tool_call_id: "toolu_1" },
+  ];
+  assert.deepEqual(toAnthropicMessages(history, "find_people,reply").messages[1].content, [thinking, redacted, toolUse], "same tools: unchanged");
+  assert.deepEqual(toAnthropicMessages(history, "reply").messages[1].content, [toolUse], "other tools: thinking dropped");
 });
 
 test("messages: an assistant message written for DeepSeek (no blocks) becomes text + tool_use with parsed input", () => {

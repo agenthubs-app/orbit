@@ -5,7 +5,9 @@
  * The engine keeps its OpenAI-style messages; this file converts them per call:
  *   - system messages → the top-level `system`;
  *   - an assistant message → its original Anthropic content blocks when the model wrote it (thinking blocks kept
- *     unchanged, as the API requires), else text + tool_use blocks built from the OpenAI fields;
+ *     unchanged, as the API requires), else text + tool_use blocks built from the OpenAI fields. A thinking block is
+ *     bound to the tool list it was made with: when this call offers a different list (the loop's last call offers only
+ *     `reply`), the earlier thinking blocks are dropped — sending them is a 400 (eval 2026-12-03: 1–3 cases per run);
  *   - consecutive tool messages (and a user note that follows them) → ONE user message of tool_result blocks;
  *   - tools → { name, description, input_schema }; tool_choice auto → { type: "auto" }.
  * Thinking is adaptive (on by default; no budget, no temperature); effort from ORBIT_TOOL_EFFORT (low | medium).
@@ -46,8 +48,19 @@ function parseArguments(text: string): Record<string, unknown> {
   }
 }
 
-/** OpenAI-style messages → Anthropic `system` + `messages`. */
-export function toAnthropicMessages(messages: readonly ChatMessage[]): { system: string; messages: Anthropic.MessageParam[] } {
+/** What an assistant message keeps of the model's answer: its blocks and the tool list they were made with. */
+export interface AnthropicTurn {
+  blocks: Anthropic.ContentBlockParam[];
+  tools: string;
+}
+
+/** The tool list a call offers, as a signature (names in order). */
+export const toolsSignature = (tools: readonly ToolSpec[]) => tools.map((tool) => tool.function.name).join(",");
+
+const THINKING = new Set(["thinking", "redacted_thinking"]);
+
+/** OpenAI-style messages → Anthropic `system` + `messages`; `tools` is this call's tool-list signature. */
+export function toAnthropicMessages(messages: readonly ChatMessage[], tools?: string): { system: string; messages: Anthropic.MessageParam[] } {
   const system: string[] = [];
   const out: Anthropic.MessageParam[] = [];
   const lastUserBlocks = (): Anthropic.ContentBlockParam[] | null => {
@@ -75,9 +88,13 @@ export function toAnthropicMessages(messages: readonly ChatMessage[]): { system:
       continue;
     }
     if (message.role !== "assistant") continue;
-    if (message.anthropic?.length) {
-      out.push({ content: message.anthropic as Anthropic.ContentBlockParam[], role: "assistant" });
-      continue;
+    const turn = message.anthropic as AnthropicTurn | undefined;
+    if (turn?.blocks?.length) {
+      const keep = tools === undefined || turn.tools === tools ? turn.blocks : turn.blocks.filter((block) => !THINKING.has(block.type));
+      if (keep.length) {
+        out.push({ content: keep, role: "assistant" });
+        continue;
+      }
     }
     const blocks: Anthropic.ContentBlockParam[] = [];
     if (message.content) blocks.push({ text: message.content, type: "text" });
@@ -108,7 +125,8 @@ export function haikuUsage(usage: Anthropic.Usage | null | undefined): { inputTo
 
 export async function callHaiku(input: { messages: readonly ChatMessage[]; tools: readonly ToolSpec[]; toolChoice: ToolChoiceInput; fetchImplementation?: typeof fetch; timeoutMs: number; apiKey: string }): Promise<ToolModelResult> {
   const client = new Anthropic({ apiKey: input.apiKey, fetch: input.fetchImplementation ?? fetch, maxRetries: 0, timeout: input.timeoutMs });
-  const { messages, system } = toAnthropicMessages(input.messages);
+  const signature = toolsSignature(input.tools);
+  const { messages, system } = toAnthropicMessages(input.messages, signature);
   try {
     const response = await client.messages.create({
       cache_control: { type: "ephemeral" },
@@ -120,7 +138,7 @@ export async function callHaiku(input: { messages: readonly ChatMessage[]; tools
       ...(input.tools.length ? { tool_choice: toAnthropicToolChoice(input.toolChoice), tools: toAnthropicTools(input.tools) } : {}),
     });
     const { content, raw, toolCalls } = fromAnthropicContent(response.content);
-    return { anthropic: raw, content, ok: true, toolCalls, usage: haikuUsage(response.usage) };
+    return { anthropic: { blocks: raw, tools: signature } satisfies AnthropicTurn, content, ok: true, toolCalls, usage: haikuUsage(response.usage) };
   } catch (error) {
     if (error instanceof Anthropic.APIConnectionTimeoutError) return { message: `no answer within ${input.timeoutMs} ms`, ok: false, reason: "timeout" };
     if (error instanceof Anthropic.APIConnectionError) return { message: error.message, ok: false, reason: "network" };
