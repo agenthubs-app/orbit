@@ -1,12 +1,12 @@
 import type { GlobalSearchResponse, GlobalSearchPersonHit } from "../../contract/global-search";
 import type { NsGlobalSearchFixture, NsSearchScenario, NsSearchBackdropVM } from "../../../app/(app)/app/orbit-ns/global/search-vm";
 const examples = ["投資家", "製造業の販路を探している人", "先月会った人", "勝どきのイベント"];
-const recent = ["高橋", "製造業 販路", "CFO Night"];
+const recent = ["高橋", "製造業 販路", "CFO Night", "投資家", "伊藤 直子"];
 const person = (initial: string, name: string, org: string, role: string, reason?: string): GlobalSearchPersonHit => ({contactId:name, initial,name,org,role,reason,href:"/app/contacts/ns-design",highlights:[]});
 const investor = [person("高","高橋 美咲","青葉ベンチャーズ","パートナー","役職：パートナー（VC）"),person("王","王 浩然","北辰キャピタル","投資","会社：北辰キャピタル"),person("東","東 健","星海資本","アソシエイト","会社：星海資本"),person("林","林 美穂","ソラノテ","代表","メモ：エンジェル投資もしている"),person("中","中村 健","Kitchen Lab","創業者","紹介可能：VC 2 人")];
 const ask = [person("伊","伊藤 直子","ハルモニア","事業開発","メモ：製造業の販路を探している"),person("鈴","鈴木 大輔","北辰製作所","購買","業界：製造業"),person("松","松井 遥","ソラノテ","代表","紹介可能：製造業 3 社")];
 export function nsGlobalSearchFixture(scenario: NsSearchScenario): NsGlobalSearchFixture {
- const queries: Record<NsSearchScenario,string>={initial:"",name:"高橋",semantic:"投資家",empty:"半導体 商社",loading:"伊藤",failed:"伊藤",ask:examples[1],prefill:examples[1]};
+ const queries: Record<NsSearchScenario,string>={initial:"","no-history":"",name:"高橋",semantic:"投資家",empty:"半導体 商社",loading:"伊藤",failed:"伊藤",ask:examples[1],prefill:examples[1]};
  const query = queries[scenario];
  const capability: GlobalSearchResponse = {query:"",types:["people","events","conversations"],people:{total:0,items:[]},events:{total:0,items:[]},conversations:{total:0,items:[]},semantic:{available:true,enabled:false},searchedPeople:286,examples,suggestions:[],alternatives:[]};
  const result: GlobalSearchResponse = {...capability,query};
@@ -24,7 +24,7 @@ export function nsGlobalSearchFixture(scenario: NsSearchScenario): NsGlobalSearc
   result.suggestions=[{kind:"industry",emoji:"",label:"製造業",count:12,href:"/app/contacts?industry=manufacturing_supply_chain"}];
   result.alternatives=[{kind:"ask_iorbit",emoji:"",label:"紹介ルートを iOrbit に聞く",detail:"「半導体 商社」につながりそうな人をたどる",href:"/app/agent"},{kind:"events",emoji:"",label:"イベントで探す",detail:"半導体・商社の人が来るイベント",href:"/app/events?q=半導体%20商社"}];
  }
- return {query,backdrop,selected:scenario==="ask"?3:["loading","failed"].includes(scenario)?-1:0,state:{query,filter:"all",recent,capability,result:["initial","loading","failed"].includes(scenario)?null:result,status:scenario==="loading"?"searching":scenario==="failed"?"failed":scenario==="initial"?"idle":"ready",semanticOn:true}};
+ return {query,backdrop,selected:scenario==="ask"?3:["loading","failed"].includes(scenario)?-1:0,state:{query,filter:"all",recent:scenario==="no-history"?[]:recent,capability,result:["initial","no-history","loading","failed"].includes(scenario)?null:result,status:scenario==="loading"?"searching":scenario==="failed"?"failed":["initial","no-history"].includes(scenario)?"idle":"ready",semanticOn:true}};
 }
 
 const FN=["佐藤","鈴木","高橋","田中","伊藤","渡辺","山本","中村"], GN=["美咲","健","直子","大輔","遥","彩","翔太","由美"];

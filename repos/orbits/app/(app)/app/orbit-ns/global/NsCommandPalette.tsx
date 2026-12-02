@@ -8,15 +8,15 @@ import { useOrbitAsk } from "../../orbit-global-ask/orbit-ask-context";
 import { orbitAskPageContext } from "../../orbit-global-ask/orbit-ask-routes";
 import { nsDesignFixtureOn } from "../ns-routes";
 import { useMobile, type NsLayers } from "../overlays/ns-overlay";
-import { useGlobalSearch, filtersFor, panelRows, isEmptyResult, type SearchFilter } from "./search-live";
+import { useGlobalSearch, panelRows } from "./search-live";
 import { NsSearchBackdrop } from "./NsSearchBackdrop";
 import { NsSearchPanel } from "./NsSearchPanel";
-import { searchResultForFilter, searchScenario, type NsGlobalSearchFixture, type NsSearchState } from "./search-vm";
+import { searchScenario, type NsGlobalSearchFixture, type NsSearchState } from "./search-vm";
 
 /** Mounts into the existing NsShell layer slots. No new request or persistence contract. */
 export function useNsCommandPalette(open: boolean, onClose: () => void, active = true): NsLayers & { rootClass?: string; fixtureDesktop?: ReactNode } {
  const mobile=useMobile();const router=useRouter();const pathname=usePathname()??"";const {language}=useOrbitLanguage();const ask=useOrbitAsk();
- const [query,setQuery]=useState("");const [filter,setFilter]=useState<SearchFilter>("all");const [cursor,setCursor]=useState(0);
+ const [query,setQuery]=useState("");const filter="all" as const;const [cursor,setCursor]=useState(0);
  const [enabled,setEnabled]=useState(true);
  useEffect(()=>{if(!enabled)setEnabled(true);},[enabled]);
  const [fixture,setFixture]=useState<NsGlobalSearchFixture|null>(null);
@@ -25,23 +25,15 @@ export function useNsCommandPalette(open: boolean, onClose: () => void, active =
  useEffect(()=>{
   if(!scenario||scenario==="prefill")return;
   let alive=true;
-  void import("../../../../../shared/mock/ns-design/global-search").then(({nsGlobalSearchFixture})=>{if(!alive)return;const fx=nsGlobalSearchFixture(scenario);setFixture(fx);setQuery(fx.query);setCursor(fx.selected);});
+  void import("../../../../../shared/mock/ns-design/global-search").then(({nsGlobalSearchFixture})=>{if(!alive)return;const fx=nsGlobalSearchFixture(scenario);setFixture(fx);setQuery(fx.query);setCursor(mobile&&scenario==="empty"?-1:fx.selected);});
   return()=>{alive=false;};
- },[scenario]);
+ },[scenario,mobile]);
  const live=useGlobalSearch(open&&enabled&&(!scenario||scenario==="prefill"),query,filter);
- const state=useMemo<NsSearchState>(()=>fixture?{...fixture.state,query,filter,result:searchResultForFilter(fixture.state.result,filter)}:{query,filter,result:searchResultForFilter(live.result,filter),capability:live.capability,status:live.status,recent:live.recent,semanticOn:live.semanticOn},[fixture,query,filter,live.result,live.capability,live.status,live.recent,live.semanticOn]);
- const rows=useMemo(()=>{
-  const result=state.status==="ready"?state.result:null;
-  const base=panelRows({...state,result});
-  // The command remains available while the search is pending or failed (boards 5/6).
-  if(query.trim()&&(state.status!=="ready"||!isEmptyResult(state.result,filter))&&!base.some((r)=>r.kind==="ask"))base.push({id:"ask",kind:"ask"});
-  return base;
- },[state,query,filter]);
- useEffect(()=>{if(!fixture)setCursor(0);},[live.result,fixture]);
- useEffect(()=>{setCursor(0);},[filter]);
+ const state=useMemo<NsSearchState>(()=>fixture?{...fixture.state,query,filter}:{query,filter,result:live.result,capability:live.capability,status:live.status,recent:live.recent,semanticOn:live.semanticOn},[fixture,query,live.result,live.capability,live.status,live.recent,live.semanticOn]);
+ const rows=useMemo(()=>panelRows(state),[state]);
+ useEffect(()=>{if(!fixture)setCursor(0);},[query,live.result,live.status,fixture]);
  useEffect(()=>{setCursor((value)=>Math.min(value,Math.max(0,rows.length-1)));},[rows.length]);
- useEffect(()=>{if(!fixture&&state.query.trim()&&state.status!=="ready")setCursor(-1);},[fixture,state.status,state.query,filter]);
- useEffect(()=>{if(!open){setQuery("");setFilter("all");setCursor(0);setFixture(null);}},[open]);
+ useEffect(()=>{if(!open){setQuery("");setCursor(0);setFixture(null);}},[open]);
  const input=useRef<HTMLInputElement|null>(null);const previous=useRef<HTMLElement|null>(null);const returnSelector=useRef<string|null>(null);const listId=useId();
  // Capture before the mobile full-page slot unmounts the source DOM. Its replacement
  // is the same page, but a new element, so keep a structural locator as well.
@@ -72,8 +64,12 @@ export function useNsCommandPalette(open: boolean, onClose: () => void, active =
   const frame=requestAnimationFrame(()=>input.current?.focus());
   const key=(e:globalThis.KeyboardEvent)=>{
    if(e.key==="Escape"){e.preventDefault();closeRef.current();}
-   // Tab cycles kinds in the query field, and stays inside the desktop dialog elsewhere.
-   if(e.key==="Tab"&&!mobileRef.current&&e.target!==input.current){e.preventDefault();input.current?.focus();}
+   // Keep keyboard focus inside the desktop dialog.
+   if(e.key==="Tab"&&!mobileRef.current){
+    const dialog=input.current?.closest('[role="dialog"]');
+    const stops=Array.from(dialog?.querySelectorAll<HTMLElement>('input,button,[tabindex="0"],a[href]')??[]);
+    if(stops.length){e.preventDefault();const index=stops.indexOf(document.activeElement as HTMLElement);stops[(index+(e.shiftKey?-1:1)+stops.length)%stops.length]?.focus();}
+   }
   };
   document.addEventListener("keydown",key);
   return()=>{cancelAnimationFrame(frame);document.removeEventListener("keydown",key);const target=previous.current;const selector=returnSelector.current;requestAnimationFrame(()=>{const restored=target?.isConnected?target:selector?document.querySelector<HTMLElement>(selector):null;restored?.focus({preventScroll:true});previous.current=null;});};
@@ -84,17 +80,15 @@ export function useNsCommandPalette(open: boolean, onClose: () => void, active =
  const choose=(index:number)=>{
   const row=rows[index];if(!row)return;
   if(row.kind==="ask"){handToIorbit();return;}
-  if(row.kind==="recent"||row.kind==="example"){setQuery(row.text);return;}
-  if(row.kind==="alternative"&&row.alternative==="ask_iorbit"){handToIorbit(row.prompt);return;}
+  if(row.kind==="recent"){setQuery(row.text);return;}
   if("href"in row){remember(query);onClose();router.push(row.href);}
  };
  const onKeyDown=(e:KeyboardEvent<HTMLInputElement>)=>{
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();setCursor((v)=>Math.max(0,Math.min(rows.length-1,v+(e.key==="ArrowDown"?1:-1))));}
-  else if(e.key==="Tab"){e.preventDefault();const types=filtersFor(state.capability?.types??state.result?.types);setFilter(types[(types.indexOf(filter)+(e.shiftKey?-1:1)+types.length)%types.length]);}
   else if(e.key==="Delete"&&e.shiftKey){const row=rows[cursor];if(row?.kind==="recent"){e.preventDefault();if(fixture)setFixture({...fixture,state:{...fixture.state,recent:fixture.state.recent.filter((v)=>v!==row.text)}});else live.removeRecent(row.text);}}
   else if(e.key==="Enter"){e.preventDefault();if(e.metaKey||e.ctrlKey)handToIorbit();else choose(cursor);}
  };
  if(!open)return {};
- const body=<NsSearchPanel state={state} rows={rows} cursor={cursor} mobile={mobile} input={input} listId={listId} setQuery={setQuery} setFilter={setFilter} choose={choose} hover={setCursor} clearRecent={()=>{if(fixture)setFixture({...fixture,state:{...fixture.state,recent:[]}});else live.clearRecent();}} retry={()=>{if(fixture)setFixture({...fixture,state:{...fixture.state,status:"searching"}});else setEnabled(false);}} close={onClose} onKeyDown={onKeyDown}/>;
+ const body=<NsSearchPanel state={state} rows={rows} cursor={cursor} mobile={mobile} input={input} listId={listId} setQuery={setQuery} choose={choose} hover={setCursor} clearRecent={()=>{if(fixture)setFixture({...fixture,state:{...fixture.state,recent:[]}});else live.clearRecent();}} retry={()=>{if(fixture)setFixture({...fixture,state:{...fixture.state,status:"searching"}});else setEnabled(false);}} close={onClose} onKeyDown={onKeyDown}/>;
  return mobile?{mobilePage:{body},rootClass:"ns-x-global ns-x-mwg"}:{fixtureDesktop:fixture?<NsSearchBackdrop vm={fixture.backdrop}/>:undefined,desktop:<div className="ovl gl-top ns-x-global ns-fixed" onClick={(e)=>{if(e.target===e.currentTarget)onClose();}}>{body}</div>,rootClass:"ns-x-global ns-x-mwg"};
 }

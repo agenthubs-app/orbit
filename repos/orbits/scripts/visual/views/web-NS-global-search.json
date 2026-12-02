@@ -1,7 +1,7 @@
 {
-  "_note": "G2c: #8 is mounted by the iOrbit owner with its existing composer/actions and actor-scoped context. Full 32-view scope retained; G2c verifies only #8 (4 views). Browser-local confirmed-profile precondition; no profile write.",
+  "_note": "S1: minimal search boards #1–7, desktop #50 / mobile #91 no-history added; #8 iOrbit prefill remains unchanged. Browser-local confirmed-profile precondition; no profile write.",
   "defaults": {
-    "app-origin": "http://localhost:3045",
+    "app-origin": "http://localhost:3042",
     "login": "qa@orbit.test",
     "grid": 100,
     "lang": "ja"
@@ -922,6 +922,135 @@
           "waitFor": ".ns-root[data-ns-shell-ready]"
         }
       ]
+    },
+    {
+      "id": "W-NS-GL-50DL",
+      "app": "/app/contacts?nsfx=large&nsg=no-history",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 49,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "S1 minimal search without history",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-50DD",
+      "app": "/app/contacts?nsfx=large&nsg=no-history",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 49,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "S1 minimal search without history",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-91ML",
+      "app": "/app/contacts?nsfx=large&nsg=no-history",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 180,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "S1 minimal search without history",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
+    },
+    {
+      "id": "W-NS-GL-91MD",
+      "app": "/app/contacts?nsfx=large&nsg=no-history",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 181,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "S1 minimal search without history",
+      "steps": [
+        {
+          "eval": "fetch(\"/api/auth/session\").then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,\"1\")})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "keys": "Meta+k"
+        },
+        {
+          "waitFor": ".ns-root .gl-qbar .ns-srch-in, .ns-root .mwg-qb .ns-srch-in"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "wait-for": ".ns-root"
     }
   ]
 }

@@ -3,6 +3,8 @@ import { searchCopy } from "../../orbit-2026/copy/search";
 import type { NsText } from "../ns-text";
 export const GL = {
  ...searchCopy,
+ failedMinimal: {ja:"検索できませんでした",zh:"搜索失败",en:"Search failed"},
+ emptyResults: { ja: "「{q}」に一致する結果はありません", zh: "没有与「{q}」匹配的结果", en: "No results match “{q}”" },
  cancel: { ja: "キャンセル", zh: "取消", en: "Cancel" },
  retry: { ja: "再試行", zh: "重试", en: "Retry" },
  semantic: { ja: "意味検索", zh: "语义搜索", en: "Semantic" },
