@@ -560,3 +560,32 @@ html .m3 .ev4-sum .ev5-bar { align-self: flex-end; margin-bottom: 9px; }
 /* AI 卡放进 card 里（11-29：今日のまとめ 底部截断） */
 html .m3 .card.ev5-aic { padding: 0; overflow: hidden; }
 html .m3 .card.ev5-aic > .att { box-shadow: none !important; border-radius: 0; margin: 0; background: transparent; }
+
+/* ===== 12-03 · 会場の記録（ev6-）：结束后回看 · 用户「会场回看没有用心」重画 ===== */
+/* 头卡时间条：结束后没有「现在」；Round 段主色、其余 well，Round 段文字写你的桌 */
+html .m3 .ev2v-tl.ev6-tl > div i { background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+html .m3 .ev2v-tl.ev6-tl > .r i { background: var(--acc-2); box-shadow: none; }
+html .m3 .ev2v-tl.ev6-tl > .r span { color: var(--ink); }
+/* 每轮一张整宽卡：桌号圆 + 「Round n · テーブル X」一行 + 时间·席·テーマ（省略号）+ 右侧人数 */
+html .m3 .ev6-rd .ev5-rh { padding: 0 0 12px; border-bottom: 1px solid var(--line); }
+html .m3 .ev6-rd .ev5-rh > div { flex: 1; }
+html .m3 .ev6-rd .ev5-rh > em { flex: none; font-style: normal; font-size: 12px; color: var(--ink-2); }
+html .m3 .ev6-why { font-size: 12px; line-height: 18px; color: var(--ink-2); margin: 10px 0 0; }
+html .m3 .ev6-rd .ev2v-mr p { font-size: 12px; line-height: 18px; color: var(--ink-2); margin-top: 2px; }
+html .m3 .ev6-rd .ev2v-mr p svg.i { width: 12px; height: 12px; }
+html .m3 .ev6-rd .ev2v-mr .m > span, html .m3 .ev6-rd .ev2v-mr p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* ほかのテーブル：一桌一块 */
+html .m3 .ev6-tbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+html .m3 .ev6-t { display: grid; gap: 10px; padding: 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line-2, var(--line)); min-width: 0; }
+html .m3 .ev6-t .h { display: flex; align-items: center; gap: 10px; min-width: 0; }
+html .m3 .ev6-t .h > div { display: grid; gap: 2px; min-width: 0; flex: 1; }
+html .m3 .ev6-t .h b { font-size: 14px; font-weight: 600; color: var(--ink); }
+html .m3 .ev6-t .h span, html .m3 .ev6-t .h em { font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3 .ev6-t .h em { flex: none; font-style: normal; }
+html .m3 .ev6-t .f { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12px; color: var(--ink-2); }
+html .m3 .ev6-t .f > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+html .m3 .ev6-t .f b { font-weight: 600; color: var(--ink); }
+html .m3 .ev6-t .avs2 .avM { box-shadow: inset 0 0 0 1px var(--line-2, var(--line)), 0 0 0 2px var(--card) !important; }
+html .m3 .ev5-tno.s { width: 28px; height: 28px; font-size: 12px; }
+/* 会いたい人 行尾的「人脈に追加」 */
+html .m3 .ev2v-wr > .btn3.xs { flex: none; }

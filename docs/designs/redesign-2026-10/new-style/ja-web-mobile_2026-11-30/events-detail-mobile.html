@@ -468,6 +468,46 @@ B.push(['探す · テーマ（ポップオーバー）', '入口：イベント
 B.push(['探す · 該当なし（空）', '入口：探す 搜索 / 筛选后无结果。空状态放在 chip 行下方第一位：一句 + 「条件を広げると」三条一键放宽（浅灰行，带件数 + XS 按钮）；参加予定 / フォロー中 / URL で評価 照常在后', DISC(C(`<div class="mw-empty"><span class="mw-ic">${I('search')}</span><b>該当するイベントはありません</b><span>条件を広げると、もっと見つかります</span></div>
   ${[['calendar', '期間を「来月まで」に', '+9件', '変更'], ['pin', '場所に「東京」を追加', '+2件', '追加'], ['sliders', 'テーマ「IPO 準備」を外す', '+6件', '外す']].map(([i, t, n, b]) => `<div class="mw-row"><span class="mw-ic">${I(i)}</span><div class="m"><b>${t}</b><div class="s"><span>${n}</span></div></div><span class="r"><span class="btn3 xs">${b}</span></span></div>`).join('')}`) + PREPC + FOLLOWC + ASSESSC, { n: 1, place: '大阪' })]);
 
+/* ===== 12-03 補画 · 会場の記録（終了後の回看）· 手机 ===== 同电脑版 #37–#40：只画接口真有的；不推断「話した」 */
+const RMT = (sub = '12/6（土）18:30–21:30 · 参加 48人') => C(`<div class="mw-row"><span class="mw-th" style="background-image:url('${PX(31558042, 200)}')"></span><div class="m"><b>日中創業交流会 Vol.5 · 東京</b><div class="s"><span>${sub}</span></div></div></div>`);
+const RMINI = (met, known, w, wt, avl) => `<div class="mw-mini">
+  <div><span class="l">同席した人</span><b>${met}<small>人</small></b><div class="mw-line">${avl.length ? AVS(avl) : '<span>—</span>'}</div></div>
+  <div><span class="l">人脈にいる</span><b>${known}<small>人</small></b><div class="mw-line"><span>参加者のうち</span></div></div>
+  <div><span class="l">会いたい人</span><b>${w}<small>/ ${wt}</small></b><div class="mw-line">${pips(wt, w)}</div></div></div>`;
+const RMTABS = (on, recs = 6) => `<div class="mw-tabs"><span class="seg3">${[['グループ'], ['おすすめ', recs], ['参加者', 48]].map(([l, n], i) => `<span class="${i === on ? 'on' : ''}">${l}${n ? ` <i>${n}</i>` : ''}</span>`).join('')}</span></div>`;
+const RMHEAD = BK('日中創業交流会 Vol.5') + TT('会場の記録', '12/6（土）· 終了') + RMT() + RMINI(6, 5, 2, 6, ['張', '林', '王', '陳']);
+const RMBAR = { bar: BAR('<span class="btnP">今日のふりかえり</span>') };
+/* 同席者行：名字 会社 / 事实标签 + 本人申込の一言；右 = 人脈にいます 或 XS 人脈に追加 */
+const RMROW = ([a, n, c, tags, say, act]) => `<div class="mw-row">${AV(a, 'm')}<div class="m"><b>${n} <span>${c}</span></b><div class="s">${tags.map(([k, l]) => tag(k, l)).join('')}<span>${say}</span></div></div><span class="r">${act}</span></div>`;
+const RMROUND = (no, b, s, why, rows) => C(`${RH(no, b, s)}${why ? note(why) : ''}${rows.map(RMROW).join('')}`);
+const MW_WANT = ['goal', '会いたい人']; const MW_REC = ['plain', 'おすすめ'];
+const RMR1 = RMROUND('C', 'Round 1 · テーブル C', '19:45–20:25 · 席 1 · テーマ「資金調達」', '資金調達を考えている起業家と、シード〜シリーズA の投資家を同じ席にしました', [
+  ['張', '張 雨涵', 'ハルモニア', [MW_WANT], '採用の話がしたい', ADD5],
+  ['林', '林 美和', '不動産ファンド', [MW_REC], 'クロスボーダー案件に投資', IN5],
+  ['王', '王 磊', '華信キャピタル', [], 'シード〜シリーズA の中日案件', IN5],
+  ['高', '高橋 誠', 'M&A アドバイザー', [], '事業承継・M&A の相談', ADD5]]);
+const RMR2 = RMROUND('G', 'Round 2 · テーブル G', '20:25–21:00 · 席 3 · テーマ「日本進出」', '', [
+  ['陳', '陳 思遠', '越境 EC', [MW_WANT], '日本の物流パートナーを探す', IN5],
+  ['伊', '伊藤 直子', '東都ベンチャーズ', [MW_WANT], 'SaaS・製造業 DX に投資', IN5],
+  ['林', '林 美和', '不動産ファンド', [], 'Round 1 から同じ席', IN5]]);
+const RMOTHER = C(`${ch('ほかのテーブル', '<span class="seg3 xs"><span class="on">Round 1</span><span>Round 2</span></span>')}${[['A', '越境 EC', 7, '小林 誠（会いたい人）· 周 婷 ほか'], ['B', 'IPO 準備', 6, '佐藤 健（知り合い）· 岡田 遥 ほか'], ['D', '協業・提携', 7, '清水 玲奈・藤井 翔 ほか'], ['E', 'ハードウェア', 6, '劉 洋（会いたい人）· 李 娜 ほか'], ['F', '採用', 7, '松本 葵・鄭 浩 ほか'], ['H', '事業承継', 6, '近藤 恵・孫 偉 ほか']].map(([no, th, n, who]) => `<div class="mw-li nr"><span class="mw-ic sq">${no}</span><div class="m"><b>テーブル ${no} · ${th}</b><span>${who}</span></div><em>${n}人</em><span></span></div>`).join('')}`);
+const RMWROW = ([a, n, s, ok]) => `<div class="mw-row">${AV(a, 'm')}<div class="m"><b>${n}</b><div class="s"><span>${s}</span></div></div><span class="r">${ok ? IN5 : ADD5}</span></div>`;
+const RMWANT = (rows, n, t) => C(`${ch('会いたい人', `<span class="num">${n} / ${t}</span>`)}${S(meter(t ? n / t * 100 : 0), G(rows.map(RMWROW).join('')), note('会う準備で選んだ人'))}`);
+const RMW6 = RMWANT([['陳', '陳 思遠', 'Round 2 で同席', 1], ['伊', '伊藤 直子', 'Round 2 で同席', 1], ['張', '張 雨涵', 'Round 1 で同席'], ['劉', '劉 洋', 'テーブル E'], ['小', '小林 誠', 'テーブル A'], ['周', '周 婷', '席なし']], 2, 6);
+const RMKNOWN = C(`${ch('来ていた知り合い', '<span>同席しなかった人</span>')}${prow('佐', '佐藤 健', 'ブルーム証券 · テーブル B', '<span class="btn3 xs">連絡する</span>')}`);
+B.push(['会場の記録 · グループ（終了後）', '入口：イベント詳細（終了）› 底部「会場の記録」/ 会場モード 结束后变成本页（只读）。同电脑版 #37：顶 = 活动缩略行（名称 + 日时·参加人数）+ 三格小数（同席した人 头像叠 / 人脈にいる / 会いたい人 2/6 点）；页签 グループ / おすすめ / 参加者；每轮一张卡：桌号方块（C / G）+「Round n · テーブル X」+ 时间·席·テーマ（一行，放不下省略号）+ 席の理由一句；同席者两行（名字 会社 / 事实标签 + 本人申込の一言），右 =「人脈にいます」或 XS「人脈に追加」（连络 = 点行进人のページ，手机行尾放不下两个）；ほかのテーブル = 一桌一行（桌号方块 + テーマ + 名字，会いたい人 / 知り合い 在前 + 人数），Round 切换在卡头；会いたい人 / 来ていた知り合い 在后；底部条「今日のふりかえり」（受付した人才有）', V(RMHEAD + RMTABS(0) + RMR1 + RMR2 + RMOTHER + RMW6 + RMKNOWN, RMBAR)]);
+
+const RMRECS = [['陳', '陳 思遠', '越境 EC', [MW_WANT], '物流パートナー探し · 製造業の PoC 支援と重なる', 'Round 2 で同席', IN5], ['伊', '伊藤 直子', '東都ベンチャーズ', [MW_WANT], 'SaaS・製造業 DX に投資', 'Round 2 で同席', IN5], ['林', '林 美和', '不動産ファンド', [], 'シード〜シリーズA を見ている投資家', 'Round 1・2 で同席', IN5], ['劉', '劉 洋', '深圳ハードウェア', [MW_WANT], '日本法人の立ち上げ · 法人設立の経験が役立つ', 'テーブル E', ADD5], ['清', '清水 玲奈', '日新商事', [], '中国市場との協業先を探している', 'テーブル D', ADD5], ['佐', '佐藤 健', 'ブルーム証券', [], 'IPO 準備の相談に乗れる', 'テーブル B', IN5]];
+B.push(['会場の記録 · おすすめ（当日の推薦）', '入口：会場の記録 › 页签「おすすめ」。当日推荐给你的人原样保留（已进人脈的也在）：一人两行（名字 会社 / 会いたい人 标签 + 推荐理由一句）；右 = 当天在哪桌（和你同席写「Round n で同席」）+ 人脈 状态或 XS「人脈に追加」；类别（起業家 / 投資家）接口没有，不画', V(RMHEAD + RMTABS(1) + C(`${ch('おすすめの人', '<span>当日 · 申込内容から · 6人</span>')}${RMRECS.map(([a, n, c, tags, why, where, act]) => `<div class="mw-row">${AV(a, 'm')}<div class="m"><b>${n} <span>${c}</span></b><div class="s">${tags.map(([k, l]) => tag(k, l)).join('')}<span>${why}</span></div></div><span class="r"><span>${where}</span>${act}</span></div>`).join('')}`), RMBAR)]);
+
+const RMALL = [['陳', '陳 思遠', '越境 EC', [MW_WANT], 'テーブル D · G', IN5], ['伊', '伊藤 直子', '東都ベンチャーズ', [MW_WANT], 'テーブル F · G', IN5], ['張', '張 雨涵', 'ハルモニア', [MW_WANT], 'テーブル C · E', ADD5], ['劉', '劉 洋', '深圳ハードウェア', [MW_WANT], 'テーブル E · H', ADD5], ['小', '小林 誠', 'クロスリンク', [MW_WANT], 'テーブル A · B', ADD5], ['周', '周 婷', '杭州デザイン', [MW_WANT], '席なし', ADD5], ['林', '林 美和', '不動産ファンド', [], 'テーブル C · G', IN5], ['王', '王 磊', '華信キャピタル', [], 'テーブル C · A', IN5], ['佐', '佐藤 健', 'ブルーム証券', [], 'テーブル B', IN5]];
+B.push(['会場の記録 · 参加者（48名）', '入口：会場の記録 › 页签「参加者」/ ほかのテーブル 点一行（= 搜索填「テーブル X」）。全宽搜索（名前・会社・テーブル）+ 絞り込み（同席した人 / 会いたい人 / 人脈にいない）；一人两行（名字 会社 / 标签 + 当天的桌 Round 1 · 2）；右 = 人脈 状态或 XS「人脈に追加」；滑到底自动接着加载（骨架行）；点行 = 人のページ', V(RMHEAD + RMTABS(2) + `<div class="mw-tool"><span class="lsrch">${I('search')}<span>名前・会社・テーブルで検索</span></span>${IB('sliders')}</div>` + C(RMALL.map(([a, n, c, tags, tb, act]) => `<div class="mw-row">${AV(a, 'm')}<div class="m"><b>${n} <span>${c}</span></b><div class="s">${tags.map(([k, l]) => tag(k, l)).join('')}<span>${tb}</span></div></div><span class="r">${act}</span></div>`).join('') + SKR + SKR), RMBAR)]);
+
+B.push(['会場の記録 · 席の記録なし（受付しなかった）', '入口：同上。rounds 与 recommendations 都空：顶部照常（三格数显示 0，人脈にいる 照实）；グループ 页签 = 一句 + 「参加者を見る」（切到 参加者 页签）；会いたい人 照实（在哪桌 / 席なし）；没受付 → 不画底部条「今日のふりかえり」', V(BK('日中創業交流会 Vol.5') + TT('会場の記録', '12/6（土）· 終了') + RMT() + RMINI(0, 2, 0, 3, []) + RMTABS(0, 0)
+  + C(`<div class="mw-empty"><span class="mw-ic">${I('users')}</span><b>あなたの席の記録はありません</b><span>受付がなかったか、席が公開されなかった回です</span><span class="btnP">参加者を見る</span></div>`)
+  + RMWANT([['張', '張 雨涵', 'テーブル C'], ['劉', '劉 洋', 'テーブル E'], ['周', '周 婷', '席なし']], 0, 3)
+  + C(`${ch('来ていた知り合い', '<span>2人</span>')}${prow('王', '王 磊', '華信キャピタル · テーブル C', '<span class="btn3 xs">連絡する</span>')}${prow('佐', '佐藤 健', 'ブルーム証券 · テーブル B', '<span class="btn3 xs">連絡する</span>')}`))]);
+
 const BOARDS = B;
 const render = () => {
   document.getElementById('boards').innerHTML = BOARDS.map(([t, n, st], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div>${[].concat(st).map((s) => { const o = typeof s === 'string' ? { h: s } : s; const fx = o.fix ? ' mw-fix' : ''; return `<div class="mw-pair" style="margin-bottom:24px"><div class="m3 norail refined f1 mw${fx}" data-theme="light">${o.h}</div><div class="m3 norail refined f1 mw dkB dkB2${fx}" data-theme="dark">${o.h}</div></div>`; }).join('')}</div>`).join('');
