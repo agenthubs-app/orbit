@@ -101,8 +101,22 @@ export function toAnthropicMessages(messages: readonly ChatMessage[], tools?: st
     for (const call of message.tool_calls ?? []) blocks.push({ id: call.id, input: parseArguments(call.function.arguments), name: call.function.name, type: "tool_use" });
     if (blocks.length) out.push({ content: blocks, role: "assistant" });
   }
-  // The first message must be the user's (history may start with an assistant line).
-  if (out[0]?.role === "assistant") out.unshift({ content: "(earlier conversation)", role: "user" });
+  // The first message must be the user's. History (the last N messages) may start with the assistant's lines: they are
+  // quoted at the start of the first user message — the same words, no extra message — so the model sees what the
+  // assistant said and the conversation keeps its own length. Only a history with no user message at all (not a
+  // shape the engine sends) falls back to a one-line opener.
+  const leading: string[] = [];
+  while (out[0]?.role === "assistant") {
+    const first = out.shift()!;
+    const text = typeof first.content === "string" ? first.content : (first.content as Anthropic.ContentBlockParam[]).flatMap((block) => (block.type === "text" ? [block.text] : [])).join("\n");
+    if (text.trim()) leading.push(text);
+  }
+  if (leading.length) {
+    const quoted = `[Earlier in this conversation, the assistant said:]\n${leading.join("\n\n")}\n[End of the earlier assistant message.]`;
+    const user = out[0];
+    if (user?.role === "user") user.content = typeof user.content === "string" ? `${quoted}\n\n${user.content}` : [{ text: quoted, type: "text" }, ...(user.content as Anthropic.ContentBlockParam[])];
+    else out.unshift({ content: quoted, role: "user" });
+  }
   return { messages: out, system: system.join("\n\n") };
 }
 

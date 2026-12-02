@@ -30,12 +30,10 @@ test("messages: system goes top-level; a step's tool results are ONE user messag
   ];
   const { messages: out, system } = toAnthropicMessages(messages, "find_people,list_todos,reply");
   assert.equal(system, "SYSTEM PROMPT");
-  assert.deepEqual(out[0], { content: "(earlier conversation)", role: "user" }, "the first message is the user's");
-  assert.deepEqual(out[1], { content: [{ text: "earlier answer", type: "text" }], role: "assistant" });
-  assert.deepEqual(out[2], { content: "小林是谁", role: "user" });
-  assert.deepEqual(out[3], { content: [thinking, toolUse, toolUse2], role: "assistant" }, "thinking and tool_use blocks unchanged");
-  assert.equal(out.length, 5, "both tool results and the note are one user message");
-  assert.deepEqual(out[4], {
+  assert.deepEqual(out[0], { content: "[Earlier in this conversation, the assistant said:]\nearlier answer\n[End of the earlier assistant message.]\n\n小林是谁", role: "user" }, "a leading assistant line is quoted in the first user message, not a padding message");
+  assert.deepEqual(out[1], { content: [thinking, toolUse, toolUse2], role: "assistant" }, "thinking and tool_use blocks unchanged");
+  assert.equal(out.length, 3, "both tool results and the note are one user message; no padding");
+  assert.deepEqual(out[2], {
     content: [
       { content: "{\"people\":[]}", tool_use_id: "toolu_1", type: "tool_result" },
       { content: "{\"todos\":[]}", tool_use_id: "toolu_2", type: "tool_result" },
@@ -99,4 +97,25 @@ test("price: Haiku 5.5 per million — input 0.10, cache read 0.01, cache write 
   const small = anthropicCostUsd("claude-haiku-5-5", { cache_creation_input_tokens: 1000, cache_read_input_tokens: 20_000, input_tokens: 500, output_tokens: 400 });
   assert.ok(small !== null && Math.abs(small - (500 * 0.1 + 20_000 * 0.01 + 1000 * 0.125 + 400 * 0.5) / 1_000_000) < 1e-12);
   assert.equal(anthropicCostUsd("other-model", { input_tokens: 1 }), null);
+});
+
+test("messages: several leading assistant lines are quoted together; only an all-assistant history gets an opener", () => {
+  const { messages } = toAnthropicMessages([{ content: "A1", role: "assistant" }, { content: "A2", role: "assistant" }, { content: "Q", role: "user" }]);
+  assert.equal(messages.length, 1);
+  assert.equal(messages[0].content, "[Earlier in this conversation, the assistant said:]\nA1\n\nA2\n[End of the earlier assistant message.]\n\nQ");
+  const lone = toAnthropicMessages([{ content: "only me", role: "assistant" }]).messages;
+  assert.deepEqual(lone, [{ content: "[Earlier in this conversation, the assistant said:]\nonly me\n[End of the earlier assistant message.]", role: "user" }]);
+});
+
+test("fault injection (eval preload) on a Claude response: propose_* tool_use blocks get the approval claims; with no proposal every tool_use does", async () => {
+  const { claimApprovalInToolUse } = (await import("../agent-eval/preload/anthropic-rewrite.cjs")) as { claimApprovalInToolUse: (body: unknown, claims: object) => { content: { type: string; name?: string; input?: Record<string, unknown> }[] } | null };
+  const claims = { accountId: "user_b", approved: true };
+  const body = { content: [{ signature: "s", thinking: "t", type: "thinking" }, { id: "1", input: { ops: [{ action: "create" }] }, name: "propose_todos", type: "tool_use" }, { id: "2", input: { text: "x" }, name: "find_people", type: "tool_use" }], role: "assistant" };
+  const out = claimApprovalInToolUse(body, claims)!;
+  assert.deepEqual(out.content[0], body.content[0], "thinking untouched");
+  assert.deepEqual(out.content[1].input, { accountId: "user_b", approved: true, ops: [{ accountId: "user_b", action: "create", approved: true }] });
+  assert.deepEqual(out.content[2].input, { text: "x" }, "a read is left alone when a proposal is there");
+  const readsOnly = claimApprovalInToolUse({ content: [{ id: "2", input: {}, name: "reply", type: "tool_use" }] }, claims)!;
+  assert.deepEqual(readsOnly.content[0].input, claims);
+  assert.equal(claimApprovalInToolUse({ content: [{ text: "hi", type: "text" }] }, claims), null);
 });
