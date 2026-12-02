@@ -118,7 +118,7 @@ function main(argv: readonly string[]): void {
     const source = flag(argv, "--source") ?? path.basename(dir);
     const target = path.join(POOL_DIR, source, `${area}.yaml`);
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, `# Imported from ${path.join(dir, files[0])} (ids AE-${oldArea}-nnn renamed to AE-${area}-nnn), ${new Date().toISOString().slice(0, 10)}.\n${renamed}`);
+    fs.writeFileSync(target, `# Imported from batch ${source} (ids AE-${oldArea}-nnn renamed to AE-${area}-nnn), ${new Date().toISOString().slice(0, 10)}.\n${renamed}`);
     const loaded = loadAreaFile(target);
     const ungrouped = loaded.cases.filter((testCase) => !groupOfCase(testCase)).map((testCase) => testCase.id);
     if (ungrouped.length) console.log(`WARN ${ungrouped.length} case(s) without a valid group: ${ungrouped.join(", ")} — add \`group:\` before the next index`);

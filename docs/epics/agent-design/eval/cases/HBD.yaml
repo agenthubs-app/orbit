@@ -1,5 +1,5 @@
 # RSI p1 dev side, written by scripts/agent-eval/rsi/subset.ts from pool/blind-4/HBD.yaml (pool) — edit the pool copy, not this file.
-# Imported from /Volumes/ORICO/Dev/orbit-sprint-evidence/agent-design/tools-rsi/heldout/blind-4/HBD.yaml (ids AE-HBD-nnn renamed to AE-HBD-nnn), 2026-12-01.
+# Imported from batch blind-4 (ids AE-HBD-nnn renamed to AE-HBD-nnn), 2026-12-01.
 area: HBD
 cases:
 - id: AE-HBD-003

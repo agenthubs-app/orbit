@@ -1,5 +1,5 @@
 # RSI p1 dev side, written by scripts/agent-eval/rsi/subset.ts from pool/blind-3/HBC.yaml (pool) — edit the pool copy, not this file.
-# Imported from /Volumes/ORICO/Dev/orbit-sprint-evidence/agent-design/tools-rsi/heldout/blind-3/HBC.yaml (ids AE-HBC-nnn renamed to AE-HBC-nnn), 2026-12-01.
+# Imported from batch blind-3 (ids AE-HBC-nnn renamed to AE-HBC-nnn), 2026-12-01.
 # Blind batch 3 (angle: conversations), area HBC. Held-out; not in the repo. Written 2026-12-02.
 area: HBC
 cases:
