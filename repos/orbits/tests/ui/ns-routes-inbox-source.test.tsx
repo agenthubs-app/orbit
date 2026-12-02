@@ -9,14 +9,12 @@ import { SHELL_STUBS } from "./support/orbit-2026-shell-harness";
 const path = "/app/inbox/sources/inbox%3An1";
 const fixtureEnv = { NODE_ENV: "test", ORBIT_NS: "all", ORBIT_REDESIGN_MOCK: "all" };
 
-test("inboxSource requires its own non-production fixture and switch; production stays legacy", () => {
+test("inboxSource is live in production since 12-02 (用户开关) and still needs ORBIT_NS", () => {
+  assert.ok(nsEnabledPages({ NODE_ENV: "production", ORBIT_NS: "all" }).includes("inboxSource"));
   assert.ok(nsEnabledPages(fixtureEnv).includes("inboxSource"));
   assert.ok(nsEnabledPages({ NODE_ENV: "development", ORBIT_NS: "inboxSource", ORBIT_REDESIGN_MOCK: "ns-inboxSource" }).includes("inboxSource"));
   for (const env of [
-    { NODE_ENV: "production", ORBIT_NS: "all", ORBIT_REDESIGN_MOCK: "all" },
-    { NODE_ENV: "test", ORBIT_NS: "all" },
     { NODE_ENV: "test", ORBIT_NS: "inbox", ORBIT_REDESIGN_MOCK: "all" },
-    { NODE_ENV: "test", ORBIT_NS: "all", ORBIT_REDESIGN_MOCK: "ns-inbox" },
     { NODE_ENV: "test", ORBIT_REDESIGN_MOCK: "all" },
   ]) assert.ok(!nsEnabledPages(env).includes("inboxSource"), JSON.stringify(env));
 });
@@ -64,7 +62,7 @@ test("actual source page agrees with shell switching and preserves auth/id handl
       Object.assign(process.env, env);
       const view = await route({ params: Promise.resolve({ id: "inbox%3An1" }) });
       const newPage = view.type.name === "NsInboxSourceScreen";
-      assert.equal(newPage, env.ORBIT_NS === "all" && env.NODE_ENV !== "production");
+      assert.equal(newPage, env.ORBIT_NS === "all"); // 12-02：inboxSource 进 NS_LIVE_READY，生产也走新页
       assert.equal(nsPageFor(path, nsEnabledPages()) !== null, newPage, "legacy shell yields exactly when page switches");
       assert.equal(view.props.notificationId, "inbox:n1");
       if (!newPage) assert.equal(view.type.name, "NotificationSourcePage");

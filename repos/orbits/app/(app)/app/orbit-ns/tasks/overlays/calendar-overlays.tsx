@@ -197,7 +197,7 @@ export function useNsCalendarOverlays({ vm, live, actorId, fixture, refresh, toa
           if (c?.displayName) person = { initial: initials(c.displayName) || "·", seed: meeting.contactId, text: [c.displayName, c.organization?.trim()].filter(Boolean).join(" · ") };
         }
         const canMove = meeting.visibility === "participants" && Boolean(meeting.confirmed) && meeting.status === "confirmed";
-        const actions: NsEventDetailVM["actions"] = [...(meeting.contactId ? ["open" as const] : []), ...(canMove ? ["move" as const] : []), "inbox", ...(canMove ? ["cancel" as const] : [])];
+        const actions: NsEventDetailVM["actions"] = ["open" as const, ...(canMove ? ["move" as const] : []), "inbox", ...(canMove ? ["cancel" as const] : [])];
         setDetail((d) => (d && d.anchorKey === entry.key ? { ...d, meeting, vm: { ...d.vm, medium, mediumIcon: md?.kind === "video" ? "video" : md?.kind === "phone" ? "phone" : "pin", person, note: canMove, actions } } : d));
       } catch { /* 读不到：只显示日历上的字 */ }
     } else if (entry.kind === "pv" && entry.source && personal) {
@@ -242,7 +242,7 @@ export function useNsCalendarOverlays({ vm, live, actorId, fixture, refresh, toa
   const onAction = (a: NsEventDetailVM["actions"][number]) => {
     if (!live || !detail) return;
     const m = detail.meeting;
-    if (a === "open" && m?.contactId) window.location.assign(`/app/contacts/${encodeURIComponent(m.contactId)}?${new URLSearchParams({ appointmentId: m.appointmentId })}`);
+    if (a === "open" && m) window.location.assign(`/app/settings/meeting/${encodeURIComponent(m.appointmentId)}${m.contactId ? `?${new URLSearchParams({ contactId: m.contactId })}` : ""}`);
     else if (a === "inbox") window.location.assign("/app/inbox");
     else if (a === "move" && m?.contactId) { setReschedule({ appointmentId: m.appointmentId, contactId: m.contactId }); setDetail(null); }
     else if (a === "cancel" || a === "delete") setConfirm({ kind: a, busy: false });

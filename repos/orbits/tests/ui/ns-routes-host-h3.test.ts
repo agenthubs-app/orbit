@@ -13,8 +13,9 @@ test("H3 route and shell agree on both tabs while preserving legacy fallbacks",(
  assert.equal(nsPageFor(path,enabled,new URLSearchParams("tab=matching")),"hostMatching");
  assert.equal(nsPageFor(path,enabled,new URLSearchParams("tab=people")),"hostPeople");
  assert.equal(nsPageFor(path,enabled,new URLSearchParams("tab=overview")),"hostOps");
- for(const query of ["tab=matching&legacy=", "tab=people&drawer=", "tab=report"])
+ for(const query of ["tab=matching&legacy=", "tab=people&drawer="])
   assert.equal(nsPageFor(path,enabled,new URLSearchParams(query)),null);
+ assert.equal(nsPageFor(path,enabled,new URLSearchParams("tab=report")),"hostReport"); // 12-02 用户开关：H5 报告进 NS_LIVE_READY
  // 12-02：hostSetup（H4）进 NS_LIVE_READY 后，ORBIT_NS=all 时 申込設定 页签由它接手。
  assert.equal(nsPageFor(path,enabled,new URLSearchParams("tab=setup")),"hostSetup");
  for(const key of ["hostMatching","hostPeople"]){

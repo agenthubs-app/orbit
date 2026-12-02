@@ -108,7 +108,9 @@ const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "event
   // 12-01 用户：「没有真实用户，可以先开」——主办方 H1–H4 接真实数据后放开（H5 报告 / 共同运营仍只用示例数据）。
   "hostCenter", "hostNew", "hostEdit", "hostOps", "hostProfiles", "hostMatching", "hostPeople", "hostCheckin", "hostSetup",
   // 12-01：新风格 ⌘K（G2a / G2c）接真实搜索后放开。
-  "search"]);
+  "search",
+  // 12-02 用户：开关打开——设定 導出 / 面談（N4 接真实）、主办方报告 / 共同运营（N6 接真实）、受信箱参照元（N7）。
+  "settingsExports", "settingsMeeting", "hostReport", "hostCohosts", "inboxSource"]);
 
 /**
  * 同一路由里还没有新风格设计的部分（查询参数决定）→ 仍走旧页面 + 旧壳。

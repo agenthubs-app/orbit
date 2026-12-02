@@ -13,7 +13,7 @@ export function nsLoadingActive(key: NsPageKey): Active | null {
   if (key === "agent") return "sparkle";
   if (key === "events" || key.startsWith("event")) return "calendar";
   if (key === "tasks" || key.startsWith("task") || key === "planType" || key === "planDone") return "task";
-  if (key === "inbox") return "inbox";
+  if (key === "inbox" || key === "inboxSource") return "inbox";
   if (key === "profile" || key.startsWith("settings")) return "settings";
   return null;
 }

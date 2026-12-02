@@ -11,7 +11,8 @@ test("H4 route selection and shell preserve legacy, other tabs and production",(
  const enabled=nsEnabledPages({NODE_ENV:"development",ORBIT_NS:"all",ORBIT_REDESIGN_MOCK:"ns-hostOps,ns-hostCheckin,ns-hostSetup"});
  assert.equal(nsPageFor('/app/events/e/operations',enabled,new URLSearchParams('tab=setup')),'hostSetup');
  assert.equal(nsPageFor('/app/events/e/operations/check-in',enabled,new URLSearchParams()),'hostCheckin');
- for(const query of ['tab=setup&legacy=1','tab=setup&drawer=cohosts','tab=report'])assert.equal(nsPageFor('/app/events/e/operations',enabled,new URLSearchParams(query)),null);
+ // 12-02 用户开关后 hostCohosts 已上线，但它只接 概要 / レポート 页签上的 drawer；申込設定 页签上的 drawer 仍走旧页。
+ for(const query of ['tab=setup&legacy=1','tab=setup&drawer=cohosts'])assert.equal(nsPageFor('/app/events/e/operations',enabled,new URLSearchParams(query)),null);
  assert.equal(nsPageFor('/app/events/e/operations/check-in',enabled,new URLSearchParams('legacy=1')),null);
  // 12-02：H4 进 NS_LIVE_READY：开关打开即生效（开发、生产都一样）。
  for(const NODE_ENV of ['development','production'])for(const key of ['hostSetup','hostCheckin'])assert.ok(nsEnabledPages({NODE_ENV,ORBIT_NS:'all'}).includes(key as 'hostSetup'));

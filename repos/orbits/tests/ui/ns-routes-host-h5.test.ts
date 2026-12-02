@@ -7,13 +7,13 @@ import type { HostReportResponse } from "../../shared/contract/host-console";
 import type { HostCohostsResponse } from "../../shared/contract/host-cohosts";
 import type { HostConsoleVM } from "../../app/(app)/app/orbit-ns/host/console/console-vm";
 const consoleVM={head:{title:"Event",when:"",numbers:[]}} as unknown as HostConsoleVM;
-test("H5 fixture route and shell select report and cohosts without enabling production",()=>{
+test("H5 fixture route and shell select report and cohosts and are live in production (12-02 用户开关)",()=>{
  const enabled=nsEnabledPages({NODE_ENV:"development",ORBIT_NS:"all",ORBIT_REDESIGN_MOCK:"ns-hostOps,ns-hostReport,ns-hostCohosts"}),path="/app/events/e/operations";
  for(const q of ["tab=report","tab=report&view=mine","tab=report&view=me"])assert.equal(nsPageFor(path,enabled,new URLSearchParams(q)),"hostReport");
  for(const q of ["drawer=cohosts","tab=report&drawer=cohosts"])assert.equal(nsPageFor(path,enabled,new URLSearchParams(q)),"hostCohosts");
  for(const q of ["tab=report&legacy=1","drawer=cohosts&legacy=1","tab=report&drawer=other","tab=people&drawer=cohosts"])assert.equal(nsPageFor(path,enabled,new URLSearchParams(q)),null);
  for(const env of [{NODE_ENV:"production",ORBIT_NS:"all",ORBIT_REDESIGN_MOCK:"all"},{NODE_ENV:"development",ORBIT_NS:"all"}]){
-  assert.ok(!nsEnabledPages(env).includes("hostReport"));assert.ok(!nsEnabledPages(env).includes("hostCohosts"));
+  assert.ok(nsEnabledPages(env).includes("hostReport"));assert.ok(nsEnabledPages(env).includes("hostCohosts"));
  }
 });
 test("H5 report retains privacy suppression and does not infer counts from percentages",()=>{

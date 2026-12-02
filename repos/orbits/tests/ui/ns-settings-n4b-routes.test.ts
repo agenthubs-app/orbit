@@ -10,7 +10,7 @@ import { nsEnabledPages } from "../../app/(app)/app/orbit-ns/ns-routes";
 const require = createRequire(import.meta.url);
 const state = globalThis as typeof globalThis & { __n4bEnabled: boolean; __n4bFixture: boolean; __n4bFixtureLoads: number };
 
-test("N4b route composition preserves legacy, lazy fixture and enabled live branches without opening live-ready", async () => {
+test("N4b route composition preserves legacy, lazy fixture and enabled live branches and are live-ready since 12-02", async () => {
   const dir = await mkdtemp(join(tmpdir(), "orbit-n4b-route-"));
   try {
     for (const [path, live, fixture, legacy] of [
@@ -48,7 +48,7 @@ test("N4b route composition preserves legacy, lazy fixture and enabled live bran
       assert.equal(design.props.initialState, legacy ? "sel" : "cancel");
     }
     const enabled = nsEnabledPages({ NODE_ENV: "production", ORBIT_NS: "all", ORBIT_REDESIGN_MOCK: "all" });
-    assert.equal(enabled.includes("settingsExports"), false);
-    assert.equal(enabled.includes("settingsMeeting"), false);
+    assert.equal(enabled.includes("settingsExports"), true);
+    assert.equal(enabled.includes("settingsMeeting"), true);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
