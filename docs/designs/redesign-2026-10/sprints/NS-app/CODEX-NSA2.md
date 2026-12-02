@@ -108,3 +108,50 @@
 - 审计两份共享表已按本轮授权落地。NS iOrbit 通过原控制器审计，不再有重复 transport 别名；任务详情 10 个面与 95/96 行锚点已登记。全局诊断 unregistered 41→25、invalid 6→3，无新增、A1 缺项归零；范围外缺项及既有不同消费者的任务写策略冲突留给协调者，不冒称全局审计通过。
 - 行为：原 AI 路由 111/111→共用 hook 后 111/111→新路由 111/111；任务 Screen 35/35→实际新路由+model 35/35；原生/浏览器离线组合 24/24；接线/分页 15/15；门禁脚本 6/6。完整类型检查只报既有 ios-scene-lifecycle-config:47；路由覆盖 12/13（既有 people 未登记），审计 27/28（范围外 actual consumers），文案/图标 9/10（既有 agent-ledger）。
 - 完整逐区域 raw、逐带归因、前后测试、截图路径与另一端影响：`repos/orbit-app/docs/offline/A1-resume-report.md`；原始证据 `/tmp/orbit-A1-resume/`。没有更改 Web/API/契约，没有生产写入、付费模型调用、推送或部署。未覆盖其他会话的未提交文件；Metro :8093 保留。
+
+
+### AA · 人脈二级 9–22（2026-12-02，进行中）
+
+| 画板（浅/深） | 路由 / 入口 | 本批文件 | 接的现有数据 | 可删旧文件 |
+| --- | --- | --- | --- | --- |
+| 9 骨架、20 删除 Toast、21 筛选、22 无结果 | `/contacts`（已有页只读） | `network-detail/NsNetworkDetailView`；network-detail showcase / fixture / ns-views | 复用 NsNetworkView、原筛选和删除队列；本批不改一级页 | 无 |
+| 10 その他の操作 | 人物页菜单（已有） | `NsDetailMenuSheet` 沿用已有布局，删除图标由 × 对齐原稿 trash；需共享接线 | 现人物资料与 linked 状态 | 无 |
+| 11 编辑 | `/contacts/edit/[id]` | `network-detail/{NsContactEditView,NsContactEditScreen,ns-network-detail-model}` | 原联系人镜像 / HTTP、PATCH fields / detail、招待共享来源 | 旧 ContactEditScreen 保留（范围外、测试引用） |
+| 12/13 交流记录 | `/contacts/log?contactId=`（新增）；既有入口需共享接线 | `network-detail/{NsContactLogView,NsContactLogScreen}` | 原 contact-log-model、本人资料副本、当天活动、PATCH note | 原 ContactLogSheet 保留（范围外） |
+| 14/16 联系消息 / 邮件 | `/contacts/reach/[id]` | `network-detail/{NsContactReachView,NsContactReachScreen}` | 原 eligibility、草稿、正式会话发送 / outbox、mailto | 原 ContactReachScreen 保留（范围外） |
+| 15 候选时间 | 联系页内部整页 | `network-detail/{NsMeetingSlotsView,NsMeetingSlotsScreen}` | 既有 availability / busy / seed / medium / slot 计算 | 原 picker 保留（其他消费者） |
+| 17/18/19 共享 / 解除 / 删除 | 人物页（需共享接线） | `network-detail/NsContactActionSheet`（View + 数据 Screen） | 原 Invite API / sharedKeys / keepAsContact；删除仍 useDeleteContact | 原 InviteConnectionSheets 不删（其他消费者） |
+
+每项同用 `src/ns/network-detail-components.tsx`，配套 `fixtures/ns-network-detail-mobile.ts`、`app/showcase/ns/network-detail.tsx`、`scripts/visual/ns-views/network-detail{,-attribution}.json`；新增文案限定 `src/i18n/{ja,zh,en}/networkDetailNs.ts`。只有通过对应浅深原生门禁后切业务路由；人物页和一级页既有文件不在本批写入边界，精确接线留共享交接。
+
+<!-- AA-STATUS-START -->
+#### AA · 部分完成；原生环境中断，业务路由未切换
+
+- 9–22 的候选 View / Screen / model、三语字典、showcase / fixture / 20 视图 54 区清单已落地。完整面板 10/17/19 浅深通过；9 首屏、11 首屏/按钮栏也通过，共 12 区。9/11 滚动区及其余 42 区尚未验收，不能标整批 1:1 完成。逐区 raw、首轮失败、7 个 raster 带的 3x ≤1 设备像素复量及恢复命令均在 `scripts/visual/ns-views/network-detail-report.json` / `network-detail-raster-3x.json`；原始证据 `/tmp/orbit-AA/`。
+- 第二轮在画板 12 报 OPEN_PATH_NOT_CONSUMED；随后确认 Metro :8093 无监听/进程、IPv4/IPv6 连接拒绝。按 RULES #3 未自行重启共用服务器，已请求协调者恢复；证据 `metro-unavailable.txt` / `gate-second.log`。`contacts/edit/[id]`、`contacts/reach/[id]` 保留旧屏；`contacts/log` 尚未创建。恢复后只跑报告所列剩余视图，达到对应浅深验收再切路由。
+- 原相关行为基线 64/64；候选路由适配器（内存构建，未写业务路由）+ model 19/19，含 fields/detail 拆写、规范 note、草稿隔离、幂等重试、候选时间/过期剔除、离线 outbox、共享/解除/删除委托、路由参数与挂载守卫。加载/缺失重试回归 1 失败→1 通过，补回原编辑屏的加载与重试行为。最终完整 tsc 仅既有 ios-scene-lifecycle-config:47；图标/文案 9/10，仅既有 agent-ledger 46>42，本批零违规。
+- 新消费者审计 9 项已追加共享表：unregistered 34→25，invalid 仍 3，本批归零。共享登记与本文件含 C2 未提交内容，本批不整文件提交；待协调合并 APP_ROUTES / integratedFeatureRoutes 的 `/showcase/ns/network-detail`、离线示例页/生成文档、route-domain-inventory 9 项。本批字典 48 个 copy kind 登记在报告中，公共 copy-kinds.ts 不在本批边界，未改；官方 copy QA 48 缺 kind + 2 同词疑似，带拟议 kind 的只读校验仅剩「本人」「要点：{value}」两项疑似。路由排序、people 离线登记仍是范围外已知失败。详细前后日志见报告。
+- **需要共享接线**：`NsContactScreen` 的 onLog → `/contacts/log?contactId=<encoded>`；菜单 → `NsDetailMenuSheet`；按 contactId+action 挂 `NsContactActionsScreen`，保留原删除队列、connection/merge 回读、取消/返回。`NsNetworkScreen` 的 memo → `/contacts/log`；加载/无结果/撤销 Toast 组合本批 `NsNetworkSkeletonView` / `NsNetworkEmptyState` / `NsNetworkDeleteToast`；无结果条件逐组移除与清空仍交原控制器。已有 network/contact 文件只读，没有复制整个控制器绕过边界。上述入口须等对应门禁后再接。
+- **规格/契约差异**：画板 21/22 的要点组只有 fixture；现有 NsNetworkScreen 明确没有要点查询/计数，需共享确认，不能拿已加载页模拟全体人数。画板 15 为 30/45/60，现有 scheduling 契约只支持 30/60/90，真实页保留契约值。真实编辑来源仅据 sharedByPeer/pausedFields/manual history；出会った場所只读，同 Web。没有扩 API/契约或制造来源/计数。
+- 预编辑 impact 已做；登记表 HIGH 136 已预警，UNKNOWN 另查文本引用。提交前完整图变更原始输出留 `/tmp/orbit-AA/detect-before-commit-raw.json`。Web/API/契约未改；没有生产写入、付费 AI、push 或部署；未停止/重启共用服务器。独立文件提交号见本批最终 JSON；混合共享文件由协调者提交。
+<!-- AA-STATUS-END -->
+
+### C2 · カレンダー 1–8（2026-12-02，部分完成）
+
+| 画板 | 路由 | 新文件 | 接的现有数据 | 切换后可删旧文件 |
+| --- | --- | --- | --- | --- |
+| 1–4 月：多い／少ない／空／Google 再連携 | `/task?seg=calendar`，保留 date/mode | `src/ns/pages/task-calendar/{NsTaskCalendarView,NsTaskCalendarScreen,ns-task-calendar-model}`、`src/ns/task-calendar-components.tsx` | 原 schedule-calendar-source、meetings、external hooks；Google 仍 network-only；不编造缺失数据 | CalendarScreen 及旧 Task 容器暂保留（范围外，仍有 plan/memo） |
+| 5 週／6 日 | 同入口 mode=week/day | 同上 | 原日历投影、时区、跨日与重叠数据 | 同上 |
+| 7 予定の詳細（面板） | 日历条目；原 `schedule/*` 深链保留 | 同目录 `NsCalendarDetailSheet` / `NsCalendarDetailScreen` | 既有 meeting-details/page-copy、联系人读取、改期面板、版本化取消命令；个人删除保留 CAS/独立 GET/离线 outbox；无数据不造对方/会议信息 | 暂保留原详情屏 |
+| 8 予定を追加（整页） | `/schedule/personal/new`，原 edit 参数保留 | 同目录 `NsCalendarAddView` / `NsPersonalScheduleScreen` | 原个人日程 editor/source、离线 outbox、版本与回执保护 | 暂保留原编辑屏 |
+
+配套清单：每页 View / Screen / model；`app/showcase/ns/task-calendar.tsx`；`fixtures/ns-task-calendar-mobile.ts`；`scripts/visual/ns-views/task-calendar.json` 与 attribution；`src/i18n/{ja,zh,en}/taskCalendarNs.ts`；model/行为测试。对应浅深门禁通过后才切该页路由。原始证据 `/tmp/orbit-C2/`。
+
+C2 收口：App 提交 `38bd215fd`（基线 `86068d276`）；仅 `/schedule/personal/new` 已切换，保留私有边界；`/task?seg=calendar` 保留旧路由。未删除旧屏，未改 Web/API/契约，未 push。提交仅含本批专属文件；本文件和共用登记文件含 AA 改动，留协调者合并。
+
+- 画板 1–3、5–8 浅深首屏/下部/面板/新增操作栏共 28/28 区域通过；画板 4 首屏 2/2 通过、下部 0/2，合计 30/32。第三轮原始门禁 exit 1（当时未完成归因）；同一批不可变截图复量后登记 103 个 raster 带，0 个 data 带，复比仍保留画板 4 的真实失败。证据 `/tmp/orbit-C2/gate-3/{summary.json,accepted/summary.json,accepted/capture-sha256.json}` 与本批 raster JSON。
+- **画板 4 未过**：底部 Google 提示误加 `partial.paddingTop=8`，而原稿 `.mw-p.s` 无该内边距；浅深偏移 24 设备像素（8pt）。下部 band 15/16 均不归因 raster。按 App AGENTS.md:91 每画面三轮上限停止本画面返工；后续移除此 padding 并复验，不把当前图说成通过。
+- 原相关行为基线 91/91；本批真实新增路由 + model/交互/离线/预览 27/27；复用写契约 18/18。所选日期/contactId 在时区变动后保留，清晨/深夜日程扩展时间轴。完整 tsc 仅既有 ios-scene-lifecycle-config:47 TS18048；copy/icon 8/10 → 9/10（仅既有 agent-ledger），C2 文案 9 → 0；路由清单 12/15 → 13/15（既有排序、events/people 缺项）；C2 read-audit 缺项 8 → 0、invalid 0。日志 `/tmp/orbit-C2/`。
+- `calendarDateKeys` impact HIGH：5 个直接调用、13 个上游项；新稿周一开周，既有 meetings / Google hooks 固定周日读窗，会漏掉新周最后一天。需要共享层提供显式周起始参数，保留旧调用默认值。`NsStackScreen` 还需可选 refreshControl 插槽，接回原下拉刷新。这些共用文件本批未改；两项及画板 4 未过均阻塞日历主入口切换。
+- 本批要合并的 APP_ROUTES / route-coverage `/showcase/ns/task-calendar`、device-only 清单和 16 个 consumer/endpoint/method 行，以及完整版本、另一端影响、未完成事项、验证范围，都在 `repos/orbit-app/scripts/visual/ns-views/task-calendar-report.json`。共享文件均保留未提交，不覆盖 AA。
+- 重复个人日程的面板删除未定义 occurrence/series 选择，本批不代选范围，保持禁用；原 edit 入口保留该选择。

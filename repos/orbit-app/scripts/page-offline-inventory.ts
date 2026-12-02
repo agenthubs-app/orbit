@@ -53,7 +53,9 @@ const REASON_LABELS: Record<OnlineOnlyReason, string> = {
 export const NEEDS_NETWORK = '显示「需要联网」空状态（不是报错页），联网后点「重试」';
 
 export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
+  { file: 'app/showcase/ns/network-detail.tsx', path: '/showcase/ns/network-detail', title: 'NS 人脉二级像素门禁页（AA，network-detail-mobile.html 画板 9–22 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/ns/task-detail.tsx', path: '/showcase/ns/task-detail', title: 'NS 任务详情像素门禁页（开发包和 TestFlight，task-detail-mobile.html 画板 14–15 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
+  { file: 'app/showcase/ns/task-calendar.tsx', path: '/showcase/ns/task-calendar', title: 'NS 日历像素门禁页（task-detail-mobile.html 画板 1–8 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   // ── structure ──
   { file: 'app/_layout.tsx', path: '(根布局)', title: '根布局：会话恢复、错误边界、通知协调、底部标签栏（R05）', classification: 'device-only', reads: '无（会话恢复见威胁模型第 6 节）', offline: '按 0127 的离线冷启动身份进入' },
   { file: 'app/(app)/_layout.tsx', path: '(主页面分组)', title: '主页面分组的导航栈（底栏由根布局统一绘制，R05）', classification: 'device-only', reads: '无', offline: '照常显示' },

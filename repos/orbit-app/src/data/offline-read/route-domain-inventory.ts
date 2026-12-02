@@ -849,6 +849,16 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/me/scheduled-tasks-api.ts","DELETE","/api/agent/automations/:id"],
   // agent-design AG16: a task's own reminder switch (online-only, like the rest of the task page).
   ["src/screens/me/scheduled-tasks-api.ts","PUT","/api/agent/automations/:id/reminder"],
+  // AA: NS network detail uses the existing contact/profile transport policies.
+  ["src/ns/pages/network-detail/NsContactEditScreen.tsx","GET","/api/contacts/:id"],
+  ["src/ns/pages/network-detail/NsContactEditScreen.tsx","PATCH","/api/contacts/:id"],
+  ["src/ns/pages/network-detail/NsContactEditScreen.tsx","PATCH","/api/contacts/:id/fields"],
+  ["src/ns/pages/network-detail/NsContactLogScreen.tsx","GET","/api/contacts/:id"],
+  ["src/ns/pages/network-detail/NsContactLogScreen.tsx","GET","/api/contacts/memo-event-options"],
+  ["src/ns/pages/network-detail/NsContactLogScreen.tsx","GET","/api/profile"],
+  ["src/ns/pages/network-detail/NsContactLogScreen.tsx","PATCH","/api/contacts/:id"],
+  ["src/ns/pages/network-detail/NsContactReachScreen.tsx","GET","/api/contacts/:id"],
+  ["src/ns/pages/network-detail/NsContactReachScreen.tsx","POST","/api/contacts/:id/reconnect-draft"],
   // R11a 人脈（一覧・連絡先詳細・編集・削除）。
   ["src/screens/network/ContactEditScreen.tsx","GET","/api/contacts/:id"],
   ["src/screens/network/ContactEditScreen.tsx","PATCH","/api/contacts/:id"],
@@ -989,6 +999,24 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/schedule/PersonalScheduleScreen.tsx","PATCH","/api/schedule-items/:id"],
   ["src/screens/schedule/PersonalScheduleScreen.tsx","POST","/api/schedule-items"],
   ["src/screens/schedule/PersonalScheduleScreen.tsx","POST","/api/schedule-items/:id"],
+  // C2: calendar previews reuse existing meeting/contact reads and personal deletion policies.
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","DELETE","/api/schedule-items"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","DELETE","/api/schedule-items/:id"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","GET","/api/appointments/:id"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","GET","/api/appointments/:id/details"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","GET","/api/contacts/:id"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","GET","/api/schedule-items"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","GET","/api/schedule-items/:id"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","GET","/api/schedule-items/:id/meeting-details"],
+  // C2: same personal-schedule transport and offline-write policies; original editor remains.
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","GET","/api/schedule-items"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","GET","/api/schedule-items/:id"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","DELETE","/api/schedule-items"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","DELETE","/api/schedule-items/:id"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","PATCH","/api/schedule-items"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","PATCH","/api/schedule-items/:id"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","POST","/api/schedule-items"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","POST","/api/schedule-items/:id"],
   ["src/screens/schedule/ScheduleEventPreviewScreen.tsx","GET","/api/events/public/:id"],
   // Sprint 0115: the calendar reads the device mirror; these are the browser's fallback reads when its mirror is unavailable.
   ["src/screens/schedule/schedule-calendar-source.web.ts","GET","/api/events/public"],
