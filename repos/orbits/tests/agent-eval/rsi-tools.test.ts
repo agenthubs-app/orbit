@@ -261,3 +261,9 @@ test("run-set (r02): --only picks a subset of the set; --pass3-from keeps the k 
   assert.deepEqual(plan.runDirs, ["/runs/quick", "/runs/rest"]);
   assert.deepEqual(plan.pass3, ["a", "c", "d"]);
 });
+
+test("archive: a gate-failed version stays in the archive but is never on the front", async () => {
+  const { onFront } = await import("../../scripts/agent-eval/rsi/archive");
+  assert.equal(onFront({ version: "t01a" } as never), true);
+  assert.equal(onFront({ status: "gate-failed", version: "t01a" } as never), false);
+});

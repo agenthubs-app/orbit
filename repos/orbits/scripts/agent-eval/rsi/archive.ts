@@ -13,6 +13,8 @@
  *   tsx scripts/agent-eval/rsi/archive.ts sample --n 3 [--seed s] parents for the next round: weight = groups led
  *                                                                (ties share) / (1 + children); without replacement
  *   tsx scripts/agent-eval/rsi/archive.ts status                 every version with its dev group vector
+ *   tsx scripts/agent-eval/rsi/archive.ts mark --version <v> --status gate-failed [--note <text>]
+ *                                                                kept as merge material; off the front and the sampler
  *
  * A version's dev vector is the per-group score of its latest dev score file (scores/dev-*.json, newest by time).
  */
@@ -33,7 +35,13 @@ export interface VersionMeta {
   optimiser: string | null;
   note: string;
   registeredAt: string;
+  /** "gate-failed": kept as merge material (diff, scores), never on the front and never sampled as a parent. */
+  status?: "gate-failed";
+  statusNote?: string;
 }
+
+/** Versions that may be on the front / be sampled as parents. */
+export const onFront = (meta: VersionMeta) => meta.status !== "gate-failed";
 
 export function versions(): VersionMeta[] {
   if (!fs.existsSync(ARCHIVE_DIR)) return [];
@@ -102,7 +110,7 @@ export function sampleParents(input: { vectors: Record<string, Record<string, nu
 function vectorsNow(): { vectors: Record<string, Record<string, number>>; children: Record<string, number> } {
   const all = versions();
   const vectors: Record<string, Record<string, number>> = {};
-  for (const meta of all) {
+  for (const meta of all.filter(onFront)) {
     const vector = devVector(meta.version);
     if (vector) vectors[meta.version] = vector;
   }
@@ -129,12 +137,26 @@ function main(argv: readonly string[]): void {
     console.log(`archive: registered ${version} (${meta.commit.slice(0, 10)}, parent ${meta.parent ?? "none"}); diff ${fs.statSync(path.join(dir, "diff.patch")).size} bytes`);
     return;
   }
+  if (command === "mark") {
+    const version = flag(argv, "--version");
+    const status = flag(argv, "--status");
+    if (!version || status !== "gate-failed") throw new Error("usage: archive.ts mark --version <v> --status gate-failed [--note <text>]");
+    const file = path.join(ARCHIVE_DIR, version, "meta.json");
+    const meta = readJson<VersionMeta>(file);
+    writeJson(file, { ...meta, status, statusNote: flag(argv, "--note") ?? "" });
+    console.log(`archive: ${version} marked ${status} (kept as merge material; off the front)`);
+    return;
+  }
   const { children, vectors } = vectorsNow();
   if (command === "front" || command === "status") {
     const members = new Set(front(vectors));
     const led = groupsLed(vectors, [...members]);
     for (const meta of versions()) {
       const vector = vectors[meta.version];
+      if (!onFront(meta)) {
+        console.log(`  ${meta.version.padEnd(10)} parent ${String(meta.parent ?? "-").padEnd(8)} [${meta.status}] ${meta.statusNote ?? ""}`);
+        continue;
+      }
       console.log(`${members.has(meta.version) ? "*" : " "} ${meta.version.padEnd(10)} parent ${String(meta.parent ?? "-").padEnd(8)} children ${children[meta.version] ?? 0}${members.has(meta.version) ? ` led ${led[meta.version].toFixed(2)}` : ""}  ${vector ? GROUPS.map((group) => `${group.split("-")[0]} ${Number.isNaN(vector[group]) ? "-" : vector[group]}`).join(" · ") : "(no dev score)"}`);
     }
     return;
