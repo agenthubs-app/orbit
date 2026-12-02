@@ -1,3 +1,6 @@
+import { withFixtureLocales, type LocalizedFixture } from "./fixture-locales";
+import mobileDictionary from "../../../app/(app)/app/orbit-ns/kit/i18n/task-detail-mobile.json";
+import dictionary from "../../../app/(app)/app/orbit-ns/kit/i18n/task-detail-new-style.json";
 // Task › プラン（新风格 · NSW4-E part 2）的设计稿示例数据。只在本机门禁 / 预览（ORBIT_REDESIGN_MOCK=ns-taskPlan，非生产）用，页面只在示例分支里 await import()。
 // 设计稿：task-detail-new-style.html 的 PROG / TODO3 / SEATS_CARD / PLAN_RIGHT / PREP / 目標の切替 / 目標を編集 / 方案を見直す / 見直しを使い切った / 目標を達成した / まだない，
 // task-detail-mobile.html 的 SC / TODO3 / PDEC / SEATS_CARD 等（两端同一份数据）。页头 = To-do 示例（tasks.ts）。
@@ -64,7 +67,7 @@ function body(fresh: boolean): NsPlanBody {
   return {
     actions: ACTIONS(fresh), actionsState: "ready", bar: fresh ? { k: 0, t: 0 } : { k: 20, t: 32 }, confirmedOn: "2026-10-02",
     criteria: fresh ? "起業家とエンジェル 3 人に話を聞けた" : "リード候補 2 社と条件の話ができた",
-    decisions: fresh ? [] : DECISIONS, found: fresh ? 0 : 4, fresh, goal: "シリーズA の資金調達", goalCount: 2, goalIndex: 1, goalKind: "fundraising", goalNote: null,
+    decisions: fresh ? [] : DECISIONS, found: fresh ? 0 : 4, fresh, goal: "シリーズA の資金調達", goalSelector: { ja: "目標 1 / 2：シリーズA の資金調達", ...dictionary["目標 1 / 2：シリーズA の資金調達"] }, goalCount: 2, goalIndex: 1, goalKind: "fundraising", goalNote: null,
     goals: { achieved: [{ current: false, goal: "エンジェルラウンド", planId: "p0", total: 78 }], active: [{ current: true, goal: "シリーズA の資金調達", planId: "p1", total: 52 }, { current: false, goal: "製造業の販路開拓", planId: "p2", total: 18 }] },
     history: fresh ? [] : [{ at: "11/27", key: "h1", label: "VC パートナー", points: "+10", who: "高橋 美咲" }],
     need: 9, noPeople: fresh, planId: "p1", quota: { activeGoals: 2, activeLimit: 2, manual: true, reviewLeft: 2, reviewLimit: 3 },
@@ -74,14 +77,17 @@ function body(fresh: boolean): NsPlanBody {
 }
 
 /** overlay：achieve = 达成弹窗（设计稿分数 82）；used = 见直し用完（0 回）。 */
-export function nsPlanDesignFixture(variant: NsPlanFixtureVariant, overlay: string | null = null): NsPlanVM {
+export function nsPlanDesignFixture(variant: NsPlanFixtureVariant, overlay: string | null = null): LocalizedFixture<NsPlanVM> {
   const todo = nsTasksDesignFixture("default");
   const side = { head: todo.head, openTotal: todo.openTotal };
-  if (variant === "none") return { designOnly: true, none: { activeLimit: 2, newGoalsLeft: 1, savedGoal: "資金調達" }, plan: null, side, state: "none" };
+  if (variant === "none") return withFixtureLocales<NsPlanVM>({ designOnly: true, none: { activeLimit: 2, newGoalsLeft: 1, savedGoal: "資金調達" }, plan: null, side, state: "none" }, dictionary);
   const b = body(variant === "fresh");
+  b.actions = b.actions.map(action => action.kind === "event" ? { ...action, mobileTag: { ja: "参加", ...mobileDictionary["参加"] } } : action);
+  const summaries = ["名刺 · 11/27 に登録 · 名刺の肩書き：元 CFO（上場準備）", "面談メモ · 11/27 · +10 点", "Step 1 の目安 · 候補 20 社をリストにした"] as const;
+  b.decisions = b.decisions.map((decision, i) => ({ ...decision, mobileSub: { ja: summaries[i]!, ...mobileDictionary[summaries[i]!] } }));
   if (overlay === "achieve") Object.assign(b, { achieveScore: 82 });
   if (overlay === "used") Object.assign(b, { quota: { ...b.quota, reviewLeft: 0 } });
-  return { designOnly: true, legacy: true, none: null, now: "2026-11-29T12:00:00", plan: b, side, state: "plan" };
+  return withFixtureLocales<NsPlanVM>({ designOnly: true, legacy: true, none: null, now: "2026-11-29T12:00:00", plan: b, side, state: "plan" }, dictionary);
 }
 
 /** 目標を編集 画板的输入（设计稿：3 億円 → 5 億円）。 */

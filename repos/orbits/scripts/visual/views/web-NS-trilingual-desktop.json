@@ -276,11 +276,7 @@
   {
    "login": "qa@orbit.test",
    "grid": 100,
-   "app-remove": [
-    "[data-orbit-2026-host]:has([role=\"dialog\"])",
-    ".ns-d .grid.p2 .card:has(.kv2)",
-    ".ns-d .grid.p2 .card.via"
-   ],
+   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
    "id": "W-NS-OV-01L-ZH",
    "app": "/app/contacts/ns-design?nsfx=menu",
    "design": "new-style/trilingual-web-desktop_2026-11-29/network-detail-new-style.html",

@@ -81,8 +81,8 @@ const TX = {
   sampleName: { ja: "相手の名前", zh: "对方姓名", en: "Their name" },
   sampleLast: { ja: "届いたメッセージの最後の一文", zh: "收到消息的最后一句", en: "Last line of the message" },
   yesterday: { ja: "昨日", zh: "昨天", en: "Yesterday" },
-  mUnread: { ja: "未読 ", zh: "未读 ", en: "" },
-  mUnreadU: { ja: " 件", zh: " 条", en: " unread" },
+  mUnread: { ja: "未読 ", zh: "未读 ", en: "Unread " },
+  mUnreadU: { ja: " 件", zh: " 条", en: "" },
   mWeek: { ja: " · 今週 {n} 件", zh: " · 本周 {n} 条", en: " · {n} this week" },
   mNone: { ja: "未読はありません", zh: "没有未读", en: "Nothing unread" },
   waiting: { ja: "確認待ち", zh: "待确认", en: "Pending" },
@@ -400,10 +400,11 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
     </div> : null}
   </>;
 
+  // Count chips use the kit's single-digit tier in both loading and ready states.
   const tabsSeg = (
     <span className="seg3" role="tablist">
-      <span className={notif ? "" : "on"} role="tab" aria-selected={!notif} {...go(() => setTab("msg"))}>{t(TX.msg)} <i><NsCountSkeleton loading={loading} sample="00">{vm.counts.msg}</NsCountSkeleton></i></span>
-      <span className={notif ? "on" : ""} role="tab" aria-selected={notif} {...go(() => setTab("notif"))}>{t(TX.notif)} <i><NsCountSkeleton loading={loading} sample="00">{vm.counts.notif}</NsCountSkeleton></i></span>
+      <span className={notif ? "" : "on"} role="tab" aria-selected={!notif} {...go(() => setTab("msg"))}>{t(TX.msg)} <i><NsCountSkeleton loading={loading}>{vm.counts.msg}</NsCountSkeleton></i></span>
+      <span className={notif ? "on" : ""} role="tab" aria-selected={notif} {...go(() => setTab("notif"))}>{t(TX.notif)} <i><NsCountSkeleton loading={loading}>{vm.counts.notif}</NsCountSkeleton></i></span>
     </span>
   );
   const tools = notif

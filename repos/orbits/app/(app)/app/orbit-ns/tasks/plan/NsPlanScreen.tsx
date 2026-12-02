@@ -6,6 +6,7 @@
 //   手机 ja-web-mobile_2026-11-30/task-detail-mobile.html 的 PAGE('plan') / TB.plan / SC / TODO3 / PDEC / SEATS_CARD / HOW / まだない，
 //     連絡の準備・目標を編集（整页 FULL + BAR）/ 目標の切替・方案を見直す・見直しを使い切った・目標を達成した（SHEET）
 // 数据：plan-live.ts（与旧 PlanOverview 同一套接口与写入）。プランを作る（?new=1 与 /app/plans/flow）本批仍是旧页面。
+import type { LocalizedFixture } from "../../../../../../shared/mock/ns-design/fixture-locales";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
@@ -38,7 +39,9 @@ const off = (d: boolean): CSSProperties | undefined => (d ? { opacity: 0.5, poin
 /** 设计稿示例的浮层状态（门禁）：编辑弹窗里的输入。 */
 export interface NsPlanFixtureEdit { goal: string; amount: string; note: string; /** 改前的金额（「3 億円 → 5 億円」）。 */ was: string }
 
-export function NsPlanScreen({ fixture, overlay = null, fixtureEdit, planId = null }: { fixture?: NsPlanVM; overlay?: NsPlanOverlay; fixtureEdit?: NsPlanFixtureEdit; planId?: string | null }) {
+export function NsPlanScreen({ fixture, overlay = null, fixtureEdit, planId = null }: { fixture?: LocalizedFixture<NsPlanVM>; overlay?: NsPlanOverlay; fixtureEdit?: NsPlanFixtureEdit; planId?: string | null }) {
+  const { language } = useOrbitLanguage();
+  if (fixture && language !== "ja") fixture = fixture.locales?.[language] ?? fixture;
   if (fixture) return <NsPlanView vm={fixture} live={null} initialOverlay={overlay} fixtureEdit={fixtureEdit} />;
   return <NsPlanLiveScreen planId={planId} />;
 }
@@ -180,7 +183,7 @@ function NsPlanView({ vm, live, initialOverlay, fixtureEdit }: { vm: NsPlanVM; l
 
   // ——— 页身 ———
   const tool = b && vm.state === "plan" ? { goal: b.goal, n: b.goalIndex, m: b.goalCount } : null;
-  const goalSel = tool ? t({ t: PX.goalSel, p: { goal: tool.goal, m: tool.m, n: tool.n } }) : "";
+  const goalSel = tool ? t(b?.goalSelector ?? { t: PX.goalSel, p: { goal: tool.goal, m: tool.m, n: tool.n } }) : "";
   const toolsD = tool ? <span className={`srcs${overlay === "switch" ? " anc" : ""}`} ref={anchor}><span {...go(() => setOverlay(overlay === "switch" ? null : "switch"))}><I n="flag" />{goalSel}<I n="down" /></span></span> : undefined;
   const toolM = tool ? <div className="mw-tool"><span className={`sel${overlay === "switch" ? " anc" : ""}`} {...go(() => setOverlay("switch"))}><I n="flag" /><span>{goalSel}</span><I n="down" /></span></div> : null;
 
@@ -226,7 +229,7 @@ function NsPlanView({ vm, live, initialOverlay, fixtureEdit }: { vm: NsPlanVM; l
           <div className="m"><b>{stepLine}</b><span>{crit}</span></div></div>
         <div className="tk2-sbar">{b.bar.k > 0 ? <i className="k" style={{ width: pct(b.bar.k) }} /> : null}{b.bar.t > 0 ? <i style={{ width: pct(b.bar.t) }} /> : null}</div></div>
     );
-    const tagOf = (a: NsPlanAction, m: boolean) => a.kind === "event" ? <span className={`ptag ${m ? "plain" : "offer"}`}>{t(PX.tagEvent)}</span> : <span className="ptag goal">{t(a.kind === "intro" ? PX.tagIntro : PX.tagContact)}</span>;
+    const tagOf = (a: NsPlanAction, m: boolean) => a.kind === "event" ? <span className={`ptag ${m ? "plain" : "offer"}`}>{t(m ? a.mobileTag ?? PX.tagEvent : PX.tagEvent)}</span> : <span className="ptag goal">{t(a.kind === "intro" ? PX.tagIntro : PX.tagContact)}</span>;
     const btnOf = (a: NsPlanAction, m: boolean) => {
       if (a.kind === "event") return a.eventHref ? <span className="btn3 xs" {...go(() => { if (live) router.push(a.eventHref!); })}>{t(m ? PX.prepShort : PX.eventPrep)}</span> : null;
       if (a.prep) return <span className="btn3 xs" {...go(() => { setPrepKey(a.key); setOverlay("prep"); })}>{t(m ? PX.prepShort : PX.prepBtn)}</span>;
@@ -268,7 +271,7 @@ function NsPlanView({ vm, live, initialOverlay, fixtureEdit }: { vm: NsPlanVM; l
       <div className="card"><div className="ch"><b>{t(PX.how)}</b></div><div className="tk2-li">{how.map(([i, a, s]) => <span key={i}><I n={i} /><b>{t(a)}</b>{t(s)}</span>)}</div></div>
       <div className="tk2-fn">{t(PX.disclaimer)}</div>
     </> : <>
-      <div className="card"><div className="ch"><b>{t(PX.decisions)}</b><span className="cnt3"><NsCountSkeleton loading={false} sample="00">{b.decisions.length}</NsCountSkeleton></span><span className="sp" /><span>{t(PX.noPointsYet)}</span></div>
+      <div className="card"><div className="ch"><b>{t(PX.decisions)}</b><span className="cnt3"><NsCountSkeleton loading={false} sample={String(b.decisions.length)}>{b.decisions.length}</NsCountSkeleton></span><span className="sp" /><span>{t(PX.noPointsYet)}</span></div>
         {b.decisions.map(dqD)}</div>
       <div className="tk2-fn">{t(PX.disclaimer)}</div>
     </>;
@@ -289,13 +292,13 @@ function NsPlanView({ vm, live, initialOverlay, fixtureEdit }: { vm: NsPlanVM; l
       </div>
     ) : null;
     const dqM = (d: NsPlanDecision, sample = false) => (
-      <div key={d.id} className="mw-row"><span className="mw-ic acc"><I n={d.icon} /></span><div className="m"><b>{t(d.title)}</b><div className="s"><span>{t(d.src)} · {t(d.sub)}</span></div></div><span className="r">{sample ? null : <span className="btn3 xs" style={off(busy !== null || Boolean(d.manualQuestions))} {...go(() => void decide(d, true))}>{t(d.yes)}</span>}</span></div>
+      <div key={d.id} className="mw-row"><span className="mw-ic acc"><I n={d.icon} /></span><div className="m"><b>{t(d.title)}</b><div className="s"><span>{d.mobileSub ? t(d.mobileSub) : <>{t(d.src)} · {t(d.sub)}</>}</span></div></div><span className="r">{sample ? null : <span className="btn3 xs" style={off(busy !== null || Boolean(d.manualQuestions))} {...go(() => void decide(d, true))}>{t(d.yes)}</span>}</span></div>
     );
     const pdec = empty ? (
       <div className="card"><div className="ch"><b>{t(PX.decisions)}</b><span className="sp" /></div>
         <div className="mw-stack s"><div className="none"><I n="check" />{t(PX.noDecisionsM)}</div><div className="mw-smph"><span className="ptag">{t(PX.sample)}</span></div><div className="mw-smp"><div>{dqM({ icon: "note", id: "sample", kind: "memo", no: PX.noAward, src: PX.sampleMemoSrc, sub: { t: PX.plusPts, p: { n: 10 } }, title: PX.sampleMemo, yes: PX.award }, true)}</div></div></div></div>
     ) : (
-      <div className="card"><div className="ch"><b>{t(PX.decisions)}</b><span className="cnt3"><NsCountSkeleton loading={false} sample="00">{b.decisions.length}</NsCountSkeleton></span><span className="sp" /></div><div>{b.decisions.map((d) => dqM(d))}</div></div>
+      <div className="card"><div className="ch"><b>{t(PX.decisions)}</b><span className="cnt3"><NsCountSkeleton loading={false} sample={String(b.decisions.length)}>{b.decisions.length}</NsCountSkeleton></span><span className="sp" /></div><div>{b.decisions.map((d) => dqM(d))}</div></div>
     );
     const seatsM = (
       <div className="card mw-list"><div className="ch"><b>{t(PX.people)}</b><span className="sp" /><span>{t({ t: PX.inNetwork, p: { m: b.need, n: b.found } })}</span></div>

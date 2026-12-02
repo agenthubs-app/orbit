@@ -4,6 +4,7 @@
 //   电脑 task-detail-new-style.html 的 SUB3 / TYPE_HD（HD3）/ TYPE_PAGE / EVENTS_CARD / TYPE_PAGE_SEL，浮层 話したことを記録（mdl）/ 面談を提案（drw）/ この分野をスキップ（mdl s）
 //   手机 task-detail-mobile.html 的 TYPE_HD / TYPE_PAGE / CANDS / ASK / EVENTS_CARD / TALKED / JUDGE，浮层 話したことを記録・面談を提案（整页）/ スキップ（SHEET）
 // 写入与旧 PlanTypeDetailScreen 同一套：awards / talked-offline / skip / proposals / intro-drafts / awards undo（都不调 AI：草稿是服务端模板）。
+import type { LocalizedFixture } from "../../../../../../shared/mock/ns-design/fixture-locales";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
@@ -22,7 +23,7 @@ import { useEscape, useMobile } from "../../overlays/ns-overlay";
 import { I, NsInputOverlay, TASK_RCOL, go } from "../task-frame";
 import { typeIcon } from "./plan-vm";
 import { useNsPlanTypeLive } from "./type-live";
-import { TX, type NsPlanTypeOverlay, type NsPlanTypeVM } from "./type-vm";
+import { personOrdinal, TX, type NsPlanTypeOverlay, type NsPlanTypeVM } from "./type-vm";
 
 type T = NsTextFn;
 /** 盖在设计稿 .sel 上的原生选择器（透明，接收点击 / 键盘）。 */
@@ -39,7 +40,9 @@ export interface NsPlanTypeFixtureInput {
   propose?: { contactId: string; slots: Slot[]; draft: { subject: string; body: string } };
 }
 
-export function NsPlanTypeScreen({ planId, itemId, fixture, overlay = null, input }: { planId: string; itemId: string; fixture?: NsPlanTypeVM; overlay?: NsPlanTypeOverlay; input?: NsPlanTypeFixtureInput }) {
+export function NsPlanTypeScreen({ planId, itemId, fixture, overlay = null, input }: { planId: string; itemId: string; fixture?: LocalizedFixture<NsPlanTypeVM>; overlay?: NsPlanTypeOverlay; input?: NsPlanTypeFixtureInput }) {
+  const { language } = useOrbitLanguage();
+  if (fixture && language !== "ja") fixture = fixture.locales?.[language] ?? fixture;
   if (fixture) return <NsPlanTypeView vm={fixture} live={null} initialOverlay={overlay} input={input} />;
   return <NsPlanTypeLive planId={planId} itemId={itemId} />;
 }
@@ -223,7 +226,7 @@ function NsPlanTypeView({ vm, live, initialOverlay, input }: { vm: NsPlanTypeVM;
     {vm.hints.length ? <div className="card"><div className="ch"><b>{t(TX.hints)}</b></div>{vm.hints.map((h, i) => <div key={i} className="kv2"><div className="l"><span>{h.label ? t(h.label) : String(i + 1)}</span></div><div className="v">{h.value}</div></div>)}</div> : null}
     {eventsD}
   </>;
-  const judge = [TX.judge1, { t: TX.judge2, p: { n: vm.target + 1 } }, { t: TX.judge3, p: { n: vm.target } }, TX.judge4] as NsMsg[];
+  const judge = [TX.judge1, { t: TX.judge2, p: { n: personOrdinal(vm.target + 1) } }, { t: TX.judge3, p: { n: vm.target } }, TX.judge4] as NsMsg[];
   const rightD = <>
     <div className="card"><div className="ch"><b>{t(TX.ask)}</b></div>{vm.questions.map((q, i) => <div key={i} className="tk2-q"><i>{i + 1}</i><div><p>{q}</p></div></div>)}</div>
     <div className="card"><div className="ch"><b>{t(TX.people)}</b><span className="sp" /><span>{t(TX.talkedSub)}</span></div>{vm.talked.length ? vm.talked.map((x) => <div key={x.key} className="tk2-pl"><Av cls="avM " t={x.initial} seed={x.seed} /><b>{x.name ?? t(TX.noName)}</b><span>{t(x.kind)}</span><span className="sp" /><em>{x.at}</em></div>) : <div className="none"><I n="info" />{t(TX.noTalked)}</div>}</div>
@@ -236,7 +239,7 @@ function NsPlanTypeView({ vm, live, initialOverlay, input }: { vm: NsPlanTypeVM;
 
   // ——— 手机 ———
   const headM = (
-    <div className="card mw-hd"><i className="mwt2-lt ic l"><I n={typeIcon(vm.letter)} /></i><div className="id"><div className="t"><h3>{vm.name}</h3>{stepTag}</div><span>{t({ t: TX.typeSubM, p: { l: vm.letter, p: vm.per, role: vm.role } })}</span></div>
+    <div className="card mw-hd"><i className="mwt2-lt ic l"><I n={typeIcon(vm.letter)} /></i><div className="id"><div className="t"><h3>{vm.name}</h3>{stepTag}</div><span>{t(vm.mobileSubtitle ?? { t: TX.typeSubM, p: { l: vm.letter, p: vm.per, role: vm.role } })}</span></div>
       <div className="mw-nums fill" style={{ "--n": 2 } as CSSProperties}>
         <div><span>{t(TX.earned)}</span><b>{vm.earned}<small>{t({ t: TX.ofPts, p: { n: vm.allocation } })}</small></b><span className="mw-pb w" style={{ "--p": `${pct(vm.earned, vm.allocation)}%` } as CSSProperties}><i /></span></div>
         <div><span>{t(TX.people)}</span><b>{vm.met}<small>{t({ t: TX.ofPeople, p: { n: vm.target } })}</small></b><Seats s={vm.seats} m /></div>

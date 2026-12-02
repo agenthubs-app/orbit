@@ -4,6 +4,8 @@
 //   电脑 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/home-new-style-proposal.html 的 homeHtml(o)
 //   手机 docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/home-mobile.html 的 home(fresh, live, o)
 // 改结构前先改设计稿；样式全部来自 orbit-ns/kit（不在这里写样式）。
+import type { LocalizedFixture } from "../../../../../shared/mock/ns-design/fixture-locales";
+import { monthText } from "../tasks/plan/plan-vm";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
@@ -43,7 +45,9 @@ function MetaCell({ lead, label, sub, warn }: { lead: ReactNode; label: string; 
 }
 
 /** 演示数据（门禁）传 fixture；否则读现有接口（home-live.ts）。 */
-export function NsHomeScreen({ fixture }: { fixture?: NsHomeVM }) {
+export function NsHomeScreen({ fixture }: { fixture?: LocalizedFixture<NsHomeVM> }) {
+  const { language } = useOrbitLanguage();
+  if (fixture && language !== "ja") fixture = fixture.locales?.[language] ?? fixture;
   if (fixture) return <NsNetworkActions><NsHomeView vm={fixture} closeGuide={() => undefined} design /></NsNetworkActions>;
   return <NsHomeLiveScreen />;
 }
@@ -106,8 +110,8 @@ function NsHomeView({ vm: input, closeGuide, design = false }: { vm: NsHomeVM | 
   const todoM = (r: NsHomeTodo | null, key: number) => r
     ? <div key={r.key} className="mw-row t l1" {...go(nav(r.href))}><span className="ck" /><div className="m">{r.tag ? <span className={`ptag ${r.tagKind}`}>{t(r.tag)}</span> : null}<b>{r.title}</b></div><span className="r one">{r.overdue ? <><span className="due">{t(r.due)}</span><em>{t({ ja: "期限切れ", zh: "已过期", en: "Expired" })}</em></> : <span>{t(r.due)}</span>}</span></div>
     : <div key={key} className="mw-sk l1" aria-hidden="true"><span className="bone c" /><span className="bone" style={{ width: `${[70, 58, 64][key]}%` }} /><span className="bone" /></div>;
-  const eventD = (e: NsHomeEvent | null, key: number) => <div key={e?.id ?? key} className={`evc${vm.events.mode === "past" ? " past" : ""}`} {...(e ? go(nav(e.href)) : {})}><div className="cov" style={e ? e.cover ? { background: `center/cover no-repeat url('${e.cover}')` } : nsCoverStyle(null, e.id) : undefined}>{e ? <><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: e.month } })}</small><b>{e.day}</b></span>{vm.events.mode === "past" ? <span className="endc">{t({ ja: "終了", zh: "已结束", en: "Ended" })}</span> : null}</> : <NsBone w="100%" h="100%" />}</div><div className="eb"><b>{e ? e.title : <NsBone w="80%" h="1lh" />}</b><span>{e ? t(e.when) : <NsBone w="70%" h="1lh" />}</span><div className="ef"><span>{e ? e.organizer ?? "" : <NsBone w="6em" h="1lh" />}</span>{e ? evStatus(e.mine) : null}</div></div></div>;
-  const eventM = (e: NsHomeEvent | null, key: number) => <div key={e?.id ?? key} className="mw-ev" {...(e ? go(nav(e.href)) : {})}><div className="cv" style={e ? nsCoverStyle(e.cover, e.id) : undefined}>{e ? <><span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: e.month } })}</small><b>{e.day}</b></span>{e.mine === "registered" ? <span className="st">{t({ ja: "参加予定", zh: "将参加", en: "Going" })}</span> : null}</> : <NsBone w="100%" h="100%" />}</div><div className="b"><b>{e ? e.title : <NsBone w="80%" h="1lh" />}</b><span>{e ? t(e.when) : <NsBone w="70%" h="1lh" />}</span>{e?.note ? <em>{t(e.note)}</em> : null}</div></div>;
+  const eventD = (e: NsHomeEvent | null, key: number) => <div key={e?.id ?? key} className={`evc${vm.events.mode === "past" ? " past" : ""}`} {...(e ? go(nav(e.href)) : {})}><div className="cov" style={e ? e.cover ? { background: `center/cover no-repeat url('${e.cover}')` } : nsCoverStyle(null, e.id) : undefined}>{e ? <><span className="dtc"><small>{t(monthText(e.month))}</small><b>{e.day}</b></span>{vm.events.mode === "past" ? <span className="endc">{t({ ja: "終了", zh: "已结束", en: "Ended" })}</span> : null}</> : <NsBone w="100%" h="100%" />}</div><div className="eb"><b>{e ? e.title : <NsBone w="80%" h="1lh" />}</b><span>{e ? t(e.when) : <NsBone w="70%" h="1lh" />}</span><div className="ef"><span>{e ? e.organizer ?? "" : <NsBone w="6em" h="1lh" />}</span>{e ? evStatus(e.mine) : null}</div></div></div>;
+  const eventM = (e: NsHomeEvent | null, key: number) => <div key={e?.id ?? key} className="mw-ev" {...(e ? go(nav(e.href)) : {})}><div className="cv" style={e ? nsCoverStyle(e.cover, e.id) : undefined}>{e ? <><span className="dtc"><small>{t(monthText(e.month))}</small><b>{e.day}</b></span>{e.mine === "registered" ? <span className="st">{t({ ja: "参加予定", zh: "将参加", en: "Going" })}</span> : null}</> : <NsBone w="100%" h="100%" />}</div><div className="b"><b>{e ? e.title : <NsBone w="80%" h="1lh" />}</b><span>{e ? t(e.when) : <NsBone w="70%" h="1lh" />}</span>{e?.note ? <em>{t(e.note)}</em> : null}</div></div>;
   const desktop = (
     <>
       <div className="top"><h2>{greeting}{!pending.me && hasName ? <span data-ns-data-slot>{greetingName}</span> : null}</h2><span className="sub">{t(vm.date)}</span><span className="sp" /><span className="btn3"><I n="grid" />{" "}{t({ ja: "編集", zh: "编辑", en: "Edit" })}</span></div>

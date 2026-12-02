@@ -1,7 +1,10 @@
+import { withFixtureLocales, type LocalizedFixture } from "./fixture-locales";
+import dictionary from "../../../app/(app)/app/orbit-ns/kit/i18n/network-detail-new-style.json";
 // 人物ページ（新风格 P7）的设计稿示例数据。只在本机门禁 / 预览（ORBIT_REDESIGN_MOCK=ns-contact，非生产，地址 /app/contacts/ns-design）用。
 // 设计稿：contact-new-style-proposal.html（电脑）/ contact-mobile.html（手机）。界面文字写成 { ja, zh, en }（ja = 设计稿原文，zh / en 取 kit i18n）。
 // ?nsfx= 选画板：noplan（プランなし）/ thin（名刺だけ · 鈴木）/ fit（プランの確認待ち · 小林）/ menu（その他の操作 面板）/ copied（コピー直後 Toast）/ loading（骨架）。
 import type { NsContactKv, NsContactVM } from "../../../app/(app)/app/orbit-ns/contact/contact-vm";
+import contactDictionary from "../../../app/(app)/app/orbit-ns/kit/i18n/contact-new-style-proposal.json";
 import { CX } from "../../../app/(app)/app/orbit-ns/contact/contact-copy";
 import { NS_CONTACT_DESIGN_ID } from "../../../app/(app)/app/orbit-ns/ns-fixture-keys";
 
@@ -94,9 +97,11 @@ function kobayashi(): NsContactVM {
 }
 
 /** loading = null（骨架）。 */
-export function nsContactDesignFixture(variant: NsContactFixtureVariant): NsContactVM | null {
+export function nsContactDesignFixture(variant: NsContactFixtureVariant): LocalizedFixture<NsContactVM> | null {
   if (variant === "loading") return null;
-  if (variant === "thin") return suzuki();
-  if (variant === "fit") return kobayashi();
-  return takahashi(variant === "noplan");
+  if (variant === "thin") return withFixtureLocales(suzuki(), contactDictionary);
+  if (variant === "fit") return withFixtureLocales(kobayashi(), contactDictionary);
+  const vm = takahashi(variant === "noplan");
+  if (variant === "menu") { vm.profile = []; vm.via = null; vm.desktopMethods = vm.methods.filter(method => method.icon !== "wechat"); }
+  return withFixtureLocales(vm, variant === "menu" ? dictionary : contactDictionary);
 }

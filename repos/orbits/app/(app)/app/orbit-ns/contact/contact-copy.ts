@@ -10,6 +10,7 @@ export const CX = {
   log: { ja: "交流を記録", zh: "记录往来", en: "Log interaction" },
   logShort: { ja: "記録", zh: "记录", en: "record" },
   more: { ja: "その他の操作", zh: "更多操作", en: "More actions" },
+  shareFields: { ja: "共有する項目", zh: "共享内容", en: "What you share" },
   why: { ja: "なぜ{name}さんか", zh: "为什么推荐{name}", en: "Why {name}" },
   basis: { ja: "根拠：", zh: "依据：", en: "Based on: " },
   timeline: { ja: "やりとり", zh: "往来记录", en: "Interactions" },

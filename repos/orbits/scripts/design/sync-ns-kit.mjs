@@ -186,8 +186,10 @@ for (const f of files) {
   const I18N = resolve(KIT, "../new-style/trilingual-web-desktop_2026-11-29/i18n");
   const outDir = join(OUT, "i18n");
   if (!check) mkdirSync(outDir, { recursive: true });
-  for (const f of readdirSync(I18N).filter((n) => n.endsWith(".json") && !n.endsWith(".todo.json")).sort()) {
-    const dict = JSON.parse(readFileSync(join(I18N, f), "utf8"));
+  const dictionaries = readdirSync(I18N).filter((n) => n.endsWith(".json") && !n.endsWith(".todo.json")).sort().map(f => [f, join(I18N, f)]);
+  dictionaries.push(["task-detail-mobile.json", resolve(I18N, "../../trilingual-web-mobile_2026-11-30/i18n/task-detail-mobile.json")]);
+  for (const [f, source] of dictionaries) {
+    const dict = JSON.parse(readFileSync(source, "utf8"));
     const slim = Object.fromEntries(Object.entries(dict).filter(([, v]) => v && (v.zh || v.en)).map(([k, v]) => [k, { zh: v.zh ?? k, en: v.en ?? k }]));
     const out = JSON.stringify(slim, null, 1) + "\n";
     const target = join(outDir, f);

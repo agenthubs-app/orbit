@@ -46,36 +46,32 @@ test('events and inbox numeric placeholders use two digit widths in the actual h
   for(const loading of [true,false]){
    let element;
    if(area==='events') {const query={period:'upcoming'};const vm={...mod.pendingEvents(query),head:{going:14,attended:2,next:null},cards:[],mobileCards:[]};element=React.createElement(mod.NsEventsView,{vm,loading,live:true,query,setQuery(){},search:'',setSearch(){}});}
-   else {const vm={...mod.PENDING_INBOX,unread:14,threads:[]};element=React.createElement(mod.NsInboxView,{vm,loading,live:null,initialTab:'msg',initialSheet:null,initialThread:false});}
+   else {const vm={...mod.PENDING_INBOX,unread:14,counts:{msg:2,notif:3},threads:[]};element=React.createElement(mod.NsInboxView,{vm,loading,live:null,initialTab:'msg',initialSheet:null,initialThread:false});}
    await page.setContent(`<html data-theme="light"><style>body{margin:0}${css}.ns-root{--ns-font-inter:Arial;--ns-font-jp:sans-serif}html body .ns-root .m3.ns-d .main3 > .phd .hm b{font-size:${fontSize}px!important;line-height:${fontSize+8}px!important}</style>${renderToStaticMarkup(element)}</html>`);
-   frames[loading?'before':'after']=await page.evaluate(width=>{const b=document.querySelector(width<1024?'.ns-m .mw-sub b':'.ns-d .hm>b')??document.querySelector('.ns-m .mw-sub'),bone=b.querySelector('.bone'),range=document.createRange();range.selectNodeContents(b);const r=(bone??range).getBoundingClientRect();return {width:r.width,height:r.height,y:r.y,font:getComputedStyle(b).font,headerHeight:document.querySelector(width<1024?'.ns-m .mw-sub':'.ns-d .phd').getBoundingClientRect().height};},width);
+   frames[loading?'before':'after']=await page.evaluate(width=>{const b=document.querySelector(width<1024?'.ns-m .mw-sub b':'.ns-d .hm>b')??document.querySelector('.ns-m .mw-sub'),bone=b.querySelector('.bone'),range=document.createRange();range.selectNodeContents(b);const r=(bone??range).getBoundingClientRect();return {tabs:[...document.querySelectorAll(width<1024?'.ns-m .mw-tabs .seg3 > span':'.ns-d .ptabs .seg3 > span')].map(el=>({x:el.getBoundingClientRect().x,width:el.getBoundingClientRect().width})),width:r.width,height:r.height,y:r.y,font:getComputedStyle(b).font,headerHeight:document.querySelector(width<1024?'.ns-m .mw-sub':'.ns-d .phd').getBoundingClientRect().height};},width);
   }
   rows.push({page:area,width,fontSize,...frames});await page.close();}}
  }
  if(process.env.LD4_GEOMETRY_OUT){mkdirSync(process.env.LD4_GEOMETRY_OUT,{recursive:true});writeFileSync(path.join(process.env.LD4_GEOMETRY_OUT,'page-numbers.json'),JSON.stringify(rows,null,2));}
- for(const {page,before,after} of rows){assert.ok(Math.abs(before.width-after.width)<=4,`${page}: width ${before.width} → ${after.width}`);assert.ok(Math.abs(before.height-after.height)<=4,`${page}: height`);assert.ok(Math.abs(before.y-after.y)<=2,`${page}: digit baseline`);assert.ok(Math.abs(before.headerHeight-after.headerHeight)<=2,`${page}: header height`);}
+ for(const {page,before,after} of rows){assert.ok(Math.abs(before.width-after.width)<=4,`${page}: width ${before.width} → ${after.width}`);assert.ok(Math.abs(before.height-after.height)<=4,`${page}: height`);assert.ok(Math.abs(before.y-after.y)<=2,`${page}: digit baseline`);assert.ok(Math.abs(before.headerHeight-after.headerHeight)<=2,`${page}: header height`);if(page==='inbox'){assert.equal(before.tabs.length,2);before.tabs.forEach((tab,i)=>{assert.ok(Math.abs(tab.x-after.tabs[i].x)<=0.5,'inbox tab position stays fixed');assert.ok(Math.abs(tab.width-after.tabs[i].width)<=0.5,'inbox tab width stays fixed');});}}
  } finally {await browser.close();}
 });
 
 
-test('contact pending statistics reuse their real labels, digit lines and strength dots',async()=>{
- const mod=await presenter('contact');
- const css=['kit/tokens.css','kit/ui.css','kit/ns.css','kit/ns-mobile.css','kit/ns-ext-network.css','frame.css','product.css'].map(p=>readFileSync(path.resolve('app/(app)/app/orbit-ns',p),'utf8')).join('\n');
- const browser=await chromium.launch();const rows=[];
- try {const page=await browser.newPage({viewport:{width:390,height:844}}),frames={};
-  for(const loading of [true,false]){
-   const html=loading?renderToStaticMarkup(React.createElement(mod.MobileLoading,{backLink:React.createElement('a',{},'Back')})):renderToStaticMarkup(React.createElement(mod.Nums,{vm:{interactions:3,mutual:2,strength:2}}));
-   await page.setContent(`<html><style>body{margin:0}${css}.ns-root{--ns-font-inter:Arial;--ns-font-jp:sans-serif}</style><div class="ns-root"><div class="m3 norail refined f1 mw dkB dkB2 ns-m"><div class="mw-v"><div class="card mw-hd c">${html}</div></div></div></div></html>`);
-   frames[loading?'before':'after']=await page.evaluate(()=>{const root=document.querySelector('.mw-nums');return {height:root.getBoundingClientRect().height,labels:[...root.querySelectorAll(':scope>div>span:first-child')].map(el=>el.textContent),numbers:[...root.querySelectorAll(':scope>div>b')].map(el=>{const bone=el.querySelector('.bone'),range=document.createRange();range.selectNodeContents(el.querySelector('[data-ns-loading-key]')??el);const r=(bone??range).getBoundingClientRect();return {width:r.width,height:r.height};}),dots:[...root.querySelectorAll('.mw-pips>i')].map(el=>el.getBoundingClientRect().toJSON())};});
-   if(process.env.LD4_GEOMETRY_OUT){mkdirSync(process.env.LD4_GEOMETRY_OUT,{recursive:true});await page.locator('.mw-nums').screenshot({path:path.join(process.env.LD4_GEOMETRY_OUT,`contact-${loading?'skeleton':'data'}.png`)});}
-  }
-  rows.push(frames);if(process.env.LD4_GEOMETRY_OUT)writeFileSync(path.join(process.env.LD4_GEOMETRY_OUT,'contact.json'),JSON.stringify(rows,null,2));
-  assert.deepEqual(frames.before.labels,frames.after.labels,'fixed labels appear immediately');
-  assert.equal(frames.before.numbers.length,2);assert.equal(frames.before.dots.length,3);
-  assert.ok(Math.abs(frames.before.height-frames.after.height)<=2,'statistics height');
-  frames.before.numbers.forEach((n,i)=>{assert.ok(Math.abs(n.width-frames.after.numbers[i].width)<=4,'digit width');assert.ok(Math.abs(n.height-frames.after.numbers[i].height)<=4,'digit height');});
-  frames.before.dots.forEach((dot,i)=>{assert.equal(dot.width,frames.after.dots[i].width);assert.equal(dot.height,frames.after.dots[i].height);});
- }finally{await browser.close();}
+test('contact pending statistics follow board M07 with two skeletons per cell and no real labels', async () => {
+ const mod = await presenter('contact');
+ const html = renderToStaticMarkup(React.createElement(mod.MobileLoading, { backLink: React.createElement('a', {}, 'Back') }));
+ const browser = await chromium.launch();
+ try {
+  const page = await browser.newPage();
+  await page.setContent(html);
+  assert.deepEqual(await page.locator('.mw-nums > div').count(), 3);
+  assert.equal(await page.locator('.mw-nums .mw-bones .bone').count(), 6);
+  assert.equal(await page.locator('.mw-nums .bone.t').count(), 3);
+  assert.equal(await page.locator('.mw-nums').innerText(), '');
+  assert.equal(await page.locator('.mw-nums .mw-pips, .mw-nums b, .mw-nums small').count(), 0);
+  assert.deepEqual(await page.locator('.mw-nums > div:first-child .bone').evaluateAll(nodes => nodes.map(node => node.style.width)), ['60%', '40%']);
+ } finally { await browser.close(); }
 });
 
 

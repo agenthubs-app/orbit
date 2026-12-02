@@ -10,6 +10,8 @@ export interface NsPlanRoute { contactId: string; initial: string; name: string;
 export interface NsPlanTalked { key: string; initial: string; name: string | null; kind: NsText; at: string; seed: string | null }
 
 export interface NsPlanTypeVM {
+  /** Mobile board uses a distinct full sentence from the desktop header. */
+  mobileSubtitle?: NsMsg;
   planId: string;
   itemId: string;
   letter: string;
@@ -48,11 +50,11 @@ export const TX = {
   earned: { ja: "獲得", zh: "已得", en: "Earned" },
   ofPts: { ja: "/ {n} 点", zh: "/ {n} 分", en: "/ {n} pts" },
   people: { ja: "話した人", zh: "聊过的人", en: "People talked to" },
-  ofPeople: { ja: "/ {n} 人", zh: "/ {n} 人", en: "/ {n}" },
+  ofPeople: { ja: "/ {n} 人", zh: "/ {n} 人", en: "/ {n} people" },
   per: { ja: "1人あたり", zh: "每人", en: "Per person" },
   pt: { ja: "点", zh: "分", en: "pts", enShort: "" },
   cands: { ja: "人脈の候補", zh: "人脉中的候选", en: "In your network" },
-  nin: { ja: "人", zh: "人", en: "people", enShort: "" },
+  nin: { ja: "人", zh: "人", en: " people", enShort: " people" },
   events: { ja: "会える活動", zh: "能见到的活动", en: "Events to meet" },
   ken: { ja: "件", zh: "场", en: "" },
   why: { ja: "なぜこの人か", zh: "为什么是 TA", en: "Why this person" },
@@ -83,7 +85,7 @@ export const TX = {
   noTalked: { ja: "まだ記録はありません", zh: "还没有记录", en: "No records yet" },
   judge: { ja: "話せたの判定", zh: "怎样算聊过", en: "What counts" },
   judge1: { ja: "3問のうち 2つ以上を聞けた面談メモがある", zh: "面谈笔记里问到了 3 个问题中的至少 2 个", en: "A meeting note shows you asked at least 2 of the 3 questions" },
-  judge2: { ja: "{n}人目を超えた分は半分ずつ、上限なし", zh: "第 {n} 人以后按一半计分，不设上限", en: "Beyond person {n}, each counts half, no cap" },
+  judge2: { ja: "{n}人目を超えた分は半分ずつ、上限なし", zh: "第 {n} 人以后按一半计分，不设上限", en: "Beyond the {n} person counts half, no cap" },
   judge3: { ja: "名前なしの自己申告は、目標の {n}人まで", zh: "不留名的自报最多计到目标的 {n} 人", en: "Unnamed self-reports count up to the target of {n}" },
   judge4: { ja: "同じ人は同じタイプで 1回だけ数えます", zh: "同一个人在同一类型里只算 1 次", en: "Each person counts once per type" },
   memo: { ja: "面談メモ", zh: "面谈笔记", en: "Meeting notes" },
@@ -143,3 +145,9 @@ export const TX = {
   retry: { ja: "再読み込み", zh: "重新加载", en: "Reload" },
   matches: { ja: "この人ですか？", zh: "是这个人吗？", en: "Is this the person?" },
 } satisfies Record<string, NsText>;
+
+/** Numeric parameter in Japanese/Chinese; grammatical ordinal in English. */
+export function personOrdinal(n: number) {
+  const suffix = { one: "st", two: "nd", few: "rd", other: "th", zero: "th", many: "th" }[new Intl.PluralRules("en", { type: "ordinal" }).select(n)];
+  return { ja: String(n), zh: String(n), en: `${n}${suffix}` };
+}
