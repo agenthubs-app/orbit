@@ -150,7 +150,8 @@ for (const target of TARGETS) {
   });
 
   const listing = target.tools.find((name) => /contact/u.test(name) && /list/u.test(name));
-  if (listing && (!target.entry || TARGETS.length === 1)) {
+  // The entry gets the number check when it is the only target or when a listed flow IS the entry (deduplicated).
+  if (listing && (!target.entry || TARGETS.length === 1 || (listed ?? []).some((flow) => flow.run === runToolsTurn))) {
     test(`${target.name} — numbers: an answer count no function reported is sent back before the reply is accepted`, async () => {
       const stub = scripted([
         [{ args: { count_only: true }, name: listing }],
