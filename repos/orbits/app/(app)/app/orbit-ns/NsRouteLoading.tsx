@@ -12,6 +12,9 @@ import { NsAssessLoading } from "./events/going/NsAssessScreen";
 import { NsEventsLoading } from "./events/NsEventsScreen";
 import { NsLoading as NsEventJourneyLoading } from "./events/prep/state-parts";
 import { NsPrepLoading } from "./events/prep/NsPrepScreen";
+import { NsVenueLoading } from "./events/venue/NsVenueScreen";
+import { NsTaskPlanLoading } from "./tasks/plan/NsPlanScreen";
+import { NsAnalysisLoading } from "./analysis/NsAnalysisScreen";
 import { PPX } from "./events/people/people-copy";
 import { AX } from "./events/after/after-copy";
 import { NsTasksLoading } from "./tasks/NsTasksScreen";
@@ -46,8 +49,10 @@ export function NsRouteLoading({ enabled, fallback }: { enabled: readonly string
   if (key === "eventAssess") return <NsAssessLoading />;
   if (key === "tasks") return <NsTasksLoading />;
   if (key === "taskDetail") return <NsTasksLoading />;
-  if (key === "taskCalendar" || key === "taskMemo" || key === "taskPlan") {
-    const tab = key === "taskCalendar" ? "calendar" : key === "taskMemo" ? "memo" : "plan";
+  if (key === "taskPlan") return <NsTaskPlanLoading />;
+  if (key === "analysis") return <NsAnalysisLoading />;
+  if (key === "taskCalendar" || key === "taskMemo") {
+    const tab = key === "taskCalendar" ? "calendar" : "memo";
     return <NsShell active="task" mainStyle={TASK_RCOL} rootClass="ns-x-task ns-x-mwt2" main={<NsTaskHeadD tab={tab} head={null} openTotal={null} />} mobile={<NsTaskTopM tab={tab} />} mobileTop={false} />;
   }
   if (key === "inbox") return <NsInboxLoading />;
@@ -56,6 +61,7 @@ export function NsRouteLoading({ enabled, fallback }: { enabled: readonly string
   const settingsHeader = NS_SETTINGS_LOADING[key];
   if (settingsHeader) return <NsSettingsPage {...settingsHeader} body={null} mobile={null} />;
   if (key === "eventDetail") return <NsEventDetailScreen vm={null} status="loading" actions={LOADING_ACTIONS} />;
+  if (key === "eventLive") return <NsVenueLoading eventId={decodeURIComponent(pathname.split("/")[3] ?? "")} />;
   if (key === "eventPrep") return <NsPrepLoading eventId={decodeURIComponent(pathname.split("/")[3] ?? "")} />;
   if (key === "eventPeople" || key === "eventAfter") return <NsEventJourneyLoading back={PPX.events} backHref={pathname.replace(/\/(people|after)\/?$/, "")} title={key === "eventPeople" ? PPX.title : AX.title} sub={key === "eventPeople" ? PPX.publicOnly : undefined} />;
   if (key === "hostCenter") return <NsHostCenterLoading />;
