@@ -167,6 +167,10 @@ function NsNetworkView({ vm, pending = false, tab, setTab, query, setQuery, filt
   // bone's middle alignment otherwise changes the line box and hero height.
   const addedLabel = t({ ja: "{n} 今月", zh: "本月 {n} 人", en: "{n} this month" }, { n: "{n}" }).split("{n}");
   const total = <span data-ns-loading-key="network-total" data-ns-loading-type="number" style={{ position: "relative" }}>{pending ? <><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center" }}><NsBone w="100%" h="100%" r={3} /></span></> : vm.total}</span>;
+  // .mw-leg span is a label with a dot pseudo-element. Numeric struts must
+  // not inherit that label layout or introduce extra dots into their width.
+  const legendFont = { font: "inherit", lineHeight: "inherit" };
+  const legendPending = <i style={{ ...legendFont, position: "relative", display: "inline-block" }}><i aria-hidden="true" style={{ ...legendFont, visibility: "hidden" }}>00</i><i style={{ ...legendFont, position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></i></i>;
 
   const desktop = (
     <>
@@ -253,7 +257,7 @@ function NsNetworkView({ vm, pending = false, tab, setTab, query, setQuery, filt
           const sum = Math.max(1, tiers.core + tiers.active + tiers.new + tiers.dormant);
           const rows = [["var(--acc)", { ja: "コア", zh: "核心", en: "Core" }, tiers.core], ["color-mix(in oklab,var(--acc) 62%,var(--card))", { ja: "やりとり", zh: "往来记录", en: "Interactions" }, tiers.active], ["var(--acc-2)", { ja: "新しい", zh: "新认识", en: "New" }, tiers.new], ["var(--ink-4)", { ja: "休眠中", zh: "休眠", en: "Dormant" }, tiers.dormant]] as const;
           return <div style={{ gridColumn: "1/-1", marginTop: 12, paddingTop: 12, borderTop: "1px solid var(--line)" }}><div className="mw-stk">{rows.map(([c, l, n]) => <i key={c} style={{ "--c": c, width: `${pending ? 25 : Math.round(n / sum * 100)}%`, ...(pending ? { background: "transparent" } : {}) } as React.CSSProperties}>{pending ? <NsBone w="100%" h="100%" r={0} /> : null}</i>)}</div>
-            <div className="mw-leg">{rows.map(([c, l, n], k) => <div key={c}><span style={{ "--c": c } as React.CSSProperties}>{t(l)}</span><b data-ns-loading-key={`network-tier:${k}`} data-ns-loading-type="number">{pending ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : n}</b></div>)}</div></div>;
+            <div className="mw-leg">{rows.map(([c, l, n], k) => <div key={c}><span style={{ "--c": c } as React.CSSProperties}>{t(l)}</span><b data-ns-loading-key={`network-tier:${k}`} data-ns-loading-type="number">{pending ? legendPending : n}</b></div>)}</div></div>;
         })() : null}
       </div>}
       <div className="mw-add raised c q4">{([["meishi", { ja: "名刺スキャン", zh: "扫描名片", en: "Scan cards" }, () => router.push(ADD_SCAN_HREF)], ["memo", { ja: "交流を記録", zh: "记录往来", en: "Log interaction" }, openLog], ["qr", { ja: "交換用 QR", zh: "交换用 QR", en: "Swap QR" }, actions.invite], ["stack", { ja: "招待コード", zh: "邀请码", en: "Invite code" }, actions.invite]] as const).map(([k, label, go]) => <div key={k} role={go ? "button" : undefined} tabIndex={go ? 0 : undefined} style={go ? { cursor: "pointer" } : undefined} onClick={go ?? undefined}><span className={`ill s ${k}`}><i /></span><b>{t(label)}</b></div>)}</div>

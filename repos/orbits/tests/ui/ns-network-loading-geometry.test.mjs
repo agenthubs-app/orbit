@@ -54,7 +54,7 @@ test('network count remains a line and monthly chart keeps twelve columns at bot
           const box = (child ?? range).getBoundingClientRect();
           const hero = root.querySelector(width < 1024 ? '.mw-hero' : '.phd');
           const chart = root.querySelector('.mw-bars');
-          return { moreRows: root.querySelectorAll('.mw-sk').length, list: root.querySelector('.card.mw-list')?.getBoundingClientRect().toJSON(), legend: [...root.querySelectorAll('.mw-leg b')].map(el => ({height:el.getBoundingClientRect().height,font:getComputedStyle(el).font})), count: { width: box.width, height: box.height }, hero: { height: hero.getBoundingClientRect().height }, chart: chart ? { x: chart.getBoundingClientRect().x, width: chart.getBoundingClientRect().width } : null, columns: chart ? [...chart.children].map(el => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height })) : null };
+          return { moreRows: root.querySelectorAll('.mw-sk').length, list: root.querySelector('.card.mw-list')?.getBoundingClientRect().toJSON(), legend: [...root.querySelectorAll('.mw-leg b')].map(el => {const style=getComputedStyle(el),canvas=document.createElement('canvas'),context=canvas.getContext('2d');context.font=style.font;const range=document.createRange();range.selectNodeContents(el);const glyph=(el.querySelector('.bone')??range).getBoundingClientRect();return {height:el.getBoundingClientRect().height,font:style.font,glyph:{width:glyph.width,height:glyph.height},twoDigits:context.measureText('00').width};}), count: { width: box.width, height: box.height }, hero: { height: hero.getBoundingClientRect().height }, chart: chart ? { x: chart.getBoundingClientRect().x, width: chart.getBoundingClientRect().width } : null, columns: chart ? [...chart.children].map(el => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height })) : null };
         }, width);
       }
       rows.push({ width, ...frames });
@@ -66,7 +66,7 @@ test('network count remains a line and monthly chart keeps twelve columns at bot
       assert.ok(Math.abs(before.count.height - after.count.height) <= 4, `${width}: number height ${before.count.height} → ${after.count.height}`);
       assert.ok(Math.abs(before.hero.height - after.hero.height) <= 2, `${width}: hero height ${before.hero.height} → ${after.hero.height}`);
       if (width === 390) {
-        before.legend.forEach((slot, i) => assert.ok(Math.abs(slot.height - after.legend[i].height) <= 2, 'tier numbers keep the real text line box'));
+        before.legend.forEach((slot, i) => {assert.ok(Math.abs(slot.height - after.legend[i].height) <= 2, 'tier numbers keep the real text line box');assert.ok(Math.abs(slot.glyph.width-slot.twoDigits)<=1,'tier skeleton width uses the numeric font without label dots');assert.ok(Math.abs(slot.glyph.height-after.legend[i].glyph.height)<=4,'tier digit height');});
         assert.equal(before.moreRows, after.moreRows, 'reserve the two pagination rows while the first page is pending');
         assert.equal(before.columns.length, 12, 'skeleton must have one column per month');
         assert.equal(after.columns.length, 12);

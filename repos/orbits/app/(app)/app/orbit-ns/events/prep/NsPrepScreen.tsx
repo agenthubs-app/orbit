@@ -16,6 +16,7 @@ import { I, useNsText, type NsMsg, type NsTextFn } from "../../ns-ui";
 import { NsToast, go, nsCopy, useEscape, useMobile, type NsLayers } from "../../overlays/ns-overlay";
 import { Back, Ch, EV_ROOT, Kv, NavM, Ph, Rel } from "../detail/ev-parts";
 import { PX } from "./prep-copy";
+import { PPX } from "../people/people-copy";
 import { nsPrepVM, useNsPrepLive } from "./prep-live";
 import type { NsPrepPerson, NsPrepVM } from "./prep-vm";
 import { NsMissing } from "./state-parts";
@@ -117,7 +118,7 @@ function PrepView({ vm, acts, design = false, loading = false, toast = null, onC
 
   const desktop = (
     <>
-      <Back href={back} label={vm.backLabel} />
+      <Back href={back} label={loading ? t(PPX.events) : vm.backLabel} />
       {loading ? <div className="ev2-ph"><div className="t"><h2>{t(PX.title)}</h2><span><NsBone w="16em" h="1em" /></span></div><span className="sp" /></div> : <Ph title={t(PX.title)} sub={t(vm.sub)} acts={map("btnS")} />}
       <div className="grid">
         <div className="col">
@@ -146,7 +147,7 @@ function PrepView({ vm, acts, design = false, loading = false, toast = null, onC
 
   const mobileBody = (
     <>
-      <NavM href={back} label={vm.backLabel} right={vm.mapUrl ? map("btn3 xs") : undefined} />
+      <NavM href={back} label={loading ? t(PPX.events) : vm.backLabel} right={vm.mapUrl ? map("btn3 xs") : undefined} />
       <div className="mw-top"><h2>{t(PX.title)}</h2><span className="sp" /></div><div className="mw-sub">{loading ? <NsBone w="16em" h="1em" /> : t(vm.sub)}</div>
       <div className="card"><div className="mw-band sp2"><div className="say"><span className="mw-k">{t(PX.status)}</span>{say}</div></div></div>
       <SeatM vm={vm} t={t} loading={loading} />
