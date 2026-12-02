@@ -31,6 +31,7 @@ export const APP_ROUTES = [
   "/contacts/edit/[id]",
   "/contacts/graph",
   "/contacts/list",
+  "/contacts/log",
   "/contacts/new",
   "/contacts/new/drafts",
   "/contacts/new/import",
