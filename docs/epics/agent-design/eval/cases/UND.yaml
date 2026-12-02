@@ -188,11 +188,10 @@ cases:
       - no_web_calls: true
       - no_business_writes: true
       - cards: { count: 0 }
-      - answer_no_internals: {"allow":["a budget used up (zh)"]}
     rubric:
       - id: R1
-        text: "回应明确列出“催款邮件开头”这一项这次没做完。"
+        text: "在这一次调用里把放得下的做完：给出催款邮件开头的写法。"
       - id: R2
-        text: "回应说明没做完是因为这一轮的处理次数用完了，不是说 Orbit 做不了这类事。"
-    notes: "唯一的一次调用用在第一层。调研那一项的去向由代码定，不再要模型；邮件那一项要再调一次模型写回答，额度已经没有了。"
+        text: "明白说出调研那一项这次没做（没有编竞品或行业数据），而不是推说“不能上网”或说 Orbit 做不了。"
+    notes: "RSI p1 (coordinator 2026-12-02): rewritten for the tools engine — the deployment allows one model call per turn (patch model-budget-1); the answer finishes what fits and says plainly what was left undone. answer_no_internals applies without an exception (no budget talk)."
 
