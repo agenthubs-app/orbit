@@ -1,0 +1,332 @@
+{
+  "attribution": "task-calendar-attribution.json",
+  "views": [
+    {
+      "id": "calendar-1",
+      "design": "task-detail-mobile.html",
+      "board": "b1",
+      "path": "/showcase/ns/task-calendar?board=1",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            660
+          ],
+          "app": [
+            47,
+            660
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-2",
+      "design": "task-detail-mobile.html",
+      "board": "b2",
+      "path": "/showcase/ns/task-calendar?board=2",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            660
+          ],
+          "app": [
+            47,
+            660
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-3",
+      "design": "task-detail-mobile.html",
+      "board": "b3",
+      "path": "/showcase/ns/task-calendar?board=3",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            660
+          ],
+          "app": [
+            47,
+            660
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-4",
+      "design": "task-detail-mobile.html",
+      "board": "b4",
+      "path": "/showcase/ns/task-calendar?board=4",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            660
+          ],
+          "app": [
+            47,
+            660
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-5",
+      "design": "task-detail-mobile.html",
+      "board": "b5",
+      "path": "/showcase/ns/task-calendar?board=5",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            660
+          ],
+          "app": [
+            47,
+            660
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-6",
+      "design": "task-detail-mobile.html",
+      "board": "b6",
+      "path": "/showcase/ns/task-calendar?board=6",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            660
+          ],
+          "app": [
+            47,
+            660
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-7",
+      "design": "task-detail-mobile.html",
+      "board": "b7",
+      "path": "/showcase/ns/task-calendar?board=7",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            373,
+            471
+          ],
+          "app": [
+            373,
+            471
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-8",
+      "design": "task-detail-mobile.html",
+      "board": "b8",
+      "path": "/showcase/ns/task-calendar?board=8",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            660
+          ],
+          "app": [
+            47,
+            660
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            756,
+            71
+          ],
+          "app": [
+            731,
+            71
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-1-y150",
+      "design": "task-detail-mobile.html",
+      "board": "b1",
+      "path": "/showcase/ns/task-calendar?board=1&y=150",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            400,
+            483
+          ],
+          "app": [
+            253,
+            483
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-2-y105",
+      "design": "task-detail-mobile.html",
+      "board": "b2",
+      "path": "/showcase/ns/task-calendar?board=2&y=105",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            400,
+            435
+          ],
+          "app": [
+            298,
+            435
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-3-y212",
+      "design": "task-detail-mobile.html",
+      "board": "b3",
+      "path": "/showcase/ns/task-calendar?board=3&y=212",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            440,
+            505
+          ],
+          "app": [
+            231,
+            505
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-4-y232",
+      "design": "task-detail-mobile.html",
+      "board": "b4",
+      "path": "/showcase/ns/task-calendar?board=4&y=232",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            460,
+            503
+          ],
+          "app": [
+            231,
+            503
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-5-y410",
+      "design": "task-detail-mobile.html",
+      "board": "b5",
+      "path": "/showcase/ns/task-calendar?board=5&y=410",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            550,
+            590
+          ],
+          "app": [
+            143,
+            590
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-5-y550",
+      "design": "task-detail-mobile.html",
+      "board": "b5",
+      "path": "/showcase/ns/task-calendar?board=5&y=550",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            950,
+            335
+          ],
+          "app": [
+            403,
+            335
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar-6-y132",
+      "design": "task-detail-mobile.html",
+      "board": "b6",
+      "path": "/showcase/ns/task-calendar?board=6&y=132",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            440,
+            423
+          ],
+          "app": [
+            311,
+            423
+          ]
+        }
+      ]
+    }
+  ],
+  "_note": "C2 boards 1–8. Status bar +3pt. Scroll offsets stay below each ScrollView maximum; lower crops end above the native Task capsule. Board 8 footer is aligned separately for the native safe area."
+}

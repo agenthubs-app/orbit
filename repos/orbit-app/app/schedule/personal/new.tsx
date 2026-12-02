@@ -1,3 +1,3 @@
-import { PersonalScheduleScreen } from "../../../src/screens/schedule/PersonalScheduleScreen";
+import { NsPersonalScheduleScreen } from "../../../src/ns/pages/task-calendar/NsPersonalScheduleScreen";
 import { withOrbitPrivateRoute } from "../../../src/components/OrbitRouteAccessBoundary";
-export default withOrbitPrivateRoute(PersonalScheduleScreen);
+export default withOrbitPrivateRoute(NsPersonalScheduleScreen);

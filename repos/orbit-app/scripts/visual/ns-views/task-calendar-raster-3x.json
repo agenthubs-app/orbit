@@ -1,0 +1,786 @@
+{
+  "source": "/tmp/orbit-C2/gate-3",
+  "method": "3× originals; each over-threshold 30pt band, ink row/column projection, search ±36 device pixels. Known real-layout bands are excluded even if a dominant projection happens to align.",
+  "measurements": [
+    {
+      "key": "calendar-1-light-page",
+      "band": 18,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "raw": 0.0452
+    },
+    {
+      "key": "calendar-1-light-page",
+      "band": 21,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0308
+    },
+    {
+      "key": "calendar-1-light-page",
+      "band": 13,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0226
+    },
+    {
+      "key": "calendar-1-light-page",
+      "band": 10,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0222
+    },
+    {
+      "key": "calendar-1-dark-page",
+      "band": 18,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "raw": 0.0438
+    },
+    {
+      "key": "calendar-1-dark-page",
+      "band": 21,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0228
+    },
+    {
+      "key": "calendar-1-dark-page",
+      "band": 13,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0217
+    },
+    {
+      "key": "calendar-1-dark-page",
+      "band": 10,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0211
+    },
+    {
+      "key": "calendar-2-light-page",
+      "band": 21,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "raw": 0.0515
+    },
+    {
+      "key": "calendar-2-light-page",
+      "band": 16,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0201
+    },
+    {
+      "key": "calendar-2-dark-page",
+      "band": 21,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0497
+    },
+    {
+      "key": "calendar-3-light-page",
+      "band": 17,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0201
+    },
+    {
+      "key": "calendar-4-light-page",
+      "band": 15,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0225
+    },
+    {
+      "key": "calendar-4-dark-page",
+      "band": 15,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0222
+    },
+    {
+      "key": "calendar-5-light-page",
+      "band": 6,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0576
+    },
+    {
+      "key": "calendar-5-light-page",
+      "band": 13,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0346
+    },
+    {
+      "key": "calendar-5-light-page",
+      "band": 21,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0338
+    },
+    {
+      "key": "calendar-5-light-page",
+      "band": 12,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0324
+    },
+    {
+      "key": "calendar-5-light-page",
+      "band": 20,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0268
+    },
+    {
+      "key": "calendar-5-light-page",
+      "band": 8,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0245
+    },
+    {
+      "key": "calendar-5-light-page",
+      "band": 9,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0233
+    },
+    {
+      "key": "calendar-5-dark-page",
+      "band": 6,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0573
+    },
+    {
+      "key": "calendar-5-dark-page",
+      "band": 21,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0344
+    },
+    {
+      "key": "calendar-5-dark-page",
+      "band": 13,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0338
+    },
+    {
+      "key": "calendar-5-dark-page",
+      "band": 12,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0322
+    },
+    {
+      "key": "calendar-5-dark-page",
+      "band": 20,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0264
+    },
+    {
+      "key": "calendar-5-dark-page",
+      "band": 8,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0247
+    },
+    {
+      "key": "calendar-5-dark-page",
+      "band": 9,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0231
+    },
+    {
+      "key": "calendar-5-dark-page",
+      "band": 10,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0215
+    },
+    {
+      "key": "calendar-6-light-page",
+      "band": 13,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 1,
+      "raw": 0.0594
+    },
+    {
+      "key": "calendar-6-light-page",
+      "band": 16,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0454
+    },
+    {
+      "key": "calendar-6-light-page",
+      "band": 6,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0402
+    },
+    {
+      "key": "calendar-6-light-page",
+      "band": 20,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.033
+    },
+    {
+      "key": "calendar-6-light-page",
+      "band": 7,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0263
+    },
+    {
+      "key": "calendar-6-light-page",
+      "band": 11,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0226
+    },
+    {
+      "key": "calendar-6-dark-page",
+      "band": 13,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 1,
+      "raw": 0.0571
+    },
+    {
+      "key": "calendar-6-dark-page",
+      "band": 6,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0403
+    },
+    {
+      "key": "calendar-6-dark-page",
+      "band": 16,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0397
+    },
+    {
+      "key": "calendar-6-dark-page",
+      "band": 7,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.03
+    },
+    {
+      "key": "calendar-6-dark-page",
+      "band": 20,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0298
+    },
+    {
+      "key": "calendar-7-light-sheet",
+      "band": 1,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "raw": 0.0632
+    },
+    {
+      "key": "calendar-7-light-sheet",
+      "band": 5,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0322
+    },
+    {
+      "key": "calendar-7-light-sheet",
+      "band": 2,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": -1,
+      "raw": 0.0252
+    },
+    {
+      "key": "calendar-7-light-sheet",
+      "band": 4,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0207
+    },
+    {
+      "key": "calendar-7-dark-sheet",
+      "band": 1,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "raw": 0.0638
+    },
+    {
+      "key": "calendar-7-dark-sheet",
+      "band": 5,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0268
+    },
+    {
+      "key": "calendar-7-dark-sheet",
+      "band": 2,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0264
+    },
+    {
+      "key": "calendar-8-light-page",
+      "band": 3,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0584
+    },
+    {
+      "key": "calendar-8-light-page",
+      "band": 9,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0302
+    },
+    {
+      "key": "calendar-8-light-bar",
+      "band": 1,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0215
+    },
+    {
+      "key": "calendar-8-dark-page",
+      "band": 3,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0736
+    },
+    {
+      "key": "calendar-8-dark-page",
+      "band": 9,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0295
+    },
+    {
+      "key": "calendar-8-dark-page",
+      "band": 6,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.025
+    },
+    {
+      "key": "calendar-1-y150-light-page",
+      "band": 6,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "raw": 0.0452
+    },
+    {
+      "key": "calendar-1-y150-light-page",
+      "band": 11,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0318
+    },
+    {
+      "key": "calendar-1-y150-light-page",
+      "band": 9,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0309
+    },
+    {
+      "key": "calendar-1-y150-light-page",
+      "band": 10,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0249
+    },
+    {
+      "key": "calendar-1-y150-light-page",
+      "band": 1,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0201
+    },
+    {
+      "key": "calendar-1-y150-dark-page",
+      "band": 6,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "raw": 0.0434
+    },
+    {
+      "key": "calendar-1-y150-dark-page",
+      "band": 11,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0311
+    },
+    {
+      "key": "calendar-1-y150-dark-page",
+      "band": 10,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0251
+    },
+    {
+      "key": "calendar-2-y105-light-page",
+      "band": 9,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0515
+    },
+    {
+      "key": "calendar-2-y105-light-page",
+      "band": 12,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0287
+    },
+    {
+      "key": "calendar-2-y105-light-page",
+      "band": 4,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0201
+    },
+    {
+      "key": "calendar-2-y105-dark-page",
+      "band": 9,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0497
+    },
+    {
+      "key": "calendar-3-y212-light-page",
+      "band": 9,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0515
+    },
+    {
+      "key": "calendar-3-y212-light-page",
+      "band": 12,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0341
+    },
+    {
+      "key": "calendar-3-y212-light-page",
+      "band": 11,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0274
+    },
+    {
+      "key": "calendar-3-y212-light-page",
+      "band": 4,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0201
+    },
+    {
+      "key": "calendar-3-y212-dark-page",
+      "band": 9,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0497
+    },
+    {
+      "key": "calendar-3-y212-dark-page",
+      "band": 12,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0338
+    },
+    {
+      "key": "calendar-4-y232-light-page",
+      "band": 16,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 24,
+      "raw": 0.0814
+    },
+    {
+      "key": "calendar-4-y232-light-page",
+      "band": 8,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "raw": 0.0452
+    },
+    {
+      "key": "calendar-4-y232-light-page",
+      "band": 15,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0448
+    },
+    {
+      "key": "calendar-4-y232-light-page",
+      "band": 11,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0318
+    },
+    {
+      "key": "calendar-4-y232-light-page",
+      "band": 10,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0288
+    },
+    {
+      "key": "calendar-4-y232-dark-page",
+      "band": 16,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 24,
+      "raw": 0.0831
+    },
+    {
+      "key": "calendar-4-y232-dark-page",
+      "band": 15,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0456
+    },
+    {
+      "key": "calendar-4-y232-dark-page",
+      "band": 8,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "raw": 0.0434
+    },
+    {
+      "key": "calendar-4-y232-dark-page",
+      "band": 11,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0311
+    },
+    {
+      "key": "calendar-5-y410-light-page",
+      "band": 4,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.047
+    },
+    {
+      "key": "calendar-5-y410-light-page",
+      "band": 8,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0356
+    },
+    {
+      "key": "calendar-5-y410-light-page",
+      "band": 12,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0345
+    },
+    {
+      "key": "calendar-5-y410-light-page",
+      "band": 13,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0292
+    },
+    {
+      "key": "calendar-5-y410-light-page",
+      "band": 16,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0238
+    },
+    {
+      "key": "calendar-5-y410-light-page",
+      "band": 6,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0214
+    },
+    {
+      "key": "calendar-5-y410-dark-page",
+      "band": 4,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0474
+    },
+    {
+      "key": "calendar-5-y410-dark-page",
+      "band": 12,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0354
+    },
+    {
+      "key": "calendar-5-y410-dark-page",
+      "band": 8,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0349
+    },
+    {
+      "key": "calendar-5-y410-dark-page",
+      "band": 13,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0287
+    },
+    {
+      "key": "calendar-5-y410-dark-page",
+      "band": 16,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0241
+    },
+    {
+      "key": "calendar-5-y410-dark-page",
+      "band": 6,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0218
+    },
+    {
+      "key": "calendar-5-y550-light-page",
+      "band": 0,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.035
+    },
+    {
+      "key": "calendar-5-y550-light-page",
+      "band": 7,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0205
+    },
+    {
+      "key": "calendar-5-y550-dark-page",
+      "band": 0,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0345
+    },
+    {
+      "key": "calendar-5-y550-dark-page",
+      "band": 7,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0209
+    },
+    {
+      "key": "calendar-6-y132-light-page",
+      "band": 10,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0362
+    },
+    {
+      "key": "calendar-6-y132-light-page",
+      "band": 3,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0355
+    },
+    {
+      "key": "calendar-6-y132-light-page",
+      "band": 11,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0288
+    },
+    {
+      "key": "calendar-6-y132-light-page",
+      "band": 2,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0252
+    },
+    {
+      "key": "calendar-6-y132-light-page",
+      "band": 7,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0242
+    },
+    {
+      "key": "calendar-6-y132-light-page",
+      "band": 6,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0233
+    },
+    {
+      "key": "calendar-6-y132-dark-page",
+      "band": 10,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0309
+    },
+    {
+      "key": "calendar-6-y132-dark-page",
+      "band": 3,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0305
+    },
+    {
+      "key": "calendar-6-y132-dark-page",
+      "band": 11,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0236
+    },
+    {
+      "key": "calendar-6-y132-dark-page",
+      "band": 7,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "raw": 0.0218
+    },
+    {
+      "key": "calendar-6-y132-dark-page",
+      "band": 2,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0205
+    }
+  ],
+  "known_layout_exclusions": [
+    {
+      "key": "calendar-4-y232-light-page",
+      "band": 16,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 24,
+      "raw": 0.0814
+    },
+    {
+      "key": "calendar-4-y232-light-page",
+      "band": 15,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0448
+    },
+    {
+      "key": "calendar-4-y232-dark-page",
+      "band": 16,
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 24,
+      "raw": 0.0831
+    },
+    {
+      "key": "calendar-4-y232-dark-page",
+      "band": 15,
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "raw": 0.0456
+    }
+  ],
+  "accepted_raster_bands": 103
+}

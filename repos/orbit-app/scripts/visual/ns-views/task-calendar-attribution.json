@@ -1,0 +1,165 @@
+{
+  "calendar-1-light-page": {
+    "10": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "13": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "18": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=-1 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "21": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-1-dark-page": {
+    "10": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "13": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "18": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=-1 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "21": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-2-light-page": {
+    "16": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "21": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=-1 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-2-dark-page": {
+    "21": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-3-light-page": {
+    "17": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-4-light-page": {
+    "15": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-4-dark-page": {
+    "15": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-5-light-page": {
+    "6": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "8": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "9": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "12": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "13": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "20": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "21": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-5-dark-page": {
+    "6": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "8": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "9": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "10": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "12": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "13": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "20": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "21": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-6-light-page": {
+    "6": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "7": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "11": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "13": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=1 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "16": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "20": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-6-dark-page": {
+    "6": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "7": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "13": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=1 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "16": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "20": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-7-light-sheet": {
+    "1": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=-1 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "2": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=-1 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "4": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "5": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-7-dark-sheet": {
+    "1": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=-1 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "2": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "5": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-8-light-page": {
+    "3": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "9": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-8-light-bar": {
+    "1": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-8-dark-page": {
+    "3": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "6": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "9": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-1-y150-light-page": {
+    "1": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "6": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=-1 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "9": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "10": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "11": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-1-y150-dark-page": {
+    "6": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=-1 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "10": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "11": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-2-y105-light-page": {
+    "4": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "9": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "12": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-2-y105-dark-page": {
+    "9": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-3-y212-light-page": {
+    "4": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "9": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "11": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "12": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-3-y212-dark-page": {
+    "9": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "12": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-4-y232-light-page": {
+    "8": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=-1 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "10": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "11": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-4-y232-dark-page": {
+    "8": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=-1 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "11": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-5-y410-light-page": {
+    "4": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "6": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "8": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "12": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "13": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "16": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-5-y410-dark-page": {
+    "4": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "6": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "8": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "12": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "13": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "16": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-5-y550-light-page": {
+    "0": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "7": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-5-y550-dark-page": {
+    "0": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "7": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-6-y132-light-page": {
+    "2": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "3": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "6": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "7": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "10": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "11": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  },
+  "calendar-6-y132-dark-page": {
+    "2": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "3": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "7": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=-1、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "10": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。",
+    "11": "[raster] 字形抗锯齿与原生像素取整；第三轮 3× 原图墨迹投影复量 dx=0、dy=0 设备像素（均 ≤1）。证据 task-calendar-raster-3x.json；本带无数据替换或布局省略。"
+  }
+}
