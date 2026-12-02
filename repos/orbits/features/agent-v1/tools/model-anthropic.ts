@@ -1,0 +1,130 @@
+/**
+ * Eval-only provider for the tool-use engine (model comparison, 2026-12-02): Claude Haiku 5.5 through the official SDK,
+ * chosen with ORBIT_TOOL_MODEL=haiku (model.ts). The default stays DeepSeek; production never sets the variable.
+ *
+ * The engine keeps its OpenAI-style messages; this file converts them per call:
+ *   - system messages → the top-level `system`;
+ *   - an assistant message → its original Anthropic content blocks when the model wrote it (thinking blocks kept
+ *     unchanged, as the API requires), else text + tool_use blocks built from the OpenAI fields;
+ *   - consecutive tool messages (and a user note that follows them) → ONE user message of tool_result blocks;
+ *   - tools → { name, description, input_schema }; tool_choice auto → { type: "auto" }.
+ * Thinking is adaptive (on by default; no budget, no temperature); effort from ORBIT_TOOL_EFFORT (low | medium).
+ * Prompt caching: top-level cache_control (the tools + system prefix is byte-stable within a turn).
+ */
+import Anthropic from "@anthropic-ai/sdk";
+
+import type { ChatMessage, ToolCall, ToolModelResult, ToolSpec } from "./model";
+
+export const HAIKU_MODEL = "claude-haiku-5-5";
+export const HAIKU_MAX_TOKENS = 16_000;
+
+export type HaikuEffort = "low" | "medium";
+
+export function haikuEffort(value = process.env.ORBIT_TOOL_EFFORT): HaikuEffort {
+  return value?.trim() === "low" ? "low" : "medium";
+}
+
+type ToolChoiceInput = "auto" | "none" | "required" | { type: "function"; function: { name: string } } | undefined;
+
+export function toAnthropicToolChoice(choice: ToolChoiceInput): Anthropic.ToolChoice {
+  if (choice === "none") return { type: "none" };
+  if (choice === "required") return { type: "any" };
+  if (choice && typeof choice === "object") return { name: choice.function.name, type: "tool" };
+  return { type: "auto" };
+}
+
+export function toAnthropicTools(tools: readonly ToolSpec[]): Anthropic.Tool[] {
+  return tools.map((tool) => ({ description: tool.function.description, input_schema: { ...(tool.function.parameters as Record<string, unknown>), type: "object" } as Anthropic.Tool.InputSchema, name: tool.function.name }));
+}
+
+function parseArguments(text: string): Record<string, unknown> {
+  try {
+    const value = JSON.parse(text || "{}") as unknown;
+    return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
+  } catch {
+    return {};
+  }
+}
+
+/** OpenAI-style messages → Anthropic `system` + `messages`. */
+export function toAnthropicMessages(messages: readonly ChatMessage[]): { system: string; messages: Anthropic.MessageParam[] } {
+  const system: string[] = [];
+  const out: Anthropic.MessageParam[] = [];
+  const lastUserBlocks = (): Anthropic.ContentBlockParam[] | null => {
+    const last = out[out.length - 1];
+    return last?.role === "user" && Array.isArray(last.content) ? (last.content as Anthropic.ContentBlockParam[]) : null;
+  };
+  for (const message of messages) {
+    if (message.role === "system") {
+      system.push(message.content);
+      continue;
+    }
+    if (message.role === "tool") {
+      const block: Anthropic.ToolResultBlockParam = { content: message.content, tool_use_id: message.tool_call_id, type: "tool_result" };
+      const open = lastUserBlocks();
+      // Tool results of one step go into ONE user message.
+      if (open && open.length && open.every((item) => item.type === "tool_result")) open.push(block);
+      else out.push({ content: [block], role: "user" });
+      continue;
+    }
+    if (message.role === "user") {
+      const open = lastUserBlocks();
+      // A note right after a step's tool results (e.g. the budget line) joins that user message, after the results.
+      if (open && open.length && open[0].type === "tool_result") open.push({ text: message.content, type: "text" });
+      else out.push({ content: message.content, role: "user" });
+      continue;
+    }
+    // assistant
+    if (message.anthropic?.length) {
+      out.push({ content: message.anthropic as Anthropic.ContentBlockParam[], role: "assistant" });
+      continue;
+    }
+    const blocks: Anthropic.ContentBlockParam[] = [];
+    if (message.content) blocks.push({ text: message.content, type: "text" });
+    for (const call of message.tool_calls ?? []) blocks.push({ id: call.id, input: parseArguments(call.function.arguments), name: call.function.name, type: "tool_use" });
+    if (blocks.length) out.push({ content: blocks, role: "assistant" });
+  }
+  // The first message must be the user's (history may start with an assistant line).
+  if (out[0]?.role === "assistant") out.unshift({ content: "(earlier conversation)", role: "user" });
+  return { messages: out, system: system.join("\n\n") };
+}
+
+/** A response's content → the engine's text + tool calls; the raw blocks go back unchanged on the next call. */
+export function fromAnthropicContent(content: readonly Anthropic.ContentBlock[]): { content: string; toolCalls: ToolCall[]; raw: Anthropic.ContentBlockParam[] } {
+  const text: string[] = [];
+  const toolCalls: ToolCall[] = [];
+  for (const block of content) {
+    if (block.type === "text") text.push(block.text);
+    else if (block.type === "tool_use") toolCalls.push({ function: { arguments: JSON.stringify(block.input ?? {}), name: block.name }, id: block.id, type: "function" });
+  }
+  return { content: text.join(""), raw: content as unknown as Anthropic.ContentBlockParam[], toolCalls };
+}
+
+/** Total prompt tokens of a call (uncached + cache read + cache write) and output (thinking included). */
+export function haikuUsage(usage: Anthropic.Usage | null | undefined): { inputTokens: number; outputTokens: number } | null {
+  if (!usage) return null;
+  return { inputTokens: (usage.input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0) + (usage.cache_creation_input_tokens ?? 0), outputTokens: usage.output_tokens ?? 0 };
+}
+
+export async function callHaiku(input: { messages: readonly ChatMessage[]; tools: readonly ToolSpec[]; toolChoice: ToolChoiceInput; fetchImplementation?: typeof fetch; timeoutMs: number; apiKey: string }): Promise<ToolModelResult> {
+  const client = new Anthropic({ apiKey: input.apiKey, fetch: input.fetchImplementation ?? fetch, maxRetries: 0, timeout: input.timeoutMs });
+  const { messages, system } = toAnthropicMessages(input.messages);
+  try {
+    const response = await client.messages.create({
+      cache_control: { type: "ephemeral" },
+      max_tokens: HAIKU_MAX_TOKENS,
+      messages,
+      model: HAIKU_MODEL,
+      output_config: { effort: haikuEffort() },
+      ...(system ? { system } : {}),
+      ...(input.tools.length ? { tool_choice: toAnthropicToolChoice(input.toolChoice), tools: toAnthropicTools(input.tools) } : {}),
+    });
+    const { content, raw, toolCalls } = fromAnthropicContent(response.content);
+    return { anthropic: raw, content, ok: true, toolCalls, usage: haikuUsage(response.usage) };
+  } catch (error) {
+    if (error instanceof Anthropic.APIConnectionTimeoutError) return { message: `no answer within ${input.timeoutMs} ms`, ok: false, reason: "timeout" };
+    if (error instanceof Anthropic.APIConnectionError) return { message: error.message, ok: false, reason: "network" };
+    if (error instanceof Anthropic.APIError) return { message: `status ${error.status}`, ok: false, reason: "http", status: error.status };
+    return { message: error instanceof Error ? error.message : String(error), ok: false, reason: "malformed" };
+  }
+}

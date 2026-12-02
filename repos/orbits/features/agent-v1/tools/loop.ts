@@ -228,7 +228,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       else failure = "empty";
       break;
     }
-    messages.push({ content: result.content || null, role: "assistant", tool_calls: result.toolCalls });
+    messages.push({ content: result.content || null, role: "assistant", tool_calls: result.toolCalls, ...(result.anthropic ? { anthropic: result.anthropic } : {}) });
     for (const call of result.toolCalls) {
       if (built || asked) {
         messages.push({ content: JSON.stringify({ error: "the turn already ended" }), role: "tool", tool_call_id: call.id });

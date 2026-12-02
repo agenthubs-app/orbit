@@ -9,9 +9,15 @@ import { scrubModelInput } from "../domains/contact/field-grants";
 import { mainModelName } from "../models/main";
 import { meteredModelCall } from "../models/usage-meter";
 import { emitTrace, runWithTraceContext } from "../observability/trace";
+import { callHaiku, HAIKU_MODEL } from "./model-anthropic";
 
 export const DEEPSEEK_CHAT_ENDPOINT = "https://api.deepseek.com/chat/completions";
 export const TOOL_MODEL_TIMEOUT_MS = 20_000;
+
+/** Eval-only provider switch (model comparison): ORBIT_TOOL_MODEL=haiku; anything else (or unset) is DeepSeek. */
+export function toolModelProvider(value = process.env.ORBIT_TOOL_MODEL): "deepseek" | "haiku" {
+  return value?.trim() === "haiku" ? "haiku" : "deepseek";
+}
 
 export interface ToolCall {
   id: string;
@@ -21,7 +27,7 @@ export interface ToolCall {
 
 export type ChatMessage =
   | { role: "system" | "user"; content: string }
-  | { role: "assistant"; content: string | null; tool_calls?: ToolCall[] }
+  | { role: "assistant"; content: string | null; tool_calls?: ToolCall[]; /** Haiku only: the model's own content blocks, sent back unchanged. */ anthropic?: unknown[] }
   | { role: "tool"; tool_call_id: string; content: string };
 
 export interface ToolSpec {
@@ -30,7 +36,7 @@ export interface ToolSpec {
 }
 
 export type ToolModelResult =
-  | { ok: true; content: string; toolCalls: ToolCall[]; usage: { inputTokens: number; outputTokens: number } | null }
+  | { ok: true; content: string; toolCalls: ToolCall[]; usage: { inputTokens: number; outputTokens: number } | null; anthropic?: unknown[] }
   | { ok: false; reason: "timeout" | "http" | "network" | "malformed" | "no_key"; message: string; status?: number };
 
 export interface ToolModelCall {
@@ -71,6 +77,7 @@ function parseToolCalls(value: unknown): ToolCall[] {
 }
 
 export async function callToolModel(call: ToolModelCall): Promise<ToolModelResult> {
+  if (toolModelProvider() === "haiku") return callToolModelHaiku(call);
   const apiKey = call.apiKey === undefined ? process.env.DEEPSEEK_API_KEY?.trim() || null : call.apiKey;
   if (!apiKey) return { message: "DEEPSEEK_API_KEY is not set", ok: false, reason: "no_key" };
   const model = mainModelName();
@@ -107,4 +114,14 @@ export async function callToolModel(call: ToolModelCall): Promise<ToolModelResul
       clearTimeout(timer);
     }
   }), (result) => (result.ok ? result.usage : null));
+}
+
+async function callToolModelHaiku(call: ToolModelCall): Promise<ToolModelResult> {
+  const apiKey = call.apiKey === undefined ? process.env.ANTHROPIC_API_KEY?.trim() || null : call.apiKey;
+  if (!apiKey) return { message: "ANTHROPIC_API_KEY is not set", ok: false, reason: "no_key" };
+  const { messages, withheld } = scrubbed(call.messages, call.requestId);
+  if (withheld) emitTrace({ node: "tools", requestId: call.requestId, type: "model.contact_methods_withheld", withheld });
+  const left = call.deadline ? Math.max(1_000, call.deadline - Date.now()) : Number.POSITIVE_INFINITY;
+  const timeoutMs = Math.min(call.timeoutMs ?? TOOL_MODEL_TIMEOUT_MS, left);
+  return meteredModelCall({ model: HAIKU_MODEL, provider: "anthropic" }, () => runWithTraceContext({ node: "tools", requestId: call.requestId }, () => callHaiku({ apiKey, fetchImplementation: call.fetchImplementation, messages, timeoutMs, toolChoice: call.toolChoice, tools: call.tools })), (result) => (result.ok ? result.usage : null));
 }

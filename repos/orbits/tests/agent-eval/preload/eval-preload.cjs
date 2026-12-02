@@ -25,7 +25,8 @@ if (process.env.VERCEL_ENV === "production" || process.env.VERCEL) {
   throw new Error("agent-eval preload must never run on Vercel; refusing to start.");
 }
 
-const MODEL_HOSTS = { "api.deepseek.com": "deepseek", "generativelanguage.googleapis.com": "gemini" };
+// Model comparison (eval/model-haiku): api.anthropic.com is the tool engine's model when ORBIT_TOOL_MODEL=haiku.
+const MODEL_HOSTS = { "api.deepseek.com": "deepseek", "generativelanguage.googleapis.com": "gemini", "api.anthropic.com": "anthropic" };
 const LOOPBACK = new Set(["127.0.0.1", "localhost", "::1", "[::1]", "::ffff:127.0.0.1"]);
 const SECRET_ENV_KEYS = ["DEEPSEEK_API_KEY", "ORBIT_GEMINI_DECISION_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "AUTH_SECRET", "ORBIT_SYNC_CURSOR_SECRET", "ORBIT_PUSH_TOKEN_KEY"];
 const SECRET_HEADER = /^(authorization|cookie|set-cookie|x-api-key|x-goog-api-key|proxy-authorization)$/iu;
@@ -580,7 +581,7 @@ async function outboundFetch(input, init, url) {
         return new Response(JSON.stringify({ error: { message: "model call limit reached" } }), { status: 503, headers: { "content-type": "application/json" } });
       }
       if (used === callLimit) {
-        requestBody.tools = requestBody.tools.filter((tool) => tool?.function?.name === "reply");
+        requestBody.tools = requestBody.tools.filter((tool) => (tool?.function?.name ?? tool?.name) === "reply");
         init.body = JSON.stringify(requestBody);
         emit({ type: "budget", note: "model_calls_limit reached: this call offers only reply", limit: callLimit, used });
       }
@@ -819,6 +820,8 @@ function environmentSummary() {
       geminiDecisionKeySet: Boolean(process.env.ORBIT_GEMINI_DECISION_API_KEY),
       geminiKeySet: Boolean(process.env.GEMINI_API_KEY),
       openaiKeySet: Boolean(process.env.OPENAI_API_KEY),
+      anthropicKeySet: Boolean(process.env.ANTHROPIC_API_KEY),
+      toolModel: process.env.ORBIT_TOOL_MODEL ?? null,
     },
     traceDir: traceDir || null,
     timezone: process.env.TZ ?? null,

@@ -5,8 +5,8 @@
 import type { TraceEvent } from "./trace-log";
 
 export const PRICE_TABLE = {
-  version: "2026-11-17.1",
-  retrievedAt: "2026-11-17",
+  version: "2026-12-02.1",
+  retrievedAt: "2026-12-02",
   source: "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
   currency: "CNY",
   notes:
@@ -22,6 +22,12 @@ export const PRICE_TABLE = {
    * Not checked against a billing page (none is reachable from the eval); `verified` stays false.
    */
   gemini: { "gemini-decision-1": { input: 0.72 as number | null, usdPerMillion: 0.1, cnyPerUsd: 7.2, verified: false } },
+  /**
+   * Model comparison (2026-12-02, coordinator's figures): Claude Haiku 5.5, USD per million tokens — input 0.10, cache
+   * read 0.01, 5-minute cache write 0.125, output 0.50 (thinking billed as output); prompts over 100K tokens 0.50 / 2.50.
+   * Converted at 7.2 CNY/USD like Gemini.
+   */
+  anthropic: { "claude-haiku-5-5": { input: 0.1, cacheRead: 0.01, cacheWrite5m: 0.125, output: 0.5, longInput: 0.5, longOutput: 2.5, longAbove: 100_000, cnyPerUsd: 7.2 } },
   /** DeepSeek Search/Fetch: only 200 responses with results are billed; price to be filled by AG09. */
   web: { search: null as number | null, fetch: null as number | null },
 } as const;
@@ -51,6 +57,27 @@ export function deepseekCost(model: string, usage: DeepSeekUsage, atIso: string)
   const miss = usage.prompt_cache_miss_tokens ?? Math.max(0, (usage.prompt_tokens ?? 0) - hit);
   const out = usage.completion_tokens ?? 0;
   return (hit * price.cacheHit + miss * price.cacheMiss + out * price.output) / 1_000_000;
+}
+
+export interface AnthropicUsage {
+  input_tokens?: number;
+  output_tokens?: number;
+  cache_read_input_tokens?: number | null;
+  cache_creation_input_tokens?: number | null;
+}
+
+/** USD of one Claude call (null when the model has no price). */
+export function anthropicCostUsd(model: string, usage: AnthropicUsage): number | null {
+  const table = PRICE_TABLE.anthropic[model as keyof typeof PRICE_TABLE.anthropic];
+  if (!table) return null;
+  const read = usage.cache_read_input_tokens ?? 0;
+  const write = usage.cache_creation_input_tokens ?? 0;
+  const input = usage.input_tokens ?? 0;
+  const long = input + read + write > table.longAbove;
+  const inputPrice = long ? table.longInput : table.input;
+  const outputPrice = long ? table.longOutput : table.output;
+  const scale = inputPrice / table.input;
+  return (input * inputPrice + read * table.cacheRead * scale + write * table.cacheWrite5m * scale + (usage.output_tokens ?? 0) * outputPrice) / 1_000_000;
 }
 
 export interface CallTally {
@@ -97,6 +124,23 @@ export function tallyCosts(eventsByCase: Record<string, readonly TraceEvent[]>):
       if (event.type === "web.search") calls.search[source] += 1;
       if (event.type === "web.fetch") calls.fetch[source] += 1;
       if (event.type === "model.response" && event.source === "real" && event.usage) {
+        if (event.provider === "anthropic") {
+          const a = event.usage as AnthropicUsage;
+          usage.model.calls += 1;
+          usage.model.promptTokens += (a.input_tokens ?? 0) + (a.cache_read_input_tokens ?? 0) + (a.cache_creation_input_tokens ?? 0);
+          usage.model.completionTokens += a.output_tokens ?? 0;
+          usage.model.cacheHitTokens += a.cache_read_input_tokens ?? 0;
+          usage.model.cacheMissTokens += (a.input_tokens ?? 0) + (a.cache_creation_input_tokens ?? 0);
+          usage.model.raw.push({ caseId, seq: event.seq, usage: a, model: event.model });
+          const usd = anthropicCostUsd(String(event.model ?? ""), a);
+          if (usd === null) unpriced.push(String(event.model));
+          else {
+            const cny = usd * PRICE_TABLE.anthropic["claude-haiku-5-5"].cnyPerUsd;
+            modelCost += cny;
+            mine.costCny += cny;
+          }
+          continue;
+        }
         const u = event.usage as DeepSeekUsage;
         usage.model.calls += 1;
         usage.model.promptTokens += u.prompt_tokens ?? 0;

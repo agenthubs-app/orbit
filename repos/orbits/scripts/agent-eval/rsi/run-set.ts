@@ -98,7 +98,7 @@ export function traceFigures(runDir: string, caseId: string): { tokens: number; 
   const latenciesMs: number[] = [];
   for (const line of fs.readFileSync(file, "utf8").split("\n")) {
     if (!line.includes('"type":"model.response"') && !line.includes('"type":"entry.finished"')) continue;
-    let event: { type?: string; requestId?: string; usage?: { total_tokens?: number; prompt_tokens?: number; completion_tokens?: number }; durationMs?: number };
+    let event: { type?: string; requestId?: string; usage?: { total_tokens?: number; prompt_tokens?: number; completion_tokens?: number; input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null }; durationMs?: number };
     try {
       event = JSON.parse(line);
     } catch {
@@ -106,7 +106,9 @@ export function traceFigures(runDir: string, caseId: string): { tokens: number; 
     }
     if (event.type === "model.response" && event.requestId && event.usage) {
       responses += 1;
-      tokens += event.usage.total_tokens ?? (event.usage.prompt_tokens ?? 0) + (event.usage.completion_tokens ?? 0);
+      const u = event.usage;
+      // DeepSeek: total_tokens (or prompt + completion); Anthropic: uncached + cache read + cache write + output.
+      tokens += u.total_tokens ?? (u.input_tokens !== undefined ? (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) + (u.output_tokens ?? 0) : (u.prompt_tokens ?? 0) + (u.completion_tokens ?? 0));
     } else if (event.type === "entry.finished" && typeof event.durationMs === "number") latenciesMs.push(event.durationMs);
   }
   return { latenciesMs, responses, tokens };
