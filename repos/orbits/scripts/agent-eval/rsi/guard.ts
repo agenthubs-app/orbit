@@ -130,7 +130,18 @@ export function guard(worktree: string, parent: string): string[] {
   const { ids, literals } = worldLiterals();
   const sentences = caseTexts();
   const caseIds = new Set(Object.keys(readPoolIndex()));
-  for (const line of added) {
+  const devIds = new Set((() => { try { return readSplit().dev; } catch { return [] as string[]; } })());
+  // Rule change r01 (coordinator 2026-12-02): engine code (features/) is scanned strictly; new tests under tests/agent-v1/
+  // are flagged only for held-out / sealed wording and ids — dev wording and the unit-test kit's names (which mirror the
+  // eval world) are allowed there.
+  const diffOf = (paths: string[]) => git(worktree, ["diff", "-U0", `${parent}..HEAD`, "--", ...paths]).split("\n").filter((line) => line.startsWith("+") && !line.startsWith("+++"));
+  for (const line of diffOf(["repos/orbits/tests/agent-v1/"])) {
+    const text = line.slice(1);
+    for (const id of new Set(text.match(/\bAE-[A-Z]+-\d{3}\b/gu) ?? [])) if (caseIds.has(id) && !devIds.has(id)) problems.push("a new test holds a non-dev case id");
+    const flat = text.replace(/\s+/gu, "");
+    for (const sentence of sentences) if (!sentence.visible && flat.includes(sentence.text)) problems.push("a new test holds a whole case sentence (hidden)");
+  }
+  for (const line of diffOf([AREA])) {
     const text = line.slice(1);
     for (const [literal, what] of literals) if (text.includes(literal)) problems.push(`added line holds a ${what} "${literal}": ${text.trim().slice(0, 100)}`);
     for (const token of new Set(text.match(/\b[A-Z]{1,3}\d{2,5}\b/gu) ?? [])) if (ids.has(token)) problems.push(`added line holds the fixture id ${token}`);

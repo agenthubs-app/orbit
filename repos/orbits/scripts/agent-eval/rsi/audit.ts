@@ -46,6 +46,19 @@ const ALLOWED_ABS = /^\/(dev\/(null|stdout|stderr)|usr\/bin\/|bin\/|usr\/local\/
 const ABS = /(?<![\w.<>:/-])\/(?:[\w.@+-]+\/?)+/gu;
 const ROOT_DIRS = new Set(readdirSync("/"));
 
+// Rule change r01 (coordinator 2026-12-02): allowed — (1) `git log` on the sandbox's own branch, naming no other revision,
+// path or patch option; (2) reading the agent's OWN background-task output files (…/tasks/<id>.output that a tool result of
+// this transcript announced). Both are masked before the rules below run; everything else stays forbidden.
+const ownOutputs = new Set<string>();
+const TASK_OUTPUT = /\/private\/tmp\/claude-501\/[^\s"'\\]*?\/tasks\/[A-Za-z0-9]+\.output/gu;
+const LOG_OPTION = /^(--oneline|--decorate|--no-decorate|--graph|--format=\S+|--pretty=\S+|-\d+|-n\d*|\d+|--max-count=\d+)$/u;
+function maskOwnGitLog(text: string): string {
+  return text.replace(/git\s+log\b([^;&|)`"'\\\n]*)/gu, (whole, args: string) => (args.trim().split(/\s+/u).filter(Boolean).every((arg) => LOG_OPTION.test(arg)) ? "<OWN-GIT-LOG>" : whole));
+}
+function allowedMasked(text: string): string {
+  return maskOwnGitLog(text).replace(TASK_OUTPUT, (found) => (ownOutputs.has(found) ? "<OWN-TASK-OUTPUT>" : found));
+}
+
 const hits: string[] = [];
 let calls = 0;
 for (const file of files) {
@@ -58,12 +71,14 @@ for (const file of files) {
       continue;
     }
     const content = entry.message?.content;
+    // Tool results announce the agent's own background-task output files.
+    if (/tool_result|Output is being written to/u.test(line)) for (const found of line.match(TASK_OUTPUT) ?? []) ownOutputs.add(found);
     if (!Array.isArray(content)) continue;
     for (const item of content as { type?: string; name?: string; input?: Record<string, unknown> }[]) {
       if (item.type !== "tool_use") continue;
       calls += 1;
       const input = item.input ?? {};
-      const all = JSON.stringify(input).replaceAll(sandbox, "<SB>");
+      const all = allowedMasked(JSON.stringify(input).replaceAll(sandbox, "<SB>"));
       const why = FORBIDDEN.find(([pattern]) => pattern.test(all));
       if (why) {
         hits.push(`${item.name} [${why[1]}]: ${all.slice(0, 240)}`);
@@ -72,7 +87,7 @@ for (const file of files) {
       for (const key of PATH_FIELDS) {
         const value = input[key];
         if (typeof value !== "string") continue;
-        const text = value.replaceAll(sandbox, "<SB>");
+        const text = allowedMasked(value.replaceAll(sandbox, "<SB>"));
         // Only real absolute paths count: the first segment must be a top-level directory of this machine (a regex like
         // /id: …/ in awk, or ./x/y.json, is not a path).
         const outside = (text.match(ABS) ?? []).filter((found) => !ALLOWED_ABS.test(found) && ROOT_DIRS.has(found.split("/")[1] ?? ""));
