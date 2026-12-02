@@ -130,7 +130,7 @@ test.before(async () => {
         import { NsInboxScreen as RelationshipInboxScreen } from "./src/ns/pages/inbox/NsInboxScreen";
         import { NotificationDetailScreen } from "./src/screens/inbox/NotificationDetailScreen";
         import { AiScreen } from "./src/screens/ai/AiScreen";
-        import { AiConversationScreen } from "./src/screens/ai/AiConversationScreen";
+        import { NsIOrbitConversationScreen as AiConversationScreen } from "./src/ns/pages/iorbit/NsIOrbitConversationScreen";
         import { OrbitLocaleContext } from "./src/i18n/OrbitLocaleContext";
         import { createTranslator } from "./src/i18n/messages";
         const language = "zh";

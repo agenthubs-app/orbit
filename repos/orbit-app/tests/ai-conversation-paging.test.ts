@@ -5,6 +5,8 @@ import test from "node:test";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright";
 
+import { nativeUiStubs } from "./helpers/native-ui-stubs";
+
 import { entityArtifactToDisplay } from "../src/api/schema/ai-artifacts";
 
 const require = createRequire(import.meta.url);
@@ -36,6 +38,8 @@ const cards = Object.fromEntries(CARD_TURNS.map((turn) => [turn, cardFor(turn)])
 
 const fixture = `
 // Sprint 0118: this harness exercises the network path; the device mirror is not available here.
+export const useNsSelfAvatar = () => null;
+export const useRelationshipInboxBadgeCount = () => 0;
 export const useLocalInbox = () => ({ available: false, rows: [], freshness: { readable: false, loading: false, failure: null, refreshing: false, offline: false, lastSyncedAt: null, syncLabelKey: "sync.syncing" }, refresh: async () => null });
 export const useLocalAiSessions = () => ({ available: false, rows: [], freshness: { readable: false, loading: false, failure: null, refreshing: false, offline: false, lastSyncedAt: null, syncLabelKey: "sync.syncing" }, refresh: async () => null });
 export const useLocalAiConversation = () => ({ available: false, messages: [], cards: null, saveCards() {}, freshness: { readable: false, loading: false, failure: null, refreshing: false, offline: false, lastSyncedAt: null, syncLabelKey: "sync.syncing" }, refresh: async () => null });
@@ -79,6 +83,7 @@ export const useOrbitAuthSession = () => ({ ready: true, signedIn: true, cookieH
 export const useOrbitApiBaseUrl = () => ({ ready: true, baseUrl: "https://orbit.example" });
 export const readSnapshot = async () => null;
 export const writeSnapshot = async () => {};
+export const useFocusEffect = () => {};
 export const useRouter = () => ({ back() {}, push() {}, replace() {}, canGoBack: () => false });
 export const useLocalSearchParams = () => ({ id: SESSION, source: "session" });
 export const usePathname = () => "/ai/session:paging-150";
@@ -90,13 +95,13 @@ export const useSafeAreaInsets = () => ({ top: 0, bottom: 0, left: 0, right: 0 }
 
 test.before(async () => {
   const result = await build({
-    stdin: { contents: 'import React from "react"; import { createRoot } from "react-dom/client"; import { AiConversationScreen } from "./src/screens/ai/AiConversationScreen"; createRoot(document.getElementById("root")).render(<div style={{ height: 844, display: "flex" }}><AiConversationScreen /></div>);', loader: "tsx", resolveDir: process.cwd() },
+    stdin: { contents: 'import React from "react"; import { createRoot } from "react-dom/client"; import { NsIOrbitConversationScreen as AiConversationScreen } from "./src/ns/pages/iorbit/NsIOrbitConversationScreen"; createRoot(document.getElementById("root")).render(<div style={{ height: 844, display: "flex" }}><AiConversationScreen /></div>);', loader: "tsx", resolveDir: process.cwd() },
     bundle: true, write: false, format: "iife", jsx: "automatic", resolveExtensions: [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".jsx", ".js", ".json"],
-    loader: { ".png": "dataurl", ".jpg": "dataurl" },
+    loader: { ".png": "dataurl", ".jpg": "dataurl", ".ttf": "dataurl" },
     define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', "process.env": "{}", __DEV__: "false" },
-    plugins: [{ name: "conversation-boundaries", setup(plugin) {
+    plugins: [nativeUiStubs, { name: "conversation-boundaries", setup(plugin) {
       plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: require.resolve("react-native-web") }));
-      plugin.onResolve({ filter: /^(expo-router|expo-crypto|@expo\/vector-icons|react-native-safe-area-context)$|\/(AuthSessionProvider|ApiBaseUrlProvider|snapshot-store|useLocalAiSessions|notes-source)$/ }, () => ({ path: "fixture", namespace: "conversation" }));
+      plugin.onResolve({ filter: /^(expo-router|expo-crypto|@expo\/vector-icons|react-native-safe-area-context)$|\/(AuthSessionProvider|ApiBaseUrlProvider|snapshot-store|useLocalAiSessions|notes-source|self-avatar|useRelationshipInboxBadgeCount)$/ }, () => ({ path: "fixture", namespace: "conversation" }));
       plugin.onLoad({ filter: /.*/, namespace: "conversation" }, () => ({ contents: fixture, loader: "jsx", resolveDir: process.cwd() }));
     } }],
   });

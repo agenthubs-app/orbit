@@ -5,7 +5,7 @@ import test from "node:test";
 
 const repoRoot = new URL("..", import.meta.url).pathname;
 const screenSource = readFileSync(
-  join(repoRoot, "src", "screens", "ai", "AiConversationScreen.tsx"),
+  join(repoRoot, "src", "ns", "pages", "iorbit", "NsIOrbitConversationScreen.tsx"),
   "utf8"
 );
 
