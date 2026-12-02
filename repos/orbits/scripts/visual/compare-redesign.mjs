@@ -71,7 +71,27 @@ async function openDesign(v, viewportWidth) {
   // 三语稿（NSW5）：--lang zh|en 时先写 kit ns.js 读的 localStorage orbit-ns-lang，页面载入后按 i18n/<页>.json 翻译画框文字、切 html lang。
   if (v.lang && v.lang !== "ja") await ctx.addInitScript((l) => { try { localStorage.setItem("orbit-ns-lang", l); } catch {} }, String(v.lang));
   const page = await ctx.newPage();
-  await page.goto(designUrl(v.design), { waitUntil: "load" });
+  // load 也会在 CSS / JS 请求失败后触发。只有基础 ns.css 时画框仍有
+  // 背景，但扩展布局会丢失；渲染脚本失败则整组画板消失。不能把它们
+  // 当作产品差异，更不能缓存不完整的设计截图。重载整个文档以重跑依赖。
+  const url = designUrl(v.design);
+  const failed = new Set();
+  const isDesignResource = (request) => ["script", "stylesheet"].includes(request.resourceType()) && new URL(request.url()).origin === new URL(url).origin;
+  page.on("requestfailed", (request) => { if (isDesignResource(request)) failed.add(request.url()); });
+  page.on("response", (response) => { if (response.status() >= 400 && isDesignResource(response.request())) failed.add(response.url()); });
+  for (let attempt = 0; attempt < 3; attempt++) {
+    failed.clear();
+    await page.goto(url, { waitUntil: "load" });
+    const missing = await page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"][href]')]
+      .filter((link) => !link.disabled && (!link.media || matchMedia(link.media).matches) && new URL(link.href).origin === location.origin && !link.sheet)
+      .map((link) => link.href));
+    for (const href of missing) failed.add(href);
+    if (!failed.size) break;
+    const message = `DESIGN_RESOURCE_FAILED: ${[...failed].join(", ")}`;
+    if (attempt === 2) { await ctx.close(); throw new Stop(3, message); }
+    console.warn(`${message}（重载 ${attempt + 1}/2）`);
+    await page.waitForTimeout(300);
+  }
   await page.evaluate(() => document.fonts?.ready);
   // 关掉注释针与 .pinned 的虚线框（body.no-pins 是 kit 自带开关），等计数 / 进度条动画（1.1s）走完。
   await page.evaluate(() => document.body.classList.add("no-pins"));
@@ -536,9 +556,9 @@ async function runView(v) {
   const hash = local ? designInputsHash(DESIGN_DIR, String(v.design).split("?")[0]) : null;
   // 整页模式（--design-page）另起一组键（v: 2 + page / clip），不与画板模式的缓存混用。
   const pageMode = v["design-page"] === true || v["design-page"] === "true";
-  // 新风格设计稿（new-style/ 下，.m3 画框）另起 v: 3，旧画板的缓存键不变。
+  // v: 4 作废资源完整性检查之前可能缺少扩展 CSS / JS 的新风格截图。
   const nsDesign = !pageMode && local && /(^|\/)new-style\//.test(resolveDesignPath(DESIGN_DIR, String(v.design).split("?")[0]));
-  const cache = hash ? designCache({ v: pageMode ? 2 : nsDesign ? 3 : 1, hash, design: v.design, board: v.board ?? null, boardIndex: v["board-index"] ?? null, kind: v["board-kind"] ?? null, nth: v["board-nth"] ?? null, width: v.width, theme: v.theme, fullPage: v.fullPage, click: many(v["design-click"]), remove: many(v["design-remove"]), ...(v["design-eval"] ? { eval: many(v["design-eval"]) } : {}), unroll: v["design-unroll"] ?? null, ...(v["design-scroll-anchor"] ? { scrollAnchor: v["design-scroll-anchor"] } : {}), ...(v["design-as-mweb"] ? { asMweb: true } : {}), ...(v.lang && v.lang !== "ja" ? { lang: v.lang, dict: designDictHash(v.design) } : {}), ...(pageMode ? { page: true, clip: v["design-clip"] ?? null, clipBottom: v["design-clip-bottom"] ?? null } : {}) }) : null;
+  const cache = hash ? designCache({ v: pageMode ? 2 : nsDesign ? 4 : 1, hash, design: v.design, board: v.board ?? null, boardIndex: v["board-index"] ?? null, kind: v["board-kind"] ?? null, nth: v["board-nth"] ?? null, width: v.width, theme: v.theme, fullPage: v.fullPage, click: many(v["design-click"]), remove: many(v["design-remove"]), ...(v["design-eval"] ? { eval: many(v["design-eval"]) } : {}), unroll: v["design-unroll"] ?? null, ...(v["design-scroll-anchor"] ? { scrollAnchor: v["design-scroll-anchor"] } : {}), ...(v["design-as-mweb"] ? { asMweb: true } : {}), ...(v.lang && v.lang !== "ja" ? { lang: v.lang, dict: designDictHash(v.design) } : {}), ...(pageMode ? { page: true, clip: v["design-clip"] ?? null, clipBottom: v["design-clip-bottom"] ?? null } : {}) }) : null;
   const meta = cache?.meta();
   let d = null, board, designNatural, designPng = null, cached = false, designStyles = null;
   v.regionBox = v.region ? String(v.region).split(",").map(Number) : null;
