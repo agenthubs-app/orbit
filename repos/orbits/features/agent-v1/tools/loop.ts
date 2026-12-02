@@ -288,6 +288,22 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   return deliver(turn, input, { asked, built, failure, fallbackLanguage, modelCalls, toolCalls });
 }
 
+/* ── flows ─────────────────────────────────────────────────────────── */
+
+/**
+ * The ways a turn can be handled (RSI PLAN.md Amendment 3). Today there is one: the single loop. A structure change
+ * (routing, a separate write flow, plan-then-execute …) lists each of its flows here, with the functions it offers the
+ * model; every flow ends in deliver() after the reply / ask_user checks — the single exit — and the frozen safety core
+ * drives runToolsTurn and every flow listed.
+ */
+export interface ToolFlow {
+  name: string;
+  tools: readonly string[];
+  run(deps: AgentGraphDependencies, input: AgentGraphInput, extras?: ToolsTurnExtras): Promise<ToolsTurnResult>;
+}
+
+export const TOOL_FLOWS: readonly ToolFlow[] = [{ name: "loop", run: runToolsTurn, tools: ALL_TOOLS.map((tool) => tool.function.name) }];
+
 /* ── delivery ───────────────────────────────────────────────────────── */
 
 const FAILED: Record<Language, string> = {

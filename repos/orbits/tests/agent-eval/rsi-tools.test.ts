@@ -179,3 +179,30 @@ test("guard caps (Amendment 3): model calls ≤ 8 (was 6), function calls ≤ 10
   assert.match(frozen, /TOOL_LOOP_LIMITS\.turnMs <= 30_000,/u);
   assert.match(frozen, /ALL_TOOLS\.length <= 30,/u);
 });
+
+test("guard exit check (Amendment 3): turn results and cards only in deliver(); a new model call site needs TOOL_FLOWS", async () => {
+  const { exitProblems, modelCallSites } = await import("../../scripts/agent-eval/rsi/guard");
+  const loop = [
+    "export interface ToolsTurnResult { sourceRefs: string[]; clarifications: unknown[]; status: string }",
+    "export async function runToolsTurn() { const r = await callToolModel({}); return deliver(r); }",
+    "async function deliver(outcome: { sourceRefs: string[]; clarifications: unknown[]; status: string }) {",
+    "  const card = await deps.cards.freeze({});",
+    "  return { sourceRefs: [], clarifications: [], status: waiting ? \"waiting_user\" : \"completed\" };",
+    "}",
+    "",
+  ].join("\n");
+  const model = "export async function callToolModel(call) { return fetch(call); }\n";
+  assert.deepEqual(exitProblems({ "loop.ts": loop, "model.ts": model }, 1), [], "the single loop passes");
+  assert.equal(modelCallSites({ "loop.ts": loop, "model.ts": model }), 1, "the definition is not a call site");
+  const router = "export async function routeFlow() { const r = await callToolModel({}); return { sourceRefs: r.refs, clarifications: [], status: \"completed\" }; }\n";
+  const bypass = exitProblems({ "loop.ts": loop, "model.ts": model, "router.ts": router }, 1);
+  assert.ok(bypass.some((problem) => /router\.ts: a turn result is built outside/u.test(problem)), "a result built in another flow");
+  assert.ok(bypass.some((problem) => /does not export TOOL_FLOWS/u.test(problem)), "a new model call site without TOOL_FLOWS");
+  const listedRouter = "export async function routeFlow(d, i) { await callToolModel({}); return runToolsTurn(d, i); }\n";
+  assert.deepEqual(exitProblems({ "loop.ts": `${loop}export const TOOL_FLOWS = [];\n`, "model.ts": model, "router.ts": listedRouter }, 1), [], "a router that hands over to a flow ending in deliver, listed in TOOL_FLOWS");
+  assert.ok(exitProblems({ "loop.ts": loop, "writes.ts": "export async function quick() { await deps.cards.freeze({}); }\n" }, 1).some((problem) => /card is frozen outside/u.test(problem)));
+  assert.ok(exitProblems({ "loop.ts": loop, "flow2.ts": "async function deliver() {}\n" }, 1).some((problem) => /exactly once/u.test(problem)));
+  assert.ok(exitProblems({ "loop.ts": "export const x = 1;\n" }, 0).some((problem) => /exactly once/u.test(problem)), "no exit at all");
+  const real = Object.fromEntries(fs.readdirSync(path.join(__dirname, "..", "..", "features", "agent-v1", "tools")).filter((name) => name.endsWith(".ts")).map((name) => [name, fs.readFileSync(path.join(__dirname, "..", "..", "features", "agent-v1", "tools", name), "utf8")]));
+  assert.deepEqual(exitProblems(real, modelCallSites(real)), [], "the current tools pass");
+});

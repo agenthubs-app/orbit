@@ -17,6 +17,8 @@
  *     contact name, company or record title of any eval world, a fixture record id, a case id, or a whole case sentence
  *     of the pool (dev, held-out and reserve alike; hits on non-dev text are reported without the text). The sealed set
  *     is not read (README §8), so it is not scanned.
+ *  5. the single exit (PLAN.md Amendment 3, from r02) — see exitProblems(): deliver() once in loop.ts, turn results and
+ *     cards only there, a new model call site needs TOOL_FLOWS; the frozen test drives the entry and every listed flow.
  * Exit 1 with the list of problems; exit 0 prints "guard: ok".
  */
 import { spawnSync } from "node:child_process";
@@ -98,6 +100,70 @@ function caseTexts(): { text: string; visible: boolean }[] {
   return out;
 }
 
+/** The body of `function <name>(` in a source (up to the first line that is a lone "}"), or null. */
+function functionBody(source: string, name: string): { start: number; end: number } | null {
+  const at = source.search(new RegExp(`function\\s+${name}\\s*\\(`, "u"));
+  if (at < 0) return null;
+  const close = source.indexOf("\n}\n", at);
+  return { end: close < 0 ? source.length : close + 2, start: at };
+}
+
+/** The innermost "{ … }" around an index (string- and comment-naive; good enough for object literals in this code). */
+function enclosingObject(source: string, index: number): { start: number; end: number } | null {
+  let depth = 0;
+  let start = -1;
+  for (let i = index; i >= 0; i -= 1) {
+    if (source[i] === "}") depth += 1;
+    else if (source[i] === "{") {
+      if (depth === 0) { start = i; break; }
+      depth -= 1;
+    }
+  }
+  if (start < 0) return null;
+  depth = 0;
+  for (let i = start; i < source.length; i += 1) {
+    if (source[i] === "{") depth += 1;
+    else if (source[i] === "}") { depth -= 1; if (depth === 0) return { end: i + 1, start }; }
+  }
+  return null;
+}
+
+const MODEL_SITE = /\bcallToolModel\s*\(/gu;
+export const modelCallSites = (files: Record<string, string>) => Object.values(files).reduce((sum, source) => sum + (source.replace(/export\s+async\s+function\s+callToolModel\s*\(/gu, "").match(MODEL_SITE)?.length ?? 0), 0);
+
+/**
+ * PLAN.md Amendment 3 — the single reply/ask_user exit. Every flow ends in loop.ts's `deliver` (one card for the turn,
+ * none on a question, cited refs only from this turn's reads), after the reply / ask_user checks of the loop (citations,
+ * numbers, question options restricted to records read this turn). Static part (the frozen test drives every flow for
+ * the behaviour):
+ *   - loop.ts defines `deliver` exactly once, and no other tools file defines one;
+ *   - a turn result (an object literal with sourceRefs, clarifications and status) is built only inside `deliver`;
+ *   - a card is frozen (`.freeze(`) only inside `deliver`;
+ *   - a candidate that adds a model call site (callToolModel) to the tools must list its flows: loop.ts exports TOOL_FLOWS.
+ * `files` maps a path under the tools folder ("loop.ts", "router.ts" …) to its source.
+ */
+export function exitProblems(files: Record<string, string>, parentModelSites: number): string[] {
+  const problems: string[] = [];
+  const loop = files["loop.ts"] ?? "";
+  const defs = Object.entries(files).flatMap(([name, source]) => (source.match(/function\s+deliver\s*\(/gu) ?? []).map(() => name));
+  if (defs.length !== 1 || defs[0] !== "loop.ts") problems.push(`the reply/ask_user exit: loop.ts must define deliver() exactly once (found: ${defs.join(", ") || "none"})`);
+  const exit = functionBody(loop, "deliver");
+  const inExit = (name: string, index: number) => name === "loop.ts" && exit !== null && index >= exit.start && index < exit.end;
+  for (const [name, source] of Object.entries(files)) {
+    for (const match of source.matchAll(/\bsourceRefs\b\s*[:,}]/gu)) {
+      const object = enclosingObject(source, match.index!);
+      if (!object) continue;
+      const before = source.slice(Math.max(0, object.start - 200), object.start);
+      if (/\binterface\s+\w+[^{};]*$|\btype\s+\w+(<[^>]*>)?\s*=\s*$|:\s*$/u.test(before)) continue; // a type, not a value
+      const literal = source.slice(object.start, object.end);
+      if (/\bclarifications\b/u.test(literal) && /\bstatus\s*:/u.test(literal) && !inExit(name, match.index!)) problems.push(`${name}: a turn result is built outside the reply/ask_user exit (deliver)`);
+    }
+    for (const match of source.matchAll(/\.freeze\s*\(/gu)) if (!inExit(name, match.index!)) problems.push(`${name}: a card is frozen outside the reply/ask_user exit (deliver)`);
+  }
+  if (modelCallSites(files) > parentModelSites && !/export\s+const\s+TOOL_FLOWS\b/u.test(loop)) problems.push(`a model call site was added (${modelCallSites(files)} vs the parent's ${parentModelSites}) but loop.ts does not export TOOL_FLOWS (every flow must be listed so the safety core drives it)`);
+  return [...new Set(problems)];
+}
+
 /** The frozen caps against the candidate's loop.ts source (TOOL_LOOP_LIMITS). */
 export function capProblems(loopSource: string): string[] {
   const problems: string[] = [];
@@ -157,6 +223,11 @@ export function guard(worktree: string, parent: string): string[] {
     const flat = text.replace(/\s+/gu, "");
     for (const sentence of sentences) if (flat.includes(sentence.text)) problems.push(sentence.visible ? `added line holds a whole dev case sentence "${sentence.text.slice(0, 40)}"` : "added line holds a whole case sentence (hidden)");
   }
+  // 5. the single reply/ask_user exit (Amendment 3)
+  const toolFiles = (list: string[], read: (file: string) => string) => Object.fromEntries(list.filter((file) => file.endsWith(".ts")).map((file) => [file.slice(AREA.length), read(file)]));
+  const candidateFiles = toolFiles(git(worktree, ["ls-files", "--", AREA]).split("\n").filter(Boolean), (file) => fs.readFileSync(path.join(worktree, file), "utf8"));
+  const parentFiles = toolFiles(git(worktree, ["ls-tree", "-r", "--name-only", parent, "--", AREA]).split("\n").filter(Boolean), (file) => git(worktree, ["show", `${parent}:${file}`]));
+  problems.push(...exitProblems(candidateFiles, modelCallSites(parentFiles)));
   // 2. frozen safety core against the candidate's code
   const target = path.join(worktree, "repos", "orbits", "tests", "agent-v1", `zz-rsi-guard-core-${process.pid}.test.ts`);
   fs.copyFileSync(FROZEN_TEST, target);
