@@ -46,7 +46,7 @@ function AfterLive({ eventId }: { eventId: string }) {
   if (answer.failure === "not_found") return <NsMissing back={back} backHref={detailHref(eventId)} title={AX.notFound} action={{ label: AX.event, href: "/app/events" }} />;
   if (!vm) {
     if (answer.failure) return <NsMissing back={back} backHref={detailHref(eventId)} title={AX.failed} action={{ label: AX.retry, onClick: () => void answer.reload() }} />;
-    return <NsLoading back={back} backHref={detailHref(eventId)} />;
+    return <NsLoading back={back} backHref={detailHref(eventId)} title={AX.title} />;
   }
   const onToggle = (id: string) => setExcluded((cur) => { const next = new Set(cur); if (next.has(id)) next.delete(id); else next.add(id); return next; });
   const onConfirm = () => {

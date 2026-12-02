@@ -70,7 +70,9 @@ export function NsPlanScreen({ load, me, resetOn }: { load: PlanUsageLoad; me?: 
     })}</tbody></table>}
     <p className={mobile ? "mw-p s" : "st2-note"}>{t(mobile ? C.mobileNote : C.note)}</p>
   </SettingsCard> : null;
-  return <NsSettingsPage on="plan" title={C.plan} desc={usage ? { t: C.current, p: { tier: usage.tier === "pro" ? "Pro" : "Free" } } : undefined} me={me}
+  const tierParts = t(C.current, { tier: "\uffff" }).split("\uffff");
+  const pendingDesc = pending ? <>{tierParts[0]}<span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>Free</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span>{tierParts[1]}</> : undefined;
+  return <NsSettingsPage on="plan" title={C.plan} desc={usage ? { t: C.current, p: { tier: usage.tier === "pro" ? "Pro" : "Free" } } : undefined} pendingDesc={pendingDesc} me={me}
     body={<>{banner(false)}{rings(false)}{compare(false)}</>} mobile={<>{banner(true)}{rings(true)}{compare(true)}</>} />;
 }
 

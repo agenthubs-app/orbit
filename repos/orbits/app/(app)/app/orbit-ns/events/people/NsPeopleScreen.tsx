@@ -37,7 +37,7 @@ function PeopleLive({ eventId }: { eventId: string }) {
   if (answer.failure === "not_found") return <NsMissing back={back} backHref={detailHref(eventId)} title={PPX.notFound} action={{ label: PPX.events, href: "/app/events" }} />;
   if (!vm || !data) {
     if (answer.failure) return <NsMissing back={back} backHref={detailHref(eventId)} title={PPX.failed} action={{ label: PPX.retry, onClick: () => void answer.reload() }} />;
-    return <NsLoading back={back} backHref={detailHref(eventId)} />;
+    return <NsLoading back={back} backHref={detailHref(eventId)} title={PPX.title} sub={PPX.publicOnly} />;
   }
   return <PeopleView vm={vm} data={data} />;
 }

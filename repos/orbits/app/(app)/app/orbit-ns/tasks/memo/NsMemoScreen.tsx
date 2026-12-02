@@ -12,7 +12,7 @@ import { useDismiss, usePlace } from "../../network/NsNetworkFilters";
 import { NsShell } from "../../NsShell";
 import { Av } from "../../ns-avatar";
 import { useNsText, type NsMsg, type NsText, type NsTextFn } from "../../ns-ui";
-import { I, NsInputOverlay, NsTaskHeadD, TASK_RCOL, go } from "../task-frame";
+import { I, NsInputOverlay, NsTaskHeadD, NsTaskTopM, TASK_RCOL, go } from "../task-frame";
 import { useNsMemoLive } from "./memo-live";
 import { useNsMemoAdd } from "../overlays/memo-add";
 import type { NsMemoAddVM } from "../overlays/overlays-vm";
@@ -79,7 +79,7 @@ function NsMemoLiveScreen({ initialSelectedId, initialAdd, initialEditId }: { in
   const [selectedId, setSelectedId] = useState<string | null>(initialSelectedId ?? null);
   useEffect(() => { const id = window.setTimeout(() => setQuery(search), 250); return () => window.clearTimeout(id); }, [search]);
   const live = useNsMemoLive(scope, query, selectedId);
-  if (!live.vm) return <NsShell active="task" mainStyle={TASK_RCOL} rootClass="ns-x-task ns-x-mwt2" main={<NsTaskHeadD tab="memo" head={live.chrome.side?.head ?? null} openTotal={live.chrome.side?.openTotal ?? null} />} mobile={null} mobileTop={false} />;
+  if (!live.vm) return <NsShell active="task" mainStyle={TASK_RCOL} rootClass="ns-x-task ns-x-mwt2" main={<NsTaskHeadD tab="memo" head={live.chrome.side?.head ?? null} openTotal={live.chrome.side?.openTotal ?? null} />} mobile={<NsTaskTopM tab="memo" />} mobileTop={false} />;
   return <NsMemoView vm={live.vm} live={live} scope={scope} setScope={setScope} search={search} setSearch={setSearch} selectedId={selectedId} setSelectedId={setSelectedId} initialMobileDetail={false} initialAdd={initialAdd} initialEditId={initialEditId} />;
 }
 

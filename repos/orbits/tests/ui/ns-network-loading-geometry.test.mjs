@@ -66,6 +66,7 @@ test('network count remains a line and monthly chart keeps twelve columns at bot
       assert.ok(Math.abs(before.count.height - after.count.height) <= 4, `${width}: number height ${before.count.height} → ${after.count.height}`);
       assert.ok(Math.abs(before.hero.height - after.hero.height) <= 2, `${width}: hero height ${before.hero.height} → ${after.hero.height}`);
       if (width === 390) {
+        before.legend.forEach((slot, i) => assert.ok(Math.abs(slot.height - after.legend[i].height) <= 2, 'tier numbers keep the real text line box'));
         assert.equal(before.moreRows, after.moreRows, 'reserve the two pagination rows while the first page is pending');
         assert.equal(before.columns.length, 12, 'skeleton must have one column per month');
         assert.equal(after.columns.length, 12);

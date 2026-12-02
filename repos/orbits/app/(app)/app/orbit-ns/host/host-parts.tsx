@@ -18,9 +18,20 @@ export function HostHeader({ head, mobile = false, menu = false, onMenu, onCohos
   const t = useNsText();
   const cover = mobile ? head.coverM ?? head.cover : head.cover;
   const coverStyle = cover ? { backgroundImage: `url('${cover}')` } : undefined;
-  const nums = head.numbers.map((n, i) => <div key={i}><span>{t(n.label)}</span><b className="num">{n.value}<small>{t(mobile ? n.mobileUnit ?? n.unit : n.unit)}</small></b></div>);
-  if (mobile) return <div className="card mw-cover"><div className={`cv${head.cover ? "" : " none"}`} style={coverStyle}>{!head.title ? <NsBone w="100%" h="100%" /> : !head.cover && <I n="image" />}<span className="st">{head.title ? t(head.status) : <NsBone w="4em" h="1em" />}</span></div><div className="bd"><h2>{head.title || <NsBone w="12em" h="1em" />}</h2><p className="mw-p s">{head.title ? t(head.when) : <NsBone w="16em" h="1em" />}</p><div className="mw-nums" style={css({ "--n": head.numbers.length })}>{nums}</div></div></div>;
-  return <div className="card hs3-hd"><span className={`cv${head.cover ? "" : " hs4-nocv"}`} style={coverStyle}>{!head.title ? <NsBone w="100%" h="100%" /> : !head.cover && <I n="image" />}</span><div className="id"><div className="t"><h2>{head.title || <NsBone w="12em" h="1em" />}</h2><span className={`ptag ${head.tone}`}>{head.title ? t(head.status) : <NsBone w="4em" h="1em" />}</span></div><span>{head.title ? t(head.when) : <NsBone w="16em" h="1em" />}</span></div><div className="bt2"><span className="btnS" {...go(onCohosts)}><I n="users" />{t(HX.cohosts)}</span><span className={`ib3${menu ? " anc" : ""}`} ref={menuRef} aria-label={t(HX.more)} {...go(onMenu)}><I n="more" /></span></div><div className="nums">{nums}</div></div>;
+  const pending = !head.title;
+  // Every live host frame reads the same four metrics from the overview.
+  // An empty pending array must not remove their entire row until that read.
+  const numbers = pending && !head.numbers.length ? Array.from({ length: 4 }, () => ({ label: "", value: "", unit: "", mobileUnit: "" })) : head.numbers;
+  const numberBone = <HostFieldBone />;
+  const nums = numbers.map((n, i) => <div key={i}><span>{pending ? <HostFieldBone w="4em" /> : t(n.label)}</span><b className="num">{pending ? numberBone : n.value}<small>{pending ? <HostFieldBone w="1em" /> : t(mobile ? n.mobileUnit ?? n.unit : n.unit)}</small></b></div>);
+  if (mobile) return <div className="card mw-cover"><div className={`cv${head.cover ? "" : " none"}`} style={coverStyle}>{!head.title ? <NsBone w="100%" h="100%" /> : !head.cover && <I n="image" />}<span className="st">{head.title ? t(head.status) : <HostFieldBone w="4em" />}</span></div><div className="bd"><h2>{head.title || <HostFieldBone w="12em" />}</h2><p className="mw-p s">{head.title ? t(head.when) : <HostFieldBone w="16em" />}</p><div className="mw-nums" style={css({ "--n": numbers.length })}>{nums}</div></div></div>;
+  return <div className="card hs3-hd"><span className={`cv${head.cover ? "" : " hs4-nocv"}`} style={coverStyle}>{!head.title ? <NsBone w="100%" h="100%" /> : !head.cover && <I n="image" />}</span><div className="id"><div className="t"><h2>{head.title || <HostFieldBone w="12em" />}</h2><span className={`ptag ${head.tone}`}>{head.title ? t(head.status) : <HostFieldBone w="4em" />}</span></div><span>{head.title ? t(head.when) : <HostFieldBone w="16em" />}</span></div><div className="bt2"><span className="btnS" {...go(onCohosts)}><I n="users" />{t(HX.cohosts)}</span><span className={`ib3${menu ? " anc" : ""}`} ref={menuRef} aria-label={t(HX.more)} {...go(onMenu)}><I n="more" /></span></div><div className="nums">{nums}</div></div>;
+}
+
+// Host kit styles target descendant spans; inherit the surrounding text font.
+function HostFieldBone({ w }: { w?: CSSProperties["width"] }) {
+  const font = { font: "inherit", lineHeight: "inherit" };
+  return <span style={{ ...font, position: "relative", display: "inline-block", width: w, maxWidth: "100%" }}><span aria-hidden="true" style={{ ...font, visibility: "hidden" }}>00</span><span style={{ ...font, position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span>;
 }
 
 export function HostTabs({ eventId, active, toolbar }: { eventId: string; active: HostTab; toolbar?: ReactNode }) {

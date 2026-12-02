@@ -10,10 +10,17 @@ import { NsEventDetailScreen, type NsEvDetailActions } from "./events/detail/NsE
 import { NsGoingLoading } from "./events/going/NsGoingScreen";
 import { NsAssessLoading } from "./events/going/NsAssessScreen";
 import { NsEventsLoading } from "./events/NsEventsScreen";
+import { NsLoading as NsEventJourneyLoading } from "./events/prep/state-parts";
+import { NsPrepLoading } from "./events/prep/NsPrepScreen";
+import { PPX } from "./events/people/people-copy";
+import { AX } from "./events/after/after-copy";
 import { NsTasksLoading } from "./tasks/NsTasksScreen";
+import { NsTaskHeadD, NsTaskTopM, TASK_RCOL } from "./tasks/task-frame";
 import { NsInboxLoading } from "./inbox/NsInboxScreen";
 import { NsPlanLoading } from "./settings/plan/NsPlanScreen";
 import { NsProfileLoading } from "./settings/profile/NsProfileScreen";
+import { NsSettingsPage } from "./settings/NsSettingsFrame";
+import { NS_SETTINGS_LOADING } from "./settings/settings-loading";
 import { NsHomeLoading } from "./home/NsHomeScreen";
 import { NsIOrbitLoading } from "./iorbit/NsIOrbitScreen";
 import { NsNetworkSkeleton } from "./network/NsNetworkScreen";
@@ -37,10 +44,19 @@ export function NsRouteLoading({ enabled, fallback }: { enabled: readonly string
   if (key === "eventGoing") return <NsGoingLoading />;
   if (key === "eventAssess") return <NsAssessLoading />;
   if (key === "tasks") return <NsTasksLoading />;
+  if (key === "taskDetail") return <NsTasksLoading />;
+  if (key === "taskCalendar" || key === "taskMemo" || key === "taskPlan") {
+    const tab = key === "taskCalendar" ? "calendar" : key === "taskMemo" ? "memo" : "plan";
+    return <NsShell active="task" mainStyle={TASK_RCOL} rootClass="ns-x-task ns-x-mwt2" main={<NsTaskHeadD tab={tab} head={null} openTotal={null} />} mobile={<NsTaskTopM tab={tab} />} mobileTop={false} />;
+  }
   if (key === "inbox") return <NsInboxLoading />;
   if (key === "profile" || key === "settings") return <NsProfileLoading index={key === "settings"} />;
   if (key === "settingsPlan") return <NsPlanLoading />;
+  const settingsHeader = NS_SETTINGS_LOADING[key];
+  if (settingsHeader) return <NsSettingsPage {...settingsHeader} body={null} mobile={null} />;
   if (key === "eventDetail") return <NsEventDetailScreen vm={null} status="loading" actions={LOADING_ACTIONS} />;
+  if (key === "eventPrep") return <NsPrepLoading eventId={decodeURIComponent(pathname.split("/")[3] ?? "")} />;
+  if (key === "eventPeople" || key === "eventAfter") return <NsEventJourneyLoading back={PPX.events} backHref={pathname.replace(/\/(people|after)\/?$/, "")} title={key === "eventPeople" ? PPX.title : AX.title} sub={key === "eventPeople" ? PPX.publicOnly : undefined} />;
   return <NsShell active={active} main={null} mobile={null} />;
 }
 

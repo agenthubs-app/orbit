@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 
 import { NsShell } from "../../NsShell";
+import { NsBone } from "../../ns-loading";
 import { I, useNsText, type NsMsg } from "../../ns-ui";
 import { go } from "../../overlays/ns-overlay";
 import { Back, EV_ROOT, NavM } from "../detail/ev-parts";
@@ -23,10 +24,11 @@ export function NsMissing({ back, backHref, title, sub, action }: { back: NsMsg;
 }
 
 /** 读取中：固定框架的骨架（不跳）。 */
-export function NsLoading({ back, backHref }: { back: NsMsg; backHref: string }) {
+export function NsLoading({ back, backHref, title, sub }: { back: NsMsg; backHref: string; title: NsMsg; sub?: NsMsg }) {
   const t = useNsText();
   const bones = (w: string[]) => <div className="ev2-bones">{w.map((c, i) => <span key={i} className={`bone ${c}`.trim()} />)}</div>;
-  const main = <><Back href={backHref} label={t(back)} /><div className="grid"><div className="col"><div className="card">{bones(["t", "", "w80", "w60"])}</div><div className="card">{bones(["t", "w80", "w80", "w60", "w40"])}</div></div><div className="col"><div className="card">{bones(["t", "", "w60"])}</div></div></div></>;
-  const mobile = <><NavM href={backHref} label={t(back)} /><div className="card"><div className="mw-bones"><span className="bone t" /><span className="bone" /><span className="bone w80" /><span className="bone w60" /></div></div><div className="card"><div className="mw-bones"><span className="bone t" /><span className="bone w80" /><span className="bone w80" /><span className="bone w40" /></div></div></>;
+  const description = sub ? t(sub) : <NsBone w="16em" h="1em" />;
+  const main = <><Back href={backHref} label={t(back)} /><div className="ev2-ph"><div className="t"><h2>{t(title)}</h2><span>{description}</span></div><span className="sp" /></div><div className="grid"><div className="col"><div className="card">{bones(["t", "", "w80", "w60"])}</div><div className="card">{bones(["t", "w80", "w80", "w60", "w40"])}</div></div><div className="col"><div className="card">{bones(["t", "", "w60"])}</div></div></div></>;
+  const mobile = <><NavM href={backHref} label={t(back)} /><div className="mw-top"><h2>{t(title)}</h2><span className="sp" /></div><div className="mw-sub">{description}</div><div className="card"><div className="mw-bones"><span className="bone t" /><span className="bone" /><span className="bone w80" /><span className="bone w60" /></div></div><div className="card"><div className="mw-bones"><span className="bone t" /><span className="bone w80" /><span className="bone w80" /><span className="bone w40" /></div></div></>;
   return <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={RCOL} main={main} mobile={mobile} mobileTop={false} />;
 }
