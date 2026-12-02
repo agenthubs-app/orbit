@@ -1,0 +1,37 @@
+{
+  "batch": "A1",
+  "sharedFiles": [
+    "src/data/offline-read/route-domain-inventory.ts",
+    "scripts/audit-offline-read-surfaces.ts"
+  ],
+  "consumerAliases": [
+    {
+      "from": "src/screens/ai/AiConversationScreen.tsx",
+      "to": "src/ns/pages/iorbit/NsIOrbitConversationScreen.tsx"
+    },
+    {
+      "from": "src/screens/tasks/TaskDetailScreen.tsx",
+      "to": "src/ns/pages/task-detail/NsTaskDetailScreen.tsx"
+    }
+  ],
+  "additionalReads": [
+    "GET /api/contacts/:id",
+    "GET /api/events/:id",
+    "GET /api/notes/:id",
+    "GET /api/tasks/:id/activities"
+  ],
+  "computedPaths": {
+    "src/ns/pages/iorbit/NsIOrbitConversationScreen.tsx:569": [
+      "/api/ai/conversations",
+      "/api/ai/conversations/:id"
+    ],
+    "src/ns/pages/task-detail/NsTaskDetailScreen.tsx:95": [
+      "/api/tasks/:id"
+    ],
+    "src/ns/pages/task-detail/NsTaskDetailScreen.tsx:96": [
+      "/api/reminders"
+    ]
+  },
+  "evidence": "/tmp/orbit-A1/read-audit-after.log",
+  "note": "Keep original registrations while old screens remain. Runtime endpoint policies already exist; these are new consumer file aliases and moved computed-path anchors. Recheck anchors before applying."
+}

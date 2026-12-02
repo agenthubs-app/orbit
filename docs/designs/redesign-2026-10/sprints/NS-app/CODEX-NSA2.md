@@ -68,3 +68,32 @@
   6. 旧死代码清理：`TasksScreen.tsx`、`HomeScreen.tsx`、`HomeDashboardScreen.tsx`（无路由，只剩测试引用）；服务端 `/api/home/layout` 无人读（删接口需问用户）。
   7. TestFlight 前：字体加载改 expo-font config plugin（需重编原生包）；打包 / 推送先问用户。
 - 交接便签（坑与每页细节）：`~/Library/Application Support/Claude/side-session-notes/local_d7022554-412d-4e18-8e44-9a1e8eee28c3/ns-app-pilot-2026-11-30.md`。
+
+## 9. A1 · tasks/[id] 试点（2026-12-02）
+
+开工先用 `compare-redesign.mjs --list --design new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html --json` 列画板，证据 `/tmp/orbit-A1/task-boards.json`。本批只包含任务详情及其删除确认，不含跟进完成、日历、笔记和计划流程。
+
+| 画板 | 路由 | 新文件 | 接的现有数据 | 切换后可删旧文件 |
+| --- | --- | --- | --- | --- |
+| 14 タスクの詳細（浅/深，索引 26/27） | `/tasks/[id]` | `src/ns/pages/task-detail/{NsTaskDetailView,NsTaskDetailScreen,ns-task-detail-model}`、`src/ns/task-detail-components.tsx`；showcase、fixture、ns-views 同名配套 | 原 TaskDetailScreen 的任务、提醒、本机镜像、离线队列和写入保护；关联联系人/活动/来源笔记/任务活动沿用既有读取接口 | `src/screens/tasks/TaskDetailScreen.tsx` 仍保留：编辑模式与现有行为测试继续用，且不在本批允许编辑目录 |
+| 15 削除の確認（浅/深，索引 28/29） | 同页删除面板 | 同上 View / components 的 NsSheet | 同一任务标题、期限与关联人；删除仍带 expectedUpdatedAt | 无 |
+
+画板值已由 `ns-dump.mjs` 抽取至 `/tmp/orbit-A1/task{14,15}-light.txt`。真实数据没有的「約束」要点标签不画（与 Web NsTaskDetail 一致）；历史副行只在数据确有时显示，不编造来源或日期变更过程。
+
+### A1 · 共享层交接（不在本批写入边界）
+
+- 新 Screen 的文件路径需要登记到 `src/data/offline-read/route-domain-inventory.ts`，并把新文件的动态路径行锚点登记到 `scripts/audit-offline-read-surfaces.ts`。本批不改这两份共用表。具体别名、额外读取和锚点见 `repos/orbit-app/docs/offline/A1-ns-consumer-handoff.json`；证据 `/tmp/orbit-A1/read-audit-after.log`。这些是新增审计缺项，不能冒充 §5 已知基线。运行时仍使用原有已登记 URL 的持久化策略。
+- 原 `AiConversationScreen` / `TaskDetailScreen` 文件均未删除或改动；其控制器逻辑迁到新 Screen，保留原文件供本批之外的引用与后续清理。`impact` 对 React 路由/组件给 UNKNOWN，已用文本引用与渲染/行为测试确认实际入口；没有把空调用集当作未使用。
+- GitNexus 已刷新到开工 HEAD `dbfc6c6`。FTS 构建因无效 UTF-8 失败；直接图查询仍可用。全工作区 `detect_changes(scope=all, limit=10000)` 无 partial/truncated，但风险 CRITICAL，包含其他会话的共用层未提交改动；本批不修改它们。
+
+### A1 · 本次收口状态（未完成路由切换）
+
+- **门禁脚本修复已验证，iorbit 全套验收未完成**：补齐指定模拟器启动、Metro :8093 预检/每次启动选址、AsyncStorage 消费确认；设计侧本地资源缺失或巨大未样式化 SVG 时重载，仍失败则明确中止；真实比较失败返回非零、异常关闭 Chrome。6/6 脚本测试通过（先失败后通过）。`/tmp/orbit-A1/gate-unit-final.log`。
+- 排队期间模拟器再次 Shutdown，首轮在截图前失败；下一轮 App 正确进入目标页，但设计截图只剩巨大 Logo，产生无效差异。这些不是 App 像素通过记录：`/tmp/orbit-A1/iorbit-invalid-reference/` 与同名 `.log`。新资源检查的本地 HTTP 回归通过，真实设计资源探针正常：`/tmp/orbit-A1/reference-probe.log`。之后复跑仍排队；机器 load 达约 92，未绕过 gate-lock 条件。本次退出前仅取消 A1 待入场进程，未停任何共用服务器，Metro :8093 保留。
+- **`/ai/[id]` 尚未切换**：新 `NsIOrbitConversationScreen` 已准备，原入口参数/身份守卫完整复用；原路由行为基线 111/111，候选路由 111/111（`ai-behavior-before.log` / `ai-behavior-candidate-final.log`）。分页+渲染 14/14，源接线+引用+渲染 23/23，设备/浏览器离线 12/12（均在 `/tmp/orbit-A1/`）。实际路由保持原样；面向新 UI 的路由测试版本留在 `/tmp/orbit-A1/ink-signal-ai-conversation-ns.test.ts`，待切换时再应用，避免当前旧路由配新断言。临时候选测试/路由已从仓库移除。
+- **`/tasks/[id]` 尚未切换**：画板 14/15 的 View / Screen / model / showcase / fixture / 8 区浅深清单已准备，但未跑到原生像素验收，不能声称 1:1 完成。任务交互原基线 30/30；新 Screen 任务交互+model 35/35，任务离线原 13/13 → 新 14/14。编辑沿用原行为，候选 Screen 的 `?edit=1` 进入原编辑结构；默认只读详情、完成/删除及版本保护都有行为验证。
+- 完整 `npx tsc --noEmit`：只有既有 `tests/ios-scene-lifecycle-config.test.ts:47 TS18048`，无本批新增错误；`/tmp/orbit-A1/tsc-before.log`（文件名沿用启动时的基线任务，实际执行于新代码完成之后）。新增 Screen/fixture 的定向类型检查无错误（`types-target.log`）。
+- 路由覆盖登记通过，离线清单生成一致；相关 16 项测试 15 过，唯一失败仍是已知 `app/events/[id]/people.tsx` 未登记（`routes-after.log`）。硬编码/Ionicons 检查仅既有 agent-ledger 46>42（`copy-icons.log`），本批无新增文案或 Ionicons 违规。
+- 新离线消费者审计缺项已单列为共享交接，不算通过；两份共用表完成登记以及两套像素验收完成前，不切业务路由。没有新增 API/迁移、调用付费模型、推送或部署。
+
+本次按三件分开提交（不 push）：门禁修复 `8f8bbbec2`；iOrbit 候选 Screen `774d4f1ca`；任务详情候选及本节随后单独提交。两条业务路由的文件均未改变，最终 JSON 会给出第三个提交号。每次提交前均执行 `detect_changes(scope=all, limit=10000)`，原始结果在 `/tmp/orbit-A1/detect-commit-{1,2,3}.json`；没有 partial/truncated。后两次图结果出现 0 个关联流程，不代表新文件无影响：新/动态 React 调用缺少索引调用边，仍以既有引用和上述行为验证为证据，不删除原屏幕。

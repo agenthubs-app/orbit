@@ -138,6 +138,7 @@ export const APP_ROUTES = [
   "/showcase/ns/home",
   "/showcase/ns/inbox",
   "/showcase/ns/iorbit",
+  "/showcase/ns/task-detail",
   "/showcase/ns/network",
   "/showcase/ns/task",
   "/start",

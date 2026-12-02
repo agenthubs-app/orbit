@@ -3,6 +3,7 @@ import { createServer, type Server } from "node:http";
 import test from "node:test";
 import { build } from "esbuild";
 import { chromium, type Browser, type Page } from "playwright";
+import { nativeUiStubs } from "./helpers/native-ui-stubs";
 import { buildOfflineTaskMutation } from "../src/data/sync/task-outbox-mutation";
 
 let browser: Browser;
@@ -25,7 +26,7 @@ const state = window.fixture = {
   update(patch) { state.task = { ...state.task, ...patch }; emit(); },
   switchClient() { client = { ...client }; emit(); }
 };
-export const useLocalSearchParams = () => { rerender(); return { id: state.task.id }; };
+export const useLocalSearchParams = () => { rerender(); return { id: state.task.id, edit: new URLSearchParams(location.search).has("detail") ? undefined : "1" }; };
 export const useRouter = () => ({ replace(path) { state.navigation.push(path); }, push(path) { state.navigation.push(path); } });
 // Navigation boundary for leaving the screen (header back, swipe, router.back): 0126.
 // Mirrors react-navigation: while prevented, leaving calls the callback instead.
@@ -83,12 +84,12 @@ export const randomUUID = () => window.crypto.randomUUID();
 test.before(async () => {
   const result = await build({
     stdin: {
-      contents: `import React from "react"; import { createRoot } from "react-dom/client"; import { TaskDetailScreen } from "./src/screens/tasks/TaskDetailScreen"; import { OrbitLocaleContext } from "./src/i18n/OrbitLocaleContext"; import { createTranslator } from "./src/i18n/messages"; const root = createRoot(document.getElementById("root")); window.unmountScreen = () => root.unmount(); root.render(new URLSearchParams(location.search).get("lang") === "ja" ? <OrbitLocaleContext.Provider value={{ language: "ja", t: createTranslator("ja") }}><TaskDetailScreen /></OrbitLocaleContext.Provider> : <TaskDetailScreen />);`,
+      contents: `import React from "react"; import { createRoot } from "react-dom/client"; import { NsTaskDetailScreen as TaskDetailScreen } from "./src/ns/pages/task-detail/NsTaskDetailScreen"; import { OrbitLocaleContext } from "./src/i18n/OrbitLocaleContext"; import { createTranslator } from "./src/i18n/messages"; const root = createRoot(document.getElementById("root")); window.unmountScreen = () => root.unmount(); root.render(new URLSearchParams(location.search).get("lang") === "ja" ? <OrbitLocaleContext.Provider value={{ language: "ja", t: createTranslator("ja") }}><TaskDetailScreen /></OrbitLocaleContext.Provider> : <TaskDetailScreen />);`,
       resolveDir: process.cwd(), loader: "tsx",
     },
     bundle: true, write: false, format: "iife", jsx: "automatic",
     define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', __DEV__: "false" },
-    plugins: [{
+    plugins: [nativeUiStubs, {
       name: "task-screen-boundaries",
       setup(plugin) {
         plugin.onResolve({ filter: /^react-native$/ }, () => ({ path: "native-props", namespace: "task-test" }));
@@ -544,4 +545,35 @@ test("leaving a clean task does not write or wait", async (t) => {
   assert.equal(await page.evaluate(() => (window as any).fixture.leave()), false);
   assert.equal(await page.evaluate(() => (window as any).fixture.requests.length), 0);
   assert.equal(await page.evaluate(() => (window as any).fixture.dispatched.length), 1);
+});
+
+test("NS detail is read-only until Edit, and completion keeps the existing task mutation", async t => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  t.after(() => page.close());
+  await page.goto(`${url}?detail=1&lang=ja`);
+  await page.getByTestId("ns-task-detail").waitFor();
+  await page.getByText("Original title", { exact: true }).waitFor();
+  assert.equal(await page.getByRole("textbox", { name: "タスク名" }).count(), 0);
+  assert.deepEqual(await page.evaluate(() => (window as any).fixture.requests), []);
+  await page.getByTestId("ns-task-detail-edit").click();
+  assert.deepEqual(await page.evaluate(() => (window as any).fixture.navigation.at(-1)), { pathname: "/tasks/[id]", params: { id: "task:edit", edit: "1" } });
+  await page.getByTestId("ns-task-detail-complete").click();
+  await page.waitForFunction(() => (window as any).fixture.requests.length === 1);
+  const request = await page.evaluate(() => (window as any).fixture.requests[0]);
+  assert.equal(request.method, "PATCH");
+  assert.equal(request.body.action, "complete");
+});
+
+test("NS delete sheet never writes until the explicit confirm and preserves the version guard", async t => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  t.after(() => page.close());
+  await page.goto(`${url}?detail=1&lang=ja`);
+  await page.getByTestId("ns-task-detail-delete").click();
+  await page.getByTestId("ns-task-detail-delete-sheet").waitFor();
+  assert.deepEqual(await page.evaluate(() => (window as any).fixture.requests), []);
+  await page.getByTestId("ns-task-detail-confirm-delete").click();
+  await page.waitForFunction(() => (window as any).fixture.requests.length === 1);
+  const request = await page.evaluate(() => (window as any).fixture.requests[0]);
+  assert.equal(request.method, "DELETE");
+  assert.equal(request.body.expectedUpdatedAt, "2026-09-07T00:00:00.000Z");
 });

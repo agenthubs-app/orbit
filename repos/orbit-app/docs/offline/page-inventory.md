@@ -13,8 +13,8 @@
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 12 |
 | 只能在线 | 61 |
-| 不读账号数据（布局、跳转、本机设置） | 48 |
-| 合计（路由文件） | 149 |
+| 不读账号数据（布局、跳转、本机设置） | 49 |
+| 合计（路由文件） | 150 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -134,6 +134,7 @@
 
 | 路由 | 页面 | 读取 | 断网时 |
 | --- | --- | --- | --- |
+| `/showcase/ns/task-detail` | NS 任务详情像素门禁页（开发包和 TestFlight，task-detail-mobile.html 画板 14–15 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `(根布局)` | 根布局：会话恢复、错误边界、通知协调、底部标签栏（R05） | 无（会话恢复见威胁模型第 6 节） | 按 0127 的离线冷启动身份进入 |
 | `(主页面分组)` | 主页面分组的导航栈（底栏由根布局统一绘制，R05） | 无 | 照常显示 |
 | `/showcase/components` | 组件库展示页（开发包和 TestFlight，R04；R31a 按 01-system 规格格重排） | 无（示例数据打包在 App 里） | 照常显示 |
@@ -328,6 +329,7 @@
 | `app/showcase/ns/inbox.tsx` | `/showcase/ns/inbox` | device-only |
 | `app/showcase/ns/iorbit.tsx` | `/showcase/ns/iorbit` | device-only |
 | `app/showcase/ns/network.tsx` | `/showcase/ns/network` | device-only |
+| `app/showcase/ns/task-detail.tsx` | `/showcase/ns/task-detail` | device-only |
 | `app/showcase/ns/task.tsx` | `/showcase/ns/task` | device-only |
 | `app/start.tsx` | `/start` | online-only |
 | `app/task.tsx` | `/task` | local-first (R05) |

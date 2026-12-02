@@ -274,6 +274,7 @@ const integratedFeatureRoutes = [
   "/showcase/ns/contact",
   "/showcase/ns/inbox",
   "/showcase/ns/iorbit",
+  "/showcase/ns/task-detail",
   "/profile/tags",
   "/task"
 ] as const;
