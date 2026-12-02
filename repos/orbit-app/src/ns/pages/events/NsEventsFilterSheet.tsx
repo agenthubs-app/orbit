@@ -13,8 +13,9 @@ export const NS_EVENTS_THEMES: readonly EventDiscoverTheme[] = ["funding", "saas
 export const NS_EVENTS_FORMATS: readonly EventDiscoverFormat[] = ["speakers", "networking", "small"];
 const FORMAT_KEY: Record<EventDiscoverFormat, string> = { speakers: "fSpeakers", networking: "fNetworking", small: "fSmall" };
 
-export function NsEventsFilterSheet({ visible, onClose, draft, onChange, count, onClear, onApply }: {
+export function NsEventsFilterSheet({ visible, onClose, draft, onChange, all = false, onPeriod, count, onClear, onApply }: {
   visible: boolean; onClose: () => void; draft: EventDiscoverQuery; onChange: (next: EventDiscoverQuery) => void;
+  all?: boolean; onPeriod?: () => void;
   /** 草稿条件下的件数（读到之前用当前列表的件数）。 */
   count: number; onClear: () => void; onApply: () => void;
 }) {
@@ -27,7 +28,7 @@ export function NsEventsFilterSheet({ visible, onClose, draft, onChange, count, 
         <NsButton testID="ns-events-filter-apply" primary label={t("showN", { n: count })} onPress={onApply} />
       </>}>
       <NsChoiceGroup label={t("periodLbl")}>
-        {NS_EVENTS_PERIODS.map((k) => <NsChip key={k} testID={`ns-events-filter-period-${k}`} label={periodLabel(k, t)} selected={period === k} onPress={() => onChange({ ...draft, period: k })} />)}
+        {NS_EVENTS_PERIODS.map((k) => <NsChip key={k} testID={`ns-events-filter-period-${k}`} label={periodLabel(k, t)} selected={!all && period === k} onPress={() => { onPeriod?.(); onChange({ ...draft, period: k }); }} />)}
       </NsChoiceGroup>
       <NsChoiceGroup label={t("areaLbl")}>
         <NsChip testID="ns-events-filter-area-all" label={t("aAny")} selected={!draft.areas?.length} onPress={() => onChange({ ...draft, areas: [] })} />
