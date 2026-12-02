@@ -1,3 +1,7 @@
+import { contactFilter } from "../../functions/contact-filter";
+import { contactMetKind, meetingNoteValue } from "../../../../shared/compute/contact-source-chip";
+import { completionAddedAt } from "../../../contacts/completion/repository";
+import { linkedinConnectedOnFromNotes } from "../../../../shared/compute/linkedin-connected-on";
 /**
  * functions (code; at most one main-model call for an extraction and one judgment request per part): the second-level
  * functions of 设计稿 §3.5 (agent-design AG08 minimal version, replaced in AG10 by the functions/ module). Code picks the
@@ -15,6 +19,7 @@
  *   - a comparison or groups of events → compare() / group(), from the records' own fields.
  * Every function that runs is traced (fn.rank with the list it delivered, fn.extractInteractions, fn.extractFollowUps).
  */
+import { scrubModelInput } from "../../domains/contact/field-grants";
 import { readSourceOf } from "../../answer/basis";
 import { lastInteractionWords, recordOfView, recordsBlock, replaceInBlocks, type AnswerBlock } from "../../answer/blocks";
 import type { AgentAnswerRecordContract } from "../../../../shared/contract/agent-v1";
@@ -340,6 +345,10 @@ const outside = (message: string, span: [number, number] | undefined) => (span ?
 const str = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : null);
 
 interface ContactCandidate extends RankCandidate {
+  rankingFacts: { kind: string; text: string }[];
+  addedAt: string | null;
+  metKind: string;
+  metEventId: string | null;
   view: RecordView;
   name: string;
   company: string | null;
@@ -430,8 +439,18 @@ async function openTodos(records: AgentRecordAccess, where: { accountId: string;
 async function contactCandidates(records: AgentRecordAccess, actorId: string, withInteractions: boolean): Promise<ContactCandidate[]> {
   const scope = records.scope(actorId);
   const where = { accountId: scope.accountId, workspaceId: scope.workspaceId };
-  const denied = [...evalDeniedReads()];
-  const rows = await readAll(records, where, { collection: "contacts", denied, order: { direction: "asc", paths: [["displayName"]] } });
+  const denied = [...new Set([...evalDeniedReads(), ...records.deniedReads?.() ?? []])];
+  const rows = records.source.contactRankingPage ? await (async () => {
+    const out: Awaited<ReturnType<NonNullable<AgentRecordAccess["source"]["contactRankingPage"]>>> = [];
+    let after: { id: string; key: string } | null = null;
+    while (out.length < MAX_ROWS) {
+      const page = await records.source.contactRankingPage!(where, after, Math.min(PAGE, MAX_ROWS - out.length), denied);
+      out.push(...page);
+      if (page.length < PAGE) break;
+      const last = page[page.length - 1]; after = { id: last.id, key: last.sortKey };
+    }
+    return out;
+  })() : await readAll(records, where, { collection: "contacts", denied, order: { direction: "asc", paths: [["displayName"]] } });
   const last = new Map<string, string>();
   if (withInteractions) {
     const notes = await readAll(records, where, { collection: "notes", denied, order: { direction: "desc", paths: [["note", "interaction", "occurredOn"]] }, present: [["note", "interaction", "occurredOn"]] });
@@ -453,6 +472,10 @@ async function contactCandidates(records: AgentRecordAccess, actorId: string, wi
     const plainTags = tags.filter((tag) => !tag.startsWith("行业:"));
     const region = typeof payload.region === "object" && payload.region !== null ? (payload.region as { city?: unknown }) : null;
     const candidate: ContactCandidate = {
+      addedAt: str(payload.addedAt) ?? completionAddedAt({ createdAt: str(payload.createdAt) ?? "", structured: str(payload.linkedinConnectedAt) ?? "", legacyRaw: linkedinConnectedOnFromNotes(str(payload.notes) ?? ""), sourceType: str((payload.source as { type?: unknown } | undefined)?.type) ?? "", sourceLabel: str((payload.source as { label?: unknown } | undefined)?.label) ?? "" }),
+      metKind: str(payload.metKind) ?? contactMetKind({ sourceType: str((payload.source as { type?: unknown } | undefined)?.type) ?? "", metEventId: str(payload.metEventId), meetingNote: meetingNoteValue(str(payload.notes) ?? "") }),
+      metEventId: str(payload.metEventId) ?? str((payload.source as { id?: unknown } | undefined)?.id),
+      rankingFacts: Array.isArray(payload.rankingFacts) ? payload.rankingFacts.filter((fact): fact is { kind: string; text: string } => Boolean(fact && typeof fact.kind === "string" && typeof fact.text === "string")) : [],
       city: str(region?.city),
       company: str(payload.organization) ?? str(payload.company),
       id: row.id,
@@ -468,13 +491,13 @@ async function contactCandidates(records: AgentRecordAccess, actorId: string, wi
       view: { fields: { company: str(payload.organization) ?? undefined, displayName: name, headline: str(payload.role) ?? undefined }, id: row.id, kind: "contact", ref: `contact:${row.id}`, updatedAt: row.updatedAt, version: str(payload.updatedAt) ?? row.updatedAt },
       words: "",
     };
-    candidate.words = [name, candidate.company, candidate.role, candidate.place, candidate.city, industry, ...(industry ? INDUSTRY_WORDS[industry] ?? [] : []), ...plainTags, candidate.notes].filter(Boolean).join(" ");
+    candidate.words = [name, candidate.company, candidate.role, candidate.place, candidate.city, industry, ...(industry ? INDUSTRY_WORDS[industry] ?? [] : []), ...plainTags, candidate.notes, ...candidate.rankingFacts.map((fact) => fact.text)].filter(Boolean).join(" ");
     // run-02 (AE-SCL-014): what the record says the person does weighs more than a word inside a company's name.
     candidate.fields = [
       { text: name, weight: FIELD_WEIGHT.name },
       ...(candidate.company ? [{ text: candidate.company, weight: FIELD_WEIGHT.company }] : []),
       ...[candidate.place, candidate.city].filter((text): text is string => Boolean(text)).map((text) => ({ text, weight: FIELD_WEIGHT.place })),
-      ...[candidate.role, industry, ...(industry ? INDUSTRY_WORDS[industry] ?? [] : []), ...plainTags, candidate.notes].filter((text): text is string => Boolean(text)).map((text) => ({ text, weight: FIELD_WEIGHT.describes })),
+      ...[candidate.role, industry, ...(industry ? INDUSTRY_WORDS[industry] ?? [] : []), ...plainTags, candidate.notes, ...candidate.rankingFacts.map((fact) => fact.text)].filter((text): text is string => Boolean(text)).map((text) => ({ text, weight: FIELD_WEIGHT.describes })),
     ];
     out.push(candidate);
   }
@@ -1120,6 +1143,12 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
   const fromDay = plan.from ? localMidnight(plan.from, timeZone) : null;
   const toDay = plan.to ? localMidnight(new Date(Date.parse(`${plan.to}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10), timeZone) : null;
   if (domain === "contact") {
+    const membership = contactFilter(original, { from: plan.from, to: plan.to, events: (/(?:活动|活動|イベント|\bevent\b)/iu.test(original) ? await records.listEvents?.() ?? [] : []).filter((event) => visibleEvent(event, input.actorId)), eventIds: [...part.refs.filter((ref) => ref.entity === "event" && ref.recordId).map((ref) => ref.recordId!), ...run.references.filter((ref) => ref.type === "event" && ref.accessible !== false).map((ref) => ref.id)], now, midnight: (day) => localMidnight(day, timeZone) });
+    if (membership.unresolved) {
+      run.answers.set(part.localId, membership.unresolved === "event" ? { zh: "要以哪场活动或哪一天为界，找之前认识的人？", ja: "どのイベント、または何日より前に知り合った人を探しますか？", en: "Before which event or date should I look for contacts?" }[language] : { zh: "「最近认识」是指哪段日期？", ja: "「最近知り合った」はどの期間ですか？", en: "Which date range do you mean by recently met?" }[language]);
+      part.status = "answered";
+      return;
+    }
     const list = await contactCandidates(records, input.actorId, orderField === "lastInteraction" || history);
     // The profession named as the set: the contacts whose own words say it; none does — the words narrow nothing (traced).
     const holding = roles.length ? list.filter((item) => holdsRole([item.role, item.notes, item.industry, ...item.tags], roles)) : [];
@@ -1159,6 +1188,7 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
     }
     hard = (candidate) => {
       const item = candidate as ContactCandidate;
+      if (!membership.test(item)) return false;
       if (places.size && !(item.place && places.has(item.place)) && !(item.city && [...places].some((place) => PLACE_WORDS[place]?.includes(item.city!.toLowerCase())))) return false;
       if (industries.size && !(item.industry && industries.has(item.industry))) return false;
       if (roleSet && !roleSet.has(item.id)) return false;
@@ -1243,7 +1273,7 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
     hard,
     judge: topic ? async (kept) => askJudgment(deps.judgment, run.judgment, {
       coverage: { afterHardConditions: candidates.filter(hard).length, judged: kept.length, total: candidates.length, truncated: Math.max(0, candidates.filter(hard).length - kept.length) },
-      input: rankJudgmentInput(language, topic!, kept.map(({ candidate, key }) => ({ key, text: domain === "contact" ? contactLine(candidate as ContactCandidate, language, null) : domain === "event" ? eventLine(candidate as EventCandidate, language, null, timeZone) : todoLine(candidate as TodoCandidate, language, timeZone, now) }))),
+      input: rankJudgmentInput(language, topic!, kept.map(({ candidate, key }) => ({ key, text: domain === "contact" ? `${contactLine(candidate as ContactCandidate, language, null)}\n${(candidate as ContactCandidate).rankingFacts.map((fact) => `${fact.kind}: ${fact.text}`).join("\n")}` : domain === "event" ? eventLine(candidate as EventCandidate, language, null, timeZone) : todoLine(candidate as TodoCandidate, language, timeZone, now) }))),
       items: kept.map(({ key }) => ({ key, question: "match.level" as const, subject: key })),
       language,
       purpose: "rank",
@@ -1262,17 +1292,22 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
   // When no record relates at all (every level "insufficient", no field shares the topic's words), the lead says so and the
   // list is the natural order.
   let noneFits: { field: RankField; direction: "asc" | "desc" } | null = null;
-  if (topic && !basisMemo && result.semantic && result.matched && (domain === "contact" || domain === "event")) {
+  if (topic && !basisMemo && result.semantic && (domain === "contact" || (domain === "event" && result.matched))) {
     let found = 0;
     for (const item of result.ordered) {
       const candidate = item.candidate;
-      const why = domain === "contact" ? fieldReasonOf({ kind: "contact", ...(candidate as ContactCandidate) }, topic, language) : fieldReasonOf({ kind: "event", title: (candidate as EventCandidate).title, topics: (candidate as EventCandidate).topics }, topic, language);
+      const recorded = domain === "contact" && item.ruleScore > 0
+        ? (candidate.fields ?? []).map((field) => scrubModelInput(field.text, input.requestId).text).find((text) => sharesTopicWords(topic, text))
+        : null;
+      const why = domain === "contact"
+        ? fieldReasonOf({ kind: "contact", ...(candidate as ContactCandidate) }, topic, language) ?? (recorded ? ({ zh: `记录字段：${recorded}`, ja: `記録の項目：${recorded}`, en: `Recorded field: ${recorded}` })[language] : null)
+        : fieldReasonOf({ kind: "event", title: (candidate as EventCandidate).title, topics: (candidate as EventCandidate).topics }, topic, language);
       if (!why) continue;
       found += 1;
       const before = reasons.get(candidate.id);
       reasons.set(candidate.id, before ? `${why}${language === "en" ? "; " : "；"}${before}` : why);
     }
-    if (!found && result.ordered.every((item) => item.level === "insufficient" || item.level === null) && !topicAsFilter) {
+    if (result.matched && !found && !result.ordered.some((item) => item.ruleScore > 0) && result.ordered.every((item) => item.level === "insufficient" || item.level === null) && !topicAsFilter) {
       noneFits = naturalField(domain);
       const naturalValue = valueOf(noneFits.field);
       const dir = noneFits.direction;

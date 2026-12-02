@@ -29,9 +29,12 @@ export function judgeStub(answer: Answerer, options: { status?: number; hang?: b
   const calls: JudgeCall[] = [];
   const fetchImplementation = (async (url: string | URL | Request, init?: RequestInit) => {
     const href = String(url);
-    if (!href.startsWith("https://generativelanguage.googleapis.com/")) throw new Error(`unexpected host ${href}`);
+    const deepseek = href === "https://api.deepseek.com/chat/completions";
+    if (!deepseek && !href.startsWith("https://generativelanguage.googleapis.com/")) throw new Error(`unexpected host ${href}`);
     const headers = Object.fromEntries(Object.entries((init?.headers ?? {}) as Record<string, string>).map(([key, value]) => [key.toLowerCase(), value]));
-    const call: JudgeCall = { body: JSON.parse(String(init?.body)), headers, url: href };
+    const wire = JSON.parse(String(init?.body));
+    const data = deepseek ? JSON.parse(wire.messages.find((m: { role: string }) => m.role === "user").content) : wire;
+    const call: JudgeCall = { body: deepseek ? { model: wire.model, input: data.input.map((text: string) => ({ type: "text", text })), questions: data.questions } : data, headers, url: href };
     calls.push(call);
     if (options.hang) {
       await new Promise((_resolve, reject) => init?.signal?.addEventListener("abort", () => reject(new Error("aborted"))));
@@ -43,7 +46,8 @@ export function judgeStub(answer: Answerer, options: { status?: number; hang?: b
       if (value) answers[id] = value;
     }
     Object.assign(answers, options.extra ?? {});
-    return new Response(JSON.stringify({ answers, usage: { total_input_tokens: 100 * Object.keys(call.body.questions).length } }), { status: 200 });
+    const tokens = 100 * Object.keys(call.body.questions).length;
+    return new Response(JSON.stringify(deepseek ? { choices: [{ message: { content: JSON.stringify({ answers }) } }], usage: { prompt_tokens: tokens, completion_tokens: 10 } } : { answers, usage: { total_input_tokens: tokens } }), { status: 200 });
   }) as typeof fetch;
   return { calls, fetchImplementation };
 }

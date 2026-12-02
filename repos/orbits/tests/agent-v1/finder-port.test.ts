@@ -121,7 +121,8 @@ const input: FindInput = { account: "A", clue: "复盘材料", kinds: ["todo"], 
 function geminiStub(answer: (labels: Map<string, string>) => Record<string, number> | "hang") {
   const calls: { body: { questions: { pick: { criteria: Record<string, string>; instructions: string; type: string } } } }[] = [];
   const fetchImplementation = (async (_url: string, init: RequestInit) => {
-    const body = JSON.parse(String(init.body));
+    const wire = JSON.parse(String(init.body));
+    const body = JSON.parse(wire.messages.find((m: { role: string }) => m.role === "user").content);
     calls.push(body);
     const { label } = pickRequestOf(input, [{ id: "T-1", matched: [], score: 1 }, { id: "T-2", matched: [], score: 1 }], world);
     const probs = answer(label);
@@ -129,12 +130,12 @@ function geminiStub(answer: (labels: Map<string, string>) => Record<string, numb
       await new Promise((resolve, reject) => init.signal?.addEventListener("abort", () => reject(new Error("aborted"))));
     }
     const top = Object.entries(probs as Record<string, number>).sort((a, b) => b[1] - a[1])[0][0];
-    return new Response(JSON.stringify({ answers: { pick: { choice: top, confidence: 0.9, probabilities: probs, type: "choice" } }, usage: { total_input_tokens: 321 } }), { status: 200 });
+    return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ answers: { pick: { choice: top, confidence: 0.9, probabilities: probs, type: "choice" } } }) } }], usage: { prompt_tokens: 321, completion_tokens: 10 } }), { status: 200 });
   }) as unknown as typeof fetch;
   return { calls, fetchImplementation };
 }
 
-test("live lookup: the rules settle it → no model call; a tie → one Gemini pick over shuffled labels, mapped as the lab did", async () => {
+test("live lookup: the rules settle it → no model call; a tie → one DeepSeek pick over shuffled labels, mapped as the lab did", async () => {
   const clear = await liveFind("findTodosMemos", { ...input, clue: "季度复盘材料" }, world, { judgment: { apiKey: "test" }, judgmentBudget: newJudgmentBudget() });
   assert.deepEqual(clear.decision, { ids: ["T-1"], outcome: "one" });
   assert.deepEqual(clear.calls, { pick: 0, reformulate: 0 });

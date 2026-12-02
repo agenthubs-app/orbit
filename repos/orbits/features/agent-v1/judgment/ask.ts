@@ -16,7 +16,8 @@
  */
 import { scrubModelInput } from "../domains/contact/field-grants";
 import { emitTrace } from "../observability/trace";
-import { JudgmentRequestError, requestDecisions, wireIdOf, type DecisionAnswer, type DecisionQuestion } from "./gemini-decision";
+import { JudgmentRequestError, wireIdOf, type DecisionAnswer, type DecisionQuestion } from "./gemini-decision";
+import { requestDecisions } from "./deepseek-decision";
 import { questionOf, type JudgmentLanguage, type JudgmentQuestionId } from "./questions";
 import { thresholdFor, thresholdVersion, type ThresholdConfig } from "./thresholds";
 
@@ -32,6 +33,7 @@ export const newJudgmentBudget = (): JudgmentBudget => ({ limit: JUDGMENT_CALLS_
 /** How the graph reaches the judgment model (absent or without a key: unavailable). */
 export interface JudgmentAccess {
   apiKey: string | null;
+  model?: string;
   fetchImplementation?: typeof fetch;
   timeoutMs?: number;
   /** The threshold configuration (the calibrated one by default; tests and the calibration pass their own). */
@@ -147,6 +149,7 @@ export async function askJudgment(access: JudgmentAccess | null | undefined, bud
       try {
         const result = await requestDecisions({
           apiKey: access!.apiKey!,
+          model: access!.model,
           // AG12-5: the same exit as the main model — contact methods the user did not type are withheld.
           input: ask.input.map((text) => scrubModelInput(text, ask.requestId ?? null).text),
           questions: Object.fromEntries(enabled.map(({ item, wire }) => [wire, wireQuestion(item, ask.language)])),

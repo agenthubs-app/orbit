@@ -1,3 +1,4 @@
+import { checkContactClaims } from "../../answer/contact-claims";
 /**
  * answer (main model): discussion answers without private material (agent-design AG03; answers that
  * cite records are AG05). When the first layer said plain chat and code agrees that every part is a
@@ -297,7 +298,13 @@ async function groundedAnswer(scope: NodeScope, state: AgentGraphState, parts: G
       const eventsRead = [...new Set([...partMaterials, ...part.dependsOn.flatMap((id) => run.materials.get(id) ?? [])].map((material) => material.ref))].map((ref) => run.eventFacts.get(ref)).filter((facts): facts is EventClaimFacts => Boolean(facts));
       const eventChecked = withoutUnsupportedEventClaims(dated.text, eventsRead, zone);
       if (eventChecked.dropped.length) emitTrace({ dropped: eventChecked.dropped, events: eventsRead.length, note: "a statement about the events read that their fields do not support is not delivered", partId: part.localId, type: "answer.event_claims_dropped" });
-      let claimed = withoutFalseClaims(eventChecked.text, [part.localId], run.topicMatched, user);
+      const contactMaterials = [...partMaterials, ...part.dependsOn.flatMap((id) => run.materials.get(id) ?? [])].filter((material) => material.kind === "contact");
+      const contactChecked = checkContactClaims(eventChecked.text, contactMaterials.map((material) => ({ ref: material.ref, name: material.sentences.find((sentence) => sentence.text.startsWith("Name: "))?.text.slice(6) ?? material.ref, facts: material.sentences.filter((sentence) => /^(?:Organization|Role|Tags): /u.test(sentence.text)).map((sentence) => sentence.text) })), state.language);
+      if (contactChecked.changed) {
+        emitTrace({ partId: part.localId, refs: contactChecked.refs, type: "answer.contact_claims_replaced" });
+        segment.cites = contactMaterials.filter((material) => contactChecked.refs.includes(material.ref)).map((material) => ({ ref: material.ref, sentenceIds: material.sentences.map((sentence) => sentence.id) }));
+      }
+      let claimed = withoutFalseClaims(contactChecked.text, [part.localId], run.topicMatched, user);
       // AG12 run-03 (AE-FN-008): the rules above left nothing of an answer that cited records: its cited sentences instead.
       if (!claimed.replace(/[\s。.、，,：:]/gu, "") && segment.text.trim() && segment.cites.length) {
         const fallback = citedFallback(state.language, allMaterials, segment.cites);

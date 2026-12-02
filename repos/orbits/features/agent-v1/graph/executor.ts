@@ -1,3 +1,4 @@
+import { configuredJudgmentAccess } from "../judgment/deepseek-decision";
 /**
  * The entry's `execute` from AG03 on: the request graph (graph/build.ts) inside the AG02
  * confirmation boundary (entry/confirm-boundary.ts), which stays around it: a bare typed "确认" while
@@ -223,7 +224,7 @@ export function createGraphExecutor(mode: FeatureMode, overrides: GraphExecutorO
       ...(overrides.modelCallLimit !== undefined ? { modelCallLimit: overrides.modelCallLimit } : {}),
       ...(execution.onStage ? { onStage: execution.onStage } : {}),
       // AG08: the judgment model, through the same stoppable fetch as the main model; no key: unavailable.
-      judgment: overrides.judgment ?? { apiKey: process.env.ORBIT_GEMINI_DECISION_API_KEY?.trim() || null, fetchImplementation: overrides.fetchImplementation ?? execution.fetchImplementation },
+      judgment: overrides.judgment ?? configuredJudgmentAccess(overrides.fetchImplementation ?? execution.fetchImplementation),
       // AG09: the public web, through the same stoppable fetch; switched off or no key: not one web request.
       web: overrides.web ?? configuredWebAccess(mode, overrides.fetchImplementation ?? execution.fetchImplementation),
       // AG14: the account's saved memory (the same canonical account as the settings page; one read per turn).
