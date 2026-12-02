@@ -1,5 +1,5 @@
 {
-  "_note": "AA, boards 9\u201322; status bar +3, native action bar safe area +16. Only sheet content compared for overlays; underlying contact page already has its own suite.",
+  "_note": "AA/AB boards 9–22. Status bar +3; native action bar safe area +16. Overlay regions compare sheet content. nd-20-list compares all four scrolled rows underneath fixed overlays; its reference Toast/Tab are hidden only for that probe and separately covered by normal page/toast regions.",
   "attribution": "network-detail-attribution.json",
   "views": [
     {
@@ -497,7 +497,8 @@
             260
           ]
         }
-      ]
+      ],
+      "designCss": "#b20 .tst, #b20 .mw-tab { display: none !important; }"
     }
   ]
 }

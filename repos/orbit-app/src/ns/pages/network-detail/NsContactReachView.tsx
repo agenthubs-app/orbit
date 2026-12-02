@@ -25,13 +25,13 @@ export function NsContactReachView(p: NsContactReachViewProps) {
       <NsDetailObject person={p.person} right={<NsDetailTag tone={orbit ? "goal" : "plain"} label={t(orbit ? "network.reach.tagOrbit" : "network.reach.tagEmail")} />} />
       <NsDetailSection footer={!orbit ? <View style={s.right}><NsDetailButton label={t(p.inserted ? "network.reach.reinsert" : "network.reach.insert")} icon="calendar" small height={24} onPress={p.onPicker} disabled={p.body === null} /></View> : null}>
         {!orbit ? <><NsDetailField label={t("network.reach.to")}><NsText maxFontSizeMultiplier={1} style={[s.text, { lineHeight: 22, minHeight: p.email ? 23 : 22 }]}>{p.email ? <>{p.email}<NsText style={s.small}>{` · ${t("network.reach.toSource")}`}</NsText></> : t("network.reach.toNone")}</NsText></NsDetailField><NsDetailField label={t("network.reach.subject")}><NsDetailInput label={t("network.reach.subject")} value={p.subject} onChangeText={p.onSubject} testID="ns-contact-reach-subject" /></NsDetailField></> : null}
-        <NsDetailField label={t(orbit ? "network.reach.message" : "network.reach.emailBody")}><NsDetailInput label={t(orbit ? "network.reach.message" : "network.reach.emailBody")} value={p.body ?? ""} onChangeText={p.onBody} multiline disabled={p.body === null} testID="ns-contact-reach-body" /></NsDetailField>
+        <NsDetailField label={t(orbit ? "network.reach.message" : "network.reach.emailBody")}><NsDetailInput label={t(orbit ? "network.reach.message" : "network.reach.emailBody")} value={p.body ?? ""} onChangeText={p.onBody} multiline restingOffsetY={-1 / 3} disabled={p.body === null} testID="ns-contact-reach-body" /></NsDetailField>
 
       </NsDetailSection>
-      {orbit && p.canPropose ? p.active ?? (p.proposal ? <NsDetailSection>
-        <View style={[s.row, { gap: 6 }]}><View style={[s.row, s.grow, { gap: 6 }]}><Icon name="calendar" size={14 as IconSize} color={dark ? c.acc : c.accInk} /><NsText maxFontSizeMultiplier={1} style={s.small}>{t("calendar.card.draftHead", { minutes: p.proposal.durationMinutes, medium: mediumLabel(p.proposal.format, t) })}</NsText></View><NsSmallButton label={t("calendar.card.edit")} onPress={p.onPicker} /><NsSmallButton label={t("calendar.card.remove")} onPress={p.onRemove} /></View>
+      {orbit && p.canPropose ? p.active ?? (p.proposal ? <NsDetailSection><View style={{ gap: 10 }}>
+        <View style={[s.row, { gap: 8, height: 28 }]}><View style={[s.row, s.grow, { gap: 6 }]}><Icon name="calendar" size={14 as IconSize} color={c.acc} /><NsText maxFontSizeMultiplier={1} style={s.small}>{t("calendar.card.draftHead", { minutes: p.proposal.durationMinutes, medium: mediumLabel(p.proposal.format, t) })}</NsText></View><NsSmallButton label={t("calendar.card.edit")} onPress={p.onPicker} /><NsSmallButton label={t("calendar.card.remove")} onPress={p.onRemove} /></View>
         <NsDetailNumberList tabular items={p.proposal.slots.map(slot => slotLabel(slot, p.proposal!.timeZone, t))} />
-      </NsDetailSection> : <View style={s.row}><NsDetailButton label={t("network.reach.insert")} icon="calendar" height={36} onPress={p.onPicker} disabled={p.body === null} /></View>) : null}
+      </View></NsDetailSection> : <View style={s.row}><NsDetailButton label={t("network.reach.insert")} icon="calendar" height={36} onPress={p.onPicker} disabled={p.body === null} /></View>) : null}
       {p.notice}
     </NsDetailFrame>{p.picker}
   </>;

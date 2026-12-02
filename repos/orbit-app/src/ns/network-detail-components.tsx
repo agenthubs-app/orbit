@@ -1,7 +1,7 @@
 // network-detail-mobile.html 9–22. Computed values: /tmp/orbit-AA/b*-{light,dark}.json.
 import { BlurView } from "expo-blur";
 import { useState, type ReactNode } from "react";
-import { Platform, ScrollView, StyleSheet, TextInput, View, type KeyboardTypeOptions } from "react-native";
+import { Platform, ScrollView, StyleSheet, Text as NativeText, TextInput, View, type KeyboardTypeOptions, type StyleProp, type TextStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path, Rect } from "../components/ui/svg";
 import { Icon, type IconName, type IconSize } from "../components/ui/Icon";
@@ -11,6 +11,7 @@ import { NsButtonRow } from "./controls";
 import { NsText, useNsFontsReady } from "./NsText";
 import { NsHuman, nsAvatarPick } from "./human";
 import { createNsStyles } from "./theme";
+import { interHas } from "./inter-coverage";
 import { useOrbitLocale } from "../i18n/OrbitLocaleContext";
 import { detailCopy, type NsDetailPerson, type NsFieldSource } from "./pages/network-detail/ns-network-detail-model";
 
@@ -36,11 +37,11 @@ export function NsDetailFrame({ title, sub = "", onBack, children, bar, note, ba
 }
 export function NsDetailObject({ person, right }: { person: NsDetailPerson; right?: ReactNode }) {
   const { s } = useStyles();
-  const [i, b] = nsAvatarPick(person.initial, person.seed, false);
+  const [i, b] = nsAvatarPick(person.initial, person.seed, false, person.avatar);
   return <NsCard style={s.objectCard}><View style={s.objectRow}><NsHuman i={i} b={b} size={32} /><View style={s.main}>
     <NsText style={s.b14} maxFontSizeMultiplier={1} numberOfLines={1}>{person.name}</NsText>
     <NsText style={s.objSub} maxFontSizeMultiplier={1} numberOfLines={1}>{person.sub}</NsText>
-  </View>{right}</View></NsCard>;
+  </View>{right ?? <View />}</View></NsCard>;
 }
 export function NsDetailSection({ title, sub, children, footer }: { title?: string; sub?: string; children: ReactNode; footer?: ReactNode }) {
   const { s } = useStyles();
@@ -57,8 +58,8 @@ export function NsDetailField({ label, prefix, source, children, after }: { labe
   const src = source ? ({ self: ["user", "srcSelf"], me: ["pen", "srcMe"], est: ["target", "srcEst"], ev: ["ticket", "srcEvent"] } as const)[source] : null;
   return <View style={s.field}><View style={s.labelRow}>{prefix ? <NsText maxFontSizeMultiplier={1} style={[s.label, { fontWeight: "600" }]}>{prefix.trim()}</NsText> : null}<NsText maxFontSizeMultiplier={1} style={s.label}>{label}</NsText>{src ? <View style={s.source}><Icon name={src[0]} size={12 as IconSize} color={source === "me" ? c.ink : c.ink2} /><NsText maxFontSizeMultiplier={1} style={[s.label, source === "me" && { color: c.ink }]}>{detailCopy(language, src[1])}</NsText></View> : null}</View>{children}{after}</View>;
 }
-export function NsDetailInput({ value, onChangeText, label, multiline = false, disabled = false, keyboardType, focus = false, testID }: {
-  value: string; onChangeText?: ((value: string) => void) | undefined; label: string; multiline?: boolean; disabled?: boolean; keyboardType?: KeyboardTypeOptions; focus?: boolean; testID?: string;
+export function NsDetailInput({ value, onChangeText, label, multiline = false, disabled = false, keyboardType, focus = false, testID, restingOffsetY = 0 }: {
+  value: string; onChangeText?: ((value: string) => void) | undefined; label: string; multiline?: boolean; disabled?: boolean; keyboardType?: KeyboardTypeOptions; focus?: boolean; testID?: string; restingOffsetY?: number;
 }) {
   const { s, c } = useStyles();
   const { language } = useOrbitLocale();
@@ -69,7 +70,7 @@ export function NsDetailInput({ value, onChangeText, label, multiline = false, d
   // the same NsText fallback/baseline as all other NS copy; the real input owns
   // editing, selection and accessibility. Fixtures and live fields share this tree.
   return <View style={[s.input, multiline && s.area, (focus || focused) && s.focus, multiline && focused && { minHeight: Math.max(96, height + 24) }]}>
-    <NsText accessible={false} aria-hidden maxFontSizeMultiplier={1} lineBreakStrategyIOS="none" {...(!multiline ? { numberOfLines: 1, ellipsizeMode: "clip" as const } : {})} style={[s.inputText, { flex: 1 }, multiline && s.areaText, focused && { opacity: 0 }]}>{value || " "}</NsText>
+    <NsText accessible={false} aria-hidden maxFontSizeMultiplier={1} lineBreakStrategyIOS="none" {...(!multiline ? { numberOfLines: 1, ellipsizeMode: "clip" as const } : {})} style={[s.inputText, { flex: 1 }, multiline && s.areaText, { transform: [{ translateY: restingOffsetY }] }, focused && { opacity: 0 }]}>{value || " "}</NsText>
     <TextInput testID={testID} accessibilityLabel={label} value={value} onChangeText={onChangeText} editable={!disabled && Boolean(onChangeText)}
       multiline={multiline} scrollEnabled={false} textAlignVertical={multiline ? "top" : "center"} keyboardType={keyboardType}
       autoCapitalize={keyboardType === "email-address" ? "none" : "sentences"} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
@@ -86,15 +87,27 @@ export function NsDetailSelect({ label, value, onPress, disabled }: { label: str
 }
 export function NsDetailNote({ icon, children, flush = false }: { icon?: IconName; children: ReactNode; flush?: boolean }) {
   const { s, c } = useStyles();
-  return <View style={[s.note, flush && { paddingHorizontal: 0 }]}>{icon ? <View style={s.noteIcon}><Icon name={icon} size={14 as IconSize} color={c.ink2} /></View> : null}<NsText maxFontSizeMultiplier={1} style={[s.p12, s.main]}>{children}</NsText></View>;
+  return <View style={[s.note, flush && { paddingHorizontal: 0, alignItems: "center" }]}>{icon ? <View style={[s.noteIcon, flush && { marginTop: 0 }]}><Icon name={icon} size={13 as IconSize} color={c.ink2} /></View> : null}<NsText maxFontSizeMultiplier={1} style={[s.p12, s.main, { transform: [{ translateY: -1 / 3 }] }]}>{children}</NsText></View>;
 }
 export function NsDetailSegments({ items, value, onChange, label }: { items: readonly { key: string; label: string }[]; value: string; onChange: (value: string) => void; label: string }) {
   const { s } = useStyles();
   return <View style={s.segmentWrap}><View accessibilityRole="radiogroup" accessibilityLabel={label} style={s.segments}>{items.map(item => <UiPressable key={item.key} accessibilityRole="radio" accessibilityLabel={item.label} aria-checked={value === item.key} accessibilityState={{ checked: value === item.key }} onPress={() => onChange(item.key)} style={[s.segment, value === item.key && s.segmentOn]}><NsText maxFontSizeMultiplier={1} style={[s.segmentText, value === item.key && s.segmentTextOn]}>{item.label}</NsText></UiPressable>)}</View></View>;
 }
+/** Only for design elements whose computed stack is Inter,sans-serif. */
+export function NsDetailSystemText({ children, style }: { children: string; style: StyleProp<TextStyle> }) {
+  const { language } = useOrbitLocale();
+  const runs: { text: string; inter: boolean }[] = [];
+  for (const char of children) {
+    const inter = interHas(char.codePointAt(0)!);
+    const previous = runs[runs.length - 1];
+    if (previous?.inter === inter) previous.text += char;
+    else runs.push({ text: char, inter });
+  }
+  return <NsText maxFontSizeMultiplier={1} style={style}>{runs.map((run, index) => <NativeText key={index} style={run.inter ? undefined : { fontFamily: language === "zh" ? "PingFangSC-Semibold" : "HiraginoSans-W6", fontWeight: "normal" }}>{run.text}</NativeText>)}</NsText>;
+}
 export function NsDetailNumberList({ items, tabular = false }: { items: string[]; tabular?: boolean }) {
   const { s } = useStyles();
-  return <View style={s.numberList}>{items.map((text, i) => <View key={`${i}:${text}`} style={[s.numberRow, tabular && { paddingHorizontal: 0 }]}><View style={s.number}><NsText maxFontSizeMultiplier={1} style={s.numberText}>{i + 1}</NsText></View><NsText maxFontSizeMultiplier={1} style={[s.numberBody, tabular && s.tabular]}>{text}</NsText></View>)}</View>;
+  return <View style={s.numberList}>{items.map((text, i) => <View key={`${i}:${text}`} style={[s.numberRow, tabular && { paddingHorizontal: 0 }]}><View style={s.number}><NsText maxFontSizeMultiplier={1} style={s.numberText}>{i + 1}</NsText></View>{tabular ? <NsDetailSystemText style={[s.numberBody, s.tabular]}>{text}</NsDetailSystemText> : <NsText maxFontSizeMultiplier={1} style={s.numberBody}>{text}</NsText>}</View>)}</View>;
 }
 export function NsDetailCheck({ label, value, checked, onToggle, disabled = false, testID }: { label: string; value?: string; checked: boolean; onToggle?: () => void; disabled?: boolean; testID?: string }) {
   const { s } = useStyles();
@@ -124,17 +137,17 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   focus: { backgroundColor: c.card, boxShadow: `inset 0 0 0 1.5px ${c.acc}` },
   inputText: { color: c.ink, fontSize: 14, lineHeight: 20 }, area: { height: "auto", minHeight: 96, paddingVertical: 12, alignItems: "flex-start" }, areaText: { lineHeight: 22, flex: 1 },
   nativeInput: { flex: 1, minWidth: 0, color: c.ink, fontSize: 14, lineHeight: 22, padding: 0, transform: [{ translateY: -4 / 3 }] },
-  note: { paddingHorizontal: 14, flexDirection: "row", alignItems: "flex-start", gap: 6 }, noteIcon: { marginTop: 2 },
-  segmentWrap: { flexDirection: "row" }, segments: { height: 36, borderRadius: 10, backgroundColor: dark ? "#000000" : "#E9E5DD", flexDirection: "row", padding: 3, gap: 2, boxShadow: dark ? "0 0 0 1px rgba(255,255,255,.08)" : "inset 0 1px 2px 0 rgba(60, 40, 20, 0.1)" },
+  note: { paddingHorizontal: 14, flexDirection: "row", alignItems: "flex-start", gap: 6 }, noteIcon: { marginTop: 2, width: 13 },
+  segmentWrap: { flexDirection: "row" }, segments: { height: 36, alignItems: "center", borderRadius: 10, backgroundColor: dark ? "#000000" : "#E9E5DD", flexDirection: "row", padding: 3, gap: 2, boxShadow: dark ? "0 0 0 1px rgba(255,255,255,.08)" : "inset 0 1px 2px 0 rgba(60, 40, 20, 0.1)" },
   segment: { height: 28, paddingHorizontal: 12, borderRadius: 8, alignItems: "center", justifyContent: "center" }, segmentOn: { backgroundColor: dark ? "#2A2A2F" : c.ctlBg, boxShadow: c.liftSm }, segmentText: { color: c.ink2, fontSize: 12, lineHeight: 20 }, segmentTextOn: { color: dark ? "#F2F2F4" : c.ink, fontWeight: "600" },
-  numberList: { gap: 8 }, numberRow: { paddingHorizontal: 12, gap: 10, flexDirection: "row", alignItems: "flex-start" }, number: { width: 24, height: 24, borderRadius: 12, boxShadow: `inset 0 0 0 1.5px ${c.acc}`, justifyContent: "center", alignItems: "center" }, numberText: { color: dark ? c.acc : c.accInk, fontSize: 12, lineHeight: 20, fontWeight: "600" }, numberBody: { flex: 1, color: c.ink, fontSize: 14, lineHeight: 20 }, tabular: { fontWeight: "600", fontVariant: ["tabular-nums"], letterSpacing: -0.28 },
+  numberList: { gap: 8 }, numberRow: { paddingHorizontal: 12, gap: 10, flexDirection: "row", alignItems: "flex-start" }, number: { width: 24, height: 24, borderRadius: 12, boxShadow: `inset 0 0 0 1.5px ${c.acc}`, justifyContent: "center", alignItems: "center" }, numberText: { color: dark ? c.acc : c.accInk, fontSize: 12, lineHeight: 20, fontWeight: "600" }, numberBody: { flex: 1, color: c.ink, fontSize: 14, lineHeight: 20 }, tabular: { fontWeight: "600", letterSpacing: -0.28, fontVariant: ["tabular-nums"] },
   checkRow: { minHeight: 52, paddingVertical: 6, paddingHorizontal: 12, flexDirection: "row", alignItems: "center", gap: 10 }, checkGutter: { width: 36, alignItems: "center" }, checkbox: { width: 16, height: 16, borderRadius: 4, boxShadow: `inset 0 0 0 1.5px ${c.ink4}`, justifyContent: "center", alignItems: "center" }, checkboxOn: { backgroundColor: c.acc, boxShadow: "none" },
   tag: { height: 20, borderRadius: 6, paddingHorizontal: 7, backgroundColor: c.card, boxShadow: `inset 0 0 0 1px ${c.line2}`, justifyContent: "center" }, tagText: { color: c.ink2, fontSize: 12, lineHeight: 20 },
 }));
 
 export function NsDetailRemovableChip({ label, onPress, add = false, disabled = false }: { label: string; onPress: () => void; add?: boolean; disabled?: boolean }) {
   const { s, c } = useChipStyles();
-  return <UiPressable accessibilityRole="button" accessibilityLabel={label} disabled={disabled} accessibilityState={{ disabled }} onPress={onPress} style={s.chip}>{add ? <Icon name="plus" size={12 as IconSize} color={c.ink2} /> : null}<NsText maxFontSizeMultiplier={1} style={s.text}>{label}</NsText>{!add ? <Icon name="x" size={12 as IconSize} color={c.ink2} /> : null}</UiPressable>;
+  return <UiPressable accessibilityRole="button" accessibilityLabel={label} disabled={disabled} accessibilityState={{ disabled }} onPress={onPress} style={s.chip}>{add ? <Icon name="plus" size={14 as IconSize} color={c.ink2} /> : null}<NsText maxFontSizeMultiplier={1} style={[s.text, add && { color: c.ink2 }]}>{label}</NsText>{!add ? <Icon name="x" size={14 as IconSize} color={c.ink2} /> : null}</UiPressable>;
 }
 const useChipStyles = createNsStyles((c, dark) => StyleSheet.create({ chip: { height: 32, borderRadius: 8, flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, backgroundColor: dark ? "transparent" : c.card, boxShadow: `inset 0 0 0 1px ${dark ? "rgba(255,255,255,0.14)" : c.line2}` }, text: { color: c.ink, fontSize: 12, lineHeight: 20 } }));
 
@@ -143,14 +156,14 @@ export function NsDetailIcon({ name, size = 15, color }: { name: IconName | "ope
   if (!(name in paths)) return <Icon name={name as IconName} size={size as IconSize} color={color} />;
   return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">{name === "copy" ? <Rect x={8.5} y={8.5} width={11} height={11} rx={2} /> : null}{paths[name as keyof typeof paths].map((d,i) => <Path key={i} d={d} />)}</Svg>;
 }
-export function NsDetailButton({ label, primary = false, onPress, disabled = false, width, icon, height = 40, testID, small = false, grow = false, raised = false }: { label: string; primary?: boolean; onPress: () => void; disabled?: boolean; width?: number; icon?: IconName | "open"; height?: number; testID?: string; small?: boolean; grow?: boolean; raised?: boolean }) {
-  const { s, c } = useDetailButtonStyles();
-  return <UiPressable testID={testID} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} hitSlop={4} style={[s.button, grow && { flex: 1 }, primary ? s.primary : small ? s.small : s.secondary, raised && { backgroundColor: c.ctlBg, boxShadow: c.liftSm }, { height }, width !== undefined && { width }, disabled && { opacity: 0.4 }]}>{icon ? <NsDetailIcon name={icon} size={small ? 12 : 15} color={primary ? "#FFFFFF" : c.ink} /> : null}<NsText maxFontSizeMultiplier={1} style={[s.text, small && { fontSize: 12 }, primary && { color: "#FFFFFF" }]}>{label}</NsText></UiPressable>;
+export function NsDetailButton({ label, primary = false, onPress, disabled = false, width, icon, height = 40, testID, small = false, grow = false, raised = false, soft = false }: { label: string; primary?: boolean; onPress: () => void; disabled?: boolean; width?: number; icon?: IconName | "open"; height?: number; testID?: string; small?: boolean; grow?: boolean; raised?: boolean; soft?: boolean }) {
+  const { s, c, dark } = useDetailButtonStyles();
+  return <UiPressable testID={testID} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} hitSlop={4} style={[s.button, grow && { flex: 1 }, primary ? s.primary : small ? s.small : s.secondary, raised && { backgroundColor: c.ctlBg, boxShadow: c.liftSm }, soft && { backgroundColor: dark ? c.ctlBg : c.accSoft, boxShadow: dark ? c.liftSm : "none" }, { height }, width !== undefined && { width }, disabled && { opacity: 0.4 }]}>{icon ? <NsDetailIcon name={icon} size={small ? 12 : 15} color={primary ? "#FFFFFF" : c.ink} /> : null}<NsText maxFontSizeMultiplier={1} style={[s.text, small && { fontSize: 12 }, soft && { color: dark ? c.acc : c.accInk }, primary && { color: "#FFFFFF" }]}>{label}</NsText></UiPressable>;
 }
 const useDetailButtonStyles = createNsStyles((c, dark) => StyleSheet.create({ button: { flexDirection: "row", gap: 6, alignItems: "center", justifyContent: "center", borderRadius: 10 }, secondary: { paddingHorizontal: 12, backgroundColor: dark ? "transparent" : c.card, boxShadow: `inset 0 0 0 1px ${dark ? "rgba(255,255,255,.18)" : c.line}` }, primary: { paddingHorizontal: 14, backgroundColor: c.acc }, small: { paddingHorizontal: 8, gap: 4, backgroundColor: dark ? "transparent" : c.card, borderRadius: 6, boxShadow: `inset 0 0 0 1px ${dark ? "rgba(255,255,255,.18)" : c.line}` }, text: { color: c.ink, fontSize: 14, lineHeight: 20, fontWeight: "600" } }));
 
 export function NsDetailSheetObject({ person, sub, right }: { person: NsDetailPerson; sub: string; right?: string }) {
-  const { s } = useSheetObjectStyles(); const [i,b] = nsAvatarPick(person.initial, person.seed, false);
+  const { s } = useSheetObjectStyles(); const [i,b] = nsAvatarPick(person.initial, person.seed, false, person.avatar);
   return <View style={s.object}><View style={s.avatar}><View style={[StyleSheet.absoluteFill, s.ring]} /><NsHuman i={i} b={b} size={36} /></View><View style={s.main}><NsText maxFontSizeMultiplier={1} style={s.name} numberOfLines={1}>{person.name}</NsText><NsText maxFontSizeMultiplier={1} style={s.sub} numberOfLines={1}>{sub}</NsText></View>{right ? <NsText maxFontSizeMultiplier={1} style={s.right}>{right}</NsText> : null}</View>;
 }
 const useSheetObjectStyles = createNsStyles(c => StyleSheet.create({ object: { minHeight: 56, paddingVertical: 10, paddingHorizontal: 12, gap: 10, flexDirection: "row", alignItems: "center", borderRadius: 12, backgroundColor: c.well }, avatar: { width: 36, height: 36, borderRadius: 18, overflow: "hidden" }, ring: { borderRadius: 18, boxShadow: `inset 0 0 0 1px ${c.chipRing}` }, main: { flex: 1, minWidth: 0, gap: 1 }, name: { color: c.ink, fontSize: 14, lineHeight: 20, fontWeight: "600" }, sub: { color: c.ink2, fontSize: 12, lineHeight: 16 }, right: { color: c.ink2, fontSize: 12, lineHeight: 20 } }));

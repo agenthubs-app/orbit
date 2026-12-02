@@ -1,10 +1,10 @@
 {
-  "batch": "AA",
-  "scope": "App network-detail-mobile.html 9–22",
-  "sourceBase": "86068d276d7890d584393eff1654a017455943aa",
-  "appVersion": "orbit-app 0.1.0; working tree additions in the listed batch paths",
+  "batch": "AB",
+  "scope": "App network-detail boards 9–22 remaining 42 native regions, edit/reach/log route switches, contact/network integrations",
+  "sourceBase": "61a60bea5",
+  "appVersion": "orbit-app 0.1.0; AA 61a60bea5 + AB path-scoped commit (commit SHA in final batch JSON)",
   "webImpact": "Read-only design/behavior references; no Web/API/schema/contract changes",
-  "pixelEvidenceRoot": "/tmp/orbit-AA",
+  "pixelEvidenceRoot": "/tmp/orbit-AB",
   "pixelSummary": [
     {
       "key": "nd-9-light-page",
@@ -28,7 +28,7 @@
       "overBands": 0,
       "unattributed": 0,
       "pass": true,
-      "source": "/tmp/orbit-AA/gate-second"
+      "source": "/tmp/orbit-AB/gate-third"
     },
     {
       "key": "nd-10-dark-sheet",
@@ -36,7 +36,7 @@
       "overBands": 0,
       "unattributed": 0,
       "pass": true,
-      "source": "/tmp/orbit-AA/gate-second"
+      "source": "/tmp/orbit-AB/gate-third"
     },
     {
       "key": "nd-11-light-page",
@@ -71,6 +71,166 @@
       "source": "/tmp/orbit-AA/gate-second"
     },
     {
+      "key": "nd-12-light-page",
+      "raw": 0.0047,
+      "overBands": 2,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-12-light-bar",
+      "raw": 0.0097,
+      "overBands": 0,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-12-dark-page",
+      "raw": 0.0048,
+      "overBands": 2,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-12-dark-bar",
+      "raw": 0.0088,
+      "overBands": 0,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-13-light-page",
+      "raw": 0.0189,
+      "overBands": 5,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-13-light-bar",
+      "raw": 0.0097,
+      "overBands": 0,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-13-dark-page",
+      "raw": 0.0215,
+      "overBands": 5,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-13-dark-bar",
+      "raw": 0.0088,
+      "overBands": 0,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-14-light-page",
+      "raw": 0.0321,
+      "overBands": 8,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-tnum-final"
+    },
+    {
+      "key": "nd-14-light-bar",
+      "raw": 0.0369,
+      "overBands": 1,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-tnum-final"
+    },
+    {
+      "key": "nd-14-dark-page",
+      "raw": 0.0319,
+      "overBands": 8,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-tnum-final"
+    },
+    {
+      "key": "nd-14-dark-bar",
+      "raw": 0.0375,
+      "overBands": 1,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-tnum-final"
+    },
+    {
+      "key": "nd-15-light-page",
+      "raw": 0.0127,
+      "overBands": 5,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-tnum-final"
+    },
+    {
+      "key": "nd-15-light-bar",
+      "raw": 0.0392,
+      "overBands": 2,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-tnum-final"
+    },
+    {
+      "key": "nd-15-dark-page",
+      "raw": 0.0124,
+      "overBands": 5,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-tnum-final"
+    },
+    {
+      "key": "nd-15-dark-bar",
+      "raw": 0.0384,
+      "overBands": 2,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-tnum-final"
+    },
+    {
+      "key": "nd-16-light-page",
+      "raw": 0.0294,
+      "overBands": 6,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-16-light-bar",
+      "raw": 0.0049,
+      "overBands": 0,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-16-dark-page",
+      "raw": 0.0291,
+      "overBands": 6,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-16-dark-bar",
+      "raw": 0.0049,
+      "overBands": 0,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
       "key": "nd-17-light-sheet",
       "raw": 0.0049,
       "overBands": 0,
@@ -87,12 +247,28 @@
       "source": "/tmp/orbit-AA/gate-first"
     },
     {
+      "key": "nd-18-light-sheet",
+      "raw": 0.0118,
+      "overBands": 3,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-18-dark-sheet",
+      "raw": 0.0117,
+      "overBands": 3,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
       "key": "nd-19-light-sheet",
       "raw": 0.0122,
       "overBands": 2,
       "unattributed": 0,
       "pass": true,
-      "source": "/tmp/orbit-AA/gate-first"
+      "source": "/tmp/orbit-AB/gate-third"
     },
     {
       "key": "nd-19-dark-sheet",
@@ -100,17 +276,183 @@
       "overBands": 1,
       "unattributed": 0,
       "pass": true,
-      "source": "/tmp/orbit-AA/gate-first"
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-20-light-page",
+      "raw": 0.0114,
+      "overBands": 6,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-20-light-toast",
+      "raw": 0.0298,
+      "overBands": 1,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-20-dark-page",
+      "raw": 0.0129,
+      "overBands": 6,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-20-dark-toast",
+      "raw": 0.0297,
+      "overBands": 1,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-21-light-sheet",
+      "raw": 0.008,
+      "overBands": 1,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-21-dark-sheet",
+      "raw": 0.0071,
+      "overBands": 1,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-22-light-page",
+      "raw": 0.008,
+      "overBands": 4,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-22-dark-page",
+      "raw": 0.0087,
+      "overBands": 4,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-11-y550-light-page",
+      "raw": 0.0074,
+      "overBands": 2,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-11-y550-dark-page",
+      "raw": 0.0073,
+      "overBands": 2,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-11-y700-light-page",
+      "raw": 0.0094,
+      "overBands": 3,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-11-y700-dark-page",
+      "raw": 0.0089,
+      "overBands": 3,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-third"
+    },
+    {
+      "key": "nd-12-y428-light-page",
+      "raw": 0.0158,
+      "overBands": 4,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-note"
+    },
+    {
+      "key": "nd-12-y428-dark-page",
+      "raw": 0.0172,
+      "overBands": 4,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-note"
+    },
+    {
+      "key": "nd-15-y160-light-page",
+      "raw": 0.016,
+      "overBands": 5,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-tnum-final"
+    },
+    {
+      "key": "nd-15-y160-dark-page",
+      "raw": 0.0151,
+      "overBands": 5,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-tnum-final"
+    },
+    {
+      "key": "nd-9-list-light-list",
+      "raw": 0,
+      "overBands": 0,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-9-list-dark-list",
+      "raw": 0,
+      "overBands": 0,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-second"
+    },
+    {
+      "key": "nd-20-list-light-list",
+      "raw": 0.0189,
+      "overBands": 4,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-list-final"
+    },
+    {
+      "key": "nd-20-list-dark-list",
+      "raw": 0.0208,
+      "overBands": 4,
+      "unattributed": 0,
+      "pass": true,
+      "source": "/tmp/orbit-AB/gate-list-final"
     }
   ],
-  "routeSwitches": [],
+  "routeSwitches": [
+    "/contacts/edit/[id] -> NsContactEditScreen",
+    "/contacts/reach/[id] -> NsContactReachScreen",
+    "/contacts/log?contactId= -> NsContactLogScreen (new; optional/array contactId, actor/focus/server guards, keyed session)"
+  ],
   "sharedRegistrations": {
-    "policy": "Mixed AA/C2 working changes are deliberately excluded from the AA commit. Merge together without discarding either batch.",
+    "policy": "Mixed AA/C2/C3/shared working changes are excluded from AB commit. /contacts/log entries were appended in the working tree; merge them with the other batches without discarding their entries.",
     "APP_ROUTES": [
-      "/showcase/ns/network-detail"
+      "/showcase/ns/network-detail",
+      "/contacts/log"
     ],
     "integratedFeatureRoutes": [
-      "/showcase/ns/network-detail"
+      "/showcase/ns/network-detail",
+      "/contacts/log"
     ],
     "PAGE_OFFLINE_INVENTORY": [
       {
@@ -119,6 +461,14 @@
         "classification": "device-only",
         "reads": "bundled fixtures",
         "offline": "render normally"
+      },
+      {
+        "file": "app/contacts/log.tsx",
+        "path": "/contacts/log",
+        "classification": "local-first",
+        "sprint": "R11a",
+        "reads": "contacts mirror + self-profile copy; online event options",
+        "offline": "cached reads; note save requires network"
       }
     ],
     "OFFLINE_READ_SURFACES": [
@@ -182,26 +532,28 @@
       "networkDetailNs.unlinkEffect2": "label",
       "networkDetailNs.unlinkEffect3": "label"
     },
-    "copyQa": "Official check: 48 unregistered kinds + 2 same-word JA/ZH suspects. Read-only check using proposed kinds: only 本人 and 要点：{value} suspects; other rules 0. Shared copy-kinds.ts was not edited.",
+    "copyQa": "Official: 48 missing kinds + 2 JA/ZH same-word suspects; proposed 48-kind read-only check: kind/length/tone/empty/placeholders 0, only 本人 / 要点：{value} suspects remain. copy-kinds.ts is outside AB file boundaries and remains untouched.",
     "otherBaseline": "APP_ROUTES ordering and events/[id]/people offline registration remain shared work.",
     "CODEX-NSA2": "AA table/status are working additions in §9; file contains C2 additions too, so coordinator must merge/commit this file."
   },
   "sharedIntegration": [
     {
-      "owner": "src/ns/pages/contact/NsContactScreen.tsx",
-      "actions": [
-        "onLog -> /contacts/log?contactId=<encoded>",
-        "Replace menu presentation with NsDetailMenuSheet",
-        "Mount NsContactActionsScreen keyed by contactId+action; preserve original deletion hook, onSaved/onMerged connection refresh, onUnlinked and cancel/back semantics"
+      "owner": "NsContactScreen",
+      "implemented": [
+        "Record -> /contacts/log?contactId=<encoded>",
+        "NsDetailMenuSheet + NsContactActionsScreen keyed by contactId/action",
+        "Original Invite callbacks, local refresh, merged route replacement, unlink handling and useDeleteContact delegation retained",
+        "Avatar choice preserved in detail previews",
+        "Accepted log receipts survive the full-page route return before the mirror catches up; transient five-minute memory is isolated by actor/session/server/contact and deduped by existing timeline logic"
       ]
     },
     {
-      "owner": "src/ns/pages/network/NsNetworkScreen.tsx / NsNetworkView.tsx",
-      "actions": [
-        "memo entry -> /contacts/log",
-        "Use NsNetworkSkeletonView, NsNetworkEmptyState and NsNetworkDeleteToast through explicit live slots; preserve original mirror, filters and delete/undo queue",
-        "Empty-state chip removal and clear must update the existing controller",
-        "Point-filter query/count capability must be specified before boards 21/22 can be wired; never filter only the loaded page and claim a global count"
+      "owner": "NsNetworkScreen / NsNetworkView",
+      "implemented": [
+        "Record -> /contacts/log",
+        "Full initial skeleton; ready filtered/search no-match slot; remove/clear update existing controller",
+        "NS delete Toast; original delete/outbox cancel/restore path, hidden IDs and 5s lifetime retained",
+        "Unsupported point filters remain absent from live queries/counts"
       ]
     }
   ],
@@ -214,15 +566,34 @@
     "Existing network controller has no point-filter query/count. Boards 21/22 point group is fixture-only pending shared specification."
   ],
   "verification": {
-    "originalBehavior": "64/64: /tmp/orbit-AA/baseline.log",
-    "newBehavior": "19/19 candidate adapters + model: /tmp/orbit-AA/candidate-routes-final.log. Planned route adapters built in memory; actual route files remain old. Direct-screen suite 15/15, deletion delegation 1/1, loading/retry regression 1 fail -> 1 pass.",
-    "offlineReadAudit": "34 unregistered/3 invalid -> 25/3; nine AA surfaces resolved, no claim of whole-repo pass",
-    "routeCoverage": "13/15; existing sort and people offline registration failures",
-    "crossEndRoundTrip": "Not run; tests use recorded/stub API boundaries, no production writes or paid AI",
-    "notVerified": "Shared main-contact/network wiring; point-filter query/count; expanded scheduling duration contract",
-    "types": "Own source optional-property/icon errors fixed; final full tsc only known tests/ios-scene-lifecycle-config.test.ts:47 TS18048. /tmp/orbit-AA/tsc-{first,second,third,final}.log",
-    "copyIcons": "Showcase 3 literal strings removed into fixtures; final 9/10, only existing agent-ledger 46>42. Ionicons 5/5; AA hard-coded copy violations zero. /tmp/orbit-AA/copy-icons-final.log",
-    "graph": "Pre-edit impact evidence in /tmp/orbit-AA/impact-*.json; route registry HIGH 136 warned. UNKNOWN results confirmed with text references. Pre-commit complete raw graph analysis: /tmp/orbit-AA/detect-before-commit-raw.json."
+    "beforeBehavior": "68/68 /tmp/orbit-AB/behavior-before.log (interrupted-run baseline)",
+    "entryTDD": "2 failures before wiring -> new entry/loading/filter and Invite callback tests pass; /tmp/orbit-AB/entry-red.log and behavior-final.log; full-page optimistic receipt regression: 1 fail -> pass (/tmp/orbit-AB/optimistic-log-{red,final}.log); reach adapter: old screen rejection 1 fail -> pass (/tmp/orbit-AB/reach-route-red.log, behavior-final-3.log)",
+    "actualBehavior": "86/86 targeted screen/model/actual-route tests; all three new screens, private/focus/account/server guards, arrays, Invite callbacks, offline delete undo and canonical note behavior pass. /tmp/orbit-AB/behavior-final-3.log",
+    "types": "Initial own inventory owner AB was rejected by existing enum and corrected to R11a. Final full check leaves only existing tests/ios-scene-lifecycle-config.test.ts:47 TS18048 (entry possibly undefined). /tmp/orbit-AB/tsc-final-5.log",
+    "registrationCopyIcons": "21/23; only existing agent-ledger 46>42 hardcoded copy and events/[id]/people missing offline inventory. Own log registration and Ionicons checks pass. /tmp/orbit-AB/registration-copy-final.log",
+    "copyQA": "48 kinds remain shared work; proposed 48 entries read-only check passes all rules except two same-word suspects. /tmp/orbit-AB/copy-qa-{before,proposed}.json",
+    "readAudit": "25 unregistered / 2 invalid; no new network-detail omissions. Shared AA nine consumer registrations remain in mixed working files. Existing NsNetworkScreen restore, old NetworkScreen orphan and task computed anchor need shared cleanup. /tmp/orbit-AB/read-audit-final-2.json",
+    "native": {
+      "networkDetail": {
+        "regions": 54,
+        "pass": 54,
+        "fail": 0,
+        "matrix": "pixelSummary",
+        "rasterEvidence": "network-detail-raster-3x.json"
+      },
+      "network": {
+        "regions": 8,
+        "pass": 8,
+        "source": "/tmp/orbit-AB/network-final/summary.json"
+      },
+      "contact": {
+        "regions": 20,
+        "pass": 20,
+        "source": "/tmp/orbit-AB/contact-final/summary.json"
+      }
+    },
+    "crossEndRoundTrip": "Not run. Tests use recorded/stub HTTP boundaries; no claim of deployed Web/App write/read alignment.",
+    "numericFontTDD": "Six real failures at 48/54 -> tnum fontVariant restored from computed font-feature-settings -> all six accepted. Final recapture has 10/10 regions (including four bars), ten residual raster bands measured at <=1 physical device pixel. /tmp/orbit-AB/gate-tnum-final/{summary.json,accepted/summary.json}; measure-tnum-final.json; tnum-row-{design,app@3x}.png"
   },
   "preservedOldScreens": [
     "ContactEditScreen",
@@ -231,8 +602,8 @@
     "InviteConnectionSheets",
     "original scheduling picker"
   ],
-  "operational": "No push/deploy/production writes. Existing Metro :8093 and other shared servers kept running.",
-  "status": "partial: native gate interrupted by the externally unavailable Metro; no business route switched",
+  "operational": "No push/deploy/production writes, paid model calls, API/contract/Web/common-layer edits, or old-screen deletion. Shared Metro :8093 was reused and never stopped/restarted; broken shared design :3320 left untouched, existing same-source :3343 used.",
+  "status": "App scope complete: 54/54 native regions accepted, all three routes switched and both first-level regressions pass; mixed shared registrations remain coordinator work",
   "firstGateSummary": [
     {
       "key": "nd-11-light-page",
@@ -417,55 +788,12 @@
       "pass": false
     }
   ],
-  "pendingNativeRegions": [
-    "nd-12-light-page",
-    "nd-12-light-bar",
-    "nd-12-dark-page",
-    "nd-12-dark-bar",
-    "nd-13-light-page",
-    "nd-13-light-bar",
-    "nd-13-dark-page",
-    "nd-13-dark-bar",
-    "nd-14-light-page",
-    "nd-14-light-bar",
-    "nd-14-dark-page",
-    "nd-14-dark-bar",
-    "nd-15-light-page",
-    "nd-15-light-bar",
-    "nd-15-dark-page",
-    "nd-15-dark-bar",
-    "nd-16-light-page",
-    "nd-16-light-bar",
-    "nd-16-dark-page",
-    "nd-16-dark-bar",
-    "nd-18-light-sheet",
-    "nd-18-dark-sheet",
-    "nd-20-light-page",
-    "nd-20-light-toast",
-    "nd-20-dark-page",
-    "nd-20-dark-toast",
-    "nd-21-light-sheet",
-    "nd-21-dark-sheet",
-    "nd-22-light-page",
-    "nd-22-dark-page",
-    "nd-11-y550-light-page",
-    "nd-11-y550-dark-page",
-    "nd-11-y700-light-page",
-    "nd-11-y700-dark-page",
-    "nd-12-y428-light-page",
-    "nd-12-y428-dark-page",
-    "nd-15-y160-light-page",
-    "nd-15-y160-dark-page",
-    "nd-9-list-light-list",
-    "nd-9-list-dark-list",
-    "nd-20-list-light-list",
-    "nd-20-list-dark-list"
-  ],
+  "pendingNativeRegions": [],
   "pixelNotes": [
-    "10/17/19 complete panels accepted light+dark. 9 and 11 only first-screen/action-bar regions accepted; scrolling regions still pending.",
-    "17 and 19 use first-gate images because the rendered sheet trees/styles/copy stayed unchanged. 18 changed punctuation, so its old screenshots are deliberately not reused.",
-    "Seven measured raster bands (9: four, 19: three) are <=1 device pixel at 3x; content/layout manually checked. No data/layout exemptions.",
-    "The 26 first-gate regions include real layout failures; they are preserved as before-results, not claimed as final acceptance. Second gate ended at board 12 OPEN_PATH_NOT_CONSUMED and did not emit a complete summary."
+    "Original AA 12 accepted regions retained; menu/delete were sampled again. New remaining 42 regions were captured and corrected; the six true tnum failures were repaired and recaptured, rather than exempted.",
+    "Only measured glyph/icon raster or rounding bands <=1 physical device pixel are attributed; all per-region raws and over-band counts are retained. Some accepted raws exceed .02 under the native per-band raster policy.",
+    "Snapshot loops with invalid list references are retained. A fixed Toast and Tab occluded the unscrolled reference while native content was scrolled 100pt. nd-20-list now hides those two fixed reference layers only for the full four-row list probe. Normal page/toast/network regions still verify the actual overlays. designRemove did not execute in the ordinary-board path; the suite uses supported designCss instead.",
+    "Computed font-feature-settings revealed the missing tnum. Restored fontVariant tabular-nums only on design-enabled numeric rows and slot group titles. Final light/dark/scroll captures were inspected; ten residual raster bands have dx=0, dy=1 physical device pixel. Earlier failures and invalid-reference runs remain intact. RULES/brief-app overrides the legacy three-round cap; no font or route work is deferred."
   ],
   "metroIncident": {
     "evidence": "/tmp/orbit-AA/metro-unavailable.txt; /tmp/orbit-AA/gate-second.log",
@@ -473,32 +801,395 @@
     "action": "No server stop/restart performed. Coordinator restoration requested under RULES #3; remaining UI verification and route changes depend on it."
   },
   "pendingRoutePlan": {
-    "contacts/edit/[id]": "After nd-11 scrolling light/dark passes, replace ContactEditScreen import/render with NsContactEditScreen; keep actor/focus/server/id guards and key.",
-    "contacts/reach/[id]": "After nd-14/15/16 light/dark including scrolled picker passes, replace ContactReachScreen import/render with NsContactReachScreen; keep guards/key.",
-    "contacts/log.tsx": "import { useIsFocused, useLocalSearchParams } from \"expo-router\";\nimport { useOrbitAuthSession } from \"../../src/api/AuthSessionProvider\";\nimport { useOrbitApiBaseUrl } from \"../../src/api/ApiBaseUrlProvider\";\nimport { withOrbitPrivateRoute } from \"../../src/components/OrbitRouteAccessBoundary\";\nimport { NsContactLogScreen } from \"../../src/ns/pages/network-detail/NsContactLogScreen\";\n\nfunction ContactLogRoute() {\n  const focused = useIsFocused();\n  const auth = useOrbitAuthSession();\n  const server = useOrbitApiBaseUrl();\n  const { contactId } = useLocalSearchParams<{ contactId?: string | string[] }>();\n  const id = Array.isArray(contactId) ? contactId[0] : contactId;\n  const enabled = focused && auth.ready && auth.signedIn && server.ready && Boolean(auth.actorId);\n  return enabled ? <NsContactLogScreen key={`${auth.actorId}:${id ?? \"choose\"}`} contactId={id} /> : null;\n}\nexport default withOrbitPrivateRoute(ContactLogRoute);\n",
-    "registration": "Register /contacts/log in APP_ROUTES and integratedFeatureRoutes; classify local-first with contacts + self-profile copy and online-only save, then regenerate offline page inventory. This route does not exist yet."
+    "registration": "Coordinator merges /contacts/log and AA showcase/consumer records from mixed shared working files."
   },
-  "resumeNativeCommand": "../../.claude/skills/coord/scripts/gate-lane.sh app node scripts/visual/ns-gate.mjs --suite scripts/visual/ns-views/network-detail.json --only nd-12,nd-13,nd-14,nd-15,nd-16,nd-18,nd-20,nd-21,nd-22,nd-11-y550,nd-11-y700,nd-12-y428,nd-15-y160,nd-9-list,nd-20-list --udid B75795F2-B563-49BB-B8FA-47A74475C9FB --out /tmp/orbit-AA/gate-remaining",
   "uncommittedSharedFiles": [
     "src/view-models/app-routes.ts",
     "scripts/page-offline-inventory.ts",
     "tests/app-wide-route-coverage.test.ts",
     "docs/offline/page-inventory.md",
     "src/data/offline-read/route-domain-inventory.ts",
-    "docs/designs/redesign-2026-10/sprints/NS-app/CODEX-NSA2.md §9"
+    "scripts/audit-offline-read-surfaces.ts"
   ],
   "graphReview": {
-    "scope": "all; full LocalBackend detect_changes payload because the CLI formatter hides symbols after its display limit",
-    "summary": {
-      "changed_count": 409,
-      "affected_count": 39,
-      "changed_files": 79,
-      "risk_level": "critical"
+    "repository": "orbit /Users/li/work/orbit; same checkout",
+    "preEdit": "Known SIGSEGV exception in AB brief used per-symbol rg reference lists; no empty graph result treated as unused. /tmp/orbit-AB/references-resume.json",
+    "preCommit": "Full detect_changes scope all: 166 symbols / 68 files / 16 processes, CRITICAL; scope staged: 67 symbols / exactly 22 AB files / 13 processes, HIGH. Both raw results complete, with no partial/truncated/error. /tmp/orbit-AB/detect-before-commit-raw.json and detect-staged-final-raw.json. New unindexed helpers/routes additionally confirmed by final-new-symbol-references.txt and actual route/render tests.",
+    "riskResponse": "CRITICAL aggregate graph warning reported; mixed root-shell/profile/calendar/Web/shared edits excluded from AB commit. Edit/reach/log retain original identity/focus/server guards and parameters. No old screen deleted. Staged HIGH is retained as reported; affected showcase/detail flows are covered by 54 native regions, 8 network and 20 contact regression regions, and 86 behavior/model/route cases.",
+    "tnumPreEdit": "orbit at /Users/li/work/orbit, same worktree; index 29e7174e, 3 commits behind. NumberList LOW 7 upstream/2 direct; MeetingSlotsView LOW 4 upstream/2 direct, showcase flow. Reach route/screen UNKNOWN zero edges confirmed with rg and actual adapter tests; not treated as unused. /tmp/orbit-AB/impact-tnum.json; tnum-references.txt",
+    "newSymbolReferences": "/tmp/orbit-AB/final-new-symbol-references.txt"
+  },
+  "AB": {
+    "status": "App scope complete; shared-file registration handoff pending",
+    "physicalFailures": [],
+    "rootCauseEvidence": [
+      "/tmp/orbit-AB/calendar-numeric-font-probe.json",
+      "/tmp/orbit-AB/numeric-scope-probe.json",
+      "/tmp/orbit-AB/measure-tnum-final.json"
+    ],
+    "deviations": [
+      "45-minute option not implemented; retain 30/60/90 contract",
+      "Point-filter queries/counts not implemented; fixture-only design group"
+    ],
+    "needsFromShared": [
+      "Merge /contacts/log and existing AA showcase entries in app-routes.ts, page-offline-inventory.ts, app-wide-route-coverage.test.ts and generated docs/offline/page-inventory.md",
+      "Merge the AA nine consumer surfaces from the two mixed offline-audit files",
+      "Register the exact 48 copyKinds entries in sharedRegistrations.copyKinds; review JA/ZH same-word suspects 本人 and 要点：{value}",
+      "Shared baseline read audit cleanup: NsNetworkScreen restore, old NetworkScreen orphan and stale task computed-path anchor"
+    ],
+    "notDone": [
+      "48 copy-kind registrations in shared copy-kinds.ts",
+      "Commit mixed shared registry/audit changes through coordinator"
+    ]
+  },
+  "priorAA": {
+    "batch": "AA",
+    "sourceBase": "86068d276d7890d584393eff1654a017455943aa",
+    "pixelSummary": [
+      {
+        "key": "nd-9-light-page",
+        "raw": 0.003,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true,
+        "source": "/tmp/orbit-AA/gate-second"
+      },
+      {
+        "key": "nd-9-dark-page",
+        "raw": 0.0037,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true,
+        "source": "/tmp/orbit-AA/gate-second"
+      },
+      {
+        "key": "nd-10-light-sheet",
+        "raw": 0.0057,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "source": "/tmp/orbit-AA/gate-second"
+      },
+      {
+        "key": "nd-10-dark-sheet",
+        "raw": 0.0064,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "source": "/tmp/orbit-AA/gate-second"
+      },
+      {
+        "key": "nd-11-light-page",
+        "raw": 0.0029,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "source": "/tmp/orbit-AA/gate-second"
+      },
+      {
+        "key": "nd-11-light-bar",
+        "raw": 0.0097,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "source": "/tmp/orbit-AA/gate-second"
+      },
+      {
+        "key": "nd-11-dark-page",
+        "raw": 0.003,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "source": "/tmp/orbit-AA/gate-second"
+      },
+      {
+        "key": "nd-11-dark-bar",
+        "raw": 0.0088,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "source": "/tmp/orbit-AA/gate-second"
+      },
+      {
+        "key": "nd-17-light-sheet",
+        "raw": 0.0049,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "source": "/tmp/orbit-AA/gate-first"
+      },
+      {
+        "key": "nd-17-dark-sheet",
+        "raw": 0.0049,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "source": "/tmp/orbit-AA/gate-first"
+      },
+      {
+        "key": "nd-19-light-sheet",
+        "raw": 0.0122,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true,
+        "source": "/tmp/orbit-AA/gate-first"
+      },
+      {
+        "key": "nd-19-dark-sheet",
+        "raw": 0.0125,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true,
+        "source": "/tmp/orbit-AA/gate-first"
+      }
+    ],
+    "verification": {
+      "originalBehavior": "64/64: /tmp/orbit-AA/baseline.log",
+      "newBehavior": "19/19 candidate adapters + model: /tmp/orbit-AA/candidate-routes-final.log. Planned route adapters built in memory; actual route files remain old. Direct-screen suite 15/15, deletion delegation 1/1, loading/retry regression 1 fail -> 1 pass.",
+      "offlineReadAudit": "34 unregistered/3 invalid -> 25/3; nine AA surfaces resolved, no claim of whole-repo pass",
+      "routeCoverage": "13/15; existing sort and people offline registration failures",
+      "crossEndRoundTrip": "Not run; tests use recorded/stub API boundaries, no production writes or paid AI",
+      "notVerified": "Shared main-contact/network wiring; point-filter query/count; expanded scheduling duration contract",
+      "types": "Own source optional-property/icon errors fixed; final full tsc only known tests/ios-scene-lifecycle-config.test.ts:47 TS18048. /tmp/orbit-AA/tsc-{first,second,third,final}.log",
+      "copyIcons": "Showcase 3 literal strings removed into fixtures; final 9/10, only existing agent-ledger 46>42. Ionicons 5/5; AA hard-coded copy violations zero. /tmp/orbit-AA/copy-icons-final.log",
+      "graph": "Pre-edit impact evidence in /tmp/orbit-AA/impact-*.json; route registry HIGH 136 warned. UNKNOWN results confirmed with text references. Pre-commit complete raw graph analysis: /tmp/orbit-AA/detect-before-commit-raw.json."
     },
-    "ownChangedSymbols": 300,
-    "ownAffectedProcesses": 34,
-    "otherAffectedProcesses": "5 Web NsPlanTypeView flows belong to other working changes",
-    "completeness": "No partial/truncated/error signals in the raw result; changed_symbols contains all 409 results",
-    "riskResponse": "CRITICAL aggregate was reported. Existing business routes remain unchanged; only AA-owned candidate files are committed. Baseline/shared failures remain explicit, not waived."
+    "status": "partial: native gate interrupted by the externally unavailable Metro; no business route switched",
+    "firstGateSummary": [
+      {
+        "key": "nd-11-light-page",
+        "raw": 0.1833,
+        "overBands": 17,
+        "unattributed": 17,
+        "pass": false
+      },
+      {
+        "key": "nd-11-light-bar",
+        "raw": 0.0097,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "nd-11-dark-page",
+        "raw": 0.0831,
+        "overBands": 16,
+        "unattributed": 16,
+        "pass": false
+      },
+      {
+        "key": "nd-11-dark-bar",
+        "raw": 0.0088,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "nd-12-light-page",
+        "raw": 0.0208,
+        "overBands": 6,
+        "unattributed": 6,
+        "pass": false
+      },
+      {
+        "key": "nd-12-light-bar",
+        "raw": 0.0097,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "nd-12-dark-page",
+        "raw": 0.0483,
+        "overBands": 6,
+        "unattributed": 6,
+        "pass": false
+      },
+      {
+        "key": "nd-12-dark-bar",
+        "raw": 0.0088,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "nd-14-light-page",
+        "raw": 0.0405,
+        "overBands": 8,
+        "unattributed": 8,
+        "pass": false
+      },
+      {
+        "key": "nd-14-light-bar",
+        "raw": 0.053,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "nd-14-dark-page",
+        "raw": 0.04,
+        "overBands": 8,
+        "unattributed": 8,
+        "pass": false
+      },
+      {
+        "key": "nd-14-dark-bar",
+        "raw": 0.053,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "nd-15-light-page",
+        "raw": 0.0834,
+        "overBands": 14,
+        "unattributed": 14,
+        "pass": false
+      },
+      {
+        "key": "nd-15-light-bar",
+        "raw": 0.0455,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "nd-15-dark-page",
+        "raw": 0.0907,
+        "overBands": 15,
+        "unattributed": 15,
+        "pass": false
+      },
+      {
+        "key": "nd-15-dark-bar",
+        "raw": 0.0444,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "nd-16-light-page",
+        "raw": 0.1001,
+        "overBands": 10,
+        "unattributed": 10,
+        "pass": false
+      },
+      {
+        "key": "nd-16-light-bar",
+        "raw": 0.0049,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "nd-16-dark-page",
+        "raw": 0.0826,
+        "overBands": 9,
+        "unattributed": 9,
+        "pass": false
+      },
+      {
+        "key": "nd-16-dark-bar",
+        "raw": 0.0049,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "nd-17-light-sheet",
+        "raw": 0.0049,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "nd-17-dark-sheet",
+        "raw": 0.0049,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "nd-18-light-sheet",
+        "raw": 0.0121,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "nd-18-dark-sheet",
+        "raw": 0.012,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "nd-19-light-sheet",
+        "raw": 0.0122,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "nd-19-dark-sheet",
+        "raw": 0.0125,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      }
+    ],
+    "metroIncident": {
+      "evidence": "/tmp/orbit-AA/metro-unavailable.txt; /tmp/orbit-AA/gate-second.log",
+      "observed": "No :8093 listener or Metro process; IPv4/IPv6 connection refused. Gate stopped while opening board 12.",
+      "action": "No server stop/restart performed. Coordinator restoration requested under RULES #3; remaining UI verification and route changes depend on it."
+    }
+  },
+  "fileManifest": [
+    "repos/orbit-app/app/contacts/edit/[id].tsx",
+    "repos/orbit-app/app/contacts/reach/[id].tsx",
+    "repos/orbit-app/app/contacts/log.tsx",
+    "repos/orbit-app/app/showcase/ns/network-detail.tsx",
+    "repos/orbit-app/scripts/visual/ns-views/network-detail.json",
+    "repos/orbit-app/scripts/visual/ns-views/network-detail-attribution.json",
+    "repos/orbit-app/scripts/visual/ns-views/network-detail-raster-3x.json",
+    "repos/orbit-app/scripts/visual/ns-views/network-detail-report.json",
+    "repos/orbit-app/src/ns/network-detail-components.tsx",
+    "repos/orbit-app/src/ns/pages/contact/NsContactScreen.tsx",
+    "repos/orbit-app/src/ns/pages/network/NsNetworkScreen.tsx",
+    "repos/orbit-app/src/ns/pages/network/NsNetworkView.tsx",
+    "repos/orbit-app/src/ns/pages/network-detail/NsContactLogView.tsx",
+    "repos/orbit-app/src/ns/pages/network-detail/NsContactLogScreen.tsx",
+    "repos/orbit-app/src/ns/pages/network-detail/NsContactReachView.tsx",
+    "repos/orbit-app/src/ns/pages/network-detail/NsMeetingSlotsView.tsx",
+    "repos/orbit-app/src/ns/pages/network-detail/NsNetworkDetailView.tsx",
+    "repos/orbit-app/src/ns/pages/network-detail/ns-network-detail-model.ts",
+    "repos/orbit-app/tests/network-screen.test.tsx",
+    "repos/orbit-app/tests/ns-network-detail-routes.test.ts",
+    "repos/orbit-app/tests/ns-network-detail-model.test.ts",
+    "docs/designs/redesign-2026-10/sprints/NS-app/CODEX-NSA2.md"
+  ],
+  "sourceSha256": {
+    "repos/orbit-app/app/contacts/edit/[id].tsx": "0a72cc8e433d385f60013ae36de5048269cffd79cbf7aa661cf4ee998dd976fd",
+    "repos/orbit-app/app/contacts/reach/[id].tsx": "4556a2745d838104d44435a180e1570a60c717f59c1e654cd11c997e91486421",
+    "repos/orbit-app/app/contacts/log.tsx": "513bb0bc0f17f62d69ac48d242d2da47a9106746d289a51e101fd6891da996a8",
+    "repos/orbit-app/app/showcase/ns/network-detail.tsx": "5763f78c2d0ecfdd6e23980677c8913867ec6fe7ab1cee3b8490389b60936d07",
+    "repos/orbit-app/scripts/visual/ns-views/network-detail.json": "0f20f5da641f8a2814321598cbd0723ce4e091547c8d4eefba7d8451c7697955",
+    "repos/orbit-app/scripts/visual/ns-views/network-detail-attribution.json": "a370b638fb82e3017cb726f5607ad1c2c1e66fcdcc78893203eacf4056d4926f",
+    "repos/orbit-app/scripts/visual/ns-views/network-detail-raster-3x.json": "3cfe15348461510bd5c2f58a0ada12d7f0ddc4ee3feae010e378c0b202acec3a",
+    "repos/orbit-app/src/ns/network-detail-components.tsx": "82eeaf93b43aee7d7dee5f994bb567b6a7eb942668bb9ff437f19c58fc7897d1",
+    "repos/orbit-app/src/ns/pages/contact/NsContactScreen.tsx": "ec9dd347458954ccf0c62934a53732f23aee64c1f1f1f331d1126b9bda3c405f",
+    "repos/orbit-app/src/ns/pages/network/NsNetworkScreen.tsx": "77bf5e50a1e85527e948a85be0aafe6e3301c52deafc61875541bb166292cdb6",
+    "repos/orbit-app/src/ns/pages/network/NsNetworkView.tsx": "13ec4600d9b6e9f3c3c4d13ee43198280a55ec865a4fdf45e36e67315b333e5d",
+    "repos/orbit-app/src/ns/pages/network-detail/NsContactLogView.tsx": "cbd64b3707fcb357d515a93f1b556db8c1343e41172a8dc268ff5063e5cb6ce1",
+    "repos/orbit-app/src/ns/pages/network-detail/NsContactLogScreen.tsx": "e46459e6173b97830d0644003ad0d0700d18e65d7faeecef5d807bda42abdaab",
+    "repos/orbit-app/src/ns/pages/network-detail/NsContactReachView.tsx": "285fb35aa862948a0e5bf564e9a203b4cafa37e7bc23cc52b046150e2192c1a5",
+    "repos/orbit-app/src/ns/pages/network-detail/NsMeetingSlotsView.tsx": "06c5a0e1b3f9a3885fd47eec88cf853bfd704b1ec08b2816adbbd4050324e131",
+    "repos/orbit-app/src/ns/pages/network-detail/NsNetworkDetailView.tsx": "5efa5736273546b861d788d05a3c7b041fb9b9eec678d62a656fa27a4811d41e",
+    "repos/orbit-app/src/ns/pages/network-detail/ns-network-detail-model.ts": "3597bcc873337b9f8c18b866bf9dc1c9a0a0272df934a9b5baedbae56c44c25d",
+    "repos/orbit-app/tests/network-screen.test.tsx": "c943a25733e3dfe6b61a12c82c6fb7ae0242b55d9c12fd0b29b62166c9965121",
+    "repos/orbit-app/tests/ns-network-detail-routes.test.ts": "c53b2570f505bdf9751904a93651640c4991f0686547e35155be75c00ab8f275",
+    "repos/orbit-app/tests/ns-network-detail-model.test.ts": "128f02e9898ba5a6f7226db7697717307849c936854ee3f1ba244ad87d4218b8",
+    "docs/designs/redesign-2026-10/sprints/NS-app/CODEX-NSA2.md": "7bcee346788756e78f02d0237a29783653e4bb7f2877db60193cc4228d7af00f"
   }
 }

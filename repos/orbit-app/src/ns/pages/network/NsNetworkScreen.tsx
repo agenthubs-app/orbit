@@ -2,14 +2,15 @@
 //   useNetworkList（本机镜像 / 服务端分页，与旧页同一查询规则）、useNetworkMerge（计划 / 跟进 id）、useLocalContacts（主卡统计用全部联系人）、
 //   contact-delete-queue（详情页删除后回来的「削除しました · 元に戻す」）、network-model（筛选 / 搜索 / 计数）。
 // 记忆：页签（表示）、筛选、搜索按账户记在内存里，进详情再回来不丢（同旧页 A-R05-10）。
-// 加人入口：名刺スキャン → /contacts/new/scan，招待コード → /contacts/new/invite；交流を記録 → 手入力（/contacts/new/manual）、
-// 交換用 QR → 招待コード页（自带二维码），这两项等 NSA-2 照画板做出专页后改指向（sprints/NS-app/README.md）。
+// 加人入口：名刺スキャン → /contacts/new/scan，招待コード → /contacts/new/invite；交流を記録 → /contacts/log、
+// 交換用 QR → 招待コード页（自带二维码）；交流记录使用 network-detail 完整页。
 import { useLocalSearchParams, useRouter, type Href } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { ContactCardDTO, ContactCardSummaryDTO } from "../../../api/contract/contact-card-page";
 import { useOrbitAuthSession } from "../../../api/AuthSessionProvider";
 import { useToast } from "../../../components/ui";
+import { TOAST_DURATION_MS } from "../../../components/ui/toast-model";
 import { useLocalContacts } from "../../../hooks/useLocalContacts";
 import { useOrbitApiClient } from "../../../hooks/useOrbitApiClient";
 import { useRelationshipInboxBadgeCount } from "../../../hooks/useRelationshipInboxBadgeCount";
@@ -26,6 +27,7 @@ import { useNetworkMerge } from "../../../screens/network/useNetworkMerge";
 import type { NsIllKind } from "../../components";
 import { NsNetworkFilterSheet, type NsFilterGroup } from "./NsNetworkFilterSheet";
 import { NsNetworkView } from "./NsNetworkView";
+import { NsNetworkDeleteToast, NsNetworkEmptyState, NsNetworkSkeletonView } from "../network-detail/NsNetworkDetailView";
 import { nsMonthly, nsNetworkRow, nsStrength, nsStrengthCounts, type NsStrength } from "./ns-network-model";
 import { useNsSelfAvatar } from "../../self-avatar";
 
@@ -83,11 +85,11 @@ export function NsNetworkScreen({ scopeKey, now = () => Date.now() }: { scopeKey
   const hasPlan = goalIds.size > 0;
 
   // 「関係」按服务端档位在本机过滤（「要点」不筛选：11-30 设计删了这组，要点是拼出来的，接口不能按它筛）。
-  const cards = useMemo(() => list.items.filter((card) => !deleted.has(card.id)).filter((card) => {
+  const cards = useMemo(() => list.items.filter((card) => !deleted.ids.has(card.id)).filter((card) => {
     const goalRelated = goalIds.has(card.id) || card.goalRelated === true;
     if (strengths.length) { const tier = nsStrength(card); if (!tier || !strengths.includes(tier)) return false; }
     return true;
-  }), [list.items, deleted, strengths, goalIds]);
+  }), [list.items, deleted.ids, strengths, goalIds]);
   const rows = useMemo(() => cards.slice(0, shown).map((card) => {
     const link = merge.links.get(card.id);
     return nsNetworkRow(card, { followUp: followUpIds.has(card.id), goalLabel: link?.label ?? null, goalRelated: goalIds.has(card.id) || card.goalRelated === true, hasPlan, nowMs, t: tt });
@@ -118,19 +120,29 @@ export function NsNetworkScreen({ scopeKey, now = () => Date.now() }: { scopeKey
 
   const inboxCount = useRelationshipInboxBadgeCount(scopeKey);
   const meName = auth.user?.name?.trim() || auth.user?.email?.trim() || "";
-  const addHref: Record<NsIllKind, string> = { meishi: "/contacts/new/scan", memo: "/contacts/new/manual", qr: "/contacts/new/invite", stack: "/contacts/new/invite" };
+  const addHref: Record<NsIllKind, string> = { meishi: "/contacts/new/scan", memo: "/contacts/log", qr: "/contacts/new/invite", stack: "/contacts/new/invite" };
 
+  const shell = { searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push((query.trim() ? `/search?q=${encodeURIComponent(query.trim())}` : "/search") as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
+          onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: selfAvatar, onMe: () => router.push("/profile" as Href) };
+  const conditions = [
+    ...(query.trim() ? [{ id: "query", label: query.trim(), onRemove: () => { setQuery(""); setShown(PAGE); } }] : []),
+    ...(tab !== "all" ? [{ id: "show", label: t(tab === "goal" ? "network.tabGoal" : "network.tabFollowUp"), onRemove: () => onToggle("show", "all") }] : []),
+    ...strengths.map(value => ({ id: `strength:${value}`, label: t(({ core: "network.ns.strengthCore", active: "network.ns.strengthActiveFilter", fresh: "network.ns.strengthNew", dormant: "network.ns.strengthDormant" } as const)[value]), onRemove: () => onToggle("strength", value) })),
+    ...filters.industries.map(value => ({ id: `industry:${value}`, label: industryOptionLabel(value, language, t("network.facetOther")), onRemove: () => onToggle("industry", value) })),
+    ...filters.mets.map(value => ({ id: `met:${value}`, label: t(MET_COPY[value as keyof typeof MET_COPY]), onRemove: () => onToggle("met", value) })),
+  ];
+  const emptyState = list.status === "ready" && !hasMore && !rows.length && conditions.length
+    ? <NsNetworkEmptyState conditions={conditions} onClear={() => { clear(); setQuery(""); }} /> : undefined;
   return (
     <>
-      <NsNetworkView
-        shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push((query.trim() ? `/search?q=${encodeURIComponent(query.trim())}` : "/search") as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
-          onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: selfAvatar, onMe: () => router.push("/profile" as Href) }}
+      {list.status === "loading" && !rows.length ? <NsNetworkSkeletonView shell={shell} onAdd={(kind) => router.push(addHref[kind] as Href)} query={query} onQuery={setQuery} onFilter={() => setFilterOpen(true)} /> : <NsNetworkView shell={shell}
         total={total} addedThisMonth={header?.added ?? 0} monthly={monthly.monthly} firstMonth={monthly.firstMonth} lastMonth={monthly.lastMonth}
         strength={unlocked && strengthCounts ? strengthCounts : null}
         unlockRemaining={unlocked ? null : NETWORK_ANALYSIS_UNLOCK_CONTACTS - total} unlockAt={NETWORK_ANALYSIS_UNLOCK_CONTACTS}
-        rows={rows} loadingMore={hasMore || (list.status === "loading" && rows.length === 0)} onEndReached={hasMore ? loadMore : undefined} filterCount={filterCount}
+        emptyState={emptyState} rows={rows} loadingMore={hasMore || (list.status === "loading" && rows.length === 0)} onEndReached={hasMore ? loadMore : undefined} filterCount={filterCount}
         onRefresh={list.refresh} onAdd={(kind) => router.push(addHref[kind] as Href)} query={query} onQuery={(text) => { setQuery(text); setShown(PAGE); }} onFilter={() => setFilterOpen(true)} filterOpen={filterOpen}
-        onOpen={(id) => router.push(`/contacts/${encodeURIComponent(id)}` as Href)} />
+        onOpen={(id) => router.push(`/contacts/${encodeURIComponent(id)}` as Href)} />}
+      {deleted.notice ? <NsNetworkDeleteToast name={deleted.notice.name} queued={deleted.notice.queued} onUndo={deleted.undo} /> : null}
       <NsNetworkFilterSheet visible={filterOpen} onClose={() => setFilterOpen(false)} groups={groups} selected={selected} onToggle={onToggle}
         matched={cards.length} total={total} onClear={clear} onApply={() => setFilterOpen(false)} />
     </>
@@ -138,7 +150,7 @@ export function NsNetworkScreen({ scopeKey, now = () => Date.now() }: { scopeKey
 }
 
 /** 详情页删除后回到名单：Toast「削除しました · 元に戻す」（同旧页 SC-10 / LF12）。 */
-function useDeletedContacts(): ReadonlySet<string> {
+function useDeletedContacts() {
   const auth = useOrbitAuthSession();
   const client = useOrbitApiClient();
   const session = useSyncCoordinatorSession(Boolean(auth.actorId));
@@ -146,19 +158,32 @@ function useDeletedContacts(): ReadonlySet<string> {
   const { t } = useOrbitLocale();
   const [version, setVersion] = useState(0);
   useEffect(() => subscribeContactDeleteQueue(() => setVersion((value) => value + 1)), []);
+  const [notice, setNotice] = useState<ReturnType<typeof takeAnnouncedContactDelete>>(null);
+  const undoing = useRef(false);
   useEffect(() => {
     const announced = takeAnnouncedContactDelete();
-    if (!announced) return;
-    toast.success(announced.queued ? t("network.delete.queued") : t("network.delete.done", { name: announced.name }), {
-      undo: () => {
-        void (async () => {
-          const stillQueued = announced.queued && session ? await session.cancelOfflineContactDelete(announced.contactId).catch(() => false) : false;
-          const restored = stillQueued || (await client.post(`/api/contacts/${encodeURIComponent(announced.contactId)}/restore`)).success;
-          if (restored) { unhideDeletedContact(announced.contactId); toast.success(t("network.delete.restored")); }
-          else toast.error(t("network.delete.failed"));
-        })();
-      },
-    });
-  }, [version]); // eslint-disable-line react-hooks/exhaustive-deps
-  return useMemo(() => new Set(hiddenDeletedContactIds()), [version]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (announced) setNotice(announced);
+  }, [version]);
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(null), TOAST_DURATION_MS);
+    return () => clearTimeout(timer);
+  }, [notice]);
+  const undo = () => {
+    if (!notice || undoing.current) return;
+    const announced = notice;
+    undoing.current = true;
+    setNotice(null);
+    void (async () => {
+      try {
+        const stillQueued = announced.queued && session ? await session.cancelOfflineContactDelete(announced.contactId).catch(() => false) : false;
+        const restored = stillQueued || (await client.post(`/api/contacts/${encodeURIComponent(announced.contactId)}/restore`)).success;
+        if (restored) { unhideDeletedContact(announced.contactId); toast.success(t("network.delete.restored")); }
+        else toast.error(t("network.delete.failed"));
+      } catch { toast.error(t("network.delete.failed")); }
+      finally { undoing.current = false; }
+    })();
+  };
+  const ids = useMemo(() => new Set(hiddenDeletedContactIds()), [version]);
+  return { ids, notice, undo };
 }

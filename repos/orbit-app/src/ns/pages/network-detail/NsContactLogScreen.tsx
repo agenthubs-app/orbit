@@ -18,7 +18,7 @@ import { RetryCard, Skeleton, useToast } from "../../../components/ui";
 import { NsText } from "../../NsText";
 import { NsButton } from "../../controls";
 import { NsDetailFrame, NsDetailInput, NsDetailObject, NsDetailSection, useDetailStyles } from "../../network-detail-components";
-import { detailCopy } from "./ns-network-detail-model";
+import { detailCopy, nsContactLogScope, rememberNsContactLog } from "./ns-network-detail-model";
 import { NsContactLogView } from "./NsContactLogView";
 
 export function NsContactLogScreen({ contactId }: { contactId?: string | undefined }) {
@@ -48,7 +48,7 @@ function NsContactLogSession({ contactId, onChangePerson, onBack }: { contactId:
   const offline = auth.offline || local.freshness.offline;
   const canSave = !busy && !offline && date <= today && contactLogCanSave({ topics: picked, extra, date });
   const patch = buildContactLogPatch({ channel, date, topics: picked, extra, eventId, copy: { bodyPrefix: t("network.log.bodyPrefix"), joiner: t("network.log.bodyJoiner") } });
-  const save = async () => { if (!canSave || inFlight.current) return; inFlight.current = true; setBusy(true); setFailed(false); try { const result = await client.patch(`/api/contacts/${encodeURIComponent(contactId)}`, { body: patch }); if (!result.success) { setFailed(true); return; } local.refresh(); toast.success(t("network.log.saved")); onBack(); } catch { setFailed(true); } finally { inFlight.current = false; setBusy(false); } };
+  const save = async () => { if (!canSave || inFlight.current) return; inFlight.current = true; setBusy(true); setFailed(false); try { const result = await client.patch(`/api/contacts/${encodeURIComponent(contactId)}`, { body: patch }); if (!result.success) { setFailed(true); return; } rememberNsContactLog(nsContactLogScope(auth.actorId, auth.cookieHeader, baseUrl, contactId), patch); local.refresh(); toast.success(t("network.log.saved")); onBack(); } catch { setFailed(true); } finally { inFlight.current = false; setBusy(false); } };
   if (!contact) return <NsDetailFrame title={detailCopy(language, "logTitle")} onBack={onBack}>
     {(local.available ? local.freshness.loading : remote.kind === "loading") ? <Skeleton lines={6} /> : <RetryCard title={t("network.detail.notFound")} onRetry={() => local.available ? local.refresh() : remote.refresh()} />}
   </NsDetailFrame>;

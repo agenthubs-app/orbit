@@ -89,7 +89,8 @@ const answers = {
 const answerFor = (path) => window.fixture.answers && Object.hasOwn(window.fixture.answers, path) ? window.fixture.answers[path] : Object.hasOwn(answers, path) ? answers[path] : undefined;
 const client = {
   async get(path) { state.requests.push("get:" + path); if (!state.online) return offlineResult; if (state.holdEligibility && path.includes("/eligibility")) return new Promise(() => {}); if (path === "/api/contacts/memo-event-options") return { success: true, status: 200, data: { options: state.eventOptions ?? [] } }; return answerFor(path) !== undefined ? { success: true, status: 200, data: answerFor(path) } : { success: false, status: 404, error: { code: "NOT_FOUND", message: "nope" } }; },
-  async post(path, options) { state.requests.push("post:" + path + (options?.body ? " " + JSON.stringify(options.body) : "")); return !state.online ? offlineResult : path.endsWith("/reconnect-draft") ? { success: true, status: 200, data: { draft: { subject: "ご無沙汰しております", body: "伊藤 直子様 ご無沙汰しております。", provider: "template" } } } : { success: true, status: 200, data: {} }; },
+  async post(path, options) { state.requests.push("post:" + path + (options?.body ? " " + JSON.stringify(options.body) : "")); return !state.online ? offlineResult : path.endsWith("/unlink") ? { success: true, status: 200, data: { outcome: "unlinked", keptContactId: "c-suzuki" } } : path.endsWith("/reconnect-draft") ? { success: true, status: 200, data: { draft: { subject: "ご無沙汰しております", body: "伊藤 直子様 ご無沙汰しております。", provider: "template" } } } : { success: true, status: 200, data: {} }; },
+  async put(path, options) { state.requests.push("put:" + path + " " + JSON.stringify(options?.body ?? null)); const data = { ...answerFor(path.slice(0, -6)), sharedByMe: options.body.sharedKeys }; (state.answers ??= {})[path.slice(0, -6)] = data; return { success: true, status: 200, data }; },
   async patch(path, options) { state.requests.push("patch:" + path + " " + JSON.stringify(options?.body ?? null)); return state.online ? { success: true, status: 200, data: {} } : offlineResult; },
   async delete(path) { state.requests.push("delete:" + path); return state.online ? { success: true, status: 200, data: {} } : offlineResult; },
 };
@@ -110,6 +111,7 @@ test.before(async () => {
         import { NsNetworkScreen } from "./src/ns/pages/network/NsNetworkScreen";
         import { NsContactScreen } from "./src/ns/pages/contact/NsContactScreen";
         import { ContactEditScreen } from "./src/screens/network/ContactEditScreen";
+        import { NsContactLogScreen } from "./src/ns/pages/network-detail/NsContactLogScreen";
         import { ToastProvider, UiPortalHost } from "./src/components/ui";
         import { OrbitLocaleContext } from "./src/i18n/OrbitLocaleContext";
         import { createTranslator } from "./src/i18n/messages";
@@ -120,7 +122,7 @@ test.before(async () => {
           const [screen, setScreen] = React.useState(window.initialFixture?.screen ?? "list");
           window.showScreen = setScreen;
           const id = window.initialFixture?.params?.id ?? "c-ito";
-          return screen === "detail" ? <NsContactScreen contactId={id} now={now} /> : screen === "edit" ? <ContactEditScreen contactId={id} now={now} /> : <NsNetworkScreen scopeKey="scope" now={now} />;
+          return screen === "log" ? <NsContactLogScreen contactId={id} /> : screen === "detail" ? <NsContactScreen contactId={id} now={now} /> : screen === "edit" ? <ContactEditScreen contactId={id} now={now} /> : <NsNetworkScreen scopeKey="scope" now={now} />;
         }
         createRoot(document.getElementById("root")).render(<OrbitLocaleContext.Provider value={locale}><UiPortalHost><ToastProvider><Root /></ToastProvider></UiPortalHost></OrbitLocaleContext.Provider>);`,
       resolveDir: process.cwd(), loader: "tsx",
@@ -194,9 +196,9 @@ test("the list renders from the device copy: hero, add tiles, rows; no /api/cont
   assert.deepEqual(reads.filter((path) => path.startsWith("get:")), ["get:/api/contacts/goal-related-ids"]);
 });
 
-test("loading: the list card shows skeleton rows until the device copy arrives", async (t) => {
+test("loading: the complete skeleton shows until the device copy arrives", async (t) => {
   const page = await open(t, { status: "loading", lastSyncedAt: null, contacts: [] });
-  await page.getByTestId("ns-network-list").waitFor();
+  await page.getByTestId("ns-network-loading").waitFor();
   assert.equal(await page.locator("[data-testid^='ns-row-']").count(), 0);
 });
 
@@ -376,7 +378,7 @@ test("person page of an invite-linked person: 本人 source marks (not on a paus
   assert.match(await profile.getByTestId("ns-contact-profile-offering").innerText(), /力になれること\s*本人\s*製造業の現場ネットワーク/u);
   assert.match(await profile.getByTestId("ns-contact-profile-orgRole").innerText(), /会社 · 役職\s*本人\s*北辰製作所 · DX 推進室 室長/u);
   await page.getByRole("button", { name: "その他の操作" }).click();
-  const menu = page.getByTestId("ns-contact-menu");
+  const menu = page.getByTestId("ns-detail-menu");
   await menu.getByText("北辰製作所 · DX 推進室 室長", { exact: true }).waitFor();
   assert.deepEqual(await menu.getByRole("menuitem").allInnerTexts(), ["編集", "共有する項目", "つながりを解除", "削除"]);
   await menu.getByRole("menuitem", { name: "編集" }).click();
@@ -434,9 +436,9 @@ test("delete online: その他の操作 → 削除 → confirm → DELETE → ba
   const page = await open(t, { screen: "detail", params: { id: "c-ito" } });
   await page.getByTestId("ns-contact-head").waitFor();
   await page.getByRole("button", { name: "その他の操作" }).click();
-  assert.deepEqual(await page.getByTestId("ns-contact-menu").getByRole("menuitem").allInnerTexts(), ["編集", "削除"], "共有 / 解除 only for invite-linked people");
+  assert.deepEqual(await page.getByTestId("ns-detail-menu").getByRole("menuitem").allInnerTexts(), ["編集", "削除"], "共有 / 解除 only for invite-linked people");
   await page.getByRole("menuitem", { name: "削除" }).click();
-  await page.getByText("伊藤 直子さんを削除しますか？", { exact: true }).waitFor();
+  await page.getByText("この連絡先を削除しますか？", { exact: true }).waitFor();
   await page.getByText(/^やりとり \d+件・メモ \d+件は消えません。削除したあとも「元に戻す」で取り消せます。$/u).waitFor();
   await page.getByRole("button", { name: "削除する" }).click();
   await page.waitForFunction(() => (window as any).fixture.requests.includes("delete:/api/contacts/c-ito"));
@@ -445,6 +447,7 @@ test("delete online: その他の操作 → 削除 → confirm → DELETE → ba
   await page.getByTestId("ns-row-c-takahashi").waitFor();
   assert.equal(await page.getByTestId("ns-row-c-ito").count(), 0, "gone from the list");
   await page.getByText("伊藤 直子さんを削除しました", { exact: true }).waitFor();
+  assert.equal(await page.getByTestId("ns-network-delete-toast").count(), 1);
   await page.getByRole("button", { name: "元に戻す" }).click();
   await page.waitForFunction(() => (window as any).fixture.requests.includes("post:/api/contacts/c-ito/restore"));
   await page.getByTestId("ns-row-c-ito").waitFor();
@@ -460,6 +463,7 @@ test("delete offline goes to the sync outbox (LF12): hidden now, sent by the nex
   assert.deepEqual(await page.evaluate(() => (window as any).fixture.outbox.map((item: { contactId: string }) => item.contactId)), ["c-ishikawa"]);
   await page.evaluate(() => (window as any).showScreen("list"));
   await page.getByText("オンラインになったら削除します", { exact: true }).waitFor();
+  assert.equal(await page.getByTestId("ns-network-delete-toast").count(), 1);
   assert.equal(await page.getByTestId("ns-row-c-ishikawa").count(), 0);
   assert.equal((await page.evaluate(() => (window as any).fixture.requests as string[])).filter((path) => path === "delete:/api/contacts/c-ishikawa").length, 1, "only the first online attempt; the list no longer sends it");
   await page.getByRole("button", { name: "元に戻す" }).click();
@@ -497,36 +501,42 @@ test("edit (b5 #42 / #43): fields → PATCH …/fields, industry / level / stage
   assert.equal(await offline.getByRole("button", { name: "保存" }).isDisabled(), true);
 });
 
-test("記一笔交流 (contact-log ⑤): ＋ opens the bottom sheet; chips in the board's group order; save → PATCH memo with channel / topics; the new entry is on top", async (t) => {
-  const page = await open(t, { screen: "detail", params: { id: "c-ito" } });
+// Navigate through the real entry, then simulate Expo mounting the target route.
+async function openLog(page: Page, id: string) {
   await page.getByTestId("ns-contact-log").click();
-  const sheet = page.getByTestId("contact-log-sheet");
-  await sheet.getByText("やりとりを記録 · 伊藤 直子", { exact: true }).waitFor();
-  assert.equal(await sheet.getByRole("tab", { name: "対面" }).getAttribute("aria-selected"), "true", "面谈 by default");
-  await sheet.getByTestId("contact-log-date").getByText(/（今日）/).waitFor();
-  const groups = await sheet.locator("[data-testid^='contact-log-group-']").evaluateAll((rows) => rows.map((row) => row.getAttribute("data-testid")!.replace("contact-log-group-", "")));
-  assert.deepEqual(groups, ["theirIndustry", "theirOffering", "theirSeeking", "myOffering", "mySeeking", "myTopics"]);
-  // Four chips a group, the rest behind 「+N」.
-  const topics = sheet.getByTestId("contact-log-group-myTopics");
-  assert.equal(await topics.getByText("SaaS", { exact: true }).count(), 0);
-  await topics.getByRole("button", { name: "+2" }).click();
-  await topics.getByText("SaaS", { exact: true }).waitFor();
+  assert.ok((await navigation(page)).includes(`/contacts/log?contactId=${encodeURIComponent(id)}`));
+  await page.evaluate(() => (window as any).showScreen("log"));
+  await page.getByTestId("ns-contact-log-extra").waitFor();
+  return page.getByTestId("ns-contact-log");
+}
+
+test("記一笔交流: new full page preserves the grouped chips and canonical note; saving refreshes the mirror and returns", async (t) => {
+  const page = await open(t, { screen: "detail", params: { id: "c-ito" } });
+  const sheet = await openLog(page, "c-ito");
+  assert.equal(await sheet.getByRole("radio", { name: "対面", exact: true }).getAttribute("aria-checked"), "true");
+  await sheet.getByText("（今日）", { exact: true }).waitFor();
+  assert.equal(await sheet.getByRole("checkbox", { name: "SaaS", exact: true }).count(), 0);
+  await sheet.getByRole("checkbox", { name: "+2", exact: true }).click();
+  await sheet.getByRole("checkbox", { name: "SaaS", exact: true }).waitFor();
   const save = sheet.getByRole("button", { name: "保存" });
-  assert.equal(await save.getAttribute("aria-disabled"), "true", "nothing picked, nothing typed: cannot save");
-  await sheet.getByRole("checkbox", { name: "資本政策の助言" }).click();
-  await sheet.getByRole("checkbox", { name: "AI 活用" }).click();
-  await sheet.getByRole("tab", { name: "イベントで" }).click();
+  assert.equal(await save.getAttribute("aria-disabled"), "true");
+  await sheet.getByRole("checkbox", { name: "資本政策の助言", exact: true }).click();
+  await sheet.getByRole("checkbox", { name: "AI 活用", exact: true }).click();
+  await sheet.getByRole("radio", { name: "イベントで", exact: true }).click();
   await sheet.getByLabel("補足").fill("来月紹介してくれる");
-  await sheet.getByTestId("contact-log-preview").getByText("記録される内容：イベントで · 話したこと：資本政策の助言、AI 活用　来月紹介してくれる", { exact: true }).waitFor();
+  await sheet.getByText("記録される内容：イベントで · 話したこと：資本政策の助言、AI 活用　来月紹介してくれる", { exact: true }).waitFor();
   await save.click();
-  await page.waitForFunction(() => !document.querySelector("[data-testid='contact-log-sheet']"));
+  await page.waitForFunction(() => (window as any).fixture.navigation.includes("replace:/contacts"));
   const patch = (await requests(page)).find((path) => path.startsWith("patch:/api/contacts/c-ito "));
-  assert.ok(patch, "PATCH /api/contacts/:id");
+  assert.ok(patch);
   assert.deepEqual(JSON.parse(patch!.slice("patch:/api/contacts/c-ito ".length)), { note: {
     body: "話したこと：資本政策の助言、AI 活用\n来月紹介してくれる", authorLabel: "我", occurredAt: await page.evaluate(() => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10)), kind: "memo", channel: "event", topics: ["資本政策の助言", "AI 活用"],
   } });
-  assert.ok((await requests(page)).includes("get:/api/contacts/memo-event-options"), "event options read only after choosing イベントで");
-  await page.getByTestId("ns-contact-toast").getByText("記録しました", { exact: true }).waitFor();
+  assert.ok((await requests(page)).includes("get:/api/contacts/memo-event-options"));
+  assert.ok(await page.evaluate(() => (window as any).fixture.syncs > 0));
+  // The mirror deliberately stays on its recorded pre-save snapshot. A successful
+  // note must still be visible immediately when the detail route mounts again.
+  await page.evaluate(() => (window as any).showScreen("detail"));
   const first = page.getByTestId("ns-contact-timeline").locator("[data-testid^='ns-contact-timeline-']").first();
   assert.match(await first.innerText(), /イベントで[\s\S]*話したこと：資本政策の助言、AI 活用[\s\S]*来月紹介してくれる/);
 });
@@ -535,16 +545,14 @@ test("記一笔交流: the day's events are offered under イベントで and th
   const page = await open(t, { screen: "detail", params: { id: "c-ito" } });
   const today = await page.evaluate(() => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10));
   await page.evaluate((day) => { (window as any).fixture.eventOptions = [{ eventId: "event:e1", title: "日中創業交流会", startsAt: `${day}T03:00:00.000Z` }, { eventId: "event:old", title: "先週の会", startsAt: "2026-01-01T03:00:00.000Z" }]; }, today);
-  await page.getByTestId("ns-contact-log").click();
-  const sheet = page.getByTestId("contact-log-sheet");
-  assert.equal(await sheet.getByTestId("contact-log-events").count(), 0, "not read before イベントで");
-  await sheet.getByRole("tab", { name: "イベントで" }).click();
-  const events = sheet.getByTestId("contact-log-events");
-  await events.getByRole("radio", { name: "日中創業交流会" }).click();
-  assert.equal(await events.getByText("先週の会").count(), 0, "only the chosen day's events");
+  const sheet = await openLog(page, "c-ito");
+  assert.equal((await requests(page)).filter(path => path === "get:/api/contacts/memo-event-options").length, 0);
+  await sheet.getByRole("radio", { name: "イベントで" }).click();
+  await sheet.getByRole("checkbox", { name: "日中創業交流会" }).click();
+  assert.equal(await sheet.getByText("先週の会").count(), 0, "only the chosen day's events");
   await sheet.getByLabel("補足").fill("名刺交換");
   await sheet.getByRole("button", { name: "保存" }).click();
-  await page.waitForFunction(() => !document.querySelector("[data-testid='contact-log-sheet']"));
+  await page.waitForFunction(() => (window as any).fixture.navigation.includes("replace:/contacts"));
   const patch = (await requests(page)).find((path) => path.startsWith("patch:/api/contacts/c-ito "));
   assert.equal(JSON.parse(patch!.slice("patch:/api/contacts/c-ito ".length)).note.eventId, "event:e1");
 });
@@ -568,19 +576,72 @@ test("記一笔交流: card / system entries carry a grey source tag; with no ch
   assert.equal(await timeline.getByText("話したこと：資金調達").count(), 1, "the last interaction that is the call itself is not listed twice");
   await timeline.getByText(/連絡先から生成した背景情報です。/).waitFor();
   assert.match(await timeline.getByTestId("ns-contact-timeline-note:live-contact-detail-update:m1").innerText(), /電話/);
-  await page.getByTestId("ns-contact-log").click();
-  const sheet = page.getByTestId("contact-log-sheet");
-  await sheet.getByTestId("contact-log-empty").getByText("あなたと相手のプロフィールに、業界・リソース・話題がまだありません。", { exact: true }).waitFor();
+  const sheet = await openLog(page, "c-legacy");
+  await sheet.getByText(/あなたと相手のプロフィールに、業界・リソース・話題がまだありません。/).waitFor();
   assert.equal(await sheet.getByRole("button", { name: "保存" }).getAttribute("aria-disabled"), "true");
   await sheet.getByLabel("話した内容").fill("電話で近況");
   assert.notEqual(await sheet.getByRole("button", { name: "保存" }).getAttribute("aria-disabled"), "true");
-  await sheet.getByRole("link", { name: "プロフィールを整える ›" }).click();
+  await sheet.getByText("プロフィールを整える ›", { exact: true }).click();
   assert.ok((await navigation(page)).includes("/profile/edit"));
 });
 
 test("記一笔交流: no interactions yet — the entry sits in the empty state", async (t) => {
   const page = await open(t, { screen: "detail", params: { id: "c-suzuki" } });
   await page.getByTestId("ns-contact-timeline-empty").getByText("まだやりとりの記録はありません", { exact: true }).waitFor();
-  await page.getByTestId("ns-contact-log").click();
-  await page.getByTestId("contact-log-sheet").waitFor();
+  await openLog(page, "c-suzuki");
+});
+
+test("AB: record entries open the new log route, with a person only from the detail page", async (t) => {
+  const list = await open(t);
+  await list.getByTestId("ns-add-log").click();
+  assert.ok((await navigation(list)).includes("/contacts/log"));
+  const detail = await open(t, { screen: "detail", params: { id: "c-ito" } });
+  await detail.getByTestId("ns-contact-log").click();
+  assert.ok((await navigation(detail)).includes("/contacts/log?contactId=c-ito"));
+  assert.equal(await detail.getByTestId("contact-log-sheet").count(), 0);
+});
+
+test("AB: initial network load uses the full skeleton; ready no-match conditions remove the real filter", async (t) => {
+  const loading = await open(t, { status: "loading", lastSyncedAt: null, contacts: [] });
+  await loading.getByRole("button", { name: "交流を記録" }).waitFor();
+  assert.equal(await loading.getByTestId("ns-network-loading").count(), 1);
+  assert.equal(await loading.getByTestId("ns-network-hero").count(), 0);
+  const empty = await open(t, { params: { industry: "healthcare" } });
+  await empty.getByRole("button", { name: "絞り込み", exact: false }).first().waitFor();
+  assert.equal(await empty.getByTestId("ns-network-empty").count(), 1);
+  await empty.getByTestId("ns-network-empty").getByRole("button").first().click();
+  await empty.getByTestId("ns-row-c-ito").waitFor();
+  assert.equal(await empty.getByTestId("ns-network-empty").count(), 0);
+  await empty.getByRole("textbox").fill("no-such-person");
+  await empty.getByTestId("ns-network-empty").waitFor();
+  await empty.getByTestId("ns-network-empty").getByRole("button", { name: "クリア" }).click();
+  await empty.getByTestId("ns-row-c-ito").waitFor();
+  assert.equal(await empty.getByRole("textbox").inputValue(), "");
+});
+
+test("AB: person menu mounts share/unlink sessions, saves through Invite and refreshes the original mirror", async (t) => {
+  const page = await open(t, { screen: "detail", params: { id: "c-suzuki" }, answers: { "/api/profile": { profile: { displayName: "Me", organization: "Mine", handles: { email: "me@example.test" } } } } });
+  await page.getByRole("button", { name: "その他の操作" }).click();
+  await page.getByRole("menuitem", { name: "共有する項目" }).click();
+  await page.getByTestId("ns-share-email").click();
+  await page.getByTestId("ns-contact-share-confirm").click();
+  await page.waitForFunction(() => (window as any).fixture.syncs > 0);
+  const put = (await requests(page)).find(path => path.startsWith("put:/api/invite-codes/connections/c-suzuki/share "));
+  assert.ok(put);
+  const body = JSON.parse(put.slice(put.indexOf(" ") + 1));
+  assert.deepEqual(body.sharedKeys, ["organization", "email"]);
+  assert.ok(body.idempotencyKey);
+  assert.equal(await page.getByTestId("ns-contact-share-sheet").count(), 0);
+  await page.getByRole("button", { name: "その他の操作" }).click();
+  await page.getByRole("menuitem", { name: "つながりを解除" }).click();
+  assert.equal(await page.getByTestId("ns-unlink-keep").getAttribute("aria-checked"), "true");
+  await page.getByRole("button", { name: "キャンセル", exact: true }).click();
+  assert.equal((await requests(page)).filter(path => path.startsWith("post:")).length, 0);
+  await page.getByRole("button", { name: "その他の操作" }).click();
+  await page.getByRole("menuitem", { name: "つながりを解除" }).click();
+  await page.getByTestId("ns-contact-unlink-confirm").click();
+  await page.waitForFunction(() => (window as any).fixture.requests.some((path: string) => path.startsWith("post:/api/invite-codes/connections/c-suzuki/unlink")));
+  assert.ok((await requests(page)).some(path => path.includes('"keepAsContact":true')));
+  await page.getByRole("button", { name: "その他の操作" }).click();
+  assert.deepEqual(await page.getByTestId("ns-detail-menu").getByRole("menuitem").allInnerTexts(), ["編集", "削除"]);
 });

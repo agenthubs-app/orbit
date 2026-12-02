@@ -167,7 +167,7 @@ C2 收口：App 提交 `38bd215fd`（基线 `86068d276`）；仅 `/schedule/pers
 配套清单：`src/ns/pages/task-calendar/` 的 View / Screen / model、`src/ns/task-calendar-components.tsx`；`app/showcase/ns/task-calendar.tsx`；`fixtures/ns-task-calendar-mobile.ts`；`scripts/visual/ns-views/task-calendar{,-attribution,-raster-3x,-report}.json`。先移除 partial.paddingTop=8 并验证真实布局；随机抽查 C2 103 个 raster 带中的 5 带，3x 原图量测 ≤1 设备像素；浅深验收后才切业务路由。
 
 
-### AB · 人脈二级收尾（2026-12-02，进行中）
+### AB · 人脈二级收尾（2026-12-03，App 验收完成，共享登记待合并）
 
 | 画板（浅/深） | 路由 / 入口 | 本批文件 | 接的现有数据 | 可删旧文件 |
 | --- | --- | --- | --- | --- |
@@ -176,6 +176,10 @@ C2 收口：App 提交 `38bd215fd`（基线 `86068d276`）；仅 `/schedule/pers
 | 9、20–22 | 人脈一级页加载、空态、Toast 与记录入口 | `src/ns/pages/network/` 既有文件 | 原镜像、筛选控制器与删除/撤销队列 | 不删 |
 
 配套沿用 AA 的每页 View / Screen / model、`app/showcase/ns/network-detail.tsx`、`fixtures/ns-network-detail-mobile.ts`、`scripts/visual/ns-views/network-detail{,-attribution,-report,-raster-3x}.json`。原生验收完成前不切路由；改入口后复验 network/contact。45 分钟与要点筛选按现有契约不做；copy kind 48 项交共享登记。原始证据 `/tmp/orbit-AB/`。
+
+AB 结果：AA 版本 `61a60bea5` 上补齐剩余 42 区，总计浅深 **54/54** 验收通过；恢复设计启用的 `tnum`，原始失败保留，新增 10 条 raster 均按 3x 实测 ≤1 设备像素。已切 `contacts/edit/[id]`、`contacts/reach/[id]`，新增私有 `contacts/log?contactId=`（兼容数组参数）；人物页菜单 / Invite 共有解除 / 删除、记录入口、人脈加载 / 真实无结果条件 / 删除撤销 Toast 均接原数据。记录保存成功后返回详情，镜像尚未更新时仍立即显示，并按账号 / 会话 / 服务端 / 联系人隔离。network **8/8**、contact **20/20** 原生回归通过；行为 / 模型 / 真实路由 **86/86**。全量类型检查仅遗留 `tests/ios-scene-lifecycle-config.test.ts:47` 既有 TS18048。
+
+共享交接：混有 AA / C2 / C3 改动的路由登记、离线 inventory 与两份读取审计不随 AB 提交；协调者合并 `/contacts/log`、AA showcase / 九处消费面登记，并补齐报告 `sharedRegistrations.copyKinds` 的 48 项。官方 copy QA 仍有 48 项未登记和 2 项 JA/ZH 同词疑项；拟登记映射的只读复验仅剩这两项。读取审计残留 25 未登记 / 2 无效项，详见报告。旧屏仍有消费者，未删除；未改 Web / API / 契约。跨端线上读写未实跑，验证限录制 / 桩与本机原生截图。逐区 raw、超阈带、归因、文件清单、数据缺口和证据统一在 `repos/orbit-app/scripts/visual/ns-views/network-detail-report.json`。
 
 
 ### C3 · To-do 浮层 9–13、16–21（2026-12-02，进行中）
