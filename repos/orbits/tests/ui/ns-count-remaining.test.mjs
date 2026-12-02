@@ -22,7 +22,7 @@ async function presenter(area) {
    a.path.endsWith('analysis-live')?`export const TIER_TEXT={};export const readAnalysisPeople=()=>null;export const analysisPerson=()=>null;export const useNsAnalysisLive=()=>({vm:globalThis.U2_ANALYSIS_VM??null,dormant:{pending:globalThis.U2_DORMANT_PENDING,goPage(){},more(){},hasMore:false}});`:
    a.path.endsWith('analysis-labels')?`export const useAnalysisT=()=>key=>key;`:
    a.path.endsWith('NsShell')?`export const NsShell=({main,mobile,rootClass=''})=><div className={'ns-root '+rootClass}><div className="m3 norail refined dkB dkB2 f1 ns-d"><aside className="side3"/><section className="main3">{main}</section></div><div className="m3 norail refined f1 mw dkB dkB2 ns-m"><div className="mw-v">{mobile}</div></div></div>;`:
-   a.path.endsWith('ns-ui')?`import {nsText} from ${JSON.stringify(path.resolve('app/(app)/app/orbit-ns/ns-text.ts'))};export const NS_LIST_SEP={ja:'・',zh:'、',en:', '};export const useNsText=()=>(t,p)=>nsText(t,globalThis.U2_LANGUAGE??'ja',p);export const I=()=>null;`:
+   a.path.endsWith('ns-ui')?`import {nsText} from ${JSON.stringify(path.resolve('app/(app)/app/orbit-ns/ns-text.ts'))};export const NS_LIST_SEP={ja:'・',zh:'、',en:', '};export const useNsText=()=>(t,p)=>nsText(t,globalThis.U2_LANGUAGE??'ja',p);export const I=()=>null;export const NsT=()=>null;`:
    a.path.endsWith('orbit-language-context')?`export const useOrbitLanguage=()=>({language:'ja'});`:
    a.path==='next/navigation'?`export const useRouter=()=>({push(){}});export const useSearchParams=()=>new URLSearchParams('view=live&tab=notifications');`:
    a.path==='next/link'?`export default ({children,...props})=><a {...props}>{children}</a>;`:

@@ -45,7 +45,7 @@ const NO_PAST: NsText = { ja: "過去1年に終わったイベントはありま
 const go = (fn: () => void) => ({ role: "button" as const, tabIndex: 0, style: { cursor: "pointer" } as CSSProperties, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter") fn(); } });
 const toggle = <V,>(list: readonly V[] | undefined, v: V): V[] => ((list ?? []).includes(v) ? (list ?? []).filter((x) => x !== v) : [...(list ?? []), v]);
 /** 条件个数（手机「絞り込み」按钮上的数字）。 */
-const conditionCount = (q: EventDiscoverQuery, all = false) => (all || (q.period && q.period !== "upcoming") ? 1 : 0) + (q.areas?.length ?? 0) + (q.themes?.length ?? 0) + (q.formats?.length ?? 0) + (q.freeOnly ? 1 : 0);
+const conditionCount = (q: EventDiscoverQuery, all = false) => (all ? 0 : 1) + (q.areas?.length ?? 0) + (q.themes?.length ?? 0) + (q.formats?.length ?? 0) + (q.freeOnly ? 1 : 0);
 
 // ——— URL ⇄ 条件（可分享；与旧 探す 同参数名）———
 function queryFrom(params: URLSearchParams | null): EventDiscoverQuery {
@@ -60,9 +60,9 @@ function queryFrom(params: URLSearchParams | null): EventDiscoverQuery {
 }
 function queryUrl(q: EventDiscoverQuery, search: string, all: boolean): string {
   const p = new URLSearchParams();
-  // 默认 = これから（不写）；すべて = period=all（只在页面这边用，接口仍读 upcoming + 开催済み一年）。
-  if (all) p.set("period", "all");
-  else if (q.period && q.period !== "upcoming") p.set("period", q.period);
+  // 12-02 用户定：默认 = すべて（不写）；これから = period=upcoming；開催済み = period=past。
+  // すべて 只在页面这边用，接口仍读 upcoming + 開催済み一年。
+  if (!all) p.set("period", q.period ?? "upcoming");
   if (q.areas?.length) p.set("areas", q.areas.join(","));
   if (q.themes?.length) p.set("themes", q.themes.join(","));
   if (q.formats?.length) p.set("formats", q.formats.join(","));
@@ -101,9 +101,10 @@ function NsEventsLiveScreen() {
   const router = useRouter();
   const [query, setQuery] = useState<EventDiscoverQuery>(() => queryFrom(params ? new URLSearchParams(params.toString()) : null));
   const [search, setSearch] = useState(() => params?.get("q") ?? "");
-  // 12-01 用户定（第二次）：打开活动页默认停在「これから」，页面上一排 これから · 開催済み · すべて 直接切换（Luma / Peatix 同做法）；
-  // すべて = これから（近的在前）接着 開催済み（过去一年，新的在前），地址 ?period=all。
-  const [all, setAll] = useState(() => params?.get("period") === "all");
+  // 12-02 用户定（推翻 12-01）：打开活动页默认停在「すべて」——不要一进来就筛成「これから」（没有即将开始的活动时整页是空的）。
+  // 页面上一排 これから · 開催済み · すべて 直接切换；すべて = これから（近的在前）接着 開催済み（过去一年，新的在前）。
+  // 地址：无 period = すべて；?period=upcoming / past = 对应筛选；旧链接 ?period=all 仍 = すべて。
+  const [all, setAll] = useState(() => { const p = params?.get("period"); return !p || p === "all"; });
   const live = useNsEventsLive(query, search, all);
   // 条件写回地址栏（可分享、返回时还在）；不加历史记录。
   const first = useRef(true);
