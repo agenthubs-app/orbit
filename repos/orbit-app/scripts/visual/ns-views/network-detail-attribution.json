@@ -1,0 +1,17 @@
+{
+  "nd-9-light-page": {
+    "10": "[raster] 字形/图标抗锯齿与取整；3x 原图逐带投影：列 0、行 0 设备像素（≤1），人工核对内容/布局一致。证据 scripts/visual/ns-views/network-detail-raster-3x.json，原图 /tmp/orbit-AA/gate-second/。",
+    "9": "[raster] 字形/图标抗锯齿与取整；3x 原图逐带投影：列 0、行 0 设备像素（≤1），人工核对内容/布局一致。证据 scripts/visual/ns-views/network-detail-raster-3x.json，原图 /tmp/orbit-AA/gate-second/。"
+  },
+  "nd-9-dark-page": {
+    "9": "[raster] 字形/图标抗锯齿与取整；3x 原图逐带投影：列 0、行 0 设备像素（≤1），人工核对内容/布局一致。证据 scripts/visual/ns-views/network-detail-raster-3x.json，原图 /tmp/orbit-AA/gate-second/。",
+    "10": "[raster] 字形/图标抗锯齿与取整；3x 原图逐带投影：列 0、行 0 设备像素（≤1），人工核对内容/布局一致。证据 scripts/visual/ns-views/network-detail-raster-3x.json，原图 /tmp/orbit-AA/gate-second/。"
+  },
+  "nd-19-light-sheet": {
+    "4": "[raster] 字形/图标抗锯齿与取整；3x 原图逐带投影：列 -1、行 0 设备像素（≤1），人工核对内容/布局一致。证据 scripts/visual/ns-views/network-detail-raster-3x.json，原图 /tmp/orbit-AA/gate-first/。",
+    "7": "[raster] 字形/图标抗锯齿与取整；3x 原图逐带投影：列 0、行 0 设备像素（≤1），人工核对内容/布局一致。证据 scripts/visual/ns-views/network-detail-raster-3x.json，原图 /tmp/orbit-AA/gate-first/。"
+  },
+  "nd-19-dark-sheet": {
+    "4": "[raster] 字形/图标抗锯齿与取整；3x 原图逐带投影：列 -1、行 0 设备像素（≤1），人工核对内容/布局一致。证据 scripts/visual/ns-views/network-detail-raster-3x.json，原图 /tmp/orbit-AA/gate-first/。"
+  }
+}

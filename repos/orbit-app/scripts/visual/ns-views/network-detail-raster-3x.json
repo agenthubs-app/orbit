@@ -1,0 +1,58 @@
+[
+  {
+    "key": "nd-9-light-page",
+    "band": 10,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0312,
+    "evidenceRoot": "/tmp/orbit-AA/gate-second"
+  },
+  {
+    "key": "nd-9-light-page",
+    "band": 9,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0244,
+    "evidenceRoot": "/tmp/orbit-AA/gate-second"
+  },
+  {
+    "key": "nd-9-dark-page",
+    "band": 9,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.044,
+    "evidenceRoot": "/tmp/orbit-AA/gate-second"
+  },
+  {
+    "key": "nd-9-dark-page",
+    "band": 10,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0291,
+    "evidenceRoot": "/tmp/orbit-AA/gate-second"
+  },
+  {
+    "key": "nd-19-light-sheet",
+    "band": 4,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0591,
+    "evidenceRoot": "/tmp/orbit-AA/gate-first"
+  },
+  {
+    "key": "nd-19-light-sheet",
+    "band": 7,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0206,
+    "evidenceRoot": "/tmp/orbit-AA/gate-first"
+  },
+  {
+    "key": "nd-19-dark-sheet",
+    "band": 4,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0574,
+    "evidenceRoot": "/tmp/orbit-AA/gate-first"
+  }
+]
