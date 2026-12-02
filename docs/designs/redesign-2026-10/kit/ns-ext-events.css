@@ -589,3 +589,12 @@ html .m3 .ev6-t .avs2 .avM { box-shadow: inset 0 0 0 1px var(--line-2, var(--lin
 html .m3 .ev5-tno.s { width: 28px; height: 28px; font-size: 12px; }
 /* 会いたい人 行尾的「人脈に追加」 */
 html .m3 .ev2v-wr > .btn3.xs { flex: none; }
+
+/* 12-03 · 会場の記録 审稿：头卡与页签之间补 14（= 页头→头卡、卡与卡的间距；原来 0 贴在一起） */
+html .m3 .main3 > .ev2v-live + .ptabs { margin-top: 14px; }
+/* 会場の記録 · 人物抽屉（复用 主催 申込者の詳細 .drw.w）：标签列 96 放得下「提供できること」；行尾 XS コピー 靠右 */
+html .m3 .ev6-dr .mh .ptag { flex: none; margin-top: 2px; }
+html .m3 .ev6-dr .mh .ib3 { flex: none; }
+html .m3 .ev6-dr .ev2-kv > span:first-child { width: 96px; }
+html .m3 .ev6-dr .ev2-kv > .v { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html .m3 .ev6-dr .ev2-kv > .btn3 { flex: none; }

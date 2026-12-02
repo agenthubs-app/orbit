@@ -12,7 +12,7 @@
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
-<link rel="stylesheet" href="../../kit/ns-ext-events.css?v=5an">
+<link rel="stylesheet" href="../../kit/ns-ext-events.css?v=5ao">
 <style>
   .doc { min-width: 1520px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -702,6 +702,34 @@ B.push(['会場の記録 · 参加者（48名）', '入口：会場の記录 ›
 
 const RTL0 = REC_TL.map(([t, l, w, r]) => [t, r ? l.replace(/ · テーブル .$/, '') : l, w, r]);
 B.push(['会場の記録 · 席の記録なし（受付しなかった）', '入口：同上。rounds 与 recommendations 都空（当天没受付，或主催没公开分组）：头卡照常（三格数照常显示 0，人脈にいる 照实），时间条 Round 段不写桌；グループ 页签 = 一句 + 一个真实下一步「参加者を見る」（切到 参加者 页签）；おすすめ 页签数字不显示；右列 = 会いたい人（照实：在哪桌 / 席なし + 人脈に追加）+ 来ていた知り合い；没受付 → 页头不放「今日のふりかえり」（checkedIn = false）', PAGE2(RPH('') + RHEAD([['同席した人', '0<small>人</small>'], ['人脈にいる', '2<small>人</small>'], ['会いたい人', '0<small>/ 3</small>']], RTL0) + RTABS(0, '', 0) + GRID(`<div class="card ev2-empty s"><div class="none2">${I('users')}<b>あなたの席の記録はありません</b><span>受付がなかったか、席が公開されなかった回です</span><span class="btn3 p">参加者を見る</span></div></div>`, `<div class="card">${ch('会いたい人', '<span class="num">0 / 3</span>')}<div class="ev2v-st2"><i style="width:0%"></i></div>${[['張', '張 雨涵', 'テーブル C'], ['劉', '劉 洋', 'テーブル E'], ['周', '周 婷', '席なし']].map(WROW6).join('')}<p class="ev2-note">会う準備で選んだ人</p></div><div class="card">${ch('来ていた知り合い', '<span>2人</span>')}${pr('王', '王 磊', '華信キャピタル · テーブル C', CONTACT6)}${pr('佐', '佐藤 健', 'ブルーム証券 · テーブル B', CONTACT6)}</div>`))]);
+
+/* ===== 12-03 補画（2）· 会場の記録で人を点 → 右侧人物抽屉 560 =====
+   用户 12-03：会后回看里点任何一个人（グループ 同桌 / おすすめ / 参加者 名单）= 右侧出这个人的详情。复用主催「参加者 · 申込者の詳細（抽屉）」同一套抽屉（.drw.w 560：头 = 头像 + 名字 + 会社・役職 + 事实标签 + ×；正文 = 小标题分区；脚 = 36 按钮），内容换成会后语境：この会での接点（同席したラウンド・テーブル / おすすめの理由）→ 申込内容（原文）→ 連絡先（会后才有）；脚 = 人脈 状态 + 下一步。
+   不推断「話した」；不写「通知されません」类防御句。 */
+const DRK = (l, v, btn = '') => `<div class="ev2-kv"><span>${l}</span><span class="v">${v}</span>${btn}</div>`;
+const COPY6 = '<span class="btn3 xs">コピー</span>';
+const PDRW = (o) => `<div class="ovl right"><div class="drw w ev6-dr"><div class="mh">${AV(o.a, 'm')}<div class="t"><b>${o.n}</b><span>${o.c}</span></div>${o.tags.map(([k, l]) => tag(k, l)).join('')}<span class="ib3 xs">${I('x')}</span></div>
+  <div class="mb">
+    <div class="sect">この会での接点</div><div>${o.met.map(([i, m, s]) => rel(i, m, s)).join('')}</div>
+    <div class="sect">申込内容</div><div>${o.ans.map(([l, v]) => DRK(l, v)).join('')}</div>
+    <div class="sect">連絡先</div><div>${o.ct.map(([l, v]) => DRK(l, v, COPY6)).join('')}</div>
+  </div>
+  <div class="mf">${o.foot}</div></div></div>`;
+const RBG = PAGE2(RPH() + RHEAD(RST) + RTABS(0) + GRID(ROUND1 + ROUND2, RRIGHT));
+B.push(['会場の記録 · 人を開く（人脈にいる人）', '入口：会場の記録 › グループ 同席者行 / おすすめ 卡片 / 参加者 名单行 / 右列 会いたい人・来ていた知り合い 的行，点人 = 右侧抽屉 560（行尾按钮照常直接生效，不开抽屉）。复用 主催 #25「申込者の詳細」抽屉：头 = 头像 + 名字 + 会社・役職 + 事实标签（会いたい人 / おすすめ，同行里的标签）+ ×；① この会での接点 = 同席したラウンド・テーブル（每轮一行：「Round n · テーブル X で同席」+ 时间・テーマ；没同席 = 当天的桌「テーブル E にいました」）+ おすすめの理由（当天推荐才有，规则一句）；② 申込内容 = 本人申込原文 4 项；③ 連絡先 = 人脈の連絡先（每行 XS コピー）。脚 = 「✓ 人脈にいます」+「人物ページを開く」（进 人脈 的人物ページ）+ 主「連絡する」（开 連絡する 弹窗，同 人脈）。字段表见 #42 说明', RBG + PDRW({
+  a: '陳', n: '陳 思遠', c: '越境 EC · 創業者', tags: [WANTT, RECT],
+  met: [['users', 'Round 2 · テーブル G で同席', '20:25–21:00 · テーマ「日本進出」'], ['target', '日本の物流パートナーを探しています。あなたの「製造業の PoC 支援」と重なります', 'おすすめの理由']],
+  ans: [['参加目的', '物流パートナー探し'], ['会いたい人', '物流・倉庫の事業会社'], ['提供できること', '中国 EC の販路'], ['話したいテーマ', '越境 EC · 日本進出']],
+  ct: [['メール', 'chen.siyuan@example.com'], ['WeChat', 'chen_siyuan']],
+  foot: `${IN5}<span class="sp"></span><span class="btn3">人物ページを開く</span><span class="btn3 p">${I('send')}連絡する</span>`,
+})]);
+B.push(['会場の記録 · 人を開く（人脈にいない人）', '入口：同 #41。人脈にいない人：头 / 接点 / 申込内容 同 #41；連絡先 = 本人がプロフィールで公開している項目（会のあとから見える）；脚只有主「人脈に追加」（当场加，名字・会社・役職・公開している連絡先 进人脈；加完抽屉原地变成 #41 的脚）。没有「人物ページ」——人物ページ 是 人脈 里的页，加之前没有。字段表：名字・会社・役職 = attendees[].name / company / title；事实标签 = wanted（会いたい人）· recommendations（おすすめ）；接点 = rounds[].tablemates（同席，按轮）· attendees[].table（没同席时当天的桌，缺 = 不画这行）· recommendations[].why（缺 = 不画）；申込内容 = 本人の申込回答原文（缺的项不画，全缺 = 整区不画）；連絡先 = 人脈にいる → contact 的 emails / phones / WeChat，人脈にいない → publicProfile 公开项（接口要在 readOnly 后返回；缺 = 区内一句「公開している連絡先はありません」）；人脈 状态 = relation known·exchanged', RBG + PDRW({
+  a: '張', n: '張 雨涵', c: 'ハルモニア · CEO', tags: [WANTT],
+  met: [['users', 'Round 1 · テーブル C で同席', '19:45–20:25 · テーマ「資金調達」']],
+  ans: [['参加目的', 'エンジニア採用の進め方を聞きたい'], ['会いたい人', '採用に強い起業家・人材会社'], ['提供できること', 'シリーズA 調達の経験'], ['話したいテーマ', '採用 · 資金調達']],
+  ct: [['メール', 'zhang.yuhan@harmonia.example']],
+  foot: `<span class="sp"></span><span class="btn3 p">人脈に追加</span>`,
+})]);
 
 const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;
 const render = () => {

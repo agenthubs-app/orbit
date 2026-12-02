@@ -508,6 +508,28 @@ B.push(['会場の記録 · 席の記録なし（受付しなかった）', '入
   + RMWANT([['張', '張 雨涵', 'テーブル C'], ['劉', '劉 洋', 'テーブル E'], ['周', '周 婷', '席なし']], 0, 3)
   + C(`${ch('来ていた知り合い', '<span>2人</span>')}${prow('王', '王 磊', '華信キャピタル · テーブル C', '<span class="btn3 xs">連絡する</span>')}${prow('佐', '佐藤 健', 'ブルーム証券 · テーブル B', '<span class="btn3 xs">連絡する</span>')}`))]);
 
+/* ===== 12-03 補画（2）· 会場の記録で人を点 → 底部面板（同电脑版 #41 / #42 抽屉）=====
+   复用本页「人のページ」(#6 / #7) 的键值行（PKV：28 圆图标 + 类别 + 原文）与底部面板 .mw-sheet；内容 = この会での接点 → 申込内容 → 連絡先；脚 = 下一步。 */
+const RMCOPY = '<span class="btn3 xs">コピー</span>';
+const PKVC = (rows) => rows.map(([i, l, v]) => `<div class="mw-kv st i"><span class="ic">${I(i)}</span><span class="l">${l}</span>${RMCOPY}<div class="v">${v}</div></div>`).join('');
+const RMPS = (o) => SHEET(o.n, o.c, `<div class="mw-line">${o.tags.map(([k, l]) => tag(k, l)).join('')}${o.st ? `<span class="sp"></span>${o.st}` : ''}</div>`
+  + S(G(PKV(o.met)), G(PKV(o.ans)), G(PKVC(o.ct))), o.ft);
+const RMBG = V(RMHEAD + RMTABS(0) + RMR1 + RMR2, RMBAR);
+B.push(['会場の記録 · 人を開く（人脈にいる人）', '入口：会場の記録 › 任何页签点一个人（同席者行 / おすすめ行 / 参加者行 / 会いたい人行 / 来ていた知り合い）；行尾「人脈に追加」照常直接生效。同电脑版 #41：底部面板（标题 = 名字 + 会社・役職；事实标签 + 人脈 状态一行）；键值行沿用 #6 / #7「人のページ」（28 圆图标 + 类别 14/600 + 原文 12）：同席（每轮一行）· おすすめの理由 → 参加目的 · 会いたい人 · 提供できること · 話したいテーマ → メール / WeChat（XS コピー）；脚 = 人物ページ（人脈 的人物ページ）/ 連絡する（主）。字段表同电脑版 #42', { fix: 1, h: RMBG + RMPS({
+  n: '陳 思遠', c: '越境 EC · 創業者', tags: [MW_WANT, MW_REC], st: IN5,
+  met: [['pin', '同席', 'Round 2 · テーブル G<small>20:25–21:00 · テーマ「日本進出」</small>'], ['target', 'おすすめの理由', '物流パートナー探し · 製造業の PoC 支援と重なる']],
+  ans: [['flag', '参加目的', '物流パートナー探し'], ['users', '会いたい人', '物流・倉庫の事業会社'], ['hand', '提供できること', '中国 EC の販路'], ['msg', '話したいテーマ', '越境 EC · 日本進出']],
+  ct: [['mail', 'メール', 'chen.siyuan@example.com'], ['wechat', 'WeChat', 'chen_siyuan']],
+  ft: '<span class="btnS">人物ページ</span><span class="btnP">連絡する</span>',
+}) }]);
+B.push(['会場の記録 · 人を開く（人脈にいない人）', '入口：同 #44。人脈にいない人：接点 / 申込内容 同 #44；連絡先 = 本人がプロフィールで公開している項目；脚只有「人脈に追加」（撑满；加完面板原地变成 #44 的脚）；没有「人物ページ」（人脈 里的页，加之前没有）。缺字段：接点 没同席 = 当天的桌（缺 = 不画）；おすすめの理由 缺 = 不画；申込内容 缺的项不画；公開している連絡先 没有 = 一行「公開している連絡先はありません」', { fix: 1, h: RMBG + RMPS({
+  n: '張 雨涵', c: 'ハルモニア · CEO', tags: [MW_WANT], st: '',
+  met: [['pin', '同席', 'Round 1 · テーブル C<small>19:45–20:25 · テーマ「資金調達」</small>']],
+  ans: [['flag', '参加目的', 'エンジニア採用の進め方を聞きたい'], ['users', '会いたい人', '採用に強い起業家・人材会社'], ['hand', '提供できること', 'シリーズA 調達の経験'], ['msg', '話したいテーマ', '採用 · 資金調達']],
+  ct: [['mail', 'メール', 'zhang.yuhan@harmonia.example']],
+  ft: '<span class="btnP">人脈に追加</span>',
+}) }]);
+
 const BOARDS = B;
 const render = () => {
   document.getElementById('boards').innerHTML = BOARDS.map(([t, n, st], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div>${[].concat(st).map((s) => { const o = typeof s === 'string' ? { h: s } : s; const fx = o.fix ? ' mw-fix' : ''; return `<div class="mw-pair" style="margin-bottom:24px"><div class="m3 norail refined f1 mw${fx}" data-theme="light">${o.h}</div><div class="m3 norail refined f1 mw dkB dkB2${fx}" data-theme="dark">${o.h}</div></div>`; }).join('')}</div>`).join('');
