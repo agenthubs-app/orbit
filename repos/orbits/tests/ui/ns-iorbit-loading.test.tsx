@@ -39,7 +39,7 @@ test("agent loading uses the layout slot with no legacy fallback when new style 
 
 test("iOrbit initial loading renders both real layouts, data bones and a disabled composer without a false empty history", async () => {
   const mod = await bundle(`export {NsIOrbitLoading} from './app/(app)/app/orbit-ns/iorbit/NsIOrbitScreen';`, {
-    "/NsShell": `export const NsShell=({active,main,mobile})=><div data-active={active}><div data-screen="desktop">{main}</div><div data-screen="mobile">{mobile}</div></div>;`,
+    "/NsShell": `export const NsShell=({active,main,mobile,mobileOverlay})=><div data-active={active}><div data-screen="desktop">{main}</div><div data-screen="mobile">{mobile}{mobileOverlay}</div></div>;`,
     "/ns-ui": `import {nsText} from ${JSON.stringify(resolve("app/(app)/app/orbit-ns/ns-text.ts"))};export const useNsText=()=>(t,p)=>nsText(t,'ja',p);export const I=()=>null;`,
     "/ns-avatar": `export const Av=()=>null;`,
     "/orbit-language-context": `export const useOrbitLanguage=()=>({language:'ja'});`,
@@ -57,6 +57,8 @@ test("iOrbit initial loading renders both real layouts, data bones and a disable
   assert.match(html, /data-screen="mobile"/);
   assert.equal((html.match(/data-ns-iorbit-loading="conversations"/g) ?? []).length, 2);
   assert.match(html, /class="bone"/);
+  assert.equal((html.match(/data-ns-iorbit-loading="initial"/g) ?? []).length, 2);
+  assert.doesNotMatch(html, /class="hello"|class="mw-hello"|class="sug"|class="mw-q"|iOrbit ができること/);
   assert.equal((html.match(/<textarea[^>]* disabled=""/g) ?? []).length, 2);
   assert.doesNotMatch(html, /まだ会話はありません|data-orbit-2026-shell|data-orbit-2026=/);
 });

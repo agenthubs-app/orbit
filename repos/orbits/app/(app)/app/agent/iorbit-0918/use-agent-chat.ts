@@ -133,6 +133,7 @@ export function useAgentChat({ history, suggests, agentV1 = false }: { history: 
   const messagesRef = useRef<AgentMessage[]>(messages);
   const activeSessionIdRef = useRef<string | null>(activeSessionId);
   const historyHydratedRef = useRef(false);
+  const [initializing, setInitializing] = useState(true);
   const skipRestoredSessionPersistenceRef = useRef(false);
   const suppressReliableSessionPersistenceRef = useRef(false);
   const reliableMessageRevisionRef = useRef<number | null>(null);
@@ -776,7 +777,9 @@ export function useAgentChat({ history, suggests, agentV1 = false }: { history: 
       setAgentPrefill(takeAgentPrefill());
     };
 
-    void hydrateHistory();
+    // Reading a deep link must not expose the default welcome screen first.
+    // Every settled read (including missing/offline) releases the initial skeleton.
+    void hydrateHistory().finally(() => { if (!cancelled) setInitializing(false); });
 
     return () => {
       cancelled = true;
@@ -897,6 +900,7 @@ export function useAgentChat({ history, suggests, agentV1 = false }: { history: 
     histOpen,
     languageRef,
     loadEarlier,
+    initializing,
     messages,
     navigate,
     newChat,

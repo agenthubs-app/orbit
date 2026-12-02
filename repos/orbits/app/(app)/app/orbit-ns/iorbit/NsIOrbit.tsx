@@ -20,9 +20,9 @@ export function NsIOrbit({ fixture, accountName = null, agentV1 = false, initial
 }
 
 function NsIOrbitLive(props: { accountName: string | null; agentV1: boolean; initialHistoryOpen: boolean }) {
-  const { vm, act } = useNsIOrbitLive(props);
+  const { vm, act, initializing } = useNsIOrbitLive(props);
   const information = useNsIOrbitInformation(vm.noConversations && !vm.inChat);
-  return <NsIOrbitView vm={{ ...vm, information }} act={act} />;
+  return initializing ? <NsIOrbitLoading /> : <NsIOrbitView vm={{ ...vm, information }} act={act} />;
 }
 
 /** 示例数据按需加载（`import()`），加载完才画。 */

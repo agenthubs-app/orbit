@@ -204,7 +204,7 @@ function legacyPanel(message: Extract<ChatMessage, { role: "assistant" }>, key: 
   };
 }
 
-export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { accountName: string | null; agentV1: boolean; initialHistoryOpen: boolean }): { vm: NsIOrbitVM; act: NsIOrbitActions } {
+export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { accountName: string | null; agentV1: boolean; initialHistoryOpen: boolean }): { vm: NsIOrbitVM; act: NsIOrbitActions; initializing: boolean } {
   const searchEnabled = nsUsesNewPalette(useNsPages());
   const { language, t: oldT } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
@@ -351,6 +351,9 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
   const referencePicker = (mobile: boolean) => agentV1 && refs.picker ? <NsReferencePicker key={refs.picker.mode} composer={refs} language={refLanguage} keysRef={pickerKeys} onPicked={placeCaret} mobile={mobile} /> : null;
   const referenceChips = (mobile: boolean) => agentV1 && refs.bindings.length ? refs.bindings.some(binding => binding.gone) ? <Orbit2026Scope language={lang} className={`${refStyles.scope} ns-refs-chips`}><ReferenceChips composer={refs} language={refLanguage} t={oldT} onRemoved={() => inputRef.current?.focus()} /></Orbit2026Scope> : <NsReferenceChips bindings={refs.bindings} language={refLanguage} mobile={mobile} remove={binding => { refs.remove(binding); inputRef.current?.focus(); }} /> : null;
   const { usage, pending: usagePending } = useChatUsage(chat.thinking ? "busy" : `${chat.messages.length}`);
+  const [opened, setOpened] = useState(false);
+  const initialReadPending = chat.initializing || (history.historyPageLoading && !history.storedHistory.length) || usagePending;
+  useEffect(() => { if (!initialReadPending) setOpened(true); }, [initialReadPending]);
   const lastMessage = chat.messages.at(-1);
   const unavailable = lastMessage?.role === "assistant" && lastMessage.retryRequest && lastMessage.failureKind && lastMessage.failureKind !== "other";
   const composer: NsComposer = {
@@ -566,5 +569,8 @@ export function useNsIOrbitLive({ accountName, agentV1, initialHistoryOpen }: { 
     suggest,
     toast: shownToast,
   };
-  return { act, vm };
+  // History chooses fresh/home, the restored session chooses home/chat, and
+  // usage chooses the quota variant. Once opened, search/background reads keep
+  // the ready page mounted and use their own data-slot skeletons.
+  return { act, vm, initializing: !opened };
 }

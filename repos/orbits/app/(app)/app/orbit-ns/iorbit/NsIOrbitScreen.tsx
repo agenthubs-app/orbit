@@ -485,14 +485,34 @@ function ConversationBones({ mobile = false }: { mobile?: boolean }) {
     : <div className="cvr" key={key}><NsBone w="70%" h="1lh" /><em><NsBone w="3em" h="1lh" /></em></div>)}</div>;
 }
 
-/** Same presenter as the live page, with no history or sending side effects. */
+/** The destination is not known yet: keep the real shell, not a guessed welcome page.
+ * No dedicated iOrbit loading board exists; reuse the same thread/card/composer
+ * geometry and the page's existing bones (including .mw-sk), without ready copy.
+ */
 export function NsIOrbitLoading() {
+  const t = useNsText();
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const noop = () => undefined;
-  return <NsIOrbitView autoMore={false} vm={{ usage: null, usagePending: true, latest: null, name: null, inChat: false, chat: null, turns: [], groups: [], noConversations: false, listState: "loading", hasMore: false }} act={{
-    newChat: noop, pick: noop, suggest: noop, search: "", setSearch: noop, more: noop, retryList: noop, menu: null, context: null, toast: null, mobileList: false, setMobileList: noop,
-    composer: { value: "", set: noop, send: noop, disabled: true, inputRef },
-  }} />;
+  const composer: NsComposer = { value: "", set: noop, send: noop, disabled: true, inputRef };
+  const thread = <div className="thr2" data-ns-iorbit-loading="thread" aria-busy="true">
+    <div className="q"><NsBone w="12em" h="1lh" /></div>
+    <div className="ans"><div className="concl"><NsBone w="90%" h="1lh" /></div><div className="concl"><NsBone w="70%" h="1lh" /></div></div>
+  </div>;
+  const desktop = <>
+    <div className="phd"><div className="r1"><h2>iOrbit</h2></div><div className="r2"><div className="hm"><b className="num"><NsBone w="2em" h="1lh" /></b><span className="u">{t(IO_TX.timesMonth)}</span><span className="pill flat"><NsBone w="7em" h="1lh" /></span></div></div></div>
+    <div className="ptabs"><div className="cvt"><b><NsBone w="12em" h="1lh" /></b></div><span className="sp" /><div className="tb"><span className="btn3" {...go(noop, true)}><I n="plus" />{t(IO_TX.newChat)}</span></div></div>
+    <div className="grid" data-ns-iorbit-loading="initial" aria-busy="true">
+      <div className="col"><div className="card io">{thread}<div className="cbot ns-cbot"><Composer c={composer} t={t} placeholder={IO_TX.placeholder} /></div></div></div>
+      <div className="col"><div className="card listcard conv"><div className="ch"><b>{t(IO_TX.conv)}</b><span className="sp" /><span className="btn3 xs" {...go(noop, true)}><I n="plus" />{t(IO_TX.newShort)}</span></div><ConversationBones /></div></div>
+    </div>
+  </>;
+  const mobile = <>
+    <div className="mw-top"><h2>iOrbit</h2></div>
+    <div className="mw-nav"><div className="t"><b><NsBone w="12em" h="1lh" /></b><span><NsBone w="16em" h="1lh" /></span></div><span className="ib3" aria-label={t(IO_TX.list)} {...go(noop, true)}><I n="list" /></span><span className="ib3" aria-label={t(IO_TX.newChat)} {...go(noop, true)}><I n="plus" /></span></div>
+    <div className="card io" data-ns-iorbit-loading="initial" aria-busy="true"><ConversationBones mobile /></div>
+  </>;
+  return <NsShell active="sparkle" rootClass="ns-x-mwi ns-x-global ns-x-mwg" mainStyle={{ ["--rcol" as string]: "340px" }} main={desktop} mobile={mobile}
+    mobileOverlay={<div className="mw-dock"><Composer c={composer} t={t} placeholder={IO_TX.placeholder} mobile /></div>} />;
 }
 
 export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { vm: NsIOrbitVM; act: NsIOrbitActions; autoMore?: boolean }) {
