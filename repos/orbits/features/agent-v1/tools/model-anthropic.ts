@@ -1,6 +1,6 @@
 /**
- * Eval-only provider for the tool-use engine (model comparison, 2026-12-02): Claude Haiku 5.5 through the official SDK,
- * chosen with ORBIT_TOOL_MODEL=haiku (model.ts). The default stays DeepSeek; production never sets the variable.
+ * The tool-use engine's default model (user decision 2026-12-02): Claude Haiku 5.5 through the official SDK
+ * (model.ts; ORBIT_TOOL_MODEL=deepseek selects DeepSeek).
  *
  * The engine keeps its OpenAI-style messages; this file converts them per call:
  *   - system messages → the top-level `system`;

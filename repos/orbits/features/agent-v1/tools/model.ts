@@ -14,9 +14,12 @@ import { callHaiku, HAIKU_MODEL } from "./model-anthropic";
 export const DEEPSEEK_CHAT_ENDPOINT = "https://api.deepseek.com/chat/completions";
 export const TOOL_MODEL_TIMEOUT_MS = 20_000;
 
-/** Eval-only provider switch (model comparison): ORBIT_TOOL_MODEL=haiku; anything else (or unset) is DeepSeek. */
+/**
+ * The tool engine's model (user decision 2026-12-02): Claude Haiku 5.5 by default; ORBIT_TOOL_MODEL=deepseek selects
+ * DeepSeek. Production configuration is not changed by this code alone (deploying it needs the user's approval).
+ */
 export function toolModelProvider(value = process.env.ORBIT_TOOL_MODEL): "deepseek" | "haiku" {
-  return value?.trim() === "haiku" ? "haiku" : "deepseek";
+  return value?.trim() === "deepseek" ? "deepseek" : "haiku";
 }
 
 export interface ToolCall {

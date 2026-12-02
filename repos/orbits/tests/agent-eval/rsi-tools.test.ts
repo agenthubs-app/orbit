@@ -267,3 +267,15 @@ test("archive: a gate-failed version stays in the archive but is never on the fr
   assert.equal(onFront({ version: "t01a" } as never), true);
   assert.equal(onFront({ status: "gate-failed", version: "t01a" } as never), false);
 });
+
+test("meter (Haiku default): runs record USD; a round has a USD cap (3 by default, a budget line with capUsd changes it)", async () => {
+  const meter = await import("../../scripts/agent-eval/rsi/meter");
+  assert.equal(meter.roundBudgetUsd("r8"), 3);
+  meter.recordCost({ cny: 14.4, label: "x", round: "r8", runId: "x", set: "dev", usd: 2 });
+  assert.equal(meter.roundSpendUsd("r8"), 2);
+  assert.doesNotThrow(() => meter.assertBudget("r8"));
+  meter.recordCost({ cny: 0, label: "y", round: "r8", runId: "y", set: "dev", usd: 1.5 });
+  assert.throws(() => meter.assertBudget("r8"), /USD spent > budget 3 USD/u);
+  meter.setRoundBudget("r8", 5, "measured numbers", "USD");
+  assert.equal(meter.roundBudgetUsd("r8"), 5);
+});

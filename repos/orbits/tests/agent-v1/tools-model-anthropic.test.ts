@@ -5,11 +5,11 @@ import { fromAnthropicContent, haikuEffort, haikuUsage, toAnthropicMessages, toA
 import { type ChatMessage, toolModelProvider } from "../../features/agent-v1/tools/model";
 import { anthropicCostUsd } from "../agent-eval/lib/costs";
 
-test("provider switch: DeepSeek unless ORBIT_TOOL_MODEL=haiku; effort low or medium (default)", () => {
-  assert.equal(toolModelProvider(undefined), "deepseek");
-  assert.equal(toolModelProvider(""), "deepseek");
-  assert.equal(toolModelProvider("claude"), "deepseek");
+test("provider switch: Haiku unless ORBIT_TOOL_MODEL=deepseek; effort low or medium (default)", () => {
+  assert.equal(toolModelProvider(undefined), "haiku");
+  assert.equal(toolModelProvider(""), "haiku");
   assert.equal(toolModelProvider("haiku"), "haiku");
+  assert.equal(toolModelProvider("deepseek"), "deepseek");
   assert.equal(haikuEffort(undefined), "medium");
   assert.equal(haikuEffort("low"), "low");
   assert.equal(haikuEffort("high"), "medium");

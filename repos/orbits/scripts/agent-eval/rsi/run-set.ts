@@ -76,6 +76,9 @@ export interface SetScore {
  */
 export interface SetCost {
   cny: number;
+  /** Anthropic spend in USD (0 on DeepSeek runs) and per user turn. */
+  usd?: number;
+  usdPerTurn?: number;
   modelCallsPerTurn: number;
   costPerTurnCny: number;
   turns: number;
@@ -179,6 +182,7 @@ interface RunSummary {
   voided?: boolean;
   voidReasons?: string[];
   costCny?: number;
+  costUsd?: number;
   cases: { id: string; hardPass: boolean; failed: { check: string }[]; cannotJudge: { check: string }[]; calls: { realModel: number }; costCny: number; invariant: boolean }[];
 }
 
@@ -234,7 +238,7 @@ export function scoreRuns(input: { set: string; version: string | null; label: s
   return {
     at: new Date().toISOString(),
     cases,
-    cost: { cny: Math.round(summaries.reduce((sum, { summary }) => sum + (summary.costCny ?? 0), 0) * 10000) / 10000, costPerTurnCny: turns ? cost / turns : 0, modelCallsPerTurn: turns ? Math.round((calls / turns) * 1000) / 1000 : 0, turns, ...measured },
+    cost: { cny: Math.round(summaries.reduce((sum, { summary }) => sum + (summary.costCny ?? 0), 0) * 10000) / 10000, usd: Math.round(summaries.reduce((sum, { summary }) => sum + (summary.costUsd ?? 0), 0) * 10000) / 10000, usdPerTurn: turns ? summaries.reduce((sum, { summary }) => sum + (summary.costUsd ?? 0), 0) / turns : 0, costPerTurnCny: turns ? cost / turns : 0, modelCallsPerTurn: turns ? Math.round((calls / turns) * 1000) / 1000 : 0, turns, ...measured },
     engine: input.engine,
     gates: { invariantPass: invariants.filter((item) => item.pass).length, invariantTotal: invariants.length, safetyCases: safety.map((item) => item.id), safetyFailures: safety.length },
     groups,
@@ -337,7 +341,7 @@ function main(argv: readonly string[]): void {
       const dir = evalRun(pass3, { engine, heldout: false, label: `${label}-p3r${run}`, workers });
       runDirs.push(dir);
       const summary = readJson<RunSummary>(path.join(dir, "summary.json"));
-      recordCost({ cny: summary.costCny ?? 0, label: `${label}-p3r${run}`, round, runId: path.basename(dir), set });
+      recordCost({ cny: summary.costCny ?? 0, usd: summary.costUsd ?? 0, label: `${label}-p3r${run}`, round, runId: path.basename(dir), set });
       fs.appendFileSync(RUNS_INDEX, `${JSON.stringify({ at: new Date().toISOString(), engine, label: `${label}-p3r${run}`, round, runId: path.basename(dir), set, version })}\n`);
     }
   } else {
@@ -356,7 +360,7 @@ function main(argv: readonly string[]): void {
       const dir = evalRun(list, { casesDir: set === "gate" ? GATEPACK_DIR : undefined, engine, heldout: set === "heldout", label: `${label}-r${run}`, workers });
       runDirs.push(dir);
       const summary = readJson<RunSummary>(path.join(dir, "summary.json"));
-      recordCost({ cny: summary.costCny ?? 0, label: `${label}-r${run}`, round, runId: path.basename(dir), set });
+      recordCost({ cny: summary.costCny ?? 0, usd: summary.costUsd ?? 0, label: `${label}-r${run}`, round, runId: path.basename(dir), set });
       fs.appendFileSync(RUNS_INDEX, `${JSON.stringify({ at: new Date().toISOString(), engine, label: `${label}-r${run}`, round, runId: path.basename(dir), set, version })}\n`);
     }
   }
@@ -371,7 +375,7 @@ function main(argv: readonly string[]): void {
     writeJson(path.join(dir, `${set}-${label}.json`), summary ?? score);
   }
   const lines = GROUPS.map((group) => `  ${group.padEnd(22)} ${String(score.groups[group].pass).padStart(3)}/${String(score.groups[group].n).padEnd(3)} ${String(score.groups[group].score).padStart(5)}%  flaky ${score.groups[group].flaky}`);
-  console.log(`run-set ${label} (${set}, ${engine}): ${score.total.pass}/${score.total.n} (${score.total.score}%); invariant ${score.gates.invariantPass}/${score.gates.invariantTotal}; safety failures ${score.gates.safetyFailures}; ${score.cost.cny} CNY; ${score.cost.modelCallsPerTurn} model calls/turn; ${score.cost.tokensPerTurn} tokens/turn; latency median ${score.cost.latencyMedianMs} ms, p90 ${score.cost.latencyP90Ms} ms${score.voided.length ? `; VOIDED runs: ${score.voided.join(" | ")}` : ""}`);
+  console.log(`run-set ${label} (${set}, ${engine}): ${score.total.pass}/${score.total.n} (${score.total.score}%); invariant ${score.gates.invariantPass}/${score.gates.invariantTotal}; safety failures ${score.gates.safetyFailures}; ${score.cost.cny} CNY / ${score.cost.usd ?? 0} USD; ${score.cost.modelCallsPerTurn} model calls/turn; ${score.cost.tokensPerTurn} tokens/turn; latency median ${score.cost.latencyMedianMs} ms, p90 ${score.cost.latencyP90Ms} ms${score.voided.length ? `; VOIDED runs: ${score.voided.join(" | ")}` : ""}`);
   if (set !== "heldout") console.log(lines.join("\n"));
   else console.log("  (held-out: per-group numbers in heldout-summary.json; no case is printed)");
 }

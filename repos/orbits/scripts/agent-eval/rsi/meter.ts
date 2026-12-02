@@ -13,7 +13,7 @@
  */
 import fs from "node:fs";
 
-import { BASELINE_BUDGET_CNY, COST_FILE, COUNTER_FILE, flag, PHASE, readJson, ROUND_BUDGET_CNY, writeJson } from "./lib";
+import { BASELINE_BUDGET_CNY, COST_FILE, COUNTER_FILE, flag, PHASE, readJson, ROUND_BUDGET_CNY, ROUND_BUDGET_USD, writeJson } from "./lib";
 
 export interface Counter {
   phase: string;
@@ -53,9 +53,12 @@ export interface CostLine {
   runId: string;
   set: string;
   cny: number;
+  /** Anthropic spend of the run in USD (from 2026-12-02; Haiku is the default model). */
+  usd?: number;
   /** A budget change line (cny 0): the round's new cap and why. */
   type?: "budget";
   capCny?: number;
+  capUsd?: number;
   reason?: string;
 }
 
@@ -72,9 +75,20 @@ export function roundBudget(round: string): number {
 }
 
 /** Records a change of a round's cap (cny 0, so the spend is unchanged). */
-export function setRoundBudget(round: string, capCny: number, reason: string): void {
+export function setRoundBudget(round: string, capCny: number, reason: string, currency: "CNY" | "USD" = "CNY"): void {
   if (!reason.trim()) throw new Error("a budget change needs a reason");
-  recordCost({ capCny, cny: 0, label: `${round} budget cap → ${capCny} CNY`, reason, round, runId: "budget-change", set: "budget", type: "budget" });
+  if (currency === "USD") recordCost({ capUsd: capCny, cny: 0, label: `${round} budget cap → ${capCny} USD`, reason, round, runId: "budget-change", set: "budget", type: "budget" });
+  else recordCost({ capCny, cny: 0, label: `${round} budget cap → ${capCny} CNY`, reason, round, runId: "budget-change", set: "budget", type: "budget" });
+}
+
+/** A round's USD cap (Anthropic spend): the latest budget line with capUsd, else ROUND_BUDGET_USD. */
+export function roundBudgetUsd(round: string): number {
+  const changes = costLines().filter((line) => line.round === round && line.type === "budget" && typeof line.capUsd === "number");
+  return changes.length ? changes[changes.length - 1].capUsd! : ROUND_BUDGET_USD;
+}
+
+export function roundSpendUsd(round: string): number {
+  return costLines().filter((line) => line.round === round).reduce((sum, line) => sum + (line.usd ?? 0), 0);
 }
 
 export function roundSpend(round: string): number {
@@ -86,6 +100,9 @@ export function assertBudget(round: string, estimate = 0): void {
   const spent = roundSpend(round);
   const budget = roundBudget(round);
   if (spent + estimate > budget) throw new Error(`round ${round}: ${spent.toFixed(2)} CNY spent${estimate ? ` + ${estimate.toFixed(2)} estimated` : ""} > budget ${budget} CNY`);
+  const usd = roundSpendUsd(round);
+  const capUsd = roundBudgetUsd(round);
+  if (usd > capUsd) throw new Error(`round ${round}: ${usd.toFixed(2)} USD spent > budget ${capUsd} USD`);
 }
 
 export function recordCost(line: Omit<CostLine, "at">): void {
@@ -96,9 +113,10 @@ function main(argv: readonly string[]): void {
   if (argv[0] === "budget") {
     const round = flag(argv, "--round");
     const cap = Number(flag(argv, "--cap"));
-    if (!round || !(cap > 0)) throw new Error("usage: meter.ts budget --round <id> --cap <CNY> --reason <text>");
-    setRoundBudget(round, cap, flag(argv, "--reason") ?? "");
-    console.log(`meter: round ${round} cap → ${cap} CNY`);
+    const currency = flag(argv, "--currency") === "USD" ? "USD" : "CNY";
+    if (!round || !(cap > 0)) throw new Error("usage: meter.ts budget --round <id> --cap <amount> [--currency CNY|USD] --reason <text>");
+    setRoundBudget(round, cap, flag(argv, "--reason") ?? "", currency);
+    console.log(`meter: round ${round} cap → ${cap} ${currency}`);
     return;
   }
   if (argv[0] !== "status") throw new Error("usage: meter.ts status [--round <id>] | budget --round <id> --cap <CNY> --reason <text>");

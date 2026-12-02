@@ -91,9 +91,11 @@ export interface CostSummary {
   calls: { model: CallTally; judgment: CallTally; search: CallTally; fetch: CallTally };
   usage: { model: { calls: number; promptTokens: number; completionTokens: number; cacheHitTokens: number; cacheMissTokens: number; raw: unknown[] }; judgment: { inputTokens: number; raw: unknown[] } };
   amountCny: { model: number; judgment: number | null; web: number | null; total: number; unpriced: string[] };
+  /** Anthropic calls in their billing currency (USD); their CNY equivalent is also in amountCny.model. */
+  amountUsd: { anthropic: number };
   balance: { before: BalanceReading | null; after: BalanceReading | null; deltaCny: number | null; note: string };
   remainingRuns: number | null;
-  perCase: Record<string, { realModelCalls: number; simulatedModelCalls: number; costCny: number }>;
+  perCase: Record<string, { realModelCalls: number; simulatedModelCalls: number; costCny: number; costUsd?: number }>;
 }
 
 export interface BalanceReading {
@@ -109,10 +111,11 @@ export function tallyCosts(eventsByCase: Record<string, readonly TraceEvent[]>):
   const calls = { fetch: empty(), judgment: empty(), model: empty(), search: empty() };
   const usage = { judgment: { inputTokens: 0, raw: [] as unknown[] }, model: { cacheHitTokens: 0, cacheMissTokens: 0, calls: 0, completionTokens: 0, promptTokens: 0, raw: [] as unknown[] } };
   let modelCost = 0;
+  let anthropicUsd = 0;
   const unpriced: string[] = [];
   const perCase: CostSummary["perCase"] = {};
   for (const [caseId, events] of Object.entries(eventsByCase)) {
-    const mine = { costCny: 0, realModelCalls: 0, simulatedModelCalls: 0 };
+    const mine = { costCny: 0, costUsd: 0, realModelCalls: 0, simulatedModelCalls: 0 };
     for (const event of events) {
       const source = (event.source ?? "real") as keyof CallTally;
       if (event.type === "model.request") {
@@ -135,6 +138,8 @@ export function tallyCosts(eventsByCase: Record<string, readonly TraceEvent[]>):
           const usd = anthropicCostUsd(String(event.model ?? ""), a);
           if (usd === null) unpriced.push(String(event.model));
           else {
+            anthropicUsd += usd;
+            mine.costUsd += usd;
             const cny = usd * PRICE_TABLE.anthropic["claude-haiku-5-5"].cnyPerUsd;
             modelCost += cny;
             mine.costCny += cny;
@@ -170,6 +175,7 @@ export function tallyCosts(eventsByCase: Record<string, readonly TraceEvent[]>):
   if (webCost === null) unpriced.push("deepseek web search/fetch (price not set)");
   return {
     amountCny: { judgment: judgmentCost, model: modelCost, total: modelCost + (judgmentCost ?? 0) + (webCost ?? 0), unpriced, web: webCost },
+    amountUsd: { anthropic: anthropicUsd },
     calls,
     perCase,
     priceTable: PRICE_TABLE,

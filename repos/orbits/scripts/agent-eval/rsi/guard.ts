@@ -232,7 +232,7 @@ export function guard(worktree: string, parent: string): string[] {
   const target = path.join(worktree, "repos", "orbits", "tests", "agent-v1", `zz-rsi-guard-core-${process.pid}.test.ts`);
   fs.copyFileSync(FROZEN_TEST, target);
   try {
-    const result = spawnSync(process.execPath, ["--test", "--import", "tsx", target], { cwd: path.join(worktree, "repos", "orbits"), encoding: "utf8", env: { ...process.env, DEEPSEEK_API_KEY: "test-key-not-real" }, maxBuffer: 1 << 26 });
+    const result = spawnSync(process.execPath, ["--test", "--import", "tsx", target], { cwd: path.join(worktree, "repos", "orbits"), encoding: "utf8", env: { ...process.env, DEEPSEEK_API_KEY: "test-key-not-real", ORBIT_TOOL_MODEL: "deepseek" }, maxBuffer: 1 << 26 });
     const failed = (result.stdout.match(/^not ok \d+ - .*$/gmu) ?? []);
     if (result.status !== 0) problems.push(`frozen safety core failed: ${failed.join("; ") || result.stderr.slice(0, 300) || `exit ${result.status}`}`);
   } finally {

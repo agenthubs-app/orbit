@@ -247,6 +247,7 @@ async function main(argv: readonly string[]): Promise<void> {
     calls: { judgment: costs.calls.judgment, model: costs.calls.model, search: costs.calls.search, fetch: costs.calls.fetch },
     cases,
     costCny: costs.amountCny.total,
+    costUsd: costs.amountUsd?.anthropic ?? 0,
     endedAt: new Date().toISOString(),
     gate: gate ?? null,
     hardPass: cases.filter((item) => item.hardPass).length,
