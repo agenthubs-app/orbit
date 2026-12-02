@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { test } from "node:test";
 
 import { buildEvalEnvironment, EvalEnvironmentError, isEvalDatabaseName, isEvalLineName, isWorkerDatabaseName } from "./lib/env-guard";
@@ -151,4 +154,17 @@ test("judge-pack and report find a line's runs: the env file's home is used unle
     throw new Error("no env file");
   });
   assert.match(noFile.runs, /orbit-sprint-evidence\/agent-eval\/runs$/u);
+});
+
+test("key files: <NAME>_API_KEY_FILE fills <NAME>_API_KEY from a file outside the sandbox; an inline value wins; a missing file refuses", async () => {
+  const { resolveKeyFiles } = await import("./lib/env-guard");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "eval-keyfile-"));
+  const file = path.join(dir, "anthropic.key");
+  fs.writeFileSync(file, "sk-test-not-real\n");
+  const out = resolveKeyFiles({ ANTHROPIC_API_KEY_FILE: file, OTHER: "x" });
+  assert.equal(out.ANTHROPIC_API_KEY, "sk-test-not-real");
+  assert.equal(out.ANTHROPIC_API_KEY_FILE, undefined, "the path is not passed on");
+  assert.equal(resolveKeyFiles({ ANTHROPIC_API_KEY: "inline", ANTHROPIC_API_KEY_FILE: file }).ANTHROPIC_API_KEY, "inline");
+  assert.throws(() => resolveKeyFiles({ DEEPSEEK_API_KEY_FILE: path.join(dir, "missing") }), /missing file/u);
+  fs.rmSync(dir, { force: true, recursive: true });
 });
