@@ -1,7 +1,7 @@
 {
   "_note": "N3c #39–40: versioned layout read migration, explicit hidden, inline home editor and widget library.",
   "defaults": {
-    "app-origin": "http://localhost:3043",
+    "app-origin": "http://localhost:3042",
     "login": "qa@orbit.test",
     "grid": 100,
     "lang": "ja",

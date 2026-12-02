@@ -56,3 +56,31 @@ test("four live widgets isolate failed reads, retry, expose native decisions and
   assert.match(await page.locator('[data-case="memo"]').innerText(), /メモはまだありません/);
   assert.deepEqual(errorsOf(page), []);
 });
+
+test("saved optional widgets follow base cards at the end of the desktop right column and phone", async t => {
+  const code = await bundle(`
+    import React from 'react';import {createRoot} from 'react-dom/client';
+    import {NsHomeWorkspace} from './app/(app)/app/orbit-ns/global/NsMeMenuHomeEditor';
+    const card=id=><div className="card" data-ns-card={id}>{id}</div>;
+    const main=<><div className="top">Home</div><div className="grid"><div className="col">{card('home-events')}{card('home-todo')}{card('home-add')}</div><div className="col">{card('home-me')}{card('home-iorbit')}</div></div></>;
+    const mobile=<>{['today','pastEvents','askOrbit','intro','growNetwork'].map(key=><div key={key} data-ns-home-key={key}>{key}</div>)}</>;
+    createRoot(document.getElementById('root')).render(<NsHomeWorkspace main={main} mobile={mobile}/>);
+  `, {
+    "next/navigation$": `export const useSearchParams=()=>new URLSearchParams();export const useRouter=()=>({replace(){}});export const usePathname=()=>'/app/home';`,
+    "use-home-layout$": `export const useHomeLayout=()=>({state:'ready',layout:{revision:1,webCustomizedAt:'2026-12-02T00:00:00Z',app:[],web:['week','pastEvents','pending','today','growNetwork','memo','intro','nextAction','askOrbit'].map(key=>({key,size:'m',hidden:false}))}});`,
+    "HomeWidgets$": `export const HomeWidget=({widget})=><div data-ns-widget={widget}>{widget}</div>;export const useHomeWidgetActions=()=>({actions:{},layers:{}});`,
+    "NsShell$": `export const NsShell=({main,mobile})=><div className="ns-root"><section data-desktop>{main}</section><section data-phone>{mobile}</section></div>;`,
+    "ns-pages-context$": `export const useNsPages=()=>[];`,
+    "ns-ui$": `export const I=()=>null;export const useNsText=()=>x=>typeof x==='string'?x:x.ja;`,
+    "ns-overlay$": `export const useMobile=()=>false;export const go=fn=>({onClick:fn});export const NsDrawer=()=>null;`,
+    "NsGlobalFixtureBackdrop$": `export const NsGlobalFixtureBackdrop=()=>null;`,
+  });
+  const browser = await launch(); t.after(() => browser.close());
+  const page = await open(browser, code); t.after(() => page.close());
+  await page.locator('[data-desktop] [data-ns-widget="nextAction"]').waitFor();
+  const desktop = await page.locator('[data-desktop] .grid > .col').evaluateAll(cols => cols.map(col => [...col.querySelectorAll('[data-ns-card],[data-ns-widget]')].map(el => el.getAttribute('data-ns-card') ?? el.getAttribute('data-ns-widget'))));
+  assert.deepEqual(desktop, [['home-events', 'home-todo', 'home-add'], ['home-me', 'home-iorbit', 'week', 'pending', 'memo', 'nextAction']]);
+  const phone = await page.locator('[data-phone] [data-ns-home-key],[data-phone] [data-ns-widget]').evaluateAll(els => els.map(el => el.getAttribute('data-ns-home-key') ?? el.getAttribute('data-ns-widget')));
+  assert.deepEqual(phone, ['pastEvents', 'today', 'growNetwork', 'intro', 'askOrbit', 'week', 'pending', 'memo', 'nextAction']);
+  assert.deepEqual(errorsOf(page), []);
+});

@@ -35,7 +35,7 @@ export function completeHomeWidgetSlots(items: readonly HomeWidgetSlot[], surfac
     if (result.some(item => item.key === key)) continue;
     const predecessor = { pastEvents: "nextEvent", growNetwork: "today", intro: "growNetwork", askOrbit: "intro", nextAction: "askOrbit" }[key];
     const at = result.findIndex(item => item.key === predecessor);
-    const slot: HomeWidgetSlot = { key, size: "m", hidden: !legacy };
+    const slot: HomeWidgetSlot = { key, size: "m", hidden: key === "nextAction" || !legacy };
     const position = key === "pastEvents" ? Math.max(0, result.findIndex(item => item.key === "today")) : at < 0 ? result.length : at + 1;
     result.splice(position, 0, slot);
   }

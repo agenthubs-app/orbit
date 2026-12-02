@@ -21,7 +21,6 @@ import type { NsDraftVM } from "../tasks/overlays/overlays-vm";
 import type { NsNextMove } from "../tasks/tasks-vm";
 import { useHomeFallback, useHomeNext, useHomeNotes, useHomePending, useHomeWeek } from "./home-widgets-live";
 import { W, type HomeOptionalKey, type HomeWidgetState, type HomeWidgetValue } from "./home-widgets-model";
-import styles from "./home-widgets.module.css";
 
 export interface HomeWidgetActions {
   decide: (page: TodoPageContract, key: string, action: "accept" | "dismiss") => Promise<void>;
@@ -95,7 +94,7 @@ export function HomeWidgetCard({ widget, mobile, header, state, retry, actions, 
   const perform = async (operation: () => Promise<void>) => { if (busy) return; setBusy(true); setWriteFailed(false); try { await operation(); retry(); } catch { setWriteFailed(true); } finally { setBusy(false); } };
   const btn = (label: NsMsg, action: () => void, cls = "btn3") => <span className={cls} {...go(action, busy)}>{t(label)}</span>;
   const fail = <div className="none" role="alert"><span>{t(state.kind === "error" ? W.failed : W.writeFailed)}</span>{btn(W.retry, retry, "btn3 xs")}</div>;
-  const body = state.kind === "loading" ? mobile || widget === "nextAction" ? <WidgetSkeleton widget={widget} mobile={mobile} /> : <div><WidgetSkeleton widget={widget} mobile={mobile} /></div> : state.kind === "error" ? fail : empty ? <div className="none"><I n={ICON[widget]} />{t(mobile ? W.emptyMobile : EMPTY[widget as keyof typeof EMPTY])}</div> : value ? content(value) : null;
+  const body = state.kind === "loading" ? <WidgetSkeleton widget={widget} mobile={mobile} /> : state.kind === "error" ? fail : empty ? <div className="none"><I n={ICON[widget]} />{t(mobile ? W.emptyMobile : EMPTY[widget as keyof typeof EMPTY])}</div> : value ? content(value) : null;
   function content(v: HomeWidgetValue): ReactNode {
     if (v.key === "pending") return v.items.map(row => {
       const primary = () => { if (row.yes?.href) router.push(row.yes.href); else if (row.yes?.action && page) void perform(() => actions.decide(page, row.key, row.yes!.action as "accept")); };
@@ -121,15 +120,17 @@ export function HomeWidgetCard({ widget, mobile, header, state, retry, actions, 
       : <><div className="tt">{t(move.title)}</div>{move.reason ? <div className="rsn"><I n={move.reasonIcon} />{t(move.reason)}</div> : null}<div className="acts">{mainButton}{laterButton}{doneButton}</div></>;
   }
   const cls = header ? mobile ? "mwg-ed" : `card gl-ed${widget === "nextAction" ? " nm2" : ""}` : mobile ? empty ? "card mw-line" : widget === "nextAction" ? "card mw-nudge" : "card mw-list" : `card hov${widget === "nextAction" ? " nm2" : ""}`;
-  const inner = widget === "pending" && mobile && !header && !empty ? <>{heading}<div className="card mw-list mw-dec">{body}{writeFailed ? fail : null}</div></> : <div className={`${cls} ${styles.widget}`} data-ns-widget={widget} data-ns-widget-state={state.kind} {...containerProps}>{heading}{widget === "week" || widget === "memo" ? <div className={mobile ? undefined : "lbody"}>{body}</div> : body}{writeFailed ? fail : null}</div>;
+  const inner = widget === "pending" && mobile && !header && !empty ? <>{heading}<div className="card mw-list mw-dec">{body}{writeFailed ? fail : null}</div></> : <div className={cls} data-ns-widget={widget} data-ns-widget-state={state.kind} {...containerProps}>{heading}{widget === "week" || widget === "memo" ? <div className={mobile ? undefined : "lbody"}>{body}</div> : body}{writeFailed ? fail : null}</div>;
   // Mobile empty cards place the title and empty message on one line.
-  if (mobile && empty && !header) return <div className={`card mw-line ${styles.widget}`} data-ns-widget={widget}><b>{t(HOME_EDITOR[widget])}</b><span className="sp" />{body}</div>;
+  if (mobile && empty && !header) return <div className="card mw-line" data-ns-widget={widget}><b>{t(HOME_EDITOR[widget])}</b><span className="sp" />{body}</div>;
   return <Fragment>{inner}</Fragment>;
 }
+/** Keep the real row structure: maximum 2 decisions / 4 events / 3 notes / 1 move. */
 function WidgetSkeleton({ widget, mobile }: { widget: HomeOptionalKey; mobile: boolean }) {
-  if (widget === "nextAction") return mobile ? <><NsBone w="70%" h={18} /><NsBone w="90%"  h={12} /><div className="ft"><span className="sp" /><NsBone w={64} h={24} /><NsBone w={104} h={24} /></div></> : <div className="gl-skc"><NsBone w="65%" h={14} /><NsBone w="85%"  h={12} /><span style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 2 }}><NsBone w={64} h={32} r={10} /><NsBone w={112} h={32} r={10} /></span></div>;
-  const n = widget === "memo" ? 3 : 2;
-  return Array.from({ length: n }, (_, i) => mobile ? <div className="mw-sk" key={i}><NsBone w={32} h={32} r="50%" /><div className="tx"><NsBone w={`${[64, 52, 50][i]}%`}  h={12} /><NsBone w="45%"  h={12} /></div><NsBone w={32}  h={12} /></div>
-    : widget === "pending" ? <div className="gl-sk" key={i}><div className="tx"><NsBone w="40%" h={10} /><NsBone w="75%"  h={12} /><NsBone w="50%" h={10} /></div><NsBone w={72} h={24} r={8} /></div>
-      : <div className="gl-sk" key={i}><div className="tx"><NsBone w="70%"  h={12} /><NsBone w="45%"  h={12} /></div><NsBone w={24} h={24} r="50%" /><div className="tx" style={{ flex: "none", width: 72 }}><NsBone w="100%"  h={12} /><NsBone w="60%"  h={12} /></div></div>);
+  if (widget === "nextAction") return mobile ? <><h4><NsBone w="90%" h={18} /><br /><NsBone w="60%" h={18} /></h4><p className="mw-p s"><NsBone w="90%" h={12} /></p><div className="ft"><span className="sp" /><span className="btn3 xs"><NsBone w={40} h={12} /></span><span className="btn3 xs"><NsBone w={32} h={12} /></span><span className="btn3 xs p"><NsBone w={96} h={12} /></span></div></>
+    : <><div className="tt"><NsBone w="90%" h={14} /></div><div className="rsn"><I n="msg" /><span><NsBone w="14em" h={12} /><br /><NsBone w="8em" h={12} /></span></div><div className="acts"><span className="btnP"><NsBone w={112} h={12} /></span><span className="btnS"><NsBone w={40} h={12} /></span><span className="btnS"><NsBone w={32} h={12} /></span></div></>;
+  const n = widget === "pending" ? 2 : widget === "week" ? 4 : 3;
+  return Array.from({ length: n }, (_, i) => mobile ? <div className="mw-row" key={i}><span className={`mw-ic${widget === "pending" ? " acc" : ""}`}><NsBone w={16} h={16} /></span><div className="m"><b><NsBone w={`${[64, 52, 50, 60][i]}%`} h={12} /></b><div className="s"><span><NsBone w="8em" h={12} /></span></div></div><span className="r">{widget === "pending" ? <span className="btn3 xs p"><NsBone w={60} h={12} /></span> : <><b><NsBone w={32} h={12} /></b><span><NsBone w={32} h={12} /></span></>}</span></div>
+    : widget === "pending" ? <div className="dec" key={i}><span className="src"><I n="sparkle" /><span><NsBone w="6em" h={10} /></span></span><b><NsBone w="80%" h={12} /></b><p><NsBone w="60%" h={10} /></p><div className="acts"><span className="btn3 p"><NsBone w={72} h={12} /></span><span className="btn3"><NsBone w={40} h={12} /></span></div></div>
+      : <div className="crow cmp" key={i}><div className="nm"><div><b><NsBone w="9em" h={12} /></b><div className="sub2"><span className="mm"><NsBone w="7em" h={12} /></span></div></div></div><div className="tc mcell"><span className="ld"><NsBone w={24} h={24} r="50%" /></span><span className="tx"><span className="l1"><NsBone w="4em" h={12} /></span><em><NsBone w="3em" h={12} /></em></span></div></div>);
 }
