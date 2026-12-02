@@ -482,15 +482,18 @@ const MW_DEC = [['sparkle', 'iOrbit の提案', '共通の関心：製造業の�
 const MW_WEEK = [['users', '高橋 美咲さんと面談', 'オンライン', '今日', '16:00'], ['calendar', 'ピッチ資料の見直し', 'オフィス', '今日', '19:00'], ['ticket', 'スタートアップ勉強会', '渋谷', '11/30（日）', '14:00']];
 const MW_MEMO = [['users', '高橋さんとの面談', 'プラン', 'ARR 1億円がリードの目安。製造業 DX の案件はほかに 2 件', '11/27'], ['users', '王 浩然さんとの面談', 'プラン', 'CVC は事業部の推薦が先。年明けに担当を紹介', '11/24'], ['note', 'ピッチの構成', '', '課題 → 解決 → 市場 → トラクションの順に組み替える', '11/16']];
 const mLine = (t, i) => `<div class="card mw-line"><b>${t}</b><span class="sp"></span><span class="none">${I(i)}ありません</span></div>`;
+/* 12-02 骨架 = 最多行数（判断待ち 2 / 今週の予定 4 / 最近のメモ 3 / 次の一手 1），行 = 与真行同一个 .mw-row（32 圆 + 两行 + 右列；判断待ち 右 = XS 按钮位），数据到了卡只从底边变矮。nb = 产品 NsBone */
+const nb = (w, h, r = 6) => `<span class="bone" style="display:inline-block;vertical-align:middle;width:${typeof w === 'number' ? w + 'px' : w};height:${h}px;border-radius:${r};max-width:100%"></span>`;
+const mSk = (n, dec) => [64, 52, 50, 60].slice(0, n).map((w) => `<div class="mw-row"><span class="mw-ic${dec ? ' acc' : ''}">${nb(16, 16)}</span><div class="m"><b>${nb(w + '%', 12)}</b><div class="s"><span>${nb('8em', 12)}</span></div></div><span class="r">${dec ? `<span class="btn3 xs p">${nb(60, 12)}</span>` : `<b>${nb(32, 12)}</b><span>${nb(32, 12)}</span>`}</span></div>`).join('');
 const mHead = (t, n) => `<div class="ch"><b>${t}</b>${n ? `<span class="cnt3">${n}</span>` : ''}<span class="sp"></span>${n ? `<a>すべて${I('right')}</a>` : ''}</div>`;
 const MW = {
-  pending: (st) => st === 'empty' ? mLine('判断待ち', 'check') : st === 'sk' ? `<div class="mw-sec"><b>判断待ち</b></div><div class="card mw-list">${[64, 52].map(skRow).join('')}</div>`
+  pending: (st) => st === 'empty' ? mLine('判断待ち', 'check') : st === 'sk' ? `<div class="mw-sec"><b>判断待ち</b><span class="sp"></span></div><div class="card mw-list mw-dec">${mSk(2, 1)}</div>`
     : `<div class="mw-sec"><b>判断待ち</b><span>3 件</span><span class="sp"></span><a>すべて${I('right')}</a></div><div class="card mw-list mw-dec">${MW_DEC.map(([i, src, sub, t, yes]) => `<div class="mw-row"><span class="mw-ic acc">${I(i)}</span><div class="m"><b>${t}</b><div class="s"><span>${src} · ${sub}</span></div></div><span class="r">${B(yes)}</span></div>`).join('')}</div>`,
-  week: (st) => st === 'empty' ? mLine('今週の予定', 'calendar') : `<div class="card mw-list">${mHead('今週の予定', st === 'sk' ? 0 : 3)}${st === 'sk' ? [66, 54].map(skRow).join('')
+  week: (st) => st === 'empty' ? mLine('今週の予定', 'calendar') : `<div class="card mw-list">${mHead('今週の予定', st === 'sk' ? 0 : 3)}${st === 'sk' ? mSk(4)
     : MW_WEEK.map(([i, t, loc, d, tm]) => `<div class="mw-row"><span class="mw-ic">${I(i)}</span><div class="m"><b>${t}</b><div class="s"><span>${loc}</span></div></div><span class="r"><b>${d}</b><span>${tm}</span></span></div>`).join('')}</div>`,
-  memo: (st) => st === 'empty' ? mLine('最近のメモ', 'note') : `<div class="card mw-list">${mHead('最近のメモ', st === 'sk' ? 0 : 48)}${st === 'sk' ? [62, 58, 50].map(skRow).join('')
+  memo: (st) => st === 'empty' ? mLine('最近のメモ', 'note') : `<div class="card mw-list">${mHead('最近のメモ', st === 'sk' ? 0 : 48)}${st === 'sk' ? mSk(3)
     : MW_MEMO.map(([i, t, tag, ex, d]) => `<div class="mw-row"><span class="mw-ic">${I(i)}</span><div class="m"><b>${t}</b><div class="s">${tag ? `<span class="ptag goal">${tag}</span>` : ''}<span>${ex}</span></div></div><span class="r one"><span>${d}</span></span></div>`).join('')}</div>`,
-  next: (st) => `<div class="card mw-nudge">${st === 'full' ? mHead('次の一手', 3).replace('<span class="cnt3">3</span>', '') : '<div class="ch"><b>次の一手</b></div>'}${st === 'sk' ? `${bone('70%', 18)}${bone('90%')}<div class="ft"><span class="sp"></span>${bone('64px', 24)}${bone('104px', 24)}</div>`
+  next: (st) => `<div class="card mw-nudge">${st === 'full' ? mHead('次の一手', 3).replace('<span class="cnt3">3</span>', '') : '<div class="ch"><b>次の一手</b></div>'}${st === 'sk' ? `<h4>${nb('90%', 18)}<br>${nb('60%', 18)}</h4><p class="mw-p s">${nb('90%', 12)}</p><div class="ft"><span class="sp"></span><span class="btn3 xs">${nb(40, 12)}</span><span class="btn3 xs">${nb(32, 12)}</span><span class="btn3 xs p">${nb(96, 12)}</span></div>`
     : st === 'empty' ? `<h4>プロフィールの「求めていること」を書く</h4><div class="np">${I('user')}<span>イベントの席決めとおすすめに使われます</span></div><div class="ft"><span class="sp"></span>${B('あとで')}${B(`${I('pen')}書く`, 1)}</div>`
     : `<h4>王 浩然さんに年明けの面談を打診する</h4><p class="mw-p s">11/24 の面談で「年明けに担当を紹介」と言われている</p><div class="ft"><span class="sp"></span>${B('あとで')}${B(`${I('check')}完了`)}${B(`${I('pen')}下書きを開く`, 1)}</div>`}</div>`,
 };
@@ -614,7 +617,7 @@ const BOARDS = [
   ['ホーム · 判断待ち + 今週の予定（使用中 · 最下方）', '入口：头像菜单 › ホームを編集 › ウィジェットを追加 › 判断待ち / 今週の予定「追加」→ 完了。判断待ち = Task 手机「あなたの判断待ち」同一写法：区标题 + 件数 + すべて ›（去 Task），卡内两行名单（左 32 主色圆图标 = 来源，标题 / 「来源 · 一句」，右 = 主动作 XS；次动作在 Task 里做），首页最多 2 条。今週の予定 = 与「今日やること」同一张列表卡：左 32 圆图标 = 种类（面談 / 個人 / イベント），标题 + 场所，右 = 日（今日・明日・11/30（日））/ 开始时间；只列本周还没结束的，最多 4 条', homeTail(['pending', 'week'], 'full')],
   ['ホーム · 最近のメモ + 次の一手（使用中 · 最下方）', '入口：同上（最近のメモ / 次の一手）。最近のメモ = 同一张列表卡：左 32 圆图标 = 面談 / 自由メモ，标题 + 第二行（「プラン」Tag + 正文摘录），右 = 更新日；按更新时间 3 条，すべて › 去 Task メモ（手机省掉关联人列，人名多已在标题里，同 Task 手机列表）。次の一手 = Task 手机「次の一手」提醒卡短版：标题 18 + 依据一句 + あとで / 完了 / 下書きを開く（推荐在右；带 taskId 才有 完了）；不放草稿预览（接口不给正文）', homeTail(['memo', 'next'], 'full')],
   ['ホーム · 4 つとも中身なし（最下方）', '入口：刚注册、或这些数据都清空时。判断待ち / 今週の予定 / 最近のメモ = Task 手机同款矮卡「标题 … ✓ ありません」（不留空卡、不放按钮：同屏已有 名刺スキャン / 交流を記録）；次の一手 退回 Task 同一组退回项，这里画「求めていること」那条（あとで / 書く）', homeTail(['pending', 'week', 'memo', 'next'], 'empty')],
-  ['ホーム · 4 つを読み込み中（最下方）', '入口：首次进入首页（加载态）。卡头 / 区标题照常显示，件数与 すべて 等数据到再出；正文 = 与真内容同形的骨架行（32 圆 + 两行），提醒卡 = 标题 + 一句 + 两个按钮位；各卡各自出现', homeTail(['pending', 'week', 'memo', 'next'], 'sk')],
+  ['ホーム · 4 つを読み込み中（最下方）', '入口：首次进入首页（加载态）。卡头 / 区标题照常显示，件数与 すべて 等数据到再出；正文 = 按最多行数画的骨架，行与真行同一结构（判断待ち 2 行：主色 32 圆 + 两行 + 右 XS 按钮位；今週の予定 4 行 / 最近のメモ 3 行：32 圆 + 两行 + 右侧日期两行），提醒卡 = 标题两行 + 一句 + 三个 XS 按钮位。卡高 = 满行时的卡高，数据少时只从卡底变矮（追加的卡在页面最后，下面没有东西会动）；各卡各自出现', homeTail(['pending', 'week', 'memo', 'next'], 'sk')],
   ['ホーム · 編集モード · 4 つを追加した直後（最下方）', '入口：ホームを編集 › ウィジェットを追加 › 4 个都点「追加」→ 回到編集。依次排在最后（人脈を増やす 之后），和其他卡一样收成「标题 + 缩略」的虚线小卡（把手 + ×）；列末仍有空位', editTail],
   '九 · 検索 补画（12-02：极简改版后新出现的状态）',
   ['検索 · 開いた直後 · 検索履歴なし', '入口：第一次打开搜索、或「消去」之后。整页只有搜索框一行 + キャンセル，下面什么都不放（对标 iOS Spotlight）', SRCH('', '')],
