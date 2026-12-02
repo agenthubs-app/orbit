@@ -13,10 +13,10 @@
     "reload": true
    },
    {
-    "waitFor": ".ns-root[data-ns-shell-ready]"
+    "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading]))"
    }
   ],
-  "wait-for": ".ns-root[data-ns-shell-ready]"
+  "wait-for": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading]))"
  },
  "sources": [
   "repos/orbits/app/(app)/app/orbit-ns/**",

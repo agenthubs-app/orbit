@@ -13,7 +13,7 @@
     "reload": true
    },
    {
-    "waitFor": ".ns-root[data-ns-shell-ready], .ns-gallery .cardlist"
+    "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading])), .ns-gallery .cardlist"
    }
   ]
  },

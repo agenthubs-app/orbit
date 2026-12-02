@@ -12,7 +12,7 @@
         "reload": true
       },
       {
-        "waitFor": ".ns-root[data-ns-shell-ready]"
+        "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading]))"
       }
     ],
     "attribution": "scripts/visual/attribution-NS-iorbit-2.json"
@@ -85,7 +85,7 @@
           "reload": true
         },
         {
-          "waitFor": ".ns-root[data-ns-shell-ready]"
+          "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading]))"
         },
         {
           "fill": [
@@ -113,7 +113,7 @@
           "reload": true
         },
         {
-          "waitFor": ".ns-root[data-ns-shell-ready]"
+          "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading]))"
         },
         {
           "fill": [
@@ -140,7 +140,7 @@
           "reload": true
         },
         {
-          "waitFor": ".ns-root[data-ns-shell-ready]"
+          "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading]))"
         },
         {
           "fill": [
@@ -167,7 +167,7 @@
           "reload": true
         },
         {
-          "waitFor": ".ns-root[data-ns-shell-ready]"
+          "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading]))"
         },
         {
           "fill": [
