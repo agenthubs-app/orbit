@@ -43,6 +43,11 @@ const computedPathFamilies: Readonly<Record<string, readonly string[]>> = {
     '/api/agent/actions/:id/accept', '/api/agent/actions/:id/dismiss', '/api/agent/plans/v2/pending/:id/accept',
     '/api/agent/plans/v2/pending/:id/dismiss', '/api/task-suggestions/:id/accept', '/api/task-suggestions/:id/dismiss',
   ],
+  // C3: current first-level consumer; the old :202 anchor needs shared reconciliation.
+  'src/ns/pages/task/NsTaskScreen.tsx:285': [
+    '/api/agent/actions/:id/accept', '/api/agent/actions/:id/dismiss', '/api/agent/plans/v2/pending/:id/accept',
+    '/api/agent/plans/v2/pending/:id/dismiss', '/api/task-suggestions/:id/accept', '/api/task-suggestions/:id/dismiss',
+  ],
 };
 
 // 这些 transport 调用点在运行时从不指向 Orbit API，因而没有可登记的读取面。

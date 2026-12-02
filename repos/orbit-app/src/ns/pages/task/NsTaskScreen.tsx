@@ -4,7 +4,7 @@
 //   今日の一手 的退回项 = 资料完成度（self-profile 副本，同ホーム）· /api/events/mine?range=upcoming · 人脈人数（本机名录 / /api/contacts/summary，同ホーム）
 // 写（同旧页）：勾 = PATCH /api/tasks/:id complete（离线时个人任务进发件箱）· 元に戻す = reopen · 追加 = POST /api/tasks（同旧 TaskQuickAdd）·
 //   判断待ち 主动作 = 旧 To-do 的 accept 写法（todo-actions）。
-// 下書きを開く：草稿面板与「送った？」确认属 task-detail 新稿（NSA-2）；在那之前打开旧的提案页（/task?view=suggestions，含草稿 / 送信确认）。
+// 下書き / 送信確認 / 完了后的记录与提案接 C3；沿用原读取、写入与撤销回执。
 // カレンダー / プラン / メモ：二级页新稿未做，入口块打开旧 Task 页的对应分段（/task?seg=…，同 Web nsKeepsOld）。
 import * as Crypto from "expo-crypto";
 import { useFocusEffect, useRouter, type Href } from "expo-router";
@@ -50,7 +50,18 @@ import { NsTaskView, type NsTaskMoveView } from "./NsTaskView";
 import { NS_TASK_PAGE_SIZE, nsAiMoves, nsDecisions, nsFallbackMoves, nsTaskClock, nsTaskHead, nsTaskPlannedDate, nsTaskRow, nsTaskSelect, nsTaskSub,
   type NsMoveData, type NsTaskAddDue, type NsTaskRowData, type NsTaskScope, type TaskT } from "./ns-task-model";
 import { PersonalScheduleDateTimePicker } from "../../../screens/schedule/PersonalScheduleDateTimePicker";
+import { taskTodoCopy, todoListState } from "../task-todo/ns-task-todo-model";
 import { useNsSelfAvatar } from "../../self-avatar";
+import { useNsTaskFollowups } from "../task-todo/useNsTaskFollowups";
+import { useContactLabels } from "../../../hooks/useContactLabels";
+import { loadInitialProposalAvailability } from "../../../screens/calendar/meeting-proposal-flow";
+import { NsTaskDraftScreen, type TodoDraftSession } from "../task-todo/NsTaskDraftScreen";
+import { NsTaskNoteScreen } from "../task-todo/NsTaskNoteScreen";
+import { NsTaskProposalScreen } from "../task-todo/NsTaskProposalScreen";
+import { NsTaskFollowScreen } from "../task-todo/NsTaskFollowScreen";
+import { todoHandoffStorage } from "../../../screens/todo/todo-handoff-storage";
+import { pendingTodoHandoff, retryTodoHandoffItem, type TodoHandoffRecord } from "../../../screens/todo/todo-handoff-state";
+import { todoText, type TodoPerson } from "../task-todo/ns-task-todo-model";
 
 const UPCOMING_PATH = "/api/events/mine?range=upcoming";
 const TOAST_MS = 5_000;
@@ -63,7 +74,7 @@ function parsed<T>(state: { kind: string; data?: unknown }, schema: ZodType<T>):
   return result.success ? result.data : null;
 }
 
-export function NsTaskScreen({ scopeKey = "default" }: { scopeKey?: string } = {}) {
+export function NsTaskScreen({ scopeKey = "default", entry }: { scopeKey?: string; entry?: string } = {}) {
   const { t, language } = useOrbitLocale();
   const tt = t as unknown as TaskT;
   const copy = useStandardCopy();
@@ -87,12 +98,12 @@ export function NsTaskScreen({ scopeKey = "default" }: { scopeKey?: string } = {
   const outbox = useOfflineTaskOutbox(mirror, Platform.OS !== "web");
   const source = mirrorTaskListSource(mirror, { actorId, ready, scopeKey }, outbox);
   const tasks = useMemo((): Entry[] | null => {
-    if (source.loading || !ready) return null;
+    if (source.loading || !ready || (source.failure && source.canonical === null)) return null;
     const server = readTaskListItems({ tasks: mirror.records.filter((r) => r.deletedAt === null).map((r) => r.payload) }, actorId);
     const overlaid = server ? overlayQueuedTasks(server, outbox.queuedMutations, actorId) : null;
     const revisions = new Map(mirror.records.map((r) => [r.id, r.revision]));
     return overlaid?.map((task) => ({ ...task, baseRevision: task.id.startsWith("local:") ? null : revisions.get(task.id) ?? null })) ?? null;
-  }, [actorId, mirror.records, outbox.queuedMutations, ready, source.loading]);
+  }, [actorId, mirror.records, outbox.queuedMutations, ready, source.loading, source.failure, source.canonical]);
 
   // To-do 页（今日の一手 / 判断待ち）+ 退回项的数据（与ホーム同一份副本）
   const todo = useTodoPage(timeZone, clock.today);
@@ -105,6 +116,27 @@ export function NsTaskScreen({ scopeKey = "default" }: { scopeKey?: string } = {
   const summaryRead = useApiResource<unknown>("/api/contacts/summary", () => false, { enabled: !local.available });
   const contactsTotal = local.available ? (local.freshness.readable ? local.rows.length : null) : (parsed(summaryRead, contactCardSummarySchema) as ContactCardSummaryDTO | null)?.total ?? null;
 
+  const followups = useNsTaskFollowups(scopeKey, ready);
+  const [openedDraft, setOpenedDraft] = useState<string | null>(entry ?? null);
+  useEffect(() => { if (entry) setOpenedDraft(entry); }, [entry]);
+  const draftSession = useRef<TodoDraftSession>({ scopeKey: JSON.stringify([auth.actorId, auth.cookieHeader, server.baseUrl]), drafts: new Map() });
+  const [handoffs, setHandoffs] = useState<TodoHandoffRecord[]>([]);
+  const [handoffRevision, setHandoffRevision] = useState(0);
+  const alive = useRef(true);
+  const dispatching = useRef(false);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  useEffect(() => {
+    let active = true;
+    if (ready && auth.actorId) void todoHandoffStorage.load({ actorId: auth.actorId, serverUrl: server.baseUrl })
+      .then(rows => { if (active) setHandoffs(rows); }).catch(() => { if (active) toastApi.error(t("todo.sentFailed")); });
+    return () => { active = false; };
+  }, [ready, actorId, server.baseUrl, handoffRevision]);
+  const [note, setNote] = useState<{ id: string; person: TodoPerson; drop: () => void } | null>(null);
+  const [proposal, setProposal] = useState<TodoPerson | null>(null);
+  const [follow, setFollow] = useState<{ connectionId: string; taskId: string; contactId: string } | null>(null);
+  const refreshAll = () => { source.refresh(); todo.refresh(); followups.refresh(); };
+  const closeDraft = () => { setOpenedDraft(null); if (entry) router.setParams({ entry: undefined }); };
+
   // 条件（種類 / 検索）与名单窗口
   const [scope, setScope] = useState<NsTaskScope>("all");
   const [search, setSearch] = useState("");
@@ -112,12 +144,30 @@ export function NsTaskScreen({ scopeKey = "default" }: { scopeKey?: string } = {
   useEffect(() => { setShown(NS_TASK_PAGE_SIZE); }, [scope, search]);
   const selected = useMemo(() => (tasks ? nsTaskSelect(tasks, scope, search, timeZone) : null), [tasks, scope, search, timeZone]);
 
+  const lifecycleRows = useMemo(() => (followups.items ?? []).filter(item =>
+    !(tasks ?? []).some(task => task.id === item.taskId) && scope !== "personal" &&
+    (!search.trim() || `${item.titlePreview} ${item.contactNamePreview}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))
+  ).map(item => ({
+    id: `lifecycle:${item.taskId}`, title: item.titlePreview, kind: tt("tasks.ns.kindFollow"),
+    due: item.dueAt ? new Intl.DateTimeFormat(language, { timeZone, month: "numeric", day: "numeric" }).format(new Date(item.dueAt)) : "—",
+    overdue: Boolean(item.dueAt && nsTaskClock(Date.parse(item.dueAt), timeZone).today < clock.today), relationship: true,
+    day: item.dueAt ? nsTaskClock(Date.parse(item.dueAt), timeZone).today : "9999-99-99",
+  })), [followups.items, tasks, scope, search, tt, language, timeZone, clock.today]);
+  const panelContactId = note?.person.id ?? proposal?.id;
+  const labels = useContactLabels(panelContactId ? [panelContactId] : [], scopeKey, ready);
+  const personFor = (id: string): TodoPerson => {
+    const label = labels.items.find(label => label.id === id);
+    const card = local.rows.find(row => row.card?.id === id || row.id === id)?.card;
+    const name = label?.name ?? card?.displayName ?? "";
+    return { id, name, initial: Array.from(name)[0] ?? "", sub: label?.organization ?? card?.organization ?? "", seed: id };
+  };
+
   // 勾了的行：Toast 期间留在原位（勾 + 划线），之后从名单消失（画板 5）。
   const [doneRows, setDoneRows] = useState<ReadonlyMap<string, { row: NsTaskRowData; index: number }>>(new Map());
-  const [toast, setToast] = useState<{ text: string; undo?: () => void } | null>(null);
+  const [toast, setToast] = useState<{ text: string; undo?: () => void; note?: boolean } | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current); }, []);
-  const showToast = useCallback((next: { text: string; undo?: () => void }, after?: () => void) => {
+  const showToast = useCallback((next: { text: string; undo?: () => void; note?: boolean }, after?: () => void) => {
     if (toastTimer.current) clearTimeout(toastTimer.current);
     setToast(next);
     toastTimer.current = setTimeout(() => { setToast(null); after?.(); }, TOAST_MS);
@@ -155,24 +205,55 @@ export function NsTaskScreen({ scopeKey = "default" }: { scopeKey?: string } = {
   }, [actorId, client, ready, source, t, tasks, toastApi]);
 
   const rows = useMemo(() => {
-    const live = (selected ?? []).slice(0, shown).map((task) => nsTaskRow(task, clock, tt));
+    const live = [
+      ...(selected ?? []).map(task => ({ ...nsTaskRow(task, clock, tt), day: task.dueAt ? nsTaskClock(Date.parse(task.dueAt), timeZone).today : task.plannedDate ?? "9999-99-99" })),
+      ...lifecycleRows,
+    ].sort((a, b) => a.day.localeCompare(b.day)).slice(0, shown);
     const out: (NsTaskRowData & { done?: boolean })[] = live.filter((r) => !doneRows.has(r.id));
     // 勾了的行插回原来的位置（镜像已经把它算作完了）。
     [...doneRows.values()].sort((a, b) => a.index - b.index).forEach(({ row, index }) => out.splice(Math.min(index, out.length), 0, { ...row, done: true }));
     return out;
-  }, [selected, shown, clock, tt, doneRows]);
+  }, [selected, shown, clock, tt, doneRows, lifecycleRows, timeZone]);
 
-  const check = (id: string) => {
-    if (doneRows.has(id)) return;
-    const index = rows.findIndex((r) => r.id === id);
-    const row = rows[index];
-    if (!row) return;
-    setDoneRows((m) => new Map(m).set(id, { row, index }));
-    void setCompleted(id, "complete").then((ok) => {
-      const drop = () => setDoneRows((m) => { const next = new Map(m); next.delete(id); return next; });
+  const showCompleted = (id: string, drop: () => void, text = t("tasks.ns.completed"), noteToast = false) => {
+    showToast({ text, note: noteToast, undo: () => {
+      setToast(null);
+      void setCompleted(id, "reopen").then(back => { if (back && alive.current) { drop(); showToast({ text: t("tasks.ns.reopened") }); } });
+    } }, drop);
+  };
+  const finishNote = (recorded: boolean) => {
+    if (!note) return;
+    const current = note;
+    setNote(null);
+    showCompleted(current.id, current.drop, recorded ? todoText(taskTodoCopy[language].toastNote, { name: current.person.id ? personFor(current.person.id).name : current.person.name }) : t("tasks.ns.completed"), true);
+  };
+  const check = async (id: string) => {
+    if (doneRows.has(id) || dispatching.current || busy.current) return;
+    const lifecycle = followups.items?.find(item => id === `lifecycle:${item.taskId}` || id === item.taskId);
+    if (lifecycle) { setFollow({ connectionId: lifecycle.connectionId, taskId: lifecycle.taskId, contactId: lifecycle.contactId }); return; }
+    const task = tasks?.find(task => task.id === id);
+    const position = rows.findIndex(row => row.id === id);
+    const index = position < 0 ? rows.length : position;
+    const row = rows[index] ?? (task ? nsTaskRow(task, clock, tt) : null);
+    if (!task || !row) return;
+    dispatching.current = true;
+    try {
+      const person = task.relatedContactId ? personFor(task.relatedContactId) : null;
+      if (task.category === "meeting" && person?.id) {
+        if (auth.offline || source.offline) { toastApi.error(t("sync.needsNetwork")); return; }
+        const allowed = await loadInitialProposalAvailability(client, person.id);
+        if (!alive.current) return;
+        if (allowed === null) { toastApi.error(taskTodoCopy[language].unavailable); return; }
+        if (allowed) { setProposal(person); return; }
+      }
+      setDoneRows(m => new Map(m).set(id, { row, index }));
+      const drop = () => setDoneRows(m => { const next = new Map(m); next.delete(id); return next; });
+      const ok = await setCompleted(id, "complete");
+      if (!alive.current) return;
       if (!ok) { drop(); return; }
-      showToast({ text: t("tasks.ns.completed"), undo: () => { drop(); setToast(null); void setCompleted(id, "reopen").then((back) => { if (back) showToast({ text: t("tasks.ns.reopened") }); }); } }, drop);
-    });
+      if (person && !auth.offline && !source.offline) setNote({ id, person, drop });
+      else showCompleted(id, drop);
+    } finally { dispatching.current = false; }
   };
 
   // 今日の一手
@@ -185,10 +266,10 @@ export function NsTaskScreen({ scopeKey = "default" }: { scopeKey?: string } = {
   const move = moves.length ? moves[moveAt % moves.length]! : null;
   const moveView = move ? toMoveView(move, {
     later: moves.length > 1 ? () => setMoveAt((n) => n + 1) : null,
-    done: move.taskId ? () => { const id = move.taskId!; void setCompleted(id, "complete").then((ok) => { if (ok) showToast({ text: t("tasks.ns.completed"), undo: () => { setToast(null); void setCompleted(id, "reopen"); } }); }); } : null,
+    done: move.taskId ? () => { void check(move.taskId!); } : null,
     primary: () => {
       if (move.primary.kind === "link") router.push(move.primary.href as Href);
-      else router.push(`/task?view=suggestions&entry=${encodeURIComponent(move.key)}` as Href);
+      else setOpenedDraft(move.key);
     },
   }, t) : null;
 
@@ -267,20 +348,35 @@ export function NsTaskScreen({ scopeKey = "default" }: { scopeKey?: string } = {
   };
 
   const head = tasks ? nsTaskHead(tasks, clock) : { today: 0, overdue: 0, doneWeek: 0 };
+  for (const item of followups.items ?? []) { if (!item.dueAt || tasks?.some(task => task.id === item.taskId)) continue; const day = nsTaskClock(Date.parse(item.dueAt), timeZone).today; if (day <= clock.today) head.today++; if (day < clock.today) head.overdue++; }
   const inboxCount = useRelationshipInboxBadgeCount(scopeKey);
   const meName = auth.user?.name?.trim() || auth.user?.email?.trim() || "";
   const filtered = scope !== "all" || Boolean(search.trim());
-  const total = selected?.length ?? 0;
+  const listState = todoListState({ loading: source.loading, failed: Boolean(source.failure && source.canonical === null), count: tasks && (tasks.length || followups.items) ? tasks.length + lifecycleRows.length : null, filtered });
+  const moveFailed = !todo.page && todo.state.kind !== "loading";
+  const total = (selected?.length ?? 0) + lifecycleRows.length;
   const pickedLabel = picked ? `${Number(picked.slice(5, 7))}/${Number(picked.slice(8, 10))}` : null;
+
+  if (openedDraft) return <NsTaskDraftScreen entry={openedDraft} session={draftSession.current} onClose={closeDraft} onHandedOff={() => { setMoveAt(Math.max(0, moves.findIndex(move => move.key === openedDraft))); closeDraft(); setHandoffRevision(n => n + 1); }} onResolved={completed => { const item = todo.page?.nextMoves.items.find(item => item.key === openedDraft) ?? handoffs.map(retryTodoHandoffItem).find(item => item?.key === openedDraft); closeDraft(); setHandoffRevision(n => n + 1); refreshAll(); if (completed) { if (item?.taskId) showCompleted(item.taskId, () => undefined); else showToast({ text: taskTodoCopy[language].doneIt }); } }} />;
+  if (proposal) return <NsTaskProposalScreen person={proposal.id ? personFor(proposal.id) : proposal} onClose={() => setProposal(null)} onSaved={refreshAll} />;
+  if (follow) return <NsTaskFollowScreen {...follow} onClose={() => { setFollow(null); refreshAll(); }} />;
+  const sentMove = (move && todo.page?.nextMoves.items.find(item => item.key === move.key && pendingTodoHandoff(handoffs, item, new Date().toISOString()))) ?? handoffs.map(retryTodoHandoffItem).find(item => item !== null);
 
   return (
     <>
       <NsTaskView
         shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push("/search" as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
           onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(meName)[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: selfAvatar, onMe: () => router.push("/profile" as Href) }}
-        sub={nsTaskSub({ ...head, doneWeek: tasks ? head.doneWeek : null }, tt)}
+        sub={listState === "failed" || followups.hasMore ? [{ t: taskTodoCopy[language].unknownHead }] : nsTaskSub({ ...head, doneWeek: tasks ? head.doneWeek : null }, tt)}
         onTile={(segment) => openMainTab(router, `/task?seg=${segment}`)}
+        listState={listState}
+        onRetry={refreshAll}
+        moveFailed={moveFailed}
         move={moveView}
+        moveContent={sentMove ? <NsTaskDraftScreen entry={sentMove.key} session={draftSession.current} cardOnly onResolved={completed => {
+          setHandoffRevision(n => n + 1); refreshAll();
+          if (completed) { if (sentMove.taskId) showCompleted(sentMove.taskId, () => undefined); else showToast({ text: taskTodoCopy[language].doneIt }); }
+        }} /> : undefined}
         moveDots={moves.length > 1 ? { count: moves.length, index: moveAt % moves.length } : null}
         decisions={decisions ? { count: decisions.count, rows: decisionRows } : null}
         search={search}
@@ -290,17 +386,28 @@ export function NsTaskScreen({ scopeKey = "default" }: { scopeKey?: string } = {
         onFilter={() => { setDraftScope(scope); setFilterOpen(true); }}
         onAdd={() => setAddOpen(true)}
         rows={rows}
-        onCheck={check}
-        onOpen={(id) => router.push(`/tasks/${encodeURIComponent(id)}` as Href)}
+        onCheck={id => void check(id)}
+        onOpen={id => {
+          const item = followups.items?.find(item => id === `lifecycle:${item.taskId}` || id === item.taskId);
+          if (item) setFollow({ connectionId: item.connectionId, taskId: item.taskId, contactId: item.contactId });
+          else router.push(`/tasks/${encodeURIComponent(id)}` as Href);
+        }}
         // 读取中：名单先只画「＋ タスクを追加」（骨架属全局状态稿，未接，同 Web）。
         few={Boolean(tasks) && !filtered && total <= 3}
-        more={total > shown}
+        more={total > shown || scope !== "personal" && followups.hasMore}
         noMatch={Boolean(tasks) && filtered && total === 0}
-        onEndReached={() => { if (total > shown) setShown((n) => n + NS_TASK_PAGE_SIZE); }}
-        onRefresh={() => { source.refresh(); todo.refresh(); upcomingRead.refresh(); profileCopy.refresh?.(); }}
+        onEndReached={() => {
+          if (total > shown) setShown(n => n + NS_TASK_PAGE_SIZE);
+          else if (scope !== "personal" && followups.hasMore) void followups.loadMore().then(ok => {
+            if (ok && alive.current) setShown(n => n + NS_TASK_PAGE_SIZE);
+          });
+        }}
+        onRefresh={() => { refreshAll(); upcomingRead.refresh(); profileCopy.refresh?.(); }}
         refreshing={source.refreshing}
+        todoToast={toast?.note}
         toast={toast ? { text: toast.text, ...(toast.undo ? { actionLabel: t("tasks.ns.undo"), onAction: toast.undo } : {}) } : null}
         sheet={<>
+          {note ? <NsTaskNoteScreen person={note.person.id ? personFor(note.person.id) : note.person} onSkip={() => finishNote(false)} onRecorded={() => finishNote(true)} /> : null}
           <NsTaskFilterSheet visible={filterOpen} onClose={() => setFilterOpen(false)} scope={draftScope} onScope={setDraftScope} count={draftCount}
             onClear={() => setDraftScope("all")} onApply={() => { setScope(draftScope); setFilterOpen(false); }} />
           <NsTaskAddSheet visible={addOpen && !picking} onClose={() => setAddOpen(false)} title={title} onTitle={setTitle} due={due}

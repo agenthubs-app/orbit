@@ -1071,6 +1071,19 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/todo/TodoScreen.tsx","POST","/api/task-suggestions/:id/snooze"],
   ["src/hooks/useTodayTaskPages.ts","GET","/api/tasks/page"],
   ["src/view-models/business-card-ingest.ts","PUT","/api/contact-drafts/business-card/batches/v2/:id/items/:id/content"],
+  // C3: To-do overlays reuse the existing route transport policies.
+  ["src/ns/pages/task-todo/useNsTaskFollowups.ts","GET","/api/relationship-tasks/page"],
+  ["src/ns/pages/task/NsTaskScreen.tsx","GET","/api/relationship-tasks/page"],
+  ["src/ns/pages/task-todo/NsTaskDraftScreen.tsx","GET","/api/todo/page"],
+  ["src/ns/pages/task-todo/NsTaskFollowScreen.tsx","GET","/api/connections/:id/lifecycle"],
+  ["src/ns/pages/task-todo/NsTaskFollowScreen.tsx","POST","/api/connections/:id/lifecycle"],
+  ["src/ns/pages/task-todo/NsTaskFollowScreen.tsx","POST","/api/encounters"],
+  ["src/ns/pages/task-todo/NsTaskMoveScreen.tsx","GET","/api/tasks/:id"],
+  ["src/ns/pages/task-todo/NsTaskMoveScreen.tsx","PATCH","/api/tasks/:id"],
+  ["src/ns/pages/task-todo/NsTaskNoteScreen.tsx","PATCH","/api/contacts/:id"],
+  ["src/ns/pages/task-todo/ns-task-todo-handoff.ts","GET","/api/tasks/:id"],
+  ["src/ns/pages/task-todo/ns-task-todo-handoff.ts","PATCH","/api/tasks/:id"],
+  ["src/ns/pages/task-todo/ns-task-todo-handoff.ts","POST","/api/encounters"],
 ] as const;
 
 const deviceDraftRead: ReadSurface = {

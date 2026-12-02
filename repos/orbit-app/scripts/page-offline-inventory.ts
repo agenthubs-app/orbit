@@ -53,6 +53,7 @@ const REASON_LABELS: Record<OnlineOnlyReason, string> = {
 export const NEEDS_NETWORK = '显示「需要联网」空状态（不是报错页），联网后点「重试」';
 
 export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
+  { file: 'app/showcase/ns/task-todo.tsx', path: '/showcase/ns/task-todo', title: 'NS To-do 浮层像素门禁页（C3，画板 9–13、16–21 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/ns/network-detail.tsx', path: '/showcase/ns/network-detail', title: 'NS 人脉二级像素门禁页（AA，network-detail-mobile.html 画板 9–22 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/ns/task-detail.tsx', path: '/showcase/ns/task-detail', title: 'NS 任务详情像素门禁页（开发包和 TestFlight，task-detail-mobile.html 画板 14–15 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/ns/task-calendar.tsx', path: '/showcase/ns/task-calendar', title: 'NS 日历像素门禁页（task-detail-mobile.html 画板 1–8 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },

@@ -1,0 +1,27 @@
+import { Redirect,useLocalSearchParams } from 'expo-router';
+import { ScrollView,StyleSheet,View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { todoBaseFixture,todoSentFixture,todoDraftFixture,todoFollowFixture,todoPerson,todoProposalFixture } from '../../../fixtures/ns-task-todo-mobile';
+import { showcaseEnabled } from '../../../src/components/ui/showcase';
+import { useOrbitLocale } from '../../../src/i18n/OrbitLocaleContext';
+import { NsSearchToolbar,NsSkeletonRow } from '../../../src/ns/components';
+import { NsTabBar } from '../../../src/ns/NsTabBar';
+import { useNsFontsReady } from '../../../src/ns/NsText';
+import { NsTaskDraftView,NsTaskFollowView,NsTaskMoveSheet,NsTaskNoteSheet,NsTaskProposalView,NsTaskSentCard,NsTaskTodoToast } from '../../../src/ns/pages/task-todo/NsTaskTodoView';
+import { taskTodoCopy,todoText } from '../../../src/ns/pages/task-todo/ns-task-todo-model';
+import { NsTaskView } from '../../../src/ns/pages/task/NsTaskView';
+import { NsAddRow,NsPlainListCard,NsTaskRow } from '../../../src/ns/task-components';
+import { createNsStyles } from '../../../src/ns/theme';
+const noop=()=>undefined;
+export default function NsTaskTodoShowcase(){const {board,y}=useLocalSearchParams<{board?:string;y?:string}>(),n=Number(board)||9,offset=Number(y)||0,{t,language}=useOrbitLocale(),{s}=useStyles(),insets=useSafeAreaInsets(),cp=taskTodoCopy[language];const f=todoBaseFixture();
+ const fontsReady=useNsFontsReady();
+ if(!showcaseEnabled())return <Redirect href="/"/>;
+ if((n===12||n===13)&&!fontsReady)return <View style={s.root}/>;
+ if(n===9||n===10)return <NsTaskDraftView data={todoDraftFixture(n)} onChange={noop} onBack={noop} onSave={noop} onCopy={noop} onMail={noop} designOnly initialOffset={offset}/>;
+ if(n===17)return <NsTaskFollowView data={todoFollowFixture} onChange={noop} onBack={noop} onSaveNote={noop} onComplete={noop} designOnly initialOffset={offset}/>;
+ if(n===18||n===19)return <NsTaskProposalView data={todoProposalFixture(n)} onChange={noop} onBack={noop} onNext={noop} onSave={noop} onDay={noop} onTime={noop} onRemove={noop} onMonth={noop} onRules={noop} designOnly initialOffset={offset}/>;
+ if(n===12||n===13)return <View style={s.root}><ScrollView contentContainerStyle={[s.content,{paddingTop:insets.top+8}]} contentOffset={{x:0,y:offset}}><NsSearchToolbar placeholder={t('tasks.ns.search')} value="" onChangeText={noop} filterLabel={t('tasks.ns.filter')} onFilter={noop}/><NsPlainListCard><NsAddRow label={t('tasks.ns.add')} onPress={noop}/>{f.rows.filter(r=>n!==13||r.id!=='t1').map(r=><NsTaskRow key={r.id} title={r.title} tag={r.tag} memo={r.memo} due={r.due} overdueLabel={r.overdue?t('tasks.ns.overdue'):undefined} done={n===12&&r.id==='t1'} checkLabel={r.title} onCheck={noop} onPress={noop}/>)}<NsSkeletonRow/></NsPlainListCard></ScrollView><NsTabBar active="task" onNavigate={noop}/>{n===12?<NsTaskNoteSheet person={todoPerson} text="" onText={noop} onSkip={noop} onRecord={noop} designOnly/>:<NsTaskTodoToast text={todoText(cp.toastNote,{name:todoPerson.name})} onUndo={noop}/>}</View>;
+ const fresh=n===20,failed=n===21;
+ return <NsTaskView moveContent={n===11?<NsTaskSentCard name={todoSentFixture.name} subject={todoSentFixture.subject} at={todoSentFixture.at} dots={f.moveDots} onYes={noop} onNo={noop}/>:undefined} shell={{searchLabel:t('network.ns.shellSearch'),onSearch:noop,inboxLabel:t('network.ns.shellInbox'),inboxUnread:true,onInbox:noop,meLabel:t('network.ns.shellMe'),meInitial:f.meInitial,onMe:noop}} sub={fresh?[{t:cp.emptyHead}]:failed?[{t:cp.unknownHead}]:f.sub} onTile={noop} move={fresh?{...todoBaseFixture().move,...{headline:t('tasks.ns.fbScanFirstTitle'),paragraph:null,draft:null,ctx:{title:t('tasks.ns.fbScanFirstCtx'),sub:t('tasks.ns.fbScanFirstCtxSub')},line:{icon:'card',text:t('tasks.ns.fbSnap')},buttons:[{key:'later',label:t('tasks.ns.later'),onPress:noop},{key:'scan',label:t('tasks.ns.fbScan'),icon:'scan',primary:true,onPress:noop}]}}:n===11?{key:'sent',headline:todoSentFixture.headline,paragraph:todoSentFixture.paragraph,buttons:[{key:'no',label:cp.notYet,onPress:noop},{key:'yes',label:cp.yesSent,icon:'check',primary:true,onPress:noop}]}:failed?null:f.move} moveDots={fresh?null:f.moveDots} moveFailed={failed} decisions={fresh?{count:0,rows:[]}:f.decisions} search="" onSearch={noop} filterCount={0} filterOpen={false} onFilter={noop} onAdd={noop} rows={fresh||failed?[]:f.rows} onCheck={noop} onOpen={noop} few={false} more={!fresh&&!failed} noMatch={false} listState={fresh?'empty':failed?'failed':'ready'} onRetry={noop} ownTabBar initialOffset={offset} sheet={n===16?<NsTaskMoveSheet person={todoPerson} title={todoFollowFixture.title} kind={t('tasks.ns.kindFollow')} from="11/20" to="11/30" count={1} onClose={noop} onConfirm={noop}/>:undefined}/>;
+}
+const useStyles=createNsStyles(c=>StyleSheet.create({root:{flex:1,backgroundColor:c.pg},content:{paddingHorizontal:14,paddingBottom:112,gap:10},tab:{position:'absolute',left:14,right:14}}));
