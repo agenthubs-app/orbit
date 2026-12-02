@@ -120,7 +120,7 @@ export type EventOperationsI18n<T> = Readonly<Record<EventOperationsTextLanguage
 export interface EventOperationsRecommendationText {
   icebreakers: readonly [string, string];
   memberHint: string;
-  reasons: readonly [string, ...string[]];
+  reasons: readonly string[];
 }
 
 export interface EventOperationsRecommendation {
@@ -128,7 +128,7 @@ export interface EventOperationsRecommendation {
   i18n?: EventOperationsI18n<EventOperationsRecommendationText>;
   memberHint: string;
   rank: number;
-  reasons: readonly [string, ...string[]];
+  reasons: readonly string[];
   score: number;
   targetParticipantId: string;
 }

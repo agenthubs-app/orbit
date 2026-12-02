@@ -821,7 +821,7 @@ test("declined business-card requests never create contacts or evidence", async 
   assert.equal(declined.contactId, null);
 });
 
-test("a published attendee directory, me profile, and contact targets stay on the immutable publication snapshot", async () => {
+test("publication membership stays stable while attendee cards and me read current profiles", async () => {
   const harness = await createHarness();
   harness.setTimestamp("2026-08-02T09:31:00.000Z");
   const beforePublication = await harness.service.attendeeWorkspace({
@@ -891,8 +891,10 @@ test("a published attendee directory, me profile, and contact targets stay on th
     eventId,
   });
   assert.equal(lockedWorkspace.resultsState, "locked");
-  assert.deepEqual(lockedWorkspace.directory, immutableDirectory);
-  assert.equal(lockedWorkspace.me.displayName, "Akira Mori");
+  assert.deepEqual(lockedWorkspace.directory.map((person) => person.participantId), immutableDirectory.map((person) => person.participantId));
+  assert.equal(lockedWorkspace.me.displayName, "Akira Changed");
+  assert.equal(lockedWorkspace.me.industry, "Changed after publication");
+  assert.equal(published.directory.find((person) => person.actorId === "actor:akira")?.displayName, "Akira Mori");
   assert.equal(
     lockedWorkspace.directory.some(
       (participant) =>

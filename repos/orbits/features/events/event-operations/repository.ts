@@ -290,6 +290,8 @@ export interface EventOperationsRepository {
   readMatchingAccountProfiles?(
     actorIds: readonly string[],
   ): Promise<ReadonlyMap<string, import("./matching-profile").MatchingAccountProfile>>;
+  /** Current owner and active co-hosts: never recommendation targets (seating/registration is unaffected). */
+  readRecommendationExcludedActorIds?(eventId: string): Promise<ReadonlySet<string>>;
   /**
    * `listCanonicalRegistrations` for showing people: one statement, with each person's current profile name in place of
    * the name stored at registration (which stays when there is no profile name). Not for matching, exports or writes.

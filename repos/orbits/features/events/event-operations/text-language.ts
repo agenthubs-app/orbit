@@ -12,6 +12,12 @@ import type {
 } from "./contract";
 import { requestLanguageTag } from "../../../shared/compute/request-language";
 
+/** Read projection only: the persisted recommendation text stays byte-for-byte as published. */
+export function publishedRecommendationReasons(reasons: readonly string[], language: EventOperationsTextLanguage): string[] {
+  const label = { ja: "公開時点", zh: "发布时", en: "At publication" }[language];
+  return reasons.map((reason, index) => index === 0 ? `${label} · ${reason}` : reason);
+}
+
 /** 界面语言（ja / zh / en，或带地区的写法）→ 文字语言。未知一律按 ja（产品默认语言）。 */
 export function eventOperationsTextLanguage(language: string | null | undefined): EventOperationsTextLanguage {
   const value = (language ?? "").toLowerCase();

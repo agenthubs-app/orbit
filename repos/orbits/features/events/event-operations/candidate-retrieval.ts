@@ -11,7 +11,6 @@ import {
   topicConcept,
   topicsShare,
 } from "./match-concepts";
-import { introductionScore } from "./match-benefit";
 import { chooseRecommendations, ruleMatch } from "./match-rules";
 
 const MAX_CANDIDATES_PER_SOURCE = 32;
@@ -144,6 +143,7 @@ export function eventOperationsCandidateLimit(
 }
 
 export function buildDeterministicCandidates(input: {
+  excludedActorIds?: ReadonlySet<string>;
   generationId: string;
   participants: readonly EventOperationsParticipant[];
   recommendationCount: number;
@@ -160,15 +160,16 @@ export function buildDeterministicCandidates(input: {
       featuresFor(participant),
     ]),
   );
-  const needIndex = indexFor(ordered, features, (value) => value.needs);
-  const offerIndex = indexFor(ordered, features, (value) => value.offers);
-  const topicIndex = indexFor(ordered, features, (value) => value.topics);
-  const languageIndex = indexFor(ordered, features, (value) => value.language);
+  const targets = ordered.filter((participant) => !input.excludedActorIds?.has(participant.actorId));
+  const needIndex = indexFor(targets, features, (value) => value.needs);
+  const offerIndex = indexFor(targets, features, (value) => value.offers);
+  const topicIndex = indexFor(targets, features, (value) => value.topics);
+  const languageIndex = indexFor(targets, features, (value) => value.language);
   // Real-match recall (2026-11-22): the same concept table the AI step uses decides who truly matches, so a
   // person with a sparse profile still gets every real match into the shortlist before any token-overlap guess.
   const conceptIndex = (select: (participant: EventOperationsParticipant) => readonly (string | null)[]) => {
     const mutable = new Map<string, string[]>();
-    for (const participant of ordered) {
+    for (const participant of targets) {
       for (const concept of new Set(select(participant).filter((value): value is string => value !== null))) {
         const bucket = mutable.get(concept) ?? [];
         bucket.push(participant.participantId);
@@ -270,6 +271,7 @@ export function buildDeterministicCandidates(input: {
         const target = ordered[(start + offset) % ordered.length]!;
         if (
           target.participantId !== source.participantId &&
+          !input.excludedActorIds?.has(target.actorId) &&
           !stablePoolIds.has(target.participantId) &&
           !realById.has(target.participantId)
         ) {
@@ -307,11 +309,10 @@ export function buildDeterministicCandidates(input: {
             target.company.trim().toLocaleLowerCase("en"),
       );
       const real = realById.get(targetParticipantId);
-      // Real matches rank first, ordered by what the introduction is worth to the reader (match-benefit.ts:
-      // their event goal first, prospects for sellers, the kind of person asked for, generic offers discounted).
-      const realScore = real ? 1_000_000 + Math.round(Math.min(introductionScore(source, target), 9.9) * 100_000) : 0;
+      // The same structured rules rank every room size. Token overlap is only a tie-breaker.
+      const ruleScore = Math.round(ruleMatch(source, target).value * 100_000);
       const retrievalScore =
-        realScore +
+        ruleScore +
         sourceNeedTargetOffer * 18 +
         targetNeedSourceOffer * 14 +
         topicOverlap * 8 +
@@ -340,6 +341,7 @@ export function buildDeterministicCandidates(input: {
       } satisfies EventOperationsCandidate;
     });
     const shortlist = scored
+      .filter((candidate) => !input.excludedActorIds?.has(participantById.get(candidate.targetParticipantId)!.actorId))
       .sort(
         (left, right) =>
           right.retrievalScore - left.retrievalScore ||
@@ -367,9 +369,9 @@ const RULE_RANKING_MAX_PARTICIPANTS = 400;
  */
 function ruleRanked(
   facetCandidates: readonly EventOperationsCandidate[],
-  input: { generationId: string; participants: readonly EventOperationsParticipant[]; recommendationCount: number },
+  input: { excludedActorIds?: ReadonlySet<string>; generationId: string; participants: readonly EventOperationsParticipant[]; recommendationCount: number },
 ): EventOperationsCandidate[] {
-  const picks = chooseRecommendations(input.participants, input.recommendationCount);
+  const picks = chooseRecommendations(input.participants, input.recommendationCount, input.excludedActorIds);
   const limit = Math.min(Math.max(0, input.participants.length - 1), eventOperationsCandidateLimit(input.recommendationCount));
   const out: EventOperationsCandidate[] = [];
   for (const source of [...input.participants].sort((a, b) => a.participantId.localeCompare(b.participantId))) {
@@ -377,7 +379,7 @@ function ruleRanked(
     const chosenIds = new Set(chosen.map((pick) => pick.target.participantId));
     const facet = new Map(facetCandidates.filter((candidate) => candidate.sourceParticipantId === source.participantId).map((candidate) => [candidate.targetParticipantId, candidate]));
     const rest = input.participants
-      .filter((target) => target.participantId !== source.participantId && !chosenIds.has(target.participantId))
+      .filter((target) => target.participantId !== source.participantId && !chosenIds.has(target.participantId) && !input.excludedActorIds?.has(target.actorId))
       .map((target) => ({ target, value: ruleMatch(source, target).value }))
       .filter((entry) => entry.value > 0 || facet.has(entry.target.participantId))
       .sort((a, b) => b.value - a.value || a.target.participantId.localeCompare(b.target.participantId));

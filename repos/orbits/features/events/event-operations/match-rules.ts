@@ -13,9 +13,7 @@
 import {
   type BusinessCategory,
   businessCategory,
-  categoriesInText,
   categoryIndustry,
-  keywordPositions,
   sellsTo,
 } from "../../../shared/domain/business-categories";
 import { INDUSTRY_CATALOG } from "../../../shared/domain/industries";
@@ -140,40 +138,17 @@ function splitTerms(values: readonly string[] | undefined): string[] {
 export function matchAttributes(participant: EventOperationsParticipant): MatchAttributes {
   const cached = cache.get(participant);
   if (cached) return cached;
-  const about = participant.about ?? "";
+  // Recommendation facts must come from structured fields, never from biography/company keywords.
   const role = participant.role ?? "";
   const industryId = participant.industry ? INDUSTRY_BY_LABEL.get(fold(participant.industry.trim())) ?? null : null;
 
-  // Categories: keywords in what they wrote about themselves; the earliest-mentioned first, same-industry first on ties.
-  const text = [participant.company ?? "", role, about].join(" / ");
-  const folded = fold(text);
-  // A field they are only interested in (「生成AIに関心」「关注中国市场」) is not their business.
-  const interestOnly = (at: number, keyword: string) =>
-    /^.{0,3}(に関心|に興味|への関心|の情報交換|感兴趣|的兴趣|interest)/u.test(folded.slice(at + keyword.length)) || /(关注|关心|興味|関心|交流|希望|interested in)[^/／。、，,]{0,4}$/u.test(folded.slice(Math.max(0, at - 8), at));
-  // A word inside a clause about who they want to meet, or about experience they have, is not their business
-  // (「メディア関係者とつながりたい」「具备游戏玩法与系统策划经验」).
-  const clauseOf = (at: number) => {
-    const start = Math.max(...["。", "，", ",", "、", "/", "／", "！", "!", "；", ";", "\n"].map((mark) => folded.lastIndexOf(mark, at)));
-    const ends = ["。", "，", ",", "/", "／", "！", "!", "；", ";", "\n"].map((mark) => folded.indexOf(mark, at)).filter((end) => end >= 0);
-    return folded.slice(start + 1, ends.length ? Math.min(...ends) : folded.length);
-  };
-  const notTheirBusiness = (at: number) => /想认识|希望认识|想结识|つながりたい|知り合いたい|出会いたい|want to meet|具备|经验|経験|スキル|experience in|个人网站|個人サイト|趣味|副业|副業|hobby|side project/u.test(clauseOf(at));
-  // Per category, its earliest mention that is not an interest-only mention.
-  const rawHits = categoriesInText(text).flatMap(({ category }) => {
-    const first = keywordPositions(folded, category).filter((hit) => !interestOnly(hit.at, hit.keyword) && !notTheirBusiness(hit.at)).sort((a, b) => a.at - b.at)[0];
-    return first ? [{ at: first.at, category, keyword: first.keyword }] : [];
-  });
-  // Two keywords from the same place: the longer one says what it is (「古玩城招商」 is property leasing, not antiques).
-  const hits = rawHits.filter((hit) => !rawHits.some((other) => other !== hit && other.at <= hit.at && other.at + other.keyword.length >= hit.at + hit.keyword.length && other.keyword.length > hit.keyword.length));
-  hits.sort((a, b) => (a.at - b.at) || (Number(categoryIndustry(b.category) === industryId) - Number(categoryIndustry(a.category) === industryId)));
-  // Profile fields first (confirmed or inferred, 2026-11-28), then what the free text says.
+  // Confirmed/inferred matching fields are already stored separately from free text.
   const fields = participant.matchFields;
   const categories: BusinessCategory[] = [];
   for (const id of fields?.businessCategoryIds ?? []) {
     const category = businessCategory(id);
     if (category && !categories.includes(category)) categories.push(category);
   }
-  for (const hit of hits) if (!categories.includes(hit.category) && categories.length < 4) categories.push(hit.category);
   const fieldIdentity = IDENTITIES.has(fields?.identity ?? "") ? (fields!.identity as Identity) : null;
 
   // Goals: the event goal (desiredOutcome) in its order, then the remaining needs.
@@ -185,7 +160,7 @@ export function matchAttributes(participant: EventOperationsParticipant): MatchA
     else goals.push({ goal, weight });
   };
   const offersText = participant.offers.join(" / ");
-  const isInvestor = fieldIdentity ? fieldIdentity === "investor" : ANGEL_OFFER.test(offersText) || (INVESTOR_TEXT.test(about + role) && participant.offers.some((offer) => offerConcept(offer) === "investor_intro"))
+  const isInvestor = fieldIdentity ? fieldIdentity === "investor" : ANGEL_OFFER.test(offersText) || (INVESTOR_TEXT.test(role) && participant.offers.some((offer) => offerConcept(offer) === "investor_intro"))
     || categories.some((category) => ["angel_investing", "vc_fund", "cvc"].includes(category.id));
   const isFinanceAdvisor = fieldIdentity ? fieldIdentity === "finance_advisor" : !isInvestor && (categories.some((category) => ["ma_advisory", "fundraising_advisory"].includes(category.id))
     || !OWNER_ROLE.test(role) && participant.offers.some((offer) => /VCの紹介|投資家の紹介|投融资资源|investor intro|M&A・事業売却支援/iu.test(offer)));
@@ -214,20 +189,17 @@ export function matchAttributes(participant: EventOperationsParticipant): MatchA
                 : concept === "ma" ? "ma" : null;
     if (goal && !(dealSide && goal === "find_investment")) addGoal(goal, 0.4);
   }
-  // What they wrote about themselves: 「正在寻找投资」「希望找到联合创始人」 is a goal even when the event answer is vaguer.
-  if (!dealSide && /(寻找|找|募集|希望获得|获得)(投资|融资)|資金調達を(目指|検討|予定)|fundrais|raising (money|funds)/iu.test(about)) addGoal("find_investment", 0.8);
-  if (/联合创始人|共同創業者を|co-?founder/iu.test(about)) addGoal("co_founder", 0.6);
   if (isFinanceAdvisor && categories.some((category) => category.id === "ma_advisory")) addGoal("ma", 0.6);
-  if (isInvestor && /并购|m&a|買収|套现|卖公司/iu.test(goalTerms.join(" ") + about)) addGoal("ma", 0.8);
+  if (isInvestor && /并购|m&a|買収|套现|卖公司/iu.test(goalTerms.join(" "))) addGoal("ma", 0.8);
 
   const seniorityOwner = Boolean(participant.seniority && /founder|c_level|owner/iu.test(participant.seniority));
   const hasGoal = (goal: Goal) => goals.some((entry) => entry.goal === goal);
   const identity: Identity = fieldIdentity ?? (isInvestor ? "investor"
-    : STUDENT.test(role) || (!role && STUDENT.test(about.slice(0, 20))) ? "student"
+    : STUDENT.test(role) ? "student"
       : OWNER_ROLE.test(role) || seniorityOwner ? "founder"
         : categories.some((category) => ["ma_advisory", "fundraising_advisory"].includes(category.id))
           || isFinanceAdvisor && !hasGoal("find_investment") ? "finance_advisor"
-          : PROFESSIONAL.test(role + about.slice(0, 60)) ? "professional"
+          : PROFESSIONAL.test(role) ? "professional"
             : goals.some((entry) => (entry.goal === "find_investment" || entry.goal === "co_founder") && entry.weight >= 0.6) ? "founder"
               : categories[0] && ["trade_logistics"].includes(categoryIndustry(categories[0])) || categories.some((category) => ["wholesale_distribution", "building_materials_trade", "import_export", "ec_seller"].includes(category.id)) ? "channel"
                 : categories.length || role ? "corporate" : "other");
@@ -272,13 +244,12 @@ export interface RuleMatch {
   value: number;
 }
 
-const ENTRY_TEXT = /日本市场|日本落地|进入日本|日本進出|日本市場|出海|海外展開|中国市场|中国進出|对接中日|中日资源|japan market|going global/iu;
+const ENTRY_TEXT = /日本市场|日本落地|进入日本|日本進出|日本市場|日本销售代理|日本販路|出海|海外展開|中国市场|中国進出|对接中日|中日资源|japan market|going global/iu;
 const ENTRY_CATEGORIES = new Set(["overseas_entry_consulting", "cross_border_services"]);
 /** Someone with a business taking it into Japan / China: said in a goal or need, or in what they do (not in what they only follow). */
 function needsEntry(participant: EventOperationsParticipant, attributes: MatchAttributes): boolean {
   if (attributes.identity === "student" || !attributes.categories.length) return false;
-  const about = (participant.about ?? "").replace(/(关注|关心|興味|関心)[^，,。、/／]*/gu, "");
-  return ENTRY_TEXT.test(`${about} ${(participant.goals ?? []).join(" ")} ${participant.needs.join(" ")}`);
+  return ENTRY_TEXT.test(`${(participant.goals ?? []).join(" ")} ${participant.needs.join(" ")}`);
 }
 const GENERIC_OFFERS = new Set(["mentoring", "alliance", "events", "new_business"]);
 const SALES_OFFERS = new Set(["channel", "enterprise_intro", "overseas_market", "japan_market", "china_market", "alliance"]);
@@ -304,7 +275,7 @@ function firstPair(seller: MatchAttributes, buyer: MatchAttributes) {
 }
 
 function wantMatch(want: Want, reader: MatchAttributes, other: EventOperationsParticipant, them: MatchAttributes): number {
-  const roleAbout = `${other.role ?? ""} ${other.about ?? ""}`;
+  const roleAbout = other.role ?? "";
   switch (want) {
     case "founder": return them.identity === "founder" ? 1 : 0;
     case "investor": return them.identity === "investor" ? 1 : them.identity === "finance_advisor" ? 0.5 : 0;
@@ -390,7 +361,7 @@ export function ruleOwnValue(reader: EventOperationsParticipant, other: EventOpe
   // 2b. Taking a business into Japan / China, and someone whose work is helping companies do exactly that.
   const entry = them.categories.find((category) => ENTRY_CATEGORIES.has(category.id));
   if (entry && !me.categories.some((category) => ENTRY_CATEGORIES.has(category.id)) && needsEntry(reader, me)) {
-    findings.push({ finding: { kind: "market_entry", theirs: entry }, value: 1.5 });
+    findings.push({ finding: { kind: "market_entry", theirs: entry }, value: 4 });
   }
   const myEntry = me.categories.find((category) => ENTRY_CATEGORIES.has(category.id));
   if (myEntry && !them.categories.some((category) => ENTRY_CATEGORIES.has(category.id)) && needsEntry(other, them)) {
@@ -411,14 +382,15 @@ export function ruleOwnValue(reader: EventOperationsParticipant, other: EventOpe
       const concept = offerConcept(offer);
       // "Funding" from someone who neither invests nor advises on raising is a conversation, not a source of money.
       if (needConcept(need) === "funding" && them.identity !== "investor" && them.identity !== "finance_advisor") continue;
-      const value = concept && GENERIC_OFFERS.has(concept) ? 0.3 : 0.8;
+      const value = concept && GENERIC_OFFERS.has(concept) ? 0.3 : 4;
       if (!offerBest || value > offerBest.value) offerBest = { finding: { goal: null, kind: "offer", need, offer }, value };
     }
   }
-  const NEED_GOAL: Record<string, Goal> = { channel: "find_channel", customers: "find_customers", enterprise: "find_customers", funding: "find_investment", ma: "ma", partner: "find_partner", supplier: "find_supplier" };
-  const offerNeedGoal = offerBest && offerBest.finding.kind === "offer" ? NEED_GOAL[needConcept(offerBest.finding.need) ?? ""] : undefined;
-  const repeats = offerNeedGoal && findings.some((entry) => "goal" in entry.finding && entry.finding.goal === offerNeedGoal);
-  if (offerBest && !repeats) findings.push(offerBest);
+  if (offerBest) findings.push(offerBest);
+  // Industry is a small, verifiable secondary signal even without a "learn" goal.
+  if (me.industryId && me.industryId !== "other" && me.industryId === them.industryId && !findings.some((entry) => entry.finding.kind === "peer")) {
+    findings.push({ finding: { kind: "peer", goal: null, category: null }, value: 0.4 });
+  }
   // 5. A shared topic.
   const topics = reader.topics.filter((topic) => other.topics.some((theirs) => topicsShare(topic, theirs))).length;
   const own = findings.reduce((sum, entry) => sum + entry.value, 0) + Math.min(0.4, 0.2 * topics);
@@ -440,11 +412,11 @@ export function ruleMatch(reader: EventOperationsParticipant, other: EventOperat
  * at least 3), so one broadly useful person does not take everyone's first slot. Picks are filled rank by rank across
  * everyone, so the cap moves later ranks first. Deterministic.
  */
-export function chooseRecommendations(participants: readonly EventOperationsParticipant[], count: number): Map<string, { target: EventOperationsParticipant; match: RuleMatch }[]> {
+export function chooseRecommendations(participants: readonly EventOperationsParticipant[], count: number, excludedActorIds: ReadonlySet<string> = new Set()): Map<string, { target: EventOperationsParticipant; match: RuleMatch }[]> {
   const ordered = [...participants].sort((a, b) => a.participantId.localeCompare(b.participantId));
   const cap = Math.max(3, Math.ceil(ordered.length / 3));
   const proposals = ordered.flatMap((source) => ordered
-    .filter((target) => target.participantId !== source.participantId)
+    .filter((target) => target.participantId !== source.participantId && !excludedActorIds.has(target.actorId))
     .map((target) => ({ match: ruleMatch(source, target), source, target }))
     .filter((entry) => entry.match.value > 0));
   // Best introductions first, room-wide: a capped person goes to the people who gain most from meeting them.
@@ -675,15 +647,10 @@ export function recommendationText(reader: EventOperationsParticipant, other: Ev
   const lead = reasons.find((finding) => finding.kind !== "want");
   return Object.fromEntries(LANGS.map((lang) => {
     const texts = reasons.map((finding) => reasonFor(finding, reader, other, lang));
-    const fallback = {
-      en: `${nameOf(other, lang)} works in ${categoryPhrase(matchAttributes(other), lang) || "a different field"}; worth a first conversation.`,
-      ja: `${nameOf(other, lang)}は${categoryPhrase(matchAttributes(other), lang) || "別の分野"}の方です。まずは話してみる価値があります。`,
-      zh: `${nameOf(other, lang)}做${categoryPhrase(matchAttributes(other), lang) || "不同领域"}，值得先聊一聊。`,
-    }[lang];
     return [lang, {
       icebreakers: icebreakersFor(lead, other, lang),
       memberHint: memberHintFor(other, lang),
-      reasons: (texts.length ? texts : [fallback]) as [string, ...string[]],
+      reasons: texts,
     }];
   })) as unknown as EventOperationsI18n<EventOperationsRecommendationText>;
 }

@@ -126,7 +126,7 @@ test("participant detail applies viewer, target-owner, and AI-only response poli
     repository: { async getPublishedResultForAttendee() { return published; } },
     responseReader: {
       async read(input) {
-        assert.equal(input.generationId, published.generationId);
+        assert.equal(input.generationId, null, "profile answers are current even when recommendations are published");
         return {
           profileVersion: 7,
           responses: [
@@ -178,7 +178,7 @@ test("participant detail applies viewer, target-owner, and AI-only response poli
 
   assert.ok(detail);
   assert.equal(detail.profileVersion, 7);
-  assert.equal(detail.sourceContext, "published_generation");
+  assert.equal(detail.sourceContext, "current_profile");
   assert.deepEqual(detail.responses.map((response) => response.fieldKey), ["energyStyle"]);
   assert.equal(detail.company, null);
   assert.equal(detail.industry, null);

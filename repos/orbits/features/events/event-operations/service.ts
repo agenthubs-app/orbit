@@ -49,6 +49,8 @@ export interface EventOperationsAttendeeWorkspace {
   profileEditable: boolean;
   publishedGenerationId: string | null;
   recommendations: EventOperationsPublishedResult["recommendations"][number] | null;
+  /** Only published reasons are labelled as a publication snapshot; late/empty-profile recomputations are current. */
+  recommendationsSource?: "published" | "current_profile";
   resultsState: "locked" | "not_generated" | "processing" | "failed" | "ready";
   roundOneTable: EventOperationsTable | null;
   roundTwoTable: EventOperationsTable | null;
@@ -363,9 +365,38 @@ export function createEventOperationsService({
           resultsAvailableAt: published.resultsAvailableAt,
         }
       : currentConfiguration;
-    const participants = published
-      ? published.directory.map((participant) => ({ ...participant }))
+    // Keep publication membership/ids stable, but display the person's current registration profile.
+    // Recommendation reasons continue to come from the immutable publication below.
+    const registrations = published
+      ? await (repository.listCanonicalRegistrationsForDisplay
+          ? repository.listCanonicalRegistrationsForDisplay(eventId)
+          : repository.listCanonicalRegistrations(eventId))
+      : null;
+    const current: EventOperationsParticipant[] = registrations
+      ? registrations
+          .filter((registration) => registration.status === "rsvped")
+          .map((registration) => eventOperationsParticipantFromRegistration(registration, configuration))
       : await currentParticipantsFor(eventId, configuration);
+    const currentByActor = new Map(current.map((person) => [person.actorId, person]));
+    const accounts = repository.readMatchingAccountProfiles
+      ? await repository.readMatchingAccountProfiles(current.map((person) => person.actorId))
+      : new Map<string, import("./matching-profile").MatchingAccountProfile>();
+    const display = (person: EventOperationsParticipant) => {
+      const account = accounts.get(person.actorId);
+      return account ? {
+        ...person,
+        displayName: account.displayName?.trim() || person.displayName,
+        company: account.company === undefined ? person.company : account.company,
+        role: account.role === undefined ? person.role : account.role,
+        experienceHighlight: account.bio === undefined ? person.experienceHighlight : account.bio,
+      } : person;
+    };
+    const participants = published
+      ? published.directory.map((snapshot) => {
+          const person = currentByActor.get(snapshot.actorId);
+          return person ? { ...display(person), participantId: snapshot.participantId } : { ...snapshot };
+        })
+      : current.map(display);
     const participant = participants.find((value) => value.actorId === actorId);
     if (participant) return { configuration, late: false, participant, participants };
     // 2026-11-28：匹配发布之后才报名的人（late-joiner.ts）：用本人当前的配对卡，加在已发布名单后面；已发布结果不改。
@@ -467,6 +498,10 @@ export function createEventOperationsService({
           : null;
       const { configuration, late, participant, participants } =
         await participantContext(eventId, actorId, published);
+      const excludedActorIds = new Set([
+        configuration.organizerActorId,
+        ...await repository.readRecommendationExcludedActorIds?.(eventId) ?? [],
+      ]);
       const [generations, checkIn, requests] = await Promise.all([
         repository.listGenerations(eventId),
         repository.getCheckIn(eventId, actorId),
@@ -482,6 +517,7 @@ export function createEventOperationsService({
         visiblePublished?.recommendations.find(
           (row) => row.sourceParticipantId === participant.participantId,
         ) ?? null;
+      let recommendationsSource: "published" | "current_profile" = "published";
       let roundOneTable = visiblePublished
         ? tableFor(visiblePublished.grouping.roundOne, participant.participantId)
         : null;
@@ -490,7 +526,8 @@ export function createEventOperationsService({
         : null;
       // 2026-11-28 迟到者（late-joiner.ts）：只给本人现算推荐和入桌（复制一张已有的桌加上本人），别人的结果不变。
       if (visiblePublished && late) {
-        recommendations = lateJoinerRecommendations(participant, visiblePublished.directory, configuration.recommendationCount);
+        recommendationsSource = "current_profile";
+        recommendations = lateJoinerRecommendations(participant, visiblePublished.directory, configuration.recommendationCount, excludedActorIds);
         // Same placement the host sees: all late joiners seated in registration order (placeLateJoiners).
         const placed = (await placementsFor(eventId, visiblePublished, configuration).catch(() => []))
           .find((entry) => entry.participant.actorId === participant.actorId);
@@ -498,8 +535,17 @@ export function createEventOperationsService({
       } else if (visiblePublished && recommendations && recommendations.recommendations.length === 0) {
         // 匹配时资料还空着、之后才填完的人：按现在的资料给本人补推荐（桌次照旧）。
         const current = await currentMatchingParticipant(eventId, actorId, configuration).catch(() => null);
-        const refreshed = current ? lateJoinerRecommendations({ ...current, participantId: participant.participantId }, visiblePublished.directory, configuration.recommendationCount) : null;
-        if (refreshed?.recommendations.length) recommendations = refreshed;
+        const refreshed = current ? lateJoinerRecommendations({ ...current, participantId: participant.participantId }, visiblePublished.directory, configuration.recommendationCount, excludedActorIds) : null;
+        if (refreshed?.recommendations.length) {
+          recommendations = refreshed;
+          recommendationsSource = "current_profile";
+        }
+      }
+
+      // Existing publications may contain staff picks; filter only the read projection, never rewrite the snapshot.
+      if (recommendations) {
+        const staffIds = new Set(participants.filter((p) => excludedActorIds.has(p.actorId)).map((p) => p.participantId));
+        recommendations = { ...recommendations, recommendations: recommendations.recommendations.filter((r) => !staffIds.has(r.targetParticipantId)) };
       }
 
       return {
@@ -528,6 +574,7 @@ export function createEventOperationsService({
           currentMs < Date.parse(configuration.eventEndsAt),
         publishedGenerationId: visiblePublished?.generationId ?? null,
         recommendations,
+        recommendationsSource,
         resultsState: resultsLocked
           ? "locked"
           : visiblePublished

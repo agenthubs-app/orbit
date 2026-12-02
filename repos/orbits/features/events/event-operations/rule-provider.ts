@@ -11,7 +11,7 @@ import type {
 } from "./contract";
 import { participantSummary, recommendationText, ruleMatch } from "./match-rules";
 
-export const RULE_MATCHING_VERSION = "rules-2026-11-28";
+export const RULE_MATCHING_VERSION = "rules-2026-12-02-structured";
 
 /** The wrapped provider's fingerprint (a JSON document) with the rule version added, so cached work is not reused across versions. */
 function fingerprintWithRules(fingerprint: string | undefined): string {

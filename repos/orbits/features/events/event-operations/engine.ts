@@ -1698,6 +1698,10 @@ export function createEventOperationsEngine({
         })),
       );
       const candidateRetrieval = buildDeterministicCandidates({
+        excludedActorIds: new Set([
+          configuration.organizerActorId,
+          ...await repository.readRecommendationExcludedActorIds?.(configuration.eventId) ?? [],
+        ]),
         generationId,
         participants: normalized,
         recommendationCount: configuration.recommendationCount,
