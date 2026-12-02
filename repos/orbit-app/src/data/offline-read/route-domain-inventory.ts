@@ -1009,6 +1009,18 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/tasks/TaskDetailScreen.tsx","PATCH","/api/reminders/:id"],
   ["src/screens/tasks/TaskDetailScreen.tsx","PATCH","/api/tasks/:id"],
   ["src/screens/tasks/TaskDetailScreen.tsx","POST","/api/reminders"],
+  // A1: NS detail/editor uses the same transport policies as the legacy task
+  // controller. IOrbit imports its original controller, so no second alias is needed.
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","GET","/api/reminders"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","GET","/api/tasks/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","DELETE","/api/tasks/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","PATCH","/api/reminders/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","PATCH","/api/tasks/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","POST","/api/reminders"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","GET","/api/contacts/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","GET","/api/events/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","GET","/api/notes/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","GET","/api/tasks/:id/activities"],
   ["src/hooks/useContactLabels.ts","GET","/api/contacts/labels"],
   ["src/screens/tasks/task-list-source.web.ts","GET","/api/tasks/page"],
   // UX-7: the one To-do list reads the open follow-ups' first page (page copy "relationship-tasks"/"open") via useOpenFollowUps.

@@ -7,6 +7,23 @@ import { auditReadSurfaces, extractReadCalls } from '../scripts/audit-offline-re
 import { resolveReadSurface, matchTemplate, surfaces } from '../src/data/offline-read/route-domain-inventory';
 
 // Each assertion protects a persistence boundary, or exercises the audit on real AST inputs.
+test('NS task detail preserves existing route policies for detail, linked records and mutations', () => {
+  const consumerFile = 'src/ns/pages/task-detail/NsTaskDetailScreen.tsx';
+  const registered = surfaces.filter(row => row.consumerFile === consumerFile);
+  assert.equal(registered.length, 10);
+  for (const surface of registered) {
+    const { consumerFile: _, ...policy } = surface;
+    const existing = surfaces.find(row => row.consumerFile === 'src/screens/tasks/TaskDetailScreen.tsx'
+      && row.method === surface.method && row.endpointTemplate === surface.endpointTemplate)
+      ?? resolveReadSurface(surface.method, surface.endpointTemplate.replaceAll(':id', 'example'));
+    const { consumerFile: _canonicalConsumer, ...canonical } = existing;
+    assert.deepEqual(policy, canonical);
+    assert.equal(surface.mutationPolicy, 'online_only');
+  }
+  assert.equal(surfaces.some(row => row.consumerFile === 'src/ns/pages/iorbit/NsIOrbitConversationScreen.tsx'), false,
+    'NS iOrbit imports the original controller; registering fictitious duplicate transports would hide future audit drift');
+});
+
 test('canonical lifecycle and participant consumers are registered without offline mutation authority', () => {
   const expected = [
     ['src/screens/tasks/RelationshipLifecycleList.tsx', 'GET', '/api/relationship-tasks/page', 'tasks'],

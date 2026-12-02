@@ -27,6 +27,9 @@ const computedPathFamilies: Readonly<Record<string, readonly string[]>> = {
   'src/screens/profile/useProfileEditSessionScreen.ts:45': ['/api/profile'],
   'src/screens/tasks/TaskDetailScreen.tsx:90': ['/api/tasks/:id'],
   'src/screens/tasks/TaskDetailScreen.tsx:91': ['/api/reminders'],
+  // A1: NS task detail retains the existing memoized, identity-scoped paths.
+  'src/ns/pages/task-detail/NsTaskDetailScreen.tsx:95': ['/api/tasks/:id'],
+  'src/ns/pages/task-detail/NsTaskDetailScreen.tsx:96': ['/api/reminders'],
   // R20 exact-task lifecycle resolver builds its actor-scoped path before transport.
   'src/screens/todo/TodoScreen.tsx:295': ['/api/relationship-tasks/:id/resolve'],
   // R20 To-do decision builders validate source and action before this single transport call.
