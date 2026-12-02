@@ -83,6 +83,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/[...legacy].tsx', path: '/*（旧链接或未知路由）', title: '已知旧深链跳转；未知路由显示 404（R18b）', classification: 'device-only', reads: '无', offline: '已知路由跳到对应新页面；未知路由提供首页与帮助出口' },
   { file: 'app/account/mobile-google.tsx', path: '/account/mobile-google', title: '旧 Google 登录链接跳转', classification: 'device-only', reads: '无', offline: '跳到登录页' },
   { file: 'app/events/[id]/attendees.tsx', path: '/events/:id/attendees', title: '旧参会者链接跳转到现场页', classification: 'device-only', reads: '无', offline: '跳到现场页（0115 可离线）' },
+  { file: 'app/events/[id]/people.tsx', path: '/events/:id/people', title: '参加者の全名单（现有独立页；C3b 补登记）', classification: 'online-only', reasonCategory: 'server-computed', reason: '名单资格和可见范围由服务端实时裁定，既有入口使用 OnlineOnlyBoundary', reads: 'GET /api/events/:id/overview?attendees=all', offline: '沿用现有需要联网边界，不保存完整名单' },
   { file: 'app/events/[id]/participants/[participantId].tsx', path: '/events/:id/participants/:participantId', title: '旧参会者链接跳转到现场资料面板', classification: 'device-only', reads: '无', offline: '跳到现场页（0115 可离线）' },
   { file: 'app/party.tsx', path: '/party', title: '旧派对模式跳转', classification: 'device-only', reads: '无', offline: '跳到现场页' },
   { file: 'app/party/checkin.tsx', path: '/party/checkin', title: '旧派对签到跳转', classification: 'device-only', reads: '无', offline: '跳到现场页' },

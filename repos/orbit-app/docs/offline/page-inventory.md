@@ -7,14 +7,14 @@
 
 | 归属 | 数量 |
 | --- | --- |
-| 能断网看（本地优先） | 40 |
+| 能断网看（本地优先） | 41 |
 | └ 由 Sprint 0108 实现 | 8 |
 | └ 由 Sprint 0118 实现 | 4 |
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 12 |
-| 只能在线 | 61 |
-| 不读账号数据（布局、跳转、本机设置） | 51 |
-| 合计（路由文件） | 152 |
+| 只能在线 | 62 |
+| 不读账号数据（布局、跳转、本机设置） | 52 |
+| 合计（路由文件） | 155 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -37,6 +37,7 @@
 | `/contacts/list` | 旧联系人列表（R11a 起跳到 /contacts） | R11a | 无（跳转） | 跳到 /contacts |
 | `/contacts/:id` | 人物ページ（R11a → NS 新风格 contact-mobile.html） | R11a | 域 contacts；联网增强：/api/contacts/value-lines、/api/agent/plans/v2/contacts/:id/fit、/api/invite-codes/connections/:id | 「截至」；联网增强整块隐藏；删除进同步待发队列（LF12），各页面立刻隐藏，随同步补发，计入未同步 |
 | `/contacts/edit/:id` | 連絡先の編集（R11a） | R11a | 域 contacts | 「截至」；保存需要联网；删除进本机队列 |
+| `/contacts/log` | 交流记录（NS 二级整页；AB） | R11a | 域 contacts（对象选择、资料）；页面副本 self-profile；当日活动 /api/contacts/memo-event-options 在线读取 | 联系人和已缓存本人资料可读；保存规范 note 需要联网 |
 | `/contacts/reach/:id` | 連絡する · 写消息 / 邮件草稿（R42） | R42 | 域 contacts（姓名、邮箱）；资格 /api/relationship-communication/eligibility、模板 /api/contacts/:id/reconnect-draft、选时段的可约时间与忙闲在线读取；没发出的内容存本机（账号 + 联系人 + 路径） | 姓名和本机草稿照常；纯文字消息进本机队列；带候选时间的发送与选时段需要联网 |
 | `/contacts/dashboard` | 人脈分析（構造 / 機会 / インサイト，?tab=；10人未満は锁定；R11b） | R11b | LF3 起（0117 本机计算恢复）：構造・機会・インサイト由本机域 contacts（+ 目標に関係 id 缓存、域 tasks 的要フォロー）按共用规则 shared/compute/network-analysis-model.ts 在手机上算；/api/network/analysis 只为取计划需求（needs）读，保存在本机，新鲜期 10 分钟内不重读；服务器从没回应过时照旧读服务器；iOrbit の見立て读 /api/network/snapshot?lang=（只在 10 人以上读，不存本机）；見直す 写 /api/network/snapshot/recompute | 离线提示条；分析用本机联系人现算（计划缺口用上次保存的计划需求）；見立て显示「読み込めませんでした」；見直す需要联网；从没联网读过时显示可重试的「人数を読み込めませんでした」 |
 | `/contacts/analysis/:dimension/:bucketId` | 人脈分析の名簿（段階の内訳、並び順、R11b） | R11b | LF3 起：名簿在手机上用本机联系人按共用规则算（每一页，さらに表示不走网络）；本机算不了时（浏览器无本机库或服务器从没回应）读 /api/network/analysis/people，10人未満读 /api/network/analysis 显示锁定 | 离线提示条；本机现算的名簿照常翻页；服务器路径时显示上次保存的第一页，さらに表示需要联网 |
@@ -71,6 +72,7 @@
 | `/maintenance` | 公开维护状态（R18b） | 需要服务器实时计算：必须从公开版本接口实时确认 maintenance.active；不能凭缓存或网络错误展示维护 | GET /api/app/version | 读取失败时不显示维护，返回安全首页 |
 | `/force-update` | 强制更新状态（R18b） | 需要服务器实时计算：必须从公开版本接口实时确认 enforceMinimum 和最低版本，不能凭缓存或网络错误阻断 | GET /api/app/version；本地 App 版本；发布前配置的 App Store 链接 | 读取失败时安全放行，返回首页；正式强制更新开关保持关闭 |
 | `/start` | 原生三步引导（R28） | 需要服务器实时计算：资料门禁和联系人／目标／计划进度需要服务端实时确认 | GET /api/profile、GET /api/guide/progress | 读取失败时显示重试卡，不猜测已完成进度 |
+| `/events/:id/people` | 参加者の全名单（现有独立页；C3b 补登记） | 需要服务器实时计算：名单资格和可见范围由服务端实时裁定，既有入口使用 OnlineOnlyBoundary | GET /api/events/:id/overview?attendees=all | 沿用现有需要联网边界，不保存完整名单 |
 | `/settings/notifications` | 通知设置（R14） | 涉及凭据或会话：读取本账号实时推送偏好与设备状态；版本写入和撤销设备须联网 | /api/inbox/delivery/preferences、/api/inbox/discovery/preferences、/api/devices/push | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/settings/notifications/secretary` | 秘書通知设置（R14） | 涉及凭据或会话：读取本账号实时来源开关和推送上限；版本写入须联网 | /api/inbox/delivery/preferences | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/settings/integrations` | 关联服务（R18a） | 涉及凭据或会话：读取真实授权状态；连接和解除均需服务器 | /api/integrations、/api/integrations/:provider | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
@@ -134,6 +136,7 @@
 
 | 路由 | 页面 | 读取 | 断网时 |
 | --- | --- | --- | --- |
+| `/showcase/ns/task-todo` | NS To-do 浮层像素门禁页（C3，画板 9–13、16–21 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/network-detail` | NS 人脉二级像素门禁页（AA，network-detail-mobile.html 画板 9–22 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/task-detail` | NS 任务详情像素门禁页（开发包和 TestFlight，task-detail-mobile.html 画板 14–15 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/task-calendar` | NS 日历像素门禁页（task-detail-mobile.html 画板 1–8 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
@@ -227,6 +230,7 @@
 | `app/contacts/edit/[id].tsx` | `/contacts/edit/:id` | local-first (R11a) |
 | `app/contacts/graph.tsx` | `/contacts/graph` | device-only |
 | `app/contacts/list.tsx` | `/contacts/list` | local-first (R11a) |
+| `app/contacts/log.tsx` | `/contacts/log` | local-first (R11a) |
 | `app/contacts/new.tsx` | `/contacts/new` | online-only |
 | `app/contacts/new/drafts.tsx` | `/contacts/new/drafts` | online-only |
 | `app/contacts/new/import/[importId].tsx` | `/contacts/new/import/:importId` | online-only |
@@ -250,6 +254,7 @@
 | `app/events/[id]/operations/experience.tsx` | `/events/:id/operations/experience` | device-only |
 | `app/events/[id]/operations/roles.tsx` | `/events/:id/operations/roles` | device-only |
 | `app/events/[id]/participants/[participantId].tsx` | `/events/:id/participants/:participantId` | device-only |
+| `app/events/[id]/people.tsx` | `/events/:id/people` | online-only |
 | `app/events/[id]/prep.tsx` | `/events/:id/prep` | online-only |
 | `app/events/[id]/register.tsx` | `/events/:id/register` | online-only |
 | `app/events/assess.tsx` | `/events/assess` | online-only |
@@ -334,6 +339,7 @@
 | `app/showcase/ns/network.tsx` | `/showcase/ns/network` | device-only |
 | `app/showcase/ns/task-calendar.tsx` | `/showcase/ns/task-calendar` | device-only |
 | `app/showcase/ns/task-detail.tsx` | `/showcase/ns/task-detail` | device-only |
+| `app/showcase/ns/task-todo.tsx` | `/showcase/ns/task-todo` | device-only |
 | `app/showcase/ns/task.tsx` | `/showcase/ns/task` | device-only |
 | `app/start.tsx` | `/start` | online-only |
 | `app/task.tsx` | `/task` | local-first (R05) |

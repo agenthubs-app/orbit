@@ -38,12 +38,7 @@ const computedPathFamilies: Readonly<Record<string, readonly string[]>> = {
     '/api/agent/plans/v2/pending/:id/accept', '/api/agent/plans/v2/pending/:id/dismiss',
     '/api/task-suggestions/:id/accept', '/api/task-suggestions/:id/dismiss', '/api/task-suggestions/:id/snooze',
   ],
-  // NS Task（2026-11-30）：判断待ち 的主动作 = 同一组 To-do 决定写法（todo-actions 的 accept 请求）。
-  'src/ns/pages/task/NsTaskScreen.tsx:202': [
-    '/api/agent/actions/:id/accept', '/api/agent/actions/:id/dismiss', '/api/agent/plans/v2/pending/:id/accept',
-    '/api/agent/plans/v2/pending/:id/dismiss', '/api/task-suggestions/:id/accept', '/api/task-suggestions/:id/dismiss',
-  ],
-  // C3: current first-level consumer; the old :202 anchor needs shared reconciliation.
+  // C3b: current first-level To-do decision transport; C3 moved the old :202 call to :285.
   'src/ns/pages/task/NsTaskScreen.tsx:285': [
     '/api/agent/actions/:id/accept', '/api/agent/actions/:id/dismiss', '/api/agent/plans/v2/pending/:id/accept',
     '/api/agent/plans/v2/pending/:id/dismiss', '/api/task-suggestions/:id/accept', '/api/task-suggestions/:id/dismiss',
