@@ -22,3 +22,13 @@ test("attendee checkedIn survives the slim record projection; live responses do 
  assert.equal(result.attendees[0]!.why,"public quote");assert.equal(result.recommendations[0]!.why,"Recommendation from the event");
  const live=buildVenue({...input,now:new Date("2026-12-01T10:00:00Z")});assert.equal("checkedIn" in live.attendees[0]!,false);
 });
+
+test("SQL record counts and per-round seats survive a partial display context",async()=>{
+ const source=(await venueRecordService().venue("actor:me",VENUE_RECORD_EVENT_ID))!;
+ const person=source.attendees[0]!;
+ const publicPerson={...person,checkedIn:true,tables:[{round:1,table:"A"},{round:2,table:"C"}],shared:true,recommended:true,addedHere:true};
+ const data={...source,attendees:[person],recordRoster:{people:[],context:[publicPerson],total:231,attendeeTotal:231,offset:0,nextCursor:"10",counts:{met:17,known:29,wanted:3,wantedTotal:7},tableCounts:[{round:1,table:"B",count:12}]}};
+ const vm=venueRecordVM(data,null,"ja");assert.equal(vm.total,source.attendeeTotal);
+ assert.deepEqual(vm.counts,{met:17,known:29,wanted:3,wantedTotal:7});assert.deepEqual(vm.people[0]?.tables,publicPerson.tables);
+ assert.equal(vm.people[0]?.checkedIn,true);assert.equal(vm.people[0]?.addedHere,false,"a reopened persisted contact uses the known status; added feedback is session-local");
+});

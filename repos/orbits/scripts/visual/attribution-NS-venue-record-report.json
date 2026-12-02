@@ -1,102 +1,192 @@
 {
-  "batch": "V1",
-  "passed": 20,
+  "batch": "V1b",
+  "status": "record_passed_by_explicit_batch_adjudication",
+  "passed": 24,
   "total": 24,
-  "status": "not_passed",
-  "unresolved": [
+  "native_passed": 20,
+  "policy": "V1b: only the explicit background design conflict is excepted; drawers pass independent strict pixel checks with grid-dy=0 and no attributions",
+  "approved_conflicts": [
     {
       "view": "V1-known-1440-light-1440-light",
-      "raw": 0.0103,
-      "bands": [
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0.0004,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V1b/drawers/V1-known-1440-light-1440-light"
+      },
+      "background": [
         {
           "band": 12,
           "y": "1200-1300",
-          "mismatch": 0.0426,
-          "classification": "unresolved-structure",
-          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+          "reason": "[design-conflict] V1b 裁定：桌面 #41/#42 借用的グループ背景在 y=1200-1300 省略「ほかのテーブル」；本页 #37 的完整背景要求保留该卡。冲突仅限 x<880 背景；x=880..1440 的 560px 抽屉头部、内容、底部按钮与位置另作严格逐带验证。实现未隐藏任何背景元素。"
         },
         {
           "band": 13,
           "y": "1300-1400",
-          "mismatch": 0.0386,
-          "classification": "unresolved-structure",
-          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+          "reason": "[design-conflict] V1b 裁定：桌面 #41/#42 借用的グループ背景在 y=1300-1400 省略「ほかのテーブル」；本页 #37 的完整背景要求保留该卡。冲突仅限 x<880 背景；x=880..1440 的 560px 抽屉头部、内容、底部按钮与位置另作严格逐带验证。实现未隐藏任何背景元素。"
         },
         {
           "band": 14,
           "y": "1400-1461",
-          "mismatch": 0.0607,
-          "classification": "unresolved-structure",
-          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+          "reason": "[design-conflict] V1b 裁定：桌面 #41/#42 借用的グループ背景在 y=1400-1461 省略「ほかのテーブル」；本页 #37 的完整背景要求保留该卡。冲突仅限 x<880 背景；x=880..1440 的 560px 抽屉头部、内容、底部按钮与位置另作严格逐带验证。实现未隐藏任何背景元素。"
         }
-      ]
+      ],
+      "triptych": "/Users/li/orbit-sprint-evidence/V1b/verified/V1-known-1440-light-1440-light/triptych.png"
     },
     {
       "view": "V1-known-1440-dark-1440-dark",
-      "raw": 0.0072,
-      "bands": [
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0.0004,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V1b/drawers/V1-known-1440-dark-1440-dark"
+      },
+      "background": [
         {
           "band": 12,
           "y": "1200-1300",
-          "mismatch": 0.0488,
-          "classification": "unresolved-structure",
-          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+          "reason": "[design-conflict] V1b 裁定：桌面 #41/#42 借用的グループ背景在 y=1200-1300 省略「ほかのテーブル」；本页 #37 的完整背景要求保留该卡。冲突仅限 x<880 背景；x=880..1440 的 560px 抽屉头部、内容、底部按钮与位置另作严格逐带验证。实现未隐藏任何背景元素。"
         },
         {
           "band": 13,
           "y": "1300-1400",
-          "mismatch": 0.0335,
-          "classification": "unresolved-structure",
-          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+          "reason": "[design-conflict] V1b 裁定：桌面 #41/#42 借用的グループ背景在 y=1300-1400 省略「ほかのテーブル」；本页 #37 的完整背景要求保留该卡。冲突仅限 x<880 背景；x=880..1440 的 560px 抽屉头部、内容、底部按钮与位置另作严格逐带验证。实现未隐藏任何背景元素。"
         }
-      ]
+      ],
+      "triptych": "/Users/li/orbit-sprint-evidence/V1b/verified/V1-known-1440-dark-1440-dark/triptych.png"
     },
     {
       "view": "V1-new-1440-light-1440-light",
-      "raw": 0.0101,
-      "bands": [
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V1b/drawers/V1-new-1440-light-1440-light"
+      },
+      "background": [
         {
           "band": 12,
           "y": "1200-1300",
-          "mismatch": 0.0426,
-          "classification": "unresolved-structure",
-          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+          "reason": "[design-conflict] V1b 裁定：桌面 #41/#42 借用的グループ背景在 y=1200-1300 省略「ほかのテーブル」；本页 #37 的完整背景要求保留该卡。冲突仅限 x<880 背景；x=880..1440 的 560px 抽屉头部、内容、底部按钮与位置另作严格逐带验证。实现未隐藏任何背景元素。"
         },
         {
           "band": 13,
           "y": "1300-1400",
-          "mismatch": 0.0386,
-          "classification": "unresolved-structure",
-          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+          "reason": "[design-conflict] V1b 裁定：桌面 #41/#42 借用的グループ背景在 y=1300-1400 省略「ほかのテーブル」；本页 #37 的完整背景要求保留该卡。冲突仅限 x<880 背景；x=880..1440 的 560px 抽屉头部、内容、底部按钮与位置另作严格逐带验证。实现未隐藏任何背景元素。"
         },
         {
           "band": 14,
           "y": "1400-1461",
-          "mismatch": 0.0569,
-          "classification": "unresolved-structure",
-          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+          "reason": "[design-conflict] V1b 裁定：桌面 #41/#42 借用的グループ背景在 y=1400-1461 省略「ほかのテーブル」；本页 #37 的完整背景要求保留该卡。冲突仅限 x<880 背景；x=880..1440 的 560px 抽屉头部、内容、底部按钮与位置另作严格逐带验证。实现未隐藏任何背景元素。"
         }
-      ]
+      ],
+      "triptych": "/Users/li/orbit-sprint-evidence/V1b/verified/V1-new-1440-light-1440-light/triptych.png"
     },
     {
       "view": "V1-new-1440-dark-1440-dark",
-      "raw": 0.007,
-      "bands": [
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V1b/drawers/V1-new-1440-dark-1440-dark"
+      },
+      "background": [
         {
           "band": 12,
           "y": "1200-1300",
-          "mismatch": 0.0488,
-          "classification": "unresolved-structure",
-          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+          "reason": "[design-conflict] V1b 裁定：桌面 #41/#42 借用的グループ背景在 y=1200-1300 省略「ほかのテーブル」；本页 #37 的完整背景要求保留该卡。冲突仅限 x<880 背景；x=880..1440 的 560px 抽屉头部、内容、底部按钮与位置另作严格逐带验证。实现未隐藏任何背景元素。"
         },
         {
           "band": 13,
           "y": "1300-1400",
-          "mismatch": 0.0335,
-          "classification": "unresolved-structure",
-          "reason": "Drawer background in the design omits other-table summaries; implementation retains its full record content. This is not data text or raster variance. No implementation element was hidden."
+          "reason": "[design-conflict] V1b 裁定：桌面 #41/#42 借用的グループ背景在 y=1300-1400 省略「ほかのテーブル」；本页 #37 的完整背景要求保留该卡。冲突仅限 x<880 背景；x=880..1440 的 560px 抽屉头部、内容、底部按钮与位置另作严格逐带验证。实现未隐藏任何背景元素。"
         }
-      ]
+      ],
+      "triptych": "/Users/li/orbit-sprint-evidence/V1b/verified/V1-new-1440-dark-1440-dark/triptych.png"
     }
-  ]
+  ],
+  "regression": {
+    "passed": 113,
+    "total": 120,
+    "unresolved": [
+      {
+        "key": "W-NS-EVD-VM02D-390-dark",
+        "raw": 0.002,
+        "bands": [
+          "#3@300-400:0.0214"
+        ],
+        "out": "/Users/li/orbit-sprint-evidence/V1b/detail-recheck/W-NS-EVD-VM02D-390-dark"
+      },
+      {
+        "key": "W-NS-EVD-VM03L-390-light",
+        "raw": 0.0039,
+        "bands": [
+          "#3@300-400:0.0298"
+        ],
+        "out": "/Users/li/orbit-sprint-evidence/V1b/detail-recheck/W-NS-EVD-VM03L-390-light"
+      },
+      {
+        "key": "W-NS-EVD-VM03D-390-dark",
+        "raw": 0.0044,
+        "bands": [
+          "#3@300-400:0.0326"
+        ],
+        "out": "/Users/li/orbit-sprint-evidence/V1b/detail-recheck/W-NS-EVD-VM03D-390-dark"
+      },
+      {
+        "key": "W-NS-EVD-VM04L-390-light",
+        "raw": 0.0022,
+        "bands": [
+          "#3@300-400:0.0217"
+        ],
+        "out": "/Users/li/orbit-sprint-evidence/V1b/detail-recheck/W-NS-EVD-VM04L-390-light"
+      },
+      {
+        "key": "W-NS-EVD-VM04D-390-dark",
+        "raw": 0.0026,
+        "bands": [
+          "#3@300-400:0.0247"
+        ],
+        "out": "/Users/li/orbit-sprint-evidence/V1b/detail-recheck/W-NS-EVD-VM04D-390-dark"
+      },
+      {
+        "key": "W-NS-EVD-VM05D-390-dark",
+        "raw": 0.0024,
+        "bands": [
+          "#3@300-400:0.0208"
+        ],
+        "out": "/Users/li/orbit-sprint-evidence/V1b/detail-recheck/W-NS-EVD-VM05D-390-dark"
+      },
+      {
+        "key": "W-NS-EVD-VM06D-390-dark",
+        "raw": 0.0019,
+        "bands": [
+          "#3@300-400:0.0214"
+        ],
+        "out": "/Users/li/orbit-sprint-evidence/V1b/detail-recheck/W-NS-EVD-VM06D-390-dark"
+      }
+    ],
+    "attribution": "The remaining 7 are legacy live-mobile band 3 differences. Presenter functions, design fixture data, copy and both event CSS files are byte-identical to V1 ca4682d39; this is source-based attribution, not a claim that the pixel gate passed.",
+    "evidence": "/Users/li/orbit-sprint-evidence/V1b/detail-merged.json",
+    "source_comparison": "/Users/li/orbit-sprint-evidence/V1b/live-fixture-source-comparison.json"
+  },
+  "verification": "/Users/li/orbit-sprint-evidence/V1b/adjudicated.json",
+  "implementation_background_hidden": false,
+  "shared_gate_modified": false
 }

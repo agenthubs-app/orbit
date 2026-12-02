@@ -3,7 +3,9 @@
     "app-origin": "http://localhost:3042",
     "login": "qa@orbit.test",
     "grid": 100,
-    "attribution": "scripts/visual/attribution-NS-venue-record.json"
+    "attribution": "scripts/visual/attribution-NS-venue-record.json",
+    "init-script": "localStorage.setItem(\"orbit.match-fields.confirmed:user_orbit_primary_qa\", \"1\");",
+    "wait-for": "[data-record-ready=\"true\"]:visible"
   },
   "sources": [
     "repos/orbits/app/(app)/app/orbit-ns/events/venue/**",
@@ -18,6 +20,12 @@
       "width": 1440,
       "themes": [
         "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
       ]
     },
     {
@@ -28,6 +36,12 @@
       "width": 390,
       "themes": [
         "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
       ]
     },
     {
@@ -39,7 +53,13 @@
       "themes": [
         "dark"
       ],
-      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ]
     },
     {
       "id": "V1-groups-390-dark",
@@ -49,6 +69,12 @@
       "width": 390,
       "themes": [
         "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
       ]
     },
     {
@@ -61,6 +87,10 @@
         "light"
       ],
       "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
         {
           "click": "[data-record-tab=\"recs\"]:visible"
         }
@@ -76,6 +106,10 @@
         "light"
       ],
       "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
         {
           "click": "[data-record-tab=\"recs\"]:visible"
         }
@@ -93,6 +127,10 @@
       "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
       "steps": [
         {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
           "click": "[data-record-tab=\"recs\"]:visible"
         }
       ]
@@ -107,6 +145,10 @@
         "dark"
       ],
       "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
         {
           "click": "[data-record-tab=\"recs\"]:visible"
         }
@@ -123,6 +165,10 @@
       ],
       "steps": [
         {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
           "click": "[data-record-tab=\"people\"]:visible"
         }
       ]
@@ -137,6 +183,10 @@
         "light"
       ],
       "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
         {
           "click": "[data-record-tab=\"people\"]:visible"
         }
@@ -154,6 +204,10 @@
       "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
       "steps": [
         {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
           "click": "[data-record-tab=\"people\"]:visible"
         }
       ]
@@ -169,6 +223,10 @@
       ],
       "steps": [
         {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
           "click": "[data-record-tab=\"people\"]:visible"
         }
       ]
@@ -181,6 +239,12 @@
       "width": 1440,
       "themes": [
         "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
       ]
     },
     {
@@ -191,6 +255,12 @@
       "width": 390,
       "themes": [
         "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
       ]
     },
     {
@@ -202,7 +272,13 @@
       "themes": [
         "dark"
       ],
-      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ]
     },
     {
       "id": "V1-empty-390-dark",
@@ -212,6 +288,12 @@
       "width": 390,
       "themes": [
         "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
       ]
     },
     {
@@ -225,7 +307,12 @@
       ],
       "steps": [
         {
-          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0"
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
         },
         {
           "eval": "window.scrollTo(0, 0)"
@@ -243,7 +330,12 @@
       ],
       "steps": [
         {
-          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0"
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
         },
         {
           "eval": "window.scrollTo(0, 0)"
@@ -263,7 +355,12 @@
       "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
       "steps": [
         {
-          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0"
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
         },
         {
           "eval": "window.scrollTo(0, 0)"
@@ -281,7 +378,12 @@
       ],
       "steps": [
         {
-          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0"
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
         },
         {
           "eval": "window.scrollTo(0, 0)"
@@ -300,7 +402,12 @@
       ],
       "steps": [
         {
-          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0"
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
         },
         {
           "eval": "window.scrollTo(0, 0)"
@@ -318,7 +425,12 @@
       ],
       "steps": [
         {
-          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0"
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
         },
         {
           "eval": "window.scrollTo(0, 0)"
@@ -338,7 +450,12 @@
       "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
       "steps": [
         {
-          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0"
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
         },
         {
           "eval": "window.scrollTo(0, 0)"
@@ -356,7 +473,12 @@
       ],
       "steps": [
         {
-          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0"
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
         },
         {
           "eval": "window.scrollTo(0, 0)"

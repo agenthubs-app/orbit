@@ -358,7 +358,7 @@ function Loading({ eventId }: { eventId: string }) {
 function Live({ eventId }: { eventId: string }) {
   const { language } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
-  const answer = useNsVenueAnswer(eventId);
+  const answer = useNsVenueAnswer(eventId, lang);
   const data = answer.data;
   const vm = useMemo(() => (data && (data.state === "checked_in" || data.state === "before_check_in") ? nsVenueVM(data, lang) : null), [data, lang]);
   const t = useNsText();
@@ -377,6 +377,9 @@ function Live({ eventId }: { eventId: string }) {
 
 export function NsVenueScreen({ eventId, fixture }: { eventId: string; fixture?: NsVenueVM }) {
   const search = useSearchParams();
+  // fx-event is the visual suite's documented alias for the fixture's e5.
+  // Other event URLs keep reading their own data on the shared review server.
+  if (fixture && eventId !== "fx-event" && fixture.eventId !== eventId) return <Live eventId={eventId} />;
   if (fixture?.record && search?.get("view") === "record") return <NsVenueRecord vm={search.get("empty") === "1" ? fixture.record.empty : fixture.record.full} />;
   return fixture ? <Screen vm={fixture} /> : <Live eventId={eventId} />;
 }
