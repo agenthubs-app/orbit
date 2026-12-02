@@ -35,6 +35,8 @@ export interface RankRequest<T extends RankCandidate> {
   natural: { value: (candidate: T) => string | null; direction: "asc" | "desc" };
   /** Extra keys of a domain's history signals, highest first (computed by code from the user's records). */
   signal?: (candidate: T) => number[];
+  /** Domain evidence, compared only within the same judgment level, before the funnel's rule order. */
+  tieBreak?: (candidate: T) => readonly number[];
   count: number;
   mode?: FunnelMode;
   judge?: (kept: readonly { key: string; candidate: T }[]) => Promise<JudgmentOutcome>;
@@ -135,6 +137,14 @@ export async function rankCandidates<T extends RankCandidate>(request: RankReque
       if (topic.matched) {
         const level = LEVEL[b.level ?? "insufficient"] - LEVEL[a.level ?? "insufficient"];
         if (level) return level;
+        const tie = request.tieBreak ? compareSignals(request.tieBreak(left), request.tieBreak(right)) : 0;
+        if (tie) return tie;
+        if (request.tieBreak) {
+          const rule = b.ruleScore - a.ruleScore;
+          if (rule) return rule;
+          // Domain keys replace the funnel's confidence tie order; level itself stays untouched.
+          return naturalOrder(left, right);
+        }
       }
       const order = a.index - b.index;
       if (order && !request.field) return order;

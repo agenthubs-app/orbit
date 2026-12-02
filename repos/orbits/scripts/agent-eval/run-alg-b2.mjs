@@ -8,7 +8,7 @@ import path from "node:path";
 
 const batchAt = process.argv.indexOf("--batch");
 const batch = batchAt < 0 ? "ALG-B2" : process.argv[batchAt + 1];
-if (!["ALG-B2", "ALG-B3"].includes(batch)) throw Error("UNKNOWN_REPLAY_BATCH");
+if (!["ALG-B2", "ALG-B3", "ALG-B4"].includes(batch)) throw Error("UNKNOWN_REPLAY_BATCH");
 const lock = path.join(os.homedir(), "orbit-sprint-evidence", "algorithm", batch, "replay.lock");
 fs.mkdirSync(path.dirname(lock), { recursive: true });
 const lockFd = fs.openSync(lock, "wx");

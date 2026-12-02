@@ -28,7 +28,7 @@ export const CASES = [
 async function main() {
   const batchAt = process.argv.indexOf("--batch");
   const batch = batchAt < 0 ? "ALG-B2" : process.argv[batchAt + 1];
-  assert(batch === "ALG-B2" || batch === "ALG-B3", "unknown batch");
+  assert(batch === "ALG-B2" || batch === "ALG-B3" || batch === "ALG-B4", "unknown batch");
   const evidence = path.join(os.homedir(), "orbit-sprint-evidence", "algorithm", batch);
   fs.mkdirSync(evidence, { recursive: true });
   const url = new URL(process.env.ORBIT_EVENT_DATABASE_URL!);
@@ -57,9 +57,10 @@ async function main() {
     if (host && !["localhost", "127.0.0.1", "::1", "api.deepseek.com"].includes(host)) throw Error("ALG_B2_NONLOCAL_NETWORK_REFUSED");
     return (connect as any).apply(this, args);
   } as typeof connect;
-  const budget = new ReplayBudget(path.join(evidence, "calls.json"), batch === "ALG-B3" ? 10 : 60, batch === "ALG-B3" ? 0.2 : 1);
+  const limited = batch !== "ALG-B2";
+  const budget = new ReplayBudget(path.join(evidence, "calls.json"), limited ? 10 : 60, limited ? 0.2 : 1);
   const onlyAt = process.argv.indexOf("--case");
-  const allowed = batch === "ALG-B3" ? CASES.filter(item => ["Q2", "F6a", "F7a"].includes(item.id)) : CASES;
+  const allowed = batch === "ALG-B4" ? CASES.filter(item => ["Q2", "F5a", "F5b", "F6a", "F7a"].includes(item.id)) : batch === "ALG-B3" ? CASES.filter(item => ["Q2", "F6a", "F7a"].includes(item.id)) : CASES;
   const selected = onlyAt >= 0 ? allowed.filter((item) => item.id === process.argv[onlyAt + 1]) : allowed;
   assert(selected.length, "unknown case");
   const attemptAt = process.argv.indexOf("--attempt");
@@ -118,13 +119,14 @@ async function main() {
       }) }];
     });
     const people = result.blocks.flatMap(block => block.type === "records" ? block.items.filter(item => item.kind === "contact") : []);
-    const checks = batch === "ALG-B3" ? {
+    const checks = limited ? {
       count: people.length === (scenario.id === "Q2" ? 5 : 3),
       citations: people.every(person => result.sourceRefs.includes(`contact:${person.id}`)) && result.sourceRefs.filter(ref => ref.startsWith("contact:")).length === people.length,
-      requiredPeople: scenario.id !== "Q2" || ["刘佳宁", "中村拓也"].every(name => people.some(person => person.title.includes(name))),
+      requiredPeople: (scenario.id === "Q2" ? ["刘佳宁", "中村拓也"] : batch === "ALG-B4" && ["F5a", "F7a"].includes(scenario.id) ? ["刘佳宁"] : batch === "ALG-B4" && scenario.id === "F5b" ? ["中村拓也"] : []).every(name => people.some(person => person.title.includes(name))),
+      ...(batch === "ALG-B4" && scenario.id === "F6a" ? { manufacturingBeforeEvent: people.length > 0 && people.every(person => { const candidate = candidates.find(c => c.id === person.id); return candidate && candidate.addedAt && Date.parse(candidate.addedAt) < Date.parse("2026-11-25T00:00:00+09:00") && candidate.industry === "制造与供应链"; }) } : {}),
     } : null;
     if (checks && Object.values(checks).some(ok => !ok)) failures.push(id);
-    const artifact = { ...scenario, ...(batch === "ALG-B3" ? { expected: scenario.id === "Q2" ? "E004 前的前五位，含刘佳宁、中村拓也" : "明确条件仍返回三位" } : {}), batch, checks, id, references: refs, clock: deps.now(), model: process.env.ORBIT_DEEPSEEK_MODEL, priceSource: PRICE_SOURCE, peakPerMillion: FLASH_PEAK, ruleTop10, result, events, calls: budget.attempts.filter((call) => call.caseId === id) };
+    const artifact = { ...scenario, ...(limited ? { expected: scenario.id === "Q2" ? "E004 前的前五位，含刘佳宁、中村拓也" : `${scenario.expected}；明确条件仍返回三位` } : {}), batch, checks, id, references: refs, clock: deps.now(), model: process.env.ORBIT_DEEPSEEK_MODEL, priceSource: PRICE_SOURCE, peakPerMillion: FLASH_PEAK, ruleTop10, result, events, calls: budget.attempts.filter((call) => call.caseId === id) };
     fs.writeFileSync(outFile, JSON.stringify(artifact, null, 2));
     console.log(JSON.stringify({ id, text: result.text, status: result.status, ruleTop10, calls: artifact.calls.length, upperBoundUsd: budget.chargedUpperBound() }));
     delete holder.__orbitAgentEval;

@@ -58,6 +58,7 @@ import { groupEventsByFee } from "../../functions/group";
 import { linkFollowUp, linkInteraction, type ExistingTodo } from "../../functions/link-back";
 import { rankCandidates, type RankCandidate, type RankResult } from "../../functions/rank";
 import { broadContactQuery, contactCountSaidIn } from "../../functions/contact-result-count";
+import { contactTieKeys } from "../../functions/contact-ties";
 import type { AgentRecordAccess, GraphNode, NodeScope } from "../deps";
 import type { AgentGraphState, GraphPart, OptionSetState } from "../state";
 import { clueWords, setIdOf } from "./clarify";
@@ -135,6 +136,9 @@ export function rankDomainOf(part: GraphPart, message: string): RankDomain | nul
   // Do not let an extra memo/attendance read turn addedAt into a memo date or replace a missing-boundary question.
   const membership = contactMembershipScope(asked);
   const namedContact = part.refs.some((ref) => ref.entity === "contact" && (ref.recordId || (ref.quote && !GENERIC_CONTACT_CLUE.test(message.slice(ref.quote[0], ref.quote[1])))));
+  // The requested deliverable is people, even when the model adds a memo read and omits fn.rank.
+  const findingHelp = WHO_WORDS.test(asked) && /(?:能|可以|帮|幫).*(?:介绍|介紹|找到)|紹介.*(?:でき|誰)|(?:探す|見つける).*手伝|(?:who|whom)\b.*(?:can|could).*\b(?:introduce|help\b.*find)/iu.test(asked);
+  if (part.route === "read" && !namedContact && findingHelp && (part.plan.deliverable === "list" || part.plan.deliverable === "ranked_list") && part.capabilities.includes("contact.read") && !part.capabilities.some(cap => cap === "fn.group" || cap === "fn.compare")) return "contact";
   const setQualification = (CONTACT_SET_WORDS.test(asked) || /认识的人|認識的人|知り合い|people I know/iu.test(asked)) && /有没有|有沒有|是否有|are there|anyone|いる|います/iu.test(asked);
   if (part.route === "read" && part.capabilities.includes("contact.read") && !namedContact && (membership.before || membership.recent || membership.eventChannel || setQualification) && (part.plan.deliverable === "list" || part.plan.deliverable === "ranked_list")) return "contact";
   if (part.route === "read" && asksWhoToFollowUp(asked) && !part.refs.some((ref) => ref.entity === "contact" && (ref.recordId || (ref.quote && !GENERIC_CONTACT_CLUE.test(message.slice(ref.quote[0], ref.quote[1])))))) return "contact";
@@ -355,6 +359,8 @@ const str = (value: unknown) => (typeof value === "string" && value.trim() ? val
 
 interface ContactCandidate extends RankCandidate {
   rankingFacts: { kind: string; text: string }[];
+  interactionCount: number;
+  rankingLastInteraction: string | null;
   addedAt: string | null;
   metKind: string;
   metEventId: string | null;
@@ -486,6 +492,8 @@ async function contactCandidates(records: AgentRecordAccess, actorId: string, wi
       metKind: str(payload.metKind) ?? contactMetKind({ sourceType: str((payload.source as { type?: unknown } | undefined)?.type) ?? "", metEventId: str(payload.metEventId), meetingNote: meetingNoteValue(str(payload.notes) ?? "") }),
       metEventId: str(payload.metEventId) ?? str((payload.source as { id?: unknown } | undefined)?.id),
       rankingFacts: Array.isArray(payload.rankingFacts) ? payload.rankingFacts.filter((fact): fact is { kind: string; text: string } => Boolean(fact && typeof fact.kind === "string" && typeof fact.text === "string")) : [],
+      interactionCount: Math.max(0, Number((payload.rankingHistory as { interactionCount?: number } | undefined)?.interactionCount) || 0),
+      rankingLastInteraction: str((payload.rankingHistory as { lastInteraction?: string } | undefined)?.lastInteraction),
       city: str(region?.city),
       company: str(payload.organization) ?? str(payload.company),
       id: row.id,
@@ -1302,6 +1310,7 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
       requestId: input.requestId,
     }) : undefined,
     natural: { direction: natural.direction, value: valueOf(natural.field) },
+    ...(domain === "contact" && topic && !topicAsFilter ? { tieBreak: (candidate: Candidate) => { const contact = candidate as ContactCandidate; return contactTieKeys(topic, { ...contact, lastInteraction: contact.rankingLastInteraction }); } } : {}),
     ...(signal ? { signal } : {}),
     ...(timeOf ? { timeOf } : {}),
     time,

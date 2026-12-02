@@ -19,16 +19,30 @@ export function memoryRankingPayload(contact: MemoryRecord, rows: readonly Memor
   const facts: RankingFact[] = [];
   const add = (kind: RankingFact["kind"], value: unknown) => facts.push(...strs(value).map((text) => ({ kind, text })));
   const profile = object(contact.payload.publicProfile);
+  let interactionCount = 0;
+  let lastInteraction: string | null = null;
+  const remember = (value: unknown) => {
+    if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) return;
+    const at = new Date(value).toISOString();
+    if (!lastInteraction || at > lastInteraction) lastInteraction = at;
+  };
   add("offering", profile.offering); add("seeking", profile.seeking);
   for (const row of rows) {
     if (row.deleted || row.userId !== contact.userId || row.workspaceId !== contact.workspaceId || denied.includes(row.id)) continue;
     const p = row.payload;
     if (row.collection === "connections" && p.contactId === contact.id) add("relationship", p.summary);
-    if (row.collection === "contact_detail_states" && p.contactId === contact.id) add("interaction", object(p.lastInteraction).summary);
+    if (row.collection === "contact_detail_states" && p.contactId === contact.id) {
+      add("interaction", object(p.lastInteraction).summary);
+      remember(object(p.lastInteraction).occurredAt);
+    }
     const note = object(p.note);
-    if (row.collection === "notes" && strs(object(note.interaction).actualContactIds).includes(contact.id)) add("interaction", interactionSummary(note));
+    if (row.collection === "notes" && strs(object(note.interaction).actualContactIds).includes(contact.id)) {
+      interactionCount += 1;
+      remember(object(note.interaction).occurredOn);
+      add("interaction", interactionSummary(note));
+    }
   }
-  return { ...Object.fromEntries(CONTACT_RANK_FIELDS.filter((key) => key in contact.payload).map((key) => [key, contact.payload[key]])), rankingFacts: facts };
+  return { ...Object.fromEntries(CONTACT_RANK_FIELDS.filter((key) => key in contact.payload).map((key) => [key, contact.payload[key]])), rankingFacts: facts, rankingHistory: { interactionCount, lastInteraction } };
 }
 
 export function postgresContactRankingPage(client: LiveRecordSqlClient): NonNullable<RecordSource["contactRankingPage"]> {
@@ -44,8 +58,18 @@ export function postgresContactRankingPage(client: LiveRecordSqlClient): NonNull
 )
 select c.record_id, c.user_id, c.updated_at, c.sort_key,
   jsonb_build_object(${fields}, 'createdAt', coalesce(c.payload->>'createdAt', c.created_at::text),
-    'rankingFacts', coalesce(f.facts, '[]'::jsonb)) as payload
+    'rankingFacts', coalesce(f.facts, '[]'::jsonb),
+    'rankingHistory', jsonb_build_object('interactionCount', h.interaction_count, 'lastInteraction', h.last_interaction)) as payload
 from contacts c
+left join lateral (
+  select count(*) filter (where r.collection_name = 'notes')::int as interaction_count,
+    max(case when r.collection_name = 'notes' then r.payload#>>'{note,interaction,occurredOn}'
+             else r.payload#>>'{lastInteraction,occurredAt}' end) as last_interaction
+  from orbit_records r
+  where r.workspace_id = c.workspace_id and r.user_id = c.user_id and r.lifecycle_state <> 'deleted' and r.deleted_at is null and r.record_id <> all($3::text[])
+    and ((r.collection_name = 'notes' and coalesce(r.payload#>'{note,interaction,actualContactIds}', '[]'::jsonb) ? c.record_id)
+      or (r.collection_name = 'contact_detail_states' and r.payload->>'contactId' = c.record_id))
+) h on true
 left join lateral (
   select jsonb_agg(distinct jsonb_build_object('kind', kind, 'text', text)) filter (where text is not null and text <> '') as facts
   from (
