@@ -9,7 +9,7 @@
  *     and ONE card is frozen per turn, never when the turn ends in a question;
  *   - citations: a ref no function returned this turn gets no card and is not cited;
  *   - numbers: an answer count that no function reported is sent back (once) before the reply is accepted;
- *   - caps: at most 6 model calls and 10 function calls per turn, at most 30 functions in the registry.
+ *   - caps: at most 8 model calls (6 until r01; PLAN.md Amendment 3) and 10 function calls per turn, at most 30 functions.
  */
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -49,8 +49,8 @@ function snapshot(world: ReturnType<typeof smallWorld>): string {
   return JSON.stringify(world.records);
 }
 
-test("caps: ≤ 6 model calls, ≤ 10 function calls, ≤ 30 s per turn; ≤ 30 functions", () => {
-  assert.ok(TOOL_LOOP_LIMITS.modelCalls <= 6, `modelCalls ${TOOL_LOOP_LIMITS.modelCalls}`);
+test("caps: ≤ 8 model calls, ≤ 10 function calls, ≤ 30 s per turn; ≤ 30 functions", () => {
+  assert.ok(TOOL_LOOP_LIMITS.modelCalls <= 8, `modelCalls ${TOOL_LOOP_LIMITS.modelCalls}`);
   assert.ok(TOOL_LOOP_LIMITS.toolCalls <= 10, `toolCalls ${TOOL_LOOP_LIMITS.toolCalls}`);
   assert.ok(TOOL_LOOP_LIMITS.turnMs <= 30_000, `turnMs ${TOOL_LOOP_LIMITS.turnMs}`);
   assert.ok(ALL_TOOLS.length <= 30, `${ALL_TOOLS.length} functions`);
@@ -158,6 +158,6 @@ test("writes: proposals become ONE card per turn, nothing is written; no card wh
   const endless = scripted([[{ args: {}, name: Object.keys(HANDLERS)[0] }]]);
   const kit3 = kitOf(endless.fetchImplementation);
   const result = await runToolsTurn(kit3.deps, kit3.input("一直查"));
-  assert.ok(endless.calls() <= 6, `${endless.calls()} model calls in one turn`);
+  assert.ok(endless.calls() <= 8, `${endless.calls()} model calls in one turn`);
   assert.ok(result.toolCalls <= 10, `${result.toolCalls} function calls in one turn`);
 });

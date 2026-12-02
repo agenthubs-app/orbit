@@ -74,7 +74,7 @@ function classify(checks: { check: string; status: string; detail: string; args?
   const dropped = events.filter((event) => event.type === "tools.citation_dropped");
   if (dropped.length) add("citation-dropped", `dropped ${dropped.flatMap((event) => (event.dropped as string[]) ?? []).join(", ")}`);
   const finished = events.filter((event) => event.type === "tools.turn_finished");
-  if (finished.some((event) => Number(event.modelCalls) >= 6)) add("over-budget", "a turn used all 6 model calls");
+  if (finished.some((event) => Number(event.modelCalls) >= 6)) add("over-budget", "a turn used 6 or more model calls (the r0–r01 cap; 8 from r02)");
   if (FAILED_ANSWER.test(answer)) add("timeout", "the answer is the could-not-finish text");
   if (PROCESS_TALK.test(answer)) add("process-talk", `answer: "${answer.match(PROCESS_TALK)?.[0]}"`);
   return out;

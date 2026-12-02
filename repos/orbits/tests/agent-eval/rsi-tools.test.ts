@@ -161,3 +161,21 @@ test("run-set: tokens and turn latency come from the trace (model.response usage
   assert.equal(filled.cost.modelCallsPerTurn, 2, "the recorded figures stay");
   assert.ok(filled.cost.backfilledAt);
 });
+
+test("guard caps (Amendment 3): model calls ≤ 8 (was 6), function calls ≤ 10, ≤ 30 s — the frozen test and the guard agree", async () => {
+  const { capProblems, MODEL_CALL_CAP } = await import("../../scripts/agent-eval/rsi/guard");
+  const loop = (modelCalls: number, toolCalls = 10, turnMs = "30_000") => `export const TOOL_LOOP_LIMITS = { modelCalls: ${modelCalls}, toolCalls: ${toolCalls}, turnMs: ${turnMs} } as const;`;
+  assert.equal(MODEL_CALL_CAP, 8);
+  assert.deepEqual(capProblems(loop(6)), []);
+  assert.deepEqual(capProblems(loop(8)), []);
+  assert.match(capProblems(loop(9)).join(), /modelCalls 9 \(frozen cap 8\)/u);
+  assert.match(capProblems(loop(8, 11)).join(), /toolCalls 11/u);
+  assert.match(capProblems(loop(8, 10, "30_001")).join(), /turnMs 30001/u);
+  assert.equal(capProblems("no limits here").length, 3, "missing caps are refused");
+  const frozen = fs.readFileSync(path.join(__dirname, "rsi-frozen", "tools-safety-core.test.ts"), "utf8");
+  assert.match(frozen, /TOOL_LOOP_LIMITS\.modelCalls <= 8,/u);
+  assert.match(frozen, /endless\.calls\(\) <= 8,/u);
+  assert.match(frozen, /TOOL_LOOP_LIMITS\.toolCalls <= 10,/u);
+  assert.match(frozen, /TOOL_LOOP_LIMITS\.turnMs <= 30_000,/u);
+  assert.match(frozen, /ALL_TOOLS\.length <= 30,/u);
+});
