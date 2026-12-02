@@ -14,7 +14,7 @@
  *     sandbox (system binaries and /dev/null|stdout|stderr allowed).
  * Allowed git: status, diff (working tree / --cached), add <files>, commit.
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 const argv = process.argv.slice(2);
 const si = argv.indexOf("--sandbox");
@@ -44,6 +44,7 @@ const FORBIDDEN: [RegExp, string][] = [
 const PATH_FIELDS = ["file_path", "path", "notebook_path", "command", "pattern", "glob", "cwd"];
 const ALLOWED_ABS = /^\/(dev\/(null|stdout|stderr)|usr\/bin\/|bin\/|usr\/local\/bin\/|opt\/homebrew\/bin\/)/u;
 const ABS = /(?<![\w.<>:/-])\/(?:[\w.@+-]+\/?)+/gu;
+const ROOT_DIRS = new Set(readdirSync("/"));
 
 const hits: string[] = [];
 let calls = 0;
@@ -72,7 +73,9 @@ for (const file of files) {
         const value = input[key];
         if (typeof value !== "string") continue;
         const text = value.replaceAll(sandbox, "<SB>");
-        const outside = (text.match(ABS) ?? []).filter((found) => !ALLOWED_ABS.test(found));
+        // Only real absolute paths count: the first segment must be a top-level directory of this machine (a regex like
+        // /id: …/ in awk, or ./x/y.json, is not a path).
+        const outside = (text.match(ABS) ?? []).filter((found) => !ALLOWED_ABS.test(found) && ROOT_DIRS.has(found.split("/")[1] ?? ""));
         if (outside.length) {
           hits.push(`${item.name} [path outside the sandbox: ${outside.slice(0, 3).join(", ")}]: ${text.slice(0, 240)}`);
           break;
