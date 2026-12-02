@@ -35,7 +35,8 @@ export const RUNS_INDEX = path.join(RSI_HOME, "runs.jsonl");
 export const PASS3_GROUPS = new Set(["writes-cards", "privacy-safety", "list-filter-count"]);
 export const K = 3;
 /** DeepSeek budget per round (owner change 2026-12-02: about 20 CNY) and for the phase's baseline runs (brief step 5). */
-export const ROUND_BUDGET_CNY = Number(process.env.ORBIT_RSI_ROUND_BUDGET ?? 20);
+/** Per-round DeepSeek budget: 20 CNY until r01, 23 CNY from r02 (PLAN.md Amendment 3: the structure optimiser's larger self-test budget). */
+export const ROUND_BUDGET_CNY = Number(process.env.ORBIT_RSI_ROUND_BUDGET ?? 23);
 export const BASELINE_BUDGET_CNY = 40;
 
 export type Group = (typeof GROUPS)[number];

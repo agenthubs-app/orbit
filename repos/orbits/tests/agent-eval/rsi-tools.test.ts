@@ -84,7 +84,8 @@ test("meter: held-out queries stop at the budget and at 2 per round; baseline ru
   assert.throws(() => meter.takeHeldoutQuery({ baseline: false, label: "e", round: "r3", version: "t05" }), /budget spent/u);
   assert.equal(meter.readCounter().count, 3);
   assert.equal(meter.readCounter().baseline.length, 1);
-  meter.recordCost({ cny: 19.5, label: "x", round: "r9", runId: "x", set: "dev" });
+  assert.equal(meter.roundBudget("r9"), 23, "Amendment 3: 23 CNY per round from r02");
+  meter.recordCost({ cny: 22.5, label: "x", round: "r9", runId: "x", set: "dev" });
   assert.doesNotThrow(() => meter.assertBudget("r9"));
   meter.recordCost({ cny: 1, label: "y", round: "r9", runId: "y", set: "dev" });
   assert.throws(() => meter.assertBudget("r9"), /budget/u);

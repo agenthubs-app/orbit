@@ -5,7 +5,8 @@
  * evaluation (run-set.ts --set heldout without --baseline) takes one query; at the budget the script refuses. Baseline
  * and noise runs of the phase's starting version are listed under `baseline` and take none (brief step 5).
  * Meter: RSI_HOME/costs.jsonl, one line per eval run {at, round, label, runId, set, cny}. A round may spend
- * ROUND_BUDGET_CNY; the baseline round "baseline-<phase>" may spend BASELINE_BUDGET_CNY.
+ * ROUND_BUDGET_CNY (23 CNY from r02, PLAN.md Amendment 3; 20 before); the baseline round "baseline-<phase>" may spend
+ * BASELINE_BUDGET_CNY.
  *
  *   tsx scripts/agent-eval/rsi/meter.ts status [--round <id>]
  */
