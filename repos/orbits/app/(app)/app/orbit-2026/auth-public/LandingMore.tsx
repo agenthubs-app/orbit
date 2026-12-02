@@ -125,7 +125,7 @@ export function LandingMore({ events }: { events: readonly LandingEvent[] | null
       <div className={s.panel} aria-label={sample}>
         <span className={s.sampleLabel}>{sample}</span>
         <div className={s.card}>
-          <div className={s.row}><MacTile emoji="✨" tone="lav" size="sm" /><h3>{t({ ja: "今日の一手", zh: "今日一步", en: "Today's move" })}</h3></div>
+          <div className={s.row}><MacTile emoji="✨" tone="lav" size="sm" /><h3>{t({ ja: "次の一手", zh: "下一步", en: "Next step" })}</h3></div>
           <div className={s.todo}><span className={s.when}>{t({ ja: "今日", zh: "今天", en: "Today" })}</span><div><b>{t({ ja: "山口さんへ、昨日のお礼と資料のご案内", zh: "给山口发昨天的致谢和资料说明", en: "Thank Yamaguchi for yesterday and share the materials" })}</b><small><span className={s.chip}>{t({ ja: "下書きあり", zh: "已有草稿", en: "Draft ready" })}</span></small></div></div>
           <div className={s.todo}><span className={s.when}>{t({ ja: "3日後", zh: "3 天后", en: "In 3 days" })}</span><div><b>{t({ ja: "森田さんに、見積もりの件で連絡する", zh: "就报价的事联系森田", en: "Contact Morita about the quote" })}</b><small className={s.lbl}>{t({ ja: "メモ　代理店契約の条件を知りたいとのこと", zh: "记录　对方想了解代理合同的条件", en: "Note　Wants the reseller terms" })}</small></div></div>
           <div className={s.todo}><span className={s.when}>{t({ ja: "来週", zh: "下周", en: "Next week" })}</span><div><b>{t({ ja: "林さんと、面談の日程を決める", zh: "和林约面谈时间", en: "Set a meeting date with Hayashi" })}</b><small className={s.lbl}>{t({ ja: "メモ　1月に工場を見に行く話が出た", zh: "记录　聊到 1 月去看工厂", en: "Note　Talked about a factory visit in January" })}</small></div></div>

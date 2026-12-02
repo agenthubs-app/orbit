@@ -146,9 +146,9 @@ function homeEvents(discover: EventDiscoverResponse, upcoming: MyEventsResponse,
 const TAG_PROMISE: NsText = { ja: "約束", zh: "约定", en: "Promise" };
 const TAG_PLAN: NsText = { ja: "プラン", zh: "计划", en: "Plan" };
 const DUE_TODAY: NsText = { ja: "今日", zh: "今天", en: "Today" };
-const NEXT_MOVE: NsText = { ja: "今日の一手", zh: "今日下一步", en: "Next move" };
+const NEXT_MOVE: NsText = { ja: "次の一手", zh: "下一步", en: "Next step" };
 
-// ——— 今日やること：跟进（过期在前）→ 今日の一手。「決めること」属 Task 页，不进首页。———
+// ——— 今日やること：跟进（过期在前）→ 次の一手。「決めること」属 Task 页，不进首页。———
 function homeTodo(data: TodoPageContract, now: Date): { total: number; rows: NsHomeTodo[] } {
   const todo = "/app/tasks?tab=todo";
   const lead = (id: string | undefined, name: string | undefined, icon: string): NsHomeTodo["lead"] => (name ? { initial: initials(name), tone: toneOf(id ?? name), ...(id ? { seed: id } : {}) } : { icon });

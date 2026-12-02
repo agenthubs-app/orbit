@@ -1,5 +1,5 @@
 // Task 一级页（新风格 · To-do）的设计稿示例数据。只在本机门禁 / 预览（ORBIT_REDESIGN_MOCK=ns-tasks）用。
-// 设计稿：task-new-style-proposal.html（电脑 TASKS / FRESH / 今日の一手 / 判断待ち）、task-mobile.html（手机同一份 TASKS，要点标签颜色不同）。
+// 设计稿：task-new-style-proposal.html（电脑 TASKS / FRESH / 次の一手 / 判断待ち）、task-mobile.html（手机同一份 TASKS，要点标签颜色不同）。
 // 界面文字写成 { ja, zh, en }（ja = 设计稿原文，zh / en = kit/i18n/task-new-style-proposal.json）；数据（任务名、人名、备忘…）是 string。
 import type { NsMsg } from "../../../app/(app)/app/orbit-ns/ns-text";
 import type { NsAvatarTone, NsTagKind } from "../../../app/(app)/app/orbit-ns/home/home-vm";

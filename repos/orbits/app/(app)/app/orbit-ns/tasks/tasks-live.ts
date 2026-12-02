@@ -3,8 +3,8 @@
 // Task 新风格页 ← 现有接口（WEB-1TO1-PLAN §10 P4「接现有数据」）。只读现有接口，不另起数据：
 //   名单 = /api/tasks/page（旧「タスク一覧」同一接口：種類 scope、検索 query、游标翻页，顺序 = 期限超過 → 今日 → 以后 → 无期限）
 //   页头 = /api/tasks/page 的 dueWindow（今日まで / 昨日まで 两个只读计数）+ status=completed（completedAt 落在本周的条数）
-//   今日の一手 / あなたの判断待ち = /api/todo/page（旧 To-do 同一接口；todoPageView 整理动作与去处；与ホーム共用缓存）
-//   今日の一手 没有 AI 推荐时的退回项 = /api/profile（完成度）· /api/events/mine?range=upcoming · /api/contacts/summary（人数）
+//   次の一手 / あなたの判断待ち = /api/todo/page（旧 To-do 同一接口；todoPageView 整理动作与去处；与ホーム共用缓存）
+//   次の一手 没有 AI 推荐时的退回项 = /api/profile（完成度）· /api/events/mine?range=upcoming · /api/contacts/summary（人数）
 // 写：完了 / 元に戻す = tasks-client setCompleted（旧タスク一覧同一写法）；追加 = tasks-client create；判断 = todo-decision-client。
 // 设计稿上有、现有接口没有的（要点标签 + 备忘、草稿正文、新しい順、要点 / 関連 筛选、追加时选関連）不显示，见 §10 P4「缺」。
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -127,7 +127,7 @@ function decisions(page: TodoPageContract): NsTasksVM["decisions"] {
   return { count, items, more: count > 3 };
 }
 
-// ——— 今日の一手：AI 的一手（todo/page nextMoves）；没有时退回人人都有的下一步 ———
+// ——— 次の一手：AI 的一手（todo/page nextMoves）；没有时退回人人都有的下一步 ———
 const profileSchema = z.object({
   completeness: z.object({
     card: z.object({ score: z.number(), items: z.array(z.object({ key: z.string(), done: z.boolean() }).passthrough()) }).passthrough().optional().catch(undefined),
@@ -335,7 +335,7 @@ export type { NsMsg };
 
 /**
  * Task 二级页（NSW4-E：カレンダー / メモ / プラン / タスクの詳細）共用的页头与右栏：页头三个数 + To-do 数（readHead）、
- * 今日の一手（AI / 退回项）、あなたの判断待ち —— 与 To-do 一级页同一批接口、同一份整理，不读 To-do 名单。
+ * 次の一手（AI / 退回项）、あなたの判断待ち —— 与 To-do 一级页同一批接口、同一份整理，不读 To-do 名单。
  */
 export interface NsTaskChrome {
   /** null = 还在读。 */

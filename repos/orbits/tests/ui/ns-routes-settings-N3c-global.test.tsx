@@ -69,7 +69,7 @@ test("home edit uses the real layout hook: remove/undo, keyboard reorder, all-ke
     import React from "react";import {createRoot} from "react-dom/client";
     import {NsHomeWorkspace} from "./app/(app)/app/orbit-ns/global/NsMeMenuHomeEditor";
     import {homeLayoutSchema,DEFAULT_HOME_LAYOUT} from "./shared/api-schema/home-layout";
-    let layout=homeLayoutSchema.parse(DEFAULT_HOME_LAYOUT);window.requests=[];window.conflict=false;window.failRead=true;window.readFailed=false;
+    let layout=homeLayoutSchema.parse({...DEFAULT_HOME_LAYOUT,schemaVersion:2,web:[...['pastEvents','today','growNetwork','intro','askOrbit'].map(key=>({key,size:'m',hidden:false})),...['pending','week','memo','nextAction'].map(key=>({key,size:'m',hidden:true}))]});window.requests=[];window.conflict=false;window.failRead=true;window.readFailed=false;
     window.fetch=async (url,init={})=>{
       if(init.method!=='PUT'&&window.failRead){window.readFailed=true;return {ok:false,status:503,json:async()=>({success:false})};}
       if(init.method==='PUT'){
@@ -83,7 +83,7 @@ test("home edit uses the real layout hook: remove/undo, keyboard reorder, all-ke
     const main=<><div className="top"><h2>Home</h2><span className="btn3">Edit</span></div><div className="card kpis" data-ns-card="home-kpis">Fixed KPI</div><div className="grid"><div className="col">{card('home-events','Events')}{card('home-todo','Today')}{card('home-add','Grow')}</div><div className="col">{card('home-me','Intro')}{card('home-iorbit','Ask')}</div></div></>;
     createRoot(document.getElementById('root')).render(<NsHomeWorkspace main={main} mobile={<>{["today","pastEvents","askOrbit","intro","growNetwork"].map(key=><div data-ns-home-key={key} key={key}>{key}</div>)}</>}/>);
   `, {
-    "next/navigation$": `export const useSearchParams=()=>new URLSearchParams();export const useRouter=()=>({replace:()=>{}});`,
+    "next/navigation$": `export const useSearchParams=()=>new URLSearchParams();export const useRouter=()=>({replace:()=>{},push:()=>{}});export const usePathname=()=>"/app/home";`,
     "NsShell$": `export const NsShell=({main,mobile})=><div className="ns-root"><div className="m3 ns-d">{main}</div><div data-test-mobile>{mobile}</div></div>;`,
     "ns-pages-context$": `export const useNsPages=()=>[];`,
     "ns-ui$": `export const I=({n})=><svg data-icon={n}/>;export const useNsText=()=>x=>typeof x==="string"?x:x.ja;`,
@@ -100,6 +100,15 @@ test("home edit uses the real layout hook: remove/undo, keyboard reorder, all-ke
   await page.evaluate(()=>(window as any).failRead=false);
   await page.locator('.ns-d [role="alert"] .btn3.p').click();
   await page.locator('.ns-d [data-ns-home-widget="intro"]').waitFor();
+  await page.locator('.top .btn3:not(.p)').click();
+  for (const title of ['判断待ち', '今週の予定', '最近のメモ', '次の一手']) {
+    const entry = page.locator('[role="dialog"] .gl-w').filter({ hasText: title });
+    assert.equal(await entry.locator('[aria-disabled="true"]').count(), 0, `${title} can be added`);
+    await entry.locator('.btn3').click();
+    await entry.locator('.gl-done').waitFor();
+  }
+  await page.getByRole('button', { name: 'close', exact: true }).click();
+  assert.equal(await page.locator('.ns-d [data-ns-widget]').count(), 4);
   await page.locator('.ns-d [data-ns-home-widget="intro"] .ib3').click();
   assert.equal(await page.locator('.ns-d [data-ns-home-widget="intro"]').count(),0);
   await page.evaluate(()=>(window as any).undo());
@@ -113,6 +122,7 @@ test("home edit uses the real layout hook: remove/undo, keyboard reorder, all-ke
   await page.waitForFunction(()=>(window as any).requests.length===1);
   const saved=await page.evaluate(()=>(window as any).requests[0]);
   assert.equal(saved.expectedRevision,0);assert.equal(saved.schemaVersion,2);
+  assert.deepEqual(saved.web.filter((slot:any)=>!slot.hidden).slice(-4).map((slot:any)=>slot.key),["pending","week","memo","nextAction"]);
   assert.equal(saved.web.length,15);assert.ok(saved.web.every((slot:any)=>typeof slot.hidden==='boolean'));
   assert.equal(saved.web.find((slot:any)=>slot.key==='intro').hidden,true);
   assert.equal(await page.locator('[data-ns-card="home-me"]').count(),0,"normal Home reads saved visibility");
@@ -121,7 +131,7 @@ test("home edit uses the real layout hook: remove/undo, keyboard reorder, all-ke
   await page.locator('.top [role="button"]').click();
   await page.evaluate(()=>(window as any).conflict=true);
   await page.locator('.top .p').click();
-  await page.locator('.ns-d [role="alert"]').waitFor();
+  await page.locator('.ns-d .prog[role="alert"]').waitFor();
   assert.ok(await page.locator('.ns-d [data-ns-home-widget]').count()>0,"conflict keeps the editor open");
   await page.locator('.top .p').click();
   const last=await page.evaluate(()=>(window as any).requests.at(-1));assert.equal(last.expectedRevision,8);

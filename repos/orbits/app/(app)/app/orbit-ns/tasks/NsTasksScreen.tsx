@@ -62,7 +62,7 @@ const TX = {
   ofN: { ja: " / {n} 件", zh: " / {n} 项", en: " of {n}" },
   show: { ja: "表示", zh: "每页", en: "Show" },
   nItems: { ja: "{n} 件", zh: "{n} 项", en: "{n}" },
-  nextMove: { ja: "今日の一手", zh: "今日一步", en: "Today's move" },
+  nextMove: { ja: "次の一手", zh: "下一步", en: "Next step" },
   openDraft: { ja: "下書きを開く", zh: "打开草稿", en: "Open draft" },
   later: { ja: "あとで", zh: "稍后", en: "Later" },
   decisions: { ja: "あなたの判断待ち", zh: "等你决定", en: "Needs your decision" },

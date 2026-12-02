@@ -1,6 +1,6 @@
 "use client";
 
-// Task 二级页（NSW4-E · task-detail 稿）共用的外框：电脑 页头 HDR + 页签 TABS（四个页签共用，切页签时不跳）、右栏 今日の一手 NEXT / あなたの判断待ち DEC；
+// Task 二级页（NSW4-E · task-detail 稿）共用的外框：电脑 页头 HDR + 页签 TABS（四个页签共用，切页签时不跳）、右栏 次の一手 NEXT / あなたの判断待ち DEC；
 // 手机 二级页顶部（‹ Task + 页名）。DOM 照抄 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html 的
 // HDR / TABS / NEXT / DEC 与 ja-web-mobile_2026-11-30/task-detail-mobile.html 的 PAGE（非 To-do 页签）。样式全部来自 orbit-ns/kit。
 import "../kit/ns-ext-task.css";
@@ -53,7 +53,7 @@ export const TF = {
   todo: { ja: "To-do", zh: "待办", en: "To-do" },
   plan: { ja: "プラン", zh: "计划", en: "Plan" },
   memo: { ja: "メモ", zh: "笔记", en: "Notes" },
-  nextMove: { ja: "今日の一手", zh: "今日一步", en: "Today's move" },
+  nextMove: { ja: "次の一手", zh: "下一步", en: "Next step" },
   openDraft: { ja: "下書きを開く", zh: "打开草稿", en: "Open draft" },
   later: { ja: "あとで", zh: "稍后", en: "Later" },
   done: { ja: "完了", zh: "完成", en: "Done" },
@@ -158,7 +158,7 @@ export function useNsTaskSide(chrome: NsTaskChrome | null, side: Pick<NsTasksVM,
 export type NsTaskSide = ReturnType<typeof useNsTaskSide>;
 
 /**
- * 今日の一手（.card.nm2）。variant：short = 月 / 日视图（标题 + 依据 + 按钮）；full = 週视图（再加草稿预览与锁图标）；
+ * 次の一手（.card.nm2）。variant：short = 月 / 日视图（标题 + 依据 + 按钮）；full = 週视图（再加草稿预览与锁图标）；
  * 退回项（名刺をスキャン 等）照设计稿 NEXT('fresh')：没有 完了。
  */
 export function NsNextCard({ s, variant, t }: { s: NsTaskSide; variant: "short" | "full"; t: NsTextFn }) {

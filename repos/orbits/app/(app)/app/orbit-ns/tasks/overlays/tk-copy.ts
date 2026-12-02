@@ -4,7 +4,7 @@ import type { NsText } from "../../ns-text";
 
 export const OV = {
   draftTitle: { ja: "メールの下書き", zh: "邮件草稿", en: "Email draft" },
-  fromMove: { ja: "今日の一手から", zh: "来自今日一步", en: "From Today's move" },
+  fromMove: { ja: "次の一手から", zh: "来自下一步", en: "From Next step" },
   to: { ja: "宛先", zh: "收件人", en: "To" },
   subject: { ja: "件名", zh: "主题", en: "Subject" },
   body: { ja: "本文", zh: "正文", en: "Body" },

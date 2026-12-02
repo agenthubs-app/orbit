@@ -16,7 +16,7 @@ test("To-do presenter renders its three independent blocks and browsing callback
   const page = { ...demoTodoPage, nextMoves: { ...demoTodoPage.nextMoves, items: demoTodoPage.nextMoves.items.map(item => ({ ...item, sample: undefined })) } };
   await act(async () => { root = create(<TodoPresenter {...props} state="ready" view={todoPageView(page)} onDraft={key => selected.push(key)} onMore={section => selected.push(section)} />); });
   t.after(() => act(() => root.unmount()));
-  for (const title of ["あなたの判断待ち", "今日の一手", "フォロー"]) assert.ok(text(root!).includes(title));
+  for (const title of ["あなたの判断待ち", "次の一手", "フォロー"]) assert.ok(text(root!).includes(title));
   assert.ok(text(root!).includes("山本 彩さんに資料を再送"));
   assert.ok(text(root!).includes("10/6"));
   const button = (label: string) => root.root.findAllByType("button").find(item => item.props["aria-label"] === label || contents(item).includes(label))!;
@@ -42,7 +42,7 @@ test("healthy blocks remain visible when one source fails, while missing-source 
   let root: ReactTestRenderer;
   await act(async () => { root = create(<TodoPresenter {...props} state="ready" view={todoPageView(page)} onRetry={() => { retries++; }} />); });
   t.after(() => act(() => root.unmount()));
-  assert.ok(text(root!).includes("今日の一手"));
+  assert.ok(text(root!).includes("次の一手"));
   assert.ok(text(root!).includes("フォロー"));
   assert.ok(!text(root!).includes("判断待ちはありません"));
   assert.ok(text(root!).includes("件数は確認できた情報のみです。"));

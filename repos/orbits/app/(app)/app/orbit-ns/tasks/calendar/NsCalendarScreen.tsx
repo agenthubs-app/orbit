@@ -3,7 +3,7 @@
 // Task › カレンダー · 新风格（NSW4-E）。DOM 与类名逐段照抄设计稿：
 //   电脑 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/task-detail-new-style.html 的 PG('calendar') / TB.cal / CALCARD / MONTH / AG / STRIP / tl / WK / 日视图
 //   手机 docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/task-detail-mobile.html 的 PAGE('calendar') / TB.cal / CALCARD / MONTH / AG / STRIP / TL / WEEKCARD / DAYCARD
-// 页头 / 页签 / 右栏（今日の一手 · 判断待ち）= task-frame.tsx。改结构前先改设计稿；样式全部来自 orbit-ns/kit（ns-ext-task.css / ns-mobile-ext-mwt2.css）。
+// 页头 / 页签 / 右栏（次の一手 · 判断待ち）= task-frame.tsx。改结构前先改设计稿；样式全部来自 orbit-ns/kit（ns-ext-task.css / ns-mobile-ext-mwt2.css）。
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import type { OrbitLanguage } from "../../../../../../shared/contract/language";
