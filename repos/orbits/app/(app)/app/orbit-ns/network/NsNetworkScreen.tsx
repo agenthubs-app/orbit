@@ -166,7 +166,7 @@ function NsNetworkView({ vm, pending = false, tab, setTab, query, setQuery, filt
   // Keep the numeric text baseline while its glyphs are unknown. An inline
   // bone's middle alignment otherwise changes the line box and hero height.
   const addedLabel = t({ ja: "{n} 今月", zh: "本月 {n} 人", en: "{n} this month" }, { n: "{n}" }).split("{n}");
-  const total = <span data-ns-loading-key="network-total" data-ns-loading-type="number" style={{ display: "inline-block", position: "relative" }}>{pending ? <><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center" }}><NsBone w="100%" h="1em" r={3} /></span></> : vm.total}</span>;
+  const total = <span data-ns-loading-key="network-total" data-ns-loading-type="number" style={{ position: "relative" }}>{pending ? <><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center" }}><NsBone w="100%" h="100%" r={3} /></span></> : vm.total}</span>;
 
   const desktop = (
     <>
@@ -252,8 +252,8 @@ function NsNetworkView({ vm, pending = false, tab, setTab, query, setQuery, filt
           const tiers = vm.tiers;
           const sum = Math.max(1, tiers.core + tiers.active + tiers.new + tiers.dormant);
           const rows = [["var(--acc)", { ja: "コア", zh: "核心", en: "Core" }, tiers.core], ["color-mix(in oklab,var(--acc) 62%,var(--card))", { ja: "やりとり", zh: "往来记录", en: "Interactions" }, tiers.active], ["var(--acc-2)", { ja: "新しい", zh: "新认识", en: "New" }, tiers.new], ["var(--ink-4)", { ja: "休眠中", zh: "休眠", en: "Dormant" }, tiers.dormant]] as const;
-          return <div style={{ gridColumn: "1/-1", marginTop: 12, paddingTop: 12, borderTop: "1px solid var(--line)" }}><div className="mw-stk">{rows.map(([c, l, n]) => <i key={c} style={{ "--c": c, width: `${Math.round(n / sum * 100)}%` } as React.CSSProperties} />)}</div>
-            <div className="mw-leg">{rows.map(([c, l, n]) => <div key={c}><span style={{ "--c": c } as React.CSSProperties}>{t(l)}</span><b>{n}</b></div>)}</div></div>;
+          return <div style={{ gridColumn: "1/-1", marginTop: 12, paddingTop: 12, borderTop: "1px solid var(--line)" }}><div className="mw-stk">{rows.map(([c, l, n]) => <i key={c} style={{ "--c": c, width: `${pending ? 25 : Math.round(n / sum * 100)}%`, ...(pending ? { background: "transparent" } : {}) } as React.CSSProperties}>{pending ? <NsBone w="100%" h="100%" r={0} /> : null}</i>)}</div>
+            <div className="mw-leg">{rows.map(([c, l, n], k) => <div key={c}><span style={{ "--c": c } as React.CSSProperties}>{t(l)}</span><b data-ns-loading-key={`network-tier:${k}`} data-ns-loading-type="number" style={pending ? { display: "flex", alignItems: "center", width: "2ch", height: "1lh" } : undefined}>{pending ? <NsBone w="100%" h="100%" r={3} /> : n}</b></div>)}</div></div>;
         })() : null}
       </div>}
       <div className="mw-add raised c q4">{([["meishi", { ja: "名刺スキャン", zh: "扫描名片", en: "Scan cards" }, () => router.push(ADD_SCAN_HREF)], ["memo", { ja: "交流を記録", zh: "记录往来", en: "Log interaction" }, openLog], ["qr", { ja: "交換用 QR", zh: "交换用 QR", en: "Swap QR" }, actions.invite], ["stack", { ja: "招待コード", zh: "邀请码", en: "Invite code" }, actions.invite]] as const).map(([k, label, go]) => <div key={k} role={go ? "button" : undefined} tabIndex={go ? 0 : undefined} style={go ? { cursor: "pointer" } : undefined} onClick={go ?? undefined}><span className={`ill s ${k}`}><i /></span><b>{t(label)}</b></div>)}</div>
@@ -265,9 +265,9 @@ function NsNetworkView({ vm, pending = false, tab, setTab, query, setQuery, filt
           <div className="mw-choice" style={{ justifyContent: "center" }}>{(vm.fixtureEmptyChips?.mobile.map((label) => ({ label, clear: clearAll })) ?? condChips).map((c, k) => <span key={k} className="mw-chip" role="button" tabIndex={0} onClick={c.clear}>{t(c.label)}<I n="x" /></span>)}</div>
           <span className="btnS" role="button" tabIndex={0} onClick={goalGuidance ? () => router.push("/app/profile?edit=tags") : clearAll}>{t(goalGuidance ? {ja: "プロフィールを編集", zh: "编辑资料", en: "Edit profile"} : OX.clear)}</span></div> : null}
         {mobilePeople.map((x) => (
-          <div key={x.id} className="mw-row" role="link" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => openPerson(x.id)}>{pending ? <NsBone w="var(--av-m)" h="var(--av-m)" r="50%" /> : <Av cls="avM m" t={x.initial} seed={x.id} avatar={x.avatar} />}<div className="m"><b>{pending ? <NsBone w="7em" h="1em" /> : x.name} <span style={{ fontSize: 12, fontWeight: 400, color: "var(--ink-2)" }}>{pending ? <NsBone w="10em" h="1em" /> : x.org}</span></b><div className="s">{x.tag ? <span className={`ptag ${x.tagKind}`}>{t(x.tag)}</span> : null}<span>{pending ? <NsBone w="8em" h="1em" /> : x.memo}</span></div></div><span className="r"><b>{pending ? <NsBone w={40} h={12} /> : x.touchWhen}</b><span>{pending ? <NsBone w={40} h={12} /> : x.touchHow}</span></span></div>
+          <div key={x.id} className="mw-row" role="link" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => openPerson(x.id)}>{pending ? <NsBone w={32} h={32} r="50%" /> : <Av cls="avM m" t={x.initial} seed={x.id} avatar={x.avatar} />}<div className="m"><b>{pending ? <NsBone w="7em" h="1.25em" /> : x.name} <span style={{ fontSize: 12, fontWeight: 400, color: "var(--ink-2)" }}>{pending ? <NsBone w="10em" h="1em" /> : x.org}</span></b><div className="s">{x.tag ? <span className={`ptag ${x.tagKind}`}>{t(x.tag)}</span> : null}<span>{pending ? <NsBone w="8em" h="1em" /> : x.memo}</span></div></div><span className="r"><b>{pending ? <NsBone w={40} h="1.25em" /> : x.touchWhen}</b><span>{pending ? <NsBone w={40} h="1.25em" /> : x.touchHow}</span></span></div>
         ))}
-        {vm.paging.mobileHasMore ? <MoreSkeleton onVisible={loadMore} /> : null}
+        {vm.paging.mobileHasMore ? <MoreSkeleton onVisible={pending ? () => undefined : loadMore} /> : null}
       </div>
     </>
   );
@@ -279,7 +279,7 @@ function NsNetworkView({ vm, pending = false, tab, setTab, query, setQuery, filt
 const PENDING_NETWORK: NsNetworkVM = {
   total: 0, addedThisMonth: 0, addedPeople: [], addedOthers: 0, tabs: { all: 0, goal: 0, follow: 0 },
   people: Array.from({ length: 20 }, (_, i): NsNetworkPerson => ({ id: `ns-loading:${i}`, initial: "", name: "", org: "", tone: "mc1", density: 1, tag: null, tagKind: "plain", memo: "", touchIcon: "", touchHow: "", touchWhen: "", touchWarn: false })),
-  mobilePeople: [], many: true, paging: { page: 1, pages: 1, from: 0, to: 0, matched: 0, mobileHasMore: false },
-  opportunities: Array.from({ length: 3 }, (_, i): NsNetworkVM["opportunities"][number] => ({ id: `ns-loading-opp:${i}`, initial: "", tone: "mc1", name: "", tag: { ja: "—", zh: "—", en: "—" } /* 读取中不显示（标签位画灰条） */, tagKind: "plain", reason: "" })), inviteCode: null, analysis: { structure: { industry: [], seniority: null, met: [] }, strength: null, talked: null, gap: null, insight: null }, tiers: null, monthlyAddedBars: [],
+  mobilePeople: [], many: true, paging: { page: 1, pages: 1, from: 0, to: 0, matched: 0, mobileHasMore: true },
+  opportunities: Array.from({ length: 3 }, (_, i): NsNetworkVM["opportunities"][number] => ({ id: `ns-loading-opp:${i}`, initial: "", tone: "mc1", name: "", tag: { ja: "—", zh: "—", en: "—" } /* 读取中不显示（标签位画灰条） */, tagKind: "plain", reason: "" })), inviteCode: null, analysis: { structure: { industry: [], seniority: null, met: [] }, strength: null, talked: null, gap: null, insight: null }, tiers: { core: 0, active: 0, new: 0, dormant: 0 }, monthlyAddedBars: [],
 };
 PENDING_NETWORK.mobilePeople = PENDING_NETWORK.people;

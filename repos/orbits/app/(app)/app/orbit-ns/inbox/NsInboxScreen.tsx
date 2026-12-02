@@ -413,7 +413,7 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
     <>
       <div className="phd">
         <div className="r1"><h2>{t(TX.title)}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="inbox-unread" data-ns-loading-type="number">{loading ? <NsBone w="2ch" h="1em" r={3} /> : vm.unread}</b><span className="u">{t(TX.unreadU)}</span>{!emptyNotif && vm.week !== null ? <span className="pill flat">{t(TX.weekN, { n: vm.week })}</span> : null}</div>
+        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="inbox-unread" data-ns-loading-type="number">{loading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : vm.unread}</b><span className="u">{t(TX.unreadU)}</span>{!emptyNotif && vm.week !== null ? <span className="pill flat">{t(TX.weekN, { n: vm.week })}</span> : null}</div>
           {emptyNotif ? null : <div className="ctx"><span className="lb">{t(TX.latest)}</span><span>{loading ? <NsBone w="12em" h="1em" /> : vm.latest ? t(vm.latest) : t(TX.notYet)}</span></div>}</div>
       </div>
       <div className="ptabs">{tabsSeg}<span className="sp" />{freshMsg ? null : tools}</div>
@@ -430,7 +430,7 @@ function NsInboxView({ vm, live, loading = false, initialTab, initialSheet, init
 
   // ——— 手机 ———
   // Page DOM follows inbox-iorbit-mobile.html; global-overlays backdrops are illustrative.
-  const mobileSub = <div className="mw-sub">{loading || vm.unread ? <>{t(TX.mUnread)}<b data-ns-loading-key="inbox-unread" data-ns-loading-type="number">{loading ? <NsBone w="2ch" h="1em" r={3} /> : vm.unread}</b>{t(TX.mUnreadU)}{!emptyNotif && vm.week !== null ? t(TX.mWeek, { n: vm.week }) : null}</> : t(TX.mNone)}</div>;
+  const mobileSub = <div className="mw-sub">{loading || vm.unread ? <>{t(TX.mUnread)}<b data-ns-loading-key="inbox-unread" data-ns-loading-type="number">{loading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : vm.unread}</b>{t(TX.mUnreadU)}{!emptyNotif && vm.week !== null ? t(TX.mWeek, { n: vm.week }) : null}</> : t(TX.mNone)}</div>;
   const mobileTabs = <div className="mw-tabs">{tabsSeg}</div>;
   const mThread = (r: { id: string; initial: string; name: string; preview: string; time: NsMsg; unread: number }, onClick?: () => void) => (
     <div key={r.id} className="mw-row" {...(onClick ? go(onClick) : {})}>{loading ? <NsBone w="var(--av-m)" h="var(--av-m)" r="50%" /> : <Av cls="avM m" t={r.initial} seed={r.id} />}<div className="m"><b>{loading ? <NsBone w="7em" h="1em" /> : r.name}</b><div className="s"><span>{loading ? <NsBone w="12em" h="1em" /> : r.preview}</span></div></div><span className="r">{r.unread ? <><b>{loading ? <NsBone w={32} h={12} /> : t(r.time)}</b><span className="ub">{r.unread}</span></> : <span>{loading ? <NsBone w={32} h={12} /> : t(r.time)}</span>}</span></div>

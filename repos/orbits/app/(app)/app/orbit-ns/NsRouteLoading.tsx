@@ -7,9 +7,12 @@ import type { ReactNode } from "react";
 
 import { NsShell } from "./NsShell";
 import { NsEventDetailScreen, type NsEvDetailActions } from "./events/detail/NsEventDetailScreen";
+import { NsGoingLoading } from "./events/going/NsGoingScreen";
+import { NsAssessLoading } from "./events/going/NsAssessScreen";
 import { NsEventsLoading } from "./events/NsEventsScreen";
 import { NsTasksLoading } from "./tasks/NsTasksScreen";
 import { NsInboxLoading } from "./inbox/NsInboxScreen";
+import { NsPlanLoading } from "./settings/plan/NsPlanScreen";
 import { NsProfileLoading } from "./settings/profile/NsProfileScreen";
 import { NsHomeLoading } from "./home/NsHomeScreen";
 import { NsIOrbitLoading } from "./iorbit/NsIOrbitScreen";
@@ -31,9 +34,12 @@ export function NsRouteLoading({ enabled, fallback }: { enabled: readonly string
   if (key === "home") return <NsHomeLoading />;
   if (key === "agent") return <NsIOrbitLoading />;
   if (key === "events") return <NsEventsLoading />;
+  if (key === "eventGoing") return <NsGoingLoading />;
+  if (key === "eventAssess") return <NsAssessLoading />;
   if (key === "tasks") return <NsTasksLoading />;
   if (key === "inbox") return <NsInboxLoading />;
   if (key === "profile" || key === "settings") return <NsProfileLoading index={key === "settings"} />;
+  if (key === "settingsPlan") return <NsPlanLoading />;
   if (key === "eventDetail") return <NsEventDetailScreen vm={null} status="loading" actions={LOADING_ACTIONS} />;
   return <NsShell active={active} main={null} mobile={null} />;
 }

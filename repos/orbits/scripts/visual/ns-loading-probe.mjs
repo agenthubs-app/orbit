@@ -64,7 +64,7 @@ export function loadingProbe() {
     }
   }
   const cards = elements(".card").map(el => ({ key: cardKey(el), title: text(el.querySelector(".ch b") ?? el.querySelector("h2") ?? document.createElement("span")), ...rect(el) }));
-  return { shell, big, ns, path: location.pathname + location.search, titles, cards, bones: elements(".bone").length };
+  return { shell, big, ns, ready: document.readyState === "complete", path: location.pathname + location.search, titles, cards, bones: elements(".bone").length };
 
 }
 

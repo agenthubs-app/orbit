@@ -73,7 +73,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
   if (!vm) {
     const failed = state === "not_found" || state === "failed";
     const msg = failed ? <p style={{ fontSize: 14, color: "var(--ink-3)", margin: "24px 0" }} role="alert">{t(state === "not_found" ? CX.notFound : CX.loadFailed)}</p> : null;
-    return <NsShell active="users" main={<>{backLink("back")}{msg}</>} mobileBare mobile={failed ? <><div className="mw-nav">{backLink("bk")}<span className="sp" /></div>{msg}</> : <MobileLoading backLink={backLink("bk")} />} />;
+    return <NsShell active="users" main={failed ? <>{backLink("back")}{msg}</> : <DesktopLoading backLink={backLink("back")} />} mobileBare mobile={failed ? <><div className="mw-nav">{backLink("bk")}<span className="sp" /></div>{msg}</> : <MobileLoading backLink={backLink("bk")} />} />;
   }
 
   const reach = () => actions.reach(vm.id, vm.name);
@@ -274,4 +274,20 @@ function MobileLoading({ backLink }: { backLink: ReactNode }) {
       <div className="card"><div className="mw-tl">{[0, 1, 2].map((k) => <div key={k}><span className="bone c ic" /><div className="mw-bones">{B("58%")}{B("86%")}</div></div>)}</div></div>
     </>
   );
+}
+
+/** The fixed desktop profile and timeline frame remain visible during the read. */
+function DesktopLoading({ backLink }: { backLink: ReactNode }) {
+  const t = useNsText();
+  return <>{backLink}
+    <div className="card pf" aria-busy="true">
+      <span className="avM xl"><NsBone w="100%" h="100%" r="50%" /></span>
+      <div className="m"><h2><NsBone w="10ch" h="1lh" /></h2><div className="co"><NsBone w="18ch" h="1lh" /></div></div>
+      <div className="acts"><span className="ib3" aria-disabled="true"><I n="more" /></span><span className="btnP" aria-disabled="true"><I n="send" />{t(CX.reach)}</span></div>
+    </div>
+    <div className="grid p2"><div className="col"><div className="card" aria-busy="true">
+      <div className="ch"><b>{t(CX.timeline)}</b><span className="sp" /><span className="btn3 xs" aria-disabled="true"><I n="plus" />{t(CX.log)}</span></div>
+      <div className="tl">{[0, 1, 2].map(k => <div className="ti" key={k}><span className="ic"><NsBone w="100%" h="100%" r="50%" /></span><div><b><NsBone w="12ch" h="1lh" /></b><p><NsBone w="20ch" h="1lh" /></p></div><span className="d"><NsBone w="5ch" h="1lh" /></span></div>)}</div>
+    </div></div><div className="col" /></div>
+  </>;
 }

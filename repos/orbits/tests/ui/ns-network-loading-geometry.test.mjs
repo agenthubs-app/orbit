@@ -29,7 +29,9 @@ test('network count remains a line and monthly chart keeps twelve columns at bot
   } }] });
   const mod = { exports: {} };
   new Function('require', 'module', 'exports', result.outputFiles[0].text)(req, mod, mod.exports);
-  const vm = { ...mod.exports.nsNetworkDesignFixture(), total: 66, monthlyAddedBars: Array(12).fill(40) };
+  const fixture = mod.exports.nsNetworkDesignFixture();
+  const people = Array.from({length:20}, (_,i) => ({...fixture.people[i % fixture.people.length], id:`person:${i}`}));
+  const vm = { ...fixture, people, mobilePeople: people, paging: {...fixture.paging, mobileHasMore:true}, total: 66, many: true, tiers: { core: 2, active: 10, new: 36, dormant: 18 }, monthlyAddedBars: Array(12).fill(40) };
   const css = ['kit/tokens.css', 'kit/ui.css', 'kit/ns.css', 'kit/ns-mobile.css', 'kit/ns-ext-network.css', 'frame.css', 'product.css'].map(p => fs.readFileSync(path.resolve('app/(app)/app/orbit-ns', p), 'utf8')).join('\n');
   const browser = await chromium.launch();
   const rows = [];
@@ -52,7 +54,7 @@ test('network count remains a line and monthly chart keeps twelve columns at bot
           const box = (child ?? range).getBoundingClientRect();
           const hero = root.querySelector(width < 1024 ? '.mw-hero' : '.phd');
           const chart = root.querySelector('.mw-bars');
-          return { count: { width: box.width, height: box.height }, hero: { height: hero.getBoundingClientRect().height }, chart: chart ? { x: chart.getBoundingClientRect().x, width: chart.getBoundingClientRect().width } : null, columns: chart ? [...chart.children].map(el => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height })) : null };
+          return { moreRows: root.querySelectorAll('.mw-sk').length, list: root.querySelector('.card.mw-list')?.getBoundingClientRect().toJSON(), legend: [...root.querySelectorAll('.mw-leg b')].map(el => ({height:el.getBoundingClientRect().height,font:getComputedStyle(el).font})), count: { width: box.width, height: box.height }, hero: { height: hero.getBoundingClientRect().height }, chart: chart ? { x: chart.getBoundingClientRect().x, width: chart.getBoundingClientRect().width } : null, columns: chart ? [...chart.children].map(el => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height })) : null };
         }, width);
       }
       rows.push({ width, ...frames });
@@ -64,6 +66,7 @@ test('network count remains a line and monthly chart keeps twelve columns at bot
       assert.ok(Math.abs(before.count.height - after.count.height) <= 4, `${width}: number height ${before.count.height} → ${after.count.height}`);
       assert.ok(Math.abs(before.hero.height - after.hero.height) <= 2, `${width}: hero height ${before.hero.height} → ${after.hero.height}`);
       if (width === 390) {
+        assert.equal(before.moreRows, after.moreRows, 'reserve the two pagination rows while the first page is pending');
         assert.equal(before.columns.length, 12, 'skeleton must have one column per month');
         assert.equal(after.columns.length, 12);
         assert.ok(Math.abs(before.chart.x - after.chart.x) <= 2, 'chart must not move when the count arrives');
