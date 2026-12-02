@@ -3,6 +3,7 @@ import "../../kit/ns-ext-host.css";
 import "../../kit/ns-mobile-ext-mwh.css";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { NsHostSectionLoading } from "../host-loading";
 import { NsShell } from "../../NsShell";
 import { I, useNsText } from "../../ns-ui";
 import { go, NsSheet, NsToast, nsCopy, useMobile } from "../../overlays/ns-overlay";
@@ -21,7 +22,7 @@ export function NsHostConsole({ eventId, fixture }: {eventId:string;fixture?:Hos
  const [noticeVM,setNoticeVM]=useState<HostConsoleVM["notice"]>(null);
  const headMenu=useRef<HTMLSpanElement>(null), pop=useRef<HTMLDivElement>(null);
  usePlace(menu&&!mobile,headMenu,pop);useDismiss(menu&&!mobile,()=>setMenu(false),[headMenu,pop]);
- const vm=fixture??live.vm??(live.failed?null:pendingConsole(eventId));
+ const vm=fixture??live.vm;
  const openNotice=async()=>{
   if(fixture){setDialog("notice");return;}
   const res=await hostApi.noticePreview(eventId,"profile_incomplete");
@@ -40,7 +41,7 @@ export function NsHostConsole({ eventId, fixture }: {eventId:string;fixture?:Hos
  const action=(kind:HostActionVM["kind"])=>{if(kind==="notice")void openNotice();else router.push(hostTabHref(eventId,kind==="checkin"?"checkin":"matching"));};
  const copy=async()=>{if(vm?.link&&await nsCopy(new URL(vm.link,window.location.origin).href)){setToast(true);window.setTimeout(()=>setToast(false),2200);}};
  const legacy=()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations?legacy=1`);
- if(!vm)return <NsShell active="host" rootClass={HOST_SCOPE} mobileBare main={<div role="alert"><b>{t(HX.error)}</b><span className="btn3" {...go(()=>void live.reload())}>{t(HX.retry)}</span></div>} mobile={<><HostMobileNav menu={false} onMenu={()=>{}} onCohosts={legacy} /><div role="alert"><b>{t(HX.error)}</b><span className="btn3" {...go(()=>void live.reload())}>{t(HX.retry)}</span></div></>} />;
+ if(!vm)return <NsHostSectionLoading eventId={eventId} tab="overview" body={live.failed?<div className="card" role="alert"><div className="prog"><span>{t(HX.error)}</span><span className="btn3" {...go(()=>void live.reload())}>{t(HX.retry)}</span></div></div>:undefined} />;
  const current={...vm,notice:fixture?vm.notice:noticeVM};
  const say=vm.day?<>{t(HX.publishedAt)} <b className="num">{vm.progress.steps[3]?.time ? t(vm.progress.steps[3].time) : "—"}</b> {t(HX.publishedTail)}</>:undefined;
  const edit=()=>router.push(`/app/events/${encodeURIComponent(eventId)}/edit`);
@@ -55,11 +56,4 @@ export function NsHostConsole({ eventId, fixture }: {eventId:string;fixture?:Hos
   main={<><div className="back" {...go(()=>router.push("/app/events/center"))}><I n="left" />{t(HX.host)}</div><HostHeader head={vm.head} menu={menu} menuRef={headMenu} onMenu={()=>setMenu(!menu)} onCohosts={()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations?drawer=cohosts`)} /><HostTabs eventId={eventId} active="overview" /><HostBand loading={vm.loading} progress={vm.progress} say={say} />{desktopBody}{!mobile&&overlay}{desktopMenu}{failure&&!mobile&&<div role="alert">{t(HX.failed)}</div>}</>}
   mobile={<><HostMobileNav menu={menu} onMenu={()=>setMenu(!menu)} onCohosts={()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations?drawer=cohosts`)} /><HostHeader head={vm.head} mobile onMenu={()=>setMenu(!menu)} onCohosts={legacy} /><HostBand loading={vm.loading} progress={vm.progress} mobile say={say} />{vm.draft?banner:<ConsoleActions vm={vm} mobile onAction={action} />}<ConsoleTrend vm={vm} mobile /><ConsoleMix vm={vm} mobile /><ConsoleLink vm={vm} mobile onCopy={()=>void copy()} onQr={()=>vm.link&&window.open(vm.link,"_blank")} /><ConsoleAbsences vm={vm} mobile /><HostMobileHub eventId={eventId} />{failure&&<div role="alert">{t(HX.failed)}</div>}</>}
   mobileOverlay={mobile?<>{overlay}{mobileMenu}{toast&&<NsToast mobile msg={HX.copied} />}</>:toast?<NsToast mobile={false} msg={HX.copied} />:null} />;
-}
-
-function pendingConsole(eventId: string): HostConsoleVM {
- return { loading:true,eventId,head:{title:"",when:"",cover:null,status:"",tone:"plain",numbers:[]},
- progress:{count:0,say:"",why:"",steps:[],mobileNow:"",mobileEnd:""},draft:false,day:false,
- actions:[{kind:"notice",icon:"note",title:"",sub:"",button:HX.more}],trend:{values:[],from:"",to:"",week:0,previous:0,peak:""},mix:[],
- link:null,linkLabel:null,code:null,absent:[],dialog:null,menu:false,notice:null,change:null,cohosts:0 };
 }

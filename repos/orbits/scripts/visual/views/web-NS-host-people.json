@@ -243,7 +243,8 @@
    ],
    "design-wait": 5000,
    "viewport-only": true,
-   "height": 844
+   "height": 844,
+   "wait-for": ".mw-sheet[role=\"dialog\"][aria-label*=\"参加を取り消\"]"
   }
  ],
  "_note": "H3 screenshots model an already-confirmed QA browser using the existing local marker; no profile save. AI requests are fulfilled by the external page.route guard."

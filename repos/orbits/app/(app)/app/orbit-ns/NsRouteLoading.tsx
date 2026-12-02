@@ -60,7 +60,7 @@ export function NsRouteLoading({ enabled, fallback }: { enabled: readonly string
   if (key === "eventPeople" || key === "eventAfter") return <NsEventJourneyLoading back={PPX.events} backHref={pathname.replace(/\/(people|after)\/?$/, "")} title={key === "eventPeople" ? PPX.title : AX.title} sub={key === "eventPeople" ? PPX.publicOnly : undefined} />;
   if (key === "hostCenter") return <NsHostCenterLoading />;
   if (key === "hostNew" || key === "hostEdit") return <NsHostFormLoading mode={key === "hostNew" ? "create" : "edit"} />;
-  const hostTab = key === "hostMatching" ? "matching" : key === "hostPeople" ? "people" : key === "hostCheckin" ? "checkin" : key === "hostSetup" ? "setup" : key === "hostReport" ? "report" : null;
+  const hostTab = key === "hostOps" ? "overview" : key === "hostMatching" ? "matching" : key === "hostPeople" ? "people" : key === "hostCheckin" ? "checkin" : key === "hostSetup" ? "setup" : key === "hostReport" ? "report" : null;
   if (hostTab) return <NsHostSectionLoading eventId={decodeURIComponent(pathname.split("/")[3] ?? "")} tab={hostTab} />;
   return <NsShell active={active} main={null} mobile={null} />;
 }

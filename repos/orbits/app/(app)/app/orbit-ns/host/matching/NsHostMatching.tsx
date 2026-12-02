@@ -3,7 +3,7 @@ import "../../kit/ns-ext-host.css";
 import "../../kit/ns-mobile-ext-mwh.css";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { NsShell } from "../../NsShell";
+import { NsHostSectionLoading } from "../host-loading";
 import { I, useNsText, type NsMsg } from "../../ns-ui";
 import { go, NsModal, NsSheet, NsToast, useMobile } from "../../overlays/ns-overlay";
 import { hostApi, failureOf, type HostApiResult } from "../../../orbit-2026/host/host-api";
@@ -43,7 +43,7 @@ export function NsHostMatching({eventId,fixture}:{eventId:string;fixture?:Matchi
  };
  const move=(id:string,table:string)=>{setPicked(id);setFrom(table);setDialog("move");};
  const switchRound=(n:number)=>{setRound(n);if(fixture&&vm)setLocal({...vm,round:n});};
- if(!vm)return <NsShell active="host" rootClass={HOST_SCOPE} mobileBare main={<div className="card"><div className="prog"><span className="spin" /><span>{t(live.failed?MX.error:MX.matching)}</span>{live.failed&&<span className="btn3" {...go(()=>void live.reload())}>{t(MX.retry)}</span>}</div></div>} mobile={<div className="card mw-stack"><div className="mw-prog run"><i className="spin" /><b>{t(live.failed?MX.error:MX.matching)}</b></div>{live.failed&&<span className="btnS" {...go(()=>void live.reload())}>{t(MX.retry)}</span>}</div>} />;
+ if(!vm)return <NsHostSectionLoading eventId={eventId} tab="matching" head={live.head} body={live.failed?<div className="card" role="alert"><div className="prog"><span>{t(MX.error)}</span><span className="btn3" {...go(()=>void live.reload())}>{t(MX.retry)}</span></div></div>:undefined} />;
  const pub=vm.state==="published",empty=vm.state==="none",generating=vm.state==="generating";
  const cond=conditions??vm.conditions;
  const after=(m:boolean)=><H3Card title={MX.after} mobile={m}><p className={m?"mw-p s":"hs2-t2 mut"} style={m?undefined:{WebkitLineClamp:4}}>{t(MX.afterBody,{at:vm.publishAt.split(" ").at(-1)??vm.publishAt})}</p></H3Card>;

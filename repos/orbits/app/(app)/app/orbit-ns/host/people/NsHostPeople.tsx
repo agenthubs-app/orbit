@@ -3,7 +3,7 @@ import "../../kit/ns-ext-host.css";
 import "../../kit/ns-mobile-ext-mwh.css";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { NsShell } from "../../NsShell";
+import { NsHostSectionLoading } from "../host-loading";
 import { I, useNsText, type NsMsg } from "../../ns-ui";
 import { go, NsDrawer, NsSheet, NsToast, nsCopy, useMobile } from "../../overlays/ns-overlay";
 import { SearchBox } from "../../network/NsNetworkScreen";
@@ -33,7 +33,7 @@ export function NsHostPeople({eventId,fixture}:{eventId:string;fixture?:PeopleVM
  const search=(q:string)=>{setPage(1);setQuery({...query,q,cursor:null});};
  const next=()=>{if(vm?.cursor){setQuery({...query,cursor:vm.cursor});setPage(p=>p+1);}};
  const filter=()=>router.push(`/app/events/${encodeURIComponent(eventId)}/operations?legacy=1&tab=people`);
- if(!vm)return <NsShell active="host" rootClass={HOST_SCOPE} mobileBare main={<div className="card"><div className="prog"><span className="spin" /><span>{t(live.failed?MX.error:MX.people)}</span>{live.failed&&<span className="btn3" {...go(()=>void live.reload())}>{t(MX.retry)}</span>}</div></div>} mobile={<div className="card mw-stack"><div className="mw-prog run"><i className="spin" /><b>{t(live.failed?MX.error:MX.people)}</b></div>{live.failed&&<span className="btnS" {...go(()=>void live.reload())}>{t(MX.retry)}</span>}</div>} />;
+ if(!vm)return <NsHostSectionLoading eventId={eventId} tab="people" head={live.head} body={live.failed?<div className="card" role="alert"><div className="prog"><span>{t(MX.error)}</span><span className="btn3" {...go(()=>void live.reload())}>{t(MX.retry)}</span></div></div>:undefined} />;
  const empty=vm.planned===0&&!query.q,few=vm.mode==="few";
  const rows=fixture?vm.rows.filter(r=>!query.q||`${r.name} ${r.detail} ${r.answer}`.includes(query.q)):vm.rows;
  const row=(p:PersonRowVM,m:boolean,sample=false)=><PeopleRow key={p.id} row={p} mobile={m} fixture={vm.fixture} showDate={few} sample={sample} active={dialog==="menu"&&selected?.id===p.id} onOpen={()=>choose(p,"detail")} onMenu={()=>choose(p,"menu")} menuRef={!m&&selected?.id===p.id?anchor:undefined} />;

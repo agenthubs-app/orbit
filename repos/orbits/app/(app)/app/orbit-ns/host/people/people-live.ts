@@ -17,5 +17,5 @@ export function personVM(data:HostPersonResponse,publishAt:string):PersonVM {
 export function useHostPeople(eventId:string,query:HostPeopleQuery,enabled:boolean){
  const overview=useHostRead(`host-overview:${eventId}`,enabled,()=>hostApi.overview(eventId));
  const list=useHostRead(`host-people:${eventId}:${JSON.stringify(query)}`,enabled,()=>hostApi.people(eventId,query));
- return {vm:overview.value&&list.value?peopleVM(list.value,hostConsoleVM(overview.value,Date.now()).head):null,failed:overview.failed||list.failed,reload:async()=>{await Promise.all([overview.reload(),list.reload()]);},publishAt:hPublishAt(overview.value?.event.startsAt??null)};
+ return {head:overview.value?hostConsoleVM(overview.value,Date.now()).head:undefined,vm:overview.value&&list.value?peopleVM(list.value,hostConsoleVM(overview.value,Date.now()).head):null,failed:overview.failed||list.failed,reload:async()=>{await Promise.all([overview.reload(),list.reload()]);},publishAt:hPublishAt(overview.value?.event.startsAt??null)};
 }

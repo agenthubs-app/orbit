@@ -193,7 +193,8 @@
    ],
    "design-wait": 5000,
    "viewport-only": true,
-   "height": 844
+   "height": 844,
+   "wait-for": ".mw-sheet[role=\"dialog\"][aria-label*=\"テーブル\"]"
   },
   {
    "id": "W-NS-H3-matching-D18L",

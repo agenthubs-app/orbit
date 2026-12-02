@@ -44,5 +44,5 @@ export function matchingVM(data:HostMatchingResponse,head:MatchingVM["head"]):Ma
 export function useHostMatching(eventId:string,round:number,enabled:boolean) {
  const overview=useHostRead(`host-overview:${eventId}`,enabled,()=>hostApi.overview(eventId));
  const matching=useHostRead(`host-matching:${eventId}:${round}`,enabled,()=>hostApi.matching(eventId,round));
- return {vm:overview.value&&matching.value?matchingVM(matching.value,hostConsoleVM(overview.value,Date.now()).head):null,failed:overview.failed||matching.failed,reload:async()=>{await Promise.all([overview.reload(),matching.reload()]);},accept:matching.accept};
+ return {head:overview.value?hostConsoleVM(overview.value,Date.now()).head:undefined,vm:overview.value&&matching.value?matchingVM(matching.value,hostConsoleVM(overview.value,Date.now()).head):null,failed:overview.failed||matching.failed,reload:async()=>{await Promise.all([overview.reload(),matching.reload()]);},accept:matching.accept};
 }

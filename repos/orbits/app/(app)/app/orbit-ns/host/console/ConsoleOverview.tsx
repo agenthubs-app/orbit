@@ -17,7 +17,7 @@ export function ConsoleCard({ title, right, mobile, cls = "", children }: { titl
 export function ConsoleActions({ vm, mobile, onAction }: { vm: HostConsoleVM; mobile?: boolean; onAction: (kind: HostActionVM["kind"])=>void }) {
  const t=useNsText();
  if(!vm.actions.length) return null;
- return <ConsoleCard title={HX.todo} right={<span>{t(HX.items,{n:vm.actions.length})}</span>} mobile={mobile}>{vm.actions.map((a,i) => {
+ return <ConsoleCard title={HX.todo} right={<span>{vm.loading ? <NsBone w="2em" h="1em" /> : t(HX.items,{n:vm.actions.length})}</span>} mobile={mobile}>{vm.actions.map((a,i) => {
   const percent = a.total ? (a.count ?? 0) / a.total * 100 : 0;
   const figure = a.kind === "matching" ? (a.detail ? <>{!mobile && <span className="hs3-ok"><I n="check" />{t(a.detail)}</span>}{mobile && <><I n="check" />{t(a.detail)}</>}</> : null) : a.kind === "newcomers" ? <><span className={mobile?"mw-avs":"hs3-stk"}>{a.initials?.map(initial=><Av key={initial} t={initial} cls="avM" />)}</span>{mobile?<span>{a.detail ? t(a.detail) : null}</span>:<em>{a.detail ? t(a.detail) : null}</em>}</> : <>{mobile?<span className="mw-pb w" style={css({"--p":`${percent}%`})}><i /></span>:<span className="hs3-pb"><i style={{width:`${percent}%`}} /></span>}{mobile?<span>{a.kind === "checkin" ? <>{t(HX.arrivalRate)} <b className="num">{Math.round(percent)}</b>%</>:<><b className="num">{a.count}</b> / {a.total} {t(HX.complete)}</>}</span>:<em>{a.kind === "checkin"?<>{t(HX.arrivalRate)} <b className="num">{Math.round(percent)}</b>%</>:<><b className="num">{a.count}</b> / {a.total} {t(HX.complete)}</>}</em>}</>;
   const btn=<span className={`btn3 xs${a.kind==="matching"||a.kind==="newcomers"?" p":""}`} {...go(()=>onAction(a.kind),vm.loading)}>{t(a.button)}</span>;
