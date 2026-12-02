@@ -703,11 +703,11 @@ for (const patch of [{ actor: "actor-2" }, { baseUrl: "https://other.example" }]
 
 test("AI conversation keeps flat messages and opens its history route without writing", async t => {
   const p = await open(t);
-  assert.equal(await p.getByText("你", { exact: true }).count(), 1);
+  assert.equal(await p.getByText("你", { exact: true }).count(), 0); // NS distinguishes the question by its bubble, without an author label.
   assert.equal(await p.getByRole("heading", { name: "iOrbit", exact: true }).count(), 1);
   const user = p.getByLabel("我的消息", { exact: true });
   assert.equal(await user.evaluate(el => getComputedStyle(el).backgroundColor), "rgba(0, 0, 0, 0)");
-  await press(p, "会话列表"); assert.deepEqual(await navigation(p), ["/ai?drawer=1"]);
+  await p.getByTestId("ns-iorbit-list").click(); await settle(p); assert.deepEqual(await navigation(p), ["/ai?drawer=1"]);
   assert.deepEqual(await writes(p), []);
 });
 test("AI conversation preserves actual multilingual title and markdown business text", async t => {
@@ -904,18 +904,18 @@ test("AI verified event cards retain navigation without fetching the event colle
   assert.match(String((await navigation(p))[0]), /^\/events\//);
   assert.equal(await p.evaluate(() => (window as any).fixture.requests.some((r: any) => r.path === "/api/events")), false);
 });
-test("AI conversation fits its kit header and keeps both exit controls reachable", async t => {
+test("AI conversation fits its NS header and keeps list/new controls reachable", async t => {
   const p = await open(t, { payloads: sourceReadPayloads });
   if (process.env.ORBIT_CAPTURE_AI) await p.screenshot({ path: "/tmp/orbit-ink-signal-ai-conversation-390.png" });
   const brand = await p.getByRole("heading", { name: "iOrbit", exact: true }).boundingBox(); assert.ok(brand && brand.x >= 0 && brand.x + brand.width <= 390);
-  const menu = await p.getByRole("button", { name: "会话列表", exact: true }).boundingBox();
-  const close = await p.getByRole("button", { name: "关闭", exact: true }).boundingBox();
+  const menu = await p.getByTestId("ns-iorbit-list").boundingBox();
+  const close = await p.getByTestId("ns-iorbit-new").boundingBox();
   const title = await p.getByText("交流会准备", { exact: true }).boundingBox();
-  assert.ok(menu && close && title && menu.x < brand.x && close.x > brand.x && title.x >= 0 && title.x + title.width <= 390);
+  assert.ok(menu && close && title && title.x < menu.x && menu.x < close.x && menu.y >= brand.y + brand.height && title.x >= 0 && title.x + title.width <= 390);
 });
 test("AI conversation displays readable numbered steps with aligned supporting paragraphs", async t => {
   const p = await open(t, { payloads: sourceReadPayloads }); const number = p.getByText("1", { exact: true });
-  assert.equal(await number.count(), 1); assert.equal(await number.evaluate(el => getComputedStyle(el).fontSize), "24px"); // UX-1 scale
+  assert.equal(await number.count(), 1); assert.equal(await number.evaluate(el => getComputedStyle(el).fontSize), "14px"); // NS answer text uses the design’s 14px scale
   const title = await p.getByText("先准备一个具体问题", { exact: true }).boundingBox();
   const detail = await p.getByText("选一个正在推进的项目，说清楚目前卡在哪里。把背景控制在几句话内，给对方留下追问空间。", { exact: true }).boundingBox();
   assert.ok(title && detail && Math.abs(title.x - detail.x) < 1);
@@ -929,10 +929,10 @@ test("AI conversation preserves the full answer without adding keyword-derived p
 });
 test("AI conversation composer stays on one line with a reachable send control", async t => {
   const p = await open(t); const input = p.getByRole("textbox", { name: "消息", exact: true });
-  const initial = await input.boundingBox(); assert.ok(initial && initial.height >= 44);
+  const initial = await input.boundingBox(); assert.ok(initial && initial.height >= 32);
   await input.fill("第一行 第二行 第三行 第四行 第五行 第六行");
   const box = await input.boundingBox(), send = await p.getByRole("button", { name: "发送消息", exact: true }).boundingBox();
-  assert.ok(box && send && box.height === initial.height && send.x >= box.x + box.width && send.height >= 44);
+  assert.ok(box && send && box.height === initial.height && send.x >= box.x + box.width && send.height >= 32);
 });
 test("AI failure identifies the assistant and keeps the question editable", async t => {
   const p = await openAndSend(t, { params: { id: "new", initialMessage: sourceQuestion } }); await replyLastWrite(p, undefined, 503);
@@ -943,7 +943,10 @@ test("AI failed generation stops showing a pending answer and puts recovery besi
   const p = await openAndSend(t, { params: { id: "new", initialMessage: sourceQuestion } }); await replyLastWrite(p, undefined, 503);
   assert.equal(await p.getByText("正在整理相关上下文。", { exact: true }).count(), 0);
   assert.equal(await p.getByText("正在处理", { exact: true }).count(), 0);
-  const failure = await p.getByText("这次回答没有生成", { exact: true }).boundingBox(); assert.ok(failure && failure.y < 270);
+  const failure = p.getByText("这次回答没有生成", { exact: true });
+  await failure.scrollIntoViewIfNeeded();
+  assert.equal(await failure.isVisible(), true);
+  assert.equal(await p.getByRole("button", { name: "编辑问题", exact: true }).isVisible(), true);
 });
 test("AI suggestion acceptance recognizes the backend completed task status", async t => {
   const p = await open(t, { payloads: { ...conversationReadPayloads, "/api/ai/conversations/conversation%3A1": suggestedPayload } }); await press(p, "加入待办");
@@ -953,9 +956,9 @@ test("AI suggestion acceptance recognizes the backend completed task status", as
 for (const variant of [{ width: 320, fontScale: 1.6, suffix: "320" }, { width: 820, fontScale: 1, suffix: "820" }, { width: 390, fontScale: 1, dark: true, suffix: "dark" }]) test("AI conversation remains readable with reachable controls " + variant.suffix, async t => {
   const p = await open(t, { ...variant, payloads: sourceReadPayloads }); const input = p.getByRole("textbox", { name: "消息", exact: true });
   await input.fill("第一行草稿 第二行草稿 第三行草稿 第四行草稿 第五行草稿 第六行草稿");
-  for (const label of ["会话列表", "关闭", "添加上下文", "发送消息"]) {
+  for (const label of ["对话", "新对话", "添加上下文", "发送消息"]) {
     const box = await p.getByRole("button", { name: label, exact: true }).boundingBox();
-    const minimum = 44;
+    const minimum = 32; // NS draws 32/36pt controls; native hitSlop expands their touch area to 44pt.
     assert.ok(box && box.width >= minimum && box.height >= minimum && box.x >= 0 && box.x + box.width <= variant.width && box.y + box.height <= 820, `${label}: ${JSON.stringify(box)}`);
   }
   await p.getByTestId("conversation-history").evaluate(el => { el.scrollTop = el.scrollHeight; }); await settle(p);

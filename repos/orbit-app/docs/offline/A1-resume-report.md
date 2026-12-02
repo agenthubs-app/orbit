@@ -27,3 +27,38 @@
 ## GitNexus
 
 仓库和工作树均为 `/Users/li/work/orbit`，显式绑定 `--repo .`。索引刷新到开工 HEAD 成功（120.2 秒）。React 屏幕/路由及测试的调用图为 UNKNOWN，已以实际 import、Expo 文件路由与行为测试补证，未把零调用当作无影响。审计函数和 inventory 文件影响 LOW：调用者为 auditReadSurfaces / 审计脚本，无列出业务流程。每次提交前均执行全工作区 detect_changes，limit=10000，检查无 partial/truncated；报告包含其他会话改动，不能把未列出的动态流程理解为无影响。
+
+## IOrbit 门禁与路由切换
+
+`iorbit.json` 全套 24/24 区域浅深 PASS。首次 Metro 尚未就绪时预检正常拒绝；就绪后完整运行没有截到欢迎页。设计侧资源加载失败曾触发脚本重载，成功加载后才截图。门禁脚本 6/6 测试通过。
+
+所有超阈带逐带保存在 `scripts/visual/ns-views/iorbit-attribution.json`；56 个 [raster] 带重新量取 3x 原图行列墨迹位移，均 ≤1 设备像素，详见 `A1-iorbit-raster-3x.json`。其余 [data] 带为原生固定底栏/输入条背后的滚动内容与设计画板底部背景不同，沿用既有 NS 外壳口径。清除已不再超阈的旧归因，尤其 io-fresh 数字“1”的旧 2pt 描述；现首屏 raw 浅 0.0033 / 深 0.0048，原胶囊带不再超阈。更新归因后对同一组截图重新比较仍 24/24 PASS（`iorbit-recheck/summary.json`，未重新截 App）。
+
+| 区域 | raw | 超阈带 | 未归因 | 结果 |
+| --- | ---: | ---: | ---: | --- |
+| io-chat-light-page | 0.0189 | 10 | 0 | PASS |
+| io-chat-light-dock | 0.0054 | 0 | 0 | PASS |
+| io-chat-light-tab | 0.0255 | 2 | 0 | PASS |
+| io-chat-dark-page | 0.0194 | 11 | 0 | PASS |
+| io-chat-dark-dock | 0.0532 | 2 | 0 | PASS |
+| io-chat-dark-tab | 0.0510 | 3 | 0 | PASS |
+| io-chat-end-light-page | 0.0162 | 7 | 0 | PASS |
+| io-chat-end-dark-page | 0.0159 | 7 | 0 | PASS |
+| io-home-light-page | 0.0034 | 1 | 0 | PASS |
+| io-home-light-tab | 0.0257 | 2 | 0 | PASS |
+| io-home-dark-page | 0.0049 | 2 | 0 | PASS |
+| io-home-dark-tab | 0.0511 | 3 | 0 | PASS |
+| io-home-end-light-page | 0.0055 | 2 | 0 | PASS |
+| io-home-end-dark-page | 0.0062 | 2 | 0 | PASS |
+| io-list-light-page | 0.0094 | 4 | 0 | PASS |
+| io-list-light-tab | 0.0209 | 2 | 0 | PASS |
+| io-list-dark-page | 0.0094 | 4 | 0 | PASS |
+| io-list-dark-tab | 0.0216 | 2 | 0 | PASS |
+| io-fresh-light-page | 0.0033 | 1 | 0 | PASS |
+| io-fresh-light-tab | 0.0257 | 2 | 0 | PASS |
+| io-fresh-dark-page | 0.0048 | 2 | 0 | PASS |
+| io-fresh-dark-tab | 0.0511 | 3 | 0 | PASS |
+| io-fresh-end-light-page | 0.0031 | 1 | 0 | PASS |
+| io-fresh-end-dark-page | 0.0038 | 2 | 0 | PASS |
+
+过门禁后才将 `app/ai/[id].tsx` 接到 `NsIOrbitConversationScreen`，保留全部参数、私有路由边界、prefill/send intent、身份与 focus/cookie/server 隔离逻辑。渲染断言改为新结构，保留全部业务行为：实际新路由 111/111（`ai-route-after.log`），对照原路由 111/111。NS 原生/浏览器离线与任务离线组合 24/24（`offline-pages.log`）；未执行真实模型发送或生产写入。
