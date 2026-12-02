@@ -97,3 +97,14 @@
 - 新离线消费者审计缺项已单列为共享交接，不算通过；两份共用表完成登记以及两套像素验收完成前，不切业务路由。没有新增 API/迁移、调用付费模型、推送或部署。
 
 本次按三件分开提交（不 push）：门禁修复 `8f8bbbec2`；iOrbit 候选 Screen `774d4f1ca`；任务详情候选及本节随后单独提交。两条业务路由的文件均未改变，最终 JSON 会给出第三个提交号。每次提交前均执行 `detect_changes(scope=all, limit=10000)`，原始结果在 `/tmp/orbit-A1/detect-commit-{1,2,3}.json`；没有 partial/truncated。后两次图结果出现 0 个关联流程，不代表新文件无影响：新/动态 React 调用缺少索引调用边，仍以既有引用和上述行为验证为证据，不删除原屏幕。
+
+
+### A1 · 12-02 续跑完成
+
+- 本轮在前次三个提交基础上继续；控制器去重 `55bb71288`、离线审计登记 `772332055`、iOrbit 切换与门禁证据 `5f7982671`，任务详情及本节随最后一件单独提交；均不 push。
+- iOrbit 浅深 24/24 区域 PASS，含 io-fresh；tnum 胶囊旧超阈带消失，fresh 首屏 raw 浅 0.0033 / 深 0.0048。56 个 raster 带复量 ≤1 设备像素后更新归因，过门禁后已切 `/ai/[id]`。
+- `NsIOrbitConversationScreen` 1792→816 行，直接 import 原屏导出的 `useAiConversationController`；新旧共用读取、分页、journal、身份守卫与写入回执。原屏文件仍承载共用 hook 与旧视图测试，保留。
+- 任务详情 14/15 的浅深首屏/滚动/删除面板 8/8 区域 PASS，raw 0.0068–0.0118。修正半像素设计截图原点、期限 inline 行盒与局部标题基线；23 个 raster 带复量 ≤1 设备像素后登记。过门禁后已切 `/tasks/[id]`，`?edit=1` 和私有边界保留。旧 TaskDetailScreen 有既有测试/审计引用，且不在本批删除授权内，未删。
+- 审计两份共享表已按本轮授权落地。NS iOrbit 通过原控制器审计，不再有重复 transport 别名；任务详情 10 个面与 95/96 行锚点已登记。全局诊断 unregistered 41→25、invalid 6→3，无新增、A1 缺项归零；范围外缺项及既有不同消费者的任务写策略冲突留给协调者，不冒称全局审计通过。
+- 行为：原 AI 路由 111/111→共用 hook 后 111/111→新路由 111/111；任务 Screen 35/35→实际新路由+model 35/35；原生/浏览器离线组合 24/24；接线/分页 15/15；门禁脚本 6/6。完整类型检查只报既有 ios-scene-lifecycle-config:47；路由覆盖 12/13（既有 people 未登记），审计 27/28（范围外 actual consumers），文案/图标 9/10（既有 agent-ledger）。
+- 完整逐区域 raw、逐带归因、前后测试、截图路径与另一端影响：`repos/orbit-app/docs/offline/A1-resume-report.md`；原始证据 `/tmp/orbit-A1-resume/`。没有更改 Web/API/契约，没有生产写入、付费模型调用、推送或部署。未覆盖其他会话的未提交文件；Metro :8093 保留。

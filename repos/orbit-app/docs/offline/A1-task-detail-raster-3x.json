@@ -1,0 +1,163 @@
+[
+  {
+    "key": "task-detail-light-page",
+    "band": 11,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0552
+  },
+  {
+    "key": "task-detail-light-page",
+    "band": 0,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0339
+  },
+  {
+    "key": "task-detail-light-page",
+    "band": 5,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0277
+  },
+  {
+    "key": "task-detail-light-page",
+    "band": 3,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.026
+  },
+  {
+    "key": "task-detail-light-page",
+    "band": 12,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0221
+  },
+  {
+    "key": "task-detail-dark-page",
+    "band": 11,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0539
+  },
+  {
+    "key": "task-detail-dark-page",
+    "band": 0,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0381
+  },
+  {
+    "key": "task-detail-dark-page",
+    "band": 3,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0309
+  },
+  {
+    "key": "task-detail-dark-page",
+    "band": 5,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0274
+  },
+  {
+    "key": "task-detail-dark-page",
+    "band": 12,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0218
+  },
+  {
+    "key": "task-detail-end-light-page",
+    "band": 4,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0611
+  },
+  {
+    "key": "task-detail-end-light-page",
+    "band": 1,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0362
+  },
+  {
+    "key": "task-detail-end-light-page",
+    "band": 9,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.026
+  },
+  {
+    "key": "task-detail-end-dark-page",
+    "band": 4,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0596
+  },
+  {
+    "key": "task-detail-end-dark-page",
+    "band": 1,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0348
+  },
+  {
+    "key": "task-detail-end-dark-page",
+    "band": 9,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0257
+  },
+  {
+    "key": "task-detail-end-dark-page",
+    "band": 16,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0202
+  },
+  {
+    "key": "task-delete-light-sheet",
+    "band": 2,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0264
+  },
+  {
+    "key": "task-delete-light-sheet",
+    "band": 6,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0244
+  },
+  {
+    "key": "task-delete-light-sheet",
+    "band": 3,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0221
+  },
+  {
+    "key": "task-delete-dark-sheet",
+    "band": 2,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0291
+  },
+  {
+    "key": "task-delete-dark-sheet",
+    "band": 3,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0264
+  },
+  {
+    "key": "task-delete-dark-sheet",
+    "band": 6,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0213
+  }
+]

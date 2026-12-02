@@ -62,3 +62,37 @@
 | io-fresh-end-dark-page | 0.0038 | 2 | 0 | PASS |
 
 过门禁后才将 `app/ai/[id].tsx` 接到 `NsIOrbitConversationScreen`，保留全部参数、私有路由边界、prefill/send intent、身份与 focus/cookie/server 隔离逻辑。渲染断言改为新结构，保留全部业务行为：实际新路由 111/111（`ai-route-after.log`），对照原路由 111/111。NS 原生/浏览器离线与任务离线组合 24/24（`offline-pages.log`）；未执行真实模型发送或生产写入。
+
+## Task 详情门禁与路由切换
+
+画板 14/15，首屏/滚动/删除面板 × 浅深，共 8 个区域。三轮原生截图均保留：
+
+1. `task-detail/`：2/8 PASS。设计画框绝对 y 为 15014.5 / 16094.5，截图原点取整使内容整体偏约 1pt，不能当作 App 布局或 raster 通过。
+2. `task-detail-snap/`：启用已有 designSnap，仅移动设计画框的截图原点到整数，不改变内部样式。首屏 raw 浅 0.0155 / 深 0.0161。3x 核对另发现期限日期低 3 设备像素、状态高 3 像素，来源/历史标题高 2 像素，均先修真实差异。
+3. `task-detail-final/`：期限行按 CSS inline + inline-flex 的 22pt 行盒及状态盒 top+2pt 实现；无状态时仍为普通 20pt 行盒。31pt 标题行的文字下移 2/3pt，修正原生基线取整。所有剩余超阈带重新在 3x 原图量取行列墨迹投影，23 带均 ≤1 设备像素，无 data 归因。初次比较因归因尚未登记仍返回 FAIL；登记逐带证据后，使用同一组原生截图重算，8/8 PASS（`task-detail-recheck/summary.json`），没有追加第四轮 App 截图。
+
+| 区域 | raw | 超阈带 | 未归因 | 结果 |
+| --- | ---: | ---: | ---: | --- |
+| task-detail-light-page | 0.0106 | 5 | 0 | PASS |
+| task-detail-light-bar | 0.0072 | 0 | 0 | PASS |
+| task-detail-dark-page | 0.0118 | 5 | 0 | PASS |
+| task-detail-dark-bar | 0.0068 | 0 | 0 | PASS |
+| task-detail-end-light-page | 0.0089 | 3 | 0 | PASS |
+| task-detail-end-dark-page | 0.0097 | 4 | 0 | PASS |
+| task-delete-light-sheet | 0.0096 | 3 | 0 | PASS |
+| task-delete-dark-sheet | 0.0101 | 3 | 0 | PASS |
+
+归因：`scripts/visual/ns-views/task-detail-attribution.json`，3x 数值：`A1-task-detail-raster-3x.json`。测量方法：3x 区域按 30pt 带裁切，用每带的主背景色分离墨迹，取行/列投影的最小误差位移（搜索 ±9 设备像素）；deadline 与标题另外量取局部字形边界。脚本和局部截图均在证据根目录中。IOrbit 使用同一测量方法。
+
+8/8 PASS 后才切 `app/tasks/[id].tsx` → `NsTaskDetailScreen`，保留 withOrbitPrivateRoute、原 id 参数与 `?edit=1`。行为测试改为 import 实际路由：首轮测试夹具未定义浏览器 process.env，新增加载的路由模块在渲染前报 `process is not defined`；按 AI harness 的既有方式补齐空环境桩后，任务交互+model 35/35（`task-route-final.log`），对照切换前 Screen 基线 35/35。修改了测试的环境边界，没有绕过产品鉴权或引导守卫。来源笔记、版本保护、409、草稿与提醒测试均保留。
+
+原 `TaskDetailScreen` 保留：仍有既有测试/审计引用，且本批没有删除该文件的写入授权。其 upstream impact 为 UNKNOWN，已用文本搜索确认实际引用，不把空调用集当作可删证据。页面现有数据缺口仍按 §9 与 Web 既定口径：不编造「約束」要点或变更历史副行。
+
+## 最终检查与交接
+
+- 路由覆盖/离线页面登记：前 12/13 → 后 12/13，唯一失败均为既有 `app/events/[id]/people.tsx` 未登记（`routes-before.log` / `routes-after.log`）。新 showcase 的既有登记与生成文档保持一致。
+- 完整类型检查两次均经 gate-lock，路由切换后仍只有 `ios-scene-lifecycle-config.test.ts:47 TS18048`（`tsc-final.log`），无新增错误。
+- 文案/图标检查 9/10，唯一失败为已知 `src/view-models/agent-ledger.ts: 46 > 42`（`copy-icons.log`）。本批无新增硬编码文案或 Ionicons。
+- 原生像素区域总计 iOrbit 24/24、task-detail 8/8；原图与原始失败均保留，未将缺归因或错位截图记作通过。Metro :8093 运行保留。
+- Web/API 影响：没有修改另一端、接口或契约。复用现有读取/写入/账号/版本/离线策略；本批未执行生产或正式环境双端联验，不把本地路由测试写成跨端业务验收。
+- 协调者后续：只剩本报告所列范围外审计/政策冲突、people 路由登记、既有类型/文案基线；A1 自身无待定产品取舍或未完成路由。

@@ -27,6 +27,10 @@ const state = window.fixture = {
   switchClient() { client = { ...client }; emit(); }
 };
 export const useLocalSearchParams = () => { rerender(); return { id: state.task.id, edit: new URLSearchParams(location.search).has("detail") ? undefined : "1" }; };
+export const useGlobalSearchParams = useLocalSearchParams;
+export const usePathname = () => "/tasks/" + state.task.id;
+export const Redirect = ({ href }) => <div role="status">{String(href)}</div>;
+export const Stack = () => null;
 export const useRouter = () => ({ replace(path) { state.navigation.push(path); }, push(path) { state.navigation.push(path); } });
 // Navigation boundary for leaving the screen (header back, swipe, router.back): 0126.
 // Mirrors react-navigation: while prevented, leaving calls the callback instead.
@@ -84,11 +88,11 @@ export const randomUUID = () => window.crypto.randomUUID();
 test.before(async () => {
   const result = await build({
     stdin: {
-      contents: `import React from "react"; import { createRoot } from "react-dom/client"; import { NsTaskDetailScreen as TaskDetailScreen } from "./src/ns/pages/task-detail/NsTaskDetailScreen"; import { OrbitLocaleContext } from "./src/i18n/OrbitLocaleContext"; import { createTranslator } from "./src/i18n/messages"; const root = createRoot(document.getElementById("root")); window.unmountScreen = () => root.unmount(); root.render(new URLSearchParams(location.search).get("lang") === "ja" ? <OrbitLocaleContext.Provider value={{ language: "ja", t: createTranslator("ja") }}><TaskDetailScreen /></OrbitLocaleContext.Provider> : <TaskDetailScreen />);`,
+      contents: `import React from "react"; import { createRoot } from "react-dom/client"; import TaskDetailScreen from "./app/tasks/[id]"; import { OrbitLocaleContext } from "./src/i18n/OrbitLocaleContext"; import { createTranslator } from "./src/i18n/messages"; const root = createRoot(document.getElementById("root")); window.unmountScreen = () => root.unmount(); root.render(new URLSearchParams(location.search).get("lang") === "ja" ? <OrbitLocaleContext.Provider value={{ language: "ja", t: createTranslator("ja") }}><TaskDetailScreen /></OrbitLocaleContext.Provider> : <TaskDetailScreen />);`,
       resolveDir: process.cwd(), loader: "tsx",
     },
     bundle: true, write: false, format: "iife", jsx: "automatic",
-    define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env.NODE_ENV": '"test"', __DEV__: "false" },
+    define: { __ORBIT_LEGACY_TEST_LANGUAGE__: '"zh"', "process.env": "{}", "process.env.NODE_ENV": '"test"', __DEV__: "false" },
     plugins: [nativeUiStubs, {
       name: "task-screen-boundaries",
       setup(plugin) {

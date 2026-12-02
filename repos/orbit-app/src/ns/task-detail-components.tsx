@@ -56,7 +56,7 @@ export function NsTaskKeyValue({ label, children, action }: { label: string; chi
 }
 export function NsTaskDue({ text, overdue }: { text: string; overdue: string | null }) {
   const { s } = useStyles();
-  return <View style={s.due}><NsText maxFontSizeMultiplier={1} style={s.p14}>{text}</NsText>{overdue ? <View style={s.status}><View style={s.dot} /><NsText maxFontSizeMultiplier={1} style={s.statusText}>{overdue}</NsText></View> : null}</View>;
+  return <View style={[s.due, overdue ? s.dueWithStatus : null]}><NsText maxFontSizeMultiplier={1} style={s.p14}>{text}</NsText>{overdue ? <View style={s.status}><View style={s.dot} /><NsText maxFontSizeMultiplier={1} style={s.statusText}>{overdue}</NsText></View> : null}</View>;
 }
 export function NsTaskNotes({ label, text }: { label: string; text: string }) {
   const { s } = useStyles();
@@ -64,7 +64,7 @@ export function NsTaskNotes({ label, text }: { label: string; text: string }) {
 }
 export function NsTaskSectionHead({ title, list = false }: { title: string; list?: boolean }) {
   const { s } = useStyles();
-  return <View style={[s.ch, list && s.chList]}><NsText accessibilityRole="header" maxFontSizeMultiplier={1} style={s.b14}>{title}</NsText></View>;
+  return <View style={[s.ch, list && s.chList]}><NsText accessibilityRole="header" maxFontSizeMultiplier={1} style={[s.b14, s.sectionTitle]}>{title}</NsText></View>;
 }
 export function NsTaskSource({ source, onPress }: { source: NonNullable<NsTaskDetailData["source"]>; onPress?: () => void }) {
   const { s, c } = useStyles();
@@ -106,8 +106,11 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   kv: { minHeight: 36, paddingVertical: 4, gap: 10, flexDirection: "row", alignItems: "center" },
   kvLabel: { width: 84, color: c.ink2, fontSize: 12, lineHeight: 18 },
   kvValue: { flex: 1, minWidth: 0 },
-  due: { flexDirection: "row", alignItems: "center", gap: 4 },
-  status: { flexDirection: "row", alignItems: "center", gap: 5 },
+  // Adding the inline-flex status makes the CSS line box 22pt; its box starts
+  // 2pt below the line's top. A date without the badge keeps its 20pt line box.
+  due: { flexDirection: "row", alignItems: "flex-start", gap: 4 },
+  dueWithStatus: { height: 22 },
+  status: { marginTop: 2, flexDirection: "row", alignItems: "center", gap: 5 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: c.ink },
   statusText: { color: c.ink, fontSize: 12, lineHeight: 20, fontWeight: "600" },
   field: { gap: 6 },
@@ -116,6 +119,9 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   notesText: { color: c.ink, fontSize: 14, lineHeight: 22 },
   ch: { height: 31, flexDirection: "row", alignItems: "center", marginBottom: 10 },
   chList: { marginBottom: 2 },
+  // CSS centers a 20pt line in a 31pt row; the native text baseline rounds up
+  // differently. Measured on the 3x original: move the title down 2 device pixels.
+  sectionTitle: { transform: [{ translateY: 2 / 3 }] },
   sourceRow: { flexDirection: "row", alignItems: "flex-start", gap: 10, paddingVertical: 9 },
   sourceIcon: { width: 32, height: 32, borderRadius: 10, backgroundColor: c.well, alignItems: "center", justifyContent: "center" },
   sourceMain: { flex: 1, minWidth: 0, gap: 2 },
