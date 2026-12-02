@@ -52,7 +52,7 @@ export const TF = {
   todayRest: { ja: " · 今日中 {n} 件", zh: " · 今天到期 {n} 项", en: " · {n} due today" },
   noOverdue: { ja: "期限切れはありません", zh: "没有逾期", en: "Nothing overdue" },
   calendar: { ja: "カレンダー", zh: "日历", en: "Calendar" },
-  todo: { ja: "To-do", zh: "待办", en: "To-do" },
+  todo: { ja: "To-do", zh: "To-do", en: "To-do" },
   plan: { ja: "プラン", zh: "计划", en: "Plan" },
   memo: { ja: "メモ", zh: "笔记", en: "Notes" },
   nextMove: { ja: "次の一手", zh: "下一步", en: "Next step" },
