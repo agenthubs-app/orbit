@@ -58,10 +58,14 @@ export function NsHomeWorkspace({ main, mobile: mobileContent, visualFixture = f
   const fixtureOn = nsDesignFixtureOn("search", { NODE_ENV: process.env.NODE_ENV, ORBIT_REDESIGN_MOCK: process.env.NEXT_PUBLIC_ORBIT_NS_GLOBAL_FIXTURE ?? (pages.includes("search") ? "ns-search" : "") }) && search?.get("nsgHome") === "1";
   const widgetVariant = fixtureOn ? search?.get("nsgWidgets") : null;
   const [widgetFixtures, setWidgetFixtures] = useState<Partial<Record<HomeOptionalKey, HomeWidgetState>>>({});
+  const [widgetLoadingBase, setWidgetLoadingBase] = useState<ReturnType<typeof import("../../../../../shared/mock/ns-design/home-widgets")["homeWidgetsDesktopLoadingFixture"]> | null>(null);
   useEffect(() => {
-    if (!widgetVariant) { setWidgetFixtures({}); return; }
+    if (!widgetVariant) { setWidgetFixtures({}); setWidgetLoadingBase(null); return; }
     let alive = true;
-    void import("../../../../../shared/mock/ns-design/home-widgets").then(m => { if (alive) setWidgetFixtures(m.homeWidgetsFixture(widgetVariant)); });
+    void import("../../../../../shared/mock/ns-design/home-widgets").then(m => { if (alive) {
+      setWidgetFixtures(m.homeWidgetsFixture(widgetVariant));
+      setWidgetLoadingBase(widgetVariant === "loading" ? m.homeWidgetsDesktopLoadingFixture() : null);
+    } });
     return () => { alive = false; };
   }, [widgetVariant]);
   const widgetSlots = () => initialSlots().map(slot => isHomeOptional(slot.key) && (widgetVariant === "pair" ? ["pending", "week"].includes(slot.key) : widgetVariant === "notes" ? ["memo", "nextAction"].includes(slot.key) : true) ? { ...slot, hidden: false } : slot);
@@ -130,10 +134,11 @@ export function NsHomeWorkspace({ main, mobile: mobileContent, visualFixture = f
   const close = (key: Widget) => <span className="ib3 xs" data-no-drag title={t(C.remove)} aria-label={`${title(key)} · ${t(C.remove)}`} {...go(() => remove(key), resource.saving)}><I n="x" /></span>;
   const slot = (target = false) => <div className={mobile ? `mw-slot${target ? " tgt" : ""}` : `drop gl-slot${target ? " gl-tgt" : ""}`} {...go(() => setLibrary(true), resource.saving)}>{mobile ? null : <I n="plus" />}<b>{t(target ? C.move : C.slot)}</b>{target ? null : <span>{t(C.slotHint)}</span>}</div>;
   const original = findCards(main);
+  const baseFixture = widgetVariant === "loading" && !editing ? widgetLoadingBase : fixture;
   const optional = (key: HomeOptionalKey, small: boolean, header?: ReactNode, containerProps?: HTMLAttributes<HTMLDivElement>) => <HomeWidget key={key} widget={key} mobile={small} header={header} actions={widgetActions.actions} fixture={widgetVariant ? widgetFixtures[key] ?? { kind: "loading" } : undefined} containerProps={containerProps} />;
-  if (widgetVariant && fixture) for (const key of ["pastEvents", "today", "growNetwork", "intro", "askOrbit"] as Widget[]) {
+  if (widgetVariant && baseFixture) for (const key of ["pastEvents", "today", "growNetwork", "intro", "askOrbit"] as Widget[]) {
     const more = key === "pastEvents" || key === "today" ? <a>{t({ ja: "すべて {n}", zh: "全部 {n}", en: "All {n}" }, { n: key === "pastEvents" ? 4 : 3 })}<I n="right" /></a> : key === "intro" ? <span className="btn3 xs"><I n="pen" />{t(C.edit)}</span> : null;
-    original.set(key, <div className={`card hov${key === "intro" ? " lift" : ""}`}><div className="ch"><b>{title(key)}</b><span className="sp" />{more}</div><NsGlobalFixtureBackdrop nodes={fixture.desktopBodies[key]!} /></div>);
+    original.set(key, <div className={`card hov${key === "intro" ? " lift" : ""}`}><div className="ch"><b>{title(key)}</b><span className="sp" />{more}</div><NsGlobalFixtureBackdrop nodes={baseFixture.desktopBodies[key]!} /></div>);
   }
   const previewDrag = fixtureOn && !widgetVariant && !library;
   const card = (key: Widget, index: number) => {
@@ -166,7 +171,7 @@ export function NsHomeWorkspace({ main, mobile: mobileContent, visualFixture = f
   const baseCards = slots.filter(slot => !slot.hidden && known(slot.key) && !isHomeOptional(slot.key) && original.has(slot.key as Widget)).map(slot => original.get(slot.key as Widget)!);
   const optionalCards = slots.filter(slot => !slot.hidden && isHomeOptional(slot.key)).map(slot => optional(slot.key as HomeOptionalKey, false));
   const savedGrid = (resource.layout.webCustomizedAt && !visualFixture || visible.some(slot => isHomeOptional(slot.key)) || widgetVariant) ? <div className="grid"><div className="col">{baseCards[0]}<div className="split">{baseCards.slice(1,3)}</div></div><div className="col">{baseCards.slice(3)}{optionalCards}</div></div> : null;
-  const normalMain = widgetVariant && fixture ? <><div className="top"><h2>{fixture.greeting}</h2><span className="sub">{fixtureDate ? t(fixtureDate) : null}</span><span className="sp" /><span className="btn3" {...go(enter)}><I n="grid" />{t({ ja: "編集", zh: "编辑", en: "Edit" })}</span></div><NsGlobalFixtureBackdrop nodes={fixture.desktopKpis} />{savedGrid}</> : Children.map(main, node => isValidElement<ElementProps>(node) && typeof node.type === "symbol" ? cloneElement(node, {}, Children.map(node.props.children, child => isValidElement<ElementProps>(child) && child.props.className === "top" ? cloneElement(child, {}, Children.map(child.props.children, button => isValidElement<ElementProps>(button) && button.props.className === "btn3" ? cloneElement(button, go(enter)) : button)) : isValidElement<ElementProps>(child) && child.props.className === "grid" && savedGrid ? savedGrid : child)) : node);
+  const normalMain = widgetVariant && fixture && baseFixture ? <><div className="top"><h2>{fixture.greeting}</h2><span className="sub">{fixtureDate ? t(fixtureDate) : null}</span><span className="sp" /><span className="btn3" {...go(enter)}><I n="grid" />{t({ ja: "編集", zh: "编辑", en: "Edit" })}</span></div><NsGlobalFixtureBackdrop nodes={baseFixture.desktopKpis} />{savedGrid}</> : Children.map(main, node => isValidElement<ElementProps>(node) && typeof node.type === "symbol" ? cloneElement(node, {}, Children.map(node.props.children, child => isValidElement<ElementProps>(child) && child.props.className === "top" ? cloneElement(child, {}, Children.map(child.props.children, button => isValidElement<ElementProps>(button) && button.props.className === "btn3" ? cloneElement(button, go(enter)) : button)) : isValidElement<ElementProps>(child) && child.props.className === "grid" && savedGrid ? savedGrid : child)) : node);
   const mobileParts = flatten(mobileContent);
   const normalMobile = widgetVariant ? <>{mobileParts.filter(node => node.props["data-ns-home-key"] === "growNetwork")}{slots.filter(slot => !slot.hidden && isHomeOptional(slot.key)).map(slot => optional(slot.key as HomeOptionalKey, true))}</> : resource.layout.webCustomizedAt && !visualFixture
     ? <>{mobileParts.filter(node => !node.props["data-ns-home-key"])}{slots.filter(slot => !slot.hidden && !isHomeOptional(slot.key)).flatMap(slot => mobileParts.filter(node => node.props["data-ns-home-key"] === slot.key))}{slots.filter(slot => !slot.hidden && isHomeOptional(slot.key)).map(slot => optional(slot.key as HomeOptionalKey, true))}</>

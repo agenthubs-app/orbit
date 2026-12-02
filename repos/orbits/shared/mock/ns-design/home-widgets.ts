@@ -2,6 +2,38 @@
 import type { HomeOptionalKey, HomeWidgetState } from "../../../app/(app)/app/orbit-ns/home/home-widgets-model";
 import { homeFallbackMoves } from "../../../app/(app)/app/orbit-ns/home/home-widgets-model";
 import type { NsDecision } from "../../../app/(app)/app/orbit-ns/tasks/tasks-vm";
+import type { NsDesignNode } from "../../../app/(app)/app/orbit-ns/global/NsGlobalFixtureBackdrop";
+import { homeEditorFixture } from "./global-home-editor";
+
+/** Desktop #48 uses homePage({sk:true}); static doors and ask prompts stay visible. */
+export function homeWidgetsDesktopLoadingFixture(): { desktopBodies: Record<string, NsDesignNode[]>; desktopKpis: NsDesignNode[] } {
+  // The source satisfies this schema; widen its inferred per-element attribute unions before mapping.
+  const base = homeEditorFixture as { desktopBodies: Record<string, NsDesignNode[]>; desktopKpis: NsDesignNode[] };
+  const node = (tag: string, attrs: Record<string, string>, children: NsDesignNode[] = []): NsDesignNode => ({ tag, attrs, children });
+  const bone = (style = "", circle = false) => node("span", { class: circle ? "bone c" : "bone", ...(style ? { style } : {}) });
+  const stack = (children: NsDesignNode[], style = "") => node("div", { class: "gl-skc", ...(style ? { style } : {}) }, children);
+  return {
+    desktopBodies: {
+      ...base.desktopBodies,
+      pastEvents: [node("div", { class: "evs" }, Array.from({ length: 3 }, () => stack([
+        bone("height:120px;border-radius:12px"), bone("width:80%"), bone("width:55%"),
+      ])))],
+      today: [node("div", {}, Array.from({ length: 3 }, () => node("div", { class: "gl-sk" }, [
+        bone("width:24px;height:24px", true), node("div", { class: "tx" }, [bone("width:70%"), bone("width:45%")]),
+      ])))],
+      intro: [node("div", { class: "gl-sk" }, [
+        bone("width:36px;height:36px", true), node("div", { class: "tx" }, [bone("width:50%"), bone("width:70%")]),
+      ]), stack([bone(), bone("width:80%")])],
+    },
+    desktopKpis: base.desktopKpis.map(group => typeof group === "string" ? group : ({ ...group, children: group.children.map(kpi => {
+      if (typeof kpi === "string") return kpi;
+      return { ...kpi, children: [kpi.children[0]!, stack([
+        bone("width:56px;height:30px;border-radius:8px"), bone("width:100%;height:28px"), bone("width:70%"),
+      ], "margin-top:10px")] };
+    }) })),
+  };
+}
+
 const decision = (key: string, icon: string, mobileIcon: string, src: NsDecision["src"], title: string, sub: string, yes: NsDecision["yes"], no: NsDecision["no"]): NsDecision => ({ key, icon, mobileIcon, src, title, sub, yes, no });
 export function homeWidgetsFixture(variant: string): Record<HomeOptionalKey, HomeWidgetState> {
   if (variant === "loading") return { pending: { kind: "loading" }, week: { kind: "loading" }, memo: { kind: "loading" }, nextAction: { kind: "loading" } };
