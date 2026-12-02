@@ -2,6 +2,7 @@
 
 // iOrbit 一级页（新风格 P6）入口：演示数据（门禁）传 fixture；否则接现有数据（iorbit-live.tsx）。
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 import type { NsIOrbitFixtureVariant } from "../../../../../shared/mock/ns-design/iorbit";
 import { useOrbitLanguage } from "../../orbit-language-context";
@@ -21,12 +22,15 @@ export function NsIOrbit({ fixture, accountName = null, agentV1 = false, initial
 
 function NsIOrbitLive(props: { accountName: string | null; agentV1: boolean; initialHistoryOpen: boolean }) {
   const { vm, act, initializing } = useNsIOrbitLive(props);
-  const information = useNsIOrbitInformation(vm.noConversations && !vm.inChat);
-  return initializing ? <NsIOrbitLoading /> : <NsIOrbitView vm={{ ...vm, information }} act={act} />;
+  const params = useSearchParams();
+  const openingNewChat = !params?.get("c") && !params?.get("session");
+  const { information, pending } = useNsIOrbitInformation(!vm.inChat && (vm.noConversations || (initializing && openingNewChat)), true);
+  return initializing ? <NsIOrbitLoading name={vm.name} composer={act.composer} /> : <NsIOrbitView vm={{ ...vm, information }} act={act} informationPending={pending} />;
 }
 
 /** 示例数据按需加载（`import()`），加载完才画。 */
 function NsIOrbitFixtureLoader({ variant }: { variant: NsIOrbitFixtureVariant }) {
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const [vm, setVm] = useState<NsIOrbitVM | null>(null);
   useEffect(() => {
     let live = true;
@@ -35,7 +39,7 @@ function NsIOrbitFixtureLoader({ variant }: { variant: NsIOrbitFixtureVariant })
     else void import("../../../../../shared/mock/ns-design/iorbit").then((m) => { if (live) setVm(m.nsIOrbitDesignFixture(variant)); });
     return () => { live = false; };
   }, [variant]);
-  return vm ? <NsIOrbitFixture vm={vm} list={variant === "list"} /> : <NsIOrbitLoading />;
+  return vm ? <NsIOrbitFixture vm={vm} list={variant === "list"} /> : <NsIOrbitLoading composer={{ value: "", disabled: true, inputRef, set: () => undefined, send: () => undefined, plus: { expanded: false, onClick: () => undefined }, mic: { supported: true, listening: false, toggle: () => undefined } }} />;
 }
 
 /** 演示数据：不读不写，输入框可输入（看样子用），列表、按钮不做事。 */

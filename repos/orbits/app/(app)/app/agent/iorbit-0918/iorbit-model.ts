@@ -479,7 +479,8 @@ function currentAgentQuery() {
 
 function currentAgentSessionId() {
   if (typeof window === "undefined") return "";
-  return new URLSearchParams(window.location.search).get("session") ?? "";
+  const params = new URLSearchParams(window.location.search);
+  return params.get("session") || params.get("c") || "";
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

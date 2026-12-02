@@ -4,9 +4,11 @@
 //   电脑 docs/designs/redesign-2026-10/new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html 的 build(mode) / homeMain / chatMain / convRight / composer
 //   回答卡 iorbit-cards-new-style.html 的 att / item / prog / clar / refs2（映射见 iorbit-cards.ts）
 //   手机 docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html 的 ioChat / ioHome(fresh) / ioList
-// 数据与读写见 iorbit-live.tsx（沿用旧 iOrbit 的会话、发送、停止、实时通道、确认卡接口）。样式全部来自 orbit-ns/kit（不在这里写样式）。
+// 数据与读写见 iorbit-live.tsx（沿用旧 iOrbit 的会话、发送、停止、实时通道、确认卡接口）。布局样式来自 orbit-ns/kit；加载文字的原位占位见 iorbit-loading.module.css。
 import { useEffect, useLayoutEffect, useRef, useState, Fragment, type ReactNode } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import loadingStyles from "./iorbit-loading.module.css";
 import "../kit/ns-ext-iorbit.css";
 import "../kit/ns-ext-global.css";
 import "../kit/ns-mobile-ext-mwg.css";
@@ -412,15 +414,15 @@ function ConvCard({ vm, act, t, searchRef }: { vm: NsIOrbitVM; act: NsIOrbitActi
 }
 
 /** 12-01 new-user board: read-only projection of the settings sources. */
-function InformationCard({ information, mobile = false, t }: { information: NsIOrbitVM["information"]; mobile?: boolean; t: T }) {
-  if (!information) return null;
+function InformationCard({ information, pending = false, mobile = false, t }: { information: NsIOrbitVM["information"]; pending?: boolean; mobile?: boolean; t: T }) {
+  if (!pending && (!information || (!information.goal && !information.asks.length))) return null;
   const rows = [
-    { key: "goal", label: IO_TX.currentGoal, value: information.goal },
-    { key: "asks", label: IO_TX.lookingFor, value: information.asks.join(" · ") },
+    { key: "goal", label: IO_TX.currentGoal, value: information?.goal },
+    { key: "asks", label: IO_TX.lookingFor, value: information?.asks.join(" · ") },
   ];
-  return <div className="card"><div className="ch"><b>{t(IO_TX.information)}</b><span className="sp" /><Link prefetch href="/app/settings/iorbit">{t(IO_TX.settings)}<I n="right" /></Link></div>
-    {rows.filter(row => row.value).map(row => <div key={row.key} className={mobile ? "mw-kv" : "kv2"}>
-      {mobile ? <span className="l">{t(row.label)}</span> : <div className="l"><span>{t(row.label)}</span></div>}<div className="v">{row.value}</div>
+  return <div className="card" aria-busy={pending || undefined} data-ns-iorbit-information><div className="ch"><b>{t(IO_TX.information)}</b><span className="sp" /><Link prefetch href="/app/settings/iorbit">{t(IO_TX.settings)}<I n="right" /></Link></div>
+    {rows.filter(row => pending || row.value).map(row => <div key={row.key} className={mobile ? "mw-kv" : "kv2"}>
+      {mobile ? <span className="l">{t(row.label)}</span> : <div className="l"><span>{t(row.label)}</span></div>}<div className="v">{pending ? <NsBone w="90%" h="1em" /> : row.value}</div>
     </div>)}
   </div>;
 }
@@ -485,15 +487,18 @@ function ConversationBones({ mobile = false }: { mobile?: boolean }) {
     : <div className="cvr" key={key}><NsBone w="70%" h="1lh" /><em><NsBone w="3em" h="1lh" /></em></div>)}</div>;
 }
 
-/** The destination is not known yet: keep the real shell, not a guessed welcome page.
- * No dedicated iOrbit loading board exists; reuse the same thread/card/composer
- * geometry and the page's existing bones (including .mw-sk), without ready copy.
- */
-export function NsIOrbitLoading() {
+/** Keep the new-chat skeleton in the ready presenter; only saved threads use U1. */
+export function NsIOrbitLoading({ name = null, composer: liveComposer }: { name?: string | null; composer?: NsComposer } = {}) {
   const t = useNsText();
+  const params = useSearchParams();
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const noop = () => undefined;
-  const composer: NsComposer = { value: "", set: noop, send: noop, disabled: true, inputRef };
+  const composer: NsComposer = { ...liveComposer, value: "", set: noop, send: noop, disabled: true, inputRef };
+  if (!params?.get("c") && !params?.get("session")) {
+    const vm: NsIOrbitVM = { name, inChat: false, chat: null, turns: [], groups: [], noConversations: true, listState: "loading", hasMore: false, usage: null, usagePending: true, latest: null };
+    const act: NsIOrbitActions = { menu: null, composer, context: null, mobileList: false, search: "", setSearch: noop, setMobileList: noop, newChat: noop, suggest: noop, pick: noop, more: noop, retryList: noop, toast: null };
+    return <NsIOrbitView vm={vm} act={act} initialLoading />;
+  }
   const thread = <div className="thr2" data-ns-iorbit-loading="thread" aria-busy="true">
     <div className="q"><NsBone w="12em" h="1lh" /></div>
     <div className="ans"><div className="concl"><NsBone w="90%" h="1lh" /></div><div className="concl"><NsBone w="70%" h="1lh" /></div></div>
@@ -515,7 +520,13 @@ export function NsIOrbitLoading() {
     mobileOverlay={<div className="mw-dock"><Composer c={composer} t={t} placeholder={IO_TX.placeholder} mobile /></div>} />;
 }
 
-export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { vm: NsIOrbitVM; act: NsIOrbitActions; autoMore?: boolean }) {
+/** Invisible text reserves the same wrapping and chip width as the ready content. */
+function LoadingText({ loading, children }: { loading: boolean; children: ReactNode }) {
+  if (!loading) return <>{children}</>;
+  return <span className={loadingStyles.slot} aria-hidden="true"><span className={loadingStyles.hidden}>{children}</span><span className={loadingStyles.bone}><NsBone w="100%" h="1em" /></span></span>;
+}
+
+export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, initialLoading = false, informationPending = false }: { vm: NsIOrbitVM; act: NsIOrbitActions; autoMore?: boolean; initialLoading?: boolean; informationPending?: boolean }) {
   const searchEnabled = nsUsesNewPalette(useNsPages());
   // search is fixture-only in nsEnabledPages(): its server-provided key also
   // carries the nsDesignFixtureOn("search") decision on shared dev servers.
@@ -595,7 +606,7 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
   const header = (
     <div className="phd">
       <div className="r1"><h2>iOrbit</h2><span className="sp" /></div>
-      <div className="r2">{usage || usagePending ? <div className="hm" aria-busy={usagePending || undefined}><b className="num">{usagePending ? <NsBone w="2em" h="1lh" /> : usage!.used}</b><span className="u">{t(IO_TX.timesMonth)}</span><span ref={usageAnchor} className={`pill flat${usageOpen ? " anc" : ""}`} {...(vm.secondary ? go(() => setUsageOpen(true)) : {})}>{vm.secondary ? <i className={`gl-qd${c.atLimit ? " out" : ""}`} /> : null}{usagePending ? <NsBone w="7em" h="1lh" /> : c.atLimit ? t(IO2.limit) : t(IO_TX.leftMonth, { n: usage!.left })}</span></div> : null}
+      <div className="r2">{usage || usagePending ? <div className="hm" aria-busy={usagePending || undefined}><b className="num" style={fresh ? { minWidth: "2ch" } : undefined}>{usagePending ? <NsBone w={fresh ? "2ch" : "2em"} h="1em" /> : usage!.used}</b><span className="u">{t(IO_TX.timesMonth)}</span><span ref={usageAnchor} className={`pill flat${usageOpen ? " anc" : ""}`} {...(vm.secondary ? go(() => setUsageOpen(true)) : {})}>{vm.secondary ? <i className={`gl-qd${c.atLimit ? " out" : ""}`} /> : null}{usagePending ? <NsBone w="7em" h="1lh" /> : c.atLimit ? t(IO2.limit) : t(IO_TX.leftMonth, { n: usage!.left })}</span></div> : null}
         {fresh ? null : <div className="ctx"><span className="lb">{t(IO_TX.latest)}</span><span>{vm.latest ? t(IO_TX.latestLine, { stamp: vm.latest.stamp, title: vm.latest.title }) : vm.listState === "loading" ? <NsBone w="12em" h="1lh" /> : t(IO_TX.noConv)}</span></div>}</div>
     </div>
   );
@@ -603,9 +614,9 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
   const greet = vm.name ? t(IO_TX.greetName, { name: vm.name }) : t(IO_TX.greet);
   const homeMain = (
     <div className="card io home">
-      <div className="hello"><h3>{greet}</h3>{fresh ? null : <p>{t(IO_TX.intro)}</p>}</div>
+      <div className="hello"><h3><LoadingText loading={initialLoading}>{greet}</LoadingText></h3>{fresh ? null : <p>{t(IO_TX.intro)}</p>}</div>
       <div className="cbot top">{fresh ? <>{c.chips}<Composer c={c} t={t} placeholder={IO_TX.placeholder} /></> : composerD(IO_TX.placeholder)}</div>
-      <div className="sugs">{IO_SUGGESTIONS.map((s) => <span key={s.icon} className="sug" {...go(() => act.suggest(t(s.q)), c.disabled)}><I n={s.icon} />{t(s.label)}</span>)}</div>
+      <div className="sugs">{IO_SUGGESTIONS.map((s) => <span key={s.icon} className="sug" {...go(() => act.suggest(t(s.q)), c.disabled)}><I n={s.icon} /><LoadingText loading={initialLoading}>{t(s.label)}</LoadingText></span>)}</div>
       {fresh ? null : <div className="can"><div className="cl">{t(IO_TX.can)}</div><div className="cg">{CAN.map(([icon, label, detail]) => <div key={icon} className="ci"><span className="nic s"><I n={icon} /></span><div><b>{t(label)}</b><span>{t(detail)}</span></div></div>)}</div></div>}
     </div>
   );
@@ -623,9 +634,9 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
   const desktop = <>
     {header}
     <div className="ptabs">{cvt}<span className="sp" /><div className="tb"><span className="kbh"><kbd>{shortcut}</kbd>{t(IO_TX.anywhere)}</span>{fresh ? null : <span className="btn3" {...go(act.newChat)}><I n="plus" />{t(IO_TX.newChat)}</span>}</div></div>
-    <div className={fresh ? "grid io0" : "grid"}>
+    <div className={fresh ? "grid io0" : "grid"} data-ns-iorbit-loading={initialLoading ? "initial" : undefined} aria-busy={initialLoading || undefined}>
       <div className="col">{vm.inChat ? chatMain : homeMain}</div>
-      <div className="col">{fresh ? <><div className="card listcard conv"><div className="ch"><b>{t(IO_TX.conv)}</b></div><p className="io0-empty">{t(IO_TX.noneYet)}</p></div><InformationCard information={vm.information} t={t} /></> : <ConvCard vm={vm} act={act} t={t} searchRef={searchRef} />}</div>
+      <div className="col">{fresh ? <><div className="card listcard conv"><div className="ch"><b>{t(IO_TX.conv)}</b></div><p className="io0-empty">{initialLoading ? <NsBone w="6em" h="1em" /> : t(IO_TX.noneYet)}</p></div><InformationCard information={vm.information} pending={initialLoading || informationPending} t={t} /></> : <ConvCard vm={vm} act={act} t={t} searchRef={searchRef} />}</div>
     </div>
     {toast("")}
     {c.picker}
@@ -649,14 +660,14 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true }: { 
       <div className="v"><b>{usagePending ? <NsBone w="2em" h="1lh" /> : usage!.used}<small>{t(IO_TX.timesU)}</small></b><span className="d"><span className="pill flat">{usagePending ? <NsBone w="5em" h="1lh" /> : t(IO_TX.leftN, { n: usage!.left })}</span></span></div>
       <span className="mw-pb w mw-meter lv1" style={{ ["--p" as string]: `${usage?.pct ?? 0}%` }}>{usagePending ? <NsBone w="100%" h="100%" /> : <i />}</span>
     </div> : null}
-    <div className="card mw-stack">
-      <div className="mw-hello"><b>{greet}</b>{fresh ? null : <span>{t(IO_TX.intro)}</span>}</div>
+    <div className="card mw-stack" data-ns-iorbit-loading={initialLoading ? "initial" : undefined} aria-busy={initialLoading || undefined}>
+      <div className="mw-hello"><b><LoadingText loading={initialLoading}>{greet}</LoadingText></b>{fresh ? null : <span>{t(IO_TX.intro)}</span>}</div>
       {c.chips}
       <Composer c={c} t={t} placeholder={IO_TX.placeholder} mobile />
       {fresh ? null : context}
-      <div>{IO_SUGGESTIONS.map((s) => <div key={s.icon} className="mw-q" {...go(() => act.suggest(t(s.q)), c.disabled)}><span className="qi"><I n={s.icon} /></span><span>{t(s.label)}</span><I n="right" /></div>)}</div>
+      <div>{IO_SUGGESTIONS.map((s) => <div key={s.icon} className="mw-q" {...go(() => act.suggest(t(s.q)), c.disabled)}><span className="qi"><I n={s.icon} /></span><span><LoadingText loading={initialLoading}>{t(s.label)}</LoadingText></span><I n="right" /></div>)}</div>
     </div>
-    {fresh ? <InformationCard information={vm.information} mobile t={t} /> : <><div className="card"><div className="ch"><b>{t(IO_TX.can)}</b><span className="sp" /></div>
+    {fresh ? <InformationCard information={vm.information} pending={initialLoading || informationPending} mobile t={t} /> : <><div className="card"><div className="ch"><b>{t(IO_TX.can)}</b><span className="sp" /></div>
       <div className="mw-tiles c2">{CAN.map(([icon, label, detail]) => <div key={icon}><span className="ai"><I n={icon} /></span><b>{t(label)}</b><span>{t(detail)}</span></div>)}</div></div>
     <div className="card mw-list"><div className="ch"><b>{t(IO_TX.conv)}</b><span className="sp" />{vm.noConversations ? null : <a {...go(() => act.setMobileList(true))}>{t(IO_TX.all)}<I n="right" /></a>}</div>
       {vm.noConversations ? <div className="mw-empty"><span className="mw-ic"><I n="sparkle" /></span><b>{t(IO_TX.noConv)}</b><span>{t(IO_TX.noConvAbove)}</span></div>

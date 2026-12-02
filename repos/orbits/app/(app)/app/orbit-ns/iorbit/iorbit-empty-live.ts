@@ -28,25 +28,27 @@ export async function readNsIOrbitInformation(fetcher: typeof fetch = fetch, sig
   return { goal: plan.current?.goal ?? null, asks: profile.profile?.seeking ?? [] };
 }
 
-/** Read only while the resolved, unfiltered history is empty. Never expose another account's answer. */
-export function useNsIOrbitInformation(active: boolean): Information | null {
+/** Reserve the information card while opening a new chat; keep account-scoped answers isolated. */
+export function useNsIOrbitInformation(active: boolean, status: true): { information: Information | null; pending: boolean };
+export function useNsIOrbitInformation(active: boolean): Information | null;
+export function useNsIOrbitInformation(active: boolean, status = false) {
   const { account, ready } = useSharedReadAccount();
-  const [state, setState] = useState<{ owner: string | null; value: Information | null }>(() => ({ owner: account, value: lastAnswer<Information>(KEY) ?? null }));
+  const [state, setState] = useState<{ owner: string | null; value: Information | null; settled: boolean }>(() => ({ owner: account, value: lastAnswer<Information>(KEY) ?? null, settled: Boolean(lastAnswer<Information>(KEY)) }));
   useEffect(() => {
     if (!active || !ready || !account) return;
     let alive = true;
     let reading = false;
     const controller = new AbortController();
     const valid = () => alive && account === getSharedReadAccount();
-    setState({ owner: account, value: lastAnswer<Information>(KEY) ?? null });
+    setState({ owner: account, value: lastAnswer<Information>(KEY) ?? null, settled: Boolean(lastAnswer<Information>(KEY)) });
     const refresh = async (force = true) => {
       if (reading || (!force && lastAnswer<Information | null>(KEY) && answerFresh(KEY, FRESH.slow))) return;
       reading = true;
       try {
         const value = await sharedRead(KEY, signal => readNsIOrbitInformation(fetch, signal), controller.signal);
-        if (valid()) { rememberAnswer(KEY, value); setState({ owner: account, value }); }
+        if (valid()) { rememberAnswer(KEY, value); setState({ owner: account, value, settled: true }); }
       } catch {
-        if (valid()) { rememberAnswer(KEY, null); setState({ owner: account, value: null }); }
+        if (valid()) { rememberAnswer(KEY, null); setState({ owner: account, value: null, settled: true }); }
       } finally { reading = false; }
     };
     void refresh(false);
@@ -55,5 +57,7 @@ export function useNsIOrbitInformation(active: boolean): Information | null {
     window.addEventListener("focus", focus);
     return () => { alive = false; controller.abort(); off(); window.removeEventListener("focus", focus); };
   }, [active, ready, account]);
-  return active && ready && account && state.owner === account ? state.value : null;
+  const owned = ready && account && state.owner === account;
+  const information = active && owned ? state.value : null;
+  return status ? { information, pending: active && (!owned || !state.settled) } : information;
 }

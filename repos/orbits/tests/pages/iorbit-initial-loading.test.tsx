@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { act } from "react-test-renderer";
+import { act, create } from "react-test-renderer";
+import { useNsIOrbitInformation } from "../../app/(app)/app/orbit-ns/iorbit/iorbit-empty-live";
+import { clearAnswers } from "../../app/(app)/app/orbit-last-answer";
+import { setSharedReadAccount } from "../../app/(app)/app/orbit-shared-read";
 import { useNsIOrbitLive } from "../../app/(app)/app/orbit-ns/iorbit/iorbit-live";
 import { mountAgent } from "./app-agent-characterization-harness";
 
-for (const result of ["conversation", "missing", "failure"] as const) {
-  test(`iOrbit keeps its initial skeleton until the requested session settles: ${result}`, async (t) => {
+for (const query of ["session", "c"]) for (const result of ["conversation", "missing", "failure"] as const) {
+  test(`iOrbit keeps its initial skeleton until the requested session settles: ${query} / ${result}`, async (t) => {
     let screen!: ReturnType<typeof useNsIOrbitLive>;
     function Probe() {
       screen = useNsIOrbitLive({ accountName: null, agentV1: false, initialHistoryOpen: false });
@@ -15,7 +18,7 @@ for (const result of ["conversation", "missing", "failure"] as const) {
     let fail!: (error: Error) => void;
     const harness = await mountAgent(t, {
       element: <Probe />,
-      search: "?session=session%3Aopening",
+      search: `?${query}=session%3Aopening`,
       sessionReader: () => new Promise<Response>((resolve, reject) => { finish = resolve; fail = reject; }),
     });
     assert.equal(screen.vm.inChat, false, "the thread is not available yet");
@@ -56,3 +59,26 @@ test("searching an empty history after opening keeps the ready page mounted", as
   await harness.settle();
   assert.equal(screen.initializing, false);
 });
+
+for (const result of ["present", "absent", "failure"] as const) {
+  test(`information card reserves its slot until both sources settle: ${result}`, async (t) => {
+    const previousWindow = globalThis.window;
+    globalThis.window = new EventTarget() as unknown as Window & typeof globalThis;
+    clearAnswers(); setSharedReadAccount("U5-loading");
+    let shown!: { information: { goal: string | null; asks: string[] } | null; pending: boolean };
+    const releases: Array<(value: Response) => void> = [];
+    t.mock.method(globalThis, "fetch", () => new Promise<Response>(resolve => releases.push(resolve)));
+    function Probe() { shown = useNsIOrbitInformation(true, true); return null; }
+    let root: ReturnType<typeof create> | undefined;
+    t.after(async () => { await act(async () => root?.unmount()); clearAnswers(); setSharedReadAccount(null); globalThis.window = previousWindow; });
+    await act(async () => { root = create(<Probe />); });
+    assert.equal(shown.pending, true);
+    assert.equal(shown.information, null);
+    assert.equal(releases.length, 2);
+    await act(async () => releases[0]!(Response.json({ success: true, data: { current: result === "present" ? { goal: "Goal" } : null } })));
+    assert.equal(shown.pending, true, "one response must not remove the reserved information card");
+    await act(async () => releases[1]!(Response.json(result === "failure" ? { success: false } : { success: true, data: { profile: result === "present" ? { seeking: ["People"] } : null } }, { status: result === "failure" ? 503 : 200 })));
+    assert.equal(shown.pending, false, "absent and failed information must also settle");
+    assert.deepEqual(shown.information, result === "present" ? { goal: "Goal", asks: ["People"] } : result === "absent" ? { goal: null, asks: [] } : null);
+  });
+}
