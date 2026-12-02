@@ -75,7 +75,8 @@ test("chips carry the kind; same names a short hint; a record that cannot be ope
 });
 
 test("the screen keeps the marks in the draft journal and sends them with their places; × and edits drop them (AG11-3)", () => {
-  const source = readFileSync(new URL("../src/ns/pages/iorbit/NsIOrbitConversationScreen.tsx", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/screens/ai/AiConversationScreen.tsx", import.meta.url), "utf8")
+    + readFileSync(new URL("../src/ns/pages/iorbit/NsIOrbitConversationScreen.tsx", import.meta.url), "utf8");
   assert.match(source, /useJournalState\(journal, "referenceBindings", \[\]\)/u, "the marks are restored with the draft journal");
   assert.match(source, /referencesForSend\(draftValue\.current, bindingsRef\.current\)/u);
   assert.match(source, /references: \[\.\.\.selectedReferences, \.\.\.marked\]/u);
