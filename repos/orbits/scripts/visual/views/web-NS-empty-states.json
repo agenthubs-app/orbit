@@ -70,7 +70,7 @@
   },
   {
    "id": "W-NS-EMPTY-EVL",
-   "app": "/app/events?nsfx=fresh",
+   "app": "/app/events?nsfx=fresh&period=upcoming",
    "design": "new-style/ja-web-desktop_2026-11-29/events-new-style-proposal.html",
    "board-index": 2,
    "width": 1440,
@@ -80,7 +80,7 @@
   },
   {
    "id": "W-NS-EMPTY-EVD",
-   "app": "/app/events?nsfx=fresh",
+   "app": "/app/events?nsfx=fresh&period=upcoming",
    "design": "new-style/ja-web-desktop_2026-11-29/events-new-style-proposal.html",
    "board-index": 3,
    "width": 1440,
@@ -90,7 +90,7 @@
   },
   {
    "id": "W-NS-EMPTY-EV-ML",
-   "app": "/app/events?nsfx=fresh",
+   "app": "/app/events?nsfx=fresh&period=upcoming",
    "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
    "board-index": 4,
    "width": 390,
@@ -100,7 +100,7 @@
   },
   {
    "id": "W-NS-EMPTY-EV-MD",
-   "app": "/app/events?nsfx=fresh",
+   "app": "/app/events?nsfx=fresh&period=upcoming",
    "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
    "board-index": 5,
    "width": 390,

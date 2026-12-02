@@ -1,0 +1,7 @@
+{
+  "_note": "12-02 用户定：默认すべて。设计稿未画此态；仅截图及行为冒烟，不做像素比对。",
+  "views": [
+    { "id": "W-NS-EV-ALL-1440-light", "app": "/app/events", "width": 1440, "height": 900, "theme": "light" },
+    { "id": "W-NS-EV-ALL-390-light", "app": "/app/events", "width": 390, "height": 844, "theme": "light" }
+  ]
+}

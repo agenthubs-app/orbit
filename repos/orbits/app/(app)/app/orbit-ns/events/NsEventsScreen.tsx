@@ -92,8 +92,22 @@ function TextBox({ cls, value, onChange, placeholder, icon, onEnter, inputRef, c
 
 /** 演示数据（门禁）传 fixture；否则读现有接口（events-live.ts）。 */
 export function NsEventsScreen({ fixture, sheetOpen = false }: { fixture?: NsEventsVM; sheetOpen?: boolean }) {
-  if (fixture) return <NsEventsView vm={fixture} live={false} initialSheet={sheetOpen} query={fixture.query} setQuery={() => undefined} search="" setSearch={() => undefined} />;
+  if (fixture) return <NsEventsFixtureScreen fixture={fixture} sheetOpen={sheetOpen} />;
   return <NsEventsLiveScreen />;
+}
+
+// Web 门禁通过显式 period=upcoming 保留设计态；无 period 的预览同真实页默认すべて。
+function NsEventsFixtureScreen({ fixture, sheetOpen }: { fixture: NsEventsVM; sheetOpen: boolean }) {
+  const params = useSearchParams();
+  const period = params?.get("period");
+  const [query, setQuery] = useState<EventDiscoverQuery>(() => ({ ...fixture.query, ...(period && PERIODS.some(([k]) => k === period) ? { period: period as EventDiscoverPeriod } : {}) }));
+  const [all, setAll] = useState(() => !period || period === "all");
+  const [search, setSearch] = useState("");
+  const showAll = all && query.period === "upcoming";
+  const past = fixture.recentPast?.cards ?? [];
+  const vm = showAll ? { ...fixture, cards: [...fixture.cards, ...past], mobileCards: [...fixture.mobileCards, ...past], recentPast: null }
+    : query.period === "past" ? { ...fixture, cards: past, mobileCards: past, recentPast: null, goingCard: null } : fixture;
+  return <NsEventsView vm={vm} live={false} initialSheet={sheetOpen} query={query} setQuery={setQuery} search={search} setSearch={setSearch} all={all} setAll={setAll} />;
 }
 
 function NsEventsLiveScreen() {
@@ -134,12 +148,12 @@ function NsEventsView({ vm, live, loading = false, initialSheet = false, query, 
   const placeBtn = useRef<HTMLSpanElement>(null);
   const themeBtn = useRef<HTMLSpanElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
-  const set = (patch: Partial<EventDiscoverQuery>) => setQuery({ ...query, ...patch });
+  const set = (patch: Partial<EventDiscoverQuery>) => { if (patch.period) setAll(false); setQuery({ ...query, ...patch }); };
   const past = query.period === "past";
   const showAll = all && query.period === "upcoming";
   /** 时期一排（これから · 開催済み · すべて）：单选。 */
   const pickPeriod = (period: "upcoming" | "past" | "all") => {
-    if (period === "all") { setAll(true); set({ period: "upcoming" }); return; }
+    if (period === "all") { setAll(true); setQuery({ ...query, period: "upcoming" }); return; }
     setAll(false); set({ period });
   };
   const PERIOD_TABS: readonly ["upcoming" | "past" | "all", NsText, boolean][] = [
@@ -373,7 +387,7 @@ function NsEventsSheet({ open, onClose, query, all, onApply, live, total, t }: {
         {group({ ja: "場所", zh: "地点", en: "Place" }, [chip({ ja: "すべて", zh: "全部", en: "All" }, !draft.areas?.length, () => setDraft({ ...draft, areas: [] }), "all"), ...AREAS.map(([k, l]) => chip(l, Boolean(draft.areas?.includes(k)), () => setDraft({ ...draft, areas: toggle(draft.areas, k) }), k))])}
         {group({ ja: "テーマ", zh: "主题", en: "Theme" }, THEMES.map(([k, l]) => chip(l, Boolean(draft.themes?.includes(k)), () => setDraft({ ...draft, themes: toggle(draft.themes, k) }), k)))}
         {group({ ja: "形式", zh: "形式", en: "Format" }, FORMATS.map(([k, l]) => chip(l, Boolean(draft.formats?.includes(k)), () => setDraft({ ...draft, formats: toggle(draft.formats, k) }), k)))}
-        <div className="mw-btns w" style={{ marginTop: 4 }}><span className="btnS" role="button" tabIndex={0} onClick={() => { setDraftAll(false); setDraft({ ...NS_EVENTS_DEFAULT_QUERY, areas: [], themes: [], formats: [] }); }}>{t({ ja: "クリア", zh: "清除", en: "Clear" })}</span><span className="btnP" role="button" tabIndex={0} onClick={() => onApply(draft, draftAll)}>{t({ t: { ja: "{n}件を表示", zh: "显示{n}场", en: "Show {n}" }, p: { n } })}</span></div>
+        <div className="mw-btns w" style={{ marginTop: 4 }}><span className="btnS" role="button" tabIndex={0} onClick={() => { setDraftAll(live); setDraft({ ...NS_EVENTS_DEFAULT_QUERY, areas: [], themes: [], formats: [] }); }}>{t({ ja: "クリア", zh: "清除", en: "Clear" })}</span><span className="btnP" role="button" tabIndex={0} onClick={() => onApply(draft, draftAll)}>{t({ t: { ja: "{n}件を表示", zh: "显示{n}场", en: "Show {n}" }, p: { n } })}</span></div>
       </div>
     </>
   );
@@ -387,5 +401,7 @@ function pendingEvents(query: EventDiscoverQuery): NsEventsVM {
 export function NsEventsLoading() {
   const params = useSearchParams();
   const query = queryFrom(params ? new URLSearchParams(params.toString()) : null);
-  return <NsEventsView vm={pendingEvents(query)} live loading query={query} setQuery={() => undefined} search={params?.get("q") ?? ""} setSearch={() => undefined} />;
+  // 12-02 用户定：占位与加载完成后的默认时期一致，避免先亮これから再切到すべて。
+  const period = params?.get("period");
+  return <NsEventsView vm={pendingEvents(query)} live loading all={!period || period === "all"} query={query} setQuery={() => undefined} search={params?.get("q") ?? ""} setSearch={() => undefined} />;
 }

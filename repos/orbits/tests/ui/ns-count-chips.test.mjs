@@ -47,8 +47,8 @@ test('event attended pill and tab count occupy their resolved slots while reads 
  const mod=await presenter('events'),browser=await chromium.launch();
  try{for(const theme of ['light','dark']){const page=await browser.newPage({viewport:{width:1440,height:900}});const frames={};
  for(const loading of [true,false]){
-  const query={period:'upcoming'},vm=loading?mod.pendingEvents(query):{...mod.pendingEvents(query),head:{going:14,attended:4,next:null},tabCount:4,cards:[],mobileCards:[]};
-  const element=React.createElement(mod.NsEventsView,{vm,loading,live:true,query,setQuery(){},search:'',setSearch(){}});
+  /* 12-02 用户定：页面默认すべて；底层 discover 仍用 upcoming。 */ const query={period:'upcoming'},vm=loading?mod.pendingEvents(query):{...mod.pendingEvents(query),head:{going:14,attended:4,next:null},tabCount:4,cards:[],mobileCards:[]};
+  const element=React.createElement(mod.NsEventsView,{vm,loading,live:true,all:true,query,setQuery(){},search:'',setSearch(){}});
   await page.setContent(`<html data-theme="${theme}"><style>body{margin:0}${css}</style>${renderToStaticMarkup(element)}</html>`);
   frames[loading?'pending':'ready']=await page.evaluate(()=>['.ns-d .hm>.pill','.ns-d .seg3>span:nth-child(2)>i','.ns-d .seg3>span:nth-child(3)'].map(selector=>{const el=document.querySelector(selector);return el?{selector,x:el.getBoundingClientRect().x,y:el.getBoundingClientRect().y,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,bone:!!el.querySelector('.bone')}:null;}));
  }
