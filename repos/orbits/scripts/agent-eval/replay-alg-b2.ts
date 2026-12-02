@@ -26,7 +26,10 @@ export const CASES = [
 ] as const;
 
 async function main() {
-  const evidence = path.join(os.homedir(), "orbit-sprint-evidence", "algorithm", "ALG-B2");
+  const batchAt = process.argv.indexOf("--batch");
+  const batch = batchAt < 0 ? "ALG-B2" : process.argv[batchAt + 1];
+  assert(batch === "ALG-B2" || batch === "ALG-B3", "unknown batch");
+  const evidence = path.join(os.homedir(), "orbit-sprint-evidence", "algorithm", batch);
   fs.mkdirSync(evidence, { recursive: true });
   const url = new URL(process.env.ORBIT_EVENT_DATABASE_URL!);
   assert(["localhost", "127.0.0.1"].includes(url.hostname) && url.pathname === "/orbit_demo_judge_20261202");
@@ -54,12 +57,14 @@ async function main() {
     if (host && !["localhost", "127.0.0.1", "::1", "api.deepseek.com"].includes(host)) throw Error("ALG_B2_NONLOCAL_NETWORK_REFUSED");
     return (connect as any).apply(this, args);
   } as typeof connect;
-  const budget = new ReplayBudget(path.join(evidence, "calls.json"));
+  const budget = new ReplayBudget(path.join(evidence, "calls.json"), batch === "ALG-B3" ? 10 : 60, batch === "ALG-B3" ? 0.2 : 1);
   const onlyAt = process.argv.indexOf("--case");
-  const selected = onlyAt >= 0 ? CASES.filter((item) => item.id === process.argv[onlyAt + 1]) : CASES;
+  const allowed = batch === "ALG-B3" ? CASES.filter(item => ["Q2", "F6a", "F7a"].includes(item.id)) : CASES;
+  const selected = onlyAt >= 0 ? allowed.filter((item) => item.id === process.argv[onlyAt + 1]) : allowed;
   assert(selected.length, "unknown case");
   const attemptAt = process.argv.indexOf("--attempt");
   const attempt = attemptAt >= 0 ? process.argv[attemptAt + 1] : "initial";
+  const failures: string[] = [];
   for (const scenario of selected) {
     const id = `${scenario.id}-${attempt}`;
     const outFile = path.join(evidence, `${id}.json`);
@@ -100,7 +105,7 @@ async function main() {
       fetchImplementation, records, now: () => "2026-12-02T03:00:00.000Z", timeZone: "Asia/Tokyo",
       judgment: configuredJudgmentAccess(fetchImplementation),
     };
-    const result = await runAgentGraph(deps, { actorId, requestId: `alg_b2_${id}`, sessionId: `alg_b2_${id}`, locale: "zh", message: scenario.question, references: refs, cardPrepared: false });
+    const result = await runAgentGraph(deps, { actorId, requestId: `${batch}_${id}`, sessionId: `${batch}_${id}`, locale: "zh", message: scenario.question, references: refs, cardPrepared: false });
     const ruleTop10 = http.flatMap((item) => {
       const text = item.request.messages?.find((message: any) => message.role === "user")?.content;
       let parsed: any;
@@ -112,10 +117,18 @@ async function main() {
         return { key: match[1], name: match[2], ruleScore: candidate ? ruleScore(basisTokens(basis), candidate.words, candidate.fields) : null };
       }) }];
     });
-    const artifact = { ...scenario, id, references: refs, clock: deps.now(), model: process.env.ORBIT_DEEPSEEK_MODEL, priceSource: PRICE_SOURCE, peakPerMillion: FLASH_PEAK, ruleTop10, result, events, calls: budget.attempts.filter((call) => call.caseId === id) };
+    const people = result.blocks.flatMap(block => block.type === "records" ? block.items.filter(item => item.kind === "contact") : []);
+    const checks = batch === "ALG-B3" ? {
+      count: people.length === (scenario.id === "Q2" ? 5 : 3),
+      citations: people.every(person => result.sourceRefs.includes(`contact:${person.id}`)) && result.sourceRefs.filter(ref => ref.startsWith("contact:")).length === people.length,
+      requiredPeople: scenario.id !== "Q2" || ["刘佳宁", "中村拓也"].every(name => people.some(person => person.title.includes(name))),
+    } : null;
+    if (checks && Object.values(checks).some(ok => !ok)) failures.push(id);
+    const artifact = { ...scenario, ...(batch === "ALG-B3" ? { expected: scenario.id === "Q2" ? "E004 前的前五位，含刘佳宁、中村拓也" : "明确条件仍返回三位" } : {}), batch, checks, id, references: refs, clock: deps.now(), model: process.env.ORBIT_DEEPSEEK_MODEL, priceSource: PRICE_SOURCE, peakPerMillion: FLASH_PEAK, ruleTop10, result, events, calls: budget.attempts.filter((call) => call.caseId === id) };
     fs.writeFileSync(outFile, JSON.stringify(artifact, null, 2));
     console.log(JSON.stringify({ id, text: result.text, status: result.status, ruleTop10, calls: artifact.calls.length, upperBoundUsd: budget.chargedUpperBound() }));
     delete holder.__orbitAgentEval;
   }
+  assert.equal(failures.length, 0, `replay checks failed: ${failures.join(", ")}`);
 }
 main().then(() => process.exit(0)).catch((error) => { console.error(error instanceof Error ? error.stack : error); process.exit(1); });

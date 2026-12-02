@@ -6,7 +6,10 @@ import crypto from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 
-const lock = path.join(os.homedir(), "orbit-sprint-evidence", "algorithm", "ALG-B2", "replay.lock");
+const batchAt = process.argv.indexOf("--batch");
+const batch = batchAt < 0 ? "ALG-B2" : process.argv[batchAt + 1];
+if (!["ALG-B2", "ALG-B3"].includes(batch)) throw Error("UNKNOWN_REPLAY_BATCH");
+const lock = path.join(os.homedir(), "orbit-sprint-evidence", "algorithm", batch, "replay.lock");
 fs.mkdirSync(path.dirname(lock), { recursive: true });
 const lockFd = fs.openSync(lock, "wx");
 fs.writeSync(lockFd, String(process.pid));

@@ -57,6 +57,7 @@ import { groupInteractions, interactionNamedIn, interactionOfOption, interaction
 import { groupEventsByFee } from "../../functions/group";
 import { linkFollowUp, linkInteraction, type ExistingTodo } from "../../functions/link-back";
 import { rankCandidates, type RankCandidate, type RankResult } from "../../functions/rank";
+import { broadContactQuery, contactCountSaidIn } from "../../functions/contact-result-count";
 import type { AgentRecordAccess, GraphNode, NodeScope } from "../deps";
 import type { AgentGraphState, GraphPart, OptionSetState } from "../state";
 import { clueWords, setIdOf } from "./clarify";
@@ -1133,10 +1134,12 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
   // Integration (AG21b's run, AE-ANS-029): a singular "who" ("Who should I contact now…", 「现在该联系谁」, 「誰に連絡すべき」) is
   // no count of 1 — a count of 1 the first layer read from it is not taken; only a number in the words or 「一个人／一人だけ／
   // just one」 caps the list.
-  const saidCount = countSaidIn(withoutWindowWords(original));
+  const countWords = withoutWindowWords(original);
+  const ordinaryCount = countSaidIn(countWords);
+  const saidCount = domain === "contact" ? contactCountSaidIn(countWords, ordinaryCount) : ordinaryCount;
   const whoIsNoCount = domain === "contact" && WHO_WORDS.test(original) && (plan.count ?? rank.count) === 1 && saidCount === null && !JUST_ONE_WORDS.test(original);
   if (whoIsNoCount) emitTrace({ partId: part.localId, type: "functions.who_is_no_count" });
-  const count = (whoIsNoCount ? null : plan.count ?? rank.count) ?? saidCount ?? (orderField && !topic && !time.length ? FIELD_LIST_LIMIT : 3);
+  let count = (whoIsNoCount ? null : plan.count ?? rank.count) ?? saidCount ?? (orderField && !topic && !time.length ? FIELD_LIST_LIMIT : 3);
 
   // 3. Candidates and hard conditions (code), read under the account's scope.
   // A profession named as the set (above) is matched on the contacts' own words; it is not also an industry ("摄影" of 摄影师).
@@ -1169,6 +1172,12 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
     if (roles.length) emitTrace({ holding: holding.length, partId: part.localId, roles: roles.map((row) => row[0]), type: "functions.role_set" });
     const places = new Set(Object.entries(PLACE_WORDS).filter(([place, others]) => saidIn(freeWords, place) || others.some((other) => saidIn(freeWords, other))).map(([place]) => place));
     const industries = new Set(Object.entries(INDUSTRY_WORDS).filter(([industry, others]) => saidIn(freeWords, industry) || others.some((other) => saidIn(freeWords, other))).map(([industry]) => industry));
+    const readText = part.plan.readFilter?.text;
+    const broad = broadContactQuery({ basis: basisMemo ? null : basis ?? topic, within: withinWords, text: readText ? message.slice(readText[0], readText[1]) : null, hard: Boolean(basisMemo || roles.length || places.size || industries.size || history || field) });
+    // Only an actual user count overrides the default; models sometimes supply their own default 3.
+    // A resumed clarification retains the count already grounded in the original request.
+    count = saidCount ?? (reply ? plan.count : null) ?? (orderField && !topic && !time.length ? FIELD_LIST_LIMIT : broad ? 5 : 3);
+    emitTrace({ broad, count, explicit: saidCount !== null || (reply && plan.count !== undefined), partId: part.localId, type: "functions.contact_result_count" });
     if (history) {
       // AG10-1 layer 3: the history signals of contacts, from the user's own to-dos (code).
       const todos = await openTodos(records, { accountId: accountScope.accountId, workspaceId: accountScope.workspaceId });
