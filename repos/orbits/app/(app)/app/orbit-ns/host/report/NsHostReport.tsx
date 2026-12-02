@@ -6,6 +6,7 @@ import { NsShell } from "../../NsShell";
 import { I,useNsText } from "../../ns-ui";
 import { go } from "../../overlays/ns-overlay";
 import { HOST_SCOPE,HostHeader,HostTabs } from "../host-parts";
+import { NsHostSectionLoading } from "../host-loading";
 import { RX } from "./report-copy";
 import { useHostReport } from "./report-live";
 import { ReportBand,ReportBody,ReportToggle,reportStyle } from "./ReportView";
@@ -16,7 +17,7 @@ export function NsHostReport({eventId,view="all",fixture}:{eventId:string;view?:
  const change=(v:"all"|"mine")=>{const q=new URLSearchParams(params.toString());q.set("tab","report");q.set("view",v);if(fixture)q.set("nsfx",v==="all"?"all":fixture.noPlan?"meNP":"me");router.push(`${base}?${q}`,{scroll:false});};
  const cohosts=()=>{const q=new URLSearchParams(params.toString());q.set("drawer","cohosts");router.push(`${base}?${q}`);};
  const back=()=>router.push(base),menu=()=>router.push(`${base}?tab=report&legacy=1`);
- if(!vm){const body=<div className="card"><div className="prog"><span className="spin" /><span>{t(live.failed?RX.error:RX.report)}</span>{live.failed&&<span className="btn3" {...go(()=>void live.reload())}>{t(RX.retry)}</span>}</div></div>;return <NsShell active="host" rootClass={HOST_SCOPE} mobileBare main={body} mobile={body} />;}
+ if(!vm){const body=<div className="card"><div className="prog"><span className="spin" /><span>{t(live.failed?RX.error:RX.report)}</span>{live.failed&&<span className="btn3" {...go(()=>void live.reload())}>{t(RX.retry)}</span>}</div></div>;return <NsHostSectionLoading eventId={eventId} tab="report" body={body} />;}
  const toggle=<ReportToggle mine={vm.state==="mine"} onChange={change} />;
  return <NsShell active="host" rootClass={HOST_SCOPE} mobileBare mainStyle={reportStyle({"--rcol":"340px"})}
  main={<><div className="back" {...go(()=>router.push("/app/events/center"))}><I n="left" />{t(RX.host)}</div><HostHeader head={vm.console.head} onMenu={menu} onCohosts={cohosts} /><HostTabs eventId={eventId} active="report" toolbar={toggle} /><ReportBand vm={vm} /><ReportBody vm={vm} /></>}
