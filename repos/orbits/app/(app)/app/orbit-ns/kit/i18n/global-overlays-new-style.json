@@ -2306,5 +2306,133 @@
  "1 件": {
   "zh": "1 个结果",
   "en": "1 result"
+ },
+ "iOrbit の提案": {
+  "zh": "iOrbit 的建议",
+  "en": "iOrbit suggestion"
+ },
+ "松井さんに伊藤さんを紹介する": {
+  "zh": "把伊藤介绍给松井",
+  "en": "Introduce 伊藤 to 松井"
+ },
+ "タスクにする": {
+  "zh": "设为任务",
+  "en": "Make a task"
+ },
+ "プランの確認": {
+  "zh": "计划确认",
+  "en": "Plan check"
+ },
+ "高橋さんを「VC・投資家」に入れる": {
+  "zh": "把高橋归入「VC・投资人」",
+  "en": "Put 高橋 under \"VC / investors\""
+ },
+ "Step 3 の候補": {
+  "zh": "Step 3 的候选",
+  "en": "Step 3 candidate"
+ },
+ "確定する": {
+  "zh": "确认",
+  "en": "Confirm"
+ },
+ "違う": {
+  "zh": "不对",
+  "en": "Not right"
+ },
+ "オンライン": {
+  "zh": "线上",
+  "en": "Online"
+ },
+ "ピッチ資料の見直し": {
+  "zh": "修改路演资料",
+  "en": "Revise pitch deck"
+ },
+ "オフィス": {
+  "zh": "办公室",
+  "en": "Office"
+ },
+ "スタートアップ勉強会": {
+  "zh": "创业学习会",
+  "en": "Startup study group"
+ },
+ "渋谷": {
+  "zh": "涩谷",
+  "en": "Shibuya"
+ },
+ "11/30（日）": {
+  "zh": "11/30（周日）",
+  "en": "11/30 (Sun)"
+ },
+ "すべて 48": {
+  "zh": "全部 48",
+  "en": "All 48"
+ },
+ "高橋さんとの面談": {
+  "zh": "与高橋的面谈",
+  "en": "Meeting with 高橋"
+ },
+ "ARR 1億円がリードの目安。製造業 DX の案件はほかに 2 件": {
+  "zh": "ARR 1 亿日元是领投门槛。制造业 DX 项目另有 2 个",
+  "en": "¥100M ARR is the bar for a lead. 2 other manufacturing DX deals"
+ },
+ "王 浩然さんとの面談": {
+  "zh": "与王 浩然的面谈",
+  "en": "Meeting with 王 浩然"
+ },
+ "CVC は事業部の推薦が先。年明けに担当を紹介": {
+  "zh": "CVC 要先有事业部推荐。年后介绍负责人",
+  "en": "CVC needs a business-unit referral first. Will intro the contact after New Year"
+ },
+ "ピッチの構成": {
+  "zh": "路演结构",
+  "en": "Pitch structure"
+ },
+ "課題 → 解決 → 市場 → トラクションの順に組み替える": {
+  "zh": "改成 问题 → 方案 → 市场 → 增长数据 的顺序",
+  "en": "Reorder to problem → solution → market → traction"
+ },
+ "関連なし": {
+  "zh": "无关联",
+  "en": "None"
+ },
+ "王 浩然さんに年明けの面談を打診する": {
+  "zh": "约王 浩然年后面谈",
+  "en": "Ask 王 浩然 for a meeting after New Year"
+ },
+ "11/24 の面談で「年明けに担当を紹介」と言われている": {
+  "zh": "11/24 面谈时对方说「年后介绍负责人」",
+  "en": "At the 11/24 meeting: “will intro the contact after New Year”"
+ },
+ "下書きを開く": {
+  "zh": "打开草稿",
+  "en": "Open draft"
+ },
+ "あとで": {
+  "zh": "稍后",
+  "en": "Later"
+ },
+ "判断待ちはありません": {
+  "zh": "没有等待决定的事项",
+  "en": "No decisions waiting"
+ },
+ "今週の予定はありません": {
+  "zh": "本周没有日程",
+  "en": "Nothing scheduled this week"
+ },
+ "メモはまだありません": {
+  "zh": "还没有笔记",
+  "en": "No notes yet"
+ },
+ "プロフィールの「求めていること」を書く": {
+  "zh": "填写个人资料中的「在找什么」",
+  "en": "Add “Looking for” to your profile"
+ },
+ "イベントの席決めとおすすめに使われます": {
+  "zh": "用于活动排座和推荐",
+  "en": "Used for event seating and recommendations"
+ },
+ "書く": {
+  "zh": "去填写",
+  "en": "Write"
  }
 }

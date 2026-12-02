@@ -38,8 +38,8 @@
       <li><b>页头跟页签走不动</b>：四个页签共用同一个 Task 页头（今日 3 件 · ↑5 完了 今週 · 期限），切页签时顶部四条线一条不跳（一级页节奏 22 / 60 / 120 / 166）。对标 Linear 的 My Issues：切 Assigned / Created / Subscribed 时标题区不变。</li>
       <li><b>每个页签只换「页签行右侧工具」</b>：カレンダー = 今日 ‹ › + 月 / 週 / 日；To-do = 搜索 + 种类 + 期限順；プラン = 目标切换「目標：… ▾」；メモ = 搜索 + 种类 + 更新順。工具条右缘对齐主列。对标 Google Calendar 顶栏（Today ‹ › 在左、视图切换在右）、Notion 数据库视图条。</li>
       <li><b>加东西放在动作发生的地方，页头不放按钮</b>：予定を追加 = 日程右栏「选中那天」卡片标题行的 XS 按钮（也可双击日期格）；To-do 和 メモ = 列表第一行 QuickAdd；目標を追加 = 目标切换菜单里。对标 Google Calendar 点日期格建事件、Todoist 列表内 Add task、Linear 项目切换器里的 New project。</li>
-      <li><b>日历：月视图格内一行一条，种类只在 7px 圆点上</b>（面談 主色 / イベント 绿 / 個人 灰 / Google 空心），超过 3 条收成「ほか n件」；今天 = 主色实心圆，选中的日子 = 主色浅底，右栏显示那天的予定（产品 CalendarAgendaRail）+ 今日の一手。对标 Google Calendar 月视图 + Fantastical 侧栏日程。日视图：时间轴 + 事件块（白底细边 + 左侧 3px 种类条，不铺色块），重叠并排。</li>
-      <li><b>邮件只到草稿</b>：下書き = 右侧抽屉（560），只有 下書きを保存 / コピー / メールアプリで開く，正文下方常驻「」。回到 Orbit 后「送りましたか？」不弹窗，就地替换今日の一手卡（はい、送った / まだ）。对标 Superhuman 的发送后提醒、Gmail Nudges（原位提示，不打断）。</li>
+      <li><b>日历：月视图格内一行一条，种类只在 7px 圆点上</b>（面談 主色 / イベント 绿 / 個人 灰 / Google 空心），超过 3 条收成「ほか n件」；今天 = 主色实心圆，选中的日子 = 主色浅底，右栏显示那天的予定（产品 CalendarAgendaRail）+ 次の一手。对标 Google Calendar 月视图 + Fantastical 侧栏日程。日视图：时间轴 + 事件块（白底细边 + 左侧 3px 种类条，不铺色块），重叠并排。</li>
+      <li><b>邮件只到草稿</b>：下書き = 右侧抽屉（560），只有 下書きを保存 / コピー / メールアプリで開く，正文下方常驻「」。回到 Orbit 后「送りましたか？」不弹窗，就地替换次の一手卡（はい、送った / まだ）。对标 Superhuman 的发送后提醒、Gmail Nudges（原位提示，不打断）。</li>
       <li><b>完成 → ひとこと 用 Popover 不用弹窗</b>：在行上就地打开，可跳过；完了 → Toast「元に戻す」。对标 Todoist 完成后的 Undo toast、Linear 行内快捷菜单。</li>
       <li><b>危险确认 = ConfirmDialog（.mdl.s）</b>，按钮只有两种（组件库规定），删除也用主色实心而不用红按钮；后果写在说明里（「メモとやりとりは残ります」）。对标 macOS 对话框：动词按钮 + 后果说明。</li>
       <li><b>フォロー完了 = 两列 Modal L</b>（左「今回やったこと」、右「次のステップ」），记录和完成分开保存（产品 followupSeparateSave）。对标 HubSpot 的 Log activity + Create follow-up task 同屏。</li>
@@ -123,11 +123,11 @@ const trow2 = ([t, kind, tag, tk, memo, rel, due, bad], cls = '', ck = '') => `<
 const QADD = (t = 'タスクを追加') => `<div class="qadd"><span class="ckslot"><i class="ck">${I('plus')}</i></span><span class="ph">${t}</span><kbd>N</kbd></div>`;
 const PAGER = (a, n) => `<div class="pager"><span class="pcnt"><b class="num">${a}</b> / ${n} 件</span><span class="ppg">表示 <span class="sel">10 件 ${I('down')}</span></span><span class="sp"></span><span class="pg"><span class="nav">${I('left')}</span><span class="on">1</span><span>2</span><span class="nav">${I('right')}</span></span></div>`;
 const TODO_LIST = (o = {}) => `<div class="card listcard"><div class="thead"><span>タスク</span><span>ポイント</span><span>関連 · 期限</span><span></span></div><div class="lbody ${o.noscroll ? '' : 'scroll'}">${QADD()}${(o.rows || TASKS).map((r, i) => trow2(r, i === o.hv ? 'on tk2-hv' : '', i === o.hv ? 'dn' : '')).join('')}</div>${PAGER(o.range || '1–10', o.total || 12)}</div>`;
-const NEXT = (mode = 'draft') => mode === 'sent' ? `<div class="card nm2"><div class="ch"><b>今日の一手</b><span class="sp"></span><span class="pg2">1 / 3<span class="ib3">${I('right')}</span></span></div><div class="tt">伊藤 直子さんに送りましたか？</div><div class="rsn">${I('mail')}14:20 にメールアプリで下書きを開きました</div>${OBJ(NS.av('伊', 'm'), '先日はありがとうございました', 'naoko.ito@example.co.jp', '', 1)}<div class="acts"><span class="btnP">${I('check')}はい、送った</span><span class="btnS">まだ</span></div></div>`
-  : mode === 'none' ? `<div class="card nm2"><div class="ch"><b>今日の一手</b></div><div class="none">${I('info')}この情報を読み込めませんでした</div></div>`
-  : mode === 'fresh' ? `<div class="card nm2"><div class="ch"><b>今日の一手</b></div><div class="tt">最初の名刺をスキャンする</div><div class="rsn">${I('card')}まだ人脈が 0 人です。撮るだけで連絡先になります</div><div class="acts"><span class="btnP">${I('scan')}名刺をスキャン</span><span class="btnS">あとで</span></div></div>`
-  : mode === 'short' ? `<div class="card nm2"><div class="ch"><b>今日の一手</b><span class="sp"></span><span class="pg2">1 / 3<span class="ib3">${I('right')}</span></span></div><div class="tt">伊藤 直子さんにお礼を送る</div><div class="rsn">${I('msg')}3 日前の面談で「製造業の販路を探している」と話していた</div><div class="acts"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span><span class="btnS">${I('check')}完了</span></div></div>`
-  : `<div class="card nm2"><div class="ch"><b>今日の一手</b><span class="sp"></span><span class="pg2">1 / 3<span class="ib3">${I('right')}</span></span></div><div class="tt">伊藤 直子さんにお礼を送る</div><div class="rsn">${I('msg')}3 日前の面談で「製造業の販路を探している」と話していた</div><div class="draft"><b>件名：先日はありがとうございました</b>伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について…</div><div class="acts"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span><span class="btnS">${I('check')}完了</span></div><div class="note" style="margin-top:8px">${I('lock')}</div></div>`;
+const NEXT = (mode = 'draft') => mode === 'sent' ? `<div class="card nm2"><div class="ch"><b>次の一手</b><span class="sp"></span><span class="pg2">1 / 3<span class="ib3">${I('right')}</span></span></div><div class="tt">伊藤 直子さんに送りましたか？</div><div class="rsn">${I('mail')}14:20 にメールアプリで下書きを開きました</div>${OBJ(NS.av('伊', 'm'), '先日はありがとうございました', 'naoko.ito@example.co.jp', '', 1)}<div class="acts"><span class="btnP">${I('check')}はい、送った</span><span class="btnS">まだ</span></div></div>`
+  : mode === 'none' ? `<div class="card nm2"><div class="ch"><b>次の一手</b></div><div class="none">${I('info')}この情報を読み込めませんでした</div></div>`
+  : mode === 'fresh' ? `<div class="card nm2"><div class="ch"><b>次の一手</b></div><div class="tt">最初の名刺をスキャンする</div><div class="rsn">${I('card')}まだ人脈が 0 人です。撮るだけで連絡先になります</div><div class="acts"><span class="btnP">${I('scan')}名刺をスキャン</span><span class="btnS">あとで</span></div></div>`
+  : mode === 'short' ? `<div class="card nm2"><div class="ch"><b>次の一手</b><span class="sp"></span><span class="pg2">1 / 3<span class="ib3">${I('right')}</span></span></div><div class="tt">伊藤 直子さんにお礼を送る</div><div class="rsn">${I('msg')}3 日前の面談で「製造業の販路を探している」と話していた</div><div class="acts"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span><span class="btnS">${I('check')}完了</span></div></div>`
+  : `<div class="card nm2"><div class="ch"><b>次の一手</b><span class="sp"></span><span class="pg2">1 / 3<span class="ib3">${I('right')}</span></span></div><div class="tt">伊藤 直子さんにお礼を送る</div><div class="rsn">${I('msg')}3 日前の面談で「製造業の販路を探している」と話していた</div><div class="draft"><b>件名：先日はありがとうございました</b>伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について…</div><div class="acts"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span><span class="btnS">${I('check')}完了</span></div><div class="note" style="margin-top:8px">${I('lock')}</div></div>`;
 const DEC = (none) => `<div class="card"><div class="ch"><b>あなたの判断待ち</b>${none ? '' : '<span class="cnt3">3</span>'}<span class="sp"></span>${none ? '' : `<a>すべて 3${I('right')}</a>`}</div>${none ? `<div class="none">${I('check')}判断待ちはありません</div>` : `
   <div class="dec"><span class="src">${I('sparkle')}iOrbit の提案</span><b>松井さんに伊藤さんを紹介する</b><p>共通の関心：製造業の販路</p><div class="acts"><span class="btn3 p">タスクにする</span><span class="btn3">見送る</span></div></div>
   <div class="dec"><span class="src">${I('flag')}プランの確認</span><b>高橋さんを「VC・投資家」に入れる</b><p>Step 3 の候補</p><div class="acts"><span class="btn3 p">入れる</span><span class="btn3">違う</span></div></div>
@@ -361,9 +361,9 @@ const BOARDS = [
     PG('calendar', TB.cal('月'), GRID(CALCARD({}, { sel: '11-29', top: `<div class="bnr" style="margin-bottom:12px">${I('calendar')}<span>予定はまだありません</span><span class="sub">いつものカレンダーをつなぐと、空き時間に「次の一手」を入れられます</span><span class="sp"></span><span class="btn3 xs">個人の予定を追加</span><span class="btn3 xs p">Google と連携</span></div>` }), AG(`<div class="none">${I('info')}この期間に予定はありません</div><div class="tk3-smp"><span class="tg">サンプル</span>${tl('users', '高橋さんと面談', 'オンライン · 13:00–14:00', '13:00')}${tl('ticket', 'SaaS 交流会', '参加予定 · 渋谷', '19:00')}</div>`, '11月29日（日）· 今日', STRIP([], '11:20')) + NEXT('fresh')), { h: { n: 0, p: '完了 0 今週', pf: 1, c: '期限切れはありません' }, cnt: 0 })],
   ['カレンダー · 一部読めない（Google 要再連携）', '入口：同上（Google 读取失败）。Google 读取失败：只画 Orbit 里的予定（Google 的定例 MTG 不显示），卡顶写明并给「連携する」；右栏同样提示。全部读取失败时同一位置换成「予定を読み込めませんでした · 再読み込み」。手法：日程条只画读得到的 3 条（Google 不画），与列表一致。',
     PG('calendar', TB.cal('月'), GRID(CALCARD(CAL_PART, { sel: '11-26', top: `<div class="bnr warn" style="margin-bottom:12px">${I('alert')}<span>Google カレンダーを再連携してください</span><span class="sub">読み取れない予定を除いて表示しています</span><span class="sp"></span><span class="btn3 xs p">連携する</span></div>` }), AG(tl('users', '高橋 美咲さんと面談', 'オンライン · 13:00–14:00', '13:00') + tl('pen', '経理の締め', '個人 · 自分だけに表示', '15:00') + tl('ticket', '投資家ミートアップ', '参加予定 · 渋谷ストリーム', '19:00') + `<div class="tk2-s" style="padding-top:8px;border-top:1px solid var(--line)">Google カレンダーの予定は、再連携すると表示されます</div>`, '11月26日（木）', ST26P) + NEXT('short')))],
-  ['カレンダー · 週', '入口：カレンダー › 工具条分段「週」。11-29 午重做（用户：现有周视图丑）：7 列 + 右栏（今日の一手 / あなたの判断待ち，与月 / 日视图一致，11-29 用户定）；今天 = 日期主色实心圆 + 列浅底 + 当前时刻线；周末日期灰；块 = 白底细边 + 左 3px 种类条（面談 主色 / イベント 主色浅 / 個人 灰 / Google 空心），重叠并排；日程提案的候补 = 虚线框，确定后变实心',
+  ['カレンダー · 週', '入口：カレンダー › 工具条分段「週」。11-29 午重做（用户：现有周视图丑）：7 列 + 右栏（次の一手 / あなたの判断待ち，与月 / 日视图一致，11-29 用户定）；今天 = 日期主色实心圆 + 列浅底 + 当前时刻线；周末日期灰；块 = 白底细边 + 左 3px 种类条（面談 主色 / イベント 主色浅 / 個人 灰 / Google 空心），重叠并排；日程提案的候补 = 虚线框，确定后变实心',
     PG('calendar', TB.cal('週'), GRID(WK, NEXT() + DEC()))],
-  ['カレンダー · 日', '入口：カレンダー › 工具条分段「日」。月 / 週 / 日 切到「日」：时间轴 8:00–21:00，事件块白底细边 + 左 3px 种类条；13:00 面談与 13:30 個人重叠 → 并排。右栏只放今日の一手（当天的予定已在主列，不重复）。手法：时间轴本身就是图形锚点，不再加。',
+  ['カレンダー · 日', '入口：カレンダー › 工具条分段「日」。月 / 週 / 日 切到「日」：时间轴 8:00–21:00，事件块白底细边 + 左 3px 种类条；13:00 面談与 13:30 個人重叠 → 并排。右栏只放次の一手（当天的予定已在主列，不重复）。手法：时间轴本身就是图形锚点，不再加。',
     PG('calendar', TB.cal('日'), GRID(`<div class="card"><div class="ch"><b>11月30日（月）</b><span class="sp"></span>${LGD}</div>
       <div class="tk2-dh"><span>終日</span><div><span class="tk2-ev tk2-evk">SaaS Summit 早割 締切</span></div></div>
       <div class="tk2-day"><div class="tk2-hrs">${Array.from({ length: 13 }, (_, i) => `<span>${i + 8}:00</span>`).join('')}</div><div class="tk2-col" style="height:624px">
@@ -390,8 +390,8 @@ const BOARDS = [
         FN('lock', '外部カレンダーには書き込みません') + `<span class="btn3">キャンセル</span><span class="btn3 p">このまま保存</span>`) })],
 
   ['§', 'To-do · 浮层与状态'],
-  ['下書き（右側ドロワー）', '入口：To-do › 右栏 今日の一手「下書きを開く」。今日の一手「下書きを開く」→ 右侧抽屉 560。只有 下書きを保存 / コピー / メールアプリで開く，永不代发；语调可切、可「書き直す」（AI）。正文下常驻「」。手法：抽屉顶部对象预览 = 收件人头像 + 名字 + 前回の面談（标题下不再重复任务名）。',
-    TODO({ ov: DRW('w', 'メールの下書き', '今日の一手から', `
+  ['下書き（右側ドロワー）', '入口：To-do › 右栏 次の一手「下書きを開く」。次の一手「下書きを開く」→ 右侧抽屉 560。只有 下書きを保存 / コピー / メールアプリで開く，永不代发；语调可切、可「書き直す」（AI）。正文下常驻「」。手法：抽屉顶部对象预览 = 收件人头像 + 名字 + 前回の面談（标题下不再重复任务名）。',
+    TODO({ ov: DRW('w', 'メールの下書き', '次の一手から', `
       ${OBJ(NS.av('伊', 'm'), '伊藤 直子', '3 日前の面談 · 「製造業の販路を探している」', '<span class="ptag offer">お礼</span>')}
       <div class="fld"><label>宛先</label><div class="inp">naoko.ito@example.co.jp</div></div>
       <div class="fld"><label>件名</label><div class="inp">先日はありがとうございました</div></div>
@@ -400,7 +400,7 @@ const BOARDS = [
       <div class="tk2-s" style="display:flex;align-items:center;gap:5px">${I('lock')}</div>`,
       `<span class="sp"></span><span class="btn3">下書きを保存</span><span class="btn3">${I('check')}コピー</span><span class="btn3 p">${I('mail')}メールアプリで開く</span>`) })],
   ['下書き · AI 利用不可', '入口：同上（AI 不可用时）。AI（日语草稿）暂不可用时：抽屉照常开，顶部横幅说明；语调 / 書き直す 置灰；正文给基本模板，复制与「メールアプリで開く」照常。手法：同上，对象预览在横幅之上。',
-    TODO({ ov: DRW('w', 'メールの下書き', '今日の一手から', `
+    TODO({ ov: DRW('w', 'メールの下書き', '次の一手から', `
       ${OBJ(NS.av('伊', 'm'), '伊藤 直子', '3 日前の面談 · 「製造業の販路を探している」', '<span class="ptag offer">お礼</span>')}
       <div class="bnr warn">${I('alert')}<span>日本語の AI 下書きはまだ使えません。手動で編集できます。</span></div>
       <div class="fld"><label>宛先</label><div class="inp">naoko.ito@example.co.jp</div></div>
@@ -409,7 +409,7 @@ const BOARDS = [
       <div class="fld"><label>語調</label><div class="tk2-row tk2-dis"><span class="seg3"><span class="on">丁寧</span><span>親しみ</span></span><span class="btn3">${I('sparkle')}書き直す</span></div></div>
       <div class="tk2-s" style="display:flex;align-items:center;gap:5px">${I('lock')}</div>`,
       `<span class="sp"></span><span class="btn3">下書きを保存</span><span class="btn3">${I('check')}コピー</span><span class="btn3 p">${I('mail')}メールアプリで開く</span>`) })],
-  ['送りましたか？（戻ってきたら）', '入口：下書き「メールアプリで開く」后回到 Orbit（自动）。从邮件 App 回到 Orbit：今日の一手 卡原地换成轻确认（不弹窗）。「はい、送った」→ 记入やりとり + 这条完成；「まだ」→ 恢复原卡。24 小时没回答自动收起。手法：卡内加被确认对象的小预览（件名 + 宛先）。',
+  ['送りましたか？（戻ってきたら）', '入口：下書き「メールアプリで開く」后回到 Orbit（自动）。从邮件 App 回到 Orbit：次の一手 卡原地换成轻确认（不弹窗）。「はい、送った」→ 记入やりとり + 这条完成；「まだ」→ 恢复原卡。24 小时没回答自动收起。手法：卡内加被确认对象的小预览（件名 + 宛先）。',
     TODO({ next: 'sent' })],
   ['行にホバー → 完了 → ひとこと（Popover）', '入口：To-do › 行悬停「完了」（Popover 贴着该按钮下方）。悬停行出「完了」，点了 → 勾变实心、行上弹出 Popover「ひとこと（任意）」：写一句就记到那个人的やりとり；可跳过。不弹 Modal、不打断。手法：Popover 顶部对象预览 = 记录对象的头像 + 名字 + 「完了にしました」。',
     TODO({ hv: 0, ov: `<div class="pop"><div class="tk2-pf">${OBJ(NS.av('山', 'm'), '山本 彩', 'Sora Ventures', `${I('check')}完了にしました`, 1)}<div class="fld"><label>ひとこと（任意）</label><div class="inp focus ph">例：最新版を送った。来週返事をもらう</div><div class="hint">山本 彩さんのやりとりに記録されます</div></div><div class="tk2-pa"><span class="btn3 xs">スキップ</span><span class="btn3 xs p">記録する</span></div></div></div>` })],
@@ -463,13 +463,13 @@ const BOARDS = [
       <div class="bnr">${I('info')}<span>候補を提案します。日時は相手の合意後に確定します。</span><span class="sub">王さんの受信箱に日程の提案が届きます</span></div>
       <div class="tk2-s">会議リンクは自分で発行して貼り付けます。自動では作成しません。</div>`,
       FN('lock', '合意するまで、予定は入りません') + `<span class="btn3">戻る</span><span class="btn3 p">提案を保存</span>`) })],
-  ['To-do · 空（新用户 0 件）', '入口：Task › 页签「To-do」（0 件）。一条任务都没有：列表卡里 QuickAdd + 3 行淡色「サンプル」任务（让人一眼看懂任务长什么样、从哪来）+ 一句说明；不放快捷入口（左导航和页签就是入口，一个功能一个入口）。右栏 今日の一手 = 扫第一张名片，判断待ち 一行。对标 Linear / Things 的空列表示例行',
+  ['To-do · 空（新用户 0 件）', '入口：Task › 页签「To-do」（0 件）。一条任务都没有：列表卡里 QuickAdd + 3 行淡色「サンプル」任务（让人一眼看懂任务长什么样、从哪来）+ 一句说明；不放快捷入口（左导航和页签就是入口，一个功能一个入口）。右栏 次の一手 = 扫第一张名片，判断待ち 一行。对标 Linear / Things 的空列表示例行',
     PG('todo', TB.todo, GRID(`<div class="card listcard"><div class="lbody">${QADD()}
       ${[['高橋さんにお礼メールを送る', '名刺を登録したあとに', 'お礼', 'plain'], ['SaaS Summit の参加登録', 'イベントを評価したあとに', '申込', 'plain'], ['渡辺さんと定期フォロー', '面談メモから', 'プラン', 'goal']].map(([t, f, g, k]) => `<div class="tk2-gh"><span class="ck"></span><div class="m"><b>${t}</b><span>${f}</span></div><span class="ptag ${k}">${g}</span><span class="sm">サンプル</span></div>`).join('')}</div>
       <p class="tk2-ghn">${I('info')}名刺の登録・面談メモ・イベントから「次にやること」が届きます。追加するかどうかは、毎回あなたが決めます。</p></div>`,
       NEXT('fresh') + DEC(1)),
       { h: { n: 0, p: '完了 0 今週', pf: 1, c: '期限切れはありません' }, cnt: 0 })],
-  ['To-do · 読み込み失敗（一部）', '入口：同上（读取失败）。列表读取失败：列表卡里红色横幅 + 再読み込み，下面骨架保持卡高；今日の一手 也读不到 → 一行说明；判断待ち 读到了照常显示。页头数字未知 → 「—」，上下文写「件数は確認できた情報のみです」。手法：出错保持简单（横幅 + 同形骨架），不加装饰。',
+  ['To-do · 読み込み失敗（一部）', '入口：同上（读取失败）。列表读取失败：列表卡里红色横幅 + 再読み込み，下面骨架保持卡高；次の一手 也读不到 → 一行说明；判断待ち 读到了照常显示。页头数字未知 → 「—」，上下文写「件数は確認できた情報のみです」。手法：出错保持简单（横幅 + 同形骨架），不加装饰。',
     PG('todo', TB.todo, GRID(`<div class="card listcard"><div class="bnr bad">${I('alert')}<span>To-do を読み込めませんでした</span><span class="sub">入力や記録は失われていません</span><span class="sp"></span><span class="btn3 xs p">${I('refresh')}再読み込み</span></div>
       ${[0, 1, 2, 3, 4].map(() => `<div class="tk2-bn"><span class="bone c"></span><div><span class="bone t"></span><span class="bone" style="width:62%"></span></div><span class="bone" style="width:90px"></span></div>`).join('')}</div>`, NEXT('none') + DEC()),
       { h: { n: '–', p: '完了 – 今週', pf: 1, c: '件数は確認できた情報のみです。' }, cnt: '–' })],

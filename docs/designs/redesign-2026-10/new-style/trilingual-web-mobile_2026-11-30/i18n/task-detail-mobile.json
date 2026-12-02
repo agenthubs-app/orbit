@@ -494,9 +494,9 @@
   "en": "Email draft",
   "src": "desktop"
  },
- "今日の一手から": {
-  "zh": "来自今日一步",
-  "en": "From Today's move",
+ "次の一手から": {
+  "zh": "来自下一步",
+  "en": "From Next step",
   "src": "desktop"
  },
  "伊藤 直子": {
@@ -619,9 +619,9 @@
   "en": "Notes",
   "src": "desktop"
  },
- "今日の一手": {
-  "zh": "今日一步",
-  "en": "Today's move",
+ "次の一手": {
+  "zh": "下一步",
+  "en": "Next step",
   "src": "desktop"
  },
  "伊藤 直子さんに送りましたか？": {
