@@ -17,23 +17,19 @@ import { createThemedStyles } from "../../design/theme";
 import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
 import { useStandardCopy } from "../../i18n/standard-copy";
 import { useOrbitTimeZone } from "../../time/OrbitTimeZoneProvider";
-import { CalendarScreen } from "../calendar/CalendarScreen";
 import { MemoListScreen } from "../memo/MemoListScreen";
 import { PlanSegment } from "../plan/PlanSegment";
 import { PlanGoalInputShown } from "../plan/plan-goal-input-shown";
 
-// Task 旧容器（R05 RD-20）。2026-11-30 起 Task 一级页 = NS 新风格 To-do（src/ns/pages/task，app/task.tsx 分流）；
-// カレンダー / プラン / メモ 的新稿属 task-detail 二级页（NSA-2），做成之前这三段仍由本容器显示（/task?seg=calendar|plan|memo，
-// NS 页的三个入口块打开这里；ホーム 引导横条的 /task?seg=plan 也是）。To-do 段、TaskQuickAdd、示例模式提示已删（示例模式取消）。
-type LegacySegment = "calendar" | "plan" | "memo";
-const LEGACY_SEGMENTS: readonly LegacySegment[] = ["calendar", "plan", "memo"];
+// Task 的旧容器只保留プラン / メモ。To-do 与カレンダー由 app/task.tsx 分流到 NS 页面。
+type LegacySegment = "plan" | "memo";
+const LEGACY_SEGMENTS: readonly LegacySegment[] = ["plan", "memo"];
 const asLegacy = (value: unknown): LegacySegment => {
   const v = Array.isArray(value) ? value[0] : value;
-  return LEGACY_SEGMENTS.includes(v as LegacySegment) ? v as LegacySegment : "calendar";
+  return LEGACY_SEGMENTS.includes(v as LegacySegment) ? v as LegacySegment : "plan";
 };
 
 const SLOTS: Readonly<Record<LegacySegment, () => ReactNode>> = {
-  calendar: () => <CalendarScreen />,
   plan: () => <PlanSegment />,
   memo: () => <MemoSlot />,
 };
@@ -65,13 +61,12 @@ export function TaskScreen() {
   if (!visited.has(segment)) setVisited(new Set([...visited, segment]));
   const choose = (next: LegacySegment) => { setSegment(next); ownWrites.current.push(next); router.setParams({ seg: next }); };
   const segments = useMemo(() => LEGACY_SEGMENTS.map((key) => ({ key, label: copy.taskSegments[key === "memo" ? "notes" : key] })), [copy]);
-  const addLabel = segment === "calendar" ? locale.t("shell.task.addCalendar") : segment === "memo" ? locale.t("shell.task.addMemo") : locale.t("plan.goals.add");
+  const addLabel = segment === "memo" ? locale.t("shell.task.addMemo") : locale.t("plan.goals.add");
   // A new note needs the server on the Web (the notes page disables its own 「＋」 the same way, review m3).
   const unreachable = useServerUnreachable();
   const addDisabled = segment === "memo" && Platform.OS === "web" && unreachable;
   const add = () => {
-    if (segment === "calendar") router.push("/schedule/personal/new" as Href);
-    else if (segment === "memo") router.push("/notes/new" as Href);
+    if (segment === "memo") router.push("/notes/new" as Href);
     else router.setParams({ new: "1", seg: "plan" });
   };
   const today = shellHeaderDate(new Date(), locale.language, timeZone, locale.t);
