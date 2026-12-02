@@ -4693,5 +4693,145 @@
   "zh": "没能保存，请重试。",
   "en": "Couldn't save. Please try again.",
   "src": "product-1201"
+ },
+ "撮るだけ": {
+  "zh": "拍一下就好",
+  "en": "Just snap",
+  "src": "design-1202"
+ },
+ "ひとことで": {
+  "zh": "一句话",
+  "en": "In a sentence",
+  "src": "design-1202"
+ },
+ "読んでもらう": {
+  "zh": "交给它读",
+  "en": "We read it",
+  "src": "design-1202"
+ },
+ "松井さんに伊藤さんを紹介する": {
+  "zh": "把伊藤介绍给松井",
+  "en": "Introduce 伊藤 to 松井",
+  "src": "design-1202"
+ },
+ "iOrbit の提案 · 共通の関心：製造業の販路": {
+  "zh": "iOrbit 的建议 · 共同关注：制造业销售渠道",
+  "en": "iOrbit suggestion · Shared: mfg sales channels",
+  "src": "design-1202"
+ },
+ "タスクにする": {
+  "zh": "设为任务",
+  "en": "Make a task",
+  "src": "design-1202"
+ },
+ "高橋さんを「VC・投資家」に入れる": {
+  "zh": "把高橋归入「VC・投资人」",
+  "en": "Put 高橋 under \"VC / investors\"",
+  "src": "design-1202"
+ },
+ "プランの確認 · Step 3 の候補": {
+  "zh": "计划确认 · Step 3 的候选",
+  "en": "Plan check · Step 3 candidate",
+  "src": "design-1202"
+ },
+ "確定する": {
+  "zh": "确认",
+  "en": "Confirm",
+  "src": "design-1202"
+ },
+ "ピッチ資料の見直し": {
+  "zh": "修改路演资料",
+  "en": "Revise pitch deck",
+  "src": "design-1202"
+ },
+ "オフィス": {
+  "zh": "办公室",
+  "en": "Office",
+  "src": "design-1202"
+ },
+ "スタートアップ勉強会": {
+  "zh": "创业学习会",
+  "en": "Startup study group",
+  "src": "design-1202"
+ },
+ "渋谷": {
+  "zh": "涩谷",
+  "en": "Shibuya",
+  "src": "design-1202"
+ },
+ "11/30（日）": {
+  "zh": "11/30（周日）",
+  "en": "11/30 (Sun)",
+  "src": "design-1202"
+ },
+ "高橋さんとの面談": {
+  "zh": "与高橋的面谈",
+  "en": "Meeting with 高橋",
+  "src": "design-1202"
+ },
+ "ARR 1億円がリードの目安。製造業 DX の案件はほかに 2 件": {
+  "zh": "ARR 1 亿日元是领投门槛。制造业 DX 项目另有 2 个",
+  "en": "¥100M ARR is the bar for a lead. 2 other manufacturing DX deals",
+  "src": "design-1202"
+ },
+ "王 浩然さんとの面談": {
+  "zh": "与王 浩然的面谈",
+  "en": "Meeting with 王 浩然",
+  "src": "design-1202"
+ },
+ "CVC は事業部の推薦が先。年明けに担当を紹介": {
+  "zh": "CVC 要先有事业部推荐。年后介绍负责人",
+  "en": "CVC needs a business-unit referral first. Will intro the contact after New Year",
+  "src": "design-1202"
+ },
+ "ピッチの構成": {
+  "zh": "路演结构",
+  "en": "Pitch structure",
+  "src": "design-1202"
+ },
+ "課題 → 解決 → 市場 → トラクションの順に組み替える": {
+  "zh": "改成 问题 → 方案 → 市场 → 增长数据 的顺序",
+  "en": "Reorder to problem → solution → market → traction",
+  "src": "design-1202"
+ },
+ "王 浩然さんに年明けの面談を打診する": {
+  "zh": "约王 浩然年后面谈",
+  "en": "Ask 王 浩然 for a meeting after New Year",
+  "src": "design-1202"
+ },
+ "11/24 の面談で「年明けに担当を紹介」と言われている": {
+  "zh": "11/24 面谈时对方说「年后介绍负责人」",
+  "en": "At the 11/24 meeting: “will intro the contact after New Year”",
+  "src": "design-1202"
+ },
+ "あとで": {
+  "zh": "稍后",
+  "en": "Later",
+  "src": "design-1202"
+ },
+ "下書きを開く": {
+  "zh": "打开草稿",
+  "en": "Open draft",
+  "src": "design-1202"
+ },
+ "ありません": {
+  "zh": "没有",
+  "en": "None",
+  "src": "design-1202"
+ },
+ "プロフィールの「求めていること」を書く": {
+  "zh": "填写个人资料中的「在找什么」",
+  "en": "Add “Looking for” to your profile",
+  "src": "design-1202"
+ },
+ "イベントの席決めとおすすめに使われます": {
+  "zh": "用于活动排座和推荐",
+  "en": "Used for event seating and recommendations",
+  "src": "design-1202"
+ },
+ "書く": {
+  "zh": "去填写",
+  "en": "Write",
+  "src": "design-1202"
  }
 }

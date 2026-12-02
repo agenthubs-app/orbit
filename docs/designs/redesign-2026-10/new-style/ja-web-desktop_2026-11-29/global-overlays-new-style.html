@@ -285,7 +285,7 @@ const homePage = (o = {}) => {
     : `<div class="top"><h2>おはようございます、佐藤さん</h2><span class="sub">11月29日（土）</span><span class="sp"></span><span class="btn3">${I('grid')}&nbsp;編集</span></div>`;
   return side('home') + `<section class="main3">${top}${kpis}
   <div class="grid"><div class="col">${evs}<div class="split">${todo}${adds}</div>${e ? slot('ここにウィジェットを追加') : ''}</div>
-    <div class="col">${me}${o.drag ? slot('ここに移動', 1) + ask : ask}</div></div></section>`;
+    <div class="col">${me}${o.drag ? slot('ここに移動', 1) + ask : ask}${o.extra ? o.extra(ch, cc) : ''}</div></div></section>`;
 };
 
 /* ======================= マッチング情報の確認（MatchFieldsConfirm） ======================= */
@@ -306,6 +306,34 @@ const mfModal = (k) => {
     <div class="mb">${k === 'fail' ? obj('<span class="avM self">山</span>', '山本 彩', '東都キャピタル · パートナー') : obj('<span class="avM self">佐</span>', '佐藤 健', '株式会社ミナトリンク · 代表取締役')}<div class="gl-mf">${list}</div></div>
     <div class="mf">${nt}<span class="sp"></span><span class="btn3 p">確認</span></div></div></div>`;
 };
+
+/* ======================= 12-02 · ホーム · 追加ウィジェット 4 种（展开后的卡） ======================= */
+/* 都放右列末尾（编辑器：前 3 个槽位在左列，其余在右列；「追加」= 放到最后）。只读产品已有接口：
+   判断待ち = GET /api/todo/page 的 decisions（来源 / 标题 / 一句 / 可做的动作，counts.decisions）；
+   今週の予定 = GET /api/schedule-items?scope=calendar（本周一 0:00–下周一 0:00，去掉 cancelled 与已结束，按开始时间）；
+   最近のメモ = GET /api/notes?limit=3&noteKind=all（标题 / 正文摘录 / 关联 / 更新日，total）；
+   次の一手 = GET /api/todo/page 的 nextMoves 第一条（标题 / 依据一句 / 有无草稿 / taskId）；没有 AI 的一手时退回 Task「今日の一手」同一组退回项。
+   组件全部沿用：.dec（Task あなたの判断待ち）、ListRow 窄卡 .crow.cmp + MetaCell（首页 今日やること）、.nm2（Task 今日の一手）、.none（一句空状态）、骨架 .gl-sk / .gl-skc。 */
+const lic = (n) => `<span class="lic">${I(n)}</span>`;
+const WG_DEC = [['sparkle', 'iOrbit の提案', '松井さんに伊藤さんを紹介する', '共通の関心：製造業の販路', 'タスクにする', '見送る'], ['flag', 'プランの確認', '高橋さんを「VC・投資家」に入れる', 'Step 3 の候補', '確定する', '違う']];
+const WG_WEEK = [['users', '高橋 美咲さんと面談', 'オンライン', '今日', '16:00'], ['calendar', 'ピッチ資料の見直し', 'オフィス', '今日', '19:00'], ['ticket', 'スタートアップ勉強会', '渋谷', '11/30（日）', '14:00']];
+const WG_MEMO = [['高橋さんとの面談', 'プラン', 'ARR 1億円がリードの目安。製造業 DX の案件はほかに 2 件', NS.av('高', ''), '高橋 美咲', '11/27'], ['王 浩然さんとの面談', 'プラン', 'CVC は事業部の推薦が先。年明けに担当を紹介', NS.av('王', ''), '王 浩然', '11/24'], ['ピッチの構成', '', '課題 → 解決 → 市場 → トラクションの順に組み替える', lic('note'), '関連なし', '11/16']];
+const skRows = (n) => `<div>${Array.from({ length: n }, () => '<div class="gl-sk"><div class="tx"><span class="bone" style="width:70%"></span><span class="bone" style="width:45%"></span></div><span class="bone c" style="width:24px;height:24px"></span><div class="tx" style="flex:none;width:72px"><span class="bone" style="width:100%"></span><span class="bone" style="width:60%"></span></div></div>').join('')}</div>`;
+const cntH = (h, t, n) => (/gl-grip/.test(h) ? h : h.replace(`<b>${t}</b>`, `<b>${t}</b><span class="cnt3">${n}</span>`));
+const wPending = (ch, cc, st) => `<div class="${cc()}">${st === 'full' ? cntH(ch('判断待ち', `<a>すべて 3${I('right')}</a>`), '判断待ち', 3) : ch('判断待ち')}${st === 'sk' ? `<div>${[0, 1].map(() => '<div class="gl-sk"><div class="tx"><span class="bone" style="width:40%;height:10px"></span><span class="bone" style="width:75%"></span><span class="bone" style="width:50%;height:10px"></span></div><span class="bone" style="width:72px;height:24px;border-radius:8px"></span></div>').join('')}</div>`
+  : st === 'empty' ? `<div class="none">${I('check')}判断待ちはありません</div>`
+  : WG_DEC.map(([i, src, t, p, yes, no]) => `<div class="dec"><span class="src">${I(i)}${src}</span><b>${t}</b><p>${p}</p><div class="acts"><span class="btn3 p">${yes}</span><span class="btn3">${no}</span></div></div>`).join('')}</div>`;
+const wWeek = (ch, cc, st) => `<div class="${cc()}">${st === 'full' ? cntH(ch('今週の予定', `<a>すべて 3${I('right')}</a>`), '今週の予定', 3) : ch('今週の予定')}${st === 'sk' ? skRows(2)
+  : st === 'empty' ? `<div class="none">${I('calendar')}今週の予定はありません</div>`
+  : `<div class="lbody">${WG_WEEK.map(([i, t, loc, d, tm]) => `<div class="crow cmp"><div class="nm"><div style="min-width:0"><b>${t}</b><div class="sub2"><span class="mm">${loc}</span></div></div></div>${NS.meta(lic(i), d, tm)}</div>`).join('')}</div>`}</div>`;
+const wMemo = (ch, cc, st) => `<div class="${cc()}">${ch('最近のメモ', st === 'full' ? `<a>すべて 48${I('right')}</a>` : '')}${st === 'sk' ? skRows(3)
+  : st === 'empty' ? `<div class="none">${I('note')}メモはまだありません</div>`
+  : `<div class="lbody">${WG_MEMO.map(([t, tag, ex, lead, rel, d]) => `<div class="crow cmp"><div class="nm"><div style="min-width:0"><b>${t}</b><div class="sub2">${tag ? `<span class="ptag goal">${tag}</span>` : ''}<span class="mm">${ex}</span></div></div></div>${NS.meta(lead, rel, d)}</div>`).join('')}</div>`}</div>`;
+const wNext = (ch, cc, st) => `<div class="${cc(' nm2')}">${ch('次の一手', st === 'full' ? `<a>すべて 3${I('right')}</a>` : '')}${st === 'sk' ? '<div class="gl-skc"><span class="bone" style="width:65%;height:14px"></span><span class="bone" style="width:85%"></span><span class="gl-bone" style="display:flex;gap:8px;justify-content:flex-end;margin-top:2px"><span class="bone" style="width:64px;height:32px;border-radius:10px"></span><span class="bone" style="width:112px;height:32px;border-radius:10px"></span></span></div>'
+  : st === 'empty' ? `<div class="tt">プロフィールの「求めていること」を書く</div><div class="rsn">${I('user')}イベントの席決めとおすすめに使われます</div><div class="acts"><span class="btnP">${I('pen')}書く</span><span class="btnS">あとで</span></div>`
+  : `<div class="tt">王 浩然さんに年明けの面談を打診する</div><div class="rsn">${I('msg')}11/24 の面談で「年明けに担当を紹介」と言われている</div><div class="acts"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span><span class="btnS">${I('check')}完了</span></div>`}</div>`;
+const WG = { pending: wPending, week: wWeek, memo: wMemo, next: wNext };
+const wAdd = (keys, st) => (ch, cc) => keys.map((k) => WG[k](ch, cc, st)).join('');
 
 /* ======================= 画板 ======================= */
 const BOARDS = [
@@ -413,6 +441,12 @@ const BOARDS = [
   ['マッチング情報の確認 · 編集中', '入口：同上 › 点「会社の事業」一行。原位展开（chevron 朝下）：已选的事业 = 主色 Tag（第一个带「メイン」，× 外す）+ 搜索框（中文・日本語・English 都能搜）→ 结果列表（命中字主色，第二行 = 业界；没命中名称时写「キーワード …」）+ 最后一行「業界から探す 129」；下面一行「業界：…」= 由主营事业带出的业界（只读）。最多 2 个，满了搜索框消失。改过的项「推定」Tag 与根拠随即消失（这里已外した「DX推進支援」，正在搜「RPA」）', homePage() + mfModal('edit')],
   ['マッチング情報の確認 · 未入力あり', '入口：同上 › 有必填项空着时点「確認」。空着的必填项整行红框 + 一句该做什么（产品 errBusiness 等原句），脚左「あと 1 項目：会社の事業」红字（表单校验，红色唯一用处）；顧客の業界 选填，空着只写「未入力」不报错', homePage() + mfModal('miss')],
   ['マッチング情報の確認 · 保存できない（投資家）', '入口：同上 › 点「確認」保存失败时。立場 = 投資家 时项目换成 投資する業界（3つまで）/ 投資ステージ（复选）；保存失败 = 脚左深色一句（产品 saveError 原句，不是表单错误所以不用红）+「確認」仍可再点；值保持不变、已改的项不再带「推定」', homePage() + mfModal('fail')],
+  '七 · ホーム · 追加ウィジェット（12-02 补画：判断待ち / 今週の予定 / 最近のメモ / 次の一手 加到首页后的样子；放右列末尾 = 编辑器「追加」的落点）',
+  ['ホーム · 判断待ち + 今週の予定（使用中）', '入口：編集モード › ウィジェットを追加 › 判断待ち / 今週の予定「追加」→ 完了。判断待ち = Task「あなたの判断待ち」同一组件 .dec（来源一行 + 标题 + 一句，右侧 主动作浅主色 / 次动作），首页最多 2 条，卡头件数 + 「すべて n ›」去 Task To-do；按钮按来源（iOrbit の提案 = タスクにする / 見送る，プランの確認 = 確定する / 違う，下書き = 開く，1日1問 = 无按钮）。今週の予定 = 首页 今日やること 同一 ListRow 窄卡：标题 + 场所一行，右侧 MetaCell = 种类图标（面談 / イベント / 個人）+ 日（今日・明日・11/30（日））+ 开始时间（終日）；只列本周还没结束的，最多 4 条，「すべて n ›」去 Task カレンダー（週）', homePage({ extra: wAdd(['pending', 'week'], 'full') })],
+  ['ホーム · 最近のメモ + 次の一手（使用中）', '入口：同上（最近のメモ / 次の一手）。最近のメモ = Task メモ列表的窄卡写法：标题 + 第二行（用于プラン 时带「プラン」Tag + 正文摘录），右侧 MetaCell = 关联的人（头像 + 名字；关联活动 = 票图标 + 活动名；无关联 =「関連なし」）+ 更新日；按更新时间取 3 条，「すべて n ›」去 Task メモ。次の一手 = Task「今日の一手」同一张 .nm2 的短版（不放草稿预览：接口只给「有没有草稿」，不给正文）：标题 + 依据一句 + 下書きを開く / あとで / 完了（带 taskId 才有 完了），「すべて n ›」去 Task 看其余几手', homePage({ extra: wAdd(['memo', 'next'], 'full') })],
+  ['ホーム · 4 つとも中身なし', '入口：刚注册、或这些数据都清空时。判断待ち / 今週の予定 / 最近のメモ = 卡头 + 一行 .none（按内容定高，不留空卡，不再放按钮：名刺スキャン / 交流を記録 同屏已有）。次の一手 没有 AI 的一手时退回 Task 同一组退回项（资料缺「求めていること」→ 書く；有报名的活动 → 准备；否则 → 名刺をスキャン），这里画第一种，与左边紹介カード「まだ空いています」对上；退回项不画「すべて」与 完了', homePage({ extra: wAdd(['pending', 'week', 'memo', 'next'], 'empty') })],
+  ['ホーム · 4 つを読み込み中（骨架）', '入口：首次进入首页（加载态）。卡头标题照常显示，件数与「すべて n」等数据到再出；正文 = 与真内容同形的骨架（判断待ち 两组三行、ListRow 圆 + 两行、今日の一手 标题 + 一句 + 两个按钮位），各卡各自出现', homePage({ sk: 1, extra: wAdd(['pending', 'week', 'memo', 'next'], 'sk') })],
+  ['ホーム · 編集モード · 4 つを追加した直後', '入口：編集モード › ウィジェットを追加 › 4 个都点「追加」。依次排在右列末尾（追加 = 放到最后），和其他卡一样：灰虚线 + 左把手 + 右 ×，正文照常显示真数据；抽屉里这 4 项变「追加済み」', homePage({ edit: 1, extra: wAdd(['pending', 'week', 'memo', 'next'], 'full') })],
 ];
 
 const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;
