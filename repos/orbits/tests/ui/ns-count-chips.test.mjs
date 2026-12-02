@@ -7,7 +7,7 @@ const require=createRequire(path.resolve('package.json'));
 const {build}=require('esbuild'), React=require('react'), {renderToStaticMarkup}=require('react-dom/server'), {chromium}=require('playwright');
 
 async function presenter(area) {
- const paths={events:'events/NsEventsScreen.tsx',tasks:'tasks/NsTasksScreen.tsx',inbox:'inbox/NsInboxScreen.tsx',going:'events/going/NsGoingScreen.tsx',people:'events/people/NsPeopleScreen.tsx',widgets:'home/HomeWidgets.tsx',frame:'tasks/task-frame.tsx',filters:'network/NsNetworkFilters.tsx'};
+ const paths={count:'ns-count-skeleton.tsx',events:'events/NsEventsScreen.tsx',tasks:'tasks/NsTasksScreen.tsx',inbox:'inbox/NsInboxScreen.tsx',going:'events/going/NsGoingScreen.tsx',people:'events/people/NsPeopleScreen.tsx',widgets:'home/HomeWidgets.tsx',frame:'tasks/task-frame.tsx',filters:'network/NsNetworkFilters.tsx'};
  const file=path.resolve('app/(app)/app/orbit-ns',paths[area]);
  const source=process.env.U2_BEFORE?readFileSync(`/private/tmp/orbit-U2/before/${area}.tsx`,'utf8'):readFileSync(file,'utf8');
  const extras={events:'NsEventsView,pendingEvents',tasks:'NsTasksView,PENDING_TASKS',inbox:'NsInboxView,PENDING_INBOX',people:'PeopleLoading,PeopleView'}[area];
@@ -78,7 +78,7 @@ test('secondary Task header and inbox week pill reserve counts during loading',a
  }finally{await browser.close();}
 });
 
-test('home optional count slots keep header geometry on desktop and mobile in three languages',async()=>{
+test('home optional count slots resolve to content width on desktop and mobile in three languages',async()=>{
  const {HomeWidgetCard}=await presenter('widgets'),browser=await chromium.launch();
  try{for(const mobile of [false,true])for(const language of ['ja','zh','en'])for(const theme of ['light','dark']){
   globalThis.U2_LANGUAGE=language;const p=await browser.newPage({viewport:{width:mobile?390:1440,height:900}}),frames={};
@@ -86,9 +86,9 @@ test('home optional count slots keep header geometry on desktop and mobile in th
    const value={key:'pending',total:4,items:[{key:'x',title:'Fixture',icon:'sparkle',mobileIcon:'sparkle',src:'source'}]};
    const element=React.createElement(HomeWidgetCard,{widget:'pending',mobile,state:loading?{kind:'loading'}:{kind:'ready',value},retry(){},actions:{}});
    await p.setContent(`<html data-theme="${theme}"><style>${css}</style><div class="ns-root"><div class="m3 ${mobile?'mw':''}" style="display:block;width:100%">${renderToStaticMarkup(element)}</div></div></html>`);
-   frames[loading?'pending':'ready']=await p.locator('[data-ns-count-slot]').evaluate(el=>({rect:el.getBoundingClientRect().toJSON(),bone:!!el.querySelector('.bone')}));
+   frames[loading?'pending':'ready']=await p.locator('[data-ns-count-slot]').evaluate(el=>{const range=document.createRange();range.selectNodeContents(el.lastElementChild);return {rect:el.getBoundingClientRect().toJSON(),contentWidth:range.getBoundingClientRect().width,bone:!!el.querySelector('.bone')};});
   }
-  assert.ok(frames.pending.bone);for(const key of ['x','y','width','height'])assert.ok(Math.abs(frames.pending.rect[key]-frames.ready.rect[key])<=1,`${mobile}/${language}/${theme}/${key}: ${JSON.stringify(frames)}`);
+  assert.ok(frames.pending.bone);assert.ok(Math.abs(frames.ready.rect.width-frames.ready.contentWidth)<=0.1,`resolved content width: ${JSON.stringify(frames.ready)}`);for(const key of ['x','y','height'])assert.ok(Math.abs(frames.pending.rect[key]-frames.ready.rect[key])<=1,`${mobile}/${language}/${theme}/${key}: ${JSON.stringify(frames)}`);
   await p.close();
  }
  }finally{delete globalThis.U2_LANGUAGE;await browser.close();}
@@ -112,4 +112,30 @@ test('network filters use the explicit pending flag for desktop, mobile and sour
   assert.ok(await p.locator('em [data-ns-count-slot][aria-busy="true"] .bone').count()>0);
  }
  }finally{await browser.close();}
+});
+
+
+test('count sample reserves width only while loading and resolved width equals content width',async()=>{
+ const {NsCountSkeleton}=await presenter('count'),browser=await chromium.launch();
+ try{for(const width of [1440,390])for(const theme of ['light','dark']){
+  const p=await browser.newPage({viewport:{width,height:900}});
+  for(const [sample,content] of [['00',0],['00',8],['00',48],['00',128],['00',''],['00件','4件'],['00 人','4 人'],['00 items','4 items']]){
+   for(const loading of [true,false,true]){
+    const element=React.createElement(NsCountSkeleton,{loading,sample},content);
+    await p.setContent(`<html data-theme="${theme}"><style>${css}</style><div class="ns-root"><div class="m3"><div class="ptabs"><span class="seg3"><span>Count <i>${renderToStaticMarkup(element)}</i></span><span>Next</span></span></div></div></div></html>`);
+    const slot=p.locator('[data-ns-count-slot]');
+    const metrics=await slot.evaluate(el=>{const range=document.createRange();range.selectNodeContents(el.lastElementChild);return {width:el.getBoundingClientRect().width,contentWidth:range.getBoundingClientRect().width,boneWidth:el.querySelector('.bone')?.getBoundingClientRect().width};});
+    assert.equal(await slot.getAttribute('aria-busy'),loading?'true':null);
+    if(loading){
+     assert.equal((await slot.innerText()).trim(),'');
+     assert.ok(metrics.width>0&&Math.abs(metrics.width-metrics.boneWidth)<=0.1,'loading sample still fills the reserved width');
+    }else{
+     assert.equal(await slot.innerText(),String(content));
+     assert.ok(Math.abs(metrics.width-metrics.contentWidth)<=0.1,`${width}/${theme}/${sample}/${content}: ${JSON.stringify(metrics)}`);
+     assert.equal(await slot.locator('.bone').count(),0);
+    }
+   }
+  }
+  await p.close();
+ }}finally{await browser.close();}
 });

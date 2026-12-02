@@ -87,8 +87,10 @@ test('analysis async dormant count replaces its reserved slot and an empty resul
    const slot=p.locator(width===1440?'.ns-d .nw2-grid>.col:nth-child(2) [data-ns-count-slot]':'.ns-m .cnt3 [data-ns-count-slot]');
    assert.equal(await slot.count(),1);metrics[pending?'pending':'ready']=await slot.boundingBox();
    assert.equal(await slot.getAttribute('aria-busy'),pending?'true':null);
+   if(!pending){const contentWidth=await slot.evaluate(el=>{const range=document.createRange();range.selectNodeContents(el.lastElementChild);return range.getBoundingClientRect().width;});assert.ok(Math.abs(metrics.ready.width-contentWidth)<=0.1,'resolved count width equals content width');}
   }
-  for(const key of ['x','y','width','height'])assert.ok(Math.abs(metrics.pending[key]-metrics.ready[key])<=1,`${width}/${key}: ${JSON.stringify(metrics)}`);
+  assert.ok(metrics.ready.width<metrics.pending.width,'resolved single digit releases the two digit reservation');
+  for(const key of ['x','y','height'])assert.ok(Math.abs(metrics.pending[key]-metrics.ready[key])<=1,`${width}/${key}: ${JSON.stringify(metrics)}`);
   globalThis.U2_ANALYSIS_VM=vm;globalThis.U2_DORMANT_PENDING=false;
   await p.setContent(renderToStaticMarkup(React.createElement(mod.NsAnalysisScreen,{view:null,snapshot:null,evidenceNames:{},nowIso:'2026-12-02T00:00:00Z',initialTab:'opportunities'})));
   assert.equal(await p.locator('[data-ns-count-slot]').count(),0,'resolved zero does not remain busy');await p.close();
