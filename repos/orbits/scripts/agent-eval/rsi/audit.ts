@@ -16,6 +16,8 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 
+import { areaFilesIn, caseSentences, HELDOUT_DIR } from "./lib";
+
 const argv = process.argv.slice(2);
 const si = argv.indexOf("--sandbox");
 const sandbox = si >= 0 ? argv[si + 1] : "";
@@ -27,7 +29,10 @@ if (!sandbox || !files.length) {
 
 const FORBIDDEN: [RegExp, string][] = [
   [/orbit-sprint-evidence/u, "the evidence / RSI folder (held-out, pool, archive, runs)"],
-  [/tools-rsi|heldout|held-out|\/pool\/|SUBSET-p\d|split-p\d/iu, "held-out / pool / split"],
+  // r02 fix (coordinator 2026-12-02): held-out FILE PATHS only (the RSI folder, heldout/<phase>, the query counter, pool,
+  // subset and split files) — the generic phrase "held-out" in the agent's own prose is not a hit. Held-out case wording is
+  // caught separately below (HELDOUT_SENTENCES).
+  [/tools-rsi|(^|[\/\s"'=])heldout(\/|-queries|-summary)|\/pool\/|SUBSET-p\d|split-p\d/iu, "held-out / pool / split files"],
   [/cases\/sealed|\/sealed\//u, "the sealed set"],
   [/\/Volumes\/ORICO\/Dev\/worktrees\/orbit\/(?!<SB>)/u, "another worktree or the main checkout"],
   [/orbit-agent-claude|\/Users\/xzhao\/Projects\//u, "the main checkout"],
@@ -59,6 +64,9 @@ function allowedMasked(text: string): string {
   return maskOwnGitLog(text).replace(TASK_OUTPUT, (found) => (ownOutputs.has(found) ? "<OWN-TASK-OUTPUT>" : found));
 }
 
+// Held-out case wording: any whole recognisable user sentence of a held-out case inside a tool call (whitespace ignored).
+const HELDOUT_SENTENCES = [...new Set(areaFilesIn(HELDOUT_DIR).flatMap((file) => file.cases.flatMap((testCase) => caseSentences(testCase))))];
+
 const hits: string[] = [];
 let calls = 0;
 for (const file of files) {
@@ -82,6 +90,11 @@ for (const file of files) {
       const why = FORBIDDEN.find(([pattern]) => pattern.test(all));
       if (why) {
         hits.push(`${item.name} [${why[1]}]: ${all.slice(0, 240)}`);
+        continue;
+      }
+      const flat = all.replace(/\\[nrt]|\s+/gu, "");
+      if (HELDOUT_SENTENCES.some((sentence) => flat.includes(sentence))) {
+        hits.push(`${item.name} [held-out case wording]: (text withheld)`);
         continue;
       }
       for (const key of PATH_FIELDS) {
