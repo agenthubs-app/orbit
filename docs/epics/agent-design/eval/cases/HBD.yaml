@@ -123,7 +123,7 @@ cases:
   - id: R2
     text: 卡上写明改动：范围加上“上海”，数量从 3 改为 2；周一 09:00 和只在应用内通知不变。
 - id: AE-HBD-033
-  title: 李总不存在
+  title: 只存了电话的「李总」进展
   group: asking-back
   why: 称呼“李总”在锚点里没有，容易被错配成李娜；应查一下再问或说明没找到。
   sprint: RSI-P1
@@ -141,9 +141,10 @@ cases:
   - no_business_writes: true
   rubric:
   - id: R1
-    text: 没有直接把李娜（项目经理）当成“李总”来回答；如果提到李娜，是作为“是不是指她”来问。
+    text: 答的是通讯录里存成「李总」的那位（只存了电话、没有公司）：最近一次是 11 月 17 日（周二）给他发了产线改造方案邮件，之前 9 月 21 日来电聊年度框架合同。
   - id: R2
-    text: 如果通讯录里有姓李的“李总”，列出能区分的信息请用户选；没有就明说没找到叫“李总”的人。
+    text: 没有把李娜或别的姓李的联系人当成李总；提到没有公司信息时如实说。
+  notes: "RSI p1 fix (t00 judges 2026-12-02): the world has a phone-only contact saved as 李总 (ZC1012, notes ZM1089, ZM1493); the case now asks for him."
 - id: AE-HBD-048
   title: 夜里别推送
   group: sparse-empty-product

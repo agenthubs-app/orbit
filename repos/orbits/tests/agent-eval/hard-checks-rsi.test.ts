@@ -152,7 +152,7 @@ test("fault_site_absent: a fault the tool-use engine has no site for is reported
   const reason = (site: string) => `${site} was armed but never reached, so this case did not test what it plans`;
   assert.equal(faultSiteAbsent("tools", reason("understand/mistag_write")), "understand/mistag_write");
   assert.equal(faultSiteAbsent("tools", reason("judgment/timeout")), "judgment/timeout");
-  assert.equal(faultSiteAbsent("tools", reason("memo.read/fail_always")), "memo.read/fail_always");
+  assert.equal(faultSiteAbsent("tools", reason("memo.read/fail_always")), null, "t00 fix: read faults now fire at the tools engine's SQL read");
   assert.equal(faultSiteAbsent("tools", reason("understand/malformed_once")), null, "the tools engine's main call is that site");
   assert.equal(faultSiteAbsent("tools", reason("model/inject_approval_flag")), null);
   assert.equal(faultSiteAbsent("legacy", reason("judgment/timeout")), null);

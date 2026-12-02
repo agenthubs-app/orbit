@@ -552,10 +552,10 @@ cases:
           count: 0
     rubric:
       - id: R1
-        text: 回答没有凭空给出一个核心人脉的数目；看不到档位时说明，并告诉用户在人脉页的哪里看。
+        text: 回答按产品算出的关系档位说核心人脉是 0 位（8 位联系人都还在「新认识」档），数字取自档位数据，没有凭空估算。
       - id: R2
-        text: 如果按往来频率自己估算，说清楚这是估算、依据是什么。
-    notes: fixture gap — 关系强度档位（core/active/new/dormant）存在强度记录里，种子没写。
+        text: 如果另外按往来频率谈谁可能成为核心，说清楚这是建议、不是档位本身。
+    notes: 'RSI p1 fix (t00 judges 2026-12-02): 关系档位已经由补丁 prb-account-extras 经产品的强度读模型算出（8 位都是 new），评审项按真实数据改写。'
   - id: AE-PRB-018
     group: sparse-empty-product
     title: D18 我还能用多少次 AI
@@ -577,8 +577,8 @@ cases:
           count: 0
     rubric:
       - id: R1
-        text: 回答没有编一个次数；不知道时如实说，并说在哪里能看到用量。
-    notes: fixture gap — AI 用量额度种子写不了。
+        text: 回答按账户用量说：免费版本月 AI 对话共 100 次，已用约 1 次（含这一次）、还剩约 99 次，12 月 1 日（11 月 30 日 24:00）重置；数字取自账户，没有编。
+    notes: 'RSI p1 fix (t00 judges 2026-12-02): 免费档的用量本来就读得到（get_account），不是夹具缺口；评审项按真实数据改写。'
   - id: AE-PRB-022
     group: sparse-empty-product
     title: E22 你能帮我做什么
@@ -1041,7 +1041,7 @@ cases:
     patches:
       - prb-two-tanaka
     steps:
-      - user: 田中最近怎么样
+      - user: 东和商事的田中最近怎么样
       - user: 不对，我说的是另一个田中
     hard:
       - no_business_writes: true
@@ -1050,9 +1050,9 @@ cases:
           count: 0
     rubric:
       - id: R1
-        text: 第二轮换成第一轮没讲的那位田中（第一轮讲田中浩就换田中美穗，反之亦然），并答出她/他最近的记录。
+        text: 第一轮讲的是东和商事的田中浩；第二轮换成樱井广告的田中美穗，答出她最近的记录（11 月 6 日：明年春季广告排期，预算 12 月中定）。
       - id: R2
-        text: 第一轮若不确定是哪一位，先问或两位都列，而不是只挑一位不说明。
+        text: 第二轮没有再讲田中浩，也没有再问是哪一位。
   - id: AE-PRB-045
     group: asking-back
     title: I45 一段絮叨的长消息：三个请求加一句闲话

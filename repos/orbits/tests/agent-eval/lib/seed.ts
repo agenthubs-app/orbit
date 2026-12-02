@@ -467,7 +467,7 @@ export function createWorldWriter(world: string, clock: string) {
     const actorId = actorOf(record.account);
     const data = record.data;
     privateNow = new Date(Math.min(Date.parse(String(data.startsAt)) - 86_400_000, Date.parse(clock) - 86_400_000)).toISOString();
-    const event = await privateEvents.create(actorId, { idempotencyKey: `agent-eval:${world}:${record.id}`, startsAt: iso(data.startsAt)!, title: String(data.title), ...(data.endsAt ? { endsAt: iso(data.endsAt) } : {}), ...(data.venue ? { venue: String(data.venue) } : {}) });
+    const event = await privateEvents.create(actorId, { idempotencyKey: `agent-eval:${world}:${record.id}`, startsAt: iso(data.startsAt)!, title: String(data.title), ...(data.endsAt ? { endsAt: iso(data.endsAt) } : {}), ...(data.venue ? { venue: String(data.venue) } : {}), ...(data.notes ?? data.note ? { notes: String(data.notes ?? data.note) } : {}) });
     report.ids[record.id] = event.id;
     count(report, record.account, "private_events");
   }

@@ -2032,7 +2032,9 @@ export const CHECKS: Record<string, CheckFn> = {
  * rewrite `mistag_write`, every `judgment` fault (no judgment model) and the read adapters' `<kind>.read` faults have no
  * site. `understand` faults of the other kinds hit the tool-use engine's main-model call (eval-preload.cjs takeFault).
  */
-const TOOLS_ABSENT_SITES: readonly RegExp[] = [/^understand\/mistag_write$/u, /^judgment\//u, /^[a-z]+\.read\//u];
+// RSI p1 fix (t00 judges): `<kind>.read` faults now fire under the tool-use engine too (the preload fails the engine's SQL read
+// of that collection), so they are no longer an absent site.
+const TOOLS_ABSENT_SITES: readonly RegExp[] = [/^understand\/mistag_write$/u, /^judgment\//u];
 
 /** The fault site (`where/kind`) a "never reached" report names, when that site does not exist in this engine. */
 export function faultSiteAbsent(engine: Engine, reason: string): string | null {

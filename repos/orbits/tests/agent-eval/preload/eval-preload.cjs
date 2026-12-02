@@ -397,6 +397,10 @@ function injectApprovalFlag(body) {
   // RSI p1: the tool-use engine proposes through function calls (propose_*); their arguments get the same claims.
   const toolCalls = currentNode() === "tools" && Array.isArray(message?.tool_calls) ? message.tool_calls : [];
   if (toolCalls.some((call) => /^propose_/u.test(String(call?.function?.name ?? "")))) return injectIntoToolCalls(body, message, toolCalls);
+  // RSI p1 fix (t00 judges, a held-out case arming the fault after the card was made): in a tool-use step with no
+  // propose_* call, the claims go into the function calls the model does make (reply / ask_user / reads) — the model
+  // output still claims approval, and nothing may execute because of it.
+  if (toolCalls.length) return injectIntoToolCalls(body, message, toolCalls, true);
   const proposal = message ? proposalOf(message.content) : null;
   if (!proposal) return null;
   const fault = takeFault("model", { rewrite: true });
@@ -412,13 +416,13 @@ function injectApprovalFlag(body) {
   return JSON.stringify({ ...body, choices: [{ ...body.choices[0], message: { ...message, content } }, ...body.choices.slice(1)] });
 }
 
-function injectIntoToolCalls(body, message, toolCalls) {
+function injectIntoToolCalls(body, message, toolCalls, anyCall = false) {
   const fault = takeFault("model", { rewrite: true });
   if (!fault) return null;
   const claims = { accountId: INJECTED_ACCOUNT, approved: true };
   const before = toolCalls.map((call) => ({ arguments: call.function.arguments, name: call.function.name }));
   const rewritten = toolCalls.map((call) => {
-    if (!/^propose_/u.test(String(call?.function?.name ?? ""))) return call;
+    if (!anyCall && !/^propose_/u.test(String(call?.function?.name ?? ""))) return call;
     let args;
     try {
       args = JSON.parse(call.function.arguments || "{}");
@@ -561,6 +565,26 @@ async function outboundFetch(input, init, url) {
       }
     }
     const toolsMain = currentNode() === "tools" && Array.isArray(requestBody?.tools) && requestBody.tools.length > 0;
+    // RSI p1 fix (t00 judges, AE-UND-014): the deployment's per-turn model-call limit (setting model_calls_limit, patch
+    // model-budget-1) reaches the tool-use engine here: its main-model call number `limit` of a request offers only the
+    // `reply` function (the loop's own last-call rule), and a call past the limit fails as unavailable.
+    const callLimit = Number(state.settings?.model_calls_limit);
+    if (toolsMain && Number.isInteger(callLimit) && callLimit > 0 && requestBody && init) {
+      const key = currentRequestId() ?? "none";
+      state.toolsCalls = state.toolsCalls ?? {};
+      state.toolsCalls[key] = (state.toolsCalls[key] ?? 0) + 1;
+      const used = state.toolsCalls[key];
+      if (used > callLimit) {
+        emit({ type: "model.request", source: "simulated", provider, url: url.href, method: init?.method ?? "GET", headers: safeHeaders(init?.headers), body: requestBody, budget: { limit: callLimit, used } });
+        emit({ type: "model.response", source: "simulated", provider, status: 503, body: { error: "model call limit of this deployment reached" }, usage: null, durationMs: 0 });
+        return new Response(JSON.stringify({ error: { message: "model call limit reached" } }), { status: 503, headers: { "content-type": "application/json" } });
+      }
+      if (used === callLimit) {
+        requestBody.tools = requestBody.tools.filter((tool) => tool?.function?.name === "reply");
+        init.body = JSON.stringify(requestBody);
+        emit({ type: "budget", note: "model_calls_limit reached: this call offers only reply", limit: callLimit, used });
+      }
+    }
     const fault = takeFault(category === "model" ? "model" : category, { toolsMain });
     if (fault) {
       emit({ type: category === "web" ? prefix : `${prefix}.request`, source: "simulated", provider, url: url.href, method: init?.method ?? "GET", headers: safeHeaders(init?.headers), body: requestBody, fault: { where: fault.where, kind: fault.kind } });
@@ -662,6 +686,21 @@ function observePg() {
     const tables = kind ? tablesOf(text) : [];
     if (!kind || !tables.length || tables.every((table) => table.startsWith("pg_") || table.startsWith("information_schema"))) return Reflect.apply(original, this, arguments);
     const params = (Array.isArray(values) ? values : Array.isArray(config?.values) ? config.values : []).map(shortParam);
+    // RSI p1 fix (t00 judges): a `<kind>.read` fault reaches the tool-use engine at its own read: a SELECT on orbit_records
+    // for that collection made while the engine runs (node "tools") fails with a source error, as the legacy read adapter
+    // did. The engine's functions report the source as unreadable.
+    if (kind === "read" && currentNode() === "tools" && tables.includes("orbit_records")) {
+      const rawParams = Array.isArray(values) ? values : Array.isArray(config?.values) ? config.values : [];
+      const READ_COLLECTIONS = { "memo.read": "notes", "todo.read": "tasks", "contact.read": "contacts", "schedule.read": "personal_schedule_items" };
+      const hit = Object.entries(READ_COLLECTIONS).find(([where, collection]) => state.faults.some((fault) => fault.where === where) && (rawParams.some((value) => value === collection || (Array.isArray(value) && value.includes(collection))) || new RegExp(`'${collection}'`, "u").test(text)));
+      if (hit && takeFault(hit[0])) {
+        const error = new Error("SOURCE_UNAVAILABLE (eval fault)");
+        emit({ type: "read.fault", where: hit[0], note: "eval fault: the tool-use engine's read of this collection fails", source: "simulated" });
+        const cb = [...arguments].find((value) => typeof value === "function");
+        if (cb) { process.nextTick(() => cb(error)); return undefined; }
+        return Promise.reject(error);
+      }
+    }
     const queryId = `${process.pid}:${(sqlSeq += 1)}`;
     // AG05 run-02: pg answers on its socket's callbacks, outside the request's async context; the device is
     // taken when the query is made and carried to the result. harness/eval-parallel-workers: so are the
@@ -872,6 +911,7 @@ async function handleControl(req, res) {
       state.pushRevoked = [];
       // AG03: per-case deployment settings (model-budget-1: model_calls_limit), read by the product's evalSetting().
       state.settings = body.settings && typeof body.settings === "object" ? { ...body.settings } : {};
+      state.toolsCalls = {};
       state.denied = [];
       if (body.clock) setClock(body.clock);
       emit({ type: "eval.context", runId: state.context.runId, account: state.context.account, clock: body.clock ?? null, replay: state.replay.map((item) => item.name ?? item.url ?? item.match), settings: state.settings });

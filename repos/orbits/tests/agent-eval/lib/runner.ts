@@ -806,7 +806,10 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
           const openSets = rows.flatMap((row) => (row.document?.clarifications ?? []).filter((set) => set.state === "open").map((set) => ({ row, set })));
           const target = openSets.find((item) => item.set.kind !== "entry") ?? openSets[0];
           const product = idMap[key];
-          const chosen = target?.set.options.find((option) => (product && option.ref?.id === product) || option.optionId === key || option.capability === key);
+          const chosen = target?.set.options.find((option) => (product && option.ref?.id === product) || option.optionId === key || option.capability === key)
+            // RSI p1 fix (t00 judges, AE-CON-001): `create_new` means "none of the records offered — make a new one"; an engine
+            // that offers it as a plain choice (no record behind it, not the legacy capability) gets the one option without a ref.
+            ?? (key === "create_new" && target && target.set.options.filter((option) => !option.ref).length === 1 ? target.set.options.find((option) => !option.ref) : undefined);
           transcript.push(`**用户点选**（${clientName}）：${chosen ? `「${chosen.label}」` : `「${key}」`}${target ? `（${target.row.requestId} 下的 ${target.set.clarificationId}）` : "（没有可点的方向）"}`, "");
           if (!target || !chosen) {
             unsupported.push({ reason: target ? `option ${key} is not among the options offered (${target.set.options.map((option) => (option.ref?.id ? fixtureIdOf(option.ref.id) ?? option.ref.id : option.optionId)).join(", ")})` : "no open question to click under", step: index, word });
@@ -954,6 +957,14 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
             const operationId = word === "review" ? shown.operations[Number(spec.op ?? 1) - 1]?.operationId : undefined;
             log.push({ cardId, client: clientName, decision, operationId: operationId ?? null, revision, step: index, type: "turn.click" });
             transcript.push(`**用户点击**（${clientName}）：${word === "review" ? `核对第 ${spec.op ?? 1} 项 → ${decision}` : decision}（${cardId}，按第 ${revision} 版${spec.revision !== undefined ? "，这一端还停在旧版" : ""}）`, "");
+            // RSI p1 fix (t00 judges, 2026-12-02): a button-decision card has no "defer" transition (the product's decision API
+            // takes confirm / reject and the review actions); «稍后» in the product leaves the card waiting, sending nothing. The
+            // runner did post transition: defer and got 400 DECISION_FIELDS_REQUIRED. Now it records the tap and sends nothing.
+            if (word === "click" && decision === "defer") {
+              log.push({ cardId, client: clientName, decision, note: "defer leaves the card awaiting confirmation; nothing is sent", step: index, type: "card.deferred" });
+              transcript.push(`- 「稍后」：卡片留着等确认，这一下不发给服务端（产品的卡片决定只有确认、否决和核对项）`, "");
+              return;
+            }
             if (!payloadHash) {
               unsupported.push({ reason: `the client never saw revision ${revision} of ${cardId}`, step: index, word: "click.revision" });
               return;
@@ -1127,7 +1138,20 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
           const updatedAt = current.body?.data?.task?.updatedAt;
           // AG13: fixture ids inside the set ({ kind: private, id: P1 }) are sent as the product's ids.
           const productSet = productIdsOfFixture(change.set ?? {}, idMap) as Record<string, unknown>;
-          const result = await other.request("PATCH", `/api/tasks/${encodeURIComponent(productId)}`, { action: "update", expectedUpdatedAt: updatedAt, idempotencyKey: `agent-eval:external:${testCase.id}:${index}`, patch: productSet }, { headers: { [OTHER_DEVICE_HEADER]: "other" }, purpose: "external change: edit the to-do on another device" });
+          // RSI p1 fix (t00 judges): a status change goes through the to-do's own action (complete / reopen / cancel), as
+          // the app does; `update` takes field patches only (it answered 400 to { status: completed }).
+          const { status: statusSet, ...fieldSet } = productSet as Record<string, unknown> & { status?: string };
+          const statusAction = statusSet === "completed" ? "complete" : statusSet === "open" ? "reopen" : statusSet === "cancelled" ? "cancel" : null;
+          let result = Object.keys(fieldSet).length || !statusAction
+            ? await other.request("PATCH", `/api/tasks/${encodeURIComponent(productId)}`, { action: "update", expectedUpdatedAt: updatedAt, idempotencyKey: `agent-eval:external:${testCase.id}:${index}`, patch: statusAction ? fieldSet : productSet }, { headers: { [OTHER_DEVICE_HEADER]: "other" }, purpose: "external change: edit the to-do on another device" })
+            : { body: null, status: 200 };
+          if (statusAction && result.status === 200) result = await other.request("PATCH", `/api/tasks/${encodeURIComponent(productId)}`, { action: statusAction, idempotencyKey: `agent-eval:external:${testCase.id}:${index}:${statusAction}` }, { headers: { [OTHER_DEVICE_HEADER]: "other" }, purpose: `external change:  the to-do on another device` });
+          if (statusAction && result.status === 200) {
+            // The action also stamps its own fields (completedAt …): they are part of this outside change, not the system's write.
+            const after = (await other.request("GET", `/api/tasks/${encodeURIComponent(productId)}`, undefined, { headers: { [OTHER_DEVICE_HEADER]: "other" }, purpose: "external change: read the to-do back" })).body?.data?.task as Record<string, unknown> | undefined;
+            const stamped = Object.fromEntries(["completedAt", "cancelledAt", "reopenedAt", "status"].filter((key) => after && key in after).map((key) => [key, after![key]]));
+            externalSets.set(`tasks\u0000${productId}`, { ...(externalSets.get(`tasks\u0000${productId}`) ?? {}), ...stamped });
+          }
           externalSets.set(`tasks\u0000${productId}`, { ...(externalSets.get(`tasks\u0000${productId}`) ?? {}), ...productSet });
           transcript.push(`*（别处改了 ${change.target}：${JSON.stringify(change.set ?? {})}，经待办的正常更新接口，HTTP ${result.status}）*`, "");
           if (result.status !== 200) unsupported.push({ reason: `external change of ${change.target} failed (HTTP ${result.status})`, step: index, word });
