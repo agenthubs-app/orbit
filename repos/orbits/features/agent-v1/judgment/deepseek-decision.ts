@@ -4,8 +4,11 @@ import { deepseekJsonChat, DeepseekJsonChatError } from "../../ai/deepseek-json-
 import { mainModelName } from "../models/main";
 import { meteredModelCall } from "../models/usage-meter";
 import { emitTrace } from "../observability/trace";
-import { isQuestionId, JudgmentRequestError, JUDGMENT_TIMEOUT_MS, retryableJudgmentFailure, type DecisionAnswer, type DecisionRequest, type DecisionResult } from "./gemini-decision";
+import { isQuestionId, JudgmentRequestError, retryableJudgmentFailure, type DecisionAnswer, type DecisionRequest, type DecisionResult } from "./gemini-decision";
 import type { JudgmentAccess } from "./ask";
+
+/** Real 35–38-candidate JSON judgments exceeded the old Gemini 3 s window (ALG-B2). Explicit caller deadlines win. */
+export const DEEPSEEK_JUDGMENT_TIMEOUT_MS = 15_000;
 
 export function configuredJudgmentAccess(fetchImplementation?: typeof fetch, env: Record<string, string | undefined> = process.env): JudgmentAccess {
   return { apiKey: env.DEEPSEEK_API_KEY?.trim() || null, model: mainModelName(env), ...(fetchImplementation ? { fetchImplementation } : {}) };
@@ -42,7 +45,7 @@ export async function requestDecisionsOnce(request: Request): Promise<DecisionRe
   // Meter failures with a response too; the shared JSON client preserves their usage.
   const outcome = await meteredModelCall({ model, provider: "deepseek" }, async () => {
     try {
-      return { result: await deepseekJsonChat({ apiKey: request.apiKey, model, system: JUDGMENT_SYSTEM_PROMPT, user: JSON.stringify({ input, questions: request.questions }), timeoutMs: request.timeoutMs ?? JUDGMENT_TIMEOUT_MS, fetchImplementation: request.fetchImplementation, signal: request.signal, nowMs: request.now }) };
+      return { result: await deepseekJsonChat({ apiKey: request.apiKey, model, system: JUDGMENT_SYSTEM_PROMPT, user: JSON.stringify({ input, questions: request.questions }), timeoutMs: request.timeoutMs ?? DEEPSEEK_JUDGMENT_TIMEOUT_MS, fetchImplementation: request.fetchImplementation, signal: request.signal, nowMs: request.now }) };
     } catch (error) { return { error }; }
   }, (outcome) => "result" in outcome && outcome.result ? outcome.result.usage : outcome.error instanceof DeepseekJsonChatError ? outcome.error.usage : null);
   if (!("result" in outcome) || !outcome.result) {

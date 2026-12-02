@@ -1,7 +1,8 @@
-import { contactFilter } from "../../functions/contact-filter";
+import { contactFilter, contactMembershipScope } from "../../functions/contact-filter";
 import { contactMetKind, meetingNoteValue } from "../../../../shared/compute/contact-source-chip";
 import { completionAddedAt } from "../../../contacts/completion/repository";
 import { linkedinConnectedOnFromNotes } from "../../../../shared/compute/linkedin-connected-on";
+import { INDUSTRY_CATALOG } from "../../../../shared/domain/industries";
 /**
  * functions (code; at most one main-model call for an extraction and one judgment request per part): the second-level
  * functions of 设计稿 §3.5 (agent-design AG08 minimal version, replaced in AG10 by the functions/ module). Code picks the
@@ -129,6 +130,12 @@ export function rankDomainOf(part: GraphPart, message: string): RankDomain | nul
   // Hotfix 2026-11-20 part 2 (the App's suggested 「哪些人值得先跟进？」): asking who to follow up with is the people ranking of
   // 「这周该跟进谁」 whatever the first layer tagged — unless a person is named or picked (then it is about that person).
   const asked = message.slice(part.quote[0], part.quote[1]);
+  // A contact set's membership is a code constraint even when the first layer calls it a plain list.
+  // Do not let an extra memo/attendance read turn addedAt into a memo date or replace a missing-boundary question.
+  const membership = contactMembershipScope(asked);
+  const namedContact = part.refs.some((ref) => ref.entity === "contact" && (ref.recordId || (ref.quote && !GENERIC_CONTACT_CLUE.test(message.slice(ref.quote[0], ref.quote[1])))));
+  const setQualification = (CONTACT_SET_WORDS.test(asked) || /认识的人|認識的人|知り合い|people I know/iu.test(asked)) && /有没有|有沒有|是否有|are there|anyone|いる|います/iu.test(asked);
+  if (part.route === "read" && part.capabilities.includes("contact.read") && !namedContact && (membership.before || membership.recent || membership.eventChannel || setQualification) && (part.plan.deliverable === "list" || part.plan.deliverable === "ranked_list")) return "contact";
   if (part.route === "read" && asksWhoToFollowUp(asked) && !part.refs.some((ref) => ref.entity === "contact" && (ref.recordId || (ref.quote && !GENERIC_CONTACT_CLUE.test(message.slice(ref.quote[0], ref.quote[1])))))) return "contact";
   // Release-2 gate 2 (AE-ANS-003): which of the events this is about are worth going to, and why — part 3's recommendation
   // with reasons over those events (graph/nodes/reasons.ts), whatever the first layer tagged.
@@ -138,7 +145,7 @@ export function rankDomainOf(part: GraphPart, message: string): RankDomain | nul
   if (part.capabilities.includes("fn.group") || part.capabilities.includes("fn.compare")) return null;
   const quote = message.slice(part.quote[0], part.quote[1]);
   // AG10 stability run d (AE-FN-003): "这周该跟进谁" picks people even with no rank words and no rank from the first layer.
-  if (!part.plan.rank && !RANK_WORDS.test(quote) && !PICK_WORDS.test(quote) && !(WHO_WORDS.test(quote) && FOLLOW_UP_WORDS.test(quote))) return null;
+  if (!part.plan.rank && !RANK_WORDS.test(quote) && !PICK_WORDS.test(quote) && !(WHO_WORDS.test(quote) && (FOLLOW_UP_WORDS.test(quote) || part.capabilities.includes("contact.read")))) return null;
   const contact = part.capabilities.includes("contact.read") || part.capabilities.includes("view.recentInteraction");
   // AG10 (AE-FN-001): two or more events chosen with @ are an event ranking even when the first layer named no event read.
   const chosenEvents = part.refs.filter((ref) => ref.entity === "event" && ref.recordId).length;
@@ -334,6 +341,7 @@ export function functionsDue(state: AgentGraphState, scope: NodeScope): boolean 
 /* ── candidates ────────────────────────────────────────────────────── */
 
 const INDUSTRY_WORDS: Record<string, string[]> = {
+  ...Object.fromEntries(INDUSTRY_CATALOG.map((industry) => [industry.labels.zh, [industry.labels.en, industry.labels.ja, ...(industry.id === "manufacturing_supply_chain" ? ["制造业", "製造業", "manufacturing"] : [])]])),
   软件: ["software", "ソフトウェア", "软件", "ソフト"], 贸易: ["trade", "trading", "貿易", "商社"], 摄影: ["photography", "写真", "攝影"], 出版: ["publishing", "出版"],
   设计: ["design", "デザイン"], 物流: ["logistics", "物流"], 金融: ["finance", "金融"], 教育: ["education", "教育"], 零售: ["retail", "小売", "零售"],
   半导体: ["semiconductor", "semiconductors", "半導体"], 陶艺: ["ceramics", "pottery", "陶芸"], 机器人: ["robotics", "ロボット"], 餐饮: ["restaurant", "food", "飲食"], 媒体: ["media", "メディア"],
@@ -468,7 +476,8 @@ async function contactCandidates(records: AgentRecordAccess, actorId: string, wi
     const name = str(payload.displayName);
     if (!name || payload.stage === "archived") continue;
     const tags = Array.isArray(payload.customTags) ? payload.customTags.filter((tag): tag is string => typeof tag === "string") : [];
-    const industry = tags.find((tag) => tag.startsWith("行业:"))?.slice(3) ?? null;
+    // Keep an existing specific industry (for example 半导体); use the canonical primary category when no legacy label exists.
+    const industry = tags.find((tag) => tag.startsWith("行业:"))?.slice(3) ?? INDUSTRY_CATALOG.find((entry) => entry.id === payload.primaryIndustryId)?.labels.zh ?? null;
     const plainTags = tags.filter((tag) => !tag.startsWith("行业:"));
     const region = typeof payload.region === "object" && payload.region !== null ? (payload.region as { city?: unknown }) : null;
     const candidate: ContactCandidate = {
@@ -1143,10 +1152,14 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
   const fromDay = plan.from ? localMidnight(plan.from, timeZone) : null;
   const toDay = plan.to ? localMidnight(new Date(Date.parse(`${plan.to}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10), timeZone) : null;
   if (domain === "contact") {
-    const membership = contactFilter(original, { from: plan.from, to: plan.to, events: (/(?:活动|活動|イベント|\bevent\b)/iu.test(original) ? await records.listEvents?.() ?? [] : []).filter((event) => visibleEvent(event, input.actorId)), eventIds: [...part.refs.filter((ref) => ref.entity === "event" && ref.recordId).map((ref) => ref.recordId!), ...run.references.filter((ref) => ref.type === "event" && ref.accessible !== false).map((ref) => ref.id)], now, midnight: (day) => localMidnight(day, timeZone) });
+    const eventIds = [...part.refs.filter((ref) => ref.entity === "event" && ref.recordId).map((ref) => ref.recordId!), ...run.references.filter((ref) => ref.type === "event" && ref.accessible !== false).map((ref) => ref.id)];
+    const membership = contactFilter(original, { from: plan.from, to: plan.to, events: (eventIds.length || /(?:活动|活動|イベント|\bevent\b)/iu.test(original) ? await records.listEvents?.() ?? [] : []).filter((event) => visibleEvent(event, input.actorId)), eventIds, now, midnight: (day) => localMidnight(day, timeZone) });
     if (membership.unresolved) {
       run.answers.set(part.localId, membership.unresolved === "event" ? { zh: "要以哪场活动或哪一天为界，找之前认识的人？", ja: "どのイベント、または何日より前に知り合った人を探しますか？", en: "Before which event or date should I look for contacts?" }[language] : { zh: "「最近认识」是指哪段日期？", ja: "「最近知り合った」はどの期間ですか？", en: "Which date range do you mean by recently met?" }[language]);
       part.status = "answered";
+      // Mark this code answer as complete: otherwise readDue re-enters resolve and overwrites it from memos.
+      part.reads = [];
+      part.gaps = [];
       return;
     }
     const list = await contactCandidates(records, input.actorId, orderField === "lastInteraction" || history);

@@ -2,7 +2,7 @@
 import type { LiveRecordSqlClient } from "../../../shared/storage/postgres-live-record-store";
 import type { MemoryRecord, RecordRow, RecordSource } from "./source";
 
-export const CONTACT_RANK_FIELDS = ["displayName", "organization", "company", "role", "headline", "location", "region", "customTags", "notes", "stage", "createdAt", "updatedAt", "addedAt", "metKind", "metEventId", "metEventTitle", "source", "linkedinConnectedAt"] as const;
+export const CONTACT_RANK_FIELDS = ["displayName", "organization", "company", "role", "headline", "location", "region", "primaryIndustryId", "customTags", "notes", "stage", "createdAt", "updatedAt", "addedAt", "metKind", "metEventId", "metEventTitle", "source", "linkedinConnectedAt"] as const;
 export interface RankingFact { kind: "interaction" | "relationship" | "offering" | "seeking" | "plan"; text: string }
 const strs = (value: unknown): string[] => Array.isArray(value) ? value.filter((s): s is string => typeof s === "string" && Boolean(s.trim())) : typeof value === "string" && value.trim() ? [value] : [];
 const object = (value: unknown): Record<string, unknown> => value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {};

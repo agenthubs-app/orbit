@@ -22,7 +22,7 @@ const ROLES: readonly (readonly string[])[] = [
   ["销售", "営業", "salesperson"],
   ["采购", "バイヤー", "buyer"],
   ["策展人", "キュレーター", "curator"],
-  ["投资人", "投資家", "investor"],
+  ["投资人", "投资合伙人", "投资经理", "投資家", "投資パートナー", "investment partner", "investment manager", "investor"],
   ["创始人", "創業者", "founder"],
   ["产品经理", "プロダクトマネージャー", "product manager"],
   ["研究员", "研究者", "researcher"],
