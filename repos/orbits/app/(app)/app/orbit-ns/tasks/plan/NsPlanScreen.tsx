@@ -22,7 +22,7 @@ import { NsShell } from "../../NsShell";
 import { NsBone } from "../../ns-loading";
 import { NsCountSkeleton } from "../../ns-count-skeleton";
 import { Av } from "../../ns-avatar";
-import { useNsText, type NsMsg, type NsTextFn } from "../../ns-ui";
+import { NsT, useNsText, type NsMsg, type NsTextFn } from "../../ns-ui";
 import { useEscape, useMobile } from "../../overlays/ns-overlay";
 import { I, NsInputOverlay, NsTaskHeadD, NsTaskTopM, TASK_RCOL, go } from "../task-frame";
 import { OX } from "./plan-overlay-copy";
@@ -299,7 +299,7 @@ function NsPlanView({ vm, live, initialOverlay, fixtureEdit }: { vm: NsPlanVM; l
     );
     const seatsM = (
       <div className="card mw-list"><div className="ch"><b>{t(PX.people)}</b><span className="sp" /><span>{t({ t: PX.inNetwork, p: { m: b.need, n: b.found } })}</span></div>
-        {b.types.map((r) => <div key={r.letter} className="mw-row al" {...go(() => { const h = typeHref(r.itemId); if (h && live) router.push(h); })}><i className="mwt2-lt ic "><I n={typeIcon(r.letter)} /></i><div className="m"><b>{r.name}</b><div className="s"><span>{t(r.sub)}</span></div><div className="s"><Seats s={r.seats} m /><span>{t(r.seatsText)}</span></div></div><span className="r"><b>{t({ t: PX.pts, p: { n: r.earned } })}</b><span>{t({ t: PX.alloc, p: { n: r.allocation } })}</span></span></div>)}</div>
+        {b.types.map((r) => <div key={r.letter} className="mw-row al" {...go(() => { const h = typeHref(r.itemId); if (h && live) router.push(h); })}><i className="mwt2-lt ic "><I n={typeIcon(r.letter)} /></i><div className="m"><b>{r.name}</b><div className="s"><span>{t(r.sub)}</span></div><div className="s"><Seats s={r.seats} m /><span>{t(r.seatsText)}</span></div></div><span className="r"><b><NsT m={{ t: PX.pts, p: { n: r.earned } }} /></b><span>{t({ t: PX.alloc, p: { n: r.allocation } })}</span></span></div>)}</div>
     );
     const howM = empty ? <div className="card"><div className="ch"><b>{t(PX.how)}</b></div><div className="mw-ul s">{how.map(([i, a, s]) => <span key={i}><I n={i} /><span><b>{t(a)}</b>{t(s)}</span></span>)}</div></div> : null;
     bodyM = <>{sc}{todoM}{pdec}{seatsM}{howM}</>;

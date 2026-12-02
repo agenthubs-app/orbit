@@ -8,6 +8,10 @@ const CARD: ObTag = { l: OB.fromCard, k: "plain" };
 const AI: ObTag = { l: OB.aiGuess, k: "goal" };
 const REC: ObTag = { l: OB.recommended, k: "plain" };
 const EMAIL = "k.sato@minatolink.co.jp";
+const MAIL_PREVIEW = {
+  t: { ja: "突然のご連絡失礼いたします。{opening}…", zh: "冒昧联系，{opening}…", en: "Sorry to reach out out of the blue. {opening} …" },
+  p: { opening: { ja: "株式会社ミナトリンク代表の佐藤健一です。", zh: "我是株式会社ミナトリンク的代表 佐藤健一。", en: "I'm 佐藤健一, CEO of 株式会社ミナトリンク." } },
+} as const;
 const BIO = "株式会社ミナトリンク代表の佐藤健一です。製造業向けに産業用ロボットと FA 機器の導入支援をしています。いまはシリーズA での資金調達と、自動車・電子部品メーカーの新しい取引先を探しています。日本市場での販路づくりや営業・事業開発のご相談なら力になれます。";
 const PV_OFFER = ["業界経験", "営業・事業開発", "日本市場のネットワーク"];
 
@@ -31,11 +35,11 @@ function step1(F: boolean): ObStep1 {
     company: txt("onb-company", F ? "株式会社ミナトリンク" : "", F ? OB.company : OB.companyOpt, OB.companyPh, tag(CARD)),
     title: txt("onb-title", F ? "代表取締役" : "", F ? OB.title : OB.titleOpt, OB.titlePh, tag(CARD)),
     birth: { id: "onb-birth", v: "", text: "", err: null, max: "2026-11-30" },
-    seniority: { id: "onb-seniority", v: F ? "c_level" : "", text: F ? "経営層" : OB.select, ph: !F, tag: tag(AI), options: [] },
+    seniority: { id: "onb-seniority", v: F ? "c_level" : "", text: F ? { ja: "経営層", zh: "管理层", en: "Executive" } : OB.select, ph: !F, tag: tag(AI), options: [] },
     place: txt("onb-place", F ? "東京" : "", F ? OB.place : OB.placeOpt, OB.placePh, tag(CARD)),
-    identity: { id: "onb-mf-identity", v: F ? "founder" : "", text: F ? "起業家・経営者" : OB.select, ph: !F, err: F ? null : OB.errIdentity, tag: tag(AI), hint: F ? { t: OB.basis, p: { t: "代表取締役" } } : null, options: [] },
+    identity: { id: "onb-mf-identity", v: F ? "founder" : "", text: F ? { ja: "起業家・経営者", zh: "创业者 · 经营者", en: "Founder / executive" } : OB.select, ph: !F, err: F ? null : OB.errIdentity, tag: tag(AI), hint: F ? { t: OB.basis, p: { t: { ja: "代表取締役", zh: "代表董事", en: "CEO" } } } : null, options: [] },
     sellsTo: { show: true, id: "onb-mf-sellsTo", err: null, tag: null, options: [{ v: "business", l: "企業", on: F }, { v: "consumer", l: "個人", on: false }, { v: "both", l: "両方", on: false }] },
-    business: { show: true, id: "onb-mf-business", items: F ? [{ id: "robot", l: "産業用ロボット" }, { id: "fa", l: "FA・制御機器" }] : [], err: F ? null : OB.errBusiness, tag: tag(AI), derived: F ? "製造業" : "", full: F },
+    business: { show: true, id: "onb-mf-business", items: F ? [{ id: "robot", l: "産業用ロボット" }, { id: "fa", l: "FA・制御機器" }] : [], err: F ? null : OB.errBusiness, tag: tag(AI), derived: F ? { ja: "製造業", zh: "制造业", en: "manufacturing" } : "", full: F },
     industries: { show: true, kind: "customers", id: "onb-mf-customers", items: F ? [{ id: "auto", l: "自動車" }, { id: "elec", l: "電子部品" }] : [], cands: [], err: null, tag: null, full: false },
     stages: { show: false, id: "onb-mf-investStages", options: [], err: null, tag: null },
     contact: {
@@ -53,7 +57,7 @@ function step1(F: boolean): ObStep1 {
 const person = (o: { name?: boolean; offer?: boolean; bio?: boolean } = {}): ObPerson => ({
   initial: "佐", seed: null,
   name: o.name ? "佐藤 健一" : "", sub: o.name ? "株式会社ミナトリンク · 代表取締役" : "", tags: o.name ? ["製造業", "東京"] : [],
-  offer: o.offer ? PV_OFFER : [], bio: o.bio ? BIO : "", opening: o.bio ? "株式会社ミナトリンク代表の佐藤健一です。" : "",
+  offer: o.offer ? PV_OFFER : [], bio: o.bio ? BIO : "", opening: o.bio ? "株式会社ミナトリンク代表の佐藤健一です。" : "", mailPreview: o.bio ? MAIL_PREVIEW : undefined,
 });
 
 function step2(resume: boolean): ObStep2 {

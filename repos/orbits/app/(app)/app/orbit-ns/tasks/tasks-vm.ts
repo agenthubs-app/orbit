@@ -63,6 +63,8 @@ export interface NsDecision {
   src: NsMsg;
   title: string;
   sub: string | null;
+  /** 手机示例数据的来源与理由模板；真实提案保留 src / sub 原文。 */
+  mobileSub?: NsMsg;
   /** 主操作（浅主色）/ 次操作；href = 打开别处（会话 / 连络先下書き）。null = 这里不能处理（1日1問）。 */
   yes: { label: NsMsg; action: NsDecisionAction | null; href: string | null } | null;
   no: { label: NsMsg; action: NsDecisionAction } | null;

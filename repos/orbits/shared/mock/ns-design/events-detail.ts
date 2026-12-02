@@ -2,6 +2,7 @@
 // 设计稿：events-detail-new-style.html（电脑画板 1–5、11、24–26）/ events-detail-mobile.html（手机画板 0–4、13、28–30）。
 // 这里只放数据（标题、人名、日期字串、数字）；界面文字在 orbit-ns/events/detail/detail-copy.ts。`?nsfx=` 选画板。
 import type { NsEvDetailFixture, NsEvDetailFixtureVariant, NsEvDetailVM, NsEvPerson } from "../../../app/(app)/app/orbit-ns/events/detail/detail-vm";
+import { nsText } from "../../../app/(app)/app/orbit-ns/ns-text";
 
 const PX = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
 const P = (a: string, name: string, sub: string, tag?: [string, string], note?: string): NsEvPerson => ({ id: `${a}-${name}`, a, name, sub, tag: tag ? { k: tag[0], l: tag[1] } : null, note: note ?? null });
@@ -86,8 +87,8 @@ const ENDED: NsEvDetailVM = {
   ended: { attended: true, date: "6/21（土）", checkInNo: "17", record: true, recap: true, met: [P("王", "王 磊", "華信キャピタル · アソシエイト · テーブル 2"), P("高", "高橋 誠", "M&A アドバイザー · テーブル 2"), P("清", "清水 玲奈", "日新商事 · 新規事業 · テーブル 5")] },
 };
 
-export function nsEventDetailDesignFixture(variant: NsEvDetailFixtureVariant = "default"): NsEvDetailFixture {
-  switch (variant) {
+export function nsEventDetailDesignFixture(variant: NsEvDetailFixtureVariant = "default", language: "ja" | "zh" | "en" = "ja"): NsEvDetailFixture {
+  const fixture: NsEvDetailFixture = (() => { switch (variant) {
     case "few": return { vm: FEW, status: "ok", overlay: null };
     case "going": return { vm: GOING, status: "ok", overlay: null };
     case "menu": return { vm: GOING, status: "ok", overlay: "menu" };
@@ -97,5 +98,22 @@ export function nsEventDetailDesignFixture(variant: NsEvDetailFixtureVariant = "
     case "loading": return { vm: null, status: "loading", overlay: null };
     case "missing": return { vm: null, status: "missing", overlay: null };
     default: return { vm: OPEN, status: "ok", overlay: null };
-  }
+  } })();
+  if (language === "ja" || !fixture.vm) return fixture;
+  const vm = fixture.vm;
+  // 这些星期和时刻是画板的示例数据；不按真实日历重算，也不进入真实活动路径。
+  const date = `${vm.month}/${vm.day}`;
+  const time = vm.month === 1 ? "14:00–17:30" : "18:30–21:30";
+  const when = (time: string) => nsText({ t: { ja: "{date}（{weekday}）{time}", zh: "{date}（{weekday}）{time}", en: "{date} ({weekday}) {time}" }, p: { date, weekday: { ja: "土", zh: "周六", en: "Sat" }, time } }, language);
+  const kpi = (k: NsEvDetailVM["kpis"][number]): NsEvDetailVM["kpis"][number] => {
+    if (k.k !== "deadline") return k;
+    const time = k.tail.match(/\d{1,2}:\d{2}/u)?.[0] ?? "";
+    return { ...k, tail: nsText({ t: { ja: "（{weekday}）{time}", zh: "（{weekday}）{time}", en: time ? " ({weekday}) {time}" : "({weekday})" }, p: { weekday: { ja: "木", zh: "周四", en: "Thu" }, time } }, language) };
+  };
+  const venue = vm.venue === OPEN.venue
+    ? nsText({ ja: "勝どきビュータワー 2F ラウンジ", zh: "勝どきビュータワー 2F 休息室", en: "Kachidoki View Tower 2F lounge" }, language)
+    : vm.venue === FEW.venue
+      ? nsText({ ja: "新橋（会場は申込者に連絡）", zh: "新橋（会场会通知报名者）", en: "Shimbashi (venue sent to sign-ups)" }, language)
+      : vm.venue;
+  return { ...fixture, vm: { ...vm, when: when(time), whenShort: when(time.split("–")[0]!), venue, kpis: vm.kpis.map(kpi), kpisM: vm.kpisM?.map(kpi) } };
 }

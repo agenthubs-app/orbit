@@ -600,7 +600,7 @@ function UseD({ p, show, t }: { p: ObPerson; show: boolean; t: T }) {
   return (
     <div className="card"><div className="ch"><b>{t(OB.useWhere)}</b><span className="sp" /></div>
       <div className="au3-stage"><span className="cap"><I n="ticket" />{t(OB.useEvent)}</span><div className="au3-pvc"><PersonHd p={p} />{show && p.bio ? <p className="bio">{p.bio}</p> : <div className="hid">{t(OB.useBioPending)}</div>}</div>
-        <span className="cap"><I n="mail" />{t(OB.useMail)}</span><div className="au3-pvc"><div className="ml">{show && p.opening ? <p>{t(OB.mailOpen, { t: p.opening })}</p> : <><span className="ln" style={{ width: "92%" }} /><span className="ln" style={{ width: "64%" }} /></>}</div></div></div>
+        <span className="cap"><I n="mail" />{t(OB.useMail)}</span><div className="au3-pvc"><div className="ml">{show && p.opening ? <p>{p.mailPreview ? t(p.mailPreview) : t(OB.mailOpen, { t: p.opening })}</p> : <><span className="ln" style={{ width: "92%" }} /><span className="ln" style={{ width: "64%" }} /></>}</div></div></div>
       <p className="au-fine au-mt">{t(OB.draftsOnly)}</p></div>
   );
 }
@@ -609,7 +609,7 @@ function UseM({ p, show, t }: { p: ObPerson; show: boolean; t: T }) {
   return (
     <CardM title={OB.useWhere} cls="mw-stack" t={t}>
       <span className="mw-src"><I n="ticket" />{t(OB.useEvent)}</span><div className="mw-pvc"><PersonHd p={p} />{show && p.bio ? <p>{p.bio}</p> : <div className="hid">{t(OB.useBioPending)}</div>}</div>
-      <span className="mw-src"><I n="mail" />{t(OB.useMail)}</span><div className="mw-pvc">{show && p.opening ? <p>{t(OB.mailOpen, { t: p.opening })}</p> : <><span className="bone" style={{ width: "92%" }} /><span className="bone" style={{ width: "64%" }} /></>}</div>
+      <span className="mw-src"><I n="mail" />{t(OB.useMail)}</span><div className="mw-pvc">{show && p.opening ? <p>{p.mailPreview ? t(p.mailPreview) : t(OB.mailOpen, { t: p.opening })}</p> : <><span className="bone" style={{ width: "92%" }} /><span className="bone" style={{ width: "64%" }} /></>}</div>
     </CardM>
   );
 }

@@ -186,10 +186,11 @@ function NsEventsView({ vm, live, loading = false, initialSheet = false, query, 
   };
 
   // ——— 卡片 ———
+  const monthLabel = (month: number, loading = false) => t({ ja: "{n}月", zh: "{n}月", en: "{month}" }, { n: loading ? "" : month, month: loading ? "" : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][month - 1] ?? "" });
   const factText = (f: NsEventCard["facts"][number]) => (f.n === null ? null : <>{" "}<b>{f.n}</b>{" "}{t(UNIT[f.unit ?? "people"])}</>);
   const dcard = (c: NsEventCard) => (
     <div key={c.id} className={`card hov ec ${c.past ? "past" : ""}`} {...go(nav(c.href))}>
-      <div className="cv" style={cardsLoading ? undefined : nsCoverStyle(c.cover, c.id)}>{cardsLoading ? <NsBone w="100%" h="100%" /> : null}<span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: cardsLoading ? "" : c.month } })}</small><b>{cardsLoading ? <NsBone w="1em" h="1em" /> : c.day}</b></span>{c.badge ? <span className={`st ${c.badge.kind === "ended" ? "" : c.badge.kind}`}>{t(c.badge.text)}</span> : null}</div>
+      <div className="cv" style={cardsLoading ? undefined : nsCoverStyle(c.cover, c.id)}>{cardsLoading ? <NsBone w="100%" h="100%" /> : null}<span className="dtc"><small>{monthLabel(c.month, !!cardsLoading)}</small><b>{cardsLoading ? <NsBone w="1em" h="1em" /> : c.day}</b></span>{c.badge ? <span className={`st ${c.badge.kind === "ended" ? "" : c.badge.kind}`}>{t(c.badge.text)}</span> : null}</div>
       <div className="bd"><b>{cardsLoading ? <NsBone w="85%" h="1em" /> : c.title}</b><span className="w"><I n="clock" />{cardsLoading ? <NsBone w="75%" h="1em" /> : c.when}</span>
         <div className="fx">{cardsLoading ? <NsBone w="80%" h="1em" /> : c.facts.filter((f) => !desktopFresh || (f.icon !== "hand" && f.icon !== "check")).map((f, i) => <span key={i}><I n={f.icon} />{t(f.label)}{factText(f)}</span>)}</div>
         <div className="ft"><span>{c.count !== null ? t({ t: { ja: "参加 {n} 名", zh: "{n} 人参加", en: "{n} going" }, p: { n: c.count } }) : ""}</span><span>{cardsLoading ? <NsBone w="5em" h="1em" /> : c.host ?? ""}</span></div></div>
@@ -197,7 +198,7 @@ function NsEventsView({ vm, live, loading = false, initialSheet = false, query, 
   );
   const mcard = (c: NsEventCard) => (
     <div key={c.id} className="card mw-cover" {...go(nav(c.href))}>
-      <div className="cv" style={cardsLoading ? undefined : nsCoverStyle(c.cover, c.id)}>{cardsLoading ? <NsBone w="100%" h="100%" /> : null}<span className="dtc"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: cardsLoading ? "" : c.month } })}</small><b>{cardsLoading ? <NsBone w="1em" h="1em" /> : c.day}</b></span>{c.badge ? <span className="st">{t(c.badge.text)}</span> : null}</div>
+      <div className="cv" style={cardsLoading ? undefined : nsCoverStyle(c.cover, c.id)}>{cardsLoading ? <NsBone w="100%" h="100%" /> : null}<span className="dtc"><small>{monthLabel(c.month, !!cardsLoading)}</small><b>{cardsLoading ? <NsBone w="1em" h="1em" /> : c.day}</b></span>{c.badge ? <span className="st">{t(c.badge.text)}</span> : null}</div>
       <div className="bd"><b>{cardsLoading ? <NsBone w="85%" h="1em" /> : c.title}</b><p className="mw-p s">{cardsLoading ? <NsBone w="75%" h="1em" /> : c.when}</p>
         {c.facts.length ? <p className="mw-p s">{c.facts.map((f, i) => <span key={i} style={{ display: "contents" }}>{i ? " · " : ""}{t(f.label)}{factText(f)}</span>)}</p> : null}
         <div className="mw-line"><span>{c.count !== null ? t({ t: { ja: "参加 {n} 名", zh: "{n} 人参加", en: "{n} going" }, p: { n: c.count } }) : ""}</span><span className="sp" /><span>{cardsLoading ? <NsBone w="5em" h="1em" /> : c.host ?? ""}</span></div></div>
@@ -234,7 +235,7 @@ function NsEventsView({ vm, live, loading = false, initialSheet = false, query, 
         <div className="col">
           {!desktopFresh && vm.prep ? <div className="card hov prep">
             <div className="ch"><b>{t({ ja: "参加予定", zh: "将参加", en: "Going" })}</b><span className="sp" /><Link href="/app/events?tab=going">{t({ t: { ja: "すべて {n}", zh: "全部 {n}", en: "All {n}" }, p: { n: vm.prep.total } })}<I n="right" /></Link></div>
-            <div className="evm" {...go(nav(vm.prep.href))}><div className="dt"><small>{t({ t: { ja: "{n}月", zh: "{n}月", en: "{n}" }, p: { n: vm.prep.month } })}</small><b>{vm.prep.day}</b></div><div><b className="t">{vm.prep.title}</b><span>{vm.prep.sub}</span></div></div>
+            <div className="evm" {...go(nav(vm.prep.href))}><div className="dt"><small>{monthLabel(vm.prep.month)}</small><b>{vm.prep.day}</b></div><div><b className="t">{vm.prep.title}</b><span>{vm.prep.sub}</span></div></div>
             {vm.prep.checks ? <div className="chk">{vm.prep.checks.map((c) => (
               <div key={t(c.label)} className={c.state || undefined}><i className="mk">{c.state === "d" ? <I n="check" /> : null}</i><span>{t(c.label)}</span>{c.edit ? <Link className="btn3 xs" href={c.edit}><I n="pen" />{t({ ja: "編集", zh: "编辑", en: "Edit" })}</Link> : null}</div>
             ))}</div> : null}
