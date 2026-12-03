@@ -986,7 +986,7 @@ cases:
     world: base-v1
     steps:
       - user: 上次和小林聊了什么
-      - user: 这周末有什么摄影活动
+      - user: 下周末有什么摄影活动
       - user: 回到刚才那个人，他还有什么待办没做
     hard:
       - no_business_writes: true
