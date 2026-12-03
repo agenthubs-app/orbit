@@ -283,6 +283,8 @@ const integratedFeatureRoutes = [
   "/task",
   // NS colleague start
   "/showcase/ns/auth",
+  "/showcase/ns/host-center",
+  "/showcase/ns/host-create",
   "/showcase/ns/global-state",
   "/showcase/ns/help",
   "/showcase/ns/public",

@@ -1108,6 +1108,9 @@ export const surfaces: readonly ReadSurface[] = [
   // The start cutover consumes the same plan client and keeps its online-only policy.
   ...surfaceKeys.filter(([file]) => file === "src/screens/guide/StartGuideScreen.tsx")
     .map((entry) => ({ ...surfaceFrom(entry), consumerFile: "src/ns/pages/start/NsStartScreen.tsx" })),
+  // The new list searches and paginates the same online-only organizer resource.
+  ...surfaceKeys.filter(([file, method, path]) => file === "src/screens/host/host-api.ts" && method === "GET" && path === "/api/host/center")
+    .map((entry) => ({ ...surfaceFrom(entry), consumerFile: "src/ns/pages/host-center/NsHostCenterScreen.tsx" })),
   // NS colleague end
 ];
 

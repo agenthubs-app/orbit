@@ -1,0 +1,249 @@
+{
+  "views": [
+    {
+      "id": "empty",
+      "design": "auth-host-mobile.html",
+      "board": "b39",
+      "path": "/showcase/ns/host-center?board=39",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "empty-tail",
+      "design": "auth-host-mobile.html",
+      "board": "b39",
+      "path": "/showcase/ns/host-center?board=39&y=340",
+      "regions": [
+        {
+          "name": "tail",
+          "design": [
+            710,
+            328
+          ],
+          "app": [
+            373,
+            328
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            1047,
+            100
+          ],
+          "app": [
+            709,
+            100
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "few",
+      "design": "auth-host-mobile.html",
+      "board": "b40",
+      "path": "/showcase/ns/host-center?board=40",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "few-tail",
+      "design": "auth-host-mobile.html",
+      "board": "b40",
+      "path": "/showcase/ns/host-center?board=40&y=425",
+      "regions": [
+        {
+          "name": "tail",
+          "design": [
+            690,
+            436
+          ],
+          "app": [
+            268,
+            436
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            1131,
+            100
+          ],
+          "app": [
+            709,
+            100
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "many",
+      "design": "auth-host-mobile.html",
+      "board": "b41",
+      "path": "/showcase/ns/host-center?board=41",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "many-middle",
+      "design": "auth-host-mobile.html",
+      "board": "b41",
+      "path": "/showcase/ns/host-center?board=41&y=615",
+      "regions": [
+        {
+          "name": "list",
+          "design": [
+            735,
+            566
+          ],
+          "app": [
+            123,
+            566
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "many-tail",
+      "design": "auth-host-mobile.html",
+      "board": "b41",
+      "path": "/showcase/ns/host-center?board=41&y=912",
+      "regions": [
+        {
+          "name": "tail",
+          "design": [
+            1299,
+            315
+          ],
+          "app": [
+            390,
+            315
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            1618,
+            100
+          ],
+          "app": [
+            709,
+            100
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "loading",
+      "design": "auth-host-mobile.html",
+      "board": "b42",
+      "path": "/showcase/ns/host-center?board=42",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            660
+          ],
+          "app": [
+            47,
+            660
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            737,
+            100
+          ],
+          "app": [
+            709,
+            100
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "error",
+      "design": "auth-host-mobile.html",
+      "board": "b43",
+      "path": "/showcase/ns/host-center?board=43",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            660
+          ],
+          "app": [
+            47,
+            660
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            737,
+            100
+          ],
+          "app": [
+            709,
+            100
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    }
+  ],
+  "attribution": "host-center-attribution.json"
+}
