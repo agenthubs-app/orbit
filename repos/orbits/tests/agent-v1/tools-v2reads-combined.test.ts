@@ -167,3 +167,20 @@ test("search_records: a kind the user's @ reference made unavailable is not sear
   assert.deepEqual(result.not_searched, ["notes"]);
   await assert.rejects(searchRecords(turnOf(), { kinds: ["mail"], text: "x" }));
 });
+
+test("agenda and about_person: a kind the user's @ reference made unavailable is not listed or looked up by name", async () => {
+  const day = await agenda(turnOf({ unavailable: ["schedule"] }), { from: "2026-11-17", to: "2026-11-17" });
+  const types = (day.days as { items: { type: string }[] }[]).flatMap((entry) => entry.items.map((item) => item.type));
+  assert.ok(!types.includes("schedule") && types.includes("event") && types.includes("todo"));
+  assert.deepEqual(day.not_read, ["schedule"]);
+  const person = await aboutPerson(turnOf({ unavailable: ["contact"] }), { ref: "冯晓岚" });
+  assert.match(String(person.error), /not available/u);
+  const byRef = await aboutPerson(turnOf({ unavailable: ["contact"] }), { ref: "contact:contact:h01" });
+  assert.equal((byRef.person as { name: string }).name, "冯晓岚", "a named ref is still read");
+});
+
+test("agenda: a schedule item that may not be read is counted, not shown", async () => {
+  const day = await agenda(turnOf({ denied: new Set(["personal:h30"]) }), { from: "2026-11-17", to: "2026-11-17" });
+  assert.equal(day.not_readable, 1);
+  assert.ok(!JSON.stringify(day).includes("看仓库"));
+});

@@ -230,7 +230,7 @@ export function occurrencesIn(startsAt: string, recurrence: string | undefined, 
  * The schedule items in [from, to) with every repetition expanded (a moved or cancelled occurrence as the product
  * stores it in personal_schedule_occurrence_exceptions). Items without a window: the next 30 days.
  */
-export async function scheduleOccurrences(turn: ToolTurn, args: Args): Promise<{ views: RecordView[]; total: number; truncated: boolean }> {
+export async function scheduleOccurrences(turn: ToolTurn, args: Args): Promise<{ views: RecordView[]; total: number; truncated: boolean; withheld: number }> {
   const { records, scope } = requireRecords(turn);
   const from = boundOf(args.from, turn.timeZone, "from") ?? boundOf(localDay(turn.now, turn.timeZone), turn.timeZone, "from")!;
   const to = boundOf(args.to, turn.timeZone, "to") ?? new Date(Date.parse(from) + 30 * DAY_MS).toISOString();
@@ -241,6 +241,8 @@ export async function scheduleOccurrences(turn: ToolTurn, args: Args): Promise<{
   const ids = idsOf(args.in_ids, "schedule");
   const full: RecordSpec = { ...spec, denied: deniedOf(records), ...(contact ? { contains: [{ path: ["contactIds"], value: idOf(contact, "contact") }] } : {}), ...(text ? { text: { paths: [["title"], ["notes"], ["location"]], value: text } } : {}), ...(ids ? { ids } : {}) };
   const ROWS = 500;
+  // items that match but may not be read now are counted (series once each), never shown
+  const withheld = deniedOf(records).length ? (await records.source.count(scope, full)).withheld ?? 0 : 0;
   const rows = (await records.source.page(scope, full, null, ROWS + 1)).filter((row) => row.userId === scope.accountId);
   const series: { view: RecordView; at: string }[] = [];
   for (const row of rows.slice(0, ROWS)) {
@@ -277,7 +279,7 @@ export async function scheduleOccurrences(turn: ToolTurn, args: Args): Promise<{
     out.push({ ...view, fields });
   }
   out.sort((a, b) => String(a.fields.startsAt).localeCompare(String(b.fields.startsAt)) || a.id.localeCompare(b.id));
-  return { total: out.length, truncated: rows.length > ROWS, views: out };
+  return { total: out.length, truncated: rows.length > ROWS, views: out, withheld };
 }
 
 export async function listSchedule(turn: ToolTurn, args: Args): Promise<ListResult> {
@@ -287,14 +289,14 @@ export async function listSchedule(turn: ToolTurn, args: Args): Promise<ListResu
     // what the count holds: each occurrence of a repeating item counts once, so say how many of them repeat
     const repeating = all.views.filter((view) => typeof view.fields.recurrence === "string").length;
     turn.totals.push({ tool: "list_schedule.repeating", total: repeating }, { tool: "list_schedule.one_off", total: all.total - repeating });
-    return { complete: !all.truncated, items: [], next_cursor: null, note: "Repeating items count once per occurrence; say how many of the total are occurrences of repeating items.", occurrences_of_repeating_items: repeating, one_off_items: all.total - repeating, total: all.total };
+    return { complete: !all.truncated, items: [], next_cursor: null, note: "Repeating items count once per occurrence; say how many of the total are occurrences of repeating items.", occurrences_of_repeating_items: repeating, one_off_items: all.total - repeating, total: all.total, ...notReadable(all.withheld) };
   }
   const limit = limitOf(args.limit, 30);
   const offset = num(decodeCursor(args.cursor)?.seen) ?? 0;
   const page = all.views.slice(offset, offset + limit);
   const more = offset + limit < all.views.length;
   // a repeating item listed for several days keeps one card (its ref) and one item per occurrence
-  return listResult(turn, "list_schedule", { complete: !more && !all.truncated, next: more ? encodeCursor({ id: "offset", key: "offset", seen: offset + limit }) : null, seen: offset + page.length, total: all.total, views: page }, { occurrences_expanded: true });
+  return listResult(turn, "list_schedule", { complete: !more && !all.truncated, next: more ? encodeCursor({ id: "offset", key: "offset", seen: offset + limit }) : null, seen: offset + page.length, total: all.total, views: page, withheld: all.withheld }, { occurrences_expanded: true });
 }
 
 /**

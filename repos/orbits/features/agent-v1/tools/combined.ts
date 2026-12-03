@@ -29,9 +29,15 @@ const DAY_MS = 86_400_000;
 const clip = (value: unknown, max: number): string | undefined => (typeof value === "string" && value ? (value.length > max ? `${value.slice(0, max)}…` : value) : undefined);
 
 /** A note as a combined read shows it: shorter body, the people it names. */
-async function noteItem(turn: ToolTurn, view: RecordView, extra: Record<string, unknown> = {}): Promise<Record<string, unknown>> {
+async function noteItem(turn: ToolTurn, view: RecordView, extra: Record<string, unknown> = {}, max = 240): Promise<Record<string, unknown>> {
   const item = await itemOf(turn, view);
-  return { ...item, body: clip(item.body, 240), ...extra };
+  return { ...item, body: clip(item.body, max), ...extra };
+}
+
+/** A to-do or schedule item as a combined read shows it: long notes / details shortened. */
+async function shortItem(turn: ToolTurn, view: RecordView): Promise<Record<string, unknown>> {
+  const item = await itemOf(turn, view);
+  return { ...item, created: undefined, ...(item.notes ? { notes: clip(item.notes, 80) } : {}), ...(item.details ? { details: clip(item.details, 80) } : {}), ...(item.description ? { description: clip(item.description, 80) } : {}) };
 }
 
 /* ── about_person ───────────────────────────────────────────────────── */
@@ -51,6 +57,7 @@ export async function aboutPerson(turn: ToolTurn, args: Args): Promise<Record<st
     }
   })();
   let fact: ContactFact | undefined = asId ? (await store.page(scope, { ids: [asId] }, "name", 0, 1, denied))[0] : undefined;
+  if (!fact && turn.unavailableKinds.has("contact")) return { error: "the contact the user @-mentioned is not available to this account; it is not looked for by name. Tell the user it cannot be opened now (they may pick it again) and answer the rest from what is available." };
   if (!fact) {
     // a name instead of a ref: find the person first; several or none go back as find_people says
     const found = await findPeople(turn, { context: str(args.context), said: raw });
@@ -100,9 +107,9 @@ export async function aboutPerson(turn: ToolTurn, args: Args): Promise<Record<st
       newest: await Promise.all(newest.map((entry) => noteItem(turn, entry.note, { how: entry.how }))),
       ...notReadable(notes.withheld),
     },
-    interactions: { total: interactions.total, recent: await Promise.all(interactions.views.map((note) => noteItem(turn, note))) },
-    todos: { open_total: open.total, open: await Promise.all(open.views.map((todo) => itemOf(turn, todo))), done_last_30_days: await Promise.all(recentlyDone.map((todo) => itemOf(turn, todo))), dates: TODO_DATES, ...notReadable(open.withheld) },
-    upcoming: { total: upcoming.total, window: "next 60 days", items: await Promise.all(upcoming.views.slice(0, 5).map((entry) => itemOf(turn, entry))) },
+    interactions: { total: interactions.total, recent: await Promise.all(interactions.views.map((note) => noteItem(turn, note, {}, 160))) },
+    todos: { open_total: open.total, open: await Promise.all(open.views.map((todo) => shortItem(turn, todo))), done_last_30_days: await Promise.all(recentlyDone.map((todo) => shortItem(turn, todo))), dates: TODO_DATES, ...notReadable(open.withheld) },
+    upcoming: { total: upcoming.total, window: "next 60 days", items: await Promise.all(upcoming.views.slice(0, 5).map((entry) => shortItem(turn, entry))) },
     possible_duplicates: duplicates.length ? duplicates : undefined,
     note: "The newest record wins when records disagree (e.g. a newer note says the person moved on). Mention in one sentence what bears on the question: the newest note, an open to-do near its date, a clash.",
   });
@@ -119,9 +126,9 @@ async function duplicatesOf(turn: ToolTurn, fact: ContactFact): Promise<Record<s
     const view = factView(other);
     if (!view) continue;
     keepViews(turn, [view], { list: false });
-    const notes = await linkedNotes(turn, other.row.id, 3);
+    const notes = await linkedNotes(turn, other.row.id, 1);
     keepViews(turn, notes.views, { list: false });
-    out.push(compact({ company: other.company, name: other.name, notes: notes.total, newest_notes: await Promise.all(notes.views.map((note) => noteItem(turn, note))), ref: view.ref, title: other.title, note: "same or variant name: maybe the same person entered twice" }));
+    out.push(compact({ company: other.company, name: other.name, notes: notes.total, newest_notes: await Promise.all(notes.views.map((note) => noteItem(turn, note, {}, 160))), ref: view.ref, title: other.title, note: "same or variant name: maybe the same person entered twice" }));
   }
   return out;
 }
@@ -147,8 +154,11 @@ export async function agenda(turn: ToolTurn, args: Args): Promise<Record<string,
   const entries: Entry[] = [];
   const dayOf = (instant: string) => localDay(instant, turn.timeZone);
 
+  // a kind the user's @ reference made unavailable is not listed (it is not looked for among the others)
+  const skip = (kind: string) => turn.unavailableKinds.has(kind);
+  const notRead = ["schedule", "event", "todo"].filter(skip);
   // schedule, repeats expanded
-  const schedule = await scheduleOccurrences(turn, { from, to });
+  const schedule = skip("schedule") ? { total: 0, truncated: false, views: [] as RecordView[], withheld: 0 } : await scheduleOccurrences(turn, { from, to });
   for (const view of schedule.views) {
     const start = Date.parse(String(view.fields.startsAt));
     const end = typeof view.fields.endsAt === "string" ? Date.parse(view.fields.endsAt) : view.fields.allDay === true ? start + DAY_MS : start + 3_600_000;
@@ -156,7 +166,7 @@ export async function agenda(turn: ToolTurn, args: Args): Promise<Record<string,
   }
   // the user's own events: registered platform events, private events, «我去过» on a day in the window
   const counts = { withheld: 0 };
-  const events = turn.records ? await myEvents(turn, { from, to, which: "all" }, counts).catch(() => [] as RecordView[]) : [];
+  const events = turn.records && !skip("event") ? await myEvents(turn, { from, to, which: "all" }, counts).catch(() => [] as RecordView[]) : [];
   for (const view of events) {
     const startsAt = typeof view.fields.startsAt === "string" ? view.fields.startsAt : undefined;
     const attended = view.fields.kind === "attendance" && typeof view.fields.attendedOn === "string" ? view.fields.attendedOn : undefined;
@@ -170,8 +180,8 @@ export async function agenda(turn: ToolTurn, args: Args): Promise<Record<string,
   const dayFrom = localDay(from, turn.timeZone);
   const dayTo = localDay(new Date(Date.parse(to) - 1).toISOString(), turn.timeZone);
   const todoSpec: RecordSpec = { ...base, denied: deniedOf(records), equals: [...equals, { paths: [["task", "status"]], value: "open" }], range: { from: dayAware(from, turn.timeZone), paths: [["task", "dueAt"], ["task", "plannedDate"]], to: dayAware(to, turn.timeZone) } };
-  const todoCount = await records.source.count(scope, todoSpec);
-  const todoRows = (await records.source.page(scope, todoSpec, null, 60)).filter((row) => row.userId === scope.accountId);
+  const todoCount = skip("todo") ? { total: 0, withheld: 0 } : await records.source.count(scope, todoSpec);
+  const todoRows = skip("todo") ? [] : (await records.source.page(scope, todoSpec, null, 60)).filter((row) => row.userId === scope.accountId);
   const todos = todoRows.map((row) => viewOf(TODO_DOMAIN, row)).filter((view): view is RecordView => view !== null);
   for (const view of todos) {
     const due = typeof view.fields.dueAt === "string" ? view.fields.dueAt : undefined;
@@ -181,7 +191,7 @@ export async function agenda(turn: ToolTurn, args: Args): Promise<Record<string,
   }
   // overdue: open, due or planned before today
   const overdueSpec: RecordSpec = { ...base, denied: deniedOf(records), equals: [...equals, { paths: [["task", "status"]], value: "open" }], range: { paths: [["task", "dueAt"], ["task", "plannedDate"]], to: today } };
-  const overdue = (await records.source.count(scope, overdueSpec)).total;
+  const overdue = skip("todo") ? 0 : (await records.source.count(scope, overdueSpec)).total;
 
   entries.sort((a, b) => a.day.localeCompare(b.day) || (a.start ?? -1) - (b.start ?? -1) || a.ref.localeCompare(b.ref));
   // clashes: timed items on one day that overlap
@@ -204,10 +214,10 @@ export async function agenda(turn: ToolTurn, args: Args): Promise<Record<string,
     { tool: "agenda.clashes", total: clashes.length },
   );
   const byDay = new Map<string, Record<string, unknown>[]>();
-  const SHOWN = 60;
+  const SHOWN = 40;
   for (const entry of entries.slice(0, SHOWN)) {
     const list = byDay.get(entry.day) ?? [];
-    list.push(compact({ ...entry.item, body: undefined, description: undefined, type: entry.type }));
+    list.push(compact({ ...entry.item, body: undefined, created: undefined, description: undefined, details: clip(entry.item.details, 60), notes: clip(entry.item.notes, 60), type: entry.type }));
     byDay.set(entry.day, list);
   }
   const free = bool(args.free_slots) ? ((await freeTime(turn, { from, min_minutes: num(args.min_minutes), to, working_hours: str(args.working_hours) })).days as { day: string; free: unknown }[]) : null;
@@ -219,7 +229,8 @@ export async function agenda(turn: ToolTurn, args: Args): Promise<Record<string,
     clashes: clashes.length ? clashes.slice(0, 10) : undefined,
     free_slots: free ? free.map((day) => ({ day: day.day, free: day.free })) : undefined,
     todo_dates: todos.length ? TODO_DATES : undefined,
-    ...notReadable(counts.withheld + (todoCount.withheld ?? 0)),
+    ...notReadable(counts.withheld + (todoCount.withheld ?? 0) + schedule.withheld),
+    ...(notRead.length ? { not_read: notRead, not_read_note: "A record of this kind the user @-mentioned is not available now; this kind was not listed." } : {}),
     note: "What is on = schedule items (repeats expanded), the user's registered, private and attended events, and open to-dos due or planned in the window. Other people's calendars are not visible. Mention a clash or a near deadline in one sentence.",
   });
 }
