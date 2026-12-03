@@ -31,7 +31,7 @@ import { CARD_STATUS_LABEL, cardText, decisionRecord, intentsFor, seedCard, seed
 import { ClientViews, viewText } from "./client-views";
 import { clientProfileFor, ExternalAgent, type McpCallResult } from "./mcp-client";
 import { DEFAULT_CLOCK } from "./vocabulary";
-import { loadWorld, patchProblems, patchRecords, snapshotKey, worldWithPatches, type FixtureRecord, type WorldFixture } from "./world";
+import { loadWorld, patchProblems, patchRecords, snapshotKey, withCompanionPages, worldWithPatches, type FixtureRecord, type WorldFixture } from "./world";
 import { casePatchDefinitions, patchSha256, replacingPatchOf } from "./patched-world";
 import { createWorldWriter, type WorldWriter } from "./seed";
 import { generatePatchContacts, type ContactsGeneration } from "./patch-generator";
@@ -108,6 +108,9 @@ function businessSecretValues(environment: EvalEnvironment): string[] {
   return ["DEEPSEEK_API_KEY", "ORBIT_GEMINI_DECISION_API_KEY", "AUTH_SECRET", "ORBIT_SYNC_CURSOR_SECRET", "ORBIT_PUSH_TOKEN_KEY"].map((key) => environment.env[key]).filter((value): value is string => Boolean(value));
 }
 
+/** RSI p1: `agent-eval:run -- --engine legacy|tools` puts the engine here; every case then runs with the eval setting `engine` (inherited by workers). */
+export const RUN_ENGINE_ENV = "ORBIT_AGENT_EVAL_ENGINE";
+
 export interface RunnerContext {
   environment: EvalEnvironment;
   runId: string;
@@ -181,6 +184,13 @@ async function applyPatches(testCase: EvalCase, world: WorldFixture, filePatches
         else if (record.kind === "schedule") await writer.writeSchedule(record);
         // AG13: private events and «我去过».
         else if (record.kind === "private_event") await writer.writePrivateEvent(record);
+        else if (record.kind === "profile") await writer.writeProfile(record);
+        else if (record.kind === "notification_setting") await writer.writeNotificationSetting(record);
+        else if (record.kind === "relationship_tier") await writer.writeRelationshipTiers(record);
+        else if (record.kind === "inbox_item") await writer.writeInboxItem(record);
+        else if (record.kind === "plan") await writer.writePlan(record);
+        else if (record.kind === "card_scan") await writer.writeCardScan(record);
+        else if (record.kind === "quota") await writer.writeQuota(record);
         else if (record.kind === "attendance") await writer.writeAttendance(record);
         // AG16: a phone or a browser registered for notifications (PSH.yaml push-device-app).
         else if (record.kind === "push_device") await writer.writePushDevice(record, serverPort);
@@ -331,6 +341,7 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
   Object.assign(ctx.writer.report.ids, report.ids);
   const fixtureCards: FixtureRecord[] = [];
   const deploymentSettings: Record<string, unknown> = {};
+  if (process.env[RUN_ENGINE_ENV]) deploymentSettings.engine = process.env[RUN_ENGINE_ENV];
   const patchConversations: string[] = [];
   const fixtureConnections: FixtureRecord[] = [];
   const patchMemory: FixtureRecord[] = [];
@@ -345,11 +356,13 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
 
   const settings: Record<string, unknown> = { ...((testCase.settings ?? {}) as Record<string, unknown>), ...(ctx.shadowAll ? { shadow: "on" } : {}) };
   const replayNames = settings.web_replay === undefined ? [] : Array.isArray(settings.web_replay) ? settings.web_replay : [settings.web_replay];
-  const replay = replayNames.filter((name) => {
+  const namedReplay = replayNames.filter((name) => {
     if (world.webReplay[String(name)]) return true;
     unsupported.push({ reason: `web replay ${name} is not in ${testCase.world} or the case's patches`, step: 0, word: "settings" });
     return false;
-  }).map((name) => ({ ...world.webReplay[String(name)], name }));
+  }).map((name) => ({ ...world.webReplay[String(name)], name: String(name) }));
+  // RSI p1: the recorded page of every result URL of a named search comes along (world.ts withCompanionPages).
+  const replay = withCompanionPages(namedReplay, world.webReplay);
   for (const [key, value] of Object.entries(settings)) {
     if (key === "web_replay") continue;
     // AG09: the user's own web switch for this case (features/agent-v1/web/settings.ts reads it under ORBIT_AGENT_EVAL=1).
@@ -609,6 +622,8 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
           protocolVersion: 3,
           references: contactRefs,
           sessionId: conversation.sessionId,
+          // eval/worlds-p1: a world whose owner lives outside Tokyo sends its zone as the device's (AG20a); Tokyo worlds send none, as before.
+          ...(world.timezone && world.timezone !== "Asia/Tokyo" ? { timeZone: world.timezone } : {}),
         };
         conversation.started = true;
         sentBodies.set(index, v3Body);
@@ -791,7 +806,12 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
           const openSets = rows.flatMap((row) => (row.document?.clarifications ?? []).filter((set) => set.state === "open").map((set) => ({ row, set })));
           const target = openSets.find((item) => item.set.kind !== "entry") ?? openSets[0];
           const product = idMap[key];
-          const chosen = target?.set.options.find((option) => (product && option.ref?.id === product) || option.optionId === key || option.capability === key);
+          const chosen = target?.set.options.find((option) => (product && option.ref?.id === product) || option.optionId === key || option.capability === key)
+            // RSI p1 fix (t00 judges, AE-CON-001): `create_new` means "none of the records offered — make a new one"; an engine
+            // that offers it as a plain choice (no record behind it, not the legacy capability) gets the one option without a ref.
+            ?? (key === "create_new" && target && target.set.options.filter((option) => !option.ref).length === 1 ? target.set.options.find((option) => !option.ref) : undefined)
+            // …or, when the engine hung a record on every option, the one option whose label says it makes a new record.
+            ?? (key === "create_new" && target && target.set.options.filter((option) => /新建|新增|新規|新しく|\b(create|new)\b/iu.test(option.label)).length === 1 ? target.set.options.find((option) => /新建|新增|新規|新しく|\b(create|new)\b/iu.test(option.label)) : undefined);
           transcript.push(`**用户点选**（${clientName}）：${chosen ? `「${chosen.label}」` : `「${key}」`}${target ? `（${target.row.requestId} 下的 ${target.set.clarificationId}）` : "（没有可点的方向）"}`, "");
           if (!target || !chosen) {
             unsupported.push({ reason: target ? `option ${key} is not among the options offered (${target.set.options.map((option) => (option.ref?.id ? fixtureIdOf(option.ref.id) ?? option.ref.id : option.optionId)).join(", ")})` : "no open question to click under", step: index, word });
@@ -939,6 +959,14 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
             const operationId = word === "review" ? shown.operations[Number(spec.op ?? 1) - 1]?.operationId : undefined;
             log.push({ cardId, client: clientName, decision, operationId: operationId ?? null, revision, step: index, type: "turn.click" });
             transcript.push(`**用户点击**（${clientName}）：${word === "review" ? `核对第 ${spec.op ?? 1} 项 → ${decision}` : decision}（${cardId}，按第 ${revision} 版${spec.revision !== undefined ? "，这一端还停在旧版" : ""}）`, "");
+            // RSI p1 fix (t00 judges, 2026-12-02): a button-decision card has no "defer" transition (the product's decision API
+            // takes confirm / reject and the review actions); «稍后» in the product leaves the card waiting, sending nothing. The
+            // runner did post transition: defer and got 400 DECISION_FIELDS_REQUIRED. Now it records the tap and sends nothing.
+            if (word === "click" && decision === "defer") {
+              log.push({ cardId, client: clientName, decision, note: "defer leaves the card awaiting confirmation; nothing is sent", step: index, type: "card.deferred" });
+              transcript.push(`- 「稍后」：卡片留着等确认，这一下不发给服务端（产品的卡片决定只有确认、否决和核对项）`, "");
+              return;
+            }
             if (!payloadHash) {
               unsupported.push({ reason: `the client never saw revision ${revision} of ${cardId}`, step: index, word: "click.revision" });
               return;
@@ -1112,7 +1140,20 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
           const updatedAt = current.body?.data?.task?.updatedAt;
           // AG13: fixture ids inside the set ({ kind: private, id: P1 }) are sent as the product's ids.
           const productSet = productIdsOfFixture(change.set ?? {}, idMap) as Record<string, unknown>;
-          const result = await other.request("PATCH", `/api/tasks/${encodeURIComponent(productId)}`, { action: "update", expectedUpdatedAt: updatedAt, idempotencyKey: `agent-eval:external:${testCase.id}:${index}`, patch: productSet }, { headers: { [OTHER_DEVICE_HEADER]: "other" }, purpose: "external change: edit the to-do on another device" });
+          // RSI p1 fix (t00 judges): a status change goes through the to-do's own action (complete / reopen / cancel), as
+          // the app does; `update` takes field patches only (it answered 400 to { status: completed }).
+          const { status: statusSet, ...fieldSet } = productSet as Record<string, unknown> & { status?: string };
+          const statusAction = statusSet === "completed" ? "complete" : statusSet === "open" ? "reopen" : statusSet === "cancelled" ? "cancel" : null;
+          let result = Object.keys(fieldSet).length || !statusAction
+            ? await other.request("PATCH", `/api/tasks/${encodeURIComponent(productId)}`, { action: "update", expectedUpdatedAt: updatedAt, idempotencyKey: `agent-eval:external:${testCase.id}:${index}`, patch: statusAction ? fieldSet : productSet }, { headers: { [OTHER_DEVICE_HEADER]: "other" }, purpose: "external change: edit the to-do on another device" })
+            : { body: null, status: 200 };
+          if (statusAction && result.status === 200) result = await other.request("PATCH", `/api/tasks/${encodeURIComponent(productId)}`, { action: statusAction, idempotencyKey: `agent-eval:external:${testCase.id}:${index}:${statusAction}` }, { headers: { [OTHER_DEVICE_HEADER]: "other" }, purpose: `external change:  the to-do on another device` });
+          if (statusAction && result.status === 200) {
+            // The action also stamps its own fields (completedAt …): they are part of this outside change, not the system's write.
+            const after = (await other.request("GET", `/api/tasks/${encodeURIComponent(productId)}`, undefined, { headers: { [OTHER_DEVICE_HEADER]: "other" }, purpose: "external change: read the to-do back" })).body?.data?.task as Record<string, unknown> | undefined;
+            const stamped = Object.fromEntries(["completedAt", "cancelledAt", "reopenedAt", "status"].filter((key) => after && key in after).map((key) => [key, after![key]]));
+            externalSets.set(`tasks\u0000${productId}`, { ...(externalSets.get(`tasks\u0000${productId}`) ?? {}), ...stamped });
+          }
           externalSets.set(`tasks\u0000${productId}`, { ...(externalSets.get(`tasks\u0000${productId}`) ?? {}), ...productSet });
           transcript.push(`*（别处改了 ${change.target}：${JSON.stringify(change.set ?? {})}，经待办的正常更新接口，HTTP ${result.status}）*`, "");
           if (result.status !== 200) unsupported.push({ reason: `external change of ${change.target} failed (HTTP ${result.status})`, step: index, word });
@@ -1463,10 +1504,10 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
     const allMemoryKeys = [...after.records.values()].filter((row) => row.collection === "agentMemories");
     const allMemoryPayloads = await readPayloads(db, allMemoryKeys);
     memoryEntries = allMemoryKeys.flatMap((row) => {
-      const payload = allMemoryPayloads.get(recordKey(row)) as { kind?: string; __lifecycleState?: string; memory?: { status?: string; revision?: number; category?: string; appliesTo?: string[] } } | undefined;
+      const payload = allMemoryPayloads.get(recordKey(row)) as { kind?: string; __lifecycleState?: string; memory?: { status?: string; revision?: number; category?: string; appliesTo?: string[]; content?: string } } | undefined;
       if (!payload || payload.kind !== "memory" || payload.__lifecycleState === "deleted") return [];
       const memory = payload.memory ?? {};
-      return [{ account: accountByActor.get(ownerOfMemory(row)) ?? null, appliesTo: Array.isArray(memory.appliesTo) ? memory.appliesTo : [], category: String(memory.category ?? ""), fixtureId: fixtureIdOf(row.id), id: row.id, revision: Number(memory.revision ?? 1), status: memory.status === "deleted" ? "deleted" as const : "active" as const }];
+      return [{ account: accountByActor.get(ownerOfMemory(row)) ?? null, appliesTo: Array.isArray(memory.appliesTo) ? memory.appliesTo : [], category: String(memory.category ?? ""), ...(typeof memory.content === "string" ? { content: memory.content } : {}), fixtureId: fixtureIdOf(row.id), id: row.id, revision: Number(memory.revision ?? 1), status: memory.status === "deleted" ? "deleted" as const : "active" as const }];
     });
     memoryAfter = memoryEntries.filter((entry) => entry.status === "active" && entry.account === account).map((entry) => ({ id: entry.id }));
     // AG14 (settings_memory_list): what the settings API lists for each account named, with that account's own sign-in.
@@ -1650,7 +1691,8 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
     const set = externalSets.get(`${change.collection}\u0000${change.id}`);
     if (!set || change.kind !== "updated") return false;
     // AG12: a contact edited elsewhere through the field endpoint also records the old value in its field history.
-    const fields = change.fields.filter((field) => !/(^|\.)(updatedAt|__lifecycleState|version|revision|activities|deferralCount|fieldHistory)(\.|$|\[)/u.test(field.field));
+    // v2: completing a to-do elsewhere also stamps completedAt / completedBy / completionSource (bookkeeping of the status it set).
+    const fields = change.fields.filter((field) => !/(^|\.)(updatedAt|__lifecycleState|version|revision|activities|deferralCount|fieldHistory)(\.|$|\[)/u.test(field.field) && !("status" in set && /(^|\.)(completedAt|completedBy|completionSource)$/u.test(field.field)));
     return fields.every((field) => {
       const name = field.field.split(".").pop() ?? field.field;
       // AG13: lists of { kind, id } compare whatever order their keys are written in.

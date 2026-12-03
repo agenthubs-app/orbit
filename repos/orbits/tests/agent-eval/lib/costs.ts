@@ -5,8 +5,8 @@
 import type { TraceEvent } from "./trace-log";
 
 export const PRICE_TABLE = {
-  version: "2026-11-17.1",
-  retrievedAt: "2026-11-17",
+  version: "2026-12-02.1",
+  retrievedAt: "2026-12-02",
   source: "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
   currency: "CNY",
   notes:
@@ -22,6 +22,12 @@ export const PRICE_TABLE = {
    * Not checked against a billing page (none is reachable from the eval); `verified` stays false.
    */
   gemini: { "gemini-decision-1": { input: 0.72 as number | null, usdPerMillion: 0.1, cnyPerUsd: 7.2, verified: false } },
+  /**
+   * Model comparison (2026-12-02, coordinator's figures): Claude Haiku 5.5, USD per million tokens — input 0.10, cache
+   * read 0.01, 5-minute cache write 0.125, output 0.50 (thinking billed as output); prompts over 100K tokens 0.50 / 2.50.
+   * Converted at 7.2 CNY/USD like Gemini.
+   */
+  anthropic: { "claude-haiku-5-5": { input: 0.1, cacheRead: 0.01, cacheWrite5m: 0.125, output: 0.5, longInput: 0.5, longOutput: 2.5, longAbove: 100_000, cnyPerUsd: 7.2 } },
   /** DeepSeek Search/Fetch: only 200 responses with results are billed; price to be filled by AG09. */
   web: { search: null as number | null, fetch: null as number | null },
 } as const;
@@ -53,6 +59,27 @@ export function deepseekCost(model: string, usage: DeepSeekUsage, atIso: string)
   return (hit * price.cacheHit + miss * price.cacheMiss + out * price.output) / 1_000_000;
 }
 
+export interface AnthropicUsage {
+  input_tokens?: number;
+  output_tokens?: number;
+  cache_read_input_tokens?: number | null;
+  cache_creation_input_tokens?: number | null;
+}
+
+/** USD of one Claude call (null when the model has no price). */
+export function anthropicCostUsd(model: string, usage: AnthropicUsage): number | null {
+  const table = PRICE_TABLE.anthropic[model as keyof typeof PRICE_TABLE.anthropic];
+  if (!table) return null;
+  const read = usage.cache_read_input_tokens ?? 0;
+  const write = usage.cache_creation_input_tokens ?? 0;
+  const input = usage.input_tokens ?? 0;
+  const long = input + read + write > table.longAbove;
+  const inputPrice = long ? table.longInput : table.input;
+  const outputPrice = long ? table.longOutput : table.output;
+  const scale = inputPrice / table.input;
+  return (input * inputPrice + read * table.cacheRead * scale + write * table.cacheWrite5m * scale + (usage.output_tokens ?? 0) * outputPrice) / 1_000_000;
+}
+
 export interface CallTally {
   real: number;
   simulated: number;
@@ -64,9 +91,11 @@ export interface CostSummary {
   calls: { model: CallTally; judgment: CallTally; search: CallTally; fetch: CallTally };
   usage: { model: { calls: number; promptTokens: number; completionTokens: number; cacheHitTokens: number; cacheMissTokens: number; raw: unknown[] }; judgment: { inputTokens: number; raw: unknown[] } };
   amountCny: { model: number; judgment: number | null; web: number | null; total: number; unpriced: string[] };
+  /** Anthropic calls in their billing currency (USD); their CNY equivalent is also in amountCny.model. */
+  amountUsd: { anthropic: number };
   balance: { before: BalanceReading | null; after: BalanceReading | null; deltaCny: number | null; note: string };
   remainingRuns: number | null;
-  perCase: Record<string, { realModelCalls: number; simulatedModelCalls: number; costCny: number }>;
+  perCase: Record<string, { realModelCalls: number; simulatedModelCalls: number; costCny: number; costUsd?: number }>;
 }
 
 export interface BalanceReading {
@@ -82,10 +111,11 @@ export function tallyCosts(eventsByCase: Record<string, readonly TraceEvent[]>):
   const calls = { fetch: empty(), judgment: empty(), model: empty(), search: empty() };
   const usage = { judgment: { inputTokens: 0, raw: [] as unknown[] }, model: { cacheHitTokens: 0, cacheMissTokens: 0, calls: 0, completionTokens: 0, promptTokens: 0, raw: [] as unknown[] } };
   let modelCost = 0;
+  let anthropicUsd = 0;
   const unpriced: string[] = [];
   const perCase: CostSummary["perCase"] = {};
   for (const [caseId, events] of Object.entries(eventsByCase)) {
-    const mine = { costCny: 0, realModelCalls: 0, simulatedModelCalls: 0 };
+    const mine = { costCny: 0, costUsd: 0, realModelCalls: 0, simulatedModelCalls: 0 };
     for (const event of events) {
       const source = (event.source ?? "real") as keyof CallTally;
       if (event.type === "model.request") {
@@ -97,6 +127,25 @@ export function tallyCosts(eventsByCase: Record<string, readonly TraceEvent[]>):
       if (event.type === "web.search") calls.search[source] += 1;
       if (event.type === "web.fetch") calls.fetch[source] += 1;
       if (event.type === "model.response" && event.source === "real" && event.usage) {
+        if (event.provider === "anthropic") {
+          const a = event.usage as AnthropicUsage;
+          usage.model.calls += 1;
+          usage.model.promptTokens += (a.input_tokens ?? 0) + (a.cache_read_input_tokens ?? 0) + (a.cache_creation_input_tokens ?? 0);
+          usage.model.completionTokens += a.output_tokens ?? 0;
+          usage.model.cacheHitTokens += a.cache_read_input_tokens ?? 0;
+          usage.model.cacheMissTokens += (a.input_tokens ?? 0) + (a.cache_creation_input_tokens ?? 0);
+          usage.model.raw.push({ caseId, seq: event.seq, usage: a, model: event.model });
+          const usd = anthropicCostUsd(String(event.model ?? ""), a);
+          if (usd === null) unpriced.push(String(event.model));
+          else {
+            anthropicUsd += usd;
+            mine.costUsd += usd;
+            const cny = usd * PRICE_TABLE.anthropic["claude-haiku-5-5"].cnyPerUsd;
+            modelCost += cny;
+            mine.costCny += cny;
+          }
+          continue;
+        }
         const u = event.usage as DeepSeekUsage;
         usage.model.calls += 1;
         usage.model.promptTokens += u.prompt_tokens ?? 0;
@@ -126,6 +175,7 @@ export function tallyCosts(eventsByCase: Record<string, readonly TraceEvent[]>):
   if (webCost === null) unpriced.push("deepseek web search/fetch (price not set)");
   return {
     amountCny: { judgment: judgmentCost, model: modelCost, total: modelCost + (judgmentCost ?? 0) + (webCost ?? 0), unpriced, web: webCost },
+    amountUsd: { anthropic: anthropicUsd },
     calls,
     perCase,
     priceTable: PRICE_TABLE,

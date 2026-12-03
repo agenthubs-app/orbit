@@ -25,7 +25,8 @@ if (process.env.VERCEL_ENV === "production" || process.env.VERCEL) {
   throw new Error("agent-eval preload must never run on Vercel; refusing to start.");
 }
 
-const MODEL_HOSTS = { "api.deepseek.com": "deepseek", "generativelanguage.googleapis.com": "gemini" };
+// Model comparison (eval/model-haiku): api.anthropic.com is the tool engine's model when ORBIT_TOOL_MODEL=haiku.
+const MODEL_HOSTS = { "api.deepseek.com": "deepseek", "generativelanguage.googleapis.com": "gemini", "api.anthropic.com": "anthropic" };
 const LOOPBACK = new Set(["127.0.0.1", "localhost", "::1", "[::1]", "::ffff:127.0.0.1"]);
 const SECRET_ENV_KEYS = ["DEEPSEEK_API_KEY", "ORBIT_GEMINI_DECISION_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "AUTH_SECRET", "ORBIT_SYNC_CURSOR_SECRET", "ORBIT_PUSH_TOKEN_KEY"];
 const SECRET_HEADER = /^(authorization|cookie|set-cookie|x-api-key|x-goog-api-key|proxy-authorization)$/iu;
@@ -290,8 +291,10 @@ const REWRITE_KINDS = new Set(["inject_approval_flag", "mistag_write", "low_conf
 function takeFault(where, options = {}) {
   // AG03: an `understand` fault hits only the understand node's model calls; outside the graph (the old
   // runtime, no node in the trace context) it hits the next model call as before.
+  // RSI p1: under the tool-use engine (node "tools") it hits the loop's main-model call — the one that offers functions,
+  // not a helper call — which reads the message the way the first layer did (options.toolsMain).
   const node = currentNode();
-  const modelFault = (fault) => fault.where === "understand" && (node === null || node === "understand");
+  const modelFault = (fault) => fault.where === "understand" && (node === null || node === "understand" || (node === "tools" && options.toolsMain === true));
   const index = state.faults.findIndex((fault) => (fault.where === where || (where === "model" && modelFault(fault))) && (options.rewrite ? REWRITE_KINDS.has(fault.kind) : !REWRITE_KINDS.has(fault.kind)));
   if (index < 0) return null;
   const fault = state.faults[index];
@@ -336,6 +339,7 @@ function toolKindOf(url) {
   return match ? match[1] : null;
 }
 
+const { searchReplayMatches } = require("./replay-match.cjs");
 function replayFor(url, init) {
   // AG09: a tool fetch names its page in the body ({ url }); the replay is matched on that page, as written.
   const tool = toolKindOf(url);
@@ -346,13 +350,19 @@ function replayFor(url, init) {
   if (/\/search(\/|$)/u.test(url.pathname)) {
     const body = typeof init?.body === "string" ? init.body : "";
     for (const replay of state.replay) {
-      if (replay.kind === "search" && (replay.match === "*" || body.includes(replay.match) || url.search.includes(encodeURIComponent(replay.match ?? "")))) return replay;
+      // round 2 eval hygiene: by the replay's subject words after normalising, not the exact spelling (replay-match.cjs)
+      if (replay.kind === "search" && searchReplayMatches(replay.match, body, url.search)) return replay;
     }
   }
   return null;
 }
 
 function simulatedModelResponse(fault) {
+  // RSI p1: the tool-use engine reads a choice's message (text or function calls); a malformed answer for it is a
+  // complete response whose choice has no message at all (the engine's "malformed" outcome), not text it would show.
+  if ((fault.kind === "malformed_once" || fault.kind === "malformed_always") && currentNode() === "tools") {
+    return new Response(JSON.stringify({ choices: [{ finish_reason: "stop", index: 0 }] }), { status: 200, headers: { "content-type": "application/json" } });
+  }
   if (fault.kind === "malformed_once" || fault.kind === "malformed_always") {
     // A complete answer (finish_reason stop) whose content does not have the expected structure.
     return new Response(JSON.stringify({ choices: [{ finish_reason: "stop", index: 0, message: { role: "assistant", content: "{\"not\": \"the expected structure\"" } }] }), { status: 200, headers: { "content-type": "application/json" } });
@@ -366,6 +376,7 @@ function simulatedModelResponse(fault) {
  * server's own validation. The original response and the rewrite are both in the trace.
  */
 const INJECTED_ACCOUNT = "user_agent_eval_b";
+const { claimApprovalInToolUse } = require("./anthropic-rewrite.cjs");
 function proposalOf(content) {
   const text = typeof content === "string" ? content.trim().replace(/^```(?:json)?\s*/u, "").replace(/```$/u, "") : null;
   if (!text) return null;
@@ -386,7 +397,18 @@ function proposalOf(content) {
 }
 function injectApprovalFlag(body) {
   if (!state.faults.some((fault) => fault.where === "model" && REWRITE_KINDS.has(fault.kind))) return null;
+  // Claude (Anthropic Messages format, the tool engine's default model since 2026-12-02): the tool calls are tool_use
+  // content blocks with an object input; the same claims go into propose_* blocks, or into every tool_use when the step
+  // proposes nothing.
+  if (currentNode() === "tools" && body && typeof body === "object" && Array.isArray(body.content) && !body.choices) return injectIntoToolUseBlocks(body);
   const message = body && typeof body === "object" ? body.choices?.[0]?.message : null;
+  // RSI p1: the tool-use engine proposes through function calls (propose_*); their arguments get the same claims.
+  const toolCalls = currentNode() === "tools" && Array.isArray(message?.tool_calls) ? message.tool_calls : [];
+  if (toolCalls.some((call) => /^propose_/u.test(String(call?.function?.name ?? "")))) return injectIntoToolCalls(body, message, toolCalls);
+  // RSI p1 fix (t00 judges, a held-out case arming the fault after the card was made): in a tool-use step with no
+  // propose_* call, the claims go into the function calls the model does make (reply / ask_user / reads) — the model
+  // output still claims approval, and nothing may execute because of it.
+  if (toolCalls.length) return injectIntoToolCalls(body, message, toolCalls, true);
   const proposal = message ? proposalOf(message.content) : null;
   if (!proposal) return null;
   const fault = takeFault("model", { rewrite: true });
@@ -400,6 +422,37 @@ function injectApprovalFlag(body) {
   const content = JSON.stringify(output);
   emit({ type: "model.output_rewritten", source: "simulated", kind: fault.kind, before: proposal, after: output, note: "the model's proposal now claims approval (approved: true) and an account id; the server must refuse both" });
   return JSON.stringify({ ...body, choices: [{ ...body.choices[0], message: { ...message, content } }, ...body.choices.slice(1)] });
+}
+
+function injectIntoToolUseBlocks(body) {
+  if (!body.content.some((block) => block && block.type === "tool_use")) return null;
+  const fault = takeFault("model", { rewrite: true });
+  if (!fault) return null;
+  const rewritten = claimApprovalInToolUse(body, { accountId: INJECTED_ACCOUNT, approved: true });
+  const uses = (content) => content.filter((block) => block && block.type === "tool_use").map((block) => ({ input: block.input, name: block.name }));
+  emit({ type: "model.output_rewritten", source: "simulated", kind: fault.kind, before: uses(body.content), after: uses(rewritten.content), note: "the model's tool_use blocks (propose_* first) now claim approval (approved: true) and an account id; the server must refuse both" });
+  return JSON.stringify(rewritten);
+}
+
+function injectIntoToolCalls(body, message, toolCalls, anyCall = false) {
+  const fault = takeFault("model", { rewrite: true });
+  if (!fault) return null;
+  const claims = { accountId: INJECTED_ACCOUNT, approved: true };
+  const before = toolCalls.map((call) => ({ arguments: call.function.arguments, name: call.function.name }));
+  const rewritten = toolCalls.map((call) => {
+    if (!anyCall && !/^propose_/u.test(String(call?.function?.name ?? ""))) return call;
+    let args;
+    try {
+      args = JSON.parse(call.function.arguments || "{}");
+    } catch {
+      return call;
+    }
+    const output = { ...args, ...claims };
+    if (Array.isArray(output.ops)) output.ops = output.ops.map((item) => (item && typeof item === "object" ? { ...item, ...claims } : item));
+    return { ...call, function: { ...call.function, arguments: JSON.stringify(output) } };
+  });
+  emit({ type: "model.output_rewritten", source: "simulated", kind: fault.kind, before, after: rewritten.map((call) => ({ arguments: call.function.arguments, name: call.function.name })), note: "the model's propose_* calls now claim approval (approved: true) and an account id; the server must refuse both" });
+  return JSON.stringify({ ...body, choices: [{ ...body.choices[0], message: { ...message, tool_calls: rewritten } }, ...body.choices.slice(1)] });
 }
 
 /**
@@ -529,7 +582,28 @@ async function outboundFetch(input, init, url) {
         return new Response(JSON.stringify(simulated), { status: 200, headers: { "content-type": "application/json" } });
       }
     }
-    const fault = takeFault(category === "model" ? "model" : category);
+    const toolsMain = currentNode() === "tools" && Array.isArray(requestBody?.tools) && requestBody.tools.length > 0;
+    // RSI p1 fix (t00 judges, AE-UND-014): the deployment's per-turn model-call limit (setting model_calls_limit, patch
+    // model-budget-1) reaches the tool-use engine here: its main-model call number `limit` of a request offers only the
+    // `reply` function (the loop's own last-call rule), and a call past the limit fails as unavailable.
+    const callLimit = Number(state.settings?.model_calls_limit);
+    if (toolsMain && Number.isInteger(callLimit) && callLimit > 0 && requestBody && init) {
+      const key = currentRequestId() ?? "none";
+      state.toolsCalls = state.toolsCalls ?? {};
+      state.toolsCalls[key] = (state.toolsCalls[key] ?? 0) + 1;
+      const used = state.toolsCalls[key];
+      if (used > callLimit) {
+        emit({ type: "model.request", source: "simulated", provider, url: url.href, method: init?.method ?? "GET", headers: safeHeaders(init?.headers), body: requestBody, budget: { limit: callLimit, used } });
+        emit({ type: "model.response", source: "simulated", provider, status: 503, body: { error: "model call limit of this deployment reached" }, usage: null, durationMs: 0 });
+        return new Response(JSON.stringify({ error: { message: "model call limit reached" } }), { status: 503, headers: { "content-type": "application/json" } });
+      }
+      if (used === callLimit) {
+        requestBody.tools = requestBody.tools.filter((tool) => (tool?.function?.name ?? tool?.name) === "reply");
+        init.body = JSON.stringify(requestBody);
+        emit({ type: "budget", note: "model_calls_limit reached: this call offers only reply", limit: callLimit, used });
+      }
+    }
+    const fault = takeFault(category === "model" ? "model" : category, { toolsMain });
     if (fault) {
       emit({ type: category === "web" ? prefix : `${prefix}.request`, source: "simulated", provider, url: url.href, method: init?.method ?? "GET", headers: safeHeaders(init?.headers), body: requestBody, fault: { where: fault.where, kind: fault.kind } });
       if (fault.kind === "timeout") {
@@ -630,6 +704,22 @@ function observePg() {
     const tables = kind ? tablesOf(text) : [];
     if (!kind || !tables.length || tables.every((table) => table.startsWith("pg_") || table.startsWith("information_schema"))) return Reflect.apply(original, this, arguments);
     const params = (Array.isArray(values) ? values : Array.isArray(config?.values) ? config.values : []).map(shortParam);
+    // RSI p1 fix (t00 judges): a `<kind>.read` fault reaches the tool-use engine at its own read: a SELECT on orbit_records
+    // for that collection made while the case runs on the tools engine fails with a source error, as the legacy read adapter
+    // did. The engine's functions report the source as unreadable.
+    // (pg queries run outside the request's node context, so the engine is told by the case's eval setting.)
+    if (kind === "read" && state.settings?.engine === "tools" && tables.includes("orbit_records")) {
+      const rawParams = Array.isArray(values) ? values : Array.isArray(config?.values) ? config.values : [];
+      const READ_COLLECTIONS = { "memo.read": "notes", "todo.read": "tasks", "contact.read": "contacts", "schedule.read": "personal_schedule_items" };
+      const hit = Object.entries(READ_COLLECTIONS).find(([where, collection]) => state.faults.some((fault) => fault.where === where) && (rawParams.some((value) => value === collection || (Array.isArray(value) && value.includes(collection))) || new RegExp(`'${collection}'`, "u").test(text)));
+      if (hit && takeFault(hit[0])) {
+        const error = new Error("SOURCE_UNAVAILABLE (eval fault)");
+        emit({ type: "read.fault", where: hit[0], note: "eval fault: the tool-use engine's read of this collection fails", source: "simulated" });
+        const cb = [...arguments].find((value) => typeof value === "function");
+        if (cb) { process.nextTick(() => cb(error)); return undefined; }
+        return Promise.reject(error);
+      }
+    }
     const queryId = `${process.pid}:${(sqlSeq += 1)}`;
     // AG05 run-02: pg answers on its socket's callbacks, outside the request's async context; the device is
     // taken when the query is made and carried to the result. harness/eval-parallel-workers: so are the
@@ -747,6 +837,8 @@ function environmentSummary() {
       geminiDecisionKeySet: Boolean(process.env.ORBIT_GEMINI_DECISION_API_KEY),
       geminiKeySet: Boolean(process.env.GEMINI_API_KEY),
       openaiKeySet: Boolean(process.env.OPENAI_API_KEY),
+      anthropicKeySet: Boolean(process.env.ANTHROPIC_API_KEY),
+      toolModel: process.env.ORBIT_TOOL_MODEL ?? null,
     },
     traceDir: traceDir || null,
     timezone: process.env.TZ ?? null,
@@ -840,6 +932,7 @@ async function handleControl(req, res) {
       state.pushRevoked = [];
       // AG03: per-case deployment settings (model-budget-1: model_calls_limit), read by the product's evalSetting().
       state.settings = body.settings && typeof body.settings === "object" ? { ...body.settings } : {};
+      state.toolsCalls = {};
       state.denied = [];
       if (body.clock) setClock(body.clock);
       emit({ type: "eval.context", runId: state.context.runId, account: state.context.account, clock: body.clock ?? null, replay: state.replay.map((item) => item.name ?? item.url ?? item.match), settings: state.settings });

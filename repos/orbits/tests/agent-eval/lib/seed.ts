@@ -91,6 +91,40 @@ const REGIONS: Record<string, { countryCode: string; city: string | null }> = {
   波特兰: { city: "Portland", countryCode: "US" },
   伦敦: { city: "London", countryCode: "GB" },
   慕尼黑: { city: "Munich", countryCode: "DE" },
+  // eval/worlds-p1 (persona worlds).
+  广州: { city: "Guangzhou", countryCode: "CN" },
+  成都: { city: "Chengdu", countryCode: "CN" },
+  南京: { city: "Nanjing", countryCode: "CN" },
+  宁波: { city: "Ningbo", countryCode: "CN" },
+  东莞: { city: "Dongguan", countryCode: "CN" },
+  合肥: { city: "Hefei", countryCode: "CN" },
+  香港: { city: "Hong Kong", countryCode: "HK" },
+  東京: { city: "Tokyo", countryCode: "JP" },
+  大阪府: { city: "Osaka", countryCode: "JP" },
+  名古屋: { city: "Nagoya", countryCode: "JP" },
+  横浜: { city: "Yokohama", countryCode: "JP" },
+  福岡: { city: "Fukuoka", countryCode: "JP" },
+  埼玉: { city: "Saitama", countryCode: "JP" },
+  千葉: { city: "Chiba", countryCode: "JP" },
+  "San Francisco": { city: "San Francisco", countryCode: "US" },
+  "New York": { city: "New York", countryCode: "US" },
+  Boston: { city: "Boston", countryCode: "US" },
+  Austin: { city: "Austin", countryCode: "US" },
+  Seattle: { city: "Seattle", countryCode: "US" },
+  London: { city: "London", countryCode: "GB" },
+  Berlin: { city: "Berlin", countryCode: "DE" },
+  Paris: { city: "Paris", countryCode: "FR" },
+  Amsterdam: { city: "Amsterdam", countryCode: "NL" },
+  Stockholm: { city: "Stockholm", countryCode: "SE" },
+  Zurich: { city: "Zurich", countryCode: "CH" },
+  Singapore: { city: "Singapore", countryCode: "SG" },
+  Tokyo: { city: "Tokyo", countryCode: "JP" },
+  "Hong Kong": { city: "Hong Kong", countryCode: "HK" },
+  Seoul: { city: "Seoul", countryCode: "KR" },
+  Jakarta: { city: "Jakarta", countryCode: "ID" },
+  Bangalore: { city: "Bangalore", countryCode: "IN" },
+  Sydney: { city: "Sydney", countryCode: "AU" },
+  Shanghai: { city: "Shanghai", countryCode: "CN" },
 };
 
 const INDUSTRIES: Record<string, ContactDTO["primaryIndustryId"]> = {
@@ -115,6 +149,33 @@ const INDUSTRIES: Record<string, ContactDTO["primaryIndustryId"]> = {
   医疗器械: "healthcare_life_sciences",
   咨询: "professional_services",
   会展: "professional_services",
+  // eval/worlds-p1 (persona worlds).
+  工业互联网: "technology_internet",
+  制造: "manufacturing_supply_chain",
+  新能源: "manufacturing_supply_chain",
+  投资: "finance_investment",
+  电子: "manufacturing_supply_chain",
+  汽车: "manufacturing_supply_chain",
+  製造: "manufacturing_supply_chain",
+  不動産: "real_estate_construction",
+  建設: "real_estate_construction",
+  商社: "trade_logistics",
+  物流業: "trade_logistics",
+  IT: "technology_internet",
+  金融業: "finance_investment",
+  医療: "healthcare_life_sciences",
+  教育機関: "education_research",
+  小売: "retail_consumer",
+  Software: "technology_internet",
+  Fintech: "finance_investment",
+  "Venture Capital": "finance_investment",
+  Semiconductors: "manufacturing_supply_chain",
+  Healthcare: "healthcare_life_sciences",
+  Climate: "manufacturing_supply_chain",
+  Consumer: "retail_consumer",
+  Logistics: "trade_logistics",
+  Robotics: "manufacturing_supply_chain",
+  Media: "media_creative",
 };
 
 function jst(day: string, time = "09:00"): string {
@@ -222,6 +283,10 @@ export function createWorldWriter(world: string, clock: string) {
     const region = typeof data.region === "string" ? data.region : null;
     const tags = [...((data.tags as string[] | undefined) ?? [])];
     if (industry) tags.push(`行业:${industry}`);
+    // PROBE-1 (PRB.yaml prb-sparse-owner): a contact may say how it came in (`source: business_card_ocr`) and its stage
+    // (`stage: captured`, as the business-card and event acquisitions leave it); without them it is a manual, active one.
+    const sourceType = (typeof data.source === "string" ? data.source : "manual") as ContactDTO["source"]["type"];
+    const stage = (typeof data.stage === "string" ? data.stage : "active") as ContactDTO["stage"];
     const contact: ContactDTO = {
       createdAt: updatedAt,
       customTags: tags,
@@ -237,8 +302,8 @@ export function createWorldWriter(world: string, clock: string) {
       ...(data.phone ? { primaryPhone: String(data.phone) } : {}),
       ...(industry && INDUSTRIES[industry] ? { primaryIndustryId: INDUSTRIES[industry] } : {}),
       ...(data.notes ? { notes: String(data.notes) } : {}),
-      source: { id: `agent-eval:${world}`, label: "Agent eval fixture", type: "manual" },
-      stage: "active",
+      source: { id: `agent-eval:${world}`, label: sourceType === "business_card_ocr" ? "Business card scan" : "Agent eval fixture", type: sourceType },
+      stage,
       updatedAt,
     };
     const connection: ConnectionDTO = {
@@ -249,12 +314,12 @@ export function createWorldWriter(world: string, clock: string) {
       id: productId("connection", world, record.id),
       lifecycleInitialization: "ready",
       source: contact.source,
-      stage: "active",
+      stage: stage as ConnectionDTO["stage"],
       summary: "",
       updatedAt,
       valueTypes: ["community_context"],
     };
-    await contactWriter.saveEvidence({ confidence: 1, createdBy: actorId, id: evidenceId, occurredAt: updatedAt, sourceId: `agent-eval:${world}`, sourceType: "manual", summary: "Agent eval fixture contact." }, actorId);
+    await contactWriter.saveEvidence({ confidence: 1, createdBy: actorId, id: evidenceId, occurredAt: updatedAt, sourceId: `agent-eval:${world}`, sourceType, summary: "Agent eval fixture contact." }, actorId);
     await contactWriter.initializeAcquiredRelationship!({ connection, contact }, actorId);
     report.ids[record.id] = id;
     count(report, record.account, "contacts");
@@ -402,7 +467,7 @@ export function createWorldWriter(world: string, clock: string) {
     const actorId = actorOf(record.account);
     const data = record.data;
     privateNow = new Date(Math.min(Date.parse(String(data.startsAt)) - 86_400_000, Date.parse(clock) - 86_400_000)).toISOString();
-    const event = await privateEvents.create(actorId, { idempotencyKey: `agent-eval:${world}:${record.id}`, startsAt: iso(data.startsAt)!, title: String(data.title), ...(data.endsAt ? { endsAt: iso(data.endsAt) } : {}), ...(data.venue ? { venue: String(data.venue) } : {}) });
+    const event = await privateEvents.create(actorId, { idempotencyKey: `agent-eval:${world}:${record.id}`, startsAt: iso(data.startsAt)!, title: String(data.title), ...(data.endsAt ? { endsAt: iso(data.endsAt) } : {}), ...(data.venue ? { venue: String(data.venue) } : {}), ...(data.notes ?? data.note ? { notes: String(data.notes ?? data.note) } : {}) });
     report.ids[record.id] = event.id;
     count(report, record.account, "private_events");
   }
@@ -440,7 +505,7 @@ export function createWorldWriter(world: string, clock: string) {
     const data = record.data;
     const topics = ((data.topics as string[] | undefined) ?? []).join("、");
     const fee = String(data.fee ?? "");
-    const amount = Number(fee.match(/(\d[\d,]*)\s*日元/u)?.[1]?.replace(/,/gu, "") ?? Number.NaN);
+    const amount = Number(fee.match(/(\d[\d,]*)\s*(?:日元|円)/u)?.[1]?.replace(/,/gu, "") ?? Number.NaN);
     const startsAt = iso(data.startsAt);
     const description = [topics ? `主题：${topics}` : "", fee ? `费用：${fee}` : "", data.note && !startsAt ? String(data.note) : ""].filter(Boolean).join("\n");
     const created = await hostLifecycle.create(organizerActor, {
@@ -654,6 +719,230 @@ export function createWorldWriter(world: string, clock: string) {
     await store.put(actorId, { lastMentioned, openItems: [], sessionId, shownList: shownList.length ? { items: shownList, shownAt: updatedAt } : null, updatedAt });
   }
 
+  /** Tool-use engine r0 (PRB fixture gap): the account's own profile card, through the product's profile service. */
+  async function writeProfile(record: FixtureRecord): Promise<void> {
+    const actorId = actorOf(record.account);
+    const { createProfileService } = await import("../../../features/profile/service-factory");
+    const data = record.data;
+    const result = await createProfileService("live").updateProfile({
+      ...(data.name ? { displayName: String(data.name) } : {}),
+      ...(data.org ? { organization: String(data.org) } : {}),
+      ...(data.role ? { role: String(data.role) } : {}),
+      ...(data.headline ? { headline: String(data.headline) } : {}),
+    }, { actorId });
+    if (!result.success) throw new Error(`profile not saved: ${JSON.stringify(result).slice(0, 200)}`);
+    report.ids[record.id] = actorId;
+    count(report, record.account, "profiles");
+  }
+
+  /** Tool-use engine r0 (PRB fixture gap): notification switches, through the reminder-plan repository the settings page uses. */
+  async function writeNotificationSetting(record: FixtureRecord): Promise<void> {
+    const actorId = actorOf(record.account);
+    const { createReminderPlanRepository } = await import("../../../features/notifications/reminder-plan-repository");
+    const configured = createConfiguredPostgresLiveRecordStore<Record<string, unknown>>();
+    if (!configured) throw new Error("no live record store");
+    const data = record.data;
+    await createReminderPlanRepository({ store: configured.store, workspaceId: configured.workspaceId }).savePreferences({
+      accountId: actorId,
+      inAppEnabled: data.inApp !== false,
+      iosPushEnabled: data.push !== false,
+      lockScreenContent: data.lockScreen === "full" ? "full" : "private",
+      ownerUserId: actorId,
+      quietHours: { enabled: data.quietHours === true, end: "08:00", start: "22:00", timeZone: "Asia/Tokyo" },
+      updatedAt: new Date(Date.parse(clock) - 86_400_000).toISOString(),
+    } as never);
+    report.ids[record.id] = actorId;
+    count(report, record.account, "notification_settings");
+  }
+
+  /** Tool-use engine r0 (PRB fixture gap): relationship tiers, computed by the product's strength read model from the seeded records. */
+  async function writeRelationshipTiers(record: FixtureRecord): Promise<void> {
+    const actorId = actorOf(record.account);
+    const { ensureRelationshipStrengths } = await import("../../../features/relationship-strength/read-model");
+    const result = await ensureRelationshipStrengths(actorId, new Date(clock));
+    if (result.status === "unconfigured") throw new Error("relationship strengths are not configured");
+    report.ids[record.id] = actorId;
+    count(report, record.account, "relationship_tiers");
+  }
+
+  /**
+   * eval/worlds-p1: an inbox item, through the inbox record service's own upsert (the producer path). Its source is a
+   * seeded record (task, contact, note or schedule item) at the revision the inbox's access check reads, so it shows.
+   */
+  async function writeInboxItem(record: FixtureRecord): Promise<void> {
+    const actorId = actorOf(record.account);
+    const data = record.data;
+    const source = data.source as { kind: "task" | "contact" | "note" | "schedule"; id: string };
+    const sourceId = idOf(source.id);
+    if (!sourceId) throw new Error(`${record.id}: source ${source.id} was not seeded`);
+    const collection = { contact: "contacts", note: "notes", schedule: "personal_schedule_items", task: "tasks" }[source.kind];
+    const stored = await store.getRecord({ collectionName: collection, recordId: sourceId, workspaceId } as never) as { payload: Record<string, any>; updatedAt: string } | null;
+    if (!stored) throw new Error(`${record.id}: ${collection}/${sourceId} cannot be read`);
+    const entity = (stored.payload.note ?? stored.payload.task ?? stored.payload.entity ?? stored.payload) as Record<string, unknown>;
+    const revision = String(entity.version ?? entity.updatedAt ?? stored.updatedAt);
+    const occurredAt = iso(data.occurredAt)!;
+    const target = source.kind === "task" ? { href: `/tasks/${encodeURIComponent(sourceId)}`, kind: "task" as const }
+      : source.kind === "schedule" ? { href: `/schedule/personal/${encodeURIComponent(sourceId)}`, kind: "schedule" as const }
+      : source.kind === "contact" ? { href: `/contacts/${encodeURIComponent(sourceId)}`, kind: "source" as const }
+      : { href: null, kind: "source" as const };
+    const { createInboxRuntime } = await import("../../../features/notifications/inbox-record-service-factory");
+    const inbox = createInboxRuntime({ client: runtime.client, now: () => occurredAt, workspaceId });
+    const kind = String(data.kind) as "reminder" | "suggestion" | "update";
+    const saved = await inbox.service.upsert({
+      actions: kind === "reminder" ? ["read", "dismiss", "handle", "snooze"] : ["read", "dismiss", "handle"],
+      actorId,
+      kind,
+      occurredAt,
+      origin: kind === "reminder" ? "user" : "business",
+      reason: String(data.reason),
+      semanticKey: `agent-eval:${world}:${record.id}`,
+      sources: [{ occurredAt, readAt: occurredAt, sourceId, sourceKind: source.kind, sourceRevision: revision }],
+      target: { ...target, id: sourceId, status: "available" },
+      title: String(data.title),
+      ...(data.dueAt ? { dueAt: iso(data.dueAt) } : {}),
+      ...(kind === "reminder" ? { scheduledFor: occurredAt } : {}),
+      ...(data.read ? { readAt: occurredAt } : {}),
+    } as never);
+    report.ids[record.id] = (saved as { id: string }).id;
+    count(report, record.account, "inbox");
+  }
+
+  /** eval/worlds-p1: a confirmed plan (我的计划), through the plan service's createPlanFromDraft; talked-to people are awarded. */
+  async function writePlan(record: FixtureRecord): Promise<void> {
+    const actorId = actorOf(record.account);
+    const data = record.data as Record<string, any>;
+    const { resolvePlanV2Service } = await import("../../../features/plans/v2/service-factory");
+    const createdAt = Date.parse(String(data.createdAt ?? clock));
+    const resolved = resolvePlanV2Service({ actorId, mode: "live", now: () => new Date(createdAt) });
+    if (!resolved.success) throw new Error(`plans are not configured: ${JSON.stringify(resolved).slice(0, 200)}`);
+    const service = resolved.service;
+    const types = (data.personTypes as Record<string, any>[]).map((type) => ({
+      allocation: Number(type.allocation),
+      countRule: String(type.countRule ?? data.countRule),
+      emoji: String(type.emoji ?? "•"),
+      introRoutes: [],
+      key: String(type.key),
+      questions: (type.questions ?? data.questions) as string[],
+      recognizeHints: [],
+      roleSituation: String(type.role),
+      shortLabel: String(type.label),
+      shortLabelId: String(type.key),
+      slot: String(type.key),
+      targetCount: Number(type.target),
+      why: String(type.why ?? data.why),
+    }));
+    const { plan } = await service.createPlanFromDraft({
+      content: {
+        allocationReasons: [String(data.allocationReason ?? "-")],
+        basis: [],
+        citations: [],
+        conclusion: String(data.conclusion),
+        diagnosis: String(data.diagnosis),
+        event: { allocation: Number(data.event.allocation), targetCount: Number(data.event.target) },
+        personTypes: types,
+        steps: (data.steps as Record<string, any>[]).map((step) => ({ doneCriteria: String(step.done), key: String(step.key), personTypeKeys: step.types as string[], title: String(step.title), why: null })),
+      } as never,
+      creationKey: `agent-eval:${world}:${record.id}`,
+      goalId: `agent-eval-goal:${world}:${record.id}`,
+      goalKind: data.goalKind,
+      goalText: String(data.goalText),
+      manualEditAvailable: true,
+      premise: [{ guessed: false, key: "purpose", label: String(data.purposeLabel ?? "purpose"), source: "background", value: String(data.purpose) }],
+      purposeLevel: 3,
+      purposeText: String(data.purpose),
+    });
+    const itemOf = (key: string) => plan.content.personTypes.find((type) => type.key === key)!.itemId;
+    for (const [index, talk] of ((data.talked ?? []) as { type: string; contact: string }[]).entries()) {
+      const contactId = idOf(talk.contact);
+      if (!contactId) throw new Error(`${record.id}: ${talk.contact} was not seeded`);
+      await service.award({ itemId: itemOf(talk.type), planId: plan.planId, request: { basis: "talked", contactId, idempotencyKey: `agent-eval:${world}:${record.id}:talk:${index}` } as never });
+    }
+    for (const key of (data.skipped ?? []) as string[]) await service.skip({ idempotencyKey: `agent-eval:${world}:${record.id}:skip:${key}`, itemId: itemOf(key), planId: plan.planId });
+    report.ids[record.id] = plan.planId;
+    count(report, record.account, "plans");
+  }
+
+  /**
+   * eval/worlds-p1: a business-card scan batch waiting for review (bc_ingest_batches / bc_ingest_items), written the way
+   * scripts/seed-verify-accounts.ts writes one: extracted cards, each with a small generated card image in the eval's
+   * own batch-upload directory (an extracted item must have its derivative image).
+   */
+  async function writeCardScan(record: FixtureRecord): Promise<void> {
+    const actorId = actorOf(record.account);
+    const data = record.data as Record<string, any>;
+    const cards = data.cards as Record<string, any>[];
+    const createdAt = iso(data.createdAt)!;
+    const batchId = `bcb2:${productId("scan", world, record.id).split(":")[1]}`;
+    const { default: sharp } = await import("sharp");
+    const fs = await import("node:fs");
+    const nodePath = await import("node:path");
+    const { resolveIngestDerivativeRootDir } = await import("../../../features/acquisition/business-card-ingest-v2/derivative-store");
+    const root = nodePath.resolve(process.cwd(), resolveIngestDerivativeRootDir());
+    fs.mkdirSync(root, { recursive: true });
+    const escape = (value: unknown) => String(value ?? "").replace(/[<>&"']/gu, (char) => `&#${char.charCodeAt(0)};`);
+    const images = await Promise.all(cards.map((card) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520"><rect width="900" height="520" fill="#f7f4ee"/><text x="60" y="200" font-size="56" font-family="sans-serif">${escape(card.name)}</text><text x="60" y="280" font-size="32" font-family="sans-serif">${escape(card.title)}</text><text x="60" y="340" font-size="32" font-family="sans-serif">${escape(card.org)}</text><text x="60" y="470" font-size="22" font-family="sans-serif" fill="#999">SYNTHETIC CARD · AGENT EVAL</text></svg>`)).jpeg({ quality: 80 }).toBuffer()));
+    const digests = images.map((bytes) => `sha256:${createHash("sha256").update(bytes).digest("hex")}`);
+    const keys = cards.map((_, index) => {
+      const hex = createHash("sha256").update(`agent-eval-card\u0000${world}\u0000${record.id}\u0000${index}`).digest("hex");
+      return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}.jpg`;
+    });
+    images.forEach((bytes, index) => fs.writeFileSync(nodePath.join(root, keys[index]), bytes));
+    await runtime.client.transaction(async (tx) => {
+      await tx.query(
+        `insert into bc_ingest_batches (workspace_id, id, actor_id, status, expected_items, version, review_generation, idempotency_key, manifest_fingerprint, ingest_version, created_at, updated_at, finalized_at, expires_at)
+         values ($1, $2, $3, $4, $5, 1, 0, $6, $7, 'v2', $8, $8, $8, $9)`,
+        [workspaceId, batchId, actorId, String(data.status ?? "ready_for_review"), cards.length, `agent-eval:${world}:${record.id}`, createHash("sha256").update(digests.join("|")).digest("hex"), createdAt, new Date(Date.parse(clock) + 7 * 86_400_000).toISOString()],
+      );
+      for (const [index, card] of cards.entries()) {
+        const extraction = {
+          addresses: card.address ? [{ label: null, value: String(card.address) }] : [],
+          certifications: [],
+          contactPoints: card.phone ? [{ label: "Tel", type: "phone", value: String(card.phone) }] : [],
+          departments: card.department ? [String(card.department)] : [],
+          detectedLanguages: card.languages ?? ["en"],
+          emails: card.email ? [{ label: null, value: String(card.email) }] : [],
+          fullName: String(card.romanized ?? card.name),
+          nativeFullName: String(card.name),
+          organization: String(card.org),
+          primaryIndustryId: card.industry ? INDUSTRIES[String(card.industry)] ?? null : null,
+          romanizedFullName: card.romanized ? String(card.romanized) : null,
+          secondaryIndustryId: null,
+          title: card.title ? String(card.title) : null,
+          website: null,
+        };
+        await tx.query(
+          `insert into bc_ingest_items (workspace_id, id, batch_id, seq, status, version, source_file_name, raw_size, raw_mime_type, client_digest, image_digest, derivative_object_key, derivative_size, extraction, extraction_schema_version, review_issues, attempt_count, created_at, updated_at, card_id, card_side, card_identity_explicit)
+           values ($1, $2, $3, $4, 'extracted', 1, $5, $10, 'image/jpeg', $6, $6, $11, $10, $7::jsonb, 2, '[]'::jsonb, 1, $8, $8, $9, 'front', true)`,
+          [workspaceId, `bci2:${batchId.slice(5)}-${index + 1}`, batchId, index + 1, `card-${index + 1}.jpg`, digests[index], JSON.stringify(extraction), createdAt, `card:${batchId.slice(5)}-${index + 1}`, images[index].length, keys[index]],
+        );
+      }
+    });
+    report.ids[record.id] = batchId;
+    count(report, record.account, "card_scans");
+  }
+
+  /**
+   * eval/worlds-p1: the account's plan tier and this month's usage. The tier is the operator-set field on the account
+   * (auth_users.payload.tier; the product has no user-facing writer); scans are charged through the quota's own charge.
+   */
+  async function writeQuota(record: FixtureRecord): Promise<void> {
+    const actorId = actorOf(record.account);
+    const data = record.data as Record<string, any>;
+    const tier = data.tier === "pro" ? "pro" : "free";
+    await runtime.client.query(
+      "update orbit_records set payload = jsonb_set(payload, '{tier}', to_jsonb($3::text)) where workspace_id = $1 and collection_name = 'auth_users' and user_id = $2",
+      [workspaceId, actorId, tier],
+    );
+    const scans = Number(data.card_scans_this_month ?? 0);
+    if (scans > 0) {
+      const { chargeTierUsage } = await import("../../../features/ai-quota/tier-usage");
+      const charge = await chargeTierUsage(runtime.client, { actorId, chargeKey: `agent-eval:${world}:${record.id}`, chunks: Array.from({ length: scans }, () => 1), feature: "card_scan", now: new Date(Date.parse(clock) - 86_400_000), tier, workspaceId });
+      if (charge.units !== scans) gap(report, record.id, "card_scans_this_month", `charged ${charge.units} of ${scans}`);
+    }
+    report.ids[record.id] = actorId;
+    count(report, record.account, "quota");
+  }
+
   async function writeAll(records: readonly FixtureRecord[], labels: Record<string, string>, onProgress?: (message: string) => void): Promise<SeedReport> {
     for (const [label, name] of Object.entries(labels)) await ensureAccount(accountIdentity(label, name));
     const byKind = (kind: FixtureRecord["kind"]) => records.filter((record) => record.kind === kind);
@@ -693,6 +982,15 @@ export function createWorldWriter(world: string, clock: string) {
     await step("memory", 1, writeMemory);
     await step("rule", 1, writeRule);
     await step("conversation", 4, writeConversation);
+    await step("profile", 1, writeProfile);
+    await step("notification_setting", 1, writeNotificationSetting);
+    // eval/worlds-p1: account-level collections, after the records they point at.
+    await step("quota", 1, writeQuota);
+    await step("card_scan", 1, writeCardScan);
+    await step("plan", 1, writePlan);
+    await step("inbox_item", 1, writeInboxItem);
+    // after every record the tiers are computed from
+    await step("relationship_tier", 1, writeRelationshipTiers);
     for (const kind of ["connection", "card"] as const) {
       // AG17: an external connection is not seeded; the runner makes it through the product's authorization flow when a case uses it.
       for (const record of byKind(kind)) gap(report, record.id, kind, kind === "connection" ? "made by the runner through the product's authorization flow when a case uses it (AG17), not by the seed" : `${kind} cannot be written by the current product; arrives in a later sprint`);
@@ -737,7 +1035,7 @@ export function createWorldWriter(world: string, clock: string) {
     await Promise.allSettled([configured.client.close(), runtime.client.close(), events.client.close()]);
   }
 
-  return { actorOf, close, ensureAccount, report, setMemorySettings, updatePlatformEvent, updateRule, updateTodo, writePushDevice, writeAll, writeAttendance, writeContact, writeConversation, writeMemo, writeMemory, writePrivateEvent, writeRule, writeSchedule, writeTodo };
+  return { actorOf, close, ensureAccount, report, setMemorySettings, writeCardScan, writeInboxItem, writeNotificationSetting, writePlan, writeQuota, writeProfile, writeRelationshipTiers, updatePlatformEvent, updateRule, updateTodo, writePushDevice, writeAll, writeAttendance, writeContact, writeConversation, writeMemo, writeMemory, writePrivateEvent, writeRule, writeSchedule, writeTodo };
 }
 
 export type WorldWriter = ReturnType<typeof createWorldWriter>;

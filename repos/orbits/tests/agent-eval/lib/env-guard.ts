@@ -67,7 +67,24 @@ export class EvalEnvironmentError extends Error {}
 
 export function readEvalEnvFile(file = EVAL_ENV_FILE): Record<string, string> {
   if (!fs.existsSync(file)) throw new EvalEnvironmentError(`Missing ${path.relative(ORBITS_ROOT, file)}; create the eval-only environment file first.`);
-  return parseEnv(fs.readFileSync(file, "utf8")) as Record<string, string>;
+  return resolveKeyFiles(parseEnv(fs.readFileSync(file, "utf8")) as Record<string, string>);
+}
+
+/**
+ * RSI r03 (Haiku sandboxes): a provider key may be given as `<NAME>_API_KEY_FILE=<path>` instead of its value, so the
+ * key text is in no file inside an optimiser's sandbox (the file lives in the coordinator's secrets folder, which the
+ * audit forbids). The value is read into the eval server's environment only; an inline value wins.
+ */
+export function resolveKeyFiles(fileEnv: Record<string, string>): Record<string, string> {
+  const out = { ...fileEnv };
+  for (const [key, value] of Object.entries(fileEnv)) {
+    const match = /^([A-Z0-9_]+_API_KEY)_FILE$/u.exec(key);
+    if (!match || out[match[1]]?.trim() || !value?.trim()) continue;
+    if (!fs.existsSync(value.trim())) throw new EvalEnvironmentError(`${key} points at a missing file; refusing to start without ${match[1]}.`);
+    out[match[1]] = fs.readFileSync(value.trim(), "utf8").trim();
+    delete out[key];
+  }
+  return out;
 }
 
 export interface EvalEnvironment {

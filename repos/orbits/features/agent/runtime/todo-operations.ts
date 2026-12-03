@@ -42,8 +42,15 @@ export interface TodoCreateShown {
 }
 
 export type TodoOperationIntent =
-  | { capability: typeof TODO_CREATE; set: Partial<Record<TodoField, string | null>> & TodoFromMemo; shown?: TodoCreateShown }
-  | { capability: typeof TODO_UPDATE; targetId: string; set: Partial<Record<TodoField, string | null>> };
+  | { capability: typeof TODO_CREATE; set: Partial<Record<TodoField, string | null>> & TodoFromMemo; shown?: TodoCreateShown; timeZone?: string }
+  | {
+    capability: typeof TODO_UPDATE; targetId: string; set: Partial<Record<TodoField, string | null>>; timeZone?: string;
+    /**
+     * agent-v1 tools (v2 core): the version the proposer read. Present: the card keeps the version and status it was
+     * frozen from, and a click after the to-do changed elsewhere (completed, reopened) is refused with the change shown.
+     */
+    expectedVersion?: string;
+  };
 
 export type CardLocale = "zh" | "ja" | "en";
 
@@ -242,8 +249,11 @@ export async function prepareTodoOperation(input: {
   index: number;
   reader: TodoReader;
   locale: CardLocale;
+  /** v2 core: the user's zone for the card's times (absent: the deployment's). */
+  timeZone?: string;
 }): Promise<AgentActionOperationPayload | null> {
   const { intent } = input;
+  const zone = input.timeZone;
   const operationId = `${input.actionId}:op${input.index + 1}`;
   const base = {
     compensation: { supported: false },
@@ -270,9 +280,9 @@ export async function prepareTodoOperation(input: {
       payload: { ...after },
       preconditions: { targetExists: false },
       preview: "",
-      ...(intent.shown ? { shown: { ...intent.shown } } : {}),
+      ...(intent.shown || zone ? { shown: { ...(intent.shown ?? {}), ...(zone ? { timeZone: zone } : {}) } } : {}),
     };
-    return { ...op, display: todoOperationDisplay(op, input.locale), preview: todoOperationText(op, input.locale) };
+    return { ...op, display: todoOperationDisplay(op, input.locale, zone), preview: todoOperationText(op, input.locale, zone) };
   }
   const current = await input.reader.read(intent.targetId);
   if (!current) return null;
@@ -286,19 +296,22 @@ export async function prepareTodoOperation(input: {
     capability: TODO_UPDATE,
     executorKey: TODO_UPDATE,
     operationType: "update_todo",
-    payload: { patch: after, taskId: intent.targetId },
+    payload: { patch: after, taskId: intent.targetId, ...(intent.expectedVersion ? { expectedVersion: current.updatedAt } : {}) },
     preconditions: { targetExists: true, versionToken: current.updatedAt },
     preview: "",
-    shown: { title: current.title },
+    shown: { title: current.title, ...(intent.expectedVersion ? { status: current.status } : {}), ...(zone ? { timeZone: zone } : {}) },
     targetRef: { collection: "tasks", id: intent.targetId },
   };
-  return { ...op, display: todoOperationDisplay(op, input.locale), preview: todoOperationText(op, input.locale) };
+  return { ...op, display: todoOperationDisplay(op, input.locale, zone), preview: todoOperationText(op, input.locale, zone) };
 }
 
 /** The intent an operation was frozen from (regeneration keeps it, 设计稿 §5.2). */
 export function todoIntentOf(op: AgentActionOperationPayload): TodoOperationIntent | null {
-  if (op.capability === TODO_CREATE) return { capability: TODO_CREATE, set: { ...(op.after as Record<string, string>) }, ...(op.shown ? { shown: { ...(op.shown as TodoCreateShown) } } : {}) };
-  if (op.capability === TODO_UPDATE && op.targetRef) return { capability: TODO_UPDATE, set: { ...(op.after as Record<string, string | null>) }, targetId: op.targetRef.id };
+  const { timeZone, ...shown } = (op.shown ?? {}) as TodoCreateShown & { timeZone?: string; status?: string; title?: string };
+  const zone = typeof timeZone === "string" && timeZone ? { timeZone } : {};
+  if (op.capability === TODO_CREATE) return { capability: TODO_CREATE, set: { ...(op.after as Record<string, string>) }, ...(op.shown && Object.keys(shown).length ? { shown: { ...shown } } : {}), ...zone };
+  // a regenerated revision is frozen from the data at that time (the version guard of the first freeze is not carried)
+  if (op.capability === TODO_UPDATE && op.targetRef) return { capability: TODO_UPDATE, set: { ...(op.after as Record<string, string | null>) }, targetId: op.targetRef.id, ...zone };
   return null;
 }
 
@@ -319,6 +332,10 @@ export async function checkTodoTarget(op: AgentActionOperationPayload, reader: T
   const rows: TodoTargetCheck["rows"] = [];
   const shownTitle = (op.shown as Record<string, unknown> | undefined)?.title;
   if (shownTitle !== undefined && shownTitle !== current.title) rows.push({ field: "title", now: current.title, shownBefore: shownTitle });
+  // v2 core: a card frozen with its version (agent-v1 tools) also stops when the to-do was completed / reopened elsewhere since.
+  const expected = (op.payload as { expectedVersion?: unknown } | undefined)?.expectedVersion;
+  const shownStatus = (op.shown as Record<string, unknown> | undefined)?.status;
+  if (typeof expected === "string" && expected !== current.updatedAt && typeof shownStatus === "string" && shownStatus !== current.status) rows.push({ field: "status", now: current.status, shownBefore: shownStatus });
   for (const [field, value] of Object.entries(op.before ?? {})) {
     const now = (current as unknown as Record<string, unknown>)[field] ?? null;
     // AG13: the link lists compare by value.

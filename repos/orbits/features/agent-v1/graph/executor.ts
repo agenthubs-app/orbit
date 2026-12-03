@@ -37,6 +37,14 @@ import type { RuleSnapshot } from "../domains/rule/ops";
 import { reviseCardByWords, type CardRevisionDeps, type FoundRecord } from "../entry/card-revision";
 import { entryTimeZone } from "../entry/time-zone";
 import { isProposalsPausedError } from "../rollout/rollback";
+import { agentEngine } from "../tools/mode";
+import { runToolsTurn, type ToolsTurnResult } from "../tools/loop";
+import { configuredAccountAccess } from "../tools/account";
+import type { ToolCardRecord } from "../tools/writes";
+import { carriedIntentOf } from "../tools/cards";
+import type { AgentActionOperationPayload } from "../../agent/runtime/contract";
+import type { AgentActionPreviewContract, AgentClarificationContract } from "../../../shared/contract/agent-v1";
+import type { AgentEntryExecuteResult } from "../entry/service";
 
 /**
  * AG06: the graph's card is the request's card in the ledger (conversationCardId), frozen through
@@ -49,6 +57,18 @@ export function ledgerCardAccess(runtime: AgentRuntimeService, now: () => string
       const frozen = await runtime.freezeCard({ actionId: conversationCardId(input.requestId), intents: input.intents, locale: cardLocale(input.locale), origin: { conversationId: input.sessionId, kind: "conversation", requestId: input.requestId } });
       if (!frozen.action) return null;
       return agentCardPreview(frozen.action, await runtime.getRun(frozen.action.runId), now());
+    },
+    async supersede(input) {
+      if (!runtime.expireCard) return false;
+      const result = await runtime.expireCard({ actionId: conversationCardId(input.requestId), by: { actionId: conversationCardId(input.byRequestId), firedAt: now() }, reason: "superseded" });
+      return result?.outcome === "expired";
+    },
+    async revise(input) {
+      if (!runtime.reviseCard) return null;
+      const result = await runtime.reviseCard({ actionId: conversationCardId(input.requestId), intents: input.intents });
+      if (result?.outcome !== "revised") return null;
+      const action = await runtime.getAction(conversationCardId(input.requestId));
+      return action ? agentCardPreview(action, await runtime.getRun(action.runId), now()) : null;
     },
   };
 }
@@ -232,6 +252,21 @@ export function createGraphExecutor(mode: FeatureMode, overrides: GraphExecutorO
       // AG15: the account's own scheduled tasks, read through the automation service (the next period comes from the due index).
       rules: overrides.rules ?? { list: async (actorId) => (await createAgentAutomationService({ actorId, mode }).list()).map(ruleSnapshotOf).filter((rule): rule is RuleSnapshot => rule !== null) },
     };
+    const engine = agentEngine();
+    if (engine === "tools") {
+      // ORBIT_AGENT_ENGINE=tools: account-level reads and this session's earlier cards (the ledger's state of each).
+      deps.account = overrides.account ?? configuredAccountAccess(mode);
+      deps.cardHistory = overrides.cardHistory ?? cardHistoryOf(runtime, now);
+    }
+    if (execution.resume && engine === "tools") {
+      // A click on an option the tool-use engine offered: a new pass of the loop with the pick (no checkpoint thread).
+      const set = execution.document?.clarifications?.find((item) => item.clarificationId === execution.resume!.clarificationId);
+      const option = set?.options.find((item) => item.optionId === execution.resume!.optionId);
+      const picked = option ? { label: option.label, ...(option.ref ? { ref: `${option.ref.type}:${option.ref.id}` } : {}) } : null;
+      const resumed = await runToolsTurn(deps, graphInputOf(execution.actorId, execution.requestId, execution.sessionId, execution.input, false), { picked });
+      const clarifications = [...(execution.document?.clarifications ?? []).map((item) => (item === set ? { ...item, selectedOptionId: execution.resume!.optionId, state: "answered" as const } : item)), ...resumed.clarifications];
+      return toolsExecuteResult(resumed, resumed.text, resumed.sourceRefs, resumed.actionPreview, clarifications);
+    }
     if (execution.resume) {
       // AG04: a click resumes this request's paused thread; no message, no confirmation boundary, no model.
       const resumed = await resumeAgentGraph(deps, graphInputOf(execution.actorId, execution.requestId, execution.sessionId, execution.input, false), { clarificationId: execution.resume.clarificationId, kind: "select", optionId: execution.resume.optionId }, { names: namesIn(execution.document), previousClarifications: execution.document?.clarifications ?? null });
@@ -248,7 +283,8 @@ export function createGraphExecutor(mode: FeatureMode, overrides: GraphExecutorO
     if (importRevision) return importRevision;
     // AG20a R1 (§5.1, §5.2): words about the items of this conversation's waiting card (drop one, a new day or time, this
     // time or the series) give its next revision (code, no model); the earlier revision can no longer be confirmed.
-    const cardRevision = await reviseCardByWords({
+    // v2 core: not under the tool engine — its model reads such words and proposes a new card (the earlier one superseded).
+    const cardRevision = engine === "tools" ? null : await reviseCardByWords({
       actorId: execution.actorId,
       message: execution.input.message,
       now: deps.now,
@@ -268,6 +304,23 @@ export function createGraphExecutor(mode: FeatureMode, overrides: GraphExecutorO
       return result;
     }
     const cardPrepared = Boolean(await runtime.getAction(conversationCardId(execution.requestId)).catch(() => null));
+    if (engine === "tools") {
+      let turn: ToolsTurnResult | null = null;
+      const boundary = await runWithConfirmBoundary({ now: deps.now, runtime }, {
+        locale: execution.input.locale,
+        message: execution.input.message,
+        requestId: execution.requestId,
+        run: async () => {
+          turn = await runToolsTurn(deps, graphInputOf(execution.actorId, execution.requestId, execution.sessionId, execution.input, cardPrepared));
+          return { cardShown: Boolean(turn.actionPreview), reply: turn.text, sourceRefs: turn.sourceRefs };
+        },
+        sessionId: execution.sessionId,
+      });
+      const done = turn as ToolsTurnResult | null;
+      if (!done) return { actionPreview: boundary.actionPreview, sourceRefs: boundary.sourceRefs, text: boundary.text };
+      const result = toolsExecuteResult(done, boundary.text, boundary.sourceRefs, boundary.actionPreview ?? null, done.clarifications);
+      return { ...result, ...(result.blocks ? { blocks: withBoundaryTail(result.blocks, done.text, boundary.text, done.language) } : {}) };
+    }
     let graph: AgentGraphResult | null = null;
     const boundary = await runWithConfirmBoundary({ now: deps.now, runtime }, {
       locale: execution.input.locale,
@@ -301,5 +354,47 @@ export function createGraphExecutor(mode: FeatureMode, overrides: GraphExecutorO
       text: boundary.text,
       web: settled.web,
     };
+  };
+}
+
+/** ORBIT_AGENT_ENGINE=tools: this session's earlier cards as the ledger has them now (status, items, created records). */
+export function cardHistoryOf(runtime: AgentRuntimeService, now: () => string): NonNullable<AgentGraphDependencies["cardHistory"]> {
+  return async (requestIds) => {
+    const out: ToolCardRecord[] = [];
+    for (const requestId of requestIds.slice(-10)) {
+      const action = await runtime.getAction(conversationCardId(requestId)).catch(() => null);
+      if (!action) continue;
+      const run = await runtime.getRun(action.runId).catch(() => null);
+      const preview = agentCardPreview(action, run, now());
+      const receipts = new Map<string, { resultRef?: string }>((run?.receipts ?? []).map((receipt: { operationId: string; resultRef?: string }) => [receipt.operationId, receipt]));
+      // v3 cards: each item's intent, rebuilt from its frozen payload (a newer card of the conversation carries it over)
+      const ops = action.operations as readonly AgentActionOperationPayload[];
+      const frozen = new Map(ops.map((op) => [op.operationId, op] as const));
+      out.push({
+        intents: preview.operations.map((op) => (frozen.has(op.operationId) ? carriedIntentOf(frozen.get(op.operationId)!, ops) : null)),
+        operations: preview.operations.map((op) => ({ capability: op.capability, status: op.status, text: op.text, ...(op.target ? { target: op.target } : {}), ...(receipts.get(op.operationId)?.resultRef ? { resultRef: receipts.get(op.operationId)!.resultRef! } : {}) })),
+        requestId,
+        status: preview.status,
+        title: preview.title,
+      });
+    }
+    return out;
+  };
+}
+
+/** The tool-use turn as the entry's result (same document fields as the graph's; no web, memory chips or earlier write-backs). */
+function toolsExecuteResult(turn: ToolsTurnResult, text: string, sourceRefs: readonly string[], actionPreview: AgentActionPreviewContract | null, clarifications: readonly AgentClarificationContract[]): AgentEntryExecuteResult {
+  const operationId = actionPreview?.operations[0]?.operationId;
+  return {
+    ...(actionPreview ? { actionPreview } : {}),
+    ...(turn.basis ? { basis: turn.basis } : {}),
+    ...(turn.blocks.length ? { blocks: turn.blocks } : {}),
+    ...(turn.cardLine && text.includes(turn.cardLine) ? { cardLine: turn.cardLine } : {}),
+    ...(clarifications.length ? { clarifications } : {}),
+    partResults: turn.partResults.map((part) => (part.status === "awaiting_confirmation" && operationId ? { ...part, operationId } : part)),
+    sourceRefs: [...sourceRefs],
+    status: turn.status,
+    text,
+    web: turn.web,
   };
 }

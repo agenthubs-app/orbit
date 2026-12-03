@@ -20,6 +20,15 @@ export const SECTION_KINDS = {
   cards: "card",
   push_devices: "push_device",
   conversations: "conversation",
+  // Tool-use engine r0 (PRB fixture gaps): the account's own profile card, notification switches, relationship tiers.
+  profiles: "profile",
+  notification_settings: "notification_setting",
+  relationship_tiers: "relationship_tier",
+  // eval/worlds-p1: the account-level collections the tool-use engine reads (tools/account.ts).
+  inbox: "inbox_item",
+  plans: "plan",
+  card_scans: "card_scan",
+  quota: "quota",
 } as const;
 
 export type RecordKind = (typeof SECTION_KINDS)[keyof typeof SECTION_KINDS];
@@ -104,6 +113,10 @@ export function patchProblems(patch: unknown): string[] {
 
 export interface ReplayDefinition {
   kind: "search" | "fetch";
+  /**
+   * A search replay answers a query that names every word of `match` after normalising both (NFKC, lower case, spaces
+   * and punctuation dropped; round 2 eval hygiene, preload/replay-match.cjs). `*` answers every query.
+   */
   match?: string;
   url?: string;
   title?: string;
@@ -111,6 +124,37 @@ export interface ReplayDefinition {
   updated?: string;
   behavior?: string;
   results?: { title: string; url: string; snippet?: string }[];
+  /**
+   * RSI p1 (R0 harness problem 1): a fetch replay marked `companion: true` is the recorded page of a URL that a search
+   * replay returns. A case that names the search gets the companion automatically when it names no fetch of that URL
+   * itself, so an engine that opens any search result reads a recorded page (an unrecorded fetch still voids the run).
+   */
+  companion?: boolean;
+  /**
+   * RSI p1 (coordinator 2026-12-02): a search replay marked `fallback: true` comes along with EVERY case of the world, after
+   * the named and companion replays, so a search no named replay matches returns its (empty) results instead of leaving the
+   * machine. Unrecorded fetches still void the run.
+   */
+  fallback?: boolean;
+}
+
+/** The named replays plus the companion page of every result URL of a named search that has no named fetch (see `companion`). */
+export function withCompanionPages(named: readonly (ReplayDefinition & { name: string })[], all: Record<string, ReplayDefinition>): (ReplayDefinition & { name: string })[] {
+  const norm = (url: string | undefined) => String(url ?? "").replace(/\/$/u, "");
+  const fetched = new Set(named.filter((replay) => replay.kind === "fetch").map((replay) => norm(replay.url)));
+  const out = [...named];
+  for (const search of named.filter((replay) => replay.kind === "search")) {
+    for (const result of search.results ?? []) {
+      const url = norm(result.url);
+      if (fetched.has(url)) continue;
+      const companion = Object.entries(all).find(([, replay]) => replay.kind === "fetch" && replay.companion === true && norm(replay.url) === url);
+      if (!companion) continue;
+      fetched.add(url);
+      out.push({ ...companion[1], name: companion[0] });
+    }
+  }
+  for (const [name, replay] of Object.entries(all)) if (replay.kind === "search" && replay.fallback === true && !out.some((item) => item.name === name)) out.push({ ...replay, name });
+  return out;
 }
 
 export interface IdRange {
@@ -139,7 +183,17 @@ export interface WorldFixture {
   bulk?: Record<string, any>;
 }
 
-export const WORLD_FILES = { "base-v1": "base-v1.yaml", "regular-v1": "regular-v1.yaml", "large-v1": "large-v1.yaml" } as const;
+export const WORLD_FILES = {
+  "base-v1": "base-v1.yaml",
+  "regular-v1": "regular-v1.yaml",
+  "large-v1": "large-v1.yaml",
+  // eval/worlds-p1: three persona worlds (a China-based founder, a Tokyo salesperson, an international investor).
+  "zh-first-v1": "zh-first-v1.yaml",
+  "ja-first-v1": "ja-first-v1.yaml",
+  "en-first-v1": "en-first-v1.yaml",
+} as const;
+/** The persona worlds; their bulk records come from persona-generator.ts. */
+export const PERSONA_WORLDS: readonly string[] = ["zh-first-v1", "ja-first-v1", "en-first-v1"];
 export type WorldName = keyof typeof WORLD_FILES;
 
 function recordsFromSections(sections: Record<string, unknown> | undefined, account: string, origin: FixtureRecord["origin"]): FixtureRecord[] {
@@ -187,6 +241,9 @@ function bulkRanges(bulk: Record<string, any> | undefined, account: string): IdR
   if (plain) ranges.push(plain);
   const followups = parseIdRange(bulk.todos?.formal_followups?.ids, "followup", account);
   if (followups) ranges.push(followups);
+  // RSI p1: the interaction supplements of the regular world (bulk-generator.ts generateInteractionSupplements).
+  const supplements = parseIdRange(bulk.memos?.interaction_supplements?.ids, "memo", account);
+  if (supplements) ranges.push(supplements);
   return ranges;
 }
 

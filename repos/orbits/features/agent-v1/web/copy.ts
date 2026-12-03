@@ -34,6 +34,14 @@ export const WEB_WORDS = {
     `要上网查的话，会发出这条检索词：「${query}」（其中的姓名取自你的联系人记录）。要发出吗？`,
     `ネットで調べる場合、この検索語を送ります：「${query}」（名前はあなたの連絡先の記録から取りました）。送ってよいですか。`,
     `To look this up on the web, this search would be sent: "${query}" (the name comes from your contact record). Send it?`),
+  /** v2 web (decision 3): a public name taken from the user's contact records, shown in the exact query before it may go. */
+  confirmRecordName: (language: WebLanguage, query: string, names: readonly string[]) => {
+    const list = names.map((name) => pick(language, `「${name}」`, `「${name}」`, `"${name}"`)).join(pick(language, "、", "、", ", "));
+    return pick(language,
+      `要上网查的话，会发出这条检索词：「${query}」。其中${list}取自你的联系人记录，不是你这次说的话。要发出吗？`,
+      `ネットで調べる場合、この検索語を送ります：「${query}」。このうち${list}はあなたの連絡先の記録から取ったもので、あなたが書いた言葉ではありません。送ってよいですか。`,
+      `To look this up on the web, this search would be sent: "${query}". ${list} comes from your contact records, not from what you wrote. Send it?`);
+  },
   sendLabel: (language: WebLanguage) => pick(language, "发出这条检索词", "この検索語を送る", "Send this search"),
   skipLabel: (language: WebLanguage) => pick(language, "不发", "送らない", "Don't send"),
   skipped: (language: WebLanguage, quote: string) => said(language, quote) + pick(language, "你选了不发，这次没有联网查。", "送らないことにしたので、今回はネットで調べていません。", "you chose not to send it, so I did not look it up."),

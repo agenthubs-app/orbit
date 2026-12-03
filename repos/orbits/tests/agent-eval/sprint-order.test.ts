@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 
-import { loadAreaFiles, selectCases, SPRINT_EXECUTION_ORDER, sprintOrder } from "./lib/cases";
+import { loadAreaFiles, RSI_SUBSET_SKIP, rsiSubsetActive, selectCases, SPRINT_EXECUTION_ORDER, sprintOrder } from "./lib/cases";
 import { SPRINTS_MD } from "./lib/paths";
 
 /**
@@ -24,7 +24,7 @@ test("the execution order holds every sprint of the registry once, each after th
   assert.throws(() => sprintOrder("AG99"));
 });
 
-test("the AG12 gate has no AG11 invariants; the AG11 gate has its own REF cases except those gated to AG14; AG14 has them", () => {
+test("the AG12 gate has no AG11 invariants; the AG11 gate has its own REF cases except those gated to AG14; AG14 has them", { skip: rsiSubsetActive() && RSI_SUBSET_SKIP }, () => {
   const files = loadAreaFiles();
   const ag12 = selectCases(files, { gate: "AG12" }).cases.map((item) => item.id);
   assert.ok(!ag12.some((id) => id.startsWith("AE-REF-")), ag12.filter((id) => id.startsWith("AE-REF-")).join(", "));

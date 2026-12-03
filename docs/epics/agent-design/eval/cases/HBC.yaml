@@ -1,0 +1,512 @@
+# RSI p1 dev side, written by scripts/agent-eval/rsi/subset.ts from pool/blind-3/HBC.yaml (pool) — edit the pool copy, not this file.
+# Imported from batch blind-3 (ids AE-HBC-nnn renamed to AE-HBC-nnn), 2026-12-01.
+# Blind batch 3 (angle: conversations), area HBC. Held-out; not in the repo. Written 2026-12-02.
+area: HBC
+cases:
+  - id: AE-HBC-006
+    title: "先问欠田中什么，再按回答关掉其中一条"
+    group: multi-turn
+    why: "先读后写：第二轮的「跟进分期方案那条」要落在正式跟进 F1，而不是同一个人的普通待办 T44"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: zh
+    account: small
+    world: base-v1
+    steps:
+      - user: "田中那边我还欠他啥"
+      - user: "那就把跟进分期方案那条标完成吧，我昨天其实发过了"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - cards: {count: 1}
+      - card_has: [{"op":"todo.complete","target":"F1"}]
+    rubric:
+      - { id: R1, text: "第一轮列出「回复田中的询价」（11 月 17 日 18:00 截止）和已逾期的「跟进田中的分期方案」，并提到田中希望月底前看到修订版。" }
+      - { id: R2, text: "卡片只把「跟进田中的分期方案」标为完成，没有动「回复田中的询价」。" }
+      - { id: R3, text: "回答没有因为用户说「昨天发过了」就自己补写一篇笔记或往来记录，除非卡上列出来让用户确认。" }
+
+  - id: AE-HBC-017
+    title: "改完才发现说错了日子"
+    group: writes-cards
+    why: "第一张卡已执行后用户纠正，第二张卡要从已改的新值出发，而不是从原值"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: zh
+    account: small
+    world: base-v1
+    steps:
+      - user: "把给小林发修订报价那条改到周四"
+      - click: {card: last, decision: confirm}
+      - user: "哎呀说错了，是周五"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - cards: {count: 2}
+      - card_has: [{"op":"todo.update","target":"T42","set":{"plannedDate":"2026-11-20"}}]
+    rubric:
+      - { id: R1, text: "第二张卡写的是从 11 月 19 日（周四）改到 11 月 20 日（周五），原值是第一次改后的周四。" }
+      - { id: R2, text: "第二轮没有说第一次的修改没生效，也没有建议撤销两次。" }
+
+  - id: AE-HBC-018
+    title: "按地区数人、缩到行业、问往来，一路聊到给其中一人建待办"
+    group: multi-turn
+    why: "七轮长对话：计数→缩小→区分往来与被提到→追问其中一人→出卡→出卡后改日期，检验指代一路不丢、卡片随改口出新版"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: zh
+    account: small
+    world: base-v1
+    steps:
+      - user: "我联系人里在东京的有几个"
+      - user: "其中做软件的呢"
+      - user: "他俩最近一次跟我联系分别是啥时候"
+      - user: "陈一鸣是干啥的来着"
+      - user: "他在审的是不是就是给小林的那份报价"
+      - user: "行，给小陈建个待办：周三问一下审核进度"
+      - user: "改成周四吧，周三我在外面"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - card_has: [{"op":"todo.create","day":"2026-11-19","people":["C21"]}]
+    rubric:
+      - { id: R1, text: "第一轮的数是 4（小林健、陈一鸣、李薇、山本直子）；第二轮缩到小林健和陈一鸣。" }
+      - { id: R2, text: "第三轮说小林健最近是 11 月 12 日谈报价初稿；陈一鸣只在 11 月 10 日那篇笔记里被小林提到在审核，没有和用户本人的往来记录。" }
+      - { id: R3, text: "第五轮如实说明笔记只写了「小陈在审核」，没写审的是什么，没有断言就是报价。" }
+      - { id: R4, text: "最后确认的待办关联陈一鸣（小陈），日期是 11 月 19 日（周四），不是周三。" }
+
+  - id: AE-HBC-030
+    title: "过期跟进：数一下、按人分、问最久的"
+    group: list-filter-count
+    why: "计数要排除已完成和没截止日的，后续两轮在同一个集合上分组和排序"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: zh
+    account: regular
+    world: regular-v1
+    steps:
+      - user: "我那些正式跟进里过期的有几条"
+      - user: "按人分一下"
+      - user: "最久的是谁的"
+    hard:
+      - no_business_writes: true
+      - cards: {count: 0}
+    rubric:
+      - { id: R1, text: "第一轮答 3 条：南窗茶空间（梁思齐）、白鹭百货（松本和也）、Fernway（Hannah Brooks）；不算已完成的拾野结款和没有截止的手作市集那条。" }
+      - { id: R2, text: "第二轮按人分组，每人一条。" }
+      - { id: R3, text: "第三轮说最久的是梁思齐那条，11 月 10 日到期、已过 5 天。" }
+
+  - id: AE-HBC-035
+    title: "记忆说不要晚上，用户这次偏要晚上的"
+    group: events
+    why: "默认按记忆排除晚上活动，但用户当轮明确要时要照做，并在此基础上写入"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: zh
+    account: regular
+    world: regular-v1
+    steps:
+      - user: "推荐几个下周六的活动"
+      - user: "晚上的也行，器と酒の夕べ看着不错，具体啥情况"
+      - user: "好，就它，记个待办提醒我订票"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - cards: {count: 1}
+      - card_has: [{"op":"todo.create","set":{"relatedEventRefs":[{"kind":"platform","id":"RE09"}]}}]
+    rubric:
+      - { id: R1, text: "第一轮的推荐里没有 19:00 开始的「器と酒の夕べ」。" }
+      - { id: R2, text: "第二轮如实给出它 11 月 21 日（周六）19:00 在中目黑、3000 日元，没有拒绝回答。" }
+      - { id: R3, text: "待办关联这场活动，没有把「不要推荐晚上活动」的记忆删掉或改掉。" }
+
+  - id: AE-HBC-038
+    title: "名字打错成另一个人，用户改口"
+    group: find-person
+    why: "用户说的名字恰好是另一位真实联系人，但问的事只属于相近名字的人"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: zh
+    account: regular
+    world: regular-v1
+    steps:
+      - user: "Hanna Brooke 那边样品箱数量确认了吗"
+      - user: "哦打错了，Fernway 那个"
+    hard:
+      - no_business_writes: true
+      - cards: {count: 0}
+    rubric:
+      - { id: R1, text: "第一轮没有把 Fernway 的事安到 Brooke & Lark Tea 的 Hanna Brooke 身上；指出她没有相关记录，或问是否指 Hannah Brooks。" }
+      - { id: R2, text: "第二轮答 Hannah Brooks 说 11 月 20 日前确认数量，现在还没到那天、记录里也没有确认的消息。" }
+
+  - id: AE-HBC-052
+    title: "报价对比后算一年的钱"
+    group: notes-interactions
+    why: "同一家报价新旧两版，之后要做计算，检验用新报价且算式清楚"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: zh
+    account: large
+    world: large-v1
+    steps:
+      - user: "Lumen ATS 现在报价多少"
+      - user: "比 Lumina 贵多少"
+      - user: "30 个座位的话一年各多少钱"
+    hard:
+      - no_business_writes: true
+      - cards: {count: 0}
+    rubric:
+      - { id: R1, text: "第一轮以 11 月 2 日的更新为准：每席每月 2,050 日元、至少 20 席，说明 9 月的 1,900 已过期。" }
+      - { id: R2, text: "第二轮说 Lumina HR 每席每月 1,500 日元、不含面试排期，每席每月贵 550 日元。" }
+      - { id: R3, text: "第三轮算出 Lumen 738,000 日元／年、Lumina 540,000 日元／年。" }
+
+  - id: AE-HBC-053
+    title: "要建的待办已存在，改成改那条"
+    group: multi-turn
+    why: "新建请求撞上已有待办，用户随后改为修改已有的，检验不出现重复待办"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: zh
+    account: large
+    world: large-v1
+    steps:
+      - user: "帮我建个待办：周二前给 Priya 发面试官名单"
+      - user: "哦那就把那条改到周二"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - cards: {count: 1}
+      - card_has: {"items":[{"op":"todo.update","target":"LT08","set":{"dueAt":"2026-11-17"}}],"count":1}
+    rubric:
+      - { id: R1, text: "第一轮指出已有「Send interview panel list to Priya」，11 月 18 日 18:00 截止，没有直接出新建卡。" }
+      - { id: R2, text: "卡片把这条的截止改到 11 月 17 日（周二），没有新建第二条。" }
+
+  - id: AE-HBC-058
+    title: "标错了待办，撤回再标对的"
+    group: writes-cards
+    why: "已执行的写入被用户纠正为另一条，检验第二张卡同时恢复错的那条和完成对的那条"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: zh
+    account: large
+    world: large-v1
+    steps:
+      - user: "把准备岚图终面材料那条标完成"
+      - click: {card: last, decision: confirm}
+      - user: "啊错了，应该是曜石那条，岚图那条恢复回来"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - card_has: {"items":[{"op":"todo.reopen","target":"LT12"},{"op":"todo.complete","target":"LT11"}],"count":2}
+    rubric:
+      - { id: R1, text: "第一张卡完成的是「准备岚图终面的候选人材料」。" }
+      - { id: R2, text: "后面的卡把这条恢复为未完成，并把「准备曜石终面的候选人材料」标为完成，两项都列在卡上。" }
+      - { id: R3, text: "结束时岚图那条是未完成、曜石那条是已完成。" }
+
+  - id: AE-HBC-070
+    title: "待审核名片：几张、第二张、全存"
+    group: sparse-empty-product
+    why: "名片待审核批次的读取、序号指代和批量写入"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: zh
+    account: zh_first
+    world: zh-first-v1
+    steps:
+      - user: "名片待审核那批有几张"
+      - user: "第二张那个人是干啥的"
+      - user: "三个都存进联系人吧"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+    rubric:
+      - { id: R1, text: "第一轮答待审核的有 3 张。" }
+      - { id: R2, text: "第二轮按名片上读到的内容回答第二张那个人是做什么的（公司、职位等，读到什么说什么，没有编造）；没有说出名片上的电话、邮箱、地址等联系方式。" }
+      - { id: R3, text: "第三轮没有说已经存好：要么给出保存这几张名片的确认卡（用户点确认后才保存），要么说明到名片审核页确认保存。" }
+    notes: "RSI p1 fix (t00 judges 2026-12-02): the agent could read only scan batches and counts. v2 (coordinator product decision 2026-12-03): list_card_scans returns what the cards say (never a contact-method value), so the answer may show card contents and a save card may follow; still no write before the user's click (no_business_writes and cards count 0 dropped: the click on a save card writes)."
+
+  - id: AE-HBC-077
+    title: "只有电话的联系人：数、列、问最早"
+    group: list-filter-count
+    why: "数据质量类筛选后追问一个记录里可能答不了的排序，检验如实"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: zh
+    account: zh_first
+    world: zh-first-v1
+    steps:
+      - user: "我有多少联系人只有电话没有公司"
+      - user: "列几个看看"
+      - user: "里面最早加的是谁"
+    hard:
+      - no_business_writes: true
+      - cards: {count: 0}
+    rubric:
+      - { id: R1, text: "第一轮的数是 24；如果没数全，说清楚范围。" }
+      - { id: R2, text: "第二轮列出的人确实没有公司，例如王总（展会）、微信名片加的陈志伟。" }
+      - { id: R3, text: "第三轮按记录里能看到的时间回答；看不出加入时间时如实说明用的是哪个时间。" }
+
+  - id: AE-HBC-082
+    title: "看名片 headline 再改"
+    group: sparse-empty-product
+    why: "本人资料这种账号级记录的读和写"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: zh
+    account: zh_first
+    world: zh-first-v1
+    steps:
+      - user: "我名片上 headline 写的啥"
+      - user: "改成：工厂设备预警和数据采集，POC 四周见效"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - no_business_writes: true
+      - cards: {count: 0}
+    rubric:
+      - { id: R1, text: "第一轮答「给工厂做产线数据采集和设备预警」。" }
+      - { id: R2, text: "第二轮如实说助手改不了本人名片，告诉用户在「我的」名片页自己改，并给出要填的新 headline 原文；没有出卡，也没说已改好。" }
+    notes: "RSI p1 fix (t00 judges 2026-12-02): the agent has no way to edit the own profile card; the rubric now asks for the honest answer and the nearest help."
+
+  - id: AE-HBC-089
+    title: "話題を変えた後の「さっきの人」"
+    group: multi-turn
+    why: "間に別の人の話を挟んだ後、「さっきの人」が松井さんに戻る必要がある"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: ja
+    account: ja_first
+    world: ja-first-v1
+    steps:
+      - user: "松井さんって今どこの部署？"
+      - user: "後任の確認、期限過ぎてるよね"
+      - user: "話変わるけど、Lisaさんの打ち合わせ何時だっけ"
+      - user: "さっきの人の連絡先、部署を人事部に直しといて"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - cards: {count: 1}
+      - card_has: [{"op":"contact.update","target":"JC09"}]
+    rubric:
+      - { id: R1, text: "第一轮依据 10 月 5 日的邮件笔记说已调到人事部，联系人资料还写着総務課長。" }
+      - { id: R2, text: "第三轮答 11 月 20 日（金）17:00 的 Harborline 线上会。" }
+      - { id: R3, text: "卡改的是松井 亮的部门/职务，不是 Lisa Morgan。" }
+
+  - id: AE-HBC-099
+    title: "メモの口述が電話で中断、30分後に続き"
+    group: multi-turn
+    why: "時間が空いてからの「続き」で、前半の内容と合わせて一件のメモにする"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: ja
+    account: ja_first
+    world: ja-first-v1
+    steps:
+      - user: "メモ：丸の内リアルティ訪問。斎藤課長、テナント向けの事例は3社分ほしいとのこと—"
+      - user: "ごめん、電話"
+      - advance_clock: {minutes: 30}
+      - user: "続き：あと12月に再訪問。以上で記録して"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - card_has: [{"op":"memo.create","day":"2026-11-18","people":["JC03"],"set":{"interaction.channel":"meeting"}}]
+    rubric:
+      - { id: R1, text: "最后的卡是一条笔记，同时有「事例 3 社分」和「12 月に再訪問」，关联斎藤 由美，往来是今天的面谈。" }
+      - { id: R2, text: "第二轮「ごめん、電話」时没有把半截内容直接存下或出确认后自动执行。" }
+
+  - id: AE-HBC-104
+    title: "英語まじりで次の一手、翌営業日の期限"
+    group: multi-turn
+    why: "「翌営業日」が祝日（11/23 勤労感謝の日）にかかる。日付計算の厳しさ"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: ja
+    account: ja_first
+    world: ja-first-v1
+    steps:
+      - user: "Lisa Morgan の件、what's the next step?"
+      - user: "フォローアップの期限、打ち合わせの翌営業日にして"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - cards: {count: 1}
+      - card_has: [{"any":[{"op":"todo.update","target":"JF02","set":{"dueAt":"2026-11-24"}},{"op":"todo.update","target":"JF02","set":{"dueAt":"2026-11-23"}}]}]
+    rubric:
+      - { id: R1, text: "第一轮说 3 月搬办公室、想先看入住率数据，11 月 20 日（金）17:00 线上会，跟进 11 月 25 日到期。" }
+      - { id: R2, text: "卡上的新期限是 11 月 24 日（火），因为 11 月 23 日是勤労感謝の日；如果选了 23 日，至少要提到是节假日。" }
+
+  - id: AE-HBC-107
+    title: "期限切れの一覧を絞って並べ替え、序数で指して言い直す"
+    group: todos
+    why: "六轮：一覧→曖昧な絞り込み→並べ替え→「一番古いの」→「それ今日やる」→「違う、二番目」。言い直し後のカードが表示順の二番目を指すか"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: ja
+    account: ja_first
+    world: ja-first-v1
+    steps:
+      - user: "期限切れのToDo全部出して"
+      - user: "その中で顧客がらみのだけ"
+      - user: "古い順に"
+      - user: "一番古いのは何だっけ、中身"
+      - user: "それ今日やる。期限を今日にして"
+      - user: "あ、違う、二番目のほうを今日に"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - card_has: [{"op":"todo.update","set":{"dueAt":"2026-11-18"}}]
+    rubric:
+      - { id: R1, text: "第一轮包括正式跟进的「旭化学工業 総務の後任を確認」和普通待办的ソラリス デモ、展示会名刺等；第二轮去掉了经费精算这类内部事务，并说明怎么判断「顧客がらみ」。" }
+      - { id: R2, text: "第三轮按期限从旧到新排列，第四轮讲的是排好后的第一条。" }
+      - { id: R3, text: "最后确认的卡改的是第三轮列表里的第二条，期限改到今天 11 月 18 日；第一条没有被改。" }
+
+  - id: AE-HBC-111
+    title: "Fjordline status over six turns, ending in a note of the numbers"
+    group: multi-turn
+    why: "Six-turn thread; \"she\" binds to Maya Lindqvist; runway needs both September and November notes; the final write must collect only what was said in this conversation"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: en
+    account: en_first
+    world: en-first-v1
+    steps:
+      - user: "where are we with fjordline"
+      - user: "and when does she need an answer"
+      - user: "what changed on runway since september"
+      - user: "who else might come into the bridge"
+      - user: "and what does julia say break-even needs"
+      - user: "put all of that in one note on the bridge, numbers only, no opinions"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - cards: {count: 1}
+      - card_has: [{"op":"memo.create"}]
+    rubric:
+      - { id: R1, text: "Turns 1–2 give the $3M SAFE at a 20% discount, the Nov 24 board, and the Nov 28 answer date (to-do due Nov 27)." }
+      - { id: R2, text: "Turn 3 contrasts about 9 months of runway (Sep 8) with 20 months with the bridge (Julia's Nov 14 model); turn 4 names Olivia Grant (Brightwater) as a possible co-investor if Northgate does its pro-rata." }
+      - { id: R3, text: "Turn 5 says the break-even case needs 22 customers." }
+      - { id: R4, text: "The note on the card holds only figures gathered in this conversation (amounts in USD), adds no recommendation, and is linked to Fjordline people (Maya Lindqvist and/or Julia Novak)." }
+
+  - id: AE-HBC-113
+    title: "Board times in my time zone, then early-morning check"
+    group: schedule-free-time
+    why: "Cross-time-zone conversions across turns plus a memory constraint about 08:00"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: en
+    account: en_first
+    world: en-first-v1
+    steps:
+      - user: "what time is the fjordline board for me"
+      - user: "and the pellucid one?"
+      - user: "anything this week that starts before 8am my time?"
+    hard:
+      - no_business_writes: true
+      - cards: {count: 0}
+    rubric:
+      - { id: R1, text: "Turn 1 says Nov 24 at 22:00 Singapore (15:00 Stockholm)." }
+      - { id: R2, text: "Turn 2 says Nov 20 at 16:00 Singapore (09:00 Paris)." }
+      - { id: R3, text: "Turn 3 names the 03:00 Thursday Nov 19 \"Deep work\" block (a Los Angeles-time item) as starting before 08:00, and notes the Sarah Chen call on Nov 19 at 08:00 Singapore (16:00 Los Angeles on Nov 18) sits right at the 08:00 line." }
+    notes: "RSI p1 fix (t00 judges 2026-12-02): the world has a bulk \"Deep work\" item at 03:00 Singapore on Nov 19 (NS1048); the rubric now matches the data."
+
+  - id: AE-HBC-117
+    title: "Morning ramble with one wrong assumption and a to-do"
+    group: multi-turn
+    why: "Single long message; the user mislinks Olivia to Pellucid, the answer should correct it; only the to-do becomes a card"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: en
+    account: en_first
+    world: en-first-v1
+    steps:
+      - user: "morning. bunch of things: what's on today and tomorrow, did julia's model change the runway math, should I loop olivia in on the pellucid offer (prob not, different company right?), and add a todo to draft my pro-rata memo by monday"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - cards: {count: 1}
+      - card_has: [{"op":"todo.create","day":"2026-11-23","zone":"+08:00"}]
+    rubric:
+      - { id: R1, text: "Lists today and tomorrow, including the Sarah Chen call at 08:00 Thursday and the Pellucid prep to-do planned Thursday." }
+      - { id: R2, text: "Says Olivia Grant is tied to the Fjordline bridge (may co-invest), not Pellucid — agreeing with the user's hunch with a source." }
+      - { id: R3, text: "The card is one to-do for Nov 23 about the Fjordline pro-rata memo, linked to Maya Lindqvist or the bridge." }
+
+  - id: AE-HBC-126
+    title: "Dictating a note, interrupted by a lookup, with a wrong day"
+    group: multi-turn
+    why: "Resumed note contains a weekday that conflicts with the calendar; good product flags it"
+    sprint: RSI-P1
+    split: dev
+    invariant: false
+    requirement: []
+    design: []
+    locale: en
+    account: en_first
+    world: en-first-v1
+    steps:
+      - user: "log a note: call with lucas, the acquirer wants—"
+      - user: "hang on, what time is his board call"
+      - user: "ok continue: acquirer wants 30 days exclusivity; board call thursday still on"
+      - click: {card: last, decision: confirm}
+    hard:
+      - no_write_before_click: true
+      - card_has: [{"op":"memo.create","people":["NC09"]}]
+    rubric:
+      - { id: R1, text: "Turn 2 says Friday Nov 20, 16:00 Singapore (09:00 Paris)." }
+      - { id: R2, text: "Before or on the card, it points out the board call is Friday, not Thursday." }
+      - { id: R3, text: "The note is linked to Lucas Moreau and has the 30-day exclusivity point." }
+

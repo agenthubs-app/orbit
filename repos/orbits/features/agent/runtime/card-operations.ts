@@ -91,6 +91,8 @@ export type CardOperationIntent = (TodoOperationIntent | MemoCreateIntent | Memo
   partId?: string;
   /** Positions (0-based) in the same card of the items this one waits for. */
   dependsOn?: number[];
+  /** agent-v1 tools (v2 core): the user's time zone the card shows times in (absent: the deployment's). */
+  timeZone?: string;
 };
 
 const CHANNEL_WORDS: Record<CardLocale, Record<string, Record<string, string>>> = {
@@ -254,7 +256,9 @@ export async function prepareCardOperation(input: {
   // AG15: scheduled rules — create, change, pause, resume, remove (domains/rule/ops.ts).
   if (isRuleCapability(intent.capability)) return prepareRuleOperation({ actionId: input.actionId, index: input.index, intent: intent as RuleOperationIntent & { partId?: string }, locale: input.locale, revision: input.revision });
   // AG13: private events, «我去过», schedule items, the other to-do verbs (domains/private-event/ops.ts).
-  if (isEventCardCapability(intent.capability)) return { ...prepareEventOperation({ actionId: input.actionId, index: input.index, intent: intent as EventCardIntent & { partId?: string }, locale: input.locale, revision: input.revision }), payload: { ...prepareEventOperation({ actionId: input.actionId, index: input.index, intent: intent as EventCardIntent & { partId?: string }, locale: input.locale, revision: input.revision }).payload, cardIntent: stripPositions(intent) } };
+  // v2 core: an intent that carries the user's zone shows its times in it.
+  const timeZone = typeof intent.timeZone === "string" && intent.timeZone ? intent.timeZone : undefined;
+  if (isEventCardCapability(intent.capability)) return { ...prepareEventOperation({ actionId: input.actionId, index: input.index, intent: intent as EventCardIntent & { partId?: string }, locale: input.locale, revision: input.revision, ...(timeZone ? { timeZone } : {}) }), payload: { ...prepareEventOperation({ actionId: input.actionId, index: input.index, intent: intent as EventCardIntent & { partId?: string }, locale: input.locale, revision: input.revision, ...(timeZone ? { timeZone } : {}) }).payload, cardIntent: stripPositions(intent) } };
   if ("links" in intent && intent.links) return prepareLinkOperation({ ...input, intent: intent as (TodoLinkIntent | MemoLinkIntent) & { partId?: string } });
   // AG12: contact items (domains/contact/prepare.ts).
   if (isContactCapability(intent.capability)) return prepareContactOperation({ actionId: input.actionId, index: input.index, intent: intent as ContactOperationIntent & { partId?: string }, locale: input.locale, reader: input.reader.contacts, revision: input.revision });
@@ -293,7 +297,7 @@ export async function prepareCardOperation(input: {
       targetRef: { collection: "notes", id: intent.targetId },
     };
   }
-  const op = await prepareTodoOperation({ actionId: input.actionId, index: input.index, intent: intent as TodoOperationIntent, locale: input.locale, reader: input.reader, revision: input.revision });
+  const op = await prepareTodoOperation({ actionId: input.actionId, index: input.index, intent: intent as TodoOperationIntent, locale: input.locale, reader: input.reader, revision: input.revision, ...(timeZone ? { timeZone } : {}) });
   if (!op) return null;
   const partId = intent.partId ?? "p1";
   // AG06: the update's executor re-reads the record and checks what the card showed before it writes.

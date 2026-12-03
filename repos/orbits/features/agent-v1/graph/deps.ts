@@ -24,12 +24,30 @@ import type { RuleSnapshot } from "../domains/rule/ops";
  */
 export interface AgentCardAccess {
   freeze(input: { requestId: string; sessionId: string; locale: string; intents: readonly CardOperationIntent[] }): Promise<CardPreview | null>;
+  /**
+   * agent-v1 tools (v2 core): an earlier card of this conversation, still waiting, is closed because a newer card (of
+   * `byRequestId`) changes the same record — it can no longer be confirmed. True when it was closed now.
+   */
+  supersede?(input: { requestId: string; byRequestId: string }): Promise<boolean>;
+  /**
+   * agent-v1 tools (v3 cards): the request's own card, still waiting, frozen again from these intents as its next
+   * revision (a click on a question of the turn that made it); the earlier revision can no longer be confirmed. Null
+   * when the card is not waiting any more.
+   */
+  revise?(input: { requestId: string; sessionId: string; locale: string; intents: readonly CardOperationIntent[] }): Promise<CardPreview | null>;
 }
 
 /**
  * AG05: how the graph reads the user's records — the domain registry (five read adapters through
  * executeAiRead), the record source (encounters, existence checks) and the scope of an account.
  */
+/** v2 fix: which registrations to read — events starting in [from, to) (ISO instants), or only these event ids. */
+export interface RegisteredEventFilter {
+  from?: string;
+  to?: string;
+  ids?: readonly string[];
+}
+
 export interface AgentRecordAccess {
   reader: DomainReader;
   source: RecordSource;
@@ -43,7 +61,7 @@ export interface AgentRecordAccess {
   /** AG11: only the events with these ids (the ones the user picked); the caller still keeps those the account may see. */
   eventsByIds?(ids: readonly string[]): Promise<readonly CanonicalEventRecord[]>;
   /** Hotfix 2026-11-20 part 2: the ids of the published events the user is registered for (code only, never a model). */
-  registeredEventIds?(actorId: string): Promise<readonly string[]>;
+  registeredEventIds?(actorId: string, filter?: RegisteredEventFilter): Promise<readonly string[]>;
   /** AG12: the account's contacts for contact writes — duplicates, restore, import review (code only, never a model). */
   contacts?: ContactAccess;
   /** AG13: the account's private events, «我去过» notes and the records linking to an event (code only, never a model). */
@@ -51,6 +69,10 @@ export interface AgentRecordAccess {
   attendance?: Pick<AttendanceService, "list">;
   /** Record ids that may not be read now (the same deny list the reader applies; the record finder's World uses it). */
   deniedReads?(): ReadonlySet<string>;
+  /** Tool-use engine (ORBIT_AGENT_ENGINE=tools): list_contacts filters, counts and group-by in the store (absent: computed from `source`). */
+  contactQuery?: import("../tools/contact-query").ContactQueryStore;
+  /** Tool-use engine: the SQL client behind the store (account-level reads: plans, inbox counts, quota). */
+  sql?: import("../../../shared/storage/postgres-live-record-store").LiveRecordSqlClient;
 }
 
 /** A reference of this turn as intake keeps it: named when accessible; `accessible: false` when not (AG05). */
@@ -94,6 +116,10 @@ export interface AgentGraphDependencies {
   memory?: AgentMemoryAccess;
   /** AG15: the account's own scheduled tasks (to pause, resume, change or remove one by its name; absent: said as unavailable). */
   rules?: { list(actorId: string): Promise<readonly RuleSnapshot[]> };
+  /** Tool-use engine: account-level reads (own profile, plan tier and usage, inbox, plans, card scans; absent: said as unavailable). */
+  account?: import("../tools/account").ToolAccountAccess;
+  /** Tool-use engine: this session's earlier cards as the ledger has them now (by request id). */
+  cardHistory?: (requestIds: readonly string[]) => Promise<import("../tools/writes").ToolCardRecord[]>;
 }
 
 export interface AgentGraphInput {

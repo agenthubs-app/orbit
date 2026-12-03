@@ -124,6 +124,7 @@ test("answer_blocks_in_sync runs on every case: the blocks and the text of each 
   assert.equal(run(ALWAYS_CHECK, true, note).status, "pass");
   // The runner adds it to every case, once, after the case's own checks.
   const results = runHardChecks({ hard: [{ answer_text_plain: true }] }, stale, context);
-  assert.deepEqual(results.map((item) => [item.check, item.status]), [["answer_text_plain", "pass"], [ALWAYS_CHECK, "fail"]]);
+  // RSI p1: the two r0-known-failure checks run on every case after it (hard-checks-r0known.test.ts).
+  assert.deepEqual(results.map((item) => [item.check, item.status]), [["answer_text_plain", "pass"], [ALWAYS_CHECK, "fail"], ["card_no_noop", "pass"], ["answer_no_internals", "pass"]]);
   assert.equal(runHardChecks({ hard: [{ [ALWAYS_CHECK]: true }] }, obs(LIST, TEXT), context).filter((item) => item.check === ALWAYS_CHECK).length, 1);
 });

@@ -4,7 +4,7 @@ import { buildEvalEnvironment, readEvalEnvFile, type EvalEnvironment } from "./e
 import { evalPaths, ORBITS_ROOT } from "./paths";
 
 export const PRELOAD = path.join(ORBITS_ROOT, "tests", "agent-eval", "preload", "eval-preload.cjs");
-export const PAID_KEYS = ["DEEPSEEK_API_KEY", "ORBIT_GEMINI_DECISION_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY"];
+export const PAID_KEYS = ["DEEPSEEK_API_KEY", "ORBIT_GEMINI_DECISION_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"];
 
 /** The checked eval environment; throws before anything starts when it is not the local eval database. */
 export function loadEvalEnvironment(options: { worker?: number } = {}): EvalEnvironment {

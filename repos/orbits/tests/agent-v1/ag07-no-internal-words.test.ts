@@ -35,6 +35,9 @@ const MODEL_ONLY = [
   /rollout\/(backfill|reconcile|shadow-report)\.ts$/u,
   // The record finder: the lab's word lists (matching data, never shown) and the picker / reformulate prompts (models only).
   /finder\/impl\//u, /finder\/prompts\.ts$/u,
+  // Tool-use engine (ORBIT_AGENT_ENGINE=tools): function schemas, function results and SQL go to the model or the store only;
+  // the words a user reads from it (loop.ts) stay scanned.
+  /tools\/(?!loop\.ts$)[a-z-]+\.ts$/u,
 ];
 
 const FORBIDDEN: { name: string; pattern: RegExp }[] = [

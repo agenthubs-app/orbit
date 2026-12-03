@@ -20,6 +20,7 @@ import { createStoreContactAccess } from "./contact/access";
 import { createPrivateEventService } from "../../events/private-events/service";
 import { createAttendanceService } from "../../events/attendance-notes/service";
 import { createConfiguredTransactionalPostgresRuntime } from "../../../shared/storage/transactional-postgres";
+import { createPostgresContactQuery } from "../tools/contact-query";
 
 export const AUTHORIZATION_EPOCH = "agent-v1:1";
 
@@ -91,13 +92,21 @@ export function configuredRecordAccess(): AgentRecordAccess | null {
   return {
     // AG12: contact writes read the account's contacts from the same store (duplicates, restore, import review).
     contacts: createStoreContactAccess({ store: configured.store, workspaceId }),
+    // Tool-use engine: list_contacts filters, counts and groups in SQL; account-level reads use the same client.
+    contactQuery: createPostgresContactQuery(configured.client),
+    sql: configured.client,
     attendance,
     privateEvents,
     // AG08: the events of the deployment for ranking (functions node keeps those the account may see).
     listEvents: async () => (repository ? repository.listEvents() : []),
     eventsByIds: byIds,
     // Hotfix 2026-11-20 part 2: the published events the user is registered for (not cancelled).
-    registeredEventIds: async (actorId) => (registrations ? (await registrations.listPublishedCanonicalRegistrationStatusesForUser(actorId)).filter((item) => item.status !== "cancelled").map((item) => item.eventId) : []),
+    // v2 fix: only the window or the ids asked for are read (the tool engine's agenda and in_ids).
+    registeredEventIds: async (actorId, filter) => {
+      if (!registrations) return [];
+      const rows = filter?.ids ? (filter.ids.length ? await registrations.listCanonicalRegistrationStatusesForUser(actorId, filter.ids) : []) : ((await registrations.listPublishedCanonicalRegistrationStatusesForUser?.(actorId, filter?.from || filter?.to ? { from: filter.from, to: filter.to } : undefined)) ?? []);
+      return rows.filter((item) => item.status !== "cancelled").map((item) => item.eventId);
+    },
     deniedReads: evalDeniedReads,
     maxPages: readMaxPages(),
     reader,

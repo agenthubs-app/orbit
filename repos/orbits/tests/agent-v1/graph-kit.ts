@@ -12,6 +12,10 @@ import { createDomainRegistry } from "../../features/agent-v1/domains/registry";
 import { createMemoryRecordSource, type MemoryRecord } from "../../features/agent-v1/domains/source";
 import type { CanonicalEventRecord } from "../../features/events/core/contract";
 
+// The unit tests' scripted model speaks the DeepSeek (OpenAI chat) format; the tool engine's default model is Claude
+// Haiku (2026-12-02), so tests that drive the loop through this kit select DeepSeek explicitly.
+process.env.ORBIT_TOOL_MODEL ??= "deepseek";
+
 export interface ModelCall {
   node: string | null;
   system: string;

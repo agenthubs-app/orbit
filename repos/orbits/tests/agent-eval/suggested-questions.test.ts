@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
-import { loadAreaFiles } from "./lib/cases";
+import { loadAreaFiles, RSI_SUBSET_SKIP, rsiSubsetActive } from "./lib/cases";
 
 /**
  * Hotfix 2026-11-20 part 2 (the owner on the live site): three of the four questions the App suggests on its home screen
@@ -53,7 +53,7 @@ test("the suggested questions are found in the products' copy (4 App home questi
   assert.equal(questions.filter((item) => item.key.startsWith("web")).length, 12);
 });
 
-test("every suggested question is the message of at least one eval case", () => {
+test("every suggested question is the message of at least one eval case", { skip: rsiSubsetActive() && RSI_SUBSET_SKIP }, () => {
   const sent = new Set(loadAreaFiles().flatMap((file) => file.cases).flatMap((testCase) => testCase.steps.flatMap((step) => (step && typeof step === "object" && typeof step.user === "string" ? [step.user.trim()] : []))));
   const missing = suggestedQuestions().filter((item) => !sent.has(item.text.trim()));
   assert.deepEqual(missing, [], `suggested questions with no eval case: ${missing.map((item) => `${item.key} 「${item.text}」`).join("; ")}`);

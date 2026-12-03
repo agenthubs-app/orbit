@@ -39,3 +39,17 @@ test("a different seed generates different records", () => {
   const other = { ...world, bulk: { ...world.bulk, seed: 1 } };
   assert.notEqual(stableStringify(generateBulkWorld(world).records.slice(0, 5)), stableStringify(generateBulkWorld(other).records.slice(0, 5)));
 });
+
+test("regular-v1: eight in ten contacts have an interaction, each bulk lastInteractionOn is an interaction memo (RSI p1)", () => {
+  const world = loadWorld("regular-v1");
+  const records = [...world.anchors, ...generateBulkWorld(world).records].filter((record) => record.account === world.mainAccount);
+  const contacts = records.filter((record) => record.kind === "contact");
+  const given = new Map<string, string[]>();
+  for (const memo of records.filter((record) => record.kind === "memo")) {
+    const interaction = memo.data.interaction as { actualContactIds?: string[]; occurredOn?: string } | undefined;
+    for (const id of interaction?.actualContactIds ?? []) given.set(id, [...(given.get(id) ?? []), String(interaction?.occurredOn)]);
+  }
+  const share = contacts.filter((contact) => given.has(contact.id)).length / contacts.length;
+  assert.ok(share >= 0.78 && share <= 0.85, `share ${share}`);
+  for (const contact of contacts) if (typeof contact.data.lastInteractionOn === "string") assert.ok(given.get(contact.id)?.includes(contact.data.lastInteractionOn), `${contact.id} has no interaction on ${contact.data.lastInteractionOn}`);
+});

@@ -19,14 +19,14 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { checkGateIdentity, readTree, type BuildIdentity } from "../../tests/agent-eval/lib/build-identity";
-import { gateOf, loadAreaFiles, selectCases, type EvalCase } from "../../tests/agent-eval/lib/cases";
+import { EXTRA_CASES_DIRS_ENV, extraCaseDirs, gateOf, loadAreaFiles, selectCases, type EvalCase } from "../../tests/agent-eval/lib/cases";
 import { finishCosts, readDeepSeekBalance, tallyCosts } from "../../tests/agent-eval/lib/costs";
 import { applyEvalEnvironment, loadEvalEnvironment, processAlive, readServerState } from "../../tests/agent-eval/lib/eval-env";
 import { evalPaths, JUDGE_PROMPT, ORBITS_ROOT } from "../../tests/agent-eval/lib/paths";
 import { MAX_EVAL_WORKERS } from "../../tests/agent-eval/lib/env-guard";
 import { cleanupWorkerSync, installCleanup, prepareWorkers, WorkerPool, type PoolResult, type WorkerServer } from "../../tests/agent-eval/lib/parallel";
 import { costsProblems, crashedOutcome, settleRunLevelChecks, summarizeCase, writeBundleSha } from "../../tests/agent-eval/lib/run-files";
-import { gitInfo, runCase, type CaseOutcome, type RunnerContext } from "../../tests/agent-eval/lib/runner";
+import { gitInfo, RUN_ENGINE_ENV, runCase, type CaseOutcome, type RunnerContext } from "../../tests/agent-eval/lib/runner";
 import { runSelfCheck } from "../../tests/agent-eval/lib/selfcheck";
 import { serverControl } from "../../tests/agent-eval/lib/server";
 import { casePatchDefinitions, replacingPatchOf } from "../../tests/agent-eval/lib/patched-world";
@@ -50,6 +50,17 @@ function runIdFor(short: string, label: string): string {
 let cleanupNow: (() => void) | null = null;
 
 async function main(argv: readonly string[]): Promise<void> {
+  // RSI p1 (tools-rsi/HOW-TO-RUN.md): --engine legacy|tools runs every case on that engine (the eval setting `engine`,
+  // read by features/agent-v1/tools/mode.ts) whatever the env file says; --cases-dir <dir>[:<dir>] also reads case files
+  // kept outside the repository (held-out); --case-file <file> selects the case ids listed in it (one per line).
+  // Both go through the environment so forked workers see the same.
+  const engineFlag = flag(argv, "--engine");
+  if (engineFlag !== null && engineFlag !== "legacy" && engineFlag !== "tools") throw new Error("--engine takes legacy or tools.");
+  if (engineFlag) process.env[RUN_ENGINE_ENV] = engineFlag;
+  const casesDirs = argv.flatMap((arg, index) => (arg === "--cases-dir" ? [argv[index + 1] ?? ""] : [])).flatMap((value) => value.split(":")).filter(Boolean).map((dir) => path.resolve(dir));
+  for (const dir of casesDirs) if (!fs.existsSync(dir)) throw new Error(`--cases-dir ${dir} does not exist.`);
+  if (casesDirs.length) process.env[EXTRA_CASES_DIRS_ENV] = [...extraCaseDirs(), ...casesDirs].join(":");
+  const caseFile = flag(argv, "--case-file");
   const environment = loadEvalEnvironment();
   applyEvalEnvironment(environment, { paidKeys: true });
   const state = readServerState(environment);
@@ -59,7 +70,7 @@ async function main(argv: readonly string[]): Promise<void> {
   const sealed = argv.includes("--sealed");
   const shadowAll = argv.includes("--shadow");
   const gate = flag(argv, "--gate");
-  const caseIds = flag(argv, "--case")?.split(",").map((id) => id.trim()).filter(Boolean);
+  const caseIds = caseFile ? fs.readFileSync(caseFile, "utf8").split(/\r?\n/u).map((id) => id.trim()).filter((id) => id && !id.startsWith("#")) : flag(argv, "--case")?.split(",").map((id) => id.trim()).filter(Boolean);
   const areaFiles = loadAreaFiles({ sealed });
   const selection = selectCases(areaFiles, { all: argv.includes("--all"), caseIds, gate: gate ?? undefined, sealed });
   if (!selection.cases.length) throw new Error("No case selected.");
@@ -117,7 +128,7 @@ async function main(argv: readonly string[]): Promise<void> {
   const snapshotKeys = [...new Set(selection.cases.map((testCase) => snapshotKey(testCase.world, replacingPatchOf(casePatchDefinitions(testCase.patches, loadWorld(testCase.world), fileOf.get(testCase.id)?.new_patches ?? {}))?.name ?? null)))];
   const manifest = {
     branch: git.branch,
-    caseFiles: Object.fromEntries(areaFiles.filter((file) => selection.cases.some((testCase) => fileOf.get(testCase.id) === file)).map((file) => [path.basename(file.file), fileSha256(file.file)])),
+    caseFiles: Object.fromEntries(areaFiles.filter((file) => selection.cases.some((testCase) => fileOf.get(testCase.id) === file)).map((file) => [file.file.includes(`${path.sep}eval${path.sep}cases${path.sep}`) ? path.basename(file.file) : file.file, fileSha256(file.file)])),
     cases: selection.cases.map((testCase) => ({ gate: gateOf(testCase), id: testCase.id, invariant: testCase.invariant, sha256: sha256(stableStringify(testCase)) })),
     commit: git.commit,
     // The tree's changes to tracked files, with next build's own rewrite of next-env.d.ts left out (listed as buildNoise).
@@ -127,10 +138,17 @@ async function main(argv: readonly string[]): Promise<void> {
     fixtures: Object.fromEntries(worlds.map((world) => [world, fileSha256(loadWorld(world).file)])),
     gate: gate ?? null,
     invariantPack: selection.invariants.map((testCase) => testCase.id),
-    judgePrompt: { sha256: fileSha256(JUDGE_PROMPT), version: Number(fs.readFileSync(JUDGE_PROMPT, "utf8").match(/版本\s*(\d+)/u)?.[1] ?? 1) },
+    // RSI p1: an optimiser sandbox has no judge prompt on disk (sparse checkout); its runs record null.
+    judgePrompt: fs.existsSync(JUDGE_PROMPT) ? { sha256: fileSha256(JUDGE_PROMPT), version: Number(fs.readFileSync(JUDGE_PROMPT, "utf8").match(/版本\s*(\d+)/u)?.[1] ?? 1) } : null,
     label,
     // AG01: which entry the clients used (on = protocol 3 for web/app; app_old stays on protocol 2).
     agentV1Mode: environment.env.ORBIT_AGENT_V1_MODE ?? "off",
+    // Tool-use rewrite r0: which engine the server ran (ORBIT_AGENT_ENGINE in the eval env file; legacy when unset).
+    agentEngine: engineFlag ?? environment.env.ORBIT_AGENT_ENGINE ?? "legacy",
+    ...(engineFlag ? { engineFrom: "--engine (eval setting engine on every case)" } : {}),
+    ...(casesDirs.length ? { extraCaseDirs: casesDirs } : {}),
+    ...(caseFile ? { caseFile: path.resolve(caseFile) } : {}),
+    conversationMode: environment.env.ORBIT_AGENT_CONVERSATION ?? "shadow",
     model: { judgment: "gemini-decision-1 (not called by the current agent)", main: environment.env.ORBIT_DEEPSEEK_MODEL ?? "deepseek-v4-flash (product default)", provider: environment.env.ORBIT_AGENT_PROVIDER },
     promptVersions: "current product prompts (no versioned prompt set before AG03)",
     runId,
@@ -229,6 +247,7 @@ async function main(argv: readonly string[]): Promise<void> {
     calls: { judgment: costs.calls.judgment, model: costs.calls.model, search: costs.calls.search, fetch: costs.calls.fetch },
     cases,
     costCny: costs.amountCny.total,
+    costUsd: costs.amountUsd?.anthropic ?? 0,
     endedAt: new Date().toISOString(),
     gate: gate ?? null,
     hardPass: cases.filter((item) => item.hardPass).length,

@@ -39,6 +39,8 @@ export function expiredCardNote(action: AgentActionRecord): string | null {
   if (action.status !== "expired") return null;
   const locale = cardLocale(action.locale);
   if (action.expiredReason === "superseded") {
+    // agent-v1 tools (v2 core): a newer card of the same conversation (a conversation card's id) changes the same record
+    if (action.origin?.kind === "conversation" && action.supersededBy?.actionId.startsWith("action:agent-v1:")) return ({ en: "A newer card in this conversation replaced this one; nothing was done with it.", ja: "この会話の新しいカードに置き換わったため、このカードは無効です。何も実行していません。", zh: "对话里出了新的确认卡，这张已作废，什么都没有执行。" } as const)[locale];
     if (!action.supersededBy) return ({ en: "The next run of this scheduled task made a new card; this one no longer applies.", ja: "同じ定期タスクの次の回で新しいカードが出たため、このカードは無効です。", zh: "同一条定时任务的下一期出了新卡，这张不再有效。" } as const)[locale];
     const day = shortDay(action.supersededBy.firedAt, action, locale);
     return ({ en: `The ${day} run made a new card; this one no longer applies.`, ja: `${day}の回で新しいカードが出たため、このカードは無効です。`, zh: `${day}那一期出了新卡，这张不再有效。` } as const)[locale];

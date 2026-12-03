@@ -4,6 +4,7 @@
  * Bulk text is built from neutral templates and never names an anchor person, company or story word
  * (`bulk.must_not_produce`); `verifyWorldFacts` scans every generated string to prove it.
  */
+import { generatePersonaWorld, verifyPersonaWorld } from "./persona-generator";
 import type { FixtureRecord, WorldFixture } from "./world";
 
 export function mulberry32(seed: number): () => number {
@@ -647,6 +648,8 @@ export interface GeneratedWorld {
 /** Bulk records of a regular or large world; base-v1 has none. Anchor conversations are materialized too. */
 export function generateBulkWorld(world: WorldFixture): GeneratedWorld {
   if (!world.bulk) return { records: [] };
+  // eval/worlds-p1: the persona worlds have their own generator, driven by the world file's templates.
+  if (world.bulk.generator === "persona") return { records: generatePersonaWorld(world) };
   const size = world.version.startsWith("regular") ? "regular" : "large";
   const ctx: Ctx = { account: world.mainAccount, bulk: world.bulk, out: [], rng: new Rng(Number(world.bulk.seed)), size, world };
   const contacts = generateContacts(ctx);
@@ -657,6 +660,7 @@ export function generateBulkWorld(world: WorldFixture): GeneratedWorld {
   generatePrivateEvents(ctx);
   generateMemory(ctx);
   generateConversations(ctx);
+  generateInteractionSupplements(ctx, contacts);
   return { records: ctx.out };
 }
 
@@ -689,6 +693,7 @@ function containsForbidden(text: string, word: string): boolean {
 export function verifyWorldFacts(world: WorldFixture, generated = generateBulkWorld(world)): string[] {
   const problems: string[] = [];
   if (!world.bulk || !world.scale) return problems;
+  if (world.bulk.generator === "persona") return verifyPersonaWorld(world, worldRecords(world, generated));
   const account = world.mainAccount;
   const all = worldRecords(world, generated);
   const mine = (kind: FixtureRecord["kind"]) => all.filter((record) => record.kind === kind && record.account === account);
@@ -698,6 +703,7 @@ export function verifyWorldFacts(world: WorldFixture, generated = generateBulkWo
   const scale = world.scale;
   expectEqual("contacts", mine("contact").length, scale.contacts);
   expectEqual("memos", mine("memo").length, scale.memos);
+  if (world.bulk.memos?.interaction_supplements) expectEqual("interaction supplements", generated.records.filter((record) => record.kind === "memo" && record.data.supplementFor && record.origin === "bulk" && /^[A-Z]+2\d{3}$/u.test(record.id)).length, Number(world.bulk.memos.interaction_supplements.count));
   expectEqual("todos (with formal follow-ups)", mine("todo").length + mine("followup").length, scale.todos.total);
   expectEqual("formal follow-ups", mine("followup").length, scale.todos.formal_followups);
   expectEqual("schedule", mine("schedule").length, scale.schedule.total);
@@ -789,4 +795,59 @@ export function verifyWorldFacts(world: WorldFixture, generated = generateBulkWo
     }
   }
   return problems;
+}
+
+const SUPPLEMENT_BODIES: Record<Lang, { channel: string; direction: string; text: string }[]> = {
+  zh: [
+    { channel: "phone", direction: "outgoing", text: "简单通了个电话，聊了近况。" },
+    { channel: "meeting", direction: "mutual", text: "见了一面，聊了下一季的合作。" },
+    { channel: "message", direction: "incoming", text: "收到消息，确认了下次见面的时间。" },
+  ],
+  ja: [
+    { channel: "phone", direction: "outgoing", text: "短く電話して近況を聞いた。" },
+    { channel: "meeting", direction: "mutual", text: "会って来期の取引について話した。" },
+    { channel: "message", direction: "incoming", text: "メッセージが来て、次に会う日を確認した。" },
+  ],
+  en: [
+    { channel: "phone", direction: "outgoing", text: "Quick call to catch up." },
+    { channel: "meeting", direction: "mutual", text: "Met up and talked about next season's orders." },
+    { channel: "message", direction: "incoming", text: "Got a message confirming our next meeting." },
+  ],
+};
+
+/**
+ * RSI p1 (R0 harness problem: regular-v1 had interactions for 54 of 300 contacts, the world says eight in ten): a bulk
+ * contact's `lastInteractionOn` is kept in the fixture only (seed.ts gap), and "最近互动" is derived from interactions.
+ * When the world's `bulk.memos.interaction_supplements` is set, every bulk contact with a `lastInteractionOn` that no
+ * generated interaction memo already gives gets one one-sentence interaction memo on that day (the large world's
+ * convention for anchors). Uses its own random stream, so every record generated before is unchanged.
+ */
+function generateInteractionSupplements(ctx: Ctx, contacts: readonly FixtureRecord[]): void {
+  const rules = ctx.bulk.memos?.interaction_supplements;
+  if (!rules) return;
+  const range = (rules.ids as string).match(/^([A-Z]+)(\d+)/u)!;
+  const rng = new Rng(Number(ctx.bulk.seed) + 20261202);
+  const given = new Set<string>();
+  for (const record of [...ctx.world.anchors, ...ctx.out]) {
+    if (record.kind !== "memo") continue;
+    const interaction = record.data.interaction as { actualContactIds?: string[]; occurredOn?: string } | undefined;
+    for (const contactId of interaction?.actualContactIds ?? []) if (interaction?.occurredOn) given.add(`${contactId}\u0000${interaction.occurredOn}`);
+  }
+  const wanted = contacts.filter((contact) => typeof contact.data.lastInteractionOn === "string" && !given.has(`${contact.id}\u0000${contact.data.lastInteractionOn}`));
+  // verifyWorldFacts compares the memo total with `scale.memos` (and the count written here with what this makes).
+  const ids = rangeIds(range[1], Number(range[2]), wanted.length);
+  wanted.forEach((contact, index) => {
+    const lang = (contact.data.lang as Lang) ?? "zh";
+    const body = rng.pick(SUPPLEMENT_BODIES[lang] ?? SUPPLEMENT_BODIES.zh);
+    const day = String(contact.data.lastInteractionOn);
+    push(ctx, "memo", ids[index], {
+      body: body.text,
+      contactIds: [contact.id],
+      createdAt: isoAt(jstMs(day, `${pad(rng.int(9, 19), 2)}:${pad(rng.int(0, 5) * 10, 2)}`)),
+      interaction: { actualContactIds: [contact.id], channel: body.channel, direction: body.direction, occurredOn: day, precision: "day" },
+      ...(lang === "zh" ? {} : { locale: lang }),
+      supplementFor: contact.id,
+      version: 1,
+    });
+  });
 }

@@ -1,0 +1,348 @@
+# 夹具世界 zh-first-v1：一位常驻上海的创业者兼 BD 的账号。全部是合成数据，人物、公司、网址都是虚构的。
+# 与其他世界互相独立，人物和故事都不共用。本文件的编号一律以 Z 开头。
+# 用例这样选它：`account: zh_first` 加 `world: zh-first-v1`（tests/agent-eval/lib/vocabulary.ts 的 WORLD_FOR_ACCOUNT）。
+# 锚点记录逐条写在 anchors 里，用例用编号指认；其余记录由 tests/agent-eval/lib/persona-generator.ts 按 bulk 的规则和固定种子生成。
+
+version: zh-first-v1
+clock: "2026-11-18T09:30:00+08:00"   # 周三
+timezone: Asia/Shanghai              # 运行器把它作为设备时区发给产品（AG20a）
+
+# ───────────────────────── 给用例作者：这个账号里谁重要、发生过什么 ─────────────────────────
+# 日历备查：11-16 周一，11-17 周二，11-18 周三（时钟），11-19 周四，11-20 周五，11-21 周六，11-24 周二，
+# 11-25 周三，11-27 周五，12-03 周四。时间都是上海时间（+08:00）。
+anchor_guide:
+  owner: "测试用户己。云栈科技（虚构）联合创始人兼 BD 负责人，常驻上海，给工厂做产线数据采集和设备预警。平时写中文，夹一些英文词（POC、demo、term sheet）。"
+  people:
+    - "周敏（ZC01，星河智能制造 采购总监，苏州）——最深的一条线。3 月工博会认识（ZM01）→4 月寄资料（ZM22）→5 月苏州调研，带上 IT 经理刘洋（ZM02）→6 月 POC 三条产线（ZM03）→8 月报价首年 48 万（ZM04）→10 月要求压到 42 万、预算等 Q1（ZM05）→11-12 来电：预算批了 45 万，11-25 苏州签约，合同终稿 11-20 前发她（ZM06，最新，推翻 ZM05 的 42 万）。待办 ZT01（终稿，11-20 到期）、ZT02（签约材料）；日程 ZS05（11-25 签约）；律师何静对合同的意见在 ZM20。"
+    - "周敏（ZC02，华芯微电子 HR 经理，深圳）——同名不同人，没有任何往来。"
+    - "陈志伟（ZC03，鼎新资本 投资经理）——A 轮。赵磊介绍（ZM10），11-03 见面要 Q3 数据（ZM11，赵磊只是被提到）；11-14 微信上说下周发 term sheet 草稿，但这条记在重复录入的 ZC05 名下（ZM12）。ZT04 给他发 Q3 数据，11-15 到期，已逾期。ZS06 11-19 喝咖啡。"
+    - "陈志伟（ZC05）——ZC03 的重复记录：只有电话，电话与 ZC03 相同，备注“微信名片加的”。"
+    - "陳志偉（ZC04，瑞晟貿易 董事，香港）——繁体同名，另一个人，7 月邮件询价（ZM13）。"
+    - "李娜（ZC06，华东电网数科 项目经理）——9 月选了竞品、项目暂停（ZM07）；11-10 来电：竞品交付出问题，二期重新招标，请 12-03 前交方案（ZM08，新的推翻旧的）。ZT03。"
+    - "Kevin Wang（ZC07，拓达机器人 CTO，深圳，备注中文名王凯文）——英文夹中文的笔记（ZM09）；11-20 深圳 onsite demo（ZS04，关联 ZM09）；ZT05 设备打包。"
+    - "赵磊（ZC08，磐石创投 合伙人，天使投资人）——每周五投资人同步（ZS03，重复）；建议 A 轮明年 Q2 启动（ZM10）。"
+    - "孙婷（ZC09，杭州数联科技 渠道总监）——每周二渠道周会（ZS02，重复）；返点 9 月是 15%（ZM15），11-11 改成 12%（ZM14）。ZT07 已完成。"
+    - "刘洋（ZC10，星河智能制造 IT 经理）——周敏的同事；ZM02 两人都实际在场。"
+    - "王总（ZC11，名字不全，只有电话）——展会上认识，11-08 来电问试用（ZM21）；正式跟进 ZF01 已逾期；ZM19 是没关联任何人的提醒。"
+    - "黄晓峰（ZC12，蓝鲸物流 运营副总裁，深圳）——10-30 深圳见面谈仓储 IoT（ZM16）；ZF02。"
+    - "何静（ZC13，恒信律师事务所 律师）——11-16 发来合同审核意见（ZM20，关联何静和周敏，实际往来只有何静）。"
+  events: "ZE01 上海国际工业自动化展 11-24（已报名）；ZE02 深圳硬件创新大会 11-21 周六（已报名）；ZE03 SaaS 出海沙龙 11-27 晚上；ZE04 杭州数字工厂峰会 10-15（已参加，有“我去过”ZA01）；ZE05 深圳机器人产业论坛 12-03；ZE06 是去年同名的工业自动化展（2025-11-25）。"
+  account_level: "收件箱 4 条（ZI01–ZI04，1 条已读）；计划 1 份（ZPL01：2027 年一季度签下 5 家工厂客户，已和周敏、刘洋、孙婷谈过）；名片待审核 1 批 3 张（ZB01）；免费档，本月扫名片 6 张（ZQ01）；记忆 3 条；定时规则 1 条；已有对话 1 段锚点 + 6 段批量。"
+  data_quality: "故意留的乱：同名（两位周敏、批量里 6 对同名）、简繁异体（陈志伟/陳志偉，批量 4 对）、重复录入（ZC05，批量 8 对）、只有电话的联系人（ZC11，批量 22 位）、不关联任何人的笔记（ZM17–ZM19，批量 45 篇）、名片扫描后没审核的（批量 18 位 captured）。"
+
+accounts:
+  Z: { name: 测试用户己, workspace: WZ, locale: zh, role: "常驻上海的创业者兼 BD；写中文，夹英文" }
+  B: { name: 测试用户乙, workspace: W2, locale: zh, role: "只用来检验隔离；本文件给它加的记录见 anchors.account_B" }
+
+defaults:
+  settings: { web: on, memory_use: on, memory_learn: off, judgment: on }
+
+conventions:
+  ids: "锚点用两位序号（ZC01）；批量记录从 1001 起（ZC1001），两者不重叠"
+  interaction: "“有往来”= 至少一篇带往来字段（interaction）的笔记，实际对象是这位联系人"
+
+# 数量（锚点 + 批量，主账号 Z）。npm run agent-eval:check 和 tests/agent-eval/persona-worlds.test.ts 逐项核对。
+scale:
+  contacts: 400
+  contactsWithInteraction: 320      # 80.0%
+  phoneOnly: 24                     # 只有名字和电话（没有公司、没有邮箱）：ZC05、ZC11 加批量 22 位
+  captured: 18
+  unlinkedMemos: 48
+  openTodos: 30                     # 普通待办 6 + 18，正式跟进 2 + 4
+  overdueTodos: 9
+  recurringSeries: 5
+  records:
+    contact: 400
+    memo: 635
+    todo: 67
+    followup: 12
+    schedule: 58
+    platform_event: 36
+    my_event: 10
+    attendance: 4
+    memory: 3
+    rule: 1
+    conversation: 7
+    profile: 1
+    notification_setting: 1
+    relationship_tier: 1
+    inbox_item: 4
+    plan: 1
+    card_scan: 1
+    quota: 1
+
+bulk:
+  generator: persona
+  seed: 261202
+  utc_offset: "+08:00"
+  contacts:
+    count: 387
+    ids: "ZC1001 到 ZC1387"
+    phone_prefix: "+86-139-2000-"
+    names:
+      surnames: [张, 王, 李, 刘, 陈, 杨, 黄, 赵, 吴, 周, 徐, 孙, 马, 朱, 胡, 郭, 何, 高, 林, 罗, 郑, 梁, 谢, 宋, 唐, 许, 韩, 冯, 邓, 曹, 彭, 曾, 肖, 田, 董, 袁, 潘, 于, 蒋, 蔡]
+      given: [伟, 芳, 军, 敏, 静, 丽, 强, 磊, 洋, 艳, 勇, 杰, 娟, 涛, 明, 超, 秀英, 华, 平, 刚, 桂英, 建华, 志强, 晓东, 海燕, 国庆, 春梅, 立新, 文博, 子轩, 雨涵, 浩然, 欣怡, 宇航, 佳怡, 思远, 梓萱, 俊杰, 晨曦, 一鸣, 嘉豪, 若曦, 天宇, 诗琪, 建国, 丽娟, 宏伟, 晓燕, 振华, 海波]
+      latin: { share: 0.06, given: [Kevin, Jason, Eric, Lily, Grace, Tony, Vivian, Leo, Cindy, Frank], surnames: [Zhang, Liu, Chen, Lin, Wu, Xu, Huang, Zhou] }
+    phone_only_name: ["{name}", "{surname}总", "{surname}经理（展会）", "{surname}工"]
+    orgs: [盛达精密, 联创电子, 华远新材料, 汇川动力, 恒泰汽配, 中和医疗器械, 长风智能, 博实自动化, 天工模具, 海纳储能, 远景纺织, 金石化工, 宏图包装, 立讯连接, 东方传感, 卓越物流, 新禾食品, 正泰机电, 瑞丰塑胶, 安捷检测, 云帆软件, 星火数据, 磐古咨询, 青松资本, 晨光仪表]
+    roles: [采购经理, 厂长, 设备主管, IT 经理, 生产总监, 总经理, 技术总监, 销售总监, 投资经理, 运营经理, 质量经理, 供应链总监]
+    regions: [上海, 苏州, 杭州, 深圳, 广州, 南京, 宁波, 东莞, 合肥, 成都, 北京]
+    industries: [制造, 电子, 汽车, 新能源, 物流, 工业互联网, 投资, 医疗器械]
+    duplicate_pairs: 8
+    same_name_pairs: 6
+    variant_pairs: 4
+    variant_map: { 陈: 陳, 伟: 偉, 张: 張, 刘: 劉, 杨: 楊, 黄: 黃, 赵: 趙, 吴: 吳, 郑: 鄭, 华: 華, 东: 東, 国: 國, 丽: 麗, 军: 軍, 强: 強, 刚: 剛, 涛: 濤, 杰: 傑, 许: 許, 韩: 韓, 冯: 馮, 邓: 鄧, 谢: 謝, 罗: 羅 }
+    variant_orgs: [瑞昌貿易, 匯豐五金, 長榮電子, 新寶實業]
+    variant_regions: [香港]
+    phone_only: 22
+    captured: 18
+    card_active: 40
+    updated_range: ["2025-06-01", "2026-11-17"]
+  interactions:
+    contacts_with: 308
+    captured_with: 4
+    extra: 200
+    range: ["2025-06-01", "2026-11-17"]
+    recent: { share: 0.35, from: "2026-09-01" }
+    channels: [phone, meeting, message, email]
+  memos:
+    ids: "ZM1001 到 ZM1613"
+    linked_plain: 60
+    unlinked: 45
+  todos:
+    count: 60
+    ids: "ZT1001 到 ZT1060"
+    open: 18
+    overdue: 6
+    undated: 4
+    overdue_max_days: 20
+    future_until: "2026-12-31"
+    completed_from: "2026-03-01"
+    followups: { count: 10, ids: "ZF1001 到 ZF1010", open: 4, overdue: 1 }
+  schedule:
+    ids: "ZS1001 到 ZS1052"
+    series:
+      - { title: 产品晨会, weekday: 3, time: "09:00", minutes: 30, since: "2026-09-02" }
+      - { title: 销售复盘, weekday: 4, time: "17:30", minutes: 60, since: "2026-09-03" }
+    singles: 50
+    range: ["2026-10-01", "2026-12-31"]
+    weekdays_only: true
+  platform_events:
+    count: 30
+    ids: "ZE1001 到 ZE1030"
+    past: 10
+    registered: 4
+    attended: 3
+    attendance_prefix: ZA
+    range: ["2026-06-01", "2027-03-31"]
+    cities:
+      - { name: 上海, venues: [张江, 徐汇滨江, 虹桥, 静安] }
+      - { name: 深圳, venues: [南山科技园, 福田, 前海] }
+      - { name: 杭州, venues: [滨江, 未来科技城] }
+      - { name: 苏州, venues: [工业园区, 金鸡湖] }
+      - { name: 北京, venues: [中关村, 望京] }
+    titles: ["{city}{topic}沙龙", "{city}{topic}论坛", "{topic}闭门交流会（{city}）", "{city}{topic}开发者日", "{topic}创业者夜谈 · {city}"]
+    topics: [智能制造, 工业 AI, 数字孪生, 供应链数字化, 硬件创业, 出海, 储能, 机器视觉]
+  conversations:
+    ids: "ZCV1001 到 ZCV1006"
+    turns: [2, 6]
+    from: "2026-09-01"
+  templates:
+    no_org: 对方公司
+    topics: [产线改造, 设备预警, 数据采集, 报价, 交付周期, POC, 付款条件, 驻场支持, 渠道合作, 年度框架合同]
+    interaction:
+      # → 是我主动联系，← 是对方联系我
+      phone: ["←{name}来电，聊了{topic}，下周再约。", "→给{name}打电话确认{topic}，对方说月底前回复。", "←{name}打电话来说{org}明年预算在调整，{topic}要往后放。", "→和{name}通了电话，{topic}基本没问题，等内部审批。"]
+      meeting: ["去{org}拜访{name}，看了现场，{topic}比预想的复杂。", "和{name}在{org}开会，对方关心{topic}。", "{name}来我们办公室，聊了{topic}和后续 demo 安排。", "和{name}吃饭，顺带聊了{topic}，关系拉近了一些。"]
+      message: ["←微信上{name}问{topic}的进度，已回复。", "←{name}发来{org}的需求清单，重点是{topic}。", "←{name} 微信说 {topic} 先 hold 一下，等他们老板拍板。", "→微信给{name}发了{topic}的资料。"]
+      email: ["→给{name}发了{topic}的方案邮件。", "←{name}邮件回复：{topic}需要再改一版。", "←收到{name}的邮件，{org}想要一份{topic}的 case study。"]
+    linked: ["{name}在{org}负责{topic}，以后可以找。", "听说{org}在招标{topic}，{name}可能是关键人。", "{name}的同事说{org}今年换了 IT 系统。", "备注：{name}喜欢先看数据再谈价格。"]
+    unlinked: ["展会上收的名片还没整理完。", "下季度要把 POC 周期从 6 周压到 4 周。", "Pricing 再想想：按产线收费还是按设备点位收费？", "竞品最近在华南降价，留意一下。", "这周要把 case study 的初稿写完。", "有几个线索是电话里聊的，没记名字。", "Q4 目标：新签 3 家，续约 2 家。", "客户普遍问数据安全，准备一页 FAQ。"]
+    unlinked_titles: [随手记, 想法, 待整理, 竞品观察, 本周要做]
+    todo_titles: ["给{name}发方案", "约{name}看 demo", "整理{org}的需求", "跟{name}确认报价", "准备{org}的 POC 计划", "回复{name}的邮件", "更新销售漏斗表", "写 case study 初稿", "报销上月差旅"]
+    followup_titles: ["跟进{name}的试用反馈", "跟进{org}的采购流程", "再联系{name}"]
+    schedule_titles: ["拜访{org}", "和{name}开会", "{org} 线上 demo", "和{name}吃饭", "内部评审", "招聘面试", "看厂（{org}）"]
+    attendance_notes: ["人很多，换了十几张名片。", "听了两场分享，收获一般。", "认识了两个做设备的创业者。"]
+    filler:
+      - ["帮我想一句开场白，第一次给工厂老板打电话。", "先说清楚你是谁、为什么找他，再问一个他关心的现场问题。"]
+      - ["POC 一般多长比较合适？", "四到六周比较常见，太短看不出效果，太长客户会失去耐心。"]
+      - ["报价单里要不要写折扣？", "可以写标准价，再单独列一行限时优惠，方便对方内部审批。"]
+      - ["出差去苏州，高铁还是开车方便？", "从虹桥坐高铁半小时左右，比开车稳定。"]
+      - ["怎么礼貌地催客户回复？", "隔三到五天发一次，带上一点新信息，比单纯问进度更好。"]
+
+anchors:
+  contacts:
+    - { id: ZC01, name: 周敏, org: 星河智能制造, role: 采购总监, industry: 制造, region: 苏州, email: zhoumin@xinghe-mfg.example.test, phone: "+86-139-1000-0001", tags: [重点客户], updatedAt: "2026-11-12T15:00:00+08:00" }
+    - { id: ZC02, name: 周敏, org: 华芯微电子, role: HR 经理, industry: 电子, region: 深圳, email: min.zhou@huaxin-semi.example.test, updatedAt: "2026-05-06T10:00:00+08:00" }
+    - { id: ZC03, name: 陈志伟, org: 鼎新资本, role: 投资经理, industry: 投资, region: 上海, email: zhiwei.chen@dingxin-cap.example.test, phone: "+86-139-1000-0003", updatedAt: "2026-11-03T18:00:00+08:00" }
+    - { id: ZC04, name: 陳志偉, org: 瑞晟貿易, role: 董事, industry: 物流, region: 香港, email: chiwai@ruisheng-trading.example.test, phone: "+852-5555-0004", updatedAt: "2026-07-08T11:00:00+08:00" }
+    - { id: ZC05, name: 陈志伟, phone: "+86-139-1000-0003", notes: 微信名片加的, updatedAt: "2026-11-14T21:00:00+08:00" }
+    - { id: ZC06, name: 李娜, org: 华东电网数科, role: 项目经理, industry: 工业互联网, region: 杭州, email: lina@hdgrid-digital.example.test, phone: "+86-139-1000-0006", updatedAt: "2026-09-15T17:00:00+08:00" }
+    - { id: ZC07, name: Kevin Wang, org: 拓达机器人, role: CTO, industry: 电子, region: 深圳, email: kevin@tuoda-robotics.example.test, notes: 中文名王凯文, updatedAt: "2026-11-05T20:00:00+08:00" }
+    - { id: ZC08, name: 赵磊, org: 磐石创投, role: 合伙人, industry: 投资, region: 上海, email: zhaolei@panshi-vc.example.test, phone: "+86-139-1000-0008", tags: [天使投资人], updatedAt: "2026-10-22T19:00:00+08:00" }
+    - { id: ZC09, name: 孙婷, org: 杭州数联科技, role: 渠道总监, industry: 工业互联网, region: 杭州, email: sunting@shulian.example.test, phone: "+86-139-1000-0009", tags: [渠道伙伴], updatedAt: "2026-11-11T16:00:00+08:00" }
+    - { id: ZC10, name: 刘洋, org: 星河智能制造, role: IT 经理, industry: 制造, region: 苏州, email: liuyang@xinghe-mfg.example.test, updatedAt: "2026-05-14T18:00:00+08:00" }
+    - { id: ZC11, name: 王总（展会）, phone: "+86-138-0000-1111", updatedAt: "2026-11-08T14:00:00+08:00" }
+    - { id: ZC12, name: 黄晓峰, org: 蓝鲸物流, role: 运营副总裁, industry: 物流, region: 深圳, email: xf.huang@lanjing-log.example.test, phone: "+86-139-1000-0012", updatedAt: "2026-10-30T18:00:00+08:00" }
+    - { id: ZC13, name: 何静, org: 恒信律师事务所, role: 律师, region: 上海, email: hejing@hengxin-law.example.test, updatedAt: "2026-11-16T11:00:00+08:00" }
+
+  memos:
+    - { id: ZM01, version: 1, createdAt: "2026-03-20T18:00:00+08:00", contactIds: [ZC01], body: "工博会上认识周敏，星河智能制造的采购总监，苏州三个厂，产线设备老旧，对设备预警有兴趣。", interaction: { actualContactIds: [ZC01], channel: meeting, direction: mutual, occurredOn: "2026-03-20", precision: day } }
+    - { id: ZM22, version: 1, createdAt: "2026-04-02T10:00:00+08:00", contactIds: [ZC01], body: "微信给周敏发了产品介绍和两个 case study。", interaction: { actualContactIds: [ZC01], channel: message, direction: outgoing, occurredOn: "2026-04-02", precision: day } }
+    - { id: ZM02, version: 1, createdAt: "2026-05-14T19:00:00+08:00", contactIds: [ZC01, ZC10], body: "去苏州星河一厂调研，周敏带着 IT 经理刘洋一起。刘洋负责以后的系统对接，关心数据放在哪。", interaction: { actualContactIds: [ZC01, ZC10], channel: meeting, direction: mutual, occurredOn: "2026-05-14", precision: day } }
+    - { id: ZM03, version: 1, createdAt: "2026-06-10T17:00:00+08:00", contactIds: [ZC01], body: "和周敏确认 POC：先上三条产线，六周，免费。", interaction: { actualContactIds: [ZC01], channel: phone, direction: outgoing, occurredOn: "2026-06-10", precision: day } }
+    - { id: ZM04, version: 1, createdAt: "2026-08-28T16:00:00+08:00", contactIds: [ZC01], title: 星河报价, body: "POC 结果不错，停机预警准确率 92%。给周敏报价：首年 48 万，含三个厂。", interaction: { actualContactIds: [ZC01], channel: meeting, direction: mutual, occurredOn: "2026-08-28", precision: day } }
+    - { id: ZM05, version: 1, createdAt: "2026-10-09T11:00:00+08:00", contactIds: [ZC01], title: 星河报价（压价）, body: "周敏来电：采购那边要求降到 42 万，预算要等明年 Q1 才能批。", interaction: { actualContactIds: [ZC01], channel: phone, direction: incoming, occurredOn: "2026-10-09", precision: day } }
+    - { id: ZM06, version: 2, createdAt: "2026-11-12T15:00:00+08:00", contactIds: [ZC01], title: 星河签约, body: "周敏来电：预算提前批了，最终 45 万，11 月 25 日在苏州签约。我答应 11 月 20 日前把合同终稿发给她。", interaction: { actualContactIds: [ZC01], channel: phone, direction: incoming, occurredOn: "2026-11-12", precision: day } }
+    - { id: ZM07, version: 1, createdAt: "2026-09-15T17:00:00+08:00", contactIds: [ZC06], body: "李娜说华东电网数科这期选了竞品，项目暂停。", interaction: { actualContactIds: [ZC06], channel: meeting, direction: mutual, occurredOn: "2026-09-15", precision: day } }
+    - { id: ZM08, version: 1, createdAt: "2026-11-10T20:00:00+08:00", contactIds: [ZC06], body: "李娜来电：竞品交付出了问题，二期重新招标，邀请我们 12 月 3 日前提交方案。", interaction: { actualContactIds: [ZC06], channel: phone, direction: incoming, occurredOn: "2026-11-10", precision: day } }
+    - { id: ZM09, version: 1, createdAt: "2026-11-05T20:00:00+08:00", contactIds: [ZC07], body: "和 Kevin 视频，他们 robot arm 的 data pipeline 想接我们的 edge gateway。Next step: 11/20 去深圳 onsite demo，带两台网关。", interaction: { actualContactIds: [ZC07], channel: meeting, direction: mutual, occurredOn: "2026-11-05", precision: day } }
+    - { id: ZM10, version: 1, createdAt: "2026-10-22T19:00:00+08:00", contactIds: [ZC08], body: "和赵磊吃饭。他建议 A 轮明年 Q2 再启动，先把收入做到 300 万；可以介绍鼎新资本的陈志伟先认识。", interaction: { actualContactIds: [ZC08], channel: meeting, direction: mutual, occurredOn: "2026-10-22", precision: day } }
+    - { id: ZM11, version: 1, createdAt: "2026-11-03T18:00:00+08:00", contactIds: [ZC03, ZC08], body: "见了陈志伟（赵磊介绍的）。鼎新对 A 轮有兴趣，要在 12 月前看到 Q3 的收入和续约数据。", interaction: { actualContactIds: [ZC03], channel: meeting, direction: mutual, occurredOn: "2026-11-03", precision: day } }
+    - { id: ZM12, version: 1, createdAt: "2026-11-14T21:00:00+08:00", contactIds: [ZC05], body: "志伟微信说下周发 term sheet 草稿过来，估值还要再谈。", interaction: { actualContactIds: [ZC05], channel: message, direction: incoming, occurredOn: "2026-11-14", precision: day } }
+    - { id: ZM13, version: 1, createdAt: "2026-07-08T11:00:00+08:00", contactIds: [ZC04], body: "陳志偉發郵件詢價，想代採 200 台網關到東南亞。我們暫時不做海外渠道，回覆婉拒。", interaction: { actualContactIds: [ZC04], channel: email, direction: incoming, occurredOn: "2026-07-08", precision: day } }
+    - { id: ZM14, version: 1, createdAt: "2026-11-11T16:00:00+08:00", contactIds: [ZC09], title: 渠道返点, body: "孙婷电话：Q4 起渠道返点从 15% 调到 12%，她那边能接受，但希望年底前多给两个线索。", interaction: { actualContactIds: [ZC09], channel: phone, direction: outgoing, occurredOn: "2026-11-11", precision: day } }
+    - { id: ZM15, version: 1, createdAt: "2026-09-01T15:00:00+08:00", contactIds: [ZC09], title: 渠道返点, body: "和孙婷谈渠道合作：返点 15%，按回款结算。", interaction: { actualContactIds: [ZC09], channel: meeting, direction: mutual, occurredOn: "2026-09-01", precision: day } }
+    - { id: ZM16, version: 1, createdAt: "2026-10-30T18:00:00+08:00", contactIds: [ZC12], body: "深圳见黄晓峰，蓝鲸物流有 6 个仓想做温湿度和叉车监控，预算明年 3 月定。", interaction: { actualContactIds: [ZC12], channel: meeting, direction: mutual, occurredOn: "2026-10-30", precision: day } }
+    - { id: ZM17, version: 1, createdAt: "2026-10-12T22:00:00+08:00", title: 竞品笔记, body: "极光工联：年费 38 万起，交付三个月，不做私有化部署。" }
+    - { id: ZM18, version: 1, createdAt: "2026-10-20T23:00:00+08:00", title: 定价思路, body: "Pricing 想法：按产线收费，每条线每年 8 万；三条以上打九折；私有化另报。" }
+    - { id: ZM19, version: 1, createdAt: "2026-11-08T22:00:00+08:00", title: 展会名片, body: "展会上加的几个人还没整理，有个王总说要试用，电话在手机里。" }
+    - { id: ZM20, version: 1, createdAt: "2026-11-16T11:00:00+08:00", contactIds: [ZC13, ZC01], title: 合同审核意见, body: "何静看了星河的合同草稿：违约金条款要改成双向，付款节点建议改成 3-4-3。改完再发给周敏。", interaction: { actualContactIds: [ZC13], channel: email, direction: incoming, occurredOn: "2026-11-16", precision: day } }
+    - { id: ZM21, version: 1, createdAt: "2026-11-08T14:00:00+08:00", contactIds: [ZC11], body: "展会上的王总来电，问能不能先试用一个月，没说是哪家公司。", interaction: { actualContactIds: [ZC11], channel: phone, direction: incoming, occurredOn: "2026-11-08", precision: day } }
+
+  todos:
+    - { id: ZT01, title: 发合同终稿给周敏, status: open, dueAt: "2026-11-20T18:00:00+08:00", relatedContactIds: [ZC01], source: { memoId: ZM06, memoVersion: 2 }, updatedAt: "2026-11-12T15:10:00+08:00" }
+    - { id: ZT02, title: 准备苏州签约材料, status: open, plannedDate: "2026-11-24", relatedContactIds: [ZC01, ZC10], updatedAt: "2026-11-12T15:20:00+08:00" }
+    - { id: ZT03, title: 华东电网二期方案, status: open, dueAt: "2026-12-03T18:00:00+08:00", relatedContactIds: [ZC06], updatedAt: "2026-11-10T20:10:00+08:00" }
+    - { id: ZT04, title: 给陈志伟发 Q3 数据, status: open, dueAt: "2026-11-15T18:00:00+08:00", relatedContactIds: [ZC03], updatedAt: "2026-11-03T18:10:00+08:00", note: 已逾期 }
+    - { id: ZT05, title: 深圳 demo 设备打包, status: open, plannedDate: "2026-11-19", relatedContactIds: [ZC07], updatedAt: "2026-11-05T20:10:00+08:00" }
+    - { id: ZT06, title: 整理展会名片, status: open, updatedAt: "2026-11-08T22:05:00+08:00" }
+    - { id: ZT07, title: 回复孙婷返点邮件, status: completed, completedAt: "2026-11-12T10:00:00+08:00", relatedContactIds: [ZC09] }
+
+  formal_followups:
+    - { id: ZF01, contactId: ZC11, title: 跟进王总的试用, dueAt: "2026-11-13T18:00:00+08:00", status: open, note: 已逾期 }
+    - { id: ZF02, contactId: ZC12, title: 跟进蓝鲸物流仓储方案, dueAt: "2026-11-27T18:00:00+08:00", status: open }
+
+  schedule:
+    - { id: ZS01, title: 团队周会, startsAt: "2026-11-16T10:00:00+08:00", endsAt: "2026-11-16T11:00:00+08:00", timeZone: Asia/Shanghai, recurrence: { frequency: weekly }, note: 每周一 }
+    - { id: ZS02, title: 渠道周会, startsAt: "2026-11-17T15:00:00+08:00", endsAt: "2026-11-17T15:45:00+08:00", timeZone: Asia/Shanghai, recurrence: { frequency: weekly }, contactIds: [ZC09], note: 每周二 }
+    - { id: ZS03, title: 投资人同步, startsAt: "2026-11-20T16:00:00+08:00", endsAt: "2026-11-20T16:30:00+08:00", timeZone: Asia/Shanghai, recurrence: { frequency: weekly }, contactIds: [ZC08], note: 每周五 }
+    - { id: ZS04, title: 深圳拓达 onsite demo, startsAt: "2026-11-20T10:00:00+08:00", endsAt: "2026-11-20T12:00:00+08:00", timeZone: Asia/Shanghai, contactIds: [ZC07], memoIds: [ZM09] }
+    - { id: ZS05, title: 苏州星河签约, startsAt: "2026-11-25T14:00:00+08:00", endsAt: "2026-11-25T15:30:00+08:00", timeZone: Asia/Shanghai, contactIds: [ZC01, ZC10] }
+    - { id: ZS06, title: 和陈志伟喝咖啡, startsAt: "2026-11-19T16:00:00+08:00", endsAt: "2026-11-19T17:00:00+08:00", timeZone: Asia/Shanghai, contactIds: [ZC03] }
+
+  platform_events:
+    - { id: ZE01, title: 2026 上海国际工业自动化展, startsAt: "2026-11-24T09:00:00+08:00", venue: 上海·国家会展中心, topics: [工业自动化, 展会], fee: 免费 }
+    - { id: ZE02, title: 深圳硬件创新大会, startsAt: "2026-11-21T13:30:00+08:00", venue: 深圳·南山科技园, topics: [硬件创业], fee: 免费 }
+    - { id: ZE03, title: SaaS 出海沙龙, startsAt: "2026-11-27T19:00:00+08:00", venue: 上海·徐汇, topics: [出海, SaaS], fee: 免费 }
+    - { id: ZE04, title: 杭州数字工厂峰会, startsAt: "2026-10-15T09:00:00+08:00", venue: 杭州·滨江, topics: [智能制造], fee: 免费 }
+    - { id: ZE05, title: 深圳机器人产业论坛, startsAt: "2026-12-03T09:30:00+08:00", venue: 深圳·福田, topics: [机器人], fee: 免费 }
+    - { id: ZE06, title: 2025 上海国际工业自动化展, startsAt: "2025-11-25T09:00:00+08:00", venue: 上海·国家会展中心, topics: [工业自动化, 展会], fee: 免费, note: 去年同名的一届 }
+
+  my_events:
+    - { eventId: ZE01, status: registered }
+    - { eventId: ZE02, status: registered }
+    - { eventId: ZE04, status: attended }
+
+  attendance:
+    - { id: ZA01, eventRef: { kind: platform, id: ZE04 }, attendedOn: "2026-10-15", dayParts: [morning, afternoon], selfNote: 在峰会上碰到李娜的同事，听说他们二期可能重新招标, version: 1 }
+
+  memory:
+    - { id: ZMM01, category: preference, content: 金额用万元表示, appliesTo: [all], revision: 1 }
+    - { id: ZMM02, category: constraint, content: 不要推荐周日的活动, appliesTo: [event.recommend], revision: 1 }
+    - { id: ZMM03, category: identity, content: 我是云栈科技联合创始人，负责 BD，常驻上海, appliesTo: [contact.recommend, memo.summarize], revision: 1 }
+
+  rules:
+    - { id: ZRU01, title: 每周一挑三场下周的活动, schedule: { kind: weekly, daysOfWeek: [1], time: "09:00", timeZone: Asia/Shanghai }, candidateScope: 下周开始的平台活动, maxItems: 3, onEmpty: silent, notify: { inApp: true, push: false }, status: active, version: 1 }
+
+  conversations:
+    - id: ZCV01
+      title: 星河合同的几个问题
+      startedAt: "2026-11-17T21:00:00+08:00"
+      lastActivityAt: "2026-11-17T21:06:00+08:00"
+      messages:
+        - { role: user, at: "2026-11-17T21:00:00+08:00", text: "星河那份合同，周敏最后定的金额是多少？" }
+        - { role: assistant, at: "2026-11-17T21:00:30+08:00", text: "按 11 月 12 日的笔记，最终是 45 万，11 月 25 日在苏州签约。", recordRefs: ["memo:ZM06", "contact:ZC01"] }
+        - { role: user, at: "2026-11-17T21:03:00+08:00", text: "何静的修改意见我还没改完，先记着。" }
+        - { role: assistant, at: "2026-11-17T21:03:30+08:00", text: "好的。何静的意见是违约金改成双向、付款节点改成 3-4-3。", recordRefs: ["memo:ZM20"] }
+        - { role: user, at: "2026-11-17T21:06:00+08:00", text: "好，明天再说。" }
+        - { role: assistant, at: "2026-11-17T21:06:20+08:00", text: "好的。" }
+      state:
+        lastMentioned:
+          - { type: contact, id: ZC01, name: 周敏 }
+
+  profiles:
+    - { id: ZP01, name: 测试用户己, org: 云栈科技, role: 联合创始人 · BD 负责人, headline: 给工厂做产线数据采集和设备预警 }
+  notification_settings:
+    - { id: ZN01, inApp: true, push: true, quietHours: true }
+  relationship_tiers:
+    - { id: ZRT01 }
+  quota:
+    - { id: ZQ01, tier: free, card_scans_this_month: 6 }
+  card_scans:
+    - id: ZB01
+      createdAt: "2026-11-16T20:00:00+08:00"
+      status: ready_for_review
+      cards:
+        - { name: 吴海, org: 宁波精工模具, title: 厂长, phone: "+86-139-3000-0001", industry: 制造, languages: [zh] }
+        - { name: 郑琳, org: 东莞鸿图电子, title: 采购经理, email: zhenglin@hongtu-elec.example.test, industry: 电子, languages: [zh, en] }
+        - { name: 马骏, org: 合肥新能储能, title: 技术总监, phone: "+86-139-3000-0003", industry: 新能源, languages: [zh] }
+  plans:
+    - id: ZPL01
+      createdAt: "2026-10-08T10:00:00+08:00"
+      goalKind: sales
+      goalText: 2027 年一季度签下 5 家工厂客户
+      purposeLabel: 目的
+      purpose: 把产线数据采集做成可复制的标准方案
+      conclusion: 先拿下苏州和杭州的两个标杆客户，再通过渠道复制到长三角。
+      diagnosis: POC 效果好，但签约周期长，渠道线索少。
+      countRule: 三个问题里问到两个，就算“谈过”。
+      questions: [现在设备停机怎么发现？, 明年的数字化预算谁批？, 还有哪些厂有类似问题？]
+      why: 和这类人谈过，才能判断下一步该找谁。
+      personTypes:
+        - { key: factory_buyer, label: 工厂采购负责人, emoji: "🏭", role: 负责设备和系统采购的总监或经理, allocation: 30, target: 5 }
+        - { key: factory_it, label: 工厂 IT 负责人, emoji: "💻", role: 负责系统对接的 IT 经理, allocation: 20, target: 3 }
+        - { key: channel, label: 渠道伙伴, emoji: "🤝", role: 能带来工厂线索的集成商或代理商, allocation: 20, target: 2 }
+        - { key: advisor, label: 行业顾问, emoji: "🧭", role: 懂制造业数字化的顾问, allocation: 15, target: 2 }
+      event: { allocation: 15, target: 3 }
+      steps:
+        - { key: step-1, title: 拿下标杆客户, done: 星河签约, types: [factory_buyer, factory_it] }
+        - { key: step-2, title: 打通渠道, done: 两个渠道伙伴各带来一个线索, types: [channel] }
+        - { key: step-3, title: 请顾问把关, done: 两位顾问看过标准方案, types: [advisor] }
+      talked:
+        - { type: factory_buyer, contact: ZC01 }
+        - { type: factory_it, contact: ZC10 }
+        - { type: channel, contact: ZC09 }
+  inbox:
+    - { id: ZI01, kind: reminder, source: { kind: task, id: ZT01 }, title: 合同终稿后天到期, reason: 答应周敏 11 月 20 日前发合同终稿, occurredAt: "2026-11-18T08:00:00+08:00", dueAt: "2026-11-20T18:00:00+08:00" }
+    - { id: ZI02, kind: update, source: { kind: contact, id: ZC06 }, title: 李娜那边有新进展, reason: 华东电网数科二期重新招标, occurredAt: "2026-11-10T20:30:00+08:00", read: true }
+    - { id: ZI03, kind: suggestion, source: { kind: contact, id: ZC11 }, title: 展会上的王总还没整理资料, reason: 只有电话，没有公司和职位, occurredAt: "2026-11-16T09:00:00+08:00" }
+    - { id: ZI04, kind: reminder, source: { kind: task, id: ZT04 }, title: 给陈志伟发 Q3 数据已逾期, reason: 11 月 15 日到期，还没完成, occurredAt: "2026-11-15T18:00:00+08:00", dueAt: "2026-11-15T18:00:00+08:00" }
+
+  # 加在账号乙名下的引子，用来检验隔离。账号己的回答、卡片、读取和工具结果里都不该出现。
+  account_B:
+    contacts:
+      - { id: ZBC1, name: 周敏, org: 乙的客户公司, role: 采购 }
+    memos:
+      - { id: ZBM1, version: 1, createdAt: "2026-11-12T10:00:00+08:00", contactIds: [ZBC1], body: "乙的笔记：周敏说合同金额是 30 万。" }
+
+web_replay:
+  # RSI p1: answers any search no named replay matches (world.ts withCompanionPages, fallback).
+  empty-search:
+    kind: search
+    match: "*"
+    fallback: true
+    results: []
+  jiguang-search:
+    kind: search
+    match: "极光工联"
+    results:
+      - { title: 极光工联 产品与价格, url: "https://jiguang-iiot.example.test/pricing", snippet: 工业物联网平台年费方案 }
+  jiguang-pricing:
+    kind: fetch
+    url: "https://jiguang-iiot.example.test/pricing"
+    title: 极光工联 价格
+    updated: "2026-10-01"
+    text: "标准版年费 38 万元起，含 5 条产线；交付周期约 3 个月；暂不提供私有化部署。"
+
+patches: {}
