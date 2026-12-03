@@ -169,7 +169,7 @@ test("routes: R17 screens behind the right gates; old operations pages redirect 
   assert.match(read("events/center.tsx"), /withOrbitPrivateRoute\(withOnlineOnlyRoute\(NsHostCenterScreen\)\)/);
   assert.match(read("events/[id]/operations.tsx"), /withOrbitPrivateRoute\(withOnlineOnlyRoute\(NsHostOperationsScreen\)\)/);
   const checkIn = read("events/[id]/operations/check-in.tsx");
-  assert.match(checkIn, /withOrbitPrivateRoute\(HostCheckInScreen\)/);
+  assert.match(checkIn, /withOrbitPrivateRoute\(NsHostCheckInScreen\)/);
   assert.doesNotMatch(checkIn, /withOnlineOnlyRoute/, "check-in works offline (queue + cached roster)");
   for (const [file, seg] of [["events/[id]/operations/admission.tsx", "people"], ["events/[id]/operations/experience.tsx", "overview"], ["events/[id]/operations/roles.tsx", "overview"], ["events/[id]/analytics.tsx", "report"]] as const) assert.match(read(file), new RegExp(`LegacyOperationsRedirect to="${seg}"`), file);
   assert.match(read("o/[slug].tsx"), /NsPublicScreen/);

@@ -10,7 +10,7 @@ import { HostSeatBand, HostSectionTitle, OperationsSearch, PersonAvatar } from "
 
 export type CheckInRow = {
   id: string; initial: string; name: string; org?: string; detail: string;
-  pending?: string; at?: string; action?: { label: string; run: () => void; primary?: boolean; disabled?: boolean };
+  pending?: string; at?: string; action?: { label: string; accessibilityLabel?: string; run: () => void; primary?: boolean; disabled?: boolean };
 };
 export type CheckInGroup = { label?: string; rows: readonly CheckInRow[] };
 export type CheckInViewModel = {
@@ -92,7 +92,7 @@ function RosterRow({ row }: { row: CheckInRow }) {
       </View>
     </View>
     {row.at ? <OpsText kind="meta">{row.at}</OpsText> : null}
-    {row.action ? <UiPressable accessibilityRole="button" disabled={row.action.disabled} onPress={row.action.run}
+    {row.action ? <UiPressable accessibilityRole="button" accessibilityLabel={row.action.accessibilityLabel} disabled={row.action.disabled} onPress={row.action.run}
       style={[s.action, row.action.primary && { backgroundColor: c.acc, boxShadow: c.primaryShadow }]}>
       <OpsText kind="small" style={{ fontWeight: "600", color: row.action.primary ? "#ffffff" : dark ? c.acc : "#4551b4" }}>{row.action.label}</OpsText>
     </UiPressable> : null}
