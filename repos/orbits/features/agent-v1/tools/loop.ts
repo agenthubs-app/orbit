@@ -24,7 +24,8 @@ import { callToolModel, type ChatMessage, type ToolCall } from "./model";
 import { systemPrompt, TOOLS_PROMPT_VERSION } from "./prompt";
 import { ALL_TOOLS, ASK_USER, HANDLERS, REPLY, TURN_TOOLS } from "./registry";
 import { CURSOR_AFTER, idOf, readOne } from "./records";
-import { decodeCursor, encodeCursor, keepViews, localDay, memoryInEffect, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
+import { memoryInEffect } from "./context";
+import { decodeCursor, encodeCursor, keepViews, localDay, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import type { ToolCardRecord } from "./writes";
 import type { CardOperationIntent } from "../../agent/runtime/card-operations";
 
@@ -54,7 +55,7 @@ export interface ToolsTurnExtras {
   /** A click on an option this engine offered (the label and the record it points at). */
   picked?: { label: string; ref?: string } | null;
   /** Overrides of the limits (tests). */
-  limits?: Partial<typeof TOOL_LOOP_LIMITS>;
+  limits?: Partial<Record<keyof typeof TOOL_LOOP_LIMITS, number>>;
 }
 
 const languageOfMessage = (text: string, locale: string): Language => (/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text) ? "ja" : /\p{Script=Han}/u.test(text) ? "zh" : /[A-Za-z]/u.test(text) ? "en" : locale.startsWith("ja") ? "ja" : locale.startsWith("en") ? "en" : "zh");
@@ -143,6 +144,8 @@ function stateText(turn: ToolTurn, references: readonly { id: string; type: stri
 interface ReplyArgs {
   language?: unknown;
   blocks?: unknown;
+  /** v2 core: one question asked after the answer. */
+  ask?: unknown;
 }
 
 interface Built {
@@ -524,6 +527,9 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   turn.earlierRefs = earlierRefsOf(turn, history);
   const oneStep = limits.modelCalls === 1 ? "\n\nThis turn has a single step: answer now with reply, without reading records or the web. Do what can be done from the message and the conversation, and say plainly which part was not done this time and that the user can ask for it again (never mention steps, budgets, limits or functions)." : "";
   const messages: ChatMessage[] = [{ content: `${systemPrompt({ locale: input.locale, now: turn.now, state: stateText(turn, references, cards, history), timeZone })}${oneStep}`, role: "system" }];
+  // MERGE HOOK (v2-reads): contextMessage(turn) from tools/context.ts — memories in effect and the user's own profile —
+  // goes here as ONE fixed message before the first history / user message (not in the system prompt, so the prefix
+  // stays cacheable), e.g. `const context = await contextMessage(turn); if (context) messages.push({ content: context, role: "user" });`
   const memos = turn.sessionState?.toolTurns ?? [];
   const answers = history.filter((message) => message.role === "assistant");
   for (const message of history) {
@@ -632,7 +638,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
         }
         built = candidate;
         asked = question;
-        if (question) emitTrace({ source: question.source, type: "tools.answer_with_question" });
+        if (question) emitTrace({ asks: question.source, type: "tools.answer_with_question" });
         messages.push({ content: "{\"ok\":true}", role: "tool", tool_call_id: call.id });
         continue;
       }
@@ -869,7 +875,7 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
   const intentsText = JSON.stringify(turn.intents);
   const dependsOnQuestion = Boolean(asked?.options.some((option) => option.ref && intentsText.includes(option.ref.slice(option.ref.indexOf(":") + 1))));
   const cardWithQuestion = !asked || asked.source === "held" || (asked.source === "reply" && !dependsOnQuestion);
-  if (!cardWithQuestion && turn.intents.length) emitTrace({ source: asked?.source, type: "tools.card_waits_for_question" });
+  if (!cardWithQuestion && turn.intents.length) emitTrace({ asks: asked?.source, type: "tools.card_waits_for_question" });
   if (turn.intents.length && cardWithQuestion && deps.cards) {
     try {
       actionPreview = await deps.cards.freeze({ intents: turn.intents, locale: input.locale === language || !["zh", "ja", "en"].includes(language) ? input.locale : language, requestId: input.requestId, sessionId: input.sessionId });

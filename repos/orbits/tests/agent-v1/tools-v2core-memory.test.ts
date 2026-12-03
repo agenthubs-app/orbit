@@ -8,7 +8,8 @@ import test from "node:test";
 import { listMemories } from "../../features/agent-v1/tools/account";
 import { searchEvents } from "../../features/agent-v1/tools/events";
 import { runToolsTurn } from "../../features/agent-v1/tools/loop";
-import { memoryInEffect, newToolTurn } from "../../features/agent-v1/tools/turn";
+import { memoryInEffect } from "../../features/agent-v1/tools/context";
+import { newToolTurn } from "../../features/agent-v1/tools/turn";
 import { graphKit, recordAccessOf } from "./graph-kit";
 import { A, smallWorld } from "./read-kit";
 

@@ -9,8 +9,9 @@ import { eventFactsOf } from "../domains/event/read";
 import { defined } from "../domains/record-adapter";
 import type { RecordView } from "../domains/types";
 import { compact, itemOf } from "./present";
+import { memoryInEffect } from "./context";
 import type { Args, ListResult } from "./records";
-import { bool, boundOf, decodeCursor, encodeCursor, keepViews, limitOf, localDay, memoryInEffect, str, ToolArgumentError, type ToolTurn } from "./turn";
+import { bool, boundOf, decodeCursor, encodeCursor, keepViews, limitOf, localDay, str, ToolArgumentError, type ToolTurn } from "./turn";
 
 function visible(event: CanonicalEventRecord, actorId: string, denied: ReadonlySet<string>): boolean {
   if (event.archivedAt || denied.has(event.eventId)) return false;

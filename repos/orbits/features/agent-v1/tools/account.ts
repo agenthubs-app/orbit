@@ -11,9 +11,10 @@
  * Every function reads through ToolAccountAccess, which the executor configures; tests replace it.
  */
 import type { FeatureMode } from "../../../shared/config/feature-mode";
+import { memoryInEffect } from "./context";
 import { compact } from "./present";
 import type { Args } from "./records";
-import { bool, limitOf, memoryInEffect, str, type ToolTurn } from "./turn";
+import { bool, limitOf, str, type ToolTurn } from "./turn";
 import { localWhen } from "./present";
 
 export interface ToolAccountAccess {

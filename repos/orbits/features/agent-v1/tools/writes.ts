@@ -204,7 +204,6 @@ export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<st
   const held: Held[] = [];
   for (const op of ops) {
     const action = str(op.action) ?? "create";
-    onlyKeys(op, TODO_KEYS[action] ?? ["action"], `to-do ${action}`);
     if (action === "create") {
       const title = str(op.title);
       if (!title) throw new ToolArgumentError("a new to-do needs a title");
