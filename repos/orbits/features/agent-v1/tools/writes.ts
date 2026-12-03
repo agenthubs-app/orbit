@@ -121,6 +121,10 @@ async function eventLinksOf(turn: ToolTurn, value: unknown): Promise<{ ref: { ki
   return out;
 }
 
+/** v5c: what a card says for a person / an event whose name cannot be read (never its id). */
+const UNNAMED: Record<"zh" | "ja" | "en", { person: string; event: string }> = { en: { event: "another event", person: "another contact" }, ja: { event: "別のイベント", person: "別の連絡先" }, zh: { event: "另一场活动", person: "另一位联系人" } };
+const localeOf = (turn: ToolTurn): "zh" | "ja" | "en" => (turn.input.locale.startsWith("ja") ? "ja" : turn.input.locale.startsWith("en") ? "en" : "zh");
+
 /** v5c (P3a): a list of names for ids, from the names given and the contacts read this turn (the id when none). */
 const nameFor = (turn: ToolTurn, id: string, known: Record<string, string> = {}): string => known[id] ?? (text(turn.views.get(`contact:${id}`)?.fields.displayName) || id);
 
@@ -525,7 +529,7 @@ async function todoEventLinks(turn: ToolTurn, view: RecordView, op: Record<strin
   const added = await eventLinksOf(turn, op.add_events);
   const removed = await eventLinksOf(turn, op.remove_events);
   const names = new Map([...added, ...removed].map((event) => [keyOf(event.ref), event.name]));
-  for (const ref of current) if (!names.has(keyOf(ref))) names.set(keyOf(ref), String(turn.views.get(`event:${ref.id}`)?.fields.title ?? (await catalogEvents(turn, { ids: [ref.id] }).catch(() => []))[0]?.fields.title ?? ref.id));
+  for (const ref of current) if (!names.has(keyOf(ref))) names.set(keyOf(ref), String(turn.views.get(`event:${ref.id}`)?.fields.title ?? (await catalogEvents(turn, { ids: [ref.id] }).catch(() => []))[0]?.fields.title ?? UNNAMED[localeOf(turn)].event));
   const notLinked = removed.filter((event) => !current.some((ref) => keyOf(ref) === keyOf(event.ref)));
   if (notLinked.length) throw new ToolArgumentError(`the to-do "${title}" is not linked to ${notLinked.map((event) => `"${event.name}"`).join(", ")}; nothing was proposed for it`);
   const after = [...current.filter((ref) => !removed.some((event) => keyOf(event.ref) === keyOf(ref))), ...added.map((event) => event.ref).filter((ref) => !current.some((other) => keyOf(other) === keyOf(ref)))];
@@ -627,7 +631,10 @@ async function noteInteraction(turn: ToolTurn, op: Record<string, unknown>, held
     if (await withdrawPending(turn, view.id)) return "withdrawn";
     throw new ToolArgumentError(`nothing would change: the note "${title}" (${view.ref}) already records this interaction. Nothing was proposed; tell the user it is already recorded there and show that note (its ref in refs).`);
   }
-  const names = Object.fromEntries(contactIds.map((id) => [id, nameFor(turn, id, Object.fromEntries(met.map((person) => [person.id, person.name])))]));
+  // every person on the note by name (the card says who is only mentioned) — never an id on the card
+  const known: Record<string, string> = Object.fromEntries(met.map((person) => [person.id, person.name]));
+  for (const id of contactIds) if (!known[id] && !text(turn.views.get(`contact:${id}`)?.fields.displayName)) known[id] = text((await readOne(turn, "contact", id).catch(() => null))?.fields.displayName) || UNNAMED[localeOf(turn)].person;
+  const names = Object.fromEntries(contactIds.map((id) => [id, nameFor(turn, id, known)]));
   const quote = str(op.quote);
   const sentence = quote && wordsKey(String(view.fields.body ?? "")).includes(wordsKey(quote)) ? quote : undefined;
   if (quote && !sentence) emitTrace({ type: "tools.note_quote_not_in_note" });
@@ -741,7 +748,7 @@ async function schedulePeople(turn: ToolTurn, view: RecordView, op: Record<strin
   const added = await peopleOf(turn, op.add_people);
   const removed = await peopleOf(turn, op.remove_people);
   const known = Object.fromEntries([...added, ...removed].map((person) => [person.id, person.name]));
-  for (const id of current) if (!known[id]) known[id] = text((await readOne(turn, "contact", id).catch(() => null))?.fields.displayName) || id;
+  for (const id of current) if (!known[id]) known[id] = text((await readOne(turn, "contact", id).catch(() => null))?.fields.displayName) || UNNAMED[localeOf(turn)].person;
   const notOn = removed.filter((person) => !current.includes(person.id));
   if (notOn.length) throw new ToolArgumentError(`${notOn.map((person) => person.name).join(", ")} ${notOn.length > 1 ? "are" : "is"} not on "${String(view.fields.title ?? "")}"; nothing was proposed for it`);
   const after = [...current.filter((id) => !removed.some((person) => person.id === id)), ...added.map((person) => person.id).filter((id) => !current.includes(id))];
@@ -833,8 +840,7 @@ async function contactExtra(turn: ToolTurn, view: RecordView, op: Record<string,
   const industryNow = (Array.isArray(row?.customTags) ? (row!.customTags as unknown[]) : []).find((tag): tag is string => typeof tag === "string" && tag.startsWith("行业:"))?.slice(3).trim() || null;
   const industry = op.industry === null ? null : str(op.industry);
   if (op.industry !== undefined && industry !== undefined && industry !== industryNow) out.industry = industry;
-  const locale = turn.input.locale.startsWith("ja") ? "ja" : turn.input.locale.startsWith("en") ? "en" : "zh";
-  const lines = [...strList(op.remark), ...strList(op.department).map((value) => DEPARTMENT_LINE[locale](value))];
+  const lines = [...strList(op.remark), ...strList(op.department).map((value) => DEPARTMENT_LINE[localeOf(turn)](value))];
   const saved = new Set(String(row?.notes ?? "").split(/\r?\n/u).map((line) => line.trim()));
   const fresh = [...new Set(lines.filter((line) => !saved.has(line)))];
   if (fresh.length) out.appendNotes = fresh;

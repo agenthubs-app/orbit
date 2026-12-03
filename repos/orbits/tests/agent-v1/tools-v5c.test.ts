@@ -212,6 +212,22 @@ test("B: the call a saved note tells of is recorded on that note (memo.update), 
   await assert.rejects(proposeNote(turnOf("x"), { ops: [{ action: "update", body: "补一句", ref: "memo:note:m32" }] }), (error: Error) => error.message.includes(NOT_SUPPORTED));
 });
 
+test("B (paid check FN-009): everyone on the note is named on the card — a person only mentioned is read for the name, never shown as an id", async () => {
+  const mentioned = (withContact: boolean) => {
+    const world = smallWorld();
+    world.records = world.records.map((record) => (record.id === "note:m32" ? { ...record, payload: { note: { ...(record.payload.note as Record<string, unknown>), contactIds: ["contact:c17", "contact:c21"] } } } : record));
+    if (withContact) world.records.push(contact(A, "contact:c21", "陈一鸣"));
+    return world;
+  };
+  for (const [world, locale, word] of [[mentioned(true), "zh", "陈一鸣"], [mentioned(false), "zh", "另一位联系人"], [mentioned(false), "ja", "別の連絡先"]] as const) {
+    const turn = turnOf("用 11 月 10 日笔记更新我和小林的往来", world, {}, locale);
+    await proposeNote(turn, { ops: [{ action: "update", interaction: { channel: "phone", day: "2026-11-10", direction: "incoming", people: ["contact:contact:c17"] }, ref: "memo:note:m32" }] });
+    const op = await prepareCardOperation({ actionId: "a1", index: 0, intent: turn.intents[0], locale, reader: todoReader as never, revision: 1 });
+    assert.match(op!.preview, new RegExp(word, "u"));
+    assert.doesNotMatch(JSON.stringify(op!.display) + op!.preview, /contact:/u, "no id on the card");
+  }
+});
+
 function contactRecord(id: string, payload: Record<string, unknown>): LiveRecord<Record<string, unknown>> {
   return { collectionName: "contacts", createdAt: "2026-10-01T00:00:00.000Z", evidenceIds: [], lifecycleState: "active", payload: { accountId: A, displayName: "松井 亮", id, organization: "北辰物产", role: "総務課長", version: 3, ...payload }, recordId: id, sourceId: "s", sourceType: "manual", updatedAt: "2026-10-01T00:00:00.000Z", userId: A, workspaceId: "workspace:test" };
 }
