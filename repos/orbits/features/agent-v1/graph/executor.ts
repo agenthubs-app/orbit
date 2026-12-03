@@ -372,7 +372,8 @@ export function cardHistoryOf(runtime: AgentRuntimeService, now: () => string): 
       const frozen = new Map(ops.map((op) => [op.operationId, op] as const));
       out.push({
         intents: preview.operations.map((op) => (frozen.has(op.operationId) ? carriedIntentOf(frozen.get(op.operationId)!, ops) : null)),
-        operations: preview.operations.map((op) => ({ capability: op.capability, status: op.status, text: op.text, ...(op.target ? { target: op.target } : {}), ...(receipts.get(op.operationId)?.resultRef ? { resultRef: receipts.get(op.operationId)!.resultRef! } : {}) })),
+        // agent-v1 tools v5c: each item's values before the change (for an undo of a change)
+        operations: preview.operations.map((op) => ({ capability: op.capability, status: op.status, text: op.text, ...(op.target ? { target: op.target } : {}), ...(receipts.get(op.operationId)?.resultRef ? { resultRef: receipts.get(op.operationId)!.resultRef! } : {}), ...(frozen.get(op.operationId)?.before ? { before: { ...frozen.get(op.operationId)!.before } } : {}) })),
         requestId,
         status: preview.status,
         title: preview.title,

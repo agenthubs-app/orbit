@@ -25,7 +25,7 @@ import { emitTrace, evalSetting } from "../observability/trace";
 import { cardLineOf } from "../propose/copy";
 import { callToolModel, type ChatMessage, type ToolCall } from "./model";
 import { systemPromptParts, TOOLS_PROMPT_VERSION } from "./prompt";
-import { ALL_TOOLS, ASK_USER, HANDLERS, REPLY, TURN_TOOLS } from "./registry";
+import { ALL_TOOLS, ASK_USER, HANDLERS, readNameOf, REPLY, TURN_TOOLS } from "./registry";
 import { CURSOR_AFTER, idOf, readOne } from "./records";
 import { contextMessage } from "./context";
 import { hasToolMarkup, refsIn, replyArgsInText, replyParamsInText, stripInternals, stripToolMarkup } from "./hygiene";
@@ -631,7 +631,8 @@ export function statedList(reads: TurnLog["reads"], text: string, views: Readonl
   if (!claims.length) return null;
   const groups = new Map<string, { kind: string; refs: string[]; total: number }>();
   for (const read of reads) {
-    const kind = KIND_OF_TOOL[read.name];
+    // v5c: a merged function's call counts as the listing it is (list_notes kind interaction: interactions)
+    const kind = KIND_OF_TOOL[readNameOf(read.name, read.args)];
     if (!kind || read.failed || read.total === undefined || read.args.count_only === true || !read.refs?.length) continue;
     const { cursor: _cursor, limit: _limit, ...rest } = read.args;
     const key = `${read.name}:${JSON.stringify(rest)}`;
@@ -1177,7 +1178,7 @@ async function runTool(turn: ToolTurn, call: ToolCall, log: TurnLog): Promise<st
     const shown = shaped.shown as { total?: unknown; returned?: unknown } | null;
     const total = typeof shown?.total === "number" ? shown.total : undefined;
     const returned = typeof shown?.returned === "number" ? shown.returned : undefined;
-    if (total !== undefined) log.pages.push({ returned, tool: call.function.name, total });
+    if (total !== undefined) log.pages.push({ returned, tool: readNameOf(call.function.name, args), total });
     const items = (shaped.shown as { items?: unknown } | null)?.items;
     const itemRefs = Array.isArray(items) ? items.flatMap((item) => (item && typeof (item as { ref?: unknown }).ref === "string" ? [(item as { ref: string }).ref] : [])) : [];
     const brought = broughtOf(shaped.shown);

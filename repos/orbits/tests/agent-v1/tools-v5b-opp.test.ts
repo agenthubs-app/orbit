@@ -94,7 +94,7 @@ test("the six are offered to the main model with one set of words, each limited 
     assert.ok(OPP_NOTES[name].length > 40);
   }
   assert.equal(OPP_TOOLS.length, 6);
-  assert.equal(TOOLS_PROMPT_VERSION, "tools@v5b");
+  assert.equal(TOOLS_PROMPT_VERSION, "tools@v5c");
   assert.match(systemPromptParts({ locale: "zh", now: NOW, state: "", timeZone: "Asia/Tokyo" }).fixed, /Never for a lookup of one person, record or day\./u);
 });
 

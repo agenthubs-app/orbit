@@ -25,6 +25,8 @@ export type TodoField = (typeof TODO_FIELDS)[number];
  */
 export interface TodoFromMemo {
   relatedContactIds?: string[];
+  /** agent-v1 tools v5c: the events a new to-do is about (platform or private), linked when it is created. */
+  relatedEventRefs?: { kind: "platform" | "private"; id: string }[];
   sourceNoteId?: string;
   sourceNoteVersion?: number;
   notes?: string;
@@ -39,6 +41,8 @@ export interface TodoCreateShown {
   sentence?: string;
   /** The deadline was said as a day only ("最迟 11 月 25 日"): the card shows the day, not a time. */
   dueDayOnly?: boolean;
+  /** agent-v1 tools v5c: the linked events' names, in the order of relatedEventRefs. */
+  events?: string[];
 }
 
 export type TodoOperationIntent =
@@ -173,7 +177,9 @@ export function todoOperationText(op: Pick<AgentActionOperationPayload, "capabil
     // AG21c (R54): the text line names everything the card row names — the people the to-do is linked to too.
     const related = Array.isArray(after.relatedContactIds) ? (after.relatedContactIds as string[]).map((id) => shown.names?.[id] ?? "").filter(Boolean) : [];
     const people = related.length ? `${FROM_MEMO[locale].about} ${related.join(FROM_MEMO[locale].join)}` : "";
-    return words.create(String(after.title ?? ""), [details, people].filter(Boolean).join(locale === "en" ? ", " : "，"));
+    const named = eventNames(after, shown);
+    const events = named.length ? `${FROM_MEMO[locale].event} ${named.join(FROM_MEMO[locale].join)}` : "";
+    return words.create(String(after.title ?? ""), [details, people, events].filter(Boolean).join(locale === "en" ? ", " : "，"));
   }
   const before = (op.before ?? {}) as Record<string, unknown>;
   const title = String((op.shown as Record<string, unknown> | undefined)?.title ?? "");
@@ -205,6 +211,9 @@ export function todoOperationDisplay(op: Pick<AgentActionOperationPayload, "capa
     // AG10: a to-do from a memo also shows who it is about and the memo's sentence it comes from.
     const related = Array.isArray(after.relatedContactIds) ? (after.relatedContactIds as string[]) : [];
     if (related.length) rows.push({ after: related.map((id) => shown.names?.[id] ?? id).join(FROM_MEMO[locale].join), field: "relatedContactIds", label: FROM_MEMO[locale].about });
+    // agent-v1 tools v5c: the events it is linked to
+    const events = eventNames(after, shown);
+    if (events.length) rows.push({ after: events.join(FROM_MEMO[locale].join), field: "relatedEventRefs", label: FROM_MEMO[locale].event });
     if (shown.sentence) rows.push({ after: FROM_MEMO[locale].from(shown.sourceTitle ?? "", shown.sentence), field: "sourceNoteId", label: FROM_MEMO[locale].fromLabel });
     return { change: "create", record: words.record(String(after.title ?? "")), rows };
   }
@@ -216,11 +225,17 @@ export function todoOperationDisplay(op: Pick<AgentActionOperationPayload, "capa
   };
 }
 
-const FROM_MEMO: Record<CardLocale, { about: string; dueBy: string; fromLabel: string; join: string; from: (title: string, sentence: string) => string }> = {
-  en: { about: "About", dueBy: "Due by", from: (title, sentence) => `${title ? `note "${title}": ` : ""}"${sentence}"`, fromLabel: "From", join: ", " },
-  ja: { about: "関連", dueBy: "期限（この日まで）", from: (title, sentence) => `${title ? `メモ「${title}」：` : ""}「${sentence}」`, fromLabel: "元のメモ", join: "、" },
-  zh: { about: "关联人", dueBy: "最迟", from: (title, sentence) => `${title ? `笔记「${title}」：` : ""}「${sentence}」`, fromLabel: "出自", join: "、" },
+const FROM_MEMO: Record<CardLocale, { about: string; dueBy: string; event: string; fromLabel: string; join: string; from: (title: string, sentence: string) => string }> = {
+  en: { about: "About", dueBy: "Due by", event: "Event", from: (title, sentence) => `${title ? `note "${title}": ` : ""}"${sentence}"`, fromLabel: "From", join: ", " },
+  ja: { about: "関連", dueBy: "期限（この日まで）", event: "関連イベント", from: (title, sentence) => `${title ? `メモ「${title}」：` : ""}「${sentence}」`, fromLabel: "元のメモ", join: "、" },
+  zh: { about: "关联人", dueBy: "最迟", event: "关联活动", from: (title, sentence) => `${title ? `笔记「${title}」：` : ""}「${sentence}」`, fromLabel: "出自", join: "、" },
 };
+
+/** agent-v1 tools v5c: a new to-do's linked events by name (the frozen names; the id when a name is missing). */
+function eventNames(after: Record<string, unknown>, shown: TodoCreateShown): string[] {
+  const refs = Array.isArray(after.relatedEventRefs) ? (after.relatedEventRefs as { id?: unknown }[]) : [];
+  return refs.map((ref, index) => shown.events?.[index] ?? String(ref?.id ?? "")).filter(Boolean);
+}
 
 function localDay(instant: string, timeZone: string): string {
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { day: "2-digit", month: "2-digit", timeZone, year: "numeric" }).formatToParts(new Date(instant)).map((part) => [part.type, part.value]));
@@ -270,7 +285,7 @@ export async function prepareTodoOperation(input: {
     const fromMemo = Boolean(intent.set.sourceNoteId);
     const after = fromMemo
       ? clean({ dueAt: intent.set.dueAt ?? null, notes: intent.set.notes, plannedDate: intent.set.plannedDate ?? null, relatedContactIds: intent.set.relatedContactIds?.length ? [...intent.set.relatedContactIds] : undefined, sourceNoteId: intent.set.sourceNoteId, sourceNoteVersion: intent.set.sourceNoteVersion, title: intent.set.title })
-      : clean({ dueAt: intent.set.dueAt, plannedDate: intent.set.plannedDate, relatedContactIds: intent.set.relatedContactIds?.length ? [...intent.set.relatedContactIds] : undefined, title: intent.set.title });
+      : clean({ dueAt: intent.set.dueAt, plannedDate: intent.set.plannedDate, relatedContactIds: intent.set.relatedContactIds?.length ? [...intent.set.relatedContactIds] : undefined, relatedEventRefs: intent.set.relatedEventRefs?.length ? intent.set.relatedEventRefs.map((ref) => ({ ...ref })) : undefined, title: intent.set.title });
     const op: AgentActionOperationPayload = {
       ...base,
       after,

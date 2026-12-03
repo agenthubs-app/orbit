@@ -163,7 +163,7 @@ test("fix 5: web_search says never translate or paraphrase the user's words, and
   assert.match(description, /exactly as they wrote them \(never translate or paraphrase them\)/u);
   assert.doesNotMatch(description, /such as role or official site/u);
   assert.match(description, /For a person in the user's records, search their company, not their name/u);
-  assert.equal(TOOLS_PROMPT_VERSION, "tools@v5b");
+  assert.equal(TOOLS_PROMPT_VERSION, "tools@v5c");
 });
 
 /* ── fix 6: free or not, and the other kinds' counts ──────────────── */

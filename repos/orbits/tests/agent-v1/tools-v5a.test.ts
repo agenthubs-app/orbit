@@ -207,12 +207,14 @@ test("fix 8: with another item on the waiting card, the new card carries only th
 
 test("decisions 2–5 are in the fixed rules; prompt version tools@v5a", () => {
   const { fixed } = systemPromptParts({ locale: "zh", now: NOW, state: "", timeZone: "Asia/Tokyo" });
-  assert.equal(TOOLS_PROMPT_VERSION, "tools@v5b");
+  assert.equal(TOOLS_PROMPT_VERSION, "tools@v5c");
   assert.match(fixed, /pick directly and say in one sentence which criteria you used/u);
   assert.match(fixed, /offer a web search in one sentence; do not search the web unless the user asks/u);
   assert.match(fixed, /last contact with someone counts notes about them too/u);
   assert.match(fixed, /give both times — the user's and the other party's local time/u);
-  assert.match(fixed, /people_summary/u);
+  // v5c: several people go to about_person with refs (people_summary folded in)
+  assert.match(fixed, /about_person with all their refs in one call/u);
+  assert.doesNotMatch(fixed, /people_summary|get_account|list_rules|list_card_scans|list_interactions/u);
 });
 
 test("decision 3: an empty catalog result says so and offers the web, never searches", async () => {
@@ -269,7 +271,8 @@ test("opportunity b: people_summary — several people in one call, last contact
   assert.deepEqual(people[0].open_todo_items?.map((item) => item.title), ["给小林发修订报价"]);
   assert.equal(result.not_found, 1);
   assert.doesNotMatch(JSON.stringify(result), /小林诚|cb1|example\.test|\+81/u);
-  assert.ok(READ_TOOLS.some((tool) => tool.function.name === "people_summary"));
+  // v5c: offered as about_person with refs
+  assert.ok(READ_TOOLS.some((tool) => tool.function.name === "about_person" && "refs" in (tool.function.parameters as { properties: Record<string, unknown> }).properties));
 });
 
 /* ── opportunity c: same name, another company ──────────────────────── */

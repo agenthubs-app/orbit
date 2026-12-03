@@ -92,7 +92,8 @@ test("a deployment limit above the loop's own never raises it; the full list is 
 
 test("the turn's list holds every function once, the reads a forget / pause needs included", () => {
   const all = TURN_TOOLS.map((tool) => tool.function.name);
-  assert.ok(all.includes("list_memories") && all.includes("list_rules") && all.includes("propose_memory_or_rule"));
+  // v5c: scheduled tasks are read with list_memories (list_rules folded in)
+  assert.ok(all.includes("list_memories") && !all.includes("list_rules") && all.includes("propose_memory_or_rule"));
   assert.equal(all.length, new Set(all).size);
 });
 

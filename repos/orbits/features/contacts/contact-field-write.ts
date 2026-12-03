@@ -67,6 +67,10 @@ export interface ApplyContactFieldValuesInput {
   source: ContactFieldWriteSource;
   /** 追加到联系人备注末尾的几行（已有备注里出现过的行不重复追加）。不进字段历史。 */
   appendNoteLines?: readonly string[];
+  /** agent-v1 tools v5c：所在地（payload.location）；null 清空。不进字段历史。 */
+  setLocation?: string | null;
+  /** agent-v1 tools v5c：行业标签（customTags 里的「行业:」那一个，换成这一个）；null 去掉。不进字段历史。 */
+  setIndustryTag?: string | null;
   /** 「在该活动认识」：联系人还没记着活动时才补上（与名片 `fillEmptyMetEvent` 同一口径）。 */
   fillMetEvent?: { eventId: string; title?: string | null } | null;
   /** 0146：行业等补全值，按名片并入的规则写（`mergeIntoExisting`：只补空、只替换 `ai`）。 */
@@ -89,6 +93,9 @@ export interface ApplyContactFieldValuesResult {
   /** AG12：写入后的联系人版本（没有写入时是读到的版本）。 */
   version: number;
 }
+
+/** agent-v1 tools v5c: the industry tag prefix of the contact pages (「行业:<industry>」). */
+const INDUSTRY_TAG = "行业:";
 
 function text(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value.trim() : null;
@@ -158,7 +165,29 @@ function nextPayload(record: ContactRecord, input: ApplyContactFieldValuesInput,
 
   const enrichmentChanged = input.fillEnrichment?.length ? applyEnrichedValues(payload, input.fillEnrichment, at, { mergeIntoExisting: true }).length > 0 : false;
 
-  if (!changed.length && !notesChanged && !metEventChanged && !enrichmentChanged) return null;
+  // agent-v1 tools v5c: the place and the industry tag, only when asked (undefined: untouched)
+  let placeChanged = false;
+  if (input.setLocation !== undefined) {
+    const next = text(input.setLocation);
+    if (text(payload.location) !== next) {
+      if (next === null) delete payload.location;
+      else payload.location = next;
+      placeChanged = true;
+    }
+  }
+  let industryChanged = false;
+  if (input.setIndustryTag !== undefined) {
+    const tags = Array.isArray(payload.customTags) ? payload.customTags.filter((tag): tag is string => typeof tag === "string") : [];
+    const kept = tags.filter((tag) => !tag.startsWith(INDUSTRY_TAG));
+    const next = text(input.setIndustryTag);
+    const nextTags = next ? [...kept, `${INDUSTRY_TAG}${next}`] : kept;
+    if (JSON.stringify(nextTags) !== JSON.stringify(tags)) {
+      payload.customTags = nextTags;
+      industryChanged = true;
+    }
+  }
+
+  if (!changed.length && !notesChanged && !metEventChanged && !enrichmentChanged && !placeChanged && !industryChanged) return null;
   if (changed.length) payload.fieldHistory = history.slice(-CONTACT_FIELD_HISTORY_LIMIT);
   return { changed, payload };
 }

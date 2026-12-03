@@ -283,7 +283,8 @@ export async function catalogEvents(turn: ToolTurn, input: { from?: string; to?:
   if (!records) return [];
   const denied = new Set(records.deniedReads?.() ?? []);
   const actorId = turn.input.actorId;
-  const events = input.ids ? (records.eventsByIds ? await records.eventsByIds(input.ids) : []) : records.listEvents ? await records.listEvents() : [];
+  // v5c: without a by-id read, the named ones are picked from the catalog (as search_events does)
+  const events = input.ids ? (records.eventsByIds ? await records.eventsByIds(input.ids) : records.listEvents ? (await records.listEvents()).filter((event) => input.ids!.includes(event.eventId)) : []) : records.listEvents ? await records.listEvents() : [];
   return events
     .filter((event) => visible(event, actorId, denied))
     .map(platformView)

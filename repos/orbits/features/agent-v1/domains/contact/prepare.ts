@@ -23,10 +23,12 @@ import {
   CONTACT_IMPORT,
   CONTACT_RESTORE,
   CONTACT_UPDATE,
+  CONTACT_EXTRA_FIELDS,
   CONTACT_FIELDS,
   isContactCapability,
   type ContactCardReader,
   type ContactEffect,
+  type ContactExtraChange,
   type ContactFieldName,
   type ContactOperationIntent,
   type ContactSnapshot,
@@ -46,6 +48,8 @@ const DAY_MS = 86_400_000;
 interface Words {
   contact: (name: string) => string;
   label: Record<ContactFieldName, string>;
+  /** agent-v1 tools v5c: the rows beside the five fields — place, industry, a line added to the remarks. */
+  extraLabel: { location: string; industry: string; notes: string };
   empty: string;
   sep: string;
   join: string;
@@ -92,6 +96,7 @@ const WORDS: Record<CardLocale, Words> = {
     keptNotes: "Linked notes",
     keptTodos: "Linked to-dos",
     label: { displayName: "Name", email: "Email", organization: "Company", phone: "Phone", role: "Title" },
+    extraLabel: { industry: "Industry", location: "Place", notes: "Added to remarks" },
     noName: "(no name)",
     quote: (title) => `"${title}"`,
     restore: (name, facts) => `Restore contact "${name}"${facts ? ` (${facts})` : ""} — the same contact as before`,
@@ -126,6 +131,7 @@ const WORDS: Record<CardLocale, Words> = {
     keptNotes: "関連するメモ",
     keptTodos: "関連するタスク",
     label: { displayName: "氏名", email: "メール", organization: "会社", phone: "電話", role: "役職" },
+    extraLabel: { industry: "業界", location: "所在地", notes: "メモ欄に追記" },
     noName: "（名前なし）",
     quote: (title) => `「${title}」`,
     restore: (name, facts) => `連絡先「${name}」${facts ? `（${facts}）` : ""}を元に戻す（以前と同じ連絡先）`,
@@ -160,6 +166,7 @@ const WORDS: Record<CardLocale, Words> = {
     keptNotes: "关联的笔记",
     keptTodos: "关联的待办",
     label: { displayName: "姓名", email: "邮箱", organization: "公司", phone: "电话", role: "职位" },
+    extraLabel: { industry: "行业", location: "所在地", notes: "备注里添加" },
     noName: "（没有姓名）",
     quote: (title) => `「${title}」`,
     restore: (name, facts) => `恢复联系人「${name}」${facts ? `（${facts}）` : ""}，恢复的是原来这一位`,
@@ -296,16 +303,41 @@ export async function prepareContactOperation(input: {
     after[field] = next;
   }
   const fields = Object.keys(after) as ContactFieldName[];
-  if (!fields.length) return null;
-  const rows = fields.map((field) => ({ after: after[field] ?? words.empty, before: before[field] ?? words.empty, field, label: words.label[field] }));
+  // agent-v1 tools v5c: place and industry (only when they change) and lines added to the remarks (only new lines)
+  const extra = intent.extra ?? {};
+  const extraBefore: Partial<Record<(typeof CONTACT_EXTRA_FIELDS)[number], string | null>> = {};
+  const extraAfter: Partial<Record<(typeof CONTACT_EXTRA_FIELDS)[number], string | null>> = {};
+  for (const field of CONTACT_EXTRA_FIELDS) {
+    if (!(field in extra)) continue;
+    const next = extra[field] === null ? null : extra[field]?.trim() || null;
+    const now = contact[field] ?? null;
+    if (now === next) continue;
+    extraBefore[field] = now;
+    extraAfter[field] = next;
+  }
+  const saved = new Set((contact.notes ?? "").split(/\r?\n/u).map((line) => line.trim()));
+  const lines = [...new Set((extra.appendNotes ?? []).map((line) => line.trim()).filter((line) => line && !saved.has(line)))];
+  const extraFields = Object.keys(extraAfter) as (typeof CONTACT_EXTRA_FIELDS)[number][];
+  if (!fields.length && !extraFields.length && !lines.length) return null;
+  const rows = [
+    ...fields.map((field) => ({ after: after[field] ?? words.empty, before: before[field] ?? words.empty, field, label: words.label[field] })),
+    ...extraFields.map((field) => ({ after: extraAfter[field] ?? words.empty, before: extraBefore[field] ?? words.empty, field, label: words.extraLabel[field] })),
+    ...(lines.length ? [{ after: lines.join(words.join), field: "notes", label: words.extraLabel.notes }] : []),
+  ];
+  const changes = [
+    ...fields.map((field) => words.change(words.label[field], before[field] ?? words.empty, after[field] ?? words.empty)),
+    ...extraFields.map((field) => words.change(words.extraLabel[field], extraBefore[field] ?? words.empty, extraAfter[field] ?? words.empty)),
+    ...(lines.length ? [`${words.extraLabel.notes} ${lines.map(words.quote).join(words.join)}`] : []),
+  ];
+  const extraPayload = extraFields.length || lines.length ? { extra: { ...extraAfter, ...(lines.length ? { appendNotes: lines } : {}) }, extraBefore: { ...extraBefore } } : {};
   return {
     ...head,
-    after: { ...after },
-    before: { ...before },
+    after: { ...after, ...extraAfter, ...(lines.length ? { notesAdded: lines } : {}) },
+    before: { ...before, ...extraBefore },
     display: { change: "update", record: words.contact(contact.displayName), rows },
-    payload: { before: { ...before }, contactId: contact.id, expectedVersion: contact.version, shown: { displayName: contact.displayName }, values: { ...after } },
+    payload: { before: { ...before }, contactId: contact.id, expectedVersion: contact.version, shown: { displayName: contact.displayName }, values: { ...after }, ...extraPayload },
     preconditions: { targetExists: true, versionToken: String(contact.version) },
-    preview: words.update(contact.displayName, fields.map((field) => words.change(words.label[field], before[field] ?? words.empty, after[field] ?? words.empty)).join(words.join)),
+    preview: words.update(contact.displayName, changes.join(words.join)),
     shown: { displayName: contact.displayName },
     targetRef: { collection: "contacts", id: contact.id },
   };
@@ -337,8 +369,11 @@ export function contactIntentOf(op: AgentActionOperationPayload): ContactOperati
       const after = (op.after ?? {}) as Record<string, string>;
       return { capability: CONTACT_CREATE, set: { ...after, displayName: String(after.displayName ?? "") } };
     }
-    case CONTACT_UPDATE:
-      return target ? { capability: CONTACT_UPDATE, set: { ...((payload.values ?? op.after ?? {}) as Record<string, string | null>) }, targetId: target } : null;
+    case CONTACT_UPDATE: {
+      // agent-v1 tools v5c: the place / industry / remarks change goes with the intent too
+      const extra = payload.extra && typeof payload.extra === "object" ? (JSON.parse(JSON.stringify(payload.extra)) as ContactExtraChange) : null;
+      return target ? { capability: CONTACT_UPDATE, set: { ...((payload.values ?? op.after ?? {}) as Record<string, string | null>) }, targetId: target, ...(extra ? { extra } : {}) } : null;
+    }
     case CONTACT_DELETE:
       return target ? { capability: CONTACT_DELETE, effects: ((shown.effects ?? []) as ContactEffect[]).map((effect) => ({ ...effect })), ...(typeof shown.moreEffects === "number" ? { moreEffects: shown.moreEffects } : {}), targetId: target } : null;
     case CONTACT_RESTORE:
