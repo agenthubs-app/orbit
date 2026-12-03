@@ -1,5 +1,5 @@
 {
- "_note": "NS イベント（events-mobile.html）。App 状态栏 47（16e）比画板 44 多 3：页面区 app = design + 3。长页按首屏 + 两段滚动后分区比；滚动后 App 的固定顶栏（壳层 + 页名，到 y 149）不在比较区内：区 = 顶栏下沿的细线之下（App 150）到标签栏上沿，design = 147 + 滚动量。标签栏：画板 1 y 1497、画板 3 y 1484，App 844 − 42 − 62 = 740。画板 2 底部面板：画板贴画框底（y 389，高 455），App 贴屏幕底 → 844 − 455 = 389；面板上方的页面区 design 44..386 ↔ app 47..389。开发包从 Metro 拉 11 MB 字体，等 20 s。",
+ "_note": "NS イベント（events-mobile.html）。App 状态栏 47（16e）比画板 44 多 3：页面区 app = design + 3。长页按首屏 + 两段滚动后分区比；滚动后 App 的固定顶栏（壳层 + 页名，到 y 149）不在比较区内：区 = 顶栏下沿的细线之下（App 150）到标签栏上沿，design = 147 + 滚动量。标签栏：画板 1 y 1513、画板 3 y 1500，App 844 − 42 − 62 = 740。画板 2 底部面板：画板贴画框底（y 389，高 455），App 贴屏幕底 → 844 − 455 = 389；面板上方的页面区 design 44..386 ↔ app 47..389。开发包从 Metro 拉 11 MB 字体，等 20 s。 C3b: current 36px period tabs replace the former 20px heading; footer design crops follow the resulting +16px height.",
  "attribution": "events-attribution.json",
  "views": [
   {
@@ -65,7 +65,7 @@
     {
      "name": "tab",
      "design": [
-      1497,
+      1513,
       62
      ],
      "app": [
@@ -171,7 +171,7 @@
     {
      "name": "tab",
      "design": [
-      1484,
+      1500,
       62
      ],
      "app": [

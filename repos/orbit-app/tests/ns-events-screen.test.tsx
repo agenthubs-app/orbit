@@ -22,7 +22,7 @@ export const useJourneyApi=()=>journey;
 export const useEventsApi=()=>({});export const newIdempotencyKey=()=>'';
 export const coverUri=()=>null;
 export const useApiResource=(path)=>({kind:'success',data:path.includes('/discover')?(path.includes('period=past')?{...disc,all:[old],total:3}:disc):{items:[],range:path.includes('range=past')?'past':'upcoming',upcomingCount:0},refresh(){}});
-export const NsEventsView=p=><><h1>{p.listTitle}</h1><output data-testid='count'>{p.filterCount}</output><button onClick={p.onFilter}>Filter</button>{p.cards.map(c=><article key={c.id}>{c.title}</article>)}{p.sheet}</>;
+export const NsEventsView=p=><><h1>{p.listTitle}</h1><output data-testid='count'>{p.filterCount}</output><output data-testid='period'>{p.period}</output>{['upcoming','past','all'].map(k=><button key={k} onClick={()=>p.onPeriod?.(k)}>{k} tab</button>)}<button onClick={p.onFilter}>Filter</button>{p.cards.map(c=><article key={c.id}>{c.title}</article>)}{p.sheet}</>;
 export const NsSheet=({visible,children,footer})=>visible?<section role='dialog'>{children}{footer}</section>:null;
 export const NsChoiceGroup=({label,children})=><fieldset><legend>{label}</legend>{children}</fieldset>;
 export const NsChip=({testID,label,selected,onPress})=><button data-testid={testID} aria-pressed={selected} onClick={onPress}>{label}</button>;
@@ -69,4 +69,24 @@ test('all draft keeps its period when another filter changes; explicit upcoming 
  await p.getByRole('heading',{name:'すべて',exact:true}).waitFor();
  assert.equal(await p.evaluate(()=>(window as any).paramsWrite.period),undefined);
  assert.equal(await p.getByTestId('count').innerText(),'0');
+});
+
+
+test('front period tabs preserve other filters, write the existing URL and restore the selected state',async t=>{
+ const p=await openScenario(browser,script,{params:{areas:'tokyo'}});t.after(()=>p.close());
+ assert.equal(await p.getByTestId('period').innerText(),'all');
+ await p.getByRole('button',{name:'past tab',exact:true}).click();
+ assert.equal(await p.getByTestId('period').innerText(),'past');
+ assert.equal(await p.evaluate(()=>(window as any).paramsWrite.period),'past');
+ assert.equal(await p.evaluate(()=>(window as any).paramsWrite.areas),'tokyo');
+ await p.getByRole('button',{name:'all tab',exact:true}).click();
+ assert.equal(await p.getByTestId('period').innerText(),'all');
+ assert.equal(await p.evaluate(()=>(window as any).paramsWrite.period),undefined);
+ assert.equal(await p.evaluate(()=>(window as any).paramsWrite.areas),'tokyo');
+ await p.getByRole('button',{name:'upcoming tab',exact:true}).click();
+ assert.equal(await p.evaluate(()=>(window as any).paramsWrite.period),'upcoming');
+ await p.evaluate(()=>{ (window as any).uiFixture.params = (window as any).paramsWrite; (window as any).hide(); });await p.waitForTimeout(30);await p.evaluate(()=>(window as any).mount());
+ await p.getByTestId('period').filter({hasText:'upcoming'}).waitFor();
+ assert.equal(await p.getByTestId('period').innerText(),'upcoming');
+ assert.equal(await p.getByRole('heading').innerText(),'これから');
 });

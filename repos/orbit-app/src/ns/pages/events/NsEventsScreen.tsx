@@ -152,6 +152,8 @@ export function NsEventsScreen({ scopeKey = "default", now = () => Date.now() }:
       filterOpen={sheet}
       onFilter={() => { setDraft(query); setDraftAll(all); setSheet(true); }}
       listTitle={data.listTitle}
+      period={all ? "all" : query.period === "past" ? "past" : "upcoming"}
+      onPeriod={value => { setAll(value === "all"); setQuery({ ...query, period: value === "past" ? "past" : "upcoming" }); }}
       // 读取中：列表先空（骨架属 NSW4 全局状态稿，接入前不画近似骨架，同 Web）。
       cards={loading ? [] : data.cards}
       empty={loading || !data.empty ? null : { ...data.empty, widen: data.empty.widen.map((w) => ({ ...w, onPress: () => { if (w.patch.period) setAll(false); setQuery({ ...query, ...w.patch }); } })) }}
