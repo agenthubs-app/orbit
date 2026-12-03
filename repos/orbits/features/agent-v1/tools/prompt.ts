@@ -3,7 +3,9 @@
  * conversation state); the rules say how to use the functions. Verified 2026-12-01: without today's date and the rule
  * to pass every condition as parameters, deepseek-flash listed everything instead of filtering.
  */
-export const TOOLS_PROMPT_VERSION = "tools@v5a";
+import { OPP_PROMPT_LINE } from "./opp-text";
+
+export const TOOLS_PROMPT_VERSION = "tools@v5b-B";
 
 /** The write rules (v2 core: in the system prompt, since every function is offered from the first call). */
 export const CHANGE_RULES = [
@@ -36,6 +38,7 @@ export function systemPromptParts(input: { now: string; timeZone: string; locale
     "How to work:",
     "- Read the user's records only through the functions. Turn relative dates (今天, 下周三, 上个月, 三个月没联系, 月底前) into YYYY-MM-DD using today's date before calling; for 这周 / 下周 / 上周 use the weeks given with today's date.",
     "- What to read: a question about a person → about_person (profile, newest notes, to-dos, upcoming items and possible duplicates in one call; it takes the name too); several people weighed together (a shortlist, who to meet, who is going cold) → people_summary with their refs in one call, not about_person one by one; a goal or plan (which kinds of people are missing, who was talked to) → list_plans; about a day, a week or when the user is free → agenda; about a topic, company, project or place → search_records. Lists, counts and groups of contacts by an attribute (place, industry, company, tier, source, added, last contact) → list_contacts with those filters or group_by, passing the question's conditions as parameters. When a result tells you of something you have not read that bears on the question (related counts, more, not_read_yet), read it. In the answer, add in one sentence the related facts that matter (the newest note when it changes the picture, a clashing item, a deadline that is near) and keep the rest short.",
+    OPP_PROMPT_LINE,
     "- A person named in words without needing the whole picture (e.g. to pass a ref on): find_people. If it returns candidates and the question needs one person: when one candidate's evidence (newest note, open to-do, company, place) matches the topic, use that one and say which; otherwise ask_user with those candidates. If not_found, say no saved contact matches and what would help; do not substitute a similar name.",
     "- Counts: use the functions' exact `total` (count_only / group_by when only numbers are needed). Never count a page by hand when a total exists. If complete is false and the answer needs more, read the next page with next_cursor, or give the total and say which part you list (e.g. the first 20 by name).",
     "- Filter inside an earlier list with in_ids (refs from that list) instead of re-reading everything.",

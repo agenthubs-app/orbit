@@ -68,7 +68,7 @@ const GROUPS: ContactGroup[] = ["company", "tier", "source", "stage", "month_add
  * A place as typed plus its other scripts' spellings (东京 / 東京, 广州 / 廣州) and, for a city the product's region
  * table knows, its names in the other languages (新加坡 / Singapore / シンガポール), width and case folded.
  */
-function placesOf(value: string): string[] {
+export function placesOf(value: string): string[] {
   const fold = (item: string) => foldText(item).trim();
   const forms = [value, ...variantSpellings(value, 4)];
   for (const form of [...forms]) {

@@ -42,8 +42,10 @@ export const TOOL_LOOP_LIMITS = { modelCalls: 8, toolCalls: 10, turnMs: 30_000 }
  * reading at the limits above and the turn is under `startBeforeMs`, the turn is extended ONCE to these limits — counted
  * from the turn's start; the last (answer) call starts no later than `finalMs` before the hard cap. `marginMs`: a turn still
  * reading extends when less than this is left before the base deadline (one model call can take 10 s and more).
+ * v5b (base fix 1): once extended, one model call may take up to `callMs` (45 s, never past its deadline) — a long final
+ * answer (2 000–3 600 output tokens) took 10–16 s and more and was cut by the 20 s per-call limit.
  */
-export const TOOL_LOOP_EXTENSION = { modelCalls: 12, toolCalls: 20, turnMs: 90_000, startBeforeMs: 60_000, finalMs: 20_000, marginMs: 15_000 } as const;
+export const TOOL_LOOP_EXTENSION = { modelCalls: 12, toolCalls: 20, turnMs: 90_000, startBeforeMs: 60_000, finalMs: 20_000, marginMs: 15_000, callMs: 45_000 } as const;
 const RESULT_CHARS = 12_000;
 const HISTORY_MESSAGES = 10;
 
@@ -1352,7 +1354,9 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     modelCalls += 1;
     // v5a: in an extended turn a reading call ends finalMs before the hard cap, so the answer call still has its time
     const callDeadline = extended && extension && !last ? deadline - extension.finalMs : deadline;
-    const result = await callToolModel({ deadline: callDeadline, fetchImplementation: deps.fetchImplementation, messages, requestId: input.requestId, toolChoice: "auto", tools });
+    const result = await callToolModel({ deadline: callDeadline, fetchImplementation: deps.fetchImplementation, messages, requestId: input.requestId, // v5b (base fix 1): an extended turn's call may take min(45 s, the time left before its deadline)
+    ...(extended && extension ? { timeoutMs: extension.callMs } : {}),
+    toolChoice: "auto", tools });
     if (result.ok === false) {
       failure = result.reason;
       emitTrace({ error: result.message, reason: result.reason, type: "tools.model_failed" });
@@ -1405,10 +1409,13 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
         textSentBack = true;
         await admitCitable(turn, log, refsIn(result.content));
         const plain = buildReply(turn, { text: result.content }, fallbackLanguage);
+        // v5b (OPE-019): the plain-text answer is kept beside the coming reply — what the reply does not say again (a
+        // draft written only here) is merged in, not lost
+        keepAside(result.content);
         if (plain.hasText) draft = plain;
         emitTrace({ type: "tools.text_answer_sent_back" });
         messages.push({ content: result.content, role: "assistant", ...(result.anthropic ? { anthropic: result.anthropic } : {}) });
-        messages.push({ content: "(Give this answer through the reply function: text (the answer, its first sentence the direct answer) and refs (the records it talks about, for cards). Do not write the answer as plain text.)", role: "user" });
+        messages.push({ content: "(Give this answer through the reply function: text (the whole answer, its first sentence the direct answer; a draft goes in text in full, never as 'the draft above') and refs (the records it talks about, for cards). Do not write the answer as plain text.)", role: "user" });
         continue;
       }
       if (result.content.trim()) {

@@ -276,3 +276,17 @@ export async function catalogMatching(turn: ToolTurn, text: string, limit: numbe
   const all = (await records.listEvents()).filter((event) => visible(event, actorId, denied)).map(platformView).filter((view) => (!view.fields.startsAt || String(view.fields.startsAt) >= turn.now) && words.every((word) => matchesText(view, word)));
   return { listed: true, total: all.length, views: all.slice(0, limit) };
 }
+
+/** v5b (event_brief): public catalog events the account may see starting in [from, to), or the ones named by id. */
+export async function catalogEvents(turn: ToolTurn, input: { from?: string; to?: string; ids?: readonly string[] }): Promise<RecordView[]> {
+  const records = turn.records;
+  if (!records) return [];
+  const denied = new Set(records.deniedReads?.() ?? []);
+  const actorId = turn.input.actorId;
+  const events = input.ids ? (records.eventsByIds ? await records.eventsByIds(input.ids) : []) : records.listEvents ? await records.listEvents() : [];
+  return events
+    .filter((event) => visible(event, actorId, denied))
+    .map(platformView)
+    .filter((view) => input.ids || inWindow(view.fields.startsAt as string | undefined, input.from, input.to))
+    .sort((a, b) => String(a.fields.startsAt ?? "").localeCompare(String(b.fields.startsAt ?? "")));
+}

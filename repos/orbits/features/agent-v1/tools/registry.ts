@@ -13,6 +13,13 @@ import type { ToolTurn } from "./turn";
 import { VOCABULARY_WORDS } from "../web/vocabulary";
 import { webFetch, webSearch } from "./web";
 import { proposeContact, proposeMemoryOrRule, proposeNote, proposeSchedule, proposeTodo, proposeUndo } from "./writes";
+import { eventBrief } from "./event-brief";
+import { howConnected } from "./how-connected";
+import { needsAndOffers } from "./needs-offers";
+import { openMatters } from "./open-matters";
+import { OPP_TOOLS } from "./opp-text";
+import { peopleForGoal } from "./people-for-goal";
+import { relationshipReview } from "./relationship-review";
 
 type Schema = Record<string, unknown>;
 const s = (type: string, description?: string, extra: Schema = {}): Schema => ({ type, ...(description ? { description } : {}), ...extra });
@@ -61,6 +68,8 @@ export const READ_TOOLS: ToolSpec[] = [
   fn("list_card_scans", "Business-card scans: each batch with what its cards say (name, company, title; never contact methods) and how many wait for review, plus how many contacts were already saved from a scan and not reviewed yet.", {}),
   fn("list_memories", "What the user asked Orbit to remember (saved memory entries) and the memory switches.", { applies_to: s("string", "omit (or all) for every entry; or only the entries used for one task: event.recommend | contact.recommend | memo.summarize | todo.plan | schedule.plan") }),
   fn("list_rules", "The user's scheduled tasks (recurring checks Orbit runs).", {}),
+  // v5b (arm B): the six opportunity data functions, for reviews and plans across the network (opp-text.ts holds their words)
+  ...OPP_TOOLS,
   fn("web_search", `Search the public web. Every word must be the user's own words in this conversation (as they wrote them) or a search word (${[...VOCABULARY_WORDS].join(", ")}); never a person's name or text found only in the user's records, nothing private (a phone number or e-mail address the user typed in this conversation may be searched as typed; stored ones never). A company name found only on the user's contacts is not sent until the user OKs the exact query: call web_search with it and code shows the user the exact query and asks (do not ask about it yourself). For a person in the user's records, search their company (with a search word such as role or official site), not their name. At most 2 per turn.`, { query: s("string") }, ["query"]),
   fn("web_fetch", "Open one web page: a URL the user wrote or one a search of this turn returned. At most 2 per turn.", { url: s("string") }, ["url"]),
 ];
@@ -109,6 +118,8 @@ export const HANDLERS: Record<string, Handler> = {
   list_todos: listTodos, propose_contact: proposeContact, propose_memory_or_rule: proposeMemoryOrRule, propose_note: proposeNote,
   propose_schedule: proposeSchedule, propose_todo: proposeTodo, propose_undo: proposeUndo, read_inbox: readInbox, search_events: searchEvents,
   web_fetch: webFetch, web_search: webSearch,
+  // v5b (arm B)
+  event_brief: eventBrief, how_connected: howConnected, needs_and_offers: needsAndOffers, open_matters: openMatters, people_for_goal: peopleForGoal, relationship_review: relationshipReview,
 };
 
 /*

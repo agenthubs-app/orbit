@@ -149,8 +149,13 @@ export function configuredAccountAccess(mode: FeatureMode): ToolAccountAccess {
 export interface PlanOverview {
   content?: {
     steps?: readonly { key: string; title: string; doneCriteria?: string; personTypeKeys?: readonly string[]; completedAt?: string | null }[];
-    personTypes?: readonly { itemId: string; key: string; shortLabel: string; roleSituation?: string; recognizeHints?: readonly string[]; targetCount?: number; skipped?: boolean; stepKey?: string | null }[];
+    personTypes?: readonly { itemId: string; key: string; shortLabel: string; roleSituation?: string; recognizeHints?: readonly string[]; targetCount?: number; skipped?: boolean; stepKey?: string | null; countRule?: string; questions?: readonly string[] }[];
+    /** v5b: the plan's event target (how many events to attend). */
+    event?: { targetCount?: number };
   };
+  /** v5b: events counted since the plan was confirmed; the events the plan page recommends. */
+  sinceConfirmed?: { events?: number };
+  recommendedEvents?: readonly { eventId: string; title?: string | null; startsAt?: string | null }[];
 }
 
 /** The parts of one need's detail read here (PlanPersonTypeDetail). */
@@ -177,6 +182,9 @@ export async function planNeeds(overview: PlanOverview, typeDetail: (itemId: str
       candidates: (detail?.candidates ?? []).slice(0, 3).map((item) => ({ company: item.company ?? undefined, contact_id: item.contactId, name: item.name, why: item.reason ?? undefined })),
       intro_routes: (detail?.introRoutes ?? []).slice(0, 3).map((item) => ({ via: item.viaName, via_contact_id: item.viaContactId, why: item.why })),
       keywords: type.recognizeHints?.length ? type.recognizeHints : undefined,
+      // v5b (base fix 2): how a person counts as talked to, and what to ask them
+      count_rule: type.countRule || undefined,
+      questions: type.questions?.length ? type.questions.slice(0, 3) : undefined,
       need: type.shortLabel,
       skipped: type.skipped ? true : undefined,
       step: type.stepKey ?? undefined,
@@ -187,7 +195,10 @@ export async function planNeeds(overview: PlanOverview, typeDetail: (itemId: str
     });
   }
   const steps = (overview.content?.steps ?? []).map((step) => ({ done: Boolean(step.completedAt), done_when: step.doneCriteria, key: step.key, needs: (step.personTypeKeys ?? []).map((key) => labelOf.get(key) ?? key), title: step.title }));
-  return { ...(needs.length ? { needs } : {}), ...(steps.length ? { steps } : {}) };
+  // v5b (base fix 2): the plan's event target and how many events count so far
+  const target = overview.content?.event?.targetCount;
+  const events = typeof target === "number" && target > 0 ? { events: { target, counted: overview.sinceConfirmed?.events ?? 0, recommended: (overview.recommendedEvents ?? []).slice(0, 3).map((event) => ({ starts: event.startsAt ?? undefined, title: event.title ?? undefined })) } } : {};
+  return { ...(needs.length ? { needs } : {}), ...(steps.length ? { steps } : {}), ...events };
 }
 
 function access(turn: ToolTurn): ToolAccountAccess {
@@ -236,7 +247,7 @@ export async function listPlans(turn: ToolTurn): Promise<Record<string, unknown>
   })) : undefined);
   return compact({
     items: plans.map((plan) => ({ ...plan, last_opened: localWhen(plan.last_opened, turn.timeZone, false), needs: needsOf(plan.needs), recent_people: Array.isArray(plan.recent_people) ? (plan.recent_people as Record<string, unknown>[]).map((item) => ({ ...item, on: localWhen(item.on, turn.timeZone, false) })) : undefined })),
-    note: "people_talked_to is the plan's count; recent_people names the people of its recent score entries (may be fewer than the count). needs (active plans): the kinds of people the plan needs — per need how many (target), who was already talked to (talked_to / talked_count), intro routes and suggested candidates; a need with talked_count below target is still missing people. steps: the plan's steps and which needs each covers.",
+    note: "people_talked_to is the plan's count; recent_people names the people of its recent score entries (may be fewer than the count). needs (active plans): the kinds of people the plan needs — per need how many (target), who was already talked to (talked_to / talked_count), intro routes and suggested candidates; a need with talked_count below target is still missing people. steps: the plan's steps and which needs each covers. count_rule says when a person counts as talked to for that need (follow it when counting); questions are what to ask such a person. events: how many events the plan aims to attend (target) and how many count so far.",
     total: plans.length,
   });
 }

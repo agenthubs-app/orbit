@@ -207,7 +207,7 @@ test("fix 8: with another item on the waiting card, the new card carries only th
 
 test("decisions 2–5 are in the fixed rules; prompt version tools@v5a", () => {
   const { fixed } = systemPromptParts({ locale: "zh", now: NOW, state: "", timeZone: "Asia/Tokyo" });
-  assert.equal(TOOLS_PROMPT_VERSION, "tools@v5a");
+  assert.equal(TOOLS_PROMPT_VERSION, "tools@v5b-B");
   assert.match(fixed, /pick directly and say in one sentence which criteria you used/u);
   assert.match(fixed, /offer a web search in one sentence; do not search the web unless the user asks/u);
   assert.match(fixed, /last contact with someone counts notes about them too/u);
