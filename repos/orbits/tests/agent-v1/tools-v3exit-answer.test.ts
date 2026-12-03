@@ -30,7 +30,7 @@ test("inTimeOrder: records with a time in time order among their own places; peo
   assert.deepEqual(inTimeOrder(["schedule:a", "contact:c", "todo:b", "todo:d"], views), ["todo:b", "contact:c", "todo:d", "schedule:a"]);
 });
 
-test("a list answer (zh): the lead first, then the cards in time order, then the rest; lines repeating a card are left to it", async () => {
+test("a list answer (zh): the lead first, then the cards in time order, then the rest; a list with a line that adds something is kept whole (v4a)", async () => {
   const extra = [schedule(A, "personal:s20", "供应商会议", "2026-11-19T05:00:00.000Z"), schedule(A, "personal:s21", "季度复盘", "2026-11-17T02:00:00.000Z"), todo(A, "task:t50", "准备复盘材料", { plannedDate: "2026-11-16" })];
   const stub = modelStub([
     [{ args: { from: "2026-11-16", to: "2026-11-22" }, name: "agenda" }],
@@ -43,7 +43,8 @@ test("a list answer (zh): the lead first, then the cards in time order, then the
   assert.equal(result.blocks[1].type, "records", "a list: the cards right after the lead");
   const titles = (result.blocks[1] as unknown as { items: { title: string }[] }).items.map((item) => item.title);
   assert.deepEqual(titles, ["准备复盘材料", "季度复盘", "供应商会议"], "time order");
-  assert.doesNotMatch(result.text, /・供应商会议 11月19日（周四）14:00\n・季度复盘 11月17日（周二）\n/u);
+  // v4a (P2): all or nothing — two of the three points only repeat a card, one adds something: the list stays whole
+  assert.match(result.text, /・供应商会议 11月19日（周四）14:00\n・季度复盘 11月17日（周二）\n/u);
   assert.match(result.text, /复盘前一天要把上季度数字整理好/u, "a line that adds something is kept");
   assert.deepEqual(blocksInSync(result), []);
 });
