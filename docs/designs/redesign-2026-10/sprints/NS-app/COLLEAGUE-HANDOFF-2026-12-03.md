@@ -67,7 +67,7 @@
 | 1 | 你手上的 E3、E4 | 照旧 |
 | 2 | **N1 省略号根修**（`briefs/N1.md`） | 共用层 NsText / 原生模块，允许改 `modules/**` 并重编开发包；修完复跑所有已完成套件。很多页的截断带卡在这，优先做 |
 | 2b | **C4 Task プラン・メモ续做**（`briefs/C4.md`） | 主机候选已提交（4e6b923ad，33/78 区域过，未切路由）；N1 修完共用层后接着做 Plan 22–36 验收、Memo 45–48、切路由 |
-| 3 | D1、D2、D4 | 照 §2。**D3 設定（D 49–78）12-03 19:30 起改归主机（用户定，主机重开一条线帮忙）——你跳过 D3，别碰 `src/ns/pages/settings*`、`app/settings/**`、`app/account/{exports,deletion,deleted,permissions,change-password}.tsx`、`app/account.tsx`**；D2 里的 `settings/notifications*` 也留给主机 D3 |
+| 3 | **D1、D2b（全局状态 overlays 31–40：Toast・状态条・骨架・RetryCard・404・エラー境界・頭像メニュー）** | 照 §2。**12-03 20:30 起主机接走：D3 設定 49–78、D2a 通知 22–30、D4 参加イベント・評価・探す 30–39**——你跳过这三块；别碰 `src/ns/pages/settings*`、`app/settings/**`、`app/account.tsx`、`app/account/{exports,deletion,deleted,permissions,change-password}.tsx`、`src/ns/pages/inbox/NsNotification*`、`app/inbox/{notifications,sources}/**`、`src/ns/pages/events-going/`、`src/ns/pages/events-assess/`、`app/events/{assess,assessments}*` |
 | 4 | **A2 人脈分析续跑**（`briefs/A2.md`） | 主机已有候选提交，合并进 chat-agent 后你接着做 |
 | 5 | **C5 プランを作る 37–44**（`briefs/C5.md`） | |
 | 6 | **B1 イベント詳細・参加登録**（`briefs/B1.md`） | 然后 B 13–26（会場モード・会後）、40–45（会場の記録）自己写 brief |
