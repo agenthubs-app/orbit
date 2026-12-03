@@ -49,6 +49,8 @@ test("fix 1: the web_search description is v4b's again, plus typed phone numbers
   assert.match(description, /never a person's name or text found only in the user's records/u);
   assert.match(description, /phone number or e-mail address the user typed in this conversation may be searched as typed; stored ones never/u);
   assert.doesNotMatch(description, /A name the user typed — a person's or a company's — may be searched/u);
+  // after the paid check (gate WEB-006): the model asked in words instead of letting code ask with the exact query
+  assert.match(description, /call web_search with it and code shows the user the exact query and asks \(do not ask about it yourself\)/u);
 });
 
 test("fix 1: an @-mention is a pick from the records, not the user's words — its name leaves the traced text", () => {
@@ -342,4 +344,31 @@ test("a stated count larger than what was read: the cards read and \"共 N 条�
   const views = new Map([view("todo:a", "todo", { title: "a" }), view("todo:b", "todo", { title: "b" })]);
   assert.deepEqual(statedList(reads, "你有 2 条待办。", views), { refs: ["todo:a", "todo:b"], total: 2 });
   assert.equal(statedList(reads, "你有 3 条待办。", views), null, "a number that is not the list's total");
+});
+
+/* ── after the paid check: a point that strings several cards together ─ */
+
+test("a point that only strings several cards together (with overdue / no-date words) repeats them; one that adds a reason does not", async () => {
+  const { repeatsCard } = await import("../../features/agent-v1/tools/loop");
+  const cards = [
+    { id: "a", kind: "todo", title: "给李薇寄样片", top: "计划日 11月10日（周二）" },
+    { id: "b", kind: "todo", title: "跟进田中的分期方案", top: "截止 11月14日（周六）18:00" },
+    { id: "c", kind: "todo", title: "约山本吃饭" },
+  ] as never[];
+  assert.equal(repeatsCard("逾期：给李薇寄样片（计划日 11月10日周二，已过期）；跟进田中的分期方案（截止 11月14日周六 18:00，已逾期一天）。", cards), true);
+  assert.equal(repeatsCard("未逾期：约山本吃饭（无日期）；给李薇寄样片。", cards), true);
+  assert.equal(repeatsCard("给李薇寄样片和跟进田中的分期方案都卡在对方没回邮件，这周要催一下。", cards), false);
+});
+
+test("a stated list is not forced when the refs are the part the text counts (\"4 位里有 2 位\"), nor on a turn with a confirmation card", async () => {
+  const extra = [contact(A, "contact:c40", "李薇", { organization: "自由职业" }), contact(A, "contact:c41", "陈一鸣", { organization: "北辰软件" })];
+  const stub = modelStub([[{ args: {}, name: "list_contacts" }], [{ args: { language: "zh", refs: ["contact:contact:c17", "contact:contact:c41"], text: "你的 4 位联系人里，在北辰软件的有 2 位：小林健和陈一鸣。" }, name: "reply" }]]);
+  const kit = kitOf(stub.fetchImplementation, { extra });
+  const result = await runToolsTurn(kit.deps, kit.input("其中北辰软件的呢"));
+  assert.deepEqual(cardTitles(result).sort(), ["小林健", "陈一鸣"].sort());
+  const extra2 = Array.from({ length: 4 }, (_, index) => todo(A, `task:w${index}`, `事项 ${index + 1}`));
+  const stub2 = modelStub([[{ args: {}, name: "list_todos" }, { args: { ops: [{ action: "create", title: "整理待办" }] }, name: "propose_todo" }], [{ args: { language: "zh", refs: [], text: "你有 5 条待办，我加了一条整理待办的。" }, name: "reply" }]]);
+  const kit2 = kitOf(stub2.fetchImplementation, { extra: extra2 });
+  const carded = await runToolsTurn(kit2.deps, kit2.input("我有哪些待办？顺便加一条整理待办"));
+  assert.equal(carded.blocks.some((block) => block.type === "records"), false);
 });

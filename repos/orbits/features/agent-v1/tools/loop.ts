@@ -248,8 +248,14 @@ const normalizedWords = (text: string) => text.normalize("NFKC").toLocaleLowerCa
 /** Date and time words a line about a card may add without adding anything the card does not show. */
 const CARD_WORDS = /\d|截止|计划日?|期限|予定日?|due|planned|星期.|周[一二三四五六日天]|[月火水木金土日]曜日?|mon|tue|wed|thu|fri|sat|sun|年|月|日|号|时|點|点|分|全天|終日|allday|今天|明天|今日|明日|today|tomorrow/gu;
 
-/** v3: a line that only repeats a card (its title, with its time or company) — the card already shows it. */
-function repeatsCard(line: string, cards: readonly AgentAnswerRecordContract[]): boolean {
+/** v5a: status words a line may add about cards without saying more than they show (overdue, no date). */
+const STATUS_WORDS = /已?逾期|已?过期|未逾期|没逾期|未过期|无日期|没有日期|不定期|期限切れ|期限なし|日付なし|overdue|notoverdue|nodate|undated/gu;
+
+/**
+ * v3: a line that only repeats a card (its title, with its time or company) — the card already shows it. v5a: also a
+ * line that strings several cards together ("逾期：A（计划日 11/10）；B（截止 11/14）") and adds only status words.
+ */
+export function repeatsCard(line: string, cards: readonly AgentAnswerRecordContract[]): boolean {
   const said = normalizedWords(line);
   for (const card of cards) {
     const title = normalizedWords(card.title);
@@ -258,7 +264,14 @@ function repeatsCard(line: string, cards: readonly AgentAnswerRecordContract[]):
     for (const extra of [card.top, card.sub]) if (extra) rest = rest.replace(normalizedWords(extra), "");
     if (rest.replace(CARD_WORDS, "").length <= 4) return true;
   }
-  return false;
+  const named = cards.filter((card) => normalizedWords(card.title).length >= 2 && said.includes(normalizedWords(card.title)));
+  if (named.length < 2) return false;
+  let rest = said;
+  for (const card of [...named].sort((a, b) => normalizedWords(b.title).length - normalizedWords(a.title).length)) {
+    rest = rest.replace(normalizedWords(card.title), "");
+    for (const extra of [card.top, card.sub]) if (extra) rest = rest.replace(normalizedWords(extra), "");
+  }
+  return rest.replace(STATUS_WORDS, "").replace(CARD_WORDS, "").length <= 4;
 }
 
 /** The time a card sorts by in a list: a schedule item's or event's start, a to-do's deadline (else its planned day), the day of an attendance. */
@@ -450,9 +463,16 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
   // shows that list as its cards — not the few refs the model happened to name (up to LIST_CARDS_MAX; a line says how many
   // of how many when fewer are shown). Not for a pick / rank (the refs are the choice there).
   let listNote: string | undefined;
-  let stated = choosing ? null : statedList(readsOf.get(turn) ?? [], [lead, wordsOf(body)].join("\n"), turn.views);
+  const statedText = [lead, wordsOf(body)].join("\n");
+  let stated = choosing || turn.intents.length ? null : statedList(readsOf.get(turn) ?? [], statedText, turn.views);
   // a "how many" question answered with a number alone stays a number (no cards) unless the answer cites some of the list
   if (stated && HOW_MANY.test(message) && !cited.some((ref) => stated!.refs.includes(ref))) stated = null;
+  // the refs the model gave are the list it means when the text also states their number ("4 位里有 2 位" with 2 refs)
+  if (stated) {
+    const kind = turn.views.get(stated.refs[0])?.kind;
+    const own = cited.filter((ref) => turn.views.get(ref)?.kind === kind).length;
+    if (own > 0 && own < stated.refs.length && totalClaims(statedText).some((claim) => claim.value === own)) stated = null;
+  }
   if (stated) {
     const others = cited.filter((ref) => !stated.refs.includes(ref) && turn.views.get(ref)?.kind !== turn.views.get(stated.refs[0])?.kind);
     const before = cited.length;
