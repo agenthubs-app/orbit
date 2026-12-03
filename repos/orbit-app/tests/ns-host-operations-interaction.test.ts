@@ -7,7 +7,7 @@ import { startOfflinePageHarness } from "./helpers/offline-page-harness";
 let harness: Awaited<ReturnType<typeof startOfflinePageHarness>>;
 before(async () => {
   harness = await startOfflinePageHarness([
-    { name: "operations", importPath: "./src/ns/pages/host-console/NsHostOperationsScreen", exportName: "NsHostOperationsScreen" },
+    { name: "operations", importPath: "./app/events/[id]/operations", exportName: "default" },
     { name: "roles", importPath: "./app/events/[id]/operations/roles", exportName: "default" },
     { name: "experience", importPath: "./app/events/[id]/operations/experience", exportName: "default" },
     { name: "admission", importPath: "./app/events/[id]/operations/admission", exportName: "default" },
@@ -139,4 +139,12 @@ test("a temporary polling failure keeps matching generation active until the nex
     .filter((item: string) => item === `get:${key}`).length === 2, path, { timeout: 6000 });
   await page.evaluate(({ key, result }) => { Reflect.get(window, "fixture").responses[key] = result; }, { key: path, result: matching });
   await page.getByTestId("host-matching-publish").waitFor({ timeout: 6500 });
+});
+
+test("opening the operations route offline keeps the existing online-only boundary", async (t) => {
+  const page = await harness.open(t, { screen: "operations", language: "ja", startUnreachable: true, online: false,
+    params: { id, seg: "overview" }, responses: { [`${base}/overview`]: overview } });
+  await page.getByText("接続が必要です", { exact: true }).waitFor();
+  assert.equal(await page.evaluate((apiBase) => Reflect.get(window, "fixture").requests
+    .some((item: string) => item.startsWith(`get:${apiBase}`)), base), false);
 });
