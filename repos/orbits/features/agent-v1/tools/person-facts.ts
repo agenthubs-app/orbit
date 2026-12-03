@@ -47,7 +47,7 @@ export function scrubNotes(value: unknown, payload: Record<string, unknown> = {}
 const LABELLED = /^\s*(?:[-・•*]\s*)?(読み|よみ|ふりがな|フリガナ|读音|讀音|拼音|reading|pronunciation|别名|別名|昵称|暱稱|あだ名|ニックネーム|通称|通稱|aka|alias|nickname|中文名|中文名字|英文名|英語名|英文名字|english name|chinese name|japanese name|日本語名|本名|旧姓|舊姓)(?:\s*[:：]\s*|\s+)(.+)$/iu;
 const READING_LABELS = new Set(["読み", "よみ", "ふりがな", "フリガナ", "读音", "讀音", "拼音", "reading", "pronunciation"]);
 
-/** Readings and other names the user wrote in the contact's notes field ("読み：さいとう ゆみ", "中文名：王凯文", "aka Bob"). */
+/** Readings and other names the user wrote in the contact's notes field ("読み：やまだ はな", "中文名：<name>", "aka <nickname>"). */
 export function namesInNotes(value: unknown): { reading?: string; aliases: string[] } {
   if (typeof value !== "string") return { aliases: [] };
   let reading: string | undefined;
