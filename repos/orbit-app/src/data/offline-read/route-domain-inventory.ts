@@ -1176,6 +1176,9 @@ const deviceDraftWrite: ReadSurface = {
 };
 
 export const surfaces: readonly ReadSurface[] = [
+  // D3a: the settings usage/account readers reuse the existing account policy.
+  surfaceFrom(["src/ns/pages/settings/NsSettingsScreens.tsx", "GET", "/api/account/me"]),
+  surfaceFrom(["src/ns/pages/settings/NsSettingsScreens.tsx", "GET", "/api/account/usage"]),
   ...surfaceKeys.map(surfaceFrom),
   // A2: delegated plan API calls inherit its online-only secret policy.
   { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "DELETE", "/api/agent/plans/intakes/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },

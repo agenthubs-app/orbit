@@ -290,6 +290,7 @@ const integratedFeatureRoutes = [
   "/showcase/ns/host-create",
   "/showcase/ns/global-state",
   "/showcase/ns/help",
+  "/showcase/ns/settings",
   "/showcase/ns/public",
   "/showcase/ns/start",
   // NS colleague end
