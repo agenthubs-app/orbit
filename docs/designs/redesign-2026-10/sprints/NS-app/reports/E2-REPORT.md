@@ -67,3 +67,13 @@ App 基线为 1dc562ea2，候选页提交为 49e62dc2e，路由和本报告随�
 使用 E1 的 CLI 索引并刷新至初始 HEAD。共享 appRouteParams 链为 CRITICAL，直接调用者为 returnHref 和 mobileAuthReturnHref，关联 AccountAuthScreen 流程且涉及 31 个符号。本批仅追加预览路由，匹配函数原样保留。旧入口图上无静态调用方，按 Expo 文件路由、调用处与定向测试复核。提交前完整图分析记录于 E2-detect-ui.json 和 E2-detect-cut.json。
 
 请协调者在汇总时刷新共享离线页面清单。证据目录内已生成本批候选清单 E2-page-inventory.md。本批依照既定数据缺口口径处理，暂无新增产品决定。
+
+## 协调者复核（2026-12-03，本机 Claude，按交接文档 §6）
+
+- **门禁重跑**：start / public / help / global-state 四套，iOS 26.4 模拟器 `A3EE2DE1-…`，**46/46 PASS**、未归因 0。看过 triptych：公开页 28 首屏、起步 24、404 登录中深色，没有布局差。
+- **[raster] 独立复量**：用自己这轮的 3x 原图、±4 设备像素搜最佳对齐。108 条：偏差 0 有 37 条，1 有 71 条，**没有 > 1 的**。单画板（浅 + 深合计）最多 14 条（public many-end）。
+- **路由**：`/start`（`withOrbitPrivateRoute` 保留）、`/o/[slug]`（`withOnlineOnlyRoute` 保留）、`/help`、`/maintenance` 只换渲染组件；`[...legacy]` 命中 `resolveLegacyDeepLinkHref` 时仍重定向，只换未命中分支。`?follow=1`、旧深链有定向测试，在下面的测试组里通过。
+- **越界**：两个提交只动本批路径和 5 份共用登记（圈注块内）。旧测试 `host-screens-render.test.tsx` 只把源码匹配 `OrganizerPublicPage` 改成 `NsPublicScreen`，行为断言没动。
+- **共用登记里的运行时排序**（E1 引入）：`app-routes.ts` 圈注块里的 `Array.prototype.sort.call(APP_ROUTES)` 不是纯追加，查找结果不受影响；已写进 `COLLEAGUE-ISSUES.md` 第 1 条，交主机定。
+- **离线清单生成物**：协调者执行 `npx tsx scripts/page-offline-inventory.ts --write`，diff 只多了 E1/E2 的 5 个 showcase 行，随本复核提交。
+- **测试**：E1/E2 相关 + 路由 / 深链 / 公开页 / 起步 / 帮助 97 项，95 过。2 项失败都是已知基线：`design-legacy-names`（共用层与已完成页本来就有字面色值；E1/E2 新增的是 Google 品牌色和画板抽值色）、`legacy-ui-ratchet`（只列主机已完成页）。
