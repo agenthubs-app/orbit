@@ -29,7 +29,7 @@ test("messages: system goes top-level; a step's tool results are ONE user messag
     { content: "(Budget reached: answer now)", role: "user" },
   ];
   const { messages: out, system } = toAnthropicMessages(messages, "find_people,list_todos,reply");
-  assert.equal(system, "SYSTEM PROMPT");
+  assert.deepEqual(system, [{ cache_control: { type: "ephemeral" }, text: "SYSTEM PROMPT", type: "text" }], "v3 exit: system as text blocks, the first (fixed) one with a cache breakpoint");
   assert.deepEqual(out[0], { content: "[Earlier in this conversation, the assistant said:]\nearlier answer\n[End of the earlier assistant message.]\n\n小林是谁", role: "user" }, "a leading assistant line is quoted in the first user message, not a padding message");
   assert.deepEqual(out[1], { content: [thinking, toolUse, toolUse2], role: "assistant" }, "thinking and tool_use blocks unchanged");
   assert.equal(out.length, 3, "both tool results and the note are one user message; no padding");

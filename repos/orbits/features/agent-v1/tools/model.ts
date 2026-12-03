@@ -69,6 +69,13 @@ function scrubbed(messages: readonly ChatMessage[], requestId: string): { messag
   return { messages: out, withheld };
 }
 
+/** v3 exit: the system parts (fixed rules, then the turn's state) as ONE system message for an OpenAI-style endpoint. */
+export function joinedSystem(messages: readonly ChatMessage[]): ChatMessage[] {
+  const system = messages.filter((message) => message.role === "system").map((message) => message.content as string).filter(Boolean);
+  const rest = messages.filter((message) => message.role !== "system");
+  return system.length ? [{ content: system.join("\n\n"), role: "system" }, ...rest] : rest;
+}
+
 function parseToolCalls(value: unknown): ToolCall[] {
   if (!Array.isArray(value)) return [];
   return value.flatMap((item, index) => {
@@ -86,7 +93,7 @@ export async function callToolModel(call: ToolModelCall): Promise<ToolModelResul
   const model = mainModelName();
   const { messages, withheld } = scrubbed(call.messages, call.requestId);
   if (withheld) emitTrace({ node: "tools", requestId: call.requestId, type: "model.contact_methods_withheld", withheld });
-  const body = { messages, model, stream: false, temperature: 0.2, ...(call.tools.length ? { tool_choice: call.toolChoice ?? "auto", tools: call.tools } : {}) };
+  const body = { messages: joinedSystem(messages), model, stream: false, temperature: 0.2, ...(call.tools.length ? { tool_choice: call.toolChoice ?? "auto", tools: call.tools } : {}) };
   const fetchImplementation = call.fetchImplementation ?? fetch;
   const left = call.deadline ? Math.max(1_000, call.deadline - Date.now()) : Number.POSITIVE_INFINITY;
   const timeoutMs = Math.min(call.timeoutMs ?? TOOL_MODEL_TIMEOUT_MS, left);

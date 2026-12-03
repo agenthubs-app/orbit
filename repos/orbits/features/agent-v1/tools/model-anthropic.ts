@@ -3,7 +3,8 @@
  * (model.ts; ORBIT_TOOL_MODEL=deepseek selects DeepSeek).
  *
  * The engine keeps its OpenAI-style messages; this file converts them per call:
- *   - system messages → the top-level `system`;
+ *   - system messages → the top-level `system`, one text block each (v3 exit: the first is the fixed rules and carries
+ *     a cache breakpoint; the next ones hold the turn's date and state);
  *   - an assistant message → its original Anthropic content blocks when the model wrote it (thinking blocks kept
  *     unchanged, as the API requires), else text + tool_use blocks built from the OpenAI fields. A thinking block is
  *     bound to the tool list it was made with: when this call offers a different list (the loop's last call offers only
@@ -11,7 +12,9 @@
  *   - consecutive tool messages (and a user note that follows them) → ONE user message of tool_result blocks;
  *   - tools → { name, description, input_schema }; tool_choice auto → { type: "auto" }.
  * Thinking is adaptive (on by default; no budget, no temperature); effort from ORBIT_TOOL_EFFORT (low | medium).
- * Prompt caching: top-level cache_control (the tools + system prefix is byte-stable within a turn).
+ * Prompt caching (v3 exit): an explicit breakpoint on the last tool and one on the fixed system block — tools + fixed
+ * rules are byte-identical on every turn of every account, so later turns read them from the cache — plus top-level
+ * automatic caching for the growing conversation within a turn (3 of the 4 breakpoints).
  */
 import Anthropic from "@anthropic-ai/sdk";
 
@@ -35,8 +38,11 @@ export function toAnthropicToolChoice(choice: ToolChoiceInput): Anthropic.ToolCh
   return { type: "auto" };
 }
 
-export function toAnthropicTools(tools: readonly ToolSpec[]): Anthropic.Tool[] {
-  return tools.map((tool) => ({ description: tool.function.description, input_schema: { ...(tool.function.parameters as Record<string, unknown>), type: "object" } as Anthropic.Tool.InputSchema, name: tool.function.name }));
+export function toAnthropicTools(tools: readonly ToolSpec[], options: { cacheBreakpoint?: boolean } = {}): Anthropic.Tool[] {
+  const out: Anthropic.Tool[] = tools.map((tool) => ({ description: tool.function.description, input_schema: { ...(tool.function.parameters as Record<string, unknown>), type: "object" } as Anthropic.Tool.InputSchema, name: tool.function.name }));
+  // v3 exit: the tool list is the same on every turn — a breakpoint at its end caches it across turns
+  if (options.cacheBreakpoint && out.length) out[out.length - 1] = { ...out[out.length - 1], cache_control: { type: "ephemeral" } };
+  return out;
 }
 
 function parseArguments(text: string): Record<string, unknown> {
@@ -60,8 +66,8 @@ export const toolsSignature = (tools: readonly ToolSpec[]) => tools.map((tool) =
 const THINKING = new Set(["thinking", "redacted_thinking"]);
 
 /** OpenAI-style messages → Anthropic `system` + `messages`; `tools` is this call's tool-list signature. */
-export function toAnthropicMessages(messages: readonly ChatMessage[], tools?: string): { system: string; messages: Anthropic.MessageParam[] } {
-  const system: string[] = [];
+export function toAnthropicMessages(messages: readonly ChatMessage[], tools?: string): { system: Anthropic.TextBlockParam[]; messages: Anthropic.MessageParam[] } {
+  const system: Anthropic.TextBlockParam[] = [];
   const out: Anthropic.MessageParam[] = [];
   const lastUserBlocks = (): Anthropic.ContentBlockParam[] | null => {
     const last = out[out.length - 1];
@@ -69,7 +75,8 @@ export function toAnthropicMessages(messages: readonly ChatMessage[], tools?: st
   };
   for (const message of messages) {
     if (message.role === "system") {
-      system.push(message.content);
+      // the first system message is the fixed part: the breakpoint after it caches tools + fixed rules across turns
+      if (message.content) system.push({ text: message.content, type: "text", ...(system.length === 0 ? { cache_control: { type: "ephemeral" as const } } : {}) });
       continue;
     }
     if (message.role === "tool") {
@@ -117,7 +124,7 @@ export function toAnthropicMessages(messages: readonly ChatMessage[], tools?: st
     if (user?.role === "user") user.content = typeof user.content === "string" ? `${quoted}\n\n${user.content}` : [{ text: quoted, type: "text" }, ...(user.content as Anthropic.ContentBlockParam[])];
     else out.unshift({ content: quoted, role: "user" });
   }
-  return { messages: out, system: system.join("\n\n") };
+  return { messages: out, system };
 }
 
 /** A response's content → the engine's text + tool calls; the raw blocks go back unchanged on the next call. */
@@ -148,8 +155,8 @@ export async function callHaiku(input: { messages: readonly ChatMessage[]; tools
       messages,
       model: HAIKU_MODEL,
       output_config: { effort: haikuEffort() },
-      ...(system ? { system } : {}),
-      ...(input.tools.length ? { tool_choice: toAnthropicToolChoice(input.toolChoice), tools: toAnthropicTools(input.tools) } : {}),
+      ...(system.length ? { system } : {}),
+      ...(input.tools.length ? { tool_choice: toAnthropicToolChoice(input.toolChoice), tools: toAnthropicTools(input.tools, { cacheBreakpoint: true }) } : {}),
     });
     const { content, raw, toolCalls } = fromAnthropicContent(response.content);
     return { anthropic: { blocks: raw, tools: signature } satisfies AnthropicTurn, content, ok: true, toolCalls, usage: haikuUsage(response.usage) };
