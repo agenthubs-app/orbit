@@ -18,11 +18,13 @@ type Schema = Record<string, unknown>;
 const s = (type: string, description?: string, extra: Schema = {}): Schema => ({ type, ...(description ? { description } : {}), ...extra });
 const day = (description: string) => s("string", `${description} (YYYY-MM-DD in the user's time zone, or an ISO time)`);
 const refs = (description: string) => s("array", description, { items: s("string") });
-const paging = {
+/** v3 exit: page sizes by record size (contacts ≤ 30, notes ≤ 15, others ≤ 50), so a page rarely has to be cut. */
+const pagingUpTo = (max: number, fallback = 20) => ({
   count_only: s("boolean", "true: return only the exact total (and groups), no items"),
   cursor: s("string", "next_cursor of the previous call, to read the next page"),
-  limit: s("integer", "items per page, 1–50 (default 20)"),
-};
+  limit: s("integer", `items per page, 1–${max} (default ${Math.min(fallback, max)})`),
+});
+const paging = pagingUpTo(50);
 
 function fn(name: string, description: string, properties: Schema, required: string[] = []): ToolSpec {
   return { function: { description, name, parameters: { properties, required, type: "object" } }, type: "function" };
@@ -43,10 +45,10 @@ export const READ_TOOLS: ToolSpec[] = [
     sort: s("string", "name | added_newest | added_oldest | last_interaction_newest | last_interaction_oldest | open_todos"),
     source: s("array", "how they were added: business_card_ocr, qr_scan, manual, event_import, external_contacts, referral", { items: s("string") }),
     stage: s("array", "e.g. captured (saved but not reviewed), active", { items: s("string") }), text: s("string", "words in name, company, title, tags, place or the notes field"),
-    tier: s("array", "relationship tier: core, active, new, dormant, unassessed", { items: s("string") }), ...paging,
+    tier: s("array", "relationship tier: core, active, new, dormant, unassessed", { items: s("string") }), ...pagingUpTo(30),
   }),
-  fn("list_notes", "The user's notes (memos). Filters: person, event, words, when written. Exact total.", { contact: s("string", "contact ref: notes linked to this person"), event: s("string", "event ref"), from: day("written on or after"), in_ids: refs("only these memo refs"), order: s("string", "newest (default) | oldest"), text: s("string", "words in title or body"), to: day("written on or before"), ...paging }),
-  fn("list_interactions", "Recorded interactions (notes that record meeting / calling / messaging someone), by when they happened. Exact total.", { channel: s("string", "phone | meeting | message | email | other"), contact: s("string", "contact ref: interactions with this person"), from: day("happened on or after"), in_ids: refs("only these memo refs"), order: s("string", "newest (default) | oldest"), to: day("happened on or before"), ...paging }),
+  fn("list_notes", "The user's notes (memos). Filters: person, event, words, when written. Exact total.", { contact: s("string", "contact ref: notes linked to this person"), event: s("string", "event ref"), from: day("written on or after"), in_ids: refs("only these memo refs"), order: s("string", "newest (default) | oldest"), text: s("string", "words in title or body"), to: day("written on or before"), ...pagingUpTo(15) }),
+  fn("list_interactions", "Recorded interactions (notes that record meeting / calling / messaging someone), by when they happened. Exact total.", { channel: s("string", "phone | meeting | message | email | other"), contact: s("string", "contact ref: interactions with this person"), from: day("happened on or after"), in_ids: refs("only these memo refs"), order: s("string", "newest (default) | oldest"), to: day("happened on or before"), ...pagingUpTo(15) }),
   fn("list_todos", "The user's to-dos. status open (default) | completed | all. due = deadline; planned_day = the day the user plans to do it (not a deadline). Exact total.", { contact: s("string", "contact ref: to-dos about this person"), due_from: day("due or planned on or after"), due_to: day("due or planned on or before"), in_ids: refs("only these to-do refs"), overdue: s("boolean", "due or planned day already passed"), sort: s("string", "due (default, soonest first) | newest | oldest"), status: s("string", "open | completed | all"), text: s("string", "words in title or notes"), ...paging }),
   fn("list_schedule", "The user's schedule items in a window, repeating items expanded into each occurrence (moved / cancelled ones applied). Default window: today + 30 days.", { contact: s("string", "contact ref"), from: day("window start"), in_ids: refs("only these schedule refs"), text: s("string", "words in title, notes, place"), to: day("window end (inclusive day)"), ...paging }),
   fn("list_my_events", "The user's own events: registered platform events, private events, «我去过» attended notes.", { from: day("starting on or after"), in_ids: refs("only these event refs (to read one event again)"), text: s("string", "words in title / place / note"), to: day("starting on or before"), which: s("string", "registered | private | attended | all (default)"), ...paging }),
@@ -80,11 +82,16 @@ const QUESTION_OPTIONS = s("array", "2–5 options", { items: { properties: { id
 
 export const ASK_USER: ToolSpec = fn("ask_user", "Ask the user one short question and end the turn, when nothing can be answered or done without the answer (no card this turn). When part of the message can be answered or done now, use reply with ask instead. Options are records returned by a function this turn (give their ref) or plain choices.", { options: QUESTION_OPTIONS, question: s("string") }, ["question"]);
 
-export const REPLY: ToolSpec = fn("reply", "Give the final answer and end the turn. Write it in the user's language. Put the records you talk about as refs in a records block so the user gets cards.", {
-  blocks: s("array", "the answer in order", { items: { properties: { items: s("array", "for points: [{head?, text}]", { items: { properties: { head: s("string"), text: s("string") }, type: "object" } }), refs: refs("for records: refs returned by functions this turn"), text: s("string", "for conclusion / paragraph"), type: s("string", "conclusion (first sentence, the answer itself) | paragraph | points | records") }, required: ["type"], type: "object" } }),
+/**
+ * v3 exit (R7): the model writes the answer and names the records it talks about; code lays it out (the lead sentence
+ * first, the records as cards, web sources) — see buildReply in loop.ts.
+ */
+export const REPLY: ToolSpec = fn("reply", "Give the final answer and end the turn, in the user's language. Code lays it out: the first sentence of text as the conclusion, the records in refs as cards under it.", {
+  text: s("string", "the answer in plain sentences: the first sentence answers the question directly; then short paragraphs, or lines starting with \"- \" for separate points. No refs, ids or Markdown."),
+  refs: refs("refs of the records the answer talks about (returned by functions in this conversation), each once; they become cards — do not repeat their titles and times line by line in text"),
   language: s("string", "zh | ja | en — the language of the user's message"),
-  ask: { description: "optional: ONE question about the part you could not settle, asked after the answer (the answered part goes in blocks; items already proposed stay on the card — do not propose an item that depends on this question)", properties: { options: QUESTION_OPTIONS, question: s("string") }, required: ["question"], type: "object" },
-}, ["language", "blocks"]);
+  ask: { anyOf: [s("string", "the question"), { properties: { options: QUESTION_OPTIONS, question: s("string") }, required: ["question"], type: "object" }], description: "optional: ONE question about a part you could not settle (a choice the user must make), asked after the answer — not an offer of more help (write that in text). Items already proposed stay on the card; do not propose an item that depends on this question." },
+}, ["language", "text"]);
 
 type Handler = (turn: ToolTurn, args: Args) => Promise<unknown>;
 

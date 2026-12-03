@@ -46,12 +46,15 @@ test("two turns: the current message once; the earlier answer carries what its t
   messages.push({ createdAt: "2026-11-15T01:40:05.000Z", role: "user", text: "那篇再给我看看" });
   const two = await runToolsTurn(kit.deps, { actorId: A, cardPrepared: false, locale: "zh", message: "那篇再给我看看", references: [], requestId: "agreq_t2", sessionId: "session:a" } as never);
   const body = second.bodies[0].messages;
+  // v3 exit: the earlier answer is the assistant's own words; code's note about it opens the next user message
   const earlier = body.find((message) => message.role === "assistant")!;
-  assert.match(String(earlier.content), /\[what this turn read \(from code\): list_contacts\(text=东京\) → 0; list_notes\(contact=contact:contact:c17\) → 2\]/u);
+  assert.doesNotMatch(String(earlier.content), /what this turn read|records in this message|memo:note/u);
+  const current = body.filter((message) => message.role === "user").at(-1)!;
+  assert.match(String(current.content), /^\[Orbit's code, about your previous answer \(not the user's words\) — .*what this turn read \(from code\): list_contacts\(text=东京\) → 0; list_notes\(contact=contact:contact:c17\) → 2\]\n那篇再给我看看$/u);
   const system = String(body[0].content);
   assert.match(system, /Minutes since the previous message of this conversation: 40/u);
   assert.match(system, /The previous turn did not ask the user a question/u);
-  assert.match(system, /This week \(Mon–Sun\): 2026-11-09 \(Mon\) – 2026-11-15 \(Sun\); next week: 2026-11-16 \(Mon\) – 2026-11-22 \(Sun\)/u);
+  assert.match(system, /This week \(这周 \/ this week \/ 今週\) = 2026-11-09 \(Mon\) – 2026-11-15 \(Sun\), the week ending today; next week \(下周 \/ next week \/ 来週\) = 2026-11-16 \(Mon\) – 2026-11-22 \(Sun\)/u);
   assert.deepEqual(two.sourceRefs, ["memo:note:m31"], "the earlier ref is cited; another account's ref never is");
-  assert.equal(body.filter((message) => message.role === "user" && message.content === "那篇再给我看看").length, 1);
+  assert.equal(body.filter((message) => message.role === "user" && String(message.content).endsWith("那篇再给我看看")).length, 1);
 });

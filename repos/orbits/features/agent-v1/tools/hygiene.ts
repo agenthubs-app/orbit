@@ -89,3 +89,76 @@ export function stripToolMarkup(text: string): string {
     .replace(/\n{3,}/gu, "\n\n")
     .trim();
 }
+
+/* ── v3 exit: internals out of what the user sees ─────────────────────── */
+
+/** A record ref as functions return it ("contact:contact:…", "todo:task:…", "memo:note:…", "event:evt_…", "memory:memory:…"). */
+const REF = /(?<![\w/@.#-])((?:contact|memo|todo|schedule|event|memory|rule):[A-Za-z0-9_][A-Za-z0-9_:.-]*[A-Za-z0-9_])/gu;
+/** A ref has an id part with a digit: a word and a separator first ("contact:", "evt_", "manual-v1:"), or an id of 8+ characters. */
+const isRef = (value: string) => {
+  const rest = value.slice(value.indexOf(":") + 1);
+  return /\d/u.test(rest) && (/^[a-z][a-z_-]*[:_-][A-Za-z0-9]/u.test(rest) || /^[A-Za-z0-9]{8,}/u.test(rest));
+};
+
+/** The record refs written in a text (in order, each once). */
+export function refsIn(text: string): string[] {
+  const out: string[] = [];
+  for (const match of text.matchAll(REF)) if (isRef(match[1]) && !out.includes(match[1])) out.push(match[1]);
+  return out;
+}
+
+/** Code-made annotations a model may copy into its answer: "[records in this message: …]", "[what this turn read …]". */
+const ANNOTATION = /\[(?:records in this message|records shown|what this turn read|cards shown|orbit'?s code)[^\]\n]*\]?/giu;
+/** Markup a model writes around refs: <records>…</records>, <refs>, <br>. */
+const REF_TAGS = /<\/?(?:records?|refs?|blocks?|conclusion|ask|br)\s*\/?>/giu;
+/** A line that only names a reply field ("records", "refs:", "blocks"). */
+const FIELD_LINE = /^\s*[-・•*]?\s*(?:records?|refs?|blocks?|conclusion|ask|language)\s*[:：]?\s*$/iu;
+
+/**
+ * v3 exit: what a user must never see — record refs, the code-made history annotations, ref markup — taken out of a
+ * text the model wrote. The words around them stay; a line left with nothing but punctuation is dropped. Returns the
+ * text and the refs it held (so an answer that wrote refs inline still gets its cards).
+ */
+export function stripInternals(text: string): { text: string; refs: string[] } {
+  if (!text) return { refs: [], text };
+  const refs = refsIn(text);
+  // a removed piece leaves a mark: nothing between two CJK characters, a space elsewhere
+  const GAP = "\u0001";
+  let out = text.replace(ANNOTATION, GAP).replace(REF_TAGS, "\n");
+  out = out.replace(REF, (match: string) => (isRef(match) ? GAP : match));
+  // brackets left empty by a removed ref: "（）", "()", "[]", "(, )"
+  out = out.replace(/[(（[【][\s\u0001]*(?:[,，、;；][\s\u0001]*)*[)）\]】]/gu, GAP);
+  out = out.replace(/(?<=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\uff00-\uffef])[ \t]*\u0001[ \t\u0001]*(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\uff00-\uffef])/gu, "").replace(/\u0001/gu, " ");
+  const lines = out.split("\n").map((line) => line.replace(/[ \t]{2,}/gu, " ").replace(/\s+([,，、。.;；:：])/gu, "$1").trimEnd());
+  const kept = lines.filter((line) => !FIELD_LINE.test(line) && !/^\s*[-・•*,，、;；:：.。]*\s*$/u.test(line) || line.trim() === "");
+  return { refs, text: kept.join("\n").replace(/\n{3,}/gu, "\n\n").trim() };
+}
+
+/** The balanced JSON object that starts at `start`, parsed; null when it is not one. */
+function parsedObjectAt(text: string, start: number): { value: Record<string, unknown>; end: number } | null {
+  const raw = objectAt(text, start);
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw) as unknown;
+    return value && typeof value === "object" && !Array.isArray(value) ? { end: start + raw.length, value: value as Record<string, unknown> } : null;
+  } catch {
+    return null;
+  }
+}
+
+const REPLY_KEYS = ["blocks", "text", "conclusion", "answer", "refs"];
+
+/**
+ * v3 exit: an answer written as plain text that is really the reply function's arguments ({"conclusion": …, "blocks":
+ * […]}, possibly in a code fence): the arguments, and the words written around them. Null when the text holds none.
+ */
+export function replyArgsInText(text: string): { args: Record<string, unknown>; around: string } | null {
+  if (!text || !text.includes("{")) return null;
+  for (let index = text.indexOf("{"); index >= 0; index = text.indexOf("{", index + 1)) {
+    const found = parsedObjectAt(text, index);
+    if (!found || !REPLY_KEYS.some((key) => key in found.value)) continue;
+    const around = `${text.slice(0, index)}\n${text.slice(found.end)}`.replace(/```[a-z]*\s*```|```[a-z]*|```/giu, " ").trim();
+    return { args: found.value, around };
+  }
+  return null;
+}
