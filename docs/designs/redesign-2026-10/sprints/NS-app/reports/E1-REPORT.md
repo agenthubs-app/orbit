@@ -74,3 +74,13 @@ E1-1 的 simctl 外置盘截图遇到 macOS 写入权限错误。后续用内置
 - GitNexus 本地 CLI 重建了当前检出的索引。旧屏调用方是 E1 的五个入口。共享路径匹配链标为 CRITICAL，直接调用者为 `returnHref` 和 `mobileAuthReturnHref`。保留原匹配器及段匹配顺序，追加预览登记后恢复导出表的排序。MCP 索引版本报 42/40 不兼容，以上使用本地 CLI。影响及提交前图分析见证据目录的 `E1-impact/`、`E1-detect-ui.json`、`E1-detect-responsive.json`、`E1-detect-routes.json`。
 - 旧 `welcome-google-onboarding.test.ts` 需要按设计指定首屏 Google CTA。E1 新测试覆盖登录期间的分支保护、取消重试、待退会回跳和 onboarding gate。
 - 本批追加四份共享登记和离线读策略。离线清单生成物已核对并写入证据目录，仓库中的共享生成物留待协调者统一刷新。
+
+## 协调者复核（2026-12-03，本机 Claude，按交接文档 §6）
+
+- **门禁重跑**：同一 `ns-views/auth.json`，iOS 26.4 模拟器 `A3EE2DE1-…`，**52/52 PASS**、未归因 0。看过 triptych：落地页首屏、注册面板、reset-invalid 深色面板（raw 最高的一张），红色只在字形边缘，没有布局差。
+- **[raster] 独立复量**：用自己这轮的 3x 原图（不沿用 Codex 的数字），把每条超阈带按区域偏移换算到整图设备像素，在 ±4 设备像素内搜最佳对齐（亮度差最小）。122 条：最大轴偏差 0 有 55 条，1 有 67 条，**没有 > 1 的**。单画板（浅 + 深合计）最多 16 条，没超过 20 条的线。
+- **路由**：`/` 未登录分支 → `NsLandingScreen`（`onSigningIn`、onboarding gate 保留）；`/account/{login,signup,forgot-password}` → `NsAuthScreen`；`/account/reset-password` → `NsPasswordResetScreen`。`withOnlineOnlyRoute` / `probeOnOpen` 包装保留。对照旧屏的参数和 hook：`next`、`created`（登录 / 注册），`#token`、`next`（重设）都保留；新屏另读 `email` 用来预填。
+- **越界**：3 个提交都只动本批路径。共用层、旧屏、`src/api`、`modules`、`ios`、`package.json` 没动；5 份共用登记文件只在末尾追加，用 `// NS colleague start/end` 圈住。
+- **打回并已修**：Codex 留下 `tests/welcome-google-onboarding.test.ts` 3 项失败——新落地页首屏和末尾各有一个同名 Google 按钮，严格定位器报错。由协调者把定位器改成 `.first()`（首屏那个），行为断言不变：5/5。
+- **测试**：auth / welcome / password / signup / login / 路由覆盖相关 22 个文件 **179/179**；`npx tsc --noEmit` 只剩已知的 `ios-scene-lifecycle-config.test.ts:47`。
+- **环境说明**：本机没有 iOS 27，用 iOS 26.4。E1 画板里没有简体字回退的带。

@@ -55,7 +55,8 @@ async function open(t: { after(fn: () => Promise<void>): void }, patch: Record<s
   return page;
 }
 async function google(page: Page) {
-  await page.getByRole("button", { name: "使用 Google 继续", exact: true }).click();
+  // The new-style landing (E1) has the same Google CTA in the hero and at the end; use the first-screen one.
+  await page.getByRole("button", { name: "使用 Google 继续", exact: true }).first().click();
   await page.waitForFunction(() => Boolean((window as any).fixture.release));
   await page.evaluate(() => (window as any).fixture.release());
 }
