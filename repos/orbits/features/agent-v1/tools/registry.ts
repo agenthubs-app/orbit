@@ -86,34 +86,13 @@ export const HANDLERS: Record<string, Handler> = {
   web_fetch: webFetch, web_search: webSearch,
 };
 
-/* ── stages (r02 s): what the model is offered on its first call, and the groups it opens when it needs them ── */
+/*
+ * v2 core: no staged exposure. Every read, account and write function is offered from the first call and the list is
+ * the same on every call of a turn (the tools + system prefix stays byte-stable, so prompt caching holds; a list that
+ * changes mid-turn re-sends the whole prefix uncached). Writes are not staged either: opening them mid-turn would
+ * change the list, and what kept writes safe is not their absence but the card (nothing written before the click)
+ * and the write-stage holds. A turn with a single model call offers reply alone (decided before the first call).
+ */
+export const TURN_TOOLS: ToolSpec[] = [...READ_TOOLS, ...WRITE_TOOLS, ASK_USER, REPLY];
 
-const ACCOUNT_NAMES = ["read_inbox", "get_my_profile", "get_account", "list_plans", "list_card_scans", "list_memories", "list_rules"];
-
-/** Groups of functions not offered until the model opens them (open_tools) or calls one of them by name. */
-/** The reads a change needs its refs from that stage one does not offer (forgetting a memory, pausing a scheduled task). */
-const CHANGE_READ_NAMES = ["list_memories", "list_rules"];
-
-export const TOOL_GROUPS = {
-  account: READ_TOOLS.filter((tool) => ACCOUNT_NAMES.includes(tool.function.name)),
-  changes: [...WRITE_TOOLS, ...READ_TOOLS.filter((tool) => CHANGE_READ_NAMES.includes(tool.function.name))],
-} as const;
-export type ToolGroup = keyof typeof TOOL_GROUPS;
-
-export const OPEN_TOOLS: ToolSpec = fn("open_tools", "Open more functions for this turn; they are offered from your next step on. Reads of contacts, notes, to-dos, schedule, events and the web are already available and need nothing opened; a draft, advice or a request Orbit cannot do needs nothing opened either. You may call it in the same step as your first reads. changes = propose creating / changing / completing / deleting to-dos, notes, recorded calls and meetings, schedule items, private events, contacts, memory entries, scheduled tasks, or undoing a card — open it only when the user asks for a change now. account = the user's own profile, plan and AI usage, settings and switches, saved memory, scheduled tasks, inbox, plans (我的计划), business-card scans.", { groups: s("array", "changes | account", { items: s("string") }) }, ["groups"]);
-
-/** The functions of the first call: the everyday reads, the web, open_tools and the two endings. */
-export const STAGE_ONE_TOOLS: ToolSpec[] = [...READ_TOOLS.filter((tool) => !ACCOUNT_NAMES.includes(tool.function.name)), OPEN_TOOLS, ASK_USER, REPLY];
-
-export function groupOfTool(name: string): ToolGroup | null {
-  for (const [group, tools] of Object.entries(TOOL_GROUPS)) if (tools.some((tool) => tool.function.name === name)) return group as ToolGroup;
-  return null;
-}
-
-/** The functions offered on a call, given the groups opened so far (the order keeps the first call's prefix stable). */
-export function offeredTools(open: ReadonlySet<ToolGroup>): ToolSpec[] {
-  const extra = [...new Set((Object.keys(TOOL_GROUPS) as ToolGroup[]).filter((group) => open.has(group)).flatMap((group) => TOOL_GROUPS[group]))];
-  return [...STAGE_ONE_TOOLS.slice(0, -2), ...extra, ASK_USER, REPLY];
-}
-
-export const ALL_TOOLS: ToolSpec[] = [...READ_TOOLS, ...WRITE_TOOLS, OPEN_TOOLS, ASK_USER, REPLY];
+export const ALL_TOOLS: ToolSpec[] = TURN_TOOLS;

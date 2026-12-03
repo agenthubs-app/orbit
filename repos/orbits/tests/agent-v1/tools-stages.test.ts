@@ -1,14 +1,13 @@
 /**
- * r02 s — the staged engine: the first call offers the everyday reads (no propose_*, no account functions), open_tools
- * adds a group from the next call on (changes hands over the write rules), a hidden function called by name opens its
- * group; the write stage holds items that need the user's answer (same-name contact, a logged call with a person
+ * r02 s, updated for v2 core (no staged exposure): every function from the first call, the write rules in the system
+ * prompt; the write stage holds items that need the user's answer (same-name contact, a logged call with a person
  * find_people left among candidates, a to-do date when the to-do has a planned day and a deadline) and a click lets
  * them through; a mangled reply (call markup leaked into the arguments) is repaired at the exit.
  */
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { runAfterClick, runToolsTurn, TOOL_FLOWS } from "../../features/agent-v1/tools/loop";
+import { runToolsTurn, TOOL_FLOWS } from "../../features/agent-v1/tools/loop";
 import type { CardOperationIntent } from "../../features/agent/runtime/card-operations";
 import { graphKit, recordAccessOf } from "./graph-kit";
 import { A, contact, smallWorld, todo } from "./read-kit";
@@ -50,39 +49,27 @@ const names = (body: Record<string, unknown>) => (body.tools as { function: { na
 const lastTool = (body: Record<string, unknown>) => (body.messages as { role: string; content: string }[]).filter((message) => message.role === "tool").at(-1)!.content;
 const reply = (text: string): Call[] => [{ args: { blocks: [{ text, type: "conclusion" }], language: "zh" }, name: "reply" }];
 
-test("stages: the first call offers no proposal or account functions; open_tools adds changes with its rules", async () => {
+test("v2 core: every function from the first call, the same list on every call; the write rules are in the system prompt", async () => {
   const stub = toolStub([
-    [{ args: { said: "小林" }, name: "find_people" }, { args: { groups: ["changes"] }, name: "open_tools" }],
+    [{ args: { said: "小林" }, name: "find_people" }],
     [{ args: { ops: [{ action: "create", people: ["contact:contact:c17"], title: "给小林回电话" }] }, name: "propose_todo" }],
     reply("放在确认卡上了，点确认后才会写入。"),
   ]);
   const kit = kitOf(stub.fetchImplementation);
   const result = await runToolsTurn(kit.deps, kit.input("建个待办给小林回电话"));
   const first = names(stub.bodies[0]);
-  assert.ok(first.includes("find_people") && first.includes("open_tools") && first.includes("web_search"));
-  assert.ok(!first.some((name) => name.startsWith("propose_")) && !first.includes("list_memories") && !first.includes("get_account"));
-  assert.ok(names(stub.bodies[1]).includes("propose_todo"));
-  assert.match(lastTool(stub.bodies[1]), /ONE confirmation card/u);
+  assert.ok(first.includes("find_people") && first.includes("propose_todo") && first.includes("get_account") && first.includes("web_search"));
+  assert.ok(!first.includes("open_tools"));
+  assert.deepEqual(names(stub.bodies[1]), first);
+  assert.deepEqual(names(stub.bodies[2]), first);
+  assert.match((stub.bodies[0].messages as { content: string }[])[0].content, /ONE confirmation card/u);
   assert.equal(kit.frozen.length, 1);
   assert.equal(result.status, "waiting_user");
 });
 
-test("stages: a hidden function called by name opens its group and runs; the write rules follow as a note", async () => {
-  const stub = toolStub([[{ args: { ops: [{ action: "create", title: "测试待办" }] }, name: "propose_todo" }], reply("已放进确认卡。")]);
-  const kit = kitOf(stub.fetchImplementation);
-  await runToolsTurn(kit.deps, kit.input("加一条待办"));
-  assert.equal(kit.frozen.length, 1);
-  const messages = stub.bodies[1].messages as { role: string; content: string }[];
-  assert.match(messages.at(-1)!.content, /Rules for changes/u);
-  assert.ok(names(stub.bodies[1]).includes("propose_note"));
-});
-
-test("flows: TOOL_FLOWS lists the staged entry and the after-click flow; after a click changes are open at once", async () => {
-  assert.deepEqual(TOOL_FLOWS.map((flow) => flow.name), ["staged", "after-click"]);
-  const stub = toolStub([reply("好的。")]);
-  const kit = kitOf(stub.fetchImplementation);
-  await runAfterClick(kit.deps, kit.input("改到周五"));
-  assert.ok(names(stub.bodies[0]).includes("propose_todo"));
+test("flows: TOOL_FLOWS lists the single loop with every function", () => {
+  assert.deepEqual(TOOL_FLOWS.map((flow) => flow.name), ["single"]);
+  assert.ok(TOOL_FLOWS[0].tools.includes("propose_todo") && TOOL_FLOWS[0].tools.includes("list_card_scans"));
 });
 
 test("write stage: a new contact with a saved contact's name is held (no card) until the user says it is a new person", async () => {
@@ -163,11 +150,4 @@ test("questions: a plain choice keeps the key a held item gave (optionId), other
   const kit = kitOf(stub.fetchImplementation);
   const result = await runToolsTurn(kit.deps, kit.input("改到周五"));
   assert.deepEqual(result.clarifications[0].options.map((option) => option.optionId), ["plannedDate", "dueAt", "o3"]);
-});
-
-test("stages: open_tools reads the group names wherever the model put them in its arguments", async () => {
-  const stub = toolStub([[{ args: { arguments: { action: "changes" }, name: "open_tools" }, name: "open_tools" }], reply("好。")]);
-  const kit = kitOf(stub.fetchImplementation);
-  await runToolsTurn(kit.deps, kit.input("加一条待办"));
-  assert.ok(names(stub.bodies[1]).includes("propose_todo"));
 });

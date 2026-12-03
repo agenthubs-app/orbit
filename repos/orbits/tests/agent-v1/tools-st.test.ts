@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { runToolsTurn } from "../../features/agent-v1/tools/loop";
-import { offeredTools } from "../../features/agent-v1/tools/registry";
+import { TURN_TOOLS } from "../../features/agent-v1/tools/registry";
 import { graphKit, recordAccessOf } from "./graph-kit";
 import { A, smallWorld, todo } from "./read-kit";
 
@@ -82,21 +82,18 @@ test("deployment budget of one model call: the only call offers reply alone and 
   assert.equal(result.status, "completed");
 });
 
-test("a deployment limit above the loop's own never raises it; none set keeps the stage-one list", async () => {
+test("a deployment limit above the loop's own never raises it; the full list is offered", async () => {
   const stub = toolStub([reply("好。")]);
   const kit = kitOf(stub.fetchImplementation);
   kit.deps.modelCallLimit = 40;
   await runToolsTurn(kit.deps, kit.input("你好"));
-  assert.ok(names(stub.bodies[0]).includes("find_people") && names(stub.bodies[0]).includes("open_tools"));
+  assert.ok(names(stub.bodies[0]).includes("find_people") && names(stub.bodies[0]).includes("propose_todo"));
 });
 
-test("the changes group carries the reads a forget / pause needs, once (no duplicates with account)", () => {
-  const changes = offeredTools(new Set(["changes"])).map((tool) => tool.function.name);
-  assert.ok(changes.includes("list_memories") && changes.includes("list_rules") && changes.includes("propose_memory_or_rule"));
-  const both = offeredTools(new Set(["changes", "account"])).map((tool) => tool.function.name);
-  assert.equal(both.length, new Set(both).size);
-  const first = offeredTools(new Set()).map((tool) => tool.function.name);
-  assert.ok(!first.includes("list_memories") && !first.some((name) => name.startsWith("propose_")));
+test("the turn's list holds every function once, the reads a forget / pause needs included", () => {
+  const all = TURN_TOOLS.map((tool) => tool.function.name);
+  assert.ok(all.includes("list_memories") && all.includes("list_rules") && all.includes("propose_memory_or_rule"));
+  assert.equal(all.length, new Set(all).size);
 });
 
 test("a plain-text answer after reading records is sent back once to go through reply (cards and citations)", async () => {

@@ -1,7 +1,8 @@
 /**
  * Tool-use engine r0: the loop with a stubbed DeepSeek (tool calls scripted per model call): the answer and its cards,
  * the citation check, the number check (one send-back), ONE card for every proposal, ask_user options checked, the
- * budget (≤ 6 model calls, ≤ 10 function calls, the last call offered only `reply`), and the switch's default.
+ * budget (≤ 8 model calls, ≤ 10 function calls; v2 core: the same functions on every call, reads asked for on the
+ * last call refused by code), and the switch's default.
  */
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -122,15 +123,24 @@ test("ask_user: options must be records returned this turn; a good question ends
   assert.match(rejected.content, /only point at records returned/u);
 });
 
-test("budget: at most 6 model calls and 10 function calls; the last call offers only reply", async () => {
-  const stub = toolStub((index, body) => ((body.tools as { function: { name: string } }[]).length === 1 ? reply([{ text: "只读到了一部分笔记。", type: "conclusion" }]) : [{ args: {}, name: "list_notes" }, { args: {}, name: "list_todos" }, { args: {}, name: "list_schedule" }]));
+test("budget: at most 8 model calls and 10 function calls; the same functions on every call; the budget note asks for the reply", async () => {
+  const stub = toolStub((index, body) => (JSON.stringify(body.messages).includes("Budget reached") ? reply([{ text: "只读到了一部分笔记。", type: "conclusion" }]) : [{ args: {}, name: "list_notes" }, { args: {}, name: "list_todos" }, { args: {}, name: "list_schedule" }]));
   const kit = kitOf(stub.fetchImplementation);
   const result = await runToolsTurn(kit.deps, kit.input("把我所有东西都看一遍"));
-  assert.ok(result.modelCalls <= 6);
+  assert.ok(result.modelCalls <= 8);
   assert.ok(result.toolCalls <= 12 && result.toolCalls >= 10);
-  const lastTools = stub.bodies.at(-1)!.tools as { function: { name: string } }[];
-  assert.deepEqual(lastTools.map((tool) => tool.function.name), ["reply"]);
+  const lists = stub.bodies.map((body) => JSON.stringify(body.tools));
+  assert.equal(new Set(lists).size, 1, "the tool list never changes within a turn");
   assert.equal(result.text, "只读到了一部分笔记。");
+});
+
+test("budget: reads asked for on the last call are refused by code; the turn still ends through the exit", async () => {
+  const stub = toolStub(() => [{ args: {}, name: "list_notes" }]);
+  const kit = kitOf(stub.fetchImplementation);
+  const result = await runToolsTurn(kit.deps, kit.input("一直读"), { limits: { modelCalls: 3 } });
+  assert.equal(stub.bodies.length, 3);
+  assert.equal(result.toolCalls, 2, "the last call's read was not run");
+  assert.ok(result.text.trim());
 });
 
 test("a plain-text answer without tools is kept as the reply; a model failure says nothing was changed", async () => {

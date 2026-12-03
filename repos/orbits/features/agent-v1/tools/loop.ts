@@ -3,8 +3,9 @@
  * probe / propose / clarify / answer.
  *
  *   system (today, zone, language, Orbit, conversation state, rules) + history + message
- *   → the model calls functions (code reads, validates, proposes card items), ≤ 6 model calls, ≤ 10 function calls, ≤ 30 s
+ *   → the model calls functions (code reads, validates, proposes card items), ≤ 8 model calls, ≤ 10 function calls, ≤ 30 s
  *   → reply (blocks + cited refs) or ask_user ends the turn; over budget the model is told to answer from what was read.
+ *   The functions offered are the same on every call of a turn (v2 core: no staged exposure; prompt caching holds).
  *
  * Code keeps: scope from authentication, ids checked against the account, contact methods out, citations only of refs a
  * function returned this turn (cards from code), one send-back when a count in the answer contradicts a function's total,
@@ -19,13 +20,13 @@ import type { AgentGraphDependencies, AgentGraphInput } from "../graph/deps";
 import { emitTrace, evalSetting } from "../observability/trace";
 import { cardLineOf } from "../propose/copy";
 import { callToolModel, type ChatMessage, type ToolCall } from "./model";
-import { CHANGE_RULES, systemPrompt, TOOLS_PROMPT_VERSION } from "./prompt";
-import { ALL_TOOLS, ASK_USER, groupOfTool, HANDLERS, offeredTools, OPEN_TOOLS, REPLY, TOOL_GROUPS, type ToolGroup } from "./registry";
+import { systemPrompt, TOOLS_PROMPT_VERSION } from "./prompt";
+import { ALL_TOOLS, ASK_USER, HANDLERS, REPLY, TURN_TOOLS } from "./registry";
 import { CURSOR_AFTER } from "./records";
 import { decodeCursor, encodeCursor, memoryInEffect, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import type { ToolCardRecord } from "./writes";
 
-export const TOOL_LOOP_LIMITS = { modelCalls: 6, toolCalls: 10, turnMs: 30_000 } as const;
+export const TOOL_LOOP_LIMITS = { modelCalls: 8, toolCalls: 10, turnMs: 30_000 } as const;
 const RESULT_CHARS = 12_000;
 const HISTORY_MESSAGES = 10;
 
@@ -50,8 +51,6 @@ export interface ToolsTurnResult {
 export interface ToolsTurnExtras {
   /** A click on an option this engine offered (the label and the record it points at). */
   picked?: { label: string; ref?: string } | null;
-  /** Function groups open from the first call (r02 s stages); a click on an offered option opens changes. */
-  open?: readonly ToolGroup[];
   /** Overrides of the limits (tests). */
   limits?: Partial<typeof TOOL_LOOP_LIMITS>;
 }
@@ -481,7 +480,6 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   const deadline = Date.now() + limits.turnMs;
   const fallbackLanguage = languageOfMessage(extras.picked?.label ?? input.message, input.locale);
   turn.picked = extras.picked ?? null;
-  const open = new Set<ToolGroup>(extras.open ?? (extras.picked ? ["changes"] : []));
   turn.sessionState = await deps.sessionState.get(input.actorId, input.sessionId).catch(() => null);
   turn.memory = deps.memory ? await deps.memory.snapshot(input.actorId).catch(() => null) : null;
   const references = input.references.length ? await deps.authorizeReferences(input.actorId, input.references).catch(() => []) : [];
@@ -506,19 +504,24 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   let heldSentBack = false;
   let failure: string | null = null;
   let failures = 0;
+  let budgetNoted = false;
   // the last answer the checks sent back: delivered if no newer valid answer comes (never the could-not-finish text instead)
   let draft: Built | null = null;
   const log = newTurnLog();
-  const openedNotes: string[] = [];
+  // one list for the whole turn, decided before the first call (a single-call turn: reply alone)
+  const tools = limits.modelCalls === 1 ? [REPLY] : TURN_TOOLS;
   const seenNumbers = () => new Set([...log.numbers, ...turn.totals.map((item) => item.total)]);
   const pagesRead = () => [...log.pages, ...turn.totals.filter((item) => !log.pages.some((page) => page.tool === item.tool && page.total === item.total))];
 
   while (!built && !asked) {
     const last = modelCalls >= limits.modelCalls - 1 || toolCalls >= limits.toolCalls || Date.now() > deadline - 6_000;
     if (modelCalls >= limits.modelCalls || Date.now() > deadline) break;
-    if (last && modelCalls > 0) messages.push({ content: "(Budget reached: answer now with the reply function from what you have read; say plainly which records you did not read, in the user's terms — never mention budgets, limits, quotas or functions.)", role: "user" });
+    if (last && modelCalls > 0 && !budgetNoted) {
+      budgetNoted = true;
+      messages.push({ content: "(Budget reached: answer now with the reply function from what you have read; say plainly which records you did not read, in the user's terms — never mention budgets, limits, quotas or functions.)", role: "user" });
+    }
     modelCalls += 1;
-    const result = await callToolModel({ deadline, fetchImplementation: deps.fetchImplementation, messages, requestId: input.requestId, toolChoice: "auto", tools: last ? [REPLY] : offeredTools(open) });
+    const result = await callToolModel({ deadline, fetchImplementation: deps.fetchImplementation, messages, requestId: input.requestId, toolChoice: "auto", tools });
     if (result.ok === false) {
       failure = result.reason;
       emitTrace({ error: result.message, reason: result.reason, type: "tools.model_failed" });
@@ -608,38 +611,15 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
         messages.push({ content: "{\"ok\":true}", role: "tool", tool_call_id: call.id });
         continue;
       }
-      if (call.function.name === OPEN_TOOLS.function.name) {
-        let asked: unknown = [];
-        try {
-          asked = (JSON.parse(call.function.arguments || "{}") as { groups?: unknown }).groups;
-        } catch {
-          // handled below
-        }
-        // tolerant: the group names wherever the model put them in its arguments
-        const named = Array.isArray(asked) ? asked : typeof asked === "string" ? [asked] : (Object.keys(TOOL_GROUPS) as ToolGroup[]).filter((group) => new RegExp(`\\b${group}\\b`, "u").test(call.function.arguments));
-        const wanted = [...new Set(named)].filter((group): group is ToolGroup => typeof group === "string" && group in TOOL_GROUPS);
-        if (!wanted.length) {
-          messages.push({ content: JSON.stringify({ error: `groups is a list of: ${Object.keys(TOOL_GROUPS).join(", ")}` }), role: "tool", tool_call_id: call.id });
-          continue;
-        }
-        const fresh = wanted.filter((group) => !open.has(group));
-        for (const group of wanted) open.add(group);
-        emitTrace({ groups: wanted, type: "tools.groups_opened", via: "open_tools" });
-        messages.push({ content: JSON.stringify({ ok: true, now_available: [...new Set(wanted.flatMap((group) => TOOL_GROUPS[group].map((tool) => tool.function.name)))], ...(fresh.includes("changes") ? { rules: CHANGE_RULES } : {}) }), role: "tool", tool_call_id: call.id });
+      // the last call: the list stays the same (prompt caching), so a read asked for now is refused by code
+      if (last) {
+        messages.push({ content: JSON.stringify({ error: "no more reads this turn; answer with reply now from what you have (name the records you did not read in the user's terms; never mention budgets, limits, quotas or functions)" }), role: "tool", tool_call_id: call.id });
         continue;
-      }
-      // a function of a group not opened yet, called by name: the group opens (the model decided it needs it)
-      const group = groupOfTool(call.function.name);
-      if (group && !open.has(group)) {
-        open.add(group);
-        emitTrace({ groups: [group], type: "tools.groups_opened", via: call.function.name });
-        if (group === "changes") openedNotes.push(`(Rules for changes, now in force: ${CHANGE_RULES.join(" ")})`);
       }
       toolCalls += 1;
       const content = toolCalls > limits.toolCalls ? JSON.stringify({ error: "no more reads this turn; answer with reply now from what you have (name the records you did not read in the user's terms; never mention budgets, limits, quotas or functions)" }) : await runTool(turn, call, log);
       messages.push({ content, role: "tool", tool_call_id: call.id });
     }
-    if (openedNotes.length && !built && !asked) messages.push({ content: openedNotes.splice(0).join("\n"), role: "user" });
   }
 
   if (!built && !asked && draft) {
@@ -663,15 +643,7 @@ export interface ToolFlow {
   run(deps: AgentGraphDependencies, input: AgentGraphInput, extras?: ToolsTurnExtras): Promise<ToolsTurnResult>;
 }
 
-/** After a click on an offered option: the same loop with the changes group open from the first call (clicks mostly settle a write). */
-export function runAfterClick(deps: AgentGraphDependencies, input: AgentGraphInput, extras: ToolsTurnExtras = {}): Promise<ToolsTurnResult> {
-  return runToolsTurn(deps, input, { ...extras, open: [...new Set<ToolGroup>([...(extras.open ?? []), "changes"])] });
-}
-
-export const TOOL_FLOWS: readonly ToolFlow[] = [
-  { name: "staged", run: runToolsTurn, tools: ALL_TOOLS.map((tool) => tool.function.name) },
-  { name: "after-click", run: runAfterClick, tools: offeredTools(new Set<ToolGroup>(["changes"])).map((tool) => tool.function.name) },
-];
+export const TOOL_FLOWS: readonly ToolFlow[] = [{ name: "single", run: runToolsTurn, tools: TURN_TOOLS.map((tool) => tool.function.name) }];
 
 /* ── delivery ───────────────────────────────────────────────────────── */
 
