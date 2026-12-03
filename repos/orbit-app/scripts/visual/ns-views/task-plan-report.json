@@ -1,0 +1,4117 @@
+{
+  "batch": "C4",
+  "complete": false,
+  "status": "Plan 22–36 candidates implemented; strict native visual acceptance pending. Memo and route cutover remain gated by stage 1.",
+  "version": {
+    "base": "512488d9c",
+    "headBeforeOwnCommit": "428ee3c075c0917b33e64fd95076cfc5510c8204",
+    "commit": "the commit containing this report",
+    "native": {
+      "bundle": "app.agenthubs.orbit",
+      "version": "1.0.0",
+      "build": "16",
+      "executableSHA256": "2276f8eb2b2ee703b2d7ce0e1a854ec33ff2c0e4b156a8a53d4fdbc31da9744b",
+      "source": {
+        "repos/orbit-app/src/ns/NsText.tsx": "7e8b417713a4917d2555e147d7e8a0742275d0e1b9c7334b176d08e1dfff0677"
+      },
+      "captureIntegrity": {
+        "captures": 58,
+        "stablePairs": 58,
+        "missing": 0,
+        "wrongWidth": 0,
+        "runtimeFiles": 1492,
+        "rounds": [
+          {
+            "round": 9,
+            "files": 1492,
+            "changed": []
+          },
+          {
+            "round": 10,
+            "files": 1492,
+            "changed": []
+          },
+          {
+            "round": 11,
+            "files": 1492,
+            "changed": []
+          },
+          {
+            "round": 12,
+            "files": 1492,
+            "changed": []
+          }
+        ],
+        "sourceMap": "/Users/li/orbit-sprint-evidence/new-style/app-C4/native-final-source-map.json",
+        "hashes": "/Users/li/orbit-sprint-evidence/new-style/app-C4/capture-integrity-final.json"
+      }
+    },
+    "web": "Existing Web Plan/Memo behavior and WEB-1TO1-PLAN.md rulings were read; no Web/API/contract edits."
+  },
+  "scope": {
+    "implemented": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "notStarted": [
+      45,
+      46,
+      47,
+      48
+    ],
+    "excluded": "37–44 are C5, explicitly excluded by the C4 brief.",
+    "ordering": "Stage 1 must pass fully before stage 2 begins; route cutover follows accepted stages."
+  },
+  "architecture": {
+    "views": "Private props-only Views, local Plan primitives, mobile fixtures and showcase. Three-language split dictionaries; no changes to locale indices.",
+    "screens": [
+      "NsTaskPlanScreen uses usePlanApi summary/intakes/overview, existing page copies, plan models, goal edit/review/achievement and pending commands. Empty state reads the existing self-profile page copy and firstProfileGoalForPlan; optional read failure does not block plan creation.",
+      "NsPlanTypeScreen uses type detail/overview, contact search, awards/talked-offline, skip/unskip, intro draft, proposal draft and existing date-time picker.",
+      "NsPlanDoneScreen reads achievement/quota/summary. Only the explicit next entry calls nextGoals; all paid calls in verification are stubbed."
+    ],
+    "guards": "Focused/authenticated/account-scoped reads; offline retains allowed cached plan reads and disables writes; keyed sessions invalidate stale account/plan results.",
+    "behaviors": [
+      "Goal edit preserves exact existing fundraising amount and background on note-only save; save_only and save_and_rebuild use expectedRevision and idempotency keys.",
+      "Type multi-selection sends the selected contact IDs. Proposal uses the first selection, clears stale drafts for invalid/past slots, and offers copy/mail-app opening only.",
+      "Network, named and anonymous records reuse existing APIs; duplicate matches and skip undo reuse the existing flows.",
+      "Done loads no paid generation. Explicit next honors quota; network intake retry preserves idempotency key, and next-read errors remain visible/retryable.",
+      "Calendar-day display follows the Web ISO prefix, including on a Los Angeles device.",
+      "Done/Type standalone tab bars are mounted only after useNsFontsReady; regression tests reproduce the former early mount.",
+      "Intro entry is disabled during another Type mutation, matching the existing controller lock. No invisible clickable entry during busy state.",
+      "Private PlanIcon uses the exact page-specific down/info drawing paths; the shared global icon registry is not changed."
+    ]
+  },
+  "dataGaps": [
+    {
+      "gap": "No signup goal",
+      "live": "Read profile.relationshipGoal through self-profile only for a focused authenticated empty plan; display the first saved goal. Missing/invalid/unavailable data uses bare empty-state copy."
+    },
+    {
+      "gap": "v2 detail without home",
+      "live": "Do not draw first-three action cards. pending/failed each show one existing-state sentence."
+    },
+    {
+      "gap": "Intro action kind / business-card provenance unavailable",
+      "live": "Do not fabricate intro rows. Candidate source is network plus actual registration date."
+    },
+    {
+      "gap": "Previous confirmation date unavailable",
+      "live": "Use actual plan start day for the review object; do not label a fabricated confirmation date."
+    },
+    {
+      "gap": "No review-since statistics or goal talked count",
+      "live": "Omit unavailable values; do not display invented zero as observed data."
+    },
+    {
+      "gap": "Event has no contact preparation",
+      "live": "Do not fabricate contact prep; expose an actual event preparation destination when present."
+    },
+    {
+      "gap": "Type basis badge, opener reason, recognize-hint labels and last-contact modality unavailable",
+      "live": "Omit basis/reason/named labels; recognize hints retain Web ordinal indices (WEB-1TO1-PLAN.md:484). Use generic last contact with actual date."
+    },
+    {
+      "gap": "Manual memo question scoring action is not specified by the existing contract",
+      "live": "Do not invent a submission payload; leave that existing pending path unavailable."
+    }
+  ],
+  "routeCutover": {
+    "changed": [],
+    "status": "Not cut over. The only new route is /showcase/ns/task-plan. Existing /task?seg=plan|memo, /plans/** and /notes/** remain on their prior screens.",
+    "parameters": "Existing routes remain untouched, including plan=, new=1, design=, designState, contactId and contactName.",
+    "oldFilesDeleted": [],
+    "retention": [
+      "TaskScreen/PlanSegment/PlanOverview/PlanHomeV3/Memo screens still have live production route callers; deleting before cutover would break the application.",
+      "The new model also imports existing typeCards from plan-overview-kit; it remains a live dependency.",
+      "Existing review/legacy routes and all C5 goal/intake/draft routes remain required.",
+      "Graph and exact source agree: app/task.tsx TaskRoute→TaskScreen→SLOTS.plan→PlanSegment→PlanOverview→PlanHomeV3 remains live."
+    ],
+    "liveCallerEvidence": "/Users/li/orbit-sprint-evidence/new-style/app-C4/old-plan-live-callers.json"
+  },
+  "registration": {
+    "showcase": "App route table, route-coverage test and offline inventory append the candidate showcase only.",
+    "offline": "156 registered routes. The candidate showcase is device-only and reads no account data; existing production Plan/flow online boundaries remain unchanged.",
+    "readAudit": "67 registered static edges: 66 usePlanApi closure tuples across three consumers plus GET /api/profile for the empty state. These are audit edges, not 67 executed requests. C4 has zero unregistered edges; whole-repo existing25 unregistered and1 invalid old NetworkScreen record remain unchanged.",
+    "copy": "318 flattened local entries; kind/empty/placeholder/forbidden/glossary/simplified-JA/tone/width checks zero. Five review warnings remain: exact-design Japanese banner 34 vs limit32 and four legitimate identical Japanese/Chinese short terms."
+  },
+  "verification": [
+    {
+      "check": "C4 model/View/controller/font readiness tests",
+      "before": "Missing mapper red cases; selection recipient, stale proposal, next retry, font readiness and date tests reproduced actual regressions.",
+      "after": "46/46 pass, including busy entry and saved-profile-goal regressions; paid operations remain stubbed.",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C4/tests-final-46.log"
+    },
+    {
+      "check": "Font readiness regression",
+      "before": "2/2 fail: standalone tab bars mounted before fonts were ready.",
+      "after": "Both pass after parent-level guards; included in final46.",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/font-readiness-red.log",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/font-and-views-green.log"
+      ]
+    },
+    {
+      "check": "ISO calendar-day timezone regression",
+      "before": "Los Angeles context rendered the preceding day; 4 pass, 1 fail.",
+      "after": "5/5 pass after using the existing ISO-prefix formatter.",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/dates-red.log",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/dates-green.log"
+      ]
+    },
+    {
+      "check": "Route/offline registrations",
+      "after": "13/13 route coverage and offline inventory plus2/2 route helpers pass; inventory matches registry.",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/registration-final.log",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/app-routes-final.log"
+      ]
+    },
+    {
+      "check": "TypeScript",
+      "after": "C4 has no diagnostic. Full tsc still fails tests/ios-scene-lifecycle-config.test.ts:47 TS18048, pre-existing entry possibly undefined (2095d6dd7e).",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C4/types-final-46.log"
+    },
+    {
+      "check": "Read audit",
+      "after": "C4 zero unregistered; existing25 plus existing1 orphan remain.",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/read-audit-before.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/read-audit-after.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/read-audit-final.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/read-audit-delta-final.json"
+      ]
+    },
+    {
+      "check": "Copy QA",
+      "after": "318 entries; five review warnings described above, no kind/width/tone issues.",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C4/copy-round8.log"
+    },
+    {
+      "check": "Existing Plan model baseline",
+      "after": "20/20 pass before candidate integration; old model sources unchanged.",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C4/legacy-model-before.log"
+    },
+    {
+      "check": "Existing Plan screen baseline",
+      "after": "39 pass, one opt-in screenshot skipped; old production route/screen sources remain unchanged.",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C4/legacy-screens-before.log"
+    },
+    {
+      "check": "Hard-coded copy and icon gates",
+      "before": "8/10: own early literal entries and existing agent-ledger overage failed.",
+      "after": "14/15: C4 zero hard-coded/unknown-icon failures; only existing src/view-models/agent-ledger.ts46>42 remains.",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/copy-icons.log",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/type-copy-icons-6.log"
+      ]
+    },
+    {
+      "check": "Original3x typography and colour diagnostics before round9",
+      "after": "58/58 stable capture pairs,1170px widths;1492 runtime hashes unchanged.60 tab-label bounds <=1devicepx.1234 opaque text fragments have zero colour suspects;276 icon strokes all contain the expected colour, with two thin-chevron opaque-core-ratio heuristic warnings(20actual matching pixels vs59reference). Flat-background audit identified actual private token errors fixed for round9; opaque child-covered parent modes are excluded from colour inference.",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/capture-integrity-final.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/tab-label-bounds-final-round8.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/text-colors-round8.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/svg-colors-final-round8.json"
+      ]
+    },
+    {
+      "check": "Saved profile goal regression",
+      "before": "6 pass,1 fail: an empty plan ignored the existing registration goal.",
+      "after": "7/7 main-screen tests pass; missing and failed optional profile reads retain usable bare empty state.",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/saved-goal-red.log",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/saved-goal-green.log"
+      ]
+    },
+    {
+      "check": "Busy intro entry regression",
+      "before": "1pass,1fail: introduction entry remained enabled while another Type mutation was busy.",
+      "after": "2/2 pass after binding the existing busy guard.",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/busy-red.log",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/busy-green.log"
+      ]
+    },
+    {
+      "check": "Font resource / version / preset consistency investigation",
+      "after": "Chrome CDP confirms custom Inter and Noto Sans JP for 400/600; simulator font-cache SHA256 matches all6 registered TTF assets. Native executable and NsText hashes still equal C3b.47 actual WOFF2 programs/930 rendered-character weight samples: max advance0.01679 and curve-bounds0.03596 devicepx at24pt3x. Both variable families expose only wght (no optical-size axis). This does not establish full outline/shaping/native raster equality and grants no raster waiver.",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/font-reference-proof.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/native-font-files-proof.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/font-program-proof.json"
+      ]
+    },
+    {
+      "check": "Private SVG source-path consistency",
+      "before": "116/138 opaque light design instances matched App drawing trees;12 private down/info differences and10 shared back differences.",
+      "after": "128/138 match after exact private paths; remaining10 are the shared back variant. All native pixel failures remain subject to the unchanged3x acceptance rules.",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/icon-source-identity-before.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/icon-source-identity.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/impact-icon-source-fix.json"
+      ]
+    },
+    {
+      "check": "Strict band evidence coverage and colour classification",
+      "after": "134 qualifying raster bands measured<=1devicepx; no data attributions, no page/theme over20.20 translucent text/SVG-root components are excluded from opaque-contour attribution. Reference-badge2/5 warm-border contamination was corrected by tightening colour-direction residual12→4, with both original metrics and the3x source crop retained; raw comparison thresholds are unchanged.",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/text-mask-refinement-delta.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/b32-ref-badge-3x-nearest.png",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/translucent-components.json"
+      ]
+    },
+    {
+      "check": "Final original3x strict native gate",
+      "before": "Full round4:6/78 regions raw-pass,473 unqualified bands. Full round9:10/78 raw-pass,240 unqualified bands.",
+      "after": "Final58 stable pairs/78regions: 10 raw-pass; after 134 qualified raster bands, 33/78 regions pass and 105 bands remain unqualified. The batch is not accepted.",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/native-final/summary.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/comparison-final/summary.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/capture-integrity-final.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/reviewed-final.json"
+      ]
+    }
+  ],
+  "authorization": {
+    "paidAI": "No real paid-AI call. Controller tests stub APIs in memory; native showcase is props-only fixtures.",
+    "externalWrites": "No production writes, push, deployment, native package rebuild or shared-server restart.",
+    "boundaries": "Other sessions’ dirty files are left untouched; no root bridge ledger edits."
+  },
+  "deviations": [],
+  "needsFromShared": [
+    {
+      "action": "Repair shared native synthetic ellipsis shaping/advance reservation and rebuild development package",
+      "dependency": "NsText/native module lies outside C4 allowed files. Same binary and NsText hash as C3b. C4 must then rerun every Plan board, followed by accepted dependent suites."
+    },
+    {
+      "action": "Match Chromium Japanese line-end closing-bracket compression in the shared native text layout",
+      "dependency": "Board36 fixed318pt paragraph: full closing glyph gives320.831pt, compressed glyph313.831pt matches Chrome313.84375pt. none and standard strategy both fail in actual native captures; no private width/copy hack is authorized."
+    },
+    {
+      "action": "Align native Text underline extent/skip-ink geometry with the design primary-font decoration",
+      "dependency": "Board25 original3x underlines end3devicepx short in both themes; native first underline has gap x336–344 while design is continuous. ReactNative TextStyle exposes decoration line/style/color but no offset/extent/skip-ink setting. Native/text layer is forbidden to C4; do not remove underlines or replace dynamic text with fixture geometry.",
+      "proof": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/underline-bounds-final-round8.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/first-underline-runs.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C4/prep-paragraph-3x.png"
+      ]
+    },
+    {
+      "action": "Review GitNexus StyleSheet.create false CALLS and global index process coverage limits",
+      "dependency": "Full graph analysis is retained with its CRITICAL risk, never waived with shared axes; unrelated backend/test create functions are not actual runtime dependencies."
+    },
+    {
+      "action": "Resolve baseline TS18048 when owned by its batch",
+      "dependency": "Existing ios-scene lifecycle configuration test is outside C4."
+    },
+    {
+      "action": "Bridge coordinator updates cross-end ledger from this report",
+      "dependency": "C4 may not edit root coordination records. Web contracts unchanged; App production routes are not migrated."
+    },
+    {
+      "action": "Review remaining unqualified original3x text/SVG/avatar contours without changing acceptance tolerances",
+      "dependency": "They remain failures, not raster attributions. Avatar source identity64/64 matches Web;10/26 solid-fill samples fail the <=1px proof and all have half-point y origins. This correlation does not prove a renderer defect. Shared back/tab SVG bounds also exceed1px in some samples; navigation title/tab-label bounds are within1px, so no blanket navigation-layout defect is claimed. Full isolated metrics and rejected-band proofs are retained for review."
+    },
+    {
+      "action": "Expose an authorized design-specific back-arrow variant through the shared NsNavBar/NsContextNav shells",
+      "dependency": "C4 design path m15 6-6 6 6 6 differs from shared Icon(left) path m14.5 5.5-6.5 6.5 6.5 6.5. Ten light instances (twenty themes) have this source difference; native back-arrow bounds exceed1devicepx. No existing shell prop permits a private back-glyph override. Shared shells and global Icon registry are outside C4; source/graph evidence is in icon-source-identity and impact-shared-back files. This is a concrete SVG path variant, not a navigation-title layout defect."
+    }
+  ],
+  "stopAudit": {
+    "executable": [],
+    "investigable": [],
+    "waitingForDecision": [],
+    "waitingForShared": [
+      "Strict Plan acceptance cannot complete while measured ellipsis, underline, CJK line-break and shared back-arrow path failures require files forbidden to C4. Stage2 cannot begin until full stage1 acceptance; production cutover and old-screen retirement depend on accepted stages."
+    ],
+    "notDone": [
+      "Strict light/dark acceptance for all Plan22–36",
+      "Memo45–48 implementation and verification",
+      "Production route cutover with existing parameter compatibility tests",
+      "Old-screen retirement after impact analysis proves no live callers"
+    ],
+    "completedIndependentWork": [
+      "All private candidate Views/controllers, localization, source-derived layout corrections, behavior tests, static registrations and allowed diagnostic investigations are complete.",
+      "Full final capture/review, conservative attribution, graph check and scoped local commit are recorded below.",
+      "No route switch or old-screen deletion is safe now: actual old production callers remain live."
+    ]
+  },
+  "fontProbeCaution": {
+    "note": "Auxiliary cross-context reference PNG hashes are not all identical. Three checked examples differ by9/19/108 sparse device pixels with best global dy0; no whole-image identity is claimed. Actual band decisions use the gate12 frozen originals, not the auxiliary font-probe pictures.",
+    "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C4/font-reference-image-delta.json"
+  },
+  "visual": {
+    "complete": false,
+    "suite": "task-plan.json",
+    "boards": "22–36",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "views": 29,
+    "captures": 58,
+    "regions": [
+      {
+        "key": "plan-22-light-page",
+        "board": "b22",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0054,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 1,
+        "attributed": 1
+      },
+      {
+        "key": "plan-22-dark-page",
+        "board": "b22",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0052,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 1,
+        "attributed": 1
+      },
+      {
+        "key": "plan-22-scroll-1-light-page",
+        "board": "b22",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0114,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 3,
+        "attributed": 3
+      },
+      {
+        "key": "plan-22-scroll-1-dark-page",
+        "board": "b22",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0114,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 4,
+        "attributed": 4
+      },
+      {
+        "key": "plan-22-scroll-2-light-page",
+        "board": "b22",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.001,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 0,
+        "attributed": 0
+      },
+      {
+        "key": "plan-22-scroll-2-light-tab",
+        "board": "b22",
+        "theme": "light",
+        "region": "tab",
+        "raw": 0.0193,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 1,
+        "attributed": 0
+      },
+      {
+        "key": "plan-22-scroll-2-dark-page",
+        "board": "b22",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.001,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 0,
+        "attributed": 0
+      },
+      {
+        "key": "plan-22-scroll-2-dark-tab",
+        "board": "b22",
+        "theme": "dark",
+        "region": "tab",
+        "raw": 0.0199,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false,
+        "rawUnattributed": 2,
+        "attributed": 0
+      },
+      {
+        "key": "plan-23-light-page",
+        "board": "b23",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.012,
+        "overBands": 8,
+        "unattributed": 5,
+        "pass": false,
+        "rawUnattributed": 8,
+        "attributed": 3
+      },
+      {
+        "key": "plan-23-dark-page",
+        "board": "b23",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0116,
+        "overBands": 8,
+        "unattributed": 3,
+        "pass": false,
+        "rawUnattributed": 8,
+        "attributed": 5
+      },
+      {
+        "key": "plan-23-scroll-1-light-page",
+        "board": "b23",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0106,
+        "overBands": 3,
+        "unattributed": 2,
+        "pass": false,
+        "rawUnattributed": 3,
+        "attributed": 1
+      },
+      {
+        "key": "plan-23-scroll-1-dark-page",
+        "board": "b23",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0104,
+        "overBands": 3,
+        "unattributed": 2,
+        "pass": false,
+        "rawUnattributed": 3,
+        "attributed": 1
+      },
+      {
+        "key": "plan-23-scroll-2-light-page",
+        "board": "b23",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0148,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 3,
+        "attributed": 3
+      },
+      {
+        "key": "plan-23-scroll-2-light-tab",
+        "board": "b23",
+        "theme": "light",
+        "region": "tab",
+        "raw": 0.0193,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 1,
+        "attributed": 0
+      },
+      {
+        "key": "plan-23-scroll-2-dark-page",
+        "board": "b23",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0152,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 3,
+        "attributed": 3
+      },
+      {
+        "key": "plan-23-scroll-2-dark-tab",
+        "board": "b23",
+        "theme": "dark",
+        "region": "tab",
+        "raw": 0.0199,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false,
+        "rawUnattributed": 2,
+        "attributed": 0
+      },
+      {
+        "key": "plan-24-light-page",
+        "board": "b24",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0109,
+        "overBands": 5,
+        "unattributed": 2,
+        "pass": false,
+        "rawUnattributed": 5,
+        "attributed": 3
+      },
+      {
+        "key": "plan-24-dark-page",
+        "board": "b24",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0107,
+        "overBands": 5,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 5,
+        "attributed": 4
+      },
+      {
+        "key": "plan-24-scroll-1-light-page",
+        "board": "b24",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0182,
+        "overBands": 8,
+        "unattributed": 5,
+        "pass": false,
+        "rawUnattributed": 8,
+        "attributed": 3
+      },
+      {
+        "key": "plan-24-scroll-1-dark-page",
+        "board": "b24",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0183,
+        "overBands": 8,
+        "unattributed": 5,
+        "pass": false,
+        "rawUnattributed": 8,
+        "attributed": 3
+      },
+      {
+        "key": "plan-24-scroll-2-light-page",
+        "board": "b24",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0189,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 3,
+        "attributed": 3
+      },
+      {
+        "key": "plan-24-scroll-2-light-tab",
+        "board": "b24",
+        "theme": "light",
+        "region": "tab",
+        "raw": 0.0193,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 1,
+        "attributed": 0
+      },
+      {
+        "key": "plan-24-scroll-2-dark-page",
+        "board": "b24",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0193,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 3,
+        "attributed": 3
+      },
+      {
+        "key": "plan-24-scroll-2-dark-tab",
+        "board": "b24",
+        "theme": "dark",
+        "region": "tab",
+        "raw": 0.0199,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false,
+        "rawUnattributed": 2,
+        "attributed": 0
+      },
+      {
+        "key": "plan-25-light-page",
+        "board": "b25",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0207,
+        "overBands": 7,
+        "unattributed": 3,
+        "pass": false,
+        "rawUnattributed": 7,
+        "attributed": 4
+      },
+      {
+        "key": "plan-25-light-bar",
+        "board": "b25",
+        "theme": "light",
+        "region": "bar",
+        "raw": 0.0126,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 0,
+        "attributed": 0
+      },
+      {
+        "key": "plan-25-dark-page",
+        "board": "b25",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0205,
+        "overBands": 7,
+        "unattributed": 3,
+        "pass": false,
+        "rawUnattributed": 7,
+        "attributed": 4
+      },
+      {
+        "key": "plan-25-dark-bar",
+        "board": "b25",
+        "theme": "dark",
+        "region": "bar",
+        "raw": 0.012,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 0,
+        "attributed": 0
+      },
+      {
+        "key": "plan-26-light-sheet",
+        "board": "b26",
+        "theme": "light",
+        "region": "sheet",
+        "raw": 0.0035,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 1,
+        "attributed": 1
+      },
+      {
+        "key": "plan-26-dark-sheet",
+        "board": "b26",
+        "theme": "dark",
+        "region": "sheet",
+        "raw": 0.0036,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 1,
+        "attributed": 1
+      },
+      {
+        "key": "plan-27-light-page",
+        "board": "b27",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.005,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 2,
+        "attributed": 2
+      },
+      {
+        "key": "plan-27-light-bar",
+        "board": "b27",
+        "theme": "light",
+        "region": "bar",
+        "raw": 0.0258,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 2,
+        "attributed": 2
+      },
+      {
+        "key": "plan-27-dark-page",
+        "board": "b27",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0051,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 2,
+        "attributed": 2
+      },
+      {
+        "key": "plan-27-dark-bar",
+        "board": "b27",
+        "theme": "dark",
+        "region": "bar",
+        "raw": 0.0249,
+        "overBands": 2,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 2,
+        "attributed": 1
+      },
+      {
+        "key": "plan-28-light-sheet",
+        "board": "b28",
+        "theme": "light",
+        "region": "sheet",
+        "raw": 0.0129,
+        "overBands": 4,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 4,
+        "attributed": 3
+      },
+      {
+        "key": "plan-28-dark-sheet",
+        "board": "b28",
+        "theme": "dark",
+        "region": "sheet",
+        "raw": 0.0122,
+        "overBands": 4,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 4,
+        "attributed": 3
+      },
+      {
+        "key": "plan-29-light-sheet",
+        "board": "b29",
+        "theme": "light",
+        "region": "sheet",
+        "raw": 0.011,
+        "overBands": 4,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 4,
+        "attributed": 3
+      },
+      {
+        "key": "plan-29-dark-sheet",
+        "board": "b29",
+        "theme": "dark",
+        "region": "sheet",
+        "raw": 0.0108,
+        "overBands": 3,
+        "unattributed": 2,
+        "pass": false,
+        "rawUnattributed": 3,
+        "attributed": 1
+      },
+      {
+        "key": "plan-30-light-sheet",
+        "board": "b30",
+        "theme": "light",
+        "region": "sheet",
+        "raw": 0.0179,
+        "overBands": 5,
+        "unattributed": 3,
+        "pass": false,
+        "rawUnattributed": 5,
+        "attributed": 2
+      },
+      {
+        "key": "plan-30-dark-sheet",
+        "board": "b30",
+        "theme": "dark",
+        "region": "sheet",
+        "raw": 0.0173,
+        "overBands": 4,
+        "unattributed": 3,
+        "pass": false,
+        "rawUnattributed": 4,
+        "attributed": 1
+      },
+      {
+        "key": "plan-31-light-page",
+        "board": "b31",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0099,
+        "overBands": 5,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 5,
+        "attributed": 4
+      },
+      {
+        "key": "plan-31-dark-page",
+        "board": "b31",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0098,
+        "overBands": 5,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 5,
+        "attributed": 4
+      },
+      {
+        "key": "plan-31-scroll-1-light-page",
+        "board": "b31",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0076,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 1,
+        "attributed": 1
+      },
+      {
+        "key": "plan-31-scroll-1-light-tab",
+        "board": "b31",
+        "theme": "light",
+        "region": "tab",
+        "raw": 0.0193,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 1,
+        "attributed": 0
+      },
+      {
+        "key": "plan-31-scroll-1-dark-page",
+        "board": "b31",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0077,
+        "overBands": 2,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 2,
+        "attributed": 1
+      },
+      {
+        "key": "plan-31-scroll-1-dark-tab",
+        "board": "b31",
+        "theme": "dark",
+        "region": "tab",
+        "raw": 0.0199,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false,
+        "rawUnattributed": 2,
+        "attributed": 0
+      },
+      {
+        "key": "plan-32-light-page",
+        "board": "b32",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0132,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 4,
+        "attributed": 4
+      },
+      {
+        "key": "plan-32-dark-page",
+        "board": "b32",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0128,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 4,
+        "attributed": 4
+      },
+      {
+        "key": "plan-32-scroll-1-light-page",
+        "board": "b32",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0151,
+        "overBands": 8,
+        "unattributed": 7,
+        "pass": false,
+        "rawUnattributed": 8,
+        "attributed": 1
+      },
+      {
+        "key": "plan-32-scroll-1-dark-page",
+        "board": "b32",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0162,
+        "overBands": 8,
+        "unattributed": 7,
+        "pass": false,
+        "rawUnattributed": 8,
+        "attributed": 1
+      },
+      {
+        "key": "plan-32-scroll-2-light-page",
+        "board": "b32",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0153,
+        "overBands": 5,
+        "unattributed": 4,
+        "pass": false,
+        "rawUnattributed": 5,
+        "attributed": 1
+      },
+      {
+        "key": "plan-32-scroll-2-dark-page",
+        "board": "b32",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.015,
+        "overBands": 5,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 5,
+        "attributed": 4
+      },
+      {
+        "key": "plan-32-scroll-3-light-page",
+        "board": "b32",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0033,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 0,
+        "attributed": 0
+      },
+      {
+        "key": "plan-32-scroll-3-light-tab",
+        "board": "b32",
+        "theme": "light",
+        "region": "tab",
+        "raw": 0.0193,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 1,
+        "attributed": 0
+      },
+      {
+        "key": "plan-32-scroll-3-dark-page",
+        "board": "b32",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0034,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 0,
+        "attributed": 0
+      },
+      {
+        "key": "plan-32-scroll-3-dark-tab",
+        "board": "b32",
+        "theme": "dark",
+        "region": "tab",
+        "raw": 0.0199,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false,
+        "rawUnattributed": 2,
+        "attributed": 0
+      },
+      {
+        "key": "plan-33-light-page",
+        "board": "b33",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0117,
+        "overBands": 3,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 3,
+        "attributed": 2
+      },
+      {
+        "key": "plan-33-dark-page",
+        "board": "b33",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0117,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 3,
+        "attributed": 3
+      },
+      {
+        "key": "plan-33-scroll-1-light-page",
+        "board": "b33",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0119,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 4,
+        "attributed": 4
+      },
+      {
+        "key": "plan-33-scroll-1-dark-page",
+        "board": "b33",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0115,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 4,
+        "attributed": 4
+      },
+      {
+        "key": "plan-33-scroll-2-light-page",
+        "board": "b33",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0153,
+        "overBands": 6,
+        "unattributed": 4,
+        "pass": false,
+        "rawUnattributed": 6,
+        "attributed": 2
+      },
+      {
+        "key": "plan-33-scroll-2-dark-page",
+        "board": "b33",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0152,
+        "overBands": 6,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 6,
+        "attributed": 5
+      },
+      {
+        "key": "plan-33-scroll-3-light-page",
+        "board": "b33",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0185,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 1,
+        "attributed": 1
+      },
+      {
+        "key": "plan-33-scroll-3-light-tab",
+        "board": "b33",
+        "theme": "light",
+        "region": "tab",
+        "raw": 0.0193,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false,
+        "rawUnattributed": 1,
+        "attributed": 0
+      },
+      {
+        "key": "plan-33-scroll-3-dark-page",
+        "board": "b33",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0191,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 1,
+        "attributed": 1
+      },
+      {
+        "key": "plan-33-scroll-3-dark-tab",
+        "board": "b33",
+        "theme": "dark",
+        "region": "tab",
+        "raw": 0.0199,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false,
+        "rawUnattributed": 2,
+        "attributed": 0
+      },
+      {
+        "key": "plan-34-light-page",
+        "board": "b34",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0065,
+        "overBands": 4,
+        "unattributed": 3,
+        "pass": false,
+        "rawUnattributed": 4,
+        "attributed": 1
+      },
+      {
+        "key": "plan-34-light-bar",
+        "board": "b34",
+        "theme": "light",
+        "region": "bar",
+        "raw": 0.015,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 0,
+        "attributed": 0
+      },
+      {
+        "key": "plan-34-dark-page",
+        "board": "b34",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0068,
+        "overBands": 4,
+        "unattributed": 3,
+        "pass": false,
+        "rawUnattributed": 4,
+        "attributed": 1
+      },
+      {
+        "key": "plan-34-dark-bar",
+        "board": "b34",
+        "theme": "dark",
+        "region": "bar",
+        "raw": 0.0141,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 0,
+        "attributed": 0
+      },
+      {
+        "key": "plan-35-light-page",
+        "board": "b35",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0111,
+        "overBands": 6,
+        "unattributed": 3,
+        "pass": false,
+        "rawUnattributed": 6,
+        "attributed": 3
+      },
+      {
+        "key": "plan-35-light-bar",
+        "board": "b35",
+        "theme": "light",
+        "region": "bar",
+        "raw": 0.0041,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 0,
+        "attributed": 0
+      },
+      {
+        "key": "plan-35-dark-page",
+        "board": "b35",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0117,
+        "overBands": 5,
+        "unattributed": 3,
+        "pass": false,
+        "rawUnattributed": 5,
+        "attributed": 2
+      },
+      {
+        "key": "plan-35-dark-bar",
+        "board": "b35",
+        "theme": "dark",
+        "region": "bar",
+        "raw": 0.0038,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 0,
+        "attributed": 0
+      },
+      {
+        "key": "plan-35-scroll-1-light-page",
+        "board": "b35",
+        "theme": "light",
+        "region": "page",
+        "raw": 0.0279,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 3,
+        "attributed": 3
+      },
+      {
+        "key": "plan-35-scroll-1-dark-page",
+        "board": "b35",
+        "theme": "dark",
+        "region": "page",
+        "raw": 0.0275,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true,
+        "rawUnattributed": 3,
+        "attributed": 3
+      },
+      {
+        "key": "plan-36-light-sheet",
+        "board": "b36",
+        "theme": "light",
+        "region": "sheet",
+        "raw": 0.0408,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false,
+        "rawUnattributed": 2,
+        "attributed": 0
+      },
+      {
+        "key": "plan-36-dark-sheet",
+        "board": "b36",
+        "theme": "dark",
+        "region": "sheet",
+        "raw": 0.0401,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false,
+        "rawUnattributed": 2,
+        "attributed": 0
+      }
+    ],
+    "threshold": 0.02,
+    "grid": 30,
+    "thresholdChanged": false,
+    "dataAttributions": 0,
+    "rasterAttributions": 134,
+    "raw": {
+      "passingRegions": 10,
+      "unattributedBands": 239
+    },
+    "afterQualifiedAttribution": {
+      "passingRegions": 33,
+      "failingRegions": 45,
+      "unattributedBands": 105
+    },
+    "perBoardTheme": [
+      {
+        "board": 22,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-22-light-page",
+            "raw": 0.0054
+          },
+          {
+            "key": "plan-22-scroll-1-light-page",
+            "raw": 0.0114
+          },
+          {
+            "key": "plan-22-scroll-2-light-page",
+            "raw": 0.001
+          },
+          {
+            "key": "plan-22-scroll-2-light-tab",
+            "raw": 0.0193
+          }
+        ],
+        "overBands": 5,
+        "rasterBands": 4,
+        "unattributedBands": 1
+      },
+      {
+        "board": 22,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-22-dark-page",
+            "raw": 0.0052
+          },
+          {
+            "key": "plan-22-scroll-1-dark-page",
+            "raw": 0.0114
+          },
+          {
+            "key": "plan-22-scroll-2-dark-page",
+            "raw": 0.001
+          },
+          {
+            "key": "plan-22-scroll-2-dark-tab",
+            "raw": 0.0199
+          }
+        ],
+        "overBands": 7,
+        "rasterBands": 5,
+        "unattributedBands": 2
+      },
+      {
+        "board": 23,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-23-light-page",
+            "raw": 0.012
+          },
+          {
+            "key": "plan-23-scroll-1-light-page",
+            "raw": 0.0106
+          },
+          {
+            "key": "plan-23-scroll-2-light-page",
+            "raw": 0.0148
+          },
+          {
+            "key": "plan-23-scroll-2-light-tab",
+            "raw": 0.0193
+          }
+        ],
+        "overBands": 15,
+        "rasterBands": 7,
+        "unattributedBands": 8
+      },
+      {
+        "board": 23,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-23-dark-page",
+            "raw": 0.0116
+          },
+          {
+            "key": "plan-23-scroll-1-dark-page",
+            "raw": 0.0104
+          },
+          {
+            "key": "plan-23-scroll-2-dark-page",
+            "raw": 0.0152
+          },
+          {
+            "key": "plan-23-scroll-2-dark-tab",
+            "raw": 0.0199
+          }
+        ],
+        "overBands": 16,
+        "rasterBands": 9,
+        "unattributedBands": 7
+      },
+      {
+        "board": 24,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-24-light-page",
+            "raw": 0.0109
+          },
+          {
+            "key": "plan-24-scroll-1-light-page",
+            "raw": 0.0182
+          },
+          {
+            "key": "plan-24-scroll-2-light-page",
+            "raw": 0.0189
+          },
+          {
+            "key": "plan-24-scroll-2-light-tab",
+            "raw": 0.0193
+          }
+        ],
+        "overBands": 17,
+        "rasterBands": 9,
+        "unattributedBands": 8
+      },
+      {
+        "board": 24,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-24-dark-page",
+            "raw": 0.0107
+          },
+          {
+            "key": "plan-24-scroll-1-dark-page",
+            "raw": 0.0183
+          },
+          {
+            "key": "plan-24-scroll-2-dark-page",
+            "raw": 0.0193
+          },
+          {
+            "key": "plan-24-scroll-2-dark-tab",
+            "raw": 0.0199
+          }
+        ],
+        "overBands": 18,
+        "rasterBands": 10,
+        "unattributedBands": 8
+      },
+      {
+        "board": 25,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-25-light-page",
+            "raw": 0.0207
+          },
+          {
+            "key": "plan-25-light-bar",
+            "raw": 0.0126
+          }
+        ],
+        "overBands": 7,
+        "rasterBands": 4,
+        "unattributedBands": 3
+      },
+      {
+        "board": 25,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-25-dark-page",
+            "raw": 0.0205
+          },
+          {
+            "key": "plan-25-dark-bar",
+            "raw": 0.012
+          }
+        ],
+        "overBands": 7,
+        "rasterBands": 4,
+        "unattributedBands": 3
+      },
+      {
+        "board": 26,
+        "theme": "light",
+        "pass": true,
+        "rawByRegion": [
+          {
+            "key": "plan-26-light-sheet",
+            "raw": 0.0035
+          }
+        ],
+        "overBands": 1,
+        "rasterBands": 1,
+        "unattributedBands": 0
+      },
+      {
+        "board": 26,
+        "theme": "dark",
+        "pass": true,
+        "rawByRegion": [
+          {
+            "key": "plan-26-dark-sheet",
+            "raw": 0.0036
+          }
+        ],
+        "overBands": 1,
+        "rasterBands": 1,
+        "unattributedBands": 0
+      },
+      {
+        "board": 27,
+        "theme": "light",
+        "pass": true,
+        "rawByRegion": [
+          {
+            "key": "plan-27-light-page",
+            "raw": 0.005
+          },
+          {
+            "key": "plan-27-light-bar",
+            "raw": 0.0258
+          }
+        ],
+        "overBands": 4,
+        "rasterBands": 4,
+        "unattributedBands": 0
+      },
+      {
+        "board": 27,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-27-dark-page",
+            "raw": 0.0051
+          },
+          {
+            "key": "plan-27-dark-bar",
+            "raw": 0.0249
+          }
+        ],
+        "overBands": 4,
+        "rasterBands": 3,
+        "unattributedBands": 1
+      },
+      {
+        "board": 28,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-28-light-sheet",
+            "raw": 0.0129
+          }
+        ],
+        "overBands": 4,
+        "rasterBands": 3,
+        "unattributedBands": 1
+      },
+      {
+        "board": 28,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-28-dark-sheet",
+            "raw": 0.0122
+          }
+        ],
+        "overBands": 4,
+        "rasterBands": 3,
+        "unattributedBands": 1
+      },
+      {
+        "board": 29,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-29-light-sheet",
+            "raw": 0.011
+          }
+        ],
+        "overBands": 4,
+        "rasterBands": 3,
+        "unattributedBands": 1
+      },
+      {
+        "board": 29,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-29-dark-sheet",
+            "raw": 0.0108
+          }
+        ],
+        "overBands": 3,
+        "rasterBands": 1,
+        "unattributedBands": 2
+      },
+      {
+        "board": 30,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-30-light-sheet",
+            "raw": 0.0179
+          }
+        ],
+        "overBands": 5,
+        "rasterBands": 2,
+        "unattributedBands": 3
+      },
+      {
+        "board": 30,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-30-dark-sheet",
+            "raw": 0.0173
+          }
+        ],
+        "overBands": 4,
+        "rasterBands": 1,
+        "unattributedBands": 3
+      },
+      {
+        "board": 31,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-31-light-page",
+            "raw": 0.0099
+          },
+          {
+            "key": "plan-31-scroll-1-light-page",
+            "raw": 0.0076
+          },
+          {
+            "key": "plan-31-scroll-1-light-tab",
+            "raw": 0.0193
+          }
+        ],
+        "overBands": 7,
+        "rasterBands": 5,
+        "unattributedBands": 2
+      },
+      {
+        "board": 31,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-31-dark-page",
+            "raw": 0.0098
+          },
+          {
+            "key": "plan-31-scroll-1-dark-page",
+            "raw": 0.0077
+          },
+          {
+            "key": "plan-31-scroll-1-dark-tab",
+            "raw": 0.0199
+          }
+        ],
+        "overBands": 9,
+        "rasterBands": 5,
+        "unattributedBands": 4
+      },
+      {
+        "board": 32,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-32-light-page",
+            "raw": 0.0132
+          },
+          {
+            "key": "plan-32-scroll-1-light-page",
+            "raw": 0.0151
+          },
+          {
+            "key": "plan-32-scroll-2-light-page",
+            "raw": 0.0153
+          },
+          {
+            "key": "plan-32-scroll-3-light-page",
+            "raw": 0.0033
+          },
+          {
+            "key": "plan-32-scroll-3-light-tab",
+            "raw": 0.0193
+          }
+        ],
+        "overBands": 18,
+        "rasterBands": 6,
+        "unattributedBands": 12
+      },
+      {
+        "board": 32,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-32-dark-page",
+            "raw": 0.0128
+          },
+          {
+            "key": "plan-32-scroll-1-dark-page",
+            "raw": 0.0162
+          },
+          {
+            "key": "plan-32-scroll-2-dark-page",
+            "raw": 0.015
+          },
+          {
+            "key": "plan-32-scroll-3-dark-page",
+            "raw": 0.0034
+          },
+          {
+            "key": "plan-32-scroll-3-dark-tab",
+            "raw": 0.0199
+          }
+        ],
+        "overBands": 19,
+        "rasterBands": 9,
+        "unattributedBands": 10
+      },
+      {
+        "board": 33,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-33-light-page",
+            "raw": 0.0117
+          },
+          {
+            "key": "plan-33-scroll-1-light-page",
+            "raw": 0.0119
+          },
+          {
+            "key": "plan-33-scroll-2-light-page",
+            "raw": 0.0153
+          },
+          {
+            "key": "plan-33-scroll-3-light-page",
+            "raw": 0.0185
+          },
+          {
+            "key": "plan-33-scroll-3-light-tab",
+            "raw": 0.0193
+          }
+        ],
+        "overBands": 15,
+        "rasterBands": 9,
+        "unattributedBands": 6
+      },
+      {
+        "board": 33,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-33-dark-page",
+            "raw": 0.0117
+          },
+          {
+            "key": "plan-33-scroll-1-dark-page",
+            "raw": 0.0115
+          },
+          {
+            "key": "plan-33-scroll-2-dark-page",
+            "raw": 0.0152
+          },
+          {
+            "key": "plan-33-scroll-3-dark-page",
+            "raw": 0.0191
+          },
+          {
+            "key": "plan-33-scroll-3-dark-tab",
+            "raw": 0.0199
+          }
+        ],
+        "overBands": 16,
+        "rasterBands": 13,
+        "unattributedBands": 3
+      },
+      {
+        "board": 34,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-34-light-page",
+            "raw": 0.0065
+          },
+          {
+            "key": "plan-34-light-bar",
+            "raw": 0.015
+          }
+        ],
+        "overBands": 4,
+        "rasterBands": 1,
+        "unattributedBands": 3
+      },
+      {
+        "board": 34,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-34-dark-page",
+            "raw": 0.0068
+          },
+          {
+            "key": "plan-34-dark-bar",
+            "raw": 0.0141
+          }
+        ],
+        "overBands": 4,
+        "rasterBands": 1,
+        "unattributedBands": 3
+      },
+      {
+        "board": 35,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-35-light-page",
+            "raw": 0.0111
+          },
+          {
+            "key": "plan-35-light-bar",
+            "raw": 0.0041
+          },
+          {
+            "key": "plan-35-scroll-1-light-page",
+            "raw": 0.0279
+          }
+        ],
+        "overBands": 9,
+        "rasterBands": 6,
+        "unattributedBands": 3
+      },
+      {
+        "board": 35,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-35-dark-page",
+            "raw": 0.0117
+          },
+          {
+            "key": "plan-35-dark-bar",
+            "raw": 0.0038
+          },
+          {
+            "key": "plan-35-scroll-1-dark-page",
+            "raw": 0.0275
+          }
+        ],
+        "overBands": 8,
+        "rasterBands": 5,
+        "unattributedBands": 3
+      },
+      {
+        "board": 36,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-36-light-sheet",
+            "raw": 0.0408
+          }
+        ],
+        "overBands": 2,
+        "rasterBands": 0,
+        "unattributedBands": 2
+      },
+      {
+        "board": 36,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "plan-36-dark-sheet",
+            "raw": 0.0401
+          }
+        ],
+        "overBands": 2,
+        "rasterBands": 0,
+        "unattributedBands": 2
+      }
+    ],
+    "original3xProof": "task-plan-raster-3x.json",
+    "fullDiagnostics": "/Users/li/orbit-sprint-evidence/new-style/app-C4/raster-proof-final.json",
+    "originalCaptures": "/Users/li/orbit-sprint-evidence/new-style/app-C4/native-final",
+    "finalRecomparison": "/Users/li/orbit-sprint-evidence/new-style/app-C4/comparison-final",
+    "manualReview": "/Users/li/orbit-sprint-evidence/new-style/app-C4/reviewed-final.json",
+    "coverage": "/Users/li/orbit-sprint-evidence/new-style/app-C4/coverage-final.json",
+    "captureSourceMap": [
+      {
+        "view": "plan-22",
+        "theme": "light",
+        "board": "b22",
+        "round": 12,
+        "original": "gate-12/plan-22-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-22",
+        "theme": "dark",
+        "board": "b22",
+        "round": 12,
+        "original": "gate-12/plan-22-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-22-scroll-1",
+        "theme": "light",
+        "board": "b22",
+        "round": 12,
+        "original": "gate-12/plan-22-scroll-1-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-22-scroll-1",
+        "theme": "dark",
+        "board": "b22",
+        "round": 12,
+        "original": "gate-12/plan-22-scroll-1-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-22-scroll-2",
+        "theme": "light",
+        "board": "b22",
+        "round": 12,
+        "original": "gate-12/plan-22-scroll-2-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-22-scroll-2",
+        "theme": "dark",
+        "board": "b22",
+        "round": 12,
+        "original": "gate-12/plan-22-scroll-2-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-23",
+        "theme": "light",
+        "board": "b23",
+        "round": 12,
+        "original": "gate-12/plan-23-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-23",
+        "theme": "dark",
+        "board": "b23",
+        "round": 12,
+        "original": "gate-12/plan-23-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-23-scroll-1",
+        "theme": "light",
+        "board": "b23",
+        "round": 12,
+        "original": "gate-12/plan-23-scroll-1-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-23-scroll-1",
+        "theme": "dark",
+        "board": "b23",
+        "round": 12,
+        "original": "gate-12/plan-23-scroll-1-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-23-scroll-2",
+        "theme": "light",
+        "board": "b23",
+        "round": 12,
+        "original": "gate-12/plan-23-scroll-2-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-23-scroll-2",
+        "theme": "dark",
+        "board": "b23",
+        "round": 12,
+        "original": "gate-12/plan-23-scroll-2-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-24",
+        "theme": "light",
+        "board": "b24",
+        "round": 12,
+        "original": "gate-12/plan-24-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-24",
+        "theme": "dark",
+        "board": "b24",
+        "round": 12,
+        "original": "gate-12/plan-24-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-24-scroll-1",
+        "theme": "light",
+        "board": "b24",
+        "round": 12,
+        "original": "gate-12/plan-24-scroll-1-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-24-scroll-1",
+        "theme": "dark",
+        "board": "b24",
+        "round": 12,
+        "original": "gate-12/plan-24-scroll-1-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-24-scroll-2",
+        "theme": "light",
+        "board": "b24",
+        "round": 12,
+        "original": "gate-12/plan-24-scroll-2-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-24-scroll-2",
+        "theme": "dark",
+        "board": "b24",
+        "round": 12,
+        "original": "gate-12/plan-24-scroll-2-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-25",
+        "theme": "light",
+        "board": "b25",
+        "round": 12,
+        "original": "gate-12/plan-25-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-25",
+        "theme": "dark",
+        "board": "b25",
+        "round": 12,
+        "original": "gate-12/plan-25-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-26",
+        "theme": "light",
+        "board": "b26",
+        "round": 12,
+        "original": "gate-12/plan-26-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-26",
+        "theme": "dark",
+        "board": "b26",
+        "round": 12,
+        "original": "gate-12/plan-26-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-27",
+        "theme": "light",
+        "board": "b27",
+        "round": 12,
+        "original": "gate-12/plan-27-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-27",
+        "theme": "dark",
+        "board": "b27",
+        "round": 12,
+        "original": "gate-12/plan-27-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-28",
+        "theme": "light",
+        "board": "b28",
+        "round": 12,
+        "original": "gate-12/plan-28-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-28",
+        "theme": "dark",
+        "board": "b28",
+        "round": 12,
+        "original": "gate-12/plan-28-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-29",
+        "theme": "light",
+        "board": "b29",
+        "round": 12,
+        "original": "gate-12/plan-29-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-29",
+        "theme": "dark",
+        "board": "b29",
+        "round": 12,
+        "original": "gate-12/plan-29-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-30",
+        "theme": "light",
+        "board": "b30",
+        "round": 12,
+        "original": "gate-12/plan-30-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-30",
+        "theme": "dark",
+        "board": "b30",
+        "round": 12,
+        "original": "gate-12/plan-30-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-31",
+        "theme": "light",
+        "board": "b31",
+        "round": 12,
+        "original": "gate-12/plan-31-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-31",
+        "theme": "dark",
+        "board": "b31",
+        "round": 12,
+        "original": "gate-12/plan-31-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-31-scroll-1",
+        "theme": "light",
+        "board": "b31",
+        "round": 12,
+        "original": "gate-12/plan-31-scroll-1-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-31-scroll-1",
+        "theme": "dark",
+        "board": "b31",
+        "round": 12,
+        "original": "gate-12/plan-31-scroll-1-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-32",
+        "theme": "light",
+        "board": "b32",
+        "round": 12,
+        "original": "gate-12/plan-32-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-32",
+        "theme": "dark",
+        "board": "b32",
+        "round": 12,
+        "original": "gate-12/plan-32-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-32-scroll-1",
+        "theme": "light",
+        "board": "b32",
+        "round": 12,
+        "original": "gate-12/plan-32-scroll-1-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-32-scroll-1",
+        "theme": "dark",
+        "board": "b32",
+        "round": 12,
+        "original": "gate-12/plan-32-scroll-1-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-32-scroll-2",
+        "theme": "light",
+        "board": "b32",
+        "round": 12,
+        "original": "gate-12/plan-32-scroll-2-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-32-scroll-2",
+        "theme": "dark",
+        "board": "b32",
+        "round": 12,
+        "original": "gate-12/plan-32-scroll-2-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-32-scroll-3",
+        "theme": "light",
+        "board": "b32",
+        "round": 12,
+        "original": "gate-12/plan-32-scroll-3-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-32-scroll-3",
+        "theme": "dark",
+        "board": "b32",
+        "round": 12,
+        "original": "gate-12/plan-32-scroll-3-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-33",
+        "theme": "light",
+        "board": "b33",
+        "round": 12,
+        "original": "gate-12/plan-33-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-33",
+        "theme": "dark",
+        "board": "b33",
+        "round": 12,
+        "original": "gate-12/plan-33-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-33-scroll-1",
+        "theme": "light",
+        "board": "b33",
+        "round": 12,
+        "original": "gate-12/plan-33-scroll-1-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-33-scroll-1",
+        "theme": "dark",
+        "board": "b33",
+        "round": 12,
+        "original": "gate-12/plan-33-scroll-1-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-33-scroll-2",
+        "theme": "light",
+        "board": "b33",
+        "round": 12,
+        "original": "gate-12/plan-33-scroll-2-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-33-scroll-2",
+        "theme": "dark",
+        "board": "b33",
+        "round": 12,
+        "original": "gate-12/plan-33-scroll-2-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-33-scroll-3",
+        "theme": "light",
+        "board": "b33",
+        "round": 12,
+        "original": "gate-12/plan-33-scroll-3-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-33-scroll-3",
+        "theme": "dark",
+        "board": "b33",
+        "round": 12,
+        "original": "gate-12/plan-33-scroll-3-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-34",
+        "theme": "light",
+        "board": "b34",
+        "round": 12,
+        "original": "gate-12/plan-34-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-34",
+        "theme": "dark",
+        "board": "b34",
+        "round": 12,
+        "original": "gate-12/plan-34-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-35",
+        "theme": "light",
+        "board": "b35",
+        "round": 12,
+        "original": "gate-12/plan-35-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-35",
+        "theme": "dark",
+        "board": "b35",
+        "round": 12,
+        "original": "gate-12/plan-35-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-35-scroll-1",
+        "theme": "light",
+        "board": "b35",
+        "round": 12,
+        "original": "gate-12/plan-35-scroll-1-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-35-scroll-1",
+        "theme": "dark",
+        "board": "b35",
+        "round": 12,
+        "original": "gate-12/plan-35-scroll-1-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-36",
+        "theme": "light",
+        "board": "b36",
+        "round": 12,
+        "original": "gate-12/plan-36-light-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      },
+      {
+        "view": "plan-36",
+        "theme": "dark",
+        "board": "b36",
+        "round": 12,
+        "original": "gate-12/plan-36-dark-app@3x.png",
+        "sourceBefore": "source-before-round12.json",
+        "sourceAfter": "source-after-round12.json",
+        "runtimeFreeze": "source-round12-verify.log"
+      }
+    ],
+    "history": [
+      {
+        "round": 4,
+        "regions": 78,
+        "rawPassing": 6,
+        "unattributed": 473,
+        "note": "Full Plan suite"
+      },
+      {
+        "round": 7,
+        "regions": 78,
+        "rawPassing": 10,
+        "unattributed": 283,
+        "note": "Full Plan suite"
+      },
+      {
+        "round": 8,
+        "regions": 78,
+        "rawPassing": 10,
+        "unattributed": 267,
+        "note": "Full Plan suite"
+      },
+      {
+        "round": 9,
+        "regions": 78,
+        "rawPassing": 10,
+        "unattributed": 240,
+        "note": "Full Plan suite"
+      },
+      {
+        "round": 10,
+        "regions": 22,
+        "rawPassing": 2,
+        "unattributed": 72,
+        "note": "Affected Type32/33/36 views only"
+      },
+      {
+        "round": 11,
+        "regions": 8,
+        "rawPassing": 2,
+        "unattributed": 12,
+        "note": "Affected board22 views only"
+      },
+      {
+        "round": 12,
+        "regions": 78,
+        "rawPassing": 10,
+        "unattributed": 239,
+        "note": "Full Plan suite"
+      }
+    ],
+    "diagnostics": {
+      "opaqueTextColors": 0,
+      "flatBackgroundSuspects": 0,
+      "tabLabels": {
+        "method": "Original3x tab label-only rects: each fixed70.4pt slot, relative tab y33–58pt. Luminance<180 in light and>100 in dark separates letters (including accent Task) from the actual tab/pill backgrounds; compare four glyph-mask bounding edges. No auto attribution.",
+        "measurements": [
+          {
+            "board": 22,
+            "theme": "light",
+            "label": "ホーム",
+            "bounds": [
+              [
+                112,
+                110,
+                212,
+                138
+              ],
+              [
+                112,
+                110,
+                211,
+                138
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "board": 22,
+            "theme": "light",
+            "label": "人脈",
+            "bounds": [
+              [
+                339,
+                108,
+                407,
+                140
+              ],
+              [
+                339,
+                108,
+                407,
+                140
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 22,
+            "theme": "light",
+            "label": "iOrbit",
+            "bounds": [
+              [
+                541,
+                111,
+                629,
+                137
+              ],
+              [
+                540,
+                111,
+                629,
+                137
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 22,
+            "theme": "light",
+            "label": "イベント",
+            "bounds": [
+              [
+                728,
+                110,
+                861,
+                138
+              ],
+              [
+                727,
+                110,
+                861,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 22,
+            "theme": "light",
+            "label": "Task",
+            "bounds": [
+              [
+                968,
+                112,
+                1047,
+                138
+              ],
+              [
+                967,
+                112,
+                1047,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 22,
+            "theme": "dark",
+            "label": "ホーム",
+            "bounds": [
+              [
+                112,
+                110,
+                212,
+                138
+              ],
+              [
+                112,
+                110,
+                211,
+                138
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "board": 22,
+            "theme": "dark",
+            "label": "人脈",
+            "bounds": [
+              [
+                339,
+                108,
+                407,
+                140
+              ],
+              [
+                339,
+                108,
+                407,
+                140
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 22,
+            "theme": "dark",
+            "label": "iOrbit",
+            "bounds": [
+              [
+                541,
+                111,
+                629,
+                137
+              ],
+              [
+                540,
+                111,
+                629,
+                137
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 22,
+            "theme": "dark",
+            "label": "イベント",
+            "bounds": [
+              [
+                728,
+                110,
+                861,
+                138
+              ],
+              [
+                727,
+                110,
+                861,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 22,
+            "theme": "dark",
+            "label": "Task",
+            "bounds": [
+              [
+                968,
+                112,
+                1047,
+                137
+              ],
+              [
+                968,
+                112,
+                1047,
+                137
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 23,
+            "theme": "light",
+            "label": "ホーム",
+            "bounds": [
+              [
+                112,
+                110,
+                212,
+                138
+              ],
+              [
+                112,
+                110,
+                211,
+                138
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "board": 23,
+            "theme": "light",
+            "label": "人脈",
+            "bounds": [
+              [
+                339,
+                108,
+                407,
+                140
+              ],
+              [
+                339,
+                108,
+                407,
+                140
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 23,
+            "theme": "light",
+            "label": "iOrbit",
+            "bounds": [
+              [
+                541,
+                111,
+                629,
+                137
+              ],
+              [
+                540,
+                111,
+                629,
+                137
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 23,
+            "theme": "light",
+            "label": "イベント",
+            "bounds": [
+              [
+                728,
+                110,
+                861,
+                138
+              ],
+              [
+                727,
+                110,
+                861,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 23,
+            "theme": "light",
+            "label": "Task",
+            "bounds": [
+              [
+                968,
+                112,
+                1047,
+                138
+              ],
+              [
+                967,
+                112,
+                1047,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 23,
+            "theme": "dark",
+            "label": "ホーム",
+            "bounds": [
+              [
+                112,
+                110,
+                212,
+                138
+              ],
+              [
+                112,
+                110,
+                211,
+                138
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "board": 23,
+            "theme": "dark",
+            "label": "人脈",
+            "bounds": [
+              [
+                339,
+                108,
+                407,
+                140
+              ],
+              [
+                339,
+                108,
+                407,
+                140
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 23,
+            "theme": "dark",
+            "label": "iOrbit",
+            "bounds": [
+              [
+                541,
+                111,
+                629,
+                137
+              ],
+              [
+                540,
+                111,
+                629,
+                137
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 23,
+            "theme": "dark",
+            "label": "イベント",
+            "bounds": [
+              [
+                728,
+                110,
+                861,
+                138
+              ],
+              [
+                727,
+                110,
+                861,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 23,
+            "theme": "dark",
+            "label": "Task",
+            "bounds": [
+              [
+                968,
+                112,
+                1047,
+                137
+              ],
+              [
+                968,
+                112,
+                1047,
+                137
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 24,
+            "theme": "light",
+            "label": "ホーム",
+            "bounds": [
+              [
+                112,
+                110,
+                212,
+                138
+              ],
+              [
+                112,
+                110,
+                211,
+                138
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "board": 24,
+            "theme": "light",
+            "label": "人脈",
+            "bounds": [
+              [
+                339,
+                108,
+                407,
+                140
+              ],
+              [
+                339,
+                108,
+                407,
+                140
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 24,
+            "theme": "light",
+            "label": "iOrbit",
+            "bounds": [
+              [
+                541,
+                111,
+                629,
+                137
+              ],
+              [
+                540,
+                111,
+                629,
+                137
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 24,
+            "theme": "light",
+            "label": "イベント",
+            "bounds": [
+              [
+                728,
+                110,
+                861,
+                138
+              ],
+              [
+                727,
+                110,
+                861,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 24,
+            "theme": "light",
+            "label": "Task",
+            "bounds": [
+              [
+                968,
+                112,
+                1047,
+                138
+              ],
+              [
+                967,
+                112,
+                1047,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 24,
+            "theme": "dark",
+            "label": "ホーム",
+            "bounds": [
+              [
+                112,
+                110,
+                212,
+                138
+              ],
+              [
+                112,
+                110,
+                211,
+                138
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "board": 24,
+            "theme": "dark",
+            "label": "人脈",
+            "bounds": [
+              [
+                339,
+                108,
+                407,
+                140
+              ],
+              [
+                339,
+                108,
+                407,
+                140
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 24,
+            "theme": "dark",
+            "label": "iOrbit",
+            "bounds": [
+              [
+                541,
+                111,
+                629,
+                137
+              ],
+              [
+                540,
+                111,
+                629,
+                137
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 24,
+            "theme": "dark",
+            "label": "イベント",
+            "bounds": [
+              [
+                728,
+                110,
+                861,
+                138
+              ],
+              [
+                727,
+                110,
+                861,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 24,
+            "theme": "dark",
+            "label": "Task",
+            "bounds": [
+              [
+                968,
+                112,
+                1047,
+                137
+              ],
+              [
+                968,
+                112,
+                1047,
+                137
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 31,
+            "theme": "light",
+            "label": "ホーム",
+            "bounds": [
+              [
+                112,
+                110,
+                212,
+                138
+              ],
+              [
+                112,
+                110,
+                211,
+                138
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "board": 31,
+            "theme": "light",
+            "label": "人脈",
+            "bounds": [
+              [
+                339,
+                108,
+                407,
+                140
+              ],
+              [
+                339,
+                108,
+                407,
+                140
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 31,
+            "theme": "light",
+            "label": "iOrbit",
+            "bounds": [
+              [
+                541,
+                111,
+                629,
+                137
+              ],
+              [
+                540,
+                111,
+                629,
+                137
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 31,
+            "theme": "light",
+            "label": "イベント",
+            "bounds": [
+              [
+                728,
+                110,
+                861,
+                138
+              ],
+              [
+                727,
+                110,
+                861,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 31,
+            "theme": "light",
+            "label": "Task",
+            "bounds": [
+              [
+                968,
+                112,
+                1047,
+                138
+              ],
+              [
+                967,
+                112,
+                1047,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 31,
+            "theme": "dark",
+            "label": "ホーム",
+            "bounds": [
+              [
+                112,
+                110,
+                212,
+                138
+              ],
+              [
+                112,
+                110,
+                211,
+                138
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "board": 31,
+            "theme": "dark",
+            "label": "人脈",
+            "bounds": [
+              [
+                339,
+                108,
+                407,
+                140
+              ],
+              [
+                339,
+                108,
+                407,
+                140
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 31,
+            "theme": "dark",
+            "label": "iOrbit",
+            "bounds": [
+              [
+                541,
+                111,
+                629,
+                137
+              ],
+              [
+                540,
+                111,
+                629,
+                137
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 31,
+            "theme": "dark",
+            "label": "イベント",
+            "bounds": [
+              [
+                728,
+                110,
+                861,
+                138
+              ],
+              [
+                727,
+                110,
+                861,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 31,
+            "theme": "dark",
+            "label": "Task",
+            "bounds": [
+              [
+                968,
+                112,
+                1047,
+                137
+              ],
+              [
+                968,
+                112,
+                1047,
+                137
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 32,
+            "theme": "light",
+            "label": "ホーム",
+            "bounds": [
+              [
+                112,
+                110,
+                212,
+                138
+              ],
+              [
+                112,
+                110,
+                211,
+                138
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "board": 32,
+            "theme": "light",
+            "label": "人脈",
+            "bounds": [
+              [
+                339,
+                108,
+                407,
+                140
+              ],
+              [
+                339,
+                108,
+                407,
+                140
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 32,
+            "theme": "light",
+            "label": "iOrbit",
+            "bounds": [
+              [
+                541,
+                111,
+                629,
+                137
+              ],
+              [
+                540,
+                111,
+                629,
+                137
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 32,
+            "theme": "light",
+            "label": "イベント",
+            "bounds": [
+              [
+                728,
+                110,
+                861,
+                138
+              ],
+              [
+                727,
+                110,
+                861,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 32,
+            "theme": "light",
+            "label": "Task",
+            "bounds": [
+              [
+                968,
+                112,
+                1047,
+                138
+              ],
+              [
+                967,
+                112,
+                1047,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 32,
+            "theme": "dark",
+            "label": "ホーム",
+            "bounds": [
+              [
+                112,
+                110,
+                212,
+                138
+              ],
+              [
+                112,
+                110,
+                211,
+                138
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "board": 32,
+            "theme": "dark",
+            "label": "人脈",
+            "bounds": [
+              [
+                339,
+                108,
+                407,
+                140
+              ],
+              [
+                339,
+                108,
+                407,
+                140
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 32,
+            "theme": "dark",
+            "label": "iOrbit",
+            "bounds": [
+              [
+                541,
+                111,
+                629,
+                137
+              ],
+              [
+                540,
+                111,
+                629,
+                137
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 32,
+            "theme": "dark",
+            "label": "イベント",
+            "bounds": [
+              [
+                728,
+                110,
+                861,
+                138
+              ],
+              [
+                727,
+                110,
+                861,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 32,
+            "theme": "dark",
+            "label": "Task",
+            "bounds": [
+              [
+                968,
+                112,
+                1047,
+                137
+              ],
+              [
+                968,
+                112,
+                1047,
+                137
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 33,
+            "theme": "light",
+            "label": "ホーム",
+            "bounds": [
+              [
+                112,
+                110,
+                212,
+                138
+              ],
+              [
+                112,
+                110,
+                211,
+                138
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "board": 33,
+            "theme": "light",
+            "label": "人脈",
+            "bounds": [
+              [
+                339,
+                108,
+                407,
+                140
+              ],
+              [
+                339,
+                108,
+                407,
+                140
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 33,
+            "theme": "light",
+            "label": "iOrbit",
+            "bounds": [
+              [
+                541,
+                111,
+                629,
+                137
+              ],
+              [
+                540,
+                111,
+                629,
+                137
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 33,
+            "theme": "light",
+            "label": "イベント",
+            "bounds": [
+              [
+                728,
+                110,
+                861,
+                138
+              ],
+              [
+                727,
+                110,
+                861,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 33,
+            "theme": "light",
+            "label": "Task",
+            "bounds": [
+              [
+                968,
+                112,
+                1047,
+                138
+              ],
+              [
+                967,
+                112,
+                1047,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 33,
+            "theme": "dark",
+            "label": "ホーム",
+            "bounds": [
+              [
+                112,
+                110,
+                212,
+                138
+              ],
+              [
+                112,
+                110,
+                211,
+                138
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          {
+            "board": 33,
+            "theme": "dark",
+            "label": "人脈",
+            "bounds": [
+              [
+                339,
+                108,
+                407,
+                140
+              ],
+              [
+                339,
+                108,
+                407,
+                140
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 33,
+            "theme": "dark",
+            "label": "iOrbit",
+            "bounds": [
+              [
+                541,
+                111,
+                629,
+                137
+              ],
+              [
+                540,
+                111,
+                629,
+                137
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 33,
+            "theme": "dark",
+            "label": "イベント",
+            "bounds": [
+              [
+                728,
+                110,
+                861,
+                138
+              ],
+              [
+                727,
+                110,
+                861,
+                138
+              ]
+            ],
+            "delta": [
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "board": 33,
+            "theme": "dark",
+            "label": "Task",
+            "bounds": [
+              [
+                968,
+                112,
+                1047,
+                137
+              ],
+              [
+                968,
+                112,
+                1047,
+                137
+              ]
+            ],
+            "delta": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "avatars": {
+        "sourceIdentity": "/Users/li/orbit-sprint-evidence/new-style/app-C4/avatar-vector-identity.json",
+        "nativeSolidFill": "/Users/li/orbit-sprint-evidence/new-style/app-C4/avatar-geometry-final-final.json",
+        "sourceEqualityDoesNotProveNativePixelEquality": true
+      },
+      "ellipsis": "/Users/li/orbit-sprint-evidence/new-style/app-C4/final-ellipsis-final.json",
+      "underline": "/Users/li/orbit-sprint-evidence/new-style/app-C4/underline-bounds-final-final.json",
+      "wrapping": "/Users/li/orbit-sprint-evidence/new-style/app-C4/native-paragraph-lines.json"
+    }
+  },
+  "graph": {
+    "preEdit": "All edited runtime symbols received upstream impact checks. HIGH/CRITICAL warnings retained and reported; UNKNOWN copy-kind/attribution metadata was confirmed with actual text consumers, never assumed unused.",
+    "risk": "CRITICAL",
+    "attribution": "StyleSheet.create graph edge resolution includes unrelated backend/test create methods. Actual RN import and private incoming callers are retained as evidence; CRITICAL risk is not waived.",
+    "changeAnalysis": "Final full detect_changes(scope=all), partial=false and truncated=false required before the scoped commit. Results in graph-check-final.json/detect-commit-final.json.",
+    "limits": "FTS disabled; global process/candidate caps and cross-language unresolved fields remain explicit index limits. No empty graph result treated as proof of unused code.",
+    "evidence": [
+      "/Users/li/orbit-sprint-evidence/new-style/app-C4/graph-final-rebuild-v2.log",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C4/graph-commit-rebuild.log",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C4/detect-commit-final.json",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C4/graph-check-final.json",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C4/impact-final-attribution.json",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C4/old-plan-live-callers.json"
+    ]
+  },
+  "handoff": {
+    "appVersion": "This report’s containing commit, native1.0.0(16); candidates only, no production route migration.",
+    "otherEndImpact": "No Web/API/shared contract changes. Real-data omissions match existing Web rulings; visual acceptance remains pending.",
+    "unfinished": [
+      "Strict light/dark acceptance for all Plan22–36",
+      "Memo45–48 implementation and verification",
+      "Production route cutover with existing parameter compatibility tests",
+      "Old-screen retirement after impact analysis proves no live callers"
+    ],
+    "verification": "46 candidate behavior tests +15 route/offline registration tests pass. Full tsc/read audit keep identified baseline failures. Full native pixel acceptance fails; no business-alignment completion claim."
+  }
+}

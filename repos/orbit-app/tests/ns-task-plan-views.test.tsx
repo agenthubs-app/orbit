@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import type {Plugin} from 'esbuild';
+import type {Browser} from 'playwright';
+import {bundleScenarios,launch,openScenario} from './helpers/ui-harness';
+const boundary:Plugin={name:'plan-boundaries',setup(p){p.onResolve({filter:/^react-native-safe-area-context$/},()=>({path:process.cwd()+'/tests/helpers/stubs/react-native-safe-area-context.js'}));p.onResolve({filter:/ui\/showcase$/},()=>({path:'showcase',namespace:'plan-test-showcase'}));p.onLoad({filter:/.*/,namespace:'plan-test-showcase'},()=>({contents:'export const showcaseEnabled=()=>true;',loader:'js'}));p.onResolve({filter:/^expo-router$/},()=>({path:'router',namespace:'plan-test'}));p.onLoad({filter:/.*/,namespace:'plan-test'},()=>({contents:'export const useRouter=()=>({push(){},back(){},canGoBack:()=>false});export const useFocusEffect=()=>{};export const Redirect=()=>null;export const useLocalSearchParams=()=>window.uiFixture.params;',loader:'js'}));}};
+let browser:Browser,script:string;
+test.before(async()=>{script=await bundleScenarios(`import React from 'react';import {createRoot} from 'react-dom/client';import {OrbitLocaleContext} from './src/i18n/OrbitLocaleContext';import {createTranslator} from './src/i18n/messages';import Showcase from './app/showcase/ns/task-plan';const l=window.uiFixture.language??'ja';createRoot(document.getElementById('root')).render(<OrbitLocaleContext.Provider value={{language:l,t:createTranslator(l)}}><Showcase/></OrbitLocaleContext.Provider>);`,[boundary]);browser=await launch();});
+test.after(async()=>browser?.close());
+for(let board=22;board<=36;board++)test(`design board ${board} renders without unknown glyphs or platform errors`,async t=>{const p=await openScenario(browser,script,{params:{board:String(board)}});t.after(()=>p.close());const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));await p.locator('body').getByText(/プラン|VC|目標|見直し|連絡|話した/u).first().waitFor();assert.ok((await p.locator('body').innerText()).length>15);assert.deepEqual(errors,[]);});

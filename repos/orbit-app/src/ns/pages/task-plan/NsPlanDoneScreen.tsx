@@ -1,0 +1,25 @@
+import {useIsFocused,useRouter,type Href} from 'expo-router';
+import {useEffect,useRef,useState} from 'react';
+import {useOrbitAuthSession} from '../../../api/AuthSessionProvider';
+import {useOrbitApiBaseUrl} from '../../../api/ApiBaseUrlProvider';
+import {planDoneHref,planNewGoalHref,planTaskSegmentHref} from '../../../api/compute/plan-href';
+import {usePlanApi} from '../../../screens/plan/plan-api';
+import {useFailureText} from '../../../screens/plan/plan-ui';
+import {newIdempotencyKey} from '../../../screens/plan/plan-model';
+import {NsStackScreen} from '../../NsStackScreen';
+import {NsText} from '../../NsText';
+import {PlanButton,usePlanStyles} from '../../task-plan-components';
+import {useOrbitLocale} from '../../../i18n/OrbitLocaleContext';
+import {DX,nsPlanDayLabel,planText,type NsPlanDoneVM} from './ns-task-plan-model';
+import {NsPlanDoneView} from './NsPlanDoneView';
+/** Loading /done never calls nextGoals. /next is the explicit generation entry. */
+export function NsPlanDoneScreen({planId,next=false}:{planId:string;next?:boolean}){const auth=useOrbitAuthSession(),server=useOrbitApiBaseUrl();return <DoneSession key={JSON.stringify([auth.actorId,auth.cookieHeader,server.baseUrl,planId,next])} planId={planId} next={next}/>;}
+function DoneSession({planId,next}:{planId:string;next:boolean}){const api=usePlanApi(),failureText=useFailureText(),auth=useOrbitAuthSession(),server=useOrbitApiBaseUrl(),focused=useIsFocused(),router=useRouter(),{language}=useOrbitLocale(),{s}=usePlanStyles(),t=(m:Parameters<typeof planText>[0])=>planText(m,language),[data,setData]=useState<NsPlanDoneVM|null>(null),[selected,setSelected]=useState('self'),[error,setError]=useState(''),[busy,setBusy]=useState(false),[retry,setRetry]=useState(0),[nextReadFailed,setNextReadFailed]=useState(false),run=useRef(0),active=useRef(true),lock=useRef(false),attempt=useRef<{text:string;key:string}|null>(null);
+ const ready=focused&&auth.ready&&auth.signedIn&&server.ready&&Boolean(auth.actorId)&&!auth.offline;
+ useEffect(()=>{active.current=true;return()=>{active.current=false;run.current++;};},[]);
+ useEffect(()=>{if(!ready)return;setNextReadFailed(false);const seq=++run.current;void(async()=>{const [done,limits,summary]=await Promise.all([api.achievement(planId),api.quota(),api.summary()]);if(!active.current||seq!==run.current)return;if(!done.ok){setError(t(DX.loadFailed));return;}const d=done.data,goals=summary.ok?summary.data.goals:[],quota=limits.ok?limits.data:null,md=(v:string)=>nsPlanDayLabel(v);const vm:NsPlanDoneVM={planId,goal:d.goal,score:d.total,sub:d.startsOn?{t:DX.sub,p:{s:md(d.startsOn),a:md(d.achievedAt)}}:{t:DX.subShort,p:{a:md(d.achievedAt)}},talked:d.talkedPeople,events:d.events,skipped:[...d.skippedAreas],best:d.bestMove?.text??null,candidates:[],past:goals.filter(g=>g.status==='achieved'&&g.planId!==planId).map(g=>({planId:g.planId,goal:g.goal,total:g.total,at:''})),active:goals.filter(g=>g.status==='active').map(g=>g.goal),activeLimit:quota?.activeGoalLimit??2,full:!quota||quota.activeGoals>=quota.activeGoalLimit||quota.newGoalsLeftThisMonth<=0};setData(vm);setError('');if(next&&!vm.full){const result=await api.nextGoals(planId);if(!active.current||seq!==run.current)return;if(result.ok){const candidates=result.data.candidates.slice(0,2).map(c=>({...c,subtitle:c.subtitle??null}));setData({...vm,candidates});setSelected(candidates[0]?.goalText??'self');}else{setNextReadFailed(true);setError(failureText(result.failure));}}})();return()=>{run.current++;};},[ready,api,planId,next,retry,language]);
+ const back=()=>router.replace(planTaskSegmentHref('app') as Href),go=async()=>{if(!data||data.full||!ready||lock.current)return;if(selected==='self'){router.push(planNewGoalHref('app') as Href);return;}const candidate=data.candidates.find(c=>c.goalText===selected);if(!candidate)return;lock.current=true;setBusy(true);if(attempt.current?.text!==candidate.goalText)attempt.current={text:candidate.goalText,key:newIdempotencyKey('intake-next')};try{const result=await api.createIntake({goalKind:candidate.goalKind,goalText:candidate.goalText,source:'next_goal',idempotencyKey:attempt.current.key});if(!active.current)return;if(result.ok){attempt.current=null;router.push(result.data.href as Href);}else{if(result.failure.kind!=='network')attempt.current=null;setError(t(DX.failed));}}finally{lock.current=false;if(active.current)setBusy(false);}};
+ const notice=<>{error?<NsText accessibilityRole="alert" style={s.p14}>{error}</NsText>:null}{nextReadFailed?<PlanButton label={t(DX.retry)} onPress={()=>setRetry(v=>v+1)}/>:null}</>;
+ if(!data)return <NsStackScreen nav={{backLabel:t(DX.back),onBack:back}}>{notice}{error?<PlanButton label={t(DX.retry)} onPress={()=>setRetry(v=>v+1)}/>:null}</NsStackScreen>;
+ return <NsPlanDoneView data={data} selected={selected} onSelect={setSelected} onBack={back} onGo={()=>void go()} onPast={id=>router.push(planDoneHref('app',id) as Href)} {...(!next?{onLoadNext:()=>router.push(`/plans/${encodeURIComponent(planId)}/next` as Href)}:{})} busy={busy||!ready} notice={notice}/>;
+}

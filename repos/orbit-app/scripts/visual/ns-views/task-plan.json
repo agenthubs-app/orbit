@@ -1,0 +1,724 @@
+{
+  "attribution": "task-plan-attribution.json",
+  "views": [
+    {
+      "id": "plan-22",
+      "design": "task-detail-mobile.html",
+      "board": "b22",
+      "path": "/showcase/ns/task-plan?board=22",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-22-scroll-1",
+      "design": "task-detail-mobile.html",
+      "board": "b22",
+      "path": "/showcase/ns/task-plan?board=22&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            535
+          ],
+          "app": [
+            197,
+            535
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-22-scroll-2",
+      "design": "task-detail-mobile.html",
+      "board": "b22",
+      "path": "/showcase/ns/task-plan?board=22&y=626",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1229,
+            126
+          ],
+          "app": [
+            606,
+            126
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            1391,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-23",
+      "design": "task-detail-mobile.html",
+      "board": "b23",
+      "path": "/showcase/ns/task-plan?board=23",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-23-scroll-1",
+      "design": "task-detail-mobile.html",
+      "board": "b23",
+      "path": "/showcase/ns/task-plan?board=23&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            535
+          ],
+          "app": [
+            197,
+            535
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-23-scroll-2",
+      "design": "task-detail-mobile.html",
+      "board": "b23",
+      "path": "/showcase/ns/task-plan?board=23&y=941",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1229,
+            441
+          ],
+          "app": [
+            291,
+            441
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            1706,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-24",
+      "design": "task-detail-mobile.html",
+      "board": "b24",
+      "path": "/showcase/ns/task-plan?board=24",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-24-scroll-1",
+      "design": "task-detail-mobile.html",
+      "board": "b24",
+      "path": "/showcase/ns/task-plan?board=24&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            535
+          ],
+          "app": [
+            197,
+            535
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-24-scroll-2",
+      "design": "task-detail-mobile.html",
+      "board": "b24",
+      "path": "/showcase/ns/task-plan?board=24&y=718",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1229,
+            218
+          ],
+          "app": [
+            514,
+            218
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            1483,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-25",
+      "design": "task-detail-mobile.html",
+      "board": "b25",
+      "path": "/showcase/ns/task-plan?board=25",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            720,
+            98
+          ],
+          "app": [
+            704,
+            98
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-26",
+      "design": "task-detail-mobile.html",
+      "board": "b26",
+      "path": "/showcase/ns/task-plan?board=26",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            246,
+            598
+          ],
+          "app": [
+            246,
+            598
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-27",
+      "design": "task-detail-mobile.html",
+      "board": "b27",
+      "path": "/showcase/ns/task-plan?board=27",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            742,
+            76
+          ],
+          "app": [
+            726,
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-28",
+      "design": "task-detail-mobile.html",
+      "board": "b28",
+      "path": "/showcase/ns/task-plan?board=28",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            380,
+            464
+          ],
+          "app": [
+            380,
+            464
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-29",
+      "design": "task-detail-mobile.html",
+      "board": "b29",
+      "path": "/showcase/ns/task-plan?board=29",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            542,
+            302
+          ],
+          "app": [
+            542,
+            302
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-30",
+      "design": "task-detail-mobile.html",
+      "board": "b30",
+      "path": "/showcase/ns/task-plan?board=30",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            553,
+            291
+          ],
+          "app": [
+            553,
+            291
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-31",
+      "design": "task-detail-mobile.html",
+      "board": "b31",
+      "path": "/showcase/ns/task-plan?board=31",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-31-scroll-1",
+      "design": "task-detail-mobile.html",
+      "board": "b31",
+      "path": "/showcase/ns/task-plan?board=31&y=300",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            335
+          ],
+          "app": [
+            397,
+            335
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            1065,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-32",
+      "design": "task-detail-mobile.html",
+      "board": "b32",
+      "path": "/showcase/ns/task-plan?board=32",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-32-scroll-1",
+      "design": "task-detail-mobile.html",
+      "board": "b32",
+      "path": "/showcase/ns/task-plan?board=32&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            535
+          ],
+          "app": [
+            197,
+            535
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-32-scroll-2",
+      "design": "task-detail-mobile.html",
+      "board": "b32",
+      "path": "/showcase/ns/task-plan?board=32&y=1000",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1229,
+            500
+          ],
+          "app": [
+            232,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-32-scroll-3",
+      "design": "task-detail-mobile.html",
+      "board": "b32",
+      "path": "/showcase/ns/task-plan?board=32&y=1229",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1729,
+            229
+          ],
+          "app": [
+            503,
+            229
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            1994,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-33",
+      "design": "task-detail-mobile.html",
+      "board": "b33",
+      "path": "/showcase/ns/task-plan?board=33",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-33-scroll-1",
+      "design": "task-detail-mobile.html",
+      "board": "b33",
+      "path": "/showcase/ns/task-plan?board=33&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            535
+          ],
+          "app": [
+            197,
+            535
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-33-scroll-2",
+      "design": "task-detail-mobile.html",
+      "board": "b33",
+      "path": "/showcase/ns/task-plan?board=33&y=1000",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1229,
+            500
+          ],
+          "app": [
+            232,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-33-scroll-3",
+      "design": "task-detail-mobile.html",
+      "board": "b33",
+      "path": "/showcase/ns/task-plan?board=33&y=1093",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1729,
+            93
+          ],
+          "app": [
+            639,
+            93
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            1858,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-34",
+      "design": "task-detail-mobile.html",
+      "board": "b34",
+      "path": "/showcase/ns/task-plan?board=34",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            742,
+            76
+          ],
+          "app": [
+            726,
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-35",
+      "design": "task-detail-mobile.html",
+      "board": "b35",
+      "path": "/showcase/ns/task-plan?board=35",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            923,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-35-scroll-1",
+      "design": "task-detail-mobile.html",
+      "board": "b35",
+      "path": "/showcase/ns/task-plan?board=35&y=158",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            694,
+            193
+          ],
+          "app": [
+            539,
+            193
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan-36",
+      "design": "task-detail-mobile.html",
+      "board": "b36",
+      "path": "/showcase/ns/task-plan?board=36",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            564,
+            280
+          ],
+          "app": [
+            564,
+            280
+          ]
+        }
+      ]
+    }
+  ]
+}
