@@ -26,7 +26,7 @@ import { callToolModel } from "./model";
 import { evidenceOf, nameKey, namesInNotes, relatedOf, scrubNotes, variantKey } from "./person-facts";
 import { compact, itemOf, localWhen } from "./present";
 import { FEW, FEW_NOTE, idOf, idsOf, notReadable, readSoFar, requireRecords, viewOf, type Args, type ListResult } from "./records";
-import { bool, boundOf, decodeCursor, deniedOf, encodeCursor, keepViews, limitOf, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
+import { bool, boundOf, decodeCursor, deniedOf, encodeCursor, keepViews, limitOf, PAGE_MAX, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
 
 export function contactQueryOf(turn: ToolTurn): ContactQueryStore {
   const { records } = requireRecords(turn);
@@ -166,7 +166,7 @@ export async function listContacts(turn: ToolTurn, args: Args): Promise<ListResu
   }
   const sort = (str(args.sort) ?? "name") as ContactSort;
   if (!SORTS.includes(sort)) throw new ToolArgumentError(`sort is one of ${SORTS.join(", ")}`);
-  const limit = limitOf(args.limit);
+  const limit = limitOf(args.limit, 20, PAGE_MAX.contact);
   const offset = decodeCursor(args.cursor)?.seen ?? 0;
   const { facts, items } = await pageOf(sort, offset, limit);
   const more = offset + facts.length < total;

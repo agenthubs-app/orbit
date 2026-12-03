@@ -14,7 +14,7 @@ import { TODO_DOMAIN } from "../domains/todo/read";
 import { refOf, type RecordView } from "../domains/types";
 import type { ReadInput } from "../../orbit-ai/data-query/read-contract";
 import { compact, itemOf } from "./present";
-import { bool, boundOf, decodeCursor, deniedOf, encodeCursor, keepViews, limitOf, localDay, num, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
+import { bool, boundOf, decodeCursor, deniedOf, encodeCursor, keepViews, limitOf, localDay, PAGE_MAX, num, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
 
 export type Args = Record<string, unknown>;
 
@@ -98,7 +98,7 @@ export async function pageOf(turn: ToolTurn, domain: RecordDomain, spec: RecordS
     return { complete: true, few: rows.map((row) => viewOf(domain, row)).filter((view): view is RecordView => view !== null), next: null, total: counted.total, views: [], withheld };
   }
   const cursor = decodeCursor(args.cursor);
-  const limit = limitOf(args.limit);
+  const limit = limitOf(args.limit, 20, domain === MEMO_DOMAIN ? PAGE_MAX.memo : PAGE_MAX.other);
   const rows = await records.source.page(scope, scoped, cursor ? { id: cursor.id, key: cursor.key } : null, limit + 1);
   const page = rows.slice(0, limit).filter((row) => row.userId === scope.accountId);
   const views: RecordView[] = [];

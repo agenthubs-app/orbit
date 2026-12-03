@@ -157,10 +157,13 @@ export function decodeCursor(value: unknown): Cursor | null {
   throw new ToolArgumentError("next_cursor is not one this turn's functions returned");
 }
 
-/** limit: 1–50, 20 by default. */
-export function limitOf(value: unknown, fallback = 20): number {
+/** v3 exit: the most items one page of a kind holds (by record size: a contact or a note is long), others 50. */
+export const PAGE_MAX = { contact: 30, memo: 15, other: 50 } as const;
+
+/** limit: 1–max (50 unless the kind's page is smaller), `fallback` (20) by default, never above max. */
+export function limitOf(value: unknown, fallback = 20, max: number = PAGE_MAX.other): number {
   const n = num(value);
-  return n === undefined ? fallback : Math.max(1, Math.min(50, Math.floor(n)));
+  return n === undefined ? Math.min(fallback, max) : Math.max(1, Math.min(max, Math.floor(n)));
 }
 
 export function deniedOf(records: AgentRecordAccess): string[] {

@@ -65,15 +65,17 @@ test("keyset listing (notes): the cursor of a clipped page reads on from the fir
   for (let index = 0; index < 40; index += 1) world.records.push(memo(A, `note:long${String(index).padStart(2, "0")}`, `${index} ${"长".repeat(390)}`, new Date(Date.UTC(2026, 9, 1 + index)).toISOString(), ["contact:c17"]));
   const kit = graphKit(noModel(), { now: "2026-11-15T01:00:00.000Z", records: recordAccessOf(world) });
   const turn = newToolTurn(kit.deps, { actorId: A, locale: "zh", message: "笔记", requestId: "agreq_clip", sessionId: "session:a" }, "Asia/Tokyo");
+  // v3 exit: a notes page holds at most 15; a smaller size limit still cuts it
   const first = await HANDLERS.list_notes(turn, { limit: 50 });
-  const shaped = JSON.parse(shapeResult("list_notes", { limit: 50 }, first, 12_000).text) as { total: number; returned: number; items: { ref: string }[]; next_cursor: string; complete: boolean };
+  assert.equal((first as { items: unknown[] }).items.length, 15, "a notes page holds at most 15");
+  const shaped = JSON.parse(shapeResult("list_notes", { limit: 50 }, first, 4_000).text) as { total: number; returned: number; items: { ref: string }[]; next_cursor: string; complete: boolean };
   assert.equal(shaped.total, 40);
   assert.equal(shaped.complete, false);
-  assert.ok(shaped.returned > 0 && shaped.returned < 40);
+  assert.ok(shaped.returned > 0 && shaped.returned < 15);
   const next = (await HANDLERS.list_notes(turn, { cursor: shaped.next_cursor, limit: 50 })) as { items: { ref: string }[] };
   const all = (first as { items: { ref: string }[] }).items.map((item) => item.ref);
   assert.equal(next.items[0].ref, all[shaped.returned], "the next page starts at the first note that was not shown");
-  assert.equal(new Set([...shaped.items.map((item) => item.ref), ...next.items.map((item) => item.ref)]).size, 40, "nothing skipped, nothing repeated");
+  assert.equal(new Set([...shaped.items.map((item) => item.ref), ...next.items.map((item) => item.ref)]).size, shaped.items.length + next.items.length, "nothing repeated");
 });
 
 test("offset listing (contacts): the cursor of a clipped page reads on from the first contact not shown", async () => {
