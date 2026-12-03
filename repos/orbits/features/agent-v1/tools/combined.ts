@@ -19,7 +19,7 @@ import { variantSpellings } from "../text/name-variants";
 import { contactQueryOf, factsExtra, factView, findPeople } from "./contacts";
 import type { ContactFact } from "./contact-query";
 import { myEvents, platformView } from "./events";
-import { interactionsWith, linkedNotes, mentioningNotes, nameKey, namesInNotes, scrubNotes, todosAbout, upcomingWith } from "./person-facts";
+import { interactionsWith, linkedNotes, mentioningNotes, namesInNotes, scrubNotes, todosAbout, upcomingWith, variantKey } from "./person-facts";
 import { compact, itemOf, localWhen } from "./present";
 import { freeTime, idOf, notReadable, requireRecords, scheduleOccurrences, TODO_DATES, viewOf, type Args } from "./records";
 import { bool, boundOf, deniedOf, keepViews, localDay, num, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
@@ -111,9 +111,9 @@ export async function aboutPerson(turn: ToolTurn, args: Args): Promise<Record<st
 /** Other contacts with the same name (as written or in another script), with their own linked notes. */
 async function duplicatesOf(turn: ToolTurn, fact: ContactFact): Promise<Record<string, unknown>[]> {
   const { records, scope } = requireRecords(turn);
-  const keys = new Set([fact.name, ...variantSpellings(fact.name, 4)].map(nameKey).filter(Boolean));
-  const terms = [...new Set([fact.name, fact.name.replace(/\s+/gu, ""), ...variantSpellings(fact.name, 4)].map((term) => term.normalize("NFKC").toLocaleLowerCase()))];
-  const others = (await contactQueryOf(turn).page(scope, { anyText: terms }, "name", 0, 30, deniedOf(records))).filter((other) => other.row.id !== fact.row.id && (keys.has(nameKey(other.name)) || [...variantSpellings(other.name, 4)].some((form) => nameKey(form) === nameKey(fact.name))));
+  const key = variantKey(fact.name);
+  const terms = [...new Set([fact.name, fact.name.replace(/\s+/gu, ""), ...variantSpellings(fact.name, 32)].map((term) => term.normalize("NFKC").toLocaleLowerCase()))];
+  const others = (await contactQueryOf(turn).page(scope, { anyText: terms }, "name", 0, 30, deniedOf(records))).filter((other) => other.row.id !== fact.row.id && variantKey(other.name) === key);
   const out: Record<string, unknown>[] = [];
   for (const other of others.slice(0, 3)) {
     const view = factView(other);

@@ -9,6 +9,7 @@ import { TODO_DOMAIN } from "../domains/todo/read";
 import type { RecordSpec } from "../domains/source";
 import type { RecordView } from "../domains/types";
 import type { ReadInput } from "../../orbit-ai/data-query/read-contract";
+import { variantSpellings } from "../text/name-variants";
 import { localWhen } from "./present";
 import { requireRecords, scheduleOccurrences, viewOf } from "./records";
 import { deniedOf, type ToolTurn } from "./turn";
@@ -17,6 +18,11 @@ const DAY_MS = 86_400_000;
 
 /** A name compared as written: width, case, spacing and middle dots aside (variant scripts are NOT folded). */
 export const nameKey = (value: unknown): string => (typeof value === "string" ? value.normalize("NFKC").toLocaleLowerCase().replace(/[\s・·.\-_]/gu, "") : "");
+
+/** A name with every character in one form of its variants (陳 / 陈, 曉 / 晓 / 暁): the same name in any script, one key. */
+export function variantKey(value: unknown): string {
+  return [...nameKey(value)].map((ch) => [ch, ...variantSpellings(ch, 10)].sort()[0]).join("");
+}
 
 /* ── the contact's notes field ─────────────────────────────────────── */
 
@@ -38,7 +44,7 @@ export function scrubNotes(value: unknown, payload: Record<string, unknown> = {}
   return text.length > max ? `${text.slice(0, max)}…` : text;
 }
 
-const LABELLED = /^\s*(?:[-・•*]\s*)?(読み|よみ|ふりがな|フリガナ|读音|讀音|拼音|reading|pronunciation|别名|別名|昵称|暱稱|あだ名|ニックネーム|通称|通稱|aka|alias|nickname|中文名|中文名字|英文名|英語名|英文名字|english name|chinese name|japanese name|日本語名|本名|旧姓|舊姓)\s*[:：]\s*(.+)$/iu;
+const LABELLED = /^\s*(?:[-・•*]\s*)?(読み|よみ|ふりがな|フリガナ|读音|讀音|拼音|reading|pronunciation|别名|別名|昵称|暱稱|あだ名|ニックネーム|通称|通稱|aka|alias|nickname|中文名|中文名字|英文名|英語名|英文名字|english name|chinese name|japanese name|日本語名|本名|旧姓|舊姓)(?:\s*[:：]\s*|\s+)(.+)$/iu;
 const READING_LABELS = new Set(["読み", "よみ", "ふりがな", "フリガナ", "读音", "讀音", "拼音", "reading", "pronunciation"]);
 
 /** Readings and other names the user wrote in the contact's notes field ("読み：さいとう ゆみ", "中文名：王凯文", "aka Bob"). */

@@ -1,6 +1,7 @@
 // @ts-nocheck -- finder/impl/text.ts: copied byte for byte from lab-rsi repos/orbits/lab/record-finder/rsi/archive/r10/impl/text.ts
 // (lab commit 931bae340, r10 accepted). Differs only in these header lines and one added VARIANT_GROUPS line (2026-11-23,
-// name characters: 颯飒 槇槙 濵滨); the lab code does not pass this repo's build typecheck.
+// name characters: 颯飒 槇槙 濵滨) and the hanSoundingLike export appended at the end (tools v2 reads, 2026-12-03); the lab
+// code does not pass this repo's build typecheck.
 /**
  * Text folding and script helpers shared by every component: NFKC, case, kana folding (katakana → hiragana, long
  * vowel mark dropped), traditional / Japanese shinjitai → simplified Chinese, CJK numerals next to a counter → digits,

@@ -16,13 +16,14 @@ import { personFallback, personTerms } from "../finder/prefilter";
 import { ACCOUNT, agentRefOf, labIdOf } from "../finder/world";
 import type { Contact, PersonCandidate, World } from "../finder/types";
 import { variantSpellings } from "../text/name-variants";
+import { REGION_CITY_ALIASES, regionFromLocationText } from "../../../shared/domain/regions";
 import { CONTACT_DOMAIN } from "../domains/contact/read";
 import type { RecordView } from "../domains/types";
 import { emitTrace, takeEvalFault } from "../observability/trace";
 import { listCardScans } from "./account";
 import { createMemoryContactQuery, foldText, industryOf, phoneKey, placeOf, type ContactFact, type ContactFilter, type ContactGroup, type ContactQueryStore, type ContactSort } from "./contact-query";
 import { callToolModel } from "./model";
-import { evidenceOf, nameKey, namesInNotes, relatedOf, scrubNotes } from "./person-facts";
+import { evidenceOf, nameKey, namesInNotes, relatedOf, scrubNotes, variantKey } from "./person-facts";
 import { compact, itemOf, localWhen } from "./present";
 import { FEW, FEW_NOTE, idOf, idsOf, notReadable, readSoFar, requireRecords, viewOf, type Args, type ListResult } from "./records";
 import { bool, boundOf, decodeCursor, deniedOf, encodeCursor, keepViews, limitOf, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
@@ -54,10 +55,19 @@ export function factsExtra(fact: ContactFact, turn: ToolTurn): Record<string, un
 const SORTS: ContactSort[] = ["name", "added_newest", "added_oldest", "last_interaction_newest", "last_interaction_oldest", "open_todos"];
 const GROUPS: ContactGroup[] = ["company", "tier", "source", "stage", "month_added", "location", "industry", "has_company", "has_email"];
 
-/** A place as typed plus its other scripts' spellings (东京 / 東京, 广州 / 廣州), width and case folded. */
+/**
+ * A place as typed plus its other scripts' spellings (东京 / 東京, 广州 / 廣州) and, for a city the product's region
+ * table knows, its names in the other languages (新加坡 / Singapore / シンガポール), width and case folded.
+ */
 function placesOf(value: string): string[] {
   const fold = (item: string) => foldText(item).trim();
-  return [...new Set([value, ...variantSpellings(value, 4)].map(fold).filter(Boolean))];
+  const forms = [value, ...variantSpellings(value, 4)];
+  for (const form of [...forms]) {
+    const region = regionFromLocationText(form);
+    const entry = region ? REGION_CITY_ALIASES.find((item) => item.city === region.city && item.countryCode === region.countryCode) : undefined;
+    if (entry) forms.push(entry.city, ...entry.aliases, ...Object.values(entry.labels));
+  }
+  return [...new Set(forms.map(fold).filter(Boolean))];
 }
 
 export function contactFilterOf(turn: ToolTurn, args: Args): ContactFilter {
@@ -212,7 +222,7 @@ function searchTerms(said: string, wide: boolean): string[] {
     const folded = foldText(value).trim();
     if (folded && !/^[\x20-\x7e]$/u.test(folded)) terms.add(folded);
   };
-  for (const value of [said, bare, bare.replace(/\s+/gu, ""), ...personTerms(said), ...variantSpellings(bare, 4)]) add(value);
+  for (const value of [said, bare, bare.replace(/\s+/gu, ""), ...personTerms(said), ...variantSpellings(bare, 16)]) add(value);
   if (wide) {
     const fallback = personFallback(said);
     for (const value of [...fallback.company, ...fallback.chars]) add(value);
@@ -245,6 +255,8 @@ function directWhy(fact: ContactFact, said: string): Why | null {
   const key = nameKey(bare);
   if (!key) return null;
   if (nameKey(fact.name) === key || nameKey(fact.name) === nameKey(said)) return "exact";
+  // the same name in another script (繁 / 简 / 日本の字体): a full-name match, ranked below the exact spelling
+  if (variantKey(bare) === variantKey(fact.name)) return "full";
   const names = namesInNotes(fact.row.payload.notes);
   if (names.aliases.some((alias) => nameKey(alias) === key) || (names.reading && nameKey(names.reading) === key)) return "alias";
   if ([...key].length >= 2 && nameKey(fact.name).includes(key)) return "about";
