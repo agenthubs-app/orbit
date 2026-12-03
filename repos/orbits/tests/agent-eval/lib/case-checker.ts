@@ -5,9 +5,11 @@ import {
   CHECK_WORDS,
   CLIENTS,
   FAULT_KINDS,
+  GROUPS,
   LOCALES,
   OPTIONAL_CASE_FIELDS,
   REQUIRED_CASE_FIELDS,
+  RSI_SPRINT,
   SETTING_KEYS,
   SPLITS,
   STEP_MODIFIERS,
@@ -15,7 +17,7 @@ import {
   WORLD_FOR_ACCOUNT,
 } from "./vocabulary";
 import { casePatchDefinitions, replacingPatchOf } from "./patched-world";
-import { idInRanges, loadWorld, patchProblems, patchRecords, worldWithPatches, type WorldFixture } from "./world";
+import { idInRanges, listWorldNames, loadWorld, patchProblems, patchRecords, worldWithPatches, type WorldFixture } from "./world";
 
 export interface CheckIssue {
   file: string;
@@ -59,7 +61,7 @@ const laterOrSame = (left: string, right: string) => sprintOrderSafe(right) <= s
 export function createCheckerContext(options: { worlds?: Map<string, WorldFixture>; gateAreas?: Map<string, Set<string>> } = {}): CheckerContext {
   return {
     gateAreas: options.gateAreas ?? readGateAreas(),
-    worlds: options.worlds ?? new Map(["base-v1", "regular-v1", "large-v1"].map((name) => [name, loadWorld(name)])),
+    worlds: options.worlds ?? new Map(listWorldNames().map((name) => [name, loadWorld(name)])),
   };
 }
 
@@ -156,7 +158,12 @@ export function checkCase(testCase: EvalCase, areaFile: AreaFile, context: Check
   }
   // AG19 (answer layout, added 2026-11-19) is the first sprint past AG18.
   const sprintPattern = /^AG(0\d|1[0-9])$/u;
-  if (typeof testCase.sprint === "string" && !sprintPattern.test(testCase.sprint)) push("sprint", `unknown sprint "${testCase.sprint}"`);
+  // PROBE-1 (2026-12-01): `sprint: PROBE` marks a probe case that is no sprint's gate (run with --case or --all only).
+  if (typeof testCase.sprint === "string" && !sprintPattern.test(testCase.sprint) && testCase.sprint !== "PROBE" && !RSI_SPRINT.test(testCase.sprint)) push("sprint", `unknown sprint "${testCase.sprint}"`);
+  // RSI p1: the primary scenario group (vocabulary.ts GROUPS).
+  if (testCase.group !== undefined && !(GROUPS as readonly string[]).includes(String(testCase.group))) push("group", `unknown group "${String(testCase.group)}" (one of ${GROUPS.join(", ")})`);
+  // RSI p1: a blind case says what it tests in `why:` (kept for curation).
+  if (testCase.why !== undefined && typeof testCase.why !== "string") push("why", "why must be a string");
   if (testCase.gate !== undefined) {
     if (typeof testCase.gate !== "string" || !sprintPattern.test(testCase.gate)) push("gate", `unknown sprint "${testCase.gate}"`);
     else if (typeof testCase.sprint === "string" && sprintPattern.test(testCase.sprint) && laterOrSame(testCase.sprint, testCase.gate)) push("gate", "gate must be later than sprint (in the execution order)");

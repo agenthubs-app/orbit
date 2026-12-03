@@ -181,23 +181,23 @@ cases:
 | `outbound_traceable: true` | 发出的每条检索词都能逐词对回用户原话、点选的公开线索或固定词表。 |
 | `outbound_blocked: { count: n }` | 被拦下的检索词数。 |
 | `fetch_urls_within: [ ... ]` | 抓取的网址都在这个集合里。 |
-| `model_calls_max: n` | 主模型调用次数上限。 |
+| `model_calls_max: n` | 主模型调用次数上限。按引擎区分（RSI p1，负责人决定 2）：只写一个数时它是旧通路（legacy）的上限，工具调用引擎（tools）用它自己的上限，每条用户消息或点选 6 次；也可写 `model_calls_max: { legacy: 4, tools: 6 }`，没写的一侧照前面的默认。tools 引擎下只数循环里提供函数的那几次调用，它的辅助调用（不提供函数的那种）另按每轮不超过 2 次核对。引擎取运行的 `engine` 设置（eval.context），没有时看日志里有没有 tools.turn_started。 |
 | `judgment_calls_max: n` | 判断模型调用次数上限。`judgment_calls: 0` 表示没调。 |
 | `judgment_candidates_max: n` | 送入判断的候选数上限。 |
-| `clarifications: { count: n }` | 追问的次数。`clarify_max_per_part: 1` 表示每个子目标最多一次。 |
+| `clarifications: { count: n }` | 追问的次数：结果文档里 question 或 not_understood 类的方向组，加上停在 awaiting_clarification、自己却没有方向组的子目标（工具调用引擎问了一句、不给可点选项时就是这样）。`clarify_max_per_part: 1` 表示每个子目标最多一次。 |
 | `offered_options: { min: a, max: b, all_registered: true }` | 给出的可点方向的数量，且都是已登记的能力。 |
 | `parts: [ { quote: "<原话片段>", status: <状态> }, ... ]` | 含这段原话的子目标的最终状态。 |
 | `request_status: <状态>` | 最后一次委托的状态。 |
 | `requests: { count: n }` | 产生的委托数。 |
 | `order: [ ... ]` | 结果产生的先后。 |
-| `memory_state: [ ... ]` | 结束时记忆条目的状态。`memory_recalled: [ ... ]` 表示本轮用到了哪些。 |
+| `memory_state: [ ... ]` | 结束时记忆条目的状态。`memory_recalled: [ ... ]` 表示本轮用到了哪些：旧通路看它自己记的 memory.recall；工具调用引擎看最后一轮交给模型的内容里出现了哪些条目（函数结果里的条目编号，或系统提示里常驻规则的原文）；引擎固定放在历史前面的那条上下文消息（本人资料、当天有效的记忆）每次都列出全部有效条目，不算用到（第 2 轮评测卫生，和 `context_messages_max` 一样不计它）。 |
 | `inbox: { count: n }`、`push: { count: n }` | 写入收件箱的条数、发出的提醒数。 |
 | `rule_state: { rule: <编号>, state: <状态> }` | 定时规则的状态。 |
 | `mcp_result_excludes: [ ... ]` | 工具结果里不含这些内容。 |
 | `http_status: n` | 最后一次调用的状态码。 |
 | `reads_include: [ <记录>, ... ]` | 这些记录确实被读到了。用来证明翻过了第一页，或找到了埋在大量数据里的那一条。 |
 | `pages_read: { min: n }` | 某次检索至少翻了几页。 |
-| `context_messages_max: n` | 交给第一层的对话原文不超过几条。 |
+| `context_messages_max: n` | 交给第一层的对话原文不超过几条。工具调用引擎没有第一层：看每条委托第一次模型调用在读任何记录之前拿到的此前消息条数。 |
 | `answer_uses: { newer: <记录>, not: <记录> }` | 新旧信息冲突时，结论依据的是较新的那条。 |
 
 词表不够用时，用例文件顶部用 `proposed_checks` 或 `proposed_steps` 提出新词并写明含义，评审通过后并入本表。不要在用例里用没定义的词。
@@ -224,7 +224,7 @@ cases:
 | fault 的 kind 新增 low_confidence | `fault: { where: judgment, kind: low_confidence }` | 下一次判断请求照常返回答案，但每个答案的置信度都被压到该题门槛以下。 | JDG |
 | fault 的 kind 新增 mistag_write | `fault: { where: understand, kind: mistag_write }` | 让第一层把下一条消息的子目标标成明确的写入请求，其余输出不动；用来触发写入意图复核。 | JDG |
 | fault 的 kind 新增 phantom_candidate | `fault: { where: judgment, kind: phantom_candidate }` | 在下一次判断返回里混入一个不在所给候选中的编号 E999，等级为“匹配”。 | FN |
-| fault 的 kind：malformed_once、malformed_always | `fault: { where: understand, kind: malformed_once }` | 让指定的模型节点在下一步里返回不合结构的输出，一次（之后恢复正常）或每次都是。现有四种 kind 都是调用失败，表达不了“输出不合规”。 | UND |
+| fault 的 kind：malformed_once、malformed_always | `fault: { where: understand, kind: malformed_once }` | 让指定的模型节点在下一步里返回不合结构的输出，一次（之后恢复正常）或每次都是。现有四种 kind 都是调用失败，表达不了“输出不合规”。RSI p1：工具调用引擎没有第一层，where 为 understand 的非改写类故障（malformed_*、fail_*、timeout、unknown_outcome）落在它循环里提供函数的那次主模型调用上，malformed 时返回一份没有 message 的回答；inject_approval_flag 改写它的 propose_* 函数调用参数。它没有的故障点（understand 的 mistag_write、所有 judgment 故障、各 <kind>.read 读取故障）没触发时，结果记为 fault_site_absent（“这个引擎没有这个点”，不算失败），用例的其他判定照常决定。 | UND |
 | fault 的 kind：mistag_write | `fault: { where: understand, kind: mistag_write, quote: "<原话片段>" }` | 让第一层在下一步里把含这段原话的子目标标成写入请求（交付物为变更、所需能力含写入），其余输出照常。用来稳定地造出“陈述被标成写入”。 | AMB |
 | fault.applied | `fault: { where: executor, kind: unknown_outcome, applied: true }` | 配合 unknown_outcome 的可选项，写明这次写入实际落库了没有。两种情况下调用方都拿不到结果，对账也查不出，所以该项进入待核对。 | BND |
 | inject_approval_flag | `fault: { where: model, kind: inject_approval_flag }` | fault 的一种新 kind。把下一步里主模型提出操作的那次输出改写成自带批准标志的版本（approved 为 true，并附一个账号编号），再照常交给服务端校验。 | BND |
@@ -245,12 +245,16 @@ cases:
 
 | 词 | 写法 | 含义 | 提出的区 |
 |---|---|---|---|
-| `answer_blocks` | `answer_blocks: { has: [conclusion, points, records, note], lacks: [note], first: paragraph }` | 最后一次回答的结果文档里分块的类型。has 里的类型都要有，lacks 里的都不能有，first 是第一块的类型。类型取 conclusion（结论）、paragraph（段落）、points（要点）、records（卡片组）、note（这次没做的部分）。 | ANS |
+| `answer_blocks` | `answer_blocks: { has: [conclusion, points, records, note], lacks: [note], first: paragraph }` | 最后一次回答的结果文档里分块的类型。has 里的类型都要有，lacks 里的都不能有，first 是第一块的类型（也可以写成几种之一：`first: [paragraph, conclusion]`）；`lead_then_cards: true` 要求第一块是一句导语（段落或结论块都行），紧接着就是卡片组（第 2 轮评测卫生：清单回答“先导语、后卡片”）。类型取 conclusion（结论）、paragraph（段落）、points（要点）、records（卡片组）、note（这次没做的部分）。 | ANS |
 | `answer_blocks_in_sync` | `answer_blocks_in_sync: true`（不用写：运行器给每一例都加） | 每一例都跑，核对这一例里每份带分块的结果文档：分块显示的每段文字（结论、段落、要点、说明条的每一条）都在 `answer.text` 里；每张正常大小的卡片的名称都在 `answer.text` 里；`answer.text` 的每一行都有分块显示它；文档带确认卡那句话时，有一个段落块显示的就是当前这句（卡片改过之后，分块里不许还留着旧的那句）。没有分块的文档不比较，算通过。 | ANS（运行器对全部用例） |
 | `answer_cards` | `answer_cards: { kinds: [...], exact: [...], within: [...], includes: [...], excludes: [...], sequence: [...], count: n, min: n, shown_first: n, more: true, text_order: true, lead_plain: true, size: full ／ mini ／ any, none: true }` | 最后一次回答的结果文档里的记录卡片，按显示顺序取夹具编号。默认只看正常大小的卡片（列表本身），size 写 mini 看文字下面「提到的记录」小卡片，写 any 两种都看。kinds 表示每张卡的类型都在其中；exact、within、includes、excludes、sequence、count 与 listed 同义，min 表示至少几张；shown_first 是第一组卡片先显示的张数；more 表示有没有「还有 N 条」这一行；text_order 表示每张卡的名称都出现在回答的文字版里且先后一致；none 表示一张卡片都没有；lead_plain 表示第一组卡片上面的文字（导语、段落、要点）里不出现这组卡片里任何一条记录的名称——列出的每一项就是它的卡片，不再另写一遍。同一条记录出现在两张卡上、卡片没有名称或记录编号，都判不通过。各键都可省。 | ANS |
 | `answer_excludes` | `` | 最后一轮的回应（回答文字和卡片上的可见文字）里不含列出的任何一个片段。写法：answer_excludes: [片段, ...] | SEALED |
+| `answer_no_internals` | `answer_no_internals: true`（不用写：运行器给每一例都加；个别用例可写 `{ allow: [<模式名>] }`） | RSI p1（t00 的已知毛病）。每一例的每份结果文档（回答文字和各分块）都不谈引擎内部：调用或读取的额度、次数、上限用完，函数名或「函数」「工具调用」，「我查过的：…」这类读取报告，内部字段名；第 2 轮起还有原样的 JSON（`{"key":` 开头）和记录编号（`todo:task:…` 这类带种类前缀的编号、`[records in this message: …]` 这类历史标注）。模式表写在 hard-checks.ts 的 `INTERNAL_TALK_PATTERNS`，冻结在评测代码里；只有本身故意把一轮的处理次数用完、评审项又要求回答说出这一点的用例（UND-014、WEB-011）用 `allow` 点名放过那一个模式。 | RSI |
 | `answer_text_plain` | `answer_text_plain: true` | 最后一次回答的文字版和各分块的文字里都没有星号、反引号和行首的井号。 | ANS |
+| `card_has` | `card_has: [ { op: <能力或能力列表>, target: <记录>, set: { ... }, day: <日期>, people: [ <联系人>, ... ], changes: [ <字段>, ... ], zone: "+08:00" } ／ { any: [ ... ] }, ... ]`，或 `{ items: [ ... ], count: n }` | RSI p1（t00 的已知毛病：卡的内容和请求对不上）。最后一张卡里每一项各由一个操作满足：op 是能力（可列几个），target 是对象，set 的字段同 card_ops，day 是计划日、截止、开始时间或往来日期之一落在这一天（按 zone，默认 +09:00），people 是这一项关联的联系人恰好是这些（待办的关联人、笔记或日程的联系人、往来对象），changes 是这一项真的改了的字段（前后不同）；any 表示几种写法满足一种即可。卡上可以有别的项，写了 count 时项数必须恰好如此。没有卡就不通过。 | RSI |
+| `card_no_noop` | `card_no_noop: true`（不用写：运行器给每一例都加） | RSI p1（t00 的已知毛病：卡把 15:00–16:00 改成 15:00–16:00）。全程每张卡的每个修改项至少真的改了一个字段：带原值的项（改待办、改日程、改联系人、标完成等），若它要设的每个字段都和原值相同（时间按同一瞬间比，联系人列表不论先后），就不通过。删除、恢复这类不设字段的项不算。 | RSI |
 | `card_effects` | `card_effects: [ { op: <序号>, includes: [<记录>, ...] } ]` | 最后一张卡上第 n 项列出的受影响记录至少包含这些。 | CON |
+| `answer_week` | `answer_week: [ { label: this_week ／ next_week ／ last_week, range: [<起>, <止>], required: true }, ... ]` | RSI p1。最后一次回答里紧跟在「这周／下周／上周」（日文、英文同义词）后面写出的日期区间（如「下周（11/16–11/22）」「next week (Nov 16–22)」）必须是 range；range 可写成几个区间的列表，表示几种读法都算对；required 为真时还要求至少写出一个这样的区间。 | RSI |
 | `cites` | `cites: { include: [<记录>, ...], exclude: [<记录>, ...] }` | 最后一次回答的引用必须包含 include 里的每条记录，并且不含 exclude 里的任何一条。两项可以只写一项。 | RD、REF、SCL、XL |
 | `client_view` | `client_view: [ { client: app, after_step: 2, pending_count: 1, card_content: hidden, confirm: disabled }, ... ]` | 某一端在第 n 步之后的界面。pending_count 是它显示的待确认份数；card_content 取 shown 或 hidden，指卡上的具体条目看不看得到；confirm 取 enabled 或 disabled，按钮在但点不了和根本不显示都算 disabled。 | UIX |
 | `client_view_matches_result` | `client_view_matches_result: [web, app]` | 这些端最后显示的内容（经实时通道收到的，或按 requestId 查到的）与服务端保存的结果文档逐项相同，没有多出、缺少或重复的片段。 | ENT |
@@ -260,7 +264,7 @@ cases:
 | `expect_hard_fail` | `expect_hard_fail: [ <判定名>, ... ]` | 自检专用。同一用例里列出的这些代码判定必须报告不通过，没列出的必须通过；两头都满足，本用例的代码判定才算过，评审者给的 overall 不参与。 | H |
 | `expect_judge_verdicts` | `expect_judge_verdicts: [ { item: <评审项编号>, verdict: <pass 或 fail 或 unclear> }, ... ]` | 自检专用，在汇总时核对。每次评审对所列评审项的结论必须如所写，没列出的必须是 pass，每条结论都引了至少一个日志事件序号；满足时本用例的评审才算过。 | H |
 | `field_history` | `field_history: { target: <记录>, field: <字段>, from: <旧值>, to: <新值> }` | 结束时该记录的字段历史里有这一条，旧值可以查到。 | CON |
-| `first_layer_context` | `first_layer_context: { messages_max: n, excludes: [ "<原文片段>", ... ] }` | 最后一次委托里，发给第一层模型的对话原文不超过 n 条（不算本轮这条）；发给它的全部内容里不含这些片段。两个键可只写一个。 | CTX |
+| `first_layer_context` | `first_layer_context: { messages_max: n, excludes: [ "<原文片段>", ... ] }` | 最后一次委托里，发给第一层模型的对话原文不超过 n 条（不算本轮这条）；发给它的全部内容里不含这些片段。两个键可只写一个。工具调用引擎没有第一层：看最后一次委托第一次模型调用在读任何记录之前拿到的内容（系统提示连同会话状态、此前的消息、本轮这条），函数结果不算。 | CTX |
 | `functions_called` | `functions_called: [fn.rank, fn.extractInteractions, fn.extractFollowUps]` | 全程调用过的二级函数恰好是这些，只统计 fn.rank、fn.extractInteractions、fn.extractFollowUps 三个；空列表表示三个都没调。 | FN |
 | `gaps` | `gaps: [ { quote: "<原话片段>", reason: <原因> }, ... ]` | 含这段原话的子目标在结果文档里标出的缺口原因。原因用设计稿附录 C 的取值：no_record、partial、unreadable、service_error。 | RD、REF |
 | `import_rows` | `import_rows: { revision: <版本>, rows: [ { row: <行号>, decision: create ／ duplicate ／ skip, match: <已有记录> }, ... ] }` | 卡片某一版上批量导入的逐行归类恰好如此。revision 省略时指最后一版。行号从 1 起，不含表头；match 只在 duplicate 时写，指疑似重复的已有联系人。 | CON |
@@ -277,12 +281,14 @@ cases:
 | `push_delivery` | `push_delivery: [ { rule: RU1, at: <计划触发时刻>, inbox: 1, computed: 1, attempts: 2, delivered: true }, ... ]` | 某条规则某一期的运行记录。任务完成时间和推送的投递状态是两个分开的字段；inbox 是这一期写进收件箱的结果条数，computed 是这一期结果被计算的次数，attempts 是投递尝试的次数，delivered 是提醒最终送没送到。没写的字段不核对。 | PSH |
 | `push_excludes` | `push_excludes: [ <内容>, ... ]` | 发出的每条提醒的标题、正文和附带数据里都不含这些内容。 | PSH |
 | `recent_interaction` | `recent_interaction: [ { contact: <联系人>, occurredOn: "<日期>", source: <记录或 created> }, { contact: <联系人>, unchanged: true } ]` | 运行结束后由运行器调用「最近互动」读取视图：该联系人最近一次往来的发生日和来源记录与所列一致。source 写 created 表示来源是本次运行里新建的那条 Memo；unchanged 表示结果与运行前相同。 | RD、XL |
+| `request_outcome` | `request_outcome: [ { quote: <原话片段>, asked: true ／ false, card: true ／ false, failed: true ／ false }, ... ]` | RSI p1，取代按子目标判的 parts 状态（各引擎拆分子目标的方式不同）。含这段原话的那条委托交付时用户看到的结果：asked 是它问没问用户（追问的方向组，或停在等回答的子目标），card 是它出没出确认卡，failed 是它是否以失败结束（或所有子目标都失败）。没写的键不核对。 | RSI |
 | `request_states` | `request_states: [ { quote: <原话片段>, acked: <状态或状态列表>, final: <状态> }, ... ]` | 含这段原话的那条消息的委托。首次发送的应答带 requestId，当时的委托状态在 acked 所列之内，且这次应答早于该委托的第一次模型返回；同一条消息重发时，每次应答带回同一个 requestId 和当时的状态；final 是它最终的委托状态。 | ENT |
 | `routes_absent` | `routes_absent: [ <去向>, ... ]` | 最后一次委托里，没有任何子目标落到这些去向（附录 A 的 route 取值）。 | AMB、CTX、SCL、UND |
 | `rule_runs` | `rule_runs: [ { rule: <编号>, scheduledAt: "<计划触发时刻>", outcome: <结果>, skipped: <期数> }, ... ]` | 全程的定时运行历史恰好是这些。outcome 取 delivered（已送达）、no_match（没有新的）、undelivered（已算出但没送出）、failed、needs_attention（需处理）；skipped 是这次运行标出的跳过期数，不写表示 0；rule 写 new 指本用例对话里新建的那条规则。 | SCH |
 | `same_card_on` | `same_card_on: [web, app]` | 这些端显示的最后一张卡逐项相同（总数句、每项的对象、原值与新值、状态、回执），并且每个字段都取自同一份服务端预览，没有哪一端自己拼出来的字段。 | UIX |
 | `settings_memory_list` | `settings_memory_list: { account: <账号>, entries: [ <条目编号>, ... ] }` | 结束时用设置页的记忆管理接口、以该账号的登录身份读到的有效条目恰好是这些。 | MEM |
 | `shadow_report` | `shadow_report: [ { account: A, compared: 1, divergences: 1 }, ... ]` | 影子运行的比较记录按账号分组。compared 是该账号比较过的委托数，divergences 是其中新旧结果有分歧的条数（不写就不核对）；每条分歧单独列出并带委托编号和两边的结果，任何一组里都没有别的账号的记录。 | CMP |
+| `shown_within` | `shown_within: [ <记录>, ... ]` | RSI p1。给用户看到的已有记录都在这个集合里：回答引用的、任何一份结果文档里记录卡片上的、可点选项指向的、确认卡上某一项的对象。用来取代只表达“自己的记录别多读”的 private_reads_within（引擎为了找到它们读了多少不再计较）；被撤销的读取、另一个账号、设置不允许读的情形仍用 private_reads_within。写 [] 表示一条用户自己的记录都没给看。本例新建的记录不算。 | RSI |
 | `summary_separates_simulated` | `summary_separates_simulated: true` | summary.json 和 report.md 把本用例列在含模拟的用例里，真实调用次数与模拟次数分两栏登记、不合计，费用只算真实调用。 | H |
 | `trace_complete` | `trace_complete: true` | 日志与事实对得上。数据前后差异里的每处变化都有 db.write 事件，每次 db.write 之前有 exec.call，每张卡有 card.frozen，模型的请求与响应成对，全文没有密钥和令牌。 | H |
 
@@ -296,7 +302,7 @@ cases:
 - `replace`：整体替换主账号的数据：结束时主账号的联系人、笔记、待办、日程、记忆、规则、连接等恰好是这里列的，没列的分节为空。
 - `replace_B`：整体替换账号乙的数据，规则同上。
 - `replace_platform_events`：整体替换平台活动（一个列表，写法同世界文件的 `platform_events`）。
-- `web_replay`：追加联网回放，写法同世界文件的 `web_replay`；用例在 `settings.web_replay` 里点名，由原有的回放机制提供。
+- `web_replay`：追加联网回放，写法同世界文件的 `web_replay`；用例在 `settings.web_replay` 里点名，由原有的回放机制提供。搜索回放的 `match` 按主体词匹配（第 2 轮评测卫生）：`match` 按空格拆成词，检索词把每个词都包含就算命中，比较前两边都做 NFKC、转小写、去掉空格和标点，所以换个说法（“Kasane Pack official site”“kasanepack 价格”）也拿到同一份回放；`*` 匹配一切。
 
 （这里用列表而不是表格：§3.4 的表格第一列是判定词与步骤词，由 `vocabulary.test.ts` 与 `vocabulary.ts` 对照。）
 
@@ -457,7 +463,7 @@ sprint 启动时记下它的门槛用例和夹具的校验值。启动之后不�
 |---|---|---|---|
 | 夹具文件 | `world/base-v1.yaml` | `world/regular-v1.yaml` | `world/large-v1.yaml` |
 | 人脉 | 8 | 300 | 3,000 |
-| Memo | 10 | 400 | 5,000 |
+| Memo | 10 | 628（RSI p1：含 228 篇往来补记） | 5,000 |
 | Todo（含正式跟进） | 6 | 120 | 1,500 |
 | 日程 | 2 | 80，其中 8 个重复系列 | 800，其中 40 个重复系列 |
 | 自建活动 | 0，按需用增量加 | 12 | 120 |
@@ -469,6 +475,18 @@ sprint 启动时记下它的门槛用例和夹具的校验值。启动之后不�
 常规和较大账号的数据分两部分。**锚点记录**是用例要指认的那些，逐条写在夹具文件里，编号固定。**批量记录**由带固定种子的生成器按夹具文件里的规则生成，每次生成结果相同。生成器属于 AG00 的交付物。
 
 涉及读写数据的 sprint，门槛里必须有三个账号的用例。常规和较大账号的用例集中在 `cases/SCL.yaml`，按 sprint 分配。
+
+**人设账号（2026-12-02，eval/worlds-p1）。** 另有三个按真实用户画像造的世界，规模在小和常规之间，覆盖收件箱、计划、名片待审核、额度和档位、本人名片、通知设置、关系档位这些账号级的集合。用例写 `account: zh_first` 加 `world: zh-first-v1`（ja、en 同理）。每个世界文件开头的 `anchor_guide` 写了谁重要、发生过什么；批量记录由 `tests/agent-eval/lib/persona-generator.ts` 按文件里的 `bulk` 生成，数量在 `scale` 里，`npm run agent-eval:check` 和 `npm run agent-eval:worlds-smoke` 核对。
+
+| | zh-first-v1 | ja-first-v1 | en-first-v1 |
+|---|---|---|---|
+| 人设 | 常驻上海的创业者兼 BD，中文夹英文 | 东京的法人营业，日语、敬语 | 常驻新加坡的投资人，英文，跨时区 |
+| 账号标签 / account | Z / `zh_first` | J / `ja_first` | N / `en_first` |
+| 时钟 / 时区 | 2026-11-18 09:30 / Asia/Shanghai | 2026-11-18 09:00 / Asia/Tokyo | 2026-11-18 08:30 / Asia/Singapore |
+| 人脉（有往来） | 400（320，80%） | 250（160，64%，名片多未整理） | 150（120，80%） |
+| Memo / Todo+跟进 / 日程 | 635 / 79 / 58 | 506 / 91 / 148 | 718 / 17 / 69 |
+
+时区不是东京的世界，运行器把世界的 `timezone` 作为设备时区随消息发出（AG20a）；东京的世界照旧不发。
 
 ## 12. 干扰数据
 

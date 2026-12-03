@@ -60,7 +60,9 @@ function walk(dir, out = []) {
 
 function groups() {
   if (targets.length) return [{ name: "selected", shared: false, files: targets }];
-  const all = walk(path.join(root, "tests")).sort();
+  // tests/agent-eval/rsi-frozen/ holds the RSI frozen safety core, written to be copied into tests/agent-v1/ by the
+  // RSI guard (scripts/agent-eval/rsi/guard.ts); its imports only resolve there, so it never runs in place.
+  const all = walk(path.join(root, "tests")).filter((file) => !file.startsWith("tests/agent-eval/rsi-frozen/")).sort();
   const isAudit = (file) => AUDIT_FILES.some((re) => re.test(file));
   if (mode === "audit") return [{ name: "audit", shared: false, files: all.filter(isAudit) }];
   const dirOf = (file) => (file.split("/").length > 2 ? file.split("/")[1] : "");

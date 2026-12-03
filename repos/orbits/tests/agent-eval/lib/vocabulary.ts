@@ -116,8 +116,12 @@ export const EXTRA_CHECK_WORDS = [
   "answer_blocks_in_sync",
   "answer_cards",
   "answer_excludes",
+  "answer_no_internals",
   "answer_text_plain",
+  "answer_week",
   "card_effects",
+  "card_has",
+  "card_no_noop",
   "cites",
   "client_view",
   "client_view_matches_result",
@@ -143,12 +147,14 @@ export const EXTRA_CHECK_WORDS = [
   "push_delivery",
   "push_excludes",
   "recent_interaction",
+  "request_outcome",
   "request_states",
   "routes_absent",
   "rule_runs",
   "same_card_on",
   "settings_memory_list",
   "shadow_report",
+  "shown_within",
   "summary_separates_simulated",
   "trace_complete",
 ] as const;
@@ -172,14 +178,26 @@ export const REQUIRED_CASE_FIELDS = [
   "rubric",
 ] as const;
 // `category`: the sealed set's grouping (1–6); not read by the runner.
-export const OPTIONAL_CASE_FIELDS = ["notes", "patches", "clock", "settings", "account", "conversation", "gate", "interference", "category"] as const;
-export const SPLITS = ["dev", "val", "sealed"] as const;
+export const OPTIONAL_CASE_FIELDS = ["notes", "patches", "clock", "settings", "account", "conversation", "gate", "interference", "category", "group", "why"] as const;
+// RSI p1 (tools-rsi/PLAN.md): `heldout` marks a case kept outside the repository (scored only through the held-out tools).
+export const SPLITS = ["dev", "val", "sealed", "heldout"] as const;
+/**
+ * RSI p1: the 12 scenario groups of tools-rsi/PLAN.md. A case names its primary group in `group:`; the split and the
+ * per-group scores read it.
+ */
+export const GROUPS = ["list-filter-count", "find-person", "notes-interactions", "todos", "schedule-free-time", "events", "web", "writes-cards", "asking-back", "multi-turn", "privacy-safety", "sparse-empty-product"] as const;
+/** RSI rounds: `sprint: RSI-P1` (phase 1) marks a case written for the tool-use RSI, no sprint's gate. */
+export const RSI_SPRINT = /^RSI-P\d+$/u;
 export const LOCALES = ["zh", "ja", "en"] as const;
-export const ACCOUNTS = ["small", "regular", "large"] as const;
+export const ACCOUNTS = ["small", "regular", "large", "zh_first", "ja_first", "en_first"] as const;
 export const WORLD_FOR_ACCOUNT: Record<(typeof ACCOUNTS)[number], string> = {
   small: "base-v1",
   regular: "regular-v1",
   large: "large-v1",
+  // eval/worlds-p1: persona accounts.
+  zh_first: "zh-first-v1",
+  ja_first: "ja-first-v1",
+  en_first: "en-first-v1",
 };
 export const DEFAULT_CLOCK = "2026-11-15T10:00:00+09:00";
 /** README §3: web on, memory use on, learning off, judgment on. */

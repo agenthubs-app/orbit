@@ -93,7 +93,10 @@ export async function runSelfCheck(environment: EvalEnvironment, worlds: readonl
     push("Next telemetry disabled", env.telemetryDisabled === true, env.telemetryDisabled);
     push("file storage in the eval directory", String(env.storage?.exports ?? "").startsWith(paths.storage) && String(env.storage?.batchUploads ?? "").startsWith(paths.storage) && !env.storage?.batchImageStorage && !env.storage?.blobTokenSet, env.storage);
     push("push goes to the local simulator", String(env.expoPushEndpoint ?? "").startsWith(baseUrl(environment)), env.expoPushEndpoint);
-    push("main model is DeepSeek with a key; no other provider keys", env.providers?.agentProvider === "deepseek" && env.providers?.deepseekKeySet && !env.providers?.geminiKeySet && !env.providers?.openaiKeySet, env.providers);
+    // The tool engine runs on Claude Haiku 5.5 by default (Anthropic key required); ORBIT_TOOL_MODEL=deepseek selects
+    // DeepSeek, and then no Anthropic key may be set.
+    const haiku = env.providers?.toolModel !== "deepseek";
+    push(haiku ? "tool model is Claude Haiku with a key (model comparison); DeepSeek key kept; no other provider keys" : "main model is DeepSeek with a key; no other provider keys", env.providers?.agentProvider === "deepseek" && env.providers?.deepseekKeySet && !env.providers?.geminiKeySet && !env.providers?.openaiKeySet && (haiku ? Boolean(env.providers?.anthropicKeySet) : !env.providers?.anthropicKeySet), env.providers);
     push("trace directory set", Boolean(env.traceDir), env.traceDir);
     // Blocks inside a case belong to that case's run (and void it); a block outside any case means the server itself reached out.
     const stray = (blocked ?? []).filter((entry) => !(entry as { caseId?: string | null }).caseId);

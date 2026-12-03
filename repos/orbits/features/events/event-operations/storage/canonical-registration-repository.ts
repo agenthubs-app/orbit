@@ -1154,10 +1154,16 @@ export function createPostgresCanonicalRegistrationMethods({
       return result.rows.map(registrationStatusFromRow);
     },
 
-    async listPublishedCanonicalRegistrationStatusesForUser(userId) {
+    async listPublishedCanonicalRegistrationStatusesForUser(userId, window) {
       // W0041: published events are joined here (same test as the catalogue's
       // lifecycle_state_v2 = 'published'); every joined row keeps the W28-4 A
       // validity verdict, so a damaged cancelled row still rejects.
+      // Agent v2 fix: with a window, only the events starting in it (the agent's agenda reads only the window it asked for).
+      const values: unknown[] = [workspaceId, userId];
+      const bounds = [
+        window?.from ? `and published_event.starts_at >= $${values.push(window.from)}::timestamptz` : "",
+        window?.to ? `and published_event.starts_at < $${values.push(window.to)}::timestamptz` : "",
+      ].filter(Boolean).map((line) => `\n           ${line}`).join("");
       const result = await client.query<SqlRow>(
         `${registrationStatusSelect()}
          join event_ops_events published_event
@@ -1165,9 +1171,9 @@ export function createPostgresCanonicalRegistrationMethods({
            and published_event.event_id = membership_head.event_id
            and published_event.lifecycle_state_v2 = 'published'
          where membership_head.workspace_id = $1
-           and membership_head.actor_id = $2
+           and membership_head.actor_id = $2${bounds}
          order by membership_head.event_id`,
-        [workspaceId, userId],
+        values,
       );
       return result.rows.map(registrationStatusFromRow);
     },
