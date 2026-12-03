@@ -123,6 +123,7 @@ export const APP_ROUTES = [
   "/settings/iorbit",
   "/settings/notifications",
   "/settings/notifications/secretary",
+  "/settings/plan",
   "/settings/privacy",
   "/settings/schedule",
   "/settings/tasks",
