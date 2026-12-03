@@ -56,7 +56,7 @@ export function LandingPage({ googleEnabled }: { googleEnabled: boolean }) {
             <div className={s.paper}><span className={s.pCo}>{typeof paper.company === "string" ? paper.company : t(paper.company)}</span><span className={s.pR}>{t(paper.role)}</span><b className={s.pN}>{t(paper.name)}</b><span className={s.pM}>{paper.mail}<br />03-5555-0142</span></div>
           </div>)}
           <div className={`${s.float} ${s.today}`}>
-            <div className={s.row}><MacTile emoji="✨" tone="lav" size="sm" /><b>{t({ ja: "今日の一手", zh: "今日一步", en: "Today's move" })}</b></div>
+            <div className={s.row}><MacTile emoji="✨" tone="lav" size="sm" /><b>{t({ ja: "次の一手", zh: "下一步", en: "Next step" })}</b></div>
             <div className={s.todayText}>{t({ ja: "山口さん（Kibo Ventures）へ、昨日のお礼と資料のご案内を。", zh: "给山口（Kibo Ventures）发送昨天的致谢和资料说明。", en: "Thank Yamaguchi (Kibo Ventures) for yesterday and share the materials." })}</div>
             <div className={s.row}><span className={s.chip}>{t({ ja: "下書きの例", zh: "草稿示例", en: "Draft example" })}</span><span className={s.lbl}>{t({ ja: "送信はあなたが行います", zh: "由你决定发送", en: "You send it yourself" })}</span></div>
           </div>

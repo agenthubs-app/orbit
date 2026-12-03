@@ -11,7 +11,7 @@
 <script src="../../kit/ns.js?v=21"></script>
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
-<link rel="stylesheet" href="../../kit/ns-mobile.css?v=91">
+<link rel="stylesheet" href="../../kit/ns-mobile.css?v=92">
 <style>
   .doc { min-width: 980px; }
   .box { background: var(--surface); border-radius: 22px; padding: 20px 22px; font-size: 13px; line-height: 1.75; color: var(--ink-2); max-width: 1180px; margin-bottom: 18px; }
@@ -90,7 +90,7 @@
       <tr><td>清单</td><td>要做 / 等别人 / 完成</td><td>.mw-chk</td><td>12 / 400，32 高；空圈 / 虚线圈 / 主色勾；.i 横排小勾</td><td>电脑版 Checklist</td></tr>
       <tr><td>数字</td><td>卡内 2–4 个统计 / 一个主数</td><td>.mw-nums · .mw-big</td><td>12 名称 + 18 / 600 数字 + 12 单位，格间留白不画线；主数 40（.m 26）</td><td>电脑版 KPI 条</td></tr>
       <tr><td>进度</td><td>完成度 / 处理中 / 几步</td><td>.mw-pb · .mw-prog · .mw-pips</td><td>细条 6 高；进度行 = 名称 + 条 + 14 / 600 数；处理中 = 转圈 + 标题 + 条；刻度点 14×6</td><td>—</td></tr>
-      <tr><td>轮播圆点</td><td>同一张卡里有几条可左右滑（今日の一手 1/3）</td><td>.mw-dots</td><td>灰点 6；当前 = 主色长条 18（借 BoardUI 轮播）</td><td>代替「‹ 1 / 3 ›」</td></tr>
+      <tr><td>轮播圆点</td><td>同一张卡里有几条可左右滑（次の一手 1/3）</td><td>.mw-dots</td><td>灰点 6；当前 = 主色长条 18（借 BoardUI 轮播）</td><td>代替「‹ 1 / 3 ›」</td></tr>
       <tr><td>计量条</td><td>相对上限的用量（iOrbit 回数、今日のプッシュ）</td><td>.mw-pb.mw-meter.lv1 / lv2 / lv3</td><td>条高 8；&lt;50% 浅主色 · 50–80% 主色 · &gt;80% 深主色（借 BoardUI 计量条）</td><td>—</td></tr>
       <tr><td>半圆仪表</td><td>一个总分的进度（プラン 52 / 100 点）</td><td>.mw-gauge（--p）</td><td>200 宽弧，主色 = 进度，中间 40 大数字 + 单位（借 BoardUI 径向图）</td><td>代替「大数字 + 长条」</td></tr>
       <tr><td>日期选择器</td><td>选日期 + 时间（日程提案）</td><td>.mw-dp</td><td>月历（有空 = 正文色，没空 = 灰，已选候补 = 小点，当天 = 主色圆）→ 当天时间 4 列格 → 已选 chip（借 BoardUI 日期选择器）</td><td>代替 5 天 × 30 分网格</td></tr>
@@ -378,7 +378,7 @@ const b10 = SB + `<div class="mw-v">
   <div class="card"><div class="ch"><b>会う準備</b><span class="sp"></span><a>すべて ${I('right')}</a></div>
     <div class="mw-chk"><div class="d"><i>${I('check')}</i><span>自己紹介を書く</span></div><div><i></i><span>会いたい人を 3 人選ぶ</span><span class="btn3 xs">選ぶ</span></div></div></div>
   ${L('卡头翻页器（32 可点）', '.ch > .mw-pg')}
-  <div class="card"><div class="ch"><b>今日の一手</b><span class="sp"></span><span class="mw-pg"><span class="ib3 off">‹</span><em>1 / 3</em><span class="ib3">›</span></span></div>
+  <div class="card"><div class="ch"><b>次の一手</b><span class="sp"></span><span class="mw-pg"><span class="ib3 off">‹</span><em>1 / 3</em><span class="ib3">›</span></span></div>
     <div class="mw-draft s"><b>伊藤 直子さんにお礼を送る</b>先日は面談のお時間をいただきありがとうございました…</div></div>
   ${L('选中小卡', '.mw-mini > .on · .card.on')}
   <div class="mw-mini">${[['重複', 3, '要確認', 1], ['情報不足', 12, '会社なし', 0], ['休眠中', 41, '半年以上', 0]].map(([l, n, s, on]) => `<div class="${on ? 'on' : ''}"><span class="l">${l}</span><b>${n}<small>人</small></b><span class="s">${s}</span></div>`).join('')}</div>

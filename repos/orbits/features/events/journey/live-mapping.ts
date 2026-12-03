@@ -21,7 +21,7 @@ import type { JudgeResult } from "../assessment/judge";
 import { canonicalPublicOrganizerLabel } from "../core/public-organizer-identity";
 import type { EventOperationsParticipant, EventOperationsPublishedResult, EventOperationsTable } from "../event-operations/contract";
 import { eventOperationsParticipantFromRegistration } from "../event-operations/participant";
-import { eventOperationsTextLanguage, participantRecommendationsIn, tableIn } from "../event-operations/text-language";
+import { eventOperationsTextLanguage, participantRecommendationsIn, publishedRecommendationReasons, tableIn } from "../event-operations/text-language";
 import { profileResponsesForParticipantDetail } from "../event-operations/profile-response-policy";
 import type { EventOperationsAttendeeWorkspace } from "../event-operations/service";
 import type { AttendeePostEventAiArtifactView } from "../post-event-artifact/contract";
@@ -163,7 +163,7 @@ export const ATTENDEE_PROFILE_ANSWERS_LIMIT = 8;
 /**
  * 参加者の詳細：一位报名者对参加者公开的资料（与 `publicAttendeesFromRegistrations` 同一边界：只用 `event_attendees` / `public`
  * 的回答，一个都没有 = 不公开 → null）。
- * 2026-11-26 用户定：intro = 这个人报名这场活动时确认的自我介绍（`joinIntro`，eventJoinIntros）；没有就不显示（缺位，不退到别的字段）。
+ * ALG-A #4: intro is the current public profile introduction supplied by the reader; no text means no intro line.
  * 名字 = 当前的资料姓名（`profileName`，与名单同一规则），没有才用报名时存的名字；`registeredName` 只用来认人（会場的名字、人脉里按旧名存的人）。
  * 话题（experienceHighlight）作为一条问答显示（画板「自己紹介（参加用プロフィール）」：介绍一段 + 今日話したいこと / 提供できること）。
  */
@@ -314,7 +314,7 @@ export function venueWorkspaceFrom(workspace: EventOperationsAttendeeWorkspace, 
     directory: workspace.directory.map(venueParticipant),
     me: venueParticipant(workspace.me),
     recommendations: recommendations
-      ? { recommendations: recommendations.recommendations.map((item) => ({ icebreakers: [...item.icebreakers], reasons: [...item.reasons], score: item.score, targetParticipantId: item.targetParticipantId })) }
+      ? { recommendations: recommendations.recommendations.map((item) => ({ icebreakers: [...item.icebreakers], reasons: workspace.publishedGenerationId && workspace.recommendationsSource !== "current_profile" ? publishedRecommendationReasons(item.reasons, text ?? "zh") : [...item.reasons], score: item.score, targetParticipantId: item.targetParticipantId })) }
       : null,
     roundOneTable: venueTable(localTable(workspace.roundOneTable)),
     roundTwoTable: venueTable(localTable(workspace.roundTwoTable)),
@@ -463,4 +463,3 @@ export function inboxUpsertFor(actorId: string, input: Parameters<JourneyLivePor
     dueAt: input.at,
   };
 }
-

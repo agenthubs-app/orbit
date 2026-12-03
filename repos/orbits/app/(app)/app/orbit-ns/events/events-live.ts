@@ -4,7 +4,7 @@
 // useHomeResource（按路径共享、SWR、写后刷新）——默认条件的 discover 路径与ホーム相同，两页共用一份缓存：
 //   /api/events/discover（条件随页面）· /api/events/mine?range=upcoming / past · /api/events/search（输入时）·
 //   /api/profile（准备清单）· /api/events/assessments/availability（URL で評価 是否可用）
-// 设计稿上有、接口没有的（あなたの業界の人、前回会った人 / 会った人、早割の締切、主催的「申込受付中」…）不显示，见 §10 P3「缺」。
+// 设计稿上有、接口没有的（前回会った人 / 会った人、早割の締切、主催的「申込受付中」…）不显示，见 §10 P3「缺」。行业人数只消费 discover 的只读计数。
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 
@@ -50,9 +50,11 @@ const ENDED: NsText = { ja: "終了", zh: "已结束", en: "Ended" };
 const GOING: NsText = { ja: "参加予定", zh: "将参加", en: "Going" };
 const ATTENDED: NsText = { ja: "参加しました", zh: "已参加", en: "Attended" };
 const KNOWN: NsText = { ja: "知り合い", zh: "认识的人", en: "You know" };
+const SAME_INDUSTRY: NsText = { ja: "あなたの業界の人", zh: "你所在行业的人", en: "People in your industry" };
 const TOPIC_NEAR: NsText = { ja: "テーマが近い", zh: "主题相近", en: "Related topic" };
 const UPCOMING_TITLE: NsText = { ja: "これから", zh: "即将开始", en: "Upcoming" };
 const PAST_TITLE: NsText = { ja: "開催済み", zh: "已结束", en: "Past" };
+const ALL_TITLE: NsText = { ja: "すべてのイベント", zh: "全部活动", en: "All events" };
 const SEARCH_TITLE: NsText = { ja: "検索結果", zh: "搜索结果", en: "Results" };
 const WIDEN_PERIOD: NsText = { ja: "期間を「{v}」に", zh: "时间改为「{v}」", en: "Change period to \"{v}\"" };
 const WIDEN_AREA: NsText = { ja: "場所に「{v}」を追加", zh: "地点加上「{v}」", en: "Add \"{v}\" to places" };
@@ -110,11 +112,12 @@ function facts(row: EventDiscoverRow): NsEventFact[] {
   return out.slice(0, 3);
 }
 
-function rowCard(row: EventDiscoverRow, mine: ReadonlyMap<string, MyEventItem>, attendedIds: ReadonlySet<string>, ended: boolean, lang: OrbitLanguage): NsEventCard {
+export function rowCard(row: EventDiscoverRow, mine: ReadonlyMap<string, MyEventItem>, attendedIds: ReadonlySet<string>, ended: boolean, lang: OrbitLanguage): NsEventCard {
   const p = tk(row.startsAt);
   const my = mine.get(row.eventId);
   const badge: NsEventCard["badge"] = ended ? { kind: "ended", text: ENDED } : my && GOING_STATUS.has(my.status) ? { kind: "going", text: GOING } : null;
   const f = ended ? (attendedIds.has(row.eventId) ? [{ icon: "check", label: ATTENDED, n: null }] : []) : facts(row);
+  if (row.sameIndustryCount != null) f.unshift({ icon: "users", label: SAME_INDUSTRY, n: row.sameIndustryCount });
   return {
     id: row.eventId, href: appHref(row.href), cover: row.coverUrl ?? null, month: p?.m ?? 0, day: p?.d ?? 0, title: row.title,
     when: nsWhen(row.startsAt, row.venue, lang), badge, facts: f, count: row.registrationCount ?? null, host: row.organizerName ?? null, past: ended,
@@ -140,7 +143,11 @@ function widen(data: EventDiscoverResponse, query: EventDiscoverQuery): NsEvents
 export interface NsEventsLive { vm: NsEventsVM | null; searching: boolean }
 
 /** 页面的全部读取；条件 / 搜索变了只重读 discover / search（其余共享缓存）。读失败的块按「没有数据」处理。 */
-export function useNsEventsLive(query: EventDiscoverQuery, search: string): NsEventsLive {
+/**
+ * all（12-01 用户定）：时期一排的「すべて」——これから（近的在前）接着 開催済み（过去一年，新的在前），不分段、没有「最近終わった」分隔。
+ * 默认仍是「これから」；all 只在 period = upcoming 时生效。
+ */
+export function useNsEventsLive(query: EventDiscoverQuery, search: string, all = false): NsEventsLive {
   const { language } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
   const path = discoverPath(query);
@@ -169,11 +176,15 @@ export function useNsEventsLive(query: EventDiscoverQuery, search: string): NsEv
 
   const ready = <T,>(r: { kind: string; data?: T }): T | null => (r.kind === "ready" ? (r as { data: T }).data : null);
   const core = [discover, upcoming, past, profile, availability];
-  const loading = core.some((r) => r.kind === "loading");
+  const pending = {
+    head: [upcoming, past].some(r => r.kind === "loading"),
+    cards: [discover, upcoming, past].some(r => r.kind === "loading"),
+    prep: [upcoming, profile].some(r => r.kind === "loading"),
+    follows: base.kind === "loading", assessment: availability.kind === "loading",
+  };
   const searching = Boolean(q) && hits?.q !== q;
 
   const vm = useMemo((): NsEventsVM | null => {
-    if (loading) return null;
     const disc = ready<EventDiscoverResponse>(discover) ?? { all: [], community: [], planFit: [], planFitTotal: 0, popularityFallback: true, total: 0 };
     const up = ready<MyEventsResponse>(upcoming);
     const before = ready<MyEventsResponse>(past);
@@ -206,6 +217,10 @@ export function useNsEventsLive(query: EventDiscoverQuery, search: string): NsEv
           facts: h.myStatus === "attended" ? [{ icon: "check", label: ATTENDED, n: null }] : [], count: null, host: null, past: ended };
       });
       if (hits?.q === q && !cards.length) empty = { widen: [] };
+    } else if (all && query.period === "upcoming") {
+      mobileTitle = ALL_TITLE;
+      cards = [...disc.all.map((r) => rowCard(r, mine, attendedIds, false, lang)), ...(disc.past ?? []).map((r) => rowCard(r, mine, attendedIds, true, lang))];
+      if (!cards.length) empty = { widen: widen(disc, query) };
     } else {
       cards = disc.all.map((r) => rowCard(r, mine, attendedIds, pastMode, lang));
       if (!cards.length) empty = { widen: pastMode ? [] : widen(disc, query) };
@@ -249,23 +264,26 @@ export function useNsEventsLive(query: EventDiscoverQuery, search: string): NsEv
     }
 
     return {
+      pending,
       head: { going: goingCount, attended: attendedCount, next: next ? { date: nsDay(next.startsAt, lang), rest: `${next.title} · ${nsDaysLeft(next.startsAt, nowMs, lang)}` } : null },
       tabCount: goingCount + attendedCount,
-      query, total: q ? hitData?.eventsTotal ?? cards.length : disc.total,
+      query, total: q ? hitData?.eventsTotal ?? cards.length : disc.total + (all && query.period === "upcoming" ? disc.pastTotal ?? 0 : 0),
       cards, recentPast, empty, goingCard, mobileCards, mobileTitle, prep, follows,
       assessAi: avail?.aiReadAvailable !== false,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, nowMs, lang, q, path, hits, ...[...core, base].map((r) => (r.kind === "ready" ? r.data : r.kind))]);
+  }, [nowMs, lang, q, path, hits, all, ...[...core, base].map((r) => (r.kind === "ready" ? r.data : r.kind))]);
 
   return { vm, searching };
 }
 
 /** 底部面板 / テーマ 弹层的「{n}件を表示」：草稿条件的件数（读 discover，共享缓存）。 */
-export async function nsEventsMatchCount(query: EventDiscoverQuery): Promise<number | null> {
+export async function nsEventsMatchCount(query: EventDiscoverQuery, all = false): Promise<number | null> {
   try {
     const response = await fetch(discoverPath(query), { cache: "no-store" });
-    const body = (await response.json()) as { data?: { total?: unknown } } | null;
-    return typeof body?.data?.total === "number" ? body.data.total : null;
+    const body = (await response.json()) as { data?: { total?: unknown; pastTotal?: unknown } } | null;
+    if (typeof body?.data?.total !== "number") return null;
+    // 全部（all）= これから + 開催済み（过去一年）。
+    return body.data.total + (all && query.period === "upcoming" && typeof body.data.pastTotal === "number" ? body.data.pastTotal : 0);
   } catch { return null; }
 }

@@ -1,0 +1,75 @@
+{
+  "_note": "N3b: RetryCard foreground verification only. Editor read-failure wiring is tested separately. Home #39–40 still requires additive shared keys/schema; no live-state acceptance claim.",
+  "defaults": {
+    "app-origin": "http://localhost:3043",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "lang": "ja",
+    "wait-for": "[data-ns-global-state]",
+    "steps": [
+      {
+        "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+      },
+      {
+        "reload": true
+      },
+      {
+        "waitFor": "[data-ns-global-state]"
+      }
+    ]
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/global/NsGlobalState*",
+    "repos/orbits/app/(app)/app/orbit-ns/global/global-state*",
+    "repos/orbits/shared/mock/ns-design/global-state*",
+    "repos/orbits/app/(app)/app/orbit-ns/global/NsMeMenuHomeEditor.tsx",
+    "repos/orbits/app/(app)/app/orbit-ns/NsShell.tsx"
+  ],
+  "views": [
+    {
+      "id": "W-NS-GS-retry-DL",
+      "app": "/app/home?nsgState=retry",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 35,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "note": "N3 retry: real foreground + design-only surrounding fixture"
+    },
+    {
+      "id": "W-NS-GS-retry-DD",
+      "app": "/app/home?nsgState=retry",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 35,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "note": "N3 retry: real foreground + design-only surrounding fixture",
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-GS-retry-ML",
+      "app": "/app/home?nsgState=retry",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 72,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "N3 retry: real foreground + design-only surrounding fixture"
+    },
+    {
+      "id": "W-NS-GS-retry-MD",
+      "app": "/app/home?nsgState=retry",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 73,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "N3 retry: real foreground + design-only surrounding fixture"
+    }
+  ]
+}

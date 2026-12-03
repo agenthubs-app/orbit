@@ -1,5 +1,6 @@
 // 人脈 一级页（NS 新风格）。设计稿：new-style/ja-web-mobile_2026-11-30/network-mobile.html 画板 1（少量）/ 2（大量）/ 3（プランなし），
 // App 顶栏固定见 app-diff-mobile.html 画板 9。只负责画；数据由 NsNetworkScreen 从原来的 人脈 数据源接进来。
+import type { ReactNode } from "react";
 import { RefreshControl, StyleSheet, View } from "react-native";
 
 import { Icon, type IconSize } from "../../../components/ui/Icon";
@@ -42,6 +43,9 @@ export interface NsNetworkViewProps {
   rows: NsNetworkRow[];
   /** 滑到底还在加载下一批：名单最后画 2 行骨架。 */
   loadingMore: boolean;
+  emptyState?: ReactNode;
+  /** Extra scroll room for short showcase lists, with the same fixed native header. */
+  bottomExtra?: number;
   onEndReached?: (() => void) | undefined;
   filterCount: number;
   onAdd: (kind: NsIllKind) => void;
@@ -68,7 +72,7 @@ export function NsNetworkView(p: NsNetworkViewProps) {
   const bars = p.monthly.map((v) => (max > 0 ? Math.round((v / max) * 100) : 0));
   return (
     <NsTabScreen testID="ns-network" tab="contacts" title={t("network.title")} shell={p.shell} ownTabBar={p.ownTabBar ?? false} {...(p.initialOffset ? { initialOffset: p.initialOffset } : {})}
-      onEndReached={p.onEndReached} {...(p.onRefresh ? { refreshControl: <RefreshControl refreshing={p.refreshing ?? false} onRefresh={p.onRefresh} tintColor={c.ink2} /> } : {})}>
+      bottomExtra={p.bottomExtra ?? 0} onEndReached={p.onEndReached} {...(p.onRefresh ? { refreshControl: <RefreshControl refreshing={p.refreshing ?? false} onRefresh={p.onRefresh} tintColor={c.ink2} /> } : {})}>
       <NsCard testID="ns-network-hero" style={s.hero}>
         <View style={s.heroLabel}>
           <Icon name="users" size={14 as IconSize} color={c.ink2} />
@@ -108,8 +112,9 @@ export function NsNetworkView(p: NsNetworkViewProps) {
         </NsCard>
       ) : null}
       <NsSearchToolbar placeholder={t("network.ns.search")} value={p.query} onChangeText={p.onQuery} filterLabel={t("network.filter")} onFilter={p.onFilter} filterCount={p.filterCount} filterOpen={p.filterOpen ?? false} />
-      {p.rows.length || p.loadingMore ? <NsCard testID="ns-network-list" style={s.list}>
+      {p.rows.length || p.loadingMore || p.emptyState ? <NsCard testID="ns-network-list" style={s.list}>
         {p.rows.map((r) => <NsPersonRow key={r.id} testID={`ns-row-${r.id}`} initial={r.initial} seed={r.avatarSeed} choice={r.avatarChoice} name={r.name} org={r.org} tag={r.tag} memo={r.memo} when={r.when} how={r.how} onPress={() => p.onOpen(r.id)} />)}
+        {!p.rows.length && !p.loadingMore ? p.emptyState : null}
         {p.loadingMore ? <><NsSkeletonRow /><NsSkeletonRow /></> : null}
       </NsCard> : null}
     </NsTabScreen>

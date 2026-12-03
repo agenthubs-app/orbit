@@ -13,6 +13,8 @@ import type { OrbitLanguage } from "../../../../../shared/contract/language";
 import { useOrbitLanguage } from "../../orbit-language-context";
 import { taskCopy } from "../../orbit-2026/copy/task";
 import { tasksErrorMessage } from "../../tasks/tasks-client";
+import { NsBone } from "../ns-loading";
+import { NsCountSkeleton } from "../ns-count-skeleton";
 import { NsShell } from "../NsShell";
 import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../ns-ui";
 import { useDismiss, usePlace } from "../network/NsNetworkFilters";
@@ -61,7 +63,7 @@ const TX = {
   ofN: { ja: " / {n} 件", zh: " / {n} 项", en: " of {n}" },
   show: { ja: "表示", zh: "每页", en: "Show" },
   nItems: { ja: "{n} 件", zh: "{n} 项", en: "{n}" },
-  nextMove: { ja: "今日の一手", zh: "今日一步", en: "Today's move" },
+  nextMove: { ja: "次の一手", zh: "下一步", en: "Next step" },
   openDraft: { ja: "下書きを開く", zh: "打开草稿", en: "Open draft" },
   later: { ja: "あとで", zh: "稍后", en: "Later" },
   decisions: { ja: "あなたの判断待ち", zh: "等你决定", en: "Needs your decision" },
@@ -136,15 +138,13 @@ function NsTasksLiveScreen({ initialAdd }: { initialAdd: boolean }) {
   const [query, setQuery] = useState("");
   useEffect(() => { const id = window.setTimeout(() => setQuery(search), 250); return () => window.clearTimeout(id); }, [search]);
   const live = useNsTasksLive(scope, query);
-  // 读取中：外壳照常，主区先空（骨架屏属 NSW4 全局状态稿）——同其他新风格页。
-  if (!live.vm) return <NsShell active="task" mainStyle={RCOL} main={null} mobile={null} />;
-  return <NsTasksView vm={live.vm} live={live} scope={scope} setScope={setScope} search={search} setSearch={setSearch} initialSheet={initialAdd ? "add" : null} initialAdd={initialAdd} />;
+  return <NsTasksView vm={live.vm ?? PENDING_TASKS} loading={!live.vm} live={live} scope={scope} setScope={setScope} search={search} setSearch={setSearch} initialSheet={initialAdd ? "add" : null} initialAdd={initialAdd} />;
 }
 
 type AddDue = "today" | "tomorrow" | "week" | "date";
 interface Toast { text: NsMsg; undo?: () => void }
 
-function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialSheet, addDraft, fixtureDoneId, initialAdd, overlay }: { vm: NsTasksVM; live: NsTasksLive | null; scope: NsTaskScope; setScope: (s: NsTaskScope) => void; search: string; setSearch: (s: string) => void; initialSheet: "filter" | "add" | null; addDraft?: { title: string; due: AddDue }; fixtureDoneId?: string; initialAdd: boolean; overlay?: NsTodoOverlayFixture }) {
+function NsTasksView({ vm, live, loading = false, scope, setScope, search, setSearch, initialSheet, addDraft, fixtureDoneId, initialAdd, overlay }: { vm: NsTasksVM; live: NsTasksLive | null; loading?: boolean; scope: NsTaskScope; setScope: (s: NsTaskScope) => void; search: string; setSearch: (s: string) => void; initialSheet: "filter" | "add" | null; addDraft?: { title: string; due: AddDue }; fixtureDoneId?: string; initialAdd: boolean; overlay?: NsTodoOverlayFixture }) {
   const router = useRouter();
   const { language } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
@@ -199,7 +199,7 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
 
   // ——— 写 ———
   const complete = async (row: NsTaskRow, index: number) => {
-    if (!live || busy) return;
+    if (!live || busy || loading) return;
     setBusy(true);
     const route = await ov.routeComplete(row);
     if (route === "handled") { setBusy(false); return; }
@@ -228,7 +228,7 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
     return true;
   };
   const decide = async (d: NsDecision, action: "accept" | "dismiss" | "snooze") => {
-    if (!live || busy) return;
+    if (!live || busy || loading) return;
     setBusy(true);
     const ok = await live.decide(d.key, action);
     setBusy(false);
@@ -263,16 +263,17 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
   const filtered = scope !== "all" || Boolean(search.trim());
 
   const meta = (r: NsTaskRow) => {
+    if (loading) return <div className="tc mcell"><NsBone w={36} h={36} r="50%" /><span className="tx"><NsBone w={64} h={12} /></span></div>;
     const tone = r.overdue ? "warn" : "";
     const lead = r.rel.kind === "person" ? <Av cls={`avM ${r.rel.tone}`} t={r.rel.initial} seed={r.rel.seed} /> : <span className="lic"><I n={r.rel.icon} /></span>;
     const label = r.rel.kind === "person" ? r.rel.name : t(r.rel.label);
-    return <div className="tc mcell"><span className="ld">{lead}</span><span className="tx"><span className={`l1 ${tone}`}>{label}</span><em className={tone}>{t(r.due)}</em></span></div>;
+    return <div className="tc mcell"><span className="ld">{lead}</span><span className="tx"><span className={`l1 ${tone}`}>{label}</span><em className={tone}>{loading ? <NsBone w={32} h={12} /> : t(r.due)}</em></span></div>;
   };
   const trow2 = (r: NsTaskRow) => {
     const hv = r.id === ov.noteRowId;
     return (
       <div key={r.id} data-ns-row={r.id} className={`crow trow2${hv ? " on tk2-hv" : ""}`} {...go(nav(r.href))} style={{ cursor: "pointer" }}>
-        <div className="nm"><span className="ckslot" role="checkbox" aria-checked={hv} aria-label={`${t(TX.done)} ${r.title}`} onClick={stop(() => { if (!hv) void complete(r, vm.rows.indexOf(r)); })}><i className={hv ? "ck dn" : "ck"}>{hv ? <I n="check" /> : null}</i></span><div style={{ minWidth: 0 }}><b>{r.title}</b><span>{t(r.kind)}</span></div></div>
+        <div className="nm"><span className="ckslot" role="checkbox" aria-checked={hv} aria-label={`${t(TX.done)} ${r.title}`} onClick={stop(() => { if (!hv) void complete(r, vm.rows.indexOf(r)); })}><i className={hv ? "ck dn" : "ck"}>{hv ? <I n="check" /> : null}</i></span><div style={{ minWidth: 0 }}><b>{loading ? <NsBone w="12em" h="1em" /> : r.title}</b><span>{loading ? <NsBone w="6em" h="1em" /> : t(r.kind)}</span></div></div>
         <div className="pt">{r.point ? <><span className={`ptag ${r.point.kind}`}>{t(r.point.tag)}</span><span className="mm">{r.point.memo}</span></> : null}</div>
         {meta(r)}
         <span className={hv ? "act anc" : "act"}><span className="btn3" role="button" tabIndex={0} onClick={stop(() => { if (!hv) void complete(r, vm.rows.indexOf(r)); })}>{t(TX.done)}</span></span>
@@ -297,10 +298,10 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
     <>
       <div className="phd">
         <div className="r1"><h2>{t(TX.title)}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num">{vm.headUnknown ? "–" : head.today}</b><span className="u">{t(TX.dueToday)}</span>{vm.headUnknown ? <span className="pill flat">{t(TX.doneFlat, { n: "–" })}</span> : head.doneWeek === null ? null : head.doneWeek > 0 ? <span className="pill up"><em className="ar">↑</em>{" "}{t(TX.doneUp, { n: head.doneWeek })}</span> : <span className="pill flat">{t(TX.doneFlat, { n: 0 })}</span>}</div>
-          <div className="ctx"><span className="lb">{t(TX.due)}</span><span>{vm.headUnknown ? t(OV.countsPartial) : head.overdue > 0 ? <><em>{t(TX.overdueN, { n: head.overdue })}</em>{head.todayOnly > 0 || vm.designOnly ? t(TX.todayRest, { n: head.todayOnly }) : null}</> : <>{t(TX.noOverdue)}{head.todayOnly > 0 ? t(TX.todayRest, { n: head.todayOnly }) : null}</>}</span>{moveN > 0 ? <span className="btn3 xs" {...go(ov.openMove)}>{t(OV.moveBtn, { n: moveN })}</span> : null}</div></div>
+        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="tasks-today" data-ns-loading-type="number">{loading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : vm.headUnknown ? "–" : head.today}</b><span className="u">{t(TX.dueToday)}</span>{loading ? <span className="pill flat"><NsCountSkeleton loading sample={t(TX.doneFlat, { n: 0 })} /></span> : vm.headUnknown ? <span className="pill flat">{t(TX.doneFlat, { n: "–" })}</span> : head.doneWeek === null ? null : head.doneWeek > 0 ? <span className="pill up"><em className="ar">↑</em>{" "}{t(TX.doneUp, { n: head.doneWeek })}</span> : <span className="pill flat">{t(TX.doneFlat, { n: 0 })}</span>}</div>
+          <div className="ctx"><span className="lb">{t(TX.due)}</span><span>{loading ? <NsBone w="12em" h="1em" /> : vm.headUnknown ? t(OV.countsPartial) : head.overdue > 0 ? <><em>{t(TX.overdueN, { n: head.overdue })}</em>{head.todayOnly > 0 || vm.designOnly ? t(TX.todayRest, { n: head.todayOnly }) : null}</> : <>{t(TX.noOverdue)}{head.todayOnly > 0 ? t(TX.todayRest, { n: head.todayOnly }) : null}</>}</span>{moveN > 0 ? <span className="btn3 xs" {...go(ov.openMove)}>{t(OV.moveBtn, { n: moveN })}</span> : null}</div></div>
       </div>
-      <div className="ptabs"><span className="seg3" role="tablist"><span role="tab" aria-selected={false} {...go(nav("/app/tasks?tab=calendar"))}>{t(TX.calendar)}</span><span className="on" role="tab" aria-selected>{t(TX.todo)} <i>{vm.headUnknown ? "–" : vm.openTotal}</i></span><span role="tab" aria-selected={false} {...go(nav("/app/tasks?tab=plan"))}>{t(TX.plan)}</span><span role="tab" aria-selected={false} {...go(nav("/app/tasks?tab=memo"))}>{t(TX.memo)}</span></span><span className="sp" />
+      <div className="ptabs"><span className="seg3" role="tablist"><span role="tab" aria-selected={false} {...go(nav("/app/tasks?tab=calendar"))}>{t(TX.calendar)}</span><span className="on" role="tab" aria-selected>{t(TX.todo)} <i><NsCountSkeleton loading={loading}>{vm.headUnknown ? "–" : vm.openTotal}</NsCountSkeleton></i></span><span role="tab" aria-selected={false} {...go(nav("/app/tasks?tab=plan"))}>{t(TX.plan)}</span><span role="tab" aria-selected={false} {...go(nav("/app/tasks?tab=memo"))}>{t(TX.memo)}</span></span><span className="sp" />
         <div className="tb">
           <Overlay cls="lsrch" lead={<I n="search" />} value={search} onChange={setSearch} placeholder={t(TX.search)} inputRef={searchInput} onEscape={() => setSearch("")}><kbd>/</kbd></Overlay><span className="sp" />
           <span className="srcs"><span ref={kindBtn} className={kindMenu ? "anc" : undefined} role="button" tabIndex={0} aria-haspopup="menu" aria-expanded={kindMenu} onClick={() => setKindMenu(!kindMenu)}>{t(TX.kindIs, { v: t(scopeLabel(scope)) })}<I n="down" /></span></span>
@@ -335,7 +336,7 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
             {move.primary.kind === "draft" ? <div className="note" style={{ marginTop: 8 }}><I n="lock" /></div> : null}
           </div> : null}
           <div className="card">
-            <div className="ch"><b>{t(TX.decisions)}</b>{vm.decisions.count ? <span className="cnt3">{vm.decisions.count}</span> : null}<span className="sp" />{vm.decisions.more ? <a role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => setDecOpen(!decOpen)}>{decOpen && !vm.designOnly ? t(TX.less) : t(TX.allN, { n: vm.decisions.count })}<I n="right" /></a> : null}</div>
+            <div className="ch"><b>{t(TX.decisions)}</b>{loading || vm.decisions.count > 0 ? <span className="cnt3"><NsCountSkeleton loading={loading}>{vm.decisions.count}</NsCountSkeleton></span> : null}<span className="sp" />{vm.decisions.more ? <a role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => setDecOpen(!decOpen)}>{decOpen && !vm.designOnly ? t(TX.less) : t(TX.allN, { n: vm.decisions.count })}<I n="right" /></a> : null}</div>
             {vm.decisions.count ? decisionsShown.map((d) => (
               <div key={d.key} className="dec"><span className="src"><I n={d.icon} />{t(d.src)}</span><b>{d.title}</b>{d.sub ? <p style={CLAMP2}>{d.sub}</p> : null}
                 {d.yes || d.no ? <div className="acts">{d.yes ? <span className="btn3 p" {...go(() => decisionYes(d))}>{t(d.yes.label)}</span> : null}{d.no ? <span className="btn3" {...go(() => void decide(d, d.no!.action))}>{t(d.no.label)}</span> : null}</div> : null}</div>
@@ -357,8 +358,8 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
     return (
       <div key={r.id} className={`mw-row t${done ? " done" : ""}`} {...go(nav(r.href))}>
         <span className={`ck${done ? " on" : ""}`} role="checkbox" aria-checked={done} aria-label={`${t(TX.done)} ${r.title}`} onClick={stop(() => { if (!done) void complete(r, k); })}>{done ? <I n="check" /> : null}</span>
-        <div className="m"><b>{r.title}</b><div className="s">{r.point ? <><span className={`ptag ${r.point.mobileKind}`}>{t(r.point.tag)}</span><span>{r.point.memo}</span></> : <span>{t(r.kind)}</span>}</div></div>
-        <span className="r one">{r.overdue ? <><span className="due">{t(r.due)}</span><em>{t(TX.overdueTag)}</em></> : <span>{t(r.due)}</span>}</span>
+        <div className="m"><b>{loading ? <NsBone w="12em" h="1em" /> : r.title}</b><div className="s">{r.point ? <><span className={`ptag ${r.point.mobileKind}`}>{t(r.point.tag)}</span><span>{r.point.memo}</span></> : <span>{loading ? <NsBone w="6em" h="1em" /> : t(r.kind)}</span>}</div></div>
+        <span className="r one">{r.overdue ? <><span className="due">{loading ? <NsBone w={32} h={12} /> : t(r.due)}</span><em>{t(TX.overdueTag)}</em></> : <span>{loading ? <NsBone w={32} h={12} /> : t(r.due)}</span>}</span>
       </div>
     );
   };
@@ -384,11 +385,11 @@ function NsTasksView({ vm, live, scope, setScope, search, setSearch, initialShee
   const mobile = (
     <>
       <div className="mw-top"><h2>{t(TX.title)}</h2></div>
-      {sub}
+      {loading ? <div className="mw-sub"><NsBone w="12em" h="1em" /></div> : sub}
       <div className="mw-add raised c">{([["calendar", TX.calendar, "calendar"], ["target", TX.plan, "plan"], ["note", TX.memo, "memo"]] as const).map(([icon, label, tab]) => <div key={tab} {...go(nav(`/app/tasks?tab=${tab}`))} style={{ cursor: "pointer" }}><span className="ai"><I n={icon} /></span><b>{t(label)}</b></div>)}</div>
       {mobileMove}
       {vm.decisions.count ? <><div className="mw-sec"><b>{t(TX.decisions)}</b><span>{t(TX.nCount, { n: vm.decisions.count })}</span>{vm.decisions.more && !vm.designOnly ? <><span className="sp" /><a role="button" tabIndex={0} onClick={() => setDecOpen(!decOpen)}>{decOpen ? t(TX.less) : t(TX.allN, { n: vm.decisions.count })}<I n="right" /></a></> : null}</div>
-        <div className="card mw-list mw-dec">{decisionsShown.map((d) => <div key={d.key} className="mw-row"><span className="mw-ic acc"><I n={d.mobileIcon} /></span><div className="m"><b>{d.title}</b><div className="s"><span>{d.sub ? `${t(d.src)} · ${d.sub}` : t(d.src)}</span></div></div><span className="r">{d.yes ? <span className="btn3 xs" {...go(() => decisionYes(d))}>{t(d.yes.label)}</span> : null}</span></div>)}</div></>
+        <div className="card mw-list mw-dec">{decisionsShown.map((d) => <div key={d.key} className="mw-row"><span className="mw-ic acc"><I n={d.mobileIcon} /></span><div className="m"><b>{d.title}</b><div className="s"><span>{d.mobileSub ? t(d.mobileSub) : d.sub ? `${t(d.src)} · ${d.sub}` : t(d.src)}</span></div></div><span className="r">{d.yes ? <span className="btn3 xs" {...go(() => decisionYes(d))}>{t(d.yes.label)}</span> : null}</span></div>)}</div></>
         : <div className="card mw-line"><b>{t(TX.decisions)}</b><span className="sp" /><span className="none"><I n="check" />{t(TX.none)}</span></div>}
       <div className="mw-tool"><Overlay cls="lsrch" lead={<I n="search" />} value={search} onChange={setSearch} placeholder={t(TX.search)} onEscape={() => setSearch("")} /><span className={`ib3${sheet === "filter" ? " on" : ""}`} role="button" tabIndex={0} aria-label={t(TX.filter)} onClick={() => setSheet("filter")}><I n="sliders" />{scope !== "all" ? <span className="n">1</span> : null}</span></div>
       {vm.listFailed ? <NsTodoFailedM onRetry={() => live?.refresh()} t={t} /> : vm.empty ? <NsTodoEmptyM qadd={qaddM} t={t} /> : <div className="card mw-list">
@@ -506,4 +507,13 @@ function NsTaskAddSheet({ onClose, initial, designOnly, busy, onAdd, t }: { onCl
       </div>
     </Sheet>
   );
+}
+
+const PENDING_TASKS: NsTasksVM = {
+  head: { today: 0, overdue: 0, todayOnly: 0, doneWeek: null }, openTotal: 0, total: 0,
+  rows: Array.from({ length: NS_TASKS_PAGE_SIZE }, (_, i): NsTaskRow => ({ id: `ns-loading:${i}`, href: "/app/tasks", title: "", kind: "", point: null, rel: { kind: "icon", icon: "task", label: "" }, due: "", overdue: false })),
+  more: false, few: false, nextMoves: [], decisions: { count: 0, items: [], more: false }, designOnly: false,
+};
+export function NsTasksLoading() {
+  return <NsTasksView vm={PENDING_TASKS} loading live={null} scope="all" setScope={() => undefined} search="" setSearch={() => undefined} initialSheet={null} initialAdd={false} />;
 }

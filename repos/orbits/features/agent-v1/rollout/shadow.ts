@@ -1,3 +1,4 @@
+import { configuredJudgmentAccess } from "../judgment/gemini-decision";
 /**
  * agent-design AG18-2 — shadow mode (设计稿 §8 第 5 步「按账号分组进行只读影子运行」; ORBIT_AGENT_V1_MODE=shadow).
  *
@@ -339,7 +340,7 @@ export function configuredShadowDeps(mode: FeatureMode, actorId: string): Shadow
     graph: {
       authorizeReferences: referenceAuthorizer(records),
       checkpointer: new MemorySaver(),
-      judgment: { apiKey: process.env.ORBIT_GEMINI_DECISION_API_KEY?.trim() || null },
+      judgment: configuredJudgmentAccess(),
       loadMessages: async (sessionId) => {
         const provider = createOrbitAgentChatSessionProvider(mode, actorId);
         const session = await provider?.getSession(sessionId, { limit: CONTEXT_READ_LIMIT });

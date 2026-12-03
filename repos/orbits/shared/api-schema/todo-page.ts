@@ -29,6 +29,7 @@ export const todoDecisionItemObject = base.extend({
 });
 export const todoNextMoveItemObject = base.extend({ reasonPreview: z.string().max(640).optional(), draftAvailable: z.boolean(), taskId: z.string().min(1).optional() });
 export const todoFollowupItemObject = base.extend({
+  isPromise: z.boolean().optional(),
   // Kind selects the available actions: an unknown kind makes this row unreadable.
   kind: z.enum(["task", "lifecycle"]), taskId: z.string().min(1), status: tolerantEnum(["open", "scheduled"], "open"),
   dueAt: timestamp.optional(), overdue: z.boolean(), deferralCount: count.optional(),

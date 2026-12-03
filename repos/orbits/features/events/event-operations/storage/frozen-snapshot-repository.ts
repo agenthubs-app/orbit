@@ -18,7 +18,7 @@ import type {
 
 type FrozenSnapshotMethods = Pick<
   EventOperationsRepository,
-  "captureGenerationSnapshot" | "readMatchingAccountProfiles"
+  "captureGenerationSnapshot" | "readMatchingAccountProfiles" | "readRecommendationExcludedActorIds"
 >;
 
 type SqlRow = Record<string, unknown>;
@@ -155,10 +155,12 @@ async function readMatchingAccountProfiles(
   if (table.rows[0]?.present !== true) return new Map();
   const rows = await executor.query<SqlRow>(
     `
-      select distinct on (account_id) account_id, offering, seeking, topics, headline, bio, role, seniority, match_fields
+      select distinct on (account_id) account_id, offering, seeking, topics, headline, bio, role, seniority, match_fields, display_name, company
       from (
         select coalesce(payload->>'accountId', user_id) as account_id,
           payload->>'headline' as headline,
+          payload->>'displayName' as display_name,
+          coalesce(payload->>'organization', payload->>'company') as company,
           coalesce(payload #>> '{publicProfile,bio}', payload->>'bio') as bio,
           payload->>'role' as role,
           coalesce(payload #>> '{publicProfile,seniorityLevel}', payload->>'seniorityLevel') as seniority,
@@ -179,6 +181,8 @@ async function readMatchingAccountProfiles(
   const text = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : null);
   return new Map(rows.rows.map((row) => [String(row.account_id), {
     bio: text(row.bio),
+    company: text(row.company),
+    displayName: text(row.display_name),
     headline: text(row.headline),
     matchFields: readMatchFields(row.match_fields) ?? null,
     offering: stringList(row.offering),
@@ -370,6 +374,18 @@ export function createPostgresFrozenSnapshotMethods({
   workspaceId,
 }: EventOperationsPostgresRuntime): FrozenSnapshotMethods {
   return {
+    readRecommendationExcludedActorIds(eventId) {
+      return client.transaction(async (executor) => {
+        const result = await executor.query<SqlRow>(`
+          select organizer_actor_id as actor_id from event_ops_events
+          where workspace_id = $1 and event_id = $2
+          union
+          select subject_actor_id as actor_id from event_ops_event_role_assignment_heads
+          where workspace_id = $1 and event_id = $2 and state = 'active'
+        `, [workspaceId, eventId]);
+        return new Set(result.rows.map((row) => text(row.actor_id, "actor_id")));
+      });
+    },
     readMatchingAccountProfiles(actorIds) {
       return client.transaction((executor) => readMatchingAccountProfiles(executor, workspaceId, actorIds));
     },

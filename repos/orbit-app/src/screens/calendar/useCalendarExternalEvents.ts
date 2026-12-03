@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { useOrbitAuthSession } from "../../api/AuthSessionProvider";
 import { useOrbitApiBaseUrl } from "../../api/ApiBaseUrlProvider";
 import { useApiResource } from "../../hooks/useApiResource";
-import type { CalendarMode } from "./calendar-projection";
+import type { CalendarMode, CalendarWeekStart } from "./calendar-projection";
 import { calendarExternalRanges } from "./calendar-external-range";
 import { readCalendarExternalChunks, type CalendarExternalView } from "./calendar-external-state";
 
@@ -12,14 +12,14 @@ const pathFor = (range: { from: string; to: string } | undefined) => range
   ? `${PATH}?${new URLSearchParams(range).toString()}` : PATH;
 
 /** Network-only: provider events are never copied into device mirrors or snapshots. */
-export function useCalendarExternalEvents(dateKey: string, mode: CalendarMode, timeZone: string, enabled: boolean): {
+export function useCalendarExternalEvents(dateKey: string, mode: CalendarMode, timeZone: string, enabled: boolean, weekStartsOn: CalendarWeekStart = 0): {
   view: CalendarExternalView | null;
   refreshing: boolean;
   refresh(): void;
 } {
   const auth = useOrbitAuthSession();
   const server = useOrbitApiBaseUrl();
-  const ranges = useMemo(() => calendarExternalRanges(dateKey, mode, timeZone), [dateKey, mode, timeZone]);
+  const ranges = useMemo(() => calendarExternalRanges(dateKey, mode, timeZone, weekStartsOn), [dateKey, mode, timeZone, weekStartsOn]);
   const ready = enabled && server.ready && auth.ready && auth.signedIn && Boolean(auth.actorId);
   // LF10: keyed by the shown range, not the selected day — tapping another day of the same week or month reads nothing.
   const scope = JSON.stringify([auth.actorId, auth.cookieHeader, auth.notificationSessionRevision, server.baseUrl, ranges]);

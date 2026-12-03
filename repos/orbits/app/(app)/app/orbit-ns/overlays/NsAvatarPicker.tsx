@@ -13,6 +13,7 @@ import { PROFILE_AVATAR_STYLES } from "../../../../../shared/api-schema/profile-
 import type { ProfileAvatarContract } from "../../../../../shared/contract/profile";
 import { NS_FONT_CLASSES } from "../fonts";
 import { NS_AV_BG } from "../kit/avatars.generated";
+import { NS_ICONS } from "../kit/icons.generated";
 import { nsAvatarIndex, nsAvatarPick, nsHuman, useNsSelfAvatar, useNsSelfAvatarOverride, useNsSelfSeed } from "../ns-avatar";
 import { useOrbitLanguage } from "../../orbit-language-context";
 import { nsText, type NsMsg, type NsText, type NsVars } from "../ns-text";
@@ -190,3 +191,20 @@ export function NsAvatarEntry({ name, fallbackName, className }: { name: string;
     <NsAvatarToast toast={toast} onDone={clearToast} />
   </>;
 }
+
+/** 設定 › プロフィール「名前・会社・役職」第二行的 XS「変更」（settings 稿 12-01 avRow）：点开选头像浮层；toast 同 NsAvatarEntry。 */
+export function NsAvatarChangeButton({ name }: { name: string }) {
+  const t = useNsText();
+  const [open, setOpen] = useState(false);
+  const [toast, setToast] = useState<Toast>(null);
+  const clearToast = useCallback(() => setToast(null), []);
+  return <>
+    <span className="btn3 xs" role="button" tabIndex={0} data-ns-avatar-entry="" onClick={() => setOpen(true)} onKeyDown={(e) => { if (e.key === "Enter") setOpen(true); }}><svg className="i" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NS_ICONS.pen ?? "" }} />{t(AX.change)}</span>
+    <NsAvatarPicker open={open} name={name} onClose={() => setOpen(false)} onToast={setToast} />
+    <NsAvatarToast toast={toast} onDone={clearToast} />
+  </>;
+}
+
+/** 「プロフィール画像」的标签文字（設定 › プロフィール 那一行用）。 */
+export const NS_AVATAR_ROW_LABEL = AX.title;
+

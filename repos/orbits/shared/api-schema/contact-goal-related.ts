@@ -8,6 +8,7 @@ export const contactGoalRelatedLinkObject = z.object({
   talked: z.boolean(),
 });
 export const contactGoalRelatedIdsObject = z.object({
+  basis: z.enum(["plan", "profile", "none"]).optional(),
   ids: z.array(z.string().min(1).max(512)).max(500),
   truncated: z.boolean(),
   asOf: z.string().datetime({ offset: true }),

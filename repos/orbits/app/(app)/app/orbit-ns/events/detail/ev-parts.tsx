@@ -12,6 +12,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { Av } from "../../ns-avatar";
 import { I } from "../../ns-ui";
+import { nsCoverStyle } from "../../ns-cover";
 import { go } from "../../overlays/ns-overlay";
 
 /** NsShell 的 rootClass：电脑 ns-ext-events（ns-x-events）+ 手机 ns-mobile-ext-mwe2（ns-x-mwe2）。 */
@@ -64,8 +65,8 @@ export function Step({ cls, l, em }: { cls: "done" | "run" | "todo"; l: string; 
   return <div className={cls}><i>{cls === "done" ? <I n="check" /> : null}</i>{l}{em ? <em>{em}</em> : null}</div>;
 }
 /** obE(cv, t, s)：对象预览（活动封面缩略 + 名称 + 一行）。 */
-export function ObE({ cv, t, s }: { cv?: string | null; t: string; s: string }) {
-  return <div className="ev4-ob"><span className="cv" style={cv ? { backgroundImage: `url('${cv}')` } : undefined} /><div><b>{t}</b><span>{s}</span></div></div>;
+export function ObE({ cv, eventId, t, s }: { cv?: string | null; eventId: string; t: string; s: string }) {
+  return <div className="ev4-ob"><span className="cv" style={nsCoverStyle(cv, eventId, { withIcon: false })} /><div><b>{t}</b><span>{s}</span></div></div>;
 }
 /** HD4(k, c, right)：区块头（12/600 主色小标题 + 一句结论）。 */
 export function Hd4({ k, c, right }: { k: string; c: ReactNode; right?: ReactNode }) {

@@ -53,6 +53,14 @@ const REASON_LABELS: Record<OnlineOnlyReason, string> = {
 export const NEEDS_NETWORK = '显示「需要联网」空状态（不是报错页），联网后点「重试」';
 
 export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
+  { file: 'app/showcase/ns/task-plan.tsx', path: '/showcase/ns/task-plan', title: 'NS プラン像素门禁页（C4，画板 22–36 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
+  // A3: local fixture route; production add and suggestions routes keep their online-only entries.
+  { file: 'app/showcase/ns/network-add.tsx', path: '/showcase/ns/network-add', title: 'A3 加人流程像素门禁页（network-detail-mobile 23–37）', classification: 'device-only', reads: '无（打包的画板示例）', offline: '照常显示' },
+  { file: 'app/showcase/ns/task-todo.tsx', path: '/showcase/ns/task-todo', title: 'NS To-do 浮层像素门禁页（C3，画板 9–13、16–21 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
+  { file: 'app/showcase/ns/network-analysis.tsx', path: '/showcase/ns/network-analysis', title: 'A2 人脉分析像素门禁页（画板 1–8）', classification: 'device-only', reads: '无（打包的画板示例）', offline: '照常显示' },
+  { file: 'app/showcase/ns/network-detail.tsx', path: '/showcase/ns/network-detail', title: 'NS 人脉二级像素门禁页（AA，network-detail-mobile.html 画板 9–22 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
+  { file: 'app/showcase/ns/task-detail.tsx', path: '/showcase/ns/task-detail', title: 'NS 任务详情像素门禁页（开发包和 TestFlight，task-detail-mobile.html 画板 14–15 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
+  { file: 'app/showcase/ns/task-calendar.tsx', path: '/showcase/ns/task-calendar', title: 'NS 日历像素门禁页（task-detail-mobile.html 画板 1–8 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   // ── structure ──
   { file: 'app/_layout.tsx', path: '(根布局)', title: '根布局：会话恢复、错误边界、通知协调、底部标签栏（R05）', classification: 'device-only', reads: '无（会话恢复见威胁模型第 6 节）', offline: '按 0127 的离线冷启动身份进入' },
   { file: 'app/(app)/_layout.tsx', path: '(主页面分组)', title: '主页面分组的导航栈（底栏由根布局统一绘制，R05）', classification: 'device-only', reads: '无', offline: '照常显示' },
@@ -79,6 +87,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/[...legacy].tsx', path: '/*（旧链接或未知路由）', title: '已知旧深链跳转；未知路由显示 404（R18b）', classification: 'device-only', reads: '无', offline: '已知路由跳到对应新页面；未知路由提供首页与帮助出口' },
   { file: 'app/account/mobile-google.tsx', path: '/account/mobile-google', title: '旧 Google 登录链接跳转', classification: 'device-only', reads: '无', offline: '跳到登录页' },
   { file: 'app/events/[id]/attendees.tsx', path: '/events/:id/attendees', title: '旧参会者链接跳转到现场页', classification: 'device-only', reads: '无', offline: '跳到现场页（0115 可离线）' },
+  { file: 'app/events/[id]/people.tsx', path: '/events/:id/people', title: '参加者の全名单（现有独立页；C3b 补登记）', classification: 'online-only', reasonCategory: 'server-computed', reason: '名单资格和可见范围由服务端实时裁定，既有入口使用 OnlineOnlyBoundary', reads: 'GET /api/events/:id/overview?attendees=all', offline: '沿用现有需要联网边界，不保存完整名单' },
   { file: 'app/events/[id]/participants/[participantId].tsx', path: '/events/:id/participants/:participantId', title: '旧参会者链接跳转到现场资料面板', classification: 'device-only', reads: '无', offline: '跳到现场页（0115 可离线）' },
   { file: 'app/party.tsx', path: '/party', title: '旧派对模式跳转', classification: 'device-only', reads: '无', offline: '跳到现场页' },
   { file: 'app/party/checkin.tsx', path: '/party/checkin', title: '旧派对签到跳转', classification: 'device-only', reads: '无', offline: '跳到现场页' },
@@ -96,6 +105,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   // contact-reach R42 ⑤: 可約時間 is read and saved on the server (GET/PUT /api/scheduling/availability); each change saves at once.
   { file: 'app/settings/schedule.tsx', path: '/settings/schedule', title: '日程 · 可约时间（R42）', classification: 'online-only', reasonCategory: 'server-computed', reason: '可约时间存在服务器、改动即存；日历连接状态在线读取', reads: '/api/scheduling/availability、/api/integrations', offline: NEEDS_NETWORK },
   { file: 'app/settings/iorbit.tsx', path: '/settings/iorbit', title: 'iOrbit 使用的信息（R18a）', classification: 'local-first', sprint: '0131', reads: '页面副本 self-profile；目标、记忆、搜索能力在线读取；语义搜索偏好仅本机', offline: '自我介绍副本可读；保存、AI 草稿和删除记忆需要联网' },
+  { file: 'app/settings/plan.tsx', path: '/settings/plan', title: 'プラン · 使用量（D3a）', classification: 'online-only', reasonCategory: 'server-computed', reason: '实时额度和分档由服务器计算；不持久化账号使用量', reads: 'GET /api/account/usage', offline: NEEDS_NETWORK },
   { file: 'app/settings/tasks/index.tsx', path: '/settings/tasks', title: '定时任务列表（AG15）', classification: 'online-only', reasonCategory: 'server-computed', reason: '下次运行、上次结果和需要处理都由服务端的派发器按到期索引算出，手机上没有副本', reads: 'GET /api/agent/automations', offline: '读取失败时显示重试卡，不显示旧的运行状态' },
   { file: 'app/settings/tasks/[id].tsx', path: '/settings/tasks/[id]', title: '一条定时任务：开关、七项、历史（AG15）', classification: 'online-only', reasonCategory: 'server-computed', reason: '运行历史和下次运行只在服务端；开关、改、删除是服务端写入', reads: 'GET /api/agent/automations/[id]/runs；PATCH、DELETE /api/agent/automations/[id]', offline: '读取失败时显示重试卡；开关和删除不排队' },
   { file: 'app/settings/tasks/new.tsx', path: '/settings/tasks/new', title: '用表单新建定时任务（AG15）', classification: 'online-only', reasonCategory: 'server-computed', reason: '规则字段由服务端代码写，选的笔记要在服务端核对本人还能打开', reads: 'POST /api/agent/automations；GET /api/agent/references/search', offline: '保存失败时留在表单并提示，不排队' },
@@ -114,6 +124,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/contacts/list.tsx', path: '/contacts/list', title: '旧联系人列表（R11a 起跳到 /contacts）', classification: 'local-first', sprint: 'R11a', reads: '无（跳转）', offline: '跳到 /contacts' },
   { file: 'app/contacts/[id].tsx', path: '/contacts/:id', title: '人物ページ（R11a → NS 新风格 contact-mobile.html）', classification: 'local-first', sprint: 'R11a', reads: '域 contacts；联网增强：/api/contacts/value-lines、/api/agent/plans/v2/contacts/:id/fit、/api/invite-codes/connections/:id', offline: '「截至」；联网增强整块隐藏；删除进同步待发队列（LF12），各页面立刻隐藏，随同步补发，计入未同步' },
   { file: 'app/contacts/edit/[id].tsx', path: '/contacts/edit/:id', title: '連絡先の編集（R11a）', classification: 'local-first', sprint: 'R11a', reads: '域 contacts', offline: '「截至」；保存需要联网；删除进本机队列' },
+  { file: 'app/contacts/log.tsx', path: '/contacts/log', title: '交流记录（NS 二级整页；AB）', classification: 'local-first', sprint: 'R11a', reads: '域 contacts（对象选择、资料）；页面副本 self-profile；当日活动 /api/contacts/memo-event-options 在线读取', offline: '联系人和已缓存本人资料可读；保存规范 note 需要联网' },
   { file: 'app/contacts/reach/[id].tsx', path: '/contacts/reach/:id', title: '連絡する · 写消息 / 邮件草稿（R42）', classification: 'local-first', sprint: 'R42', reads: '域 contacts（姓名、邮箱）；资格 /api/relationship-communication/eligibility、模板 /api/contacts/:id/reconnect-draft、选时段的可约时间与忙闲在线读取；没发出的内容存本机（账号 + 联系人 + 路径）', offline: '姓名和本机草稿照常；纯文字消息进本机队列；带候选时间的发送与选时段需要联网' },
   { file: 'app/dashboard.tsx', path: '/dashboard', title: '旧看板链接跳转到首页（R10）', classification: 'device-only', reads: '无（LF7：看板页与域 dashboard-graph、页面副本 provenance-audit 已退役，本机旧数据在同步时删除）', offline: '跳到首页' },
   { file: 'app/contacts/dashboard.tsx', path: '/contacts/dashboard', title: '人脈分析（構造 / 機会 / インサイト，?tab=；10人未満は锁定；R11b）', classification: 'local-first', sprint: 'R11b', reads: 'LF3 起（0117 本机计算恢复）：構造・機会・インサイト由本机域 contacts（+ 目標に関係 id 缓存、域 tasks 的要フォロー）按共用规则 shared/compute/network-analysis-model.ts 在手机上算；/api/network/analysis 只为取计划需求（needs）读，保存在本机，新鲜期 10 分钟内不重读；服务器从没回应过时照旧读服务器；iOrbit の見立て读 /api/network/snapshot?lang=（只在 10 人以上读，不存本机）；見直す 写 /api/network/snapshot/recompute', offline: '离线提示条；分析用本机联系人现算（计划缺口用上次保存的计划需求）；見立て显示「読み込めませんでした」；見直す需要联网；从没联网读过时显示可重试的「人数を読み込めませんでした」' },
@@ -210,6 +221,16 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/profile/more.tsx', path: '/profile/more', title: '旧补充资料 → 编辑（R18a）', classification: 'device-only', reads: '无', offline: '跳到 /profile/edit；编辑页需要联网' },
   { file: 'app/profile/onboarding.tsx', path: '/profile/onboarding', title: '新用户引导', classification: 'online-only', reasonCategory: 'paid-ai', reason: '引导里的名片扫描和自我介绍草稿用付费 AI；每一步都保存到服务器（0106 已支持断网继续填写、联网后保存）', reads: '/api/profile、/api/profile/intro-draft', offline: '已填内容保留，显示「现在没有网络」提示，联网后继续（0106 行为）' },
   { file: 'app/profile/suggestions.tsx', path: '/profile/suggestions', title: '资料更新建议', classification: 'online-only', reasonCategory: 'paid-ai', reason: '建议由 AI 按最新活动生成，接受或忽略要实时写入', reads: '/api/profile/update-suggestions', offline: NEEDS_NETWORK },
+  // NS colleague start
+  { file: 'app/showcase/ns/auth.tsx', path: '/showcase/ns/auth', title: 'NS 认证像素门禁页（E1 画板 1–14）', classification: 'device-only', reads: '内置示例，活动示例封面使用画板图源', offline: '照常显示示例，未缓存的封面不可用' },
+  { file: 'app/showcase/ns/host-center.tsx', path: '/showcase/ns/host-center', title: 'NS 主催列表像素门禁页（E3 画板 39–43）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
+  { file: 'app/showcase/ns/host-create.tsx', path: '/showcase/ns/host-create', title: 'NS 主催创建预览像素门禁页（E3 画板 44–46）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
+  { file: 'app/showcase/ns/global-state.tsx', path: '/showcase/ns/global-state', title: 'NS 全局状态像素门禁页（E2 画板 36–38）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/help.tsx', path: '/showcase/ns/help', title: 'NS 帮助像素门禁页（E2 画板 34–35）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/settings.tsx', path: '/showcase/ns/settings', title: 'NS 设定像素门禁页（D3a 画板 49–61）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/public.tsx', path: '/showcase/ns/public', title: 'NS 主办方公开页像素门禁页（E2 画板 28–33）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
+  { file: 'app/showcase/ns/start.tsx', path: '/showcase/ns/start', title: 'NS 起步像素门禁页（E2 画板 24–27）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  // NS colleague end
 ];
 
 export async function listRouteFiles(root: string): Promise<string[]> {

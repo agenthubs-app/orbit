@@ -1,0 +1,209 @@
+{
+  "nd-9-light-page": {
+    "9": "[raster] 字形/图标抗锯齿与取整；3x 原图逐带投影：列 0、行 0 设备像素（≤1），人工核对内容/布局一致。证据 scripts/visual/ns-views/network-detail-raster-3x.json，原图 /tmp/orbit-AA/gate-second/。",
+    "10": "[raster] 字形/图标抗锯齿与取整；3x 原图逐带投影：列 0、行 0 设备像素（≤1），人工核对内容/布局一致。证据 scripts/visual/ns-views/network-detail-raster-3x.json，原图 /tmp/orbit-AA/gate-second/。"
+  },
+  "nd-9-dark-page": {
+    "9": "[raster] 字形/图标抗锯齿与取整；3x 原图逐带投影：列 0、行 0 设备像素（≤1），人工核对内容/布局一致。证据 scripts/visual/ns-views/network-detail-raster-3x.json，原图 /tmp/orbit-AA/gate-second/。",
+    "10": "[raster] 字形/图标抗锯齿与取整；3x 原图逐带投影：列 0、行 0 设备像素（≤1），人工核对内容/布局一致。证据 scripts/visual/ns-views/network-detail-raster-3x.json，原图 /tmp/orbit-AA/gate-second/。"
+  },
+  "nd-19-light-sheet": {
+    "4": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "7": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-19-dark-sheet": {
+    "4": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-18-light-sheet": {
+    "3": "[raster] 对象资料、解除说明和确认按钮；内容、行序、字形边界与控件尺寸核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "4": "[raster] 对象资料、解除说明和确认按钮；内容、行序、字形边界与控件尺寸核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "11": "[raster] 对象资料、解除说明和确认按钮；内容、行序、字形边界与控件尺寸核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。"
+  },
+  "nd-18-dark-sheet": {
+    "3": "[raster] 对象资料、解除说明和确认按钮；内容、行序、字形边界与控件尺寸核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "4": "[raster] 对象资料、解除说明和确认按钮；内容、行序、字形边界与控件尺寸核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "11": "[raster] 对象资料、解除说明和确认按钮；内容、行序、字形边界与控件尺寸核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。"
+  },
+  "nd-20-light-page": {
+    "9": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "10": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "12": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "16": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "18": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "21": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。"
+  },
+  "nd-20-light-toast": {
+    "0": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。"
+  },
+  "nd-20-dark-page": {
+    "9": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "10": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "12": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "16": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "18": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "21": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。"
+  },
+  "nd-20-dark-toast": {
+    "0": "[raster] 主卡、入口块、列表文字或删除 Toast；名单数据与原稿相同，控件几何与色值核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。"
+  },
+  "nd-21-light-sheet": {
+    "4": "[raster] 表示条件三枚 chip 的字形与数字取整；选中态、计数和边界核对一致。3x 原图逐带投影：列 1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。"
+  },
+  "nd-21-dark-sheet": {
+    "4": "[raster] 表示条件三枚 chip 的字形与数字取整；选中态、计数和边界核对一致。3x 原图逐带投影：列 1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。"
+  },
+  "nd-22-light-page": {
+    "9": "[raster] 主卡文字及无结果标题/正文；空态位置、图标、条件 chip 与原稿一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "10": "[raster] 主卡文字及无结果标题/正文；空态位置、图标、条件 chip 与原稿一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "16": "[raster] 主卡文字及无结果标题/正文；空态位置、图标、条件 chip 与原稿一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "17": "[raster] 主卡文字及无结果标题/正文；空态位置、图标、条件 chip 与原稿一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。"
+  },
+  "nd-22-dark-page": {
+    "9": "[raster] 主卡文字及无结果标题/正文；空态位置、图标、条件 chip 与原稿一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "10": "[raster] 主卡文字及无结果标题/正文；空态位置、图标、条件 chip 与原稿一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "16": "[raster] 主卡文字及无结果标题/正文；空态位置、图标、条件 chip 与原稿一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "17": "[raster] 主卡文字及无结果标题/正文；空态位置、图标、条件 chip 与原稿一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。"
+  },
+  "nd-11-y550-light-page": {
+    "10": "[raster] 资料输入值的字形与小数取整；内容和换行一致。3x 原图逐带投影：列 -1、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "15": "[raster] 资料输入值的字形与小数取整；内容和换行一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。"
+  },
+  "nd-11-y550-dark-page": {
+    "10": "[raster] 资料输入值的字形与小数取整；内容和换行一致。3x 原图逐带投影：列 -1、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。",
+    "15": "[raster] 资料输入值的字形与小数取整；内容和换行一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-second/。"
+  },
+  "nd-12-y428-light-page": {
+    "2": "[raster] 资料 chip、补足和预览文字的字形/取整；内容、换行与位置核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-note/。",
+    "15": "[raster] 资料 chip、补足和预览文字的字形/取整；内容、换行与位置核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-note/。",
+    "18": "[raster] 资料 chip、补足和预览文字的字形/取整；内容、换行与位置核对一致。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-note/。",
+    "19": "[raster] 资料 chip、补足和预览文字的字形/取整；内容、换行与位置核对一致。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-note/。"
+  },
+  "nd-12-y428-dark-page": {
+    "2": "[raster] 资料 chip、补足和预览文字的字形/取整；内容、换行与位置核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-note/。",
+    "15": "[raster] 资料 chip、补足和预览文字的字形/取整；内容、换行与位置核对一致。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-note/。",
+    "18": "[raster] 资料 chip、补足和预览文字的字形/取整；内容、换行与位置核对一致。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-note/。",
+    "19": "[raster] 资料 chip、补足和预览文字的字形/取整；内容、换行与位置核对一致。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-note/。"
+  },
+  "nd-12-light-page": {
+    "3": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "18": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-12-dark-page": {
+    "3": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "18": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-13-light-page": {
+    "12": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "13": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "14": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "20": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "21": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-13-dark-page": {
+    "12": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "13": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "14": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "20": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "21": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-14-light-page": {
+    "3": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "8": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "9": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "10": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "11": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "15": "[raster] 已恢复设计稿实际启用的 tnum；数字字宽、日期括号/日文字形与行序已核对一致。3x 原图 450-480pt 逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-tnum-final/。",
+    "16": "[raster] 已恢复设计稿实际启用的 tnum；数字字宽、日期括号/日文字形与行序已核对一致。3x 原图 480-510pt 逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-tnum-final/。",
+    "17": "[raster] 已恢复设计稿实际启用的 tnum；数字字宽、日期括号/日文字形与行序已核对一致。3x 原图 510-540pt 逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-tnum-final/。"
+  },
+  "nd-14-light-bar": {
+    "0": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-14-dark-page": {
+    "3": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "8": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "9": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "10": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "11": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "15": "[raster] 已恢复设计稿实际启用的 tnum；数字字宽、日期括号/日文字形与行序已核对一致。3x 原图 450-480pt 逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-tnum-final/。",
+    "16": "[raster] 已恢复设计稿实际启用的 tnum；数字字宽、日期括号/日文字形与行序已核对一致。3x 原图 480-510pt 逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-tnum-final/。",
+    "17": "[raster] 已恢复设计稿实际启用的 tnum；数字字宽、日期括号/日文字形与行序已核对一致。3x 原图 510-540pt 逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-tnum-final/。"
+  },
+  "nd-14-dark-bar": {
+    "0": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-15-light-page": {
+    "1": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "3": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "19": "[raster] 已恢复设计稿实际启用的 tnum；数字字宽、日期括号/日文字形与行序已核对一致。3x 原图 570-600pt 逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-tnum-final/。",
+    "20": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "21": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-15-light-bar": {
+    "0": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "1": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-15-dark-page": {
+    "1": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "3": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "19": "[raster] 已恢复设计稿实际启用的 tnum；数字字宽、日期括号/日文字形与行序已核对一致。3x 原图 570-600pt 逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-tnum-final/。",
+    "20": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "21": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-15-dark-bar": {
+    "0": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "1": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-16-light-page": {
+    "6": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "13": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "14": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "15": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "17": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "18": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-16-dark-page": {
+    "6": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "13": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "14": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "15": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "17": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "18": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 -1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-11-y700-light-page": {
+    "5": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "10": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "17": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-11-y700-dark-page": {
+    "5": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "10": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "17": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-15-y160-light-page": {
+    "12": "[raster] 已恢复设计稿实际启用的 tnum；数字字宽、日期括号/日文字形与行序已核对一致。3x 原图 360-390pt 逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-tnum-final/。",
+    "13": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "15": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "16": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "18": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-15-y160-dark-page": {
+    "12": "[raster] 已恢复设计稿实际启用的 tnum；数字字宽、日期括号/日文字形与行序已核对一致。3x 原图 360-390pt 逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-tnum-final/。",
+    "13": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "15": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "16": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 1 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。",
+    "18": "[raster] 字体/图标栅格与小数取整；内容、换行、控件色值和几何已核对。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-third/。"
+  },
+  "nd-20-list-light-list": {
+    "0": "[raster] 完整四行名单的字形/取整；名单数据、行高、头像与边界一致，固定 Toast/Tab 在独立区域验证。3x 原图逐带投影：列 -1、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-list-final/。",
+    "1": "[raster] 完整四行名单的字形/取整；名单数据、行高、头像与边界一致，固定 Toast/Tab 在独立区域验证。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-list-final/。",
+    "2": "[raster] 完整四行名单的字形/取整；名单数据、行高、头像与边界一致，固定 Toast/Tab 在独立区域验证。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-list-final/。",
+    "5": "[raster] 完整四行名单的字形/取整；名单数据、行高、头像与边界一致，固定 Toast/Tab 在独立区域验证。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-list-final/。"
+  },
+  "nd-20-list-dark-list": {
+    "0": "[raster] 完整四行名单的字形/取整；名单数据、行高、头像与边界一致，固定 Toast/Tab 在独立区域验证。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-list-final/。",
+    "1": "[raster] 完整四行名单的字形/取整；名单数据、行高、头像与边界一致，固定 Toast/Tab 在独立区域验证。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-list-final/。",
+    "2": "[raster] 完整四行名单的字形/取整；名单数据、行高、头像与边界一致，固定 Toast/Tab 在独立区域验证。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-list-final/。",
+    "5": "[raster] 完整四行名单的字形/取整；名单数据、行高、头像与边界一致，固定 Toast/Tab 在独立区域验证。3x 原图逐带投影：列 0、行 0 设备像素（均≤1）；证据 network-detail-raster-3x.json，原图 /tmp/orbit-AB/gate-list-final/。"
+  }
+}

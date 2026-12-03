@@ -49,11 +49,6 @@
   "en": "manufacturing sales channels",
   "src": "desktop"
  },
- "こんな検索もできます": {
-  "zh": "也可以这样搜",
-  "en": "You can also search for",
-  "src": "desktop"
- },
  "投資家": {
   "zh": "投资人",
   "en": "Investors",
@@ -63,26 +58,6 @@
   "zh": "在找制造业销售渠道的人",
   "en": "Seeking mfg sales channels",
   "src": "claude-390"
- },
- "先月会った人": {
-  "zh": "上个月见过的人",
-  "en": "People I met last month",
-  "src": "desktop"
- },
- "勝どきのイベント": {
-  "zh": "勝どき的活动",
-  "en": "Events in Kachidoki",
-  "src": "desktop"
- },
- "人 · 2": {
-  "zh": "人 · 2",
-  "en": "People · 2",
-  "src": "desktop"
- },
- "関連度順": {
-  "zh": "按相关度",
-  "en": "By relevance",
-  "src": "desktop"
  },
  "美咲": {
   "zh": "美咲",
@@ -114,19 +89,9 @@
   "en": "People you know",
   "src": "desktop"
  },
- "イベント · 1": {
-  "zh": "活动 · 1",
-  "en": "Events · 1",
-  "src": "desktop"
- },
  "第4回 中日创业交流会": {
   "zh": "第4回 中日创业交流会",
   "en": "第4回 中日创业交流会",
-  "src": "desktop"
- },
- "会話 · 1": {
-  "zh": "对话 · 1",
-  "en": "Chats · 1",
   "src": "desktop"
  },
  "さんへの返信を考える": {
@@ -139,24 +104,9 @@
   "en": "iOrbit · Wed",
   "src": "desktop"
  },
- "コマンド": {
-  "zh": "命令",
-  "en": "Commands",
-  "src": "desktop"
- },
  "iOrbit に聞く：「高橋」": {
   "zh": "问 iOrbit：「高橋」",
   "en": "Ask iOrbit: “高橋”",
-  "src": "desktop"
- },
- "23人": {
-  "zh": "23 人",
-  "en": "23 people",
-  "src": "desktop"
- },
- "人 · 23": {
-  "zh": "人 · 23",
-  "en": "People · 23",
   "src": "desktop"
  },
  "高橋 美咲": {
@@ -219,55 +169,10 @@
   "en": "semiconductor trading",
   "src": "desktop"
  },
- "「半導体 商社」に一致する人はいません": {
-  "zh": "没有与「半导体 贸易公司」匹配的人",
-  "en": "No one matches “semiconductor trading”",
-  "src": "desktop"
- },
- "286人の名前・会社・役職・メモを探しました": {
-  "zh": "已搜索 286 人的姓名、公司、职位和笔记",
-  "en": "Searched names, companies, titles and notes of 286 people",
-  "src": "desktop"
- },
- "近い条件なら": {
-  "zh": "试试相近的条件",
-  "en": "Try a close match",
-  "src": "desktop"
- },
  "製造業": {
   "zh": "制造业",
   "en": "Manufacturing",
   "src": "desktop"
- },
- "12人 · 業界で絞り込む": {
-  "zh": "12 人 · 按行业筛选",
-  "en": "12 people · filter by industry",
-  "src": "desktop"
- },
- "ほかの方法": {
-  "zh": "其他办法",
-  "en": "Other ways",
-  "src": "desktop"
- },
- "紹介ルートを iOrbit に聞く": {
-  "zh": "问 iOrbit 找引荐路径",
-  "en": "Ask iOrbit for an intro path",
-  "src": "desktop"
- },
- "「半導体 商社」につながりそうな人をたどる": {
-  "zh": "顺着人脉找可能连到「半导体 贸易公司」的人",
-  "en": "Find links to “semiconductor trading”",
-  "src": "claude-390"
- },
- "イベントで探す": {
-  "zh": "在活动中找",
-  "en": "Find at events",
-  "src": "desktop"
- },
- "半導体・商社の人が来るイベント": {
-  "zh": "半导体、贸易公司的人会来的活动",
-  "en": "Events with chip & trading people",
-  "src": "claude-390"
  },
  "伊藤": {
   "zh": "伊藤",
@@ -279,29 +184,9 @@
   "en": "Ask iOrbit: “伊藤”",
   "src": "desktop"
  },
- "検索中…": {
-  "zh": "正在搜索…",
-  "en": "Searching…",
-  "src": "desktop"
- },
- "検索できませんでした。もう一度お試しください": {
-  "zh": "搜索失败，请重试",
-  "en": "Search failed. Try again.",
-  "src": "desktop"
- },
  "再試行": {
   "zh": "重试",
   "en": "Retry",
-  "src": "desktop"
- },
- "12人": {
-  "zh": "12 人",
-  "en": "12 people",
-  "src": "desktop"
- },
- "人 · 12": {
-  "zh": "人 · 12",
-  "en": "People · 12",
   "src": "desktop"
  },
  "伊藤 直子": {
@@ -759,10 +644,10 @@
   "en": "12/3 meeting",
   "src": "desktop"
  },
- "関係の深さ・タイミング・目標を照らし合わせています": {
-  "zh": "正在对照关系深浅、时机和目标",
-  "en": "Weighing relationship depth, timing and your goal",
-  "src": "desktop"
+ "ウェブページを読んでいます…": {
+  "zh": "正在读网页…",
+  "en": "Reading the web page…",
+  "src": "product"
  },
  "停止": {
   "zh": "停止",
@@ -1727,11 +1612,6 @@
  "高橋さんに DD 資料を送る": {
   "zh": "给高橋发 DD 资料",
   "en": "Send DD materials to 高橋",
-  "src": "desktop"
- },
- "Step 3 · 10/20 まで": {
-  "zh": "Step 3 · 10/20 前",
-  "en": "Step 3 · by 10/20",
   "src": "desktop"
  },
  "これからのイベント": {
@@ -4199,16 +4079,6 @@
   "en": "6/21 (Sat) 18:30 · Kachidoki · from attendees",
   "src": "claude"
  },
- "このページを文脈に含めて開きます": {
-  "zh": "带上这个页面作为上下文打开",
-  "en": "Opens with this page as context",
-  "src": "claude"
- },
- "「投資家」に関係する": {
-  "zh": "和「投资人」有关",
-  "en": "Related to “investors”",
-  "src": "claude"
- },
  "北辰キャピタル": {
   "zh": "北辰キャピタル",
   "en": "Hokushin Capital",
@@ -4232,11 +4102,6 @@
  "12/11（木）19:00 · 渋谷 · 参加者から": {
   "zh": "12/11（周四）19:00 · 渋谷 · 来自参加者",
   "en": "12/11 (Thu) 19:00 · Shibuya · from attendees",
-  "src": "claude"
- },
- "「製造業の販路を探している人」に関係する": {
-  "zh": "和「在找制造业销售渠道的人」有关",
-  "en": "Related to “people seeking manufacturing sales channels”",
   "src": "claude"
  },
  "「製造業の販路を探している人」 · 検索から": {
@@ -4693,5 +4558,157 @@
   "zh": "没能保存，请重试。",
   "en": "Couldn't save. Please try again.",
   "src": "product-1201"
+ },
+ "撮るだけ": {
+  "zh": "拍一下就好",
+  "en": "Just snap",
+  "src": "design-1202"
+ },
+ "ひとことで": {
+  "zh": "一句话",
+  "en": "In a sentence",
+  "src": "design-1202"
+ },
+ "読んでもらう": {
+  "zh": "交给它读",
+  "en": "We read it",
+  "src": "design-1202"
+ },
+ "松井さんに伊藤さんを紹介する": {
+  "zh": "把伊藤介绍给松井",
+  "en": "Introduce 伊藤 to 松井",
+  "src": "design-1202"
+ },
+ "iOrbit の提案 · 共通の関心：製造業の販路": {
+  "zh": "iOrbit 的建议 · 共同关注：制造业销售渠道",
+  "en": "iOrbit suggestion · Shared: mfg sales channels",
+  "src": "design-1202"
+ },
+ "タスクにする": {
+  "zh": "设为任务",
+  "en": "Make a task",
+  "src": "design-1202"
+ },
+ "高橋さんを「VC・投資家」に入れる": {
+  "zh": "把高橋归入「VC・投资人」",
+  "en": "Put 高橋 under \"VC / investors\"",
+  "src": "design-1202"
+ },
+ "プランの確認 · Step 3 の候補": {
+  "zh": "计划确认 · Step 3 的候选",
+  "en": "Plan check · Step 3 candidate",
+  "src": "design-1202"
+ },
+ "確定する": {
+  "zh": "确认",
+  "en": "Confirm",
+  "src": "design-1202"
+ },
+ "ピッチ資料の見直し": {
+  "zh": "修改路演资料",
+  "en": "Revise pitch deck",
+  "src": "design-1202"
+ },
+ "オフィス": {
+  "zh": "办公室",
+  "en": "Office",
+  "src": "design-1202"
+ },
+ "スタートアップ勉強会": {
+  "zh": "创业学习会",
+  "en": "Startup study group",
+  "src": "design-1202"
+ },
+ "渋谷": {
+  "zh": "涩谷",
+  "en": "Shibuya",
+  "src": "design-1202"
+ },
+ "11/30（日）": {
+  "zh": "11/30（周日）",
+  "en": "11/30 (Sun)",
+  "src": "design-1202"
+ },
+ "高橋さんとの面談": {
+  "zh": "与高橋的面谈",
+  "en": "Meeting with 高橋",
+  "src": "design-1202"
+ },
+ "ARR 1億円がリードの目安。製造業 DX の案件はほかに 2 件": {
+  "zh": "ARR 1 亿日元是领投门槛。制造业 DX 项目另有 2 个",
+  "en": "¥100M ARR is the bar for a lead. 2 other manufacturing DX deals",
+  "src": "design-1202"
+ },
+ "王 浩然さんとの面談": {
+  "zh": "与王 浩然的面谈",
+  "en": "Meeting with 王 浩然",
+  "src": "design-1202"
+ },
+ "CVC は事業部の推薦が先。年明けに担当を紹介": {
+  "zh": "CVC 要先有事业部推荐。年后介绍负责人",
+  "en": "CVC needs a business-unit referral first. Will intro the contact after New Year",
+  "src": "design-1202"
+ },
+ "ピッチの構成": {
+  "zh": "路演结构",
+  "en": "Pitch structure",
+  "src": "design-1202"
+ },
+ "課題 → 解決 → 市場 → トラクションの順に組み替える": {
+  "zh": "改成 问题 → 方案 → 市场 → 增长数据 的顺序",
+  "en": "Reorder to problem → solution → market → traction",
+  "src": "design-1202"
+ },
+ "王 浩然さんに年明けの面談を打診する": {
+  "zh": "约王 浩然年后面谈",
+  "en": "Ask 王 浩然 for a meeting after New Year",
+  "src": "design-1202"
+ },
+ "11/24 の面談で「年明けに担当を紹介」と言われている": {
+  "zh": "11/24 面谈时对方说「年后介绍负责人」",
+  "en": "At the 11/24 meeting: “will intro the contact after New Year”",
+  "src": "design-1202"
+ },
+ "あとで": {
+  "zh": "稍后",
+  "en": "Later",
+  "src": "design-1202"
+ },
+ "下書きを開く": {
+  "zh": "打开草稿",
+  "en": "Open draft",
+  "src": "design-1202"
+ },
+ "ありません": {
+  "zh": "没有",
+  "en": "None",
+  "src": "design-1202"
+ },
+ "プロフィールの「求めていること」を書く": {
+  "zh": "填写个人资料中的「在找什么」",
+  "en": "Add “Looking for” to your profile",
+  "src": "design-1202"
+ },
+ "イベントの席決めとおすすめに使われます": {
+  "zh": "用于活动排座和推荐",
+  "en": "Used for event seating and recommendations",
+  "src": "design-1202"
+ },
+ "書く": {
+  "zh": "去填写",
+  "en": "Write",
+  "src": "design-1202"
+ },
+ "検索できませんでした": {
+  "zh": "搜索失败",
+  "en": "Search failed"
+ },
+ "iOrbit に聞く：「半導体 商社」": {
+  "zh": "问 iOrbit：「半导体 贸易公司」",
+  "en": "Ask iOrbit: “semiconductor trading”"
+ },
+ "「半導体 商社」に一致する結果はありません": {
+  "zh": "没有与「半导体 贸易公司」匹配的结果",
+  "en": "No results for “semiconductor trading”"
  }
 }

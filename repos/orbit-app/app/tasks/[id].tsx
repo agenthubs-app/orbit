@@ -1,4 +1,4 @@
 import { withOrbitPrivateRoute } from "../../src/components/OrbitRouteAccessBoundary";
-import { TaskDetailScreen } from "../../src/screens/tasks/TaskDetailScreen";
+import { NsTaskDetailScreen } from "../../src/ns/pages/task-detail/NsTaskDetailScreen";
 
-export default withOrbitPrivateRoute(TaskDetailScreen);
+export default withOrbitPrivateRoute(NsTaskDetailScreen);

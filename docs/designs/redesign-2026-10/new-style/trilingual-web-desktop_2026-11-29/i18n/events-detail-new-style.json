@@ -2944,5 +2944,329 @@
  "目標に合う人が来るか": {
   "zh": "符合目标的人会不会来",
   "en": "Will people who fit your goal attend?"
+ },
+ "12/6（土）· 終了": {
+  "zh": "12/6（周六）· 已结束",
+  "en": "Sat 12/6 · Ended"
+ },
+ "12/6（土）18:30–21:30 · 勝どきビュータワー 2F ラウンジ · 参加 48人": {
+  "zh": "12/6（周六）18:30–21:30 · 胜哄观景塔 2F 休息室 · 参加 48 人",
+  "en": "Sat 12/6 18:30–21:30 · Kachidoki View Tower 2F Lounge · 48 attended"
+ },
+ "人脈にいる": {
+  "zh": "在人脉中",
+  "en": "In network"
+ },
+ "Round 1 · テーブル C": {
+  "zh": "Round 1 · C 桌",
+  "en": "Round 1 · Table C"
+ },
+ "Round 2 · テーブル G": {
+  "zh": "Round 2 · G 桌",
+  "en": "Round 2 · Table G"
+ },
+ "グループ": {
+  "zh": "分组",
+  "en": "Groups"
+ },
+ "19:45–20:25 · 席 1 · テーマ「資金調達」": {
+  "zh": "19:45–20:25 · 1 号座 · 话题「融资」",
+  "en": "19:45–20:25 · Seat 1 · Topic: Fundraising"
+ },
+ "同席 4人": {
+  "zh": "同桌 4 人",
+  "en": "4 at table"
+ },
+ "資金調達を考えている起業家と、シード〜シリーズA の投資家を同じ席にしました": {
+  "zh": "把考虑融资的创业者和种子轮〜A 轮的投资人安排在同一桌",
+  "en": "Founders raising money seated with seed–Series A investors"
+ },
+ "シリーズA 調達済み。エンジニア採用の進め方を聞きたい": {
+  "zh": "已完成 A 轮。想聊聊工程师招聘怎么做",
+  "en": "Raised Series A. Wants to talk engineering hiring"
+ },
+ "連絡する": {
+  "zh": "联系",
+  "en": "Contact"
+ },
+ "事業承継・M&A の相談に乗れます": {
+  "zh": "可以聊事业传承・并购",
+  "en": "Can advise on succession and M&A"
+ },
+ "20:25–21:00 · 席 3 · テーマ「日本進出」": {
+  "zh": "20:25–21:00 · 3 号座 · 话题「进入日本」",
+  "en": "20:25–21:00 · Seat 3 · Topic: Entering Japan"
+ },
+ "同席 3人": {
+  "zh": "同桌 3 人",
+  "en": "3 at table"
+ },
+ "SaaS・製造業 DX に投資しています": {
+  "zh": "投资 SaaS・制造业 DX",
+  "en": "Invests in SaaS and manufacturing DX"
+ },
+ "不動産ファンド · VP · Round 1 から同じ席": {
+  "zh": "房地产基金 · VP · Round 1 起同桌",
+  "en": "Real estate fund · VP · Same table since Round 1"
+ },
+ "ほかのテーブル": {
+  "zh": "其他桌",
+  "en": "Other tables"
+ },
+ "テーブル A": {
+  "zh": "A 桌",
+  "en": "Table A"
+ },
+ "テーマ「越境 EC」": {
+  "zh": "话题「跨境电商」",
+  "en": "Topic: Cross-border EC"
+ },
+ "7人": {
+  "zh": "7 人",
+  "en": "7"
+ },
+ "会いたい人 · 周 婷・山本 彩 ほか": {
+  "zh": "想见的人 · 周 婷・山本 彩 等",
+  "en": "to meet · 周 婷, 山本 彩 and more"
+ },
+ "テーブル B": {
+  "zh": "B 桌",
+  "en": "Table B"
+ },
+ "テーマ「IPO 準備」": {
+  "zh": "话题「IPO 准备」",
+  "en": "Topic: IPO prep"
+ },
+ "6人": {
+  "zh": "6 人",
+  "en": "6"
+ },
+ "知り合い · 岡田 遥 ほか": {
+  "zh": "认识的人 · 岡田 遥 等",
+  "en": "you know · 岡田 遥 and more"
+ },
+ "テーブル D": {
+  "zh": "D 桌",
+  "en": "Table D"
+ },
+ "清水 玲奈・藤井 翔・黄 敏 ほか": {
+  "zh": "清水 玲奈・藤井 翔・黄 敏 等",
+  "en": "清水 玲奈, 藤井 翔, 黄 敏 and more"
+ },
+ "テーブル E": {
+  "zh": "E 桌",
+  "en": "Table E"
+ },
+ "テーマ「ハードウェア」": {
+  "zh": "话题「硬件」",
+  "en": "Topic: Hardware"
+ },
+ "会いたい人 · 李 娜 ほか": {
+  "zh": "想见的人 · 李 娜 等",
+  "en": "to meet · 李 娜 and more"
+ },
+ "テーブル F": {
+  "zh": "F 桌",
+  "en": "Table F"
+ },
+ "テーマ「採用」": {
+  "zh": "话题「招聘」",
+  "en": "Topic: Hiring"
+ },
+ "松本 葵・鄭 浩・石川 陸 ほか": {
+  "zh": "松本 葵・鄭 浩・石川 陸 等",
+  "en": "松本 葵, 鄭 浩, 石川 陸 and more"
+ },
+ "テーブル H": {
+  "zh": "H 桌",
+  "en": "Table H"
+ },
+ "テーマ「事業承継」": {
+  "zh": "话题「事业传承」",
+  "en": "Topic: Succession"
+ },
+ "近藤 恵・孫 偉・橋本 涼 ほか": {
+  "zh": "近藤 恵・孫 偉・橋本 涼 等",
+  "en": "近藤 恵, 孫 偉, 橋本 涼 and more"
+ },
+ "Round 1 で同席": {
+  "zh": "Round 1 同桌",
+  "en": "Same table, Round 1"
+ },
+ "席なし": {
+  "zh": "没有座位",
+  "en": "No seat"
+ },
+ "会う準備で選んだ人": {
+  "zh": "见面准备里选的人",
+  "en": "People from your prep"
+ },
+ "来ていた知り合い": {
+  "zh": "到场的熟人",
+  "en": "People you know who came"
+ },
+ "同席しなかった人": {
+  "zh": "没同桌的人",
+  "en": "Not at your table"
+ },
+ "ブルーム証券 · テーブル B": {
+  "zh": "Bloom 证券 · B 桌",
+  "en": "Bloom Securities · Table B"
+ },
+ "当日 · 申込内容から · 6人": {
+  "zh": "当天 · 根据报名内容 · 6 人",
+  "en": "On the day · from sign-ups · 6"
+ },
+ "Round 2 · テーブル G で同席": {
+  "zh": "Round 2 · G 桌同桌",
+  "en": "Same table · Round 2, Table G"
+ },
+ "SaaS・製造業 DX に投資。あなたの目標「VC・投資家」に当てはまります": {
+  "zh": "投资 SaaS・制造业 DX。符合你的目标「VC・投资人」",
+  "en": "Invests in SaaS and manufacturing DX. Fits your goal “VCs & investors”"
+ },
+ "クロスボーダー案件に投資。シード〜シリーズA を見ています": {
+  "zh": "投资跨境项目。看种子轮〜A 轮",
+  "en": "Invests cross-border, seed to Series A"
+ },
+ "Round 1・2 で同席": {
+  "zh": "Round 1・2 同桌",
+  "en": "Same table, Rounds 1–2"
+ },
+ "中国市場との協業先を探しています": {
+  "zh": "在找中国市场的合作方",
+  "en": "Looking for partners in the China market"
+ },
+ "10/14 にメール。IPO 準備の相談に乗れます": {
+  "zh": "10/14 发过邮件。可以聊 IPO 准备",
+  "en": "Emailed 10/14. Can advise on IPO prep"
+ },
+ "名前・会社・テーブルで検索": {
+  "zh": "搜索姓名・公司・桌号",
+  "en": "Search name, company, table"
+ },
+ "人脈にいない": {
+  "zh": "不在人脉中",
+  "en": "Not in network"
+ },
+ "テーブル D · G": {
+  "zh": "D · G 桌",
+  "en": "Tables D · G"
+ },
+ "テーブル F · G": {
+  "zh": "F · G 桌",
+  "en": "Tables F · G"
+ },
+ "テーブル C · E": {
+  "zh": "C · E 桌",
+  "en": "Tables C · E"
+ },
+ "テーブル E · H": {
+  "zh": "E · H 桌",
+  "en": "Tables E · H"
+ },
+ "クロスリンク · COO": {
+  "zh": "CrossLink · COO",
+  "en": "CrossLink · COO"
+ },
+ "中国向け SaaS の販売": {
+  "zh": "面向中国的 SaaS 销售",
+  "en": "Selling SaaS into China"
+ },
+ "テーブル A · B": {
+  "zh": "A · B 桌",
+  "en": "Tables A · B"
+ },
+ "杭州デザイン · 代表": {
+  "zh": "杭州设计 · 代表",
+  "en": "Hangzhou Design · CEO"
+ },
+ "ブランドの日本展開": {
+  "zh": "品牌进入日本",
+  "en": "Bringing a brand to Japan"
+ },
+ "テーブル C · G": {
+  "zh": "C · G 桌",
+  "en": "Tables C · G"
+ },
+ "テーブル C · A": {
+  "zh": "C · A 桌",
+  "en": "Tables C · A"
+ },
+ "Round 1・2 同じ": {
+  "zh": "Round 1・2 相同",
+  "en": "Same in Rounds 1–2"
+ },
+ "テーブル C · F": {
+  "zh": "C · F 桌",
+  "en": "Tables C · F"
+ },
+ "あなたの席の記録はありません": {
+  "zh": "没有你的座位记录",
+  "en": "No seat record for you"
+ },
+ "受付がなかったか、席が公開されなかった回です": {
+  "zh": "当天没签到，或座位没有公开",
+  "en": "You didn't check in, or seats weren't published"
+ },
+ "テーブル C": {
+  "zh": "C 桌",
+  "en": "Table C"
+ },
+ "2人": {
+  "zh": "2 人",
+  "en": "2"
+ },
+ "華信キャピタル · テーブル C": {
+  "zh": "华信资本 · C 桌",
+  "en": "Huaxin Capital · Table C"
+ },
+ "この会での接点": {
+  "zh": "这场活动的交集",
+  "en": "At this event"
+ },
+ "20:25–21:00 · テーマ「日本進出」": {
+  "zh": "20:25–21:00 · 话题「进入日本」",
+  "en": "20:25–21:00 · Topic: Entering Japan"
+ },
+ "おすすめの理由": {
+  "zh": "推荐理由",
+  "en": "Why recommended"
+ },
+ "申込内容": {
+  "zh": "报名内容",
+  "en": "Sign-up answers"
+ },
+ "連絡先": {
+  "zh": "联系方式",
+  "en": "Contact info"
+ },
+ "人物ページを開く": {
+  "zh": "打开人物页",
+  "en": "Open profile"
+ },
+ "Round 1 · テーブル C で同席": {
+  "zh": "Round 1 · C 桌同桌",
+  "en": "Same table · Round 1, Table C"
+ },
+ "19:45–20:25 · テーマ「資金調達」": {
+  "zh": "19:45–20:25 · 话题「融资」",
+  "en": "19:45–20:25 · Topic: Fundraising"
+ },
+ "エンジニア採用の進め方を聞きたい": {
+  "zh": "想听听怎么招工程师",
+  "en": "How to hire engineers"
+ },
+ "採用に強い起業家・人材会社": {
+  "zh": "擅长招聘的创业者、人才公司",
+  "en": "Founders and staffing firms strong in hiring"
+ },
+ "シリーズA 調達の経験": {
+  "zh": "A 轮融资经验",
+  "en": "Series A fundraising experience"
+ },
+ "採用 · 資金調達": {
+  "zh": "招聘 · 融资",
+  "en": "Hiring · Fundraising"
  }
 }

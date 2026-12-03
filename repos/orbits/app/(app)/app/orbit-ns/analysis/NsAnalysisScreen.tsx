@@ -28,6 +28,8 @@ import { AX } from "./analysis-copy";
 import { TIER_TEXT, readAnalysisPeople, analysisPerson, useNsAnalysisLive, type NsAnalysisServerData } from "./analysis-live";
 import type { NsAnalysisBar, NsAnalysisOppCard, NsAnalysisPaging, NsAnalysisPerson, NsAnalysisTab, NsAnalysisTrend, NsAnalysisVM, NsTierKey } from "./analysis-vm";
 import { Av } from "../ns-avatar";
+import { NsBone } from "../ns-loading";
+import { NsCountSkeleton } from "../ns-count-skeleton";
 
 const TABS: readonly [NsAnalysisTab, NsText][] = [["structure", AX.tabStructure], ["opportunities", AX.tabOpportunities], ["insight", AX.tabInsight]];
 const TIER_COLOR: Record<NsTierKey, string> = { core: "var(--acc)", active: "color-mix(in oklab,var(--acc) 62%,var(--card))", new: "var(--acc-2)", dormant: "var(--ink-4)" };
@@ -98,6 +100,27 @@ export function NsAnalysisScreen(props: NsAnalysisScreenProps) {
   return <NsNetworkActions><AnalysisInner {...props} /></NsNetworkActions>;
 }
 
+/** One typical conditional card while its existence and count are unknown. */
+function DormantLoading({ mobile = false }: { mobile?: boolean }) {
+  const t = useNsText();
+  return <div className={`card${mobile ? " mw-list" : ""}`} aria-busy="true">
+    <div className="ch"><b>{t(AX.dormantTitle)}</b><span className={mobile ? "cnt3" : undefined}><NsCountSkeleton loading sample={mobile ? "00" : t(N_PEOPLE, { n: "00" })} /></span><span className="sp" /></div>
+    {mobile ? <div className="mw-sk"><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>
+      : <div className="nw2-sl"><NsBone w={28} h={28} r="50%" /><div><b><NsBone w="8em" h={14} /></b><span><NsBone w="12em" h={12} /></span></div><NsBone w={60} h={24} /></div>}
+  </div>;
+}
+
+export function NsAnalysisLoading({ tab = "structure" }: { tab?: NsAnalysisTab }) {
+  const t = useNsText();
+  const card = (mobile: boolean) => tab === "opportunities" ? <DormantLoading mobile={mobile} /> : <div className="card" aria-busy="true"><div className="ch"><b>{t(tab === "structure" ? AX.needsTitle : AX.perPerson)}</b><span className="sp" /><span className="num"><NsCountSkeleton loading sample={tab === "structure" ? t(AX.needsCount, { a: "00", b: "00" }) : t(AX.planPeople, { n: "00" })} /></span></div>
+    {mobile ? <div className="mw-sk"><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div> : <div className="nw2-need"><NsBone w="100%" h={16} /></div>}
+  </div>;
+  const tabs = (mobile: boolean) => <div className={mobile ? "mw-tabs" : "nw2-tabs"}><span className="seg3">{TABS.map(([key, label]) => <span key={key} className={tab === key ? "on" : ""} aria-disabled="true">{t(label)}</span>)}</span></div>;
+  return <NsShell active="users" rootClass="ns-x-network ns-x-mwn2" mobileTop={false}
+    main={<><Link className="back" href="/app/contacts"><I n="left" />{t(AX.backNetwork)}</Link><div className="nw2-h"><h2>{t(AX.title)}</h2></div>{tabs(false)}<div className="nw2-grid"><div className="col">{tab === "insight" ? card(false) : null}</div><div className="col">{tab === "insight" ? null : card(false)}</div></div></>}
+    mobile={<><div className="mw-nav"><Link className="bk" href="/app/contacts"><I n="left" />{t(AX.backNetwork)}</Link></div><div className="mw-top"><h2>{t(AX.title)}</h2></div>{tabs(true)}{card(true)}</>} />;
+}
+
 function AnalysisInner({ view, snapshot, evidenceNames, nowIso, initialTab, fixture }: NsAnalysisScreenProps) {
   const t = useNsText();
   const at = useAnalysisT();
@@ -153,7 +176,7 @@ function AnalysisInner({ view, snapshot, evidenceNames, nowIso, initialTab, fixt
   const head = (sub: NsMsg | null) => <>{backD}<div className="nw2-h"><h2>{t(AX.title)}</h2>{sub ? <span>{t(sub)}</span> : null}</div></>;
   const headM = (sub: NsMsg | null) => <>{backM}<div className="mw-top"><h2>{t(AX.title)}</h2></div>{sub ? <div className="mw-sub">{t(sub)}</div> : null}</>;
 
-  if (!vm) return <NsShell active="users" rootClass="ns-x-network ns-x-mwn2" mobileTop={false} main={<>{backD}</>} mobile={<>{backM}</>} />;
+  if (!vm) return <NsAnalysisLoading tab={tab} />;
 
   if (vm.state === "error") {
     const retry = () => router.refresh();
@@ -351,10 +374,10 @@ function AnalysisInner({ view, snapshot, evidenceNames, nowIso, initialTab, fixt
       {o.todos.map((x, k) => <div key={k} className="mw-row t wrap"><span className="ck" /><div className="m"><b>{t(x.text)}</b>{x.sub ? <div className="s"><span>{t(x.sub)}</span></div> : null}</div><span className="btn3 xs" {...go(() => addTask(x.text))}><I n="plus" />{t(AX.addTask)}</span></div>)}</div> : null;
     const dm = o.dormant;
     const draft = (p: NsAnalysisPerson) => () => { if (!fixture && p.id) actions.reach(p.id, p.name); };
-    const dormantD = dm ? <div className="card"><div className="ch"><b>{t(AX.dormantTitle)}</b><span>{t(N_PEOPLE, { n: dm.total })}</span><span className="sp" /></div>
+    const dormantD = !fixture && live.dormant.pending ? <DormantLoading /> : dm ? <div className="card"><div className="ch"><b>{t(AX.dormantTitle)}</b><span><NsCountSkeleton loading={false} sample={t(N_PEOPLE, { n: "00" })}>{t(N_PEOPLE, { n: dm.total })}</NsCountSkeleton></span><span className="sp" /></div>
       {dm.people.map((p, k) => <div key={p.id ?? k} className="nw2-sl"><Av cls="avM xs" t={p.initial} seed={p.id} /><div {...(p.id ? go(() => openPerson(p.id)) : {})}><b>{p.name}</b><span className={p.strong ? "bad" : ""}>{p.line ? t(p.line) : ""}</span></div><span className="btn3 xs" {...go(draft(p))}>{t(AX.draftShort)}</span></div>)}
       <PagerS p={dm.paging} onPage={live.dormant.goPage} t={t} />{why(AX.dormantWhy)}</div> : null;
-    const dormantM = dm ? <div className="card mw-list"><div className="ch"><b>{t(AX.dormantTitle)}</b><span className="cnt3">{dm.total}</span><span className="sp" /></div>
+    const dormantM = !fixture && live.dormant.pending ? <DormantLoading mobile /> : dm ? <div className="card mw-list"><div className="ch"><b>{t(AX.dormantTitle)}</b><span className="cnt3"><NsCountSkeleton loading={false} sample="00">{dm.total}</NsCountSkeleton></span><span className="sp" /></div>
       {dm.mobilePeople.map((p, k) => <div key={p.id ?? k} className="mw-row"><Av cls="avM m" t={p.initial} seed={p.id} /><div className="m" {...(p.id ? go(() => openPerson(p.id)) : {})}><b>{p.name}</b><div className="s"><span style={p.strong ? { color: "var(--ink)", fontWeight: 600 } : undefined}>{p.line ? t(p.line) : ""}</span></div></div><span className="btn3 xs" {...go(draft(p))}>{t(AX.draftShort)}</span></div>)}
       <div className="mw-stack"><div className="mw-more"><span><b className="num">{dm.mobilePeople.length}</b>{t(OF_PEOPLE, { n: dm.total })}</span>{live.dormant.hasMore || fixture ? <a {...go(live.dormant.more)}>{t(AX.seeAll)}<I n="right" /></a> : null}</div>{whyM(AX.dormantWhy)}</div></div> : null;
     const emptyD = !o.cards.length ? <div className="card"><p className="nw2-p">{t(AX.oppEmpty)}</p></div> : null;

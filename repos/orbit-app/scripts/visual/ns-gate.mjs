@@ -9,10 +9,12 @@
 //   ——状态栏 47 vs 44、标签栏离底 安全区+8——在清单的区域坐标里对位，不算差异。
 // 需要：designs 预览（:3320）、Metro 带 EXPO_PUBLIC_ORBIT_REDESIGN_MOCK=open-path、App 已装在 --udid 上。
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
+import { bootNsSimulator, openNsPath } from "./ns-open-path.mjs";
+import { loadNsDesign } from "./ns-design-ready.mjs";
 
 const here = dirname(new URL(import.meta.url).pathname);
 const repo = resolve(here, "../../../..");
@@ -25,7 +27,7 @@ const only = args.only ? String(args.only).split(",") : null;
 const themes = args.theme ? [args.theme] : ["light", "dark"];
 const out = resolve(args.out);
 const udid = args.udid;
-const bundle = "app.agenthubs.orbit";
+const metroPort = Number(args["metro-port"] ?? 8093);
 // 清单可写 designBase（如 Task 页用外壳 G 之前的设计稿副本）；--design-base 优先。
 const designBase = args["design-base"] ?? suite.designBase ?? "http://localhost:3320/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/";
 mkdirSync(out, { recursive: true });
@@ -36,9 +38,7 @@ async function designPng(browser, view, theme) {
   const file = join(out, `${view.id}-${theme}-design.png`);
   const ctx = await browser.newContext({ viewport: { width: 1700, height: 1100 }, deviceScaleFactor: 3, locale: "ja-JP" });
   const page = await ctx.newPage();
-  await page.goto(designBase + view.design, { waitUntil: "load" });
-  await page.evaluate(() => document.fonts?.ready);
-  await page.waitForTimeout(1200);
+  await loadNsDesign(page, designBase + view.design, { selector: view.designSelector ?? `#${view.board} .m3.mw[data-theme=${theme}]` });
   // 只为对位：比如只比底部面板时，把背后页面里带小数的高度压成整数，让面板落在整像素上（不改被比的那一块）。
   if (view.designCss) await page.addStyleTag({ content: view.designCss });
   // 不是 kit 画板的设计稿（如 shell-polish avatar-picker.html）：designSelector 指定要截的元素，designRemove 去掉第一期不做的块，
@@ -75,22 +75,21 @@ async function selectorPng(page, ctx, view, theme, file) {
   return lib.readPng(file);
 }
 
-function appPng(view, theme) {
+async function appPng(view, theme) {
   sh("xcrun", ["simctl", "ui", udid, "appearance", theme]);
-  try { sh("xcrun", ["simctl", "terminate", udid, bundle]); } catch {}
-  const container = sh("xcrun", ["simctl", "get_app_container", udid, bundle, "data"]).trim();
-  const dir = join(container, "Library/Application Support", bundle, "RCTAsyncLocalStorage_V1");
-  mkdirSync(dir, { recursive: true });
-  const manifest = join(dir, "manifest.json");
-  const data = existsSync(manifest) ? JSON.parse(readFileSync(manifest, "utf8")) : {};
-  data["orbit.dev.openPath"] = view.path;
-  writeFileSync(manifest, JSON.stringify(data));
-  sh("xcrun", ["simctl", "launch", udid, bundle]);
+  await openNsPath({ udid, path: view.path, metroPort });
   return view.wait ?? 12000;
 }
 
+// Fail before opening Chrome or touching the simulator if the required Metro is absent.
+const metro = await fetch(`http://localhost:${metroPort}/status`, { signal: AbortSignal.timeout(5000) }).catch(() => null);
+if (!metro?.ok || !(await metro.text()).includes("packager-status:running")) {
+  throw new Error(`METRO_UNAVAILABLE: start Metro :${metroPort} with EXPO_PUBLIC_ORBIT_REDESIGN_MOCK=open-path before running ns-gate.`);
+}
+bootNsSimulator(udid);
 const browser = await chromium.launch({ channel: "chrome" });
 const summary = [];
+try {
 for (const view of suite.views) {
   if (only && !only.includes(view.id)) continue;
   for (const theme of view.themes ?? themes) {
@@ -98,7 +97,7 @@ for (const view of suite.views) {
     const shot = join(out, `${view.id}-${theme}-app@3x.png`);
     let app;
     for (let opened = 0; opened < 3; opened++) {
-    await sleep(appPng(view, theme));
+    await sleep(await appPng(view, theme));
     // 冷启动 / Metro 重新打包时会截到白屏或空骨架：墨迹不到设计的一半就每 6 s 重截，最多 5 次（同 compare-redesign-app 的加载判定）。
     for (let attempt = 0; ; attempt++) {
       sh("xcrun", ["simctl", "io", udid, "screenshot", shot]);
@@ -141,5 +140,8 @@ for (const view of suite.views) {
     }
   }
 }
-await browser.close();
+} finally {
+  await browser.close();
+}
 writeFileSync(join(out, "summary.json"), JSON.stringify(summary, null, 2));
+process.exitCode = summary.every((region) => region.pass) ? 0 : 1;

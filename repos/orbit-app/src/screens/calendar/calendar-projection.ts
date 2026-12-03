@@ -4,6 +4,7 @@ import { personalScheduleSeriesFromMirror, personalScheduleWindow } from "../../
 import { japanCalendarDateInfo, scheduleToCalendarView, shiftScheduleDateKey, shiftScheduleMonthDateKey, type ScheduleCalendarDay, type ScheduleTimelineItem } from "../../view-models/schedule";
 
 export type CalendarMode = "day" | "week" | "month";
+export type CalendarWeekStart = 0 | 1;
 
 export function calendarSelectionFromRoute(value: string | string[] | undefined, now: Date, timeZone: string): string {
   const candidate = Array.isArray(value) ? value[0] : value;
@@ -14,18 +15,18 @@ function validDateKey(value: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/u.test(value) && Number.isFinite(Date.parse(`${value}T00:00:00Z`)) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 }
 
-export function calendarDateKeys(dateKey: string, mode: CalendarMode): string[] {
+export function calendarDateKeys(dateKey: string, mode: CalendarMode, weekStartsOn: CalendarWeekStart = 0): string[] {
   if (!validDateKey(dateKey)) return [];
   if (mode === "day") return [dateKey];
   if (mode === "week") {
     const weekday = new Date(`${dateKey}T00:00:00Z`).getUTCDay();
-    // Sunday first, like the month grid (and iOS Calendar in zh/ja).
-    const sunday = shiftScheduleDateKey(dateKey, -weekday);
-    return Array.from({ length: 7 }, (_, index) => shiftScheduleDateKey(sunday, index));
+    // Existing consumers stay Sunday-first; NS week views explicitly request Monday.
+    const start = shiftScheduleDateKey(dateKey, -((weekday - weekStartsOn + 7) % 7));
+    return Array.from({ length: 7 }, (_, index) => shiftScheduleDateKey(start, index));
   }
   const year = Number(dateKey.slice(0, 4)), month = Number(dateKey.slice(5, 7));
   const first = `${year}-${String(month).padStart(2, "0")}-01`;
-  const offset = new Date(`${first}T00:00:00Z`).getUTCDay();
+  const offset = (new Date(`${first}T00:00:00Z`).getUTCDay() - weekStartsOn + 7) % 7;
   const start = shiftScheduleDateKey(first, -offset);
   const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
   const count = Math.ceil((offset + daysInMonth) / 7) * 7;
@@ -47,6 +48,7 @@ type CalendarInput = {
   scheduleItems: unknown;
   tasks: unknown;
   timeZone: string;
+  weekStartsOn?: CalendarWeekStart;
 };
 export type CalendarOverlap = { ids: [string, string]; titles: [string, string]; dateKey: string };
 export type CalendarProjection = { kind: "invalid_schedule" } | {
@@ -98,13 +100,13 @@ function overlapsFor(items: RawItem[], eventItems: RawItem[], timeZone: string):
 }
 
 export function calendarProjection(input: CalendarInput): CalendarProjection {
-  const keys = calendarDateKeys(input.dateKey, input.mode);
+  const keys = calendarDateKeys(input.dateKey, input.mode, input.weekStartsOn ?? 0);
   if (!keys.length) return { kind: "invalid_schedule" };
   const scheduleItems = expandedSchedule(input, keys);
   if (!scheduleItems) return { kind: "invalid_schedule" };
   const view = scheduleToCalendarView({
     events: input.events, language: input.language, now: input.now, scheduleItems: { scheduleItems },
-    selectedDateKey: input.dateKey, tasks: input.tasks, timeZone: input.timeZone, weekStartsOn: 0,
+    selectedDateKey: input.dateKey, tasks: input.tasks, timeZone: input.timeZone, weekStartsOn: input.weekStartsOn ?? 0,
   });
   const today = localParts(input.now, input.timeZone).date;
   const formatter = new Intl.DateTimeFormat(input.language === "zh" ? "zh-CN" : input.language === "ja" ? "ja-JP" : "en-US", { timeZone: "UTC", weekday: "short" });

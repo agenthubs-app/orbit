@@ -11,6 +11,7 @@
 <script src="../../kit/ns.js?v=21"></script>
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
+<link rel="stylesheet" href="../../kit/ns-ext-empty0.css?v=1">
 </head>
 <body>
 <div class="doc">
@@ -38,6 +39,24 @@
   <div style="height:18px"></div>
   <div class="lab n">受信箱 · 深色（B+）</div>
   <div class="m3 norail refined dkB dkB2 f1" id="iD" data-theme="dark"></div>
+  <div style="height:28px"></div>
+  <div class="box">
+    <h3>12-01 补画 · 通知 0 件</h3>
+    <ol>
+      <li>入口：受信箱 › 页签「通知」，一条通知都还没有（新用户最常见；种類 = すべて）。种類筛到某一类为 0 时仍是产品现有的「該当する通知はありません」，不在这块里。</li>
+      <li>问题（产品现状）：名单卡里 铃铛 + 「通知はまだありません」+ 第二句「見逃すと困ることだけ、ここに届きます。」；页签行右侧仍有「種類：すべて」「すべて既読」（没有可筛、可标的）。global-overlays 里 11-30 那块画了 3 行淡色示例行，产品没做，这块取代它。</li>
+      <li>对标 Linear Inbox / GitHub Notifications / Slack Activity 的空状态：图标 + 一句「没有通知」，不写说明句，不放示例行；推送规则在设置里。</li>
+      <li>第二句删掉：它是在解释「什么会出现在这里」（规则 三-4：空状态一句话；不写说明句），而且这件事右列「通知の状態」已经用真实设定说清了（今日のプッシュ 上限、静かな時間帯、「通知の設定 ›」）。</li>
+      <li>页头：0 件 未読；「今週 0 件」与「最新：まだ届いていません」不画（没有可说的；同 iOrbit 新用户的做法）。页签 メッセージ 0 / 通知 0；右侧「種類：すべて ▾」「すべて既読」不画，第一条通知到了再出现。</li>
+      <li>列表卡按内容定高（一句话 + 上下留白），不撑成 400 高的空框。右列「通知の状態」照常：今日のプッシュ 0 / 5、静かな時間帯；「今週の内訳」全是 0 时不画（和左边那句重复）。通知の詳細 卡不画（没有选中的通知）。</li>
+    </ol>
+  </div>
+  <div style="height:16px"></div>
+  <div class="lab n">受信箱 · 通知 0 件 · 浅色</div>
+  <div class="m3 norail refined f1" id="iL0" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab n">受信箱 · 通知 0 件 · 深色（B+）</div>
+  <div class="m3 norail refined dkB dkB2 f1" id="iD0" data-theme="dark"></div>
 </div>
 <script>
 {
@@ -156,6 +175,33 @@ const build = (mode) => {
 const render = (mode) => { document.getElementById('iL').innerHTML = build(mode); document.getElementById('iD').innerHTML = build(mode); };
 render('msg');
 document.querySelectorAll('[data-ctl="tab"] button').forEach(b => b.onclick = () => { render(b.dataset.v); b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+}
+</script>
+<script>
+/* 12-01 补画 · 受信箱 · 通知 0 件：只追加在末尾 */
+{
+const I = (n) => ic(n);
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱', 1]].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+const zero = () => side + `
+<section class="main3" style="--rcol:340px">
+  <div class="phd">
+    <div class="r1"><h2>受信箱</h2><span class="sp"></span></div>
+    <div class="r2"><div class="hm"><b class="num">0</b><span class="u">件 未読</span></div></div>
+  </div>
+  <div class="ptabs"><span class="seg3"><span>メッセージ <i>0</i></span><span class="on">通知 <i>0</i></span></span><span class="sp"></span></div>
+  <div class="grid em0">
+    <div class="col"><div class="card listcard"><div class="em0-none">${I('bell')}<b>通知はまだありません</b></div></div></div>
+    <div class="col">
+      <div class="card nst">
+        <div class="ch"><b>通知の状態</b><span class="sp"></span><a>通知の設定 ${I('right')}</a></div>
+        <div class="kv2"><div class="l"><span>今日のプッシュ</span><span class="num2"><b>0</b> / 5</span></div><div class="bar2"><i style="width:0%"></i></div><div class="v sub">上限を超えた分は受信箱にだけ届きます</div></div>
+        <div class="kv2"><div class="l"><span>静かな時間帯</span><span class="sw on"><i></i></span></div><div class="v">22:00–8:00 · 面談前は例外</div></div>
+      </div>
+    </div>
+  </div>
+</section>`;
+document.getElementById('iL0').innerHTML = zero();
+document.getElementById('iD0').innerHTML = zero();
 }
 </script>
 </body>

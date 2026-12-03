@@ -68,6 +68,7 @@ import {
 } from "./live-mapping";
 import type { JourneyContact, JourneyEvent, JourneyLivePorts, MyEventStatus } from "./ports";
 import { PAST_DAYS } from "./discover-core";
+import { readDiscoverIndustryCounts } from "./discover-industry-counts";
 
 type Query = (sql: string, values?: readonly unknown[]) => Promise<{ rows: Array<Record<string, unknown>> }>;
 
@@ -92,16 +93,15 @@ const iso = (value: unknown): string | null => (value === null || value === unde
 const str = (value: unknown): string | null => (typeof value === "string" && value.trim() ? value.trim() : null);
 
 /**
- * 参加者の詳細的报名者：只认这场活动的有效报名（rsvped；取消 / 审核中 / 被拒都不算），同一条查询带出他为这场活动确认的自我介绍
- * （eventJoinIntros，报名提交时写；再次报名时覆盖），不多一次往返。
+ * Participant detail: current public profile introduction, guarded by this event's active registration.
  */
 export async function readAttendeeOwner(query: Query, workspaceId: string, eventId: string, attendeeId: string): Promise<{ actorId: string; intro: string | null; name: string | null } | null> {
   const owner = await query(`/* events:r27-journey:attendee-owner */ select h.actor_id,
-      (select r.payload ->> 'text' from orbit_records r where r.workspace_id = h.workspace_id and r.collection_name = 'eventJoinIntros' and r.user_id = h.actor_id and r.lifecycle_state <> 'deleted' and r.payload ->> 'eventId' = h.event_id order by r.updated_at desc limit 1) as join_intro,
+      (select coalesce(r.payload #>> '{publicProfile,bio}', r.payload->>'bio') from orbit_records r where r.workspace_id = h.workspace_id and r.collection_name = 'profiles' and (r.payload->>'accountId' = h.actor_id or r.user_id = h.actor_id) and r.lifecycle_state <> 'deleted' order by r.updated_at desc limit 1) as current_intro,
       ${profileNameSql("h.workspace_id", "h.actor_id")} as profile_name
     from event_ops_membership_heads h where h.workspace_id = $1 and h.event_id = $2 and h.participant_id = $3 and h.status = 'rsvped' limit 1`, [workspaceId, eventId, attendeeId]);
   const actorId = str(owner.rows[0]?.actor_id);
-  return actorId ? { actorId, intro: str(owner.rows[0]?.join_intro), name: str(owner.rows[0]?.profile_name) } : null;
+  return actorId ? { actorId, intro: str(owner.rows[0]?.current_intro), name: str(owner.rows[0]?.profile_name) } : null;
 }
 
 export function createJourneyLivePorts(): JourneyLivePorts | null {
@@ -299,6 +299,8 @@ export function createJourneyLivePorts(): JourneyLivePorts | null {
       return null;
     },
 
+    discoverIndustryCounts: (actorId, eventIds) => readDiscoverIndustryCounts(query, workspaceId, actorId, eventIds),
+
     async publicAttendees(eventId) {
       const event = await publishedEvent(eventId).catch(warned("r27_journey_event_read_failed", null, { eventId }));
       if (!event) return { attendees: [], total: 0 };
@@ -465,6 +467,15 @@ export function createJourneyLivePorts(): JourneyLivePorts | null {
     async venueWorkspace(actorId, eventId, language) {
       const workspace = await attendeeWorkspace(actorId, eventId);
       if (!workspace) return null;
+      const ended = Date.now() >= Date.parse(workspace.configuration.eventEndsAt);
+      const recordFields = async (mapped: ReturnType<typeof venueWorkspaceFrom>) => {
+        if (!ended || !mapped.directory.length) return mapped;
+        // Include host-added late joiners: query the final display directory, not the published one.
+        const ids = mapped.directory.map(person => person.participantId);
+        const checked = await query(`/* events:venue-record:checkins */ select participant_id from event_ops_checkins where workspace_id=$1 and event_id=$2 and participant_id=any($3::text[]) limit $4`, [workspaceId, eventId, ids, ids.length]);
+        const checkedIds = new Set(checked.rows.map(row => String(row.participant_id)));
+        return { ...mapped, directory: mapped.directory.map(person => ({ ...person, checkedIn: checkedIds.has(person.participantId) })) };
+      };
       const published = workspace.resultsState === "ready"
         ? await publishedResult(eventId).catch(warned("r27_journey_published_result_failed", null, { eventId }))
         : null;
@@ -478,14 +489,14 @@ export function createJourneyLivePorts(): JourneyLivePorts | null {
           const directory = new Map(workspace.directory.map((person) => [person.participantId, person]));
           // Late joiners are not in the published directory; their names come from the host's list.
           for (const person of host.participants) if (!directory.has(person.participantId)) directory.set(person.participantId, person);
-          return venueWorkspaceFrom(
+          return recordFields(venueWorkspaceFrom(
             { ...workspace, directory: [...directory.values()], roundOneTable: mine(host.roundOne) ?? workspace.roundOneTable, roundTwoTable: mine(host.roundTwo) ?? workspace.roundTwoTable },
             { ...published, grouping: { roundOne: host.roundOne, roundTwo: host.roundTwo } },
             language,
-          );
+          ));
         }
       }
-      return venueWorkspaceFrom(workspace, published, language);
+      return recordFields(venueWorkspaceFrom(workspace, published, language));
     },
 
     // R17（host/DESIGN.md §2.6）：受付 QR v2（签名令牌）+ 受付番号。admitted 事务里已分配的直接读；

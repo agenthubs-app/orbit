@@ -13,7 +13,7 @@ import { notificationHrefFromDeepLink } from "../src/notifications/notification-
 import { taskListHref } from "../src/view-models/task-list-scope";
 import { isPrivateMobileRoute } from "../src/view-models/mobile-route-access";
 
-// R05 (SC-R05-02, 03): the old Task container — since 2026-11-30 (NS) only カレンダー / プラン / メモ
+// R05 (SC-R05-02, 03): the old Task container — since 2026-11-30 (NS) only プラン / メモ (calendar cut over in C2b)
 // (/task?seg=…; To-do is the NS Task page, tests/ns-task-model.test.ts) — `?seg=` links and the 「＋」 per segment,
 // rendered for real with react-native-web. The slot pages are replaced by labelled stand-ins (their own behaviour
 // has its own tests); the container, SwipeSegments, the shell memory and the embedding are real.
@@ -23,11 +23,10 @@ import React from "react";
 import { Text } from "react-native";
 import { AppScreen } from "${join(root, "src/components/AppScreen")}";
 export function ${name}() {
-  return <AppScreen title="${name} title" headerActions={<Text>${name} header action</Text>}><Text>${name} page</Text>{Array.from({ length: ${name === "CalendarScreen" ? 60 : 0} }, (_, i) => <Text key={i} style={{ height: 40 }}>${name} row {i}</Text>)}</AppScreen>;
+  return <AppScreen title="${name} title" headerActions={<Text>${name} header action</Text>}><Text>${name} page</Text>{Array.from({ length: ${name === "PlanSegment" ? 60 : 0} }, (_, i) => <Text key={i} style={{ height: 40 }}>${name} row {i}</Text>)}</AppScreen>;
 }
 `;
 const SLOTS: Record<string, string> = {
-  "calendar/CalendarScreen": "CalendarScreen",
   "memo/MemoListScreen": "MemoListScreen",
   // R23: the プラン slot is PlanSegment (its own behaviour: tests/plan-*.test.tsx).
   "plan/PlanSegment": "PlanSegment",
@@ -94,12 +93,12 @@ const visible = async (page: Page, text: string) => {
   return Boolean(box && box.x >= 0 && box.x < 390);
 };
 
-test("three segments in order (To-do is the NS page); ?seg= opens one directly and only the shown page is mounted", async (t) => {
+test("two legacy segments in order (To-do and calendar are NS pages); ?seg= opens one directly and only the shown page is mounted", async (t) => {
   const page = await open(t, { seg: "memo" });
-  assert.deepEqual(await page.getByRole("tab").allTextContents(), ["カレンダー", "プラン", "メモ"]);
+  assert.deepEqual(await page.getByRole("tab").allTextContents(), ["プラン", "メモ"]);
   assert.equal(await selected(page), "メモ");
   assert.equal(await visible(page, "MemoListScreen page"), true);
-  assert.equal(await page.getByText("CalendarScreen page").count(), 0, "unvisited segments are not mounted yet");
+  assert.equal(await page.getByText("PlanSegment page").count(), 0, "unvisited segments are not mounted yet");
   // Embedded pages draw only their content: no own title, header actions or tab bar.
   assert.equal(await page.getByText("MemoListScreen title").count(), 0);
   assert.equal(await page.getByText("MemoListScreen header action").count(), 0);
@@ -107,32 +106,35 @@ test("three segments in order (To-do is the NS page); ?seg= opens one directly a
 });
 
 test("tapping a segment switches the page, keeps the URL in step and keeps visited pages mounted", async (t) => {
-  const page = await open(t, { seg: "calendar" });
+  const page = await open(t, { seg: "memo" });
   await page.getByRole("tab", { name: "プラン" }).click();
   await page.waitForTimeout(400);
   assert.equal(await selected(page), "プラン");
   assert.equal(await visible(page, "PlanSegment page"), true);
-  assert.equal(await page.getByText("CalendarScreen page").count(), 1, "calendar stays mounted");
+  assert.equal(await page.getByText("MemoListScreen page").count(), 1, "memo stays mounted");
   assert.deepEqual(await navigation(page), [{ method: "setParams", params: { seg: "plan" } }]);
 });
 
 test("two taps in a row are never pulled back while the URL catches up (review M2)", async (t) => {
-  const page = await open(t, { seg: "plan" }, 390, 600);
+  const page = await open(t, { seg: "memo" }, 390, 600);
   // A plain script: both taps happen in the same task, before the first URL write lands.
   await page.evaluate(`(() => {
     const seen = [];
     window.seen = seen;
     const read = () => { const label = document.querySelector('[role="tab"][aria-selected="true"]')?.textContent ?? ""; if (seen[seen.length - 1] !== label) seen.push(label); };
+    // Two segments can finish where they started in one React batch. Seed the
+    // observation so a stable final state is not mistaken for a missing state.
+    read();
     new MutationObserver(read).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["aria-selected"] });
     const tab = (name) => [...document.querySelectorAll('[role="tab"]')].find((el) => el.textContent === name);
-    tab("カレンダー").click();
+    tab("プラン").click();
     tab("メモ").click();
   })()`);
   await page.waitForTimeout(1600);
-  // Never back to カレンダー once メモ showed (the old code went メモ → カレンダー → メモ).
+  // Never back to プラン once メモ showed while the earlier URL write arrives.
   const seen: string[] = await page.evaluate(() => (window as any).seen);
   assert.equal(seen.at(-1), "メモ");
-  assert.equal(seen.slice(seen.indexOf("メモ")).includes("カレンダー"), false, JSON.stringify(seen));
+  assert.equal(seen.slice(seen.indexOf("メモ")).includes("プラン"), false, JSON.stringify(seen));
   assert.equal(await selected(page), "メモ");
 });
 
@@ -142,7 +144,8 @@ test("tapping segments in a row is not pulled back by the URL catching up a rend
   assert.equal(await selected(page), "プラン");
   await page.waitForTimeout(400);
   assert.equal(await selected(page), "プラン");
-  await page.getByRole("tab", { name: "カレンダー" }).click();
+  await page.getByRole("tab", { name: "メモ" }).click();
+  await page.getByRole("tab", { name: "プラン" }).click();
   await page.waitForTimeout(50);
   await page.getByRole("tab", { name: "メモ" }).click();
   await page.waitForTimeout(400);
@@ -150,10 +153,8 @@ test("tapping segments in a row is not pulled back by the URL catching up a rend
   assert.equal(await page.getByRole("button", { name: "メモを追加" }).count(), 1);
 });
 
-test("the 「＋」 follows the segment: new event, 目標を追加 (new=1) on プラン, new note", async (t) => {
-  const page = await open(t, { seg: "calendar" });
-  await page.getByRole("button", { name: "予定を追加" }).click();
-  await page.getByRole("tab", { name: "プラン" }).click();
+test("the 「＋」 retains 目標を追加 (new=1) on プラン and new note on メモ", async (t) => {
+  const page = await open(t, { seg: "plan" });
   // RD-16 (app.html #20 / #23, b10 ①): プラン has a 「＋」 too — 目標を追加, the same new=1 address as 「次の目標」.
   assert.equal(await page.getByRole("button", { name: /を追加$/ }).count(), 1);
   await page.waitForTimeout(400);
@@ -163,7 +164,7 @@ test("the 「＋」 follows the segment: new event, 目標を追加 (new=1) on �
   await page.getByRole("tab", { name: "メモ" }).click();
   await page.getByRole("button", { name: "メモを追加" }).click();
   const pushes = (await navigation(page)).filter((entry: { method: string }) => entry.method === "push");
-  assert.deepEqual(pushes, [{ method: "push", href: "/schedule/personal/new" }, { method: "push", href: "/notes/new" }]);
+  assert.deepEqual(pushes, [{ method: "push", href: "/notes/new" }]);
 });
 
 test("a later link while Task is open moves the segment", async (t) => {
@@ -174,26 +175,26 @@ test("a later link while Task is open moves the segment", async (t) => {
 });
 
 test("a Task segment mounted again comes back at the same scroll position (review m2)", async (t) => {
-  const page = await open(t, { seg: "calendar" });
-  await page.getByText("CalendarScreen row 59").waitFor({ state: "attached" });
+  const page = await open(t, { seg: "plan" });
+  await page.getByText("PlanSegment row 59").waitFor({ state: "attached" });
   const scrollerOf = () => page.evaluate(() => {
-    const node = [...document.querySelectorAll<HTMLElement>("div")].find((el) => el.scrollHeight > el.clientHeight + 10 && /(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.textContent?.includes("CalendarScreen row 59"))!;
+    const node = [...document.querySelectorAll<HTMLElement>("div")].find((el) => el.scrollHeight > el.clientHeight + 10 && /(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.textContent?.includes("PlanSegment row 59"))!;
     return node.scrollTop;
   });
   await page.evaluate(() => {
-    const node = [...document.querySelectorAll<HTMLElement>("div")].find((el) => el.scrollHeight > el.clientHeight + 10 && /(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.textContent?.includes("CalendarScreen row 59"))!;
+    const node = [...document.querySelectorAll<HTMLElement>("div")].find((el) => el.scrollHeight > el.clientHeight + 10 && /(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.textContent?.includes("PlanSegment row 59"))!;
     node.scrollTop = 800; node.dispatchEvent(new Event("scroll"));
   });
   await page.waitForTimeout(200);
   await page.evaluate(() => (window as any).remount());
-  await page.getByText("CalendarScreen row 59").waitFor({ state: "attached" });
+  await page.getByText("PlanSegment row 59").waitFor({ state: "attached" });
   await page.waitForTimeout(300);
   assert.ok(Math.abs((await scrollerOf()) - 800) <= 2, String(await scrollerOf()));
-  assert.equal(await selected(page), "カレンダー");
+  assert.equal(await selected(page), "プラン");
 });
 
 test("320pt and 2× text: the segments stay inside the screen", async (t) => {
-  const page = await open(t, { seg: "calendar" }, 320);
+  const page = await open(t, { seg: "plan" }, 320);
   await page.addStyleTag({ content: '[role="tab"] [dir="auto"] { font-size: 25px !important; }' });
   for (const tab of await page.getByRole("tab").all()) {
     const box = (await tab.boundingBox())!;
@@ -240,7 +241,7 @@ test("old addresses and notifications land on the matching segment", () => {
   for (const route of ["/task", "/notes", "/notes/one"]) assert.equal(isPrivateMobileRoute(route), true, route);
 });
 
-test("the old route files stay as private redirects; the Task route is private and splits NS To-do / old segments", () => {
+test("the old route files stay as private redirects; the Task route is private and splits NS To-do and calendar / old plan and memo", () => {
   for (const file of ["app/tasks.tsx", "app/today.tsx", "app/(app)/schedule.tsx"]) {
     const source = readFileSync(join(root, file), "utf8");
     assert.match(source, /withOrbitPrivateRoute\(LegacyTaskRedirect\)/u, file);
@@ -248,6 +249,6 @@ test("the old route files stay as private redirects; the Task route is private a
   assert.match(readFileSync(join(root, "app/notes/index.tsx"), "utf8"), /LegacyTaskRedirect fallback=\{NotesRoute\}/u);
   const route = readFileSync(join(root, "app/task.tsx"), "utf8");
   assert.match(route, /withOrbitPrivateRoute\(TaskRoute\)/u);
-  assert.match(route, /seg === "calendar" \|\| seg === "plan" \|\| seg === "memo"\) return <TaskScreen \/>/u);
+  assert.match(route, /seg === "plan" \|\| seg === "memo"\) return <TaskScreen \/>/u);
   assert.match(route, /<NsTaskScreen key=\{scopeKey\} scopeKey=\{scopeKey\} \/>/u);
 });

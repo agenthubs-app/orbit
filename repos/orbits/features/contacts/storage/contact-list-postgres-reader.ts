@@ -97,7 +97,7 @@ const INTERACTION_CHANNEL_SQL = `case
         when d.payload->'lastInteraction'->>'channel' = 'email_signal' then 'email'
         when d.payload->'lastInteraction'->>'channel' = 'calendar_signal' then 'calendar'
         when d.payload->'lastInteraction'->>'channel' = 'referral' then 'referral'
-        when jsonb_typeof(d.payload->'notes') = 'array' and d.payload->'notes'->-1->>'channel' in ('meeting', 'call', 'event', 'other') then d.payload->'notes'->-1->>'channel'
+        when jsonb_typeof(d.payload->'notes') = 'array' and d.payload->'notes'->-1->>'channel' in ('meeting', 'call', 'event', 'email', 'message', 'other') then d.payload->'notes'->-1->>'channel'
         when jsonb_typeof(d.payload->'lastInteraction') = 'object' or (jsonb_typeof(d.payload->'notes') = 'array' and jsonb_array_length(d.payload->'notes') > 0) then 'note'
       end`;
 

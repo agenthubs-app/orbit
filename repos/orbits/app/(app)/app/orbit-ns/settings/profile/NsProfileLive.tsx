@@ -5,7 +5,7 @@ import { NsSettingsPage, useNsSettingsMe } from "../NsSettingsFrame";
 import { NsSettingsIndexMobile } from "../NsSettingsIndex";
 import { SettingsButton, SettingsCard } from "../settings-parts";
 import { ST } from "../settings-copy";
-import { NsProfileScreen } from "./NsProfileScreen";
+import { NsProfileScreen, pendingProfile } from "./NsProfileScreen";
 import { PL } from "./profile-live-copy";
 import { useNsProfileLive } from "./profile-live";
 
@@ -13,7 +13,8 @@ export function NsProfileLive({ index = false }: { index?: boolean }) {
   const me = useNsSettingsMe(null);
   const { language } = useOrbitLanguage();
   const { state, reload } = useNsProfileLive(me, language);
-  if (state.kind === "ready") return <NsProfileScreen vm={state.vm} index={index} />;
+  if (state.kind === "ready") return <NsProfileScreen vm={state.vm} index={index} avatarEntry />;
+  if (state.kind === "loading") return <NsProfileScreen vm={pendingProfile(me)} index={index} loading avatarEntry />;
   const body = state.kind === "error"
     ? <SettingsCard title={PL.loadFail} right={<SettingsButton text={PL.retry} icon="refresh" onClick={reload} />}>{null}</SettingsCard>
     : null;

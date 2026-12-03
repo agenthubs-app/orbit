@@ -16,7 +16,7 @@ import { AREA_FALLBACK_MS, shouldRefreshInBackground, useAreaChanges } from "../
 import { initials } from "../../orbit-2026/ui/Basics";
 import { decideAgentCard } from "../../orbit-2026/iorbit/action-preview-client";
 import { communicationRequest, invalidateInboxActorConfirmation, readContactMessageActor, readContactMessageActorForWrite } from "../../inbox/inbox-request";
-import { readInboxUnreadCounts } from "../../inbox/relationship-inbox-panel";
+import { readNsInboxCounts, type NsInboxCounts } from "./inbox-counts-reader";
 import { BoundedMessageReadError, confirmMessageWindowRead, readMessageCards, readMessageWindow, readReplyDraft, saveReplyDraft, sendWindowMessage, type MessageCardView, type MessageWindowView } from "../../inbox/bounded-contact-messages-view-model";
 import { notificationDetailView, notificationInboxView, type NotificationList, type NotificationRow } from "../../inbox/notification-inbox-view-model";
 import { notificationWebSourceHref } from "../../inbox/notification-source-view-model";
@@ -164,7 +164,7 @@ export function useNsInboxLive(): NsInboxLive {
   const [identityError, setIdentityError] = useState(false);
   const [tab, setTabState] = useState<NsInboxTab>("msg");
   const [error, setError] = useState<NsMsg | null>(null);
-  const [counts, setCounts] = useState<{ threads: number; alerts: number } | null>(() => lastAnswer<{ threads: number; alerts: number }>("inbox:counts") ?? null);
+  const [counts, setCounts] = useState<NsInboxCounts | null>(() => lastAnswer<NsInboxCounts>("inbox:counts") ?? null);
   const [moved, setMoved] = useState(0);
   useAreaChanges(["inbox"], () => setMoved((n) => n + 1));
   const changed = useCallback(() => { setActorId(null); setIdentityError(true); }, []);
@@ -194,7 +194,7 @@ export function useNsInboxLive(): NsInboxLive {
     const refresh = async () => {
       if (loading || document.visibilityState === "hidden") return;
       loading = true;
-      try { const next = await readInboxUnreadCounts(lang, actorId); if (alive) { setCounts(next); rememberAnswer("inbox:counts", next); } }
+      try { const next = await readNsInboxCounts(actorId); if (alive) { setCounts(next); rememberAnswer("inbox:counts", next); } }
       catch { if (alive) setCounts((c) => c ?? { threads: 0, alerts: 0 }); }
       finally { loading = false; }
     };
@@ -609,7 +609,7 @@ export function useNsInboxLive(): NsInboxLive {
         title: n.title, sub, canSkip: Boolean(cardStates?.get(n.target.id)) && agentEntryKind(n) === "card",
       };
     });
-    const pickedNotif = selectedNotif && notifs?.items.some((n) => n.id === selectedNotif) ? selectedNotif : autoNotif && isDesktop() ? rows[0]?.id ?? null : null;
+    const pickedNotif = selectedNotif && notifs?.items.some((n) => n.id === selectedNotif) ? selectedNotif : autoNotif && isDesktop() && (notifs?.nextCursor || rows.length > 2 || decisions.length) ? rows[0]?.id ?? null : null;
     const chosen = pickedNotif ? notifs?.items.find((n) => n.id === pickedNotif) ?? null : null;
     let notifDetail: NsNotifDetail | null = null;
     if (chosen) {
@@ -631,6 +631,9 @@ export function useNsInboxLive(): NsInboxLive {
         reason: [chosen.reason, src?.excerpt, due ? nsText(due, lang) : null].filter(Boolean).join(" · "),
         source: src ? { icon: SOURCE_ICONS[src.sourceKind] ?? "bell", text: chosen.object?.name ? { j: [SOURCE_LABELS[src.sourceKind] ?? { ja: "もと", zh: "来源", en: "Source" }, `「${chosen.object.name}」`] } : SOURCE_LABELS[src.sourceKind] ?? { ja: "もと", zh: "来源", en: "Source" } } : null,
         buttons, legacy,
+        fullPage: chosen.kind === "suggestion" && !legacy,
+        object: chosen.kind === "suggestion" && !legacy && chosen.object ? { name: chosen.object.name, initial: initials(chosen.object.name) } : undefined,
+        sourceHref: src && (src.sourceKind === "note" || href?.startsWith("/app/inbox/sources/")) ? `/app/inbox?source=${encodeURIComponent(chosen.id)}` : undefined,
       };
     }
     const status: NsNotifStatus = {
@@ -644,6 +647,7 @@ export function useNsInboxLive(): NsInboxLive {
       week: null,
       latest,
       counts: { msg: counts?.threads ?? 0, notif: counts?.alerts ?? 0 },
+      notificationUnreadByKind: counts?.byKind,
       fresh: cards.items.length === 0 && !cards.nextCursor,
       threads,
       threadTotal: cards.nextCursor ? null : cards.items.length,

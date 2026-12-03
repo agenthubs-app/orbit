@@ -18,7 +18,7 @@ import { initials } from "../../orbit-2026/ui/Basics";
 import { useAccountAppearanceRefresh } from "../../orbit-appearance-sync";
 import { NsShell } from "../NsShell";
 import { Av } from "../ns-avatar";
-import { I, useNsText, type NsMsg, type NsText } from "../ns-ui";
+import { I, nsCanGoBack, useNsText, type NsMsg, type NsText } from "../ns-ui";
 import { go } from "../overlays/ns-overlay";
 
 export type NsSettingsSection =
@@ -62,6 +62,8 @@ export interface NsSettingsPageProps {
   on: NsSettingsSection | null;
   title: NsMsg;
   desc?: NsMsg;
+  /** Preserve the description line while its data is still being read. */
+  pendingDesc?: ReactNode;
   /** 电脑页头右侧（.st2-hr）。 */
   right?: ReactNode;
   /** 电脑页头上的返回（设计稿 back）。 */
@@ -99,22 +101,24 @@ export function NsSettingsPage(p: NsSettingsPageProps) {
   const router = useRouter();
   const me = useNsSettingsMe(p.me);
   const back = p.mobileBack ?? { label: NS_SETTINGS_TEXT.settings, href: "/app/settings" };
+  const description = p.desc ? t(p.desc) : p.pendingDesc;
   const main = p.rawMain ?? (
     <div className="st2">
       <NsSettingsNav on={p.on} me={me} />
       <div className="st2-main">
         {p.back ? <Link className="back" href={p.back.href}><I n="left" />{t(p.back.label)}</Link> : null}
-        <div className="st2-hd"><div className="t"><h2>{t(p.title)}</h2>{p.desc ? <p>{t(p.desc)}</p> : null}</div>{p.right ? <div className="st2-hr">{p.right}</div> : null}</div>
+        <div className="st2-hd"><div className="t"><h2>{t(p.title)}</h2>{description ? <p>{description}</p> : null}</div>{p.right ? <div className="st2-hr">{p.right}</div> : null}</div>
         {p.body}
       </div>
     </div>
   );
   const mobileDesc = p.mobileDesc === undefined ? p.desc : p.mobileDesc;
+  const mobileDescription = mobileDesc ? t(mobileDesc) : p.mobileDesc === undefined ? p.pendingDesc : null;
   const mobile = p.mobileRaw ?? (
     <>
-      <div className="mw-nav"><span className="bk" {...go(() => router.push(back.href))}><I n="left" />{t(back.label)}</span><span className="sp" />{p.navRight}</div>
+      <div className="mw-nav"><span className="bk" {...go(() => (nsCanGoBack() ? router.back() : router.push(back.href)))}><I n="left" />{t(back.label)}</span><span className="sp" />{p.navRight}</div>
       <div className="mw-top"><h2>{t(p.mobileTitle ?? p.title)}</h2><span className="sp" />{p.topRight}</div>
-      {mobileDesc ? <div className="mw-sub">{t(mobileDesc)}</div> : null}
+      {mobileDescription ? <div className="mw-sub">{mobileDescription}</div> : null}
       {p.mobile}
     </>
   );

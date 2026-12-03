@@ -1,0 +1,4078 @@
+{
+  "method": "3x immutable originals. Original region crops, ink row/column cross-correlation over ±12 device pixels. maxProjectionOffsetDevicePixels = max(abs(dx),abs(dy)); combined with triptych review to reject layout, wrapping, contents and colour defects. Direct per-character bounding-box checks of the calendar group headings are recorded in /tmp/orbit-C3-v2/group-bounds.json.",
+  "captures": {
+    "/tmp/orbit-C3-v2/baseline/todo-9-light-design.png": "c3449ea4201147ac23a1dc932b63de1386a671457c6b4af4cbead35256acd764",
+    "/tmp/orbit-C3-v2/baseline/todo-9-light-app@3x.png": "23cc9e3e41f34ce6fb4e38e0cc862787274eac150e63613cafdcddb5d1508a3f",
+    "/tmp/orbit-C3-v2/baseline/todo-9-dark-design.png": "933891d6af266958a518ecef2207ab7e33f9d8e68be3ea169d5cd18364b12c50",
+    "/tmp/orbit-C3-v2/baseline/todo-9-dark-app@3x.png": "1f5800651db005f3894a36af05eadd60ce61b17eedf9eed21f7e4544a61bfe93",
+    "/tmp/orbit-C3-v2/round2/todo-9-end-light-design.png": "45e3affc7fbbb9d6a0e711706beda90804f0949d1bd68048606ffc3991292607",
+    "/tmp/orbit-C3-v2/round2/todo-9-end-light-app@3x.png": "eaf32dc2450eeeedd664277a43450b3ddc14f8e8e6d8079f5e180f54c7f9947b",
+    "/tmp/orbit-C3-v2/round2/todo-9-end-dark-design.png": "933891d6af266958a518ecef2207ab7e33f9d8e68be3ea169d5cd18364b12c50",
+    "/tmp/orbit-C3-v2/round2/todo-9-end-dark-app@3x.png": "1bd31aba70e685c6f8d80635baa7e922a9250faedd00f54f59a2e0253d123b28",
+    "/tmp/orbit-C3-v2/baseline/todo-10-light-design.png": "386a2a9e0a25facfc441af73c73070aa5f054c7129681f8c9ced8673181f8b7e",
+    "/tmp/orbit-C3-v2/baseline/todo-10-light-app@3x.png": "b294e79da257c32abc172e08387817fbf39cd70d556b6c6715f794991be5323d",
+    "/tmp/orbit-C3-v2/baseline/todo-10-dark-design.png": "ebbbb9d8cd628c0adef08bbc7e5776f392dbb1be77b1cb102e39e6fe0b48ecd2",
+    "/tmp/orbit-C3-v2/baseline/todo-10-dark-app@3x.png": "a91e68fd1cd6da52406be2aece93209572c31fb3d920bce8c71ab7b86dc3bf80",
+    "/tmp/orbit-C3-v2/round2/todo-10-end-light-design.png": "386a2a9e0a25facfc441af73c73070aa5f054c7129681f8c9ced8673181f8b7e",
+    "/tmp/orbit-C3-v2/round2/todo-10-end-light-app@3x.png": "a0e36c4304e4c6af16ec5ea0664cf78dc7a17e2da50c4f8985fbafbb39d10315",
+    "/tmp/orbit-C3-v2/round2/todo-10-end-dark-design.png": "08f41840106fcfff07cc9eea56a18608b7ee31cd6b28b894fb3875513ac377cd",
+    "/tmp/orbit-C3-v2/round2/todo-10-end-dark-app@3x.png": "6acc8cea1d1e17b9963ca3ad67c942055fa98e4bf9bd41e7466d016bc3ef733b",
+    "/tmp/orbit-C3-v2/actual-view/todo-11-light-design.png": "67de028b95eb1497fe8e75d870a998b8cdaf86728a6acbfab97a16a642732dcd",
+    "/tmp/orbit-C3-v2/actual-view/todo-11-light-app@3x.png": "345d5061a7e8bdc0d32f243c99586e62b822cf39d2b6fb1b6a52f93014402b7c",
+    "/tmp/orbit-C3-v2/actual-view/todo-11-dark-design.png": "1400e7241f32fd00d5202f1eae13c8c1b694b8889112217545524a23a392ea61",
+    "/tmp/orbit-C3-v2/actual-view/todo-11-dark-app@3x.png": "0e38c081522166530ae91449483b9930fcc4244deaa42a8c97e05f9f0fff554b",
+    "/tmp/orbit-C3-v2/baseline/todo-12-light-design.png": "5d35c5313112d2bc06e553246eb0bd35682c66a646d402117d0d12ec9a31fef3",
+    "/tmp/orbit-C3-v2/baseline/todo-12-light-app@3x.png": "2a138d18f91085d68442a38d85a5e67cf9c31e1cee4b8e1c0a27bb37463b9477",
+    "/tmp/orbit-C3-v2/baseline/todo-12-dark-design.png": "a97a27d2b790fe993755eee4fa638ee6b22ef0eb12483ae1ba2e2a0d27e00156",
+    "/tmp/orbit-C3-v2/baseline/todo-12-dark-app@3x.png": "a2bc589c81686c114a0956e4edf0e2d9c5b5d3f3800b26423baa4d74b69fc23e",
+    "/tmp/orbit-C3-v2/baseline/todo-13-light-design.png": "5811c6783c3c235c753337f69bea3ec268b8fca3716be49845d5f30e6946bd30",
+    "/tmp/orbit-C3-v2/baseline/todo-13-light-app@3x.png": "ed8f034e75743cd3e186b285c74e718552ee1b015224a70d20dff03171dc78df",
+    "/tmp/orbit-C3-v2/baseline/todo-13-dark-design.png": "f0d35aa91fe13df66d32081dd075671849c480e51f8f1ca129b18bfa356d1394",
+    "/tmp/orbit-C3-v2/baseline/todo-13-dark-app@3x.png": "da2261d34f3be448efc39d9f867a47ffaf0fec5a2d70833126f3019b5e634443",
+    "/tmp/orbit-C3-v2/actual-view/todo-16-light-design.png": "8c3d134f98c82172dd9fe1ed36360854f7fbd9cee3cb29c5e96ce136afaadc95",
+    "/tmp/orbit-C3-v2/actual-view/todo-16-light-app@3x.png": "01c831a6e093cb79a121df7838937829e24dad4617da6780a5dbd2db8fd02459",
+    "/tmp/orbit-C3-v2/actual-view/todo-16-dark-design.png": "7a1b078df141292939f2d8221821b7766f951adb9ae7acaf474e049cf5911c5d",
+    "/tmp/orbit-C3-v2/actual-view/todo-16-dark-app@3x.png": "c22ed555d5db3825d80ded6bfdf2e7f9727c3e580ed8ab84c151f1d11a83acac",
+    "/tmp/orbit-C3-v2/round3/todo-17-light-design.png": "e38da99f7086cb43ed95caee8c828356830f5901e68f6baf7282e3d97767f91c",
+    "/tmp/orbit-C3-v2/round3/todo-17-light-app@3x.png": "0dc29d7eb3c254420acc8f72fa8748c18d4ab0601825385310028a0084cc202d",
+    "/tmp/orbit-C3-v2/round3/todo-17-dark-design.png": "2adb779831452205658c51d3b79847d40b32369009d1d8270e0418de0cd71722",
+    "/tmp/orbit-C3-v2/round3/todo-17-dark-app@3x.png": "92857024237501e4ec73d96270db51d4fcde349d66b3894e103e26d938d4f756",
+    "/tmp/orbit-C3-v2/round3/todo-17-end-light-design.png": "e38da99f7086cb43ed95caee8c828356830f5901e68f6baf7282e3d97767f91c",
+    "/tmp/orbit-C3-v2/round3/todo-17-end-light-app@3x.png": "25a912eed50c7778535d76ad632b9ca8e353aa35882d3b42d06daf30ce47f0a2",
+    "/tmp/orbit-C3-v2/round3/todo-17-end-dark-design.png": "3850b1fbcc513c09b284185c8268ef0f742fb223a2fd6d343914166baf2ed662",
+    "/tmp/orbit-C3-v2/round3/todo-17-end-dark-app@3x.png": "4ebe624a252938260c64f70b338f47bc7e4220d6e7719ee873b104db92bee788",
+    "/tmp/orbit-C3-v2/round5/todo-18-light-design.png": "18c73ce3e81ac50eeff1e36272f87387497b5f8334d9b6c7ba4213a882d31935",
+    "/tmp/orbit-C3-v2/round5/todo-18-light-app@3x.png": "bceb853e1a74761a33fad50865b3507dc567dad39083a14cba8a20e4a2b719e5",
+    "/tmp/orbit-C3-v2/round5/todo-18-dark-design.png": "25914036e12e6081ce7689344bac36ab0145c1086c395f07947f6e72ccfc4e1a",
+    "/tmp/orbit-C3-v2/round5/todo-18-dark-app@3x.png": "998953f68b9968f588ab8938fbf4bfb26d228a48b6ae062c42df768c72607467",
+    "/tmp/orbit-C3-v2/round5/todo-18-end-light-design.png": "18c73ce3e81ac50eeff1e36272f87387497b5f8334d9b6c7ba4213a882d31935",
+    "/tmp/orbit-C3-v2/round5/todo-18-end-light-app@3x.png": "b025946000b789f59784b6331705ae68aae0ab58882a9c90cc98470402e2d0a7",
+    "/tmp/orbit-C3-v2/round5/todo-18-end-dark-design.png": "25914036e12e6081ce7689344bac36ab0145c1086c395f07947f6e72ccfc4e1a",
+    "/tmp/orbit-C3-v2/round5/todo-18-end-dark-app@3x.png": "ec9436adb50ce9a21f6a345c948ffd1d8e9803b7c02625ef5c0c74225973f515",
+    "/tmp/orbit-C3-v2/round3/todo-19-light-design.png": "243e38d038ccf9d41133918b5586e8abfef71e9e427971f95fb0e079607b3141",
+    "/tmp/orbit-C3-v2/round3/todo-19-light-app@3x.png": "0d098ebc72b578b486a21877a0f296673a2fadc5195bbb2f2a4add7fca5b15e5",
+    "/tmp/orbit-C3-v2/round3/todo-19-dark-design.png": "eee85c9a69e6b4c3a9ba34b99cc4638363a511a9270a6dd71ff93daf0bca465f",
+    "/tmp/orbit-C3-v2/round3/todo-19-dark-app@3x.png": "eff170cb04b4e1417a435ae9bc529197ea59e4438b3f259a0fb8c94e391727a5",
+    "/tmp/orbit-C3-v2/round4/todo-20-light-design.png": "011330d4a030a81cea24de842ea8dff3225e95e2bc1db6d3e58e0c90fada1118",
+    "/tmp/orbit-C3-v2/round4/todo-20-light-app@3x.png": "802d79359a6a5715215836ab8f8fc491329a48f4e9c2a2fce22dba779610fbbd",
+    "/tmp/orbit-C3-v2/round4/todo-20-dark-design.png": "ef1f547eac698e41166866b10481f55ba4d700bee7658bf6586d37b154b36b98",
+    "/tmp/orbit-C3-v2/round4/todo-20-dark-app@3x.png": "1c85035b4e2f7570c487138519b6d0594cfcdd063f0078f7dc072e127fe3d8f7",
+    "/tmp/orbit-C3-v2/round4/todo-20-end-light-design.png": "011330d4a030a81cea24de842ea8dff3225e95e2bc1db6d3e58e0c90fada1118",
+    "/tmp/orbit-C3-v2/round4/todo-20-end-light-app@3x.png": "84c579b9334e161d70a8e70b9bdff1d466f473bcdcfd20654a88568b6892f837",
+    "/tmp/orbit-C3-v2/round4/todo-20-end-dark-design.png": "7c6f5c7c5bb5aeab1f91f0da7b86620600a8875c51f7e424270cb3c688dc89c6",
+    "/tmp/orbit-C3-v2/round4/todo-20-end-dark-app@3x.png": "03bbecaa946c8fddd06616e35809d8a8aee2b55dc7a846c762aa31ba87c8420f",
+    "/tmp/orbit-C3-v2/round4/todo-21-light-design.png": "4260ff38102d4da083bf311500c17867ba75c0762a55a69360038a09a1de92e0",
+    "/tmp/orbit-C3-v2/round4/todo-21-light-app@3x.png": "1a8f739657158408733d51a3d4d9b39fc497a825f2ba037141686bb33581ae41",
+    "/tmp/orbit-C3-v2/round4/todo-21-dark-design.png": "a80466d75ab7963ec0965d443bb7825667e631ab937150c78c5032fb1e7b5d44",
+    "/tmp/orbit-C3-v2/round4/todo-21-dark-app@3x.png": "245288792e6169476b6036b96895841a78a1bc4ee99eb3a6b774d9babb92fbb9",
+    "/tmp/orbit-C3-v2/round4/todo-21-end-light-design.png": "4260ff38102d4da083bf311500c17867ba75c0762a55a69360038a09a1de92e0",
+    "/tmp/orbit-C3-v2/round4/todo-21-end-light-app@3x.png": "3e07ce6f08122af5216b661c710c8f3198f45014f0446bfd4000df3c20965797",
+    "/tmp/orbit-C3-v2/round4/todo-21-end-dark-design.png": "7747db7a8235b64cce033f4edf1f4266c815acb8367f54cecea73e284d83fc2e",
+    "/tmp/orbit-C3-v2/round4/todo-21-end-dark-app@3x.png": "9873554629fdae0eda1cbc8b6f27c1c60c11399f67a08a9fac99265884c3c1fa"
+  },
+  "glyphBoundsChecks": {
+    "method": "3x original PNGs; each design DOM character range expanded vertically by 2pt; foreground mask channel threshold 128, light ink below/dark ink above; compare all four glyph bounds after native +3pt and scroll -220pt alignment.",
+    "measurements": [
+      {
+        "theme": "light",
+        "group": "12/3（木）の空き時間",
+        "char": "1",
+        "designBounds": [
+          88,
+          2031,
+          107,
+          2060
+        ],
+        "appBounds": [
+          88,
+          2031,
+          107,
+          2060
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "light",
+        "group": "12/3（木）の空き時間",
+        "char": "2",
+        "designBounds": [
+          115,
+          2030,
+          134,
+          2060
+        ],
+        "appBounds": [
+          114,
+          2030,
+          134,
+          2060
+        ],
+        "differences": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "light",
+        "group": "12/3（木）の空き時間",
+        "char": "/",
+        "designBounds": [
+          139,
+          2029,
+          152,
+          2064
+        ],
+        "appBounds": [
+          139,
+          2029,
+          152,
+          2064
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "light",
+        "group": "12/3（木）の空き時間",
+        "char": "3",
+        "designBounds": [
+          157,
+          2030,
+          178,
+          2060
+        ],
+        "appBounds": [
+          157,
+          2030,
+          178,
+          2060
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "light",
+        "group": "12/3（木）の空き時間",
+        "char": "（",
+        "designBounds": [
+          210,
+          2025,
+          221,
+          2064
+        ],
+        "appBounds": [
+          209,
+          2025,
+          220,
+          2064
+        ],
+        "differences": [
+          -1,
+          0,
+          -1,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "light",
+        "group": "12/3（木）の空き時間",
+        "char": "木",
+        "designBounds": [
+          225,
+          2026,
+          263,
+          2063
+        ],
+        "appBounds": [
+          225,
+          2026,
+          263,
+          2063
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "light",
+        "group": "12/3（木）の空き時間",
+        "char": "）",
+        "designBounds": [
+          267,
+          2025,
+          278,
+          2064
+        ],
+        "appBounds": [
+          267,
+          2025,
+          278,
+          2064
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "light",
+        "group": "12/3（木）の空き時間",
+        "char": "の",
+        "designBounds": [
+          311,
+          2030,
+          345,
+          2061
+        ],
+        "appBounds": [
+          310,
+          2030,
+          345,
+          2061
+        ],
+        "differences": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "light",
+        "group": "12/3（木）の空き時間",
+        "char": "空",
+        "designBounds": [
+          352,
+          2026,
+          388,
+          2062
+        ],
+        "appBounds": [
+          351,
+          2026,
+          388,
+          2062
+        ],
+        "differences": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "light",
+        "group": "12/3（木）の空き時間",
+        "char": "き",
+        "designBounds": [
+          397,
+          2027,
+          427,
+          2062
+        ],
+        "appBounds": [
+          397,
+          2027,
+          426,
+          2062
+        ],
+        "differences": [
+          0,
+          0,
+          -1,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "light",
+        "group": "12/3（木）の空き時間",
+        "char": "時",
+        "designBounds": [
+          437,
+          2026,
+          473,
+          2063
+        ],
+        "appBounds": [
+          436,
+          2026,
+          472,
+          2063
+        ],
+        "differences": [
+          -1,
+          0,
+          -1,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "light",
+        "group": "12/3（木）の空き時間",
+        "char": "間",
+        "designBounds": [
+          479,
+          2027,
+          513,
+          2063
+        ],
+        "appBounds": [
+          478,
+          2027,
+          513,
+          2063
+        ],
+        "differences": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "light",
+        "group": "選んだ候補 · 3 件",
+        "char": "選",
+        "designBounds": [
+          85,
+          2429,
+          124,
+          2465
+        ],
+        "appBounds": [
+          85,
+          2429,
+          124,
+          2465
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "light",
+        "group": "選んだ候補 · 3 件",
+        "char": "ん",
+        "designBounds": [
+          129,
+          2429,
+          165,
+          2463
+        ],
+        "appBounds": [
+          129,
+          2429,
+          165,
+          2463
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "light",
+        "group": "選んだ候補 · 3 件",
+        "char": "だ",
+        "designBounds": [
+          171,
+          2428,
+          206,
+          2464
+        ],
+        "appBounds": [
+          171,
+          2428,
+          206,
+          2464
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "light",
+        "group": "選んだ候補 · 3 件",
+        "char": "候",
+        "designBounds": [
+          211,
+          2428,
+          250,
+          2465
+        ],
+        "appBounds": [
+          211,
+          2428,
+          250,
+          2465
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "light",
+        "group": "選んだ候補 · 3 件",
+        "char": "補",
+        "designBounds": [
+          253,
+          2427,
+          291,
+          2465
+        ],
+        "appBounds": [
+          253,
+          2427,
+          291,
+          2465
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "light",
+        "group": "選んだ候補 · 3 件",
+        "char": "·",
+        "designBounds": [
+          309,
+          2445,
+          314,
+          2451
+        ],
+        "appBounds": [
+          309,
+          2445,
+          314,
+          2451
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "light",
+        "group": "選んだ候補 · 3 件",
+        "char": "3",
+        "designBounds": [
+          333,
+          2432,
+          354,
+          2462
+        ],
+        "appBounds": [
+          332,
+          2432,
+          353,
+          2462
+        ],
+        "differences": [
+          -1,
+          0,
+          -1,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "light",
+        "group": "選んだ候補 · 3 件",
+        "char": "件",
+        "designBounds": [
+          370,
+          2427,
+          408,
+          2465
+        ],
+        "appBounds": [
+          369,
+          2428,
+          407,
+          2465
+        ],
+        "differences": [
+          -1,
+          1,
+          -1,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "dark",
+        "group": "12/3（木）の空き時間",
+        "char": "1",
+        "designBounds": [
+          88,
+          2030,
+          107,
+          2060
+        ],
+        "appBounds": [
+          88,
+          2030,
+          107,
+          2060
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "dark",
+        "group": "12/3（木）の空き時間",
+        "char": "2",
+        "designBounds": [
+          114,
+          2030,
+          134,
+          2060
+        ],
+        "appBounds": [
+          114,
+          2030,
+          134,
+          2060
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "dark",
+        "group": "12/3（木）の空き時間",
+        "char": "/",
+        "designBounds": [
+          139,
+          2029,
+          152,
+          2065
+        ],
+        "appBounds": [
+          139,
+          2029,
+          152,
+          2065
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "dark",
+        "group": "12/3（木）の空き時間",
+        "char": "3",
+        "designBounds": [
+          157,
+          2030,
+          178,
+          2060
+        ],
+        "appBounds": [
+          156,
+          2030,
+          178,
+          2060
+        ],
+        "differences": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "dark",
+        "group": "12/3（木）の空き時間",
+        "char": "（",
+        "designBounds": [
+          210,
+          2025,
+          221,
+          2064
+        ],
+        "appBounds": [
+          209,
+          2025,
+          220,
+          2064
+        ],
+        "differences": [
+          -1,
+          0,
+          -1,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "dark",
+        "group": "12/3（木）の空き時間",
+        "char": "木",
+        "designBounds": [
+          225,
+          2026,
+          263,
+          2063
+        ],
+        "appBounds": [
+          224,
+          2026,
+          263,
+          2063
+        ],
+        "differences": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "dark",
+        "group": "12/3（木）の空き時間",
+        "char": "）",
+        "designBounds": [
+          267,
+          2025,
+          278,
+          2064
+        ],
+        "appBounds": [
+          267,
+          2025,
+          278,
+          2064
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "dark",
+        "group": "12/3（木）の空き時間",
+        "char": "の",
+        "designBounds": [
+          311,
+          2029,
+          345,
+          2061
+        ],
+        "appBounds": [
+          310,
+          2029,
+          345,
+          2061
+        ],
+        "differences": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "dark",
+        "group": "12/3（木）の空き時間",
+        "char": "空",
+        "designBounds": [
+          352,
+          2026,
+          388,
+          2062
+        ],
+        "appBounds": [
+          351,
+          2026,
+          388,
+          2062
+        ],
+        "differences": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "dark",
+        "group": "12/3（木）の空き時間",
+        "char": "き",
+        "designBounds": [
+          397,
+          2027,
+          427,
+          2062
+        ],
+        "appBounds": [
+          396,
+          2027,
+          426,
+          2062
+        ],
+        "differences": [
+          -1,
+          0,
+          -1,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "dark",
+        "group": "12/3（木）の空き時間",
+        "char": "時",
+        "designBounds": [
+          437,
+          2026,
+          473,
+          2063
+        ],
+        "appBounds": [
+          436,
+          2026,
+          472,
+          2063
+        ],
+        "differences": [
+          -1,
+          0,
+          -1,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "dark",
+        "group": "12/3（木）の空き時間",
+        "char": "間",
+        "designBounds": [
+          479,
+          2027,
+          513,
+          2063
+        ],
+        "appBounds": [
+          478,
+          2027,
+          513,
+          2063
+        ],
+        "differences": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "dark",
+        "group": "選んだ候補 · 3 件",
+        "char": "選",
+        "designBounds": [
+          85,
+          2429,
+          124,
+          2465
+        ],
+        "appBounds": [
+          85,
+          2429,
+          124,
+          2465
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "dark",
+        "group": "選んだ候補 · 3 件",
+        "char": "ん",
+        "designBounds": [
+          129,
+          2429,
+          165,
+          2463
+        ],
+        "appBounds": [
+          129,
+          2429,
+          165,
+          2463
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "dark",
+        "group": "選んだ候補 · 3 件",
+        "char": "だ",
+        "designBounds": [
+          171,
+          2428,
+          206,
+          2464
+        ],
+        "appBounds": [
+          171,
+          2428,
+          206,
+          2464
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "dark",
+        "group": "選んだ候補 · 3 件",
+        "char": "候",
+        "designBounds": [
+          211,
+          2428,
+          250,
+          2465
+        ],
+        "appBounds": [
+          211,
+          2428,
+          250,
+          2465
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "dark",
+        "group": "選んだ候補 · 3 件",
+        "char": "補",
+        "designBounds": [
+          253,
+          2427,
+          291,
+          2466
+        ],
+        "appBounds": [
+          253,
+          2427,
+          291,
+          2466
+        ],
+        "differences": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 0
+      },
+      {
+        "theme": "dark",
+        "group": "選んだ候補 · 3 件",
+        "char": "·",
+        "designBounds": [
+          309,
+          2445,
+          314,
+          2451
+        ],
+        "appBounds": [
+          308,
+          2445,
+          314,
+          2451
+        ],
+        "differences": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "dark",
+        "group": "選んだ候補 · 3 件",
+        "char": "3",
+        "designBounds": [
+          332,
+          2432,
+          354,
+          2462
+        ],
+        "appBounds": [
+          331,
+          2432,
+          353,
+          2462
+        ],
+        "differences": [
+          -1,
+          0,
+          -1,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      },
+      {
+        "theme": "dark",
+        "group": "選んだ候補 · 3 件",
+        "char": "件",
+        "designBounds": [
+          369,
+          2427,
+          408,
+          2465
+        ],
+        "appBounds": [
+          369,
+          2427,
+          407,
+          2465
+        ],
+        "differences": [
+          0,
+          0,
+          -1,
+          0
+        ],
+        "maxEdgeDifferenceDevicePixels": 1
+      }
+    ]
+  },
+  "colorChecks": {
+    "method": "3x original PNG solid RGB counts inside DOM-positioned glyph/icon rectangles; native +3pt and scroll -220pt alignment. CSS computed dark selected date/time color #000000; chip icon stroke #6a7bdf. Expected color must have solid pixels and old incorrect color must have none.",
+    "measurements": [
+      {
+        "name": "selected-day-text",
+        "rect": [
+          232,
+          462,
+          22,
+          22
+        ],
+        "expected": "#000000",
+        "rejected": "#ffffff",
+        "side": "design",
+        "file": "/tmp/orbit-C3-v2/round5/todo-18-end-dark-design.png",
+        "expectedSolidPixels": 244,
+        "rejectedSolidPixels": 0,
+        "pass": true
+      },
+      {
+        "name": "selected-day-text",
+        "rect": [
+          232,
+          462,
+          22,
+          22
+        ],
+        "expected": "#000000",
+        "rejected": "#ffffff",
+        "side": "app@3x",
+        "file": "/tmp/orbit-C3-v2/round5/todo-18-end-dark-app@3x.png",
+        "expectedSolidPixels": 243,
+        "rejectedSolidPixels": 0,
+        "pass": true
+      },
+      {
+        "name": "selected-time-text",
+        "rect": [
+          293,
+          716,
+          59,
+          20
+        ],
+        "expected": "#000000",
+        "rejected": "#ffffff",
+        "side": "design",
+        "file": "/tmp/orbit-C3-v2/round5/todo-18-end-dark-design.png",
+        "expectedSolidPixels": 1029,
+        "rejectedSolidPixels": 0,
+        "pass": true
+      },
+      {
+        "name": "selected-time-text",
+        "rect": [
+          293,
+          716,
+          59,
+          20
+        ],
+        "expected": "#000000",
+        "rejected": "#ffffff",
+        "side": "app@3x",
+        "file": "/tmp/orbit-C3-v2/round5/todo-18-end-dark-app@3x.png",
+        "expectedSolidPixels": 1035,
+        "rejectedSolidPixels": 0,
+        "pass": true
+      },
+      {
+        "name": "chosen-close-icon",
+        "rect": [
+          135,
+          850,
+          16,
+          16
+        ],
+        "expected": "#6a7bdf",
+        "rejected": "#a9b7f0",
+        "side": "design",
+        "file": "/tmp/orbit-C3-v2/round5/todo-18-end-dark-design.png",
+        "expectedSolidPixels": 112,
+        "rejectedSolidPixels": 0,
+        "pass": true
+      },
+      {
+        "name": "chosen-close-icon",
+        "rect": [
+          135,
+          850,
+          16,
+          16
+        ],
+        "expected": "#6a7bdf",
+        "rejected": "#a9b7f0",
+        "side": "app@3x",
+        "file": "/tmp/orbit-C3-v2/round5/todo-18-end-dark-app@3x.png",
+        "expectedSolidPixels": 36,
+        "rejectedSolidPixels": 0,
+        "pass": true
+      }
+    ]
+  },
+  "ellipsisEvidenceFile": "task-todo-ellipsis-3x.json",
+  "rasterBandsPerBoardTheme": {
+    "9-light": 4,
+    "9-dark": 3,
+    "10-light": 3,
+    "10-dark": 2,
+    "11-light": 5,
+    "11-dark": 6,
+    "12-light": 4,
+    "12-dark": 4,
+    "13-light": 7,
+    "13-dark": 7,
+    "16-light": 2,
+    "16-dark": 2,
+    "17-light": 3,
+    "17-dark": 3,
+    "18-light": 4,
+    "18-dark": 7,
+    "19-light": 4,
+    "19-dark": 4,
+    "20-light": 1,
+    "20-dark": 1,
+    "21-light": 7,
+    "21-dark": 7
+  },
+  "measurements": [
+    {
+      "key": "todo-9-light-page",
+      "board": "9",
+      "theme": "light",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0093,
+      "bandRaw": 0.0515,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "3 日前の面談 · 「製造業の販路を探している」",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-9-light-page",
+      "board": "9",
+      "theme": "light",
+      "band": 6,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        540,
+        630
+      ],
+      "designYDevicePixels": [
+        672,
+        762
+      ],
+      "appYDevicePixels": [
+        681,
+        771
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0093,
+      "bandRaw": 0.0337,
+      "kind": "raster",
+      "reason": "草稿对象、表单文字与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-9-light-page",
+      "board": "9",
+      "theme": "light",
+      "band": 15,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        1350,
+        1440
+      ],
+      "designYDevicePixels": [
+        1482,
+        1572
+      ],
+      "appYDevicePixels": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0093,
+      "bandRaw": 0.0665,
+      "kind": "raster",
+      "reason": "草稿对象、表单文字与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-9-light-bar",
+      "board": "9",
+      "theme": "light",
+      "band": 2,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        180,
+        264
+      ],
+      "designYDevicePixels": [
+        2493,
+        2577
+      ],
+      "appYDevicePixels": [
+        2322,
+        2406
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0124,
+      "bandRaw": 0.0225,
+      "kind": "raster",
+      "reason": "草稿对象、表单文字与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-9-dark-page",
+      "board": "9",
+      "theme": "dark",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0095,
+      "bandRaw": 0.0523,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "3 日前の面談 · 「製造業の販路を探している」",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-9-dark-page",
+      "board": "9",
+      "theme": "dark",
+      "band": 6,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        540,
+        630
+      ],
+      "designYDevicePixels": [
+        672,
+        762
+      ],
+      "appYDevicePixels": [
+        681,
+        771
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0095,
+      "bandRaw": 0.0332,
+      "kind": "raster",
+      "reason": "草稿对象、表单文字与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-9-dark-page",
+      "board": "9",
+      "theme": "dark",
+      "band": 15,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        1350,
+        1440
+      ],
+      "designYDevicePixels": [
+        1482,
+        1572
+      ],
+      "appYDevicePixels": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0095,
+      "bandRaw": 0.065,
+      "kind": "raster",
+      "reason": "草稿对象、表单文字与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-9-end-light-page",
+      "board": "9",
+      "theme": "light",
+      "band": 7,
+      "source": "/tmp/orbit-C3-v2/round2",
+      "bandYDevicePixels": [
+        630,
+        720
+      ],
+      "designYDevicePixels": [
+        1482,
+        1572
+      ],
+      "appYDevicePixels": [
+        1275,
+        1365
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0071,
+      "bandRaw": 0.0665,
+      "kind": "raster",
+      "reason": "草稿对象、表单文字与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-9-end-dark-page",
+      "board": "9",
+      "theme": "dark",
+      "band": 7,
+      "source": "/tmp/orbit-C3-v2/round2",
+      "bandYDevicePixels": [
+        630,
+        720
+      ],
+      "designYDevicePixels": [
+        1482,
+        1572
+      ],
+      "appYDevicePixels": [
+        1275,
+        1365
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0076,
+      "bandRaw": 0.065,
+      "kind": "raster",
+      "reason": "草稿对象、表单文字与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-10-light-page",
+      "board": "10",
+      "theme": "light",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0052,
+      "bandRaw": 0.053,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "3 日前の面談 · 「製造業の販路を探している」",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-10-light-page",
+      "board": "10",
+      "theme": "light",
+      "band": 8,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        720,
+        810
+      ],
+      "designYDevicePixels": [
+        852,
+        942
+      ],
+      "appYDevicePixels": [
+        861,
+        951
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0052,
+      "bandRaw": 0.0322,
+      "kind": "raster",
+      "reason": "草稿对象、不可用提示、表单文字与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-10-light-bar",
+      "board": "10",
+      "theme": "light",
+      "band": 2,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        180,
+        264
+      ],
+      "designYDevicePixels": [
+        2595,
+        2679
+      ],
+      "appYDevicePixels": [
+        2322,
+        2406
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0124,
+      "bandRaw": 0.0225,
+      "kind": "raster",
+      "reason": "草稿对象、不可用提示、表单文字与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-10-dark-page",
+      "board": "10",
+      "theme": "dark",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0053,
+      "bandRaw": 0.0523,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "3 日前の面談 · 「製造業の販路を探している」",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-10-dark-page",
+      "board": "10",
+      "theme": "dark",
+      "band": 8,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        720,
+        810
+      ],
+      "designYDevicePixels": [
+        852,
+        942
+      ],
+      "appYDevicePixels": [
+        861,
+        951
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0053,
+      "bandRaw": 0.0317,
+      "kind": "raster",
+      "reason": "草稿对象、不可用提示、表单文字与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-10-end-light-page",
+      "board": "10",
+      "theme": "light",
+      "band": 0,
+      "source": "/tmp/orbit-C3-v2/round2",
+      "bandYDevicePixels": [
+        0,
+        90
+      ],
+      "designYDevicePixels": [
+        852,
+        942
+      ],
+      "appYDevicePixels": [
+        543,
+        633
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0025,
+      "bandRaw": 0.0322,
+      "kind": "raster",
+      "reason": "草稿对象、不可用提示、表单文字与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-10-end-dark-page",
+      "board": "10",
+      "theme": "dark",
+      "band": 0,
+      "source": "/tmp/orbit-C3-v2/round2",
+      "bandYDevicePixels": [
+        0,
+        90
+      ],
+      "designYDevicePixels": [
+        852,
+        942
+      ],
+      "appYDevicePixels": [
+        543,
+        633
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0025,
+      "bandRaw": 0.0317,
+      "kind": "raster",
+      "reason": "草稿对象、不可用提示、表单文字与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-11-light-page",
+      "board": "11",
+      "theme": "light",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0133,
+      "bandRaw": 0.0346,
+      "kind": "raster",
+      "reason": "送信确认、Task 摘要和判断行；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-11-light-page",
+      "board": "11",
+      "theme": "light",
+      "band": 9,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        810,
+        900
+      ],
+      "designYDevicePixels": [
+        942,
+        1032
+      ],
+      "appYDevicePixels": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0133,
+      "bandRaw": 0.0305,
+      "kind": "raster",
+      "reason": "送信确认、Task 摘要和判断行；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-11-light-page",
+      "board": "11",
+      "theme": "light",
+      "band": 10,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        900,
+        990
+      ],
+      "designYDevicePixels": [
+        1032,
+        1122
+      ],
+      "appYDevicePixels": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0133,
+      "bandRaw": 0.0346,
+      "kind": "raster",
+      "reason": "送信确认、Task 摘要和判断行；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-11-light-page",
+      "board": "11",
+      "theme": "light",
+      "band": 15,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        1350,
+        1440
+      ],
+      "designYDevicePixels": [
+        1482,
+        1572
+      ],
+      "appYDevicePixels": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0133,
+      "bandRaw": 0.0256,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "松井さんに伊藤さんを紹介する",
+          "max": 13
+        }
+      ]
+    },
+    {
+      "key": "todo-11-light-page",
+      "board": "11",
+      "theme": "light",
+      "band": 16,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        1440,
+        1530
+      ],
+      "designYDevicePixels": [
+        1572,
+        1662
+      ],
+      "appYDevicePixels": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0133,
+      "bandRaw": 0.0206,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-11-light-page",
+      "board": "11",
+      "theme": "light",
+      "band": 17,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        1530,
+        1620
+      ],
+      "designYDevicePixels": [
+        1662,
+        1752
+      ],
+      "appYDevicePixels": [
+        1671,
+        1761
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0133,
+      "bandRaw": 0.049,
+      "kind": "raster",
+      "reason": "送信确认、Task 摘要和判断行；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-11-light-page",
+      "board": "11",
+      "theme": "light",
+      "band": 20,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        1800,
+        1890
+      ],
+      "designYDevicePixels": [
+        1932,
+        2022
+      ],
+      "appYDevicePixels": [
+        1941,
+        2031
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0133,
+      "bandRaw": 0.03,
+      "kind": "raster",
+      "reason": "送信确认、Task 摘要和判断行；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-11-dark-page",
+      "board": "11",
+      "theme": "dark",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0135,
+      "bandRaw": 0.0395,
+      "kind": "raster",
+      "reason": "送信确认、Task 摘要和判断行；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-11-dark-page",
+      "board": "11",
+      "theme": "dark",
+      "band": 9,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        810,
+        900
+      ],
+      "designYDevicePixels": [
+        942,
+        1032
+      ],
+      "appYDevicePixels": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0135,
+      "bandRaw": 0.0292,
+      "kind": "raster",
+      "reason": "送信确认、Task 摘要和判断行；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-11-dark-page",
+      "board": "11",
+      "theme": "dark",
+      "band": 10,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        900,
+        990
+      ],
+      "designYDevicePixels": [
+        1032,
+        1122
+      ],
+      "appYDevicePixels": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0135,
+      "bandRaw": 0.0344,
+      "kind": "raster",
+      "reason": "送信确认、Task 摘要和判断行；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-11-dark-page",
+      "board": "11",
+      "theme": "dark",
+      "band": 15,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        1350,
+        1440
+      ],
+      "designYDevicePixels": [
+        1482,
+        1572
+      ],
+      "appYDevicePixels": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0135,
+      "bandRaw": 0.0264,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "松井さんに伊藤さんを紹介する",
+          "max": 13
+        }
+      ]
+    },
+    {
+      "key": "todo-11-dark-page",
+      "board": "11",
+      "theme": "dark",
+      "band": 16,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        1440,
+        1530
+      ],
+      "designYDevicePixels": [
+        1572,
+        1662
+      ],
+      "appYDevicePixels": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0135,
+      "bandRaw": 0.0215,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-11-dark-page",
+      "board": "11",
+      "theme": "dark",
+      "band": 17,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        1530,
+        1620
+      ],
+      "designYDevicePixels": [
+        1662,
+        1752
+      ],
+      "appYDevicePixels": [
+        1671,
+        1761
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0135,
+      "bandRaw": 0.0472,
+      "kind": "raster",
+      "reason": "送信确认、Task 摘要和判断行；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-11-dark-page",
+      "board": "11",
+      "theme": "dark",
+      "band": 19,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        1710,
+        1800
+      ],
+      "designYDevicePixels": [
+        1842,
+        1932
+      ],
+      "appYDevicePixels": [
+        1851,
+        1941
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0135,
+      "bandRaw": 0.0203,
+      "kind": "raster",
+      "reason": "送信确认、Task 摘要和判断行；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-11-dark-page",
+      "board": "11",
+      "theme": "dark",
+      "band": 20,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        1800,
+        1890
+      ],
+      "designYDevicePixels": [
+        1932,
+        2022
+      ],
+      "appYDevicePixels": [
+        1941,
+        2031
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0135,
+      "bandRaw": 0.0303,
+      "kind": "raster",
+      "reason": "送信确认、Task 摘要和判断行；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-12-light-page",
+      "board": "12",
+      "theme": "light",
+      "band": 4,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        360,
+        450
+      ],
+      "designYDevicePixels": [
+        492,
+        582
+      ],
+      "appYDevicePixels": [
+        501,
+        591
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0114,
+      "bandRaw": 0.0415,
+      "kind": "raster",
+      "reason": "完成行、删除线和说明文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-12-light-page",
+      "board": "12",
+      "theme": "light",
+      "band": 6,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        540,
+        630
+      ],
+      "designYDevicePixels": [
+        672,
+        762
+      ],
+      "appYDevicePixels": [
+        681,
+        771
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0114,
+      "bandRaw": 0.0256,
+      "kind": "raster",
+      "reason": "完成行、删除线和说明文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-12-light-page",
+      "board": "12",
+      "theme": "light",
+      "band": 10,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        900,
+        990
+      ],
+      "designYDevicePixels": [
+        1032,
+        1122
+      ],
+      "appYDevicePixels": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0114,
+      "bandRaw": 0.0444,
+      "kind": "raster",
+      "reason": "完成行、删除线和说明文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-12-light-page",
+      "board": "12",
+      "theme": "light",
+      "band": 14,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        1260,
+        1350
+      ],
+      "designYDevicePixels": [
+        1392,
+        1482
+      ],
+      "appYDevicePixels": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0114,
+      "bandRaw": 0.0312,
+      "kind": "raster",
+      "reason": "完成行、删除线和说明文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-12-dark-page",
+      "board": "12",
+      "theme": "dark",
+      "band": 4,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        360,
+        450
+      ],
+      "designYDevicePixels": [
+        492,
+        582
+      ],
+      "appYDevicePixels": [
+        501,
+        591
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.0304,
+      "kind": "raster",
+      "reason": "完成行、删除线和说明文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-12-dark-page",
+      "board": "12",
+      "theme": "dark",
+      "band": 6,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        540,
+        630
+      ],
+      "designYDevicePixels": [
+        672,
+        762
+      ],
+      "appYDevicePixels": [
+        681,
+        771
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.0246,
+      "kind": "raster",
+      "reason": "完成行、删除线和说明文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-12-dark-page",
+      "board": "12",
+      "theme": "dark",
+      "band": 10,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        900,
+        990
+      ],
+      "designYDevicePixels": [
+        1032,
+        1122
+      ],
+      "appYDevicePixels": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.0432,
+      "kind": "raster",
+      "reason": "完成行、删除线和说明文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-12-dark-page",
+      "board": "12",
+      "theme": "dark",
+      "band": 14,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        1260,
+        1350
+      ],
+      "designYDevicePixels": [
+        1392,
+        1482
+      ],
+      "appYDevicePixels": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.029,
+      "kind": "raster",
+      "reason": "完成行、删除线和说明文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-light-page",
+      "board": "13",
+      "theme": "light",
+      "band": 4,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        360,
+        450
+      ],
+      "designYDevicePixels": [
+        492,
+        582
+      ],
+      "appYDevicePixels": [
+        501,
+        591
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0216,
+      "bandRaw": 0.0437,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-light-page",
+      "board": "13",
+      "theme": "light",
+      "band": 8,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        720,
+        810
+      ],
+      "designYDevicePixels": [
+        852,
+        942
+      ],
+      "appYDevicePixels": [
+        861,
+        951
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0216,
+      "bandRaw": 0.0683,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-light-page",
+      "board": "13",
+      "theme": "light",
+      "band": 10,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        900,
+        990
+      ],
+      "designYDevicePixels": [
+        1032,
+        1122
+      ],
+      "appYDevicePixels": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0216,
+      "bandRaw": 0.0362,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-light-page",
+      "board": "13",
+      "theme": "light",
+      "band": 12,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        1080,
+        1170
+      ],
+      "designYDevicePixels": [
+        1212,
+        1302
+      ],
+      "appYDevicePixels": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0216,
+      "bandRaw": 0.047,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-light-page",
+      "board": "13",
+      "theme": "light",
+      "band": 14,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        1260,
+        1350
+      ],
+      "designYDevicePixels": [
+        1392,
+        1482
+      ],
+      "appYDevicePixels": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0216,
+      "bandRaw": 0.0323,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-light-page",
+      "board": "13",
+      "theme": "light",
+      "band": 16,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        1440,
+        1530
+      ],
+      "designYDevicePixels": [
+        1572,
+        1662
+      ],
+      "appYDevicePixels": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0216,
+      "bandRaw": 0.0698,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-light-page",
+      "board": "13",
+      "theme": "light",
+      "band": 18,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        1620,
+        1710
+      ],
+      "designYDevicePixels": [
+        1752,
+        1842
+      ],
+      "appYDevicePixels": [
+        1761,
+        1851
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0216,
+      "bandRaw": 0.0697,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-dark-page",
+      "board": "13",
+      "theme": "dark",
+      "band": 4,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        360,
+        450
+      ],
+      "designYDevicePixels": [
+        492,
+        582
+      ],
+      "appYDevicePixels": [
+        501,
+        591
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0212,
+      "bandRaw": 0.042,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-dark-page",
+      "board": "13",
+      "theme": "dark",
+      "band": 8,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        720,
+        810
+      ],
+      "designYDevicePixels": [
+        852,
+        942
+      ],
+      "appYDevicePixels": [
+        861,
+        951
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0212,
+      "bandRaw": 0.0667,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-dark-page",
+      "board": "13",
+      "theme": "dark",
+      "band": 10,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        900,
+        990
+      ],
+      "designYDevicePixels": [
+        1032,
+        1122
+      ],
+      "appYDevicePixels": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0212,
+      "bandRaw": 0.0362,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-dark-page",
+      "board": "13",
+      "theme": "dark",
+      "band": 12,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        1080,
+        1170
+      ],
+      "designYDevicePixels": [
+        1212,
+        1302
+      ],
+      "appYDevicePixels": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0212,
+      "bandRaw": 0.045,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-dark-page",
+      "board": "13",
+      "theme": "dark",
+      "band": 14,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        1260,
+        1350
+      ],
+      "designYDevicePixels": [
+        1392,
+        1482
+      ],
+      "appYDevicePixels": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0212,
+      "bandRaw": 0.0321,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-dark-page",
+      "board": "13",
+      "theme": "dark",
+      "band": 16,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        1440,
+        1530
+      ],
+      "designYDevicePixels": [
+        1572,
+        1662
+      ],
+      "appYDevicePixels": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0212,
+      "bandRaw": 0.0688,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-13-dark-page",
+      "board": "13",
+      "theme": "dark",
+      "band": 18,
+      "source": "/tmp/orbit-C3-v2/baseline",
+      "bandYDevicePixels": [
+        1620,
+        1710
+      ],
+      "designYDevicePixels": [
+        1752,
+        1842
+      ],
+      "appYDevicePixels": [
+        1761,
+        1851
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0212,
+      "bandRaw": 0.0682,
+      "kind": "raster",
+      "reason": "任务行文字、标签和 Toast；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-16-light-sheet",
+      "board": "16",
+      "theme": "light",
+      "band": 2,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        180,
+        270
+      ],
+      "designYDevicePixels": [
+        1938,
+        2028
+      ],
+      "appYDevicePixels": [
+        1938,
+        2028
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0099,
+      "bandRaw": 0.028,
+      "kind": "raster",
+      "reason": "改期面板对象、日期和确认文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-16-light-sheet",
+      "board": "16",
+      "theme": "light",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        2028,
+        2118
+      ],
+      "appYDevicePixels": [
+        2028,
+        2118
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0099,
+      "bandRaw": 0.0256,
+      "kind": "raster",
+      "reason": "改期面板对象、日期和确认文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-16-dark-sheet",
+      "board": "16",
+      "theme": "dark",
+      "band": 2,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        180,
+        270
+      ],
+      "designYDevicePixels": [
+        1938,
+        2028
+      ],
+      "appYDevicePixels": [
+        1938,
+        2028
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0096,
+      "bandRaw": 0.0293,
+      "kind": "raster",
+      "reason": "改期面板对象、日期和确认文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-16-dark-sheet",
+      "board": "16",
+      "theme": "dark",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/actual-view",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        2028,
+        2118
+      ],
+      "appYDevicePixels": [
+        2028,
+        2118
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0096,
+      "bandRaw": 0.025,
+      "kind": "raster",
+      "reason": "改期面板对象、日期和确认文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-17-light-page",
+      "board": "17",
+      "theme": "light",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0052,
+      "bandRaw": 0.0437,
+      "kind": "raster",
+      "reason": "跟进对象、选项、表单与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-17-light-bar",
+      "board": "17",
+      "theme": "light",
+      "band": 1,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        90,
+        180
+      ],
+      "designYDevicePixels": [
+        3243,
+        3333
+      ],
+      "appYDevicePixels": [
+        2313,
+        2403
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0119,
+      "bandRaw": 0.0237,
+      "kind": "raster",
+      "reason": "跟进对象、选项、表单与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-17-dark-page",
+      "board": "17",
+      "theme": "dark",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0059,
+      "bandRaw": 0.0395,
+      "kind": "raster",
+      "reason": "跟进对象、选项、表单与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-17-dark-bar",
+      "board": "17",
+      "theme": "dark",
+      "band": 1,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        90,
+        180
+      ],
+      "designYDevicePixels": [
+        3243,
+        3333
+      ],
+      "appYDevicePixels": [
+        2313,
+        2403
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0109,
+      "bandRaw": 0.0218,
+      "kind": "raster",
+      "reason": "跟进对象、选项、表单与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-17-end-light-page",
+      "board": "17",
+      "theme": "light",
+      "band": 17,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        1530,
+        1620
+      ],
+      "designYDevicePixels": [
+        2802,
+        2892
+      ],
+      "appYDevicePixels": [
+        1971,
+        2061
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0059,
+      "bandRaw": 0.0272,
+      "kind": "raster",
+      "reason": "跟进对象、选项、表单与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-17-end-dark-page",
+      "board": "17",
+      "theme": "dark",
+      "band": 17,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        1530,
+        1620
+      ],
+      "designYDevicePixels": [
+        2802,
+        2892
+      ],
+      "appYDevicePixels": [
+        1971,
+        2061
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0061,
+      "bandRaw": 0.0217,
+      "kind": "raster",
+      "reason": "跟进对象、选项、表单与按钮；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-18-light-page",
+      "board": "18",
+      "theme": "light",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0094,
+      "bandRaw": 0.0475,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "東亜テック CVC · 交換リクエストを承認済み",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-18-light-page",
+      "board": "18",
+      "theme": "light",
+      "band": 21,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        1890,
+        1980
+      ],
+      "designYDevicePixels": [
+        2022,
+        2112
+      ],
+      "appYDevicePixels": [
+        2031,
+        2121
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0094,
+      "bandRaw": 0.023,
+      "kind": "raster",
+      "reason": "日程对象、日历、时间格、分组标题及候选 chip；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-18-dark-page",
+      "board": "18",
+      "theme": "dark",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0114,
+      "bandRaw": 0.0438,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "東亜テック CVC · 交換リクエストを承認済み",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-18-dark-page",
+      "board": "18",
+      "theme": "dark",
+      "band": 18,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        1620,
+        1710
+      ],
+      "designYDevicePixels": [
+        1752,
+        1842
+      ],
+      "appYDevicePixels": [
+        1761,
+        1851
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0114,
+      "bandRaw": 0.0335,
+      "kind": "raster",
+      "reason": "日程对象、日历、时间格、分组标题及候选 chip；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-18-dark-page",
+      "board": "18",
+      "theme": "dark",
+      "band": 19,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        1710,
+        1800
+      ],
+      "designYDevicePixels": [
+        1842,
+        1932
+      ],
+      "appYDevicePixels": [
+        1851,
+        1941
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0114,
+      "bandRaw": 0.0232,
+      "kind": "raster",
+      "reason": "日程对象、日历、时间格、分组标题及候选 chip；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-18-dark-page",
+      "board": "18",
+      "theme": "dark",
+      "band": 21,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        1890,
+        1980
+      ],
+      "designYDevicePixels": [
+        2022,
+        2112
+      ],
+      "appYDevicePixels": [
+        2031,
+        2121
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0114,
+      "bandRaw": 0.0223,
+      "kind": "raster",
+      "reason": "日程对象、日历、时间格、分组标题及候选 chip；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-18-end-light-page",
+      "board": "18",
+      "theme": "light",
+      "band": 13,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        1170,
+        1260
+      ],
+      "designYDevicePixels": [
+        2142,
+        2232
+      ],
+      "appYDevicePixels": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0114,
+      "bandRaw": 0.0355,
+      "kind": "raster",
+      "reason": "日程对象、日历、时间格、分组标题及候选 chip；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-18-end-light-page",
+      "board": "18",
+      "theme": "light",
+      "band": 14,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        1260,
+        1350
+      ],
+      "designYDevicePixels": [
+        2232,
+        2322
+      ],
+      "appYDevicePixels": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0114,
+      "bandRaw": 0.0303,
+      "kind": "raster",
+      "reason": "日程对象、日历、时间格、分组标题及候选 chip；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-18-end-light-page",
+      "board": "18",
+      "theme": "light",
+      "band": 17,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        1530,
+        1620
+      ],
+      "designYDevicePixels": [
+        2502,
+        2592
+      ],
+      "appYDevicePixels": [
+        1851,
+        1941
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0114,
+      "bandRaw": 0.0278,
+      "kind": "raster",
+      "reason": "日程对象、日历、时间格、分组标题及候选 chip；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-18-end-dark-page",
+      "board": "18",
+      "theme": "dark",
+      "band": 10,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        900,
+        990
+      ],
+      "designYDevicePixels": [
+        1872,
+        1962
+      ],
+      "appYDevicePixels": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0135,
+      "bandRaw": 0.0232,
+      "kind": "raster",
+      "reason": "日程对象、日历、时间格、分组标题及候选 chip；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-18-end-dark-page",
+      "board": "18",
+      "theme": "dark",
+      "band": 13,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        1170,
+        1260
+      ],
+      "designYDevicePixels": [
+        2142,
+        2232
+      ],
+      "appYDevicePixels": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0135,
+      "bandRaw": 0.0358,
+      "kind": "raster",
+      "reason": "日程对象、日历、时间格、分组标题及候选 chip；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-18-end-dark-page",
+      "board": "18",
+      "theme": "dark",
+      "band": 14,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        1260,
+        1350
+      ],
+      "designYDevicePixels": [
+        2232,
+        2322
+      ],
+      "appYDevicePixels": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0135,
+      "bandRaw": 0.0298,
+      "kind": "raster",
+      "reason": "日程对象、日历、时间格、分组标题及候选 chip；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-18-end-dark-page",
+      "board": "18",
+      "theme": "dark",
+      "band": 17,
+      "source": "/tmp/orbit-C3-v2/round5",
+      "bandYDevicePixels": [
+        1530,
+        1620
+      ],
+      "designYDevicePixels": [
+        2502,
+        2592
+      ],
+      "appYDevicePixels": [
+        1851,
+        1941
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0135,
+      "bandRaw": 0.0258,
+      "kind": "raster",
+      "reason": "日程对象、日历、时间格、分组标题及候选 chip；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-19-light-page",
+      "board": "19",
+      "theme": "light",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0099,
+      "bandRaw": 0.0475,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "東亜テック CVC · 交換リクエストを承認済み",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-19-light-page",
+      "board": "19",
+      "theme": "light",
+      "band": 9,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        810,
+        900
+      ],
+      "designYDevicePixels": [
+        942,
+        1032
+      ],
+      "appYDevicePixels": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0099,
+      "bandRaw": 0.0358,
+      "kind": "raster",
+      "reason": "日程确认值、链接、候选 chip 和提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-19-light-page",
+      "board": "19",
+      "theme": "light",
+      "band": 12,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        1080,
+        1170
+      ],
+      "designYDevicePixels": [
+        1212,
+        1302
+      ],
+      "appYDevicePixels": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0099,
+      "bandRaw": 0.0227,
+      "kind": "raster",
+      "reason": "日程确认值、链接、候选 chip 和提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-19-light-page",
+      "board": "19",
+      "theme": "light",
+      "band": 13,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        1170,
+        1260
+      ],
+      "designYDevicePixels": [
+        1302,
+        1392
+      ],
+      "appYDevicePixels": [
+        1311,
+        1401
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0099,
+      "bandRaw": 0.0256,
+      "kind": "raster",
+      "reason": "日程确认值、链接、候选 chip 和提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-19-light-page",
+      "board": "19",
+      "theme": "light",
+      "band": 15,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        1350,
+        1440
+      ],
+      "designYDevicePixels": [
+        1482,
+        1572
+      ],
+      "appYDevicePixels": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0099,
+      "bandRaw": 0.0421,
+      "kind": "raster",
+      "reason": "日程确认值、链接、候选 chip 和提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-19-dark-page",
+      "board": "19",
+      "theme": "dark",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0095,
+      "bandRaw": 0.0437,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "東亜テック CVC · 交換リクエストを承認済み",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-19-dark-page",
+      "board": "19",
+      "theme": "dark",
+      "band": 9,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        810,
+        900
+      ],
+      "designYDevicePixels": [
+        942,
+        1032
+      ],
+      "appYDevicePixels": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0095,
+      "bandRaw": 0.0345,
+      "kind": "raster",
+      "reason": "日程确认值、链接、候选 chip 和提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-19-dark-page",
+      "board": "19",
+      "theme": "dark",
+      "band": 12,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        1080,
+        1170
+      ],
+      "designYDevicePixels": [
+        1212,
+        1302
+      ],
+      "appYDevicePixels": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0095,
+      "bandRaw": 0.022,
+      "kind": "raster",
+      "reason": "日程确认值、链接、候选 chip 和提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-19-dark-page",
+      "board": "19",
+      "theme": "dark",
+      "band": 13,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        1170,
+        1260
+      ],
+      "designYDevicePixels": [
+        1302,
+        1392
+      ],
+      "appYDevicePixels": [
+        1311,
+        1401
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0095,
+      "bandRaw": 0.0242,
+      "kind": "raster",
+      "reason": "日程确认值、链接、候选 chip 和提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-19-dark-page",
+      "board": "19",
+      "theme": "dark",
+      "band": 15,
+      "source": "/tmp/orbit-C3-v2/round3",
+      "bandYDevicePixels": [
+        1350,
+        1440
+      ],
+      "designYDevicePixels": [
+        1482,
+        1572
+      ],
+      "appYDevicePixels": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0095,
+      "bandRaw": 0.0415,
+      "kind": "raster",
+      "reason": "日程确认值、链接、候选 chip 和提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-20-end-light-page",
+      "board": "20",
+      "theme": "light",
+      "band": 18,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        1620,
+        1710
+      ],
+      "designYDevicePixels": [
+        2661,
+        2751
+      ],
+      "appYDevicePixels": [
+        2070,
+        2160
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0051,
+      "bandRaw": 0.0439,
+      "kind": "raster",
+      "reason": "空态示例与说明文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-20-end-dark-page",
+      "board": "20",
+      "theme": "dark",
+      "band": 18,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        1620,
+        1710
+      ],
+      "designYDevicePixels": [
+        2661,
+        2751
+      ],
+      "appYDevicePixels": [
+        2070,
+        2160
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.005,
+      "bandRaw": 0.0448,
+      "kind": "raster",
+      "reason": "空态示例与说明文字；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-light-page",
+      "board": "21",
+      "theme": "light",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": -5,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 5,
+      "regionRaw": 0.0129,
+      "bandRaw": 0.041,
+      "kind": "data",
+      "reason": "读取失败时今日/本周计数未知，按 Web 已裁定显示 –；设计示例仍为 0。只涉及数据计数，未更改布局。"
+    },
+    {
+      "key": "todo-21-light-page",
+      "board": "21",
+      "theme": "light",
+      "band": 13,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        1170,
+        1260
+      ],
+      "designYDevicePixels": [
+        1302,
+        1392
+      ],
+      "appYDevicePixels": [
+        1311,
+        1401
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0129,
+      "bandRaw": 0.0377,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-21-light-page",
+      "board": "21",
+      "theme": "light",
+      "band": 14,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        1260,
+        1350
+      ],
+      "designYDevicePixels": [
+        1392,
+        1482
+      ],
+      "appYDevicePixels": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0129,
+      "bandRaw": 0.0411,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-light-page",
+      "board": "21",
+      "theme": "light",
+      "band": 17,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        1530,
+        1620
+      ],
+      "designYDevicePixels": [
+        1662,
+        1752
+      ],
+      "appYDevicePixels": [
+        1671,
+        1761
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0129,
+      "bandRaw": 0.0474,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-light-page",
+      "board": "21",
+      "theme": "light",
+      "band": 21,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        1890,
+        1980
+      ],
+      "designYDevicePixels": [
+        2022,
+        2112
+      ],
+      "appYDevicePixels": [
+        2031,
+        2121
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0129,
+      "bandRaw": 0.0413,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-dark-page",
+      "board": "21",
+      "theme": "dark",
+      "band": 3,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        270,
+        360
+      ],
+      "designYDevicePixels": [
+        402,
+        492
+      ],
+      "appYDevicePixels": [
+        411,
+        501
+      ],
+      "dxDevicePixels": -5,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 5,
+      "regionRaw": 0.0134,
+      "bandRaw": 0.0452,
+      "kind": "data",
+      "reason": "读取失败时今日/本周计数未知，按 Web 已裁定显示 –；设计示例仍为 0。只涉及数据计数，未更改布局。"
+    },
+    {
+      "key": "todo-21-dark-page",
+      "board": "21",
+      "theme": "dark",
+      "band": 13,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        1170,
+        1260
+      ],
+      "designYDevicePixels": [
+        1302,
+        1392
+      ],
+      "appYDevicePixels": [
+        1311,
+        1401
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0134,
+      "bandRaw": 0.0393,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-21-dark-page",
+      "board": "21",
+      "theme": "dark",
+      "band": 14,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        1260,
+        1350
+      ],
+      "designYDevicePixels": [
+        1392,
+        1482
+      ],
+      "appYDevicePixels": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0134,
+      "bandRaw": 0.0396,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-dark-page",
+      "board": "21",
+      "theme": "dark",
+      "band": 17,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        1530,
+        1620
+      ],
+      "designYDevicePixels": [
+        1662,
+        1752
+      ],
+      "appYDevicePixels": [
+        1671,
+        1761
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0134,
+      "bandRaw": 0.0479,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-dark-page",
+      "board": "21",
+      "theme": "dark",
+      "band": 21,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        1890,
+        1980
+      ],
+      "designYDevicePixels": [
+        2022,
+        2112
+      ],
+      "appYDevicePixels": [
+        2031,
+        2121
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0134,
+      "bandRaw": 0.0408,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-end-light-page",
+      "board": "21",
+      "theme": "light",
+      "band": 0,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        0,
+        90
+      ],
+      "designYDevicePixels": [
+        1281,
+        1371
+      ],
+      "appYDevicePixels": [
+        450,
+        540
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.0445,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "松井さんに伊藤さんを紹介する",
+          "max": 13
+        },
+        {
+          "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-21-end-light-page",
+      "board": "21",
+      "theme": "light",
+      "band": 1,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        90,
+        180
+      ],
+      "designYDevicePixels": [
+        1371,
+        1461
+      ],
+      "appYDevicePixels": [
+        540,
+        630
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.025,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-end-light-page",
+      "board": "21",
+      "theme": "light",
+      "band": 2,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        180,
+        270
+      ],
+      "designYDevicePixels": [
+        1461,
+        1551
+      ],
+      "appYDevicePixels": [
+        630,
+        720
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.0356,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-end-light-page",
+      "board": "21",
+      "theme": "light",
+      "band": 4,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        360,
+        450
+      ],
+      "designYDevicePixels": [
+        1641,
+        1731
+      ],
+      "appYDevicePixels": [
+        810,
+        900
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.05,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-end-light-page",
+      "board": "21",
+      "theme": "light",
+      "band": 8,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        720,
+        810
+      ],
+      "designYDevicePixels": [
+        2001,
+        2091
+      ],
+      "appYDevicePixels": [
+        1170,
+        1260
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.0413,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-end-dark-page",
+      "board": "21",
+      "theme": "dark",
+      "band": 0,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        0,
+        90
+      ],
+      "designYDevicePixels": [
+        1281,
+        1371
+      ],
+      "appYDevicePixels": [
+        450,
+        540
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.0462,
+      "kind": "unresolved",
+      "reason": "Native ellipsis differs by 12–13 device pixels, exceeding the permitted 2; shared NsText/native truncation is outside C3 scope.",
+      "ellipsisChecks": [
+        {
+          "text": "松井さんに伊藤さんを紹介する",
+          "max": 13
+        },
+        {
+          "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+          "max": 12
+        }
+      ]
+    },
+    {
+      "key": "todo-21-end-dark-page",
+      "board": "21",
+      "theme": "dark",
+      "band": 1,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        90,
+        180
+      ],
+      "designYDevicePixels": [
+        1371,
+        1461
+      ],
+      "appYDevicePixels": [
+        540,
+        630
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.0241,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-end-dark-page",
+      "board": "21",
+      "theme": "dark",
+      "band": 2,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        180,
+        270
+      ],
+      "designYDevicePixels": [
+        1461,
+        1551
+      ],
+      "appYDevicePixels": [
+        630,
+        720
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.035,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-end-dark-page",
+      "board": "21",
+      "theme": "dark",
+      "band": 4,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        360,
+        450
+      ],
+      "designYDevicePixels": [
+        1641,
+        1731
+      ],
+      "appYDevicePixels": [
+        810,
+        900
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 0,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.0507,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    },
+    {
+      "key": "todo-21-end-dark-page",
+      "board": "21",
+      "theme": "dark",
+      "band": 8,
+      "source": "/tmp/orbit-C3-v2/round4",
+      "bandYDevicePixels": [
+        720,
+        810
+      ],
+      "designYDevicePixels": [
+        2001,
+        2091
+      ],
+      "appYDevicePixels": [
+        1170,
+        1260
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxProjectionOffsetDevicePixels": 1,
+      "regionRaw": 0.0104,
+      "bandRaw": 0.0406,
+      "kind": "raster",
+      "reason": "判断行、省略号和读取失败提示；已核对 triptych，内容、换行、控件及色块一致。"
+    }
+  ]
+}

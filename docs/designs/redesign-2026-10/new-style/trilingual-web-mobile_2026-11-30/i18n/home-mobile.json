@@ -69,11 +69,6 @@
   "en": "Promise",
   "src": "desktop"
  },
- "DD 資料の最新版を送ると伝えた": {
-  "zh": "说过会发最新版 DD 资料",
-  "en": "Promised DD deck",
-  "src": "claude-390"
- },
  "期限切れ": {
   "zh": "已过期",
   "en": "Expired",
@@ -89,11 +84,6 @@
   "en": "Thanks",
   "src": "desktop"
  },
- "3 日前の面談 · 下書きあり": {
-  "zh": "3 天前面谈过 · 已有草稿",
-  "en": "3 days ago · draft ready",
-  "src": "claude-390"
- },
  "今日": {
   "zh": " 今天",
   "en": " today",
@@ -107,11 +97,6 @@
  "プラン": {
   "zh": "计划",
   "en": "Plan",
-  "src": "desktop"
- },
- "Step 3 · 10/20 まで": {
-  "zh": "Step 3 · 10/20 前",
-  "en": "Step 3 · by 10/20",
   "src": "desktop"
  },
  "これからのイベント": {
@@ -307,11 +292,6 @@
  "求めている": {
   "zh": "在找",
   "en": "Looking for",
-  "src": "desktop"
- },
- "「見込み顧客」を紹介できる人 · 製造業": {
-  "zh": "能介绍「潜在客户」的人 · 制造业",
-  "en": "Can introduce \"prospects\" · Manufacturing",
   "src": "desktop"
  },
  "今週": {

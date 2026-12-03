@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createSourceFile, forEachChild, isJsxAttribute, isJsxOpeningElement, isJsxSelfClosingElement, isStringLiteral, ScriptKind, ScriptTarget, type Node } from "typescript";
 
-test("R20a replacement Todo and Calendar screens use the kit content inset", () => {
-  for (const path of ["src/screens/todo/TodoScreen.tsx", "src/screens/calendar/CalendarScreen.tsx"]) {
+test("remaining R20a Todo screen uses the kit content inset", () => {
+  for (const path of ["src/screens/todo/TodoScreen.tsx"]) {
     const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.Latest, true, ScriptKind.TSX);
     let openings = 0;
     const visit = (node: Node) => {

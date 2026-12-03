@@ -118,6 +118,8 @@ export const networkCopy = {
   logChannelMeeting: { ja: "対面", zh: "面谈", en: "In person", kind: "chip" },
   logChannelCall: { ja: "電話", zh: "电话", en: "Call", kind: "chip" },
   logChannelEvent: { ja: "イベントで", zh: "活动上遇到", en: "At an event", kind: "chip" },
+  logChannelEmail: { ja: "メール", zh: "邮件", en: "Email", kind: "chip" },
+  logChannelMessage: { ja: "メッセージ", zh: "聊天", en: "Message", kind: "chip" },
   logChannelOther: { ja: "その他", zh: "其他", en: "Other", kind: "chip" },
   logDate: { ja: "日付", zh: "日期", en: "Date", kind: "label" },
   logToday: { ja: "（今日）", zh: "（今天）", en: "(today)", kind: "label" },

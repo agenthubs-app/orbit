@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { AppointmentError, type AppointmentAggregate, type AppointmentCommand, type AppointmentProposalInput } from "../../../features/appointments/contract";
 import { createConfiguredAppointmentService } from "../../../features/appointments/runtime";
+import { createAppointmentSettingsGetHandler } from "./settings-handlers";
 import { failure, success } from "../../../shared/api/envelope";
 import { AppError, getHttpStatusForAppErrorCode } from "../../../shared/errors/app-error";
 import { authenticatedApiActorRequiredResponse, resolveAuthenticatedApiActor } from "../_shared/authenticated-actor";
@@ -142,6 +143,8 @@ export async function postAppointment(request: Request): Promise<Response> {
 }
 
 export async function getAppointment(_request: Request, context: { params: Promise<{ id: string }> }): Promise<Response> {
+  // Existing consumers compare GET with command receipts. Enrichment is opt-in.
+  if (new URL(_request.url).searchParams.get("view") === "settings") return createAppointmentSettingsGetHandler()(_request, context);
   try {
     const boundary = await actorAndService();
     if (!boundary) return authenticatedApiActorRequiredResponse("live");

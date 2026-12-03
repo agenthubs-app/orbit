@@ -11,7 +11,7 @@
 <script src="../../kit/ns.js?v=21"></script>
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
-<link rel="stylesheet" href="../../kit/ns-mobile.css?v=91">
+<link rel="stylesheet" href="../../kit/ns-mobile.css?v=92">
 <link rel="stylesheet" href="../../kit/ns-mobile-ext-mwt2.css?v=4">
 <style>
   .doc { min-width: 980px; }
@@ -31,7 +31,7 @@
   <div class="doc-head"><div>
     <div class="doc-kicker">Orbit · 2026-11-30 · 新风格 · Web 手机端（390）· Task 的カレンダー / プラン / メモ + 全部浮层</div>
     <h1>Task 詳細 · 手机网页版</h1>
-    <p>对应电脑版 task-detail-new-style.html 的每一块画板（另加 1 块「メモ · 詳細」承接电脑版右栏）。页头、页签、今日の一手、判断待ち、To-do 列表与 task-mobile.html 同一套写法；四个页签共用同一张主 KPI 卡（今日 3 件 + 本周每日完成迷你柱 + 期限行），切页签只换「页签下一行工具」：カレンダー = 今日 ‹ › + 月 / 週 / 日；To-do / メモ = 全宽搜索 + 絞り込み；プラン = 全宽目标切换。电脑版右栏一律按「最该做的事在前」插进主列。浮层规则：Popover / 菜单 / 确认（Modal S）→ 底部弹出面板（底部按钮等宽撑满，推荐在右）；右侧抽屉与 Modal M / L 的表单 → 整页（‹ 返回 + 标题，底部固定操作条；三个按钮放不下时次要的一行、推荐的撑满最下一行）；悬停不存在：行悬停「完了」→ 直接点勾。流程页（プランを作る）与整页弹层不画底部胶囊；一级页与二级对象页画底栏（高亮 Task）。日历：月格只画种类圆点，选中日的予定在下方卡片；周视图 7 列在 390 宽里放不下名字 → 日付ストリップ + 日ごとのリスト（对标 Google カレンダー 手机「スケジュール」）。</p>
+    <p>对应电脑版 task-detail-new-style.html 的每一块画板（另加 1 块「メモ · 詳細」承接电脑版右栏）。页头、页签、次の一手、判断待ち、To-do 列表与 task-mobile.html 同一套写法；四个页签共用同一张主 KPI 卡（今日 3 件 + 本周每日完成迷你柱 + 期限行），切页签只换「页签下一行工具」：カレンダー = 今日 ‹ › + 月 / 週 / 日；To-do / メモ = 全宽搜索 + 絞り込み；プラン = 全宽目标切换。电脑版右栏一律按「最该做的事在前」插进主列。浮层规则：Popover / 菜单 / 确认（Modal S）→ 底部弹出面板（底部按钮等宽撑满，推荐在右）；右侧抽屉与 Modal M / L 的表单 → 整页（‹ 返回 + 标题，底部固定操作条；三个按钮放不下时次要的一行、推荐的撑满最下一行）；悬停不存在：行悬停「完了」→ 直接点勾。流程页（プランを作る）与整页弹层不画底部胶囊；一级页与二级对象页画底栏（高亮 Task）。日历：月格只画种类圆点，选中日的予定在下方卡片；周视图 7 列在 390 宽里放不下名字 → 日付ストリップ + 日ごとのリスト（对标 Google カレンダー 手机「スケジュール」）。</p>
   </div></div>
   <div class="toc" id="toc"></div>
   <div id="boards"></div>
@@ -99,7 +99,7 @@ const SMPH = (t = '') => `<div class="mw-smph"><span class="ptag">サンプル</
 const UL = (rows, c = 's') => `<div class="mw-ul ${c}">${rows.map(([i, t]) => `<span>${I(i)}<span>${t}</span></span>`).join('')}</div>`;
 const NUMS = (rows, c = '') => `<div class="mw-ul n">${rows.map((r, i) => `<div><i>${i + 1}</i><div>${r}</div></div>`).join('')}</div>`;
 
-/* ---------- 今日の一手 / 判断待ち / To-do 列表（与 task-mobile.html 同结构） ---------- */
+/* ---------- 次の一手 / 判断待ち / To-do 列表（与 task-mobile.html 同结构） ---------- */
 const TASKS = [
   ['山本 彩さんに資料を再送', '約束', 'todo', 'DD 資料の最新版を送ると伝えた', '11/20', 1],
   ['伊藤 直子さんにお礼を送る', 'お礼', 'plain', '3 日前の面談 · 下書きあり', '今日', 0],
@@ -117,15 +117,15 @@ const QADD = (t) => `<div class="mw-row add"><span class="ck">${I('plus')}</span
 const LIST = (o = {}) => TB.todo() + `<div class="card mw-list">${QADD('タスクを追加')}${(o.rows || TASKS).map((r, k) => trow(r, k === o.done)).join('')}<div class="mw-sk"><span class="bone c"></span><div><span class="bone"></span><span class="bone"></span></div><span class="bone"></span></div></div>`;
 const PG = `<span class="mw-dots"><i class="on"></i><i></i><i></i></span>`;
 const NEXT = (mode = 'draft') => {
-  if (mode === 'none') return `<div class="card"><div class="ch"><b>今日の一手</b></div><div class="none">${I('info')}この情報を読み込めませんでした</div></div>`;
-  if (mode === 'fresh') return `<div class="card mw-nudge"><div class="ch"><b>今日の一手</b><span class="sp"></span></div>
+  if (mode === 'none') return `<div class="card"><div class="ch"><b>次の一手</b></div><div class="none">${I('info')}この情報を読み込めませんでした</div></div>`;
+  if (mode === 'fresh') return `<div class="card mw-nudge"><div class="ch"><b>次の一手</b><span class="sp"></span></div>
     <div class="ctx"><span class="th mc"><i></i></span><div class="m"><b>はじめての名刺</b><span>いまの人脈 0 人</span></div><span></span></div>
     <h4>最初の名刺をスキャンする</h4><div class="np">${I('card')}<span>撮るだけで連絡先になります</span></div>
     <div class="ft"><span class="sp"></span>${XS('あとで')}${XS(`${I('scan')}名刺をスキャン`, 1)}</div></div>`;
-  if (mode === 'sent') return `<div class="card mw-nudge"><div class="ch"><b>今日の一手</b><span class="sp"></span>${PG}</div>
+  if (mode === 'sent') return `<div class="card mw-nudge"><div class="ch"><b>次の一手</b><span class="sp"></span>${PG}</div>
     <h4>伊藤 直子さんに送りましたか？</h4><p class="mw-p s">お礼のメール · 14:20 にメールアプリで開きました</p>
     <div class="ft"><span class="sp"></span>${XS('まだ')}${XS(`${I('check')}はい、送った`, 1)}</div></div>`;
-  return `<div class="card mw-nudge"><div class="ch"><b>今日の一手</b><span class="sp"></span>${PG}</div>
+  return `<div class="card mw-nudge"><div class="ch"><b>次の一手</b><span class="sp"></span>${PG}</div>
     <h4>伊藤 直子さんにお礼を送る</h4><p class="mw-p s">ハルモニア · 3 日前の面談 ·「製造業の販路を探している」と話していた</p>
     ${mode === 'draft' ? `<div class="mw-draft s"><b>件名：先日はありがとうございました</b>伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について…</div>` : ''}
     <div class="ft"><span class="sp"></span>${XS('あとで')}${XS(`${I('check')}完了`)}${XS(`${I('pen')}下書きを開く`, 1)}</div></div>`;
@@ -201,12 +201,12 @@ const DAYCARD = (() => {
 const BOARDS = [];
 const add = (...a) => BOARDS.push(a);
 add('§', 'カレンダー');
-add('カレンダー · 月（多い）', '入口：Task › 页签「カレンダー」（默认月视图）。手机月格放不下文字：格内只画种类圆点（最多 3 个，颜色同电脑版：面談 主色 / イベント 主色浅 / 個人 灰 / Google 空心）；今天 = 主色实心圆，选中的 11/26 = 主色浅底。电脑版右栏（选中那天的予定 + 今日の一手）按「先看那天」插到月格下面：日程条 9–21 时 + 一行一条（时刻 · 种类条 · 名 / 副），「＋ 予定を追加」在这张卡的标题行。工具条 = 今日 ‹ › + 月 / 週 / 日（36 同高）。对标 iOS カレンダー 月视图（点 + 下方当日列表）。', CAL_M());
+add('カレンダー · 月（多い）', '入口：Task › 页签「カレンダー」（默认月视图）。手机月格放不下文字：格内只画种类圆点（最多 3 个，颜色同电脑版：面談 主色 / イベント 主色浅 / 個人 灰 / Google 空心）；今天 = 主色实心圆，选中的 11/26 = 主色浅底。电脑版右栏（选中那天的予定 + 次の一手）按「先看那天」插到月格下面：日程条 9–21 时 + 一行一条（时刻 · 种类条 · 名 / 副），「＋ 予定を追加」在这张卡的标题行。工具条 = 今日 ‹ › + 月 / 週 / 日（36 同高）。对标 iOS カレンダー 月视图（点 + 下方当日列表）。', CAL_M());
 add('カレンダー · 月（少ない）', '入口：同上（未连 Google 的新用户）。横幅放在月卡标题下，按钮另起一行靠右；选中今天 11/29，下方当天 1 条 + 当前时刻线。', PAGE('calendar', TB.cal('月'), CALCARD(CAL_FEW, '11-29', BNR('calendar', 'Google カレンダーは未連携です', '予定を読み取ります', XS('連携する', 1))) + AG('11月29日（日）· 今日', '<b>1 件</b>', STRIP([['pv', '14:00', '15:00']], '11:20'), AGL(TL('pv', '14:00', 'ピッチ資料の見直し', '個人')))));
-add('カレンダー · 月（空 · 新用户）', '入口：同上（一条予定都没有）。月格结构不变；卡内横幅给两个真实下一步（個人の予定を追加 / Google と連携，推荐在右）；当天卡 = 空日程条（有时刻线）+ 一行说明 + 2 行淡色「サンプル」予定。今日の一手 = 扫第一张名片。', PAGE('calendar', TB.cal('月'), CALCARD({}, '11-29', BNR('calendar', '予定はまだありません', 'いつものカレンダーをつなぐと、空き時間に「次の一手」を入れられます') + `<div class="mw-btns">${XS('個人の予定を追加')}${XS('Google と連携', 1)}</div>`) + AG('11月29日（日）· 今日', '', STRIP([], '11:20'), `<div class="none">${I('info')}この期間に予定はありません</div>${SMPH()}<div class="mw-smp">${AGL(TL('mt', '13:00', '高橋さんと面談', 'オンライン · 13:00–14:00') + TL('ev', '19:00', 'SaaS 交流会', '参加予定 · 渋谷'))}</div>`), { h: H0, cnt: 0 }));
+add('カレンダー · 月（空 · 新用户）', '入口：同上（一条予定都没有）。月格结构不变；卡内横幅给两个真实下一步（個人の予定を追加 / Google と連携，推荐在右）；当天卡 = 空日程条（有时刻线）+ 一行说明 + 2 行淡色「サンプル」予定。次の一手 = 扫第一张名片。', PAGE('calendar', TB.cal('月'), CALCARD({}, '11-29', BNR('calendar', '予定はまだありません', 'いつものカレンダーをつなぐと、空き時間に「次の一手」を入れられます') + `<div class="mw-btns">${XS('個人の予定を追加')}${XS('Google と連携', 1)}</div>`) + AG('11月29日（日）· 今日', '', STRIP([], '11:20'), `<div class="none">${I('info')}この期間に予定はありません</div>${SMPH()}<div class="mw-smp">${AGL(TL('mt', '13:00', '高橋さんと面談', 'オンライン · 13:00–14:00') + TL('ev', '19:00', 'SaaS 交流会', '参加予定 · 渋谷'))}</div>`), { h: H0, cnt: 0 }));
 add('カレンダー · 一部読めない（Google 要再連携）', '入口：同上（Google 读取失败）。月格只画读得到的（Google 的定例 MTG 圆点不画）；卡内横幅 + 「連携する」；当天卡日程条只画 3 条，列表底下一行说明。全部读取失败时同位置换成「予定を読み込めませんでした · 再読み込み」。', PAGE('calendar', TB.cal('月'), CALCARD(CAL_PART, '11-26', BNR('alert', 'Google カレンダーを再連携してください', '読み取れない予定を除いて表示しています', XS('連携する', 1), 'warn')) + AG('11月26日（木）', '<b>3 件</b>', STRIP([['mt', '13:00', '14:00'], ['pv', '15:00', '16:00'], ['ev', '19:00', '21:00']]), AGL(TL('mt', '13:00', '高橋 美咲さんと面談', 'オンライン · 13:00–14:00') + TL('pv', '15:00', '経理の締め', '個人') + TL('ev', '19:00', '投資家ミートアップ', '参加予定 · 渋谷ストリーム')) + `<div class="mw-p s">Google カレンダーの予定は、再連携すると表示されます</div>`)));
-add('カレンダー · 週', '入口：カレンダー › 工具条分段「週」。电脑版 7 列时间格在 390 宽里每列只剩 40px、名字全被截断 → 手机改为「日付ストリップ + 日ごとのリスト」（对标 Google カレンダー 手机「スケジュール」）：顶部 7 天一行（今天主色实心圆、周末灰、下面种类圆点），下面按天分组一行一条；日程提案的候补 = 虚线种类条 + 主色字，确定后变实心。电脑版右栏（今日の一手 / 判断待ち）放到列表后面。', PAGE('calendar', TB.cal('週'), WEEKCARD));
-add('カレンダー · 日', '入口：カレンダー › 工具条分段「日」。时间轴 8:00–21:00（1 小时 40px），事件块白底细边 + 左 3px 种类条；13:00 面談与 13:30 個人重叠 → 左右并排；当前时刻线。时间轴本身就是图形锚点。电脑版右栏的今日の一手放在后面（当天的予定已在时间轴，不重复）。', PAGE('calendar', TB.cal('日'), DAYCARD));
+add('カレンダー · 週', '入口：カレンダー › 工具条分段「週」。电脑版 7 列时间格在 390 宽里每列只剩 40px、名字全被截断 → 手机改为「日付ストリップ + 日ごとのリスト」（对标 Google カレンダー 手机「スケジュール」）：顶部 7 天一行（今天主色实心圆、周末灰、下面种类圆点），下面按天分组一行一条；日程提案的候补 = 虚线种类条 + 主色字，确定后变实心。电脑版右栏（次の一手 / 判断待ち）放到列表后面。', PAGE('calendar', TB.cal('週'), WEEKCARD));
+add('カレンダー · 日', '入口：カレンダー › 工具条分段「日」。时间轴 8:00–21:00（1 小时 40px），事件块白底细边 + 左 3px 种类条；13:00 面談与 13:30 個人重叠 → 左右并排；当前时刻线。时间轴本身就是图形锚点。电脑版右栏的次の一手放在后面（当天的予定已在时间轴，不重复）。', PAGE('calendar', TB.cal('日'), DAYCARD));
 add('カレンダー · 予定の詳細（底部面板）', '入口：カレンダー › 选中日卡片里点一条予定（手机月格只有圆点，点不到单条；点日期 → 下方列表 → 点行）。电脑版贴着该条的 Popover → 底部弹出面板：面板头 = 日期方块 + 面談名 + 时刻（对象预览），下面 形式 / 相手（头像）+ 一句说明，再下面菜单行（≥ 42 高）：面談の詳細を開く / 面談を動かす / 受信箱で開く / 面談をキャンセル。個人予定则是 予定を編集 / 予定を削除；Google 予定只读。', CAL_M({ sel: 1 }) + SHEET('', `${KV([['形式', `${I('video')}オンライン · 会議リンクあり`], ['相手', `${AV('高')}高橋 美咲 · Sora Ventures`]])}<div class="mw-p s">面談の変更は候補時間を再提案します。元の予定は合意まで変わりません。</div><div class="mw-ml"><div class="mw-sep"></div><div class="mw-mi">${I('calendar')}<span>面談の詳細を開く</span><em>${I('right')}</em></div><div class="mw-mi">${I('refresh')}<span>面談を動かす</span></div><div class="mw-mi">${I('msg')}<span>受信箱で開く</span></div><div class="mw-sep"></div><div class="mw-mi">${I('x')}<span>面談をキャンセル</span></div></div>`, '', `<div class="mw-obj">${CAL('11月', '26')}<div class="m"><b>高橋 美咲さんと面談</b><span>（木）13:00–14:00</span></div><span class="ib3 xs">${I('x')}</span></div>`), { clip: 1 });
 add('カレンダー · 予定を追加（整页 · 重複あり）', '入口：カレンダー › 选中日卡片标题行「＋ 予定を追加」（手机没有双击）。电脑版 Modal M（8 个字段）→ 整页：顶部 ‹ カレンダー + 标题，底部固定操作条（キャンセル | このまま保存，等宽撑满，推荐在右）。顶部对象预览 = 那天的日程条，新予定画虚线框，重叠一眼可见；重叠横幅说明是哪条；日期 / 时刻两列（日期列宽一些）。', FULL('カレンダー', '予定を追加', '個人の予定', `<div class="card mw-form">
     <div class="mw-obj">${CAL('11月', '30')}<div class="m"><b>この日の予定</b><span>点線 = いま追加する予定</span>${STRIP([['gg', '10:00', '10:30'], ['mt', '13:00', '14:00'], ['nw', '13:30', '14:30']])}</div><span></span></div>
@@ -236,9 +236,9 @@ const DETAIL = (ov = '') => FULL('Task', '山本 彩さんに資料を再送', '
   <div class="card"><div class="ch"><b>履歴</b></div><div class="mw-tl">${[['plus', '作成', '面談メモから', '11/18'], ['clock', '日付を変更', '11/19 → 11/20', '11/19']].map(([i, b, s, d]) => `<div><span class="ic">${I(i)}</span><div class="m"><b>${b}</b><span>${s}</span></div><time>${d}</time></div>`).join('')}</div></div>
   <div class="mw-btns">${BS(`${I('trash')}タスクを削除`)}</div>`, BAR([[BS('編集する'), BP(`${I('check')}完了`)]]), { ov });
 add('§', 'To-do · 浮层与状态');
-add('下書き（整页）', '入口：To-do › 今日の一手「下書きを開く」。电脑版右侧抽屉 560 → 整页：‹ To-do + 标题「メールの下書き」；顶部对象预览 = 收件人头像 + 名字 + 前回の面談；正文下常驻「」。三个按钮放不下一行 → 次要两个（下書きを保存 / コピー）一行等宽，推荐「メールアプリで開く」单独撑满最下一行（拇指区）。永不代发。', FULL('Task', 'メールの下書き', '今日の一手から', DRAFT_BODY(0), DRAFT_BAR));
-add('下書き · AI 利用不可', '入口：同上（AI 不可用时）。整页照常开，对象预览下横幅说明；語調 / 書き直す 置灰；正文给基本模板 + 说明；复制与「メールアプリで開く」照常。', FULL('Task', 'メールの下書き', '今日の一手から', DRAFT_BODY(1), DRAFT_BAR));
-add('送りましたか？（戻ってきたら）', '入口：下書き「メールアプリで開く」后回到 Orbit（自动）。今日の一手 卡原地换成轻确认（不弹窗）：一句问句 + 打开时刻，卡内小预览 = 件名 + 宛先；「はい、送った」→ 记入やりとり + 这条完成，「まだ」→ 恢复原卡；24 小时没回答自动收起。', TODO({ next: 'sent' }));
+add('下書き（整页）', '入口：To-do › 次の一手「下書きを開く」。电脑版右侧抽屉 560 → 整页：‹ To-do + 标题「メールの下書き」；顶部对象预览 = 收件人头像 + 名字 + 前回の面談；正文下常驻「」。三个按钮放不下一行 → 次要两个（下書きを保存 / コピー）一行等宽，推荐「メールアプリで開く」单独撑满最下一行（拇指区）。永不代发。', FULL('Task', 'メールの下書き', '次の一手から', DRAFT_BODY(0), DRAFT_BAR));
+add('下書き · AI 利用不可', '入口：同上（AI 不可用时）。整页照常开，对象预览下横幅说明；語調 / 書き直す 置灰；正文给基本模板 + 说明；复制与「メールアプリで開く」照常。', FULL('Task', 'メールの下書き', '次の一手から', DRAFT_BODY(1), DRAFT_BAR));
+add('送りましたか？（戻ってきたら）', '入口：下書き「メールアプリで開く」后回到 Orbit（自动）。次の一手 卡原地换成轻确认（不弹窗）：一句问句 + 打开时刻，卡内小预览 = 件名 + 宛先；「はい、送った」→ 记入やりとり + 这条完成，「まだ」→ 恢复原卡；24 小时没回答自动收起。', TODO({ next: 'sent' }));
 add('完了 → ひとこと（底部面板）', '入口：To-do › 行左侧的勾（手机没有悬停：电脑版「悬停出 完了」→ 手机直接点勾）。点勾 → 勾变实心、标题划掉，底部弹出面板「完了にしました」：对象预览（山本 彩 · Sora Ventures）+ ひとこと（任意）+ 说明记到哪；スキップ | 記録する（等宽，推荐在右）。底下画的是列表滚到那一行的样子。', SCROLLED(LIST({ done: 0 }), SHEET('完了にしました', `${OBJ(AV('山'), '山本 彩', 'Sora Ventures')}<div class="fld"><label>ひとこと（任意）</label><div class="inp focus ph">例：最新版を送った。来週返事をもらう</div><div class="hint">山本 彩さんのやりとりに記録されます</div></div>`, BS('スキップ') + BP('記録する'))), { clip: 1 });
 add('Toast（完了 + 元に戻す）', '入口：ひとこと「記録する / スキップ」后自动出现。行从列表消失（1–9 / 11 件），Toast 浮在底部胶囊上方、左右 14，文字可两行，「元に戻す」在右；5 秒后自动消失。', SCROLLED(LIST({ rows: TASKS.slice(1), range: '1–9', total: 11 }), `<div class="tst mw-tst">${I('check')}<span>完了にしました · ひとことを山本 彩さんのやりとりに記録</span><span class="ta2">元に戻す</span></div>`), { clip: 1 });
 add('タスクの詳細（整页）', '入口：To-do › 点行标题（整行可点）。电脑版右侧抽屉 480 → 整页：对象预览 = 关联人 + 公司 + 种类 Tag；期限 / 時刻 / リマインダー / イベント 只读行（行内 XS 编辑）、メモ；「元になったメモ」「履歴」各一张卡；删除放在页面最下方（文字 + 图标，iOS 详情页惯例），底部固定条 = 編集する | 完了（推荐在右）。', DETAIL());
@@ -274,9 +274,9 @@ add('日程提案 ③（送る前の確認 · 整页）', '入口：日程提案
   <div class="card mw-form">${KV([['形式', 'オンライン · 30分', XS('変更')], ['会議リンク', 'https://meet.google.com/abc-defg-hij', XS('変更')], ['候補', CHIPS(['12/2（水）10:00–10:30', '12/3（木）14:00–14:30', '12/4（金）11:00–11:30']), XS('変更'), 1]])}
     ${BNR('info', '候補を提案します。日時は相手の合意後に確定します。', '王さんの受信箱に日程の提案が届きます')}
     </div>`, BAR([[BS('戻る'), BP('提案を保存')]], '')));
-add('To-do · 空（新用户 0 件）', '入口：Task › 页签「To-do」（0 件）。主 KPI = 0 + 空柱；今日の一手 = 扫第一张名片；判断待ち = 一行「ありません」；列表卡 = QuickAdd + 3 行淡色「サンプル」任务 + 一句说明（对标 Linear / Things 空列表示例行），不放快捷入口。', PAGE('todo', '', NEXT('fresh') + DEC(1) + TB.todo() + `<div class="card mw-list">${QADD('タスクを追加')}${SMPH()}<div class="mw-smp">${[['高橋さんにお礼メールを送る', '名刺を登録したあとに', 'お礼', 'plain'], ['SaaS Summit の参加登録', 'イベントを評価したあとに', '申込', 'plain'], ['渡辺さんと定期フォロー', '面談メモから', 'プラン', 'goal']].map(([t, f, g, k]) => `<div class="mw-row t"><span class="ck"></span><div class="m"><b>${t}</b><div class="s">${TAG(k, g)}<span>${f}</span></div></div><span></span></div>`).join('')}</div>
+add('To-do · 空（新用户 0 件）', '入口：Task › 页签「To-do」（0 件）。主 KPI = 0 + 空柱；次の一手 = 扫第一张名片；判断待ち = 一行「ありません」；列表卡 = QuickAdd + 3 行淡色「サンプル」任务 + 一句说明（对标 Linear / Things 空列表示例行），不放快捷入口。', PAGE('todo', '', NEXT('fresh') + DEC(1) + TB.todo() + `<div class="card mw-list">${QADD('タスクを追加')}${SMPH()}<div class="mw-smp">${[['高橋さんにお礼メールを送る', '名刺を登録したあとに', 'お礼', 'plain'], ['SaaS Summit の参加登録', 'イベントを評価したあとに', '申込', 'plain'], ['渡辺さんと定期フォロー', '面談メモから', 'プラン', 'goal']].map(([t, f, g, k]) => `<div class="mw-row t"><span class="ck"></span><div class="m"><b>${t}</b><div class="s">${TAG(k, g)}<span>${f}</span></div></div><span></span></div>`).join('')}</div>
   ${UL([['info', '名刺の登録・面談メモ・イベントから「次にやること」が届きます。追加するかどうかは、毎回あなたが決めます。']])}</div>`, { h: H0, cnt: 0 }));
-add('To-do · 読み込み失敗（一部）', '入口：同上（读取失败）。主 KPI 未知 → 「–」+ 空柱，期限行写「件数は確認できた情報のみです」；今日の一手 读不到 → 一行；判断待ち 读到了照常；列表卡 = 横幅 + 再読み込み（推荐）+ 同形骨架保持卡高。出错保持简单。', PAGE('todo', '', NEXT('none') + DEC() + TB.todo() + `<div class="card mw-list">${BNR('alert', 'To-do を読み込めませんでした', '入力や記録は失われていません', XS(`${I('refresh')}再読み込み`, 1), 'bad')}${[0, 1, 2, 3, 4].map(() => `<div class="mw-sk"><span class="bone c"></span><div><span class="bone t"></span><span class="bone" style="width:72%"></span></div><span class="bone"></span></div>`).join('')}</div>`, { h: { n: '–', z: 1, pill: '<span class="pill flat sm">–</span>今週の完了', c: '件数は確認できた情報のみです。' }, cnt: '–' }));
+add('To-do · 読み込み失敗（一部）', '入口：同上（读取失败）。主 KPI 未知 → 「–」+ 空柱，期限行写「件数は確認できた情報のみです」；次の一手 读不到 → 一行；判断待ち 读到了照常；列表卡 = 横幅 + 再読み込み（推荐）+ 同形骨架保持卡高。出错保持简单。', PAGE('todo', '', NEXT('none') + DEC() + TB.todo() + `<div class="card mw-list">${BNR('alert', 'To-do を読み込めませんでした', '入力や記録は失われていません', XS(`${I('refresh')}再読み込み`, 1), 'bad')}${[0, 1, 2, 3, 4].map(() => `<div class="mw-sk"><span class="bone c"></span><div><span class="bone t"></span><span class="bone" style="width:72%"></span></div><span class="bone"></span></div>`).join('')}</div>`, { h: { n: '–', z: 1, pill: '<span class="pill flat sm">–</span>今週の完了', c: '件数は確認できた情報のみです。' }, cnt: '–' }));
 
 /* ---------- プラン ---------- */
 const STK = (fresh) => `<div class="mw-stk">${fresh ? '' : '<i class="x" style="width:20%"></i><i style="--c:var(--acc);width:32%"></i>'}<i class="e" style="flex:1"></i></div>`;

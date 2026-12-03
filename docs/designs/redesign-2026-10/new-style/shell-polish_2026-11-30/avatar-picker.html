@@ -38,10 +38,6 @@
   .sw { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
   .sw i { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(60,40,20,.12); }
   .sw i.on { box-shadow: inset 0 0 0 1px rgba(60,40,20,.12), 0 0 0 2px #fff, 0 0 0 4px #1D1D20; }
-  .up { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; cursor: pointer; margin-bottom: 18px; }
-  .up svg { width: 20px; height: 20px; fill: none; stroke: #55555C; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .up b { font-weight: 600; font-size: 14px; }
-  .up span { margin-left: auto; color: #8A8A91; font-size: 12px; }
   .ft { display: flex; gap: 10px; justify-content: flex-end; }
   .btn { height: 38px; padding: 0 18px; border-radius: 12px; display: inline-flex; align-items: center; font-weight: 600; cursor: pointer; transition: transform .12s ease; }
   .btn:active { transform: translateY(1px); }
@@ -56,7 +52,7 @@
 <body>
 <div class="doc">
   <h1>プロフィール画像を選ぶ（新风格 · 方案 G · 米色）</h1>
-  <p>入口：設定 › プロフィール › 画像，以及新用户引导的「基本情報」一步。8 个人像（上排 4 种男生发型、下排 4 种女生发型，不写性别标签）+ 8 种底色，也可以上传照片。点头像或底色，上面的预览会跟着变。</p>
+  <p>入口：設定 › プロフィール › 画像，以及新用户引导的「基本情報」一步。8 个人像（上排 4 种男生发型、下排 4 种女生发型，不写性别标签）+ 8 种底色（不提供照片上传，12-02 与产品一致）。点头像或底色，上面的预览会跟着变。</p>
   <div class="stage">
     <div><div class="cap">电脑 · 弹窗（480）</div><div class="dim"><div class="dlg lift" id="d"></div></div></div>
     <div><div class="cap">手机 · 底部抽屉</div><div class="phone"><div class="sheet lift" id="m"></div></div></div>
@@ -64,8 +60,8 @@
   <div class="note">
     <h3>谁显示什么</h3>
     <ul>
-      <li><b>自己</b>：按这里选的显示；上传了照片就显示照片。注册时默认先给一个（可随时改）。</li>
-      <li><b>别的 Orbit 用户</b>：显示他们自己选的头像或照片。</li>
+      <li><b>自己</b>：按这里选的显示。注册时默认先给一个（可随时改）。</li>
+      <li><b>别的 Orbit 用户</b>：显示他们自己选的头像。</li>
       <li><b>只有名片、还没注册 Orbit 的人</b>：随机配一个人像（8 个里按联系人 ID 固定挑一个 + 一种底色，同一个人永远同一张）；对方注册后换成他自己选的。（2026-11-30 用户定）</li>
     </ul>
   </div>
@@ -74,7 +70,6 @@
 <script>
 const st = { a: 1, b: 2 };
 const X = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-const CAM = '<svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5Z"/><circle cx="12" cy="12.5" r="3.5"/></svg>';
 function body(mobile) {
   return `${mobile ? '<div class="grab"></div>' : ''}
   <div class="hd"><h2>プロフィール画像</h2>${mobile ? '' : `<span class="x">${X}</span>`}</div>
@@ -83,7 +78,6 @@ function body(mobile) {
   <div class="grid">${AV_SET.map((a, i) => `<span class="opt${i === st.a ? ' on' : ''}" data-a="${i}">${human(i, st.b)}</span>`).join('')}</div>
   <div class="sec">背景色</div>
   <div class="sw">${AV_BG.map((c, i) => `<i data-b="${i}" class="${i === st.b ? 'on' : ''}" style="background:${c}"></i>`).join('')}</div>
-  <div class="up lift-sm">${CAM}<b>写真をアップロード</b><span>JPG・PNG</span></div>
   <div class="ft"><span class="btn lift-sm">キャンセル</span><span class="btn p">保存</span></div>`;
 }
 function render() { document.getElementById('d').innerHTML = body(false); document.getElementById('m').innerHTML = body(true); }

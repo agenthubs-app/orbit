@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { taskPromiseSql } from "../contacts/promise-source";
 import { todoFollowupItemObject } from "../../shared/api-schema/todo-page";
 import { OPEN_LIFECYCLE_TASK_STATUSES, OPEN_PLAIN_TASK_STATUSES } from "../../shared/compute/follow-up-task";
 import type { TodoFollowupItem } from "../../shared/contract/todo-page";
@@ -42,6 +43,7 @@ function sql(source: "task" | "relationship_task") {
   ) select jsonb_build_object('ok',${source === "task" ? "true" : "(select ok from integrity)"},'total',(select count(*) from ordered),'overdue',(select count(*) from ordered where overdue),
     'entries',coalesce((select jsonb_agg(jsonb_build_object('position',jsonb_build_object('due',sort_due,'id',id),'item',jsonb_strip_nulls(jsonb_build_object(
       'key','${source}:'||id,'source','${source}','sourceId',id,'taskId',id,'titlePreview',left(t->>'title',240),'createdAt',created_at,
+      'isPromise',${taskPromiseSql('t', 'contact_id')},
       'kind','${source === "task" ? "task" : "lifecycle"}','status',t->>'status','dueAt',case when due_at is not null then sort_due end,'overdue',overdue,
       'contactId',contact_id,'contactNamePreview',(select left(c.payload->>'displayName',120) from orbit_records c where c.workspace_id=$1 and c.collection_name='contacts'
         and c.record_id=contact_id and c.user_id=$2 and c.lifecycle_state<>'deleted' and c.deleted_at is null
@@ -56,7 +58,7 @@ const output = z.object({ ok: z.boolean(), total: count, overdue: count, entries
 
 export function createTodoFollowupReaders(input: { client: LiveRecordSqlClient; workspaceId: string; assertAllowed: (collection: string) => void }): { task: TodoSourceReader; relationship_task: TodoSourceReader } {
   const reader = (source: "task" | "relationship_task"): TodoSourceReader => async query => {
-    input.assertAllowed("tasks"); input.assertAllowed("contacts");
+    input.assertAllowed("tasks"); input.assertAllowed("contacts"); input.assertAllowed("human_encounters");
     if (source === "relationship_task") input.assertAllowed("connections");
     const after = query.cursor ? position.parse(JSON.parse(query.cursor)) : null;
     const reply = await input.client.query<{ result: unknown }>(sql(source), [input.workspaceId, query.actorId, query.date, query.timeZone, after?.due ?? null, after?.id ?? null, query.limit + 1]);

@@ -1,6 +1,6 @@
 // Task › カレンダー（新风格 · NSW4-E）的设计稿示例数据。只在本机门禁 / 预览（ORBIT_REDESIGN_MOCK=ns-taskCalendar，非生产）用。
 // 设计稿：task-detail-new-style.html 的 CAL_MANY / CAL_FEW / CAL_PART / WK / 日视图，task-detail-mobile.html 的 WE / DAYCARD。
-// 今天：月视图 = 2026-11-29（日）· 当前 11:20；週 / 日 = 2026-11-30（月）。右栏 今日の一手 / 判断待ち 与 To-do 示例同一份（tasks.ts）。
+// 今天：月视图 = 2026-11-29（日）· 当前 11:20；週 / 日 = 2026-11-30（月）。右栏 次の一手 / 判断待ち 与 To-do 示例同一份（tasks.ts）。
 import type { NsCalDay, NsCalEntry, NsCalKind, NsCalendarFixtureVariant, NsCalendarVM } from "../../../app/(app)/app/orbit-ns/tasks/calendar/calendar-vm";
 import { nsTasksDesignFixture } from "./tasks";
 

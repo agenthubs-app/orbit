@@ -1,6 +1,6 @@
 // イベント 一级页（NS · 探す）：接口回答 → 视图数据（纯函数，不读时钟、不做 IO）。口径与 Web NS 同页一致
 // （repos/orbits/app/(app)/app/orbit-ns/events/events-live.ts，提交 810f6f4ad / a0095440b）：
-//   主列表 = /api/events/discover（当前条件；默认 これから · 场所不限 · 按日期，探す 时期规则 10-29；開催済み = 过去 1 年）
+//   主列表 = /api/events/discover（当前条件；默认 すべて（12-02 用户定）· 场所不限 · 按日期，探す 时期规则 10-29；開催済み = 过去 1 年）
 //   参加予定 区 = /api/events/mine?range=upcoming 的下一场（不重复出现在下面的列表里）
 //   搜索 = /api/events/search（有字时代替主列表）
 //   フォロー中の主催 = 默认条件 discover 的 community（communityReason = following），每个主办方取最近一场
@@ -17,7 +17,7 @@ import type { NsFollowRowData } from "./NsEventsView";
 
 export type EventsT = (key: string, values?: Record<string, string | number>) => string;
 
-/** 默认条件 = これから · 場所 不限 · テーマ 未选；sort=date 让地址与ホーム的 discover 读取相同（两页共用一份快照）。 */
+/** 接口条件 = これから（页面默认すべて由 all 控制） · 場所 不限 · テーマ 未选；sort=date 让地址与ホーム的 discover 读取相同（两页共用一份快照）。 */
 export const NS_EVENTS_DEFAULT_QUERY: EventDiscoverQuery = { period: "upcoming", sort: "date" };
 const PERIODS: readonly EventDiscoverPeriod[] = ["upcoming", "this_week", "this_month", "next_month", "past"];
 const AREAS: readonly EventDiscoverArea[] = ["tokyo", "osaka", "nagoya", "online"];
@@ -56,9 +56,9 @@ export function eventsQueryFromParams(params: Record<string, string | string[] |
   };
 }
 
-/** 条件个数（「絞り込み」按钮上的数字）：时期不是 これから 算 1，其余每选一项算 1。 */
-export function conditionCount(query: EventDiscoverQuery): number {
-  return (query.period && query.period !== "upcoming" ? 1 : 0) + (query.areas?.length ?? 0) + (query.themes?.length ?? 0) + (query.formats?.length ?? 0) + (query.freeOnly ? 1 : 0);
+/** 条件个数（「絞り込み」按钮上的数字）：非すべて算 1（12-02 用户定），其余每选一项算 1。 */
+export function conditionCount(query: EventDiscoverQuery, all = false): number {
+  return (all ? 0 : 1) + (query.areas?.length ?? 0) + (query.themes?.length ?? 0) + (query.formats?.length ?? 0) + (query.freeOnly ? 1 : 0);
 }
 
 /** 「12/6（土）18:30 · 勝どき」（东京时间）；终日 = 钟点的位置写「終日」。 */
@@ -145,6 +145,8 @@ const EMPTY_DISCOVER: EventDiscoverResponse = { all: [], community: [], planFit:
 
 export function nsEventsData(input: {
   query: EventDiscoverQuery;
+  /** 页面すべて = upcoming + past；showcase 继续显式画これから。 */
+  all?: boolean;
   discover: EventDiscoverResponse | null;
   /** 默认条件的 discover（フォロー中の主催；当前就是默认条件时传同一份）。 */
   base: EventDiscoverResponse | null;
@@ -169,7 +171,8 @@ export function nsEventsData(input: {
 
   let cards: NsCoverCardData[];
   let empty: NsEventsData["empty"] = null;
-  let listTitle = t(pastMode ? "events.ns.past" : "events.ns.upcoming");
+  const showAll = input.all && input.query.period === "upcoming";
+  let listTitle = showAll ? t("eventsJourney.allTitlePlain") : t(pastMode ? "events.ns.past" : "events.ns.upcoming");
   if (q) {
     listTitle = t("events.ns.results");
     const hits = input.search.data?.events ?? [];
@@ -184,7 +187,8 @@ export function nsEventsData(input: {
     });
     if (input.search.data !== undefined && !cards.length) empty = { title: t("events.ns.noMatch"), widen: [] };
   } else {
-    cards = disc.all.map((r) => { hrefOf(r.eventId, r.href); return rowCard(r, mine, attendedIds, pastMode, ctx); });
+    cards = [...disc.all.map((r) => { hrefOf(r.eventId, r.href); return rowCard(r, mine, attendedIds, pastMode, ctx); }),
+      ...(showAll ? disc.past ?? [] : []).map((r) => { hrefOf(r.eventId, r.href); return rowCard(r, mine, attendedIds, true, ctx); })];
     if (!cards.length) {
       const widen = pastMode ? [] : nsWiden(disc, input.query, t);
       empty = { title: t(pastMode ? "eventsJourney.pastEmpty" : "events.ns.noMatch"), ...(widen.length ? { hint: t("events.ns.widenHint") } : {}), widen };
@@ -212,7 +216,7 @@ export function nsEventsData(input: {
       href: row.href.startsWith("/") ? row.href : `/events/${encodeURIComponent(row.eventId)}` });
   }
 
-  return { going, listTitle, cards, empty, follows, total: q ? input.search.data?.eventsTotal ?? cards.length : disc.total, hrefs };
+  return { going, listTitle, cards, empty, follows, total: q ? input.search.data?.eventsTotal ?? cards.length : disc.total + (showAll ? disc.pastTotal ?? disc.past?.length ?? 0 : 0), hrefs };
 }
 
 const WIDEN_ICON = { period: "calendar", area: "pin", theme: "sliders" } as const;
@@ -228,9 +232,9 @@ export function nsWiden(data: EventDiscoverResponse, query: EventDiscoverQuery, 
 }
 
 /** 条件写回地址（可分享、返回时还在；与旧 探す 同参数名）。 */
-export function eventsQueryParams(query: EventDiscoverQuery, search: string): Record<string, string> {
+export function eventsQueryParams(query: EventDiscoverQuery, search: string, all = false): Record<string, string> {
   const p: Record<string, string> = {};
-  if (query.period && query.period !== "upcoming") p.period = query.period;
+  if (!all) p.period = query.period ?? "upcoming";
   if (query.areas?.length) p.areas = query.areas.join(",");
   if (query.themes?.length) p.themes = query.themes.join(",");
   if (query.formats?.length) p.formats = query.formats.join(",");

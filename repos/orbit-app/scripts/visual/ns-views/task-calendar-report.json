@@ -1,0 +1,208 @@
+{
+  "batch": "C2",
+  "status": "partial: 30/32 native regions accepted; add route switched; calendar cutover blocked",
+  "base_commit": "86068d276",
+  "app_candidate_files": [
+    "app/schedule/personal/new.tsx",
+    "app/showcase/ns/task-calendar.tsx",
+    "fixtures/ns-task-calendar-mobile.ts",
+    "src/ns/task-calendar-components.tsx",
+    "src/ns/pages/task-calendar/NsCalendarAddView.tsx",
+    "src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx",
+    "src/ns/pages/task-calendar/NsCalendarDetailSheet.tsx",
+    "src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx",
+    "src/ns/pages/task-calendar/NsTaskCalendarScreen.tsx",
+    "src/ns/pages/task-calendar/NsTaskCalendarView.tsx",
+    "src/ns/pages/task-calendar/ns-task-calendar-model.ts",
+    "src/i18n/ja/taskCalendarNs.ts",
+    "src/i18n/zh/taskCalendarNs.ts",
+    "src/i18n/en/taskCalendarNs.ts",
+    "tests/ns-task-calendar-model.test.ts",
+    "tests/ns-task-calendar-interactions.test.tsx",
+    "tests/ns-task-calendar-offline.test.tsx",
+    "tests/ns-task-calendar-preview.test.tsx",
+    "tests/helpers/ns-calendar-preview-fixture.tsx",
+    "scripts/visual/ns-views/task-calendar.json",
+    "scripts/visual/ns-views/task-calendar-attribution.json",
+    "scripts/visual/ns-views/task-calendar-raster-3x.json"
+  ],
+  "scope": "task-detail-mobile.html boards 1–8, light/dark; /task?seg=calendar and schedule/* within those boards",
+  "evidence_root": "/tmp/orbit-C2",
+  "verification": {
+    "before": {
+      "existing_calendar_and_personal_behavior": "91/91; baseline.log",
+      "copy": "C2 9 hard-coded literals (showcase 1/model 8); copy-icons.log",
+      "preview_read_audit": "8 C2 unregistered preview surfaces; read-audit-detail.log"
+    },
+    "after": {
+      "c2_behavior": "27/27 from the actual /schedule/personal/new route; c2-route-final.log",
+      "reused_write_contracts": "18/18; reused-contracts.log",
+      "typecheck": "Only existing tests/ios-scene-lifecycle-config.test.ts:47 TS18048; types-route-final.log",
+      "copy": "C2 literals 9 → 0; copy-route-final.log. Full copy/icon 8/10 → 9/10; only existing agent-ledger 46 > 42 remains; copy-icons-final.log.",
+      "read_audit": "C2 unregistered=0, invalid=0; global unrelated findings retained; read-audit-final.log",
+      "native": {
+        "rounds": 3,
+        "third_capture": {
+          "views": 30,
+          "regions": 32,
+          "exit_code": 1,
+          "pass_before_final_attribution": 11,
+          "summary": "/tmp/orbit-C2/gate-3/summary.json"
+        },
+        "immutable_capture_recomparison": {
+          "regions": 32,
+          "pass": 30,
+          "fail": 2,
+          "raster_bands": 103,
+          "data_bands": 0,
+          "summary": "/tmp/orbit-C2/gate-3/accepted/summary.json",
+          "capture_hashes": "/tmp/orbit-C2/gate-3/accepted/capture-sha256.json"
+        },
+        "previous_rounds": "gate-1/2 failures retained; gate-2 excessive scroll requests clamped and were not accepted as layout evidence."
+      },
+      "date_timezone_regression": "Failed before the fix, passed after; timezone-before.log and lifecycle-after.log",
+      "day_range_regression": "Failed before the fix, passed after; day-range-before.log and day-range-after.log",
+      "route_inventory": "12/15 → 13/15; only existing APP_ROUTES ordering and events/people inventory failures; routes-first.log / routes-close.log",
+      "graph": {
+        "scope": "all",
+        "changed_files": 77,
+        "changed_symbols": 418,
+        "listed_symbols": 418,
+        "affected_processes": 8,
+        "risk": "HIGH",
+        "partial": false,
+        "truncated": false,
+        "own_processes": [
+          "MeetingPreview → UseOrbitTheme",
+          "NsTaskCalendarScreen → DisarmOwner",
+          "NsTaskCalendarScreen → Publish"
+        ],
+        "review": "Complete changed-symbol listing; scoped behavior/receipt/offline tests and text references reviewed. Global index flow coverage remains bounded and FTS failed; zero edges never treated as unused. Contexts: context-calendar-reviewed.json / context-preview-reviewed.json.",
+        "evidence": [
+          "/tmp/orbit-C2/detect-mcp-final.json",
+          "/tmp/orbit-C2/detect-mcp-data.json",
+          "/tmp/orbit-C2/detect-commit-cli.log"
+        ]
+      }
+    }
+  },
+  "data": {
+    "calendar": "Existing schedule-calendar-source, calendarProjection, useCalendarMeetings, useCalendarExternalEvents; Google remains network-only",
+    "meeting_preview": "Existing meeting-details/page-copy; contacts id is verified; original reschedule sheet and versioned cancel command",
+    "personal_add_and_delete": "Existing personal source, timezone and recurrence models, CAS/idempotency/independent GET, native outbox",
+    "gaps": [
+      "No meeting contact identity is invented when GET cannot supply it.",
+      "Overlap preview shows only information held by the local mirror.",
+      "Full meeting/personal details and edit pages retain the existing screens; the board-7 menu opens those details."
+    ]
+  },
+  "shared_uncommitted": {
+    "reason": "Each listed file also has AA changes; C2 does not commit these shared files.",
+    "files": [
+      "src/view-models/app-routes.ts",
+      "scripts/page-offline-inventory.ts",
+      "tests/app-wide-route-coverage.test.ts",
+      "docs/offline/page-inventory.md",
+      "src/data/offline-read/route-domain-inventory.ts",
+      "../../docs/designs/redesign-2026-10/sprints/NS-app/CODEX-NSA2.md §9"
+    ],
+    "routes": [
+      "/showcase/ns/task-calendar"
+    ],
+    "offline_inventory": {
+      "file": "app/showcase/ns/task-calendar.tsx",
+      "path": "/showcase/ns/task-calendar",
+      "classification": "device-only",
+      "reads": "None; bundled design fixtures"
+    },
+    "consumer_rows": [
+      {
+        "consumerFile": "src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx",
+        "methods": [
+          "GET",
+          "DELETE",
+          "PATCH",
+          "POST"
+        ],
+        "endpointTemplates": [
+          "/api/schedule-items",
+          "/api/schedule-items/:id"
+        ]
+      },
+      {
+        "consumerFile": "src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx",
+        "GET": [
+          "/api/appointments/:id",
+          "/api/appointments/:id/details",
+          "/api/contacts/:id",
+          "/api/schedule-items",
+          "/api/schedule-items/:id",
+          "/api/schedule-items/:id/meeting-details"
+        ],
+        "DELETE": [
+          "/api/schedule-items",
+          "/api/schedule-items/:id"
+        ]
+      }
+    ],
+    "computed_path_table": "No C2 unresolved path anchors; no scripts/audit-offline-read-surfaces.ts change needed."
+  },
+  "needs_from_shared": [
+    {
+      "action": "Support an explicit Monday week window in calendarDateKeys/calendarMeetingWindow/calendarExternalRanges and their hooks; retain existing callers default Sunday.",
+      "blocks": "/task?seg=calendar cutover: current hooks omit the last visible Sunday.",
+      "risk": "HIGH: 5 direct callers, 13 upstream impacted items; impact-calendarDateKeys.json"
+    },
+    {
+      "action": "Add optional refreshControl to NsStackScreen; thread the existing calendar refresh action through NsTaskCalendarView.",
+      "blocks": "Preserving CalendarScreen pull-to-refresh on the new route."
+    }
+  ],
+  "deviations": [
+    {
+      "item": "Deleting recurring personal schedules from board-7 preview",
+      "status": "Disabled; original edit entry retains explicit occurrence/series selection. The design has no scope selection, so C2 does not choose one."
+    }
+  ],
+  "routes_switched": [
+    "/schedule/personal/new (private boundary preserved; only after board-8 light/dark page and footer acceptance)"
+  ],
+  "old_files_deleted": [],
+  "cross_end_handoff": {
+    "web_changes": "None; Web calendar implementation read-only.",
+    "api_contract_changes": "None.",
+    "verification_scope": "Local native fixture capture and stubbed browser/native offline branches; no paid AI, production write, push or deployment.",
+    "app_base_commit": "86068d276d7890d584393eff1654a017455943aa",
+    "remaining": "Board-4 lower note padding fix and native follow-up (three-round limit reached); shared Monday read window + refresh slot; then calendar cutover with current auth/focus/private guards and live route verification; merge shared registry rows and §9."
+  },
+  "functional_fixes": [
+    "Correct seven-column month layout; Monday week display; timezone/DST and overnight clipping; arbitrary overlapping events use separate columns.",
+    "Clean Add drafts preserve selected date/contact when the device time zone resolves or changes.",
+    "Day range extends beyond 08:00–21:00 for real early/late schedules; design fixture keeps the original bounds.",
+    "Preview effects recreate aborted controllers when React repeats effect mounting."
+  ],
+  "not_done": [
+    "Board 4 lower light/dark regions fail: the bottom Google note/card edge is 8pt too low; retained as a real layout failure at the per-screen three-round limit.",
+    "/task?seg=calendar remains on the existing route: shared Monday read windows, refreshControl and the board-4 lower-region fix are required before cutover.",
+    "Live calendar route and board-7 calendar entry have not been switched or verified as business-aligned."
+  ],
+  "known_visual_failure": {
+    "boards": [
+      4
+    ],
+    "keys": [
+      "calendar-4-y232-light-page",
+      "calendar-4-y232-dark-page"
+    ],
+    "bands": [
+      15,
+      16
+    ],
+    "cause": "NsTaskCalendarView partial.paddingTop=8; design .mw-p.s has no padding/margin, so bottom Google note and card edge are 8pt too low.",
+    "measured": "Band 16 expanded ±36 search: dy=24 device pixels = 8pt in both themes. Band 15 intersects the same misplaced paragraph/card edge and is also excluded from raster, despite its dominant projection aligning.",
+    "next_action": "Remove the added paddingTop from partial and verify board-4 lower light/dark again in an authorized follow-up. No fourth visual iteration performed in C2.",
+    "stop_rule": "repos/orbit-app/AGENTS.md:91: 每个画面最多 3 轮；未过列入报告，继续其他画面。"
+  },
+  "old_files_preserved_reason": "The old calendar is still routed; personal edit/detail and meeting detail remain existing consumers outside the eight designs. Imports/tests still reference them.",
+  "graph_index": "Refreshed at the base HEAD in index-close.log. Analyzer reports bounded process coverage and disabled FTS; absence of callers/flows is not treated as unused. Final change analysis is recorded separately before commit."
+}

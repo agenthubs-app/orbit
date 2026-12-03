@@ -957,7 +957,7 @@ function normalizeNoteInput(
 }
 
 const MEMO_DAY = /^\d{4}-\d{2}-\d{2}$/;
-const MEMO_CHANNELS: ReadonlySet<string> = new Set<ContactDetailMemoChannel>(["meeting", "call", "event", "other"]);
+const MEMO_CHANNELS: ReadonlySet<string> = new Set<ContactDetailMemoChannel>(["meeting", "call", "event", "email", "message", "other"]);
 const MEMO_TOPICS_MAX = 12;
 const MEMO_TOPIC_CHARS_MAX = 80;
 

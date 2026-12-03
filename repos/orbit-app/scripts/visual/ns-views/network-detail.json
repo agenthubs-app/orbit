@@ -1,0 +1,504 @@
+{
+  "_note": "AA/AB boards 9–22. Status bar +3; native action bar safe area +16. Overlay regions compare sheet content. nd-20-list compares all four scrolled rows underneath fixed overlays; its reference Toast/Tab are hidden only for that probe and separately covered by normal page/toast regions.",
+  "attribution": "network-detail-attribution.json",
+  "views": [
+    {
+      "id": "nd-9",
+      "design": "network-detail-mobile.html",
+      "board": "b9",
+      "path": "/showcase/ns/network-detail?board=9",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-10",
+      "design": "network-detail-mobile.html",
+      "board": "b10",
+      "path": "/showcase/ns/network-detail?board=10",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            494,
+            350
+          ],
+          "app": [
+            494,
+            350
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-11",
+      "design": "network-detail-mobile.html",
+      "board": "b11",
+      "path": "/showcase/ns/network-detail?board=11",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            640
+          ],
+          "app": [
+            47,
+            640
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1478,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-12",
+      "design": "network-detail-mobile.html",
+      "board": "b12",
+      "path": "/showcase/ns/network-detail?board=12",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            640
+          ],
+          "app": [
+            47,
+            640
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1206,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-13",
+      "design": "network-detail-mobile.html",
+      "board": "b13",
+      "path": "/showcase/ns/network-detail?board=13",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            780,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-14",
+      "design": "network-detail-mobile.html",
+      "board": "b14",
+      "path": "/showcase/ns/network-detail?board=14",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            640
+          ],
+          "app": [
+            47,
+            640
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            742,
+            76
+          ],
+          "app": [
+            726,
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-15",
+      "design": "network-detail-mobile.html",
+      "board": "b15",
+      "path": "/showcase/ns/network-detail?board=15",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            640
+          ],
+          "app": [
+            47,
+            640
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            920,
+            76
+          ],
+          "app": [
+            726,
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-16",
+      "design": "network-detail-mobile.html",
+      "board": "b16",
+      "path": "/showcase/ns/network-detail?board=16",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-17",
+      "design": "network-detail-mobile.html",
+      "board": "b17",
+      "path": "/showcase/ns/network-detail?board=17",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            264,
+            580
+          ],
+          "app": [
+            264,
+            580
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-18",
+      "design": "network-detail-mobile.html",
+      "board": "b18",
+      "path": "/showcase/ns/network-detail?board=18",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            458,
+            386
+          ],
+          "app": [
+            458,
+            386
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-19",
+      "design": "network-detail-mobile.html",
+      "board": "b19",
+      "path": "/showcase/ns/network-detail?board=19",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            582,
+            262
+          ],
+          "app": [
+            582,
+            262
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-20",
+      "design": "network-detail-mobile.html",
+      "board": "b20",
+      "path": "/showcase/ns/network-detail?board=20",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "toast",
+          "design": [
+            710,
+            44
+          ],
+          "app": [
+            710,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-21",
+      "design": "network-detail-mobile.html",
+      "board": "b21",
+      "path": "/showcase/ns/network-detail?board=21",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            269,
+            575
+          ],
+          "app": [
+            269,
+            575
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-22",
+      "design": "network-detail-mobile.html",
+      "board": "b22",
+      "path": "/showcase/ns/network-detail?board=22",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-11-y550",
+      "design": "network-detail-mobile.html",
+      "board": "b11",
+      "path": "/showcase/ns/network-detail?board=11&y=550",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            654,
+            600
+          ],
+          "app": [
+            107,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-11-y700",
+      "design": "network-detail-mobile.html",
+      "board": "b11",
+      "path": "/showcase/ns/network-detail?board=11&y=700",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            804,
+            600
+          ],
+          "app": [
+            107,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-12-y428",
+      "design": "network-detail-mobile.html",
+      "board": "b12",
+      "path": "/showcase/ns/network-detail?board=12&y=428",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            532,
+            600
+          ],
+          "app": [
+            107,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-15-y160",
+      "design": "network-detail-mobile.html",
+      "board": "b15",
+      "path": "/showcase/ns/network-detail?board=15&y=160",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            264,
+            608
+          ],
+          "app": [
+            107,
+            608
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-9-list",
+      "design": "network-detail-mobile.html",
+      "board": "b9",
+      "path": "/showcase/ns/network-detail?board=9&y=100",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "list",
+          "design": [
+            435.1875,
+            380
+          ],
+          "app": [
+            338.1875,
+            380
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nd-20-list",
+      "design": "network-detail-mobile.html",
+      "board": "b20",
+      "path": "/showcase/ns/network-detail?board=20&y=100",
+      "wait": 18000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "list",
+          "design": [
+            520.1875,
+            260
+          ],
+          "app": [
+            423.1875,
+            260
+          ]
+        }
+      ],
+      "designCss": "#b20 .tst, #b20 .mw-tab { display: none !important; }"
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import type { InboxNotificationDTO, InboxNotificationKind, InboxNotificationActionInput, InboxNotificationActionReceipt, InboxNotificationReadBatchInput, InboxNotificationSource, InboxNotificationListDTO } from '../../shared/contract/inbox-notifications';
 import { inboxNotificationWriteSchema, inboxNotificationActionSchema, inboxNotificationReadBatchSchema } from '../../shared/api-schema/inbox-notifications';
 import type { InboxRecordRepository, InboxRecordTransaction } from './storage/inbox-record-repository';
-import { countAuthorizedUnread, readBoundedInbox } from './inbox-bounded-list';
+import { countAuthorizedUnread, countAuthorizedUnreadByKind, readBoundedInbox } from './inbox-bounded-list';
 import { presentInboxNotification } from '../../shared/compute/inbox-local';
 
 export class InboxRecordError extends Error {
@@ -98,6 +98,12 @@ export function createInboxRecordService(input:{repository:InboxRecordRepository
         return countAuthorizedUnread({window:input.repository.readWindow,actorId,asOf,now:now(),access:input.sourceAccess,...(input.sourceAccessBatch?{accessBatch:input.sourceAccessBatch}:{})});
       }
       return (await service.list(actorId,{limit:1})).unreadCount;
+    },
+    async unreadByKind(actorId:string,asOf=now()) {
+      if (!input.repository.readWindow) throw new InboxRecordError('VALIDATION_ERROR','Unread categories require the database read window');
+      const invalid=await input.repository.readWindow.invalidIds(actorId,asOf);
+      if(invalid.length)throw new InboxRecordError('INTEGRITY_VIOLATION',`Inbox records are not classifiable: ${invalid.join(', ')}`);
+      return countAuthorizedUnreadByKind({window:input.repository.readWindow,actorId,asOf,now:now(),access:input.sourceAccess,...(input.sourceAccessBatch?{accessBatch:input.sourceAccessBatch}:{})});
     },
     async list(actorId:string,query:InboxListQuery):Promise<InboxNotificationListDTO> {
       const limit=query.limit??50;if(!Number.isSafeInteger(limit)||limit<1||limit>50)throw new InboxRecordError('VALIDATION_ERROR','Invalid page limit');

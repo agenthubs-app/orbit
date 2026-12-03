@@ -45,7 +45,7 @@ function useT() {
 }
 
 /** The head every card shares; `controls` replaces the chevron in Edit. */
-export const HOME_HEAD: Record<HomeWidgetKey, { emoji: string; tone: AvatarTone; title: LabelKey; href: string }> = {
+export const HOME_HEAD: Partial<Record<HomeWidgetKey, { emoji: string; tone: AvatarTone; title: LabelKey; href: string }>> = {
   today: { emoji: "✅", tone: "teal", title: "today", href: "/app/tasks?tab=todo" },
   planScore: { emoji: "💰", tone: "pink", title: "planScore", href: "/app/tasks?tab=plan" },
   nextEvent: { emoji: "🎟️", tone: "apricot", title: "nextEvent", href: "/app/events" },
@@ -62,6 +62,7 @@ export const HOME_HEAD: Record<HomeWidgetKey, { emoji: string; tone: AvatarTone;
 function Head({ widget, count, emoji, pending = false, controls }: { widget: HomeWidgetKey; count?: number; emoji?: string; pending?: boolean; controls?: ReactNode }) {
   const t = useT();
   const head = HOME_HEAD[widget];
+  if (!head) return null;
   return <header className={styles.head}>
     {pending ? <Bone width={32} height={32} /> : <MacTile emoji={emoji ?? head.emoji} tone={head.tone} size="sm" />}
     <h2 className={styles.lbl}>{t(head.title)}</h2>

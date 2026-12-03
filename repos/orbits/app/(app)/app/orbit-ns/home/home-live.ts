@@ -27,6 +27,7 @@ import { visibleSecretaryItems } from "../../orbit-2026/home/secretary-model";
 import { useHomeResource } from "../../orbit-2026/home/use-home-resource";
 import { initials } from "../../orbit-2026/ui/Basics";
 import { nsText, type NsText } from "../ns-text";
+import type { NsHomeFrameVM } from "./home-loading";
 import type { NsAvatarTone, NsHomeEvent, NsHomeKpi, NsHomeNudge, NsHomeTodo, NsHomeVM, NsMsg } from "./home-vm";
 
 const TONES: NsAvatarTone[] = ["mc1", "mc2", "mc3", "mc4", "mc5"];
@@ -66,7 +67,7 @@ const TODAY: NsText = { ja: "今日", zh: "今天", en: "today" };
 const DAYS_LEFT: NsText = { ja: "あと {n} 日", zh: "还有 {n} 天", en: "in {n} days" };
 const VENUE_PRE: NsText = { ja: "{title} · {start} 開始{venue}", zh: "{title} · {start} 开始{venue}", en: "{title} · starts {start}{venue}" };
 
-function headDate(now: Date, lang: OrbitLanguage): string {
+export function headDate(now: Date, lang: OrbitLanguage): string {
   return nsText(HEAD_DATE, lang, { m: now.getMonth() + 1, d: now.getDate(), wd: wdOf(now, lang), day: WD.en[now.getDay()]!, mon: MON_EN[now.getMonth()]! });
 }
 function eventWhen(startsAt: string, venue: string | null | undefined, allDay: boolean, lang: OrbitLanguage): string {
@@ -145,15 +146,15 @@ function homeEvents(discover: EventDiscoverResponse, upcoming: MyEventsResponse,
 const TAG_PROMISE: NsText = { ja: "約束", zh: "约定", en: "Promise" };
 const TAG_PLAN: NsText = { ja: "プラン", zh: "计划", en: "Plan" };
 const DUE_TODAY: NsText = { ja: "今日", zh: "今天", en: "Today" };
-const NEXT_MOVE: NsText = { ja: "今日の一手", zh: "今日下一步", en: "Next move" };
+const NEXT_MOVE: NsText = { ja: "次の一手", zh: "下一步", en: "Next step" };
 
-// ——— 今日やること：跟进（过期在前）→ 今日の一手。「決めること」属 Task 页，不进首页。———
+// ——— 今日やること：跟进（过期在前）→ 次の一手。「決めること」属 Task 页，不进首页。———
 function homeTodo(data: TodoPageContract, now: Date): { total: number; rows: NsHomeTodo[] } {
   const todo = "/app/tasks?tab=todo";
   const lead = (id: string | undefined, name: string | undefined, icon: string): NsHomeTodo["lead"] => (name ? { initial: initials(name), tone: toneOf(id ?? name), ...(id ? { seed: id } : {}) } : { icon });
   const follow = [...data.followups.items].sort((a, b) => Number(b.overdue) - Number(a.overdue)).map((item): NsHomeTodo => {
     const due = item.dueAt ? new Date(item.dueAt) : null;
-    return { key: item.key, href: `${todo}&task=${encodeURIComponent(item.taskId)}`, title: item.titlePreview, tag: item.kind === "task" ? TAG_PROMISE : null, tagKind: "todo", memo: "",
+    return { key: item.key, href: `${todo}&task=${encodeURIComponent(item.taskId)}`, title: item.titlePreview, tag: item.isPromise === true ? TAG_PROMISE : null, tagKind: "todo", memo: "",
       lead: lead(item.contactId, item.contactNamePreview, "task"), who: item.contactNamePreview ?? "Task", due: !due || sameDay(due, now) ? DUE_TODAY : md(due), overdue: item.overdue };
   });
   const moves = data.nextMoves.items.map((item): NsHomeTodo => {
@@ -213,9 +214,9 @@ function homeVenue(upcoming: MyEventsResponse, now: Date, lang: OrbitLanguage): 
   return { pre, cover: today.coverUrl ?? null, sub, href: `/app/events/${encodeURIComponent(today.eventId)}/live` };
 }
 
-export interface NsHomeLive { vm: NsHomeVM | null; closeGuide: () => void }
+export interface NsHomeLive { vm: NsHomeFrameVM; closeGuide: () => void }
 
-/** 首页的全部读取；全部回答（或失败）后出视图。失败的块按「没有数据」处理（不出该块 / 空状态）。 */
+/** 各卡只等待自己依赖的资源；静态框架与本地日期不等待网络。 */
 export function useNsHomeLive(): NsHomeLive {
   const { language } = useOrbitLanguage();
   const lang = language as OrbitLanguage;
@@ -240,11 +241,9 @@ export function useNsHomeLive(): NsHomeLive {
   }, []);
 
   const all = [summary, past, upcoming, discover, todo, profile, secretary, guide, guideState];
-  const loading = all.some((r) => r.kind === "loading");
   const ready = <T,>(r: { kind: string; data?: T }): T | null => (r.kind === "ready" ? (r as { data: T }).data : null);
 
-  const vm = useMemo((): NsHomeVM | null => {
-    if (loading) return null;
+  const vm = useMemo((): NsHomeFrameVM => {
     const now = new Date(nowMs);
     const s = ready<ContactCardSummaryDTO>(summary);
     const pastData = ready<MyEventsResponse>(past);
@@ -253,8 +252,11 @@ export function useNsHomeLive(): NsHomeLive {
     const todoData = ready<TodoPageContract>(todo);
     const prof = ready<ProfileAnswer>(profile);
     const me = homeMe(prof, session?.name?.trim() ?? "");
-    const kpis: NsHomeKpi[] = [...(s ? [networkKpi(s, nowMs)] : []), ...(pastData ? [eventsKpi(pastData, nowMs)] : [])];
-    const events = disc && upData && pastData ? homeEvents(disc, upData, pastData, lang) : { mode: "upcoming" as const, total: 0, href: "/app/events", items: [] };
+    const kpis: NsHomeFrameVM["kpis"] = [];
+    if (s || summary.kind === "loading") kpis.push({ key: "network", data: s ? networkKpi(s, nowMs) : null });
+    if (pastData || past.kind === "loading") kpis.push({ key: "events", data: pastData ? eventsKpi(pastData, nowMs) : null });
+    const eventsPending = [discover, upcoming, past].some(r => r.kind === "loading");
+    const events = eventsPending ? null : disc && upData && pastData ? homeEvents(disc, upData, pastData, lang) : { mode: "upcoming" as const, total: 0, href: "/app/events", items: [] };
     const todoView = todoData ? homeTodo(todoData, now) : null;
     const g = ready<{ kind: string; steps?: { contacts: boolean; plan: boolean } }>(guide);
     const collapsed = guideClosed || ready<{ bannerCollapsed?: boolean }>(guideState)?.bannerCollapsed === true;
@@ -266,16 +268,17 @@ export function useNsHomeLive(): NsHomeLive {
       greeting: hour < 11 ? "morning" : hour < 18 ? "day" : "evening",
       surname: me.name.split(/\s+/u)[0] ?? me.name, fullName: me.name, date: headDate(now, lang),
       kpis,
-      guide: done < 2 && !collapsed ? { done, href: g?.steps?.contacts ? "/app/tasks?tab=plan" : "/app/contacts" } : null,
+      guide: guide.kind !== "loading" && guideState.kind !== "loading" && done < 2 && !collapsed ? { done, href: g?.steps?.contacts ? "/app/tasks?tab=plan" : "/app/contacts" } : null,
       events, mobileEvents: events,
       todo: todoView && todoView.rows.length ? todoView : null, mobileTodo: todoView?.rows ?? [],
       hasContacts: (s?.total ?? 0) > 0,
-      me,
-      nudges: homeNudges(ready<SecretaryPreviewDTO>(secretary), eventIndex, now, lang),
+      me: profile.kind === "loading" ? null : me,
+      todoPending: todo.kind === "loading" || (!todoView?.rows.length && summary.kind === "loading"),
+      nudges: [secretary, upcoming, discover].some(r => r.kind === "loading") ? null : homeNudges(ready<SecretaryPreviewDTO>(secretary), eventIndex, now, lang),
       venue: upData ? homeVenue(upData, now, lang) : null,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, nowMs, lang, guideClosed, session?.name, ...all.map((r) => (r.kind === "ready" ? r.data : r.kind))]);
+  }, [nowMs, lang, guideClosed, session?.name, ...all.map((r) => (r.kind === "ready" ? r.data : r.kind))]);
 
   return { vm, closeGuide };
 }

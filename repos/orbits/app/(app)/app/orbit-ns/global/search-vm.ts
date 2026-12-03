@@ -3,7 +3,7 @@ import type { PanelState } from "../../orbit-2026/search/SearchPanel";
 import type { SearchFilter } from "../../orbit-2026/search/use-global-search";
 export type NsSearchState = PanelState & { semanticOn: boolean };
 export interface NsGlobalSearchFixture { query: string; state: NsSearchState; selected: number; backdrop: NsSearchBackdropVM }
-export const NS_SEARCH_SCENARIOS = ["initial", "name", "semantic", "empty", "loading", "failed", "ask", "prefill"] as const;
+export const NS_SEARCH_SCENARIOS = ["initial", "no-history", "name", "semantic", "empty", "loading", "failed", "ask", "prefill"] as const;
 export type NsSearchScenario = typeof NS_SEARCH_SCENARIOS[number];
 export function searchScenario(raw: string | null): NsSearchScenario | null {
  return NS_SEARCH_SCENARIOS.find((value) => value === raw) ?? null;

@@ -24,6 +24,7 @@ export function createAccountExportService(input: {
       id: record.id, scope: record.scope, status: expired ? "expired" : record.status,
       requestedAt: record.requestedAt, mode: record.mode, contactsFormat: record.contactsFormat,
       completedItems: record.completedItems, totalItems: record.totalItems,
+      categoryCounts: record.categoryCounts, scopeProgress: record.scopeProgress,
       readyAt: record.readyAt, expiresAt: record.expiresAt,
       fileName: record.fileName, fileSizeBytes: record.fileSizeBytes,
     };

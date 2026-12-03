@@ -288,8 +288,8 @@ export interface NsNudgeData {
 }
 
 /** .card.mw-nudge：iOrbit 提醒卡（关联缩略 44 + 名称 + iOrbit 标 / 18 一句结论 / 头像叠或依据 / 「↻ 別の話題」+ 主按钮）。 */
-export function NsNudgeCard({ data, sourceLabel, otherLabel, onOther, onPrimary, onOpen, testID }: {
-  data: NsNudgeData; sourceLabel: string; otherLabel: string; onOther?: (() => void) | undefined; onPrimary: () => void; onOpen?: (() => void) | undefined; testID?: string | undefined;
+export function NsNudgeCard({ data, sourceLabel, otherLabel, onOther, onPrimary, onOpen, testID, alignSourceToEnd = false }: {
+  data: NsNudgeData; sourceLabel: string; otherLabel: string; alignSourceToEnd?: boolean; onOther?: (() => void) | undefined; onPrimary: () => void; onOpen?: (() => void) | undefined; testID?: string | undefined;
 }) {
   const { s, c, dark } = useStyles();
   const t = data.thumb;
@@ -319,7 +319,7 @@ export function NsNudgeCard({ data, sourceLabel, otherLabel, onOther, onPrimary,
         </View>
         <View style={s.src}>
           <Icon name="sparkle" size={13} color={c.ink3} />
-          <NsText maxFontSizeMultiplier={1} style={[s.srcText, { color: dark ? c.acc : c.accInk }]}>{sourceLabel}</NsText>
+          <NsText maxFontSizeMultiplier={1} style={[s.srcText, { color: dark ? c.acc : c.accInk }, alignSourceToEnd && s.endText]}>{sourceLabel}</NsText>
         </View>
       </UiPressable>
       <NsText maxFontSizeMultiplier={1} style={s.h4}>{data.headline}</NsText>
@@ -351,7 +351,7 @@ export interface NsPaperCardData {
 }
 
 /** .mw-paper > .pc：日本名片版式的紹介カード（91:55 纸片 + 后面一张斜放的底纸）。纸是实物色，深色画板也不变。 */
-export function NsPaperCard({ data, onPress, label }: { data: NsPaperCardData; onPress: () => void; label: string }) {
+export function NsPaperCard({ data, onPress, label, centerTextInCard = false }: { data: NsPaperCardData; onPress: () => void; label: string; centerTextInCard?: boolean }) {
   const { s } = useStyles();
   return (
     <UiPressable testID="ns-home-card" accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={s.paper}>
@@ -359,9 +359,9 @@ export function NsPaperCard({ data, onPress, label }: { data: NsPaperCardData; o
       <View style={s.pc}>
         <View style={s.co}><View style={s.coMark} /><NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.coText}>{data.company}</NsText></View>
         <View style={s.nm}>
-          <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.nmRole}>{data.role}</NsText>
-          <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.nmName}>{data.name}</NsText>
-          <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.nmLine}>{data.line}</NsText>
+          <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.nmRole, centerTextInCard && s.nmCentered]}>{data.role}</NsText>
+          <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.nmName, centerTextInCard && s.nmCentered]}>{data.name}</NsText>
+          <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.nmLine, centerTextInCard && s.nmCentered]}>{data.line}</NsText>
         </View>
         <View style={s.ct}>
           {data.contacts.map((ct) => (
@@ -491,6 +491,8 @@ const useStyles = createNsStyles((c, dark) => {
     ctxMain: { flex: 1, minWidth: 0 },
     ctxTitle: { color: c.ink, fontSize: 12, lineHeight: 20, fontWeight: "600" },
     src: { flexDirection: "row", alignItems: "center", gap: 4, height: 20 },
+    // Preserve the right edge when TextKit rounds its intrinsic frame width up.
+    endText: { textAlign: "right" },
     srcText: { fontSize: 12, lineHeight: 20, fontWeight: "600" },
     mc: { width: 36, height: 22, borderRadius: 2, backgroundColor: "#FBFBFA", boxShadow: "0 2px 5px -1px rgba(0, 0, 0, 0.3)", transform: [{ rotate: "-6deg" }] },
     stp: { flexDirection: "row", alignItems: "flex-end", justifyContent: "center", gap: 3, paddingVertical: 8, paddingHorizontal: 7 },
@@ -515,6 +517,8 @@ const useStyles = createNsStyles((c, dark) => {
     coText: { color: "#1E1A24", fontSize: 12, lineHeight: 20, fontWeight: "600", flexShrink: 1 },
     // 居中后 Chrome 落在 72.6（文字基线取整到下一像素），RN 取整到 72.0 → 下移 2/3pt（门禁实测）。
     nm: { flex: 1, alignItems: "center", justifyContent: "center", top: 2 / 3 },
+    // Full-width TextKit centering avoids Yoga flooring a shrink-wrapped text frame.
+    nmCentered: { alignSelf: "stretch", textAlign: "center" },
     nmRole: { color: "#67616F", fontSize: 12, lineHeight: 20 },
     nmName: { color: "#1E1A24", fontSize: 26, lineHeight: 32, fontWeight: "600", letterSpacing: 3.64, paddingLeft: 3.64 },
     nmLine: { color: "#67616F", fontSize: 12, lineHeight: 20, letterSpacing: 0.48 },

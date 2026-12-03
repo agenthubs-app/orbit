@@ -1,3 +1,5 @@
+import { withFixtureLocales, type LocalizedFixture } from "./fixture-locales";
+import dictionary from "../../../app/(app)/app/orbit-ns/kit/i18n/home-new-style-proposal.json";
 // ホーム一级页（新风格）的设计稿示例数据。只在本机门禁 / 预览（ORBIT_REDESIGN_MOCK=ns-home）用。
 // 设计稿：home-new-style-proposal.html（电脑）/ home-mobile.html（手机）。界面文字写成 { ja, zh, en }（ja = 设计稿原文）；数据（人名、标题…）是 string。
 // 从 app/(app)/app/orbit-ns/home/home-vm.ts 移来（11-30：app/ 下不放写死的示例文字）。
@@ -7,7 +9,7 @@ import type { NsAvatarTone, NsHomeEvent, NsHomeFixtureVariant, NsHomeKpi, NsHome
 const IMG = (id: string, w: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
 /** `?nsfx=` 选画板（新用户 / プランなし / 会場モード）。 */
-export function nsHomeDesignFixture(variant: NsHomeFixtureVariant = "default"): NsHomeVM {
+export function nsHomeDesignFixture(variant: NsHomeFixtureVariant = "default"): LocalizedFixture<NsHomeVM> {
   const fresh = variant === "fresh";
   const np = variant === "noplan" || fresh;
   const zeros = Array<number>(12).fill(0);
@@ -20,9 +22,9 @@ export function nsHomeDesignFixture(variant: NsHomeFixtureVariant = "default"): 
     { key: "cards", value: 0, spark: zeros, bars: fresh ? zeros : [0, 10, 0, 30, 0, 20, 0, 0, 40, 0, 20, 0],
       pill: flat(fresh ? { ja: "先月 0 枚", zh: "上月 0 张", en: "0 last month" } : { ja: "先月 2 枚", zh: "上月 2 张", en: "2 last month" }), note: { ja: "名刺を撮ると、ここに数えられます", zh: "拍下名片后会计入这里", en: "Photograph a card and it's counted here" }, mobileSub: text({ ja: "先月 2 枚", zh: "上月 2 张", en: "2 last month" }) },
     { key: "events", value: fresh ? 0 : 2, spark: fresh ? zeros : [0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0], bars: fresh ? zeros : [0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0],
-      pill: flat(fresh ? { ja: "まだありません", zh: "还没有", en: "None yet" } : { ja: "最後 6/21", zh: "最近 6/21", en: "Last 6/21" }), note: fresh ? { ja: "申し込んだイベントが、ここに数えられます", zh: "报名的活动会计入这里", en: "Events you sign up for are counted here" } : "第4回 中日创业交流会", mobileSub: text(fresh ? "—" : { ja: "最後 6/21", zh: "最近 6/21", en: "Last 6/21" }) },
+      pill: flat(fresh ? { ja: "まだありません", zh: "还没有", en: "Not provided" } : { ja: "最後 6/21", zh: "最近 6/21", en: "Last 6/21" }), note: fresh ? { ja: "申し込んだイベントが、ここに数えられます", zh: "报名的活动会计入这里", en: "Events you sign up for are counted here" } : "第4回 中日创业交流会", mobileSub: text(fresh ? "—" : { ja: "最後 6/21", zh: "最近 6/21", en: "Last 6/21" }) },
     { key: "logs", value: fresh ? 0 : 4, spark: fresh ? zeros : [0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 30, 100], bars: fresh ? zeros : [0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 30, 100],
-      pill: fresh ? flat({ ja: "まだありません", zh: "还没有", en: "None yet" }) : up(2, { ja: "今月", zh: "本月", en: "This month" }), note: fresh ? { ja: "会った・話したを残すと、ここに数えられます", zh: "记下见面和交流，会计入这里", en: "Logged meetings and conversations are counted here" } : { ja: "面談 2 · メール 1 · 電話 1", zh: "面谈 2 · 邮件 1 · 电话 1", en: "Meetings 2 · Email 1 · Calls 1" }, mobileSub: fresh ? text("—") : up(2, null) },
+      pill: fresh ? flat({ ja: "まだありません", zh: "还没有", en: "Not provided" }) : up(2, { ja: "今月", zh: "本月", en: "This month" }), note: fresh ? { ja: "会った・話したを残すと、ここに数えられます", zh: "记下见面和交流，会计入这里", en: "Logged meetings and conversations are counted here" } : { ja: "面談 2 · メール 1 · 電話 1", zh: "面谈 2 · 邮件 1 · 电话 1", en: "Meetings 2 · Email 1 · Calls 1" }, mobileSub: fresh ? text("—") : up(2, null) },
   ];
   const ev = (id: string, img: string, month: number, day: number, title: string, when: NsMsg, mine: NsHomeEvent["mine"], note: NsMsg | null = null): NsHomeEvent =>
     ({ id, href: "/app/events", cover: img, month, day, title, when, organizer: "日中创新创业协会", mine, note });
@@ -40,7 +42,7 @@ export function nsHomeDesignFixture(variant: NsHomeFixtureVariant = "default"): 
     todo("t3", "高橋さんに DD 資料を送る", { ja: "プラン", zh: "计划", en: "Plan" }, "goal", "Step 3 · 10/20 まで", "高", "mc1", "高橋 美咲", { ja: "今日", zh: "今天", en: "Today" }),
   ];
   const MTODO_NP = [MTODO[0]!, MTODO[1]!, TODO_NP[2]!];
-  return {
+  return withFixtureLocales<NsHomeVM>({
     greeting: "morning",
     surname: "佐藤",
     fullName: "佐藤 健一",
@@ -82,5 +84,5 @@ export function nsHomeDesignFixture(variant: NsHomeFixtureVariant = "default"): 
     venue: variant === "pre" || variant === "in"
       ? { pre: variant === "pre", cover: IMG("29241211", 200), sub: variant === "pre" ? "日中創業交流会 Vol.5 · 18:30 開始 · 勝どき" : "日中創業交流会 Vol.5 · Round 1 · 残り 32分", href: "/app/events" }
       : null,
-  };
+  }, dictionary);
 }

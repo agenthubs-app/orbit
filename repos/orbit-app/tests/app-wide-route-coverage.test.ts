@@ -178,6 +178,7 @@ const integratedFeatureRoutes = [
   "/settings/privacy",
   // R11a 連絡先の編集（b5 #42–#44）。
   "/contacts/edit/[id]",
+  "/contacts/log",
   // contact-reach R42 ⑦ 連絡する (full-screen message / e-mail draft) and ⑤ 設定 › 日程 (可約時間).
   "/contacts/reach/[id]",
   "/settings/schedule",
@@ -186,6 +187,7 @@ const integratedFeatureRoutes = [
   "/settings/notifications/secretary",
   "/settings/integrations",
   "/settings/iorbit",
+  "/settings/plan",
   // agent-design AG15: 我的 › 设置 › 定时任务.
   "/settings/tasks",
   "/settings/tasks/[id]",
@@ -267,15 +269,32 @@ const integratedFeatureRoutes = [
   "/showcase/icons",
   // NS-app 像素门禁：新风格页面用画板示例数据渲染（开发包和 TestFlight）。
   "/showcase/ns/network",
+  "/showcase/ns/network-add",
+  "/showcase/ns/network-analysis",
   "/showcase/ns/home",
   "/showcase/ns/events",
   "/showcase/ns/task",
   "/showcase/ns/avatar",
   "/showcase/ns/contact",
+  "/showcase/ns/network-detail",
   "/showcase/ns/inbox",
   "/showcase/ns/iorbit",
+  "/showcase/ns/task-calendar",
+  "/showcase/ns/task-detail",
+  "/showcase/ns/task-plan",
+  "/showcase/ns/task-todo",
   "/profile/tags",
-  "/task"
+  "/task",
+  // NS colleague start
+  "/showcase/ns/auth",
+  "/showcase/ns/host-center",
+  "/showcase/ns/host-create",
+  "/showcase/ns/global-state",
+  "/showcase/ns/help",
+  "/showcase/ns/settings",
+  "/showcase/ns/public",
+  "/showcase/ns/start",
+  // NS colleague end
 ] as const;
 
 function scanAppRouteEntries(directory: string): string[] {

@@ -20,7 +20,7 @@ let harness: Awaited<ReturnType<typeof startOfflinePageHarness>>;
 test.before(async () => {
   harness = await startOfflinePageHarness([
     { name: "tasks", importPath: "./src/screens/tasks/TasksScreen", exportName: "TasksScreen" },
-    { name: "detail", importPath: "./src/screens/tasks/TaskDetailScreen", exportName: "TaskDetailScreen" },
+    { name: "detail", importPath: "./src/ns/pages/task-detail/NsTaskDetailScreen", exportName: "NsTaskDetailScreen" },
     { name: "lifecycle", importPath: "./src/screens/tasks/RelationshipLifecycleScreen", exportName: "RelationshipLifecycleScreen" },
   ]);
 });
@@ -55,7 +55,7 @@ test("Japanese task list names a device outbox read failure as a sync failure", 
 });
 
 test("task detail offline comes from the device copy, read-only with 截至", async (t) => {
-  const page = await harness.open(t, { screen: "detail", online: false, syncStatus: "stale", params: { id: "t9" }, records: { task: [task("t9", "回访佐藤")] } });
+  const page = await harness.open(t, { screen: "detail", online: false, syncStatus: "stale", params: { edit: "1", id: "t9" }, records: { task: [task("t9", "回访佐藤")] } });
   await page.getByText(OFFLINE_BANNER).waitFor();
   await page.getByText("带上储能资料").waitFor();
   const title = page.getByLabel("标题", { exact: false }).first();
@@ -80,7 +80,7 @@ test("task detail on the phone: a snapshot-cache answer while the server is unre
   // Found on the Simulator (0131 runtime pass): the native snapshot store answered the offline read as if it
   // were the server (success), so there was no 截至 notice and 标记完成 stayed enabled.
   const cached = { task: { ...task("t9", "回访佐藤"), title: "缓存里的旧标题" } };
-  const page = await harness.open(t, { screen: "detail", startUnreachable: true, cacheAnswers: true, syncStatus: "stale", params: { id: "t9" }, records: { task: [task("t9", "回访佐藤")] }, responses: { "/api/tasks/t9": cached } });
+  const page = await harness.open(t, { screen: "detail", startUnreachable: true, cacheAnswers: true, syncStatus: "stale", params: { edit: "1", id: "t9" }, records: { task: [task("t9", "回访佐藤")] }, responses: { "/api/tasks/t9": cached } });
   await page.getByText(OFFLINE_BANNER).waitFor();
   await page.getByText("带上储能资料").waitFor();
   assert.equal(await page.getByLabel("标题", { exact: false }).first().isEditable(), false);
@@ -90,7 +90,7 @@ test("task detail on the phone: a snapshot-cache answer while the server is unre
 // UX T4: the detail no longer offers 取消待办 (one way out: 删除待办); complete is the round check.
 test("task detail on the phone offline: the actor's own work task completes and deletes into the device outbox (0133)", async (t) => {
   const work = task("t7", "整理路演材料", { category: "work" });
-  const open = () => harness.open(t, { screen: "detail", platform: "ios", taskOutbox: true, online: false, syncStatus: "stale", params: { id: "t7" }, records: { task: [work] } });
+  const open = () => harness.open(t, { screen: "detail", platform: "ios", taskOutbox: true, online: false, syncStatus: "stale", params: { edit: "1", id: "t7" }, records: { task: [work] } });
   const writes = async (page: Awaited<ReturnType<typeof open>>) => (await requestsOf(page)).filter((entry) => !entry.startsWith("get:") && !entry.startsWith("resource:"));
   const enqueued = (page: Awaited<ReturnType<typeof open>>) => fixtureValue<Array<{ operation: string; id: string; requestJson: string }>>(page, "enqueued");
 
@@ -123,7 +123,7 @@ test("task detail offline shows its own queued change while other tasks also hav
   const other = task("t8", "另一条待办", { category: "work" });
   const queuedOther = { domainId: "tasks", mutationId: "m-other", kind: "task", id: "t8", operation: "complete", patch: {}, requestJson: JSON.stringify({ action: "complete", idempotencyKey: "m-other" }),
     baseRevision: "1", createdAt: "2026-09-28T02:00:00.000Z", retryCount: 0, nextRetryAt: null, lastErrorCode: null, actorId: A, workspaceId: "workspace:one", state: "queued", attemptCount: 0, firstAttemptAt: null, serverSnapshot: null, dependsOn: null };
-  const page = await harness.open(t, { screen: "detail", platform: "ios", taskOutbox: true, online: false, syncStatus: "stale", params: { id: "t7" }, records: { task: [work, other] }, queuedTasks: [queuedOther] });
+  const page = await harness.open(t, { screen: "detail", platform: "ios", taskOutbox: true, online: false, syncStatus: "stale", params: { edit: "1", id: "t7" }, records: { task: [work, other] }, queuedTasks: [queuedOther] });
   await page.getByText(TASKS_OFFLINE_BANNER).waitFor();
   await page.getByRole("checkbox", { name: "完成：整理路演材料", exact: true }).dispatchEvent("click");
   await page.waitForFunction(() => ((window as any).fixture.enqueued ?? []).length === 1);
@@ -186,7 +186,7 @@ async function editTitle(page: Awaited<ReturnType<typeof harness.open>>, value: 
 
 test("SC-0141-01 task detail: a title edit whose request loses the connection is queued with its version and shows 尚未同步", async (t) => {
   const work = task("t7", "整理路演材料", { category: "work" });
-  const page = await harness.open(t, dropped({ screen: "detail", params: { id: "t7" }, records: { task: [work] }, responses: { "/api/tasks/t7": { task: work } } }));
+  const page = await harness.open(t, dropped({ screen: "detail", params: { edit: "1", id: "t7" }, records: { task: [work] }, responses: { "/api/tasks/t7": { task: work } } }));
   await page.getByText("带上储能资料").waitFor();
   await editTitle(page, "整理路演材料（第二版）");
   await page.waitForFunction(() => ((window as any).fixture.enqueued ?? []).length === 1);
@@ -202,13 +202,13 @@ test("SC-0141-01 task detail: a title edit whose request loses the connection is
 
 test("SC-0141-03 task detail: a server error answer is not queued and says 操作未完成 as today; a meeting task is not queued either", async (t) => {
   const work = task("t7", "整理路演材料", { category: "work" });
-  const refused = await harness.open(t, dropped({ screen: "detail", writeFailure: 409, params: { id: "t7" }, records: { task: [work] }, responses: { "/api/tasks/t7": { task: work } } }));
+  const refused = await harness.open(t, dropped({ screen: "detail", writeFailure: 409, params: { edit: "1", id: "t7" }, records: { task: [work] }, responses: { "/api/tasks/t7": { task: work } } }));
   await refused.getByText("带上储能资料").waitFor();
   await editTitle(refused, "整理路演材料（第二版）");
   await refused.getByText("操作未完成，请重试。", { exact: true }).waitFor();
   assert.equal((await fixtureValue<Queued>(refused, "enqueued")) ?? null, null);
   const meeting = task("t6", "准备会面议程", { category: "meeting" });
-  const blocked = await harness.open(t, dropped({ screen: "detail", params: { id: "t6" }, records: { task: [meeting] }, responses: { "/api/tasks/t6": { task: meeting } } }));
+  const blocked = await harness.open(t, dropped({ screen: "detail", params: { edit: "1", id: "t6" }, records: { task: [meeting] }, responses: { "/api/tasks/t6": { task: meeting } } }));
   await blocked.getByText("带上储能资料").waitFor();
   await editTitle(blocked, "准备会面议程（改）");
   await blocked.getByText("操作未完成，请重试。", { exact: true }).waitFor();
@@ -220,7 +220,7 @@ test("SC-0145-03 task detail opened on a local: id follows the uploaded create t
   const create = { domainId: "tasks", mutationId: "t-create", kind: "task", id: localId, operation: "create", patch: { title: "订机票", category: "personal" },
     requestJson: JSON.stringify({ title: "订机票", category: "personal", idempotencyKey: "t-create" }), baseRevision: null, createdAt: "2026-11-02T01:00:00.000Z", retryCount: 0,
     nextRetryAt: null, lastErrorCode: null, actorId: A, workspaceId: "workspace:one", state: "queued", attemptCount: 0, firstAttemptAt: null, serverSnapshot: null, dependsOn: null };
-  const page = await harness.open(t, { screen: "detail", platform: "ios", taskOutbox: true, online: true, params: { id: localId }, records: { task: [] }, queuedTasks: [create] });
+  const page = await harness.open(t, { screen: "detail", platform: "ios", taskOutbox: true, online: true, params: { edit: "1", id: localId }, records: { task: [] }, queuedTasks: [create] });
   await page.waitForFunction(() => [...document.querySelectorAll("input,textarea")].some((element) => (element as HTMLInputElement).value === "订机票"));
   await watchFor(page, "待办暂时打不开");
   // The upload acknowledges the create: the queue row goes, the formal row arrives and the alias table maps the temporary id.
@@ -238,3 +238,13 @@ async function watchFor(page: Page, text: string) {
     new MutationObserver(() => { if (document.body.innerText.includes(needle)) w.sawText = true; }).observe(document.body, { subtree: true, childList: true, characterData: true });
   }, text);
 }
+
+test("NS task detail reads the same device copy before entering the retained editor", async t => {
+  const page = await harness.open(t, { screen: "detail", online: false, syncStatus: "stale", params: { id: "t9" }, records: { task: [task("t9", "回访佐藤")] } });
+  await page.getByTestId("ns-task-detail").waitFor();
+  await page.getByText(OFFLINE_BANNER).waitFor();
+  await page.getByText("回访佐藤", { exact: true }).waitFor();
+  await page.getByText("带上储能资料", { exact: true }).waitFor();
+  assert.equal(await page.getByRole("textbox").count(), 0);
+  assert.deepEqual((await requestsOf(page)).filter(entry => !entry.startsWith("get:") && !entry.startsWith("resource:")), []);
+});

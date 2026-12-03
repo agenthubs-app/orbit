@@ -10,14 +10,16 @@ import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from
 import { useOrbitLanguage } from "../../../orbit-language-context";
 import type { OrbitLanguage } from "../../../../../../shared/contract/language";
 import { NsShell } from "../../NsShell";
+import { NsBone } from "../../ns-loading";
 import { Av } from "../../ns-avatar";
 import { I, useNsText, type NsMsg, type NsTextFn } from "../../ns-ui";
 import { NsToast, go, nsCopy, useEscape, useMobile, type NsLayers } from "../../overlays/ns-overlay";
 import { Back, Ch, EV_ROOT, Kv, NavM, Ph, Rel } from "../detail/ev-parts";
 import { PX } from "./prep-copy";
+import { PPX } from "../people/people-copy";
 import { nsPrepVM, useNsPrepLive } from "./prep-live";
 import type { NsPrepPerson, NsPrepVM } from "./prep-vm";
-import { NsLoading, NsMissing } from "./state-parts";
+import { NsMissing } from "./state-parts";
 
 type T = NsTextFn;
 const detailHref = (id: string) => `/app/events/${encodeURIComponent(id)}`;
@@ -27,6 +29,16 @@ export interface NsPrepActions {
   toggle: (key: NsPrepVM["checklist"][number]["key"]) => void;
   follow: (add: boolean) => void;
   saveCards: (n: number) => void;
+}
+
+const PENDING_ACTIONS: NsPrepActions = { toggle: () => undefined, follow: () => undefined, saveCards: () => undefined };
+function pendingPrep(eventId: string): NsPrepVM {
+  return { eventId, backLabel: "", sub: "", mapUrl: null, until: { big: 0, unit: "m", rest: 0 }, cards: { left: null, rec: 0 }, people: [], follow: null,
+    seat: { publish: null, rounds: [], hint: null }, checklist: (["cards", "intro", "materials", "qr", "return"] as const).map(key => ({ key, label: "", done: false })), sheetIndex: null };
+}
+
+export function NsPrepLoading({ eventId }: { eventId: string }) {
+  return <PrepView vm={pendingPrep(eventId)} loading acts={PENDING_ACTIONS} />;
 }
 
 export function NsPrepScreen({ eventId, fixture }: { eventId: string; fixture?: NsPrepVM }) {
@@ -47,7 +59,7 @@ function PrepLive({ eventId }: { eventId: string }) {
     return <NsMissing back={back} backHref={detailHref(eventId)} title={m === "not_found" ? PX.notFound : m === "pending" ? PX.pending : m === "unregistered" ? PX.unregistered : PX.failed}
       action={m === "failed" ? { label: PX.retry, onClick: live.retry } : m === "unregistered" ? { label: PX.register, href: `${detailHref(eventId)}/register` } : m === "pending" ? { label: PX.toDetail, href: detailHref(eventId) } : undefined} />;
   }
-  if (!vm) return <NsLoading back={back} backHref={detailHref(eventId)} />;
+  if (!vm) return <PrepView vm={pendingPrep(eventId)} loading acts={PENDING_ACTIONS} />;
   const acts: NsPrepActions = {
     toggle: (key) => { void live.toggle(key).then((ok) => { if (!ok) setToast(PX.error); }); },
     follow: (add) => {
@@ -87,7 +99,7 @@ function PersonRowD({ p, on, t, onOpen }: { p: NsPrepPerson; on: boolean; t: T; 
   );
 }
 
-function PrepView({ vm, acts, design = false, toast = null, onCopied }: { vm: NsPrepVM; acts: NsPrepActions; design?: boolean; toast?: NsMsg | null; onCopied?: (ok: boolean) => void }) {
+function PrepView({ vm, acts, design = false, loading = false, toast = null, onCopied }: { vm: NsPrepVM; acts: NsPrepActions; design?: boolean; loading?: boolean; toast?: NsMsg | null; onCopied?: (ok: boolean) => void }) {
   const t = useNsText();
   const mobile = useMobile();
   const [sel, setSel] = useState(0);
@@ -101,17 +113,17 @@ function PrepView({ vm, acts, design = false, toast = null, onCopied }: { vm: Ns
   const copy = (p: NsPrepPerson) => { void nsCopy(p.opener.replace(/^「|」$/gu, "")).then((ok) => onCopied?.(ok)); };
   const map = (cls: string): ReactNode => (vm.mapUrl ? <a className={cls} href={vm.mapUrl} target="_blank" rel="noreferrer"><I n="pin" />{t(PX.map)}</a> : null);
   const follow = (cls: string): ReactNode => (vm.follow ? <div className={cls}><I n="calendar" /><span>{t(PX.follow, { when: vm.follow.when })}</span><span className="sp" /><span className="btn3 xs" {...go(() => acts.follow(false))}>{t(PX.stop)}</span><span className="btn3 xs p" {...go(() => acts.follow(true))}>{t(PX.add)}</span></div> : null);
-  const say = <><Until vm={vm} t={t} /><CardsLine vm={vm} t={t} acts={acts} editing={editing} setEditing={setEditing} /></>;
+  const say = loading ? <><p>{t(PX.untilStart)} <NsBone w="6em" h="1em" /></p><span className="w"><NsBone w="16em" h="1em" /></span></> : <><Until vm={vm} t={t} /><CardsLine vm={vm} t={t} acts={acts} editing={editing} setEditing={setEditing} /></>;
   const leftN = total - done;
 
   const desktop = (
     <>
-      <Back href={back} label={vm.backLabel} />
-      <Ph title={t(PX.title)} sub={t(vm.sub)} acts={map("btnS")} />
+      <Back href={back} label={loading ? t(PPX.events) : vm.backLabel} />
+      {loading ? <div className="ev2-ph"><div className="t"><h2>{t(PX.title)}</h2><span><NsBone w="16em" h="1em" /></span></div><span className="sp" /></div> : <Ph title={t(PX.title)} sub={t(vm.sub)} acts={map("btnS")} />}
       <div className="grid">
         <div className="col">
           <div className="card ev4-band"><div className="say"><span className="k">{t(PX.status)}</span>{say}</div>
-            <div className="fig"><div className="ev4-sum"><div><span className="ev4-ring" style={{ "--p": total ? Math.round((done / total) * 100) : 0 } as CSSProperties}><b>{done}/{total}</b></span><div className="ev4-kv"><span>{t(PX.list)}</span><b className="num">{t(PX.left, { n: leftN })}<small>{t(PX.leftUnit)}</small></b></div></div></div></div></div>
+            <div className="fig"><div className="ev4-sum"><div><span className="ev4-ring" style={{ "--p": total ? Math.round((done / total) * 100) : 0 } as CSSProperties}><b>{loading ? <NsBone w="3ch" h="1em" /> : <>{done}/{total}</>}</b></span><div className="ev4-kv"><span>{t(PX.list)}</span><b className="num">{loading ? <NsBone w="4ch" h="1em" /> : t(PX.left, { n: leftN })}<small>{t(PX.leftUnit)}</small></b></div></div></div></div></div>
           {vm.people.length ? (
             <div className="card listcard ev2-l"><div className="ch"><b>{t(PX.meet, { n: vm.people.length })}</b><span className="sp" /><span>{t(PX.easyClick)}</span></div>
               <div className="thead"><span>{t(PX.colPerson)}</span><span>{t(PX.colWhy)}</span><span>{t(PX.colHist)}</span><span /></div>
@@ -120,14 +132,14 @@ function PrepView({ vm, acts, design = false, toast = null, onCopied }: { vm: Ns
           {follow("bnr")}
         </div>
         <div className="col">
-          <SeatD vm={vm} t={t} />
+          <SeatD vm={vm} t={t} loading={loading} />
           {person ? (
             <div className="card"><Ch title={person.name} right={<span>{person.sub}</span>} />
               <Rel icon="target" main={person.whyLong} basis={t(person.whyBasis)} />
               <Rel icon="msg" main={person.opener} basis={t(person.openerBasis)} />
               <div className="ev2-acts">{design ? <span className="btn3 xs"><I n="refresh" />{t(PX.another)}</span> : null}<span className="btn3 xs" {...go(() => copy(person))}>{t(PX.copy)}</span></div></div>
           ) : null}
-          <div className="card prep"><Ch title={t(PX.list)} /><div className="chk">{vm.checklist.map((c) => <div key={c.key} className={c.done ? "d" : ""} role="checkbox" aria-checked={c.done} tabIndex={0} onClick={() => acts.toggle(c.key)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); acts.toggle(c.key); } }}><i className="mk">{c.done ? <I n="check" /> : null}</i><span>{t(c.label)}</span></div>)}</div></div>
+          <div className="card prep"><Ch title={t(PX.list)} /><div className="chk">{vm.checklist.map((c) => <div key={c.key} className={c.done ? "d" : ""} role="checkbox" aria-checked={c.done} aria-disabled={loading || undefined} tabIndex={loading ? -1 : 0} onClick={() => acts.toggle(c.key)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); acts.toggle(c.key); } }}><i className="mk">{c.done ? <I n="check" /> : null}</i><span>{loading ? <NsBone w="12em" h="1em" /> : t(c.label)}</span></div>)}</div></div>
         </div>
       </div>
     </>
@@ -135,10 +147,10 @@ function PrepView({ vm, acts, design = false, toast = null, onCopied }: { vm: Ns
 
   const mobileBody = (
     <>
-      <NavM href={back} label={vm.backLabel} right={vm.mapUrl ? map("btn3 xs") : undefined} />
-      <div className="mw-top"><h2>{t(PX.title)}</h2><span className="sp" /></div><div className="mw-sub">{t(vm.sub)}</div>
+      <NavM href={back} label={loading ? t(PPX.events) : vm.backLabel} right={vm.mapUrl ? map("btn3 xs") : undefined} />
+      <div className="mw-top"><h2>{t(PX.title)}</h2><span className="sp" /></div><div className="mw-sub">{loading ? <NsBone w="16em" h="1em" /> : t(vm.sub)}</div>
       <div className="card"><div className="mw-band sp2"><div className="say"><span className="mw-k">{t(PX.status)}</span>{say}</div></div></div>
-      <SeatM vm={vm} t={t} />
+      <SeatM vm={vm} t={t} loading={loading} />
       {vm.people.length ? (
         <div className="card mw-list"><Ch title={t(PX.meet, { n: vm.people.length })} right={<span>{t(PX.easy)}</span>} />
           {vm.people.map((p, i) => (
@@ -146,7 +158,7 @@ function PrepView({ vm, acts, design = false, toast = null, onCopied }: { vm: Ns
           ))}</div>
       ) : null}
       {follow("bnr")}
-      <div className="card mw-list"><Ch title={t(PX.list)} /><div className="mw-chk">{vm.checklist.map((c) => <div key={c.key} className={c.done ? "d" : ""} role="checkbox" aria-checked={c.done} tabIndex={0} onClick={() => acts.toggle(c.key)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); acts.toggle(c.key); } }}><i>{c.done ? <I n="check" /> : null}</i><span>{t(c.label)}</span></div>)}</div></div>
+      <div className="card mw-list"><Ch title={t(PX.list)} /><div className="mw-chk">{vm.checklist.map((c) => <div key={c.key} className={c.done ? "d" : ""} role="checkbox" aria-checked={c.done} aria-disabled={loading || undefined} tabIndex={loading ? -1 : 0} onClick={() => acts.toggle(c.key)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); acts.toggle(c.key); } }}><i>{c.done ? <I n="check" /> : null}</i><span>{loading ? <NsBone w="12em" h="1em" /> : t(c.label)}</span></div>)}</div></div>
     </>
   );
 
@@ -171,22 +183,22 @@ function PrepView({ vm, acts, design = false, toast = null, onCopied }: { vm: Ns
   return <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={RCOL} main={desktop} mobile={mobileBody} mobileTop={false} layers={layers} />;
 }
 
-function SeatD({ vm, t }: { vm: NsPrepVM; t: T }) {
+function SeatD({ vm, t, loading = false }: { vm: NsPrepVM; t: T; loading?: boolean }) {
   const s = vm.seat;
-  if (!s.publish && !s.rounds.length && !s.hint) return null;
+  if (!loading && !s.publish && !s.rounds.length && !s.hint) return null;
   return (
     <div className="card"><Ch title={t(PX.seat)} right={<span>{t(PX.byHost)}</span>} />
-      {s.publish ? <Kv l={t(PX.publish)} v={<b>{s.publish}</b>} s={<small>{t(PX.hourBefore)}</small>} /> : null}
+      {loading || s.publish ? <Kv l={t(PX.publish)} v={<b>{loading ? <NsBone w="4em" h="1em" /> : s.publish}</b>} s={<small>{t(PX.hourBefore)}</small>} /> : null}
       {s.rounds.map((r) => <Kv key={r.l} l={r.l} v={r.v} />)}
       {s.hint ? <p className="ev2-note">{s.hint}</p> : null}</div>
   );
 }
-function SeatM({ vm, t }: { vm: NsPrepVM; t: T }) {
+function SeatM({ vm, t, loading = false }: { vm: NsPrepVM; t: T; loading?: boolean }) {
   const s = vm.seat;
-  if (!s.publish && !s.rounds.length && !s.hint) return null;
+  if (!loading && !s.publish && !s.rounds.length && !s.hint) return null;
   return (
     <div className="card mw-list"><Ch title={t(PX.seat)} right={<span>{t(PX.byHost)}</span>} />
-      {s.publish ? <div className="mw-kv"><span className="l">{t(PX.publish)}</span><div className="v b">{s.publish}</div><span className="r">{t(PX.hourBefore)}</span></div> : null}
+      {loading || s.publish ? <div className="mw-kv"><span className="l">{t(PX.publish)}</span><div className="v b">{loading ? <NsBone w="4em" h="1em" /> : s.publish}</div><span className="r">{t(PX.hourBefore)}</span></div> : null}
       {s.rounds.map((r) => <div key={r.l} className="mw-kv"><span className="l">{r.l}</span><div className="v">{r.v}</div></div>)}
       {s.hint ? <div className="mw-p s">{s.hint}</div> : null}</div>
   );

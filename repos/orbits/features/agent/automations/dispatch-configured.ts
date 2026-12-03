@@ -1,3 +1,4 @@
+import { configuredJudgmentAccess } from "../../agent-v1/judgment/gemini-decision";
 /**
  * The dispatcher on the product's own services (agent-design AG15): the due index and run history in the configured
  * database, the owner's records through the agent's read adapters, the judgment model, each owner's own card ledger,
@@ -40,7 +41,7 @@ export function configuredAutomationDispatchDeps(now: () => string = () => new D
   const records = configuredRecordAccess();
   if (!storage || !records) return null;
   const inbox = createConfiguredInboxRuntime();
-  const judgment = { apiKey: process.env.ORBIT_GEMINI_DECISION_API_KEY?.trim() || null };
+  const judgment = configuredJudgmentAccess();
   const recall = configuredRuleRecall();
   return {
     delivery: {

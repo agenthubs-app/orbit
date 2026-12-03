@@ -21,6 +21,8 @@ export interface NsPlanPrep {
   actionKey: string;
 }
 export interface NsPlanAction {
+  /** Board-specific mobile label for a demonstration action. */
+  mobileTag?: NsText;
   key: string;
   kind: "contact" | "event" | "intro";
   lead: NsPlanLead;
@@ -48,6 +50,8 @@ export interface NsPlanDecision {
   src: NsMsg;
   title: NsMsg;
   sub: NsMsg;
+  /** The mobile board joins source and rationale into one translated sentence. */
+  mobileSub?: NsMsg;
   no: NsText;
   yes: NsText;
   /** 候补：「候補にする」去类型页。 */
@@ -62,6 +66,8 @@ export interface NsPlanBody {
   planId: string;
   revision: number;
   goal: string;
+  /** Full board sentence for the design fixture; live goals use goalSel. */
+  goalSelector?: NsMsg;
   goalKind: string;
   goalIndex: number;
   goalCount: number;

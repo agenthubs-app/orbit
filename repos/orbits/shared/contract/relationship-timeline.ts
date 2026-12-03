@@ -75,6 +75,8 @@ export interface RelationshipTimelineResult {
   total?: number;
 }
 
+export type ContactMemoChannelCode = "meeting" | "call" | "event" | "email" | "message" | "other";
+
 /** memo 写入（PATCH /api/contacts/:id 的 `note`）——W0046 新增的可选字段，旧形状照常可用。 */
 export interface ContactMemoNoteInputContract {
   body: string;
@@ -83,4 +85,7 @@ export interface ContactMemoNoteInputContract {
   occurredAt?: string | null;
   eventId?: string | null;
   kind?: "memo" | null;
+  /** 用户选择的交流方式；旧「other」保留原值。 */
+  channel?: ContactMemoChannelCode;
+  topics?: readonly string[];
 }

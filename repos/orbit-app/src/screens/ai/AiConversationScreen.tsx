@@ -208,7 +208,7 @@ function rawSessionThread(session: AiSession, recovery: unknown, translate: Orbi
   };
 }
 
-export function AiConversationScreen({ scopeKey, isScopeCurrent = () => true, claimInitialPrompt, allowInitialPrompt = true, initialDraft, initialReferences = [], journal: providedJournal, sessionOrigin }: {
+export function useAiConversationController({ scopeKey, isScopeCurrent = () => true, claimInitialPrompt, allowInitialPrompt = true, initialDraft, initialReferences = [], journal: providedJournal, sessionOrigin }: {
   scopeKey?: string; isScopeCurrent?: () => boolean; claimInitialPrompt?: () => boolean; allowInitialPrompt?: boolean; initialDraft?: string; initialReferences?: readonly AiSessionReferenceContract[]; journal?: AiConversationJournal; sessionOrigin?: AiSessionOriginInputContract;
 } = {}) {
   const locale = useOrbitLocale();
@@ -923,67 +923,70 @@ export function AiConversationScreen({ scopeKey, isScopeCurrent = () => true, cl
     if (owns()) router.push(href as Href);
   }
 
-  if (!thread) return <AppScreen inset="kit" title="iOrbit" backIcon="x" onBack={() => { if (router.canGoBack()) router.back(); else router.replace("/ai" as Href); }}>
+  if (!thread) return { thread: null, fallback: <AppScreen inset="kit" title={locale.t("ai.ns.title")} backIcon="x" onBack={() => { if (router.canGoBack()) router.back(); else router.replace("/ai" as Href); }}>
     {!isDraftConversation && state.kind === "loading" && !localSession ? <Skeleton onRetry={refresh} /> : null}
     {!isDraftConversation && !conversationOffline && (state.kind === "offline" || missingLocalSessionOffline) ? <RetryCard title={iorbitR21Copy[locale.language].cannotOpen} message={locale.t("sync.notOnDevice")} onRetry={refresh} /> : null}
     {!isDraftConversation && !conversationOffline && !missingLocalSessionOffline && state.kind === "failure" ? <RetryCard title={iorbitR21Copy[locale.language].cannotOpen} message={state.error.message} onRetry={refresh} /> : null}
     {readInvalid ? <RetryCard title={locale.t("aiConversation.readUnreadable")} message={locale.t("aiConversation.readInvalid")} onRetry={refresh} /> : null}
     {state.kind === "empty" ? <UiEmptyState message={locale.t("aiConversation.emptyBody")} title={locale.t("aiConversation.emptyTitle")} /> : null}
-  </AppScreen>;
-  return (
-    <ConversationThread
-      baseUrl={baseUrl}
-      scopeKey={scopeKey}
-      draftMessage={draftMessage}
-      selectedReferences={selectedReferences}
-      referenceBindings={referenceBindings}
-      onPickReferences={pickReferences}
-      onRemoveBinding={removeBindingChip}
-      onGoneReferences={markGoneReferences}
-      referencesOnline={!conversationOffline && state.kind !== "offline"}
-      onBack={() => openHref("/ai")}
-      onChangeDraft={changeDraft}
-      onRemoveReference={removeReference}
-      onOpenHref={openHref}
-      onResolveTaskSuggestion={resolveTaskSuggestion}
-      onRefresh={refresh}
-      refreshing={state.refreshing}
-      earlier={earlier}
-      onRetryCards={recoveryIncomplete(combinedRecovery) ? () => { void retryCards(); } : undefined}
-      onSend={sendMessage}
-      onStopResponse={stopResponse}
-      sendError={sendError}
-      sendCode={sendCode}
-      actionError={actionError}
-      saveError={saveError}
-      saveNotice={saveNotice}
-      saving={saving}
-      writingBlocked={!!pendingSave || saving || taskInteractionBusy || conversationOffline}
-      offline={conversationOffline}
-      offlineAt={localConversation.freshness.lastSyncedAt}
-      sendLabelSuffix={conversationOffline ? locale.t("sync.needsNetwork") : undefined}
-      pendingNoteChanges={conversationOffline ? "" : pendingNoteChanges}
-      retrySendLabel={locale.t(failedRequest?.reliable && ["OUTCOME_UNKNOWN", "pending", "outcome_unknown"].includes(sendCode ?? "") ? "aiConversation.checkResult" : RETRYABLE_SEND_CODES.includes(sendCode ?? "") ? "aiConversation.retry" : "aiConversation.regenerate")}
-      onRetrySend={() => { if (!failedRequest) return; if (RETRYABLE_SEND_CODES.includes(sendCode ?? "")) void retryAfterCheck(failedRequest); else void recoverRequest(failedRequest); }}
-      onEditQuestion={() => { if (failedRequest && owns()) { changeDraft(failedRequest.message); setSendError(null); setSendCode(null); } }}
-      onRetrySave={() => { if (pendingSave) void persistAndCanonicalizeDraftConversation(pendingSave); }}
-      sending={sending}
-      taskInteractionBusy={taskInteractionBusy}
-      taskInteractionResolution={taskInteractionResolution}
-      entityDraftBusy={entityDraftBusy}
-      entityDraftEdits={entityDraftEdits}
-      entityDraftOverride={visibleDraft}
-      focusDraftId={focusedDraftId}
-      draftLinkNotice={draftLinkNotice}
-      onEditEntityDraftField={(field, value) => setEntityDraftEdits((previous) => ({ ...previous, [field]: value }))}
-      onResolveEntityDraft={resolveEntityDraft}
-      thread={acceptedTaskId && thread.taskInteraction ? { ...thread, taskInteraction: { ...thread.taskInteraction, taskId: acceptedTaskId } } : thread}
-      v1Turn={protocolV3 ? (messageId) => {
+  </AppScreen> };
+  return { fallback: null, thread: {
+    baseUrl: baseUrl,
+    scopeKey: scopeKey,
+    draftMessage: draftMessage,
+    selectedReferences: selectedReferences,
+    referenceBindings: referenceBindings,
+    onPickReferences: pickReferences,
+    onRemoveBinding: removeBindingChip,
+    onGoneReferences: markGoneReferences,
+    referencesOnline: !conversationOffline && state.kind !== "offline",
+    onBack: () => openHref("/ai"),
+    onChangeDraft: changeDraft,
+    onRemoveReference: removeReference,
+    onOpenHref: openHref,
+    onResolveTaskSuggestion: resolveTaskSuggestion,
+    onRefresh: refresh,
+    refreshing: state.refreshing,
+    earlier: earlier,
+    onRetryCards: recoveryIncomplete(combinedRecovery) ? () => { void retryCards(); } : undefined,
+    onSend: sendMessage,
+    onStopResponse: stopResponse,
+    sendError: sendError,
+    sendCode: sendCode,
+    actionError: actionError,
+    saveError: saveError,
+    saveNotice: saveNotice,
+    saving: saving,
+    writingBlocked: !!pendingSave || saving || taskInteractionBusy || conversationOffline,
+    offline: conversationOffline,
+    offlineAt: localConversation.freshness.lastSyncedAt,
+    sendLabelSuffix: conversationOffline ? locale.t("sync.needsNetwork") : undefined,
+    pendingNoteChanges: conversationOffline ? "" : pendingNoteChanges,
+    retrySendLabel: locale.t(failedRequest?.reliable && ["OUTCOME_UNKNOWN", "pending", "outcome_unknown"].includes(sendCode ?? "") ? "aiConversation.checkResult" : RETRYABLE_SEND_CODES.includes(sendCode ?? "") ? "aiConversation.retry" : "aiConversation.regenerate"),
+    onRetrySend: () => { if (!failedRequest) return; if (RETRYABLE_SEND_CODES.includes(sendCode ?? "")) void retryAfterCheck(failedRequest); else void recoverRequest(failedRequest); },
+    onEditQuestion: () => { if (failedRequest && owns()) { changeDraft(failedRequest.message); setSendError(null); setSendCode(null); } },
+    onRetrySave: () => { if (pendingSave) void persistAndCanonicalizeDraftConversation(pendingSave); },
+    sending: sending,
+    taskInteractionBusy: taskInteractionBusy,
+    taskInteractionResolution: taskInteractionResolution,
+    entityDraftBusy: entityDraftBusy,
+    entityDraftEdits: entityDraftEdits,
+    entityDraftOverride: visibleDraft,
+    focusDraftId: focusedDraftId,
+    draftLinkNotice: draftLinkNotice,
+    onEditEntityDraftField: (field, value) => setEntityDraftEdits((previous) => ({ ...previous, [field]: value })),
+    onResolveEntityDraft: resolveEntityDraft,
+    thread: acceptedTaskId && thread.taskInteraction ? { ...thread, taskInteraction: { ...thread.taskInteraction, taskId: acceptedTaskId } } : thread,
+    v1Turn: protocolV3 ? (messageId) => {
         const requestId = requestIdOfAssistantMessage(messageId);
         return requestId ? <AgentV1Turn key={messageId} gone={v1Gone} requestId={requestId} turns={v1} online={v1Online} pendingTargets={cardEdits.pendingTargets} language={locale.language} onOpenHref={openHref} /> : null;
-      } : undefined}
-    />
-  );
+      } : undefined,
+  } satisfies Parameters<typeof ConversationThread>[0] };
+}
+
+export function AiConversationScreen(props: NonNullable<Parameters<typeof useAiConversationController>[0]> = {}) {
+  const controller = useAiConversationController(props);
+  return controller.thread ? <ConversationThread {...controller.thread} /> : controller.fallback;
 }
 
 function ConversationThread({

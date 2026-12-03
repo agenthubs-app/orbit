@@ -34,6 +34,7 @@ const summaryItems = z.array(z.unknown()).max(50).transform((items) => {
 });
 
 export const aiSessionSummaryPageSchema = z.object({
+  total: z.number().int().nonnegative().safe().optional(),
   items: summaryItems,
   nextCursor: z.string().min(1).max(8000).nullable(),
   hasMore: z.boolean(),
@@ -50,6 +51,7 @@ export const aiSessionSummaryPageSchema = z.object({
 
 /** Server writes must validate every generated item; only clients skip bad response rows. */
 export const aiSessionSummaryPageWriteSchema = z.object({
+  total: z.number().int().nonnegative().safe().optional(),
   items: z.array(aiSessionSummaryItemSchema).max(50),
   nextCursor: z.string().min(1).max(8000).nullable(),
   hasMore: z.boolean(),

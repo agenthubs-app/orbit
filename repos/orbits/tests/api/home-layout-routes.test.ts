@@ -34,12 +34,16 @@ test("live route wraps actor-scoped PostgreSQL layout and returns the full 409 s
     const put = redesignContractRoute("home-layout", homeLayoutSchema, (req) => handlers.put(req));
     const first = await get(new Request("http://localhost/api/home/layout"));
     assert.equal(first.status, 200);
-    assert.deepEqual((await first.json()).data, DEFAULT_HOME_LAYOUT);
+    const initial = (await first.json()).data;
+    assert.deepEqual(initial, homeLayoutSchema.parse(DEFAULT_HOME_LAYOUT));
     assert.equal((await put(request({ expectedRevision: 0, mutationId: "bad", app: [], web: [], extra: true }))).status, 400);
     const input = { expectedRevision: 0, mutationId: "first", app: [], web: DEFAULT_HOME_LAYOUT.web };
     const saved = await put(request(input));
     assert.equal(saved.status, 200);
-    assert.deepEqual((await saved.json()).data, { revision: 1, app: [], web: DEFAULT_HOME_LAYOUT.web });
+    const savedLayout = (await saved.json()).data;
+    assert.equal(savedLayout.revision, 1);
+    assert.equal(savedLayout.schemaVersion, 2);
+    assert.equal(savedLayout.web.find((slot: {key:string;hidden?:boolean}) => slot.key === "intro")?.hidden, false);
     const replay = await put(request(input));
     assert.equal(replay.status, 200);
     const reused = await put(request({ ...input, app: DEFAULT_HOME_LAYOUT.app }));
@@ -49,6 +53,6 @@ test("live route wraps actor-scoped PostgreSQL layout and returns the full 409 s
     assert.equal(stale.status, 409);
     const context = (await stale.json()).error.context;
     assert.equal(context.currentRevision, "1");
-    assert.deepEqual(JSON.parse(context.currentLayout), { revision: 1, app: [], web: DEFAULT_HOME_LAYOUT.web });
+    assert.deepEqual(JSON.parse(context.currentLayout), savedLayout);
   });
 });

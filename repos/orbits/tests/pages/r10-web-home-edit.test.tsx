@@ -79,7 +79,12 @@ test("opening Edit keeps the first five card boxes; actual edit saves order, siz
   assert.equal(saved.web[0].key, "planScore");
   assert.equal(saved.web.find((slot: { key: string }) => slot.key === "today").size, "s");
   assert.equal(saved.web.filter((slot: { key: string }) => slot.key === "memo").length, 1);
-  assert.deepEqual(await page.locator("[data-widget]").evaluateAll(nodes => nodes.map(node => node.getAttribute("data-widget"))), saved.web.map((slot: { key: string }) => slot.key));
+  // N3c saves all v2 slots, including hidden cards and the new-style-only cards
+  // that this legacy page does not render. Compare its visible legacy order.
+  const legacyKeys = new Set(["today", "planScore", "nextEvent", "network", "secretary", "pending", "week", "eventPick", "memo", "deadline"]);
+  assert.deepEqual(await page.locator("[data-widget]").evaluateAll(nodes => nodes.map(node => node.getAttribute("data-widget"))), saved.web.filter((slot: { key: string; hidden?: boolean }) => !slot.hidden && legacyKeys.has(slot.key)).map((slot: { key: string }) => slot.key));
+  // The default iOrbit card is askOrbit; nextAction is optional until selected.
+  assert.deepEqual(saved.web.filter((slot: { key: string }) => !legacyKeys.has(slot.key)), ["pastEvents", "growNetwork", "intro", "askOrbit", "nextAction"].map(key => ({ key, size: "m", hidden: key === "nextAction" })), "legacy edits preserve default cards and keep unselected nextAction hidden");
 });
 
 test("Edit: a card follows the pointer and the order changes live; the drop is saved and opens no size menu", async t => {

@@ -68,7 +68,7 @@ function itemMeta(item: AgentCardItemView): string {
   return [...rows, item.note, item.pendingEdit].filter((part): part is string => Boolean(part)).join(" · ");
 }
 
-export interface NsCardState { busy: boolean; failed: boolean; online: boolean; timeZone?: string | undefined }
+export interface NsCardState { secondary?: boolean; busy: boolean; failed: boolean; online: boolean; timeZone?: string | undefined }
 export interface NsCardActions {
   decide(decision: "confirm" | "reject" | "retry" | "mark_done" | "abandon", operationId?: string): void;
   regenerate(): void;
@@ -133,6 +133,7 @@ export function attOfCard(card: AgentActionPreviewContract, words: AgentCardWord
     case "completed": {
       // 卡 5 · 完了：结果一句 + 去那里的入口（只有タスク有固定的去处：Task 页）。
       const todos = card.operations.length > 0 && card.operations.every((o) => cardIcon(o.capability) === "task");
+      if (state.secondary) return { ...base, icon: "check", chip: { kind: "offer", label: view.chip.label }, n: { t: CARD_TX.items, p: { n: view.items.length } }, items: items(true, false), results: card.operations.map(op => op.status === "succeeded" || op.status === "user_confirmed"), foot: { note: footer, noteIcon: "check", buttons: todos && act.open ? [{ label: CARD_TX.allTasks, onClick: () => act.open?.("/app/tasks") }] : [] } };
       return { ...base, chip: { kind: "offer", label: view.chip.label }, icon: "check", n: footer, ...(todos && act.open ? { foot: { buttons: [{ label: CARD_TX.allTasks, onClick: () => act.open?.("/app/tasks") }] } } : {}) };
     }
     case "expired":
@@ -146,7 +147,7 @@ export function attOfCard(card: AgentActionPreviewContract, words: AgentCardWord
     case "partially_failed":
     case "failed":
       // 卡 6 · 失敗：结果一句；有一部分做成了时列出每项的结果。
-      return { ...base, chip: { kind: "todo", label: view.chip.label }, icon: "x", ...(view.status === "partially_failed" || view.reviewButtons ? { items: items(true, false), foot: { buttons: [], note: footer } } : { n: footer }) };
+      return { ...base, chip: { kind: "todo", label: view.chip.label }, icon: state.secondary ? icon : "x", ...(state.secondary || view.status === "partially_failed" || view.reviewButtons ? { items: items(true, false), ...(state.secondary ? { n: { t: CARD_TX.items, p: { n: view.items.length } }, results: card.operations.map(op => op.status === "succeeded" || op.status === "user_confirmed") } : {}), foot: { buttons: [], note: footer } } : { n: footer }) };
     default:
       if (view.reviewButtons) return { ...base, chip: { kind: "todo", label: view.chip.label }, foot: { buttons: [], note: footer }, icon, items: items(true, false) };
       // 取り消し / 元に戻した：结果一句。

@@ -1,0 +1,1535 @@
+{
+  "defaults": {
+    "app-origin": "http://localhost:3042",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "attribution": "scripts/visual/attribution-NS-venue-record.json",
+    "init-script": "localStorage.setItem(\"orbit.match-fields.confirmed:user_orbit_primary_qa\", \"1\");",
+    "wait-for": "[data-record-ready=\"true\"]:visible"
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/events/venue/**",
+    "repos/orbits/shared/mock/ns-design/events-venue*.ts"
+  ],
+  "views": [
+    {
+      "id": "V1-groups-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 36,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-groups-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 84,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-groups-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 36,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-groups-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 85,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-recs-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 37,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"recs\"]:visible"
+        }
+      ]
+    },
+    {
+      "id": "V1-recs-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 86,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"recs\"]:visible"
+        }
+      ]
+    },
+    {
+      "id": "V1-recs-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 37,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"recs\"]:visible"
+        }
+      ]
+    },
+    {
+      "id": "V1-recs-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 87,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"recs\"]:visible"
+        }
+      ]
+    },
+    {
+      "id": "V1-people-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 38,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ]
+    },
+    {
+      "id": "V1-people-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 88,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ]
+    },
+    {
+      "id": "V1-people-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 38,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ]
+    },
+    {
+      "id": "V1-people-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 89,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ]
+    },
+    {
+      "id": "V1-empty-1440-light",
+      "app": "/app/events/fx-event/live?view=record&empty=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 39,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-empty-390-light",
+      "app": "/app/events/fx-event/live?view=record&empty=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 90,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-empty-1440-dark",
+      "app": "/app/events/fx-event/live?view=record&empty=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 39,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-empty-390-dark",
+      "app": "/app/events/fx-event/live?view=record&empty=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 91,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-known-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 40,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "V1-known-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 92,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true
+    },
+    {
+      "id": "V1-known-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 40,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "V1-known-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 93,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true
+    },
+    {
+      "id": "V1-new-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 41,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "V1-new-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 94,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true
+    },
+    {
+      "id": "V1-new-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 41,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ]
+    },
+    {
+      "id": "V1-new-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 95,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true
+    },
+    {
+      "id": "V2-zh-groups-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 36,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-groups-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 36,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-groups-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 84,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-groups-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 84,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-groups-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 36,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-groups-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 36,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-groups-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 85,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-groups-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 85,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-recs-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 37,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"recs\"]:visible"
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-recs-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 37,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"recs\"]:visible"
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-recs-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 86,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"recs\"]:visible"
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-recs-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 86,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"recs\"]:visible"
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-recs-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 37,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"recs\"]:visible"
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-recs-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 37,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"recs\"]:visible"
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-recs-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 87,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"recs\"]:visible"
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-recs-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 87,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"recs\"]:visible"
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-people-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 38,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-people-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 38,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-people-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 88,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-people-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 88,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-people-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 38,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-people-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 38,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-people-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 89,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-people-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 89,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-tab=\"people\"]:visible"
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-empty-1440-light",
+      "app": "/app/events/fx-event/live?view=record&empty=1",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 39,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-empty-1440-light",
+      "app": "/app/events/fx-event/live?view=record&empty=1",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 39,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-empty-390-light",
+      "app": "/app/events/fx-event/live?view=record&empty=1",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 90,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-empty-390-light",
+      "app": "/app/events/fx-event/live?view=record&empty=1",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 90,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-empty-1440-dark",
+      "app": "/app/events/fx-event/live?view=record&empty=1",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 39,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-empty-1440-dark",
+      "app": "/app/events/fx-event/live?view=record&empty=1",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 39,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-empty-390-dark",
+      "app": "/app/events/fx-event/live?view=record&empty=1",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 91,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-empty-390-dark",
+      "app": "/app/events/fx-event/live?view=record&empty=1",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 91,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-known-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 40,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-known-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 40,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-known-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 92,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true,
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-known-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 92,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true,
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-known-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 40,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-known-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 40,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-known-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 93,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true,
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-known-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 93,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true,
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-new-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 41,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-new-1440-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 41,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-new-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 94,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true,
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-new-390-light",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 94,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true,
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-new-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 41,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-new-1440-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-desktop_2026-11-29/events-detail-new-style.html",
+      "board-index": 41,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-zh-new-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 95,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true,
+      "lang": "zh",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V2-en-new-390-dark",
+      "app": "/app/events/fx-event/live?view=record",
+      "design": "new-style/trilingual-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 95,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"張 雨涵\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true,
+      "lang": "en",
+      "data-i18n": "repos/orbits/shared/mock/ns-design"
+    }
+  ],
+  "_note": " V2：电脑 #37–42 / 手机记录及 #44–45（浅深）逐画板覆盖 ja/zh/en；三语示例数据沿用既有 data-i18n 机制。"
+}

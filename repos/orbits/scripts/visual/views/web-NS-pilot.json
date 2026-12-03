@@ -4,7 +4,19 @@
   "app-origin": "http://localhost:3040",
   "login": "qa@orbit.test",
   "grid": 100,
-  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"
+  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
+  "lang": "ja",
+  "steps": [
+   {
+    "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+   },
+   {
+    "reload": true
+   },
+   {
+    "waitFor": ".ns-root[data-ns-shell-ready]"
+   }
+  ]
  },
  "sources": [
   "repos/orbits/app/(app)/app/orbit-ns/**",

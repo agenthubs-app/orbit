@@ -27,9 +27,9 @@
   "zh": "添加日程",
   "en": "Add to calendar"
  },
- "今日の一手": {
-  "zh": "今日一步",
-  "en": "Today's move",
+ "次の一手": {
+  "zh": "下一步",
+  "en": "Next step",
   "src": "product"
  },
  "下書きを開く": {
@@ -1912,9 +1912,9 @@
   "zh": "10 项",
   "en": "10"
  },
- "今日の一手から": {
-  "zh": "来自今日一步",
-  "en": "From Today's move"
+ "次の一手から": {
+  "zh": "来自下一步",
+  "en": "From Next step"
  },
  "3 日前の面談 · 「製造業の販路を探している」": {
   "zh": "3 天前面谈 · 「在找制造业的销售渠道」",
@@ -3856,5 +3856,45 @@
  "登録時の目標「資金調達」から、話すべき人のタイプと進め方を一緒に作ります。": {
   "zh": "从注册时的目标「融资」出发，一起定出该聊的人的类型和推进方式。",
   "en": "Starting from your sign-up goal \"Fundraising\", we'll work out who to talk to and how to proceed."
+ },
+ "同じ分野の創業者に出資している": {
+  "zh": "投资同领域创始人",
+  "en": "Backs founders in your field",
+  "src": "W3: decomposed board fixture sentence"
+ },
+ "シリーズA のリードを取れる": {
+  "zh": "能领投 A 轮",
+  "en": "Can lead a Series A",
+  "src": "W3: decomposed board fixture sentence"
+ },
+ "製造業 DX に出資している事業会社": {
+  "zh": "投资制造业 DX 的企业",
+  "en": "Mfg-DX corporate investors",
+  "src": "W3: decomposed board fixture sentence"
+ },
+ "この 3 年以内に調達した B2B SaaS": {
+  "zh": "近 3 年内融过资的 B2B SaaS",
+  "en": "B2B SaaS raised in 3 yrs",
+  "src": "W3: decomposed board fixture sentence"
+ },
+ "上場準備を経験した財務責任者": {
+  "zh": "经历过上市筹备的财务负责人",
+  "en": "CFOs with IPO prep",
+  "src": "W3: decomposed board fixture sentence"
+ },
+ "起業家とエンジェル 3 人に話を聞けた": {
+  "zh": "请教了 3 位创业者和天使投资人",
+  "en": "you've talked to 3 founders and angels",
+  "src": "W3: decomposed board fixture sentence"
+ },
+ "リード候補 2 社と条件の話ができた": {
+  "zh": "和 2 家领投候选谈到条款",
+  "en": "you've discussed terms with 2 possible leads",
+  "src": "W3: decomposed board fixture sentence"
+ },
+ "To-do": {
+  "zh": "To-do",
+  "en": "To-do",
+  "src": "W3: board tab stays To-do"
  }
 }

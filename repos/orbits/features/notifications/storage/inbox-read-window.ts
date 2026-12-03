@@ -45,8 +45,8 @@ export function createPostgresInboxReadWindow(input:{client:TransactionalSqlExec
       return result.rows.map(r=>r.notification);
     },
     async unreadPage(query) {
-      const result=await input.client.query<{id:string;occurredAt:string;sources:InboxNotificationSource[]}>(`select
-        record_id as id,payload->'notification'->>'occurredAt' as "occurredAt",
+      const result=await input.client.query<{id:string;occurredAt:string;kind:InboxNotificationDTO['kind'];sources:InboxNotificationSource[]}>(`select
+        record_id as id,payload->'notification'->>'occurredAt' as "occurredAt",payload->'notification'->>'kind' as kind,
         (select jsonb_agg(s-'excerpt') from jsonb_array_elements(payload->'notification'->'sources') s) as sources
         from orbit_records where ${scope} and ${before} and (${active})
         and payload->'notification'->>'readAt' is null

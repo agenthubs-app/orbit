@@ -5,7 +5,7 @@ import {readRelationshipUnreadSummary} from '../../../../features/relationship-c
 import {resolveSharedReadBudgetGate} from '../../../../features/sync/read-budget-gate';
 import {inboxSummarySchema} from '../../../../shared/api-schema/inbox-summary';
 import {failure,success} from '../../../../shared/api/envelope';
-import type {InboxSummaryDTO} from '../../../../shared/contract/inbox-summary';
+import type {InboxNotificationUnreadByKind,InboxSummaryDTO} from '../../../../shared/contract/inbox-summary';
 import type {ContractMatches} from '../../../../shared/contract-check';
 import type {z} from 'zod';
 import {AppError} from '../../../../shared/errors/app-error';
@@ -23,6 +23,7 @@ export function createInboxSummaryGetHandler(options:{
   readMessages?:(actor:Actor)=>Promise<number>;
   readLegacy?:(actor:Actor)=>Promise<number>;
   readTyped?:(actor:Actor)=>Promise<number>;
+  readTypedByKind?:(actor:Actor)=>Promise<InboxNotificationUnreadByKind>;
   now?:()=>string;
 }={}) {
   return async function GET():Promise<Response> {
@@ -40,17 +41,19 @@ export function createInboxSummaryGetHandler(options:{
         if(!runtime || (actor.workspaceId && actor.workspaceId!==runtime.workspaceId))throw new Error('Storage scope unavailable');
         return {...runtime,actorId};
       };
-      const [messagesUnread,notificationsUnread]=await Promise.all([
+      const [messagesUnread,notificationCounts]=await Promise.all([
         options.readMessages?options.readMessages(actor):readRelationshipUnreadSummary(storage()).then(r=>r.unreadTotal),
         typed
-          ? options.readTyped?options.readTyped(actor):Promise.resolve().then(()=>{
+          ? options.readTypedByKind?options.readTypedByKind(actor):options.readTyped?options.readTyped(actor):Promise.resolve().then(()=>{
               const inbox=createConfiguredInboxRuntime();
               if(!inbox||inbox.workspaceId!==actor.workspaceId)throw new Error('Storage scope unavailable');
-              return inbox.service.unreadCount(actorId);
+              return inbox.service.unreadByKind(actorId);
             })
           : options.readLegacy?options.readLegacy(actor):readLegacyNotificationUnreadSummary(storage()).then(r=>r.unreadTotal),
       ]);
-      const data=inboxSummarySchema.parse({actorId,messagesUnread,notificationsUnread,
+      const notificationUnreadByKind=typeof notificationCounts==='number'?undefined:notificationCounts;
+      const notificationsUnread=typeof notificationCounts==='number'?notificationCounts:notificationCounts.all;
+      const data=inboxSummarySchema.parse({actorId,messagesUnread,notificationsUnread,...(notificationUnreadByKind?{notificationUnreadByKind}:{}),
         notificationMode:typed?'typed':'legacy',notificationRead:'ready',
         asOf:(options.now??(()=>new Date().toISOString()))()});
       if(!matches)throw new Error('Contract mismatch');

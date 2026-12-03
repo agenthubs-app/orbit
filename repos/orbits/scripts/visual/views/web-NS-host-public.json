@@ -1,0 +1,261 @@
+{
+  "_note": "H6 organizer public: desktop auth-onboarding E .m3 27–32; mobile auth-host .m3 54–65 (28–33). Public route, no login.",
+  "defaults": {
+    "app-origin": "http://localhost:3046",
+    "grid": 100,
+    "attribution": "scripts/visual/attribution-NS-host-public.json"
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/host/public/**",
+    "repos/orbits/app/o/[slug]/**",
+    "repos/orbits/shared/mock/ns-design/host-public.ts"
+  ],
+  "views": [
+    {
+      "id": "W-NS-H6-many-WL",
+      "app": "/o/nicchu?nsfx=many",
+      "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+      "board-index": 27,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H6-many-WD",
+      "app": "/o/nicchu?nsfx=many",
+      "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+      "board-index": 27,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-H6-many-ML",
+      "app": "/o/nicchu?nsfx=many",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 54,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H6-many-MD",
+      "app": "/o/nicchu?nsfx=many",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 55,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-H6-few-WL",
+      "app": "/o/nicchu?nsfx=few",
+      "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+      "board-index": 28,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H6-few-WD",
+      "app": "/o/nicchu?nsfx=few",
+      "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+      "board-index": 28,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-H6-few-ML",
+      "app": "/o/nicchu?nsfx=few",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 56,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H6-few-MD",
+      "app": "/o/nicchu?nsfx=few",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 57,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-H6-empty-WL",
+      "app": "/o/nicchu?nsfx=empty",
+      "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+      "board-index": 29,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H6-empty-WD",
+      "app": "/o/nicchu?nsfx=empty",
+      "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+      "board-index": 29,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-H6-empty-ML",
+      "app": "/o/nicchu?nsfx=empty",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 58,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H6-empty-MD",
+      "app": "/o/nicchu?nsfx=empty",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 59,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-H6-follow-WL",
+      "app": "/o/nicchu?nsfx=follow",
+      "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+      "board-index": 30,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H6-follow-WD",
+      "app": "/o/nicchu?nsfx=follow",
+      "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+      "board-index": 30,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-H6-follow-ML",
+      "app": "/o/nicchu?nsfx=follow",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 60,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H6-follow-MD",
+      "app": "/o/nicchu?nsfx=follow",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 61,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-H6-report-WL",
+      "app": "/o/nicchu?nsfx=report",
+      "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+      "board-index": 31,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H6-report-WD",
+      "app": "/o/nicchu?nsfx=report",
+      "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+      "board-index": 31,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-H6-report-ML",
+      "app": "/o/nicchu?nsfx=report",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 62,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H6-report-MD",
+      "app": "/o/nicchu?nsfx=report",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 63,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-H6-missing-WL",
+      "app": "/o/nicchu?nsfx=missing",
+      "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+      "board-index": 32,
+      "width": 1440,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H6-missing-WD",
+      "app": "/o/nicchu?nsfx=missing",
+      "design": "new-style/ja-web-desktop_2026-11-29/auth-onboarding-new-style.html",
+      "board-index": 32,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-H6-missing-ML",
+      "app": "/o/nicchu?nsfx=missing",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 64,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-H6-missing-MD",
+      "app": "/o/nicchu?nsfx=missing",
+      "design": "new-style/ja-web-mobile_2026-11-30/auth-host-mobile.html",
+      "board-index": 65,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    }
+  ]
+}

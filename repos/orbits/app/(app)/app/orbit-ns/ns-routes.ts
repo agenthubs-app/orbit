@@ -91,11 +91,26 @@ export const NS_PAGES = {
   settingsTaskCreate: /^\/app\/settings\/tasks\/new\/?$/u,
   settingsNotificationPrefs: /^\/app\/settings\/notifications\/?$/u,
   settingsMeeting: /^\/app\/settings\/meeting\/[^/]+\/?$/u,
+  // H3 keeps the overview's existing fallback rules; each new tab is fixture-only until approved.
+  hostMatching: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
+  hostPeople: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
+  // H5 report and explicit co-host drawer; fixture-only until data gaps are resolved.
+  hostReport: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
+  hostCohosts: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
+  // H4 registration settings remains fixture-only until the live flow is approved.
+  hostSetup: /^\/app\/events\/(?!(?:center|assessments)(?:\/|$))[^/]+\/operations\/?$/u,
+  inboxSource: /^\/app\/inbox\/sources\/[^/]+\/?$/u,
 } as const;
 export type NsPageKey = keyof typeof NS_PAGES;
 
 /** 已接好真实数据的页面。没接好的页面只在本机演示数据下（非生产 + ORBIT_REDESIGN_MOCK 含 ns-<键>）开新风格，绝不给真实用户看演示数据。 */
-const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "taskPlan", "planType", "planDone", "settingsPlan", "taskCalendarAdd", "taskMemoEdit", "settings", "profile", "settingsTaskList", "settingsTaskCreate", "settingsIntegrations", "settingsAgent", "settingsNotificationPrefs", "settingsAppearance", "settingsSchedule", "settingsIorbit", "settingsAccount", "settingsDelete", "settingsPending", "settingsDeleted", "settingsHelp"]);
+const NS_LIVE_READY: ReadonlySet<NsPageKey> = new Set(["network", "home", "events", "tasks", "inbox", "agent", "contact", "analysis", "drill", "scan", "scanBatch", "add", "import", "importBatch", "suggestions", "eventGoing", "eventAssess", "eventDetail", "eventRegister", "eventLive", "eventPrep", "eventPeople", "eventAfter", "taskCalendar", "taskMemo", "taskDetail", "settingsPermissions", "organizerPublic", "authLanding", "authLogin", "authSignup", "authForgot", "authReset", "verifyEmail", "onboarding", "start", "taskPlan", "planType", "planDone", "settingsPlan", "taskCalendarAdd", "taskMemoEdit", "settings", "profile", "settingsTaskList", "settingsTaskCreate", "settingsIntegrations", "settingsAgent", "settingsNotificationPrefs", "settingsAppearance", "settingsSchedule", "settingsIorbit", "settingsAccount", "settingsDelete", "settingsPending", "settingsDeleted", "settingsHelp",
+  // 12-01 用户：「没有真实用户，可以先开」——主办方 H1–H4 接真实数据后放开（H5 报告 / 共同运营仍只用示例数据）。
+  "hostCenter", "hostNew", "hostEdit", "hostOps", "hostProfiles", "hostMatching", "hostPeople", "hostCheckin", "hostSetup",
+  // 12-01：新风格 ⌘K（G2a / G2c）接真实搜索后放开。
+  "search",
+  // 12-02 用户：开关打开——设定 導出 / 面談（N4 接真实）、主办方报告 / 共同运营（N6 接真实）、受信箱参照元（N7）。
+  "settingsExports", "settingsMeeting", "hostReport", "hostCohosts", "inboxSource"]);
 
 /**
  * 同一路由里还没有新风格设计的部分（查询参数决定）→ 仍走旧页面 + 旧壳。
@@ -136,6 +151,12 @@ const NS_OLD_WHEN: Partial<Record<NsPageKey, (search: URLSearchParams) => boolea
   taskCalendarAdd: (search) => search.get("tab") !== "calendar" || search.get("new") !== "1" || search.has("contactId"),
   taskMemoEdit: (search) => search.get("tab") !== "memo" || !(search.get("new") === "1" || (search.get("edit") === "1" && Boolean(search.get("memo")))),
   settingsTasks: (search) => !["used", "empty", "create"].includes(search.get("nsfx") ?? ""),
+  hostMatching: (search) => search.get("tab") !== "matching" || search.has("drawer") || search.has("legacy"),
+  hostPeople: (search) => search.get("tab") !== "people" || search.has("drawer") || search.has("legacy"),
+  hostReport: (search) => search.get("tab") !== "report" || search.has("drawer") || search.has("legacy"),
+  hostCohosts: (search) => search.get("drawer") !== "cohosts" || search.has("legacy") || (search.has("tab") && !["overview", "report"].includes(search.get("tab") ?? "")),
+  hostSetup: (search) => search.get("tab") !== "setup" || search.has("drawer") || search.has("legacy"),
+  hostCheckin: (search) => search.has("legacy"),
 };
 
 /** 页面（page.tsx）用：这个地址的查询参数是否仍要旧页面。 */

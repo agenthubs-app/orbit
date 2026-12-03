@@ -156,6 +156,7 @@ export function pageOrbitAgentChatSessionSummaryCandidates(input: {
   const hasMore = page.length > query.limit;
   const last = items.at(-1);
   const result = {
+    total: filtered.length,
     items,
     hasMore,
     nextCursor: hasMore && last ? codec.seal({ pinned: last.organization.pinned, createdAt: last.createdAt, id: last.id }) : null,
@@ -202,14 +203,21 @@ const SUMMARY_SQL = `with owned_sessions as materialized (
     or strpos(lower(coalesce(search_text,'')),lower($4))>0 /*MESSAGE_SEARCH*/)
     and (not $5::boolean or ($6::text='ungrouped' and group_id is null) or ($6::text<>'ungrouped' and group_id=$6))
     and ($7::boolean is null or pinned=$7)
-    and ($8::boolean is null or pinned<$8 or (pinned=$8 and created_at collate "C"<$9 collate "C")
+), counted as (
+  select count(*)::bigint as total from filtered
+), page_rows as (
+  select * from filtered
+  where ($8::boolean is null or pinned<$8 or (pinned=$8 and created_at collate "C"<$9 collate "C")
       or (pinned=$8 and created_at=$9 and record_id collate "C">$10 collate "C"))
+), limited_page as (
+  select * from page_rows
+  order by pinned desc,created_at collate "C" desc,record_id collate "C" asc
+  limit $11
 )
-select record_id,title,first_user_text,last_message_preview,created_at,updated_at,message_revision,
-  session_custom_title,custom_title,group_id,pinned,organization_revision
-from filtered
-order by pinned desc,created_at collate "C" desc,record_id collate "C" asc
-limit $11`;
+select page.record_id,page.title,page.first_user_text,page.last_message_preview,page.created_at,page.updated_at,page.message_revision,
+  page.session_custom_title,page.custom_title,page.group_id,page.pinned,page.organization_revision,counted.total
+from counted left join limited_page page on true
+order by page.pinned desc,page.created_at collate "C" desc,page.record_id collate "C" asc`;
 
 const MESSAGE_BODY_SEARCH_SQL = ` or exists (select 1 from orbit_records m
   where m.workspace_id=$2 and m.collection_name='orbit_agent_chat_messages'
@@ -235,7 +243,10 @@ export function createOrbitAgentChatSessionSummaryPageReader(input: {
         query.groupId !== null, query.groupId ?? "", query.pinned,
         after?.pinned ?? null, after?.createdAt ?? null, after?.id ?? null, query.limit + 1,
       ]);
-      const items = rows.rows.slice(0, query.limit).map((row) => {
+      const pageRows = rows.rows.filter(row => row.record_id != null);
+      const total = Number(rows.rows[0]?.total);
+      if (!Number.isSafeInteger(total) || total < 0) throw new Error("SESSION_PAGE_COUNT_INVALID");
+      const items = pageRows.slice(0, query.limit).map((row) => {
         const revision = Number(row.message_revision);
         const organizationRevision = Number(row.organization_revision);
         const groupId = typeof row.group_id === "string" ? row.group_id : null;
@@ -259,9 +270,10 @@ export function createOrbitAgentChatSessionSummaryPageReader(input: {
           organization,
         });
       });
-      const hasMore = rows.rows.length > query.limit;
+      const hasMore = pageRows.length > query.limit;
       const last = items.at(-1);
       return aiSessionSummaryPageWriteSchema.parse({
+        total,
         items,
         hasMore,
         nextCursor: hasMore && last ? codec.seal({ pinned: last.organization.pinned, createdAt: last.createdAt, id: last.id }) : null,

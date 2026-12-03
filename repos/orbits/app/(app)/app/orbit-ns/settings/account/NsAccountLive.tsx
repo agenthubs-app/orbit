@@ -137,7 +137,9 @@ export function NsAccountLive({ variant }: { variant: "account" | "leave" | "pen
   };
   if (!visible) {
     const body = <div className="card" aria-busy={!failed}><div className="st2-empty"><p role={failed ? "alert" : "status"}>{t(failed ? C.loadError : C.loading)}</p>{failed ? <button type="button" className="btn3" onClick={() => setRetry(n => n + 1)}>{t(C.retry)}</button> : null}</div></div>;
-    return <NsSettingsPage on="account" title={variant === "account" ? C.account : C.leave} body={body} mobile={body} />;
+    return <NsSettingsPage on="account" title={variant === "account" ? C.account : C.leave} desc={variant === "account" ? C.accountSub : C.leaveSub}
+      back={variant === "leave" ? { label: C.account, href: "/app/settings/account" } : undefined}
+      mobileBack={variant === "leave" ? { label: C.account, href: "/app/settings/account" } : undefined} body={body} mobile={body} />;
   }
   const screenVariant: NsAccountVariant = variant === "leave" ? blocked ? "host" : step : variant;
   return <NsAccountFixtureScreen key={`${owner}:${variant}`} vm={nsAccountLiveVM(visible, me, language)} variant={screenVariant} actions={actions} />;

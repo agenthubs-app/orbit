@@ -86,13 +86,13 @@ export function NsMObjP({ initial, name, sub, right, seed }: { initial: string; 
 
 /** 设计稿 mdl(size, title, sub, body, foot)：.ovl > .mdl（s 440 / 默认 600 / l 800）。点遮罩、Esc、× 关闭。 */
 /** scope：浮层根的 kit 扩展作用域类（默认 ns-x-network；設定 = ns-x-settings）；bodyCls：.mb 上的设计稿类（設定 表单 = st2-form）。不传时 DOM 不变。 */
-export function NsModal({ size = "", title, sub, children, foot, onClose, busy = false, scope = "ns-x-network", bodyCls }: { size?: "" | "s" | "l"; title: ReactNode; sub?: ReactNode; children: ReactNode; foot: ReactNode; onClose: () => void; busy?: boolean; scope?: string; bodyCls?: string }) {
+export function NsModal({ size = "", title, sub, headerStart, children, foot, onClose, busy = false, scope = "ns-x-network", bodyCls }: { size?: "" | "s" | "l"; title: ReactNode; sub?: ReactNode; headerStart?: ReactNode; children: ReactNode; foot: ReactNode; onClose: () => void; busy?: boolean; scope?: string; bodyCls?: string }) {
   const t = useNsText();
   useEscape(true, onClose, busy);
   return (
     <div className={`ovl ${scope} ns-fixed`} onClick={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
       <div className={`mdl${size ? ` ${size}` : ""}`} role="dialog" aria-modal="true" aria-label={typeof title === "string" ? title : undefined}>
-        <div className="mh"><div className="t"><b>{title}</b>{sub ? <span>{sub}</span> : null}</div><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>
+        <div className="mh">{headerStart}<div className="t"><b>{title}</b>{sub ? <span>{sub}</span> : null}</div><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>
         <div className={bodyCls ? `mb ${bodyCls}` : "mb"}>{children}</div>
         <div className="mf">{foot}</div>
       </div>
@@ -101,13 +101,13 @@ export function NsModal({ size = "", title, sub, children, foot, onClose, busy =
 }
 
 /** 设计稿抽屉：.ovl.right > .drw（480；wide = .drw.w 560）。scope / bodyCls 同 NsModal。不传时 DOM 不变。 */
-export function NsDrawer({ title, sub, children, foot, onClose, busy = false, wide = false, scope = "ns-x-network", bodyCls }: { title: string; sub?: ReactNode; children: ReactNode; foot: ReactNode; onClose: () => void; busy?: boolean; wide?: boolean; scope?: string; bodyCls?: string }) {
+export function NsDrawer({ title, sub, headerStart, headerEnd, children, foot, onClose, busy = false, wide = false, scope = "ns-x-network", bodyCls }: { title: string; sub?: ReactNode; /** 设计稿头部：标题前的头像、标题后的状态。省略时不增加节点。 */ headerStart?: ReactNode; headerEnd?: ReactNode; children: ReactNode; foot: ReactNode; onClose: () => void; busy?: boolean; wide?: boolean; scope?: string; bodyCls?: string }) {
   const t = useNsText();
   useEscape(true, onClose, busy);
   return (
     <div className={`ovl right ${scope} ns-fixed`} onClick={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
       <div className={wide ? "drw w" : "drw"} role="dialog" aria-modal="true" aria-label={title}>
-        <div className="mh"><div className="t"><b>{title}</b>{sub ? <span>{sub}</span> : null}</div><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>
+        <div className="mh">{headerStart}<div className="t"><b>{title}</b>{sub ? <span>{sub}</span> : null}</div>{headerEnd}<span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>
         <div className={bodyCls ? `mb ${bodyCls}` : "mb"}>{children}</div>
         <div className="mf">{foot}</div>
       </div>
@@ -116,15 +116,35 @@ export function NsDrawer({ title, sub, children, foot, onClose, busy = false, wi
 }
 
 /** 手机 SHEET(title, sub, body, btns, note)：遮罩 + 底部面板；脚 = 说明一句 + 撑满的按钮。 */
-export function NsSheet({ title, sub, children, btns, note, onClose, busy = false }: { title: string; sub?: string; children: ReactNode; btns?: ReactNode; note?: ReactNode; onClose: () => void; busy?: boolean }) {
+export function NsSheet({ title, sub, headerStart, children, btns, note, onClose, busy = false, hideHeader = false, scope = "ns-x-mwn2", manageFocus = false }: { title: string; sub?: string; headerStart?: ReactNode; children: ReactNode; btns?: ReactNode; note?: ReactNode; onClose: () => void; busy?: boolean; hideHeader?: boolean; scope?: string; manageFocus?: boolean }) {
   const t = useNsText();
   useEscape(true, onClose, busy);
+  const sheet = useRef<HTMLDivElement>(null);
+  // Opt-in for headerless sheets: focus stays inside the dialog and returns to its trigger.
+  useLayoutEffect(() => {
+    if (!manageFocus) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const element = sheet.current;
+    const controls = () => Array.from(element?.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]') ?? []).filter(el => el.getClientRects().length && el.getAttribute("aria-disabled") !== "true");
+    controls()[0]?.focus({ preventScroll: true });
+    const key = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const items = controls();
+      if (!items.length) { event.preventDefault(); return; }
+      const first = items[0]!, last = items[items.length - 1]!;
+      if (!element?.contains(document.activeElement) || (event.shiftKey ? document.activeElement === first : document.activeElement === last)) {
+        event.preventDefault(); (event.shiftKey ? last : first).focus();
+      }
+    };
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("keydown", key); if (previous?.isConnected) previous.focus({ preventScroll: true }); };
+  }, [manageFocus]);
   return (
     <>
       <div className="mw-ovl" onClick={() => !busy && onClose()} />
-      <div className="mw-sheet ns-x-mwn2" role="dialog" aria-modal="true" aria-label={title}>
+      <div ref={sheet} className={`mw-sheet ${scope}`} role="dialog" aria-modal="true" aria-label={title}>
         <span className="gr" />
-        <div className="sh">{sub ? <div className="t"><b>{title}</b><span>{sub}</span></div> : <b>{title}</b>}<span className="sp" /><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>
+        {hideHeader ? null : <div className="sh">{headerStart}{sub ? <div className="t"><b>{title}</b><span>{sub}</span></div> : <b>{title}</b>}<span className="sp" /><span className="ib3 xs" aria-label={t(OX.close)} {...go(onClose, busy)}><I n="x" /></span></div>}
         {children}
         {btns ? <>{note ? <div className="mw-note"><span>{note}</span></div> : null}<div className="mw-btns w" style={{ marginTop: 4 }}>{btns}</div></> : null}
       </div>
@@ -141,9 +161,10 @@ export function nsFullPage({ title, sub, body, btns, note, fit = false, onBack, 
 }
 
 /** Toast（设计稿 .tst；手机 .tst.mw-tst）：一句 + 可选「元に戻す」。 */
-export function NsToast({ msg, mobile, undo, undoLabel }: { msg: NsMsg; mobile: boolean; undo?: () => void; undoLabel?: string }) {
+export function NsToast({ msg, mobile, low = false, undo, undoLabel }: { msg: NsMsg; mobile: boolean; /** 手机无底栏的设计稿 .lo：bottom 24px。 */ low?: boolean; undo?: () => void; undoLabel?: string }) {
   const t = useNsText();
-  return <div className={`tst${mobile ? " mw-tst" : ""} ns-fixed`} role="status"><I n="check" /><span>{t(msg)}</span>{undo && undoLabel ? <span className="ta2" {...go(undo)}>{undoLabel}</span> : null}</div>;
+  // frame 的固定定位规则预留了底栏 90px；低位变体按 kit 的 .lo 数值显式覆盖。
+  return <div className={`tst${mobile ? ` mw-tst${low ? " lo" : ""}` : ""} ns-fixed`} style={mobile && low ? { bottom: 24 } : undefined} role="status"><I n="check" /><span>{t(msg)}</span>{undo && undoLabel ? <span className="ta2" {...go(undo)}>{undoLabel}</span> : null}</div>;
 }
 
 /** 设计稿 .tarea（一段字的框）→ 同类名 textarea，高度随内容（设计稿的框按字数撑高）。 */

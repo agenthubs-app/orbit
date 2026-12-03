@@ -1,0 +1,816 @@
+{
+  "batch": "D3a",
+  "scope": "App line 1 · settings boards 49–61 only",
+  "status": "native visual acceptance and route cutover verified locally; no live cross-client business verification",
+  "versions": {
+    "base": "9d3f74166fcbf6888bf5e8e96c745b63c2ad6a5b",
+    "pagesCommit": "56908150e3135b773715b99e5187b9496ce291a4",
+    "cutover": "The route files and this report are in the same subsequent commit; see git log for this file.",
+    "web": "Same monorepo base; no Web, API, schema or contract changes",
+    "branch": "chat-agent (existing shared workspace branch; local commits only, no push)",
+    "batchStart": "f81563518"
+  },
+  "visual": {
+    "design": "docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+    "native": "Orbit NS 16e B75795F2-B563-49BB-B8FA-47A74475C9FB · iOS 27 · ja-JP · Metro 8093",
+    "capture": "/tmp/orbit-D3a/gate-final-capture",
+    "comparison": "/tmp/orbit-D3a/gate-final-attributed",
+    "comparisonMethod": "40 native/design crop regions from full gate-07, with 12 gate-08 regions replacing their predecessors (including all b58 regions after the dark preview color fix); origins.json records each capture. No runtime edits during either capture run. Exact saved crop PNGs re-compared using the same redesign-pixel-lib.compareImages with grid=30, band threshold=.02, stricter rawThreshold=.02 and measured attributions. This is a comparison rerun, not a second native capture.",
+    "additionalNativeCheck": "/tmp/orbit-D3a/gate-08/summary.json",
+    "baseline": [
+      {
+        "key": "b49-light-page",
+        "raw": 0.0042,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b49-dark-page",
+        "raw": 0.004,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b50-light-page",
+        "raw": 0.0113,
+        "overBands": 4,
+        "unattributed": 4,
+        "pass": false
+      },
+      {
+        "key": "b50-dark-page",
+        "raw": 0.0116,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b50-tail-light-page",
+        "raw": 0.0125,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b50-tail-dark-page",
+        "raw": 0.0126,
+        "overBands": 6,
+        "unattributed": 6,
+        "pass": false
+      },
+      {
+        "key": "b51-light-page",
+        "raw": 0.0133,
+        "overBands": 7,
+        "unattributed": 7,
+        "pass": false
+      },
+      {
+        "key": "b51-dark-page",
+        "raw": 0.015,
+        "overBands": 8,
+        "unattributed": 8,
+        "pass": false
+      },
+      {
+        "key": "b51-tail-light-page",
+        "raw": 0.0125,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b51-tail-dark-page",
+        "raw": 0.0126,
+        "overBands": 6,
+        "unattributed": 6,
+        "pass": false
+      },
+      {
+        "key": "b52-light-page",
+        "raw": 0.0052,
+        "overBands": 4,
+        "unattributed": 4,
+        "pass": false
+      },
+      {
+        "key": "b52-dark-page",
+        "raw": 0.0071,
+        "overBands": 4,
+        "unattributed": 4,
+        "pass": false
+      },
+      {
+        "key": "b53-light-page",
+        "raw": 0.0124,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b53-dark-page",
+        "raw": 0.0127,
+        "overBands": 6,
+        "unattributed": 6,
+        "pass": false
+      },
+      {
+        "key": "b53-tail-light-page",
+        "raw": 0.0076,
+        "overBands": 4,
+        "unattributed": 4,
+        "pass": false
+      },
+      {
+        "key": "b53-tail-dark-page",
+        "raw": 0.0075,
+        "overBands": 4,
+        "unattributed": 4,
+        "pass": false
+      },
+      {
+        "key": "b54-light-page",
+        "raw": 0.0449,
+        "overBands": 6,
+        "unattributed": 6,
+        "pass": false
+      },
+      {
+        "key": "b54-dark-page",
+        "raw": 0.0414,
+        "overBands": 7,
+        "unattributed": 7,
+        "pass": false
+      },
+      {
+        "key": "b54-tail-light-page",
+        "raw": 0.0878,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b54-tail-dark-page",
+        "raw": 0.0742,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b55-sheet-light-sheet",
+        "raw": 0.0039,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b55-sheet-dark-sheet",
+        "raw": 0.0038,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-light-page",
+        "raw": 0.0157,
+        "overBands": 7,
+        "unattributed": 7,
+        "pass": false
+      },
+      {
+        "key": "b56-dark-page",
+        "raw": 0.0164,
+        "overBands": 7,
+        "unattributed": 7,
+        "pass": false
+      },
+      {
+        "key": "b56-tail-light-page",
+        "raw": 0.011,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b56-tail-dark-page",
+        "raw": 0.0115,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b57-light-page",
+        "raw": 0.0061,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "b57-dark-page",
+        "raw": 0.0064,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b58-light-page",
+        "raw": 0.0036,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b58-light-bar",
+        "raw": 0.0188,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b58-dark-page",
+        "raw": 0.0038,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b58-dark-bar",
+        "raw": 0.0181,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b58-tail-light-page",
+        "raw": 0.0011,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-tail-dark-page",
+        "raw": 0.0011,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b59-light-page",
+        "raw": 0.0025,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b59-dark-page",
+        "raw": 0.0034,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b60-light-page",
+        "raw": 0.1735,
+        "overBands": 15,
+        "unattributed": 15,
+        "pass": false
+      },
+      {
+        "key": "b60-dark-page",
+        "raw": 0.104,
+        "overBands": 14,
+        "unattributed": 14,
+        "pass": false
+      },
+      {
+        "key": "b61-sheet-light-sheet",
+        "raw": 0.009,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b61-sheet-dark-sheet",
+        "raw": 0.009,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      }
+    ],
+    "final": [
+      {
+        "key": "b49-light-page",
+        "raw": 0.0042,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b49-dark-page",
+        "raw": 0.004,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-light-page",
+        "raw": 0.011,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-dark-page",
+        "raw": 0.0115,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-tail-light-page",
+        "raw": 0.0125,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-tail-dark-page",
+        "raw": 0.0126,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-light-page",
+        "raw": 0.013,
+        "overBands": 7,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-dark-page",
+        "raw": 0.0149,
+        "overBands": 8,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-tail-light-page",
+        "raw": 0.0125,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-tail-dark-page",
+        "raw": 0.0126,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b52-light-page",
+        "raw": 0.0049,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b52-dark-page",
+        "raw": 0.007,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-light-page",
+        "raw": 0.0124,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-dark-page",
+        "raw": 0.0127,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-tail-light-page",
+        "raw": 0.0076,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-tail-dark-page",
+        "raw": 0.0075,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-light-page",
+        "raw": 0.0073,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-dark-page",
+        "raw": 0.0078,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-tail-light-page",
+        "raw": 0.0041,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-tail-dark-page",
+        "raw": 0.004,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b55-sheet-light-sheet",
+        "raw": 0.0039,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b55-sheet-dark-sheet",
+        "raw": 0.0038,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-light-page",
+        "raw": 0.0134,
+        "overBands": 7,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-dark-page",
+        "raw": 0.0141,
+        "overBands": 7,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-tail-light-page",
+        "raw": 0.011,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-tail-dark-page",
+        "raw": 0.0115,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b57-light-page",
+        "raw": 0.006,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b57-dark-page",
+        "raw": 0.0066,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-light-page",
+        "raw": 0.0036,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-light-bar",
+        "raw": 0.0064,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-dark-page",
+        "raw": 0.0031,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-dark-bar",
+        "raw": 0.0058,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-tail-light-page",
+        "raw": 0.0011,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-tail-dark-page",
+        "raw": 0.0011,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b59-light-page",
+        "raw": 0.0025,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b59-dark-page",
+        "raw": 0.0034,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b60-light-page",
+        "raw": 0.0015,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b60-dark-page",
+        "raw": 0.0021,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b61-sheet-light-sheet",
+        "raw": 0.0092,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b61-sheet-dark-sheet",
+        "raw": 0.009,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      }
+    ],
+    "rasterProof": "settings-raster-3x.json",
+    "rasterAttribution": "settings-attribution.json",
+    "rasterBands": 126,
+    "maxMeasuredDevicePixelDeviation": 1,
+    "allowedAttributionTypes": [
+      "raster"
+    ],
+    "dataAttributions": 0,
+    "triptychs": "All boards and both themes reviewed; corrected states also reviewed in gate-06 and gate-07. No page has more than 20 raster bands.",
+    "directPassRegions": 9,
+    "maxRasterBandsPerBoardTheme": 14,
+    "colorCorrection": "Manual triptych review caught the dark form preview fill below the pixel tolerance. Restored computed #2A2A2F and removed the light-only inset border; all b58 regions were recaptured in gate-08, not attributed."
+  },
+  "dataConnections": [
+    {
+      "boards": "49",
+      "read": "Existing accountMe resource, auth.user email, rights.method and rights.deletion, EmailVerificationContext; pending deletion redirects to /account/pending.",
+      "actions": "Existing email verification, /account/change-password, /account/permissions, /account/exports, /account/deletion, /settings/api; logout clears only the original actor/server edit session and resets the login stack even if the account page unmounts during sign-out."
+    },
+    {
+      "boards": "50–52",
+      "read": "GET /api/account/usage; AccountUsageContract; server-supplied used/limit/tier comparisons/reset dates.",
+      "missing": "No fabricated limits, tier comparison or usage counts when absent. Missing numbers are dashes and missing comparisons are omitted. No payment/checkout; contact opens existing /settings/help, as Web."
+    },
+    {
+      "boards": "53–55",
+      "read": "Existing useAccountEditor(true), memories/goal/semanticAvailable, read/writeAccountSemantic.",
+      "actions": "Existing memorySettings and revisioned removeMemory; local semantic preference stays local; offline remote mutations blocked; owner/server/session changes remount the page and abort old reads. Bio/asks go to the profile editor, matching the Web edit destination and never generating a paid draft automatically.",
+      "missing": "Unsynced recommendation-basis contract/schema/client: live recommendation basis card is omitted; source sample remains in showcase. Unavailable memory/goal blocks are hidden while offline profile bio remains readable."
+    },
+    {
+      "boards": "56–58",
+      "read": "Existing readScheduledTasks/readScheduledTask; localized server summaries, nextRunAt, status and needsAttention.",
+      "actions": "Existing setScheduledTaskRunning, saveScheduledTaskForm, searchAgentReferences; form validates time/date/weekdays/note/topic. Saved IDs are encoded, failed writes stay in the form; existing per-task history/reminder screen stays reachable.",
+      "missing": "No sanctioned App copy of Web nextAgentRulePeriod recurrence evaluator. Live complete seven-day band is omitted, new form next-run preview is a dash. Not replaced with a misleading count of next-run timestamps. Showcase contains only fixed design samples."
+    },
+    {
+      "boards": "59–61",
+      "read": "Existing integrations parser and integrationState, refresh on AppState active.",
+      "actions": "Existing native browser OAuth entry /app/settings/integrations and disconnect provider receipt. Cancel performs no write.",
+      "missing": "Existing App settings-api parser drops accountEmail; live pages/sheet omit it instead of inventing an address. Fixed sample email only in showcase."
+    }
+  ],
+  "routes": [
+    {
+      "path": "/account",
+      "screen": "NsAccountScreen",
+      "boundaries": [
+        "private",
+        "online-only"
+      ]
+    },
+    {
+      "path": "/settings/plan",
+      "screen": "NsPlanScreen",
+      "boundaries": [
+        "private",
+        "online-only"
+      ],
+      "note": "New concrete file takes precedence over [section]."
+    },
+    {
+      "path": "/settings/iorbit",
+      "screen": "NsIorbitSettingsScreen",
+      "boundaries": [
+        "private"
+      ],
+      "params": "?memory=<id> retains AccountIorbitScreen full editor"
+    },
+    {
+      "path": "/settings/integrations",
+      "screen": "NsIntegrationsScreen",
+      "boundaries": [
+        "private",
+        "online-only"
+      ]
+    },
+    {
+      "path": "/settings/tasks",
+      "screen": "NsScheduledTasksScreen",
+      "boundaries": [
+        "private"
+      ]
+    },
+    {
+      "path": "/settings/tasks/new",
+      "screen": "NsNewScheduledTaskScreen",
+      "boundaries": [
+        "private"
+      ]
+    },
+    {
+      "path": "/settings/tasks/[id]",
+      "screen": "NsScheduledTaskScreen",
+      "boundaries": [
+        "private"
+      ],
+      "params": "Default delegates to existing task detail/history/reminder; ?edit=1 loads real form and saves original id."
+    }
+  ],
+  "unchangedRoute": "/settings/[section] continues to use AccountPreparingScreen for all other sections.",
+  "registration": "APP_ROUTES additions alphabetical; showcase and plan added to route coverage/offline inventory; account/usage settings readers appended to offline read inventory; 178 explicit three-language copy-kind entries. No shared NS component, i18n index or app/_layout edits.",
+  "oldFiles": {
+    "deleted": [],
+    "retained": [
+      {
+        "file": "src/screens/me/AccountIorbitScreen.tsx",
+        "reason": "Still owns the existing ?memory= editor, revision and validation flow."
+      },
+      {
+        "file": "src/screens/me/ScheduledTasksScreens.tsx",
+        "reason": "Still owns reachable per-task detail/history/reminder and its existing edit flow."
+      },
+      {
+        "file": "src/screens/profile/AccountScreen.tsx",
+        "reason": "No business route after cutover; retained because legacy account render/source regression fixtures and allowlists still directly reference it. This batch did not rewrite shared historical regression fixtures."
+      },
+      {
+        "file": "src/screens/me/AccountIntegrationsScreen.tsx",
+        "reason": "No business route after cutover; retained because existing me-design-fixtures regression reads the legacy source file. No claim that zero GitNexus callers means unused."
+      }
+    ]
+  },
+  "verification": [
+    {
+      "check": "Settings model/behavior/fonts",
+      "before": "Module missing initially; offline profile and cold-font tests reproduced failures; logout-unmount regression 10 pass/1 fail; task read recovery 0 pass/1 fail.",
+      "after": "21/21 settings model/behavior/fonts pass; with route/offline registrations total 36/36, zero skipped. Actual route imports execute with mocked native/API boundaries.",
+      "evidence": [
+        "/tmp/orbit-D3a/model-before.log",
+        "/tmp/orbit-D3a/offline-behavior-before.log",
+        "/tmp/orbit-D3a/fonts-before.log",
+        "/tmp/orbit-D3a/logout-before.log",
+        "/tmp/orbit-D3a/load-error-before.log",
+        "/tmp/orbit-D3a/target-tests-final.log"
+      ]
+    },
+    {
+      "check": "Existing account/settings/AG15 API and controller tests",
+      "before": "14 + 9 pass",
+      "after": "23/23 pass",
+      "evidence": "/tmp/orbit-D3a/legacy-after.log"
+    },
+    {
+      "check": "Route registration and offline page coverage",
+      "before": "15/15 pass before plan cutover",
+      "after": "Included in final targeted tests",
+      "evidence": "/tmp/orbit-D3a/target-tests-final.log"
+    },
+    {
+      "check": "Full App typecheck through heavy lane",
+      "before": "Existing tests/ios-scene-lifecycle-config.test.ts:47 TS18048 entry possibly undefined",
+      "after": "Same existing failure only; no D3 diagnostics",
+      "evidence": [
+        "/tmp/orbit-D3a/tsc-07.log",
+        "/tmp/orbit-D3a/tsc-final.log"
+      ]
+    },
+    {
+      "check": "Hardcoded copy / Ionicons ratchets",
+      "after": "9/10 pass; existing hardcoded count failures in NsHostCenterView (6>0), ns-host-center-model (14>0), agent-ledger (46>42); D3 new files zero violations",
+      "evidence": "/tmp/orbit-D3a/ratchets-final.log"
+    },
+    {
+      "check": "Copy QA settingsNs",
+      "before": "178 entries / 32 issues",
+      "after": "178 entries / 15 approved JA source warnings: 14 tone and 1 length. Translation placeholder/spacing issues fixed; all three dictionaries and placeholders verified. Original design wording preserved. QA remains nonzero.",
+      "evidence": [
+        "/tmp/orbit-D3a/copy-qa-01.json",
+        "/tmp/orbit-D3a/copy-qa-02.json"
+      ]
+    },
+    {
+      "check": "Offline read audit",
+      "before": "27 unregistered/1 invalid, including two new settings account readers",
+      "after": "25 unregistered/1 invalid, all outside D3; D3 zero",
+      "evidence": [
+        "/tmp/orbit-D3a/read-audit-01.json",
+        "/tmp/orbit-D3a/read-audit-02.json"
+      ]
+    },
+    {
+      "check": "GitNexus",
+      "after": "See graph logs for complete detect_changes before each commit; impact warnings retained. UNKNOWN targets were confirmed by text references, never treated as unused. Settings text/rows/frame/sheet/View helpers carry HIGH/CRITICAL incoming risk; account/plan broad edges include an inspected low-confidence plain-property account resolution to Web. Not waived by riskSharedAxes.",
+      "evidence": [
+        "/tmp/orbit-D3a/impact-final-SettingsText.json",
+        "/tmp/orbit-D3a/impact-final-SettingsFrame.json",
+        "/tmp/orbit-D3a/impact-final-AccountSession.json",
+        "/tmp/orbit-D3a/old-references.txt",
+        "/tmp/orbit-D3a/detect-pages.json",
+        "/tmp/orbit-D3a/detect-cutover.json",
+        "/tmp/orbit-D3a/gitnexus-analyze-pages-final.log",
+        "/tmp/orbit-D3a/gitnexus-analyze-cutover.log",
+        "/tmp/orbit-D3a/old-references-after-cutover.txt"
+      ],
+      "graphLimits": "Analyzer global process extraction is capped (26095 entry candidates dropped, 31603 callees dropped, 111 walks budget-capped). CLI detect_changes has no PARTIAL RESULT/LISTING CAPPED warning at --limit 100000; this does not prove exhaustive transitive flow coverage. No zero is interpreted as unused/unaffected.",
+      "indexRefresh": {
+        "initialAttempt": "failed: incremental Function COPY reached the 16GiB DB ceiling",
+        "initialEvidence": "/tmp/orbit-D3a/gitnexus-analyze-cutover.log",
+        "recovery": "Forced rebuild of the generated index with command-local GITNEXUS_LBUG_MAX_DB_SIZE=34359738368; no application/server config changes",
+        "after": "exit 0; indexed successfully in 116.0s, 259350 nodes / 918900 edges / 1129 flows",
+        "evidence": "/tmp/orbit-D3a/gitnexus-analyze-cutover-rebuild.log"
+      }
+    }
+  ],
+  "needsFromShared": [
+    "Bridge/App API owner: sync sanctioned account-recommendation-basis contract/schema and provide App client with expectedUpdatedAt/mutationId receipt/conflict handling before showing live recommendation basis.",
+    "Bridge/compute owner: expose a sanctioned pure recurrence evaluator equivalent to nextAgentRulePeriod, or an authoritative seven-day forecast endpoint; then wire the real seven-day band/new form next run.",
+    "App API owner: preserve optional integrations accountEmail in the existing parser for live connected-account email display.",
+    "Coordinator: retain known unrelated typecheck, copy-ratchet and offline-read-audit failures; update root Bridge registers from this handoff within its ownership."
+  ],
+  "deviations": [],
+  "handoff": {
+    "created": "2026-12-03",
+    "actor": "App",
+    "webStatus": "Existing settings G implementation inspected, unchanged",
+    "appStatus": "consumer_ready for available sanctioned sources; visual/native acceptance and route wiring verified",
+    "verificationStatus": "Native showcase and mocked behavior verified; live Web↔App business round-trip not run",
+    "otherClientImpact": "No HTTP, schema, enum, storage or production behavior changes. Existing actor/session scoping and mutation transports reused.",
+    "versionConditions": "Memory deletion uses displayed revision; task editing preserves original ID; logout scopes cache clearing to original actor/server. Recommendation-basis CAS remains hidden pending sanctioned client.",
+    "notChecked": [
+      "Live logged-in native settings data",
+      "Real OAuth revoke/connect",
+      "Actual email sending, memory deletion, scheduled-task creation",
+      "Web write→App read / App write→Web read",
+      "Production, deployment, paid AI, push delivery"
+    ],
+    "closeConditions": "Resolve the three explicit data-consumer gaps in owned batches; test the same authorized test actor and records through native and Web, including receipt/conflict/failure and re-open."
+  },
+  "notDone": [
+    "Live same-record cross-client business round-trip verification; no claim of full business alignment."
+  ]
+}

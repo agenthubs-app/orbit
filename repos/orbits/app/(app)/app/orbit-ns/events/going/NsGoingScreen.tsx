@@ -11,12 +11,25 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 
 import { NsShell } from "../../NsShell";
 import { Av } from "../../ns-avatar";
+import { NsBone } from "../../ns-loading";
+import { NsCountSkeleton } from "../../ns-count-skeleton";
 import { I, useNsText, type NsMsg, type NsText, type NsTextFn } from "../../ns-ui";
 import { NsModal, go, useEscape, useMobile, type NsLayers } from "../../overlays/ns-overlay";
 import { EV_ROOT } from "../detail/ev-parts";
 import { GX } from "./going-copy";
 import { codeHref, codeValid, useNsGoingLive } from "./going-live";
 import type { NsEventsHead, NsGoingRow, NsGoingVM } from "./going-vm";
+
+const PENDING_GOING: NsGoingVM = {
+  head: { going: 0, attended: 0, next: null, tabCount: 0 },
+  upcoming: Array.from({ length: 3 }, (_, i): NsGoingRow => ({ id: `ns-loading:${i}`, href: "/app/events", month: 0, day: 0, past: false, title: "", sub: "", tag: null, mm: null, people: null, act: null })),
+  past: [], prep: null,
+};
+
+/** Keep the existing event header and tabs visible while their counts load. */
+export function NsEventsLoadingHead({ on, tools }: { head?: NsEventsHead; on: "going" | "assess"; tools?: ReactNode }) {
+  return <EvHead head={PENDING_GOING.head} on={on} tools={tools} loading />;
+}
 
 const MONTH: NsText = { ja: "{n}月", zh: "{n}月", en: "{n}" };
 
@@ -51,17 +64,17 @@ export function InlineText({ value, onChange, placeholder, onEnter, type = "text
 }
 
 /** 电脑页头（phd：イベント + 参加予定 N 件 · 参加 N 回 · 次）+ 页签（探す / 参加イベント / 評価）+ 右侧工具。 */
-export function EvHead({ head, on, tools }: { head: NsEventsHead; on: "going" | "assess"; tools?: ReactNode }) {
+export function EvHead({ head, on, tools, loading = false }: { head: NsEventsHead; on: "going" | "assess"; tools?: ReactNode; loading?: boolean }) {
   const t = useNsText();
   const router = useRouter();
   const tab = (key: "discover" | "going" | "assess", label: NsText, n?: number) => (
-    <span className={on === key ? "on" : ""} role="tab" aria-selected={on === key} {...(on === key ? {} : go(() => router.push(key === "discover" ? "/app/events" : `/app/events?tab=${key}`)))}>{t(label)}{n ? <>{" "}<i>{n}</i></> : null}</span>
+    <span className={on === key ? "on" : ""} role="tab" aria-selected={on === key} {...(on === key ? {} : go(() => router.push(key === "discover" ? "/app/events" : `/app/events?tab=${key}`)))}>{t(label)}{n !== undefined ? <>{" "}<i style={{ visibility: !loading && !n ? "hidden" : undefined }}><NsCountSkeleton loading={loading} sample="00">{n}</NsCountSkeleton></i></> : null}</span>
   );
   return (
     <>
       <div className="phd">
         <div className="r1"><h2>{t(GX.events)}</h2><span className="sp" /></div>
-        <div className="r2"><div className="hm"><b className="num">{head.going}</b><span className="u">{t(GX.headUnit)}</span>{head.attended ? <span className="pill flat">{t(GX.attendedN, { n: head.attended })}</span> : null}</div>
+        <div className="r2"><div className="hm"><b className="num" data-ns-loading-key="events-participating" data-ns-loading-type="number">{loading ? <span style={{ position: "relative" }}><span aria-hidden="true" style={{ visibility: "hidden" }}>00</span><span style={{ position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span> : head.going}</b><span className="u">{t(GX.headUnit)}</span>{<span className="pill flat" style={{ visibility: !loading && !head.attended ? "hidden" : undefined }}><NsCountSkeleton loading={loading} sample={t(GX.attendedN, { n: "00" })}>{t(GX.attendedN, { n: head.attended })}</NsCountSkeleton></span>}</div>
           {head.next ? <div className="ctx"><span className="lb">{t(GX.next)}</span><span><b className="num" style={{ color: "var(--ink)" }}>{head.next.date}</b> {head.next.rest}</span></div> : null}</div>
       </div>
       <div className="ptabs"><span className="seg3" role="tablist">{tab("discover", GX.discover)}{tab("going", GX.going, head.tabCount)}{tab("assess", GX.assess)}</span><span className="sp" />{tools}</div>
@@ -95,15 +108,19 @@ export function NsGoingScreen({ fixture }: { fixture?: NsGoingVM }) {
   return <NsGoingLive />;
 }
 
+export function NsGoingLoading() {
+  return <NsGoingView vm={PENDING_GOING} loading />;
+}
+
 function NsGoingLive() {
   const vm = useNsGoingLive();
-  if (!vm) return <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={{ "--rcol": "340px" } as CSSProperties} main={null} mobile={null} mobileTop={false} />;
-  return <NsGoingView vm={vm} />;
+  return <NsGoingView vm={vm ?? PENDING_GOING} loading={!vm} />;
 }
 
 const matches = (r: NsGoingRow, q: string) => !q || r.title.toLowerCase().includes(q) || r.sub.toLowerCase().includes(q);
 
-function NsGoingView({ vm }: { vm: NsGoingVM }) {
+function NsGoingView({ vm, loading = false }: { vm: NsGoingVM; loading?: boolean }) {
+  const Header = loading ? NsEventsLoadingHead : EvHead;
   const t = useNsText();
   const router = useRouter();
   const mobile = useMobile();
@@ -115,26 +132,26 @@ function NsGoingView({ vm }: { vm: NsGoingVM }) {
   const q = search.trim().toLowerCase();
   const upcoming = useMemo(() => vm.upcoming.filter((r) => matches(r, q)), [vm.upcoming, q]);
   const past = useMemo(() => vm.past.filter((r) => matches(r, q)), [vm.past, q]);
-  const empty = vm.upcoming.length === 0 && vm.past.length === 0;
+  const empty = !loading && vm.upcoming.length === 0 && vm.past.length === 0;
   const nav = (href: string) => () => router.push(href);
   const openCode = () => setCode({ value: "", error: false });
   const assessHref = () => `/app/events?tab=assess${url.trim() ? `&url=${encodeURIComponent(url.trim())}` : ""}`;
 
   const month = (n: number) => t({ t: MONTH, p: { n } });
   const people = (r: NsGoingRow) => (r.people ? <span className="ev4-mt"><span className="avs2">{r.people.initials.map((a, i) => <Av key={i} cls="avM" t={a} />)}</span>{t(r.people.label)}</span> : <span className="ev4-mt" />);
-  const act = (r: NsGoingRow, cls = "btn3 xs") => (r.act ? <Link className={cls} href={r.act.href} onClick={(e) => e.stopPropagation()}>{t(r.act.label)}</Link> : null);
+  const act = (r: NsGoingRow, cls = "btn3 xs") => (loading ? <span className={cls} aria-disabled="true"><NsBone w="4em" h="1em" /></span> : r.act ? <Link className={cls} href={r.act.href} onClick={(e) => e.stopPropagation()}>{t(r.act.label)}</Link> : null);
   const drow = (r: NsGoingRow) => (
-    <div key={r.id} className="crow" {...go(nav(r.href))}>
-      <div className="nm"><i className={`ev2-dts ${r.past ? "past" : ""}`}><small>{month(r.month)}</small><b>{r.day}</b></i><div style={{ minWidth: 0 }}><b>{r.title}</b><span>{r.sub}</span></div></div>
-      <div className="pt">{r.tag ? <span className={`ptag ${r.tag.k}`}>{t(r.tag.l)}</span> : null}{r.mm ? <span className="mm">{t(r.mm)}</span> : null}</div>
+    <div key={r.id} className="crow" {...(loading ? { "aria-disabled": true } : go(nav(r.href)))}>
+      <div className="nm"><i className={`ev2-dts ${r.past ? "past" : ""}`}><small>{loading ? <NsBone w="3ch" h="1.25em" /> : month(r.month)}</small><b>{loading ? <NsBone w="2ch" h="1.25em" /> : r.day}</b></i><div style={{ minWidth: 0 }}><b>{loading ? <NsBone w="12em" h="1.25em" /> : r.title}</b><span>{loading ? <NsBone w="18em" h="1.25em" /> : r.sub}</span></div></div>
+      <div className="pt">{loading ? <span className="ptag plain"><NsBone w="4em" h="1em" /></span> : r.tag ? <span className={`ptag ${r.tag.k}`}>{t(r.tag.l)}</span> : null}{r.mm ? <span className="mm">{t(r.mm)}</span> : null}</div>
       {people(r)}
       <span className="act">{act(r)}</span>
     </div>
   );
   const mrow = (r: NsGoingRow) => (
-    <div key={r.id} className="mw-row" {...go(nav(r.href))}>
-      <span className={`mw-cal${r.past ? " off" : ""}`}><small>{month(r.month)}</small><b>{r.day}</b></span>
-      <div className="m"><b>{r.title}</b><div className="s">{r.tag ? <span className={`ptag ${r.tag.k}`}>{t(r.tag.l)}</span> : null}{r.people ? <span>{t(r.people.label)}</span> : r.mm ? <span>{t(r.mm)}</span> : null}</div></div>
+    <div key={r.id} className="mw-row" {...(loading ? { "aria-disabled": true } : go(nav(r.href)))}>
+      <span className={`mw-cal${r.past ? " off" : ""}`}><small>{loading ? <NsBone w="3ch" h="1.25em" /> : month(r.month)}</small><b>{loading ? <NsBone w="2ch" h="1.25em" /> : r.day}</b></span>
+      <div className="m"><b>{loading ? <NsBone w="12em" h="1.25em" /> : r.title}</b><div className="s">{r.tag ? <span className={`ptag ${r.tag.k}`}>{t(r.tag.l)}</span> : null}{r.people ? <span>{t(r.people.label)}</span> : r.mm ? <span>{t(r.mm)}</span> : null}</div></div>
       <span className="r">{act(r)}</span>
     </div>
   );
@@ -146,12 +163,12 @@ function NsGoingView({ vm }: { vm: NsGoingVM }) {
 
   const codeCard = (
     <div className="card"><div className="ch"><b>{t(GX.code)}</b><span className="sp" /></div>
-      <div className="ev2-rel"><i><I n="ticket" /></i><div><p>{t(GX.codeQ)}</p><span>{t(GX.codeSub)}</span></div><span className="btn3 xs" {...go(openCode)}>{t(GX.codeEnter)}</span></div></div>
+      <div className="ev2-rel"><i><I n="ticket" /></i><div><p>{t(GX.codeQ)}</p><span>{t(GX.codeSub)}</span></div><span className="btn3 xs" {...go(openCode, loading)}>{t(GX.codeEnter)}</span></div></div>
   );
   const assessCard = (
     <div className="card assess">
       <div className="ch"><b>{t(GX.assessUrl)}</b><span className="sp" /></div>
-      <div className="in2 ns-srch"><I n="link" /><InlineText type="url" value={url} onChange={setUrl} placeholder={t(GX.assessPaste)} onEnter={() => router.push(assessHref())} /><span className="sp" /><span className="btn3 p" style={{ position: "relative" }} {...go(() => router.push(assessHref()))}>{t(GX.assess)}</span></div>
+      <div className="in2 ns-srch"><I n="link" />{loading ? <span>{t(GX.assessPaste)}</span> : <InlineText type="url" value={url} onChange={setUrl} placeholder={t(GX.assessPaste)} onEnter={() => router.push(assessHref())} />}<span className="sp" /><span className="btn3 p" style={{ position: "relative" }} {...go(() => router.push(assessHref()), loading)}>{t(GX.assess)}</span></div>
       <p>{t(GX.assessLead)}</p>
     </div>
   );
@@ -182,14 +199,14 @@ function NsGoingView({ vm }: { vm: NsGoingVM }) {
     <div className="card listcard ev2-l">
       <div className="thead"><span>{t(GX.colEvent)}</span><span>{t(GX.colStatus)}</span><span>{t(GX.colPeople)}</span><span /></div>
       <div className="lbody">
-        {upcoming.length ? <><div className="grp3">{t(GX.upcomingN, { n: upcoming.length })}</div>{upcoming.map(drow)}</> : null}
+        {upcoming.length ? <><div className="grp3">{loading ? <NsBone w="8em" h="1em" /> : t(GX.upcomingN, { n: upcoming.length })}</div>{upcoming.map(drow)}</> : null}
         {past.length ? <><div className="grp3">{t(GX.pastN, { n: past.length })}</div>{past.map(drow)}</> : null}
       </div>
     </div>
   );
   const desktop = (
     <>
-      <EvHead head={vm.head} on="going" tools={empty ? null : <div className="tb" ref={tools}><TextBox cls="lsrch" icon="search" value={search} onChange={setSearch} placeholder={t(GX.searchGoing)}><kbd>/</kbd></TextBox></div>} />
+      <Header head={vm.head} on="going" tools={empty ? null : <div className="tb" ref={tools}>{loading ? <span className="lsrch ns-srch"><I n="search" /><span>{t(GX.searchGoing)}</span><kbd>/</kbd></span> : <TextBox cls="lsrch" icon="search" value={search} onChange={setSearch} placeholder={t(GX.searchGoing)}><kbd>/</kbd></TextBox>}</div>} />
       <div className="grid">
         <div className="col">{empty ? emptyD : listD}</div>
         <div className="col">{prep ? <>{prep}{codeCard}</> : vm.emptyPlain ? codeCard : <>{codeCard}{assessCard}</>}</div>
@@ -199,7 +216,7 @@ function NsGoingView({ vm }: { vm: NsGoingVM }) {
 
   const codeCardM = (
     <div className="card mw-list"><div className="ch"><b>{t(GX.code)}</b><span className="sp" /></div>
-      <div className="mw-li nr"><span className="mw-ic acc"><I n="ticket" /></span><div className="m"><b>{t(GX.codeQ)}</b><span>{t(GX.codeSub)}</span></div><span className="btn3 xs" {...go(openCode)}>{t(GX.codeEnter)}</span></div></div>
+      <div className="mw-li nr"><span className="mw-ic acc"><I n="ticket" /></span><div className="m"><b>{t(GX.codeQ)}</b><span>{t(GX.codeSub)}</span></div><span className="btn3 xs" {...go(openCode, loading)}>{t(GX.codeEnter)}</span></div></div>
   );
   const mobileBody = (
     <>
@@ -214,7 +231,7 @@ function NsGoingView({ vm }: { vm: NsGoingVM }) {
         </div>
       ) : (
         <>
-          <div className="mw-tool"><TextBox cls="lsrch" icon="search" value={search} onChange={setSearch} placeholder={t(GX.searchGoing)} /></div>
+          <div className="mw-tool">{loading ? <span className="lsrch ns-srch"><I n="search" /><span>{t(GX.searchGoing)}</span></span> : <TextBox cls="lsrch" icon="search" value={search} onChange={setSearch} placeholder={t(GX.searchGoing)} />}</div>
           <div className="card mw-list">{upcoming.map(mrow)}{past.map(mrow)}</div>
         </>
       )}

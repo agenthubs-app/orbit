@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FRESH, answerFresh, lastAnswer, rememberAnswer } from "../../orbit-last-answer";
 
-import { DEFAULT_HOME_LAYOUT, homeLayoutSchema } from "../../../../../shared/api-schema/home-layout";
+import { DEFAULT_HOME_LAYOUT, homeLayoutSchema, completeHomeWidgetSlots, HOME_LAYOUT_SCHEMA_VERSION } from "../../../../../shared/api-schema/home-layout";
 import type { HomeLayoutContract, HomeLayoutUpdateInput } from "../../../../../shared/contract/home-layout";
 
 type LoadState = "loading" | "ready" | "fallback" | "error";
@@ -85,7 +85,8 @@ export function useHomeLayout() {
       return { kind: "conflict", layout: base };
     }
     const input: Omit<HomeLayoutUpdateInput, "mutationId"> = {
-      expectedRevision: base.revision, app: base.app, web: change.web ?? base.web,
+      expectedRevision: base.revision, schemaVersion: HOME_LAYOUT_SCHEMA_VERSION,
+      app: completeHomeWidgetSlots(base.app, "app"), web: completeHomeWidgetSlots(change.web ?? base.web, "web"),
       ...(change.hintDismissedAt ?? base.hintDismissedAt ? { hintDismissedAt: change.hintDismissedAt ?? base.hintDismissedAt } : {}),
     };
     const fingerprint = JSON.stringify(input);

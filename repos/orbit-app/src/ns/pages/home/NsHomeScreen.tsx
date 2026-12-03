@@ -193,7 +193,7 @@ export function NsHomeScreen() {
       venue={venue ? { pre: venue.pre, cover: coverUri(venue.cover, server.baseUrl), sub: venue.sub } : null}
       guide={showGuide ? { done: guideDone } : null}
       kpis={kpis}
-      // 今日やること还没读到时不画空状态（避免先说「没有」再跳出来）。
+      // 首次读取保留三行同高骨架；读取失败仍沿用原来的隐藏处理。
       todo={todoView ?? { count: 0, rows: [] }}
       hasContacts={(summary?.total ?? 0) > 0}
       events={events ? { ...events, items: events.items.map((e) => ({ ...e, cover: coverUri(e.cover, server.baseUrl) })) } : null}
@@ -201,6 +201,7 @@ export function NsHomeScreen() {
       moreNudges={nudges.length > 1}
       card={card}
       showTodo={todoView !== null}
+      todoLoading={todoView === null && todo.state.kind === "loading"}
       onVenue={() => venue && go(`/events/${encodeURIComponent(venue.eventId)}/live`)}
       onGuide={() => go(steps?.contacts ? "/task?seg=plan" : "/contacts")}
       onCloseGuide={() => { setGuideClosed(true); void saveTaskPlanDemoCollapse(client, true); }}

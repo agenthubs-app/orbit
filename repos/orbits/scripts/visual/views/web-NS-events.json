@@ -17,7 +17,7 @@
  "views": [
   {
    "id": "W-NS-EV-01L",
-   "app": "/app/events",
+   "app": "/app/events?period=upcoming",
    "design": "new-style/ja-web-desktop_2026-11-29/events-new-style-proposal.html",
    "board-index": 0,
    "width": 1440,
@@ -28,7 +28,7 @@
   },
   {
    "id": "W-NS-EV-01D",
-   "app": "/app/events",
+   "app": "/app/events?period=upcoming",
    "design": "new-style/ja-web-desktop_2026-11-29/events-new-style-proposal.html",
    "board-index": 1,
    "width": 1440,
@@ -39,7 +39,7 @@
   },
   {
    "id": "W-NS-EV-M01L",
-   "app": "/app/events",
+   "app": "/app/events?period=upcoming",
    "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
    "board-index": 0,
    "width": 390,
@@ -50,7 +50,7 @@
   },
   {
    "id": "W-NS-EV-M01D",
-   "app": "/app/events",
+   "app": "/app/events?period=upcoming",
    "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
    "board-index": 1,
    "width": 390,
@@ -61,7 +61,7 @@
   },
   {
    "id": "W-NS-EV-M02L",
-   "app": "/app/events?nsfx=sheet",
+   "app": "/app/events?nsfx=sheet&period=upcoming",
    "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
    "board-index": 2,
    "width": 390,
@@ -74,7 +74,7 @@
   },
   {
    "id": "W-NS-EV-M02D",
-   "app": "/app/events?nsfx=sheet",
+   "app": "/app/events?nsfx=sheet&period=upcoming",
    "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
    "board-index": 3,
    "width": 390,
@@ -87,7 +87,7 @@
   },
   {
    "id": "W-NS-EV-M03L",
-   "app": "/app/events?nsfx=fresh",
+   "app": "/app/events?nsfx=fresh&period=upcoming",
    "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
    "board-index": 4,
    "width": 390,
@@ -98,7 +98,7 @@
   },
   {
    "id": "W-NS-EV-M03D",
-   "app": "/app/events?nsfx=fresh",
+   "app": "/app/events?nsfx=fresh&period=upcoming",
    "design": "new-style/ja-web-mobile_2026-11-30/events-mobile.html",
    "board-index": 5,
    "width": 390,

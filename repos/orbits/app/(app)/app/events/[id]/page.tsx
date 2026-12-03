@@ -26,7 +26,7 @@ export default async function AppEventDetailPage({ params, searchParams }: { par
     const raw = search.nsfx;
     const value = Array.isArray(raw) ? raw[0] : raw;
     const { nsEventDetailDesignFixture } = await import("../../../../../shared/mock/ns-design/events-detail");
-    return <NsEventDetailDesign fixture={nsEventDetailDesignFixture(VARIANTS.find((v) => v === value) ?? "default")} />;
+    return <NsEventDetailDesign fixture={nsEventDetailDesignFixture(VARIANTS.find((v) => v === value) ?? "default", language)} />;
   }
   return <EventDetailScreen eventId={eventId} language={language} />;
 }

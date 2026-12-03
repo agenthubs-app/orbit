@@ -57,11 +57,11 @@ export function draftLayers(vm: NsDraftVM, h: DraftHandlers, t: T): NsLayers {
   return { desktop, mobilePage: page };
 }
 
-// ———————————————————————— 送りましたか？（今日の一手 卡原地） ————————————————————————
+// ———————————————————————— 送りましたか？（次の一手 卡原地） ————————————————————————
 export function NsSentCardD({ vm, pager, onYes, onNo, t }: { vm: NsSentVM; pager: ReactNode; onYes: () => void; onNo: () => void; t: T }) {
   return (
     <div className="card nm2">
-      <div className="ch"><b>{t({ ja: "今日の一手", zh: "今日一步", en: "Today's move" })}</b>{pager}</div>
+      <div className="ch"><b>{t({ ja: "次の一手", zh: "下一步", en: "Next step" })}</b>{pager}</div>
       <div className="tt">{vm.name ? t(OV.sentQ, { name: vm.name }) : t(OV.sentQ, { name: vm.to || vm.subject })}</div>
       <div className="rsn"><I n="mail" />{t(OV.sentAt, { t: vm.at })}</div>
       <TkObj lead={<Av cls="avM m" t={vm.initial} seed={vm.seed} />} b={vm.subject} s={vm.to} sm />
@@ -72,7 +72,7 @@ export function NsSentCardD({ vm, pager, onYes, onNo, t }: { vm: NsSentVM; pager
 export function NsSentCardM({ vm, dots, onYes, onNo, t }: { vm: NsSentVM; dots: ReactNode; onYes: () => void; onNo: () => void; t: T }) {
   return (
     <div className="card mw-nudge">
-      <div className="ch"><b>{t({ ja: "今日の一手", zh: "今日一步", en: "Today's move" })}</b><span className="sp" />{dots}</div>
+      <div className="ch"><b>{t({ ja: "次の一手", zh: "下一步", en: "Next step" })}</b><span className="sp" />{dots}</div>
       <h4>{vm.name ? t(OV.sentQ, { name: vm.name }) : t(OV.sentQ, { name: vm.to || vm.subject })}</h4>
       <p className="mw-p s">{t(OV.sentAtM, { k: vm.kindLabel ? t(vm.kindLabel) : vm.subject, t: vm.at })}</p>
       <div className="ft"><span className="sp" /><span className="btn3 xs" {...go(onNo)}>{t(OV.notYet)}</span><span className="btn3 xs p" {...go(onYes)}><I n="check" />{t(OV.yesSent)}</span></div>
@@ -313,6 +313,6 @@ export function NsTodoFailedM({ onRetry, t }: { onRetry: () => void; t: T }) {
   );
 }
 export function NsNextNone({ mobile, t }: { mobile: boolean; t: T }) {
-  return <div className={mobile ? "card" : "card nm2"}><div className="ch"><b>{t({ ja: "今日の一手", zh: "今日一步", en: "Today's move" })}</b></div><div className="none"><I n="info" />{t(OV.nextNone)}</div></div>;
+  return <div className={mobile ? "card" : "card nm2"}><div className="ch"><b>{t({ ja: "次の一手", zh: "下一步", en: "Next step" })}</b></div><div className="none"><I n="info" />{t(OV.nextNone)}</div></div>;
 }
 

@@ -4,10 +4,19 @@ import { join } from "node:path";
 import test from "node:test";
 
 const repoRoot = new URL("..", import.meta.url).pathname;
-const screenSource = readFileSync(
-  join(repoRoot, "src", "screens", "ai", "AiConversationScreen.tsx"),
+const nsSource = readFileSync(
+  join(repoRoot, "src", "ns", "pages", "iorbit", "NsIOrbitConversationScreen.tsx"),
   "utf8"
 );
+// Native controller wiring cannot be rendered by this source-only suite. The
+// real-route behavior suite covers both consumers of the shared hook.
+const screenSource = nsSource + readFileSync(join(repoRoot, "src/screens/ai/AiConversationScreen.tsx"), "utf8");
+
+test("NS conversation imports the original controller instead of owning a second transport", () => {
+  assert.match(nsSource, /import \{ useAiConversationController,.*from "\.\.\/\.\.\/\.\.\/screens\/ai\/AiConversationScreen"/u);
+  assert.match(nsSource, /useAiConversationController\(props\)/u);
+  assert.doesNotMatch(nsSource, /useOrbitApiClient|useApiResource|function submitRequest/u);
+});
 
 test("AI conversation screen can open web Orbit AI history sessions", () => {
   assert.match(screenSource, /source/u);

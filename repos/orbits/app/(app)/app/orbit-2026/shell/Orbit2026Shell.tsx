@@ -2,7 +2,7 @@
 
 import { useSession } from "next-auth/react";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useParams, useRouter, useSearchParams } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 import type { OrbitLanguage } from "../../../../../shared/contract/language";
@@ -50,6 +50,9 @@ const SHELL_NAV_HREFS = SHELL_NAV.map((item) => item.href);
 // next/link, so the shell stays mounted across pages.
 export function Orbit2026Shell({ language, signedIn, currentBuildId, nsPages = [], children }: { language: OrbitLanguage; signedIn: boolean; currentBuildId?: string; /** 新风格开关打开的页面键（orbit-ns/ns-routes.ts）：这些页面自带新外壳 NsShell，旧壳让开。 */ nsPages?: readonly string[]; children: ReactNode }) {
   const pathname = usePathname() ?? "";
+  // [...missing] is the actual unknown-app route, also available during SSR.
+  const missing = useParams()?.missing;
+  const unknownAppRoute = pathname.startsWith("/app/") && Array.isArray(missing) && missing.length > 0;
   // Every /app page: the browser read cache knows whose it is (orbit-last-answer keys and clears by account),
   // and a successful write anywhere marks it stale (orbit-write-watch).
   useSharedReadAccount();
@@ -59,7 +62,7 @@ export function Orbit2026Shell({ language, signedIn, currentBuildId, nsPages = [
   const search = useSearchParams();
   const returnTo = search?.get("returnTo") ?? null;
   // 新风格页让开旧壳；同一路由里还没新设计的部分（如 /app/events?tab=going）仍用旧壳（ns-routes nsKeepsOld）。
-  if (!shellAppliesTo(pathname, signedIn) || nsPageFor(pathname, nsPages, search ? new URLSearchParams(search.toString()) : null)) return <>{children}</>;
+  if (!shellAppliesTo(pathname, signedIn) || nsPageFor(pathname, nsPages, search ? new URLSearchParams(search.toString()) : null) || (nsPages.includes("search") && unknownAppRoute)) return <>{children}</>;
   const focus = returnTo && onboardingImportFocus(pathname, returnTo) ? <OnboardingImportHeader returnTo={returnTo} /> : null;
   return (
     <ShellSlotsProvider>

@@ -13,7 +13,7 @@ export type ContactCardMetKind = "event" | "referral" | "visit" | "other";
  * 人脈 (`addedAt`: the earlier of the contact's createdAt and LinkedIn connected-on), newest first. Ties: update time, id.
  */
 export type ContactCardSort = "recent" | "added";
-export type ContactCardInteractionChannel = "meeting" | "call" | "event" | "email" | "calendar" | "referral" | "note" | "other";
+export type ContactCardInteractionChannel = "meeting" | "call" | "event" | "email" | "message" | "calendar" | "referral" | "note" | "other";
 
 /** Bounded list previews, not contact details or an offline contact replica. */
 export interface ContactCardDTO {
@@ -68,6 +68,8 @@ export interface ContactCardDTO {
   avatar?: ProfileAvatarContract | undefined;
   /** R11a: linked to an active plan goal. Only on GET /api/contacts/page (not in the sync mirror). */
   goalRelated?: boolean | undefined;
+  /** An open task backed by a recorded commitment, never inferred from status/nextAction. */
+  hasOpenPromise?: boolean;
 }
 
 export interface ContactCardPageDTO {

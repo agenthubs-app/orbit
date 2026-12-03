@@ -32,7 +32,7 @@ export interface InboxRecordRepository {
 export interface InboxReadWindow {
   invalidIds(actorId:string,asOf:string):Promise<readonly string[]>;
   page(query:InboxPageQuery & {history:boolean}):Promise<readonly InboxNotificationDTO[]>;
-  unreadPage(query:InboxPageQuery & {now:string}):Promise<readonly {id:string;occurredAt:string;sources:readonly InboxNotificationSource[]}[]>;
+  unreadPage(query:InboxPageQuery & {now:string}):Promise<readonly {id:string;occurredAt:string;kind?:InboxNotificationKind;sources:readonly InboxNotificationSource[]}[]>;
 }
 /** Called only inside an existing transaction. Do not commit, retry or send
  * external effects here; the owner must retry the whole authority transaction. */

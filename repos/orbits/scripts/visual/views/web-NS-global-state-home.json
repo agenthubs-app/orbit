@@ -1,0 +1,255 @@
+{
+  "_note": "N3c #39–40: versioned layout read migration, explicit hidden, inline home editor and widget library.",
+  "defaults": {
+    "app-origin": "http://localhost:3042",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "lang": "ja",
+    "wait-for": ".ns-root[data-ns-shell-ready]",
+    "steps": [
+      {
+        "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+      },
+      {
+        "reload": true
+      }
+    ]
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/global/NsGlobalState*",
+    "repos/orbits/app/(app)/app/orbit-ns/global/global-state*",
+    "repos/orbits/shared/mock/ns-design/global-state*"
+  ],
+  "views": [
+    {
+      "id": "W-NS-GS-home-edit-DL",
+      "app": "/app/home?nsgHome=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 38,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "waitFor": ".ns-root .side3 [data-ns-me-trigger]"
+        },
+        {
+          "click": ".ns-root .side3 [data-ns-me-trigger]"
+        },
+        {
+          "click": "[role=\"menu\"] .mi:nth-child(2)"
+        },
+        {
+          "waitFor": ".ns-d .gl-ed"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-edit-DD",
+      "app": "/app/home?nsgHome=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 38,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "waitFor": ".ns-root .side3 [data-ns-me-trigger]"
+        },
+        {
+          "click": ".ns-root .side3 [data-ns-me-trigger]"
+        },
+        {
+          "click": "[role=\"menu\"] .mi:nth-child(2)"
+        },
+        {
+          "waitFor": ".ns-d .gl-ed"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-edit-ML",
+      "app": "/app/home?nsgHome=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 80,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "waitFor": ".ns-root .mw-shell [data-ns-me-trigger]"
+        },
+        {
+          "click": ".ns-root .mw-shell [data-ns-me-trigger]"
+        },
+        {
+          "click": ".mw-sheet .mw-mi:first-child"
+        },
+        {
+          "waitFor": ".ns-m .mwg-ed"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-edit-MD",
+      "app": "/app/home?nsgHome=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 81,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "waitFor": ".ns-root .mw-shell [data-ns-me-trigger]"
+        },
+        {
+          "click": ".ns-root .mw-shell [data-ns-me-trigger]"
+        },
+        {
+          "click": ".mw-sheet .mw-mi:first-child"
+        },
+        {
+          "waitFor": ".ns-m .mwg-ed"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-widgets-DL",
+      "app": "/app/home?nsgHome=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 39,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "waitFor": ".ns-root .side3 [data-ns-me-trigger]"
+        },
+        {
+          "click": ".ns-root .side3 [data-ns-me-trigger]"
+        },
+        {
+          "click": "[role=\"menu\"] .mi:nth-child(2)"
+        },
+        {
+          "waitFor": ".ns-d .gl-ed"
+        },
+        {
+          "click": ".ns-d .top .btn3:not(.p)"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-widgets-DD",
+      "app": "/app/home?nsgHome=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 39,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]",
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "waitFor": ".ns-root .side3 [data-ns-me-trigger]"
+        },
+        {
+          "click": ".ns-root .side3 [data-ns-me-trigger]"
+        },
+        {
+          "click": "[role=\"menu\"] .mi:nth-child(2)"
+        },
+        {
+          "waitFor": ".ns-d .gl-ed"
+        },
+        {
+          "click": ".ns-d .top .btn3:not(.p)"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-widgets-ML",
+      "app": "/app/home?nsgHome=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 82,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "waitFor": ".ns-root .mw-shell [data-ns-me-trigger]"
+        },
+        {
+          "click": ".ns-root .mw-shell [data-ns-me-trigger]"
+        },
+        {
+          "click": ".mw-sheet .mw-mi:first-child"
+        },
+        {
+          "waitFor": ".ns-m .mwg-ed"
+        },
+        {
+          "click": ".ns-m .mw-line .btn3:not(.p)"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-GS-home-widgets-MD",
+      "app": "/app/home?nsgHome=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 83,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]"
+        },
+        {
+          "waitFor": ".ns-root .mw-shell [data-ns-me-trigger]"
+        },
+        {
+          "click": ".ns-root .mw-shell [data-ns-me-trigger]"
+        },
+        {
+          "click": ".mw-sheet .mw-mi:first-child"
+        },
+        {
+          "waitFor": ".ns-m .mwg-ed"
+        },
+        {
+          "click": ".ns-m .mw-line .btn3:not(.p)"
+        }
+      ]
+    }
+  ]
+}

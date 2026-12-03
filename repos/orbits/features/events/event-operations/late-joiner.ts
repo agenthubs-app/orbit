@@ -35,9 +35,10 @@ export function lateJoinerRecommendations(
   me: EventOperationsParticipant,
   directory: readonly EventOperationsParticipant[],
   count: number,
+  excludedActorIds: ReadonlySet<string> = new Set(),
 ): EventOperationsParticipantRecommendations {
   const picks = directory
-    .filter((target) => target.actorId !== me.actorId && target.participantId !== me.participantId)
+    .filter((target) => target.actorId !== me.actorId && target.participantId !== me.participantId && !excludedActorIds.has(target.actorId))
     .map((target) => ({ match: ruleMatch(me, target), target }))
     .filter((entry) => entry.match.value > 0)
     .sort((left, right) => right.match.value - left.match.value

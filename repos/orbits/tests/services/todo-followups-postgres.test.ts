@@ -61,7 +61,7 @@ test("To-do SQL follows the shared open predicate, exact counts and timezone ove
     assert.ok(page.followups.items.filter(item => item.kind === "lifecycle").every(item => item.deferralCount === undefined));
     assert.ok(!JSON.stringify(page).includes("PRIVATE"));
     assert.equal(queries, 2);
-    assert.deepEqual(new Set(checked), new Set(["tasks", "contacts", "connections"]));
+    assert.deepEqual(new Set(checked), new Set(["tasks", "contacts", "human_encounters", "connections"]));
     const previousMode = process.env.ORBIT_MODULE_MODE;
     process.env.ORBIT_MODULE_MODE = "live";
     try {

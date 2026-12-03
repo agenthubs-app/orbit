@@ -1,3 +1,6 @@
+import { withFixtureLocales, type LocalizedFixture } from "./fixture-locales";
+import dictionary from "../../../app/(app)/app/orbit-ns/kit/i18n/task-detail-new-style.json";
+import mobileDictionary from "../../../app/(app)/app/orbit-ns/kit/i18n/task-detail-mobile.json";
 // プラン › タイプ詳細（新风格 · NSW4-E part 2）的设计稿示例数据。只在本机门禁 / 预览（ORBIT_REDESIGN_MOCK=ns-planType，非生产）用，页面只在示例分支里 await import()。
 // 设计稿：task-detail-new-style.html 的 TYPE_HD / TYPE_PAGE / EVENTS_CARD（B = 人脈にいる、E = 人脈にいない）与 話したことを記録 / 面談を提案 / スキップ，
 // task-detail-mobile.html 的 TYPE_HD / CANDS / ASK / TALKED / JUDGE。
@@ -25,9 +28,11 @@ const EVENTS: NsPlanEventRow[] = [
   e("e3", 1, "20", "Japan Startup Finance 2027", "東京国際フォーラム · 12,000 円", "1/20（水）終日 · 東京国際フォーラム · 12,000 円", "goal", "このタイプ 約 30 名 · 時間とコストは大きい", "1/20（水）", "終日"),
 ];
 
-export function nsPlanTypeDesignFixture(variant: NsPlanTypeFixtureVariant): NsPlanTypeVM {
+export function nsPlanTypeDesignFixture(variant: NsPlanTypeFixtureVariant): LocalizedFixture<NsPlanTypeVM> {
   const none = variant === "none";
-  return {
+  const subtitle = none ? "タイプ E · 役割 × 状況 · 上場準備を経験した財務責任者 · 1人あたり 15 点" : "タイプ B · 役割 × 状況 · シリーズA のリードを取れる · 1人あたり 10 点";
+  return withFixtureLocales<NsPlanTypeVM>({
+    mobileSubtitle: { ja: subtitle, ...mobileDictionary[subtitle] },
     allocation: none ? 15 : 30, candidates: none ? [] : CANDS, designOnly: true, earned: none ? 0 : 20, eventPer: 5, events: EVENTS,
     hints: [{ label: { ja: "肩書き", zh: "头衔", en: "Title" }, value: "CFO · 財務責任者 · 社外取締役（財務）" }, { label: { ja: "経歴", zh: "经历", en: "Career" }, value: "上場準備を経験 · 監査法人 / 証券会社の出身も多い" }, { label: { ja: "人脈で探すなら", zh: "在人脉里找的话", en: "To find them in your network" }, value: "名刺の肩書きに「CFO」「財務」があり、イベント「CFO Night」の参加者" }],
     itemId: NS_PLAN_TYPE_DESIGN_ID, letter: none ? "E" : "B", met: none ? 0 : 2, name: none ? "CFO 経験者" : "VC パートナー", next: none ? 15 : 10,
@@ -41,7 +46,7 @@ export function nsPlanTypeDesignFixture(variant: NsPlanTypeFixtureVariant): NsPl
     target: none ? 1 : 3,
     why: "シリーズA は、リードを取る VC が条件と金額を決めます。あなたの回答「まだ投資家とは 2 社しか話していない」から、リードを取れるパートナーに早めに会い、条件の相場を知ることが先です。",
     whyBasis: { label: { ja: "あなたの回答 · 業界の現状", zh: "你的回答 · 行业现状", en: "Your answers · Industry context" }, refs: ["2", "5"] },
-  };
+  }, dictionary);
 }
 
 /** 話したことを記録 / 面談を提案 画板的输入（设计稿：搜「佐」、选中佐藤 健；林 志明 + 3 个候补时段 + 下書き）。 */

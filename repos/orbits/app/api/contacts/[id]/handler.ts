@@ -86,7 +86,7 @@ function readStringList(value: unknown): readonly string[] | undefined {
 const MEMO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 const MEMO_EVENT_ID_MAX = 256;
 /** 「记一笔交流」：方式四选一；聊到的 chip 原文去空去重后至多 12 个、每个至多 80 字。 */
-const MEMO_CHANNELS: ReadonlySet<string> = new Set<ContactDetailMemoChannel>(["meeting", "call", "event", "other"]);
+const MEMO_CHANNELS: ReadonlySet<string> = new Set<ContactDetailMemoChannel>(["meeting", "call", "event", "email", "message", "other"]);
 const MEMO_TOPICS_MAX = 12;
 const MEMO_TOPIC_CHARS_MAX = 80;
 

@@ -24,6 +24,7 @@ import type { EventOperationsParticipant } from "../event-operations/contract";
 import { createConfiguredEventOperationsPostgresRuntime, type EventOperationsPostgresClient } from "../event-operations/storage/postgres-client";
 import { eventOrganizerKey } from "../journey/live-mapping";
 import { createHostLiveReads, type HostEventFacts } from "./live-reads";
+import { createHostReportReads } from "./report-reads";
 import { HostError, type HostService } from "./service";
 import { enqueueHostNotice } from "./storage/admission-hooks";
 import { actorNames, createHostCohosts } from "./storage/cohosts";
@@ -132,6 +133,7 @@ export function createHostLiveService(deps: HostLiveDeps): HostService {
   const access = createPostgresEventAccessRepository({ client, workspaceId });
   const admission = createPostgresEventAdmissionRepository({ client, workspaceId });
   const reads = createHostLiveReads({ client, workspaceId });
+  const reportReads = createHostReportReads(client, workspaceId);
   const lifecycle = createHostLifecycle({ client, workspaceId });
   const profiles = createHostProfiles({ client, now, workspaceId });
   const matching = createHostMatchingStore({ client, workspaceId });
@@ -775,9 +777,7 @@ export function createHostLiveService(deps: HostLiveDeps): HostService {
       const event = await view(actorId, facts, caps);
       if (viewKind === "mine") {
         // 自分の視点：只读主办方本人的记录（与谁交换、跟进），不经主办权限读别人。
-        const mine = await client.query<{ n: number }>(`select count(*)::int as n from event_ops_contact_requests where workspace_id = $1 and event_id = $2 and status = 'accepted' and (requester_actor_id = $3 or target_actor_id = $3)`, [workspaceId, eventId, actorId]);
-        const exchanged = Number(mine.rows[0]?.n ?? 0);
-        return { all: null, event, mine: { contributionDelta: null, contributionDetail: null, contributionGoal: null, contributionHave: null, contributionLabel: null, contributionScore: null, contributionTarget: null, daysSinceExchange: null, exchanged, followTotal: exchanged, followed: 0, logSuggestion: null, met: exchanged, unfollowed: [] }, view: "mine" };
+        return { all: null, event, mine: await reportReads.mine(actorId, eventId, now()), view: "mine" };
       }
       const status = statusOf(facts, now());
       const start = facts.startsAt ? Date.parse(facts.startsAt) : Number.NaN;
@@ -789,6 +789,7 @@ export function createHostLiveService(deps: HostLiveDeps): HostService {
         return { all: { applied: facts.applied, capacity: facts.capacity, checkInRate: null, checkedIn: null, daysPublishToEvent: null, daysSincePublish: null, daysToStart: Number.isFinite(start) ? Math.ceil((start - now().getTime()) / 86_400_000) : null, exchangeRate: null, exchanges: null, exchangesPerPerson: null, followupRate: null, followupWindowDays: 7, followups: null, funnel: { drafted: null, exchanged: null, followed: null, meetings: null }, standing: [], standingQuestion: null, state: "before", suppressedBelow: 5, tableNote: null, tables: [], trend, trendLabels: [], trendStartDate }, event, mine: null, view: "all" };
       }
       const exchanges = await reads.exchanges(eventId);
+      const followup = await reportReads.funnel(eventId);
       const grouping = await reads.publishedGrouping(eventId);
       const perTable = (grouping?.roundOne ?? []).map((table) => table.members.reduce((sum, member) => sum + (exchanges.byParticipant.get(member.participantId) ?? 0), 0));
       const tableValues = suppressCells(perTable);
@@ -805,10 +806,10 @@ export function createHostLiveService(deps: HostLiveDeps): HostService {
           exchangeRate: suppressedRate(exchanges.people, facts.checkedIn),
           exchanges: suppressSmall(exchanges.pairs),
           exchangesPerPerson: facts.checkedIn >= 5 && exchanges.pairs >= 5 ? Math.round(((exchanges.pairs * 2) / facts.checkedIn) * 10) / 10 : null,
-          followupRate: suppressedRate(facts.followedUp, facts.checkedIn),
+          followupRate: suppressedRate(followup.followed, facts.checkedIn),
           followupWindowDays: 7,
-          followups: suppressSmall(facts.followedUp),
-          funnel: { drafted: null, exchanged: suppressSmall(exchanges.people), followed: suppressSmall(facts.followedUp), meetings: null },
+          followups: suppressSmall(followup.followed),
+          funnel: { drafted: suppressSmall(followup.drafted), exchanged: suppressSmall(exchanges.people), followed: suppressSmall(followup.followed), meetings: suppressSmall(followup.meetings) },
           standing: standingCounts.map(([label], index) => ({ label, percent: standingPercents[index] ?? null })),
           standingQuestion: standingCounts.length ? "申込回答 Q1" : null,
           state: "after", suppressedBelow: 5, tableNote: null,

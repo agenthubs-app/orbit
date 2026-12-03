@@ -62,6 +62,18 @@ html .m3 .gl-kb .on2 i { width: 7px; height: 7px; border-radius: 50%; background
 html .m3 .gl-emp { display: grid; justify-items: center; padding: 22px 0 10px; }
 html .m3 .gl-bone { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 10px; }
 html .m3 .gl-bone .bone { flex: none; }
+/* 12-02 ⌘K 极简（对标 Spotlight / Claude 搜索）：没有结果区时输入框一行就是整个面板；紧凑行；
+   「iOrbit に聞く」上方一条细线代替「コマンド」组名；结果なし / 検索できない = 一句安静的话（+ 主色文字「再試行」）；组名右侧「消去」= 灰色文字 */
+html .m3 .gl-cmdk .gl-qbar:last-child { border-bottom: 0; }
+html .m3 .gl-cmdk .gl-r { min-height: 44px; padding: 4px 10px; }
+html .m3 .gl-cmdk .gl-r.s1 { min-height: 36px; }
+html .m3 .gl-cmdk .gl-bone { height: 44px; }
+html .m3 .gl-g a { font-size: 12px; color: var(--ink-2); cursor: pointer; }
+html .m3 .gl-sep { height: 1px; margin: 6px 2px; background: var(--line); }
+html .m3[data-theme="dark"] .gl-sep { background: rgba(255,255,255,.08); }
+html .m3 .gl-q1 { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; font-size: 14px; color: var(--ink-2); }
+html .m3 .gl-q1 a { color: var(--acc-ink); cursor: pointer; }
+html .m3[data-theme="dark"] .gl-q1 a { color: var(--acc); }
 
 /* ---------- iOrbit 二级 ---------- */
 /* 会话行：悬停 = 浅底 + 时间换成「…」（产品：行右侧 操作 按钮） */

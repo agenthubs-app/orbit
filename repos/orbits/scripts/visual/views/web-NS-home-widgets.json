@@ -1,0 +1,343 @@
+{
+  "_note": "W1: desktop boards #45–49 and mobile #86–90, local fixtures only; four optional Home cards.",
+  "defaults": {
+    "app-origin": "http://localhost:3042",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "lang": "ja",
+    "wait-for": ".ns-root[data-ns-shell-ready]",
+    "steps": [
+      {
+        "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+      },
+      {
+        "reload": true
+      },
+      {
+        "waitFor": ".ns-root[data-ns-shell-ready]"
+      }
+    ]
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/home/**",
+    "repos/orbits/app/(app)/app/orbit-ns/global/NsMeMenuHomeEditor.tsx",
+    "repos/orbits/shared/mock/ns-design/home*.ts"
+  ],
+  "views": [
+    {
+      "id": "W-NS-HW-D-pair-light",
+      "app": "/app/home?nsgHome=1&nsgWidgets=pair",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 44,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-d .dec"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-HW-D-pair-dark",
+      "app": "/app/home?nsgHome=1&nsgWidgets=pair",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 44,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-d .dec"
+        }
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-HW-D-notes-light",
+      "app": "/app/home?nsgHome=1&nsgWidgets=notes",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 45,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-d [data-ns-widget=\"nextAction\"]"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-HW-D-notes-dark",
+      "app": "/app/home?nsgHome=1&nsgWidgets=notes",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 45,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-d [data-ns-widget=\"nextAction\"]"
+        }
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-HW-D-empty-light",
+      "app": "/app/home?nsgHome=1&nsgWidgets=empty",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 46,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-d [data-ns-widget=\"nextAction\"]"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-HW-D-empty-dark",
+      "app": "/app/home?nsgHome=1&nsgWidgets=empty",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 46,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-d [data-ns-widget=\"nextAction\"]"
+        }
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-HW-D-loading-light",
+      "app": "/app/home?nsgHome=1&nsgWidgets=loading",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 47,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-d [data-ns-widget=\"nextAction\"]"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-HW-D-loading-dark",
+      "app": "/app/home?nsgHome=1&nsgWidgets=loading",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 47,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-d [data-ns-widget=\"nextAction\"]"
+        }
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-HW-D-edit-light",
+      "app": "/app/home?nsgHome=1&nsgWidgets=edit&edit=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 48,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-d [data-ns-home-widget=\"nextAction\"]"
+        }
+      ]
+    },
+    {
+      "id": "W-NS-HW-D-edit-dark",
+      "app": "/app/home?nsgHome=1&nsgWidgets=edit&edit=1",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 48,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-d [data-ns-home-widget=\"nextAction\"]"
+        }
+      ],
+      "design-click": "[data-ctl=\"theme2\"] button[data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-HW-M-pair-light",
+      "app": "/app/home?nsgHome=1&nsgWidgets=pair",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 170,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-m [data-ns-widget=\"week\"][data-ns-widget-state=\"ready\"]"
+        }
+      ],
+      "note": "手机逻辑画板 #86；每画板浅深两帧，工具使用帧索引。"
+    },
+    {
+      "id": "W-NS-HW-M-pair-dark",
+      "app": "/app/home?nsgHome=1&nsgWidgets=pair",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 171,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-m [data-ns-widget=\"week\"][data-ns-widget-state=\"ready\"]"
+        }
+      ],
+      "note": "手机逻辑画板 #86；每画板浅深两帧，工具使用帧索引。"
+    },
+    {
+      "id": "W-NS-HW-M-notes-light",
+      "app": "/app/home?nsgHome=1&nsgWidgets=notes",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 172,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-m [data-ns-widget=\"nextAction\"][data-ns-widget-state=\"ready\"]"
+        }
+      ],
+      "note": "手机逻辑画板 #87；每画板浅深两帧，工具使用帧索引。"
+    },
+    {
+      "id": "W-NS-HW-M-notes-dark",
+      "app": "/app/home?nsgHome=1&nsgWidgets=notes",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 173,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-m [data-ns-widget=\"nextAction\"][data-ns-widget-state=\"ready\"]"
+        }
+      ],
+      "note": "手机逻辑画板 #87；每画板浅深两帧，工具使用帧索引。"
+    },
+    {
+      "id": "W-NS-HW-M-empty-light",
+      "app": "/app/home?nsgHome=1&nsgWidgets=empty",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 174,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-m .mw-line"
+        }
+      ],
+      "note": "手机逻辑画板 #88；每画板浅深两帧，工具使用帧索引。"
+    },
+    {
+      "id": "W-NS-HW-M-empty-dark",
+      "app": "/app/home?nsgHome=1&nsgWidgets=empty",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 175,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-m .mw-line"
+        }
+      ],
+      "note": "手机逻辑画板 #88；每画板浅深两帧，工具使用帧索引。"
+    },
+    {
+      "id": "W-NS-HW-M-loading-light",
+      "app": "/app/home?nsgHome=1&nsgWidgets=loading",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 176,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-m [data-ns-widget=\"nextAction\"][data-ns-widget-state=\"loading\"]"
+        }
+      ],
+      "note": "手机逻辑画板 #89；每画板浅深两帧，工具使用帧索引。"
+    },
+    {
+      "id": "W-NS-HW-M-loading-dark",
+      "app": "/app/home?nsgHome=1&nsgWidgets=loading",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 177,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-m [data-ns-widget=\"nextAction\"][data-ns-widget-state=\"loading\"]"
+        }
+      ],
+      "note": "手机逻辑画板 #89；每画板浅深两帧，工具使用帧索引。"
+    },
+    {
+      "id": "W-NS-HW-M-edit-light",
+      "app": "/app/home?nsgHome=1&nsgWidgets=edit&edit=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 178,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-m .mwg-ed"
+        }
+      ],
+      "note": "手机逻辑画板 #90；每画板浅深两帧，工具使用帧索引。"
+    },
+    {
+      "id": "W-NS-HW-M-edit-dark",
+      "app": "/app/home?nsgHome=1&nsgWidgets=edit&edit=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 179,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "waitFor": ".ns-m .mwg-ed"
+        }
+      ],
+      "note": "手机逻辑画板 #90；每画板浅深两帧，工具使用帧索引。"
+    }
+  ]
+}

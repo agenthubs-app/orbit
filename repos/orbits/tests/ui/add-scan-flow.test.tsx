@@ -143,6 +143,7 @@ test.before(async () => {
       const f = () => window.shellFixture;
       const go = (href) => { f().calls.push({ push: href }); window.dispatchEvent(new CustomEvent("test-nav", { detail: href })); };
       export const usePathname = () => f().path.split("?")[0];
+      export const useParams = () => f().params ?? {};
       export const useRouter = () => ({ push: go, replace: go, back() {}, refresh() {} });
       export const useSearchParams = () => new URLSearchParams(f().path.split("?")[1] ?? "");
       export const redirect = go;

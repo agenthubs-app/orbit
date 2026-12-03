@@ -1,3 +1,4 @@
+import { memoryRankingPayload, postgresContactRankingPage } from "./contact-ranking";
 /**
  * Where the domain adapters read the generic record table (agent-design AG05; 设计稿 §4 "存储与约束建议",
  * 附录 E). Every query is scoped to the account and the workspace in SQL, filtered in SQL (contact, words,
@@ -60,6 +61,8 @@ export interface PageAfter {
 }
 
 export interface RecordSource {
+  /** Narrow, database-aggregated contact ranking page, without contact methods or full notes/profiles. */
+  contactRankingPage?(scope: { accountId: string; workspaceId: string }, after: PageAfter | null, limit: number, denied: readonly string[]): Promise<RecordRow[]>;
   page(scope: { accountId: string; workspaceId: string }, spec: RecordSpec, after: PageAfter | null, limit: number): Promise<RecordRow[]>;
   /**
    * How many match: readable, and withheld (denied). Returns no record. v2 fix: with `newest`, also the largest value of
@@ -158,6 +161,7 @@ function rowOf(row: Record<string, unknown>): RecordRow {
 
 export function createPostgresRecordSource(client: LiveRecordSqlClient): RecordSource {
   return {
+    contactRankingPage: postgresContactRankingPage(client),
     async page(scope, spec, after, limit) {
       const values: unknown[] = [scope.workspaceId, scope.accountId, spec.collection];
       const where = whereOf(spec, values, { withDenied: true });
@@ -299,6 +303,12 @@ export function createMemoryRecordSource(records: MemoryRecord[]): RecordSource 
     return (direction === "asc" ? byKey : -byKey) || (left.id < right.id ? -1 : left.id > right.id ? 1 : 0);
   };
   return {
+    async contactRankingPage(scope, after, limit, denied) {
+      const spec: RecordSpec = { collection: "contacts", denied, order: { direction: "asc", paths: [["displayName"]] } };
+      const rows = records.filter((record) => matches(record, scope, spec, true)).map((record): RecordRow => ({ collection: "contacts", id: record.id, userId: record.userId, payload: memoryRankingPayload(record, records, denied), sortKey: sortKeyOf(record, spec), updatedAt: record.updatedAt ?? "2026-01-01T00:00:00Z" })).sort(compare("asc")).filter((row) => !after || row.sortKey > after.key || (row.sortKey === after.key && row.id > after.id)).slice(0, limit);
+      reads.push(...rows.map((row) => row.id));
+      return rows;
+    },
     async count(scope, spec, options) {
       const all = records.filter((record) => matches(record, scope, spec, false));
       const withheld = all.filter((record) => spec.denied?.includes(record.id)).length;

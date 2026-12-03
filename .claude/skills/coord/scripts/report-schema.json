@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["batch", "done", "verification", "files_changed", "commit", "attributions", "deviations", "needs_from_shared", "not_done"],
+  "properties": {
+    "batch": {"type": "string"},
+    "done": {"type": "array", "items": {"type": "string"}, "description": "做完的条目（画板 / bug / 算法条目 / 功能点）"},
+    "verification": {"type": "string", "description": "跑了哪些测试 / 门禁，每项前后结果，证据路径"},
+    "files_changed": {"type": "array", "items": {"type": "string"}},
+    "commit": {"type": "string", "description": "提交号；没提交写原因"},
+    "attributions": {"type": "array", "items": {"type": "string"}, "description": "门禁差异归因或已知失败说明"},
+    "deviations": {"type": "array", "items": {"type": "string"}, "description": "需要产品取舍、所以跳过的"},
+    "needs_from_shared": {"type": "array", "items": {"type": "string"}, "description": "要协调者或别的批处理的"},
+    "not_done": {"type": "array", "items": {"type": "string"}}
+  }
+}

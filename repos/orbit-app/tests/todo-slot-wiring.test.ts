@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
-test("the Task tab is the NS To-do page; old suggestion addresses and the old segments keep their old pages", () => {
+test("the Task tab is the NS To-do page; old suggestion addresses and plan/memo keep their old pages", () => {
   const route = readFileSync(join(import.meta.dirname, "../app/task.tsx"), "utf8");
   assert.match(route, /<NsTaskScreen key=\{scopeKey\} scopeKey=\{scopeKey\} \/>/u);
   assert.match(route, /first\(params\.view\) === "suggestions" \|\| entry \|\| first\(params\.section\) === "decisions"\) return <TodoSuggestionsPage entry=\{entry\} \/>/u);
@@ -19,11 +19,12 @@ test("the old suggestions page returns to the NS To-do page", () => {
   assert.doesNotMatch(source, /onShowTasks=\{/u);
 });
 
-test("Task mounts the unified calendar in its frozen calendar slot", () => {
+test("Task calendar uses the NS route and the old container retains only plan/memo", () => {
   const source = readFileSync(join(import.meta.dirname, "../src/screens/task/TaskScreen.tsx"), "utf8");
-  assert.match(source, /import \{ CalendarScreen \} from "\.\.\/calendar\/CalendarScreen";/u);
-  assert.match(source, /calendar: \(\) => <CalendarScreen \/>/u);
-  assert.doesNotMatch(source, /calendar: \(\) => <ScheduleScreen \/>/u);
+  assert.doesNotMatch(source, /CalendarScreen|calendar: \(\)/u);
+  assert.match(source, /LEGACY_SEGMENTS[^\n]*\["plan", "memo"\]/u);
+  const route = readFileSync(join(import.meta.dirname, "../app/task.tsx"), "utf8");
+  assert.match(route, /<NsTaskCalendarScreen key=\{scopeKey\}/u);
 });
 
 test("To-do reevaluates the local date while the page remains open", () => {

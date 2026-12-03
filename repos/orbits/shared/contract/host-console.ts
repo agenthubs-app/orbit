@@ -558,6 +558,15 @@ export interface HostReportPerson {
   contactId: string | null;
 }
 
+/** H5: a plan item with recorded contributions from this event. Owner: 甲; Web / App. */
+export interface HostReportContribution {
+  label: string;
+  delta: number;
+  goal: string;
+  have: number;
+  target: number;
+}
+
 /** 自分の視点：读 R24 / R27 的本人数据，不经主办权限。 */
 export interface HostReportMine {
   met: number;
@@ -573,6 +582,9 @@ export interface HostReportMine {
   contributionTarget: number | null;
   contributionGoal: string | null;
   contributionDetail: string | null;
+  /** H5: exact event-attributed, non-reversed plan awards; optional for older servers. */
+  contributions?: readonly HostReportContribution[];
+  hasPlan?: boolean;
   unfollowed: readonly HostReportPerson[];
   daysSinceExchange: number | null;
   /** 📝 進捗ログに記録しますか？ 的一句。 */

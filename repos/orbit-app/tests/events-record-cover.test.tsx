@@ -101,12 +101,13 @@ const discoverRow = (eventId: string, startsAt: string) => ({ emoji: "🎤", eve
 const setDiscover = (page: Awaited<ReturnType<typeof harness.open>>, value: unknown) => page.evaluate((body) => { (window as any).fixture.responses["/api/events/discover"] = body; }, value);
 const discoverRequests = (page: Awaited<ReturnType<typeof harness.open>>) => page.evaluate(() => ((window as any).fixture.requests as string[]).filter((item) => item.includes("/api/events/discover")));
 
-test("NS 探す period rules (2026-10-29, as Web): opens on これから by date; 絞り込み → 開催済み reads period=past and says when nothing ended", async (t) => {
+// 12-02 用户定：页面默认すべて；discover 仍以 upcoming + 回答中的 past 组成列表。
+test("NS 探す period rules: opens on すべて by date; 絞り込み → 開催済み reads period=past and says when nothing ended", async (t) => {
   const discover = { all: [discoverRow("u1", "2099-12-01T10:00:00+09:00")], community: [], planFit: [], planFitTotal: 0, popularityFallback: false, total: 1 };
   const page = await harness.open(t, { screen: "discover", responses: { "/api/events/discover": discover } });
   await page.getByTestId("ns-events-card-u1").waitFor();
   assert.match((await discoverRequests(page))[0]!, /period=upcoming&sort=date/u, "same address as ホーム's discover read");
-  await page.getByTestId("ns-events-list").getByText("即将举办", { exact: true }).waitFor();
+  await page.getByTestId("ns-events-list").getByText("全部", { exact: true }).waitFor();
   await page.getByText("24 人参加", { exact: true }).waitFor();
   await setDiscover(page, { all: [], community: [], planFit: [], planFitTotal: 0, popularityFallback: false, total: 0 });
   await page.getByTestId("ns-filter").click();
@@ -117,7 +118,7 @@ test("NS 探す period rules (2026-10-29, as Web): opens on これから by date
   await page.getByTestId("ns-events-list").getByText("已结束", { exact: true }).waitFor();
 });
 
-test("NS 探す: the next registered event sits in 参加予定 (with its badge) and is not repeated under これから", async (t) => {
+test("NS 探す: the next registered event sits in 参加予定 (with its badge) and is not repeated under すべて", async (t) => {
   const discover = { all: [discoverRow("u1", "2099-12-01T10:00:00+09:00"), discoverRow("u2", "2099-12-08T10:00:00+09:00")], community: [], planFit: [], planFitTotal: 0, popularityFallback: false, total: 2 };
   const mine = { asOf: "2099-11-01T00:00:00.000Z", items: [{ emoji: "🎤", eventId: "u1", href: "/events/u1", startsAt: "2099-12-01T10:00:00+09:00", status: "registered", title: "Event u1" }], range: "upcoming", upcomingCount: 1 };
   const page = await harness.open(t, { screen: "discover", responses: { "/api/events/discover": discover, "/api/events/mine?range=upcoming": mine } });
@@ -291,4 +292,3 @@ test("会場の記録 offline: the copy saved during the event is still shown wh
     copies: { [`event-venue|${eventId}`]: { data: during, syncedAt: "2026-01-01T02:00:00.000Z" } }, responses: {} });
   await page.getByTestId("events-venue-tab-now").waitFor();
 });
-

@@ -15,6 +15,8 @@ import { NsTabScreen, type NsShellProps } from "../../NsTabScreen";
 import { NsAddRow, NsDecisionCard, NsFillNote, NsIconTiles, NsLineCard, NsMoveCard, NsPlainListCard, NsTaskRow, NsTaskSub, NsToast, type NsDecisionRowData, type NsMoveButton, type NsTaskIconName } from "../../task-components";
 import { createNsStyles } from "../../theme";
 import { nsSize } from "../../tokens";
+import { taskTodoCopy } from "../task-todo/ns-task-todo-model";
+import { NsTaskEmptyState, NsTaskMoveFailure, NsTaskReadFailure, NsTaskTodoToast } from "../task-todo/NsTaskTodoView";
 import type { NsTaskRowData } from "./ns-task-model";
 
 export interface NsTaskMoveView {
@@ -29,10 +31,15 @@ export interface NsTaskMoveView {
 
 export interface NsTaskViewProps {
   shell: NsShellProps;
+  listState?: "loading" | "failed" | "empty" | "ready";
+  moveFailed?: boolean;
+  onRetry?: () => void;
   sub: readonly NsRichPart[];
   onTile: (segment: "calendar" | "plan" | "memo") => void;
   /** 今日の一手；null = 不画（读取中）。dots = 有几条、现在第几条。 */
   move: NsTaskMoveView | null;
+  moveContent?: ReactNode;
+  todoToast?: boolean | undefined;
   moveDots: { count: number; index: number } | null;
   /** あなたの判断待ち；null = 还没读到（不画，避免先说「ありません」再跳出来）。 */
   decisions: { count: number; rows: readonly NsDecisionRowData[] } | null;
@@ -61,7 +68,7 @@ export interface NsTaskViewProps {
 
 export function NsTaskView(p: NsTaskViewProps) {
   const { c } = useStyles();
-  const { t } = useOrbitLocale();
+  const { t, language } = useOrbitLocale();
   const insets = useSafeAreaInsets();
   // Toast 底边 = 标签栏上沿再上 14（画板 5：Toast 1534–1578，标签栏 1592）；App 标签栏离底 = 安全区 + 8。
   const toastBottom = insets.bottom + nsSize.tabAboveSafeArea + nsSize.tabHeight + 14;
@@ -76,10 +83,10 @@ export function NsTaskView(p: NsTaskViewProps) {
           { icon: "target", label: t("tasks.ns.plan"), onPress: () => p.onTile("plan"), testID: "ns-task-tile-plan" },
           { icon: "note", label: t("tasks.ns.memo"), onPress: () => p.onTile("memo"), testID: "ns-task-tile-memo" },
         ]} />
-        {p.move ? (
-          <NsMoveCard testID="ns-task-move" title={t("tasks.ns.nextMove")} dots={p.moveDots} ctx={p.move.ctx} headline={p.move.headline}
+        {p.moveContent ?? (p.moveFailed ? <NsTaskMoveFailure /> : p.move ? (
+          <NsMoveCard testID="ns-task-move" title={taskTodoCopy[language].nextMove} dots={p.moveDots} ctx={p.move.ctx} headline={p.move.headline}
             paragraph={p.move.paragraph} line={p.move.line} draft={p.move.draft} buttons={p.move.buttons} />
-        ) : null}
+        ) : null)}
         {p.decisions ? p.decisions.count > 0 ? (
           <>
             <NsSection testID="ns-task-decisions" title={t("tasks.ns.decisions")} note={t("tasks.ns.count", { n: p.decisions.count })} />
@@ -89,17 +96,20 @@ export function NsTaskView(p: NsTaskViewProps) {
         <NsSearchToolbar placeholder={t("tasks.ns.search")} value={p.search} onChangeText={p.onSearch} filterLabel={t("tasks.ns.filter")} onFilter={p.onFilter}
           filterCount={p.filterCount} filterActive={p.filterOpen} />
         <NsPlainListCard testID="ns-task-list">
+          {p.listState === "failed" ? <NsTaskReadFailure onRetry={p.onRetry ?? (() => undefined)} /> : <>
           <NsAddRow testID="ns-task-add-row" label={t("tasks.ns.add")} onPress={p.onAdd} />
+          {p.listState === "empty" ? <NsTaskEmptyState /> : null}
           {p.rows.map((r) => (
             <NsTaskRow key={r.id} testID={`ns-task-row-${r.id}`} title={r.title} tag={r.tag} memo={r.memo ?? (r.tag ? undefined : r.kind)} due={r.due}
               overdueLabel={r.overdue ? t("tasks.ns.overdue") : undefined} done={r.done ?? false} checkLabel={`${t("tasks.ns.done")} ${r.title}`}
               onCheck={() => p.onCheck(r.id)} onPress={() => p.onOpen(r.id)} />
           ))}
           {p.noMatch ? <NsCardNote text={t("tasks.ns.noMatch")} /> : null}
-          {p.few ? <NsFillNote icon="card" text={t("tasks.ns.fewNote")} /> : p.more ? <NsSkeletonRow /> : null}
+          {p.listState !== "empty" && p.few ? <NsFillNote icon="card" text={t("tasks.ns.fewNote")} /> : p.more ? <NsSkeletonRow /> : null}
+          </>}
         </NsPlainListCard>
       </NsTabScreen>
-      {p.toast ? <NsToast testID="ns-task-toast" text={p.toast.text} actionLabel={p.toast.actionLabel} onAction={p.toast.onAction} bottom={toastBottom} /> : null}
+      {p.toast && p.todoToast && p.toast.onAction ? <NsTaskTodoToast text={p.toast.text} onUndo={p.toast.onAction} /> : p.toast ? <NsToast testID="ns-task-toast" text={p.toast.text} actionLabel={p.toast.actionLabel} onAction={p.toast.onAction} bottom={toastBottom} /> : null}
       {p.sheet}
     </>
   );

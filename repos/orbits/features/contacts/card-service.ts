@@ -19,6 +19,7 @@ export interface ContactNetworkMergeSources {
   goalRelatedIds(actorId: string): Promise<readonly string[]>;
   inviteLinkedIds(actorId: string): Promise<readonly string[]>;
   /** 2026-11-30 プロフィール画像：本页 sourceChip = self 的联系人 → 对方选的头像（没有这一项 = 不带头像）。 */
+  promiseContactIds?(actorId: string, contactIds: readonly string[]): Promise<readonly string[]>;
   linkedAvatars?(actorId: string, contactIds: readonly string[]): Promise<ReadonlyMap<string, ProfileAvatarContract>>;
 }
 
@@ -27,10 +28,17 @@ function logMergeFailure(event: string, error: unknown): void {
 }
 
 export const defaultContactNetworkMergeSources: ContactNetworkMergeSources = {
+  async promiseContactIds(actorId, contactIds) {
+    const runtime = createConfiguredPostgresLiveRecordStore();
+    if (!runtime) return [];
+    const { readOpenPromiseContactIds } = await import("./promise-source");
+    resolveSharedReadBudgetGate()?.assertAllowed({collectionName: "human_encounters"});
+    return readOpenPromiseContactIds(runtime.client, {...runtime, actorId, contactIds});
+  },
   async goalRelatedIds(actorId) {
     try {
-      const { planGoalRelatedContactIds } = await import("../plans/v2/active-needs");
-      return await planGoalRelatedContactIds(actorId);
+      const { readContactGoalRelated } = await import("./goal-related");
+      return (await readContactGoalRelated(actorId, undefined, undefined, false)).ids;
     } catch (error) {
       logMergeFailure("contact_network_goal_related_unavailable", error);
       return [];
@@ -159,7 +167,12 @@ export function wrapContactCardReader(reader: ContactCardService, actor: Contact
       inviteLinkedContactIds: [...new Set(invite)].slice(0, INVITE_LINKED_IDS_LIMIT) };
   };
   return {
-    async page(query, actorId) { check(actorId); return withLinkedAvatars(await reader.page(await merged(query, actorId), actorId), actorId, merge); },
+    async page(query, actorId) {
+      check(actorId);
+      const page = await withLinkedAvatars(await reader.page(await merged(query, actorId), actorId), actorId, merge);
+      const promises = new Set(await merge.promiseContactIds?.(actorId, page.items.map(item => item.id)) ?? []);
+      return {...page, items: page.items.map(item => ({...item, hasOpenPromise: promises.has(item.id)}))};
+    },
     async summary(query, actorId) { check(actorId); return reader.summary(await merged(query, actorId), actorId); },
   };
 }

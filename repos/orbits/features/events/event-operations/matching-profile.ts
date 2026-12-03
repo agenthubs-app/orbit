@@ -16,6 +16,8 @@ import { needConcept, offerConcept, topicConcept } from "./match-concepts";
 
 export interface MatchingAccountProfile {
   bio?: string | null;
+  company?: string | null;
+  displayName?: string | null;
   headline?: string | null;
   /** Profile matching fields (confirmed or inferred), 2026-11-28. */
   matchFields?: import("../../../shared/contract/profile").ProfileMatchFieldsContract | null;
@@ -68,7 +70,7 @@ function terms(...values: ReadonlyArray<string | null | undefined | readonly str
 
 /**
  * needs = who they want to meet + what they want from the event + account「在找」;
- * offers = what they offer + experience highlight (as before) + account「能提供」;
+ * offers = the value-offered answer + account「能提供」; an experience/self-introduction is not an offer.
  * topics = their industry + account topics. The event goal is no longer a topic: two people who both want funding
  * do not share a topic (the old card made 「寻找投资」 a topic for every investor-seeker).
  * about = account headline + self-introduction (what they actually do), for the model to judge whether two people's
@@ -85,7 +87,7 @@ export function matchingParticipant(
     ? terms(answers.targetAttendees, answers.desiredOutcome, account?.seeking ?? [])
     : terms(participant.needs, account?.seeking ?? []);
   const offers = answers
-    ? terms(answers.valueOffered, answers.experienceHighlight, account?.offering ?? [])
+    ? terms(answers.valueOffered, account?.offering ?? [])
     : terms(participant.offers, account?.offering ?? []);
   const topics = answers
     ? terms(answers.industry, account?.topics ?? [])

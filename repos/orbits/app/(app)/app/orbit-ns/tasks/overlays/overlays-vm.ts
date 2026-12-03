@@ -17,7 +17,7 @@ export type NsTodoOverlayKey = "draft" | "draftai" | "sent" | "note" | "toast" |
 
 /** 下書き（电脑抽屉 560 / 手机整页）。 */
 export interface NsDraftVM {
-  /** 今日の一手 的 key（写回 / 送りましたか 用）。 */
+  /** 次の一手 的 key（写回 / 送りましたか 用）。 */
   moveKey: string;
   contact: NsTkPerson | null;
   tag: NsTkTag | null;
@@ -30,7 +30,7 @@ export interface NsDraftVM {
   basic: boolean;
 }
 
-/** 送りましたか？（今日の一手 卡原地换成轻确认）。 */
+/** 送りましたか？（次の一手 卡原地换成轻确认）。 */
 export interface NsSentVM { moveKey: string; name: string | null; initial: string; seed: string | null; subject: string; to: string; at: string; /** 手机一句的前半（「お礼のメール」）；null = 用件名。 */ kindLabel: NsMsg | null; taskId: string | null }
 
 /** 完了 → ひとこと（电脑 Popover / 手机底部面板）。 */

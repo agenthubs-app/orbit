@@ -24,7 +24,7 @@ import { newIdempotencyKey, useEventsApi } from "../../../screens/events/v2/even
 import { useJourneyApi } from "../../../screens/events/v2/journey-api";
 import { NsEventsFilterSheet } from "./NsEventsFilterSheet";
 import { NsEventsView } from "./NsEventsView";
-import { conditionCount, eventsQueryFromParams, NS_EVENTS_DEFAULT_QUERY, nsDiscoverPath, nsEventsData, type EventsT } from "./ns-events-model";
+import { conditionCount, eventsQueryFromParams, eventsQueryParams, NS_EVENTS_DEFAULT_QUERY, nsDiscoverPath, nsEventsData, type EventsT } from "./ns-events-model";
 import type { ZodType } from "zod";
 import { useNsSelfAvatar } from "../../self-avatar";
 
@@ -34,7 +34,7 @@ const DEFAULT_PATH = nsDiscoverPath(NS_EVENTS_DEFAULT_QUERY);
 const POLL_MS = 2_000;
 const POLL_LIMIT_MS = 90_000;
 
-interface Memory { query: EventDiscoverQuery; search: string }
+interface Memory { query: EventDiscoverQuery; search: string; all: boolean }
 const memory = new Map<string, Memory>();
 export function resetNsEventsMemory(): void { memory.clear(); }
 
@@ -57,7 +57,15 @@ export function NsEventsScreen({ scopeKey = "default", now = () => Date.now() }:
   const remembered = fromParams ? undefined : memory.get(scopeKey);
   const [query, setQuery] = useState<EventDiscoverQuery>(() => remembered?.query ?? eventsQueryFromParams(params));
   const [search, setSearch] = useState(() => remembered?.search ?? (typeof params.q === "string" ? params.q : ""));
-  useEffect(() => { memory.set(scopeKey, { query, search }); }, [scopeKey, query, search]);
+  // 12-02 用户定：无 period / 旧 period=all = すべて；显式 period 保留筛选。
+  const period = Array.isArray(params.period) ? params.period[0] : params.period;
+  const [all, setAll] = useState(() => remembered?.all ?? (!period || period === "all"));
+  useEffect(() => { memory.set(scopeKey, { query, search, all }); }, [scopeKey, query, search, all]);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    router.setParams({ period: undefined, areas: undefined, themes: undefined, formats: undefined, freeOnly: undefined, q: undefined, ...eventsQueryParams(query, search, all) });
+  }, [query, search, all, router]);
 
   // 读取
   const path = nsDiscoverPath(query);
@@ -83,15 +91,16 @@ export function NsEventsScreen({ scopeKey = "default", now = () => Date.now() }:
 
   // 絞り込み 面板：草稿 + 草稿条件的件数
   const [sheet, setSheet] = useState(false);
+  const [draftAll, setDraftAll] = useState(all);
   const [draft, setDraft] = useState<EventDiscoverQuery>(query);
   const [draftCount, setDraftCount] = useState<number | null>(null);
   useEffect(() => {
     if (!sheet) return;
     let live = true;
     setDraftCount(null);
-    const timer = setTimeout(() => { void journey.discover({ ...draft, sort: "date" }).then((r) => { if (live) setDraftCount(r.ok ? r.data.total : null); }); }, 150);
+    const timer = setTimeout(() => { void journey.discover({ ...draft, sort: "date" }).then((r) => { if (live) setDraftCount(r.ok ? r.data.total + (draftAll && draft.period === "upcoming" ? r.data.pastTotal ?? r.data.past?.length ?? 0 : 0) : null); }); }, 150);
     return () => { live = false; clearTimeout(timer); };
-  }, [journey, draft, sheet]);
+  }, [journey, draft, draftAll, sheet]);
 
   // URL で評価
   const eventsApi = useEventsApi();
@@ -122,9 +131,9 @@ export function NsEventsScreen({ scopeKey = "default", now = () => Date.now() }:
   }, [assessing, eventsApi, router, t, url]);
 
   const data = useMemo(() => nsEventsData({
-    query, discover, base, upcoming, past, nowMs,
+    query, all, discover, base, upcoming, past, nowMs,
     search: { q, data: q ? (hits?.q === q ? hits.data : undefined) : undefined },
-  }, { language, t: tt, cover: (u) => coverUri(u, server.baseUrl) }), [query, discover, base, upcoming, past, nowMs, q, hits, language, tt, server.baseUrl]);
+  }, { language, t: tt, cover: (u) => coverUri(u, server.baseUrl) }), [query, all, discover, base, upcoming, past, nowMs, q, hits, language, tt, server.baseUrl]);
   const followHref = useMemo(() => new Map(data.follows.map((f) => [f.key, f.href] as const)), [data.follows]);
 
   const inboxCount = useRelationshipInboxBadgeCount(scopeKey);
@@ -139,13 +148,15 @@ export function NsEventsScreen({ scopeKey = "default", now = () => Date.now() }:
       going={data.going}
       search={search}
       onSearch={setSearch}
-      filterCount={conditionCount(query)}
+      filterCount={conditionCount(query, all)}
       filterOpen={sheet}
-      onFilter={() => { setDraft(query); setSheet(true); }}
+      onFilter={() => { setDraft(query); setDraftAll(all); setSheet(true); }}
       listTitle={data.listTitle}
+      period={all ? "all" : query.period === "past" ? "past" : "upcoming"}
+      onPeriod={value => { setAll(value === "all"); setQuery({ ...query, period: value === "past" ? "past" : "upcoming" }); }}
       // 读取中：列表先空（骨架属 NSW4 全局状态稿，接入前不画近似骨架，同 Web）。
       cards={loading ? [] : data.cards}
-      empty={loading || !data.empty ? null : { ...data.empty, widen: data.empty.widen.map((w) => ({ ...w, onPress: () => setQuery({ ...query, ...w.patch }) })) }}
+      empty={loading || !data.empty ? null : { ...data.empty, widen: data.empty.widen.map((w) => ({ ...w, onPress: () => { if (w.patch.period) setAll(false); setQuery({ ...query, ...w.patch }); } })) }}
       assess={{ url, onUrl: (text) => { setUrl(text); setAssessNote(null); }, onSubmit: () => void assess(), busy: assessing, note: assessNote }}
       follows={data.follows}
       // 关注列表页还没有（NSA-2）：不画「すべて見る」；一行 = 该主办方的下一场。
@@ -153,8 +164,8 @@ export function NsEventsScreen({ scopeKey = "default", now = () => Date.now() }:
       onEvent={(id) => router.push((data.hrefs[id] ?? `/events/${encodeURIComponent(id)}`) as Href)}
       onMyEvents={() => openMainTab(router, "/events?tab=going")}
       onRefresh={refresh}
-      sheet={<NsEventsFilterSheet visible={sheet} onClose={() => setSheet(false)} draft={draft} onChange={setDraft} count={draftCount ?? data.total}
-        onClear={() => setDraft({ ...NS_EVENTS_DEFAULT_QUERY, areas: [], themes: [], formats: [] })} onApply={() => { setQuery(draft); setSheet(false); }} />}
+      sheet={<NsEventsFilterSheet visible={sheet} onClose={() => setSheet(false)} draft={draft} all={draftAll} onChange={setDraft} onPeriod={() => setDraftAll(false)} count={draftCount ?? data.total}
+        onClear={() => { setDraftAll(true); setDraft({ ...NS_EVENTS_DEFAULT_QUERY, areas: [], themes: [], formats: [] }); }} onApply={() => { setAll(draftAll); setQuery(draft); setSheet(false); }} />}
     />
   );
 }

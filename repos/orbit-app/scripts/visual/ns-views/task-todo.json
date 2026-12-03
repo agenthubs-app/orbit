@@ -1,0 +1,440 @@
+{
+  "_note": "C3 boards 9–13,16–21. Native status bar +3; footer safe area. Unknown counters: – (Web decision). End views use real scroll offsets; the C3 form reserves enough clearance to reveal its complete bottom above the fixed action bar.",
+  "attribution": "task-todo-attribution.json",
+  "views": [
+    {
+      "id": "todo-9",
+      "design": "task-detail-mobile.html",
+      "board": "b9",
+      "path": "/showcase/ns/task-todo?board=9",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            771,
+            88
+          ],
+          "app": [
+            714,
+            88
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-9-end",
+      "design": "task-detail-mobile.html",
+      "board": "b9",
+      "path": "/showcase/ns/task-todo?board=9&y=72",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            284,
+            465
+          ],
+          "app": [
+            215,
+            465
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-10",
+      "design": "task-detail-mobile.html",
+      "board": "b10",
+      "path": "/showcase/ns/task-todo?board=10",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            805,
+            88
+          ],
+          "app": [
+            714,
+            88
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-10-end",
+      "design": "task-detail-mobile.html",
+      "board": "b10",
+      "path": "/showcase/ns/task-todo?board=10&y=106",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            284,
+            499
+          ],
+          "app": [
+            181,
+            499
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-11",
+      "design": "task-detail-mobile.html",
+      "board": "b11",
+      "path": "/showcase/ns/task-todo?board=11",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-12",
+      "design": "task-detail-mobile.html",
+      "board": "b12",
+      "path": "/showcase/ns/task-todo?board=12",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            480
+          ],
+          "app": [
+            47,
+            480
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            534,
+            310
+          ],
+          "app": [
+            534,
+            310
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-13",
+      "design": "task-detail-mobile.html",
+      "board": "b13",
+      "path": "/showcase/ns/task-todo?board=13",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            610
+          ],
+          "app": [
+            47,
+            610
+          ]
+        },
+        {
+          "name": "toast",
+          "design": [
+            694,
+            60
+          ],
+          "app": [
+            666,
+            60
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-16",
+      "design": "task-detail-mobile.html",
+      "board": "b16",
+      "path": "/showcase/ns/task-todo?board=16",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            586,
+            258
+          ],
+          "app": [
+            586,
+            258
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-17",
+      "design": "task-detail-mobile.html",
+      "board": "b17",
+      "path": "/showcase/ns/task-todo?board=17",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            680
+          ],
+          "app": [
+            47,
+            680
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1051,
+            61
+          ],
+          "app": [
+            741,
+            61
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-17-end",
+      "design": "task-detail-mobile.html",
+      "board": "b17",
+      "path": "/showcase/ns/task-todo?board=17&y=280",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            424,
+            578
+          ],
+          "app": [
+            147,
+            578
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-18",
+      "design": "task-detail-mobile.html",
+      "board": "b18",
+      "path": "/showcase/ns/task-todo?board=18",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            675
+          ],
+          "app": [
+            47,
+            675
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            982,
+            66
+          ],
+          "app": [
+            736,
+            66
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-18-end",
+      "design": "task-detail-mobile.html",
+      "board": "b18",
+      "path": "/showcase/ns/task-todo?board=18&y=220",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            324,
+            590
+          ],
+          "app": [
+            107,
+            590
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-19",
+      "design": "task-detail-mobile.html",
+      "board": "b19",
+      "path": "/showcase/ns/task-todo?board=19",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            778,
+            40
+          ],
+          "app": [
+            762,
+            40
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-20",
+      "design": "task-detail-mobile.html",
+      "board": "b20",
+      "path": "/showcase/ns/task-todo?board=20",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-20-end",
+      "design": "task-detail-mobile.html",
+      "board": "b20",
+      "path": "/showcase/ns/task-todo?board=20&y=200",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            347,
+            580
+          ],
+          "app": [
+            150,
+            580
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-21",
+      "design": "task-detail-mobile.html",
+      "board": "b21",
+      "path": "/showcase/ns/task-todo?board=21",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "todo-21-end",
+      "design": "task-detail-mobile.html",
+      "board": "b21",
+      "path": "/showcase/ns/task-todo?board=21&y=280",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            427,
+            587
+          ],
+          "app": [
+            150,
+            587
+          ]
+        }
+      ],
+      "designSnap": true
+    }
+  ]
+}

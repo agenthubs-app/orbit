@@ -1,0 +1,348 @@
+{
+  "batch": "V2",
+  "status": "record_passed_by_explicit_batch_adjudication",
+  "passed": 72,
+  "total": 72,
+  "native_passed": 60,
+  "policy": "Only [data] and the brief-approved borrowed background conflict; no raster attributions. Every 560px desktop drawer independently checked at its original position, full height, grid-dy=0, with no attribution.",
+  "approved_conflicts": [
+    {
+      "view": "V1-known-1440-light-1440-light",
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0.0004,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V2/drawers-final/V1-known-1440-light-1440-light"
+      },
+      "background": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1200-1300 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1300-1400 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 14,
+          "y": "1400-1461",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1400-1461 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        }
+      ]
+    },
+    {
+      "view": "V1-known-1440-dark-1440-dark",
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0.0004,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V2/drawers-final/V1-known-1440-dark-1440-dark"
+      },
+      "background": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1200-1300 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1300-1400 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        }
+      ]
+    },
+    {
+      "view": "V1-new-1440-light-1440-light",
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V2/drawers-final/V1-new-1440-light-1440-light"
+      },
+      "background": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1200-1300 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1300-1400 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 14,
+          "y": "1400-1461",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1400-1461 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        }
+      ]
+    },
+    {
+      "view": "V1-new-1440-dark-1440-dark",
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V2/drawers-final/V1-new-1440-dark-1440-dark"
+      },
+      "background": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1200-1300 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1300-1400 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        }
+      ]
+    },
+    {
+      "view": "V2-zh-known-1440-light-1440-light",
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0.001,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V2/drawers-final/V2-zh-known-1440-light-1440-light"
+      },
+      "background": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1200-1300 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1300-1400 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 14,
+          "y": "1400-1461",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1400-1461 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        }
+      ]
+    },
+    {
+      "view": "V2-en-known-1440-light-1440-light",
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0.0013,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V2/drawers-final/V2-en-known-1440-light-1440-light"
+      },
+      "background": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1200-1300 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1300-1400 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 14,
+          "y": "1400-1461",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1400-1461 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        }
+      ]
+    },
+    {
+      "view": "V2-zh-known-1440-dark-1440-dark",
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0.0011,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V2/drawers-final/V2-zh-known-1440-dark-1440-dark"
+      },
+      "background": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1200-1300 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1300-1400 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        }
+      ]
+    },
+    {
+      "view": "V2-en-known-1440-dark-1440-dark",
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0.0013,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V2/drawers-final/V2-en-known-1440-dark-1440-dark"
+      },
+      "background": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1200-1300 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1300-1400 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        }
+      ]
+    },
+    {
+      "view": "V2-zh-new-1440-light-1440-light",
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0.0005,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V2/drawers-final/V2-zh-new-1440-light-1440-light"
+      },
+      "background": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1200-1300 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1300-1400 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 14,
+          "y": "1400-1461",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1400-1461 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        }
+      ]
+    },
+    {
+      "view": "V2-en-new-1440-light-1440-light",
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0.0006,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V2/drawers-final/V2-en-new-1440-light-1440-light"
+      },
+      "background": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1200-1300 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1300-1400 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 14,
+          "y": "1400-1461",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1400-1461 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        }
+      ]
+    },
+    {
+      "view": "V2-zh-new-1440-dark-1440-dark",
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0.0005,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V2/drawers-final/V2-zh-new-1440-dark-1440-dark"
+      },
+      "background": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1200-1300 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1300-1400 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        }
+      ]
+    },
+    {
+      "view": "V2-en-new-1440-dark-1440-dark",
+      "drawer": {
+        "region": "x=880..1440, full original height",
+        "width": 560,
+        "grid": 100,
+        "grid_dy": 0,
+        "raw": 0.0006,
+        "overBands": 0,
+        "pass": true,
+        "evidence": "/Users/li/orbit-sprint-evidence/V2/drawers-final/V2-en-new-1440-dark-1440-dark"
+      },
+      "background": [
+        {
+          "band": 12,
+          "y": "1200-1300",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1200-1300 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        },
+        {
+          "band": 13,
+          "y": "1300-1400",
+          "reason": "[design-conflict] V2：电脑 #41/#42 借用的分组背景在 y=1300-1400 省略「ほかのテーブル」，本页 #37 要求保留完整卡片。仅裁定 x<880 的借用背景；x=880..1440、宽 560、原完整高度的抽屉以 grid=100、grid-dy=0、无归因独立通过。实现未隐藏背景。"
+        }
+      ]
+    }
+  ],
+  "regression": {
+    "passed": 120,
+    "total": 120,
+    "evidence": "/Users/li/orbit-sprint-evidence/V2/detail-merged.json"
+  },
+  "verification": "/Users/li/orbit-sprint-evidence/V2/adjudicated-final.json",
+  "implementation_background_hidden": false,
+  "shared_gate_modified": false
+}

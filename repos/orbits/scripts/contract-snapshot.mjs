@@ -29,6 +29,37 @@ import ts from "typescript";
 const norm = (text) => text.replace(/\s+/gu, " ").trim();
 const MAX_DEPTH = 4;
 
+/** Sort unions at every nesting level without reprinting any other syntax. */
+function normalizeUnionOrder(text, typeParameter = false) {
+  if (!text.includes("|")) return text;
+  const source = ts.createSourceFile("contract-type.ts", typeParameter ? `type Contract<${text}> = unknown;` : `type Contract = ${text};`, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const declaration = source.statements[0];
+  const root = typeParameter ? declaration.typeParameters[0] : declaration.type;
+  const render = (node) => {
+    if (ts.isUnionTypeNode(node)) return node.types.map(render).sort().join(" | ");
+    let result = "";
+    let offset = node.getStart(source);
+    ts.forEachChild(node, (child) => {
+      result += source.text.slice(offset, child.getStart(source)) + render(child);
+      offset = child.end;
+    });
+    return result + source.text.slice(offset, node.end);
+  };
+  return render(root);
+}
+
+/** Apply the same canonical form to generated shapes and historical snapshots. */
+function normalizeContractShape(shape) {
+  const visit = (value, key) => {
+    if (key === "type" && typeof value === "string") return normalizeUnionOrder(value);
+    if (key === "typeParams" && Array.isArray(value)) return value.map((param) => normalizeUnionOrder(param, true));
+    if (Array.isArray(value)) return value.map((item) => visit(item));
+    if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, visit(item, name)]));
+    return value;
+  };
+  return visit(shape);
+}
+
 function topLevelParts(text) {
   const parts = [];
   let depth = 0;
@@ -133,7 +164,7 @@ export function extractContractShape(files) {
         types[id] = typeParams.length ? { ...shape, typeParams } : shape;
       }
     }
-    return { version: 2, types };
+    return normalizeContractShape({ version: 2, types });
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -174,6 +205,8 @@ function compareValue(id, before, after, breaks, optional) {
 }
 
 export function compareContractShapes(before, after) {
+  before = normalizeContractShape(before);
+  after = normalizeContractShape(after);
   const breaks = [];
   for (const [id, old] of Object.entries(before.types)) {
     const now = after.types[id];
@@ -213,7 +246,7 @@ export function checkContractDir(dir) {
   const recorded = existsSync(snapshotPath) ? JSON.parse(readFileSync(snapshotPath, "utf8")) : { version: 2, types: {} };
   const allowed = allowedBreaks(existsSync(breakingPath) ? readFileSync(breakingPath, "utf8") : "");
   const breaks = compareContractShapes(recorded, current).filter((item) => !allowed.has(item.id));
-  const stale = JSON.stringify(recorded) !== JSON.stringify(current);
+  const stale = JSON.stringify(normalizeContractShape(recorded)) !== JSON.stringify(current);
   return { breaks, stale, current, snapshotPath };
 }
 

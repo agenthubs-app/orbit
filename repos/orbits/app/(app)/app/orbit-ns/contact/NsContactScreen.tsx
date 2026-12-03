@@ -6,6 +6,8 @@
 // 改结构前先改设计稿；样式全部来自 orbit-ns/kit（不在这里写样式）。
 // 二级浮层（NSW4-A，network-detail 稿）：その他の操作 菜单 / 面板在这里；編集・共有する項目・つながりを解除・削除 = overlays/NsContactOverlays，
 // 連絡する・交流を記録 = NsNetworkActions（与人脈 / ホーム 同一套）。
+import type { LocalizedFixture } from "../../../../../shared/mock/ns-design/fixture-locales";
+import { useOrbitLanguage } from "../../orbit-language-context";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
@@ -14,6 +16,7 @@ import { scheduleWithContactHref, stashScheduleContact } from "../../orbit-2026/
 import { useNetworkT } from "../../orbit-2026/network/ContactDrawer";
 import { networkApi } from "../../orbit-2026/network/network-api";
 import { NsShell } from "../NsShell";
+import { NsBone } from "../ns-loading";
 import { I, useNsText, type NsMsg, type NsText } from "../ns-ui";
 import { NsNetworkActions, stashNsDeleted, useNsNetworkActions, type NsActionsFixture } from "../network/NsNetworkActions";
 import { J, useMobile } from "../overlays/ns-overlay";
@@ -30,9 +33,10 @@ const go = (fn: () => void) => ({ role: "button", tabIndex: 0, onClick: fn, onKe
 /**
  * 演示数据（门禁）：fixtureMode + fixture（null = 读取中骨架）、initialSheet / initialToast 选画板；否则读现有接口（contact-live.ts）。
  */
-export function NsContactScreen({ contactId, fixtureMode = false, fixture = null, initialSheet = null, initialToast = null, overlayFixture, actionsFixture }: { contactId: string; fixtureMode?: boolean; fixture?: NsContactVM | null; initialSheet?: Sheet; initialToast?: NsMsg | null; overlayFixture?: NsContactOverlayFixture; actionsFixture?: NsActionsFixture }) {
+export function NsContactScreen({ contactId, fixtureMode = false, fixture = null, initialSheet = null, initialToast = null, overlayFixture, actionsFixture }: { contactId: string; fixtureMode?: boolean; fixture?: LocalizedFixture<NsContactVM> | null; initialSheet?: Sheet; initialToast?: NsMsg | null; overlayFixture?: NsContactOverlayFixture; actionsFixture?: NsActionsFixture }) {
   const live = useNsContactLive(contactId, !fixtureMode);
-  const vm = fixtureMode ? fixture : live.vm;
+  const { language } = useOrbitLanguage();
+  const vm = fixtureMode ? (language !== "ja" ? fixture?.locales?.[language] ?? fixture : fixture) : live.vm;
   return (
     <NsNetworkActions fixture={actionsFixture}>
       <NsContactView vm={vm} state={fixtureMode ? (fixture ? "ready" : "loading") : live.state} live={fixtureMode ? null : live} initialSheet={initialSheet} initialToast={initialToast} overlayFixture={overlayFixture} />
@@ -72,7 +76,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
   if (!vm) {
     const failed = state === "not_found" || state === "failed";
     const msg = failed ? <p style={{ fontSize: 14, color: "var(--ink-3)", margin: "24px 0" }} role="alert">{t(state === "not_found" ? CX.notFound : CX.loadFailed)}</p> : null;
-    return <NsShell active="users" main={<>{backLink("back")}{msg}</>} mobileBare mobile={failed ? <><div className="mw-nav">{backLink("bk")}<span className="sp" /></div>{msg}</> : <MobileLoading backLink={backLink("bk")} />} />;
+    return <NsShell active="users" main={failed ? <>{backLink("back")}{msg}</> : <DesktopLoading backLink={backLink("back")} />} mobileBare mobile={failed ? <><div className="mw-nav">{backLink("bk")}<span className="sp" /></div>{msg}</> : <MobileLoading backLink={backLink("bk")} />} />;
   }
 
   const reach = () => actions.reach(vm.id, vm.name);
@@ -87,7 +91,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
   };
   const menuItems: [icon: string, label: string, run: () => void][] = [
     ["pen", nt("detailEdit"), () => setOverlay("edit")],
-    ...(vm.linked ? [["share", nt("detailShare"), () => setOverlay("share")], ["link", nt("detailUnlink"), () => setOverlay("unlink")]] as [string, string, () => void][] : []),
+    ...(vm.linked ? [["share", t(CX.shareFields), () => setOverlay("share")], ["link", nt("detailUnlink"), () => setOverlay("unlink")]] as [string, string, () => void][] : []),
     ["trash", nt("detailDelete"), () => setOverlay("delete")],
   ];
   const pick = (run: () => void) => () => { setSheet(null); run(); };
@@ -108,7 +112,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
         <div className="acts">
           {vm.email ? <a className="ib3" href={`mailto:${vm.email}`} aria-label={nt("detailMail")}><I n="mail" /></a> : null}
           {vm.phone ? <a className="ib3" href={`tel:${vm.phone}`} aria-label={nt("detailCall")}><I n="phone" /></a> : null}
-          <span className="ib3" ref={moreBtn} aria-label={t(CX.more)} aria-expanded={sheet === "menu"} {...go(() => setSheet(sheet ? null : "menu"))}><I n="more" /></span>
+          <span className={`ib3${sheet === "menu" ? " anc" : ""}`} ref={moreBtn} aria-label={t(CX.more)} aria-expanded={sheet === "menu"} {...go(() => setSheet(sheet ? null : "menu"))}><I n="more" /></span>
           <span className="btnP" {...go(reach)}><I n="send" />{t(CX.reach)}</span>
         </div>
       </div>
@@ -153,7 +157,7 @@ function NsContactView({ vm, state, live, initialSheet, initialToast, overlayFix
           {vm.methods.length ? (
             <div className="card">
               <div className="ch"><b>{t(CX.methods)}</b><span className="sp" /></div>
-              {vm.methods.map((m) => <div key={m.icon} className="ct"><span className="cm"><I n={m.icon} /></span><span className="v">{m.value}</span>{m.mail ? <a className="btn3 xs" href={`mailto:${m.value}`}>{t(CX.mail)}</a> : null}<span className="btn3 xs" {...go(() => copy(m.value, m.name))}>{t(CX.copy)}</span></div>)}
+              {(vm.desktopMethods ?? vm.methods).map((m) => <div key={m.icon} className="ct"><span className="cm"><I n={m.icon} /></span><span className="v">{m.value}</span>{m.mail ? <a className="btn3 xs" href={`mailto:${m.value}`}>{t(CX.mail)}</a> : null}<span className="btn3 xs" {...go(() => copy(m.value, m.name))}>{t(CX.copy)}</span></div>)}
             </div>
           ) : null}
           {vm.via ? (
@@ -249,11 +253,13 @@ function BasisItem({ first, icon, text }: { first: boolean; icon: string; text: 
 }
 
 /** 手机头卡三格：やりとり 回 / 共通の知人 人 / 関係の強さ（没有数据的格不画）。 */
-function Nums({ vm }: { vm: NsContactVM }) {
+function Nums({ vm }: { vm: NsContactVM | null }) {
   const t = useNsText();
-  const cells: ReactNode[] = [<div key="talk"><span>{t(CX.numTalk)}</span><b>{vm.interactions}{t(CX.numTalkUnit) ? <small>{t(CX.numTalkUnit)}</small> : null}</b></div>];
-  if (vm.mutual !== null) cells.push(<div key="mutual"><span>{t(CX.numMutual)}</span><b>{vm.mutual}{t(CX.numMutualUnit) ? <small>{t(CX.numMutualUnit)}</small> : null}</b></div>);
-  if (vm.strength) cells.push(<div key="rel"><span>{t(CX.numStrength)}</span><span className="mw-pips">{[0, 1, 2].map((k) => <i key={k} className={k < vm.strength! ? "on" : ""} />)}</span></div>);
+  const pending = vm === null;
+  const count = (value: number | undefined, key: string) => pending ? <span data-ns-loading-key={key} data-ns-loading-type="number" style={{ display: "inline-block", position: "relative", verticalAlign: "top", font: "inherit", color: "inherit", letterSpacing: "inherit" }}><span aria-hidden="true" style={{ visibility: "hidden", font: "inherit" }}>0</span><span style={{ position: "absolute", left: 0, right: 0, top: "50%", height: "1em", transform: "translateY(-50%)", display: "flex", font: "inherit" }}><NsBone w="100%" h="100%" r={3} /></span></span> : <span data-ns-loading-key={key} data-ns-loading-type="number" style={{ display: "contents", font: "inherit", color: "inherit" }}>{value}</span>;
+  const cells: ReactNode[] = [<div key="talk"><span>{t(CX.numTalk)}</span><b>{count(vm?.interactions,"contact-interactions")}{t(CX.numTalkUnit) ? <small>{t(CX.numTalkUnit)}</small> : null}</b></div>];
+  if (pending || vm?.mutual !== null) cells.push(<div key="mutual"><span>{t(CX.numMutual)}</span><b>{count(vm?.mutual ?? undefined,"contact-mutual")}{t(CX.numMutualUnit) ? <small>{t(CX.numMutualUnit)}</small> : null}</b></div>);
+  if (pending || vm?.strength) cells.push(<div key="rel"><span>{t(CX.numStrength)}</span><span className="mw-pips">{[0, 1, 2].map((k) => <i key={k} className={!pending && k < (vm?.strength ?? 0) ? "on" : ""}>{pending?<NsBone w="100%" h="100%" r="50%"/>:null}</i>)}</span></div>);
   return <div className="mw-nums" style={cells.length === 3 ? undefined : ({ ["--n" as string]: cells.length } as React.CSSProperties)}>{cells}</div>;
 }
 
@@ -265,10 +271,26 @@ function MobileLoading({ backLink }: { backLink: ReactNode }) {
     <>
       <div className="mw-nav">{backLink}<span className="sp" /><span className="ib3"><I n="more" /></span></div>
       <div className="card mw-hd c"><div className="mw-bones">{B("46%", "t")}{B("70%")}</div>
-        <div className="mw-nums">{[0, 1, 2].map((k) => <div key={k}><div className="mw-bones">{B("60%")}{B("40%", "t")}</div></div>)}</div></div>
+        <div className="mw-nums">{[0, 1, 2].map(k => <div key={k}><div className="mw-bones">{B("60%")}{B("40%", "t")}</div></div>)}</div></div>
       <div className="mw-add raised c q4">{([["send", CX.reach], ["mail", CX.mail], ["phone", CX.call], ["plus", CX.logShort]] as const).map(([icon, label]) => <div key={icon} className="off"><span className="ai"><I n={icon} /></span><b>{t(label)}</b></div>)}</div>
       <div className="card mw-nudge"><div className="ctx"><span className="bone th" /><div className="mw-bones">{B("40%")}{B("64%")}</div><span /></div><div className="mw-bones">{B("80%", "t")}{B("56%")}</div></div>
       <div className="card"><div className="mw-tl">{[0, 1, 2].map((k) => <div key={k}><span className="bone c ic" /><div className="mw-bones">{B("58%")}{B("86%")}</div></div>)}</div></div>
     </>
   );
+}
+
+/** The fixed desktop profile and timeline frame remain visible during the read. */
+function DesktopLoading({ backLink }: { backLink: ReactNode }) {
+  const t = useNsText();
+  return <>{backLink}
+    <div className="card pf" aria-busy="true">
+      <span className="avM xl"><NsBone w="100%" h="100%" r="50%" /></span>
+      <div className="m"><h2><NsBone w="10ch" h="1lh" /></h2><div className="co"><NsBone w="18ch" h="1lh" /></div></div>
+      <div className="acts"><span className="ib3" aria-disabled="true"><I n="more" /></span><span className="btnP" aria-disabled="true"><I n="send" />{t(CX.reach)}</span></div>
+    </div>
+    <div className="grid p2"><div className="col"><div className="card" aria-busy="true">
+      <div className="ch"><b>{t(CX.timeline)}</b><span className="sp" /><span className="btn3 xs" aria-disabled="true"><I n="plus" />{t(CX.log)}</span></div>
+      <div className="tl">{[0, 1, 2].map(k => <div className="ti" key={k}><span className="ic"><NsBone w="100%" h="100%" r="50%" /></span><div><b><NsBone w="12ch" h="1lh" /></b><p><NsBone w="20ch" h="1lh" /></p></div><span className="d"><NsBone w="5ch" h="1lh" /></span></div>)}</div>
+    </div></div><div className="col" /></div>
+  </>;
 }

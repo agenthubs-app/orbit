@@ -1,7 +1,7 @@
 {
  "_note": "新风格 Task 浮层（NSW4-E part 3 · task-detail 稿 电脑 #6–#12、#15–#20、#46 / 手机 7–13、16–21、48）像素门禁清单。演示数据 = 设计稿示例（shared/mock/ns-design/tasks-overlays.ts + tasks*.ts，ORBIT_REDESIGN_MOCK 含 ns-tasks,ns-taskCalendar,ns-taskMemo，非生产）；?nsfx= 选底页、&nsov= 选浮层。电脑稿浅 / 深是稿内切换（design-click theme2）。dev server 须开 ORBIT_NS 含 tasks,taskCalendar,taskMemo,taskDetail,taskPlan,taskCalendarAdd,taskMemoEdit。",
  "defaults": {
-  "app-origin": "http://localhost:3058",
+  "app-origin": "http://localhost:3042",
   "login": "qa@orbit.test",
   "grid": 100,
   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"

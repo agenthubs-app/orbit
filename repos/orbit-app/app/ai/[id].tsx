@@ -2,13 +2,13 @@ import { useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useOrbitAuthSession } from "../../src/api/AuthSessionProvider";
 import { useOrbitApiBaseUrl } from "../../src/api/ApiBaseUrlProvider";
-import { AiConversationScreen, type AiConversationJournal } from "../../src/screens/ai/AiConversationScreen";
+import { NsIOrbitConversationScreen, type AiConversationJournal } from "../../src/ns/pages/iorbit/NsIOrbitConversationScreen";
 import { withOrbitPrivateRoute } from "../../src/components/OrbitRouteAccessBoundary";
 import { aiSendIntentOrigin, consumeAiSendIntent } from "../../src/data/ai-send-intent";
 import { aiSessionOriginInputSchema } from "../../src/api/schema/ai-sessions";
 import { consumeAiTemplatePrefill, type AiTemplatePrefill } from "../../src/data/ai-template-prefill";
 
-const ProtectedConversation = withOrbitPrivateRoute<NonNullable<Parameters<typeof AiConversationScreen>[0]>>(AiConversationScreen);
+const ProtectedConversation = withOrbitPrivateRoute<NonNullable<Parameters<typeof NsIOrbitConversationScreen>[0]>>(NsIOrbitConversationScreen);
 
 export default function AiConversationRoute() {
   const params = useLocalSearchParams<{ id?: string; source?: string; draftId?: string | string[]; initialMessage?: string | string[]; initialMessageConsumed?: string; sendIntent?: string | string[]; prefillIntent?: string | string[]; entryPointId?: string | string[]; initialGroupId?: string | string[]; sourceNoteId?: string | string[]; sourceNoteVersion?: string | string[] }>();

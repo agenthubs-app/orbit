@@ -3,8 +3,8 @@
 //       GET /api/contacts/value-lines（なぜ 一句，本次会话内存缓存）· GET /api/agent/plans/v2/contacts/:id/fit（プランの確認待ち）·
 //       GET /api/invite-codes/connections/:id（招待連携：共有 / 解除 / 本人来源标）· GET /api/contacts/:id/shared-contact-methods（只交换来的人）·
 //       useNetworkMerge（计划关联标签）· contact-reach eligibility（連絡する 走站内信还是邮件草稿；会面通知 ?appointmentId= 有会话时转到会话）。
-//   写：記録 = ContactLogSheet（旧底部弹层，network-detail 新稿未做）· 連絡する / 下書きを作成 = /contacts/reach/:id · 予定を追加 = /schedule/personal/new?contactId= ·
-//       編集 = /contacts/edit/:id · 共有 / 解除 = 旧 InviteShareSheet / InviteUnlinkSheet · 削除 = 旧确认框 + useDeleteContact（回人脈后「元に戻す」）·
+//   写：記録 = /contacts/log?contactId= · 連絡する / 下書きを作成 = /contacts/reach/:id · 予定を追加 = /schedule/personal/new?contactId= ·
+//       編集 = /contacts/edit/:id · 共有 / 解除 = NsContactActionsScreen · 削除 = 新确认面板 + useDeleteContact（回人脈后「元に戻す」）·
 //       プラン确认 = POST …/candidates/:id/decision · メール / 電話 = mailto / tel · LINE / WeChat = 复制。
 // 口径与 Web NS 同页一致（ns-contact-model.ts 顶部）；画板有而数据给不了的（共通の知人、日期块、约束期限一句）不画。
 import * as Clipboard from "expo-clipboard";
@@ -18,25 +18,26 @@ import type { InviteConnectionView } from "../../../api/contract/invite-codes";
 import type { PlanContactFit } from "../../../api/contract/plan-v2";
 import type { ContactCardDTO } from "../../../api/contract/contact-card-page";
 import { useOrbitAuthSession } from "../../../api/AuthSessionProvider";
-import { ConfirmDialog } from "../../../components/ui";
+import { useOrbitApiBaseUrl } from "../../../api/ApiBaseUrlProvider";
 import { useApiResource } from "../../../hooks/useApiResource";
 import { useLocalContacts } from "../../../hooks/useLocalContacts";
 import { useOrbitApiClient } from "../../../hooks/useOrbitApiClient";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
-import { InviteShareSheet, InviteUnlinkSheet } from "../../../screens/add/invite/InviteConnectionSheets";
 import { useInviteApi } from "../../../screens/add/invite/invite-api";
 import { ContactRelationshipInitializer, useContactInitialization } from "../../../screens/contacts/ContactRelationshipInitializer";
 import { AppointmentProposalCard } from "../../../screens/inbox/AppointmentProposalCard";
 import { detailContactFrom, fitCandidate, localizedCardNotes, type DetailContact } from "../../../screens/network/contact-detail-model";
-import type { ContactLogPatch } from "../../../screens/network/contact-log-model";
 import { loadReachEligibility, rememberReachEligibility, type ReachEligibility } from "../../../screens/network/contact-reach-model";
-import { ContactLogSheet } from "../../../screens/network/ContactLogSheet";
 import { useDeleteContact } from "../../../screens/network/useDeleteContact";
 import { useNetworkMerge } from "../../../screens/network/useNetworkMerge";
 import { localContactDetail, withLegacyNetworkFields } from "../../../view-models/contacts-local";
-import { NsContactMenuSheet, type NsContactMenuKey } from "./NsContactMenuSheet";
+import type { NsContactMenuKey } from "./NsContactMenuSheet";
+import { NsDetailMenuSheet } from "../network-detail/NsDetailMenuSheet";
+import { NsContactActionsScreen } from "../network-detail/NsContactActionsScreen";
+import type { NsContactAction } from "../network-detail/NsContactActionSheet";
+import { nsContactLogScope, pendingNsContactLogs } from "../network-detail/ns-network-detail-model";
 import { NsContactView } from "./NsContactView";
-import { NS_METHOD_NAME_KEY, nsContactData, nsTimelineNotes, type ContactT, type NsMethodKind, type TimelineEntryNote } from "./ns-contact-model";
+import { NS_METHOD_NAME_KEY, nsContactData, nsTimelineNotes, type ContactT, type NsMethodKind } from "./ns-contact-model";
 
 interface ValueLine { relation?: string | null; evidence?: string[] }
 // 服务端 lang 取 zh / en / ja（Web 898eb1d4d；ja 旧行没有日文时服务端回落 en）。
@@ -54,6 +55,7 @@ export function NsContactScreen({ contactId, now = () => Date.now() }: { contact
   const appointmentId = (Array.isArray(params.appointmentId) ? params.appointmentId[0] : params.appointmentId) ?? "";
   const auth = useOrbitAuthSession();
   const client = useOrbitApiClient();
+  const { baseUrl } = useOrbitApiBaseUrl();
   const inviteApi = useInviteApi();
   const local = useLocalContacts();
   const merge = useNetworkMerge();
@@ -65,6 +67,8 @@ export function NsContactScreen({ contactId, now = () => Date.now() }: { contact
   const card = (row ? withLegacyNetworkFields(row).card : null) as ContactCardDTO | null;
   const payload = useMemo<Record<string, unknown> | null>(() => (local.available ? localContactDetail(local.rows, contactId) : remote.kind === "success" ? remote.data : null),
     [local.available, local.rows, contactId, remote]);
+  const logScope = nsContactLogScope(auth.actorId, auth.cookieHeader, baseUrl, contactId);
+  const justLogged = useMemo(() => pendingNsContactLogs(logScope), [logScope, payload]);
   const contact: DetailContact | null = useMemo(() => detailContactFrom(payload), [payload]);
 
   const [valueLine, setValueLine] = useState<ValueLine | null | undefined>(() => valueLineCache.get(`${contactId}:${valueLineLang(language)}`));
@@ -72,13 +76,8 @@ export function NsContactScreen({ contactId, now = () => Date.now() }: { contact
   const [connection, setConnection] = useState<InviteConnectionView | null>(null);
   const [reach, setReach] = useState<{ contactId: string; value: ReachEligibility | null } | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [shareOpen, setShareOpen] = useState(false);
-  const [unlinkOpen, setUnlinkOpen] = useState(false);
-  const [deleteOpen, setDeleteOpen] = useState(false);
-  const [logOpen, setLogOpen] = useState(false);
+  const [action, setAction] = useState<NsContactAction | null>(null);
   const [deciding, setDeciding] = useState(false);
-  // 刚保存、同步镜像还没带回来的交流（同步回来后按正文去重，不会显示两次）。
-  const [justLogged, setJustLogged] = useState<TimelineEntryNote[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(toastTimer.current), []);
@@ -171,21 +170,10 @@ export function NsContactScreen({ contactId, now = () => Date.now() }: { contact
     else if (kind === "phone") open(`tel:${value.replace(/[^\d+]/gu, "")}`, value);
     else void copy(kind, value);
   };
-  const logTarget = { id: contactId, displayName: contact.displayName, offering: contact.offering, seeking: contact.seeking,
-    industry: [contact.primaryIndustryLabel, contact.secondaryIndustryLabel].filter(Boolean).join(" · ") || contact.profileIndustry || "" };
-  const logged = (patch: ContactLogPatch) => {
-    setLogOpen(false);
-    const at = new Date(now()).toISOString();
-    setJustLogged((current) => [{ id: `pending-log:${at}`, body: patch.note.body, kind: "memo", createdAt: at, title: "", origin: "user", occurredAt: patch.note.occurredAt, channel: patch.note.channel, ...(patch.note.topics ? { topics: patch.note.topics } : {}) }, ...current]);
-    say(t("network.log.saved"));
-    if (local.available) local.refresh(); else remote.refresh();
-  };
   const pick = (key: NsContactMenuKey) => {
     setMenuOpen(false);
     if (key === "edit") router.push(`/contacts/edit/${encodeURIComponent(contactId)}` as Href);
-    else if (key === "share") setShareOpen(true);
-    else if (key === "unlink") setUnlinkOpen(true);
-    else setDeleteOpen(true);
+    else setAction(key);
   };
   const extra = (
     <>
@@ -202,23 +190,21 @@ export function NsContactScreen({ contactId, now = () => Date.now() }: { contact
       onReach={reachPage} onDraft={reachPage}
       onMail={() => data?.email && open(`mailto:${data.email}`, data.email)}
       onCall={() => data?.phone && open(`tel:${data.phone.replace(/[^\d+]/gu, "")}`, data.phone)}
-      onLog={() => setLogOpen(true)}
+      onLog={() => router.push(`/contacts/log?contactId=${encodeURIComponent(contactId)}` as Href)}
       onSchedule={() => router.push(`/schedule/personal/new?contactId=${encodeURIComponent(contactId)}` as Href)}
       onFit={(decision) => void decide(decision)} fitBusy={deciding}
       onMethod={onMethod} onCopy={(kind, value) => void copy(kind, value)}
       extra={extra} toast={toast}
       sheet={<>
-        {data ? <NsContactMenuSheet visible={menuOpen} onClose={() => setMenuOpen(false)} linked={data.linked} onPick={pick}
-          person={{ initial: data.initial, seed: data.seed, avatar: data.avatar, name: data.name, orgShort: data.orgShort }} /> : null}
-        <ContactLogSheet visible={logOpen} contact={logTarget} offline={offline} onClose={() => setLogOpen(false)} onSaved={logged} />
-        <ConfirmDialog visible={deleteOpen} destructive title={t("network.delete.title", { name: contact.displayName })}
-          message={t("network.delete.body", { interactions: contact.lastInteraction ? 1 : 0, memos: contact.notes.length })}
-          confirmLabel={t("network.delete.confirm")} cancelLabel={t("network.delete.cancel")}
-          onConfirm={() => { setDeleteOpen(false); void deletion.remove(contactId, contact.displayName, now); }} onCancel={() => setDeleteOpen(false)} />
-        {connection && shareOpen ? <InviteShareSheet visible={shareOpen} contactId={contactId} name={contact.displayName} onClose={() => setShareOpen(false)} onSaved={setConnection}
-          onMerged={(merged) => { setShareOpen(false); router.replace(`/contacts/${encodeURIComponent(merged.contactId)}` as Href); }} /> : null}
-        {connection && unlinkOpen ? <InviteUnlinkSheet visible={unlinkOpen} contactId={contactId} name={contact.displayName} onClose={() => setUnlinkOpen(false)}
-          onUnlinked={() => { setUnlinkOpen(false); setConnection(null); local.refresh(); }} /> : null}
+        {data ? <NsDetailMenuSheet visible={menuOpen} onClose={() => setMenuOpen(false)} linked={data.linked} onPick={pick}
+          person={{ id: contactId, initial: data.initial, seed: data.seed, avatar: data.avatar, name: data.name, sub: data.orgShort }} /> : null}
+        {data && action ? <NsContactActionsScreen key={`${contactId}:${action}`} action={action}
+          person={{ id: contactId, initial: data.initial, seed: data.seed, avatar: data.avatar, name: data.name, sub: data.orgShort }}
+          interactions={contact.lastInteraction ? 1 : 0} memos={contact.notes.length} onClose={() => setAction(null)}
+          onSaved={(saved) => { setConnection(saved); local.refresh(); }}
+          onMerged={(merged) => { setAction(null); local.refresh(); router.replace(`/contacts/${encodeURIComponent(merged.contactId)}` as Href); }}
+          onUnlinked={() => { setAction(null); setConnection(null); local.refresh(); }}
+          onDelete={() => { setAction(null); void deletion.remove(contactId, contact.displayName, now); }} /> : null}
       </>}
     />
   );

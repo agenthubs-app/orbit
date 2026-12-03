@@ -24,6 +24,9 @@ export function nsEventsDesignFixture(variant: NsEventsFixtureVariant = "default
     card("e3", 31409472, 5, 24, "第3回 中日创业交流会", "5/24（日）14:00 · 銀座", ended, [f("check", { ja: "参加しました", zh: "已参加", en: "Attended" }, null), f("hand", { ja: "会った人", zh: "见过的人", en: "People met" }, 2)], 36, "日中创新创业协会", true),
     card("e2", 29241211, 4, 25, "第2回 中日创业交流会", "4/25（土）18:30 · 勝どき", ended, [f("users", { ja: "あなたの業界の人", zh: "你所在行业的人", en: "People in your industry" }, 5), f("hand", { ja: "会った人", zh: "见过的人", en: "People met" }, 0)], 33, "日中创新创业协会", true),
   ];
+  if (fresh) PAST.slice(0, 2).forEach((item, index) => {
+    item.facts = [f("users", { ja: "あなたの業界の人", zh: "你所在行业的人", en: "People in your industry" }, index === 0 ? 7 : 6)];
+  });
   return {
     head: { going: 1, attended: 2, next: { date: "12/6（土）", rest: "日中創業交流会 Vol.5 · あと 7 日" } },
     tabCount: fresh ? 0 : 3,

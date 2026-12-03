@@ -49,6 +49,8 @@ export interface NsContactVM {
   /** 手机资料卡的行（含 業界 / つながり） */
   mobileProfile: NsContactKv[];
   methods: NsContactMethod[];
+  /** Overlay specimen has fewer desktop contact rows than the full mobile page. */
+  desktopMethods?: NsContactMethod[];
   /** 电脑 つながり方 卡；null = 不画 */
   via: { text: NsMsg; mutual: { names: string; avatars: { initial: string; tone: NsAvatarTone }[] } | null } | null;
 }

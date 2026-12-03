@@ -9,6 +9,8 @@ import { auth } from "../../../../../../../auth";
 import { getOrbitServerLanguage } from "../../../../orbit-language-server";
 import { HostKiosk } from "../../../../orbit-2026/host/HostKiosk";
 
+import { renderHostH4Checkin } from "../../../../orbit-ns/host/setup/h4-route";
+
 export const dynamic = "force-dynamic";
 
 function routeEventId(value: string): string {
@@ -19,11 +21,13 @@ function routeEventId(value: string): string {
   }
 }
 
-export default async function EventOperationsCheckInPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function EventOperationsCheckInPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
   const [{ id: routeId }, session, language] = await Promise.all([params, auth(), getOrbitServerLanguage()]);
   const eventId = routeEventId(routeId);
   if (!session?.user?.id) {
     redirect(`/app/account/login?next=${encodeURIComponent(`/app/events/${encodeURIComponent(eventId)}/operations/check-in`)}`);
   }
+  const h4 = await renderHostH4Checkin(eventId, await searchParams ?? {});
+  if (h4) return h4;
   return <HostKiosk eventId={eventId} language={language} />;
 }

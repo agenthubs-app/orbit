@@ -26,7 +26,8 @@ test("a real cover is used as it is", () => {
 
 test("home past events, the events list and the detail hero all use the shared default cover", () => {
   const base = "app/(app)/app/orbit-ns/";
-  const uses = { "home/NsHomeScreen.tsx": 2, "events/NsEventsScreen.tsx": 2, "events/detail/NsEventDetailScreen.tsx": 3 } as const;
+  // N3c also uses a cover without the ticket icon on the next-action thumbnail.
+  const uses = { "home/NsHomeScreen.tsx": 3, "events/NsEventsScreen.tsx": 2, "events/detail/NsEventDetailScreen.tsx": 3 } as const;
   for (const [file, n] of Object.entries(uses)) {
     const source = readFileSync(base + file, "utf8");
     assert.equal(source.match(/nsCoverStyle\(/gu)?.length ?? 0, n, file);

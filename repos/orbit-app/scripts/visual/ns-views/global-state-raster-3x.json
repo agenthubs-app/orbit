@@ -1,0 +1,357 @@
+{
+  "method": "在 1170px 宽的 3× 原图中以门禁裁区对位。逐带搜索 ±6 设备像素内每轴 RGB 绝对差最小的位移，复核 triptych 上差异所在的字形或图形边缘。",
+  "bands": [
+    {
+      "key": "signed-in-light-page",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0407,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/global-state",
+      "cause": "404 标题、说明字形的栅格化"
+    },
+    {
+      "key": "signed-in-light-page",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        852,
+        942
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0228,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/global-state",
+      "cause": "404 按钮字形的栅格化"
+    },
+    {
+      "key": "signed-in-light-tab",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2391,
+        2481
+      ],
+      "appDeviceY": [
+        2307,
+        2397
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0236,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/global-state",
+      "cause": "胶囊图标、页签字形与边缘的栅格化"
+    },
+    {
+      "key": "signed-in-light-tab",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        2301,
+        2391
+      ],
+      "appDeviceY": [
+        2217,
+        2307
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0201,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/global-state",
+      "cause": "胶囊图标、页签字形与边缘的栅格化"
+    },
+    {
+      "key": "signed-in-dark-page",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0414,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/global-state",
+      "cause": "404 标题、说明字形的栅格化"
+    },
+    {
+      "key": "signed-in-dark-page",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        852,
+        942
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0207,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/global-state",
+      "cause": "404 按钮字形的栅格化"
+    },
+    {
+      "key": "signed-in-dark-tab",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2391,
+        2481
+      ],
+      "appDeviceY": [
+        2307,
+        2397
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0249,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/global-state",
+      "cause": "胶囊图标、页签字形与边缘的栅格化"
+    },
+    {
+      "key": "signed-in-dark-tab",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        2301,
+        2391
+      ],
+      "appDeviceY": [
+        2217,
+        2307
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0208,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/global-state",
+      "cause": "胶囊图标、页签字形与边缘的栅格化"
+    },
+    {
+      "key": "visitor-light-page",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0399,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/global-state",
+      "cause": "404 标题、说明字形的栅格化"
+    },
+    {
+      "key": "visitor-light-page",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        852,
+        942
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0228,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/global-state",
+      "cause": "404 按钮字形的栅格化"
+    },
+    {
+      "key": "visitor-dark-page",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0405,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/global-state",
+      "cause": "404 标题、说明字形的栅格化"
+    },
+    {
+      "key": "visitor-dark-page",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        852,
+        942
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0207,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/global-state",
+      "cause": "404 按钮字形的栅格化"
+    },
+    {
+      "key": "maintenance-light-page",
+      "band": 5,
+      "bandY": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        582,
+        672
+      ],
+      "appDeviceY": [
+        591,
+        681
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.042,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/global-state",
+      "cause": "维护标题字形的栅格化"
+    },
+    {
+      "key": "maintenance-light-page",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        852,
+        942
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0327,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/global-state",
+      "cause": "预计恢复时间的数字与字形边缘"
+    },
+    {
+      "key": "maintenance-dark-page",
+      "band": 5,
+      "bandY": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        582,
+        672
+      ],
+      "appDeviceY": [
+        591,
+        681
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0405,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/global-state",
+      "cause": "维护标题字形的栅格化"
+    },
+    {
+      "key": "maintenance-dark-page",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        852,
+        942
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0325,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/global-state",
+      "cause": "预计恢复时间的数字与字形边缘"
+    }
+  ]
+}

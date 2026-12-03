@@ -14,7 +14,7 @@ export function NsPermissionsScreen({ me }: { me?: NsSettingsMe | null }) {
   const t = useNsText();
   return (
     <NsSettingsPage on="permissions" title={PT.title} me={me}
-      body={<div className="card"><div className="st2-empty"><b>{t(PT.soon)}</b><p>{t(PT.body)}</p></div></div>}
-      mobile={<div className="card"><div className="mw-empty"><span className="mw-ic"><I n="layers" /></span><b>{t(PT.soon)}</b><span>{t(PT.body)}</span></div></div>} />
+      body={<div className="card" data-ns-loading-static="permissions-card"><div className="st2-empty"><b>{t(PT.soon)}</b><p>{t(PT.body)}</p></div></div>}
+      mobile={<div className="card" data-ns-loading-static="permissions-card"><div className="mw-empty"><span className="mw-ic"><I n="layers" /></span><b>{t(PT.soon)}</b><span>{t(PT.body)}</span></div></div>} />
   );
 }

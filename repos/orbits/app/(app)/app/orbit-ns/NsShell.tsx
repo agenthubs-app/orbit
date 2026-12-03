@@ -17,6 +17,10 @@ import { NS_LOGO_GLYPH } from "./kit/avatars.generated";
 import { Av } from "./ns-avatar";
 import { I, NsRoot, useNsText, type NsText } from "./ns-ui";
 import { useNsCommandPalette } from "./global/NsCommandPalette";
+import { useNsMatchFieldsFixture } from "./global/matchfields-fixture";
+import { useNsGlobalFrames } from "./global/ns-global-frames";
+import { NsGlobalStateHost } from "./global/NsGlobalStateHost";
+import { useNsMeMenu } from "./global/NsMeMenu";
 import { nsUsesNewPalette, useNsPages } from "./ns-pages-context";
 import { useNsLayers, type NsLayers } from "./overlays/ns-overlay";
 
@@ -42,13 +46,33 @@ const NAV: readonly [NavKey, NsText, string][] = [
  * layers：页面自己的浮层（人物ページ 的 編集 / 共有 / 解除 / 削除）；上层 NsNetworkActions 提供的浮层（連絡 / 招待コード / 交流を記録）自动叠加。
  *   有手机整页（mobilePage）时：手机画框只画那一页（不画壳层与胶囊），底部操作条放在画框里；离开整页时滚回原来的位置。
  */
-export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass, layers, desktopTop, frameClass }: { active: ActiveKey; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string; layers?: NsLayers; desktopTop?: ReactNode; frameClass?: string }) {
+export function NsShell({ active, noActiveNav = false, main, mobile, mainStyle, mobileOverlay, mobileBare = false, mobileTop = true, rootClass, layers, desktopTop, frameClass }: { active: ActiveKey; /** Unknown app routes can leave every navigation destination unselected. */ noActiveNav?: boolean; main: ReactNode; mobile: ReactNode; mainStyle?: React.CSSProperties; mobileOverlay?: ReactNode; mobileBare?: boolean; mobileTop?: boolean; rootClass?: string; layers?: NsLayers; desktopTop?: ReactNode; frameClass?: string }) {
+  useNsGlobalFrames();
   const [palette, setPalette] = useState(false);
+  const [searchPressed, setSearchPressed] = useState(false);
+  const searchOn = palette || searchPressed;
+  const navActive = searchOn || noActiveNav ? null : active;
+  const searchTrigger = {
+    "aria-expanded": palette,
+    "aria-haspopup": "dialog" as const,
+    "aria-pressed": palette,
+    onClick: () => { setSearchPressed(false); setPalette(true); },
+    onPointerDown: () => setSearchPressed(true),
+    onPointerUp: () => setSearchPressed(false),
+    onPointerLeave: () => setSearchPressed(false),
+    onPointerCancel: () => setSearchPressed(false),
+    onBlur: () => setSearchPressed(false),
+    onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setPalette(true); }
+    },
+  };
   // ⌘K：search 键开着才用新面板（G2a）；没开时与生产一致，仍是旧 CommandPalette。
   const newPalette = nsUsesNewPalette(useNsPages());
   const global = useNsCommandPalette(newPalette && palette, () => setPalette(false), newPalette);
+  const meMenu = useNsMeMenu(newPalette);
+  const matchFixture = useNsMatchFieldsFixture(newPalette);
   const shared = useNsLayers();
-  const page = global.mobilePage ?? layers?.mobilePage ?? shared?.mobilePage ?? null;
+  const page = global.mobilePage ?? meMenu.mobilePage ?? layers?.mobilePage ?? shared?.mobilePage ?? null;
   const scrollBack = useRef<number | null>(null);
   const hasPage = Boolean(page);
   useEffect(() => {
@@ -66,41 +90,45 @@ export function NsShell({ active, main, mobile, mainStyle, mobileOverlay, mobile
   const side = (
     <aside className="side3">
       <div className="lg g" dangerouslySetInnerHTML={{ __html: NS_LOGO_GLYPH }} />
-      <a className="ns-sch" title={`${t({ ja: "検索", zh: "搜索", en: "Search" })}（⌘K）`} role="button" tabIndex={0} onClick={() => setPalette(true)}><I n="search" />{t({ ja: "検索", zh: "搜索", en: "Search" })}</a>
+      <a className={`ns-sch${searchOn ? " on" : ""}`} title={`${t({ ja: "検索", zh: "搜索", en: "Search" })}（⌘K）`} role="button" tabIndex={0} {...searchTrigger}><I n="search" />{t({ ja: "検索", zh: "搜索", en: "Search" })}</a>
       {NAV.map(([icon, label, href]) => (
-        <Link key={icon} href={href} className={active === icon ? "on" : ""} aria-current={active === icon ? "page" : undefined}><I n={icon} />{t(label)}</Link>
+        <Link key={icon} href={href} className={navActive === icon ? "on" : ""} aria-current={navActive === icon ? "page" : undefined}><I n={icon} />{t(label)}</Link>
       ))}
       <span className="sp" />
-      <Link href="/app/events/center" className={active === "host" ? "on" : ""} aria-current={active === "host" ? "page" : undefined}><I n="brief" />{t({ ja: "主催", zh: "主办", en: "Host" })}</Link>
-      <Link href="/app/settings" className={active === "settings" ? "on" : ""} aria-current={active === "settings" ? "page" : undefined}><I n="settings" />{t({ ja: "設定", zh: "设置", en: "Settings" })}</Link>
+      <Link href="/app/events/center" className={navActive === "host" ? "on" : ""} aria-current={navActive === "host" ? "page" : undefined}><I n="brief" />{t({ ja: "主催", zh: "主办", en: "Host" })}</Link>
+      <a role="button" tabIndex={0} data-ns-me-trigger aria-label={`${meMenu.me.name} · ${meMenu.title}`} title={meMenu.me.name} aria-haspopup="menu" aria-expanded={meMenu.open}
+        onClick={event => meMenu.show(event.currentTarget)} onKeyDown={event => { if (["Enter", " ", "ArrowDown", "ArrowUp"].includes(event.key)) { event.preventDefault(); meMenu.show(event.currentTarget, event.key === "ArrowUp"); } }}>
+        <Av cls="avM xs self" t={initials(meMenu.me.name) || "·"} seed={meMenu.me.seed} /><span>{meMenu.me.name}</span>
+      </a>
+      <Link href="/app/settings" className={navActive === "settings" ? "on" : ""} aria-current={navActive === "settings" ? "page" : undefined}><I n="settings" />{t({ ja: "設定", zh: "设置", en: "Settings" })}</Link>
     </aside>
   );
   const shellTop = (
     <div className="mw-shell">
       <span className="lg g" dangerouslySetInnerHTML={{ __html: NS_LOGO_GLYPH }} />
       <span className="sp" />
-      <a className="ib3" role="button" tabIndex={0} aria-label={t({ ja: "検索", zh: "搜索", en: "Search" })} onClick={() => setPalette(true)}><I n="search" /></a>
-      <Link className={`ib3${active === "inbox" ? " on" : ""}`} href="/app/inbox" aria-current={active === "inbox" ? "page" : undefined} aria-label={t({ ja: "受信箱", zh: "收件箱", en: "Inbox" })}><I n="inbox" />{dot ? <span className="dot" /> : null}</Link>
-      <Av cls="avM xs self" t={initials(me) || "·"} seed={user?.id ? `user:${user.id}` : null} href="/app/profile" />
+      <a className={`ib3${searchOn ? " on" : ""}`} role="button" tabIndex={0} aria-label={t({ ja: "検索", zh: "搜索", en: "Search" })} {...searchTrigger}><I n="search" /></a>
+      <Link className={`ib3${navActive === "inbox" ? " on" : ""}`} href="/app/inbox" aria-current={navActive === "inbox" ? "page" : undefined} aria-label={t({ ja: "受信箱", zh: "收件箱", en: "Inbox" })}><I n="inbox" />{dot ? <span className="dot" /> : null}</Link>
+      <span role="button" tabIndex={0} data-ns-me-trigger aria-label={meMenu.title} aria-haspopup="dialog" aria-expanded={meMenu.open} onClick={event => meMenu.show(event.currentTarget)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); meMenu.show(event.currentTarget); } }}><Av cls="avM xs self" t={initials(me) || "·"} seed={user?.id ? `user:${user.id}` : null} /></span>
     </div>
   );
   const tab = (
     <nav className="mw-tab">
       {NAV.slice(0, 5).map(([icon, label, href]) => (
-        <Link key={icon} href={href} className={active === icon || (active === "host" && icon === "calendar") ? "on" : ""} aria-current={active === icon || (active === "host" && icon === "calendar") ? "page" : undefined}><I n={icon} />{t(label)}</Link>
+        <Link key={icon} href={href} className={navActive === icon || (navActive === "host" && icon === "calendar") ? "on" : ""} aria-current={navActive === icon || (navActive === "host" && icon === "calendar") ? "page" : undefined}><I n={icon} />{t(label)}</Link>
       ))}
     </nav>
   );
   return (
-    <>
+    <NsGlobalStateHost enableToasts={newPalette} enableStatus={newPalette} accountId={user?.id ?? null}>
       <NsRoot
-        desktop={<>{desktopTop}{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{global.fixtureDesktop ?? main}{layers?.desktop}{shared?.desktop}{global.desktop}</section></>}
-        mobile={page ? <><div className="mw-v">{page.body}</div>{page.bar}{layers?.mobileOverlay}{shared?.mobileOverlay}</>
-          : mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</> : <><div className="mw-v">{mobileTop ? shellTop : null}{mobile}</div>{tab}{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</>}
+        desktop={<>{desktopTop}{side}<section className="main3" style={{ position: "relative", ...mainStyle }}>{matchFixture.desktop ?? global.fixtureDesktop ?? main}{layers?.desktop}{shared?.desktop}{global.desktop}</section>{meMenu.desktopOverlay}{meMenu.desktopEditor}</>}
+        mobile={matchFixture.mobile ?? (meMenu.fixtureMobile ? <>{meMenu.fixtureMobile}{meMenu.overlay}</> : page ? <><div className="mw-v">{page.body}</div>{page.bar}{layers?.mobileOverlay}{shared?.mobileOverlay}</>
+          : mobileBare ? <><div className="mw-v">{mobile}</div>{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}</> : <><div className="mw-v">{mobileTop ? shellTop : null}{mobile}</div>{tab}{mobileOverlay}{layers?.mobileOverlay}{shared?.mobileOverlay}{meMenu.overlay}</>)}
         frameClass={frameClass}
-        rootClass={[page ? [rootClass, "ns-x-network ns-x-mwn2"].filter(Boolean).join(" ") : rootClass, global.rootClass].filter(Boolean).join(" ")}
+        rootClass={[page ? [rootClass, "ns-x-network ns-x-mwn2"].filter(Boolean).join(" ") : rootClass, global.rootClass, matchFixture.desktop ? "ns-x-global ns-x-mwg" : "", meMenu.open || meMenu.mobilePage ? "ns-x-mwg" : ""].filter(Boolean).join(" ")}
       />
       {newPalette ? null : <Orbit2026Scope language={language}><CommandPalette open={palette} onClose={() => setPalette(false)} /></Orbit2026Scope>}
-    </>
+    </NsGlobalStateHost>
   );
 }

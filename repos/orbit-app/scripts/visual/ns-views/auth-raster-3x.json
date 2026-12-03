@@ -1,0 +1,2711 @@
+{
+  "method": "按门禁区域在 1170px 宽原图对位；各带内 RGB 绝对差搜索 ±6 设备像素，取最小误差位移并复核 triptych 的内容及边缘。maxAxisOffset 为 x、y 两轴最大偏移。布局差另外修复后重截。",
+  "bands": [
+    {
+      "key": "landing-light-top",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0576,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "landing-light-top",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.053,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "landing-light-top",
+      "band": 18,
+      "bandY": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        1752,
+        1842
+      ],
+      "appDeviceY": [
+        1761,
+        1851
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.049,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "landing-light-top",
+      "band": 16,
+      "bandY": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1572,
+        1662
+      ],
+      "appDeviceY": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0427,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "landing-light-top",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0395,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "landing-light-top",
+      "band": 24,
+      "bandY": [
+        720,
+        750
+      ],
+      "designDeviceY": [
+        2292,
+        2382
+      ],
+      "appDeviceY": [
+        2301,
+        2391
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0269,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-dark-top",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0618,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "landing-dark-top",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0554,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "landing-dark-top",
+      "band": 18,
+      "bandY": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        1752,
+        1842
+      ],
+      "appDeviceY": [
+        1761,
+        1851
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0474,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "landing-dark-top",
+      "band": 16,
+      "bandY": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1572,
+        1662
+      ],
+      "appDeviceY": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0426,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "landing-dark-top",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0378,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "landing-dark-top",
+      "band": 24,
+      "bandY": [
+        720,
+        750
+      ],
+      "designDeviceY": [
+        2292,
+        2382
+      ],
+      "appDeviceY": [
+        2301,
+        2391
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0335,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-dark-top",
+      "band": 13,
+      "bandY": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        1302,
+        1392
+      ],
+      "appDeviceY": [
+        1311,
+        1401
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0243,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "landing-middle-light-scroll",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        2562,
+        2652
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.0732,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-middle-light-scroll",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        2652,
+        2742
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.0615,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-middle-light-scroll",
+      "band": 22,
+      "bandY": [
+        660,
+        690
+      ],
+      "designDeviceY": [
+        3912,
+        4002
+      ],
+      "appDeviceY": [
+        2121,
+        2211
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0374,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "活动卡内日期与标题文字边缘"
+    },
+    {
+      "key": "landing-middle-light-scroll",
+      "band": 15,
+      "bandY": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        3282,
+        3372
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0299,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "活动说明的文字边缘"
+    },
+    {
+      "key": "landing-middle-light-scroll",
+      "band": 4,
+      "bandY": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        2292,
+        2382
+      ],
+      "appDeviceY": [
+        501,
+        591
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0269,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-middle-light-scroll",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        2472,
+        2562
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.0236,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-middle-dark-scroll",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        2562,
+        2652
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.0736,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-middle-dark-scroll",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        2652,
+        2742
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.0627,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-middle-dark-scroll",
+      "band": 22,
+      "bandY": [
+        660,
+        690
+      ],
+      "designDeviceY": [
+        3912,
+        4002
+      ],
+      "appDeviceY": [
+        2121,
+        2211
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0351,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "活动卡内日期与标题文字边缘"
+    },
+    {
+      "key": "landing-middle-dark-scroll",
+      "band": 15,
+      "bandY": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        3282,
+        3372
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0342,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "活动说明的文字边缘"
+    },
+    {
+      "key": "landing-middle-dark-scroll",
+      "band": 4,
+      "bandY": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        2292,
+        2382
+      ],
+      "appDeviceY": [
+        501,
+        591
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0335,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-middle-dark-scroll",
+      "band": 19,
+      "bandY": [
+        570,
+        600
+      ],
+      "designDeviceY": [
+        3642,
+        3732
+      ],
+      "appDeviceY": [
+        1851,
+        1941
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0252,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "活动卡内日期与标题文字边缘"
+    },
+    {
+      "key": "landing-middle-dark-scroll",
+      "band": 17,
+      "bandY": [
+        510,
+        540
+      ],
+      "designDeviceY": [
+        3462,
+        3552
+      ],
+      "appDeviceY": [
+        1671,
+        1761
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0244,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "活动说明的文字边缘"
+    },
+    {
+      "key": "landing-middle-dark-scroll",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        2472,
+        2562
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0239,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-end-light-scroll",
+      "band": 0,
+      "bandY": [
+        0,
+        30
+      ],
+      "designDeviceY": [
+        2565,
+        2655
+      ],
+      "appDeviceY": [
+        141,
+        231
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.0705,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-end-light-scroll",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        2655,
+        2745
+      ],
+      "appDeviceY": [
+        231,
+        321
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.0611,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-end-light-scroll",
+      "band": 20,
+      "bandY": [
+        600,
+        630
+      ],
+      "designDeviceY": [
+        4365,
+        4455
+      ],
+      "appDeviceY": [
+        1941,
+        2031
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0576,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "landing-end-light-scroll",
+      "band": 15,
+      "bandY": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        3915,
+        4005
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0374,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "活动卡内日期与标题文字边缘"
+    },
+    {
+      "key": "landing-end-light-scroll",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        3285,
+        3375
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0299,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "活动说明的文字边缘"
+    },
+    {
+      "key": "landing-end-dark-scroll",
+      "band": 0,
+      "bandY": [
+        0,
+        30
+      ],
+      "designDeviceY": [
+        2565,
+        2655
+      ],
+      "appDeviceY": [
+        141,
+        231
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.0709,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-end-dark-scroll",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        2655,
+        2745
+      ],
+      "appDeviceY": [
+        231,
+        321
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.0623,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "使用步骤的文字、数字及名片插图轮廓"
+    },
+    {
+      "key": "landing-end-dark-scroll",
+      "band": 20,
+      "bandY": [
+        600,
+        630
+      ],
+      "designDeviceY": [
+        4365,
+        4455
+      ],
+      "appDeviceY": [
+        1941,
+        2031
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0531,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "landing-end-dark-scroll",
+      "band": 15,
+      "bandY": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        3915,
+        4005
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0351,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "活动卡内日期与标题文字边缘"
+    },
+    {
+      "key": "landing-end-dark-scroll",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        3285,
+        3375
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0342,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "活动说明的文字边缘"
+    },
+    {
+      "key": "landing-end-dark-scroll",
+      "band": 12,
+      "bandY": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        3645,
+        3735
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0257,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "活动卡内日期与标题文字边缘"
+    },
+    {
+      "key": "landing-end-dark-scroll",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        3465,
+        3555
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0253,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "活动说明的文字边缘"
+    },
+    {
+      "key": "login-light-sheet",
+      "band": 5,
+      "bandY": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1515,
+        1605
+      ],
+      "appDeviceY": [
+        1515,
+        1605
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0466,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "服务条款与隐私政策行或邮箱提示的字形边缘"
+    },
+    {
+      "key": "login-light-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0306,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "login-light-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0304,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "login-dark-sheet",
+      "band": 5,
+      "bandY": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1515,
+        1605
+      ],
+      "appDeviceY": [
+        1515,
+        1605
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0465,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "服务条款与隐私政策行或邮箱提示的字形边缘"
+    },
+    {
+      "key": "login-dark-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0432,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "login-dark-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0317,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "login-error-light-sheet",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        1479,
+        1569
+      ],
+      "appDeviceY": [
+        1479,
+        1569
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0462,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    },
+    {
+      "key": "login-error-light-sheet",
+      "band": 11,
+      "bandY": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1839,
+        1929
+      ],
+      "appDeviceY": [
+        1839,
+        1929
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0246,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    },
+    {
+      "key": "login-error-light-sheet",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        1389,
+        1479
+      ],
+      "appDeviceY": [
+        1389,
+        1479
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0201,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    },
+    {
+      "key": "login-error-light-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        236
+      ],
+      "designDeviceY": [
+        762,
+        840
+      ],
+      "appDeviceY": [
+        771,
+        849
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0351,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "login-error-dark-sheet",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        1479,
+        1569
+      ],
+      "appDeviceY": [
+        1479,
+        1569
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0465,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    },
+    {
+      "key": "login-error-dark-sheet",
+      "band": 11,
+      "bandY": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1839,
+        1929
+      ],
+      "appDeviceY": [
+        1839,
+        1929
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0242,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    },
+    {
+      "key": "login-error-dark-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        236
+      ],
+      "designDeviceY": [
+        762,
+        840
+      ],
+      "appDeviceY": [
+        771,
+        849
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0498,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "signup-sent-light-sheet",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        2067,
+        2157
+      ],
+      "appDeviceY": [
+        2067,
+        2157
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0221,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "邮件预览的正文、地址或有效期文字边缘"
+    },
+    {
+      "key": "signup-sent-light-sheet",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        1977,
+        2067
+      ],
+      "appDeviceY": [
+        1977,
+        2067
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0217,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "邮件预览的正文、地址或有效期文字边缘"
+    },
+    {
+      "key": "signup-sent-light-behind",
+      "band": 13,
+      "bandY": [
+        390,
+        402
+      ],
+      "designDeviceY": [
+        1302,
+        1338
+      ],
+      "appDeviceY": [
+        1311,
+        1347
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.031,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "signup-sent-light-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0306,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "signup-sent-light-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0304,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "signup-sent-dark-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0432,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "signup-sent-dark-behind",
+      "band": 13,
+      "bandY": [
+        390,
+        402
+      ],
+      "designDeviceY": [
+        1302,
+        1338
+      ],
+      "appDeviceY": [
+        1311,
+        1347
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0355,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "signup-sent-dark-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0317,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "forgot-light-sheet",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        2175,
+        2265
+      ],
+      "appDeviceY": [
+        2175,
+        2265
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0594,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "找回说明、邮箱和 Google 提示行的文字边缘"
+    },
+    {
+      "key": "forgot-light-sheet",
+      "band": 4,
+      "bandY": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        1815,
+        1905
+      ],
+      "appDeviceY": [
+        1815,
+        1905
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0521,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "找回说明、邮箱和 Google 提示行的文字边缘"
+    },
+    {
+      "key": "forgot-light-sheet",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        2085,
+        2175
+      ],
+      "appDeviceY": [
+        2085,
+        2175
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0262,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "找回说明、邮箱和 Google 提示行的文字边缘"
+    },
+    {
+      "key": "forgot-light-behind",
+      "band": 14,
+      "bandY": [
+        420,
+        438
+      ],
+      "designDeviceY": [
+        1392,
+        1446
+      ],
+      "appDeviceY": [
+        1401,
+        1455
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.036,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "forgot-light-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0307,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "forgot-light-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0304,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "forgot-dark-sheet",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        2175,
+        2265
+      ],
+      "appDeviceY": [
+        2175,
+        2265
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0574,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "找回说明、邮箱和 Google 提示行的文字边缘"
+    },
+    {
+      "key": "forgot-dark-sheet",
+      "band": 4,
+      "bandY": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        1815,
+        1905
+      ],
+      "appDeviceY": [
+        1815,
+        1905
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0532,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "找回说明、邮箱和 Google 提示行的文字边缘"
+    },
+    {
+      "key": "forgot-dark-sheet",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        2085,
+        2175
+      ],
+      "appDeviceY": [
+        2085,
+        2175
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0251,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "找回说明、邮箱和 Google 提示行的文字边缘"
+    },
+    {
+      "key": "forgot-dark-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0432,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "forgot-dark-behind",
+      "band": 14,
+      "bandY": [
+        420,
+        438
+      ],
+      "designDeviceY": [
+        1392,
+        1446
+      ],
+      "appDeviceY": [
+        1401,
+        1455
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.034,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "forgot-dark-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0317,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "forgot-sent-light-sheet",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        2067,
+        2157
+      ],
+      "appDeviceY": [
+        2067,
+        2157
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0257,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "邮件预览的正文、地址或有效期文字边缘"
+    },
+    {
+      "key": "forgot-sent-light-sheet",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        1527,
+        1617
+      ],
+      "appDeviceY": [
+        1527,
+        1617
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0223,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "邮件预览的正文、地址或有效期文字边缘"
+    },
+    {
+      "key": "forgot-sent-light-sheet",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        1977,
+        2067
+      ],
+      "appDeviceY": [
+        1977,
+        2067
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0207,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "邮件预览的正文、地址或有效期文字边缘"
+    },
+    {
+      "key": "forgot-sent-light-behind",
+      "band": 13,
+      "bandY": [
+        390,
+        402
+      ],
+      "designDeviceY": [
+        1302,
+        1338
+      ],
+      "appDeviceY": [
+        1311,
+        1347
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.031,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "forgot-sent-light-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0306,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "forgot-sent-light-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0304,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "forgot-sent-dark-sheet",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        1527,
+        1617
+      ],
+      "appDeviceY": [
+        1527,
+        1617
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0229,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "邮件预览的正文、地址或有效期文字边缘"
+    },
+    {
+      "key": "forgot-sent-dark-sheet",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        2067,
+        2157
+      ],
+      "appDeviceY": [
+        2067,
+        2157
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0203,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "邮件预览的正文、地址或有效期文字边缘"
+    },
+    {
+      "key": "forgot-sent-dark-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0432,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "forgot-sent-dark-behind",
+      "band": 13,
+      "bandY": [
+        390,
+        402
+      ],
+      "designDeviceY": [
+        1302,
+        1338
+      ],
+      "appDeviceY": [
+        1311,
+        1347
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0355,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "forgot-sent-dark-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0317,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "reset-light-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0306,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "reset-light-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0304,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "reset-dark-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0432,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "reset-dark-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0317,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "reset-done-light-behind",
+      "band": 18,
+      "bandY": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        1752,
+        1842
+      ],
+      "appDeviceY": [
+        1761,
+        1851
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0309,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "reset-done-light-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0306,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "reset-done-light-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0304,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "reset-done-light-behind",
+      "band": 16,
+      "bandY": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1572,
+        1662
+      ],
+      "appDeviceY": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0281,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "reset-done-light-behind",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0236,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "reset-done-dark-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0432,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "reset-done-dark-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0317,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "reset-done-dark-behind",
+      "band": 18,
+      "bandY": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        1752,
+        1842
+      ],
+      "appDeviceY": [
+        1761,
+        1851
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0296,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "reset-done-dark-behind",
+      "band": 16,
+      "bandY": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1572,
+        1662
+      ],
+      "appDeviceY": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0279,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "reset-done-dark-behind",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0222,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "reset-invalid-light-sheet",
+      "band": 3,
+      "bandY": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        2235,
+        2325
+      ],
+      "appDeviceY": [
+        2235,
+        2325
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0382,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "链接失效说明和操作按钮文字边缘"
+    },
+    {
+      "key": "reset-invalid-light-sheet",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2145,
+        2235
+      ],
+      "appDeviceY": [
+        2145,
+        2235
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0368,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "链接失效说明和操作按钮文字边缘"
+    },
+    {
+      "key": "reset-invalid-light-sheet",
+      "band": 4,
+      "bandY": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        2325,
+        2415
+      ],
+      "appDeviceY": [
+        2325,
+        2415
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0314,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "链接失效说明和操作按钮文字边缘"
+    },
+    {
+      "key": "reset-invalid-light-behind",
+      "band": 18,
+      "bandY": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        1752,
+        1842
+      ],
+      "appDeviceY": [
+        1761,
+        1851
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0309,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "reset-invalid-light-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0306,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "reset-invalid-light-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0304,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "reset-invalid-light-behind",
+      "band": 16,
+      "bandY": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1572,
+        1662
+      ],
+      "appDeviceY": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0281,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "reset-invalid-light-behind",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0236,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "reset-invalid-dark-sheet",
+      "band": 3,
+      "bandY": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        2235,
+        2325
+      ],
+      "appDeviceY": [
+        2235,
+        2325
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0391,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "链接失效说明和操作按钮文字边缘"
+    },
+    {
+      "key": "reset-invalid-dark-sheet",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2145,
+        2235
+      ],
+      "appDeviceY": [
+        2145,
+        2235
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0379,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "链接失效说明和操作按钮文字边缘"
+    },
+    {
+      "key": "reset-invalid-dark-sheet",
+      "band": 4,
+      "bandY": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        2325,
+        2415
+      ],
+      "appDeviceY": [
+        2325,
+        2415
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0264,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "链接失效说明和操作按钮文字边缘"
+    },
+    {
+      "key": "reset-invalid-dark-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0432,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "reset-invalid-dark-behind",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0317,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "行动按钮文字、Google 标记的亚像素边缘"
+    },
+    {
+      "key": "reset-invalid-dark-behind",
+      "band": 18,
+      "bandY": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        1752,
+        1842
+      ],
+      "appDeviceY": [
+        1761,
+        1851
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0296,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "reset-invalid-dark-behind",
+      "band": 16,
+      "bandY": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1572,
+        1662
+      ],
+      "appDeviceY": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0279,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "reset-invalid-dark-behind",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0222,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-5",
+      "cause": "任务插图中的文字、标签或数字边缘"
+    },
+    {
+      "key": "signup-light-sheet",
+      "band": 5,
+      "bandY": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1293,
+        1383
+      ],
+      "appDeviceY": [
+        1293,
+        1383
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0466,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-6",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    },
+    {
+      "key": "signup-light-sheet",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        1653,
+        1743
+      ],
+      "appDeviceY": [
+        1653,
+        1743
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0245,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-6",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    },
+    {
+      "key": "signup-light-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        234
+      ],
+      "designDeviceY": [
+        762,
+        834
+      ],
+      "appDeviceY": [
+        771,
+        843
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.038,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-6",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "signup-dark-sheet",
+      "band": 5,
+      "bandY": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1293,
+        1383
+      ],
+      "appDeviceY": [
+        1293,
+        1383
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0465,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-6",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    },
+    {
+      "key": "signup-dark-sheet",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        1653,
+        1743
+      ],
+      "appDeviceY": [
+        1653,
+        1743
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0242,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-6",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    },
+    {
+      "key": "signup-dark-behind",
+      "band": 7,
+      "bandY": [
+        210,
+        234
+      ],
+      "designDeviceY": [
+        762,
+        834
+      ],
+      "appDeviceY": [
+        771,
+        843
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.054,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-6",
+      "cause": "Hero 说明行的字形边缘"
+    },
+    {
+      "key": "signup-taken-light-sheet",
+      "band": 5,
+      "bandY": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1107,
+        1197
+      ],
+      "appDeviceY": [
+        1107,
+        1197
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0466,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-6",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    },
+    {
+      "key": "signup-taken-light-sheet",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        1467,
+        1557
+      ],
+      "appDeviceY": [
+        1467,
+        1557
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0245,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-6",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    },
+    {
+      "key": "signup-taken-dark-sheet",
+      "band": 5,
+      "bandY": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1107,
+        1197
+      ],
+      "appDeviceY": [
+        1107,
+        1197
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0465,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-6",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    },
+    {
+      "key": "signup-taken-dark-sheet",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        1467,
+        1557
+      ],
+      "appDeviceY": [
+        1467,
+        1557
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0242,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-6",
+      "cause": "认证面板中的文字或图标亚像素边缘"
+    }
+  ]
+}

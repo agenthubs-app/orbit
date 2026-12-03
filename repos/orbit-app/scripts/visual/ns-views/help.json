@@ -1,0 +1,47 @@
+{
+  "views": [
+    {
+      "id": "faq",
+      "design": "auth-host-mobile.html",
+      "board": "b34",
+      "path": "/showcase/ns/help?board=34",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "empty",
+      "design": "auth-host-mobile.html",
+      "board": "b35",
+      "path": "/showcase/ns/help?board=35",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    }
+  ],
+  "attribution": "help-attribution.json"
+}

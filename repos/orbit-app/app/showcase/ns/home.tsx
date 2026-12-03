@@ -42,7 +42,7 @@ function NudgeBoard() {
       {nsHomeNudgeBoard.map((b) => (
         <View key={b.nudge.key} style={s.group}>
           <NsSection title={b.title} note={b.note} />
-          <NsNudgeCard data={b.nudge} sourceLabel={t("home.ns.source")} otherLabel={t("home.ns.otherTopic")} onOther={noop} onPrimary={noop} />
+          <NsNudgeCard alignSourceToEnd data={b.nudge} sourceLabel={t("home.ns.source")} otherLabel={t("home.ns.otherTopic")} onOther={noop} onPrimary={noop} />
         </View>
       ))}
     </ScrollView>

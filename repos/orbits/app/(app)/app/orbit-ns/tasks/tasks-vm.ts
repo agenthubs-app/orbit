@@ -1,5 +1,5 @@
 // Task 一级页（新风格 · To-do）的视图数据。设计稿：
-//   电脑 task-new-style-proposal.html 的 build(fresh)（页头 / 页签 / 名单卡 trow2 / 今日の一手 nm2 / あなたの判断待ち dec）
+//   电脑 task-new-style-proposal.html 的 build(fresh)（页头 / 页签 / 名单卡 trow2 / 次の一手 nm2 / あなたの判断待ち dec）
 //   手机 task-mobile.html 的 page(fresh, o) / FILTER / ADD / TOAST
 // 每个字段对应设计稿上的一处文字 / 数字；数据来源见 sprints/NS-new-style/WEB-1TO1-PLAN.md §10 P4。
 // 界面文字 = NsText { ja, zh, en }（带参数 = { t, p }）；数据（任务名、人名、接口给的理由…）= string，原样显示。
@@ -30,7 +30,7 @@ export interface NsTaskRow {
   category?: string;
 }
 
-/** 今日の一手 的一条。 */
+/** 次の一手 的一条。 */
 export interface NsNextMove {
   key: string;
   /** AI 的一手 = 接口给的字（string）；退回项 = 界面文字。 */
@@ -63,6 +63,8 @@ export interface NsDecision {
   src: NsMsg;
   title: string;
   sub: string | null;
+  /** 手机示例数据的来源与理由模板；真实提案保留 src / sub 原文。 */
+  mobileSub?: NsMsg;
   /** 主操作（浅主色）/ 次操作；href = 打开别处（会话 / 连络先下書き）。null = 这里不能处理（1日1問）。 */
   yes: { label: NsMsg; action: NsDecisionAction | null; href: string | null } | null;
   no: { label: NsMsg; action: NsDecisionAction } | null;
@@ -87,7 +89,7 @@ export interface NsTasksVM {
   decisions: { count: number; items: NsDecision[]; more: boolean };
   /** 演示数据专用（门禁）：设计稿上有、真实接口做不到的控件（期限順 以外的並び順、要点 / 関連 筛选、絞り込み 按钮、関連 字段）。真实数据时 false。 */
   designOnly: boolean;
-  /** NSW4-E part 3：名单读取失败（横幅 + 骨架）/ 今日の一手 读取失败 / 页头件数读不到（「–」）/ 一条都没有（淡色サンプル）。 */
+  /** NSW4-E part 3：名单读取失败（横幅 + 骨架）/ 次の一手 读取失败 / 页头件数读不到（「–」）/ 一条都没有（淡色サンプル）。 */
   listFailed?: boolean;
   nextFailed?: boolean;
   headUnknown?: boolean;

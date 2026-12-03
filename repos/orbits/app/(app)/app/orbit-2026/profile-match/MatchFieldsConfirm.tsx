@@ -31,6 +31,8 @@ import {
   type MatchLang,
 } from "./match-fields-model";
 import s from "./MatchFields.module.css";
+import { NsMatchFieldsConfirmPortal } from "../../orbit-ns/global/NsMatchFieldsConfirm";
+import { nsPageFor } from "../../orbit-ns/ns-routes";
 
 const SINGLE: readonly MatchFieldKey[] = ["identity", "sellsTo"];
 
@@ -107,7 +109,7 @@ export const showsMatchConfirm = (pathname: string) => pathname.startsWith("/app
 const DONE_KEY = (userId: string) => `orbit.match-fields.confirmed:${userId}`;
 
 /** 挂在 /app 的 layout 上：每次整页载入读一次资料（本机确认过就不再读）。 */
-export function MatchFieldsConfirmHost() {
+export function MatchFieldsConfirmHost({ nsPages = [] }: { nsPages?: readonly string[] }) {
   const { language } = useOrbitLanguage();
   const pathname = usePathname() ?? "";
   const { data: session, status } = useSession();
@@ -132,6 +134,12 @@ export function MatchFieldsConfirmHost() {
   }, [status, userId, allowed, payload]);
   if (!payload?.profile || !allowed) return null;
   const t: MatchT = (copy) => copy[language];
+  // Only a route whose new-style key is enabled gets the new presenter. The old dialog stays intact.
+  if (nsPageFor(pathname, nsPages, typeof window === "undefined" ? null : new URLSearchParams(window.location.search))) {
+    return <NsMatchFieldsConfirmPortal fields={payload.profile.matchFields} lang={language} t={t} updatedAt={payload.profile.updatedAt ?? null}
+      person={{ name: payload.profile.displayName, sub: [payload.profile.organization, payload.profile.role].filter(Boolean).join(" · "), seed: userId ? `user:${userId}` : null, avatar: payload.profile.avatar }}
+      onDone={() => { try { if (userId) window.localStorage.setItem(DONE_KEY(userId), "1"); } catch { /* 同上 */ } setPayload(null); }} />;
+  }
   return (
     <Orbit2026Scope language={language}>
       <MatchFieldsConfirmDialog fields={payload.profile.matchFields} lang={language} t={t} updatedAt={payload.profile.updatedAt ?? null}

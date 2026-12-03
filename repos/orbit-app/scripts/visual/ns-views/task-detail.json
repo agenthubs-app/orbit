@@ -1,0 +1,80 @@
+{
+  "_note": "task-detail-mobile.html boards 14/15, App status bar +3. Fixed bottom action bar includes the native safe area. Initial y=160 exposes history/delete below the fixed navigation. Design frames are at document y=15014.5/16094.5; designSnap aligns only their outer capture origin to whole points.",
+  "attribution": "task-detail-attribution.json",
+  "views": [
+    {
+      "id": "task-detail",
+      "design": "task-detail-mobile.html",
+      "board": "b14",
+      "path": "/showcase/ns/task-detail?board=14",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            929,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "task-detail-end",
+      "design": "task-detail-mobile.html",
+      "board": "b14",
+      "path": "/showcase/ns/task-detail?board=14&y=160",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            264,
+            600
+          ],
+          "app": [
+            107,
+            600
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "task-delete",
+      "design": "task-detail-mobile.html",
+      "board": "b15",
+      "path": "/showcase/ns/task-detail?board=15",
+      "wait": 20000,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            608,
+            236
+          ],
+          "app": [
+            608,
+            236
+          ]
+        }
+      ],
+      "designSnap": true
+    }
+  ]
+}

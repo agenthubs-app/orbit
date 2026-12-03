@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  buildContactLogPatch, contactLogBody, contactLogCanSave, contactLogEventsOn, contactLogGroups, sameLine, sortTimeline, timelineWithSystemEntries, timelineDay, timelineOriginOf, tokyoToday,
+  buildContactLogPatch, contactLogBody, contactLogCanSave, contactLogEventsOn, contactLogGroups, CONTACT_LOG_CHANNELS, timelineChannelOf, sameLine, sortTimeline, timelineWithSystemEntries, timelineDay, timelineOriginOf, tokyoToday,
 } from "../../app/(app)/app/orbit-2026/network/contact-log-model";
 import { createMemoEventOptionsGetHandler } from "../../app/api/contacts/memo-event-options/handler";
 
@@ -92,12 +92,21 @@ test("GET /api/contacts/memo-event-options：要登录；按本人读；读失�
   assert.equal(down.status, 503);
 });
 
-test("时间线系统条目：上次互动与备注同一件事不重复；系统背景说明一直保留并按日期排序", () => {
+test("时间线只显示用户真实交流，系统背景和名片依据保留在数据中", () => {
   const memo = { id: "m", body: "聊到：A\n补充", title: "", createdAt: "2026-11-16T01:00:00.000Z", origin: "user" as const, occurredAt: "2026-11-16" };
   const card = { id: "c", body: "名片原文", title: "", createdAt: "2026-10-03T00:00:00.000Z", origin: "card" as const };
   const rows = timelineWithSystemEntries([card, memo], { occurredAt: "2026-11-16T01:00:00.000Z", summary: "聊到：A" }, { occurredAt: "2026-10-03T00:00:00.000Z", summary: "背景说明。" });
-  assert.deepEqual(rows.map((row) => [row.id, row.origin]), [["m", "user"], ["c", "card"], ["system:generated", "system"]]);
+  assert.deepEqual(rows.map((row) => [row.id, row.origin]), [["m", "user"]]);
   assert.equal(sameLine("聊到：A\n补充", "聊到：A"), true);
   const untouched = timelineWithSystemEntries([], { occurredAt: "2026-10-03T00:00:00.000Z", summary: "背景说明。" }, { occurredAt: "2026-10-03T00:00:00.000Z", summary: "背景说明。" });
-  assert.deepEqual(untouched.map((row) => row.id), ["system:last-interaction"]);
+  assert.deepEqual(untouched.map((row) => row.id), []);
+});
+
+ test("email / message are distinct memo channels; legacy other stays other", () => {
+  for (const channel of ["email", "message"] as const) {
+    assert.ok(CONTACT_LOG_CHANNELS.includes(channel as never));
+    assert.equal(timelineChannelOf(channel), channel);
+    assert.equal(buildContactLogPatch({channel: channel as never, date: "2026-12-01", topics: [], extra: "Follow-up", copy: zh}).note.channel, channel);
+  }
+  assert.equal(timelineChannelOf("other"), "other");
 });

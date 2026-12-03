@@ -19,6 +19,7 @@ const unique = (values: string[]) => [...new Set(values)];
 const usedComputedPathKeys = new Set<string>();
 
 const computedPathFamilies: Readonly<Record<string, readonly string[]>> = {
+  // A3: no new computed transport paths; remapImportBatch reuses the registered import-api PATCH surface.
   'src/screens/ai/AiConversationScreen.tsx:557': ['/api/ai/conversations', '/api/ai/conversations/:id'],
   // Sprint 0140: the hub's source form is QR only; card scan and manual add moved to their own pages.
   // R18a profile path optionally carries only the development design query; all mutations still target profile.
@@ -27,6 +28,9 @@ const computedPathFamilies: Readonly<Record<string, readonly string[]>> = {
   'src/screens/profile/useProfileEditSessionScreen.ts:45': ['/api/profile'],
   'src/screens/tasks/TaskDetailScreen.tsx:90': ['/api/tasks/:id'],
   'src/screens/tasks/TaskDetailScreen.tsx:91': ['/api/reminders'],
+  // A1: NS task detail retains the existing memoized, identity-scoped paths.
+  'src/ns/pages/task-detail/NsTaskDetailScreen.tsx:95': ['/api/tasks/:id'],
+  'src/ns/pages/task-detail/NsTaskDetailScreen.tsx:96': ['/api/reminders'],
   // R20 exact-task lifecycle resolver builds its actor-scoped path before transport.
   'src/screens/todo/TodoScreen.tsx:295': ['/api/relationship-tasks/:id/resolve'],
   // R20 To-do decision builders validate source and action before this single transport call.
@@ -35,8 +39,8 @@ const computedPathFamilies: Readonly<Record<string, readonly string[]>> = {
     '/api/agent/plans/v2/pending/:id/accept', '/api/agent/plans/v2/pending/:id/dismiss',
     '/api/task-suggestions/:id/accept', '/api/task-suggestions/:id/dismiss', '/api/task-suggestions/:id/snooze',
   ],
-  // NS Task（2026-11-30）：判断待ち 的主动作 = 同一组 To-do 决定写法（todo-actions 的 accept 请求）。
-  'src/ns/pages/task/NsTaskScreen.tsx:202': [
+  // C3b: current first-level To-do decision transport; C3 moved the old :202 call to :285.
+  'src/ns/pages/task/NsTaskScreen.tsx:285': [
     '/api/agent/actions/:id/accept', '/api/agent/actions/:id/dismiss', '/api/agent/plans/v2/pending/:id/accept',
     '/api/agent/plans/v2/pending/:id/dismiss', '/api/task-suggestions/:id/accept', '/api/task-suggestions/:id/dismiss',
   ],

@@ -10,6 +10,7 @@ export interface HostStepVM { label: NsMsg; time: NsMsg; state: "done" | "now" |
 export interface HostProgressVM { count: number; say: NsMsg; why: NsMsg; steps: HostStepVM[]; mobileNow: NsMsg; mobileEnd: NsMsg }
 export interface HostActionVM { kind: "matching" | "notice" | "checkin" | "newcomers"; icon: string; title: NsMsg; sub: NsMsg; button: NsMsg; count?: number; total?: number; detail?: NsMsg; initials?: string[] }
 export interface HostConsoleVM {
+  loading?: boolean;
   eventId: string; head: HostHeadVM; progress: HostProgressVM; draft: boolean; day: boolean;
   actions: HostActionVM[];
   trend: { values: readonly number[]; from: string; to: string; week: number; previous: number; peak: NsMsg } | null;

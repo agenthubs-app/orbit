@@ -35,7 +35,7 @@ export interface NsCoverCardData {
 }
 
 /** .card.mw-cover：大封面活动卡（封面 140 + 日期块 .dtc + 状态牌 .st；标题 18/26 · 两行 12/18 灰字 · .mw-line 参加人数 / 主催）。 */
-export function NsCoverCard({ data, onPress, testID }: { data: NsCoverCardData; onPress: () => void; testID?: string }) {
+export function NsCoverCard({ data, onPress, testID, alignHostToEnd = false }: { data: NsCoverCardData; onPress: () => void; testID?: string; alignHostToEnd?: boolean }) {
   const { s } = useStyles();
   return (
     <UiPressable testID={testID} accessibilityRole="button" accessibilityLabel={data.title} onPress={onPress} style={s.cover}>
@@ -55,7 +55,7 @@ export function NsCoverCard({ data, onPress, testID }: { data: NsCoverCardData; 
           <View style={s.line}>
             <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.lineText}>{data.count ?? ""}</NsText>
             <View style={s.grow} />
-            <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.lineText, s.shrink]}>{data.host ?? ""}</NsText>
+            <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.lineText, s.shrink, alignHostToEnd && s.hostEnd]}>{data.host ?? ""}</NsText>
           </View>
         </View>
       </View>
@@ -178,6 +178,8 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   pBold: { color: c.ink, fontWeight: "600" },
   // .mw-line：28 高、居中、间距 8，12 灰字。
   line: { flexDirection: "row", alignItems: "center", gap: 8, height: 28 },
+  // Keep the CSS right edge when TextKit rounds an intrinsic text frame up.
+  hostEnd: { textAlign: "right" },
   lineText: { color: c.ink2, fontSize: 12, lineHeight: 20 },
   tcard: { paddingVertical: 12, paddingHorizontal: 14 },
   // .ch 31 高、标题居中落在 5.5：Chrome 取整到 6（同 NsListCard）。下边距 10。

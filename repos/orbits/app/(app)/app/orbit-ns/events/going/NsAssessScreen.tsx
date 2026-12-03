@@ -13,7 +13,7 @@ import { EV_ROOT, Step } from "../detail/ev-parts";
 import { nsWhen } from "../events-live";
 import { useOrbitLanguage } from "../../../orbit-language-context";
 import { GX } from "./going-copy";
-import { EvHead, InlineText, TextBox, TopM, useSlashFocus } from "./NsGoingScreen";
+import { EvHead, InlineText, NsEventsLoadingHead, TextBox, TopM, useSlashFocus } from "./NsGoingScreen";
 import { useNsAssessLive, type NsAssessActions } from "./assess-live";
 import type { NsAssessFill, NsAssessPanel, NsAssessRow, NsAssessVM } from "./going-vm";
 
@@ -23,6 +23,15 @@ const NOOP: NsAssessActions = {
   tryOther: () => undefined, openManual: () => undefined, closeFill: () => undefined, saveFill: () => undefined,
   paste: { open: false, show: () => undefined, hide: () => undefined, submit: () => undefined }, assessCandidate: () => undefined, toast: null,
 };
+
+// The input form is static UI; unknown history/selection never means an AI job
+// is running. Keep mutations disabled until its real read model is ready.
+const PENDING_ASSESS: NsAssessVM = {
+  head: { going: 0, attended: 0, next: null, tabCount: 0 },
+  band: null, rows: [], selected: null, panel: null, url: "", busy: false,
+  aiRead: false, fill: null,
+};
+
 const MCOLOR: Record<string, string> = { a1: "var(--acc)", a3: "var(--acc-2)", a4: "var(--ink-3)" };
 
 /** 演示数据（门禁）传 fixture；否则读写现有接口（assess-live.ts）。 */
@@ -31,10 +40,13 @@ export function NsAssessScreen({ fixture }: { fixture?: NsAssessVM }) {
   return <NsAssessLive />;
 }
 
+export function NsAssessLoading() {
+  return <NsAssessView vm={PENDING_ASSESS} actions={NOOP} loading />;
+}
+
 function NsAssessLive() {
   const { vm, actions } = useNsAssessLive();
-  if (!vm) return <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={{ "--rcol": "360px" } as CSSProperties} main={null} mobile={null} mobileTop={false} />;
-  return <NsAssessView vm={vm} actions={actions} />;
+  return <NsAssessView vm={vm ?? PENDING_ASSESS} actions={vm ? actions : NOOP} loading={!vm} />;
 }
 
 /** 句子里的数字加粗（设计稿「会いたい人 · VC <b>2</b>名」）：第一个独立的数字。 */
@@ -43,7 +55,8 @@ function boldFirst(text: string) {
   return m ? <>{text.slice(0, m.index)}<b>{m[0]}</b>{text.slice(m.index + m[0].length)}</> : text;
 }
 
-function NsAssessView({ vm, actions: a }: { vm: NsAssessVM; actions: NsAssessActions }) {
+function NsAssessView({ vm, actions: a, loading = false }: { vm: NsAssessVM; actions: NsAssessActions; loading?: boolean }) {
+  const Header = loading ? NsEventsLoadingHead : EvHead;
   const t = useNsText();
   const mobile = useMobile();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -74,13 +87,13 @@ function NsAssessView({ vm, actions: a }: { vm: NsAssessVM; actions: NsAssessAct
       <div className="fig"><div className="ev3-mix">{vm.band.groups.map((g) => <i key={g.cls} className={g.cls} style={{ flex: g.n }} />)}</div><div className="ev3-lg">{vm.band.groups.map((g) => <div key={g.cls}><i className={g.cls} />{t(g.label)}<b className="num">{g.n}</b></div>)}</div></div></div>
   ) : null;
   const input = (
-    <div className="card"><div className="ch"><b>{t(GX.whoMeet)}</b><span className="sp" /></div>
-      <div className="ev2-urlrow"><div className={`inp ns-srch${vm.url ? "" : " ph"}`}><I n="link" /><InlineText type="url" value={vm.url} onChange={a.setUrl} placeholder="https://" onEnter={submit} /></div><span className="btn3 p" style={{ position: "relative" }} {...go(submit)}>{t(vm.busy ? GX.reading : GX.check)}</span></div>
+    <div className="card" data-ns-loading-static="assessment-input" aria-busy={loading || undefined}><div className="ch"><b>{t(GX.whoMeet)}</b><span className="sp" /></div>
+      <div className="ev2-urlrow"><div className={`inp ns-srch${vm.url ? "" : " ph"}`}><I n="link" />{loading ? <span>https://</span> : <InlineText type="url" value={vm.url} onChange={a.setUrl} placeholder="https://" onEnter={submit} />}</div><span className="btn3 p" style={{ position: "relative" }} {...go(submit, loading)}>{t(vm.busy ? GX.reading : GX.check)}</span></div>
       <div className="ev2-gap s" />
-      <div className={`drop${drag ? " on" : ""}`} {...dropProps}><I n="image" /><b>{t(GX.drop)}</b><span>{t(GX.or)}</span><span className="btn3" {...go(pick)}>{t(GX.pickImage)}</span></div>
+      <div className={`drop${drag ? " on" : ""}`} {...dropProps}><I n="image" /><b>{t(GX.drop)}</b><span>{t(GX.or)}</span><span className="btn3" {...go(pick, loading)}>{t(GX.pickImage)}</span></div>
       <div className="ev2-gap s" />
       <div className="ev2-tiles">{([["users", GX.tileMeet, GX.tileMeetSub], ["hand", GX.tileKnown, GX.tileKnownSub], ["wallet", GX.tileCost, GX.tileCostSub]] as const).map(([i, b, s]) => <div key={i}><I n={i} /><div><b>{t(b)}</b><span>{t(s)}</span></div></div>)}</div>
-      <input ref={fileRef} className="ns-sr" type="file" accept="image/*" multiple aria-label={t(GX.pickImage)} onChange={(e) => { if (e.target.files?.length) a.files(e.target.files); e.target.value = ""; }} />
+      <input ref={fileRef} className="ns-sr" type="file" disabled={loading} accept="image/*" multiple aria-label={t(GX.pickImage)} onChange={(e) => { if (e.target.files?.length) a.files(e.target.files); e.target.value = ""; }} />
     </div>
   );
   const drow = (r: NsAssessRow) => (
@@ -99,17 +112,17 @@ function NsAssessView({ vm, actions: a }: { vm: NsAssessVM; actions: NsAssessAct
   const panelD = <PanelD panel={vm.panel} t={t} a={a} ways={ways} month={month} busy={vm.busy} />;
   const desktop = (
     <>
-      <EvHead head={vm.head} on="assess" tools={vm.rows.length ? <div className="tb" ref={tools}><TextBox cls="lsrch" icon="search" value={search} onChange={setSearch} placeholder={t(GX.searchAssess)}><kbd>/</kbd></TextBox></div> : null} />
+      <Header head={vm.head} on="assess" tools={vm.rows.length ? <div className="tb" ref={tools}><TextBox cls="lsrch" icon="search" value={search} onChange={setSearch} placeholder={t(GX.searchAssess)}><kbd>/</kbd></TextBox></div> : null} />
       <div className="grid"><div className="col">{band}{input}{list}</div><div className="col">{panelD}</div></div>
     </>
   );
 
   // ——— 手机 ———
   const inputM = (
-    <div className="card mw-list"><div className="ch"><b>{t(GX.goQ)}</b><span className="sp" /></div>
+    <div className="card mw-list" data-ns-loading-static="assessment-input" aria-busy={loading || undefined}><div className="ch"><b>{t(GX.goQ)}</b><span className="sp" /></div>
       <div className="mw-form">
-        <div className="mw-inb"><span className={`inp ns-srch${vm.url ? " " : " ph"}`}><I n="link" /><InlineText type="url" value={vm.url} onChange={a.setUrl} placeholder="https://" onEnter={submit} /></span><span className="btnP" {...go(submit)}>{t(vm.busy ? GX.reading : GX.check)}</span></div>
-        <span className="sel" {...go(pick)}><I n="image" /><span>{t(GX.pickPoster)}</span><I n="right" /></span>
+        <div className="mw-inb"><span className={`inp ns-srch${vm.url ? " " : " ph"}`}><I n="link" />{loading ? <span>https://</span> : <InlineText type="url" value={vm.url} onChange={a.setUrl} placeholder="https://" onEnter={submit} />}</span><span className="btnP" {...go(submit, loading)}>{t(vm.busy ? GX.reading : GX.check)}</span></div>
+        <span className="sel" {...go(pick, loading)}><I n="image" /><span>{t(GX.pickPoster)}</span><I n="right" /></span>
         <div className="mw-tiles">{([["target", GX.tileTheme, GX.tileThemeSub], ["calendar", GX.tilePlan, GX.tilePlanSub], ["wallet", GX.tileBudget, GX.tileBudgetSub]] as const).map(([i, b, s]) => <div key={i}><I n={i} /><b>{t(b)}</b><span>{t(s)}</span></div>)}</div>
       </div>
     </div>

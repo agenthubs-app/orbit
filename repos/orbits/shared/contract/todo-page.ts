@@ -25,6 +25,8 @@ export interface TodoNextMoveItem extends TodoItemBase {
   taskId?: string;
 }
 export interface TodoFollowupItem extends TodoItemBase {
+  /** True only when the task is backed by a recorded encounter commitment; absent is unverified. */
+  isPromise?: boolean;
   kind: "task" | "lifecycle";
   taskId: string;
   status: "open" | "scheduled";

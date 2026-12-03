@@ -1,6 +1,5 @@
-import { AccountScreen } from "../src/screens/profile/AccountScreen";
 import { withOrbitPrivateRoute } from "../src/components/OrbitRouteAccessBoundary";
 import { withOnlineOnlyRoute } from "../src/components/OnlineOnlyBoundary";
+import { NsAccountScreen } from "../src/ns/pages/settings/NsSettingsScreens";
 
-// Sprint 0131: online-only page (docs/offline/page-inventory.md); offline it shows 「需要联网」, not an error page.
-export default withOrbitPrivateRoute(withOnlineOnlyRoute(AccountScreen));
+export default withOrbitPrivateRoute(withOnlineOnlyRoute(NsAccountScreen));

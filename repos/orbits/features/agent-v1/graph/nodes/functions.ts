@@ -1,3 +1,8 @@
+import { contactFilter, contactMembershipScope } from "../../functions/contact-filter";
+import { contactMetKind, meetingNoteValue } from "../../../../shared/compute/contact-source-chip";
+import { completionAddedAt } from "../../../contacts/completion/repository";
+import { linkedinConnectedOnFromNotes } from "../../../../shared/compute/linkedin-connected-on";
+import { INDUSTRY_CATALOG } from "../../../../shared/domain/industries";
 /**
  * functions (code; at most one main-model call for an extraction and one judgment request per part): the second-level
  * functions of 设计稿 §3.5 (agent-design AG08 minimal version, replaced in AG10 by the functions/ module). Code picks the
@@ -15,6 +20,7 @@
  *   - a comparison or groups of events → compare() / group(), from the records' own fields.
  * Every function that runs is traced (fn.rank with the list it delivered, fn.extractInteractions, fn.extractFollowUps).
  */
+import { scrubModelInput } from "../../domains/contact/field-grants";
 import { readSourceOf } from "../../answer/basis";
 import { lastInteractionWords, recordOfView, recordsBlock, replaceInBlocks, type AnswerBlock } from "../../answer/blocks";
 import type { AgentAnswerRecordContract } from "../../../../shared/contract/agent-v1";
@@ -51,6 +57,8 @@ import { groupInteractions, interactionNamedIn, interactionOfOption, interaction
 import { groupEventsByFee } from "../../functions/group";
 import { linkFollowUp, linkInteraction, type ExistingTodo } from "../../functions/link-back";
 import { rankCandidates, type RankCandidate, type RankResult } from "../../functions/rank";
+import { broadContactQuery, contactCountSaidIn } from "../../functions/contact-result-count";
+import { contactTieKeys } from "../../functions/contact-ties";
 import type { AgentRecordAccess, GraphNode, NodeScope } from "../deps";
 import type { AgentGraphState, GraphPart, OptionSetState } from "../state";
 import { clueWords, setIdOf } from "./clarify";
@@ -124,6 +132,15 @@ export function rankDomainOf(part: GraphPart, message: string): RankDomain | nul
   // Hotfix 2026-11-20 part 2 (the App's suggested 「哪些人值得先跟进？」): asking who to follow up with is the people ranking of
   // 「这周该跟进谁」 whatever the first layer tagged — unless a person is named or picked (then it is about that person).
   const asked = message.slice(part.quote[0], part.quote[1]);
+  // A contact set's membership is a code constraint even when the first layer calls it a plain list.
+  // Do not let an extra memo/attendance read turn addedAt into a memo date or replace a missing-boundary question.
+  const membership = contactMembershipScope(asked);
+  const namedContact = part.refs.some((ref) => ref.entity === "contact" && (ref.recordId || (ref.quote && !GENERIC_CONTACT_CLUE.test(message.slice(ref.quote[0], ref.quote[1])))));
+  // The requested deliverable is people, even when the model adds a memo read and omits fn.rank.
+  const findingHelp = WHO_WORDS.test(asked) && /(?:能|可以|帮|幫).*(?:介绍|介紹|找到)|紹介.*(?:でき|誰)|(?:探す|見つける).*手伝|(?:who|whom)\b.*(?:can|could).*\b(?:introduce|help\b.*find)/iu.test(asked);
+  if (part.route === "read" && !namedContact && findingHelp && (part.plan.deliverable === "list" || part.plan.deliverable === "ranked_list") && part.capabilities.includes("contact.read") && !part.capabilities.some(cap => cap === "fn.group" || cap === "fn.compare")) return "contact";
+  const setQualification = (CONTACT_SET_WORDS.test(asked) || /认识的人|認識的人|知り合い|people I know/iu.test(asked)) && /有没有|有沒有|是否有|are there|anyone|いる|います/iu.test(asked);
+  if (part.route === "read" && part.capabilities.includes("contact.read") && !namedContact && (membership.before || membership.recent || membership.eventChannel || setQualification) && (part.plan.deliverable === "list" || part.plan.deliverable === "ranked_list")) return "contact";
   if (part.route === "read" && asksWhoToFollowUp(asked) && !part.refs.some((ref) => ref.entity === "contact" && (ref.recordId || (ref.quote && !GENERIC_CONTACT_CLUE.test(message.slice(ref.quote[0], ref.quote[1])))))) return "contact";
   // Release-2 gate 2 (AE-ANS-003): which of the events this is about are worth going to, and why — part 3's recommendation
   // with reasons over those events (graph/nodes/reasons.ts), whatever the first layer tagged.
@@ -133,7 +150,7 @@ export function rankDomainOf(part: GraphPart, message: string): RankDomain | nul
   if (part.capabilities.includes("fn.group") || part.capabilities.includes("fn.compare")) return null;
   const quote = message.slice(part.quote[0], part.quote[1]);
   // AG10 stability run d (AE-FN-003): "这周该跟进谁" picks people even with no rank words and no rank from the first layer.
-  if (!part.plan.rank && !RANK_WORDS.test(quote) && !PICK_WORDS.test(quote) && !(WHO_WORDS.test(quote) && FOLLOW_UP_WORDS.test(quote))) return null;
+  if (!part.plan.rank && !RANK_WORDS.test(quote) && !PICK_WORDS.test(quote) && !(WHO_WORDS.test(quote) && (FOLLOW_UP_WORDS.test(quote) || part.capabilities.includes("contact.read")))) return null;
   const contact = part.capabilities.includes("contact.read") || part.capabilities.includes("view.recentInteraction");
   // AG10 (AE-FN-001): two or more events chosen with @ are an event ranking even when the first layer named no event read.
   const chosenEvents = part.refs.filter((ref) => ref.entity === "event" && ref.recordId).length;
@@ -329,6 +346,7 @@ export function functionsDue(state: AgentGraphState, scope: NodeScope): boolean 
 /* ── candidates ────────────────────────────────────────────────────── */
 
 const INDUSTRY_WORDS: Record<string, string[]> = {
+  ...Object.fromEntries(INDUSTRY_CATALOG.map((industry) => [industry.labels.zh, [industry.labels.en, industry.labels.ja, ...(industry.id === "manufacturing_supply_chain" ? ["制造业", "製造業", "manufacturing"] : [])]])),
   软件: ["software", "ソフトウェア", "软件", "ソフト"], 贸易: ["trade", "trading", "貿易", "商社"], 摄影: ["photography", "写真", "攝影"], 出版: ["publishing", "出版"],
   设计: ["design", "デザイン"], 物流: ["logistics", "物流"], 金融: ["finance", "金融"], 教育: ["education", "教育"], 零售: ["retail", "小売", "零售"],
   半导体: ["semiconductor", "semiconductors", "半導体"], 陶艺: ["ceramics", "pottery", "陶芸"], 机器人: ["robotics", "ロボット"], 餐饮: ["restaurant", "food", "飲食"], 媒体: ["media", "メディア"],
@@ -340,6 +358,12 @@ const outside = (message: string, span: [number, number] | undefined) => (span ?
 const str = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : null);
 
 interface ContactCandidate extends RankCandidate {
+  rankingFacts: { kind: string; text: string }[];
+  interactionCount: number;
+  rankingLastInteraction: string | null;
+  addedAt: string | null;
+  metKind: string;
+  metEventId: string | null;
   view: RecordView;
   name: string;
   company: string | null;
@@ -430,8 +454,18 @@ async function openTodos(records: AgentRecordAccess, where: { accountId: string;
 async function contactCandidates(records: AgentRecordAccess, actorId: string, withInteractions: boolean): Promise<ContactCandidate[]> {
   const scope = records.scope(actorId);
   const where = { accountId: scope.accountId, workspaceId: scope.workspaceId };
-  const denied = [...evalDeniedReads()];
-  const rows = await readAll(records, where, { collection: "contacts", denied, order: { direction: "asc", paths: [["displayName"]] } });
+  const denied = [...new Set([...evalDeniedReads(), ...records.deniedReads?.() ?? []])];
+  const rows = records.source.contactRankingPage ? await (async () => {
+    const out: Awaited<ReturnType<NonNullable<AgentRecordAccess["source"]["contactRankingPage"]>>> = [];
+    let after: { id: string; key: string } | null = null;
+    while (out.length < MAX_ROWS) {
+      const page = await records.source.contactRankingPage!(where, after, Math.min(PAGE, MAX_ROWS - out.length), denied);
+      out.push(...page);
+      if (page.length < PAGE) break;
+      const last = page[page.length - 1]; after = { id: last.id, key: last.sortKey };
+    }
+    return out;
+  })() : await readAll(records, where, { collection: "contacts", denied, order: { direction: "asc", paths: [["displayName"]] } });
   const last = new Map<string, string>();
   if (withInteractions) {
     const notes = await readAll(records, where, { collection: "notes", denied, order: { direction: "desc", paths: [["note", "interaction", "occurredOn"]] }, present: [["note", "interaction", "occurredOn"]] });
@@ -449,10 +483,17 @@ async function contactCandidates(records: AgentRecordAccess, actorId: string, wi
     const name = str(payload.displayName);
     if (!name || payload.stage === "archived") continue;
     const tags = Array.isArray(payload.customTags) ? payload.customTags.filter((tag): tag is string => typeof tag === "string") : [];
-    const industry = tags.find((tag) => tag.startsWith("行业:"))?.slice(3) ?? null;
+    // Keep an existing specific industry (for example 半导体); use the canonical primary category when no legacy label exists.
+    const industry = tags.find((tag) => tag.startsWith("行业:"))?.slice(3) ?? INDUSTRY_CATALOG.find((entry) => entry.id === payload.primaryIndustryId)?.labels.zh ?? null;
     const plainTags = tags.filter((tag) => !tag.startsWith("行业:"));
     const region = typeof payload.region === "object" && payload.region !== null ? (payload.region as { city?: unknown }) : null;
     const candidate: ContactCandidate = {
+      addedAt: str(payload.addedAt) ?? completionAddedAt({ createdAt: str(payload.createdAt) ?? "", structured: str(payload.linkedinConnectedAt) ?? "", legacyRaw: linkedinConnectedOnFromNotes(str(payload.notes) ?? ""), sourceType: str((payload.source as { type?: unknown } | undefined)?.type) ?? "", sourceLabel: str((payload.source as { label?: unknown } | undefined)?.label) ?? "" }),
+      metKind: str(payload.metKind) ?? contactMetKind({ sourceType: str((payload.source as { type?: unknown } | undefined)?.type) ?? "", metEventId: str(payload.metEventId), meetingNote: meetingNoteValue(str(payload.notes) ?? "") }),
+      metEventId: str(payload.metEventId) ?? str((payload.source as { id?: unknown } | undefined)?.id),
+      rankingFacts: Array.isArray(payload.rankingFacts) ? payload.rankingFacts.filter((fact): fact is { kind: string; text: string } => Boolean(fact && typeof fact.kind === "string" && typeof fact.text === "string")) : [],
+      interactionCount: Math.max(0, Number((payload.rankingHistory as { interactionCount?: number } | undefined)?.interactionCount) || 0),
+      rankingLastInteraction: str((payload.rankingHistory as { lastInteraction?: string } | undefined)?.lastInteraction),
       city: str(region?.city),
       company: str(payload.organization) ?? str(payload.company),
       id: row.id,
@@ -468,13 +509,13 @@ async function contactCandidates(records: AgentRecordAccess, actorId: string, wi
       view: { fields: { company: str(payload.organization) ?? undefined, displayName: name, headline: str(payload.role) ?? undefined }, id: row.id, kind: "contact", ref: `contact:${row.id}`, updatedAt: row.updatedAt, version: str(payload.updatedAt) ?? row.updatedAt },
       words: "",
     };
-    candidate.words = [name, candidate.company, candidate.role, candidate.place, candidate.city, industry, ...(industry ? INDUSTRY_WORDS[industry] ?? [] : []), ...plainTags, candidate.notes].filter(Boolean).join(" ");
+    candidate.words = [name, candidate.company, candidate.role, candidate.place, candidate.city, industry, ...(industry ? INDUSTRY_WORDS[industry] ?? [] : []), ...plainTags, candidate.notes, ...candidate.rankingFacts.map((fact) => fact.text)].filter(Boolean).join(" ");
     // run-02 (AE-SCL-014): what the record says the person does weighs more than a word inside a company's name.
     candidate.fields = [
       { text: name, weight: FIELD_WEIGHT.name },
       ...(candidate.company ? [{ text: candidate.company, weight: FIELD_WEIGHT.company }] : []),
       ...[candidate.place, candidate.city].filter((text): text is string => Boolean(text)).map((text) => ({ text, weight: FIELD_WEIGHT.place })),
-      ...[candidate.role, industry, ...(industry ? INDUSTRY_WORDS[industry] ?? [] : []), ...plainTags, candidate.notes].filter((text): text is string => Boolean(text)).map((text) => ({ text, weight: FIELD_WEIGHT.describes })),
+      ...[candidate.role, industry, ...(industry ? INDUSTRY_WORDS[industry] ?? [] : []), ...plainTags, candidate.notes, ...candidate.rankingFacts.map((fact) => fact.text)].filter((text): text is string => Boolean(text)).map((text) => ({ text, weight: FIELD_WEIGHT.describes })),
     ];
     out.push(candidate);
   }
@@ -1101,10 +1142,12 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
   // Integration (AG21b's run, AE-ANS-029): a singular "who" ("Who should I contact now…", 「现在该联系谁」, 「誰に連絡すべき」) is
   // no count of 1 — a count of 1 the first layer read from it is not taken; only a number in the words or 「一个人／一人だけ／
   // just one」 caps the list.
-  const saidCount = countSaidIn(withoutWindowWords(original));
+  const countWords = withoutWindowWords(original);
+  const ordinaryCount = countSaidIn(countWords);
+  const saidCount = domain === "contact" ? contactCountSaidIn(countWords, ordinaryCount) : ordinaryCount;
   const whoIsNoCount = domain === "contact" && WHO_WORDS.test(original) && (plan.count ?? rank.count) === 1 && saidCount === null && !JUST_ONE_WORDS.test(original);
   if (whoIsNoCount) emitTrace({ partId: part.localId, type: "functions.who_is_no_count" });
-  const count = (whoIsNoCount ? null : plan.count ?? rank.count) ?? saidCount ?? (orderField && !topic && !time.length ? FIELD_LIST_LIMIT : 3);
+  let count = (whoIsNoCount ? null : plan.count ?? rank.count) ?? saidCount ?? (orderField && !topic && !time.length ? FIELD_LIST_LIMIT : 3);
 
   // 3. Candidates and hard conditions (code), read under the account's scope.
   // A profession named as the set (above) is matched on the contacts' own words; it is not also an industry ("摄影" of 摄影师).
@@ -1120,6 +1163,16 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
   const fromDay = plan.from ? localMidnight(plan.from, timeZone) : null;
   const toDay = plan.to ? localMidnight(new Date(Date.parse(`${plan.to}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10), timeZone) : null;
   if (domain === "contact") {
+    const eventIds = [...part.refs.filter((ref) => ref.entity === "event" && ref.recordId).map((ref) => ref.recordId!), ...run.references.filter((ref) => ref.type === "event" && ref.accessible !== false).map((ref) => ref.id)];
+    const membership = contactFilter(original, { from: plan.from, to: plan.to, events: (eventIds.length || /(?:活动|活動|イベント|\bevent\b)/iu.test(original) ? await records.listEvents?.() ?? [] : []).filter((event) => visibleEvent(event, input.actorId)), eventIds, now, midnight: (day) => localMidnight(day, timeZone) });
+    if (membership.unresolved) {
+      run.answers.set(part.localId, membership.unresolved === "event" ? { zh: "要以哪场活动或哪一天为界，找之前认识的人？", ja: "どのイベント、または何日より前に知り合った人を探しますか？", en: "Before which event or date should I look for contacts?" }[language] : { zh: "「最近认识」是指哪段日期？", ja: "「最近知り合った」はどの期間ですか？", en: "Which date range do you mean by recently met?" }[language]);
+      part.status = "answered";
+      // Mark this code answer as complete: otherwise readDue re-enters resolve and overwrites it from memos.
+      part.reads = [];
+      part.gaps = [];
+      return;
+    }
     const list = await contactCandidates(records, input.actorId, orderField === "lastInteraction" || history);
     // The profession named as the set: the contacts whose own words say it; none does — the words narrow nothing (traced).
     const holding = roles.length ? list.filter((item) => holdsRole([item.role, item.notes, item.industry, ...item.tags], roles)) : [];
@@ -1127,6 +1180,12 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
     if (roles.length) emitTrace({ holding: holding.length, partId: part.localId, roles: roles.map((row) => row[0]), type: "functions.role_set" });
     const places = new Set(Object.entries(PLACE_WORDS).filter(([place, others]) => saidIn(freeWords, place) || others.some((other) => saidIn(freeWords, other))).map(([place]) => place));
     const industries = new Set(Object.entries(INDUSTRY_WORDS).filter(([industry, others]) => saidIn(freeWords, industry) || others.some((other) => saidIn(freeWords, other))).map(([industry]) => industry));
+    const readText = part.plan.readFilter?.text;
+    const broad = broadContactQuery({ basis: basisMemo ? null : basis ?? topic, within: withinWords, text: readText ? message.slice(readText[0], readText[1]) : null, hard: Boolean(basisMemo || roles.length || places.size || industries.size || history || field) });
+    // Only an actual user count overrides the default; models sometimes supply their own default 3.
+    // A resumed clarification retains the count already grounded in the original request.
+    count = saidCount ?? (reply ? plan.count : null) ?? (orderField && !topic && !time.length ? FIELD_LIST_LIMIT : broad ? 5 : 3);
+    emitTrace({ broad, count, explicit: saidCount !== null || (reply && plan.count !== undefined), partId: part.localId, type: "functions.contact_result_count" });
     if (history) {
       // AG10-1 layer 3: the history signals of contacts, from the user's own to-dos (code).
       const todos = await openTodos(records, { accountId: accountScope.accountId, workspaceId: accountScope.workspaceId });
@@ -1159,6 +1218,7 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
     }
     hard = (candidate) => {
       const item = candidate as ContactCandidate;
+      if (!membership.test(item)) return false;
       if (places.size && !(item.place && places.has(item.place)) && !(item.city && [...places].some((place) => PLACE_WORDS[place]?.includes(item.city!.toLowerCase())))) return false;
       if (industries.size && !(item.industry && industries.has(item.industry))) return false;
       if (roleSet && !roleSet.has(item.id)) return false;
@@ -1243,13 +1303,14 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
     hard,
     judge: topic ? async (kept) => askJudgment(deps.judgment, run.judgment, {
       coverage: { afterHardConditions: candidates.filter(hard).length, judged: kept.length, total: candidates.length, truncated: Math.max(0, candidates.filter(hard).length - kept.length) },
-      input: rankJudgmentInput(language, topic!, kept.map(({ candidate, key }) => ({ key, text: domain === "contact" ? contactLine(candidate as ContactCandidate, language, null) : domain === "event" ? eventLine(candidate as EventCandidate, language, null, timeZone) : todoLine(candidate as TodoCandidate, language, timeZone, now) }))),
+      input: rankJudgmentInput(language, topic!, kept.map(({ candidate, key }) => ({ key, text: domain === "contact" ? `${contactLine(candidate as ContactCandidate, language, null)}\n${(candidate as ContactCandidate).rankingFacts.map((fact) => `${fact.kind}: ${fact.text}`).join("\n")}` : domain === "event" ? eventLine(candidate as EventCandidate, language, null, timeZone) : todoLine(candidate as TodoCandidate, language, timeZone, now) }))),
       items: kept.map(({ key }) => ({ key, question: "match.level" as const, subject: key })),
       language,
       purpose: "rank",
       requestId: input.requestId,
     }) : undefined,
     natural: { direction: natural.direction, value: valueOf(natural.field) },
+    ...(domain === "contact" && topic && !topicAsFilter ? { tieBreak: (candidate: Candidate) => { const contact = candidate as ContactCandidate; return contactTieKeys(topic, { ...contact, lastInteraction: contact.rankingLastInteraction }); } } : {}),
     ...(signal ? { signal } : {}),
     ...(timeOf ? { timeOf } : {}),
     time,
@@ -1262,17 +1323,22 @@ async function rankPart(scope: NodeScope, state: AgentGraphState, part: GraphPar
   // When no record relates at all (every level "insufficient", no field shares the topic's words), the lead says so and the
   // list is the natural order.
   let noneFits: { field: RankField; direction: "asc" | "desc" } | null = null;
-  if (topic && !basisMemo && result.semantic && result.matched && (domain === "contact" || domain === "event")) {
+  if (topic && !basisMemo && result.semantic && (domain === "contact" || (domain === "event" && result.matched))) {
     let found = 0;
     for (const item of result.ordered) {
       const candidate = item.candidate;
-      const why = domain === "contact" ? fieldReasonOf({ kind: "contact", ...(candidate as ContactCandidate) }, topic, language) : fieldReasonOf({ kind: "event", title: (candidate as EventCandidate).title, topics: (candidate as EventCandidate).topics }, topic, language);
+      const recorded = domain === "contact" && item.ruleScore > 0
+        ? (candidate.fields ?? []).map((field) => scrubModelInput(field.text, input.requestId).text).find((text) => sharesTopicWords(topic, text))
+        : null;
+      const why = domain === "contact"
+        ? fieldReasonOf({ kind: "contact", ...(candidate as ContactCandidate) }, topic, language) ?? (recorded ? ({ zh: `记录字段：${recorded}`, ja: `記録の項目：${recorded}`, en: `Recorded field: ${recorded}` })[language] : null)
+        : fieldReasonOf({ kind: "event", title: (candidate as EventCandidate).title, topics: (candidate as EventCandidate).topics }, topic, language);
       if (!why) continue;
       found += 1;
       const before = reasons.get(candidate.id);
       reasons.set(candidate.id, before ? `${why}${language === "en" ? "; " : "；"}${before}` : why);
     }
-    if (!found && result.ordered.every((item) => item.level === "insufficient" || item.level === null) && !topicAsFilter) {
+    if (result.matched && !found && !result.ordered.some((item) => item.ruleScore > 0) && result.ordered.every((item) => item.level === "insufficient" || item.level === null) && !topicAsFilter) {
       noneFits = naturalField(domain);
       const naturalValue = valueOf(noneFits.field);
       const dir = noneFits.direction;

@@ -43,6 +43,9 @@ export interface EventDiscoverRow {
   /** Names of my contacts who are going (「高橋さん・加藤さんも参加予定」). */
   knownAttendees?: readonly string[];
   registrationCount?: number | null;
+  /** Active canonical registrants with the same public primary industry as the viewer,
+   * excluding the viewer. null/absent = no viewer industry or count unavailable; 0 is known. */
+  sameIndustryCount?: number | null;
   /** 2026-11-15 去分数：跟你有关的事实（新版各端只看这个；score / verdict / reason 留给旧版 App）。有计划才有。 */
   relevance?: EventRelevance | null;
   href: string;

@@ -35,6 +35,7 @@ export interface NsNetworkVM {
   /** 今月追加：头像叠最多 3 个 + 名字（多于 2 人时「ほか N 人」） */
   addedPeople: { id: string; initial: string; tone: NsAvatarTone; name: string; avatar?: ProfileAvatarContract }[];
   addedOthers: number;
+  goalBasis?: "plan" | "profile" | "none";
   tabs: { all: number; goal: number; follow: number };
   people: NsNetworkPerson[];
   /** 手机名单（同一批人；设计稿手机板的示例文字与电脑板略有不同，只在演示数据里分开） */
@@ -43,7 +44,7 @@ export interface NsNetworkVM {
   many: boolean;
   /** 电脑翻页（many 时）：当前页（1 起）、总页数、本页起止、匹配总数；手机滑到底：还有没有下一批 */
   paging: { page: number; pages: number; from: number; to: number; matched: number; mobileHasMore: boolean };
-  opportunities: { id?: string; initial: string; tone: NsAvatarTone; avatar?: ProfileAvatarContract; name: string; tag: NsText; tagKind: NsTagKind; reason: string }[];
+  opportunities: { id?: string; initial: string; tone: NsAvatarTone; avatar?: ProfileAvatarContract; name: string; tag: NsText | null; tagKind: NsTagKind; reason: string }[];
   /** 招待コード；还没有码 → null */
   inviteCode: string | null;
   analysis: {

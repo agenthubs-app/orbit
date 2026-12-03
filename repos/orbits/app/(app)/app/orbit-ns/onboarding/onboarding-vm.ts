@@ -28,7 +28,7 @@ export interface ObStep1 {
   /** 誰に売るか（一般人）。 */
   sellsTo: { show: boolean; id: string; options: ObOpt[]; err: NsMsg | null; tag: ObTag | null };
   /** 会社の事業（≤2，第一个 = メイン）。 */
-  business: { show: boolean; id: string; items: ObChip[]; err: NsMsg | null; tag: ObTag | null; derived: string; full: boolean };
+  business: { show: boolean; id: string; items: ObChip[]; err: NsMsg | null; tag: ObTag | null; derived: string | NsText; full: boolean };
   /** 顧客の業界（一般人，选填）/ 投資する業界（投资人，必填）；≤3。cands = 按主营给的候选（点了才加入）。 */
   industries: { show: boolean; kind: "customers" | "invest"; id: string; items: ObChip[]; cands: ObChip[]; err: NsMsg | null; tag: ObTag | null; full: boolean };
   /** 投資ステージ（投资人）。 */
@@ -67,7 +67,7 @@ export interface ObStep3 {
 }
 
 /** 「相手から見えるあなた」与「使われる場所」用的同一个人。 */
-export interface ObPerson { initial: string; seed: string | null; name: string; sub: string; tags: string[]; offer: string[]; bio: string; opening: string }
+export interface ObPerson { initial: string; seed: string | null; name: string; sub: string; tags: string[]; offer: string[]; bio: string; opening: string; /** 设计示例的预览模板；真实邮件仍使用 mailOpen。 */ mailPreview?: NsMsg }
 
 export interface ObFoot {
   back: boolean;

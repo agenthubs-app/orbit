@@ -19,6 +19,17 @@ import { createMemoryEventOperationsRepository } from "../../features/events/eve
 const EVENT_ID = "event:event-operations-test";
 const ORGANIZER_ID = "actor:organizer";
 
+test("ALG-A #1: generation excludes the owner and current co-hosts from every target shortlist, preserving snapshot membership", async () => {
+  const { engine, repository } = harness();
+  const values = participants(8).map((p, i) => ({ ...p, actorId: i === 0 ? ORGANIZER_ID : p.actorId }));
+  repository.readRecommendationExcludedActorIds = async () => new Set([values[1]!.actorId]);
+  const generation = await engine.createGeneration({ actorId: ORGANIZER_ID, capturedSnapshot: capturedSnapshot(values) });
+  const candidates = await repository.listCandidates(generation.generationId, values.map((p) => p.participantId));
+  assert.equal(generation.snapshot.participants.length, values.length);
+  assert.ok(candidates.length > 0);
+  assert.ok(candidates.every((c) => c.targetParticipantId !== values[0]!.participantId && c.targetParticipantId !== values[1]!.participantId));
+});
+
 function participants(count = 8): EventOperationsParticipant[] {
   return Array.from({ length: count }, (_, index) => ({
     actorId: `actor:${index + 1}`,

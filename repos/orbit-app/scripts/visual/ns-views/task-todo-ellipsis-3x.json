@@ -1,0 +1,2885 @@
+{
+  "method": "3x originals, connected foreground components in the rightmost 40pt of each DOM ellipsis box; match three small equally aligned dots; compare all four bounds after native +3pt alignment. Light max RGB <175, dark min RGB >130.",
+  "measurements": [
+    {
+      "board": 9,
+      "theme": "light",
+      "cls": "",
+      "text": "3 日前の面談 · 「製造業の販路を探している」",
+      "rect": [
+        86,
+        147,
+        204,
+        16
+      ],
+      "font": "12px / 16px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.514237 0.00364565 -0.0265965)",
+      "overflow": 45,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/baseline/todo-9-light-design.png",
+          "dots": [
+            {
+              "area": 15,
+              "bounds": [
+                828,
+                473,
+                831,
+                476
+              ]
+            },
+            {
+              "area": 16,
+              "bounds": [
+                838,
+                473,
+                842,
+                476
+              ]
+            },
+            {
+              "area": 15,
+              "bounds": [
+                849,
+                473,
+                852,
+                476
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 29,
+              "bounds": [
+                802,
+                452,
+                810,
+                461
+              ]
+            },
+            {
+              "area": 42,
+              "bounds": [
+                814,
+                452,
+                823,
+                461
+              ]
+            },
+            {
+              "area": 15,
+              "bounds": [
+                828,
+                473,
+                831,
+                476
+              ]
+            },
+            {
+              "area": 16,
+              "bounds": [
+                838,
+                473,
+                842,
+                476
+              ]
+            },
+            {
+              "area": 15,
+              "bounds": [
+                849,
+                473,
+                852,
+                476
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/baseline/todo-9-light-app@3x.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                828,
+                461,
+                831,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                840,
+                461,
+                843,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                852,
+                461,
+                855,
+                464
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 30,
+              "bounds": [
+                801,
+                452,
+                809,
+                461
+              ]
+            },
+            {
+              "area": 43,
+              "bounds": [
+                813,
+                452,
+                822,
+                461
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                828,
+                461,
+                831,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                840,
+                461,
+                843,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                852,
+                461,
+                855,
+                464
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -12,
+          0,
+          -12
+        ],
+        [
+          2,
+          -12,
+          1,
+          -12
+        ],
+        [
+          3,
+          -12,
+          3,
+          -12
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 12
+    },
+    {
+      "board": 9,
+      "theme": "dark",
+      "cls": "",
+      "text": "3 日前の面談 · 「製造業の販路を探している」",
+      "rect": [
+        86,
+        147,
+        204,
+        16
+      ],
+      "font": "12px / 16px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.749323 0.00287578 -0.0210074)",
+      "overflow": 45,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/baseline/todo-9-dark-design.png",
+          "dots": [
+            {
+              "area": 13,
+              "bounds": [
+                828,
+                473,
+                831,
+                476
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                839,
+                473,
+                842,
+                476
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                849,
+                473,
+                852,
+                476
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 24,
+              "bounds": [
+                802,
+                452,
+                809,
+                461
+              ]
+            },
+            {
+              "area": 30,
+              "bounds": [
+                814,
+                452,
+                822,
+                460
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                828,
+                473,
+                831,
+                476
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                839,
+                473,
+                842,
+                476
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                849,
+                473,
+                852,
+                476
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/baseline/todo-9-dark-app@3x.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                828,
+                461,
+                831,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                840,
+                461,
+                843,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                852,
+                461,
+                855,
+                464
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 24,
+              "bounds": [
+                801,
+                452,
+                808,
+                461
+              ]
+            },
+            {
+              "area": 30,
+              "bounds": [
+                813,
+                452,
+                821,
+                460
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                828,
+                461,
+                831,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                840,
+                461,
+                843,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                852,
+                461,
+                855,
+                464
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -12,
+          0,
+          -12
+        ],
+        [
+          1,
+          -12,
+          1,
+          -12
+        ],
+        [
+          3,
+          -12,
+          3,
+          -12
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 12
+    },
+    {
+      "board": 10,
+      "theme": "light",
+      "cls": "",
+      "text": "3 日前の面談 · 「製造業の販路を探している」",
+      "rect": [
+        86,
+        147,
+        204,
+        16
+      ],
+      "font": "12px / 16px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.514237 0.00364565 -0.0265965)",
+      "overflow": 45,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/baseline/todo-10-light-design.png",
+          "dots": [
+            {
+              "area": 15,
+              "bounds": [
+                828,
+                473,
+                831,
+                476
+              ]
+            },
+            {
+              "area": 16,
+              "bounds": [
+                838,
+                473,
+                842,
+                476
+              ]
+            },
+            {
+              "area": 15,
+              "bounds": [
+                849,
+                473,
+                852,
+                476
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 29,
+              "bounds": [
+                802,
+                452,
+                810,
+                461
+              ]
+            },
+            {
+              "area": 42,
+              "bounds": [
+                814,
+                452,
+                823,
+                461
+              ]
+            },
+            {
+              "area": 15,
+              "bounds": [
+                828,
+                473,
+                831,
+                476
+              ]
+            },
+            {
+              "area": 16,
+              "bounds": [
+                838,
+                473,
+                842,
+                476
+              ]
+            },
+            {
+              "area": 15,
+              "bounds": [
+                849,
+                473,
+                852,
+                476
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/baseline/todo-10-light-app@3x.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                828,
+                461,
+                831,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                840,
+                461,
+                843,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                852,
+                461,
+                855,
+                464
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 30,
+              "bounds": [
+                801,
+                452,
+                809,
+                461
+              ]
+            },
+            {
+              "area": 43,
+              "bounds": [
+                813,
+                452,
+                822,
+                461
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                828,
+                461,
+                831,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                840,
+                461,
+                843,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                852,
+                461,
+                855,
+                464
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -12,
+          0,
+          -12
+        ],
+        [
+          2,
+          -12,
+          1,
+          -12
+        ],
+        [
+          3,
+          -12,
+          3,
+          -12
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 12
+    },
+    {
+      "board": 10,
+      "theme": "dark",
+      "cls": "",
+      "text": "3 日前の面談 · 「製造業の販路を探している」",
+      "rect": [
+        86,
+        147,
+        204,
+        16
+      ],
+      "font": "12px / 16px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.749323 0.00287578 -0.0210074)",
+      "overflow": 45,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/baseline/todo-10-dark-design.png",
+          "dots": [
+            {
+              "area": 13,
+              "bounds": [
+                828,
+                473,
+                831,
+                476
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                839,
+                473,
+                842,
+                476
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                849,
+                473,
+                852,
+                476
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 24,
+              "bounds": [
+                802,
+                452,
+                809,
+                461
+              ]
+            },
+            {
+              "area": 30,
+              "bounds": [
+                814,
+                452,
+                822,
+                460
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                828,
+                473,
+                831,
+                476
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                839,
+                473,
+                842,
+                476
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                849,
+                473,
+                852,
+                476
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/baseline/todo-10-dark-app@3x.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                828,
+                461,
+                831,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                840,
+                461,
+                843,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                852,
+                461,
+                855,
+                464
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 24,
+              "bounds": [
+                801,
+                452,
+                808,
+                461
+              ]
+            },
+            {
+              "area": 30,
+              "bounds": [
+                813,
+                452,
+                821,
+                460
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                828,
+                461,
+                831,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                840,
+                461,
+                843,
+                464
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                852,
+                461,
+                855,
+                464
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -12,
+          0,
+          -12
+        ],
+        [
+          1,
+          -12,
+          1,
+          -12
+        ],
+        [
+          3,
+          -12,
+          3,
+          -12
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 12
+    },
+    {
+      "board": 11,
+      "theme": "light",
+      "cls": "",
+      "text": "松井さんに伊藤さんを紹介する",
+      "rect": [
+        70,
+        495,
+        193.875,
+        20
+      ],
+      "font": "600 14px / 20px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.24805 0.00249999 -0.0199069)",
+      "overflow": 2,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/actual-view/todo-11-light-design.png",
+          "dots": [
+            {
+              "area": 35,
+              "bounds": [
+                717,
+                1524,
+                723,
+                1529
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                731,
+                1524,
+                736,
+                1529
+              ]
+            },
+            {
+              "area": 37,
+              "bounds": [
+                744,
+                1524,
+                750,
+                1529
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 35,
+              "bounds": [
+                717,
+                1524,
+                723,
+                1529
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                731,
+                1524,
+                736,
+                1529
+              ]
+            },
+            {
+              "area": 37,
+              "bounds": [
+                744,
+                1524,
+                750,
+                1529
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/actual-view/todo-11-light-app@3x.png",
+          "dots": [
+            {
+              "area": 32,
+              "bounds": [
+                718,
+                1511,
+                723,
+                1516
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                732,
+                1511,
+                737,
+                1516
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                746,
+                1511,
+                751,
+                1516
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 32,
+              "bounds": [
+                718,
+                1511,
+                723,
+                1516
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                732,
+                1511,
+                737,
+                1516
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                746,
+                1511,
+                751,
+                1516
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          1,
+          -13,
+          0,
+          -13
+        ],
+        [
+          1,
+          -13,
+          1,
+          -13
+        ],
+        [
+          2,
+          -13,
+          1,
+          -13
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 13
+    },
+    {
+      "board": 11,
+      "theme": "light",
+      "cls": "",
+      "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+      "rect": [
+        70,
+        517,
+        193.875,
+        20
+      ],
+      "font": "12px / 20px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.514237 0.00364565 -0.0265965)",
+      "overflow": 31,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/actual-view/todo-11-light-design.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                743,
+                1589,
+                746,
+                1592
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                753,
+                1589,
+                756,
+                1592
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                764,
+                1589,
+                767,
+                1592
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 20,
+              "bounds": [
+                706,
+                1564,
+                713,
+                1570
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                743,
+                1589,
+                746,
+                1592
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                753,
+                1589,
+                756,
+                1592
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                764,
+                1589,
+                767,
+                1592
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/actual-view/todo-11-light-app@3x.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                743,
+                1577,
+                746,
+                1580
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                755,
+                1577,
+                758,
+                1580
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                767,
+                1577,
+                770,
+                1580
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 22,
+              "bounds": [
+                706,
+                1564,
+                712,
+                1570
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                743,
+                1577,
+                746,
+                1580
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                755,
+                1577,
+                758,
+                1580
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                767,
+                1577,
+                770,
+                1580
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -12,
+          0,
+          -12
+        ],
+        [
+          2,
+          -12,
+          2,
+          -12
+        ],
+        [
+          3,
+          -12,
+          3,
+          -12
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 12
+    },
+    {
+      "board": 11,
+      "theme": "dark",
+      "cls": "",
+      "text": "松井さんに伊藤さんを紹介する",
+      "rect": [
+        70,
+        495,
+        193.875,
+        20
+      ],
+      "font": "600 14px / 20px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.930061 0.00127931 -0.00984174)",
+      "overflow": 2,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/actual-view/todo-11-dark-design.png",
+          "dots": [
+            {
+              "area": 32,
+              "bounds": [
+                718,
+                1524,
+                723,
+                1529
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                731,
+                1524,
+                736,
+                1529
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                744,
+                1524,
+                750,
+                1529
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 32,
+              "bounds": [
+                718,
+                1524,
+                723,
+                1529
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                731,
+                1524,
+                736,
+                1529
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                744,
+                1524,
+                750,
+                1529
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/actual-view/todo-11-dark-app@3x.png",
+          "dots": [
+            {
+              "area": 32,
+              "bounds": [
+                718,
+                1511,
+                723,
+                1516
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                732,
+                1511,
+                737,
+                1516
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                746,
+                1511,
+                751,
+                1516
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 32,
+              "bounds": [
+                718,
+                1511,
+                723,
+                1516
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                732,
+                1511,
+                737,
+                1516
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                746,
+                1511,
+                751,
+                1516
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -13,
+          0,
+          -13
+        ],
+        [
+          1,
+          -13,
+          1,
+          -13
+        ],
+        [
+          2,
+          -13,
+          1,
+          -13
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 13
+    },
+    {
+      "board": 11,
+      "theme": "dark",
+      "cls": "",
+      "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+      "rect": [
+        70,
+        517,
+        193.875,
+        20
+      ],
+      "font": "12px / 20px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.749323 0.00287578 -0.0210074)",
+      "overflow": 31,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/actual-view/todo-11-dark-design.png",
+          "dots": [
+            {
+              "area": 13,
+              "bounds": [
+                743,
+                1589,
+                746,
+                1592
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                753,
+                1589,
+                756,
+                1592
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                764,
+                1589,
+                767,
+                1592
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 17,
+              "bounds": [
+                707,
+                1564,
+                713,
+                1569
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                743,
+                1589,
+                746,
+                1592
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                753,
+                1589,
+                756,
+                1592
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                764,
+                1589,
+                767,
+                1592
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/actual-view/todo-11-dark-app@3x.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                743,
+                1577,
+                746,
+                1580
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                755,
+                1577,
+                758,
+                1580
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                767,
+                1577,
+                770,
+                1580
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 21,
+              "bounds": [
+                706,
+                1564,
+                712,
+                1570
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                743,
+                1577,
+                746,
+                1580
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                755,
+                1577,
+                758,
+                1580
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                767,
+                1577,
+                770,
+                1580
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -12,
+          0,
+          -12
+        ],
+        [
+          2,
+          -12,
+          2,
+          -12
+        ],
+        [
+          3,
+          -12,
+          3,
+          -12
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 12
+    },
+    {
+      "board": 18,
+      "theme": "light",
+      "cls": "",
+      "text": "東亜テック CVC · 交換リクエストを承認済み",
+      "rect": [
+        70,
+        147,
+        227.9375,
+        20
+      ],
+      "font": "12px / 20px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.514237 0.00364565 -0.0265965)",
+      "overflow": 15,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/round5/todo-18-light-design.png",
+          "dots": [
+            {
+              "area": 15,
+              "bounds": [
+                834,
+                479,
+                837,
+                482
+              ]
+            },
+            {
+              "area": 15,
+              "bounds": [
+                844,
+                479,
+                848,
+                482
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                855,
+                479,
+                858,
+                482
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 30,
+              "bounds": [
+                774,
+                455,
+                784,
+                460
+              ]
+            },
+            {
+              "area": 15,
+              "bounds": [
+                834,
+                479,
+                837,
+                482
+              ]
+            },
+            {
+              "area": 15,
+              "bounds": [
+                844,
+                479,
+                848,
+                482
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                855,
+                479,
+                858,
+                482
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/round5/todo-18-light-app@3x.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                834,
+                467,
+                837,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                846,
+                467,
+                849,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                858,
+                467,
+                861,
+                470
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 24,
+              "bounds": [
+                774,
+                458,
+                783,
+                460
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                834,
+                467,
+                837,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                846,
+                467,
+                849,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                858,
+                467,
+                861,
+                470
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -12,
+          0,
+          -12
+        ],
+        [
+          2,
+          -12,
+          1,
+          -12
+        ],
+        [
+          3,
+          -12,
+          3,
+          -12
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 12
+    },
+    {
+      "board": 18,
+      "theme": "dark",
+      "cls": "",
+      "text": "東亜テック CVC · 交換リクエストを承認済み",
+      "rect": [
+        70,
+        147,
+        227.9375,
+        20
+      ],
+      "font": "12px / 20px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.749323 0.00287578 -0.0210074)",
+      "overflow": 15,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/round5/todo-18-dark-design.png",
+          "dots": [
+            {
+              "area": 13,
+              "bounds": [
+                834,
+                479,
+                837,
+                482
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                845,
+                479,
+                848,
+                482
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                855,
+                479,
+                858,
+                482
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 24,
+              "bounds": [
+                774,
+                458,
+                784,
+                460
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                834,
+                479,
+                837,
+                482
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                845,
+                479,
+                848,
+                482
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                855,
+                479,
+                858,
+                482
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/round5/todo-18-dark-app@3x.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                834,
+                467,
+                837,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                846,
+                467,
+                849,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                858,
+                467,
+                861,
+                470
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 22,
+              "bounds": [
+                774,
+                458,
+                783,
+                460
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                834,
+                467,
+                837,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                846,
+                467,
+                849,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                858,
+                467,
+                861,
+                470
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -12,
+          0,
+          -12
+        ],
+        [
+          1,
+          -12,
+          1,
+          -12
+        ],
+        [
+          3,
+          -12,
+          3,
+          -12
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 12
+    },
+    {
+      "board": 19,
+      "theme": "light",
+      "cls": "",
+      "text": "東亜テック CVC · 交換リクエストを承認済み",
+      "rect": [
+        70,
+        147,
+        227.9375,
+        20
+      ],
+      "font": "12px / 20px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.514237 0.00364565 -0.0265965)",
+      "overflow": 15,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/round3/todo-19-light-design.png",
+          "dots": [
+            {
+              "area": 15,
+              "bounds": [
+                834,
+                479,
+                837,
+                482
+              ]
+            },
+            {
+              "area": 15,
+              "bounds": [
+                844,
+                479,
+                848,
+                482
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                855,
+                479,
+                858,
+                482
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 30,
+              "bounds": [
+                774,
+                455,
+                784,
+                460
+              ]
+            },
+            {
+              "area": 15,
+              "bounds": [
+                834,
+                479,
+                837,
+                482
+              ]
+            },
+            {
+              "area": 15,
+              "bounds": [
+                844,
+                479,
+                848,
+                482
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                855,
+                479,
+                858,
+                482
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/round3/todo-19-light-app@3x.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                834,
+                467,
+                837,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                846,
+                467,
+                849,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                858,
+                467,
+                861,
+                470
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 24,
+              "bounds": [
+                774,
+                458,
+                783,
+                460
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                834,
+                467,
+                837,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                846,
+                467,
+                849,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                858,
+                467,
+                861,
+                470
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -12,
+          0,
+          -12
+        ],
+        [
+          2,
+          -12,
+          1,
+          -12
+        ],
+        [
+          3,
+          -12,
+          3,
+          -12
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 12
+    },
+    {
+      "board": 19,
+      "theme": "dark",
+      "cls": "",
+      "text": "東亜テック CVC · 交換リクエストを承認済み",
+      "rect": [
+        70,
+        147,
+        227.9375,
+        20
+      ],
+      "font": "12px / 20px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.749323 0.00287578 -0.0210074)",
+      "overflow": 15,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/round3/todo-19-dark-design.png",
+          "dots": [
+            {
+              "area": 13,
+              "bounds": [
+                834,
+                479,
+                837,
+                482
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                845,
+                479,
+                848,
+                482
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                855,
+                479,
+                858,
+                482
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 24,
+              "bounds": [
+                774,
+                458,
+                784,
+                460
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                834,
+                479,
+                837,
+                482
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                845,
+                479,
+                848,
+                482
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                855,
+                479,
+                858,
+                482
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/round3/todo-19-dark-app@3x.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                834,
+                467,
+                837,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                846,
+                467,
+                849,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                858,
+                467,
+                861,
+                470
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 22,
+              "bounds": [
+                774,
+                458,
+                783,
+                460
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                834,
+                467,
+                837,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                846,
+                467,
+                849,
+                470
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                858,
+                467,
+                861,
+                470
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -12,
+          0,
+          -12
+        ],
+        [
+          1,
+          -12,
+          1,
+          -12
+        ],
+        [
+          3,
+          -12,
+          3,
+          -12
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 12
+    },
+    {
+      "board": 21,
+      "theme": "light",
+      "cls": "",
+      "text": "松井さんに伊藤さんを紹介する",
+      "rect": [
+        70,
+        415,
+        193.875,
+        20
+      ],
+      "font": "600 14px / 20px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.24805 0.00249999 -0.0199069)",
+      "overflow": 2,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/round4/todo-21-light-design.png",
+          "dots": [
+            {
+              "area": 35,
+              "bounds": [
+                717,
+                1284,
+                723,
+                1289
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                731,
+                1284,
+                736,
+                1289
+              ]
+            },
+            {
+              "area": 37,
+              "bounds": [
+                744,
+                1284,
+                750,
+                1289
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 35,
+              "bounds": [
+                717,
+                1284,
+                723,
+                1289
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                731,
+                1284,
+                736,
+                1289
+              ]
+            },
+            {
+              "area": 37,
+              "bounds": [
+                744,
+                1284,
+                750,
+                1289
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/round4/todo-21-light-app@3x.png",
+          "dots": [
+            {
+              "area": 32,
+              "bounds": [
+                718,
+                1271,
+                723,
+                1276
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                732,
+                1271,
+                737,
+                1276
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                746,
+                1271,
+                751,
+                1276
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 32,
+              "bounds": [
+                718,
+                1271,
+                723,
+                1276
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                732,
+                1271,
+                737,
+                1276
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                746,
+                1271,
+                751,
+                1276
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          1,
+          -13,
+          0,
+          -13
+        ],
+        [
+          1,
+          -13,
+          1,
+          -13
+        ],
+        [
+          2,
+          -13,
+          1,
+          -13
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 13
+    },
+    {
+      "board": 21,
+      "theme": "light",
+      "cls": "",
+      "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+      "rect": [
+        70,
+        437,
+        193.875,
+        20
+      ],
+      "font": "12px / 20px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.514237 0.00364565 -0.0265965)",
+      "overflow": 31,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/round4/todo-21-light-design.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                743,
+                1349,
+                746,
+                1352
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                753,
+                1349,
+                756,
+                1352
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                764,
+                1349,
+                767,
+                1352
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 20,
+              "bounds": [
+                706,
+                1324,
+                713,
+                1330
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                743,
+                1349,
+                746,
+                1352
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                753,
+                1349,
+                756,
+                1352
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                764,
+                1349,
+                767,
+                1352
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/round4/todo-21-light-app@3x.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                743,
+                1337,
+                746,
+                1340
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                755,
+                1337,
+                758,
+                1340
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                767,
+                1337,
+                770,
+                1340
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 22,
+              "bounds": [
+                706,
+                1324,
+                712,
+                1330
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                743,
+                1337,
+                746,
+                1340
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                755,
+                1337,
+                758,
+                1340
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                767,
+                1337,
+                770,
+                1340
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -12,
+          0,
+          -12
+        ],
+        [
+          2,
+          -12,
+          2,
+          -12
+        ],
+        [
+          3,
+          -12,
+          3,
+          -12
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 12
+    },
+    {
+      "board": 21,
+      "theme": "dark",
+      "cls": "",
+      "text": "松井さんに伊藤さんを紹介する",
+      "rect": [
+        70,
+        415,
+        193.875,
+        20
+      ],
+      "font": "600 14px / 20px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.930061 0.00127931 -0.00984174)",
+      "overflow": 2,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/round4/todo-21-dark-design.png",
+          "dots": [
+            {
+              "area": 32,
+              "bounds": [
+                718,
+                1284,
+                723,
+                1289
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                731,
+                1284,
+                736,
+                1289
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                744,
+                1284,
+                750,
+                1289
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 32,
+              "bounds": [
+                718,
+                1284,
+                723,
+                1289
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                731,
+                1284,
+                736,
+                1289
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                744,
+                1284,
+                750,
+                1289
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/round4/todo-21-dark-app@3x.png",
+          "dots": [
+            {
+              "area": 32,
+              "bounds": [
+                718,
+                1271,
+                723,
+                1276
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                732,
+                1271,
+                737,
+                1276
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                746,
+                1271,
+                751,
+                1276
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 32,
+              "bounds": [
+                718,
+                1271,
+                723,
+                1276
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                732,
+                1271,
+                737,
+                1276
+              ]
+            },
+            {
+              "area": 32,
+              "bounds": [
+                746,
+                1271,
+                751,
+                1276
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -13,
+          0,
+          -13
+        ],
+        [
+          1,
+          -13,
+          1,
+          -13
+        ],
+        [
+          2,
+          -13,
+          1,
+          -13
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 13
+    },
+    {
+      "board": 21,
+      "theme": "dark",
+      "cls": "",
+      "text": "iOrbit の提案 · 共通の関心：製造業の販路",
+      "rect": [
+        70,
+        437,
+        193.875,
+        20
+      ],
+      "font": "12px / 20px Inter, \"Noto Sans JP\", sans-serif",
+      "color": "oklab(0.749323 0.00287578 -0.0210074)",
+      "overflow": 31,
+      "sides": [
+        {
+          "side": "design",
+          "file": "/tmp/orbit-C3-v2/round4/todo-21-dark-design.png",
+          "dots": [
+            {
+              "area": 13,
+              "bounds": [
+                743,
+                1349,
+                746,
+                1352
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                753,
+                1349,
+                756,
+                1352
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                764,
+                1349,
+                767,
+                1352
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 17,
+              "bounds": [
+                707,
+                1324,
+                713,
+                1329
+              ]
+            },
+            {
+              "area": 13,
+              "bounds": [
+                743,
+                1349,
+                746,
+                1352
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                753,
+                1349,
+                756,
+                1352
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                764,
+                1349,
+                767,
+                1352
+              ]
+            }
+          ]
+        },
+        {
+          "side": "app@3x",
+          "file": "/tmp/orbit-C3-v2/round4/todo-21-dark-app@3x.png",
+          "dots": [
+            {
+              "area": 14,
+              "bounds": [
+                743,
+                1337,
+                746,
+                1340
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                755,
+                1337,
+                758,
+                1340
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                767,
+                1337,
+                770,
+                1340
+              ]
+            }
+          ],
+          "components": [
+            {
+              "area": 21,
+              "bounds": [
+                706,
+                1324,
+                712,
+                1330
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                743,
+                1337,
+                746,
+                1340
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                755,
+                1337,
+                758,
+                1340
+              ]
+            },
+            {
+              "area": 14,
+              "bounds": [
+                767,
+                1337,
+                770,
+                1340
+              ]
+            }
+          ]
+        }
+      ],
+      "differences": [
+        [
+          0,
+          -12,
+          0,
+          -12
+        ],
+        [
+          2,
+          -12,
+          2,
+          -12
+        ],
+        [
+          3,
+          -12,
+          3,
+          -12
+        ]
+      ],
+      "maxEdgeDifferenceDevicePixels": 12
+    }
+  ]
+}

@@ -54,6 +54,53 @@ test("additions pass", () => {
   assert.deepEqual(breaksOf(BASE, `export type { Item, Status, Page } from "./item";\n`), [], "a new re-export");
 });
 
+test("union order is canonical in nullable objects, arrays, generics and function signatures", () => {
+  const source = `
+export interface Item {
+  payload: { text: string; source: 'profile' | 'ai_draft' } | null;
+  rows: readonly ('z' | 'a')[];
+  pair: ['z' | 'a', number];
+  lookup: Record<'z' | 'a', 'right' | 'left'>;
+  run: (input: 'z' | 'a') => 'right' | 'left';
+  literal: 'pipe|[x]' | 'a';
+}
+export interface Page<T extends 'z' | 'a' = 'z' | 'a'> { value: T }
+`;
+  const reordered = source.replaceAll("'profile' | 'ai_draft'", "'ai_draft' | 'profile'")
+    .replaceAll("'z' | 'a'", "'a' | 'z'").replaceAll("'right' | 'left'", "'left' | 'right'")
+    .replaceAll("'pipe|[x]' | 'a'", "'a' | 'pipe|[x]'");
+  const original = shape(source, "");
+  assert.deepEqual(original, shape(reordered, ""));
+  const item = original.types["item.ts::Item"].members;
+  assert.equal(item.payload.type, "null | { text: string; source: 'ai_draft' | 'profile'; }");
+  assert.equal(item.pair.type, "['a' | 'z', number]", "tuple positions stay in place");
+  assert.equal(item.literal.type, "'a' | 'pipe|[x]'", "literal contents are not delimiters");
+});
+
+test("historical snapshots with reordered nested unions have no breaks and are not stale", () => {
+  const dir = mkdtempSync(join(tmpdir(), "contract-union-"));
+  try {
+    const recorded = { version: 2, types: { "item.ts::Item": { kind: "object", members: {
+      selfIntro: { optional: false, kind: "text", type: "{ text: string; source: 'profile' | 'ai_draft'; } | null" },
+    } } } };
+    const source = "export interface Item { selfIntro: { text: string; source: 'ai_draft' | 'profile' } | null }";
+    writeFileSync(join(dir, "item.ts"), source);
+    writeFileSync(join(dir, ".snapshot.json"), JSON.stringify(recorded));
+    assert.deepEqual(compareContractShapes(recorded, extractContractShape({ "item.ts": source })), []);
+    const { breaks, stale } = checkContractDir(dir);
+    assert.deepEqual(breaks, []);
+    assert.equal(stale, false, "ordering alone must not require a snapshot rewrite");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("normalizing union order still rejects a real nested member deletion", () => {
+  const source = "export interface Item { payload: { source: 'profile' | 'ai_draft' } | null }";
+  const changes = compareContractShapes(shape(source, ""), shape(source.replace("'profile' | 'ai_draft'", "'profile'"), ""));
+  assert.deepEqual(changes.map(({ kind, id }: { kind: string; id: string }) => [kind, id]), [["changed-type", "item.ts::Item.payload"]]);
+});
+
 test("BREAKING.md lets a break through only from a complete table row", () => {
   const row = (cells: string[]) => `| ${cells.join(" | ")} |`;
   const full = row(["2026-10-10", "`item.ts::Item.title`", "moved to Header", "one title source", "甲 ✓ 乙 ✓", "App reads header.title"]);

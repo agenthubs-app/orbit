@@ -71,7 +71,27 @@ async function openDesign(v, viewportWidth) {
   // 三语稿（NSW5）：--lang zh|en 时先写 kit ns.js 读的 localStorage orbit-ns-lang，页面载入后按 i18n/<页>.json 翻译画框文字、切 html lang。
   if (v.lang && v.lang !== "ja") await ctx.addInitScript((l) => { try { localStorage.setItem("orbit-ns-lang", l); } catch {} }, String(v.lang));
   const page = await ctx.newPage();
-  await page.goto(designUrl(v.design), { waitUntil: "load" });
+  // load 也会在 CSS / JS 请求失败后触发。只有基础 ns.css 时画框仍有
+  // 背景，但扩展布局会丢失；渲染脚本失败则整组画板消失。不能把它们
+  // 当作产品差异，更不能缓存不完整的设计截图。重载整个文档以重跑依赖。
+  const url = designUrl(v.design);
+  const failed = new Set();
+  const isDesignResource = (request) => ["script", "stylesheet"].includes(request.resourceType()) && new URL(request.url()).origin === new URL(url).origin;
+  page.on("requestfailed", (request) => { if (isDesignResource(request)) failed.add(request.url()); });
+  page.on("response", (response) => { if (response.status() >= 400 && isDesignResource(response.request())) failed.add(response.url()); });
+  for (let attempt = 0; attempt < 3; attempt++) {
+    failed.clear();
+    await page.goto(url, { waitUntil: "load" });
+    const missing = await page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"][href]')]
+      .filter((link) => !link.disabled && (!link.media || matchMedia(link.media).matches) && new URL(link.href).origin === location.origin && !link.sheet)
+      .map((link) => link.href));
+    for (const href of missing) failed.add(href);
+    if (!failed.size) break;
+    const message = `DESIGN_RESOURCE_FAILED: ${[...failed].join(", ")}`;
+    if (attempt === 2) { await ctx.close(); throw new Stop(3, message); }
+    console.warn(`${message}（重载 ${attempt + 1}/2）`);
+    await page.waitForTimeout(300);
+  }
   await page.evaluate(() => document.fonts?.ready);
   // 关掉注释针与 .pinned 的虚线框（body.no-pins 是 kit 自带开关），等计数 / 进度条动画（1.1s）走完。
   await page.evaluate(() => document.body.classList.add("no-pins"));
@@ -366,6 +386,12 @@ async function shootApp(v, designHeight) {
   });
   // 主题靠 colorScheme（实现默认「自動」跟随系统，RD-05）；不写 localStorage，否则头像菜单的「外観」会显示成手动选了浅 / 深。
   await ctx.addInitScript(() => { try { localStorage.removeItem("orbit-theme"); } catch {} });
+  // 12-01：测试账号资料匹配字段没填时，新风格「プロフィールを確認してください」弹窗（G2b NsMatchFieldsConfirm）会盖住每一页。
+  // 它是账号状态，不是页面设计：实现侧默认藏掉（电脑：遮罩 .ovl 是弹窗的父元素；手机：遮罩 .mw-ovl 是前一个兄弟）（弹窗本身的画板在 web-NS-global* 里用 nsfx 单独比，不受影响——那些 view 设 "keep-match-confirm": true）。
+  if (!v["keep-match-confirm"]) await ctx.addInitScript(() => {
+    const hide = () => { for (const el of document.querySelectorAll("[data-match-confirm]")) { const d = el.closest('[role="dialog"]'); if (!d) continue; const host = d.parentElement?.classList.contains("ovl") ? d.parentElement : d; if (host.style.display !== "none") { host.style.display = "none"; const ov = d.previousElementSibling; if (ov && ov.classList.contains("mw-ovl")) ov.style.display = "none"; } } };
+    new MutationObserver(hide).observe(document, { childList: true, subtree: true });
+  });
   // 套件 view 的 "init-script"：页面任何脚本之前执行（例：R28 把付费的 /api/profile/intro-draft 换成固定草稿，截图不调模型）。
   if (v["init-script"]) await ctx.addInitScript({ content: v["init-script"] });
   // --lang（NSW5 三语）：产品语言 = cookie orbit-lang（根 layout 首屏按它定 <html lang> 与界面语言）。
@@ -530,9 +556,9 @@ async function runView(v) {
   const hash = local ? designInputsHash(DESIGN_DIR, String(v.design).split("?")[0]) : null;
   // 整页模式（--design-page）另起一组键（v: 2 + page / clip），不与画板模式的缓存混用。
   const pageMode = v["design-page"] === true || v["design-page"] === "true";
-  // 新风格设计稿（new-style/ 下，.m3 画框）另起 v: 3，旧画板的缓存键不变。
+  // v: 4 作废资源完整性检查之前可能缺少扩展 CSS / JS 的新风格截图。
   const nsDesign = !pageMode && local && /(^|\/)new-style\//.test(resolveDesignPath(DESIGN_DIR, String(v.design).split("?")[0]));
-  const cache = hash ? designCache({ v: pageMode ? 2 : nsDesign ? 3 : 1, hash, design: v.design, board: v.board ?? null, boardIndex: v["board-index"] ?? null, kind: v["board-kind"] ?? null, nth: v["board-nth"] ?? null, width: v.width, theme: v.theme, fullPage: v.fullPage, click: many(v["design-click"]), remove: many(v["design-remove"]), ...(v["design-eval"] ? { eval: many(v["design-eval"]) } : {}), unroll: v["design-unroll"] ?? null, ...(v["design-scroll-anchor"] ? { scrollAnchor: v["design-scroll-anchor"] } : {}), ...(v["design-as-mweb"] ? { asMweb: true } : {}), ...(v.lang && v.lang !== "ja" ? { lang: v.lang, dict: designDictHash(v.design) } : {}), ...(pageMode ? { page: true, clip: v["design-clip"] ?? null, clipBottom: v["design-clip-bottom"] ?? null } : {}) }) : null;
+  const cache = hash ? designCache({ v: pageMode ? 2 : nsDesign ? 4 : 1, hash, design: v.design, board: v.board ?? null, boardIndex: v["board-index"] ?? null, kind: v["board-kind"] ?? null, nth: v["board-nth"] ?? null, width: v.width, theme: v.theme, fullPage: v.fullPage, click: many(v["design-click"]), remove: many(v["design-remove"]), ...(v["design-eval"] ? { eval: many(v["design-eval"]) } : {}), unroll: v["design-unroll"] ?? null, ...(v["design-scroll-anchor"] ? { scrollAnchor: v["design-scroll-anchor"] } : {}), ...(v["design-as-mweb"] ? { asMweb: true } : {}), ...(v.lang && v.lang !== "ja" ? { lang: v.lang, dict: designDictHash(v.design) } : {}), ...(pageMode ? { page: true, clip: v["design-clip"] ?? null, clipBottom: v["design-clip-bottom"] ?? null } : {}) }) : null;
   const meta = cache?.meta();
   let d = null, board, designNatural, designPng = null, cached = false, designStyles = null;
   v.regionBox = v.region ? String(v.region).split(",").map(Number) : null;

@@ -1,11 +1,21 @@
 {
- "_note": "新风格 iOrbit（P6 · 一级页 + 回答卡）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-agent，非生产）；?nsfx= 选画板（chat 会話中 / home 新しい会話 / fresh 新用户 / list 手机会話一覧 / cards 回答卡一览）。电脑稿只有浅深两张画板，新しい会話 / 新用户 是稿里的切换按钮（design-click）。手机取 inbox-iorbit-mobile.html 的 iOrbit 画板 12–19。回答卡（W-NS-IO-C*）比 iorbit-cards-new-style.html 画板里的单张卡：产品侧 ?nsfx=cards 用产品的映射函数从接口同形数据画，两侧按卡的外接矩形裁（design-region / region）。",
+ "_note": "新风格 iOrbit 一级页 + 回答卡回归。示例分支 ORBIT_REDESIGN_MOCK=ns-agent、nsfx=chat/home/fresh/list/cards；fresh 为 0 会话。电脑已有会话用 #0/1（home 通过 design-click 切换），G2g 新用户用 12-01 独立画板 #2/3；手机已有会话 #12–17，新用户 #20/21。回答卡区域裁剪沿用原清单，不改映射或阈值。截图前仅设置浏览器本地资料确认标记，不移除产品 DOM。",
  "defaults": {
-  "app-origin": "http://localhost:3047",
+  "app-origin": "http://localhost:3043",
   "login": "qa@orbit.test",
   "grid": 100,
-  "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])",
-  "attribution": "scripts/visual/attribution-NS-iorbit.json"
+  "attribution": "scripts/visual/attribution-NS-iorbit.json",
+  "steps": [
+   {
+    "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+   },
+   {
+    "reload": true
+   },
+   {
+    "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading])), .ns-gallery .cardlist"
+   }
+  ]
  },
  "sources": [
   "repos/orbits/app/(app)/app/orbit-ns/**",
@@ -64,25 +74,23 @@
    "id": "W-NS-IO-03L",
    "app": "/app/agent?nsfx=fresh",
    "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
-   "board-index": 0,
+   "board-index": 2,
    "width": 1440,
    "themes": [
     "light"
    ],
-   "note": "iOrbit · 新用户（稿内切换按钮） · 浅色",
-   "design-click": "[data-ctl=\"mode\"] button[data-v=\"fresh\"]"
+   "note": "G2g · 新用户（0 会话） · 12-01 新稿"
   },
   {
    "id": "W-NS-IO-03D",
    "app": "/app/agent?nsfx=fresh",
    "design": "new-style/ja-web-desktop_2026-11-29/iorbit-new-style-proposal.html",
-   "board-index": 1,
+   "board-index": 3,
    "width": 1440,
    "themes": [
     "dark"
    ],
-   "note": "iOrbit · 新用户（稿内切换按钮） · 深色（B+）",
-   "design-click": "[data-ctl=\"mode\"] button[data-v=\"fresh\"]"
+   "note": "G2g · 新用户（0 会话） · 12-01 新稿"
   },
   {
    "id": "W-NS-IO-M07L",
@@ -154,23 +162,23 @@
    "id": "W-NS-IO-M10L",
    "app": "/app/agent?nsfx=fresh",
    "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
-   "board-index": 18,
+   "board-index": 20,
    "width": 390,
    "themes": [
     "light"
    ],
-   "note": "手机 10 · 新用户 · 浅色"
+   "note": "G2g · 新用户（0 会话） · 12-01 新稿"
   },
   {
    "id": "W-NS-IO-M10D",
    "app": "/app/agent?nsfx=fresh",
    "design": "new-style/ja-web-mobile_2026-11-30/inbox-iorbit-mobile.html",
-   "board-index": 19,
+   "board-index": 21,
    "width": 390,
    "themes": [
     "dark"
    ],
-   "note": "手机 10 · 新用户 · 深色"
+   "note": "G2g · 新用户（0 会话） · 12-01 新稿"
   },
   {
    "id": "W-NS-IO-C01L",

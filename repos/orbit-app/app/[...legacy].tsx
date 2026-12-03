@@ -1,6 +1,6 @@
 import { Redirect, type Href, useLocalSearchParams, usePathname } from "expo-router";
 
-import { NotFoundScreen } from "../src/screens/public/NotFoundScreen";
+import { NsNotFoundScreen } from "../src/ns/pages/global-state/NsGlobalStateScreen";
 import { resolveLegacyDeepLinkHref } from "../src/view-models/legacy-route";
 
 export default function LegacyDeepLinkRoute() {
@@ -10,5 +10,5 @@ export default function LegacyDeepLinkRoute() {
     string | string[] | undefined
   >;
   const href = resolveLegacyDeepLinkHref(pathname, params);
-  return href ? <Redirect href={href as Href} /> : <NotFoundScreen />;
+  return href ? <Redirect href={href as Href} /> : <NsNotFoundScreen />;
 }

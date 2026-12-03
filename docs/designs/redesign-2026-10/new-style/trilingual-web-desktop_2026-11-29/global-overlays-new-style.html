@@ -12,7 +12,7 @@
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
 <!-- 本区域新增组件只写在自己的扩展文件里（收口时并入 ns.css）：-->
-<link rel="stylesheet" href="../../kit/ns-ext-global.css?v=gl3b">
+<link rel="stylesheet" href="../../kit/ns-ext-global.css?v=gl3c">
 <style>
   .doc { min-width: 1520px; }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 0 0 18px; }
@@ -37,7 +37,7 @@
   <div class="box">
     <h3>做了哪些决定（每条写对标）</h3>
     <ol>
-      <li><b>⌘K 面板 = 顶部锚定的 680 Modal</b>（离顶 72，不在正中）：输入框 18 号字占满第一行，第二行是种类分段（すべて / 人 / イベント / 会話），结果按组（人 · n / イベント · n / 会話 · n / コマンド），最后一行永远是「iOrbit に聞く：「…」⌘↵」。脚 = 键盘提示 + 「意味検索 ON」。<i>对标 Linear ⌘K 与 Raycast：顶部锚定、分组、当前行主色浅底、最后一行交给 AI；Spotlight 的大号输入字。</i></li>
+      <li><b>⌘K 面板 = 顶部锚定的 680 Modal</b>（离顶 72，不在正中）：12-02 改极简——只有一行输入框（18 号字 + 右侧 Esc）；有搜索记录时下面最多 5 条「最近の検索」，没有就只有这一行。输入后按 人 / イベント / 会話 分组的紧凑行，当前行主色浅底，最后一行永远是「iOrbit に聞く：「…」⌘↵」。不放种类分段、示例 chip、说明句、键盘提示脚和「意味検索 ON」。<i>对标 macOS Spotlight 与 Claude 的全局搜索：一个输入框、几乎没有提示；分组与「最后一行交给 AI」沿用 Linear ⌘K。</i></li>
       <li><b>⌘K 交给 iOrbit 只预填、不发送</b>（产品 DESIGN §1）：⌘↵ 关闭面板 → iOrbit 新しい会話，输入条里是你的问题、上方一行「このページを文脈に含める · 人脈 · 業界 製造業 · 12人」带开关，由你按「質問する」。<i>对标 Notion AI / Linear Ask：从选中上下文带入，但发送由人决定。</i></li>
       <li><b>菜单 / 弹出框不暗化页面</b>（透明遮罩，点外面关）；<b>Modal / Drawer 暗化</b>。<i>对标 Linear、Notion：菜单是轻浮层，弹窗才打断。</i></li>
       <li><b>破坏性确认不新增红按钮</b>：守「按钮只有两种」，危险靠标题左侧红色图标圈 + 说明里写清后果，确认按钮仍是主色实心、放最右；删除后另给 5 秒「元に戻す」。<i>对标 macOS NSAlert（警示图标 + 默认按钮）+ Gmail 的撤销条。</i></li>
@@ -67,7 +67,7 @@ const JP = {
   grip: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/>',
 };
 const J = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${JP[n]}</svg>`;
-const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
+const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch${on === 'search' ? ' on' : ''}" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
 const B = (t, p) => `<span class="btn3 xs${p ? ' p' : ''}">${t}</span>`;
 const chip = (t, k = 'plain') => `<span class="ptag ${k}">${t}</span>`;
 const av = (a) => `<span class="avM xs">${a}</span>`;
@@ -99,42 +99,39 @@ const netRight = (sk) => `<div class="card"><div class="ch"><b>人脈分析</b><
   ${sk ? '<div class="gl-skc"><span class="bone"></span><span class="bone" style="width:80%"></span><span class="bone" style="width:60%"></span><span class="bone" style="width:70%"></span></div>' : `<div class="kv2"><div class="l"><span>多い業界</span></div><div class="v">投資・金融 74 · 製造業 57 · SaaS・IT 49</div></div>
   <div class="kv2"><div class="l"><span>出会った場所</span></div><div class="v">イベント 142 · 紹介 61 · 訪問・商談 52</div></div>
   <div class="kv2"><div class="l"><span>情報の濃さ</span></div><div class="v">濃い 41 · ふつう 171 · 薄い 74</div></div>`}</div>`;
-const netPage = (o = {}) => side('users') + `<section class="main3" style="--rcol:400px">${netHead(o)}<div class="grid"><div class="col">${o.list || netList()}</div><div class="col">${netRight(o.sk)}</div></div></section>`;
+/* 12-01 用户定（产品 G2f）：⌘K 开着时左栏高亮「検索」，不再高亮所在页 */
+const netPage = (o = {}) => side(o.search ? 'search' : 'users') + `<section class="main3" style="--rcol:400px">${netHead(o)}<div class="grid"><div class="col">${o.list || netList()}</div><div class="col">${netRight(o.sk)}</div></div></section>`;
 
 /* ======================= ⌘K ======================= */
-const cmdk = (q, body, o = {}) => `<div class="ovl gl-top"><div class="mdl gl-cmdk">
+/* 12-02 用户（「太丑、太乱」）→ 对标 Spotlight / Claude 搜索：只有一行输入框 + 很少的提示。
+   没有种类分段、没有键盘提示脚、没有「意味検索 ON」、没有示例 chip 与说明句；body 为空时面板就是输入框一行。 */
+const cmdk = (q, body) => `<div class="ovl gl-top"><div class="mdl gl-cmdk">
   <div class="gl-qbar">${I('search')}<span class="q${q ? '' : ' ph'}">${q ? q + '<i></i>' : '人・イベント・会話を検索'}</span><kbd>Esc</kbd></div>
-  <div class="gl-ftr"><span class="seg3">${['すべて', '人', 'イベント', '会話'].map((t, i) => `<span class="${i === (o.f || 0) ? 'on' : ''}">${t}</span>`).join('')}</span><span class="lb">${o.lb || ''}</span></div>
-  <div class="gl-res">${body}</div>
-  <div class="mf"><div class="gl-kb"><span><kbd>↑</kbd><kbd>↓</kbd>移動</span><span><kbd>↵</kbd>開く</span><span><kbd>Tab</kbd>種類を切替</span><span><kbd>⌘</kbd><kbd>↵</kbd>iOrbit に聞く</span><span class="sp"></span><span class="on2"><i></i>意味検索 ON</span></div></div>
+  ${body ? `<div class="gl-res">${body}</div>` : ''}
 </div></div>`;
 const R = (lead, title, sub, right = '', on = 0, s1 = 0) => `<div class="gl-r${on ? ' on' : ''}${s1 ? ' s1' : ''}">${lead}<div class="tx"><b${s1 ? ' class="n"' : ''}>${title}</b>${sub ? `<span>${sub}</span>` : ''}</div>${right}</div>`;
 const G = (t, right = '') => `<div class="gl-g"><span>${t}</span><span class="sp"></span>${right}</div>`;
 const hl = (t) => `<em class="gl-hl">${t}</em>`;
-const ENTER = '<kbd>↵</kbd>';
-const askRow = (q, on) => G('コマンド') + R(gi('sparkle', 1), `iOrbit に聞く：「${q}」`, '', '<kbd>⌘</kbd><kbd>↵</kbd>', on);
-const K_INIT = G('最近の検索', B('消去')) + R(gi('clock'), '高橋', '', '', 1, 1) + R(gi('clock'), '製造業 販路', '', '', 0, 1) + R(gi('clock'), 'CFO Night', '', '', 0, 1)
-  + G('こんな検索もできます') + `<div class="io"><div class="sugs l" style="padding:0 10px 6px">${['投資家', '製造業の販路を探している人', '先月会った人', '勝どきのイベント'].map((t) => `<span class="sug">${t}</span>`).join('')}</div></div>`
-  + `<div class="gl-note">${I('sparkle')}言葉の意味でも探します。「投資家」で VC・CVC・エンジェルもヒットします</div>`;
-const K_NAME = G('人 · 2', '<span>関連度順</span>')
-  + R(av('高'), `${hl('高橋')} 美咲`, '青葉ベンチャーズ · パートナー', chip('推進中', 'goal') + ENTER, 1)
-  + R(av('高'), `${hl('高橋')} 翔太`, '北辰製作所 · 購買', chip('知り合い'))
-  + G('イベント · 1') + R(gi('ticket'), '第4回 中日创业交流会', '6/21（土）18:30 · 勝どき', '<span class="rs">参加者から</span>')
-  + G('会話 · 1') + R(gi('sparkle'), `${hl('高橋')}さんへの返信を考える`, 'iOrbit · 水曜')
+const rs = (t) => `<span class="rs">${t}</span>`;
+/* 最后一行永远是「iOrbit に聞く」：上面一条细线隔开，不再加「コマンド」组名 */
+const askRow = (q, on) => '<div class="gl-sep"></div>' + R(gi('sparkle', 1), `iOrbit に聞く：「${q}」`, '', '<kbd>⌘</kbd><kbd>↵</kbd>', on);
+const RECENT = ['高橋', '製造業 販路', 'CFO Night', '投資家', '伊藤 直子'];
+const K_INIT = G('最近の検索', '<a>消去</a>') + RECENT.map((t, k) => R(gi('clock'), t, '', '', !k, 1)).join('');
+const K_NAME = G('人')
+  + R(av('高'), `${hl('高橋')} 美咲`, '青葉ベンチャーズ · パートナー', rs('推進中'), 1)
+  + R(av('高'), `${hl('高橋')} 翔太`, '北辰製作所 · 購買', rs('知り合い'))
+  + G('イベント') + R(gi('ticket'), '第4回 中日创业交流会', '6/21（土）18:30 · 勝どき', rs('参加者から'))
+  + G('会話') + R(gi('sparkle'), `${hl('高橋')}さんへの返信を考える`, 'iOrbit · 水曜')
   + askRow('高橋');
 const SEMP = [['高', '高橋 美咲', '青葉ベンチャーズ · パートナー', '役職：パートナー（VC）'], ['王', '王 浩然', '北辰キャピタル · 投資', '会社：北辰キャピタル'], ['東', '東 健', '星海資本 · アソシエイト', '会社：星海資本'], ['林', '林 美穂', 'ソラノテ · 代表', 'メモ：エンジェル投資もしている'], ['中', '中村 健', 'Kitchen Lab · 創業者', '紹介可能：VC 2 人']];
-const K_SEM = `<div class="gl-sem">${I('sparkle')}<span>意味で検索：「投資家」に関係する <b>23人</b>（一致 9 · 関連 14）</span>${split(9, 14)}</div>` + G('人 · 23', '<span>関連度順</span>')
-  + SEMP.map(([a, n, c, r], k) => R(av(a), n, c, `<span class="rs">${r}</span>${k ? '' : ENTER}`, !k)).join('')
-  + G('イベント · 1') + R(gi('ticket'), 'CFO Night 2026 冬', '12/11（木）19:00 · 渋谷', '<span class="rs">参加者から</span>')
+const K_SEM = G('人') + SEMP.map(([a, n, c, r], k) => R(av(a), n, c, rs(r), !k)).join('')
+  + G('イベント') + R(gi('ticket'), 'CFO Night 2026 冬', '12/11（木）19:00 · 渋谷', rs('参加者から'))
   + askRow('投資家');
-const K_NONE = `<div class="gl-emp"><div class="none2">${I('search')}<b>「半導体 商社」に一致する人はいません</b><span>286人の名前・会社・役職・メモを探しました</span></div></div>`
-  + G('近い条件なら') + R(gi('sliders'), '製造業', '12人 · 業界で絞り込む', ENTER, 1)
-  + G('ほかの方法') + R(gi('sparkle', 1), '紹介ルートを iOrbit に聞く', '「半導体 商社」につながりそうな人をたどる') + R(gi('ticket'), 'イベントで探す', '半導体・商社の人が来るイベント');
-const K_LOAD = G('人') + [72, 58, 64].map((w) => `<div class="gl-bone"><span class="bone c" style="width:24px;height:24px"></span><span class="bone" style="width:${w * 2}px"></span><span class="bone" style="width:${w * 2.4}px;margin-left:auto"></span></div>`).join('')
-  + G('イベント') + `<div class="gl-bone"><span class="bone c" style="width:24px;height:24px"></span><span class="bone" style="width:180px"></span></div>` + askRow('伊藤');
-const K_FAIL = `<div class="gl-emp"><div class="none2">${J('alert', 'gl-bad')}<b>検索できませんでした。もう一度お試しください</b><div class="acts2"><span class="btn3 p">再試行</span></div></div></div>` + askRow('伊藤');
-const K_ASK = `<div class="gl-sem">${I('sparkle')}<span>意味で検索：「製造業の販路を探している人」に関係する <b>12人</b>（一致 4 · 関連 8）</span>${split(4, 8)}</div>` + G('人 · 12', '<span>関連度順</span>')
-  + [['伊', '伊藤 直子', 'ハルモニア · 事業開発', 'メモ：製造業の販路を探している'], ['鈴', '鈴木 大輔', '北辰製作所 · 購買', '業界：製造業'], ['松', '松井 遥', 'ソラノテ · 代表', '紹介可能：製造業 3 社']].map(([a, n, c, r]) => R(av(a), n, c, `<span class="rs">${r}</span>`)).join('')
+const K_NONE = '<div class="gl-q1">「半導体 商社」に一致する結果はありません</div>' + askRow('半導体 商社', 1);
+const K_LOAD = [72, 58, 64].map((w) => `<div class="gl-bone"><span class="bone c" style="width:24px;height:24px"></span><span class="bone" style="width:${w * 2}px"></span><span class="bone" style="width:${w * 1.2}px;margin-left:auto"></span></div>`).join('') + askRow('伊藤');
+const K_FAIL = '<div class="gl-q1">検索できませんでした<a>再試行</a></div>' + askRow('伊藤');
+const K_ASK = G('人')
+  + [['伊', '伊藤 直子', 'ハルモニア · 事業開発', 'メモ：製造業の販路を探している'], ['鈴', '鈴木 大輔', '北辰製作所 · 購買', '業界：製造業'], ['松', '松井 遥', 'ソラノテ · 代表', '紹介可能：製造業 3 社']].map(([a, n, c, r]) => R(av(a), n, c, rs(r))).join('')
   + askRow('製造業の販路を探している人', 1);
 
 /* ======================= iOrbit ======================= */
@@ -284,7 +281,7 @@ const homePage = (o = {}) => {
     : `<div class="top"><h2>おはようございます、佐藤さん</h2><span class="sub">11月29日（土）</span><span class="sp"></span><span class="btn3">${I('grid')}&nbsp;編集</span></div>`;
   return side('home') + `<section class="main3">${top}${kpis}
   <div class="grid"><div class="col">${evs}<div class="split">${todo}${adds}</div>${e ? slot('ここにウィジェットを追加') : ''}</div>
-    <div class="col">${me}${o.drag ? slot('ここに移動', 1) + ask : ask}</div></div></section>`;
+    <div class="col">${me}${o.drag ? slot('ここに移動', 1) + ask : ask}${o.extra ? o.extra(ch, cc) : ''}</div></div></section>`;
 };
 
 /* ======================= マッチング情報の確認（MatchFieldsConfirm） ======================= */
@@ -306,16 +303,46 @@ const mfModal = (k) => {
     <div class="mf">${nt}<span class="sp"></span><span class="btn3 p">確認</span></div></div></div>`;
 };
 
+/* ======================= 12-02 · ホーム · 追加ウィジェット 4 种（展开后的卡） ======================= */
+/* 都放右列末尾（编辑器：前 3 个槽位在左列，其余在右列；「追加」= 放到最后）。只读产品已有接口：
+   判断待ち = GET /api/todo/page 的 decisions（来源 / 标题 / 一句 / 可做的动作，counts.decisions）；
+   今週の予定 = GET /api/schedule-items?scope=calendar（本周一 0:00–下周一 0:00，去掉 cancelled 与已结束，按开始时间）；
+   最近のメモ = GET /api/notes?limit=3&noteKind=all（标题 / 正文摘录 / 关联 / 更新日，total）；
+   次の一手 = GET /api/todo/page 的 nextMoves 第一条（标题 / 依据一句 / 有无草稿 / taskId）；没有 AI 的一手时退回 Task「次の一手」同一组退回项。
+   组件全部沿用：.dec（Task あなたの判断待ち）、ListRow 窄卡 .crow.cmp + MetaCell（首页 今日やること）、.nm2（Task 次の一手）、.none（一句空状态）；骨架 = 同一结构里换成 bone（按最多行数）。 */
+const lic = (n) => `<span class="lic">${I(n)}</span>`;
+const WG_DEC = [['sparkle', 'iOrbit の提案', '松井さんに伊藤さんを紹介する', '共通の関心：製造業の販路', 'タスクにする', '見送る'], ['flag', 'プランの確認', '高橋さんを「VC・投資家」に入れる', 'Step 3 の候補', '確定する', '違う']];
+const WG_WEEK = [['users', '高橋 美咲さんと面談', 'オンライン', '今日', '16:00'], ['calendar', 'ピッチ資料の見直し', 'オフィス', '今日', '19:00'], ['ticket', 'スタートアップ勉強会', '渋谷', '11/30（日）', '14:00']];
+const WG_MEMO = [['高橋さんとの面談', 'プラン', 'ARR 1億円がリードの目安。製造業 DX の案件はほかに 2 件', NS.av('高', ''), '高橋 美咲', '11/27'], ['王 浩然さんとの面談', 'プラン', 'CVC は事業部の推薦が先。年明けに担当を紹介', NS.av('王', ''), '王 浩然', '11/24'], ['ピッチの構成', '', '課題 → 解決 → 市場 → トラクションの順に組み替える', lic('note'), '関連なし', '11/16']];
+/* 12-02 骨架 = 最多行数（判断待ち 2 / 今週の予定 4 / 最近のメモ 3 / 次の一手 1），行结构与真行相同（同类名、同按钮位、同头像位），数据到了卡只会从底边变矮、不会变高。nb = 产品 NsBone（行内块，垂直居中） */
+const nb = (w, h, r = 6) => `<span class="bone" style="display:inline-block;vertical-align:middle;width:${typeof w === 'number' ? w + 'px' : w};height:${h}px;border-radius:${r};max-width:100%"></span>`;
+const skRows = (n) => `<div class="lbody">${Array.from({ length: n }, () => `<div class="crow cmp"><div class="nm"><div style="min-width:0"><b>${nb('9em', 12)}</b><div class="sub2"><span class="mm">${nb('7em', 12)}</span></div></div></div>${NS.meta(nb(24, 24, '50%'), nb('4em', 12), nb('3em', 12))}</div>`).join('')}</div>`;
+const cntH = (h, t, n) => (/gl-grip/.test(h) ? h : h.replace(`<b>${t}</b>`, `<b>${t}</b><span class="cnt3">${n}</span>`));
+const wPending = (ch, cc, st) => `<div class="${cc()}">${st === 'full' ? cntH(ch('判断待ち', `<a>すべて 3${I('right')}</a>`), '判断待ち', 3) : ch('判断待ち')}${st === 'sk' ? [0, 1].map(() => `<div class="dec"><span class="src">${I('sparkle')}<span>${nb('6em', 10)}</span></span><b>${nb('80%', 12)}</b><p>${nb('60%', 10)}</p><div class="acts"><span class="btn3 p">${nb(72, 12)}</span><span class="btn3">${nb(40, 12)}</span></div></div>`).join('')
+  : st === 'empty' ? `<div class="none">${I('check')}判断待ちはありません</div>`
+  : WG_DEC.map(([i, src, t, p, yes, no]) => `<div class="dec"><span class="src">${I(i)}${src}</span><b>${t}</b><p>${p}</p><div class="acts"><span class="btn3 p">${yes}</span><span class="btn3">${no}</span></div></div>`).join('')}</div>`;
+const wWeek = (ch, cc, st) => `<div class="${cc()}">${st === 'full' ? cntH(ch('今週の予定', `<a>すべて 3${I('right')}</a>`), '今週の予定', 3) : ch('今週の予定')}${st === 'sk' ? skRows(4)
+  : st === 'empty' ? `<div class="none">${I('calendar')}今週の予定はありません</div>`
+  : `<div class="lbody">${WG_WEEK.map(([i, t, loc, d, tm]) => `<div class="crow cmp"><div class="nm"><div style="min-width:0"><b>${t}</b><div class="sub2"><span class="mm">${loc}</span></div></div></div>${NS.meta(lic(i), d, tm)}</div>`).join('')}</div>`}</div>`;
+const wMemo = (ch, cc, st) => `<div class="${cc()}">${ch('最近のメモ', st === 'full' ? `<a>すべて 48${I('right')}</a>` : '')}${st === 'sk' ? skRows(3)
+  : st === 'empty' ? `<div class="none">${I('note')}メモはまだありません</div>`
+  : `<div class="lbody">${WG_MEMO.map(([t, tag, ex, lead, rel, d]) => `<div class="crow cmp"><div class="nm"><div style="min-width:0"><b>${t}</b><div class="sub2">${tag ? `<span class="ptag goal">${tag}</span>` : ''}<span class="mm">${ex}</span></div></div></div>${NS.meta(lead, rel, d)}</div>`).join('')}</div>`}</div>`;
+const wNext = (ch, cc, st) => `<div class="${cc(' nm2')}">${ch('次の一手', st === 'full' ? `<a>すべて 3${I('right')}</a>` : '')}${st === 'sk' ? `<div class="tt">${nb('90%', 14)}</div><div class="rsn">${I('msg')}<span>${nb('14em', 12)}<br>${nb('8em', 12)}</span></div><div class="acts"><span class="btnP">${nb(112, 12)}</span><span class="btnS">${nb(40, 12)}</span><span class="btnS">${nb(32, 12)}</span></div>`
+  : st === 'empty' ? `<div class="tt">プロフィールの「求めていること」を書く</div><div class="rsn">${I('user')}イベントの席決めとおすすめに使われます</div><div class="acts"><span class="btnP">${I('pen')}書く</span><span class="btnS">あとで</span></div>`
+  : `<div class="tt">王 浩然さんに年明けの面談を打診する</div><div class="rsn">${I('msg')}11/24 の面談で「年明けに担当を紹介」と言われている</div><div class="acts"><span class="btnP">${I('pen')}下書きを開く</span><span class="btnS">あとで</span><span class="btnS">${I('check')}完了</span></div>`}</div>`;
+const WG = { pending: wPending, week: wWeek, memo: wMemo, next: wNext };
+const wAdd = (keys, st) => (ch, cc) => keys.map((k) => WG[k](ch, cc, st)).join('');
+
 /* ======================= 画板 ======================= */
 const BOARDS = [
   '一 · ⌘K 全局搜索（入口：任何页面按 ⌘K / Ctrl+K；鼠标入口目前只有 iOrbit 页签行「⌘K どこからでも」——产品的页头 🔍 圆钮在新风格里没画，待定）',
-  ['⌘K · 開いた直後', '入口：任意页面按 ⌘K / Ctrl+K（鼠标 = iOrbit 页签行「⌘K どこからでも」）。入力前：入力前：最近の検索（消去できる）+ こんな検索もできます + 意味検索の説明。产品 copy/search.ts recent / examples / semanticHint。手法：空状态 = 真实示例（最近の検索 + こんな検索もできます），面板不加装饰', netPage() + cmdk('', K_INIT)],
-  ['⌘K · 名前で検索', '入口：⌘K 面板里输入。「高橋」：人 · 2 / イベント · 1 / 会話 · 1 / コマンド。一致した文字 = 主色字；人の右 = 状態（推進中 / 知り合い）；当前行 = 主色浅底 + ↵。手法：结果行自带图形（头像 / 关联圆）+ 状态 Tag 分主次；不加预览栏（产品面板没有预览区）', netPage() + cmdk('高橋', K_NAME)],
-  ['⌘K · 意味検索', '入口：同上（输入的是一类人）。「投資家」：先一句「意味で検索 … 23人（一致 9 · 関連 14）」，每行右侧写匹配理由（役職 / 会社 / メモ / 紹介可能）——处处有据。手法：图形锚点 = 那一句右端「一致 / 関連」分段条（主色 / 主色浅，数字只在句中出现一次）', netPage() + cmdk('投資家', K_SEM, { lb: '意味検索' })],
-  ['⌘K · 結果なし', '入口：同上。说清找过什么（286 人的名前・会社・役職・メモ），再给两组真实去处：近い条件なら（变成筛选）/ ほかの方法（问 iOrbit 引荐路线、去活动找）。手法：空 = 真实下一步（变成筛选 / 问 iOrbit / 去活动找），不放示例行', netPage() + cmdk('半導体 商社', K_NONE)],
-  ['⌘K · 検索中', '入口：同上（等待结果）。结果位先放骨架行，「iOrbit に聞く」这一行不用等搜索、一直可用。手法：加载保持简单：与结果同形的骨架行', netPage() + cmdk('伊藤', K_LOAD, { lb: '検索中…' })],
-  ['⌘K · 検索できない', '入口：同上（接口失败）。接口失败：一句 + 再試行；限流时同一位置写「少し待ってからもう一度」。iOrbit 那一行仍可用。手法：出错保持简单：一句 + 再試行', netPage() + cmdk('伊藤', K_FAIL)],
-  ['人脈 → ⌘K → iOrbit に聞く', '入口：人脈 页按 ⌘K › 结果最后一行「iOrbit に聞く：「…」」/ ⌘↵。带着这页的上下文去 iOrbit（只预填，不发送）。手法：图形锚点 = 同一个「一致 / 関連」分段条', netPage() + cmdk('製造業の販路を探している人', K_ASK, { lb: '意味検索' })],
+  ['⌘K · 開いた直後', '入口：任意页面按 ⌘K / Ctrl+K（鼠标 = iOrbit 页签行「⌘K どこからでも」）。12-02 改：对标 Spotlight / Claude 搜索，只有输入框一行 + 有搜索记录时最多 5 条「最近の検索」（时钟图标 + 一行字，当前行主色浅底；组名右侧「消去」是灰色文字）。去掉：こんな検索もできます chip、意味検索说明句、种类分段、键盘提示脚、「意味検索 ON」（意味検索只是 設定 里的开关）。没有记录 = 只有输入框一行（见最后一块）', netPage({ search: 1 }) + cmdk('', K_INIT)],
+  ['⌘K · 名前で検索', '入口：⌘K 面板里输入。「高橋」：按 人 / イベント / 会話 分组（小组名，不写件数）；紧凑行 = 头像或图标 + 名前 + 一行副信息 + 右侧灰字（状態 / 参加者から）；一致的字 = 主色；当前行 = 主色浅底。最后一行「iOrbit に聞く」用细线隔开，右侧 ⌘↵。没有种类分段、没有键盘提示脚', netPage({ search: 1 }) + cmdk('高橋', K_NAME)],
+  ['⌘K · 意味検索', '入口：同上（输入的是一类人；设定里意味検索开着时）。和名前で検索同一种行，不再加「意味で検索 … 23人」那一句与分段条；每行右侧灰字写匹配理由（役職 / 会社 / メモ / 紹介可能）——处处有据', netPage({ search: 1 }) + cmdk('投資家', K_SEM)],
+  ['⌘K · 結果なし', '入口：同上。一句安静的「…に一致する結果はありません」+「iOrbit に聞く」一行（此时它是当前行，↵ 就去问）。去掉大图标空状态与「近い条件なら / ほかの方法」', netPage({ search: 1 }) + cmdk('半導体 商社', K_NONE)],
+  ['⌘K · 検索中', '入口：同上（等待结果）。结果位只放 3 条与结果同形的骨架行，不写「検索中…」；「iOrbit に聞く」这一行不用等搜索、一直可用', netPage({ search: 1 }) + cmdk('伊藤', K_LOAD)],
+  ['⌘K · 検索できない', '入口：同上（接口失败）。一句「検索できませんでした」+ 主色文字「再試行」（不放红圈、不放实心按钮）；限流时同一位置写「少し待ってからもう一度」。iOrbit 那一行仍可用', netPage({ search: 1 }) + cmdk('伊藤', K_FAIL)],
+  ['人脈 → ⌘K → iOrbit に聞く', '入口：人脈 页按 ⌘K › 结果最后一行「iOrbit に聞く：「…」」/ ⌘↵（画成当前行）。带着这页的上下文去 iOrbit（只预填，不发送）', netPage({ search: 1 }) + cmdk('製造業の販路を探している人', K_ASK)],
   ['iOrbit · 人脈の文脈つきで開いた', '入口：⌘K ›「iOrbit に聞く」。⌘K 交过来的样子：新しい会話，输入条里是刚才那句（光标在末尾），上方「このページを文脈に含める」开关 = 人脈 · 業界 製造業 · 12人；关掉 =「オフ · 人脈ページの情報は送信しません」。发送仍由用户按「質問する」。手法：对象预览 = 文脈行加头像叠（这页的人），开关在最右', ioPage(ioHome({ typed: '製造業の販路を探している人', pre: `<div class="gl-ctx">${I('users')}<div class="tx"><b>このページを文脈に含める</b><span>人脈 · 業界 製造業 · 12人</span></div>${stk(['伊', '鈴', '松'])}<span class="sw on"><i></i></span></div>` }), { cvt: CVT('新しい会話', '人脈・イベント・予定を知っている秘書'), ctx: '「製造業の販路を探している人」 · ⌘K から', conv: { on: 'none' } })],
 
   '二 · iOrbit 二级（会話メニュー / 文脈を追加 / 生成中 / 根拠 / 実行後 / 额度 / 停用）',
@@ -333,7 +360,7 @@ const BOARDS = [
     <div class="hd"><span class="seg3">${['すべて', '連絡先', 'イベント', 'メモ', '予定', 'タスク', '行った'].map((t, i) => `<span class="${i ? '' : 'on'}">${t}</span>`).join('')}</span></div>
     <div class="rb"><div class="gl-emp"><div class="none2">${I('search')}<b>当たる記録はありません</b><span>連絡先、イベント：「半導体」に当たるものはありません</span></div></div><div class="gl-note">${J('alert')}メモは今回読めませんでした。少し後でもう一度。</div></div>
     <div class="ft"><span>↑↓ 選ぶ · Enter 決定 · Esc 閉じる</span><span class="sp"></span>${B('完了（1）', 1)}</div></div>`],
-  ['生成中', '入口：iOrbit ›「質問する」后。发问之后：进度条三段依次换字（メモを確認しています… → ウェブページを読んでいます… → 回答をまとめています…）+「通常 1 分以内です」+ 停止；問題气泡下方带「選んだ記録」。手法：图形锚点 = 四段进度（产品 THINKING_PHASES 四段轮换，文案照搬），当前段主色细边', ioPage(ioCard(Q('高橋 美咲さんとの次の面談で、話すことを整理して。') + `<div class="gl-refs" style="justify-content:flex-end;margin:-8px 0 0"><span class="lb">文脈</span><span class="gl-chip" style="padding-right:8px"><em>連絡先</em>高橋 美咲</span><span class="gl-chip" style="padding-right:8px"><em>予定</em>12/3 面談</span></div><div class="prog gl3-prog"><div class="gl3-pt"><div class="r"><span class="spin"></span><span>関係の深さ・タイミング・目標を照らし合わせています</span><span class="sp"></span>${B('停止')}</div><div class="gl3-ph"><i class="d"></i><i class="n"></i><i></i><i></i></div><span class="mut">通常 1 分以内 · 外部への操作は行いません</span></div></div>`, composer('続けて質問・依頼を入力')), { cvt: CVT('高橋さんとの次の面談', '今日 11:02 から'), ctx: '「高橋さんとの次の面談」 · 11:02', conv: { add: ['高橋さんとの次の面談', '11:02'], on: '高橋さんとの次の面談' } })],
+  ['生成中', '入口：iOrbit ›「質問する」后。发问之后：进度条三段依次换字（メモを確認しています… → ウェブページを読んでいます… → 回答をまとめています…）+「通常 1 分以内です」+ 停止；問題气泡下方带「選んだ記録」。手法：图形锚点 = 三段进度（产品 aiCard 三阶段 reading → web → composing，文案照搬），当前段主色细边', ioPage(ioCard(Q('高橋 美咲さんとの次の面談で、話すことを整理して。') + `<div class="gl-refs" style="justify-content:flex-end;margin:-8px 0 0"><span class="lb">文脈</span><span class="gl-chip" style="padding-right:8px"><em>連絡先</em>高橋 美咲</span><span class="gl-chip" style="padding-right:8px"><em>予定</em>12/3 面談</span></div><div class="prog gl3-prog"><div class="gl3-pt"><div class="r"><span class="spin"></span><span>ウェブページを読んでいます…</span><span class="sp"></span>${B('停止')}</div><div class="gl3-ph"><i class="d"></i><i class="n"></i><i></i></div><span class="mut">通常 1 分以内 · 外部への操作は行いません</span></div></div>`, composer('続けて質問・依頼を入力')), { cvt: CVT('高橋さんとの次の面談', '今日 11:02 から'), ctx: '「高橋さんとの次の面談」 · 11:02', conv: { add: ['高橋さんとの次の面談', '11:02'], on: '高橋さんとの次の面談' } })],
   ['回答 · 根拠を開いた', '入口：回答卡脚「根拠を見る」。提案卡的「根拠を見る」展开成卡内第二段：每条 = 来源 + 原话 / 状态，点行去原记录。收起时脚上是「根拠を見る」。手法：图形锚点 = 根拠の時間軸（11/05 メッセージ → 11/20 Task → 今日，按日期比例），下面是逐条来源', ioPage(ioCard(Q('今、誰に連絡すべき？') + `<div class="ans"><div class="concl">いちばん先は <b>山本 彩さん</b>です。約束した DD 資料の再送が 24 日止まっています。</div>
     ${att(I('task'), 'タスクに追加しますか？', '', chip('確認待ち'), item(av('山'), '山本 彩さんに DD 資料を再送', '期限 今日 · 人脈のフォロー'), `<span class="sp"></span>${B('根拠を閉じる')}${B('今はしない')}${B('タスクに追加', 1)}`,
       `<div class="ab gl-why"><div class="sect">根拠</div><div class="gl3-tl"><div class="ln"></div>${[['0', '11/05', 'メッセージ', ''], ['62.5', '11/20', 'Task 作成', ''], ['100', '今日', '', 'n']].map(([l, d, t, c]) => `<div class="pt ${c}" style="left:${l}%"><i></i><time>${d}</time>${t ? `<span>${t}</span>` : ''}</div>`).join('')}</div>${item(gi('msg'), '山本 彩さんとのメッセージ', '11/05「DD 資料の件、改めてご連絡します」', I('right')).replace('class="ati"', 'class="ati go"')}${item(gi('task'), 'Task「山本さんに資料を再送」', '11/20 に作成 · 未完了 · 期限なし', I('right')).replace('class="ati"', 'class="ati go"')}${item(gi('clock'), '最後のやり取りから 24 日', '人脈 · 最終接点 11/05', I('right')).replace('class="ati"', 'class="ati go"')}</div>`)}${refs}</div>`, composer('続けて質問・依頼を入力')))],
@@ -412,6 +439,14 @@ const BOARDS = [
   ['マッチング情報の確認 · 編集中', '入口：同上 › 点「会社の事業」一行。原位展开（chevron 朝下）：已选的事业 = 主色 Tag（第一个带「メイン」，× 外す）+ 搜索框（中文・日本語・English 都能搜）→ 结果列表（命中字主色，第二行 = 业界；没命中名称时写「キーワード …」）+ 最后一行「業界から探す 129」；下面一行「業界：…」= 由主营事业带出的业界（只读）。最多 2 个，满了搜索框消失。改过的项「推定」Tag 与根拠随即消失（这里已外した「DX推進支援」，正在搜「RPA」）', homePage() + mfModal('edit')],
   ['マッチング情報の確認 · 未入力あり', '入口：同上 › 有必填项空着时点「確認」。空着的必填项整行红框 + 一句该做什么（产品 errBusiness 等原句），脚左「あと 1 項目：会社の事業」红字（表单校验，红色唯一用处）；顧客の業界 选填，空着只写「未入力」不报错', homePage() + mfModal('miss')],
   ['マッチング情報の確認 · 保存できない（投資家）', '入口：同上 › 点「確認」保存失败时。立場 = 投資家 时项目换成 投資する業界（3つまで）/ 投資ステージ（复选）；保存失败 = 脚左深色一句（产品 saveError 原句，不是表单错误所以不用红）+「確認」仍可再点；值保持不变、已改的项不再带「推定」', homePage() + mfModal('fail')],
+  '七 · ホーム · 追加ウィジェット（12-02 补画：判断待ち / 今週の予定 / 最近のメモ / 次の一手 加到首页后的样子；放右列末尾 = 编辑器「追加」的落点）',
+  ['ホーム · 判断待ち + 今週の予定（使用中）', '入口：編集モード › ウィジェットを追加 › 判断待ち / 今週の予定「追加」→ 完了。判断待ち = Task「あなたの判断待ち」同一组件 .dec（来源一行 + 标题 + 一句，右侧 主动作浅主色 / 次动作），首页最多 2 条，卡头件数 + 「すべて n ›」去 Task To-do；按钮按来源（iOrbit の提案 = タスクにする / 見送る，プランの確認 = 確定する / 違う，下書き = 開く，1日1問 = 无按钮）。今週の予定 = 首页 今日やること 同一 ListRow 窄卡：标题 + 场所一行，右侧 MetaCell = 种类图标（面談 / イベント / 個人）+ 日（今日・明日・11/30（日））+ 开始时间（終日）；只列本周还没结束的，最多 4 条，「すべて n ›」去 Task カレンダー（週）', homePage({ extra: wAdd(['pending', 'week'], 'full') })],
+  ['ホーム · 最近のメモ + 次の一手（使用中）', '入口：同上（最近のメモ / 次の一手）。最近のメモ = Task メモ列表的窄卡写法：标题 + 第二行（用于プラン 时带「プラン」Tag + 正文摘录），右侧 MetaCell = 关联的人（头像 + 名字；关联活动 = 票图标 + 活动名；无关联 =「関連なし」）+ 更新日；按更新时间取 3 条，「すべて n ›」去 Task メモ。次の一手 = Task「次の一手」同一张 .nm2 的短版（不放草稿预览：接口只给「有没有草稿」，不给正文）：标题 + 依据一句 + 下書きを開く / あとで / 完了（带 taskId 才有 完了），「すべて n ›」去 Task 看其余几手', homePage({ extra: wAdd(['memo', 'next'], 'full') })],
+  ['ホーム · 4 つとも中身なし', '入口：刚注册、或这些数据都清空时。判断待ち / 今週の予定 / 最近のメモ = 卡头 + 一行 .none（按内容定高，不留空卡，不再放按钮：名刺スキャン / 交流を記録 同屏已有）。次の一手 没有 AI 的一手时退回 Task 同一组退回项（资料缺「求めていること」→ 書く；有报名的活动 → 准备；否则 → 名刺をスキャン），这里画第一种，与左边紹介カード「まだ空いています」对上；退回项不画「すべて」与 完了', homePage({ extra: wAdd(['pending', 'week', 'memo', 'next'], 'empty') })],
+  ['ホーム · 4 つを読み込み中（骨架）', '入口：首次进入首页（加载态）。卡头标题照常显示，件数与「すべて n」等数据到再出；正文 = 按最多行数画的骨架，行结构与真行相同（判断待ち 2 条 .dec：来源 + 标题 + 一句 + 两个按钮位；今週の予定 4 行 / 最近のメモ 3 行 ListRow：两行 + 右侧 24 圆 + 日期两行；次の一手 标题 + 依据两行 + 三个按钮位）。卡高 = 满行时的卡高，数据少时只从卡底变矮（这些卡在列末，下面没有东西会动），各卡各自出现', homePage({ sk: 1, extra: wAdd(['pending', 'week', 'memo', 'next'], 'sk') })],
+  ['ホーム · 編集モード · 4 つを追加した直後', '入口：編集モード › ウィジェットを追加 › 4 个都点「追加」。依次排在右列末尾（追加 = 放到最后），和其他卡一样：灰虚线 + 左把手 + 右 ×，正文照常显示真数据；抽屉里这 4 项变「追加済み」', homePage({ edit: 1, extra: wAdd(['pending', 'week', 'memo', 'next'], 'full') })],
+  '八 · ⌘K 补画（12-02：极简改版后新出现的状态）',
+  ['⌘K · 開いた直後 · 検索履歴なし', '入口：第一次按 ⌘K、或「消去」之后。面板就是输入框一行，下面什么都不放（对标 Spotlight）', netPage({ search: 1 }) + cmdk('', '')],
 ];
 
 const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;

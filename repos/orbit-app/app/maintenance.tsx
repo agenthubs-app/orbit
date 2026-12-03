@@ -1,5 +1,5 @@
-import { MaintenanceScreen } from "../src/screens/public/MaintenanceScreen";
+import { NsMaintenanceScreen } from "../src/ns/pages/global-state/NsGlobalStateScreen";
 
 export default function MaintenanceRoute() {
-  return <MaintenanceScreen />;
+  return <NsMaintenanceScreen />;
 }

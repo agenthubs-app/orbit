@@ -1,8 +1,10 @@
 // 「记一笔交流」（docs/designs/contact-log-2026-11 ①–④）：弹层与「往来」时间线的纯逻辑，组件与测试共用。
 // 只用双方资料里已有的内容做 chip（不调用 AI、不生成话题）；保存沿用 PATCH /api/contacts/:id 的 memo 写入。
 
-export type ContactLogChannel = "meeting" | "call" | "event" | "other";
-export const CONTACT_LOG_CHANNELS: readonly ContactLogChannel[] = ["meeting", "call", "event", "other"];
+import type { ContactMemoChannelCode } from "../../../../../shared/contract/relationship-timeline";
+
+export type ContactLogChannel = ContactMemoChannelCode;
+export const CONTACT_LOG_CHANNELS: readonly ContactLogChannel[] = ["meeting", "call", "event", "email", "message", "other"];
 
 /** chip 分组顺序：对方行业 → 对方能提供 → 对方在找 → 我能提供 → 我在找 → 我想聊的话题。 */
 export type ContactLogGroupKey = "theirIndustry" | "theirOffering" | "theirSeeking" | "myOffering" | "mySeeking" | "myTopics";
@@ -154,21 +156,13 @@ export function sameLine(body: string, summary: string): boolean {
   return body === summary || (summary.trim() !== "" && first.startsWith(summary.trim()));
 }
 
-/**
- * 时间线 = 备注 + 系统条目，按交流日期排序。系统条目：
- * - 「上次互动」摘要：和某条备注是同一件事时不重复；
- * - 系统生成的背景说明（generatedInteraction）：用户记了交流后「上次互动」被替换，它也一直保留。
+/** 用户写下的真实交流。系统摘要和名片依据仍在详情 payload 中，不混进往来列表。
+ * 保留旧函数签名，调用方不用删除依据数据。
  */
 export function timelineWithSystemEntries(
   notes: readonly TimelineNote[],
-  lastInteraction: { occurredAt: string; summary: string } | null,
-  generatedInteraction: { occurredAt: string; summary: string } | null,
+  _lastInteraction: { occurredAt: string; summary: string } | null,
+  _generatedInteraction: { occurredAt: string; summary: string } | null,
 ): TimelineNote[] {
-  const entries: TimelineNote[] = [...notes];
-  const candidates: [string, { occurredAt: string; summary: string } | null][] = [["system:last-interaction", lastInteraction], ["system:generated", generatedInteraction]];
-  for (const [id, item] of candidates) {
-    if (!item || !item.summary.trim() || entries.some((entry) => sameLine(entry.body, item.summary))) continue;
-    entries.push({ id, body: item.summary, title: "", createdAt: item.occurredAt, origin: "system" });
-  }
-  return sortTimeline(entries);
+  return sortTimeline(notes.filter((note) => note.origin === "user"));
 }

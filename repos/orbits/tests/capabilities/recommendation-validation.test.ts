@@ -46,6 +46,11 @@ test("recommendation validation accepts the valid fixture unchanged", () => {
   assert.strictEqual(validateRecommendations(valid), valid.value);
 });
 
+test("ALG-A #2: a recommendation without a structured reason may leave reasons empty", () => {
+  const valid = input({ value: [row({ recommendations: [{ ...row().recommendations[0], reasons: [] }] })] });
+  assert.strictEqual(validateRecommendations(valid), valid.value);
+});
+
 test("recommendation validation rejects every diagnostic reason with the fixed schema code", () => {
   const cases: readonly {
     build: () => ReturnType<typeof input>;
@@ -74,7 +79,7 @@ test("recommendation validation rejects every diagnostic reason with the fixed s
       build: () => input({ value: [row({ recommendations: [row().recommendations[0], { ...row().recommendations[0], rank: 2 }] })] }),
     },
     { reason: "invalid_score", build: () => input({ value: [row({ recommendations: [{ ...row().recommendations[0], score: 101 }] })] }) },
-    { reason: "invalid_reasons", build: () => input({ value: [row({ recommendations: [{ ...row().recommendations[0], reasons: [] }] })] }) },
+    { reason: "invalid_reasons", build: () => input({ value: [row({ recommendations: [{ ...row().recommendations[0], reasons: [" "] }] })] }) },
     { reason: "invalid_icebreakers", build: () => input({ value: [row({ recommendations: [{ ...row().recommendations[0], icebreakers: ["only"] }] })] }) },
     { reason: "invalid_member_hint", build: () => input({ value: [row({ recommendations: [{ ...row().recommendations[0], memberHint: "" }] })] }) },
   ];

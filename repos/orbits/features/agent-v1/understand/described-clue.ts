@@ -134,6 +134,7 @@ export const INDEFINITE_PERSON = /(某位人脉|某位联系人|某个联系人|
 export function groupClue(clue: { entity: string; text: string }): boolean {
   if (clue.entity !== "contact") return false;
   const words = clue.text.trim().replace(/[。.?？!！、，,]+$/u, "");
+  if (/^(?:(?:我|我们)?(?:以前|之前|最近|近期)?(?:就|已经)?认识的(?:人|联系人)|知り合い(?:の人)?|people I know)$/iu.test(words)) return true;
   return CJK_GROUP.test(words) || JA_GROUP.test(words) || EN_GROUP.test(words) || CJK_ALL_PEOPLE.test(words) || CJK_COUNTED_PEOPLE.test(words) || EN_ALL_PEOPLE.test(words);
 }
 

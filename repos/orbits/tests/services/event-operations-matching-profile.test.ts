@@ -161,9 +161,9 @@ test("rules: an investor is someone who puts money in; a founder who can talk fu
 
 test("rules: a supplier and its buyers find each other through what their businesses are", async () => {
   const { chooseRecommendations, recommendationText } = await import("../../features/events/event-operations/match-rules");
-  const cabinets = card("cabinets", { about: "厨柜品牌的海外市场负责人，希望认识渠道伙伴", goals: ["寻找合作伙伴"], industry: "制造与供应链", offers: ["供应链资源"] });
-  const wholesale = card("wholesale", { about: "住宅設備機器の卸売、建築関連の案件紹介に携わっています", goals: ["提携先探し"], industry: "小売・消費財", offers: ["人脈の紹介"] });
-  const developer = card("developer", { about: "从事房地产开发", goals: ["寻找合作伙伴"], industry: "房地产与建设" });
+  const cabinets = card("cabinets", { matchFields: { businessCategoryIds: ["kitchen_bath"] }, goals: ["寻找合作伙伴"], industry: "制造与供应链", offers: ["供应链资源"] });
+  const wholesale = card("wholesale", { matchFields: { businessCategoryIds: ["building_materials_trade"] }, goals: ["提携先探し"], industry: "小売・消費財", offers: ["人脈の紹介"] });
+  const developer = card("developer", { matchFields: { businessCategoryIds: ["property_developer"] }, goals: ["寻找合作伙伴"], industry: "房地产与建设" });
   const student = card("student", { about: "学生，关注社群运营", goals: ["学习行业趋势"], role: "学生" });
   const picks = chooseRecommendations([cabinets, wholesale, developer, student], 2);
   assert.deepEqual(new Set(picks.get(cabinets.participantId)!.map((pick) => pick.target.participantId)), new Set([wholesale.participantId, developer.participantId]));

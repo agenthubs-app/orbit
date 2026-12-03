@@ -1,0 +1,37 @@
+{
+  "task-detail-light-page": {
+    "11": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "0": "[raster] 顶栏字形；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "5": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "3": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "12": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。"
+  },
+  "task-detail-dark-page": {
+    "11": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "0": "[raster] 顶栏字形；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "3": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "5": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "12": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。"
+  },
+  "task-detail-end-light-page": {
+    "4": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "1": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "9": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。"
+  },
+  "task-detail-end-dark-page": {
+    "4": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "1": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "9": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "16": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。"
+  },
+  "task-delete-light-sheet": {
+    "2": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "6": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "3": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。"
+  },
+  "task-delete-dark-sheet": {
+    "2": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "3": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。",
+    "6": "[raster] 字形、头像圆边与亚像素取整；2026-12-02 3x 原图逐带墨迹投影复量：行位移 0、列位移 0 设备像素（均 ≤1）。记录 docs/offline/A1-task-detail-raster-3x.json；原图 /tmp/orbit-A1-resume/task-detail-final/。"
+  }
+}

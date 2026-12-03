@@ -1,0 +1,4 @@
+/* Preserve the kit's top-level search cards while one listbox owns both groups. */
+.mobileResults { display: contents; }
+:global(html .ns-root .m3.mw) .mobileResults > :global(.card) { box-shadow: var(--sh-card) !important; }
+:global(html .ns-root .m3.mw:is([data-theme="dark"], html[data-theme="dark"] *)) .mobileResults > :global(.card) { box-shadow: none !important; }

@@ -25,7 +25,6 @@
 | 会場モード | 会场模式 | Venue mode |
 | 今日のレポート | 今日报告 | Today's report |
 | ふりかえり | 回顾 | Recap |
-| 今日の一手 | 今日一步 | Today's move |
 | 次の一手 | 下一步 | Next step |
 | あなたの判断待ち | 等你决定 | Needs your decision |
 | プラン | 计划 | Plan |

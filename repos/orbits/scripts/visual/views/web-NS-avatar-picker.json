@@ -10,10 +10,10 @@
   "design-remove": ".up",
   "themes": ["light"],
   "steps": [
-   { "waitFor": "[data-ns-avatar-entry]" },
+   { "waitFor": "[data-ns-avatar-entry]:visible" },
    { "wait": 1500 },
    { "eval": "document.querySelectorAll('[data-orbit-2026-host]:has([role=\"dialog\"])').forEach((n) => n.remove())" },
-   { "click": "[data-ns-avatar-entry]" },
+   { "click": "[data-ns-avatar-entry]:visible" },
    { "waitFor": "[data-ns-avatar-picker] [role=\"dialog\"]" },
    { "click": "[data-ns-avatar-picker] .opt[data-a=\"1\"]" },
    { "click": "[data-ns-avatar-picker] .sw i[data-b=\"2\"]" },

@@ -75,12 +75,13 @@ test("chips carry the kind; same names a short hint; a record that cannot be ope
 });
 
 test("the screen keeps the marks in the draft journal and sends them with their places; × and edits drop them (AG11-3)", () => {
-  const source = readFileSync(new URL("../src/screens/ai/AiConversationScreen.tsx", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/screens/ai/AiConversationScreen.tsx", import.meta.url), "utf8")
+    + readFileSync(new URL("../src/ns/pages/iorbit/NsIOrbitConversationScreen.tsx", import.meta.url), "utf8");
   assert.match(source, /useJournalState\(journal, "referenceBindings", \[\]\)/u, "the marks are restored with the draft journal");
   assert.match(source, /referencesForSend\(draftValue\.current, bindingsRef\.current\)/u);
   assert.match(source, /references: \[\.\.\.selectedReferences, \.\.\.marked\]/u);
   assert.match(source, /reconcileBindings\(draftValue\.current, value, bindingsRef\.current\)/u);
-  assert.match(source, /icon="plus" accessibilityLabel=\{locale\.t\("aiMention\.add"\)\}/u, "「＋」 opens 「添加上下文」 (D5)");
+  assert.match(source, /accessibilityLabel=\{locale\.t\("aiMention\.add"\)\}/u, "「＋」 opens 「添加上下文」 (D5)");
   // The journal is what a restored draft reads: a removed record is gone from it.
   const journal: { referenceBindings?: ReferenceBinding[] } = {};
   let state = insertReference("@王", 0, 2, [], { id: "contact:c46", name: "王强", type: "contact" });
@@ -113,6 +114,6 @@ test("the picked 「@名字」 is tinted inside the composer; an edited mark goe
   assert.deepEqual(marksOf(renderToHtml(<chips.MarkedDraft text={edited} bindings={kept} />)).map((mark) => mark[0]), ["event:event:e103"]);
   // D7: a record that cannot be opened is struck through.
   assert.match(renderToHtml(<chips.MarkedDraft text={text} bindings={[{ ...bindings[0]!, gone: true }]} />), /r-textDecorationLine-/u);
-  const source = readFileSync(new URL("../src/screens/ai/AiConversationScreen.tsx", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/ns/pages/iorbit/NsIOrbitConversationScreen.tsx", import.meta.url), "utf8");
   assert.match(source, /\{tintMarks \? <MarkedDraft text=\{draftMessage\} bindings=\{shownBindings\} \/> : null\}<\/TextInput>/u, "the composer's TextInput holds the tinted runs");
 });

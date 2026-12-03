@@ -1,4 +1,5 @@
 import type { InboxNotificationDTO, InboxNotificationSource } from '../../shared/contract/inbox-notifications';
+import type { InboxNotificationUnreadByKind } from '../../shared/contract/inbox-summary';
 import type { InboxReadWindow } from './storage/inbox-record-repository';
 
 type UnreadAccessInput = {
@@ -11,7 +12,13 @@ type UnreadAccessInput = {
 };
 
 export async function countAuthorizedUnread(input: UnreadAccessInput): Promise<number> {
-  let before: {at:string;id:string} | undefined, unreadCount = 0;
+  return (await countAuthorizedUnreadByKind(input)).all;
+}
+
+/** Same SQL candidate window and source checks as the tab badge; never count a loaded page. */
+export async function countAuthorizedUnreadByKind(input: UnreadAccessInput): Promise<InboxNotificationUnreadByKind> {
+  let before: {at:string;id:string} | undefined;
+  const counts: InboxNotificationUnreadByKind = {all:0,secretary:0,reminder:0,suggestion:0,update:0,history:0};
   while (true) {
     const rows = await input.window.unreadPage({ actorId: input.actorId, asOf: input.asOf, now: input.now, limit: 50, ...(before ? {before} : {}) });
     const sources = rows.flatMap(row => row.sources);
@@ -22,12 +29,16 @@ export async function countAuthorizedUnread(input: UnreadAccessInput): Promise<n
     let offset = 0;
     for (const row of rows) {
       const checked = states.slice(offset, offset + row.sources.length); offset += row.sources.length;
-      if (checked.length && checked.every(state => state === 'available')) unreadCount++;
+      if (checked.length && checked.every(state => state === 'available')) {
+        counts.all++; counts.history++;
+        if (row.kind) counts[row.kind]++;
+        if (row.sources.some(source => ['event_deadline','event_prep','event_pick'].includes(source.sourceKind))) counts.secretary++;
+      }
     }
     if (rows.length < 50) break;
     const last = rows.at(-1)!; before = {at:last.occurredAt,id:last.id};
   }
-  return unreadCount;
+  return counts;
 }
 
 /** Separate page payloads from global, permission-checked unread candidates. */

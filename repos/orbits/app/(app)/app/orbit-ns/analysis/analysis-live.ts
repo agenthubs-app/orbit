@@ -214,7 +214,7 @@ export function useNsAnalysisLive(data: NsAnalysisServerData, nowIso: string, en
   return {
     vm, snapshot, setSnapshot,
     insight: { query: insightQuery, setQuery: setInsightQuery, sort: insightSort, setSort: setInsightSort, goPage: insight.goPage, more: insight.more, hasMore: Boolean(insight.state?.mobileNext) },
-    dormant: { goPage: dormant.goPage, more: dormant.more, hasMore: Boolean(dormant.state?.mobileNext) },
+    dormant: { pending: open && !dormant.state, goPage: dormant.goPage, more: dormant.more, hasMore: Boolean(dormant.state?.mobileNext) },
   };
 }
 

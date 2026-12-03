@@ -1,12 +1,6 @@
 {
  "_schema": "\"<grid-view>\": { \"<band>\": \"[data] / [raster] / [contrast] 看过该带三联图后写的具体理由\" }",
  "_note": "NSW5 三语（电脑）。设计稿三语页把画框里所有日文文本节点按 i18n 词典翻译（含示例数据：人名以外的任务标题、备忘、AI 句子等）；产品里这些是数据（shared/mock/ns-design 示例数据 = 设计稿日文原文，真实环境 = 用户 / AI 按其语言写的内容），不随界面语言翻译 → 记 [data]。界面文字（NsText）不一致的已按词典改产品。",
- "W-NS-OV-01L-ZH-1440-light": {
-  "6": "[data] 同 ja 套件 attribution-NS-network-overlays.json：设计稿 network-detail 画板里的底页（人物ページ）連絡先卡只画 3 行，产品底页 = 人物ページ示例数据 4 行（多一行 misaki_tk），多出的一行连同卡底阴影在遮罩下超过阈值。浮层本身无差。"
- },
- "W-NS-OV-01L-EN-1440-light": {
-  "6": "[data] 同 ja 套件 attribution-NS-network-overlays.json：设计稿 network-detail 画板里的底页（人物ページ）連絡先卡只画 3 行，产品底页 = 人物ページ示例数据 4 行（多一行 misaki_tk），多出的一行连同卡底阴影在遮罩下超过阈值。浮层本身无差。"
- },
  "W-NS-CT-02L-ZH-1440-light": {
   "2": "[data] 已看 T1/desktop-final 对应三联图 200–300：无プラン人物示例的 why.text 与 timeline.body 保持 shared/mock/ns-design/contact.ts 中的日文数据（“あなたが求めている…”、“ピッチ資料を送付…”）；设计示例使用另一份中文说明。字段均为 VM 数据 string，非界面 NsText；标题、操作和布局不豁免。",
   "5": "[data] 已看同视图三联图 500–600：个人资料卡 offering / seeking 数据字符串（シード〜シリーズA、製造業 × SaaS 等）在产品保持 fixture 原文，设计侧示例已译中文。只归因数据文字，卡片、字段标签和排版不豁免。"

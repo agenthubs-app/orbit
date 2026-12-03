@@ -11,6 +11,7 @@
 <script src="../../kit/ns.js?v=21"></script>
 <script src="../../kit/ns-check.js?v=36"></script>
 <link rel="stylesheet" href="../../kit/ns.css?v=106">
+<link rel="stylesheet" href="../../kit/ns-ext-empty0.css?v=1">
 </head>
 <body>
 <div class="doc">
@@ -36,6 +37,24 @@
   <div style="height:18px"></div>
   <div class="lab n">イベント · 探す · 深色（B+）</div>
   <div class="m3 norail refined dkB dkB2 f1" id="eD" data-theme="dark"></div>
+  <div style="height:28px"></div>
+  <div class="box">
+    <h3>12-01 补画 · 新用户（参加 0、没有关注的主催）</h3>
+    <ol>
+      <li>入口：注册 + 引导后第一次点左导航「イベント」。条件：没有报名中的活动（参加予定 0）、没有关注的主催。手机版已有「イベント · 新用户（参加 0）」，这里与它一致。</li>
+      <li>问题（产品现状）：右列「参加予定」「フォロー中の主催」两张卡都隐藏，只剩「URL で評価」一张短卡，下面是一整列空白。</li>
+      <li>对标 Luma（Discover 页：没关注任何日历时，右侧仍保留「Following」区，写一句关注后这里会出现什么）/ Peatix：发现页照常，个人区块给一句下一步而不是消失。</li>
+      <li>页头：主数字 0 件 参加予定；「参加 n 回」和「次 …」上下文不画（没有可说的）。页签「参加イベント」不带数字；探す 的搜索与 これから · 開催済み · 場所 · テーマ 照常。</li>
+      <li>左列：活动卡照常。第一张不再挂「参加予定」牌；事实里去掉「前回会った人」（新用户没有见过的人，只列 あなたの業界の人 / 投資家）。「最近終わったイベント」照常，但不写「参加しました · 会った人」（没参加过），只列 あなたの業界の人。</li>
+      <li>右列：「参加予定」卡不画（同手机：没报名就没有准备清单，第一次报名后出现在最上面）；「URL で評価」照常；「フォロー中の主催」保留 = 一句「主催をフォローすると、次回の告知がここに出ます」+ 两行淡色示例（与手机同一句、同两行，不可点，「すべて見る ›」不画）。</li>
+    </ol>
+  </div>
+  <div style="height:16px"></div>
+  <div class="lab n">イベント · 新用户（参加 0）· 浅色</div>
+  <div class="m3 norail refined f1" id="eL0" data-theme="light"></div>
+  <div style="height:18px"></div>
+  <div class="lab n">イベント · 新用户（参加 0）· 深色（B+）</div>
+  <div class="m3 norail refined dkB dkB2 f1" id="eD0" data-theme="dark"></div>
 </div>
 <script>
 {
@@ -90,6 +109,51 @@ const html = side + `
 </section>`;
 document.getElementById('eL').innerHTML = html;
 document.getElementById('eD').innerHTML = html;
+}
+</script>
+<script>
+/* 12-01 补画 · イベント 新用户（参加 0、没有关注的主催）：只追加在末尾 */
+{
+const I = (n) => ic(n);
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント', 1], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+const PX = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
+const EV0 = [
+  [PX(29241211), '12', '6', '日中創業交流会 Vol.5 · 東京', '12/6（土）18:30 · 勝どき', '', '', [['users', 'あなたの業界の人', 12], ['target', '投資家', 4]], 48, '日中创新创业协会', ''],
+  [PX(19020778), '12', '11', 'CFO Night Tokyo vol.19', '12/11（木）19:00 · 丸の内', '', '', [['target', '投資家', 9], ['users', 'あなたの業界の人', 6]], 62, 'CFO Night 実行委員会', ''],
+  [PX(31409472), '1', '15', 'SaaS Summit 2027', '1/15（木）終日 · 品川', 'warn', '早割あと 2 日', [['users', 'あなたの業界の人', 38], ['target', '投資家', 21]], 410, 'SaaS Summit', ''],
+  [PX(19020778), '6', '21', '第4回 中日创业交流会', '6/21（土）18:30 · 勝どき', '', '終了', [['users', 'あなたの業界の人', 7]], 41, '日中创新创业协会', 'past'],
+  [PX(31409472), '5', '24', '第3回 中日创业交流会', '5/24（日）14:00 · 銀座', '', '終了', [['users', 'あなたの業界の人', 6]], 36, '日中创新创业协会', 'past'],
+  [PX(29241211), '4', '25', '第2回 中日创业交流会', '4/25（土）18:30 · 勝どき', '', '終了', [['users', 'あなたの業界の人', 5]], 33, '日中创新创业协会', 'past'],
+];
+const card = ([img, m, d, t, w, sc, st, fx, n, host, past]) => `<div class="card hov ec ${past}"><div class="cv" style="background-image:url('${img}')"><span class="dtc"><small>${m}月</small><b>${d}</b></span>${st ? `<span class="st ${sc}">${st}</span>` : ''}</div>
+  <div class="bd"><b>${t}</b><span class="w">${ic('clock')}${w}</span>
+    <div class="fx">${fx.map(([i, l, v]) => `<span>${ic(i)}${l}${v !== '' ? ` <b>${v}</b> 人` : ''}</span>`).join('')}</div>
+    <div class="ft"><span>参加 ${n} 名</span><span>${host}</span></div></div></div>`;
+const fresh = () => side + `
+<section class="main3" style="--rcol:340px">
+  <div class="phd">
+    <div class="r1"><h2>イベント</h2><span class="sp"></span></div>
+    <div class="r2"><div class="hm"><b class="num">0</b><span class="u">件 参加予定</span></div></div>
+  </div>
+  <div class="ptabs"><span class="seg3"><span class="on">探す</span><span>参加イベント</span><span>評価</span></span><span class="sp"></span><div class="tb"><span class="lsrch">${I('search')}イベント名・主催・場所で検索<kbd>/</kbd></span><span class="srcs"><span class="on">これから</span><span>開催済み</span><span>すべて</span><span>${I('pin')}場所</span></span><span class="fbtn">${I('sliders')}テーマ</span></div></div>
+  <div class="grid em0">
+    <div class="col"><div class="evgrid">${EV0.slice(0, 3).map(card).join('')}<div class="gdiv"><span>最近終わったイベント</span><a>開催済みをすべて見る${I('right')}</a></div>${EV0.slice(3).map(card).join('')}</div></div>
+    <div class="col">
+      <div class="card assess">
+        <div class="ch"><b>URL で評価</b><span class="sp"></span></div>
+        <div class="in2">${I('link')}<span>Peatix・connpass の URL を貼る</span><span class="sp"></span><span class="btn3 p">評価</span></div>
+        <p>このイベントに行く価値があるか、あなたの目標と参加者の情報から確かめます。</p>
+      </div>
+      <div class="card">
+        <div class="ch"><b>フォロー中の主催</b><span class="sp"></span></div>
+        <p class="em0-note">主催をフォローすると、次回の告知がここに出ます</p>
+        <div class="em0-smp">${[['主催の名前', '次回 · 申込受付中'], ['主催の名前', '次回は未定']].map(([n, sub]) => `<div class="hostf"><span class="avM"></span><div class="m"><b>${n}</b><span>${sub}</span></div></div>`).join('')}</div>
+      </div>
+    </div>
+  </div>
+</section>`;
+document.getElementById('eL0').innerHTML = fresh();
+document.getElementById('eD0').innerHTML = fresh();
 }
 </script>
 </body>

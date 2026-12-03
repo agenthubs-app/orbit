@@ -1,5 +1,5 @@
 /**
- * 2026-11-26 用户定：报名时确认的自我介绍显示给这场活动的其他参会者（参会者详情「自己紹介（参加用プロフィール）」）。
+ * ALG-A #4: participant introductions read the current public profile; registration/visibility rules remain in force.
  * 可见范围 = 现有 event_attendees 判定：看的人与被看的人都必须是这场活动的有效报名（rsvped）；主办方的参会者详情不走这里。
  * 一次查询带出介绍（不多一次往返）；改了即时反映，取消即消失；没写介绍 = 缺位（intro null）。
  */
@@ -17,7 +17,7 @@ import { createJoinService, type JoinPorts } from "../../features/events/journey
 import { eventsJourneyCopy } from "../../app/(app)/app/orbit-2026/copy/eventsJourney";
 
 type Status = "rsvped" | "cancelled" | "pending_review" | "rejected";
-/** A tiny stand-in for the two tables the owner query reads (membership heads + orbit_records eventJoinIntros). */
+/** Stand-in for membership heads + current account profiles. */
 function world() {
   const heads = new Map<string, { actorId: string; status: Status }>();
   const intros = new Map<string, string>();
@@ -28,7 +28,7 @@ function world() {
     const head = heads.get(participantId!);
     // The SQL filters status = 'rsvped'; the stand-in does the same.
     if (!head || head.status !== "rsvped" || eventId !== VENUE_RECORD_EVENT_ID) return { rows: [] };
-    return { rows: [{ actor_id: head.actorId, join_intro: intros.get(head.actorId) ?? null }] };
+    return { rows: [{ actor_id: head.actorId, current_intro: intros.get(head.actorId) ?? null }] };
   };
   return { heads, intros, query, sql };
 }
@@ -52,7 +52,7 @@ function serviceFor(w: ReturnType<typeof world>, viewerRegistered: (actorId: str
   });
 }
 
-test("one query reads the registrant and their confirmed self-introduction (rsvped only, this event's record)", async () => {
+test("one query reads the registrant and their current public introduction (rsvped only)", async () => {
   const w = world();
   w.heads.set("pp-wang", { actorId: "u-wang", status: "rsvped" });
   w.intros.set("u-wang", "上海の VC で日本のスタートアップに投資しています。");
@@ -60,8 +60,8 @@ test("one query reads the registrant and their confirmed self-introduction (rsvp
   assert.match(w.sql[0]!, /collection_name = 'profiles'/, "the current profile name comes in the same statement");
   assert.equal(w.sql.length, 1, "no extra round trip for the intro");
   assert.match(w.sql[0]!, /h\.status = 'rsvped'/);
-  assert.match(w.sql[0]!, /collection_name = 'eventJoinIntros'/);
-  assert.match(w.sql[0]!, /payload ->> 'eventId' = h\.event_id/, "only the intro written for this event");
+  assert.doesNotMatch(w.sql[0]!, /eventJoinIntros/);
+  assert.match(w.sql[0]!, /publicProfile,bio/, "current public profile introduction");
   assert.match(w.sql[0]!, /lifecycle_state <> 'deleted'/);
 });
 

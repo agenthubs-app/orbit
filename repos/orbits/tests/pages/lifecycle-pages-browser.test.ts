@@ -13,7 +13,7 @@ test("real browser navigates bounded followup groups without hydration reads or 
     const row=i=>({id:"t"+i,title:"Task "+i,status:"open",contactId:"c",connectionId:"cn",contactName:"Contact",organization:"Org",relationshipStage:"active",operationHref:"/app/contacts/c",updatedAt:"2026-09-25T00:00:00Z"});
     const model={state:failed?"unavailable":"success",sourceLabel:"pages",currentTasks:failed?[]:Array.from({length:30},(_,i)=>row(i+(next?30:0))),historyTasks:[],orphanTasks:[],currentCount:failed?0:10000,historyCount:0,orphanCount:0,pagination:{current:{nextHref:next?null:"/app/tasks?current=signed-cursor",firstHref:next?"/app/tasks":null},history:{nextHref:null,firstHref:null},orphan:{nextHref:null,firstHref:null}}};
     createRoot(document.getElementById("root")).render(<RelationshipLifecycleTasksSection model={model}/>);
-  ` }, bundle: true, write: false, format: "iife", platform: "browser", jsx: "automatic", define: { "process.env.NODE_ENV": '"test"' } });
+  ` }, bundle: true, write: false, format: "iife", platform: "browser", jsx: "automatic", define: { "process.env": '{"NODE_ENV":"test"}' } /* Next 16.4 读 process.env.__NEXT_*；整体替换，同 Next 正式构建 */ });
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage(); const errors: string[] = [];

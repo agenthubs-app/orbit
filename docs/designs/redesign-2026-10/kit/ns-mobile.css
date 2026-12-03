@@ -1772,3 +1772,14 @@ html body .m3.m3.mw.refined:not([data-theme="dark"]) { --pg: #F3F1EC; background
 /* 底部 Tab：保持原来的白色胶囊（11-30 用户：「导航栏为白色，就是原来的颜色」），不在这里覆盖 */
 html body .m3.m3.mw.refined:not([data-theme="dark"]) .mw-shell .avM.self.hum { box-shadow: 0 0 0 1px rgba(60,40,20,.08), 0 2px 6px -2px rgba(60,40,20,.25) !important; }
 html body .m3.m3.mw.refined:not([data-theme="dark"]) .mw-v .lsrch + .ib3 { border-radius: 12px !important; }
+/* 12-02 用户定：手机首页「今日やること」每行固定一行（对标 iOS リマインダー），骨架行同高，加载→内容不跳。
+   .mw-row.t.l1 = 44 高（不随内容变）：勾选圈 18 · 种类 Tag（不缩）· 标题 14/400 一行，放不下 = 末尾省略号 · 右 = 期限（过期 = 日期 600 + 「期限切れ」同一行）
+   .mw-sk.l1   = 同一行的骨架：18 圆 + 标题条（宽度给 %）+ 右侧 32 宽期限条，也是 44 高 */
+html .m3.mw .card.mw-list .mw-row.t.l1 { grid-template-columns: 18px minmax(0, 1fr) auto; height: 44px; min-height: 0; padding: 0; box-sizing: border-box; align-items: center; }
+html .m3.mw .mw-row.t.l1 .m { display: flex; align-items: center; gap: 6px; min-width: 0; }
+html .m3.mw .mw-row.t.l1 .m > .ptag { flex: none; }
+html .m3.mw .mw-row.t.l1 .m > b { flex: 0 1 auto; min-width: 0; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .m3.mw .mw-row.t.l1 .r.one { display: flex; align-items: baseline; gap: 4px; }
+html .m3.mw .mw-sk.l1 { grid-template-columns: 18px minmax(0, 1fr) 32px; height: 44px; min-height: 0; padding: 0; box-sizing: border-box; }
+html .m3.mw .mw-sk.l1 > .bone.c { width: 18px; height: 18px; }
+html .m3.mw .mw-sk.l1 > .bone:last-child { width: 32px; justify-self: end; }

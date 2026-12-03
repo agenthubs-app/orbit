@@ -32,10 +32,11 @@ test("people-only empty state excludes conversation hits without mutating the an
  assert.equal(searchResultForFilter(null,"people"),null);
 });
 
-test("⌘K keeps the old CommandPalette unless the search key is on (production never gets the new panel yet)",async()=>{
+test("⌘K uses the new panel only when the search key is on (12-02: search is live-ready, so production follows ORBIT_NS)",async()=>{
  const { nsEnabledPages } = await import("../../app/(app)/app/orbit-ns/ns-routes");
  const { nsUsesNewPalette } = await import("../../app/(app)/app/orbit-ns/ns-pages-context");
- assert.equal(nsUsesNewPalette(nsEnabledPages({ORBIT_NS:"all",NODE_ENV:"production",ORBIT_REDESIGN_MOCK:"all"})),false);
+ assert.equal(nsUsesNewPalette(nsEnabledPages({ORBIT_NS:"all",NODE_ENV:"production",ORBIT_REDESIGN_MOCK:"all"})),true);
+ assert.equal(nsUsesNewPalette(nsEnabledPages({ORBIT_NS:"network,home",NODE_ENV:"production"})),false);
  assert.equal(nsUsesNewPalette(nsEnabledPages({ORBIT_NS:"network,home",NODE_ENV:"development",ORBIT_REDESIGN_MOCK:"all"})),false);
  assert.equal(nsUsesNewPalette(nsEnabledPages({ORBIT_NS:"search",NODE_ENV:"development",ORBIT_REDESIGN_MOCK:"ns-search"})),true);
  // NsShell wires both branches off that one switch: the new hook stays inert, the old palette renders.

@@ -1,0 +1,1060 @@
+[
+  {
+    "key": "nd-9-light-page",
+    "band": 10,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0312,
+    "evidenceRoot": "/tmp/orbit-AA/gate-second"
+  },
+  {
+    "key": "nd-9-light-page",
+    "band": 9,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0244,
+    "evidenceRoot": "/tmp/orbit-AA/gate-second"
+  },
+  {
+    "key": "nd-9-dark-page",
+    "band": 9,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.044,
+    "evidenceRoot": "/tmp/orbit-AA/gate-second"
+  },
+  {
+    "key": "nd-9-dark-page",
+    "band": 10,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0291,
+    "evidenceRoot": "/tmp/orbit-AA/gate-second"
+  },
+  {
+    "key": "nd-19-light-sheet",
+    "band": 4,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0591,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-19-light-sheet",
+    "band": 7,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0206,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-19-dark-sheet",
+    "band": 4,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0574,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-18-light-sheet",
+    "band": 3,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0262,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-18-light-sheet",
+    "band": 4,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0468,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-18-light-sheet",
+    "band": 11,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0309,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-18-dark-sheet",
+    "band": 3,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0289,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-18-dark-sheet",
+    "band": 4,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0449,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-18-dark-sheet",
+    "band": 11,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0251,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-light-page",
+    "band": 9,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0244,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-light-page",
+    "band": 10,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0312,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-light-page",
+    "band": 12,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0252,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-light-page",
+    "band": 16,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0281,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-light-page",
+    "band": 18,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0278,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-light-page",
+    "band": 21,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0633,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-light-toast",
+    "band": 0,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0436,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-dark-page",
+    "band": 9,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0385,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-dark-page",
+    "band": 10,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0347,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-dark-page",
+    "band": 12,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0262,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-dark-page",
+    "band": 16,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0326,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-dark-page",
+    "band": 18,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0313,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-dark-page",
+    "band": 21,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0655,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-20-dark-toast",
+    "band": 0,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0436,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-21-light-sheet",
+    "band": 4,
+    "dxDevicePixels": 1,
+    "dyDevicePixels": 0,
+    "raw": 0.0741,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-21-dark-sheet",
+    "band": 4,
+    "dxDevicePixels": 1,
+    "dyDevicePixels": 0,
+    "raw": 0.0693,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-22-light-page",
+    "band": 9,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0244,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-22-light-page",
+    "band": 10,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0312,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-22-light-page",
+    "band": 16,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0492,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-22-light-page",
+    "band": 17,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0225,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-22-dark-page",
+    "band": 9,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0385,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-22-dark-page",
+    "band": 10,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0347,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-22-dark-page",
+    "band": 16,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0497,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-22-dark-page",
+    "band": 17,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0218,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-11-y550-light-page",
+    "band": 10,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 1,
+    "raw": 0.0865,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-11-y550-light-page",
+    "band": 15,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.031,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-11-y550-dark-page",
+    "band": 10,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 1,
+    "raw": 0.0861,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-11-y550-dark-page",
+    "band": 15,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0304,
+    "evidenceRoot": "/tmp/orbit-AB/gate-second"
+  },
+  {
+    "key": "nd-12-y428-light-page",
+    "band": 2,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0215,
+    "evidenceRoot": "/tmp/orbit-AB/gate-note"
+  },
+  {
+    "key": "nd-12-y428-light-page",
+    "band": 15,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0279,
+    "evidenceRoot": "/tmp/orbit-AB/gate-note"
+  },
+  {
+    "key": "nd-12-y428-light-page",
+    "band": 18,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0955,
+    "evidenceRoot": "/tmp/orbit-AB/gate-note"
+  },
+  {
+    "key": "nd-12-y428-light-page",
+    "band": 19,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.1056,
+    "evidenceRoot": "/tmp/orbit-AB/gate-note"
+  },
+  {
+    "key": "nd-12-y428-dark-page",
+    "band": 2,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0204,
+    "evidenceRoot": "/tmp/orbit-AB/gate-note"
+  },
+  {
+    "key": "nd-12-y428-dark-page",
+    "band": 15,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0274,
+    "evidenceRoot": "/tmp/orbit-AB/gate-note"
+  },
+  {
+    "key": "nd-12-y428-dark-page",
+    "band": 18,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.1126,
+    "evidenceRoot": "/tmp/orbit-AB/gate-note"
+  },
+  {
+    "key": "nd-12-y428-dark-page",
+    "band": 19,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.1215,
+    "evidenceRoot": "/tmp/orbit-AB/gate-note"
+  },
+  {
+    "key": "nd-12-light-page",
+    "band": 3,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0248,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-12-light-page",
+    "band": 18,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0245,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-12-dark-page",
+    "band": 3,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0249,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-12-dark-page",
+    "band": 18,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0235,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-13-light-page",
+    "band": 12,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0729,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-13-light-page",
+    "band": 13,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0543,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-13-light-page",
+    "band": 14,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0776,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-13-light-page",
+    "band": 20,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 1,
+    "raw": 0.0918,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-13-light-page",
+    "band": 21,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0804,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-13-dark-page",
+    "band": 12,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0704,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-13-dark-page",
+    "band": 13,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0677,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-13-dark-page",
+    "band": 14,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0872,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-13-dark-page",
+    "band": 20,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.1071,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-13-dark-page",
+    "band": 21,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.099,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-14-light-page",
+    "band": 3,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0335,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-14-light-page",
+    "band": 8,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0922,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-14-light-page",
+    "band": 9,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.1162,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-14-light-page",
+    "band": 10,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.1599,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-14-light-page",
+    "band": 11,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0791,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-14-light-bar",
+    "band": 0,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0781,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-14-dark-page",
+    "band": 3,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0338,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-14-dark-page",
+    "band": 8,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0909,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-14-dark-page",
+    "band": 9,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.1144,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-14-dark-page",
+    "band": 10,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.1586,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-14-dark-page",
+    "band": 11,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0778,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-14-dark-bar",
+    "band": 0,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0806,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-light-page",
+    "band": 1,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0209,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-light-page",
+    "band": 3,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0298,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-light-page",
+    "band": 20,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0256,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-light-page",
+    "band": 21,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.1026,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-light-bar",
+    "band": 0,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0665,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-light-bar",
+    "band": 1,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0285,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-dark-page",
+    "band": 1,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0276,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-dark-page",
+    "band": 3,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0304,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-dark-page",
+    "band": 20,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0257,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-dark-page",
+    "band": 21,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.1018,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-dark-bar",
+    "band": 0,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.068,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-dark-bar",
+    "band": 1,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0254,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-16-light-page",
+    "band": 6,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0744,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-16-light-page",
+    "band": 13,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 1,
+    "raw": 0.1248,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-16-light-page",
+    "band": 14,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.1516,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-16-light-page",
+    "band": 15,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.1222,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-16-light-page",
+    "band": 17,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0906,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-16-light-page",
+    "band": 18,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0655,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-16-dark-page",
+    "band": 6,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0738,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-16-dark-page",
+    "band": 13,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 1,
+    "raw": 0.1242,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-16-dark-page",
+    "band": 14,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.1498,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-16-dark-page",
+    "band": 15,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.1208,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-16-dark-page",
+    "band": 17,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": -1,
+    "raw": 0.0901,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-16-dark-page",
+    "band": 18,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": -1,
+    "raw": 0.0644,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-11-y700-light-page",
+    "band": 5,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 1,
+    "raw": 0.0865,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-11-y700-light-page",
+    "band": 10,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.031,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-11-y700-light-page",
+    "band": 17,
+    "dxDevicePixels": 1,
+    "dyDevicePixels": 0,
+    "raw": 0.0456,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-11-y700-dark-page",
+    "band": 5,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 1,
+    "raw": 0.0861,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-11-y700-dark-page",
+    "band": 10,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0304,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-11-y700-dark-page",
+    "band": 17,
+    "dxDevicePixels": 1,
+    "dyDevicePixels": 0,
+    "raw": 0.0397,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-y160-light-page",
+    "band": 13,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0597,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-y160-light-page",
+    "band": 15,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0412,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-y160-light-page",
+    "band": 16,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.0473,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-y160-light-page",
+    "band": 18,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0211,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-y160-dark-page",
+    "band": 13,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0597,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-y160-dark-page",
+    "band": 15,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0408,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-y160-dark-page",
+    "band": 16,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.0464,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-15-y160-dark-page",
+    "band": 18,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0218,
+    "evidenceRoot": "/tmp/orbit-AB/gate-third"
+  },
+  {
+    "key": "nd-20-list-light-list",
+    "band": 0,
+    "dxDevicePixels": -1,
+    "dyDevicePixels": 0,
+    "raw": 0.0245,
+    "evidenceRoot": "/tmp/orbit-AB/gate-list-final"
+  },
+  {
+    "key": "nd-20-list-light-list",
+    "band": 1,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0205,
+    "evidenceRoot": "/tmp/orbit-AB/gate-list-final"
+  },
+  {
+    "key": "nd-20-list-light-list",
+    "band": 2,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0226,
+    "evidenceRoot": "/tmp/orbit-AB/gate-list-final"
+  },
+  {
+    "key": "nd-20-list-light-list",
+    "band": 5,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0446,
+    "evidenceRoot": "/tmp/orbit-AB/gate-list-final"
+  },
+  {
+    "key": "nd-20-list-dark-list",
+    "band": 0,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0279,
+    "evidenceRoot": "/tmp/orbit-AB/gate-list-final"
+  },
+  {
+    "key": "nd-20-list-dark-list",
+    "band": 1,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0206,
+    "evidenceRoot": "/tmp/orbit-AB/gate-list-final"
+  },
+  {
+    "key": "nd-20-list-dark-list",
+    "band": 2,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0256,
+    "evidenceRoot": "/tmp/orbit-AB/gate-list-final"
+  },
+  {
+    "key": "nd-20-list-dark-list",
+    "band": 5,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 0,
+    "raw": 0.0474,
+    "evidenceRoot": "/tmp/orbit-AB/gate-list-final"
+  },
+  {
+    "key": "nd-14-light-page",
+    "band": 15,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.0422,
+    "evidenceRoot": "/tmp/orbit-AB/gate-tnum-final",
+    "yRangePoints": "450-480"
+  },
+  {
+    "key": "nd-14-light-page",
+    "band": 16,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.0469,
+    "evidenceRoot": "/tmp/orbit-AB/gate-tnum-final",
+    "yRangePoints": "480-510"
+  },
+  {
+    "key": "nd-14-light-page",
+    "band": 17,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.0557,
+    "evidenceRoot": "/tmp/orbit-AB/gate-tnum-final",
+    "yRangePoints": "510-540"
+  },
+  {
+    "key": "nd-14-dark-page",
+    "band": 15,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.0409,
+    "evidenceRoot": "/tmp/orbit-AB/gate-tnum-final",
+    "yRangePoints": "450-480"
+  },
+  {
+    "key": "nd-14-dark-page",
+    "band": 16,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.046,
+    "evidenceRoot": "/tmp/orbit-AB/gate-tnum-final",
+    "yRangePoints": "480-510"
+  },
+  {
+    "key": "nd-14-dark-page",
+    "band": 17,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.0543,
+    "evidenceRoot": "/tmp/orbit-AB/gate-tnum-final",
+    "yRangePoints": "510-540"
+  },
+  {
+    "key": "nd-15-light-page",
+    "band": 19,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.0554,
+    "evidenceRoot": "/tmp/orbit-AB/gate-tnum-final",
+    "yRangePoints": "570-600"
+  },
+  {
+    "key": "nd-15-dark-page",
+    "band": 19,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.0544,
+    "evidenceRoot": "/tmp/orbit-AB/gate-tnum-final",
+    "yRangePoints": "570-600"
+  },
+  {
+    "key": "nd-15-y160-light-page",
+    "band": 12,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.0532,
+    "evidenceRoot": "/tmp/orbit-AB/gate-tnum-final",
+    "yRangePoints": "360-390"
+  },
+  {
+    "key": "nd-15-y160-dark-page",
+    "band": 12,
+    "dxDevicePixels": 0,
+    "dyDevicePixels": 1,
+    "raw": 0.0522,
+    "evidenceRoot": "/tmp/orbit-AB/gate-tnum-final",
+    "yRangePoints": "360-390"
+  }
+]

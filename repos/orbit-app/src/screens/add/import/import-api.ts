@@ -87,3 +87,11 @@ export function useImportApi(): ImportApi {
 }
 
 export { utf8 };
+
+/** A3: existing CSV column mapping endpoint, using the shared receipt decoder. */
+export async function remapImportBatch(client: OrbitApiClient,id:string,mapping:import("../../../api/contract/contact-import").ContactImportMapping):Promise<AddResult<ContactImportBatchView>> {
+ const result=await client.patch<unknown>(batchPath(id),{body:{mapping}});
+ if(!result.success)return {ok:false,failure:addFailureOf(result)};
+ const parsed=contactImportBatchResponseSchema.safeParse(result.data);
+ return parsed.success?{ok:true,data:parsed.data.batch}:{ok:false,failure:{kind:"other",reason:"UNREADABLE",status:result.status}};
+}

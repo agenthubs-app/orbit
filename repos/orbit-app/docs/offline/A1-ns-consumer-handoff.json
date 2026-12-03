@@ -1,0 +1,41 @@
+{
+  "batch": "A1",
+  "sharedFiles": [
+    "src/data/offline-read/route-domain-inventory.ts",
+    "scripts/audit-offline-read-surfaces.ts"
+  ],
+  "consumerAliases": [
+    {
+      "from": "src/screens/tasks/TaskDetailScreen.tsx",
+      "to": "src/ns/pages/task-detail/NsTaskDetailScreen.tsx"
+    }
+  ],
+  "additionalReads": [
+    "GET /api/contacts/:id",
+    "GET /api/events/:id",
+    "GET /api/notes/:id",
+    "GET /api/tasks/:id/activities"
+  ],
+  "computedPaths": {
+    "src/ns/pages/task-detail/NsTaskDetailScreen.tsx:95": [
+      "/api/tasks/:id"
+    ],
+    "src/ns/pages/task-detail/NsTaskDetailScreen.tsx:96": [
+      "/api/reminders"
+    ],
+    "src/screens/ai/AiConversationScreen.tsx:557": [
+      "/api/ai/conversations",
+      "/api/ai/conversations/:id"
+    ]
+  },
+  "evidence": "/tmp/orbit-A1-resume/offline-final.log",
+  "note": "A1 registrations applied. NS iOrbit imports the original controller, so reads/writes remain audited at the original consumer and line 557; do not register duplicate NS transports. Task detail adds the legacy controller surfaces and four linked-record reads without widening policies. Original registrations remain while their consumers remain. Global audit still has pre-existing failures outside A1; see A1-resume-report.md.",
+  "status": "implemented",
+  "sharedControllers": [
+    {
+      "screen": "src/ns/pages/iorbit/NsIOrbitConversationScreen.tsx",
+      "hook": "useAiConversationController",
+      "consumerFile": "src/screens/ai/AiConversationScreen.tsx"
+    }
+  ]
+}

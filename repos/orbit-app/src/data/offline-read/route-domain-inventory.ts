@@ -173,6 +173,82 @@ function surfaceFrom([consumerFile, method, endpointTemplate]: SurfaceKey): Read
 }
 
 const surfaceKeys: readonly SurfaceKey[] = [
+  // C4: static usePlanApi closure for the three NS consumers; transport stays in plan-api.
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","GET","/api/profile"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","DELETE","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","DELETE","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","DELETE","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","GET","/api/agent/plans/drafts/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","GET","/api/agent/plans/intakes"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","GET","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","GET","/api/agent/plans/legacy"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","GET","/api/agent/plans/legacy/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","GET","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","GET","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","GET","/api/agent/plans/v2/quota"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","GET","/api/agent/plans/v2/summary"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","PATCH","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","PATCH","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","POST","/api/agent/plans/drafts/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","POST","/api/agent/plans/goal-kind"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","POST","/api/agent/plans/intakes"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","POST","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","POST","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","POST","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","POST","/api/agent/plans/v2/pending/:id"],
+  ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","POST","/api/contacts/:id/facts"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","DELETE","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","DELETE","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","DELETE","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","GET","/api/agent/plans/drafts/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","GET","/api/agent/plans/intakes"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","GET","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","GET","/api/agent/plans/legacy"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","GET","/api/agent/plans/legacy/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","GET","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","GET","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","GET","/api/agent/plans/v2/quota"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","GET","/api/agent/plans/v2/summary"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","PATCH","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","PATCH","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","POST","/api/agent/plans/drafts/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","POST","/api/agent/plans/goal-kind"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","POST","/api/agent/plans/intakes"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","POST","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","POST","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","POST","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","POST","/api/agent/plans/v2/pending/:id"],
+  ["src/ns/pages/task-plan/NsPlanTypeScreen.tsx","POST","/api/contacts/:id/facts"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","DELETE","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","DELETE","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","DELETE","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","GET","/api/agent/plans/drafts/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","GET","/api/agent/plans/intakes"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","GET","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","GET","/api/agent/plans/legacy"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","GET","/api/agent/plans/legacy/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","GET","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","GET","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","GET","/api/agent/plans/v2/quota"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","GET","/api/agent/plans/v2/summary"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","PATCH","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","PATCH","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","POST","/api/agent/plans/drafts/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","POST","/api/agent/plans/goal-kind"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","POST","/api/agent/plans/intakes"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","POST","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","POST","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","POST","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","POST","/api/agent/plans/v2/pending/:id"],
+  ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","POST","/api/contacts/:id/facts"],
+  // A3: network-add Screens reuse add-api/import-api/invite-api/suggestions-api transports below.
+  // The added remapImportBatch export uses the existing import-api PATCH /api/contacts/import/:id surface.
+  // Private card images use native Image URI + Cookie + reload; the transport AST audit does not enumerate Image URIs.
+  // A2: the direct summary/profile reads and existing manual task creation.
+  ["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/contacts/summary"],
+  ["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/profile"],
+  ["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/tasks"],
+
   ["src/ns/pages/events/NsEventsScreen.tsx","GET","/api/events/discover"],
   ["src/ns/pages/events/NsEventsScreen.tsx","GET","/api/events/mine"],
   ["src/ns/pages/home/NsHomeScreen.tsx","GET","/api/contacts/summary"],
@@ -849,6 +925,16 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/me/scheduled-tasks-api.ts","DELETE","/api/agent/automations/:id"],
   // agent-design AG16: a task's own reminder switch (online-only, like the rest of the task page).
   ["src/screens/me/scheduled-tasks-api.ts","PUT","/api/agent/automations/:id/reminder"],
+  // AA: NS network detail uses the existing contact/profile transport policies.
+  ["src/ns/pages/network-detail/NsContactEditScreen.tsx","GET","/api/contacts/:id"],
+  ["src/ns/pages/network-detail/NsContactEditScreen.tsx","PATCH","/api/contacts/:id"],
+  ["src/ns/pages/network-detail/NsContactEditScreen.tsx","PATCH","/api/contacts/:id/fields"],
+  ["src/ns/pages/network-detail/NsContactLogScreen.tsx","GET","/api/contacts/:id"],
+  ["src/ns/pages/network-detail/NsContactLogScreen.tsx","GET","/api/contacts/memo-event-options"],
+  ["src/ns/pages/network-detail/NsContactLogScreen.tsx","GET","/api/profile"],
+  ["src/ns/pages/network-detail/NsContactLogScreen.tsx","PATCH","/api/contacts/:id"],
+  ["src/ns/pages/network-detail/NsContactReachScreen.tsx","GET","/api/contacts/:id"],
+  ["src/ns/pages/network-detail/NsContactReachScreen.tsx","POST","/api/contacts/:id/reconnect-draft"],
   // R11a 人脈（一覧・連絡先詳細・編集・削除）。
   ["src/screens/network/ContactEditScreen.tsx","GET","/api/contacts/:id"],
   ["src/screens/network/ContactEditScreen.tsx","PATCH","/api/contacts/:id"],
@@ -989,6 +1075,24 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/schedule/PersonalScheduleScreen.tsx","PATCH","/api/schedule-items/:id"],
   ["src/screens/schedule/PersonalScheduleScreen.tsx","POST","/api/schedule-items"],
   ["src/screens/schedule/PersonalScheduleScreen.tsx","POST","/api/schedule-items/:id"],
+  // C2: calendar previews reuse existing meeting/contact reads and personal deletion policies.
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","DELETE","/api/schedule-items"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","DELETE","/api/schedule-items/:id"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","GET","/api/appointments/:id"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","GET","/api/appointments/:id/details"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","GET","/api/contacts/:id"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","GET","/api/schedule-items"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","GET","/api/schedule-items/:id"],
+  ["src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx","GET","/api/schedule-items/:id/meeting-details"],
+  // C2: same personal-schedule transport and offline-write policies; original editor remains.
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","GET","/api/schedule-items"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","GET","/api/schedule-items/:id"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","DELETE","/api/schedule-items"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","DELETE","/api/schedule-items/:id"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","PATCH","/api/schedule-items"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","PATCH","/api/schedule-items/:id"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","POST","/api/schedule-items"],
+  ["src/ns/pages/task-calendar/NsPersonalScheduleScreen.tsx","POST","/api/schedule-items/:id"],
   ["src/screens/schedule/ScheduleEventPreviewScreen.tsx","GET","/api/events/public/:id"],
   // Sprint 0115: the calendar reads the device mirror; these are the browser's fallback reads when its mirror is unavailable.
   ["src/screens/schedule/schedule-calendar-source.web.ts","GET","/api/events/public"],
@@ -1009,6 +1113,18 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/tasks/TaskDetailScreen.tsx","PATCH","/api/reminders/:id"],
   ["src/screens/tasks/TaskDetailScreen.tsx","PATCH","/api/tasks/:id"],
   ["src/screens/tasks/TaskDetailScreen.tsx","POST","/api/reminders"],
+  // A1: NS detail/editor uses the same transport policies as the legacy task
+  // controller. IOrbit imports its original controller, so no second alias is needed.
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","GET","/api/reminders"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","GET","/api/tasks/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","DELETE","/api/tasks/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","PATCH","/api/reminders/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","PATCH","/api/tasks/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","POST","/api/reminders"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","GET","/api/contacts/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","GET","/api/events/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","GET","/api/notes/:id"],
+  ["src/ns/pages/task-detail/NsTaskDetailScreen.tsx","GET","/api/tasks/:id/activities"],
   ["src/hooks/useContactLabels.ts","GET","/api/contacts/labels"],
   ["src/screens/tasks/task-list-source.web.ts","GET","/api/tasks/page"],
   // UX-7: the one To-do list reads the open follow-ups' first page (page copy "relationship-tasks"/"open") via useOpenFollowUps.
@@ -1031,6 +1147,23 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/screens/todo/TodoScreen.tsx","POST","/api/task-suggestions/:id/snooze"],
   ["src/hooks/useTodayTaskPages.ts","GET","/api/tasks/page"],
   ["src/view-models/business-card-ingest.ts","PUT","/api/contact-drafts/business-card/batches/v2/:id/items/:id/content"],
+  // C3: To-do overlays reuse the existing route transport policies.
+  ["src/ns/pages/task-todo/useNsTaskFollowups.ts","GET","/api/relationship-tasks/page"],
+  ["src/ns/pages/task/NsTaskScreen.tsx","GET","/api/relationship-tasks/page"],
+  ["src/ns/pages/task-todo/NsTaskDraftScreen.tsx","GET","/api/todo/page"],
+  ["src/ns/pages/task-todo/NsTaskFollowScreen.tsx","GET","/api/connections/:id/lifecycle"],
+  ["src/ns/pages/task-todo/NsTaskFollowScreen.tsx","POST","/api/connections/:id/lifecycle"],
+  ["src/ns/pages/task-todo/NsTaskFollowScreen.tsx","POST","/api/encounters"],
+  ["src/ns/pages/task-todo/NsTaskMoveScreen.tsx","GET","/api/tasks/:id"],
+  ["src/ns/pages/task-todo/NsTaskMoveScreen.tsx","PATCH","/api/tasks/:id"],
+  ["src/ns/pages/task-todo/NsTaskNoteScreen.tsx","PATCH","/api/contacts/:id"],
+  ["src/ns/pages/task-todo/ns-task-todo-handoff.ts","GET","/api/tasks/:id"],
+  ["src/ns/pages/task-todo/ns-task-todo-handoff.ts","PATCH","/api/tasks/:id"],
+  ["src/ns/pages/task-todo/ns-task-todo-handoff.ts","POST","/api/encounters"],
+  // NS colleague start
+  ["src/ns/pages/auth/NsAuthScreen.tsx","POST","/api/auth/password-reset/request"],
+  ["src/ns/pages/auth/NsPasswordResetScreen.tsx","POST","/api/auth/password-reset/confirm"],
+  // NS colleague end
 ] as const;
 
 const deviceDraftRead: ReadSurface = {
@@ -1043,10 +1176,44 @@ const deviceDraftWrite: ReadSurface = {
 };
 
 export const surfaces: readonly ReadSurface[] = [
+  // D3a: the settings usage/account readers reuse the existing account policy.
+  surfaceFrom(["src/ns/pages/settings/NsSettingsScreens.tsx", "GET", "/api/account/me"]),
+  surfaceFrom(["src/ns/pages/settings/NsSettingsScreens.tsx", "GET", "/api/account/usage"]),
   ...surfaceKeys.map(surfaceFrom),
+  // A2: delegated plan API calls inherit its online-only secret policy.
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "DELETE", "/api/agent/plans/intakes/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "DELETE", "/api/agent/plans/v2/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "DELETE", "/api/agent/plans/v2/:id/types/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/drafts/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/intakes"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/intakes/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/legacy"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/legacy/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/v2/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/v2/:id/types/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/v2/quota"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/v2/summary"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "PATCH", "/api/agent/plans/intakes/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "PATCH", "/api/agent/plans/v2/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/drafts/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/goal-kind"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/intakes"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/intakes/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/v2/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/v2/:id/types/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/v2/pending/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/contacts/:id/facts"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
   surfaceFrom(['src/api/endpoints.ts', 'GET', '/api/relationship-signals/email-calendar']),
   deviceDraftRead,
   deviceDraftWrite,
+  // NS colleague start
+  // The start cutover consumes the same plan client and keeps its online-only policy.
+  ...surfaceKeys.filter(([file]) => file === "src/screens/guide/StartGuideScreen.tsx")
+    .map((entry) => ({ ...surfaceFrom(entry), consumerFile: "src/ns/pages/start/NsStartScreen.tsx" })),
+  // The new list searches and paginates the same online-only organizer resource.
+  ...surfaceKeys.filter(([file, method, path]) => file === "src/screens/host/host-api.ts" && method === "GET" && path === "/api/host/center")
+    .map((entry) => ({ ...surfaceFrom(entry), consumerFile: "src/ns/pages/host-center/NsHostCenterScreen.tsx" })),
+  // NS colleague end
 ];
 
 export function matchTemplate(template: string, path: string): boolean {

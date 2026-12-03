@@ -80,7 +80,7 @@ export function validateRecommendations(input: {
       if (!Number.isFinite(recommendation.score) || recommendation.score < 0 || recommendation.score > 100) {
         invalid("invalid_score");
       }
-      if (!Array.isArray(recommendation.reasons) || recommendation.reasons.length === 0 || !recommendation.reasons.every(nonEmpty)) {
+      if (!Array.isArray(recommendation.reasons) || !recommendation.reasons.every(nonEmpty)) {
         invalid("invalid_reasons");
       }
       if (!Array.isArray(recommendation.icebreakers) || recommendation.icebreakers.length !== 2 || !recommendation.icebreakers.every(nonEmpty)) {

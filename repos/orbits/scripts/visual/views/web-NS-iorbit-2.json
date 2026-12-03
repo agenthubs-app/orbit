@@ -1,0 +1,655 @@
+{
+  "_note": "N1/N1b: all 52 iOrbit secondary views remain listed. N1b implements #11–13/#15/#17/#21; #14 remains skipped by coordinator decision (real protocol has three phases). nsio is fixture-only.",
+  "defaults": {
+    "app-origin": "http://localhost:3043",
+    "login": "qa@orbit.test",
+    "grid": 100,
+    "steps": [
+      {
+        "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+      },
+      {
+        "reload": true
+      },
+      {
+        "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading]))"
+      }
+    ],
+    "attribution": "scripts/visual/attribution-NS-iorbit-2.json"
+  },
+  "sources": [
+    "repos/orbits/app/(app)/app/orbit-ns/iorbit/**",
+    "repos/orbits/shared/mock/ns-design/iorbit-secondary.ts",
+    "repos/orbits/app/(app)/app/orbit-ns/overlays/ns-overlay.tsx",
+    "repos/orbits/shared/contract/ai-session-page.ts",
+    "repos/orbits/features/orbit-ai/storage/orbit-agent-chat-session-summary-page.ts"
+  ],
+  "views": [
+    {
+      "id": "W-NS-IO2-09L",
+      "app": "/app/agent?nsfx=chat&nsio=9",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 8,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]"
+    },
+    {
+      "id": "W-NS-IO2-09D",
+      "app": "/app/agent?nsfx=chat&nsio=9",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 8,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-IO2-09ML",
+      "app": "/app/agent?nsfx=chat&nsio=9",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 16,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-09MD",
+      "app": "/app/agent?nsfx=chat&nsio=9",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 17,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-10L",
+      "app": "/app/agent?nsfx=chat&nsio=10",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 9,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]",
+      "steps": [
+        {
+          "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading]))"
+        },
+        {
+          "fill": [
+            ".ns-d .gl-ren input",
+            "CFO Night 12/11 の判断"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W-NS-IO2-10D",
+      "app": "/app/agent?nsfx=chat&nsio=10",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 9,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]",
+      "steps": [
+        {
+          "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading]))"
+        },
+        {
+          "fill": [
+            ".ns-d .gl-ren input",
+            "CFO Night 12/11 の判断"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W-NS-IO2-10ML",
+      "app": "/app/agent?nsfx=chat&nsio=10",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 18,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading]))"
+        },
+        {
+          "fill": [
+            ".ns-m .mw-form input",
+            "CFO Night 12/11 の判断"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W-NS-IO2-10MD",
+      "app": "/app/agent?nsfx=chat&nsio=10",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 19,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "fetch('/api/auth/session').then(r=>r.json()).then(s=>{if(s.user?.id)localStorage.setItem(`orbit.match-fields.confirmed:${s.user.id}`,'1')})"
+        },
+        {
+          "reload": true
+        },
+        {
+          "waitFor": ".ns-root[data-ns-shell-ready]:not(:has([data-ns-iorbit-loading]))"
+        },
+        {
+          "fill": [
+            ".ns-m .mw-form input",
+            "CFO Night 12/11 の判断"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W-NS-IO2-11L",
+      "app": "/app/agent?nsfx=chat&nsio=11",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 10,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]"
+    },
+    {
+      "id": "W-NS-IO2-11D",
+      "app": "/app/agent?nsfx=chat&nsio=11",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 10,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-IO2-11ML",
+      "app": "/app/agent?nsfx=chat&nsio=11",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 20,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-11MD",
+      "app": "/app/agent?nsfx=chat&nsio=11",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 21,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-12L",
+      "app": "/app/agent?nsfx=chat&nsio=12",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 11,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]"
+    },
+    {
+      "id": "W-NS-IO2-12D",
+      "app": "/app/agent?nsfx=chat&nsio=12",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 11,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-IO2-12ML",
+      "app": "/app/agent?nsfx=chat&nsio=12",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 22,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-12MD",
+      "app": "/app/agent?nsfx=chat&nsio=12",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 23,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-13L",
+      "app": "/app/agent?nsfx=chat&nsio=13",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 12,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]"
+    },
+    {
+      "id": "W-NS-IO2-13D",
+      "app": "/app/agent?nsfx=chat&nsio=13",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 12,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-IO2-13ML",
+      "app": "/app/agent?nsfx=chat&nsio=13",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 24,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-13MD",
+      "app": "/app/agent?nsfx=chat&nsio=13",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 25,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-14L",
+      "app": "/app/agent?nsfx=chat&nsio=14",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 13,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]",
+      "note": "N1b coordinator: skip; keep the existing real three-stage progress; design update pending."
+    },
+    {
+      "id": "W-NS-IO2-14D",
+      "app": "/app/agent?nsfx=chat&nsio=14",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 13,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]",
+      "note": "N1b coordinator: skip; keep the existing real three-stage progress; design update pending."
+    },
+    {
+      "id": "W-NS-IO2-14ML",
+      "app": "/app/agent?nsfx=chat&nsio=14",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 26,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "N1b coordinator: skip; keep the existing real three-stage progress; design update pending."
+    },
+    {
+      "id": "W-NS-IO2-14MD",
+      "app": "/app/agent?nsfx=chat&nsio=14",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 27,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "N1b coordinator: skip; keep the existing real three-stage progress; design update pending."
+    },
+    {
+      "id": "W-NS-IO2-15L",
+      "app": "/app/agent?nsfx=chat&nsio=15",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 14,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]",
+      "note": "N1b [data]: basis has text/links only; per-source date/quote and timeline positions are absent and are omitted."
+    },
+    {
+      "id": "W-NS-IO2-15D",
+      "app": "/app/agent?nsfx=chat&nsio=15",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 14,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]",
+      "note": "N1b [data]: basis has text/links only; per-source date/quote and timeline positions are absent and are omitted."
+    },
+    {
+      "id": "W-NS-IO2-15ML",
+      "app": "/app/agent?nsfx=chat&nsio=15",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 28,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "N1b [data]: basis has text/links only; per-source date/quote and timeline positions are absent and are omitted."
+    },
+    {
+      "id": "W-NS-IO2-15MD",
+      "app": "/app/agent?nsfx=chat&nsio=15",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 29,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "N1b [data]: basis has text/links only; per-source date/quote and timeline positions are absent and are omitted."
+    },
+    {
+      "id": "W-NS-IO2-16L",
+      "app": "/app/agent?nsfx=chat&nsio=16",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 15,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]"
+    },
+    {
+      "id": "W-NS-IO2-16D",
+      "app": "/app/agent?nsfx=chat&nsio=16",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 15,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-IO2-16ML",
+      "app": "/app/agent?nsfx=chat&nsio=16",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 30,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-16MD",
+      "app": "/app/agent?nsfx=chat&nsio=16",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 31,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-17L",
+      "app": "/app/agent?nsfx=chat&nsio=17",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 16,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]",
+      "note": "N1b [data]: protocol 3 supports needs_review operation-level checks only; ordinary failed operations have no batch retry."
+    },
+    {
+      "id": "W-NS-IO2-17D",
+      "app": "/app/agent?nsfx=chat&nsio=17",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 16,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]",
+      "note": "N1b [data]: protocol 3 supports needs_review operation-level checks only; ordinary failed operations have no batch retry."
+    },
+    {
+      "id": "W-NS-IO2-17ML",
+      "app": "/app/agent?nsfx=chat&nsio=17",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 32,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "note": "N1b [data]: protocol 3 supports needs_review operation-level checks only; ordinary failed operations have no batch retry."
+    },
+    {
+      "id": "W-NS-IO2-17MD",
+      "app": "/app/agent?nsfx=chat&nsio=17",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 33,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "note": "N1b [data]: protocol 3 supports needs_review operation-level checks only; ordinary failed operations have no batch retry."
+    },
+    {
+      "id": "W-NS-IO2-18L",
+      "app": "/app/agent?nsfx=chat&nsio=18",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 17,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]"
+    },
+    {
+      "id": "W-NS-IO2-18D",
+      "app": "/app/agent?nsfx=chat&nsio=18",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 17,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-IO2-18ML",
+      "app": "/app/agent?nsfx=chat&nsio=18",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 34,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-18MD",
+      "app": "/app/agent?nsfx=chat&nsio=18",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 35,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-19L",
+      "app": "/app/agent?nsfx=chat&nsio=19",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 18,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]"
+    },
+    {
+      "id": "W-NS-IO2-19D",
+      "app": "/app/agent?nsfx=chat&nsio=19",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 18,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-IO2-19ML",
+      "app": "/app/agent?nsfx=chat&nsio=19",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 36,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-19MD",
+      "app": "/app/agent?nsfx=chat&nsio=19",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 37,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-20L",
+      "app": "/app/agent?nsfx=chat&nsio=20",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 19,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]"
+    },
+    {
+      "id": "W-NS-IO2-20D",
+      "app": "/app/agent?nsfx=chat&nsio=20",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 19,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-IO2-20ML",
+      "app": "/app/agent?nsfx=chat&nsio=20",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 38,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-20MD",
+      "app": "/app/agent?nsfx=chat&nsio=20",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 39,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-21L",
+      "app": "/app/agent?nsfx=chat&nsio=21",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 20,
+      "width": 1440,
+      "themes": [
+        "light"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"light\"]"
+    },
+    {
+      "id": "W-NS-IO2-21D",
+      "app": "/app/agent?nsfx=chat&nsio=21",
+      "design": "new-style/ja-web-desktop_2026-11-29/global-overlays-new-style.html",
+      "board-index": 20,
+      "width": 1440,
+      "themes": [
+        "dark"
+      ],
+      "design-click": "[data-ctl=\"theme2\"] [data-v=\"dark\"]"
+    },
+    {
+      "id": "W-NS-IO2-21ML",
+      "app": "/app/agent?nsfx=chat&nsio=21",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 40,
+      "width": 390,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "W-NS-IO2-21MD",
+      "app": "/app/agent?nsfx=chat&nsio=21",
+      "design": "new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+      "board-index": 41,
+      "width": 390,
+      "themes": [
+        "dark"
+      ]
+    }
+  ]
+}

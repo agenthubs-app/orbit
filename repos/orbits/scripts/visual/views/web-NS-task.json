@@ -1,7 +1,7 @@
 {
  "_note": "新风格 Task（P4 · To-do 一级页）像素门禁清单。演示数据 = 设计稿示例（ORBIT_REDESIGN_MOCK=ns-tasks，非生产）；?nsfx= 选画板（fresh 新用户 / filter 絞り込み面板 / add 追加面板 / done 勾选 + Toast）。电脑「新用户」是设计稿里的切换按钮、不是画板，不进门禁。画板序号见 --list。",
  "defaults": {
-  "app-origin": "http://localhost:3045",
+  "app-origin": "http://localhost:3042",
   "login": "qa@orbit.test",
   "grid": 100,
   "app-remove": "[data-orbit-2026-host]:has([role=\"dialog\"])"

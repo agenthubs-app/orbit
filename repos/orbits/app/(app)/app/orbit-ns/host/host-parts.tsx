@@ -3,6 +3,7 @@
 // Shared host frame: desktop hd4 / tabs3 / band3 / tl4 and mobile hd / band / seg.
 // Check-in can reuse this frame at /operations/check-in without nesting the legacy kiosk shell.
 import type { CSSProperties, ReactNode, RefObject } from "react";
+import { NsBone } from "../ns-loading";
 import { I, useNsText } from "../ns-ui";
 import { go } from "../overlays/ns-overlay";
 import { HX } from "./console/console-copy";
@@ -17,9 +18,20 @@ export function HostHeader({ head, mobile = false, menu = false, onMenu, onCohos
   const t = useNsText();
   const cover = mobile ? head.coverM ?? head.cover : head.cover;
   const coverStyle = cover ? { backgroundImage: `url('${cover}')` } : undefined;
-  const nums = head.numbers.map((n, i) => <div key={i}><span>{t(n.label)}</span><b className="num">{n.value}<small>{t(mobile ? n.mobileUnit ?? n.unit : n.unit)}</small></b></div>);
-  if (mobile) return <div className="card mw-cover"><div className={`cv${head.cover ? "" : " none"}`} style={coverStyle}>{!head.cover && <I n="image" />}<span className="st">{t(head.status)}</span></div><div className="bd"><h2>{head.title}</h2><p className="mw-p s">{t(head.when)}</p><div className="mw-nums" style={css({ "--n": head.numbers.length })}>{nums}</div></div></div>;
-  return <div className="card hs3-hd"><span className={`cv${head.cover ? "" : " hs4-nocv"}`} style={coverStyle}>{!head.cover && <I n="image" />}</span><div className="id"><div className="t"><h2>{head.title}</h2><span className={`ptag ${head.tone}`}>{t(head.status)}</span></div><span>{t(head.when)}</span></div><div className="bt2"><span className="btnS" {...go(onCohosts)}><I n="users" />{t(HX.cohosts)}</span><span className={`ib3${menu ? " anc" : ""}`} ref={menuRef} aria-label={t(HX.more)} {...go(onMenu)}><I n="more" /></span></div><div className="nums">{nums}</div></div>;
+  const pending = !head.title;
+  // Every live host frame reads the same four metrics from the overview.
+  // An empty pending array must not remove their entire row until that read.
+  const numbers = pending && !head.numbers.length ? Array.from({ length: 4 }, () => ({ label: "", value: "", unit: "", mobileUnit: "" })) : head.numbers;
+  const numberBone = <HostFieldBone />;
+  const nums = numbers.map((n, i) => <div key={i}><span>{pending ? <HostFieldBone w="4em" /> : t(n.label)}</span><b className="num">{pending ? numberBone : n.value}<small>{pending ? <HostFieldBone w="1em" /> : t(mobile ? n.mobileUnit ?? n.unit : n.unit)}</small></b></div>);
+  if (mobile) return <div className="card mw-cover"><div className={`cv${head.cover ? "" : " none"}`} style={coverStyle}>{!head.title ? <NsBone w="100%" h="100%" /> : !head.cover && <I n="image" />}<span className="st">{head.title ? t(head.status) : <HostFieldBone w="4em" />}</span></div><div className="bd"><h2>{head.title || <HostFieldBone w="12em" />}</h2><p className="mw-p s">{head.title ? t(head.when) : <HostFieldBone w="16em" />}</p><div className="mw-nums" style={css({ "--n": numbers.length })}>{nums}</div></div></div>;
+  return <div className="card hs3-hd"><span className={`cv${head.cover ? "" : " hs4-nocv"}`} style={coverStyle}>{!head.title ? <NsBone w="100%" h="100%" /> : !head.cover && <I n="image" />}</span><div className="id"><div className="t"><h2>{head.title || <HostFieldBone w="12em" />}</h2><span className={`ptag ${head.tone}`}>{head.title ? t(head.status) : <HostFieldBone w="4em" />}</span></div><span>{head.title ? t(head.when) : <HostFieldBone w="16em" />}</span></div><div className="bt2"><span className="btnS" {...go(onCohosts)}><I n="users" />{t(HX.cohosts)}</span><span className={`ib3${menu ? " anc" : ""}`} ref={menuRef} aria-label={t(HX.more)} {...go(onMenu)}><I n="more" /></span></div><div className="nums">{nums}</div></div>;
+}
+
+// Host kit styles target descendant spans; inherit the surrounding text font.
+function HostFieldBone({ w }: { w?: CSSProperties["width"] }) {
+  const font = { font: "inherit", lineHeight: "inherit" };
+  return <span style={{ ...font, position: "relative", display: "inline-block", width: w, maxWidth: "100%" }}><span aria-hidden="true" style={{ ...font, visibility: "hidden" }}>00</span><span style={{ ...font, position: "absolute", inset: 0, display: "flex" }}><NsBone w="100%" h="100%" r={3} /></span></span>;
 }
 
 export function HostTabs({ eventId, active, toolbar }: { eventId: string; active: HostTab; toolbar?: ReactNode }) {
@@ -33,10 +45,12 @@ export function HostTimeline({ progress, mobile = false }: { progress: HostProgr
   return <div className="hs3-tl">{progress.steps.map((s, i) => <div key={i} className={s.state} style={{ flex: s.flex }}><i /><span>{s.state === "done" && <I n="check" />}{t(s.label)}</span><time>{t(s.time)}</time></div>)}</div>;
 }
 
-export function HostBand({ progress, mobile = false, say }: { progress: HostProgressVM; mobile?: boolean; say?: ReactNode }) {
+export function HostBand({ progress, mobile = false, say, loading = false }: { progress: HostProgressVM; mobile?: boolean; say?: ReactNode; loading?: boolean }) {
   const t = useNsText();
-  if (mobile) return <div className="card mw-band"><span className="mw-k">{t(HX.progress, { n: progress.count })}</span><p>{say ?? t(progress.say)}</p><span className="w">{t(progress.why)}</span><div className="fig"><HostTimeline progress={progress} mobile /></div></div>;
-  return <div className="card hs3-band"><div className="say"><span className="k">{t(HX.progress, { n: progress.count })}</span><p>{say ?? t(progress.say)}</p><span className="w">{t(progress.why)}</span></div><div className="fig"><HostTimeline progress={progress} /></div></div>;
+  const parts = t(HX.progress, { n: "\uffff" }).split("\uffff");
+  const label = loading ? <>{parts[0]}<NsBone w="1em" h="1em" />{parts[1]}</> : t(HX.progress, { n: progress.count });
+  if (mobile) return <div className="card mw-band"><span className="mw-k">{label}</span><p>{loading?<NsBone w="16em" h="1em" />:say ?? t(progress.say)}</p><span className="w">{t(progress.why)}</span><div className="fig"><HostTimeline progress={progress} mobile /></div></div>;
+  return <div className="card hs3-band"><div className="say"><span className="k">{label}</span><p>{loading?<NsBone w="16em" h="1em" />:say ?? t(progress.say)}</p><span className="w">{t(progress.why)}</span></div><div className="fig"><HostTimeline progress={progress} /></div></div>;
 }
 
 export function HostMobileNav({ menu, onMenu, onCohosts }: { menu: boolean; onMenu: () => void; onCohosts: () => void }) {

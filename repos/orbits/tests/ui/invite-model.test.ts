@@ -149,8 +149,11 @@ test("response header: next.config adds Referrer-Policy: no-referrer for /i and 
   const entries = (await (config as { headers: () => Promise<{ source: string; headers: { key: string; value: string }[] }[]> }).headers());
   const invite = entries.find((entry) => entry.source === "/i/:path*");
   assert.deepEqual(invite?.headers, [{ key: "Referrer-Policy", value: "no-referrer" }]);
-  assert.equal(entries.length, 2);
-  assert.equal(entries[1]!.source, "/api/:path*");
+  // 全站安全头排第一（M7/M8），/i 在它之后，所以 /i 的 no-referrer 覆盖全站的 Referrer-Policy。
+  assert.equal(entries.length, 3);
+  assert.equal(entries[0]!.source, "/:path*");
+  assert.equal(entries[1]!.source, "/i/:path*");
+  assert.equal(entries[2]!.source, "/api/:path*");
 });
 
 test("m3: old /app/invitations/<token> links redirect (temporary) to /i?expired=legacy — before the proxy, and the token never reaches the query", async () => {

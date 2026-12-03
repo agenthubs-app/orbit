@@ -10,6 +10,7 @@ import { NsShell } from "../../NsShell";
 import { I, useNsText, type NsText, type NsTextFn } from "../../ns-ui";
 import { go, NsToast, off } from "../../overlays/ns-overlay";
 import { Back, Ch, EV_ROOT, NavM, ObE, Oc, Ph, rcol, Step } from "../detail/ev-parts";
+import { nsCoverStyle } from "../../ns-cover";
 import { RG } from "./register-copy";
 import { NS_REG_LABEL, useNsRegisterLive } from "./register-live";
 import type { NsRegEvent, NsRegFixture, NsRegItem, NsRegSession } from "./register-vm";
@@ -39,8 +40,10 @@ function Flow({ ev, cur, t }: { ev: NsRegEvent | null; cur: number; t: NsTextFn 
 function FlowM({ ev, cur, t }: { ev: NsRegEvent | null; cur: number; t: NsTextFn }) {
   return <div className="card mw-list"><Ch title={t(RG.flow)} /><div className="mw-ul n">{flowRows(ev, t).map(([b, s], i) => <div key={i}><i>{i < cur ? <I n="check" /> : i + 1}</i><div><b>{b}</b><span>{s}</span></div></div>)}</div></div>;
 }
-const ApplyTo = ({ ev, t }: { ev: NsRegEvent | null; t: NsTextFn }) => <div className="card"><Ch title={t(RG.applyTo)} />{ev ? <ObE cv={ev.cover} t={ev.title} s={ev.when} /> : null}</div>;
-const ObjM = ({ ev }: { ev: NsRegEvent | null }) => (ev ? <div className="mw-obj"><span className="mw-th" style={ev.cover ? { backgroundImage: `url('${ev.cover}')` } : undefined} /><div className="m"><b>{ev.title}</b><span>{ev.when}</span></div></div> : null);
+// live 的 detailHref 由 nsRegEvent 用 eventId 编码生成；解码后与列表 / 详情使用同一个封面种子。
+const coverSeed = (ev: NsRegEvent) => decodeURIComponent(ev.detailHref.slice("/app/events/".length));
+const ApplyTo = ({ ev, t }: { ev: NsRegEvent | null; t: NsTextFn }) => <div className="card"><Ch title={t(RG.applyTo)} />{ev ? <ObE cv={ev.cover} eventId={coverSeed(ev)} t={ev.title} s={ev.when} /> : null}</div>;
+const ObjM = ({ ev }: { ev: NsRegEvent | null }) => (ev ? <div className="mw-obj"><span className="mw-th" style={nsCoverStyle(ev.cover, coverSeed(ev), { withIcon: false })} /><div className="m"><b>{ev.title}</b><span>{ev.when}</span></div></div> : null);
 const ApplyToM = ({ ev, t }: { ev: NsRegEvent | null; t: NsTextFn }) => <div className="card mw-list"><Ch title={t(RG.applyTo)} /><ObjM ev={ev} /></div>;
 
 function Composer({ s, t, cls }: { s: NsRegSession; t: NsTextFn; cls: "cmpz" | "mw-cmp" }) {

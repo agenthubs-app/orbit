@@ -63,6 +63,7 @@ test("Orbit Agent chat session API fails closed for writes when live storage is 
     assert.equal(listResponse.status, 200);
     assert.equal(listEnvelope.success, true);
     assert.deepEqual(listEnvelope.data.items, []);
+    assert.equal(listEnvelope.data.total, 0);
     assert.equal(listEnvelope.data.storage.configured, false);
     assert.equal(listEnvelope.data.storage.persisted, false);
 
@@ -169,6 +170,8 @@ test("Orbit Agent chat session API restores mock sessions across requests", asyn
     assert.equal(listResponse.status, 200);
     assert.equal(listEnvelope.success, true);
     assert.equal(listedSession.id, sessionId);
+    assert.equal(typeof listEnvelope.data.total, "number");
+    assert.ok(listEnvelope.data.total >= listEnvelope.data.items.length);
     assert.equal("messages" in listedSession, false);
     const byIdModule = await importProjectModule<{
       createOrbitAgentChatSessionHandlers: (dependencies: {

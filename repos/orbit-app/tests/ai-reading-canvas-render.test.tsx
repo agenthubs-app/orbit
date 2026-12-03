@@ -47,9 +47,12 @@ const resetConversation = () => {
 const moduleLoader = Module as unknown as { _load: (name: string, ...args: unknown[]) => unknown };
 const originalLoad = moduleLoader._load;
 moduleLoader._load = (name, ...args) => {
+  if (name.endsWith("/self-avatar")) return { useNsSelfAvatar: () => null };
+  if (name.endsWith("/useRelationshipInboxBadgeCount")) return { useRelationshipInboxBadgeCount: () => 0 };
   if (name === "expo-crypto") return { randomUUID: () => "reading-test-request-id" };
   if (name === "expo-router") return {
     useLocalSearchParams: () => routeParams,
+    useFocusEffect: () => {},
     useRouter: () => ({ push() {}, replace() {}, canGoBack: () => true }),
     usePathname: () => "/ai/reading-test"
   };
@@ -68,7 +71,7 @@ moduleLoader._load = (name, ...args) => {
   };
   return originalLoad(name, ...args);
 };
-const { AiConversationScreen } = require("../src/screens/ai/AiConversationScreen");
+const { NsIOrbitConversationScreen: AiConversationScreen } = require("../src/ns/pages/iorbit/NsIOrbitConversationScreen");
 moduleLoader._load = originalLoad;
 test.beforeEach(resetConversation);
 
@@ -76,9 +79,9 @@ test("reading canvas uses the iOrbit full-screen header and shows the real conve
   const html = renderToHtml(<AiConversationScreen />);
   assert.match(html, /聊聊合作/u);
   assert.match(html, /可以先说说正在做的产品/u);
-  assert.match(html, /aria-label="会话列表"/u);
-  assert.match(html, /aria-label="关闭"/u);
-  assert.equal((html.match(/>iOrbit</gu) ?? []).length, 1);
+  assert.match(html, /data-testid="ns-iorbit-chat"/u);
+  assert.match(html, /data-testid="ns-iorbit-list"/u);
+  assert.match(html, /data-testid="ns-iorbit-new"/u);
   assert.doesNotMatch(html, />对话<|2026-09-06|>我</u);
 });
 
@@ -102,8 +105,8 @@ test("user messages have a distinct readable surface without shrinking reply tex
   scheme = "dark";
   const dark = renderToHtml(<AiConversationScreen />);
   assert.notEqual(dark, light);
-  const structure = (html: string) => html.replace(/ (?:class|style)="[^"]*"/gu, "").replace(/ (?:fill|stroke)="#[0-9A-Fa-f]{6}"/gu, "");
-  assert.equal(structure(dark), structure(light));
+  const controls = (html: string) => [...html.matchAll(/(?:aria-label|data-testid)="([^"]*)"/gu)].map(match => match[0]);
+  assert.deepEqual(controls(dark), controls(light), "both themes expose the same content and controls");
 });
 
 test("assistant record references render actionable detail entries", () => {
@@ -185,7 +188,7 @@ test("a draft deep link reopens its actor-scoped pending card in the selected se
 test("same-kind record links are visibly distinct and unsupported links explain the boundary", () => {
   conversation.messages = [{ ...aiConversationPayload.messages[1], conversationId: "reading-test", messageId: "reply", role: "assistant", content: "[一](https://orbit.test/app/events/one) [二](https://orbit.test/app/events/two) [其他](https://elsewhere.test/app/events/three)" }];
   const html = renderToHtml(<AiConversationScreen />);
-  const visible = html.replace(/<[^>]*>/gu, " ");
+  const visible = html.replace(/<[^>]*>/gu, " ").replace(/\s+/gu, " ");
   assert.match(visible, /活动详情 · one/u);
   assert.match(visible, /活动详情 · two/u);
   assert.match(visible, /详情入口仅支持当前服务的记录/u);

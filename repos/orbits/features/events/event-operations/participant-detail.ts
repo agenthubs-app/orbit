@@ -1,4 +1,4 @@
-import { recommendationIn, tableIn } from "./text-language";
+import { publishedRecommendationReasons, recommendationIn, tableIn } from "./text-language";
 import type {
   EventContactRequest,
   EventOperationsParticipant,
@@ -246,7 +246,7 @@ export function createEventParticipantDetailService(input: {
       const responseVersion = responseReader
         ? await responseReader.read({
             eventId,
-            generationId: published?.generationId ?? null,
+            generationId: null,
             participantId: participant.participantId,
           })
         : null;
@@ -279,7 +279,9 @@ export function createEventParticipantDetailService(input: {
           ? {
               icebreakers: [...recommendation.icebreakers],
               memberHint: recommendation.memberHint,
-              reasons: [...recommendation.reasons],
+              reasons: published && workspace.recommendationsSource !== "current_profile"
+                ? publishedRecommendationReasons(recommendation.reasons, language ?? "zh")
+                : [...recommendation.reasons],
               score: recommendation.score,
             }
           : null,
@@ -288,9 +290,7 @@ export function createEventParticipantDetailService(input: {
           viewerOwnsTarget,
         ),
         role: canSeeField("positioning") ? participant.role : null,
-        sourceContext: published
-          ? "published_generation"
-          : "current_profile",
+        sourceContext: "current_profile",
         topics: visible.topics ?? [...participant.topics],
       };
     },

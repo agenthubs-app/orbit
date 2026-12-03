@@ -1,0 +1,2059 @@
+{
+  "batch": "C3b",
+  "status": "partial: native truncation repair and shared-component failures block acceptance and route cutover",
+  "complete": false,
+  "version": {
+    "base": "d61208edf",
+    "C3Implementation": "ec0a11e58",
+    "commits": {
+      "registration": "c3a03b975",
+      "home": "3bc635cb7",
+      "events": "97a5db0ac"
+    },
+    "native": {
+      "udid": "B75795F2-B563-49BB-B8FA-47A74475C9FB",
+      "bundle": "app.agenthubs.orbit",
+      "version": "1.0.0",
+      "build": "16",
+      "executableSHA256": "2276f8eb2b2ee703b2d7ce0e1a854ec33ff2c0e4b156a8a53d4fdbc31da9744b",
+      "executableModified": 1795972574.5208836,
+      "metro": "8093",
+      "nativeAppRebuiltByC3b": false
+    },
+    "web": "No Web/API/contract source was changed by C3b. Concurrent Web V2 commit 3ee392224 belongs to another batch.",
+    "sourceHashes": {
+      "NsText": "7e8b417713a4917d2555e147d7e8a0742275d0e1b9c7334b176d08e1dfff0677",
+      "nativeLeading": "8b43c85f04dff655676a68a610261ce2076cd336ed95f36067c30f8419282751"
+    },
+    "sourceFreezeProof": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/end-text-source-sha256.txt"
+  },
+  "done": [
+    "Home 今日やること now uses private fixed 44px single-line rows; loading uses three skeletons with the same 44px style. Memo remains in Task; title, tag, due, overdue and existing navigation callbacks remain.",
+    "Home opts into full-width paper text centering and right-aligned source-label text. Shared component defaults remain unchanged. Native per-glyph measurements confirm the relevant 2px frame-rounding errors are now <=1px.",
+    "Events genuine structural regression fixed: the missing 36px period segment replaces the 20px heading. Existing period state/URL/filter memory is wired to the front tabs; real default all and explicit upcoming/past/all compatibility remain. Host text is aligned to its right edge.",
+    "Registered 123 C3 and 48 AB copy kinds; reconciled AA audit/inventory bookkeeping, removed stale Task:202 anchor, sorted route registration and registered the existing online-only people route.",
+    "Shared ellipsis root and its advance-width effect are documented from font metrics, fresh native screenshots, original TextKit diagnostics and explicit CoreText token comparison. No NsText/native/font-asset source was changed."
+  ],
+  "visual": {
+    "environment": {
+      "udid": "B75795F2-B563-49BB-B8FA-47A74475C9FB",
+      "platform": "iOS 27 ja-JP, 3x original native simulator PNGs",
+      "metro": 8093,
+      "designServer": "Temporary read-only :3326; shared servers were not restarted",
+      "appLane": "All UI captures and the read-only simulator diagnostic serialized with gate-lane.sh app",
+      "heavyLane": "All complete typechecks and diagnostic compilation serialized with gate-lane.sh heavy"
+    },
+    "home": {
+      "before": {
+        "regions": 4,
+        "pass": 0,
+        "fail": 4,
+        "rawMin": 0.1671,
+        "rawMax": 0.4824,
+        "scope": "Four old 60px-row regions, not a full strict baseline; earlier C3 Home PASS counts used stale attributions."
+      },
+      "after": {
+        "regions": 24,
+        "pass": 14,
+        "fail": 10,
+        "rawMin": 0.0036,
+        "rawMax": 0.0218
+      },
+      "regions": [
+        {
+          "key": "home-use-light-page",
+          "source": "home-latest",
+          "raw": 0.0079,
+          "overBands": 3,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b1",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/home?board=1",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-use-light-page/result.json"
+        },
+        {
+          "key": "home-use-dark-page",
+          "source": "home-latest",
+          "raw": 0.0071,
+          "overBands": 2,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b1",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/home?board=1",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-use-dark-page/result.json"
+        },
+        {
+          "key": "home-use-mid-light-page",
+          "source": "home-latest",
+          "raw": 0.0095,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/home?board=1&y=500",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-use-mid-light-page/result.json"
+        },
+        {
+          "key": "home-use-mid-dark-page",
+          "source": "home-latest",
+          "raw": 0.0094,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/home?board=1&y=500",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-use-mid-dark-page/result.json"
+        },
+        {
+          "key": "home-use-end-light-page",
+          "source": "home-latest",
+          "raw": 0.0083,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/home?board=1&y=782",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-use-end-light-page/result.json"
+        },
+        {
+          "key": "home-use-end-light-tab",
+          "source": "home-latest",
+          "raw": 0.0215,
+          "overBands": 2,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b1",
+          "theme": "light",
+          "region": "tab",
+          "path": "/showcase/ns/home?board=1&y=782",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-use-end-light-tab/result.json"
+        },
+        {
+          "key": "home-use-end-dark-page",
+          "source": "home-latest",
+          "raw": 0.0086,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/home?board=1&y=782",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-use-end-dark-page/result.json"
+        },
+        {
+          "key": "home-use-end-dark-tab",
+          "source": "home-latest",
+          "raw": 0.0218,
+          "overBands": 2,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b1",
+          "theme": "dark",
+          "region": "tab",
+          "path": "/showcase/ns/home?board=1&y=782",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-use-end-dark-tab/result.json"
+        },
+        {
+          "key": "home-nudges-light-page",
+          "source": "home-latest",
+          "raw": 0.0126,
+          "overBands": 7,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b2",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/home?board=2",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-nudges-light-page/result.json"
+        },
+        {
+          "key": "home-nudges-dark-page",
+          "source": "home-latest",
+          "raw": 0.0134,
+          "overBands": 8,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b2",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/home?board=2",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-nudges-dark-page/result.json"
+        },
+        {
+          "key": "home-nudges-end-light-page",
+          "source": "home-latest",
+          "raw": 0.0133,
+          "overBands": 9,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b2",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/home?board=2&y=360",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-nudges-end-light-page/result.json"
+        },
+        {
+          "key": "home-nudges-end-dark-page",
+          "source": "home-latest",
+          "raw": 0.0134,
+          "overBands": 9,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b2",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/home?board=2&y=360",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-nudges-end-dark-page/result.json"
+        },
+        {
+          "key": "home-venue-pre-light-page",
+          "source": "home-latest",
+          "raw": 0.0082,
+          "overBands": 3,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b3",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/home?board=3",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-venue-pre-light-page/result.json"
+        },
+        {
+          "key": "home-venue-pre-dark-page",
+          "source": "home-latest",
+          "raw": 0.0075,
+          "overBands": 2,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b3",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/home?board=3",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-venue-pre-dark-page/result.json"
+        },
+        {
+          "key": "home-venue-in-light-page",
+          "source": "home-latest",
+          "raw": 0.0076,
+          "overBands": 3,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b4",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/home?board=4",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-venue-in-light-page/result.json"
+        },
+        {
+          "key": "home-venue-in-dark-page",
+          "source": "home-latest",
+          "raw": 0.0069,
+          "overBands": 2,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b4",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/home?board=4",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-venue-in-dark-page/result.json"
+        },
+        {
+          "key": "home-fresh-light-page",
+          "source": "home-latest",
+          "raw": 0.0036,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b5",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/home?board=5",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-fresh-light-page/result.json"
+        },
+        {
+          "key": "home-fresh-dark-page",
+          "source": "home-latest",
+          "raw": 0.0038,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b5",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/home?board=5",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-fresh-dark-page/result.json"
+        },
+        {
+          "key": "home-fresh-mid-light-page",
+          "source": "home-latest",
+          "raw": 0.0086,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b5",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/home?board=5&y=500",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-fresh-mid-light-page/result.json"
+        },
+        {
+          "key": "home-fresh-mid-dark-page",
+          "source": "home-latest",
+          "raw": 0.0085,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b5",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/home?board=5&y=500",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-fresh-mid-dark-page/result.json"
+        },
+        {
+          "key": "home-noplan-light-page",
+          "source": "home-latest",
+          "raw": 0.0093,
+          "overBands": 4,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b6",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/home?board=6",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-noplan-light-page/result.json"
+        },
+        {
+          "key": "home-noplan-dark-page",
+          "source": "home-latest",
+          "raw": 0.0086,
+          "overBands": 3,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b6",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/home?board=6",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-noplan-dark-page/result.json"
+        },
+        {
+          "key": "home-noplan-mid-light-page",
+          "source": "home-latest",
+          "raw": 0.0102,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b6",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/home?board=6&y=500",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-noplan-mid-light-page/result.json"
+        },
+        {
+          "key": "home-noplan-mid-dark-page",
+          "source": "home-latest",
+          "raw": 0.0102,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b6",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/home?board=6&y=500",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-accepted-final/home-noplan-mid-dark-page/result.json"
+        }
+      ],
+      "captureProvenance": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-latest/capture-provenance.json",
+      "rowProof": {
+        "glyphs": 354,
+        "maxGlyphDevicePixels": 1,
+        "circles": 24,
+        "maxCircleDevicePixels": 0,
+        "file": "home-44px-raster-3x.json"
+      },
+      "bodyProof": {
+        "bands": 53,
+        "uniqueBandsPerBoardAndTheme": {
+          "b1-light": 5,
+          "b1-dark": 5,
+          "b2-light": 12,
+          "b2-dark": 13,
+          "b5-light": 2,
+          "b5-dark": 2,
+          "b6-light": 3,
+          "b6-dark": 3
+        },
+        "file": "home-text-frame-raster-3x.json"
+      },
+      "remaining": {
+        "ellipseRegions": 8,
+        "navRegions": 2,
+        "inheritedKpiShadowBands": 4,
+        "shadowEvidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-kpi-shadow-inherited.json"
+      },
+      "loadingVerification": "Rendered row and skeleton both measure 44px in the meaningful render test; no separate native loading showcase board exists in this suite."
+    },
+    "task": {
+      "after": {
+        "regions": 26,
+        "pass": 26,
+        "fail": 0,
+        "rawMin": 0.001,
+        "rawMax": 0.024
+      },
+      "regions": [
+        {
+          "key": "task-use-light-page",
+          "raw": 0.0119,
+          "overBands": 6,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task?board=1",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-use-light-page/result.json"
+        },
+        {
+          "key": "task-use-dark-page",
+          "raw": 0.012,
+          "overBands": 6,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task?board=1",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-use-dark-page/result.json"
+        },
+        {
+          "key": "task-use-mid-light-page",
+          "raw": 0.0199,
+          "overBands": 8,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task?board=1&y=430",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-use-mid-light-page/result.json"
+        },
+        {
+          "key": "task-use-mid-dark-page",
+          "raw": 0.0196,
+          "overBands": 8,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task?board=1&y=430",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-use-mid-dark-page/result.json"
+        },
+        {
+          "key": "task-use-end-light-page",
+          "raw": 0.0205,
+          "overBands": 7,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task?board=1&y=850",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-use-end-light-page/result.json"
+        },
+        {
+          "key": "task-use-end-light-tab",
+          "raw": 0.0193,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "light",
+          "region": "tab",
+          "path": "/showcase/ns/task?board=1&y=850",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-use-end-light-tab/result.json"
+        },
+        {
+          "key": "task-use-end-dark-page",
+          "raw": 0.0202,
+          "overBands": 7,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task?board=1&y=850",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-use-end-dark-page/result.json"
+        },
+        {
+          "key": "task-use-end-dark-tab",
+          "raw": 0.0199,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "dark",
+          "region": "tab",
+          "path": "/showcase/ns/task?board=1&y=850",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-use-end-dark-tab/result.json"
+        },
+        {
+          "key": "task-fresh-light-page",
+          "raw": 0.0033,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b2",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task?board=2",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-fresh-light-page/result.json"
+        },
+        {
+          "key": "task-fresh-dark-page",
+          "raw": 0.0035,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b2",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task?board=2",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-fresh-dark-page/result.json"
+        },
+        {
+          "key": "task-fresh-end-light-page",
+          "raw": 0.0015,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b2",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task?board=2&y=100",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-fresh-end-light-page/result.json"
+        },
+        {
+          "key": "task-fresh-end-light-tab",
+          "raw": 0.0193,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b2",
+          "theme": "light",
+          "region": "tab",
+          "path": "/showcase/ns/task?board=2&y=100",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-fresh-end-light-tab/result.json"
+        },
+        {
+          "key": "task-fresh-end-dark-page",
+          "raw": 0.0017,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b2",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task?board=2&y=100",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-fresh-end-dark-page/result.json"
+        },
+        {
+          "key": "task-fresh-end-dark-tab",
+          "raw": 0.0199,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b2",
+          "theme": "dark",
+          "region": "tab",
+          "path": "/showcase/ns/task?board=2&y=100",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-fresh-end-dark-tab/result.json"
+        },
+        {
+          "key": "task-filter-light-page",
+          "raw": 0.0094,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b3",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task?board=3&y=500",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-filter-light-page/result.json"
+        },
+        {
+          "key": "task-filter-light-sheet",
+          "raw": 0.0034,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b3",
+          "theme": "light",
+          "region": "sheet",
+          "path": "/showcase/ns/task?board=3&y=500",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-filter-light-sheet/result.json"
+        },
+        {
+          "key": "task-filter-dark-page",
+          "raw": 0.0093,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b3",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task?board=3&y=500",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-filter-dark-page/result.json"
+        },
+        {
+          "key": "task-filter-dark-sheet",
+          "raw": 0.0031,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b3",
+          "theme": "dark",
+          "region": "sheet",
+          "path": "/showcase/ns/task?board=3&y=500",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-filter-dark-sheet/result.json"
+        },
+        {
+          "key": "task-add-light-page",
+          "raw": 0.0057,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b4",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task?board=4",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-add-light-page/result.json"
+        },
+        {
+          "key": "task-add-light-sheet",
+          "raw": 0.0019,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b4",
+          "theme": "light",
+          "region": "sheet",
+          "path": "/showcase/ns/task?board=4",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-add-light-sheet/result.json"
+        },
+        {
+          "key": "task-add-dark-page",
+          "raw": 0.006,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b4",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task?board=4",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-add-dark-page/result.json"
+        },
+        {
+          "key": "task-add-dark-sheet",
+          "raw": 0.0016,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b4",
+          "theme": "dark",
+          "region": "sheet",
+          "path": "/showcase/ns/task?board=4",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-add-dark-sheet/result.json"
+        },
+        {
+          "key": "task-done-light-page",
+          "raw": 0.024,
+          "overBands": 11,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b5",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task?board=5&y=855",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-done-light-page/result.json"
+        },
+        {
+          "key": "task-done-light-toast",
+          "raw": 0.001,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b5",
+          "theme": "light",
+          "region": "toast",
+          "path": "/showcase/ns/task?board=5&y=855",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-done-light-toast/result.json"
+        },
+        {
+          "key": "task-done-dark-page",
+          "raw": 0.0237,
+          "overBands": 10,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b5",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task?board=5&y=855",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-done-dark-page/result.json"
+        },
+        {
+          "key": "task-done-dark-toast",
+          "raw": 0.001,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b5",
+          "theme": "dark",
+          "region": "toast",
+          "path": "/showcase/ns/task?board=5&y=855",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task/task-done-dark-toast/result.json"
+        }
+      ],
+      "note": "Fresh task.json native gate, using its existing attribution definitions; no Task source or NsText change in C3b."
+    },
+    "c3Remaining": {
+      "after": {
+        "regions": 28,
+        "pass": 14,
+        "fail": 14,
+        "rawMin": 0.0025,
+        "rawMax": 0.0135
+      },
+      "regions": [
+        {
+          "key": "todo-9-light-page",
+          "raw": 0.0094,
+          "overBands": 3,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b9",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=9",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-9-light-page/result.json"
+        },
+        {
+          "key": "todo-9-light-bar",
+          "raw": 0.0124,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b9",
+          "theme": "light",
+          "region": "bar",
+          "path": "/showcase/ns/task-todo?board=9",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-9-light-bar/result.json"
+        },
+        {
+          "key": "todo-9-dark-page",
+          "raw": 0.0095,
+          "overBands": 3,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b9",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=9",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-9-dark-page/result.json"
+        },
+        {
+          "key": "todo-9-dark-bar",
+          "raw": 0.011,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b9",
+          "theme": "dark",
+          "region": "bar",
+          "path": "/showcase/ns/task-todo?board=9",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-9-dark-bar/result.json"
+        },
+        {
+          "key": "todo-9-end-light-page",
+          "raw": 0.0071,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b9",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=9&y=72",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-9-end-light-page/result.json"
+        },
+        {
+          "key": "todo-9-end-dark-page",
+          "raw": 0.0076,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b9",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=9&y=72",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-9-end-dark-page/result.json"
+        },
+        {
+          "key": "todo-10-light-page",
+          "raw": 0.0052,
+          "overBands": 2,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b10",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=10",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-10-light-page/result.json"
+        },
+        {
+          "key": "todo-10-light-bar",
+          "raw": 0.0124,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b10",
+          "theme": "light",
+          "region": "bar",
+          "path": "/showcase/ns/task-todo?board=10",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-10-light-bar/result.json"
+        },
+        {
+          "key": "todo-10-dark-page",
+          "raw": 0.0052,
+          "overBands": 2,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b10",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=10",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-10-dark-page/result.json"
+        },
+        {
+          "key": "todo-10-dark-bar",
+          "raw": 0.011,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b10",
+          "theme": "dark",
+          "region": "bar",
+          "path": "/showcase/ns/task-todo?board=10",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-10-dark-bar/result.json"
+        },
+        {
+          "key": "todo-10-end-light-page",
+          "raw": 0.0025,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b10",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=10&y=106",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-10-end-light-page/result.json"
+        },
+        {
+          "key": "todo-10-end-dark-page",
+          "raw": 0.0025,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b10",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=10&y=106",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-10-end-dark-page/result.json"
+        },
+        {
+          "key": "todo-11-light-page",
+          "raw": 0.0133,
+          "overBands": 7,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b11",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=11",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-11-light-page/result.json"
+        },
+        {
+          "key": "todo-11-dark-page",
+          "raw": 0.0135,
+          "overBands": 8,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b11",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=11",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-11-dark-page/result.json"
+        },
+        {
+          "key": "todo-18-light-page",
+          "raw": 0.0092,
+          "overBands": 2,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b18",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=18",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-18-light-page/result.json"
+        },
+        {
+          "key": "todo-18-light-bar",
+          "raw": 0.0099,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b18",
+          "theme": "light",
+          "region": "bar",
+          "path": "/showcase/ns/task-todo?board=18",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-18-light-bar/result.json"
+        },
+        {
+          "key": "todo-18-dark-page",
+          "raw": 0.0113,
+          "overBands": 4,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b18",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=18",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-18-dark-page/result.json"
+        },
+        {
+          "key": "todo-18-dark-bar",
+          "raw": 0.0091,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b18",
+          "theme": "dark",
+          "region": "bar",
+          "path": "/showcase/ns/task-todo?board=18",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-18-dark-bar/result.json"
+        },
+        {
+          "key": "todo-18-end-light-page",
+          "raw": 0.0114,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b18",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=18&y=220",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-18-end-light-page/result.json"
+        },
+        {
+          "key": "todo-18-end-dark-page",
+          "raw": 0.0135,
+          "overBands": 4,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b18",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=18&y=220",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-18-end-dark-page/result.json"
+        },
+        {
+          "key": "todo-19-light-page",
+          "raw": 0.0099,
+          "overBands": 5,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b19",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=19",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-19-light-page/result.json"
+        },
+        {
+          "key": "todo-19-light-bar",
+          "raw": 0.0114,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b19",
+          "theme": "light",
+          "region": "bar",
+          "path": "/showcase/ns/task-todo?board=19",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-19-light-bar/result.json"
+        },
+        {
+          "key": "todo-19-dark-page",
+          "raw": 0.0095,
+          "overBands": 5,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b19",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=19",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-19-dark-page/result.json"
+        },
+        {
+          "key": "todo-19-dark-bar",
+          "raw": 0.0095,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b19",
+          "theme": "dark",
+          "region": "bar",
+          "path": "/showcase/ns/task-todo?board=19",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-19-dark-bar/result.json"
+        },
+        {
+          "key": "todo-21-light-page",
+          "raw": 0.0129,
+          "overBands": 5,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b21",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=21",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-21-light-page/result.json"
+        },
+        {
+          "key": "todo-21-dark-page",
+          "raw": 0.0134,
+          "overBands": 5,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b21",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=21",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-21-dark-page/result.json"
+        },
+        {
+          "key": "todo-21-end-light-page",
+          "raw": 0.0104,
+          "overBands": 5,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b21",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=21&y=280",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-21-end-light-page/result.json"
+        },
+        {
+          "key": "todo-21-end-dark-page",
+          "raw": 0.0104,
+          "overBands": 5,
+          "unattributed": 1,
+          "pass": false,
+          "board": "b21",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/task-todo?board=21&y=280",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-21-end-dark-page/result.json"
+        }
+      ],
+      "scope": "Fresh boards 9,10,11,18,19,21 with their required end views, both themes. The other C3 boards were not recaptured because C3 source and NsText remain unchanged.",
+      "priorFullC3": "34/48 from the C3 report; this batch does not claim a fresh 48-region pass.",
+      "ellipsisSamples": 16,
+      "ellipsisMaxDevicePixels": [
+        12,
+        13
+      ],
+      "measurement": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/c3-ellipsis-measured.json"
+    },
+    "events": {
+      "before": {
+        "regions": 20,
+        "pass": 4,
+        "fail": 16,
+        "rawMin": 0.002,
+        "rawMax": 0.3821,
+        "note": "E1-style legacy metadata yielded 4/20; invalid/stale attributions were subsequently removed, so raw changes are the direct before/after comparison."
+      },
+      "after": {
+        "regions": 20,
+        "pass": 14,
+        "fail": 6,
+        "rawMin": 0.002,
+        "rawMax": 0.0219
+      },
+      "regions": [
+        {
+          "key": "ev-going-light-page",
+          "source": "events-end-text",
+          "raw": 0.0063,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/events?board=1",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-going-light-page/result.json"
+        },
+        {
+          "key": "ev-going-dark-page",
+          "source": "events-end-text",
+          "raw": 0.0063,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/events?board=1",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-going-dark-page/result.json"
+        },
+        {
+          "key": "ev-going-mid-light-page",
+          "source": "events-end-text",
+          "raw": 0.0094,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/events?board=1&y=430",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-going-mid-light-page/result.json"
+        },
+        {
+          "key": "ev-going-mid-dark-page",
+          "source": "events-end-text",
+          "raw": 0.0095,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/events?board=1&y=430",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-going-mid-dark-page/result.json"
+        },
+        {
+          "key": "ev-going-end-light-page",
+          "source": "events-end-text",
+          "raw": 0.0116,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/events?board=1&y=750",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-going-end-light-page/result.json"
+        },
+        {
+          "key": "ev-going-end-light-tab",
+          "source": "events-end-text",
+          "raw": 0.0215,
+          "overBands": 2,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b1",
+          "theme": "light",
+          "region": "tab",
+          "path": "/showcase/ns/events?board=1&y=750",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-going-end-light-tab/result.json"
+        },
+        {
+          "key": "ev-going-end-dark-page",
+          "source": "events-end-text",
+          "raw": 0.0118,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b1",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/events?board=1&y=750",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-going-end-dark-page/result.json"
+        },
+        {
+          "key": "ev-going-end-dark-tab",
+          "source": "events-end-text",
+          "raw": 0.0219,
+          "overBands": 2,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b1",
+          "theme": "dark",
+          "region": "tab",
+          "path": "/showcase/ns/events?board=1&y=750",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-going-end-dark-tab/result.json"
+        },
+        {
+          "key": "ev-filter-light-page",
+          "source": "events-end-text",
+          "raw": 0.002,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b2",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/events?board=2",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-filter-light-page/result.json"
+        },
+        {
+          "key": "ev-filter-light-sheet",
+          "source": "events-end-text",
+          "raw": 0.0118,
+          "overBands": 4,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b2",
+          "theme": "light",
+          "region": "sheet",
+          "path": "/showcase/ns/events?board=2",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-filter-light-sheet/result.json"
+        },
+        {
+          "key": "ev-filter-dark-page",
+          "source": "events-end-text",
+          "raw": 0.0021,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b2",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/events?board=2",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-filter-dark-page/result.json"
+        },
+        {
+          "key": "ev-filter-dark-sheet",
+          "source": "events-end-text",
+          "raw": 0.0096,
+          "overBands": 4,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b2",
+          "theme": "dark",
+          "region": "sheet",
+          "path": "/showcase/ns/events?board=2",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-filter-dark-sheet/result.json"
+        },
+        {
+          "key": "ev-fresh-light-page",
+          "source": "events-end-text",
+          "raw": 0.0071,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b3",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/events?board=3",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-fresh-light-page/result.json"
+        },
+        {
+          "key": "ev-fresh-dark-page",
+          "source": "events-end-text",
+          "raw": 0.0071,
+          "overBands": 4,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b3",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/events?board=3",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-fresh-dark-page/result.json"
+        },
+        {
+          "key": "ev-fresh-mid-light-page",
+          "source": "events-end-text",
+          "raw": 0.0098,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b3",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/events?board=3&y=420",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-fresh-mid-light-page/result.json"
+        },
+        {
+          "key": "ev-fresh-mid-dark-page",
+          "source": "events-end-text",
+          "raw": 0.0098,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b3",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/events?board=3&y=420",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-fresh-mid-dark-page/result.json"
+        },
+        {
+          "key": "ev-fresh-end-light-page",
+          "source": "events-end-text",
+          "raw": 0.0069,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b3",
+          "theme": "light",
+          "region": "page",
+          "path": "/showcase/ns/events?board=3&y=740",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-fresh-end-light-page/result.json"
+        },
+        {
+          "key": "ev-fresh-end-light-tab",
+          "source": "events-end-text",
+          "raw": 0.0212,
+          "overBands": 2,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b3",
+          "theme": "light",
+          "region": "tab",
+          "path": "/showcase/ns/events?board=3&y=740",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-fresh-end-light-tab/result.json"
+        },
+        {
+          "key": "ev-fresh-end-dark-page",
+          "source": "events-end-text",
+          "raw": 0.0071,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true,
+          "board": "b3",
+          "theme": "dark",
+          "region": "page",
+          "path": "/showcase/ns/events?board=3&y=740",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-fresh-end-dark-page/result.json"
+        },
+        {
+          "key": "ev-fresh-end-dark-tab",
+          "source": "events-end-text",
+          "raw": 0.0219,
+          "overBands": 2,
+          "unattributed": 2,
+          "pass": false,
+          "board": "b3",
+          "theme": "dark",
+          "region": "tab",
+          "path": "/showcase/ns/events?board=3&y=740",
+          "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-accepted-final/ev-fresh-end-dark-tab/result.json"
+        }
+      ],
+      "periodLayout": {
+        "oldHeadingHeight": 20,
+        "newTabsHeight": 36,
+        "downstreamCorrection": 16,
+        "designNavY": {
+          "b1": 1513,
+          "b3": 1500
+        }
+      },
+      "proof": {
+        "bands": 36,
+        "uniqueBandsPerBoardAndTheme": {
+          "b1-light": 8,
+          "b1-dark": 8,
+          "b2-light": 2,
+          "b2-dark": 3,
+          "b3-light": 7,
+          "b3-dark": 8
+        },
+        "file": "events-raster-3x.json",
+        "ordinaryMaxDevicePixels": 1,
+        "simplifiedFallbackMaxDevicePixels": 2
+      },
+      "remaining": {
+        "filterSheetRegions": 2,
+        "navRegions": 4
+      }
+    },
+    "manualTriptychSamples": [
+      "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-final/home-use-light-page/triptych.png",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-final/home-use-mid-light-page/triptych.png",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-final/home-noplan-mid-light-page/triptych.png",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-end-text/home-nudges-dark-page/triptych.png",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-end-text/home-nudges-end-dark-page/triptych.png",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-final/ev-going-light-page/triptych.png",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-final/ev-going-end-light-page/triptych.png",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-end-text/ev-going-mid-dark-page/triptych.png",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-end-text/ev-filter-light-sheet/triptych.png",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-9-light-page/triptych.png",
+      "/Users/li/orbit-sprint-evidence/new-style/app-C3b/task-todo/todo-21-dark-page/triptych.png"
+    ],
+    "attributionReview": {
+      "rules": "Only [raster] accepted from measured originals; ordinary glyph edges <=1 device pixel. Only the demonstrated JP-missing simplified-text fallback line uses the explicit <=2px exception. Ellipses, ordinary 2px control text and nav differences stay unaccepted.",
+      "removedOldHomeTwoLineAndStaleFooterClaims": 26,
+      "removedOldHome2pxClaims": 20,
+      "removedOldEvents2pxClaims": 9,
+      "additionalFreshRejections": {
+        "home": [
+          {
+            "key": "home-use-light-page",
+            "band": 8,
+            "old": "[raster] 小数字卡第一行下沿 + 第二行上沿（--lift 浮起阴影）：两行卡的文字、胶囊、柱逐块量包围盒与设计稿 0.00pt 重合（3x 实测），卡间阴影逐像素色差 ≤2 级；列差来自带边切到的阴影 / 字形碎片抗锯齿（外壳 G 复测 2026-11-30：墨迹行位置差 0.33pt、列位置差 1.00pt，墨迹量比 0.995）",
+            "bad": [],
+            "skipped": []
+          },
+          {
+            "key": "home-venue-pre-light-page",
+            "band": 11,
+            "old": "[raster] 小数字卡第一行下沿 + 第二行上沿（--lift 浮起阴影）：两行卡的文字、胶囊、柱逐块量包围盒与设计稿 0.00pt 重合（3x 实测），卡间阴影逐像素色差 ≤2 级；列差来自带边切到的阴影 / 字形碎片抗锯齿（外壳 G 复测 2026-11-30：墨迹行位置差 0.33pt、列位置差 1.00pt，墨迹量比 0.994）",
+            "bad": [],
+            "skipped": []
+          },
+          {
+            "key": "home-venue-in-light-page",
+            "band": 11,
+            "old": "[raster] 小数字卡第一行下沿 + 第二行上沿（--lift 浮起阴影）：两行卡的文字、胶囊、柱逐块量包围盒与设计稿 0.00pt 重合（3x 实测），卡间阴影逐像素色差 ≤2 级；列差来自带边切到的阴影 / 字形碎片抗锯齿（外壳 G 复测 2026-11-30：墨迹行位置差 0.33pt、列位置差 1.00pt，墨迹量比 0.994）",
+            "bad": [],
+            "skipped": []
+          },
+          {
+            "key": "home-noplan-light-page",
+            "band": 11,
+            "old": "[raster] 小数字卡第一行下沿 + 第二行上沿（--lift 浮起阴影）：两行卡的文字、胶囊、柱逐块量包围盒与设计稿 0.00pt 重合（3x 实测），卡间阴影逐像素色差 ≤2 级；列差来自带边切到的阴影 / 字形碎片抗锯齿（外壳 G 复测 2026-11-30：墨迹行位置差 0.33pt、列位置差 1.00pt，墨迹量比 0.994）",
+            "bad": [],
+            "skipped": []
+          }
+        ],
+        "events": [
+          {
+            "key": "ev-filter-light-sheet",
+            "band": 13,
+            "old": "[raster] クリア / 5件を表示 按钮：元素位置与尺寸一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.000，均在 1 个设备像素内），差在字形 / 圆边 / 阴影的抗锯齿与亚像素取整（外壳 G 复测 2026-11-30）",
+            "bad": [
+              [
+                "5件を表示",
+                "件",
+                2,
+                [
+                  -1,
+                  0,
+                  -2,
+                  0
+                ]
+              ],
+              [
+                "5件を表示",
+                "を",
+                2,
+                [
+                  -1,
+                  0,
+                  -2,
+                  0
+                ]
+              ],
+              [
+                "5件を表示",
+                "表",
+                2,
+                [
+                  -2,
+                  0,
+                  -1,
+                  0
+                ]
+              ]
+            ]
+          },
+          {
+            "key": "ev-filter-dark-sheet",
+            "band": 13,
+            "old": "[raster] クリア / 5件を表示 按钮：元素位置与尺寸一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 0.998，均在 1 个设备像素内），差在字形 / 圆边 / 阴影的抗锯齿与亚像素取整（外壳 G 复测 2026-11-30）",
+            "bad": [
+              [
+                "5件を表示",
+                "件",
+                2,
+                [
+                  -1,
+                  0,
+                  -2,
+                  0
+                ]
+              ],
+              [
+                "5件を表示",
+                "を",
+                2,
+                [
+                  -1,
+                  0,
+                  -2,
+                  0
+                ]
+              ],
+              [
+                "5件を表示",
+                "表",
+                2,
+                [
+                  -2,
+                  0,
+                  -1,
+                  0
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "componentSelection": "Enlarged original crops proved that the raw advance windows included adjacent dakuten/previous-letter fragments for き/、/と. Complete glyph components were measured without coordinate normalization. Vertically clipped Latin glyphs retain all visible arms; no displacement was silently normalized.",
+      "proofDetails": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-band-review.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-component-corrections.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-band-review.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/events-component-corrections.json"
+      ]
+    }
+  },
+  "ellipsis": {
+    "fixed": false,
+    "nativeBoundary": "modules/** and ios/** are explicitly forbidden by C3b. RN/TextKit has no JS token-font override in the current NsText path. The existing leading module controls a whole-line baseline, not the synthetic truncation token.",
+    "rootCause": {
+      "status": "native-boundary: no shared text or native source changed",
+      "diagnosis": "The TextKit-generated tail ellipsis uses the truncated Noto run, while Chrome text-overflow shapes U+2026 in the primary Inter face. NsText splits source characters into RNText runs; the synthetic ellipsis bypasses that split. Noto U+2026 is raised and full-width.",
+      "fontEvidence": [
+        {
+          "font": "NotoSansSC-Regular.ttf",
+          "unitsPerEm": 1000,
+          "advance": 1000,
+          "bounds": [
+            101,
+            314,
+            899,
+            446
+          ],
+          "at12pt": {
+            "advance": 12,
+            "bounds": [
+              1.212,
+              3.768,
+              10.788,
+              5.352
+            ]
+          }
+        },
+        {
+          "font": "NotoSansJP-Regular.ttf",
+          "unitsPerEm": 1000,
+          "advance": 1000,
+          "bounds": [
+            101,
+            314,
+            899,
+            446
+          ],
+          "at12pt": {
+            "advance": 12,
+            "bounds": [
+              1.212,
+              3.768,
+              10.788,
+              5.352
+            ]
+          }
+        },
+        {
+          "font": "Inter-Regular.ttf",
+          "unitsPerEm": 2048,
+          "advance": 1770,
+          "bounds": [
+            160,
+            -13,
+            1610,
+            257
+          ],
+          "at12pt": {
+            "advance": 10.37109375,
+            "bounds": [
+              0.9375,
+              -0.076171875,
+              9.43359375,
+              1.505859375
+            ]
+          }
+        }
+      ],
+      "measured": {
+        "samples": 16,
+        "source": "/Users/li/orbit-sprint-evidence/new-style/app-C3-v2/all-ellipsis-bounds.json",
+        "example": "b9 light: design dot y=473..476; aligned App y=461..464; 12 device pixels high.",
+        "predicted12ptDifference": {
+          "topDevicePixels": 11.538421875000001,
+          "bottomDevicePixels": 11.532515624999998,
+          "advanceDevicePixels": 4.88671875
+        }
+      },
+      "excludedCauses": [
+        "Ordinary adjacent glyphs share the expected Inter-strut baseline. Moving a whole truncated line would move already-aligned glyphs.",
+        "The real Noto glyph outline accounts for the raised dots and increased dot spacing; no fabricated page-specific width/offset correction is needed."
+      ],
+      "nativeSources": {
+        "NsText": "repos/orbit-app/src/ns/NsText.tsx: outer Inter root; Noto child runs for JP/SC; numberOfLines forwarded unchanged",
+        "RN": "RCTTextLayoutManager.mm processTruncatedAttributedText: TextKit generates the token; RN only normalizes its color attributes",
+        "module": "modules/orbit-text-leading/ios/OrbitTextLeading.m: shouldSetLineFragmentRect only sets the whole-line baseline, no truncation token font override"
+      },
+      "nextRequired": [
+        "Authorize a native text-path change and rebuild the development package.",
+        "Shape the ellipsis in Inter at the inherited size/weight; reserve that token advance when computing the visible prefix. Preserve original Noto runs and the existing fixed-line-height baseline.",
+        "Add an opt-in native text property if changing default behavior is unsafe; cover JP/SC, regular/semibold, Latin/Noto tails, constrained widths, one/multiple lines and non-truncated controls.",
+        "Re-measure all 16 C3 ellipsis samples at 3x (<=2 device pixels), run all completed ns-view suites, Home, Task, the six C3 boards, then cut routes and retire TodoSuggestionsPage."
+      ],
+      "sourceHashes": {
+        "repos/orbit-app/src/ns/NsText.tsx": "7e8b417713a4917d2555e147d7e8a0742275d0e1b9c7334b176d08e1dfff0677",
+        "repos/orbit-app/modules/orbit-text-leading/ios/OrbitTextLeading.m": "8b43c85f04dff655676a68a610261ce2076cd336ed95f36067c30f8419282751"
+      },
+      "freshC3": {
+        "samples": 16,
+        "min": 12,
+        "max": 13,
+        "evidence": "c3-ellipsis-measured.json"
+      },
+      "freshHome": {
+        "samples": 8,
+        "max": 42,
+        "horizontalDevicePixels": [
+          38,
+          42
+        ],
+        "verticalDevicePixels": [
+          13,
+          14
+        ],
+        "evidence": "home-ellipsis-measured.json",
+        "visiblePrefix": {
+          "design": "山本 彩さんに資料を再…",
+          "app": "山本 彩さんに資料を…"
+        },
+        "explanation": "The wider Noto token can remove one additional 14pt CJK cluster. A post-layout face replacement would not restore that lost character; Inter token advance must be reserved during truncation."
+      },
+      "coreTextHomeConfirmation": {
+        "availableWidth": 157.890625,
+        "fullTextWidth": 157.9375,
+        "TextKitVisiblePrefix": "山本 彩さんに資料を",
+        "fontInTruncatedRange": "NotoSansJP-Regular",
+        "InterToken": {
+          "lineWidth": 156.037109375,
+          "visiblePrefix": "山本 彩さんに資料を再"
+        },
+        "NotoToken": {
+          "lineWidth": 144.7635,
+          "visiblePrefix": "山本 彩さんに資料を"
+        },
+        "evidence": "text-truncation-diagnostic.json",
+        "result": "Same string and available width: explicit Inter token keeps 再; Noto and TextKit drop it, matching the two actual screenshots."
+      }
+    },
+    "freshHome": {
+      "samples": 8,
+      "maxDevicePixels": 42,
+      "horizontal": [
+        38,
+        42
+      ],
+      "vertical": [
+        13,
+        14
+      ],
+      "visiblePrefix": {
+        "Chrome": "山本 彩さんに資料を再…",
+        "native": "山本 彩さんに資料を…"
+      },
+      "file": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/home-ellipsis-measured.json"
+    },
+    "readOnlyDiagnostic": {
+      "file": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/text-truncation-diagnostic.json",
+      "results": [
+        {
+          "availableWidth": 157.890625,
+          "explicitCoreTextTokens": {
+            "Inter": {
+              "lineWidth": 156.037109375,
+              "visiblePrefix": "山本 彩さんに資料を再"
+            },
+            "Noto": {
+              "lineWidth": 144.7635,
+              "visiblePrefix": "山本 彩さんに資料を"
+            }
+          },
+          "fontInTruncatedRange": "NotoSansJP-Regular",
+          "originX": 0,
+          "roundedAt3x": 144,
+          "size": 14,
+          "spacing": 0,
+          "text": "山本 彩さんに資料を再送",
+          "textKitWidth": 143.9375,
+          "truncatedCharacters": {
+            "length": 2,
+            "location": 10,
+            "visiblePrefix": "山本 彩さんに資料を"
+          },
+          "width": 157.9375
+        },
+        {
+          "availableWidth": 157.6666666666667,
+          "explicitCoreTextTokens": {
+            "Inter": {
+              "lineWidth": 156.037109375,
+              "visiblePrefix": "山本 彩さんに資料を再"
+            },
+            "Noto": {
+              "lineWidth": 144.7635,
+              "visiblePrefix": "山本 彩さんに資料を"
+            }
+          },
+          "fontInTruncatedRange": "NotoSansJP-Regular",
+          "originX": 0,
+          "roundedAt3x": 144,
+          "size": 14,
+          "spacing": 0,
+          "text": "山本 彩さんに資料を再送",
+          "textKitWidth": 143.9375,
+          "truncatedCharacters": {
+            "length": 2,
+            "location": 10,
+            "visiblePrefix": "山本 彩さんに資料を"
+          },
+          "width": 157.9375
+        },
+        {
+          "availableWidth": 10000,
+          "explicitCoreTextTokens": {
+            "Inter": {
+              "lineWidth": 128.75078125,
+              "visiblePrefix": "佐藤 健一"
+            },
+            "Noto": {
+              "lineWidth": 128.75078125,
+              "visiblePrefix": "佐藤 健一"
+            }
+          },
+          "fontInTruncatedRange": "none",
+          "originX": 0,
+          "roundedAt3x": 129,
+          "size": 26,
+          "spacing": 3.64,
+          "text": "佐藤 健一",
+          "textKitWidth": 128.75078125,
+          "truncatedCharacters": {},
+          "width": 128.75078125
+        },
+        {
+          "availableWidth": 10000,
+          "explicitCoreTextTokens": {
+            "Inter": {
+              "lineWidth": 161.40703125000002,
+              "visiblePrefix": "事業開発 · 資金調達の壁打ち"
+            },
+            "Noto": {
+              "lineWidth": 161.40703125000002,
+              "visiblePrefix": "事業開発 · 資金調達の壁打ち"
+            }
+          },
+          "fontInTruncatedRange": "none",
+          "originX": 0,
+          "roundedAt3x": 161.66666666666666,
+          "size": 12,
+          "spacing": 0.48,
+          "text": "事業開発 · 資金調達の壁打ち",
+          "textKitWidth": 161.40703125000002,
+          "truncatedCharacters": {},
+          "width": 161.40703125000002
+        },
+        {
+          "availableWidth": 10000,
+          "explicitCoreTextTokens": {
+            "Inter": {
+              "lineWidth": 155.9072265625,
+              "visiblePrefix": "CFO Night Tokyo vol.19"
+            },
+            "Noto": {
+              "lineWidth": 155.9072265625,
+              "visiblePrefix": "CFO Night Tokyo vol.19"
+            }
+          },
+          "fontInTruncatedRange": "none",
+          "originX": 0,
+          "roundedAt3x": 156,
+          "size": 14,
+          "spacing": 0,
+          "text": "CFO Night Tokyo vol.19",
+          "textKitWidth": 155.9072265625,
+          "truncatedCharacters": {},
+          "width": 155.9072265625
+        },
+        {
+          "availableWidth": 204,
+          "explicitCoreTextTokens": {
+            "Inter": {
+              "lineWidth": 193.365234375,
+              "visiblePrefix": "3 日前の面談 · ｢製造業の販路を探"
+            },
+            "Noto": {
+              "lineWidth": 195.702140625,
+              "visiblePrefix": "3 日前の面談 · ｢製造業の販路を探"
+            }
+          },
+          "fontInTruncatedRange": "NotoSansJP-Regular",
+          "originX": 0,
+          "roundedAt3x": 195,
+          "size": 12,
+          "spacing": 0,
+          "text": "3 日前の面談 · ｢製造業の販路を探している」",
+          "textKitWidth": 194.994140625,
+          "truncatedCharacters": {
+            "length": 5,
+            "location": 19,
+            "visiblePrefix": "3 日前の面談 · ｢製造業の販路を探"
+          },
+          "width": 242.634140625
+        }
+      ],
+      "note": "A standalone simulator CLI, not an App/native-module edit or package rebuild. Its IOSSIMULATOR 27 target was checked. Explicit CTLine tokens compare Inter versus Noto reservation; the TextKit range font is separately identified."
+    },
+    "nextRequired": [
+      "Authorize native truncation-path work and rebuild the development package.",
+      "Use an Inter token at inherited size/weight and reserve its actual advance during truncation; retain Noto source runs and the existing fixed baseline. Replacing only the painted dots cannot restore a discarded CJK cluster.",
+      "Cover JP/SC, regular/semibold, Latin/CJK tails, constrained widths, one/multiple lines and nontruncated controls; remeasure all C3/Home ellipses, then run every completed NsText suite and the required Home/Task/C3 gates before route cutover."
+    ]
+  },
+  "behavior": {
+    "home": "Original useTodoPage/model data, count, ordering, three-row limit, overdue semantics, failure hiding, and click callbacks are retained. Only Home omits the memo as the approved single-line design requires.",
+    "events": "Existing discover/upcoming/past/search/follow APIs and filter draft/controller remain. Front period tabs update the existing query/all state; other filters are preserved; URL and remount behavior have a new meaningful test. No new API, schema, enum, production write or paid AI call.",
+    "C3": "C3 View/Screen/model/controller implementation remains unchanged; manual-send and account/server scope behavior were reverified with test transports."
+  },
+  "verification": {
+    "captureProofs": {
+      "checkedCaptureReferences": 194,
+      "errors": [],
+      "log": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/capture-proof-verify.json"
+    },
+    "sourceFreeze": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/source-final-verify.log",
+    "ui": {
+      "before": "Home baseline 14/14; new tests were red before the corresponding implementation.",
+      "after": "29/29: Home model/render/44px row/paper frames plus Events model and real-Screen filter/period/URL/memory tests.",
+      "log": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/ui-tests-end-text.log"
+    },
+    "controller": {
+      "pass": 36,
+      "skip": 3,
+      "fail": 0,
+      "skipReason": "Three explicit route cutover/retirement checks remain skipped until acceptance permits switching the route.",
+      "log": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/behavior-final.log"
+    },
+    "registration": {
+      "baseline": "43 tests:40 pass/3 fail",
+      "scopedAfter": "15/15 route and page-inventory checks",
+      "aaSurfaces": "9/9 match canonical domain/selector/version/read/mutation/binary policy; no persistence-policy expansion.",
+      "globalAudit": "Still fails with 25 pre-existing unregistered consumers and one obsolete NetworkScreen orphan. This is not reported as a clean global audit.",
+      "logs": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/registration-before.log",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/registration-scoped-final.log",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/registration-after.log",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/aa-nine-surfaces.json"
+      ]
+    },
+    "copy": {
+      "before": {
+        "total": 177,
+        "counts": {
+          "kind": 171,
+          "empty": 0,
+          "placeholders": 0,
+          "forbidden": 3,
+          "glossary": 0,
+          "length": 0,
+          "simplified-in-ja": 0,
+          "untranslated": 3,
+          "tone": 0,
+          "width": 0
+        }
+      },
+      "after": {
+        "total": 9,
+        "counts": {
+          "kind": 0,
+          "empty": 0,
+          "placeholders": 0,
+          "forbidden": 3,
+          "glossary": 0,
+          "length": 3,
+          "simplified-in-ja": 0,
+          "untranslated": 3,
+          "tone": 0,
+          "width": 0
+        },
+        "issues": [
+          {
+            "rule": "forbidden",
+            "id": "app.yesSent",
+            "lang": "en",
+            "message": "Orbit never sends on the user's behalf",
+            "text": "Yes, sent"
+          },
+          {
+            "rule": "forbidden",
+            "id": "app.notePh",
+            "lang": "en",
+            "message": "Orbit never sends on the user's behalf",
+            "text": "e.g. Sent latest; reply next week"
+          },
+          {
+            "rule": "length",
+            "id": "app.toastNote",
+            "lang": "ja",
+            "message": "超过 toast 上限 16（现 25.5）",
+            "text": "完了にしました · ひとことを{name}さんのやりとりに記録"
+          },
+          {
+            "rule": "length",
+            "id": "app.toastNote",
+            "lang": "zh",
+            "message": "超过 toast 上限 16（现 16.5）",
+            "text": "已标记完成 · 已记录到与{name}的往来"
+          },
+          {
+            "rule": "length",
+            "id": "app.toastNote",
+            "lang": "en",
+            "message": "Over the toast limit 32 (48; a placeholder counts as 2)",
+            "text": "Marked done · Note saved to your history with {name}"
+          },
+          {
+            "rule": "untranslated",
+            "id": "app.format",
+            "lang": "zh",
+            "message": "日语和中文完全相同，疑似没翻译",
+            "text": "形式"
+          },
+          {
+            "rule": "forbidden",
+            "id": "app.empty1",
+            "lang": "en",
+            "message": "Orbit never sends on the user's behalf",
+            "text": "Send Takahashi a thank-you email"
+          },
+          {
+            "rule": "untranslated",
+            "id": "app.networkDetailNs.srcSelf",
+            "lang": "zh",
+            "message": "日语和中文完全相同，疑似没翻译",
+            "text": "本人"
+          },
+          {
+            "rule": "untranslated",
+            "id": "app.networkDetailNs.filtersPoint",
+            "lang": "zh",
+            "message": "日语和中文完全相同，疑似没翻译",
+            "text": "要点：{value}"
+          }
+        ]
+      },
+      "explanation": "171 missing kinds ->0. Three approved toastNote lengths become visible only after kind registration; no approved text was shortened. The three broad English forbidden hits concern existing manual-action wording, and three same-Han translation hits are preserved for coordinator review.",
+      "logs": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/copy-before.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/copy-after.json"
+      ]
+    },
+    "typecheck": {
+      "before": "TS18048 only at tests/ios-scene-lifecycle-config.test.ts:47",
+      "after": "Same existing TS18048; no new error from C3b",
+      "origin": "2095d6dd7e, 2026-11-03",
+      "logs": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/types-before.log",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/types-end-text.log",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/type-error-origin.txt"
+      ]
+    },
+    "graph": {
+      "impact": "NsText CRITICAL,184 direct/269 upstream/9 processes: warned and left unchanged. Home View/Screen retain CRITICAL graph risk; bounded direct queries were used without waiving it via shared axes. NsNudgeCard and NsCoverCard each have LOW 4-upstream scope. NsPaperCard/legacy wrapper UNKNOWN was confirmed by text references, not read as unused.",
+      "checks": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/detect-registration-final.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/detect-home-release.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-C3b/detect-events-release.json"
+      ],
+      "completeness": "Precommit detect_changes all checks are complete (not partial/truncated). Whole-worktree HIGH summaries include other sessions; only explicit C3b paths were committed."
+    }
+  },
+  "routes": {
+    "cutover": false,
+    "parameters": [
+      "view=suggestions",
+      "entry=",
+      "section=decisions"
+    ],
+    "liveCaller": "app/task.tsx imports TodoSuggestionsPage at line9 and calls it at line26.",
+    "retained": "src/screens/todo/TodoScreen.tsx:41 TodoSuggestionsPage remains because its actual route still calls it. UNKNOWN impact was followed by reference search.",
+    "references": "/Users/li/orbit-sprint-evidence/new-style/app-C3b/old-suggestions-references.txt",
+    "deletedFiles": [],
+    "reason": "C3 ellipses, Home and shared component gates do not yet meet acceptance; switching the route or deleting the live wrapper would violate the batch completion conditions."
+  },
+  "bridgeHandoff": {
+    "id": "C3b",
+    "status": "blocked",
+    "priority": "P1",
+    "origin": "App",
+    "nextOwner": "Bridge/shared-native and shared-UI owners; not claimed accepted",
+    "webStatus": "C3b made no Web/contract change",
+    "appStatus": "Scoped fixes committed; route remains on legacy suggestions consumer",
+    "verificationStatus": "Partial: Home14/24, Task26/26, remainingC3 14/28, Events14/20; scoped registration15/15; UI29/29; controller36pass3skip",
+    "authorization": "C3b brief and brief-app.md; native/modules and shared-shell/control changes are outside this implementation scope",
+    "visibleChanges": "Home 60px two-line ->44px single-line/skeleton; Events plain heading ->36px period tabs with existing period semantics",
+    "schemaChange": "None",
+    "paramsActorsIdempotency": "Existing parameters, account/server scoping, callbacks and mutation contracts retained",
+    "refreshCacheFailures": "Home initial loading reserves skeletons; read failures keep original hide behavior; existing Event refresh/cache/controller retained",
+    "oldAppCompatibility": "No service/contract change. Legacy suggestion entry parameters and live page are retained.",
+    "crossEndChecks": {
+      "webWriteAppRead": "not run: no write/contract change",
+      "appWriteWebRead": "not run: no production writes or contract change"
+    },
+    "unchecked": "No all-completed-NsText rerun because no shared NsText/native repair was made; no production data mutation check; native loading has no dedicated showcase board.",
+    "closeWhen": "Native ellipses <=2px; completed NsText suites and six C3 boards, Home, Task and Events all pass strict current gates; then cut preserved routes, confirm zero live legacy callers and retire the old page.",
+    "coordinatorLedgers": [
+      "bridge/status.md",
+      "bridge/handoffs.md",
+      "docs/designs/redesign-2026-10/sprints/NS-app/CODEX-NSA2.md"
+    ],
+    "note": "This App batch does not write root Bridge/plan ledgers; coordinator should record these versions, failures and evidence."
+  },
+  "deviations": [
+    "app.toastNote ja/zh/en exceeds its newly enforced toast length profile; retain approved design text until the coordinator decides policy exception or revised copy."
+  ],
+  "needsFromShared": [
+    "Native Inter truncation-token shaping/reservation and rebuilt package, then every completed NsText suite.",
+    "Shared nav: both Home nav regions and four Events nav regions fail; measured O/a glyph edges differ2px and another icon/background band remains unattributed. No shared-shell change made here.",
+    "Events shared chip/button text: 採用/経営管理 and 5件を表示 reach2px; their existing shared controls were not rewritten or given a false raster waiver.",
+    "Four inherited Home KPI-shadow bands lack a fresh <=1px contour proof and remain unattributed. The representative Home-use band is byte-identical in both source images before/after C3b; see home-kpi-shadow-inherited.json.",
+    "Coordinator review of the remaining copy warnings, global audit leftovers and existing scene type error; update Bridge and NSA2 ledgers from this report."
+  ],
+  "notDone": [
+    "Shared native ellipsis repair and development-package rebuild.",
+    "Full Home, Events, six C3 board acceptance and every-completed-NsText regression condition.",
+    "Suggestion route cutover preserving the three legacy parameters.",
+    "TodoSuggestionsPage retirement; it is still live."
+  ],
+  "stopAudit": "All independently authorized UI/registration/regression work is complete and committed. Remaining native truncation work is explicitly forbidden; shared shell/controls/KPI visual work needs the shared owner; route cutover/deletion depends on failed acceptance. No unrelated profile/Web edits, repeated general tests or duplicate prose were used to extend the batch."
+}

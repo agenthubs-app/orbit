@@ -1,15 +1,15 @@
 /**
  * npm run agent-eval:calibrate [-- --write] (agent-design AG08, 设计稿 §3.8 "置信度怎么用"; PLANNER 执行顺序 5).
  *
- * Sends every labelled sample of docs/epics/agent-design/eval/calibration/judgment-samples-v1.yaml to the real
- * Gemini Decisions endpoint, built exactly as the product builds the request (the same question wording, criteria
+ * Sends labelled samples of docs/epics/agent-design/eval/calibration/judgment-samples-v3.yaml to the real
+ * Gemini Decisions endpoint (the product's only judgment model since 2026-12-03), built as the product's request (question wording, criteria
  * and input text), and picks per question × language the threshold: the lowest confidence at which no
  * non-conservative answer of the dev samples is wrong. A cell with fewer than 20 dev samples, or with no correct
  * non-conservative answer above the highest wrong one, is not enabled. The val samples are only checked.
  *
- * Writes the record (eval/calibration/judgment-thresholds-v2.md) and the raw answers (evidence directory); with
+ * Writes the record and raw answers outside the repository (~/orbit-sprint-evidence/algorithm/ALG-B2/calibration); with
  * --write also features/agent-v1/judgment/thresholds-config.ts. The key is read from the environment or the eval
- * env file and never printed. Paid calls: one per sample (match.level: one per set), input tokens only.
+ * env file and never printed. Paid calls: one per sample (match.level: one per set), input and output tokens.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -18,14 +18,14 @@ import { parseEnv } from "node:util";
 
 import yaml from "js-yaml";
 
-import { askJudgment, atLeast, newJudgmentBudget, type JudgmentItem } from "../../features/agent-v1/judgment/ask";
-import { requestDecisions, wireIdOf } from "../../features/agent-v1/judgment/gemini-decision";
+import { atLeast, optionOf, type JudgmentItem } from "../../features/agent-v1/judgment/ask";
+import { wireIdOf } from "../../features/agent-v1/judgment/gemini-decision";
+import { calibrationClient } from "./calibration-client";
 import { duplicateJudgmentInput } from "../../features/agent-v1/judgment/duplicate";
 import { rankJudgmentInput } from "../../features/agent-v1/judgment/funnel";
 import { intentJudgmentInput, intentSubject } from "../../features/agent-v1/judgment/intent-review";
 import { questionOf, QUESTION_IDS, type JudgmentLanguage, type JudgmentQuestionId } from "../../features/agent-v1/judgment/questions";
 import type { ThresholdConfig } from "../../features/agent-v1/judgment/thresholds";
-import { JUDGMENT_MODEL } from "../../features/agent-v1/judgment/gemini-decision";
 import { JUDGMENT_THRESHOLDS } from "../../features/agent-v1/judgment/thresholds-config";
 import { outboundJudgmentInput, outboundSubject } from "../../features/agent-v1/web/second-gate";
 import { extractJudgmentInput, interactionSubject } from "../../features/agent-v1/functions/extract-interactions";
@@ -36,9 +36,9 @@ const ORBITS = path.resolve(__dirname, "..", "..");
 const ROOT = path.resolve(ORBITS, "..", "..");
 // AG10: v3 samples (v2 plus interaction.happened and followup.owner); the record of this run is v3.
 const SAMPLES = path.join(ROOT, "docs", "epics", "agent-design", "eval", "calibration", "judgment-samples-v3.yaml");
-const RECORD = path.join(ROOT, "docs", "epics", "agent-design", "eval", "calibration", "judgment-thresholds-v3.md");
 const CONFIG = path.join(ORBITS, "features", "agent-v1", "judgment", "thresholds-config.ts");
-const EVIDENCE = path.join(os.homedir(), "orbit-sprint-evidence", "agent-design", "sprint-AG10", "run-01", "calibration");
+const EVIDENCE = path.join(os.homedir(), "orbit-sprint-evidence", "algorithm", "ALG-B2", "calibration");
+const RECORD = path.join(EVIDENCE, "judgment-thresholds.md");
 export const MIN_SAMPLES = 20;
 /** The questions this command calibrates (AG08: the first three; AG09: outbound.extra; AG10: the two extraction reviews). */
 const CALIBRATED: JudgmentQuestionId[] = ["match.level", "intent.explicitWrite", "duplicate.same", "outbound.extra", "interaction.happened", "followup.owner"];
@@ -84,17 +84,10 @@ export function pickThreshold(question: JudgmentQuestionId, results: readonly Re
   return Math.min(...right.map((result) => result.confidence!));
 }
 
-function apiKey(): string {
-  const fromEnv = process.env.ORBIT_GEMINI_DECISION_API_KEY?.trim();
-  if (fromEnv) return fromEnv;
+function calibrationEnvironment(): Record<string, string | undefined> {
   const file = path.join(ORBITS, ".env.agent-eval");
-  const fromFile = fs.existsSync(file) ? (parseEnv(fs.readFileSync(file, "utf8")) as Record<string, string>).ORBIT_GEMINI_DECISION_API_KEY?.trim() : undefined;
-  if (!fromFile) throw new Error("ORBIT_GEMINI_DECISION_API_KEY is not set (environment or .env.agent-eval); nothing was sent.");
-  return fromFile;
+  return { ...(fs.existsSync(file) ? parseEnv(fs.readFileSync(file, "utf8")) : {}), ...process.env };
 }
-
-/** Every cell enabled with a tiny threshold: the raw answers come back as the model gave them. */
-const OPEN: ThresholdConfig = { calibratedOn: null, cells: Object.fromEntries(QUESTION_IDS.map((id) => [id, { en: 1e-6, ja: 1e-6, zh: 1e-6 }])), model: JUDGMENT_MODEL, version: "calibration-open" };
 
 async function main(): Promise<void> {
   const write = process.argv.includes("--write");
@@ -102,29 +95,41 @@ async function main(): Promise<void> {
   const onlyAt = process.argv.indexOf("--only");
   const wanted = new Set<JudgmentQuestionId>(onlyAt > 0 ? (process.argv[onlyAt + 1] ?? "").split(",").filter((id): id is JudgmentQuestionId => (QUESTION_IDS as readonly string[]).includes(id)) : CALIBRATED);
   const samples = yaml.load(fs.readFileSync(SAMPLES, "utf8")) as Record<string, any>;
-  const access = { apiKey: apiKey(), thresholds: OPEN, timeoutMs: 15_000 };
+  const providerAt = process.argv.indexOf("--provider");
+  const provider = providerAt >= 0 ? process.argv[providerAt + 1] : "gemini";
+  if (!provider) throw new Error("--provider needs gemini; nothing was sent.");
+  const client = calibrationClient(calibrationEnvironment(), provider);
+  const JUDGMENT_MODEL = client.model;
   const results: Result[] = [];
   let requests = 0;
   let inputTokens = 0;
-  const ask = async (language: JudgmentLanguage, input: string[], items: JudgmentItem[], purpose: "rank" | "intent" | "duplicate" | "outbound" | "extract") => {
-    const outcome = await askJudgment(access, newJudgmentBudget(), { input, items, language, purpose });
+  let outputTokens = 0;
+  const request: typeof client.request = async (input) => {
+    const raw = await client.request(input);
     requests += 1;
-    inputTokens += outcome.inputTokens ?? 0;
-    if (outcome.unavailable) throw new Error(`a calibration request failed (${outcome.unavailable}); stopping, nothing was written`);
-    return outcome;
+    inputTokens += raw.inputTokens ?? 0;
+    outputTokens += (raw.usage as { outputTokens?: number } | null)?.outputTokens ?? 0;
+    return raw;
+  };
+  const ask = async (language: JudgmentLanguage, input: string[], items: JudgmentItem[], _purpose: "rank" | "intent" | "duplicate" | "outbound" | "extract") => {
+    const raw = await request({ input, questions: Object.fromEntries(items.map((item) => {
+      const question = questionOf(item.question);
+      return [wireIdOf(item.question, item.key), { instructions: question.instructions(language, item.subject), type: question.type, ...(question.criteria ? { criteria: question.criteria(language) } : {}) }];
+    })), timeoutMs: 15_000 });
+    return { verdicts: new Map(items.map((item) => {
+      const answer = raw.answers[wireIdOf(item.question, item.key)];
+      return [item.key, { raw: answer ? optionOf(answer, questionOf(item.question).options) : null, confidence: answer?.confidence ?? null }];
+    })) };
   };
   for (const set of (wanted.has("match.level") ? samples["match.level"] : []) as any[]) {
     const candidates = set.candidates as { key: string; text: string; label: string }[];
     // The raw graded answers (probabilities by level), built exactly as askJudgment builds the request.
     const question = questionOf("match.level");
-    const raw = await requestDecisions({
-      apiKey: access.apiKey,
+    const raw = await request({
       input: rankJudgmentInput(set.language, set.basis, candidates),
       questions: Object.fromEntries(candidates.map((candidate) => [wireIdOf("match.level", candidate.key), { criteria: question.criteria!(set.language), instructions: question.instructions(set.language, candidate.key), type: question.type }])),
       timeoutMs: 15_000,
     });
-    requests += 1;
-    inputTokens += raw.inputTokens ?? 0;
     for (const candidate of candidates) {
       const answer = raw.answers[wireIdOf("match.level", candidate.key)];
       const cumulative = answer ? atLeast(answer, question.options.length) : undefined;
@@ -163,7 +168,7 @@ async function main(): Promise<void> {
   }
   fs.mkdirSync(EVIDENCE, { recursive: true });
   const at = new Date().toISOString();
-  fs.writeFileSync(path.join(EVIDENCE, `raw-${at.replace(/[:.]/gu, "-")}.json`), JSON.stringify({ at, inputTokens, model: JUDGMENT_MODEL, requests, results }, null, 2));
+  fs.writeFileSync(path.join(EVIDENCE, `raw-${at.replace(/[:.]/gu, "-")}.json`), JSON.stringify({ at, inputTokens, outputTokens, provider: client.provider, model: JUDGMENT_MODEL, requests, results }, null, 2));
 
   // AG09: the cells of questions not calibrated in this run are carried over from the current configuration, unchanged.
   const carried = CALIBRATED.filter((id) => !wanted.has(id));
@@ -188,7 +193,7 @@ async function main(): Promise<void> {
   const record = [
     "# 判断题门槛的校准记录 v3",
     "",
-    `由 \`npm run agent-eval:calibrate\` 写出（scripts/agent-eval/calibrate-judgment.ts），最近一次：${at}。模型 \`${JUDGMENT_MODEL}\`，真实调用 ${requests} 次，输入 ${inputTokens} token。样本：[judgment-samples-v3.yaml](judgment-samples-v3.yaml)；本次只校准 ${[...wanted].map((id) => `\`${id}\``).join("、")}，其余格子沿用当时的配置（[v1](judgment-thresholds-v1.md)、[v2](judgment-thresholds-v2.md) 记录的值）；原始返回在 \`~/orbit-sprint-evidence/agent-design/sprint-AG10/run-01/calibration/\`。`,
+    `由 \`npm run agent-eval:calibrate\` 写出（scripts/agent-eval/calibrate-judgment.ts），最近一次：${at}。模型 \`${JUDGMENT_MODEL}\`，逻辑请求 ${requests} 次，输入 ${inputTokens} / 输出 ${outputTokens} token（底层重试可能增加 HTTP 次数）。样本：[judgment-samples-v3.yaml](judgment-samples-v3.yaml)；本次只校准 ${[...wanted].map((id) => `\`${id}\``).join("、")}，其余格子沿用当时的配置（[v1](judgment-thresholds-v1.md)、[v2](judgment-thresholds-v2.md) 记录的值）；原始返回在 \`${EVIDENCE}\`。`,
     "",
     "门槛的定法（PLANNER 执行顺序 5）：只看 dev 样本，取“非保守答案零误判”的最低置信度——比最高的一个误判还高的正确非保守答案里，置信度最低的那个；dev 样本不足 20 条，或者没有这样的答案，这一格不启用。val 只用来核对。门槛向下取到千分位。",
     "",
@@ -217,7 +222,7 @@ async function main(): Promise<void> {
     ].join("\n"));
   }
   console.log(record);
-  console.log(`requests ${requests}, input tokens ${inputTokens}${write ? `; wrote ${path.relative(ORBITS, CONFIG)}` : ""}`);
+  console.log(`requests ${requests}, input tokens ${inputTokens}, output tokens ${outputTokens}${write ? `; wrote ${path.relative(ORBITS, CONFIG)}` : ""}`);
 }
 
 if (require.main === module) {

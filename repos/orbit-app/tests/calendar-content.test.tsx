@@ -81,17 +81,18 @@ test("unconnected and expired Google status offers truthful connection action", 
 });
 
 test("calendar container keeps device source and personal editor route instead of local writes", () => {
-  // Native source and navigation cannot be exercised through react-native-web's static renderer.
-  const source = readFileSync(join(process.cwd(), "src/screens/calendar/CalendarScreen.tsx"), "utf8");
+  // This static-render suite checks native delegation; the business route and preview have interaction tests.
+  const source = readFileSync(join(process.cwd(), "src/ns/pages/task-calendar/NsTaskCalendarScreen.tsx"), "utf8");
   assert.match(source, /useScheduleCalendarSource/u);
   assert.match(source, /useGlobalSearchParams/u);
   assert.match(source, /calendarSelectionFromRoute/u);
   assert.match(source, /useCalendarExternalEvents/u);
   assert.match(source, /calendarProjection\(/u);
   assert.match(source, /returnTo=calendar/u);
-  assert.match(source, /toast\.error\(t\("calendar\.view\.externalOpenFailed"\)\)/u);
+  assert.match(source, /toast\.error\(t\(['"]calendar\.view\.externalOpenFailed['"]\)\)/u);
   assert.match(source, /schedule\/personal\/new/u);
-  assert.match(source, /schedule\/personal\/\$\{encodeURIComponent\(id\)\}\/edit/u);
+  const detail = readFileSync(join(process.cwd(), "src/ns/pages/task-calendar/NsCalendarDetailScreen.tsx"), "utf8");
+  assert.match(detail, /schedule\/personal\/\$\{encodeURIComponent\(p\.entry\.id\)\}\/edit/u);
   assert.doesNotMatch(source, /api\/schedule-items.*PATCH|client\.patch/u);
 });
 

@@ -3053,5 +3053,285 @@
   "zh": "12/11（周四）19:00–21:30 · 丸の内",
   "en": "12/11 (Thu) 19:00–21:30 · Marunouchi",
   "src": "claude"
+ },
+ "12/6（土）· 終了": {
+  "zh": "12/6（周六）· 已结束",
+  "en": "Sat 12/6 · Ended"
+ },
+ "12/6（土）18:30–21:30 · 参加 48人": {
+  "zh": "12/6（周六）18:30–21:30 · 参加 48 人",
+  "en": "Sat 12/6 18:30–21:30 · 48 attended"
+ },
+ "人脈にいる": {
+  "zh": "在人脉中",
+  "en": "In network"
+ },
+ "参加者のうち": {
+  "zh": "参加者中",
+  "en": "of attendees"
+ },
+ "グループ": {
+  "zh": "分组",
+  "en": "Groups"
+ },
+ "Round 1 · テーブル C": {
+  "zh": "Round 1 · C 桌",
+  "en": "Round 1 · Table C"
+ },
+ "19:45–20:25 · 席 1 · テーマ「資金調達」": {
+  "zh": "19:45–20:25 · 1 号座 · 话题「融资」",
+  "en": "19:45–20:25 · Seat 1 · Topic: Fundraising"
+ },
+ "資金調達を考えている起業家と、シード〜シリーズA の投資家を同じ席にしました": {
+  "zh": "把考虑融资的创业者和种子轮〜A 轮的投资人安排在同一桌",
+  "en": "Founders raising money seated with seed–Series A investors"
+ },
+ "採用の話がしたい": {
+  "zh": "想聊招聘",
+  "en": "Wants to talk hiring"
+ },
+ "クロスボーダー案件に投資": {
+  "zh": "投资跨境项目",
+  "en": "Invests cross-border"
+ },
+ "Round 2 · テーブル G": {
+  "zh": "Round 2 · G 桌",
+  "en": "Round 2 · Table G"
+ },
+ "20:25–21:00 · 席 3 · テーマ「日本進出」": {
+  "zh": "20:25–21:00 · 3 号座 · 话题「进入日本」",
+  "en": "20:25–21:00 · Seat 3 · Topic: Entering Japan"
+ },
+ "日本の物流パートナーを探す": {
+  "zh": "在找日本的物流伙伴",
+  "en": "Seeking a Japan logistics partner"
+ },
+ "ほかのテーブル": {
+  "zh": "其他桌",
+  "en": "Other tables"
+ },
+ "テーブル A · 越境 EC": {
+  "zh": "A 桌 · 跨境电商",
+  "en": "Table A · Cross-border EC"
+ },
+ "小林 誠（会いたい人）· 周 婷 ほか": {
+  "zh": "小林 誠（想见的人）· 周 婷 等",
+  "en": "小林 誠 (to meet) · 周 婷 and more"
+ },
+ "7人": {
+  "zh": "7 人",
+  "en": "7"
+ },
+ "テーブル B · IPO 準備": {
+  "zh": "B 桌 · IPO 准备",
+  "en": "Table B · IPO prep"
+ },
+ "佐藤 健（知り合い）· 岡田 遥 ほか": {
+  "zh": "佐藤 健（认识的人）· 岡田 遥 等",
+  "en": "佐藤 健 (you know) · 岡田 遥 and more"
+ },
+ "6人": {
+  "zh": "6 人",
+  "en": "6"
+ },
+ "テーブル D · 協業・提携": {
+  "zh": "D 桌 · 合作・结盟",
+  "en": "Table D · Partnerships"
+ },
+ "清水 玲奈・藤井 翔 ほか": {
+  "zh": "清水 玲奈・藤井 翔 等",
+  "en": "清水 玲奈, 藤井 翔 and more"
+ },
+ "テーブル E · ハードウェア": {
+  "zh": "E 桌 · 硬件",
+  "en": "Table E · Hardware"
+ },
+ "劉 洋（会いたい人）· 李 娜 ほか": {
+  "zh": "劉 洋（想见的人）· 李 娜 等",
+  "en": "劉 洋 (to meet) · 李 娜 and more"
+ },
+ "テーブル F · 採用": {
+  "zh": "F 桌 · 招聘",
+  "en": "Table F · Hiring"
+ },
+ "松本 葵・鄭 浩 ほか": {
+  "zh": "松本 葵・鄭 浩 等",
+  "en": "松本 葵, 鄭 浩 and more"
+ },
+ "テーブル H · 事業承継": {
+  "zh": "H 桌 · 事业传承",
+  "en": "Table H · Succession"
+ },
+ "近藤 恵・孫 偉 ほか": {
+  "zh": "近藤 恵・孫 偉 等",
+  "en": "近藤 恵, 孫 偉 and more"
+ },
+ "Round 1 で同席": {
+  "zh": "Round 1 同桌",
+  "en": "Same table, Round 1"
+ },
+ "テーブル E": {
+  "zh": "E 桌",
+  "en": "Table E"
+ },
+ "テーブル A": {
+  "zh": "A 桌",
+  "en": "Table A"
+ },
+ "席なし": {
+  "zh": "没有座位",
+  "en": "No seat"
+ },
+ "会う準備で選んだ人": {
+  "zh": "见面准备里选的人",
+  "en": "People from your prep"
+ },
+ "来ていた知り合い": {
+  "zh": "到场的熟人",
+  "en": "People you know who came"
+ },
+ "同席しなかった人": {
+  "zh": "没同桌的人",
+  "en": "Not at your table"
+ },
+ "ブルーム証券 · テーブル B": {
+  "zh": "Bloom 证券 · B 桌",
+  "en": "Bloom Securities · Table B"
+ },
+ "連絡する": {
+  "zh": "联系",
+  "en": "Contact"
+ },
+ "当日 · 申込内容から · 6人": {
+  "zh": "当天 · 根据报名内容 · 6 人",
+  "en": "On the day · from sign-ups · 6"
+ },
+ "物流パートナー探し · 製造業の PoC 支援と重なる": {
+  "zh": "找物流伙伴 · 和制造业 PoC 支持重合",
+  "en": "Seeking logistics partners · overlaps your PoC support"
+ },
+ "シード〜シリーズA を見ている投資家": {
+  "zh": "看种子轮〜A 轮的投资人",
+  "en": "Investor in seed to Series A"
+ },
+ "Round 1・2 で同席": {
+  "zh": "Round 1・2 同桌",
+  "en": "Same table, Rounds 1–2"
+ },
+ "日本法人の立ち上げ · 法人設立の経験が役立つ": {
+  "zh": "刚设立日本公司 · 你的设立经验用得上",
+  "en": "New Japan entity · your setup experience helps"
+ },
+ "中国市場との協業先を探している": {
+  "zh": "在找中国市场的合作方",
+  "en": "Seeking China-market partners"
+ },
+ "テーブル D": {
+  "zh": "D 桌",
+  "en": "Table D"
+ },
+ "ブルーム証券": {
+  "zh": "Bloom 证券",
+  "en": "Bloom Securities"
+ },
+ "IPO 準備の相談に乗れる": {
+  "zh": "可以聊 IPO 准备",
+  "en": "Can advise on IPO prep"
+ },
+ "テーブル B": {
+  "zh": "B 桌",
+  "en": "Table B"
+ },
+ "テーブル D · G": {
+  "zh": "D · G 桌",
+  "en": "Tables D · G"
+ },
+ "テーブル F · G": {
+  "zh": "F · G 桌",
+  "en": "Tables F · G"
+ },
+ "テーブル C · E": {
+  "zh": "C · E 桌",
+  "en": "Tables C · E"
+ },
+ "テーブル E · H": {
+  "zh": "E · H 桌",
+  "en": "Tables E · H"
+ },
+ "クロスリンク": {
+  "zh": "CrossLink",
+  "en": "CrossLink"
+ },
+ "テーブル A · B": {
+  "zh": "A · B 桌",
+  "en": "Tables A · B"
+ },
+ "杭州デザイン": {
+  "zh": "杭州设计",
+  "en": "Hangzhou Design"
+ },
+ "テーブル C · G": {
+  "zh": "C · G 桌",
+  "en": "Tables C · G"
+ },
+ "テーブル C · A": {
+  "zh": "C · A 桌",
+  "en": "Tables C · A"
+ },
+ "あなたの席の記録はありません": {
+  "zh": "没有你的座位记录",
+  "en": "No seat record for you"
+ },
+ "受付がなかったか、席が公開されなかった回です": {
+  "zh": "当天没签到，或座位没有公开",
+  "en": "You didn't check in, or seats weren't published"
+ },
+ "テーブル C": {
+  "zh": "C 桌",
+  "en": "Table C"
+ },
+ "2人": {
+  "zh": "2 人",
+  "en": "2"
+ },
+ "華信キャピタル · テーブル C": {
+  "zh": "华信资本 · C 桌",
+  "en": "Huaxin Capital · Table C"
+ },
+ "同席": {
+  "zh": "同桌",
+  "en": "Same table"
+ },
+ "20:25–21:00 · テーマ「日本進出」": {
+  "zh": "20:25–21:00 · 话题「进入日本」",
+  "en": "20:25–21:00 · Topic: Entering Japan"
+ },
+ "おすすめの理由": {
+  "zh": "推荐理由",
+  "en": "Why recommended"
+ },
+ "メール": {
+  "zh": "邮件",
+  "en": "Email"
+ },
+ "人物ページ": {
+  "zh": "人物页",
+  "en": "Profile"
+ },
+ "19:45–20:25 · テーマ「資金調達」": {
+  "zh": "19:45–20:25 · 话题「融资」",
+  "en": "19:45–20:25 · Topic: Fundraising"
+ },
+ "採用に強い起業家・人材会社": {
+  "zh": "擅长招聘的创业者、人才公司",
+  "en": "Founders and staffing firms strong in hiring"
+ },
+ "シリーズA 調達の経験": {
+  "zh": "A 轮融资经验",
+  "en": "Series A fundraising experience"
+ },
+ "採用 · 資金調達": {
+  "zh": "招聘 · 融资",
+  "en": "Hiring · Fundraising"
  }
 }

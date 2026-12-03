@@ -1,25 +1,17 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
+import ts from "typescript";
 
-import { ORBIT_IOS_INPUT_ZOOM_SCRIPT } from "../../app/(app)/app/orbit-ios-input-zoom";
-
-// iOS 聚焦小字号输入框会自动放大：只在 iOS（含报告成 MacIntel 的 iPad）给 viewport 追加 maximum-scale=1。
-function run(userAgent: string, platform = "", maxTouchPoints = 0) {
-  const meta = { content: "width=device-width, initial-scale=1", setAttribute(name: string, value: string) { if (name === "content") this.content = value; } };
-  const listeners: (() => void)[] = [];
-  const document = { querySelector: () => meta, addEventListener: (_: string, fn: () => void) => listeners.push(fn) };
-  vm.runInNewContext(ORBIT_IOS_INPUT_ZOOM_SCRIPT, { navigator: { maxTouchPoints, platform, userAgent }, document });
-  for (const fn of listeners) fn();
-  return meta.content;
-}
-
-test("iPhone and iPad (also iPadOS reporting MacIntel with touch) get maximum-scale=1 once", () => {
-  assert.equal(run("Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X)"), "width=device-width, initial-scale=1, maximum-scale=1");
-  assert.equal(run("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "MacIntel", 5), "width=device-width, initial-scale=1, maximum-scale=1");
-});
-
-test("Android and desktop keep pinch zoom (viewport unchanged)", () => {
-  assert.equal(run("Mozilla/5.0 (Linux; Android 15; Pixel 9)", "Linux armv8l", 5), "width=device-width, initial-scale=1");
-  assert.equal(run("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "MacIntel", 0), "width=device-width, initial-scale=1");
+// Read the actual Next viewport export without loading the root layout's CSS/server imports.
+test("root viewport prevents iOS input focus zoom from the first response", () => {
+  const source = ts.createSourceFile("layout.tsx", readFileSync(new URL("../../app/layout.tsx", import.meta.url), "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const declaration = source.statements.filter(ts.isVariableStatement)
+    .filter((statement) => statement.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword))
+    .flatMap((statement) => [...statement.declarationList.declarations])
+    .find((item) => ts.isIdentifier(item.name) && item.name.text === "viewport");
+  assert.ok(declaration?.initializer, "Next must receive an exported viewport");
+  const viewport = JSON.parse(JSON.stringify(vm.runInNewContext(`(${declaration.initializer.getText(source)})`)));
+  assert.deepEqual(viewport, { width: "device-width", initialScale: 1, maximumScale: 1 });
 });

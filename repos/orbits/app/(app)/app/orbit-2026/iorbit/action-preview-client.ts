@@ -47,18 +47,46 @@ export interface AgentV1SendInput {
   references?: readonly AiSessionReferenceContract[];
 }
 
-export async function sendAgentV1(input: AgentV1SendInput, signal?: AbortSignal): Promise<AgentSendReceiptContract | null> {
+export type AgentSendFailureKind = "network" | "server5xx" | "unavailable503" | "other";
+export type AgentV1SendResult = { receipt: AgentSendReceiptContract; failureKind?: never } | { receipt: null; failureKind: AgentSendFailureKind };
+
+/** Transport classification only; never infer service availability from agent decisions or error prose. */
+export function agentSendFailureKind(status?: number, error?: unknown): AgentSendFailureKind {
+  if (status === 503) return "unavailable503";
+  if (status !== undefined) return status >= 500 && status < 600 ? "server5xx" : "other";
+  return error instanceof TypeError ? "network" : "other";
+}
+
+// Existing callers keep receipt/null and rejected fetches. Detailed failures are opt-in.
+export function sendAgentV1(input: AgentV1SendInput, signal?: AbortSignal): Promise<AgentSendReceiptContract | null>;
+export function sendAgentV1(input: AgentV1SendInput, signal: AbortSignal | undefined, options: { includeFailure: true }): Promise<AgentV1SendResult>;
+export async function sendAgentV1(input: AgentV1SendInput, signal?: AbortSignal, options?: { includeFailure: true }): Promise<AgentSendReceiptContract | null | AgentV1SendResult> {
   const zone = deviceTimeZone();
-  const response = await fetch("/api/ai/conversations", {
-    body: JSON.stringify({ clientMessageId: input.clientMessageId, locale: input.locale, message: input.message, protocolVersion: 3, references: input.references ?? [], sessionId: input.sessionId, ...(input.origin ? { origin: input.origin } : {}), ...(input.pageContext ? { pageContext: input.pageContext } : {}), ...(zone ? { timeZone: zone } : {}) }),
-    credentials: "same-origin",
-    headers: json,
-    method: "POST",
-    signal,
-  });
-  const body = (await response.json().catch(() => null)) as { data?: { agentRequest?: unknown } } | null;
-  const parsed = agentSendReceiptSchema.safeParse(body?.data?.agentRequest);
-  return parsed.success ? parsed.data : null;
+  let transportFailure: AgentSendFailureKind = "other";
+  try {
+    const requestBody = JSON.stringify({ clientMessageId: input.clientMessageId, locale: input.locale, message: input.message, protocolVersion: 3, references: input.references ?? [], sessionId: input.sessionId, ...(input.origin ? { origin: input.origin } : {}), ...(input.pageContext ? { pageContext: input.pageContext } : {}), ...(zone ? { timeZone: zone } : {}) });
+    let response: Response;
+    try {
+      response = await fetch("/api/ai/conversations", {
+        body: requestBody,
+        credentials: "same-origin",
+        headers: json,
+        method: "POST",
+        signal,
+      });
+    } catch (error) {
+      transportFailure = agentSendFailureKind(undefined, error);
+      throw error;
+    }
+    const body = (await response.json().catch(() => null)) as { data?: { agentRequest?: unknown } } | null;
+    const parsed = agentSendReceiptSchema.safeParse(body?.data?.agentRequest);
+    const receipt = parsed.success ? parsed.data : null;
+    if (!options?.includeFailure) return receipt;
+    return receipt ? { receipt } : { receipt: null, failureKind: agentSendFailureKind(response.status) };
+  } catch (error) {
+    if (!options?.includeFailure) throw error;
+    return { receipt: null, failureKind: transportFailure };
+  }
 }
 
 export async function readAgentV1Document(sessionId: string, requestId: string, signal?: AbortSignal): Promise<AgentResultDocument | null> {

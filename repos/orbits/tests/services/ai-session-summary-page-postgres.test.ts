@@ -139,6 +139,7 @@ test("session summary pages stay bounded and enforce actor/filter-bound server p
     const first = await alice.listSessionSummariesPage({ limit: 20 });
     observeReads = false;
     assert.equal(first.items.length, 20);
+    assert.equal(first.total, 10001);
     assert.equal(first.hasMore, true);
     assert.ok(first.nextCursor);
     assert.equal(first.items[0]?.id, "session-00000");
@@ -158,12 +159,14 @@ test("session summary pages stay bounded and enforce actor/filter-bound server p
 
     const second = await alice.listSessionSummariesPage({ cursor: first.nextCursor, limit: 20 });
     assert.equal(second.items.length, 20);
+    assert.equal(second.total, 10001);
     assert.equal(second.items.some((item) => first.items.some((previous) => previous.id === item.id)), false);
     assert.ok(second.items[0]!.createdAt < first.items.at(-1)!.createdAt);
 
     const oldest = await alice.listSessionSummariesPage({ limit: 20, q: "oldest-search-marker" });
     assert.deepEqual(oldest.items.map((item) => item.id), ["session-10000"]);
     assert.equal(oldest.hasMore, false);
+    assert.equal(oldest.total, 1);
 
     await pool.query(`
       insert into orbit_records (
@@ -184,10 +187,12 @@ test("session summary pages stay bounded and enforce actor/filter-bound server p
     assert.equal((await alice.listSessionSummariesPage({ limit: 20, q: "bob-only-secret" })).items.length, 0);
 
     const pinned = await alice.listSessionSummariesPage({ limit: 20, pinned: true });
+    assert.equal(pinned.total, 1);
     assert.deepEqual(pinned.items.map((item) => item.id), ["session-00000"]);
     const inOwnedGroup = await alice.listSessionSummariesPage({ limit: 20, groupId: "group:owned" });
     assert.deepEqual(inOwnedGroup.items.map((item) => item.id), ["session-00000"]);
     const ungrouped = await alice.listSessionSummariesPage({ limit: 20, groupId: "ungrouped" });
+    assert.equal(ungrouped.total, 10000);
     assert.equal(ungrouped.items.some((item) => item.id === "session-00000"), false);
     assert.equal((await alice.listSessionSummariesPage({ limit: 20, q: "legacy-title-that-is-hidden" })).items.length, 0);
 
@@ -198,6 +203,8 @@ test("session summary pages stay bounded and enforce actor/filter-bound server p
     await assert.rejects(alice.listSessionSummariesPage({ limit: 51 }), /SESSION_PAGE_INPUT_INVALID/u);
 
     const bobPage = await bob.listSessionSummariesPage({ limit: 20 });
+    assert.equal(bobPage.total, 1);
+    assert.equal((await bob.listSessionSummariesPage({ limit: 20, q: "nonexistent" })).total, 0);
     assert.deepEqual(bobPage.items.map((item) => item.id), ["bob-session"]);
     assert.equal(bobPage.items.some((item) => item.id.startsWith("session-")), false);
   } finally {
