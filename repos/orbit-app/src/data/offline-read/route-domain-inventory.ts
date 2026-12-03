@@ -241,6 +241,13 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","POST","/api/agent/plans/v2/:id/types/:id"],
   ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","POST","/api/agent/plans/v2/pending/:id"],
   ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","POST","/api/contacts/:id/facts"],
+  // A3: network-add Screens reuse add-api/import-api/invite-api/suggestions-api transports below.
+  // The added remapImportBatch export uses the existing import-api PATCH /api/contacts/import/:id surface.
+  // Private card images use native Image URI + Cookie + reload; the transport AST audit does not enumerate Image URIs.
+  // A2: the direct summary/profile reads and existing manual task creation.
+  ["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/contacts/summary"],
+  ["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/profile"],
+  ["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/tasks"],
 
   ["src/ns/pages/events/NsEventsScreen.tsx","GET","/api/events/discover"],
   ["src/ns/pages/events/NsEventsScreen.tsx","GET","/api/events/mine"],
@@ -1170,6 +1177,29 @@ const deviceDraftWrite: ReadSurface = {
 
 export const surfaces: readonly ReadSurface[] = [
   ...surfaceKeys.map(surfaceFrom),
+  // A2: delegated plan API calls inherit its online-only secret policy.
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "DELETE", "/api/agent/plans/intakes/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "DELETE", "/api/agent/plans/v2/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "DELETE", "/api/agent/plans/v2/:id/types/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/drafts/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/intakes"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/intakes/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/legacy"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/legacy/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/v2/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/v2/:id/types/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/v2/quota"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/agent/plans/v2/summary"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "PATCH", "/api/agent/plans/intakes/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "PATCH", "/api/agent/plans/v2/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/drafts/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/goal-kind"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/intakes"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/intakes/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/v2/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/v2/:id/types/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/agent/plans/v2/pending/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
+  { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "POST", "/api/contacts/:id/facts"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },
   surfaceFrom(['src/api/endpoints.ts', 'GET', '/api/relationship-signals/email-calendar']),
   deviceDraftRead,
   deviceDraftWrite,

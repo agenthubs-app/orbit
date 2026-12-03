@@ -13,8 +13,8 @@
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 12 |
 | 只能在线 | 62 |
-| 不读账号数据（布局、跳转、本机设置） | 60 |
-| 合计（路由文件） | 163 |
+| 不读账号数据（布局、跳转、本机设置） | 62 |
+| 合计（路由文件） | 165 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -137,7 +137,9 @@
 | 路由 | 页面 | 读取 | 断网时 |
 | --- | --- | --- | --- |
 | `/showcase/ns/task-plan` | NS プラン像素门禁页（C4，画板 22–36 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
+| `/showcase/ns/network-add` | A3 加人流程像素门禁页（network-detail-mobile 23–37） | 无（打包的画板示例） | 照常显示 |
 | `/showcase/ns/task-todo` | NS To-do 浮层像素门禁页（C3，画板 9–13、16–21 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
+| `/showcase/ns/network-analysis` | A2 人脉分析像素门禁页（画板 1–8） | 无（打包的画板示例） | 照常显示 |
 | `/showcase/ns/network-detail` | NS 人脉二级像素门禁页（AA，network-detail-mobile.html 画板 9–22 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/task-detail` | NS 任务详情像素门禁页（开发包和 TestFlight，task-detail-mobile.html 画板 14–15 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/task-calendar` | NS 日历像素门禁页（task-detail-mobile.html 画板 1–8 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
@@ -348,6 +350,8 @@
 | `app/showcase/ns/host-create.tsx` | `/showcase/ns/host-create` | device-only |
 | `app/showcase/ns/inbox.tsx` | `/showcase/ns/inbox` | device-only |
 | `app/showcase/ns/iorbit.tsx` | `/showcase/ns/iorbit` | device-only |
+| `app/showcase/ns/network-add.tsx` | `/showcase/ns/network-add` | device-only |
+| `app/showcase/ns/network-analysis.tsx` | `/showcase/ns/network-analysis` | device-only |
 | `app/showcase/ns/network-detail.tsx` | `/showcase/ns/network-detail` | device-only |
 | `app/showcase/ns/network.tsx` | `/showcase/ns/network` | device-only |
 | `app/showcase/ns/public.tsx` | `/showcase/ns/public` | device-only |
