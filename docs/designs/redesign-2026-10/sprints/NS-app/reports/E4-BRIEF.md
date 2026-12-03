@@ -51,3 +51,8 @@ E4b 的 `needs_from_shared` 已批准，但做法定为**抽 hook，不加渲染
 - 先写失败测试再搬：新路由下离线到着进队、恢复联网后按原幂等键重放、撤销、扫码打开 / 关闭、名单过期（`cacheUntil`）——行为断言和旧 kiosk 测试一致；旧 kiosk / host 测试全过、不改断言。
 - 门禁：`host-checkin` 套件真实入口版（fixture 走 open-path mock）浅深全过；`host-people`、`host-console` 回归不变。
 - 提交、报告同 §4/§5，报告写 `reports/E4b2-REPORT.md`。
+
+## 7. 门禁套件规则（E4b2 复核后补，E4c 起适用）
+
+- 套件 `path` 一律指向 `/showcase/ns/<page>?board=…`，**不许**指向私有真实路由、不许手造会话 / 改 API 地址来通过登录守卫——门禁必须在模拟器未登录时也能原样复跑。
+- 要让门禁覆盖真实页的外框，就把真实页的外框组件导出给 showcase 用（参照 `CheckInFrame`）；生产页面里不放 open-path 专用的示例数据分支。真实路由的行为用测试覆盖。
