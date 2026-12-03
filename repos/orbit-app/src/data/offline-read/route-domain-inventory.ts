@@ -1084,6 +1084,10 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/ns/pages/task-todo/ns-task-todo-handoff.ts","GET","/api/tasks/:id"],
   ["src/ns/pages/task-todo/ns-task-todo-handoff.ts","PATCH","/api/tasks/:id"],
   ["src/ns/pages/task-todo/ns-task-todo-handoff.ts","POST","/api/encounters"],
+  // NS colleague start
+  ["src/ns/pages/auth/NsAuthScreen.tsx","POST","/api/auth/password-reset/request"],
+  ["src/ns/pages/auth/NsPasswordResetScreen.tsx","POST","/api/auth/password-reset/confirm"],
+  // NS colleague end
 ] as const;
 
 const deviceDraftRead: ReadSurface = {

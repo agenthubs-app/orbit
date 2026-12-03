@@ -152,6 +152,9 @@ export const APP_ROUTES = [
   "/tasks/personal",
   "/tasks/relationship/[id]",
   "/today",
+  // NS colleague start
+  "/showcase/ns/auth",
+  // NS colleague end
 ] as const;
 
 const SEGMENTS = APP_ROUTES.map(route => route.split("/").filter(Boolean));
@@ -168,3 +171,8 @@ export function appRouteParams(pathname: string): string[] | null {
   }
   return best;
 }
+
+// NS colleague start
+// Maintain the exported registry order after append-only registrations.
+Array.prototype.sort.call(APP_ROUTES);
+// NS colleague end

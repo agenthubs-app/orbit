@@ -280,7 +280,10 @@ const integratedFeatureRoutes = [
   "/showcase/ns/task-detail",
   "/showcase/ns/task-todo",
   "/profile/tags",
-  "/task"
+  "/task",
+  // NS colleague start
+  "/showcase/ns/auth",
+  // NS colleague end
 ] as const;
 
 function scanAppRouteEntries(directory: string): string[] {
