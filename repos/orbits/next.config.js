@@ -12,6 +12,24 @@ const apiCorsOrigin = process.env.ORBIT_API_CORS_ORIGIN ?? "*";
 // 可由环境变量显式指定（同一构建多实例一致）；否则取本次构建开始时刻。
 const orbitBuildAt = process.env.ORBIT_BUILD_AT || new Date().toISOString();
 
+const enforcedCsp = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
+// 目标策略（观察期）：图片只许本站与已知来源——AI 回答里指向任意外站的图片会在控制台报违规（安全评估 M4）。
+const reportOnlyCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https://images.pexels.com https://lh3.googleusercontent.com",
+  "connect-src 'self'",
+  "media-src 'self' blob:",
+  "worker-src 'self' blob:",
+  "frame-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "form-action 'self' https://accounts.google.com",
+].join("; ");
+
 const nextConfig = {
   env: {
     ORBIT_BUILD_AT: orbitBuildAt,
@@ -61,6 +79,21 @@ const nextConfig = {
   },
   async headers() {
     return [
+      // 2026-12-02 安全评估 M7/M8：全站安全响应头。必须排在最前——同一路径命中多条规则时后面的同名头覆盖前面的，
+      // 所以 `/i` 的 no-referrer 仍然生效。完整 CSP 先用 Report-Only 观察（只在浏览器控制台报告，不拦截），
+      // 强制部分只放不影响页面运行的三条（禁止被嵌入、锁定 <base>、禁止插件）。
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: enforcedCsp },
+          { key: "Content-Security-Policy-Report-Only", value: reportOnlyCsp },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // 摄像头（扫码/名片）与麦克风（语音输入）只给本站；其余设备能力全部关闭。
+          { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(), payment=(), usb=()" },
+        ],
+      },
       // R15：公开招待页 `/i`、`/i/<码>` 离开时不带 Referer（码不外泄）；noindex 由页面 metadata 给出。
       {
         source: "/i/:path*",
