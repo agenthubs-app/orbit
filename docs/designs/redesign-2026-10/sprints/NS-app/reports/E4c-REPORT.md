@@ -53,3 +53,17 @@ iOS 26.4、Metro 8093、设计稿 3320。全部截图来自未登录可打开的
 - 全量 TypeScript 仅复现简报已有的 `tests/ios-scene-lifecycle-config.test.ts:47`。读面审计从 19 条未登记降至 14 条，同一条既有孤登记。三语 copy QA 659 条，E4c 领域 0 项问题，已有 15 条 E3 日语语气提示。
 - 使用本地接口桩验证联动，生产库写入数为 0。D2a `back` 键与 contract/compute 副本落后为简报列出的外批已知项。验证日志和 GitNexus 输出在 `E4c-verification/`。
 - GitNexus 在开工 App 快照上分析最终暂存差异，52 个 App 文件、31 个符号、5 条流程，中风险。路由解析器的上游影响曾标记 CRITICAL，改动限于按字母序添加入口。报告与测试结果保留了旧参数、守卫和路由清单验证。
+
+## 协调者复核（2026-12-04）
+
+- **范围**：53 个文件都在 E4c 允许范围内。`operations.tsx` 不用改（`NsHostOperationsScreen` 内部按 `seg` 分流）。共同運営者整页新加的 `/events/[id]/operations/cohosts` 按字母序插入 APP_ROUTES，登录和在线守卫都包了。主催者ページ两个入口仍是 `HostPcOnlyScreen`。
+- **门禁**：4 套全部走 `/showcase/ns/host-*`，模拟器未登录也能复跑。我重跑：setup 24/24、report 14/14、cohosts 8/8、profiles 8/8，host-console 回归 26/26。3x 复量 158 条带全部 ≤1 px。
+- **发现并修了：行内粗体没画**。画板 69「未公開の変更が **1件**」、72「交換した人の**半分**」「**4割**」在 App 里是常规字重，门禁却 PASS（[raster] 只比位移和墨点数，见 `COLLEAGUE-ISSUES.md` #9）。修法：
+  - fixture 的 `headline` / `summary` / `standing` 改成分段（前文、粗体、后文）。
+  - 真实页的「{n}件」拆成 `hostNs.setup.pending`（`{count}`）+ 新键 `hostNs.setup.pendingCount`（ja `{n}件` / zh `{n}项` / en `{n}`），三语和 copy-kinds 都加了。
+  - 粗体段必须用数组传给 `OpsText`，不能用 Fragment：`NsText` 只对直接的字符串子节点做「、。（」标点压缩，用 Fragment 时整行折行会偏 3–4 设备像素（第一次修时门禁就因此 FAIL 了 4 个区域）。
+  - 修后重跑 setup 24/24、report 14/14，3x 复量 81 + 38 条全部 ≤1 px。
+- **生产页面**：没有 open-path 示例数据分支。共同運営者的「按账号查找、直接授权」只在 showcase 传 `sample` 时显示，真实页不传。
+- **测试**：E4c 专项 + 主办 / kiosk / 路由覆盖 / 硬编码 / 离线清单 165/166，唯一失败是已有的 `agent-ledger.ts` 46 > 42。i18n 拆分测试的失败是已有的 D2a `back` 键。tsc 只有已知的 `ios-scene-lifecycle-config.test.ts:47`。
+- **需要主机的**：契约补 `contributions` / `hasPlan`（ISSUES #7）、首发原子校验（ISSUES #8）。
+- **待用户决定**：主催者ページ是否在 App 开放编辑。没定之前入口保持「PC で開く」。

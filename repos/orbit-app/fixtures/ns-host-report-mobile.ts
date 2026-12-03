@@ -36,8 +36,8 @@ export const mineReport: HostReportMine = {
 };
 export const beforeReportSample: ReportSample = { steps: ["いま ", "申込受付", " · 11/12 公開", "レポート 開催後"] };
 export const afterReportSample: ReportSample = {
-  summary: "来場者の 8割以上が名刺を交換。会後にフォローしたのは、交換した人の半分です",
-  checked: "来場 36名", standingCounts: [14, 9, 6, 4, 3, 0], standing: "創業者がいちばん多く 4割",
+  summary: ["来場者の 8割以上が名刺を交換。会後にフォローしたのは、交換した人の", "半分", "です"],
+  checked: "来場 36名", standingCounts: [14, 9, 6, 4, 3, 0], standing: ["創業者がいちばん多く ", "4割"],
 };
 export const mineReportSample: ReportSample = { planRows: [
   { title: "VC・投資家 +2名", detail: "Step 3 投資家リスト · 3 / 7人" },

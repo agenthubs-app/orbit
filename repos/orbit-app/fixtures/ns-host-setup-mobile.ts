@@ -41,7 +41,7 @@ export function setupFixture(empty: boolean): { data: HostSetupResponse; sample:
       unpublishedChanges: empty ? 0 : 1, savedAt: null, suggestion: null, notices: [], hostNote: empty ? null : "ひとこと", revision: 1,
     },
     sample: {
-      headline: empty ? "テンプレートを選ぶと、説明文と質問が入ります" : "未公開の変更が 1件あります（Q4）",
+      headline: empty ? ["テンプレートを選ぶと、説明文と質問が入ります", "", ""] : ["未公開の変更が ", "1件", "あります（Q4）"],
       detail: empty ? "公開すると申込ページが開きます" : "2分前に自動保存 · 公開するまで申込ページは前の内容です",
       progress: empty ? [true, false, true, false] : [true, true, true, true],
       left: empty ? ["いま ", "説明文", ""] : ["いま ", "公開", " · 11/12 公開"],

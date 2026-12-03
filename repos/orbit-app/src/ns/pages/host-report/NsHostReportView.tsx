@@ -16,10 +16,10 @@ import type { E4Copy } from "../host-setup/settings-copy";
 import { visibleAbsentCount } from "./report-model";
 
 export type ReportSample = {
-  summary?: string;
+  summary?: readonly [string, string, string];
   steps?: readonly [string, string, string, string];
   checked?: string;
-  standing?: string;
+  standing?: readonly [string, string];
   standingCounts?: readonly number[];
   noPlanRows?: readonly { title: string; detail: string }[];
   planRows?: readonly { title: string; detail: string }[];
@@ -128,7 +128,7 @@ export function NsHostOverallReport({ all, approved, t, sample }: { all: HostRep
   ];
   const funnel = sample ? funnelValues : funnelValues.filter(([, value]) => value !== null);
   return <>
-    <OpsBand label={t("hostNs.report.outcome")} title={sample?.summary ?? t("hostNs.report.outcomeTitle", {
+    <OpsBand label={t("hostNs.report.outcome")} title={sample?.summary ? [sample.summary[0], <NsText key="b" style={{ fontWeight: "600" }}>{sample.summary[1]}</NsText>, sample.summary[2]] : t("hostNs.report.outcomeTitle", {
       checked: all.checkedIn ?? dash, exchanges: all.exchanges ?? dash,
     })} detail={t("hostNs.report.recorded")} />
     {(sample || all.checkInRate !== null || all.exchanges !== null || all.exchangeRate !== null) ? <View style={s.mini}>
@@ -147,7 +147,7 @@ export function NsHostOverallReport({ all, approved, t, sample }: { all: HostRep
       </View>)}
     </OpsSection> : null}
     {standing.length ? <OpsSection title={t("hostNs.report.standing")} detail={sample?.checked} style={{ gap: 10 }}>
-      {sample?.standing ? <OpsText kind="paragraph">{sample.standing}</OpsText> : null}
+      {sample?.standing ? <OpsText kind="paragraph">{sample.standing[0]}<NsText style={{ fontWeight: "600", letterSpacing: -0.24, fontVariant: ["tabular-nums"] }}>{sample.standing[1]}</NsText></OpsText> : null}
       <View style={{ gap: 10 }}>
         {showStandingMix ? <View style={s.mix} testID="host-report-standing-mix">{standing.map((row, index) => row.percent ? <View key={row.label}
           style={{ flex: sample?.standingCounts?.[index] ?? row.percent, backgroundColor: s.segmentColors[index % 6]?.backgroundColor }} /> : null)}</View> : null}

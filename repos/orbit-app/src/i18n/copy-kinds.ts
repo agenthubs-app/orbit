@@ -5202,6 +5202,7 @@ export const appCopyKinds: readonly (readonly [pattern: string, kind: string])[]
   ["hostNs.setup.published", "label"],
   ["hostNs.setup.unpublished", "label"],
   ["hostNs.setup.pending", "label"],
+  ["hostNs.setup.pendingCount", "label"],
   ["hostNs.setup.live", "label"],
   ["hostNs.setup.templateHint", "label"],
   ["hostNs.setup.openOnPublish", "label"],

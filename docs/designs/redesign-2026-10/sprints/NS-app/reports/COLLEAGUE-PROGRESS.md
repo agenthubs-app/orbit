@@ -1,4 +1,4 @@
-# 同事机进度（App 新风格）· 截至 2026-12-03 22:40
+# 同事机进度（App 新风格）· 截至 2026-12-04 08:00
 
 > 同事机 = 另一台 Mac mini 上的协调会话（Claude 协调 + Codex 执行 + Claude 独立复核）。范围和顺序以 `COLLEAGUE-HANDOFF-2026-12-03.md` §2 / §2b 为准。
 > 本文件每批做完更新一次。环境：Xcode 26.6 / iOS 26.4 模拟器（iPhone 16e，ja-JP），没有 iOS 27。
@@ -15,13 +15,14 @@
 | E3b 建活动写路径 | auth-host 44–46 | 52/52，117 条 ≤1px | `/events/center/new` 已切为原生表单；主催列表「イベントを作成」直进 | 0fb045327 · a6ef10a22 · a07090830 · 69a1aecc5 |
 | E4a 運営概要・マッチング | auth-host 47–59 | 58/58，198 条 ≤1px | `/events/[id]/operations` 概要・マッチング段已切，其余段暂用旧页 | 287064adf · ec270fd62 · 379933aa9 · 2fae67b0d |
 | E4b 参加者・受付（View） | auth-host 60–67 | 46/46，228 条 ≤1px | `?seg=people` 已切 | 0e44077e7 · b31048619 · 7cf05e15a · f841f0436 |
-| E4b2 受付真实入口 | auth-host 65–67 | 24/24，132 条 ≤1px | `/operations/check-in` 已切（local-first 不变，`useHostCheckIn` 共用） | 5b04e4e0a · 复核提交 |
+| E4b2 受付真实入口 | auth-host 65–67 | 24/24，132 条 ≤1px | `/operations/check-in` 已切（local-first 不变，`useHostCheckIn` 共用） | 5b04e4e0a · 270730cd4 |
+| E4c 申込設定・レポート・共同運営者・主催者ページ | auth-host 68–77 | 54/54，158 条 ≤1px | `?seg=setup`、`?seg=report` 已切；共同運営者改整页 `/operations/cohosts`；主催者ページ只做画面，入口仍 PC | 56c5ba361 · 复核提交 |
 
 各批复核细节见 `reports/E1-REPORT.md`、`E2-REPORT.md`、`E3-REPORT.md` 末尾「协调者复核」。
 
 ## 进行中
 
-- **E4c 申込設定・レポート・共同運営者・主催者ページ 68–77**：Codex 在跑。
+- **封面拖动调焦点（ISSUES #6）**，之后 N1。
 
 ## 已定的产品决定
 
@@ -42,4 +43,4 @@ iOS 26.4 上主机的 home / events / task / inbox / task-todo 有 34 个区域�
 
 ## 问题清单
 
-见 `COLLEAGUE-ISSUES.md`（1 APP_ROUTES 排序〔已按 12-03 新写法作废〕· 2 coord run.sh 在 bash 3.2 · 3 环境差 · 4 logo · 5 Task 改名）。
+见 `COLLEAGUE-ISSUES.md`（1 APP_ROUTES 排序〔已按 12-03 新写法作废〕· 2 coord run.sh 在 bash 3.2 · 3 环境差 · 4 logo · 5 Task 改名 · 6 封面拖动 · 7 报告契约字段 · 8 首发原子校验 · 9 门禁看不出粗体）。

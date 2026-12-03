@@ -13,7 +13,7 @@ import type { E4Copy } from "./settings-copy";
 import type { SetupDraft } from "./setup-model";
 
 export type SetupSample = {
-  headline: string; detail: string; progress: readonly boolean[]; left: readonly [string, string, string]; right?: string;
+  headline: readonly [string, string, string]; detail: string; progress: readonly boolean[]; left: readonly [string, string, string]; right?: string;
   descriptionCount?: number; groupValue: string; groupDetail: string; settingsLink: string;
   previewWhen: string; previewDescription: string; previewQuestion?: string;
   prefillSummary?: string; noticeDetail?: string; contact?: string; agenda?: string;
@@ -69,8 +69,10 @@ export function NsHostSetupView({ data, draft, t, when, deadline, locked, sample
   const count = sample?.descriptionCount ?? [...draft.description].length;
   const description = t("hostNs.setup.description");
   const previewQuestion = draft.questions[0];
-  const headline = sample?.headline ?? (data.unpublishedChanges ? t("hostNs.setup.pending", { n: data.unpublishedChanges }) :
-    t(data.formPublished ? "hostNs.setup.live" : "hostNs.setup.openOnPublish"));
+  const pending = t("hostNs.setup.pending", { count: "\u0001" }).split("\u0001");
+  const headline = sample ? [sample.headline[0], <NsText key="b" style={{ fontWeight: "600" }}>{sample.headline[1]}</NsText>, sample.headline[2]] :
+    data.unpublishedChanges ? [pending[0], <NsText key="b" style={{ fontWeight: "600" }}>{t("hostNs.setup.pendingCount", { n: data.unpublishedChanges })}</NsText>, pending[1]] :
+    t(data.formPublished ? "hostNs.setup.live" : "hostNs.setup.openOnPublish");
   const details = sample?.detail ?? (data.unpublishedChanges ? t("hostNs.setup.pendingHint") : undefined);
   const edit = (index: number) => <OpsButton label={t("hostNs.setup.edit")} action={onEditQuestion ? () => onEditQuestion(index) : undefined} />;
   const update = locked ? undefined : onDraft;
