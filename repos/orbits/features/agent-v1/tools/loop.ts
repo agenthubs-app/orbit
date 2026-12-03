@@ -32,7 +32,8 @@ import { hasToolMarkup, refsIn, replyArgsInText, stripInternals, stripToolMarkup
 import { decodeCursor, encodeCursor, keepViews, localDay, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import { webAfterClick, webQuestionOf, webSourcesLine } from "./web";
 import type { ToolCardRecord } from "./writes";
-import type { CardOperationIntent } from "../../agent/runtime/card-operations";
+import { planTurnCard } from "./cards";
+import { withStoredContactMethods } from "./contact-cards";
 
 export const TOOL_LOOP_LIMITS = { modelCalls: 8, toolCalls: 10, turnMs: 30_000 } as const;
 const RESULT_CHARS = 12_000;
@@ -186,6 +187,8 @@ interface Built {
   hasText: boolean;
   /** v3: the text version's lines that only stand for a card (kept out of the next turns' history text). */
   cardLines: string[];
+  /** v3: the web sources line — the answer's last block and line (deliver keeps it last after code's own lines). */
+  sources?: string;
 }
 
 /** v3: the lead code writes above cards when a reply that was sent back for having no words still has none. */
@@ -394,7 +397,7 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
     blocks.push({ text: sources, type: "paragraph" });
     lines.push(sources);
   }
-  return { blocks, cardLines, dropped, hasText, language, refs, text: lines.join("\n") };
+  return { blocks, cardLines, dropped, hasText, language, refs, ...(sources ? { sources } : {}), text: lines.join("\n") };
 }
 
 /** v3: the reply's answer with one more sentence at its end (a question that was an offer, said as a plain sentence). */
@@ -1290,47 +1293,6 @@ const FAILED: Record<Language, string> = {
   zh: "抱歉，这次没能整理完回答（助手没有及时回应）。什么都没有改。请再发一次。",
 };
 
-/* ── superseding an earlier card (v2 core) ─────────────────────────── */
-
-const WAITING_CARD = new Set(["awaiting_confirmation", "deferred"]);
-
-/** The record a card item changes (its target), or for a new record the title / name / content it creates. */
-function sameObject(op: ToolCardRecord["operations"][number], intent: CardOperationIntent): boolean {
-  const target = (intent as { targetId?: unknown }).targetId;
-  if (typeof target === "string" && target) return op.target?.id === target;
-  if (op.target || op.capability !== intent.capability) return false;
-  const set = ((intent as { set?: Record<string, unknown> }).set ?? {}) as Record<string, unknown>;
-  const name = [set.title, set.displayName, set.content].find((value): value is string => typeof value === "string" && value.trim() !== "");
-  return Boolean(name && op.text.includes(name));
-}
-
-/**
- * Earlier cards of this conversation, still waiting, that change one of the records the new card changes are closed
- * (they can no longer be confirmed). Returns the line the answer says about it, naming the earlier items the new card
- * does not carry (never dropped silently). No line when nothing was closed.
- */
-async function supersedeEarlier(turn: ToolTurn, input: AgentGraphInput, earlier: readonly ToolCardRecord[], language: Language): Promise<string | null> {
-  const supersede = turn.deps.cards?.supersede;
-  if (!supersede) return null;
-  const closed: ToolCardRecord[] = [];
-  for (const card of earlier) {
-    if (card.requestId === input.requestId || !WAITING_CARD.has(card.status)) continue;
-    if (!card.operations.some((op) => turn.intents.some((intent) => sameObject(op, intent)))) continue;
-    const done = await supersede({ byRequestId: input.requestId, requestId: card.requestId }).catch((error: unknown) => {
-      emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.card_supersede" });
-      return false;
-    });
-    if (done) closed.push(card);
-  }
-  if (!closed.length) return null;
-  emitTrace({ cards: closed.map((card) => card.requestId), type: "tools.card_superseded" });
-  const left = closed.flatMap((card) => card.operations.filter((op) => !turn.intents.some((intent) => sameObject(op, intent))).map((op) => op.text));
-  const quote = (items: string[]) => (language === "en" ? items.map((item) => `"${item}"`).join(", ") : items.map((item) => `「${item}」`).join("、"));
-  if (language === "en") return `The earlier confirmation card for the same item was replaced by this one and can no longer be confirmed.${left.length ? ` Not on the new card: ${quote(left)} — say so if you still want it.` : ""}`;
-  if (language === "ja") return `同じ項目の前の確認カードはこのカードに置き換わり、もう確定できません。${left.length ? `新しいカードに入っていないもの：${quote(left)}。必要ならもう一度言ってください。` : ""}`;
-  return `之前那张同一项的确认卡已作废，以这张为准。${left.length ? `旧卡上的${quote(left)}不在新卡上，还需要的话请再说一次。` : ""}`;
-}
-
 async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: Asked | null; built: Built | null; earlierCards: readonly ToolCardRecord[]; failure: string | null; fallbackLanguage: Language; log: TurnLog; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
   const deps = turn.deps;
   let built = outcome.built;
@@ -1348,20 +1310,40 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
   if (!cardWithQuestion && turn.intents.length) emitTrace({ asks: asked?.source, type: "tools.card_waits_for_question" });
   if (turn.intents.length && cardWithQuestion && deps.cards) {
     try {
-      actionPreview = await deps.cards.freeze({ intents: turn.intents, locale: input.locale === language || !["zh", "ja", "en"].includes(language) ? input.locale : language, requestId: input.requestId, sessionId: input.sessionId });
+      // v3 cards: one waiting card per conversation — the waiting card is closed and its other items carried (tools/cards.ts)
+      const plan = await planTurnCard(turn, input, outcome.earlierCards);
+      const card = { intents: plan.intents, locale: input.locale === language || !["zh", "ja", "en"].includes(language) ? input.locale : language, requestId: input.requestId, sessionId: input.sessionId };
+      actionPreview = plan.revise && deps.cards.revise ? await deps.cards.revise(card) : await deps.cards.freeze(card);
+      replaced = plan.lines(actionPreview, language).join("\n") || null;
       if (actionPreview) cardLine = cardLineOf(actionPreview, language);
-      if (actionPreview) replaced = await supersedeEarlier(turn, input, outcome.earlierCards, language);
     } catch (error) {
       emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.card_freeze" });
     }
     if (!actionPreview && built) {
       const note = language === "en" ? "The confirmation card could not be prepared, so nothing will be changed." : language === "ja" ? "確認カードを用意できなかったため、何も変更しません。" : "确认卡没能生成，所以什么都不会改。";
-      built = { ...built, blocks: [...built.blocks, { text: note, type: "paragraph" }], text: `${built.text}\n${note}` };
+      replaced = [note, replaced].filter(Boolean).join("\n");
     }
   }
   const clarifications: AgentClarificationContract[] = [];
-  let blocks = built?.blocks ?? [];
+  // v3: contact cards show the stored phone / e-mail (written by code; never in the text or anything the model is sent)
+  let blocks = await withStoredContactMethods(turn, built?.blocks ?? [], language);
   let text = built?.text ?? "";
+  // v3 merge: the answer's web sources stay its last line — code's lines about the card (the card line, what changed
+  // against the waiting card, the next batch) come right after the answer, then the question, then the sources
+  const sourcesLine = built?.sources && blocks.at(-1)?.type === "paragraph" && (blocks.at(-1) as { text: string }).text === built.sources && text.endsWith(built.sources) ? built.sources : null;
+  if (sourcesLine) {
+    blocks = blocks.slice(0, -1);
+    text = text.slice(0, text.length - sourcesLine.length).replace(/\n$/u, "");
+  }
+  if (cardLine) {
+    text = [text, cardLine].filter(Boolean).join("\n");
+    // the card line is shown as its own paragraph (clients that draw the card leave it out by cardLine)
+    blocks = [...blocks, { text: cardLine, type: "paragraph" }];
+  }
+  if (replaced) {
+    text = [text, replaced].filter(Boolean).join("\n");
+    blocks = [...blocks, { text: replaced, type: "paragraph" }];
+  }
   if (asked) {
     const question = stripMarkdown(asked.question, language);
     blocks = [...blocks, { text: question, type: "paragraph" }];
@@ -1380,14 +1362,9 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
       });
     }
   }
-  if (cardLine) {
-    text = [text, cardLine].filter(Boolean).join("\n");
-    // the card line is shown as its own paragraph (clients that draw the card leave it out by cardLine)
-    blocks = [...blocks, { text: cardLine, type: "paragraph" }];
-  }
-  if (replaced) {
-    text = [text, replaced].filter(Boolean).join("\n");
-    blocks = [...blocks, { text: replaced, type: "paragraph" }];
+  if (sourcesLine) {
+    text = [text, sourcesLine].filter(Boolean).join("\n");
+    blocks = [...blocks, { text: sourcesLine, type: "paragraph" }];
   }
   const sourceRefs = built?.refs ?? [];
   const sources = new Map<string, ReadSource>();

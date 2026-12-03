@@ -418,7 +418,10 @@ export async function findPeople(turn: ToolTurn, args: Args): Promise<Record<str
   const ranked = await rankCandidates(turn, said, context, shown);
   if (ranked.pick !== null) {
     const fact = facts.get(picked[ranked.pick][0])!;
-    return { other_candidates: shown.filter((_, index) => index !== ranked.pick).map((item) => ({ company: item.company, name: item.name, ref: item.ref })), person: shown[ranked.pick], related: await relatedOf(turn, fact.row.id, [fact.name]), result: "found", why: ranked.why || "the details the user gave" };
+    // v3: picked from the details, not by the user — the candidates stay unsettled, so logging a call or meeting with
+    // this person still waits for the user (writes.ts unsettledCandidates)
+    turn.peopleCandidates.push(shown.map((item) => String(item.ref)));
+    return { other_candidates: shown.filter((_, index) => index !== ranked.pick).map((item) => ({ company: item.company, name: item.name, ref: item.ref })), person: shown[ranked.pick], related: await relatedOf(turn, fact.row.id, [fact.name]), result: "found", user_confirmed: false, why: ranked.why || "the details the user gave" };
   }
   turn.lastListed = shown.map((item) => String(item.ref));
   turn.peopleCandidates.push(shown.map((item) => String(item.ref)));
