@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { RefreshControl, StyleSheet, View } from "react-native";
 
 import { Icon, type IconSize } from "../../../components/ui/Icon";
+import { UiPressable } from "../../../components/ui/Pressable";
 import { NsText } from "../../NsText";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
 import { NsAddTiles, NsAxis, NsBars, NsCard, NsDeltaPill, NsPersonRow, NsRing, NsSearchToolbar, NsSkeletonRow, NsStackLegend, type NsIllKind, type NsTagTone } from "../../components";
@@ -56,6 +57,7 @@ export interface NsNetworkViewProps {
   /** 絞り込み 面板开着：按钮 .anc（画板 4；外壳 G 起外观同常态）。 */
   filterOpen?: boolean;
   onOpen: (id: string) => void;
+  onAnalysis?: (() => void) | undefined;
   /** 下拉刷新（app-diff：一级列表支持下拉刷新）。 */
   onRefresh?: (() => void) | undefined;
   refreshing?: boolean;
@@ -88,14 +90,15 @@ export function NsNetworkView(p: NsNetworkViewProps) {
             <NsAxis items={[t("network.ns.month", { m: p.firstMonth }), t("network.ns.axisMid"), t("network.ns.month", { m: p.lastMonth })]} />
           </View>
         </View>
-        {p.strength ? (
+        {p.strength || p.onAnalysis ? (
           <View style={s.split}>
-            <NsStackLegend parts={[
+            {p.onAnalysis ? <View style={s.analysisHead}><NsText maxFontSizeMultiplier={1} style={s.analysisTitle}>{t("networkAnalysis.title")}</NsText><UiPressable accessibilityRole="link" accessibilityLabel={t("networkAnalysis.title")} onPress={p.onAnalysis} hitSlop={8} style={s.analysisLink}><NsText maxFontSizeMultiplier={1} style={s.small2}>{t("home.ns.all")}</NsText><Icon name="right" size={13} color={c.ink2} /></UiPressable></View> : null}
+            {p.strength ? <NsStackLegend parts={[
               { color: c.acc, label: t("network.ns.strengthCore"), value: p.strength.core },
               { color: c.accMid, label: t("network.ns.strengthActive"), value: p.strength.active },
               { color: c.acc2, label: t("network.ns.strengthNew"), value: p.strength.fresh },
               { color: c.ink4, label: t("network.ns.strengthDormant"), value: p.strength.dormant },
-            ]} />
+            ]} /> : null}
           </View>
         ) : null}
       </NsCard>
@@ -136,6 +139,9 @@ const useStyles = createNsStyles((c) => StyleSheet.create({
   unit: { color: c.ink2, fontSize: 12, fontWeight: "400", letterSpacing: 0 },
   delta: { flexDirection: "row", alignItems: "center", gap: 6, height: 20 },
   split: { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: c.line },
+  analysisHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 10 },
+  analysisTitle: { color: c.ink, fontSize: 14, lineHeight: 20, fontWeight: "600" },
+  analysisLink: { flexDirection: "row", alignItems: "center", gap: 4, height: 20 },
   unlock: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 10, paddingHorizontal: 14 },
   list: { paddingTop: 6, paddingBottom: 10, paddingHorizontal: 14 },
 }));

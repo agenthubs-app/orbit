@@ -138,6 +138,7 @@ export function NsNetworkScreen({ scopeKey, now = () => Date.now() }: { scopeKey
       {list.status === "loading" && !rows.length ? <NsNetworkSkeletonView shell={shell} onAdd={(kind) => router.push(addHref[kind] as Href)} query={query} onQuery={setQuery} onFilter={() => setFilterOpen(true)} /> : <NsNetworkView shell={shell}
         total={total} addedThisMonth={header?.added ?? 0} monthly={monthly.monthly} firstMonth={monthly.firstMonth} lastMonth={monthly.lastMonth}
         strength={unlocked && strengthCounts ? strengthCounts : null}
+        onAnalysis={unlocked ? () => router.push("/contacts/dashboard" as Href) : undefined}
         unlockRemaining={unlocked ? null : NETWORK_ANALYSIS_UNLOCK_CONTACTS - total} unlockAt={NETWORK_ANALYSIS_UNLOCK_CONTACTS}
         emptyState={emptyState} rows={rows} loadingMore={hasMore || (list.status === "loading" && rows.length === 0)} onEndReached={hasMore ? loadMore : undefined} filterCount={filterCount}
         onRefresh={list.refresh} onAdd={(kind) => router.push(addHref[kind] as Href)} query={query} onQuery={(text) => { setQuery(text); setShown(PAGE); }} onFilter={() => setFilterOpen(true)} filterOpen={filterOpen}
