@@ -13,7 +13,7 @@
 import type { FeatureMode } from "../../../shared/config/feature-mode";
 import { compact } from "./present";
 import type { Args } from "./records";
-import { bool, limitOf, str, type ToolTurn } from "./turn";
+import { bool, limitOf, memoryInEffect, str, type ToolTurn } from "./turn";
 import { localWhen } from "./present";
 
 export interface ToolAccountAccess {
@@ -153,7 +153,7 @@ export async function listMemories(turn: ToolTurn, args: Args): Promise<Record<s
   // "all" names no task: every active entry (entries that apply everywhere are in every task's list anyway)
   const asked = str(args.applies_to);
   const task = asked && !["all", "any", "*"].includes(asked.trim().toLowerCase()) ? asked : undefined;
-  const entries = memory.entries.filter((entry) => entry.status === "active" && (!task || entry.appliesTo.includes(task as never) || entry.appliesTo.includes("all")));
+  const entries = memory.entries.filter((entry) => memoryInEffect(entry, turn) && (!task || entry.appliesTo.includes(task as never) || entry.appliesTo.includes("all")));
   turn.totals.push({ tool: "list_memories", total: entries.length });
   return compact({
     items: entries.map((entry) => ({ applies_to: entry.appliesTo, category: entry.category, content: entry.content, ref: `memory:${entry.memoryId}`, revision: entry.revision, valid_until: entry.validUntil })),

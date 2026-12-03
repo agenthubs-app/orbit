@@ -163,3 +163,15 @@ export function limitOf(value: unknown, fallback = 20): number {
 export function deniedOf(records: AgentRecordAccess): string[] {
   return [...(records.deniedReads?.() ?? [])];
 }
+
+/** A saved memory entry that applies today: active, and today within its validity dates (when it has them). */
+export function memoryInEffect(entry: { status: string; validFrom?: string | null; validUntil?: string | null }, turn: Pick<ToolTurn, "now" | "timeZone">): boolean {
+  if (entry.status !== "active") return false;
+  if (!entry.validFrom && !entry.validUntil) return true;
+  if (!turn.now || !Number.isFinite(Date.parse(turn.now))) return true;
+  const today = localDay(turn.now, turn.timeZone);
+  const day = (value: string) => (/^\d{4}-\d{2}-\d{2}$/u.test(value) ? value : Number.isFinite(Date.parse(value)) ? localDay(value, turn.timeZone) : value.slice(0, 10));
+  if (entry.validFrom && day(entry.validFrom) > today) return false;
+  if (entry.validUntil && day(entry.validUntil) < today) return false;
+  return true;
+}

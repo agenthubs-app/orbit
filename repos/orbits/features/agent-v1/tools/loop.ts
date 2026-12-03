@@ -22,7 +22,7 @@ import { callToolModel, type ChatMessage, type ToolCall } from "./model";
 import { CHANGE_RULES, systemPrompt, TOOLS_PROMPT_VERSION } from "./prompt";
 import { ALL_TOOLS, ASK_USER, groupOfTool, HANDLERS, offeredTools, OPEN_TOOLS, REPLY, TOOL_GROUPS, type ToolGroup } from "./registry";
 import { CURSOR_AFTER } from "./records";
-import { decodeCursor, encodeCursor, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
+import { decodeCursor, encodeCursor, memoryInEffect, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import type { ToolCardRecord } from "./writes";
 
 export const TOOL_LOOP_LIMITS = { modelCalls: 6, toolCalls: 10, turnMs: 30_000 } as const;
@@ -101,7 +101,7 @@ function stateText(turn: ToolTurn, references: readonly { id: string; type: stri
     lines.push(`Card from request ${card.requestId} (${card.status}): ${ops}`);
   }
   if (turn.memory?.settings.enabled) {
-    const rules = turn.memory.entries.filter((entry) => entry.status === "active" && entry.category === "constraint" && entry.appliesTo.includes("all"));
+    const rules = turn.memory.entries.filter((entry) => memoryInEffect(entry, turn) && entry.category === "constraint" && entry.appliesTo.includes("all"));
     if (rules.length) lines.push(`Standing rules the user saved (always follow): ${rules.map((entry) => `"${entry.content}"`).join("; ")}`);
   }
   return lines.join("\n");

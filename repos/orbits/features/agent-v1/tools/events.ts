@@ -10,7 +10,7 @@ import { defined } from "../domains/record-adapter";
 import type { RecordView } from "../domains/types";
 import { compact, itemOf } from "./present";
 import type { Args, ListResult } from "./records";
-import { bool, boundOf, decodeCursor, encodeCursor, keepViews, limitOf, localDay, str, ToolArgumentError, type ToolTurn } from "./turn";
+import { bool, boundOf, decodeCursor, encodeCursor, keepViews, limitOf, localDay, memoryInEffect, str, ToolArgumentError, type ToolTurn } from "./turn";
 
 function visible(event: CanonicalEventRecord, actorId: string, denied: ReadonlySet<string>): boolean {
   if (event.archivedAt || denied.has(event.eventId)) return false;
@@ -123,6 +123,6 @@ export async function searchEvents(turn: ToolTurn, args: Args): Promise<ListResu
     .filter((view) => !bool(args.free_only) || view.fields.feeKind === "free")
     .sort((a, b) => String(a.fields.startsAt ?? "").localeCompare(String(b.fields.startsAt ?? "")) || a.id.localeCompare(b.id));
   const result = await paged(turn, "search_events", views, args);
-  const preferences = (turn.memory?.settings.enabled ? turn.memory.entries : []).filter((entry) => entry.status === "active" && (entry.appliesTo.includes("event.recommend") || entry.appliesTo.includes("all"))).map((entry) => ({ content: entry.content, ref: `memory:${entry.memoryId}` }));
+  const preferences = (turn.memory?.settings.enabled ? turn.memory.entries : []).filter((entry) => memoryInEffect(entry, turn) && (entry.appliesTo.includes("event.recommend") || entry.appliesTo.includes("all"))).map((entry) => ({ content: entry.content, ref: `memory:${entry.memoryId}` }));
   return { ...result, ...(preferences.length ? { saved_event_preferences: preferences } : {}), today: localDay(turn.now, turn.timeZone) };
 }
