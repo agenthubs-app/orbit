@@ -29,6 +29,12 @@ export interface AgentCardAccess {
    * `byRequestId`) changes the same record — it can no longer be confirmed. True when it was closed now.
    */
   supersede?(input: { requestId: string; byRequestId: string }): Promise<boolean>;
+  /**
+   * agent-v1 tools (v3 cards): the request's own card, still waiting, frozen again from these intents as its next
+   * revision (a click on a question of the turn that made it); the earlier revision can no longer be confirmed. Null
+   * when the card is not waiting any more.
+   */
+  revise?(input: { requestId: string; sessionId: string; locale: string; intents: readonly CardOperationIntent[] }): Promise<CardPreview | null>;
 }
 
 /**

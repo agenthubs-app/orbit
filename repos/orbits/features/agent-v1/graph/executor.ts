@@ -40,6 +40,8 @@ import { agentEngine } from "../tools/mode";
 import { runToolsTurn, type ToolsTurnResult } from "../tools/loop";
 import { configuredAccountAccess } from "../tools/account";
 import type { ToolCardRecord } from "../tools/writes";
+import { carriedIntentOf } from "../tools/cards";
+import type { AgentActionOperationPayload } from "../../agent/runtime/contract";
 import type { AgentActionPreviewContract, AgentClarificationContract } from "../../../shared/contract/agent-v1";
 import type { AgentEntryExecuteResult } from "../entry/service";
 
@@ -59,6 +61,13 @@ export function ledgerCardAccess(runtime: AgentRuntimeService, now: () => string
       if (!runtime.expireCard) return false;
       const result = await runtime.expireCard({ actionId: conversationCardId(input.requestId), by: { actionId: conversationCardId(input.byRequestId), firedAt: now() }, reason: "superseded" });
       return result?.outcome === "expired";
+    },
+    async revise(input) {
+      if (!runtime.reviseCard) return null;
+      const result = await runtime.reviseCard({ actionId: conversationCardId(input.requestId), intents: input.intents });
+      if (result?.outcome !== "revised") return null;
+      const action = await runtime.getAction(conversationCardId(input.requestId));
+      return action ? agentCardPreview(action, await runtime.getRun(action.runId), now()) : null;
     },
   };
 }
@@ -357,7 +366,11 @@ export function cardHistoryOf(runtime: AgentRuntimeService, now: () => string): 
       const run = await runtime.getRun(action.runId).catch(() => null);
       const preview = agentCardPreview(action, run, now());
       const receipts = new Map<string, { resultRef?: string }>((run?.receipts ?? []).map((receipt: { operationId: string; resultRef?: string }) => [receipt.operationId, receipt]));
+      // v3 cards: each item's intent, rebuilt from its frozen payload (a newer card of the conversation carries it over)
+      const ops = action.operations as readonly AgentActionOperationPayload[];
+      const frozen = new Map(ops.map((op) => [op.operationId, op] as const));
       out.push({
+        intents: preview.operations.map((op) => (frozen.has(op.operationId) ? carriedIntentOf(frozen.get(op.operationId)!, ops) : null)),
         operations: preview.operations.map((op) => ({ capability: op.capability, status: op.status, text: op.text, ...(op.target ? { target: op.target } : {}), ...(receipts.get(op.operationId)?.resultRef ? { resultRef: receipts.get(op.operationId)!.resultRef! } : {}) })),
         requestId,
         status: preview.status,

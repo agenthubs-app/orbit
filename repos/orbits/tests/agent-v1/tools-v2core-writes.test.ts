@@ -121,7 +121,7 @@ test("a new card changing the same record as a waiting earlier card closes that 
   await kit.sessionState.put(A, { lastMentioned: [], openItems: [], sessionId: "session:a", shownList: null, toolCards: earlier.map((card) => ({ at: NOW, requestId: card.requestId })), updatedAt: NOW });
   const result = await runToolsTurn(kit.deps, { actorId: A, cardPrepared: false, locale: "zh", message: "改到周二", references: [], requestId: "agreq_new", sessionId: "session:a" } as never);
   assert.deepEqual(superseded, ["agreq_old"], "only the waiting card about the same to-do");
-  assert.match(result.text, /之前那张同一项的确认卡已作废/u);
+  assert.match(result.text, /之前等待确认的那张卡已作废/u);
   assert.match(result.text, /「新增待办「订会议室」」不在新卡上/u);
 });
 
