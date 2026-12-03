@@ -273,22 +273,28 @@ test("a rebuild after a private block may not bring back the private words in an
 
 /* ── 6 + 7. fetch, sources, trace ── */
 
-test("web_fetch: the page's URL comes back with the page; the gate decision is traced", async () => {
-  const url = "https://acme-cloud.example.test/pricing";
-  const { turn } = setup(`看看这个页面 ${url} 写的价格`);
-  const trace = captureTrace();
-  try {
-    const result = await webFetch(turn, { url });
-    assert.equal(result.sent, true);
-    assert.equal(result.url, url);
-    assert.equal(typeof result.cite, "string");
-    assert.ok(trace.events.some((event) => event.type === "web.gate" && event.kind === "fetch" && event.verdict === "send"));
-    assert.equal(webSourcesLine(turn, "标准版每席每月 1,300 日元。", "zh"), `来源：${url}（页面日期 2026-10-01）`);
-    assert.equal(webSourcesLine(turn, `标准版 1,300 日元（${url}）`, "zh"), null, "already linked");
-  } finally {
-    trace.restore();
-  }
-});
+// The page date in the sources line comes from a fetch that carries one (the DeepSeek replay); Anthropic's web_fetch
+// gives no page date, so on the default provider the line has the URL only.
+for (const provider of ["anthropic", "deepseek"] as const) {
+  test(`web_fetch (${provider}): the page's URL comes back with the page; the gate decision is traced`, async () => {
+    const url = "https://acme-cloud.example.test/pricing";
+    const tools = toolsStub();
+    const { turn } = setup(`看看这个页面 ${url} 写的价格`, { tools, web: webAccess(tools, { provider }) });
+    const trace = captureTrace();
+    try {
+      const result = await webFetch(turn, { url });
+      assert.equal(result.sent, true);
+      assert.equal(result.url, url);
+      assert.equal(typeof result.cite, "string");
+      assert.deepEqual(tools.calls.map((call) => call.provider), [provider]);
+      assert.ok(trace.events.some((event) => event.type === "web.gate" && event.kind === "fetch" && event.verdict === "send"));
+      assert.equal(webSourcesLine(turn, "标准版每席每月 1,300 日元。", "zh"), provider === "deepseek" ? `来源：${url}（页面日期 2026-10-01）` : `来源：${url}`);
+      assert.equal(webSourcesLine(turn, `标准版 1,300 日元（${url}）`, "zh"), null, "already linked");
+    } finally {
+      trace.restore();
+    }
+  });
+}
 
 test("sources: a search result counts only when the answer repeats its own numbers or wording", () => {
   const results = [
