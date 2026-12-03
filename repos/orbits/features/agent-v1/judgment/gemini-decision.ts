@@ -17,8 +17,18 @@ export const GEMINI_DECISIONS_URL = "https://generativelanguage.googleapis.com/v
 export const JUDGMENT_MODEL = "gemini-decision-1";
 import { meteredModelCall } from "../models/usage-meter";
 import { emitTrace } from "../observability/trace";
+import type { JudgmentAccess } from "./ask";
 
 export const JUDGMENT_TIMEOUT_MS = 3_000;
+
+/**
+ * The deployment's judgment access (user decision 2026-12-03: the judgment model is Gemini Decision, never another
+ * provider): the key ORBIT_GEMINI_DECISION_API_KEY; no key: unavailable, and the rules decide. Every runtime path — the
+ * graph and the tool engine (graph/executor.ts), the shadow run and the automation dispatcher — builds it here.
+ */
+export function configuredJudgmentAccess(fetchImplementation?: typeof fetch, env: Record<string, string | undefined> = process.env): JudgmentAccess {
+  return { apiKey: env.ORBIT_GEMINI_DECISION_API_KEY?.trim() || null, ...(fetchImplementation ? { fetchImplementation } : {}) };
+}
 
 const QUESTION_ID = /^[A-Za-z0-9_-]{1,64}$/u;
 

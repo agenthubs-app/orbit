@@ -1,4 +1,4 @@
-import { configuredJudgmentAccess } from "../judgment/deepseek-decision";
+import { configuredJudgmentAccess } from "../judgment/gemini-decision";
 /**
  * The entry's `execute` from AG03 on: the request graph (graph/build.ts) inside the AG02
  * confirmation boundary (entry/confirm-boundary.ts), which stays around it: a bare typed "确认" while

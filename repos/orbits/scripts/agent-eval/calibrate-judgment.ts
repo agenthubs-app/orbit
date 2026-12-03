@@ -2,7 +2,7 @@
  * npm run agent-eval:calibrate [-- --write] (agent-design AG08, 设计稿 §3.8 "置信度怎么用"; PLANNER 执行顺序 5).
  *
  * Sends labelled samples of docs/epics/agent-design/eval/calibration/judgment-samples-v3.yaml to the real
- * DeepSeek JSON endpoint (or explicit --provider gemini for historical compatibility), built as the product's request (question wording, criteria
+ * Gemini Decisions endpoint (the product's only judgment model since 2026-12-03), built as the product's request (question wording, criteria
  * and input text), and picks per question × language the threshold: the lowest confidence at which no
  * non-conservative answer of the dev samples is wrong. A cell with fewer than 20 dev samples, or with no correct
  * non-conservative answer above the highest wrong one, is not enabled. The val samples are only checked.
@@ -96,8 +96,8 @@ async function main(): Promise<void> {
   const wanted = new Set<JudgmentQuestionId>(onlyAt > 0 ? (process.argv[onlyAt + 1] ?? "").split(",").filter((id): id is JudgmentQuestionId => (QUESTION_IDS as readonly string[]).includes(id)) : CALIBRATED);
   const samples = yaml.load(fs.readFileSync(SAMPLES, "utf8")) as Record<string, any>;
   const providerAt = process.argv.indexOf("--provider");
-  const provider = providerAt >= 0 ? process.argv[providerAt + 1] : "deepseek";
-  if (!provider) throw new Error("--provider needs deepseek or gemini; nothing was sent.");
+  const provider = providerAt >= 0 ? process.argv[providerAt + 1] : "gemini";
+  if (!provider) throw new Error("--provider needs gemini; nothing was sent.");
   const client = calibrationClient(calibrationEnvironment(), provider);
   const JUDGMENT_MODEL = client.model;
   const results: Result[] = [];
