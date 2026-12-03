@@ -23,6 +23,7 @@ export interface ToolAccountAccess {
   account(actorId: string, now: string): Promise<Record<string, unknown>>;
   inbox(actorId: string, input: { limit: number; locale: string }): Promise<{ items: Record<string, unknown>[]; unreadCount: number } | null>;
   plans(actorId: string): Promise<Record<string, unknown>[] | null>;
+  /** Each batch with the cards' contents as read from the card (name, company, title, department; never a contact method). */
   cardScans(actorId: string): Promise<{ batches: Record<string, unknown>[]; waiting: number } | null>;
 }
 
@@ -80,7 +81,26 @@ export function configuredAccountAccess(mode: FeatureMode): ToolAccountAccess {
            where b.workspace_id = $1 and b.actor_id = $2 group by b.id, b.status, b.created_at order by b.created_at desc limit 20`,
           [runtime.workspaceId, actorId],
         );
-        const batches = result.rows.map((row) => ({ cards: row.total, created: row.created_at instanceof Date ? row.created_at.toISOString() : String(row.created_at), status: row.status, waiting_for_review: row.status === "ready_for_review" ? row.waiting : 0 }));
+        // what each card says (as extracted), never its e-mail, phone or address
+        const ids = result.rows.map((row) => row.id);
+        type CardRow = { batch_id: string; seq: number; status: string; card_name: string | null; native_name: string | null; organization: string | null; title: string | null; departments: unknown; contact_id: string | null };
+        const items = ids.length
+          ? (await runtime.client.query<CardRow>(
+              `select i.batch_id, i.seq, i.status, i.extraction->>'fullName' as card_name, i.extraction->>'nativeFullName' as native_name, i.extraction->>'organization' as organization,
+                      i.extraction->>'title' as title, i.extraction->'departments' as departments, i.confirmed_contact_id as contact_id
+               from bc_ingest_items i where i.workspace_id = $1 and i.batch_id = any($2::text[]) order by i.batch_id, i.seq limit 400`,
+              [runtime.workspaceId, ids],
+            )).rows
+          : [];
+        const cardsOf = (id: string) => items.filter((item) => item.batch_id === id).map((item) => ({
+          company: item.organization ?? undefined,
+          department: Array.isArray(item.departments) ? item.departments.filter((value) => typeof value === "string").join(" / ") || undefined : undefined,
+          name: item.native_name && item.card_name && item.native_name !== item.card_name ? `${item.native_name} (${item.card_name})` : item.native_name ?? item.card_name ?? undefined,
+          saved_as_contact: item.contact_id ? true : undefined,
+          status: item.status,
+          title: item.title ?? undefined,
+        }));
+        const batches = result.rows.map((row) => ({ cards: row.total, cards_read: cardsOf(row.id), created: row.created_at instanceof Date ? row.created_at.toISOString() : String(row.created_at), status: row.status, waiting_for_review: row.status === "ready_for_review" ? row.waiting : 0 }));
         return { batches, waiting: batches.reduce((sum, batch) => sum + batch.waiting_for_review, 0) };
       } catch (error) {
         if ((error as { code?: string }).code === "42P01") return { batches: [], waiting: 0 };
@@ -99,7 +119,16 @@ export function configuredAccountAccess(mode: FeatureMode): ToolAccountAccess {
       const { resolvePlanV2Service } = await import("../../plans/v2/service-factory");
       const resolved = resolvePlanV2Service({ actorId, mode });
       if (!resolved.success) return null;
-      return (await resolved.service.listGoals()).map((plan) => ({ goal: plan.goal, kind: plan.goalKind, last_opened: plan.lastOpenedAt, people_talked_to: plan.talkedPeople, progress_score_0_100: plan.total, status: plan.status }));
+      const goals = await resolved.service.listGoals();
+      // who: the plan's recent score entries name the people talked to (a read, nothing marked as opened)
+      const people: { as: string; name: string | null; on: string }[][] = [];
+      for (const plan of goals.slice(0, 5)) {
+        // one after another: the plan reads share the account's connection
+        const overview = await resolved.service.overview(plan.planId).catch(() => null);
+        const awards = (overview as { recentAwards?: readonly { contactName: string | null; shortLabel: string; at: string }[] } | null)?.recentAwards ?? [];
+        people.push(awards.filter((award) => award.contactName).map((award) => ({ as: award.shortLabel, name: award.contactName, on: award.at })));
+      }
+      return goals.map((plan, index) => ({ goal: plan.goal, kind: plan.goalKind, last_opened: plan.lastOpenedAt, people_talked_to: plan.talkedPeople, ...(people[index]?.length ? { recent_people: people[index] } : {}), progress_score_0_100: plan.total, status: plan.status }));
     },
     async profile(actorId, locale) {
       const { getSelfProfileForAi } = await import("../../profile/self-profile-reader");
@@ -139,13 +168,19 @@ export async function listPlans(turn: ToolTurn): Promise<Record<string, unknown>
   const plans = await access(turn).plans(turn.input.actorId);
   if (!plans) return { available: false, note: "Plans could not be read in this environment." };
   turn.totals.push({ tool: "list_plans", total: plans.length });
-  return compact({ items: plans.map((plan) => ({ ...plan, last_opened: localWhen(plan.last_opened, turn.timeZone, false) })), total: plans.length });
+  return compact({
+    items: plans.map((plan) => ({ ...plan, last_opened: localWhen(plan.last_opened, turn.timeZone, false), recent_people: Array.isArray(plan.recent_people) ? (plan.recent_people as Record<string, unknown>[]).map((item) => ({ ...item, on: localWhen(item.on, turn.timeZone, false) })) : undefined })),
+    note: "people_talked_to is the plan's count; recent_people names the people of its recent score entries (may be fewer than the count).",
+    total: plans.length,
+  });
 }
 
 export async function listCardScans(turn: ToolTurn): Promise<Record<string, unknown>> {
   const scans = await access(turn).cardScans(turn.input.actorId);
   if (!scans) return { available: false, note: "Business-card scans could not be read in this environment." };
-  return compact({ ...scans, note: "Contacts saved from a scan are found with list_contacts source=business_card_ocr (stage captured = not reviewed yet)." });
+  turn.totals.push({ tool: "list_card_scans", total: scans.waiting });
+  for (const batch of scans.batches) if (typeof batch.cards === "number") turn.totals.push({ tool: "list_card_scans.batch", total: batch.cards });
+  return compact({ ...scans, note: "A scan batch is not a contact list: cards waiting for review are not contacts yet. cards_read is what each card says (contact methods are never shown). Contacts already saved from a scan are found with list_contacts source=business_card_ocr (stage captured = not reviewed yet)." });
 }
 
 export async function listMemories(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {

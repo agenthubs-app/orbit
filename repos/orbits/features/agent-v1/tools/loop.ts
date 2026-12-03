@@ -24,7 +24,7 @@ import { callToolModel, type ChatMessage, type ToolCall } from "./model";
 import { systemPrompt, TOOLS_PROMPT_VERSION } from "./prompt";
 import { ALL_TOOLS, ASK_USER, HANDLERS, REPLY, TURN_TOOLS } from "./registry";
 import { CURSOR_AFTER, idOf, readOne } from "./records";
-import { memoryInEffect } from "./context";
+import { contextMessage, memoriesInEffect } from "./context";
 import { decodeCursor, encodeCursor, keepViews, localDay, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import type { ToolCardRecord } from "./writes";
 import type { CardOperationIntent } from "../../agent/runtime/card-operations";
@@ -132,10 +132,8 @@ function stateText(turn: ToolTurn, references: readonly { id: string; type: stri
     const ops = card.operations.map((op) => `${op.text} [${op.status}]`).join("; ");
     lines.push(`Card from request ${card.requestId} (${card.status}): ${ops}`);
   }
-  if (turn.memory?.settings.enabled) {
-    const rules = turn.memory.entries.filter((entry) => memoryInEffect(entry, turn) && entry.category === "constraint" && entry.appliesTo.includes("all"));
-    if (rules.length) lines.push(`Standing rules the user saved (always follow): ${rules.map((entry) => `"${entry.content}"`).join("; ")}`);
-  }
+  const rules = memoriesInEffect(turn).filter((entry) => entry.category === "constraint" && entry.appliesTo.includes("all"));
+  if (rules.length) lines.push(`Standing rules the user saved (always follow): ${rules.map((entry) => `"${entry.content}"`).join("; ")}`);
   return lines.join("\n");
 }
 
@@ -527,9 +525,10 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   turn.earlierRefs = earlierRefsOf(turn, history);
   const oneStep = limits.modelCalls === 1 ? "\n\nThis turn has a single step: answer now with reply, without reading records or the web. Do what can be done from the message and the conversation, and say plainly which part was not done this time and that the user can ask for it again (never mention steps, budgets, limits or functions)." : "";
   const messages: ChatMessage[] = [{ content: `${systemPrompt({ locale: input.locale, now: turn.now, state: stateText(turn, references, cards, history), timeZone })}${oneStep}`, role: "system" }];
-  // MERGE HOOK (v2-reads): contextMessage(turn) from tools/context.ts — memories in effect and the user's own profile —
-  // goes here as ONE fixed message before the first history / user message (not in the system prompt, so the prefix
-  // stays cacheable), e.g. `const context = await contextMessage(turn); if (context) messages.push({ content: context, role: "user" });`
+  // v2: the user's own profile and the saved memory in effect today, as ONE fixed message before the history (not in
+  // the system prompt; the same text on every call of the turn and, while profile and memory are unchanged, every turn)
+  const context = await contextMessage(turn);
+  if (context) messages.push({ content: context, role: "user" });
   const memos = turn.sessionState?.toolTurns ?? [];
   const answers = history.filter((message) => message.role === "assistant");
   for (const message of history) {

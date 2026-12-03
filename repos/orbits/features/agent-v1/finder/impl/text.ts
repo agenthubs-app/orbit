@@ -1,6 +1,7 @@
 // @ts-nocheck -- finder/impl/text.ts: copied byte for byte from lab-rsi repos/orbits/lab/record-finder/rsi/archive/r10/impl/text.ts
 // (lab commit 931bae340, r10 accepted). Differs only in these header lines and one added VARIANT_GROUPS line (2026-11-23,
-// name characters: 颯飒 槇槙 濵滨); the lab code does not pass this repo's build typecheck.
+// name characters: 颯飒 槇槙 濵滨) and the hanSoundingLike export appended at the end (tools v2 reads, 2026-12-03); the lab
+// code does not pass this repo's build typecheck.
 /**
  * Text folding and script helpers shared by every component: NFKC, case, kana folding (katakana → hiragana, long
  * vowel mark dropped), traditional / Japanese shinjitai → simplified Chinese, CJK numerals next to a counter → digits,
@@ -514,4 +515,30 @@ export function wadeGiles(py: string): string {
   if (fin === "uo" && !/^(g|k|h|sh)$/.test(ini)) fin = "o";
   if (fin === "e" && /^(g|k|h)$/.test(ini)) fin = "o";
   return (INI[ini] ?? ini) + fin;
+}
+
+/**
+ * tools v2 (find_people in the query layer): the Han characters a name written in Latin letters or kana may start
+ * with — those whose pinyin (or its Wade-Giles spelling) is the first syllable of the word, and those whose Japanese
+ * name reading is how the word starts (at least two letters). The store is then searched for names holding one of
+ * them, instead of the whole address book being read to compare readings. Variant forms are included.
+ */
+export function hanSoundingLike(word: string): string[] {
+  const latin = /^[a-z'’-]+$/u.test(word.toLowerCase()) ? latinFold(word.toLowerCase()).replace(/['’-]/gu, "") : [...word].every(isKana) ? toRomaji(word) : "";
+  if (latin.length < 2) return [];
+  const out = new Set<string>();
+  for (const [ch, py] of PINYIN) {
+    const forms = [py, wadeGiles(py)];
+    if (forms.some((form) => form.length >= 1 && latin.startsWith(form) && (latin.length === form.length || form.length >= 2))) out.add(ch);
+  }
+  for (const [kanji, readings] of JA_NAME_READ) {
+    if ([...kanji].length !== 1) continue;
+    if (readings.some((reading) => { const r = toRomaji(reading); return r.length >= 2 && latin.startsWith(r); })) out.add(kanji);
+  }
+  for (const ch of [...out]) {
+    const target = VARIANT.get(ch) ?? ch;
+    out.add(target);
+    for (const [other, to] of VARIANT) if (to === target) out.add(other);
+  }
+  return [...out];
 }
