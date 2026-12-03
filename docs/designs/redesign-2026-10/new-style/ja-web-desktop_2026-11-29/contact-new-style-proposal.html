@@ -47,7 +47,7 @@
 <script>
 {
 const I = (n) => ic(n);
-const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈', 1], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈', 1], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
 const html = side + `
 <section class="main3">
   <a class="back">${I('left')}人脈</a>

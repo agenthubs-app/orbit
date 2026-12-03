@@ -37,11 +37,11 @@
 {
 const I = (n) => ic(n);
 const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
-const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
+const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
 const SHELL = `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3">${I('search')}</span><span class="ib3">${I('inbox')}<span class="dot"></span></span><span class="avM xs self">佐</span></div>`;
 const TOP = (title, extra = '') => SHELL + `<div class="mw-top"><h2>${title}</h2><span class="sp"></span>${extra}</div>`;
 const EV = [['https://images.pexels.com/photos/31558042/pexels-photo-31558042.jpeg?auto=compress&cs=tinysrgb&w=800', '12', '6', '日中創業交流会 Vol.5', '12/6（土）18:30 · 勝どき', '参加予定'], ['https://images.pexels.com/photos/19020778/pexels-photo-19020778.jpeg?auto=compress&cs=tinysrgb&w=800', '12', '11', 'CFO Night Tokyo vol.19', '12/11（木）19:00 · 丸の内', '']];
-/* 12-02：每行固定一行（44 高）= ✓ · 种类 Tag · 标题（放不下末尾省略）· 期限；说明行不放在首页（点行进 Task 详情看） */
+/* 12-02：每行固定一行（44 高）= ✓ · 种类 Tag · 标题（放不下末尾省略）· 期限；说明行不放在首页（点行进 タスク 详情看） */
 const TODO = [['山本 彩さんに資料を再送', '約束', 'todo', '11/20'], ['伊藤 直子さんにお礼を送る', 'お礼', 'plain', '今日'], ['高橋さんに DD 資料を送る', 'プラン', 'goal', '今日']];
 const bars = (arr, cls = '') => `<div class="mw-bars ${cls}">${arr.map((v, k) => `<i class="${k === arr.length - 1 ? 'on' : ''}" style="height:${Math.max(v, 4)}%"></i>`).join('')}</div>`;
 /* 11-30：不做完引导也能用；引导 = 第 2 位横条（同会場モード），可 × 关掉；没有 プラン 时按 目標 + 供需 + 業界 推荐 */
@@ -93,13 +93,13 @@ const NUDGES = () => SB + `<div class="mw-v" style="padding-bottom:20px">
     <div class="ctx"><span class="th stp"><i style="--f:100%"></i><i style="--f:100%"></i><i style="--f:100%"></i></span><div class="m"><b>Step 3 · 投資家リスト</b><span>VC・投資家 5 / 5 人</span></div><span class="src">${I('sparkle')}iOrbit</span></div>
     <h4>VC がそろいました。次はリード候補と条件の話を</h4>
     <div class="np"><span class="avs"><span class="avM">高</span><span class="avM">森</span><span class="avM">小</span></span><span>人脈にいるリード候補 <b>3 人</b></span></div>
-    <div class="ft"><span class="sp"></span><span class="btn3 xs">${I('refresh')}別の話題</span><span class="btn3 xs p">Task にする</span></div></div>
+    <div class="ft"><span class="sp"></span><span class="btn3 xs">${I('refresh')}別の話題</span><span class="btn3 xs p">タスクにする</span></div></div>
   <div class="mw-sec"><b>③″ プランがないとき</b><span>求めていること × 業界</span></div>
   <div class="card mw-nudge">
     <div class="ctx"><span class="th mc"><i></i></span><div class="m"><b>求めていること · 見込み顧客</b><span>製造業 · 購買担当</span></div><span class="src">${I('sparkle')}iOrbit</span></div>
     <h4>製造業の購買担当が、人脈に 3 人います</h4>
     <div class="np"><span class="avs"><span class="avM">鈴</span><span class="avM">森</span><span class="avM">王</span></span><span>鈴木 大輔 · 森田 恵 · 王 硯 · 名刺交換済み</span></div>
-    <div class="ft"><span class="sp"></span><span class="btn3 xs">${I('refresh')}別の話題</span><span class="btn3 xs p">Task にする</span></div></div>
+    <div class="ft"><span class="sp"></span><span class="btn3 xs">${I('refresh')}別の話題</span><span class="btn3 xs p">タスクにする</span></div></div>
   <div class="mw-sec"><b>③′ プラン · 0 人のとき</b><span>候補がまだいない</span></div>
   <div class="card mw-nudge">
     <div class="ctx"><span class="th stp"><i style="--f:100%"></i><i style="--f:0%"></i><i></i></span><div class="m"><b>Step 2 · 購買担当と会う</b><span>事業会社の購買担当 0 / 3 人</span></div><span class="src">${I('sparkle')}iOrbit</span></div>
@@ -109,7 +109,7 @@ const NUDGES = () => SB + `<div class="mw-v" style="padding-bottom:20px">
 </div>`;
 const BOARDS = [
   ['ホーム · 使用中', '入口：底部「ホーム」。v10：紹介カード = 日本名片版式（左上公司、右上完成度角标；役職小字 + 大名字 + 一行できること；左下 求めていること、右下 连络方式；没填的项 = 空白虚线，点名片进编辑）；iOrbit = 提醒卡（参照 Dynamics 365 assistant / SAP nudge / Google Maps 时机提示：顶部关联活动封面 + 名称 + あと 7 日、一句结论、头像叠 + 谁在哪桌、底部「↻ 別の話題」（换成下一条提案，顶部背景随之换：活动 / 人 / 计划 Step）+「話題を作る」；不做左右滑动（与「別の話題」重复））。v2（11-30 用户：信息少、没层次、KPI 干巴巴）：主 KPI（人脈 40 大数字 + 12 个月柱）→ 三格小 KPI（数字 22 + 迷你柱 + 一行）→ 今日やること（12-02：每行固定一行 44 高 = ✓ · 种类 Tag · 标题放不下末尾省略 · 右侧 期限；骨架行同高，加载不跳）→ 活动横滑（卡内多一行「会いたい人 6」）→ iOrbit 一行输入 + 横滑建议 → 紹介カード 压成一行 + 完成度环 → 加人 三格图标块', home(false)],
-  ['iOrbit からの提案 · 3 种', '无 プラン 时 ③ 换成 ③″（求めていること × 業界，不写定额）。同一张提醒卡，「別の話題」依次换成这几种：顶部背景 = 活动（封面 + 还有几天）/ 人（扫描过的名片缩略 + 公司 + 约定后几天）/ 计划 Step（Step 台阶图：3 根由低到高，完成实心 / 当前按进度填 / 未到空框——0 人时也完整；0 人版中间一行换成能找到这类人的活动 + 封面，主按钮「イベントを見る」）——三种左上都有一个有内容的缩略图；正文一句结论；中间 = 相关的人或依据；主按钮随种类变（話題を作る / 下書きを開く / Task にする）。只画卡，不画整页', NUDGES()],
+  ['iOrbit からの提案 · 3 种', '无 プラン 时 ③ 换成 ③″（求めていること × 業界，不写定额）。同一张提醒卡，「別の話題」依次换成这几种：顶部背景 = 活动（封面 + 还有几天）/ 人（扫描过的名片缩略 + 公司 + 约定后几天）/ 计划 Step（Step 台阶图：3 根由低到高，完成实心 / 当前按进度填 / 未到空框——0 人时也完整；0 人版中间一行换成能找到这类人的活动 + 封面，主按钮「イベントを見る」）——三种左上都有一个有内容的缩略图；正文一句结论；中间 = 相关的人或依据；主按钮随种类变（話題を作る / 下書きを開く / タスクにする）。只画卡，不画整页', NUDGES()],
   ['ホーム · 活動当日 · 受付前（会場モード入口）', '入口：参加するイベントの当日だけ出る（11-30 用户定）。放在第二位（人脈主卡之后），一条列表横条：左 = 活动封面，中 =「会場モード · 受付 QR」+ 活动名 · 开始时间 · 场地，右 ›。受付前点进去 = 会場モード · 受付前（受付 QR 大卡 + 受付番号）；主办方扫码受付后，手机上的页面自动切到受付后的会場モード（不用再点），这条横条也换成「Round 1 · 残り 32分」；活动结束就消失', home(false, 'pre')],
   ['ホーム · 活動当日 · 受付後', '入口：同上（受付済み）。横条 =「会場モード」+ 活动名 · 当前轮次 · 剩余时间，点进去 = 会場モード（当前这一轮的页签）', home(false, 'in')],
   ['ホーム · 新用户', '入口：注册后第一次进入（11-30 起不拦人、没有示例模式）。第 2 位 = 引导横条「はじめの 2 ステップ · 0 / 2」（同会場モード横条；× 关掉后不再出现，头像菜单里还有入口）；今日やること = 空状态一句 + 名刺をスキャン；其他页面都能用，各自显示真实空状态', home(true)],

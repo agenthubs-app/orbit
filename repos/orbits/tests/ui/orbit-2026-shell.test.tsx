@@ -69,7 +69,7 @@ test("1440: left rail 84 with the six items, host / settings / avatar at the bot
   const page = await shell(t, { path: "/app/contacts/c1" });
   const nav = page.getByRole("navigation", { name: "メインナビゲーション" }).first();
   assert.equal(Math.round((await nav.boundingBox())!.width), 84);
-  assert.deepEqual(await nav.locator("a").allTextContents(), ["O", "ホーム", "人脈", "iOrbit", "イベント", "Task", "受信箱", "主催", "設定"]);
+  assert.deepEqual(await nav.locator("a").allTextContents(), ["O", "ホーム", "人脈", "iOrbit", "イベント", "タスク", "受信箱", "主催", "設定"]);
   assert.equal(await nav.getByRole("link", { name: "人脈" }).getAttribute("aria-current"), "page");
   assert.equal(await nav.getByRole("link", { name: "人脈" }).getAttribute("href"), "/app/contacts");
   assert.equal(await page.getByRole("button", { name: "アカウント" }).count(), 1);
@@ -147,8 +147,8 @@ test("390: no left rail; a bottom capsule with the five tabs that covers neither
   const visible = [];
   for (const bar of await bars.all()) if (await bar.isVisible()) visible.push(bar);
   assert.equal(visible.length, 1);
-  assert.deepEqual(await visible[0]!.locator("a").allTextContents(), ["ホーム", "人脈", "iOrbit", "イベント", "Task"]);
-  assert.equal(await visible[0]!.getByRole("link", { name: "Task" }).getAttribute("aria-current"), "page");
+  assert.deepEqual(await visible[0]!.locator("a").allTextContents(), ["ホーム", "人脈", "iOrbit", "イベント", "タスク"]);
+  assert.equal(await visible[0]!.getByRole("link", { name: "タスク" }).getAttribute("aria-current"), "page");
   await page.locator("[data-last]").scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   const last = (await page.locator("[data-last]").boundingBox())!;

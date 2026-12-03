@@ -76,8 +76,8 @@ export const tasks = {
   "tasks.dates.ambiguousLocalTime": "此当地时间不存在或有两个可能的时刻，请选择明确的时间。草稿已保留。",
   "tasks.outboxReadFailed": "本机待同步待办暂时无法读取。",
   "tasks.outboxNotReady": "本机待办同步范围尚未就绪。",
-  // NS 新风格 Task 一级页（task-mobile.html）。
-  "tasks.ns.title": "Task",
+  // NS 新风格任务一级页（task-mobile.html）。
+  "tasks.ns.title": "任务",
   "tasks.ns.subToday": "今天 <b>{n}</b> 项",
   "tasks.ns.subTodayPlain": "今天 {n} 项",
   "tasks.ns.subOverdue": "<b>已逾期 {n} 项</b>",

@@ -369,8 +369,8 @@
   "en": "Source",
   "src": "desktop"
  },
- "予定「高橋 美咲さんと面談」· Task カレンダー": {
-  "zh": "日程「与高橋 美咲 面谈」· Task 日历",
+ "予定「高橋 美咲さんと面談」· タスク カレンダー": {
+  "zh": "日程「与高橋 美咲 面谈」· 任务日历",
   "en": "Event “Meeting with 高橋 美咲” · Task calendar",
   "src": "desktop"
  },
@@ -460,7 +460,7 @@
   "src": "desktop"
  },
  "タスクに追加": {
-  "zh": "加入 Task",
+  "zh": "加入任务",
   "en": "Add to Task",
   "src": "desktop"
  },
@@ -554,8 +554,8 @@
   "en": "Open",
   "src": "desktop"
  },
- "参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」": {
-  "zh": "参考：人脉 3 人 · Task 5 项 · 笔记「6/21 交流会」",
+ "参照：人脈 3 人 · タスク 5 件 · メモ「6/21 交流会」": {
+  "zh": "参考：人脉 3 人 · 任务 5 项 · 笔记「6/21 交流会」",
   "en": "Sources: 3 people · 5 Task items · note “6/21 交流会”",
   "src": "desktop"
  },

@@ -1,6 +1,6 @@
 export const taskDetailNs = {
   "datePattern": "{month}月{day}日（{weekday}）",
-  "back": "Task",
+  "back": "任务",
   "follow": "人脉跟进",
   "task": "任务",
   "due": "期限",

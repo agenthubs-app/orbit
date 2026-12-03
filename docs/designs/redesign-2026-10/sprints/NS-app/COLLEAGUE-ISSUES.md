@@ -29,3 +29,11 @@
   1. 合并后，主机正在做的页面门禁要用新的 kit 复跑（logo 区域会变）。
   2. **Web 没有换**（`repos/orbits` 同事机不许改）：Web 的 `orbit-ns/kit` 副本和 Web 外壳仍是旧 logo，需要主机或 Web 会话跟进。
   3. 桌面图标要重编开发包 / 正式包才生效。
+
+## 5. 「Task」按语言改名：日 タスク / 中 任务 / 英 Task（2026-12-03，用户决定）
+- 用户：「Task 用日文表示」「只对日文版的改，中文版是任务，英文版就是 task」。
+- **用户破例批准改共用文案**（选「两边一起改」）：`repos/orbits/shared/copy/{ja,zh}.ts` 的 `nav.task` → タスク / 任务，App 镜像 `src/api/copy/{ja,zh}.ts` 同步（逐字节一致，copy-sync 测试过）。en 不变。
+- 设计稿：`kit/kit.js`（TABS / SIDE）+ ja-web-mobile / ja-web-desktop 共 33 个文件 182 处 Task → タスク；三语稿 38 个文件（日文原文 → タスク，翻译表 zh → 任务，en 不动）。
+- App 文案：`src/i18n/ja/*` 5 个文件 → タスク，`src/i18n/zh/*` 5 个文件 → 任务；fixtures 3 个（home / inbox / iorbit 的日文样例）。
+- 测试期望改了：App `skeleton-japanese`、`task-container`、`ink-signal-shell`；Web `copy-qa/shared-copy`、`ui/orbit-2026-shell`、`ui/orbit-2026-ui-render`、`pages/app-tasks-container`。Web 那 4 个 45 项中 44 过，唯一失败「old signed-in top bar … no references left」撤掉本改动后同样失败（原有）。
+- **请主机注意**：Web 页面里如果还有写死的「Task」日文/中文文字（不走 shared copy 的），需要 Web 会话自查；合并后带 Tab 栏的页面门禁要按新设计稿复跑。

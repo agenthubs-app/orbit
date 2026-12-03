@@ -93,7 +93,7 @@ export const taskTodoNs = {
   "nextNone": "无法加载这部分信息",
   "countsPartial": "数量只计已加载的信息。",
   "close": "关闭",
-  "task": "Task",
+  "task": "任务",
   "nextMove": "下一步",
   "undo": "撤销",
   "unknownHead": "今天 – 项 · 本周已完成 –",

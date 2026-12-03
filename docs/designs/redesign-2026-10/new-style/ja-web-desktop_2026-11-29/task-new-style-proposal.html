@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Task · 新风格（提案 2026-11-29）</title>
+<title>タスク · 新风格（提案 2026-11-29）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;display=block">
 <link rel="stylesheet" href="../../kit/tokens.css">
 <link rel="stylesheet" href="../../kit/ui.css">
@@ -16,15 +16,15 @@
 <div class="doc">
   <div class="doc-head">
     <div>
-      <div class="doc-kicker">Orbit · 2026-11-29 · Task（To-do）· 新风格提案（只用组件库 ns.css）</div>
-      <h1>Task：先做「次の一手」，再清「判断待ち」，其余按期限排</h1>
+      <div class="doc-kicker">Orbit · 2026-11-29 · タスク（To-do）· 新风格提案（只用组件库 ns.css）</div>
+      <h1>タスク：先做「次の一手」，再清「判断待ち」，其余按期限排</h1>
       <p>页签 カレンダー / To-do / プラン / メモ 不变（To-do 默认）。下面画 To-do。全部用组件库：PageHeader、Segmented、Card、NextMove（新加）、GroupHeader（新加）、TaskRow（新加）、DecisionItem（新加）、Tag、Button、Avatar。</p>
     </div>
   </div>
   <div class="box">
     <h3>结构</h3>
     <ol>
-      <li><b>页头</b>：「Task」+ 主数字「3 件 今日」+「↑ 5 完了 今週」；上下文「期限：<b>1 件 期限超過</b> · 今日中 1 件」；右上角不放东西（加任务在列表第一行「＋ タスクを追加」，搜索在列表卡顶部）。</li>
+      <li><b>页头</b>：「タスク」+ 主数字「3 件 今日」+「↑ 5 完了 今週」；上下文「期限：<b>1 件 期限超過</b> · 今日中 1 件」；右上角不放东西（加任务在列表第一行「＋ タスクを追加」，搜索在列表卡顶部）。</li>
       <li><b>页签</b>：カレンダー / To-do 5 / プラン / メモ。</li>
       <li><b>与人脈名单同一个组件（11-29 第二次统一）</b>：卡片顶部筛选胶囊（すべて / 人脈のフォロー / タスク）+ 期限順 + 絞り込み；表头「タスク / ポイント / 関連 · 期限」；行 = 勾（占头像位）+ 标题 + 种类 / 要点标签 + 备忘 / 关联 + 期限（过期红）；悬停出「完了」；不分组，按期限排序；长列表卡内滚动 + 翻页（1–10 / 12 件）。旧写法：<b>与人脈名单同一写法</b>：表头「タスク / 関連 / 期限」；两行（标题 + 说明）、贯通细线、悬停浅底；関連 = 头像 + 名字；分组标题与表头同样式。旧写法：<b>减重 + 分条</b>：分组标题 = 一行小字 + 数量，下面一条贯通细线；行与行之间细线从标题处开始、不穿过勾选圈；任务是句子 → 14 / 400（粗体只给名字）；关联只放头像（名字已在标题里）；行间不画线、悬停浅底；判断待ち 的主操作改浅主色，不用三个实心按钮。全部改在组件库。</li>
       <li><b>左：フォロー · 期限順</b>（就是产品现在的 To-do 主列表）：按 期限超過 / 今日 / 今週 分组；每行写清是「人脈のフォロー」（交换名片、见面后系统自动生成的跟进，如お礼）还是「タスク」（自己建的）+ 关联（人 / プラン / イベント）+ 期限；过期只染期限。</li>
@@ -35,16 +35,16 @@
     </ol>
   </div>
   <div style="height:16px"></div>
-  <div class="lab n">Task · To-do · 浅色 <span class="ctl" data-ctl="fresh"><button data-v="" class="on">使用中</button><button data-v="1">新用户（什么都还没做）</button></span></div>
+  <div class="lab n">タスク · To-do · 浅色 <span class="ctl" data-ctl="fresh"><button data-v="" class="on">使用中</button><button data-v="1">新用户（什么都还没做）</button></span></div>
   <div class="m3 norail refined f1" id="tL" data-theme="light"></div>
   <div style="height:18px"></div>
-  <div class="lab n">Task · To-do · 深色（B+）</div>
+  <div class="lab n">タスク · To-do · 深色（B+）</div>
   <div class="m3 norail refined dkB dkB2 f1" id="tD" data-theme="dark"></div>
 </div>
 <script>
 {
 const I = (n) => ic(n);
-const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task', 1], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク', 1], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
 const row = (t, s, rel, due, bad) => `<div class="trow"><i class="ck"></i><div class="m"><b>${t}</b><span>${s}</span></div><span class="rel">${rel}</span><span class="due ${bad ? 'bad' : ''}">${due}</span></div>`;
 const av = (a, mc, n) => [NS.av(a, mc), n];
 const ri = (i, n) => [NS.icon(i), n];
@@ -66,7 +66,7 @@ const trow2 = ([t, kind, tag, tk, memo, rel, due, bad]) => `<div class="crow tro
 const build = (fresh) => side + `
 <section class="main3" style="--rcol:380px">
   <div class="phd">
-    <div class="r1"><h2>Task</h2><span class="sp"></span></div>
+    <div class="r1"><h2>タスク</h2><span class="sp"></span></div>
     <div class="r2"><div class="hm"><b class="num">${fresh ? 1 : 3}</b><span class="u">件 今日</span><span class="pill ${fresh ? 'flat' : 'up'}">${fresh ? '完了 0 今週' : '<em class="ar">↑</em> 5 完了 今週'}</span></div>
       <div class="ctx"><span class="lb">期限</span><span>${fresh ? '期限切れはありません' : '<em>1 件 期限超過</em> · 今日中 1 件'}</span></div></div>
   </div>

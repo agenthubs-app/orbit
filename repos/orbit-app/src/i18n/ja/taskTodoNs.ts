@@ -93,7 +93,7 @@ export const taskTodoNs = {
   "nextNone": "この情報を読み込めませんでした",
   "countsPartial": "件数は確認できた情報のみです。",
   "close": "閉じる",
-  "task": "Task",
+  "task": "タスク",
   "nextMove": "次の一手",
   "undo": "元に戻す",
   "unknownHead": "今日 – 件 · 今週の完了 –",

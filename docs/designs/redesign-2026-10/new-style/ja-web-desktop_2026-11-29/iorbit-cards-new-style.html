@@ -61,7 +61,7 @@ const CARDS = [
   ['14 · 進行中', '答えを作っている間（メモ / ウェブ / まとめ の 3 段）', `<div class="prog"><span class="spin"></span><span>メモを確認しています…</span><span class="mut">通常 1 分以内です</span><span class="sp"></span>${B('停止')}</div>`],
   ['15 · 確認の質問', '答える前に聞き返すとき。選択肢がそのままボタン', `<div class="clar"><div class="concl">どちらのプランで考えますか？</div><div class="sugs l">${['シリーズA で 3 億円を調達', '製造業の販路を広げる', 'プランなしで考える'].map((t) => `<span class="sug">${t}</span>`).join('')}</div></div>`],
   ['16 · エラー', '返信そのものが失敗したとき', att('x', 'iOrbit が今回の返信を完了できませんでした。', '', chip('失敗', 'todo'), '', `<span class="sp"></span>${B('再開')}${B('もう一度', 1)}`)],
-  ['17 · 参照', '回答の最後に 1 行。何を見て答えたか', `<div class="refs2">${I('book')}参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」<span class="sp"></span><span class="ib3 xs" title="コピー">${I('layers')}</span></div>`],
+  ['17 · 参照', '回答の最後に 1 行。何を見て答えたか', `<div class="refs2">${I('book')}参照：人脈 3 人 · タスク 5 件 · メモ「6/21 交流会」<span class="sp"></span><span class="ib3 xs" title="コピー">${I('layers')}</span></div>`],
 ];
 const html = `<section class="main3"><div class="io"><div class="cardlist">${CARDS.map(([h, w, body]) => `<div class="cl-item"><div class="cl-h"><b>${h}</b><span>${w}</span></div>${body}</div>`).join('')}</div></div></section>`;
 document.getElementById('cL').innerHTML = html;

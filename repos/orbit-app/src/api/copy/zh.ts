@@ -10,7 +10,7 @@ export const zh = {
     network: "人脉",
     iorbit: "iOrbit",
     events: "活动",
-    task: "Task",
+    task: "任务",
     inbox: "收件箱",
     host: "主办",
     settings: "设置",

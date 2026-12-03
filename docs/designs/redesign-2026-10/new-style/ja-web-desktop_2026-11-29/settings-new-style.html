@@ -44,7 +44,7 @@
       <li><b>プラン</b>：今月の利用 3 项（iOrbit との会話 / 名刺のスキャン / 新しい計画）= 名称 + 已用 / 上限 + 细进度条，到上限数字和条变红；Free と Pro 对照表（Pro 标「準備中」、按钮只有「お問い合わせ」）。对标 Vercel Usage、Linear Billing 的用量条；不画结账（D55）。</li>
       <li><b>データの書き出し</b>：勾选范围（人脈 CSV / vCard）→ 后台准备 → 邮件 + 通知 → ZIP 保存 7 天 → 履歴。对标 Google Takeout、Notion Export。</li>
       <li><b>退会</b>：2 步（削除されるもの → 本人確認），申请后 30 天内可撤回，期间登录只看到「削除申請を受け付けました」独立页。对标 GitHub / X 的 30 天冻结期。</li>
-      <li><b>面談の詳細 · 動かす · キャンセル</b>（b7 补遗，入口在 Task › カレンダー，所以左导航是 Task）：动 = 选 3–5 个候选「日程変更を提案」，对方同意前原日程不变（对标 Calendly reschedule）；取消 = 删除日程 + 写道歉下书き，送信は本人。</li>
+      <li><b>面談の詳細 · 動かす · キャンセル</b>（b7 补遗，入口在 タスク › カレンダー，所以左导航是 タスク）：动 = 选 3–5 个候选「日程変更を提案」，对方同意前原日程不变（对标 Calendly reschedule）；取消 = 删除日程 + 写道歉下书き，送信は本人。</li>
       <li><b>権限</b> 产品里仍是「準備中」页，按原样画一张；<b>外部 AI アシスタント</b> 的授权页（/authorize）不在设置外壳里，不在本稿范围。</li>
     </ol>
   </div>
@@ -56,7 +56,7 @@
 <script>
 {
 const I = (n) => ic(n);
-const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
+const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
 
 /* ---------- 設定 外壳 ---------- */
 const MENU = [
@@ -303,7 +303,7 @@ const helpPage = page('help', 'ヘルプセンター', '使い方で困ったと
   card('お問い合わせ', xs('メールアプリを開く', '', 'mail'), '<p class="st2-s12">準備中 · 今はこの画面から送信できません。</p>') + card('利用規約', '<a>開く' + I('right') + '</a>', '') + card('プライバシー', '<a>開く' + I('right') + '</a>', '')));
 const permPage = page('permissions', '権限', '', card('', '', `<div class="st2-empty"><b>準備中</b><p>この設定は、もう少しで使えるようになります。</p></div>`));
 
-/* ---------- 面談（Task › カレンダー から）---------- */
+/* ---------- 面談（タスク › カレンダー から）---------- */
 const TALK = [['DD 資料リストへの回答状況', '根拠：11/27 のメール「DD は 12/10 までに」'], ['1月の投資委員会までの日程', '根拠：面談メモ「IC は 1 月第 2 週」'], ['製造業の導入事例 2 社', '根拠：前回「PoC の実績を」と聞かれた']];
 const meetPage = (over = '') => side('task') + `<section class="main3"><div class="back">${I('left')}カレンダー</div><div class="st2-main">
   <div class="card st4-hd"><div class="lead"><span class="avM l">高</span></div><div class="id"><div class="t"><h2>高橋 美咲さんと面談</h2><span class="st4-tag">確認済み</span></div><span>青葉ベンチャーズ · パートナー · iOrbit がメール（11/27）から作成 → あなたが確認</span></div><div class="st2-hr"><span class="btnS">面談をキャンセル</span><span class="btnS">${I('pen')}編集</span></div><div class="nums"><div><span>日付</span><b>12月3日（水）</b></div><div><span>時間</span><b>10:00–10:45<small>45分</small></b></div><div><span>場所</span><b>オンライン</b></div><div><span>開始まで</span><b>4<small>日</small></b></div></div></div>
@@ -359,8 +359,8 @@ const BOARDS = [
   ['削除完了', '入口：30 天后再访问。【手法】结束页保持简单', deleted, 'st2-solo'],
   ['ヘルプセンター', '入口：設定 › 子导航「ヘルプ」。设置里的帮助（不跳公开 /help）：搜索 + よくある質問 + お問い合わせ（準備中）+ 規約。【手法】よくある質問 每条加 Q 标记（主色细边圆），问答分两级字', helpPage],
   ['権限 · 準備中', '入口：設定 › 子导航「権限」。产品里仍是準備中页，原样。【手法】产品仍是準備中，没有可示例的内容，保持简单', permPage],
-  ['面談の詳細（Task › カレンダー）', '入口：Task › カレンダー › 予定の詳細 Popover「面談の詳細を開く」（产品现无入口也无此页；定为 Popover 菜单首项，对标 Google カレンダー 的「詳細を開く」；补画在 task-detail 第 6 块）。b7 补遗：日程冲突横幅（動かす / このままにする）、Meet、話すこと（iOrbit 准备，带根据）；右栏 相手 / メモ / 関連イベント。【手法】对象头卡：72 头像 + 页名 22 + 確認済み Tag + 相手·来源一句 + 右上 キャンセル / 編集（M）+ 关键数字（日付 / 時間 / 場所 / 開始まで）；图形锚点 = 当天时间条（面談 主色、取締役会 灰，直接看到 15 分重叠）；相手 并入头卡', meetPage()],
-  ['面談を動かす（Popover）', '入口：面談の詳細 › 冲突横幅「動かす」（贴按钮下方弹出；Task › カレンダー Popover「面談を動かす」同一功能）。选 3–5 个空档 → 日程変更を提案（对方同意前不改原日程）。【手法】Popover 顶部对象预览（头像 + 面談名 + いまの日程）', meetPage(movePop)],
+  ['面談の詳細（タスク › カレンダー）', '入口：タスク › カレンダー › 予定の詳細 Popover「面談の詳細を開く」（产品现无入口也无此页；定为 Popover 菜单首项，对标 Google カレンダー 的「詳細を開く」；补画在 task-detail 第 6 块）。b7 补遗：日程冲突横幅（動かす / このままにする）、Meet、話すこと（iOrbit 准备，带根据）；右栏 相手 / メモ / 関連イベント。【手法】对象头卡：72 头像 + 页名 22 + 確認済み Tag + 相手·来源一句 + 右上 キャンセル / 編集（M）+ 关键数字（日付 / 時間 / 場所 / 開始まで）；图形锚点 = 当天时间条（面談 主色、取締役会 灰，直接看到 15 分重叠）；相手 并入头卡', meetPage()],
+  ['面談を動かす（Popover）', '入口：面談の詳細 › 冲突横幅「動かす」（贴按钮下方弹出；タスク › カレンダー Popover「面談を動かす」同一功能）。选 3–5 个空档 → 日程変更を提案（对方同意前不改原日程）。【手法】Popover 顶部对象预览（头像 + 面談名 + いまの日程）', meetPage(movePop)],
   ['面談をキャンセル（确认）', '入口：面談の詳細 › 页头「面談をキャンセル」（カレンダー Popover 同名按钮同一弹窗）。页头「面談をキャンセル」：删日程 + 写道歉下书き；三个按钮，破坏性的在最右。【手法】弹窗顶部对象预览（头像 + 面談名 + 日程·オンライン），副标题不再重复；最终按钮主色实心', meetPage(cancelModal)],
 ];
 const theme = () => document.querySelector('[data-ctl="theme2"] .on').dataset.v;

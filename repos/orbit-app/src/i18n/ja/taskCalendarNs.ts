@@ -1,5 +1,5 @@
 export const taskCalendarNs = {
-  "back": "Task",
+  "back": "タスク",
   "title": "カレンダー",
   "today": "今日",
   "month": "月",

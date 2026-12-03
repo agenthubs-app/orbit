@@ -1,5 +1,5 @@
 export const taskCalendarNs = {
-  "back": "Task",
+  "back": "任务",
   "title": "日历",
   "today": "今天",
   "month": "月",
