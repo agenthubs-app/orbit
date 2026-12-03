@@ -173,6 +173,9 @@ function surfaceFrom([consumerFile, method, endpointTemplate]: SurfaceKey): Read
 }
 
 const surfaceKeys: readonly SurfaceKey[] = [
+  // A3: network-add Screens reuse add-api/import-api/invite-api/suggestions-api transports below.
+  // The added remapImportBatch export uses the existing import-api PATCH /api/contacts/import/:id surface.
+  // Private card images use native Image URI + Cookie + reload; the transport AST audit does not enumerate Image URIs.
   // A2: the direct summary/profile reads and existing manual task creation.
   ["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/contacts/summary"],
   ["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "GET", "/api/profile"],
