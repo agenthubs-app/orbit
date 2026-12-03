@@ -122,9 +122,17 @@ interface Built {
   language: Language;
 }
 
-function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language): Built {
+/**
+ * The reply's blocks as delivered. v2 core: the conclusion block always comes first (moved there when the model put it
+ * later); when the reply has none and the model wrote text beside the reply call (`aside`), that text is the conclusion.
+ */
+function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside = ""): Built {
   const language: Language = args.language === "ja" || args.language === "en" || args.language === "zh" ? args.language : fallback;
-  const raw = Array.isArray(args.blocks) ? (args.blocks as Record<string, unknown>[]) : [];
+  const given = Array.isArray(args.blocks) ? (args.blocks as Record<string, unknown>[]) : [];
+  const isConclusion = (block: Record<string, unknown>) => block?.type === "conclusion" && typeof block.text === "string" && block.text.trim() !== "";
+  const conclusion = given.find(isConclusion);
+  const raw = conclusion ? [conclusion, ...given.filter((block) => block !== conclusion)] : aside.trim() ? [{ text: aside.trim(), type: "conclusion" }, ...given] : given;
+  if (!conclusion && aside.trim()) emitTrace({ type: "tools.aside_text_kept" });
   const blocks: AgentAnswerBlockContract[] = [];
   const lines: string[] = [];
   const refs: string[] = [];
@@ -544,7 +552,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
           messages.push({ content: JSON.stringify({ error: "reply arguments are not valid JSON" }), role: "tool", tool_call_id: call.id });
           continue;
         }
-        const candidate = buildReply(turn, args, fallbackLanguage);
+        const candidate = buildReply(turn, args, fallbackLanguage, result.content);
         if (candidate.dropped.length) emitTrace({ dropped: candidate.dropped, type: "tools.citation_dropped" });
         // A stated total that contradicts the kind's total read this turn is sent back once — never on the last call.
         const wrong = unsupportedCounts(candidate.text, seenNumbers(), pagesRead());
