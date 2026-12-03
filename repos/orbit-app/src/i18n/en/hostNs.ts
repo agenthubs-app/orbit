@@ -219,6 +219,7 @@ export const hostNs = {
   "hostNs.create.sampleError": "Sample events can't be changed",
   "hostNs.create.coverSelected": "Selected image",
   "hostNs.create.coverSaved": "Saved image",
+  "hostNs.create.coverDrag": "Drag to adjust",
   "hostNs.create.orgNone": "Create an organizer page",
   "hostNs.create.feeAmountKind": "Prepaid",
   "hostNs.create.feeDoorKind": "Pay at the door",

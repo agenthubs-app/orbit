@@ -70,12 +70,13 @@ function HostCreateSession({ eventId, params, scope }: {
   const fee = feeLabel(draft, language);
   const savedAt = form.savedAt ? new Date(form.savedAt).toLocaleTimeString(language, { hour: "2-digit", minute: "2-digit" }) : null;
   const deadline = form.eventView?.registrationClosesAt;
+  const newCover = form.cover?.kind === "new" ? form.cover : null;
   const data: HostCreateData = {
     title: draft.title, date: dateLabel, start: draft.start, end: draft.end, venue,
     capacity: draft.capacity.trim() && Number.isInteger(Number(draft.capacity)) ? Number(draft.capacity) : null,
     fee, organizer: { name: profile?.displayName ?? oldProfile?.organizerName ?? t(F.orgNone),
       url: slug ? `orbit.app/o/${slug}` : "", followers: oldProfile?.followerCount ?? 0 },
-    cover: form.cover?.kind === "new" ? form.cover.image.uri : form.cover?.kind === "remove" ? null : form.eventView?.coverUrl ?? null,
+    cover: newCover?.image.uri ?? (form.cover?.kind === "remove" ? null : form.eventView?.coverUrl ?? null),
     description: draft.description, descriptionCount: [...draft.description].length,
     agenda: draft.agenda.map(row => ({ time: row.at, label: row.title })), wechat: draft.wechatId,
     import: form.read && { source: form.read.source, seconds: form.read.seconds, savedAt: savedAt ?? "", missingEnd: form.read.missing.includes("end") },
@@ -91,7 +92,11 @@ function HostCreateSession({ eventId, params, scope }: {
       edit={{
         draft, fee, organizerPage: Boolean(slug), noticeUrl: form.noticeUrl,
         busy: form.busy, conflict: form.conflict, problem: form.problem, read: form.read, reading: form.reading, savedAt,
-        templatesEnabled: !form.eventView, coverPending: form.cover?.kind === "new", coverFromPoster: form.cover?.kind === "new" && form.cover.fromPoster,
+        templatesEnabled: !form.eventView, coverFromPoster: Boolean(newCover?.fromPoster),
+        coverAdjustment: newCover && !newCover.fromPoster ? {
+          focusY: newCover.focusY, natural: newCover.image,
+          onCrop: form.canCropCover ? (focus, dy, box) => form.cropCover(newCover.image, focus, dy, box) : undefined,
+        } : undefined,
         deadline: deadline ? new Date(deadline).toLocaleString(language, { timeZone: "Asia/Tokyo" }) : F.pubDeadlineEnd,
         showAgenda: agendaOpen || Boolean(form.eventView || form.read || draft.agenda.some(row => row.at || row.title)),
         change: form.changeDraft, setNoticeUrl: form.setNoticeUrl, readNotice: form.readNotice, applyTemplate: form.template,

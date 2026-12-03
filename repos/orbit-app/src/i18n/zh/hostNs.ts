@@ -219,6 +219,7 @@ export const hostNs = {
   "hostNs.create.sampleError": "示例活动无法修改",
   "hostNs.create.coverSelected": "已选图片",
   "hostNs.create.coverSaved": "已保存的图片",
+  "hostNs.create.coverDrag": "拖动调整位置",
   "hostNs.create.orgNone": "创建主办方页面",
   "hostNs.create.feeAmountKind": "提前支付",
   "hostNs.create.feeDoorKind": "当天付款",

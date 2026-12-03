@@ -9,16 +9,22 @@ import { useToast } from "../../../components/ui/Toast";
 import { useHostApi, type HostApiResult } from "../../../screens/host/host-api";
 import { createCopy as F, hostMessage, type HostLanguage, type HostMessage } from "../host-center/host-copy";
 import { COVER_MAX_BYTES, POSTER_MAX_BYTES, createHostCreateApi, readAnnouncement } from "./host-create-api";
+import { dragFocus, type CoverSize } from "./host-create-cover-focus";
 import { changedFields, draftFromEvent, draftToInput, importedDraft, type EventDraft, type ReadField } from "./host-create-draft";
 import { pickImage, type PickedImage } from "./host-create-image";
 import { createDraftStorage } from "./host-create-storage";
 import { templateQuestions, type TemplateId } from "./host-create-templates";
 
 export type CreateParams = Record<string, string | string[] | undefined>;
-type CoverChange = { kind: "new"; image: PickedImage; fromPoster: boolean } | { kind: "remove" };
+type CoverChange = { kind: "new"; image: PickedImage; fromPoster: boolean; focusY: number } | { kind: "remove" };
 type NoticeRead = { poster: boolean; source: string; seconds: number; fields: ReadField[]; missing: ReadField[] };
 type Form = { draft: EventDraft; profiles: readonly OrganizerProfile[] };
 type Scope = readonly [server: string, actor: string];
+
+function canEditEvent(event: HostEventView | null) {
+  return !event || (event.lifecycle === "draft" &&
+    (event.myRole === "owner" || event.myRole === "manager" || event.capabilities.includes("event.edit")));
+}
 
 export function useHostCreate(eventId: string | undefined, params: CreateParams, scope: Scope, language: HostLanguage) {
   const router = useRouter();
@@ -39,10 +45,11 @@ export function useHostCreate(eventId: string | undefined, params: CreateParams,
   const [read, setRead] = useState<NoticeRead | null>(null);
   const [reading, setReading] = useState(false);
   const [savedAt, setSavedAt] = useState<string | null>(null);
-  const [cover, setCover] = useState<CoverChange | null>(null);
+  const [cover, setCoverView] = useState<CoverChange | null>(null);
   const [noticeUrl, setNoticeUrl] = useState("");
   const currentEvent = useRef<HostEventView | null>(null);
   const currentDraft = useRef<EventDraft | null>(null);
+  const currentCover = useRef<CoverChange | null>(null);
   const coverVersion = useRef<number | null>(null);
   const lifetime = useRef<AbortController | null>(null);
   const locked = useRef(false);
@@ -79,7 +86,7 @@ export function useHostCreate(eventId: string | undefined, params: CreateParams,
       }
       if (!profiles.ok) { setLoadError(F.loadFailed); return; }
       const event = result?.ok ? result.data : null;
-      if (event && (event.lifecycle !== "draft" || (event.myRole !== "owner" && event.myRole !== "manager" && !event.capabilities.includes("event.edit")))) {
+      if (!canEditEvent(event)) {
         setLoadError(F.noAccess);
         return;
       }
@@ -112,6 +119,19 @@ export function useHostCreate(eventId: string | undefined, params: CreateParams,
   function changeDraft(update: Partial<EventDraft>) {
     if (locked.current) return;
     updateDraft(update);
+  }
+
+  function setCover(value: CoverChange | null) {
+    currentCover.current = value;
+    setCoverView(value);
+  }
+
+  function cropCover(image: PickedImage, startFocus: number, dy: number, box: CoverSize) {
+    const current = currentCover.current;
+    if (locked.current || conflict || confirmation || !canEditEvent(currentEvent.current) ||
+        current?.kind !== "new" || current.fromPoster || current.image !== image) return;
+    const focusY = dragFocus(startFocus, dy, box, image);
+    if (focusY !== current.focusY) setCover({ ...current, focusY });
   }
 
   function updateDraft(update: Partial<EventDraft>) {
@@ -166,6 +186,7 @@ export function useHostCreate(eventId: string | undefined, params: CreateParams,
 
   async function saveDraft(forPublish: boolean, signal: AbortSignal) {
     const draft = currentDraft.current;
+    const cover = currentCover.current;
     if (!draft || (currentEvent.current && currentEvent.current.lifecycle !== "draft")) return;
     const checked = draftToInput(draft, forPublish);
     if (!checked.input) {
@@ -215,7 +236,7 @@ export function useHostCreate(eventId: string | undefined, params: CreateParams,
     }
 
     if (cover) {
-      const result = cover.kind === "new" ? await api.uploadCover(base.eventId, cover.image, 0.5, signal)
+      const result = cover.kind === "new" ? await api.uploadCover(base.eventId, cover.image, cover.focusY, signal)
         : await api.removeCover(base.eventId, signal);
       if (signal.aborted) return;
       if (!result.ok) { fail(result.reason, F.coverFailed); return; }
@@ -271,19 +292,20 @@ export function useHostCreate(eventId: string | undefined, params: CreateParams,
         poster: Boolean(image), source: (item.facts.url || image?.name || url).replace(/^https?:\/\//u, ""),
         seconds: Math.round((Date.now() - started) / 1000), fields: mapped.fields, missing: mapped.missing,
       });
-      if (image) setCover({ kind: "new", image, fromPoster: true });
+      if (image) setCover({ kind: "new", image, fromPoster: true, focusY: 0.5 });
     });
   }
 
   return {
     form, eventView, problem, loadError, busy, confirmation, cover, read, reading, savedAt, conflict, noticeUrl,
-    setNoticeUrl, changeDraft, publish, readNotice,
+    setNoticeUrl, changeDraft, publish, readNotice, cropCover,
+    canCropCover: !busy && !conflict && !confirmation && canEditEvent(eventView),
     save: (forPublish: boolean) => run(signal => saveDraft(forPublish, signal)),
     pickCover: () => run(async signal => {
       const picked = await pickImage(COVER_MAX_BYTES);
       if (!picked || signal.aborted) return;
       if ("problem" in picked) { setProblem(F[picked.problem]); return; }
-      setCover({ kind: "new", image: picked.image, fromPoster: false });
+      setCover({ kind: "new", image: picked.image, fromPoster: false, focusY: 0.5 });
     }),
     removeCover: () => { if (!locked.current) setCover(currentEvent.current?.coverUrl ? { kind: "remove" } : null); },
     template: (id: TemplateId | null) => { if (!currentEvent.current) changeDraft({ templateId: id, questions: templateQuestions(id, language) }); },

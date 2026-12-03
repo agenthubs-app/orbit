@@ -219,6 +219,7 @@ export const hostNs = {
   "hostNs.create.sampleError": "サンプルのイベントは変更できません。",
   "hostNs.create.coverSelected": "選択した画像",
   "hostNs.create.coverSaved": "保存済みの画像",
+  "hostNs.create.coverDrag": "ドラッグで位置を調整",
   "hostNs.create.orgNone": "主催者ページを作成",
   "hostNs.create.feeAmountKind": "事前支払い",
   "hostNs.create.feeDoorKind": "当日払い",

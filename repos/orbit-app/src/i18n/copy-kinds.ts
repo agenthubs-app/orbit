@@ -5098,6 +5098,7 @@ export const appCopyKinds: readonly (readonly [pattern: string, kind: string])[]
   ["hostNs.create.sampleError", "sentence"],
   ["hostNs.create.coverSaved", "label"],
   ["hostNs.create.coverSelected", "label"],
+  ["hostNs.create.coverDrag", "label"],
   ["hostNs.create.orgNone", "button"],
   ["hostNs.create.feeAmountKind", "label"],
   ["hostNs.create.feeDoorKind", "label"],

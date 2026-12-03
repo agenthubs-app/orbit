@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { Image, Platform, StyleSheet, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from "react-native";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Image, PanResponder, Platform, StyleSheet, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from "react-native";
 
 import { UiPressable } from "../../../components/ui/Pressable";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
@@ -11,10 +11,17 @@ import { nsFont } from "../../tokens";
 import { createCopy as F, hostMessage, type HostMessage } from "../host-center/host-copy";
 import type { HostCreateData } from "./ns-host-create-model";
 import { blankAgendaRow } from "../../../api/compute/host-agenda";
+import type { CoverSize } from "./host-create-cover-focus";
 import type { EventDraft, ReadField } from "./host-create-draft";
 import type { TemplateId } from "./host-create-templates";
 
 type Translate = (message: HostMessage) => string;
+type CoverAdjustment = {
+  focusY: number;
+  natural: CoverSize;
+  onCrop: ((focus: number, dy: number, box: CoverSize) => void) | undefined;
+};
+const COVER_THUMB = { width: 44, height: 44 };
 
 export interface HostCreateEdit {
   draft: EventDraft;
@@ -27,7 +34,7 @@ export interface HostCreateEdit {
   noticeUrl: string;
   templatesEnabled: boolean;
   coverFromPoster: boolean;
-  coverPending: boolean;
+  coverAdjustment?: CoverAdjustment | undefined;
   showAgenda: boolean;
   fee: HostMessage;
   organizerPage: boolean;
@@ -169,13 +176,57 @@ function ImportBanner({ data, t, edit }: { data: NonNullable<HostCreateData["imp
   </>;
 }
 
-function CoverAndName({ data, t, imported, edit }: { data: HostCreateData; t: Translate; imported: string | undefined; edit?: HostCreateEdit | undefined }) {
+function EditableCoverThumb({ uri, adjustment, onDragging }: {
+  uri: string; adjustment: CoverAdjustment; onDragging: (dragging: boolean) => void;
+}) {
   const { s } = useStyles();
+  const latest = useRef(adjustment);
+  latest.current = adjustment;
+  const startFocus = useRef<number | null>(null);
+  const { panHandlers } = useMemo(() => {
+    const finish = () => {
+      startFocus.current = null;
+      onDragging(false);
+    };
+    return PanResponder.create({
+      onStartShouldSetPanResponder: () => Boolean(latest.current.onCrop),
+      onPanResponderGrant: () => {
+        startFocus.current = latest.current.focusY;
+        onDragging(true);
+      },
+      onPanResponderMove: (_, { dy }) => {
+        if (startFocus.current !== null) latest.current.onCrop?.(startFocus.current, dy, COVER_THUMB);
+      },
+      onPanResponderRelease: finish,
+      onPanResponderTerminate: finish,
+      onPanResponderTerminationRequest: () => !latest.current.onCrop,
+    });
+  }, [onDragging]);
+  useEffect(() => () => onDragging(false), [onDragging]);
+  const { focusY, natural } = adjustment;
+  const height = natural.width ? COVER_THUMB.width * natural.height / natural.width : 0;
+  const overflow = height - COVER_THUMB.height;
+  return <View {...panHandlers} pointerEvents="box-only" style={s.coverThumb} testID="host-create-cover">
+    <Image source={{ uri }} resizeMode="cover" style={overflow > 0
+      ? [s.coverImage, { height, top: -overflow * focusY }]
+      : StyleSheet.absoluteFill} />
+  </View>;
+}
+
+function CoverAndName({ data, t, imported, edit, onCoverDragging }: {
+  data: HostCreateData; t: Translate; imported: string | undefined; edit?: HostCreateEdit | undefined;
+  onCoverDragging: (dragging: boolean) => void;
+}) {
+  const { s } = useStyles();
+  const adjustment = edit?.coverAdjustment;
+  const coverLabel = !edit || edit.coverFromPoster ? F.coverFromPosterM
+    : adjustment?.onCrop ? F.coverDrag : adjustment ? F.coverSelected : F.coverSaved;
   return <Section title={t(F.secCover)} intro={t(F.secCoverSub)}>
     <Field label={t(F.coverLabelM)} extra={t(F.coverOptM)} badge={edit ? edit.coverFromPoster ? t(F.readTag) : undefined : imported}>
       {data.cover ? <View style={s.urlRow}>
-        <HostThumb uri={data.cover} />
-        <HostText kind="meta" style={s.grow}>{t(!edit || edit.coverFromPoster ? F.coverFromPosterM : edit.coverPending ? F.coverSelected : F.coverSaved)}</HostText>
+        {adjustment ? <EditableCoverThumb key={data.cover} uri={data.cover} adjustment={adjustment} onDragging={onCoverDragging} />
+          : <HostThumb uri={data.cover} />}
+        <HostText kind="meta" style={s.grow}>{t(coverLabel)}</HostText>
         <HostButton label={t(F.change)} onPress={edit && !edit.busy ? edit.pickCover : undefined} />
         <HostButton label={t(F.remove)} onPress={edit && !edit.busy ? edit.removeCover : undefined} />
       </View> : <HostActionRow icon="image" title={t(F.coverPickM)} subtitle={t(F.coverTypes)} label={t(F.coverPickBtn)}
@@ -332,6 +383,7 @@ export function NsHostCreateView({ data, offset = 0, confirmation, onConfirm, on
 }) {
   const { s } = useStyles();
   const { language } = useOrbitLocale();
+  const [coverDragging, setCoverDragging] = useState(false);
   const t = (value: HostMessage) => hostMessage(value, language);
   const imported = data.import ? t(F.readTag) : undefined;
   const fee = edit ? t(edit.fee) : data.fee ? t({ t: F.feePreview, p: { a: t(data.fee) } }) : t(F.feeFree);
@@ -350,11 +402,11 @@ export function NsHostCreateView({ data, offset = 0, confirmation, onConfirm, on
     {confirmation ? <Confirm data={data} t={t} close={onClose} fee={fee} edit={edit} /> : null}
   </>;
   return <HostPage bottomPadding={150} testID="ns-host-create-preview" nav={{ backLabel: t(F.back), onBack }} offset={offset}
-    footer={footer} scrollEnabled={!confirmation}>
+    footer={footer} scrollEnabled={!confirmation && !(coverDragging && edit?.coverAdjustment?.onCrop)}>
     <HostTitle title={t(F.createTitle)}><NsTag label={t(F.sDraft)} /></HostTitle>
     {edit?.savedAt ? <HostText kind="meta" style={s.subheading}>{t({ t: F.tempSaved, p: { time: edit.savedAt } })}</HostText> : null}
     {data.import ? <ImportBanner data={data.import} t={t} edit={edit} /> : <ImportOptions t={t} edit={edit} />}
-    <CoverAndName data={data} t={t} imported={imported} edit={edit} />
+    <CoverAndName data={data} t={t} imported={imported} edit={edit} onCoverDragging={setCoverDragging} />
     <DateAndVenue data={data} t={t} imported={imported} edit={edit} />
     <Section title={t(F.secFee)}>
       <Field label={t(F.capacity)}>
@@ -405,6 +457,8 @@ const useStyles = createNsStyles((c, dark) => {
     description: { lineHeight: 22 },
     columns: { flexDirection: "row", gap: 10 },
     urlRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+    coverThumb: { ...COVER_THUMB, flexShrink: 0, borderRadius: 10, backgroundColor: c.well, overflow: "hidden" },
+    coverImage: { position: "absolute", left: 0, width: COVER_THUMB.width },
     grow: { flex: 1, minWidth: 0 },
     start: { alignSelf: "flex-start" },
     templateGrid: { gap: 8 },

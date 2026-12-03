@@ -1,10 +1,12 @@
 import { File } from "expo-file-system";
 import { manipulateAsync, SaveFormat } from "expo-image-manipulator";
 import { launchImageLibraryAsync } from "expo-image-picker";
+import { Image } from "react-native";
 
 import { COVER_TRANSFER_TARGET, validateImage, type EventImage } from "./host-create-api";
+import type { CoverSize } from "./host-create-cover-focus";
 
-export type PickedImage = EventImage & { uri: string };
+export type PickedImage = EventImage & CoverSize & { uri: string };
 type ImageProblem = "coverType" | "coverTooLarge" | "imageUnreadable";
 const MIME_BY_EXT: Record<string, string> = {
   jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", heic: "image/heic", heif: "image/heif",
@@ -27,7 +29,13 @@ export async function pickImage(maxBytes: number): Promise<{ image: PickedImage 
     const problem = validateImage(image, maxBytes);
     if (problem) return { problem };
     const longest = Math.max(asset.width, asset.height);
-    if (image.bytes.length < COVER_TRANSFER_TARGET && longest <= 2400) return { image };
+    if (image.bytes.length < COVER_TRANSFER_TARGET && longest <= 2400) {
+      const size = asset.width && asset.height ? { width: asset.width, height: asset.height }
+        : await new Promise<CoverSize>(resolve => {
+          Image.getSize(asset.uri, (width, height) => resolve({ width, height }), () => resolve({ width: 0, height: 0 }));
+        });
+      return { image: { ...image, ...size } };
+    }
 
     // Match the Web upload target so multipart fits the deployed request limit.
     let edge = Math.min(2400, longest || 2400);
@@ -36,7 +44,8 @@ export async function pickImage(maxBytes: number): Promise<{ image: PickedImage 
         { compress: 0.85, format: SaveFormat.JPEG });
       const bytes = await new File(result.uri).bytes();
       if (bytes.length < COVER_TRANSFER_TARGET) {
-        return { image: { bytes, mimeType: "image/jpeg", name: `${name.replace(/\.[^.]+$/u, "") || "cover"}.jpg`, uri: result.uri } };
+        return { image: { bytes, mimeType: "image/jpeg", name: `${name.replace(/\.[^.]+$/u, "") || "cover"}.jpg`,
+          uri: result.uri, width: result.width, height: result.height } };
       }
       edge = Math.max(1, Math.round(edge * 0.8));
     }
