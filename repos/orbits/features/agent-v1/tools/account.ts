@@ -13,8 +13,9 @@
 import type { FeatureMode } from "../../../shared/config/feature-mode";
 import { memoryInEffect } from "./context";
 import { compact } from "./present";
-import type { Args } from "./records";
-import { bool, limitOf, str, type ToolTurn } from "./turn";
+import { createMemoryContactQuery } from "./contact-query";
+import { requireRecords, type Args } from "./records";
+import { bool, deniedOf, limitOf, str, type ToolTurn } from "./turn";
 import { localWhen } from "./present";
 
 export interface ToolAccountAccess {
@@ -180,7 +181,21 @@ export async function listCardScans(turn: ToolTurn): Promise<Record<string, unkn
   if (!scans) return { available: false, note: "Business-card scans could not be read in this environment." };
   turn.totals.push({ tool: "list_card_scans", total: scans.waiting });
   for (const batch of scans.batches) if (typeof batch.cards === "number") turn.totals.push({ tool: "list_card_scans.batch", total: batch.cards });
-  return compact({ ...scans, note: "A scan batch is not a contact list: cards waiting for review are not contacts yet. cards_read is what each card says (contact methods are never shown). Contacts already saved from a scan are found with list_contacts source=business_card_ocr (stage captured = not reviewed yet)." });
+  // v4a (P4): the other half of "unreviewed cards" — contacts already saved from a scan and not reviewed yet (a count)
+  const saved = await savedNotReviewed(turn).catch(() => null);
+  if (saved !== null) turn.totals.push({ tool: "list_card_scans.saved_not_reviewed", total: saved });
+  return compact({
+    ...scans,
+    ...(saved !== null ? { saved_not_reviewed: saved } : {}),
+    note: `A scan batch is not a contact list: its cards waiting for review are not contacts yet; ${saved !== null ? "saved_not_reviewed is how many contacts were already saved from a card scan and not reviewed yet (list_contacts source=business_card_ocr stage=captured lists them). When asked about unreviewed cards, give both numbers, apart (add them only with the breakdown)" : "contacts already saved from a scan are found with list_contacts source=business_card_ocr (stage captured = not reviewed yet)"}. cards_read is what each card says (contact methods are never shown).`,
+  });
+}
+
+/** Contacts saved from a business-card scan that the user has not reviewed (source business_card_ocr, stage captured). */
+async function savedNotReviewed(turn: ToolTurn): Promise<number> {
+  const { records, scope } = requireRecords(turn);
+  const store = records.contactQuery ?? createMemoryContactQuery(records.source);
+  return store.count(scope, { asOf: turn.now, sources: ["business_card_ocr"], stages: ["captured"] }, deniedOf(records));
 }
 
 export async function listMemories(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {

@@ -30,7 +30,14 @@ import { bool, boundOf, decodeCursor, deniedOf, encodeCursor, keepViews, limitOf
 
 export function contactQueryOf(turn: ToolTurn): ContactQueryStore {
   const { records } = requireRecords(turn);
-  return records.contactQuery ?? createMemoryContactQuery(records.source);
+  const store = records.contactQuery ?? createMemoryContactQuery(records.source);
+  // v4a (P4): the interaction windows count back from the turn's now (every read of this turn)
+  const at = (filter: ContactFilter): ContactFilter => ({ asOf: turn.now, ...filter });
+  return {
+    count: (scope, filter, denied) => store.count(scope, at(filter), denied),
+    group: (scope, filter, by, denied, timeZone) => store.group(scope, at(filter), by, denied, timeZone),
+    page: (scope, filter, sort, offset, limit, denied) => store.page(scope, at(filter), sort, offset, limit, denied),
+  };
 }
 
 export function factView(fact: ContactFact): RecordView | null {
@@ -46,13 +53,15 @@ export function factsExtra(fact: ContactFact, turn: ToolTurn): Record<string, un
     location: placeOf(fact.row.payload) ?? undefined,
     open_todos: fact.openTodos,
     recorded_interactions: fact.interactions,
+    // v4a (P4): how often lately against before (only when either window has one)
+    ...(fact.recentInteractions || fact.earlierInteractions ? { interactions_last_90_days: fact.recentInteractions, interactions_90_to_180_days_ago: fact.earlierInteractions } : {}),
     source: fact.source ?? "manual",
     tier: fact.tier ?? "unassessed",
     ...(fact.events.length ? { events_met_at: fact.events.slice(0, 5).map((id) => `event:${id}`) } : {}),
   };
 }
 
-const SORTS: ContactSort[] = ["name", "added_newest", "added_oldest", "last_interaction_newest", "last_interaction_oldest", "open_todos"];
+const SORTS: ContactSort[] = ["name", "added_newest", "added_oldest", "last_interaction_newest", "last_interaction_oldest", "open_todos", "interactions_most", "interactions_dropped", "interactions_grew"];
 const GROUPS: ContactGroup[] = ["company", "tier", "source", "stage", "month_added", "location", "industry", "has_company", "has_email"];
 
 /**
