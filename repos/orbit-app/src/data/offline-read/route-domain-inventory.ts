@@ -173,6 +173,10 @@ function surfaceFrom([consumerFile, method, endpointTemplate]: SurfaceKey): Read
 }
 
 const surfaceKeys: readonly SurfaceKey[] = [
+  ["src/ns/pages/events/useNsEventsEmptyPreparation.ts", "GET", "/api/profile"],
+  // D4: existing page-copy consumers; mutations still delegate to the registered events-api.
+  ["src/ns/pages/events-going/NsGoingScreen.tsx", "GET", "/api/events/mine"],
+  ["src/ns/pages/events-assess/NsAssessScreen.tsx", "GET", "/api/events/assessments"],
   // D2a: existing notification, verified source and delivery policies, new native consumers.
   ["src/ns/pages/inbox/NsNotificationScreens.tsx", "GET", "/api/notes/:id"],
   ["src/ns/pages/inbox/NsNotificationScreens.tsx", "GET", "/api/events/:id/overview"],

@@ -13,8 +13,8 @@
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 13 |
 | 只能在线 | 63 |
-| 不读账号数据（布局、跳转、本机设置） | 64 |
-| 合计（路由文件） | 169 |
+| 不读账号数据（布局、跳转、本机设置） | 65 |
+| 合计（路由文件） | 170 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -202,6 +202,7 @@
 | `/showcase/ns/settings` | NS 设定像素门禁页（D3a 画板 49–61） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/public` | NS 主办方公开页像素门禁页（E2 画板 28–33） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/start` | NS 起步像素门禁页（E2 画板 24–27） | 内置示例 | 照常显示示例 |
+| `/showcase/ns/events-secondary` | NS 活动二级状态像素门禁页（D4 画板 30–39） | 内置示例与画板封面；不调用活动读取 AI | 照常显示示例，未缓存的封面不可用 |
 
 ## 路由文件对照
 
@@ -348,6 +349,7 @@
 | `app/showcase/ns/auth.tsx` | `/showcase/ns/auth` | device-only |
 | `app/showcase/ns/avatar.tsx` | `/showcase/ns/avatar` | device-only |
 | `app/showcase/ns/contact.tsx` | `/showcase/ns/contact` | device-only |
+| `app/showcase/ns/events-secondary.tsx` | `/showcase/ns/events-secondary` | device-only |
 | `app/showcase/ns/events.tsx` | `/showcase/ns/events` | device-only |
 | `app/showcase/ns/global-state.tsx` | `/showcase/ns/global-state` | device-only |
 | `app/showcase/ns/help.tsx` | `/showcase/ns/help` | device-only |

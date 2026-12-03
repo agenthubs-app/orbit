@@ -233,6 +233,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/showcase/ns/public.tsx', path: '/showcase/ns/public', title: 'NS 主办方公开页像素门禁页（E2 画板 28–33）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
   { file: 'app/showcase/ns/start.tsx', path: '/showcase/ns/start', title: 'NS 起步像素门禁页（E2 画板 24–27）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   // NS colleague end
+  { file: 'app/showcase/ns/events-secondary.tsx', path: '/showcase/ns/events-secondary', title: 'NS 活动二级状态像素门禁页（D4 画板 30–39）', classification: 'device-only', reads: '内置示例与画板封面；不调用活动读取 AI', offline: '照常显示示例，未缓存的封面不可用' },
 ];
 
 export async function listRouteFiles(root: string): Promise<string[]> {
