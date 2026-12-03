@@ -37,6 +37,22 @@ function clip(text: string | undefined, max: number): string | undefined {
   return text.length > max ? `${text.slice(0, max)}…` : text;
 }
 
+/**
+ * v4a: a schedule item kept in another time zone than the user's (a call set in the other party's zone) says its own
+ * zone and its times there, beside the user's own times — so "what time is it for them" is read, not worked out.
+ */
+export function itemZone(f: Record<string, unknown>, userZone: string): Record<string, unknown> {
+  const zone = str(f.timeZone);
+  if (!zone || zone === userZone) return {};
+  try {
+    new Intl.DateTimeFormat("en-CA", { timeZone: zone });
+  } catch {
+    return {};
+  }
+  if (f.allDay === true) return { time_zone: zone };
+  return { ends_in_item_zone: localWhen(f.endsAt, zone), starts_in_item_zone: localWhen(f.startsAt, zone), time_zone: zone, zone_note: `starts / ends are the user's time (${userZone}); *_in_item_zone are the same times in ${zone}, where this item was set` };
+}
+
 /** The model's view of one record. `full`: long bodies are not clipped (one record read on its own). */
 export async function itemOf(turn: ToolTurn, view: RecordView, options: { full?: boolean; extra?: Record<string, unknown> } = {}): Promise<Record<string, unknown>> {
   const f = view.fields as Record<string, unknown>;
@@ -70,7 +86,7 @@ export async function itemOf(turn: ToolTurn, view: RecordView, options: { full?:
   }
   if (view.kind === "schedule") {
     const names = await namesFor(turn, Array.isArray(f.contactIds) ? (f.contactIds as string[]) : []);
-    return { ...base, all_day: f.allDay, details: clip(str(f.details), max), ends: localWhen(f.endsAt, tz), events: f.eventRefs, location: f.location, people: people(f.contactIds, names), repeats: f.recurrence, starts: localWhen(f.startsAt, tz, f.allDay !== true), title: f.title };
+    return { ...base, all_day: f.allDay, details: clip(str(f.details), max), ends: localWhen(f.endsAt, tz), events: f.eventRefs, location: f.location, people: people(f.contactIds, names), repeats: f.recurrence, starts: localWhen(f.startsAt, tz, f.allDay !== true), title: f.title, ...itemZone(f, tz) };
   }
   // events: platform, private, «我去过»
   return { ...base, attended_on: f.attendedOn, ends: localWhen(f.endsAt, tz), fee: f.feeKind ? { amount_yen: f.feeAmountYen, kind: f.feeKind } : undefined, kind: f.kind ?? "platform_event", location: f.location, note: clip(str(f.selfNote), max), starts: localWhen(f.startsAt, tz, f.allDay !== true), title: f.title, topics: f.topics, description: clip(str(f.description), options.full ? 2000 : 240) };

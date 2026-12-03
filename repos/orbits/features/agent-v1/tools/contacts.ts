@@ -336,6 +336,14 @@ export async function findPeople(turn: ToolTurn, args: Args): Promise<Record<str
   const said = str(args.said) ?? str(args.name);
   if (!said) throw new ToolArgumentError("said is required: the words the user used for the person (or phone_or_email)");
   const context = str(args.context);
+  // v4a (P1): "the other one / 另一个 / もう一人": the people already shown are left out, so the one left is found
+  const excluded = new Set(strList(args.exclude).flatMap((ref) => {
+    try {
+      return [idOf(ref, "contact")];
+    } catch {
+      return [];
+    }
+  }));
   const { records, scope } = requireRecords(turn);
   const store = contactQueryOf(turn);
   const denied = deniedOf(records);
@@ -351,7 +359,7 @@ export async function findPeople(turn: ToolTurn, args: Args): Promise<Record<str
     const before = why.get(id);
     if (!before || (RANK[reason] ?? 50) < (RANK[before] ?? 50)) why.set(id, reason);
   };
-  const strong = () => [...why].filter(([, reason]) => reason !== "near");
+  const strong = () => [...why].filter(([id, reason]) => reason !== "near" && !excluded.has(id));
   try {
     if (sessionIds.length) for (const fact of await store.page(scope, { ids: sessionIds }, "name", 0, sessionIds.length, denied)) facts.set(fact.row.id, fact);
     for (const wide of [false, true]) {
@@ -398,8 +406,9 @@ export async function findPeople(turn: ToolTurn, args: Args): Promise<Record<str
   }
   emitTrace({ candidates: why.size, read: facts.size, said, strong: picked.length, type: "tools.find_people" });
   if (!picked.length) {
-    const near = [...why].filter(([id, reason]) => reason === "near" && facts.has(id));
+    const near = [...why].filter(([id, reason]) => reason === "near" && facts.has(id) && !excluded.has(id));
     const close = await Promise.all(near.slice(0, 5).map(([id]) => described(turn, facts.get(id)!, WHY.near, false)));
+    if (excluded.size && !close.length && [...why.keys()].some((id) => excluded.has(id))) return { result: "not_found", note: "No other saved contact matches these words besides the people left out (exclude)." };
     return { close_people: close, result: "not_found", what_would_help: "the full name, the company, or where they met", note: close.length ? "No contact has this name. The close_people have similar names but are different names; do not treat them as the person without asking." : "No contact in the user's Orbit matches these words (names, readings and other names in notes, company, title)." };
   }
   // the exact spelling outranks a variant-script or reading match: one exact name is the person, the others are shown beside

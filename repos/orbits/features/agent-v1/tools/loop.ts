@@ -589,6 +589,10 @@ const COUNTER = /^\s*(?:个|個|位|条|條|件|项|項|名|场|場|篇|次|つ)
 const PART_BEFORE = /(?:其中|之中|当中|當中|里面|裡面|里有|中有|うち|内|第|#|No\.|前|最近|最新|剩下|剩余|其余|其餘|另外|另|ほか|他に|of (?:them|which|those|these)|including|another|other|more|top|first|last|remaining)\s*$/iu;
 /** After a number: an ordinal. */
 const ORDINAL_AFTER = /^(?:番目|th\b|st\b|nd\b|rd\b|位目)/iu;
+/** v4a (P1): after a number, a date or time unit (11月, 2026 年, 15日, 3号, 10 時, 9点, 30 分): a date, never a count. */
+const DATE_AFTER = /^\s*(?:年|月|日|号|號|時|时|點|点|分|秒|曜|週目|周目|am\b|pm\b|o'?clock\b)/iu;
+/** v4a (P1): before a number, a month name (Dec 12, December 2026): a date, never a count. */
+const MONTH_BEFORE = /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s*$/iu;
 
 function insideQuotes(text: string, index: number): boolean {
   const before = text.slice(0, index);
@@ -604,6 +608,7 @@ export function totalClaims(text: string): { value: number; kind: string }[] {
     const value = Number(match[1]);
     const after = text.slice(index + match[1].length);
     if (ORDINAL_AFTER.test(after.trimStart()) || PART_BEFORE.test(text.slice(Math.max(0, index - 14), index)) || insideQuotes(text, index)) continue;
+    if (DATE_AFTER.test(after) || MONTH_BEFORE.test(text.slice(Math.max(0, index - 12), index))) continue;
     // a range (2–3, 2-3, 2〜3) is advice or an estimate, not a total read from the records
     if (/^\s*(?:[-–~〜～]|to\b)\s*\d/u.test(after) || /\d\s*(?:[-–~〜～]|to)\s*$/u.test(text.slice(Math.max(0, index - 6), index))) continue;
     let rest = after.replace(COUNTER, "");
@@ -633,7 +638,9 @@ export function totalClaims(text: string): { value: number; kind: string }[] {
  * The totals an answer states that contradict what this turn read (the approved relaxation of the number check): a
  * number + a record kind whose listing total was read this turn, that is neither a number the model saw (totals,
  * page lengths, group counts, numbers inside record or web text) nor a difference / sum of that kind's totals, page
- * lengths and group counts. Ordinals, parts (其中 / of which), ranges, quoted text and kinds not read are never sent back.
+ * lengths and group counts. Ordinals, parts (其中 / of which), ranges, quoted text, dates and kinds not read are never
+ * sent back. v4a (P1): nor is a count no larger than the records of that kind read this turn (a part of what was read:
+ * "2 of them are investors") — only a count above it can contradict the total.
  */
 export function unsupportedCounts(text: string, seen: ReadonlySet<number>, pages: readonly { tool: string; total: number; returned?: number }[]): number[] {
   const out: number[] = [];
@@ -641,6 +648,8 @@ export function unsupportedCounts(text: string, seen: ReadonlySet<number>, pages
     const own = pages.filter((page) => KIND_OF_TOOL[page.tool] === claim.kind || (claim.kind === "contact" && page.tool === "list_contacts.group"));
     if (!own.some((page) => KIND_OF_TOOL[page.tool] === claim.kind)) continue;
     if (seen.has(claim.value)) continue;
+    const read = own.filter((page) => KIND_OF_TOOL[page.tool] === claim.kind).reduce((sum, page) => sum + (page.returned ?? 0), 0);
+    if (claim.value <= read) continue;
     const base = [...new Set(own.flatMap((page) => [page.total, ...(page.returned !== undefined ? [page.returned] : [])]))];
     const derived = new Set<number>();
     for (const a of base) for (const b of base) {
@@ -891,6 +900,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   const latest = loaded.at(-1);
   const history = (latest && latest.role === "user" && latest.text.trim() === input.message.trim() ? loaded.slice(0, -1) : loaded).slice(-HISTORY_MESSAGES);
   turn.earlierRefs = earlierRefsOf(turn, history);
+  turn.userTexts = [...history.filter((message) => message.role === "user").map((message) => message.text), input.message];
   // v3 exit: contact methods the user typed in this conversation (this message and their earlier messages) may go to the
   // model — the user's own words (as runAgentGraph allows them). Stored records' contact methods stay withheld: every
   // text is scrubbed in model.ts, and only these values pass.
@@ -954,7 +964,10 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   const log = newTurnLog();
   // one list for the whole turn, decided before the first call (a single-call turn: reply alone)
   const tools = limits.modelCalls === 1 ? [REPLY] : TURN_TOOLS;
-  const seenNumbers = () => new Set([...log.numbers, ...turn.totals.map((item) => item.total)]);
+  // v4a (P1): numbers said earlier in this conversation (a total an earlier turn read and told) are not new claims
+  const historyNumbers = new Set<number>();
+  for (const message of history) numbersIn(message.text, historyNumbers);
+  const seenNumbers = () => new Set([...log.numbers, ...turn.totals.map((item) => item.total), ...historyNumbers]);
   const pagesRead = () => [...log.pages, ...turn.totals.filter((item) => !log.pages.some((page) => page.tool === item.tool && page.total === item.total))];
   const canSendBack = () => !last && modelCalls < limits.modelCalls && Date.now() < deadline - 5_000;
   const keepAside = (aside: string) => {

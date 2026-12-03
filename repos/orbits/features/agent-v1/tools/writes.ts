@@ -10,6 +10,7 @@ import type { CardOperationIntent } from "../../agent/runtime/card-operations";
 import type { AgentMemoryCategory, AgentMemoryTask } from "../../agent/memory/contract";
 import { AGENT_MEMORY_CATEGORIES, AGENT_MEMORY_TASKS } from "../../agent/memory/contract";
 import { instantOf } from "../propose/dates";
+import { emitTrace } from "../observability/trace";
 import { sameNameContacts } from "./contacts";
 import type { ReadInput } from "../../orbit-ai/data-query/read-contract";
 import type { RecordView } from "../domains/types";
@@ -30,6 +31,13 @@ export interface ToolCardRecord {
 }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/u;
+
+/**
+ * v4a (P3 fallback): what a function says when the change asked for is not available here. The model reported it
+ * plainly in most turns, but in some it made another kind of record stand in for it (a note for «我去过», a memory entry
+ * for a scheduled task, a second schedule item to add a person): the result now says, every time, not to.
+ */
+export const NOT_SUPPORTED = "This change is not available in Orbit here. Tell the user plainly that it cannot be done here (in the product's terms; never mention functions) and what they can do instead in the app if anything. Do NOT make another kind of record stand in for it (a note, a memory entry, a to-do, another schedule item or contact) unless the user asks for that one.";
 const DAY_TIME = /^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})/u;
 
 /**
@@ -39,7 +47,7 @@ const DAY_TIME = /^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})/u;
  */
 function onlyKeys(op: Record<string, unknown>, allowed: readonly string[], what: string): void {
   const extra = Object.keys(op).filter((key) => !allowed.includes(key) && !(PLACEMENT_KEYS as readonly string[]).includes(key) && op[key] !== null && op[key] !== undefined && op[key] !== "" && !(Array.isArray(op[key]) && (op[key] as unknown[]).length === 0));
-  if (extra.length) throw new ToolArgumentError(`${what} cannot carry ${extra.join(", ")} (only ${allowed.filter((key) => key !== "action").join(", ")}); nothing was proposed. Tell the user what cannot be changed here instead of leaving it out silently, or propose without it.`);
+  if (extra.length) throw new ToolArgumentError(`${what} cannot carry ${extra.join(", ")} (only ${allowed.filter((key) => key !== "action").join(", ")}); nothing was proposed. If the user asked for ${extra.length > 1 ? "these" : "it"}: ${NOT_SUPPORTED} Otherwise propose without it.`);
 }
 
 /** The operations the current proposal call left off the card (more than fit), as the model named them; counted in done(). */
@@ -167,11 +175,69 @@ function unsettledCandidates(turn: ToolTurn, contactId: string): string[] | null
 
 const TODO_KEYS: Record<string, readonly string[]> = {
   complete: ["action", "ref"],
-  create: ["action", "title", "planned_day", "due", "people", "not_duplicate"],
+  create: ["action", "title", "planned_day", "due", "when_words", "people", "not_duplicate"],
   delete: ["action", "ref"],
   reopen: ["action", "ref"],
-  update: ["action", "ref", "title", "planned_day", "due", "field_named_by_user"],
+  update: ["action", "ref", "title", "planned_day", "due", "when_words", "field_named_by_user"],
 };
+
+/** Text compared as the user wrote it: width, case, spaces and punctuation aside. */
+const wordsKey = (value: string): string => value.normalize("NFKC").toLocaleLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
+
+/**
+ * v4a (P1): words that make a date a deadline — 前 / 之前 / 截止 / 期限 / まで / by / before / due … In the user's own words
+ * for the date, they decide the field: a deadline (due), otherwise the day the user plans to do it (planned_day).
+ */
+export const DEADLINE_WORDS = /前(?![天日])|为止|為止|截止|期限|到期|最晚|最迟|最遲|不晚于|不晚於|まで|〆切|締め?切|\bby\b|\bbefore\b|\bdue\b|\bdeadline\b|\bno later than\b|\buntil\b|\btill\b/iu;
+
+/** Is this phrase part of what the user typed in this conversation (or the option they clicked)? */
+export function inUserWords(turn: ToolTurn, words: string): boolean {
+  const key = wordsKey(words);
+  if (!key) return false;
+  const said = [...(turn.userTexts ?? []), turn.input.message, turn.picked?.label ?? ""].map(wordsKey);
+  return said.some((text) => text.includes(key));
+}
+
+/**
+ * v4a (P1): which date field a new to-do's date goes in is decided by code from the user's own words for the date
+ * (`when_words`), not by the model's choice of field — the same sentence used to land in either field. One date given:
+ * deadline words → due, else planned_day. Both given: kept as given (the user said two dates). Words that are not the
+ * user's are an error; no words (an older caller) leave the field as given, traced.
+ */
+export function todoDates(turn: ToolTurn, op: Record<string, unknown>): { planned?: string; due?: string; field?: "due" | "planned_day"; words?: string } {
+  const due = str(op.due);
+  const planned = str(op.planned_day);
+  if (!due && !planned) return {};
+  if (due && planned) return { due, planned };
+  const words = str(op.when_words);
+  // without the user's words the field stays as the model gave it (traced); with them, code decides
+  if (!words) {
+    emitTrace({ field: due ? "due" : "planned_day", type: "tools.todo_date_without_words" });
+    return { due, planned };
+  }
+  if (!inUserWords(turn, words)) throw new ToolArgumentError(`when_words "${words}" is not in what the user wrote: copy the date words exactly as the user wrote them (only those words, e.g. 周五 / 金曜まで / by Friday).`);
+  const value = (due ?? planned)!;
+  if (DEADLINE_WORDS.test(words)) return { due: value, field: "due", words };
+  const day = value.match(/^\d{4}-\d{2}-\d{2}/u)?.[0];
+  if (!day) throw new ToolArgumentError("the date must be YYYY-MM-DD (or 'YYYY-MM-DD HH:MM')");
+  return { field: "planned_day", planned: day, words };
+}
+
+/** Two instants (or days) are the same moment. */
+const sameMoment = (a: unknown, b: unknown): boolean => typeof a === "string" && typeof b === "string" && Number.isFinite(Date.parse(a)) && Date.parse(a) === Date.parse(b);
+
+/**
+ * v4a (P1): an update keeps only the fields whose value changes — a card never shows "title X → X". When nothing is
+ * left, nothing is proposed and the result says the record already has those values.
+ */
+function changedOnly(set: Record<string, unknown>, current: Record<string, unknown>, what: string): void {
+  const before = Object.keys(set);
+  for (const [field, value] of Object.entries(set)) {
+    const now = current[field];
+    if (value === now || (value === null && (now === undefined || now === null || now === "")) || sameMoment(value, now)) delete set[field];
+  }
+  if (before.length && !Object.keys(set).length) throw new ToolArgumentError(`nothing would change: ${what} already has ${before.join(", ")} as asked. Nothing was proposed; tell the user it is already so.`);
+}
 
 /** Character pairs of a title, script-folded (v3: traditional / shinjitai / simplified, kana, width and case alike), punctuation and spaces out. */
 function pairsOf(text: string): Set<string> {
@@ -255,13 +321,16 @@ export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<st
   if (existing.length) return { already_open: existing, error: "NOT proposed: no card item was made and there is no card for it. An open to-do about the same person already says this. Tell the user it already exists (its title and its date) and show it (its ref in the records block) instead of adding it again; do not ask. If the user's words give it a different date or title than it has, say so and offer to change that one instead (no card this turn). Only if the user clearly wants a separate one, call propose_todo again with not_duplicate: true on that item." };
   if (other.length) return { error: "NOT proposed yet: no card item was made. Open to-dos about the same person are written in another language, so code cannot tell whether one already says this; read them (other_language). If one says the same thing: do not add it — tell the user it already exists (its title and its date) and show it (its ref in the records block); if the user's words give it a different date, offer to change that one (or propose an update of it if they asked for a change). If none says the same thing, call propose_todo again with not_duplicate: true on that item.", other_language: other };
   const held: Held[] = [];
+  const dateFields: string[] = [];
   for (const op of ops) {
     const action = str(op.action) ?? "create";
     if (action === "create") {
       const title = str(op.title);
       if (!title) throw new ToolArgumentError("a new to-do needs a title");
-      const planned = dayOf(op.planned_day, "planned_day");
-      const due = instantFrom(turn, op.due, "due", "23:59");
+      const dates = todoDates(turn, op);
+      const planned = dayOf(dates.planned, "planned_day");
+      const due = instantFrom(turn, dates.due, "due", "23:59");
+      if (dates.field) dateFields.push(`"${title}": ${dates.field === "due" ? "deadline (due)" : "planned day (not a deadline)"} — from the user's words "${dates.words}"`);
       const people = await peopleOf(turn, op.people);
       const set: Record<string, unknown> = { title, ...(planned ? { plannedDate: planned } : {}), ...(due ? { dueAt: due.at } : {}), ...(people.length ? { relatedContactIds: people.map((person) => person.id) } : {}) };
       const shown = { ...(people.length ? { names: Object.fromEntries(people.map((person) => [person.id, person.name])) } : {}), ...(due?.dayOnly ? { dueDayOnly: true } : {}) };
@@ -295,15 +364,17 @@ export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<st
       if (op.planned_day !== undefined) set.plannedDate = op.planned_day === null ? null : dayOf(op.planned_day, "planned_day") ?? null;
       if (op.due !== undefined) set.dueAt = op.due === null ? null : instantFrom(turn, op.due, "due", typeof view.fields.dueAt === "string" ? new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", minute: "2-digit", timeZone: turn.timeZone }).format(new Date(view.fields.dueAt)) : "23:59")?.at ?? null;
       if (!Object.keys(set).length) throw new ToolArgumentError("update needs title, planned_day or due");
+      changedOnly(set, { dueAt: view.fields.dueAt, plannedDate: view.fields.plannedDate, title: view.fields.title }, `the to-do "${title}"`);
       // v2 core: the version read now goes with the card, so a click after the to-do changed elsewhere is stopped
       push(turn, { capability: "todo.update", expectedVersion: String(view.version), set, targetId: view.id } as CardOperationIntent, `change to-do "${title}"`, op);
     } else if (action === "complete" || action === "reopen" || action === "delete") {
       if (action === "complete" && status === "completed") throw new ToolArgumentError(`"${title}" is already completed`);
       if (action === "reopen" && status !== "completed") throw new ToolArgumentError(`"${title}" is not completed`);
       push(turn, { capability: `todo.${action}`, shown: { status, title }, targetId: view.id } as CardOperationIntent, `${action} to-do "${title}"`, op);
-    } else throw new ToolArgumentError("action is create, update, complete, reopen or delete");
+    } else throw new ToolArgumentError(`action is create, update, complete, reopen or delete. Anything else: ${NOT_SUPPORTED}`);
   }
-  return done(turn, ops.length, held);
+  const result = await done(turn, ops.length, held);
+  return dateFields.length ? { ...result, date_fields: dateFields } : result;
 }
 
 /* ── notes ─────────────────────────────────────────────────────────── */
@@ -315,7 +386,7 @@ export async function proposeNote(turn: ToolTurn, args: Args): Promise<Record<st
   const ops = opsOf(turn, args);
   const held: Held[] = [];
   for (const op of ops) {
-    if (str(op.action) && str(op.action) !== "create") throw new ToolArgumentError("only new notes can be proposed here; changing or deleting an existing note is not available — say so");
+    if (str(op.action) && str(op.action) !== "create") throw new ToolArgumentError(`only new notes can be proposed here; changing, adding to or deleting an existing note is not available. ${NOT_SUPPORTED}`);
     onlyKeys(op, ["action", "body", "title", "people", "interaction"], "a new note");
     if (op.interaction && typeof op.interaction === "object") onlyKeys(op.interaction as Record<string, unknown>, ["channel", "day", "direction", "people"], "a note's interaction");
     const body = str(op.body);
@@ -362,7 +433,7 @@ export async function proposeSchedule(turn: ToolTurn, args: Args): Promise<Recor
   for (const op of ops) {
     const action = str(op.action) ?? "create";
     const kind = str(op.kind) ?? "schedule";
-    if (kind !== "schedule" && kind !== "private_event") throw new ToolArgumentError("kind is schedule or private_event");
+    if (kind !== "schedule" && kind !== "private_event") throw new ToolArgumentError(`kind is schedule or private_event (registering for, cancelling or marking a platform event attended is not available here: ${NOT_SUPPORTED})`);
     onlyKeys(op, SCHEDULE_KEYS[`${kind}.${action}`] ?? ["action", "kind"], `${kind === "schedule" ? "schedule item" : "private event"} ${action}`);
     if (action === "create") {
       const title = str(op.title);
@@ -392,10 +463,11 @@ export async function proposeSchedule(turn: ToolTurn, args: Args): Promise<Recor
       } else if (action === "update") {
         const start = instantFrom(turn, op.starts, "starts");
         const end = instantFrom(turn, op.ends, "ends");
-        const set = { ...(str(op.title) ? { title: str(op.title) } : {}), ...(start ? { startsAt: start.at } : {}), ...(end ? { endsAt: end.at } : {}), ...(str(op.location) ? { venue: str(op.location) } : {}) };
+        const set: Record<string, unknown> = { ...(str(op.title) ? { title: str(op.title) } : {}), ...(start ? { startsAt: start.at } : {}), ...(end ? { endsAt: end.at } : {}), ...(str(op.location) ? { venue: str(op.location) } : {}) };
         if (!Object.keys(set).length) throw new ToolArgumentError("update needs title, starts, ends or location");
+        changedOnly(set, { endsAt: event.endsAt, startsAt: event.startsAt, title: event.title, venue: event.venue }, `the private event "${event.title}"`);
         push(turn, { capability: "privateEvent.update", expectedVersion: event.version, set, shown: { before: { endsAt: event.endsAt ?? null, startsAt: event.startsAt, title: event.title, venue: event.venue ?? null }, title: event.title }, targetId: id } as CardOperationIntent, `change private event "${event.title}"`, op);
-      } else throw new ToolArgumentError("action is create, update or delete");
+      } else throw new ToolArgumentError(`action is create, update or delete. Anything else: ${NOT_SUPPORTED}`);
       continue;
     }
     const view = await readOne(turn, "schedule", idOf(ref, "schedule"));
@@ -413,8 +485,10 @@ export async function proposeSchedule(turn: ToolTurn, args: Args): Promise<Recor
       const start = instantFrom(turn, op.starts, "starts");
       const end = instantFrom(turn, op.ends, "ends");
       if (!start && !end) throw new ToolArgumentError("update needs starts or ends");
-      push(turn, { capability: "schedule.update", set: { scope: (scope === "single" ? "whole_series" : scope) as "whole_series", ...(occurrenceDate ? { occurrenceDate } : {}), ...(start ? { startsAt: start.at } : {}), ...(end ? { endsAt: end.at } : {}) }, shown: { before: { endsAt: typeof view.fields.endsAt === "string" ? view.fields.endsAt : null, startsAt: String(view.fields.startsAt) }, repeats, timeZone: zone, title }, targetId: view.id } as CardOperationIntent, `change schedule item "${title}"`, op);
-    } else throw new ToolArgumentError("action is create, update or delete");
+      const times: Record<string, unknown> = { ...(start ? { startsAt: start.at } : {}), ...(end ? { endsAt: end.at } : {}) };
+      if (scope !== "this_occurrence") changedOnly(times, { endsAt: view.fields.endsAt, startsAt: view.fields.startsAt }, `the schedule item "${title}"`);
+      push(turn, { capability: "schedule.update", set: { scope: (scope === "single" ? "whole_series" : scope) as "whole_series", ...(occurrenceDate ? { occurrenceDate } : {}), ...times }, shown: { before: { endsAt: typeof view.fields.endsAt === "string" ? view.fields.endsAt : null, startsAt: String(view.fields.startsAt) }, repeats, timeZone: zone, title }, targetId: view.id } as CardOperationIntent, `change schedule item "${title}"`, op);
+    } else throw new ToolArgumentError(`action is create, update or delete. Anything else: ${NOT_SUPPORTED}`);
   }
   return done(turn, ops.length);
 }
@@ -460,10 +534,11 @@ export async function proposeContact(turn: ToolTurn, args: Args): Promise<Record
     const name = String(view.fields.displayName ?? "");
     if (action === "update") {
       if (!Object.keys(values).length) throw new ToolArgumentError("update needs name, company, title, email or phone");
+      changedOnly(values, { displayName: view.fields.displayName, organization: view.fields.company, role: view.fields.headline }, `the contact "${name}"`);
       push(turn, { capability: "contact.update", set: values, targetId: view.id } as CardOperationIntent, `change contact "${name}"`, op);
     } else if (action === "delete") {
       push(turn, { capability: "contact.delete", effects: [], targetId: view.id } as CardOperationIntent, `delete contact "${name}" (their notes and to-dos are kept)`, op);
-    } else throw new ToolArgumentError("action is create, update or delete");
+    } else throw new ToolArgumentError(`action is create, update or delete. Anything else: ${NOT_SUPPORTED}`);
   }
   return done(turn, ops.length, held);
 }
@@ -501,7 +576,7 @@ export async function proposeMemoryOrRule(turn: ToolTurn, args: Args): Promise<R
       continue;
     }
     const capability = { cancel_rule: "rule.cancel", pause_rule: "rule.pause", resume_rule: "rule.resume" }[action];
-    if (!capability) throw new ToolArgumentError("action is remember, change_memory, forget, pause_rule, resume_rule or cancel_rule (new scheduled tasks are not made here in this version)");
+    if (!capability) throw new ToolArgumentError(`action is remember, change_memory, forget, pause_rule, resume_rule or cancel_rule. A new or changed scheduled task (what it checks or when) is not made here. ${NOT_SUPPORTED}`);
     const id = ref.replace(/^rule:/u, "");
     const rule = (await turn.deps.rules?.list(turn.input.actorId))?.find((item) => item.automationId === id);
     if (!rule) throw new ToolArgumentError(`${ref} is not one of the user's scheduled tasks`);
