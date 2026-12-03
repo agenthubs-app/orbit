@@ -116,6 +116,22 @@ export interface AgentSessionState {
   conversation?: import("../conversation/bridge").ConversationLog;
   /** ORBIT_AGENT_ENGINE=tools: the requests of this session that froze a card, newest last (at most 10); their state is read from the ledger. */
   toolCards?: { requestId: string; at: string }[];
+  /**
+   * ORBIT_AGENT_ENGINE=tools (v2 core): per earlier turn what it read (one code-made line per read: function, key
+   * arguments, count), the refs its functions returned (citable later after the ownership check) and whether it ended
+   * in a question; newest last, at most 10.
+   */
+  toolTurns?: ToolTurnMemo[];
+  /** tools (v2 core): the question the last turn asked and its options (a typed answer that matches one is a click). */
+  pendingQuestion?: { requestId: string; at: string; options: { label: string; ref?: string; id?: string }[] } | null;
+}
+
+export interface ToolTurnMemo {
+  requestId: string;
+  at: string;
+  reads: string[];
+  refs: string[];
+  asked: boolean;
 }
 
 /**
@@ -184,6 +200,8 @@ function normalizeState(sessionId: string, value: unknown): AgentSessionState | 
     ...(raw.lastRanking && typeof raw.lastRanking.requestId === "string" && Array.isArray(raw.lastRanking.listed) && Array.isArray(raw.lastRanking.memories) ? { lastRanking: { ...raw.lastRanking, listed: raw.lastRanking.listed.filter((ref) => typeof ref === "string"), memories: raw.lastRanking.memories.filter((item) => item && typeof item.memoryId === "string" && typeof item.revision === "number") } } : {}),
     ...(lastListOf(raw.lastList) ? { lastList: lastListOf(raw.lastList)! } : {}),
     ...(normalizeLog(raw.conversation) ? { conversation: normalizeLog(raw.conversation)! } : {}),
+    ...(Array.isArray(raw.toolTurns) ? { toolTurns: raw.toolTurns.filter((item) => item && typeof item.requestId === "string").map((item) => ({ asked: item.asked === true, at: String(item.at ?? ""), reads: (Array.isArray(item.reads) ? item.reads : []).filter((line): line is string => typeof line === "string").slice(0, 12), refs: (Array.isArray(item.refs) ? item.refs : []).filter((ref): ref is string => typeof ref === "string").slice(0, 60), requestId: item.requestId })).slice(-10) } : {}),
+    ...(raw.pendingQuestion && typeof raw.pendingQuestion.requestId === "string" && Array.isArray(raw.pendingQuestion.options) ? { pendingQuestion: { at: String(raw.pendingQuestion.at ?? ""), options: raw.pendingQuestion.options.filter((option) => option && typeof option.label === "string").map((option) => ({ label: option.label, ...(typeof option.ref === "string" ? { ref: option.ref } : {}), ...(typeof option.id === "string" ? { id: option.id } : {}) })).slice(0, 5), requestId: raw.pendingQuestion.requestId } } : {}),
     ...(Array.isArray(raw.toolCards) ? { toolCards: raw.toolCards.filter((item) => item && typeof item.requestId === "string").map((item) => ({ at: String(item.at ?? ""), requestId: item.requestId })).slice(-10) } : {}),
     ...(raw.noteGoal && typeof raw.noteGoal === "object" ? { noteGoal: { followUps: raw.noteGoal.followUps === true, interactions: raw.noteGoal.interactions === true, setAt: String(raw.noteGoal.setAt ?? "") } } : {}),
   };

@@ -15,15 +15,16 @@
 import type { AgentActionPreviewContract, AgentAnswerBasisContract, AgentAnswerBlockContract, AgentAnswerPointContract, AgentClarificationContract, AgentPartResult, AgentWebResultContract } from "../../../shared/contract/agent-v1";
 import { basisOf, readSourceOf, type ReadSource } from "../answer/basis";
 import { recordOfView, recordsBlock, stripMarkdown } from "../answer/blocks";
-import { emptySessionState, type AgentSessionState, type NamedRecordRef } from "../context/session-state";
+import { emptySessionState, type AgentSessionState, type NamedRecordRef, type ToolTurnMemo } from "../context/session-state";
+import type { ContextMessage } from "../context/build";
 import type { AgentGraphDependencies, AgentGraphInput } from "../graph/deps";
 import { emitTrace, evalSetting } from "../observability/trace";
 import { cardLineOf } from "../propose/copy";
 import { callToolModel, type ChatMessage, type ToolCall } from "./model";
 import { systemPrompt, TOOLS_PROMPT_VERSION } from "./prompt";
 import { ALL_TOOLS, ASK_USER, HANDLERS, REPLY, TURN_TOOLS } from "./registry";
-import { CURSOR_AFTER } from "./records";
-import { decodeCursor, encodeCursor, memoryInEffect, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
+import { CURSOR_AFTER, idOf, readOne } from "./records";
+import { decodeCursor, encodeCursor, keepViews, localDay, memoryInEffect, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import type { ToolCardRecord } from "./writes";
 import type { CardOperationIntent } from "../../agent/runtime/card-operations";
 
@@ -89,8 +90,37 @@ const KIND_CAPABILITY: Record<string, string> = { contact: "contact.read", event
 
 /* ── conversation state ─────────────────────────────────────────────── */
 
-function stateText(turn: ToolTurn, references: readonly { id: string; type: string; name: string; accessible?: boolean }[], cards: readonly ToolCardRecord[]): string {
+const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+/** v2 core: facts about time code knows — minutes since the previous message, whether the last turn asked, this and next week. */
+function timeLines(turn: ToolTurn, history: readonly ContextMessage[]): string[] {
   const lines: string[] = [];
+  const previous = [...history].reverse().find((message) => typeof message.createdAt === "string" && Number.isFinite(Date.parse(message.createdAt)));
+  if (previous?.createdAt) lines.push(`Minutes since the previous message of this conversation: ${Math.max(0, Math.round((Date.parse(turn.now) - Date.parse(previous.createdAt)) / 60_000))}`);
+  const last = turn.sessionState?.toolTurns?.at(-1);
+  if (last) lines.push(last.asked ? "The previous turn ended with a question to the user (already asked once)." : "The previous turn did not ask the user a question.");
+  const today = localDay(turn.now, turn.timeZone);
+  const day = (offset: number) => {
+    const date = new Date(Date.parse(`${today}T00:00:00Z`) + offset * 86_400_000);
+    return `${date.toISOString().slice(0, 10)} (${WEEKDAY_SHORT[date.getUTCDay()]})`;
+  };
+  const back = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7;
+  lines.push(`This week (Mon–Sun): ${day(-back)} – ${day(6 - back)}; next week: ${day(7 - back)} – ${day(13 - back)}.`);
+  return lines;
+}
+
+/** v2 core: one code-made line per read of a turn — the function, its key arguments and what it counted. */
+function readLine(read: TurnLog["reads"][number]): string {
+  const args = Object.entries(read.args)
+    .filter(([key, value]) => !["cursor", "limit"].includes(key) && value !== null && value !== undefined && value !== "" && !(Array.isArray(value) && value.length === 0))
+    .map(([key, value]) => `${key}=${typeof value === "string" ? value.slice(0, 40) : JSON.stringify(value).slice(0, 60)}`)
+    .join(", ");
+  const count = read.failed ? "could not be read" : read.total !== undefined ? (read.returned !== undefined && read.returned < read.total && !read.args.count_only ? `${read.returned} of ${read.total} shown` : `${read.total}`) : "done";
+  return `${read.name}(${args}) → ${count}`;
+}
+
+function stateText(turn: ToolTurn, references: readonly { id: string; type: string; name: string; accessible?: boolean }[], cards: readonly ToolCardRecord[], history: readonly ContextMessage[] = []): string {
+  const lines: string[] = [...timeLines(turn, history)];
   const state = turn.sessionState;
   if (references.length) lines.push(`@ references in this message: ${references.map((item) => (item.accessible === false ? `a ${kindOfReference(item.type)} that is NOT available (another account's, deleted or no longer readable)` : `${item.name} (${kindOfReference(item.type)}:${item.id})`)).join("; ")}`);
   if (references.some((item) => item.accessible === false)) lines.push("An @ reference that is not available: tell the user it cannot be opened now and they may pick it again; answer the rest from what is available. Do not list or search other records to find it or guess its content.");
@@ -486,12 +516,21 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   const references = input.references.length ? await deps.authorizeReferences(input.actorId, input.references).catch(() => []) : [];
   for (const item of references) if (item.accessible === false) turn.unavailableKinds.add(kindOfReference(item.type));
   const cards = deps.cardHistory && turn.sessionState?.toolCards?.length ? await deps.cardHistory(turn.sessionState.toolCards.map((item) => item.requestId)).catch(() => []) : [];
-  const history = (await deps.loadMessages(input.sessionId).catch(() => [])).filter((message) => message.text.trim()).slice(-HISTORY_MESSAGES);
+  const loaded = (await deps.loadMessages(input.sessionId).catch(() => [])).filter((message) => message.text.trim());
+  // v2 core: the current message is sent once (the session already holds it as its last user message)
+  const latest = loaded.at(-1);
+  const history = (latest && latest.role === "user" && latest.text.trim() === input.message.trim() ? loaded.slice(0, -1) : loaded).slice(-HISTORY_MESSAGES);
+  turn.earlierRefs = earlierRefsOf(turn, history);
   const oneStep = limits.modelCalls === 1 ? "\n\nThis turn has a single step: answer now with reply, without reading records or the web. Do what can be done from the message and the conversation, and say plainly which part was not done this time and that the user can ask for it again (never mention steps, budgets, limits or functions)." : "";
-  const messages: ChatMessage[] = [{ content: `${systemPrompt({ locale: input.locale, now: turn.now, state: stateText(turn, references, cards), timeZone })}${oneStep}`, role: "system" }];
+  const messages: ChatMessage[] = [{ content: `${systemPrompt({ locale: input.locale, now: turn.now, state: stateText(turn, references, cards, history), timeZone })}${oneStep}`, role: "system" }];
+  const memos = turn.sessionState?.toolTurns ?? [];
+  const answers = history.filter((message) => message.role === "assistant");
   for (const message of history) {
     const refs = message.recordRefs?.length ? `\n[records in this message: ${message.recordRefs.slice(0, 12).join(", ")}]` : "";
-    messages.push({ content: `${message.role === "assistant" ? message.text.slice(0, 1200) : message.text}${refs}`, role: message.role });
+    // v2 core: what that turn read, written by code (so the model does not deny reads it cannot see)
+    const memo = message.role === "assistant" ? memoOf(message, answers, memos) : null;
+    const read = memo ? `\n[what this turn read (from code): ${memo.reads.length ? memo.reads.join("; ") : "no records"}]` : "";
+    messages.push({ content: `${message.role === "assistant" ? message.text.slice(0, 1200) : message.text}${refs}${read}`, role: message.role });
   }
   messages.push({ content: extras.picked ? `(The user clicked an option you offered: "${extras.picked.label}"${extras.picked.ref ? ` = ${extras.picked.ref}` : ""}. Original message: ${input.message})` : input.message, role: "user" });
   emitTrace({ engine: "tools", prompt: TOOLS_PROMPT_VERSION, type: "tools.turn_started" });
@@ -556,6 +595,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
           messages.push({ content: JSON.stringify({ error: "reply arguments are not valid JSON" }), role: "tool", tool_call_id: call.id });
           continue;
         }
+        await admitEarlierRefs(turn, citedRefsOf(args));
         const candidate = buildReply(turn, args, fallbackLanguage, result.content);
         if (candidate.dropped.length) emitTrace({ dropped: candidate.dropped, type: "tools.citation_dropped" });
         // A stated total that contradicts the kind's total read this turn is sent back once — never on the last call.
@@ -596,6 +636,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
           return typeof option?.label === "string" && option.label.trim() ? [{ label: option.label.trim(), ...(ref ? { ref } : {}), ...(!ref && id ? { id } : {}) } as { label: string; ref?: string; id?: string }] : [];
         });
         // The same record on several options is not a choice between records (e.g. which date of one to-do to move): those options are plain choices.
+        await admitEarlierRefs(turn, options.flatMap((option) => (option.ref ? [option.ref] : [])));
         const repeated = new Set(options.flatMap((option, index) => (option.ref && options.findIndex((other) => other.ref === option.ref) !== index ? [option.ref] : [])));
         for (const option of options) if (option.ref && repeated.has(option.ref)) delete option.ref;
         const unknown = options.filter((option) => option.ref && !turn.views.has(option.ref));
@@ -627,7 +668,54 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     emitTrace({ type: "tools.previous_draft_delivered" });
     built = draft;
   }
-  return deliver(turn, input, { asked, built, earlierCards: cards, failure, fallbackLanguage, modelCalls, toolCalls });
+  return deliver(turn, input, { asked, built, earlierCards: cards, failure, fallbackLanguage, log, modelCalls, toolCalls });
+}
+
+/* ── earlier turns (v2 core) ───────────────────────────────────────── */
+
+/** The memo of the turn that wrote an answer: by the message's id (assistant:<requestId>…), else by order from the end. */
+function memoOf(message: ContextMessage, answers: readonly ContextMessage[], memos: readonly ToolTurnMemo[]): ToolTurnMemo | null {
+  if (message.id) return memos.find((memo) => message.id === `assistant:${memo.requestId}` || message.id!.startsWith(`assistant:${memo.requestId}:`)) ?? null;
+  if (answers.some((answer) => answer.id)) return null;
+  const fromEnd = answers.length - 1 - answers.indexOf(message);
+  return memos[memos.length - 1 - fromEnd] ?? null;
+}
+
+/** Refs that appeared earlier in this conversation (returned by its functions, in its answers, shown or mentioned). */
+function earlierRefsOf(turn: ToolTurn, history: readonly ContextMessage[]): Set<string> {
+  const state = turn.sessionState;
+  return new Set([
+    ...(state?.toolTurns ?? []).flatMap((memo) => memo.refs),
+    ...history.flatMap((message) => message.recordRefs ?? []),
+    ...(state?.shownList?.items ?? []).map((item) => `${item.type}:${item.id}`),
+    ...(state?.lastMentioned ?? []).map((item) => `${item.type}:${item.id}`),
+  ]);
+}
+
+const READABLE_KINDS = new Set(["contact", "memo", "todo", "schedule"]);
+
+/**
+ * Refs the answer cites that no function returned this turn but that appeared earlier in the conversation: read again
+ * by id through the account's scope (the same ownership check), then citable like this turn's. Others stay uncitable.
+ */
+async function admitEarlierRefs(turn: ToolTurn, refs: readonly string[]): Promise<void> {
+  for (const ref of new Set(refs)) {
+    if (turn.views.has(ref) || !turn.earlierRefs.has(ref)) continue;
+    const at = ref.indexOf(":");
+    const kind = ref.slice(0, at);
+    if (at <= 0 || !READABLE_KINDS.has(kind)) continue;
+    try {
+      const view = await readOne(turn, kind as "contact" | "memo" | "todo" | "schedule", idOf(ref, kind));
+      if (view && view.ref === ref) keepViews(turn, [view], { list: false });
+    } catch {
+      // not readable now: stays uncitable
+    }
+  }
+}
+
+function citedRefsOf(args: ReplyArgs | null): string[] {
+  const blocks = Array.isArray(args?.blocks) ? (args!.blocks as Record<string, unknown>[]) : [];
+  return blocks.flatMap((block) => (block?.type === "records" && Array.isArray(block.refs) ? (block.refs as unknown[]).filter((ref): ref is string => typeof ref === "string") : []));
 }
 
 /* ── flows ─────────────────────────────────────────────────────────── */
@@ -695,7 +783,7 @@ async function supersedeEarlier(turn: ToolTurn, input: AgentGraphInput, earlier:
   return `之前那张同一项的确认卡已作废，以这张为准。${left.length ? `旧卡上的${quote(left)}不在新卡上，还需要的话请再说一次。` : ""}`;
 }
 
-async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: { question: string; options: { label: string; ref?: string; id?: string }[] } | null; built: Built | null; earlierCards: readonly ToolCardRecord[]; failure: string | null; fallbackLanguage: Language; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
+async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: { question: string; options: { label: string; ref?: string; id?: string }[] } | null; built: Built | null; earlierCards: readonly ToolCardRecord[]; failure: string | null; fallbackLanguage: Language; log: TurnLog; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
   const deps = turn.deps;
   let built = outcome.built;
   const asked = outcome.asked;
@@ -764,13 +852,13 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
     status: actionPreview ? "awaiting_confirmation" : asked ? "awaiting_clarification" : outcome.built ? "answered" : "failed",
     ...(outcome.failure && !outcome.built && !asked ? { reason: outcome.failure === "timeout" ? "budget" : "model_error" } : {}),
   }];
-  await rememberTurn(turn, input, sourceRefs, actionPreview).catch((error: unknown) => emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.session_state" }));
+  await rememberTurn(turn, input, sourceRefs, actionPreview, { asked: Boolean(asked), reads: outcome.log.reads }).catch((error: unknown) => emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.session_state" }));
   emitTrace({ asked: Boolean(asked), card: Boolean(actionPreview), cited: sourceRefs.length, modelCalls: outcome.modelCalls, toolCalls: outcome.toolCalls, type: "tools.turn_finished" });
   return { actionPreview, basis, blocks, cardLine, clarifications, language, modelCalls: outcome.modelCalls, partResults, sourceRefs, status: waiting ? "waiting_user" : "completed", text, toolCalls: outcome.toolCalls, web: { pages: turn.web.pages, queries: turn.web.queries } };
 }
 
 /** The session state the next turn's conversation state is built from (lists shown, people mentioned, cards). */
-async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: readonly string[], card: AgentActionPreviewContract | null): Promise<void> {
+async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: readonly string[], card: AgentActionPreviewContract | null, done: { asked: boolean; reads: TurnLog["reads"] }): Promise<void> {
   const now = turn.now;
   const state: AgentSessionState = turn.sessionState ?? emptySessionState(input.sessionId, now);
   const named = (ref: string): NamedRecordRef | null => {
@@ -782,6 +870,9 @@ async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: reado
   if (shown.length) state.shownList = { items: shown.map(({ at: _at, ...item }) => item), shownAt: now };
   const people = [...cited, ...turn.lastListed.slice(0, 3)].filter((ref) => ref.startsWith("contact:")).map(named).filter((item): item is NamedRecordRef => item !== null);
   if (people.length) state.lastMentioned = [...people, ...state.lastMentioned.filter((old) => !people.some((item) => item.id === old.id))].slice(0, 10);
+  // v2 core: what this turn read and returned, for the next turns' history lines and citations
+  const memo: ToolTurnMemo = { asked: done.asked, at: now, reads: done.reads.filter((read) => !read.name.startsWith("propose_")).slice(0, 12).map(readLine), refs: [...turn.views.keys()].slice(0, 60), requestId: input.requestId };
+  state.toolTurns = [...(state.toolTurns ?? []).filter((item) => item.requestId !== input.requestId), memo].slice(-10);
   if (card) state.toolCards = [...(state.toolCards ?? []).filter((item) => item.requestId !== input.requestId), { at: now, requestId: input.requestId }].slice(-10);
   state.updatedAt = now;
   await turn.deps.sessionState.put(input.actorId, state);

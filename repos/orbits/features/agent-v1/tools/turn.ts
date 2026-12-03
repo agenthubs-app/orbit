@@ -63,6 +63,8 @@ export interface ToolTurn {
   unavailableKinds: Set<string>;
   /** Items the write stage held back this turn (not on the card), with the keys of the plain options their question offers. */
   held: { item: string; optionIds: string[] }[];
+  /** v2 core: refs that appeared in earlier turns of this conversation (citable after the same ownership check). */
+  earlierRefs: Set<string>;
 }
 
 export function newToolTurn(deps: AgentGraphDependencies, input: ToolTurnInput, timeZone: string): ToolTurn {
@@ -70,6 +72,7 @@ export function newToolTurn(deps: AgentGraphDependencies, input: ToolTurnInput, 
   return {
     asked: null,
     deps,
+    earlierRefs: new Set(),
     fetchImplementation: deps.fetchImplementation,
     helperCalls: { limit: 2, used: 0 },
     input,
