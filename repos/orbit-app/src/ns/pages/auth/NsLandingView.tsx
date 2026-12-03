@@ -1,10 +1,9 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { AuthBrand, AuthButton, AuthText } from "../../auth-components";
 import { NsCard, NsIll, NsTag } from "../../components";
-import { NsButtonRow } from "../../controls";
 import { useNsFontsReady } from "../../NsText";
 import { createNsStyles } from "../../theme";
 import { nsAuthCopy, type NsAuthCopyKey, type NsAuthLanguage } from "./ns-auth-model";
@@ -40,12 +39,10 @@ export function NsLandingView({
   const scroll = useRef<ScrollView>(null);
   const howY = useRef(0);
   const copy = (key: NsAuthCopyKey) => nsAuthCopy(language, key);
-  const cta = () => <View style={s.buttonRow}>
-    <NsButtonRow>
-      {googleEnabled ? <AuthButton google label={copy("google")} disabled={pending} onPress={onGoogle} /> : null}
-      <AuthButton primary label={copy("startFree")} onPress={onSignup} />
-    </NsButtonRow>
-  </View>;
+  const cta = () => googleEnabled
+    ? <LandingActions key={language} googleLabel={copy("google")} signupLabel={copy("startFree")}
+        pending={pending} onGoogle={onGoogle} onSignup={onSignup} />
+    : <AuthButton primary label={copy("startFree")} onPress={onSignup} />;
   if (!ready) return <View style={s.screen} />;
   return <SafeAreaView edges={["top"]} style={s.screen}>
     <ScrollView ref={scroll} contentContainerStyle={s.content} contentOffset={{ x: 0, y: initialOffset }}
@@ -156,6 +153,34 @@ export function NsLandingView({
   </SafeAreaView>;
 }
 
+function LandingActions({ googleLabel, signupLabel, pending, onGoogle, onSignup }: {
+  googleLabel: string; signupLabel: string; pending?: boolean | undefined;
+  onGoogle: () => void; onSignup: () => void;
+}) {
+  const { s } = useStyles();
+  const [widths, setWidths] = useState({ row: 0, google: 0, signup: 0 });
+  const measure = (key: keyof typeof widths, w: number) =>
+    setWidths(current => current[key] === w ? current : { ...current, [key]: w });
+
+  // CSS distributes the free space after padding, with an intrinsic minimum
+  // for each button. The Google minimum also includes its 16 px mark and 6 px gap.
+  const available = widths.row - 8;
+  const googleMinimum = widths.google + 24 + 16 + 6;
+  const signupMinimum = widths.signup + 28;
+  const stacked = widths.row > 0 && googleMinimum + signupMinimum > available;
+  const sized = widths.row > 0 && !stacked;
+  const googleWidth = Math.min(Math.max((available - 4) / 2, googleMinimum), available - signupMinimum);
+
+  return <View style={[s.buttonRow, stacked && s.buttonColumn]} onLayout={event => measure("row", event.nativeEvent.layout.width)}>
+    <AuthButton google label={googleLabel} disabled={pending} onPress={onGoogle} {...(sized ? { width: googleWidth } : {})} />
+    <AuthButton primary label={signupLabel} onPress={onSignup} {...(sized ? { width: available - googleWidth } : {})} />
+    <View aria-hidden pointerEvents="none" style={s.buttonMeasure}>
+      <AuthText style={s.strong} onLayout={event => measure("google", event.nativeEvent.layout.width)}>{googleLabel}</AuthText>
+      <AuthText style={s.strong} onLayout={event => measure("signup", event.nativeEvent.layout.width)}>{signupLabel}</AuthText>
+    </View>
+  </View>;
+}
+
 const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: c.pg },
   content: { paddingTop: 8, paddingHorizontal: 14, paddingBottom: 112, gap: 10 },
@@ -168,7 +193,9 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   small: { color: c.ink2, fontSize: 12, lineHeight: 20 },
   note: { paddingHorizontal: 14 },
   card: { paddingHorizontal: 14, paddingVertical: 12 },
-  buttonRow: { marginTop: -16 },
+  buttonRow: { flexDirection: "row", gap: 8 },
+  buttonColumn: { flexDirection: "column" },
+  buttonMeasure: { position: "absolute", top: 0, left: 0, alignItems: "flex-start", opacity: 0 },
   strong: { fontWeight: "600" },
   spacer: { flex: 1 },
   shotHeader: { flexDirection: "row", gap: 8, alignItems: "center", height: 31, marginBottom: 2 },
