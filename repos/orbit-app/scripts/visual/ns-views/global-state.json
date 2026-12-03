@@ -1,0 +1,79 @@
+{
+  "views": [
+    {
+      "id": "signed-in",
+      "design": "auth-host-mobile.html",
+      "board": "b36",
+      "path": "/showcase/ns/global-state?board=36",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            655
+          ],
+          "app": [
+            47,
+            655
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            737,
+            100
+          ],
+          "app": [
+            709,
+            100
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "visitor",
+      "design": "auth-host-mobile.html",
+      "board": "b37",
+      "path": "/showcase/ns/global-state?board=37",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "maintenance",
+      "design": "auth-host-mobile.html",
+      "board": "b38",
+      "path": "/showcase/ns/global-state?board=38",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    }
+  ],
+  "attribution": "global-state-attribution.json"
+}

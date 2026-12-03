@@ -1,0 +1,195 @@
+{
+  "views": [
+    {
+      "id": "many",
+      "design": "auth-host-mobile.html",
+      "board": "b28",
+      "path": "/showcase/ns/public?board=28",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 4500
+    },
+    {
+      "id": "many-end",
+      "design": "auth-host-mobile.html",
+      "board": "b28",
+      "path": "/showcase/ns/public?board=28&y=562",
+      "regions": [
+        {
+          "name": "scroll",
+          "design": [
+            841,
+            562
+          ],
+          "app": [
+            282,
+            562
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 4500
+    },
+    {
+      "id": "few",
+      "design": "auth-host-mobile.html",
+      "board": "b29",
+      "path": "/showcase/ns/public?board=29",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 4500
+    },
+    {
+      "id": "few-end",
+      "design": "auth-host-mobile.html",
+      "board": "b29",
+      "path": "/showcase/ns/public?board=29&y=175",
+      "regions": [
+        {
+          "name": "scroll",
+          "design": [
+            841,
+            175
+          ],
+          "app": [
+            669,
+            175
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 4500
+    },
+    {
+      "id": "empty",
+      "design": "auth-host-mobile.html",
+      "board": "b30",
+      "path": "/showcase/ns/public?board=30",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 4500
+    },
+    {
+      "id": "follow",
+      "design": "auth-host-mobile.html",
+      "board": "b31",
+      "path": "/showcase/ns/public?board=31",
+      "regions": [
+        {
+          "name": "behind",
+          "design": [
+            44,
+            375
+          ],
+          "app": [
+            47,
+            375
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            422,
+            422
+          ],
+          "app": [
+            422,
+            422
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 4500
+    },
+    {
+      "id": "report",
+      "design": "auth-host-mobile.html",
+      "board": "b32",
+      "path": "/showcase/ns/public?board=32",
+      "regions": [
+        {
+          "name": "behind",
+          "design": [
+            44,
+            509
+          ],
+          "app": [
+            47,
+            509
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            556,
+            288
+          ],
+          "app": [
+            556,
+            288
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 4500
+    },
+    {
+      "id": "missing",
+      "design": "auth-host-mobile.html",
+      "board": "b33",
+      "path": "/showcase/ns/public?board=33",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 4500
+    }
+  ],
+  "attribution": "public-attribution.json"
+}

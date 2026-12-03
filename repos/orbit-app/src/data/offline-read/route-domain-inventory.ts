@@ -1104,6 +1104,11 @@ export const surfaces: readonly ReadSurface[] = [
   surfaceFrom(['src/api/endpoints.ts', 'GET', '/api/relationship-signals/email-calendar']),
   deviceDraftRead,
   deviceDraftWrite,
+  // NS colleague start
+  // The start cutover consumes the same plan client and keeps its online-only policy.
+  ...surfaceKeys.filter(([file]) => file === "src/screens/guide/StartGuideScreen.tsx")
+    .map((entry) => ({ ...surfaceFrom(entry), consumerFile: "src/ns/pages/start/NsStartScreen.tsx" })),
+  // NS colleague end
 ];
 
 export function matchTemplate(template: string, path: string): boolean {

@@ -1,0 +1,93 @@
+{
+  "method": "在 1170px 宽的 3× 原图中以门禁裁区对位。逐带搜索 ±6 设备像素内每轴 RGB 绝对差最小的位移，复核 triptych 上差异所在的字形或图形边缘。",
+  "bands": [
+    {
+      "key": "faq-light-page",
+      "band": 11,
+      "bandY": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0662,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/help",
+      "cause": "FAQ 第 2 行字形的栅格化"
+    },
+    {
+      "key": "faq-dark-page",
+      "band": 11,
+      "bandY": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.064,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/help",
+      "cause": "FAQ 第 2 行字形的栅格化"
+    },
+    {
+      "key": "empty-light-page",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0573,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/help",
+      "cause": "无结果标题、说明字形的栅格化"
+    },
+    {
+      "key": "empty-dark-page",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.055,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/help",
+      "cause": "无结果标题、说明字形的栅格化"
+    }
+  ]
+}

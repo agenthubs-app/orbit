@@ -154,6 +154,10 @@ export const APP_ROUTES = [
   "/today",
   // NS colleague start
   "/showcase/ns/auth",
+  "/showcase/ns/global-state",
+  "/showcase/ns/help",
+  "/showcase/ns/public",
+  "/showcase/ns/start",
   // NS colleague end
 ] as const;
 

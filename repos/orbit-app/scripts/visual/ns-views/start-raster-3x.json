@@ -1,0 +1,577 @@
+{
+  "method": "在 1170px 宽的 3× 原图中以门禁裁区对位。逐带搜索 ±6 设备像素内每轴 RGB 绝对差最小的位移，复核 triptych 上差异所在的字形或图形边缘。",
+  "bands": [
+    {
+      "key": "contacts-light-page",
+      "band": 12,
+      "bandY": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1212,
+        1302
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0298,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "联系人行的头像轮廓、姓名、职称及标签字形"
+    },
+    {
+      "key": "contacts-light-page",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.0254,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "联系人行的头像轮廓、姓名、职称及标签字形"
+    },
+    {
+      "key": "contacts-dark-page",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": -1,
+      "maxAxisOffset": 1,
+      "raw": 0.0292,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "联系人行的头像轮廓、姓名、职称及标签字形"
+    },
+    {
+      "key": "contacts-dark-page",
+      "band": 12,
+      "bandY": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1212,
+        1302
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0283,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "联系人行的头像轮廓、姓名、职称及标签字形"
+    },
+    {
+      "key": "contacts-dark-page",
+      "band": 15,
+      "bandY": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        1482,
+        1572
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0224,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "联系人行的头像轮廓、姓名、职称及标签字形"
+    },
+    {
+      "key": "contacts-dark-page",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0209,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "起步页顶部进度与标题字形的栅格化"
+    },
+    {
+      "key": "plan-light-top",
+      "band": 18,
+      "bandY": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        1752,
+        1842
+      ],
+      "appDeviceY": [
+        1761,
+        1851
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0571,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "已保存目标的字形边缘"
+    },
+    {
+      "key": "plan-light-top",
+      "band": 15,
+      "bandY": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        1482,
+        1572
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.04,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "计划相关人像轮廓及姓名的栅格化"
+    },
+    {
+      "key": "plan-light-top",
+      "band": 17,
+      "bandY": [
+        510,
+        540
+      ],
+      "designDeviceY": [
+        1662,
+        1752
+      ],
+      "appDeviceY": [
+        1671,
+        1761
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0336,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "已保存目标的字形边缘"
+    },
+    {
+      "key": "plan-light-top",
+      "band": 0,
+      "bandY": [
+        0,
+        30
+      ],
+      "designDeviceY": [
+        132,
+        222
+      ],
+      "appDeviceY": [
+        141,
+        231
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0226,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "邮箱提醒条文字、图标边缘"
+    },
+    {
+      "key": "plan-dark-top",
+      "band": 18,
+      "bandY": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        1752,
+        1842
+      ],
+      "appDeviceY": [
+        1761,
+        1851
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0563,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "已保存目标的字形边缘"
+    },
+    {
+      "key": "plan-dark-top",
+      "band": 15,
+      "bandY": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        1482,
+        1572
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0421,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "计划相关人像轮廓及姓名的栅格化"
+    },
+    {
+      "key": "plan-dark-top",
+      "band": 17,
+      "bandY": [
+        510,
+        540
+      ],
+      "designDeviceY": [
+        1662,
+        1752
+      ],
+      "appDeviceY": [
+        1671,
+        1761
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0332,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "已保存目标的字形边缘"
+    },
+    {
+      "key": "plan-dark-top",
+      "band": 0,
+      "bandY": [
+        0,
+        30
+      ],
+      "designDeviceY": [
+        132,
+        222
+      ],
+      "appDeviceY": [
+        141,
+        231
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0223,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "邮箱提醒条文字、图标边缘"
+    },
+    {
+      "key": "plan-dark-top",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0209,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "起步页顶部进度与标题字形的栅格化"
+    },
+    {
+      "key": "plan-end-light-scroll",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        2382,
+        2472
+      ],
+      "appDeviceY": [
+        1896,
+        1986
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0413,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "计划选项末行和提问的文字、图标边缘"
+    },
+    {
+      "key": "plan-end-dark-scroll",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        2382,
+        2472
+      ],
+      "appDeviceY": [
+        1896,
+        1986
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0403,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-3/start",
+      "cause": "计划选项末行和提问的文字、图标边缘"
+    },
+    {
+      "key": "done-light-page",
+      "band": 15,
+      "bandY": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        1482,
+        1572
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0588,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/start",
+      "cause": "完成或失败状态卡字形、图标的栅格化"
+    },
+    {
+      "key": "done-light-page",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.021,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/start",
+      "cause": "完成或失败状态卡字形、图标的栅格化"
+    },
+    {
+      "key": "done-dark-page",
+      "band": 15,
+      "bandY": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        1482,
+        1572
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0597,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/start",
+      "cause": "完成或失败状态卡字形、图标的栅格化"
+    },
+    {
+      "key": "done-dark-page",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0209,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/start",
+      "cause": "起步页顶部进度与标题字形的栅格化"
+    },
+    {
+      "key": "error-light-page",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.056,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/start",
+      "cause": "完成或失败状态卡字形、图标的栅格化"
+    },
+    {
+      "key": "error-light-page",
+      "band": 11,
+      "bandY": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0351,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/start",
+      "cause": "完成或失败状态卡字形、图标的栅格化"
+    },
+    {
+      "key": "error-dark-page",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0539,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/start",
+      "cause": "完成或失败状态卡字形、图标的栅格化"
+    },
+    {
+      "key": "error-dark-page",
+      "band": 11,
+      "bandY": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0374,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/start",
+      "cause": "完成或失败状态卡字形、图标的栅格化"
+    },
+    {
+      "key": "error-dark-page",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0209,
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E2-2/start",
+      "cause": "起步页顶部进度与标题字形的栅格化"
+    }
+  ]
+}

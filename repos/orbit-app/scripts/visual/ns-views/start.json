@@ -1,0 +1,132 @@
+{
+  "views": [
+    {
+      "id": "contacts",
+      "design": "auth-host-mobile.html",
+      "board": "b24",
+      "path": "/showcase/ns/start?board=24",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            720
+          ],
+          "app": [
+            47,
+            720
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768,
+            76
+          ],
+          "app": [
+            768,
+            76
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 3000
+    },
+    {
+      "id": "plan",
+      "design": "auth-host-mobile.html",
+      "board": "b25",
+      "path": "/showcase/ns/start?board=25",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            720
+          ],
+          "app": [
+            47,
+            720
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 3000
+    },
+    {
+      "id": "plan-end",
+      "design": "auth-host-mobile.html",
+      "board": "b25",
+      "path": "/showcase/ns/start?board=25&y=165",
+      "regions": [
+        {
+          "name": "scroll",
+          "design": [
+            764,
+            165
+          ],
+          "app": [
+            602,
+            165
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            933,
+            76
+          ],
+          "app": [
+            768,
+            76
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 3000
+    },
+    {
+      "id": "done",
+      "design": "auth-host-mobile.html",
+      "board": "b26",
+      "path": "/showcase/ns/start?board=26",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 3000
+    },
+    {
+      "id": "error",
+      "design": "auth-host-mobile.html",
+      "board": "b27",
+      "path": "/showcase/ns/start?board=27",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 3000
+    }
+  ],
+  "attribution": "start-attribution.json"
+}
