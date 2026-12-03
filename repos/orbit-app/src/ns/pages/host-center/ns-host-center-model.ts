@@ -68,11 +68,7 @@ export const centerPending: CenterData = {
 };
 
 const C = centerCopy;
-const weekdays = {
-  ja: ["日", "月", "火", "水", "木", "金", "土"],
-  zh: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
-  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-} as const;
+const weekdays = [C.wd0, C.wd1, C.wd2, C.wd3, C.wd4, C.wd5, C.wd6] as const;
 
 const nowDay = (ms: number) => Math.floor((ms + 9 * 3600000) / 86400000);
 const daysUntil = (date: string, now: number) => nowDay(Date.parse(date)) - nowDay(now);
@@ -89,7 +85,7 @@ const publishAt = (date: string | null) => {
 const withLanguages = (fn: (language: HostLanguage) => string) => ({ ja: fn("ja"), zh: fn("zh"), en: fn("en") });
 const day = (parts: NonNullable<ReturnType<typeof tokyoParts>>, language: HostLanguage) => {
   const value = `${parts.month}/${parts.day}`;
-  const weekday = weekdays[language][parts.wd];
+  const weekday = weekdays[parts.wd]![language];
   return language === "en" ? `${value} (${weekday})` : `${value}（${weekday}）`;
 };
 

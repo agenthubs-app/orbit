@@ -88,9 +88,9 @@ function NewEvent({ data, t, actions }: { data: CenterData; t: Translate; action
 }
 
 const sampleRows = [
-  { title: "CFO Night Tokyo vol.18", when: { ja: "10月7日（水）19:00 · 渋谷ストリーム", zh: "10/7（周三）19:00 · 涩谷 Stream", en: "10/7 (Wed) 19:00 · Shibuya Stream" }, tag: { k: "goal", l: C.sPublished }, applied: "42 / 60", appliedSub: { t: C.seatsLeft, p: { n: 18 } }, next: C.nMatchingPlain },
-  { title: C.sampleManufacturing, when: { ja: "10月21日（水）8:00 · 品川", zh: "10/21（周三）8:00 · 品川", en: "10/21 (Wed) 8:00 · Shinagawa" }, tag: { k: "plain", l: C.sDraft }, applied: "—", appliedSub: { t: C.cap, p: { n: 30 } }, next: C.nPublishForm },
-  { title: "CFO Night Tokyo vol.17", when: { ja: "9月9日（水）19:00 · 渋谷ストリーム", zh: "9/9（周三）19:00 · 涩谷 Stream", en: "9/9 (Wed) 19:00 · Shibuya Stream" }, tag: { k: "plain", l: C.sEnded }, applied: "58 / 60", appliedSub: { t: C.checkedIn, p: { n: 51 } }, next: { t: C.nFollowup, p: { r: "48%" } } },
+  { title: "CFO Night Tokyo vol.18", when: C.sampleWhen1, tag: { k: "goal", l: C.sPublished }, applied: "42 / 60", appliedSub: { t: C.seatsLeft, p: { n: 18 } }, next: C.nMatchingPlain },
+  { title: C.sampleManufacturing, when: C.sampleWhen2, tag: { k: "plain", l: C.sDraft }, applied: "—", appliedSub: { t: C.cap, p: { n: 30 } }, next: C.nPublishForm },
+  { title: "CFO Night Tokyo vol.17", when: C.sampleWhen3, tag: { k: "plain", l: C.sEnded }, applied: "58 / 60", appliedSub: { t: C.checkedIn, p: { n: 51 } }, next: { t: C.nFollowup, p: { r: "48%" } } },
 ] as const;
 
 function EmptyCenter({ data, t, actions }: { data: CenterData; t: Translate; actions: HostCenterActions }) {

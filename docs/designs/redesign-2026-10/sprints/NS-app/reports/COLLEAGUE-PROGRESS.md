@@ -11,12 +11,14 @@
 | E2 起步・公开页・帮助・全局 | auth-host 24–30 | 46/46，108 条 ≤1px | `/start`、`/o/[slug]`、`/help`、`[...legacy]` 404、`/maintenance` 已切 | 49e62dc2e · b33db0a5a · 0288337a5 |
 | E3 主催列表・作成画面 | auth-host 41–46 | 52/52，119 条 ≤1px | `/events/center` 已切；`/events/center/new` 待 E3b | e2cb4d525 · 13d80c1a2 · 8851e907b · 5a0197230 |
 | 换新 logo（用户要求） | 共用层 + kit + 桌面图标 | 12 套复跑；34 个未过区域在旧 logo 下逐条相同 → 与 logo 无关 | — | f25eeadf7（`reports/LOGO-REPORT.md`） |
+| Task 按语言改名（用户要求） | kit + 日文稿 + 三语稿 + 共用 `nav.task` | 17 套复跑；只多出 Task 页浅色标签栏 2 区，3x 全 ≤1px 已归因；其余与 logo 基线相同 | — | fedc42697 |
+| E3b 建活动写路径 | auth-host 44–46 | 52/52，117 条 ≤1px | `/events/center/new` 已切为原生表单；主催列表「イベントを作成」直进 | 0fb045327 · a6ef10a22 · a07090830 · 复核提交 |
 
 各批复核细节见 `reports/E1-REPORT.md`、`E2-REPORT.md`、`E3-REPORT.md` 末尾「协调者复核」。
 
-## 进行中（未提交）
+## 进行中
 
-- **Task 按语言改名**（用户 12-03 定：日 タスク / 中 任务 / 英 Task）。设计稿（kit + 日文稿 33 个文件 + 三语稿 38 个文件）、App ja/zh 文案、共用文案 `nav.task`（用户破例批准 App + Web 一起改）、相关测试已改。App 156 项、Web 45 项相关测试过（Web 唯一失败为原有）。**17 套门禁待重跑**，过了再提交。详见 `COLLEAGUE-ISSUES.md` 第 5 条。
+- **E4 運営 47–77**：待派。
 
 ## 已定的产品决定
 

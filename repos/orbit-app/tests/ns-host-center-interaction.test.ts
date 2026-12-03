@@ -105,7 +105,7 @@ test("filter deep link, retry, search, and check-in go through the new screen", 
   assert.deepEqual(state.params, { filter: "upcoming", source: "profile" });
 });
 
-test("creation sends an inbox link and the cohost code uses the existing invite endpoint", async (t) => {
+test("creation opens the native form and the cohost code uses the existing invite endpoint", async (t) => {
   const page = await openScenario(browser, script, { data: empty, params: {} });
   t.after(() => page.close());
   await page.getByRole("button", { name: "イベントを作成" }).click();
@@ -118,8 +118,7 @@ test("creation sends an inbox link and the cohost code uses the existing invite 
   });
   assert.deepEqual(state.calls, [
     ["GET", "/api/host/center?filter=all"],
-    ["POST", "/api/host/desktop-link", "/app/events/center/new"],
     ["POST", "/api/host/cohost-invites/ABCD-2345/accept"],
   ]);
-  assert.deepEqual(state.navigation, ["/events/invited/operations"]);
+  assert.deepEqual(state.navigation, ["/events/center/new", "/events/invited/operations"]);
 });

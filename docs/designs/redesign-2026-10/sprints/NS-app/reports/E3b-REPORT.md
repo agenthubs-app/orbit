@@ -54,3 +54,15 @@ App 基线为 `9eb29212a`，沿用 E3 的画板 39–46、签入边界和 Web �
 冲突回归先复现继续输入会隐藏重新加载入口，修复后该入口保持可用。三语 QA 232 条，15 条均为已有画板的日文语气提示。指定的同事机偏好记忆目录在本机缺失，按 E3b brief、E3 报告和现有画板复核。
 
 本地代码提交为 `0fb045327`（写流程）与 `a6ef10a22`（路由与登记）。
+
+## 协调者复核（2026-12-04）
+
+- 门禁重跑（改完下面几处之后）：host-center 28/28、host-create 24/24；117 条超阈带 3x 重测，最大轴向偏移 0 px 85 条、1 px 32 条，没有 >1 px。
+- 路由：`app/events/center/new.tsx` 已换成 `NsHostCreateScreen`；主催列表「イベントを作成」直接 `router.push("/events/center/new")`。
+- 范围：共用登记（离线清单、读面清单、copy-kinds）只在 NS 段内追加；无原生、package.json、src/api 改动（下面的题库镜像除外）。
+- 复核时补改：
+  1. **模板题库不再抄一份**：`host-create-templates.ts` 原先手抄 Web `shared/domain/host-question-library.ts` 的 150 条三语文字，违反「零硬编码文字」。改为把该文件逐字同步进 `src/api/domain/`（`sync-contract.mjs` 白名单 + `domain-sync` / `compute-sync` 测试同步更新），模板直接调 `templateLibraryQuestions`。App 的 `roundtable` 对应 Web 的 `round`。题目、顺序和原来一致。这回应了报告里的 needs_from_shared。
+  2. **E3 遗留硬编码**：`NsHostCenterView.tsx` 示例行的 3 条日期场地、`ns-host-center-model.ts` 的星期名移到 `hostNs.center.wd0–6` / `sampleWhen1–3`（三语 + copy-kinds）。
+  3. **旧测试**：`ns-host-center-interaction` 里「作成按钮发电脑链接」改为断言直进 `/events/center/new`（用户已批准开放建活动）。
+- 测试：host 相关 + 同步 + 文案 + 离线清单共 50 项中 48 过；剩下 2 条是别的线的原有失败（`agent-ledger.ts` 硬编码 46 > 42；D2a 的 `back` 键放在 `inboxNotificationsNs.ts`），另有 contract/compute 副本落后 Web（原有）。tsc 只剩原有 `ios-scene-lifecycle-config.test.ts:47`。
+- 偏离（待补）：封面焦点固定居中（focusY 0.5）。Web NS 表单（`form-live.ts` 的 `cropCover`）支持在封面上拖动调焦点，画板上没有可见入口，所以不影响像素门禁，但功能比 Web 少一项。不阻塞本批，记入 `COLLEAGUE-ISSUES.md`，排在 E4 之后补。

@@ -70,6 +70,7 @@ test("the sync script copies shared/compute (and still only the two domain dicti
   writeFileSync(join(shared, "contract", "index.ts"), "export type Identifier = string;\n");
   writeFileSync(join(shared, "api-schema", "sample.ts"), "export const version = 1;\n");
   writeFileSync(join(shared, "domain", "industries.ts"), "export const INDUSTRY_IDS = ['other'] as const;\n");
+  writeFileSync(join(shared, "domain", "host-question-library.ts"), "export const HOST_QUESTION_MAX = 5;\n");
   writeFileSync(join(shared, "domain", "language.ts"), "export const ORBIT_LANGUAGES = ['zh'] as const;\n");
   writeFileSync(join(shared, "domain", "server-only.ts"), "export const privateRuntime = true;\n");
   writeFileSync(join(shared, "compute", "compute-text.ts"), "export const compareText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);\n");
@@ -89,7 +90,7 @@ test("the sync script copies shared/compute (and still only the two domain dicti
     execFileSync(process.execPath, [join(app, "scripts", "sync-contract.mjs")], { cwd: app });
     assert.deepEqual(readdirSync(target).sort(), ["compute-text.ts", "dashboard-sample.ts"], "every compute .ts file, no stale copy, no non-code file");
     assert.equal(readFileSync(join(target, "dashboard-sample.ts"), "utf8"), readFileSync(join(shared, "compute", "dashboard-sample.ts"), "utf8"));
-    assert.deepEqual(readdirSync(join(app, "src", "api", "domain")).sort(), ["industries.ts", "language.ts"], "the domain rule is unchanged");
+    assert.deepEqual(readdirSync(join(app, "src", "api", "domain")).sort(), ["host-question-library.ts", "industries.ts", "language.ts"], "the domain rule is unchanged");
     assert.deepEqual(readdirSync(join(app, "src", "api")).sort(), ["compute", "contract", "copy", "design", "domain", "schema"], "no other shared directory reaches the App");
   }
 });
