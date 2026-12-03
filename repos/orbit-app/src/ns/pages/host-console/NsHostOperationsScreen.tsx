@@ -18,6 +18,7 @@ import { useHostT } from "../../../screens/host/useHostT";
 import { useNsFontsReady } from "../../NsText";
 import { NsStackScreen } from "../../NsStackScreen";
 import { NsHostMatchingScreen } from "../host-matching/NsHostMatchingScreen";
+import { NsHostPeopleScreen } from "../host-people/NsHostPeopleScreen";
 import { NsHostOverviewView, overviewWhen } from "./NsHostOverviewView";
 import { OpsButton, OpsCard, OpsLoading, OpsText } from "./OperationsParts";
 import { OperationsSheet } from "./OperationsSheet";
@@ -30,13 +31,12 @@ type OverviewResult = HostApiResult<HostOverviewResponse>;
 
 export function NsHostOperationsScreen() {
   const { id, seg } = useLocalSearchParams<{ id?: string; seg?: string }>();
-  const presentation = operationsPresentation(seg);
-  // Other segments retain their complete legacy screens until their own batches.
+  const presentation = seg === "people" ? "people" : operationsPresentation(seg);
   if (presentation === "legacy") return <HostConsoleScreen />;
   return <OperationsContent key={id} id={String(id ?? "")} segment={presentation} />;
 }
 
-function OperationsContent({ id, segment }: { id: string; segment: "overview" | "matching" }) {
+function OperationsContent({ id, segment }: { id: string; segment: "overview" | "matching" | "people" }) {
   const api = useHostApi();
   const router = useRouter();
   const toast = useToast();
@@ -133,9 +133,9 @@ function OperationsContent({ id, segment }: { id: string; segment: "overview" | 
   };
   const frame = (body: ReactNode, footer?: ReactNode) => <View style={{ flex: 1 }}>
     <NsStackScreen key={segment} testID={`host-console-${segment}`} nav={{
-      backLabel: segment === "matching" && event ? event.title : copy("hostNs.console.host"),
+      backLabel: segment !== "overview" && event ? event.title : copy("hostNs.console.host"),
       onBack: () => {
-        if (segment === "matching") go("overview");
+        if (segment !== "overview") go("overview");
         else if (router.canGoBack()) router.back();
         else router.replace("/events/center");
       },
@@ -147,7 +147,9 @@ function OperationsContent({ id, segment }: { id: string; segment: "overview" | 
     {fontsReady ? footer : null}
   </View>;
   return <View style={{ flex: 1 }}>
-    {segment === "matching" ? <NsHostMatchingScreen key={id} id={id} api={api} when={when} copy={copy} t={t}
+    {segment === "people" ? <NsHostPeopleScreen id={id} api={api} when={when} title={event?.title} t={t}
+      language={language} frame={frame} changed={() => void load()} />
+      : segment === "matching" ? <NsHostMatchingScreen key={id} id={id} api={api} when={when} copy={copy} t={t}
       frame={frame} changed={() => void load()} remind={remind} /> : frame(data ? <NsHostOverviewView
       data={data} copy={copy} now={Date.now()} language={language} t={t} busy={busy} link={link} onSegment={go}
       onAction={(kind) => {
