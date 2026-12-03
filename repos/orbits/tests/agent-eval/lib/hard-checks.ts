@@ -870,7 +870,9 @@ export const CHECKS: Record<string, CheckFn> = {
     const problems: string[] = [];
     for (const type of (args?.has ?? []) as string[]) if (!types.includes(type as never)) problems.push(`no ${type} block`);
     for (const type of (args?.lacks ?? []) as string[]) if (types.includes(type as never)) problems.push(`a ${type} block is there`);
-    if (args?.first && types[0] !== args.first) problems.push(`the first block is ${types[0] ?? "none"}, expected ${args.first}`);
+    // `first` may name one type or a list of types the first block may be (round 2: [paragraph, conclusion])
+    const firsts = args?.first ? ((Array.isArray(args.first) ? args.first : [args.first]) as string[]) : null;
+    if (firsts && !firsts.includes(types[0] as string)) problems.push(`the first block is ${types[0] ?? "none"}, expected ${firsts.join(" or ")}`);
     // round 2 eval hygiene (ANS-001/005/009): a list answer is one lead sentence first, then the cards. The lead may be a
     // paragraph or a conclusion block (the engine's prompt asks for the conclusion first); nothing else comes before.
     if (args?.lead_then_cards && !((types[0] === "paragraph" || types[0] === "conclusion") && types[1] === "records")) problems.push(`not one lead block followed by the cards (expected paragraph or conclusion, then records)`);

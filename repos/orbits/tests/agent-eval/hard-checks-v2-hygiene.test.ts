@@ -81,6 +81,9 @@ test("answer_blocks lead_then_cards: one lead (paragraph or conclusion) and then
   assert.equal(run("answer_blocks", { lead_then_cards: true }, doc([{ text: "结论", type: "conclusion" }, { items: [{ text: "a" }], type: "points" }, card])).status, "fail", "points between the lead and the cards");
   assert.equal(run("answer_blocks", { lead_then_cards: true }, doc([{ text: "结论", type: "conclusion" }, { text: "再一段", type: "paragraph" }, card])).status, "fail", "two text blocks above the cards");
   assert.equal(run("answer_blocks", { has: ["records"], lead_then_cards: true, lacks: ["note"] }, doc([{ text: "共 3 场", type: "paragraph" }, card, { items: [], title: "x", type: "note" }])).status, "fail", "the other arguments still apply");
+  assert.equal(run("answer_blocks", { first: ["paragraph", "conclusion"] }, doc([{ text: "今天没有到期的", type: "conclusion" }, { text: "另外", type: "paragraph" }, card])).status, "pass", "first may be a list");
+  assert.equal(run("answer_blocks", { first: ["paragraph", "conclusion"] }, doc([card])).status, "fail");
+  assert.equal(run("answer_blocks", { first: "paragraph" }, doc([{ text: "x", type: "conclusion" }, card])).status, "fail", "a single type as before");
 });
 
 test("a search replay answers a query by its normalised subject words", () => {
