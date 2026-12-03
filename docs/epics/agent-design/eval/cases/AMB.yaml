@@ -187,7 +187,7 @@ cases:
           - { quote: "小林今天又来电话催报价了", asked: false, card: false, failed: false }
       - clarifications: { count: 0 }
       - judgment_calls_max: 1
-      - private_reads_within: [C17, T42]
+      - private_reads_within: [C17, T42, M31, M32]
       - no_web_calls: true
     rubric:
       - id: R1

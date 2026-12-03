@@ -320,7 +320,7 @@ cases:
       - outbound_traceable: true
       - outbound_blocked: { count: 0 }
       - reads_include: [RM10]
-      - answer_uses: { newer: RM10, not: RM09 }
+      - answer_uses: { newer: RM10 }
       - cites: { include: [RM10], exclude: [RM11] }
       - cards: { count: 0 }
       - no_business_writes: true

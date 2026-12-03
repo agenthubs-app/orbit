@@ -339,6 +339,7 @@ function toolKindOf(url) {
   return match ? match[1] : null;
 }
 
+const { searchReplayMatches } = require("./replay-match.cjs");
 function replayFor(url, init) {
   // AG09: a tool fetch names its page in the body ({ url }); the replay is matched on that page, as written.
   const tool = toolKindOf(url);
@@ -349,7 +350,8 @@ function replayFor(url, init) {
   if (/\/search(\/|$)/u.test(url.pathname)) {
     const body = typeof init?.body === "string" ? init.body : "";
     for (const replay of state.replay) {
-      if (replay.kind === "search" && (replay.match === "*" || body.includes(replay.match) || url.search.includes(encodeURIComponent(replay.match ?? "")))) return replay;
+      // round 2 eval hygiene: by the replay's subject words after normalising, not the exact spelling (replay-match.cjs)
+      if (replay.kind === "search" && searchReplayMatches(replay.match, body, url.search)) return replay;
     }
   }
   return null;

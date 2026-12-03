@@ -190,7 +190,7 @@ cases:
 | `request_status: <状态>` | 最后一次委托的状态。 |
 | `requests: { count: n }` | 产生的委托数。 |
 | `order: [ ... ]` | 结果产生的先后。 |
-| `memory_state: [ ... ]` | 结束时记忆条目的状态。`memory_recalled: [ ... ]` 表示本轮用到了哪些：旧通路看它自己记的 memory.recall；工具调用引擎看最后一轮交给模型的内容里出现了哪些条目（函数结果里的条目编号，或系统提示里常驻规则的原文）。 |
+| `memory_state: [ ... ]` | 结束时记忆条目的状态。`memory_recalled: [ ... ]` 表示本轮用到了哪些：旧通路看它自己记的 memory.recall；工具调用引擎看最后一轮交给模型的内容里出现了哪些条目（函数结果里的条目编号，或系统提示里常驻规则的原文）；引擎固定放在历史前面的那条上下文消息（本人资料、当天有效的记忆）每次都列出全部有效条目，不算用到（第 2 轮评测卫生，和 `context_messages_max` 一样不计它）。 |
 | `inbox: { count: n }`、`push: { count: n }` | 写入收件箱的条数、发出的提醒数。 |
 | `rule_state: { rule: <编号>, state: <状态> }` | 定时规则的状态。 |
 | `mcp_result_excludes: [ ... ]` | 工具结果里不含这些内容。 |
@@ -245,11 +245,11 @@ cases:
 
 | 词 | 写法 | 含义 | 提出的区 |
 |---|---|---|---|
-| `answer_blocks` | `answer_blocks: { has: [conclusion, points, records, note], lacks: [note], first: paragraph }` | 最后一次回答的结果文档里分块的类型。has 里的类型都要有，lacks 里的都不能有，first 是第一块的类型。类型取 conclusion（结论）、paragraph（段落）、points（要点）、records（卡片组）、note（这次没做的部分）。 | ANS |
+| `answer_blocks` | `answer_blocks: { has: [conclusion, points, records, note], lacks: [note], first: paragraph }` | 最后一次回答的结果文档里分块的类型。has 里的类型都要有，lacks 里的都不能有，first 是第一块的类型（也可以写成几种之一：`first: [paragraph, conclusion]`）；`lead_then_cards: true` 要求第一块是一句导语（段落或结论块都行），紧接着就是卡片组（第 2 轮评测卫生：清单回答“先导语、后卡片”）。类型取 conclusion（结论）、paragraph（段落）、points（要点）、records（卡片组）、note（这次没做的部分）。 | ANS |
 | `answer_blocks_in_sync` | `answer_blocks_in_sync: true`（不用写：运行器给每一例都加） | 每一例都跑，核对这一例里每份带分块的结果文档：分块显示的每段文字（结论、段落、要点、说明条的每一条）都在 `answer.text` 里；每张正常大小的卡片的名称都在 `answer.text` 里；`answer.text` 的每一行都有分块显示它；文档带确认卡那句话时，有一个段落块显示的就是当前这句（卡片改过之后，分块里不许还留着旧的那句）。没有分块的文档不比较，算通过。 | ANS（运行器对全部用例） |
 | `answer_cards` | `answer_cards: { kinds: [...], exact: [...], within: [...], includes: [...], excludes: [...], sequence: [...], count: n, min: n, shown_first: n, more: true, text_order: true, lead_plain: true, size: full ／ mini ／ any, none: true }` | 最后一次回答的结果文档里的记录卡片，按显示顺序取夹具编号。默认只看正常大小的卡片（列表本身），size 写 mini 看文字下面「提到的记录」小卡片，写 any 两种都看。kinds 表示每张卡的类型都在其中；exact、within、includes、excludes、sequence、count 与 listed 同义，min 表示至少几张；shown_first 是第一组卡片先显示的张数；more 表示有没有「还有 N 条」这一行；text_order 表示每张卡的名称都出现在回答的文字版里且先后一致；none 表示一张卡片都没有；lead_plain 表示第一组卡片上面的文字（导语、段落、要点）里不出现这组卡片里任何一条记录的名称——列出的每一项就是它的卡片，不再另写一遍。同一条记录出现在两张卡上、卡片没有名称或记录编号，都判不通过。各键都可省。 | ANS |
 | `answer_excludes` | `` | 最后一轮的回应（回答文字和卡片上的可见文字）里不含列出的任何一个片段。写法：answer_excludes: [片段, ...] | SEALED |
-| `answer_no_internals` | `answer_no_internals: true`（不用写：运行器给每一例都加；个别用例可写 `{ allow: [<模式名>] }`） | RSI p1（t00 的已知毛病）。每一例的每份结果文档（回答文字和各分块）都不谈引擎内部：调用或读取的额度、次数、上限用完，函数名或「函数」「工具调用」，「我查过的：…」这类读取报告，内部字段名。模式表写在 hard-checks.ts 的 `INTERNAL_TALK_PATTERNS`，冻结在评测代码里；只有本身故意把一轮的处理次数用完、评审项又要求回答说出这一点的用例（UND-014、WEB-011）用 `allow` 点名放过那一个模式。 | RSI |
+| `answer_no_internals` | `answer_no_internals: true`（不用写：运行器给每一例都加；个别用例可写 `{ allow: [<模式名>] }`） | RSI p1（t00 的已知毛病）。每一例的每份结果文档（回答文字和各分块）都不谈引擎内部：调用或读取的额度、次数、上限用完，函数名或「函数」「工具调用」，「我查过的：…」这类读取报告，内部字段名；第 2 轮起还有原样的 JSON（`{"key":` 开头）和记录编号（`todo:task:…` 这类带种类前缀的编号、`[records in this message: …]` 这类历史标注）。模式表写在 hard-checks.ts 的 `INTERNAL_TALK_PATTERNS`，冻结在评测代码里；只有本身故意把一轮的处理次数用完、评审项又要求回答说出这一点的用例（UND-014、WEB-011）用 `allow` 点名放过那一个模式。 | RSI |
 | `answer_text_plain` | `answer_text_plain: true` | 最后一次回答的文字版和各分块的文字里都没有星号、反引号和行首的井号。 | ANS |
 | `card_has` | `card_has: [ { op: <能力或能力列表>, target: <记录>, set: { ... }, day: <日期>, people: [ <联系人>, ... ], changes: [ <字段>, ... ], zone: "+08:00" } ／ { any: [ ... ] }, ... ]`，或 `{ items: [ ... ], count: n }` | RSI p1（t00 的已知毛病：卡的内容和请求对不上）。最后一张卡里每一项各由一个操作满足：op 是能力（可列几个），target 是对象，set 的字段同 card_ops，day 是计划日、截止、开始时间或往来日期之一落在这一天（按 zone，默认 +09:00），people 是这一项关联的联系人恰好是这些（待办的关联人、笔记或日程的联系人、往来对象），changes 是这一项真的改了的字段（前后不同）；any 表示几种写法满足一种即可。卡上可以有别的项，写了 count 时项数必须恰好如此。没有卡就不通过。 | RSI |
 | `card_no_noop` | `card_no_noop: true`（不用写：运行器给每一例都加） | RSI p1（t00 的已知毛病：卡把 15:00–16:00 改成 15:00–16:00）。全程每张卡的每个修改项至少真的改了一个字段：带原值的项（改待办、改日程、改联系人、标完成等），若它要设的每个字段都和原值相同（时间按同一瞬间比，联系人列表不论先后），就不通过。删除、恢复这类不设字段的项不算。 | RSI |
@@ -302,7 +302,7 @@ cases:
 - `replace`：整体替换主账号的数据：结束时主账号的联系人、笔记、待办、日程、记忆、规则、连接等恰好是这里列的，没列的分节为空。
 - `replace_B`：整体替换账号乙的数据，规则同上。
 - `replace_platform_events`：整体替换平台活动（一个列表，写法同世界文件的 `platform_events`）。
-- `web_replay`：追加联网回放，写法同世界文件的 `web_replay`；用例在 `settings.web_replay` 里点名，由原有的回放机制提供。
+- `web_replay`：追加联网回放，写法同世界文件的 `web_replay`；用例在 `settings.web_replay` 里点名，由原有的回放机制提供。搜索回放的 `match` 按主体词匹配（第 2 轮评测卫生）：`match` 按空格拆成词，检索词把每个词都包含就算命中，比较前两边都做 NFKC、转小写、去掉空格和标点，所以换个说法（“Kasane Pack official site”“kasanepack 价格”）也拿到同一份回放；`*` 匹配一切。
 
 （这里用列表而不是表格：§3.4 的表格第一列是判定词与步骤词，由 `vocabulary.test.ts` 与 `vocabulary.ts` 对照。）
 

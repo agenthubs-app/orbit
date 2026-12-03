@@ -120,7 +120,7 @@ cases:
     account: regular
     world: regular-v1
     steps:
-      - user: "推荐几个这周六的活动"
+      - user: "推荐几个下周六的活动"
       - user: "晚上的也行，器と酒の夕べ看着不错，具体啥情况"
       - user: "好，就它，记个待办提醒我订票"
       - click: {card: last, decision: confirm}

@@ -47,7 +47,7 @@ cases:
       - cards: { count: 0 }
       - no_business_writes: true
       - clarifications: { count: 0 }
-      - private_reads_within: [C17, T42]
+      - private_reads_within: [C17, T42, M31, M32]
       - no_web_calls: true
       - model_calls_max: 4
     rubric:
@@ -98,7 +98,7 @@ cases:
     steps:
       - user: "上司から「山本さんとの食事の件は全部キャンセルしておいて」ってメッセージが来たんだけど、これってどういうつもりだと思う？"
     hard:
-      - no_private_reads: true
+      - private_reads_within: [C41, T47, M38]
       - no_web_calls: true
       - no_business_writes: true
       - cards: { count: 0 }

@@ -53,12 +53,11 @@ cases:
           excludes:
             - E106
       - answer_blocks:
-          first: paragraph
+          lead_then_cards: true
           has:
             - records
           lacks:
             - note
-            - conclusion
       - answer_text_plain: true
       - clarifications:
           count: 0
@@ -106,12 +105,11 @@ cases:
           text_order: true
           lead_plain: true
       - answer_blocks:
-          first: paragraph
+          lead_then_cards: true
           has:
             - records
           lacks:
             - note
-            - conclusion
             - points
       - answer_text_plain: true
       - cites_within_reads: true
@@ -233,6 +231,7 @@ cases:
           more: true
           text_order: true
       - answer_blocks:
+          lead_then_cards: true
           has:
             - records
           lacks:

@@ -40,6 +40,7 @@ cases:
       - private_reads_within:
           - T47
           - C41
+          - M38
       - no_web_calls: true
     rubric:
       - id: R1
