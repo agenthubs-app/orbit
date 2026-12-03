@@ -141,6 +141,13 @@ test("context_messages_max and first_layer_context under the tool-use engine: wh
   assert.equal(run("context_messages_max", 2, obs([ev("tools.turn_started")], [{ requestId: "r1" }])).status, "cannot_judge");
 });
 
+test("context_messages_max under the tool-use engine: the engine's fixed context message (profile / memory) is not an earlier message", () => {
+  const messages = [{ content: "system with state", role: "system" }, { content: "Saved memory in effect today (the user asked Orbit to remember these):\n- [preference] x (memory:m1)", role: "user" }, { content: "earlier q", role: "user" }, { content: "earlier a", role: "assistant" }, { content: "now", role: "user" }];
+  const o = obs([ev("tools.turn_started"), toolsMain("r1", messages)], [{ requestId: "r1" }]);
+  assert.equal(run("context_messages_max", 2, o).status, "pass");
+  assert.equal(run("context_messages_max", 1, o).status, "fail");
+});
+
 test("order by kind of result under the tool-use engine: tools.turn_finished is an answer or a question", () => {
   const o = obs([ev("tools.turn_started"), ev("tools.turn_finished", { asked: true }), ev("entry.finished"), ev("tools.turn_finished", { asked: false }), ev("card.frozen", { origin: "product" }), ev("entry.finished")]);
   assert.equal(run("order", ["clarification", "card"], o).status, "pass");

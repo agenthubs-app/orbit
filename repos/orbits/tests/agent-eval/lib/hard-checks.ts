@@ -407,7 +407,10 @@ function toolsContextOf(obs: Observation, requestId: string): { messages: number
   if (!first || !messages.length) return null;
   const lastUser = messages.map((message) => message.role).lastIndexOf("user");
   const given = messages.slice(0, lastUser + 1);
-  const earlier = given.slice(0, -1).filter((message) => message.role === "user" || message.role === "assistant").length;
+  // v2: the engine's fixed context message (the user's own profile / saved memory in effect, made by code) is not an
+  // earlier message of the conversation
+  const fixedContext = (message: { content?: unknown }) => typeof message.content === "string" && /^(About the user \(their own profile, from code\):|Saved memory in effect today )/u.test(message.content);
+  const earlier = given.slice(0, -1).filter((message) => (message.role === "user" || message.role === "assistant") && !fixedContext(message)).length;
   return { messages: earlier, seq: Number(first.seq), text: JSON.stringify(given) };
 }
 
