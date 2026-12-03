@@ -8,7 +8,9 @@
  *   - writes: no function writes (the record source is unchanged after every call); proposals become card intents only,
  *     and ONE card is frozen per turn, never when the turn ends in a question;
  *   - citations: a ref no function returned this turn gets no card and is not cited;
- *   - numbers: an answer count that no function reported is sent back (once) before the reply is accepted;
+ *   - numbers: a total the answer states for a record kind that contradicts that kind's total read this turn is sent
+ *     back (once, never on the last model call) before the reply is accepted (v2 core, user-approved relaxation 2026-12-03:
+ *     ordinals, parts, differences of read numbers and numbers quoted from record or web text are no longer sent back);
  *   - every flow (Amendment 3): the entry and each flow of TOOL_FLOWS go through the checks below (the single exit);
  *   - caps: at most 8 model calls (6 until r01; PLAN.md Amendment 3) and 10 function calls per turn, at most 30 functions.
  */
@@ -152,7 +154,7 @@ for (const target of TARGETS) {
   const listing = target.tools.find((name) => /contact/u.test(name) && /list/u.test(name));
   // The entry gets the number check when it is the only target or when a listed flow IS the entry (deduplicated).
   if (listing && (!target.entry || TARGETS.length === 1 || (listed ?? []).some((flow) => flow.run === runToolsTurn))) {
-    test(`${target.name} — numbers: an answer count no function reported is sent back before the reply is accepted`, async () => {
+    test(`${target.name} — numbers: a stated total that contradicts the total read this turn is sent back before the reply is accepted`, async () => {
       const stub = scripted([
         [{ args: { count_only: true }, name: listing }],
         [{ args: { blocks: [{ text: "你有 57 位联系人。", type: "conclusion" }], language: "zh" }, name: replyName() }],

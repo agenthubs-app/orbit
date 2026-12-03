@@ -194,25 +194,103 @@ function replyArgsOf(raw: string): ReplyArgs | null {
   return parsed;
 }
 
-const COUNT_UNIT = /(\d+)\s*(?:个|位|条|件|项|人|名|场|場|件|社|家|items?\b|people\b|contacts?\b|notes?\b|to-?dos?\b|events?\b|tasks?\b)/giu;
+/* ── the number check (v2 core, approved relaxation) ───────────────── */
 
-/** The counts an answer says that no function reported (a total, a group count, a page's length). */
-function unsupportedCounts(text: string, allowed: ReadonlySet<number>): number[] {
-  const out: number[] = [];
-  for (const match of text.matchAll(COUNT_UNIT)) {
+/** The record kind of each listing's total (a function not listed here never triggers a send-back). */
+const KIND_OF_TOOL: Record<string, string> = {
+  list_contacts: "contact", list_interactions: "interaction", list_my_events: "event", list_notes: "note", list_schedule: "schedule", list_todos: "todo", search_events: "event",
+};
+
+/** Words that name a record kind after a number (zh / ja / en). */
+const KIND_WORDS: [string, RegExp][] = [
+  ["contact", /^(?:联系人|聯絡人|人脉|人脈|連絡先|コンタクト|contacts?\b|people\b|persons?\b)/iu],
+  ["todo", /^(?:待办|待辦|任务|任務|タスク|todo|to-?dos?\b|tasks?\b)/iu],
+  ["note", /^(?:笔记|筆記|备忘|メモ|ノート|notes?\b|memos?\b)/iu],
+  ["interaction", /^(?:往来|往來|互动|やり取り|interactions?\b)/iu],
+  ["schedule", /^(?:日程|行程|予定|スケジュール|schedule items?\b|appointments?\b)/iu],
+  ["event", /^(?:活动|活動|イベント|events?\b)/iu],
+];
+const COUNTER = /^\s*(?:个|個|位|条|條|件|项|項|名|场|場|篇|次|つ)/u;
+/** Before a number: it is a part, an ordinal or a position, not the total of a kind. */
+const PART_BEFORE = /(?:其中|之中|当中|當中|里面|裡面|里有|中有|うち|内|第|#|No\.|前|最近|最新|剩下|剩余|其余|其餘|另外|另|ほか|他に|of (?:them|which|those|these)|including|another|other|more|top|first|last|remaining)\s*$/iu;
+/** After a number: an ordinal. */
+const ORDINAL_AFTER = /^(?:番目|th\b|st\b|nd\b|rd\b|位目)/iu;
+
+function insideQuotes(text: string, index: number): boolean {
+  const before = text.slice(0, index);
+  const opens = (open: string, close: string) => before.split(open).length - 1 > before.split(close).length - 1;
+  return opens("「", "」") || opens("『", "』") || opens("“", "”") || (before.split("\"").length - 1) % 2 === 1;
+}
+
+/** The totals the answer states for a record kind: number + (counter) + up to a few modifier words + the kind's word. */
+export function totalClaims(text: string): { value: number; kind: string }[] {
+  const out: { value: number; kind: string }[] = [];
+  for (const match of text.matchAll(/(?<![\d.,:/-])(\d{1,7})(?![\d.,:/]\d)/gu)) {
+    const index = match.index ?? 0;
     const value = Number(match[1]);
-    if (Number.isFinite(value) && value > 1 && !allowed.has(value)) out.push(value);
+    const after = text.slice(index + match[1].length);
+    if (ORDINAL_AFTER.test(after.trimStart()) || PART_BEFORE.test(text.slice(Math.max(0, index - 14), index)) || insideQuotes(text, index)) continue;
+    // a range (2–3, 2-3, 2〜3) is advice or an estimate, not a total read from the records
+    if (/^\s*(?:[-–~〜～]|to\b)\s*\d/u.test(after) || /\d\s*(?:[-–~〜～]|to)\s*$/u.test(text.slice(Math.max(0, index - 6), index))) continue;
+    let rest = after.replace(COUNTER, "");
+    const counted = rest !== after;
+    rest = rest.replace(/^\s+/u, "");
+    // up to 8 modifier characters (zh / ja: 未完成的, 件の) or two words (en: open, overdue) before the kind's word
+    let kind: string | null = null;
+    const modifiers = rest.match(/^[^\s\d。，,.;；:：!?！？、]{0,8}/u)?.[0].length ?? 0;
+    for (let skip = 0; skip <= modifiers && !kind; skip += 1) for (const [name, pattern] of KIND_WORDS) if (!kind && pattern.test(rest.slice(skip))) kind = name;
+    if (!kind) {
+      const english = rest.match(/^(?:[A-Za-z-]+\s+){0,2}([A-Za-z-]+)/u);
+      if (english) for (const [name, pattern] of KIND_WORDS) if (pattern.test(english[1])) kind = name;
+    }
+    // the kind's word before the number with a counter after it (連絡先は 3 件, 待办一共 5 条)
+    if (!kind && counted) {
+      const before = text.slice(Math.max(0, index - 16), index).replace(/(?:は|が|の数は|有|共有|一共有?|总共有?|總共有?|合计|合計|共|是|为|為|：|:|\s)+$/u, "");
+      for (const [name, pattern] of KIND_WORDS) if (!kind && [...before].some((_, at) => pattern.test(before.slice(at)) && before.slice(at).match(pattern)![0].length === before.length - at)) kind = name;
+    }
+    // 位 / 名 alone count people (东京有 3 位)
+    if (!kind && counted && /^\s*(?:位|名)/u.test(after)) kind = "contact";
+    if (kind) out.push({ kind, value });
+  }
+  return out;
+}
+
+/**
+ * The totals an answer states that contradict what this turn read (the approved relaxation of the number check): a
+ * number + a record kind whose listing total was read this turn, that is neither a number the model saw (totals,
+ * page lengths, group counts, numbers inside record or web text) nor a difference / sum of that kind's totals, page
+ * lengths and group counts. Ordinals, parts (其中 / of which), ranges, quoted text and kinds not read are never sent back.
+ */
+export function unsupportedCounts(text: string, seen: ReadonlySet<number>, pages: readonly { tool: string; total: number; returned?: number }[]): number[] {
+  const out: number[] = [];
+  for (const claim of totalClaims(text)) {
+    const own = pages.filter((page) => KIND_OF_TOOL[page.tool] === claim.kind || (claim.kind === "contact" && page.tool === "list_contacts.group"));
+    if (!own.some((page) => KIND_OF_TOOL[page.tool] === claim.kind)) continue;
+    if (seen.has(claim.value)) continue;
+    const base = [...new Set(own.flatMap((page) => [page.total, ...(page.returned !== undefined ? [page.returned] : [])]))];
+    const derived = new Set<number>();
+    for (const a of base) for (const b of base) {
+      derived.add(a + b);
+      derived.add(Math.abs(a - b));
+    }
+    if (!derived.has(claim.value)) out.push(claim.value);
   }
   return [...new Set(out)];
 }
 
 function numbersIn(value: unknown, into: Set<number>): void {
   if (typeof value === "number") into.add(value);
-  else if (Array.isArray(value)) {
+  else if (typeof value === "string") {
+    // numbers inside record or web text the model saw (a title's 5, a page's 100)
+    for (const match of value.matchAll(/\d{1,7}/gu)) into.add(Number(match[0]));
+  } else if (Array.isArray(value)) {
     into.add(value.length);
     for (const item of value) numbersIn(item, into);
-  } else if (value && typeof value === "object") for (const item of Object.values(value)) numbersIn(item, into);
+  } else if (value && typeof value === "object") for (const [key, item] of Object.entries(value)) if (!NOT_NUMBERS.has(key)) numbersIn(item, into);
 }
+
+/** Fields whose digits are not numbers anyone reads (cursors, refs, ids). */
+const NOT_NUMBERS = new Set(["next_cursor", "cursor", "ref", "refs", "id", "data_note"]);
 
 /* ── the loop ───────────────────────────────────────────────────────── */
 
@@ -328,7 +406,16 @@ export function shapeResult(name: string, args: Record<string, unknown>, value: 
   return { shown, text: JSON.stringify(shown) };
 }
 
-async function runTool(turn: ToolTurn, call: ToolCall, numbers: Set<number>): Promise<string> {
+/** What the functions of this turn showed the model: numbers seen, list pages (kind totals and lengths), one line per read. */
+interface TurnLog {
+  numbers: Set<number>;
+  pages: { tool: string; total: number; returned?: number }[];
+  reads: { name: string; args: Record<string, unknown>; total?: number; returned?: number; failed?: boolean }[];
+}
+
+const newTurnLog = (): TurnLog => ({ numbers: new Set(), pages: [], reads: [] });
+
+async function runTool(turn: ToolTurn, call: ToolCall, log: TurnLog): Promise<string> {
   const handler = HANDLERS[call.function.name];
   if (!handler) return clipResult({ error: `unknown function ${call.function.name}` });
   let args: Record<string, unknown>;
@@ -351,11 +438,17 @@ async function runTool(turn: ToolTurn, call: ToolCall, numbers: Set<number>): Pr
     if (after) Object.defineProperty(noted, CURSOR_AFTER, { enumerable: false, value: after });
     const shaped = shapeResult(call.function.name, args, noted);
     // the numbers the model actually saw (after any cut), not the full result's
-    numbersIn(shaped.shown, numbers);
+    numbersIn(shaped.shown, log.numbers);
+    const shown = shaped.shown as { total?: unknown; returned?: unknown } | null;
+    const total = typeof shown?.total === "number" ? shown.total : undefined;
+    const returned = typeof shown?.returned === "number" ? shown.returned : undefined;
+    if (total !== undefined) log.pages.push({ returned, tool: call.function.name, total });
+    log.reads.push({ args, name: call.function.name, returned, total });
     return shaped.text;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     emitTrace({ args, durationMs: Date.now() - started, error: message, name: call.function.name, ok: false, type: "tools.call" });
+    log.reads.push({ args, failed: true, name: call.function.name });
     if (error instanceof ToolArgumentError) return clipResult({ error: message });
     return clipResult({ error: message === "SOURCE_UNAVAILABLE" ? "this source could not be read right now (a failure, not an empty result); say it could not be read" : "the function failed; say this part could not be read" });
   }
@@ -405,9 +498,12 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   let heldSentBack = false;
   let failure: string | null = null;
   let failures = 0;
-  const numbers = new Set<number>();
+  // the last answer the checks sent back: delivered if no newer valid answer comes (never the could-not-finish text instead)
+  let draft: Built | null = null;
+  const log = newTurnLog();
   const openedNotes: string[] = [];
-  const allowedCounts = () => new Set([...numbers, ...turn.totals.map((item) => item.total)]);
+  const seenNumbers = () => new Set([...log.numbers, ...turn.totals.map((item) => item.total)]);
+  const pagesRead = () => [...log.pages, ...turn.totals.filter((item) => !log.pages.some((page) => page.tool === item.tool && page.total === item.total))];
 
   while (!built && !asked) {
     const last = modelCalls >= limits.modelCalls - 1 || toolCalls >= limits.toolCalls || Date.now() > deadline - 6_000;
@@ -426,6 +522,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       // An answer written as plain text after reading records skips the exit's cards and citations: sent back once while a call is left.
       if (result.content.trim() && turn.views.size > 0 && !textSentBack && modelCalls < limits.modelCalls && Date.now() < deadline - 6_000) {
         textSentBack = true;
+        draft = buildReply(turn, { blocks: [{ text: result.content, type: "paragraph" }] }, fallbackLanguage);
         emitTrace({ type: "tools.text_answer_sent_back" });
         messages.push({ content: result.content, role: "assistant", ...(result.anthropic ? { anthropic: result.anthropic } : {}) });
         messages.push({ content: "(Give this answer through the reply function: a conclusion block, then paragraphs / points, and a records block with the refs of the records you mention. Do not write the answer as plain text.)", role: "user" });
@@ -449,11 +546,13 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
         }
         const candidate = buildReply(turn, args, fallbackLanguage);
         if (candidate.dropped.length) emitTrace({ dropped: candidate.dropped, type: "tools.citation_dropped" });
-        const wrong = unsupportedCounts(candidate.text, allowedCounts());
-        if (wrong.length && turn.totals.length && !repaired && modelCalls < limits.modelCalls && Date.now() < deadline - 5_000) {
+        // A stated total that contradicts the kind's total read this turn is sent back once — never on the last call.
+        const wrong = unsupportedCounts(candidate.text, seenNumbers(), pagesRead());
+        if (wrong.length && !repaired && !last && modelCalls < limits.modelCalls && Date.now() < deadline - 5_000) {
           repaired = true;
+          if (candidate.blocks.length) draft = candidate;
           emitTrace({ counts: wrong, totals: turn.totals, type: "tools.number_sent_back" });
-          messages.push({ content: JSON.stringify({ error: `the answer says ${wrong.join(", ")} but no function returned that number (totals this turn: ${turn.totals.map((item) => `${item.tool}=${item.total}`).join(", ")}). Correct the numbers and call reply again.` }), role: "tool", tool_call_id: call.id });
+          messages.push({ content: JSON.stringify({ error: `the answer states ${wrong.join(", ")} as a total, but the totals read this turn are ${turn.totals.map((item) => `${item.tool}=${item.total}`).join(", ")}. Correct that total (or say how many of how many you read) and call reply again.` }), role: "tool", tool_call_id: call.id });
           continue;
         }
         const outstanding = turn.held.filter((item) => !turn.proposed.includes(item.item)).map((item) => item.item);
@@ -529,12 +628,16 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
         if (group === "changes") openedNotes.push(`(Rules for changes, now in force: ${CHANGE_RULES.join(" ")})`);
       }
       toolCalls += 1;
-      const content = toolCalls > limits.toolCalls ? JSON.stringify({ error: "no more reads this turn; answer with reply now from what you have (name the records you did not read in the user's terms; never mention budgets, limits, quotas or functions)" }) : await runTool(turn, call, numbers);
+      const content = toolCalls > limits.toolCalls ? JSON.stringify({ error: "no more reads this turn; answer with reply now from what you have (name the records you did not read in the user's terms; never mention budgets, limits, quotas or functions)" }) : await runTool(turn, call, log);
       messages.push({ content, role: "tool", tool_call_id: call.id });
     }
     if (openedNotes.length && !built && !asked) messages.push({ content: openedNotes.splice(0).join("\n"), role: "user" });
   }
 
+  if (!built && !asked && draft) {
+    emitTrace({ type: "tools.previous_draft_delivered" });
+    built = draft;
+  }
   return deliver(turn, input, { asked, built, failure, fallbackLanguage, modelCalls, toolCalls });
 }
 
