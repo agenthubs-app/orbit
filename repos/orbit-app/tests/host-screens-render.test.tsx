@@ -175,7 +175,8 @@ test("routes: R17 screens behind the right gates; old operations pages redirect 
   assert.match(read("o/[slug].tsx"), /NsPublicScreen/);
   assert.match(read("host/join/[code].tsx"), /HostJoinScreen/);
   assert.match(read("e/[slug].tsx"), /EventShortLinkScreen/);
-  for (const file of ["events/center/new.tsx", "events/center/profiles.tsx", "events/center/profiles/[id].tsx", "events/[id]/edit.tsx"]) assert.match(read(file), /HostPcOnlyScreen/, file);
+  assert.match(read("events/center/new.tsx"), /withOrbitPrivateRoute\(withOnlineOnlyRoute\(NsHostCreateScreen\)\)/);
+  for (const file of ["events/center/profiles.tsx", "events/center/profiles/[id].tsx", "events/[id]/edit.tsx"]) assert.match(read(file), /HostPcOnlyScreen/, file);
 });
 
 test("受付 本机清理（R17 复核）：启动清所有过期名单；失去权限清这场的名单与队列；注销 clearAll", async () => {

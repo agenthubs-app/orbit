@@ -121,7 +121,7 @@ export function NsHostCenterScreen() {
     <NsHostCenterView data={data} query={query} filtered={filter !== "all"} moreFailed={moreFailed?.key === key && moreFailed.api === api}
       actions={{
         back: () => router.canGoBack() ? router.back() : router.replace("/events"),
-        open: (href) => router.push(href as Href), create: () => void sendPc(desktopPath.create),
+        open: (href) => router.push(href as Href), create: () => router.push("/events/center/new"),
         templates: () => setSheet("template"), notice: () => void sendPc(`${desktopPath.create}?from=notice`), join: () => setSheet("code"),
         query: setQuery, filter: () => setSheet("filter"), retry: () => retry((r) => r + 1), more: () => void more(),
       }} />

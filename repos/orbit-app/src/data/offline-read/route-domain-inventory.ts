@@ -1232,6 +1232,17 @@ export const surfaces: readonly ReadSurface[] = [
   // The new list searches and paginates the same online-only organizer resource.
   ...surfaceKeys.filter(([file, method, path]) => file === "src/screens/host/host-api.ts" && method === "GET" && path === "/api/host/center")
     .map((entry) => ({ ...surfaceFrom(entry), consumerFile: "src/ns/pages/host-center/NsHostCenterScreen.tsx" })),
+  // E3b organizer drafts and their cover are live-only. Assessments and profiles reuse their existing clients.
+  ...([
+    ["src/ns/pages/host-create/host-create-api.ts", "GET", "/api/host/events/:id"],
+    ["src/ns/pages/host-create/host-create-api.ts", "POST", "/api/host/events"],
+    ["src/ns/pages/host-create/host-create-api.ts", "PATCH", "/api/host/events/:id"],
+    ["src/ns/pages/host-create/host-create-api.ts", "POST", "/api/host/events/:id/cover"],
+    ["src/ns/pages/host-create/host-create-api.ts", "DELETE", "/api/host/events/:id/cover"],
+    ["src/ns/pages/host-create/host-create-api.ts", "POST", "/api/host/events/:id/publish"],
+  ] satisfies SurfaceKey[]).map((entry): ReadSurface => ({
+    ...surfaceFrom(entry), readPersistence: "online_only_secret", binaryPolicy: "never_local",
+  })),
   // NS colleague end
 ];
 
