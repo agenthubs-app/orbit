@@ -372,3 +372,9 @@ export function oppFunction(impl: (turn: ToolTurn, args: Record<string, unknown>
     return result;
   };
 }
+
+/** The ways a contact's name is written in notes: as saved, and without a bracketed remark (王总（展会） → 王总). */
+export function nameForms(name: string): string[] {
+  const bare = name.replace(/[（(【\[][^）)】\]]*[）)】\]]/gu, "").trim();
+  return [...new Set([name, bare].map(fold).filter((form) => [...form].length >= 2))];
+}

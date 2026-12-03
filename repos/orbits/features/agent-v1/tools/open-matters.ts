@@ -17,7 +17,7 @@ import { localWhen } from "./present";
 import { str, ToolArgumentError, type ToolTurn } from "./turn";
 
 /** A date, a deadline or a promise in a sentence (zh / ja / en). */
-export const DATED = /\d{1,2}\s*[月/]\s*\d{1,2}|\d{4}-\d{2}-\d{2}|\d{1,2}\s*[日号號]|月底|月末|月初|月中|年底|年末|年内|年前|周[一二三四五六日天末]|星期[一二三四五六日天]|下周|下週|本周|这周|這週|下个月|下月|明天|后天|今天|今晚|上旬|中旬|下旬|季度|之前|以前|截止|到期|期限|答应|承诺|说好|约好|会发|发给|回复|答复|回音|没回|催|等(?:他|她|对方|我)|deadline|\bdue\b|\bby (?:mon|tue|wed|thu|fri|sat|sun|next|the end|end|tomorrow|\d)|\buntil\b|\bbefore\b|next week|this week|tomorrow|end of|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}\b|\bpromis|\bwill (?:send|get back|reply|decide|confirm)|\bwaiting\b|\bfollow[- ]?up\b|来週|今週|再来週|明日|締切|締め切り|〆切|までに|まで|約束|お送り|返事|回答|ご連絡|折り返し|待ち/iu;
+export const DATED = /\d{1,2}\s*[月/]\s*\d{1,2}|\d{4}-\d{2}-\d{2}|\d{1,2}\s*[日号號]|月底|月末|月初|月中|年底|年末|年内|年前|周[一二三四五六日天末]|星期[一二三四五六日天]|下周|下週|本周|这周|這週|下个月|下月|明天|后天|今天|今晚|上旬|中旬|下旬|季度|之前|以前|截止|到期|期限|答应|承诺|说好|约好|会发|发给|回复|答复|回音|没回|催|等(?:他|她|对方|我)|deadline|\bdue\b|\bby (?:mon|tue|wed|thu|fri|sat|sun|next|the end|end|tomorrow|\d)|\buntil\b|\bbefore\b|next week|this week|tomorrow|end of|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}\b|\bpromis|\bwill (?:send|get back|reply|decide|confirm)|\bwaiting\b|\bfollow[- ]?up\b|还没|尚未|未回|未定|まだ|not yet|haven't|have not|pending|来週|今週|再来週|明日|締切|締め切り|〆切|までに|まで|約束|お送り|返事|回答|ご連絡|折り返し|待ち/iu;
 /** The sentence puts the next step on the user. */
 const ON_ME = /我(?:答应|承诺|说好|会|要|得|该|负责|来|先)|答应(?:他|她|对方)|(?:让|要|请|叫|催|等)我|欠(?:他|她)|\bI (?:promised|will|'ll|owe|need to|should|told|said I)|\b(?:asked|wants|waiting on|needs) me\b|私(?:が|から)|こちらから|お送りします|送ります|約束しました|頼まれ|依頼され|お願いされ|宿題|と約束|約束した/iu;
 /** The sentence puts the next step on the other side. */
@@ -150,7 +150,7 @@ async function openMattersImpl(turn: ToolTurn, args: Args): Promise<Record<strin
   const rest = rendered.slice(shown.length).map((entry) => {
     const { group } = entry;
     const overdue = group.todos.filter((todo) => overdueDays(todo, turn) > 0).length;
-    const next = group.upcoming[0] ? localWhen(group.upcoming[0].fields.startsAt, turn.timeZone, false) : undefined;
+    const next = group.upcoming[0] ? { on: localWhen(group.upcoming[0].fields.startsAt, turn.timeZone, false), ref: group.upcoming[0].ref } : undefined;
     const top = [...group.todos].sort((a, b) => overdueDays(b, turn) - overdueDays(a, turn))[0];
     const said = top ? undefined : group.notes.find((note) => flagged(note).length);
     return { group, top, said, row: clean({ name: group.people.length === 1 ? group.people[0].name : group.people[0].company ?? group.people[0].name, ref: `contact:${group.people[0].row.id}`, todos: group.todos.length || undefined, overdue: overdue || undefined, top_todo: top ? clean({ ref: top.ref, title: clip(top.fields.title, 34), overdue_days: overdueDays(top, turn) || undefined, due: top.fields.dueAt ? localWhen(top.fields.dueAt, turn.timeZone, false) : undefined }) : undefined, says: said ? clean({ ref: said.view.ref, text: snippet(flagged(said)[0].text, 70) }) : undefined, next_meeting: next }) };
@@ -163,7 +163,7 @@ async function openMattersImpl(turn: ToolTurn, args: Args): Promise<Record<strin
   }
   for (const entry of rest.slice(0, restFit.shown.length)) {
     keepPerson(turn, entry.group.people[0]);
-    keep(turn, [entry.top, entry.said?.view]);
+    keep(turn, [entry.top, entry.said?.view, entry.group.upcoming[0]]);
   }
   keep(turn, [...loose.todos.slice(0, 8), ...loose.notes.slice(0, 6).map((note) => note.view)]);
   turn.totals.push({ tool: "open_matters", total: active.length }, { tool: "open_matters.open_todos", total: open.length }, { tool: "open_matters.overdue", total: open.filter((todo) => overdueDays(todo, turn) > 0).length });

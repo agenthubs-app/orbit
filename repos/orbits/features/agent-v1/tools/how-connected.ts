@@ -8,7 +8,7 @@
 import type { ContactFact } from "./contact-query";
 import { myEvents } from "./events";
 import { idOf, type Args } from "./records";
-import { allContacts, cardScansOf, clean, clip, fitting, fold, keep, keepPerson, noteFactsOf, OPP_CHARS, personLine, sentencesOf, snippet, whenLine, type NoteFacts } from "./opp-shared";
+import { allContacts, cardScansOf, clean, clip, fitting, fold, keep, keepPerson, nameForms, noteFactsOf, OPP_CHARS, personLine, sentencesOf, snippet, whenLine, type NoteFacts } from "./opp-shared";
 import { OPP_NOTES } from "./opp-text";
 import { oppFunction } from "./opp-shared";
 import { nameKey, namesInNotes, variantKey } from "./person-facts";
@@ -68,7 +68,7 @@ function findPerson(contacts: readonly ContactFact[], said: string): ContactFact
 
 function personStory(turn: ToolTurn, fact: ContactFact, notes: readonly NoteFacts[], byId: Map<string, ContactFact>, events: Map<string, RecordView>, budget: number): Record<string, unknown> {
   const id = fact.row.id;
-  const names = [fact.name, ...namesInNotes(fact.row.payload.notes).aliases].filter((name) => [...name].length >= 2).map(fold);
+  const names = [...nameForms(fact.name), ...namesInNotes(fact.row.payload.notes).aliases.filter((name) => [...name].length >= 2).map(fold)];
   const theirs = notes.filter((note) => note.people.includes(id) || names.some((name) => fold(note.text).includes(name))).sort((a, b) => a.at - b.at);
   const earliest = theirs.slice(0, 3);
   const met = [...new Set(earliest.flatMap((note) => note.eventIds))].map((eventId) => events.get(eventId)).filter((view): view is RecordView => Boolean(view));
@@ -106,8 +106,9 @@ async function companyMap(turn: ToolTurn, target: string, people: readonly Conta
   const waiting = (scans?.batches ?? []).flatMap((batch) => (batch.status === "ready_for_review" && Array.isArray(batch.cards_read) ? (batch.cards_read as Record<string, unknown>[]) : [])).filter((card) => typeof card.company === "string" && (fold(card.company).includes(fold(target)) || fold(target).includes(fold(card.company))) && !card.saved_as_contact);
   const rows = people.map((fact) => {
     // notes linked to them or naming them (newest first): the first one says how it started, intro sentences who brought whom
-    const name = fold(fact.name);
-    const theirs = notes.filter((note) => note.people.includes(fact.row.id) || ([...name].length >= 2 && fold(note.text).includes(name)));
+    const forms = nameForms(fact.name);
+    const name = forms[forms.length - 1] ?? fold(fact.name);
+    const theirs = notes.filter((note) => note.people.includes(fact.row.id) || forms.some((form) => fold(note.text).includes(form)));
     const last = theirs[0];
     const first = theirs[theirs.length - 1];
     const intro = theirs.flatMap((note) => sentencesOf(note.text).filter((sentence) => INTRO.test(sentence) && fold(sentence).includes(name)).map((sentence) => ({ note, sentence }))).slice(0, 2);
