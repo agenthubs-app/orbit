@@ -109,8 +109,25 @@ export function refsIn(text: string): string[] {
 
 /** Code-made annotations a model may copy into its answer: "[records in this message: …]", "[what this turn read …]". */
 const ANNOTATION = /\[(?:records in this message|records shown|what this turn read|cards shown|orbit'?s code)[^\]\n]*\]?/giu;
-/** Markup a model writes around refs: <records>…</records>, <refs>, <br>. */
-const REF_TAGS = /<\/?(?:records?|refs?|blocks?|conclusion|ask|br)\s*\/?>/giu;
+/** Names of the reply function's fields (and the function itself) a model may write as tags around or inside its words. */
+const REPLY_FIELD = "(?:[a-z][\\w-]*:)?(?:reply|text|answer|language|records?|refs?|blocks?|conclusion|ask|question|options?|kind|br)";
+/** A <language>zh</language> element: the field's value is not answer words. */
+const LANGUAGE_ELEMENT = /<((?:[a-z][\w-]*:)?language)\b[^<>\n]{0,80}>\s*(?:zh|ja|en)?\s*<\/\1\s*>/giu;
+/**
+ * Markup a model writes around refs or around the whole answer: <records>…</records>, <refs>, <br>, and (v3b2) the
+ * reply's own field tags — <reply>…</reply>, <text>, </text>, <answer>, opened, closed, nested, with attributes or a
+ * namespace prefix, or cut off at the end of the text ("…<reply", "</repl").
+ */
+const REF_TAGS = new RegExp(`<\\/?${REPLY_FIELD}\\b[^<>\\n]{0,80}(?:>|$)`, "giu");
+/** A tag cut off at the very end of the text ("…<repl", "…</tex"): kept only when it is not the start of a field's tag. */
+const CUT_TAG_AT_END = /<\/?(?:[a-z][\w-]*:)?([a-z]{1,10})$/iu;
+const FIELD_NAMES = ["reply", "text", "answer", "language", "records", "refs", "blocks", "conclusion", "ask", "question", "options", "kind"];
+
+/** v3b2: the text without a reply field's tag cut off at its very end. */
+function withoutCutTag(text: string): string {
+  const cut = text.match(CUT_TAG_AT_END);
+  return cut && cut.index !== undefined && FIELD_NAMES.some((name) => name.startsWith(cut[1].toLowerCase())) ? text.slice(0, cut.index) : text;
+}
 /** A line that only names a reply field ("records", "refs:", "blocks"). */
 const FIELD_LINE = /^\s*[-・•*]?\s*(?:records?|refs?|blocks?|conclusion|ask|language)\s*[:：]?\s*$/iu;
 
@@ -124,10 +141,10 @@ export function stripInternals(text: string): { text: string; refs: string[] } {
   const refs = refsIn(text);
   // a removed piece leaves a mark: nothing between two CJK characters, a space elsewhere
   const GAP = "\u0001";
-  let out = text.replace(ANNOTATION, GAP).replace(REF_TAGS, "\n");
+  let out = withoutCutTag(text.trimEnd()).replace(ANNOTATION, GAP).replace(LANGUAGE_ELEMENT, "\n").replace(REF_TAGS, "\n");
   out = out.replace(REF, (match: string) => (isRef(match) ? GAP : match));
-  // brackets left empty by a removed ref: "（）", "()", "[]", "(, )"
-  out = out.replace(/[(（[【][\s\u0001]*(?:[,，、;；][\s\u0001]*)*[)）\]】]/gu, GAP);
+  // brackets left empty by a removed ref: "（）", "()", "[]", "(, )", and a refs array left with empty strings ["", ""]
+  out = out.replace(/[(（[【][\s\u0001"'“”‘’,，、;；]*[)）\]】]/gu, GAP);
   out = out.replace(/(?<=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\uff00-\uffef])[ \t]*\u0001[ \t\u0001]*(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\uff00-\uffef])/gu, "").replace(/\u0001/gu, " ");
   const lines = out.split("\n").map((line) => line.replace(/[ \t]{2,}/gu, " ").replace(/\s+([,，、。.;；:：])/gu, "$1").trimEnd());
   const kept = lines.filter((line) => !FIELD_LINE.test(line) && !/^\s*[-・•*,，、;；:：.。]*\s*$/u.test(line) || line.trim() === "");
@@ -161,4 +178,30 @@ export function replyArgsInText(text: string): { args: Record<string, unknown>; 
     return { args: found.value, around };
   }
   return null;
+}
+
+/** A function-call parameter tag written inside a reply field: <parameter name="refs">, <parameter name='ask'>. */
+const PARAM_OPEN = /<(?:[a-z][\w-]*:)?parameter\s+name\s*=\s*["']?([A-Za-z_][\w-]*)["']?\s*>/giu;
+/** Where a leaked parameter's value ends: its closing tag, the call's closing tags, or the next parameter. */
+const PARAM_END = /<\/(?:[a-z][\w-]*:)?(?:parameter|invoke|function_calls)\s*>|<(?:[a-z][\w-]*:)?parameter\s+name\s*=/iu;
+
+/**
+ * v3b2: a reply field whose string runs on into the call's own markup — the model closes the field as a tag and writes
+ * the next parameters inside it ("…the answer</text>\n<parameter name=\"refs\">[\"todo:task:…\"]"). Returns the field's
+ * own words (everything before the first parameter tag) and the parameters written after it, by name (raw strings).
+ * Null when the text holds no parameter tag.
+ */
+export function replyParamsInText(text: string): { text: string; params: Record<string, string> } | null {
+  if (!text) return null;
+  const matches = [...text.matchAll(PARAM_OPEN)];
+  if (!matches.length) return null;
+  const params: Record<string, string> = {};
+  for (const match of matches) {
+    const start = (match.index ?? 0) + match[0].length;
+    const rest = text.slice(start);
+    const end = rest.search(PARAM_END);
+    const value = (end >= 0 ? rest.slice(0, end) : rest).trim();
+    if (value && !(match[1] in params)) params[match[1]] = value;
+  }
+  return { params, text: text.slice(0, matches[0].index ?? 0).trim() };
 }

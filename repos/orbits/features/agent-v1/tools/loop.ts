@@ -28,7 +28,7 @@ import { systemPromptParts, TOOLS_PROMPT_VERSION } from "./prompt";
 import { ALL_TOOLS, ASK_USER, HANDLERS, REPLY, TURN_TOOLS } from "./registry";
 import { CURSOR_AFTER, idOf, readOne } from "./records";
 import { contextMessage } from "./context";
-import { hasToolMarkup, refsIn, replyArgsInText, stripInternals, stripToolMarkup } from "./hygiene";
+import { hasToolMarkup, refsIn, replyArgsInText, replyParamsInText, stripInternals, stripToolMarkup } from "./hygiene";
 import { decodeCursor, encodeCursor, keepViews, localDay, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import { webAfterClick, webQuestionOf, webSourcesLine } from "./web";
 import type { ToolCardRecord } from "./writes";
@@ -117,7 +117,9 @@ function timeLines(turn: ToolTurn, history: readonly ContextMessage[]): string[]
   const previous = [...history].reverse().find((message) => typeof message.createdAt === "string" && Number.isFinite(Date.parse(message.createdAt)));
   if (previous?.createdAt) lines.push(`Minutes since the previous message of this conversation: ${Math.max(0, Math.round((Date.parse(turn.now) - Date.parse(previous.createdAt)) / 60_000))}`);
   const last = turn.sessionState?.toolTurns?.at(-1);
-  if (last) lines.push(last.asked ? "The previous turn ended with a question to the user (already asked once)." : "The previous turn did not ask the user a question.");
+  if (last) lines.push(last.clarified
+    ? "The previous turn asked the user which reading of their request they meant (already asked once). If this message does not settle it, do not ask it again: answer what is clear, say in one sentence what is still missing, change nothing for it (code does not wait for a second answer)."
+    : last.asked ? "The previous turn ended with a question to the user (already asked once)." : "The previous turn did not ask the user a question.");
   const today = localDay(turn.now, turn.timeZone);
   const day = (offset: number) => {
     const date = new Date(Date.parse(`${today}T00:00:00Z`) + offset * 86_400_000);
@@ -474,6 +476,27 @@ function salvageOf(text: string, base: ReplyArgs): ReplyArgs | null {
 function normalizedReply(given: Record<string, unknown>): ReplyParse {
   let args: ReplyArgs = { ...given };
   if (typeof args.text !== "string" && typeof (given as { answer?: unknown }).answer === "string") args.text = (given as { answer: string }).answer;
+  // v3b2: a field that runs on into the call's markup ("…</text><parameter name=\"refs\">[…]"): its own words stay the
+  // field; the parameters written after them are read as the reply's (never shown), unless the reply gave them itself
+  for (const field of ["text", "conclusion"] as const) {
+    const value = args[field];
+    const leaked = typeof value === "string" ? replyParamsInText(value) : null;
+    if (!leaked) continue;
+    emitTrace({ field, params: Object.keys(leaked.params), type: "tools.reply_params_in_text" });
+    args[field] = leaked.text;
+    for (const [name, raw] of Object.entries(leaked.params)) {
+      if (name === "refs") args.refs = [...(Array.isArray(args.refs) ? args.refs : typeof args.refs === "string" ? [args.refs] : []), ...refsIn(raw)];
+      else if ((name === "ask" || name === "language") && (args[name] === undefined || args[name] === null || args[name] === "")) {
+        let parsed: unknown = raw;
+        try {
+          parsed = JSON.parse(raw);
+        } catch {
+          parsed = raw;
+        }
+        args[name] = parsed;
+      } else if ((name === "text" || name === "conclusion") && name !== field && typeof args[name] !== "string") args[name] = raw;
+    }
+  }
   if (typeof args.text === "string") {
     const inner = replyArgsInText(args.text);
     if (inner) {
@@ -766,9 +789,26 @@ interface TurnLog {
   refsSeen: Set<string>;
   /** v3: proposals of this turn that failed or were held (the reply must not say they are on the card). */
   proposalIssues: string[];
+  /** v3b2: every proposal of this turn with what became of it, for the next turns' history note. */
+  proposals: { name: string; args: Record<string, unknown>; issue: string | null }[];
 }
 
-const newTurnLog = (): TurnLog => ({ numbers: new Set(), pages: [], proposalIssues: [], reads: [], refsSeen: new Set() });
+const newTurnLog = (): TurnLog => ({ numbers: new Set(), pages: [], proposalIssues: [], proposals: [], reads: [], refsSeen: new Set() });
+
+/**
+ * v3b2: one code-made line per proposal of a turn — the function, each item's action, title and date, and what became of
+ * it (on the card, or not made and why). Kept for the next turns, so "that one / 刚才那条" can point at a proposal that did
+ * not make it onto a card.
+ */
+export function proposalLine(proposal: TurnLog["proposals"][number]): string {
+  const ops = Array.isArray(proposal.args.ops) ? (proposal.args.ops as Record<string, unknown>[]) : [proposal.args];
+  const items = ops.slice(0, 4).map((op) => {
+    const words = ["action", "title", "name", "text", "content", "due", "planned", "date", "starts", "when"].flatMap((key) => (typeof op?.[key] === "string" && op[key] ? [key === "action" ? String(op[key]) : `${key}=${String(op[key]).slice(0, 40)}`] : []));
+    return words.join(" ");
+  }).filter(Boolean);
+  const reason = proposal.issue?.replace(/^failed:\s*/u, "").replace(/^NOT proposed:\s*no card item was made and there is no card for it\.\s*/u, "").split(/(?<=\.)\s/u)[0]?.slice(0, 120);
+  return `${proposal.name}(${items.join("; ")}) → ${proposal.issue ? `NOT on a card${reason ? `: ${reason}` : ""}` : "on the card"}`;
+}
 
 /** v3: what went wrong with a proposal, from its result: its error, or the items held back (not on the card). */
 function proposalIssue(content: string): string | null {
@@ -1064,6 +1104,11 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       const content = toolCalls > limits.toolCalls ? noMore : await runTool(turn, call, log);
       if (call.function.name.startsWith("propose_")) {
         const issue = proposalIssue(content);
+        try {
+          log.proposals.push({ args: JSON.parse(call.function.arguments || "{}") as Record<string, unknown>, issue, name: call.function.name });
+        } catch {
+          log.proposals.push({ args: {}, issue, name: call.function.name });
+        }
         if (issue) {
           stepIssues.push(`${call.function.name}: ${issue}`);
           log.proposalIssues.push(issue);
@@ -1142,13 +1187,29 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   // ("anything else? / want me to …") and is said as a plain sentence at the end of the answer, with no waiting state.
   // A question that stays one is not also said in the answer above it.
   let delivered = finalBuilt;
+  // v3b2 (design §3.11, one clarification): the previous turn asked which reading was meant and this message did not
+  // settle it (no option picked or typed) — the same question is not asked again. When this turn's question points at
+  // nothing new (every record it cites or offers was already in the previous turn), it is said as a plain sentence at
+  // the end of the answer and the turn completes; nothing is proposed for it. A question about records the previous
+  // turn never had (a new request) is still asked.
+  const previousTurn = turn.sessionState?.toolTurns?.at(-1);
+  if (finalAsked && finalAsked.source !== "held" && !webAsk && previousTurn?.clarified && !turn.picked && !turn.intents.length) {
+    const pointsAt = [...(delivered?.refs ?? []), ...finalAsked.options.flatMap((option) => (option.ref ? [option.ref] : []))];
+    if (pointsAt.every((ref) => previousTurn.refs.includes(ref))) {
+      emitTrace({ asks: finalAsked.source, type: "tools.second_clarification_said_as_sentence" });
+      delivered = delivered ? withSentence(delivered, finalAsked.question) : buildReply(turn, { text: finalAsked.question }, fallbackLanguage);
+      finalAsked = null;
+    }
+  }
   if (finalAsked?.source === "reply" && finalAsked !== null && delivered && !webAsk && !unsettled(turn, finalAsked, log)) {
     emitTrace({ kind: finalAsked.kind ?? null, type: "tools.offer_said_as_sentence" });
     delivered = withSentence(delivered, finalAsked.question);
     finalAsked = null;
   }
   if (finalAsked && delivered) delivered = withoutQuestionEcho(delivered, finalAsked.question);
-  return deliver(turn, input, { asked: finalAsked, built: delivered, earlierCards: cards, failure, fallbackLanguage, log, modelCalls, toolCalls });
+  // v3b2: the turn waits on the model's own clarification (not a held item's question, not a web search's OK)
+  const clarified = Boolean(finalAsked && finalAsked.source !== "held" && !webAsk && (finalAsked.source === "ask_user" || isClarification(turn, finalAsked)));
+  return deliver(turn, input, { asked: finalAsked, built: delivered, clarified, earlierCards: cards, failure, fallbackLanguage, log, modelCalls, toolCalls });
 }
 
 /** Options that only say yes or no to an offer (要 / 不用, はい / いいえ, yes / no …). */
@@ -1206,6 +1267,7 @@ function historyNote(message: ContextMessage, memo: ToolTurnMemo | null): string
   if (memo?.cards?.length) parts.push(`cards shown under it: ${memo.cards.map((line) => line.replace(/^(?:・|- )/u, "")).join("; ")}`);
   if (message.recordRefs?.length) parts.push(`its records: ${message.recordRefs.slice(0, 12).join(", ")}`);
   if (memo) parts.push(`what this turn read (from code): ${memo.reads.length ? memo.reads.join("; ") : "no records"}`);
+  if (memo?.proposed?.length) parts.push(`what it proposed (from code): ${memo.proposed.join("; ")}`);
   return parts.length ? `[Orbit's code, about your previous answer (not the user's words) — ${parts.join(" | ")}]` : null;
 }
 
@@ -1357,7 +1419,7 @@ const FAILED: Record<Language, string> = {
   zh: "抱歉，这次没能整理完回答（助手没有及时回应）。什么都没有改。请再发一次。",
 };
 
-async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: Asked | null; built: Built | null; earlierCards: readonly ToolCardRecord[]; failure: string | null; fallbackLanguage: Language; log: TurnLog; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
+async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: Asked | null; clarified: boolean; built: Built | null; earlierCards: readonly ToolCardRecord[]; failure: string | null; fallbackLanguage: Language; log: TurnLog; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
   const deps = turn.deps;
   let built = outcome.built;
   const asked = outcome.asked;
@@ -1446,13 +1508,13 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
     status: actionPreview ? "awaiting_confirmation" : asked ? "awaiting_clarification" : outcome.built ? "answered" : "failed",
     ...(outcome.failure && !outcome.built && !asked ? { reason: outcome.failure === "timeout" ? "budget" : "model_error" } : {}),
   }];
-  await rememberTurn(turn, input, sourceRefs, actionPreview, { asked, cards: built?.cardLines ?? [], reads: outcome.log.reads }).catch((error: unknown) => emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.session_state" }));
+  await rememberTurn(turn, input, sourceRefs, actionPreview, { asked, cards: built?.cardLines ?? [], clarified: outcome.clarified, proposals: outcome.log.proposals, reads: outcome.log.reads }).catch((error: unknown) => emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.session_state" }));
   emitTrace({ asked: Boolean(asked), card: Boolean(actionPreview), cited: sourceRefs.length, modelCalls: outcome.modelCalls, toolCalls: outcome.toolCalls, type: "tools.turn_finished" });
   return { actionPreview, basis, blocks, cardLine, clarifications, language, modelCalls: outcome.modelCalls, partResults, sourceRefs, status: waiting ? "waiting_user" : "completed", text, toolCalls: outcome.toolCalls, web: { pages: turn.web.pages, queries: turn.web.queries } };
 }
 
 /** The session state the next turn's conversation state is built from (lists shown, people mentioned, cards). */
-async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: readonly string[], card: AgentActionPreviewContract | null, done: { asked: Asked | null; cards: readonly string[]; reads: TurnLog["reads"] }): Promise<void> {
+async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: readonly string[], card: AgentActionPreviewContract | null, done: { asked: Asked | null; clarified: boolean; cards: readonly string[]; reads: TurnLog["reads"]; proposals: TurnLog["proposals"] }): Promise<void> {
   const now = turn.now;
   const state: AgentSessionState = turn.sessionState ?? emptySessionState(input.sessionId, now);
   const named = (ref: string): NamedRecordRef | null => {
@@ -1467,7 +1529,7 @@ async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: reado
   // v2 core: what this turn read and returned, for the next turns' history lines and citations
   // a typed answer next turn that matches one of these options is taken like a click
   state.pendingQuestion = done.asked?.options.length ? { at: now, options: done.asked.options.map((option) => ({ label: option.label, ...(option.ref ? { ref: option.ref } : {}), ...(option.id ? { id: option.id } : {}) })), requestId: input.requestId } : null;
-  const memo: ToolTurnMemo = { asked: Boolean(done.asked), at: now, reads: done.reads.filter((read) => !read.name.startsWith("propose_")).slice(0, 12).map(readLine), refs: [...turn.views.keys()].slice(0, 60), requestId: input.requestId, ...(done.cards.length ? { cards: done.cards.slice(0, 20) } : {}) };
+  const memo: ToolTurnMemo = { asked: Boolean(done.asked), at: now, reads: done.reads.filter((read) => !read.name.startsWith("propose_")).slice(0, 12).map(readLine), refs: [...turn.views.keys()].slice(0, 60), requestId: input.requestId, ...(done.cards.length ? { cards: done.cards.slice(0, 20) } : {}), ...(done.asked && done.clarified ? { clarified: true } : {}), ...(done.proposals.length ? { proposed: done.proposals.slice(0, 8).map(proposalLine) } : {}) };
   state.toolTurns = [...(state.toolTurns ?? []).filter((item) => item.requestId !== input.requestId), memo].slice(-10);
   if (card) state.toolCards = [...(state.toolCards ?? []).filter((item) => item.requestId !== input.requestId), { at: now, requestId: input.requestId }].slice(-10);
   state.updatedAt = now;
