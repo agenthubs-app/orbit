@@ -53,12 +53,13 @@ test("the context message sits between the system prompt and the history, the sa
   assert.equal(second[1].content, first[1].content, "the same text on the next call of the turn");
 });
 
-test("no profile and no memory in effect: no context message", async () => {
+test("no profile and no memory in effect: the context message says so in one line (v3 exit: always there)", async () => {
   const stub = modelStub([{ args: { blocks: [{ text: "好。", type: "conclusion" }], language: "zh" }, name: "reply" }]);
   const kit = graphKit(stub.fetchImplementation, { now: NOW, records: recordAccessOf(smallWorld()) });
   kit.deps.loadMessages = async () => [] as never;
   await runToolsTurn(kit.deps, input);
   const messages = stub.bodies[0].messages;
-  assert.deepEqual(messages.map((message) => message.role), ["system", "user"]);
-  assert.equal(messages[1].content, "我有哪些待办？");
+  assert.deepEqual(messages.map((message) => message.role), ["system", "user", "user"]);
+  assert.equal(messages[1].content, "Saved memory in effect today (from code): none.");
+  assert.equal(messages[2].content, "我有哪些待办？");
 });

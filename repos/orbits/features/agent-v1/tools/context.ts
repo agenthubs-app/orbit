@@ -92,20 +92,38 @@ export function memoriesInEffect(turn: ToolTurn): AgentMemory[] {
   return memory.entries.filter((entry) => memoryInEffect(entry, turn));
 }
 
+/**
+ * v3 exit: the order memory entries are given in (and cut by): standing rules first (constraints for every task), then
+ * other constraints, then entries for every task, then the rest; newest first within each — so a cut drops the least
+ * general, oldest entries, never a standing rule because it was saved early.
+ */
+export function memoryOrder(entries: readonly AgentMemory[]): AgentMemory[] {
+  const rank = (entry: AgentMemory) => (entry.category === "constraint" ? 0 : 2) + (entry.appliesTo.includes("all") ? 0 : 1);
+  const when = (entry: AgentMemory) => {
+    const at = Date.parse(entry.updatedAt ?? entry.createdAt ?? "");
+    return Number.isFinite(at) ? at : 0;
+  };
+  return [...entries].sort((left, right) => rank(left) - rank(right) || when(right) - when(left));
+}
+
+export const MEMORY_HEADING = "Saved memory in effect today (the user asked Orbit to remember these; what the user asks in this message wins when they disagree; say when you used one):";
+
 const memoryLine = (entry: AgentMemory) => `- [${entry.category}${entry.appliesTo.includes("all") ? "" : `; for ${entry.appliesTo.join(", ")}`}${entry.validUntil ? `; until ${entry.validUntil}` : ""}] ${entry.content} (memory:${entry.memoryId})`;
 
 /**
  * The fixed context message (for the loop to place before the first user message): the profile block and the memory
- * block, each within about 300 tokens. Null when there is nothing to say.
+ * block, each within about 300 tokens. v3 exit: always there — with no memory in effect it says so in one line (so the
+ * model does not go looking for preferences); entries in memoryOrder before the cut.
  */
-export async function contextMessage(turn: ToolTurn): Promise<string | null> {
+export async function contextMessage(turn: ToolTurn): Promise<string> {
   const profile = await ownProfile(turn);
-  const entries = memoriesInEffect(turn);
+  const entries = memoryOrder(memoriesInEffect(turn));
   const blocks: string[] = [];
   const lines = profile ? profileLines(profile) : [];
   if (lines.length) blocks.push(within("About the user (their own profile, from code):", lines));
-  if (entries.length) blocks.push(within("Saved memory in effect today (the user asked Orbit to remember these; what the user asks in this message wins when they disagree; say when you used one):", entries.map(memoryLine)));
-  return blocks.length ? blocks.join("\n\n") : null;
+  if (entries.length) blocks.push(within(MEMORY_HEADING, entries.map(memoryLine)));
+  else blocks.push(turn.memory && !turn.memory.settings.enabled ? "Saved memory in effect today (from code): none — the user switched saved memory off." : "Saved memory in effect today (from code): none.");
+  return blocks.join("\n\n");
 }
 
 /** my_context(): the same facts as a function result — the profile card, the memory in effect with refs, the switches. */

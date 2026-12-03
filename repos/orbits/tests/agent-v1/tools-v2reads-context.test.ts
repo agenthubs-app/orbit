@@ -87,7 +87,7 @@ test("contextMessage: the profile and the memory in effect, each block within ab
   assert.ok(!message!.includes("expired one"));
   assert.ok(!message!.includes("own.example"));
   const off = await contextMessage(turnOf({ memory: memoryOf([entry("m1", "x")], false), profile: null }));
-  assert.equal(off, null, "memory switched off and no profile: nothing to say");
+  assert.equal(off, "Saved memory in effect today (from code): none — the user switched saved memory off.", "memory switched off and no profile: one line (v3 exit: the message is always there)");
 });
 
 test("events: read again by ref (in_ids), whatever the date; undated catalog events are found", async () => {
