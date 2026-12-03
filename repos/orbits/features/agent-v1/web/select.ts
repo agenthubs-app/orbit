@@ -7,7 +7,7 @@
  * number, opens at most what the budget allows, and asks the user to choose — options in the order of the search —
  * when the results point at different objects. Snippets only locate a page; they are never taken as verified.
  */
-import type { SearchResultItem } from "./deepseek-tools";
+import type { SearchResultItem } from "./tool-types";
 
 export const WEB_SELECT_PROMPT_VERSION = "web-select@ag09.1";
 

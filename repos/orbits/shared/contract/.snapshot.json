@@ -1175,7 +1175,7 @@
               "provider": {
                 "optional": false,
                 "kind": "text",
-                "type": "'deepseek'"
+                "type": "'anthropic' | 'deepseek'"
               }
             }
           }

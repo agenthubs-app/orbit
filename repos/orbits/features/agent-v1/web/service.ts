@@ -10,7 +10,9 @@
  * The caller (graph/nodes/probe.ts) has passed both gates before calling search(), and rule 5 before fetch().
  */
 import { emitTrace } from "../observability/trace";
-import { fetchPage, searchWeb, WebToolError, type SearchResultItem } from "./deepseek-tools";
+import { fetchPageAnthropic, searchWebAnthropic } from "./anthropic-tools";
+import { fetchPage, searchWeb } from "./deepseek-tools";
+import { WebToolError, type SearchResultItem, type WebProvider } from "./tool-types";
 import { budgetLeft, callKeyOf, emptyLedger, EXCERPT_LIMIT, type ReadStatus, type WebCall, type WebEvidenceStore, type WebLedger } from "./evidence";
 import type { WebSettingsStore } from "./settings";
 
@@ -18,8 +20,10 @@ import type { WebSettingsStore } from "./settings";
 export interface AgentWebAccess {
   /** The deployment's switch ORBIT_AGENT_WEB. */
   enabled: boolean;
-  /** The DeepSeek key (the same Bearer key as the model). */
+  /** The provider's key (ANTHROPIC_API_KEY; DEEPSEEK_API_KEY when the provider is deepseek). */
   apiKey: string | null;
+  /** Anthropic when absent (user decision 2026-12-03); deepseek only when the deployment sets it explicitly. */
+  provider?: WebProvider;
   fetchImplementation?: typeof fetch;
   store: WebEvidenceStore;
   settings: WebSettingsStore;
@@ -44,6 +48,8 @@ export interface RequestWeb {
 }
 
 export async function openRequestWeb(access: AgentWebAccess, actorId: string, requestId: string, now: () => string): Promise<RequestWeb> {
+  const provider: WebProvider = access.provider ?? "anthropic";
+  const tools = provider === "deepseek" ? { fetch: fetchPage, search: searchWeb } : { fetch: fetchPageAnthropic, search: searchWebAnthropic };
   let ledger: WebLedger;
   try {
     ledger = (await access.store.get(actorId, requestId)) ?? emptyLedger(requestId);
@@ -66,7 +72,7 @@ export async function openRequestWeb(access: AgentWebAccess, actorId: string, re
     }
     if (budgetLeft(ledger)[kind] <= 0) return null;
     const n = ledger.calls.filter((item) => item.kind === kind).length + 1;
-    const entry: WebCall = { gates: { code: "passed", judgment: kind === "search" ? "passed" : "not_asked" }, key: callKeyOf(requestId, kind, n), kind, partId, provider: "deepseek", reservedAt: now(), status: "reserved", ...(kind === "search" ? { query: target } : { url: target }) };
+    const entry: WebCall = { gates: { code: "passed", judgment: kind === "search" ? "passed" : "not_asked" }, key: callKeyOf(requestId, kind, n), kind, partId, provider, reservedAt: now(), status: "reserved", ...(kind === "search" ? { query: target } : { url: target }) };
     ledger.calls.push(entry);
     await save();
     emitTrace({ budget: budgetLeft(ledger), key: entry.key, kind, partId, type: "budget" });
@@ -74,11 +80,11 @@ export async function openRequestWeb(access: AgentWebAccess, actorId: string, re
     let status: ReadStatus;
     try {
       if (kind === "search") {
-        const results: SearchResultItem[] = await searchWeb(target, options);
+        const results: SearchResultItem[] = await tools.search(target, options);
         entry.results = results;
         status = results.length ? "ok" : "empty";
       } else {
-        const page = await fetchPage(target, options);
+        const page = await tools.fetch(target, options);
         entry.page = { excerpt: page.content.slice(0, EXCERPT_LIMIT), sourceDate: page.updated, title: page.title };
         status = page.content.trim() ? "ok" : "empty";
       }
@@ -91,7 +97,7 @@ export async function openRequestWeb(access: AgentWebAccess, actorId: string, re
     entry.status = status;
     entry.finishedAt = now();
     await save();
-    emitTrace({ key: entry.key, kind, partId, status, type: "web.call_finished", ...(kind === "search" ? { query: target, results: entry.results?.length ?? 0 } : { url: target }) });
+    emitTrace({ key: entry.key, kind, partId, provider, status, type: "web.call_finished", ...(kind === "search" ? { query: target, results: entry.results?.length ?? 0 } : { url: target }) });
     return { call: entry, owner: true };
   };
   return {

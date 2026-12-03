@@ -3,7 +3,7 @@
  *
  * One document per (account, requestId) in the generic record table, collection `agent_v1_web_evidence`:
  * - every call as it was reserved and how it ended — call key `agent-web:<requestId>#search-<n>` / `#fetch-<n>`, the
- *   query or URL sent, the time, the provider, both gates' results, and what came back (search results; a page's
+ *   query or URL sent, the time, the provider (anthropic or deepseek), both gates' results, and what came back (search results; a page's
  *   title, excerpt and date);
  * - blocked queries by rule number only, never their words;
  * - a query waiting for the user's click (rule 4), exactly as shown.
@@ -15,7 +15,7 @@
 import { createConfiguredPostgresLiveRecordStore } from "../../../shared/storage/configured-live-record-store";
 import type { LiveRecord } from "../../../shared/storage/live-record-store";
 import type { FeatureMode } from "../../../shared/config/feature-mode";
-import type { SearchResultItem, WebToolFailure } from "./deepseek-tools";
+import type { SearchResultItem, WebProvider, WebToolFailure } from "./tool-types";
 import type { QueryToken } from "./query";
 
 export const WEB_EVIDENCE_COLLECTION = "agent_v1_web_evidence";
@@ -37,7 +37,8 @@ export interface WebCall {
   status: "reserved" | ReadStatus;
   failure?: WebToolFailure;
   httpStatus?: number | null;
-  provider: "deepseek";
+  /** Who answered (records written before 2026-12-03 say "deepseek"). Server-side only; the wire keeps WIRE_WEB_PROVIDER. */
+  provider: WebProvider;
   /** Gate 1 (code) passed for every call that is here; gate 2 is asked for searches only. */
   gates: { code: "passed"; judgment: "passed" | "not_asked" };
   reservedAt: string;
