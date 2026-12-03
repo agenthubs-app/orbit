@@ -10,6 +10,7 @@ import { listMyEvents, searchEvents } from "./events";
 import type { ToolSpec } from "./model";
 import { listInteractions, listNotes, listSchedule, listTodos, type Args } from "./records";
 import type { ToolTurn } from "./turn";
+import { VOCABULARY_WORDS } from "../web/vocabulary";
 import { webFetch, webSearch } from "./web";
 import { proposeContact, proposeMemoryOrRule, proposeNote, proposeSchedule, proposeTodo, proposeUndo } from "./writes";
 
@@ -57,7 +58,7 @@ export const READ_TOOLS: ToolSpec[] = [
   fn("list_card_scans", "Business-card scans: each batch with what its cards say (name, company, title; never contact methods) and how many wait for review.", {}),
   fn("list_memories", "What the user asked Orbit to remember (saved memory entries) and the memory switches.", { applies_to: s("string", "omit (or all) for every entry; or only the entries used for one task: event.recommend | contact.recommend | memo.summarize | todo.plan | schedule.plan") }),
   fn("list_rules", "The user's scheduled tasks (recurring checks Orbit runs).", {}),
-  fn("web_search", "Search the public web. Every word must be the user's own words from their message (or a common search word like 官网, price, 评价); nothing private. At most 2 per turn.", { query: s("string") }, ["query"]),
+  fn("web_search", `Search the public web. Every word must be the user's own words in this conversation (as they wrote them) or a search word (${[...VOCABULARY_WORDS].join(", ")}); never a person's name or text found only in the user's records, nothing private. A company name found only on the user's contacts is not sent until the user OKs the exact query (code asks them). At most 2 per turn.`, { query: s("string") }, ["query"]),
   fn("web_fetch", "Open one web page: a URL the user wrote or one a search of this turn returned. At most 2 per turn.", { url: s("string") }, ["url"]),
 ];
 

@@ -26,6 +26,7 @@ import { ALL_TOOLS, ASK_USER, HANDLERS, REPLY, TURN_TOOLS } from "./registry";
 import { CURSOR_AFTER, idOf, readOne } from "./records";
 import { contextMessage, memoriesInEffect } from "./context";
 import { decodeCursor, encodeCursor, keepViews, localDay, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
+import { webAfterClick, webQuestionOf, webSourcesLine } from "./web";
 import type { ToolCardRecord } from "./writes";
 import type { CardOperationIntent } from "../../agent/runtime/card-operations";
 
@@ -198,6 +199,12 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
         lines.push(...cards.map((item) => `${language === "en" ? "- " : "・"}${item.title}${item.top ? ` ${item.top}` : ""}`));
       }
     }
+  }
+  // v2 web: the web pages the answer is built on, as links the user can open (code lists them; the model may forget).
+  const sources = blocks.length ? webSourcesLine(turn, lines.join("\n"), language) : null;
+  if (sources) {
+    blocks.push({ text: sources, type: "paragraph" });
+    lines.push(sources);
   }
   return { blocks, dropped, language, refs, text: lines.join("\n") };
 }
@@ -546,6 +553,9 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     emitTrace({ type: "tools.typed_answer_matched" });
   }
   messages.push({ content: extras.picked ? `(The user clicked an option you offered: "${extras.picked.label}"${extras.picked.ref ? ` = ${extras.picked.ref}` : ""}. Original message: ${input.message})` : typed ? `${input.message}\n(This answers your previous question: it matches the option "${typed.label}"${typed.ref ? ` = ${typed.ref}` : ""}${typed.id ? ` (id ${typed.id})` : ""}, the same as a click on it.)` : input.message, role: "user" });
+  // v2 web: a click on send / don't send for a search waiting for the user's OK — code runs exactly that query (or nothing).
+  // (A typed answer that matches one of those options counts as the click: turn.picked is set above.)
+  messages.push(...((await webAfterClick(turn).catch(() => null)) ?? []));
   emitTrace({ engine: "tools", prompt: TOOLS_PROMPT_VERSION, type: "tools.turn_started" });
 
   let modelCalls = 0;
@@ -680,6 +690,11 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     emitTrace({ type: "tools.previous_draft_delivered" });
     built = draft;
   }
+  // v2 web: a search that waits for the user's OK ends the turn with code's question (the exact query; send / don't send).
+  // It takes the place of a question the model wrote with plain choices, never of a held item's question (built by
+  // code for a change) or of a question between records; after ask_user it stays a question alone (no card).
+  const webAsk = webQuestionOf(turn, built?.language ?? fallbackLanguage);
+  if (webAsk && asked?.source !== "held" && !asked?.options.some((option) => option.ref)) asked = { ...webAsk, source: asked?.source === "ask_user" ? "ask_user" : "reply" };
   return deliver(turn, input, { asked, built, earlierCards: cards, failure, fallbackLanguage, log, modelCalls, toolCalls });
 }
 
