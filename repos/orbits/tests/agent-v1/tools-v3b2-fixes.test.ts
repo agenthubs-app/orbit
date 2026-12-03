@@ -152,3 +152,37 @@ test("the next turn's note says what the earlier turn proposed and that it did n
 });
 
 void A;
+
+/* ── 4. a which-question with offer words is still a question ─────────── */
+
+const whichWithOffer = [
+  { language: "en", question: "Which matter with Kobayashi do you want me to handle: the quote, a message, or a to-do?", text: "Kobayashi has a quote in progress." },
+  { language: "zh", question: "你要我处理小林的哪一件：报价、发消息，还是建待办？", text: "小林那边有报价在跟进。" },
+  { language: "ja", question: "小林さんのどの件を対応しましょうか：見積もり、連絡、それともタスク？", text: "小林さんとは見積もりの話が進んでいます。" },
+];
+
+for (const item of whichWithOffer) {
+  test(`${item.language}: a which-question that holds offer words (no kind) waits for the user`, async () => {
+    const stub = modelStub([read, [{ args: { ask: item.question, language: item.language, refs: ["todo:task:t42"], text: item.text }, name: "reply" }]]);
+    const kit = kitOf(stub.fetchImplementation);
+    const result = await runToolsTurn(kit.deps, kit.input("小林那件事你看着办", undefined, item.language));
+    assert.equal(result.status, "waiting_user");
+    assert.equal(result.partResults[0].status, "awaiting_clarification");
+  });
+}
+
+const offersMentioningWhich = [
+  { language: "en", question: "Want me to check which day next week is free?", text: "Kobayashi has a quote in progress." },
+  { language: "zh", question: "要不要我看看下周哪天有空？", text: "小林那边有报价在跟进。" },
+  { language: "zh", question: "要我查一下下周哪天有空吗？", text: "小林那边有报价在跟进。" },
+];
+
+for (const item of offersMentioningWhich) {
+  test(`${item.language}: a yes / no offer that only mentions a which is said as a sentence (${item.question})`, async () => {
+    const stub = modelStub([read, [{ args: { ask: item.question, language: item.language, refs: ["todo:task:t42"], text: item.text }, name: "reply" }]]);
+    const kit = kitOf(stub.fetchImplementation);
+    const result = await runToolsTurn(kit.deps, kit.input("小林最近怎么样", undefined, item.language));
+    assert.equal(result.status, "completed");
+    assert.ok(result.text.includes(item.question));
+  });
+}

@@ -1243,8 +1243,10 @@ function isClarification(turn: ToolTurn, asked: Asked): boolean {
   if (new Set(asked.options.flatMap((option) => (option.ref ? [option.ref] : []))).size >= 2) return true;
   const choices = asked.options.filter((option) => !YES_NO.test(normalized(option.label)));
   if (new Set(choices.flatMap((option) => (option.id ? [option.id] : []))).size >= 2) return true;
-  // a question that asks which one / what the user means (and offers nothing) is a clarification
-  if (ASKS_WHICH.test(asked.question) && !OFFERS.test(asked.question)) return true;
+  // a question that asks which one / what the user means is a clarification — v3b2: also when it holds offer words
+  // ("Which matter do you want me to handle?", "你要我处理哪一件？"), unless it is a yes / no offer that only
+  // mentions a which ("Want me to check which day works?", "要不要我看看哪天有空？", "要我查哪天的日程吗？")
+  if (ASKS_WHICH.test(asked.question) && !(OFFERS.test(asked.question) && YES_NO_OFFER.test(asked.question))) return true;
   return turn.intents.length > 0 && choices.length >= 2;
 }
 
@@ -1252,6 +1254,8 @@ function isClarification(turn: ToolTurn, asked: Asked): boolean {
 const ASKS_WHICH = /哪(?:一|个|個|位|件|项|項|条|條|种|種|场|場|天|些)|是指|指的是|说的是|說的是|どれ|どちら|どの|どっち|\bwhich\b|\b(?:do|did) you mean\b|\bwhat do you mean\b/iu;
 /** v3b: words of an offer of more help (要不要 / 要我… / want me to / しましょうか …). */
 const OFFERS = /要不要|要我|需要我|我可以|我来帮|还需要|還需要|しましょうか|いたしましょうか|いかがですか|want me to|shall i\b|should i\b|would you like|do you want|anything else/iu;
+/** v3b2: the form of a yes / no offer — 要不要 / …吗？ / an English question that opens with the offer (ja: どれ / どちら always asks which). */
+const YES_NO_OFFER = /要不要|[吗嗎][？?]?\s*$|^\s*(?:do you want|want me to|shall i\b|should i\b|would you like|anything else)/iu;
 
 /** v3 exit: an earlier answer as its own words — without the lines that only stood for its cards (the note lists the cards). */
 function ownWords(text: string, memo: ToolTurnMemo | null): string {
