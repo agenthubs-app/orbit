@@ -1,10 +1,5 @@
-import { Redirect } from "expo-router";
-import { ApiSettingsScreen } from "../../src/screens/settings/ApiSettingsScreen";
+import { NsExternalAiSettingsScreen } from "../../src/ns/pages/settings/NsPreferenceScreens";
 import { withOrbitPrivateRoute } from "../../src/components/OrbitRouteAccessBoundary";
+import { withOnlineOnlyRoute } from "../../src/components/OnlineOnlyBoundary";
 
-function DevelopmentApiSettingsRoute() {
-  if (typeof __DEV__ === "undefined" || !__DEV__) return <Redirect href="/settings" />;
-  return <ApiSettingsScreen />;
-}
-
-export default withOrbitPrivateRoute(DevelopmentApiSettingsRoute);
+export default withOrbitPrivateRoute(withOnlineOnlyRoute(NsExternalAiSettingsScreen));

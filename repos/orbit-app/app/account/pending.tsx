@@ -1,4 +1,4 @@
-import { PendingScreen } from "../../src/screens/account-rights/PendingScreen";
+import { NsPendingDeletionScreen } from "../../src/ns/pages/settings/NsRightsScreens";
 import { withOnlineOnlyRoute } from "../../src/components/OnlineOnlyBoundary";
 
-export default withOnlineOnlyRoute(PendingScreen);
+export default withOnlineOnlyRoute(NsPendingDeletionScreen);

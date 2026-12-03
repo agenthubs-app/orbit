@@ -7,14 +7,14 @@
 
 | 归属 | 数量 |
 | --- | --- |
-| 能断网看（本地优先） | 41 |
+| 能断网看（本地优先） | 42 |
 | └ 由 Sprint 0108 实现 | 8 |
 | └ 由 Sprint 0118 实现 | 4 |
 | └ 由 Sprint 0119 实现 | 4 |
-| └ 由 Sprint 0131 实现 | 12 |
+| └ 由 Sprint 0131 实现 | 13 |
 | 只能在线 | 63 |
 | 不读账号数据（布局、跳转、本机设置） | 63 |
-| 合计（路由文件） | 167 |
+| 合计（路由文件） | 168 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -23,6 +23,7 @@
 
 | 路由 | 页面 | Sprint | 读取 | 断网时 |
 | --- | --- | --- | --- | --- |
+| `/settings/appearance` | 语言与外观（D3b 画板 66） | 0131 | 既有账号语言偏好；本机主题偏好 | 沿用本机语言与主题；账号语言同步沿用原 Provider |
 | `/settings` | 设置（语言、主题、系统权限、账户入口；R18a） | 0131 | 本机语言、外观、可用系统权限；账户行可读页面副本 self-profile | 本机设置照常可用；登出沿用未同步修改动作表 |
 | `/settings/iorbit` | iOrbit 使用的信息（R18a） | 0131 | 页面副本 self-profile；目标、记忆、搜索能力在线读取；语义搜索偏好仅本机 | 自我介绍副本可读；保存、AI 草稿和删除记忆需要联网 |
 | `/ai` | iOrbit（2026-11-30 NS 新风格 inbox-iorbit-mobile.html 画板 8–10：新しい会話 · 今月の会話 · 建议问题 · 会話；会話一覧整页） | 0118 | 域 ai-sessions（0118）；建议问题读页面副本 today-summary（0131）；按需「搜索更多」读 /api/ai/conversations/sessions；今月の会話 读 /api/account/usage（agent_chat，联网时）；NS 起不再读联系人数与计划概要（新稿没有） | 「截至」提示条；会话列表和今日摘要是本机副本；本机只搜标题、第一个问题和最近一条（页面写明）；提新问题需要联网 |
@@ -326,6 +327,7 @@
 | `app/settings.tsx` | `/settings` | local-first (0131) |
 | `app/settings/[section].tsx` | `/settings/:section` | device-only |
 | `app/settings/api.tsx` | `/settings/api` | device-only |
+| `app/settings/appearance.tsx` | `/settings/appearance` | local-first (0131) |
 | `app/settings/help.tsx` | `/settings/help` | device-only |
 | `app/settings/integrations.tsx` | `/settings/integrations` | online-only |
 | `app/settings/iorbit.tsx` | `/settings/iorbit` | local-first (0131) |

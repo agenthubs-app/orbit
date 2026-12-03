@@ -167,6 +167,7 @@ const expectedRoutes: readonly ExpectedRoute[] = [
 // These functional routes were integrated after the 58-route visual snapshot.
 // Inclusion here does not extend that snapshot's native acceptance evidence.
 const integratedFeatureRoutes = [
+  "/settings/appearance",
   // R18b public help/legal and settings aliases; no authenticated workspace content.
   "/help",
   "/legal/terms",

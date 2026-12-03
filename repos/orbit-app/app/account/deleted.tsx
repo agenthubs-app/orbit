@@ -1,3 +1,3 @@
-import { DeletedScreen } from "../../src/screens/account-rights/PendingScreen";
+import { NsDeletedAccountScreen } from "../../src/ns/pages/settings/NsRightsScreens";
 
-export default DeletedScreen;
+export default NsDeletedAccountScreen;

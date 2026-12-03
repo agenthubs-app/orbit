@@ -1176,6 +1176,14 @@ const deviceDraftWrite: ReadSurface = {
 };
 
 export const surfaces: readonly ReadSurface[] = [
+  // D3b: live authorization and notification settings are never persisted.
+  {"consumerFile": "src/ns/pages/settings/NsPreferenceScreens.tsx", "method": "GET", "endpointTemplate": "/api/agent/connections", "domainId": "agent-connections", "selector": "agent-connections:GET:/api/agent/connections", "schemaVersion": 1, "readPersistence": "online_only_secret", "mutationPolicy": "online_only", "binaryPolicy": "never_local"},
+  {"consumerFile": "src/ns/pages/settings/NsPreferenceScreens.tsx", "method": "DELETE", "endpointTemplate": "/api/agent/connections/:id", "domainId": "agent-connections", "selector": "agent-connections:DELETE:/api/agent/connections/:id", "schemaVersion": 1, "readPersistence": "online_only_secret", "mutationPolicy": "online_only", "binaryPolicy": "never_local"},
+  {"consumerFile": "src/ns/pages/settings/NsPreferenceScreens.tsx", "method": "GET", "endpointTemplate": "/api/inbox/delivery/preferences", "domainId": "notification-delivery", "selector": "notification-delivery:GET:/api/inbox/delivery/preferences", "schemaVersion": 1, "readPersistence": "online_only_secret", "mutationPolicy": "online_only", "binaryPolicy": "never_local"},
+  {"consumerFile": "src/ns/pages/settings/NsPreferenceScreens.tsx", "method": "POST", "endpointTemplate": "/api/inbox/delivery/preferences", "domainId": "notification-delivery", "selector": "notification-delivery:POST:/api/inbox/delivery/preferences", "schemaVersion": 1, "readPersistence": "online_only_secret", "mutationPolicy": "online_only", "binaryPolicy": "never_local"},
+  {"consumerFile": "src/ns/pages/settings/NsDeviceNotificationSettings.tsx", "method": "GET", "endpointTemplate": "/api/inbox/discovery/preferences", "domainId": "notification-discovery", "selector": "notification-discovery:GET:/api/inbox/discovery/preferences", "schemaVersion": 1, "readPersistence": "online_only_secret", "mutationPolicy": "online_only", "binaryPolicy": "never_local"},
+  {"consumerFile": "src/ns/pages/settings/NsDeviceNotificationSettings.tsx", "method": "POST", "endpointTemplate": "/api/inbox/discovery/preferences", "domainId": "notification-discovery", "selector": "notification-discovery:POST:/api/inbox/discovery/preferences", "schemaVersion": 1, "readPersistence": "online_only_secret", "mutationPolicy": "online_only", "binaryPolicy": "never_local"},
+
   // D3a: the settings usage/account readers reuse the existing account policy.
   surfaceFrom(["src/ns/pages/settings/NsSettingsScreens.tsx", "GET", "/api/account/me"]),
   surfaceFrom(["src/ns/pages/settings/NsSettingsScreens.tsx", "GET", "/api/account/usage"]),

@@ -118,6 +118,7 @@ export const APP_ROUTES = [
   "/settings",
   "/settings/[section]",
   "/settings/api",
+  "/settings/appearance",
   "/settings/help",
   "/settings/integrations",
   "/settings/iorbit",
