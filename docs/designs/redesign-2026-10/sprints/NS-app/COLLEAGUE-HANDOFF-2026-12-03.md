@@ -1,11 +1,11 @@
 # App 新风格 1:1 · 同事接手说明（2026-12-03）
 
-> 写给另一台 Mac mini 上接着做 App 新风格的同事。这边（李的机器，下称「主机」）同时在跑 A / B / C / D 组。
+> 写给另一台 Mac mini 上接着做 App 新风格的同事。这边（李的机器，下称「主机」）同时在跑 A / B / C 组。
 > 本文件是**分工的唯一依据**：要换范围、要碰对方的文件，先改这里的 §2 再动手。
 
 ## 0. 一句话
 
-把 Web 手机设计稿逐像素翻成 React Native 页面（`repos/orbit-app/src/ns/**`），浅色 + 深色两张都过原生像素门禁、并把路由切到新页面，才算完成。你负责 **E 组（登录・主办方）**，在自己的分支上做，主机这边复核后合并。
+把 Web 手机设计稿逐像素翻成 React Native 页面（`repos/orbit-app/src/ns/**`），浅色 + 深色两张都过原生像素门禁、并把路由切到新页面，才算完成。你负责 **E 组（登录・主办方）+ D 组大部分（検索・iOrbit・通知・全局状态・設定）**，约占剩余工作的一半多，在自己的分支上做，主机这边复核后合并。
 
 ## 1. 先读（按顺序）
 
@@ -19,7 +19,7 @@
    - 读取只取页面要显示的；没数据的块不画 / 空状态，**不编造**。
    - `docs/ui-preferences.md` 里的通用偏好。
 5. 最接近的已完成范例：`src/ns/pages/contact/`（View / Screen / model 分层）、`src/ns/pages/events/`（一级页 + 旧入口保留）、`src/ns/pages/task-todo/`。
-6. Web 同页实现（数据口径与取舍**和 Web 一致**）：`repos/orbits/app/(app)/app/orbit-ns/{auth,start,host,global}/`。
+6. Web 同页实现（数据口径与取舍**和 Web 一致**）：`repos/orbits/app/(app)/app/orbit-ns/{auth,start,host,global,overlays,iorbit,inbox,settings}/`。
 
 ## 2. 分工（不重复、不冲突的边界）
 
@@ -31,10 +31,14 @@
 | **E 组 24–38**（はじめの 2 ステップ `/start`、主催者公開ページ `/o/`、ヘルプ・404・メンテナンス） | 15 | **同事** |
 | **E 组 39–77**（主催一级列表、イベントを作成、運営：概要・マッチング・参加者・受付・申込設定・レポート・共同運営者・主催者ページ） | 39 | **同事** |
 | E 组 15–23（引導 3 步） | 9 | 主机（引导文件主机上有别的会话未提交改动，避免冲突） |
-| A 人脈二级 / B イベント二级 / C Task 二级 / D 全局浮层・設定 / F App 独有 | — | 主机 |
+| **D 组 overlays-settings-mobile.html 1–21 + 91**（検索、iOrbit 会話・文脈・上限・不可用） | 22 | **同事** |
+| **D 组 22–40**（通知、Toast、状态条、骨架、RetryCard、404、エラー境界、頭像メニュー） | 19 | **同事** |
+| **D 组 49–78**（アカウント、プラン、iOrbit が使う情報、定期タスク、連携、外部 AI、日程、通知設定、言語と外観、書き出し、退会、ヘルプ、権限） | 30 | **同事** |
+| D 组 41–42、86–90（ホーム編集・ウィジェット）、43–48（設定一覧・プロフィール）、79–85（面談・マッチング情報の確認） | 18 | 主机（分别和首页收尾 N1、主机未提交的资料改动、Task 日历、资料匹配字段重叠） |
+| A 人脈二级 / B イベント二级 / C Task 二级 / F App 独有 | — | 主机 |
 | 共用层 `src/ns/{tokens,theme,NsText,components,controls,NsTabScreen,NsTabBar,NsStackScreen,human,avatar-*,self-avatar,fonts*,inter-coverage}.ts(x)` | — | 主机（见 §4） |
 
-同事合计 **68 张画板**。建议切成 4 批（每批一个 brief，做完一批提交一批）：
+同事合计 **E 68 + D 71 = 139 张画板**（剩余约 266 张的一半多）。先 E 后 D，建议切成 7 批（每批一个 brief，做完一批提交一批）：
 
 | 批 | 画板 | App 路由（现有，含查询参数要保留） | Web 参照 |
 |---|---|---|---|
@@ -42,8 +46,11 @@
 | E2 起步・公开页・帮助 | 24–38 | `start`、`o/[slug]`、`help`、`settings/help`、`[...legacy]`（404）、`maintenance` | `orbit-ns/start/`、`orbit-ns/global/` |
 | E3 主催列表・作成 | 39–46 | `events/center`、`events/center/new`、`events/center/profiles*` | `orbit-ns/host/` |
 | E4 運営 | 47–77 | `events/[id]/operations`（+ `roles`、`check-in`、`admission`、`experience`） | `orbit-ns/host/` |
+| D1 検索・iOrbit | D 1–21、91 | `search`、`chat/[id]`、`ai/[id]`、`agent/actions`（iOrbit 一级页 `src/ns/pages/iorbit/` 已完成，只**新增状态**，不改已过门禁的画面） | `orbit-ns/overlays/`、`orbit-ns/iorbit/` |
+| D2 通知・全局状态 | D 22–40 | `inbox/notifications*`、`inbox/sources`、`settings/notifications*`、全局 Toast / 状态条 / 骨架 / 404 / 错误边界、头像菜单 | `orbit-ns/overlays/`、`orbit-ns/global/` |
+| D3 設定 | D 49–78 | `account`、`settings/[section]`、`settings/{iorbit,tasks,integrations,api,schedule,notifications,privacy,help}`、`account/{exports,deletion,deleted,permissions,change-password}` | `orbit-ns/settings/` |
 
-E 组做完后**不要自己往下接别的组**：告诉李，主机在本节追加下一块再开。
+以上做完后**不要自己往下接别的组**：告诉李，主机在本节追加下一块再开。主机这边的顺序：C4 → N1 → C5，A3 → A2 → B1 → B 其余 → F → E 15–23 → D 主机部分。
 
 ## 3. 分支与同步
 
@@ -61,11 +68,11 @@ E 组做完后**不要自己往下接别的组**：告诉李，主机在本节�
 
 ## 4. 不冲突规则（重要）
 
-1. **只改自己范围的文件。** 新页面放 `src/ns/pages/<auth|start|host|host-ops>/`，新组件放新文件 `src/ns/auth-components.tsx`、`src/ns/host-components.tsx`；showcase `app/showcase/ns/<页>.tsx`；fixture `fixtures/ns-<页>-mobile.ts`；门禁 `scripts/visual/ns-views/<页>.json` + `-attribution.json`；文案 `src/i18n/{ja,zh,en}/<authNs|hostNs>.ts`（新分文件）；测试 `tests/ns-<页>-*.test.ts`。
+1. **只改自己范围的文件。** 新页面放 `src/ns/pages/<auth|start|host|host-ops>/`，新组件放新文件 `src/ns/{auth,host,overlays,settings}-components.tsx`；D 组页面放 `src/ns/pages/{search,notifications,settings}/`；showcase `app/showcase/ns/<页>.tsx`；fixture `fixtures/ns-<页>-mobile.ts`；门禁 `scripts/visual/ns-views/<页>.json` + `-attribution.json`；文案 `src/i18n/{ja,zh,en}/<authNs|hostNs>.ts`（新分文件，如 `authNs` / `hostNs` / `overlaysNs` / `settingsNs`）；测试 `tests/ns-<页>-*.test.ts`。
 2. **共用层不改。** 缺能力：先在自己的组件文件里实现；确实是共用件的 bug，写进本目录 `COLLEAGUE-ISSUES.md`（没有就新建）并告诉李，由主机改，你合并后再用。
    例外（小且必要）：给共用件**新增可选参数、默认行为不变**，单独一个提交，提交说明写「shared:」，并在 ISSUES 里记一行。
 3. **共用登记文件只在末尾追加，用注释圈出来**：`src/view-models/app-routes.ts`、`scripts/page-offline-inventory.ts`、`tests/app-wide-route-coverage.test.ts`、`src/i18n/copy-kinds.ts`、`src/data/offline-read/route-domain-inventory.ts`。
-   追加块前后加 `// NS-E (colleague) start` / `// NS-E (colleague) end`。合并冲突时**两边都保留**；`docs/offline/page-inventory.md` 是生成的，冲突时直接重新生成（`npx tsx scripts/page-offline-inventory.ts`，以脚本实际用法为准）。
+   追加块前后加 `// NS colleague start` / `// NS colleague end`。合并冲突时**两边都保留**；`docs/offline/page-inventory.md` 是生成的，冲突时直接重新生成（`npx tsx scripts/page-offline-inventory.ts`，以脚本实际用法为准）。
 4. 不碰：Web 仓库 `repos/orbits/**`（只读参照）、`src/api/**`、`app/_layout.tsx`、`src/i18n/*/index.ts`、`modules/**`、`ios/**`、`package.json`。
 5. **删旧屏**前先 `node .gitnexus/run.cjs impact "<符号>" --direction upstream --repo .`；索引崩了就 `rg -n "<符号>" repos/orbit-app` 列出全部引用方写进报告。拿不准不删，写进报告。
 
