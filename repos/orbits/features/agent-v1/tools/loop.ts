@@ -34,6 +34,7 @@ import { webAfterClick, webQuestionOf, webSourcesLine } from "./web";
 import type { ToolCardRecord } from "./writes";
 import { planTurnCard } from "./cards";
 import { withStoredContactMethods } from "./contact-cards";
+import { asideToKeep, folded, withoutRepeats, wordsOf } from "./repeats";
 
 export const TOOL_LOOP_LIMITS = { modelCalls: 8, toolCalls: 10, turnMs: 30_000 } as const;
 const RESULT_CHARS = 12_000;
@@ -278,9 +279,10 @@ const LIST_CARDS = 3;
  * paragraphs / points, the cited records as cards (in time order for a list, five shown, "还有 N 条" for the rest; for a
  * list right after the lead), lines that only repeat a card left out, web sources linked last. Refs written inside the
  * text are taken out and cited. The older blocks shape is read the same way. The model's text beside the reply call
- * (`aside`) is the answer when the reply has no words of its own — never when it holds tool-call markup.
+ * (`aside`) is the answer when the reply has no words of its own — never when it holds tool-call markup; v3b: beside a
+ * reply with words, only its sentences the reply does not say are kept, and no sentence of the answer is said twice.
  */
-function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside = "", options: { codeLead?: boolean } = {}): Built {
+function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside = "", options: { codeLead?: boolean; keptAside?: string } = {}): Built {
   const language: Language = args.language === "ja" || args.language === "en" || args.language === "zh" ? args.language : fallback;
   const cited: string[] = [];
   const cite = (refs: unknown) => {
@@ -325,16 +327,26 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
     }
   }
   cite(args.refs);
-  // the model's words beside the reply call open the answer when the reply has no conclusion of its own and does not
-  // already say them (v2 core: Haiku often writes the conclusion there and the details in the reply)
-  if (aside.trim() && !lead) {
-    const asideMarkup = hasToolMarkup(aside);
+  // v3b: the model's words beside the reply call (this step's, else those beside a reply that was sent back). When the
+  // reply has no words of its own, they are the answer. When it has, only what the reply does not already say is kept,
+  // before the reply's text (where the model wrote it); an aside that re-words the reply is dropped whole.
+  const askQuestion = typeof args.ask === "string" ? args.ask : typeof (args.ask as { question?: unknown } | undefined)?.question === "string" ? (args.ask as { question: string }).question : "";
+  const replyWords = [lead, wordsOf(body), askQuestion].filter(Boolean).join("\n");
+  const asideText = aside || options.keptAside || "";
+  if (asideText.trim()) {
+    const asideMarkup = hasToolMarkup(asideText);
     if (asideMarkup) emitTrace({ type: "tools.aside_markup_dropped" });
-    const own = asideMarkup ? "" : clean(aside);
-    const said = normalizedWords(body.map((block) => (block.type === "paragraph" || block.type === "conclusion" ? block.text : block.type === "points" ? block.items.map((point) => point.text).join("") : "")).join(""));
-    if (own && !/[:：]\s*$/u.test(own) && !said.includes(normalizedWords(leadSentence(own)[0]))) {
-      emitTrace({ type: "tools.aside_text_kept" });
-      body.unshift(...textBlocks(own, language));
+    const own = asideMarkup ? "" : clean(asideText);
+    if (own && !replyWords.trim()) {
+      if (!/[:：]\s*$/u.test(own)) {
+        emitTrace({ type: "tools.aside_text_kept" });
+        body.unshift(...textBlocks(own, language));
+      }
+    } else if (own) {
+      const { kept, saidShare } = asideToKeep(own, replyWords);
+      emitTrace({ said: Math.round(saidShare * 100) / 100, type: kept ? "tools.aside_text_merged" : "tools.aside_text_dropped" });
+      // an explicit conclusion stays the lead; the aside's own lines come right before the reply's text
+      if (kept) body.unshift(...textBlocks(kept, language));
     }
   }
   // ONE lead sentence: the given conclusion, else the first sentence of the first paragraph
@@ -374,12 +386,28 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
   }
   const hasText = Boolean(lead) || rest.length > 0;
   if (!lead && records && options.codeLead) lead = CARDS_LEAD[language];
-  const blocks: AgentAnswerBlockContract[] = lead ? [{ text: lead, type: "conclusion" }] : [];
+  const assembled: AgentAnswerBlockContract[] = lead ? [{ text: lead, type: "conclusion" }] : [];
   const list = shownCards.length >= LIST_CARDS;
-  if (records && list) blocks.push(records);
-  blocks.push(...rest);
-  if (records && !list) blocks.push(records);
+  if (records && list) assembled.push(records);
+  assembled.push(...rest);
+  if (records && !list) assembled.push(records);
+  // v3b: no sentence said twice in the answer
+  const unique = withoutRepeats(assembled);
+  if (unique.dropped) emitTrace({ dropped: unique.dropped, type: "tools.repeated_sentences_dropped" });
+  const blocks = unique.blocks;
   // the text version, line for line in the blocks' order
+  const { cardLines, lines } = linesOf(blocks, language);
+  // v2 web: the web pages the answer is built on, as links the user can open (code lists them; the model may forget)
+  const sources = blocks.length ? webSourcesLine(turn, lines.join("\n"), language) : null;
+  if (sources) {
+    blocks.push({ text: sources, type: "paragraph" });
+    lines.push(sources);
+  }
+  return { blocks, cardLines, dropped, hasText, language, refs, ...(sources ? { sources } : {}), text: lines.join("\n") };
+}
+
+/** The text version of blocks, line for line in their order (cards as one line each, also listed apart). */
+function linesOf(blocks: readonly AgentAnswerBlockContract[], language: Language): { lines: string[]; cardLines: string[] } {
   const lines: string[] = [];
   const cardLines: string[] = [];
   for (const block of blocks) {
@@ -391,19 +419,27 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
       cardLines.push(...own);
     }
   }
-  // v2 web: the web pages the answer is built on, as links the user can open (code lists them; the model may forget)
-  const sources = blocks.length ? webSourcesLine(turn, lines.join("\n"), language) : null;
-  if (sources) {
-    blocks.push({ text: sources, type: "paragraph" });
-    lines.push(sources);
-  }
-  return { blocks, cardLines, dropped, hasText, language, refs, ...(sources ? { sources } : {}), text: lines.join("\n") };
+  return { cardLines, lines };
+}
+
+/**
+ * v3b: the answer without the sentences that repeat the question asked after it (the model often writes its question
+ * both in text and in ask). The web sources line stays last; nothing else moves.
+ */
+function withoutQuestionEcho(built: Built, question: string): Built {
+  const unique = withoutRepeats(built.blocks, [question]);
+  if (!unique.dropped) return built;
+  emitTrace({ dropped: unique.dropped, type: "tools.question_echo_dropped" });
+  const { cardLines, lines } = linesOf(unique.blocks, built.language);
+  return { ...built, blocks: unique.blocks, cardLines, text: lines.join("\n") };
 }
 
 /** v3: the reply's answer with one more sentence at its end (a question that was an offer, said as a plain sentence). */
 function withSentence(built: Built, sentence: string): Built {
   const text = stripMarkdown(stripInternals(stripToolMarkup(sentence)).text, built.language);
   if (!text) return built;
+  // v3b: an offer the answer already says is not said again
+  if (folded(text) && folded(built.text).includes(folded(text))) return built;
   const sources = built.blocks.at(-1);
   const isSources = sources?.type === "paragraph" && built.text.endsWith(sources.text) && /https?:\/\//u.test(sources.text);
   const blocks = isSources ? [...built.blocks.slice(0, -1), { text, type: "paragraph" as const }, sources!] : [...built.blocks, { text, type: "paragraph" as const }];
@@ -892,7 +928,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
    */
   const considerReply = async (args: ReplyArgs, aside: string, stepIssues: readonly string[]): Promise<{ done: true } | { sendBack: string }> => {
     await admitCitable(turn, log, [...citedRefsOf(args), ...optionRefsOf(args.ask)]);
-    let candidate = buildReply(turn, args, fallbackLanguage, aside || keptAside);
+    let candidate = buildReply(turn, args, fallbackLanguage, aside, { keptAside });
     if (candidate.dropped.length) emitTrace({ dropped: candidate.dropped, type: "tools.citation_dropped" });
     if (stepIssues.length && !replySentBack && canSendBack()) {
       replySentBack = true;
@@ -919,7 +955,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       }
       if (!candidate.blocks.length) return { sendBack: "the reply has no text; write the answer in text" };
       // sent back once already: the cards go out with code's one-line lead
-      candidate = buildReply(turn, args, fallbackLanguage, aside || keptAside, { codeLead: true });
+      candidate = buildReply(turn, args, fallbackLanguage, aside, { codeLead: true, keptAside });
     }
     // v2 core: the answer and ONE question in the same turn — a held item's question (built by code, with refs) first;
     // otherwise the reply's own optional ask.
@@ -1048,7 +1084,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
             keepAside(result.content);
             if (parsed.salvage) {
               await admitCitable(turn, log, citedRefsOf(parsed.salvage));
-              const rough = buildReply(turn, parsed.salvage, fallbackLanguage, result.content || keptAside);
+              const rough = buildReply(turn, parsed.salvage, fallbackLanguage, result.content, { keptAside });
               if (rough.hasText) draft = rough;
             }
             results.set(call.id, JSON.stringify({ error: parsed.error }));
@@ -1102,14 +1138,16 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   const webAsk = webQuestionOf(turn, finalBuilt?.language ?? fallbackLanguage);
   if (webAsk && finalAsked?.source !== "held" && !finalAsked?.options.some((option) => option.ref)) finalAsked = { ...webAsk, source: finalAsked?.source === "ask_user" ? "ask_user" : "reply" };
   // v3 exit: the reply's own question stays a question (waiting for the user, with options) only when something of this
-  // turn is unsettled; otherwise it is an offer ("anything else? / want me to …") and is said as a plain sentence at the
-  // end of the answer, with no waiting state.
+  // turn is unsettled or (v3b) it is a clarification of the request (isClarification); otherwise it is an offer
+  // ("anything else? / want me to …") and is said as a plain sentence at the end of the answer, with no waiting state.
+  // A question that stays one is not also said in the answer above it.
   let delivered = finalBuilt;
   if (finalAsked?.source === "reply" && finalAsked !== null && delivered && !webAsk && !unsettled(turn, finalAsked, log)) {
-    emitTrace({ type: "tools.offer_said_as_sentence" });
+    emitTrace({ kind: finalAsked.kind ?? null, type: "tools.offer_said_as_sentence" });
     delivered = withSentence(delivered, finalAsked.question);
     finalAsked = null;
   }
+  if (finalAsked && delivered) delivered = withoutQuestionEcho(delivered, finalAsked.question);
   return deliver(turn, input, { asked: finalAsked, built: delivered, earlierCards: cards, failure, fallbackLanguage, log, modelCalls, toolCalls });
 }
 
@@ -1126,8 +1164,23 @@ function unsettled(turn: ToolTurn, asked: Asked, log: TurnLog): boolean {
   if (turn.held.some((held) => !turn.proposed.includes(held.item))) return true;
   if (turn.peopleCandidates.some((group) => group.length > 1)) return true;
   if (log.proposalIssues.length) return true;
+  return isClarification(turn, asked);
+}
+
+/**
+ * v3b: is the reply's question a clarification — the user's request has two or more readings (or targets) that lead
+ * to different answers or actions, and the question asks which one — rather than an offer of more help? The model says
+ * so with ask.kind ("clarify" | "offer"); a clarification is kept as a question even with yes / no options (confirming
+ * one reading). Without a kind, code decides from the options: two or more different records, or two or more
+ * alternatives with their own keys (ids), are readings to choose between; in a turn that proposed changes, two or
+ * more alternatives that are not yes / no are too. Anything else is an offer.
+ */
+function isClarification(turn: ToolTurn, asked: Asked): boolean {
+  if (asked.kind === "offer") return false;
+  if (asked.kind === "clarify") return true;
   if (new Set(asked.options.flatMap((option) => (option.ref ? [option.ref] : []))).size >= 2) return true;
   const choices = asked.options.filter((option) => !YES_NO.test(normalized(option.label)));
+  if (new Set(choices.flatMap((option) => (option.id ? [option.id] : []))).size >= 2) return true;
   return turn.intents.length > 0 && choices.length >= 2;
 }
 
@@ -1155,6 +1208,8 @@ interface Asked {
   options: { label: string; ref?: string; id?: string }[];
   /** held: built by code for an item a function held; reply: the reply's own ask; ask_user: a question alone. */
   source: "held" | "reply" | "ask_user";
+  /** v3b: what the model says its question is — a clarification of the request, or an offer of more help (reply's ask). */
+  kind?: "clarify" | "offer";
 }
 
 /** The first held item not settled since, as code asks it: its question and options (records by ref, plain choices by key). */
@@ -1172,7 +1227,8 @@ function optionRefsOf(raw: unknown): string[] {
 
 /** A question the model wrote (ask_user, or reply's ask): options point only at records read (or cited earlier) this turn. */
 function questionOf(turn: ToolTurn, raw: unknown): Omit<Asked, "source"> | { error: string } {
-  const args = (typeof raw === "string" ? { question: raw } : raw && typeof raw === "object" ? raw : {}) as { question?: unknown; options?: unknown };
+  const args = (typeof raw === "string" ? { question: raw } : raw && typeof raw === "object" ? raw : {}) as { question?: unknown; options?: unknown; kind?: unknown };
+  const kind = args.kind === "clarify" || args.kind === "offer" ? args.kind : undefined;
   const options = (Array.isArray(args.options) ? args.options : []).flatMap((item) => {
     const option = item as { label?: unknown; ref?: unknown; id?: unknown };
     const id = typeof option?.id === "string" && OPTION_KEY.test(option.id) ? option.id : undefined;
@@ -1187,7 +1243,7 @@ function questionOf(turn: ToolTurn, raw: unknown): Omit<Asked, "source"> | { err
   // v2 fix: call markup in the question never reaches the user
   const question = typeof args.question === "string" ? stripInternals(stripToolMarkup(args.question)).text.trim() : "";
   if (!question) return { error: "question is required" };
-  return { options: options.slice(0, 5).map((option) => ({ ...option, label: stripToolMarkup(option.label) || option.label })), question };
+  return { options: options.slice(0, 5).map((option) => ({ ...option, label: stripToolMarkup(option.label) || option.label })), question, ...(kind ? { kind } : {}) };
 }
 
 const normalized = (text: string) => text.normalize("NFKC").toLocaleLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
