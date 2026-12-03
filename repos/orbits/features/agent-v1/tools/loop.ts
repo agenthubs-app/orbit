@@ -248,33 +248,70 @@ export function leadSentence(text: string): [string, string] {
 }
 
 const normalizedWords = (text: string) => text.normalize("NFKC").toLocaleLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
-/** Date and time words a line about a card may add without adding anything the card does not show. */
-const CARD_WORDS = /\d|截止|计划日?|期限|予定日?|due|planned|星期.|周[一二三四五六日天]|[月火水木金土日]曜日?|mon|tue|wed|thu|fri|sat|sun|年|月|日|号|时|點|点|分|全天|終日|allday|今天|明天|今日|明日|today|tomorrow/gu;
+/*
+ * v5b (fix 1): what a line may add to a card's own words (title, time, place, company) and still only repeat it — date
+ * and time expressions (never every number) and a few date / status words, at most two characters of anything else.
+ * New beside a card: a number that is no date (an amount, a count), a fee word, a repeat rule (每周 / 毎週 / weekly), a
+ * weekday not tied to a date, a person's name, more than two other characters.
+ */
+const CJK = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}";
+/** Spaces next to a digit, a CJK character or a date sign go ("11 月 21 日", "15:00 – 15:45", "Dec 12"). */
+const LOOSE_SPACE = new RegExp(`\\s+(?=[\\d${CJK}(（:：–—\\-~〜～/])|(?<=[\\d${CJK})）:：–—\\-~〜～/])\\s+`, "gu");
+const WEEKDAY_CJK = "(?:星期[一二三四五六日天]|[周週][一二三四五六日天]|[月火水木金土日]曜日?)";
+const WEEKDAY_EN = "(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)";
+const WEEKDAY = `(?:${WEEKDAY_CJK}|${WEEKDAY_EN}|(?:mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)\\.?)`;
+const MONTH = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?";
+const DAY_PART = `(?:\\d{4}[年/.-]\\d{1,2}[月/.-]\\d{1,2}[日号號]?|\\d{4}年\\d{1,2}月|\\d{1,2}月\\d{1,2}[日号號]?|\\d{1,2}[/-]\\d{1,2}(?![\\d:])|\\d{4}年|\\d{1,2}月(?![\\d个個])|\\d{1,2}[日号號](?!間)|${MONTH},?\\d{1,2}(?:st|nd|rd|th)?(?:,?\\d{4})?|\\d{1,2}(?:st|nd|rd|th)?${MONTH}(?:,?\\d{4})?)`;
+const DAYTIME = "(?:上午|下午|晚上|早上|中午|凌晨|傍晚|午前|午後)";
+const CLOCK = `(?:${DAYTIME}?\\d{1,2}[:：]\\d{2}(?:am|pm)?|${DAYTIME}?\\d{1,2}[时時点點](?:\\d{1,2}分|半)?|\\d{1,2}(?::\\d{2})?(?:am|pm))`;
+/** A day (with its weekday), a weekday right before a clock time (never after 每 / 毎 / 隔 / every), a clock time or a range. */
+const DATE_TIME = new RegExp(`${DAY_PART}(?:\\(?${WEEKDAY}\\)?)?|(?<!(?:每|毎|隔|every\\s?))\\(?${WEEKDAY}\\)?(?=${CLOCK})|${CLOCK}(?:(?:[-–—~〜～]|至|到|から|to)${CLOCK})?`, "giu");
+/** Date and status words a line about a card may add (the card shows the date; overdue, no date, passed). */
+const CARD_WORDS = /截止日?期?|计划日?是?|計画日?|期限切れ|期限なし|期限|締切|予定日?|まで|から|开始|開始|due|planned|全天|終日|allday|今天|明天|今日|明日|today|tomorrow|已?逾期了?|已?过期|已过|已经过了|未逾期|没逾期|未过期|无日期|没有日期|日付なし|overdue|nodate|undated/gu;
+/** New beside a card: a number left (no date), a fee, a repeat rule, a weekday not tied to a date. */
+const NEW_WORDS = new RegExp(`\\d|免费|免費|收费|收費|付费|付費|無料|无料|有料|円|日元|元|¥|\\$|free|paid|每[周週天日月年]|每星期|毎[週日月年]|隔[周週]|weekly|daily|monthly|every|${WEEKDAY_CJK}|${WEEKDAY_EN}`, "iu");
+/** A placeholder for a date or time expression (kept through normalizedWords: a control character). */
+const AT = "\u0000";
 
-/** v5a: status words a line may add about cards without saying more than they show (overdue, no date). */
-const STATUS_WORDS = /已?逾期|已?过期|未逾期|没逾期|未过期|无日期|没有日期|不定期|期限切れ|期限なし|日付なし|overdue|notoverdue|nodate|undated/gu;
+/** A text as repeatsCard compares it: date and time expressions as one placeholder, then no spaces or punctuation. */
+function cardWordsOf(text: string): string {
+  return normalizedWords(text.normalize("NFKC").toLocaleLowerCase().replace(LOOSE_SPACE, "").replace(DATE_TIME, AT));
+}
 
 /**
- * v3: a line that only repeats a card (its title, with its time or company) — the card already shows it. v5a: also a
- * line that strings several cards together ("逾期：A（计划日 11/10）；B（截止 11/14）") and adds only status words.
+ * v3: a line that only repeats a card (its title, with its time, place or company) — the card already shows it. v5b
+ * (fix 1): only date and time expressions are taken out (an amount or a count stays a number), and what is left may
+ * hold no number, fee, repeat rule (每周 / 毎週 / weekly), weekday on its own or person's name (people: the names known
+ * this turn), and at most two other characters. A line naming several cards ("逾期：A；B") is never a repeat (it groups them).
  */
-export function repeatsCard(line: string, cards: readonly AgentAnswerRecordContract[]): boolean {
-  const said = normalizedWords(line);
-  for (const card of cards) {
-    const title = normalizedWords(card.title);
-    if (title.length < 2 || !said.includes(title)) continue;
-    let rest = said.replace(title, "");
-    for (const extra of [card.top, card.sub]) if (extra) rest = rest.replace(normalizedWords(extra), "");
-    if (rest.replace(CARD_WORDS, "").length <= 4) return true;
+export function repeatsCard(line: string, cards: readonly AgentAnswerRecordContract[], people: Iterable<string> = []): boolean {
+  const said = cardWordsOf(line);
+  const named = cards.filter((card) => {
+    const title = cardWordsOf(card.title);
+    return title.replaceAll(AT, "").length >= 2 && said.includes(title);
+  });
+  // a title inside a longer named title is that one (团队周会 in 团队周会筹备)
+  const own = named.filter((card) => !named.some((other) => other !== card && cardWordsOf(other.title).includes(cardWordsOf(card.title))));
+  if (own.length !== 1) return false;
+  const card = own[0];
+  let rest = said.replace(cardWordsOf(card.title), AT);
+  // the card's other lines, as a whole and in their parts ("公司 · 职位")
+  for (const extra of [card.top, card.sub]) {
+    if (!extra) continue;
+    for (const part of [extra, ...extra.split(/\s*[·・|｜]\s*/u)]) {
+      const words = cardWordsOf(part).replaceAll(AT, "");
+      if (words.length >= 2) rest = rest.replace(words, AT);
+    }
   }
-  const named = cards.filter((card) => normalizedWords(card.title).length >= 2 && said.includes(normalizedWords(card.title)));
-  if (named.length < 2) return false;
-  let rest = said;
-  for (const card of [...named].sort((a, b) => normalizedWords(b.title).length - normalizedWords(a.title).length)) {
-    rest = rest.replace(normalizedWords(card.title), "");
-    for (const extra of [card.top, card.sub]) if (extra) rest = rest.replace(normalizedWords(extra), "");
+  rest = rest.replaceAll(AT, "").replace(CARD_WORDS, "");
+  if (NEW_WORDS.test(rest)) return false;
+  for (const name of people) {
+    for (const part of [name, ...name.split(/\s+/u)]) {
+      const words = normalizedWords(part);
+      if (words.length >= 2 && rest.includes(words)) return false;
+    }
   }
-  return rest.replace(STATUS_WORDS, "").replace(CARD_WORDS, "").length <= 4;
+  return rest.length <= 2;
 }
 
 /** The time a card sorts by in a list: a schedule item's or event's start, a to-do's deadline (else its planned day), the day of an attendance. */
@@ -466,7 +503,8 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
   // shows that list as its cards — not the few refs the model happened to name (up to LIST_CARDS_MAX; a line says how many
   // of how many when fewer are shown). Not for a pick / rank (the refs are the choice there).
   let listNote: string | undefined;
-  const statedText = [lead, wordsOf(body)].join("\n");
+  // v5b (fix 2): only a count in the conclusion sentence (not one said on the side: "另有 9 条已逾期")
+  const statedText = lead;
   let stated = choosing || turn.intents.length || !LIST_QUESTION.test(message) ? null : statedList(readsOf.get(turn) ?? [], statedText, turn.views);
   // a "how many" question answered with a number alone stays a number (no cards) unless the answer cites some of the list
   if (stated && HOW_MANY.test(message) && !cited.some((ref) => stated!.refs.includes(ref))) stated = null;
@@ -476,12 +514,21 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
     const own = cited.filter((ref) => turn.views.get(ref)?.kind === kind).length;
     if (own > 0 && own < stated.refs.length && totalClaims(statedText).some((claim) => claim.value === own)) stated = null;
   }
+  // v5b (fix 2): not when the model cites records of that kind outside the list (it means another set of them)
   if (stated) {
-    const others = cited.filter((ref) => !stated.refs.includes(ref) && turn.views.get(ref)?.kind !== turn.views.get(stated.refs[0])?.kind);
+    const kind = turn.views.get(stated.refs[0])?.kind;
+    if (cited.some((ref) => turn.views.get(ref)?.kind === kind && !stated!.refs.includes(ref))) stated = null;
+  }
+  if (stated) {
+    // v5b (fix 2): the list's cards are only ever added — every card the model cited stays
+    const kind = turn.views.get(stated.refs[0])?.kind;
     const before = cited.length;
-    cited.splice(0, cited.length, ...stated.refs.slice(0, LIST_CARDS_MAX), ...others);
-    if (cited.length !== before) emitTrace({ cards: Math.min(stated.refs.length, LIST_CARDS_MAX), cited: before, total: stated.total, type: "tools.stated_list_carded" });
-    const shown = Math.min(stated.refs.length, LIST_CARDS_MAX);
+    const own = cited.filter((ref) => turn.views.get(ref)?.kind === kind);
+    const list = stated.refs.slice(0, LIST_CARDS_MAX);
+    const merged = [...list, ...own.filter((ref) => !list.includes(ref))];
+    cited.splice(0, cited.length, ...merged, ...cited.filter((ref) => turn.views.get(ref)?.kind !== kind));
+    if (cited.length !== before) emitTrace({ cards: merged.length, cited: before, total: stated.total, type: "tools.stated_list_carded" });
+    const shown = merged.length;
     if (shown < stated.total) listNote = LIST_NOTE[language](stated.total, shown);
   }
   // v4a (P2): "pick N people": only the people get cards (the rest stays in the words)
@@ -507,6 +554,7 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
   const records = recordsBlock(cards, language);
   // lines that only repeat a card are left to the card
   const shownCards = records && records.type === "records" ? records.items : [];
+  const people = [...turn.names.values()];
   const rest: AgentAnswerBlockContract[] = [];
   // v4a (P2): a list is kept whole or left out whole — never half of its points; the line that led into what was left
   // to the cards does not end on a colon
@@ -517,16 +565,16 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
   };
   for (const block of body) {
     if (shownCards.length && block.type === "points") {
-      const repeated = block.items.filter((point) => repeatsCard(`${point.head ?? ""}${point.text}`, shownCards)).length;
-      // v5a (fix 7): more than half of the points only repeat cards — the whole list is left to the cards
-      if (repeated * 2 > block.items.length) {
-        if (repeated < block.items.length) emitTrace({ items: block.items.length, repeated, type: "tools.mostly_repeated_list_dropped" });
+      const repeated = block.items.filter((point) => repeatsCard(`${point.head ?? ""}${point.text}`, shownCards, people)).length;
+      // v5b (fix 1): only a list whose every point repeats a card is left to the cards (v4a's rule; v5a's "more than half"
+      // dropped names, fees and weekly rules the cards do not show)
+      if (repeated === block.items.length) {
         leftToCards();
         continue;
       }
       if (repeated) emitTrace({ kept: block.items.length, repeated, type: "tools.partial_list_kept_whole" });
       rest.push(block);
-    } else if (shownCards.length && block.type === "paragraph" && repeatsCard(block.text, shownCards)) {
+    } else if (shownCards.length && block.type === "paragraph" && repeatsCard(block.text, shownCards, people)) {
       leftToCards();
       continue;
     } else rest.push(block.type === "conclusion" ? { text: block.text, type: "paragraph" } : block);

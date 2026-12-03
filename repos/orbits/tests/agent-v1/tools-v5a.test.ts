@@ -207,7 +207,7 @@ test("fix 8: with another item on the waiting card, the new card carries only th
 
 test("decisions 2–5 are in the fixed rules; prompt version tools@v5a", () => {
   const { fixed } = systemPromptParts({ locale: "zh", now: NOW, state: "", timeZone: "Asia/Tokyo" });
-  assert.equal(TOOLS_PROMPT_VERSION, "tools@v5b-B");
+  assert.equal(TOOLS_PROMPT_VERSION, "tools@v5b");
   assert.match(fixed, /pick directly and say in one sentence which criteria you used/u);
   assert.match(fixed, /offer a web search in one sentence; do not search the web unless the user asks/u);
   assert.match(fixed, /last contact with someone counts notes about them too/u);
@@ -349,15 +349,16 @@ test("a stated count larger than what was read: the cards read and \"共 N 条�
 
 /* ── after the paid check: a point that strings several cards together ─ */
 
-test("a point that only strings several cards together (with overdue / no-date words) repeats them; one that adds a reason does not", async () => {
+// v5b (fix 1): a point naming several cards groups them ("逾期：A；B") — never a repeat any more (HBB-037)
+test("a point that strings several cards together is not a repeat (v5b); one that adds a reason is not either", async () => {
   const { repeatsCard } = await import("../../features/agent-v1/tools/loop");
   const cards = [
     { id: "a", kind: "todo", title: "给李薇寄样片", top: "计划日 11月10日（周二）" },
     { id: "b", kind: "todo", title: "跟进田中的分期方案", top: "截止 11月14日（周六）18:00" },
     { id: "c", kind: "todo", title: "约山本吃饭" },
   ] as never[];
-  assert.equal(repeatsCard("逾期：给李薇寄样片（计划日 11月10日周二，已过期）；跟进田中的分期方案（截止 11月14日周六 18:00，已逾期一天）。", cards), true);
-  assert.equal(repeatsCard("未逾期：约山本吃饭（无日期）；给李薇寄样片。", cards), true);
+  assert.equal(repeatsCard("逾期：给李薇寄样片（计划日 11月10日周二，已过期）；跟进田中的分期方案（截止 11月14日周六 18:00，已逾期一天）。", cards), false);
+  assert.equal(repeatsCard("未逾期：约山本吃饭（无日期）；给李薇寄样片。", cards), false);
   assert.equal(repeatsCard("给李薇寄样片和跟进田中的分期方案都卡在对方没回邮件，这周要催一下。", cards), false);
 });
 

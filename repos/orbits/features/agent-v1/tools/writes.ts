@@ -96,7 +96,26 @@ async function peopleOf(turn: ToolTurn, value: unknown): Promise<{ id: string; n
   return out;
 }
 
+/** v5b (fix 4): the items a propose_* call proposed again word for word this turn (said once, not put on the card twice). */
+const againOf = new WeakMap<ToolTurn, string[]>();
+
+/** An item's content as a key: every field in a fixed order. */
+function contentKey(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(contentKey).join(",")}]`;
+  if (value && typeof value === "object") return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${contentKey((value as Record<string, unknown>)[key])}`).join(",")}}`;
+  return JSON.stringify(value) ?? "null";
+}
+
 function push(turn: ToolTurn, intent: CardOperationIntent, line: string, op: Record<string, unknown> = {}): void {
+  // v5b (fix 4): an item identical to one already on this turn's card (any propose_*, a new contact the user called new
+  // included) counts once
+  const keyOf = (item: CardOperationIntent) => contentKey({ ...item, partId: undefined, timeZone: undefined });
+  const key = keyOf(intent);
+  if (turn.intents.some((other) => keyOf(other) === key)) {
+    againOf.set(turn, [...(againOf.get(turn) ?? []), line]);
+    emitTrace({ capability: (intent as { capability?: string }).capability, type: "tools.same_proposal_once" });
+    return;
+  }
   // v2 core: the card shows times in the user's zone (to-dos and private events too, not the deployment's)
   const item = { ...intent, partId: "p1", timeZone: turn.timeZone } as CardOperationIntent;
   turn.intents.push(item);
@@ -124,9 +143,14 @@ type HeldWords = { zh: string; ja: string; en: string };
 /** v2 core: code asks a held item's question itself (with refs) — the model's reply carries the rest of the answer. */
 const HELD_ASK = "Code asks the user this item's question (with its options) after your answer: finish with reply for everything else, do not ask it yourself and never say it is on the card. If the user's words already settle it, propose it again settled.";
 
-async function done(turn: ToolTurn, count: number, held: readonly Held[] = []): Promise<Record<string, unknown>> {
+async function done(turn: ToolTurn, proposedCount: number, held: readonly Held[] = []): Promise<Record<string, unknown>> {
   // v3 cards: which item of a card still waiting each new item replaces (a `revises` that names none clearly is an error)
   const waiting = (await placeNew(turn)) ?? {};
+  // v5b (fix 4): items this call proposed again word for word are on the card once (not counted as added)
+  const again = againOf.get(turn) ?? [];
+  againOf.delete(turn);
+  const count = proposedCount - again.length;
+  const once = again.length ? { already_on_card: again, already_on_card_note: "These were already on this turn's card (proposed earlier this turn, the same in every field): they are on the card once, not twice. Mention each once." } : {};
   const added = count - held.length;
   for (const item of held) turn.held.push({ choices: item.choices, item: item.item, optionIds: item.choices.flatMap((option) => (option.id && !option.ref ? [option.id] : [])), question: item.question });
   const rest = restOf.get(turn) ?? [];
@@ -136,10 +160,10 @@ async function done(turn: ToolTurn, count: number, held: readonly Held[] = []): 
   // v5a (fix 8): changes taken back off the card still waiting (the user asked for the old value again)
   const taken = withdrawnItems(turn).map((item) => item.text);
   const withdrawn = taken.length ? { withdrawn_from_waiting_card: taken, withdrawn_note: "These items are taken off the card that was waiting for confirmation (the record keeps its saved value; nothing changes for them). Code tells the user the card changed; say they are removed, never that something was changed." } : {};
-  if (!held.length && count <= 0 && taken.length) return { card_items_so_far: turn.proposed, ok: true, proposed_now: 0, ...withdrawn, ...batch, ...waiting };
-  if (!held.length) return { card_items_so_far: turn.proposed, note: "Added to this turn's confirmation card. Nothing is written until the user presses the card's confirm button; say so, do not say it is done.", ok: true, proposed_now: count, ...withdrawn, ...batch, ...waiting };
+  if (!held.length && count <= 0 && taken.length) return { card_items_so_far: turn.proposed, ok: true, proposed_now: 0, ...once, ...withdrawn, ...batch, ...waiting };
+  if (!held.length) return { card_items_so_far: turn.proposed, note: "Added to this turn's confirmation card. Nothing is written until the user presses the card's confirm button; say so, do not say it is done.", ok: true, proposed_now: Math.max(0, count), ...once, ...withdrawn, ...batch, ...waiting };
   const shown = held.map(({ choices: _choices, question, ...item }) => ({ ...item, question: question.en }));
-  return { card_items_so_far: turn.proposed, held: shown, note: `${added ? `${added} item(s) added to the card. ` : ""}The held item(s) are NOT on the card. ${HELD_ASK}`, ok: added > 0, proposed_now: added, ...batch, ...waiting };
+  return { card_items_so_far: turn.proposed, held: shown, note: `${added ? `${added} item(s) added to the card. ` : ""}The held item(s) are NOT on the card. ${HELD_ASK}`, ok: added > 0, proposed_now: added, ...once, ...batch, ...waiting };
 }
 
 const quoteOf = (title: string): HeldWords => ({ en: `"${title}"`, ja: `「${title}」`, zh: `「${title}」` });

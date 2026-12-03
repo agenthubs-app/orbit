@@ -5,7 +5,7 @@
  */
 import { OPP_PROMPT_LINE } from "./opp-text";
 
-export const TOOLS_PROMPT_VERSION = "tools@v5b-B";
+export const TOOLS_PROMPT_VERSION = "tools@v5b";
 
 /** The write rules (v2 core: in the system prompt, since every function is offered from the first call). */
 export const CHANGE_RULES = [

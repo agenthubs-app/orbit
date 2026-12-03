@@ -234,19 +234,35 @@ export async function agenda(turn: ToolTurn, args: Args): Promise<Record<string,
     list.push(compact({ ...entry.item, body: undefined, created: undefined, description: undefined, details: clip(entry.item.details, 60), notes: clip(entry.item.notes, 60), type: entry.type }));
     byDay.set(entry.day, list);
   }
-  const free = bool(args.free_slots) ? ((await freeTime(turn, { from, min_minutes: num(args.min_minutes), to, working_hours: str(args.working_hours) })).days as { day: string; free: unknown }[]) : null;
+  const free = bool(args.free_slots) ? ((await freeTime(turn, { from, min_minutes: num(args.min_minutes), to, working_hours: str(args.working_hours) })).days as FreeDay[]) : null;
   return compact({
     window: { from: localWhen(dayFrom, turn.timeZone, false), to: localWhen(dayTo, turn.timeZone, false) },
     counts: { schedule: schedule.total, events: events.length, todos_due_or_planned: todoCount.total, overdue_todos_before_today: overdue, repeating_occurrences: schedule.views.filter((view) => typeof view.fields.recurrence === "string").length },
     days: [...byDay].map(([day, items]) => ({ day: localWhen(day, turn.timeZone, false), items })),
     ...(entries.length > SHOWN ? { note_more: `${entries.length - SHOWN} more items in the window are not shown: narrow the window.` } : {}),
     clashes: clashes.length ? clashes.slice(0, 10) : undefined,
-    free_slots: free ? free.map((day) => ({ day: day.day, free: day.free })) : undefined,
+    free_slots: free ? free.map((day) => ({ day: day.day, free: day.free, ...hoursVerdict(day.busy) })) : undefined,
+    ...(free ? { free_answer: freeAnswer(free) } : {}),
     todo_dates: todos.length ? TODO_DATES : undefined,
     ...notReadable(counts.withheld + (todoCount.withheld ?? 0) + schedule.withheld),
     ...(notRead.length ? { not_read: notRead, not_read_note: "A record of this kind the user @-mentioned is not available now; this kind was not listed." } : {}),
     note: "What is on = schedule items (repeats expanded), the user's registered, private and attended events, and open to-dos due or planned in the window. Other people's calendars are not visible. Mention a clash or a near deadline in one sentence.",
   });
+}
+
+type FreeDay = { day: string; free: unknown; busy: { from: string; to: string; title: string }[] };
+
+/** v5b (fix 6): whether a day's hours asked about hold anything (code says it; the model starts its answer from it). */
+function hoursVerdict(busy: FreeDay["busy"]): Record<string, unknown> {
+  return busy.length ? { in_these_hours: `${busy.length} item(s): ${busy.map((item) => `${item.from}–${item.to} ${item.title}`).join("; ")}`, fully_free: false } : { in_these_hours: "nothing", fully_free: true };
+}
+
+/** v5b (fix 6): the answer to "am I free" for the hours asked about, in the window — start with it. */
+export function freeAnswer(days: readonly FreeDay[]): string {
+  const busy = days.filter((day) => day.busy.length);
+  if (!busy.length) return "Free: nothing is on in these hours on any day of the window (other people's calendars are not visible). Start your answer with this.";
+  const count = busy.reduce((sum, day) => sum + day.busy.length, 0);
+  return `Not fully free: ${count} item(s) in these hours (${busy.map((day) => day.day).join(", ")}); the free slots around them are listed. Start your answer with this (not "yes").`;
 }
 
 /** A bound on a local midnight compares as a day (planned days are stored as "YYYY-MM-DD", deadlines as instants). */
@@ -324,6 +340,23 @@ async function searchKind(turn: ToolTurn, kind: Kind, text: string, options: { c
   return { catalogListed: catalog.listed, catalogTotal: catalog.total, extra: { catalog_upcoming: catalog.total, catalog_first: catalog.views.map((view) => view.ref) }, read: own.length + catalog.views.length, total: own.length, views: [...own.slice(0, FIRST), ...catalog.views], withheld: counts.withheld };
 }
 
+/**
+ * v5b (fix 6): how many records of a kind match the words — counts only, nothing read (the same scope and deny list as
+ * searchKind). Events are left out (the user's own events are matched in code, not counted by a query).
+ */
+async function countKind(turn: ToolTurn, kind: Exclude<Kind, "events">, text: string): Promise<number> {
+  const { records, scope } = requireRecords(turn);
+  const denied = deniedOf(records);
+  if (kind === "contacts") return contactQueryOf(turn).count(scope, { text }, denied);
+  if (kind === "notes") return (await records.source.count(scope, { ...MEMO_DOMAIN.specOf({ operation: "list", order: "newest", query: "list" } as ReadInput), denied, text: { paths: "search_text", value: text } })).total;
+  if (kind === "todos") {
+    const base = TODO_DOMAIN.specOf({ operation: "list", query: "list" } as ReadInput);
+    const equals = [...(base.equals ?? [])].filter((item) => !(item.paths.length === 1 && item.paths[0].join(".") === "task.status"));
+    return (await records.source.count(scope, { ...base, denied, equals: [...equals, { paths: [["task", "status"]], value: "open" }], text: { paths: "search_text", value: text } })).total;
+  }
+  return (await records.source.count(scope, { collection: "personal_schedule_items", denied, order: { direction: "desc", paths: [["startsAt"]] }, text: { paths: [["title"], ["notes"], ["location"]], value: text } })).total;
+}
+
 export async function searchRecords(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
   const text = str(args.text) ?? str(args.query);
   if (!text) throw new ToolArgumentError("text is required: the word(s) to look for (a company, project, place, topic or name)");
@@ -368,8 +401,12 @@ export async function searchRecords(turn: ToolTurn, args: Args): Promise<Record<
     }));
     out[kind] = compact({ total: hit.total, first: items, ...(hit.extra ?? {}), ...notReadable(hit.withheld), ...(hit.total > hit.views.length && kind !== "events" ? { more: `${hit.total - Math.min(hit.total, FIRST)} more: read them with the list function of this kind and text "${used}"` } : {}) });
   }
+  // v5b (fix 6): a search limited to some kinds also says how many of the other kinds match (counted, not read)
+  const others = asked.length ? KINDS.filter((kind): kind is Exclude<Kind, "events"> => kind !== "events" && !wanted.includes(kind) && !turn.unavailableKinds.has(KIND_OF_REFERENCE[kind])) : [];
+  const counted = Object.fromEntries((await Promise.all(others.map(async (kind) => [kind, await countKind(turn, kind, used).catch(() => 0)] as const))).filter(([, count]) => count > 0));
   return compact({
     searched_for: used,
+    ...(Object.keys(counted).length ? { other_kinds_not_read: counted, other_kinds_note: `Matches in kinds you did not ask for (open to-dos counted): counted only, NOT read. If they may matter to the question (a to-do to prepare for a meeting, a note about it), search again with those kinds.` } : {}),
     ...(used !== text ? { note_spelling: `Nothing matched "${text}" as typed; these are the matches for "${used}".` } : {}),
     ...out,
     ...(skipped.length ? { not_searched: skipped, not_searched_note: "A record of this kind the user referred to is not available now; it was not searched for." } : {}),
@@ -386,7 +423,7 @@ const SUMMARY_MAX = 12;
 /**
  * Several people in one call (instead of about_person one by one): per person the profile line (company, title, place,
  * industry, relationship tier), the last contact (a note or an interaction, with its date — notes count, decision
- * 2026-12-04), the newest linked note's gist and the open to-dos (up to 3). Narrow reads per person (one note, one
+ * 2026-12-04), the newest linked note's gist, the newest interaction's gist when it is another record (v5b) and the open to-dos (up to 3). Narrow reads per person (one note, one
  * interaction, three to-dos), the same scope and deny list as every read; other people on those records are counted,
  * never looked up; contact methods never.
  */
@@ -423,10 +460,13 @@ export async function peopleSummary(turn: ToolTurn, args: Args): Promise<Record<
     keepViews(turn, [...notes.views, ...interactions.views, ...open.views], { list: false });
     const item = await itemOf(turn, view, { extra: factsExtra(fact, turn) });
     const latest = notes.views[0] ? await itemOf(turn, notes.views[0], { onlyPerson: id }) : null;
+    // v5b (fix 3): the newest interaction's content too (already read for last_contact) when it is not the newest note
+    const talk = interactions.views[0] && interactions.views[0].ref !== notes.views[0]?.ref ? await itemOf(turn, interactions.views[0], { onlyPerson: id }) : null;
     const contact = lastContactOf(turn, notes.views, interactions.views);
     people.push(compact({
       ...item,
       last_contact: contact ? { kind: contact.kind, on: contact.on, ref: contact.ref, title: contact.title } : "none recorded",
+      latest_interaction: talk ? { body: clip(talk.body, 120), channel: (talk.interaction as { channel?: unknown } | undefined)?.channel, on: (talk.interaction as { when?: unknown } | undefined)?.when ?? talk.written, ref: talk.ref, title: talk.title } : undefined,
       latest_note: latest ? { body: clip(latest.body, 120), ref: latest.ref, title: latest.title, written: latest.written } : undefined,
       notes: notes.total,
       open_todo_items: await Promise.all(open.views.map(async (todo) => {
@@ -442,6 +482,6 @@ export async function peopleSummary(turn: ToolTurn, args: Args): Promise<Record<
     // the refs given are never echoed (one may be another account's): only how many were not found
     not_found: notFound.length ? notFound.length : undefined,
     ...(asked.length > SUMMARY_MAX ? { not_read: asked.length - SUMMARY_MAX, not_read_note: `At most ${SUMMARY_MAX} people per call: call again for the rest.` } : {}),
-    note: "last_contact counts notes about the person too (say whether it is a note or an interaction, and its date). For one person's whole picture (all notes, interactions, upcoming items, duplicates) use about_person.",
+    note: "last_contact counts notes about the person too (say whether it is a note or an interaction, and its date). latest_note is the newest note linked to them; latest_interaction the newest recorded call / meeting / message with them when that is another record — read both. For one person's whole picture (all notes, interactions, upcoming items, duplicates) use about_person.",
   });
 }

@@ -43,9 +43,9 @@ test("a list answer (zh): the lead first, then the cards in time order, then the
   assert.equal(result.blocks[1].type, "records", "a list: the cards right after the lead");
   const titles = (result.blocks[1] as unknown as { items: { title: string }[] }).items.map((item) => item.title);
   assert.deepEqual(titles, ["准备复盘材料", "季度复盘", "供应商会议"], "time order");
-  // v5a (fix 7): two of the three points only repeat a card (more than half) — the whole list is left to the cards
-  assert.equal(result.blocks.filter((block) => block.type === "points").length, 0);
-  assert.doesNotMatch(result.text, /复盘前一天/u);
+  // v4a (P2), again in v5b (fix 1): all or nothing — two of the three points only repeat a card, one adds something: the list stays whole
+  assert.match(result.text, /・供应商会议 11月19日（周四）14:00\n・季度复盘 11月17日（周二）\n/u);
+  assert.match(result.text, /复盘前一天要把上季度数字整理好/u, "a line that adds something is kept");
   assert.deepEqual(blocksInSync(result), []);
 });
 
