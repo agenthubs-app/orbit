@@ -9,6 +9,7 @@ let browser: Browser;
 let script: string;
 const organizer = JSON.parse(readFileSync(new URL("./fixtures/host/organizer.json", import.meta.url), "utf8"));
 const state = `
+import { View } from "react-native";
 const state = window.uiFixture;
 state.calls = [];
 state.toasts = [];
@@ -29,6 +30,7 @@ const api = {
 };
 export const useHostApi = () => api;
 export const useOrbitApiClient = () => client;
+export const useOrbitApiBaseUrl = () => ({ baseUrl: client.baseUrl, ready: true });
 export const useRouter = () => router;
 export const useLocalSearchParams = () => state.params;
 export const useOrbitAuthSession = () => ({
@@ -38,22 +40,23 @@ export const useToast = () => ({ success: text => state.toasts.push(text), error
 export const signupVisitorId = async () => "fixture";
 export const setStringAsync = async (url) => { state.copied = url; return true; };
 export const useSafeAreaInsets = () => ({ top: 47, left: 0, right: 0, bottom: 34 });
+export const SafeAreaView = View;
 `;
 
 test.before(async () => {
   script = await bundleScenarios(`
 import { createRoot } from "react-dom/client";
 import { UiPortalHost } from "./src/components/ui/Portal";
-import { NsPublicScreen } from "./src/ns/pages/public/NsPublicScreen";
-createRoot(document.getElementById("root")).render(<UiPortalHost><NsPublicScreen /></UiPortalHost>);
+import PublicRoute from "./app/o/[slug]";
+createRoot(document.getElementById("root")).render(<UiPortalHost><PublicRoute /></UiPortalHost>);
 `, [{
     name: "public-route-boundaries",
     setup(plugin) {
-      const filter = /^(expo-router|expo-clipboard|react-native-safe-area-context|.*\/(AuthSessionProvider|useOrbitApiClient|host-api|signup-funnel))$/;
+      const filter = /^(expo-router|expo-clipboard|react-native-safe-area-context|.*\/(ApiBaseUrlProvider|AuthSessionProvider|useOrbitApiClient|host-api|signup-funnel))$/;
       plugin.onResolve({ filter }, () => ({ path: "state", namespace: "e2-public" }));
       plugin.onResolve({ filter: /components\/ui$/ }, (args) => args.importer.endsWith("/NsPublicScreen.tsx")
         ? { path: "state", namespace: "e2-public" } : undefined);
-      plugin.onLoad({ filter: /.*/, namespace: "e2-public" }, () => ({ contents: state, loader: "js" }));
+      plugin.onLoad({ filter: /.*/, namespace: "e2-public" }, () => ({ contents: state, loader: "js", resolveDir: process.cwd() }));
     },
   }]);
   browser = await launch();

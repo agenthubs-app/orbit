@@ -60,4 +60,5 @@ export const publicNs = {
   "publicNs.thursday": "Thu",
   "publicNs.friday": "Fri",
   "publicNs.saturday": "Sat",
+  "publicNs.month": "{m}",
 } as const;

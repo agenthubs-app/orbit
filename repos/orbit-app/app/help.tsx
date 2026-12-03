@@ -1,5 +1,5 @@
-import { PublicInfoScreen } from "../src/screens/public/PublicInfoScreen";
+import { NsHelpScreen } from "../src/ns/pages/help/NsHelpScreen";
 
 export default function HelpRoute() {
-  return <PublicInfoScreen kind="help" />;
+  return <NsHelpScreen />;
 }

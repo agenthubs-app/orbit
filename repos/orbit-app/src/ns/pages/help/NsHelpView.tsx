@@ -36,7 +36,7 @@ export function NsHelpView({ t, language, query, onQuery, onLogin, onTerms, onPr
           returnKeyType="search" value={query} onChangeText={onQuery} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} style={[s.input, !focused && { color: "transparent" }]} />
       </View>
     </View>
-    <SectionLabel spread title={t("publicInfo.faqTitle")} {...(results.length ? { end: language === "ja" ? `${results.length}件` : language === "zh" ? `${results.length} 条` : String(results.length) } : {})} />
+    <SectionLabel spread title={t("publicInfo.faqTitle")} {...(results.length ? { end: helpCopy(language, "count").replace("{n}", String(results.length)) } : {})} />
     <PageCard>
       {results.length ? results.map((entry) => <View key={entry.id}>
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: open === entry.id }} onPress={() => setOpen(open === entry.id ? null : entry.id)} style={s.row}>

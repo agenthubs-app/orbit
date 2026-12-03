@@ -3407,5 +3407,7 @@ export const appCopyKinds: readonly (readonly [pattern: string, kind: string])[]
   ["publicNs.saturday", "label"],
   ["helpNs.contact", "sentence"],
   ["helpNs.noResults", "label"],
+  ["helpNs.count", "label"],
+  ["publicNs.month", "label"],
   // NS colleague end
 ];

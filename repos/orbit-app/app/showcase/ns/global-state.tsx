@@ -16,7 +16,7 @@ export default function NsGlobalStateShowcaseRoute() {
   const shell = data.signedIn ? {
     searchLabel: t("network.ns.shellSearch"), onSearch: noop,
     inboxLabel: t("network.ns.shellInbox"), inboxUnread: true, onInbox: noop,
-    meLabel: t("network.ns.shellMe"), meInitial: "佐", onMe: noop,
+    meLabel: t("network.ns.shellMe"), meInitial: data.meInitial, onMe: noop,
   } : undefined;
   return <NsNotFoundView t={t} {...(shell ? { shell } : {})} onHome={noop} onHelp={noop} onLogin={noop} />;
 }

@@ -60,4 +60,5 @@ export const publicNs = {
   "publicNs.thursday": "四",
   "publicNs.friday": "五",
   "publicNs.saturday": "六",
+  "publicNs.month": "{m}月",
 } as const;

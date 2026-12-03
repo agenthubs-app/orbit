@@ -42,7 +42,7 @@ function buildOrganizer(data: OrganizerPublicResponse, language: OrbitLanguage, 
       const date = dayLabel(event.startsAt, language);
       return {
         id: event.eventId, title: event.title, href: event.href,
-        month: parts ? language === "en" ? new Intl.DateTimeFormat("en", { month: "short", timeZone: "Asia/Tokyo" }).format(new Date(event.startsAt)) : `${parts.month}月` : null,
+        month: parts ? language === "en" ? new Intl.DateTimeFormat("en", { month: "short", timeZone: "Asia/Tokyo" }).format(new Date(event.startsAt)) : publicCopy(language, "month").replace("{m}", String(parts.month)) : null,
         day: parts ? String(parts.day) : null,
         when: date ? `${date}${language === "en" ? " " : ""}${hostTime(event.startsAt)}` : null,
         venue: event.venue?.trim() || null,
@@ -140,9 +140,9 @@ function OrganizerRoute({ slug, followIntent }: { slug: string; followIntent: st
     } catch { toast.error(publicCopy(language, "copyFailed")); }
   }
 
-  async function share(href: string) {
+  async function share(href: string, title: string) {
     const target = base + href;
-    try { await Share.share({ message: target, url: target }); }
+    try { await Share.share({ message: `${title}\n${target}`, url: target, title }); }
     catch { await copy(target, publicCopy(language, "shared")); }
   }
 
@@ -176,7 +176,7 @@ function OrganizerRoute({ slug, followIntent }: { slug: string; followIntent: st
       terms: () => router.push("/legal/terms"),
       privacy: () => router.push("/legal/privacy"),
       event: (event) => router.push((owner ? `/events/${encodeURIComponent(event.id)}/operations` : appEventHref(event.href)) as Href),
-      share: (event) => void share(event.href),
+      share: (event) => void share(event.href, event.title),
       past: (event) => router.push(`/events/${encodeURIComponent(event.id)}` as Href),
       more: () => setExpanded(true),
       ...(owner && data ? { edit: () => router.push(`/events/center/profiles/${encodeURIComponent(data.profile.profileId)}` as Href) } : {}),

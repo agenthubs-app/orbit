@@ -1,4 +1,4 @@
 import { withOrbitPrivateRoute } from "../src/components/OrbitRouteAccessBoundary";
-import { StartGuideScreen } from "../src/screens/guide/StartGuideScreen";
+import { NsStartScreen } from "../src/ns/pages/start/NsStartScreen";
 
-export default withOrbitPrivateRoute(StartGuideScreen);
+export default withOrbitPrivateRoute(NsStartScreen);
