@@ -166,6 +166,9 @@ export function buildEvalEnvironment(processEnv: Record<string, string | undefin
     ORBIT_AGENT_V1_MODE: fileEnv.ORBIT_AGENT_V1_MODE?.trim() || "on",
     // AG09: the web is on in the eval; every search and fetch is answered from recorded replays (eval-preload.cjs).
     ORBIT_AGENT_WEB: fileEnv.ORBIT_AGENT_WEB?.trim() || "on",
+    // 2026-12-03: the product's web provider is Anthropic by default; the eval's replays are recordings of the DeepSeek
+    // Search/Fetch endpoints, so the eval pins that request shape. Nothing reaches DeepSeek: an unrecorded call is refused.
+    ORBIT_AGENT_WEB_PROVIDER: fileEnv.ORBIT_AGENT_WEB_PROVIDER?.trim() || "deepseek",
     ORBIT_LOCAL_EXPORT_STORAGE_DIR: paths.exportsDir,
     ORBIT_BATCH_UPLOAD_DIR: paths.batchUploads,
     ORBIT_EXPO_PUSH_ENDPOINT: `http://127.0.0.1:${port}/__agent-eval/push/expo/send`,

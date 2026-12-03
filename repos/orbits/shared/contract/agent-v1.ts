@@ -145,7 +145,9 @@ export interface AgentAnswerContract {
 /** AG09：联网的记录。被拦下的检索词不在这里（只按规则编号记在服务端）。 */
 export interface AgentWebResultContract {
   /** 实际发给搜索供应商的检索词，原样。 */
-  queries: readonly { text: string; sentAt: string; provider: "deepseek" }[];
+  /** 2026-12-03：联网默认走 Anthropic。已安装的 App 只认 "deepseek"，所以服务端暂时仍发 "deepseek"（固定标签，不代表实际供应商）；
+   *  新版 App 两个都接受，等它发布后服务端才改发 "anthropic"。实际供应商记在服务端的联网记录里。 */
+  queries: readonly { text: string; sentAt: string; provider: "deepseek" | "anthropic" }[];
   /** 这一轮打开（或试着打开）的网页：sourceRef, url, title, snippet|excerpt, sourceDate?, fetchedAt, readStatus。 */
   pages: readonly AgentWebPageContract[];
 }

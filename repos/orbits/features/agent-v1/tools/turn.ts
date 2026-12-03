@@ -51,7 +51,7 @@ export interface ToolTurn {
   helperCalls: { used: number; limit: number };
   sessionState: AgentSessionState | null;
   memory: AgentMemorySnapshot | null;
-  web: { queries: { text: string; sentAt: string; provider: "deepseek" }[]; pages: import("../../../shared/contract/agent-v1").AgentWebPageContract[] };
+  web: { queries: { text: string; sentAt: string; provider: typeof import("../web/tool-types").WIRE_WEB_PROVIDER }[]; pages: import("../../../shared/contract/agent-v1").AgentWebPageContract[] };
   /** The request's web ledger, opened on the first web call. */
   webRequest?: import("../web/service").RequestWeb;
   fetchImplementation?: typeof fetch;
