@@ -16,13 +16,14 @@
 | E4a 運営概要・マッチング | auth-host 47–59 | 58/58，198 条 ≤1px | `/events/[id]/operations` 概要・マッチング段已切，其余段暂用旧页 | 287064adf · ec270fd62 · 379933aa9 · 2fae67b0d |
 | E4b 参加者・受付（View） | auth-host 60–67 | 46/46，228 条 ≤1px | `?seg=people` 已切 | 0e44077e7 · b31048619 · 7cf05e15a · f841f0436 |
 | E4b2 受付真实入口 | auth-host 65–67 | 24/24，132 条 ≤1px | `/operations/check-in` 已切（local-first 不变，`useHostCheckIn` 共用） | 5b04e4e0a · 270730cd4 |
-| E4c 申込設定・レポート・共同運営者・主催者ページ | auth-host 68–77 | 54/54，158 条 ≤1px | `?seg=setup`、`?seg=report` 已切；共同運営者改整页 `/operations/cohosts`；主催者ページ只做画面，入口仍 PC | 56c5ba361 · 复核提交 |
+| E4c 申込設定・レポート・共同運営者・主催者ページ | auth-host 68–77 | 54/54，158 条 ≤1px | `?seg=setup`、`?seg=report` 已切；共同運営者改整页 `/operations/cohosts`；主催者ページ只做画面，入口仍 PC | 56c5ba361 · dd8b4d8e8 |
+| E3c 封面拖动调位置（ISSUES #6） | auth-host 44–46（像素不变） | 24/24 + 主催列表回归 28/28，≤1px | 建活动手选新封面可上下拖，上传带 focusY | 286f5e8cf · 复核提交 |
 
 各批复核细节见 `reports/E1-REPORT.md`、`E2-REPORT.md`、`E3-REPORT.md` 末尾「协调者复核」。
 
 ## 进行中
 
-- **封面拖动调焦点（ISSUES #6）**，之后 N1。
+- **N1 截断省略号根因（共用层）**：改完要把所有已完成套件复跑一遍。
 
 ## 已定的产品决定
 

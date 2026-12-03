@@ -44,3 +44,12 @@ GitNexus 使用本批 App 开工快照。上游遍历因工具的只读限制降
 证据归档于 `/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3c/`。该目录的 `final-native/` 包含两套原图、三联图、门禁结果、逐区 3× 像素比对和逐带复量。复量先按门禁坐标裁 1170 px 宽原图，再在 ±4 设备像素内求每带的最小 RGB 绝对差，平手时取位移较小者。
 
 交互和回归日志为 `red.log`、`dimensions-red.log`、`focused-final.log`、`regression-baseline.log`、`regression-final.log`、`tsc-baseline.log`、`tsc-final.log` 和 `copy-after.log`。GitNexus 原始结果为 `impact/`、`detect-final.json`。
+
+## 协调者复核（2026-12-04）
+
+- **范围**：12 个文件都在 brief 允许范围内；`host-create-api.ts` 没动，上传仍走 `uploadCover(id, image, focusY)`，只是传进去的值从固定 0.5 改成状态里的 focusY。
+- **算法**：`host-create-cover-focus.ts` 的 `dragFocus` 与 Web `CoverField.tsx` 逐行相同。缩略图按 44×44 框换算，与渲染尺寸一致。
+- **可拖条件**：只有本次手选的新封面可拖；从海报读出的封面、已保存封面、忙碌、冲突、确认层打开、无编辑权限时不可拖。拖动时页面滚动暂停，松手恢复。
+- **门禁**：我重跑 host-create 24/24、host-center 回归 28/28；3x 复量 44 + 73 条全部 ≤1 px。
+- **测试**：host-create / host-center / 硬编码 / 路由覆盖 / 离线清单 44/45，唯一失败是已有 `agent-ledger.ts` 46 > 42；tsc 只有已知 `ios-scene-lifecycle-config.test.ts:47`。
+- **环境**：Codex 在自己的会话里重启过 Metro :8093，会话结束后 Metro 跟着退出，我复跑前重新拉起。以后 brief 写明：Metro 由协调会话维护，执行者发现它停了就报告，不要自己起。

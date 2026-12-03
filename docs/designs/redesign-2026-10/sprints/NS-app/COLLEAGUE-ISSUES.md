@@ -38,7 +38,7 @@
 - 测试期望改了：App `skeleton-japanese`、`task-container`、`ink-signal-shell`；Web `copy-qa/shared-copy`、`ui/orbit-2026-shell`、`ui/orbit-2026-ui-render`、`pages/app-tasks-container`。Web 那 4 个 45 项中 44 过，唯一失败「old signed-in top bar … no references left」撤掉本改动后同样失败（原有）。
 - **请主机注意**：Web 页面里如果还有写死的「Task」日文/中文文字（不走 shared copy 的），需要 Web 会话自查；合并后带 Tab 栏的页面门禁要按新设计稿复跑。
 
-## 6. E3b 封面拖动调焦点未做（2026-12-04）
+## 6. E3b 封面拖动调焦点未做（2026-12-04） — **已做（E3c，286f5e8cf）**
 
 App 建活动上传封面时 focusY 固定 0.5。Web NS 表单可在封面上拖动调整（`repos/orbits/app/(app)/app/orbit-ns/host/form/form-live.ts` `cropCover` / `dragFocus`）。画板无可见入口，门禁不受影响。计划在 E4 之后由我补上（PanResponder，同 Web 的 dragFocus 算法）。
 
