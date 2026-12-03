@@ -159,6 +159,7 @@ export const APP_ROUTES = [
   "/showcase/ns/task-calendar",
   "/showcase/ns/task-detail",
   "/showcase/ns/task-plan",
+  "/showcase/ns/task-plan-flow",
   "/showcase/ns/task-todo",
   "/start",
   "/task",
