@@ -30,6 +30,7 @@ import { decodeCursor, encodeCursor, keepViews, localDay, newToolTurn, ToolArgum
 import { webAfterClick, webQuestionOf, webSourcesLine } from "./web";
 import type { ToolCardRecord } from "./writes";
 import { planTurnCard } from "./cards";
+import { withStoredContactMethods } from "./contact-cards";
 
 export const TOOL_LOOP_LIMITS = { modelCalls: 8, toolCalls: 10, turnMs: 30_000 } as const;
 const RESULT_CHARS = 12_000;
@@ -893,7 +894,8 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
     }
   }
   const clarifications: AgentClarificationContract[] = [];
-  let blocks = built?.blocks ?? [];
+  // v3: contact cards show the stored phone / e-mail (written by code; never in the text or anything the model is sent)
+  let blocks = await withStoredContactMethods(turn, built?.blocks ?? [], language);
   let text = built?.text ?? "";
   if (asked) {
     const question = stripMarkdown(asked.question, language);
