@@ -283,7 +283,7 @@ const LIST_CARDS = 3;
  */
 export const ASKS_TO_CHOOSE = /挑|选出|选几|选一|帮我选|排序|排个|排一下|排名|推荐|推薦|最值得|优先|優先|哪[几幾].{0,6}最|おすすめ|オススメ|選んで|選ぶ|選び|順位|ランキング|\brank|\brecommend|\bpick\b|\bchoose\b|\bprioriti[sz]e|\btop\s*\d|\bbest\b|\bshortlist/iu;
 /** v4a (P2): … and what to choose is people ("挑三个人", "誰に会うべき", "which 3 people"). */
-export const CHOOSE_PEOPLE = /[0-9一二两兩三四五六七八九十几幾]+\s*(?:个人|個人|位|名(?!字)|人)|哪些人|哪几位|哪幾位|谁|誰|何人|\b\d+\s+(?:people|persons|contacts)\b|\bwho\b|\bwhich (?:people|contacts|persons)\b/iu;
+export const CHOOSE_PEOPLE = /[0-9一二两兩三四五六七八九十几幾]+\s*(?:个人|個人|位|名(?!字)|人)|[0-9一二两兩三四五六七八九十几幾]+\s*(?:个|個)?[^，。,.、？?！!\n]{0,12}(?:人(?!数)|联系人|聯絡人|人脉|人脈|連絡先)|哪些人|哪几位|哪幾位|谁|誰|何人|\b\d+\s+(?:people|persons|contacts)\b|\bwho\b|\bwhich (?:people|contacts|persons)\b/iu;
 
 /** A record's own name as a card shows it: a person's name, a to-do's / schedule item's / event's / note's title. */
 function recordName(view: RecordView): string {
@@ -412,14 +412,15 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
   }
   // v4a (P2): the model's own answer as written, for the next turns' history (code's cuts below are not in it)
   const said = linesOf([...(lead ? [{ text: lead, type: "conclusion" as const }] : []), ...body], language).lines.join("\n");
-  // v4a (P2): records the text names exactly but the refs left out become cards too
-  const named = namedRecords(turn.views, [lead, wordsOf(body)].join("\n"), cited);
+  const message = turn.input.message;
+  const choosing = ASKS_TO_CHOOSE.test(message);
+  // v4a (P2): records the text names exactly but the refs left out become cards too — not when the user asked Orbit to
+  // choose: then the refs are the choice, and the text also names what was not chosen (and why)
+  const named = choosing ? [] : namedRecords(turn.views, [lead, wordsOf(body)].join("\n"), cited);
   if (named.length) {
     emitTrace({ added: named.length, type: "tools.named_records_carded" });
     cited.push(...named);
   }
-  const message = turn.input.message;
-  const choosing = ASKS_TO_CHOOSE.test(message);
   // v4a (P2): "pick N people": only the people get cards (the rest stays in the words)
   let shownRefs = cited;
   if (choosing && CHOOSE_PEOPLE.test(message) && cited.some((ref) => turn.views.get(ref)?.kind === "contact")) {
@@ -931,6 +932,16 @@ export function proposalLine(proposal: TurnLog["proposals"][number]): string {
   return `${proposal.name}(${items.join("; ")}) → ${proposal.issue ? `NOT on a card${reason ? `: ${reason}` : ""}` : "on the card"}`;
 }
 
+/** v4a (P1): a proposal whose date code put in the other field than the model gave (by the user's words), from its result. */
+function dateMovedOf(content: string): string[] {
+  try {
+    const value = JSON.parse(content) as { date_field_moved?: unknown };
+    return Array.isArray(value.date_field_moved) ? value.date_field_moved.filter((line): line is string => typeof line === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
 /** v3: what went wrong with a proposal, from its result: its error, or the items held back (not on the card). */
 function proposalIssue(content: string): string | null {
   try {
@@ -1095,7 +1106,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
    * that failed or was held, a total that contradicts what was read, no words, a question that cannot be asked — each
    * sent back once (never on the last call); otherwise the reply is the turn's answer.
    */
-  const considerReply = async (args: ReplyArgs, aside: string, stepIssues: readonly string[]): Promise<{ done: true } | { sendBack: string }> => {
+  const considerReply = async (args: ReplyArgs, aside: string, stepIssues: readonly string[], stepMoved: readonly string[] = []): Promise<{ done: true } | { sendBack: string }> => {
     await admitCitable(turn, log, [...citedRefsOf(args), ...optionRefsOf(args.ask)]);
     let candidate = buildReply(turn, args, fallbackLanguage, aside, { keptAside });
     if (candidate.dropped.length) emitTrace({ dropped: candidate.dropped, type: "tools.citation_dropped" });
@@ -1105,6 +1116,15 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       if (candidate.hasText) draft = candidate;
       emitTrace({ issues: stepIssues, type: "tools.reply_with_failed_proposal_sent_back" });
       return { sendBack: `this reply was written in the same step as proposals that did not all go on the card — ${stepIssues.join(" | ")}. Items already added stay on the card (do not propose them again). Call reply again so the answer says what is on the card and what is not.` };
+    }
+    // v4a (P1): a reply written in the same step as a to-do whose date code put in the other field (by the user's words)
+    // did not see it: sent back once, so the answer does not call a planned day a deadline (or the other way round)
+    if (stepMoved.length && !replySentBack && canSendBack()) {
+      replySentBack = true;
+      keepAside(aside);
+      if (candidate.hasText) draft = candidate;
+      emitTrace({ moved: stepMoved.length, type: "tools.reply_with_moved_date_sent_back" });
+      return { sendBack: `code placed these dates by the user's own words: ${stepMoved.join("; ")}. The card shows that. If your answer calls a date a deadline (截止 / 期限 / due) or a planned day differently, correct it; call reply again.` };
     }
     // A stated total that contradicts the kind's total read this turn is sent back once — never on the last call.
     const wrong = unsupportedCounts(candidate.text, seenNumbers(), pagesRead());
@@ -1219,6 +1239,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     const results = new Map<string, string>();
     const isExit = (call: ToolCall) => call.function.name === REPLY.function.name || call.function.name === ASK_USER.function.name;
     const stepIssues: string[] = [];
+    const stepMoved: string[] = [];
     for (const call of result.toolCalls.filter((item) => !isExit(item))) {
       if (built || asked) {
         results.set(call.id, ended);
@@ -1242,6 +1263,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
           stepIssues.push(`${call.function.name}: ${issue}`);
           log.proposalIssues.push(issue);
         }
+        stepMoved.push(...dateMovedOf(content));
       }
       results.set(call.id, content);
     }
@@ -1270,7 +1292,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
           }
         }
         const args = "args" in parsed ? parsed.args : parsed.salvage!;
-        const verdict = await considerReply(args, result.content, stepIssues);
+        const verdict = await considerReply(args, result.content, stepIssues, stepMoved);
         results.set(call.id, "done" in verdict ? "{\"ok\":true}" : JSON.stringify({ error: verdict.sendBack }));
         continue;
       }

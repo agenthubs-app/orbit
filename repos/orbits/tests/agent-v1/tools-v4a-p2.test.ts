@@ -65,8 +65,8 @@ test("not asked to choose: a list of timed records is in time order", async () =
 test("choose words (zh / ja / en) and people words", () => {
   for (const text of ["挑三个人", "推荐几个活动", "おすすめのイベントは？", "誰を優先すべき？", "Pick 3 people to meet", "What's the best event?"]) assert.ok(ASKS_TO_CHOOSE.test(text), text);
   for (const text of ["下周有什么会", "来週の予定は？", "What do I have next week?"]) assert.ok(!ASKS_TO_CHOOSE.test(text), text);
-  for (const text of ["挑三个人", "推荐两位", "誰に会うべき？", "Pick 3 people", "who should I meet"]) assert.ok(CHOOSE_PEOPLE.test(text), text);
-  assert.ok(!CHOOSE_PEOPLE.test("推荐几个活动"));
+  for (const text of ["挑三个人", "推荐两位", "东京做零售的联系人里，挑三个最适合聊柴烧器物的人。", "誰に会うべき？", "来週会うべき人を2人選んで", "Pick 3 people", "who should I meet"]) assert.ok(CHOOSE_PEOPLE.test(text), text);
+  for (const text of ["推荐几个活动", "从这五场里挑三场，优先周末上午", "推荐几个活动，能认识做投资的人"]) assert.ok(!CHOOSE_PEOPLE.test(text), text);
 });
 
 /* ── 3. records named in the text ─────────────────────────────────────── */
@@ -89,6 +89,13 @@ test("namedRecords: one name for two records is left alone; a short name inside 
   const views = new Map([view("todo:a", "todo", "周会"), view("todo:b", "todo", "周会"), view("schedule:c", "schedule", "供应商周会"), view("contact:d", "contact", "李薇"), view("contact:e", "contact", "Ann"), view("memo:f", "memo", "客户访谈")]);
   assert.deepEqual(namedRecords(views, "供应商周会和周会都在下周，李薇也会来。Ann 也在，客户访谈另说。", []), ["schedule:c", "contact:d"]);
   assert.deepEqual(namedRecords(views, "李薇也会来。", ["contact:d"]), []);
+});
+
+test("asked to choose: records the text names but the refs left out (the ones not chosen) get no card", async () => {
+  const stub = modelStub([agendaRead, [{ args: { language: "zh", refs: ["schedule:personal:s20"], text: "选供应商会议。季度复盘是内部会，这次不选。" }, name: "reply" }]]);
+  const kit = kitOf(stub.fetchImplementation, { extra: meetings() });
+  const result = await runToolsTurn(kit.deps, kit.input("从下周的会里挑一个最重要的"));
+  assert.deepEqual(cardTitles(result), ["供应商会议"]);
 });
 
 /* ── 4. pick N people: only people cards ──────────────────────────────── */

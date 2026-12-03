@@ -50,7 +50,7 @@ export function itemZone(f: Record<string, unknown>, userZone: string): Record<s
     return {};
   }
   if (f.allDay === true) return { time_zone: zone };
-  return { ends_in_item_zone: localWhen(f.endsAt, zone), starts_in_item_zone: localWhen(f.startsAt, zone), time_zone: zone, zone_note: `starts / ends are the user's time (${userZone}); *_in_item_zone are the same times in ${zone}, where this item was set` };
+  return { ends_in_item_zone: localWhen(f.endsAt, zone), starts_in_item_zone: localWhen(f.startsAt, zone), time_zone: zone, zone_note: `starts / ends are the user's time (${userZone}); *_in_item_zone are the same times in ${zone}, where this item was set — when telling its time, give both` };
 }
 
 /** The model's view of one record. `full`: long bodies are not clipped (one record read on its own). */

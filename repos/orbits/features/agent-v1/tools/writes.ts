@@ -204,7 +204,7 @@ export function inUserWords(turn: ToolTurn, words: string): boolean {
  * deadline words → due, else planned_day. Both given: kept as given (the user said two dates). Words that are not the
  * user's are an error; no words (an older caller) leave the field as given, traced.
  */
-export function todoDates(turn: ToolTurn, op: Record<string, unknown>): { planned?: string; due?: string; field?: "due" | "planned_day"; words?: string } {
+export function todoDates(turn: ToolTurn, op: Record<string, unknown>): { planned?: string; due?: string; field?: "due" | "planned_day"; words?: string; moved?: boolean } {
   const due = str(op.due);
   const planned = str(op.planned_day);
   if (!due && !planned) return {};
@@ -217,10 +217,10 @@ export function todoDates(turn: ToolTurn, op: Record<string, unknown>): { planne
   }
   if (!inUserWords(turn, words)) throw new ToolArgumentError(`when_words "${words}" is not in what the user wrote: copy the date words exactly as the user wrote them (only those words, e.g. 周五 / 金曜まで / by Friday).`);
   const value = (due ?? planned)!;
-  if (DEADLINE_WORDS.test(words)) return { due: value, field: "due", words };
+  if (DEADLINE_WORDS.test(words)) return { due: value, field: "due", moved: !due, words };
   const day = value.match(/^\d{4}-\d{2}-\d{2}/u)?.[0];
   if (!day) throw new ToolArgumentError("the date must be YYYY-MM-DD (or 'YYYY-MM-DD HH:MM')");
-  return { field: "planned_day", planned: day, words };
+  return { field: "planned_day", moved: !planned, planned: day, words };
 }
 
 /** Two instants (or days) are the same moment. */
@@ -322,6 +322,7 @@ export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<st
   if (other.length) return { error: "NOT proposed yet: no card item was made. Open to-dos about the same person are written in another language, so code cannot tell whether one already says this; read them (other_language). If one says the same thing: do not add it — tell the user it already exists (its title and its date) and show it (its ref in the records block); if the user's words give it a different date, offer to change that one (or propose an update of it if they asked for a change). If none says the same thing, call propose_todo again with not_duplicate: true on that item.", other_language: other };
   const held: Held[] = [];
   const dateFields: string[] = [];
+  const dateMoved: string[] = [];
   for (const op of ops) {
     const action = str(op.action) ?? "create";
     if (action === "create") {
@@ -331,6 +332,7 @@ export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<st
       const planned = dayOf(dates.planned, "planned_day");
       const due = instantFrom(turn, dates.due, "due", "23:59");
       if (dates.field) dateFields.push(`"${title}": ${dates.field === "due" ? "deadline (due)" : "planned day (not a deadline)"} — from the user's words "${dates.words}"`);
+      if (dates.moved) dateMoved.push(`"${title}" is on the card with a ${dates.field === "due" ? "deadline (due)" : "planned day (not a deadline)"}, not the field you gave`);
       const people = await peopleOf(turn, op.people);
       const set: Record<string, unknown> = { title, ...(planned ? { plannedDate: planned } : {}), ...(due ? { dueAt: due.at } : {}), ...(people.length ? { relatedContactIds: people.map((person) => person.id) } : {}) };
       const shown = { ...(people.length ? { names: Object.fromEntries(people.map((person) => [person.id, person.name])) } : {}), ...(due?.dayOnly ? { dueDayOnly: true } : {}) };
@@ -374,7 +376,7 @@ export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<st
     } else throw new ToolArgumentError(`action is create, update, complete, reopen or delete. Anything else: ${NOT_SUPPORTED}`);
   }
   const result = await done(turn, ops.length, held);
-  return dateFields.length ? { ...result, date_fields: dateFields } : result;
+  return { ...result, ...(dateFields.length ? { date_fields: dateFields } : {}), ...(dateMoved.length ? { date_field_moved: dateMoved } : {}) };
 }
 
 /* ── notes ─────────────────────────────────────────────────────────── */

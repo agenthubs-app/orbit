@@ -180,3 +180,30 @@ test("web_search: a name the user typed may be searched; a name only in the reco
   assert.match(description, /found only in the user's records \(not typed by the user\) is never sent/u);
   assert.doesNotMatch(description, /never a person's name/u);
 });
+
+/* ── 2b. a reply written beside a to-do whose date code moved ─────────── */
+
+test("a reply in the same step as a to-do whose date code moved to the planned day is sent back once to say it right", async () => {
+  const { modelStub, kitOf } = await import("./v3exit-kit");
+  const { runToolsTurn } = await import("../../features/agent-v1/tools/loop");
+  const propose = { args: { ops: [{ action: "create", due: "2026-11-20", title: "给王强回电话", when_words: "周五" }] }, name: "propose_todo" };
+  const stub = modelStub([
+    [propose, { args: { language: "zh", text: "已准备好待办：给王强回电话，截止日 11月20日（周五）。" }, name: "reply" }],
+    [{ args: { language: "zh", text: "已准备好待办：给王强回电话，计划日 11月20日（周五）。" }, name: "reply" }],
+  ]);
+  const kit = kitOf(stub.fetchImplementation);
+  const result = await runToolsTurn(kit.deps, kit.input("周五给王强回电话"));
+  assert.equal(stub.bodies.length, 2, "one send-back");
+  assert.match(JSON.stringify(stub.bodies[1].messages.at(-1)), /code placed these dates by the user's own words/u);
+  assert.match(result.text, /计划日 11月20日/u);
+  assert.deepEqual(Object.keys((kit.frozen[0][0] as unknown as { set: Record<string, unknown> }).set).sort(), ["plannedDate", "title"]);
+});
+
+test("no send-back when the model gave the field the user's words mean", async () => {
+  const { modelStub, kitOf } = await import("./v3exit-kit");
+  const { runToolsTurn } = await import("../../features/agent-v1/tools/loop");
+  const stub = modelStub([[{ args: { ops: [{ action: "create", planned_day: "2026-11-20", title: "给王强回电话", when_words: "周五" }] }, name: "propose_todo" }, { args: { language: "zh", text: "已准备好待办：给王强回电话，计划日 11月20日（周五）。" }, name: "reply" }]]);
+  const kit = kitOf(stub.fetchImplementation);
+  await runToolsTurn(kit.deps, kit.input("周五给王强回电话"));
+  assert.equal(stub.bodies.length, 1);
+});
