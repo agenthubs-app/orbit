@@ -73,3 +73,12 @@ App 基线为 `0288337a5`，画板版本为 `e2cb4d525`，入口切换为 `13d80
 - 实际基线 `0288337a5` 的 App 子树索引为 `orbit-e3-app`。全仓重新索引因本机交换空间压力中断，另用已有全仓索引 `orbit-e1` 补做 diff 检查。影响报告见 `E3-impact-head/`。
 - `appRouteParams` 的上游为 CRITICAL，32 个影响符号，直接调用为 `returnHref` 和 `mobileAuthReturnHref`，关联 5 个流程。登记改动只追加两个 showcase 路由。文件路由的调用关系在图中标记 UNKNOWN，另用路由源码、入口文本和实际路由交互回归确认。
 - 提交前执行两份索引的 `detect_changes`（`scope: all`），JSON 与逐文件暂存 diff 存于证据盘。新符号和 Expo 动态路由通过定向测试补证。
+
+## 协调者复核（2026-12-03，本机 Claude，按交接文档 §6）
+
+- **门禁重跑**：host-center 28/28、host-create 24/24 PASS，未归因 0。host-create 第一轮跑到第 20 个区域时报 `OPEN_PATH_NOT_CONSUMED`：当时协调者在并行跑测试、导出基线树，负载约 15，App 冷启动超时。用 `--only partial-details,partial-tail` 补跑，6/6 PASS。看过 triptych：主催一览 41 首屏（浅）、作成 44 基本信息（深），没有布局差。
+- **[raster] 独立复量**：用自己这轮的 3x 原图、±4 设备像素搜最佳对齐。119 条（含补跑）：偏差 0 有 87 条，1 有 32 条，**没有 > 1 的**。
+- **路由**：`/events/center` 只换渲染组件，`withOrbitPrivateRoute(withOnlineOnlyRoute(...))` 保留；`/events/center/new` 本批没改。旧测试 `host-screens-render` 只改了源码匹配。
+- **越界**：3 个提交只动本批路径和共用登记（圈注块内）。
+- **测试**：host / 路由 / 离线相关 139 项，138 过。唯一失败的「actual native consumers」在 origin/chat-agent 干净导出树上的失败清单完全一样（`host-api.ts` 22 处等），是基线失败，不是本批带来的。
+- **产品决定（已定）**：2026-12-03 用户回复「开放」——App 开放建活动。`/events/center/new` 改由下一批 **E3b** 接真实写路径（create / cover / 告知读取 / publish，接口同 Web `orbit-ns/host/form/form-live.ts`），过门禁后切路由。`profiles`、`events/[id]/edit` 仍是 PC 页，待用户另定。
