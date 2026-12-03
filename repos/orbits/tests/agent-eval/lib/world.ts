@@ -113,6 +113,10 @@ export function patchProblems(patch: unknown): string[] {
 
 export interface ReplayDefinition {
   kind: "search" | "fetch";
+  /**
+   * A search replay answers a query that names every word of `match` after normalising both (NFKC, lower case, spaces
+   * and punctuation dropped; round 2 eval hygiene, preload/replay-match.cjs). `*` answers every query.
+   */
   match?: string;
   url?: string;
   title?: string;

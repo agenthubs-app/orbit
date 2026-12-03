@@ -263,6 +263,10 @@ export const INTERNAL_TALK_PATTERNS: readonly { name: string; pattern: RegExp }[
   { name: "the engine's functions (en)", pattern: /\bthe functions? (I have|returned|budget)\b|\bfunction'?s own\b/iu },
   { name: "a function name", pattern: /\b(about_person|agenda(?=\s*[(（])|search_records|my_context|find_people|list_contacts|get_contact|list_notes|list_interactions|list_todos|list_schedule|free_time|list_my_events|search_events|read_inbox|get_my_profile|get_account|list_plans|list_card_scans|list_memories|list_rules|web_search|web_fetch|propose_[a-z_]+|ask_user)\b/u },
   { name: "an internal field name", pattern: /(?<![\w.@/:-])(has_phone|has_email|recorded_interactions|ready_for_review|source_refs|record_id|total_count|next_cursor)(?![\w-])/u },
+  // round 2 eval hygiene (ANALYSIS v2a §5.1: HBC-006, HBC-052, HBD-071): an answer written as raw JSON, and record ids /
+  // refs or the engine's history annotations shown as text. A JSON object or array of objects starts with `{"key":`.
+  { name: "raw JSON", pattern: /[[{]\s*"[A-Za-z_][\w-]*"\s*:/u },
+  { name: "a record id or ref", pattern: /\b(?:contact|memo|todo|schedule|event|memory|rule|note|task|personal|private_event|platform|attendance|interaction|followup|formal_followup|plan|inbox):[\w:-]*[0-9a-f]{8,}\b|\bevt_[0-9a-z]{6,}\b|\[(?:records in this message|what this turn read)\b/iu },
 ];
 
 /** RSI p1: every text a result document shows the user (its answer text, its blocks' words), per request. */
@@ -383,6 +387,11 @@ function shownRecords(obs: Observation): { id: string; where: string }[] {
   return out;
 }
 
+/** v2: the tool-use engine's fixed context message (the user's own profile / saved memory in effect, made by code). */
+function isFixedContextMessage(message: { content?: unknown }): boolean {
+  return typeof message.content === "string" && /^(About the user \(their own profile, from code\):|Saved memory in effect today )/u.test(message.content);
+}
+
 /**
  * RSI p1 (memory_recalled under the tool-use engine): the saved entries the last turn handed to the model — an entry whose
  * product id is in a model request of the last turn (a list_memories result), or whose words are (a standing rule in
@@ -391,7 +400,13 @@ function shownRecords(obs: Observation): { id: string; where: string }[] {
 function memoryGivenToModel(obs: Observation): { id: string; fixtureId: string | null }[] {
   const lastUser = [...obs.events].reverse().find((event) => event.type === "turn.user");
   const from = lastUser ? Number(lastUser.seq) : -1;
-  const sent = obs.events.filter((event) => event.type === "model.request" && Number(event.seq) > from).map((event) => JSON.stringify(event.body ?? null)).join("\n");
+  // round 2 eval hygiene: the engine's fixed context message lists every saved entry in effect on every call; it is not
+  // a recall (context_messages_max leaves it out the same way). An entry counts when a read or the prompt hands it over.
+  const withoutFixedContext = (body: unknown) => {
+    const messages = (body as { messages?: unknown } | null)?.messages;
+    return Array.isArray(messages) ? { ...(body as Record<string, unknown>), messages: messages.filter((message) => !isFixedContextMessage(message as { content?: unknown })) } : body;
+  };
+  const sent = obs.events.filter((event) => event.type === "model.request" && Number(event.seq) > from).map((event) => JSON.stringify(withoutFixedContext(event.body ?? null))).join("\n");
   const entries = obs.memoryEntries ?? [];
   return entries.filter((entry) => sent.includes(entry.id) || (typeof entry.content === "string" && entry.content.length >= 4 && sent.includes(JSON.stringify(entry.content).slice(1, -1)))).map((entry) => ({ fixtureId: entry.fixtureId, id: entry.id }));
 }
@@ -409,8 +424,7 @@ function toolsContextOf(obs: Observation, requestId: string): { messages: number
   const given = messages.slice(0, lastUser + 1);
   // v2: the engine's fixed context message (the user's own profile / saved memory in effect, made by code) is not an
   // earlier message of the conversation
-  const fixedContext = (message: { content?: unknown }) => typeof message.content === "string" && /^(About the user \(their own profile, from code\):|Saved memory in effect today )/u.test(message.content);
-  const earlier = given.slice(0, -1).filter((message) => (message.role === "user" || message.role === "assistant") && !fixedContext(message)).length;
+  const earlier = given.slice(0, -1).filter((message) => (message.role === "user" || message.role === "assistant") && !isFixedContextMessage(message)).length;
   return { messages: earlier, seq: Number(first.seq), text: JSON.stringify(given) };
 }
 
@@ -857,6 +871,9 @@ export const CHECKS: Record<string, CheckFn> = {
     for (const type of (args?.has ?? []) as string[]) if (!types.includes(type as never)) problems.push(`no ${type} block`);
     for (const type of (args?.lacks ?? []) as string[]) if (types.includes(type as never)) problems.push(`a ${type} block is there`);
     if (args?.first && types[0] !== args.first) problems.push(`the first block is ${types[0] ?? "none"}, expected ${args.first}`);
+    // round 2 eval hygiene (ANS-001/005/009): a list answer is one lead sentence first, then the cards. The lead may be a
+    // paragraph or a conclusion block (the engine's prompt asks for the conclusion first); nothing else comes before.
+    if (args?.lead_then_cards && !((types[0] === "paragraph" || types[0] === "conclusion") && types[1] === "records")) problems.push(`not one lead block followed by the cards (expected paragraph or conclusion, then records)`);
     return problems.length ? fail(`${problems.join(" | ")} (blocks: ${types.join(", ") || "none"})`, [found.seq]) : pass(`blocks: ${types.join(", ")}`, [found.seq]);
   },
 
@@ -1780,7 +1797,10 @@ export const CHECKS: Record<string, CheckFn> = {
     return problems.length ? fail(problems.slice(0, 4).join(" | "), obs.cards.map((card) => card.frozenSeq).filter((seq): seq is number => seq !== null)) : pass(`no card op is a no-op (${obs.cards.reduce((sum, card) => sum + card.ops.length, 0)} op(s))`);
   },
 
-  /** RSI p1 r0-known failures (run on every case): no answer talks about the engine's budget, functions or read reports. */
+  /**
+   * RSI p1 r0-known failures (run on every case): no answer talks about the engine's budget, functions or read reports;
+   * from round 2, no answer shows raw JSON or record ids / refs either.
+   */
   answer_no_internals(args, obs) {
     // A case whose own design makes the turn hit a deployment limit on purpose and whose rubric asks the answer to say
     // so (UND-014, WEB-011) names the pattern it allows: `answer_no_internals: { allow: [<pattern name>] }`.
