@@ -145,6 +145,7 @@ export const APP_ROUTES = [
   "/showcase/ns/host-center",
   "/showcase/ns/host-create",
   "/showcase/ns/inbox",
+  "/showcase/ns/inbox-notifications",
   "/showcase/ns/iorbit",
   "/showcase/ns/network",
   "/showcase/ns/network-add",

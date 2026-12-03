@@ -1,0 +1,248 @@
+{
+  "attribution": "inbox-notifications-attribution.json",
+  "views": [
+    {
+      "id": "notifications-22",
+      "design": "overlays-settings-mobile.html",
+      "board": "b22",
+      "path": "/showcase/ns/inbox-notifications?board=22",
+      "wait": 20000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications-23",
+      "design": "overlays-settings-mobile.html",
+      "board": "b23",
+      "path": "/showcase/ns/inbox-notifications?board=23",
+      "wait": 20000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications-24",
+      "design": "overlays-settings-mobile.html",
+      "board": "b24",
+      "path": "/showcase/ns/inbox-notifications?board=24",
+      "wait": 20000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            700,
+            377
+          ],
+          "app": [
+            467,
+            377
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications-25",
+      "design": "overlays-settings-mobile.html",
+      "board": "b25",
+      "path": "/showcase/ns/inbox-notifications?board=25",
+      "wait": 20000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            680
+          ],
+          "app": [
+            47,
+            680
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications-26",
+      "design": "overlays-settings-mobile.html",
+      "board": "b26",
+      "path": "/showcase/ns/inbox-notifications?board=26",
+      "wait": 20000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            680
+          ],
+          "app": [
+            47,
+            680
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications-27",
+      "design": "overlays-settings-mobile.html",
+      "board": "b27",
+      "path": "/showcase/ns/inbox-notifications?board=27",
+      "wait": 20000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            680
+          ],
+          "app": [
+            47,
+            680
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768,
+            50
+          ],
+          "app": [
+            752,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications-28",
+      "design": "overlays-settings-mobile.html",
+      "board": "b28",
+      "path": "/showcase/ns/inbox-notifications?board=28",
+      "wait": 20000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications-28-end",
+      "design": "overlays-settings-mobile.html",
+      "board": "b28",
+      "path": "/showcase/ns/inbox-notifications?board=28&y=190",
+      "wait": 20000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            288,
+            737
+          ],
+          "app": [
+            101,
+            737
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications-29",
+      "design": "overlays-settings-mobile.html",
+      "board": "b29",
+      "path": "/showcase/ns/inbox-notifications?board=29",
+      "wait": 20000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            600,
+            244
+          ],
+          "app": [
+            600,
+            244
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications-30",
+      "design": "overlays-settings-mobile.html",
+      "board": "b30",
+      "path": "/showcase/ns/inbox-notifications?board=30",
+      "wait": 20000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            488,
+            356
+          ],
+          "app": [
+            488,
+            356
+          ]
+        }
+      ]
+    }
+  ]
+}

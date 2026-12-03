@@ -28,6 +28,7 @@ import { decodeConversationSummaryPage, decodeRelationshipMessagePage } from "..
 import { NsText } from "../../NsText";
 import { NsToast } from "../../task-components";
 import { useNsTheme } from "../../theme";
+import { NsNotificationThreadSheet } from "./NsNotificationViews";
 import { NsAppointmentCard } from "./NsAppointmentCard";
 import { useNsConversationContacts } from "./NsInboxScreen";
 import { NsInboxThreadView, type NsThreadDay } from "./NsInboxThreadView";
@@ -60,6 +61,7 @@ function useConversationMute(actorId: string, conversationId: string, clientGet:
   const [prefs, setPrefs] = useState<InboxDeliveryPreferencesDTO | null>(null);
   const [attempt, setAttempt] = useState(0);
   const lock = useRef(false);
+  const [busy, setBusy] = useState(false);
   const read = useCallback((raw: unknown) => { const p = inboxDeliveryPreferencesSchema.safeParse(raw); return p.success && p.data.actorId === actorId ? p.data : null; }, [actorId]);
   useEffect(() => {
     // 离线（本机副本）不读——同旧页：通知开关只在联网时画。
@@ -72,13 +74,14 @@ function useConversationMute(actorId: string, conversationId: string, clientGet:
   const toggle = async () => {
     if (!prefs || lock.current || !isCurrent()) return;
     lock.current = true;
+    setBusy(true);
     try {
       const r = await clientPost("/api/inbox/delivery/preferences", { muteConversation: { conversationId, muted: !muted }, expectedRevision: prefs.revision });
       const next = r.success ? read(r.data) : null;
       if (next && isCurrent()) setPrefs(next); else setAttempt((v) => v + 1);
-    } catch { setAttempt((v) => v + 1); } finally { lock.current = false; }
+    } catch { setAttempt((v) => v + 1); } finally { lock.current = false; if (isCurrent()) setBusy(false); }
   };
-  return { ready: Boolean(prefs), muted, toggle };
+  return { ready: enabled && Boolean(prefs), muted, toggle, busy };
 }
 
 function ScopedNsThread({ actorId, conversationId, scopeKey, appointmentId, onBack }: { actorId: string; conversationId: string; scopeKey: string; appointmentId: string; onBack: () => void }) {
@@ -152,6 +155,7 @@ function ScopedNsThread({ actorId, conversationId, scopeKey, appointmentId, onBa
   const known = contactId ? contacts(contactId) : undefined;
   const remote = page ? page.conversation.participantAccountIds.find((id) => id !== actorId) : undefined;
   const name = known?.name || (page && remote ? page.conversation.participantDisplayNames[remote] ?? "" : "");
+  const [muteOpen, setMuteOpen] = useState(false);
   const mute = useConversationMute(actorId, conversationId, clientGet, clientPost, isCurrent, !offline);
 
   // 回复（ReplyComposer 的读写原样）
@@ -177,10 +181,11 @@ function ScopedNsThread({ actorId, conversationId, scopeKey, appointmentId, onBa
   const queued = historyCursor ? [] : queuedHere;
   const placeholder = name ? t("inbox.ns.replyTo", { name }) : t("inbox.messagePlaceholder");
   return (
+    <>
     <NsInboxThreadView
       backLabel={t("inbox.ns.back")} onBack={onBack}
       who={name ? { initial: nsInitial(name), seed: contactId || conversationId, name, sub: known?.sub || null } : null}
-      bell={valid && !offline && mute.ready ? { label: t(mute.muted ? "inbox.ns.bellOff" : "inbox.ns.bellOn"), muted: mute.muted, onPress: () => void mute.toggle() } : null}
+      bell={valid && !offline && mute.ready ? { label: t(mute.muted ? "inbox.ns.bellOff" : "inbox.ns.bellOn"), muted: mute.muted, onPress: () => setMuteOpen(true) } : null}
       tags={[]} facts={[]} profile={known && contactId ? { label: t("inbox.ns.profile"), onPress: () => router.push(`/contacts/${encodeURIComponent(contactId)}` as Href) } : null}
       refreshControl={<RefreshControl onRefresh={refresh} refreshing={summaryState.refreshing || messageState.refreshing} />}
       before={<>
@@ -208,6 +213,8 @@ function ScopedNsThread({ actorId, conversationId, scopeKey, appointmentId, onBa
       actbar={retainedDelivery.current ? <View style={valid ? null : { display: "none" }}><ThreadReply key={conversationId} conversationId={conversationId} clientGet={clientGet} clientPost={clientPost} clientPut={clientPut} isCurrent={isCurrent}
         delivery={retainedDelivery.current} offline={offline} queueReply={valid ? queueReply : undefined} placeholder={placeholder} toastBottom={insets.bottom + 150} /></View> : null}
     />
+    <NsNotificationThreadSheet visible={muteOpen && valid && !offline && mute.ready} onClose={() => setMuteOpen(false)} who={name ? { initial: nsInitial(name), seed: contactId || conversationId, name, sub: known?.sub || null } : null} muted={mute.muted} busy={mute.busy} onToggle={() => void mute.toggle()} />
+    </>
   );
 }
 

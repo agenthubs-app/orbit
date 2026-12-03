@@ -22,7 +22,7 @@ import { capabilityKind } from "../../route/capabilities";
 import { splitSentences } from "../../text/sentences";
 import { parseModelJson } from "../../understand/validate";
 import { WEB_WORDS, type BlockKind } from "../../web/copy";
-import type { SearchResultItem } from "../../web/deepseek-tools";
+import { WIRE_WEB_PROVIDER, type SearchResultItem } from "../../web/tool-types";
 import type { WebCall } from "../../web/evidence";
 import { fetchGate, outboundGate, urlsIn, type GateContext } from "../../web/outbound-gate";
 import { buildQuery, type QueryCandidate, type WebTarget } from "../../web/query";
@@ -461,7 +461,7 @@ export function probeNode(scope: NodeScope): GraphNode {
     }
     for (const [partId, queries] of sentQueries) {
       const call = web?.ledger().calls.find((item) => item.kind === "search" && item.partId === partId && queries.includes(item.query ?? ""));
-      for (const text of queries) if (!run.web.queries.some((query) => query.text === text)) run.web = { ...run.web, queries: [...run.web.queries, { provider: "deepseek", sentAt: call?.reservedAt ?? now(), text }] };
+      for (const text of queries) if (!run.web.queries.some((query) => query.text === text)) run.web = { ...run.web, queries: [...run.web.queries, { provider: WIRE_WEB_PROVIDER, sentAt: call?.reservedAt ?? now(), text }] };
     }
     for (const item of opened) {
       const page = item.call.page;

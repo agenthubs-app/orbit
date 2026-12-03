@@ -279,6 +279,7 @@ const integratedFeatureRoutes = [
   "/showcase/ns/contact",
   "/showcase/ns/network-detail",
   "/showcase/ns/inbox",
+  "/showcase/ns/inbox-notifications",
   "/showcase/ns/iorbit",
   "/showcase/ns/task-calendar",
   "/showcase/ns/task-detail",

@@ -1,0 +1,4941 @@
+{
+  "batch": "D2a",
+  "scale": 3,
+  "method": "Original 1170px-wide design/native PNGs without resizing. Each over-threshold 30pt band is checked using DOM own-text Range ROIs (+1pt), effective ancestor opacity, foreground/background core-ink row/column projections, ±6 physical pixel correlation, first/last ink columns and each text line’s top/bottom. SVGs use overall stroke ink bounds and row/column shifts. Flat highlight and segmented-control fills use original RGB (±2) bounds. Occluded ROIs with no ink in either image are excluded. Controls, colors, wrapping and all selected triptychs are reviewed. Any measured difference >1 physical pixel blocks raster attribution; no data or relaxed exception is used.",
+  "bands": [
+    {
+      "key": "notifications-22-light-page",
+      "band": 13,
+      "regionYPoints": "390-420",
+      "regionYDevice": [
+        1170,
+        1260
+      ],
+      "designYDevice": [
+        1302,
+        1392
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0315,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-22-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-22-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "33575f0556a1f942422743dbd624a91935bfc9551c7cd77ef8d83ad800412fb8",
+        "app": "200a677d32ef8841d3edfe396e2082345967c68dd32782cd53f5863e195ab104"
+      },
+      "textProjections": [
+        {
+          "text": "通知はまだありません。見逃すと困ることだけ、ここに届きます。",
+          "cls": "",
+          "deviceROI": [
+            138,
+            1320,
+            939,
+            105
+          ],
+          "appY": 1329,
+          "dx": {
+            "shift": 0,
+            "score": 0.9540641418363511
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9999509393910627
+          },
+          "extentD": [
+            4,
+            931
+          ],
+          "extentA": [
+            5,
+            931
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ],
+            [
+              64,
+              94
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ],
+            [
+              64,
+              94
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [
+        {
+          "text": "mw-note",
+          "cls": "mw-note",
+          "deviceROI": [
+            81,
+            1323,
+            45,
+            45
+          ],
+          "appY": 1332,
+          "dx": {
+            "shift": 0,
+            "score": 0.968649153235567
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9926621775414038
+          },
+          "extentD": [
+            9,
+            35
+          ],
+          "extentA": [
+            9,
+            35
+          ],
+          "rowsD": [
+            [
+              10,
+              38
+            ]
+          ],
+          "rowsA": [
+            [
+              10,
+              38
+            ]
+          ],
+          "maxEdgeDelta": 0
+        }
+      ],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-22-light-page",
+      "band": 19,
+      "regionYPoints": "570-600",
+      "regionYDevice": [
+        1710,
+        1800
+      ],
+      "designYDevice": [
+        1842,
+        1932
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0321,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-22-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-22-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "33575f0556a1f942422743dbd624a91935bfc9551c7cd77ef8d83ad800412fb8",
+        "app": "200a677d32ef8841d3edfe396e2082345967c68dd32782cd53f5863e195ab104"
+      },
+      "textProjections": [
+        {
+          "text": "静かな時間帯",
+          "cls": "",
+          "deviceROI": [
+            81,
+            1809,
+            258,
+            57
+          ],
+          "appY": 1818,
+          "dx": {
+            "shift": 0,
+            "score": 0.9989900678623503
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9999869357536904
+          },
+          "extentD": [
+            4,
+            252
+          ],
+          "extentA": [
+            4,
+            252
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "22:00–7:30 · 面談前は例外",
+          "cls": "",
+          "deviceROI": [
+            81,
+            1875,
+            444,
+            51
+          ],
+          "appY": 1884,
+          "dx": {
+            "shift": -1,
+            "score": 0.9736433027910577
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9997619260570609
+          },
+          "extentD": [
+            6,
+            439
+          ],
+          "extentA": [
+            6,
+            438
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-22-dark-page",
+      "band": 13,
+      "regionYPoints": "390-420",
+      "regionYDevice": [
+        1170,
+        1260
+      ],
+      "designYDevice": [
+        1302,
+        1392
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0321,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-22-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-22-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "00ef750abccaa3f10b4621466a5221f3afe245adb3a3e03e762c88198fc4f533",
+        "app": "762d2afe8fb0bc0237198f0b35e68b35cda849d48d471f0703b70538dd0c44d2"
+      },
+      "textProjections": [
+        {
+          "text": "通知はまだありません。見逃すと困ることだけ、ここに届きます。",
+          "cls": "",
+          "deviceROI": [
+            138,
+            1320,
+            939,
+            105
+          ],
+          "appY": 1329,
+          "dx": {
+            "shift": 0,
+            "score": 0.9539512442683563
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9999807823207119
+          },
+          "extentD": [
+            4,
+            931
+          ],
+          "extentA": [
+            5,
+            931
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ],
+            [
+              64,
+              94
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ],
+            [
+              64,
+              94
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [
+        {
+          "text": "mw-note",
+          "cls": "mw-note",
+          "deviceROI": [
+            81,
+            1323,
+            45,
+            45
+          ],
+          "appY": 1332,
+          "dx": {
+            "shift": 0,
+            "score": 0.9656726571735131
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.907931201172694
+          },
+          "extentD": [
+            9,
+            35
+          ],
+          "extentA": [
+            9,
+            35
+          ],
+          "rowsD": [
+            [
+              10,
+              39
+            ]
+          ],
+          "rowsA": [
+            [
+              10,
+              38
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-22-dark-page",
+      "band": 19,
+      "regionYPoints": "570-600",
+      "regionYDevice": [
+        1710,
+        1800
+      ],
+      "designYDevice": [
+        1842,
+        1932
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0331,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-22-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-22-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "00ef750abccaa3f10b4621466a5221f3afe245adb3a3e03e762c88198fc4f533",
+        "app": "762d2afe8fb0bc0237198f0b35e68b35cda849d48d471f0703b70538dd0c44d2"
+      },
+      "textProjections": [
+        {
+          "text": "静かな時間帯",
+          "cls": "",
+          "deviceROI": [
+            81,
+            1809,
+            258,
+            57
+          ],
+          "appY": 1818,
+          "dx": {
+            "shift": 0,
+            "score": 0.9989692518966786
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9999846730387203
+          },
+          "extentD": [
+            4,
+            252
+          ],
+          "extentA": [
+            4,
+            252
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "22:00–7:30 · 面談前は例外",
+          "cls": "",
+          "deviceROI": [
+            81,
+            1875,
+            444,
+            51
+          ],
+          "appY": 1884,
+          "dx": {
+            "shift": -1,
+            "score": 0.9698640085009254
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9997693317201849
+          },
+          "extentD": [
+            6,
+            439
+          ],
+          "extentA": [
+            6,
+            438
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-23-light-page",
+      "band": 6,
+      "regionYPoints": "180-210",
+      "regionYDevice": [
+        540,
+        630
+      ],
+      "designYDevice": [
+        672,
+        762
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0434,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-23-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-23-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "d7df6d591eb5bae6c0d5a16aee7eee3ce914acc95a57b40b7d17ba2c545ce035",
+        "app": "39a15a24b5f6e065d94b5c8cc00f98ef961ee3f064a866ff5b23ab7bbec85d35"
+      },
+      "textProjections": [
+        {
+          "text": "種類：すべて",
+          "cls": "mw-chip",
+          "deviceROI": [
+            69,
+            693,
+            218,
+            51
+          ],
+          "appY": 702,
+          "dx": {
+            "shift": 0,
+            "score": 0.9809989969280155
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9945175325628417
+          },
+          "extentD": [
+            4,
+            210
+          ],
+          "extentA": [
+            5,
+            210
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ]
+          ],
+          "rowsA": [
+            [
+              10,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "すべて既読",
+          "cls": "btn3",
+          "deviceROI": [
+            883,
+            690,
+            211,
+            57
+          ],
+          "appY": 699,
+          "dx": {
+            "shift": -1,
+            "score": 0.9975174449455984
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9999267815128055
+          },
+          "extentD": [
+            7,
+            207
+          ],
+          "extentA": [
+            7,
+            206
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [
+        {
+          "text": "mw-chip",
+          "cls": "mw-chip",
+          "deviceROI": [
+            293,
+            696,
+            48,
+            48
+          ],
+          "appY": 705,
+          "dx": {
+            "shift": 0,
+            "score": 0.9951735760777728
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9953532178399843
+          },
+          "extentD": [
+            13,
+            36
+          ],
+          "extentA": [
+            13,
+            36
+          ],
+          "rowsD": [
+            [
+              19,
+              31
+            ]
+          ],
+          "rowsA": [
+            [
+              18,
+              31
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "btn3",
+          "cls": "btn3",
+          "deviceROI": [
+            820,
+            693,
+            54,
+            54
+          ],
+          "appY": 702,
+          "dx": {
+            "shift": 0,
+            "score": 1
+          },
+          "dy": {
+            "shift": 0,
+            "score": 1
+          },
+          "extentD": [
+            14,
+            43
+          ],
+          "extentA": [
+            14,
+            43
+          ],
+          "rowsD": [
+            [
+              17,
+              37
+            ]
+          ],
+          "rowsA": [
+            [
+              17,
+              37
+            ]
+          ],
+          "maxEdgeDelta": 0
+        }
+      ],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-23-light-page",
+      "band": 8,
+      "regionYPoints": "240-270",
+      "regionYDevice": [
+        720,
+        810
+      ],
+      "designYDevice": [
+        852,
+        942
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.035,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-23-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-23-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "d7df6d591eb5bae6c0d5a16aee7eee3ce914acc95a57b40b7d17ba2c545ce035",
+        "app": "39a15a24b5f6e065d94b5c8cc00f98ef961ee3f064a866ff5b23ab7bbec85d35"
+      },
+      "textProjections": [
+        {
+          "text": "高橋 美咲さんとの面談まで 30 分",
+          "cls": "",
+          "deviceROI": [
+            207,
+            861,
+            637,
+            57
+          ],
+          "appY": 870,
+          "dx": {
+            "shift": 0,
+            "score": 0.9901477114602465
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998991108349833
+          },
+          "extentD": [
+            6,
+            632
+          ],
+          "extentA": [
+            6,
+            632
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "リマインダー",
+          "cls": "ptag todo",
+          "deviceROI": [
+            264,
+            930,
+            222,
+            51
+          ],
+          "appY": 939,
+          "dx": {
+            "shift": 0,
+            "score": 0.9996558866721467
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9999320260326716
+          },
+          "extentD": [
+            11,
+            214
+          ],
+          "extentA": [
+            11,
+            214
+          ],
+          "rowsD": [
+            [
+              9,
+              40
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              40
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "オンライン · 14:00 から",
+          "cls": "",
+          "deviceROI": [
+            519,
+            930,
+            392,
+            51
+          ],
+          "appY": 939,
+          "dx": {
+            "shift": 0,
+            "score": 0.9451958146031756
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9996906419856112
+          },
+          "extentD": [
+            7,
+            383
+          ],
+          "extentA": [
+            7,
+            383
+          ],
+          "rowsD": [
+            [
+              11,
+              39
+            ]
+          ],
+          "rowsA": [
+            [
+              11,
+              39
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "13:30",
+          "cls": "",
+          "deviceROI": [
+            990,
+            885,
+            98,
+            51
+          ],
+          "appY": 894,
+          "dx": {
+            "shift": -1,
+            "score": 0.9850214279040729
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9993034714868085
+          },
+          "extentD": [
+            5,
+            93
+          ],
+          "extentA": [
+            5,
+            92
+          ],
+          "rowsD": [
+            [
+              12,
+              38
+            ]
+          ],
+          "rowsA": [
+            [
+              12,
+              38
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [
+        {
+          "text": "mw-ic",
+          "cls": "mw-ic",
+          "deviceROI": [
+            106,
+            899,
+            51,
+            51
+          ],
+          "appY": 908,
+          "dx": {
+            "shift": -1,
+            "score": 0.9949554366724851
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9947709204125963
+          },
+          "extentD": [
+            10,
+            44
+          ],
+          "extentA": [
+            9,
+            43
+          ],
+          "rowsD": [
+            [
+              9,
+              43
+            ]
+          ],
+          "rowsA": [
+            [
+              8,
+              42
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-23-dark-page",
+      "band": 6,
+      "regionYPoints": "180-210",
+      "regionYDevice": [
+        540,
+        630
+      ],
+      "designYDevice": [
+        672,
+        762
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0403,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-23-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-23-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "a98c58b0dc8e66d6ad3c53a6b68700da04687bc329b29b337e063a7e265fe487",
+        "app": "de140d1937c1ef92b528b82607e126731b598d46656f415738876fdb56d3c834"
+      },
+      "textProjections": [
+        {
+          "text": "種類：すべて",
+          "cls": "mw-chip",
+          "deviceROI": [
+            69,
+            693,
+            218,
+            51
+          ],
+          "appY": 702,
+          "dx": {
+            "shift": 0,
+            "score": 0.9867852584339644
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9964836203786627
+          },
+          "extentD": [
+            4,
+            210
+          ],
+          "extentA": [
+            5,
+            210
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ]
+          ],
+          "rowsA": [
+            [
+              10,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "すべて既読",
+          "cls": "btn3",
+          "deviceROI": [
+            883,
+            690,
+            211,
+            57
+          ],
+          "appY": 699,
+          "dx": {
+            "shift": -1,
+            "score": 0.9974791304449404
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998784026244608
+          },
+          "extentD": [
+            7,
+            207
+          ],
+          "extentA": [
+            7,
+            206
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [
+        {
+          "text": "mw-chip",
+          "cls": "mw-chip",
+          "deviceROI": [
+            293,
+            696,
+            48,
+            48
+          ],
+          "appY": 705,
+          "dx": {
+            "shift": 0,
+            "score": 0.9953104228509261
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9959068899699428
+          },
+          "extentD": [
+            12,
+            37
+          ],
+          "extentA": [
+            13,
+            36
+          ],
+          "rowsD": [
+            [
+              18,
+              31
+            ]
+          ],
+          "rowsA": [
+            [
+              18,
+              31
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "btn3",
+          "cls": "btn3",
+          "deviceROI": [
+            820,
+            693,
+            54,
+            54
+          ],
+          "appY": 702,
+          "dx": {
+            "shift": 0,
+            "score": 0.9909793663950576
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9935967886395363
+          },
+          "extentD": [
+            13,
+            44
+          ],
+          "extentA": [
+            14,
+            43
+          ],
+          "rowsD": [
+            [
+              16,
+              38
+            ]
+          ],
+          "rowsA": [
+            [
+              17,
+              37
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-23-dark-page",
+      "band": 8,
+      "regionYPoints": "240-270",
+      "regionYDevice": [
+        720,
+        810
+      ],
+      "designYDevice": [
+        852,
+        942
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0346,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-23-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-23-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "a98c58b0dc8e66d6ad3c53a6b68700da04687bc329b29b337e063a7e265fe487",
+        "app": "de140d1937c1ef92b528b82607e126731b598d46656f415738876fdb56d3c834"
+      },
+      "textProjections": [
+        {
+          "text": "高橋 美咲さんとの面談まで 30 分",
+          "cls": "",
+          "deviceROI": [
+            207,
+            861,
+            637,
+            57
+          ],
+          "appY": 870,
+          "dx": {
+            "shift": 0,
+            "score": 0.9885216308474422
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.999889192592996
+          },
+          "extentD": [
+            6,
+            632
+          ],
+          "extentA": [
+            6,
+            632
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "リマインダー",
+          "cls": "ptag todo",
+          "deviceROI": [
+            264,
+            930,
+            222,
+            51
+          ],
+          "appY": 939,
+          "dx": {
+            "shift": 0,
+            "score": 0.9997723569873459
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9999511125945784
+          },
+          "extentD": [
+            11,
+            214
+          ],
+          "extentA": [
+            11,
+            214
+          ],
+          "rowsD": [
+            [
+              9,
+              40
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              40
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "オンライン · 14:00 から",
+          "cls": "",
+          "deviceROI": [
+            519,
+            930,
+            392,
+            51
+          ],
+          "appY": 939,
+          "dx": {
+            "shift": 0,
+            "score": 0.9450811250207407
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9996797453388417
+          },
+          "extentD": [
+            7,
+            383
+          ],
+          "extentA": [
+            7,
+            383
+          ],
+          "rowsD": [
+            [
+              11,
+              39
+            ]
+          ],
+          "rowsA": [
+            [
+              11,
+              39
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "13:30",
+          "cls": "",
+          "deviceROI": [
+            990,
+            885,
+            98,
+            51
+          ],
+          "appY": 894,
+          "dx": {
+            "shift": -1,
+            "score": 0.9850751503517886
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9993596768992195
+          },
+          "extentD": [
+            5,
+            93
+          ],
+          "extentA": [
+            5,
+            92
+          ],
+          "rowsD": [
+            [
+              12,
+              38
+            ]
+          ],
+          "rowsA": [
+            [
+              12,
+              38
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [
+        {
+          "text": "mw-ic",
+          "cls": "mw-ic",
+          "deviceROI": [
+            106,
+            899,
+            51,
+            51
+          ],
+          "appY": 908,
+          "dx": {
+            "shift": -1,
+            "score": 0.9952984895616861
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9950276869937916
+          },
+          "extentD": [
+            10,
+            44
+          ],
+          "extentA": [
+            9,
+            43
+          ],
+          "rowsD": [
+            [
+              9,
+              43
+            ]
+          ],
+          "rowsA": [
+            [
+              8,
+              42
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-25-light-page",
+      "band": 4,
+      "regionYPoints": "120-150",
+      "regionYDevice": [
+        360,
+        450
+      ],
+      "designYDevice": [
+        492,
+        582
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0348,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-25-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-25-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "525ace33f43f266d6d6ffbc154fcbecc133491eb8f9350f064efb471f47dc724",
+        "app": "741e0b49f1db4c715d5fb3eb8a8404d1fbcc261de38544c60e97084b994ee60f"
+      },
+      "textProjections": [
+        {
+          "text": "伊藤 直子さんにお礼を送りませんか",
+          "cls": "",
+          "deviceROI": [
+            81,
+            465,
+            882,
+            69
+          ],
+          "appY": 474,
+          "dx": {
+            "shift": 0,
+            "score": 0.9851615380214266
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9999618806462481
+          },
+          "extentD": [
+            4,
+            876
+          ],
+          "extentA": [
+            4,
+            875
+          ],
+          "rowsD": [
+            [
+              8,
+              58
+            ]
+          ],
+          "rowsA": [
+            [
+              8,
+              58
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-25-light-page",
+      "band": 9,
+      "regionYPoints": "270-300",
+      "regionYDevice": [
+        810,
+        900
+      ],
+      "designYDevice": [
+        942,
+        1032
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0237,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-25-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-25-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "525ace33f43f266d6d6ffbc154fcbecc133491eb8f9350f064efb471f47dc724",
+        "app": "741e0b49f1db4c715d5fb3eb8a8404d1fbcc261de38544c60e97084b994ee60f"
+      },
+      "textProjections": [
+        {
+          "text": "理由",
+          "cls": "l",
+          "deviceROI": [
+            81,
+            921,
+            90,
+            57
+          ],
+          "appY": 930,
+          "dx": {
+            "shift": 0,
+            "score": 1
+          },
+          "dy": {
+            "shift": 0,
+            "score": 1
+          },
+          "extentD": [
+            4,
+            82
+          ],
+          "extentA": [
+            4,
+            82
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "3 日前に面談 · お礼はまだ送っていません",
+          "cls": "v",
+          "deviceROI": [
+            81,
+            987,
+            678,
+            51
+          ],
+          "appY": 996,
+          "dx": {
+            "shift": -1,
+            "score": 0.9388505612274336
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998671530839455
+          },
+          "extentD": [
+            6,
+            672
+          ],
+          "extentA": [
+            6,
+            672
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-25-light-page",
+      "band": 10,
+      "regionYPoints": "300-330",
+      "regionYDevice": [
+        900,
+        990
+      ],
+      "designYDevice": [
+        1032,
+        1122
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0203,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-25-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-25-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "525ace33f43f266d6d6ffbc154fcbecc133491eb8f9350f064efb471f47dc724",
+        "app": "741e0b49f1db4c715d5fb3eb8a8404d1fbcc261de38544c60e97084b994ee60f"
+      },
+      "textProjections": [
+        {
+          "text": "3 日前に面談 · お礼はまだ送っていません",
+          "cls": "v",
+          "deviceROI": [
+            81,
+            987,
+            678,
+            51
+          ],
+          "appY": 996,
+          "dx": {
+            "shift": -1,
+            "score": 0.9388505612274336
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998671530839455
+          },
+          "extentD": [
+            6,
+            672
+          ],
+          "extentA": [
+            6,
+            672
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "この通知のもと",
+          "cls": "l",
+          "deviceROI": [
+            81,
+            1083,
+            299,
+            57
+          ],
+          "appY": 1092,
+          "dx": {
+            "shift": 0,
+            "score": 0.9997464923660512
+          },
+          "dy": {
+            "shift": 1,
+            "score": 0.9999622481398841
+          },
+          "extentD": [
+            10,
+            289
+          ],
+          "extentA": [
+            10,
+            289
+          ],
+          "rowsD": [
+            [
+              10,
+              47
+            ]
+          ],
+          "rowsA": [
+            [
+              11,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "元の情報を開く ›",
+          "cls": "",
+          "deviceROI": [
+            807,
+            1089,
+            282,
+            51
+          ],
+          "appY": 1098,
+          "dx": {
+            "shift": 0,
+            "score": 0.999834279922138
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.999976616843847
+          },
+          "extentD": [
+            5,
+            276
+          ],
+          "extentA": [
+            5,
+            276
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 0
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-25-light-page",
+      "band": 11,
+      "regionYPoints": "330-360",
+      "regionYDevice": [
+        990,
+        1080
+      ],
+      "designYDevice": [
+        1122,
+        1212
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0204,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-25-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-25-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "525ace33f43f266d6d6ffbc154fcbecc133491eb8f9350f064efb471f47dc724",
+        "app": "741e0b49f1db4c715d5fb3eb8a8404d1fbcc261de38544c60e97084b994ee60f"
+      },
+      "textProjections": [
+        {
+          "text": "この通知のもと",
+          "cls": "l",
+          "deviceROI": [
+            81,
+            1083,
+            299,
+            57
+          ],
+          "appY": 1092,
+          "dx": {
+            "shift": 0,
+            "score": 0.9997464923660512
+          },
+          "dy": {
+            "shift": 1,
+            "score": 0.9999622481398841
+          },
+          "extentD": [
+            10,
+            289
+          ],
+          "extentA": [
+            10,
+            289
+          ],
+          "rowsD": [
+            [
+              10,
+              47
+            ]
+          ],
+          "rowsA": [
+            [
+              11,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "元の情報を開く ›",
+          "cls": "",
+          "deviceROI": [
+            807,
+            1089,
+            282,
+            51
+          ],
+          "appY": 1098,
+          "dx": {
+            "shift": 0,
+            "score": 0.999834279922138
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.999976616843847
+          },
+          "extentD": [
+            5,
+            276
+          ],
+          "extentA": [
+            5,
+            276
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "交流の記録「伊藤 直子さんと面談」· 11/26",
+          "cls": "v",
+          "deviceROI": [
+            135,
+            1152,
+            681,
+            51
+          ],
+          "appY": 1161,
+          "dx": {
+            "shift": 0,
+            "score": 0.9788355843711418
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9997912066750452
+          },
+          "extentD": [
+            5,
+            675
+          ],
+          "extentA": [
+            5,
+            674
+          ],
+          "rowsD": [
+            [
+              9,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              42
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [
+        {
+          "text": "v",
+          "cls": "v",
+          "deviceROI": [
+            81,
+            1152,
+            48,
+            48
+          ],
+          "appY": 1161,
+          "dx": {
+            "shift": 0,
+            "score": 0.9957276078164362
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.997470936282761
+          },
+          "extentD": [
+            9,
+            39
+          ],
+          "extentA": [
+            9,
+            39
+          ],
+          "rowsD": [
+            [
+              8,
+              38
+            ]
+          ],
+          "rowsA": [
+            [
+              8,
+              38
+            ]
+          ],
+          "maxEdgeDelta": 0
+        }
+      ],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-25-dark-page",
+      "band": 4,
+      "regionYPoints": "120-150",
+      "regionYDevice": [
+        360,
+        450
+      ],
+      "designYDevice": [
+        492,
+        582
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0388,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-25-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-25-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "bc50885ee9308d959471c3de4bdddc6eb86c1742d4c6d57bf1ee8970e38da601",
+        "app": "f641da8dbfd3725b8dc24598b2b561464e32fa5923bee5bc5362b19c41afee3a"
+      },
+      "textProjections": [
+        {
+          "text": "伊藤 直子さんにお礼を送りませんか",
+          "cls": "",
+          "deviceROI": [
+            81,
+            465,
+            882,
+            69
+          ],
+          "appY": 474,
+          "dx": {
+            "shift": 0,
+            "score": 0.9851615380214266
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9999618806462481
+          },
+          "extentD": [
+            4,
+            876
+          ],
+          "extentA": [
+            4,
+            875
+          ],
+          "rowsD": [
+            [
+              8,
+              58
+            ]
+          ],
+          "rowsA": [
+            [
+              8,
+              58
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-25-dark-page",
+      "band": 9,
+      "regionYPoints": "270-300",
+      "regionYDevice": [
+        810,
+        900
+      ],
+      "designYDevice": [
+        942,
+        1032
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0232,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-25-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-25-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "bc50885ee9308d959471c3de4bdddc6eb86c1742d4c6d57bf1ee8970e38da601",
+        "app": "f641da8dbfd3725b8dc24598b2b561464e32fa5923bee5bc5362b19c41afee3a"
+      },
+      "textProjections": [
+        {
+          "text": "理由",
+          "cls": "l",
+          "deviceROI": [
+            81,
+            921,
+            90,
+            57
+          ],
+          "appY": 930,
+          "dx": {
+            "shift": 0,
+            "score": 1
+          },
+          "dy": {
+            "shift": 0,
+            "score": 1
+          },
+          "extentD": [
+            4,
+            82
+          ],
+          "extentA": [
+            4,
+            82
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "3 日前に面談 · お礼はまだ送っていません",
+          "cls": "v",
+          "deviceROI": [
+            81,
+            987,
+            678,
+            51
+          ],
+          "appY": 996,
+          "dx": {
+            "shift": -1,
+            "score": 0.9381509623119251
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9996876030686952
+          },
+          "extentD": [
+            6,
+            672
+          ],
+          "extentA": [
+            6,
+            672
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-26-light-page",
+      "band": 9,
+      "regionYPoints": "270-300",
+      "regionYDevice": [
+        810,
+        900
+      ],
+      "designYDevice": [
+        942,
+        1032
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 0,
+      "rawMismatch": 0.0315,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-26-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-26-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "73a50614f7d0aa6796b98bf0e2d6e444c3a5c0492067588a4d6f8cec82dd60ee",
+        "app": "0a0687c1e217d81f8ab54e9fb27aa10e893a855ba790f8ca791d046b202b2afb"
+      },
+      "textProjections": [
+        {
+          "text": "理由",
+          "cls": "l",
+          "deviceROI": [
+            81,
+            927,
+            90,
+            57
+          ],
+          "appY": 936,
+          "dx": {
+            "shift": 0,
+            "score": 1
+          },
+          "dy": {
+            "shift": 0,
+            "score": 1
+          },
+          "extentD": [
+            4,
+            82
+          ],
+          "extentA": [
+            4,
+            82
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "第5回 交流会 · 12/6 · 製造業の参加者 8 人",
+          "cls": "v",
+          "deviceROI": [
+            81,
+            993,
+            681,
+            51
+          ],
+          "appY": 1002,
+          "dx": {
+            "shift": 0,
+            "score": 0.977222287377122
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998754904539967
+          },
+          "extentD": [
+            5,
+            675
+          ],
+          "extentA": [
+            5,
+            675
+          ],
+          "rowsD": [
+            [
+              9,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              42
+            ]
+          ],
+          "maxEdgeDelta": 0
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-26-dark-page",
+      "band": 9,
+      "regionYPoints": "270-300",
+      "regionYDevice": [
+        810,
+        900
+      ],
+      "designYDevice": [
+        942,
+        1032
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 0,
+      "rawMismatch": 0.0298,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-26-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-26-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "01f439a23356710fea393fae62cc0435a3ce957ce6de8418b6d3322119cc15c3",
+        "app": "c8a5381f4caeb3bbfafeb00d54a90a7dd74e60a038814c792198444339c8dba8"
+      },
+      "textProjections": [
+        {
+          "text": "理由",
+          "cls": "l",
+          "deviceROI": [
+            81,
+            927,
+            90,
+            57
+          ],
+          "appY": 936,
+          "dx": {
+            "shift": 0,
+            "score": 1
+          },
+          "dy": {
+            "shift": 0,
+            "score": 1
+          },
+          "extentD": [
+            4,
+            82
+          ],
+          "extentA": [
+            4,
+            82
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "第5回 交流会 · 12/6 · 製造業の参加者 8 人",
+          "cls": "v",
+          "deviceROI": [
+            81,
+            993,
+            681,
+            51
+          ],
+          "appY": 1002,
+          "dx": {
+            "shift": 0,
+            "score": 0.9779018059182628
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998552505205587
+          },
+          "extentD": [
+            5,
+            675
+          ],
+          "extentA": [
+            5,
+            675
+          ],
+          "rowsD": [
+            [
+              9,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              42
+            ]
+          ],
+          "maxEdgeDelta": 0
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-27-light-page",
+      "band": 9,
+      "regionYPoints": "270-300",
+      "regionYDevice": [
+        810,
+        900
+      ],
+      "designYDevice": [
+        942,
+        1032
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0403,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "c39fc165049874225d4220c3f51491b3c68c18523718ef1eecdc5a63870a9c9c",
+        "app": "6ca5cde05e215045d692f18b27c955e526637e2558870ee8ad3cc2bc2fde672e"
+      },
+      "textProjections": [
+        {
+          "text": "伊藤さん（ハルモニア）は  を探している。名古屋の部品メーカー 3 社とつながりたいとのこと。12 月の交流会で  の人がいれば紹介したい。",
+          "cls": "mwg-quote",
+          "deviceROI": [
+            81,
+            960,
+            1006,
+            273
+          ],
+          "appY": 969,
+          "dx": {
+            "shift": 0,
+            "score": 0.9902632797447611
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998743587059238
+          },
+          "extentD": [
+            4,
+            999
+          ],
+          "extentA": [
+            4,
+            998
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ],
+            [
+              82,
+              119
+            ],
+            [
+              154,
+              191
+            ],
+            [
+              228,
+              262
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ],
+            [
+              82,
+              119
+            ],
+            [
+              154,
+              191
+            ],
+            [
+              228,
+              262
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "製造業の販路",
+          "cls": "",
+          "deviceROI": [
+            602,
+            960,
+            258,
+            57
+          ],
+          "appY": 969,
+          "dx": {
+            "shift": -1,
+            "score": 0.9746375041094323
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9996570773548167
+          },
+          "extentD": [
+            6,
+            253
+          ],
+          "extentA": [
+            5,
+            252
+          ],
+          "rowsD": [
+            [
+              10,
+              47
+            ]
+          ],
+          "rowsA": [
+            [
+              10,
+              47
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": [
+        {
+          "label": "MARK ",
+          "x": 199.9375,
+          "y": 321,
+          "w": 88,
+          "h": 17,
+          "color": [
+            231,
+            236,
+            252
+          ],
+          "deviceROI": [
+            596,
+            960,
+            270,
+            57
+          ],
+          "appY": 969,
+          "designBounds": [
+            4,
+            3,
+            267,
+            53
+          ],
+          "appBounds": [
+            4,
+            3,
+            267,
+            53
+          ],
+          "maxDevicePixelDeviation": 0
+        }
+      ]
+    },
+    {
+      "key": "notifications-27-light-page",
+      "band": 10,
+      "regionYPoints": "300-330",
+      "regionYDevice": [
+        900,
+        990
+      ],
+      "designYDevice": [
+        1032,
+        1122
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0379,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "c39fc165049874225d4220c3f51491b3c68c18523718ef1eecdc5a63870a9c9c",
+        "app": "6ca5cde05e215045d692f18b27c955e526637e2558870ee8ad3cc2bc2fde672e"
+      },
+      "textProjections": [
+        {
+          "text": "伊藤さん（ハルモニア）は  を探している。名古屋の部品メーカー 3 社とつながりたいとのこと。12 月の交流会で  の人がいれば紹介したい。",
+          "cls": "mwg-quote",
+          "deviceROI": [
+            81,
+            960,
+            1006,
+            273
+          ],
+          "appY": 969,
+          "dx": {
+            "shift": 0,
+            "score": 0.9902632797447611
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998743587059238
+          },
+          "extentD": [
+            4,
+            999
+          ],
+          "extentA": [
+            4,
+            998
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ],
+            [
+              82,
+              119
+            ],
+            [
+              154,
+              191
+            ],
+            [
+              228,
+              262
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ],
+            [
+              82,
+              119
+            ],
+            [
+              154,
+              191
+            ],
+            [
+              228,
+              262
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "製造業",
+          "cls": "",
+          "deviceROI": [
+            531,
+            1104,
+            132,
+            57
+          ],
+          "appY": 1113,
+          "dx": {
+            "shift": 0,
+            "score": 0.9890364523141133
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9995540453607319
+          },
+          "extentD": [
+            6,
+            126
+          ],
+          "extentA": [
+            5,
+            125
+          ],
+          "rowsD": [
+            [
+              10,
+              47
+            ]
+          ],
+          "rowsA": [
+            [
+              10,
+              47
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": [
+        {
+          "label": "MARK ",
+          "x": 176.109375,
+          "y": 369,
+          "w": 46,
+          "h": 17,
+          "color": [
+            231,
+            236,
+            252
+          ],
+          "deviceROI": [
+            525,
+            1104,
+            144,
+            57
+          ],
+          "appY": 1113,
+          "designBounds": [
+            3,
+            3,
+            140,
+            53
+          ],
+          "appBounds": [
+            4,
+            3,
+            141,
+            53
+          ],
+          "maxDevicePixelDeviation": 1
+        }
+      ]
+    },
+    {
+      "key": "notifications-27-light-page",
+      "band": 16,
+      "regionYPoints": "480-510",
+      "regionYDevice": [
+        1440,
+        1530
+      ],
+      "designYDevice": [
+        1572,
+        1662
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0419,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "c39fc165049874225d4220c3f51491b3c68c18523718ef1eecdc5a63870a9c9c",
+        "app": "6ca5cde05e215045d692f18b27c955e526637e2558870ee8ad3cc2bc2fde672e"
+      },
+      "textProjections": [
+        {
+          "text": "第5回 交流会",
+          "cls": "",
+          "deviceROI": [
+            279,
+            1592,
+            252,
+            57
+          ],
+          "appY": 1601,
+          "dx": {
+            "shift": -1,
+            "score": 0.9826653873268205
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9998875516112422
+          },
+          "extentD": [
+            5,
+            246
+          ],
+          "extentA": [
+            5,
+            246
+          ],
+          "rowsD": [
+            [
+              10,
+              49
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "12/6 · 製造業の参加者 8 人",
+          "cls": "",
+          "deviceROI": [
+            279,
+            1652,
+            439,
+            51
+          ],
+          "appY": 1661,
+          "dx": {
+            "shift": 0,
+            "score": 0.971723825925391
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9997594935175412
+          },
+          "extentD": [
+            5,
+            433
+          ],
+          "extentA": [
+            5,
+            433
+          ],
+          "rowsD": [
+            [
+              10,
+              43
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              42
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-27-light-page",
+      "band": 17,
+      "regionYPoints": "510-540",
+      "regionYDevice": [
+        1530,
+        1620
+      ],
+      "designYDevice": [
+        1662,
+        1752
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.045,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "c39fc165049874225d4220c3f51491b3c68c18523718ef1eecdc5a63870a9c9c",
+        "app": "6ca5cde05e215045d692f18b27c955e526637e2558870ee8ad3cc2bc2fde672e"
+      },
+      "textProjections": [
+        {
+          "text": "12/6 · 製造業の参加者 8 人",
+          "cls": "",
+          "deviceROI": [
+            279,
+            1652,
+            439,
+            51
+          ],
+          "appY": 1661,
+          "dx": {
+            "shift": 0,
+            "score": 0.971723825925391
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9997594935175412
+          },
+          "extentD": [
+            5,
+            433
+          ],
+          "extentA": [
+            5,
+            433
+          ],
+          "rowsD": [
+            [
+              10,
+              43
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              42
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-27-light-bar",
+      "band": 1,
+      "regionYPoints": "30-50",
+      "regionYDevice": [
+        90,
+        150
+      ],
+      "designYDevice": [
+        2394,
+        2454
+      ],
+      "appYOffsetDevice": -48,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0212,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "c39fc165049874225d4220c3f51491b3c68c18523718ef1eecdc5a63870a9c9c",
+        "app": "6ca5cde05e215045d692f18b27c955e526637e2558870ee8ad3cc2bc2fde672e"
+      },
+      "textProjections": [
+        {
+          "text": "通知に戻る",
+          "cls": "btnS ",
+          "deviceROI": [
+            196,
+            2364,
+            216,
+            57
+          ],
+          "appY": 2316,
+          "dx": {
+            "shift": -1,
+            "score": 0.9770620219614665
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.999755413571627
+          },
+          "extentD": [
+            5,
+            207
+          ],
+          "extentA": [
+            4,
+            207
+          ],
+          "rowsD": [
+            [
+              10,
+              47
+            ]
+          ],
+          "rowsA": [
+            [
+              10,
+              47
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "イベントを開く",
+          "cls": "btnP ",
+          "deviceROI": [
+            709,
+            2364,
+            300,
+            57
+          ],
+          "appY": 2316,
+          "dx": {
+            "shift": -1,
+            "score": 0.9678402468754218
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9994585660774166
+          },
+          "extentD": [
+            7,
+            285
+          ],
+          "extentA": [
+            7,
+            284
+          ],
+          "rowsD": [
+            [
+              11,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              11,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-27-dark-page",
+      "band": 9,
+      "regionYPoints": "270-300",
+      "regionYDevice": [
+        810,
+        900
+      ],
+      "designYDevice": [
+        942,
+        1032
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0375,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "5aa58276ad6cbdba59d226ebace1dc7d3b1691da16896eaf11db5156a289a6bd",
+        "app": "aa3239de0647861123beee3f0e92a94614c5f8cf4a5c2684724d60a9456924f7"
+      },
+      "textProjections": [
+        {
+          "text": "伊藤さん（ハルモニア）は  を探している。名古屋の部品メーカー 3 社とつながりたいとのこと。12 月の交流会で  の人がいれば紹介したい。",
+          "cls": "mwg-quote",
+          "deviceROI": [
+            81,
+            960,
+            1006,
+            273
+          ],
+          "appY": 969,
+          "dx": {
+            "shift": 0,
+            "score": 0.9898707442668441
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998710463930478
+          },
+          "extentD": [
+            4,
+            999
+          ],
+          "extentA": [
+            4,
+            998
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ],
+            [
+              82,
+              119
+            ],
+            [
+              154,
+              191
+            ],
+            [
+              228,
+              262
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ],
+            [
+              82,
+              119
+            ],
+            [
+              154,
+              191
+            ],
+            [
+              228,
+              262
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "製造業の販路",
+          "cls": "",
+          "deviceROI": [
+            602,
+            960,
+            258,
+            57
+          ],
+          "appY": 969,
+          "dx": {
+            "shift": -1,
+            "score": 0.9781507772796184
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9995884564350667
+          },
+          "extentD": [
+            6,
+            253
+          ],
+          "extentA": [
+            5,
+            252
+          ],
+          "rowsD": [
+            [
+              10,
+              47
+            ]
+          ],
+          "rowsA": [
+            [
+              10,
+              47
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": [
+        {
+          "label": "MARK ",
+          "x": 199.9375,
+          "y": 321,
+          "w": 88,
+          "h": 17,
+          "color": [
+            45,
+            49,
+            77
+          ],
+          "deviceROI": [
+            596,
+            960,
+            270,
+            57
+          ],
+          "appY": 969,
+          "designBounds": [
+            4,
+            3,
+            267,
+            53
+          ],
+          "appBounds": [
+            4,
+            3,
+            267,
+            53
+          ],
+          "maxDevicePixelDeviation": 0
+        }
+      ]
+    },
+    {
+      "key": "notifications-27-dark-page",
+      "band": 10,
+      "regionYPoints": "300-330",
+      "regionYDevice": [
+        900,
+        990
+      ],
+      "designYDevice": [
+        1032,
+        1122
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0366,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "5aa58276ad6cbdba59d226ebace1dc7d3b1691da16896eaf11db5156a289a6bd",
+        "app": "aa3239de0647861123beee3f0e92a94614c5f8cf4a5c2684724d60a9456924f7"
+      },
+      "textProjections": [
+        {
+          "text": "伊藤さん（ハルモニア）は  を探している。名古屋の部品メーカー 3 社とつながりたいとのこと。12 月の交流会で  の人がいれば紹介したい。",
+          "cls": "mwg-quote",
+          "deviceROI": [
+            81,
+            960,
+            1006,
+            273
+          ],
+          "appY": 969,
+          "dx": {
+            "shift": 0,
+            "score": 0.9898707442668441
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998710463930478
+          },
+          "extentD": [
+            4,
+            999
+          ],
+          "extentA": [
+            4,
+            998
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ],
+            [
+              82,
+              119
+            ],
+            [
+              154,
+              191
+            ],
+            [
+              228,
+              262
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ],
+            [
+              82,
+              119
+            ],
+            [
+              154,
+              191
+            ],
+            [
+              228,
+              262
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "製造業",
+          "cls": "",
+          "deviceROI": [
+            531,
+            1104,
+            132,
+            57
+          ],
+          "appY": 1113,
+          "dx": {
+            "shift": 0,
+            "score": 0.9880029415055808
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9994437348848717
+          },
+          "extentD": [
+            6,
+            126
+          ],
+          "extentA": [
+            5,
+            125
+          ],
+          "rowsD": [
+            [
+              10,
+              47
+            ]
+          ],
+          "rowsA": [
+            [
+              10,
+              47
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": [
+        {
+          "label": "MARK ",
+          "x": 176.109375,
+          "y": 369,
+          "w": 46,
+          "h": 17,
+          "color": [
+            45,
+            49,
+            77
+          ],
+          "deviceROI": [
+            525,
+            1104,
+            144,
+            57
+          ],
+          "appY": 1113,
+          "designBounds": [
+            3,
+            3,
+            140,
+            53
+          ],
+          "appBounds": [
+            4,
+            3,
+            141,
+            53
+          ],
+          "maxDevicePixelDeviation": 1
+        }
+      ]
+    },
+    {
+      "key": "notifications-27-dark-page",
+      "band": 16,
+      "regionYPoints": "480-510",
+      "regionYDevice": [
+        1440,
+        1530
+      ],
+      "designYDevice": [
+        1572,
+        1662
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0415,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "5aa58276ad6cbdba59d226ebace1dc7d3b1691da16896eaf11db5156a289a6bd",
+        "app": "aa3239de0647861123beee3f0e92a94614c5f8cf4a5c2684724d60a9456924f7"
+      },
+      "textProjections": [
+        {
+          "text": "第5回 交流会",
+          "cls": "",
+          "deviceROI": [
+            279,
+            1592,
+            252,
+            57
+          ],
+          "appY": 1601,
+          "dx": {
+            "shift": -1,
+            "score": 0.9825744925984279
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9998823605337392
+          },
+          "extentD": [
+            5,
+            246
+          ],
+          "extentA": [
+            5,
+            246
+          ],
+          "rowsD": [
+            [
+              10,
+              49
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "12/6 · 製造業の参加者 8 人",
+          "cls": "",
+          "deviceROI": [
+            279,
+            1652,
+            439,
+            51
+          ],
+          "appY": 1661,
+          "dx": {
+            "shift": 0,
+            "score": 0.9730041193542354
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9997508024683773
+          },
+          "extentD": [
+            5,
+            433
+          ],
+          "extentA": [
+            5,
+            433
+          ],
+          "rowsD": [
+            [
+              10,
+              43
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              42
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-27-dark-page",
+      "band": 17,
+      "regionYPoints": "510-540",
+      "regionYDevice": [
+        1530,
+        1620
+      ],
+      "designYDevice": [
+        1662,
+        1752
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0485,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-27-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "5aa58276ad6cbdba59d226ebace1dc7d3b1691da16896eaf11db5156a289a6bd",
+        "app": "aa3239de0647861123beee3f0e92a94614c5f8cf4a5c2684724d60a9456924f7"
+      },
+      "textProjections": [
+        {
+          "text": "12/6 · 製造業の参加者 8 人",
+          "cls": "",
+          "deviceROI": [
+            279,
+            1652,
+            439,
+            51
+          ],
+          "appY": 1661,
+          "dx": {
+            "shift": 0,
+            "score": 0.9730041193542354
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9997508024683773
+          },
+          "extentD": [
+            5,
+            433
+          ],
+          "extentA": [
+            5,
+            433
+          ],
+          "rowsD": [
+            [
+              10,
+              43
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              42
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-28-light-page",
+      "band": 9,
+      "regionYPoints": "270-300",
+      "regionYDevice": [
+        810,
+        900
+      ],
+      "designYDevice": [
+        942,
+        1032
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0203,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "d8ae4e66ea983a2643dd021db93a623e45f3f1cfaf75943f3585dcfd4ae9a3f2",
+        "app": "7339087d20f9ffc0eb90187dcfcf6b8c92db4428aefc8896e0801b598da28cb2"
+      },
+      "textProjections": [
+        {
+          "text": "面談の30分前 · 申込の締切",
+          "cls": "",
+          "deviceROI": [
+            213,
+            939,
+            441,
+            51
+          ],
+          "appY": 948,
+          "dx": {
+            "shift": -1,
+            "score": 0.9494311621053789
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9997272370911301
+          },
+          "extentD": [
+            5,
+            435
+          ],
+          "extentA": [
+            5,
+            435
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "おすすめ",
+          "cls": "",
+          "deviceROI": [
+            213,
+            1029,
+            174,
+            57
+          ],
+          "appY": 1038,
+          "dx": {
+            "shift": 0,
+            "score": 0.9999358751576103
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.999988968202069
+          },
+          "extentD": [
+            7,
+            167
+          ],
+          "extentA": [
+            7,
+            167
+          ],
+          "rowsD": [
+            [
+              11,
+              47
+            ]
+          ],
+          "rowsA": [
+            [
+              11,
+              47
+            ]
+          ],
+          "maxEdgeDelta": 0
+        }
+      ],
+      "svgProjections": [
+        {
+          "text": "mw-ic",
+          "cls": "mw-ic",
+          "deviceROI": [
+            106,
+            908,
+            51,
+            51
+          ],
+          "appY": 917,
+          "dx": {
+            "shift": -1,
+            "score": 0.9949554366724851
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9947709204125963
+          },
+          "extentD": [
+            10,
+            44
+          ],
+          "extentA": [
+            9,
+            43
+          ],
+          "rowsD": [
+            [
+              9,
+              43
+            ]
+          ],
+          "rowsA": [
+            [
+              8,
+              42
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-28-light-page",
+      "band": 17,
+      "regionYPoints": "510-540",
+      "regionYDevice": [
+        1530,
+        1620
+      ],
+      "designYDevice": [
+        1662,
+        1752
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0241,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "d8ae4e66ea983a2643dd021db93a623e45f3f1cfaf75943f3585dcfd4ae9a3f2",
+        "app": "7339087d20f9ffc0eb90187dcfcf6b8c92db4428aefc8896e0801b598da28cb2"
+      },
+      "textProjections": [
+        {
+          "text": "1日の上限",
+          "cls": "",
+          "deviceROI": [
+            81,
+            1718,
+            191,
+            57
+          ],
+          "appY": 1727,
+          "dx": {
+            "shift": -1,
+            "score": 0.9632098987038172
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998774245192321
+          },
+          "extentD": [
+            5,
+            186
+          ],
+          "extentA": [
+            5,
+            185
+          ],
+          "rowsD": [
+            [
+              11,
+              49
+            ]
+          ],
+          "rowsA": [
+            [
+              11,
+              49
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "1件",
+          "cls": "",
+          "deviceROI": [
+            785,
+            1721,
+            57,
+            51
+          ],
+          "appY": 1730,
+          "dx": {
+            "shift": -1,
+            "score": 0.9530191084809625
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9991949131252268
+          },
+          "extentD": [
+            5,
+            52
+          ],
+          "extentA": [
+            5,
+            52
+          ],
+          "rowsD": [
+            [
+              10,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "2件",
+          "cls": "",
+          "deviceROI": [
+            884,
+            1721,
+            64,
+            51
+          ],
+          "appY": 1730,
+          "dx": {
+            "shift": 0,
+            "score": 0.9949228582457524
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9996617075930481
+          },
+          "extentD": [
+            6,
+            60
+          ],
+          "extentA": [
+            5,
+            60
+          ],
+          "rowsD": [
+            [
+              10,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "3件",
+          "cls": "on",
+          "deviceROI": [
+            991,
+            1721,
+            64,
+            51
+          ],
+          "appY": 1730,
+          "dx": {
+            "shift": -1,
+            "score": 0.9907519708914494
+          },
+          "dy": {
+            "shift": -1,
+            "score": 1
+          },
+          "extentD": [
+            5,
+            60
+          ],
+          "extentA": [
+            5,
+            59
+          ],
+          "rowsD": [
+            [
+              10,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": [
+        {
+          "label": "SPAN seg3",
+          "x": 251.796875,
+          "y": 570.5,
+          "w": 110.203125,
+          "h": 24,
+          "color": [
+            233,
+            229,
+            221
+          ],
+          "deviceROI": [
+            752,
+            1709,
+            337,
+            78
+          ],
+          "appY": 1718,
+          "designBounds": [
+            4,
+            5,
+            333,
+            75
+          ],
+          "appBounds": [
+            3,
+            5,
+            333,
+            74
+          ],
+          "maxDevicePixelDeviation": 1
+        },
+        {
+          "label": "SPAN on",
+          "x": 323.359375,
+          "y": 572.5,
+          "w": 35.640625,
+          "h": 20,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "deviceROI": [
+            967,
+            1715,
+            113,
+            66
+          ],
+          "appY": 1724,
+          "designBounds": [
+            2,
+            0,
+            112,
+            60
+          ],
+          "appBounds": [
+            3,
+            0,
+            112,
+            59
+          ],
+          "maxDevicePixelDeviation": 1
+        }
+      ]
+    },
+    {
+      "key": "notifications-28-dark-page",
+      "band": 3,
+      "regionYPoints": "90-120",
+      "regionYDevice": [
+        270,
+        360
+      ],
+      "designYDevice": [
+        402,
+        492
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0245,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "acd2e4c6ba45863e1579bd277ff05bdbcdd4be331037f66707ccfaf2699bbb51",
+        "app": "bfcfe8ce8ee4dc8fdbe35e8be72bca2482a56e77324f0afde21bfd05ee5e52a4"
+      },
+      "textProjections": [
+        {
+          "text": "通知",
+          "cls": "",
+          "deviceROI": [
+            81,
+            336,
+            138,
+            84
+          ],
+          "appY": 345,
+          "dx": {
+            "shift": 0,
+            "score": 0.999953852924511
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998634137086501
+          },
+          "extentD": [
+            5,
+            128
+          ],
+          "extentA": [
+            5,
+            128
+          ],
+          "rowsD": [
+            [
+              10,
+              70
+            ]
+          ],
+          "rowsA": [
+            [
+              10,
+              70
+            ]
+          ],
+          "maxEdgeDelta": 0
+        },
+        {
+          "text": "プッシュは見逃すと困るものだけ。ほかは受信箱に残ります。",
+          "cls": "mw-sub",
+          "deviceROI": [
+            81,
+            453,
+            1007,
+            51
+          ],
+          "appY": 462,
+          "dx": {
+            "shift": 0,
+            "score": 0.969921810125906
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.999870592514155
+          },
+          "extentD": [
+            8,
+            980
+          ],
+          "extentA": [
+            8,
+            979
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-28-dark-page",
+      "band": 9,
+      "regionYPoints": "270-300",
+      "regionYDevice": [
+        810,
+        900
+      ],
+      "designYDevice": [
+        942,
+        1032
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0208,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "acd2e4c6ba45863e1579bd277ff05bdbcdd4be331037f66707ccfaf2699bbb51",
+        "app": "bfcfe8ce8ee4dc8fdbe35e8be72bca2482a56e77324f0afde21bfd05ee5e52a4"
+      },
+      "textProjections": [
+        {
+          "text": "面談の30分前 · 申込の締切",
+          "cls": "",
+          "deviceROI": [
+            213,
+            939,
+            441,
+            51
+          ],
+          "appY": 948,
+          "dx": {
+            "shift": -1,
+            "score": 0.9498878974226357
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9997769932842822
+          },
+          "extentD": [
+            5,
+            435
+          ],
+          "extentA": [
+            5,
+            435
+          ],
+          "rowsD": [
+            [
+              9,
+              41
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "おすすめ",
+          "cls": "",
+          "deviceROI": [
+            213,
+            1029,
+            174,
+            57
+          ],
+          "appY": 1038,
+          "dx": {
+            "shift": 0,
+            "score": 0.999909804033497
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9999821693487545
+          },
+          "extentD": [
+            7,
+            167
+          ],
+          "extentA": [
+            7,
+            167
+          ],
+          "rowsD": [
+            [
+              11,
+              47
+            ]
+          ],
+          "rowsA": [
+            [
+              11,
+              47
+            ]
+          ],
+          "maxEdgeDelta": 0
+        }
+      ],
+      "svgProjections": [
+        {
+          "text": "mw-ic",
+          "cls": "mw-ic",
+          "deviceROI": [
+            106,
+            908,
+            51,
+            51
+          ],
+          "appY": 917,
+          "dx": {
+            "shift": -1,
+            "score": 0.9952984895616861
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9950276869937916
+          },
+          "extentD": [
+            10,
+            44
+          ],
+          "extentA": [
+            9,
+            43
+          ],
+          "rowsD": [
+            [
+              9,
+              43
+            ]
+          ],
+          "rowsA": [
+            [
+              8,
+              42
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-28-dark-page",
+      "band": 17,
+      "regionYPoints": "510-540",
+      "regionYDevice": [
+        1530,
+        1620
+      ],
+      "designYDevice": [
+        1662,
+        1752
+      ],
+      "appYOffsetDevice": 9,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0272,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "acd2e4c6ba45863e1579bd277ff05bdbcdd4be331037f66707ccfaf2699bbb51",
+        "app": "bfcfe8ce8ee4dc8fdbe35e8be72bca2482a56e77324f0afde21bfd05ee5e52a4"
+      },
+      "textProjections": [
+        {
+          "text": "1日の上限",
+          "cls": "",
+          "deviceROI": [
+            81,
+            1718,
+            191,
+            57
+          ],
+          "appY": 1727,
+          "dx": {
+            "shift": -1,
+            "score": 0.9636805574539341
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998325648064857
+          },
+          "extentD": [
+            5,
+            186
+          ],
+          "extentA": [
+            5,
+            185
+          ],
+          "rowsD": [
+            [
+              11,
+              49
+            ]
+          ],
+          "rowsA": [
+            [
+              11,
+              49
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "1件",
+          "cls": "",
+          "deviceROI": [
+            785,
+            1721,
+            57,
+            51
+          ],
+          "appY": 1730,
+          "dx": {
+            "shift": -1,
+            "score": 0.9532436505474543
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9991973474820077
+          },
+          "extentD": [
+            5,
+            52
+          ],
+          "extentA": [
+            5,
+            52
+          ],
+          "rowsD": [
+            [
+              10,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "2件",
+          "cls": "",
+          "deviceROI": [
+            884,
+            1721,
+            64,
+            51
+          ],
+          "appY": 1730,
+          "dx": {
+            "shift": 0,
+            "score": 0.9939782277318728
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9995988792490427
+          },
+          "extentD": [
+            6,
+            60
+          ],
+          "extentA": [
+            5,
+            60
+          ],
+          "rowsD": [
+            [
+              10,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "3件",
+          "cls": "on",
+          "deviceROI": [
+            991,
+            1721,
+            64,
+            51
+          ],
+          "appY": 1730,
+          "dx": {
+            "shift": -1,
+            "score": 0.9903840718799652
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9998784922883126
+          },
+          "extentD": [
+            5,
+            60
+          ],
+          "extentA": [
+            5,
+            59
+          ],
+          "rowsD": [
+            [
+              10,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": [
+        {
+          "label": "SPAN seg3",
+          "x": 251.796875,
+          "y": 570.5,
+          "w": 110.203125,
+          "h": 24,
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "deviceROI": [
+            752,
+            1709,
+            337,
+            78
+          ],
+          "appY": 1718,
+          "designBounds": [
+            4,
+            4,
+            333,
+            75
+          ],
+          "appBounds": [
+            3,
+            3,
+            333,
+            74
+          ],
+          "maxDevicePixelDeviation": 1
+        },
+        {
+          "label": "SPAN on",
+          "x": 323.359375,
+          "y": 572.5,
+          "w": 35.640625,
+          "h": 20,
+          "color": [
+            42,
+            42,
+            47
+          ],
+          "deviceROI": [
+            967,
+            1715,
+            113,
+            66
+          ],
+          "appY": 1724,
+          "designBounds": [
+            2,
+            4,
+            109,
+            63
+          ],
+          "appBounds": [
+            3,
+            3,
+            109,
+            62
+          ],
+          "maxDevicePixelDeviation": 1
+        }
+      ]
+    },
+    {
+      "key": "notifications-28-end-light-page",
+      "band": 9,
+      "regionYPoints": "270-300",
+      "regionYDevice": [
+        810,
+        900
+      ],
+      "designYDevice": [
+        1674,
+        1764
+      ],
+      "appYOffsetDevice": -561,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0342,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-end-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-end-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "d8ae4e66ea983a2643dd021db93a623e45f3f1cfaf75943f3585dcfd4ae9a3f2",
+        "app": "21bb57665844889d407f76dd072eb9d196666d6f1e475bcd85fda7abf71897a9"
+      },
+      "textProjections": [
+        {
+          "text": "1日の上限",
+          "cls": "",
+          "deviceROI": [
+            81,
+            1718,
+            191,
+            57
+          ],
+          "appY": 1157,
+          "dx": {
+            "shift": -1,
+            "score": 0.9632098987038172
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998774245192321
+          },
+          "extentD": [
+            5,
+            186
+          ],
+          "extentA": [
+            5,
+            185
+          ],
+          "rowsD": [
+            [
+              11,
+              49
+            ]
+          ],
+          "rowsA": [
+            [
+              11,
+              49
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "1件",
+          "cls": "",
+          "deviceROI": [
+            785,
+            1721,
+            57,
+            51
+          ],
+          "appY": 1160,
+          "dx": {
+            "shift": -1,
+            "score": 0.9530191084809625
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9991949131252268
+          },
+          "extentD": [
+            5,
+            52
+          ],
+          "extentA": [
+            5,
+            52
+          ],
+          "rowsD": [
+            [
+              10,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "2件",
+          "cls": "",
+          "deviceROI": [
+            884,
+            1721,
+            64,
+            51
+          ],
+          "appY": 1160,
+          "dx": {
+            "shift": 0,
+            "score": 0.9949228582457524
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9996617075930481
+          },
+          "extentD": [
+            6,
+            60
+          ],
+          "extentA": [
+            5,
+            60
+          ],
+          "rowsD": [
+            [
+              10,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "3件",
+          "cls": "on",
+          "deviceROI": [
+            991,
+            1721,
+            64,
+            51
+          ],
+          "appY": 1160,
+          "dx": {
+            "shift": -1,
+            "score": 0.9907519708914494
+          },
+          "dy": {
+            "shift": -1,
+            "score": 1
+          },
+          "extentD": [
+            5,
+            60
+          ],
+          "extentA": [
+            5,
+            59
+          ],
+          "rowsD": [
+            [
+              10,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": [
+        {
+          "label": "SPAN seg3",
+          "x": 251.796875,
+          "y": 570.5,
+          "w": 110.203125,
+          "h": 24,
+          "color": [
+            233,
+            229,
+            221
+          ],
+          "deviceROI": [
+            752,
+            1709,
+            337,
+            78
+          ],
+          "appY": 1148,
+          "designBounds": [
+            4,
+            5,
+            333,
+            75
+          ],
+          "appBounds": [
+            3,
+            5,
+            333,
+            74
+          ],
+          "maxDevicePixelDeviation": 1
+        },
+        {
+          "label": "SPAN on",
+          "x": 323.359375,
+          "y": 572.5,
+          "w": 35.640625,
+          "h": 20,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "deviceROI": [
+            967,
+            1715,
+            113,
+            66
+          ],
+          "appY": 1154,
+          "designBounds": [
+            2,
+            0,
+            112,
+            60
+          ],
+          "appBounds": [
+            3,
+            0,
+            112,
+            59
+          ],
+          "maxDevicePixelDeviation": 1
+        }
+      ]
+    },
+    {
+      "key": "notifications-28-end-light-page",
+      "band": 18,
+      "regionYPoints": "540-570",
+      "regionYDevice": [
+        1620,
+        1710
+      ],
+      "designYDevice": [
+        2484,
+        2574
+      ],
+      "appYOffsetDevice": -561,
+      "maxDevicePixelDeviation": 0,
+      "rawMismatch": 0.0255,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-end-light-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-end-light-app@3x.png"
+      },
+      "sha256": {
+        "design": "d8ae4e66ea983a2643dd021db93a623e45f3f1cfaf75943f3585dcfd4ae9a3f2",
+        "app": "21bb57665844889d407f76dd072eb9d196666d6f1e475bcd85fda7abf71897a9"
+      },
+      "textProjections": [
+        {
+          "text": "面談30分前は例外",
+          "cls": "",
+          "deviceROI": [
+            81,
+            2514,
+            354,
+            57
+          ],
+          "appY": 1953,
+          "dx": {
+            "shift": 0,
+            "score": 0.9806712795758278
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998227596459238
+          },
+          "extentD": [
+            5,
+            349
+          ],
+          "extentA": [
+            5,
+            349
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 0
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    },
+    {
+      "key": "notifications-28-end-dark-page",
+      "band": 9,
+      "regionYPoints": "270-300",
+      "regionYDevice": [
+        810,
+        900
+      ],
+      "designYDevice": [
+        1674,
+        1764
+      ],
+      "appYOffsetDevice": -561,
+      "maxDevicePixelDeviation": 1,
+      "rawMismatch": 0.0381,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-end-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-end-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "acd2e4c6ba45863e1579bd277ff05bdbcdd4be331037f66707ccfaf2699bbb51",
+        "app": "793e1300883b237f3ae52290bfc654ab3214e379eacc3b5231a4ff2a1d82b154"
+      },
+      "textProjections": [
+        {
+          "text": "1日の上限",
+          "cls": "",
+          "deviceROI": [
+            81,
+            1718,
+            191,
+            57
+          ],
+          "appY": 1157,
+          "dx": {
+            "shift": -1,
+            "score": 0.9636805574539341
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998325648064857
+          },
+          "extentD": [
+            5,
+            186
+          ],
+          "extentA": [
+            5,
+            185
+          ],
+          "rowsD": [
+            [
+              11,
+              49
+            ]
+          ],
+          "rowsA": [
+            [
+              11,
+              49
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "1件",
+          "cls": "",
+          "deviceROI": [
+            785,
+            1721,
+            57,
+            51
+          ],
+          "appY": 1160,
+          "dx": {
+            "shift": -1,
+            "score": 0.9532436505474543
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9991973474820077
+          },
+          "extentD": [
+            5,
+            52
+          ],
+          "extentA": [
+            5,
+            52
+          ],
+          "rowsD": [
+            [
+              10,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "2件",
+          "cls": "",
+          "deviceROI": [
+            884,
+            1721,
+            64,
+            51
+          ],
+          "appY": 1160,
+          "dx": {
+            "shift": 0,
+            "score": 0.9939782277318728
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9995988792490427
+          },
+          "extentD": [
+            6,
+            60
+          ],
+          "extentA": [
+            5,
+            60
+          ],
+          "rowsD": [
+            [
+              10,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        },
+        {
+          "text": "3件",
+          "cls": "on",
+          "deviceROI": [
+            991,
+            1721,
+            64,
+            51
+          ],
+          "appY": 1160,
+          "dx": {
+            "shift": -1,
+            "score": 0.9903840718799652
+          },
+          "dy": {
+            "shift": -1,
+            "score": 0.9998784922883126
+          },
+          "extentD": [
+            5,
+            60
+          ],
+          "extentA": [
+            5,
+            59
+          ],
+          "rowsD": [
+            [
+              10,
+              42
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              41
+            ]
+          ],
+          "maxEdgeDelta": 1
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": [
+        {
+          "label": "SPAN seg3",
+          "x": 251.796875,
+          "y": 570.5,
+          "w": 110.203125,
+          "h": 24,
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "deviceROI": [
+            752,
+            1709,
+            337,
+            78
+          ],
+          "appY": 1148,
+          "designBounds": [
+            4,
+            4,
+            333,
+            75
+          ],
+          "appBounds": [
+            3,
+            3,
+            333,
+            74
+          ],
+          "maxDevicePixelDeviation": 1
+        },
+        {
+          "label": "SPAN on",
+          "x": 323.359375,
+          "y": 572.5,
+          "w": 35.640625,
+          "h": 20,
+          "color": [
+            42,
+            42,
+            47
+          ],
+          "deviceROI": [
+            967,
+            1715,
+            113,
+            66
+          ],
+          "appY": 1154,
+          "designBounds": [
+            2,
+            4,
+            109,
+            63
+          ],
+          "appBounds": [
+            3,
+            3,
+            109,
+            62
+          ],
+          "maxDevicePixelDeviation": 1
+        }
+      ]
+    },
+    {
+      "key": "notifications-28-end-dark-page",
+      "band": 18,
+      "regionYPoints": "540-570",
+      "regionYDevice": [
+        1620,
+        1710
+      ],
+      "designYDevice": [
+        2484,
+        2574
+      ],
+      "appYOffsetDevice": -561,
+      "maxDevicePixelDeviation": 0,
+      "rawMismatch": 0.0245,
+      "gateDx": 0,
+      "gateDy": 0,
+      "paths": {
+        "design": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-end-dark-design.png",
+        "app": "/Users/li/orbit-sprint-evidence/ns-app/D2a/final-capture/notifications-28-end-dark-app@3x.png"
+      },
+      "sha256": {
+        "design": "acd2e4c6ba45863e1579bd277ff05bdbcdd4be331037f66707ccfaf2699bbb51",
+        "app": "793e1300883b237f3ae52290bfc654ab3214e379eacc3b5231a4ff2a1d82b154"
+      },
+      "textProjections": [
+        {
+          "text": "面談30分前は例外",
+          "cls": "",
+          "deviceROI": [
+            81,
+            2514,
+            354,
+            57
+          ],
+          "appY": 1953,
+          "dx": {
+            "shift": 0,
+            "score": 0.9804129147982924
+          },
+          "dy": {
+            "shift": 0,
+            "score": 0.9998390489045008
+          },
+          "extentD": [
+            5,
+            349
+          ],
+          "extentA": [
+            5,
+            349
+          ],
+          "rowsD": [
+            [
+              9,
+              48
+            ]
+          ],
+          "rowsA": [
+            [
+              9,
+              48
+            ]
+          ],
+          "maxEdgeDelta": 0
+        }
+      ],
+      "svgProjections": [],
+      "shapeBounds": []
+    }
+  ],
+  "blocked": []
+}

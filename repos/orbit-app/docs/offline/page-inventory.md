@@ -13,8 +13,8 @@
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 13 |
 | 只能在线 | 63 |
-| 不读账号数据（布局、跳转、本机设置） | 63 |
-| 合计（路由文件） | 168 |
+| 不读账号数据（布局、跳转、本机设置） | 64 |
+| 合计（路由文件） | 169 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -157,6 +157,7 @@
 | `/showcase/ns/task` | NS Task 像素门禁页（开发包和 TestFlight，task-mobile.html 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/avatar` | NS プロフィール画像 抽屉像素门禁页（开发包和 TestFlight，avatar-picker.html 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/inbox` | NS 受信箱 像素门禁页（开发包和 TestFlight，inbox-iorbit-mobile.html 画板 1–6 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
+| `/showcase/ns/inbox-notifications` | NS 通知 22–30 原生门禁页 | 无（随包示例） | 照常显示 |
 | `/showcase/ns/iorbit` | NS iOrbit 像素门禁页（开发包和 TestFlight，inbox-iorbit-mobile.html 画板 7–10 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/contact` | NS 人物ページ 像素门禁页（开发包和 TestFlight，contact-mobile.html 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `(浏览器外壳)` | 浏览器版 HTML 外壳 | 无 | 照常加载 |
@@ -353,6 +354,7 @@
 | `app/showcase/ns/home.tsx` | `/showcase/ns/home` | device-only |
 | `app/showcase/ns/host-center.tsx` | `/showcase/ns/host-center` | device-only |
 | `app/showcase/ns/host-create.tsx` | `/showcase/ns/host-create` | device-only |
+| `app/showcase/ns/inbox-notifications.tsx` | `/showcase/ns/inbox-notifications` | device-only |
 | `app/showcase/ns/inbox.tsx` | `/showcase/ns/inbox` | device-only |
 | `app/showcase/ns/iorbit.tsx` | `/showcase/ns/iorbit` | device-only |
 | `app/showcase/ns/network-add.tsx` | `/showcase/ns/network-add` | device-only |

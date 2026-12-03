@@ -75,6 +75,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/showcase/ns/task.tsx', path: '/showcase/ns/task', title: 'NS Task 像素门禁页（开发包和 TestFlight，task-mobile.html 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/ns/avatar.tsx', path: '/showcase/ns/avatar', title: 'NS プロフィール画像 抽屉像素门禁页（开发包和 TestFlight，avatar-picker.html 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/ns/inbox.tsx', path: '/showcase/ns/inbox', title: 'NS 受信箱 像素门禁页（开发包和 TestFlight，inbox-iorbit-mobile.html 画板 1–6 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
+  { file: 'app/showcase/ns/inbox-notifications.tsx', path: '/showcase/ns/inbox-notifications', title: 'NS 通知 22–30 原生门禁页', classification: 'device-only', reads: '无（随包示例）', offline: '照常显示' },
   { file: 'app/showcase/ns/iorbit.tsx', path: '/showcase/ns/iorbit', title: 'NS iOrbit 像素门禁页（开发包和 TestFlight，inbox-iorbit-mobile.html 画板 7–10 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/ns/contact.tsx', path: '/showcase/ns/contact', title: 'NS 人物ページ 像素门禁页（开发包和 TestFlight，contact-mobile.html 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/+html.tsx', path: '(浏览器外壳)', title: '浏览器版 HTML 外壳', classification: 'device-only', reads: '无', offline: '照常加载' },

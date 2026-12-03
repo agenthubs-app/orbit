@@ -38,7 +38,7 @@ const conversations = [
 ];
 const effects = { calendarEntryCreated: false, externalMessageSent: false, networkRequestMade: false, notificationDelivered: false, savedRecordCreated: false };
 const thread = { ...conversations[0], unreadCount: 0 };
-const state = window.fixture = { requests: [], navigation: [], detail: false, failure: false, hold: false, seed: {}, kind: "success", emptyMessages: false,
+const state = window.fixture = { requests: [], navigation: [], detail: false, failure: false, hold: false, seed: {}, kind: "success", emptyMessages: false, typedReminders: window.initialTypedReminders === true,
   update(patch) { Object.assign(state, patch); emit(); }
 };
 export const useLocalSearchParams = () => { rerender(); return state.detail ? { id: "thread:wei" } : state.seed; };
@@ -74,6 +74,7 @@ const client = {
       const items=state.emptyMessages?[{...messages[0],body:''}]:state.history?Array.from({length:30},(_,i)=>({...messages[0],messageId:'history:'+String((cursor?0:30)+i),body:'历史消息 '+String((cursor?0:30)+i)})):messages;
       return {success:true,status:200,data:{actorId:'inbox-test-actor',conversation,items,hasMore:!!state.history&&!cursor,nextCursor:state.history&&!cursor?'older-page':null,newestCursor:'newer',direction:'older',asOf:'2026-09-25T00:00:00Z'},meta:{}};
     }
+    if (path === '/api/inbox/delivery/preferences' && state.mutePrefs) return {success:true,status:200,data:state.mutePrefs,meta:{}};
     if (path.startsWith("/api/inbox/notifications")) {
       const kind = new URL(path, 'http://fixture').searchParams.get('kind');
       const at = '2026-09-16T02:00:00.000Z';
@@ -90,6 +91,11 @@ const client = {
     state.requests.push({ path, body: options.body });
     if (state.hold) await new Promise(resolve => { state.release = resolve; });
     if (state.failure) return { success: false, error: { message: "连接暂时失败" } };
+    if (path === '/api/inbox/delivery/preferences' && state.mutePrefs) {
+      const { muteConversation } = options.body;
+      state.mutePrefs = {...state.mutePrefs, revision:state.mutePrefs.revision+1, mutedConversationIds:muteConversation.muted?[muteConversation.conversationId]:[]};
+      return {success:true,status:200,data:state.mutePrefs,meta:{}};
+    }
     const draft = options.body;
     return { success: true, data: { inboxItem: { conversationId: "draft:one", contactId: "contact:draft", participantName: draft.participantName, organization: draft.organization, subject: draft.subject, preview: draft.body, unreadCount: 0, lastCorrespondenceAt: "2026-09-15T00:00:00Z", nextActionLabel: "", sourceContextLabels: [] }, thread: { conversationId: "draft:one", subject: draft.subject, summary: "", sourceContextLabels: [], messages: [{ messageId: "draft-message:one", senderRole: "orbit_user", senderName: "我", body: draft.body, occurredAt: "2026-09-15T00:00:00Z" }] }, sideEffects: effects } };
   }
@@ -140,11 +146,11 @@ test.after(async () => {
   if (server) await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
 });
 
-async function openScreen(t: { after: (fn: () => Promise<void>) => void }): Promise<Page> {
+async function openScreen(t: { after: (fn: () => Promise<void>) => void }, typedReminders = false): Promise<Page> {
   const page = await browser.newPage({ viewport: { width: 402, height: 874 }, locale: "zh-CN" });
   page.setDefaultTimeout(2000);
   t.after(() => page.close());
-  await page.addInitScript(() => { (window as any).global = window; (window as any).process ??= { env: {} }; });
+  await page.addInitScript(value => { (window as any).initialTypedReminders = value; (window as any).global = window; (window as any).process ??= { env: {} }; }, typedReminders);
   await page.route("**/*", route => route.request().url().startsWith(url) ? route.continue() : route.abort());
   await page.goto(url);
   await page.getByRole("heading", { name: "收件箱", exact: true }).waitFor();
@@ -217,8 +223,8 @@ test("a contact seed opens a focused editor and cancel restores the inbox withou
 // The legacy 待办 feed filter (reminders from /api/notifications) was retired in
 // fc0569649; task reminders now arrive as typed inbox notifications.
 test("reminder filter exposes every typed task reminder without mixing contact rows", async t => {
-  const page = await openScreen(t);
-  await page.evaluate(() => { (window as any).fixture.typedReminders = true; });
+  // D2a empty state has no filters. Seed server facts before the initial read.
+  const page = await openScreen(t, true);
   await page.getByRole("tab", { name: /^通知/ }).click();
   // NS：種類 = 底部面板单选（选中即关闭）。
   await page.getByRole("button", { name: "类型：全部", exact: true }).click();
@@ -305,4 +311,38 @@ test("an empty-body server message fails closed instead of becoming inbox conten
   await page.evaluate(() => { (window as any).fixture.update({ emptyMessages: true }); (window as any).openDetail(); });
   await page.getByText("消息内容暂时无法确认，请重新读取。", { exact: true }).waitFor();
   assert.equal(await page.getByRole("textbox", { name: "回复曾伟", exact: true }).count(), 0);
+});
+
+
+test("thread bell opens notification controls before a revisioned, locked mute write", async t => {
+  const page = await openScreen(t);
+  await page.evaluate(() => { const f=(window as any).fixture; f.update({mutePrefs:{actorId:'inbox-test-actor',revision:7,messageEnabled:true,reminderEnabled:true,suggestionEnabled:true,updateEnabled:true,lockScreenContent:'private',quietHoursEnabled:false,timeZone:'Asia/Tokyo',mutedConversationIds:[],dailyCap:3,meetingException:true}}); (window as any).openDetail(); });
+  await page.getByRole('switch',{name:'此会话的通知（开）',exact:true}).click();
+  const sw=page.getByRole('switch',{name:'此会话的通知',exact:true});
+  await sw.waitFor();
+  assert.deepEqual(await page.evaluate(()=>(window as any).fixture.requests),[],'opening the panel never changes preferences');
+  await page.evaluate(()=>(window as any).fixture.update({hold:true}));
+  await sw.click();
+  await page.waitForFunction(()=>(window as any).fixture.requests.some((r:any)=>r.path==='/api/inbox/delivery/preferences'));
+  assert.equal(await sw.getAttribute('aria-disabled'),'true');
+  const writes=await page.evaluate(()=>(window as any).fixture.requests.filter((r:any)=>r.path==='/api/inbox/delivery/preferences'));
+  assert.equal(writes.length,1);
+  assert.deepEqual(writes[0].body,{muteConversation:{conversationId:'thread:wei',muted:true},expectedRevision:7});
+  await page.evaluate(()=>(window as any).fixture.release());
+  await page.getByRole('switch',{name:'此会话的通知（关）',exact:true}).waitFor();
+  assert.notEqual(await sw.getAttribute('aria-disabled'),'true');
+  await sw.click();
+  await page.waitForFunction(()=>(window as any).fixture.requests.filter((r:any)=>r.path==='/api/inbox/delivery/preferences').length===2);
+  const second=await page.evaluate(()=>(window as any).fixture.requests.filter((r:any)=>r.path==='/api/inbox/delivery/preferences')[1]);
+  assert.deepEqual(second.body,{muteConversation:{conversationId:'thread:wei',muted:false},expectedRevision:8});
+  await page.evaluate(()=>(window as any).fixture.release());
+});
+
+test("message information opens and acknowledgement closes it without writes", async t => {
+  const page=await openScreen(t);
+  await page.getByRole('button',{name:'关于消息',exact:true}).click();
+  await page.getByRole('heading',{name:'关于消息',exact:true}).waitFor();
+  await page.getByRole('button',{name:'知道了',exact:true}).click();
+  assert.equal(await page.getByRole('heading',{name:'关于消息',exact:true}).count(),0);
+  assert.deepEqual(await page.evaluate(()=>(window as any).fixture.requests),[]);
 });

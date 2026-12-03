@@ -13,7 +13,7 @@
  *
  * Every model call: 2 s, one attempt; a timeout, an error, no key or no budget left is "no pick" and the rules decide
  * (never a guess: several candidates → a question). Calls go through the agent's clients — the Gemini Decisions request
- * (judgment/deepseek-decision.ts, traced as `judgment.decided` with purpose "finder_pick", inside the round's judgment
+ * (judgment/gemini-decision.ts, traced as `judgment.decided` with purpose "finder_pick", inside the round's judgment
  * budget) and the main model (models/main.ts callMainModel, node "propose", purpose "reformulate", inside the round's
  * model budget) — so the eval's fetch preload records and prices them like the others.
  */
@@ -21,8 +21,7 @@ import { createHash } from "node:crypto";
 
 import { scrubModelInput } from "../domains/contact/field-grants";
 import type { JudgmentAccess, JudgmentBudget } from "../judgment/ask";
-import { JudgmentRequestError } from "../judgment/gemini-decision";
-import { requestDecisionsOnce } from "../judgment/deepseek-decision";
+import { JudgmentRequestError, requestDecisionsOnce } from "../judgment/gemini-decision";
 import { callMainModel, type ModelBudget } from "../models/main";
 import { emitTrace } from "../observability/trace";
 import { decide } from "./impl/decide";
@@ -121,7 +120,6 @@ async function pickWithModel(input: FindInput, cands: readonly Candidate[], w: W
   try {
     const result = await requestDecisionsOnce({
       apiKey: access.apiKey,
-      model: access.model,
       input: [scrubModelInput(user, models.requestId ?? null).text],
       questions: { pick: { criteria: Object.fromEntries(Object.entries(options).map(([key, text]) => [key, scrubModelInput(text, models.requestId ?? null).text])), instructions: PICK_INSTRUCTIONS, type: "choice" } },
       timeoutMs: models.timeoutMs ?? FINDER_MODEL_TIMEOUT_MS,

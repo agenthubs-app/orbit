@@ -173,6 +173,17 @@ function surfaceFrom([consumerFile, method, endpointTemplate]: SurfaceKey): Read
 }
 
 const surfaceKeys: readonly SurfaceKey[] = [
+  // D2a: existing notification, verified source and delivery policies, new native consumers.
+  ["src/ns/pages/inbox/NsNotificationScreens.tsx", "GET", "/api/notes/:id"],
+  ["src/ns/pages/inbox/NsNotificationScreens.tsx", "GET", "/api/events/:id/overview"],
+  ["src/ns/pages/inbox/NsNotificationScreens.tsx", "GET", "/api/inbox/notifications/:id"],
+  ["src/ns/pages/inbox/NsNotificationScreens.tsx", "POST", "/api/inbox/notifications/:id/actions"],
+  ["src/ns/pages/inbox/NsNotificationPreferences.tsx", "GET", "/api/inbox/delivery/preferences"],
+  ["src/ns/pages/inbox/NsNotificationPreferences.tsx", "POST", "/api/inbox/delivery/preferences"],
+  ["src/ns/pages/inbox/NsNotificationLiveStatus.tsx", "GET", "/api/inbox/delivery/preferences"],
+  ["src/ns/pages/inbox/NsNotificationLiveStatus.tsx", "GET", "/api/inbox/delivery/usage"],
+  ["src/ns/pages/inbox/NsNotificationLiveStatus.tsx", "POST", "/api/inbox/delivery/preferences"],
+
   // C4: static usePlanApi closure for the three NS consumers; transport stays in plan-api.
   ["src/ns/pages/task-plan/NsTaskPlanScreen.tsx","GET","/api/profile"],
   ["src/ns/pages/task-plan/NsPlanDoneScreen.tsx","DELETE","/api/agent/plans/intakes/:id"],
