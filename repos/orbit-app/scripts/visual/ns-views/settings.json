@@ -409,6 +409,619 @@
       ],
       "designSnap": true,
       "wait": 2500
+    },
+    {
+      "id": "b62",
+      "design": "overlays-settings-mobile.html",
+      "board": "b62",
+      "path": "/showcase/ns/settings?board=62",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b63",
+      "design": "overlays-settings-mobile.html",
+      "board": "b63",
+      "path": "/showcase/ns/settings?board=63",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            729
+          ],
+          "app": [
+            47,
+            729
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b63-tail",
+      "design": "overlays-settings-mobile.html",
+      "board": "b63",
+      "path": "/showcase/ns/settings?board=63&y=92",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            196,
+            669
+          ],
+          "app": [
+            107,
+            669
+          ]
+        },
+        {
+          "name": "toast",
+          "design": [
+            865.0,
+            44
+          ],
+          "app": [
+            776,
+            44
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b64",
+      "design": "overlays-settings-mobile.html",
+      "board": "b64",
+      "path": "/showcase/ns/settings?board=64",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b64-tail",
+      "design": "overlays-settings-mobile.html",
+      "board": "b64",
+      "path": "/showcase/ns/settings?board=64&y=234",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            338,
+            709.0
+          ],
+          "app": [
+            107,
+            709.0
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b65",
+      "design": "overlays-settings-mobile.html",
+      "board": "b65",
+      "path": "/showcase/ns/settings?board=65",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b66",
+      "design": "overlays-settings-mobile.html",
+      "board": "b66",
+      "path": "/showcase/ns/settings?board=66",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            729
+          ],
+          "app": [
+            47,
+            729
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b66-tail",
+      "design": "overlays-settings-mobile.html",
+      "board": "b66",
+      "path": "/showcase/ns/settings?board=66&y=193",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            297,
+            669
+          ],
+          "app": [
+            107,
+            669
+          ]
+        },
+        {
+          "name": "toast",
+          "design": [
+            966.0,
+            44
+          ],
+          "app": [
+            776,
+            44
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b67",
+      "design": "overlays-settings-mobile.html",
+      "board": "b67",
+      "path": "/showcase/ns/settings?board=67",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b67-tail",
+      "design": "overlays-settings-mobile.html",
+      "board": "b67",
+      "path": "/showcase/ns/settings?board=67&y=339",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            443,
+            709.0
+          ],
+          "app": [
+            107,
+            709.0
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b68",
+      "design": "overlays-settings-mobile.html",
+      "board": "b68",
+      "path": "/showcase/ns/settings?board=68",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b68-tail",
+      "design": "overlays-settings-mobile.html",
+      "board": "b68",
+      "path": "/showcase/ns/settings?board=68&y=421",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            525,
+            709.0
+          ],
+          "app": [
+            107,
+            709.0
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b69",
+      "design": "overlays-settings-mobile.html",
+      "board": "b69",
+      "path": "/showcase/ns/settings?board=69",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b69-tail",
+      "design": "overlays-settings-mobile.html",
+      "board": "b69",
+      "path": "/showcase/ns/settings?board=69&y=283",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            387,
+            709.0
+          ],
+          "app": [
+            107,
+            709.0
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b70",
+      "design": "overlays-settings-mobile.html",
+      "board": "b70",
+      "path": "/showcase/ns/settings?board=70",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b70-tail",
+      "design": "overlays-settings-mobile.html",
+      "board": "b70",
+      "path": "/showcase/ns/settings?board=70&y=53",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            157,
+            709.0
+          ],
+          "app": [
+            107,
+            709.0
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b71",
+      "design": "overlays-settings-mobile.html",
+      "board": "b71",
+      "path": "/showcase/ns/settings?board=71",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            690
+          ],
+          "app": [
+            47,
+            690
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            957.0,
+            102
+          ],
+          "app": [
+            742,
+            102
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b71-tail",
+      "design": "overlays-settings-mobile.html",
+      "board": "b71",
+      "path": "/showcase/ns/settings?board=71&y=218",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            322,
+            635
+          ],
+          "app": [
+            107,
+            635
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b72",
+      "design": "overlays-settings-mobile.html",
+      "board": "b72",
+      "path": "/showcase/ns/settings?board=72",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            721
+          ],
+          "app": [
+            47,
+            721
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768.0,
+            76
+          ],
+          "app": [
+            768,
+            76
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b73",
+      "design": "overlays-settings-mobile.html",
+      "board": "b73",
+      "path": "/showcase/ns/settings?board=73",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            721
+          ],
+          "app": [
+            47,
+            721
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768.0,
+            76
+          ],
+          "app": [
+            768,
+            76
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b74",
+      "design": "overlays-settings-mobile.html",
+      "board": "b74",
+      "path": "/showcase/ns/settings?board=74",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            721
+          ],
+          "app": [
+            47,
+            721
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            806.0,
+            76
+          ],
+          "app": [
+            768,
+            76
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b74-tail",
+      "design": "overlays-settings-mobile.html",
+      "board": "b74",
+      "path": "/showcase/ns/settings?board=74&y=41",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            145,
+            661
+          ],
+          "app": [
+            107,
+            661
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b75",
+      "design": "overlays-settings-mobile.html",
+      "board": "b75",
+      "path": "/showcase/ns/settings?board=75",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            721
+          ],
+          "app": [
+            47,
+            721
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768.0,
+            76
+          ],
+          "app": [
+            768,
+            76
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b76",
+      "design": "overlays-settings-mobile.html",
+      "board": "b76",
+      "path": "/showcase/ns/settings?board=76",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            721
+          ],
+          "app": [
+            47,
+            721
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            768.0,
+            76
+          ],
+          "app": [
+            768,
+            76
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
+    },
+    {
+      "id": "b78",
+      "design": "overlays-settings-mobile.html",
+      "board": "b78",
+      "path": "/showcase/ns/settings?board=78",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            797
+          ],
+          "app": [
+            47,
+            797
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2500
     }
   ],
   "attribution": "settings-attribution.json"
