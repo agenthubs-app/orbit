@@ -1,8 +1,8 @@
-import { AccountAuthScreen } from "../../src/screens/profile/AccountAuthScreen";
+import { NsAuthScreen } from "../../src/ns/pages/auth/NsAuthScreen";
 import { withOnlineOnlyRoute } from "../../src/components/OnlineOnlyBoundary";
 
 function AccountForgotPasswordRoute() {
-  return <AccountAuthScreen mode="forgot" />;
+  return <NsAuthScreen mode="forgot" />;
 }
 
 // Sprint 0131: online-only page (docs/offline/page-inventory.md); offline it shows 「需要联网」, not an error page.

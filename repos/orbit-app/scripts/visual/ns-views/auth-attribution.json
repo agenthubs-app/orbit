@@ -1,0 +1,203 @@
+{
+  "landing-light-top": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "14": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #14，带内 y 420–450 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "16": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #16，带内 y 480–510 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "18": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #18，带内 y 540–570 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "24": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #24，带内 y 720–750 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "landing-dark-top": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "13": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #13，带内 y 390–420 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "14": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #14，带内 y 420–450 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "16": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #16，带内 y 480–510 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "18": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #18，带内 y 540–570 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "24": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #24，带内 y 720–750 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "landing-middle-light-scroll": {
+    "4": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #4，带内 y 120–150 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "6": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #6，带内 y 180–210 pt。RGB 每轴对齐位移 Δx=0、Δy=-1，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "7": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=0、Δy=-1，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "8": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #8，带内 y 240–270 pt。RGB 每轴对齐位移 Δx=0、Δy=-1，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "15": "[raster] 活动说明的文字边缘。3× 原图 #15，带内 y 450–480 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "22": "[raster] 活动卡内日期与标题文字边缘。3× 原图 #22，带内 y 660–690 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "landing-middle-dark-scroll": {
+    "4": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #4，带内 y 120–150 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "6": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #6，带内 y 180–210 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "7": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=0、Δy=-1，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "8": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #8，带内 y 240–270 pt。RGB 每轴对齐位移 Δx=0、Δy=-1，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "15": "[raster] 活动说明的文字边缘。3× 原图 #15，带内 y 450–480 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "17": "[raster] 活动说明的文字边缘。3× 原图 #17，带内 y 510–540 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "19": "[raster] 活动卡内日期与标题文字边缘。3× 原图 #19，带内 y 570–600 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "22": "[raster] 活动卡内日期与标题文字边缘。3× 原图 #22，带内 y 660–690 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "landing-end-light-scroll": {
+    "0": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #0，带内 y 0–30 pt。RGB 每轴对齐位移 Δx=0、Δy=-1，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "1": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #1，带内 y 30–60 pt。RGB 每轴对齐位移 Δx=0、Δy=-1，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "8": "[raster] 活动说明的文字边缘。3× 原图 #8，带内 y 240–270 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "15": "[raster] 活动卡内日期与标题文字边缘。3× 原图 #15，带内 y 450–480 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "20": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #20，带内 y 600–630 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "landing-end-dark-scroll": {
+    "0": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #0，带内 y 0–30 pt。RGB 每轴对齐位移 Δx=0、Δy=-1，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "1": "[raster] 使用步骤的文字、数字及名片插图轮廓。3× 原图 #1，带内 y 30–60 pt。RGB 每轴对齐位移 Δx=0、Δy=-1，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "8": "[raster] 活动说明的文字边缘。3× 原图 #8，带内 y 240–270 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "10": "[raster] 活动说明的文字边缘。3× 原图 #10，带内 y 300–330 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "12": "[raster] 活动卡内日期与标题文字边缘。3× 原图 #12，带内 y 360–390 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "15": "[raster] 活动卡内日期与标题文字边缘。3× 原图 #15，带内 y 450–480 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "20": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #20，带内 y 600–630 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "login-light-sheet": {
+    "5": "[raster] 服务条款与隐私政策行或邮箱提示的字形边缘。3× 原图 #5，带内 y 150–180 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "login-light-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "login-dark-sheet": {
+    "5": "[raster] 服务条款与隐私政策行或邮箱提示的字形边缘。3× 原图 #5，带内 y 150–180 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "login-dark-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "login-error-light-sheet": {
+    "6": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #6，带内 y 180–210 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "7": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "11": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #11，带内 y 330–360 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "login-error-light-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–236 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "login-error-dark-sheet": {
+    "7": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "11": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #11，带内 y 330–360 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "login-error-dark-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–236 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "signup-sent-light-sheet": {
+    "7": "[raster] 邮件预览的正文、地址或有效期文字边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "8": "[raster] 邮件预览的正文、地址或有效期文字边缘。3× 原图 #8，带内 y 240–270 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "signup-sent-light-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "13": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #13，带内 y 390–402 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "signup-sent-dark-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "13": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #13，带内 y 390–402 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "forgot-light-sheet": {
+    "4": "[raster] 找回说明、邮箱和 Google 提示行的文字边缘。3× 原图 #4，带内 y 120–150 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "7": "[raster] 找回说明、邮箱和 Google 提示行的文字边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "8": "[raster] 找回说明、邮箱和 Google 提示行的文字边缘。3× 原图 #8，带内 y 240–270 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "forgot-light-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "14": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #14，带内 y 420–438 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "forgot-dark-sheet": {
+    "4": "[raster] 找回说明、邮箱和 Google 提示行的文字边缘。3× 原图 #4，带内 y 120–150 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "7": "[raster] 找回说明、邮箱和 Google 提示行的文字边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "8": "[raster] 找回说明、邮箱和 Google 提示行的文字边缘。3× 原图 #8，带内 y 240–270 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "forgot-dark-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "14": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #14，带内 y 420–438 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "forgot-sent-light-sheet": {
+    "2": "[raster] 邮件预览的正文、地址或有效期文字边缘。3× 原图 #2，带内 y 60–90 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "7": "[raster] 邮件预览的正文、地址或有效期文字边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "8": "[raster] 邮件预览的正文、地址或有效期文字边缘。3× 原图 #8，带内 y 240–270 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "forgot-sent-light-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "13": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #13，带内 y 390–402 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "forgot-sent-dark-sheet": {
+    "2": "[raster] 邮件预览的正文、地址或有效期文字边缘。3× 原图 #2，带内 y 60–90 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "8": "[raster] 邮件预览的正文、地址或有效期文字边缘。3× 原图 #8，带内 y 240–270 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "forgot-sent-dark-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "13": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #13，带内 y 390–402 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "reset-light-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "reset-dark-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "reset-done-light-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "14": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #14，带内 y 420–450 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "16": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #16，带内 y 480–510 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "18": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #18，带内 y 540–570 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "reset-done-dark-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "14": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #14，带内 y 420–450 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "16": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #16，带内 y 480–510 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "18": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #18，带内 y 540–570 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "reset-invalid-light-sheet": {
+    "2": "[raster] 链接失效说明和操作按钮文字边缘。3× 原图 #2，带内 y 60–90 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "3": "[raster] 链接失效说明和操作按钮文字边缘。3× 原图 #3，带内 y 90–120 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "4": "[raster] 链接失效说明和操作按钮文字边缘。3× 原图 #4，带内 y 120–150 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "reset-invalid-light-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "14": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #14，带内 y 420–450 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "16": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #16，带内 y 480–510 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "18": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #18，带内 y 540–570 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "reset-invalid-dark-sheet": {
+    "2": "[raster] 链接失效说明和操作按钮文字边缘。3× 原图 #2，带内 y 60–90 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "3": "[raster] 链接失效说明和操作按钮文字边缘。3× 原图 #3，带内 y 90–120 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "4": "[raster] 链接失效说明和操作按钮文字边缘。3× 原图 #4，带内 y 120–150 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "reset-invalid-dark-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–240 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 行动按钮文字、Google 标记的亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。",
+    "14": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #14，带内 y 420–450 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "16": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #16，带内 y 480–510 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "18": "[raster] 任务插图中的文字、标签或数字边缘。3× 原图 #18，带内 y 540–570 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "signup-light-sheet": {
+    "5": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #5，带内 y 150–180 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "signup-light-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–234 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "signup-dark-sheet": {
+    "5": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #5，带内 y 150–180 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "signup-dark-behind": {
+    "7": "[raster] Hero 说明行的字形边缘。3× 原图 #7，带内 y 210–234 pt。RGB 每轴对齐位移 Δx=-1、Δy=0，最大轴偏差 1 设备像素。见 auth-raster-3x.json。"
+  },
+  "signup-taken-light-sheet": {
+    "5": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #5，带内 y 150–180 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  },
+  "signup-taken-dark-sheet": {
+    "5": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #5，带内 y 150–180 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。",
+    "9": "[raster] 认证面板中的文字或图标亚像素边缘。3× 原图 #9，带内 y 270–300 pt。RGB 每轴对齐位移 Δx=0、Δy=0，最大轴偏差 0 设备像素。见 auth-raster-3x.json。"
+  }
+}

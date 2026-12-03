@@ -1,4 +1,4 @@
-import { PasswordResetScreen } from "../../src/screens/profile/PasswordResetScreen";
+import { NsPasswordResetScreen as PasswordResetScreen } from "../../src/ns/pages/auth/NsPasswordResetScreen";
 import { withOnlineOnlyRoute } from "../../src/components/OnlineOnlyBoundary";
 
 function ResetPasswordRoute() {

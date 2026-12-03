@@ -3,7 +3,7 @@ import { Redirect, type Href } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 import { useOrbitAuthSession } from "../src/api/AuthSessionProvider";
-import { WelcomeScreen } from "../src/screens/public/WelcomeScreen";
+import { NsLandingScreen } from "../src/ns/pages/auth/NsLandingScreen";
 import { resolveWelcomeEntry } from "../src/screens/public/welcome-entry";
 import { useOnboardingGate } from "../src/onboarding/OnboardingGateProvider";
 import { onboardingExemptRoute, onboardingGateHref } from "../src/onboarding/onboarding-gate";
@@ -20,7 +20,7 @@ export default function IndexRoute() {
     configuredRoute: process.env.EXPO_PUBLIC_ORBIT_INITIAL_ROUTE
   });
   if (entry === "pending") return <View />;
-  if (entry === "welcome" || signingIn) return <WelcomeScreen onSigningIn={setSigningIn} />;
+  if (entry === "welcome" || signingIn) return <NsLandingScreen onSigningIn={setSigningIn} />;
   // A cold start with unfinished onboarding opens it, not Home.
   if (gate.status !== "off" && !onboardingExemptRoute(entry.split(/[?#]/u)[0]!)) {
     if (gate.status === "unknown") return <View />;

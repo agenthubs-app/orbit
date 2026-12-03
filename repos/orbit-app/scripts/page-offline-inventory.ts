@@ -217,6 +217,13 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/profile/more.tsx', path: '/profile/more', title: '旧补充资料 → 编辑（R18a）', classification: 'device-only', reads: '无', offline: '跳到 /profile/edit；编辑页需要联网' },
   { file: 'app/profile/onboarding.tsx', path: '/profile/onboarding', title: '新用户引导', classification: 'online-only', reasonCategory: 'paid-ai', reason: '引导里的名片扫描和自我介绍草稿用付费 AI；每一步都保存到服务器（0106 已支持断网继续填写、联网后保存）', reads: '/api/profile、/api/profile/intro-draft', offline: '已填内容保留，显示「现在没有网络」提示，联网后继续（0106 行为）' },
   { file: 'app/profile/suggestions.tsx', path: '/profile/suggestions', title: '资料更新建议', classification: 'online-only', reasonCategory: 'paid-ai', reason: '建议由 AI 按最新活动生成，接受或忽略要实时写入', reads: '/api/profile/update-suggestions', offline: NEEDS_NETWORK },
+  // NS colleague start
+  { file: 'app/showcase/ns/auth.tsx', path: '/showcase/ns/auth', title: 'NS 认证像素门禁页（E1 画板 1–14）', classification: 'device-only', reads: '内置示例，活动示例封面使用画板图源', offline: '照常显示示例，未缓存的封面不可用' },
+  { file: 'app/showcase/ns/global-state.tsx', path: '/showcase/ns/global-state', title: 'NS 全局状态像素门禁页（E2 画板 36–38）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/help.tsx', path: '/showcase/ns/help', title: 'NS 帮助像素门禁页（E2 画板 34–35）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/public.tsx', path: '/showcase/ns/public', title: 'NS 主办方公开页像素门禁页（E2 画板 28–33）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
+  { file: 'app/showcase/ns/start.tsx', path: '/showcase/ns/start', title: 'NS 起步像素门禁页（E2 画板 24–27）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  // NS colleague end
 ];
 
 export async function listRouteFiles(root: string): Promise<string[]> {

@@ -1153,6 +1153,10 @@ const surfaceKeys: readonly SurfaceKey[] = [
   ["src/ns/pages/task-todo/ns-task-todo-handoff.ts","GET","/api/tasks/:id"],
   ["src/ns/pages/task-todo/ns-task-todo-handoff.ts","PATCH","/api/tasks/:id"],
   ["src/ns/pages/task-todo/ns-task-todo-handoff.ts","POST","/api/encounters"],
+  // NS colleague start
+  ["src/ns/pages/auth/NsAuthScreen.tsx","POST","/api/auth/password-reset/request"],
+  ["src/ns/pages/auth/NsPasswordResetScreen.tsx","POST","/api/auth/password-reset/confirm"],
+  // NS colleague end
 ] as const;
 
 const deviceDraftRead: ReadSurface = {
@@ -1169,6 +1173,11 @@ export const surfaces: readonly ReadSurface[] = [
   surfaceFrom(['src/api/endpoints.ts', 'GET', '/api/relationship-signals/email-calendar']),
   deviceDraftRead,
   deviceDraftWrite,
+  // NS colleague start
+  // The start cutover consumes the same plan client and keeps its online-only policy.
+  ...surfaceKeys.filter(([file]) => file === "src/screens/guide/StartGuideScreen.tsx")
+    .map((entry) => ({ ...surfaceFrom(entry), consumerFile: "src/ns/pages/start/NsStartScreen.tsx" })),
+  // NS colleague end
 ];
 
 export function matchTemplate(template: string, path: string): boolean {

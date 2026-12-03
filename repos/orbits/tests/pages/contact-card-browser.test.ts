@@ -15,7 +15,7 @@ test("actual card UI reuses SSR data, pages only on demand and never treats one 
       list:{items:[{id:"c1",name:"第一页联系人",initial:"第",org:"公司",title:"设计师",source:"other",tier:"core",next:"联系",href:"/app/contacts/c1"}],nextPath:"/api/contacts/page?cursor=signed&tiers=1"},
       total:100000,counts:{all:100000,event:0,referral:0,contact:0,scan:0,other:100000},query:"",source:"all",params:"limit=30"
     }} />);
-  ` }, bundle: true, write: false, format: "iife", platform: "browser", jsx: "automatic", define: { "process.env.NODE_ENV": '"test"' } });
+  ` }, bundle: true, write: false, format: "iife", platform: "browser", jsx: "automatic", define: { "process.env": '{"NODE_ENV":"test"}' } /* Next 16.4 读 process.env.__NEXT_*；整体替换，同 Next 正式构建 */ });
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });

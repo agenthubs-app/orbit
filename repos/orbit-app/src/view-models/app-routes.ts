@@ -133,14 +133,19 @@ export const APP_ROUTES = [
   "/showcase/components/[section]",
   "/showcase/copy",
   "/showcase/icons",
+  "/showcase/ns/auth",
   "/showcase/ns/avatar",
   "/showcase/ns/contact",
   "/showcase/ns/events",
+  "/showcase/ns/global-state",
+  "/showcase/ns/help",
   "/showcase/ns/home",
   "/showcase/ns/inbox",
   "/showcase/ns/iorbit",
   "/showcase/ns/network",
   "/showcase/ns/network-detail",
+  "/showcase/ns/public",
+  "/showcase/ns/start",
   "/showcase/ns/task",
   "/showcase/ns/task-calendar",
   "/showcase/ns/task-detail",
@@ -169,3 +174,4 @@ export function appRouteParams(pathname: string): string[] | null {
   }
   return best;
 }
+
