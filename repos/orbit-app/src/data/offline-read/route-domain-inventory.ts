@@ -1243,6 +1243,15 @@ export const surfaces: readonly ReadSurface[] = [
   ] satisfies SurfaceKey[]).map((entry): ReadSurface => ({
     ...surfaceFrom(entry), readPersistence: "online_only_secret", binaryPolicy: "never_local",
   })),
+  // E4a reuses the host transport's live-only operations and matching writes.
+  ...([
+    ["src/screens/host/host-api.ts", "POST", "/api/host/events/:id/archive"],
+    ["src/screens/host/host-api.ts", "POST", "/api/host/events/:id/cancel"],
+    ["src/screens/host/host-api.ts", "POST", "/api/host/events/:id/code/reissue"],
+    ["src/screens/host/host-api.ts", "POST", "/api/host/events/:id/matching/generate"],
+    ["src/screens/host/host-api.ts", "POST", "/api/host/events/:id/publish"],
+    ["src/screens/host/host-api.ts", "PUT", "/api/host/events/:id/matching/overrides"],
+  ] satisfies SurfaceKey[]).map(surfaceFrom),
   // NS colleague end
 ];
 

@@ -13,8 +13,8 @@
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 13 |
 | 只能在线 | 63 |
-| 不读账号数据（布局、跳转、本机设置） | 64 |
-| 合计（路由文件） | 169 |
+| 不读账号数据（布局、跳转、本机设置） | 66 |
+| 合计（路由文件） | 171 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -196,6 +196,8 @@
 | `/profile/more` | 旧补充资料 → 编辑（R18a） | 无 | 跳到 /profile/edit；编辑页需要联网 |
 | `/showcase/ns/auth` | NS 认证像素门禁页（E1 画板 1–14） | 内置示例，活动示例封面使用画板图源 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/host-center` | NS 主催列表像素门禁页（E3 画板 39–43） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
+| `/showcase/ns/host-console` | NS 運営概要像素门禁页（E4a 画板 47–52） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
+| `/showcase/ns/host-matching` | NS マッチング像素门禁页（E4a 画板 53–59） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/host-create` | NS 主催创建预览像素门禁页（E3 画板 44–46） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/global-state` | NS 全局状态像素门禁页（E2 画板 36–38） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/help` | NS 帮助像素门禁页（E2 画板 34–35） | 内置示例 | 照常显示示例 |
@@ -353,7 +355,9 @@
 | `app/showcase/ns/help.tsx` | `/showcase/ns/help` | device-only |
 | `app/showcase/ns/home.tsx` | `/showcase/ns/home` | device-only |
 | `app/showcase/ns/host-center.tsx` | `/showcase/ns/host-center` | device-only |
+| `app/showcase/ns/host-console.tsx` | `/showcase/ns/host-console` | device-only |
 | `app/showcase/ns/host-create.tsx` | `/showcase/ns/host-create` | device-only |
+| `app/showcase/ns/host-matching.tsx` | `/showcase/ns/host-matching` | device-only |
 | `app/showcase/ns/inbox-notifications.tsx` | `/showcase/ns/inbox-notifications` | device-only |
 | `app/showcase/ns/inbox.tsx` | `/showcase/ns/inbox` | device-only |
 | `app/showcase/ns/iorbit.tsx` | `/showcase/ns/iorbit` | device-only |

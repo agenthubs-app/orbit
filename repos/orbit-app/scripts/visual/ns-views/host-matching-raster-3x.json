@@ -1,0 +1,2766 @@
+{
+  "method": "1170px-wide native and Chrome 3× originals, active suite crop coordinates, ±4 device-pixel search minimizing RGB absolute error. A small displacement alone does not justify a raster attribution.",
+  "source": "E4a-matching-r2",
+  "rows": [
+    {
+      "key": "b54-top-light-top",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0293
+    },
+    {
+      "key": "b54-top-light-top",
+      "band": 3,
+      "y": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        402,
+        492
+      ],
+      "appDeviceY": [
+        411,
+        501
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.027
+    },
+    {
+      "key": "b54-top-dark-top",
+      "band": 3,
+      "y": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        402,
+        492
+      ],
+      "appDeviceY": [
+        411,
+        501
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0351
+    },
+    {
+      "key": "b54-top-dark-top",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0306
+    },
+    {
+      "key": "b54-tail-light-tail",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        2802,
+        2892
+      ],
+      "appDeviceY": [
+        2226,
+        2316
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0445
+    },
+    {
+      "key": "b54-tail-dark-tail",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        2802,
+        2892
+      ],
+      "appDeviceY": [
+        2226,
+        2316
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0425
+    },
+    {
+      "key": "b55-tail-light-tail",
+      "band": 3,
+      "y": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        2553,
+        2643
+      ],
+      "appDeviceY": [
+        1662,
+        1752
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0396,
+      "source": "E4a-matching-r3",
+      "reason": "公开后申込说明的首行字形"
+    },
+    {
+      "key": "b55-tail-light-tail",
+      "band": 4,
+      "y": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        2643,
+        2733
+      ],
+      "appDeviceY": [
+        1752,
+        1842
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0204,
+      "source": "E4a-matching-r3",
+      "reason": "公开后申込说明的次行字形"
+    },
+    {
+      "key": "b55-tail-light-tail",
+      "band": 7,
+      "y": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        2913,
+        3003
+      ],
+      "appDeviceY": [
+        2022,
+        2112
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0445,
+      "source": "E4a-matching-r3",
+      "reason": "条件标签文字与圆点边缘"
+    },
+    {
+      "key": "b55-tail-dark-tail",
+      "band": 3,
+      "y": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        2553,
+        2643
+      ],
+      "appDeviceY": [
+        1662,
+        1752
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0416,
+      "source": "E4a-matching-r3",
+      "reason": "公开后申込说明的首行字形"
+    },
+    {
+      "key": "b55-tail-dark-tail",
+      "band": 4,
+      "y": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        2643,
+        2733
+      ],
+      "appDeviceY": [
+        1752,
+        1842
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0211,
+      "source": "E4a-matching-r3",
+      "reason": "公开后申込说明的次行字形"
+    },
+    {
+      "key": "b55-tail-dark-tail",
+      "band": 7,
+      "y": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        2913,
+        3003
+      ],
+      "appDeviceY": [
+        2022,
+        2112
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0425,
+      "source": "E4a-matching-r3",
+      "reason": "条件标签文字与圆点边缘"
+    },
+    {
+      "key": "b53-top-light-top",
+      "band": 3,
+      "y": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        402,
+        492
+      ],
+      "appDeviceY": [
+        411,
+        501
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.027,
+      "source": "E4a-matching-r4",
+      "reason": "活动日期与会场文字字形"
+    },
+    {
+      "key": "b53-top-light-top",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        582,
+        672
+      ],
+      "appDeviceY": [
+        591,
+        681
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0389,
+      "source": "E4a-matching-r4",
+      "reason": "生成摘要日文字形及粗体桌数"
+    },
+    {
+      "key": "b53-top-light-top",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0875,
+      "source": "E4a-matching-r4",
+      "reason": "自动公开时间说明文字及座位圆点栅格边缘"
+    },
+    {
+      "key": "b53-top-light-top",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        1302,
+        1392
+      ],
+      "appDeviceY": [
+        1311,
+        1401
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0232,
+      "source": "E4a-matching-r4",
+      "reason": "未生成说明的多行日文字形"
+    },
+    {
+      "key": "b53-top-light-top",
+      "band": 17,
+      "y": [
+        510,
+        540
+      ],
+      "designDeviceY": [
+        1662,
+        1752
+      ],
+      "appDeviceY": [
+        1671,
+        1761
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0254,
+      "source": "E4a-matching-r4",
+      "reason": "条件提示、数字及条件下拉文字边缘"
+    },
+    {
+      "key": "b53-top-dark-top",
+      "band": 3,
+      "y": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        402,
+        492
+      ],
+      "appDeviceY": [
+        411,
+        501
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0351,
+      "source": "E4a-matching-r4",
+      "reason": "活动日期与会场文字字形"
+    },
+    {
+      "key": "b53-top-dark-top",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        582,
+        672
+      ],
+      "appDeviceY": [
+        591,
+        681
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0374,
+      "source": "E4a-matching-r4",
+      "reason": "生成摘要日文字形及粗体桌数"
+    },
+    {
+      "key": "b53-top-dark-top",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0879,
+      "source": "E4a-matching-r4",
+      "reason": "自动公开时间说明文字及座位圆点栅格边缘"
+    },
+    {
+      "key": "b53-top-dark-top",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        1302,
+        1392
+      ],
+      "appDeviceY": [
+        1311,
+        1401
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0246,
+      "source": "E4a-matching-r4",
+      "reason": "未生成说明的多行日文字形"
+    },
+    {
+      "key": "b53-top-dark-top",
+      "band": 17,
+      "y": [
+        510,
+        540
+      ],
+      "designDeviceY": [
+        1662,
+        1752
+      ],
+      "appDeviceY": [
+        1671,
+        1761
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0242,
+      "source": "E4a-matching-r4",
+      "reason": "条件提示、数字及条件下拉文字边缘"
+    },
+    {
+      "key": "b53-tail-light-conditions",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        2712,
+        2802
+      ],
+      "appDeviceY": [
+        1191,
+        1281
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0224,
+      "source": "E4a-matching-r4",
+      "reason": "投资家条件标题及数字字形"
+    },
+    {
+      "key": "b53-tail-dark-conditions",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        2712,
+        2802
+      ],
+      "appDeviceY": [
+        1191,
+        1281
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0214,
+      "source": "E4a-matching-r4",
+      "reason": "投资家条件标题及数字字形"
+    },
+    {
+      "key": "b55-top-light-top",
+      "band": 3,
+      "y": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        402,
+        492
+      ],
+      "appDeviceY": [
+        411,
+        501
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.027,
+      "source": "E4a-matching-r4",
+      "reason": "活动日期与会场文字字形"
+    },
+    {
+      "key": "b55-top-light-top",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0545,
+      "source": "E4a-matching-r4",
+      "reason": "自动公开说明文字字形"
+    },
+    {
+      "key": "b55-top-light-top",
+      "band": 9,
+      "y": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0479,
+      "source": "E4a-matching-r4",
+      "reason": "桌位图例和桌位圆点的亚像素边缘"
+    },
+    {
+      "key": "b55-top-light-top",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        1302,
+        1392
+      ],
+      "appDeviceY": [
+        1311,
+        1401
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0228,
+      "source": "E4a-matching-r4",
+      "reason": "桌名、人数与菜单点的字形及边缘"
+    },
+    {
+      "key": "b55-top-light-top",
+      "band": 18,
+      "y": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        1752,
+        1842
+      ],
+      "appDeviceY": [
+        1761,
+        1851
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0373,
+      "source": "E4a-matching-r4",
+      "reason": "桌位名单姓名与组织字形"
+    },
+    {
+      "key": "b55-top-light-top",
+      "band": 20,
+      "y": [
+        600,
+        630
+      ],
+      "designDeviceY": [
+        1932,
+        2022
+      ],
+      "appDeviceY": [
+        1941,
+        2031
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0221,
+      "source": "E4a-matching-r4",
+      "reason": "桌位名单姓名与组织字形"
+    },
+    {
+      "key": "b55-top-light-top",
+      "band": 21,
+      "y": [
+        630,
+        660
+      ],
+      "designDeviceY": [
+        2022,
+        2112
+      ],
+      "appDeviceY": [
+        2031,
+        2121
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0217,
+      "source": "E4a-matching-r4",
+      "reason": "桌位名单姓名与组织字形"
+    },
+    {
+      "key": "b55-top-light-top",
+      "band": 22,
+      "y": [
+        660,
+        690
+      ],
+      "designDeviceY": [
+        2112,
+        2202
+      ],
+      "appDeviceY": [
+        2121,
+        2211
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0274,
+      "source": "E4a-matching-r4",
+      "reason": "桌位说明数字与文字字形"
+    },
+    {
+      "key": "b55-top-dark-top",
+      "band": 3,
+      "y": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        402,
+        492
+      ],
+      "appDeviceY": [
+        411,
+        501
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0351,
+      "source": "E4a-matching-r4",
+      "reason": "活动日期与会场文字字形"
+    },
+    {
+      "key": "b55-top-dark-top",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0554,
+      "source": "E4a-matching-r4",
+      "reason": "自动公开说明文字字形"
+    },
+    {
+      "key": "b55-top-dark-top",
+      "band": 9,
+      "y": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0479,
+      "source": "E4a-matching-r4",
+      "reason": "桌位图例和桌位圆点的亚像素边缘"
+    },
+    {
+      "key": "b55-top-dark-top",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        1302,
+        1392
+      ],
+      "appDeviceY": [
+        1311,
+        1401
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0335,
+      "source": "E4a-matching-r4",
+      "reason": "桌名、人数与菜单点的字形及边缘"
+    },
+    {
+      "key": "b55-top-dark-top",
+      "band": 18,
+      "y": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        1752,
+        1842
+      ],
+      "appDeviceY": [
+        1761,
+        1851
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0379,
+      "source": "E4a-matching-r4",
+      "reason": "桌位名单姓名与组织字形"
+    },
+    {
+      "key": "b55-top-dark-top",
+      "band": 20,
+      "y": [
+        600,
+        630
+      ],
+      "designDeviceY": [
+        1932,
+        2022
+      ],
+      "appDeviceY": [
+        1941,
+        2031
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0224,
+      "source": "E4a-matching-r4",
+      "reason": "桌位名单姓名与组织字形"
+    },
+    {
+      "key": "b55-top-dark-top",
+      "band": 21,
+      "y": [
+        630,
+        660
+      ],
+      "designDeviceY": [
+        2022,
+        2112
+      ],
+      "appDeviceY": [
+        2031,
+        2121
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0222,
+      "source": "E4a-matching-r4",
+      "reason": "桌位名单姓名与组织字形"
+    },
+    {
+      "key": "b55-top-dark-top",
+      "band": 22,
+      "y": [
+        660,
+        690
+      ],
+      "designDeviceY": [
+        2112,
+        2202
+      ],
+      "appDeviceY": [
+        2121,
+        2211
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0279,
+      "source": "E4a-matching-r4",
+      "reason": "桌位说明数字与文字字形"
+    },
+    {
+      "key": "b57-light-behind",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.026,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "自动公开时间说明文字字形"
+    },
+    {
+      "key": "b57-light-behind",
+      "band": 9,
+      "y": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0335,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "桌位图例文字及座位圆点栅格边缘"
+    },
+    {
+      "key": "b57-dark-behind",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.027,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "自动公开时间说明文字字形"
+    },
+    {
+      "key": "b57-dark-behind",
+      "band": 9,
+      "y": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0335,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "桌位图例文字及座位圆点栅格边缘"
+    },
+    {
+      "key": "b57-light-panel",
+      "band": 2,
+      "y": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        1239,
+        1329
+      ],
+      "appDeviceY": [
+        1239,
+        1329
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0225,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "发布确认说明中的时间及字形"
+    },
+    {
+      "key": "b57-light-panel",
+      "band": 4,
+      "y": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        1419,
+        1509
+      ],
+      "appDeviceY": [
+        1419,
+        1509
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0541,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "活动封面边缘与活动名称字形"
+    },
+    {
+      "key": "b57-light-panel",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1509,
+        1599
+      ],
+      "appDeviceY": [
+        1509,
+        1599
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.047,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "场次与时间数字的字形"
+    },
+    {
+      "key": "b57-light-panel",
+      "band": 7,
+      "y": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        1689,
+        1779
+      ],
+      "appDeviceY": [
+        1689,
+        1779
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0238,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "第一轮桌数标题和数字字形"
+    },
+    {
+      "key": "b57-light-panel",
+      "band": 9,
+      "y": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        1869,
+        1959
+      ],
+      "appDeviceY": [
+        1869,
+        1959
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0226,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "第二轮桌数标题和数字字形"
+    },
+    {
+      "key": "b57-light-panel",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        2049,
+        2139
+      ],
+      "appDeviceY": [
+        2049,
+        2139
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0258,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "发布说明框内文字字形"
+    },
+    {
+      "key": "b57-light-panel",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        2229,
+        2319
+      ],
+      "appDeviceY": [
+        2229,
+        2319
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.032,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "共同運営者勾选行字形及勾选图标边缘"
+    },
+    {
+      "key": "b57-light-panel",
+      "band": 14,
+      "y": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        2319,
+        2409
+      ],
+      "appDeviceY": [
+        2319,
+        2409
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0221,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "底部按钮标签字形"
+    },
+    {
+      "key": "b57-dark-panel",
+      "band": 2,
+      "y": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        1239,
+        1329
+      ],
+      "appDeviceY": [
+        1239,
+        1329
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0229,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "发布确认说明中的时间及字形"
+    },
+    {
+      "key": "b57-dark-panel",
+      "band": 4,
+      "y": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        1419,
+        1509
+      ],
+      "appDeviceY": [
+        1419,
+        1509
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0534,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "活动封面边缘与活动名称字形"
+    },
+    {
+      "key": "b57-dark-panel",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1509,
+        1599
+      ],
+      "appDeviceY": [
+        1509,
+        1599
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0497,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "场次与时间数字的字形"
+    },
+    {
+      "key": "b57-dark-panel",
+      "band": 7,
+      "y": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        1689,
+        1779
+      ],
+      "appDeviceY": [
+        1689,
+        1779
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0228,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "第一轮桌数标题和数字字形"
+    },
+    {
+      "key": "b57-dark-panel",
+      "band": 9,
+      "y": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        1869,
+        1959
+      ],
+      "appDeviceY": [
+        1869,
+        1959
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0219,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "第二轮桌数标题和数字字形"
+    },
+    {
+      "key": "b57-dark-panel",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        2049,
+        2139
+      ],
+      "appDeviceY": [
+        2049,
+        2139
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0408,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "发布说明框内文字字形"
+    },
+    {
+      "key": "b57-dark-panel",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        2229,
+        2319
+      ],
+      "appDeviceY": [
+        2229,
+        2319
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0306,
+      "source": "E4a-matching-r4-b57-panel-boundary",
+      "reason": "共同運営者勾选行字形及勾选图标边缘"
+    },
+    {
+      "key": "b58-top-light-top",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0791,
+      "source": "E4a-matching-r4",
+      "reason": "发布后座位说明的字形"
+    },
+    {
+      "key": "b58-top-light-top",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0244,
+      "source": "E4a-matching-r4",
+      "reason": "新人段标题旁的时间与说明字形"
+    },
+    {
+      "key": "b58-top-light-top",
+      "band": 14,
+      "y": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0203,
+      "source": "E4a-matching-r4",
+      "reason": "新人名称和桌位原因字形"
+    },
+    {
+      "key": "b58-top-light-top",
+      "band": 16,
+      "y": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1572,
+        1662
+      ],
+      "appDeviceY": [
+        1581,
+        1671
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.025,
+      "source": "E4a-matching-r4",
+      "reason": "新人名称和桌位原因字形"
+    },
+    {
+      "key": "b58-top-dark-top",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0801,
+      "source": "E4a-matching-r4",
+      "reason": "发布后座位说明的字形"
+    },
+    {
+      "key": "b58-top-dark-top",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.029,
+      "source": "E4a-matching-r4",
+      "reason": "新人段标题旁的时间与说明字形"
+    },
+    {
+      "key": "b58-top-dark-top",
+      "band": 14,
+      "y": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0214,
+      "source": "E4a-matching-r4",
+      "reason": "新人名称和桌位原因字形"
+    },
+    {
+      "key": "b58-top-dark-top",
+      "band": 16,
+      "y": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1572,
+        1662
+      ],
+      "appDeviceY": [
+        1581,
+        1671
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0251,
+      "source": "E4a-matching-r4",
+      "reason": "新人名称和桌位原因字形"
+    },
+    {
+      "key": "b58-tail-light-tail",
+      "band": 1,
+      "y": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        2376,
+        2466
+      ],
+      "appDeviceY": [
+        477,
+        567
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0468,
+      "source": "E4a-matching-r4",
+      "reason": "新人核对提示与按钮字形"
+    },
+    {
+      "key": "b58-tail-light-tail",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        2736,
+        2826
+      ],
+      "appDeviceY": [
+        837,
+        927
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0238,
+      "source": "E4a-matching-r4",
+      "reason": "桌名与人数标签字形"
+    },
+    {
+      "key": "b58-tail-light-tail",
+      "band": 7,
+      "y": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        2916,
+        3006
+      ],
+      "appDeviceY": [
+        1017,
+        1107
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.031,
+      "source": "E4a-matching-r4",
+      "reason": "桌内姓名与组织名称字形"
+    },
+    {
+      "key": "b58-tail-light-tail",
+      "band": 21,
+      "y": [
+        630,
+        660
+      ],
+      "designDeviceY": [
+        4176,
+        4266
+      ],
+      "appDeviceY": [
+        2277,
+        2367
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.023,
+      "source": "E4a-matching-r4",
+      "reason": "欠席说明里名字、时刻及桌位字形"
+    },
+    {
+      "key": "b58-tail-dark-tail",
+      "band": 1,
+      "y": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        2376,
+        2466
+      ],
+      "appDeviceY": [
+        477,
+        567
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0475,
+      "source": "E4a-matching-r4",
+      "reason": "新人核对提示与按钮字形"
+    },
+    {
+      "key": "b58-tail-dark-tail",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        2736,
+        2826
+      ],
+      "appDeviceY": [
+        837,
+        927
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0362,
+      "source": "E4a-matching-r4",
+      "reason": "桌名与人数标签字形"
+    },
+    {
+      "key": "b58-tail-dark-tail",
+      "band": 7,
+      "y": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        2916,
+        3006
+      ],
+      "appDeviceY": [
+        1017,
+        1107
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0315,
+      "source": "E4a-matching-r4",
+      "reason": "桌内姓名与组织名称字形"
+    },
+    {
+      "key": "b58-tail-dark-tail",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        3276,
+        3366
+      ],
+      "appDeviceY": [
+        1377,
+        1467
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0207,
+      "source": "E4a-matching-r4",
+      "reason": "桌内姓名与组织名称字形"
+    },
+    {
+      "key": "b58-tail-dark-tail",
+      "band": 21,
+      "y": [
+        630,
+        660
+      ],
+      "designDeviceY": [
+        4176,
+        4266
+      ],
+      "appDeviceY": [
+        2277,
+        2367
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0233,
+      "source": "E4a-matching-r4",
+      "reason": "欠席说明里名字、时刻及桌位字形"
+    },
+    {
+      "key": "b59-light-panel",
+      "band": 2,
+      "y": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        1416,
+        1506
+      ],
+      "appDeviceY": [
+        1416,
+        1506
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0225,
+      "source": "E4a-matching-r4",
+      "reason": "选桌人员资料与报名时间的字形边缘"
+    },
+    {
+      "key": "b59-light-panel",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        1776,
+        1866
+      ],
+      "appDeviceY": [
+        1776,
+        1866
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0216,
+      "source": "E4a-matching-r4",
+      "reason": "目标桌名、空位与推荐数的字形边缘"
+    },
+    {
+      "key": "b59-dark-panel",
+      "band": 2,
+      "y": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        1416,
+        1506
+      ],
+      "appDeviceY": [
+        1416,
+        1506
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0238,
+      "source": "E4a-matching-r4",
+      "reason": "选桌人员资料与报名时间的字形边缘"
+    },
+    {
+      "key": "b59-dark-panel",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        1776,
+        1866
+      ],
+      "appDeviceY": [
+        1776,
+        1866
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0215,
+      "source": "E4a-matching-r4",
+      "reason": "目标桌名、空位与推荐数的字形边缘"
+    },
+    {
+      "key": "b53-tail-light-conditions",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        3252,
+        3342
+      ],
+      "appDeviceY": [
+        1731,
+        1821
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.044,
+      "source": "E4a-matching-r5",
+      "reason": "示例桌名、人数及更多按钮的亚像素边缘"
+    },
+    {
+      "key": "b53-tail-light-conditions",
+      "band": 12,
+      "y": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        3342,
+        3432
+      ],
+      "appDeviceY": [
+        1821,
+        1911
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0512,
+      "source": "E4a-matching-r5",
+      "reason": "示例中的人像抗锯齿边缘及姓名字形"
+    },
+    {
+      "key": "b53-tail-light-conditions",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        3432,
+        3522
+      ],
+      "appDeviceY": [
+        1911,
+        2001
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0587,
+      "source": "E4a-matching-r5",
+      "reason": "示例中的人像抗锯齿边缘及姓名字形"
+    },
+    {
+      "key": "b53-tail-light-conditions",
+      "band": 14,
+      "y": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        3522,
+        3612
+      ],
+      "appDeviceY": [
+        2001,
+        2091
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0444,
+      "source": "E4a-matching-r5",
+      "reason": "示例中的人像抗锯齿边缘及姓名字形"
+    },
+    {
+      "key": "b53-tail-light-conditions",
+      "band": 16,
+      "y": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        3702,
+        3792
+      ],
+      "appDeviceY": [
+        2181,
+        2271
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0968,
+      "source": "E4a-matching-r5",
+      "reason": "分桌说明字形和说明框边缘的亚像素取整"
+    },
+    {
+      "key": "b53-tail-light-conditions",
+      "band": 17,
+      "y": [
+        510,
+        540
+      ],
+      "designDeviceY": [
+        3792,
+        3882
+      ],
+      "appDeviceY": [
+        2271,
+        2361
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0315,
+      "source": "E4a-matching-r5",
+      "reason": "分桌说明换行后的字形和说明框边缘的亚像素取整"
+    },
+    {
+      "key": "b53-tail-dark-conditions",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        3252,
+        3342
+      ],
+      "appDeviceY": [
+        1731,
+        1821
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.047,
+      "source": "E4a-matching-r5",
+      "reason": "示例桌名、人数及更多按钮的亚像素边缘"
+    },
+    {
+      "key": "b53-tail-dark-conditions",
+      "band": 12,
+      "y": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        3342,
+        3432
+      ],
+      "appDeviceY": [
+        1821,
+        1911
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0555,
+      "source": "E4a-matching-r5",
+      "reason": "示例中的人像抗锯齿边缘及姓名字形"
+    },
+    {
+      "key": "b53-tail-dark-conditions",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        3432,
+        3522
+      ],
+      "appDeviceY": [
+        1911,
+        2001
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0622,
+      "source": "E4a-matching-r5",
+      "reason": "示例中的人像抗锯齿边缘及姓名字形"
+    },
+    {
+      "key": "b53-tail-dark-conditions",
+      "band": 14,
+      "y": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        3522,
+        3612
+      ],
+      "appDeviceY": [
+        2001,
+        2091
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0475,
+      "source": "E4a-matching-r5",
+      "reason": "示例中的人像抗锯齿边缘及姓名字形"
+    },
+    {
+      "key": "b53-tail-dark-conditions",
+      "band": 16,
+      "y": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        3702,
+        3792
+      ],
+      "appDeviceY": [
+        2181,
+        2271
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.1042,
+      "source": "E4a-matching-r5",
+      "reason": "分桌说明字形和说明框边缘的亚像素取整"
+    },
+    {
+      "key": "b58-top-light-top",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        582,
+        672
+      ],
+      "appDeviceY": [
+        591,
+        681
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0524,
+      "source": "E4a-matching-r5",
+      "reason": "公开提示与未入座数字的字形"
+    },
+    {
+      "key": "b58-top-light-top",
+      "band": 8,
+      "y": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        852,
+        942
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0542,
+      "source": "E4a-matching-r5",
+      "reason": "6 张桌位图的同一组座位圆点在栅格上取整"
+    },
+    {
+      "key": "b58-top-dark-top",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        582,
+        672
+      ],
+      "appDeviceY": [
+        591,
+        681
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0509,
+      "source": "E4a-matching-r5",
+      "reason": "公开提示与未入座数字的字形"
+    },
+    {
+      "key": "b58-top-dark-top",
+      "band": 8,
+      "y": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        852,
+        942
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0543,
+      "source": "E4a-matching-r5",
+      "reason": "6 张桌位图的同一组座位圆点在栅格上取整"
+    },
+    {
+      "key": "b58-tail-light-tail",
+      "band": 3,
+      "y": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        2556,
+        2646
+      ],
+      "appDeviceY": [
+        657,
+        747
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0236,
+      "source": "E4a-matching-r5",
+      "reason": "公开标签及两轮时间的字形边缘"
+    },
+    {
+      "key": "b58-tail-dark-tail",
+      "band": 3,
+      "y": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        2556,
+        2646
+      ],
+      "appDeviceY": [
+        657,
+        747
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0261,
+      "source": "E4a-matching-r5",
+      "reason": "公开标签及两轮时间的字形边缘"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 1,
+      "y": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        584,
+        674
+      ],
+      "appDeviceY": [
+        584,
+        674
+      ],
+      "dx": -1,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0594,
+      "source": "E4a-matching-r6",
+      "reason": "换桌面板标题及关闭图标边缘"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 2,
+      "y": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        674,
+        764
+      ],
+      "appDeviceY": [
+        674,
+        764
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0473,
+      "source": "E4a-matching-r6",
+      "reason": "目的地说明字形"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 3,
+      "y": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        764,
+        854
+      ],
+      "appDeviceY": [
+        764,
+        854
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0203,
+      "source": "E4a-matching-r6",
+      "reason": "人物封面边缘和名字字形"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 4,
+      "y": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        854,
+        944
+      ],
+      "appDeviceY": [
+        854,
+        944
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0597,
+      "source": "E4a-matching-r6",
+      "reason": "选中人员姓名、组织和原桌信息字形"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        1034,
+        1124
+      ],
+      "appDeviceY": [
+        1034,
+        1124
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0371,
+      "source": "E4a-matching-r6",
+      "reason": "搜索图标与占位字形"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 7,
+      "y": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        1124,
+        1214
+      ],
+      "appDeviceY": [
+        1124,
+        1214
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0403,
+      "source": "E4a-matching-r6",
+      "reason": "原桌徽标及桌名的亚像素边缘"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 8,
+      "y": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        1214,
+        1304
+      ],
+      "appDeviceY": [
+        1214,
+        1304
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0209,
+      "source": "E4a-matching-r6",
+      "reason": "原桌人数与成员字形"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 10,
+      "y": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1394,
+        1484
+      ],
+      "appDeviceY": [
+        1394,
+        1484
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0451,
+      "source": "E4a-matching-r6",
+      "reason": "第二桌人数和成员字形"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1484,
+        1574
+      ],
+      "appDeviceY": [
+        1484,
+        1574
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0362,
+      "source": "E4a-matching-r6",
+      "reason": "第三桌桌名字形"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 12,
+      "y": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1574,
+        1664
+      ],
+      "appDeviceY": [
+        1574,
+        1664
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0426,
+      "source": "E4a-matching-r6",
+      "reason": "第三桌成员和人数的字形"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 14,
+      "y": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1754,
+        1844
+      ],
+      "appDeviceY": [
+        1754,
+        1844
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0615,
+      "source": "E4a-matching-r6",
+      "reason": "第四桌成员及人数的字形"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 16,
+      "y": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1934,
+        2024
+      ],
+      "appDeviceY": [
+        1934,
+        2024
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0615,
+      "source": "E4a-matching-r6",
+      "reason": "第五桌成员及人数的字形"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 18,
+      "y": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        2114,
+        2204
+      ],
+      "appDeviceY": [
+        2114,
+        2204
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.034,
+      "source": "E4a-matching-r6",
+      "reason": "第六桌成员及人数的字形"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 19,
+      "y": [
+        570,
+        600
+      ],
+      "designDeviceY": [
+        2204,
+        2294
+      ],
+      "appDeviceY": [
+        2204,
+        2294
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0756,
+      "source": "E4a-matching-r6",
+      "reason": "换桌后的重新计算说明字形及图标边缘"
+    },
+    {
+      "key": "b56-light-panel",
+      "band": 21,
+      "y": [
+        630,
+        660
+      ],
+      "designDeviceY": [
+        2384,
+        2474
+      ],
+      "appDeviceY": [
+        2384,
+        2474
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0437,
+      "source": "E4a-matching-r6",
+      "reason": "底部按钮标签和圆角亚像素边缘"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 1,
+      "y": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        584,
+        674
+      ],
+      "appDeviceY": [
+        584,
+        674
+      ],
+      "dx": -1,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0584,
+      "source": "E4a-matching-r6",
+      "reason": "换桌面板标题及关闭图标边缘"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 2,
+      "y": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        674,
+        764
+      ],
+      "appDeviceY": [
+        674,
+        764
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0478,
+      "source": "E4a-matching-r6",
+      "reason": "目的地说明字形"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 3,
+      "y": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        764,
+        854
+      ],
+      "appDeviceY": [
+        764,
+        854
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0233,
+      "source": "E4a-matching-r6",
+      "reason": "人物封面边缘和名字字形"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 4,
+      "y": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        854,
+        944
+      ],
+      "appDeviceY": [
+        854,
+        944
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.067,
+      "source": "E4a-matching-r6",
+      "reason": "选中人员姓名、组织和原桌信息字形"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        1034,
+        1124
+      ],
+      "appDeviceY": [
+        1034,
+        1124
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0415,
+      "source": "E4a-matching-r6",
+      "reason": "搜索图标与占位字形"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 7,
+      "y": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        1124,
+        1214
+      ],
+      "appDeviceY": [
+        1124,
+        1214
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0345,
+      "source": "E4a-matching-r6",
+      "reason": "原桌徽标及桌名的亚像素边缘"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 10,
+      "y": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1394,
+        1484
+      ],
+      "appDeviceY": [
+        1394,
+        1484
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0466,
+      "source": "E4a-matching-r6",
+      "reason": "第二桌人数和成员字形"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1484,
+        1574
+      ],
+      "appDeviceY": [
+        1484,
+        1574
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0356,
+      "source": "E4a-matching-r6",
+      "reason": "第三桌桌名字形"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 12,
+      "y": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1574,
+        1664
+      ],
+      "appDeviceY": [
+        1574,
+        1664
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0436,
+      "source": "E4a-matching-r6",
+      "reason": "第三桌成员和人数的字形"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 14,
+      "y": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1754,
+        1844
+      ],
+      "appDeviceY": [
+        1754,
+        1844
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0639,
+      "source": "E4a-matching-r6",
+      "reason": "第四桌成员及人数的字形"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 16,
+      "y": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1934,
+        2024
+      ],
+      "appDeviceY": [
+        1934,
+        2024
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0621,
+      "source": "E4a-matching-r6",
+      "reason": "第五桌成员及人数的字形"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 18,
+      "y": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        2114,
+        2204
+      ],
+      "appDeviceY": [
+        2114,
+        2204
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0347,
+      "source": "E4a-matching-r6",
+      "reason": "第六桌成员及人数的字形"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 19,
+      "y": [
+        570,
+        600
+      ],
+      "designDeviceY": [
+        2204,
+        2294
+      ],
+      "appDeviceY": [
+        2204,
+        2294
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0772,
+      "source": "E4a-matching-r6",
+      "reason": "换桌后的重新计算说明字形及图标边缘"
+    },
+    {
+      "key": "b56-dark-panel",
+      "band": 21,
+      "y": [
+        630,
+        660
+      ],
+      "designDeviceY": [
+        2384,
+        2474
+      ],
+      "appDeviceY": [
+        2384,
+        2474
+      ],
+      "dx": 0,
+      "dy": 1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0415,
+      "source": "E4a-matching-r6",
+      "reason": "底部按钮标签和圆角亚像素边缘"
+    }
+  ]
+}
