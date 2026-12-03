@@ -1,25 +1,23 @@
-import { useLocalSearchParams, useRouter, type Href } from "expo-router";
+import { useRouter, type Href } from "expo-router";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 
 import type { HostKioskRow } from "../../../api/contract/host-console";
-import { addDesignMock } from "../../../screens/add/add-design-mock";
 import { QrSheet } from "../../../screens/host/HostQrSheet";
 import { clock, consoleHref, type HostT } from "../../../screens/host/host-model";
 import { streamRows } from "../../../screens/host/kiosk-queue";
 import { useHostCheckIn } from "../../../screens/host/use-host-check-in";
-import { useHostT } from "../../../screens/host/useHostT";
 import { HostBone, HostSkeletonRow } from "../../host-components";
 import { NsStackScreen, type NsNavAction } from "../../NsStackScreen";
 import { useNsFontsReady } from "../../NsText";
 import { OpsButton, OpsCard, OpsText } from "../host-console/OperationsParts";
 import { operationsCopy } from "../host-console/operations-copy";
-import { HostActionDock, HostSectionTitle, InlineStrong } from "../host-people/PeopleParts";
+import { HostActionDock, HostSectionTitle } from "../host-people/PeopleParts";
 import { peopleCopy } from "../host-people/people-copy";
 import { operationCheckInLabels } from "./checkin-labels";
 import { NsHostCheckInView, type CheckInRow, type CheckInViewModel } from "./NsHostCheckInView";
 
-function CheckInFrame({ nav, scanLabel, onScan, initialOffset, children }: {
+export function CheckInFrame({ nav, scanLabel, onScan, initialOffset, children }: {
   nav: { backLabel: string; onBack: () => void; actions?: readonly NsNavAction[] };
   scanLabel: string;
   onScan?: (() => void) | undefined;
@@ -119,32 +117,6 @@ function LiveCheckIn() {
   </CheckInFrame>;
 }
 
-const noop = () => undefined;
-
-// The approved E4b board data includes states the live contract cannot express.
-// Open-path renders those same fixtures through the real route and scanner frame.
-function VisualCheckIn({ board, offset, dock }: { board: 65 | 66 | 67; offset: number; dock: boolean }) {
-  const { t } = useHostT();
-  const { checkInFixture, hostCheckInFixtureTitle, checkInFixtureHeadline } =
-    require("../../../../fixtures/ns-host-checkin-mobile") as typeof import("../../../../fixtures/ns-host-checkin-mobile");
-  const labels = operationCheckInLabels(peopleCopy("ja"), t);
-  const ops = operationsCopy("ja");
-  const vm = checkInFixture(board);
-  const [front, count, end] = checkInFixtureHeadline;
-  const nav = { backLabel: hostCheckInFixtureTitle, onBack: noop, actions: [
-    { key: "cohosts", icon: "users" as const, label: ops("hostNs.console.cohosts"), onPress: noop },
-    { key: "more", icon: "more" as const, label: ops("hostNs.console.more"), onPress: noop },
-  ] };
-  return <CheckInFrame nav={nav} scanLabel={labels.scan} onScan={dock ? noop : undefined} initialOffset={offset}>
-    <NsHostCheckInView vm={board === 65 ? vm : { ...vm, band: { ...vm.band, title: <>{front} <InlineStrong>{count}</InlineStrong>{end}</> } }}
-      copy={labels} q="" onSearch={noop} onRetry={noop} onQr={noop} />
-  </CheckInFrame>;
-}
-
 export function NsHostCheckInScreen() {
-  const { id, board, y, dock } = useLocalSearchParams<{ id?: string; board?: string; y?: string; dock?: string }>();
-  if (addDesignMock("open-path") && id === "ns-host-checkin-visual" && (board === "65" || board === "66" || board === "67")) {
-    return <VisualCheckIn board={board === "65" ? 65 : board === "66" ? 66 : 67} offset={Number(y ?? 0)} dock={dock === "1"} />;
-  }
   return <LiveCheckIn />;
 }

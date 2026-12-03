@@ -64,3 +64,13 @@ iOS 26.4 Orbit NS 16e，日语，390 × 844 pt，3×。设计稿端口 3320，Me
 编辑前用当前 HEAD 的 App 源码归档建索引。`HostCheckInScreen` 为 LOW，图上 0 个直接上游和 0 条执行流程，旧 Expo 路由源码是实际引用。`NsHostCheckInView` 与 `RosterRow` 均为 LOW，调用链到现有 showcase，0 条流程。候选图中 `useHostCheckIn` 有两个直接调用者 `HostCheckInScreen`、`LiveCheckIn`。
 
 仓库全图已刷新到 `f841f0436`。提交前全工作区与本批暂存变更均跑 `detect_changes`，无 partial 或 truncated。全图中本批为 MEDIUM，5 条原受付屏相关流程指向 API 环境、身份、语言。补跑 App 候选图识别 142 个改动符号，候选图 0 条流程归属，真实路由引用及行为以源码和回归测试复核。
+
+## 协调者复核（2026-12-04）
+
+- `useHostCheckIn()` 与旧 `HostCheckInScreen` 函数体逐行对比：状态、effect、动作原样搬出，只新增 return 对象；旧屏改为调用它。真实路由 `check-in.tsx` 只包 `withOrbitPrivateRoute`（无 online-only）。
+- **门禁套件改回 showcase**：本批把 `host-checkin.json` 指向真实私有路由 `/events/ns-host-checkin-visual/…`，靠「环回合成会话」手工通过登录守卫；协调者重跑时模拟器未登录，24/24 全部截到登录页。门禁必须可复跑，所以：
+  - 删掉 `NsHostCheckInScreen` 里 open-path 专用的 `VisualCheckIn` 分支（生产页不再含示例数据入口）；
+  - 导出 `CheckInFrame`，`app/showcase/ns/host-checkin.tsx` 改用它（与真实页同一外框和扫码底栏）；
+  - 套件路径改回 `/showcase/ns/host-checkin?board=…`。
+  重跑 24/24，132 条超阈带 3x 重测 0 px 54 条、1 px 78 条。
+- 真实路由行为由 `tests/ns-host-checkin-route.test.ts` 4 项覆盖（离线到着入队、同幂等键重放、撤销、扫码、受付结束、`cacheUntil` 过期）；host + kiosk + 路由 + 文案 + 离线清单 145 项中 144 过（唯一失败为别线 `agent-ledger.ts`）；tsc 只剩原有错误。

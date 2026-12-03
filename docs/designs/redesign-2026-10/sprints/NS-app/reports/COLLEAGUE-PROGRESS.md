@@ -14,13 +14,14 @@
 | Task 按语言改名（用户要求） | kit + 日文稿 + 三语稿 + 共用 `nav.task` | 17 套复跑；只多出 Task 页浅色标签栏 2 区，3x 全 ≤1px 已归因；其余与 logo 基线相同 | — | fedc42697 |
 | E3b 建活动写路径 | auth-host 44–46 | 52/52，117 条 ≤1px | `/events/center/new` 已切为原生表单；主催列表「イベントを作成」直进 | 0fb045327 · a6ef10a22 · a07090830 · 69a1aecc5 |
 | E4a 運営概要・マッチング | auth-host 47–59 | 58/58，198 条 ≤1px | `/events/[id]/operations` 概要・マッチング段已切，其余段暂用旧页 | 287064adf · ec270fd62 · 379933aa9 · 2fae67b0d |
-| E4b 参加者・受付（View） | auth-host 60–67 | 46/46，228 条 ≤1px | `?seg=people` 已切；受付真实入口待 E4b2 | 0e44077e7 · b31048619 · 7cf05e15a · 复核提交 |
+| E4b 参加者・受付（View） | auth-host 60–67 | 46/46，228 条 ≤1px | `?seg=people` 已切 | 0e44077e7 · b31048619 · 7cf05e15a · f841f0436 |
+| E4b2 受付真实入口 | auth-host 65–67 | 24/24，132 条 ≤1px | `/operations/check-in` 已切（local-first 不变，`useHostCheckIn` 共用） | 5b04e4e0a · 复核提交 |
 
 各批复核细节见 `reports/E1-REPORT.md`、`E2-REPORT.md`、`E3-REPORT.md` 末尾「协调者复核」。
 
 ## 进行中
 
-- **E4b2 受付真实入口**：Codex 在跑（抽 `useHostCheckIn` 共用）。之后 E4c（68–77）。
+- **E4c 申込設定・レポート・共同運営者・主催者ページ 68–77**：Codex 在跑。
 
 ## 已定的产品决定
 

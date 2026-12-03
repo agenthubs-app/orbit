@@ -5,7 +5,7 @@
       "id": "b65-top",
       "board": "b65",
       "design": "auth-host-mobile.html",
-      "path": "/events/ns-host-checkin-visual/operations/check-in?board=65",
+      "path": "/showcase/ns/host-checkin?board=65",
       "regions": [
         {
           "name": "top",
@@ -26,7 +26,7 @@
       "id": "b65-middle",
       "board": "b65",
       "design": "auth-host-mobile.html",
-      "path": "/events/ns-host-checkin-visual/operations/check-in?board=65&y=490",
+      "path": "/showcase/ns/host-checkin?board=65&y=490",
       "regions": [
         {
           "name": "middle",
@@ -47,7 +47,7 @@
       "id": "b65-end",
       "board": "b65",
       "design": "auth-host-mobile.html",
-      "path": "/events/ns-host-checkin-visual/operations/check-in?board=65&y=600&dock=1",
+      "path": "/showcase/ns/host-checkin?board=65&y=600&dock=1",
       "regions": [
         {
           "name": "tail",
@@ -79,7 +79,7 @@
       "id": "b66-top",
       "board": "b66",
       "design": "auth-host-mobile.html",
-      "path": "/events/ns-host-checkin-visual/operations/check-in?board=66",
+      "path": "/showcase/ns/host-checkin?board=66",
       "regions": [
         {
           "name": "top",
@@ -100,7 +100,7 @@
       "id": "b66-middle",
       "board": "b66",
       "design": "auth-host-mobile.html",
-      "path": "/events/ns-host-checkin-visual/operations/check-in?board=66&y=587",
+      "path": "/showcase/ns/host-checkin?board=66&y=587",
       "regions": [
         {
           "name": "middle",
@@ -121,7 +121,7 @@
       "id": "b66-end",
       "board": "b66",
       "design": "auth-host-mobile.html",
-      "path": "/events/ns-host-checkin-visual/operations/check-in?board=66&y=986&dock=1",
+      "path": "/showcase/ns/host-checkin?board=66&y=986&dock=1",
       "regions": [
         {
           "name": "tail",
@@ -153,7 +153,7 @@
       "id": "b67-top",
       "board": "b67",
       "design": "auth-host-mobile.html",
-      "path": "/events/ns-host-checkin-visual/operations/check-in?board=67",
+      "path": "/showcase/ns/host-checkin?board=67",
       "regions": [
         {
           "name": "top",
@@ -174,7 +174,7 @@
       "id": "b67-middle",
       "board": "b67",
       "design": "auth-host-mobile.html",
-      "path": "/events/ns-host-checkin-visual/operations/check-in?board=67&y=587",
+      "path": "/showcase/ns/host-checkin?board=67&y=587",
       "regions": [
         {
           "name": "middle",
@@ -195,7 +195,7 @@
       "id": "b67-end",
       "board": "b67",
       "design": "auth-host-mobile.html",
-      "path": "/events/ns-host-checkin-visual/operations/check-in?board=67&y=1054&dock=1",
+      "path": "/showcase/ns/host-checkin?board=67&y=1054&dock=1",
       "regions": [
         {
           "name": "tail",
