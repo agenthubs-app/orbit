@@ -11,7 +11,7 @@ import { createMemoryAgentSessionStateStore } from "../../features/agent-v1/cont
 import { runAgentGraph } from "../../features/agent-v1/graph/build";
 import { contactCandidates } from "../../features/agent-v1/graph/nodes/functions";
 import { basisTokens, ruleScore } from "../../features/agent-v1/judgment/funnel";
-import { configuredJudgmentAccess } from "../../features/agent-v1/judgment/deepseek-decision";
+import { configuredJudgmentAccess } from "../../features/agent-v1/judgment/gemini-decision";
 import { ReplayBudget, PRICE_SOURCE, FLASH_PEAK } from "./replay-budget";
 
 export const CASES = [
@@ -104,6 +104,8 @@ async function main() {
       authorizeReferences: async () => refs.map((ref) => ({ id: ref.id, type: "event" as const, name: "Asia Innovation Network 年末商务交流会" })),
       loadMessages: async () => [], sessionState: createMemoryAgentSessionStateStore(), checkpointer: new MemorySaver(),
       fetchImplementation, records, now: () => "2026-12-02T03:00:00.000Z", timeZone: "Asia/Tokyo",
+      // 2026-12-03: judgment is Gemini Decision only; run-alg-b2.mjs passes no ORBIT_GEMINI_DECISION_API_KEY, so it is
+      // unavailable here and the rules decide (the guard above allows only DeepSeek's host for the main model).
       judgment: configuredJudgmentAccess(fetchImplementation),
     };
     const result = await runAgentGraph(deps, { actorId, requestId: `${batch}_${id}`, sessionId: `${batch}_${id}`, locale: "zh", message: scenario.question, references: refs, cardPrepared: false });

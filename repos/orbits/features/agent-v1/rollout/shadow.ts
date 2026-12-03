@@ -1,4 +1,4 @@
-import { configuredJudgmentAccess } from "../judgment/deepseek-decision";
+import { configuredJudgmentAccess } from "../judgment/gemini-decision";
 /**
  * agent-design AG18-2 — shadow mode (设计稿 §8 第 5 步「按账号分组进行只读影子运行」; ORBIT_AGENT_V1_MODE=shadow).
  *
