@@ -1691,7 +1691,8 @@ export async function runCase(testCase: EvalCase, filePatches: Record<string, an
     const set = externalSets.get(`${change.collection}\u0000${change.id}`);
     if (!set || change.kind !== "updated") return false;
     // AG12: a contact edited elsewhere through the field endpoint also records the old value in its field history.
-    const fields = change.fields.filter((field) => !/(^|\.)(updatedAt|__lifecycleState|version|revision|activities|deferralCount|fieldHistory)(\.|$|\[)/u.test(field.field));
+    // v2: completing a to-do elsewhere also stamps completedAt / completedBy / completionSource (bookkeeping of the status it set).
+    const fields = change.fields.filter((field) => !/(^|\.)(updatedAt|__lifecycleState|version|revision|activities|deferralCount|fieldHistory)(\.|$|\[)/u.test(field.field) && !("status" in set && /(^|\.)(completedAt|completedBy|completionSource)$/u.test(field.field)));
     return fields.every((field) => {
       const name = field.field.split(".").pop() ?? field.field;
       // AG13: lists of { kind, id } compare whatever order their keys are written in.
