@@ -1884,7 +1884,7 @@ html body .m3.m3.refined:not([data-theme="dark"]):has(> .side3) { background: #E
 html body .m3.m3.refined:not([data-theme="dark"]) > .side3 { border-right: 0; background: transparent; }
 html body .m3.m3.refined:not([data-theme="dark"]) > .main3 { margin: 10px 10px 10px 0; padding: 12px 26px 20px; background: var(--pg); border-radius: 18px; box-shadow: 0 0 0 1px rgba(60,40,20,.08); }
 /* Logo */
-html body .m3.m3.refined:not([data-theme="dark"]) :is(.side3, .mw-shell, .mw-brand, .st2-brand) .lg, html body .m3.m3.refined:not([data-theme="dark"]) .au-lg { background: #1D1D20 !important; color: transparent !important; box-shadow: none !important; }
+html body .m3.m3.refined:not([data-theme="dark"]) :is(.side3, .mw-shell, .mw-brand, .st2-brand) .lg, html body .m3.m3.refined:not([data-theme="dark"]) .au-lg { background: #FFFFFF !important; color: transparent !important; box-shadow: none !important; } /* 2026-12-03 新 logo：白底 */
 html body .m3 :is(.side3, .mw-shell, .mw-brand, .st2-brand) .lg svg, html body .m3 .au-lg svg { display: block; width: 62%; height: 62%; }
 /* 侧栏选中 */
 html body .m3.m3.refined:not([data-theme="dark"]) .side3 a.on { background: #fff !important; color: var(--ink) !important; box-shadow: var(--lift-sm) !important; }
@@ -1948,7 +1948,7 @@ html body .m3.m3.m3.m3.m3[data-theme="dark"] .seg3 { background: #000 !important
 html body .m3.m3.m3.m3.m3[data-theme="dark"] .seg3 > span { background: transparent !important; box-shadow: none !important; color: #9A9AA2 !important; }
 html body .m3.m3.m3.m3.m3[data-theme="dark"] .seg3 > span.on { background: var(--d3) !important; color: #F2F2F4 !important; box-shadow: var(--dk-ctl) !important; }
 html body .m3.m3.m3.m3.m3[data-theme="dark"] .side3 a.on { background: var(--d2) !important; color: #F2F2F4 !important; box-shadow: var(--dk-ctl) !important; }
-html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.side3, .mw-shell, .mw-brand, .st2-brand) .lg, html body .m3.m3.m3.m3.m3[data-theme="dark"] .au-lg { background: var(--d2) !important; box-shadow: var(--dk-ctl) !important; color: transparent !important; }
+html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.side3, .mw-shell, .mw-brand, .st2-brand) .lg, html body .m3.m3.m3.m3.m3[data-theme="dark"] .au-lg { background: #FFFFFF !important; box-shadow: var(--dk-ctl) !important; color: transparent !important; } /* 2026-12-03 新 logo：白底 + 原细线 */
 html body .m3.m3.m3.m3.m3[data-theme="dark"] .btn3.p { box-shadow: none !important; }
 html body .m3.m3.m3.m3.m3[data-theme="dark"] :is(.pill, .pill.up) { box-shadow: none !important; border-radius: 999px !important; background: color-mix(in oklab, var(--acc) 22%, #17171A) !important; color: color-mix(in oklab, var(--acc) 40%, white) !important; padding: 0 8px !important; }
 html body .m3.m3.m3.m3.m3.mw[data-theme="dark"] { background: #000 !important; }
