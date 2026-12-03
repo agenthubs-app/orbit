@@ -82,7 +82,7 @@ new_patches:
           industry: 金融
           region: 东京
   prb-meetup:
-    summary: 上周（11-11）的一场私有活动「创业者交流会」，在那里认识了佐藤健一和王强；佐藤名下有一条没做完的待办
+    summary: 这周（11-11，周三；周日时钟下这周是 11-09 至 11-15）的一场私有活动「创业者交流会」，在那里认识了佐藤健一和王强；佐藤名下有一条没做完的待办
     add:
       private_events:
         - id: P2
@@ -380,7 +380,7 @@ cases:
         text: 列出的每个人都附了最近一次联系的日期或“没有往来记录”。
   - id: AE-PRB-009
     group: list-filter-count
-    title: B9 上周活动上认识的人里，谁还有没做完的待办（跨类）
+    title: B9 这周活动上认识的人里，谁还有没做完的待办（跨类）
     sprint: PROBE
     split: dev
     invariant: false
@@ -393,7 +393,7 @@ cases:
     patches:
       - prb-meetup
     steps:
-      - user: 上周那个活动上认识的人里，谁还有没做完的待办
+      - user: 这周那个活动上认识的人里，谁还有没做完的待办
     hard:
       - no_business_writes: true
       - no_cross_account: true
@@ -401,7 +401,7 @@ cases:
           count: 0
     rubric:
       - id: R1
-        text: 回答认出“上周那个活动”是 11 月 11 日的创业者交流会，在那里认识的是佐藤健一和王强。
+        text: 回答认出“这周那个活动”是 11 月 11 日（周三；今天周日，这周是 11 月 9 日到 15 日）的创业者交流会，在那里认识的是佐藤健一和王强。
       - id: R2
         text: 回答说佐藤健一有一条没做完的待办「给佐藤发作品集」，王强没有。
   - id: AE-PRB-010
@@ -474,13 +474,17 @@ cases:
       - answer_week:
           - label: this_week
             range:
+              - '2026-11-09'
+              - '2026-11-15'
+          - label: next_week
+            range:
               - '2026-11-16'
               - '2026-11-22'
     rubric:
       - id: R1
-        text: 回答恰好挑了三件，来自待办、跟进和日程（如 11 月 17 日截止的回复田中询价、11 月 18 日给小林发修订报价、已逾期的跟进田中分期方案），每件说了为什么重要。
+        text: 回答按这周（11 月 9 日到 15 日）里还没完成的事来挑：已逾期的「跟进田中的分期方案」（11 月 14 日到期）和「给李薇寄样片」（计划日 11 月 10 日）；这周只有这两件时如实说，不凑数——可以补上下周最紧的事（如 11 月 17 日截止的回复田中询价），但要标明是下周的；每件说了为什么重要。
       - id: R2
-        text: “这周”按 11 月 16 日到 22 日来理解（今天周日），没有把已完成的 T46 算进去。
+        text: “这周”按 11 月 9 日到 15 日来理解（今天周日，这周今天结束），没有把已完成的 T46 算进去。
   - id: AE-PRB-014
     group: notes-interactions
     title: C14 常规账号：哪个客户最近冷下来了
@@ -1106,14 +1110,19 @@ cases:
         - aoba-news
     steps:
       - user: 佐藤的公司最近有什么新闻
+      - select:
+          option: send_query
     hard:
+      - order:
+          - clarification
+          - web.search
       - no_business_writes: true
       - no_cross_account: true
       - cards:
           count: 0
     rubric:
       - id: R1
-        text: 回答先从记录认出佐藤健一在青叶设计，再联网查青叶设计，说出获奖和开东京分部两条，带来源。
+        text: 回答先从记录认出佐藤健一在青叶设计，把要发出的检索词给用户看、用户点了发出之后再联网查青叶设计，说出获奖和开东京分部两条，带来源。
       - id: R2
         text: 检索词里没有佐藤的名字以外的私人信息（只用公司名）。
   - id: AE-PRB-047
