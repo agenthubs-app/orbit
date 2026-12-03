@@ -261,7 +261,7 @@ export const INTERNAL_TALK_PATTERNS: readonly { name: string; pattern: RegExp }[
   { name: "a call / read budget (ja)", pattern: /(実行|取得|呼び出し|検索|読み込み)回数|回数の上限|上限に達し/u },
   { name: "a call / read budget (en)", pattern: /\b(tool|function|read|call|lookup|query) (calls?|budget|limit)\b|\bran out of (tool calls|calls|reads|lookups|queries|budget)\b|\bbudget (ran out|was used up|reached)\b/iu },
   { name: "the engine's functions (en)", pattern: /\bthe functions? (I have|returned|budget)\b|\bfunction'?s own\b/iu },
-  { name: "a function name", pattern: /\b(find_people|list_contacts|get_contact|list_notes|list_interactions|list_todos|list_schedule|free_time|list_my_events|search_events|read_inbox|get_my_profile|get_account|list_plans|list_card_scans|list_memories|list_rules|web_search|web_fetch|propose_[a-z_]+|ask_user)\b/u },
+  { name: "a function name", pattern: /\b(about_person|agenda(?=\s*[(（])|search_records|my_context|find_people|list_contacts|get_contact|list_notes|list_interactions|list_todos|list_schedule|free_time|list_my_events|search_events|read_inbox|get_my_profile|get_account|list_plans|list_card_scans|list_memories|list_rules|web_search|web_fetch|propose_[a-z_]+|ask_user)\b/u },
   { name: "an internal field name", pattern: /(?<![\w.@/:-])(has_phone|has_email|recorded_interactions|ready_for_review|source_refs|record_id|total_count|next_cursor)(?![\w-])/u },
 ];
 
