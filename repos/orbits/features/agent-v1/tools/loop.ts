@@ -25,6 +25,7 @@ import { systemPrompt, TOOLS_PROMPT_VERSION } from "./prompt";
 import { ALL_TOOLS, ASK_USER, HANDLERS, REPLY, TURN_TOOLS } from "./registry";
 import { CURSOR_AFTER, idOf, readOne } from "./records";
 import { contextMessage, memoriesInEffect } from "./context";
+import { hasToolMarkup, stripToolMarkup } from "./hygiene";
 import { decodeCursor, encodeCursor, keepViews, localDay, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import { webAfterClick, webQuestionOf, webSourcesLine } from "./web";
 import type { ToolCardRecord } from "./writes";
@@ -155,17 +156,24 @@ interface Built {
   language: Language;
 }
 
+/** Answer hygiene: tool-call markup out, then Markdown symbols out. */
+const cleanText = (text: string, language: Language) => stripMarkdown(stripToolMarkup(text), language);
+
 /**
  * The reply's blocks as delivered. v2 core: the conclusion block always comes first (moved there when the model put it
- * later); when the reply has none and the model wrote text beside the reply call (`aside`), that text is the conclusion.
+ * later); when the reply has none and the model wrote text beside the reply call (`aside`), that text is the conclusion —
+ * never when it holds tool-call markup (v2 fix: it is then the model's call written as text, not an answer).
  */
 function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside = ""): Built {
   const language: Language = args.language === "ja" || args.language === "en" || args.language === "zh" ? args.language : fallback;
   const given = Array.isArray(args.blocks) ? (args.blocks as Record<string, unknown>[]) : [];
-  const isConclusion = (block: Record<string, unknown>) => block?.type === "conclusion" && typeof block.text === "string" && block.text.trim() !== "";
+  const isConclusion = (block: Record<string, unknown>) => block?.type === "conclusion" && typeof block.text === "string" && stripToolMarkup(block.text).trim() !== "";
   const conclusion = given.find(isConclusion);
-  const raw = conclusion ? [conclusion, ...given.filter((block) => block !== conclusion)] : aside.trim() ? [{ text: aside.trim(), type: "conclusion" }, ...given] : given;
-  if (!conclusion && aside.trim()) emitTrace({ type: "tools.aside_text_kept" });
+  const asideMarkup = hasToolMarkup(aside);
+  if (asideMarkup) emitTrace({ type: "tools.aside_markup_dropped" });
+  const ownText = asideMarkup ? "" : aside.trim();
+  const raw = conclusion ? [conclusion, ...given.filter((block) => block !== conclusion)] : ownText ? [{ text: ownText, type: "conclusion" }, ...given] : given;
+  if (!conclusion && ownText) emitTrace({ type: "tools.aside_text_kept" });
   const blocks: AgentAnswerBlockContract[] = [];
   const lines: string[] = [];
   const refs: string[] = [];
@@ -182,11 +190,14 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
   for (const block of raw) {
     const type = block?.type;
     if ((type === "conclusion" || type === "paragraph") && typeof block.text === "string" && block.text.trim()) {
-      const text = stripMarkdown(block.text, language);
+      const text = cleanText(block.text, language);
+      if (!text) continue;
       blocks.push({ text, type: blocks.length === 0 && type === "conclusion" ? "conclusion" : "paragraph" });
       lines.push(text);
     } else if (type === "points" && Array.isArray(block.items)) {
-      const items: AgentAnswerPointContract[] = (block.items as Record<string, unknown>[]).flatMap((item) => (item && typeof item.text === "string" && item.text.trim() ? [{ text: stripMarkdown(item.text, language), ...(typeof item.head === "string" && item.head.trim() ? { head: stripMarkdown(item.head, language) } : {}) }] : typeof item === "string" ? [{ text: stripMarkdown(item as string, language) }] : []));
+      const items: AgentAnswerPointContract[] = (block.items as Record<string, unknown>[])
+        .flatMap((item) => (item && typeof item.text === "string" && item.text.trim() ? [{ text: cleanText(item.text, language), ...(typeof item.head === "string" && item.head.trim() ? { head: cleanText(item.head, language) } : {}) }] : typeof item === "string" ? [{ text: cleanText(item as string, language) }] : []))
+        .filter((item) => item.text);
       if (items.length) {
         blocks.push({ items, type: "points" });
         lines.push(...items.map((item) => `${language === "en" ? "- " : "・"}${item.head ? `${item.head}${language === "en" ? ": " : "："}` : ""}${item.text}`));
@@ -564,6 +575,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   let asked: Asked | null = null;
   let repaired = false;
   let textSentBack = false;
+  let markupSentBack = false;
   let failure: string | null = null;
   let failures = 0;
   let budgetNoted = false;
@@ -592,6 +604,19 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       continue;
     }
     if (!result.toolCalls.length) {
+      // v2 fix: a function call written as text (call markup) is not an answer: sent back once while a call is left;
+      // otherwise it is never delivered (the last draft, or the could-not-finish text).
+      if (hasToolMarkup(result.content)) {
+        emitTrace({ type: "tools.text_markup_refused" });
+        if (!markupSentBack && modelCalls < limits.modelCalls && Date.now() < deadline - 6_000) {
+          markupSentBack = true;
+          messages.push({ content: stripToolMarkup(result.content) || "…", role: "assistant" });
+          messages.push({ content: "(That was a function call written as text; it was not run. Call functions through the function interface, and give the answer with the reply function.)", role: "user" });
+          continue;
+        }
+        failure = "markup";
+        break;
+      }
       // An answer written as plain text after reading records skips the exit's cards and citations: sent back once while a call is left.
       if (result.content.trim() && turn.views.size > 0 && !textSentBack && modelCalls < limits.modelCalls && Date.now() < deadline - 6_000) {
         textSentBack = true;
@@ -734,8 +759,10 @@ function questionOf(turn: ToolTurn, raw: unknown): Omit<Asked, "source"> | { err
   for (const option of options) if (option.ref && repeated.has(option.ref)) delete option.ref;
   const unknown = options.filter((option) => option.ref && !turn.views.has(option.ref));
   if (unknown.length) return { error: `options may only point at records returned by a function this turn; not: ${unknown.map((item) => item.ref).join(", ")}` };
-  if (typeof args.question !== "string" || !args.question.trim()) return { error: "question is required" };
-  return { options: options.slice(0, 5), question: args.question.trim() };
+  // v2 fix: call markup in the question never reaches the user
+  const question = typeof args.question === "string" ? stripToolMarkup(args.question).trim() : "";
+  if (!question) return { error: "question is required" };
+  return { options: options.slice(0, 5).map((option) => ({ ...option, label: stripToolMarkup(option.label) || option.label })), question };
 }
 
 const normalized = (text: string) => text.normalize("NFKC").toLocaleLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
