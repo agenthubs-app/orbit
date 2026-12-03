@@ -1,354 +1,329 @@
 {
   "na-23-light-page": {
-    "12": "[raster] 带12 y=360-390pt（原稿404–434pt）；3x原图实测最大1设备像素。量法：37字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final10/na-23/na-23-light-page.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：24字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final10/na-23/na-23-light-page.json。"
+    "12": "[raster] 带12 y=360-390pt（原稿404–434pt）；3x原图实测最大1设备像素。量法：37字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-23/na-23-light-page.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：24字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-23/na-23-light-page.json。"
   },
   "na-23-dark-page": {
-    "12": "[raster] 带12 y=360-390pt（原稿404–434pt）；3x原图实测最大1设备像素。量法：37字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final10/na-23/na-23-dark-page.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：24字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final10/na-23/na-23-dark-page.json。"
+    "12": "[raster] 带12 y=360-390pt（原稿404–434pt）；3x原图实测最大1设备像素。量法：37字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-23/na-23-dark-page.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：24字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-23/na-23-dark-page.json。"
   },
   "na-23-y500-light-page": {
-    "5": "[raster] 带5 y=150-180pt（原稿754–784pt）；3x原图实测最大1设备像素。量法：22字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-23-y500/na-23-y500-light-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿1054–1084pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-23-y500/na-23-y500-light-page.json、/tmp/orbit-A3/proof-final11/na-23-y500-svg.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿1114–1144pt）；3x原图实测最大1设备像素。量法：20字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-23-y500/na-23-y500-light-page.json、/tmp/orbit-A3/proof-final11/na-23-y500-svg.json。",
-    "19": "[raster] 带19 y=570-600pt（原稿1174–1204pt）；3x原图实测最大1设备像素。量法：42字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-23-y500/na-23-y500-light-page.json。"
+    "5": "[raster] 带5 y=150-180pt（原稿754–784pt）；3x原图实测最大1设备像素。量法：22字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-23-y500/na-23-y500-light-page.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿1054–1084pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-23-y500/na-23-y500-light-page.json、/tmp/orbit-A3/proof-final12/na-23-y500-svg.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿1114–1144pt）；3x原图实测最大1设备像素。量法：20字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-23-y500/na-23-y500-light-page.json、/tmp/orbit-A3/proof-final12/na-23-y500-svg.json。",
+    "19": "[raster] 带19 y=570-600pt（原稿1174–1204pt）；3x原图实测最大1设备像素。量法：42字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-23-y500/na-23-y500-light-page.json。"
   },
   "na-23-y500-dark-page": {
-    "5": "[raster] 带5 y=150-180pt（原稿754–784pt）；3x原图实测最大1设备像素。量法：22字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-23-y500/na-23-y500-dark-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿1054–1084pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-23-y500/na-23-y500-dark-page.json、/tmp/orbit-A3/proof-final11/na-23-y500-svg.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿1114–1144pt）；3x原图实测最大1设备像素。量法：20字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-23-y500/na-23-y500-dark-page.json、/tmp/orbit-A3/proof-final11/na-23-y500-svg.json。",
-    "19": "[raster] 带19 y=570-600pt（原稿1174–1204pt）；3x原图实测最大1设备像素。量法：42字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-23-y500/na-23-y500-dark-page.json。"
+    "5": "[raster] 带5 y=150-180pt（原稿754–784pt）；3x原图实测最大1设备像素。量法：22字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-23-y500/na-23-y500-dark-page.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿1054–1084pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-23-y500/na-23-y500-dark-page.json、/tmp/orbit-A3/proof-final12/na-23-y500-svg.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿1114–1144pt）；3x原图实测最大1设备像素。量法：20字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-23-y500/na-23-y500-dark-page.json、/tmp/orbit-A3/proof-final12/na-23-y500-svg.json。",
+    "19": "[raster] 带19 y=570-600pt（原稿1174–1204pt）；3x原图实测最大1设备像素。量法：42字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-23-y500/na-23-y500-dark-page.json。"
   },
   "na-24-dark-page": {
-    "5": "[raster] 带5 y=150-180pt（原稿194–224pt）；3x原图实测最大1设备像素。量法：25字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-24/na-24-dark-page.json。",
+    "5": "[raster] 带5 y=150-180pt（原稿194–224pt）；3x原图实测最大1设备像素。量法：25字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-24/na-24-dark-page.json。",
     "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：15个照片配对色块逐个量50%对比前景边缘，中心色差0RGB；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/cell24-dark.json。"
   },
-  "na-24-y491-light-page": {
-    "16": "[raster] 带16 y=480-510pt（原稿1075–1105pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-24-y491/na-24-y491-light-page.json。"
+  "na-24-y510-light-page": {
+    "16": "[raster] 带16 y=480-510pt（原稿1094–1124pt）；3x原图实测最大1设备像素。量法：36字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-24-y510/na-24-y510-light-page.json。"
   },
-  "na-24-y491-dark-page": {
-    "16": "[raster] 带16 y=480-510pt（原稿1075–1105pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-24-y491/na-24-y491-dark-page.json。"
+  "na-24-y510-dark-page": {
+    "16": "[raster] 带16 y=480-510pt（原稿1094–1124pt）；3x原图实测最大1设备像素。量法：36字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-24-y510/na-24-y510-dark-page.json。"
   },
   "na-25-light-page": {
-    "5": "[raster] 带5 y=150-180pt（原稿194–224pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25/na-25-light-page.json。",
-    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25/na-25-light-page.json。",
-    "10": "[raster] 带10 y=300-330pt（原稿344–374pt）；3x原图实测最大1设备像素。量法：16字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25/na-25-light-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25/na-25-light-page.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿524–554pt）；3x原图实测最大1设备像素。量法：8字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25/na-25-light-page.json、/tmp/orbit-A3/proof-final11/na-25-svg.json。",
-    "19": "[raster] 带19 y=570-600pt（原稿614–644pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25/na-25-light-page.json、/tmp/orbit-A3/proof-final11/card/na-25-light-page.json。"
+    "5": "[raster] 带5 y=150-180pt（原稿194–224pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25/na-25-light-page.json。",
+    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25/na-25-light-page.json。",
+    "10": "[raster] 带10 y=300-330pt（原稿344–374pt）；3x原图实测最大1设备像素。量法：16字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25/na-25-light-page.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25/na-25-light-page.json。",
+    "16": "[raster] 带16 y=480-510pt（原稿524–554pt）；3x原图实测最大1设备像素。量法：8字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25/na-25-light-page.json、/tmp/orbit-A3/proof-final12/na-25-svg.json。",
+    "19": "[raster] 带19 y=570-600pt（原稿614–644pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25/na-25-light-page.json、/tmp/orbit-A3/proof-final12/card/na-25-light-page.json。"
   },
   "na-25-dark-page": {
-    "5": "[raster] 带5 y=150-180pt（原稿194–224pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25/na-25-dark-page.json。",
-    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25/na-25-dark-page.json。",
-    "10": "[raster] 带10 y=300-330pt（原稿344–374pt）；3x原图实测最大1设备像素。量法：16字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25/na-25-dark-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25/na-25-dark-page.json。",
-    "19": "[raster] 带19 y=570-600pt（原稿614–644pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25/na-25-dark-page.json、/tmp/orbit-A3/proof-final11/card/na-25-dark-page.json。"
+    "5": "[raster] 带5 y=150-180pt（原稿194–224pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25/na-25-dark-page.json。",
+    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25/na-25-dark-page.json。",
+    "10": "[raster] 带10 y=300-330pt（原稿344–374pt）；3x原图实测最大1设备像素。量法：16字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25/na-25-dark-page.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25/na-25-dark-page.json。",
+    "19": "[raster] 带19 y=570-600pt（原稿614–644pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25/na-25-dark-page.json、/tmp/orbit-A3/proof-final12/card/na-25-dark-page.json。"
   },
   "na-25-y492-light-page": {
-    "0": "[raster] 带0 y=0-30pt（原稿596–626pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final11/card/na-25-y492-light-page.json。",
-    "1": "[raster] 带1 y=30-60pt（原稿626–656pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final11/card/na-25-y492-light-page.json。",
-    "3": "[raster] 带3 y=90-120pt（原稿686–716pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final11/card/na-25-y492-light-page.json。",
-    "5": "[raster] 带5 y=150-180pt（原稿746–776pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final11/card/na-25-y492-light-page.json。",
-    "6": "[raster] 带6 y=180-210pt（原稿776–806pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-light-page.json。",
-    "7": "[raster] 带7 y=210-240pt（原稿806–836pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-light-page.json。",
-    "9": "[raster] 带9 y=270-300pt（原稿866–896pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final11/na-25-y492-svg.json。",
-    "11": "[raster] 带11 y=330-360pt（原稿926–956pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final11/na-25-y492-svg.json。",
-    "13": "[raster] 带13 y=390-420pt（原稿986–1016pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final11/na-25-y492-svg.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿1046–1076pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final11/na-25-y492-svg.json。",
-    "20": "[raster] 带20 y=600-628pt（原稿1196–1224pt）；3x原图实测最大1设备像素。量法：13字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final11/na-25-y492-svg.json。"
+    "0": "[raster] 带0 y=0-30pt（原稿596–626pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final12/card/na-25-y492-light-page.json。",
+    "1": "[raster] 带1 y=30-60pt（原稿626–656pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final12/card/na-25-y492-light-page.json。",
+    "3": "[raster] 带3 y=90-120pt（原稿686–716pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final12/card/na-25-y492-light-page.json。",
+    "5": "[raster] 带5 y=150-180pt（原稿746–776pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final12/card/na-25-y492-light-page.json。",
+    "6": "[raster] 带6 y=180-210pt（原稿776–806pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-light-page.json。",
+    "7": "[raster] 带7 y=210-240pt（原稿806–836pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-light-page.json。",
+    "9": "[raster] 带9 y=270-300pt（原稿866–896pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final12/na-25-y492-svg.json。",
+    "11": "[raster] 带11 y=330-360pt（原稿926–956pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final12/na-25-y492-svg.json。",
+    "13": "[raster] 带13 y=390-420pt（原稿986–1016pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final12/na-25-y492-svg.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿1046–1076pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final12/na-25-y492-svg.json。",
+    "20": "[raster] 带20 y=600-630pt（原稿1196–1226pt）；3x原图实测最大1设备像素。量法：13字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-light-page.json、/tmp/orbit-A3/proof-final12/na-25-y492-svg.json。"
   },
   "na-25-y492-dark-page": {
-    "0": "[raster] 带0 y=0-30pt（原稿596–626pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final11/card/na-25-y492-dark-page.json。",
-    "1": "[raster] 带1 y=30-60pt（原稿626–656pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final11/card/na-25-y492-dark-page.json。",
-    "3": "[raster] 带3 y=90-120pt（原稿686–716pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final11/card/na-25-y492-dark-page.json。",
-    "5": "[raster] 带5 y=150-180pt（原稿746–776pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final11/card/na-25-y492-dark-page.json。",
-    "6": "[raster] 带6 y=180-210pt（原稿776–806pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-dark-page.json。",
-    "7": "[raster] 带7 y=210-240pt（原稿806–836pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-dark-page.json。",
-    "9": "[raster] 带9 y=270-300pt（原稿866–896pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final11/na-25-y492-svg.json。",
-    "11": "[raster] 带11 y=330-360pt（原稿926–956pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final11/na-25-y492-svg.json。",
-    "13": "[raster] 带13 y=390-420pt（原稿986–1016pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final11/na-25-y492-svg.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿1046–1076pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final11/na-25-y492-svg.json。"
+    "0": "[raster] 带0 y=0-30pt（原稿596–626pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final12/card/na-25-y492-dark-page.json。",
+    "1": "[raster] 带1 y=30-60pt（原稿626–656pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final12/card/na-25-y492-dark-page.json。",
+    "3": "[raster] 带3 y=90-120pt（原稿686–716pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final12/card/na-25-y492-dark-page.json。",
+    "5": "[raster] 带5 y=150-180pt（原稿746–776pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final12/card/na-25-y492-dark-page.json。",
+    "6": "[raster] 带6 y=180-210pt（原稿776–806pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-dark-page.json。",
+    "7": "[raster] 带7 y=210-240pt（原稿806–836pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-dark-page.json。",
+    "9": "[raster] 带9 y=270-300pt（原稿866–896pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final12/na-25-y492-svg.json。",
+    "11": "[raster] 带11 y=330-360pt（原稿926–956pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final12/na-25-y492-svg.json。",
+    "13": "[raster] 带13 y=390-420pt（原稿986–1016pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final12/na-25-y492-svg.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿1046–1076pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-25-y492/na-25-y492-dark-page.json、/tmp/orbit-A3/proof-final12/na-25-y492-svg.json。"
   },
   "na-26-light-page": {
-    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26/na-26-light-page.json、/tmp/orbit-A3/proof-final11/card/na-26-light-page.json。",
-    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26/na-26-light-page.json、/tmp/orbit-A3/proof-final11/na-26-svg.json。"
+    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26/na-26-light-page.json、/tmp/orbit-A3/proof-final12/card/na-26-light-page.json。",
+    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26/na-26-light-page.json、/tmp/orbit-A3/proof-final12/na-26-svg.json。"
   },
   "na-26-light-bar": {
-    "0": "[raster] 带0 y=0-30pt（原稿1811.8–1841.8pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26/na-26-light-bar.json。",
-    "1": "[raster] 带1 y=30-50pt（原稿1841.8–1861.8pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26/na-26-light-bar.json。"
+    "0": "[raster] 带0 y=0-30pt（原稿1811.8–1841.8pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26/na-26-light-bar.json。",
+    "1": "[raster] 带1 y=30-50pt（原稿1841.8–1861.8pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26/na-26-light-bar.json。"
   },
   "na-26-dark-page": {
-    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26/na-26-dark-page.json、/tmp/orbit-A3/proof-final11/card/na-26-dark-page.json。",
-    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26/na-26-dark-page.json、/tmp/orbit-A3/proof-final11/na-26-svg.json。"
+    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26/na-26-dark-page.json、/tmp/orbit-A3/proof-final12/card/na-26-dark-page.json。",
+    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26/na-26-dark-page.json、/tmp/orbit-A3/proof-final12/na-26-svg.json。"
   },
   "na-26-dark-bar": {
-    "0": "[raster] 带0 y=0-30pt（原稿1811.8–1841.8pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26/na-26-dark-bar.json。",
-    "1": "[raster] 带1 y=30-50pt（原稿1841.8–1861.8pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26/na-26-dark-bar.json。"
+    "0": "[raster] 带0 y=0-30pt（原稿1811.8–1841.8pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26/na-26-dark-bar.json。",
+    "1": "[raster] 带1 y=30-50pt（原稿1841.8–1861.8pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26/na-26-dark-bar.json。"
   },
   "na-26-y550-light-page": {
-    "7": "[raster] 带7 y=210-240pt（原稿864–894pt）；3x原图实测最大1设备像素。量法：邻字墨迹进入单字窗口，改用整行双向前景轮廓距离，未平移图片；47字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/lines/na-26-y550-light-page.json、/tmp/orbit-A3/proof-final11/na-26-y550/na-26-y550-light-page.json。",
-    "10": "[raster] 带10 y=300-330pt（原稿954–984pt）；3x原图实测最大1设备像素。量法：37字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26-y550/na-26-y550-light-page.json。"
+    "7": "[raster] 带7 y=210-240pt（原稿864–894pt）；3x原图实测最大1设备像素。量法：邻字墨迹进入单字窗口，改用整行双向前景轮廓距离，未平移图片；47字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/lines/na-26-y550-light-page.json、/tmp/orbit-A3/proof-final12/na-26-y550/na-26-y550-light-page.json。",
+    "10": "[raster] 带10 y=300-330pt（原稿954–984pt）；3x原图实测最大1设备像素。量法：37字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26-y550/na-26-y550-light-page.json。"
   },
   "na-26-y550-dark-page": {
-    "7": "[raster] 带7 y=210-240pt（原稿864–894pt）；3x原图实测最大1设备像素。量法：47字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26-y550/na-26-y550-dark-page.json。",
-    "10": "[raster] 带10 y=300-330pt（原稿954–984pt）；3x原图实测最大1设备像素。量法：37字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26-y550/na-26-y550-dark-page.json。"
+    "7": "[raster] 带7 y=210-240pt（原稿864–894pt）；3x原图实测最大1设备像素。量法：47字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26-y550/na-26-y550-dark-page.json。",
+    "10": "[raster] 带10 y=300-330pt（原稿954–984pt）；3x原图实测最大1设备像素。量法：37字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26-y550/na-26-y550-dark-page.json。"
   },
   "na-26-y1043-light-page": {
-    "17": "[raster] 带17 y=510-540pt（原稿1657–1687pt）；3x原图实测最大1设备像素。量法：13字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26-y1043/na-26-y1043-light-page.json、/tmp/orbit-A3/proof-final11/na-26-y1043-svg.json。"
+    "17": "[raster] 带17 y=510-540pt（原稿1657–1687pt）；3x原图实测最大1设备像素。量法：13字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26-y1043/na-26-y1043-light-page.json、/tmp/orbit-A3/proof-final12/na-26-y1043-svg.json。"
   },
   "na-26-y1043-dark-page": {
-    "17": "[raster] 带17 y=510-540pt（原稿1657–1687pt）；3x原图实测最大1设备像素。量法：13字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-26-y1043/na-26-y1043-dark-page.json、/tmp/orbit-A3/proof-final11/na-26-y1043-svg.json。"
+    "17": "[raster] 带17 y=510-540pt（原稿1657–1687pt）；3x原图实测最大1设备像素。量法：13字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-26-y1043/na-26-y1043-dark-page.json、/tmp/orbit-A3/proof-final12/na-26-y1043-svg.json。"
   },
   "na-27-light-page": {
-    "2": "[raster] 带2 y=60-90pt（原稿104–134pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-27/na-27-light-page.json。",
-    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-27/na-27-light-page.json、/tmp/orbit-A3/proof-final11/card/na-27-light-page.json。",
-    "13": "[raster] 带13 y=390-420pt（原稿434–464pt）；3x原图实测最大2设备像素。量法：含简体字的系统回退行按逐字墨迹外框量得2px，字体证据source-event-fonts.json；53字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-27/na-27-light-page.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿524–554pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-27/na-27-light-page.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-27/na-27-light-page.json、/tmp/orbit-A3/proof-final11/na-27-svg.json。",
-    "18": "[raster] 带18 y=540-570pt（原稿584–614pt）；3x原图实测最大1设备像素。量法：25字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-27/na-27-light-page.json、/tmp/orbit-A3/proof-final11/na-27-svg.json。"
+    "2": "[raster] 带2 y=60-90pt（原稿104–134pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-27/na-27-light-page.json。",
+    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-27/na-27-light-page.json、/tmp/orbit-A3/proof-final12/card/na-27-light-page.json。",
+    "13": "[raster] 带13 y=390-420pt（原稿434–464pt）；3x原图实测最大2设备像素。量法：含简体字的系统回退行按逐字墨迹外框量得2px，字体证据source-event-fonts.json；53字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-27/na-27-light-page.json。",
+    "16": "[raster] 带16 y=480-510pt（原稿524–554pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-27/na-27-light-page.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-27/na-27-light-page.json、/tmp/orbit-A3/proof-final12/na-27-svg.json。",
+    "18": "[raster] 带18 y=540-570pt（原稿584–614pt）；3x原图实测最大1设备像素。量法：25字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-27/na-27-light-page.json、/tmp/orbit-A3/proof-final12/na-27-svg.json。"
   },
   "na-27-dark-page": {
-    "2": "[raster] 带2 y=60-90pt（原稿104–134pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-27/na-27-dark-page.json。",
-    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-27/na-27-dark-page.json、/tmp/orbit-A3/proof-final11/card/na-27-dark-page.json。",
-    "13": "[raster] 带13 y=390-420pt（原稿434–464pt）；3x原图实测最大2设备像素。量法：含简体字的系统回退行按逐字墨迹外框量得2px，字体证据source-event-fonts.json；53字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-27/na-27-dark-page.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿524–554pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-27/na-27-dark-page.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-27/na-27-dark-page.json、/tmp/orbit-A3/proof-final11/na-27-svg.json。",
-    "18": "[raster] 带18 y=540-570pt（原稿584–614pt）；3x原图实测最大1设备像素。量法：25字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-27/na-27-dark-page.json、/tmp/orbit-A3/proof-final11/na-27-svg.json。"
+    "2": "[raster] 带2 y=60-90pt（原稿104–134pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-27/na-27-dark-page.json。",
+    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；名片各背景层边缘；旋转矩阵、遮挡剔除、保留断开的抗锯齿像素；纸面最大连通区；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-27/na-27-dark-page.json、/tmp/orbit-A3/proof-final12/card/na-27-dark-page.json。",
+    "13": "[raster] 带13 y=390-420pt（原稿434–464pt）；3x原图实测最大2设备像素。量法：含简体字的系统回退行按逐字墨迹外框量得2px，字体证据source-event-fonts.json；53字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-27/na-27-dark-page.json。",
+    "16": "[raster] 带16 y=480-510pt（原稿524–554pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-27/na-27-dark-page.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-27/na-27-dark-page.json、/tmp/orbit-A3/proof-final12/na-27-svg.json。",
+    "18": "[raster] 带18 y=540-570pt（原稿584–614pt）；3x原图实测最大1设备像素。量法：25字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-27/na-27-dark-page.json、/tmp/orbit-A3/proof-final12/na-27-svg.json。"
   },
   "na-28-light-page": {
-    "6": "[raster] 带6 y=180-210pt（原稿224–254pt）；3x原图实测最大1设备像素。量法：邻字墨迹进入单字窗口，改用整行双向前景轮廓距离，未平移图片；38字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/lines/na-28-light-page.json、/tmp/orbit-A3/proof-final11/na-28/na-28-light-page.json。",
-    "9": "[raster] 带9 y=270-300pt（原稿314–344pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-28/na-28-light-page.json、/tmp/orbit-A3/proof-final11/na-28-svg.json。"
+    "6": "[raster] 带6 y=180-210pt（原稿224–254pt）；3x原图实测最大1设备像素。量法：邻字墨迹进入单字窗口，改用整行双向前景轮廓距离，未平移图片；38字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/lines/na-28-light-page.json、/tmp/orbit-A3/proof-final12/na-28/na-28-light-page.json。",
+    "9": "[raster] 带9 y=270-300pt（原稿314–344pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-28/na-28-light-page.json、/tmp/orbit-A3/proof-final12/na-28-svg.json。"
   },
   "na-28-dark-page": {
-    "6": "[raster] 带6 y=180-210pt（原稿224–254pt）；3x原图实测最大1设备像素。量法：邻字墨迹进入单字窗口，改用整行双向前景轮廓距离，未平移图片；38字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/lines/na-28-dark-page.json、/tmp/orbit-A3/proof-final11/na-28/na-28-dark-page.json。"
+    "6": "[raster] 带6 y=180-210pt（原稿224–254pt）；3x原图实测最大1设备像素。量法：邻字墨迹进入单字窗口，改用整行双向前景轮廓距离，未平移图片；38字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/lines/na-28-dark-page.json、/tmp/orbit-A3/proof-final12/na-28/na-28-dark-page.json。"
   },
   "na-29-light-page": {
-    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-29/na-29-light-page.json、/tmp/orbit-A3/proof-9/na-29-svg.json。"
+    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-29/na-29-light-page.json、/tmp/orbit-A3/proof-final13/na-29-svg.json。"
   },
   "na-29-dark-page": {
-    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-29/na-29-dark-page.json、/tmp/orbit-A3/proof-9/na-29-svg.json。"
+    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-29/na-29-dark-page.json、/tmp/orbit-A3/proof-final13/na-29-svg.json。"
   },
-  "na-29-y474-light-page": {
-    "6": "[raster] 带6 y=180-210pt（原稿758–788pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-29-y474/na-29-y474-light-page.json、/tmp/orbit-A3/proof-9/na-29-y474-svg.json。"
+  "na-29-y493-light-page": {
+    "5": "[raster] 带5 y=150-180pt（原稿747–777pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-29-y493/na-29-y493-light-page.json、/tmp/orbit-A3/proof-final13/na-29-y493-svg.json。"
+  },
+  "na-29-y493-dark-page": {
+    "5": "[raster] 带5 y=150-180pt（原稿747–777pt）；3x原图实测最大1设备像素。量法：21字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-29-y493/na-29-y493-dark-page.json、/tmp/orbit-A3/proof-final13/na-29-y493-svg.json。"
   },
   "na-30-light-sheet": {
-    "1": "[raster] 带1 y=30-60pt（原稿336–366pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-30/na-30-light-sheet.json、/tmp/orbit-A3/proof-9/na-30-svg.json。",
-    "13": "[raster] 带13 y=390-420pt（原稿696–726pt）；3x原图实测最大1设备像素。量法：30字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-30/na-30-light-sheet.json、/tmp/orbit-A3/proof-9/na-30-svg.json。",
-    "14": "[raster] 带14 y=420-450pt（原稿726–756pt）；3x原图实测最大1设备像素。量法：44字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-30/na-30-light-sheet.json、/tmp/orbit-A3/proof-9/na-30-svg.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿786–816pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-30/na-30-light-sheet.json。"
+    "1": "[raster] 带1 y=30-60pt（原稿336–366pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-30/na-30-light-sheet.json、/tmp/orbit-A3/proof-final13/na-30-svg.json。",
+    "13": "[raster] 带13 y=390-420pt（原稿696–726pt）；3x原图实测最大1设备像素。量法：30字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-30/na-30-light-sheet.json、/tmp/orbit-A3/proof-final13/na-30-svg.json。",
+    "14": "[raster] 带14 y=420-450pt（原稿726–756pt）；3x原图实测最大1设备像素。量法：44字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-30/na-30-light-sheet.json、/tmp/orbit-A3/proof-final13/na-30-svg.json。",
+    "16": "[raster] 带16 y=480-510pt（原稿786–816pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-30/na-30-light-sheet.json。"
   },
   "na-30-dark-sheet": {
-    "1": "[raster] 带1 y=30-60pt（原稿336–366pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-30/na-30-dark-sheet.json、/tmp/orbit-A3/proof-9/na-30-svg.json。",
-    "3": "[raster] 带3 y=90-120pt（原稿396–426pt）；3x原图实测最大1设备像素。量法：25字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-30/na-30-dark-sheet.json、/tmp/orbit-A3/proof-9/avatar-edge/na-30-dark-sheet.json。",
-    "13": "[raster] 带13 y=390-420pt（原稿696–726pt）；3x原图实测最大1设备像素。量法：30字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-30/na-30-dark-sheet.json、/tmp/orbit-A3/proof-9/na-30-svg.json。",
-    "14": "[raster] 带14 y=420-450pt（原稿726–756pt）；3x原图实测最大1设备像素。量法：44字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-30/na-30-dark-sheet.json、/tmp/orbit-A3/proof-9/na-30-svg.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿786–816pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-30/na-30-dark-sheet.json。"
+    "1": "[raster] 带1 y=30-60pt（原稿336–366pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-30/na-30-dark-sheet.json、/tmp/orbit-A3/proof-final13/na-30-svg.json。",
+    "3": "[raster] 带3 y=90-120pt（原稿396–426pt）；3x原图实测最大1设备像素。量法：25字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-30/na-30-dark-sheet.json、/tmp/orbit-A3/proof-final13/avatar-edge/na-30-dark-sheet.json。",
+    "13": "[raster] 带13 y=390-420pt（原稿696–726pt）；3x原图实测最大1设备像素。量法：30字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-30/na-30-dark-sheet.json、/tmp/orbit-A3/proof-final13/na-30-svg.json。",
+    "14": "[raster] 带14 y=420-450pt（原稿726–756pt）；3x原图实测最大1设备像素。量法：44字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-30/na-30-dark-sheet.json、/tmp/orbit-A3/proof-final13/na-30-svg.json。",
+    "16": "[raster] 带16 y=480-510pt（原稿786–816pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-30/na-30-dark-sheet.json。"
   },
   "na-31-light-page": {
-    "2": "[raster] 带2 y=60-90pt（原稿104–134pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31/na-31-light-page.json。",
-    "4": "[raster] 带4 y=120-150pt（原稿164–194pt）；3x原图实测最大1设备像素。量法：20字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31/na-31-light-page.json。",
-    "8": "[raster] 带8 y=240-270pt（原稿284–314pt）；3x原图实测最大1设备像素。量法：46字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31/na-31-light-page.json。",
-    "10": "[raster] 带10 y=300-330pt（原稿344–374pt）；3x原图实测最大1设备像素。量法：54字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31/na-31-light-page.json。"
+    "2": "[raster] 带2 y=60-90pt（原稿104–134pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31/na-31-light-page.json。",
+    "4": "[raster] 带4 y=120-150pt（原稿164–194pt）；3x原图实测最大1设备像素。量法：20字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31/na-31-light-page.json。",
+    "8": "[raster] 带8 y=240-270pt（原稿284–314pt）；3x原图实测最大1设备像素。量法：46字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31/na-31-light-page.json。",
+    "10": "[raster] 带10 y=300-330pt（原稿344–374pt）；3x原图实测最大1设备像素。量法：54字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31/na-31-light-page.json。"
   },
   "na-31-dark-page": {
-    "2": "[raster] 带2 y=60-90pt（原稿104–134pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31/na-31-dark-page.json。",
-    "4": "[raster] 带4 y=120-150pt（原稿164–194pt）；3x原图实测最大1设备像素。量法：20字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31/na-31-dark-page.json。",
-    "8": "[raster] 带8 y=240-270pt（原稿284–314pt）；3x原图实测最大1设备像素。量法：46字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31/na-31-dark-page.json。",
-    "10": "[raster] 带10 y=300-330pt（原稿344–374pt）；3x原图实测最大1设备像素。量法：54字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31/na-31-dark-page.json。"
+    "2": "[raster] 带2 y=60-90pt（原稿104–134pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31/na-31-dark-page.json。",
+    "4": "[raster] 带4 y=120-150pt（原稿164–194pt）；3x原图实测最大1设备像素。量法：20字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31/na-31-dark-page.json。",
+    "8": "[raster] 带8 y=240-270pt（原稿284–314pt）；3x原图实测最大1设备像素。量法：46字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31/na-31-dark-page.json。",
+    "10": "[raster] 带10 y=300-330pt（原稿344–374pt）；3x原图实测最大1设备像素。量法：54字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31/na-31-dark-page.json。"
   },
   "na-31-y54-light-page": {
-    "0": "[raster] 带0 y=0-30pt（原稿158–188pt）；3x原图实测最大1设备像素。量法：20字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31-y54/na-31-y54-light-page.json。",
-    "5": "[raster] 带5 y=150-180pt（原稿308–338pt）；3x原图实测最大1设备像素。量法：42字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31-y54/na-31-y54-light-page.json。",
-    "6": "[raster] 带6 y=180-210pt（原稿338–368pt）；3x原图实测最大1设备像素。量法：54字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31-y54/na-31-y54-light-page.json。"
+    "0": "[raster] 带0 y=0-30pt（原稿158–188pt）；3x原图实测最大1设备像素。量法：20字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31-y54/na-31-y54-light-page.json。",
+    "5": "[raster] 带5 y=150-180pt（原稿308–338pt）；3x原图实测最大1设备像素。量法：42字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31-y54/na-31-y54-light-page.json。",
+    "6": "[raster] 带6 y=180-210pt（原稿338–368pt）；3x原图实测最大1设备像素。量法：54字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31-y54/na-31-y54-light-page.json。"
   },
   "na-31-y54-dark-page": {
-    "0": "[raster] 带0 y=0-30pt（原稿158–188pt）；3x原图实测最大1设备像素。量法：20字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31-y54/na-31-y54-dark-page.json。",
-    "5": "[raster] 带5 y=150-180pt（原稿308–338pt）；3x原图实测最大1设备像素。量法：42字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31-y54/na-31-y54-dark-page.json。",
-    "6": "[raster] 带6 y=180-210pt（原稿338–368pt）；3x原图实测最大1设备像素。量法：54字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-31-y54/na-31-y54-dark-page.json。"
+    "0": "[raster] 带0 y=0-30pt（原稿158–188pt）；3x原图实测最大1设备像素。量法：20字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31-y54/na-31-y54-dark-page.json。",
+    "5": "[raster] 带5 y=150-180pt（原稿308–338pt）；3x原图实测最大1设备像素。量法：42字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31-y54/na-31-y54-dark-page.json。",
+    "6": "[raster] 带6 y=180-210pt（原稿338–368pt）；3x原图实测最大1设备像素。量法：54字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-31-y54/na-31-y54-dark-page.json。"
   },
   "na-32-light-page": {
-    "6": "[raster] 带6 y=180-210pt（原稿224–254pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32/na-32-light-page.json。",
-    "12": "[raster] 带12 y=360-390pt（原稿404–434pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32/na-32-light-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：38字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32/na-32-light-page.json。",
-    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32/na-32-light-page.json。"
+    "6": "[raster] 带6 y=180-210pt（原稿224–254pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32/na-32-light-page.json。",
+    "12": "[raster] 带12 y=360-390pt（原稿404–434pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32/na-32-light-page.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：38字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32/na-32-light-page.json。",
+    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32/na-32-light-page.json。"
   },
   "na-32-light-bar": {
-    "1": "[raster] 带1 y=30-50pt（原稿1271–1291pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32/na-32-light-bar.json。"
+    "1": "[raster] 带1 y=30-50pt（原稿1271–1291pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32/na-32-light-bar.json。"
   },
   "na-32-dark-page": {
-    "6": "[raster] 带6 y=180-210pt（原稿224–254pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32/na-32-dark-page.json。",
-    "12": "[raster] 带12 y=360-390pt（原稿404–434pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32/na-32-dark-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：38字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32/na-32-dark-page.json。",
-    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32/na-32-dark-page.json。"
+    "6": "[raster] 带6 y=180-210pt（原稿224–254pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32/na-32-dark-page.json。",
+    "12": "[raster] 带12 y=360-390pt（原稿404–434pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32/na-32-dark-page.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：38字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32/na-32-dark-page.json。",
+    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32/na-32-dark-page.json。"
   },
-  "na-32-y473-light-page": {
-    "0": "[raster] 带0 y=0-30pt（原稿577–607pt）；3x原图实测最大1设备像素。量法：裁切边缘20个可见半行字形按可见范围量墨迹外框；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/partial32-light.json。",
-    "2": "[raster] 带2 y=60-90pt（原稿637–667pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32-y473/na-32-y473-light-page.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿1057–1087pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32-y473/na-32-y473-light-page.json、/tmp/orbit-A3/proof-final11-import/avatar-edge/na-32-y473-light-page.json。",
-    "18": "[raster] 带18 y=540-570pt（原稿1117–1147pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32-y473/na-32-y473-light-page.json。"
+  "na-32-y492-light-page": {
+    "2": "[raster] 带2 y=60-90pt（原稿656–686pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32-y492/na-32-y492-light-page.json。",
+    "16": "[raster] 带16 y=480-510pt（原稿1076–1106pt）；3x原图实测最大1设备像素。量法：36字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32-y492/na-32-y492-light-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-32-y492-light-page.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿1106–1136pt）；3x原图实测最大1设备像素。量法：50字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32-y492/na-32-y492-light-page.json。"
   },
-  "na-32-y473-dark-page": {
-    "0": "[raster] 带0 y=0-30pt（原稿577–607pt）；3x原图实测最大1设备像素。量法：裁切边缘20个可见半行字形按可见范围量墨迹外框；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/partial32-dark.json。",
-    "2": "[raster] 带2 y=60-90pt（原稿637–667pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32-y473/na-32-y473-dark-page.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿1057–1087pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32-y473/na-32-y473-dark-page.json、/tmp/orbit-A3/proof-final11-import/avatar-edge/na-32-y473-dark-page.json。",
-    "18": "[raster] 带18 y=540-570pt（原稿1117–1147pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11-import/na-32-y473/na-32-y473-dark-page.json。"
+  "na-32-y492-dark-page": {
+    "2": "[raster] 带2 y=60-90pt（原稿656–686pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32-y492/na-32-y492-dark-page.json。",
+    "12": "[raster] 带12 y=360-390pt（原稿956–986pt）；3x原图实测最大1设备像素。量法：18字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32-y492/na-32-y492-dark-page.json。",
+    "16": "[raster] 带16 y=480-510pt（原稿1076–1106pt）；3x原图实测最大1设备像素。量法：36字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32-y492/na-32-y492-dark-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-32-y492-dark-page.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿1106–1136pt）；3x原图实测最大1设备像素。量法：50字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-32-y492/na-32-y492-dark-page.json。"
   },
   "na-33-light-page": {
-    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：8字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-light-page.json。",
-    "8": "[raster] 带8 y=240-270pt（原稿284–314pt）；3x原图实测最大1设备像素。量法：17字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；省略号三个点各自墨迹边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final11/ellipsis/na-33-light-page.json。",
-    "11": "[raster] 带11 y=330-360pt（原稿374–404pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-light-page.json。",
-    "13": "[raster] 带13 y=390-420pt（原稿434–464pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final11/na-33-svg.json、/tmp/orbit-A3/proof-final11/strike/na-33-light-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-light-page.json。",
-    "14": "[raster] 带14 y=420-450pt（原稿464–494pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-light-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：30字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final11/na-33-svg.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-light-page.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿524–554pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final11/na-33-svg.json、/tmp/orbit-A3/proof-final11/strike/na-33-light-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-light-page.json。",
-    "18": "[raster] 带18 y=540-570pt（原稿584–614pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final11/na-33-svg.json、/tmp/orbit-A3/proof-final11/strike/na-33-light-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-light-page.json。",
-    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-light-page.json。",
-    "21": "[raster] 带21 y=630-650pt（原稿674–694pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-light-page.json。"
+    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：8字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-light-page.json。",
+    "8": "[raster] 带8 y=240-270pt（原稿284–314pt）；3x原图实测最大1设备像素。量法：17字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；省略号三个点各自墨迹边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final12/ellipsis/na-33-light-page.json。",
+    "11": "[raster] 带11 y=330-360pt（原稿374–404pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-light-page.json。",
+    "13": "[raster] 带13 y=390-420pt（原稿434–464pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final12/na-33-svg.json、/tmp/orbit-A3/proof-final12/strike/na-33-light-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-33-light-page.json。",
+    "14": "[raster] 带14 y=420-450pt（原稿464–494pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-light-page.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：30字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final12/na-33-svg.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-33-light-page.json。",
+    "16": "[raster] 带16 y=480-510pt（原稿524–554pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final12/na-33-svg.json、/tmp/orbit-A3/proof-final12/strike/na-33-light-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-33-light-page.json。",
+    "18": "[raster] 带18 y=540-570pt（原稿584–614pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final12/na-33-svg.json、/tmp/orbit-A3/proof-final12/strike/na-33-light-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-33-light-page.json。",
+    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-33-light-page.json。",
+    "21": "[raster] 带21 y=630-650pt（原稿674–694pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；裁切边缘20个可见半行字形按可见范围量墨迹外框；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-light-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-33-light-page.json、/tmp/orbit-A3/proof-final12/partial/na-33-light-page.json。"
   },
   "na-33-light-bar": {
-    "1": "[raster] 带1 y=30-50pt（原稿1121–1141pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-light-bar.json。"
+    "1": "[raster] 带1 y=30-50pt（原稿1121–1141pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-light-bar.json。"
   },
   "na-33-dark-page": {
-    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：8字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-dark-page.json。",
-    "8": "[raster] 带8 y=240-270pt（原稿284–314pt）；3x原图实测最大1设备像素。量法：17字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；省略号三个点各自墨迹边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final11/ellipsis/na-33-dark-page.json。",
-    "10": "[raster] 带10 y=300-330pt（原稿344–374pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-dark-page.json。",
-    "11": "[raster] 带11 y=330-360pt（原稿374–404pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-dark-page.json。",
-    "13": "[raster] 带13 y=390-420pt（原稿434–464pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final11/na-33-svg.json、/tmp/orbit-A3/proof-final11/strike/na-33-dark-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-dark-page.json。",
-    "14": "[raster] 带14 y=420-450pt（原稿464–494pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-dark-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：30字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final11/na-33-svg.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-dark-page.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿524–554pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final11/na-33-svg.json、/tmp/orbit-A3/proof-final11/strike/na-33-dark-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-dark-page.json。",
-    "18": "[raster] 带18 y=540-570pt（原稿584–614pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final11/na-33-svg.json、/tmp/orbit-A3/proof-final11/strike/na-33-dark-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-dark-page.json。",
-    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-dark-page.json。",
-    "21": "[raster] 带21 y=630-650pt（原稿674–694pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-dark-page.json。"
+    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：8字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-dark-page.json。",
+    "8": "[raster] 带8 y=240-270pt（原稿284–314pt）；3x原图实测最大1设备像素。量法：17字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；省略号三个点各自墨迹边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final12/ellipsis/na-33-dark-page.json。",
+    "10": "[raster] 带10 y=300-330pt（原稿344–374pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-dark-page.json。",
+    "11": "[raster] 带11 y=330-360pt（原稿374–404pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-dark-page.json。",
+    "13": "[raster] 带13 y=390-420pt（原稿434–464pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final12/na-33-svg.json、/tmp/orbit-A3/proof-final12/strike/na-33-dark-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-33-dark-page.json。",
+    "14": "[raster] 带14 y=420-450pt（原稿464–494pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-dark-page.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：30字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final12/na-33-svg.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-33-dark-page.json。",
+    "16": "[raster] 带16 y=480-510pt（原稿524–554pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final12/na-33-svg.json、/tmp/orbit-A3/proof-final12/strike/na-33-dark-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-33-dark-page.json。",
+    "18": "[raster] 带18 y=540-570pt（原稿584–614pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final12/na-33-svg.json、/tmp/orbit-A3/proof-final12/strike/na-33-dark-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-33-dark-page.json。",
+    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-33-dark-page.json。",
+    "21": "[raster] 带21 y=630-650pt（原稿674–694pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；裁切边缘20个可见半行字形按可见范围量墨迹外框；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-dark-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-33-dark-page.json、/tmp/orbit-A3/proof-final12/partial/na-33-dark-page.json。"
   },
   "na-33-dark-bar": {
-    "1": "[raster] 带1 y=30-50pt（原稿1121–1141pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33/na-33-dark-bar.json。"
+    "1": "[raster] 带1 y=30-50pt（原稿1121–1141pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-33/na-33-dark-bar.json。"
   },
-  "na-33-y300-light-page": {
-    "0": "[raster] 带0 y=0-30pt（原稿674–704pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33-y300/na-33-y300-light-page.json、/tmp/orbit-A3/proof-final11/na-33-y300-svg.json、/tmp/orbit-A3/proof-final11/strike/na-33-y300-light-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-y300-light-page.json。",
-    "1": "[raster] 带1 y=30-60pt（原稿704–734pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33-y300/na-33-y300-light-page.json。",
-    "2": "[raster] 带2 y=60-90pt（原稿734–764pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33-y300/na-33-y300-light-page.json、/tmp/orbit-A3/proof-final11/na-33-y300-svg.json。",
-    "9": "[raster] 带9 y=270-300pt（原稿944–974pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33-y300/na-33-y300-light-page.json、/tmp/orbit-A3/proof-final11/na-33-y300-svg.json。"
+  "na-33-y330-light-page": {
+    "0": "[raster] 带0 y=0-30pt（原稿674–704pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-33-y330/na-33-y330-light-page.json、/tmp/orbit-A3/proof-final13/na-33-y330-svg.json、/tmp/orbit-A3/proof-final13/strike/na-33-y330-light-page.json、/tmp/orbit-A3/proof-final13/avatar-edge/na-33-y330-light-page.json。",
+    "1": "[raster] 带1 y=30-60pt（原稿704–734pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-33-y330/na-33-y330-light-page.json。",
+    "2": "[raster] 带2 y=60-90pt（原稿734–764pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-33-y330/na-33-y330-light-page.json、/tmp/orbit-A3/proof-final13/na-33-y330-svg.json。",
+    "9": "[raster] 带9 y=270-300pt（原稿944–974pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-33-y330/na-33-y330-light-page.json、/tmp/orbit-A3/proof-final13/na-33-y330-svg.json。"
   },
-  "na-33-y300-dark-page": {
-    "0": "[raster] 带0 y=0-30pt（原稿674–704pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33-y300/na-33-y300-dark-page.json、/tmp/orbit-A3/proof-final11/na-33-y300-svg.json、/tmp/orbit-A3/proof-final11/strike/na-33-y300-dark-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-33-y300-dark-page.json。",
-    "1": "[raster] 带1 y=30-60pt（原稿704–734pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33-y300/na-33-y300-dark-page.json。",
-    "2": "[raster] 带2 y=60-90pt（原稿734–764pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33-y300/na-33-y300-dark-page.json、/tmp/orbit-A3/proof-final11/na-33-y300-svg.json。",
-    "9": "[raster] 带9 y=270-300pt（原稿944–974pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-33-y300/na-33-y300-dark-page.json、/tmp/orbit-A3/proof-final11/na-33-y300-svg.json。"
+  "na-33-y330-dark-page": {
+    "0": "[raster] 带0 y=0-30pt（原稿674–704pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；删除线连续横向墨迹≥85%跨度的X/Y边缘；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-33-y330/na-33-y330-dark-page.json、/tmp/orbit-A3/proof-final13/na-33-y330-svg.json、/tmp/orbit-A3/proof-final13/strike/na-33-y330-dark-page.json、/tmp/orbit-A3/proof-final13/avatar-edge/na-33-y330-dark-page.json。",
+    "1": "[raster] 带1 y=30-60pt（原稿704–734pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-33-y330/na-33-y330-dark-page.json。",
+    "2": "[raster] 带2 y=60-90pt（原稿734–764pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-33-y330/na-33-y330-dark-page.json、/tmp/orbit-A3/proof-final13/na-33-y330-svg.json。",
+    "9": "[raster] 带9 y=270-300pt（原稿944–974pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final13/na-33-y330/na-33-y330-dark-page.json、/tmp/orbit-A3/proof-final13/na-33-y330-svg.json。"
   },
   "na-34-light-page": {
-    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-light-page.json、/tmp/orbit-A3/proof-final11/na-34-light-qr.json。",
-    "4": "[raster] 带4 y=120-150pt（原稿164–194pt）；3x原图实测最大1设备像素。量法：17字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-light-page.json、/tmp/orbit-A3/proof-final11/na-34-light-qr.json。",
-    "5": "[raster] 带5 y=150-180pt（原稿194–224pt）；3x原图实测最大1设备像素。量法：22字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-light-page.json、/tmp/orbit-A3/proof-final11/na-34-light-qr.json。",
-    "6": "[raster] 带6 y=180-210pt（原稿224–254pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-light-page.json、/tmp/orbit-A3/proof-final11/na-34-light-qr.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：24字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-light-page.json。",
-    "19": "[raster] 带19 y=570-600pt（原稿614–644pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-light-page.json。",
-    "21": "[raster] 带21 y=630-650pt（原稿674–694pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-light-page.json、/tmp/orbit-A3/proof-final11/na-34-svg.json。"
+    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-light-page.json、/tmp/orbit-A3/proof-final12/na-34-light-qr.json。",
+    "4": "[raster] 带4 y=120-150pt（原稿164–194pt）；3x原图实测最大1设备像素。量法：17字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-light-page.json、/tmp/orbit-A3/proof-final12/na-34-light-qr.json。",
+    "5": "[raster] 带5 y=150-180pt（原稿194–224pt）；3x原图实测最大1设备像素。量法：22字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-light-page.json、/tmp/orbit-A3/proof-final12/na-34-light-qr.json。",
+    "6": "[raster] 带6 y=180-210pt（原稿224–254pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-light-page.json、/tmp/orbit-A3/proof-final12/na-34-light-qr.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：24字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-light-page.json。",
+    "19": "[raster] 带19 y=570-600pt（原稿614–644pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-light-page.json。",
+    "21": "[raster] 带21 y=630-650pt（原稿674–694pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-light-page.json、/tmp/orbit-A3/proof-final12/na-34-svg.json。"
   },
   "na-34-dark-page": {
-    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-dark-page.json、/tmp/orbit-A3/proof-final11/na-34-dark-qr.json。",
-    "4": "[raster] 带4 y=120-150pt（原稿164–194pt）；3x原图实测最大1设备像素。量法：17字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-dark-page.json、/tmp/orbit-A3/proof-final11/na-34-dark-qr.json。",
-    "5": "[raster] 带5 y=150-180pt（原稿194–224pt）；3x原图实测最大1设备像素。量法：22字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-dark-page.json、/tmp/orbit-A3/proof-final11/na-34-dark-qr.json。",
-    "6": "[raster] 带6 y=180-210pt（原稿224–254pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-dark-page.json、/tmp/orbit-A3/proof-final11/na-34-dark-qr.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：24字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-dark-page.json。",
-    "19": "[raster] 带19 y=570-600pt（原稿614–644pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-dark-page.json。",
-    "21": "[raster] 带21 y=630-650pt（原稿674–694pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34/na-34-dark-page.json、/tmp/orbit-A3/proof-final11/na-34-svg.json。"
+    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-dark-page.json、/tmp/orbit-A3/proof-final12/na-34-dark-qr.json。",
+    "4": "[raster] 带4 y=120-150pt（原稿164–194pt）；3x原图实测最大1设备像素。量法：17字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-dark-page.json、/tmp/orbit-A3/proof-final12/na-34-dark-qr.json。",
+    "5": "[raster] 带5 y=150-180pt（原稿194–224pt）；3x原图实测最大1设备像素。量法：22字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-dark-page.json、/tmp/orbit-A3/proof-final12/na-34-dark-qr.json。",
+    "6": "[raster] 带6 y=180-210pt（原稿224–254pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-dark-page.json、/tmp/orbit-A3/proof-final12/na-34-dark-qr.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：24字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-dark-page.json。",
+    "19": "[raster] 带19 y=570-600pt（原稿614–644pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-dark-page.json。",
+    "21": "[raster] 带21 y=630-650pt（原稿674–694pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34/na-34-dark-page.json、/tmp/orbit-A3/proof-final12/na-34-svg.json。"
   },
-  "na-34-y13-light-page": {
-    "0": "[raster] 带0 y=0-30pt（原稿117–147pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-light-page.json、/tmp/orbit-A3/proof-final11/na-34-y13-light-qr.json。",
-    "1": "[raster] 带1 y=30-60pt（原稿147–177pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-light-page.json、/tmp/orbit-A3/proof-final11/na-34-y13-light-qr.json。",
-    "2": "[raster] 带2 y=60-90pt（原稿177–207pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-light-page.json、/tmp/orbit-A3/proof-final11/na-34-y13-light-qr.json。",
-    "3": "[raster] 带3 y=90-120pt（原稿207–237pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-light-page.json、/tmp/orbit-A3/proof-final11/na-34-y13-light-qr.json。",
-    "4": "[raster] 带4 y=120-150pt（原稿237–267pt）；3x原图实测最大1设备像素。量法：QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13-light-qr.json。",
-    "5": "[raster] 带5 y=150-180pt（原稿267–297pt）；3x原图实测最大1设备像素。量法：25字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-light-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿567–597pt）；3x原图实测最大1设备像素。量法：46字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-light-page.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿627–657pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-light-page.json。",
-    "18": "[raster] 带18 y=540-570pt（原稿657–687pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-light-page.json、/tmp/orbit-A3/proof-final11/na-34-y13-svg.json。"
+  "na-34-y32-light-page": {
+    "0": "[raster] 带0 y=0-30pt（原稿674–704pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34-y32/na-34-y32-light-page.json、/tmp/orbit-A3/proof-final12/na-34-y32-svg.json。"
   },
-  "na-34-y13-dark-page": {
-    "0": "[raster] 带0 y=0-30pt（原稿117–147pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-dark-page.json、/tmp/orbit-A3/proof-final11/na-34-y13-dark-qr.json。",
-    "1": "[raster] 带1 y=30-60pt（原稿147–177pt）；3x原图实测最大1设备像素。量法：7字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-dark-page.json、/tmp/orbit-A3/proof-final11/na-34-y13-dark-qr.json。",
-    "2": "[raster] 带2 y=60-90pt（原稿177–207pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-dark-page.json、/tmp/orbit-A3/proof-final11/na-34-y13-dark-qr.json。",
-    "3": "[raster] 带3 y=90-120pt（原稿207–237pt）；3x原图实测最大1设备像素。量法：12字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-dark-page.json、/tmp/orbit-A3/proof-final11/na-34-y13-dark-qr.json。",
-    "4": "[raster] 带4 y=120-150pt（原稿237–267pt）；3x原图实测最大1设备像素。量法：QR 625模块中心一致、646条黑白边界逐条量测；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13-dark-qr.json。",
-    "5": "[raster] 带5 y=150-180pt（原稿267–297pt）；3x原图实测最大1设备像素。量法：25字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-dark-page.json。",
-    "9": "[raster] 带9 y=270-300pt（原稿387–417pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-dark-page.json、/tmp/orbit-A3/proof-final11/avatar-edge/na-34-y13-dark-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿567–597pt）；3x原图实测最大1设备像素。量法：46字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-dark-page.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿627–657pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-dark-page.json。",
-    "18": "[raster] 带18 y=540-570pt（原稿657–687pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final11/na-34-y13/na-34-y13-dark-page.json、/tmp/orbit-A3/proof-final11/na-34-y13-svg.json。"
+  "na-34-y32-dark-page": {
+    "0": "[raster] 带0 y=0-30pt（原稿674–704pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-34-y32/na-34-y32-dark-page.json、/tmp/orbit-A3/proof-final12/na-34-y32-svg.json。"
   },
   "na-35-light-page": {
-    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-35/na-35-light-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-35/na-35-light-page.json、/tmp/orbit-A3/proof-9/na-35-svg.json。"
+    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-35/na-35-light-page.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-35/na-35-light-page.json、/tmp/orbit-A3/proof-final12/na-35-svg.json。"
   },
   "na-35-dark-page": {
-    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：30字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-35/na-35-dark-page.json。",
-    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-35/na-35-dark-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-35/na-35-dark-page.json、/tmp/orbit-A3/proof-9/na-35-svg.json。"
+    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：30字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-35/na-35-dark-page.json。",
+    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-35/na-35-dark-page.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；2个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-35/na-35-dark-page.json、/tmp/orbit-A3/proof-final12/na-35-svg.json。"
   },
   "na-36-light-page": {
-    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-light-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-36-light-page.json。",
-    "14": "[raster] 带14 y=420-450pt（原稿464–494pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-light-page.json、/tmp/orbit-A3/proof-9/na-36-svg.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-light-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-36-light-page.json。",
-    "19": "[raster] 带19 y=570-600pt（原稿614–644pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-light-page.json。"
+    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-light-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-36-light-page.json。",
+    "14": "[raster] 带14 y=420-450pt（原稿464–494pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-light-page.json、/tmp/orbit-A3/proof-final12/na-36-svg.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-light-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-36-light-page.json。",
+    "19": "[raster] 带19 y=570-600pt（原稿614–644pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-light-page.json。"
   },
   "na-36-light-bar": {
-    "0": "[raster] 带0 y=0-30pt（原稿882–912pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-light-bar.json。",
-    "1": "[raster] 带1 y=30-50pt（原稿912–932pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-light-bar.json。"
+    "0": "[raster] 带0 y=0-30pt（原稿882–912pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-light-bar.json。",
+    "1": "[raster] 带1 y=30-50pt（原稿912–932pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-light-bar.json。"
   },
   "na-36-dark-page": {
-    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-dark-page.json。",
-    "5": "[raster] 带5 y=150-180pt（原稿194–224pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-dark-page.json。",
-    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-dark-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-36-dark-page.json。",
-    "14": "[raster] 带14 y=420-450pt（原稿464–494pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-dark-page.json、/tmp/orbit-A3/proof-9/na-36-svg.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-dark-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-36-dark-page.json。",
-    "19": "[raster] 带19 y=570-600pt（原稿614–644pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-dark-page.json。"
+    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：33字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-dark-page.json。",
+    "5": "[raster] 带5 y=150-180pt（原稿194–224pt）；3x原图实测最大1设备像素。量法：10字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-dark-page.json。",
+    "7": "[raster] 带7 y=210-240pt（原稿254–284pt）；3x原图实测最大1设备像素。量法：14字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-dark-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-36-dark-page.json。",
+    "14": "[raster] 带14 y=420-450pt（原稿464–494pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-dark-page.json、/tmp/orbit-A3/proof-final12/na-36-svg.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-dark-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-36-dark-page.json。",
+    "19": "[raster] 带19 y=570-600pt（原稿614–644pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-dark-page.json。"
   },
   "na-36-dark-bar": {
-    "1": "[raster] 带1 y=30-50pt（原稿912–932pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36/na-36-dark-bar.json。"
+    "1": "[raster] 带1 y=30-50pt（原稿912–932pt）；3x原图实测最大1设备像素。量法：15字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36/na-36-dark-bar.json。"
   },
-  "na-36-y114-light-page": {
-    "2": "[raster] 带2 y=60-90pt（原稿278–308pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36-y114/na-36-y114-light-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-36-y114-light-page.json。",
-    "8": "[raster] 带8 y=240-270pt（原稿458–488pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36-y114/na-36-y114-light-page.json、/tmp/orbit-A3/proof-9/na-36-y114-svg.json。",
-    "9": "[raster] 带9 y=270-300pt（原稿488–518pt）；3x原图实测最大1设备像素。量法：26字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36-y114/na-36-y114-light-page.json、/tmp/orbit-A3/proof-9/na-36-y114-svg.json。",
-    "11": "[raster] 带11 y=330-360pt（原稿548–578pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36-y114/na-36-y114-light-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-36-y114-light-page.json。",
-    "13": "[raster] 带13 y=390-420pt（原稿608–638pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36-y114/na-36-y114-light-page.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿698–728pt）；3x原图实测最大1设备像素。量法：26字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36-y114/na-36-y114-light-page.json。"
+  "na-36-y133-light-page": {
+    "1": "[raster] 带1 y=30-60pt（原稿704–734pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36-y133/na-36-y133-light-page.json。"
   },
-  "na-36-y114-dark-page": {
-    "2": "[raster] 带2 y=60-90pt（原稿278–308pt）；3x原图实测最大1设备像素。量法：19字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36-y114/na-36-y114-dark-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-36-y114-dark-page.json。",
-    "8": "[raster] 带8 y=240-270pt（原稿458–488pt）；3x原图实测最大1设备像素。量法：32字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36-y114/na-36-y114-dark-page.json、/tmp/orbit-A3/proof-9/na-36-y114-svg.json。",
-    "9": "[raster] 带9 y=270-300pt（原稿488–518pt）；3x原图实测最大1设备像素。量法：26字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36-y114/na-36-y114-dark-page.json、/tmp/orbit-A3/proof-9/na-36-y114-svg.json。",
-    "11": "[raster] 带11 y=330-360pt（原稿548–578pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36-y114/na-36-y114-dark-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-36-y114-dark-page.json。",
-    "13": "[raster] 带13 y=390-420pt（原稿608–638pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36-y114/na-36-y114-dark-page.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿698–728pt）；3x原图实测最大1设备像素。量法：26字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-36-y114/na-36-y114-dark-page.json。"
+  "na-36-y133-dark-page": {
+    "1": "[raster] 带1 y=30-60pt（原稿704–734pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-36-y133/na-36-y133-dark-page.json。"
   },
   "na-37-light-page": {
-    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37/na-37-light-page.json。",
-    "8": "[raster] 带8 y=240-270pt（原稿284–314pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37/na-37-light-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-37-light-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：26字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37/na-37-light-page.json、/tmp/orbit-A3/proof-9/na-37-svg.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37/na-37-light-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-37-light-page.json。",
-    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37/na-37-light-page.json。"
+    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37/na-37-light-page.json。",
+    "8": "[raster] 带8 y=240-270pt（原稿284–314pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37/na-37-light-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-37-light-page.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：26字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37/na-37-light-page.json、/tmp/orbit-A3/proof-final12/na-37-svg.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37/na-37-light-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-37-light-page.json。",
+    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37/na-37-light-page.json。"
   },
   "na-37-dark-page": {
-    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37/na-37-dark-page.json。",
-    "8": "[raster] 带8 y=240-270pt（原稿284–314pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37/na-37-dark-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-37-dark-page.json。",
-    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：26字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37/na-37-dark-page.json、/tmp/orbit-A3/proof-9/na-37-svg.json。",
-    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37/na-37-dark-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-37-dark-page.json。",
-    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37/na-37-dark-page.json。"
+    "3": "[raster] 带3 y=90-120pt（原稿134–164pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37/na-37-dark-page.json。",
+    "8": "[raster] 带8 y=240-270pt（原稿284–314pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37/na-37-dark-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-37-dark-page.json。",
+    "15": "[raster] 带15 y=450-480pt（原稿494–524pt）；3x原图实测最大1设备像素。量法：26字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；1个SVG前景外框边缘；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37/na-37-dark-page.json、/tmp/orbit-A3/proof-final12/na-37-svg.json。",
+    "17": "[raster] 带17 y=510-540pt（原稿554–584pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37/na-37-dark-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-37-dark-page.json。",
+    "20": "[raster] 带20 y=600-630pt（原稿644–674pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37/na-37-dark-page.json。"
   },
-  "na-37-y425-light-page": {
-    "1": "[raster] 带1 y=30-60pt（原稿559–589pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37-y425/na-37-y425-light-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-37-y425-light-page.json。",
-    "3": "[raster] 带3 y=90-120pt（原稿619–649pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37-y425/na-37-y425-light-page.json。",
-    "6": "[raster] 带6 y=180-210pt（原稿709–739pt）；3x原图实测最大1设备像素。量法：26字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37-y425/na-37-y425-light-page.json。",
-    "11": "[raster] 带11 y=330-360pt（原稿859–889pt）；3x原图实测最大1设备像素。量法：38字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37-y425/na-37-y425-light-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-37-y425-light-page.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿1009–1039pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37-y425/na-37-y425-light-page.json。"
+  "na-37-y444-light-page": {
+    "0": "[raster] 带0 y=0-30pt（原稿548–578pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37-y444/na-37-y444-light-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-37-y444-light-page.json。",
+    "3": "[raster] 带3 y=90-120pt（原稿638–668pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37-y444/na-37-y444-light-page.json。",
+    "6": "[raster] 带6 y=180-210pt（原稿728–758pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37-y444/na-37-y444-light-page.json。",
+    "10": "[raster] 带10 y=300-330pt（原稿848–878pt）；3x原图实测最大1设备像素。量法：38字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37-y444/na-37-y444-light-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-37-y444-light-page.json。",
+    "16": "[raster] 带16 y=480-510pt（原稿1028–1058pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37-y444/na-37-y444-light-page.json。"
   },
-  "na-37-y425-dark-page": {
-    "1": "[raster] 带1 y=30-60pt（原稿559–589pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37-y425/na-37-y425-dark-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-37-y425-dark-page.json。",
-    "3": "[raster] 带3 y=90-120pt（原稿619–649pt）；3x原图实测最大1设备像素。量法：29字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37-y425/na-37-y425-dark-page.json。",
-    "6": "[raster] 带6 y=180-210pt（原稿709–739pt）；3x原图实测最大1设备像素。量法：26字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37-y425/na-37-y425-dark-page.json。",
-    "11": "[raster] 带11 y=330-360pt（原稿859–889pt）；3x原图实测最大1设备像素。量法：38字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37-y425/na-37-y425-dark-page.json、/tmp/orbit-A3/proof-9/avatar-edge/na-37-y425-dark-page.json。",
-    "16": "[raster] 带16 y=480-510pt（原稿1009–1039pt）；3x原图实测最大1设备像素。量法：27字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-9/na-37-y425/na-37-y425-dark-page.json。"
+  "na-37-y444-dark-page": {
+    "0": "[raster] 带0 y=0-30pt（原稿548–578pt）；3x原图实测最大1设备像素。量法：34字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37-y444/na-37-y444-dark-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-37-y444-dark-page.json。",
+    "3": "[raster] 带3 y=90-120pt（原稿638–668pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37-y444/na-37-y444-dark-page.json。",
+    "6": "[raster] 带6 y=180-210pt（原稿728–758pt）；3x原图实测最大1设备像素。量法：28字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37-y444/na-37-y444-dark-page.json。",
+    "10": "[raster] 带10 y=300-330pt（原稿848–878pt）；3x原图实测最大1设备像素。量法：38字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；头像水平/垂直中线外轮廓，50%对比；绘制路径与配色48/48另核对一致；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37-y444/na-37-y444-dark-page.json、/tmp/orbit-A3/proof-final12/avatar-edge/na-37-y444-dark-page.json。",
+    "16": "[raster] 带16 y=480-510pt（原稿1028–1058pt）；3x原图实测最大1设备像素。量法：23字墨迹外框X/Y边缘（前景/底色对比45%，上限80RGB）；按suite原始裁切Y归一，未做配准优化。证据：/tmp/orbit-A3/proof-final12/na-37-y444/na-37-y444-dark-page.json。"
   }
 }

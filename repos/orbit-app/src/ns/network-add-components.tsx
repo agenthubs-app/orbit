@@ -54,6 +54,7 @@ export function NsAddFrame({
 }) {
   const { s, c, dark } = useAddNsStyles();
   const insets = useSafeAreaInsets();
+  const footerInset = Math.max(26, insets.bottom + 8);
   const ready = useNsFontsReady();
   const [scrolled, setScrolled] = useState(initialOffset > 0);
   if (!ready) return <View style={s.root} />;
@@ -65,7 +66,15 @@ export function NsAddFrame({
         scrollEventThrottle={16}
         onScroll={(e) => setScrolled(e.nativeEvent.contentOffset.y > 0)}
         contentOffset={{ x: 0, y: initialOffset }}
-        contentContainerStyle={[s.content, { paddingTop: insets.top + 60 }]}
+        contentContainerStyle={[
+          s.content,
+          {
+            paddingTop: insets.top + 60,
+            // Keep the CSS 150pt reserve relative to the footer when its
+            // 26pt reference inset grows on a native device.
+            paddingBottom: 150 + (bar ? footerInset - 26 : 0),
+          },
+        ]}
       >
         {title ? (
           <View style={s.top}>
@@ -154,7 +163,7 @@ export function NsAddFrame({
       </View>
       {bar ? (
         <View
-          style={[s.bar, { paddingBottom: Math.max(26, insets.bottom + 8) }]}
+          style={[s.bar, { paddingBottom: footerInset }]}
         >
           {note ? <View style={{ marginBottom: 8 }}>{note}</View> : null}
           <View style={{ marginTop: barFit ? 0 : -16 }}>

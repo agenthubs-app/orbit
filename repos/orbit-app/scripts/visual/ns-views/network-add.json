@@ -34,11 +34,11 @@
           "name": "page",
           "design": [
             604,
-            628
+            678
           ],
           "app": [
             107,
-            628
+            678
           ]
         }
       ]
@@ -76,22 +76,22 @@
       ]
     },
     {
-      "id": "na-24-y491",
+      "id": "na-24-y510",
       "design": "network-detail-mobile.html",
       "board": "b24",
-      "path": "/showcase/ns/network-add?board=24&y=491",
+      "path": "/showcase/ns/network-add?board=24&y=510",
       "wait": 18000,
       "designSnap": true,
       "regions": [
         {
           "name": "page",
           "design": [
-            595,
-            590
+            614,
+            619
           ],
           "app": [
             107,
-            590
+            619
           ]
         }
       ]
@@ -129,11 +129,11 @@
           "name": "page",
           "design": [
             596,
-            628
+            651
           ],
           "app": [
             107,
-            628
+            651
           ]
         }
       ]
@@ -203,11 +203,11 @@
           "name": "page",
           "design": [
             1147,
-            640
+            641
           ],
           "app": [
             107,
-            640
+            641
           ]
         }
       ]
@@ -224,11 +224,11 @@
           "name": "page",
           "design": [
             44,
-            650
+            653
           ],
           "app": [
             47,
-            650
+            653
           ]
         },
         {
@@ -298,22 +298,22 @@
       ]
     },
     {
-      "id": "na-29-y474",
+      "id": "na-29-y493",
       "design": "network-detail-mobile.html",
       "board": "b29",
-      "path": "/showcase/ns/network-add?board=29&y=474",
+      "path": "/showcase/ns/network-add?board=29&y=493",
       "wait": 18000,
       "designSnap": true,
       "regions": [
         {
           "name": "page",
           "design": [
-            578,
-            590
+            597,
+            619
           ],
           "app": [
             107,
-            590
+            619
           ]
         }
       ]
@@ -372,11 +372,11 @@
           "name": "page",
           "design": [
             158,
-            628
+            678
           ],
           "app": [
             107,
-            628
+            678
           ]
         }
       ]
@@ -414,22 +414,22 @@
       ]
     },
     {
-      "id": "na-32-y473",
+      "id": "na-32-y492",
       "design": "network-detail-mobile.html",
       "board": "b32",
-      "path": "/showcase/ns/network-add?board=32&y=473",
+      "path": "/showcase/ns/network-add?board=32&y=492",
       "wait": 18000,
       "designSnap": true,
       "regions": [
         {
           "name": "page",
           "design": [
-            577,
-            590
+            596,
+            621
           ],
           "app": [
             107,
-            590
+            621
           ]
         }
       ]
@@ -467,10 +467,10 @@
       ]
     },
     {
-      "id": "na-33-y300",
+      "id": "na-33-y330",
       "design": "network-detail-mobile.html",
       "board": "b33",
-      "path": "/showcase/ns/network-add?board=33&y=300",
+      "path": "/showcase/ns/network-add?board=33&y=330",
       "wait": 18000,
       "designSnap": true,
       "regions": [
@@ -478,11 +478,11 @@
           "name": "page",
           "design": [
             674,
-            370
+            393
           ],
           "app": [
-            377,
-            370
+            347,
+            393
           ]
         }
       ]
@@ -520,22 +520,22 @@
       ]
     },
     {
-      "id": "na-34-y13",
+      "id": "na-34-y32",
       "design": "network-detail-mobile.html",
       "board": "b34",
-      "path": "/showcase/ns/network-add?board=34&y=13",
+      "path": "/showcase/ns/network-add?board=34&y=32",
       "wait": 18000,
       "designSnap": true,
       "regions": [
         {
           "name": "page",
           "design": [
-            117,
-            590
+            674,
+            83
           ],
           "app": [
-            107,
-            590
+            645,
+            83
           ]
         }
       ]
@@ -605,22 +605,22 @@
       ]
     },
     {
-      "id": "na-36-y114",
+      "id": "na-36-y133",
       "design": "network-detail-mobile.html",
       "board": "b36",
-      "path": "/showcase/ns/network-add?board=36&y=114",
+      "path": "/showcase/ns/network-add?board=36&y=133",
       "wait": 18000,
       "designSnap": true,
       "regions": [
         {
           "name": "page",
           "design": [
-            218,
-            590
+            674,
+            184
           ],
           "app": [
-            107,
-            590
+            544,
+            184
           ]
         }
       ]
@@ -658,22 +658,22 @@
       ]
     },
     {
-      "id": "na-37-y425",
+      "id": "na-37-y444",
       "design": "network-detail-mobile.html",
       "board": "b37",
-      "path": "/showcase/ns/network-add?board=37&y=425",
+      "path": "/showcase/ns/network-add?board=37&y=444",
       "wait": 18000,
       "designSnap": true,
       "regions": [
         {
           "name": "page",
           "design": [
-            529,
-            590
+            548,
+            619
           ],
           "app": [
             107,
-            590
+            619
           ]
         }
       ]

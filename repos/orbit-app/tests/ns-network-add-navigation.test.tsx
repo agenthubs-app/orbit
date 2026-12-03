@@ -10,8 +10,8 @@ test("A3 empty suggestions keep the existing main-tab reset and iOrbit push beha
   const stubs: Record<string, string> = {
     "expo-router": `export const useRouter=()=>globalThis.router;`,
     "expo-blur": `export const BlurView=()=>null;`,
-    "react-native-safe-area-context": `export const useSafeAreaInsets=()=>({top:47,bottom:34});`,
-    "react-native": `import React from 'react';export const Platform={OS:'web'};export const StyleSheet={create:v=>v,absoluteFill:{}};export const View=({children})=><div>{children}</div>;export const ScrollView=View;`,
+    "react-native-safe-area-context": `export const useSafeAreaInsets=()=>({top:47,bottom:globalThis.bottomInset??34});`,
+    "react-native": `import React from 'react';export const Platform={OS:'web'};export const StyleSheet={create:v=>v,absoluteFill:{}};export const View=({children})=><div>{children}</div>;export const ScrollView=({children,contentContainerStyle})=>{const style=Object.assign({},...contentContainerStyle);globalThis.paddings.push(style.paddingBottom);return <main>{children}</main>;};`,
     Icon: `export const Icon=()=>null;`,
     Pressable: `import React from 'react';export const UiPressable=({testID,onPress,children})=>{if(testID)globalThis.actions[testID]=onPress;return <button>{children}</button>;};`,
     NsText: `import React from 'react';export const useNsFontsReady=()=>true;export const NsText=({children})=><span>{children}</span>;`,
@@ -26,7 +26,7 @@ test("A3 empty suggestions keep the existing main-tab reset and iOrbit push beha
     stdin: {
       resolveDir: root,
       loader: "tsx",
-      contents: `import React from 'react';import{renderToStaticMarkup}from'react-dom/server';import{NsAddFrame}from'./src/ns/network-add-components';import{trackRootNavigationState}from'./src/components/shell-navigation';trackRootNavigationState({type:'stack',index:1,routes:[{},{}]});renderToStaticMarkup(<NsAddFrame title="" back="back" onBack={()=>{}} tabs>{null}</NsAddFrame>);`,
+      contents: `import React from 'react';import{renderToStaticMarkup}from'react-dom/server';import{NsAddFrame}from'./src/ns/network-add-components';import{NsManualFrame}from'./src/ns/pages/network-add/NsManualFrame';import{trackRootNavigationState}from'./src/components/shell-navigation';trackRootNavigationState({type:'stack',index:1,routes:[{},{}]});renderToStaticMarkup(<NsAddFrame title="" back="back" onBack={()=>{}} tabs>{null}</NsAddFrame>);globalThis.bottomInset=0;renderToStaticMarkup(<NsAddFrame title="" back="back" onBack={()=>{}} bar={<span/>}>{null}</NsAddFrame>);globalThis.bottomInset=34;renderToStaticMarkup(<NsAddFrame title="" back="back" onBack={()=>{}} bar={<span/>}>{null}</NsAddFrame>);globalThis.bottomInset=0;renderToStaticMarkup(<NsManualFrame title="" onBack={()=>{}} bar={<span/>}>{null}</NsManualFrame>);globalThis.bottomInset=34;renderToStaticMarkup(<NsManualFrame title="" onBack={()=>{}} bar={<span/>}>{null}</NsManualFrame>);`,
     },
     bundle: true,
     write: false,
@@ -59,7 +59,10 @@ test("A3 empty suggestions keep the existing main-tab reset and iOrbit push beha
   });
   const calls: string[] = [],
     actions: Record<string, () => void> = {};
+  const paddings: number[] = [];
   const sandbox = {
+    paddings,
+    bottomInset: 34,
     actions,
     router: {
       dismissAll: () => calls.push("dismiss"),
@@ -75,6 +78,7 @@ test("A3 empty suggestions keep the existing main-tab reset and iOrbit push beha
     "globalThis",
     result.outputFiles[0]!.text,
   )(require, module, module.exports, sandbox);
+  assert.deepEqual(paddings, [150, 150, 166, 150, 166], "scroll reserve follows the footer safe-area increase from 26 to 42, so its last card shadow can be revealed");
   for (const id of ["home", "contacts", "iorbit", "events", "task"]) {
     assert.ok(actions["ns-tab-" + id], id + " remains reachable");
     actions["ns-tab-" + id]!();

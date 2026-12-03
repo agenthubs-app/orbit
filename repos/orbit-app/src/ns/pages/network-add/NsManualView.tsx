@@ -1,3 +1,4 @@
+import { NsManualFrame } from "./NsManualFrame";
 import { NsHuman, nsAvatarPick } from "../../human";
 import { NsAddButton as NsDetailButton } from "../../network-add-components";
 import type { ReactNode } from "react";
@@ -25,7 +26,6 @@ import { NsButton, NsChip, NsSheet } from "../../controls";
 import { NsText } from "../../NsText";
 import {
   NsDetailField,
-  NsDetailFrame,
   NsDetailInput,
   NsDetailSection,
   NsDetailSelect,
@@ -168,7 +168,7 @@ export function NsManualView(p: NsManualViewProps) {
     p.onChange({ met: met?.kind === kind ? null : { kind } });
   return (
     <>
-      <NsDetailFrame
+      <NsManualFrame
         title={cp("manualTitle")}
         sub={cp("manualSub")}
         onBack={p.onBack}
@@ -346,7 +346,7 @@ export function NsManualView(p: NsManualViewProps) {
           {field("email", "email")}
           {field("phone", "phone")}
         </NsDetailSection>
-      </NsDetailFrame>
+      </NsManualFrame>
       <NsManualMergeSheet {...p} />
       {p.sheet}
     </>
