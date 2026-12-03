@@ -8,11 +8,12 @@ import { RefreshControl, StyleSheet } from "react-native";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
 import type { NsIllKind, NsTagTone } from "../../components";
 import {
-  NsAddRaised, NsEventStrip, NsInlineEmpty, NsListCard, NsLiveBar, NsMiniStats, NsNudgeCard, NsPageSub, NsPaperCard, NsPaperNote, NsProgress, NsSection, NsSmallButton, NsTodoRow,
+  NsAddRaised, NsEventStrip, NsInlineEmpty, NsListCard, NsLiveBar, NsMiniStats, NsNudgeCard, NsPageSub, NsPaperCard, NsPaperNote, NsProgress, NsSection, NsSmallButton,
   type NsEventCardData, type NsMiniStat, type NsNudgeData, type NsPaperCardData,
 } from "../../home-components";
 import { NsTabScreen, type NsShellProps } from "../../NsTabScreen";
 import { createNsStyles } from "../../theme";
+import { NsHomeTodoRow, NsHomeTodoSkeleton } from "./NsHomeTodoRow";
 
 export interface NsHomeTodoItem {
   key: string;
@@ -39,6 +40,7 @@ export interface NsHomeViewProps {
   hasContacts: boolean;
   /** false = 今日やること还没读到（不画这张卡，免得先画空状态）。 */
   showTodo?: boolean;
+  todoLoading?: boolean;
   events: { past: boolean; total: number; items: readonly NsEventCardData[] } | null;
   nudge: NsNudgeData | null;
   /** 还有下一条提案（画「別の話題」）。 */
@@ -76,9 +78,13 @@ export function NsHomeView(p: NsHomeViewProps) {
       {p.guide ? <NsLiveBar testID="ns-home-guide" lead={{ kind: "icon", icon: "flag" }} title={t("home.ns.guideTitle")} sub={t("home.ns.guideSub", { n: p.guide.done })}
         onPress={p.onGuide} onClose={p.onCloseGuide} closeLabel={t("home.ns.close")} /> : null}
       {p.kpis.length ? <NsMiniStats items={p.kpis} /> : null}
-      {p.showTodo === false ? null : p.todo.rows.length ? (
+      {p.todoLoading ? (
+        <NsListCard testID="ns-home-todo" title={t("home.ns.todoTitle")} allLabel={t("home.ns.all")} onAll={p.onTodoAll}>
+          {(["70%", "58%", "64%"] as const).map((width, i) => <NsHomeTodoSkeleton key={i} testID={`ns-home-todo-loading-${i}`} width={width} />)}
+        </NsListCard>
+      ) : p.showTodo === false ? null : p.todo.rows.length ? (
         <NsListCard testID="ns-home-todo" title={t("home.ns.todoTitle")} count={p.todo.count} allLabel={t("home.ns.all")} onAll={p.onTodoAll}>
-          {p.todo.rows.map((r) => <NsTodoRow key={r.key} testID={`ns-home-todo-${r.key}`} title={r.title} tag={r.tag} memo={r.memo} due={r.due} overdueLabel={r.overdue ? t("home.ns.overdue") : undefined} onPress={() => p.onTodo(r.key)} />)}
+          {p.todo.rows.map((r) => <NsHomeTodoRow key={r.key} testID={`ns-home-todo-${r.key}`} title={r.title} tag={r.tag} due={r.due} overdueLabel={r.overdue ? t("home.ns.overdue") : undefined} onPress={() => p.onTodo(r.key)} />)}
         </NsListCard>
       ) : (
         <NsListCard testID="ns-home-todo" title={t("home.ns.todoTitle")}>
@@ -92,7 +98,7 @@ export function NsHomeView(p: NsHomeViewProps) {
           <NsEventStrip items={p.events.items} onOpen={p.onEvent} />
         </>
       ) : null}
-      {p.nudge ? <NsNudgeCard testID="ns-home-nudge" data={p.nudge} sourceLabel={t("home.ns.source")} otherLabel={t("home.ns.otherTopic")}
+      {p.nudge ? <NsNudgeCard alignSourceToEnd testID="ns-home-nudge" data={p.nudge} sourceLabel={t("home.ns.source")} otherLabel={t("home.ns.otherTopic")}
         onOther={p.moreNudges ? p.onNudgeOther : undefined} onPrimary={p.onNudgePrimary} onOpen={p.onNudgeOpen} /> : null}
       {p.card ? (
         <>
@@ -100,7 +106,7 @@ export function NsHomeView(p: NsHomeViewProps) {
             <NsProgress percent={p.card.score} />
             <NsSmallButton testID="ns-home-card-edit" icon="pen" label={t("home.ns.edit")} onPress={p.onCardEdit} />
           </NsSection>
-          <NsPaperCard data={p.card.paper} label={t("home.ns.cardTitle")} onPress={p.onCardEdit} />
+          <NsPaperCard centerTextInCard data={p.card.paper} label={t("home.ns.cardTitle")} onPress={p.onCardEdit} />
           {p.card.missing ? <NsPaperNote text={p.card.missing} actionLabel={t("home.ns.add")} onAction={p.onCardMissing} /> : null}
         </>
       ) : null}

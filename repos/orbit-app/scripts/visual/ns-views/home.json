@@ -1,5 +1,5 @@
 {
- "_note": "NS ホーム（home-mobile.html）。App 状态栏 47（16e）比画板 44 多 3：页面区 app = design + 3。长页（画板 1650 高）按首屏 + 两段滚动后分区比；滚动后 App 的固定顶栏（壳层 + 页名，到 y 149）不在比较区内：区 = 顶栏下沿的细线之下（App 150）到标签栏上沿，design = 147 + 滚动量。标签栏：画板 y 1574.2，App 844 − 42 − 62 = 740。画板 2 没有壳层 / 标签栏，只画提醒卡。开发包从 Metro 拉 11 MB 字体，等 20 s。 画板 y 带小数（b1 = 340.5），设计截图整体低约 1pt：每项 designSnap = 先把画板挪到整数 y 再截（ns-gate.mjs）。",
+ "_note": "NS ホーム（home-mobile.html）。App 状态栏 47（16e）比画板 44 多 3：页面区 app = design + 3。长页（画板 1602.2 高）按首屏 + 两段滚动后分区比；滚动后 App 的固定顶栏（壳层 + 页名，到 y 149）不在比较区内：区 = 顶栏下沿的细线之下（App 150）到标签栏上沿，design = 147 + 滚动量。标签栏：44px 单行后画板 y 1526.15625，App 844 − 42 − 62 = 740。画板 2 没有壳层 / 标签栏，只画提醒卡。开发包从 Metro 拉 11 MB 字体，等 20 s。 画板 y 带小数（b1 = 340.5），设计截图整体低约 1pt：每项 designSnap = 先把画板挪到整数 y 再截（ns-gate.mjs）。 C3b: 44px rows shorten b1 by 48px; end offset 830→782 and corresponding design crops move by 48px. No design CSS overrides. Preserve the full measured tab coordinate: rounding to one decimal changes the 3x crop by one device pixel.",
  "attribution": "home-attribution.json",
  "views": [
   {
@@ -48,13 +48,13 @@
    "id": "home-use-end",
    "design": "home-mobile.html",
    "board": "b1",
-   "path": "/showcase/ns/home?board=1&y=830",
+   "path": "/showcase/ns/home?board=1&y=782",
    "wait": 20000,
    "regions": [
     {
      "name": "page",
      "design": [
-      977,
+      929,
       587
      ],
      "app": [
@@ -65,7 +65,7 @@
     {
      "name": "tab",
      "design": [
-      1574,
+      1526.15625,
       62
      ],
      "app": [

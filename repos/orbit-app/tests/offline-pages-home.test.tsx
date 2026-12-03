@@ -72,7 +72,7 @@ test("NS home: 今日やること lists follow-ups (overdue first) then today's 
   assert.ok(body.indexOf("把资料再发给山本") < body.indexOf("给伊藤发感谢信"), "the overdue follow-up comes first");
   assert.match(body, /11\/20\s*已逾期/u);
   assert.match(body, /约定/u);
-  assert.match(body, /Step 3 · 10\/20 前/u);
+  assert.doesNotMatch(body, /Step 3 · 10\/20 前/u, "Home uses one line; the memo stays in Task details");
   assert.doesNotMatch(body, /第四行不显示/u);
   assert.equal(await page.getByTestId("ns-home-todo").getByText("4").count(), 1, "the badge is followups + moves");
   await page.getByText("给伊藤发感谢信").click();
