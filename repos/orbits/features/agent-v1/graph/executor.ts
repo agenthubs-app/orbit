@@ -55,6 +55,11 @@ export function ledgerCardAccess(runtime: AgentRuntimeService, now: () => string
       if (!frozen.action) return null;
       return agentCardPreview(frozen.action, await runtime.getRun(frozen.action.runId), now());
     },
+    async supersede(input) {
+      if (!runtime.expireCard) return false;
+      const result = await runtime.expireCard({ actionId: conversationCardId(input.requestId), by: { actionId: conversationCardId(input.byRequestId), firedAt: now() }, reason: "superseded" });
+      return result?.outcome === "expired";
+    },
   };
 }
 

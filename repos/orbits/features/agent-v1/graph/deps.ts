@@ -24,6 +24,11 @@ import type { RuleSnapshot } from "../domains/rule/ops";
  */
 export interface AgentCardAccess {
   freeze(input: { requestId: string; sessionId: string; locale: string; intents: readonly CardOperationIntent[] }): Promise<CardPreview | null>;
+  /**
+   * agent-v1 tools (v2 core): an earlier card of this conversation, still waiting, is closed because a newer card (of
+   * `byRequestId`) changes the same record — it can no longer be confirmed. True when it was closed now.
+   */
+  supersede?(input: { requestId: string; byRequestId: string }): Promise<boolean>;
 }
 
 /**

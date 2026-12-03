@@ -126,6 +126,8 @@ const MESSAGES: Record<CardLocale, {
   canceledExternal: string;
   /** AG15: the next period of the same scheduled task made a new card. */
   superseded: string;
+  /** agent-v1 tools (v2 core): a newer card of the same conversation changes the same record. */
+  supersededInConversation: string;
   closedRejected: string;
   closedCanceled: string;
   retry: string;
@@ -145,6 +147,7 @@ const MESSAGES: Record<CardLocale, {
     canceledExternal: "This proposal is void: the connection that made it was revoked. It can no longer be confirmed.",
     expiredExternal: "This proposal is more than 24 hours old and no longer works. If you still want the change, ask the assistant that proposed it to propose it again.",
     superseded: "A newer card from the same scheduled task took this one's place. Use the newer card.",
+    supersededInConversation: "A newer card in this conversation replaced this one. Use the newer card; nothing was done with this one.",
     markDone: "Marked as done on your word. Nothing was written again.",
     notInReview: "This item does not need review.",
     regenerated: "The card was made again from the current data. Nothing is done until you click confirm.",
@@ -163,6 +166,7 @@ const MESSAGES: Record<CardLocale, {
     canceledExternal: "この提案は無効になりました。提案した連携が解除されたため、確定できません。",
     expiredExternal: "この提案は 24 時間を過ぎたため、もう使えません。必要な場合は、提案したアシスタントにもう一度提案させてください。",
     superseded: "同じ定期タスクの新しいカードに置き換わりました。新しいカードをお使いください。",
+    supersededInConversation: "この会話の新しいカードに置き換わりました。新しいカードをお使いください。このカードでは何も実行していません。",
     markDone: "ご判断のとおり完了にしました。もう一度書き込むことはしていません。",
     notInReview: "この項目は確認の必要がありません。",
     regenerated: "現在のデータでカードを作り直しました。確認を押すまで何も実行しません。",
@@ -181,6 +185,7 @@ const MESSAGES: Record<CardLocale, {
     canceledExternal: "这条提议已经作废：提出它的那个连接被撤销了，不能再确认。",
     expiredExternal: "这条提议已经超过 24 小时，失效了。还需要的话，请让提出它的那个助手重新提一次。",
     superseded: "同一条定时任务的下一期出了新卡，这张已经被取代。请用新的那张。",
+    supersededInConversation: "这段对话里出了新的确认卡，这张已作废。请用新的那张；这张什么都没有执行。",
     markDone: "已按你的判断标为已完成，没有再写一次。",
     notInReview: "这一项现在不需要核对。",
     regenerated: "已按现在的数据重新生成这张卡，点确认之前不会执行。",
@@ -431,7 +436,7 @@ async function decideOnce(
     const expired: AgentActionRecord = { ...action, expiredAt: now, status: "expired", updatedAt: now };
     return commit(record("refused", expiredMessage(action), { reason: "CARD_EXPIRED" }), { next: expired });
   }
-  if (action.status === "expired") return refuse("CARD_EXPIRED", action.expiredReason === "superseded" ? messages.superseded : expiredMessage(action));
+  if (action.status === "expired") return refuse("CARD_EXPIRED", action.expiredReason === "superseded" ? (action.origin?.kind === "conversation" && action.supersededBy?.actionId.startsWith("action:agent-v1:") ? messages.supersededInConversation : messages.superseded) : expiredMessage(action));
   if (action.status === "rejected" || action.status === "canceled") {
     return refuse("CARD_CLOSED", action.status === "rejected" ? messages.closedRejected : canceledMessage(action));
   }

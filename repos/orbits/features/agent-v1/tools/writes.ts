@@ -10,9 +10,12 @@ import type { AgentMemoryCategory, AgentMemoryTask } from "../../agent/memory/co
 import { AGENT_MEMORY_CATEGORIES, AGENT_MEMORY_TASKS } from "../../agent/memory/contract";
 import { instantOf } from "../propose/dates";
 import { sameNameContacts } from "./contacts";
-import { compact, localWhen } from "./present";
-import { idOf, readOne, type Args } from "./records";
-import { bool, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
+import type { ReadInput } from "../../orbit-ai/data-query/read-contract";
+import type { RecordView } from "../domains/types";
+import { TODO_DOMAIN } from "../domains/todo/read";
+import { compact, itemOf, localWhen } from "./present";
+import { idOf, pageOf, readOne, type Args } from "./records";
+import { bool, keepViews, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
 
 /** A card of an earlier turn in this session, as the ledger has it now (for the conversation state and propose_undo). */
 export interface ToolCardRecord {
@@ -25,7 +28,17 @@ export interface ToolCardRecord {
 const DAY = /^\d{4}-\d{2}-\d{2}$/u;
 const DAY_TIME = /^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})/u;
 
+/**
+ * v2 core: an argument the change cannot carry is an error, never silently dropped (a card that leaves out what the
+ * user asked for, while the answer says it is on the card). Keys with no value (null, "", []) are ignored.
+ */
+function onlyKeys(op: Record<string, unknown>, allowed: readonly string[], what: string): void {
+  const extra = Object.keys(op).filter((key) => !allowed.includes(key) && op[key] !== null && op[key] !== undefined && op[key] !== "" && !(Array.isArray(op[key]) && (op[key] as unknown[]).length === 0));
+  if (extra.length) throw new ToolArgumentError(`${what} cannot carry ${extra.join(", ")} (only ${allowed.filter((key) => key !== "action").join(", ")}); nothing was proposed. Tell the user what cannot be changed here instead of leaving it out silently, or propose without it.`);
+}
+
 function opsOf(args: Args): Record<string, unknown>[] {
+  if (Array.isArray(args.ops)) onlyKeys(args, ["ops"], "this proposal");
   const ops = Array.isArray(args.ops) ? args.ops : [args];
   const out = ops.filter((op): op is Record<string, unknown> => Boolean(op) && typeof op === "object");
   if (!out.length) throw new ToolArgumentError("ops must hold at least one operation");
@@ -63,7 +76,8 @@ async function peopleOf(turn: ToolTurn, value: unknown): Promise<{ id: string; n
 }
 
 function push(turn: ToolTurn, intent: CardOperationIntent, line: string): void {
-  turn.intents.push({ ...intent, partId: "p1" } as CardOperationIntent);
+  // v2 core: the card shows times in the user's zone (to-dos and private events too, not the deployment's)
+  turn.intents.push({ ...intent, partId: "p1", timeZone: turn.timeZone } as CardOperationIntent);
   turn.proposed.push(line);
 }
 
@@ -94,11 +108,84 @@ function unsettledCandidates(turn: ToolTurn, contactId: string): string[] | null
 
 /* ── to-dos ────────────────────────────────────────────────────────── */
 
+const TODO_KEYS: Record<string, readonly string[]> = {
+  complete: ["action", "ref"],
+  create: ["action", "title", "planned_day", "due", "people", "not_duplicate"],
+  delete: ["action", "ref"],
+  reopen: ["action", "ref"],
+  update: ["action", "ref", "title", "planned_day", "due", "field_named_by_user"],
+};
+
+/** Character pairs of a title, punctuation and spaces out (zh / ja titles have no word breaks). */
+function pairsOf(text: string): Set<string> {
+  const chars = [...text.normalize("NFKC").toLocaleLowerCase().replace(/[\s\p{P}\p{S}]/gu, "")];
+  return new Set(chars.slice(1).map((char, index) => `${chars[index]}${char}`));
+}
+
+/** Two to-do titles say the same thing: most character pairs of the shorter one are in the longer one (ported from t04m4). */
+export function sameTodoTitle(a: string, b: string): boolean {
+  const x = pairsOf(a);
+  const y = pairsOf(b);
+  if (x.size < 2 || y.size < 2) return false;
+  let shared = 0;
+  for (const pair of x) if (y.has(pair)) shared += 1;
+  const pairs = shared / Math.min(x.size, y.size);
+  if (pairs >= 0.8) return true;
+  // zh / ja titles say the same thing with the parts in another order: nearly all characters shared
+  if (pairs < 0.5 || !/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(a + b)) return false;
+  const chars = (text: string) => new Set(text.normalize("NFKC").replace(/[\s\p{P}\p{S}]/gu, ""));
+  const p = chars(a);
+  const q = chars(b);
+  let common = 0;
+  for (const char of p) if (q.has(char)) common += 1;
+  return common / Math.min(p.size, q.size) >= 0.85;
+}
+
+/** The open to-dos about one contact (at most 50), for the duplicate check of a new to-do. Not a list the model asked for. */
+async function openTodosAbout(turn: ToolTurn, contactId: string): Promise<RecordView[]> {
+  const spec = TODO_DOMAIN.specOf({ operation: "list", query: "list" } as ReadInput);
+  const equals = [...(spec.equals ?? [])].filter((item) => !(item.paths.length === 1 && item.paths[0].join(".") === "task.status"));
+  equals.push({ paths: [["task", "status"]], value: "open" }, { paths: [["task", "relatedContactId"]], value: contactId });
+  return (await pageOf(turn, TODO_DOMAIN, { ...spec, equals }, { limit: 50 })).views;
+}
+
+/**
+ * A new to-do about a person that an open to-do about the same person already says (same thing in other words): not
+ * added again unless the model says it is another one (`not_duplicate`). The open to-dos read are kept so the answer can
+ * point at the one that exists. (Ported from t04m4.)
+ */
+async function existingTodos(turn: ToolTurn, ops: Record<string, unknown>[]): Promise<Record<string, unknown>[]> {
+  const out: Record<string, unknown>[] = [];
+  for (const op of ops) {
+    const title = str(op.title);
+    if ((str(op.action) ?? "create") !== "create" || !title || bool(op.not_duplicate) === true) continue;
+    for (const raw of strList(op.people).slice(0, 3)) {
+      let id: string;
+      try {
+        id = idOf(raw, "contact");
+      } catch {
+        continue;
+      }
+      for (const view of await openTodosAbout(turn, id)) {
+        const existing = String(view.fields.title ?? "");
+        if (!sameTodoTitle(title, existing) || out.some((item) => item.ref === view.ref)) continue;
+        keepViews(turn, [view], { list: false });
+        out.push({ new_title: title, ...(await itemOf(turn, view)) });
+      }
+    }
+  }
+  return out;
+}
+
 export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
   const ops = opsOf(args);
+  for (const op of ops) onlyKeys(op, TODO_KEYS[str(op.action) ?? "create"] ?? ["action"], `to-do ${str(op.action) ?? "create"}`);
+  const existing = await existingTodos(turn, ops);
+  if (existing.length) return { already_open: existing, error: "NOT proposed: no card item was made and there is no card for it. An open to-do about the same person already says this. Tell the user it already exists (its title and its date) and show it (its ref in the records block) instead of adding it again; do not ask. If the user's words give it a different date or title than it has, say so and offer to change that one instead (no card this turn). Only if the user clearly wants a separate one, call propose_todo again with not_duplicate: true on that item." };
   const held: Held[] = [];
   for (const op of ops) {
     const action = str(op.action) ?? "create";
+    onlyKeys(op, TODO_KEYS[action] ?? ["action"], `to-do ${action}`);
     if (action === "create") {
       const title = str(op.title);
       if (!title) throw new ToolArgumentError("a new to-do needs a title");
@@ -127,7 +214,8 @@ export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<st
       if (op.planned_day !== undefined) set.plannedDate = op.planned_day === null ? null : dayOf(op.planned_day, "planned_day") ?? null;
       if (op.due !== undefined) set.dueAt = op.due === null ? null : instantFrom(turn, op.due, "due", typeof view.fields.dueAt === "string" ? new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", minute: "2-digit", timeZone: turn.timeZone }).format(new Date(view.fields.dueAt)) : "23:59")?.at ?? null;
       if (!Object.keys(set).length) throw new ToolArgumentError("update needs title, planned_day or due");
-      push(turn, { capability: "todo.update", set, targetId: view.id } as CardOperationIntent, `change to-do "${title}"`);
+      // v2 core: the version read now goes with the card, so a click after the to-do changed elsewhere is stopped
+      push(turn, { capability: "todo.update", expectedVersion: String(view.version), set, targetId: view.id } as CardOperationIntent, `change to-do "${title}"`);
     } else if (action === "complete" || action === "reopen" || action === "delete") {
       if (action === "complete" && status === "completed") throw new ToolArgumentError(`"${title}" is already completed`);
       if (action === "reopen" && status !== "completed") throw new ToolArgumentError(`"${title}" is not completed`);
@@ -146,6 +234,9 @@ export async function proposeNote(turn: ToolTurn, args: Args): Promise<Record<st
   const ops = opsOf(args);
   const held: Held[] = [];
   for (const op of ops) {
+    if (str(op.action) && str(op.action) !== "create") throw new ToolArgumentError("only new notes can be proposed here; changing or deleting an existing note is not available — say so");
+    onlyKeys(op, ["action", "body", "title", "people", "interaction"], "a new note");
+    if (op.interaction && typeof op.interaction === "object") onlyKeys(op.interaction as Record<string, unknown>, ["channel", "day", "direction", "people"], "a note's interaction");
     const body = str(op.body);
     if (!body) throw new ToolArgumentError("a note needs a body (the user's own words)");
     const title = str(op.title) ?? body.split(/(?<=[。.!！？?])\s*/u)[0].slice(0, 40);
@@ -176,12 +267,22 @@ export async function proposeNote(turn: ToolTurn, args: Args): Promise<Record<st
 
 /* ── schedule items and private events ────────────────────────────── */
 
+const SCHEDULE_KEYS: Record<string, readonly string[]> = {
+  "private_event.create": ["action", "kind", "title", "starts", "ends", "all_day", "location"],
+  "private_event.delete": ["action", "kind", "ref"],
+  "private_event.update": ["action", "kind", "ref", "title", "starts", "ends", "location"],
+  "schedule.create": ["action", "kind", "title", "starts", "ends", "all_day", "people"],
+  "schedule.delete": ["action", "kind", "ref", "scope", "occurrence_day"],
+  "schedule.update": ["action", "kind", "ref", "scope", "occurrence_day", "starts", "ends"],
+};
+
 export async function proposeSchedule(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
   const ops = opsOf(args);
   for (const op of ops) {
     const action = str(op.action) ?? "create";
     const kind = str(op.kind) ?? "schedule";
     if (kind !== "schedule" && kind !== "private_event") throw new ToolArgumentError("kind is schedule or private_event");
+    onlyKeys(op, SCHEDULE_KEYS[`${kind}.${action}`] ?? ["action", "kind"], `${kind === "schedule" ? "schedule item" : "private event"} ${action}`);
     if (action === "create") {
       const title = str(op.title);
       if (!title) throw new ToolArgumentError("a new item needs a title");
@@ -246,6 +347,7 @@ export async function proposeContact(turn: ToolTurn, args: Args): Promise<Record
   const held: Held[] = [];
   for (const op of ops) {
     const action = str(op.action) ?? "create";
+    onlyKeys(op, action === "delete" ? ["action", "ref"] : action === "update" ? ["action", "ref", ...Object.keys(FIELD_OF)] : ["action", ...Object.keys(FIELD_OF)], `contact ${action}`);
     const values: Record<string, string> = {};
     for (const [said, field] of Object.entries(FIELD_OF)) if (str(op[said])) values[field] = str(op[said])!;
     if (action === "create") {
@@ -282,6 +384,7 @@ export async function proposeMemoryOrRule(turn: ToolTurn, args: Args): Promise<R
   const ops = opsOf(args);
   for (const op of ops) {
     const action = str(op.action) ?? "remember";
+    onlyKeys(op, action === "remember" ? ["action", "content", "category", "applies_to"] : action === "change_memory" ? ["action", "ref", "content"] : ["action", "ref"], action);
     if (action === "remember") {
       const content = str(op.content);
       if (!content) throw new ToolArgumentError("remember needs content");
@@ -324,6 +427,7 @@ export async function proposeMemoryOrRule(turn: ToolTurn, args: Args): Promise<R
  * contact is deleted, a completed to-do reopened, a changed to-do changed back. Other items cannot be undone here.
  */
 export async function proposeUndo(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
+  onlyKeys(args, ["card"], "an undo");
   const history = turn.deps.cardHistory ? await turn.deps.cardHistory((turn.sessionState?.toolCards ?? []).map((item) => item.requestId)) : [];
   const wanted = str(args.card);
   const card = wanted ? history.find((item) => item.requestId === wanted) : [...history].reverse().find((item) => item.operations.some((op) => op.status === "succeeded" || op.status === "completed"));

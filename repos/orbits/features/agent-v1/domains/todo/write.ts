@@ -70,6 +70,8 @@ export async function applyApprovedTodoUpdate(
   const current = await input.tasks.get({ actorId: input.actorId, taskId });
   if (!current || current.status === "cancelled") throw new AgentExecutionPermanentError("CARD_CONTENT_CHANGED: the to-do is no longer there; nothing was written.");
   if (typeof shown.title === "string" && shown.title !== current.title) throw new AgentExecutionPermanentError("CARD_CONTENT_CHANGED: the to-do was renamed since the card was shown; nothing was written.");
+  // v2 core: a card frozen with the to-do's status (agent-v1 tools) is not applied after it was completed / reopened elsewhere.
+  if (typeof shown.status === "string" && shown.status !== current.status) throw new AgentExecutionPermanentError("CARD_CONTENT_CHANGED: the to-do was completed or reopened since the card was shown; nothing was written.");
   const fields = Object.entries(before);
   // AG13: the people and events as lists (an older to-do's single fields read as zero or one), compared by value.
   const links = taskLinksOf(current);

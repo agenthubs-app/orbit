@@ -25,6 +25,7 @@ import { ALL_TOOLS, ASK_USER, HANDLERS, REPLY, TURN_TOOLS } from "./registry";
 import { CURSOR_AFTER } from "./records";
 import { decodeCursor, encodeCursor, memoryInEffect, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import type { ToolCardRecord } from "./writes";
+import type { CardOperationIntent } from "../../agent/runtime/card-operations";
 
 export const TOOL_LOOP_LIMITS = { modelCalls: 8, toolCalls: 10, turnMs: 30_000 } as const;
 const RESULT_CHARS = 12_000;
@@ -626,7 +627,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     emitTrace({ type: "tools.previous_draft_delivered" });
     built = draft;
   }
-  return deliver(turn, input, { asked, built, failure, fallbackLanguage, modelCalls, toolCalls });
+  return deliver(turn, input, { asked, built, earlierCards: cards, failure, fallbackLanguage, modelCalls, toolCalls });
 }
 
 /* ── flows ─────────────────────────────────────────────────────────── */
@@ -653,7 +654,48 @@ const FAILED: Record<Language, string> = {
   zh: "抱歉，这次没能整理完回答（助手没有及时回应）。什么都没有改。请再发一次。",
 };
 
-async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: { question: string; options: { label: string; ref?: string; id?: string }[] } | null; built: Built | null; failure: string | null; fallbackLanguage: Language; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
+/* ── superseding an earlier card (v2 core) ─────────────────────────── */
+
+const WAITING_CARD = new Set(["awaiting_confirmation", "deferred"]);
+
+/** The record a card item changes (its target), or for a new record the title / name / content it creates. */
+function sameObject(op: ToolCardRecord["operations"][number], intent: CardOperationIntent): boolean {
+  const target = (intent as { targetId?: unknown }).targetId;
+  if (typeof target === "string" && target) return op.target?.id === target;
+  if (op.target || op.capability !== intent.capability) return false;
+  const set = ((intent as { set?: Record<string, unknown> }).set ?? {}) as Record<string, unknown>;
+  const name = [set.title, set.displayName, set.content].find((value): value is string => typeof value === "string" && value.trim() !== "");
+  return Boolean(name && op.text.includes(name));
+}
+
+/**
+ * Earlier cards of this conversation, still waiting, that change one of the records the new card changes are closed
+ * (they can no longer be confirmed). Returns the line the answer says about it, naming the earlier items the new card
+ * does not carry (never dropped silently). No line when nothing was closed.
+ */
+async function supersedeEarlier(turn: ToolTurn, input: AgentGraphInput, earlier: readonly ToolCardRecord[], language: Language): Promise<string | null> {
+  const supersede = turn.deps.cards?.supersede;
+  if (!supersede) return null;
+  const closed: ToolCardRecord[] = [];
+  for (const card of earlier) {
+    if (card.requestId === input.requestId || !WAITING_CARD.has(card.status)) continue;
+    if (!card.operations.some((op) => turn.intents.some((intent) => sameObject(op, intent)))) continue;
+    const done = await supersede({ byRequestId: input.requestId, requestId: card.requestId }).catch((error: unknown) => {
+      emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.card_supersede" });
+      return false;
+    });
+    if (done) closed.push(card);
+  }
+  if (!closed.length) return null;
+  emitTrace({ cards: closed.map((card) => card.requestId), type: "tools.card_superseded" });
+  const left = closed.flatMap((card) => card.operations.filter((op) => !turn.intents.some((intent) => sameObject(op, intent))).map((op) => op.text));
+  const quote = (items: string[]) => (language === "en" ? items.map((item) => `"${item}"`).join(", ") : items.map((item) => `「${item}」`).join("、"));
+  if (language === "en") return `The earlier confirmation card for the same item was replaced by this one and can no longer be confirmed.${left.length ? ` Not on the new card: ${quote(left)} — say so if you still want it.` : ""}`;
+  if (language === "ja") return `同じ項目の前の確認カードはこのカードに置き換わり、もう確定できません。${left.length ? `新しいカードに入っていないもの：${quote(left)}。必要ならもう一度言ってください。` : ""}`;
+  return `之前那张同一项的确认卡已作废，以这张为准。${left.length ? `旧卡上的${quote(left)}不在新卡上，还需要的话请再说一次。` : ""}`;
+}
+
+async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: { question: string; options: { label: string; ref?: string; id?: string }[] } | null; built: Built | null; earlierCards: readonly ToolCardRecord[]; failure: string | null; fallbackLanguage: Language; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
   const deps = turn.deps;
   let built = outcome.built;
   const asked = outcome.asked;
@@ -662,10 +704,12 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
   // ONE card for every proposal of the turn (not when the turn ended in a question).
   let actionPreview: AgentActionPreviewContract | null = null;
   let cardLine: string | null = null;
+  let replaced: string | null = null;
   if (turn.intents.length && !asked && deps.cards) {
     try {
       actionPreview = await deps.cards.freeze({ intents: turn.intents, locale: input.locale === language || !["zh", "ja", "en"].includes(language) ? input.locale : language, requestId: input.requestId, sessionId: input.sessionId });
       if (actionPreview) cardLine = cardLineOf(actionPreview, language);
+      if (actionPreview) replaced = await supersedeEarlier(turn, input, outcome.earlierCards, language);
     } catch (error) {
       emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.card_freeze" });
     }
@@ -699,6 +743,10 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
     text = [text, cardLine].filter(Boolean).join("\n");
     // the card line is shown as its own paragraph (clients that draw the card leave it out by cardLine)
     blocks = [...blocks, { text: cardLine, type: "paragraph" }];
+  }
+  if (replaced) {
+    text = [text, replaced].filter(Boolean).join("\n");
+    blocks = [...blocks, { text: replaced, type: "paragraph" }];
   }
   const sourceRefs = built?.refs ?? [];
   const sources = new Map<string, ReadSource>();
