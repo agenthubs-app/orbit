@@ -38,7 +38,7 @@
 | A 人脈二级 / B イベント二级 / C Task 二级 / F App 独有 | — | 主机 |
 | 共用层 `src/ns/{tokens,theme,NsText,components,controls,NsTabScreen,NsTabBar,NsStackScreen,human,avatar-*,self-avatar,fonts*,inter-coverage}.ts(x)` | — | 主机（见 §4） |
 
-同事合计 **E 68 + D 71 = 139 张画板**（剩余约 266 张的一半多）。先 E 后 D，建议切成 7 批（每批一个 brief，做完一批提交一批）：
+同事合计 **E 68 + D 71 + B 10 = 149 张画板**（剩余约 266 张的一半多）。先 E 后 D 再 B 30–39，切成 8 批（每批一个 brief，做完一批提交一批）：
 
 | 批 | 画板 | App 路由（现有，含查询参数要保留） | Web 参照 |
 |---|---|---|---|
@@ -49,6 +49,10 @@
 | D1 検索・iOrbit | D 1–21、91 | `search`、`chat/[id]`、`ai/[id]`、`agent/actions`（iOrbit 一级页 `src/ns/pages/iorbit/` 已完成，只**新增状态**，不改已过门禁的画面） | `orbit-ns/overlays/`、`orbit-ns/iorbit/` |
 | D2 通知・全局状态 | D 22–40 | `inbox/notifications*`、`inbox/sources`、`settings/notifications*`、全局 Toast / 状态条 / 骨架 / 404 / 错误边界、头像菜单 | `orbit-ns/overlays/`、`orbit-ns/global/` |
 | D3 設定 | D 49–78 | `account`、`settings/[section]`、`settings/{iorbit,tasks,integrations,api,schedule,notifications,privacy,help}`、`account/{exports,deletion,deleted,permissions,change-password}` | `orbit-ns/settings/` |
+
+| D4 参加イベント・評価・探す | events-detail-mobile.html **30–39** | `events?tab=going`（参加イベント旧入口）、参加コード弹窗、`events/assess`、`events/assessments/*`、探す 的悬停卡 / テーマ / 空态（`src/ns/pages/events/` 一级页已完成，只**新增状态**） | `orbit-ns/events/` |
+
+（12-03 追加：D3 之后接 D4。B 组其余 1–29、40–45 归主机，其中会場モード / 会後 13–26 与主机 B1 共用 `AttendeeSheet`，别碰。）
 
 以上做完后**不要自己往下接别的组**：告诉李，主机在本节追加下一块再开。主机这边的顺序：C4 → N1 → C5，A3 → A2 → B1 → B 其余 → F → E 15–23 → D 主机部分。
 
