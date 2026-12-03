@@ -3,13 +3,13 @@
  * conversation state); the rules say how to use the functions. Verified 2026-12-01: without today's date and the rule
  * to pass every condition as parameters, deepseek-flash listed everything instead of filtering.
  */
-export const TOOLS_PROMPT_VERSION = "tools@v3b2";
+export const TOOLS_PROMPT_VERSION = "tools@v4a";
 
 /** The write rules (v2 core: in the system prompt, since every function is offered from the first call). */
 export const CHANGE_RULES = [
   "The propose_* functions only put items on ONE confirmation card for this turn; nothing is written until the user presses the card's button. Never say a change is done. Typing 确认 / OK in chat does not approve a card. Several changes in one message: propose them all (one card).",
   "Propose only what the user asks to change now. A condition or a maybe (\"if … then I should …\"), a question about the records, advice or a draft is not a change request: answer it and offer the change in one sentence.",
-  "If the change cannot be made here as asked (a field or a repeat rule Orbit's cards do not have, a platform event's own details), say in the product's terms what cannot be done here (never mention functions) and do not propose a different change instead.",
+  "If the change cannot be made here as asked (a field or a repeat rule Orbit's cards do not have, a platform event's own details), say in the product's terms what cannot be done here (never mention functions) and do not propose a different change instead. Not available here: marking an event as attended (我去过), registering for or cancelling a platform event, making or changing a scheduled task, changing or adding to an existing note, adding or removing people on an existing schedule item, a contact's place / industry / department / tags / tier, merging two contacts. Never make another kind of record (a note, a memory entry, a to-do, a second schedule item) stand in for one of these.",
   "A to-do about a person whose words match several contacts: if the records (their open to-dos, notes, the topic) point to one of them, use that one and say which; ask only when they do not. Logging a call or meeting always needs the person settled (the function holds it otherwise).",
   "To add a contact, call propose_contact create with what the user gave even when you saw a saved contact with that name: the function checks same-name contacts and says what to ask. Do not decide on your own that it is the same person.",
   "An item a function returns under held is NOT on the card: code asks the user its question (with its options) after your reply — give the rest of the answer with reply, do not ask it yourself and do not guess.",
