@@ -42,3 +42,12 @@
 
 ## 5. 报告
 `reports/E4<段>-REPORT.md`：每张画板 × 浅深 raw / 超阈带 / 归因（[raster] 附 3x 实测）；接了哪些数据与写操作；缺口与真实页显示；切了哪些路由、旧参数是否仍可用；删了哪些旧文件（预期：无，旧 Screen 留给协调者统一删）；需要用户决定的事（E4c 至少：主催者ページ是否开放编辑）。
+
+## 6. E4b2 补充：受付真实入口（协调者 2026-12-04 批准）
+
+E4b 的 `needs_from_shared` 已批准，但做法定为**抽 hook，不加渲染插槽**：
+- 把 `src/screens/host/HostCheckIn.tsx` 里 `HostCheckInScreen` 函数体中的状态、effect 和动作（名单读取与缓存、离线到着排队、幂等重放、撤销、扫码、心跳 / 设备数、`online` 判定）原样搬进同目录新文件 `use-host-check-in.ts` 导出的 `useHostCheckIn()`；旧 `HostCheckInScreen` 改为调用它，渲染不变。GitNexus impact：`HostCheckInScreen` LOW（0 个上游）。
+- 新建 `src/ns/pages/host-checkin/NsHostCheckInScreen.tsx`：调用 `useHostCheckIn()`，渲染 E4b 已过门禁的 `NsHostCheckInView` + 扫码底栏；`app/events/[id]/operations/check-in.tsx` 换成它，**仍然只包 `withOrbitPrivateRoute`，不加 online-only**。
+- 先写失败测试再搬：新路由下离线到着进队、恢复联网后按原幂等键重放、撤销、扫码打开 / 关闭、名单过期（`cacheUntil`）——行为断言和旧 kiosk 测试一致；旧 kiosk / host 测试全过、不改断言。
+- 门禁：`host-checkin` 套件真实入口版（fixture 走 open-path mock）浅深全过；`host-people`、`host-console` 回归不变。
+- 提交、报告同 §4/§5，报告写 `reports/E4b2-REPORT.md`。
