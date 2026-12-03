@@ -9,8 +9,9 @@ import { eventFactsOf } from "../domains/event/read";
 import { defined } from "../domains/record-adapter";
 import type { RecordView } from "../domains/types";
 import { compact, itemOf } from "./present";
-import type { Args, ListResult } from "./records";
-import { bool, boundOf, decodeCursor, encodeCursor, keepViews, limitOf, localDay, str, ToolArgumentError, type ToolTurn } from "./turn";
+import { memoryInEffect } from "./context";
+import { notReadable, readSoFar, type Args, type ListResult } from "./records";
+import { bool, boundOf, decodeCursor, encodeCursor, keepViews, limitOf, localDay, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
 
 function visible(event: CanonicalEventRecord, actorId: string, denied: ReadonlySet<string>): boolean {
   if (event.archivedAt || denied.has(event.eventId)) return false;
@@ -36,6 +37,14 @@ function inWindow(startsAt: string | undefined, from: string | undefined, to: st
   return (!from || at >= Date.parse(from)) && (!to || at < Date.parse(to));
 }
 
+/** Events named by ref (in_ids): "event:<id>" as a function returned it, or the bare id. */
+function refFilter(value: unknown): ((view: RecordView) => boolean) | null {
+  const wanted = strList(value);
+  if (!wanted.length) return null;
+  const keys = new Set(wanted.flatMap((item) => [item, item.startsWith("event:") ? item.slice("event:".length) : `event:${item}`]));
+  return (view) => keys.has(view.ref) || keys.has(view.id);
+}
+
 function matchesText(view: RecordView, text: string | undefined): boolean {
   if (!text) return true;
   const hay = [view.fields.title, view.fields.location, view.fields.description, ...(Array.isArray(view.fields.topics) ? view.fields.topics : []), view.fields.selfNote].filter((item) => typeof item === "string").join(" ").toLocaleLowerCase();
@@ -46,7 +55,7 @@ function matchesText(view: RecordView, text: string | undefined): boolean {
  * The account's own events. which: registered (platform events the user registered for), private (their own
  * private events), attended («我去过» notes), upcoming_and_private (registered + private; for free_time), all.
  */
-export async function myEvents(turn: ToolTurn, args: Args): Promise<RecordView[]> {
+export async function myEvents(turn: ToolTurn, args: Args, counts?: { withheld: number }): Promise<RecordView[]> {
   const records = turn.records;
   if (!records) throw new Error("SOURCE_UNAVAILABLE");
   const actorId = turn.input.actorId;
@@ -56,13 +65,20 @@ export async function myEvents(turn: ToolTurn, args: Args): Promise<RecordView[]
   const to = boundOf(args.to, turn.timeZone, "to");
   const denied = new Set(records.deniedReads?.() ?? []);
   const out: RecordView[] = [];
+  const withheld = (id: string) => {
+    if (counts && denied.has(id)) counts.withheld += 1;
+  };
   if (which === "registered" || which === "all" || which === "upcoming_and_private") {
     const ids = (await records.registeredEventIds?.(actorId)) ?? [];
     const events = ids.length && records.eventsByIds ? await records.eventsByIds(ids) : [];
-    for (const event of events) if (visible(event, actorId, denied)) out.push({ ...platformView(event), fields: { ...platformView(event).fields, kind: "registered_platform_event" } });
+    for (const event of events) {
+      withheld(event.eventId);
+      if (visible(event, actorId, denied)) out.push({ ...platformView(event), fields: { ...platformView(event).fields, kind: "registered_platform_event" } });
+    }
   }
   if ((which === "private" || which === "all" || which === "upcoming_and_private") && records.privateEvents) {
     for (const event of await records.privateEvents.list(actorId)) {
+      withheld(event.id);
       if (denied.has(event.id)) continue;
       out.push({ fields: defined({ allDay: event.allDay ? true : undefined, endsAt: event.endsAt, kind: "private_event", location: event.venue, startsAt: event.startsAt, title: event.title }), id: event.id, kind: "event", ref: `event:${event.id}`, updatedAt: event.updatedAt, version: String(event.version) });
     }
@@ -80,13 +96,15 @@ export async function myEvents(turn: ToolTurn, args: Args): Promise<RecordView[]
     }
   }
   const text = str(args.text);
+  const named = refFilter(args.in_ids);
   return out
+    .filter((view) => !named || named(view))
     .filter((view) => (view.fields.kind === "attendance" ? inWindow(typeof view.fields.attendedOn === "string" ? boundOf(view.fields.attendedOn, turn.timeZone, "from") : undefined, from, to) : inWindow(view.fields.startsAt as string | undefined, from, to)))
     .filter((view) => matchesText(view, text))
     .sort((a, b) => String(a.fields.startsAt ?? a.fields.attendedOn ?? "").localeCompare(String(b.fields.startsAt ?? b.fields.attendedOn ?? "")));
 }
 
-function paged(turn: ToolTurn, tool: string, views: RecordView[], args: Args): Promise<ListResult> {
+function paged(turn: ToolTurn, tool: string, views: RecordView[], args: Args, withheld = 0): Promise<ListResult> {
   turn.totals.push({ tool, total: views.length });
   if (bool(args.count_only)) return Promise.resolve({ complete: true, items: [], next_cursor: null, total: views.length });
   const limit = limitOf(args.limit);
@@ -94,11 +112,13 @@ function paged(turn: ToolTurn, tool: string, views: RecordView[], args: Args): P
   const page = views.slice(offset, offset + limit);
   const more = offset + limit < views.length;
   keepViews(turn, page);
-  return Promise.all(page.map((view) => itemOf(turn, view))).then((items) => ({ complete: !more, items: compact(items), next_cursor: more ? encodeCursor({ id: "offset", key: "offset", seen: offset + limit }) : null, total: views.length }));
+  return Promise.all(page.map((view) => itemOf(turn, view))).then((items) => ({ complete: !more, items: compact(items), next_cursor: more ? encodeCursor({ id: "offset", key: "offset", seen: offset + limit }) : null, total: views.length, ...(more ? readSoFar(offset + page.length, views.length) : {}), ...notReadable(withheld) }));
 }
 
 export async function listMyEvents(turn: ToolTurn, args: Args): Promise<ListResult> {
-  return paged(turn, "list_my_events", await myEvents(turn, args), args);
+  const counts = { withheld: 0 };
+  const views = await myEvents(turn, args, counts);
+  return paged(turn, "list_my_events", views, args, counts.withheld);
 }
 
 /**
@@ -111,18 +131,24 @@ export async function searchEvents(turn: ToolTurn, args: Args): Promise<ListResu
   if (!records?.listEvents) throw new Error("SOURCE_UNAVAILABLE");
   const actorId = turn.input.actorId;
   const denied = new Set(records.deniedReads?.() ?? []);
-  const from = boundOf(args.from, turn.timeZone, "from") ?? (bool(args.include_past) ? undefined : turn.now);
-  const to = boundOf(args.to, turn.timeZone, "to");
+  const named = refFilter(args.in_ids);
+  const asked = boundOf(args.from, turn.timeZone, "from");
+  // events named by ref are read whatever their date; the default window (from now on) keeps events with no date yet
+  const from = named ? undefined : asked ?? (bool(args.include_past) ? undefined : turn.now);
+  const to = named ? undefined : boundOf(args.to, turn.timeZone, "to");
   const text = str(args.text);
   const words = text ? text.split(/[\s,、，]+/u).filter(Boolean) : [];
-  const views = (await records.listEvents())
+  const catalog = await records.listEvents();
+  const withheld = catalog.filter((event) => denied.has(event.eventId) && (!named || named(platformView(event)))).length;
+  const views = catalog
     .filter((event) => visible(event, actorId, denied))
     .map(platformView)
-    .filter((view) => inWindow(view.fields.startsAt as string | undefined, from, to))
+    .filter((view) => !named || named(view))
+    .filter((view) => (!view.fields.startsAt && !asked && !to ? true : inWindow(view.fields.startsAt as string | undefined, from, to)))
     .filter((view) => !words.length || words.some((word) => matchesText(view, word)))
     .filter((view) => !bool(args.free_only) || view.fields.feeKind === "free")
     .sort((a, b) => String(a.fields.startsAt ?? "").localeCompare(String(b.fields.startsAt ?? "")) || a.id.localeCompare(b.id));
-  const result = await paged(turn, "search_events", views, args);
-  const preferences = (turn.memory?.settings.enabled ? turn.memory.entries : []).filter((entry) => entry.status === "active" && (entry.appliesTo.includes("event.recommend") || entry.appliesTo.includes("all"))).map((entry) => ({ content: entry.content, ref: `memory:${entry.memoryId}` }));
+  const result = await paged(turn, "search_events", views, args, withheld);
+  const preferences = (turn.memory?.settings.enabled ? turn.memory.entries : []).filter((entry) => memoryInEffect(entry, turn) && (entry.appliesTo.includes("event.recommend") || entry.appliesTo.includes("all"))).map((entry) => ({ content: entry.content, ref: `memory:${entry.memoryId}` }));
   return { ...result, ...(preferences.length ? { saved_event_preferences: preferences } : {}), today: localDay(turn.now, turn.timeZone) };
 }

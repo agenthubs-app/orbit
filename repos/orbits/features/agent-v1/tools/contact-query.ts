@@ -28,10 +28,48 @@ export interface ContactFilter {
   /** An event id, or "any": the person is on a note that links the event. */
   metAtEvent?: string;
   hasOpenTodos?: boolean;
+  /**
+   * Where the person is: any of these spellings (already NFKC + lower-cased; the caller adds the other scripts' forms)
+   * in the saved place (`location`) or the region's city, or equal to the region's country code.
+   */
+  places?: string[];
+  /** Words in the contact's industry (the industry tag or the primary industry id). */
+  industry?: string;
+  /** A company is saved (true) / none is (false). */
+  hasCompany?: boolean;
+  /** An e-mail address is on file (true) / none is (false). The value is never read out. */
+  hasEmail?: boolean;
+  /** A phone number is on file (true) / none is (false). The value is never read out. */
+  hasPhone?: boolean;
+  /** find_people: any of these terms (NFKC + lower-cased) in the name, the notes field, the company or the title. */
+  anyText?: string[];
+  /** find_people: the contact whose e-mail (case aside) or phone (digits only, the last 9 compared) is this value. */
+  contactValue?: { kind: "email" | "phone"; value: string };
 }
 
 export type ContactSort = "name" | "added_newest" | "added_oldest" | "last_interaction_newest" | "last_interaction_oldest" | "open_todos";
-export type ContactGroup = "company" | "tier" | "source" | "stage" | "month_added";
+export type ContactGroup = "company" | "tier" | "source" | "stage" | "month_added" | "location" | "industry" | "has_company" | "has_email";
+
+/** The industry tag prefix the product's contact tags use ("行业:<industry>"). */
+const INDUSTRY_TAG = "行业:";
+
+/** Where the contact is, as saved: the place typed on the profile, else the region's city, else its country code. */
+export function placeOf(payload: Record<string, unknown>): string | null {
+  return text(payload.location) ?? text(at(payload, "region", "city")) ?? text(at(payload, "region", "countryCode"));
+}
+
+/** The contact's industry: the industry tag, else the profile's primary industry id. */
+export function industryOf(payload: Record<string, unknown>): string | null {
+  return list(payload.customTags).find((tag) => tag.startsWith(INDUSTRY_TAG))?.slice(INDUSTRY_TAG.length).trim() || text(payload.primaryIndustryId);
+}
+
+export const foldText = (value: string): string => value.normalize("NFKC").toLocaleLowerCase();
+
+/** The digits a phone number is compared by: digits only, the last 9 (a country or trunk prefix aside); null below 7 digits. */
+export function phoneKey(value: string): string | null {
+  const digits = value.replace(/\D/gu, "");
+  return digits.length >= 7 ? digits.slice(-9) : null;
+}
 
 export interface ContactFact {
   row: RecordRow;
@@ -71,7 +109,30 @@ export function matchesFilter(fact: ContactFact, filter: ContactFilter): boolean
   const has = (value: string | null, words: string) => Boolean(value && value.toLocaleLowerCase().includes(words.toLocaleLowerCase()));
   if (filter.ids && !filter.ids.includes(fact.row.id)) return false;
   if (filter.company && !has(fact.company, filter.company)) return false;
-  if (filter.text && ![fact.name, fact.company, fact.title, ...list(fact.row.payload.customTags)].some((value) => has(value, filter.text!))) return false;
+  const payload = fact.row.payload;
+  if (filter.text && ![fact.name, fact.company, fact.title, ...list(payload.customTags), text(payload.location), text(at(payload, "region", "city")), text(payload.notes)].some((value) => has(value, filter.text!))) return false;
+  if (filter.places?.length) {
+    const saved = [text(payload.location), text(at(payload, "region", "city"))].filter((value): value is string => Boolean(value)).map(foldText);
+    const country = foldText(text(at(payload, "region", "countryCode")) ?? "");
+    if (!filter.places.some((place) => saved.some((value) => value.includes(place)) || (country && country === place))) return false;
+  }
+  if (filter.industry && ![...list(payload.customTags).filter((tag) => tag.startsWith(INDUSTRY_TAG)), text(payload.primaryIndustryId)].some((value) => has(value, filter.industry!))) return false;
+  if (filter.hasCompany !== undefined && Boolean(fact.company) !== filter.hasCompany) return false;
+  if (filter.hasEmail !== undefined && Boolean(text(payload.primaryEmail)) !== filter.hasEmail) return false;
+  if (filter.hasPhone !== undefined && Boolean(text(payload.primaryPhone)) !== filter.hasPhone) return false;
+  if (filter.anyText?.length) {
+    const fields = [fact.name, text(payload.notes), fact.company, fact.title].filter((value): value is string => Boolean(value)).map(foldText);
+    if (!filter.anyText.some((term) => fields.some((value) => value.includes(term)))) return false;
+  }
+  if (filter.contactValue) {
+    const { kind, value } = filter.contactValue;
+    if (kind === "email" && foldText(text(payload.primaryEmail) ?? "").trim() !== foldText(value).trim()) return false;
+    if (kind === "phone") {
+      const key = phoneKey(value);
+      const saved = (text(payload.primaryPhone) ?? "").replace(/\D/gu, "");
+      if (!key || !saved.endsWith(key)) return false;
+    }
+  }
   if (filter.tiers?.length && !filter.tiers.includes(fact.tier ?? "unassessed")) return false;
   if (filter.sources?.length && !filter.sources.includes(fact.source ?? "manual")) return false;
   if (filter.stages?.length && !filter.stages.includes(fact.stage ?? "")) return false;
@@ -105,6 +166,10 @@ export function groupKeyOf(fact: ContactFact, by: ContactGroup, timeZone: string
   if (by === "tier") return fact.tier;
   if (by === "source") return fact.source;
   if (by === "stage") return fact.stage;
+  if (by === "location") return placeOf(fact.row.payload);
+  if (by === "industry") return industryOf(fact.row.payload);
+  if (by === "has_company") return fact.company ? "has company" : "no company";
+  if (by === "has_email") return text(fact.row.payload.primaryEmail) ? "has e-mail" : "no e-mail";
   return monthOf(fact.addedAt, timeZone);
 }
 
@@ -218,7 +283,27 @@ function whereOf(filter: ContactFilter, values: unknown[]): string {
   if (filter.company) clauses.push(`strpos(lower(coalesce(company, '')), lower(${bind(filter.company)})) > 0`);
   if (filter.text) {
     const value = bind(filter.text);
-    clauses.push(`(strpos(lower(name), lower(${value})) > 0 or strpos(lower(coalesce(company, '')), lower(${value})) > 0 or strpos(lower(coalesce(title, '')), lower(${value})) > 0 or strpos(lower(coalesce(payload->>'customTags', '')), lower(${value})) > 0)`);
+    clauses.push(`(${["name", "coalesce(company, '')", "coalesce(title, '')", "coalesce(payload->>'customTags', '')", "coalesce(payload->>'location', '')", "coalesce(payload #>> '{region,city}', '')", "coalesce(payload->>'notes', '')"].map((field) => `strpos(lower(${field}), lower(${value})) > 0`).join(" or ")})`);
+  }
+  if (filter.places?.length) {
+    const places = bind(filter.places);
+    clauses.push(`exists (select 1 from unnest(${places}::text[]) as p(v) where strpos(lower(normalize(coalesce(payload->>'location', ''), NFKC)), p.v) > 0 or strpos(lower(normalize(coalesce(payload #>> '{region,city}', ''), NFKC)), p.v) > 0 or lower(coalesce(payload #>> '{region,countryCode}', '')) = p.v)`);
+  }
+  if (filter.industry) {
+    const value = bind(filter.industry);
+    clauses.push(`(exists (select 1 from jsonb_array_elements_text(case when jsonb_typeof(payload->'customTags') = 'array' then payload->'customTags' else '[]'::jsonb end) as g(t) where t like '${INDUSTRY_TAG}%' and strpos(lower(t), lower(${value})) > 0) or strpos(lower(coalesce(payload->>'primaryIndustryId', '')), lower(${value})) > 0)`);
+  }
+  if (filter.hasCompany !== undefined) clauses.push(filter.hasCompany ? "company is not null" : "company is null");
+  if (filter.hasEmail !== undefined) clauses.push(`coalesce(trim(payload->>'primaryEmail'), '') ${filter.hasEmail ? "<>" : "="} ''`);
+  if (filter.hasPhone !== undefined) clauses.push(`coalesce(trim(payload->>'primaryPhone'), '') ${filter.hasPhone ? "<>" : "="} ''`);
+  if (filter.anyText?.length) {
+    const terms = bind(filter.anyText);
+    clauses.push(`exists (select 1 from unnest(${terms}::text[]) as q(v) where ${["name", "coalesce(payload->>'notes', '')", "coalesce(company, '')", "coalesce(title, '')"].map((field) => `strpos(lower(normalize(${field}, NFKC)), q.v) > 0`).join(" or ")})`);
+  }
+  if (filter.contactValue?.kind === "email") clauses.push(`lower(trim(normalize(coalesce(payload->>'primaryEmail', ''), NFKC))) = ${bind(foldText(filter.contactValue.value).trim())}`);
+  if (filter.contactValue?.kind === "phone") {
+    const key = phoneKey(filter.contactValue.value);
+    clauses.push(key ? `right(regexp_replace(coalesce(payload->>'primaryPhone', ''), '[^0-9]', '', 'g'), ${key.length}) = ${bind(key)}` : "false");
   }
   if (filter.tiers?.length) clauses.push(`coalesce(tier, 'unassessed') = any(${bind(filter.tiers)}::text[])`);
   if (filter.sources?.length) clauses.push(`coalesce(source, 'manual') = any(${bind(filter.sources)}::text[])`);
@@ -254,8 +339,18 @@ export function createPostgresContactQuery(client: LiveRecordSqlClient): Contact
       const values: unknown[] = [scope.workspaceId, scope.accountId, [...denied]];
       const where = whereOf(filter, values);
       if (by === "month_added") values.push(timeZone);
-      const key = { company: "company", month_added: `to_char((added_at::timestamptz) at time zone \$${values.length}, 'YYYY-MM')`, source: "source", stage: "stage", tier: "tier" }[by];
-      const result = await client.query<{ group_key: string | null; total: number }>(`${FACTS_SQL}\nselect ${key} as group_key, count(*)::int as total from f where ${where} group by 1 order by 2 desc, 1 asc nulls last`, values);
+      const key = {
+        company: "company",
+        has_company: "case when company is null then 'no company' else 'has company' end",
+        has_email: "case when coalesce(trim(payload->>'primaryEmail'), '') = '' then 'no e-mail' else 'has e-mail' end",
+        industry: `coalesce((select nullif(trim(substr(t, ${INDUSTRY_TAG.length + 1})), '') from jsonb_array_elements_text(case when jsonb_typeof(payload->'customTags') = 'array' then payload->'customTags' else '[]'::jsonb end) as g(t) where t like '${INDUSTRY_TAG}%' limit 1), nullif(payload->>'primaryIndustryId', ''))`,
+        location: "coalesce(nullif(trim(payload->>'location'), ''), nullif(trim(payload #>> '{region,city}'), ''), nullif(trim(payload #>> '{region,countryCode}'), ''))",
+        month_added: `to_char((added_at::timestamptz) at time zone \$${values.length}, 'YYYY-MM')`,
+        source: "source",
+        stage: "stage",
+        tier: "tier",
+      }[by];
+      const result = await client.query<{ group_key: string | null; total: number }>(`${FACTS_SQL}\nselect group_key, count(*)::int as total from (select ${key} as group_key from f where ${where}) as keyed group by 1 order by 2 desc, 1 asc nulls last`, values);
       return result.rows.map((row) => ({ count: Number(row.total), key: row.group_key ?? null }));
     },
     async page(scope, filter, sort, offset, limit, denied) {

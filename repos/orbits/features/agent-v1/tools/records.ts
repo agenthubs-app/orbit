@@ -26,6 +26,20 @@ export interface ListResult {
   [key: string]: unknown;
 }
 
+/** A count this small is read out with its records (`few_items`), so an answer to "how many" can also say which. */
+export const FEW = 20;
+export const FEW_NOTE = "few_items: the records behind this count, so the answer can name them.";
+
+/** A page that is not the whole list: how many were read so far and how many not, in numbers the answer can use. */
+export function readSoFar(seen: number, total: number): Record<string, unknown> {
+  return { not_read_yet: Math.max(0, total - seen), read_so_far: seen, note: "Only part of the list is read: read on with next_cursor, or say in the answer how many of the total you read." };
+}
+
+/** Records that match but may not be read now (access withdrawn): said in the result instead of left out silently. */
+export function notReadable(withheld: number): Record<string, unknown> {
+  return withheld > 0 ? { not_readable: withheld, not_readable_note: `${withheld} more matching record(s) exist but cannot be read now (access to them was withdrawn); they are not in total. Say so; do not guess their content.` } : {};
+}
+
 const COLLECTION: Record<string, string> = { contact: "contacts", memo: "notes", schedule: "personal_schedule_items", todo: "tasks" };
 
 /** "contact:abc" or "abc" → "abc"; a ref of another kind is refused. */
@@ -53,11 +67,27 @@ function viewOf(domain: RecordDomain, row: Parameters<RecordDomain["fieldsOf"]>[
 }
 
 /** One page of a spec, with the exact count. `count_only` reads no record. */
-export async function pageOf(turn: ToolTurn, domain: RecordDomain, spec: RecordSpec, args: Args): Promise<{ views: RecordView[]; total: number; complete: boolean; next: string | null }> {
+export interface PageOut {
+  views: RecordView[];
+  total: number;
+  complete: boolean;
+  next: string | null;
+  seen?: number;
+  /** count_only with a small total: the records behind it. */
+  few?: RecordView[];
+  withheld?: number;
+}
+
+export async function pageOf(turn: ToolTurn, domain: RecordDomain, spec: RecordSpec, args: Args): Promise<PageOut> {
   const { records, scope } = requireRecords(turn);
   const scoped = { ...spec, denied: deniedOf(records) };
   const counted = await records.source.count(scope, scoped);
-  if (bool(args.count_only)) return { complete: true, next: null, total: counted.total, views: [] };
+  const withheld = counted.withheld ?? 0;
+  if (bool(args.count_only)) {
+    if (counted.total < 1 || counted.total > FEW) return { complete: true, next: null, total: counted.total, views: [], withheld };
+    const rows = (await records.source.page(scope, scoped, null, counted.total)).filter((row) => row.userId === scope.accountId);
+    return { complete: true, few: rows.map((row) => viewOf(domain, row)).filter((view): view is RecordView => view !== null), next: null, total: counted.total, views: [], withheld };
+  }
   const cursor = decodeCursor(args.cursor);
   const limit = limitOf(args.limit);
   const rows = await records.source.page(scope, scoped, cursor ? { id: cursor.id, key: cursor.key } : null, limit + 1);
@@ -66,14 +96,16 @@ export async function pageOf(turn: ToolTurn, domain: RecordDomain, spec: RecordS
   const seen = (cursor?.seen ?? 0) + page.length;
   const last = page[page.length - 1];
   const more = rows.length > limit && last;
-  return { complete: !more, next: more ? encodeCursor({ id: last.id, key: last.sortKey, seen }) : null, total: counted.total, views };
+  return { complete: !more, next: more ? encodeCursor({ id: last.id, key: last.sortKey, seen }) : null, seen, total: counted.total, views, withheld };
 }
 
-export async function listResult(turn: ToolTurn, tool: string, out: { views: RecordView[]; total: number; complete: boolean; next: string | null }, extra: Record<string, unknown> = {}): Promise<ListResult> {
-  keepViews(turn, out.views);
+export async function listResult(turn: ToolTurn, tool: string, out: PageOut, extra: Record<string, unknown> = {}): Promise<ListResult> {
+  keepViews(turn, out.few?.length ? out.few : out.views);
   turn.totals.push({ tool, total: out.total });
   const items = await Promise.all(out.views.map((view) => itemOf(turn, view)));
-  return { ...extra, complete: out.complete, items: compact(items), next_cursor: out.next, total: out.total };
+  const few = out.few?.length ? { few_items: compact(await Promise.all(out.few.map((view) => itemOf(turn, view)))), note: FEW_NOTE } : {};
+  const partial = !out.complete && out.next && out.seen !== undefined ? readSoFar(out.seen, out.total) : {};
+  return { ...extra, complete: out.complete, items: compact(items), next_cursor: out.next, total: out.total, ...few, ...partial, ...notReadable(out.withheld ?? 0) };
 }
 
 const base = (domain: RecordDomain, input: Partial<ReadInput>): RecordSpec => domain.specOf({ operation: "list", query: "list", ...input } as ReadInput);
@@ -165,8 +197,11 @@ export async function listTodos(turn: ToolTurn, args: Args): Promise<ListResult>
     ...(from || to ? { range: { paths: [TASK("dueAt"), TASK("plannedDate")], ...(from ? { from } : {}), ...(to ? { to } : {}) } } : {}),
     ...(ids ? { ids } : {}),
   };
-  return listResult(turn, "list_todos", await pageOf(turn, TODO_DOMAIN, full, args));
+  return listResult(turn, "list_todos", await pageOf(turn, TODO_DOMAIN, full, args), { dates: TODO_DATES });
 }
+
+/** How a to-do's two dates read (every to-do result says it, so a planned day is never told as a deadline). */
+export const TODO_DATES = "planned_day = the day the user plans to do it (not a deadline); due = the deadline. A to-do may have either, both or none; say which one you mean.";
 
 /* ── schedule ──────────────────────────────────────────────────────── */
 
@@ -249,14 +284,17 @@ export async function listSchedule(turn: ToolTurn, args: Args): Promise<ListResu
   const all = await scheduleOccurrences(turn, args);
   if (bool(args.count_only)) {
     turn.totals.push({ tool: "list_schedule", total: all.total });
-    return { complete: !all.truncated, items: [], next_cursor: null, total: all.total };
+    // what the count holds: each occurrence of a repeating item counts once, so say how many of them repeat
+    const repeating = all.views.filter((view) => typeof view.fields.recurrence === "string").length;
+    turn.totals.push({ tool: "list_schedule.repeating", total: repeating }, { tool: "list_schedule.one_off", total: all.total - repeating });
+    return { complete: !all.truncated, items: [], next_cursor: null, note: "Repeating items count once per occurrence; say how many of the total are occurrences of repeating items.", occurrences_of_repeating_items: repeating, one_off_items: all.total - repeating, total: all.total };
   }
   const limit = limitOf(args.limit, 30);
   const offset = num(decodeCursor(args.cursor)?.seen) ?? 0;
   const page = all.views.slice(offset, offset + limit);
   const more = offset + limit < all.views.length;
   // a repeating item listed for several days keeps one card (its ref) and one item per occurrence
-  return listResult(turn, "list_schedule", { complete: !more && !all.truncated, next: more ? encodeCursor({ id: "offset", key: "offset", seen: offset + limit }) : null, total: all.total, views: page }, { occurrences_expanded: true });
+  return listResult(turn, "list_schedule", { complete: !more && !all.truncated, next: more ? encodeCursor({ id: "offset", key: "offset", seen: offset + limit }) : null, seen: offset + page.length, total: all.total, views: page }, { occurrences_expanded: true });
 }
 
 /**
