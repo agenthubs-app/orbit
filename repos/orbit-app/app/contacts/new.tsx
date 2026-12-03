@@ -1,6 +1,24 @@
 import { withOnlineOnlyRoute } from "../../src/components/OnlineOnlyBoundary";
 import { withOrbitPrivateRoute } from "../../src/components/OrbitRouteAccessBoundary";
-import { AddContactScreen } from "../../src/screens/add/AddContactScreen";
+import { Redirect, useLocalSearchParams } from "expo-router";
 
-// R12 人脈を追加 (DESIGN §2.1): the doors page. Online-only (docs/offline/page-inventory.md).
-export default withOrbitPrivateRoute(withOnlineOnlyRoute(AddContactScreen));
+function AddContactRoute() {
+  const params = useLocalSearchParams<{
+    from?: string | string[];
+    returnTo?: string | string[];
+  }>();
+  return (
+    <Redirect
+      href={{
+        pathname: "/contacts/new/scan",
+        params: {
+          ...(params.from ? { from: params.from } : {}),
+          ...(params.returnTo ? { returnTo: params.returnTo } : {}),
+        },
+      }}
+    />
+  );
+}
+
+// A3: the add entry follows the scan page; keep guide and legacy-camera entry parameters.
+export default withOrbitPrivateRoute(withOnlineOnlyRoute(AddContactRoute));
