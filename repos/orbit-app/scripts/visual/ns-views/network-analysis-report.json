@@ -1,0 +1,591 @@
+{
+  "batch": "A2",
+  "status": "partial_candidates_only",
+  "version": {
+    "branch": "app-lane2",
+    "base": "c3a03b975e86c0ef4beddc30a8fd1f76243c5cf3",
+    "worktree": "/Users/li/orbit-lane2"
+  },
+  "boards": [
+    {
+      "board": 1,
+      "route": "/contacts/dashboard",
+      "newFiles": [
+        "NsAnalysisView",
+        "NsAnalysisScreen"
+      ],
+      "accepted": false
+    },
+    {
+      "board": 2,
+      "route": "/contacts/dashboard",
+      "newFiles": [
+        "NsAnalysisView",
+        "NsAnalysisScreen"
+      ],
+      "accepted": false
+    },
+    {
+      "board": 3,
+      "route": "/contacts/dashboard",
+      "newFiles": [
+        "NsAnalysisView",
+        "NsAnalysisScreen"
+      ],
+      "accepted": false
+    },
+    {
+      "board": 4,
+      "route": "/contacts/dashboard",
+      "newFiles": [
+        "NsAnalysisView",
+        "NsAnalysisScreen"
+      ],
+      "accepted": false
+    },
+    {
+      "board": 5,
+      "route": "/contacts/analysis/[dimension]/[bucketId]",
+      "newFiles": [
+        "NsAnalysisDrillView",
+        "NsAnalysisDrillScreen"
+      ],
+      "accepted": false
+    },
+    {
+      "board": 6,
+      "route": "/contacts/dashboard",
+      "newFiles": [
+        "NsAnalysisView",
+        "NsAnalysisScreen"
+      ],
+      "accepted": false
+    },
+    {
+      "board": 7,
+      "route": "/contacts/dashboard",
+      "newFiles": [
+        "NsAnalysisView",
+        "NsAnalysisScreen"
+      ],
+      "accepted": false
+    },
+    {
+      "board": 8,
+      "route": "/contacts/dashboard",
+      "newFiles": [
+        "NsAnalysisView",
+        "NsAnalysisScreen"
+      ],
+      "accepted": false
+    }
+  ],
+  "visual": {
+    "requiredRegions": 40,
+    "acceptedRegions": 0,
+    "attempt": {
+      "command": "gate-lane.sh app node /Users/li/work/orbit/repos/orbit-app/scripts/visual/ns-gate.mjs --suite /Users/li/orbit-lane2/repos/orbit-app/scripts/visual/ns-views/network-analysis.json --only analysis-1,analysis-8 --metro-port 8094 --udid B75795F2-B563-49BB-B8FA-47A74475C9FB --out /tmp/orbit-A2/gate-1",
+      "error": "OPEN_PATH_NOT_CONSUMED",
+      "targetScreenshotAccepted": false,
+      "log": "/tmp/orbit-A2/gate-1.log"
+    },
+    "regions": [
+      {
+        "key": "analysis-1-light-page",
+        "board": 1,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-1-dark-page",
+        "board": 1,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-1-y600-light-page",
+        "board": 1,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-1-y600-dark-page",
+        "board": 1,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-2-light-page",
+        "board": 2,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-2-dark-page",
+        "board": 2,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-2-y600-light-page",
+        "board": 2,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-2-y600-dark-page",
+        "board": 2,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-3-light-page",
+        "board": 3,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-3-dark-page",
+        "board": 3,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-3-y600-light-page",
+        "board": 3,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-3-y600-dark-page",
+        "board": 3,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-3-y1200-light-page",
+        "board": 3,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-3-y1200-dark-page",
+        "board": 3,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-3-y1800-light-page",
+        "board": 3,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-3-y1800-dark-page",
+        "board": 3,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-4-light-page",
+        "board": 4,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-4-dark-page",
+        "board": 4,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-4-y600-light-page",
+        "board": 4,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-4-y600-dark-page",
+        "board": 4,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-4-y1200-light-page",
+        "board": 4,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-4-y1200-dark-page",
+        "board": 4,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-4-y1800-light-page",
+        "board": 4,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-4-y1800-dark-page",
+        "board": 4,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-5-light-page",
+        "board": 5,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-5-dark-page",
+        "board": 5,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-5-y600-light-page",
+        "board": 5,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-5-y600-dark-page",
+        "board": 5,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-6-light-page",
+        "board": 6,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-6-dark-page",
+        "board": 6,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-6-y600-light-page",
+        "board": 6,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-6-y600-dark-page",
+        "board": 6,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-6-y1200-light-page",
+        "board": 6,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-6-y1200-dark-page",
+        "board": 6,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-7-light-page",
+        "board": 7,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-7-dark-page",
+        "board": 7,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-7-y600-light-page",
+        "board": 7,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-7-y600-dark-page",
+        "board": 7,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-8-light-page",
+        "board": 8,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      },
+      {
+        "key": "analysis-8-dark-page",
+        "board": 8,
+        "status": "not_verified",
+        "raw": null,
+        "overBands": null,
+        "attributions": [],
+        "measurement3x": null
+      }
+    ],
+    "extraction": "/tmp/orbit-A2/fixed-b{1..8}-{light,dark}.{txt,png}",
+    "triptych": "unavailable: no native target screenshot accepted",
+    "rasterAttributions": 0,
+    "dataAttributions": 0
+  },
+  "data": {
+    "viewAndLock": "useNetworkAnalysisViewLocalFirst; NETWORK_ANALYSIS_UNLOCK_CONTACTS remains shared/unchanged",
+    "lockedNames": "useLocalContacts, real local names and avatars",
+    "snapshot": "useNetworkSnapshot(language), verified open count only; manual recomputeNetworkSnapshot on user action; tests stub all writes",
+    "planName": "existing usePlanApi().summary()",
+    "noPlanContext": "existing profile page copy, seeking only consumed by view",
+    "strength": "existing contact summary tierGroupCounts, no invented history",
+    "opportunities": "all non-skipped plan needs (including fully covered), snapshot gap when available, fallback count sentence, reconnect/stalled through existing people hooks",
+    "insight": "existing goal-related local directory, query/sort and bounded progressive display; ja insightPreview uses en",
+    "drill": "existing local first page/server page/readNetworkAnalysisPage, cursor continuation on scroll, stale sort response rejection; original dimension/bucket parsing and networkListHref kept",
+    "task": "existing POST /api/tasks category=other/plannedDate/idempotencyKey; pending duplicate guard; stubbed tests only"
+  },
+  "gaps": [
+    "No region group",
+    "No 30-day tier deltas in live data",
+    "No invented Step numbers or find-missing destination",
+    "No profile seeking/offering person counts",
+    "No candidate one-line reasons without a real source",
+    "No drill tier tabs/search/right-rail conclusions; date-only last touch is 交流",
+    "Japanese snapshot sentences come only from the existing ja read; no inferred translation",
+    "Fixture-only unsupported fields are absent from live models"
+  ],
+  "routes": {
+    "showcaseAdded": "/showcase/ns/network-analysis",
+    "dashboardSwitched": false,
+    "drillSwitched": false,
+    "graphRedirect": "untouched: /contacts/dashboard?tab=structure",
+    "legacyScreens": "retained because native acceptance is not complete; only current routes and private original tests reference them"
+  },
+  "registrations": {
+    "appRoutes": "added showcase",
+    "routeCoverage": "added showcase",
+    "offlinePages": "added fixture-only route and regenerated page-inventory",
+    "surfaces": "25 A2 consumer entries; plan factory entries explicitly inherit online_only_secret/never_local from the original plan API; no shared classifier behavior changed",
+    "auditScript": "new direct paths are inferred without a computed-path exception; A2 unregistered/invalid = 0",
+    "copyKinds": 162
+  },
+  "verification": {
+    "baseline": "29/29 /tmp/orbit-A2/baseline-tests.log",
+    "candidateAndModels": "20/20 /tmp/orbit-A2/behavior-showcase-final.log; includes actual 8 showcase variants, no reads/writes",
+    "routeAndPageRegistration": "15/15 /tmp/orbit-A2/registrations-final.log",
+    "sameSuiteBefore": "38/41 /tmp/orbit-A2/registrations-before.log; after in registrations-same-suite-final.log",
+    "sourceTypecheck": "exit 0 /tmp/orbit-A2/tsc-target-5.log (queue line is preserved)",
+    "fullTypecheck": "exit 2; final 15 diagnostics equal tsc-2 (zero additions), no A2 diagnostics; sparse Web test imports plus existing ios-scene-lifecycle-config:47; /tmp/orbit-A2/tsc-policy-final.log",
+    "readAudit": "25 global uncovered / 1 known orphan, A2 0 after the policy correction; /tmp/orbit-A2/audit-policy-final.json",
+    "copyAndIcons": "9/10, only existing agent-ledger 46 > 42; /tmp/orbit-A2/copy-icons.log",
+    "copyQa": "162 entries; 3 natural JA/ZH identical count/person labels, no kind/empty/placeholder/forbidden/length/tone/width findings; /tmp/orbit-A2/copy-qa-2.json",
+    "diffCheck": "passed",
+    "sameSuiteAfter": "40/41 (same three files as before), only scope-external native consumer audit remains; /tmp/orbit-A2/registrations-same-suite-final.log",
+    "policyRegression": "red: delegated plan readPersistence/binaryPolicy differed (/tmp/orbit-A2/policy-before.log); green:7/7 (/tmp/orbit-A2/policy-after.log); current policy + route/page registration 22/22 (/tmp/orbit-A2/policy-registrations-final.log)"
+  },
+  "attributions": [
+    "No native pixel differences have been accepted or attributed",
+    "Full tsc errors are the documented sparse-Web-test dependencies and existing iOS test error; final diagnostic set has zero additions versus tsc-2",
+    "Global read audit 25 uncovered and 1 orphan are outside A2; no A2 surface failures",
+    "Copy QA identical labels: subTotal={n}人, peopleUnit=人, colPerson=人",
+    "The discovered A2 plan-consumer policy mismatch was reproduced and fixed before commit; it is not attributed as a pre-existing failure."
+  ],
+  "needsFromShared": [
+    {
+      "action": "Enable EXPO_PUBLIC_ORBIT_REDESIGN_MOCK=open-path for the A2 Metro :8094 and restart, or explicitly authorize the prepared repair",
+      "evidence": "/tmp/orbit-A2/metro-blocker.json; process and both env files lack the flag; HTTP/bundle returns 200; gate handshake fails",
+      "dependency": "all native captures and therefore route switch/legacy deletion",
+      "preparedCommand": "/tmp/orbit-A2/repair-metro-8094.sh",
+      "rule": "RULES.md #3: new env variables go to coordinator; user restart override covers Metro down, current process is up",
+      "state": "async question pending; repair not executed"
+    },
+    {
+      "action": "Decide whether to add 人脈 strength-card すべて見る › row",
+      "evidence": "network-mobile.html board 2 note mentions link, net() DOM has no rendered row",
+      "dependency": "first-level entry; existing network files are unchanged",
+      "state": "async question pending; no invented entry"
+    }
+  ],
+  "notDone": [
+    "All 40 light/dark regions (8 boards) remain unverified",
+    "Two business routes remain on legacy screens pending native acceptance",
+    "No network entry added while the design-row decision is pending",
+    "No legacy screen deletion before route switch/acceptance",
+    "Network/network-detail native regressions not rerun; their source files are untouched"
+  ],
+  "crossEnd": {
+    "web": "read-only; no API/contract/production changes",
+    "validation": "recorded/stubbed behavior and source checks only; no paid AI, production writes, deploy or push",
+    "handoff": "Coordinator can resume native captures after the exact Metro flag repair; long boards 3/4 already have segmented suite entries"
+  },
+  "graph": {
+    "binding": "orbit-lane2 /Users/li/orbit-lane2",
+    "indexCommit": "c3a03b975e86c0ef4beddc30a8fd1f76243c5cf3",
+    "initialNamedImpact": [
+      "NsNetworkView LOW:3 direct,4 upstream,1 execution flow",
+      "NsNetworkScreen LOW:1 caller",
+      "old analysis screens UNKNOWN; actual route/test imports confirmed with rg",
+      "new NsAnalysisView HIGH:8 upstream and AnalysisCard HIGH:12; warnings issued pre-edit"
+    ],
+    "preCommit": {
+      "scope": "all",
+      "changedFiles": 23,
+      "changedSymbols": 316,
+      "affectedProcesses": 16,
+      "risk": "CRITICAL",
+      "partial": false,
+      "truncated": false,
+      "raw": "/tmp/orbit-A2/detect-before-commit-raw.json",
+      "note": "Authenticated data/commands remain represented by the existing guarded hooks; no business route switch; risk warning retained, not waived by shared axes."
+    }
+  },
+  "filesChanged": [
+    "repos/orbit-app/app/showcase/ns/network-analysis.tsx",
+    "repos/orbit-app/docs/offline/page-inventory.md",
+    "repos/orbit-app/fixtures/ns-network-analysis-mobile.ts",
+    "repos/orbit-app/scripts/page-offline-inventory.ts",
+    "repos/orbit-app/scripts/visual/ns-views/network-analysis-attribution.json",
+    "repos/orbit-app/scripts/visual/ns-views/network-analysis-report.json",
+    "repos/orbit-app/scripts/visual/ns-views/network-analysis.json",
+    "repos/orbit-app/src/data/offline-read/route-domain-inventory.ts",
+    "repos/orbit-app/src/i18n/copy-kinds.ts",
+    "repos/orbit-app/src/i18n/en/networkAnalysisNs.ts",
+    "repos/orbit-app/src/i18n/ja/networkAnalysisNs.ts",
+    "repos/orbit-app/src/i18n/zh/networkAnalysisNs.ts",
+    "repos/orbit-app/src/ns/network-analysis-components.tsx",
+    "repos/orbit-app/src/ns/pages/network-analysis/NsAnalysisDrillScreen.tsx",
+    "repos/orbit-app/src/ns/pages/network-analysis/NsAnalysisDrillView.tsx",
+    "repos/orbit-app/src/ns/pages/network-analysis/NsAnalysisScreen.tsx",
+    "repos/orbit-app/src/ns/pages/network-analysis/NsAnalysisView.tsx",
+    "repos/orbit-app/src/ns/pages/network-analysis/ns-network-analysis-model.ts",
+    "repos/orbit-app/src/ns/pages/network-analysis/ns-network-analysis-types.ts",
+    "repos/orbit-app/src/view-models/app-routes.ts",
+    "repos/orbit-app/tests/app-wide-route-coverage.test.ts",
+    "repos/orbit-app/tests/ns-network-analysis-model.test.ts",
+    "repos/orbit-app/tests/ns-network-analysis-screen.test.tsx"
+  ]
+}

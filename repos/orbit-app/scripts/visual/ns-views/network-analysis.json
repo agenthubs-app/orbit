@@ -1,0 +1,425 @@
+{
+  "attribution": "network-analysis-attribution.json",
+  "views": [
+    {
+      "id": "analysis-1",
+      "design": "network-detail-mobile.html",
+      "board": "b1",
+      "path": "/showcase/ns/network-analysis?board=1&y=0",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            680
+          ],
+          "app": [
+            47,
+            680
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-1-y600",
+      "design": "network-detail-mobile.html",
+      "board": "b1",
+      "path": "/showcase/ns/network-analysis?board=1&y=600",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            707,
+            271
+          ],
+          "app": [
+            110,
+            271
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-2",
+      "design": "network-detail-mobile.html",
+      "board": "b2",
+      "path": "/showcase/ns/network-analysis?board=2&y=0",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            680
+          ],
+          "app": [
+            47,
+            680
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-2-y600",
+      "design": "network-detail-mobile.html",
+      "board": "b2",
+      "path": "/showcase/ns/network-analysis?board=2&y=600",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            707,
+            322
+          ],
+          "app": [
+            110,
+            322
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-3",
+      "design": "network-detail-mobile.html",
+      "board": "b3",
+      "path": "/showcase/ns/network-analysis?board=3&y=0",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            680
+          ],
+          "app": [
+            47,
+            680
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-3-y600",
+      "design": "network-detail-mobile.html",
+      "board": "b3",
+      "path": "/showcase/ns/network-analysis?board=3&y=600",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            707,
+            620
+          ],
+          "app": [
+            110,
+            620
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-3-y1200",
+      "design": "network-detail-mobile.html",
+      "board": "b3",
+      "path": "/showcase/ns/network-analysis?board=3&y=1200",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1307,
+            620
+          ],
+          "app": [
+            110,
+            620
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-3-y1800",
+      "design": "network-detail-mobile.html",
+      "board": "b3",
+      "path": "/showcase/ns/network-analysis?board=3&y=1800",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1907,
+            268
+          ],
+          "app": [
+            110,
+            268
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-4",
+      "design": "network-detail-mobile.html",
+      "board": "b4",
+      "path": "/showcase/ns/network-analysis?board=4&y=0",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            680
+          ],
+          "app": [
+            47,
+            680
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-4-y600",
+      "design": "network-detail-mobile.html",
+      "board": "b4",
+      "path": "/showcase/ns/network-analysis?board=4&y=600",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            707,
+            620
+          ],
+          "app": [
+            110,
+            620
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-4-y1200",
+      "design": "network-detail-mobile.html",
+      "board": "b4",
+      "path": "/showcase/ns/network-analysis?board=4&y=1200",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1307,
+            620
+          ],
+          "app": [
+            110,
+            620
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-4-y1800",
+      "design": "network-detail-mobile.html",
+      "board": "b4",
+      "path": "/showcase/ns/network-analysis?board=4&y=1800",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1907,
+            200
+          ],
+          "app": [
+            110,
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-5",
+      "design": "network-detail-mobile.html",
+      "board": "b5",
+      "path": "/showcase/ns/network-analysis?board=5&y=0",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            680
+          ],
+          "app": [
+            47,
+            680
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-5-y600",
+      "design": "network-detail-mobile.html",
+      "board": "b5",
+      "path": "/showcase/ns/network-analysis?board=5&y=600",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            707,
+            374
+          ],
+          "app": [
+            110,
+            374
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-6",
+      "design": "network-detail-mobile.html",
+      "board": "b6",
+      "path": "/showcase/ns/network-analysis?board=6&y=0",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            680
+          ],
+          "app": [
+            47,
+            680
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-6-y600",
+      "design": "network-detail-mobile.html",
+      "board": "b6",
+      "path": "/showcase/ns/network-analysis?board=6&y=600",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            707,
+            620
+          ],
+          "app": [
+            110,
+            620
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-6-y1200",
+      "design": "network-detail-mobile.html",
+      "board": "b6",
+      "path": "/showcase/ns/network-analysis?board=6&y=1200",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1307,
+            390
+          ],
+          "app": [
+            110,
+            390
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-7",
+      "design": "network-detail-mobile.html",
+      "board": "b7",
+      "path": "/showcase/ns/network-analysis?board=7&y=0",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            680
+          ],
+          "app": [
+            47,
+            680
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-7-y600",
+      "design": "network-detail-mobile.html",
+      "board": "b7",
+      "path": "/showcase/ns/network-analysis?board=7&y=600",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            707,
+            508
+          ],
+          "app": [
+            110,
+            508
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-8",
+      "design": "network-detail-mobile.html",
+      "board": "b8",
+      "path": "/showcase/ns/network-analysis?board=8&y=0",
+      "designSnap": true,
+      "wait": 12000,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            680
+          ],
+          "app": [
+            47,
+            680
+          ]
+        }
+      ]
+    }
+  ]
+}
