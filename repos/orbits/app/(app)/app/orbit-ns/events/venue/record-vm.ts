@@ -61,6 +61,6 @@ export function recordRosterPersonVM(p:RecordRosterPerson):RecordPerson{return {
 export function recordShared(vm: RecordVM, id: string) { return vm.rounds.filter(r=>r.people.some(p=>p.id===id)); }
 export function recordPlace(vm: RecordVM, p: RecordPerson, mobile = false): NsMsg | null {
  const shared=recordShared(vm,p.id);
- if(shared.length) { const r=shared.map(r=>r.round).join("・"); return mobile||shared.length>1 ? {t:RX.shared,p:{r}} : {t:RX.sharedTable,p:{r,t:shared[0]!.table}}; }
+ if(shared.length) { const r={ja:shared.map(r=>r.round).join("・"),zh:shared.map(r=>r.round).join("・"),en:shared.map(r=>r.round).join("–")}; return mobile||shared.length>1 ? {t:shared.length>1?RX.sharedRounds:RX.shared,p:{r}} : {t:RX.sharedTable,p:{r,t:shared[0]!.table}}; }
  const table=p.tables[0]?.table; return table ? {t:{ja:"テーブル {t}",zh:"{t} 号桌",en:"Table {t}"},p:{t:table}} : null;
 }
