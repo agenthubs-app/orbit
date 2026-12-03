@@ -118,20 +118,20 @@ test("a plain-text answer after reading records is sent back once to go through 
   assert.deepEqual(result.sourceRefs, ["todo:task:t42"]);
 });
 
-test("a reply while a held item is outstanding is sent back once; a question then keeps the held plain option's key", async () => {
+test("v2 core: a reply while a held item is outstanding is delivered with the held item's question, built by code with its keys", async () => {
   const both = todo(A, "task:t50", "发合同", { dueAt: "2026-11-25T09:00:00.000Z", plannedDate: "2026-11-18" });
   const steps: Call[][] = [
     [{ args: { ops: [{ action: "update", planned_day: "2026-11-20", ref: "todo:task:t50" }] }, name: "propose_todo" }],
-    reply("已经放到确认卡上了。"),
-    [{ args: { options: [{ label: "计划日" }, { label: "截止" }], question: "改计划日还是截止？" }, name: "ask_user" }],
+    reply("好的，先确认要改哪个日期。"),
   ];
   const stub = toolStub(steps);
   const world = smallWorld();
   world.records.push(both);
   const kit = graphKit(stub.fetchImplementation, { now: "2026-11-15T01:00:00.000Z", records: recordAccessOf(world) });
   const result = await runToolsTurn(kit.deps, { actorId: A, cardPrepared: false, locale: "zh", message: "发合同那条改到周五", references: [], requestId: "agreq_held", sessionId: "session:a" } as never);
-  assert.match(toolResults(stub.bodies[2]).at(-1)!, /held, NOT on the card/u);
-  assert.equal(result.actionPreview, null);
+  assert.equal(stub.bodies.length, 2, "no send-back");
+  assert.equal(result.actionPreview, null, "the only item is held: no card");
+  assert.match(result.text, /「发合同」有计划日（2026-11-18 Wed）和截止（2026-11-25 Wed 18:00），要改哪一个？/u);
   assert.deepEqual(result.clarifications[0].options.map((option) => option.optionId), ["plannedDate", "dueAt"]);
 });
 

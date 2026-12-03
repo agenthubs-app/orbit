@@ -90,13 +90,32 @@ interface Held {
   why: string;
   ask: string;
   options?: Record<string, unknown>[];
+  /** v2 core: the question code asks the user for this item, and its options (records by ref, plain choices by id). */
+  question: HeldWords;
+  choices: { label: HeldWords; ref?: string; id?: string }[];
 }
+
+type HeldWords = { zh: string; ja: string; en: string };
+
+/** v2 core: code asks a held item's question itself (with refs) — the model's reply carries the rest of the answer. */
+const HELD_ASK = "Code asks the user this item's question (with its options) after your answer: finish with reply for everything else, do not ask it yourself and never say it is on the card. If the user's words already settle it, propose it again settled.";
 
 function done(turn: ToolTurn, count: number, held: readonly Held[] = []): Record<string, unknown> {
   const added = count - held.length;
-  for (const item of held) turn.held.push({ item: item.item, optionIds: (item.options ?? []).flatMap((option) => (typeof option.id === "string" && !option.ref ? [option.id] : [])) });
+  for (const item of held) turn.held.push({ choices: item.choices, item: item.item, optionIds: item.choices.flatMap((option) => (option.id && !option.ref ? [option.id] : [])), question: item.question });
   if (!held.length) return { card_items_so_far: turn.proposed, note: "Added to this turn's confirmation card. Nothing is written until the user presses the card's confirm button; say so, do not say it is done.", ok: true, proposed_now: count };
-  return { card_items_so_far: turn.proposed, held, note: `${added ? `${added} item(s) added to the card. ` : ""}The held item(s) are NOT on the card: do what \`ask\` says (ask_user ends the turn without a card), do not propose them differently.`, ok: added > 0, proposed_now: added };
+  const shown = held.map(({ choices: _choices, question, ...item }) => ({ ...item, question: question.en }));
+  return { card_items_so_far: turn.proposed, held: shown, note: `${added ? `${added} item(s) added to the card. ` : ""}The held item(s) are NOT on the card. ${HELD_ASK}`, ok: added > 0, proposed_now: added };
+}
+
+const quoteOf = (title: string): HeldWords => ({ en: `"${title}"`, ja: `「${title}」`, zh: `「${title}」` });
+
+/** A person option: the name, and the company when there is one. */
+function personChoice(turn: ToolTurn, ref: string): { label: HeldWords; ref: string } {
+  const view = turn.views.get(ref);
+  const name = String(view?.fields.displayName ?? ref);
+  const company = typeof view?.fields.company === "string" && view.fields.company ? view.fields.company : "";
+  return { label: { en: company ? `${name} (${company})` : name, ja: company ? `${name}（${company}）` : name, zh: company ? `${name}（${company}）` : name }, ref };
 }
 
 /** A person find_people left among several candidates this turn, not settled by the user's click. */
@@ -206,7 +225,17 @@ export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<st
     if (action === "update") {
       const movesDate = (op.planned_day !== undefined && op.planned_day !== null) || (op.due !== undefined && op.due !== null);
       if (movesDate && str(view.fields.plannedDate) && str(view.fields.dueAt) && bool(op.field_named_by_user) !== true && !turn.picked) {
-        held.push({ ask: "If the user's words say which date to move, call propose_todo again with only that field and field_named_by_user: true. Otherwise ask_user which one, with both current dates in the question and these plain options (keep their id).", item: `change to-do "${title}"`, options: [{ id: "plannedDate", label: "the planned day" }, { id: "dueAt", label: "the deadline" }], why: `this to-do has a planned day (${localWhen(view.fields.plannedDate, turn.timeZone, false)}) and a deadline (${localWhen(view.fields.dueAt, turn.timeZone)}); it is not clear which one the user means` });
+        const planned = localWhen(view.fields.plannedDate, turn.timeZone, false) ?? "";
+        const deadline = localWhen(view.fields.dueAt, turn.timeZone) ?? "";
+        const q = quoteOf(title);
+        held.push({
+          ask: `If the user's words say which date to move, call propose_todo again with only that field and field_named_by_user: true. Otherwise: ${HELD_ASK}`,
+          choices: [{ id: "plannedDate", label: { en: `The planned day (${planned})`, ja: `予定日（${planned}）`, zh: `计划日（${planned}）` } }, { id: "dueAt", label: { en: `The deadline (${deadline})`, ja: `期限（${deadline}）`, zh: `截止（${deadline}）` } }],
+          item: `change to-do "${title}"`,
+          options: [{ id: "plannedDate", label: "the planned day" }, { id: "dueAt", label: "the deadline" }],
+          question: { en: `${q.en} has a planned day (${planned}) and a deadline (${deadline}). Which one should change?`, ja: `${q.ja}には予定日（${planned}）と期限（${deadline}）があります。どちらを変えますか？`, zh: `${q.zh}有计划日（${planned}）和截止（${deadline}），要改哪一个？` },
+          why: `this to-do has a planned day (${planned}) and a deadline (${deadline}); it is not clear which one the user means`,
+        });
         continue;
       }
       const set: Record<string, string | null> = {};
@@ -248,7 +277,7 @@ export async function proposeNote(turn: ToolTurn, args: Args): Promise<Record<st
       if (!met.length) throw new ToolArgumentError("an interaction needs the people the user actually met / called / wrote to");
       const unsettled = met.map((person) => unsettledCandidates(turn, person.id)).find((group) => group !== null);
       if (unsettled) {
-        held.push({ ask: "ask_user which person the user called / met: one option per candidate, with its ref.", item: `new note "${title}"`, options: unsettled.map((ref) => ({ name: turn.views.get(ref)?.fields.displayName, ref })), why: "find_people found several people for the words the user used; a recorded call or meeting needs the user to say which one" });
+        held.push({ ask: HELD_ASK, choices: unsettled.slice(0, 5).map((ref) => personChoice(turn, ref)), item: `new note "${title}"`, options: unsettled.map((ref) => ({ name: turn.views.get(ref)?.fields.displayName, ref })), question: { en: "Which person did you mean (for the call / meeting to record)?", ja: "記録するやり取りの相手はどなたですか？", zh: "要记录的这次往来，是和哪一位？" }, why: "find_people found several people for the words the user used; a recorded call or meeting needs the user to say which one" });
         continue;
       }
       for (const person of met) if (!people.some((item) => item.id === person.id)) people.push(person);
@@ -356,7 +385,15 @@ export async function proposeContact(turn: ToolTurn, args: Args): Promise<Record
       if (!(turn.picked && !turn.picked.ref)) {
         const same = await sameNameContacts(turn, values.displayName);
         if (same.length) {
-          held.push({ ask: "ask_user whether the user means one of these saved contacts (one option per contact, with its ref) or a new person (one plain option without a ref, id create_new, e.g. «None of them — add a new contact»). If they pick a saved one and gave nothing new about them, change nothing and say so.", item: `new contact "${values.displayName}"`, options: same, why: `${same.length} saved contact(s) already have this name` });
+          const q = quoteOf(values.displayName);
+          held.push({
+            ask: `${HELD_ASK} If they pick a saved one and gave nothing new about them, change nothing and say so.`,
+            choices: [...same.slice(0, 4).map((item) => personChoice(turn, String(item.ref))), { id: "create_new", label: { en: "None of them — add a new contact", ja: "どれでもない（新しく追加）", zh: "都不是，新建一位" } }],
+            item: `new contact "${values.displayName}"`,
+            options: same,
+            question: { en: `You already have a contact named ${q.en}. Is it one of them, or a new person?`, ja: `${q.ja}という連絡先がすでにあります。その方ですか、それとも新しい方ですか？`, zh: `已经有叫${q.zh}的联系人了，是其中一位，还是新的人？` },
+            why: `${same.length} saved contact(s) already have this name`,
+          });
           continue;
         }
       }

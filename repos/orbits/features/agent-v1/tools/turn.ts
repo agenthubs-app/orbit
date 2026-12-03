@@ -62,7 +62,7 @@ export interface ToolTurn {
   /** Kinds of the @ references of this message that are not accessible (another account's, revoked): no listing of that kind looks for them. */
   unavailableKinds: Set<string>;
   /** Items the write stage held back this turn (not on the card), with the keys of the plain options their question offers. */
-  held: { item: string; optionIds: string[] }[];
+  held: { item: string; optionIds: string[]; question?: { zh: string; ja: string; en: string }; choices?: { label: { zh: string; ja: string; en: string }; ref?: string; id?: string }[] }[];
   /** v2 core: refs that appeared in earlier turns of this conversation (citable after the same ownership check). */
   earlierRefs: Set<string>;
 }

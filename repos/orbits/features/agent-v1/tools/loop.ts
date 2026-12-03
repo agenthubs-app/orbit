@@ -122,6 +122,7 @@ function readLine(read: TurnLog["reads"][number]): string {
 function stateText(turn: ToolTurn, references: readonly { id: string; type: string; name: string; accessible?: boolean }[], cards: readonly ToolCardRecord[], history: readonly ContextMessage[] = []): string {
   const lines: string[] = [...timeLines(turn, history)];
   const state = turn.sessionState;
+  if (state?.pendingQuestion?.options.length) lines.push(`Options of your previous question: ${state.pendingQuestion.options.map((option, index) => `${index + 1}. ${option.label}${option.ref ? ` (${option.ref})` : ""}`).join("; ")}`);
   if (references.length) lines.push(`@ references in this message: ${references.map((item) => (item.accessible === false ? `a ${kindOfReference(item.type)} that is NOT available (another account's, deleted or no longer readable)` : `${item.name} (${kindOfReference(item.type)}:${item.id})`)).join("; ")}`);
   if (references.some((item) => item.accessible === false)) lines.push("An @ reference that is not available: tell the user it cannot be opened now and they may pick it again; answer the rest from what is available. Do not list or search other records to find it or guess its content.");
   if (state?.shownList?.items.length) lines.push(`Last list shown to the user, in order: ${state.shownList.items.slice(0, 20).map((item, index) => `${index + 1}. ${item.name} (${item.type}:${item.id})`).join("; ")}`);
@@ -532,16 +533,22 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     const read = memo ? `\n[what this turn read (from code): ${memo.reads.length ? memo.reads.join("; ") : "no records"}]` : "";
     messages.push({ content: `${message.role === "assistant" ? message.text.slice(0, 1200) : message.text}${refs}${read}`, role: message.role });
   }
-  messages.push({ content: extras.picked ? `(The user clicked an option you offered: "${extras.picked.label}"${extras.picked.ref ? ` = ${extras.picked.ref}` : ""}. Original message: ${input.message})` : input.message, role: "user" });
+  // v2 core: a typed answer that matches exactly one option of the previous question is taken like a click
+  const pending = turn.sessionState?.pendingQuestion;
+  const typed = !extras.picked && pending && pending.requestId !== input.requestId ? typedOption(input.message, pending.options) : null;
+  if (typed) {
+    turn.picked = { label: typed.label, ...(typed.ref ? { ref: typed.ref } : {}) };
+    emitTrace({ type: "tools.typed_answer_matched" });
+  }
+  messages.push({ content: extras.picked ? `(The user clicked an option you offered: "${extras.picked.label}"${extras.picked.ref ? ` = ${extras.picked.ref}` : ""}. Original message: ${input.message})` : typed ? `${input.message}\n(This answers your previous question: it matches the option "${typed.label}"${typed.ref ? ` = ${typed.ref}` : ""}${typed.id ? ` (id ${typed.id})` : ""}, the same as a click on it.)` : input.message, role: "user" });
   emitTrace({ engine: "tools", prompt: TOOLS_PROMPT_VERSION, type: "tools.turn_started" });
 
   let modelCalls = 0;
   let toolCalls = 0;
   let built: Built | null = null;
-  let asked: { question: string; options: { label: string; ref?: string; id?: string }[] } | null = null;
+  let asked: Asked | null = null;
   let repaired = false;
   let textSentBack = false;
-  let heldSentBack = false;
   let failure: string | null = null;
   let failures = 0;
   let budgetNoted = false;
@@ -595,7 +602,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
           messages.push({ content: JSON.stringify({ error: "reply arguments are not valid JSON" }), role: "tool", tool_call_id: call.id });
           continue;
         }
-        await admitEarlierRefs(turn, citedRefsOf(args));
+        await admitEarlierRefs(turn, [...citedRefsOf(args), ...optionRefsOf(args.ask)]);
         const candidate = buildReply(turn, args, fallbackLanguage, result.content);
         if (candidate.dropped.length) emitTrace({ dropped: candidate.dropped, type: "tools.citation_dropped" });
         // A stated total that contradicts the kind's total read this turn is sent back once — never on the last call.
@@ -607,49 +614,49 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
           messages.push({ content: JSON.stringify({ error: `the answer states ${wrong.join(", ")} as a total, but the totals read this turn are ${turn.totals.map((item) => `${item.tool}=${item.total}`).join(", ")}. Correct that total (or say how many of how many you read) and call reply again.` }), role: "tool", tool_call_id: call.id });
           continue;
         }
-        const outstanding = turn.held.filter((item) => !turn.proposed.includes(item.item)).map((item) => item.item);
-        if (outstanding.length && !heldSentBack && modelCalls < limits.modelCalls && Date.now() < deadline - 5_000) {
-          heldSentBack = true;
-          emitTrace({ held: outstanding, type: "tools.held_reply_sent_back" });
-          messages.push({ content: JSON.stringify({ error: `held, NOT on the card: ${[...new Set(outstanding)].join("; ")}. Do what the held item's ask says (usually ask_user with its options, which ends the turn without a card), or, if the user's words already settle it, propose it again settled. Never say a held item is on the card.` }), role: "tool", tool_call_id: call.id });
-          continue;
-        }
         if (!candidate.blocks.length) {
           messages.push({ content: JSON.stringify({ error: "the reply has no text; give at least a conclusion block" }), role: "tool", tool_call_id: call.id });
           continue;
         }
+        // v2 core: the answer and ONE question in the same turn — a held item's question (built by code, with refs)
+        // first; otherwise the reply's own optional ask.
+        let question = heldQuestion(turn, candidate.language);
+        if (!question && args.ask !== undefined && args.ask !== null) {
+          const own = questionOf(turn, args.ask);
+          if ("error" in own) {
+            draft = candidate;
+            messages.push({ content: JSON.stringify({ error: `ask: ${own.error}` }), role: "tool", tool_call_id: call.id });
+            continue;
+          }
+          question = { ...own, source: "reply" };
+        }
         built = candidate;
+        asked = question;
+        if (question) emitTrace({ source: question.source, type: "tools.answer_with_question" });
         messages.push({ content: "{\"ok\":true}", role: "tool", tool_call_id: call.id });
         continue;
       }
       if (call.function.name === ASK_USER.function.name) {
-        let args: { question?: unknown; options?: unknown } = {};
+        let args: unknown = {};
         try {
-          args = JSON.parse(call.function.arguments || "{}") as typeof args;
+          args = JSON.parse(call.function.arguments || "{}") as unknown;
         } catch {
           // handled below
         }
-        const options = (Array.isArray(args.options) ? args.options : []).flatMap((item) => {
-          const option = item as { label?: unknown; ref?: unknown; id?: unknown };
-          const id = typeof option?.id === "string" && OPTION_KEY.test(option.id) ? option.id : undefined;
-          const ref = typeof option?.ref === "string" && option.ref ? option.ref : undefined;
-          return typeof option?.label === "string" && option.label.trim() ? [{ label: option.label.trim(), ...(ref ? { ref } : {}), ...(!ref && id ? { id } : {}) } as { label: string; ref?: string; id?: string }] : [];
-        });
-        // The same record on several options is not a choice between records (e.g. which date of one to-do to move): those options are plain choices.
-        await admitEarlierRefs(turn, options.flatMap((option) => (option.ref ? [option.ref] : [])));
-        const repeated = new Set(options.flatMap((option, index) => (option.ref && options.findIndex((other) => other.ref === option.ref) !== index ? [option.ref] : [])));
-        for (const option of options) if (option.ref && repeated.has(option.ref)) delete option.ref;
-        const unknown = options.filter((option) => option.ref && !turn.views.has(option.ref));
-        if (typeof args.question !== "string" || !args.question.trim() || unknown.length) {
-          messages.push({ content: JSON.stringify({ error: unknown.length ? `options may only point at records returned by a function this turn; not: ${unknown.map((item) => item.ref).join(", ")}` : "question is required" }), role: "tool", tool_call_id: call.id });
+        // a held item's question is asked as code built it (its options keep their refs and keys)
+        const held = heldQuestion(turn, fallbackLanguage);
+        if (held) {
+          asked = held;
+          messages.push({ content: "{\"ok\":true}", role: "tool", tool_call_id: call.id });
           continue;
         }
-        // A held item's question offers plain choices with keys; when the model dropped the keys but kept the same
-        // number of plain choices, they get the keys in the order the function gave them.
-        const keyed = [...turn.held].reverse().find((item) => item.optionIds.length && !turn.proposed.includes(item.item));
-        const plain = options.filter((option) => !option.ref);
-        if (keyed && plain.length === keyed.optionIds.length && plain.every((option) => !option.id)) plain.forEach((option, index) => (option.id = keyed.optionIds[index]));
-        asked = { options: options.slice(0, 5), question: args.question.trim() };
+        await admitEarlierRefs(turn, optionRefsOf(args));
+        const own = questionOf(turn, args);
+        if ("error" in own) {
+          messages.push({ content: JSON.stringify({ error: own.error }), role: "tool", tool_call_id: call.id });
+          continue;
+        }
+        asked = { ...own, source: "ask_user" };
         messages.push({ content: "{\"ok\":true}", role: "tool", tool_call_id: call.id });
         continue;
       }
@@ -669,6 +676,71 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     built = draft;
   }
   return deliver(turn, input, { asked, built, earlierCards: cards, failure, fallbackLanguage, log, modelCalls, toolCalls });
+}
+
+/* ── questions (v2 core) ───────────────────────────────────────────── */
+
+interface Asked {
+  question: string;
+  options: { label: string; ref?: string; id?: string }[];
+  /** held: built by code for an item a function held; reply: the reply's own ask; ask_user: a question alone. */
+  source: "held" | "reply" | "ask_user";
+}
+
+/** The first held item not settled since, as code asks it: its question and options (records by ref, plain choices by key). */
+function heldQuestion(turn: ToolTurn, language: Language): Asked | null {
+  const item = turn.held.find((held) => held.question && held.choices?.length && !turn.proposed.includes(held.item));
+  if (!item?.question || !item.choices) return null;
+  const options = item.choices.filter((choice) => !choice.ref || turn.views.has(choice.ref)).slice(0, 5).map((choice) => ({ label: choice.label[language], ...(choice.ref ? { ref: choice.ref } : {}), ...(choice.id && !choice.ref ? { id: choice.id } : {}) }));
+  return { options, question: item.question[language], source: "held" };
+}
+
+function optionRefsOf(raw: unknown): string[] {
+  const options = raw && typeof raw === "object" ? (raw as { options?: unknown }).options : undefined;
+  return Array.isArray(options) ? options.flatMap((item) => (item && typeof (item as { ref?: unknown }).ref === "string" ? [(item as { ref: string }).ref] : [])) : [];
+}
+
+/** A question the model wrote (ask_user, or reply's ask): options point only at records read (or cited earlier) this turn. */
+function questionOf(turn: ToolTurn, raw: unknown): Omit<Asked, "source"> | { error: string } {
+  const args = (raw && typeof raw === "object" ? raw : {}) as { question?: unknown; options?: unknown };
+  const options = (Array.isArray(args.options) ? args.options : []).flatMap((item) => {
+    const option = item as { label?: unknown; ref?: unknown; id?: unknown };
+    const id = typeof option?.id === "string" && OPTION_KEY.test(option.id) ? option.id : undefined;
+    const ref = typeof option?.ref === "string" && option.ref ? option.ref : undefined;
+    return typeof option?.label === "string" && option.label.trim() ? [{ label: option.label.trim(), ...(ref ? { ref } : {}), ...(!ref && id ? { id } : {}) } as { label: string; ref?: string; id?: string }] : [];
+  });
+  // The same record on several options is not a choice between records (e.g. which date of one to-do to move): those options are plain choices.
+  const repeated = new Set(options.flatMap((option, index) => (option.ref && options.findIndex((other) => other.ref === option.ref) !== index ? [option.ref] : [])));
+  for (const option of options) if (option.ref && repeated.has(option.ref)) delete option.ref;
+  const unknown = options.filter((option) => option.ref && !turn.views.has(option.ref));
+  if (unknown.length) return { error: `options may only point at records returned by a function this turn; not: ${unknown.map((item) => item.ref).join(", ")}` };
+  if (typeof args.question !== "string" || !args.question.trim()) return { error: "question is required" };
+  return { options: options.slice(0, 5), question: args.question.trim() };
+}
+
+const normalized = (text: string) => text.normalize("NFKC").toLocaleLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
+const ORDINAL = /^(?:第|no)?([1-5一二三四五])(?:个|個|位|项|項|条|條|つ目|番目?|番)?$/u;
+
+/**
+ * A typed answer to the previous question: the one option whose label it is (or that holds it / is held by it, at least
+ * two characters, only one option), or "第二个 / 2" by position. Null when it matches none or several.
+ */
+export function typedOption<T extends { label: string; ref?: string; id?: string }>(message: string, options: readonly T[]): T | null {
+  const said = normalized(message);
+  if (!said || !options.length) return null;
+  const exact = options.filter((option) => normalized(option.label) === said);
+  if (exact.length === 1) return exact[0];
+  const position = said.match(ORDINAL)?.[1];
+  if (position) {
+    const index = "1一".includes(position) ? 0 : "2二".includes(position) ? 1 : "3三".includes(position) ? 2 : "4四".includes(position) ? 3 : 4;
+    return options[index] ?? null;
+  }
+  if ([...said].length < 2) return null;
+  const partial = options.filter((option) => {
+    const label = normalized(option.label);
+    return label.length >= 2 && (label.includes(said) || said.includes(label));
+  });
+  return partial.length === 1 ? partial[0] : null;
 }
 
 /* ── earlier turns (v2 core) ───────────────────────────────────────── */
@@ -783,17 +855,22 @@ async function supersedeEarlier(turn: ToolTurn, input: AgentGraphInput, earlier:
   return `之前那张同一项的确认卡已作废，以这张为准。${left.length ? `旧卡上的${quote(left)}不在新卡上，还需要的话请再说一次。` : ""}`;
 }
 
-async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: { question: string; options: { label: string; ref?: string; id?: string }[] } | null; built: Built | null; earlierCards: readonly ToolCardRecord[]; failure: string | null; fallbackLanguage: Language; log: TurnLog; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
+async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: Asked | null; built: Built | null; earlierCards: readonly ToolCardRecord[]; failure: string | null; fallbackLanguage: Language; log: TurnLog; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
   const deps = turn.deps;
   let built = outcome.built;
   const asked = outcome.asked;
   const language = built?.language ?? outcome.fallbackLanguage;
   if (!built && !asked) built = { blocks: [{ text: FAILED[language], type: "paragraph" }], dropped: [], language, refs: [], text: FAILED[language] };
-  // ONE card for every proposal of the turn (not when the turn ended in a question).
+  // ONE card for every proposal of the turn. v2 core: with a question, the settled items still go on the card — not
+  // after ask_user (nothing answerable) and not when an item touches a record the question offers (it depends on it).
   let actionPreview: AgentActionPreviewContract | null = null;
   let cardLine: string | null = null;
   let replaced: string | null = null;
-  if (turn.intents.length && !asked && deps.cards) {
+  const intentsText = JSON.stringify(turn.intents);
+  const dependsOnQuestion = Boolean(asked?.options.some((option) => option.ref && intentsText.includes(option.ref.slice(option.ref.indexOf(":") + 1))));
+  const cardWithQuestion = !asked || asked.source === "held" || (asked.source === "reply" && !dependsOnQuestion);
+  if (!cardWithQuestion && turn.intents.length) emitTrace({ source: asked?.source, type: "tools.card_waits_for_question" });
+  if (turn.intents.length && cardWithQuestion && deps.cards) {
     try {
       actionPreview = await deps.cards.freeze({ intents: turn.intents, locale: input.locale === language || !["zh", "ja", "en"].includes(language) ? input.locale : language, requestId: input.requestId, sessionId: input.sessionId });
       if (actionPreview) cardLine = cardLineOf(actionPreview, language);
@@ -852,13 +929,13 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
     status: actionPreview ? "awaiting_confirmation" : asked ? "awaiting_clarification" : outcome.built ? "answered" : "failed",
     ...(outcome.failure && !outcome.built && !asked ? { reason: outcome.failure === "timeout" ? "budget" : "model_error" } : {}),
   }];
-  await rememberTurn(turn, input, sourceRefs, actionPreview, { asked: Boolean(asked), reads: outcome.log.reads }).catch((error: unknown) => emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.session_state" }));
+  await rememberTurn(turn, input, sourceRefs, actionPreview, { asked, reads: outcome.log.reads }).catch((error: unknown) => emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.session_state" }));
   emitTrace({ asked: Boolean(asked), card: Boolean(actionPreview), cited: sourceRefs.length, modelCalls: outcome.modelCalls, toolCalls: outcome.toolCalls, type: "tools.turn_finished" });
   return { actionPreview, basis, blocks, cardLine, clarifications, language, modelCalls: outcome.modelCalls, partResults, sourceRefs, status: waiting ? "waiting_user" : "completed", text, toolCalls: outcome.toolCalls, web: { pages: turn.web.pages, queries: turn.web.queries } };
 }
 
 /** The session state the next turn's conversation state is built from (lists shown, people mentioned, cards). */
-async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: readonly string[], card: AgentActionPreviewContract | null, done: { asked: boolean; reads: TurnLog["reads"] }): Promise<void> {
+async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: readonly string[], card: AgentActionPreviewContract | null, done: { asked: Asked | null; reads: TurnLog["reads"] }): Promise<void> {
   const now = turn.now;
   const state: AgentSessionState = turn.sessionState ?? emptySessionState(input.sessionId, now);
   const named = (ref: string): NamedRecordRef | null => {
@@ -871,7 +948,9 @@ async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: reado
   const people = [...cited, ...turn.lastListed.slice(0, 3)].filter((ref) => ref.startsWith("contact:")).map(named).filter((item): item is NamedRecordRef => item !== null);
   if (people.length) state.lastMentioned = [...people, ...state.lastMentioned.filter((old) => !people.some((item) => item.id === old.id))].slice(0, 10);
   // v2 core: what this turn read and returned, for the next turns' history lines and citations
-  const memo: ToolTurnMemo = { asked: done.asked, at: now, reads: done.reads.filter((read) => !read.name.startsWith("propose_")).slice(0, 12).map(readLine), refs: [...turn.views.keys()].slice(0, 60), requestId: input.requestId };
+  // a typed answer next turn that matches one of these options is taken like a click
+  state.pendingQuestion = done.asked?.options.length ? { at: now, options: done.asked.options.map((option) => ({ label: option.label, ...(option.ref ? { ref: option.ref } : {}), ...(option.id ? { id: option.id } : {}) })), requestId: input.requestId } : null;
+  const memo: ToolTurnMemo = { asked: Boolean(done.asked), at: now, reads: done.reads.filter((read) => !read.name.startsWith("propose_")).slice(0, 12).map(readLine), refs: [...turn.views.keys()].slice(0, 60), requestId: input.requestId };
   state.toolTurns = [...(state.toolTurns ?? []).filter((item) => item.requestId !== input.requestId), memo].slice(-10);
   if (card) state.toolCards = [...(state.toolCards ?? []).filter((item) => item.requestId !== input.requestId), { at: now, requestId: input.requestId }].slice(-10);
   state.updatedAt = now;

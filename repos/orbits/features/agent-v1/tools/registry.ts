@@ -71,11 +71,14 @@ export const WRITE_TOOLS: ToolSpec[] = ([
   fn("propose_undo", "Propose undoing a confirmed card of this conversation (the last one by default), as a new confirmation card.", { card: s("string", "the card's request id from the conversation state (optional)") }),
 ] as ToolSpec[]).map(closed);
 
-export const ASK_USER: ToolSpec = fn("ask_user", "Ask the user one short question and end the turn. Options are records returned by a function this turn (give their ref) or plain choices. Use only when you cannot go on without the answer.", { options: s("array", "2–5 options", { items: { properties: { id: s("string", "for a plain choice: the key a function gave for it (e.g. in held options), if any"), label: s("string"), ref: s("string", "a record ref returned this turn") }, required: ["label"], type: "object" } }), question: s("string") }, ["question"]);
+const QUESTION_OPTIONS = s("array", "2–5 options", { items: { properties: { id: s("string", "for a plain choice: the key a function gave for it (e.g. in held options), if any"), label: s("string"), ref: s("string", "a record ref returned this turn") }, required: ["label"], type: "object" } });
+
+export const ASK_USER: ToolSpec = fn("ask_user", "Ask the user one short question and end the turn, when nothing can be answered or done without the answer (no card this turn). When part of the message can be answered or done now, use reply with ask instead. Options are records returned by a function this turn (give their ref) or plain choices.", { options: QUESTION_OPTIONS, question: s("string") }, ["question"]);
 
 export const REPLY: ToolSpec = fn("reply", "Give the final answer and end the turn. Write it in the user's language. Put the records you talk about as refs in a records block so the user gets cards.", {
   blocks: s("array", "the answer in order", { items: { properties: { items: s("array", "for points: [{head?, text}]", { items: { properties: { head: s("string"), text: s("string") }, type: "object" } }), refs: refs("for records: refs returned by functions this turn"), text: s("string", "for conclusion / paragraph"), type: s("string", "conclusion (first sentence, the answer itself) | paragraph | points | records") }, required: ["type"], type: "object" } }),
   language: s("string", "zh | ja | en — the language of the user's message"),
+  ask: { description: "optional: ONE question about the part you could not settle, asked after the answer (the answered part goes in blocks; items already proposed stay on the card — do not propose an item that depends on this question)", properties: { options: QUESTION_OPTIONS, question: s("string") }, required: ["question"], type: "object" },
 }, ["language", "blocks"]);
 
 type Handler = (turn: ToolTurn, args: Args) => Promise<unknown>;
