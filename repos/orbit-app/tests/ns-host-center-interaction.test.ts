@@ -66,8 +66,8 @@ test.before(async () => {
 import { createRoot } from "react-dom/client";
 import { UiPortalHost } from "./src/components/ui/Portal";
 import { ToastProvider } from "./src/components/ui/Toast";
-import { NsHostCenterScreen } from "./src/ns/pages/host-center/NsHostCenterScreen";
-createRoot(document.getElementById("root")).render(<UiPortalHost><ToastProvider><NsHostCenterScreen /></ToastProvider></UiPortalHost>);
+import CenterRoute from "./app/events/center";
+createRoot(document.getElementById("root")).render(<UiPortalHost><ToastProvider><CenterRoute /></ToastProvider></UiPortalHost>);
 `, [{
     name: "host-center-transport",
     setup(plugin) {
