@@ -166,7 +166,7 @@ test("QA-B4: the people list opens on a tab that has people, not an empty 待审
 
 test("routes: R17 screens behind the right gates; old operations pages redirect to ?seg=", () => {
   const read = (path: string) => readFileSync(new URL(`../app/${path}`, import.meta.url), "utf8");
-  assert.match(read("events/center.tsx"), /withOrbitPrivateRoute\(withOnlineOnlyRoute\(HostCenterScreen\)\)/);
+  assert.match(read("events/center.tsx"), /withOrbitPrivateRoute\(withOnlineOnlyRoute\(NsHostCenterScreen\)\)/);
   assert.match(read("events/[id]/operations.tsx"), /withOrbitPrivateRoute\(withOnlineOnlyRoute\(HostConsoleScreen\)\)/);
   const checkIn = read("events/[id]/operations/check-in.tsx");
   assert.match(checkIn, /withOrbitPrivateRoute\(HostCheckInScreen\)/);

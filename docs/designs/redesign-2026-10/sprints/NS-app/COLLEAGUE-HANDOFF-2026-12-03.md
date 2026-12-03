@@ -76,6 +76,8 @@
 
 主机合并完 C4 / A3 / 你的 E1–E2 并推上 `chat-agent` 后会通知李；之后你**可以直接往 `chat-agent` 推**（先 `git fetch && git merge --no-edit origin/chat-agent`，不 rebase、不强推），不必再走 `app-ns-colleague` 分支。
 
+> **登记文件写法（12-03 合并时定）**：`app-routes.ts` 的 `APP_ROUTES` 请把新路由**直接插到按字母序的位置**，不要再加 `// NS colleague` 标记块和 `Array.prototype.sort.call`（主机已改成有序字面量，标记块每次合并都冲突）。`page-inventory.md` 冲突时直接 `npx tsx scripts/page-offline-inventory.ts --write` 重生成。
+
 ## 3. 分支与同步
 
 - 分支：`app-ns-colleague`，从 `origin/chat-agent` 拉出。

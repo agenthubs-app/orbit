@@ -1,0 +1,1611 @@
+{
+  "method": "在 1170 px 宽的 3× 原图上按门禁裁区对位。逐带搜索 ±6 设备像素内 RGB 绝对差最小的位移，并按三联图核对具体字形或图形边缘。",
+  "bands": [
+    {
+      "key": "empty-light-top",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0384,
+      "cause": "主催者向け说明、第一步文字的字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-light-top",
+      "band": 16,
+      "bandY": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1572,
+        1662
+      ],
+      "appDeviceY": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0309,
+      "cause": "示例活动名称和状态标签的字形及缩略图边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-light-top",
+      "band": 22,
+      "bandY": [
+        660,
+        690
+      ],
+      "designDeviceY": [
+        2112,
+        2202
+      ],
+      "appDeviceY": [
+        2121,
+        2211
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0279,
+      "cause": "最后一条示例的日期、结束标签和数值字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-dark-top",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.039,
+      "cause": "主催者向け说明、第一步文字的字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-dark-top",
+      "band": 16,
+      "bandY": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1572,
+        1662
+      ],
+      "appDeviceY": [
+        1581,
+        1671
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0284,
+      "cause": "示例活动名称和状态标签的字形及缩略图边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-dark-top",
+      "band": 22,
+      "bandY": [
+        660,
+        690
+      ],
+      "designDeviceY": [
+        2112,
+        2202
+      ],
+      "appDeviceY": [
+        2121,
+        2211
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0284,
+      "cause": "最后一条示例的日期、结束标签和数值字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-tail-light-tail",
+      "band": 10,
+      "bandY": [
+        300,
+        328
+      ],
+      "designDeviceY": [
+        3030,
+        3114
+      ],
+      "appDeviceY": [
+        2019,
+        2103
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0527,
+      "cause": "历史参与者导入说明的字形及标点边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-tail-light-tail",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        2940,
+        3030
+      ],
+      "appDeviceY": [
+        1929,
+        2019
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0506,
+      "cause": "历史参与者导入标题及正文的字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-tail-light-tab",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        3321,
+        3411
+      ],
+      "appDeviceY": [
+        2307,
+        2397
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0236,
+      "cause": "安全区对位后的胶囊页签日文字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-tail-light-tab",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        3231,
+        3321
+      ],
+      "appDeviceY": [
+        2217,
+        2307
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0208,
+      "cause": "安全区对位后的胶囊页签图标边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-tail-dark-tail",
+      "band": 10,
+      "bandY": [
+        300,
+        328
+      ],
+      "designDeviceY": [
+        3030,
+        3114
+      ],
+      "appDeviceY": [
+        2019,
+        2103
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.054,
+      "cause": "历史参与者导入说明的字形及标点边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-tail-dark-tail",
+      "band": 9,
+      "bandY": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        2940,
+        3030
+      ],
+      "appDeviceY": [
+        1929,
+        2019
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0517,
+      "cause": "历史参与者导入标题及正文的字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-tail-dark-tail",
+      "band": 0,
+      "bandY": [
+        0,
+        30
+      ],
+      "designDeviceY": [
+        2130,
+        2220
+      ],
+      "appDeviceY": [
+        1119,
+        1209
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0205,
+      "cause": "第三条示例的结束标签、日期和缩略图边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-tail-dark-tab",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        3321,
+        3411
+      ],
+      "appDeviceY": [
+        2307,
+        2397
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0249,
+      "cause": "安全区对位后的胶囊页签日文字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "empty-tail-dark-tab",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        3231,
+        3321
+      ],
+      "appDeviceY": [
+        2217,
+        2307
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0206,
+      "cause": "安全区对位后的胶囊页签图标边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-light-top",
+      "band": 19,
+      "bandY": [
+        570,
+        600
+      ],
+      "designDeviceY": [
+        1842,
+        1932
+      ],
+      "appDeviceY": [
+        1851,
+        1941
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 1,
+      "maxAxisOffset": 1,
+      "raw": 0.0721,
+      "cause": "第二行活动名中简体字、缩略图及申込数栅格化",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-light-top",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.033,
+      "cause": "下一场活动标题、日期及缩略图边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-light-top",
+      "band": 17,
+      "bandY": [
+        510,
+        540
+      ],
+      "designDeviceY": [
+        1662,
+        1752
+      ],
+      "appDeviceY": [
+        1671,
+        1761
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0312,
+      "cause": "第一行活动的日期、状态、申込数和次操作字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-light-top",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0309,
+      "cause": "匹配待办图标、期限及按钮的栅格化",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-light-top",
+      "band": 12,
+      "bandY": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1212,
+        1302
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0286,
+      "cause": "资料待办图标、说明及按钮的栅格化",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-light-top",
+      "band": 20,
+      "bandY": [
+        600,
+        630
+      ],
+      "designDeviceY": [
+        1932,
+        2022
+      ],
+      "appDeviceY": [
+        1941,
+        2031
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.026,
+      "cause": "第二行的结束标签、日期和签到数栅格化",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-dark-top",
+      "band": 19,
+      "bandY": [
+        570,
+        600
+      ],
+      "designDeviceY": [
+        1842,
+        1932
+      ],
+      "appDeviceY": [
+        1851,
+        1941
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 1,
+      "maxAxisOffset": 1,
+      "raw": 0.0711,
+      "cause": "第二行活动名中简体字、缩略图及申込数栅格化",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-dark-top",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        672,
+        762
+      ],
+      "appDeviceY": [
+        681,
+        771
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0332,
+      "cause": "下一场活动标题、日期及缩略图边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-dark-top",
+      "band": 17,
+      "bandY": [
+        510,
+        540
+      ],
+      "designDeviceY": [
+        1662,
+        1752
+      ],
+      "appDeviceY": [
+        1671,
+        1761
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0318,
+      "cause": "第一行活动的日期、状态、申込数和次操作字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-dark-top",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0291,
+      "cause": "匹配待办图标、期限及按钮的栅格化",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-dark-top",
+      "band": 12,
+      "bandY": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1212,
+        1302
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0274,
+      "cause": "资料待办图标、说明及按钮的栅格化",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-dark-top",
+      "band": 20,
+      "bandY": [
+        600,
+        630
+      ],
+      "designDeviceY": [
+        1932,
+        2022
+      ],
+      "appDeviceY": [
+        1941,
+        2031
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0259,
+      "cause": "第二行的结束标签、日期和签到数栅格化",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-tail-light-tail",
+      "band": 3,
+      "bandY": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        2340,
+        2430
+      ],
+      "appDeviceY": [
+        1074,
+        1164
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.033,
+      "cause": "招待者名单取込说明、图标和操作字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-tail-light-tab",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        3573,
+        3663
+      ],
+      "appDeviceY": [
+        2307,
+        2397
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0236,
+      "cause": "安全区对位后的胶囊页签日文字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-tail-light-tab",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        3483,
+        3573
+      ],
+      "appDeviceY": [
+        2217,
+        2307
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0208,
+      "cause": "安全区对位后的胶囊页签图标边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-tail-dark-tail",
+      "band": 3,
+      "bandY": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        2340,
+        2430
+      ],
+      "appDeviceY": [
+        1074,
+        1164
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0328,
+      "cause": "招待者名单取込说明、图标和操作字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-tail-dark-tab",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        3573,
+        3663
+      ],
+      "appDeviceY": [
+        2307,
+        2397
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0249,
+      "cause": "安全区对位后的胶囊页签日文字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "few-tail-dark-tab",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        3483,
+        3573
+      ],
+      "appDeviceY": [
+        2217,
+        2307
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0206,
+      "cause": "安全区对位后的胶囊页签图标边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-light-top",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0357,
+      "cause": "新来参与者待办说明、图标和操作字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-light-top",
+      "band": 12,
+      "bandY": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1212,
+        1302
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0302,
+      "cause": "匹配待办说明、图标和操作字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-light-top",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0258,
+      "cause": "未完成资料待办说明和操作字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-light-top",
+      "band": 22,
+      "bandY": [
+        660,
+        690
+      ],
+      "designDeviceY": [
+        2112,
+        2202
+      ],
+      "appDeviceY": [
+        2121,
+        2211
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0208,
+      "cause": "下一条活动标题及公开标签的字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-dark-top",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0364,
+      "cause": "新来参与者待办说明、图标和操作字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-dark-top",
+      "band": 12,
+      "bandY": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1212,
+        1302
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0285,
+      "cause": "匹配待办说明、图标和操作字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-dark-top",
+      "band": 14,
+      "bandY": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        1392,
+        1482
+      ],
+      "appDeviceY": [
+        1401,
+        1491
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0248,
+      "cause": "未完成资料待办说明和操作字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-dark-top",
+      "band": 22,
+      "bandY": [
+        660,
+        690
+      ],
+      "designDeviceY": [
+        2112,
+        2202
+      ],
+      "appDeviceY": [
+        2121,
+        2211
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0208,
+      "cause": "下一条活动标题及公开标签的字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-light-list",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        2835,
+        2925
+      ],
+      "appDeviceY": [
+        999,
+        1089
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 1,
+      "maxAxisOffset": 1,
+      "raw": 0.0754,
+      "cause": "第4回活动名简体字、缩略图边缘及申込数字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-light-list",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        3105,
+        3195
+      ],
+      "appDeviceY": [
+        1269,
+        1359
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.03,
+      "cause": "第7回勉強会的日期、签到人数和状态字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-light-list",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2385,
+        2475
+      ],
+      "appDeviceY": [
+        549,
+        639
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0294,
+      "cause": "第三条活动日期末尾及省略号、状态标签和申込数字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-light-list",
+      "band": 0,
+      "bandY": [
+        0,
+        30
+      ],
+      "designDeviceY": [
+        2205,
+        2295
+      ],
+      "appDeviceY": [
+        369,
+        459
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0287,
+      "cause": "第二条活动日期末尾和匹配文案的省略号及字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-light-list",
+      "band": 13,
+      "bandY": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        3375,
+        3465
+      ],
+      "appDeviceY": [
+        1539,
+        1629
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0256,
+      "cause": "10月交流会日期、会场及签到人数的字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-light-list",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        2925,
+        3015
+      ],
+      "appDeviceY": [
+        1089,
+        1179
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.023,
+      "cause": "第4回活动的状态、日期与会后跟进字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-light-list",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        2745,
+        2835
+      ],
+      "appDeviceY": [
+        909,
+        999
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0226,
+      "cause": "年会活动的未公开说明及定员字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-dark-list",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        2835,
+        2925
+      ],
+      "appDeviceY": [
+        999,
+        1089
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 1,
+      "maxAxisOffset": 1,
+      "raw": 0.0744,
+      "cause": "第4回活动名简体字、缩略图边缘及申込数字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-dark-list",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2385,
+        2475
+      ],
+      "appDeviceY": [
+        549,
+        639
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0303,
+      "cause": "第三条活动日期末尾及省略号、状态标签和申込数字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-dark-list",
+      "band": 0,
+      "bandY": [
+        0,
+        30
+      ],
+      "designDeviceY": [
+        2205,
+        2295
+      ],
+      "appDeviceY": [
+        369,
+        459
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0291,
+      "cause": "第二条活动日期末尾和匹配文案的省略号及字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-dark-list",
+      "band": 10,
+      "bandY": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        3105,
+        3195
+      ],
+      "appDeviceY": [
+        1269,
+        1359
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0289,
+      "cause": "第7回勉強会的日期、签到人数和状态字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-dark-list",
+      "band": 13,
+      "bandY": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        3375,
+        3465
+      ],
+      "appDeviceY": [
+        1539,
+        1629
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0247,
+      "cause": "10月交流会日期、会场及签到人数的字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-dark-list",
+      "band": 16,
+      "bandY": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        3645,
+        3735
+      ],
+      "appDeviceY": [
+        1809,
+        1899
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0233,
+      "cause": "大阪活动中止日期及通知人数的字形边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-dark-list",
+      "band": 8,
+      "bandY": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        2925,
+        3015
+      ],
+      "appDeviceY": [
+        1089,
+        1179
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0229,
+      "cause": "第4回活动的状态、日期与会后跟进字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-dark-list",
+      "band": 6,
+      "bandY": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        2745,
+        2835
+      ],
+      "appDeviceY": [
+        909,
+        999
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0228,
+      "cause": "年会活动的未公开说明及定员字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-dark-list",
+      "band": 5,
+      "bandY": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        2655,
+        2745
+      ],
+      "appDeviceY": [
+        819,
+        909
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0214,
+      "cause": "年会活动的下书き状态、会场及定员字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-middle-dark-list",
+      "band": 3,
+      "bandY": [
+        90,
+        120
+      ],
+      "designDeviceY": [
+        2475,
+        2565
+      ],
+      "appDeviceY": [
+        639,
+        729
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0205,
+      "cause": "第三条活动的下一步说明字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-tail-light-tab",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        5034,
+        5124
+      ],
+      "appDeviceY": [
+        2307,
+        2397
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0236,
+      "cause": "安全区对位后的胶囊页签日文字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-tail-light-tab",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        4944,
+        5034
+      ],
+      "appDeviceY": [
+        2217,
+        2307
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0208,
+      "cause": "安全区对位后的胶囊页签图标边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-tail-dark-tail",
+      "band": 5,
+      "bandY": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        4347,
+        4437
+      ],
+      "appDeviceY": [
+        1620,
+        1710
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0209,
+      "cause": "新活动及主催者页卡片的多行文案栅格化",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-tail-dark-tail",
+      "band": 7,
+      "bandY": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        4527,
+        4617
+      ],
+      "appDeviceY": [
+        1800,
+        1890
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0203,
+      "cause": "结束统计标题和直近场次字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-tail-dark-tab",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        5034,
+        5124
+      ],
+      "appDeviceY": [
+        2307,
+        2397
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0249,
+      "cause": "安全区对位后的胶囊页签日文字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "many-tail-dark-tab",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        4944,
+        5034
+      ],
+      "appDeviceY": [
+        2217,
+        2307
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0206,
+      "cause": "安全区对位后的胶囊页签图标边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "loading-light-tab",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2391,
+        2481
+      ],
+      "appDeviceY": [
+        2307,
+        2397
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0236,
+      "cause": "安全区对位后的胶囊页签日文字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "loading-light-tab",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        2301,
+        2391
+      ],
+      "appDeviceY": [
+        2217,
+        2307
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0208,
+      "cause": "安全区对位后的胶囊页签图标边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "loading-dark-tab",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2391,
+        2481
+      ],
+      "appDeviceY": [
+        2307,
+        2397
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0249,
+      "cause": "安全区对位后的胶囊页签日文字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "loading-dark-tab",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        2301,
+        2391
+      ],
+      "appDeviceY": [
+        2217,
+        2307
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0206,
+      "cause": "安全区对位后的胶囊页签图标边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "error-light-tab",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2391,
+        2481
+      ],
+      "appDeviceY": [
+        2307,
+        2397
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0236,
+      "cause": "安全区对位后的胶囊页签日文字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "error-light-tab",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        2301,
+        2391
+      ],
+      "appDeviceY": [
+        2217,
+        2307
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0208,
+      "cause": "安全区对位后的胶囊页签图标边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "error-dark-page",
+      "band": 15,
+      "bandY": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        1482,
+        1572
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0213,
+      "cause": "创建及主催者页面卡片上的两行说明字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "error-dark-tab",
+      "band": 2,
+      "bandY": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2391,
+        2481
+      ],
+      "appDeviceY": [
+        2307,
+        2397
+      ],
+      "dxDevicePixels": -1,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 1,
+      "raw": 0.0249,
+      "cause": "安全区对位后的胶囊页签日文字形",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    },
+    {
+      "key": "error-dark-tab",
+      "band": 1,
+      "bandY": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        2301,
+        2391
+      ],
+      "appDeviceY": [
+        2217,
+        2307
+      ],
+      "dxDevicePixels": 0,
+      "dyDevicePixels": 0,
+      "maxAxisOffset": 0,
+      "raw": 0.0206,
+      "cause": "安全区对位后的胶囊页签图标边缘",
+      "evidenceRoot": "/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E3-final-candidate/center"
+    }
+  ]
+}
