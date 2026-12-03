@@ -116,7 +116,8 @@ export function savedObservation(caseDir: string, testCase: EvalCase, patches: R
     status: String(after.status ?? ""),
   })).sort((left, right) => left.receivedSeq - right.receivedSeq);
   const known = new Set(Object.values(idMap));
-  const answers: Observation["answers"] = [];
+  // answers the runner took outside the protocol-3 entry (its own turn.assistant events), then the result documents'
+  const answers: Observation["answers"] = events.filter((event) => event.type === "turn.assistant" && event.origin === "runner").map((event) => ({ citations: Array.isArray(event.citations) ? (event.citations as string[]) : [], seq: Number(event.seq), text: String(event.text ?? "") }));
   for (const row of requests) {
     const text = row.document?.answer?.text;
     if (!text) continue;
@@ -155,7 +156,8 @@ export function savedObservation(caseDir: string, testCase: EvalCase, patches: R
     answers,
     caseId: testCase.id,
     diff: diff as never,
-    ...(requests.length ? { entry: guarded({ requests } as never, "entry") } : {}),
+    // no protocol-3 request: the case ran outside the entry (the runner then has no entry observation either)
+    entry: requests.length ? guarded({ requests } as never, "entry") : undefined,
     events,
     fixtureIdOf,
     idMap,
