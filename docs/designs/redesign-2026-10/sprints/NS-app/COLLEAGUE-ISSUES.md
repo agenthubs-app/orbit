@@ -15,3 +15,17 @@
 ## 3. 本机环境差异
 - 只有 Xcode 26.6 / iOS 26.4 模拟器，没有 iOS 27。已完成页 `network.json` 试跑 8/8 PASS，E1/E2 也没遇到简体字方框（公开页「日中创新创业协会」正常显示）。
 - GitNexus 的 MCP 索引报版本不兼容（42 / 40）；改用外置盘 CLI 索引 `GITNEXUS_HOME=/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-gitnexus`。
+
+## 4. 换新 logo：改了共用层和设计稿 kit（2026-12-03，用户明确要求）
+- 用户给了新 logo 原件 `Orbit_logo_vector.svg`（单一路径，品牌蓝 #1047D9），要求「桌面图标 + App 内顶栏都换，原色蓝 logo + 白底」。
+- 同事机改了（单独一个 `shared:` 提交）：
+  - `src/ns/orbit-logo-path.ts`（新）：从原件原样提取的 viewBox / 路径 / 颜色。
+  - `src/ns/human.tsx` 的 `NsBrandMark`：白色轨道图形 → 原件路径（仍在 62% 的框里等比居中）。
+  - `src/ns/tokens.ts`：`logoBg` 浅 `#1D1D20` / 深 `#202024` → 都改成 `#FFFFFF`；`logoRing` 不变（深色保留细线）。
+  - 设计稿 `docs/designs/redesign-2026-10/kit/ns.js` 的 `GLYPH`、`kit/ns.css` 的 logo 底色两条（浅 / 深）→ 同一份路径 + 白底。所有用 kit 的画板（手机 + 电脑）一起变。
+  - `assets/icon.png`：白底、原件等比缩放到宽 64% 居中（1024×1024，不透明）。`ios/` 被 gitignore，由 prebuild 生成，没有提交。
+- impact：`NsBrandMark` 为 CRITICAL（直接调用 `NsTabScreen`、`AuthBrand`，波及 20 个符号）。同事机已用新设计稿把 12 套带 logo 的门禁重跑（结果见 `reports/LOGO-REPORT.md`）。
+- **请主机注意**：
+  1. 合并后，主机正在做的页面门禁要用新的 kit 复跑（logo 区域会变）。
+  2. **Web 没有换**（`repos/orbits` 同事机不许改）：Web 的 `orbit-ns/kit` 副本和 Web 外壳仍是旧 logo，需要主机或 Web 会话跟进。
+  3. 桌面图标要重编开发包 / 正式包才生效。

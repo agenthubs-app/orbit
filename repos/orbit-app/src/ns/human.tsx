@@ -12,6 +12,7 @@
 import { useId } from "react";
 import { View } from "react-native";
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path, Rect } from "../components/ui/svg";
+import { ORBIT_LOGO_FILL, ORBIT_LOGO_PATH, ORBIT_LOGO_VIEWBOX } from "./orbit-logo-path";
 
 export const NS_AV_BG = ["#F6E3D3", "#DCEBD8", "#DCE5F4", "#F3DDE3", "#E9E2F4", "#F5ECCB", "#D5EBE7", "#EDE2D4"] as const;
 const AV_SET = [
@@ -109,15 +110,16 @@ export function NsHuman({ i, b, size }: { i: number; b: number; size: number }) 
   );
 }
 
-/** 顶栏 Logo（.mw-shell .lg）：28 圆角 8 的墨色块（深色 = 控件色 + 细线）+ 白色轨道图形（图形占 62%）。 */
+/**
+ * 顶栏 Logo（.mw-shell .lg）：28 圆角 8 的白色块（深色 = 加细线）+ 官方 Orbit logo 原件（品牌蓝，在 62% 的框里等比居中）。
+ * 2026-12-03 用户换新 logo：形状只用 ./orbit-logo-path 里从原件提取的路径，不重画；设计稿 kit/ns.js 的 GLYPH 同源。
+ */
 export function NsBrandMark({ bg, ring, size = 28 }: { bg: string; ring?: string | undefined; size?: number }) {
   const glyph = size * 0.62;
   return (
     <View style={{ width: size, height: size, borderRadius: size * (8 / 28), backgroundColor: bg, alignItems: "center", justifyContent: "center", ...(ring ? { boxShadow: ring } : {}) }}>
-      <Svg width={glyph} height={glyph} viewBox="0 0 32 32" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Ellipse cx={16} cy={16} rx={12.5} ry={6} transform="rotate(-28 16 16)" fill="none" stroke="#FFFFFF" strokeWidth={2.4} />
-        <Circle cx={16} cy={16} r={4.6} fill="#FFFFFF" />
-        <Circle cx={26.4} cy={10.3} r={2.4} fill="#FFFFFF" />
+      <Svg width={glyph} height={glyph} viewBox={ORBIT_LOGO_VIEWBOX} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <Path d={ORBIT_LOGO_PATH} fill={ORBIT_LOGO_FILL} />
       </Svg>
     </View>
   );
