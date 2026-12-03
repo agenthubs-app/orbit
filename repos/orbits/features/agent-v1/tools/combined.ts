@@ -18,7 +18,8 @@ import type { ReadInput } from "../../orbit-ai/data-query/read-contract";
 import { variantSpellings } from "../text/name-variants";
 import { contactQueryOf, factsExtra, factView, findPeople } from "./contacts";
 import type { ContactFact } from "./contact-query";
-import { myEvents, platformView } from "./events";
+import { catalogMatching, myEvents, ownEventsMatching } from "./events";
+import { emitTrace } from "../observability/trace";
 import { interactionsWith, linkedNotes, mentioningNotes, namesInNotes, scrubNotes, todosAbout, upcomingWith, variantKey } from "./person-facts";
 import { compact, itemOf, localWhen } from "./present";
 import { freeTime, idOf, notReadable, requireRecords, scheduleOccurrences, TODO_DATES, viewOf, type Args } from "./records";
@@ -255,9 +256,21 @@ interface KindHits {
   withheld: number;
   extra?: Record<string, unknown>;
   facts?: Map<string, ContactFact>;
+  /** v3b: how many records this kind's search read (for the trace). */
+  read?: number;
+  /** v3b: the catalog was listed whole (a store that cannot match in the query). */
+  catalogListed?: boolean;
+  /** v3b: how many public catalog events matched (they count as a hit: no other spelling is tried then). */
+  catalogTotal?: number;
 }
 
-async function searchKind(turn: ToolTurn, kind: Kind, text: string): Promise<KindHits> {
+/**
+ * v3b: the public catalog is searched only when the model asks for events, or the user's message is about events;
+ * otherwise search_records reads the user's own records only.
+ */
+const EVENT_WORDS = /活动|活動|イベント|展会|展覧|展览|展示会|研讨会|研討会|セミナー|勉強会|交流会|讲座|講座|沙龙|聚会|meetup|seminar|workshop|conference|webinar|events?\b/iu;
+
+async function searchKind(turn: ToolTurn, kind: Kind, text: string, options: { catalog: boolean } = { catalog: false }): Promise<KindHits> {
   const { records, scope } = requireRecords(turn);
   const denied = deniedOf(records);
   if (kind === "contacts") {
@@ -290,12 +303,13 @@ async function searchKind(turn: ToolTurn, kind: Kind, text: string): Promise<Kin
     const rows = counted.total ? (await records.source.page(scope, spec, null, FIRST)).filter((row) => row.userId === scope.accountId) : [];
     return { extra: { note: "Series are counted once here (not per occurrence)." }, total: counted.total, views: rows.map((row) => viewOf(SCHEDULE_DOMAIN, row)).filter((view): view is RecordView => view !== null), withheld: counted.withheld ?? 0 };
   }
-  // events: the user's own (registered, private, attended), and the public catalog's upcoming ones apart
+  // events: the user's own (registered, private, attended), matched in the query (v3b); the public catalog's upcoming
+  // ones apart, and only when asked for (a count plus the first three read)
   const counts = { withheld: 0 };
-  const own = turn.records ? await myEvents(turn, { text, which: "all" }, counts).catch(() => [] as RecordView[]) : [];
-  const words = text.toLocaleLowerCase().split(/\s+/u).filter(Boolean);
-  const catalog = records.listEvents ? (await records.listEvents().catch(() => [])).filter((event) => !event.archivedAt && !new Set(records.deniedReads?.() ?? []).has(event.eventId) && (event.lifecycleState === "published" || event.organizerActorId === turn.input.actorId)).map(platformView).filter((view) => (!view.fields.startsAt || String(view.fields.startsAt) >= turn.now) && words.every((word) => [view.fields.title, view.fields.location, view.fields.description, ...(Array.isArray(view.fields.topics) ? view.fields.topics : [])].filter((item) => typeof item === "string").join(" ").toLocaleLowerCase().includes(word))) : [];
-  return { extra: { catalog_upcoming: catalog.length, catalog_first: catalog.slice(0, 3).map((view) => view.ref) }, total: own.length, views: [...own.slice(0, FIRST), ...catalog.slice(0, 3)], withheld: counts.withheld };
+  const own = await ownEventsMatching(turn, text, counts).catch(() => [] as RecordView[]);
+  if (!options.catalog) return { extra: { catalog: "not searched (the user's own events only; pass kinds [\"events\"] for public events)" }, read: own.length, total: own.length, views: own.slice(0, FIRST), withheld: counts.withheld };
+  const catalog = await catalogMatching(turn, text, 3).catch(() => ({ listed: false, total: 0, views: [] as RecordView[] }));
+  return { catalogListed: catalog.listed, catalogTotal: catalog.total, extra: { catalog_upcoming: catalog.total, catalog_first: catalog.views.map((view) => view.ref) }, read: own.length + catalog.views.length, total: own.length, views: [...own.slice(0, FIRST), ...catalog.views], withheld: counts.withheld };
 }
 
 export async function searchRecords(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
@@ -306,11 +320,13 @@ export async function searchRecords(turn: ToolTurn, args: Args): Promise<Record<
   if (wrong.length) throw new ToolArgumentError(`kinds are ${KINDS.join(", ")}`);
   const kinds = (asked.length ? asked : [...KINDS]).filter((kind) => !turn.unavailableKinds.has(KIND_OF_REFERENCE[kind]));
   const skipped = (asked.length ? asked : [...KINDS]).filter((kind) => !kinds.includes(kind));
-  const run = async (words: string) => Object.fromEntries(await Promise.all(kinds.map(async (kind) => [kind, await searchKind(turn, kind, words)] as const))) as Record<Kind, KindHits>;
+  // v3b: the public catalog only when events are asked for by kind, or the user's message (or the words) are about events
+  const catalog = kinds.includes("events") && (asked.includes("events") || EVENT_WORDS.test(turn.input.message) || EVENT_WORDS.test(text));
+  const run = async (words: string) => Object.fromEntries(await Promise.all(kinds.map(async (kind) => [kind, await searchKind(turn, kind, words, { catalog })] as const))) as Record<Kind, KindHits>;
   // the phrase as typed; then its other scripts' spellings; then (several words) each word, longest first
   let used = text;
   let hits = await run(text);
-  const none = (found: Record<Kind, KindHits>) => kinds.every((kind) => found[kind].total === 0);
+  const none = (found: Record<Kind, KindHits>) => kinds.every((kind) => found[kind].total === 0 && !found[kind].catalogTotal);
   if (none(hits)) for (const other of [...variantSpellings(text, 4), ...text.split(/[\s,，、]+/u).filter((word) => [...word].length >= 2 && word !== text).sort((a, b) => [...b].length - [...a].length)]) {
     const found = await run(other);
     if (!none(found)) {
@@ -319,6 +335,8 @@ export async function searchRecords(turn: ToolTurn, args: Args): Promise<Record<
       break;
     }
   }
+  // v3b: what was read, honestly: per kind the records that came back (only matches), and whether the catalog was searched
+  emitTrace({ catalog: catalog ? (kinds.some((kind) => hits[kind].catalogListed) ? "listed" : "matched") : "skipped", kinds, read: Object.fromEntries(kinds.map((kind) => [kind, hits[kind].read ?? hits[kind].views.length])), searched_for: used, type: "tools.search_records" });
   const out: Record<string, unknown> = {};
   for (const kind of kinds) {
     const hit = hits[kind];
@@ -338,7 +356,7 @@ export async function searchRecords(turn: ToolTurn, args: Args): Promise<Record<
     ...(used !== text ? { note_spelling: `Nothing matched "${text}" as typed; these are the matches for "${used}".` } : {}),
     ...out,
     ...(skipped.length ? { not_searched: skipped, not_searched_note: "A record of this kind the user referred to is not available now; it was not searched for." } : {}),
-    note: "Words are matched in contacts (name, company, title, tags, place, notes field), notes (title, body), to-dos (title, notes), schedule (title, notes, place) and events (title, place, description, topics).",
+    note: `Words are matched in contacts (name, company, title, tags, place, notes field), notes (title, body), to-dos (title, notes), schedule (title, notes, place) and the user's own events (title, place, description, topics)${catalog ? "; public events too (catalog_upcoming)" : ""}.`,
   });
 }
 
