@@ -1252,6 +1252,19 @@ export const surfaces: readonly ReadSurface[] = [
     ["src/screens/host/host-api.ts", "POST", "/api/host/events/:id/publish"],
     ["src/screens/host/host-api.ts", "PUT", "/api/host/events/:id/matching/overrides"],
   ] satisfies SurfaceKey[]).map(surfaceFrom),
+  // E4c form and cohost operations are live and never persisted on the device.
+  ...([
+    ["src/ns/pages/host-setup/setup-api.ts", "GET", "/api/host/events/:id/setup"],
+    ["src/ns/pages/host-setup/setup-api.ts", "PUT", "/api/host/events/:id/setup"],
+    ["src/ns/pages/host-setup/setup-api.ts", "POST", "/api/host/events/:id/setup/publish"],
+    ["src/ns/pages/host-setup/setup-api.ts", "PUT", "/api/host/events/:id/setup/host-note"],
+    ["src/ns/pages/host-report/NsHostReportScreen.tsx", "GET", "/api/host/events/:id/report"],
+    ["src/screens/host/host-api.ts", "GET", "/api/host/events/:id/cohosts"],
+    ["src/screens/host/host-api.ts", "POST", "/api/host/events/:id/cohost-invites"],
+    ["src/screens/host/host-api.ts", "DELETE", "/api/host/events/:id/cohost-invites/:id"],
+    ["src/screens/host/host-api.ts", "PATCH", "/api/host/events/:id/cohosts/:id"],
+    ["src/screens/host/host-api.ts", "DELETE", "/api/host/events/:id/cohosts/:id"],
+  ] satisfies SurfaceKey[]).map((entry): ReadSurface => ({ ...surfaceFrom(entry), readPersistence: "online_only_secret", binaryPolicy: "never_local" })),
   // NS colleague end
 ];
 

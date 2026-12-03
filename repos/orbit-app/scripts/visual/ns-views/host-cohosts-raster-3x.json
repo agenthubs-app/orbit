@@ -1,0 +1,313 @@
+{
+  "method": "1170 px 宽 3× 原图，按套件裁区在 ±4 设备像素内找 RGB 绝对差最小的位移，并与三联图交叉核对。",
+  "rows": [
+    {
+      "key": "b75-top-light-page",
+      "band": 9,
+      "y": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "error": 1.840616433989928,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0244,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b75-top-light-page",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "error": 1.7953432778733984,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0297,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b75-top-light-page",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        1302,
+        1392
+      ],
+      "appDeviceY": [
+        1311,
+        1401
+      ],
+      "error": 2.153528399311532,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0324,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b75-top-light-page",
+      "band": 16,
+      "y": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1572,
+        1662
+      ],
+      "appDeviceY": [
+        1581,
+        1671
+      ],
+      "error": 2.4337827500478104,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0341,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b75-top-dark-page",
+      "band": 9,
+      "y": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "error": 1.6977210429017657,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0236,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b75-top-dark-page",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "error": 1.7766462676101231,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0303,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b75-top-dark-page",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        1302,
+        1392
+      ],
+      "appDeviceY": [
+        1311,
+        1401
+      ],
+      "error": 2.402068591827628,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0395,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b75-top-dark-page",
+      "band": 16,
+      "y": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        1572,
+        1662
+      ],
+      "appDeviceY": [
+        1581,
+        1671
+      ],
+      "error": 2.4347740167017276,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0349,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b75-part2-light-page",
+      "band": 14,
+      "y": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        3504,
+        3594
+      ],
+      "appDeviceY": [
+        1869,
+        1959
+      ],
+      "error": 1.674137821125773,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.025,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b75-part2-dark-page",
+      "band": 14,
+      "y": [
+        420,
+        450
+      ],
+      "designDeviceY": [
+        3504,
+        3594
+      ],
+      "appDeviceY": [
+        1869,
+        1959
+      ],
+      "error": 1.6555746796710653,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0257,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b76-top-light-page",
+      "band": 9,
+      "y": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "error": 1.6113820360808313,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0238,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b76-top-light-page",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "error": 1.7953432778733984,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0297,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b76-top-dark-page",
+      "band": 9,
+      "y": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        942,
+        1032
+      ],
+      "appDeviceY": [
+        951,
+        1041
+      ],
+      "error": 1.4786957353222414,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0235,
+      "maxAxisOffset": 0
+    },
+    {
+      "key": "b76-top-dark-page",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "error": 1.7766462676101231,
+      "dx": 0,
+      "dy": 0,
+      "pixels": 104580,
+      "mismatch": 0.0303,
+      "maxAxisOffset": 0
+    }
+  ]
+}

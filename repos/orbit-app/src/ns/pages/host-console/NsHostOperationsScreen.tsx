@@ -1,15 +1,15 @@
 import * as Clipboard from "expo-clipboard";
-import { useLocalSearchParams, useRouter, type Href } from "expo-router";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from "expo-router";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import { Linking, View } from "react-native";
 
 import type { HostOverviewResponse } from "../../../api/contract/host-console";
 import type { HostEventWriteResult } from "../../../api/contract/host-events";
 import type { HostNoticePreview } from "../../../api/contract/host-notices";
 import { useOrbitApiBaseUrl } from "../../../api/ApiBaseUrlProvider";
+import { useOrbitAuthSession } from "../../../api/AuthSessionProvider";
 import { presentConfirm, useToast } from "../../../components/ui";
 import { InviteQr } from "../../../screens/add/invite/InviteQr";
-import { HostCohostsSheet } from "../../../screens/host/HostCohostsSheet";
 import { HostConsoleScreen } from "../../../screens/host/HostConsole";
 import { hostMenuActions, PublishEventSheet, StatusBanner, type HostMenuAction } from "../../../screens/host/console-manage";
 import { useHostApi, type HostApiResult } from "../../../screens/host/host-api";
@@ -19,6 +19,9 @@ import { useNsFontsReady } from "../../NsText";
 import { NsStackScreen } from "../../NsStackScreen";
 import { NsHostMatchingScreen } from "../host-matching/NsHostMatchingScreen";
 import { NsHostPeopleScreen } from "../host-people/NsHostPeopleScreen";
+import { NsHostReportScreen } from "../host-report/NsHostReportScreen";
+import { NsHostSetupScreen } from "../host-setup/NsHostSetupScreen";
+import type { SettingsNav } from "../host-setup/NsHostSettingsFrame";
 import { NsHostOverviewView, overviewWhen } from "./NsHostOverviewView";
 import { OpsButton, OpsCard, OpsLoading, OpsText } from "./OperationsParts";
 import { OperationsSheet } from "./OperationsSheet";
@@ -26,17 +29,18 @@ import { OverviewCancel, OverviewMenu, OverviewNotice } from "./OverviewDialogs"
 import { operationsCopy } from "./operations-copy";
 import { operationsPresentation } from "./overview-model";
 
-type Dialog = "menu" | "publish" | "cancel" | "cohosts" | "notice" | "qr";
+type Dialog = "menu" | "publish" | "cancel" | "notice" | "qr";
 type OverviewResult = HostApiResult<HostOverviewResponse>;
 
 export function NsHostOperationsScreen() {
   const { id, seg } = useLocalSearchParams<{ id?: string; seg?: string }>();
-  const presentation = seg === "people" ? "people" : operationsPresentation(seg);
+  const { actorId } = useOrbitAuthSession();
+  const presentation = seg === "people" || seg === "setup" || seg === "report" ? seg : operationsPresentation(seg);
   if (presentation === "legacy") return <HostConsoleScreen />;
-  return <OperationsContent key={id} id={String(id ?? "")} segment={presentation} />;
+  return <OperationsContent key={JSON.stringify([id, actorId])} id={String(id ?? "")} segment={presentation} />;
 }
 
-function OperationsContent({ id, segment }: { id: string; segment: "overview" | "matching" | "people" }) {
+function OperationsContent({ id, segment }: { id: string; segment: "overview" | "matching" | "people" | "setup" | "report" }) {
   const api = useHostApi();
   const router = useRouter();
   const toast = useToast();
@@ -57,10 +61,10 @@ function OperationsContent({ id, segment }: { id: string; segment: "overview" | 
     if (request !== epoch.current) return;
     setSnapshot((previous) => !result.ok && previous?.api === api && previous.result.ok ? previous : { api, result });
   }, [api, id]);
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     void load();
     return () => { epoch.current++; };
-  }, [load, segment]);
+  }, [load, segment]));
 
   const current = snapshot?.api === api ? snapshot.result : null;
   const data = current?.ok ? current.data : null;
@@ -73,6 +77,7 @@ function OperationsContent({ id, segment }: { id: string; segment: "overview" | 
     else router.setParams({ seg: next === "overview" ? undefined : next });
   };
   const close = () => setDialog(null);
+  const cohosts = () => router.push(`/events/${encodeURIComponent(id)}/operations/cohosts?returnSeg=${segment}` as Href);
   const lockedAction = async (action: () => Promise<void>) => {
     if (locked.current) return;
     locked.current = true;
@@ -114,7 +119,7 @@ function OperationsContent({ id, segment }: { id: string; segment: "overview" | 
     if (!event) return;
     close();
     switch (action) {
-      case "cohosts": setDialog("cohosts"); break;
+      case "cohosts": cohosts(); break;
       case "cancel": setDialog("cancel"); break;
       case "edit": edit(); break;
       case "open": open(); break;
@@ -131,23 +136,26 @@ function OperationsContent({ id, segment }: { id: string; segment: "overview" | 
         break;
     }
   };
+  const nav: SettingsNav = {
+    backLabel: segment !== "overview" && event ? event.title : copy("hostNs.console.host"),
+    onBack: () => {
+      if (segment !== "overview") go("overview");
+      else if (router.canGoBack()) router.back();
+      else router.replace("/events/center");
+    },
+    actions: event ? [
+      { key: "cohosts", icon: "users", label: copy("hostNs.console.cohosts"), onPress: cohosts },
+      { key: "more", icon: "more", label: t("hmMore"), onPress: () => setDialog("menu") },
+    ] : [],
+  };
   const frame = (body: ReactNode, footer?: ReactNode) => <View style={{ flex: 1 }}>
-    <NsStackScreen key={segment} testID={`host-console-${segment}`} nav={{
-      backLabel: segment !== "overview" && event ? event.title : copy("hostNs.console.host"),
-      onBack: () => {
-        if (segment !== "overview") go("overview");
-        else if (router.canGoBack()) router.back();
-        else router.replace("/events/center");
-      },
-      actions: event ? [
-        { key: "cohosts", icon: "users", label: copy("hostNs.console.cohosts"), onPress: () => setDialog("cohosts") },
-        { key: "more", icon: "more", label: t("hmMore"), onPress: () => setDialog("menu") },
-      ] : [],
-    }}>{body}</NsStackScreen>
+    <NsStackScreen key={segment} testID={`host-console-${segment}`} nav={nav}>{body}</NsStackScreen>
     {fontsReady ? footer : null}
   </View>;
   return <View style={{ flex: 1 }}>
-    {segment === "people" ? <NsHostPeopleScreen id={id} api={api} when={when} title={event?.title} t={t}
+    {segment === "setup" ? <NsHostSetupScreen id={id} nav={nav} when={when} changed={() => void load()} />
+      : segment === "report" ? <NsHostReportScreen id={id} api={api} nav={nav} when={when} />
+      : segment === "people" ? <NsHostPeopleScreen id={id} api={api} when={when} title={event?.title} t={t}
       language={language} frame={frame} changed={() => void load()} />
       : segment === "matching" ? <NsHostMatchingScreen key={id} id={id} api={api} when={when} copy={copy} t={t}
       frame={frame} changed={() => void load()} remind={remind} /> : frame(data ? <NsHostOverviewView
@@ -171,7 +179,6 @@ function OperationsContent({ id, segment }: { id: string; segment: "overview" | 
         noteError={t("cfNoteInvalid")} confirm={(note) => void write(() => api.cancelEvent(id, event.version, note), (res) => t("cfCancelled", { n: res.notified }))} /> : null}
       {dialog === "publish" ? <PublishEventSheet event={event} t={t} language={language} busy={busy} visible
         onCancel={close} onPublish={() => void write(() => api.publishEvent(id, event.version), () => t("publishedToast"))} /> : null}
-      {dialog === "cohosts" ? <HostCohostsSheet eventId={id} t={t} api={api} visible onClose={close} onChanged={() => void load()} /> : null}
       {dialog === "notice" && notice ? <OverviewNotice event={event} copy={copy} busy={busy} close={close} preview={notice} confirm={sendNotice} /> : null}
       {dialog === "qr" && link ? <OperationsSheet title={copy("hostNs.console.qr")} closeLabel={copy("hostNs.console.close")} onClose={close}>
         <View style={{ alignItems: "center" }}><InviteQr text={link} label={copy("hostNs.console.qr")} /></View>

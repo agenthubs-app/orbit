@@ -1,0 +1,11 @@
+import { hostNs as ja } from "../../../i18n/ja/hostNs";
+import { hostNs as zh } from "../../../i18n/zh/hostNs";
+import { hostNs as en } from "../../../i18n/en/hostNs";
+import { hostMessage } from "../host-center/host-copy";
+
+type Key = Extract<keyof typeof ja, `hostNs.${"setup" | "report" | "profiles" | "cohosts" | "console"}.${string}`>;
+export type E4Copy = (key: Key, values?: Record<string, string | number>) => string;
+
+export function e4Copy(language: string): E4Copy {
+  return (key, p = {}) => hostMessage({ t: { ja: ja[key], zh: zh[key], en: en[key] }, p }, language);
+}

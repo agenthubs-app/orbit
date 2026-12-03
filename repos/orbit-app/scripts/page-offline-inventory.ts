@@ -236,6 +236,11 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/showcase/ns/start.tsx', path: '/showcase/ns/start', title: 'NS 起步像素门禁页（E2 画板 24–27）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/host-checkin.tsx', path: '/showcase/ns/host-checkin', title: 'NS 受付像素门禁页（E4b 画板 65–67）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/host-people.tsx', path: '/showcase/ns/host-people', title: 'NS 参加者及详情像素门禁页（E4b 画板 60–64）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/host-setup.tsx', path: '/showcase/ns/host-setup', title: 'NS 申込設定・質問集（68–70）像素门禁页（E4c）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
+  { file: 'app/showcase/ns/host-report.tsx', path: '/showcase/ns/host-report', title: 'NS レポート（71–74）像素门禁页（E4c）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
+  { file: 'app/showcase/ns/host-cohosts.tsx', path: '/showcase/ns/host-cohosts', title: 'NS 共同運営者（75–76）像素门禁页（E4c）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
+  { file: 'app/showcase/ns/host-profiles.tsx', path: '/showcase/ns/host-profiles', title: 'NS 主催者ページ（77）像素门禁页（E4c）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
+  { file: 'app/events/[id]/operations/cohosts.tsx', path: '/events/:id/operations/cohosts', title: '共同運営者（E4c）', classification: 'online-only', reasonCategory: 'organizer-live', reason: '共同运营者、邀请和角色权限由服务器确认', reads: '/api/host/events/:id、/cohosts、/cohost-invites 及成员操作', offline: NEEDS_NETWORK },
   // NS colleague end
 ];
 
