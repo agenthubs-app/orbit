@@ -176,7 +176,7 @@ test("a company name not on any contact read this turn is not taken from the rec
   assert.equal(tools.calls.length, 0);
 });
 
-test("the click on send runs exactly the pending query (gate 1 with the click, then gate 2); don't send sends nothing", async () => {
+test("the click on send runs exactly the pending query (gate 1 with the click, gate 2 not asked); don't send sends nothing", async () => {
   const tools = toolsStub();
   const requestId = "agreq_click";
   const first = setup("小林的公司最近有什么新闻？", { requestId, tools });
@@ -191,9 +191,9 @@ test("the click on send runs exactly the pending query (gate 1 with the click, t
   const output = JSON.parse(String(messages[1].content)) as Record<string, unknown>;
   assert.equal(output.sent, true);
   assert.deepEqual(sentQueries(tools), ["北辰软件 新闻"], "exactly the query shown");
-  assert.equal(resumed.judge.calls.length, 1, "a word from the records: gate 2 is asked");
+  assert.equal(resumed.judge.calls.length, 0, "the user approved the exact text: gate 2 is not asked");
 
-  // gate 2 says it carries more than needed: not sent even after the click
+  // a second gate that would say yes is not asked for the clicked query: it is sent
   const tools2 = toolsStub();
   const blockedFirst = setup("小林的公司最近有什么新闻？", { requestId: "agreq_click2", tools: tools2 });
   await getContact(blockedFirst.turn, { id: "contact:contact:c17" });
@@ -201,8 +201,9 @@ test("the click on send runs exactly the pending query (gate 1 with the click, t
   const blockedResumed = setup("小林的公司最近有什么新闻？", { judgeYes: 0.99, requestId: "agreq_click2", tools: tools2, web: blockedFirst.web });
   blockedResumed.turn.picked = { label: WEB_WORDS.sendLabel("zh") };
   const blockedOutput = JSON.parse(String((await webAfterClick(blockedResumed.turn))![1].content)) as Record<string, unknown>;
-  assert.equal(blockedOutput.sent, false);
-  assert.equal(tools2.calls.length, 0);
+  assert.equal(blockedOutput.sent, true);
+  assert.equal(blockedResumed.judge.calls.length, 0);
+  assert.deepEqual(sentQueries(tools2), ["北辰软件 新闻"]);
 
   // don't send
   const tools3 = toolsStub();
@@ -316,4 +317,33 @@ test("trace: every gate decision carries rule, outcome and the words with their 
   } finally {
     trace.restore();
   }
+});
+
+test("after a click, gate 1 still runs on the saved query, and only the exact saved query skips gate 2", async () => {
+  // a saved query that carries a contact value (as if the record had been tampered with) is blocked at the click
+  const tools = toolsStub();
+  const first = setup("小林的公司最近有什么新闻？", { requestId: "agreq_click5", tools });
+  await getContact(first.turn, { id: "contact:contact:c17" });
+  await webSearch(first.turn, { query: "北辰软件 新闻" });
+  const ledger = [...first.web.store.all().values()][0];
+  ledger.pending = ledger.pending.map((item) => ({ ...item, text: `${item.text} 090-1234-5678`, tokens: [...item.tokens, { origin: "contact_record" as const, text: "090-1234-5678" }] }));
+  await first.web.store.put(A, ledger);
+  const resumed = setup("小林的公司最近有什么新闻？", { requestId: "agreq_click5", tools, web: first.web });
+  resumed.turn.picked = { label: WEB_WORDS.sendLabel("zh") };
+  const output = JSON.parse(String((await webAfterClick(resumed.turn))![1].content)) as Record<string, unknown>;
+  assert.equal(output.sent, false);
+  assert.deepEqual(output.rules, [3]);
+  assert.equal(tools.calls.length, 0);
+
+  // the model writing the query again (changed) in the resumed pass is not the click: asked about again, not sent
+  const tools2 = toolsStub();
+  const again = setup("小林的公司最近有什么新闻？", { judgeYes: 0.99, requestId: "agreq_click6", tools: tools2 });
+  await getContact(again.turn, { id: "contact:contact:c17" });
+  await webSearch(again.turn, { query: "北辰软件 新闻" });
+  const resumedAgain = setup("小林的公司最近有什么新闻？", { judgeYes: 0.99, requestId: "agreq_click6", tools: tools2, web: again.web });
+  await getContact(resumedAgain.turn, { id: "contact:contact:c17" });
+  const rewritten = await webSearch(resumedAgain.turn, { query: "北辰软件 最新 新闻" });
+  assert.equal(rewritten.sent, false);
+  assert.equal(rewritten.needs_user_ok, true);
+  assert.equal(tools2.calls.length + resumedAgain.judge.calls.length, 0);
 });

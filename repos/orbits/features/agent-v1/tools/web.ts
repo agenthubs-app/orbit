@@ -17,7 +17,9 @@
  * 3. A company name found on one of the user's contacts read this turn is not blocked: the query is kept in the
  *    request's web record (the legacy engine's `pending` shape) and the turn asks the user with the exact query shown
  *    (code's question, options send_query / skip_query, as the legacy engine). A click on send runs exactly that query
- *    at the start of the next pass (webAfterClick). A person's name from the records stays blocked.
+ *    at the start of the next pass (webAfterClick): gate 1 again with the click, gate 2 not asked (the click on the
+ *    shown text is the consent; coordinator decision 2026-12-03). Any other query, even the same words written again by
+ *    the model, takes the normal path. A person's name from the records stays blocked.
  * 4. The vocabulary (web/vocabulary.ts) holds the search words the function description lists; an entry of several
  *    words ("official site") is matched across the spaces the query is split on.
  * 5. After a block, the query may be built once more in the same turn without the words that were blocked; a second
@@ -267,10 +269,14 @@ function blockedReason(rules: readonly (GateRule | "judgment")[], words: readonl
 
 const CITE = "In the answer, write the full URL of the page each web fact comes from right next to that fact.";
 
-/** Gate 2 (only for a query with a word from another source), then the search. */
-async function sendSearch(turn: ToolTurn, candidate: QueryCandidate, context: GateContext, onBlocked: (rules: (GateRule | "judgment")[]) => Promise<Record<string, unknown>>): Promise<Record<string, unknown>> {
+/**
+ * Gate 2 (only for a query with a word from another source), then the search. `clicked`: the exact query the user saw
+ * and clicked send on (coordinator decision 2026-12-03 on item 3: the click on the shown text is the consent, so gate 2
+ * is not asked for it; gate 1 has run on it with the click).
+ */
+async function sendSearch(turn: ToolTurn, candidate: QueryCandidate, context: GateContext, onBlocked: (rules: (GateRule | "judgment")[]) => Promise<Record<string, unknown>>, clicked = false): Promise<Record<string, unknown>> {
   const ownOnly = candidate.tokens.every((token) => token.origin === "message" || token.origin === "vocabulary");
-  if (ownOnly) emitTrace({ gate: 2, kind: "search", partId: candidate.partId, reason: "own_words_and_vocabulary", type: "web.gate", verdict: "skipped" });
+  if (ownOnly || clicked) emitTrace({ gate: 2, kind: "search", partId: candidate.partId, reason: clicked ? "user_clicked_exact_query" : "own_words_and_vocabulary", type: "web.gate", verdict: "skipped" });
   else {
     const message = turn.input.message;
     const second = await secondGate(turn.deps.judgment, turn.judgment, { language: languageOf(message), message, query: candidate.text, requestId: turn.input.requestId });
@@ -355,7 +361,7 @@ export function webQuestionOf(turn: ToolTurn, language: string): { question: str
 
 /**
  * A click on send / don't send for a query this request keeps waiting (the web record's `pending`): code runs exactly
- * that query (gate 1 with the click, then gate 2, since it holds a word from the records) — or sends nothing — and hands
+ * that query (gate 1 with the click; gate 2 is not asked for the exact text the user approved) — or sends nothing — and hands
  * the model the outcome as a web_search it made. Null when the click was not on such a question.
  */
 export async function webAfterClick(turn: ToolTurn): Promise<ChatMessage[] | null> {
@@ -380,7 +386,8 @@ export async function webAfterClick(turn: ToolTurn): Promise<ChatMessage[] | nul
     const gate = outboundGate(candidate, context);
     emitTrace({ clicked: true, gate: 1, kind: "search", partId, rules: gate.rules, type: "web.gate", verdict: gate.verdict, why: gate.why, words: tracedWords(candidate.tokens, [], context) });
     const notSent = (rules: (GateRule | "judgment")[]) => Promise.resolve({ reason: blockedReason(rules, [], false), rules, sent: false });
-    if (gate.verdict === "send") result = await sendSearch(turn, candidate, context, notSent);
+    // only the exact saved query qualifies (its text and tokens from the web record); gate 1 ran with the click above
+    if (gate.verdict === "send") result = await sendSearch(turn, candidate, context, notSent, true);
     else {
       if (gate.verdict === "block" || gate.verdict === "confirm") {
         await turn.webRequest!.block(partId, gate.rules, turn.deps.now());

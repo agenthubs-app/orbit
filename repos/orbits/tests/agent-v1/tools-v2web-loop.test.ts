@@ -66,7 +66,7 @@ test("a company name from the records: the turn asks with the exact query; a cli
   kit2.deps.judgment = judgmentAccess(judge.fetchImplementation);
   const answered = await runToolsTurn(kit2.deps, input, { picked: { label: WEB_WORDS.sendLabel("zh") } });
   assert.deepEqual(tools.calls.map((call) => call.body.query), ["北辰软件 新闻"], "exactly the query shown");
-  assert.equal(judge.calls.length, 1, "a word from the records: the second gate is asked");
+  assert.equal(judge.calls.length, 0, "the user approved the exact text shown: the second gate is not asked");
   const sent = (second.bodies[0].messages as { role: string; content: string | null; tool_calls?: unknown[] }[]);
   const injected = sent.at(-1)!;
   assert.equal(injected.role, "tool");
