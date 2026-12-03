@@ -88,6 +88,5 @@ test("loop: numbers are collected from what the model saw (after the cut), so a 
   const kit = kitOf(stub.fetchImplementation);
   const result = await runToolsTurn(kit.deps, kit.input("联系人"));
   assert.equal(stub.bodies.length, 2);
-  // v5a: the answer states the count of the list it read — that list is its cards
-  assert.match(result.text, /^你有 2 位联系人。\n・小林健/u);
+  assert.equal(result.text, "你有 2 位联系人。");
 });

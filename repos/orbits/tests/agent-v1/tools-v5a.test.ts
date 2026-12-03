@@ -51,6 +51,7 @@ test("fix 1: the web_search description is v4b's again, plus typed phone numbers
   assert.doesNotMatch(description, /A name the user typed — a person's or a company's — may be searched/u);
   // after the paid check (gate WEB-006): the model asked in words instead of letting code ask with the exact query
   assert.match(description, /call web_search with it and code shows the user the exact query and asks \(do not ask about it yourself\)/u);
+  assert.match(description, /For a person in the user's records, search their company/u);
 });
 
 test("fix 1: an @-mention is a pick from the records, not the user's words — its name leaves the traced text", () => {
@@ -371,4 +372,31 @@ test("a stated list is not forced when the refs are the part the text counts (\"
   const kit2 = kitOf(stub2.fetchImplementation, { extra: extra2 });
   const carded = await runToolsTurn(kit2.deps, kit2.input("我有哪些待办？顺便加一条整理待办"));
   assert.equal(carded.blocks.some((block) => block.type === "records"), false);
+});
+
+test("a stated count gets the list's cards only when the user asked for a list (not \"who can introduce me\")", async () => {
+  const extra = Array.from({ length: 6 }, (_, index) => contact(A, `contact:v${index}`, `候选人 ${index + 1}`, { organization: "某公司" }));
+  const stub = modelStub([[{ args: {}, name: "list_contacts" }], [{ args: { language: "zh", refs: ["contact:contact:c17"], text: "你的 8 位联系人里，小林健最可能帮你引荐。" }, name: "reply" }]]);
+  const kit = kitOf(stub.fetchImplementation, { extra });
+  const result = await runToolsTurn(kit.deps, kit.input("谁能帮我引荐更多这个方向的人？"));
+  assert.deepEqual(cardTitles(result), ["小林健"]);
+});
+
+test("opportunity e: a reading call cut by the base deadline extends the turn and calls again (the turn is not lost)", async () => {
+  process.env.DEEPSEEK_API_KEY ??= "test-key-not-real";
+  let calls = 0;
+  const fetchImplementation = (async (_url: unknown, init?: RequestInit) => {
+    calls += 1;
+    const signal = init?.signal as AbortSignal | undefined;
+    if (calls === 2) {
+      // the second call hangs until it is aborted by its deadline
+      await new Promise((_, reject) => signal?.addEventListener("abort", () => reject(Object.assign(new Error("aborted"), { name: "AbortError" }))));
+    }
+    const message = calls === 1 ? { content: "", role: "assistant", tool_calls: [{ function: { arguments: "{}", name: "list_notes" }, id: "c1", type: "function" }] } : { content: "", role: "assistant", tool_calls: [{ function: { arguments: JSON.stringify({ language: "zh", refs: [], text: "读完了，结论如下。" }), name: "reply" }, id: `c${calls}`, type: "function" }] };
+    return new Response(JSON.stringify({ choices: [{ finish_reason: "stop", index: 0, message }], usage: { completion_tokens: 1, prompt_tokens: 1 } }), { status: 200 });
+  }) as typeof fetch;
+  const kit = kitOf(fetchImplementation);
+  const result = await runToolsTurn(kit.deps, kit.input("把所有笔记过一遍"), { extension: { finalMs: 2_000, marginMs: 0, startBeforeMs: 60_000, turnMs: 20_000 }, limits: { turnMs: 7_000 } });
+  assert.equal(result.text, "读完了，结论如下。");
+  assert.equal(calls, 3, "the cut call was made again after the extension");
 });

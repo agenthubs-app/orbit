@@ -40,9 +40,10 @@ export const TOOL_LOOP_LIMITS = { modelCalls: 8, toolCalls: 10, turnMs: 30_000 }
 /**
  * v5a (user decision 2026-12-04: a 90 s budget with visible progress for complex requests): when the model is still
  * reading at the limits above and the turn is under `startBeforeMs`, the turn is extended ONCE to these limits — counted
- * from the turn's start; the last (answer) call starts no later than `finalMs` before the hard cap.
+ * from the turn's start; the last (answer) call starts no later than `finalMs` before the hard cap. `marginMs`: a turn still
+ * reading extends when less than this is left before the base deadline (one model call can take 10 s and more).
  */
-export const TOOL_LOOP_EXTENSION = { modelCalls: 12, toolCalls: 20, turnMs: 90_000, startBeforeMs: 60_000, finalMs: 20_000 } as const;
+export const TOOL_LOOP_EXTENSION = { modelCalls: 12, toolCalls: 20, turnMs: 90_000, startBeforeMs: 60_000, finalMs: 20_000, marginMs: 15_000 } as const;
 const RESULT_CHARS = 12_000;
 const HISTORY_MESSAGES = 10;
 
@@ -464,7 +465,7 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
   // of how many when fewer are shown). Not for a pick / rank (the refs are the choice there).
   let listNote: string | undefined;
   const statedText = [lead, wordsOf(body)].join("\n");
-  let stated = choosing || turn.intents.length ? null : statedList(readsOf.get(turn) ?? [], statedText, turn.views);
+  let stated = choosing || turn.intents.length || !LIST_QUESTION.test(message) ? null : statedList(readsOf.get(turn) ?? [], statedText, turn.views);
   // a "how many" question answered with a number alone stays a number (no cards) unless the answer cites some of the list
   if (stated && HOW_MANY.test(message) && !cited.some((ref) => stated!.refs.includes(ref))) stated = null;
   // the refs the model gave are the list it means when the text also states their number ("4 位里有 2 位" with 2 refs)
@@ -549,6 +550,9 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
   }
   return { blocks, cardLines, dropped, hasText, language, refs, said, ...(sources ? { sources } : {}), ...(listNote ? { listNote } : {}), text: lines.join("\n") };
 }
+
+/** v5a: a question that asks for a list of records (哪些 / 有什么 / 列出 / どんな / list / show / what are …). */
+const LIST_QUESTION = /哪些|有什么|有啥|列出|列一下|列个|清单|全部|所有|一览|一覧|どんな|どれが|何があ|リスト|全部見|一覧|\blist\b|\bshow\b|\bwhat (?:are|do i have|is on)\b|\bwhich\b|\ball (?:my|the)\b/iu;
 
 /** v5a: a question that asks how many (几 / 多少 / 何件 / how many …). */
 const HOW_MANY = /(?<!哪)[几幾](?!乎)|多少|何件|何人|何個|いくつ|何名|how many|number of|count/iu;
@@ -1319,18 +1323,22 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     return { done: true };
   };
 
+  // v5a (opportunity e): the one-time extension is open while the model is still reading, early enough in the turn
+  const extendable = () => Boolean(extension) && !extended && stepReads && modelCalls > 0 && limits.modelCalls > 1 && Date.now() - started < extension!.startBeforeMs;
+  const extend = (why: string) => {
+    extended = true;
+    limits.modelCalls = Math.max(limits.modelCalls, extension!.modelCalls);
+    limits.toolCalls = Math.max(limits.toolCalls, extension!.toolCalls);
+    deadline = started + extension!.turnMs;
+    emitTrace({ elapsedMs: Date.now() - started, modelCalls, toolCalls, type: "tools.budget_extended", why });
+    // progress the clients already show (AG07 stages): still reading
+    reportStage(deps, "reading");
+  };
   while (!built && !asked) {
-    const atLimit = modelCalls >= limits.modelCalls - 1 || toolCalls >= limits.toolCalls || Date.now() > deadline - 6_000;
-    // v5a (opportunity e): still reading at the limit, under startBeforeMs into the turn — extended once (more calls, 90 s)
-    if (atLimit && extension && !extended && stepReads && modelCalls > 0 && limits.modelCalls > 1 && Date.now() - started < extension.startBeforeMs) {
-      extended = true;
-      limits.modelCalls = Math.max(limits.modelCalls, extension.modelCalls);
-      limits.toolCalls = Math.max(limits.toolCalls, extension.toolCalls);
-      deadline = started + extension.turnMs;
-      emitTrace({ elapsedMs: Date.now() - started, modelCalls, toolCalls, type: "tools.budget_extended" });
-      // progress the clients already show (AG07 stages): still reading
-      reportStage(deps, "reading");
-    }
+    // still reading at the call / read limit, or with too little time left for one more model call (one can take 10 s
+    // and more with a long context): extended once (more calls, 90 s from the turn's start)
+    const atLimit = modelCalls >= limits.modelCalls - 1 || toolCalls >= limits.toolCalls || Date.now() > deadline - (extendable() ? extension!.marginMs : 6_000);
+    if (atLimit && extendable()) extend("limit");
     last = forceLast || modelCalls >= limits.modelCalls - 1 || toolCalls >= limits.toolCalls || Date.now() > deadline - (extended && extension ? extension.finalMs : 6_000);
     if (last && extended && !composing) {
       composing = true;
@@ -1349,6 +1357,12 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       failure = result.reason;
       emitTrace({ error: result.message, reason: result.reason, type: "tools.model_failed" });
       failures += 1;
+      // v5a: a reading call cut by the base deadline while the extension is open: extend and call again (the turn is not lost)
+      if (result.reason === "timeout" && !last && extendable()) {
+        extend("timeout");
+        failure = null;
+        continue;
+      }
       if (result.reason === "timeout" && extended && !last && Date.now() < deadline - 10_000) {
         // the reading call ran out of its share: the next call is the answer
         forceLast = true;
