@@ -105,3 +105,11 @@
 ## 协调事项
 
 画板 51 使用展示场景，真实编辑沿用现有 PC 入口。若之后正式开放画板 59，需要协调者确认新来者及推荐依据的读契约、发布后跨轮次换座的权限和写契约。当前批次的 App 已发布匹配继续使用现有只读能力。
+
+## 协调者复核（2026-12-04）
+
+- 门禁重跑：host-console 26/26、host-matching 32/32，host-center 28/28 未受影响；198 条超阈带 3x 重测，最大轴向偏移 0 px 87 条、1 px 111 条，没有 >1 px。抽看 b47 顶部、b53 条件卡三联图，两侧一致。
+- 路由：`operations.tsx` 换成 `NsHostOperationsScreen`，包装不变；`seg=people/report/setup/check-in` 仍落到旧 `HostConsoleScreen`（等 E4b/E4c），旧 `roles/experience/admission` 跳转未动。
+- 范围：共用登记只追加（APP_ROUTES 字母序插入）；真实页面不 import fixtures / showcase。
+- 测试：host + kiosk + 路由 + 文案 + 离线清单 146 项中 145 过，唯一失败是别线原有的 `agent-ledger.ts` 硬编码；tsc 只剩原有 `ios-scene-lifecycle-config.test.ts:47`。
+- 偏离（51 日期变更通知、59 新人换座只在 showcase；47/48/52/58 无契约字段不画）认可，均为「没数据的块不画」。

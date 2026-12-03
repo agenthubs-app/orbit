@@ -12,13 +12,14 @@
 | E3 主催列表・作成画面 | auth-host 41–46 | 52/52，119 条 ≤1px | `/events/center` 已切；`/events/center/new` 待 E3b | e2cb4d525 · 13d80c1a2 · 8851e907b · 5a0197230 |
 | 换新 logo（用户要求） | 共用层 + kit + 桌面图标 | 12 套复跑；34 个未过区域在旧 logo 下逐条相同 → 与 logo 无关 | — | f25eeadf7（`reports/LOGO-REPORT.md`） |
 | Task 按语言改名（用户要求） | kit + 日文稿 + 三语稿 + 共用 `nav.task` | 17 套复跑；只多出 Task 页浅色标签栏 2 区，3x 全 ≤1px 已归因；其余与 logo 基线相同 | — | fedc42697 |
-| E3b 建活动写路径 | auth-host 44–46 | 52/52，117 条 ≤1px | `/events/center/new` 已切为原生表单；主催列表「イベントを作成」直进 | 0fb045327 · a6ef10a22 · a07090830 · 复核提交 |
+| E3b 建活动写路径 | auth-host 44–46 | 52/52，117 条 ≤1px | `/events/center/new` 已切为原生表单；主催列表「イベントを作成」直进 | 0fb045327 · a6ef10a22 · a07090830 · 69a1aecc5 |
+| E4a 運営概要・マッチング | auth-host 47–59 | 58/58，198 条 ≤1px | `/events/[id]/operations` 概要・マッチング段已切，其余段暂用旧页 | 287064adf · ec270fd62 · 379933aa9 · 复核提交 |
 
 各批复核细节见 `reports/E1-REPORT.md`、`E2-REPORT.md`、`E3-REPORT.md` 末尾「协调者复核」。
 
 ## 进行中
 
-- **E4 運営 47–77**：待派。
+- **E4b 参加者・受付 60–67**：Codex 在跑。之后 E4c（68–77）。
 
 ## 已定的产品决定
 
