@@ -126,7 +126,8 @@ test("ask_user: options must be records returned this turn; a good question ends
 test("budget: at most 8 model calls and 10 function calls; the same functions on every call; the budget note asks for the reply", async () => {
   const stub = toolStub((index, body) => (JSON.stringify(body.messages).includes("Budget reached") ? reply([{ text: "只读到了一部分笔记。", type: "conclusion" }]) : [{ args: {}, name: "list_notes" }, { args: {}, name: "list_todos" }, { args: {}, name: "list_schedule" }]));
   const kit = kitOf(stub.fetchImplementation);
-  const result = await runToolsTurn(kit.deps, kit.input("把我所有东西都看一遍"));
+  // v5a: the base budget alone (the one-time extension for complex requests is tested in tools-v5a-*.test.ts)
+  const result = await runToolsTurn(kit.deps, kit.input("把我所有东西都看一遍"), { extension: false });
   assert.ok(result.modelCalls <= 8);
   assert.ok(result.toolCalls <= 12 && result.toolCalls >= 10);
   const lists = stub.bodies.map((body) => JSON.stringify(body.tools));

@@ -179,7 +179,9 @@ export async function searchEvents(turn: ToolTurn, args: Args): Promise<ListResu
     .sort((a, b) => String(a.fields.startsAt ?? "").localeCompare(String(b.fields.startsAt ?? "")) || a.id.localeCompare(b.id));
   const result = await paged(turn, "search_events", views, args, withheld);
   const preferences = (turn.memory?.settings.enabled ? turn.memory.entries : []).filter((entry) => memoryInEffect(entry, turn) && (entry.appliesTo.includes("event.recommend") || entry.appliesTo.includes("all"))).map((entry) => ({ content: entry.content, ref: `memory:${entry.memoryId}` }));
-  return { ...result, ...(preferences.length ? { saved_event_preferences: preferences } : {}), today: localDay(turn.now, turn.timeZone) };
+  // v5a (user decision 2026-12-04, 3): an empty catalog result is said and a web search offered — never run unasked
+  const none = !views.length ? { none_note: "No public event in Orbit matches. Say so plainly and offer a web search in one sentence (要不要上网找找？ / Webで探しましょうか？ / want me to look on the web?); do not call web_search unless the user asks for it." } : {};
+  return { ...result, ...none, ...(preferences.length ? { saved_event_preferences: preferences } : {}), today: localDay(turn.now, turn.timeZone) };
 }
 
 /* ── v3b: a word search over the account's own events, matched in the query ─────────────────────────────── */

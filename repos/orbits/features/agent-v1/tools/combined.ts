@@ -20,7 +20,7 @@ import { contactQueryOf, factsExtra, factView, findPeople } from "./contacts";
 import type { ContactFact } from "./contact-query";
 import { catalogMatching, myEvents, ownEventsMatching } from "./events";
 import { emitTrace } from "../observability/trace";
-import { interactionsWith, linkedNotes, mentioningNotes, namesInNotes, scrubNotes, todosAbout, upcomingWith, variantKey } from "./person-facts";
+import { differentCompanies, interactionsWith, lastContactOf, linkedNotes, mentioningNotes, namesInNotes, scrubNotes, todosAbout, upcomingWith, variantKey } from "./person-facts";
 import { compact, itemOf, localWhen } from "./present";
 import { freeTime, idOf, notReadable, requireRecords, scheduleOccurrences, TODO_DATES, viewOf, type Args } from "./records";
 import { bool, boundOf, deniedOf, keepViews, localDay, num, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
@@ -88,7 +88,7 @@ export async function aboutPerson(turn: ToolTurn, args: Args): Promise<Record<st
     .slice(0, 5);
   const cutoff = new Date(Date.parse(turn.now) - 30 * DAY_MS).toISOString();
   const recentlyDone = done.views.filter((todo) => String(todo.fields.completedAt ?? todo.fields.updatedAt ?? "") >= cutoff);
-  const duplicates = await duplicatesOf(turn, fact);
+  const { duplicates, sameNameOthers } = await duplicatesOf(turn, fact);
   keepViews(turn, [...newest.map((item) => item.note), ...interactions.views, ...open.views, ...recentlyDone, ...upcoming.views.slice(0, 5)], { list: false });
   turn.totals.push(
     { tool: "about_person.notes", total: notes.total + mentions.total },
@@ -101,6 +101,7 @@ export async function aboutPerson(turn: ToolTurn, args: Args): Promise<Record<st
   const item = await itemOf(turn, view, { extra: factsExtra(fact, turn), full: true });
   return compact({
     person: { ...item, notes_field: scrubNotes(fact.row.payload.notes, fact.row.payload) },
+    last_contact: lastContactOf(turn, notes.views, interactions.views),
     notes: {
       total: notes.total + mentions.total,
       linked: notes.total,
@@ -112,18 +113,29 @@ export async function aboutPerson(turn: ToolTurn, args: Args): Promise<Record<st
     todos: { open_total: open.total, open: await Promise.all(open.views.map((todo) => shortItem(turn, todo))), done_last_30_days: await Promise.all(recentlyDone.map((todo) => shortItem(turn, todo))), dates: TODO_DATES, ...notReadable(open.withheld) },
     upcoming: { total: upcoming.total, window: "next 60 days", items: await Promise.all(upcoming.views.slice(0, 5).map((entry) => shortItem(turn, entry))) },
     possible_duplicates: duplicates.length ? duplicates : undefined,
+    same_name_other_people: sameNameOthers.length ? sameNameOthers : undefined,
     note: "The newest record wins when records disagree (e.g. a newer note says the person moved on). Mention in one sentence what bears on the question: the newest note, an open to-do near its date, a clash.",
   });
 }
 
-/** Other contacts with the same name (as written or in another script), with their own linked notes. */
-async function duplicatesOf(turn: ToolTurn, fact: ContactFact): Promise<Record<string, unknown>[]> {
+/**
+ * Other contacts with the same name (as written or in another script), with their own linked notes. v5a: one at another
+ * company is not a possible duplicate — it is listed apart (name, company, ref) as another person with that name.
+ */
+async function duplicatesOf(turn: ToolTurn, fact: ContactFact): Promise<{ duplicates: Record<string, unknown>[]; sameNameOthers: Record<string, unknown>[] }> {
   const { records, scope } = requireRecords(turn);
   const key = variantKey(fact.name);
   const terms = [...new Set([fact.name, fact.name.replace(/\s+/gu, ""), ...variantSpellings(fact.name, 32)].map((term) => term.normalize("NFKC").toLocaleLowerCase()))];
   const others = (await contactQueryOf(turn).page(scope, { anyText: terms }, "name", 0, 30, deniedOf(records))).filter((other) => other.row.id !== fact.row.id && variantKey(other.name) === key);
   const out: Record<string, unknown>[] = [];
-  for (const other of others.slice(0, 3)) {
+  const apart: Record<string, unknown>[] = [];
+  for (const other of others.filter((item) => differentCompanies(fact.company, item.company)).slice(0, 3)) {
+    const view = factView(other);
+    if (!view) continue;
+    keepViews(turn, [view], { list: false });
+    apart.push(compact({ company: other.company, name: other.name, ref: view.ref, title: other.title, note: "same name, another company: a different person (not a duplicate)" }));
+  }
+  for (const other of others.filter((item) => !differentCompanies(fact.company, item.company)).slice(0, 3)) {
     const view = factView(other);
     if (!view) continue;
     keepViews(turn, [view], { list: false });
@@ -131,7 +143,7 @@ async function duplicatesOf(turn: ToolTurn, fact: ContactFact): Promise<Record<s
     keepViews(turn, notes.views, { list: false });
     out.push(compact({ company: other.company, name: other.name, notes: notes.total, newest_notes: await Promise.all(notes.views.map((note) => noteItem(turn, note, {}, 160))), ref: view.ref, title: other.title, note: "same or variant name: maybe the same person entered twice" }));
   }
-  return out;
+  return { duplicates: out, sameNameOthers: apart };
 }
 
 /* ── agenda ─────────────────────────────────────────────────────────── */
@@ -268,7 +280,7 @@ interface KindHits {
  * v3b: the public catalog is searched only when the model asks for events, or the user's message is about events;
  * otherwise search_records reads the user's own records only.
  */
-const EVENT_WORDS = /活动|活動|イベント|展会|展覧|展览|展示会|研讨会|研討会|セミナー|勉強会|交流会|讲座|講座|沙龙|聚会|meetup|seminar|workshop|conference|webinar|events?\b/iu;
+const EVENT_WORDS = /活动|活動|イベント|展会|展覧|展览|展示会|展销|博览|研讨会|研討会|セミナー|勉強会|交流会|讲座|講座|沙龙|聚会|论坛|論壇|峰会|大会|市集|集市|陶器市|フォーラム|サミット|エキスポ|見本市|マルシェ|meetups?\b|seminars?\b|workshops?\b|conferences?\b|webinars?\b|forums?\b|summits?\b|expos?\b|fairs?\b|mixers?\b|events?\b/iu;
 
 async function searchKind(turn: ToolTurn, kind: Kind, text: string, options: { catalog: boolean } = { catalog: false }): Promise<KindHits> {
   const { records, scope } = requireRecords(turn);
@@ -318,10 +330,15 @@ export async function searchRecords(turn: ToolTurn, args: Args): Promise<Record<
   const asked = strList(args.kinds).map((kind) => kind.toLowerCase()) as Kind[];
   const wrong = asked.filter((kind) => !KINDS.includes(kind));
   if (wrong.length) throw new ToolArgumentError(`kinds are ${KINDS.join(", ")}`);
-  const kinds = (asked.length ? asked : [...KINDS]).filter((kind) => !turn.unavailableKinds.has(KIND_OF_REFERENCE[kind]));
-  const skipped = (asked.length ? asked : [...KINDS]).filter((kind) => !kinds.includes(kind));
+  // v5a (opportunity d): a question about events or activities searches the events too (the user's own and the public
+  // catalog), even when the kinds asked for left them out — a topic search for "where to meet such people" needs them
+  const aboutEvents = EVENT_WORDS.test(turn.input.message) || EVENT_WORDS.test(text);
+  const wanted: Kind[] = asked.length ? (aboutEvents && !asked.includes("events") ? [...asked, "events"] : asked) : [...KINDS];
+  if (wanted.length > asked.length && asked.length) emitTrace({ type: "tools.search_records_events_added" });
+  const kinds = wanted.filter((kind) => !turn.unavailableKinds.has(KIND_OF_REFERENCE[kind]));
+  const skipped = wanted.filter((kind) => !kinds.includes(kind));
   // v3b: the public catalog only when events are asked for by kind, or the user's message (or the words) are about events
-  const catalog = kinds.includes("events") && (asked.includes("events") || EVENT_WORDS.test(turn.input.message) || EVENT_WORDS.test(text));
+  const catalog = kinds.includes("events") && (asked.includes("events") || aboutEvents);
   const run = async (words: string) => Object.fromEntries(await Promise.all(kinds.map(async (kind) => [kind, await searchKind(turn, kind, words, { catalog })] as const))) as Record<Kind, KindHits>;
   // the phrase as typed; then its other scripts' spellings; then (several words) each word, longest first
   let used = text;
@@ -361,3 +378,70 @@ export async function searchRecords(turn: ToolTurn, args: Args): Promise<Record<
 }
 
 const foldIncludes = (hay: string, needle: string) => hay.normalize("NFKC").toLocaleLowerCase().includes(needle.normalize("NFKC").toLocaleLowerCase());
+
+/* ── people_summary (v5a, opportunity b) ────────────────────────────── */
+
+const SUMMARY_MAX = 12;
+
+/**
+ * Several people in one call (instead of about_person one by one): per person the profile line (company, title, place,
+ * industry, relationship tier), the last contact (a note or an interaction, with its date — notes count, decision
+ * 2026-12-04), the newest linked note's gist and the open to-dos (up to 3). Narrow reads per person (one note, one
+ * interaction, three to-dos), the same scope and deny list as every read; other people on those records are counted,
+ * never looked up; contact methods never.
+ */
+export async function peopleSummary(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
+  const asked = [...new Set(strList(args.refs ?? args.ids ?? args.contacts))];
+  if (!asked.length) throw new ToolArgumentError("refs is required: the contact refs of the people (from find_people / list_contacts / search_records), up to 12");
+  const ids: string[] = [];
+  const bad: string[] = [];
+  for (const raw of asked.slice(0, SUMMARY_MAX)) {
+    try {
+      ids.push(idOf(raw, "contact"));
+    } catch {
+      bad.push(raw);
+    }
+  }
+  const { records, scope } = requireRecords(turn);
+  const facts = ids.length ? await contactQueryOf(turn).page(scope, { ids }, "name", 0, ids.length, deniedOf(records)) : [];
+  const byId = new Map(facts.map((fact) => [fact.row.id, fact]));
+  const people: Record<string, unknown>[] = [];
+  const notFound = [...bad];
+  for (const id of ids) {
+    const fact = byId.get(id);
+    const view = fact ? factView(fact) : null;
+    if (!fact || !view) {
+      notFound.push(`contact:${id}`);
+      continue;
+    }
+    keepViews(turn, [view], { list: false });
+    const [notes, interactions, open] = await Promise.all([
+      turn.unavailableKinds.has("memo") ? Promise.resolve({ total: 0, views: [] as RecordView[], withheld: 0 }) : linkedNotes(turn, id, 1),
+      turn.unavailableKinds.has("memo") ? Promise.resolve({ total: 0, views: [] as RecordView[], withheld: 0 }) : interactionsWith(turn, id, 1),
+      turn.unavailableKinds.has("todo") ? Promise.resolve({ total: 0, views: [] as RecordView[], withheld: 0 }) : todosAbout(turn, id, "open", 3),
+    ]);
+    keepViews(turn, [...notes.views, ...interactions.views, ...open.views], { list: false });
+    const item = await itemOf(turn, view, { extra: factsExtra(fact, turn) });
+    const latest = notes.views[0] ? await itemOf(turn, notes.views[0], { onlyPerson: id }) : null;
+    const contact = lastContactOf(turn, notes.views, interactions.views);
+    people.push(compact({
+      ...item,
+      last_contact: contact ? { kind: contact.kind, on: contact.on, ref: contact.ref, title: contact.title } : "none recorded",
+      latest_note: latest ? { body: clip(latest.body, 120), ref: latest.ref, title: latest.title, written: latest.written } : undefined,
+      notes: notes.total,
+      open_todo_items: await Promise.all(open.views.map(async (todo) => {
+        const entry = await itemOf(turn, todo, { onlyPerson: id });
+        return compact({ due: entry.due, overdue: entry.overdue || undefined, planned_day: entry.planned_day, ref: entry.ref, title: entry.title });
+      })),
+    }));
+  }
+  turn.totals.push({ tool: "people_summary", total: people.length });
+  turn.lastListed = people.map((person) => String(person.ref));
+  return compact({
+    people,
+    // the refs given are never echoed (one may be another account's): only how many were not found
+    not_found: notFound.length ? notFound.length : undefined,
+    ...(asked.length > SUMMARY_MAX ? { not_read: asked.length - SUMMARY_MAX, not_read_note: `At most ${SUMMARY_MAX} people per call: call again for the rest.` } : {}),
+    note: "last_contact counts notes about the person too (say whether it is a note or an interaction, and its date). For one person's whole picture (all notes, interactions, upcoming items, duplicates) use about_person.",
+  });
+}

@@ -53,9 +53,23 @@ export function itemZone(f: Record<string, unknown>, userZone: string): Record<s
   return { ends_in_item_zone: localWhen(f.endsAt, zone), starts_in_item_zone: localWhen(f.startsAt, zone), time_zone: zone, zone_note: `starts / ends are the user's time (${userZone}); *_in_item_zone are the same times in ${zone}, where this item was set — when telling its time, give both` };
 }
 
-/** The model's view of one record. `full`: long bodies are not clipped (one record read on its own). */
-export async function itemOf(turn: ToolTurn, view: RecordView, options: { full?: boolean; extra?: Record<string, unknown> } = {}): Promise<Record<string, unknown>> {
+/**
+ * The model's view of one record. `full`: long bodies are not clipped (one record read on its own). v5a (fix 2):
+ * `onlyPerson` (a contact id) — a note or to-do read for that person names only them; other people on it are counted
+ * (`other_people`), never looked up (their names are other contacts' records).
+ */
+export async function itemOf(turn: ToolTurn, view: RecordView, options: { full?: boolean; extra?: Record<string, unknown>; onlyPerson?: string } = {}): Promise<Record<string, unknown>> {
   const f = view.fields as Record<string, unknown>;
+  if (options.onlyPerson && (view.kind === "memo" || view.kind === "todo")) {
+    const only = options.onlyPerson;
+    const keep = (ids: unknown) => (Array.isArray(ids) ? ids.filter((id) => id === only) : typeof ids === "string" && ids === only ? [ids] : ids === undefined ? undefined : []);
+    const allIds = new Set<string>([...(Array.isArray(f.contactIds) ? (f.contactIds as string[]) : []), ...(typeof f.contactId === "string" ? [f.contactId] : []), ...(((f.interaction as { actualContactIds?: string[] } | undefined)?.actualContactIds) ?? [])]);
+    const others = [...allIds].filter((id) => id !== only).length;
+    const interaction = f.interaction as Record<string, unknown> | undefined;
+    const narrowed = { ...view, fields: { ...f, contactIds: keep(f.contactIds), ...(typeof f.contactId === "string" ? { contactId: f.contactId === only ? only : undefined } : {}), ...(interaction ? { interaction: { ...interaction, actualContactIds: keep(interaction.actualContactIds) } } : {}) } } as RecordView;
+    const item = await itemOf(turn, narrowed, { extra: options.extra, full: options.full });
+    return { ...item, ...(others ? { other_people: others } : {}) };
+  }
   const tz = turn.timeZone;
   const max = options.full ? 4000 : 400;
   const base = { ref: view.ref, ...(options.extra ?? {}) };

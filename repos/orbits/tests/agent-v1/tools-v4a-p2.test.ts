@@ -72,15 +72,16 @@ test("choose words (zh / ja / en) and people words", () => {
 /* ── 3. records named in the text ─────────────────────────────────────── */
 
 for (const item of [
-  { language: "zh", text: "下周有供应商会议和季度复盘两个会。" },
-  { language: "ja", text: "来週は「供应商会议」と「季度复盘」があります。" },
-  { language: "en", text: "Next week you have 供应商会议 and 季度复盘." },
+  { language: "zh", text: "下周有供应商会议、季度复盘和产品评审三个会。" },
+  { language: "ja", text: "来週は「供应商会议」「季度复盘」「产品评审」があります。" },
+  { language: "en", text: "Next week you have 供应商会议, 季度复盘 and 产品评审." },
 ]) {
+  // v5a (fix 4): only when the text names three or more records of one kind (a list it wrote out)
   test(`${item.language}: records named exactly in the text get cards although refs left them out`, async () => {
     const stub = modelStub([agendaRead, [{ args: { language: item.language, refs: [], text: item.text }, name: "reply" }]]);
-    const kit = kitOf(stub.fetchImplementation, { extra: meetings() });
+    const kit = kitOf(stub.fetchImplementation, { extra: [...meetings(), schedule(A, "personal:s22", "产品评审", "2026-11-18T05:00:00.000Z")] });
     const result = await runToolsTurn(kit.deps, kit.input("下周有什么会", undefined, item.language));
-    assert.deepEqual(cardTitles(result).sort(), ["季度复盘", "供应商会议"].sort());
+    assert.deepEqual(cardTitles(result).sort(), ["季度复盘", "供应商会议", "产品评审"].sort());
   });
 }
 

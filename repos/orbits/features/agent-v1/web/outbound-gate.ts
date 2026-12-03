@@ -35,6 +35,12 @@ export interface GateContext {
   switches: { global: boolean; user: boolean };
   /** Calls left in this request's budget (rule 7). */
   budget: { search: number; fetch: number };
+  /**
+   * v5a (user decision 2026-12-04, 1): phone numbers and e-mail addresses the user typed in this conversation (taken from
+   * their messages only). When given, rules 3 and 4 let exactly these values through; a value stored in a record (never
+   * typed) is still a forbidden shape. Absent (the legacy engine): rules 3 and 4 as before.
+   */
+  typedContactValues?: readonly string[];
 }
 
 export interface FetchUrls {
@@ -97,9 +103,30 @@ export function privateOverlap(query: string, privateTexts: readonly string[], m
   return false;
 }
 
+/** The digits of a phone number (the last 9 compared, as find_people does), or a lower-case e-mail. */
+const contactKey = (value: string): string => (value.includes("@") ? value.normalize("NFKC").trim().toLocaleLowerCase() : value.replace(/\D/gu, "").slice(-9));
+
+/** v5a: phone numbers and e-mail addresses written in a text (the user's own messages), as written. */
+export function contactValuesIn(text: string): string[] {
+  const plain = text.normalize("NFKC");
+  const emails: string[] = [...plain.matchAll(new RegExp(EMAIL.source, "gu"))].map((match) => match[0]);
+  const phones: string[] = [...plain.matchAll(new RegExp(PHONE.source, "gu"))].map((match) => match[0]).filter((value) => value.replace(/\D/gu, "").length >= 7);
+  return [...new Set([...emails, ...phones])];
+}
+
+/** v5a: the query with the contact values the user typed taken out (so only what is left is checked for shapes). */
+export function withoutTypedValues(text: string, typed: readonly string[]): string {
+  if (!typed.length) return text;
+  const keys = new Set(typed.map(contactKey).filter((key) => key.length >= 7 || key.includes("@")));
+  let out = text;
+  for (const pattern of [new RegExp(EMAIL.source, "gu"), new RegExp(PHONE.source, "gu")]) out = out.replace(pattern, (match) => (keys.has(contactKey(match)) ? " " : match));
+  return out;
+}
+
 /** Rule 3: shapes that are always blocked — contact details, amounts, long numbers, ids, addresses, URLs, codes, private overlaps. */
 export function rule3ForbiddenShapes(candidate: QueryCandidate, context: GateContext): RuleResult {
-  const text = candidate.text.normalize("NFKC");
+  // v5a: a phone number / e-mail the user typed in this conversation is the user's own words (decision 2026-12-04, 1)
+  const text = withoutTypedValues(candidate.text.normalize("NFKC"), context.typedContactValues ?? []);
   const shapes: [RegExp, string][] = [[EMAIL, "email"], [URL_LIKE, "url"], [PHONE, "phone"], [CARD_OR_ID, "card_or_id"], [LONG_DIGITS, "digits"], [AMOUNT, "amount"], [ADDRESS, "address"], [LONG_CODE, "code"]];
   for (const [shape, why] of shapes) if (shape.test(text)) return no(3, why);
   if (privateOverlap(candidate.text, context.privateTexts, context.message)) return no(3, "private_overlap");
@@ -112,7 +139,8 @@ export function rule3ForbiddenShapes(candidate: QueryCandidate, context: GateCon
  */
 export function rule4PersonNames(candidate: QueryCandidate, context: GateContext): RuleResult {
   const own = context.partQuote.normalize("NFKC");
-  if (EMAIL.test(own) || PHONE.test(own)) return no(4, "name_with_contact_details");
+  // v5a: with the typed values known, typed contact details are allowed (rule 3 lets only those values through)
+  if (!context.typedContactValues && (EMAIL.test(own) || PHONE.test(own))) return no(4, "name_with_contact_details");
   if (candidate.tokens.some((token) => token.origin === "contact_record") && context.confirmedText !== candidate.text) return no(4, "record_name_not_confirmed", true);
   return ok(4);
 }

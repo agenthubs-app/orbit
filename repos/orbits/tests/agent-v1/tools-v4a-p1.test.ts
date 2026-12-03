@@ -82,10 +82,10 @@ for (const item of dates) {
   }
 }
 
-test("when_words not in what the user wrote is an error (nothing proposed); words from an earlier message count", async () => {
+test("when_words not in what the user wrote counts as not given (v5a: no error, the model's field kept); words from an earlier message count", async () => {
   const turn = turnOf("给王强回电话");
-  await assert.rejects(proposeTodo(turn, { ops: [{ action: "create", due: "2026-11-20", title: "回电话给王强", when_words: "周五前" }] }), ToolArgumentError);
-  assert.equal(turn.intents.length, 0);
+  await proposeTodo(turn, { ops: [{ action: "create", due: "2026-11-20", title: "回电话给王强", when_words: "周五前" }] });
+  assert.ok((turn.intents[0] as unknown as { set: Record<string, unknown> }).set.dueAt, "kept as the model gave it (due)");
   const later = turnOf("对，就这样");
   later.userTexts = ["周五给王强回电话", "对，就这样"];
   await proposeTodo(later, { ops: [{ action: "create", due: "2026-11-20", title: "回电话给王强", when_words: "周五" }] });
@@ -176,9 +176,10 @@ test("find_people: excluding everyone who matches says no other contact matches"
 
 test("web_search: a name the user typed may be searched; a name only in the records may not", () => {
   const description = READ_TOOLS.find((tool) => tool.function.name === "web_search")!.function.description;
-  assert.match(description, /A name the user typed — a person's or a company's — may be searched as typed/u);
-  assert.match(description, /found only in the user's records \(not typed by the user\) is never sent/u);
-  assert.doesNotMatch(description, /never a person's name/u);
+  // v5a (fix 1): back to v4b's wording; a phone number / e-mail the user typed may be searched (decision 2026-12-04, 1)
+  assert.doesNotMatch(description, /A name the user typed — a person's or a company's — may be searched as typed/u);
+  assert.match(description, /never a person's name or text found only in the user's records/u);
+  assert.match(description, /a phone number or e-mail address the user typed in this conversation may be searched as typed; stored ones never/u);
 });
 
 /* ── 2b. a reply written beside a to-do whose date code moved ─────────── */

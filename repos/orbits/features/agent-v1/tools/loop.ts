@@ -32,11 +32,17 @@ import { hasToolMarkup, refsIn, replyArgsInText, replyParamsInText, stripInterna
 import { decodeCursor, encodeCursor, keepViews, localDay, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import { webAfterClick, webQuestionOf, webSourcesLine } from "./web";
 import type { ToolCardRecord } from "./writes";
-import { planTurnCard } from "./cards";
+import { planTurnCard, withdrawnItems } from "./cards";
 import { withStoredContactMethods } from "./contact-cards";
 import { asideToKeep, folded, withoutRepeats, wordsOf } from "./repeats";
 
 export const TOOL_LOOP_LIMITS = { modelCalls: 8, toolCalls: 10, turnMs: 30_000 } as const;
+/**
+ * v5a (user decision 2026-12-04: a 90 s budget with visible progress for complex requests): when the model is still
+ * reading at the limits above and the turn is under `startBeforeMs`, the turn is extended ONCE to these limits — counted
+ * from the turn's start; the last (answer) call starts no later than `finalMs` before the hard cap.
+ */
+export const TOOL_LOOP_EXTENSION = { modelCalls: 12, toolCalls: 20, turnMs: 90_000, startBeforeMs: 60_000, finalMs: 20_000 } as const;
 const RESULT_CHARS = 12_000;
 const HISTORY_MESSAGES = 10;
 
@@ -63,6 +69,8 @@ export interface ToolsTurnExtras {
   picked?: { label: string; ref?: string } | null;
   /** Overrides of the limits (tests). */
   limits?: Partial<Record<keyof typeof TOOL_LOOP_LIMITS, number>>;
+  /** v5a: the one-time extension for complex requests (tests); off by default when `limits` are overridden. */
+  extension?: Partial<Record<keyof typeof TOOL_LOOP_EXTENSION, number>> | false;
 }
 
 const languageOfMessage = (text: string, locale: string): Language => (/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text) ? "ja" : /\p{Script=Han}/u.test(text) ? "zh" : /[A-Za-z]/u.test(text) ? "en" : locale.startsWith("ja") ? "ja" : locale.startsWith("en") ? "en" : "zh");
@@ -144,7 +152,8 @@ function readLine(read: TurnLog["reads"][number]): string {
     .map(([key, value]) => `${key}=${typeof value === "string" ? value.slice(0, 40) : JSON.stringify(value).slice(0, 60)}`)
     .join(", ");
   const count = read.failed ? "could not be read" : read.total !== undefined ? (read.returned !== undefined && read.returned < read.total && !read.args.count_only ? `${read.returned} of ${read.total} shown` : `${read.total}`) : "done";
-  return `${read.name}(${args}) → ${count}`;
+  // v5a (fix 2): what a read brought with it (a found person's newest notes and open to-dos) — read, so a later turn may use it
+  return `${read.name}(${args}) → ${count}${read.brought ? `, and it brought ${read.brought} (read this turn)` : ""}`;
 }
 
 function stateText(turn: ToolTurn, references: readonly { id: string; type: string; name: string; accessible?: boolean }[], cards: readonly ToolCardRecord[], history: readonly ContextMessage[] = []): string {
@@ -194,6 +203,8 @@ interface Built {
   sources?: string;
   /** v4a (P2): the model's own answer as it wrote it (before code left out lines that repeat a card), for the next turns' history. */
   said?: string;
+  /** v5a: the answer states a count of a list it read but the cards hold only part of it: "共 N 条，显示 M 条" (code adds it). */
+  listNote?: string;
 }
 
 /** v3: the lead code writes above cards when a reply that was sent back for having no words still has none. */
@@ -319,6 +330,17 @@ export function namedRecords(views: ReadonlyMap<string, RecordView>, text: strin
   return found.sort((a, b) => a.at - b.at).map((item) => item.ref).slice(0, 15);
 }
 
+/** v5a (fix 4): of the records named by name, those of a kind (not people) the text names at least three of. */
+export function listedByName(named: readonly string[], views: ReadonlyMap<string, RecordView>): string[] {
+  const byKind = new Map<string, string[]>();
+  for (const ref of named) {
+    const kind = views.get(ref)?.kind;
+    if (!kind || kind === "contact") continue;
+    byKind.set(kind, [...(byKind.get(kind) ?? []), ref]);
+  }
+  return named.filter((ref) => (byKind.get(views.get(ref)?.kind ?? "") ?? []).length >= 3);
+}
+
 /** v4a (P2): a lead-in line whose list was left to the cards does not end on a colon. */
 function closedColon(text: string, language: Language): string {
   return /[:：]\s*$/u.test(text) ? text.replace(/\s*[:：]\s*$/u, language === "en" ? "." : "。") : text;
@@ -416,10 +438,28 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
   const choosing = ASKS_TO_CHOOSE.test(message);
   // v4a (P2): records the text names exactly but the refs left out become cards too — not when the user asked Orbit to
   // choose: then the refs are the choice, and the text also names what was not chosen (and why)
-  const named = choosing ? [] : namedRecords(turn.views, [lead, wordsOf(body)].join("\n"), cited);
+  // v5a (fix 4): only on a plain answer (no confirmation card, no question this turn), never people, and only a kind the
+  // text names three or more records of (a list it wrote out) — one or two names in passing stay words
+  const asks = Boolean(turn.held.length) || (args.ask !== undefined && args.ask !== null && args.ask !== "");
+  const named = choosing || turn.intents.length || asks ? [] : listedByName(namedRecords(turn.views, [lead, wordsOf(body)].join("\n"), cited), turn.views);
   if (named.length) {
     emitTrace({ added: named.length, type: "tools.named_records_carded" });
     cited.push(...named);
+  }
+  // v5a (production smoke 2026-12-04): an answer that states how many records of one kind a list it read holds ("20 条待办")
+  // shows that list as its cards — not the few refs the model happened to name (up to LIST_CARDS_MAX; a line says how many
+  // of how many when fewer are shown). Not for a pick / rank (the refs are the choice there).
+  let listNote: string | undefined;
+  let stated = choosing ? null : statedList(readsOf.get(turn) ?? [], [lead, wordsOf(body)].join("\n"), turn.views);
+  // a "how many" question answered with a number alone stays a number (no cards) unless the answer cites some of the list
+  if (stated && HOW_MANY.test(message) && !cited.some((ref) => stated!.refs.includes(ref))) stated = null;
+  if (stated) {
+    const others = cited.filter((ref) => !stated.refs.includes(ref) && turn.views.get(ref)?.kind !== turn.views.get(stated.refs[0])?.kind);
+    const before = cited.length;
+    cited.splice(0, cited.length, ...stated.refs.slice(0, LIST_CARDS_MAX), ...others);
+    if (cited.length !== before) emitTrace({ cards: Math.min(stated.refs.length, LIST_CARDS_MAX), cited: before, total: stated.total, type: "tools.stated_list_carded" });
+    const shown = Math.min(stated.refs.length, LIST_CARDS_MAX);
+    if (shown < stated.total) listNote = LIST_NOTE[language](stated.total, shown);
   }
   // v4a (P2): "pick N people": only the people get cards (the rest stays in the words)
   let shownRefs = cited;
@@ -455,7 +495,9 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
   for (const block of body) {
     if (shownCards.length && block.type === "points") {
       const repeated = block.items.filter((point) => repeatsCard(`${point.head ?? ""}${point.text}`, shownCards)).length;
-      if (repeated === block.items.length) {
+      // v5a (fix 7): more than half of the points only repeat cards — the whole list is left to the cards
+      if (repeated * 2 > block.items.length) {
+        if (repeated < block.items.length) emitTrace({ items: block.items.length, repeated, type: "tools.mostly_repeated_list_dropped" });
         leftToCards();
         continue;
       }
@@ -485,7 +527,51 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
     blocks.push({ text: sources, type: "paragraph" });
     lines.push(sources);
   }
-  return { blocks, cardLines, dropped, hasText, language, refs, said, ...(sources ? { sources } : {}), text: lines.join("\n") };
+  return { blocks, cardLines, dropped, hasText, language, refs, said, ...(sources ? { sources } : {}), ...(listNote ? { listNote } : {}), text: lines.join("\n") };
+}
+
+/** v5a: a question that asks how many (几 / 多少 / 何件 / how many …). */
+const HOW_MANY = /(?<!哪)[几幾](?!乎)|多少|何件|何人|何個|いくつ|何名|how many|number of|count/iu;
+
+/** v5a: at most this many cards for a stated list (the page size of the largest listing). */
+export const LIST_CARDS_MAX = 50;
+
+const LIST_NOTE: Record<Language, (total: number, shown: number) => string> = {
+  en: (total, shown) => `${total} in total; ${shown} shown here.`,
+  ja: (total, shown) => `全 ${total} 件、ここでは ${shown} 件を表示しています。`,
+  zh: (total, shown) => `共 ${total} 条，这里显示 ${shown} 条。`,
+};
+
+/** v5a: the reads of each turn (for the answer's cards: a list the answer states the count of). */
+const readsOf = new WeakMap<ToolTurn, TurnLog["reads"]>();
+
+/** The record kind of a listing's items as views have it (interactions are notes). */
+const VIEW_KIND: Record<string, string> = { contact: "contact", event: "event", interaction: "memo", note: "memo", schedule: "schedule", todo: "todo" };
+
+/**
+ * v5a: the list an answer states the count of — a number + a record kind (totalClaims) equal to the total of a listing of
+ * that kind read this turn (its pages added up, same arguments). Its refs in the listing's order, and its total.
+ */
+export function statedList(reads: TurnLog["reads"], text: string, views: ReadonlyMap<string, RecordView>): { refs: string[]; total: number } | null {
+  const claims = totalClaims(text);
+  if (!claims.length) return null;
+  const groups = new Map<string, { kind: string; refs: string[]; total: number }>();
+  for (const read of reads) {
+    const kind = KIND_OF_TOOL[read.name];
+    if (!kind || read.failed || read.total === undefined || read.args.count_only === true || !read.refs?.length) continue;
+    const { cursor: _cursor, limit: _limit, ...rest } = read.args;
+    const key = `${read.name}:${JSON.stringify(rest)}`;
+    const group = groups.get(key) ?? { kind, refs: [], total: read.total };
+    for (const ref of read.refs) if (!group.refs.includes(ref) && views.get(ref)?.kind === VIEW_KIND[kind]) group.refs.push(ref);
+    group.total = Math.max(group.total, read.total);
+    groups.set(key, group);
+  }
+  for (const claim of claims) {
+    // the newest listing of that kind whose total is the number stated
+    const match = [...groups.values()].reverse().find((group) => group.kind === claim.kind && group.total === claim.value && group.refs.length >= 2);
+    if (match) return { refs: match.refs, total: match.total };
+  }
+  return null;
 }
 
 /** The text version of blocks, line for line in their order (cards as one line each, also listed apart). */
@@ -531,6 +617,9 @@ export function coverageLine(reads: TurnLog["reads"], shown: readonly string[], 
   const groups = new Map<string, { read: number; total: number; refs: Set<string> }>();
   for (const read of reads) {
     if (read.failed || read.total === undefined || read.returned === undefined || read.args.count_only === true || !read.refs?.length) continue;
+    // v5a (fix 5): a read that takes the first few by an order (sort, or a small limit) is a top-N on purpose, not a cut list
+    const limit = typeof read.args.limit === "number" ? read.args.limit : Number(read.args.limit);
+    if ((read.args.sort !== undefined && read.args.limit !== undefined) || (Number.isFinite(limit) && limit <= 10)) continue;
     const { cursor: _cursor, limit: _limit, ...rest } = read.args;
     const key = `${read.name}:${JSON.stringify(rest)}`;
     const group = groups.get(key) ?? { read: 0, refs: new Set<string>(), total: 0 };
@@ -542,7 +631,8 @@ export function coverageLine(reads: TurnLog["reads"], shown: readonly string[], 
   const numbers = new Set([...text.matchAll(/\d+/gu)].map((match) => Number(match[0])));
   for (const group of groups.values()) {
     if (group.read >= group.total || !shown.some((ref) => group.refs.has(ref))) continue;
-    if (numbers.has(group.read) && numbers.has(group.total)) return null;
+    // v5a (fix 5): an answer that already says the total does not get the line
+    if (numbers.has(group.total)) return null;
     return COVERAGE[language](group.read, group.total);
   }
   return null;
@@ -906,13 +996,13 @@ export function shapeResult(name: string, args: Record<string, unknown>, value: 
 interface TurnLog {
   numbers: Set<number>;
   pages: { tool: string; total: number; returned?: number }[];
-  reads: { name: string; args: Record<string, unknown>; total?: number; returned?: number; failed?: boolean; refs?: string[] }[];
+  reads: { name: string; args: Record<string, unknown>; total?: number; returned?: number; failed?: boolean; refs?: string[]; brought?: string }[];
   /** v3: refs that appeared inside this turn's results (a note's people, a to-do's contact): citable after the ownership check. */
   refsSeen: Set<string>;
   /** v3: proposals of this turn that failed or were held (the reply must not say they are on the card). */
   proposalIssues: string[];
   /** v3b2: every proposal of this turn with what became of it, for the next turns' history note. */
-  proposals: { name: string; args: Record<string, unknown>; issue: string | null }[];
+  proposals: { name: string; args: Record<string, unknown>; issue: string | null; placed?: Record<string, string> }[];
 }
 
 const newTurnLog = (): TurnLog => ({ numbers: new Set(), pages: [], proposalIssues: [], proposals: [], reads: [], refsSeen: new Set() });
@@ -925,11 +1015,32 @@ const newTurnLog = (): TurnLog => ({ numbers: new Set(), pages: [], proposalIssu
 export function proposalLine(proposal: TurnLog["proposals"][number]): string {
   const ops = Array.isArray(proposal.args.ops) ? (proposal.args.ops as Record<string, unknown>[]) : [proposal.args];
   const items = ops.slice(0, 4).map((op) => {
-    const words = ["action", "title", "name", "text", "content", "due", "planned", "date", "starts", "when"].flatMap((key) => (typeof op?.[key] === "string" && op[key] ? [key === "action" ? String(op[key]) : `${key}=${String(op[key]).slice(0, 40)}`] : []));
+    // v5a (fix 3): a to-do's date under the field code put it in (by the user's words), not the field the model gave
+    const placed = typeof op?.title === "string" ? proposal.placed?.[op.title] : undefined;
+    const date = typeof op?.due === "string" && op.due ? op.due : typeof op?.planned_day === "string" && op.planned_day ? op.planned_day : null;
+    const fields = placed === "due" || placed === "planned_day" ? { ...op, due: placed === "due" ? date : undefined, planned_day: placed === "planned_day" ? date : undefined } : op;
+    const words = ["action", "title", "name", "text", "content", "due", "planned_day", "date", "starts"].flatMap((key) => (typeof fields?.[key] === "string" && fields[key] ? [key === "action" ? String(fields[key]) : `${key}=${String(fields[key]).slice(0, 40)}`] : []));
     return words.join(" ");
   }).filter(Boolean);
   const reason = proposal.issue?.replace(/^failed:\s*/u, "").replace(/^NOT proposed:\s*no card item was made and there is no card for it\.\s*/u, "").split(/(?<=\.)\s/u)[0]?.slice(0, 120);
   return `${proposal.name}(${items.join("; ")}) → ${proposal.issue ? `NOT on a card${reason ? `: ${reason}` : ""}` : "on the card"}`;
+}
+
+/**
+ * v5a (fix 2): the notes, interactions and to-dos a read brought beside its answer (find_people's `related`, about_person,
+ * people_summary), counted — for the history line, so a later turn knows they were read.
+ */
+export function broughtOf(shown: unknown): string | undefined {
+  const value = shown && typeof shown === "object" ? (shown as Record<string, unknown>) : null;
+  if (!value) return undefined;
+  const len = (item: unknown) => (Array.isArray(item) ? item.length : 0);
+  const at = (path: string[]) => path.reduce<unknown>((node, key) => (node && typeof node === "object" ? (node as Record<string, unknown>)[key] : undefined), value);
+  const people = Array.isArray(value.people) ? (value.people as Record<string, unknown>[]) : [];
+  const notes = len(at(["related", "newest_notes"])) + len(at(["notes", "newest"])) + people.reduce((sum, person) => sum + (person.latest_note ? 1 : 0), 0);
+  const interactions = len(at(["interactions", "recent"]));
+  const todos = len(at(["related", "open_todo_items"])) + len(at(["todos", "open"])) + people.reduce((sum, person) => sum + len(person.open_todo_items), 0);
+  const parts = [notes ? `${notes} note(s)` : "", interactions ? `${interactions} interaction(s)` : "", todos ? `${todos} open to-do(s)` : ""].filter(Boolean);
+  return parts.length ? parts.join(", ") : undefined;
 }
 
 /** v4a (P1): a proposal whose date code put in the other field than the model gave (by the user's words), from its result. */
@@ -939,6 +1050,16 @@ function dateMovedOf(content: string): string[] {
     return Array.isArray(value.date_field_moved) ? value.date_field_moved.filter((line): line is string => typeof line === "string") : [];
   } catch {
     return [];
+  }
+}
+
+/** v5a (fix 3): the field each new to-do's date went in (code's placement), from its result. */
+function placedOf(content: string): Record<string, string> | null {
+  try {
+    const value = JSON.parse(content) as { placed_fields?: unknown };
+    return value.placed_fields && typeof value.placed_fields === "object" ? (value.placed_fields as Record<string, string>) : null;
+  } catch {
+    return null;
   }
 }
 
@@ -985,7 +1106,8 @@ async function runTool(turn: ToolTurn, call: ToolCall, log: TurnLog): Promise<st
     if (total !== undefined) log.pages.push({ returned, tool: call.function.name, total });
     const items = (shaped.shown as { items?: unknown } | null)?.items;
     const itemRefs = Array.isArray(items) ? items.flatMap((item) => (item && typeof (item as { ref?: unknown }).ref === "string" ? [(item as { ref: string }).ref] : [])) : [];
-    log.reads.push({ args, name: call.function.name, returned, total, ...(itemRefs.length ? { refs: itemRefs } : {}) });
+    const brought = broughtOf(shaped.shown);
+    log.reads.push({ args, name: call.function.name, returned, total, ...(itemRefs.length ? { refs: itemRefs } : {}), ...(brought ? { brought } : {}) });
     return shaped.text;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -1012,13 +1134,22 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   if (deployed !== null && deployed < limits.modelCalls) limits.modelCalls = deployed;
   const timeZone = deps.timeZone ?? "Asia/Tokyo";
   const turn = newToolTurn(deps, { actorId: input.actorId, locale: input.locale, message: input.message, requestId: input.requestId, sessionId: input.sessionId }, timeZone);
-  const deadline = Date.now() + limits.turnMs;
+  const started = Date.now();
+  let deadline = started + limits.turnMs;
+  // v5a: the one-time extension — not for a deployment that lowers the model-call limit, nor when tests set the limits
+  const extension = extras.extension === false || (deployed !== null && deployed < TOOL_LOOP_LIMITS.modelCalls) || (extras.limits && !extras.extension) ? null : { ...TOOL_LOOP_EXTENSION, ...(extras.extension || {}) };
+  let extended = false;
+  let stepReads = false;
+  let forceLast = false;
+  let composing = false;
   const fallbackLanguage = languageOfMessage(extras.picked?.label ?? input.message, input.locale);
   turn.picked = extras.picked ?? null;
   turn.sessionState = await deps.sessionState.get(input.actorId, input.sessionId).catch(() => null);
   turn.memory = deps.memory ? await deps.memory.snapshot(input.actorId).catch(() => null) : null;
   const references = input.references.length ? await deps.authorizeReferences(input.actorId, input.references).catch(() => []) : [];
   for (const item of references) if (item.accessible === false) turn.unavailableKinds.add(kindOfReference(item.type));
+  // v5a (fix 1): the names of the records the user @-mentioned (web: a pick from the records, not the user's own words)
+  turn.mentionNames = references.flatMap((item) => (typeof item.name === "string" && item.name ? [item.name] : []));
   const cards = deps.cardHistory && turn.sessionState?.toolCards?.length ? await deps.cardHistory(turn.sessionState.toolCards.map((item) => item.requestId)).catch(() => []) : [];
   const loaded = (await deps.loadMessages(input.sessionId).catch(() => [])).filter((message) => message.text.trim());
   // v2 core: the current message is sent once (the session already holds it as its last user message)
@@ -1089,6 +1220,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   // v3: the model's words beside a reply that was sent back — the answer's opening if the next reply comes without them
   let keptAside = "";
   const log = newTurnLog();
+  readsOf.set(turn, log.reads);
   // one list for the whole turn, decided before the first call (a single-call turn: reply alone)
   const tools = limits.modelCalls === 1 ? [REPLY] : TURN_TOOLS;
   // v4a (P1): numbers said earlier in this conversation (a total an earlier turn read and told) are not new claims
@@ -1124,7 +1256,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       keepAside(aside);
       if (candidate.hasText) draft = candidate;
       emitTrace({ moved: stepMoved.length, type: "tools.reply_with_moved_date_sent_back" });
-      return { sendBack: `code placed these dates by the user's own words: ${stepMoved.join("; ")}. The card shows that. If your answer calls a date a deadline (截止 / 期限 / due) or a planned day differently, correct it; call reply again.` };
+      return { sendBack: `code placed these dates by the user's own words: ${stepMoved.join("; ")}. They are on the card as placed — do NOT propose them again. Only check your answer's words: if it calls a date a deadline (截止 / 期限 / due) or a planned day differently from the card, correct the words; call reply again.` };
     }
     // A stated total that contradicts the kind's total read this turn is sent back once — never on the last call.
     const wrong = unsupportedCounts(candidate.text, seenNumbers(), pagesRead());
@@ -1168,18 +1300,40 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   };
 
   while (!built && !asked) {
-    last = modelCalls >= limits.modelCalls - 1 || toolCalls >= limits.toolCalls || Date.now() > deadline - 6_000;
+    const atLimit = modelCalls >= limits.modelCalls - 1 || toolCalls >= limits.toolCalls || Date.now() > deadline - 6_000;
+    // v5a (opportunity e): still reading at the limit, under startBeforeMs into the turn — extended once (more calls, 90 s)
+    if (atLimit && extension && !extended && stepReads && modelCalls > 0 && limits.modelCalls > 1 && Date.now() - started < extension.startBeforeMs) {
+      extended = true;
+      limits.modelCalls = Math.max(limits.modelCalls, extension.modelCalls);
+      limits.toolCalls = Math.max(limits.toolCalls, extension.toolCalls);
+      deadline = started + extension.turnMs;
+      emitTrace({ elapsedMs: Date.now() - started, modelCalls, toolCalls, type: "tools.budget_extended" });
+      // progress the clients already show (AG07 stages): still reading
+      reportStage(deps, "reading");
+    }
+    last = forceLast || modelCalls >= limits.modelCalls - 1 || toolCalls >= limits.toolCalls || Date.now() > deadline - (extended && extension ? extension.finalMs : 6_000);
+    if (last && extended && !composing) {
+      composing = true;
+      reportStage(deps, "composing");
+    }
     if (modelCalls >= limits.modelCalls || Date.now() > deadline) break;
     if (last && modelCalls > 0 && !budgetNoted) {
       budgetNoted = true;
       messages.push({ content: "(Budget reached: answer now with the reply function from what you have read; say plainly which records you did not read, in the user's terms — never mention budgets, limits, quotas or functions.)", role: "user" });
     }
     modelCalls += 1;
-    const result = await callToolModel({ deadline, fetchImplementation: deps.fetchImplementation, messages, requestId: input.requestId, toolChoice: "auto", tools });
+    // v5a: in an extended turn a reading call ends finalMs before the hard cap, so the answer call still has its time
+    const callDeadline = extended && extension && !last ? deadline - extension.finalMs : deadline;
+    const result = await callToolModel({ deadline: callDeadline, fetchImplementation: deps.fetchImplementation, messages, requestId: input.requestId, toolChoice: "auto", tools });
     if (result.ok === false) {
       failure = result.reason;
       emitTrace({ error: result.message, reason: result.reason, type: "tools.model_failed" });
       failures += 1;
+      if (result.reason === "timeout" && extended && !last && Date.now() < deadline - 10_000) {
+        // the reading call ran out of its share: the next call is the answer
+        forceLast = true;
+        continue;
+      }
       if (result.reason === "timeout" || result.reason === "no_key" || failures >= 2) break;
       continue;
     }
@@ -1232,6 +1386,8 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       break;
     }
     messages.push({ content: result.content || null, role: "assistant", tool_calls: result.toolCalls, ...(result.anthropic ? { anthropic: result.anthropic } : {}) });
+    // v5a: this step only read (no proposal, no reply / ask_user): the model is still gathering
+    stepReads = result.toolCalls.length > 0 && result.toolCalls.every((call) => call.function.name !== REPLY.function.name && call.function.name !== ASK_USER.function.name && !call.function.name.startsWith("propose_"));
     // v3 exit: the step's reads and proposals run before its reply / ask_user (a proposal after the reply in the same
     // step is no longer refused); results go back in the order of the calls
     const ended = JSON.stringify({ error: "the turn already ended" });
@@ -1254,10 +1410,11 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       const content = toolCalls > limits.toolCalls ? noMore : await runTool(turn, call, log);
       if (call.function.name.startsWith("propose_")) {
         const issue = proposalIssue(content);
+        const placed = placedOf(content);
         try {
-          log.proposals.push({ args: JSON.parse(call.function.arguments || "{}") as Record<string, unknown>, issue, name: call.function.name });
+          log.proposals.push({ args: JSON.parse(call.function.arguments || "{}") as Record<string, unknown>, issue, name: call.function.name, ...(placed ? { placed } : {}) });
         } catch {
-          log.proposals.push({ args: {}, issue, name: call.function.name });
+          log.proposals.push({ args: {}, issue, name: call.function.name, ...(placed ? { placed } : {}) });
         }
         if (issue) {
           stepIssues.push(`${call.function.name}: ${issue}`);
@@ -1333,12 +1490,20 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   let finalAsked = asked as Asked | null;
   const webAsk = webQuestionOf(turn, finalBuilt?.language ?? fallbackLanguage);
   if (webAsk && finalAsked?.source !== "held" && !finalAsked?.options.some((option) => option.ref)) finalAsked = { ...webAsk, source: finalAsked?.source === "ask_user" ? "ask_user" : "reply" };
+  // v5a (fix 6): a question asking which one, written without options, while the answer cites 2–5 records of one kind
+  // (or find_people left 2–5 people): code offers those records as the options
+  if (finalAsked && !webAsk) {
+    const withOptions = optionsFromRefs(turn, finalAsked, finalBuilt?.refs.length ? finalBuilt.refs : turn.peopleCandidates.at(-1) ?? []);
+    if (withOptions !== finalAsked) emitTrace({ options: withOptions.options.length, type: "tools.question_options_from_refs" });
+    finalAsked = withOptions;
+  }
   // v3 exit: the reply's own question stays a question (waiting for the user, with options) only when something of this
   // turn is unsettled or (v3b) it is a clarification of the request (isClarification); otherwise it is an offer
   // ("anything else? / want me to …") and is said as a plain sentence at the end of the answer, with no waiting state.
   // A question that stays one is not also said in the answer above it.
   let delivered = finalBuilt;
   // v4a (P2): the answer shows records from a list it did not read to the end: code says how much was read
+  if (delivered?.listNote) delivered = withSentence(delivered, delivered.listNote, { code: true });
   const coverage = delivered ? coverageLine(log.reads, delivered.refs, delivered.text, delivered.language) : null;
   if (delivered && coverage) {
     emitTrace({ type: "tools.coverage_line_added" });
@@ -1367,6 +1532,42 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   // v3b2: the turn waits on the model's own clarification (not a held item's question, not a web search's OK)
   const clarified = Boolean(finalAsked && finalAsked.source !== "held" && !webAsk && (finalAsked.source === "ask_user" || isClarification(turn, finalAsked)));
   return deliver(turn, input, { asked: finalAsked, built: delivered, clarified, earlierCards: cards, failure, fallbackLanguage, log, modelCalls, toolCalls });
+}
+
+/**
+ * v5a (fix 6): a clarification the model wrote without options (a which-one question, or ask.kind clarify) while the
+ * records it cites hold 2–5 of one kind (and no other kind does): those records become the options — a click instead of
+ * typing. People are labelled with their company. An offer, a held item's question or a question with options is kept.
+ */
+export function optionsFromRefs(turn: ToolTurn, asked: Asked, refs: readonly string[]): Asked {
+  if (asked.options.length || asked.source === "held" || asked.kind === "offer") return asked;
+  const question = asked.question;
+  const which = asked.kind === "clarify" || (ASKS_WHICH.test(question) && !(OFFERS.test(question) && YES_NO_OFFER.test(question)));
+  if (!which) return asked;
+  const byKind = new Map<string, string[]>();
+  for (const ref of new Set(refs)) {
+    const kind = turn.views.get(ref)?.kind;
+    if (kind) byKind.set(kind, [...(byKind.get(kind) ?? []), ref]);
+  }
+  const groups = [...byKind.values()].filter((list) => list.length >= 2 && list.length <= 5);
+  if (groups.length !== 1) return asked;
+  const options = groups[0].map((ref) => {
+    const view = turn.views.get(ref)!;
+    const company = view.kind === "contact" && typeof view.fields.company === "string" && view.fields.company.trim() ? view.fields.company.trim() : "";
+    const name = recordName(view) || ref;
+    const cjk = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(question);
+    return { label: company ? (cjk ? `${name}（${company}）` : `${name} (${company})`) : name, ref };
+  });
+  return { ...asked, options };
+}
+
+/** v5a: a progress stage the clients already show (AG07: reading / web / composing); never fails the turn. */
+function reportStage(deps: AgentGraphDependencies, stage: "reading" | "web" | "composing"): void {
+  try {
+    deps.onStage?.(stage);
+  } catch {
+    // progress only
+  }
 }
 
 /** Options that only say yes or no to an offer (要 / 不用, はい / いいえ, yes / no …). */
@@ -1595,18 +1796,23 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
   const dependsOnQuestion = Boolean(asked?.options.some((option) => option.ref && intentsText.includes(option.ref.slice(option.ref.indexOf(":") + 1))));
   const cardWithQuestion = !asked || asked.source === "held" || (asked.source === "reply" && !dependsOnQuestion);
   if (!cardWithQuestion && turn.intents.length) emitTrace({ asks: asked?.source, type: "tools.card_waits_for_question" });
-  if (turn.intents.length && cardWithQuestion && deps.cards) {
+  // v5a (fix 8): a turn that only took items back off the waiting card still closes it (and carries the rest)
+  const withdrew = withdrawnItems(turn).length > 0;
+  let cardPlanned = false;
+  if ((turn.intents.length || withdrew) && cardWithQuestion && deps.cards) {
     try {
       // v3 cards: one waiting card per conversation — the waiting card is closed and its other items carried (tools/cards.ts)
       const plan = await planTurnCard(turn, input, outcome.earlierCards);
+      cardPlanned = plan.intents.length > 0;
       const card = { intents: plan.intents, locale: input.locale === language || !["zh", "ja", "en"].includes(language) ? input.locale : language, requestId: input.requestId, sessionId: input.sessionId };
-      actionPreview = plan.revise && deps.cards.revise ? await deps.cards.revise(card) : await deps.cards.freeze(card);
+      if (cardPlanned) actionPreview = plan.revise && deps.cards.revise ? await deps.cards.revise(card) : await deps.cards.freeze(card);
       replaced = plan.lines(actionPreview, language).join("\n") || null;
       if (actionPreview) cardLine = cardLineOf(actionPreview, language);
     } catch (error) {
+      cardPlanned = true;
       emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.card_freeze" });
     }
-    if (!actionPreview && built) {
+    if (!actionPreview && built && cardPlanned) {
       const note = language === "en" ? "The confirmation card could not be prepared, so nothing will be changed." : language === "ja" ? "確認カードを用意できなかったため、何も変更しません。" : "确认卡没能生成，所以什么都不会改。";
       replaced = [note, replaced].filter(Boolean).join("\n");
     }

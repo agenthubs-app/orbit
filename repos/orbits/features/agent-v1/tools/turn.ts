@@ -67,6 +67,8 @@ export interface ToolTurn {
   earlierRefs: Set<string>;
   /** v4a: what the user typed in this conversation (earlier messages and this one), for checks on the user's own words. */
   userTexts?: string[];
+  /** v5a: the names of the records the user @-mentioned in this message (web: a pick from the records, not the user's own words). */
+  mentionNames?: string[];
 }
 
 export function newToolTurn(deps: AgentGraphDependencies, input: ToolTurnInput, timeZone: string): ToolTurn {

@@ -18,7 +18,7 @@ import { TODO_DOMAIN } from "../domains/todo/read";
 import { compact, itemOf, localWhen } from "./present";
 import { idOf, pageOf, readOne, type Args } from "./records";
 import { bool, keepViews, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
-import { CARD_ITEMS, fitOnCard, foldedTitle, noteLeftOver, notePlacement, placeNew, PLACEMENT_KEYS, scriptOf } from "./cards";
+import { CARD_ITEMS, fitOnCard, foldedTitle, noteLeftOver, notePlacement, placeNew, PLACEMENT_KEYS, scriptOf, withdrawnItems, withdrawPending } from "./cards";
 
 /** A card of an earlier turn in this session, as the ledger has it now (for the conversation state and propose_undo). */
 export interface ToolCardRecord {
@@ -133,7 +133,11 @@ async function done(turn: ToolTurn, count: number, held: readonly Held[] = []): 
   restOf.delete(turn);
   noteLeftOver(turn, rest.length);
   const batch = rest.length ? { not_on_card: rest, not_on_card_note: `One card holds at most ${CARD_ITEMS} new items: these were NOT proposed and are not on the card. Code tells the user they come as the next batch after this card is confirmed; never say they are on the card.` } : {};
-  if (!held.length) return { card_items_so_far: turn.proposed, note: "Added to this turn's confirmation card. Nothing is written until the user presses the card's confirm button; say so, do not say it is done.", ok: true, proposed_now: count, ...batch, ...waiting };
+  // v5a (fix 8): changes taken back off the card still waiting (the user asked for the old value again)
+  const taken = withdrawnItems(turn).map((item) => item.text);
+  const withdrawn = taken.length ? { withdrawn_from_waiting_card: taken, withdrawn_note: "These items are taken off the card that was waiting for confirmation (the record keeps its saved value; nothing changes for them). Code tells the user the card changed; say they are removed, never that something was changed." } : {};
+  if (!held.length && count <= 0 && taken.length) return { card_items_so_far: turn.proposed, ok: true, proposed_now: 0, ...withdrawn, ...batch, ...waiting };
+  if (!held.length) return { card_items_so_far: turn.proposed, note: "Added to this turn's confirmation card. Nothing is written until the user presses the card's confirm button; say so, do not say it is done.", ok: true, proposed_now: count, ...withdrawn, ...batch, ...waiting };
   const shown = held.map(({ choices: _choices, question, ...item }) => ({ ...item, question: question.en }));
   return { card_items_so_far: turn.proposed, held: shown, note: `${added ? `${added} item(s) added to the card. ` : ""}The held item(s) are NOT on the card. ${HELD_ASK}`, ok: added > 0, proposed_now: added, ...batch, ...waiting };
 }
@@ -187,8 +191,17 @@ const wordsKey = (value: string): string => value.normalize("NFKC").toLocaleLowe
 /**
  * v4a (P1): words that make a date a deadline — 前 / 之前 / 截止 / 期限 / まで / by / before / due … In the user's own words
  * for the date, they decide the field: a deadline (due), otherwise the day the user plans to do it (planned_day).
+ * v5a: 前往 / 前面 / 前后 are not a deadline.
  */
-export const DEADLINE_WORDS = /前(?![天日])|为止|為止|截止|期限|到期|最晚|最迟|最遲|不晚于|不晚於|まで|〆切|締め?切|\bby\b|\bbefore\b|\bdue\b|\bdeadline\b|\bno later than\b|\buntil\b|\btill\b/iu;
+export const DEADLINE_WORDS = /前(?![天日往面后後])|为止|為止|截止|期限|到期|最晚|最迟|最遲|不晚于|不晚於|まで|〆切|締め?切|\bby\b|\bbefore\b|\bdue\b|\bdeadline\b|\bno later than\b|\buntil\b|\btill\b/iu;
+
+/** v5a: a deadline word right before the date words (by / before / due / 截止 / 最晚 / 期限は …, a possessive or "next" between). */
+const DEADLINE_BEFORE = /(?:\bby|\bbefore|\bdue(?:\s+(?:by|on))?|\bdeadline(?:\s+(?:is|of))?\s*[:：]?|\bno later than|\buntil|\btill|截止(?:到|日期?(?:是|为|為)?)?|最晚|最迟|最遲|不晚于|不晚於|期限(?:は|が)?\s*[:：]?)(?:\s+(?:her|his|their|my|our|your|the|this|next|coming)){0,2}\s*$/iu;
+/** v5a: a deadline word right after the date words (前 / 之前 / 为止 / 截止 / まで / 〆切 …). */
+const DEADLINE_AFTER = /^\s*(?:之?前(?![天日往面后後])|以前|为止|為止|截止|到期|まで|〆切|締め?切り?)/u;
+
+/** Text compared with its spaces kept (width and case aside), for finding where the user's date words sit. */
+const spacedKey = (value: string): string => value.normalize("NFKC").toLocaleLowerCase().replace(/\s+/gu, " ");
 
 /** Is this phrase part of what the user typed in this conversation (or the option they clicked)? */
 export function inUserWords(turn: ToolTurn, words: string): boolean {
@@ -199,10 +212,29 @@ export function inUserWords(turn: ToolTurn, words: string): boolean {
 }
 
 /**
+ * v5a (fix 3): do the user's own words make this date a deadline? The words the model copied may leave out the deadline
+ * word ("Friday" for "by her Friday"): code looks in what the user typed, right before and right after each place the
+ * date words stand, for a deadline word — besides the copied words themselves.
+ */
+export function deadlineInUserWords(turn: ToolTurn, words: string): boolean {
+  if (DEADLINE_WORDS.test(words)) return true;
+  const needle = spacedKey(words).trim();
+  if (!needle) return false;
+  for (const raw of [...(turn.userTexts ?? []), turn.input.message, turn.picked?.label ?? ""]) {
+    const text = spacedKey(raw);
+    for (let at = text.indexOf(needle); at >= 0; at = text.indexOf(needle, at + 1)) {
+      if (DEADLINE_BEFORE.test(text.slice(Math.max(0, at - 24), at)) || DEADLINE_AFTER.test(text.slice(at + needle.length, at + needle.length + 8))) return true;
+    }
+  }
+  return false;
+}
+
+/**
  * v4a (P1): which date field a new to-do's date goes in is decided by code from the user's own words for the date
  * (`when_words`), not by the model's choice of field — the same sentence used to land in either field. One date given:
- * deadline words → due, else planned_day. Both given: kept as given (the user said two dates). Words that are not the
- * user's are an error; no words (an older caller) leave the field as given, traced.
+ * deadline words (in the copied words or right around them in what the user typed) → due, else planned_day. Both given:
+ * kept as given (the user said two dates). v5a (fix 3): words that are not the user's (a date from a note) are not an
+ * error — they count as not given, and the field stays as the model gave it (traced), as with no words at all.
  */
 export function todoDates(turn: ToolTurn, op: Record<string, unknown>): { planned?: string; due?: string; field?: "due" | "planned_day"; words?: string; moved?: boolean } {
   const due = str(op.due);
@@ -211,13 +243,12 @@ export function todoDates(turn: ToolTurn, op: Record<string, unknown>): { planne
   if (due && planned) return { due, planned };
   const words = str(op.when_words);
   // without the user's words the field stays as the model gave it (traced); with them, code decides
-  if (!words) {
-    emitTrace({ field: due ? "due" : "planned_day", type: "tools.todo_date_without_words" });
+  if (!words || !inUserWords(turn, words)) {
+    emitTrace({ field: due ? "due" : "planned_day", reason: words ? "not_the_users_words" : "no_words", type: "tools.todo_date_without_words" });
     return { due, planned };
   }
-  if (!inUserWords(turn, words)) throw new ToolArgumentError(`when_words "${words}" is not in what the user wrote: copy the date words exactly as the user wrote them (only those words, e.g. 周五 / 金曜まで / by Friday).`);
   const value = (due ?? planned)!;
-  if (DEADLINE_WORDS.test(words)) return { due: value, field: "due", moved: !due, words };
+  if (deadlineInUserWords(turn, words)) return { due: value, field: "due", moved: !due, words };
   const day = value.match(/^\d{4}-\d{2}-\d{2}/u)?.[0];
   if (!day) throw new ToolArgumentError("the date must be YYYY-MM-DD (or 'YYYY-MM-DD HH:MM')");
   return { field: "planned_day", moved: !planned, planned: day, words };
@@ -229,14 +260,40 @@ const sameMoment = (a: unknown, b: unknown): boolean => typeof a === "string" &&
 /**
  * v4a (P1): an update keeps only the fields whose value changes — a card never shows "title X → X". When nothing is
  * left, nothing is proposed and the result says the record already has those values.
+ * v5a (fix 8): … unless a card still waiting in this conversation holds a change of that same record — then the user is
+ * taking that change back ("改回原来的"): the waiting item is withdrawn (this turn's card does not carry it) and true is
+ * returned (the caller proposes nothing for this operation).
  */
-function changedOnly(set: Record<string, unknown>, current: Record<string, unknown>, what: string): void {
+async function changedOnly(turn: ToolTurn, set: Record<string, unknown>, current: Record<string, unknown>, what: string, targetId: string): Promise<boolean> {
   const before = Object.keys(set);
   for (const [field, value] of Object.entries(set)) {
     const now = current[field];
     if (value === now || (value === null && (now === undefined || now === null || now === "")) || sameMoment(value, now)) delete set[field];
   }
-  if (before.length && !Object.keys(set).length) throw new ToolArgumentError(`nothing would change: ${what} already has ${before.join(", ")} as asked. Nothing was proposed; tell the user it is already so.`);
+  if (!before.length || Object.keys(set).length) return false;
+  const withdrawn = await withdrawPending(turn, targetId);
+  if (withdrawn) {
+    emitTrace({ capability: withdrawn.capability, type: "tools.waiting_item_withdrawn" });
+    return true;
+  }
+  throw new ToolArgumentError(`nothing would change: ${what} already has ${before.join(", ")} as asked. Nothing was proposed; tell the user it is already so.`);
+}
+
+/**
+ * v5a (fix 3): a new to-do with the same title as one already proposed this turn takes its place (the model proposing it
+ * again after code placed its date is never two items on the card).
+ */
+function dropSameCreate(turn: ToolTurn, capability: string, title: string): void {
+  const key = foldedTitle(title);
+  if (!key) return;
+  for (let index = turn.intents.length - 1; index >= 0; index -= 1) {
+    const intent = turn.intents[index] as { capability?: string; set?: { title?: unknown } };
+    if (intent.capability !== capability || typeof intent.set?.title !== "string" || foldedTitle(intent.set.title) !== key) continue;
+    turn.intents.splice(index, 1);
+    const line = turn.proposed.indexOf(`new to-do "${intent.set.title}"`);
+    if (line >= 0) turn.proposed.splice(line, 1);
+    emitTrace({ capability, type: "tools.same_create_replaced" });
+  }
 }
 
 /** Character pairs of a title, script-folded (v3: traditional / shinjitai / simplified, kana, width and case alike), punctuation and spaces out. */
@@ -323,6 +380,8 @@ export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<st
   const held: Held[] = [];
   const dateFields: string[] = [];
   const dateMoved: string[] = [];
+  const placed: Record<string, "due" | "planned_day" | "none"> = {};
+  let withdrawnNow = 0;
   for (const op of ops) {
     const action = str(op.action) ?? "create";
     if (action === "create") {
@@ -333,7 +392,9 @@ export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<st
       const due = instantFrom(turn, dates.due, "due", "23:59");
       if (dates.field) dateFields.push(`"${title}": ${dates.field === "due" ? "deadline (due)" : "planned day (not a deadline)"} — from the user's words "${dates.words}"`);
       if (dates.moved) dateMoved.push(`"${title}" is on the card with a ${dates.field === "due" ? "deadline (due)" : "planned day (not a deadline)"}, not the field you gave`);
+      placed[title] = planned ? "planned_day" : due ? "due" : "none";
       const people = await peopleOf(turn, op.people);
+      dropSameCreate(turn, "todo.create", title);
       const set: Record<string, unknown> = { title, ...(planned ? { plannedDate: planned } : {}), ...(due ? { dueAt: due.at } : {}), ...(people.length ? { relatedContactIds: people.map((person) => person.id) } : {}) };
       const shown = { ...(people.length ? { names: Object.fromEntries(people.map((person) => [person.id, person.name])) } : {}), ...(due?.dayOnly ? { dueDayOnly: true } : {}) };
       push(turn, { capability: "todo.create", set, ...(Object.keys(shown).length ? { shown } : {}) } as CardOperationIntent, `new to-do "${title}"`, op);
@@ -366,7 +427,10 @@ export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<st
       if (op.planned_day !== undefined) set.plannedDate = op.planned_day === null ? null : dayOf(op.planned_day, "planned_day") ?? null;
       if (op.due !== undefined) set.dueAt = op.due === null ? null : instantFrom(turn, op.due, "due", typeof view.fields.dueAt === "string" ? new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", minute: "2-digit", timeZone: turn.timeZone }).format(new Date(view.fields.dueAt)) : "23:59")?.at ?? null;
       if (!Object.keys(set).length) throw new ToolArgumentError("update needs title, planned_day or due");
-      changedOnly(set, { dueAt: view.fields.dueAt, plannedDate: view.fields.plannedDate, title: view.fields.title }, `the to-do "${title}"`);
+      if (await changedOnly(turn, set, { dueAt: view.fields.dueAt, plannedDate: view.fields.plannedDate, title: view.fields.title }, `the to-do "${title}"`, view.id)) {
+        withdrawnNow += 1;
+        continue;
+      }
       // v2 core: the version read now goes with the card, so a click after the to-do changed elsewhere is stopped
       push(turn, { capability: "todo.update", expectedVersion: String(view.version), set, targetId: view.id } as CardOperationIntent, `change to-do "${title}"`, op);
     } else if (action === "complete" || action === "reopen" || action === "delete") {
@@ -375,8 +439,8 @@ export async function proposeTodo(turn: ToolTurn, args: Args): Promise<Record<st
       push(turn, { capability: `todo.${action}`, shown: { status, title }, targetId: view.id } as CardOperationIntent, `${action} to-do "${title}"`, op);
     } else throw new ToolArgumentError(`action is create, update, complete, reopen or delete. Anything else: ${NOT_SUPPORTED}`);
   }
-  const result = await done(turn, ops.length, held);
-  return { ...result, ...(dateFields.length ? { date_fields: dateFields } : {}), ...(dateMoved.length ? { date_field_moved: dateMoved } : {}) };
+  const result = await done(turn, ops.length - withdrawnNow, held);
+  return { ...result, ...(dateFields.length ? { date_fields: dateFields } : {}), ...(dateMoved.length ? { date_field_moved: dateMoved, date_note: "These items are on the card as placed: do not propose them again." } : {}), ...(Object.keys(placed).length ? { placed_fields: placed } : {}) };
 }
 
 /* ── notes ─────────────────────────────────────────────────────────── */
@@ -432,6 +496,7 @@ const SCHEDULE_KEYS: Record<string, readonly string[]> = {
 
 export async function proposeSchedule(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
   const ops = opsOf(turn, args);
+  let withdrawnNow = 0;
   for (const op of ops) {
     const action = str(op.action) ?? "create";
     const kind = str(op.kind) ?? "schedule";
@@ -467,7 +532,10 @@ export async function proposeSchedule(turn: ToolTurn, args: Args): Promise<Recor
         const end = instantFrom(turn, op.ends, "ends");
         const set: Record<string, unknown> = { ...(str(op.title) ? { title: str(op.title) } : {}), ...(start ? { startsAt: start.at } : {}), ...(end ? { endsAt: end.at } : {}), ...(str(op.location) ? { venue: str(op.location) } : {}) };
         if (!Object.keys(set).length) throw new ToolArgumentError("update needs title, starts, ends or location");
-        changedOnly(set, { endsAt: event.endsAt, startsAt: event.startsAt, title: event.title, venue: event.venue }, `the private event "${event.title}"`);
+        if (await changedOnly(turn, set, { endsAt: event.endsAt, startsAt: event.startsAt, title: event.title, venue: event.venue }, `the private event "${event.title}"`, id)) {
+          withdrawnNow += 1;
+          continue;
+        }
         push(turn, { capability: "privateEvent.update", expectedVersion: event.version, set, shown: { before: { endsAt: event.endsAt ?? null, startsAt: event.startsAt, title: event.title, venue: event.venue ?? null }, title: event.title }, targetId: id } as CardOperationIntent, `change private event "${event.title}"`, op);
       } else throw new ToolArgumentError(`action is create, update or delete. Anything else: ${NOT_SUPPORTED}`);
       continue;
@@ -488,11 +556,14 @@ export async function proposeSchedule(turn: ToolTurn, args: Args): Promise<Recor
       const end = instantFrom(turn, op.ends, "ends");
       if (!start && !end) throw new ToolArgumentError("update needs starts or ends");
       const times: Record<string, unknown> = { ...(start ? { startsAt: start.at } : {}), ...(end ? { endsAt: end.at } : {}) };
-      if (scope !== "this_occurrence") changedOnly(times, { endsAt: view.fields.endsAt, startsAt: view.fields.startsAt }, `the schedule item "${title}"`);
+      if (scope !== "this_occurrence" && (await changedOnly(turn, times, { endsAt: view.fields.endsAt, startsAt: view.fields.startsAt }, `the schedule item "${title}"`, view.id))) {
+        withdrawnNow += 1;
+        continue;
+      }
       push(turn, { capability: "schedule.update", set: { scope: (scope === "single" ? "whole_series" : scope) as "whole_series", ...(occurrenceDate ? { occurrenceDate } : {}), ...times }, shown: { before: { endsAt: typeof view.fields.endsAt === "string" ? view.fields.endsAt : null, startsAt: String(view.fields.startsAt) }, repeats, timeZone: zone, title }, targetId: view.id } as CardOperationIntent, `change schedule item "${title}"`, op);
     } else throw new ToolArgumentError(`action is create, update or delete. Anything else: ${NOT_SUPPORTED}`);
   }
-  return done(turn, ops.length);
+  return done(turn, ops.length - withdrawnNow);
 }
 
 /* ── contacts ──────────────────────────────────────────────────────── */
@@ -502,6 +573,7 @@ const FIELD_OF: Record<string, string> = { company: "organization", email: "emai
 export async function proposeContact(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
   const ops = opsOf(turn, args);
   const held: Held[] = [];
+  let withdrawnNow = 0;
   for (const op of ops) {
     const action = str(op.action) ?? "create";
     onlyKeys(op, action === "delete" ? ["action", "ref"] : action === "update" ? ["action", "ref", ...Object.keys(FIELD_OF)] : ["action", ...Object.keys(FIELD_OF), "user_said_new"], `contact ${action}`);
@@ -536,13 +608,16 @@ export async function proposeContact(turn: ToolTurn, args: Args): Promise<Record
     const name = String(view.fields.displayName ?? "");
     if (action === "update") {
       if (!Object.keys(values).length) throw new ToolArgumentError("update needs name, company, title, email or phone");
-      changedOnly(values, { displayName: view.fields.displayName, organization: view.fields.company, role: view.fields.headline }, `the contact "${name}"`);
+      if (await changedOnly(turn, values, { displayName: view.fields.displayName, organization: view.fields.company, role: view.fields.headline }, `the contact "${name}"`, view.id)) {
+        withdrawnNow += 1;
+        continue;
+      }
       push(turn, { capability: "contact.update", set: values, targetId: view.id } as CardOperationIntent, `change contact "${name}"`, op);
     } else if (action === "delete") {
       push(turn, { capability: "contact.delete", effects: [], targetId: view.id } as CardOperationIntent, `delete contact "${name}" (their notes and to-dos are kept)`, op);
     } else throw new ToolArgumentError(`action is create, update or delete. Anything else: ${NOT_SUPPORTED}`);
   }
-  return done(turn, ops.length, held);
+  return done(turn, ops.length - withdrawnNow, held);
 }
 
 /* ── memory and scheduled tasks ────────────────────────────────────── */

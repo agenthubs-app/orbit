@@ -218,12 +218,13 @@ export async function relatedOf(turn: ToolTurn, contactId: string, names: readon
   ]);
   keepViews(turn, [...newest, ...openItems.views], { list: false });
   turn.totals.push({ tool: "related.notes", total: notes.total }, { tool: "related.open_todos", total: open.total }, { tool: "related.upcoming", total: upcoming.total });
+  // v5a (fix 2): these notes and to-dos are read for this person: other people on them are counted, not looked up
   const noteItems = await Promise.all(newest.map(async (view) => {
-    const item = await itemOf(turn, view);
+    const item = await itemOf(turn, view, { onlyPerson: contactId });
     return { ...item, body: clipped(item.body, 200) };
   }));
   const todoItems = await Promise.all(openItems.views.map(async (view) => {
-    const item = await itemOf(turn, view);
+    const item = await itemOf(turn, view, { onlyPerson: contactId });
     return { ...item, created: undefined, notes: clipped(item.notes, 80) };
   }));
   const unread = Math.max(0, notes.total - noteItems.length);
@@ -235,7 +236,7 @@ export async function relatedOf(turn: ToolTurn, contactId: string, names: readon
     ...(open.next ? { next_todo: open.next } : {}),
     open_todo_items: compact(todoItems),
     upcoming: upcoming.total,
-    note: `The newest ${noteItems.length} note(s) and ${todoItems.length} open to-do(s) are here${unread ? `; ${unread} older note(s), interactions and upcoming items are not read yet — about_person reads them when the question needs more` : ""}.`,
+    note: `The newest ${noteItems.length} note(s) and ${todoItems.length} open to-do(s) are here${unread ? `; ${unread} older note(s), interactions and upcoming items are not read yet — about_person reads them when the question needs more` : ""}. When the user asks to change a record, do not retell these notes in the answer; use them only if they bear on the change.`,
   };
 }
 
@@ -255,3 +256,42 @@ export async function evidenceOf(turn: ToolTurn, contactId: string, titles = fal
     open_todos: open.total,
   };
 }
+
+/**
+ * v5a (user decision 2026-12-04, 4): the last contact with a person counts notes too — the newest of their recorded
+ * interactions (when it happened) and the notes linked to them (when written). Says which record it is and its date.
+ */
+export function lastContactOf(turn: ToolTurn, notes: readonly RecordView[], interactions: readonly RecordView[]): Record<string, unknown> | undefined {
+  const dated: { at: string; kind: "interaction" | "note"; view: RecordView; dayOnly: boolean }[] = [];
+  for (const view of interactions) {
+    const interaction = view.fields.interaction as { occurredAt?: unknown; occurredOn?: unknown } | undefined;
+    const at = typeof interaction?.occurredAt === "string" ? interaction.occurredAt : typeof interaction?.occurredOn === "string" ? interaction.occurredOn : typeof view.fields.createdAt === "string" ? view.fields.createdAt : null;
+    if (at) dated.push({ at, dayOnly: typeof interaction?.occurredAt !== "string", kind: "interaction", view });
+  }
+  for (const view of notes) {
+    if (view.fields.interaction || dated.some((item) => item.view.ref === view.ref)) continue;
+    if (typeof view.fields.createdAt === "string") dated.push({ at: view.fields.createdAt, dayOnly: false, kind: "note", view });
+  }
+  const time = (value: string) => Date.parse(/^\d{4}-\d{2}-\d{2}$/u.test(value) ? `${value}T12:00:00Z` : value);
+  const newest = dated.sort((a, b) => time(b.at) - time(a.at))[0];
+  if (!newest) return undefined;
+  return {
+    kind: newest.kind,
+    on: localWhen(newest.at, turn.timeZone, false),
+    ref: newest.view.ref,
+    title: typeof newest.view.fields.title === "string" ? newest.view.fields.title.slice(0, 60) : undefined,
+    note: "The last contact counts notes about the person too, not only recorded interactions: say which record it is (a note or an interaction) and its date.",
+  };
+}
+
+/**
+ * v5a (opportunity c): two saved companies that differ — the same name at two companies is two people, not a duplicate
+ * entry. A contact without a company (or the same company, or one inside the other) may still be the same person.
+ */
+export function differentCompanies(a: string | null | undefined, b: string | null | undefined): boolean {
+  const left = nameKey(a ?? "");
+  const right = nameKey(b ?? "");
+  if (!left || !right) return false;
+  return !(left === right || left.includes(right) || right.includes(left) || variantKey(a) === variantKey(b));
+}
+

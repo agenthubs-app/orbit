@@ -23,7 +23,7 @@ import { emitTrace, takeEvalFault } from "../observability/trace";
 import { listCardScans } from "./account";
 import { createMemoryContactQuery, foldText, industryOf, phoneKey, placeOf, type ContactFact, type ContactFilter, type ContactGroup, type ContactQueryStore, type ContactSort } from "./contact-query";
 import { callToolModel } from "./model";
-import { evidenceOf, nameKey, namesInNotes, relatedOf, scrubNotes, variantKey } from "./person-facts";
+import { differentCompanies, evidenceOf, nameKey, namesInNotes, relatedOf, scrubNotes, variantKey } from "./person-facts";
 import { compact, itemOf, localWhen } from "./present";
 import { FEW, FEW_NOTE, idOf, idsOf, notReadable, readSoFar, requireRecords, viewOf, type Args, type ListResult } from "./records";
 import { bool, boundOf, decodeCursor, deniedOf, encodeCursor, keepViews, limitOf, PAGE_MAX, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
@@ -424,9 +424,13 @@ export async function findPeople(turn: ToolTurn, args: Args): Promise<Record<str
   const exact = picked.filter(([, reason]) => reason === "exact");
   if (exact.length === 1 && picked.length > 1 && picked.every(([, reason]) => reason === "exact" || RANK[reason] >= RANK.full)) {
     const [id] = exact[0];
-    const others = await Promise.all(picked.filter(([other]) => other !== id).slice(0, 4).map(([other, reason]) => described(turn, facts.get(other)!, WHY[reason] ?? reason, "counts")));
+    // v5a (opportunity c): a similar name at another company is another person, never "maybe a duplicate"
+    const others = await Promise.all(picked.filter(([other]) => other !== id).slice(0, 4).map(async ([other, reason]) => {
+      const shown = await described(turn, facts.get(other)!, WHY[reason] ?? reason, "counts");
+      return differentCompanies(facts.get(id)!.company, facts.get(other)!.company) ? { ...shown, another_person: "another company: a different person, not a duplicate" } : shown;
+    }));
     const person = await described(turn, facts.get(id)!, WHY.exact);
-    return { also_similar: others, note: "The exact spelling matched one contact; also_similar are other contacts whose names only match in another script or reading (maybe a duplicate entry or another person). Mention them only if it matters.", person, related: await relatedOf(turn, id, [facts.get(id)!.name]), result: "found", why: WHY.exact };
+    return { also_similar: others, note: "The exact spelling matched one contact; also_similar are other contacts whose names only match in another script or reading. One at another company is a different person; one without a company or at the same company may be the same person entered twice. Mention them only if it matters.", person, related: await relatedOf(turn, id, [facts.get(id)!.name]), result: "found", why: WHY.exact };
   }
   const shown = await describedAll(turn, picked.slice(0, 8).map(([id, reason]) => ({ fact: facts.get(id)!, why: WHY[reason] ?? reason })));
   if (shown.length === 1) {
