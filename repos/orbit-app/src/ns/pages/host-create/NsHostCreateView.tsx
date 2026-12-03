@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Image, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { Image, Platform, StyleSheet, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from "react-native";
 
 import { UiPressable } from "../../../components/ui/Pressable";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
@@ -7,12 +7,58 @@ import { NsIconButton, NsTag } from "../../components";
 import { NsButtonRow } from "../../controls";
 import { HostActionRow, HostButton, HostCard, HostIcon, type HostIconName, HostPage, HostSection, HostText, HostThumb, HostTitle } from "../../host-components";
 import { createNsStyles } from "../../theme";
+import { nsFont } from "../../tokens";
 import { createCopy as F, hostMessage, type HostMessage } from "../host-center/host-copy";
 import type { HostCreateData } from "./ns-host-create-model";
+import { blankAgendaRow } from "../../../api/compute/host-agenda";
+import type { EventDraft, ReadField } from "./host-create-draft";
+import type { TemplateId } from "./host-create-templates";
 
 type Translate = (message: HostMessage) => string;
 
-function Section({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
+export interface HostCreateEdit {
+  draft: EventDraft;
+  busy: boolean;
+  conflict: boolean;
+  savedAt: string | null;
+  problem: HostMessage | null;
+  read: { poster: boolean; fields: readonly ReadField[]; missing: readonly ReadField[] } | null;
+  reading: boolean;
+  noticeUrl: string;
+  templatesEnabled: boolean;
+  coverFromPoster: boolean;
+  coverPending: boolean;
+  showAgenda: boolean;
+  fee: HostMessage;
+  organizerPage: boolean;
+  deadline: HostMessage;
+  change: (draft: Partial<EventDraft>) => void;
+  setNoticeUrl: (url: string) => void;
+  readNotice: (poster: boolean) => void;
+  applyTemplate: (id: TemplateId | null) => void;
+  pickCover: () => void;
+  removeCover: () => void;
+  pickProfile: () => void;
+  pickFee: () => void;
+  retry: () => void;
+  save: () => void;
+  publish: () => void;
+}
+
+type InputBinding = Pick<TextInputProps, "value" | "onChangeText" | "editable" | "keyboardType" | "accessibilityLabel">;
+type StringField = { [Key in keyof EventDraft]: EventDraft[Key] extends string ? Key : never }[keyof EventDraft];
+
+function bind(edit: HostCreateEdit | undefined, field: StringField, label: string, keyboardType?: TextInputProps["keyboardType"]): InputBinding | undefined {
+  return edit && { value: edit.draft[field], onChangeText: value => edit.change({ [field]: value }), editable: !edit.busy, accessibilityLabel: label.trim(), keyboardType };
+}
+
+function readBadge(edit: HostCreateEdit | undefined, field: ReadField, t: Translate, fixture: string | undefined) {
+  if (!edit) return fixture;
+  if (edit.read?.missing.includes(field)) return t(F.notRead);
+  return edit.read?.fields.includes(field) ? t(F.readTag) : undefined;
+}
+
+function Section({ title, intro, children }: { title: string; intro?: string | undefined; children: ReactNode }) {
   const { s } = useStyles();
   return <>
     <HostSection title={title} />
@@ -41,18 +87,27 @@ function Field({ label, children, badge, required = false, extra, hint, error, s
   </View>;
 }
 
-function Input({ display, icon, menu = false, placeholder = false, numeric = false, error = false, area, style }: {
+function Input({ display, icon, menu = false, placeholder = false, numeric = false, error = false, area, style, binding, onPress }: {
   display: string; icon?: HostIconName; menu?: boolean; placeholder?: boolean; numeric?: boolean; error?: boolean;
-  area?: number; style?: StyleProp<ViewStyle>;
+  area?: number; style?: StyleProp<ViewStyle>; binding?: InputBinding | undefined; onPress?: (() => void) | undefined;
 }) {
   const { s, c } = useStyles();
-  return <View style={[s.input, area !== undefined && [s.area, { minHeight: area }], error && s.inputError, style]}>
+  const layout = [s.input, area !== undefined && [s.area, { minHeight: area }], error && s.inputError, style];
+  const content = <>
     {icon ? <HostIcon name={icon} size={14} color={c.ink2} /> : null}
-    <HostText style={[s.value, placeholder && s.placeholder, numeric && s.number, area !== undefined && s.description]}
+    {binding ? <View style={s.grow}>
+      {!binding.value && display ? <View pointerEvents="none" accessibilityElementsHidden style={StyleSheet.absoluteFill}>
+        <HostText style={s.placeholder}>{display}</HostText>
+      </View> : null}
+      <TextInput {...binding} multiline={area !== undefined} autoCorrect={false} autoCapitalize="none"
+        style={[s.textInput, numeric && s.number, area !== undefined && [s.description, { minHeight: area - 24 }]]} />
+    </View> : <HostText style={[s.value, placeholder && s.placeholder, numeric && s.number, area !== undefined && s.description]}
       lineBreakStrategyIOS={area !== undefined && placeholder ? "none" : undefined}
-      lines={area === undefined ? 1 : undefined}>{display}</HostText>
+      lines={area === undefined ? 1 : undefined}>{display}</HostText>}
     {menu ? <HostIcon name="down" size={14} color={c.ink2} /> : null}
-  </View>;
+  </>;
+  return onPress ? <UiPressable style={layout} onPress={onPress} accessibilityRole="button" accessibilityLabel={display}>{content}</UiPressable>
+    : <View style={layout}>{content}</View>;
 }
 
 const TEMPLATE_ROWS = [
@@ -60,107 +115,137 @@ const TEMPLATE_ROWS = [
   [[F.tplRound, F.tplRoundSub, "grid"], [F.tplBlank, F.tplBlankSub, "pen"]],
 ] as const;
 
-function ImportOptions({ t }: { t: Translate }) {
+const TEMPLATE_IDS = ["mixer", "study", "roundtable", null] as const;
+
+function ImportOptions({ t, edit }: { t: Translate; edit?: HostCreateEdit | undefined }) {
   const { s, c } = useStyles();
   return <>
     <Section title={t(F.noticeTitle)} intro={t(F.noticeSub)}>
       <Field label={t(F.urlLabel)} hint={t(F.urlHint)}>
         <View style={s.urlRow}>
-          <Input display={t(F.urlPh)} icon="link" placeholder style={s.grow} />
-          <HostButton label={t(F.read)} primary size={44} />
+          <Input display={t(F.urlPh)} icon="link" placeholder style={s.grow} binding={edit && {
+            value: edit.noticeUrl, onChangeText: edit.setNoticeUrl, editable: !edit.busy, keyboardType: "url", accessibilityLabel: t(F.urlLabel),
+          }} />
+          <HostButton label={t(F.read)} primary size={44} onPress={edit && !edit.busy ? () => edit.readNotice(false) : undefined} />
         </View>
       </Field>
-      <HostActionRow icon="image" title={t(F.posterM)} subtitle={t(F.posterSubM)} label={t(F.posterPick)} />
+      <HostActionRow icon="image" title={t(F.posterM)} subtitle={t(F.posterSubM)} label={t(F.posterPick)}
+        onPress={edit && !edit.busy ? () => edit.readNotice(true) : undefined} />
+      {edit?.reading ? <HostText kind="sub">{t(F.reading)}</HostText> : null}
     </Section>
-    <Section title={t(F.tplTitle)} intro={t(F.tplSub)}>
+    {(!edit || edit.templatesEnabled) ? <Section title={t(F.tplTitle)} intro={t(F.tplSub)}>
       <View style={s.templateGrid}>
         {TEMPLATE_ROWS.map((row, index) => <View key={index} style={s.urlRow}>
-          {row.map(([label, detail, icon], i) => <View key={i} style={s.template}>
-            <HostIcon name={icon} size={18} color={c.ink2} />
-            <View style={s.templateCopy}>
-              <HostText kind="strong" lineBreakStrategyIOS="none">{t(label)}</HostText>
-              <HostText kind="meta" lines={1}>{t(detail)}</HostText>
-            </View>
-          </View>)}
+          {row.map(([label, detail, icon], i) => {
+            const id = TEMPLATE_IDS[index * 2 + i]!;
+            const body = <><HostIcon name={icon} size={18} color={c.ink2} />
+              <View style={s.templateCopy}>
+                <HostText kind="strong" lineBreakStrategyIOS="none">{t(label)}</HostText>
+                <HostText kind="meta" lines={1}>{t(detail)}</HostText>
+              </View></>;
+            return edit ? <UiPressable key={i} style={s.template} disabled={edit.busy} accessibilityRole="button"
+              accessibilityState={{ selected: (edit.draft.templateId ?? (edit.draft.questions.length ? "mixer" : null)) === id }} accessibilityLabel={t(label)}
+              onPress={() => edit.applyTemplate(id)}>{body}</UiPressable> : <View key={i} style={s.template}>{body}</View>;
+          })}
         </View>)}
       </View>
-    </Section>
+    </Section> : null}
   </>;
 }
 
-function ImportBanner({ data, t }: { data: NonNullable<HostCreateData["import"]>; t: Translate }) {
+function ImportBanner({ data, t, edit }: { data: NonNullable<HostCreateData["import"]>; t: Translate; edit?: HostCreateEdit | undefined }) {
   const { s, c, dark } = useStyles();
+  const labels = { title: F.name, date: F.date, start: F.start, end: F.endTime, venueName: F.venue, feeKind: F.fee };
+  const missing = edit ? edit.read?.missing.map(field => t(labels[field]).trimEnd()).join(" / ") : data.missingEnd ? t(F.endTime) : "";
   return <>
-    <HostText kind="meta" style={s.subheading}>{t({ t: F.tempSaved, p: { time: data.savedAt } })}</HostText>
+    {!edit ? <HostText kind="meta" style={s.subheading}>{t({ t: F.tempSaved, p: { time: data.savedAt } })}</HostText> : null}
     <HostCard style={s.banner}>
       <View style={s.bannerIcon}><HostIcon name="check" size={14} color={dark ? c.acc : c.accInk} /></View>
       <View style={s.grow}>
-        <HostText>{t({ t: F.readDone, p: { s: data.seconds } })}</HostText>
-        <HostText kind="sub" lineBreakStrategyIOS="none">{`· ${data.source}${data.missingEnd ? t({ t: F.readMissing, p: { what: t(F.endTime) } }) : ""}`}</HostText>
+        <HostText>{t({ t: edit?.read?.poster ? F.readPosterDone : F.readDone, p: { s: data.seconds } })}</HostText>
+        <HostText kind="sub" lineBreakStrategyIOS="none">{`· ${data.source}${missing ? t({ t: F.readMissing, p: { what: missing } }) : ""}`}</HostText>
       </View>
     </HostCard>
   </>;
 }
 
-function CoverAndName({ data, t, imported }: { data: HostCreateData; t: Translate; imported: string | undefined }) {
+function CoverAndName({ data, t, imported, edit }: { data: HostCreateData; t: Translate; imported: string | undefined; edit?: HostCreateEdit | undefined }) {
   const { s } = useStyles();
   return <Section title={t(F.secCover)} intro={t(F.secCoverSub)}>
-    <Field label={t(F.coverLabelM)} extra={t(F.coverOptM)} badge={imported}>
+    <Field label={t(F.coverLabelM)} extra={t(F.coverOptM)} badge={edit ? edit.coverFromPoster ? t(F.readTag) : undefined : imported}>
       {data.cover ? <View style={s.urlRow}>
         <HostThumb uri={data.cover} />
-        <HostText kind="meta" style={s.grow}>{t(F.coverFromPosterM)}</HostText>
-        <HostButton label={t(F.change)} />
-        <HostButton label={t(F.remove)} />
-      </View> : <HostActionRow icon="image" title={t(F.coverPickM)} subtitle={t(F.coverTypes)} label={t(F.coverPickBtn)} />}
+        <HostText kind="meta" style={s.grow}>{t(!edit || edit.coverFromPoster ? F.coverFromPosterM : edit.coverPending ? F.coverSelected : F.coverSaved)}</HostText>
+        <HostButton label={t(F.change)} onPress={edit && !edit.busy ? edit.pickCover : undefined} />
+        <HostButton label={t(F.remove)} onPress={edit && !edit.busy ? edit.removeCover : undefined} />
+      </View> : <HostActionRow icon="image" title={t(F.coverPickM)} subtitle={t(F.coverTypes)} label={t(F.coverPickBtn)}
+        onPress={edit && !edit.busy ? edit.pickCover : undefined} />}
     </Field>
-    <Field label={t(F.name)} required badge={imported}>
-      <Input display={data.title || t(F.namePh)} placeholder={!data.title} />
+    <Field label={t(F.name)} required badge={readBadge(edit, "title", t, imported)}>
+      <Input display={data.title || t(F.namePh)} placeholder={!data.title} binding={bind(edit, "title", t(F.name))} />
     </Field>
   </Section>;
 }
 
-function DateAndVenue({ data, t, imported }: { data: HostCreateData; t: Translate; imported: string | undefined }) {
-  const { s } = useStyles();
-  const missing = data.import?.missingEnd ?? false;
+function DateAndVenue({ data, t, imported, edit }: { data: HostCreateData; t: Translate; imported: string | undefined; edit?: HostCreateEdit | undefined }) {
+  const { s, c } = useStyles();
+  const missing = Boolean(data.import?.missingEnd && !data.end);
+  const timeKeyboard = Platform.OS === "ios" ? "numbers-and-punctuation" : "default";
+  const online = <><View style={s.checkbox}>{edit?.draft.online ? <HostIcon name="check" size={14} color={c.acc} /> : null}</View><HostText>{t(F.online)}</HostText></>;
   return <Section title={t(F.secWhen)} intro={t(F.secWhenSub)}>
-    <Field label={t(F.date)} required badge={imported}>
-      <Input display={t(data.date) || t(F.datePh)} icon="calendar" menu placeholder={!data.date} />
+    <Field label={t(F.date)} required badge={readBadge(edit, "date", t, imported)}>
+      <Input display={edit ? t(F.dateFormat) : t(data.date) || t(F.datePh)} icon="calendar" menu placeholder={!data.date}
+        binding={bind(edit, "date", t(F.date), timeKeyboard)} />
     </Field>
     <View style={s.columns}>
-      <Field label={t(F.start)} style={s.grow}><Input display={data.start} numeric /></Field>
-      <Field label={t(F.end)} style={s.grow} error={missing ? t(F.endErr) : undefined}>
-        <Input display={data.end || t(F.endPh)} numeric error={missing} placeholder={missing} />
+      <Field label={t(F.start)} style={s.grow} badge={readBadge(edit, "start", t, undefined)}>
+        <Input display={data.start || (edit ? t(F.timeFormat) : "")} numeric binding={bind(edit, "start", t(F.start), timeKeyboard)} />
+      </Field>
+      <Field label={t(F.end)} style={s.grow} error={missing ? t(F.endErr) : undefined} badge={readBadge(edit, "end", t, undefined)}>
+        <Input display={data.end || t(F.endPh)} numeric error={missing} placeholder={missing} binding={bind(edit, "end", t(F.end), timeKeyboard)} />
       </Field>
     </View>
-    <Field label={t(F.venue)} required badge={imported}>
-      <Input display={data.venue || t(F.venuePh)} icon="pin" placeholder={!data.venue} />
+    <Field label={t(F.venue)} required={!edit?.draft.online} badge={readBadge(edit, "venueName", t, imported)}>
+      <Input display={data.venue || t(F.venuePh)} icon="pin" placeholder={!data.venue} binding={bind(edit, "venueName", t(F.venue))} />
     </Field>
-    <View style={s.checkboxRow}><View style={s.checkbox} /><HostText>{t(F.online)}</HostText></View>
+    {edit ? <UiPressable accessibilityRole="checkbox" accessibilityLabel={t(F.online)} accessibilityState={{ checked: edit.draft.online }}
+      disabled={edit.busy} style={s.checkboxRow} onPress={() => edit.change({ online: !edit.draft.online })}>{online}</UiPressable>
+      : <View style={s.checkboxRow}>{online}</View>}
   </Section>;
 }
 
-function Agenda({ data, t }: { data: HostCreateData; t: Translate }) {
+function Agenda({ data, t, edit }: { data: HostCreateData; t: Translate; edit?: HostCreateEdit | undefined }) {
   return <Section title={t(F.secAgenda)}>
-    <AgendaFields data={data} t={t} />
+    <AgendaFields data={data} t={t} edit={edit} />
   </Section>;
 }
 
-function AgendaFields({ data, t }: { data: HostCreateData; t: Translate }) {
+function AgendaFields({ data, t, edit }: { data: HostCreateData; t: Translate; edit?: HostCreateEdit | undefined }) {
   const { s } = useStyles();
+  const changeRow = (index: number, field: "at" | "title", value: string) => edit?.change({
+    agenda: edit.draft.agenda.map((row, i) => i === index ? { ...row, [field]: value } : row),
+  });
   return <>
     <Field label={t(F.agendaM)} extra={t({ t: F.agendaCountM, p: { n: data.agenda.length } })}>
       <View style={s.agenda}>
-        {data.agenda.map((item) => <View key={item.time} style={s.columns}>
-          <Input display={item.time} numeric style={s.agendaTime} />
-          <Input display={item.label} style={[s.grow, s.agendaInput]} />
-          <NsIconButton icon="x" size={40} label={t(F.remove)} onPress={noop} filled />
+        {data.agenda.map((item, i) => <View key={edit ? i : item.time} style={s.columns}>
+          <Input display={item.time || t(F.agendaTime)} numeric style={s.agendaTime} binding={edit && {
+            value: item.time, onChangeText: value => changeRow(i, "at", value), editable: !edit.busy,
+            accessibilityLabel: t(F.agendaTime), keyboardType: Platform.OS === "ios" ? "numbers-and-punctuation" : "default",
+          }} />
+          <Input display={item.label || t(F.agendaTitle)} style={[s.grow, s.agendaInput]} binding={edit && {
+            value: item.label, onChangeText: value => changeRow(i, "title", value), editable: !edit.busy, accessibilityLabel: t(F.agendaTitle),
+          }} />
+          <NsIconButton icon="x" size={40} label={t(F.remove)}
+            onPress={edit && !edit.busy ? () => edit.change({ agenda: edit.draft.agenda.filter((_, index) => index !== i) }) : noop} filled />
         </View>)}
-        <View style={s.start}><HostButton label={t(F.agendaAdd)} icon="plus" /></View>
+        <View style={s.start}><HostButton label={t(F.agendaAdd)} icon="plus" onPress={edit && !edit.busy && data.agenda.length < 40
+          ? () => edit.change({ agenda: [...edit.draft.agenda, blankAgendaRow()] }) : undefined} /></View>
       </View>
     </Field>
     <View style={s.columns}>
-      <Field label={t(F.wechatM)} style={s.grow}><Input display={data.wechat} /></Field>
-      <Field label={t(F.line)} style={s.grow}><Input display={t(F.optional)} placeholder /></Field>
+      <Field label={t(F.wechatM)} style={s.grow}><Input display={data.wechat} binding={bind(edit, "wechatId", t(F.wechatM))} /></Field>
+      <Field label={t(F.line)} style={s.grow}><Input display={t(F.optional)} placeholder binding={bind(edit, "lineId", t(F.line))} /></Field>
     </View>
   </>;
 }
@@ -191,25 +276,25 @@ function Preview({ data, t, fee }: { data: HostCreateData; t: Translate; fee: st
 const noop = () => undefined;
 
 function FooterButton({ label, primary, width, onPress }: {
-  label: string; primary?: boolean; width?: number; onPress?: () => void;
+  label: string; primary?: boolean; width?: number; onPress?: (() => void) | undefined;
 }) {
   return <HostButton label={label} size={40} primary={primary ?? false} bordered onPress={onPress}
     style={width === undefined ? { flex: 1 } : { width }} />;
 }
 
 function SheetButton({ label, primary, width, onPress }: {
-  label: string; primary?: boolean; width?: number; onPress?: () => void;
+  label: string; primary?: boolean; width?: number; onPress?: (() => void) | undefined;
 }) {
   return <HostButton label={label} size={36} primary={primary ?? false} bordered onPress={onPress}
     style={width === undefined ? { flex: 1 } : { width }} />;
 }
 
-function Confirm({ data, t, close, fee }: { data: HostCreateData; t: Translate; close: () => void; fee: string }) {
+function Confirm({ data, t, close, fee, edit }: { data: HostCreateData; t: Translate; close: () => void; fee: string; edit?: HostCreateEdit | undefined }) {
   const { s, c } = useStyles();
   const facts = [
     [t(F.pubWhen), t(data.publishWhen)],
     [t(F.pubCap), data.capacity === null ? t(F.pubCapNone) : t({ t: F.pubCapFirst, p: { n: data.capacity } })],
-    [t(F.pubDeadline), t(F.pubDeadlineEnd)],
+    [t(F.pubDeadline), t(edit?.deadline ?? F.pubDeadlineEnd)],
   ];
   return <View style={StyleSheet.absoluteFill} accessibilityViewIsModal>
     <UiPressable onPress={close} accessibilityLabel={t(F.close)} style={[StyleSheet.absoluteFill, s.overlay]} />
@@ -220,7 +305,8 @@ function Confirm({ data, t, close, fee }: { data: HostCreateData; t: Translate; 
         <View style={s.grow} />
         <UiPressable accessibilityRole="button" accessibilityLabel={t(F.close)} onPress={close} style={s.close}><HostIcon name="x" size={13} color={c.ink2} /></UiPressable>
       </View>
-      <HostText kind="sub" style={s.sheetDescription}>{t({ t: F.pubSub, p: { org: data.organizer.name, n: data.organizer.followers } })}</HostText>
+      <HostText kind="sub" style={s.sheetDescription}>{t(edit?.organizerPage === false ? F.pubSubNoOrg
+        : { t: F.pubSub, p: { org: data.organizer.name, n: data.organizer.followers } })}</HostText>
       <View style={s.sheetEvent}>
         <HostThumb uri={data.cover} />
         <View style={s.sheetEventText}>
@@ -234,50 +320,69 @@ function Confirm({ data, t, close, fee }: { data: HostCreateData; t: Translate; 
       </View>)}</View>
       <View style={s.sheetFooter}><View style={s.buttonRow}><NsButtonRow>
         <SheetButton label={t(F.cancel)} onPress={close} />
-        <SheetButton label={t(F.publish)} primary />
+        <SheetButton label={t(F.publish)} primary onPress={edit && !edit.busy ? edit.publish : undefined} />
       </NsButtonRow></View></View>
     </View>
   </View>;
 }
 
-export function NsHostCreateView({ data, offset = 0, confirmation, onConfirm, onClose, onBack }: {
+export function NsHostCreateView({ data, offset = 0, confirmation, onConfirm, onClose, onBack, edit }: {
   data: HostCreateData; offset?: number; confirmation: boolean; onConfirm: () => void; onClose: () => void; onBack: () => void;
+  edit?: HostCreateEdit;
 }) {
   const { s } = useStyles();
   const { language } = useOrbitLocale();
   const t = (value: HostMessage) => hostMessage(value, language);
   const imported = data.import ? t(F.readTag) : undefined;
-  const fee = data.fee ? t({ t: F.feePreview, p: { a: t(data.fee) } }) : t(F.feeFree);
+  const fee = edit ? t(edit.fee) : data.fee ? t({ t: F.feePreview, p: { a: t(data.fee) } }) : t(F.feeFree);
+  const canSave = !edit?.busy && !edit?.conflict;
   const footer = <>
-    <View style={s.footer}><View style={s.buttonRow}><NsButtonRow>
-      <FooterButton label={t(F.saveDraft)} />
-      <FooterButton label={t(F.toPublish)} primary onPress={onConfirm} />
-    </NsButtonRow></View></View>
-    {confirmation ? <Confirm data={data} t={t} close={onClose} fee={fee} /> : null}
+    <View style={s.footer} accessibilityState={edit ? { busy: edit.busy } : undefined}>
+      {edit?.problem ? <View style={s.formProblem}>
+        <HostText kind="sub" style={s.problemText}>{t(edit.problem)}</HostText>
+        {edit.conflict ? <HostButton label={t(F.reload)} onPress={edit.retry} /> : null}
+      </View> : null}
+      <View style={s.buttonRow}><NsButtonRow>
+        <FooterButton label={t(F.saveDraft)} onPress={canSave ? edit?.save : undefined} />
+        <FooterButton label={t(F.toPublish)} primary onPress={canSave ? onConfirm : undefined} />
+      </NsButtonRow></View>
+    </View>
+    {confirmation ? <Confirm data={data} t={t} close={onClose} fee={fee} edit={edit} /> : null}
   </>;
   return <HostPage bottomPadding={150} testID="ns-host-create-preview" nav={{ backLabel: t(F.back), onBack }} offset={offset}
     footer={footer} scrollEnabled={!confirmation}>
     <HostTitle title={t(F.createTitle)}><NsTag label={t(F.sDraft)} /></HostTitle>
-    {data.import ? <ImportBanner data={data.import} t={t} /> : <ImportOptions t={t} />}
-    <CoverAndName data={data} t={t} imported={imported} />
-    <DateAndVenue data={data} t={t} imported={imported} />
+    {edit?.savedAt ? <HostText kind="meta" style={s.subheading}>{t({ t: F.tempSaved, p: { time: edit.savedAt } })}</HostText> : null}
+    {data.import ? <ImportBanner data={data.import} t={t} edit={edit} /> : <ImportOptions t={t} edit={edit} />}
+    <CoverAndName data={data} t={t} imported={imported} edit={edit} />
+    <DateAndVenue data={data} t={t} imported={imported} edit={edit} />
     <Section title={t(F.secFee)}>
       <Field label={t(F.capacity)}>
-        <Input display={data.capacity === null ? t(F.capNone) : t({ t: F.capUnit, p: { n: data.capacity } })} numeric={data.capacity !== null} placeholder={data.capacity === null} />
+        <Input display={data.capacity === null ? t(F.capNone) : t({ t: F.capUnit, p: { n: data.capacity } })} numeric={data.capacity !== null} placeholder={data.capacity === null}
+          binding={bind(edit, "capacity", t(F.capacity), "number-pad")} />
       </Field>
-      <Field label={t(F.fee)} badge={imported}>
-        <Input display={data.fee ? t({ t: F.feeDoor, p: { a: t(data.fee) } }) : t(F.feeFree)} menu />
+      <Field label={t(F.fee)} badge={readBadge(edit, "feeKind", t, imported)}>
+        <Input display={edit ? fee : data.fee ? t({ t: F.feeDoor, p: { a: t(data.fee) } }) : t(F.feeFree)} menu
+          onPress={edit && !edit.busy ? edit.pickFee : undefined} />
       </Field>
+      {edit && (edit.draft.feeKind === "pay_at_door" || edit.draft.feeKind === "amount") ? <Field label={t(F.feeAmountLabel)} required={edit.draft.feeKind === "amount"}>
+        <Input display="" numeric binding={bind(edit, "feeAmount", t(F.feeAmountLabel), "number-pad")} />
+      </Field> : null}
+      {edit?.draft.feeKind === "external_link" ? <Field label={t(F.feeUrlLabel)} required>
+        <Input display="" binding={bind(edit, "feeUrl", t(F.feeUrlLabel), "url")} />
+      </Field> : null}
     </Section>
-    <Section title={t(F.secOrg)} intro={t({ t: F.secOrgSub, p: { url: data.organizer.url } })}>
-      <Field label={t(F.orgLabel)} required><Input display={data.organizer.name} icon="building" menu /></Field>
+    <Section title={t(F.secOrg)} intro={edit && !edit.organizerPage ? undefined : t({ t: F.secOrgSub, p: { url: data.organizer.url } })}>
+      <Field label={t(F.orgLabel)} required><Input display={data.organizer.name} icon="building" menu
+        onPress={edit && !edit.busy ? edit.pickProfile : undefined} /></Field>
     </Section>
     <Section title={t(F.secDesc)} intro={t(F.secDescSub)}>
-      <Field label={t(F.desc)} badge={imported} hint={t({ t: F.count, p: { n: data.descriptionCount, max: 2000 } })}>
-        <Input display={data.description || t(F.descPh)} area={data.description ? 178 : 96} placeholder={!data.description} />
+      <Field label={t(F.desc)} badge={edit ? undefined : imported} hint={t({ t: F.count, p: { n: data.descriptionCount, max: 2000 } })}>
+        <Input display={data.description || t(F.descPh)} area={data.description ? 178 : 96} placeholder={!data.description}
+          binding={bind(edit, "description", t(F.desc))} />
       </Field>
     </Section>
-    {data.agenda.length ? <Agenda data={data} t={t} /> : null}
+    {(edit ? edit.showAgenda : data.agenda.length > 0) ? <Agenda data={data} t={t} edit={edit} /> : null}
     <Preview data={data} t={t} fee={fee} />
   </HostPage>;
 }
@@ -293,6 +398,7 @@ const useStyles = createNsStyles((c, dark) => {
     inputError: { boxShadow: `inset 0 0 0 1.5px ${error}` },
     area: { alignItems: "flex-start", paddingVertical: 12 },
     value: { flex: 1 },
+    textInput: { padding: 0, fontSize: 14, lineHeight: 20, color: c.ink, fontFamily: nsFont.regular, transform: [{ translateY: -4 / 3 }] },
     placeholder: { color: c.ink2 },
     error: { color: error, flexShrink: 1 },
     number: { fontWeight: "600", letterSpacing: -0.28, fontVariant: ["tabular-nums"] },
@@ -325,6 +431,8 @@ const useStyles = createNsStyles((c, dark) => {
     footer: { position: "absolute", bottom: 0, left: 0, right: 0, backgroundColor: c.card, paddingHorizontal: 14,
       paddingTop: 10, paddingBottom: 26, boxShadow: `0 -1px 0 0 ${c.line}` },
     buttonRow: { marginTop: -16 },
+    formProblem: { flexDirection: "row", alignItems: "center", gap: 8, paddingBottom: 20 },
+    problemText: { flex: 1 },
     overlay: { backgroundColor: "rgba(21,16,29,0.38)" },
     sheet: { position: "absolute", bottom: 0, left: 0, right: 0, backgroundColor: c.card,
       borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingHorizontal: 24, paddingTop: 8, paddingBottom: 28, gap: 12 },
