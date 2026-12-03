@@ -328,6 +328,8 @@ export interface EventOperationsRepository {
    */
   listPublishedCanonicalRegistrationStatusesForUser?(
     userId: string,
+    /** Agent v2 fix: only events starting in [from, to) (ISO instants; an event with no start is then left out). */
+    window?: { from?: string; to?: string },
   ): Promise<readonly EventRegistrationStatusRecord[]>;
   /** Same rows and failure semantics as `listCanonicalRegistrationsForUser`, event id and status only (W0028). */
   listCanonicalRegistrationStatusesForUser(

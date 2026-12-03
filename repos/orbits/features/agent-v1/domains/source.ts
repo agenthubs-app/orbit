@@ -15,12 +15,16 @@ export interface RecordSpec {
   ids?: readonly string[];
   /** The JSON array at the path contains the value. */
   contains?: readonly { path: PayloadPath; value: string }[];
+  /** The JSON array at the path does not contain the value (absent counts as not containing). */
+  lacks?: readonly { path: PayloadPath; value: string }[];
   /** One of the paths equals the value. */
   equals?: readonly { paths: readonly PayloadPath[]; value: string }[];
   /** None of the paths has one of the values. */
   excludes?: readonly { path: PayloadPath; values: readonly string[] }[];
   /** Words in search_text or one of the paths (case-insensitive); `within`: the field's value is inside the words. */
   text?: { paths: readonly PayloadPath[] | "search_text"; value: string; within?: boolean };
+  /** search_text holds at least one of these words (each matched like `text` on search_text). */
+  anyText?: readonly string[];
   /**
    * The first present path is in [from, to) (ISO strings, compared as text). With `seriesPath`, a record
    * holding that path (a repeating series) only has to start before `to`.
@@ -42,6 +46,14 @@ export interface RecordRow {
   sortKey: string;
 }
 
+/** v2 fix: one record's id and a few named fields (no payload): what a narrow read returns. */
+export interface RecordHead {
+  id: string;
+  collection: string;
+  userId: string;
+  fields: Record<string, string | null>;
+}
+
 export interface PageAfter {
   key: string;
   id: string;
@@ -49,8 +61,16 @@ export interface PageAfter {
 
 export interface RecordSource {
   page(scope: { accountId: string; workspaceId: string }, spec: RecordSpec, after: PageAfter | null, limit: number): Promise<RecordRow[]>;
-  /** How many match: readable, and withheld (denied). Returns no record. */
-  count(scope: { accountId: string; workspaceId: string }, spec: RecordSpec): Promise<{ total: number; withheld: number }>;
+  /**
+   * How many match: readable, and withheld (denied). Returns no record. v2 fix: with `newest`, also the largest value of
+   * those paths among the readable ones (a date) — an aggregate, no record id and no record content.
+   */
+  count(scope: { accountId: string; workspaceId: string }, spec: RecordSpec, options?: { newest?: readonly PayloadPath[] }): Promise<{ total: number; withheld: number; newest?: string | null }>;
+  /**
+   * v2 fix: the first `limit` matches in the spec's order, each with its id and only the named fields — a read of those
+   * records (the id comes back, so the read is traced as one), narrowed to the fields asked for.
+   */
+  heads(scope: { accountId: string; workspaceId: string }, spec: RecordSpec, fields: Readonly<Record<string, PayloadPath>>, limit: number): Promise<RecordHead[]>;
   /** Which of these ("<collection>:<id>") exist for the account and are not deleted. Returns ids only, no content. */
   existing(scope: { accountId: string; workspaceId: string }, refs: readonly { collection: string; id: string }[]): Promise<Set<string>>;
 }
@@ -96,6 +116,10 @@ function whereOf(spec: RecordSpec, values: unknown[], options: { withDenied: boo
     if (path.some((segment) => !SAFE_SEGMENT.test(segment))) throw new Error("unsafe path");
     clauses.push(`coalesce(payload #> '{${path.join(",")}}', '[]'::jsonb) ? ${bind(item.value)}`);
   }
+  for (const item of spec.lacks ?? []) {
+    if (item.path.some((segment) => !SAFE_SEGMENT.test(segment))) throw new Error("unsafe path");
+    clauses.push(`not (coalesce(payload #> '{${item.path.join(",")}}', '[]'::jsonb) ? ${bind(item.value)})`);
+  }
   for (const item of spec.equals ?? []) clauses.push(`(${item.paths.map((path) => `${pathSql(path)} = ${bind(item.value)}`).join(" or ")})`);
   for (const item of spec.excludes ?? []) clauses.push(`coalesce(${pathSql(item.path)}, '') <> all(${bind([...item.values])}::text[])`);
   for (const path of spec.present ?? []) clauses.push(`${pathSql(path)} is not null`);
@@ -106,6 +130,15 @@ function whereOf(spec: RecordSpec, values: unknown[], options: { withDenied: boo
     const folded = spec.text.within ? "" : matchText(spec.text.value);
     const loose = folded ? { ignored: bind(MATCH_IGNORED), value: bind(folded) } : null;
     clauses.push(`(${fields.map((field) => (spec.text!.within ? `(length(${field}) >= 2 and strpos(${value}, lower(${field})) > 0)` : `strpos(lower(${field}), ${value}) > 0${loose ? ` or strpos(regexp_replace(lower(normalize(${field}, NFKC)), ${loose.ignored}, '', 'g'), ${loose.value}) > 0` : ""}`)).join(" or ")})`);
+  }
+  if (spec.anyText?.length) {
+    const field = "coalesce(search_text, '')";
+    const ignored = bind(MATCH_IGNORED);
+    const words = spec.anyText.map((word) => {
+      const folded = matchText(word);
+      return `strpos(lower(${field}), ${bind(word.toLocaleLowerCase())}) > 0${folded ? ` or strpos(regexp_replace(lower(normalize(${field}, NFKC)), ${ignored}, '', 'g'), ${bind(folded)}) > 0` : ""}`;
+    });
+    clauses.push(`(${words.join(" or ")})`);
   }
   if (spec.range) {
     const field = coalesceSql(spec.range.paths, null);
@@ -145,18 +178,39 @@ limit $${values.length}`;
       const result = await client.query<Record<string, unknown>>(text, values);
       return result.rows.map(rowOf);
     },
-    async count(scope, spec) {
+    async count(scope, spec, options) {
       const values: unknown[] = [scope.workspaceId, scope.accountId, spec.collection];
       const where = whereOf(spec, values, { withDenied: false });
       values.push([...(spec.denied ?? [])]);
-      const result = await client.query<{ total: number; withheld: number }>(
-        `select count(*)::int as total, count(*) filter (where record_id = any($${values.length}::text[]))::int as withheld
+      const denied = `$${values.length}`;
+      // v2 fix: the newest value among the readable matches (an aggregate: no record id, no content)
+      const newest = options?.newest?.length ? `, max(${coalesceSql(options.newest, null)}) filter (where not (record_id = any(${denied}::text[]))) as newest` : "";
+      const result = await client.query<{ total: number; withheld: number; newest?: string | null }>(
+        `select count(*)::int as total, count(*) filter (where record_id = any(${denied}::text[]))::int as withheld${newest}
 from orbit_records
 where ${where}`,
         values,
       );
       const row = result.rows[0] ?? { total: 0, withheld: 0 };
-      return { total: Number(row.total) - Number(row.withheld), withheld: Number(row.withheld) };
+      return { total: Number(row.total) - Number(row.withheld), withheld: Number(row.withheld), ...(newest ? { newest: row.newest ?? null } : {}) };
+    },
+    async heads(scope, spec, fields, limit) {
+      const names = Object.keys(fields);
+      if (!names.length || names.some((name) => !SAFE_SEGMENT.test(name))) throw new Error("unsafe field name");
+      const values: unknown[] = [scope.workspaceId, scope.accountId, spec.collection];
+      const where = whereOf(spec, values, { withDenied: true });
+      const key = coalesceSql(spec.order.paths, sentinelFor(spec.order.direction));
+      values.push(limit);
+      // only the named fields come back (no payload); record_id comes back too, so the read is traced as a read
+      const result = await client.query<Record<string, unknown>>(
+        `select record_id, collection_name, user_id, ${names.map((name) => `${pathSql(fields[name])} as field_${name}`).join(", ")}, ${key} as sort_key
+from orbit_records
+where ${where}
+order by sort_key ${spec.order.direction}, record_id asc
+limit $${values.length}`,
+        values,
+      );
+      return result.rows.map((row) => ({ collection: String(row.collection_name), fields: Object.fromEntries(names.map((name) => [name, row[`field_${name}`] === null || row[`field_${name}`] === undefined ? null : String(row[`field_${name}`])])), id: String(row.record_id), userId: String(row.user_id ?? "") }));
     },
     async existing(scope, refs) {
       if (!refs.length) return new Set();
@@ -205,6 +259,10 @@ function matches(record: MemoryRecord, scope: { accountId: string; workspaceId: 
     const list = at(record.payload, item.path);
     if (!Array.isArray(list) || !list.includes(item.value)) return false;
   }
+  for (const item of spec.lacks ?? []) {
+    const list = at(record.payload, item.path);
+    if (Array.isArray(list) && list.includes(item.value)) return false;
+  }
   for (const item of spec.equals ?? []) if (!item.paths.some((path) => textAt(record.payload, path) === item.value)) return false;
   for (const item of spec.excludes ?? []) if (item.values.includes(textAt(record.payload, item.path) ?? "")) return false;
   for (const path of spec.present ?? []) if (textAt(record.payload, path) === null) return false;
@@ -214,6 +272,10 @@ function matches(record: MemoryRecord, scope: { accountId: string; workspaceId: 
     const folded = spec.text.within ? "" : matchText(spec.text.value);
     const hit = fields.some((field) => (spec.text!.within ? field.length >= 2 && value.includes(field.toLocaleLowerCase()) : field.toLocaleLowerCase().includes(value) || (Boolean(folded) && matchText(field).includes(folded))));
     if (!hit) return false;
+  }
+  if (spec.anyText?.length) {
+    const field = record.searchText ?? "";
+    if (!spec.anyText.some((word) => field.toLocaleLowerCase().includes(word.toLocaleLowerCase()) || (Boolean(matchText(word)) && matchText(field).includes(matchText(word))))) return false;
   }
   if (spec.range) {
     const field = spec.range.paths.map((path) => textAt(record.payload, path)).find((value) => value !== null) ?? null;
@@ -237,10 +299,16 @@ export function createMemoryRecordSource(records: MemoryRecord[]): RecordSource 
     return (direction === "asc" ? byKey : -byKey) || (left.id < right.id ? -1 : left.id > right.id ? 1 : 0);
   };
   return {
-    async count(scope, spec) {
+    async count(scope, spec, options) {
       const all = records.filter((record) => matches(record, scope, spec, false));
       const withheld = all.filter((record) => spec.denied?.includes(record.id)).length;
-      return { total: all.length - withheld, withheld };
+      if (!options?.newest?.length) return { total: all.length - withheld, withheld };
+      const dates = all.filter((record) => !spec.denied?.includes(record.id)).map((record) => options.newest!.map((path) => textAt(record.payload, path)).find((value) => value !== null) ?? null).filter((value): value is string => value !== null).sort();
+      return { newest: dates.length ? dates[dates.length - 1] : null, total: all.length - withheld, withheld };
+    },
+    async heads(scope, spec, fields, limit) {
+      const rows = await this.page(scope, spec, null, limit);
+      return rows.map((row) => ({ collection: row.collection, fields: Object.fromEntries(Object.entries(fields).map(([name, path]) => [name, textAt(row.payload, path)])), id: row.id, userId: row.userId }));
     },
     async existing(scope, refs) {
       return new Set(refs.filter((ref) => records.some((record) => record.collection === ref.collection && record.id === ref.id && record.userId === scope.accountId && record.workspaceId === scope.workspaceId && !record.deleted)).map((ref) => `${ref.collection}:${ref.id}`));

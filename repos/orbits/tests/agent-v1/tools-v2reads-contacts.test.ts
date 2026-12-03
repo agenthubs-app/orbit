@@ -140,10 +140,12 @@ test("find_people: same-sounding names all come back, each with evidence to tell
 test("find_people: a single person comes with a related summary (notes, open to-dos, upcoming)", async () => {
   const found = await findPeople(turnOf(), { said: "刘洋" });
   assert.equal(found.result, "found");
-  const related = found.related as { notes: number; open_todos: number; newest_note?: { title: string } };
+  // v2 fix: counts and the newest note's date only (the note itself is not read); the soonest open to-do's title
+  const related = found.related as { notes: number; open_todos: number; newest_note_written?: string; next_todo?: { title: string } };
   assert.equal(related.notes, 1);
   assert.equal(related.open_todos, 1);
-  assert.equal(related.newest_note?.title, "二期 LP");
+  assert.match(String(related.newest_note_written), /2026-11-10/u);
+  assert.ok(!JSON.stringify(related).includes("二期 LP"), "the note's title is not read for the summary");
 });
 
 test("find_people: by phone or e-mail the code compares and returns only who it is", async () => {

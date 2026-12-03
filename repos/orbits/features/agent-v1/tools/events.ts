@@ -37,6 +37,12 @@ function inWindow(startsAt: string | undefined, from: string | undefined, to: st
   return (!from || at >= Date.parse(from)) && (!to || at < Date.parse(to));
 }
 
+/** The ids in_ids may name: each as given and with one "event:" taken off (a ref, or an id that starts with it); null when not given. */
+function namedIds(value: unknown): string[] | null {
+  const wanted = strList(value);
+  return wanted.length ? [...new Set(wanted.flatMap((item) => (item.startsWith("event:") ? [item.slice("event:".length), item] : [item])))] : null;
+}
+
 /** Events named by ref (in_ids): "event:<id>" as a function returned it, or the bare id. */
 function refFilter(value: unknown): ((view: RecordView) => boolean) | null {
   const wanted = strList(value);
@@ -44,6 +50,9 @@ function refFilter(value: unknown): ((view: RecordView) => boolean) | null {
   const keys = new Set(wanted.flatMap((item) => [item, item.startsWith("event:") ? item.slice("event:".length) : `event:${item}`]));
   return (view) => keys.has(view.ref) || keys.has(view.id);
 }
+
+const isPrivateId = (id: string) => id.startsWith("private_event:");
+const isAttendanceId = (id: string) => id.startsWith("attendance:");
 
 function matchesText(view: RecordView, text: string | undefined): boolean {
   if (!text) return true;
@@ -68,24 +77,40 @@ export async function myEvents(turn: ToolTurn, args: Args, counts?: { withheld: 
   const withheld = (id: string) => {
     if (counts && denied.has(id)) counts.withheld += 1;
   };
-  if (which === "registered" || which === "all" || which === "upcoming_and_private") {
-    const ids = (await records.registeredEventIds?.(actorId)) ?? [];
+  // v2 fix: with in_ids only those events are read; with a window only the registrations for events starting in it
+  const wanted = namedIds(args.in_ids);
+  const wantedPlatform = wanted?.filter((id) => !isPrivateId(id) && !isAttendanceId(id)) ?? null;
+  const wantedKeys = wanted ? new Set(wanted.flatMap((id) => [id, `event:${id}`])) : null;
+  if ((which === "registered" || which === "all" || which === "upcoming_and_private") && (!wantedPlatform || wantedPlatform.length)) {
+    const filter = wantedPlatform ? { ids: wantedPlatform } : from || to ? { ...(from ? { from } : {}), ...(to ? { to } : {}) } : undefined;
+    const ids = ((await records.registeredEventIds?.(actorId, filter)) ?? []).filter((id) => !wantedKeys || wantedKeys.has(id));
     const events = ids.length && records.eventsByIds ? await records.eventsByIds(ids) : [];
     for (const event of events) {
       withheld(event.eventId);
-      if (visible(event, actorId, denied)) out.push({ ...platformView(event), fields: { ...platformView(event).fields, kind: "registered_platform_event" } });
+      // registered events are published ones (the by-id lookup of in_ids does not join that in SQL)
+      if (event.lifecycleState === "published" && visible(event, actorId, denied)) out.push({ ...platformView(event), fields: { ...platformView(event).fields, kind: "registered_platform_event" } });
     }
   }
-  if ((which === "private" || which === "all" || which === "upcoming_and_private") && records.privateEvents) {
-    for (const event of await records.privateEvents.list(actorId)) {
+  const wantedPrivate = wanted?.filter(isPrivateId) ?? null;
+  if ((which === "private" || which === "all" || which === "upcoming_and_private") && records.privateEvents && (!wantedPrivate || wantedPrivate.length)) {
+    const privateEvents = records.privateEvents;
+    const listed = wantedPrivate && privateEvents.get ? (await Promise.all(wantedPrivate.map((id) => privateEvents.get(actorId, id)))).filter((event): event is NonNullable<typeof event> => Boolean(event)) : await privateEvents.list(actorId);
+    for (const event of listed) {
       withheld(event.id);
       if (denied.has(event.id)) continue;
       out.push({ fields: defined({ allDay: event.allDay ? true : undefined, endsAt: event.endsAt, kind: "private_event", location: event.venue, startsAt: event.startsAt, title: event.title }), id: event.id, kind: "event", ref: `event:${event.id}`, updatedAt: event.updatedAt, version: String(event.version) });
     }
   }
-  if ((which === "attended" || which === "all") && records.attendance) {
-    const privateTitles = new Map((records.privateEvents ? await records.privateEvents.list(actorId) : []).map((event) => [event.id, event]));
-    const notes = (await records.attendance.list(actorId)).filter((note) => !denied.has(note.id));
+  if ((which === "attended" || which === "all") && records.attendance && (!wanted || wanted.some(isAttendanceId))) {
+    // the notes in the window (or named) first; then only the events they are about are read for their titles
+    const notes = (await records.attendance.list(actorId)).filter((note) => !denied.has(note.id) && (!wantedKeys || wantedKeys.has(note.id)) && inWindow(boundOf(note.attendedOn, turn.timeZone, "from"), from, to));
+    const privateIds = [...new Set(notes.filter((note) => note.eventRef.kind === "private").map((note) => note.eventRef.id))];
+    const privateEvents = records.privateEvents;
+    const privateTitles = new Map(
+      privateIds.length && privateEvents
+        ? (privateEvents.get ? (await Promise.all(privateIds.map((id) => privateEvents.get(actorId, id)))).filter((event): event is NonNullable<typeof event> => Boolean(event)) : (await privateEvents.list(actorId)).filter((event) => privateIds.includes(event.id))).map((event) => [event.id, event])
+        : [],
+    );
     const platformIds = notes.filter((note) => note.eventRef.kind === "platform").map((note) => note.eventRef.id);
     const platform = new Map((platformIds.length && records.eventsByIds ? await records.eventsByIds(platformIds) : []).filter((event) => visible(event, actorId, denied)).map((event) => [event.eventId, event]));
     for (const note of notes) {
@@ -138,7 +163,9 @@ export async function searchEvents(turn: ToolTurn, args: Args): Promise<ListResu
   const to = named ? undefined : boundOf(args.to, turn.timeZone, "to");
   const text = str(args.text);
   const words = text ? text.split(/[\s,、，]+/u).filter(Boolean) : [];
-  const catalog = await records.listEvents();
+  // v2 fix: events named by ref are read by id (only those), never the whole catalog
+  const wanted = namedIds(args.in_ids);
+  const catalog = wanted && records.eventsByIds ? await records.eventsByIds(wanted) : await records.listEvents();
   const withheld = catalog.filter((event) => denied.has(event.eventId) && (!named || named(platformView(event)))).length;
   const views = catalog
     .filter((event) => visible(event, actorId, denied))

@@ -131,39 +131,96 @@ export async function upcomingWith(turn: ToolTurn, contactId: string, days = 60)
   return { total: out.total, views: out.views };
 }
 
-const noteHead = (view: RecordView, timeZone: string) => ({ ref: view.ref, title: view.fields.title, written: localWhen(view.fields.createdAt, timeZone, false) });
+/*
+ * v2 fix (reads wider than needed): the `related` summary and a candidate's `evidence` no longer read notes or to-dos as
+ * whole records. Counts and the newest note's date come from aggregate queries (no record id, no content). A title is
+ * content: it is read with a narrow query (id + title + date only; the id comes back, so the read is traced as one), and
+ * only where it is needed — the soonest open to-do of a single found person, and, when two or more people match, each
+ * candidate's newest note and soonest open to-do (one of each per candidate). about_person still reads them in full.
+ */
+
+const linkedSpec = (contactId: string): RecordSpec => {
+  const spec = memoSpec();
+  return { ...spec, contains: [...(spec.contains ?? []), { path: NOTE("contactIds"), value: contactId }] };
+};
+
+/** Open to-dos about the person, as two specs that never overlap: the single link field, then the list of people only. */
+function openTodoSpecs(contactId: string): [RecordSpec, RecordSpec] {
+  const base = TODO_DOMAIN.specOf({ operation: "list", query: "list" } as ReadInput);
+  const equals = [...(base.equals ?? []).filter((item) => !(item.paths.length === 1 && item.paths[0].join(".") === "task.status")), { paths: [TASK("status")], value: "open" }];
+  return [
+    { ...base, equals: [...equals, { paths: [TASK("relatedContactId")], value: contactId }] },
+    { ...base, contains: [{ path: TASK("relatedContactIds"), value: contactId }], equals, excludes: [...(base.excludes ?? []), { path: TASK("relatedContactId"), values: [contactId] }] },
+  ];
+}
+
+async function countOf(turn: ToolTurn, spec: RecordSpec, newest?: readonly (readonly string[])[]) {
+  const { records, scope } = requireRecords(turn);
+  return records.source.count(scope, { ...spec, denied: deniedOf(records) }, newest ? { newest } : undefined);
+}
+
+async function headsOf(turn: ToolTurn, spec: RecordSpec, fields: Record<string, readonly string[]>, limit: number) {
+  const { records, scope } = requireRecords(turn);
+  return (await records.source.heads(scope, { ...spec, denied: deniedOf(records) }, fields, limit)).filter((row) => row.userId === scope.accountId);
+}
+
+/** Notes linked to the person or naming them (not linked): how many, and the newest one's date. Aggregates only. */
+async function noteCounts(turn: ToolTurn, contactId: string, names: readonly string[]): Promise<{ total: number; newest: string | null }> {
+  const created = [NOTE("createdAt")];
+  const linked = await countOf(turn, linkedSpec(contactId), created);
+  const words = [...new Set(names.map((item) => item.trim()).filter((item) => [...item].length >= 2))].slice(0, 4);
+  const naming = words.length && !turn.unavailableKinds.has("memo") ? await countOf(turn, { ...memoSpec(), anyText: words, lacks: [{ path: NOTE("contactIds"), value: contactId }] }, created) : { newest: null, total: 0 };
+  const newest = [linked.newest, naming.newest].filter((value): value is string => Boolean(value)).sort().pop() ?? null;
+  return { newest, total: linked.total + naming.total };
+}
+
+/** Open to-dos about the person: how many (exact), and — with `title` — the soonest one's ref and title (a narrow read). */
+async function openTodos(turn: ToolTurn, contactId: string, title: boolean): Promise<{ total: number; next?: { ref: string; title: string } }> {
+  const specs = openTodoSpecs(contactId);
+  const counts = await Promise.all(specs.map((spec) => countOf(turn, spec)));
+  const total = counts[0].total + counts[1].total;
+  if (!title || !total) return { total };
+  const fields = { due: TASK("dueAt"), planned: TASK("plannedDate"), title: TASK("title") };
+  const heads = (await Promise.all(specs.map((spec, index) => (counts[index].total ? headsOf(turn, spec, fields, 1) : Promise.resolve([]))))).flat();
+  const key = (head: (typeof heads)[number]) => head.fields.due ?? head.fields.planned ?? "9999";
+  const next = heads.sort((a, b) => key(a).localeCompare(key(b)))[0];
+  return { total, ...(next ? { next: { ref: `todo:${next.id}`, title: String(next.fields.title ?? "").slice(0, 60) } } : {}) };
+}
 
 /**
- * The short `related` summary for one person: how many notes (linked + naming them), the newest one, open to-dos and
- * upcoming schedule items, so the model knows what it has not read yet.
+ * The short `related` summary for one person: how many notes (linked + naming them) and the newest one's date, how many
+ * open to-dos and the soonest one's title, upcoming schedule items — so the model knows what it has not read yet.
  */
 export async function relatedOf(turn: ToolTurn, contactId: string, names: readonly string[]): Promise<Record<string, unknown>> {
-  const [notes, mentions, open, upcoming] = await Promise.all([
-    linkedNotes(turn, contactId, 1),
-    mentioningNotes(turn, contactId, names, 1),
-    todosAbout(turn, contactId, "open", 1),
+  const [notes, open, upcoming] = await Promise.all([
+    noteCounts(turn, contactId, names),
+    openTodos(turn, contactId, true),
     upcomingWith(turn, contactId, 30).catch(() => ({ total: 0, views: [] as RecordView[] })),
   ]);
-  const newest = [...notes.views, ...mentions.views].sort((a, b) => String(b.fields.createdAt ?? "").localeCompare(String(a.fields.createdAt ?? "")))[0];
-  turn.totals.push({ tool: "related.notes", total: notes.total + mentions.total }, { tool: "related.open_todos", total: open.total }, { tool: "related.upcoming", total: upcoming.total });
+  turn.totals.push({ tool: "related.notes", total: notes.total }, { tool: "related.open_todos", total: open.total }, { tool: "related.upcoming", total: upcoming.total });
   return {
-    notes: notes.total + mentions.total,
-    ...(newest ? { newest_note: noteHead(newest, turn.timeZone) } : {}),
-    open_todos: open.total,
-    ...(open.views[0] ? { next_todo: { ref: open.views[0].ref, title: open.views[0].fields.title } } : {}),
-    upcoming: upcoming.total,
-    note: "about_person reads these.",
-  };
-}
-
-/** What tells one candidate from another: the newest note (day + title), an open to-do's title. */
-export async function evidenceOf(turn: ToolTurn, contactId: string): Promise<Record<string, unknown>> {
-  const [notes, open] = await Promise.all([linkedNotes(turn, contactId, 1), todosAbout(turn, contactId, "open", 1)]);
-  const note = notes.views[0];
-  return {
-    ...(note ? { newest_note: `${localWhen(note.fields.createdAt, turn.timeZone, false) ?? ""} ${String(note.fields.title ?? "").slice(0, 40)}`.trim() } : {}),
-    ...(open.views[0] ? { open_todo: String(open.views[0].fields.title ?? "").slice(0, 60) } : {}),
     notes: notes.total,
+    ...(notes.newest ? { newest_note_written: localWhen(notes.newest, turn.timeZone, false) } : {}),
+    open_todos: open.total,
+    ...(open.next ? { next_todo: open.next } : {}),
+    upcoming: upcoming.total,
+    note: "Counts only (notes not read yet): about_person reads these.",
   };
 }
 
+/**
+ * What tells one candidate from another. Always: how many notes and open to-dos, and the newest note's date (aggregates).
+ * With `titles` (two or more people match): the newest linked note's title and the soonest open to-do's title — one narrow
+ * read of each per candidate, traced as reads.
+ */
+export async function evidenceOf(turn: ToolTurn, contactId: string, titles = false): Promise<Record<string, unknown>> {
+  const [notes, open] = await Promise.all([countOf(turn, linkedSpec(contactId), [NOTE("createdAt")]), openTodos(turn, contactId, titles)]);
+  const head = titles && notes.total ? (await headsOf(turn, linkedSpec(contactId), { title: NOTE("title"), written: NOTE("createdAt") }, 1))[0] : undefined;
+  const written = localWhen(head?.fields.written ?? notes.newest, turn.timeZone, false);
+  return {
+    ...(written ? { newest_note: `${written}${head ? ` ${String(head.fields.title ?? "").slice(0, 40)}` : ""}`.trim() } : {}),
+    ...(open.next ? { open_todo: open.next.title } : {}),
+    notes: notes.total,
+    open_todos: open.total,
+  };
+}

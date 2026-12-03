@@ -35,6 +35,13 @@ export interface AgentCardAccess {
  * AG05: how the graph reads the user's records — the domain registry (five read adapters through
  * executeAiRead), the record source (encounters, existence checks) and the scope of an account.
  */
+/** v2 fix: which registrations to read — events starting in [from, to) (ISO instants), or only these event ids. */
+export interface RegisteredEventFilter {
+  from?: string;
+  to?: string;
+  ids?: readonly string[];
+}
+
 export interface AgentRecordAccess {
   reader: DomainReader;
   source: RecordSource;
@@ -48,7 +55,7 @@ export interface AgentRecordAccess {
   /** AG11: only the events with these ids (the ones the user picked); the caller still keeps those the account may see. */
   eventsByIds?(ids: readonly string[]): Promise<readonly CanonicalEventRecord[]>;
   /** Hotfix 2026-11-20 part 2: the ids of the published events the user is registered for (code only, never a model). */
-  registeredEventIds?(actorId: string): Promise<readonly string[]>;
+  registeredEventIds?(actorId: string, filter?: RegisteredEventFilter): Promise<readonly string[]>;
   /** AG12: the account's contacts for contact writes — duplicates, restore, import review (code only, never a model). */
   contacts?: ContactAccess;
   /** AG13: the account's private events, «我去过» notes and the records linking to an event (code only, never a model). */

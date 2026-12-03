@@ -277,11 +277,22 @@ function byContext(facts: readonly ContactFact[], context: string | undefined): 
   });
 }
 
-async function described(turn: ToolTurn, fact: ContactFact, why: string, evidence = true): Promise<Record<string, unknown>> {
+/**
+ * One contact as find_people shows it. v2 fix: `evidence` is "titles" only when two or more people are shown as
+ * candidates (the newest note's and the soonest open to-do's title, one narrow read each); "counts" gives counts and the
+ * newest note's date only; a single found person gets none (its `related` summary says what there is).
+ */
+async function described(turn: ToolTurn, fact: ContactFact, why: string, evidence: false | "counts" | "titles" = false): Promise<Record<string, unknown>> {
   const view = factView(fact)!;
   keepViews(turn, [view], { list: false });
   const item = await itemOf(turn, view, { extra: factsExtra(fact, turn) });
-  return compact({ ...item, matched_by: why, ...(evidence ? { evidence: await evidenceOf(turn, fact.row.id) } : {}) });
+  return compact({ ...item, matched_by: why, ...(evidence ? { evidence: await evidenceOf(turn, fact.row.id, evidence === "titles") } : {}) });
+}
+
+/** The people shown: a single one without evidence, two or more each with the evidence that tells them apart. */
+async function describedAll(turn: ToolTurn, picked: readonly { fact: ContactFact; why: string }[]): Promise<Record<string, unknown>[]> {
+  const evidence = picked.length >= 2 ? "titles" : false;
+  return Promise.all(picked.map((item) => described(turn, item.fact, item.why, evidence)));
 }
 
 /** The cheap ranking: which candidate the words mean, or none. One small model call, JSON only. */
@@ -312,7 +323,7 @@ async function byContactValue(turn: ToolTurn, value: string): Promise<Record<str
   const why = kind === "email" ? "the e-mail address on file" : "the phone number on file";
   emitTrace({ candidates: facts.length, kind, type: "tools.find_people.by_value" });
   if (!facts.length) return { note: `No saved contact has this ${kind === "email" ? "e-mail address" : "phone number"} on file.`, result: "not_found" };
-  const shown = await Promise.all(facts.slice(0, 5).map((fact) => described(turn, fact, why)));
+  const shown = await describedAll(turn, facts.slice(0, 5).map((fact) => ({ fact, why })));
   if (shown.length === 1) return { note: "The number / address itself is never shown; say only who it belongs to.", person: shown[0], related: await relatedOf(turn, facts[0].row.id, [facts[0].name]), result: "found", why };
   turn.lastListed = shown.map((item) => String(item.ref));
   turn.peopleCandidates.push(shown.map((item) => String(item.ref)));
@@ -395,11 +406,11 @@ export async function findPeople(turn: ToolTurn, args: Args): Promise<Record<str
   const exact = picked.filter(([, reason]) => reason === "exact");
   if (exact.length === 1 && picked.length > 1 && picked.every(([, reason]) => reason === "exact" || RANK[reason] >= RANK.full)) {
     const [id] = exact[0];
-    const others = await Promise.all(picked.filter(([other]) => other !== id).slice(0, 4).map(([other, reason]) => described(turn, facts.get(other)!, WHY[reason] ?? reason)));
+    const others = await Promise.all(picked.filter(([other]) => other !== id).slice(0, 4).map(([other, reason]) => described(turn, facts.get(other)!, WHY[reason] ?? reason, "counts")));
     const person = await described(turn, facts.get(id)!, WHY.exact);
     return { also_similar: others, note: "The exact spelling matched one contact; also_similar are other contacts whose names only match in another script or reading (maybe a duplicate entry or another person). Mention them only if it matters.", person, related: await relatedOf(turn, id, [facts.get(id)!.name]), result: "found", why: WHY.exact };
   }
-  const shown = await Promise.all(picked.slice(0, 8).map(([id, reason]) => described(turn, facts.get(id)!, WHY[reason] ?? reason)));
+  const shown = await describedAll(turn, picked.slice(0, 8).map(([id, reason]) => ({ fact: facts.get(id)!, why: WHY[reason] ?? reason })));
   if (shown.length === 1) {
     const fact = facts.get(picked[0][0])!;
     return { person: shown[0], related: await relatedOf(turn, fact.row.id, [fact.name, ...namesInNotes(fact.row.payload.notes).aliases]), result: "found", why: shown[0].matched_by };
@@ -413,7 +424,7 @@ export async function findPeople(turn: ToolTurn, args: Args): Promise<Record<str
   turn.peopleCandidates.push(shown.map((item) => String(item.ref)));
   return {
     candidates: shown,
-    note: `${picked.length > shown.length ? `${picked.length} people match; ${shown.length} are shown. ` : ""}Each candidate's evidence (newest note, open to-do, company, place) may already tell which one the question is about: if the topic points to one, use it and say which; ask only when nothing does.`,
+    note: `${picked.length > shown.length ? `${picked.length} people match; ${shown.length} are shown. ` : ""}Each candidate's evidence (newest note title, soonest open to-do, company, place) may already tell which one the question is about: if the topic points to one, use it and say which; ask only when nothing does.`,
     result: "candidates",
     total: picked.length,
   };

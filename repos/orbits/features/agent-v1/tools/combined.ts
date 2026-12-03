@@ -147,7 +147,8 @@ interface Entry {
 export async function agenda(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
   const today = localDay(turn.now, turn.timeZone);
   const from = boundOf(args.from, turn.timeZone, "from") ?? boundOf(today, turn.timeZone, "from")!;
-  const to = boundOf(args.to, turn.timeZone, "to") ?? new Date(Date.parse(from) + 7 * DAY_MS).toISOString();
+  // v2 fix: only the window asked for is read — without `to`, the `from` day alone (today when neither is given)
+  const to = boundOf(args.to, turn.timeZone, "to") ?? boundOf(localDay(from, turn.timeZone), turn.timeZone, "to")!;
   const span = Date.parse(to) - Date.parse(from);
   if (span <= 0 || span > 62 * DAY_MS) throw new ToolArgumentError("the window is at most 62 days and to must be after from");
   const { records, scope } = requireRecords(turn);

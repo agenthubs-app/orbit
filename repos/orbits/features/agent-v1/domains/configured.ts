@@ -101,7 +101,12 @@ export function configuredRecordAccess(): AgentRecordAccess | null {
     listEvents: async () => (repository ? repository.listEvents() : []),
     eventsByIds: byIds,
     // Hotfix 2026-11-20 part 2: the published events the user is registered for (not cancelled).
-    registeredEventIds: async (actorId) => (registrations ? (await registrations.listPublishedCanonicalRegistrationStatusesForUser(actorId)).filter((item) => item.status !== "cancelled").map((item) => item.eventId) : []),
+    // v2 fix: only the window or the ids asked for are read (the tool engine's agenda and in_ids).
+    registeredEventIds: async (actorId, filter) => {
+      if (!registrations) return [];
+      const rows = filter?.ids ? (filter.ids.length ? await registrations.listCanonicalRegistrationStatusesForUser(actorId, filter.ids) : []) : ((await registrations.listPublishedCanonicalRegistrationStatusesForUser?.(actorId, filter?.from || filter?.to ? { from: filter.from, to: filter.to } : undefined)) ?? []);
+      return rows.filter((item) => item.status !== "cancelled").map((item) => item.eventId);
+    },
     deniedReads: evalDeniedReads,
     maxPages: readMaxPages(),
     reader,
