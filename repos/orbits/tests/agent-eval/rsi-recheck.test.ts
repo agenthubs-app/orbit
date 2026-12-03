@@ -2,6 +2,7 @@
  * scripts/agent-eval/rsi/recheck.ts: which case changes make an old run unusable (run-shaping fields), and which checks
  * are always computed again.
  */
+import "./lib/rsi-temp-home";
 import assert from "node:assert/strict";
 import test from "node:test";
 

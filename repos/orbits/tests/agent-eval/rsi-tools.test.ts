@@ -3,6 +3,7 @@
  * archive's Pareto front and parent sampler, the pairwise "changed" test, the group insertion of the pool, and the
  * held-out counter / cost meter limits.
  */
+import { RSI_TEMP_HOME as TEMP_HOME } from "./lib/rsi-temp-home";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -12,9 +13,6 @@ import test from "node:test";
 import { loadAreaFile } from "./lib/cases";
 import { CASES_DIR } from "./lib/paths";
 import { readYamlFile } from "./lib/yaml";
-
-const TEMP_HOME = fs.mkdtempSync(path.join(os.tmpdir(), "rsi-home-"));
-process.env.ORBIT_RSI_HOME = TEMP_HOME;
 
 test("caseBlocks: header + every block parses back to exactly the file's cases", async () => {
   const { caseBlocks } = await import("../../scripts/agent-eval/rsi/subset");

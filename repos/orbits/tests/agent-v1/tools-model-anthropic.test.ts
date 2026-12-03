@@ -6,13 +6,25 @@ import { type ChatMessage, toolModelProvider } from "../../features/agent-v1/too
 import { anthropicCostUsd } from "../agent-eval/lib/costs";
 
 test("provider switch: Haiku unless ORBIT_TOOL_MODEL=deepseek; effort low or medium (default)", () => {
-  assert.equal(toolModelProvider(undefined), "haiku");
-  assert.equal(toolModelProvider(""), "haiku");
-  assert.equal(toolModelProvider("haiku"), "haiku");
-  assert.equal(toolModelProvider("deepseek"), "deepseek");
-  assert.equal(haikuEffort(undefined), "medium");
-  assert.equal(haikuEffort("low"), "low");
-  assert.equal(haikuEffort("high"), "medium");
+  // undefined falls back to the variables; under `npm test` the agent-v1 files share a process and graph-kit.ts sets
+  // ORBIT_TOOL_MODEL=deepseek for the engine tests, so the defaults are checked with both variables unset.
+  const before = { effort: process.env.ORBIT_TOOL_EFFORT, model: process.env.ORBIT_TOOL_MODEL };
+  delete process.env.ORBIT_TOOL_EFFORT;
+  delete process.env.ORBIT_TOOL_MODEL;
+  try {
+    assert.equal(toolModelProvider(undefined), "haiku");
+    assert.equal(toolModelProvider(""), "haiku");
+    assert.equal(toolModelProvider("haiku"), "haiku");
+    assert.equal(toolModelProvider("deepseek"), "deepseek");
+    assert.equal(haikuEffort(undefined), "medium");
+    assert.equal(haikuEffort("low"), "low");
+    assert.equal(haikuEffort("high"), "medium");
+  } finally {
+    if (before.effort === undefined) delete process.env.ORBIT_TOOL_EFFORT;
+    else process.env.ORBIT_TOOL_EFFORT = before.effort;
+    if (before.model === undefined) delete process.env.ORBIT_TOOL_MODEL;
+    else process.env.ORBIT_TOOL_MODEL = before.model;
+  }
 });
 
 test("messages: system goes top-level; a step's tool results are ONE user message; a note after them joins it; the model's own blocks go back unchanged", () => {
