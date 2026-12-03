@@ -1171,9 +1171,10 @@ function unsettled(turn: ToolTurn, asked: Asked, log: TurnLog): boolean {
  * v3b: is the reply's question a clarification — the user's request has two or more readings (or targets) that lead
  * to different answers or actions, and the question asks which one — rather than an offer of more help? The model says
  * so with ask.kind ("clarify" | "offer"); a clarification is kept as a question even with yes / no options (confirming
- * one reading). Without a kind, code decides from the options: two or more different records, or two or more
- * alternatives with their own keys (ids), are readings to choose between; in a turn that proposed changes, two or
- * more alternatives that are not yes / no are too. Anything else is an offer.
+ * one reading). Without a kind, code decides: two or more different records, or two or more alternatives with their
+ * own keys (ids), are readings to choose between; so is a question that asks which one / what the user means and
+ * offers nothing; in a turn that proposed changes, two or more alternatives that are not yes / no are too. Anything
+ * else is an offer.
  */
 function isClarification(turn: ToolTurn, asked: Asked): boolean {
   if (asked.kind === "offer") return false;
@@ -1181,8 +1182,15 @@ function isClarification(turn: ToolTurn, asked: Asked): boolean {
   if (new Set(asked.options.flatMap((option) => (option.ref ? [option.ref] : []))).size >= 2) return true;
   const choices = asked.options.filter((option) => !YES_NO.test(normalized(option.label)));
   if (new Set(choices.flatMap((option) => (option.id ? [option.id] : []))).size >= 2) return true;
+  // a question that asks which one / what the user means (and offers nothing) is a clarification
+  if (ASKS_WHICH.test(asked.question) && !OFFERS.test(asked.question)) return true;
   return turn.intents.length > 0 && choices.length >= 2;
 }
+
+/** v3b: a question asking which one is meant, or what the user means (zh / ja / en). */
+const ASKS_WHICH = /哪(?:一|个|個|位|件|项|項|条|條|种|種|场|場|天|些)|是指|指的是|说的是|說的是|どれ|どちら|どの|どっち|\bwhich\b|\b(?:do|did) you mean\b|\bwhat do you mean\b/iu;
+/** v3b: words of an offer of more help (要不要 / 要我… / want me to / しましょうか …). */
+const OFFERS = /要不要|要我|需要我|我可以|我来帮|还需要|還需要|しましょうか|いたしましょうか|いかがですか|want me to|shall i\b|should i\b|would you like|do you want|anything else/iu;
 
 /** v3 exit: an earlier answer as its own words — without the lines that only stood for its cards (the note lists the cards). */
 function ownWords(text: string, memo: ToolTurnMemo | null): string {

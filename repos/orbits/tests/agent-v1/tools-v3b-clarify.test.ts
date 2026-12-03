@@ -67,6 +67,27 @@ test("no kind, plain labels without keys: an offer (a sentence), as before", asy
   assert.deepEqual(result.clarifications, []);
 });
 
+for (const item of [
+  { language: "zh", ask: "你说的那件事是指哪一项？", sentence: false },
+  { language: "ja", ask: "どちらの件のことですか？", sentence: false },
+  { language: "en", ask: "Which one did you mean?", sentence: false },
+  { language: "zh", ask: "要不要我把哪一项改个日期？", sentence: true },
+  { language: "en", ask: "Want me to check which of them is due first?", sentence: true },
+] as const) {
+  test(`no kind, a question ${item.sentence ? "offering help (even with 'which')" : "asking which one is meant"} (${item.language}): ${item.sentence ? "a sentence" : "stays a question"}`, async () => {
+    const stub = modelStub([[{ args: { ask: item.ask, language: item.language, text: item.language === "en" ? "There are two open matters." : item.language === "ja" ? "件は二つあります。" : "有两件事还开着。" }, name: "reply" }]]);
+    const kit = kitOf(stub.fetchImplementation);
+    const result = await runToolsTurn(kit.deps, kit.input("那件事处理一下", undefined, item.language));
+    assert.equal(result.status, item.sentence ? "completed" : "waiting_user");
+    assert.ok(result.text.endsWith(item.ask));
+  });
+}
+
+test("the rules say a choice the user asked the assistant to make is not a clarification", () => {
+  const { fixed } = systemPromptParts({ locale: "zh", now: "2026-11-15T01:00:00.000Z", state: "", timeZone: "Asia/Tokyo" });
+  assert.match(fixed, /A choice the user asked you to make \(pick, rank, recommend\) is not a clarification/u);
+});
+
 test("a held item keeps code's question even when the reply's ask says offer", async () => {
   const stub = modelStub([
     [{ args: { ops: [{ action: "create", company: "青石物流", name: "周岚" }] }, name: "propose_contact" }],
