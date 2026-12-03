@@ -1,0 +1,227 @@
+{
+  "attribution": "host-checkin-attribution.json",
+  "views": [
+    {
+      "id": "b65-top",
+      "board": "b65",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-checkin?board=65",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            717
+          ],
+          "app": [
+            47,
+            717
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b65-middle",
+      "board": "b65",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-checkin?board=65&y=490",
+      "regions": [
+        {
+          "name": "middle",
+          "design": [
+            761,
+            299
+          ],
+          "app": [
+            274,
+            299
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b65-end",
+      "board": "b65",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-checkin?board=65&y=600&dock=1",
+      "regions": [
+        {
+          "name": "tail",
+          "design": [
+            1060,
+            278
+          ],
+          "app": [
+            463,
+            278
+          ]
+        },
+        {
+          "name": "dock",
+          "design": [
+            1421,
+            40
+          ],
+          "app": [
+            778,
+            40
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b66-top",
+      "board": "b66",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-checkin?board=66",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            717
+          ],
+          "app": [
+            47,
+            717
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b66-middle",
+      "board": "b66",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-checkin?board=66&y=587",
+      "regions": [
+        {
+          "name": "middle",
+          "design": [
+            761,
+            500
+          ],
+          "app": [
+            177,
+            500
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b66-end",
+      "board": "b66",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-checkin?board=66&y=986&dock=1",
+      "regions": [
+        {
+          "name": "tail",
+          "design": [
+            1261,
+            471
+          ],
+          "app": [
+            278,
+            471
+          ]
+        },
+        {
+          "name": "dock",
+          "design": [
+            1815,
+            40
+          ],
+          "app": [
+            778,
+            40
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b67-top",
+      "board": "b67",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-checkin?board=67",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            717
+          ],
+          "app": [
+            47,
+            717
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b67-middle",
+      "board": "b67",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-checkin?board=67&y=587",
+      "regions": [
+        {
+          "name": "middle",
+          "design": [
+            761,
+            570
+          ],
+          "app": [
+            177,
+            570
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b67-end",
+      "board": "b67",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-checkin?board=67&y=1054&dock=1",
+      "regions": [
+        {
+          "name": "tail",
+          "design": [
+            1331,
+            469
+          ],
+          "app": [
+            280,
+            469
+          ]
+        },
+        {
+          "name": "dock",
+          "design": [
+            1883,
+            40
+          ],
+          "app": [
+            778,
+            40
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    }
+  ]
+}
