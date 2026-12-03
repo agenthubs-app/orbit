@@ -52,6 +52,10 @@ export interface NsInboxViewProps {
   /** 列表末尾的骨架行（还有下一批；滑到底自动读）。 */
   onEndReached?: (() => void) | undefined;
   notice?: ReactNode;
+  /** D2a optional states; original showcase stays unchanged. */
+  notificationTools?: ReactNode;
+  notificationBody?: ReactNode;
+  messageAbout?: ReactNode;
   sheet?: ReactNode;
   toast?: ReactNode;
   refreshControl?: ReactElement<RefreshControlProps>;
@@ -84,6 +88,7 @@ export function NsInboxView(p: NsInboxViewProps) {
     </NsPlainList>
   ) : <>
     <NsSearchBox value={p.search} onChangeText={p.onSearch} placeholder={t("inbox.ns.searchThreads")} />
+    {p.messageAbout}
     <NsPlainList testID="ns-inbox-threads">
       {d.threads.map((r) => <NsThreadRow key={r.id} testID={`ns-thread-${r.id}`} initial={r.initial} seed={r.seed} choice={r.choice} name={r.name} preview={r.preview} time={r.time} unread={r.unread} onPress={() => p.onOpenThread(r.id)} />)}
       {p.noMatch ? <NsEmptyCenter title={t("inbox.ns.noMatch")} /> : null}
@@ -91,10 +96,11 @@ export function NsInboxView(p: NsInboxViewProps) {
     </NsPlainList>
   </>;
   const notifBody = <>
-    <NsToolRow>
+    {p.notificationTools !== undefined ? p.notificationTools : <NsToolRow>
       <NsToolButton testID="ns-inbox-kind" label={p.kindLabel} icon="down" iconAfter onPress={p.onKind} />
       <NsToolButton testID="ns-inbox-mark-all" label={t("inbox.ns.markAll")} a11yLabel={p.markAllOffline ? `${t("inbox.ns.markAll")} · ${t("sync.needsNetwork")}` : undefined} icon="check" onPress={p.onMarkAll} disabled={p.markAllDisabled ?? false} />
-    </NsToolRow>
+    </NsToolRow>}
+    {p.notificationBody !== undefined ? p.notificationBody : <>
     {d.decisions.length ? <>
       <NsSection title={t("inbox.ns.waiting")} note={t("inbox.ns.nCount", { n: d.decisions.length })} />
       {d.decisions.map((x) => (
@@ -112,6 +118,7 @@ export function NsInboxView(p: NsInboxViewProps) {
         {d.notifsMore ? <NsSkeletonRow /> : null}
       </NsPlainList>
     ) : null}
+    </>}
   </>;
   return (
     <>

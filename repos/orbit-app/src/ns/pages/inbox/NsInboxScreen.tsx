@@ -37,9 +37,17 @@ import { NsTabScreen } from "../../NsTabScreen";
 import { useNsSelfAvatar } from "../../self-avatar";
 import { NsToast } from "../../task-components";
 import { nsSize } from "../../tokens";
-import { nsFilterLabelKey, NsInboxDetailSheet, NsInboxKindSheet } from "./NsInboxSheets";
+import { NsNotificationAboutSheet, NsNotificationList, NsNotificationTools } from "./NsNotificationViews";
+import { NsNotificationKindPicker } from "./NsNotificationKindPicker";
+import { NsNotificationLiveStatus } from "./NsNotificationLiveStatus";
+import { NsNotificationPreferences } from "./NsNotificationPreferences";
+import { notificationCopies } from "./NsNotificationModel";
+import { NsText } from "../../NsText";
+import { UiPressable } from "../../../components/ui/Pressable";
+import { useNsTheme } from "../../theme";
+import { nsFilterLabelKey, NsInboxDetailSheet } from "./NsInboxSheets";
 import { NsInboxView } from "./NsInboxView";
-import { nsDecision, nsInboxKeepsOld, nsInboxTabParam, nsInitial, nsListTime, nsNotifDetail, nsNotifRow, type NsInboxData, type NsInboxTab, type NsNotifFilter } from "./ns-inbox-model";
+import { nsDecision, nsInboxKeepsOld, nsInboxTabParam, nsInitial, nsListTime, nsNotifDetail, nsNotifRow, NS_NOTIF_FILTERS, type NsInboxData, type NsInboxTab, type NsNotifFilter } from "./ns-inbox-model";
 
 const SOURCE_KEYS = {
   task: "inbox.ns.srcTask", reminder_plan: "inbox.ns.srcTask", schedule: "inbox.ns.srcSchedule", appointment: "inbox.ns.srcAppointment", message: "inbox.ns.srcMessage",
@@ -54,7 +62,7 @@ export function NsInboxScreen() {
   const { actorId, ready, scopeKey } = useInboxIdentity("ns");
   if (keepsOld) return <RelationshipInboxScreen />;
   if (!ready) return <NsInboxShellOnly />;
-  return <ScopedNsInbox key={scopeKey} actorId={actorId} scopeKey={scopeKey} openId={firstParam(params.open) || null} requestedTab={firstParam(params.open) ? "notif" : nsInboxTabParam(firstParam(params.tab))} requestedFilter={firstParam(params.filter) === "secretary" ? "secretary" : null} />;
+  return <ScopedNsInbox key={scopeKey} actorId={actorId} scopeKey={scopeKey} openId={firstParam(params.open) || null} requestedTab={firstParam(params.open) ? "notif" : nsInboxTabParam(firstParam(params.tab))} requestedFilter={NS_NOTIF_FILTERS.find(f => f === firstParam(params.filter)) ?? null} />;
 }
 
 /** 读取中：外壳照常，主区先空（骨架属全局状态稿，同其他新风格页）。 */
@@ -93,7 +101,7 @@ export function useNsConversationContacts() {
   }, [contacts.rows]);
 }
 
-function ScopedNsInbox({ actorId, scopeKey, openId, requestedTab, requestedFilter }: { actorId: string; scopeKey: string; openId: string | null; requestedTab: NsInboxTab | null; requestedFilter: "secretary" | null }) {
+function ScopedNsInbox({ actorId, scopeKey, openId, requestedTab, requestedFilter }: { actorId: string; scopeKey: string; openId: string | null; requestedTab: NsInboxTab | null; requestedFilter: NsNotifFilter | null }) {
   // 性能采样（同旧页）：每次提交记一条 app.react_commit / app.inbox（只在开了性能开关时）。
   const renderStartedAt = isAppPerformanceEnabled() ? globalThis.performance.now() : 0;
   useEffect(() => {
@@ -105,8 +113,13 @@ function ScopedNsInbox({ actorId, scopeKey, openId, requestedTab, requestedFilte
   const insets = useSafeAreaInsets();
   const server = useOrbitApiBaseUrl();
   const shell = useShell();
+  const { c } = useNsTheme();
+  const cp = notificationCopies[language];
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [preferencesOpen, setPreferencesOpen] = useState(false);
   const { clientGet, clientPost, isCurrent } = useInboxRequests(scopeKey);
-  const typedInbox = useNotificationInbox(actorId, clientGet, clientPost, isCurrent, requestedFilter);
+  const typedInbox = useNotificationInbox(actorId, clientGet, clientPost, isCurrent, requestedFilter === "secretary" ? "secretary" : null);
+  useEffect(() => { if (requestedFilter) typedInbox.setFilter(requestedFilter); }, [requestedFilter, typedInbox.setFilter]);
   const agentClient = useOrbitApiClient({ scopeKey });
   const focused = useIsFocused();
   const cardStates = useAgentCardStates(agentClient, typedInbox.data?.items, focused ? "focused" : "away");
@@ -243,6 +256,9 @@ function ScopedNsInbox({ actorId, scopeKey, openId, requestedTab, requestedFilte
   const openNotif = (id: string) => {
     const item = items.find((n) => n.id === id);
     if (!item) return;
+    if (item.kind === "suggestion" && !nsNotifDetail(item, null, t, () => null).legacy) {
+      router.push(`/inbox/notifications/${encodeURIComponent(item.id)}${typedInbox.filter === "secretary" ? "?filter=secretary" : ""}` as Href); return;
+    }
     // 卡类条目（iOrbit 的确认卡 / 外部提议 / 定期タスク的结果）详情在旧页面里处理。
     if (nsNotifDetail(item, null, t, () => null).legacy) { goNotification(item); return; }
     if (!item.readAt && item.actions.includes("read") && item.target.status === "available" && !typedInbox.offline) void typedInbox.act(item, "read");
@@ -272,8 +288,13 @@ function ScopedNsInbox({ actorId, scopeKey, openId, requestedTab, requestedFilte
       <UnsentEndedNotice messages={endedOutbox} onDiscard={(ids) => { void outbox.discard(ids).catch(() => undefined); }} />
     </>;
 
+  if (preferencesOpen) return <NsNotificationPreferences onBack={() => setPreferencesOpen(false)} />;
+  const completeFew = Boolean(typedInbox.data) && !typedInbox.data?.nextCursor && !data.decisions.length && data.notifs.length <= 2 && typedInbox.filter === "all";
   return (
     <NsInboxView
+      notificationTools={!typedInbox.data ? undefined : completeFew && !data.notifs.length ? null : <NsNotificationTools label={t("inbox.ns.kindIs", { v: t(nsFilterLabelKey(typedInbox.filter as NsNotifFilter)) })} onKind={() => setKindOpen(true)} onMarkAll={() => void typedInbox.markRead()} disabled={typedInbox.offline || typedInbox.busy || !items.some(n => !n.readAt && n.actions.includes("read"))} markAllLabel={typedInbox.offline ? `${t("inbox.ns.markAll")} · ${t("sync.needsNetwork")}` : undefined} selected={kindOpen} />}
+      notificationBody={completeFew ? <NsNotificationList rows={data.notifs} empty={!data.notifs.length} onOpen={openNotif} status={!data.notifs.length ? <NsNotificationLiveStatus actorId={actorId} clientGet={clientGet} clientPost={clientPost} isCurrent={isCurrent} onPreferences={() => setPreferencesOpen(true)} /> : undefined} /> : undefined}
+      messageAbout={<UiPressable accessibilityRole="button" accessibilityLabel={cp.about} onPress={() => setAboutOpen(true)} style={{alignSelf:"flex-end",paddingHorizontal:14}}><NsText maxFontSizeMultiplier={1} style={{fontSize:12,lineHeight:20,color:c.ink2}}>{cp.about} ›</NsText></UiPressable>}
       shell={shell} data={data} tab={tab} onTab={setTab} search={search} onSearch={setSearch}
       kindLabel={t("inbox.ns.kindIs", { v: t(nsFilterLabelKey(typedInbox.filter as NsNotifFilter)) })} onKind={() => setKindOpen(true)}
       onMarkAll={() => void typedInbox.markRead()} markAllOffline={typedInbox.offline} markAllDisabled={typedInbox.offline || typedInbox.busy || !items.some((n) => !n.readAt && n.actions.includes("read"))}
@@ -289,7 +310,8 @@ function ScopedNsInbox({ actorId, scopeKey, openId, requestedTab, requestedFilte
       notifState={!typedInbox.data ? typedInbox.error ? { kind: "error", message: typedInbox.error, retryLabel: t("common.retry"), onRetry: typedInbox.refresh } : { kind: "loading" } : undefined}
       refreshControl={<RefreshControl onRefresh={refreshAll} refreshing={state.refreshing || typedInbox.busy} />}
       sheet={<>
-        <NsInboxKindSheet visible={kindOpen && notif} value={typedInbox.filter as NsNotifFilter} onPick={pickKind} onClose={() => setKindOpen(false)} />
+        {kindOpen && notif ? <NsNotificationKindPicker actorId={actorId} visible value={typedInbox.filter as NsNotifFilter} onPick={pickKind} onClose={() => setKindOpen(false)} /> : null}
+        <NsNotificationAboutSheet visible={aboutOpen} onClose={() => setAboutOpen(false)} />
         <NsInboxDetailSheet detail={notif ? detail : null} onClose={() => setDetailId(null)} onAct={actDetail} />
       </>}
       toast={toast ? <NsToast testID="ns-inbox-toast" text={toast} bottom={insets.bottom + nsSize.tabAboveSafeArea + nsSize.tabHeight + 14} /> : null}

@@ -115,7 +115,7 @@ test.before(async () => {
     stdin: {
       contents: `import React from "react"; import { createRoot } from "react-dom/client";
         import { NsInboxScreen as RelationshipInboxScreen } from "./src/ns/pages/inbox/NsInboxScreen";
-        import { NotificationDetailScreen } from "./src/screens/inbox/NotificationDetailScreen";
+        import { NsNotificationDetailScreen as NotificationDetailScreen } from "./src/ns/pages/inbox/NsNotificationScreens";
         import { AiScreen } from "./src/screens/ai/AiScreen";
         import { NsIOrbitConversationScreen as AiConversationScreen } from "./src/ns/pages/iorbit/NsIOrbitConversationScreen";
         import { OrbitLocaleContext } from "./src/i18n/OrbitLocaleContext";

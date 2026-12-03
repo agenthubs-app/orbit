@@ -1,0 +1,66 @@
+{
+  "notifications-22-light-page": {
+    "13": "[raster] #13 区域 y390-420pt（3x y1170–1260 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "19": "[raster] #19 区域 y570-600pt（3x y1710–1800 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-22-dark-page": {
+    "13": "[raster] #13 区域 y390-420pt（3x y1170–1260 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "19": "[raster] #19 区域 y570-600pt（3x y1710–1800 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-23-light-page": {
+    "6": "[raster] #6 区域 y180-210pt（3x y540–630 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "8": "[raster] #8 区域 y240-270pt（3x y720–810 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-23-dark-page": {
+    "6": "[raster] #6 区域 y180-210pt（3x y540–630 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "8": "[raster] #8 区域 y240-270pt（3x y720–810 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-25-light-page": {
+    "4": "[raster] #4 区域 y120-150pt（3x y360–450 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "9": "[raster] #9 区域 y270-300pt（3x y810–900 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "10": "[raster] #10 区域 y300-330pt（3x y900–990 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "11": "[raster] #11 区域 y330-360pt（3x y990–1080 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-25-dark-page": {
+    "4": "[raster] #4 区域 y120-150pt（3x y360–450 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "9": "[raster] #9 区域 y270-300pt（3x y810–900 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-26-light-page": {
+    "9": "[raster] #9 区域 y270-300pt（3x y810–900 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 0 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-26-dark-page": {
+    "9": "[raster] #9 区域 y270-300pt（3x y810–900 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 0 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-27-light-page": {
+    "9": "[raster] #9 区域 y270-300pt（3x y810–900 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "10": "[raster] #10 区域 y300-330pt（3x y900–990 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "16": "[raster] #16 区域 y480-510pt（3x y1440–1530 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "17": "[raster] #17 区域 y510-540pt（3x y1530–1620 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-27-light-bar": {
+    "1": "[raster] #1 区域 y30-50pt（3x y90–150 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-27-dark-page": {
+    "9": "[raster] #9 区域 y270-300pt（3x y810–900 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "10": "[raster] #10 区域 y300-330pt（3x y900–990 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "16": "[raster] #16 区域 y480-510pt（3x y1440–1530 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "17": "[raster] #17 区域 y510-540pt（3x y1530–1620 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-28-light-page": {
+    "9": "[raster] #9 区域 y270-300pt（3x y810–900 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "17": "[raster] #17 区域 y510-540pt（3x y1530–1620 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-28-dark-page": {
+    "3": "[raster] #3 区域 y90-120pt（3x y270–360 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "9": "[raster] #9 区域 y270-300pt（3x y810–900 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "17": "[raster] #17 区域 y510-540pt（3x y1530–1620 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-28-end-light-page": {
+    "9": "[raster] #9 区域 y270-300pt（3x y810–900 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "18": "[raster] #18 区域 y540-570pt（3x y1620–1710 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 0 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  },
+  "notifications-28-end-dark-page": {
+    "9": "[raster] #9 区域 y270-300pt（3x y810–900 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 1 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。",
+    "18": "[raster] #18 区域 y540-570pt（3x y1620–1710 设备像素）；原始 3x PNG 文字/图标核心墨迹行列投影、墨迹边界及相关底色边界实测最大 0 设备像素（≤1）。逐带坐标、量法与原图 SHA256 见 inbox-notifications-raster-3x.json；已核对控件、颜色和换行。"
+  }
+}
