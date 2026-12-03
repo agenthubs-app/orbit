@@ -52,8 +52,15 @@ function viewOf(domain: RecordDomain, row: Parameters<RecordDomain["fieldsOf"]>[
   return { fields, id: row.id, kind: domain.kind, ref: refOf(domain.kind, row.id), updatedAt: domain.updatedAtOf(row) || row.updatedAt, version: domain.versionOf(row) || row.updatedAt };
 }
 
+/**
+ * v2 core (R1): the cursor that continues a keyset listing right after each item of a page (same function, same
+ * arguments), so the loop can drop whole trailing items of a result that is too long and still hand over a cursor
+ * that reads on from the first item not shown. Not serialized (a symbol key); offset listings need none.
+ */
+export const CURSOR_AFTER = Symbol("cursorAfter");
+
 /** One page of a spec, with the exact count. `count_only` reads no record. */
-export async function pageOf(turn: ToolTurn, domain: RecordDomain, spec: RecordSpec, args: Args): Promise<{ views: RecordView[]; total: number; complete: boolean; next: string | null }> {
+export async function pageOf(turn: ToolTurn, domain: RecordDomain, spec: RecordSpec, args: Args): Promise<{ views: RecordView[]; total: number; complete: boolean; next: string | null; cursors?: string[] }> {
   const { records, scope } = requireRecords(turn);
   const scoped = { ...spec, denied: deniedOf(records) };
   const counted = await records.source.count(scope, scoped);
@@ -62,18 +69,27 @@ export async function pageOf(turn: ToolTurn, domain: RecordDomain, spec: RecordS
   const limit = limitOf(args.limit);
   const rows = await records.source.page(scope, scoped, cursor ? { id: cursor.id, key: cursor.key } : null, limit + 1);
   const page = rows.slice(0, limit).filter((row) => row.userId === scope.accountId);
-  const views = page.map((row) => viewOf(domain, row)).filter((view): view is RecordView => view !== null);
+  const views: RecordView[] = [];
+  const cursors: string[] = [];
+  page.forEach((row, index) => {
+    const view = viewOf(domain, row);
+    if (!view) return;
+    views.push(view);
+    cursors.push(encodeCursor({ id: row.id, key: row.sortKey, seen: (cursor?.seen ?? 0) + index + 1 }));
+  });
   const seen = (cursor?.seen ?? 0) + page.length;
   const last = page[page.length - 1];
   const more = rows.length > limit && last;
-  return { complete: !more, next: more ? encodeCursor({ id: last.id, key: last.sortKey, seen }) : null, total: counted.total, views };
+  return { complete: !more, cursors, next: more ? encodeCursor({ id: last.id, key: last.sortKey, seen }) : null, total: counted.total, views };
 }
 
-export async function listResult(turn: ToolTurn, tool: string, out: { views: RecordView[]; total: number; complete: boolean; next: string | null }, extra: Record<string, unknown> = {}): Promise<ListResult> {
+export async function listResult(turn: ToolTurn, tool: string, out: { views: RecordView[]; total: number; complete: boolean; next: string | null; cursors?: string[] }, extra: Record<string, unknown> = {}): Promise<ListResult> {
   keepViews(turn, out.views);
   turn.totals.push({ tool, total: out.total });
   const items = await Promise.all(out.views.map((view) => itemOf(turn, view)));
-  return { ...extra, complete: out.complete, items: compact(items), next_cursor: out.next, total: out.total };
+  const result: ListResult = { ...extra, complete: out.complete, items: compact(items), next_cursor: out.next, total: out.total };
+  if (out.cursors && out.cursors.length === out.views.length) Object.defineProperty(result, CURSOR_AFTER, { enumerable: false, value: out.cursors });
+  return result;
 }
 
 const base = (domain: RecordDomain, input: Partial<ReadInput>): RecordSpec => domain.specOf({ operation: "list", query: "list", ...input } as ReadInput);
