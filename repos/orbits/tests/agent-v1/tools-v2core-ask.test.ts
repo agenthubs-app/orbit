@@ -64,7 +64,8 @@ test("reply with ask: the answered part, the question, and a card for the settle
   const result = await runToolsTurn(kit.deps, kit.input("周五订会议室，再约田中开个会"));
   assert.equal(kit.frozen.length, 1, "the settled item is on the card");
   assert.deepEqual(result.blocks.map((block) => block.type).slice(0, 2), ["conclusion", "paragraph"]);
-  assert.match(result.text, /订会议室的待办放在确认卡上了。\n和田中的会定在上午还是下午？/u);
+  // v3 merge: code's card line follows the answer; the question comes last, next to its options
+  assert.match(result.text, /^订会议室的待办放在确认卡上了。\n确认卡（1 项）：[\s\S]*\n和田中的会定在上午还是下午？$/u);
   assert.equal(result.clarifications[0].options.length, 2);
   assert.equal(result.status, "waiting_user");
 });
