@@ -22,6 +22,7 @@ import { callToolModel, type ChatMessage, type ToolCall } from "./model";
 import { CHANGE_RULES, systemPrompt, TOOLS_PROMPT_VERSION } from "./prompt";
 import { ALL_TOOLS, ASK_USER, groupOfTool, HANDLERS, offeredTools, OPEN_TOOLS, REPLY, TOOL_GROUPS, type ToolGroup } from "./registry";
 import { newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
+import { webAfterClick, webQuestionOf, webSourcesLine } from "./web";
 import type { ToolCardRecord } from "./writes";
 
 export const TOOL_LOOP_LIMITS = { modelCalls: 6, toolCalls: 10, turnMs: 30_000 } as const;
@@ -158,6 +159,12 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language): Built 
       }
     }
   }
+  // v2 web: the web pages the answer is built on, as links the user can open (code lists them; the model may forget).
+  const sources = blocks.length ? webSourcesLine(turn, lines.join("\n"), language) : null;
+  if (sources) {
+    blocks.push({ text: sources, type: "paragraph" });
+    lines.push(sources);
+  }
   return { blocks, dropped, language, refs, text: lines.join("\n") };
 }
 
@@ -281,6 +288,8 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     messages.push({ content: `${message.role === "assistant" ? message.text.slice(0, 1200) : message.text}${refs}`, role: message.role });
   }
   messages.push({ content: extras.picked ? `(The user clicked an option you offered: "${extras.picked.label}"${extras.picked.ref ? ` = ${extras.picked.ref}` : ""}. Original message: ${input.message})` : input.message, role: "user" });
+  // v2 web: a click on send / don't send for a search waiting for the user's OK — code runs exactly that query (or nothing).
+  messages.push(...((await webAfterClick(turn).catch(() => null)) ?? []));
   emitTrace({ engine: "tools", prompt: TOOLS_PROMPT_VERSION, type: "tools.turn_started" });
 
   let modelCalls = 0;
@@ -422,6 +431,9 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     if (openedNotes.length && !built && !asked) messages.push({ content: openedNotes.splice(0).join("\n"), role: "user" });
   }
 
+  // v2 web: a search that waits for the user's OK ends the turn with code's question (the exact query; send / don't send).
+  const webAsk = webQuestionOf(turn, built?.language ?? fallbackLanguage);
+  if (webAsk && !asked?.options.some((option) => option.ref)) asked = webAsk;
   return deliver(turn, input, { asked, built, failure, fallbackLanguage, modelCalls, toolCalls });
 }
 
