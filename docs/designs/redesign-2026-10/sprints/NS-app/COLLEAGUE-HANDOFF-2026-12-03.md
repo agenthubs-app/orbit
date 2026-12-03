@@ -58,6 +58,8 @@
 
 ### 2b. 12-03 15:50 起：主机停手，剩下全部归你（用户定）
 
+> **12-04 00:10 最新对半分（以此为准）**：你 = E3b → E4 運営 47–77 → N1 → C4 续做 → D1 → D2b（约 82 张 + N1）；主机 = D2a → D4 → A2 → C5 → B1 → B 13–26 → B 40–45 → F（约 74 张）。顺 8 仍先问李。谁先做完谁在这里写一句，再从对方队尾拿。
+
 主机只做完手上两批（C4 Task プラン・メモ、A3 加人流程）就**不再开新批**；C4 第一轮只到候选（见顺 2b），续做也归你，合并完后整个 App 新风格剩余工作都由你做。**共用层从此归你改**（§4.2 作废；改共用件后复跑所有已完成套件，必须仍全过）。
 
 你的顺序（§2 原范围做到哪算哪，接着往下）：
@@ -70,8 +72,8 @@
 | 3 | **D1、D2b（全局状态 overlays 31–40：Toast・状态条・骨架・RetryCard・404・エラー境界・頭像メニュー）** | 照 §2。**12-03 20:30 起主机接走：D3 設定 49–78、D2a 通知 22–30、D4 参加イベント・評価・探す 30–39**——你跳过这三块；别碰 `src/ns/pages/settings*`、`app/settings/**`、`app/account.tsx`、`app/account/{exports,deletion,deleted,permissions,change-password}.tsx`、`src/ns/pages/inbox/NsNotification*`、`app/inbox/{notifications,sources}/**`、`src/ns/pages/events-going/`、`src/ns/pages/events-assess/`、`app/events/{assess,assessments}*` |
 | 4 | ~~A2 人脈分析续跑~~ **12-03 晚改归主机**（`briefs/A2.md`，你跳过；别碰 `src/ns/pages/network-analysis/`） | 主机已有候选提交，合并进 chat-agent 后你接着做 |
 | 5 | ~~C5 プランを作る 37–44~~ **12-03 晚改归主机**（你跳过；别碰 `src/ns/pages/task-plan-flow/`、`app/plans/flow/**`、`app/plans/drafts/**`） | |
-| 6 | **B1 イベント詳細・参加登録**（`briefs/B1.md`） | 然后 B 13–26（会場モード・会後）、40–45（会場の記録）自己写 brief |
-| 7 | F App 独有 1–8 | app-diff-mobile.html，相机 / 权限 / 推送 / NFC / 离线 |
+| 6 | ~~B1 / B 13–26 / B 40–45~~ **12-04 00:10 改归主机**（用户要两边对半分） | 你跳过；别碰 `src/ns/pages/event-detail*`、`src/ns/pages/events-venue*`、`src/ns/pages/events-after*`、`app/events/[id]/**`（`operations` 除外，那是你的 E4） |
+| 7 | ~~F App 独有 1–8~~ **12-04 00:10 改归主机** | 你跳过；别碰 `src/ns/pages/app-diff*` |
 | 8 | D 组主机原留的 41–48、79–90；E 15–23 引导 | **先问李**：这些和主机上别的会话未提交的资料 / 引导改动重叠，等那边提交后再做 |
 
 主机合并完 C4 / A3 / 你的 E1–E2 并推上 `chat-agent` 后会通知李；之后你**可以直接往 `chat-agent` 推**（先 `git fetch && git merge --no-edit origin/chat-agent`，不 rebase、不强推），不必再走 `app-ns-colleague` 分支。
