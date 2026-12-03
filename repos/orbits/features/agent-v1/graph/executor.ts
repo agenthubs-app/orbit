@@ -268,7 +268,8 @@ export function createGraphExecutor(mode: FeatureMode, overrides: GraphExecutorO
     if (importRevision) return importRevision;
     // AG20a R1 (§5.1, §5.2): words about the items of this conversation's waiting card (drop one, a new day or time, this
     // time or the series) give its next revision (code, no model); the earlier revision can no longer be confirmed.
-    const cardRevision = await reviseCardByWords({
+    // v2 core: not under the tool engine — its model reads such words and proposes a new card (the earlier one superseded).
+    const cardRevision = engine === "tools" ? null : await reviseCardByWords({
       actorId: execution.actorId,
       message: execution.input.message,
       now: deps.now,
