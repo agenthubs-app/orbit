@@ -5,15 +5,6 @@ import {Button,UiText} from '../../../components/ui';
 import {useOrbitLocale} from '../../../i18n/OrbitLocaleContext';
 import {useOrbitTheme} from '../../../design/theme';
 import {NotificationDeliverySettings} from '../NotificationDeliverySettings';
-import {NotificationDiscoverySettings} from '../NotificationDiscoverySettings';
-import {PushPermissionSettings} from './PushPermissionSettings';
-
-export function NotificationSettingsScreen(){
- const {t}=useOrbitLocale();
- return <AppScreen inset="kit" title={t('notifications.title')}>
-  <View style={{gap:20,paddingTop:11,paddingBottom:24}}><PushPermissionSettings/><NotificationDeliverySettings/><NotificationDiscoverySettings/></View>
- </AppScreen>;
-}
 
 export function NotificationSecretarySettingsScreen(){
  const {t}=useOrbitLocale(),{colors}=useOrbitTheme(),router=useRouter();

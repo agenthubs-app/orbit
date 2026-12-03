@@ -1,0 +1,2647 @@
+{
+  "batch": "D3b",
+  "scope": "App line 1 · settings 62–78 only",
+  "status": "Partial completion with concrete shared-layer and design-decision blockers; no claim of complete D3b acceptance",
+  "versions": {
+    "base": "938d406c0",
+    "pagesCommit": "72980c37ac93222eb92802ce3f0a9d0bf5387e17",
+    "routesCommit": "426f7768110a43740b515ed96f3bc8f4d45db4a9",
+    "cleanupCommit": "This report is included in the cleanup commit; resolve its SHA from git log.",
+    "web": "Unchanged monorepo Web implementation inspected; no API/schema/contract edits"
+  },
+  "visual": {
+    "design": "docs/designs/redesign-2026-10/new-style/ja-web-mobile_2026-11-30/overlays-settings-mobile.html",
+    "native": "Orbit NS 16e B75795F2-B563-49BB-B8FA-47A74475C9FB · iOS 27 · ja-JP · Metro :8093",
+    "fullCapture": "/tmp/orbit-D3b/gate-full",
+    "finalCapture": "/tmp/orbit-D3b/gate-final-capture",
+    "comparison": "/tmp/orbit-D3b/gate-final-attributed",
+    "method": "Full settings native suite captured without concurrent source edits. Later affected views recaptured after optional props/behavior preservation; origins.json records exact original crops. The immutable saved crop PNGs were re-compared with the unchanged redesign-pixel-lib comparator, grid30, band threshold .02, rawThreshold1 (same as ns-gate). Original 3x raster projections and SHA256s are recorded; no attribution for organization ellipsis exceeding 2 pixels.",
+    "beforeAttribution": [
+      {
+        "key": "b49-light-page",
+        "raw": 0.0042,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b49-dark-page",
+        "raw": 0.004,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-light-page",
+        "raw": 0.011,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-dark-page",
+        "raw": 0.0115,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-tail-light-page",
+        "raw": 0.0125,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-tail-dark-page",
+        "raw": 0.0126,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-light-page",
+        "raw": 0.013,
+        "overBands": 7,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-dark-page",
+        "raw": 0.0149,
+        "overBands": 8,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-tail-light-page",
+        "raw": 0.0125,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-tail-dark-page",
+        "raw": 0.0126,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b52-light-page",
+        "raw": 0.0049,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b52-dark-page",
+        "raw": 0.007,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-light-page",
+        "raw": 0.0124,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-dark-page",
+        "raw": 0.0127,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-tail-light-page",
+        "raw": 0.0076,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-tail-dark-page",
+        "raw": 0.0075,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-light-page",
+        "raw": 0.0074,
+        "overBands": 5,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b54-dark-page",
+        "raw": 0.0078,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-tail-light-page",
+        "raw": 0.0041,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-tail-dark-page",
+        "raw": 0.004,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b55-sheet-light-sheet",
+        "raw": 0.0039,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b55-sheet-dark-sheet",
+        "raw": 0.0038,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-light-page",
+        "raw": 0.0134,
+        "overBands": 7,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-dark-page",
+        "raw": 0.0141,
+        "overBands": 7,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-tail-light-page",
+        "raw": 0.011,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-tail-dark-page",
+        "raw": 0.0115,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b57-light-page",
+        "raw": 0.006,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b57-dark-page",
+        "raw": 0.0064,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-light-page",
+        "raw": 0.0036,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-light-bar",
+        "raw": 0.0064,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-dark-page",
+        "raw": 0.0031,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-dark-bar",
+        "raw": 0.0058,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-tail-light-page",
+        "raw": 0.0011,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-tail-dark-page",
+        "raw": 0.0011,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b59-light-page",
+        "raw": 0.0025,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b59-dark-page",
+        "raw": 0.0034,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b60-light-page",
+        "raw": 0.0015,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b60-dark-page",
+        "raw": 0.0021,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b61-sheet-light-sheet",
+        "raw": 0.009,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b61-sheet-dark-sheet",
+        "raw": 0.009,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b62-light-page",
+        "raw": 0.006,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "b62-dark-page",
+        "raw": 0.0066,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "b63-light-page",
+        "raw": 0.0035,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b63-dark-page",
+        "raw": 0.0037,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b63-tail-light-page",
+        "raw": 0.0051,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b63-tail-light-toast",
+        "raw": 0.001,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b63-tail-dark-page",
+        "raw": 0.0051,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b63-tail-dark-toast",
+        "raw": 0.001,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b64-light-page",
+        "raw": 0.0043,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b64-dark-page",
+        "raw": 0.0049,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "b64-tail-light-page",
+        "raw": 0.0078,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "b64-tail-dark-page",
+        "raw": 0.0077,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "b65-light-page",
+        "raw": 0.002,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b65-dark-page",
+        "raw": 0.0038,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b66-light-page",
+        "raw": 0.0035,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b66-dark-page",
+        "raw": 0.0055,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b66-tail-light-page",
+        "raw": 0.0018,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b66-tail-light-toast",
+        "raw": 0.001,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b66-tail-dark-page",
+        "raw": 0.0066,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b66-tail-dark-toast",
+        "raw": 0.001,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b67-light-page",
+        "raw": 0.0055,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b67-dark-page",
+        "raw": 0.0065,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b67-tail-light-page",
+        "raw": 0.0109,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "b67-tail-dark-page",
+        "raw": 0.0104,
+        "overBands": 4,
+        "unattributed": 4,
+        "pass": false
+      },
+      {
+        "key": "b68-light-page",
+        "raw": 0.0056,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b68-dark-page",
+        "raw": 0.008,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "b68-tail-light-page",
+        "raw": 0.0082,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b68-tail-dark-page",
+        "raw": 0.0079,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b69-light-page",
+        "raw": 0.0074,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b69-dark-page",
+        "raw": 0.0081,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "b69-tail-light-page",
+        "raw": 0.0121,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b69-tail-dark-page",
+        "raw": 0.0114,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b70-light-page",
+        "raw": 0.0097,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "b70-dark-page",
+        "raw": 0.011,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b70-tail-light-page",
+        "raw": 0.0127,
+        "overBands": 4,
+        "unattributed": 4,
+        "pass": false
+      },
+      {
+        "key": "b70-tail-dark-page",
+        "raw": 0.0142,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b71-light-page",
+        "raw": 0.0085,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b71-light-bar",
+        "raw": 0.0095,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b71-dark-page",
+        "raw": 0.0093,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b71-dark-bar",
+        "raw": 0.0078,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b71-tail-light-page",
+        "raw": 0.0117,
+        "overBands": 4,
+        "unattributed": 4,
+        "pass": false
+      },
+      {
+        "key": "b71-tail-dark-page",
+        "raw": 0.012,
+        "overBands": 3,
+        "unattributed": 3,
+        "pass": false
+      },
+      {
+        "key": "b72-light-page",
+        "raw": 0.0071,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b72-light-bar",
+        "raw": 0.0111,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b72-dark-page",
+        "raw": 0.0124,
+        "overBands": 7,
+        "unattributed": 7,
+        "pass": false
+      },
+      {
+        "key": "b72-dark-bar",
+        "raw": 0.0101,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b73-light-page",
+        "raw": 0.0076,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b73-light-bar",
+        "raw": 0.0111,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b73-dark-page",
+        "raw": 0.0077,
+        "overBands": 5,
+        "unattributed": 5,
+        "pass": false
+      },
+      {
+        "key": "b73-dark-bar",
+        "raw": 0.0101,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b74-light-page",
+        "raw": 0.01,
+        "overBands": 6,
+        "unattributed": 6,
+        "pass": false
+      },
+      {
+        "key": "b74-light-bar",
+        "raw": 0.0044,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b74-dark-page",
+        "raw": 0.0171,
+        "overBands": 9,
+        "unattributed": 9,
+        "pass": false
+      },
+      {
+        "key": "b74-dark-bar",
+        "raw": 0.0041,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b74-tail-light-page",
+        "raw": 0.0109,
+        "overBands": 6,
+        "unattributed": 6,
+        "pass": false
+      },
+      {
+        "key": "b74-tail-dark-page",
+        "raw": 0.0187,
+        "overBands": 8,
+        "unattributed": 8,
+        "pass": false
+      },
+      {
+        "key": "b75-light-page",
+        "raw": 0.0047,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b75-light-bar",
+        "raw": 0.0124,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b75-dark-page",
+        "raw": 0.0055,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "b75-dark-bar",
+        "raw": 0.0107,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b76-light-page",
+        "raw": 0.0014,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b76-light-bar",
+        "raw": 0,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b76-dark-page",
+        "raw": 0.0018,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b76-dark-bar",
+        "raw": 0,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b78-light-page",
+        "raw": 0.0017,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b78-dark-page",
+        "raw": 0.0017,
+        "overBands": 1,
+        "unattributed": 1,
+        "pass": false
+      }
+    ],
+    "final": [
+      {
+        "key": "b49-light-page",
+        "raw": 0.0042,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b49-dark-page",
+        "raw": 0.004,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-light-page",
+        "raw": 0.011,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-dark-page",
+        "raw": 0.0115,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-tail-light-page",
+        "raw": 0.0125,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-tail-dark-page",
+        "raw": 0.0126,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-light-page",
+        "raw": 0.013,
+        "overBands": 7,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-dark-page",
+        "raw": 0.0149,
+        "overBands": 8,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-tail-light-page",
+        "raw": 0.0125,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-tail-dark-page",
+        "raw": 0.0126,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b52-light-page",
+        "raw": 0.0049,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b52-dark-page",
+        "raw": 0.007,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-light-page",
+        "raw": 0.0124,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-dark-page",
+        "raw": 0.0127,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-tail-light-page",
+        "raw": 0.0076,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-tail-dark-page",
+        "raw": 0.0075,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-light-page",
+        "raw": 0.0074,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-dark-page",
+        "raw": 0.0078,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-tail-light-page",
+        "raw": 0.0041,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-tail-dark-page",
+        "raw": 0.004,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b55-sheet-light-sheet",
+        "raw": 0.0039,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b55-sheet-dark-sheet",
+        "raw": 0.0038,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-light-page",
+        "raw": 0.0134,
+        "overBands": 7,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-dark-page",
+        "raw": 0.0141,
+        "overBands": 7,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-tail-light-page",
+        "raw": 0.011,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-tail-dark-page",
+        "raw": 0.0115,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b57-light-page",
+        "raw": 0.006,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b57-dark-page",
+        "raw": 0.0064,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-light-page",
+        "raw": 0.0036,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-light-bar",
+        "raw": 0.0064,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-dark-page",
+        "raw": 0.0031,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-dark-bar",
+        "raw": 0.0058,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-tail-light-page",
+        "raw": 0.0011,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-tail-dark-page",
+        "raw": 0.0011,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b59-light-page",
+        "raw": 0.0025,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b59-dark-page",
+        "raw": 0.0034,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b60-light-page",
+        "raw": 0.0015,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b60-dark-page",
+        "raw": 0.0021,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b61-sheet-light-sheet",
+        "raw": 0.009,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b61-sheet-dark-sheet",
+        "raw": 0.009,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b62-light-page",
+        "raw": 0.006,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b62-dark-page",
+        "raw": 0.0066,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b63-light-page",
+        "raw": 0.0035,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b63-dark-page",
+        "raw": 0.0037,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b63-tail-light-page",
+        "raw": 0.0051,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b63-tail-light-toast",
+        "raw": 0.001,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b63-tail-dark-page",
+        "raw": 0.0051,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b63-tail-dark-toast",
+        "raw": 0.001,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b64-light-page",
+        "raw": 0.0043,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b64-dark-page",
+        "raw": 0.0041,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b64-tail-light-page",
+        "raw": 0.0039,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b64-tail-dark-page",
+        "raw": 0.0035,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b65-light-page",
+        "raw": 0.002,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b65-dark-page",
+        "raw": 0.0021,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b66-light-page",
+        "raw": 0.0035,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b66-dark-page",
+        "raw": 0.0037,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b66-tail-light-page",
+        "raw": 0.0018,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b66-tail-light-toast",
+        "raw": 0.001,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b66-tail-dark-page",
+        "raw": 0.0019,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b66-tail-dark-toast",
+        "raw": 0.001,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b67-light-page",
+        "raw": 0.004,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b67-dark-page",
+        "raw": 0.004,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b67-tail-light-page",
+        "raw": 0.0088,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b67-tail-dark-page",
+        "raw": 0.0087,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b68-light-page",
+        "raw": 0.004,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b68-dark-page",
+        "raw": 0.0039,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b68-tail-light-page",
+        "raw": 0.0065,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b68-tail-dark-page",
+        "raw": 0.0065,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b69-light-page",
+        "raw": 0.0057,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b69-dark-page",
+        "raw": 0.0056,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b69-tail-light-page",
+        "raw": 0.0101,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b69-tail-dark-page",
+        "raw": 0.01,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b70-light-page",
+        "raw": 0.0081,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b70-dark-page",
+        "raw": 0.0081,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b70-tail-light-page",
+        "raw": 0.0109,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b70-tail-dark-page",
+        "raw": 0.011,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b71-light-page",
+        "raw": 0.0084,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b71-light-bar",
+        "raw": 0.0095,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b71-dark-page",
+        "raw": 0.0091,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b71-dark-bar",
+        "raw": 0.0078,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b71-tail-light-page",
+        "raw": 0.0117,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b71-tail-dark-page",
+        "raw": 0.012,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b72-light-page",
+        "raw": 0.0069,
+        "overBands": 5,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b72-light-bar",
+        "raw": 0.0111,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b72-dark-page",
+        "raw": 0.007,
+        "overBands": 5,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b72-dark-bar",
+        "raw": 0.0101,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b73-light-page",
+        "raw": 0.0074,
+        "overBands": 5,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b73-light-bar",
+        "raw": 0.0111,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b73-dark-page",
+        "raw": 0.0075,
+        "overBands": 5,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b73-dark-bar",
+        "raw": 0.0101,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b74-light-page",
+        "raw": 0.0098,
+        "overBands": 6,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b74-light-bar",
+        "raw": 0.0044,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b74-dark-page",
+        "raw": 0.0098,
+        "overBands": 6,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b74-dark-bar",
+        "raw": 0.0041,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b74-tail-light-page",
+        "raw": 0.0107,
+        "overBands": 6,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b74-tail-dark-page",
+        "raw": 0.0107,
+        "overBands": 6,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "b75-light-page",
+        "raw": 0.0047,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b75-light-bar",
+        "raw": 0.0124,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b75-dark-page",
+        "raw": 0.0055,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b75-dark-bar",
+        "raw": 0.0105,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b76-light-page",
+        "raw": 0.0014,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b76-light-bar",
+        "raw": 0,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b76-dark-page",
+        "raw": 0.0016,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b76-dark-bar",
+        "raw": 0,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b78-light-page",
+        "raw": 0.0017,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b78-dark-page",
+        "raw": 0.0017,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      }
+    ],
+    "boards": [
+      {
+        "board": 62,
+        "status": "native accepted and route cut over",
+        "regions": [
+          {
+            "key": "b62-light-page",
+            "raw": 0.006,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b62-dark-page",
+            "raw": 0.0066,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 63,
+        "status": "native accepted and route cut over",
+        "regions": [
+          {
+            "key": "b63-light-page",
+            "raw": 0.0035,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b63-dark-page",
+            "raw": 0.0037,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b63-tail-light-page",
+            "raw": 0.0051,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b63-tail-light-toast",
+            "raw": 0.001,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b63-tail-dark-page",
+            "raw": 0.0051,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b63-tail-dark-toast",
+            "raw": 0.001,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 64,
+        "status": "native accepted and route cut over",
+        "regions": [
+          {
+            "key": "b64-light-page",
+            "raw": 0.0043,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b64-dark-page",
+            "raw": 0.0041,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b64-tail-light-page",
+            "raw": 0.0039,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b64-tail-dark-page",
+            "raw": 0.0035,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 65,
+        "status": "native accepted and route cut over",
+        "regions": [
+          {
+            "key": "b65-light-page",
+            "raw": 0.002,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b65-dark-page",
+            "raw": 0.0021,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 66,
+        "status": "native accepted and route cut over",
+        "regions": [
+          {
+            "key": "b66-light-page",
+            "raw": 0.0035,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b66-dark-page",
+            "raw": 0.0037,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b66-tail-light-page",
+            "raw": 0.0018,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b66-tail-light-toast",
+            "raw": 0.001,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b66-tail-dark-page",
+            "raw": 0.0019,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b66-tail-dark-toast",
+            "raw": 0.001,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 67,
+        "status": "native accepted and route cut over",
+        "regions": [
+          {
+            "key": "b67-light-page",
+            "raw": 0.004,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b67-dark-page",
+            "raw": 0.004,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b67-tail-light-page",
+            "raw": 0.0088,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b67-tail-dark-page",
+            "raw": 0.0087,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 68,
+        "status": "native accepted and route cut over",
+        "regions": [
+          {
+            "key": "b68-light-page",
+            "raw": 0.004,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b68-dark-page",
+            "raw": 0.0039,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b68-tail-light-page",
+            "raw": 0.0065,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b68-tail-dark-page",
+            "raw": 0.0065,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 69,
+        "status": "native accepted and route cut over",
+        "regions": [
+          {
+            "key": "b69-light-page",
+            "raw": 0.0057,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b69-dark-page",
+            "raw": 0.0056,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b69-tail-light-page",
+            "raw": 0.0101,
+            "overBands": 5,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b69-tail-dark-page",
+            "raw": 0.01,
+            "overBands": 5,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 70,
+        "status": "native accepted and route cut over",
+        "regions": [
+          {
+            "key": "b70-light-page",
+            "raw": 0.0081,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b70-dark-page",
+            "raw": 0.0081,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b70-tail-light-page",
+            "raw": 0.0109,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b70-tail-dark-page",
+            "raw": 0.011,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 71,
+        "status": "not_done: /account/deletion retained pending N1 shared truncation fix (72–74 organization ellipsis is 3 device pixels)",
+        "regions": [
+          {
+            "key": "b71-light-page",
+            "raw": 0.0084,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b71-light-bar",
+            "raw": 0.0095,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b71-dark-page",
+            "raw": 0.0091,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b71-dark-bar",
+            "raw": 0.0078,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b71-tail-light-page",
+            "raw": 0.0117,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b71-tail-dark-page",
+            "raw": 0.012,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 72,
+        "status": "not_done: /account/deletion retained pending N1 shared truncation fix (72–74 organization ellipsis is 3 device pixels)",
+        "regions": [
+          {
+            "key": "b72-light-page",
+            "raw": 0.0069,
+            "overBands": 5,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "b72-light-bar",
+            "raw": 0.0111,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b72-dark-page",
+            "raw": 0.007,
+            "overBands": 5,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "b72-dark-bar",
+            "raw": 0.0101,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 73,
+        "status": "not_done: /account/deletion retained pending N1 shared truncation fix (72–74 organization ellipsis is 3 device pixels)",
+        "regions": [
+          {
+            "key": "b73-light-page",
+            "raw": 0.0074,
+            "overBands": 5,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "b73-light-bar",
+            "raw": 0.0111,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b73-dark-page",
+            "raw": 0.0075,
+            "overBands": 5,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "b73-dark-bar",
+            "raw": 0.0101,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 74,
+        "status": "not_done: /account/deletion retained pending N1 shared truncation fix (72–74 organization ellipsis is 3 device pixels)",
+        "regions": [
+          {
+            "key": "b74-light-page",
+            "raw": 0.0098,
+            "overBands": 6,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "b74-light-bar",
+            "raw": 0.0044,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b74-dark-page",
+            "raw": 0.0098,
+            "overBands": 6,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "b74-dark-bar",
+            "raw": 0.0041,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b74-tail-light-page",
+            "raw": 0.0107,
+            "overBands": 6,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "b74-tail-dark-page",
+            "raw": 0.0107,
+            "overBands": 6,
+            "unattributed": 1,
+            "pass": false
+          }
+        ]
+      },
+      {
+        "board": 75,
+        "status": "native accepted and route cut over",
+        "regions": [
+          {
+            "key": "b75-light-page",
+            "raw": 0.0047,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b75-light-bar",
+            "raw": 0.0124,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b75-dark-page",
+            "raw": 0.0055,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b75-dark-bar",
+            "raw": 0.0105,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 76,
+        "status": "native accepted and route cut over",
+        "regions": [
+          {
+            "key": "b76-light-page",
+            "raw": 0.0014,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b76-light-bar",
+            "raw": 0,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b76-dark-page",
+            "raw": 0.0016,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b76-dark-bar",
+            "raw": 0,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "board": 77,
+        "status": "not_done: design 77 differs from existing E2 /help; no E2 edits or misleading gate",
+        "regions": []
+      },
+      {
+        "board": 78,
+        "status": "native accepted and route cut over",
+        "regions": [
+          {
+            "key": "b78-light-page",
+            "raw": 0.0017,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "b78-dark-page",
+            "raw": 0.0017,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          }
+        ]
+      }
+    ],
+    "d3aRegression": [
+      {
+        "key": "b49-light-page",
+        "raw": 0.0042,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b49-dark-page",
+        "raw": 0.004,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-light-page",
+        "raw": 0.011,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-dark-page",
+        "raw": 0.0115,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-tail-light-page",
+        "raw": 0.0125,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b50-tail-dark-page",
+        "raw": 0.0126,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-light-page",
+        "raw": 0.013,
+        "overBands": 7,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-dark-page",
+        "raw": 0.0149,
+        "overBands": 8,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-tail-light-page",
+        "raw": 0.0125,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b51-tail-dark-page",
+        "raw": 0.0126,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b52-light-page",
+        "raw": 0.0049,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b52-dark-page",
+        "raw": 0.007,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-light-page",
+        "raw": 0.0124,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-dark-page",
+        "raw": 0.0127,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-tail-light-page",
+        "raw": 0.0076,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b53-tail-dark-page",
+        "raw": 0.0075,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-light-page",
+        "raw": 0.0074,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-dark-page",
+        "raw": 0.0078,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-tail-light-page",
+        "raw": 0.0041,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b54-tail-dark-page",
+        "raw": 0.004,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b55-sheet-light-sheet",
+        "raw": 0.0039,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b55-sheet-dark-sheet",
+        "raw": 0.0038,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-light-page",
+        "raw": 0.0134,
+        "overBands": 7,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-dark-page",
+        "raw": 0.0141,
+        "overBands": 7,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-tail-light-page",
+        "raw": 0.011,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b56-tail-dark-page",
+        "raw": 0.0115,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b57-light-page",
+        "raw": 0.006,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b57-dark-page",
+        "raw": 0.0064,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-light-page",
+        "raw": 0.0036,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-light-bar",
+        "raw": 0.0064,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-dark-page",
+        "raw": 0.0031,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-dark-bar",
+        "raw": 0.0058,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-tail-light-page",
+        "raw": 0.0011,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b58-tail-dark-page",
+        "raw": 0.0011,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b59-light-page",
+        "raw": 0.0025,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b59-dark-page",
+        "raw": 0.0034,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b60-light-page",
+        "raw": 0.0015,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b60-dark-page",
+        "raw": 0.0021,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b61-sheet-light-sheet",
+        "raw": 0.009,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "b61-sheet-dark-sheet",
+        "raw": 0.009,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      }
+    ],
+    "proof": "settings-d3b-raster-3x.json",
+    "attribution": "settings-attribution.json",
+    "rasterBands": 128,
+    "maxAttributedDevicePixelDeviation": 1,
+    "blockedBands": [
+      {
+        "key": "b72-light-page",
+        "band": 8,
+        "regionYPoints": "240-270",
+        "maxDevicePixelDeviation": 3
+      },
+      {
+        "key": "b72-dark-page",
+        "band": 8,
+        "regionYPoints": "240-270",
+        "maxDevicePixelDeviation": 3
+      },
+      {
+        "key": "b73-light-page",
+        "band": 8,
+        "regionYPoints": "240-270",
+        "maxDevicePixelDeviation": 3
+      },
+      {
+        "key": "b73-dark-page",
+        "band": 8,
+        "regionYPoints": "240-270",
+        "maxDevicePixelDeviation": 3
+      },
+      {
+        "key": "b74-light-page",
+        "band": 8,
+        "regionYPoints": "240-270",
+        "maxDevicePixelDeviation": 3
+      },
+      {
+        "key": "b74-dark-page",
+        "band": 8,
+        "regionYPoints": "240-270",
+        "maxDevicePixelDeviation": 3
+      },
+      {
+        "key": "b74-tail-light-page",
+        "band": 4,
+        "regionYPoints": "120-150",
+        "maxDevicePixelDeviation": 3
+      },
+      {
+        "key": "b74-tail-dark-page",
+        "band": 4,
+        "regionYPoints": "120-150",
+        "maxDevicePixelDeviation": 3
+      }
+    ],
+    "origins": "/tmp/orbit-D3b/gate-final-capture/origins.json",
+    "allBandMeasurements": "/tmp/orbit-D3b/gate-final-capture/text-measurement-all.json",
+    "d3aMeasurements": "/tmp/orbit-D3b/gate-final-capture/text-measurement-d3a.json",
+    "dataAttributions": 0,
+    "triptychs": "Each new board, both themes and all long-page tails reviewed; source sizes transcribed from full computed-style dumps. Controls, shadows, icons, line breaks and footers inspected in addition to numeric text projections. D3a attribution/proof preserved."
+  },
+  "dataConnections": [
+    {
+      "boards": "62",
+      "read": "Existing AgentConnectionListContract + schema; GET /api/agent/connections; connected/last-used timestamps, real scope options and server connection IDs.",
+      "write": "Existing DELETE /api/agent/connections/:id only after confirmation; encode original ID, waiting proposals warning only when supplied.",
+      "gap": "The mapped legacy ApiSettingsScreen was a development-only server-base URL utility, not a key/connection screen. It is retained for existing tests; the specified /settings/api route now serves external AI connections. No invented API."
+    },
+    {
+      "boards": "63",
+      "read": "Existing readSchedulingAvailability/settingsOf/deviceTimeZone and integrations parser; calendar integration state.",
+      "write": "Existing writeSchedulingAvailability/scheduleProblem/timeOptions; serialized writes, last persisted snapshot rollback, offline guard, abort on scope change. Contact scheduling readers unchanged.",
+      "gap": "Integration parser does not expose connected account email; omitted rather than filled with the design example."
+    },
+    {
+      "boards": "64–65",
+      "read": "Existing inbox delivery preferences schema + actor/revision validation; same quiet interval, meeting exception, cap, lock-screen content and channel fields.",
+      "write": "Existing POST /api/inbox/delivery/preferences with expectedRevision; notification secretary route unchanged. Native opt-in/revocation and system permission settings retained; discovery GET/POST with actor/revision remains available. Permission request only on explicit opt-in, never on mount.",
+      "gap": "Native-only master quiet-hours switch/push/discovery controls remain as additional live NS sections, outside the fixed design fixture. No fabricated delivery preferences on read failure."
+    },
+    {
+      "boards": "66",
+      "read": "Existing useOrbitLocale + useAppearanceChoice.",
+      "write": "Existing locale.setLanguage and setAppearanceChoice.",
+      "gap": "No sanctioned App global NS accent/background application hook found. Those static design tiles remain in showcase; live page displays supported language/theme controls only."
+    },
+    {
+      "boards": "67–70",
+      "read": "Existing createAccountRightsApi exports/history; server scope/status/counts/requested/ready/expiry/file metadata.",
+      "write": "Existing createExport, password signIn for fresh login and shareExport; original selection mapping includes tasks with plans; retry retains idempotency key; every historical download re-reads a fresh grant for its original ID; polling only while active.",
+      "gap": "App account contract lacks Web categoryCounts/scopeProgress. Missing count descriptions and running category block are omitted. No invented export files or statistics."
+    },
+    {
+      "boards": "71–74",
+      "read": "Candidate uses existing rights.deletion/method, auth user/email, pending device writes.",
+      "write": "Candidate uses existing reauthPassword, Google challenge/fresh-session receipt, requestDeletion, markDeletionRequested and scoped local cleanup; explicit confirmed submission only; stub verification only.",
+      "gap": "App contract lacks deletion summary counts/account organization/host blocker object; unsupported blocks omitted on live candidate. Route not cut because shared N1 ellipsis gate remains unresolved."
+    },
+    {
+      "boards": "75–76",
+      "read": "Existing real deletion request/purgeAfter; countdown/progress only with actual request. Anonymous pending screen offers original login return /account/login?next=/account/pending.",
+      "write": "Existing cancelDeletion + syncLifecycle.setScope; account cleanup and sign-out stack reset preserved. Deleted public route and login-to-deleted logic untouched."
+    },
+    {
+      "boards": "77",
+      "gap": "E2 /help uses brand header and collapsed FAQ; 77 has settings back navigation, open FAQ and legal rows. Per brief leave E2 untouched and report mismatch."
+    },
+    {
+      "boards": "78",
+      "read": "Existing route becomes specified static permissions coming-soon NS page; actual native OS permission controls remain on the existing settings page."
+    }
+  ],
+  "routes": [
+    {
+      "path": "/settings/api",
+      "screen": "NsExternalAiSettingsScreen",
+      "boundaries": [
+        "private",
+        "online-only"
+      ]
+    },
+    {
+      "path": "/settings/schedule",
+      "screen": "NsScheduleSettingsScreen",
+      "boundaries": [
+        "private",
+        "online-only"
+      ]
+    },
+    {
+      "path": "/settings/notifications",
+      "screen": "NsNotificationSettingsScreen",
+      "boundaries": [
+        "private",
+        "online-only"
+      ]
+    },
+    {
+      "path": "/settings/appearance",
+      "screen": "NsAppearanceSettingsScreen",
+      "boundaries": [
+        "private"
+      ],
+      "note": "New concrete route registered alphabetically; existing locale/theme storage reused."
+    },
+    {
+      "path": "/account/exports",
+      "screen": "NsExportsSettingsScreen",
+      "boundaries": [
+        "private",
+        "online-only"
+      ]
+    },
+    {
+      "path": "/account/pending",
+      "screen": "NsPendingDeletionScreen",
+      "boundaries": [
+        "online-only"
+      ]
+    },
+    {
+      "path": "/account/deleted",
+      "screen": "NsDeletedAccountScreen",
+      "boundaries": []
+    },
+    {
+      "path": "/account/permissions",
+      "screen": "NsPermissionsSettingsScreen",
+      "boundaries": [
+        "private"
+      ]
+    }
+  ],
+  "retainedRoutes": [
+    "/account/deletion remains legacy pending N1 acceptance",
+    "/settings/help keeps redirect to E2 /help",
+    "/settings/notifications/secretary unchanged",
+    "All remaining /settings/[section] sections still use AccountPreparingScreen"
+  ],
+  "oldFiles": {
+    "deleted": [
+      "src/screens/account-rights/ExportsScreen.tsx",
+      "src/screens/account-rights/PendingScreen.tsx"
+    ],
+    "deletedSymbols": [
+      "NotificationSettingsScreen (same module retains NotificationSecretarySettingsScreen unchanged)"
+    ],
+    "evidence": "/tmp/orbit-D3b/old-references-after-cleanup.txt",
+    "retained": [
+      "DeletionScreen still owns /account/deletion pending N1",
+      "ScheduleAvailabilityScreen supplies scheduleProblem/timeOptions and remains imported by contact-reach regression",
+      "NotificationSettingsScreen module retains the existing secretary screen",
+      "ApiSettingsScreen native/web are still directly rendered by app-wide-account tests; legacy metadata is append-only in this batch"
+    ],
+    "testMigration": "shell-navigation source guard now reads the new NsRightsScreens; API route boundary test now asserts private + online in all build modes, per the specified external-AI cutover."
+  },
+  "registration": "Only appended this batch: alphabetic APP_ROUTES appearance, route coverage, page offline inventory/derived markdown, six new private online read/mutation consumer surfaces, explicit kinds for new settingsNs keys. Existing metadata rows and D3a kinds unchanged.",
+  "verificationResults": {
+    "nativeBefore": "57/106 regions passed on the original full capture before final root corrections and measured attribution",
+    "nativeFinal": "98/106 regions pass; D3a 40/40, D3b 58/66; only 8 N1 ellipsis regions fail",
+    "testsFinal": "65/65 pass in tests-complete.log",
+    "targetedBeforeAfter": [
+      "Queued availability rollback: 5/6 before, fixed persisted-snapshot rollback; covered by final passing suite",
+      "Fresh export login: stale-cookie instance lost selection before; same-owner refresh now preserves it",
+      "Picker current selection: regression failed before; preferences suite now 11/11",
+      "Legacy optional notification quiet times: regression failed before; original 22:00/07:30 fallback restored",
+      "Typecheck only pre-existing ios-scene-lifecycle-config.test.ts:47 TS18048 remains"
+    ],
+    "graphChecks": [
+      {
+        "stage": "pages",
+        "changed_count": 291,
+        "affected_count": 10,
+        "changed_files": 69,
+        "risk_level": "high",
+        "partial": false,
+        "truncated": false
+      },
+      {
+        "stage": "cutover",
+        "changed_count": 110,
+        "affected_count": 0,
+        "changed_files": 50,
+        "risk_level": "low",
+        "partial": false,
+        "truncated": false
+      },
+      {
+        "stage": "cleanup",
+        "changed_count": 67,
+        "affected_count": 0,
+        "changed_files": 33,
+        "risk_level": "low",
+        "partial": false,
+        "truncated": false
+      }
+    ],
+    "graph": "Pre-edit exact-file impact warnings reviewed (HIGH/CRITICAL); UNKNOWN legacy deletions confirmed by whole-repo text references. Every commit has scope=all detect_changes CLI and raw payload with partial=false/truncated=false. The combined pre-pages check is HIGH (291 symbols/10 flows); after committing pages, route-cutover check is LOW (110 symbols/0 flows). Lower residual counts do not clear the earlier shared-helper risk or prove deleted code unused. Source-final force rebuild fixes prior incremental symbol corruption; pre-cleanup-index payload preserves deleted-symbol mapping. Global flow/candidate/fanout caps are index limitations, not evidence of no callers."
+  },
+  "verificationEvidence": {
+    "candidateBefore": "/tmp/orbit-D3b/tests-candidates-final.log",
+    "queuedRollbackBefore": "/tmp/orbit-D3b/queue-before.log",
+    "after": "/tmp/orbit-D3b/tests-complete.log",
+    "typecheck": "/tmp/orbit-D3b/typecheck-complete.log",
+    "registrationsAndRatchets": "/tmp/orbit-D3b/registrations-final.log",
+    "copyQa": "/tmp/orbit-D3b/copy-final-02.json",
+    "readAudit": "/tmp/orbit-D3b/read-audit-after-cleanup.json",
+    "graph": [
+      "/tmp/orbit-D3b/gitnexus-source-final.log",
+      "/tmp/orbit-D3b/impact-final-summary.log",
+      "/tmp/orbit-D3b/impact-low-confidence-review.txt",
+      "/tmp/orbit-D3b/detect-pages.json",
+      "/tmp/orbit-D3b/detect-cutover.json",
+      "/tmp/orbit-D3b/detect-cleanup.json",
+      "/tmp/orbit-D3b/detect-pre-cleanup-index.json",
+      "/tmp/orbit-D3b/appearance-caller-review.txt"
+    ]
+  },
+  "knownGateFailures": [
+    "Full typecheck: pre-existing tests/ios-scene-lifecycle-config.test.ts:47 TS18048 only; D3b temporary registry owner-type error fixed.",
+    "Registry/route/offline/Ionicons/hardcoded-copy group:22/23 pass; only existing hardcoded count failures in host-center View/model and agent-ledger remain; all D3b violations fixed.",
+    "Offline read audit:25 unregistered/1 orphan remain from baseline, including four existing scheduling-availability-client call locations (D3b reuses two). Six new direct D3b settings surfaces are registered; no new settings consumer gaps.",
+    "Copy QA:363 keys,37 source warnings (31 tone,4 JA/ZH same-form words,1 native Chinese endonym in JA,1 pre-existing atCap length). New kind/empty/placeholders/forbidden/glossary/width all zero; source Japanese wording retained."
+  ],
+  "needsFromShared": [
+    "N1: Fix shared NsText truncation. Organization line in 72–74 has x end +3 device pixels (design extent 526 vs native 529 at 3x; left edge and row bounds match). No raster attribution permitted above2; /account/deletion remains old until these native gates pass. See blocked bands/projections and SHA256 evidence.",
+    "E2/Coordinator: Decide whether existing /help or board77 is authoritative; their structure differs. No E2 file was edited and no fake 77 gate was added.",
+    "App appearance owner: sanctioned global NS accent/background hook required for live board66 style tiles.",
+    "App API/Bridge owner: sync sanctioned account categoryCounts/scopeProgress, deletion summary/host/account organization and connected integration email to show omitted live details.",
+    "Settings menu owner: add /settings/appearance entry and update current /settings/api labels (legacy server-settings wording) to external AI. Existing root AccountSettingsContent and D3a live extras are outside this batch cutover files.",
+    "Coordinator: update old shared inventory descriptions for API/permissions in its ownership; this batch was append-only. Record this report in root Bridge registers."
+  ],
+  "deviations": [
+    "77 awaits authoritative design decision; E2 untouched"
+  ],
+  "handoff": {
+    "created": "2026-12-03",
+    "actor": "App D3b",
+    "appStatus": "consumer_ready for accepted routes and sanctioned sources; deletion candidate blocked on N1",
+    "webStatus": "Existing NSW4-G pages inspected and unchanged",
+    "otherClientImpact": "No API/contract/schema/storage migration or Web edits. Existing endpoint payloads, actor/revision checks and data hooks reused.",
+    "verificationScope": "Native showcase both themes, actual route imports with mocked boundaries/API, model and existing settings regressions. No live destructive requests, paid AI or production writes.",
+    "notChecked": [
+      "Live Web write→App read or App write→Web read on a shared test actor",
+      "Real deletion/reauth/OAuth revoke/export jobs/push delivery",
+      "Deployment or production"
+    ],
+    "closeConditions": "N1 fixes shared truncation and affected native gates pass, then cut /account/deletion; coordinator resolves77 and live data/style/menu gaps in their owned scopes."
+  },
+  "notDone": [
+    "71–74 deletion route cutover pending N1; candidate implemented/tested only",
+    "77 native parity gate pending E2/design decision",
+    "Live same-record cross-client business verification; no claim of full business alignment"
+  ]
+}
