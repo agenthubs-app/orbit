@@ -291,3 +291,13 @@ C3 六板 28/28，Home 24/24，Events 20/20。最终门禁完整跑过 31 套件
 | plan-36-light-sheet | 仍 FAIL | 0.0408 → 0.0408 | 5（150-180）、6（180-210） | C4 基线已存在的底部面板行布局和栅格残差。App 3× 像素完全相同的带为 2/2。 |
 | plan-36-dark-sheet | 仍 FAIL | 0.0401 → 0.0401 | 5（150-180）、6（180-210） | C4 基线已存在的底部面板行布局和栅格残差。App 3× 像素完全相同的带为 2/2。 |
 | task-done-dark-page | 仍 FAIL | 0.0237 → 0.0237 | 6（180-210） | 已完成列表的任务标题上缘和前一标签下沿，带 6 与基线同阈值和位置，里面没有省略号。见 task-done-dark-band6-*.png 与逐带对照。 |
+
+## 协调者复核（2026-12-04）
+
+- **范围**：18 个文件都在 N1 允许范围内（共用层单独一个 `shared:` 提交 `deab75d76`）；没改 `modules/**`、没重编开发包。旧提案地址切到 NS To-do（参数保留），删掉无调用的 `TodoSuggestionsPage`。测试改动只换桩和定位器；三条原先 skip 的切换测试已启用并通过。
+- **门禁抽跑**（我重跑）：home 23/24 → 失败区域 `home-use-mid-dark-page` 单独重跑两次均 PASS（两条带 mismatch 0.0203 / 0.0215 刚过阈值，dx=dy=0、颜色一致，为截图抖动）；events 20/20；task-todo 47/48（唯一失败 `todo-13-dark-page` 与基线相同，不在 C3 六板）；task-detail 8/8；host-people 22/22；host-create 24/24。
+- **3x 复量**：home、task-detail、host-people、host-create 全部 ≤1 px。两处 >1 px 的已归因带：
+  - `ev-fresh-{light,dark}-page` 带 15（dy 2）：基线已有的归因，不是本批新加，留给 Events 负责人复看。
+  - `todo-21-{light,dark}-page` 带 3（dx −4）：实际原因是**数据文字不同**——设计稿「今日 0 件 · 今週の完了 0」，App 示例数据为「今日 – 件 · 今週の完了 –」，「0」和「–」字宽不同使后文左移。规则允许数据文字不同，但本批归因写的「逐元素最大差 1px」不是这条带的原因，以此为准。
+- **测试**：N1 相关 39 个文件 242/243，唯一失败是已有 `agent-ledger.ts` 46 > 42；tsc 只有已知 `ios-scene-lifecycle-config.test.ts:47`。
+- **遗留**（写进 `COLLEAGUE-ISSUES.md` #10）：264 个可对位省略号中 14 个 >1 px（A2 人脈分析 10、C4 プラン 24 两处、Host People 60 两处）；以及新省略号做法的性能风险（每个会截断的 `NsText` 先透明排版再二分测量，长名单首屏多几轮排版），TestFlight 前要在真机看长名单滚动。

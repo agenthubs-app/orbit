@@ -36,3 +36,12 @@
 | GitNexus | 预编辑影响为 LOW。旧 PC 组件有三个直接路由调用点，其中两个为本批，涉及的已索引流程为 0。提交前在本工作副本的 App 基线快照上运行 `detect-changes --scope all`，20 文件、32 符号、0 条已索引流程，LOW，无 partial 或 truncated | `impact-fallback.log`、`impact-current.jsonl`、`detect-changes.json` |
 
 定向主办回归的旧断言在 `host-screens-render.test.tsx`、`ns-host-e4c-model.test.ts` 和 `ns-host-e4c-routes.test.ts`。旧测试超出简报的「新测试」编辑范围，留给协调者更新。D2a `back` 键、contract/compute 副本及 `ios-scene-lifecycle-config.test.ts:47` 为简报已记录的问题，涉及的检查未在本批全量复验。
+
+## 协调者复核（2026-12-04）
+
+- **并行方式**：本批在外置盘工作副本 `app-e4d-profiles` 里只写代码和测试，没用模拟器；N1 结束后我合进主目录（`32bf889ac`）再补跑门禁。
+- **范围**：21 个文件在 brief 范围内；两条路由改为 `withOrbitPrivateRoute(withOnlineOnlyRoute(NsHostProfilesScreen))`，`HostPcOnly` 只删了 `profiles` 分支，`events/[id]/edit` 仍是 PC 入口。写接口 `POST /api/host/organizer-profiles`、`PUT …/:profileId` 与 Web 一致；`profiles-transport.ts` 只针对建档 `SLUG_TAKEN` 补原因码，范围限定在该路径的 POST 400。
+- **我改的**：三条旧测试（`host-screens-render`、`ns-host-e4c-model`、`ns-host-e4c-routes`）还在断言 PC 入口，与用户 12-04 决定冲突，改为断言原生编辑页（`581d58923`）。
+- **门禁**（合并 N1 后的主目录）：host-profiles 8/8、host-center 28/28、host-console 26/26、public 20/20；3x 复量全部 ≤1 px。
+- **测试**：合并后 host / E4d / 路由覆盖 / 硬编码 / 离线清单 / NsText 182/183，唯一失败是已有 `agent-ledger.ts` 46 > 42；主目录 tsc 只有已知 `ios-scene-lifecycle-config.test.ts:47`（工作副本里 `../orbits/shared` 的 zod 报错是副本没装 Web 依赖，主目录无此错误）。
+- **缺口**：头像 / 封面上传接口不存在，真实页不画修改按钮；即将举办活动契约无封面 URL，显示标题和时间地点。
