@@ -31,14 +31,14 @@ const ICON_SIZE = 20;
 // Measured against the SVG strokes at 3x, after aligning the grid tracks.
 const IOS_ICON_EDGE_CORRECTION: Partial<Record<NavigationIconName, number>> = { contacts: 1, events: -1 };
 
-export function NsTabBar({ active, onNavigate }: { active: MainTab | "iorbit" | null; onNavigate?: (tab: NavigationIconName) => void }) {
+export function NsTabBar({ active, onNavigate, alignIconTracks = false }: { active: MainTab | "iorbit" | null; onNavigate?: (tab: NavigationIconName) => void; alignIconTracks?: boolean }) {
   const { s, c, dark } = useStyles();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const copy = useStandardCopy();
   const { keyboardVisible } = useMobileViewport();
   const [barWidth, setBarWidth] = useState(0);
-  const measureIcons = Platform.OS === "ios" && (active === "home" || active === "events");
+  const measureIcons = Platform.OS === "ios" && (active === "home" || active === "events" || alignIconTracks);
   const trackWidth = (barWidth - 2 * BAR_PADDING - TAB_GAP * (TABS.length - 1)) / TABS.length;
   const placedIcons = measureIcons && trackWidth >= ICON_SIZE;
   if (keyboardVisible) return null;

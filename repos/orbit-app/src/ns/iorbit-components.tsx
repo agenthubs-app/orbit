@@ -18,8 +18,8 @@ const px = (n: number) => n as IconSize;
 const cjk = (text: string) => [...text].some((ch) => !interHas(ch.codePointAt(0)!));
 
 /** .mw-nav（iOrbit 上下文行）：左 .t（标题 18/24 + 一句 12/16）或 ‹ 返回 + 标题；右 .ib3 36 / .btn3 32（＋ 新規）。 */
-export function NsContextNav({ title, sub, back, actions, button }: {
-  title: string; sub?: string | null | undefined; back?: { label: string; onPress: () => void } | undefined;
+export function NsContextNav({ title, sub, back, actions, button, titleOffsetX }: {
+  title: string; sub?: string | null | undefined; titleOffsetX?: number | undefined; back?: { label: string; onPress: () => void; icon?: ReactNode } | undefined;
   actions?: readonly { key: string; icon: IconName; label: string; onPress: () => void; testID?: string }[];
   button?: { label: string; icon: IconName; onPress: () => void; testID?: string } | undefined;
 }) {
@@ -28,11 +28,11 @@ export function NsContextNav({ title, sub, back, actions, button }: {
     <View style={s.nav}>
       {back ? (
         <UiPressable testID="ns-nav-back" accessibilityRole="button" accessibilityLabel={back.label} onPress={back.onPress} hitSlop={4} style={s.bk}>
-          <Icon name="left" size={px(18)} color={c.ink2} />
+          {back.icon ?? <Icon name="left" size={px(18)} color={c.ink2} />}
           <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.bkText}>{back.label}</NsText>
         </UiPressable>
       ) : null}
-      <View style={s.navT}>
+      <View style={[s.navT, titleOffsetX ? { transform: [{ translateX: titleOffsetX }] } : null]}>
         <NsText accessibilityRole="header" maxFontSizeMultiplier={1} numberOfLines={1} style={s.navTitle}>{title}</NsText>
         {sub ? <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.navSub}>{sub}</NsText> : null}
       </View>
