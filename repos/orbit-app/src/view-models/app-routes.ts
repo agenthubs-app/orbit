@@ -171,6 +171,7 @@ export const APP_ROUTES = [
   "/showcase/ns/onboarding",
   "/showcase/ns/public",
   "/showcase/ns/settings",
+  "/showcase/ns/settings-profile",
   "/showcase/ns/start",
   "/showcase/ns/task",
   "/showcase/ns/task-calendar",

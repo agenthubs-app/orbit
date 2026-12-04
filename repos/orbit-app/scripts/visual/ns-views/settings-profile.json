@@ -1,0 +1,374 @@
+{
+ "attribution": "settings-profile-attribution.json",
+ "views": [
+  {
+   "id": "sp-b43",
+   "design": "overlays-settings-mobile.html",
+   "board": "b43",
+   "path": "/showcase/ns/settings-profile?board=43",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      772
+     ],
+     "app": [
+      47,
+      772
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b43-tail",
+   "design": "overlays-settings-mobile.html",
+   "board": "b43",
+   "path": "/showcase/ns/settings-profile?board=43&y=280",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      384,
+      712
+     ],
+     "app": [
+      107,
+      712
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b44",
+   "design": "overlays-settings-mobile.html",
+   "board": "b44",
+   "path": "/showcase/ns/settings-profile?board=44",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      772
+     ],
+     "app": [
+      47,
+      772
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b44-mid",
+   "design": "overlays-settings-mobile.html",
+   "board": "b44",
+   "path": "/showcase/ns/settings-profile?board=44&y=660",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      764,
+      712
+     ],
+     "app": [
+      107,
+      712
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b44-low",
+   "design": "overlays-settings-mobile.html",
+   "board": "b44",
+   "path": "/showcase/ns/settings-profile?board=44&y=1370",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      1474,
+      712
+     ],
+     "app": [
+      107,
+      712
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b44-tail",
+   "design": "overlays-settings-mobile.html",
+   "board": "b44",
+   "path": "/showcase/ns/settings-profile?board=44&y=1800",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      1904,
+      714
+     ],
+     "app": [
+      107,
+      714
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b45",
+   "design": "overlays-settings-mobile.html",
+   "board": "b45",
+   "path": "/showcase/ns/settings-profile?board=45",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      772
+     ],
+     "app": [
+      47,
+      772
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b45-mid",
+   "design": "overlays-settings-mobile.html",
+   "board": "b45",
+   "path": "/showcase/ns/settings-profile?board=45&y=660",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      764,
+      712
+     ],
+     "app": [
+      107,
+      712
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b45-tail",
+   "design": "overlays-settings-mobile.html",
+   "board": "b45",
+   "path": "/showcase/ns/settings-profile?board=45&y=1410",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      1514,
+      718
+     ],
+     "app": [
+      107,
+      718
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b46",
+   "design": "overlays-settings-mobile.html",
+   "board": "b46",
+   "path": "/showcase/ns/settings-profile?board=46",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      695
+     ],
+     "app": [
+      47,
+      695
+     ]
+    },
+    {
+     "name": "bar",
+     "design": [
+      1816,
+      102
+     ],
+     "app": [
+      742,
+      102
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b46-mid",
+   "design": "overlays-settings-mobile.html",
+   "board": "b46",
+   "path": "/showcase/ns/settings-profile?board=46&y=600",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      704,
+      634
+     ],
+     "app": [
+      107,
+      634
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b46-tail",
+   "design": "overlays-settings-mobile.html",
+   "board": "b46",
+   "path": "/showcase/ns/settings-profile?board=46&y=1040",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      1144,
+      634
+     ],
+     "app": [
+      107,
+      634
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b47",
+   "design": "overlays-settings-mobile.html",
+   "board": "b47",
+   "path": "/showcase/ns/settings-profile?board=47",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      695
+     ],
+     "app": [
+      47,
+      695
+     ]
+    },
+    {
+     "name": "bar",
+     "design": [
+      1954,
+      102
+     ],
+     "app": [
+      742,
+      102
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b47-mid",
+   "design": "overlays-settings-mobile.html",
+   "board": "b47",
+   "path": "/showcase/ns/settings-profile?board=47&y=600",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      704,
+      634
+     ],
+     "app": [
+      107,
+      634
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b47-tail",
+   "design": "overlays-settings-mobile.html",
+   "board": "b47",
+   "path": "/showcase/ns/settings-profile?board=47&y=1180",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      1284,
+      634
+     ],
+     "app": [
+      107,
+      634
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  },
+  {
+   "id": "sp-b48",
+   "design": "overlays-settings-mobile.html",
+   "board": "b48",
+   "path": "/showcase/ns/settings-profile?board=48",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      550
+     ],
+     "app": [
+      47,
+      550
+     ]
+    },
+    {
+     "name": "sheet",
+     "design": [
+      1672,
+      246
+     ],
+     "app": [
+      598,
+      246
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 2500
+  }
+ ]
+}

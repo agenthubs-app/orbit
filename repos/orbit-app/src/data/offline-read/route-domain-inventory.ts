@@ -1254,6 +1254,10 @@ export const surfaces: readonly ReadSurface[] = [
   // D3a: the settings usage/account readers reuse the existing account policy.
   surfaceFrom(["src/ns/pages/settings/NsSettingsScreens.tsx", "GET", "/api/account/me"]),
   surfaceFrom(["src/ns/pages/settings/NsSettingsScreens.tsx", "GET", "/api/account/usage"]),
+  // G2: 設定一覧 / プロフィール reuse the my-page and plan readers (same copies and policies).
+  ...(["/api/account/usage", "/api/events/center", "/api/events/mine", "/api/profile"] as const).map((path) => surfaceFrom(["src/ns/pages/settings/NsSettingsProfileScreens.tsx", "GET", path])),
+  ...surfaceKeys.filter(([file, method, path]) => file === "src/screens/host/host-api.ts" && method === "GET" && path === "/api/host/center")
+    .map((entry) => ({ ...surfaceFrom(entry), consumerFile: "src/ns/pages/settings/NsSettingsProfileScreens.tsx" })),
   ...surfaceKeys.map(surfaceFrom),
   // A2: delegated plan API calls inherit its online-only secret policy.
   { ...surfaceFrom(["src/ns/pages/network-analysis/NsAnalysisScreen.tsx", "DELETE", "/api/agent/plans/intakes/:id"]), readPersistence: 'online_only_secret', binaryPolicy: 'never_local' },

@@ -313,6 +313,7 @@ const integratedFeatureRoutes = [
   "/showcase/ns/meeting-detail",
   "/showcase/ns/onboarding",
   "/showcase/ns/settings",
+  "/showcase/ns/settings-profile",
   "/showcase/ns/public",
   "/showcase/ns/start",
   // NS colleague end
