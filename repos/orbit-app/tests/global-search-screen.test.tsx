@@ -243,7 +243,7 @@ test("Task 🔍 opens /search (R20-01); the route is private and opens offline (
   const task = read("src/screens/task/TaskScreen.tsx");
   assert.match(task, /icon="search" accessibilityLabel=\{locale\.t\("search\.open"\)\} onPress=\{\(\) => router\.push\("\/search" as Href\)\}/);
   assert.doesNotMatch(task, /router\.push\("\/contacts\/list"/);
-  assert.match(read("app/search.tsx"), /withOrbitPrivateRoute\(GlobalSearchScreen\)/);
+  assert.match(read("app/search.tsx"), /withOrbitPrivateRoute\(NsSearchScreen\)/);
   assert.doesNotMatch(read("app/search.tsx"), /withOnlineOnlyRoute/);
   assert.equal(parentForPath("/search", (key) => key).href, "/task?seg=todo");
 });

@@ -1,0 +1,685 @@
+{
+  "method": "原始 1170 px 宽 3× 截图。先按套件的屏幕 y 偏移对齐，再逐笔画或控件裁区在 ±4 原始像素内最小化 RGB 绝对差。",
+  "evidence": [
+    {
+      "key": "search-2-light-page",
+      "band": 9,
+      "y": "270-300",
+      "cause": "活动标题日中混排的基线取整与笔画抗锯齿",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            211,
+            931,
+            250,
+            983
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.01"
+        },
+        {
+          "rect": [
+            253,
+            931,
+            279,
+            983
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.02"
+        },
+        {
+          "rect": [
+            282,
+            931,
+            319,
+            983
+          ],
+          "dx": -1,
+          "dy": 1,
+          "remainingColorDistance": "0.01"
+        },
+        {
+          "rect": [
+            335,
+            931,
+            372,
+            983
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.35"
+        },
+        {
+          "rect": [
+            380,
+            931,
+            411,
+            983
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.23"
+        },
+        {
+          "rect": [
+            417,
+            931,
+            456,
+            983
+          ],
+          "dx": -1,
+          "dy": 1,
+          "remainingColorDistance": "0.45"
+        },
+        {
+          "rect": [
+            460,
+            931,
+            498,
+            983
+          ],
+          "dx": -1,
+          "dy": 1,
+          "remainingColorDistance": "0.57"
+        },
+        {
+          "rect": [
+            502,
+            931,
+            541,
+            983
+          ],
+          "dx": -1,
+          "dy": 1,
+          "remainingColorDistance": "0.29"
+        },
+        {
+          "rect": [
+            544,
+            931,
+            584,
+            983
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.48"
+        },
+        {
+          "rect": [
+            586,
+            931,
+            625,
+            983
+          ],
+          "dx": -1,
+          "dy": 1,
+          "remainingColorDistance": "0.23"
+        },
+        {
+          "rect": [
+            204,
+            991,
+            845,
+            1039
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "search-2-dark-page",
+      "band": 9,
+      "y": "270-300",
+      "cause": "活动标题日中混排的基线取整与笔画抗锯齿",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            211,
+            931,
+            250,
+            983
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.01"
+        },
+        {
+          "rect": [
+            253,
+            931,
+            279,
+            983
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.02"
+        },
+        {
+          "rect": [
+            282,
+            931,
+            319,
+            983
+          ],
+          "dx": -1,
+          "dy": 1,
+          "remainingColorDistance": "0.01"
+        },
+        {
+          "rect": [
+            335,
+            931,
+            372,
+            983
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.35"
+        },
+        {
+          "rect": [
+            380,
+            931,
+            411,
+            983
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.23"
+        },
+        {
+          "rect": [
+            417,
+            931,
+            456,
+            983
+          ],
+          "dx": -1,
+          "dy": 1,
+          "remainingColorDistance": "0.45"
+        },
+        {
+          "rect": [
+            460,
+            931,
+            498,
+            983
+          ],
+          "dx": -1,
+          "dy": 1,
+          "remainingColorDistance": "0.57"
+        },
+        {
+          "rect": [
+            502,
+            931,
+            541,
+            983
+          ],
+          "dx": -1,
+          "dy": 1,
+          "remainingColorDistance": "0.29"
+        },
+        {
+          "rect": [
+            544,
+            931,
+            584,
+            983
+          ],
+          "dx": 0,
+          "dy": 1,
+          "remainingColorDistance": "0.48"
+        },
+        {
+          "rect": [
+            586,
+            931,
+            625,
+            983
+          ],
+          "dx": -1,
+          "dy": 1,
+          "remainingColorDistance": "0.23"
+        },
+        {
+          "rect": [
+            204,
+            991,
+            845,
+            1039
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "search-3-light-page",
+      "band": 12,
+      "y": "360-390",
+      "cause": "最后一条人像圆边落在半点位置，姓名与公司名有字体栅格残差",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            78,
+            1224,
+            195,
+            1336
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.14"
+        },
+        {
+          "rect": [
+            212,
+            1214,
+            570,
+            1284
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            212,
+            1284,
+            520,
+            1336
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "search-3-dark-page",
+      "band": 12,
+      "y": "360-390",
+      "cause": "最后一条人像圆边落在半点位置，姓名与公司名有字体栅格残差",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            78,
+            1224,
+            195,
+            1336
+          ],
+          "dx": 0,
+          "dy": -1,
+          "remainingColorDistance": "0.18"
+        },
+        {
+          "rect": [
+            212,
+            1214,
+            570,
+            1284
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            212,
+            1284,
+            520,
+            1336
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "search-3-light-page",
+      "band": 15,
+      "y": "450-480",
+      "cause": "活动圆标、英文标题和日期首行的亚像素对位",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            80,
+            1480,
+            191,
+            1606
+          ],
+          "dx": -1,
+          "dy": -1,
+          "remainingColorDistance": "0.30"
+        },
+        {
+          "rect": [
+            204,
+            1481,
+            590,
+            1551
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.80"
+        },
+        {
+          "rect": [
+            204,
+            1550,
+            650,
+            1605
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.90"
+        }
+      ]
+    },
+    {
+      "key": "search-3-dark-page",
+      "band": 15,
+      "y": "450-480",
+      "cause": "活动圆标、英文标题和日期首行的亚像素对位",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            80,
+            1480,
+            191,
+            1606
+          ],
+          "dx": -1,
+          "dy": -1,
+          "remainingColorDistance": "0.19"
+        },
+        {
+          "rect": [
+            204,
+            1481,
+            590,
+            1551
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.81"
+        },
+        {
+          "rect": [
+            204,
+            1550,
+            650,
+            1605
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.90"
+        }
+      ]
+    },
+    {
+      "key": "search-3-light-page",
+      "band": 16,
+      "y": "480-510",
+      "cause": "活动详情日期、地点与来源文字的横向字形栅格差",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            204,
+            1550,
+            650,
+            1605
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.90"
+        },
+        {
+          "rect": [
+            650,
+            1550,
+            840,
+            1605
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.33"
+        }
+      ]
+    },
+    {
+      "key": "search-3-dark-page",
+      "band": 16,
+      "y": "480-510",
+      "cause": "活动详情日期、地点与来源文字的横向字形栅格差",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            204,
+            1550,
+            650,
+            1605
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.90"
+        },
+        {
+          "rect": [
+            650,
+            1550,
+            840,
+            1605
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.33"
+        }
+      ]
+    },
+    {
+      "key": "search-4-light-page",
+      "band": 3,
+      "y": "90-120",
+      "cause": "空结果提示内查询词和后半句的字距取整",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            105,
+            425,
+            250,
+            476
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            250,
+            425,
+            361,
+            476
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.32"
+        },
+        {
+          "rect": [
+            361,
+            425,
+            550,
+            476
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.31"
+        },
+        {
+          "rect": [
+            550,
+            425,
+            940,
+            476
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.41"
+        }
+      ]
+    },
+    {
+      "key": "search-4-dark-page",
+      "band": 3,
+      "y": "90-120",
+      "cause": "空结果提示内查询词和后半句的字距取整",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            105,
+            425,
+            250,
+            476
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            250,
+            425,
+            361,
+            476
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.32"
+        },
+        {
+          "rect": [
+            361,
+            425,
+            550,
+            476
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.31"
+        },
+        {
+          "rect": [
+            550,
+            425,
+            940,
+            476
+          ],
+          "dx": -1,
+          "dy": 0,
+          "remainingColorDistance": "0.41"
+        }
+      ]
+    },
+    {
+      "key": "search-4-light-page",
+      "band": 6,
+      "y": "180-210",
+      "cause": "iOrbit 问答入口图标的描边与查询词的字形栅格差",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            84,
+            690,
+            170,
+            735
+          ],
+          "dx": -1,
+          "dy": -1,
+          "remainingColorDistance": "0.20"
+        },
+        {
+          "rect": [
+            210,
+            690,
+            505,
+            733
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            510,
+            690,
+            790,
+            733
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    },
+    {
+      "key": "search-4-dark-page",
+      "band": 6,
+      "y": "180-210",
+      "cause": "iOrbit 问答入口图标的描边与查询词的字形栅格差",
+      "maxOffset": 1,
+      "measurements": [
+        {
+          "rect": [
+            84,
+            690,
+            170,
+            735
+          ],
+          "dx": -1,
+          "dy": -1,
+          "remainingColorDistance": "0.25"
+        },
+        {
+          "rect": [
+            210,
+            690,
+            505,
+            733
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        },
+        {
+          "rect": [
+            510,
+            690,
+            790,
+            733
+          ],
+          "dx": 0,
+          "dy": 0,
+          "remainingColorDistance": "1.00"
+        }
+      ]
+    }
+  ]
+}

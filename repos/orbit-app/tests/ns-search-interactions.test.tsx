@@ -7,7 +7,7 @@ import { bundleScenarios, launch, openScenario } from "./helpers/ui-harness";
 const boundaries: Plugin = {
   name: "ns-search-boundaries",
   setup(plugin) {
-    plugin.onResolve({ filter: /^(expo-router|@react-native-async-storage\/async-storage)$|(?:\/AuthSessionProvider|\/ApiBaseUrlProvider|\/useGlobalSearchSource|\/useLocalItemSources|\/OrbitTimeZoneProvider)$/ }, ({ path }) => ({ path, namespace: "ns-search" }));
+    plugin.onResolve({ filter: /^(expo-router|@react-native-async-storage\/async-storage)$|(?:\/AuthSessionProvider|\/ApiBaseUrlProvider|\/useGlobalSearchSource|\/useLocalItemSources|\/OrbitTimeZoneProvider|\/OrbitRouteAccessBoundary|\/GlobalSearchScreen)$/ }, ({ path }) => ({ path, namespace: "ns-search" }));
     plugin.onLoad({ filter: /.*/, namespace: "ns-search" }, () => ({
       loader: "js",
       contents: `
@@ -26,6 +26,8 @@ export const useRouter = () => ({
   push(href) { window.navigation = href; }, back() {}, canGoBack: () => true,
 });
 export const useLocalSearchParams = () => fixture().params ?? {};
+export const withOrbitPrivateRoute = (Screen) => Screen;
+export const GlobalSearchScreen = () => null;
 export const useOrbitAuthSession = () => ({ actorId: "a1" });
 export const useOrbitApiBaseUrl = () => ({ baseUrl: "http://fixture" });
 export const useGlobalSearchSource = () => ({ search, eventsOffline: false });
@@ -46,10 +48,10 @@ test.before(async () => {
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-context";
-import { NsSearchScreen } from "./src/ns/pages/search/NsSearchScreen";
+import SearchRoute from "./app/search";
 import { consumeAiTemplatePrefill } from "./src/data/ai-template-prefill";
 window.claimPrefill = id => consumeAiTemplatePrefill({ id, actorId: "a1", baseUrl: "http://fixture" });
-createRoot(document.getElementById("root")).render(<SafeAreaProvider initialMetrics={initialWindowMetrics}><NsSearchScreen /></SafeAreaProvider>);
+createRoot(document.getElementById("root")).render(<SafeAreaProvider initialMetrics={initialWindowMetrics}><SearchRoute /></SafeAreaProvider>);
 `, [boundaries]);
   browser = await launch();
 });

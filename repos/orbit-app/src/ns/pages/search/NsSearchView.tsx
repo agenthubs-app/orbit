@@ -59,6 +59,9 @@ export function NsSearchView({ query, status, recent, groups, eventsOffline, onQ
   const trimmed = query.trim();
   const visible = groups.filter(group => group.rows.length > 0);
   const askLabel = cp["searchNs.ask"].replace("{q}", () => trimmed);
+  // The design keeps the colon’s full advance before the quoted term.
+  const quote = language === "ja" ? askLabel.indexOf("：「") + 1 : 0;
+  const askText = quote > 0 ? [askLabel.slice(0, quote), askLabel.slice(quote)] : askLabel;
   const previewInput = preview ? <View style={s.fieldLabel}>
     <NsText numberOfLines={1} style={[s.fieldText, !query && s.placeholder]}>{query || cp["searchNs.placeholder"]}</NsText>
     <View style={s.caret} />
@@ -71,7 +74,7 @@ export function NsSearchView({ query, status, recent, groups, eventsOffline, onQ
   return <View style={[s.root, { paddingTop: top + 8 }]}>
     <View style={s.queryBar}>
       <View style={[s.field, !query && s.initial]}>
-        <Icon name="search" size={16} color={query ? c.ink : c.ink3} />
+        <Icon name="search" size={16} color={query ? c.ink2 : c.ink3} />
         {previewInput}
       </View>
       <Pressable accessibilityRole="button" onPress={onClose} hitSlop={8}>
@@ -118,7 +121,7 @@ export function NsSearchView({ query, status, recent, groups, eventsOffline, onQ
       {trimmed ? <NsCard style={s.card}>
         <Pressable accessibilityRole="button" accessibilityLabel={askLabel} onPress={onAsk}
           style={({ pressed }) => [s.row, (pressed || preview?.askPressed) && s.pressed]}>
-          <RowIcon icon="sparkle" accent /><NsText numberOfLines={1} style={[s.meta, s.title]}>{askLabel}</NsText><View />
+          <RowIcon icon="sparkle" accent /><NsText numberOfLines={1} style={[s.meta, s.title]}>{askText}</NsText><View />
         </Pressable>
       </NsCard> : null}
     </ScrollView>
@@ -148,7 +151,7 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   avatar: { borderRadius: 17, boxShadow: `inset 0 0 0 1px ${c.chipRing}` },
   meta: { flex: 1, minWidth: 0, gap: 2 },
   title: { color: c.ink, fontSize: 14, lineHeight: 20, fontWeight: "600" },
-  semanticTitle: { lineHeight: 21 },
+  semanticTitle: { lineHeight: 21, transform: [{ translateY: -1 }] },
   detail: { color: c.ink2, fontSize: 12, lineHeight: 20, fontWeight: "400" },
   highlight: { color: dark ? c.acc : c.accInk, fontWeight: "600" },
   skeletonRow: { height: 52, gap: 10, flexDirection: "row", alignItems: "center", paddingRight: 58 },
