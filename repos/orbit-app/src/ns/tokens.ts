@@ -197,6 +197,18 @@ export const nsSize = {
   /** 底部胶囊标签栏 */
   tabHeight: 62,
   tabInset: 14,
-  /** App：标签栏离底 = 安全区 + 8（app-diff-mobile 安全区一行） */
+  /** App：标签栏上方内容留白 / Toast / 输入栏的对位基准 = 安全区 + 8（app-diff-mobile 安全区一行）。Tab 栏胶囊本身的位置见 nsTabBarBottom。 */
   tabAboveSafeArea: 8,
+  /** App：有 Home 指示条时 Tab 栏胶囊压进安全区的量（见 nsTabBarBottom）。 */
+  tabIntoSafeArea: 13,
 } as const;
+
+/**
+ * Tab 栏胶囊离屏底的距离。2026-12-04 用户：「tabbar 应该比较靠底，而不是浮在当间儿」→ 对标 iOS 系统悬浮 Tab 栏：
+ * 同一模拟器（iPhone 16e · iOS 27）实测ファイル / ヘルスケア 的系统胶囊下沿离屏底 20.8pt，所以有 Home 指示条时 = 安全区 − 13（16e：34 − 13 = 21）。
+ * 没有指示条（安全区 0，Home 键机型）照旧 安全区 + 8。只管 Tab 栏胶囊本身；内容留白、Toast、输入栏仍按 tabAboveSafeArea（其他视觉不变）。
+ * 门禁：ns-gate.mjs 的 TAB_BAR_DROP 集中处理这 21pt 的已批准偏离。
+ */
+export function nsTabBarBottom(safeAreaBottom: number): number {
+  return safeAreaBottom > 0 ? Math.max(0, safeAreaBottom - nsSize.tabIntoSafeArea) : safeAreaBottom + nsSize.tabAboveSafeArea;
+}

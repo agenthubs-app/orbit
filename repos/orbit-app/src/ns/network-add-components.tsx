@@ -24,7 +24,7 @@ import { openMainTab } from "../components/shell-navigation";
 import { useStandardCopy } from "../i18n/standard-copy";
 import { useMobileViewport } from "../platform/use-mobile-viewport";
 import { MAIN_TAB_PATHS } from "../view-models/app-navigation";
-import { nsSize } from "./tokens";
+import { nsSize, nsTabBarBottom } from "./tokens";
 export function NsAddFrame({
   title,
   sub,
@@ -197,7 +197,7 @@ function NsAddEmptyTabs() {
   return (
     <View
       pointerEvents="box-none"
-      style={[s.tabDock, { bottom: insets.bottom + nsSize.tabAboveSafeArea }]}
+      style={[s.tabDock, { bottom: nsTabBarBottom(insets.bottom) }]}
     >
       <View
         accessibilityRole="tablist"
