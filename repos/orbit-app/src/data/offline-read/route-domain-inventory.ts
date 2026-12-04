@@ -1265,6 +1265,10 @@ export const surfaces: readonly ReadSurface[] = [
     ["src/screens/host/host-api.ts", "PATCH", "/api/host/events/:id/cohosts/:id"],
     ["src/screens/host/host-api.ts", "DELETE", "/api/host/events/:id/cohosts/:id"],
   ] satisfies SurfaceKey[]).map((entry): ReadSurface => ({ ...surfaceFrom(entry), readPersistence: "online_only_secret", binaryPolicy: "never_local" })),
+  ...([
+    ["src/ns/pages/host-profiles/profiles-api.ts", "POST", "/api/host/organizer-profiles"],
+    ["src/ns/pages/host-profiles/profiles-api.ts", "PUT", "/api/host/organizer-profiles/:id"],
+  ] satisfies SurfaceKey[]).map((entry): ReadSurface => ({ ...surfaceFrom(entry), readPersistence: "online_only_secret", binaryPolicy: "never_local" })),
   // NS colleague end
 ];
 

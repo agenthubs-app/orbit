@@ -660,4 +660,13 @@ export const hostNs = {
   "hostNs.setup.categoryIndustry": "行业",
   "hostNs.setup.categoryDay": "活动当天",
   "hostNs.cohosts.cancelAdmission": "取消参加",
+  "hostNs.profiles.newTitle": "新建主办方页面",
+  "hostNs.profiles.empty": "还没有主办方页面",
+  "hostNs.profiles.failed": "加载失败",
+  "hostNs.profiles.saving": "正在保存",
+  "hostNs.profiles.saved": "已保存",
+  "hostNs.profiles.invalid": "请检查名称、网址和简介",
+  "hostNs.profiles.slugTaken": "此网址已被使用",
+  "hostNs.profiles.sample": "示例无法修改",
+  "hostNs.profiles.saveError": "保存失败，请重试",
 } as const;
