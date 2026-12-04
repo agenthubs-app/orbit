@@ -38,6 +38,8 @@ test("the sync script copies only shared/design/tokens.ts and icons.ts and repla
   writeFileSync(join(shared, "api-schema", "sample.ts"), "export const version = 1;\n");
   writeFileSync(join(shared, "domain", "industries.ts"), "export const INDUSTRY_IDS = ['other'] as const;\n");
   writeFileSync(join(shared, "domain", "language.ts"), "export const ORBIT_LANGUAGES = ['zh'] as const;\n");
+  // 2026-11-28：业务细类目录（匹配资料「公司做什么」）也同步。
+  writeFileSync(join(shared, "domain", "business-categories.ts"), "export const BUSINESS_CATEGORIES = [] as const;\n");
   writeFileSync(join(shared, "compute", "compute-text.ts"), "export const compareText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);\n");
   writeFileSync(join(shared, "design", "tokens.ts"), "export const designColors = { light: { ink: \"#1E1A24\" } } as const;\n");
   writeFileSync(join(shared, "design", "icons.ts"), "export const designIconNames = [\"home\"] as const;\n");

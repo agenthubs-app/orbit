@@ -173,6 +173,17 @@ function surfaceFrom([consumerFile, method, endpointTemplate]: SurfaceKey): Read
 }
 
 const surfaceKeys: readonly SurfaceKey[] = [
+  // B3: bounded summary/roster and lazy single-person record; import is the existing online-only action.
+  ["src/ns/pages/events-venue-record/ns-events-venue-record-model.ts", "GET", "/api/events/:id/attendees/record"],
+  ["src/ns/pages/events-venue-record/ns-events-venue-record-model.ts", "POST", "/api/contact-drafts/event-attendees/import"],
+  // B1: only new concrete consumers; journey/host transports keep their existing registrations.
+  ["src/ns/pages/event-detail/NsEventPrepScreen.tsx","POST","/api/schedule-items"],
+  ["src/ns/pages/event-detail/NsEventRegisterScreen.tsx","GET","/api/profile"],
+  ["src/ns/pages/event-detail/event-registration-submit.ts","POST","/api/events/:id/join/submit"],
+  ["src/ns/pages/events/useNsEventsEmptyPreparation.ts", "GET", "/api/profile"],
+  // D4: existing page-copy consumers; mutations still delegate to the registered events-api.
+  ["src/ns/pages/events-going/NsGoingScreen.tsx", "GET", "/api/events/mine"],
+  ["src/ns/pages/events-assess/NsAssessScreen.tsx", "GET", "/api/events/assessments"],
   // D2a: existing notification, verified source and delivery policies, new native consumers.
   ["src/ns/pages/inbox/NsNotificationScreens.tsx", "GET", "/api/notes/:id"],
   ["src/ns/pages/inbox/NsNotificationScreens.tsx", "GET", "/api/events/:id/overview"],
@@ -1174,6 +1185,51 @@ const surfaceKeys: readonly SurfaceKey[] = [
   // NS colleague start
   ["src/ns/pages/auth/NsAuthScreen.tsx","POST","/api/auth/password-reset/request"],
   ["src/ns/pages/auth/NsPasswordResetScreen.tsx","POST","/api/auth/password-reset/confirm"],
+  // C5: unchanged usePlanApi online-only closure policies for the two new flow consumers.
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","DELETE","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","DELETE","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","DELETE","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","GET","/api/agent/plans/drafts/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","GET","/api/agent/plans/intakes"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","GET","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","GET","/api/agent/plans/legacy"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","GET","/api/agent/plans/legacy/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","GET","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","GET","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","GET","/api/agent/plans/v2/quota"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","GET","/api/agent/plans/v2/summary"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","PATCH","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","PATCH","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","POST","/api/agent/plans/drafts/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","POST","/api/agent/plans/goal-kind"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","POST","/api/agent/plans/intakes"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","POST","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","POST","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","POST","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","POST","/api/agent/plans/v2/pending/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx","POST","/api/contacts/:id/facts"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","DELETE","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","DELETE","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","DELETE","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","GET","/api/agent/plans/drafts/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","GET","/api/agent/plans/intakes"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","GET","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","GET","/api/agent/plans/legacy"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","GET","/api/agent/plans/legacy/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","GET","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","GET","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","GET","/api/agent/plans/v2/quota"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","GET","/api/agent/plans/v2/summary"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","PATCH","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","PATCH","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","POST","/api/agent/plans/drafts/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","POST","/api/agent/plans/goal-kind"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","POST","/api/agent/plans/intakes"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","POST","/api/agent/plans/intakes/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","POST","/api/agent/plans/v2/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","POST","/api/agent/plans/v2/:id/types/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","POST","/api/agent/plans/v2/pending/:id"],
+  ["src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx","POST","/api/contacts/:id/facts"],
   // NS colleague end
 ] as const;
 

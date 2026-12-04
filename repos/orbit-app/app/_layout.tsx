@@ -23,6 +23,7 @@ import { OrbitRouteAccessBoundary } from "../src/components/OrbitRouteAccessBoun
 import { EmailVerificationProvider } from "../src/email-verification/EmailVerificationProvider";
 import { OnboardingGateProvider } from "../src/onboarding/OnboardingGateProvider";
 import { OnboardingGateRedirect } from "../src/onboarding/OnboardingGateRedirect";
+import { MatchFieldsConfirmHost } from "../src/screens/profile/match/MatchFieldsConfirm";
 import { OrbitNotificationsCoordinator } from "../src/components/OrbitNotificationsCoordinator";
 import { OrbitNotificationLifecycle } from "../src/notifications/NotificationLifecycle";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -219,6 +220,7 @@ export default function RootLayout() {
                   <OrbitNotificationLifecycle />
                   <OrbitRouteAccessBoundary />
                   <OnboardingGateRedirect />
+                  <MatchFieldsConfirmHost />
                   <DevOpenPath />
                   <StatusBar style={scheme === "dark" ? "light" : "dark"} />
                 </UiRoot>}</RootVersionBoundary>

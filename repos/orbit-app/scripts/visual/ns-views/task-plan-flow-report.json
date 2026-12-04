@@ -1,0 +1,2823 @@
+{
+  "batch": "C5",
+  "complete": false,
+  "status": "Boards 37–44 candidates and existing API controllers implemented. Strict pixel acceptance and production route cutover remain incomplete.",
+  "scope": "App line 1, C5 only; no changes to C4 stages 1/2, Web, API/contracts, shared UI/native/root layout or production data.",
+  "version": {
+    "headBeforeOwnCommit": "0a9fb6cf411d5509250c71240357ccc1b7d246a3",
+    "commit": "the commit containing this report",
+    "native": {
+      "bundle": "app.agenthubs.orbit",
+      "version": "1.0.0",
+      "build": "16",
+      "executableSHA256": "2276f8eb2b2ee703b2d7ce0e1a854ec33ff2c0e4b156a8a53d4fdbc31da9744b",
+      "udid": "B75795F2-B563-49BB-B8FA-47A74475C9FB",
+      "size": [
+        1170,
+        2532
+      ]
+    },
+    "captureIntegrity": {
+      "captures": 50,
+      "stablePairs": 50,
+      "allStable": true,
+      "method": "Untouched original 3x PNG SHA256 and exact decoded RGBA equality of the gate screenshot pair; source round retained per view/theme",
+      "items": [
+        {
+          "id": "flow-37-light",
+          "round": "gate-polish",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-37-light-design.png": "e443f65d0f621474b27e7d31e980458a3ca1c702f924cfba29e41a6f02f5f4b2",
+            "flow-37-light-app@3x.png": "c209c7717b95863376c886a11b32cc446b6077c5a9d845ebb2fdbe965daf159d",
+            "flow-37-light-app@3x.png.again.png": "c209c7717b95863376c886a11b32cc446b6077c5a9d845ebb2fdbe965daf159d"
+          },
+          "pixelHashes": {
+            "first": "4f025427ace38056ea3ff81b0d2e358923ea6f03c0d3b816f811a3557822a23e",
+            "second": "4f025427ace38056ea3ff81b0d2e358923ea6f03c0d3b816f811a3557822a23e"
+          }
+        },
+        {
+          "id": "flow-37-dark",
+          "round": "gate-theme-night",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-37-dark-design.png": "2efe6747c3a29b2c437b747abd967609fc38e40bc9de27d11fc6ce28321f848a",
+            "flow-37-dark-app@3x.png": "56ed7928957ee494ba41c41e50543ba1d38d9aa80204c58344b7cb614fc17501",
+            "flow-37-dark-app@3x.png.again.png": "56ed7928957ee494ba41c41e50543ba1d38d9aa80204c58344b7cb614fc17501"
+          },
+          "pixelHashes": {
+            "first": "7faf61de8c589b38250d4093a45fe23f876ada205f5735363a0260b551b8c60f",
+            "second": "7faf61de8c589b38250d4093a45fe23f876ada205f5735363a0260b551b8c60f"
+          }
+        },
+        {
+          "id": "flow-37-scroll-1-light",
+          "round": "gate-polish",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-37-scroll-1-light-design.png": "e443f65d0f621474b27e7d31e980458a3ca1c702f924cfba29e41a6f02f5f4b2",
+            "flow-37-scroll-1-light-app@3x.png": "925b84dd506108e3194f596fa7bc2e5c103e20063c770d65c36770f2b1e62652",
+            "flow-37-scroll-1-light-app@3x.png.again.png": "925b84dd506108e3194f596fa7bc2e5c103e20063c770d65c36770f2b1e62652"
+          },
+          "pixelHashes": {
+            "first": "0cb50398af292b39ce53d37b4f4371a1a47149cab5301ceb4f2e933529f4425a",
+            "second": "0cb50398af292b39ce53d37b4f4371a1a47149cab5301ceb4f2e933529f4425a"
+          }
+        },
+        {
+          "id": "flow-37-scroll-1-dark",
+          "round": "gate-polish",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-37-scroll-1-dark-design.png": "2efe6747c3a29b2c437b747abd967609fc38e40bc9de27d11fc6ce28321f848a",
+            "flow-37-scroll-1-dark-app@3x.png": "90547b457eca736c4e39da80022924416d8b184846e635d6c722a85138bed2b0",
+            "flow-37-scroll-1-dark-app@3x.png.again.png": "90547b457eca736c4e39da80022924416d8b184846e635d6c722a85138bed2b0"
+          },
+          "pixelHashes": {
+            "first": "dc0ab5238effcdc4a89a6ae88c5f24ac10fd6e5149b09e2a89c16262957dc4ef",
+            "second": "dc0ab5238effcdc4a89a6ae88c5f24ac10fd6e5149b09e2a89c16262957dc4ef"
+          }
+        },
+        {
+          "id": "flow-38-light",
+          "round": "gate-color",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-38-light-design.png": "6871a4eb21e96434c82cd6e4550f53881e6b15c5fc683479b656087103f8f4ea",
+            "flow-38-light-app@3x.png": "d279e282de5d405b1ec09098022037a358fcd05dae88eb25abe728e7c20ae25e",
+            "flow-38-light-app@3x.png.again.png": "d279e282de5d405b1ec09098022037a358fcd05dae88eb25abe728e7c20ae25e"
+          },
+          "pixelHashes": {
+            "first": "2ad2b5c51a3f5b8de837099ba15ad7c95dbd1a32c5ecf75b38f4bd5b5cfaf55a",
+            "second": "2ad2b5c51a3f5b8de837099ba15ad7c95dbd1a32c5ecf75b38f4bd5b5cfaf55a"
+          }
+        },
+        {
+          "id": "flow-38-dark",
+          "round": "gate-color",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-38-dark-design.png": "052f1687f8001945a650d1255a00ca1e1d983935aec98455af8c2dc9d570424d",
+            "flow-38-dark-app@3x.png": "825f7813cc0b6fa117560370ecd4ad4d9af5a79b542a6ad5e377c2e380ba4415",
+            "flow-38-dark-app@3x.png.again.png": "825f7813cc0b6fa117560370ecd4ad4d9af5a79b542a6ad5e377c2e380ba4415"
+          },
+          "pixelHashes": {
+            "first": "f7b663e842028c8585f6e16989eb93fa3d88ba3ad76c04ee2baa6624e27acb1a",
+            "second": "f7b663e842028c8585f6e16989eb93fa3d88ba3ad76c04ee2baa6624e27acb1a"
+          }
+        },
+        {
+          "id": "flow-38-scroll-1-light",
+          "round": "gate-count",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-38-scroll-1-light-design.png": "6871a4eb21e96434c82cd6e4550f53881e6b15c5fc683479b656087103f8f4ea",
+            "flow-38-scroll-1-light-app@3x.png": "5de531a7250f381e24b89c78c428d5606c46ec3ec5100f04ce6a8cf2e31bc20b",
+            "flow-38-scroll-1-light-app@3x.png.again.png": "5de531a7250f381e24b89c78c428d5606c46ec3ec5100f04ce6a8cf2e31bc20b"
+          },
+          "pixelHashes": {
+            "first": "c4f2cdcc552c5fee2f856d000b4bb4caa36956fcc33b513cdb015a5f1776a812",
+            "second": "c4f2cdcc552c5fee2f856d000b4bb4caa36956fcc33b513cdb015a5f1776a812"
+          }
+        },
+        {
+          "id": "flow-38-scroll-1-dark",
+          "round": "gate-count",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-38-scroll-1-dark-design.png": "052f1687f8001945a650d1255a00ca1e1d983935aec98455af8c2dc9d570424d",
+            "flow-38-scroll-1-dark-app@3x.png": "c4bce4c72f40a8bb8bb524aa974e7037b4036714557f6fe4dfa7cf81c60099e5",
+            "flow-38-scroll-1-dark-app@3x.png.again.png": "c4bce4c72f40a8bb8bb524aa974e7037b4036714557f6fe4dfa7cf81c60099e5"
+          },
+          "pixelHashes": {
+            "first": "453ab432f5edfe9aefaa2e952bd7dedc0eafa596fef2f70db95e24dc3d7cd793",
+            "second": "453ab432f5edfe9aefaa2e952bd7dedc0eafa596fef2f70db95e24dc3d7cd793"
+          }
+        },
+        {
+          "id": "flow-39-light",
+          "round": "gate-polish",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-39-light-design.png": "c48334fc133bc11019f661aabb6dbb91a344c585898eea1753cf1d3b5f21f730",
+            "flow-39-light-app@3x.png": "73936851aa2bf8af97da5382aa48820a50d13ab5ea709d818e68457c2d00f048",
+            "flow-39-light-app@3x.png.again.png": "73936851aa2bf8af97da5382aa48820a50d13ab5ea709d818e68457c2d00f048"
+          },
+          "pixelHashes": {
+            "first": "684eebcb42fedd5acdac2c2a7701c8994d8e46bd0b602139dbbd048cf2fa5ad7",
+            "second": "684eebcb42fedd5acdac2c2a7701c8994d8e46bd0b602139dbbd048cf2fa5ad7"
+          }
+        },
+        {
+          "id": "flow-39-dark",
+          "round": "gate-theme-night",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-39-dark-design.png": "838ff91401fd3acf2204385e43ef8b24341f3d7ff4090eb9ee7f5f9af665c3f2",
+            "flow-39-dark-app@3x.png": "96557dcaffb8adce0e951a21a2781a5aa79b16fbdaa094dc3a30b2d1958e1cf9",
+            "flow-39-dark-app@3x.png.again.png": "96557dcaffb8adce0e951a21a2781a5aa79b16fbdaa094dc3a30b2d1958e1cf9"
+          },
+          "pixelHashes": {
+            "first": "ae3543d7ddaa6a9fc2abc246069627594d6ad84cd683b344137b378d602ee5c0",
+            "second": "ae3543d7ddaa6a9fc2abc246069627594d6ad84cd683b344137b378d602ee5c0"
+          }
+        },
+        {
+          "id": "flow-39-bar-light",
+          "round": "gate-bar",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-39-bar-light-design.png": "964029ae0c47363b7f80284028288c8bb149b523b1bd3d300c107503022adea2",
+            "flow-39-bar-light-app@3x.png": "73936851aa2bf8af97da5382aa48820a50d13ab5ea709d818e68457c2d00f048",
+            "flow-39-bar-light-app@3x.png.again.png": "73936851aa2bf8af97da5382aa48820a50d13ab5ea709d818e68457c2d00f048"
+          },
+          "pixelHashes": {
+            "first": "684eebcb42fedd5acdac2c2a7701c8994d8e46bd0b602139dbbd048cf2fa5ad7",
+            "second": "684eebcb42fedd5acdac2c2a7701c8994d8e46bd0b602139dbbd048cf2fa5ad7"
+          }
+        },
+        {
+          "id": "flow-39-bar-dark",
+          "round": "gate-bar",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-39-bar-dark-design.png": "aa4d8cf3dd098c92f32b5568b8563a9707c8c3a19e81b14618f8e82680fc1410",
+            "flow-39-bar-dark-app@3x.png": "d06bf0e771857e8a8fc411a7c0fe498d738a38ef4f57fdfbc858fa1f064345ff",
+            "flow-39-bar-dark-app@3x.png.again.png": "d06bf0e771857e8a8fc411a7c0fe498d738a38ef4f57fdfbc858fa1f064345ff"
+          },
+          "pixelHashes": {
+            "first": "b16cf48711d4af0f5ed516cc4f494dd153eb80fb8397b3fa4b4b92c87210867c",
+            "second": "b16cf48711d4af0f5ed516cc4f494dd153eb80fb8397b3fa4b4b92c87210867c"
+          }
+        },
+        {
+          "id": "flow-39-scroll-1-light",
+          "round": "gate-count",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-39-scroll-1-light-design.png": "c48334fc133bc11019f661aabb6dbb91a344c585898eea1753cf1d3b5f21f730",
+            "flow-39-scroll-1-light-app@3x.png": "bd0214ca41de8508c4a201edbb7c2108e91fef7e4002eeecf40aeb4924c74865",
+            "flow-39-scroll-1-light-app@3x.png.again.png": "bd0214ca41de8508c4a201edbb7c2108e91fef7e4002eeecf40aeb4924c74865"
+          },
+          "pixelHashes": {
+            "first": "a56e5ddf5951d8060dec97bdd6bcc92c5ff91a2b54fb5791d06ca55d4b9922bd",
+            "second": "a56e5ddf5951d8060dec97bdd6bcc92c5ff91a2b54fb5791d06ca55d4b9922bd"
+          }
+        },
+        {
+          "id": "flow-39-scroll-1-dark",
+          "round": "gate-count",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-39-scroll-1-dark-design.png": "838ff91401fd3acf2204385e43ef8b24341f3d7ff4090eb9ee7f5f9af665c3f2",
+            "flow-39-scroll-1-dark-app@3x.png": "b42cf00248de84bdb38547a2773f707e46bb0e6b56549adfb5688887ec4b40fe",
+            "flow-39-scroll-1-dark-app@3x.png.again.png": "b42cf00248de84bdb38547a2773f707e46bb0e6b56549adfb5688887ec4b40fe"
+          },
+          "pixelHashes": {
+            "first": "e50b803e2cc547d029cdd59f55fb1d7baad36ef7014cfa5e78c08dc3f350fab6",
+            "second": "e50b803e2cc547d029cdd59f55fb1d7baad36ef7014cfa5e78c08dc3f350fab6"
+          }
+        },
+        {
+          "id": "flow-40-light",
+          "round": "gate-polish",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-40-light-design.png": "16059885690ea1e85c75a61b615dc171e2ecfe9060d0348f45380933f4f52a8b",
+            "flow-40-light-app@3x.png": "d4b6891fa562b9e647e09cb807aa7ad1142c396e5ca9f09481123c80c96103a1",
+            "flow-40-light-app@3x.png.again.png": "d4b6891fa562b9e647e09cb807aa7ad1142c396e5ca9f09481123c80c96103a1"
+          },
+          "pixelHashes": {
+            "first": "5fb834eb54b1c2d92353c11ef7e152424a966667d6bd87949d774eafb1363289",
+            "second": "5fb834eb54b1c2d92353c11ef7e152424a966667d6bd87949d774eafb1363289"
+          }
+        },
+        {
+          "id": "flow-40-dark",
+          "round": "gate-polish",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-40-dark-design.png": "b8ea87b523f5590c6cf4b28896cf95603a25ca546d97f223605daa8b30704ba3",
+            "flow-40-dark-app@3x.png": "f1ff36ea54417c17a3697d2e945d74cf26c215ae4a9c87e3419ad4102f5e71ee",
+            "flow-40-dark-app@3x.png.again.png": "f1ff36ea54417c17a3697d2e945d74cf26c215ae4a9c87e3419ad4102f5e71ee"
+          },
+          "pixelHashes": {
+            "first": "f7a9e4c414bd91d60e8e85661f1603a5aa1942ed91e401bf7a0fe55d7e15367f",
+            "second": "f7a9e4c414bd91d60e8e85661f1603a5aa1942ed91e401bf7a0fe55d7e15367f"
+          }
+        },
+        {
+          "id": "flow-40-scroll-1-light",
+          "round": "gate-final",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-40-scroll-1-light-design.png": "16059885690ea1e85c75a61b615dc171e2ecfe9060d0348f45380933f4f52a8b",
+            "flow-40-scroll-1-light-app@3x.png": "22118298b338ab35da0f9039eafbc6b7babf54bc3b45b75d96302d23725dfa99",
+            "flow-40-scroll-1-light-app@3x.png.again.png": "22118298b338ab35da0f9039eafbc6b7babf54bc3b45b75d96302d23725dfa99"
+          },
+          "pixelHashes": {
+            "first": "40588ecb974d70fbba03ea5fd51f2a83af5409fb67ffbaaf0b2d88d53a4b5c59",
+            "second": "40588ecb974d70fbba03ea5fd51f2a83af5409fb67ffbaaf0b2d88d53a4b5c59"
+          }
+        },
+        {
+          "id": "flow-40-scroll-1-dark",
+          "round": "gate-theme-night",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-40-scroll-1-dark-design.png": "e62678a049832f031a666b87665380772647d09e92bae25cb4fdcbaafbfce418",
+            "flow-40-scroll-1-dark-app@3x.png": "34d50c03d1d235210f0848eaa4de038384abd77181b244acbd043cd79455d5e0",
+            "flow-40-scroll-1-dark-app@3x.png.again.png": "34d50c03d1d235210f0848eaa4de038384abd77181b244acbd043cd79455d5e0"
+          },
+          "pixelHashes": {
+            "first": "c36e78edeba7017da3ec086749ac0e7feaae33ff586063a9cb9f80175a5354dd",
+            "second": "c36e78edeba7017da3ec086749ac0e7feaae33ff586063a9cb9f80175a5354dd"
+          }
+        },
+        {
+          "id": "flow-41-light",
+          "round": "gate-polish",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-41-light-design.png": "239f49b4313d8c5abf3b692f86da1df08e996ba453f30fc8a68773a53e1a501e",
+            "flow-41-light-app@3x.png": "36cdb2268a59da8c761868cfbd23839223b2ab0a88d574ae9e23057ac3071b21",
+            "flow-41-light-app@3x.png.again.png": "36cdb2268a59da8c761868cfbd23839223b2ab0a88d574ae9e23057ac3071b21"
+          },
+          "pixelHashes": {
+            "first": "8425e91248e81e839871d376b1c6d9abf550e0adcdc2e22b6fb5116e2f2d222e",
+            "second": "8425e91248e81e839871d376b1c6d9abf550e0adcdc2e22b6fb5116e2f2d222e"
+          }
+        },
+        {
+          "id": "flow-41-dark",
+          "round": "gate-theme-night",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-41-dark-design.png": "8ae3a326294fb5dead29ef14d30c2672d2f65205ae59569a6364286a47b16a24",
+            "flow-41-dark-app@3x.png": "9aaa38fa93f2eb61ad5165e31aab2a93b664551821d72b1daa1588b9f6acd87e",
+            "flow-41-dark-app@3x.png.again.png": "9aaa38fa93f2eb61ad5165e31aab2a93b664551821d72b1daa1588b9f6acd87e"
+          },
+          "pixelHashes": {
+            "first": "8a1f18e6dcbd2d41c208527b7cf14f9221c16e589e5e46ef0f17c39f9e083dad",
+            "second": "8a1f18e6dcbd2d41c208527b7cf14f9221c16e589e5e46ef0f17c39f9e083dad"
+          }
+        },
+        {
+          "id": "flow-42-light",
+          "round": "gate-polish",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-42-light-design.png": "19d3b65296e341b3dc5803e39ffdab63cced2806f678026ff50ecbfb137ff73c",
+            "flow-42-light-app@3x.png": "14808b316318eee874f790627b4620a04d01efd15ff968ad1530c32fcfe7ed54",
+            "flow-42-light-app@3x.png.again.png": "14808b316318eee874f790627b4620a04d01efd15ff968ad1530c32fcfe7ed54"
+          },
+          "pixelHashes": {
+            "first": "55f3fc7aa315080c9c943a50d754dc6cceb9ada94d4305517611a1e6b0522467",
+            "second": "55f3fc7aa315080c9c943a50d754dc6cceb9ada94d4305517611a1e6b0522467"
+          }
+        },
+        {
+          "id": "flow-42-dark",
+          "round": "gate-theme-night",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-42-dark-design.png": "8a26ddc576a327a084eb89adcab38fcdef49c7835be68c9996ed60c6eb242406",
+            "flow-42-dark-app@3x.png": "fc926f0a9d7d60db745845f4a9e2f26c9cc0551afe18deb00bd169dbe65e99b6",
+            "flow-42-dark-app@3x.png.again.png": "fc926f0a9d7d60db745845f4a9e2f26c9cc0551afe18deb00bd169dbe65e99b6"
+          },
+          "pixelHashes": {
+            "first": "a5243fd38c0030e565c64b81756d4a27d329b54ad0cc632615057dd721ef1e3d",
+            "second": "a5243fd38c0030e565c64b81756d4a27d329b54ad0cc632615057dd721ef1e3d"
+          }
+        },
+        {
+          "id": "flow-42-scroll-1-light",
+          "round": "gate-final",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-42-scroll-1-light-design.png": "19d3b65296e341b3dc5803e39ffdab63cced2806f678026ff50ecbfb137ff73c",
+            "flow-42-scroll-1-light-app@3x.png": "b49c377dba40e77596fe7c1e05fcfd61563d4c890a3ab82e25418ecc61f29482",
+            "flow-42-scroll-1-light-app@3x.png.again.png": "b49c377dba40e77596fe7c1e05fcfd61563d4c890a3ab82e25418ecc61f29482"
+          },
+          "pixelHashes": {
+            "first": "566d0e49cccbd598078f01d56617b31bdd0be1d90062d56241b05147199d367c",
+            "second": "566d0e49cccbd598078f01d56617b31bdd0be1d90062d56241b05147199d367c"
+          }
+        },
+        {
+          "id": "flow-42-scroll-1-dark",
+          "round": "gate-theme-night",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-42-scroll-1-dark-design.png": "8a26ddc576a327a084eb89adcab38fcdef49c7835be68c9996ed60c6eb242406",
+            "flow-42-scroll-1-dark-app@3x.png": "4dd0db0a61ffa13baa5a0ccf968cd8993908ec30b4bf76f252f11fcf68e8f623",
+            "flow-42-scroll-1-dark-app@3x.png.again.png": "4dd0db0a61ffa13baa5a0ccf968cd8993908ec30b4bf76f252f11fcf68e8f623"
+          },
+          "pixelHashes": {
+            "first": "009a31db1fd43d2acaf5a74f7c41db43a03f275e6811f8871c3e2e4beca3b466",
+            "second": "009a31db1fd43d2acaf5a74f7c41db43a03f275e6811f8871c3e2e4beca3b466"
+          }
+        },
+        {
+          "id": "flow-42-scroll-2-light",
+          "round": "gate-theme-both",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-42-scroll-2-light-design.png": "19d3b65296e341b3dc5803e39ffdab63cced2806f678026ff50ecbfb137ff73c",
+            "flow-42-scroll-2-light-app@3x.png": "0458446ceee553d59fc497c79d7365d5b200c618ad42747dae2efce31e325236",
+            "flow-42-scroll-2-light-app@3x.png.again.png": "0458446ceee553d59fc497c79d7365d5b200c618ad42747dae2efce31e325236"
+          },
+          "pixelHashes": {
+            "first": "0d788448aec6d41784f369699817189ec9a002cbeb2e9e87f6e2ab500e429281",
+            "second": "0d788448aec6d41784f369699817189ec9a002cbeb2e9e87f6e2ab500e429281"
+          }
+        },
+        {
+          "id": "flow-42-scroll-2-dark",
+          "round": "gate-theme-both",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-42-scroll-2-dark-design.png": "8a26ddc576a327a084eb89adcab38fcdef49c7835be68c9996ed60c6eb242406",
+            "flow-42-scroll-2-dark-app@3x.png": "ca90793e5c97ce2de02f99b2e15408a6b5d41a27583879919189f687cae1773e",
+            "flow-42-scroll-2-dark-app@3x.png.again.png": "ca90793e5c97ce2de02f99b2e15408a6b5d41a27583879919189f687cae1773e"
+          },
+          "pixelHashes": {
+            "first": "d8f7bb773d21437d4c09a2d29e9dbfc5d770ffc23fbff1e018f37978f006554c",
+            "second": "d8f7bb773d21437d4c09a2d29e9dbfc5d770ffc23fbff1e018f37978f006554c"
+          }
+        },
+        {
+          "id": "flow-42-scroll-3-light",
+          "round": "gate-polish",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-42-scroll-3-light-design.png": "19d3b65296e341b3dc5803e39ffdab63cced2806f678026ff50ecbfb137ff73c",
+            "flow-42-scroll-3-light-app@3x.png": "e7a50d6d3abdab7eee6f345c17c3a706bbf4ba91275c278a55e0fadf151bd0b9",
+            "flow-42-scroll-3-light-app@3x.png.again.png": "e7a50d6d3abdab7eee6f345c17c3a706bbf4ba91275c278a55e0fadf151bd0b9"
+          },
+          "pixelHashes": {
+            "first": "858abc8abbd6cbbc41b346828b3a0732c5d040db2be7c65923c237a9c9d65f4e",
+            "second": "858abc8abbd6cbbc41b346828b3a0732c5d040db2be7c65923c237a9c9d65f4e"
+          }
+        },
+        {
+          "id": "flow-42-scroll-3-dark",
+          "round": "gate-placeholder",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-42-scroll-3-dark-design.png": "8a26ddc576a327a084eb89adcab38fcdef49c7835be68c9996ed60c6eb242406",
+            "flow-42-scroll-3-dark-app@3x.png": "4006e8980ca93556a4dec0ba0a7bf5a87e1f4035ce27486e5416f89a2e9e7d5b",
+            "flow-42-scroll-3-dark-app@3x.png.again.png": "4006e8980ca93556a4dec0ba0a7bf5a87e1f4035ce27486e5416f89a2e9e7d5b"
+          },
+          "pixelHashes": {
+            "first": "d5da87a3b8b07747a2aac4a8f32f1acf090e95bc3d1d86647f29496708b6ea2f",
+            "second": "d5da87a3b8b07747a2aac4a8f32f1acf090e95bc3d1d86647f29496708b6ea2f"
+          }
+        },
+        {
+          "id": "flow-42-scroll-4-light",
+          "round": "gate-final",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-42-scroll-4-light-design.png": "19d3b65296e341b3dc5803e39ffdab63cced2806f678026ff50ecbfb137ff73c",
+            "flow-42-scroll-4-light-app@3x.png": "d026e1728c021ee4f77f2b6e4c58603a5170e590871b904d583bec2ec135f317",
+            "flow-42-scroll-4-light-app@3x.png.again.png": "d026e1728c021ee4f77f2b6e4c58603a5170e590871b904d583bec2ec135f317"
+          },
+          "pixelHashes": {
+            "first": "2c3a9b861f56d17f3a8a78dfc024062631cda62b44e510044f9cacedff8641d8",
+            "second": "2c3a9b861f56d17f3a8a78dfc024062631cda62b44e510044f9cacedff8641d8"
+          }
+        },
+        {
+          "id": "flow-42-scroll-4-dark",
+          "round": "gate-final",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-42-scroll-4-dark-design.png": "8a26ddc576a327a084eb89adcab38fcdef49c7835be68c9996ed60c6eb242406",
+            "flow-42-scroll-4-dark-app@3x.png": "81117ff2b4a1c441aab5d1cb5a817f417931e48566ddd3eb0d49ba8598142ce2",
+            "flow-42-scroll-4-dark-app@3x.png.again.png": "81117ff2b4a1c441aab5d1cb5a817f417931e48566ddd3eb0d49ba8598142ce2"
+          },
+          "pixelHashes": {
+            "first": "937abbc0d3f58f9caddc9a7bda1b3599093acb3d89c6ed322d855f9b9d064ac7",
+            "second": "937abbc0d3f58f9caddc9a7bda1b3599093acb3d89c6ed322d855f9b9d064ac7"
+          }
+        },
+        {
+          "id": "flow-43-light",
+          "round": "gate-last",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-43-light-design.png": "ff3d29bd913b22f755dcb938cd79f7adbbd2ac8521a88fff2a2eec84c9762b7f",
+            "flow-43-light-app@3x.png": "3221c0d664383c3acd14b28f125d2edac694731439bc3c67168806209138281e",
+            "flow-43-light-app@3x.png.again.png": "3221c0d664383c3acd14b28f125d2edac694731439bc3c67168806209138281e"
+          },
+          "pixelHashes": {
+            "first": "50f8f866abf0dc62aef525693bb8b6f9f784a2b9be94f4ea811f3b03e7e08dcb",
+            "second": "50f8f866abf0dc62aef525693bb8b6f9f784a2b9be94f4ea811f3b03e7e08dcb"
+          }
+        },
+        {
+          "id": "flow-43-dark",
+          "round": "gate-theme-night",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-43-dark-design.png": "0ddbb8bc6be31568550188f6c7ea13990eb1d32e98d2a20f93ba7f031eed81ff",
+            "flow-43-dark-app@3x.png": "2aaaf9b2ddca046faa9847d21e5b536944af3978b98e285625ffd75dd5eea652",
+            "flow-43-dark-app@3x.png.again.png": "2aaaf9b2ddca046faa9847d21e5b536944af3978b98e285625ffd75dd5eea652"
+          },
+          "pixelHashes": {
+            "first": "7c6468352e277df66a7c978a5caf7811276a9e6508a159ff71de7f48ed2825ba",
+            "second": "7c6468352e277df66a7c978a5caf7811276a9e6508a159ff71de7f48ed2825ba"
+          }
+        },
+        {
+          "id": "flow-43-scroll-1-light",
+          "round": "gate-last",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-43-scroll-1-light-design.png": "ff3d29bd913b22f755dcb938cd79f7adbbd2ac8521a88fff2a2eec84c9762b7f",
+            "flow-43-scroll-1-light-app@3x.png": "fdc5d4db3e92920b6c69e64309061c9fc6791c67f9a174cef82f12e52d5ad1a6",
+            "flow-43-scroll-1-light-app@3x.png.again.png": "fdc5d4db3e92920b6c69e64309061c9fc6791c67f9a174cef82f12e52d5ad1a6"
+          },
+          "pixelHashes": {
+            "first": "9bec79965deb736ab494deb1460efc4ebfa3b2ec7789841127166d67af76ccc6",
+            "second": "9bec79965deb736ab494deb1460efc4ebfa3b2ec7789841127166d67af76ccc6"
+          }
+        },
+        {
+          "id": "flow-43-scroll-1-dark",
+          "round": "gate-theme-night",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-43-scroll-1-dark-design.png": "0ddbb8bc6be31568550188f6c7ea13990eb1d32e98d2a20f93ba7f031eed81ff",
+            "flow-43-scroll-1-dark-app@3x.png": "72044ca0112231377317f5fd41a5d02ea47f95954cc959b957b71bb182eb79d7",
+            "flow-43-scroll-1-dark-app@3x.png.again.png": "72044ca0112231377317f5fd41a5d02ea47f95954cc959b957b71bb182eb79d7"
+          },
+          "pixelHashes": {
+            "first": "af8807c33e0c79d98b15b7a27ebf473dc1d28a2a51a01346c2cc862851a42316",
+            "second": "af8807c33e0c79d98b15b7a27ebf473dc1d28a2a51a01346c2cc862851a42316"
+          }
+        },
+        {
+          "id": "flow-43-scroll-2-light",
+          "round": "gate-fixed",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-43-scroll-2-light-design.png": "ff3d29bd913b22f755dcb938cd79f7adbbd2ac8521a88fff2a2eec84c9762b7f",
+            "flow-43-scroll-2-light-app@3x.png": "b139277031b73697314a85ba1d677291ce2e88927b4f1c518d743f7cf318f781",
+            "flow-43-scroll-2-light-app@3x.png.again.png": "b139277031b73697314a85ba1d677291ce2e88927b4f1c518d743f7cf318f781"
+          },
+          "pixelHashes": {
+            "first": "39ef768a8677b1661b95815e5a33ea8b3978d8e5e0488860986de0c58708aaf3",
+            "second": "39ef768a8677b1661b95815e5a33ea8b3978d8e5e0488860986de0c58708aaf3"
+          }
+        },
+        {
+          "id": "flow-43-scroll-2-dark",
+          "round": "gate-fixed",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-43-scroll-2-dark-design.png": "0ddbb8bc6be31568550188f6c7ea13990eb1d32e98d2a20f93ba7f031eed81ff",
+            "flow-43-scroll-2-dark-app@3x.png": "822294aea4ee6b8899c77d6cab1268a412f20a626d8ed9b6f84b6062507587d9",
+            "flow-43-scroll-2-dark-app@3x.png.again.png": "822294aea4ee6b8899c77d6cab1268a412f20a626d8ed9b6f84b6062507587d9"
+          },
+          "pixelHashes": {
+            "first": "1311a2fe3e97d3fc16cbf1e31f414db3a1f13596b8ab4ecd08881e1e7e04bd75",
+            "second": "1311a2fe3e97d3fc16cbf1e31f414db3a1f13596b8ab4ecd08881e1e7e04bd75"
+          }
+        },
+        {
+          "id": "flow-43-scroll-3-light",
+          "round": "gate-theme-both",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-43-scroll-3-light-design.png": "d77107d85f83dfb61f3ce4c1024179ecd658941c03da7d9e38ab6965c96f348c",
+            "flow-43-scroll-3-light-app@3x.png": "293c6d15c803207617e561b857b1ede53c98b6284562e379633eb72eff8aa66b",
+            "flow-43-scroll-3-light-app@3x.png.again.png": "293c6d15c803207617e561b857b1ede53c98b6284562e379633eb72eff8aa66b"
+          },
+          "pixelHashes": {
+            "first": "f8262a83c100757db8d510599104879e12dedec5aeb1950df233adb85a91fb04",
+            "second": "f8262a83c100757db8d510599104879e12dedec5aeb1950df233adb85a91fb04"
+          }
+        },
+        {
+          "id": "flow-43-scroll-3-dark",
+          "round": "gate-theme-both",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-43-scroll-3-dark-design.png": "0ddbb8bc6be31568550188f6c7ea13990eb1d32e98d2a20f93ba7f031eed81ff",
+            "flow-43-scroll-3-dark-app@3x.png": "d2a4e752079a3cad95eebd92841825d662cf099e33a9cde19d4640c92e0a57fd",
+            "flow-43-scroll-3-dark-app@3x.png.again.png": "d2a4e752079a3cad95eebd92841825d662cf099e33a9cde19d4640c92e0a57fd"
+          },
+          "pixelHashes": {
+            "first": "23a1355abce3dbd951cfdc4a52832e0cdbd1f6ed01094e94f863e027ef63d6e2",
+            "second": "23a1355abce3dbd951cfdc4a52832e0cdbd1f6ed01094e94f863e027ef63d6e2"
+          }
+        },
+        {
+          "id": "flow-43-scroll-4-light",
+          "round": "gate-fixed",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-43-scroll-4-light-design.png": "ff3d29bd913b22f755dcb938cd79f7adbbd2ac8521a88fff2a2eec84c9762b7f",
+            "flow-43-scroll-4-light-app@3x.png": "b896cf3257dbd0df3d9df1bc30c73a5c03520c5485af650f6842a2a5759c6c90",
+            "flow-43-scroll-4-light-app@3x.png.again.png": "b896cf3257dbd0df3d9df1bc30c73a5c03520c5485af650f6842a2a5759c6c90"
+          },
+          "pixelHashes": {
+            "first": "ee71649080c558bb79de3d32693a7bc7a55e9320b05df524005e77e820050e69",
+            "second": "ee71649080c558bb79de3d32693a7bc7a55e9320b05df524005e77e820050e69"
+          }
+        },
+        {
+          "id": "flow-43-scroll-4-dark",
+          "round": "gate-fixed",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-43-scroll-4-dark-design.png": "0ddbb8bc6be31568550188f6c7ea13990eb1d32e98d2a20f93ba7f031eed81ff",
+            "flow-43-scroll-4-dark-app@3x.png": "ec196f7d1b00b446a199f08b59408b770dc8c56b094720c22959a8a102006922",
+            "flow-43-scroll-4-dark-app@3x.png.again.png": "ec196f7d1b00b446a199f08b59408b770dc8c56b094720c22959a8a102006922"
+          },
+          "pixelHashes": {
+            "first": "752425639541738010ea40486a88512b7d0202334484cc009d6a1e836f477b0e",
+            "second": "752425639541738010ea40486a88512b7d0202334484cc009d6a1e836f477b0e"
+          }
+        },
+        {
+          "id": "flow-44-light",
+          "round": "gate-polish",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-44-light-design.png": "1643bd17a206e911e24416ead629915a39ba46a2398a4259da42eeb555eed90f",
+            "flow-44-light-app@3x.png": "558597565d148355cce86a2fc9a1be24a37bba12bce48f19a0a9330ca3802271",
+            "flow-44-light-app@3x.png.again.png": "558597565d148355cce86a2fc9a1be24a37bba12bce48f19a0a9330ca3802271"
+          },
+          "pixelHashes": {
+            "first": "4aa8a7559cd4589bb85bdae3f34610490514649a5915703ac7af1612949bd796",
+            "second": "4aa8a7559cd4589bb85bdae3f34610490514649a5915703ac7af1612949bd796"
+          }
+        },
+        {
+          "id": "flow-44-dark",
+          "round": "gate-theme-night",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-44-dark-design.png": "a0eff05cff3026fb3ab5a4634c166855fbfc1411f9411dbc91e203f8bd4b60da",
+            "flow-44-dark-app@3x.png": "3ab5e2bc329f8b09ce3ab8ebdb677c117c5309f41f0631e3bd9fd80e3e72458d",
+            "flow-44-dark-app@3x.png.again.png": "3ab5e2bc329f8b09ce3ab8ebdb677c117c5309f41f0631e3bd9fd80e3e72458d"
+          },
+          "pixelHashes": {
+            "first": "e483927ea876df2b21d025963d6dde891e007c402b7bece590f728c7b650447f",
+            "second": "e483927ea876df2b21d025963d6dde891e007c402b7bece590f728c7b650447f"
+          }
+        },
+        {
+          "id": "flow-44-scroll-1-light",
+          "round": "gate-theme-both",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-44-scroll-1-light-design.png": "1643bd17a206e911e24416ead629915a39ba46a2398a4259da42eeb555eed90f",
+            "flow-44-scroll-1-light-app@3x.png": "2ebb0b2fb3b94cab145ee8be2cd67b748ee8993c9408615aab08c888dd5528c0",
+            "flow-44-scroll-1-light-app@3x.png.again.png": "2ebb0b2fb3b94cab145ee8be2cd67b748ee8993c9408615aab08c888dd5528c0"
+          },
+          "pixelHashes": {
+            "first": "ceb7bcf867689bbb261f3c870af606db943eb2e73fe6d19ed13c0b3521bc6e2d",
+            "second": "ceb7bcf867689bbb261f3c870af606db943eb2e73fe6d19ed13c0b3521bc6e2d"
+          }
+        },
+        {
+          "id": "flow-44-scroll-1-dark",
+          "round": "gate-theme-both",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-44-scroll-1-dark-design.png": "a0eff05cff3026fb3ab5a4634c166855fbfc1411f9411dbc91e203f8bd4b60da",
+            "flow-44-scroll-1-dark-app@3x.png": "97077990944a34574b0135d3be5b4b218921149ab04d135735c38d14c56e08ed",
+            "flow-44-scroll-1-dark-app@3x.png.again.png": "97077990944a34574b0135d3be5b4b218921149ab04d135735c38d14c56e08ed"
+          },
+          "pixelHashes": {
+            "first": "d0e4110b9ff72ede8f658b576fcb36cf4040e86dec816d12ad2f0c0dd3ac3272",
+            "second": "d0e4110b9ff72ede8f658b576fcb36cf4040e86dec816d12ad2f0c0dd3ac3272"
+          }
+        },
+        {
+          "id": "flow-44-scroll-2-light",
+          "round": "gate-theme-both",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-44-scroll-2-light-design.png": "1643bd17a206e911e24416ead629915a39ba46a2398a4259da42eeb555eed90f",
+            "flow-44-scroll-2-light-app@3x.png": "b0207dfe70abffa5dc3410449d214a4615a8e433c91a52e838e16556e7fccddc",
+            "flow-44-scroll-2-light-app@3x.png.again.png": "b0207dfe70abffa5dc3410449d214a4615a8e433c91a52e838e16556e7fccddc"
+          },
+          "pixelHashes": {
+            "first": "42de875f6c87981f0814947aad561fc8d9cdaad71837ba18d59f13f70c944dca",
+            "second": "42de875f6c87981f0814947aad561fc8d9cdaad71837ba18d59f13f70c944dca"
+          }
+        },
+        {
+          "id": "flow-44-scroll-2-dark",
+          "round": "gate-theme-both",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-44-scroll-2-dark-design.png": "a0eff05cff3026fb3ab5a4634c166855fbfc1411f9411dbc91e203f8bd4b60da",
+            "flow-44-scroll-2-dark-app@3x.png": "71cb393074e527fef5b6180b1cb07462019d4ed93f4ab90427745feeeee13b7a",
+            "flow-44-scroll-2-dark-app@3x.png.again.png": "71cb393074e527fef5b6180b1cb07462019d4ed93f4ab90427745feeeee13b7a"
+          },
+          "pixelHashes": {
+            "first": "f16ae7fae9ec4ef85785c0645733003cfb6b7002bebc0342ea919e0d8a075f6c",
+            "second": "f16ae7fae9ec4ef85785c0645733003cfb6b7002bebc0342ea919e0d8a075f6c"
+          }
+        },
+        {
+          "id": "flow-44-scroll-3-light",
+          "round": "gate-polish",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-44-scroll-3-light-design.png": "1643bd17a206e911e24416ead629915a39ba46a2398a4259da42eeb555eed90f",
+            "flow-44-scroll-3-light-app@3x.png": "03a4558a696e4d000296578ef1ad53d21bda72e739a5d31b56daaa2ad660ae71",
+            "flow-44-scroll-3-light-app@3x.png.again.png": "03a4558a696e4d000296578ef1ad53d21bda72e739a5d31b56daaa2ad660ae71"
+          },
+          "pixelHashes": {
+            "first": "1e7306b48086f21835b8311fa72b86228882f00ec014d83bb5e4a5930cdafdd3",
+            "second": "1e7306b48086f21835b8311fa72b86228882f00ec014d83bb5e4a5930cdafdd3"
+          }
+        },
+        {
+          "id": "flow-44-scroll-3-dark",
+          "round": "gate-placeholder",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-44-scroll-3-dark-design.png": "a0eff05cff3026fb3ab5a4634c166855fbfc1411f9411dbc91e203f8bd4b60da",
+            "flow-44-scroll-3-dark-app@3x.png": "1e1a6b4943f401aacc4b5bbf6be2ad76b318a3a50f086bd96595a20b75f377f7",
+            "flow-44-scroll-3-dark-app@3x.png.again.png": "1e1a6b4943f401aacc4b5bbf6be2ad76b318a3a50f086bd96595a20b75f377f7"
+          },
+          "pixelHashes": {
+            "first": "0f18ab8deb9a940ab3cb52da2f57fb5bf7f53dd3434c9f8e9291e9a8b944d4e8",
+            "second": "0f18ab8deb9a940ab3cb52da2f57fb5bf7f53dd3434c9f8e9291e9a8b944d4e8"
+          }
+        },
+        {
+          "id": "flow-44-scroll-4-light",
+          "round": "gate-fixed",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-44-scroll-4-light-design.png": "1643bd17a206e911e24416ead629915a39ba46a2398a4259da42eeb555eed90f",
+            "flow-44-scroll-4-light-app@3x.png": "af3ce2fa7b0f8d07ecfb3c636a014b1d597be443d83a71820fe40f30ad87dcac",
+            "flow-44-scroll-4-light-app@3x.png.again.png": "af3ce2fa7b0f8d07ecfb3c636a014b1d597be443d83a71820fe40f30ad87dcac"
+          },
+          "pixelHashes": {
+            "first": "7077f8a02d0e0a2e62615d6a3774103ec0d76c28169cfbf734070c2e1bb71f9c",
+            "second": "7077f8a02d0e0a2e62615d6a3774103ec0d76c28169cfbf734070c2e1bb71f9c"
+          }
+        },
+        {
+          "id": "flow-44-scroll-4-dark",
+          "round": "gate-fixed",
+          "width": 1170,
+          "height": 2532,
+          "stable": true,
+          "hashes": {
+            "flow-44-scroll-4-dark-design.png": "a0eff05cff3026fb3ab5a4634c166855fbfc1411f9411dbc91e203f8bd4b60da",
+            "flow-44-scroll-4-dark-app@3x.png": "bb1faa50f334bf69b5f37818932db2e5745f80b065aa01bd0fc982194651dd76",
+            "flow-44-scroll-4-dark-app@3x.png.again.png": "bb1faa50f334bf69b5f37818932db2e5745f80b065aa01bd0fc982194651dd76"
+          },
+          "pixelHashes": {
+            "first": "1ddb517a3074a63809948039b1da8c34e04975ddf47de069b10cef469395ec6a",
+            "second": "1ddb517a3074a63809948039b1da8c34e04975ddf47de069b10cef469395ec6a"
+          }
+        }
+      ]
+    },
+    "finalRelevantSourceSHA256": {
+      "repos/orbit-app/src/ns/pages/task-plan-flow/NsPlanFlowView.tsx": "98c89991f997692904a330120c9bf3ce051c44d2ddd2a40acae2af4aa44b3726",
+      "repos/orbit-app/src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx": "aac2609a246384c584a6d46d75fbc74e1a1c32c4936ebcddbc7f8839782816b0",
+      "repos/orbit-app/src/ns/pages/task-plan-flow/ns-task-plan-flow-model.ts": "0773e0d43639e3f0021eb3f1e0c7de7f8333b99fc83f6fc66168a4aea8c20fb4",
+      "repos/orbit-app/src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx": "bacd94424b313abbacc4440ceccfe5006f478ca5bd77484f18ee65a47bf67049",
+      "repos/orbit-app/fixtures/ns-task-plan-flow-mobile.ts": "4b6fb20b20678740fa2bf7ff3ec19e875e311f41d903ce3240e407c8d435b63b",
+      "repos/orbit-app/src/i18n/ja/taskPlanFlowNs.ts": "be63ba498d7e324a3cdf0c4b09782556aa8caa5128a252321ac95239c6ca6d15",
+      "repos/orbit-app/src/i18n/zh/taskPlanFlowNs.ts": "efba4b195851265c246e243c1bf9fdd24c09359e36adfa3e896de67c27c82120",
+      "repos/orbit-app/src/i18n/en/taskPlanFlowNs.ts": "7b10d462512e925b278a5e8ab25c001a449908f68da08040a0f91dad7572196e",
+      "repos/orbit-app/src/ns/NsText.tsx": "7e8b417713a4917d2555e147d7e8a0742275d0e1b9c7334b176d08e1dfff0677",
+      "repos/orbit-app/src/ns/task-plan-components.tsx": "4d549676e1a809422d3cce042956b0f1268fbde2c67bed5663755289f147ad11",
+      "repos/orbit-app/src/components/ui/Text.tsx": "9811a194d0ea78c347a56da668b971ce7bb5c4a77ec17e5e0073bbef6e6d4afb"
+    },
+    "provenance": "Per-view/theme latest complete native capture selected in captureIntegrity. All original round files and 11-file own/shared render-source snapshots are archived. Later controller scope resets and Chinese copy whitespace changes do not participate in the Japanese props-only showcase. This is not a whole-worktree source-stability claim."
+  },
+  "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-C5/",
+  "visual": {
+    "threshold": 0.02,
+    "gridPoints": 30,
+    "rawThreshold": 1,
+    "views": 25,
+    "regions": 60,
+    "rawPassRegions": 7,
+    "acceptedPassRegions": 27,
+    "remainingFailRegions": 33,
+    "rasterBands": 85,
+    "dataBands": 0,
+    "method": "Original 3x immutable pairs, exact RGBA repeat equality and SHA256; whole-band projections plus colour-isolated text/SVG/shape contours and four edges; <=1 device pixel required. No ellipsis exception used. Unqualified differences remain FAIL.",
+    "review": "All 16 board/theme triptych sheets reviewed; latest changed header, tags, borders, revised badges, banner, placeholders and allocation regions separately re-reviewed.",
+    "backgroundCheck": "/Users/li/orbit-sprint-evidence/new-style/app-C5/background-colors-final.json",
+    "textColourCheck": "/Users/li/orbit-sprint-evidence/new-style/app-C5/text-colors-final.json",
+    "geometryNormalization": {
+      "board39FooterOnly": {
+        "method": "Only the unmeasured background .mw-v bottom padding changes by +0.5pt. Compare every actbar node relative rect, dimensions, text, font, padding, gap, colours and shadows before/after; body screenshots continue using the original reference.",
+        "checks": [
+          {
+            "theme": "light",
+            "beforeOrigin": 1154.5,
+            "afterOrigin": 1155,
+            "beforeFrameHeight": 1274.5,
+            "afterFrameHeight": 1275,
+            "allMeasuredBarNodeStylesAndRelativeRectsIdentical": true
+          },
+          {
+            "theme": "dark",
+            "beforeOrigin": 1154.5,
+            "afterOrigin": 1155,
+            "beforeFrameHeight": 1274.5,
+            "afterFrameHeight": 1275,
+            "allMeasuredBarNodeStylesAndRelativeRectsIdentical": true
+          }
+        ],
+        "before": [
+          {
+            "theme": "light",
+            "origin": 1154.5,
+            "frameHeight": 1274.5,
+            "nodes": [
+              {
+                "node": "DIV.undefined",
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 120,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px",
+                  "padding": "10px 14px 26px",
+                  "gap": "8px",
+                  "color": "oklab(0.24805 0.00249999 -0.0199069)",
+                  "backgroundColor": "rgb(255, 255, 255)",
+                  "boxShadow": "rgb(230, 226, 218) 0px -1px 0px 0px"
+                }
+              },
+              {
+                "node": "DIV.undefined",
+                "x": 14,
+                "y": 10,
+                "w": 362,
+                "h": 36,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "6px",
+                  "color": "oklab(0.514237 0.00364565 -0.0265965)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "svg.i",
+                "x": 14,
+                "y": 21.5,
+                "w": 13,
+                "h": 13,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "normal",
+                  "color": "oklab(0.514237 0.00364565 -0.0265965)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "circle.",
+                "x": 15.895832061767578,
+                "y": 23.39453125,
+                "w": 9.208332061767578,
+                "h": 9.2109375,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "normal",
+                  "color": "oklab(0.514237 0.00364565 -0.0265965)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "path.",
+                "x": 20.5,
+                "y": 25.83203125,
+                "w": 0,
+                "h": 4.3359375,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "normal",
+                  "color": "oklab(0.514237 0.00364565 -0.0265965)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "DIV.undefined",
+                "x": 14,
+                "y": 54,
+                "w": 362,
+                "h": 40,
+                "text": "まとめて回答する（3問）",
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px",
+                  "padding": "0px",
+                  "gap": "8px",
+                  "color": "oklab(0.24805 0.00249999 -0.0199069)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "SPAN.undefined",
+                "x": 14,
+                "y": 54,
+                "w": 362,
+                "h": 40,
+                "text": "まとめて回答する（3問）",
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "14px",
+                  "fontWeight": "600",
+                  "lineHeight": "20px",
+                  "padding": "0px 14px",
+                  "gap": "6px",
+                  "color": "rgb(255, 255, 255)",
+                  "backgroundColor": "rgb(79, 91, 213)",
+                  "boxShadow": "none"
+                }
+              }
+            ]
+          },
+          {
+            "theme": "dark",
+            "origin": 1154.5,
+            "frameHeight": 1274.5,
+            "nodes": [
+              {
+                "node": "DIV.undefined",
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 120,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px",
+                  "padding": "10px 14px 26px",
+                  "gap": "8px",
+                  "color": "oklab(0.930061 0.00127931 -0.00984174)",
+                  "backgroundColor": "rgb(23, 23, 26)",
+                  "boxShadow": "rgba(255, 255, 255, 0.08) 0px -1px 0px 0px"
+                }
+              },
+              {
+                "node": "DIV.undefined",
+                "x": 14,
+                "y": 10,
+                "w": 362,
+                "h": 36,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "6px",
+                  "color": "oklab(0.749323 0.00287578 -0.0210074)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "svg.i",
+                "x": 14,
+                "y": 21.5,
+                "w": 13,
+                "h": 13,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "normal",
+                  "color": "oklab(0.749323 0.00287578 -0.0210074)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "circle.",
+                "x": 15.895843505859375,
+                "y": 23.39453125,
+                "w": 9.20831298828125,
+                "h": 9.2109375,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "normal",
+                  "color": "oklab(0.749323 0.00287578 -0.0210074)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "path.",
+                "x": 20.5,
+                "y": 25.83203125,
+                "w": 0,
+                "h": 4.3359375,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "normal",
+                  "color": "oklab(0.749323 0.00287578 -0.0210074)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "DIV.undefined",
+                "x": 14,
+                "y": 54,
+                "w": 362,
+                "h": 40,
+                "text": "まとめて回答する（3問）",
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px",
+                  "padding": "0px",
+                  "gap": "8px",
+                  "color": "oklab(0.930061 0.00127931 -0.00984174)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "SPAN.undefined",
+                "x": 14,
+                "y": 54,
+                "w": 362,
+                "h": 40,
+                "text": "まとめて回答する（3問）",
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "14px",
+                  "fontWeight": "600",
+                  "lineHeight": "20px",
+                  "padding": "0px 14px",
+                  "gap": "6px",
+                  "color": "rgb(255, 255, 255)",
+                  "backgroundColor": "oklab(0.615872 0.0106083 -0.151758)",
+                  "boxShadow": "none"
+                }
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "theme": "light",
+            "origin": 1155,
+            "frameHeight": 1275,
+            "nodes": [
+              {
+                "node": "DIV.undefined",
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 120,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px",
+                  "padding": "10px 14px 26px",
+                  "gap": "8px",
+                  "color": "oklab(0.24805 0.00249999 -0.0199069)",
+                  "backgroundColor": "rgb(255, 255, 255)",
+                  "boxShadow": "rgb(230, 226, 218) 0px -1px 0px 0px"
+                }
+              },
+              {
+                "node": "DIV.undefined",
+                "x": 14,
+                "y": 10,
+                "w": 362,
+                "h": 36,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "6px",
+                  "color": "oklab(0.514237 0.00364565 -0.0265965)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "svg.i",
+                "x": 14,
+                "y": 21.5,
+                "w": 13,
+                "h": 13,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "normal",
+                  "color": "oklab(0.514237 0.00364565 -0.0265965)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "circle.",
+                "x": 15.895832061767578,
+                "y": 23.39453125,
+                "w": 9.208332061767578,
+                "h": 9.2109375,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "normal",
+                  "color": "oklab(0.514237 0.00364565 -0.0265965)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "path.",
+                "x": 20.5,
+                "y": 25.83203125,
+                "w": 0,
+                "h": 4.3359375,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "normal",
+                  "color": "oklab(0.514237 0.00364565 -0.0265965)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "DIV.undefined",
+                "x": 14,
+                "y": 54,
+                "w": 362,
+                "h": 40,
+                "text": "まとめて回答する（3問）",
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px",
+                  "padding": "0px",
+                  "gap": "8px",
+                  "color": "oklab(0.24805 0.00249999 -0.0199069)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "SPAN.undefined",
+                "x": 14,
+                "y": 54,
+                "w": 362,
+                "h": 40,
+                "text": "まとめて回答する（3問）",
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "14px",
+                  "fontWeight": "600",
+                  "lineHeight": "20px",
+                  "padding": "0px 14px",
+                  "gap": "6px",
+                  "color": "rgb(255, 255, 255)",
+                  "backgroundColor": "rgb(79, 91, 213)",
+                  "boxShadow": "none"
+                }
+              }
+            ]
+          },
+          {
+            "theme": "dark",
+            "origin": 1155,
+            "frameHeight": 1275,
+            "nodes": [
+              {
+                "node": "DIV.undefined",
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 120,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px",
+                  "padding": "10px 14px 26px",
+                  "gap": "8px",
+                  "color": "oklab(0.930061 0.00127931 -0.00984174)",
+                  "backgroundColor": "rgb(23, 23, 26)",
+                  "boxShadow": "rgba(255, 255, 255, 0.08) 0px -1px 0px 0px"
+                }
+              },
+              {
+                "node": "DIV.undefined",
+                "x": 14,
+                "y": 10,
+                "w": 362,
+                "h": 36,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "6px",
+                  "color": "oklab(0.749323 0.00287578 -0.0210074)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "svg.i",
+                "x": 14,
+                "y": 21.5,
+                "w": 13,
+                "h": 13,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "normal",
+                  "color": "oklab(0.749323 0.00287578 -0.0210074)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "circle.",
+                "x": 15.895843505859375,
+                "y": 23.39453125,
+                "w": 9.20831298828125,
+                "h": 9.2109375,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "normal",
+                  "color": "oklab(0.749323 0.00287578 -0.0210074)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "path.",
+                "x": 20.5,
+                "y": 25.83203125,
+                "w": 0,
+                "h": 4.3359375,
+                "text": null,
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "18px",
+                  "padding": "0px",
+                  "gap": "normal",
+                  "color": "oklab(0.749323 0.00287578 -0.0210074)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "DIV.undefined",
+                "x": 14,
+                "y": 54,
+                "w": 362,
+                "h": 40,
+                "text": "まとめて回答する（3問）",
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px",
+                  "padding": "0px",
+                  "gap": "8px",
+                  "color": "oklab(0.930061 0.00127931 -0.00984174)",
+                  "backgroundColor": "rgba(0, 0, 0, 0)",
+                  "boxShadow": "none"
+                }
+              },
+              {
+                "node": "SPAN.undefined",
+                "x": 14,
+                "y": 54,
+                "w": 362,
+                "h": 40,
+                "text": "まとめて回答する（3問）",
+                "styles": {
+                  "fontFamily": "Inter, \"Noto Sans JP\", sans-serif",
+                  "fontSize": "14px",
+                  "fontWeight": "600",
+                  "lineHeight": "20px",
+                  "padding": "0px 14px",
+                  "gap": "6px",
+                  "color": "rgb(255, 255, 255)",
+                  "backgroundColor": "oklab(0.615872 0.0106083 -0.151758)",
+                  "boxShadow": "none"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "0.5pt added to unmeasured bottom background padding only, moving the reference footer from1154.5 to1155. Footer dimensions, relative positions, font, text, colours and shadows remain identical; main body uses unmodified design. Integer native scroll433 avoids the previous max433.5 clamp discrepancy."
+    },
+    "measurementCorrections": [
+      "Subtract separately rounded 3x crop origins, rather than rounding their difference.",
+      "Known counter: CSS font shorthand resets line-height to normal; use the measured17pt box rather than20pt. Final board38 residual2px remains rejected; board39 counter<=1px.",
+      "Discard contained duplicate DOM range rectangles for the same ellipsized title; full visible rectangle retained.",
+      "SVG masks exclude unrelated enclosing-circle corners; missing native or design ink is rejected, never treated as aligned."
+    ],
+    "boards": [
+      {
+        "board": 37,
+        "theme": "light",
+        "pass": true,
+        "rawByRegion": [
+          {
+            "key": "flow-37-light-page",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.004,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-37-light-bar",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0114,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-37-scroll-1-light-page",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0094,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-37-light-page",
+            "raw": 0.004,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-37-light-bar",
+            "raw": 0.0114,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-37-scroll-1-light-page",
+            "raw": 0.0094,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          }
+        ],
+        "registeredRasterBands": 1,
+        "unattributedBands": 0
+      },
+      {
+        "board": 37,
+        "theme": "dark",
+        "pass": true,
+        "rawByRegion": [
+          {
+            "key": "flow-37-dark-page",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0047,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-37-dark-bar",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0099,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-37-scroll-1-dark-page",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0095,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-37-dark-page",
+            "raw": 0.0047,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-37-dark-bar",
+            "raw": 0.0099,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-37-scroll-1-dark-page",
+            "raw": 0.0095,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          }
+        ],
+        "registeredRasterBands": 1,
+        "unattributedBands": 0
+      },
+      {
+        "board": 38,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "flow-38-light-page",
+            "round": "gate-color",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0112,
+            "overBands": 4,
+            "unattributed": 4,
+            "pass": false
+          },
+          {
+            "key": "flow-38-light-bar",
+            "round": "gate-color",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-38-scroll-1-light-page",
+            "round": "gate-count",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0096,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-38-light-page",
+            "raw": 0.0112,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-38-light-bar",
+            "raw": 0,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-38-scroll-1-light-page",
+            "raw": 0.0096,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "registeredRasterBands": 4,
+        "unattributedBands": 1
+      },
+      {
+        "board": 38,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "flow-38-dark-page",
+            "round": "gate-color",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.012,
+            "overBands": 6,
+            "unattributed": 6,
+            "pass": false
+          },
+          {
+            "key": "flow-38-dark-bar",
+            "round": "gate-color",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-38-scroll-1-dark-page",
+            "round": "gate-count",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0093,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-38-dark-page",
+            "raw": 0.012,
+            "overBands": 6,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-38-dark-bar",
+            "raw": 0,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-38-scroll-1-dark-page",
+            "raw": 0.0093,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "registeredRasterBands": 6,
+        "unattributedBands": 1
+      },
+      {
+        "board": 39,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "flow-39-light-page",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.007,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-39-bar-light-bar",
+            "round": "gate-bar",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0135,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-39-scroll-1-light-page",
+            "round": "gate-count",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0093,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-39-light-page",
+            "raw": 0.007,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-39-bar-light-bar",
+            "raw": 0.0135,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-39-scroll-1-light-page",
+            "raw": 0.0093,
+            "overBands": 2,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "registeredRasterBands": 1,
+        "unattributedBands": 2
+      },
+      {
+        "board": 39,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "flow-39-dark-page",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0075,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-39-bar-dark-bar",
+            "round": "gate-bar",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.013,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-39-scroll-1-dark-page",
+            "round": "gate-count",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0114,
+            "overBands": 3,
+            "unattributed": 3,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-39-dark-page",
+            "raw": 0.0075,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-39-bar-dark-bar",
+            "raw": 0.013,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-39-scroll-1-dark-page",
+            "raw": 0.0114,
+            "overBands": 3,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "registeredRasterBands": 3,
+        "unattributedBands": 2
+      },
+      {
+        "board": 40,
+        "theme": "light",
+        "pass": true,
+        "rawByRegion": [
+          {
+            "key": "flow-40-light-page",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0039,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-40-scroll-1-light-page",
+            "round": "gate-final",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0088,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-40-light-page",
+            "raw": 0.0039,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-40-scroll-1-light-page",
+            "raw": 0.0088,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          }
+        ],
+        "registeredRasterBands": 2,
+        "unattributedBands": 0
+      },
+      {
+        "board": 40,
+        "theme": "dark",
+        "pass": true,
+        "rawByRegion": [
+          {
+            "key": "flow-40-dark-page",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0046,
+            "overBands": 3,
+            "unattributed": 3,
+            "pass": false
+          },
+          {
+            "key": "flow-40-scroll-1-dark-page",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0085,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-40-dark-page",
+            "raw": 0.0046,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-40-scroll-1-dark-page",
+            "raw": 0.0085,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          }
+        ],
+        "registeredRasterBands": 4,
+        "unattributedBands": 0
+      },
+      {
+        "board": 41,
+        "theme": "light",
+        "pass": true,
+        "rawByRegion": [
+          {
+            "key": "flow-41-light-page",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0075,
+            "overBands": 3,
+            "unattributed": 3,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-41-light-page",
+            "raw": 0.0075,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true
+          }
+        ],
+        "registeredRasterBands": 3,
+        "unattributedBands": 0
+      },
+      {
+        "board": 41,
+        "theme": "dark",
+        "pass": true,
+        "rawByRegion": [
+          {
+            "key": "flow-41-dark-page",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.008,
+            "overBands": 4,
+            "unattributed": 4,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-41-dark-page",
+            "raw": 0.008,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          }
+        ],
+        "registeredRasterBands": 4,
+        "unattributedBands": 0
+      },
+      {
+        "board": 42,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "flow-42-light-page",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0334,
+            "overBands": 10,
+            "unattributed": 10,
+            "pass": false
+          },
+          {
+            "key": "flow-42-light-bar",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0148,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-1-light-page",
+            "round": "gate-final",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0127,
+            "overBands": 4,
+            "unattributed": 4,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-2-light-page",
+            "round": "gate-theme-both",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0166,
+            "overBands": 3,
+            "unattributed": 3,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-3-light-page",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0133,
+            "overBands": 4,
+            "unattributed": 4,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-4-light-page",
+            "round": "gate-final",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.015,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-42-light-page",
+            "raw": 0.0334,
+            "overBands": 10,
+            "unattributed": 8,
+            "pass": false
+          },
+          {
+            "key": "flow-42-light-bar",
+            "raw": 0.0148,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-42-scroll-1-light-page",
+            "raw": 0.0127,
+            "overBands": 4,
+            "unattributed": 3,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-2-light-page",
+            "raw": 0.0166,
+            "overBands": 3,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-3-light-page",
+            "raw": 0.0133,
+            "overBands": 4,
+            "unattributed": 2,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-4-light-page",
+            "raw": 0.015,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "registeredRasterBands": 9,
+        "unattributedBands": 15
+      },
+      {
+        "board": 42,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "flow-42-dark-page",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0336,
+            "overBands": 12,
+            "unattributed": 12,
+            "pass": false
+          },
+          {
+            "key": "flow-42-dark-bar",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0136,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-1-dark-page",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0128,
+            "overBands": 4,
+            "unattributed": 4,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-2-dark-page",
+            "round": "gate-theme-both",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0165,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-3-dark-page",
+            "round": "gate-placeholder",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0133,
+            "overBands": 4,
+            "unattributed": 4,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-4-dark-page",
+            "round": "gate-final",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0153,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-42-dark-page",
+            "raw": 0.0336,
+            "overBands": 12,
+            "unattributed": 9,
+            "pass": false
+          },
+          {
+            "key": "flow-42-dark-bar",
+            "raw": 0.0136,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-42-scroll-1-dark-page",
+            "raw": 0.0128,
+            "overBands": 4,
+            "unattributed": 3,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-2-dark-page",
+            "raw": 0.0165,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-3-dark-page",
+            "raw": 0.0133,
+            "overBands": 4,
+            "unattributed": 2,
+            "pass": false
+          },
+          {
+            "key": "flow-42-scroll-4-dark-page",
+            "raw": 0.0153,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "registeredRasterBands": 7,
+        "unattributedBands": 17
+      },
+      {
+        "board": 43,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "flow-43-light-page",
+            "round": "gate-last",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0332,
+            "overBands": 9,
+            "unattributed": 9,
+            "pass": false
+          },
+          {
+            "key": "flow-43-light-bar",
+            "round": "gate-last",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0148,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-1-light-page",
+            "round": "gate-last",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0127,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-2-light-page",
+            "round": "gate-fixed",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0067,
+            "overBands": 3,
+            "unattributed": 3,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-3-light-page",
+            "round": "gate-theme-both",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0247,
+            "overBands": 6,
+            "unattributed": 6,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-4-light-page",
+            "round": "gate-fixed",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0127,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-43-light-page",
+            "raw": 0.0332,
+            "overBands": 9,
+            "unattributed": 6,
+            "pass": false
+          },
+          {
+            "key": "flow-43-light-bar",
+            "raw": 0.0148,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-43-scroll-1-light-page",
+            "raw": 0.0127,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-2-light-page",
+            "raw": 0.0067,
+            "overBands": 3,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-3-light-page",
+            "raw": 0.0247,
+            "overBands": 6,
+            "unattributed": 2,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-4-light-page",
+            "raw": 0.0127,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false
+          }
+        ],
+        "registeredRasterBands": 11,
+        "unattributedBands": 12
+      },
+      {
+        "board": 43,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "flow-43-dark-page",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0333,
+            "overBands": 10,
+            "unattributed": 10,
+            "pass": false
+          },
+          {
+            "key": "flow-43-dark-bar",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0136,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-1-dark-page",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0128,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-2-dark-page",
+            "round": "gate-fixed",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0064,
+            "overBands": 3,
+            "unattributed": 3,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-3-dark-page",
+            "round": "gate-theme-both",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0248,
+            "overBands": 6,
+            "unattributed": 6,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-4-dark-page",
+            "round": "gate-fixed",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.013,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-43-dark-page",
+            "raw": 0.0333,
+            "overBands": 10,
+            "unattributed": 6,
+            "pass": false
+          },
+          {
+            "key": "flow-43-dark-bar",
+            "raw": 0.0136,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-43-scroll-1-dark-page",
+            "raw": 0.0128,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-2-dark-page",
+            "raw": 0.0064,
+            "overBands": 3,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-3-dark-page",
+            "raw": 0.0248,
+            "overBands": 6,
+            "unattributed": 3,
+            "pass": false
+          },
+          {
+            "key": "flow-43-scroll-4-dark-page",
+            "raw": 0.013,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false
+          }
+        ],
+        "registeredRasterBands": 10,
+        "unattributedBands": 13
+      },
+      {
+        "board": 44,
+        "theme": "light",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "flow-44-light-page",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0334,
+            "overBands": 10,
+            "unattributed": 10,
+            "pass": false
+          },
+          {
+            "key": "flow-44-light-bar",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0086,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-44-scroll-1-light-page",
+            "round": "gate-theme-both",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0133,
+            "overBands": 4,
+            "unattributed": 4,
+            "pass": false
+          },
+          {
+            "key": "flow-44-scroll-2-light-page",
+            "round": "gate-theme-both",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0076,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false
+          },
+          {
+            "key": "flow-44-scroll-3-light-page",
+            "round": "gate-polish",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0078,
+            "overBands": 4,
+            "unattributed": 4,
+            "pass": false
+          },
+          {
+            "key": "flow-44-scroll-4-light-page",
+            "round": "gate-fixed",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0142,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-44-light-page",
+            "raw": 0.0334,
+            "overBands": 10,
+            "unattributed": 8,
+            "pass": false
+          },
+          {
+            "key": "flow-44-light-bar",
+            "raw": 0.0086,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-44-scroll-1-light-page",
+            "raw": 0.0133,
+            "overBands": 4,
+            "unattributed": 3,
+            "pass": false
+          },
+          {
+            "key": "flow-44-scroll-2-light-page",
+            "raw": 0.0076,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-44-scroll-3-light-page",
+            "raw": 0.0078,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-44-scroll-4-light-page",
+            "raw": 0.0142,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "registeredRasterBands": 10,
+        "unattributedBands": 12
+      },
+      {
+        "board": 44,
+        "theme": "dark",
+        "pass": false,
+        "rawByRegion": [
+          {
+            "key": "flow-44-dark-page",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0336,
+            "overBands": 12,
+            "unattributed": 12,
+            "pass": false
+          },
+          {
+            "key": "flow-44-dark-bar",
+            "round": "gate-theme-night",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.009,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-44-scroll-1-dark-page",
+            "round": "gate-theme-both",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0134,
+            "overBands": 4,
+            "unattributed": 4,
+            "pass": false
+          },
+          {
+            "key": "flow-44-scroll-2-dark-page",
+            "round": "gate-theme-both",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0073,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-44-scroll-3-dark-page",
+            "round": "gate-placeholder",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0076,
+            "overBands": 4,
+            "unattributed": 4,
+            "pass": false
+          },
+          {
+            "key": "flow-44-scroll-4-dark-page",
+            "round": "gate-fixed",
+            "rawRecomputedWithoutAttribution": true,
+            "raw": 0.0145,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "replayByRegion": [
+          {
+            "key": "flow-44-dark-page",
+            "raw": 0.0336,
+            "overBands": 12,
+            "unattributed": 9,
+            "pass": false
+          },
+          {
+            "key": "flow-44-dark-bar",
+            "raw": 0.009,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-44-scroll-1-dark-page",
+            "raw": 0.0134,
+            "overBands": 4,
+            "unattributed": 3,
+            "pass": false
+          },
+          {
+            "key": "flow-44-scroll-2-dark-page",
+            "raw": 0.0073,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          },
+          {
+            "key": "flow-44-scroll-3-dark-page",
+            "raw": 0.0076,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true
+          },
+          {
+            "key": "flow-44-scroll-4-dark-page",
+            "raw": 0.0145,
+            "overBands": 1,
+            "unattributed": 1,
+            "pass": false
+          }
+        ],
+        "registeredRasterBands": 9,
+        "unattributedBands": 14
+      }
+    ],
+    "rawProvenance": "native-final recomputes every raw comparison with no attributions from the immutable gate PNG crops. This includes the last count round, which originally ran with the existing attribution file. Original round results and untouched3x screenshots are retained separately; replay-final applies only the85 qualified registrations."
+  },
+  "dataWiring": {
+    "goal": "Existing listIntakes, goalKind debounce800ms/min6, createIntake/source task/idempotency key; monthly and active quota block creation but retain inputs/resume. Manual goal kind is retained until actor/server identity changes. Same-payload network retries reuse the intake key.",
+    "flowReads": "Existing getIntake + getDraft only when needed; focused, authenticated, online actor/server/language/intake scope. Existing server drafting state polls at most10 times, every3 seconds, without issuing generation.",
+    "writes": [
+      "confirmBlock(purpose) then questions after explicit purpose action",
+      "answers then makeDraft after explicit submission",
+      "makeDraft retry after explicit action",
+      "fix and redraft with existing keys, quota and confirmation",
+      "confirm with unchanged receipt navigation and existing adjustmentsOf/revision contract"
+    ],
+    "localEdits": "Existing adjustAllocation/adjustTargetCount/toggleType/adjustTotals. No write for steppers, answers or typing. Sum must equal100; final person type cannot be removed. AI change badges follow accepted exact/prefix personTypes paths; manual allocation highlights do not invent an AI change.",
+    "scope": "Old reads, editor receipts, saved reload callbacks and deferred redraft confirmations cannot cross actor/session/server scope. Identity changes discard private local goal/type and flow revision text/editor state.",
+    "missingData": [
+      "No invented rung time ranges, sources, confidence, summary, company, role origin or profile补足 action. Missing blocks are omitted; actual draft premises are shown as available profile information.",
+      "Unsupported me/team background editors, review/v2/manual/planned/confirmed/unknown-goal states retain existing screens until their designs and routing are aligned."
+    ],
+    "registrations": "Append-only showcase route/coverage, device-only offline inventory, 44 static API consumer surface tuples, and120 domain copy kinds; production online-only policies and resolvers unchanged.",
+    "languages": "120 matching keys in ja/zh/en; no protected locale index edits."
+  },
+  "routes": {
+    "productionCutovers": [],
+    "showcase": "/showcase/ns/task-plan-flow?board=37..44&y=...",
+    "oldEntryParameters": "Preserved by retaining production routes; candidate receipt href behavior is covered with stubs. Production route alignment is not claimed.",
+    "retained": [
+      "PlanGoalInput and PlanFlowScreen production routes pending pixel acceptance",
+      "PlanFlowScreen retained for existing me/team and unsupported flow states",
+      "PlanManualEditScreen retained: no separate manual-edit board supplied; existing callers still present",
+      "PlanPremiseCard retained as real premise editor"
+    ],
+    "deleted": []
+  },
+  "verification": {
+    "baseline": "50/50 existing plan tests before implementation: baseline.log",
+    "final": "75/75 (50 legacy +25 C5) in tests-final-suite.log; all paid actions and network responses stubbed.",
+    "scopeRedGreen": [
+      "scope-red.log: old callbacks and deferred confirmations reproduced pre-fix",
+      "scope-private-instruction-red.log: prior-account instruction survives identity change before reset",
+      "scope-private-instruction-green.log and tests-final-suite.log after reset"
+    ],
+    "typecheck": "types-scope-final.log: only pre-existing tests/ios-scene-lifecycle-config.test.ts(47,16) entry possibly undefined; no C5 errors",
+    "hardcoded": "hardcoded-own-final.json: all four C5 runtime files zero",
+    "readAudit": "read-audit-delivery.json: C5 44 omissions before registration ->0; global25 other omissions +1 invalid remain",
+    "registration": "registration-final.log:22/23; sole no-hardcoded-copy failure outside C5 (host-center6/14, agent-ledger46>42)",
+    "copyQA": {
+      "entries": 120,
+      "issuesByRule": {
+        "length": 1,
+        "tone": 18,
+        "untranslated": 6
+      },
+      "policy": "Chinese number/placeholder whitespace warnings were fixed. JA source-exact nav/tone warnings are retained; identical valid Chinese/Japanese terms are not renamed to silence the heuristic. No validation rules or copy kinds relaxed."
+    },
+    "graph": "Full raw detect_changes(scope all) completed:357 changed symbols,49 files,20 affected processes,CRITICAL;290 symbols belong to C5. Full array count357 matches summary, no partial/truncated/error flags. Scope all includes parallel sessions; no LOW all-clear is claimed. Index global process/dynamic-dispatch caps remain documented. See detect-final-raw.json and graph-check.json.",
+    "paidAI": 0,
+    "productionWrites": 0,
+    "pushOrDeploy": false,
+    "graphReview": {
+      "scope": "all",
+      "summary": {
+        "changed_count": 357,
+        "affected_count": 20,
+        "changed_files": 49,
+        "risk_level": "critical"
+      },
+      "fullChangedArray": 357,
+      "partialOrTruncatedFlags": [],
+      "ownedChangedSymbols": 290,
+      "ownedSymbolsByFile": {
+        "repos/orbit-app/app/showcase/ns/task-plan-flow.tsx": 1,
+        "repos/orbit-app/docs/offline/page-inventory.md": 4,
+        "repos/orbit-app/scripts/page-offline-inventory.ts": 1,
+        "repos/orbit-app/src/data/offline-read/route-domain-inventory.ts": 1,
+        "repos/orbit-app/src/i18n/copy-kinds.ts": 1,
+        "repos/orbit-app/src/i18n/en/taskPlanFlowNs.ts": 2,
+        "repos/orbit-app/src/i18n/ja/taskPlanFlowNs.ts": 2,
+        "repos/orbit-app/src/i18n/zh/taskPlanFlowNs.ts": 2,
+        "repos/orbit-app/src/ns/pages/task-plan-flow/NsPlanFlowScreen.tsx": 50,
+        "repos/orbit-app/src/ns/pages/task-plan-flow/NsPlanFlowView.tsx": 69,
+        "repos/orbit-app/src/ns/pages/task-plan-flow/NsPlanGoalScreen.tsx": 43,
+        "repos/orbit-app/src/ns/pages/task-plan-flow/ns-task-plan-flow-model.ts": 92,
+        "repos/orbit-app/src/view-models/app-routes.ts": 1,
+        "repos/orbit-app/tests/app-wide-route-coverage.test.ts": 1,
+        "repos/orbit-app/tests/ns-task-plan-flow-model.test.ts": 6,
+        "repos/orbit-app/tests/ns-task-plan-flow-screen.test.tsx": 14
+      },
+      "ownedFunctions": [
+        "NsPlanFlowShowcase",
+        "NsPlanFlowScreen",
+        "applyIntake",
+        "applyDraft",
+        "read",
+        "timer",
+        "write",
+        "makeDraft",
+        "answer",
+        "answerText",
+        "answers",
+        "back",
+        "confirm",
+        "count",
+        "create",
+        "editBackground",
+        "editPremise",
+        "fix",
+        "goal",
+        "info",
+        "kind",
+        "points",
+        "purpose",
+        "redraft",
+        "remove",
+        "resume",
+        "retry",
+        "source",
+        "back",
+        "PlanHead",
+        "PlanTypeIcon",
+        "FlowText",
+        "NsPlanFlowView",
+        "t",
+        "button",
+        "FlowGoalAction",
+        "FlowSmallAction",
+        "FlowAlert",
+        "FixAction",
+        "FlowOffButton",
+        "mixColors",
+        "Numbered",
+        "Note",
+        "Input",
+        "Pick",
+        "Known",
+        "t",
+        "KV",
+        "Premise",
+        "t",
+        "Tag",
+        "Stepper",
+        "useFlowStyles",
+        "NsPlanGoalScreen",
+        "timer",
+        "create",
+        "answer",
+        "answerText",
+        "answers",
+        "back",
+        "confirm",
+        "count",
+        "create",
+        "editBackground",
+        "editPremise",
+        "fix",
+        "fixText",
+        "info",
+        "kind",
+        "level",
+        "points",
+        "purpose",
+        "redraft",
+        "remove",
+        "resume",
+        "retry",
+        "source",
+        "flowText",
+        "flowKindLabel",
+        "flowAnswers",
+        "flowQuestions",
+        "flowKnown",
+        "t",
+        "state",
+        "flowDraft",
+        "t",
+        "open"
+      ],
+      "rawResult": "detect-final-raw.json",
+      "caveat": "Scope all includes other sessions. Global index process caps and unresolved dynamic dispatch are documented; an absent process is not evidence of no impact. The last typography-only edit alters no symbol names, calls, imports, branches or dependencies."
+    },
+    "postTypography": "25/25 C5 model and interaction tests passed after the final17pt normal-line-box correction (own-final-verification.log)."
+  },
+  "needsFromShared": [
+    {
+      "action": "Correct punctuation trimming for full-width colon followed by opening quote",
+      "paths": [
+        "src/ns/NsText.tsx",
+        "src/components/ui/Text.tsx"
+      ],
+      "evidence": [
+        "example-design.png",
+        "example-app@3x.png"
+      ],
+      "impact": "42/43 AI example line wraps differently; cannot classify as raster."
+    },
+    {
+      "action": "Correct or expose native inline-attachment baseline alignment for rich NsText",
+      "paths": [
+        "modules/orbit-text-leading/ios/OrbitTextLeading.m",
+        "src/ns/NsText.tsx"
+      ],
+      "evidence": [
+        "summary-design.png",
+        "summary-app@3x.png",
+        "native-final/component-measurements.json"
+      ],
+      "impact": "Only lines containing reference attachments move4 device pixels. Native leading explicitly excludes attachments; attempted height adjustment did not correct the text baseline and was reverted."
+    },
+    {
+      "action": "Provide query-aware full-screen tab visibility for /task?seg=plan&new=1",
+      "paths": [
+        "app/_layout.tsx",
+        "src/components/OrbitTabBar.tsx"
+      ],
+      "impact": "Current pathname-only policy cannot distinguish plan list and goal creation on /task; D07 covered-tab hooks are not used as a permanent workaround."
+    },
+    {
+      "action": "Review unqualified 2–4 device pixel font/SVG/half-point residues with shared text/native rendering owners; remeasure before any raster acceptance",
+      "evidence": [
+        "task-plan-flow-raster-3x.json",
+        "native-final/component-measurements.json"
+      ],
+      "impact": "Includes Known count/status, footer label advances and ordinary glyph/SVG contours. These are measured residuals, not all proven to have the same shared root cause; no per-string compensation or blanket waiver applied."
+    }
+  ],
+  "otherEndImpact": "No Web/API/contract changes. Coordinator owns bridge ledger update; route and shared-render dependencies above must be resolved before claiming cross-end business alignment.",
+  "deviations": [
+    "Source boards depict confirmed me/team and a single local adjustment flow; unsupported old editing states remain on existing screens rather than inventing new designs."
+  ],
+  "notDone": [
+    "Strict light/dark acceptance for all boards37–44; exact failures and remaining bands listed per board/theme.",
+    "Production goal/flow/manual route cutover and eventual old-screen deletion, gated by visual acceptance and root tab-visibility support."
+  ]
+}

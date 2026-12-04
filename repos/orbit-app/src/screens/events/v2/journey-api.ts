@@ -91,3 +91,8 @@ export function useJourneyApi(): JourneyApi {
   const client = useOrbitApiClient();
   return useMemo(() => createJourneyApi(client, readJourney), [client]);
 }
+
+/** B2: retry the same explicit confirmation with the caller's receipt key. Existing API consumers are unchanged. */
+export function confirmAfterWithKey(client: OrbitApiClient, eventId: string, items: EventAfterConfirmInput['items'], idempotencyKey: string) {
+  return readJourney(client.post<unknown>(`/api/events/${encodeURIComponent(eventId)}/after/confirm`, { body: { idempotencyKey, items } }), eventAfterConfirmResultSchema as ZodType<EventAfterConfirmResult>);
+}

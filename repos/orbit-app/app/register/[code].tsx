@@ -1,10 +1,10 @@
 import { withOnlineOnlyRoute } from "../../src/components/OnlineOnlyBoundary";
 import { withOrbitPrivateRoute } from "../../src/components/OrbitRouteAccessBoundary";
-import { RegisterCodePage } from "../../src/screens/events/v2/RegisterCodePage";
+import { NsEventRegisterCodeScreen } from "../../src/ns/pages/event-detail/NsEventRegisterCodeScreen";
 
-// R27 参加コード着地：查到活动 → 参加登録；查不到 → 重新输入。Online-only: the code is resolved on the server.
+// B1 NS registration code landing.Online-only: the code is resolved on the server.
 function RegisterCodeRoute() {
-  return <RegisterCodePage />;
+  return <NsEventRegisterCodeScreen />;
 }
 
 export default withOrbitPrivateRoute(withOnlineOnlyRoute(RegisterCodeRoute));

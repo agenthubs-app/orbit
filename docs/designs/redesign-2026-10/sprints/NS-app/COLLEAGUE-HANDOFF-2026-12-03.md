@@ -74,7 +74,7 @@
 | 5 | ~~C5 プランを作る 37–44~~ **12-03 晚改归主机**（你跳过；别碰 `src/ns/pages/task-plan-flow/`、`app/plans/flow/**`、`app/plans/drafts/**`） | |
 | 6 | ~~B1 / B 13–26 / B 40–45~~ **12-04 00:10 改归主机**（用户要两边对半分） | 你跳过；别碰 `src/ns/pages/event-detail*`、`src/ns/pages/events-venue*`、`src/ns/pages/events-after*`、`app/events/[id]/**`（`operations` 除外，那是你的 E4） |
 | 7 | ~~F App 独有 1–8~~ **12-04 00:10 改归主机** | 你跳过；别碰 `src/ns/pages/app-diff*` |
-| 8 | D 组主机原留的 41–48、79–90；E 15–23 引导 | **先问李**：这些和主机上别的会话未提交的资料 / 引导改动重叠，等那边提交后再做 |
+| 8 | ~~D 组 41–48、79–90；E 15–23 引导~~ **12-04 09:40 归主机**（11-28 匹配字段改动已提交，排在主机 F 之后：G1 = 引导 15–23 + 面談・マッチング確認 79–85，G2 = ホーム編集 41–42/86–90 + 設定一覧・プロフィール 43–48） | 你跳过；别碰 `src/screens/profile/**`、`src/screens/me/**`、`app/profile/**`、`src/ns/pages/settings/**` |
 
 主机合并完 C4 / A3 / 你的 E1–E2 并推上 `chat-agent` 后会通知李；之后你**可以直接往 `chat-agent` 推**（先 `git fetch && git merge --no-edit origin/chat-agent`，不 rebase、不强推），不必再走 `app-ns-colleague` 分支。
 

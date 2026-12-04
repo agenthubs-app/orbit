@@ -4,6 +4,7 @@ import { normalizeOrbitApiBaseUrl } from "../api/base-url";
 import { isSeniorityLevelValue } from "../api/compute/seniority-group";
 import { isDefaultReturnHref, returnHref } from "../view-models/return-href";
 import { EMPTY_BASIC, ONBOARDING_STEPS, type BasicDraft, type OnboardingStep } from "../view-models/profile-onboarding";
+import { parseMatchDraft, type MatchDraft } from "../view-models/profile-match-fields";
 
 const RETURN_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -27,6 +28,8 @@ export interface OnboardingDraft {
   marks: Partial<Record<OnboardingMarkedField, OnboardingMark>>;
   /** How much the last scan filled in: off the card, and inferred. */
   scan: { card: number; ai: number } | null;
+  /** 2026-11-28 匹配资料（第①步）；旧草稿没有。 */
+  match?: MatchDraft;
 }
 
 export type OnboardingVerdict = "required" | "clear";
@@ -61,6 +64,7 @@ export function parseOnboardingDraft(raw: string | null): OnboardingDraft | null
       goals: list(value.goals), focus: text(value.focus), offer: list(value.offer), seek: list(value.seek), topics: list(value.topics),
       bio: text(value.bio), headline: text(value.headline), marks,
       scan: scan && typeof scan.card === "number" && typeof scan.ai === "number" ? { card: scan.card, ai: scan.ai } : null,
+      ...(parseMatchDraft(value.match) ? { match: parseMatchDraft(value.match)! } : {}),
     };
   } catch {
     return null;

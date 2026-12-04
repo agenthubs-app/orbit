@@ -6,7 +6,8 @@
  */
 import { AI_MONTHLY_LIMIT_CODE, aiLimitDetailOf, CARD_SCAN_LIMIT_CODE, type AiLimitDetail } from "./ai-limit";
 import type { OrbitApiClient } from "./client";
-import type { ManualProfileContract } from "./contract/profile";
+import type { ManualProfileContract, ProfileMatchFieldsContract } from "./contract/profile";
+import { matchFieldsHold } from "../view-models/profile-match-fields";
 import type { OwnCardScanContract, ProfileAutofillInferenceContract, ProfileAutofillInferenceRequestContract } from "./contract/profile-autofill";
 import { isSeniorityLevelValue, type SeniorityLevelValue } from "./compute/seniority-group";
 import { isIndustryIdCode, validateIndustrySelection } from "./domain/industries";
@@ -27,7 +28,9 @@ export type OnboardingProfileFields = Partial<Pick<ManualProfileContract,
   "birthDate" | "displayName" | "organization" | "primaryIndustryId" | "role" | "secondaryIndustryId"
   | "handles" | "homeMarket" | "relationshipGoal" | "offering" | "seeking" | "topics" | "bio" | "headline">>
   /** null clears the level; leaving it out keeps the saved one. */
-  & { seniorityLevel?: SeniorityLevelValue | null };
+  & { seniorityLevel?: SeniorityLevelValue | null }
+  /** 2026-11-28 匹配资料：送了的项都变「已确认」，null 清空（profile-match-fields.matchFieldsUpdate）。 */
+  & { matchFields?: Record<string, unknown> };
 
 function failure(result: ApiResult<unknown>): OnboardingFailure {
   return { ok: false, kind: !result.success && result.error.code === "ORBIT_APP_NETWORK_ERROR" ? "offline" : "failed" };
@@ -47,7 +50,9 @@ export async function readOnboardingProfile(client: OrbitApiClient): Promise<{ o
 function readbackMatches(fields: OnboardingProfileFields, detail: ProfileDetail): boolean {
   const saved = detail.profile as Record<string, unknown> | null;
   if (!saved) return false;
-  return Object.entries(fields).every(([key, value]) => JSON.stringify(saved[key] ?? null) === JSON.stringify(value ?? null));
+  return Object.entries(fields).every(([key, value]) => key === "matchFields"
+    ? matchFieldsHold(value as Record<string, unknown>, saved.matchFields as ProfileMatchFieldsContract | undefined)
+    : JSON.stringify(saved[key] ?? null) === JSON.stringify(value ?? null));
 }
 
 /**

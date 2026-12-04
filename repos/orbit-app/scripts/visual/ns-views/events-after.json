@@ -1,0 +1,238 @@
+{
+  "attribution": "events-after-attribution.json",
+  "views": [
+    {
+      "id": "ea-22",
+      "design": "events-detail-mobile.html",
+      "board": "b22",
+      "path": "/showcase/ns/events-after?board=22",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            648
+          ],
+          "app": [
+            47,
+            648
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-22-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b22",
+      "path": "/showcase/ns/events-after?board=22&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            604,
+            418
+          ],
+          "app": [
+            107,
+            418
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            1058,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-23",
+      "design": "events-detail-mobile.html",
+      "board": "b23",
+      "path": "/showcase/ns/events-after?board=23",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-23-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b23",
+      "path": "/showcase/ns/events-after?board=23&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            604,
+            620
+          ],
+          "app": [
+            107,
+            620
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-23-y1070",
+      "design": "events-detail-mobile.html",
+      "board": "b23",
+      "path": "/showcase/ns/events-after?board=23&y=1070",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1174,
+            466
+          ],
+          "app": [
+            107,
+            466
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            1676,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-25",
+      "design": "events-detail-mobile.html",
+      "board": "b25",
+      "path": "/showcase/ns/events-after?board=25",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-25-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b25",
+      "path": "/showcase/ns/events-after?board=25&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            604,
+            451
+          ],
+          "app": [
+            107,
+            451
+          ]
+        },
+        {
+          "name": "tab",
+          "design": [
+            1091,
+            62
+          ],
+          "app": [
+            740,
+            62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-26",
+      "design": "events-detail-mobile.html",
+      "board": "b26",
+      "path": "/showcase/ns/events-after?board=26",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            897,
+            84
+          ],
+          "app": [
+            744,
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea-26-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b26",
+      "path": "/showcase/ns/events-after?board=26&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            604,
+            227
+          ],
+          "app": [
+            107,
+            227
+          ]
+        }
+      ]
+    }
+  ]
+}

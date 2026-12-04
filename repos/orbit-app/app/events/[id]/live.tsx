@@ -1,9 +1,19 @@
+import { useLocalSearchParams } from "expo-router";
+import { useCallback, useState } from "react";
 import { withOrbitPrivateRoute } from "../../../src/components/OrbitRouteAccessBoundary";
-import { VenuePage } from "../../../src/screens/events/v2/VenuePage";
+import { eventRouteParam } from "../../../src/ns/pages/event-detail/ns-event-detail-model";
+import { NsEventsVenueScreen } from "../../../src/ns/pages/events-venue/NsEventsVenueScreen";
+import { NsEventsVenueRecordScreen } from "../../../src/ns/pages/events-venue-record/NsEventsVenueRecordScreen";
 
-// R27 会場モード（b2 #26–#35）。LF2: the server answer, with the last answer kept per event (page copy event-venue) for offline reading; exchanges need a connection.
+// Unmount the live controller and its polling when this event ends.
 function EventVenueRoute() {
-  return <VenuePage />;
+  const params = useLocalSearchParams<{ id?: string | string[]; record?: string | string[] }>();
+  const id = eventRouteParam(params.id);
+  const [endedId, setEndedId] = useState<string | null>(null);
+  const onRecord = useCallback(() => setEndedId(id), [id]);
+  return eventRouteParam(params.record) === "1" || endedId === id
+    ? <NsEventsVenueRecordScreen />
+    : <NsEventsVenueScreen onRecord={onRecord} />;
 }
 
 export default withOrbitPrivateRoute(EventVenueRoute);

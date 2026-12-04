@@ -15,7 +15,7 @@ import { useOrbitApiBaseUrl } from "../../../api/ApiBaseUrlProvider";
 import { useOrbitAuthSession } from "../../../api/AuthSessionProvider";
 import { encodeDirectScanImage } from "../../../api/batch-images";
 import type { IndustryIdCode, SecondaryIndustryIdCode } from "../../../api/contract/industries";
-import type { ProfileOnboardingProgressCommandContract } from "../../../api/contract/profile";
+import type { ProfileMatchFieldCode, ProfileMatchFieldsContract, ProfileOnboardingProgressCommandContract } from "../../../api/contract/profile";
 import { PROFILE_CONTACT_METHODS, profileContactMethods } from "../../../api/compute/profile-contact-methods";
 import { SENIORITY_LEVELS, SENIORITY_LEVEL_LABELS, type SeniorityLevelValue } from "../../../api/compute/seniority-group";
 import { INDUSTRY_CATALOG, listSecondaryIndustries } from "../../../api/domain/industries";
@@ -70,13 +70,17 @@ import {
 import { PersonalScheduleDateTimePicker } from "../../schedule/PersonalScheduleDateTimePicker";
 import { KitButton, MissLine, OnboardingFrame, PickList, OnboardingProgress, OnboardingTopBar, OnceNotice, useOnboardingStyles } from "./OnboardingParts";
 import { regionDisplay } from "./region-display";
+import { MATCH_FIELD_ERROR, MATCH_FIELD_LABEL } from "../match/MatchFieldsGroup";
+import { EMPTY_MATCH, matchDraftFromProfile, matchFieldsHold, matchFieldsUpdate, type MatchDraft } from "../../../view-models/profile-match-fields";
 import { GoalsStep, IntroStep, ProfileStep, SheetRow, type IntroStatus, type IntroTone, type Marks, type ScanState, type TextKey } from "./OnboardingSteps";
 
 type View_ = "loading" | "loadError" | OnboardingStep;
 type Notice = "failed" | "offline" | "conflict" | null;
 
 const STEP_NAME: Record<OnboardingStep, MessageKey> = { profile: "onboarding.v3.step.profile", goals: "onboarding.v3.step.goals", intro: "onboarding.v3.step.intro" };
-const MISSING_NAME: Record<OnboardingMissingField, MessageKey> = {
+const MATCH_CODES: readonly string[] = ["identity", "businessCategoryIds", "sellsTo", "customerIndustryIds", "investStages"];
+const isMatchField = (field: OnboardingMissingField): field is ProfileMatchFieldCode => MATCH_CODES.includes(field);
+const MISSING_NAME: Record<Exclude<OnboardingMissingField, ProfileMatchFieldCode>, MessageKey> = {
   name: "onboarding.v3.name", primaryIndustry: "onboarding.v3.primaryIndustry", secondaryIndustry: "onboarding.v3.secondaryIndustry", goals: "onboarding.v3.missGoalsName", intro: "onboarding.v3.bio",
   contact: "onboarding.v3.contactName", birthDate: "onboarding.v3.birthDate",
 };
@@ -131,6 +135,7 @@ export function ProfileOnboardingScreen({ next }: { next?: string | string[] | u
   const [repair, setRepair] = useState<{ birthDate: boolean; carriedName?: string } | null>(null);
   const [detail, setDetail] = useState<ProfileDetail | null>(null);
   const [basic, setBasic] = useState<BasicDraft>(EMPTY_BASIC);
+  const [match, setMatch] = useState<MatchDraft>(EMPTY_MATCH);
   const [goals, setGoals] = useState<string[]>([]);
   const [focus, setFocus] = useState("");
   const [horizon, setHorizon] = useState("");
@@ -204,7 +209,7 @@ export function ProfileOnboardingScreen({ next }: { next?: string | string[] | u
     const profile = result.detail.profile;
     const confirmed = progress.progress?.lastConfirmedScreen ?? 0;
     const savedGoal = onboardingGoals(profile?.relationshipGoal ?? "");
-    const saved = { basic: basicDraftFromProfile(profile), goals: [...savedGoal.goals], bio: profile?.bio ?? "" };
+    const saved = { basic: basicDraftFromProfile(profile), goals: [...savedGoal.goals], bio: profile?.bio ?? "", match: matchDraftFromProfile(profile?.matchFields) };
     if (progress.legacyRepair) {
       setRepair({ birthDate: Boolean(saved.basic.birthDate && !isValidProfileBirthDate(saved.basic.birthDate, today)), carriedName: saved.basic.name });
       setDetail(result.detail);
@@ -221,6 +226,7 @@ export function ProfileOnboardingScreen({ next }: { next?: string | string[] | u
     const values = { basic: from("profile")?.basic ?? saved.basic, goals: from("goals")?.goals ?? saved.goals, bio: from("intro")?.bio ?? saved.bio };
     setDetail(result.detail);
     setBasic(values.basic);
+    setMatch(from("profile")?.match ?? saved.match);
     setGoals(values.goals); setFocus(from("goals")?.focus ?? savedGoal.focus); setHorizon(savedGoal.horizon);
     setOffer(from("goals")?.offer ?? [...(profile?.offering ?? [])]);
     setSeek(from("goals")?.seek ?? [...(profile?.seeking ?? [])]);
@@ -243,7 +249,7 @@ export function ProfileOnboardingScreen({ next }: { next?: string | string[] | u
 
   // ── Draft on this device ──
   const draft: OnboardingDraft | null = repair || view === "loading" || view === "loadError" ? null : {
-    step: view, updatedAt: detail?.profile?.updatedAt ?? null, basic, goals, focus, offer, seek, topics, bio, headline, marks,
+    step: view, updatedAt: detail?.profile?.updatedAt ?? null, basic, match, goals, focus, offer, seek, topics, bio, headline, marks,
     scan: scan.kind === "done" ? { card: scan.card, ai: scan.ai } : null,
   };
   const draftText = draft ? JSON.stringify(draft) : null;
@@ -328,8 +334,9 @@ export function ProfileOnboardingScreen({ next }: { next?: string | string[] | u
     const handles = Object.fromEntries(HANDLE_KEYS.filter(key => merged[key]).map(key => [key, merged[key]!]));
     const contacts = saved || Object.keys(handles).length ? { handles } : {};
     return {
+      // 行业不再单独问：服务端由主营细类带出（只送细类、不送行业）。
       birthDate: basic.birthDate || null, displayName: basic.name.trim(), organization: basic.company.trim(),
-      primaryIndustryId: basic.primaryIndustryId as IndustryIdCode, role: basic.title.trim(), secondaryIndustryId: basic.secondaryIndustryId as SecondaryIndustryIdCode, homeMarket: basic.homeMarket.trim(),
+      role: basic.title.trim(), homeMarket: basic.homeMarket.trim(), matchFields: matchFieldsUpdate(match),
       ...(basic.seniorityLevel || detail?.profile?.seniorityLevel ? { seniorityLevel: basic.seniorityLevel || null } : {}), ...contacts,
     } as OnboardingProfileFields;
   }
@@ -348,7 +355,7 @@ export function ProfileOnboardingScreen({ next }: { next?: string | string[] | u
     return result.ok ? "failed" : result.kind;
   }
 
-  const missing = view === "loading" || view === "loadError" ? [] : onboardingMissing(view, { basic, goals, bio }, repair ? today : undefined);
+  const missing = view === "loading" || view === "loadError" ? [] : onboardingMissing(view, { basic, goals, bio, match }, repair ? today : undefined);
   const introBlocked = view === "intro" && introStatus === "generating";
   // UR-R：补资料页缺项点「保存」后才标；只有旧生日无效时一进来就标。
   const shown = attempted ? (introBlocked ? ["intro" as const] : missing) : repair ? missing.filter(field => field === "birthDate") : [];
@@ -361,6 +368,7 @@ export function ProfileOnboardingScreen({ next }: { next?: string | string[] | u
     if (field === "birthDate") return t("onboarding.v3.missBirthDate");
     if (field === "contact") return t("onboarding.v3.missContact");
     if (field === "goals") return t("onboarding.v3.missGoals");
+    if (isMatchField(field)) return t(MATCH_FIELD_ERROR(field));
     if (introBlocked) return t("onboarding.v3.missIntroGenerating");
     return bioCount.over ? t("onboarding.v3.bioTooLong", { limit: bioCount.limit }) : t("onboarding.v3.missIntro");
   };
@@ -368,7 +376,7 @@ export function ProfileOnboardingScreen({ next }: { next?: string | string[] | u
   const contactFormat = view === "profile" ? contactFormatProblem(basic) : null;
   const summaryOf = (fields: readonly OnboardingMissingField[]) => {
     if (contactFormat && fields.length === 1 && fields[0] === "contact") return t(contactFormat === "email" ? "onboarding.v3.checkEmailFormat" : "onboarding.v3.checkPhoneFormat");
-    const name = (field: OnboardingMissingField) => (field === "contact" && contactFormat ? t(contactFormat === "email" ? "onboarding.v3.emailFormatName" : "onboarding.v3.phoneFormatName") : t(MISSING_NAME[field]));
+    const name = (field: OnboardingMissingField) => (field === "contact" && contactFormat ? t(contactFormat === "email" ? "onboarding.v3.emailFormatName" : "onboarding.v3.phoneFormatName") : isMatchField(field) ? t(MATCH_FIELD_LABEL(field, match.identity)) : t(MISSING_NAME[field as keyof typeof MISSING_NAME]));
     return t("onboarding.v3.missing", { count: fields.length, fields: fields.map(name).join(t("onboarding.v3.missingSeparator")) });
   };
 
@@ -396,7 +404,9 @@ export function ProfileOnboardingScreen({ next }: { next?: string | string[] | u
     setSaving(true); setNotice(null); setMessage(null);
     try {
       const fields = fieldsFor(step);
-      const holds = (profile: ProfileDetail["profile"]) => profile !== null && Object.entries(fields).every(([key, value]) => JSON.stringify((profile as Record<string, unknown>)[key] ?? null) === JSON.stringify(value ?? null));
+      const holds = (profile: ProfileDetail["profile"]) => profile !== null && Object.entries(fields).every(([key, value]) => key === "matchFields"
+        ? matchFieldsHold(value as Record<string, unknown>, (profile as { matchFields?: ProfileMatchFieldsContract }).matchFields)
+        : JSON.stringify((profile as Record<string, unknown>)[key] ?? null) === JSON.stringify(value ?? null));
       if (!holds(detail.profile)) {
         const result = await saveOnboardingFields(client, fields, detail, () => `ios:onboarding:${Crypto.randomUUID()}`);
         if (!mounted.current) return;
@@ -511,16 +521,14 @@ export function ProfileOnboardingScreen({ next }: { next?: string | string[] | u
       if (!found.length) { setScan({ kind: "failed", message: t("onboarding.v3.scanFailed") }); return; }
       setBasic(current => ({
         ...current, ...Object.fromEntries(found.map(key => [key, read[key]])),
-        ...(card.industry ? { primaryIndustryId: card.industry.primary, secondaryIndustryId: card.industry.secondary } : {}),
         ...(card.seniorityLevel ? { seniorityLevel: card.seniorityLevel } : {}),
       }));
       setMarks(current => ({
         ...current, ...Object.fromEntries(found.map(key => [key, "card" as const])),
-        ...(card.industry ? { primaryIndustryId: "ai" as const, secondaryIndustryId: "ai" as const } : {}),
         ...(card.seniorityLevel ? { seniorityLevel: "ai" as const } : {}),
       }));
       cardHandles.current = card.handles.website ? { website: card.handles.website } : {};
-      setScan({ kind: "done", card: found.length, ai: (card.industry ? 2 : 0) + (card.seniorityLevel ? 1 : 0) });
+      setScan({ kind: "done", card: found.length, ai: card.seniorityLevel ? 1 : 0 });
       seniorityTouched.current = false;
       void infer({ displayName: card.name, organization: card.company, role: card.title, industry: card.industry });
     } catch {
@@ -542,12 +550,6 @@ export function ProfileOnboardingScreen({ next }: { next?: string | string[] | u
       ...(input.industry ? { primaryIndustryId: input.industry.primary, secondaryIndustryId: input.industry.secondary } : {}),
     }).catch(() => null);
     if (!mounted.current || !result) return;
-    const industry = result.industry;
-    if (industry && !input.industry && !latest.current.basic.primaryIndustryId) {
-      setBasic(current => ({ ...current, primaryIndustryId: industry.primary, secondaryIndustryId: industry.secondary }));
-      setMarks(current => ({ ...current, primaryIndustryId: "ai", secondaryIndustryId: "ai" }));
-      setScan(current => (current.kind === "done" ? { ...current, ai: current.ai + 2 } : current));
-    }
     const level = result.seniorityLevel;
     if (level && !latest.current.basic.seniorityLevel && !seniorityTouched.current) {
       setBasic(current => ({ ...current, seniorityLevel: level }));
@@ -681,7 +683,7 @@ export function ProfileOnboardingScreen({ next }: { next?: string | string[] | u
         </>}
         {view === "profile" ? (
           // UR-R12：补资料保存中，栏位变淡、不可改。
-          <View style={repair && saving ? styles.dim : undefined}><ProfileStep basic={basic} birthLabel={birthLabel} disabled={saving} errors={errors} inputs={inputs} marks={marks} onBirth={() => { Keyboard.dismiss(); setDateOpen(true); }} onClearBirth={() => setBasic(current => ({ ...current, birthDate: "" }))} onFieldLayout={onFieldLayout}
+          <View style={repair && saving ? styles.dim : undefined}><ProfileStep basic={basic} birthLabel={birthLabel} disabled={saving} errors={errors} inputs={inputs} marks={marks} onBirth={() => { Keyboard.dismiss(); setDateOpen(true); }} onClearBirth={() => setBasic(current => ({ ...current, birthDate: "" }))} onFieldLayout={onFieldLayout} match={match} onMatch={setMatch}
             onPick={key => { Keyboard.dismiss(); setPicker(key); }} onScan={source => void scanWith(source)} repair={repair} onText={(key, value) => { setBasic(current => ({ ...current, [key]: value })); unmark(key); }} scan={scan} /></View>
         ) : view === "goals" ? (
           <GoalsStep disabled={saving} error={errors.has("goals")} focus={focus} goals={goals} marks={marks} offer={offer} onFocus={setFocus} onGoal={(goal, selected) => setGoals(current => (selected ? current.filter(value => value !== selected) : toggleValue(current, goal, GOAL_LIMIT)))}

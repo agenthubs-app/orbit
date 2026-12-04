@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { EMPTY_MATCH } from "../src/view-models/profile-match-fields";
 import { profileDetailSchema } from "../src/api/profile-detail-contract";
 import {
   savedOptionLabel,
@@ -47,9 +48,13 @@ test("three steps sit on the server's five screens, both ways", () => {
 
 test("missing: name, industry, then detail; one goal; an introduction within its limit", () => {
   const basic = { ...EMPTY_BASIC, name: "林晓", lineId: "lin-line", primaryIndustryId: "technology_internet", secondaryIndustryId: "technology_internet.ai_data" } as const;
-  const draft = { basic, goals: [], bio: "" };
-  assert.deepEqual(onboardingMissing("profile", { ...draft, basic: EMPTY_BASIC }), ["name", "primaryIndustry", "contact"]);
-  assert.deepEqual(onboardingMissing("profile", { ...draft, basic: { ...basic, secondaryIndustryId: "" } }), ["secondaryIndustry"]);
+  const match = { ...EMPTY_MATCH, identity: "corporate", businessCategoryIds: ["kitchen_bath"], sellsTo: "business" } as const;
+  const draft = { basic, goals: [], bio: "", match: { ...match, businessCategoryIds: [...match.businessCategoryIds], customerIndustryIds: [], investStages: [], inferred: {} } };
+  // 2026-11-28：引导里「行业」「行业详细」换成匹配资料；身份未选时三项都列，客户行业选填。
+  assert.deepEqual(onboardingMissing("profile", { ...draft, basic: EMPTY_BASIC, match: EMPTY_MATCH }), ["name", "identity", "businessCategoryIds", "sellsTo", "contact"]);
+  assert.deepEqual(onboardingMissing("profile", { ...draft, match: { ...EMPTY_MATCH, identity: "investor" } }), ["customerIndustryIds", "investStages"]);
+  assert.deepEqual(onboardingMissing("profile", { ...draft, match: { ...EMPTY_MATCH, identity: "student" } }), []);
+  assert.deepEqual(onboardingMissing("profile", { ...draft, basic: { ...basic, secondaryIndustryId: "" } }), [], "the industry follows the business now");
   // UR-R repair: with no industry both are listed (「あと 2 項目：業界、業界の詳細」), and contact methods are not asked for.
   assert.deepEqual(onboardingMissing("profile", { ...draft, basic: { ...EMPTY_BASIC, name: "林晓" } }, "2026-11-27"), ["primaryIndustry", "secondaryIndustry"]);
   assert.deepEqual(onboardingMissing("profile", { ...draft, basic: { ...basic, name: "  " } }), ["name"]);
