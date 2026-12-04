@@ -6,6 +6,28 @@
 import { hostCopyKinds } from "./host-kinds";
 
 export const appCopyKinds: readonly (readonly [pattern: string, kind: string])[] = [
+  ["searchNs.placeholder", "placeholder"],
+  ["searchNs.empty", "label"],
+  ["searchNs.failed", "label"],
+  ["searchNs.retry", "button"],
+  ["searchNs.ask", "fullButton"],
+  ["iorbitStatesNs.picker", "dialogTitle"],
+  ["iorbitStatesNs.addPageContext", "label"],
+  ["iorbitStatesNs.searchOrigin", "label"],
+  ["iorbitStatesNs.noRecords", "label"],
+  ["iorbitStatesNs.noKinds", "label"],
+  ["iorbitStatesNs.unavailableKinds", "banner"],
+  ["iorbitStatesNs.reading", "label"],
+  ["iorbitStatesNs.web", "label"],
+  ["iorbitStatesNs.composing", "label"],
+  ["iorbitStatesNs.stop", "button"],
+  ["iorbitStatesNs.evidence", "label"],
+  ["iorbitStatesNs.evidenceOpen", "button"],
+  ["iorbitStatesNs.evidenceClose", "button"],
+  ["iorbitStatesNs.moveTo", "menu"],
+  ["iorbitStatesNs.copyForShare", "menu"],
+  ["iorbitStatesNs.keepRecords", "sentence"],
+  ["iorbitStatesNs.delete", "button"],
   // C4 メモ.
   ["taskMemoNs.add", "button"],
   ["taskMemoNs.edit", "button"],

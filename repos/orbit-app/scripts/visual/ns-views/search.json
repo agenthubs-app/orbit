@@ -1,0 +1,145 @@
+{
+  "attribution": "search-attribution.json",
+  "views": [
+    {
+      "id": "search-1",
+      "design": "overlays-settings-mobile.html",
+      "board": "b1",
+      "path": "/showcase/ns/search?board=1",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            391
+          ],
+          "app": [
+            47,
+            391
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "search-2",
+      "design": "overlays-settings-mobile.html",
+      "board": "b2",
+      "path": "/showcase/ns/search?board=2",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            521
+          ],
+          "app": [
+            47,
+            521
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "search-3",
+      "design": "overlays-settings-mobile.html",
+      "board": "b3",
+      "path": "/showcase/ns/search?board=3",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            616
+          ],
+          "app": [
+            47,
+            616
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "search-4",
+      "design": "overlays-settings-mobile.html",
+      "board": "b4",
+      "path": "/showcase/ns/search?board=4",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            247
+          ],
+          "app": [
+            47,
+            247
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "search-5",
+      "design": "overlays-settings-mobile.html",
+      "board": "b5",
+      "path": "/showcase/ns/search?board=5",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            351
+          ],
+          "app": [
+            47,
+            351
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "search-6",
+      "design": "overlays-settings-mobile.html",
+      "board": "b6",
+      "path": "/showcase/ns/search?board=6",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            247
+          ],
+          "app": [
+            47,
+            247
+          ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "search-7",
+      "design": "overlays-settings-mobile.html",
+      "board": "b7",
+      "path": "/showcase/ns/search?board=7",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            408
+          ],
+          "app": [
+            47,
+            408
+          ]
+        }
+      ],
+      "designSnap": true
+    }
+  ]
+}
