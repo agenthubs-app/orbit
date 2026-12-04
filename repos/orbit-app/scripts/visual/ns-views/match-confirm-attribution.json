@@ -1,0 +1,43 @@
+{
+  "mc-82-light-sheet": {
+    "0": "[raster] 带0 原稿 b82 y=370–400pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0532）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.034）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-light-2-bm.txt",
+    "1": "[raster] 带1 原稿 b82 y=400–430pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0303）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.006）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-light-2-bm.txt",
+    "8": "[raster] 带8 原稿 b82 y=610–640pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0314）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.069）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-light-2-bm.txt"
+  },
+  "mc-83-light-sheet": {
+    "0": "[raster] 带0 原稿 b83 y=142–172pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0532）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.034）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-light-2-bm.txt",
+    "1": "[raster] 带1 原稿 b83 y=172–202pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0303）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.006）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-light-2-bm.txt",
+    "8": "[raster] 带8 原稿 b83 y=382–412pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0226）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.051）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-light-2-bm.txt"
+  },
+  "mc-84-light-sheet": {
+    "0": "[raster] 带0 原稿 b84 y=352–382pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0533）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.034）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-light-2-bm.txt",
+    "1": "[raster] 带1 原稿 b84 y=382–412pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0303）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.006）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-light-2-bm.txt",
+    "14": "[raster] 带14 原稿 b84 y=772–802pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.026）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.012）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-light-2-bm.txt"
+  },
+  "mc-85-light-sheet": {
+    "0": "[raster] 带0 原稿 b85 y=458–488pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0533）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.034）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-light-2-bm.txt",
+    "1": "[raster] 带1 原稿 b85 y=488–518pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0303）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.006）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-light-2-bm.txt"
+  },
+  "mc-82-dark-sheet": {
+    "0": "[raster] 带0 原稿 b82 y=370–400pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0515）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.034）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt",
+    "1": "[raster] 带1 原稿 b82 y=400–430pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0312）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.006）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt",
+    "3": "[raster] 带3 原稿 b82 y=460–490pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0238）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.063）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt",
+    "8": "[raster] 带8 原稿 b82 y=610–640pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0303）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.069）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt"
+  },
+  "mc-83-dark-sheet": {
+    "0": "[raster] 带0 原稿 b83 y=142–172pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0515）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.034）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt",
+    "1": "[raster] 带1 原稿 b83 y=172–202pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0312）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.006）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt",
+    "3": "[raster] 带3 原稿 b83 y=232–262pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0238）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.063）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt",
+    "8": "[raster] 带8 原稿 b83 y=382–412pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0218）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.050）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt"
+  },
+  "mc-84-dark-sheet": {
+    "0": "[raster] 带0 原稿 b84 y=352–382pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0515）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.034）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt",
+    "1": "[raster] 带1 原稿 b84 y=382–412pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0312）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.006）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt",
+    "3": "[raster] 带3 原稿 b84 y=442–472pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0238）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.063）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt",
+    "14": "[raster] 带14 原稿 b84 y=772–802pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0283）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.012）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt"
+  },
+  "mc-85-dark-sheet": {
+    "0": "[raster] 带0 原稿 b85 y=458–488pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0515）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.034）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt",
+    "1": "[raster] 带1 原稿 b85 y=488–518pt：同一内容逐块对齐，字形 / 圆角 / 投影抗锯齿差（mismatch 0.0312）；3x 原图实测最大偏差 1 设备像素（对齐后残差 0.006）。量法：3× 原图按 65pt 宽分块，±5 设备像素整数平移找最小差（bm.mjs，ΔRGB>60 计不同）。证据：/Users/li/orbit-sprint-evidence/new-style/app-G1/match-confirm-dark-2-bm.txt"
+  }
+}

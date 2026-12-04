@@ -72,7 +72,8 @@ test("every auth change resets the stack instead of replacing one page", () => {
   for (const file of ["src/screens/me/AccountSettingsScreen.tsx", "src/screens/profile/AccountScreen.tsx", "src/ns/pages/settings/NsRightsScreens.tsx"]) {
     assert.match(read(file), /resetStackTo\(router, "\/account\/login"\)/u, file + " signs out to login as the only page");
   }
-  const onboarding = read("src/screens/profile/onboarding/ProfileOnboardingScreen.tsx");
+  // The finish navigation lives in the shared flow (old view and the new-style NsOnboardingScreen use the same hook).
+  const onboarding = read("src/screens/profile/onboarding/use-onboarding-flow.ts");
   assert.match(onboarding, /if \(isTabPageHref\(href\)\) openMainTab\(router, href\);/u, "onboarding done: Home is the only page");
   assert.doesNotMatch(onboarding, /\.replace\(destination/u);
   assert.match(read("src/screens/public/WelcomeScreen.tsx"), /resetStackTo\(router, signedInHref\(/u, "Google from the welcome page");
