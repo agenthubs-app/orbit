@@ -38,3 +38,12 @@
 - 回归：`tests/app-wide-route-coverage.test.ts`、`tests/no-hardcoded-copy.test.ts`、`tests/page-offline-inventory.test.ts`、iOrbit / 搜索 / chat 相关旧测试（**全部跑，不只跑新测试**：`ls tests | grep -i "search\|iorbit\|chat\|ai-"` 都要进清单）；`npx tsc --noEmit`（已知 `ios-scene-lifecycle-config.test.ts:47`）。
 - GitNexus：`GITNEXUS_HOME=/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-gitnexus`；改函数前 impact，提交前 detect-changes。
 - 自己提交（`git commit -- <路径>`，末尾 `Co-Authored-By: Codex <noreply@openai.com>`），不 push。报告 `reports/D1-REPORT.md`：每板浅深 raw / 超阈带 / 归因、接了哪些数据、缺口、切了哪些路由与旧参数、91 的处理、行内粗体逐处核对。
+
+## 5. 续跑（协调者 2026-12-05 06:10，第一轮 `6a4af2a77` 之后）
+- 内置盘已腾到约 9 GB（旧批临时截图已移到外置盘 `gate/codex-tmp-archive/`）。本轮**跑原生门禁**；门禁前可用 < 4 GB 才暂停，6 GB 放行线本批不适用。
+- 第一轮问的数据来源，裁定如下（按「没数据的块不画、不编」）：
+  - b8 人脈页带上下文打开 iOrbit：现有路由能带过去的只有搜索词和来源页；**范围 / 人数 / 头像叠没有现成数据就在真实页不画**，只在 showcase 出现。
+  - b14 生成三阶段：现有流式接口若没有阶段信号，真实页只画「当前步骤一句 + 停止」，三段进度只在 showcase；有信号就接。
+  - b15 根拠时间轴：现有根拠数据有日期就按日期排，没有日期就只列来源行、不画按比例的时间轴。
+  - 以上每项在报告写明「真实页显示什么」。
+- 本轮要完成：b1–b15 浅深门禁全过（3x 归因写真实原因）、行内粗体逐处核对、`iorbit.json` 回归仍全过；**切生产搜索路由**（旧 `q` 等参数保留）；iOrbit 会话操作（改名 / 删除 + 撤销 / pin，有接口的才接）、文脈选择、停止、根拠展开接到真实页；完整旧测试清单（§4）和全量 tsc。
