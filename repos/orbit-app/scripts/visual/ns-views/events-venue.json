@@ -1,0 +1,300 @@
+{
+  "attribution": "events-venue-attribution.json",
+  "views": [
+    {
+      "id": "ev-14",
+      "design": "events-detail-mobile.html",
+      "board": "b14",
+      "path": "/showcase/ns/events-venue?board=14",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-14-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b14",
+      "path": "/showcase/ns/events-venue?board=14&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            604,
+            608
+          ],
+          "app": [
+            107,
+            608
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-15",
+      "design": "events-detail-mobile.html",
+      "board": "b15",
+      "path": "/showcase/ns/events-venue?board=15",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-15-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b15",
+      "path": "/showcase/ns/events-venue?board=15&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            604,
+            642
+          ],
+          "app": [
+            107,
+            642
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-16",
+      "design": "events-detail-mobile.html",
+      "board": "b16",
+      "path": "/showcase/ns/events-venue?board=16",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            634
+          ],
+          "app": [
+            47,
+            634
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-17",
+      "design": "events-detail-mobile.html",
+      "board": "b17",
+      "path": "/showcase/ns/events-venue?board=17",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-17-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b17",
+      "path": "/showcase/ns/events-venue?board=17&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            604,
+            553
+          ],
+          "app": [
+            107,
+            553
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-18",
+      "design": "events-detail-mobile.html",
+      "board": "b18",
+      "path": "/showcase/ns/events-venue?board=18",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            729
+          ],
+          "app": [
+            47,
+            729
+          ]
+        },
+        {
+          "name": "toast",
+          "design": [
+            776,
+            44
+          ],
+          "app": [
+            776,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-19",
+      "design": "events-detail-mobile.html",
+      "board": "b19",
+      "path": "/showcase/ns/events-venue?board=19",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            650
+          ],
+          "app": [
+            47,
+            650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-19-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b19",
+      "path": "/showcase/ns/events-venue?board=19&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            604,
+            615
+          ],
+          "app": [
+            107,
+            615
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-20",
+      "design": "events-detail-mobile.html",
+      "board": "b20",
+      "path": "/showcase/ns/events-venue?board=20",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            361
+          ],
+          "app": [
+            47,
+            361
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            408,
+            436
+          ],
+          "app": [
+            408,
+            436
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-18-y3",
+      "design": "events-detail-mobile.html",
+      "board": "b18",
+      "path": "/showcase/ns/events-venue?board=18&y=3",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "bottom",
+          "design": [
+            773,
+            71
+          ],
+          "app": [
+            773,
+            71
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev-20-y3",
+      "design": "events-detail-mobile.html",
+      "board": "b20",
+      "path": "/showcase/ns/events-venue?board=20&y=3",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "under-sheet",
+          "design": [
+            377,
+            31
+          ],
+          "app": [
+            377,
+            31
+          ]
+        }
+      ]
+    }
+  ]
+}

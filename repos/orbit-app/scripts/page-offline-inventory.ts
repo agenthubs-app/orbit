@@ -53,6 +53,8 @@ const REASON_LABELS: Record<OnlineOnlyReason, string> = {
 export const NEEDS_NETWORK = '显示「需要联网」空状态（不是报错页），联网后点「重试」';
 
 export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
+  { file: 'app/showcase/ns/events-after.tsx', path: '/showcase/ns/events-after', title: 'B2 会后像素门禁（打包示例）', classification: 'device-only', reads: '无（画板示例；封面读 Pexels 网图）', offline: '照常显示（封面需联网）' },
+  { file: 'app/showcase/ns/events-venue.tsx', path: '/showcase/ns/events-venue', title: 'B2 会场像素门禁（打包示例）', classification: 'device-only', reads: '无（画板示例；封面读 Pexels 网图）', offline: '照常显示（封面需联网）' },
   { file: 'app/showcase/ns/event-detail.tsx', path: '/showcase/ns/event-detail', title: 'B1 活动详情 / 报名 / 准备 / 人页像素门禁（打包示例）', classification: 'device-only', reads: '无（画板示例；封面读 Pexels 网图）', offline: '照常显示（封面需联网）' },
   { file: 'app/showcase/ns/task-plan-flow.tsx', path: '/showcase/ns/task-plan-flow', title: 'NS プランを作る像素门禁页（C5，画板 37–44 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/settings/appearance.tsx', path: '/settings/appearance', title: '语言与外观（D3b 画板 66）', classification: 'local-first', sprint: '0131', reads: '既有账号语言偏好；本机主题偏好', offline: '沿用本机语言与主题；账号语言同步沿用原 Provider' },
