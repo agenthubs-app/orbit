@@ -23,7 +23,7 @@ import { eventRouteParam } from "../event-detail/ns-event-detail-model";
 import { NsEventsVenueView } from "./NsEventsVenueView";
 import { venueVM, venueTab, venuePersonId } from "./ns-events-venue-model";
 import { venueCopy } from "./venue-copy";
-function VenueContent() {
+function VenueContent({ onRecord }: { onRecord?: (() => void) | undefined }) {
   const params = useLocalSearchParams<{
     id?: string | string[];
     tab?: string;
@@ -122,6 +122,9 @@ function VenueContent() {
         `${base}/people?person=${encodeURIComponent(venuePersonId(data, params.person))}` as Href,
       );
   }, [params.person, data, base, devMeeting, router]);
+  useEffect(() => {
+    if (data?.state === "ended") onRecord?.();
+  }, [data?.state, onRecord]);
   const back = () =>
     router.canGoBack() ? router.back() : router.replace(base as Href);
   if (data?.state === "not_registered")
@@ -133,7 +136,8 @@ function VenueContent() {
         onRetry={() => setAttempt((n) => n + 1)}
       />
     );
-  if (data?.state === "ended") return <VenuePage />;
+  if (data?.state === "ended")
+    return onRecord ? <NsEventStateView state="loading" onBack={back} onRetry={() => setAttempt((n) => n + 1)} /> : <VenuePage />;
   if (!data || missing)
     return (
       <NsEventStateView
@@ -208,7 +212,7 @@ function VenueContent() {
     />
   );
 }
-export function NsEventsVenueScreen() {
+export function NsEventsVenueScreen({ onRecord }: { onRecord?: (() => void) | undefined } = {}) {
   const p = useLocalSearchParams<{
       id?: string | string[];
       record?: string;
@@ -218,6 +222,7 @@ export function NsEventsVenueScreen() {
   if (p.record === "1") return <VenuePage />;
   return (
     <VenueContent
+      onRecord={onRecord}
       key={`${baseUrl}\n${cookieHeader}\n${eventRouteParam(p.id)}`}
     />
   );
