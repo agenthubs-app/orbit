@@ -1163,6 +1163,8 @@ export function createPostgresCanonicalRegistrationMethods({
       const bounds = [
         window?.from ? `and published_event.starts_at >= $${values.push(window.from)}::timestamptz` : "",
         window?.to ? `and published_event.starts_at < $${values.push(window.to)}::timestamptz` : "",
+        // Agent v3b: a word search matches in SQL, so only the matching registrations are read
+        ...(window?.words ?? []).filter((word) => word.trim()).map((word) => `and strpos(lower(concat_ws(' ', published_event.title, published_event.venue, published_event.description)), lower($${values.push(word.trim())})) > 0`),
       ].filter(Boolean).map((line) => `\n           ${line}`).join("");
       const result = await client.query<SqlRow>(
         `${registrationStatusSelect()}

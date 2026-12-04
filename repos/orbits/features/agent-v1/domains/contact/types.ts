@@ -27,7 +27,21 @@ export interface ContactUpdateIntent {
   capability: typeof CONTACT_UPDATE;
   targetId: string;
   set: Partial<Record<ContactFieldName, string | null>>;
+  /** agent-v1 tools v5c: what a card changes beside the five fields (absent on older cards). */
+  extra?: ContactExtraChange;
 }
+
+/**
+ * agent-v1 tools v5c: the saved place, the industry (the 「行业:」 tag the contact pages use) and lines added to the end
+ * of the remarks (a department goes there: there is no department field yet). Null clears place / industry.
+ */
+export interface ContactExtraChange {
+  location?: string | null;
+  industry?: string | null;
+  appendNotes?: string[];
+}
+
+export const CONTACT_EXTRA_FIELDS = ["location", "industry"] as const;
 
 /** A note or to-do linked to the contact: listed on a delete card as kept (设计稿 §4「删除保留关联笔记、任务」). */
 export interface ContactEffect {
@@ -73,6 +87,10 @@ export interface ContactSnapshot {
   updatedAt: string;
   deletedAt: string | null;
   active: boolean;
+  /** agent-v1 tools v5c: the saved place, the industry tag and the remarks (absent where a reader does not give them). */
+  location?: string | null;
+  industry?: string | null;
+  notes?: string | null;
 }
 
 /** What the card code and the graph read of contacts (account-scoped; one per deployment, the actor is passed). */

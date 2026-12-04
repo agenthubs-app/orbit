@@ -185,7 +185,12 @@ test("guard caps (Amendment 3): model calls ≤ 8 (was 6), function calls ≤ 10
   assert.equal(capProblems("no limits here").length, 3, "missing caps are refused");
   const frozen = fs.readFileSync(path.join(__dirname, "rsi-frozen", "tools-safety-core.test.ts"), "utf8");
   assert.match(frozen, /TOOL_LOOP_LIMITS\.modelCalls <= 8,/u);
-  assert.match(frozen, /endless\.calls\(\) <= 8,/u);
+  // v5a (user decision 2026-12-04): the endless reader may use the one-time extension (≤ 12 model calls, ≤ 20 reads)
+  assert.match(frozen, /endless\.calls\(\) <= TOOL_LOOP_EXTENSION\.modelCalls && TOOL_LOOP_EXTENSION\.modelCalls <= 12,/u);
+  const extended = `${loop(8)}\nexport const TOOL_LOOP_EXTENSION = { modelCalls: 12, toolCalls: 20, turnMs: 90_000, startBeforeMs: 60_000, finalMs: 20_000 } as const;`;
+  assert.deepEqual(capProblems(extended), []);
+  assert.match(capProblems(extended.replace("modelCalls: 12", "modelCalls: 13")).join(), /TOOL_LOOP_EXTENSION\.modelCalls 13/u);
+  assert.match(capProblems(extended.replace("finalMs: 20_000", "finalMs: 5_000")).join(), /finalMs 5000/u);
   assert.match(frozen, /TOOL_LOOP_LIMITS\.toolCalls <= 10,/u);
   assert.match(frozen, /TOOL_LOOP_LIMITS\.turnMs <= 30_000,/u);
   assert.match(frozen, /ALL_TOOLS\.length <= 30,/u);

@@ -46,6 +46,8 @@ export interface RegisteredEventFilter {
   from?: string;
   to?: string;
   ids?: readonly string[];
+  /** v3b: only events whose title, venue or description holds every one of these words (matched in the query). */
+  words?: readonly string[];
 }
 
 export interface AgentRecordAccess {
@@ -60,6 +62,11 @@ export interface AgentRecordAccess {
   listEvents?(): Promise<readonly CanonicalEventRecord[]>;
   /** AG11: only the events with these ids (the ones the user picked); the caller still keeps those the account may see. */
   eventsByIds?(ids: readonly string[]): Promise<readonly CanonicalEventRecord[]>;
+  /**
+   * v3b (tool engine search_records): a word search over the events the account may see, matched in the query — the
+   * total as a count (no event read) and only the first `limit` matches read. Absent: the caller lists the catalog.
+   */
+  searchEvents?(input: { words: readonly string[]; actorId: string; startsFrom: string; excludeIds: readonly string[]; limit: number }): Promise<{ total: number; events: readonly CanonicalEventRecord[] }>;
   /** Hotfix 2026-11-20 part 2: the ids of the published events the user is registered for (code only, never a model). */
   registeredEventIds?(actorId: string, filter?: RegisteredEventFilter): Promise<readonly string[]>;
   /** AG12: the account's contacts for contact writes — duplicates, restore, import review (code only, never a model). */

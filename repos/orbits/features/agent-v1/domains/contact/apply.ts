@@ -19,7 +19,7 @@ import type { ManualContactV2Service } from "../../../contacts/manual-contact-v2
 import type { LiveRecordStoreLike } from "../../../../shared/storage/live-record-store";
 import { AppError } from "../../../../shared/errors/app-error";
 import { importBytesOf, withHeader } from "./import-preview";
-import { CONTACT_CREATE, CONTACT_DELETE, CONTACT_FIELDS, CONTACT_IMPORT, CONTACT_RESTORE, CONTACT_UPDATE, type ContactAccess, type ContactFieldName } from "./types";
+import { CONTACT_CREATE, CONTACT_DELETE, CONTACT_EXTRA_FIELDS, CONTACT_FIELDS, CONTACT_IMPORT, CONTACT_RESTORE, CONTACT_UPDATE, type ContactAccess, type ContactExtraChange, type ContactFieldName } from "./types";
 
 export interface ContactWriteDeps {
   actorId: string;
@@ -66,16 +66,23 @@ export async function applyApprovedContactUpdate(deps: ContactWriteDeps, payload
   const expectedVersion = typeof payload.expectedVersion === "number" ? payload.expectedVersion : Number.NaN;
   const values = (payload.values ?? {}) as Partial<Record<ContactFieldName, string | null>>;
   const before = (payload.before ?? {}) as Partial<Record<ContactFieldName, string | null>>;
-  if (!contactId || !Number.isInteger(expectedVersion) || !Object.keys(values).length) throw new AgentExecutionPermanentError("contactId, expectedVersion and values are required.");
+  // agent-v1 tools v5c: place, industry tag and lines added to the remarks, with the place / industry the card showed
+  const extra = (payload.extra && typeof payload.extra === "object" ? payload.extra : {}) as ContactExtraChange;
+  const extraBefore = (payload.extraBefore ?? {}) as Partial<Record<(typeof CONTACT_EXTRA_FIELDS)[number], string | null>>;
+  const lines = Array.isArray(extra.appendNotes) ? extra.appendNotes.filter((line): line is string => typeof line === "string" && Boolean(line.trim())) : [];
+  const extraFields = CONTACT_EXTRA_FIELDS.filter((field) => field in extra);
+  if (!contactId || !Number.isInteger(expectedVersion) || (!Object.keys(values).length && !extraFields.length && !lines.length)) throw new AgentExecutionPermanentError("contactId, expectedVersion and values are required.");
   const current = await deps.access.read(deps.actorId, contactId);
   if (!current) throw changed("the contact is no longer there");
   const now = (field: ContactFieldName) => (field === "displayName" ? current.displayName : current[field]) ?? null;
   const fields = Object.keys(values).filter((field): field is ContactFieldName => (CONTACT_FIELDS as readonly string[]).includes(field));
+  const notesNow = new Set((current.notes ?? "").split(/\r?\n/u).map((line) => line.trim()));
   // A replay after a lost receipt: our own write already holds every new value, one version on.
-  if (current.version === expectedVersion + 1 && fields.every((field) => now(field) === (values[field] ?? null))) return { resultRef: `contacts:${contactId}`, summary: "Contact updated in Orbit." };
+  if (current.version === expectedVersion + 1 && fields.every((field) => now(field) === (values[field] ?? null)) && extraFields.every((field) => (current[field] ?? null) === (extra[field] ?? null)) && lines.every((line) => notesNow.has(line.trim()))) return { resultRef: `contacts:${contactId}`, summary: "Contact updated in Orbit." };
   for (const field of fields) if ((before[field] ?? null) !== now(field)) throw changed(`${field} changed since the card was shown`);
+  for (const field of extraFields) if ((extraBefore[field] ?? null) !== (current[field] ?? null)) throw changed(`${field} changed since the card was shown`);
   try {
-    await applyContactFieldValues({ actorId: deps.actorId, contactId, expectedVersion, now: () => new Date(context.now), source: "manual", store: deps.store, values, workspaceId: deps.workspaceId });
+    await applyContactFieldValues({ actorId: deps.actorId, contactId, expectedVersion, now: () => new Date(context.now), source: "manual", store: deps.store, values, workspaceId: deps.workspaceId, ...(lines.length ? { appendNoteLines: lines } : {}), ...("location" in extra ? { setLocation: extra.location ?? null } : {}), ...("industry" in extra ? { setIndustryTag: extra.industry ?? null } : {}) });
   } catch (error) {
     if (error instanceof ContactFieldWriteError && (error.code === "CONFLICT" || error.code === "NOT_FOUND" || error.code === "INVALID")) throw changed(error.message);
     throw error;

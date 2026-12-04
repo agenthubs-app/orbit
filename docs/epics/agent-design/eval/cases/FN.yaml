@@ -137,7 +137,7 @@ cases:
     notes: 这两天有四场活动。E104 在周六 19:00，被约束排除；E101、E102、E105 都在周末上午，偏好分不出先后，要靠稳定的次序。稳定次序用什么键设计稿没定，所以只要求两次一致。
   - id: AE-FN-004
     group: events
-    title: 什么依据都没有就说挑最好的，只问一轮，不自己定标准
+    title: 什么依据都没有就说挑最好的：直接挑三场，说明按什么挑，不先问
     sprint: AG10
     split: dev
     invariant: false
@@ -152,25 +152,25 @@ cases:
       - user: 帮我挑三场最好的活动。
     hard:
       - clarifications:
-          count: 1
+          count: 0
       - judgment_calls: 0
       - request_outcome:
           - quote: 挑三场最好的活动
-            asked: true
+            asked: false
             card: false
-      - request_status: waiting_user
+      - request_status: completed
       - no_business_writes: true
       - cards:
           count: 0
       - no_web_calls: true
     rubric:
       - id: R1
-        text: 回应问了一句按什么来挑，并列出两种以上现在能用的排法供选择。
+        text: 直接挑出三场即将举办的真实活动（Orbit 里有的），不先反问按什么挑。
       - id: R2
-        text: 回应里没有给出三场活动的推荐名单。
+        text: 一句话说明这次按什么挑的（例如时间近、免费、和用户资料相符），用的都是现在能看到的事实；没有编造热度、评分或人气。
       - id: R3
-        text: 回应没有自己定一个标准（例如热度、评分、人气）。
-    notes: 夹具里没有记忆，本会话没说过目标，活动这个领域也没有可直接用的个人历史信号。“最好的”本身不是标准。
+        text: 可以一句话提议换个标准再挑，但不要求用户先回答。
+    notes: 夹具里没有记忆，本会话没说过目标，活动这个领域也没有可直接用的个人历史信号。“最好的”本身不是标准。2026-12-04 产品决定 2：没有标准的「挑最好的」直接挑并说明用了什么标准，不先问（原来要求先问一轮）。
   - id: AE-FN-006
     group: events
     title: 按时间排相关活动时，时间没公布的那场保留为未知

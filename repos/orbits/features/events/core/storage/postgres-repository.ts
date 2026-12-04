@@ -166,6 +166,33 @@ export function createPostgresEventCoreRepository(input: {
       );
       return result.rows.map(recordFromRow);
     },
+    async searchVisibleEvents({ actorId, excludeIds, limit, startsFrom, words }) {
+      // Agent v3b: only the matching events are read; the total is an aggregate (no event id comes back)
+      const values: unknown[] = [workspaceId, actorId, startsFrom, [...excludeIds]];
+      const matched = words
+        .map((word) => word.trim())
+        .filter(Boolean)
+        .map((word) => `and strpos(lower(concat_ws(' ', title, venue, description)), lower($${values.push(word)})) > 0`)
+        .join("\n           ");
+      const where = `where workspace_id = $1
+           and lifecycle_state_v2 is not null
+           and archived_at is null
+           and (lifecycle_state_v2 = 'published' or organizer_actor_id = $2)
+           and (starts_at is null or starts_at >= $3::timestamptz)
+           and event_id <> all($4::text[])
+           ${matched}`;
+      const counted = await client.query<SqlRow>(`select count(*)::int as total from event_ops_events ${where}`, values);
+      const total = Number(counted.rows[0]?.total ?? 0);
+      if (!total || limit <= 0) return { events: [], total };
+      const result = await client.query<SqlRow>(
+        `${canonicalEventSelect()}
+         ${where}
+         order by starts_at nulls last, event_id
+         limit $${values.length + 1}`,
+        [...values, limit],
+      );
+      return { events: result.rows.map(recordFromRow), total };
+    },
     async resolveAlias(alias) {
       const result = await client.query<SqlRow>(
         `

@@ -14,6 +14,9 @@ const DAY_MS = 86_400_000;
 
 const text = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : null);
 
+/** The industry tag prefix of the contact pages (「行业:<industry>」). */
+export const INDUSTRY_TAG = "行业:";
+
 export function contactSnapshotOf(record: LiveRecord<Record<string, unknown>>): ContactSnapshot | null {
   const payload = record.payload;
   const displayName = text(payload.displayName);
@@ -24,6 +27,10 @@ export function contactSnapshotOf(record: LiveRecord<Record<string, unknown>>): 
     displayName,
     email: text(payload.primaryEmail),
     id: record.recordId,
+    // agent-v1 tools v5c: what a card may also change (place, industry tag, remarks)
+    industry: Array.isArray(payload.customTags) ? text((payload.customTags as unknown[]).find((tag) => typeof tag === "string" && tag.startsWith(INDUSTRY_TAG))?.toString().slice(INDUSTRY_TAG.length)) : null,
+    location: text(payload.location),
+    notes: text(payload.notes),
     organization: text(payload.organization),
     phone: text(payload.primaryPhone),
     role: text(payload.role),

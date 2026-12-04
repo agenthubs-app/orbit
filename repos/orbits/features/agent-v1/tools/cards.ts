@@ -227,6 +227,29 @@ export async function placeNew(turn: ToolTurn): Promise<Record<string, unknown> 
   };
 }
 
+/* ── taking a change back off the waiting card (v5a, fix 8) ─────────── */
+
+const withdrawn = new WeakMap<ToolTurn, PendingItem[]>();
+
+/**
+ * The user asks for a record's saved value again while a card still waiting holds a change of that record: that item
+ * is taken off — this turn's card closes the waiting card and does not carry it. Null when no waiting item changes it.
+ */
+export async function withdrawPending(turn: ToolTurn, targetId: string): Promise<PendingItem | null> {
+  const items = pendingOfTurn.get(turn) ?? pendingItemsOf(await earlierCardsOf(turn), turn.input.requestId);
+  pendingOfTurn.set(turn, items);
+  const done = withdrawn.get(turn) ?? [];
+  const item = items.find((entry) => !done.includes(entry) && (entry.targetId === targetId || targetOf(entry.intent) === targetId) && !entry.capability.endsWith(".create"));
+  if (!item) return null;
+  withdrawn.set(turn, [...done, item]);
+  return item;
+}
+
+/** The waiting card's items this turn took back off (see withdrawPending). */
+export function withdrawnItems(turn: ToolTurn): PendingItem[] {
+  return withdrawn.get(turn) ?? [];
+}
+
 /* ── more than CARD_ITEMS items ─────────────────────────────────────── */
 
 const leftOver = new WeakMap<ToolTurn, number>();
@@ -288,6 +311,10 @@ export async function planTurnCard(turn: ToolTurn, input: AgentGraphInput, earli
   const items = pendingItemsOf(waiting, input.requestId);
   // placements made at the propose_* calls; items the turn added without one (undo …) are inferred now
   const taken = new Set<PendingItem>();
+  // v5a (fix 8): items taken back off the waiting card are not carried (their card is closed all the same)
+  const removedKeys = new Set(withdrawnItems(turn).map((item) => `${item.requestId}#${item.index}`));
+  const removed = items.filter((item) => removedKeys.has(`${item.requestId}#${item.index}`));
+  for (const item of removed) taken.add(item);
   for (const intent of turn.intents) {
     const placement = placements.get(intent) ?? { line: "", mode: "infer" as const };
     const fromCall = placement.replaces && items.find((item) => item.requestId === placement.replaces!.requestId && item.index === placement.replaces!.index);
@@ -321,6 +348,7 @@ export async function planTurnCard(turn: ToolTurn, input: AgentGraphInput, earli
   const positions = new Map<string, number>();
   for (const card of merged) {
     for (const item of items.filter((entry) => entry.requestId === card.requestId)) {
+      if (removedKeys.has(`${item.requestId}#${item.index}`)) continue;
       const replacement = turn.intents.find((intent) => !used.has(intent) && placements.get(intent)?.replaces === item);
       positions.set(`${item.requestId}#${item.index}`, list.length);
       if (replacement) {
@@ -350,7 +378,7 @@ export async function planTurnCard(turn: ToolTurn, input: AgentGraphInput, earli
     intents,
     lines: (preview, language) => {
       const lines: string[] = [];
-      const changed = changeLine(turn, closed, own, items, taken, preview, intents, legacyLeft, language);
+      const changed = changeLine(turn, closed, own, items, taken, preview, intents, legacyLeft, language, removed.map((item) => item.text));
       if (changed) lines.push(changed);
       const batch = batchLine(turn, language, Boolean(preview));
       if (batch) lines.push(batch);
@@ -361,8 +389,13 @@ export async function planTurnCard(turn: ToolTurn, input: AgentGraphInput, earli
 }
 
 /** What changed against the waiting card, written by code: what was replaced, what was carried, what is new. */
-function changeLine(turn: ToolTurn, closed: readonly ToolCardRecord[], own: ToolCardRecord | null, items: readonly PendingItem[], taken: ReadonlySet<PendingItem>, preview: AgentActionPreviewContract | null, intents: readonly CardOperationIntent[], legacyLeft: readonly string[], language: Language): string | null {
+function changeLine(turn: ToolTurn, closed: readonly ToolCardRecord[], own: ToolCardRecord | null, items: readonly PendingItem[], taken: ReadonlySet<PendingItem>, preview: AgentActionPreviewContract | null, intents: readonly CardOperationIntent[], legacyLeft: readonly string[], language: Language, removed: readonly string[] = []): string | null {
   if (!closed.length && !own) return null;
+  // v5a (fix 8): every item of the waiting card was taken back: no new card, the earlier one is withdrawn
+  if (!intents.length) {
+    const list = quote(removed, language);
+    return { en: `The card that was waiting for confirmation is withdrawn${removed.length ? ` (removed: ${list})` : ""}; nothing will change.`, ja: `確認待ちだったカードは取り下げました${removed.length ? `（外したもの：${list}）` : ""}。何も変更しません。`, zh: `之前等待确认的那张卡已撤回${removed.length ? `（去掉了：${list}）` : ""}，什么都不会改。` }[language];
+  }
   const merged = new Set([...closed.filter(carryable), ...(own ? [own] : [])].map((card) => card.requestId));
   const textAt = (intent: CardOperationIntent) => {
     const at = intents.indexOf(intent);
@@ -381,18 +414,21 @@ function changeLine(turn: ToolTurn, closed: readonly ToolCardRecord[], own: Tool
     for (const swap of swaps) parts.push(`Changed: "${swap.old}" → "${swap.now}".`);
     if (kept.length) parts.push(`Kept from the earlier card: ${quote(kept, language)}.`);
     if (added.length && (kept.length || swaps.length)) parts.push(`Added: ${quote(added, language)}.`);
+    if (removed.length) parts.push(`Removed: ${quote(removed, language)} (nothing changes for it).`);
     if (legacyLeft.length) parts.push(`Not on the new card: ${quote(legacyLeft, language)} — say so if you still want it.`);
   } else if (language === "ja") {
     parts.push(own && !closed.length ? "確認カードを更新しました（前の版はもう確定できません）。" : "確認待ちだった前のカードはこのカードに置き換わりました（前のカードはもう確定できません）。");
     for (const swap of swaps) parts.push(`変更：「${swap.old}」→「${swap.now}」。`);
     if (kept.length) parts.push(`前のカードから引き継いだもの：${quote(kept, language)}。`);
     if (added.length && (kept.length || swaps.length)) parts.push(`追加：${quote(added, language)}。`);
+    if (removed.length) parts.push(`外したもの：${quote(removed, language)}（変更しません）。`);
     if (legacyLeft.length) parts.push(`新しいカードに入っていないもの：${quote(legacyLeft, language)}。必要ならもう一度言ってください。`);
   } else {
     parts.push(own && !closed.length ? "确认卡已更新（旧版本不能再确认）。" : "之前等待确认的那张卡已作废，以这张为准。");
     for (const swap of swaps) parts.push(`改了：「${swap.old}」→「${swap.now}」。`);
     if (kept.length) parts.push(`旧卡上保留下来的：${quote(kept, language)}。`);
     if (added.length && (kept.length || swaps.length)) parts.push(`新加的：${quote(added, language)}。`);
+    if (removed.length) parts.push(`去掉了：${quote(removed, language)}（不改了）。`);
     if (legacyLeft.length) parts.push(`旧卡上的${quote(legacyLeft, language)}不在新卡上，还需要的话请再说一次。`);
   }
   return parts.join("");

@@ -45,9 +45,22 @@ export interface ContactFilter {
   anyText?: string[];
   /** find_people: the contact whose e-mail (case aside) or phone (digits only, the last 9 compared) is this value. */
   contactValue?: { kind: "email" | "phone"; value: string };
+  /**
+   * v4a (P4): the moment the interaction windows count back from (the turn's now; the eval's clock is not the machine's):
+   * recent = the 90 days before it, earlier = the 90 days before those. Not a filter.
+   */
+  asOf?: string;
 }
 
-export type ContactSort = "name" | "added_newest" | "added_oldest" | "last_interaction_newest" | "last_interaction_oldest" | "open_todos";
+const DAY_MS = 86_400_000;
+
+/** v4a (P4): where the two interaction windows start (ISO instants), counted back from `asOf` (else now). */
+export function interactionWindows(asOf?: string): { recentFrom: string; earlierFrom: string } {
+  const at = asOf && Number.isFinite(Date.parse(asOf)) ? Date.parse(asOf) : Date.now();
+  return { earlierFrom: new Date(at - 180 * DAY_MS).toISOString(), recentFrom: new Date(at - 90 * DAY_MS).toISOString() };
+}
+
+export type ContactSort = "name" | "added_newest" | "added_oldest" | "last_interaction_newest" | "last_interaction_oldest" | "open_todos" | "interactions_most" | "interactions_dropped" | "interactions_grew";
 export type ContactGroup = "company" | "tier" | "source" | "stage" | "month_added" | "location" | "industry" | "has_company" | "has_email";
 
 /** The industry tag prefix the product's contact tags use ("行业:<industry>"). */
@@ -82,6 +95,9 @@ export interface ContactFact {
   tier: string | null;
   lastInteractionAt: string | null;
   interactions: number;
+  /** v4a (P4): recorded interactions in the 90 days before asOf, and in the 90 days before those. */
+  recentInteractions: number;
+  earlierInteractions: number;
   openTodos: number;
   events: string[];
 }
@@ -157,6 +173,9 @@ function compareFacts(sort: ContactSort): (a: ContactFact, b: ContactFact) => nu
     else if (sort === "last_interaction_newest") result = nullsLast(a.lastInteractionAt, b.lastInteractionAt, -1);
     else if (sort === "last_interaction_oldest") result = nullsLast(a.lastInteractionAt, b.lastInteractionAt, 1);
     else if (sort === "open_todos") result = b.openTodos - a.openTodos;
+    else if (sort === "interactions_most") result = b.interactions - a.interactions;
+    else if (sort === "interactions_dropped") result = b.earlierInteractions - b.recentInteractions - (a.earlierInteractions - a.recentInteractions) || b.earlierInteractions - a.earlierInteractions;
+    else if (sort === "interactions_grew") result = b.recentInteractions - b.earlierInteractions - (a.recentInteractions - a.earlierInteractions) || b.recentInteractions - a.recentInteractions;
     return result || (a.row.id < b.row.id ? -1 : a.row.id > b.row.id ? 1 : 0);
   };
 }
@@ -174,7 +193,8 @@ export function groupKeyOf(fact: ContactFact, by: ContactGroup, timeZone: string
 }
 
 export function createMemoryContactQuery(source: RecordSource): ContactQueryStore {
-  const all = async (scope: Scope, denied: readonly string[]): Promise<ContactFact[]> => {
+  const all = async (scope: Scope, denied: readonly string[], asOf?: string): Promise<ContactFact[]> => {
+    const windows = interactionWindows(asOf);
     const order = { direction: "asc" as const, paths: [["updatedAt"]] };
     const contacts = await source.page(scope, { collection: "contacts", denied, order }, null, 100_000);
     const notes = await source.page(scope, { collection: "notes", order }, null, 100_000);
@@ -182,15 +202,18 @@ export function createMemoryContactQuery(source: RecordSource): ContactQueryStor
     const strengths = await source.page(scope, { collection: "relationship_strengths", order }, null, 100_000);
     return contacts.filter((row) => row.userId === scope.accountId && typeof row.payload.displayName === "string").map((row): ContactFact => {
       const interactions = notes.filter((note) => at(note.payload, "note", "interaction", "precision") !== undefined && list(at(note.payload, "note", "interaction", "actualContactIds")).includes(row.id));
-      const last = interactions.map((note) => text(at(note.payload, "note", "interaction", "occurredAt")) ?? text(at(note.payload, "note", "interaction", "occurredOn"))).filter((value): value is string => Boolean(value)).sort().pop() ?? null;
+      const days = interactions.map((note) => text(at(note.payload, "note", "interaction", "occurredAt")) ?? text(at(note.payload, "note", "interaction", "occurredOn"))).filter((value): value is string => Boolean(value));
+      const last = [...days].sort().pop() ?? null;
       const strength = strengths.find((item) => item.id === `relationship-strength:${scope.accountId}:${row.id}`);
       const events = [...new Set(notes.filter((note) => list(at(note.payload, "note", "contactIds")).includes(row.id)).flatMap((note) => [...list(at(note.payload, "note", "eventIds")), ...((at(note.payload, "note", "eventRefs") as { id?: unknown }[] | undefined) ?? []).map((ref) => (typeof ref?.id === "string" ? ref.id : "")).filter(Boolean)]))];
       return {
         addedAt: text(row.payload.createdAt) ?? row.updatedAt,
         company: text(row.payload.organization) ?? text(row.payload.company),
         events,
+        earlierInteractions: days.filter((day) => day >= windows.earlierFrom && day < windows.recentFrom).length,
         interactions: interactions.length,
         lastInteractionAt: last,
+        recentInteractions: days.filter((day) => day >= windows.recentFrom).length,
         name: String(row.payload.displayName),
         openTodos: tasks.filter((task) => at(task.payload, "task", "status") === "open" && (at(task.payload, "task", "relatedContactId") === row.id || list(at(task.payload, "task", "relatedContactIds")).includes(row.id))).length,
         row,
@@ -203,18 +226,18 @@ export function createMemoryContactQuery(source: RecordSource): ContactQueryStor
   };
   return {
     async count(scope, filter, denied) {
-      return (await all(scope, denied)).filter((fact) => matchesFilter(fact, filter)).length;
+      return (await all(scope, denied, filter.asOf)).filter((fact) => matchesFilter(fact, filter)).length;
     },
     async group(scope, filter, by, denied, timeZone) {
       const counts = new Map<string | null, number>();
-      for (const fact of (await all(scope, denied)).filter((item) => matchesFilter(item, filter))) {
+      for (const fact of (await all(scope, denied, filter.asOf)).filter((item) => matchesFilter(item, filter))) {
         const key = groupKeyOf(fact, by, timeZone);
         counts.set(key, (counts.get(key) ?? 0) + 1);
       }
       return [...counts].map(([key, count]) => ({ count, key })).sort((a, b) => b.count - a.count || String(a.key).localeCompare(String(b.key)));
     },
     async page(scope, filter, sort, offset, limit, denied) {
-      return (await all(scope, denied)).filter((fact) => matchesFilter(fact, filter)).sort(compareFacts(sort)).slice(offset, offset + limit);
+      return (await all(scope, denied, filter.asOf)).filter((fact) => matchesFilter(fact, filter)).sort(compareFacts(sort)).slice(offset, offset + limit);
     },
   };
 }
@@ -223,14 +246,19 @@ export function createMemoryContactQuery(source: RecordSource): ContactQueryStor
 
 const ACTIVE = (alias: string) => `${alias}.lifecycle_state <> 'deleted' and ${alias}.deleted_at is null`;
 
-/** The facts of every contact of the account as a CTE `f` ($1 workspace, $2 account, $3 denied ids). */
+/**
+ * The facts of every contact of the account as a CTE `f` ($1 workspace, $2 account, $3 denied ids; v4a: $4 / $5 where the
+ * recent and the earlier interaction windows start, ISO text compared with the stored day or instant).
+ */
 const FACTS_SQL = `with c as (
   select record_id, collection_name, user_id, workspace_id, payload, updated_at
   from orbit_records
   where workspace_id = $1 and user_id = $2 and collection_name = 'contacts' and ${ACTIVE("orbit_records")}
     and record_id <> all($3::text[]) and jsonb_typeof(payload->'displayName') = 'string'
 ), inter as (
-  select x.cid, max(coalesce(n.payload #>> '{note,interaction,occurredAt}', n.payload #>> '{note,interaction,occurredOn}')) as last_at, count(*)::int as n
+  select x.cid, max(coalesce(n.payload #>> '{note,interaction,occurredAt}', n.payload #>> '{note,interaction,occurredOn}')) as last_at, count(*)::int as n,
+    (count(*) filter (where coalesce(n.payload #>> '{note,interaction,occurredAt}', n.payload #>> '{note,interaction,occurredOn}') >= $4::text))::int as recent_n,
+    (count(*) filter (where coalesce(n.payload #>> '{note,interaction,occurredAt}', n.payload #>> '{note,interaction,occurredOn}') >= $5::text and coalesce(n.payload #>> '{note,interaction,occurredAt}', n.payload #>> '{note,interaction,occurredOn}') < $4::text))::int as earlier_n
   from orbit_records n
   cross join lateral jsonb_array_elements_text(case when jsonb_typeof(n.payload #> '{note,interaction,actualContactIds}') = 'array' then n.payload #> '{note,interaction,actualContactIds}' else '[]'::jsonb end) as x(cid)
   where n.workspace_id = $1 and n.user_id = $2 and n.collection_name = 'notes' and ${ACTIVE("n")} and n.payload #> '{note,interaction,precision}' is not null
@@ -266,7 +294,7 @@ const FACTS_SQL = `with c as (
        from orbit_records s
        where s.workspace_id = $1 and s.collection_name = 'relationship_strengths' and s.user_id = $2
          and s.record_id = 'relationship-strength:' || $2 || ':' || c.record_id and s.lifecycle_state <> 'deleted' limit 1) as tier,
-    i.last_at, coalesce(i.n, 0) as interactions, coalesce(t.open, 0) as open_todos, coalesce(met.events, array[]::text[]) as events
+    i.last_at, coalesce(i.n, 0) as interactions, coalesce(i.recent_n, 0) as recent_interactions, coalesce(i.earlier_n, 0) as earlier_interactions, coalesce(t.open, 0) as open_todos, coalesce(met.events, array[]::text[]) as events
   from c
   left join inter i on i.cid = c.record_id
   left join todo t on t.cid = c.record_id
@@ -326,17 +354,26 @@ const ORDER: Record<ContactSort, string> = {
   last_interaction_oldest: "last_at asc nulls last, record_id",
   name: "name asc, record_id",
   open_todos: "open_todos desc, record_id",
+  interactions_most: "interactions desc, record_id",
+  interactions_dropped: "(earlier_interactions - recent_interactions) desc, earlier_interactions desc, record_id",
+  interactions_grew: "(recent_interactions - earlier_interactions) desc, recent_interactions desc, record_id",
 };
+
+/** The fixed parameters of FACTS_SQL ($1–$5). */
+function factsParams(scope: Scope, denied: readonly string[], filter: ContactFilter): unknown[] {
+  const windows = interactionWindows(filter.asOf);
+  return [scope.workspaceId, scope.accountId, [...denied], windows.recentFrom, windows.earlierFrom];
+}
 
 export function createPostgresContactQuery(client: LiveRecordSqlClient): ContactQueryStore {
   return {
     async count(scope, filter, denied) {
-      const values: unknown[] = [scope.workspaceId, scope.accountId, [...denied]];
+      const values: unknown[] = factsParams(scope, denied, filter);
       const result = await client.query<{ total: number }>(`${FACTS_SQL}\nselect count(*)::int as total from f where ${whereOf(filter, values)}`, values);
       return Number(result.rows[0]?.total ?? 0);
     },
     async group(scope, filter, by, denied, timeZone) {
-      const values: unknown[] = [scope.workspaceId, scope.accountId, [...denied]];
+      const values: unknown[] = factsParams(scope, denied, filter);
       const where = whereOf(filter, values);
       if (by === "month_added") values.push(timeZone);
       const key = {
@@ -354,10 +391,10 @@ export function createPostgresContactQuery(client: LiveRecordSqlClient): Contact
       return result.rows.map((row) => ({ count: Number(row.total), key: row.group_key ?? null }));
     },
     async page(scope, filter, sort, offset, limit, denied) {
-      const values: unknown[] = [scope.workspaceId, scope.accountId, [...denied]];
+      const values: unknown[] = factsParams(scope, denied, filter);
       const where = whereOf(filter, values);
       values.push(limit, offset);
-      const result = await client.query<Record<string, unknown>>(`${FACTS_SQL}\nselect record_id, collection_name, user_id, workspace_id, payload, updated_at, name, company, title, stage, source, added_at, tier, last_at, interactions, open_todos, events from f where ${where} order by ${ORDER[sort]} limit $${values.length - 1} offset $${values.length}`, values);
+      const result = await client.query<Record<string, unknown>>(`${FACTS_SQL}\nselect record_id, collection_name, user_id, workspace_id, payload, updated_at, name, company, title, stage, source, added_at, tier, last_at, interactions, recent_interactions, earlier_interactions, open_todos, events from f where ${where} order by ${ORDER[sort]} limit $${values.length - 1} offset $${values.length}`, values);
       return result.rows.map((row): ContactFact => {
         const payload = typeof row.payload === "string" ? (JSON.parse(row.payload) as Record<string, unknown>) : (row.payload as Record<string, unknown>);
         const updated = row.updated_at instanceof Date ? row.updated_at.toISOString() : String(row.updated_at ?? "");
@@ -365,8 +402,10 @@ export function createPostgresContactQuery(client: LiveRecordSqlClient): Contact
           addedAt: text(row.added_at),
           company: text(row.company),
           events: list(row.events),
+          earlierInteractions: Number(row.earlier_interactions ?? 0),
           interactions: Number(row.interactions ?? 0),
           lastInteractionAt: text(row.last_at),
+          recentInteractions: Number(row.recent_interactions ?? 0),
           name: String(row.name ?? ""),
           openTodos: Number(row.open_todos ?? 0),
           row: { collection: "contacts", id: String(row.record_id), payload, sortKey: "", updatedAt: updated, userId: String(row.user_id ?? "") },
