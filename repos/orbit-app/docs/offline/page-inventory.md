@@ -97,8 +97,6 @@
 | `/admin/events` | 当前账号活动记录 | 管理员工具：当前账号活动从服务器只读获取，不提供批准或驳回 | /api/events、/api/profile、/api/dashboard | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/events/center` | 運営センター（R17：主催イベント · 対応 · PC リンク） | 主办方实时运营：主办方视图，按实时权限由服务器计算行与待办 | /api/host/center | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/events/:id/operations` | イベント運営（R17：概要 / マッチング / 参加者 / レポート摘要，?seg=） | 主办方实时运营：主办方实时运营（设计案 C 类，永不落地） | /api/host/events/:id/overview、/matching、/people | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
-| `/events/center/profiles` | 主催者ページ一覧 → 「PC が便利です」卡（R17） | 主办方实时运营：PC 链接由服务器写进本人收件箱 | POST /api/host/desktop-link | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
-| `/events/center/profiles/:id` | 主催者ページ編集 → 「PC が便利です」卡（R17） | 主办方实时运营：PC 链接由服务器写进本人收件箱 | POST /api/host/desktop-link | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/events/:id/edit` | 基本情報を編集 → 「PC が便利です」卡（R17） | 主办方实时运营：PC 链接由服务器写进本人收件箱 | POST /api/host/desktop-link | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/host/join` | 共同運営に参加 · コード入力（R17） | 需要服务器验证链接或邀请码：招待コード由服务器验证 | — | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/host/join/:code` | 共同運営に参加 · 招待の着地（R17） | 需要服务器验证链接或邀请码：招待由服务器验证并授予 | /api/host/cohost-invites/:code | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
@@ -132,6 +130,8 @@
 | `/profile/edit` | 编辑资料 | 涉及凭据或会话：编辑会话从服务器取最新版本并保存，离线编辑属于 0120 断网写 | /api/profile | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/profile/onboarding` | 新用户引导 | 付费 AI：引导里的名片扫描和自我介绍草稿用付费 AI；每一步都保存到服务器（0106 已支持断网继续填写、联网后保存） | /api/profile、/api/profile/intro-draft | 已填内容保留，显示「现在没有网络」提示，联网后继续（0106 行为） |
 | `/profile/suggestions` | 资料更新建议 | 付费 AI：建议由 AI 按最新活动生成，接受或忽略要实时写入 | /api/profile/update-suggestions | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
+| `/events/center/profiles` | 主催者ページ一覧・単一ページ編集（E4d） | 主办方实时运营：本人资料及公开预览从服务器读取，保存由服务器确认 | GET /api/host/organizer-profiles、GET /api/organizers/by-slug/:slug、PUT /api/host/organizer-profiles/:id | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
+| `/events/center/profiles/:id` | 主催者ページ新規作成・編集（E4d） | 主办方实时运营：本人资料及公开预览从服务器读取，创建和保存由服务器确认 | GET/POST /api/host/organizer-profiles、GET /api/organizers/by-slug/:slug、PUT /api/host/organizer-profiles/:id | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/events/center/new` | イベントを作成・下書き編集（E3b，?eventId=） | 主办方实时运营：草稿、活动版本、封面与发布由服务器确认，读取告知在服务器进行 | GET /api/host/organizer-profiles、GET/PATCH /api/host/events/:id、POST /api/host/events、POST/DELETE /api/host/events/:id/cover、POST /api/host/events/:id/publish、POST /api/events/assessments/posters、POST /api/events/assessments、GET /api/events/assessments/:id | 打开表单需要联网。尚未创建的表单按账号暂存在本机，服务器写操作不排队。 |
 | `/events/:id/operations/cohosts` | 共同運営者（E4c） | 主办方实时运营：共同运营者、邀请和角色权限由服务器确认 | /api/host/events/:id、/cohosts、/cohost-invites 及成员操作 | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 
