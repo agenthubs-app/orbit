@@ -19,7 +19,7 @@ import {useToast} from '../../../components/ui/Toast';
 import {NsText} from '../../NsText';
 import {NsStackScreen} from '../../NsStackScreen';
 import {NsSheet} from '../../controls';
-import {PlanButton,PlanMenuRow,usePlanStyles} from '../../task-plan-components';
+import {PlanBackIcon,PlanButton,PlanMenuRow,usePlanStyles} from '../../task-plan-components';
 import {NsPlanTypeView,type TypeActions} from './NsPlanTypeView';
 import {NsPlanRecordView,NsPlanProposalView,type PlanRecordForm,type PlanProposalForm} from './NsPlanTypeForms';
 import {nsPlanTypeVM,TX,planText,type NsPlanTypeOverlay} from './ns-task-plan-model';
@@ -45,7 +45,7 @@ function TypeSession({planId,itemId,design}:{planId:string;itemId:string;design?
  else void write(()=>api.talkedOffline(planId,itemId,{...(contactId?{contactId}:record.mode==='anonymous'?{anonymous:true}:{name:record.name.trim()}),at:day.toISOString(),idempotencyKey:newIdempotencyKey('talked-offline')}),async r=>{if(r.matches?.length){setMatches([...r.matches]);return;}if(r.award){notify([r.award],record.name);setOverlay(null);await load();}});};
  const copy=async()=>{if(!proposal.draft)return;await Clipboard.setStringAsync(`${proposal.draft.subject}\n\n${proposal.draft.body}`);toast.success(t(TX.copied));};
  const notice=error?<NsText accessibilityRole="alert" style={s.p14}>{error}</NsText>:null;
- if(!data)return <NsStackScreen nav={{backLabel:t(TX.back),onBack:back}}>{notice}{error?<PlanButton label={t(TX.retry)} onPress={()=>void load()}/>:null}</NsStackScreen>;
+ if(!data)return <NsStackScreen nav={{backIcon:<PlanBackIcon/>,backLabel:t(TX.back),onBack:back}}>{notice}{error?<PlanButton label={t(TX.retry)} onPress={()=>void load()}/>:null}</NsStackScreen>;
  const modal=<>{picker?<PersonalScheduleDateTimePicker kind={picker.kind} value={proposal.slots[picker.index]?.[picker.kind]??''} zone={zone.timeZone} disabled={busy} onCancel={()=>setPicker(null)} onConfirm={value=>{setProposal(f=>({...f,slots:f.slots.map((s,i)=>i===picker.index?{...s,[picker.kind]:value}:s)}));setPicker(null);}}/>:null}{recordDate?<PersonalScheduleDateTimePicker kind="date" value={record.date} zone={zone.timeZone} disabled={busy} onCancel={()=>setRecordDate(false)} onConfirm={date=>{setRecord(f=>({...f,date}));setRecordDate(false);}}/>:null}{matches?<NsSheet visible title={t(TX.matches)} closeLabel={t(TX.cancel)} onClose={()=>setMatches(null)}>{matches.map(m=><PlanMenuRow key={m.contactId} icon="user" label={m.name} detail={m.company??''} onPress={()=>submit(m.contactId)}/>)}</NsSheet>:null}</>;
  if(overlay==='record')return <><NsPlanRecordView data={data} form={record} onChange={p=>setRecord(f=>({...f,...p}))} onBack={close} onSubmit={()=>submit()} onPickDate={()=>setRecordDate(true)} notice={notice} busy={busy||!ready}/>{modal}</>;
  if(overlay==='propose'&&person)return <><NsPlanProposalView data={data} person={person} form={proposal} onSlot={(index,kind)=>setPicker({index,kind})} onSubject={subject=>setProposal(f=>({...f,draft:f.draft?{...f.draft,subject}:null}))} onBack={close} onCopy={()=>void copy()} onMail={()=>{if(proposal.draft)void Linking.openURL(mailtoHref(proposal.draft.subject,proposal.draft.body)).catch(()=>setError(t(TX.failed)));}} busy={busy||!ready} notice={notice}/>{modal}</>;
