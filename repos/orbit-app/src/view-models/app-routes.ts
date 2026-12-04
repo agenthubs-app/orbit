@@ -144,6 +144,7 @@ export const APP_ROUTES = [
   "/showcase/ns/events-after",
   "/showcase/ns/events-secondary",
   "/showcase/ns/events-venue",
+  "/showcase/ns/events-venue-record",
   "/showcase/ns/global-state",
   "/showcase/ns/help",
   "/showcase/ns/home",

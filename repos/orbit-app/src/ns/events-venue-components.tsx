@@ -584,6 +584,7 @@ export function VenueSearch(p: {
   value: string;
   onChange: (v: string) => void;
   compact?: boolean;
+  controlSurface?: boolean;
 }) {
   const { s, c } = useEventDetailStyles();
   return (
@@ -595,7 +596,7 @@ export function VenueSearch(p: {
         gap: p.compact ? 6 : 8,
         flexDirection: "row",
         alignItems: "center",
-        backgroundColor: p.compact ? c.card : c.well,
+        backgroundColor: p.compact ? p.controlSurface ? c.ctlBg : c.card : c.well,
         ...(p.compact ? { boxShadow: c.liftSm } : {}),
       }}
     >
