@@ -241,7 +241,7 @@ test("old addresses and notifications land on the matching segment", () => {
   for (const route of ["/task", "/notes", "/notes/one"]) assert.equal(isPrivateMobileRoute(route), true, route);
 });
 
-test("the old route files stay as private redirects; the Task route is private and splits NS To-do and calendar / old plan and memo", () => {
+test("the old route files stay as private redirects and Task keeps its private To-do and calendar entry points", () => {
   for (const file of ["app/tasks.tsx", "app/today.tsx", "app/(app)/schedule.tsx"]) {
     const source = readFileSync(join(root, file), "utf8");
     assert.match(source, /withOrbitPrivateRoute\(LegacyTaskRedirect\)/u, file);
@@ -249,6 +249,6 @@ test("the old route files stay as private redirects; the Task route is private a
   assert.match(readFileSync(join(root, "app/notes/index.tsx"), "utf8"), /LegacyTaskRedirect fallback=\{NotesRoute\}/u);
   const route = readFileSync(join(root, "app/task.tsx"), "utf8");
   assert.match(route, /withOrbitPrivateRoute\(TaskRoute\)/u);
-  assert.match(route, /seg === "plan" \|\| seg === "memo"\) return <TaskScreen \/>/u);
-  assert.match(route, /<NsTaskScreen key=\{scopeKey\} scopeKey=\{scopeKey\} \/>/u);
+  assert.match(route, /seg === "calendar"\) return ready \? <NsTaskCalendarScreen key=\{scopeKey\} \/>/u);
+  assert.match(route, /<NsTaskScreen key=\{scopeKey\} scopeKey=\{scopeKey\}/u);
 });

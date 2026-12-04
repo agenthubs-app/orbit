@@ -48,12 +48,12 @@
 | `/schedule/personal/:id/edit` | 编辑个人日程 | 0108 | 域 personal-schedule | 表单显示本机内容；保存需要联网 |
 | `/schedule/personal/new` | 新建个人日程 | 0108 | 域 personal-schedule（关联选项读本机联系人、笔记） | 保存需要联网 |
 | `/tasks/personal` | 个人日程列表 | 0108 | 域 personal-schedule | 「截至」 |
-| `/notes` | 笔记列表：不带参数跳到 Task 的メモ段（R05）；?contactId= 是某个联系人的笔记 | 0108 | 域 notes（浏览器版 0125 起） | 「截至」；新建需要联网 |
-| `/notes/:id` | 笔记详情 | 0108 | 域 notes；关联联系人读域 contacts（0116） | 「截至」；编辑需要联网 |
-| `/notes/:id/edit` | 编辑笔记 | 0108 | 域 notes | 表单显示本机内容；保存需要联网 |
-| `/notes/new` | 新建笔记 | 0108 | 域 notes（草稿存本机） | 可以写草稿；保存需要联网 |
+| `/notes` | 笔记列表：不带参数跳到 Task 的メモ段（R05）；?contactId= 是某个联系人的笔记 | 0108 | 域 notes（浏览器版 0125 起）；按更新周分组，沿用镜像分页和在线搜索后备 | 显示「截至」；原生可离线新建，浏览器网络后备需要联网 |
+| `/notes/:id` | 笔记详情 | 0108 | 域 notes；相关联系人名称读域 contacts（0116），相关活动读本机日程或浏览器在线后备 | 显示「截至」；原生编辑可入队，删除需联网 |
+| `/notes/:id/edit` | 编辑笔记 | 0108 | 域 notes、contacts、活动日程；沿用本机草稿 | 原生保存入 notes outbox，合并冲突后再同步；浏览器网络后备需联网 |
+| `/notes/new` | 新建笔记 | 0108 | 域 contacts、活动日程（@ 候选）；草稿存本机 | 原生保存入 notes outbox；浏览器网络后备需联网 |
 | `/home` | 首页（2026-11-30 NS 新风格 home-mobile.html：问候 · 会場モード / はじめの 2 ステップ横条 · 人脈 / 参加イベント小数字 · 今日やること · 活动横滑 · iOrbit 提醒卡 · 紹介カード · 人脈を増やす） | 0131 | 人脈读域 contacts（共用目录规则算总数、本月新增、12 个月新增）；iOrbit 提醒卡读域 inbox-notifications（共用 buildSecretaryPreview）；今日やること读页面副本 todo-page；紹介カード与问候里的名字读页面副本 self-profile；はじめの 2 ステップ读页面副本 home-guide-progress（新鲜期内不重读）+ 在线读 /api/guide/state；参加イベント / 会場モード读 /api/events/mine，活动横滑读 /api/events/discover（快照缓存）；浏览器无本机库时人脈 / 提醒卡退回在线读 | 本机域与页面副本照常显示，在线读的块显示上次快照或不画；× 关引导要联网 |
-| `/task` | Task：To-do = NS 新风格一级页（2026-11-30，task-mobile.html；本机任务镜像 + todo-page 副本，?view=suggestions / entry= 仍进旧提案页）；カレンダー / プラン / メモ 三段仍为旧容器（/task?seg=…，R05）；日历段 = 原日程页，プラン段 = 目標入力、プラン概要或以前のプラン卡（R23 / R24 / R25），メモ段 = 原笔记页 | R05 | 日历段读域 registered-events、tasks、personal-schedule（0115），约谈读页面副本 calendar-meetings、3 分钟内不重读，Google 日历按显示的范围读、同一范围内换日子不重读（LF10）；To-do 段读域 tasks、页面副本 todo-page（R20a 首屏）以及旧 relationship-tasks、task-suggestions（0131，旧屏退役前）；メモ段读域 notes（0108）；プラン段经页面副本读 /api/agent/plans/v2/summary、/api/agent/plans/intakes（与首页、iOrbit 共用 home-plan-summary、plan-intakes）、/api/agent/plans/v2/:planId（plan-overview）、/api/agent/plans/legacy（plan-legacy）3 分钟内不重读（LF9）；/api/agent/plans/v2/quota（R25）在线 | 日历、To-do、メモ三段照常可读；To-do 显示上次副本和「截至」，跨本地零点整块标「以前の情報」；普通跟进任务可离线完成/延期入队，lifecycle 禁止；プラン段显示上次的副本和「截至」（没打开过的计划详情用概要卡代替，LF9）；没有副本时显示「オフラインでは見られません」 |
+| `/task` | Task：To-do = NS 新风格一级页（2026-11-30，task-mobile.html；本机任务镜像 + todo-page 副本，?view=suggestions / entry= 仍进旧提案页）；カレンダー、プラン、メモ为 NS 二级页（/task?seg=…）；プラン保留 plan=，new=1 沿用旧目標入力（C5）；メモ按更新周分组 | R05 | 日历段读域 registered-events、tasks、personal-schedule（0115），约谈读页面副本 calendar-meetings、3 分钟内不重读，Google 日历按显示的范围读、同一范围内换日子不重读（LF10）；To-do 段读域 tasks、页面副本 todo-page（R20a 首屏）以及旧 relationship-tasks、task-suggestions（0131，旧屏退役前）；メモ段读域 notes（0108）；プラン段经页面副本读 /api/agent/plans/v2/summary、/api/agent/plans/intakes（与首页、iOrbit 共用 home-plan-summary、plan-intakes）、/api/agent/plans/v2/:planId（plan-overview）、/api/agent/plans/legacy（plan-legacy）3 分钟内不重读（LF9）；/api/agent/plans/v2/quota（R25）在线 | 日历、To-do、メモ三段照常可读；To-do 显示上次副本和「截至」，跨本地零点整块标「以前の情報」；普通跟进任务可离线完成/延期入队，lifecycle 禁止；プラン段读取现有缓存并显示「截至」，写操作需联网；缺少可用缓存时提供重试 |
 | `/tasks/:id` | 待办详情 | 0131 | 域 tasks 的这一行；活动记录和提醒读网络 | 「截至」；待办内容来自本机；活动记录、提醒和所有修改需要联网 |
 | `/tasks/relationship/:id` | 关系待办详情（关系下一步） | 0131 | 页面副本 relationship-lifecycle（/api/connections/:id/lifecycle，按关系保存最近打开的 20 个） | 「截至」；打开过的关系显示本机副本；确认下一步需要联网；没打开过的显示「需要联网」 |
 | `/profile` | マイページ（R18a） | 0131 | 页面副本 self-profile（/api/profile）；LF8：收件箱未读数读本机（与首页铃铛同一个数），参加数用活动页「参加予定」的页面副本 events-mine，主办摘要是页面副本 host-summary（10 分钟内不重读） | 「截至」；三行显示上次的数，不再消失；编辑、上传名片或简历、建议需要联网 |
@@ -122,8 +122,8 @@
 | `/plans/drafts/:draftId/edit` | 计划手动编辑（1 次，保存即确定，R23） | 需要服务器实时计算：保存即确定计划，要和服务器上的草稿版本核对 | /api/agent/plans/drafts/:id | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/plans/:planId/types/:itemId` | 人物类型详情：候补、记录加分、跳过、面谈提案与依頼文草稿（R24） | 需要服务器实时计算：分数、候补和活动分由服务器按最新记录计算，记录与撤销要实时写入 | /api/agent/plans/v2/:planId/types/:itemId、/api/agent/plans/v2/:planId | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/plans/:planId/review` | 计划见直：确认前提、AI 修正（逐条 ✓/✕）、见直后的手动编辑与确定（R25） | 付费 AI：前提预标和修正案由付费 AI 在服务器生成，送出要扣本月配额，确定要和服务器上的计划版本核对 | /api/agent/plans/v2/:planId/reviews/current、/api/agent/plans/drafts/:id/review、/api/agent/plans/v2/:planId | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
-| `/plans/:planId/done` | 目标达成的完成页与下一目标候选（R25） | 需要服务器实时计算：完成页数字由服务器按定格的分数计算，下一目标候选由 AI 在服务器生成，选了要实时新建生成流程 | /api/agent/plans/v2/:planId/achievement、/api/agent/plans/v2/:planId/next-goals、/api/agent/plans/v2/quota | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
-| `/plans/:planId/next` | 下一目标候选（R25，b4 #26 独立页） | 需要服务器实时计算：下一目标候选由 AI 在服务器生成，选了要实时新建生成流程 | /api/agent/plans/v2/:planId/next-goals、/api/agent/plans/v2/quota | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
+| `/plans/:planId/done` | 目标达成的完成页（C4） | 需要服务器实时计算：完成页使用服务器保存的定格分数及最新配额 | /api/agent/plans/v2/:planId/achievement、/api/agent/plans/v2/quota、/api/agent/plans/v2/summary | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
+| `/plans/:planId/next` | 下一目标候选（C4，独立页） | 付费 AI：下一目标候选由 AI 在服务器生成，选了要实时新建生成流程 | /api/agent/plans/v2/:planId/achievement、/api/agent/plans/v2/:planId/next-goals、/api/agent/plans/v2/quota、/api/agent/plans/v2/summary | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/plans/legacy/:planId` | 以前的计划：v1 计划只读详情（R25） | 需要服务器实时计算：旧计划只在服务器保存，不存本机；只读，不提供编辑 | /api/agent/plans/legacy/:planId | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/platform` | 公开活动目录 | 需要服务器实时计算：公开活动由服务器实时提供，只读展示 | /api/events/public | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/o/:slug` | 公開主催者ページ（R17） | 公开访客页面（不属于账号）：公开主办方页面，不属于账号数据 | /api/organizers/by-slug/:slug | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
