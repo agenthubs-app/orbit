@@ -112,7 +112,7 @@ export const networkAnalysisNs = {
   "networkAnalysisNs.oppEmpty": "目前没有需要马上联系的人。",
   "networkAnalysisNs.todoTitle": "本周要做",
   "networkAnalysisNs.fromPlan": "来自计划",
-  "networkAnalysisNs.addTask": "Task",
+  "networkAnalysisNs.addTask": "任务",
   "networkAnalysisNs.taskAdded": "已添加到 Task",
   "networkAnalysisNs.taskFailed": "无法添加到 Task",
   "networkAnalysisNs.dormantTitle": "快要休眠的关系",

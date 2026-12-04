@@ -266,7 +266,7 @@ test("A2: snapshot quota failures are reported without replacing the accepted se
 test("A2: +Task uses the existing manual task contract, never an AI or plan command", async t => {
   const planBlock = { key: "plan", kind: "plan", text: "伊藤さんへ連絡する", evidence: { contactIds: [], recordIds: [] } };
   const page = await openPage(t, { params: { tab: "opportunities" }, answers: { [VIEW]: many286, [SNAPSHOT]: snapshot([planBlock]), ["post:/api/tasks"]: { id: "task-one" } } });
-  await page.getByRole("button", { name: "Task", exact: true }).click();
+  await page.getByRole("button", { name: "タスク", exact: true }).click();
   const calls = (await requests(page)).filter(p => p.startsWith("post:"));
   assert.equal(calls.length, 1); assert.match(calls[0]!, /^post:\/api\/tasks /);
   const body = JSON.parse(calls[0]!.slice("post:/api/tasks ".length));

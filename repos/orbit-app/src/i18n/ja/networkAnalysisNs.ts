@@ -112,7 +112,7 @@ export const networkAnalysisNs = {
   "networkAnalysisNs.oppEmpty": "いまは声をかけるべき人が見つかっていません。",
   "networkAnalysisNs.todoTitle": "今週やること",
   "networkAnalysisNs.fromPlan": "プランから",
-  "networkAnalysisNs.addTask": "Task",
+  "networkAnalysisNs.addTask": "タスク",
   "networkAnalysisNs.taskAdded": "Task に追加しました",
   "networkAnalysisNs.taskFailed": "Task に追加できませんでした",
   "networkAnalysisNs.dormantTitle": "休眠しかけている関係",
