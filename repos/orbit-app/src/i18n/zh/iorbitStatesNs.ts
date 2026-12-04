@@ -1,4 +1,6 @@
 export const iorbitStatesNs = {
+  "iorbitStatesNs.monthRemaining": "本月还可用{n}次",
+  "iorbitStatesNs.atHint": "输入 @ 后面的文字来搜索",
   "iorbitStatesNs.picker": "添加上下文",
   "iorbitStatesNs.addPageContext": "使用此页面作为上下文",
   "iorbitStatesNs.searchOrigin": "「{q}」 · 来自搜索",

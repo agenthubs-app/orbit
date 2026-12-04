@@ -27,7 +27,7 @@
 | `/settings` | 设置（语言、主题、系统权限、账户入口；R18a） | 0131 | 本机语言、外观、可用系统权限；账户行可读页面副本 self-profile | 本机设置照常可用；登出沿用未同步修改动作表 |
 | `/settings/iorbit` | iOrbit 使用的信息（R18a） | 0131 | 页面副本 self-profile；目标、记忆、搜索能力在线读取；语义搜索偏好仅本机 | 自我介绍副本可读；保存、AI 草稿和删除记忆需要联网 |
 | `/ai` | iOrbit（2026-11-30 NS 新风格 inbox-iorbit-mobile.html 画板 8–10：新しい会話 · 今月の会話 · 建议问题 · 会話；会話一覧整页） | 0118 | 域 ai-sessions（0118）；建议问题读页面副本 today-summary（0131）；按需「搜索更多」读 /api/ai/conversations/sessions；今月の会話 读 /api/account/usage（agent_chat，联网时）；NS 起不再读联系人数与计划概要（新稿没有） | 「截至」提示条；会话列表和今日摘要是本机副本；本机只搜标题、第一个问题和最近一条（页面写明）；提新问题需要联网 |
-| `/ai/:id` | AI 会话 | 0118 | 域 ai-session-messages（本设备打开过的 20 个会话） | 「截至」；打开过的会话显示本机消息和缓存卡片；发送需要联网；从没打开过的会话需要联网 |
+| `/ai/:id` | AI 会话 | 0118 | 域 ai-session-messages（本设备打开过的 20 个会话）；仅在生成时读取该会话的进度事件 | 「截至」；打开过的会话显示本机消息和缓存卡片；发送需要联网；从没打开过的会话需要联网 |
 | `/inbox` | 收件箱（2026-11-30 NS 新风格 inbox-iorbit-mobile.html 画板 1 / 3–6：メッセージ / 通知 · 種類 / 通知の詳細 面板） | 0119 | 域 inbox-notifications（0118）、relationship-conversations / relationship-messages（0119）；LF3：通知和对话两份本机数据都可读时，未读数在本机算，不再每 15 秒轮询 /api/inbox/summary（本机副本由每 15 秒的同步条件读保持新鲜） | 「截至」；标已读、处理、发送、存草稿需要联网；网络恢复时立即同步（0131） |
 | `/inbox/:id` | 收件箱里的对话（2026-11-30 NS 整页画板 2：对方小卡 · 气泡 · 日程提案卡 · 底部回复条） | 0119 | 域 relationship-messages，按对话按页从本机读（0131） | 「截至」；能往前翻到第一条；发送需要联网 |
 | `/inbox/notifications/:id` | 通知详情 | 0118 | 域 inbox-notifications | 「截至」；三个处理动作需要联网 |

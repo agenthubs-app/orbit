@@ -18,6 +18,8 @@ export const appCopyKinds: readonly (readonly [pattern: string, kind: string])[]
   ["iorbitStatesNs.noKinds", "label"],
   ["iorbitStatesNs.unavailableKinds", "banner"],
   ["iorbitStatesNs.reading", "label"],
+  ["iorbitStatesNs.atHint", "label"],
+  ["iorbitStatesNs.monthRemaining", "label"],
   ["iorbitStatesNs.web", "label"],
   ["iorbitStatesNs.composing", "label"],
   ["iorbitStatesNs.stop", "button"],

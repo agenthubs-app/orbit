@@ -51,7 +51,7 @@ import { homeQuestionSnapshot, type HomeQuestionSnapshot } from "../../view-mode
 import { useLocalAiSessions } from "../../hooks/useLocalAiSessions";
 import { localAiSessionPage } from "../../view-models/ai-sessions-local";
 import { buildOfflineAiSessionDelete, buildOfflineAiSessionMutation } from "../../data/sync/ai-session-outbox-mutation";
-import { NsIOrbitActions } from "../../ns/pages/iorbit/NsIOrbitActions";
+import { NsIOrbitConversationActions } from "../../ns/pages/iorbit/NsIOrbitConversationActions";
 import { NsIOrbitHomeView, NsIOrbitListView, NsIOrbitNoticeView } from "../../ns/pages/iorbit/NsIOrbitViews";
 import { NS_SUGGESTION_ICONS, nsConvGroups, nsRecentConvs } from "../../ns/pages/iorbit/ns-iorbit-model";
 import { useNsChatUsage } from "../../ns/pages/iorbit/ns-iorbit-usage";
@@ -752,15 +752,16 @@ export function AiScreen({ scopeKey, isScopeCurrent = () => true }: { scopeKey?:
   const r21 = iorbitR21Copy[locale.language];
   const nsOfflineLine = `${r21.offline} · ${offlineAt && !Number.isNaN(new Date(offlineAt).getTime()) ? `${new Intl.DateTimeFormat(locale.language, { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(offlineAt))} ${r21.historyAt}` : r21.savedHistory}`;
   const nsNotice = nsError || aiOffline || pendingAiWrites || failedAiWrite || pendingUndo || historyNotices.length ? (
-    <NsIOrbitNotice lines={[aiOffline ? nsOfflineLine : null, pendingAiWrites ? iorbitR21Copy[locale.language].syncPending : null, nsError, ...historyNotices.map((n) => n.message)]}
+    <NsIOrbitNotice lines={[pendingUndo ? r21.deleted : null, aiOffline ? nsOfflineLine : null, pendingAiWrites ? iorbitR21Copy[locale.language].syncPending : null, nsError, ...historyNotices.map((n) => n.message)]}
       action={pendingUndo ? { label: r21.undo, onPress: () => { void undoDelete(); } } : historyNotices.find((n) => n.onRetry) ? { label: historyNotices.find((n) => n.onRetry)!.retryLabel ?? locale.t("common.retry"), onPress: () => historyNotices.find((n) => n.onRetry)!.onRetry!() } : failedAiWrite ? { label: iorbitR21Copy[locale.language].discardChange, onPress: () => { void localSessions.discardFailedMutation(failedAiWrite.mutationId).then((discarded) => {
         if (owns() && discarded) { setOrganizationError(null); setHistoryDeleteError(null); void localSessions.refresh(); }
       }).catch(() => { if (owns()) setOrganizationError(iorbitR21Copy[locale.language].syncConflict); }); } } : null} />
   ) : null;
   const actions = (
-    <NsIOrbitActions selected={nsSelected} onClose={() => setNsSelected(null)}
+    <NsIOrbitConversationActions selected={nsSelected} onClose={() => setNsSelected(null)}
       onPin={(item) => { void mutateOrganization(item, { pinned: !item.pinned }); }} onRename={(item, title) => { void mutateOrganization(item, { customTitle: title }); }}
       onDelete={(item) => { if (owns()) { setHistoryDeleteError(null); setConfirmDelete(item); } }}
+      moves={aiOffline ? [] : groups.filter(group => group.id !== nsSelected?.groupId).map(group => ({ id: group.id, name: group.name, apply: (item: AiDrawerHistoryItem) => { void mutateOrganization(item, { groupId: group.id }); } }))}
       confirmDelete={confirmDelete} deleting={deletingHistoryId !== null}
       onConfirmDelete={() => { if (confirmDelete) void deleteHistoryItem(confirmDelete); }} onCancelDelete={() => { if (!deleteOperation.current) setConfirmDelete(null); }} />
   );

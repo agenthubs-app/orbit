@@ -24,16 +24,16 @@ export const stateEmptyReferences: AgentReferenceSearchResultContract["groups"] 
 ];
 
 export const stateEvidenceRows: readonly NsIOrbitEvidenceRow[] = [
-  { id: "message", title: "山本 彩さんとのメッセージ", icon: "mail", href: "/chat/fixture", detail: "11/05 · DD 資料を再送すると約束" },
-  { id: "task", title: "タスク「山本さんに資料を再送」", icon: "task", href: "/tasks/fixture", detail: "11/20 · 作成 · 未着手" },
-  { id: "days", title: "最後のやり取りから 24 日", icon: "clock", detail: "今日 · これが最優先の理由" },
+  { id: "message", title: "山本 彩さんとのメッセージ", icon: "chat", href: "/chat/fixture", detail: "11/05「DD 資料の件、改めてご連絡します」" },
+  { id: "task", title: "タスク「山本さんに資料を再送」", icon: "task", href: "/tasks/fixture", detail: "11/20 に作成 · 未完了 · 期限なし" },
+  { id: "days", title: "最後のやり取りから 24 日", icon: "clock", href: "/contacts/fixture", detail: "人脈 · 最終接点 11/05" },
 ];
 export const stateTimeline = [
   { date: "11/05", label: "メッセージ" }, { date: "11/20", label: "タスク 作成" }, { date: "今日", label: "" },
 ];
 export const stateSearchPrompt = "製造業の販路を探している人";
 export const stateGeneration = {
-  title: "高橋さんとの次の面談", subtitle: "新しい会話",
+  title: "高橋さんとの次の面談", subtitle: "今日 11:02 から",
   question: "高橋 美咲さんとの次の面談で、話すことを整理して。",
   references: [{ kind: "連絡先", title: "高橋 美咲" }, { kind: "予定", title: "12/3 面談" }],
 };
@@ -50,3 +50,7 @@ export const stateLayoutCopy = {
   selected: "選んだ記録", selectedChips: [{ kind: "連絡先", title: "高橋 美咲" }],
   context: "文脈", answerTaskMeta: "期限 今日 · 人脈のフォロー", decline: "今はしない", addTask: "タスクに追加",
 };
+
+export const statePickerAnswerParts = [
+  { t: "今週連絡したいのは " }, { b: "3 人" }, { t: "です。いちばん先は山本 彩さん——約束した資料の再送が 24 日止まっています。" },
+];

@@ -142,7 +142,7 @@ test("ordinary AI chat does not prefetch unrelated business collections, includi
   await settle(p);
   assert.deepEqual(await auxiliaryReads(), []);
   await press(p, "添加上下文");
-  await p.getByText("没有找到这样的记录。", { exact: true }).waitFor();
+  await p.getByText("没有匹配的记录", { exact: true }).waitFor();
   assert.deepEqual(await auxiliaryReads(), [SEARCH]);
   assert.deepEqual(await writes(p), []);
 });
@@ -500,7 +500,7 @@ test("mention picker disambiguates same-name contacts and sends the selected sta
   await press(p, "添加上下文");
   await p.getByRole("textbox", { name: "按名字找一条记录", exact: true }).fill("林悦");
   await p.waitForFunction(path => (window as any).fixture.requests.some((r: any) => r.path === path && new URL(r.url).searchParams.get("q") === "林悦"), SEARCH);
-  await press(p, "选择联系人：林悦，云间商贸 · 采购");
+  await p.getByRole("checkbox", { name: "选择联系人：林悦，云间商贸 · 采购" }).click();
   await press(p, "完成（1）");
   assert.match(await p.getByRole("textbox", { name: "消息", exact: true }).inputValue(), /@林悦 /u);
   await p.getByRole("textbox", { name: "消息", exact: true }).press("End");
@@ -513,7 +513,7 @@ test("mention picker disambiguates same-name contacts and sends the selected sta
 test("mention picker explains empty and unavailable record sources without blocking ordinary questions", async t => {
   const empty = await open(t, { params: { id: "new" } });
   await press(empty, "添加上下文");
-  await empty.getByText("没有找到这样的记录。", { exact: true }).waitFor();
+  await empty.getByText("没有匹配的记录", { exact: true }).waitFor();
   assert.deepEqual(await writes(empty), []);
 
   const unavailable = await open(t, { params: { id: "new" }, failPaths: [SEARCH] });
@@ -522,6 +522,121 @@ test("mention picker explains empty and unavailable record sources without block
   await unavailable.getByRole("textbox", { name: "消息", exact: true }).fill("不关联记录也可以继续");
   await press(unavailable, "发送消息");
   assert.deepEqual((await writes(unavailable))[0].body.references, []);
+});
+
+test("the conversation picker keeps readable sources selectable when another category failed", async t => {
+  const result = { query: "", groups: [
+    { type: "contact", more: false, items: [{ type: "contact", id: "contact:readable", name: "林悦", detail: {} }] },
+    { type: "memo", more: false, unavailable: true, items: [] },
+  ] };
+  const p = await open(t, { params: { id: "new" }, payloads: { ...conversationReadPayloads, [SEARCH]: result } });
+  await press(p, "添加上下文");
+  await p.getByText("这次无法读取笔记。请稍后重试。", { exact: true }).waitFor();
+  await p.getByTestId("reference-option-contact:contact:readable").click();
+  await press(p, "完成（1）");
+  assert.match(await p.getByRole("textbox", { name: "消息", exact: true }).inputValue(), /@林悦 /u);
+  assert.deepEqual((await writes(p)).filter((request: { path: string }) => request.path !== "/api/agent/references/check"), []);
+});
+
+test("the conversation keeps source rows collapsed until the reader expands the evidence", async t => {
+  const payload = replyPayload("今天联系林悦", "已保存的联系人 /contacts/contact%3Alin /contacts/contact%3Awang https://another.example/contacts/unsupported");
+  const p = await open(t, {
+    payloads: { ...conversationReadPayloads, "/api/ai/conversations/conversation%3A1": payload },
+  });
+  await p.getByRole("button", { name: "查看依据", exact: true }).waitFor();
+  assert.equal(await p.getByRole("link", { name: /contact:lin/ }).count(), 0);
+  await press(p, "查看依据");
+  await p.getByRole("link", { name: /contact:wang/ }).waitFor();
+  assert.equal(await p.getByRole("link", { name: /unsupported/ }).count(), 0);
+  await p.getByRole("link", { name: /contact:lin/ }).click();
+  assert.deepEqual(await navigation(p), ["/contacts/contact%3Alin"]);
+  assert.deepEqual(await writes(p), []);
+});
+
+test("a search handoff identifies its source and keeps the search query as an unsent draft", async t => {
+  const p = await open(t, { prefill: {
+    entryPointId: "ai.new_chat", template: { id: "search.ask_iorbit", version: 1 },
+    message: "半導体 商社", references: [],
+  } });
+  await p.getByText("「半導体 商社」 · 来自搜索", { exact: true }).waitFor();
+  await p.getByText("程川，需要我帮什么？", { exact: true }).waitFor();
+  assert.equal(await p.getByRole("textbox", { name: "消息", exact: true }).inputValue(), "半導体 商社");
+  assert.deepEqual(await writes(p), []);
+});
+
+test("stop cancels a pending reply without sending again", async t => {
+  const p = await open(t);
+  await p.getByRole("textbox", { name: "消息", exact: true }).fill("检查明天的安排");
+  await press(p, "发送消息");
+  await p.getByTestId("iorbit-generation").getByRole("button", { name: "停止生成" }).click();
+  assert.equal(await p.evaluate(() => (window as any).fixture.requests.find((r: any) => r.method === "POST").signal.aborted), true);
+  assert.equal((await writes(p)).length, 1);
+});
+
+test("protocol 3 uses the request's stage event and stops that request on the server", async t => {
+  const requestId = "agreq_abcdef";
+  const sessionId = aiSession.id;
+  const date = aiSession.updatedAt;
+  const sessionPath = `/api/ai/conversations/sessions/${encodeURIComponent(sessionId)}`;
+  const p = await open(t, {
+    params: { id: sessionId, source: "session" },
+    payloads: {
+      ...conversationReadPayloads,
+      "/api/ai/conversations/protocol": { protocolVersion: 3 },
+      [sessionPath]: {
+        session: { ...aiSession, messages: [aiSession.messages[0], { role: "assistant", id: `assistant:${requestId}`, text: "正在处理" }] },
+        storage: aiSessionListPayload.storage,
+        agentRequest: { schemaVersion: 1, requestId, sessionId, status: "running", revision: 1, answer: null, partResults: [], updatedAt: date },
+      },
+      [sessionPath + "/events"]: {
+        sessionId, lastSeq: 2, events: [
+          { seq: 1, at: date, sessionId, requestId, kind: "status", status: "running", stage: "web" },
+          { seq: 2, at: date, sessionId, requestId: "agreq_222222", kind: "status", status: "running", stage: "composing" },
+        ],
+      },
+    },
+  });
+  await p.getByText("正在读取网页…", { exact: true }).waitFor();
+  const stop = p.getByTestId("iorbit-generation").getByRole("button", { name: "停止生成" });
+  await stop.click();
+  await stop.click();
+  assert.deepEqual(await writes(p), [{ method: "POST", path: `/api/ai/runs/${requestId}/transition`, body: { action: "cancel" } }]);
+});
+
+test("protocol 3 evidence expands the real record and orders dated web sources", async t => {
+  const requestId = "agreq_abcdef";
+  const sessionId = aiSession.id;
+  const date = aiSession.updatedAt;
+  const p = await open(t, {
+    params: { id: sessionId, source: "session" },
+    payloads: {
+      ...conversationReadPayloads,
+      "/api/ai/conversations/protocol": { protocolVersion: 3 },
+      [`/api/ai/conversations/sessions/${encodeURIComponent(sessionId)}`]: {
+        session: { ...aiSession, messages: [aiSession.messages[0], { role: "assistant", id: `assistant:${requestId}`, text: "收到资料。" }] },
+        storage: aiSessionListPayload.storage,
+        agentRequest: {
+          schemaVersion: 1, requestId, sessionId, status: "completed", revision: 1, partResults: [], updatedAt: date,
+          answer: {
+            text: "收到资料。", sourceRefs: [],
+            basis: { text: "按已保存的记录回答", links: [{ type: "memo", id: "note:1", label: "面谈笔记" }] },
+            web: {
+              queries: [],
+              pages: [
+                { sourceRef: "recent", url: "https://example.com/recent", title: "较新来源", sourceDate: "2026-09-11", excerpt: "", fetchedAt: date, readStatus: "ok" },
+                { sourceRef: "early", url: "https://example.com/early", title: "较早来源", sourceDate: "2026-09-08", excerpt: "", fetchedAt: date, readStatus: "ok" },
+              ],
+            },
+          },
+        },
+      },
+    },
+  });
+  await press(p, "查看依据");
+  assert.deepEqual(await p.getByRole("link").allTextContents(), [
+    "面谈笔记", "较早来源2026-09-08", "较新来源2026-09-11",
+  ]);
+  assert.deepEqual(await writes(p), []);
 });
 
 test("mention picker searches again when the words or the kind change (D3)", async t => {

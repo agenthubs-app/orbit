@@ -256,6 +256,26 @@
             47,
             640
           ]
+        }
+      ],
+      "designSnap": true
+    },
+    {
+      "id": "iorbit-state-15-scroll",
+      "design": "overlays-settings-mobile.html",
+      "board": "b15",
+      "path": "/showcase/ns/iorbit-states?board=15&y=100",
+      "regions": [
+        {
+          "name": "answer-end",
+          "design": [
+            580,
+            169
+          ],
+          "app": [
+            483,
+            169
+          ]
         },
         {
           "name": "dock",
@@ -277,26 +297,6 @@
           "app": [
             740,
             62
-          ]
-        }
-      ],
-      "designSnap": true
-    },
-    {
-      "id": "iorbit-state-15-scroll",
-      "design": "overlays-settings-mobile.html",
-      "board": "b15",
-      "path": "/showcase/ns/iorbit-states?board=15&y=100",
-      "regions": [
-        {
-          "name": "answer-end",
-          "design": [
-            580,
-            169
-          ],
-          "app": [
-            483,
-            169
           ]
         }
       ],

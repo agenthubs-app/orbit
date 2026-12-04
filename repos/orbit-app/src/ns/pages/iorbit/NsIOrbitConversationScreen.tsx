@@ -31,7 +31,7 @@ import { iorbitR21Copy } from "../../../i18n/iorbitR21";
 
 import type { AiSessionReferenceContract } from "../../../api/contract/ai-sessions";
 
-import { atPickerQuery, ContactMentionPicker, referenceKey, useGoneReferences } from "../../../screens/ai/ContactMentionPicker";
+import { atPickerQuery, referenceKey, useGoneReferences } from "../../../screens/ai/ContactMentionPicker";
 import { ContactReferenceChip, MarkedDraft, ReferenceChip } from "../../../screens/ai/ContactReferenceChip";
 import { bindingHolds, sameNamedKeys, type ReferenceBinding } from "../../../api/compute/agent-references";
 import type { AgentReferenceCandidateContract } from "../../../api/contract/agent-v1";
@@ -42,6 +42,12 @@ import { conversationRecordKindLabel, conversationRecordLinks, conversationTaskD
 import { chooseReplyPolish, replyPolishTarget } from "../../../data/reply-polish-handoff";
 
 import { useAiConversationController, type EarlierMessagesView } from "../../../screens/ai/AiConversationScreen";
+import { NsIOrbitGeneration, NsIOrbitEvidence } from "./NsIOrbitAnswerStates";
+import { NsIOrbitPrefillIntroduction } from "./NsIOrbitStateFrame";
+import { NsIOrbitReferencePicker } from "./NsIOrbitReferencePicker";
+import { renderNsAgentProgress } from "./NsIOrbitAgentProgress";
+import { renderNsAgentEvidence } from "./NsIOrbitAgentEvidence";
+import { iorbitStatesCopy } from "./iorbit-states-copy";
 export type { AiConversationJournal } from "../../../screens/ai/AiConversationScreen";
 
 const RECORD_KIND_ICONS = {
@@ -53,8 +59,9 @@ const RECORD_KIND_ICONS = {
 } as const satisfies Record<ReturnType<typeof conversationRecordLinks>[number]["kind"], string>;
 
 export function NsIOrbitConversationScreen(props: NonNullable<Parameters<typeof useAiConversationController>[0]> = {}) {
-  const controller = useAiConversationController(props);
-  return controller.thread ? <ConversationThread {...controller.thread} /> : controller.fallback;
+  const controller = useAiConversationController({ ...props, renderAgentEvidence: renderNsAgentEvidence, renderAgentProgress: renderNsAgentProgress });
+  const searchQuery = props.sessionOrigin?.template?.id === "search.ask_iorbit" ? props.initialDraft : undefined;
+  return controller.thread ? <ConversationThread {...controller.thread} searchQuery={searchQuery} /> : controller.fallback;
 }
 
 function ConversationThread({
@@ -104,6 +111,7 @@ function ConversationThread({
   onEditEntityDraftField,
   onResolveEntityDraft,
   thread,
+  searchQuery,
   v1Turn
 }: {
   baseUrl: string;
@@ -155,13 +163,14 @@ function ConversationThread({
   onEditEntityDraftField: (field: string, value: string) => void;
   onResolveEntityDraft: (action: "confirm" | "cancel") => void;
   thread: ConversationThreadView;
+  searchQuery?: string | undefined;
   /** AG07: a protocol-3 turn, shown from its result document instead of the message bubble. */
   v1Turn?: ((messageId: string) => React.ReactNode | null) | undefined;
 }) {
   const locale = useOrbitLocale();
   const { colors, styles } = useStyles();
   const [routesOpen, setRoutesOpen] = useState(false);
-  // AG11 (D5, D6): the 「添加上下文」 picker — opened by 「＋」 (pick several) or by typing @ (pick one).
+  // Opening from @ replaces the typed query with the chosen references.
   const [picker, setPicker] = useState<null | { kind: "at"; start: number } | { kind: "plus"; caret: number }>(null);
   const [plusQuery, setPlusQuery] = useState("");
   const selection = useRef(draftMessage.length);
@@ -298,10 +307,11 @@ function ConversationThread({
           settlingAnchor.current = null;
           if (followNewMessages.current) historyScroll.current?.scrollToEnd({ animated: true });
         }}>
-        <NsContextNav title={thread.title} sub={null} actions={[
+        <NsContextNav title={thread.title} sub={searchQuery ? iorbitStatesCopy[locale.language]["iorbitStatesNs.searchOrigin"].replace("{q}", () => searchQuery) : null} actions={[
           { key: "list", icon: "list", label: locale.t("ai.ns.list"), onPress: () => onOpenHref("/ai?drawer=1"), testID: "ns-iorbit-list" },
           { key: "new", icon: "plus", label: locale.t("ai.ns.newChat"), onPress: () => onOpenHref("/ai"), testID: "ns-iorbit-new" },
         ]} />
+        {searchQuery && !thread.messages.length ? <NsIOrbitPrefillIntroduction name={auth.user?.name?.trim() || null} /> : null}
         {offline ? <Text accessibilityRole="alert" style={ns.notice}>{copy.offline} · {offlineAt && !Number.isNaN(new Date(offlineAt).getTime()) ? `${new Intl.DateTimeFormat(locale.language, { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(offlineAt))} ${copy.conversationAt}` : copy.savedConversation}</Text> : null}
         {earlier && (earlier.hasMore || earlier.status === "error") ? earlier.status === "loading"
           ? <UiText accessibilityLiveRegion="polite" style={styles.r21Muted}>{locale.t("aiConversation.loadingEarlier")}</UiText>
@@ -328,17 +338,23 @@ function ConversationThread({
         {sendError ? <UiCard variant="line"><View style={styles.r21Stack}><UiText accessibilityRole="alert" style={styles.r21Error}>{locale.t("aiConversation.answerFailed")}</UiText><UiText style={styles.r21Muted}>{sendError}</UiText><View style={styles.r21Actions}><UiButton label={retrySendLabel} variant="primary" disabled={sending || writingBlocked} onPress={onRetrySend} /><UiButton label={locale.t("aiConversation.editQuestion")} variant="secondary" disabled={sending} onPress={onEditQuestion} /></View>{sendCode && !["OUTCOME_UNKNOWN", "pending", "outcome_unknown", "NOT_DELIVERED", "TIMED_OUT"].includes(sendCode) ? <UiText selectable style={styles.r21Muted}>{sendCode}</UiText> : null}</View></UiCard> : null}
         {actionError ? <UiText accessibilityRole="alert" style={styles.r21Error}>{actionError}</UiText> : null}
         {saveError ? <UiCard variant="line"><View style={styles.r21Stack}><UiText accessibilityRole="alert" style={styles.r21Error}>{saveError}</UiText><UiButton label={locale.t("aiConversation.retrySave")} onPress={onRetrySave} disabled={saving} /></View></UiCard> : null}
-        {sending || saving ? <View style={styles.r21Actions}><UiText accessibilityLiveRegion="polite" style={styles.r21Muted}>{locale.t(saving ? "aiConversation.saving" : "aiConversation.replying")}</UiText>{sending ? <UiButton label={copy.stop} variant="ghost" size="sm" onPress={onStopResponse} /> : null}</View> : null}
+        {sending ? <NsIOrbitGeneration onStop={onStopResponse} /> : null}
+        {saving ? <UiText accessibilityLiveRegion="polite" style={styles.r21Muted}>{locale.t("aiConversation.saving")}</UiText> : null}
         {saveNotice ? <UiText accessibilityRole="alert" style={styles.r21Error}>{saveNotice}</UiText> : null}
       </ScrollView>
       <View style={[ns.dock, { bottom: safeInsets.bottom + nsSize.tabAboveSafeArea + nsSize.tabHeight + 6 }]}><View testID="conversation-composer" onLayout={(event) => { const extra = Math.max(0, Math.round(event.nativeEvent.layout.height - 44)); setComposerExtra((current) => (current === extra ? current : extra)); }} style={ns.composer}>
         {sendLabelSuffix ? <UiText style={styles.r21Muted}>{locale.t("aiConversation.sendMessage") + " · " + sendLabelSuffix}</UiText> : null}
         {pendingNoteChanges ? <UiText style={styles.r21Muted}>{locale.t("aiConversation.pendingChanges", { items: pendingNoteChanges })}</UiText> : null}
-        {picker ? <ContactMentionPicker scopeKey={scopeKey} mode={{ kind: picker.kind }} query={pickerQuery} onQuery={setPlusQuery} offline={!referencesOnline}
-          pickedKeys={new Set([...shownBindings.map(referenceKey), ...selectedReferences.map(referenceKey)])}
+        {picker ? <NsIOrbitReferencePicker scopeKey={scopeKey} mode={picker.kind} query={pickerQuery} setQuery={setPlusQuery}
+          offline={!referencesOnline} pickedKeys={new Set([...shownBindings.map(referenceKey), ...selectedReferences.map(referenceKey)])}
           onClose={() => { setPicker(null); setPlusQuery(""); }}
-          onPick={(candidate) => { if (picker.kind === "at") selection.current = onPickReferences([candidate], picker.start, Math.max(selection.current, picker.start + 1)); setPicker(null); }}
-          onDone={(candidates) => { selection.current = onPickReferences(candidates, picker.kind === "plus" ? picker.caret : selection.current, picker.kind === "plus" ? picker.caret : selection.current); setPicker(null); setPlusQuery(""); }} /> : null}
+          onDone={(candidates) => {
+            const from = picker.kind === "at" ? picker.start : picker.caret;
+            const to = picker.kind === "at" ? Math.max(selection.current, from + 1) : from;
+            selection.current = onPickReferences(candidates, from, to);
+            setPicker(null);
+            setPlusQuery("");
+          }} /> : null}
         {selectedReferences.length || shownBindings.length ? <View style={styles.referenceRow}>
           {selectedReferences.map((reference) => <ContactReferenceChip key={reference.type + ":" + reference.id} id={reference.id} scopeKey={scopeKey} onRemove={() => onRemoveReference(reference)} style={styles.referenceChip} textStyle={styles.referenceChipText} />)}
           {shownBindings.map((binding) => <ReferenceChip key={`${referenceKey(binding)}@${binding.start}`} binding={binding} showHint={sameNamed.has(`${binding.type}:${binding.name}`)} onRemove={() => onRemoveBinding(binding)} />)}
@@ -457,28 +473,34 @@ function MessageBubble({ baseUrl, message, onOpenHref, onUseVersion, onlyLinks =
   const isUser = message.role === "user";
   const links = conversationRecordLinks(message.content, baseUrl);
   const [linkError, setLinkError] = useState<string | null>(null);
+  const openRecord = (href: string) => {
+    Keyboard.dismiss();
+    setLinkError(null);
+    if (links.some(link => link.href === href && link.external)) {
+      void Linking.openURL(href).catch(() => setLinkError(locale.t("aiConversation.linkFailed")));
+    } else onOpenHref(href);
+  };
 
   return (
     <View accessibilityLabel={onlyLinks ? undefined : locale.t(isUser ? "aiConversation.myMessage" : "aiConversation.aiReply")} style={[styles.messageBubble, isUser ? styles.userBubble : null]}>
       {onlyLinks ? null : isUser ? <Text selectable style={[styles.messageText, styles.messageTextUser]}>{message.content}</Text> : <MarkdownContent content={message.content} isUser={false} onUseVersion={onUseVersion} />}
-      {links.map((link) => (
+      {!isUser && links.length ? <NsIOrbitEvidence rows={links.map(link => ({
+        id: link.href, href: link.href, icon: RECORD_KIND_ICONS[link.kind],
+        title: locale.t("aiConversation.recordDetail", { kind: conversationRecordKindLabel(link.kind, locale.t), id: link.id, web: link.external ? locale.t("aiConversation.web") : "" }),
+      }))} onOpen={openRecord} /> : null}
+      {isUser ? links.map((link) => (
         <Pressable
           accessibilityLabel={locale.t("aiConversation.openRecordNamed", { kind: conversationRecordKindLabel(link.kind, locale.t), id: link.id })}
           accessibilityRole="link"
           key={link.href}
-          onPress={() => {
-            Keyboard.dismiss();
-            setLinkError(null);
-            if (link.external) void Linking.openURL(link.href).catch(() => setLinkError(locale.t("aiConversation.linkFailed")));
-            else onOpenHref(link.href);
-          }}
+          onPress={() => openRecord(link.href)}
           style={styles.recordLink}
         >
           <UiIcon color={colors.accentText} name={RECORD_KIND_ICONS[link.kind]} size={20} />
           <Text style={styles.recordLinkText}>{locale.t("aiConversation.recordDetail", { kind: conversationRecordKindLabel(link.kind, locale.t), id: link.id, web: link.external ? locale.t("aiConversation.web") : "" })}</Text>
           <UiIcon color={colors.accentText} name="right" size={18 as IconSize} />
         </Pressable>
-      ))}
+      )) : null}
       {/(?:https?:\/\/|orbit:\/\/|\]\()/iu.test(message.content) ? <Text style={styles.linkBoundary}>{locale.t("aiConversation.linkBoundary")}</Text> : null}
       {linkError ? <Text accessibilityLiveRegion="polite" style={styles.errorText}>{linkError}</Text> : null}
     </View>

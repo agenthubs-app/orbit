@@ -1,4 +1,6 @@
 export const iorbitStatesNs = {
+  "iorbitStatesNs.monthRemaining": "{n} left this month",
+  "iorbitStatesNs.atHint": "Search by typing after @",
   "iorbitStatesNs.picker": "Add context",
   "iorbitStatesNs.addPageContext": "Include this page as context",
   "iorbitStatesNs.searchOrigin": "“{q}” · From search",

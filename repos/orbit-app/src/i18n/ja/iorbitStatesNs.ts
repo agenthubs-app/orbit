@@ -1,4 +1,6 @@
 export const iorbitStatesNs = {
+  "iorbitStatesNs.monthRemaining": "今月あと {n} 回",
+  "iorbitStatesNs.atHint": "「@」のあとの文字で探します",
   "iorbitStatesNs.picker": "文脈を追加",
   "iorbitStatesNs.addPageContext": "このページを文脈に含める",
   "iorbitStatesNs.searchOrigin": "「{q}」 · 検索から",

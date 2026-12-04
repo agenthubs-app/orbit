@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { StyleSheet, TextInput } from "react-native";
+import { referenceKindLabel } from "../../../api/compute/agent-references";
 import { searchAgentReferences } from "../../../api/agent-v1-client";
 import type { AgentReferenceCandidateContract, AgentReferenceSearchKind, AgentReferenceSearchResultContract } from "../../../api/contract/agent-v1";
 import { useLocalContacts } from "../../../hooks/useLocalContacts";
@@ -24,7 +25,7 @@ export function NsIOrbitReferencePicker({ mode, query, setQuery, onClose, onDone
 }) {
   const client = useOrbitApiClient(scopeKey === undefined ? {} : { scopeKey });
   const local = useLocalContacts(false);
-  const { t } = useOrbitLocale();
+  const { t, language } = useOrbitLocale();
   const { s } = useStyles();
   const [kind, setKind] = useState<AgentReferenceSearchKind | null>(null);
   const [answer, setAnswer] = useState<{ client: typeof client; query: string; kind: typeof kind; result: Result } | null>(null);
@@ -53,8 +54,9 @@ export function NsIOrbitReferencePicker({ mode, query, setQuery, onClose, onDone
   const missing = isOffline ? [] : data?.groups.filter(group => group.unavailable).map(group => group.type) ?? [];
   const searchLabel = t("aiMention.recordSearch");
   return <NsIOrbitReferencePanel query={query} kind={kind} onKind={setKind} groups={groups} missing={missing}
-    loading={!isOffline && result === null} failure={!isOffline && result?.kind === "error"} offline={isOffline}
+    showAtHint={mode === "at"} loading={!isOffline && result === null} failure={!isOffline && result?.kind === "error"} offline={isOffline}
     selectedCount={pickedKeys.size} onClose={onClose} onDone={onDone}
+    describeOption={(item, detail) => detail ? t("aiMention.selectRecord", { kind: t.literal(referenceKindLabel(item.type, language)), name: t.literal(item.name), detail: t.literal(detail) }) : item.name}
     searchField={mode === "plus" ? <TextInput accessibilityLabel={searchLabel} placeholder={searchLabel} value={query}
       onChangeText={setQuery} style={s.field} /> : null} />;
 }

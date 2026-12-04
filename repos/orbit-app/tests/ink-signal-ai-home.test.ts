@@ -213,7 +213,7 @@ test("R21 history deletion requires confirmation and starts one server write", a
   await press(p, "删除");
   assert.deepEqual(await writes(p), []);
   await p.getByRole("heading", { name: "删除这个会话？" }).waitFor();
-  await twice(p, "删除");
+  await twice(p, "删除会话");
   assert.deepEqual(await writes(p), [{ method: "DELETE", path: "/api/ai/conversations/sessions/session%3A1", body: { expectedRevision: 2 } }]);
 });
 
@@ -222,7 +222,7 @@ test("R21 stale session deletion keeps the history row and shows a conflict", as
   await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
   await holdRow(p, "产品试点讨论");
   await press(p, "删除");
-  await press(p, "删除");
+  await press(p, "删除会话");
   await p.evaluate(() => {
     const state = (window as any).fixture;
     const index = state.requests.findLastIndex((request: { method: string }) => request.method === "DELETE");
@@ -239,7 +239,7 @@ test("R21 undo button expires at the server deadline after a delayed DELETE repl
   await p.getByRole("button", { name: "对话", exact: true }).first().click(); await settle(p);
   await holdRow(p, "产品试点讨论");
   await press(p, "删除");
-  await press(p, "删除");
+  await press(p, "删除会话");
   await p.evaluate(() => {
     const state = (window as any).fixture;
     const index = state.requests.findIndex((request: { method: string }) => request.method === "DELETE");
@@ -262,6 +262,38 @@ test("R21 long-pressing a stored history row opens its actions without writing",
   await p.getByRole("heading", { name: "产品试点讨论", exact: true }).waitFor();
   assert.ok(await p.getByRole("button", { name: "置顶" }).count());
   assert.deepEqual(await writes(p), []);
+});
+
+test("renaming a stored conversation submits the new title against its current revision", async t => {
+  const p = await open(t, { holdWrites: true });
+  await p.getByRole("button", { name: "对话", exact: true }).first().click();
+  await holdRow(p, "产品试点讨论");
+  await press(p, "重命名");
+  await p.getByRole("textbox", { name: "会话名称", exact: true }).fill("产品试点后续");
+  await press(p, "保存");
+  assert.deepEqual(await writes(p), [{
+    method: "PATCH", path: "/api/ai/conversations/sessions/session%3A1",
+    body: { expectedRevision: 2, mutationId: "test-send-intent", patch: { customTitle: "产品试点后续" } },
+  }]);
+});
+
+test("the deletion undo uses the receipt for the conversation just deleted", async t => {
+  const p = await open(t, { holdWrites: true });
+  await p.getByRole("button", { name: "对话", exact: true }).first().click();
+  await holdRow(p, "产品试点讨论");
+  await press(p, "删除");
+  await press(p, "删除会话");
+  await p.evaluate(() => {
+    const state = (window as any).fixture;
+    state.reply(state.requests.findIndex((request: { method: string }) => request.method === "DELETE"), 200, {
+      deleted: true, undoToken: "undo:session-1", undoUntil: "2026-09-12T03:00:10Z",
+      storage: { configured: true, persisted: true },
+    });
+  });
+  await p.getByRole("button", { name: "撤销删除", exact: true }).first().click();
+  assert.deepEqual((await writes(p)).at(-1), {
+    method: "POST", path: "/api/ai/conversations/sessions/session%3A1/restore", body: { undoToken: "undo:session-1" },
+  });
 });
 
 test("R21 sixth pin shows the distinct server PIN_LIMIT message", async t => {
