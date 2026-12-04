@@ -387,7 +387,7 @@ test("A3 manual duplicate needs a decision and merges only the explicitly select
   assert.equal(server.people.length, 1);
 });
 test("A3 scan stages selected photos before any server batch or OCR work", async (t) => {
-  const { page, server } = await open(t, "/contacts/new/scan");
+  const { page, server } = await open(t, "/contacts/new/scan?mode=photos");
   await page
     .getByRole("button", { name: "ファイルを選ぶ", exact: true })
     .waitFor();
@@ -415,7 +415,7 @@ test("A3 scan review keeps duplicate merge explicit, imports a clean card once, 
   const returnTo = "/profile/onboarding?screen=5";
   const { page, server } = await open(
     t,
-    `/contacts/new/scan?returnTo=${encodeURIComponent(returnTo)}`,
+    `/contacts/new/scan?mode=photos&returnTo=${encodeURIComponent(returnTo)}`,
     {
       pickCount: 2,
       people: [
@@ -481,4 +481,60 @@ test("A3 scan review keeps duplicate merge explicit, imports a clean card once, 
   assert.equal(new Set(writes.map((c) => c.path)).size, 2);
   await page.getByRole("button", { name: "人脈で見る", exact: true }).click();
   assert.equal((await nav(page)).stack.at(-1), returnTo);
+});
+
+// F 画板 1 / 2：`/contacts/new/scan` 默认 = 原生相机页；先自家说明、「続ける」才弹系统框。
+const cameraRequests = (page: Page) =>
+  page.evaluate(() => (window as unknown as { camera: { requests: number } }).camera.requests);
+
+test("F camera is the default scan page: it explains first, and あとで leaves without the system prompt", async (t) => {
+  const { page, server } = await open(t, "/contacts/new/scan", {
+    stack: ["/contacts", "/contacts/new/scan"],
+    camera: { granted: false, canAskAgain: true },
+  });
+  const explain = page.getByTestId("ns-camera-explain");
+  await explain.getByText("カメラを使います", { exact: true }).waitFor();
+  assert.equal(await page.getByTestId("camera-live").count(), 0);
+  await explain.getByRole("button", { name: "あとで", exact: true }).click();
+  assert.equal(await cameraRequests(page), 0);
+  assert.deepEqual((await nav(page)).stack, ["/contacts"]);
+  assert.deepEqual(server.writes(), []);
+});
+
+test("F camera: 続ける asks once, shots stay on the device until 完了 opens the reading batch", async (t) => {
+  const returnTo = "/profile/onboarding?screen=5";
+  const { page, server } = await open(t, `/contacts/new/scan?returnTo=${encodeURIComponent(returnTo)}`, {
+    camera: { granted: false, canAskAgain: true },
+    onRequest: { granted: true, canAskAgain: true },
+  });
+  await page.getByTestId("ns-camera-explain").getByRole("button", { name: "続ける", exact: true }).click();
+  await page.getByTestId("camera-live").waitFor();
+  assert.equal(await cameraRequests(page), 1);
+  const shutter = page.getByRole("button", { name: "撮影", exact: true });
+  await shutter.click();
+  await page.getByText("連続 · 1 枚", { exact: true }).waitFor();
+  await shutter.click();
+  await page.getByText("連続 · 2 枚", { exact: true }).waitFor();
+  assert.deepEqual(server.writes(), []);
+  await page.getByRole("button", { name: "完了", exact: true }).click();
+  await page.waitForFunction(() => window.addNav.stack.at(-1).includes("/scan/batch-"));
+  assert.equal(server.batches.size, 1);
+  const top = (await nav(page)).stack.at(-1)!;
+  assert.match(top, /^\/contacts\/new\/scan\/batch-[^?]+\?returnTo=/);
+  assert.equal(new URL(top, "http://x").searchParams.get("returnTo"), returnTo);
+});
+
+test("F camera denied: 設定を開く goes to the system settings, 写真から選ぶ opens the photo page with returnTo", async (t) => {
+  const returnTo = "/profile/onboarding?screen=5";
+  const { page } = await open(t, `/contacts/new/scan?returnTo=${encodeURIComponent(returnTo)}`, {
+    camera: { granted: false, canAskAgain: false },
+  });
+  const denied = page.getByTestId("ns-camera-denied");
+  await denied.getByText("設定でカメラを許可してください", { exact: true }).waitFor();
+  await denied.getByRole("button", { name: "設定を開く", exact: true }).click();
+  assert.deepEqual(await page.evaluate(() => (window as unknown as { opened?: string[] }).opened), ["settings"]);
+  assert.equal(await cameraRequests(page), 0);
+  await denied.getByRole("button", { name: "写真から選ぶ", exact: true }).click();
+  assert.equal((await nav(page)).stack.at(-1), `/contacts/new/scan?mode=photos&returnTo=${encodeURIComponent(returnTo)}`);
+  await page.getByRole("button", { name: "ファイルを選ぶ", exact: true }).waitFor();
 });

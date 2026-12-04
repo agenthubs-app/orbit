@@ -39,7 +39,8 @@ import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { useOrbitApiClient } from "../../../hooks/useOrbitApiClient";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
 import type { OrbitTranslator } from "../../../i18n/messages";
-import { notifyReminderPlansChanged, requestNotificationPermission } from "../../../notifications/native-notifications";
+import { notifyReminderPlansChanged } from "../../../notifications/native-notifications";
+import { useNsPushPermissionPrompt } from "../app-diff/useNsPushPermissionPrompt";
 import { reminderPlansToView, reminderQuickOptions } from "../../../view-models/reminders";
 import { ownedTaskDetailToView, type TaskDetailView } from "../../../view-models/today-tasks";
 import { buildTaskDatePatch, taskDateDraftFromView, taskDatePatchMovesLater, taskDateReceiptMatches, type TaskDateDraft } from "../../../view-models/task-dates";
@@ -94,6 +95,7 @@ export function NsTaskDetailScreen() {
   const reminderResourcePath = useMemo(() => remindersPath("task", taskId), [taskId]);
   const detailState = useApiResource<unknown>(detailPath, () => false, { scopeKey });
   const remindersState = useApiResource<unknown>(reminderResourcePath, () => false, { scopeKey });
+  const pushPrompt = useNsPushPermissionPrompt();
   const serverDetail = ready && (detailState.kind === "success" || detailState.kind === "empty") ? ownedTaskDetailToView(detailState.data, actorId, locale.language) : null;
   // Sprint 0131: when the server cannot be reached (or answers 5xx) the task comes from the device
   // copy (sync domain tasks); it is read-only with 截至 until the connection is back.
@@ -469,7 +471,8 @@ export function NsTaskDetailScreen() {
     let systemEnabled = false;
     await mutate("post", ORBIT_API_ENDPOINTS.reminders, async () => {
       setReminderMessage(null);
-      const permission = await requestNotificationPermission().catch(() => "denied" as const);
+      // F 画板 3：系统还没问过时先出自家说明面板；「今はしない」不弹系统框（只记应用内提醒）。
+      const permission = await pushPrompt.ask().catch(() => "denied" as const);
       systemEnabled = permission === "granted" || permission === "provisional";
       return {
         body: detail.title,
@@ -731,6 +734,7 @@ export function NsTaskDetailScreen() {
       ) : null}
       <View style={{ height: 24 + insets.bottom }} />
     </AppScreen>
+    {pushPrompt.sheet}
     </View>
   );
 }
