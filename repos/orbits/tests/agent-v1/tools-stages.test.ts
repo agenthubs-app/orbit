@@ -58,7 +58,7 @@ test("v2 core: every function from the first call, the same list on every call; 
   const kit = kitOf(stub.fetchImplementation);
   const result = await runToolsTurn(kit.deps, kit.input("建个待办给小林回电话"));
   const first = names(stub.bodies[0]);
-  assert.ok(first.includes("find_people") && first.includes("propose_todo") && first.includes("get_account") && first.includes("web_search"));
+  assert.ok(first.includes("find_people") && first.includes("propose_todo") && first.includes("my_context") && first.includes("web_search"));
   assert.ok(!first.includes("open_tools"));
   assert.deepEqual(names(stub.bodies[1]), first);
   assert.deepEqual(names(stub.bodies[2]), first);
@@ -69,7 +69,7 @@ test("v2 core: every function from the first call, the same list on every call; 
 
 test("flows: TOOL_FLOWS lists the single loop with every function", () => {
   assert.deepEqual(TOOL_FLOWS.map((flow) => flow.name), ["single"]);
-  assert.ok(TOOL_FLOWS[0].tools.includes("propose_todo") && TOOL_FLOWS[0].tools.includes("list_card_scans"));
+  assert.ok(TOOL_FLOWS[0].tools.includes("propose_todo") && TOOL_FLOWS[0].tools.includes("list_contacts"));
 });
 
 test("write stage: a new contact with a saved contact's name is held (no card) until the user says it is a new person", async () => {

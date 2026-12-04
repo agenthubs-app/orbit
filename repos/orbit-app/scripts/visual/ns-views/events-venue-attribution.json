@@ -1,0 +1,181 @@
+{
+  "ev-14-light-page": {
+    "7": "[raster] 带7 y=210-240pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（0 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（50 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-light-page-band-7.json",
+    "8": "[raster] 带8 y=240-270pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（0 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（31 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-light-page-band-8.json",
+    "9": "[raster] 带9 y=270-300pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（0 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（41 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-light-page-band-9.json",
+    "10": "[raster] 带10 y=300-330pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（0 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（33 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-light-page-band-10.json",
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（0 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（53 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-light-page-band-11.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（1 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-light-page-band-13.json",
+    "15": "[raster] 带15 y=450-480pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-light-page-band-15.json",
+    "17": "[raster] 带17 y=510-540pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-light-page-band-17.json"
+  },
+  "ev-14-dark-page": {
+    "7": "[raster] 带7 y=210-240pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（0 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（50 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-dark-page-band-7.json",
+    "8": "[raster] 带8 y=240-270pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（0 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（31 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-dark-page-band-8.json",
+    "9": "[raster] 带9 y=270-300pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（0 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（41 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-dark-page-band-9.json",
+    "10": "[raster] 带10 y=300-330pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（0 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（33 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-dark-page-band-10.json",
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（0 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（53 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-dark-page-band-11.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（1 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-dark-page-band-13.json",
+    "15": "[raster] 带15 y=450-480pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-dark-page-band-15.json",
+    "17": "[raster] 带17 y=510-540pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-dark-page-band-17.json"
+  },
+  "ev-14-y500-light-page": {
+    "8": "[raster] 带8 y=240-270pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（1 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-y500-light-page-band-8.json",
+    "9": "[raster] 带9 y=270-300pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-y500-light-page-band-9.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-y500-light-page-band-13.json"
+  },
+  "ev-14-y500-dark-page": {
+    "8": "[raster] 带8 y=240-270pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（1 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-y500-dark-page-band-8.json",
+    "9": "[raster] 带9 y=270-300pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-y500-dark-page-band-9.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-14-y500-dark-page-band-13.json"
+  },
+  "ev-15-light-page": {
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-light-page-band-11.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-light-page-band-12.json",
+    "20": "[raster] 带20 y=600-630pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-light-page-band-20.json"
+  },
+  "ev-15-dark-page": {
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-dark-page-band-11.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-dark-page-band-12.json",
+    "20": "[raster] 带20 y=600-630pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-dark-page-band-20.json"
+  },
+  "ev-15-y500-light-page": {
+    "1": "[raster] 带1 y=30-60pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-light-page-band-1.json",
+    "3": "[raster] 带3 y=90-120pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-light-page-band-3.json",
+    "5": "[raster] 带5 y=150-180pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-light-page-band-5.json",
+    "8": "[raster] 带8 y=240-270pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-light-page-band-8.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-light-page-band-12.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-light-page-band-13.json",
+    "20": "[raster] 带20 y=600-630pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-light-page-band-20.json"
+  },
+  "ev-15-y500-dark-page": {
+    "1": "[raster] 带1 y=30-60pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-dark-page-band-1.json",
+    "3": "[raster] 带3 y=90-120pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-dark-page-band-3.json",
+    "5": "[raster] 带5 y=150-180pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-dark-page-band-5.json",
+    "8": "[raster] 带8 y=240-270pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-dark-page-band-8.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-dark-page-band-12.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-dark-page-band-13.json",
+    "20": "[raster] 带20 y=600-630pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-15-y500-dark-page-band-20.json"
+  },
+  "ev-16-light-page": {
+    "10": "[raster] 带10 y=300-330pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（6 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（3 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-light-page-band-10.json",
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-light-page-band-11.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-light-page-band-12.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-light-page-band-13.json",
+    "15": "[raster] 带15 y=450-480pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-light-page-band-15.json",
+    "17": "[raster] 带17 y=510-540pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-light-page-band-17.json",
+    "19": "[raster] 带19 y=570-600pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-light-page-band-19.json"
+  },
+  "ev-16-dark-page": {
+    "10": "[raster] 带10 y=300-330pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（6 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（3 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-dark-page-band-10.json",
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-dark-page-band-11.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-dark-page-band-12.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-dark-page-band-13.json",
+    "15": "[raster] 带15 y=450-480pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-dark-page-band-15.json",
+    "17": "[raster] 带17 y=510-540pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-dark-page-band-17.json",
+    "19": "[raster] 带19 y=570-600pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-16-dark-page-band-19.json"
+  },
+  "ev-17-light-page": {
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-light-page-band-13.json"
+  },
+  "ev-17-dark-page": {
+    "10": "[raster] 带10 y=300-330pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（6 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（3 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-dark-page-band-10.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-dark-page-band-13.json",
+    "19": "[raster] 带19 y=570-600pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（1 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-dark-page-band-19.json"
+  },
+  "ev-17-y500-light-page": {
+    "1": "[raster] 带1 y=30-60pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-light-page-band-1.json",
+    "3": "[raster] 带3 y=90-120pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-light-page-band-3.json",
+    "5": "[raster] 带5 y=150-180pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-light-page-band-5.json",
+    "7": "[raster] 带7 y=210-240pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-light-page-band-7.json",
+    "9": "[raster] 带9 y=270-300pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-light-page-band-9.json",
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-light-page-band-11.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-light-page-band-13.json"
+  },
+  "ev-17-y500-dark-page": {
+    "1": "[raster] 带1 y=30-60pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-dark-page-band-1.json",
+    "3": "[raster] 带3 y=90-120pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-dark-page-band-3.json",
+    "5": "[raster] 带5 y=150-180pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-dark-page-band-5.json",
+    "7": "[raster] 带7 y=210-240pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-dark-page-band-7.json",
+    "9": "[raster] 带9 y=270-300pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-dark-page-band-9.json",
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-dark-page-band-11.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-17-y500-dark-page-band-13.json"
+  },
+  "ev-18-light-page": {
+    "6": "[raster] 带6 y=180-210pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-light-page-band-6.json",
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-light-page-band-11.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（2 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-light-page-band-12.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（2 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-light-page-band-13.json",
+    "22": "[raster] 带22 y=660-690pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（5 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-light-page-band-22.json"
+  },
+  "ev-18-light-toast": {
+    "0": "[raster] 带0 y=0-30pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-light-toast-band-0.json"
+  },
+  "ev-18-dark-page": {
+    "6": "[raster] 带6 y=180-210pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-dark-page-band-6.json",
+    "10": "[raster] 带10 y=300-330pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（6 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（3 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-dark-page-band-10.json",
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-dark-page-band-11.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（2 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-dark-page-band-12.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（2 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-dark-page-band-13.json",
+    "22": "[raster] 带22 y=660-690pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（5 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（2 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-dark-page-band-22.json"
+  },
+  "ev-18-dark-toast": {
+    "0": "[raster] 带0 y=0-30pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-dark-toast-band-0.json"
+  },
+  "ev-19-light-page": {
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-light-page-band-11.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（2 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-light-page-band-12.json"
+  },
+  "ev-19-dark-page": {
+    "6": "[raster] 带6 y=180-210pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-dark-page-band-6.json",
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-dark-page-band-11.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（2 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-dark-page-band-12.json"
+  },
+  "ev-19-y500-light-page": {
+    "3": "[raster] 带3 y=90-120pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-y500-light-page-band-3.json",
+    "5": "[raster] 带5 y=150-180pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-y500-light-page-band-5.json",
+    "7": "[raster] 带7 y=210-240pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-y500-light-page-band-7.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（60 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-y500-light-page-band-12.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（41 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-y500-light-page-band-13.json",
+    "14": "[raster] 带14 y=420-450pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（1 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（65 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-y500-light-page-band-14.json"
+  },
+  "ev-19-y500-dark-page": {
+    "3": "[raster] 带3 y=90-120pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-y500-dark-page-band-3.json",
+    "5": "[raster] 带5 y=150-180pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-y500-dark-page-band-5.json",
+    "7": "[raster] 带7 y=210-240pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-y500-dark-page-band-7.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（60 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-y500-dark-page-band-12.json",
+    "13": "[raster] 带13 y=390-420pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（41 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-y500-dark-page-band-13.json",
+    "14": "[raster] 带14 y=420-450pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（1 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（65 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-19-y500-dark-page-band-14.json"
+  },
+  "ev-20-light-page": {
+    "12": "[raster] 带12 y=360-361pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-light-page-band-12.json"
+  },
+  "ev-20-light-sheet": {
+    "7": "[raster] 带7 y=210-240pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（2 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-light-sheet-band-7.json",
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（1 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（0 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-light-sheet-band-11.json",
+    "12": "[raster] 带12 y=360-390pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（0 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-light-sheet-band-12.json"
+  },
+  "ev-20-dark-page": {
+    "12": "[raster] 带12 y=360-361pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-dark-page-band-12.json"
+  },
+  "ev-20-dark-sheet": {
+    "7": "[raster] 带7 y=210-240pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（2 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-dark-sheet-band-7.json",
+    "11": "[raster] 带11 y=330-360pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（1 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（0 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-dark-sheet-band-11.json"
+  },
+  "ev-18-y3-light-bottom": {
+    "0": "[raster] 带0 y=0-30pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（3 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-y3-light-bottom-band-0.json",
+    "2": "[raster] 带2 y=60-71pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（1 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-y3-light-bottom-band-2.json"
+  },
+  "ev-18-y3-dark-bottom": {
+    "0": "[raster] 带0 y=0-30pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（4 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（3 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-y3-dark-bottom-band-0.json",
+    "2": "[raster] 带2 y=60-71pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（1 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-18-y3-dark-bottom-band-2.json"
+  },
+  "ev-20-y3-light-under-sheet": {
+    "0": "[raster] 带0 y=0-30pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-y3-light-under-sheet-band-0.json",
+    "1": "[raster] 带1 y=30-31pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-y3-light-under-sheet-band-1.json"
+  },
+  "ev-20-y3-dark-under-sheet": {
+    "0": "[raster] 带0 y=0-30pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-y3-dark-under-sheet-band-0.json",
+    "1": "[raster] 带1 y=30-31pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（2 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（0 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B2/native-proof/ev-20-y3-dark-under-sheet-band-1.json"
+  }
+}

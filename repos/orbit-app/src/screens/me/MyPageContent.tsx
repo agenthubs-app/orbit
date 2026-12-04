@@ -6,6 +6,7 @@ import { radius, spacing, typography } from "../../design/tokens";
 import type { MessageKey, OrbitTranslator } from "../../i18n/messages";
 import { accountCardCompleteness } from "./account-model";
 import { AccountRow } from "./parts/AccountRow";
+import { MatchFieldsView } from "../profile/match/MatchFieldsGroup";
 
 import type { AccountProfileData } from "./account-response";
 export type { AccountProfileData } from "./account-response";
@@ -28,6 +29,13 @@ export function MyPageContent({ data, t, candidates, unread, going, hostEntry, o
       <IconButton icon="share" accessibilityLabel={t("me.share")} onPress={() => onOpen("/contacts/new/invite")} /></View>
         <View style={[styles.row, styles.identity]}><Avatar name={profile.displayName} size="lg" /><View style={styles.spacer}><UiText style={styles.name}>{profile.displayName}</UiText>{profile.organization || profile.role ? <UiText style={styles.sub}>{[profile.organization, profile.role].filter(Boolean).join(" · ")}</UiText> : null}</View></View>
         {profile.handles?.email ? <View style={styles.row}><Icon name="mail" size={16} /><UiText style={styles.small}>{profile.handles.email}</UiText></View> : null}
+      </Card>
+    </UiPressable>
+    {/* 2026-11-28 C5：名片卡下面「匹配资料」（只给配对用，不公开）；点开去编辑资料。 */}
+    <UiPressable accessibilityRole="button" accessibilityLabel={t("matchFields.title")} onPress={() => onOpen("/profile/edit")} testID="me-match-card">
+      <Card>
+        <UiText style={styles.cardHeading} accessibilityRole="header">{t("matchFields.title")}</UiText>
+        <MatchFieldsView fields={(profile as { matchFields?: unknown }).matchFields} />
       </Card>
     </UiPressable>
     <Card>
@@ -81,4 +89,5 @@ const useStyles = createThemedStyles(colors => StyleSheet.create({
   missing: { flexDirection: "row", alignItems: "center", gap: spacing.sm + spacing.xxs, paddingVertical: spacing.sm + 1, borderTopWidth: 1, borderTopColor: colors.line, marginTop: spacing.xs },
   candidate: { flexDirection: "row", alignItems: "center", borderWidth: 1.5, borderStyle: "dashed", borderColor: colors.plum300, borderRadius: radius.chip, paddingLeft: spacing.sm },
   group: { paddingVertical: spacing.xxs, paddingHorizontal: spacing.lg },
+  cardHeading: { color: colors.ink, fontSize: typography.cardTitle, fontWeight: "800", marginBottom: spacing.xxs },
 }));

@@ -1,0 +1,1268 @@
+{
+  "batch": "D4",
+  "status": "NOT COMPLETE: reviewed candidate committed; business routes remain legacy",
+  "scope": "App line 1, events-detail-mobile boards30–39",
+  "versions": {
+    "appBase": "0124a6112; business events route, primary NsEventsScreen/View and shared NS layer unchanged",
+    "webReference": "local design :3320 and existing Web going/assess/explore source",
+    "sourceManifest": "/Users/li/orbit-sprint-evidence/new-style/app-D4/source-sha256.json",
+    "otherEndImpact": "No API, Web or shared contract edits. Candidate uses existing endpoints; no live cutover, so no production cross-end behavior changed. Coordinator can update Bridge ledger after shared fixes and runtime routing verification."
+  },
+  "data": {
+    "going": "Existing /api/events/mine page copies, upcoming and past; pending/waitlist/status destinations preserved; past meet counts absent are omitted. Live search is activity-name-only because MyEventItem exposes no organizer; design fixture retains exact design search wording.",
+    "assessment": "Existing list/detail/availability/create/poll/fill/add/dismiss/remove/upload hooks and contracts. No score displayed. Prefilled URL does not call AI; explicit action uses idempotency key and write lock. Initial-loading/failure/offline notices and refresh retain page-copy behavior. Candidate selection updates input. Quota failure refreshes real availability, reuses existing numbered day/month messages, leaves manual entry available. Legacy code mode uses only participation reads, not assessment reads. History selection mirrors current Web setSelected behavior; explicit new reads and legacy reading-detail entries use existing2s/90s polling, with cancellation on session/route teardown.",
+    "emptyPreparation": "Existing profile completeness; unavailable profile checks omitted; no fabricated completion. Profile fetch enabled only for actual Orbit events (not private/external entries); editor callbacks remain field-specific. Preparation event row opens its actual event.",
+    "missing": [
+      "No actual historical meeting counts: omit instead of fixture values.",
+      "No exact design industry/previous attendance aggregates: omit unavailable facts.",
+      "Reading duration is not supplied: omit seconds on live data.",
+      "Generic failure retains generic reason; no invented login/not-event error.",
+      "Unavailable date/place/price remain explicit unknowns in correction."
+    ]
+  },
+  "routes": {
+    "switched": [],
+    "deleted": [],
+    "reason": "Relevant shared NsText ellipsis exceeds allowed2devicepx; Theme entry conflicts with passed primary/full-filter behavior; new views must pass before cutover. Legacy routes remain live.",
+    "pending": [
+      "/events?tab=going → NsGoingScreen inside existing shell",
+      "/events?tab=assess and /events/assess → NsAssessScreen inside existing online boundary",
+      "/events/assessments/[id] → NsAssessScreen with legacyid/mode/url params",
+      "Empty discover → NsEventsEmptyState + profile adapter after shared gate passes",
+      "Theme panel entry after product decision; keep default all"
+    ]
+  },
+  "decisions": [
+    {
+      "board": 37,
+      "decision": "Mobile has no hover; preserve direct detail navigation as current Web mobile; no new long-press behavior. D1 owns detail view."
+    },
+    {
+      "board": 38,
+      "decision": "Pending: passed primary and current Web full period/place/theme/formats filter vs board38 theme/formats/free-only sheet. Candidate sheet exists; no unauthorized replacement."
+    }
+  ],
+  "verification": {
+    "ownTests": {
+      "before": "11/11 at earlier implementation checkpoint; new lifecycle/search/quota cases subsequently added",
+      "after": "16/16 PASS",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-D4/tests-delivery.log"
+    },
+    "relatedTests": {
+      "before": "42 total:41 PASS/1 FAIL, only untouched host-center/agent-ledger hardcoded copy",
+      "after": "47 total:46 PASS/1 FAIL, same three out-of-scope files",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-D4/verification-delivery.log"
+    },
+    "types": {
+      "before": "untouched tests/ios-scene-lifecycle-config.test.ts:47 TS18048",
+      "after": "same single external error; no D4 type errors",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-D4/typecheck-delivery.log"
+    },
+    "copy": {
+      "before": "114 keys,0 issues; then118 keys,0 issues",
+      "after": "119 keys,0 issues in ja/zh/en; own UI hardcoded scan0",
+      "evidence": [
+        "/Users/li/orbit-sprint-evidence/new-style/app-D4/copy-delivery.json",
+        "/Users/li/orbit-sprint-evidence/new-style/app-D4/hardcoded-owned.json"
+      ]
+    },
+    "offlineAudit": {
+      "before": "28 unregistered,1 orphan surface",
+      "after": "25 unregistered,1 orphan surface; no D4 findings",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-D4/read-audit-delivery.json"
+    },
+    "paidAI": "No live paid AI invoked. Controller tests replace transport/clipboard/media boundaries; native showcase contains only fixture Views."
+  },
+  "pixel": {
+    "dimensions": "390pt viewport, original1170px PNG.52 fixed regions from32 view/theme captures. Extra bottom-scroll fixtures cover fullbody and fixed controls. Modal pages compare their visible backdrop and sheet independently.",
+    "method": "Same ns-gate compareImages library; grid30pt, threshold0.02, rawThreshold1, gridDy0 stricter than default. Only precisely measured permitted raster bands attributed. Nav outerstroke included in tab comparison.",
+    "summary": {
+      "regions": 52,
+      "pass": 22,
+      "fail": 30,
+      "unattributedBands": 46,
+      "rasterBands": 104,
+      "rejectedBands": 46,
+      "maxRasterBandsPerBoardTheme": 14
+    },
+    "byBoardAndTheme": [
+      {
+        "board": "b30",
+        "theme": "light",
+        "regions": [
+          {
+            "key": "es-30-light-page",
+            "raw": 0.0079,
+            "overBands": 4,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": 0.0099
+          },
+          {
+            "key": "es-30-light-tab",
+            "raw": 0.0208,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b30",
+        "theme": "dark",
+        "regions": [
+          {
+            "key": "es-30-dark-page",
+            "raw": 0.0078,
+            "overBands": 4,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": 0.0108
+          },
+          {
+            "key": "es-30-dark-tab",
+            "raw": 0.0212,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b31",
+        "theme": "light",
+        "regions": [
+          {
+            "key": "es-31-light-page",
+            "raw": 0.0066,
+            "overBands": 3,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": 0.0058
+          },
+          {
+            "key": "es-31-light-tab",
+            "raw": 0.0208,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b31",
+        "theme": "dark",
+        "regions": [
+          {
+            "key": "es-31-dark-page",
+            "raw": 0.0069,
+            "overBands": 3,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": 0.0064
+          },
+          {
+            "key": "es-31-dark-tab",
+            "raw": 0.0212,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b32",
+        "theme": "light",
+        "regions": [
+          {
+            "key": "es-32-light-page",
+            "raw": 0.001,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0013
+          },
+          {
+            "key": "es-32-light-sheet",
+            "raw": 0.0039,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0039
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b32",
+        "theme": "dark",
+        "regions": [
+          {
+            "key": "es-32-dark-page",
+            "raw": 0.0007,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0013
+          },
+          {
+            "key": "es-32-dark-sheet",
+            "raw": 0.0038,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0223
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b33",
+        "theme": "light",
+        "regions": [
+          {
+            "key": "es-33-light-page",
+            "raw": 0.0054,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0062
+          },
+          {
+            "key": "es-33-end-light-page",
+            "raw": 0.0098,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": null
+          },
+          {
+            "key": "es-33-end-light-tab",
+            "raw": 0.0226,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b33",
+        "theme": "dark",
+        "regions": [
+          {
+            "key": "es-33-dark-page",
+            "raw": 0.0067,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0076
+          },
+          {
+            "key": "es-33-end-dark-page",
+            "raw": 0.0105,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": null
+          },
+          {
+            "key": "es-33-end-dark-tab",
+            "raw": 0.0306,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b34",
+        "theme": "light",
+        "regions": [
+          {
+            "key": "es-34-light-page",
+            "raw": 0.0042,
+            "overBands": 3,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": 0.0058
+          },
+          {
+            "key": "es-34-end-light-page",
+            "raw": 0.0113,
+            "overBands": 4,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": null
+          },
+          {
+            "key": "es-34-end-light-tab",
+            "raw": 0.0238,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b34",
+        "theme": "dark",
+        "regions": [
+          {
+            "key": "es-34-dark-page",
+            "raw": 0.0054,
+            "overBands": 3,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": 0.007
+          },
+          {
+            "key": "es-34-end-dark-page",
+            "raw": 0.012,
+            "overBands": 5,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": null
+          },
+          {
+            "key": "es-34-end-dark-tab",
+            "raw": 0.0224,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b35",
+        "theme": "light",
+        "regions": [
+          {
+            "key": "es-35-light-page",
+            "raw": 0.0197,
+            "overBands": 8,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": 0.0209
+          },
+          {
+            "key": "es-35-end-light-page",
+            "raw": 0.022,
+            "overBands": 7,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": null
+          },
+          {
+            "key": "es-35-end-light-tab",
+            "raw": 0.0238,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b35",
+        "theme": "dark",
+        "regions": [
+          {
+            "key": "es-35-dark-page",
+            "raw": 0.0211,
+            "overBands": 8,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": 0.0222
+          },
+          {
+            "key": "es-35-end-dark-page",
+            "raw": 0.0227,
+            "overBands": 8,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": null
+          },
+          {
+            "key": "es-35-end-dark-tab",
+            "raw": 0.0224,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b36",
+        "theme": "light",
+        "regions": [
+          {
+            "key": "es-36-light-page",
+            "raw": 0.0062,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0062
+          },
+          {
+            "key": "es-36-light-bar",
+            "raw": 0.0169,
+            "overBands": 1,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0169
+          },
+          {
+            "key": "es-36-end-light-page",
+            "raw": 0.0046,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b36",
+        "theme": "dark",
+        "regions": [
+          {
+            "key": "es-36-dark-page",
+            "raw": 0.0056,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0056
+          },
+          {
+            "key": "es-36-dark-bar",
+            "raw": 0.0135,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0135
+          },
+          {
+            "key": "es-36-end-dark-page",
+            "raw": 0.0045,
+            "overBands": 2,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b37",
+        "theme": "light",
+        "regions": [
+          {
+            "key": "es-37-light-page",
+            "raw": 0.0079,
+            "overBands": 4,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": 0.0079
+          },
+          {
+            "key": "es-37-end-light-page",
+            "raw": 0.0106,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": null
+          },
+          {
+            "key": "es-37-end-light-tab",
+            "raw": 0.0225,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b37",
+        "theme": "dark",
+        "regions": [
+          {
+            "key": "es-37-dark-page",
+            "raw": 0.0078,
+            "overBands": 4,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": 0.0145
+          },
+          {
+            "key": "es-37-end-dark-page",
+            "raw": 0.0124,
+            "overBands": 5,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": null
+          },
+          {
+            "key": "es-37-end-dark-tab",
+            "raw": 0.0212,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b38",
+        "theme": "light",
+        "regions": [
+          {
+            "key": "es-38-light-page",
+            "raw": 0.0022,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0022
+          },
+          {
+            "key": "es-38-light-sheet",
+            "raw": 0.0059,
+            "overBands": 2,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": 0.0059
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b38",
+        "theme": "dark",
+        "regions": [
+          {
+            "key": "es-38-dark-page",
+            "raw": 0.0023,
+            "overBands": 0,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0023
+          },
+          {
+            "key": "es-38-dark-sheet",
+            "raw": 0.0056,
+            "overBands": 2,
+            "unattributed": 1,
+            "pass": false,
+            "earlierCapturedRaw": 0.0056
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b39",
+        "theme": "light",
+        "regions": [
+          {
+            "key": "es-39-light-page",
+            "raw": 0.0059,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0076
+          },
+          {
+            "key": "es-39-end-light-page",
+            "raw": 0.0113,
+            "overBands": 4,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": null
+          },
+          {
+            "key": "es-39-end-light-tab",
+            "raw": 0.0234,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      },
+      {
+        "board": "b39",
+        "theme": "dark",
+        "regions": [
+          {
+            "key": "es-39-dark-page",
+            "raw": 0.0063,
+            "overBands": 3,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": 0.0081
+          },
+          {
+            "key": "es-39-end-dark-page",
+            "raw": 0.0136,
+            "overBands": 6,
+            "unattributed": 0,
+            "pass": true,
+            "earlierCapturedRaw": null
+          },
+          {
+            "key": "es-39-end-dark-tab",
+            "raw": 0.0212,
+            "overBands": 2,
+            "unattributed": 2,
+            "pass": false,
+            "earlierCapturedRaw": null
+          }
+        ],
+        "earlierMeasurement": "Earliest complete firstpage capture gate-fourth. Added tail/Nav regions have no comparable before value; original images retained. Later region boundary corrections documented in review.method."
+      }
+    ],
+    "captureSources": {
+      "es-30-light": "gate-resource",
+      "es-30-dark": "gate-resource",
+      "es-31-light": "gate-resource",
+      "es-31-dark": "gate-resource",
+      "es-32-light": "gate-resource",
+      "es-32-dark": "gate-resource",
+      "es-33-light": "gate-resource",
+      "es-33-dark": "gate-resource",
+      "es-33-end-light": "gate-fixes",
+      "es-33-end-dark": "gate-fixes",
+      "es-34-light": "gate-resource",
+      "es-34-dark": "gate-resource",
+      "es-34-end-light": "gate-fixes",
+      "es-34-end-dark": "gate-fixes",
+      "es-35-light": "gate-resource",
+      "es-35-dark": "gate-resource",
+      "es-35-end-light": "gate-fixes",
+      "es-35-end-dark": "gate-fixes",
+      "es-36-light": "gate-final",
+      "es-36-dark": "gate-final",
+      "es-36-end-light": "gate-final",
+      "es-36-end-dark": "gate-final",
+      "es-37-light": "gate-ring",
+      "es-37-dark": "gate-ring",
+      "es-38-light": "gate-final",
+      "es-38-dark": "gate-final",
+      "es-39-light": "gate-last",
+      "es-39-dark": "gate-last",
+      "es-39-end-light": "gate-circle-final",
+      "es-39-end-dark": "gate-circle-final",
+      "es-37-end-light": "gate-fixes",
+      "es-37-end-dark": "gate-fixes"
+    },
+    "fullRegions": [
+      {
+        "key": "es-30-light-page",
+        "raw": 0.0079,
+        "overBands": 4,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-30-light-tab",
+        "raw": 0.0208,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-30-dark-page",
+        "raw": 0.0078,
+        "overBands": 4,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-30-dark-tab",
+        "raw": 0.0212,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-31-light-page",
+        "raw": 0.0066,
+        "overBands": 3,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-31-light-tab",
+        "raw": 0.0208,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-31-dark-page",
+        "raw": 0.0069,
+        "overBands": 3,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-31-dark-tab",
+        "raw": 0.0212,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-32-light-page",
+        "raw": 0.001,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-32-light-sheet",
+        "raw": 0.0039,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-32-dark-page",
+        "raw": 0.0007,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-32-dark-sheet",
+        "raw": 0.0038,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-33-light-page",
+        "raw": 0.0054,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-33-dark-page",
+        "raw": 0.0067,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-33-end-light-page",
+        "raw": 0.0098,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-33-end-light-tab",
+        "raw": 0.0226,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-33-end-dark-page",
+        "raw": 0.0105,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-33-end-dark-tab",
+        "raw": 0.0306,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-34-light-page",
+        "raw": 0.0042,
+        "overBands": 3,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-34-dark-page",
+        "raw": 0.0054,
+        "overBands": 3,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-34-end-light-page",
+        "raw": 0.0113,
+        "overBands": 4,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-34-end-light-tab",
+        "raw": 0.0238,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-34-end-dark-page",
+        "raw": 0.012,
+        "overBands": 5,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-34-end-dark-tab",
+        "raw": 0.0224,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-35-light-page",
+        "raw": 0.0197,
+        "overBands": 8,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-35-dark-page",
+        "raw": 0.0211,
+        "overBands": 8,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-35-end-light-page",
+        "raw": 0.022,
+        "overBands": 7,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-35-end-light-tab",
+        "raw": 0.0238,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-35-end-dark-page",
+        "raw": 0.0227,
+        "overBands": 8,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-35-end-dark-tab",
+        "raw": 0.0224,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-36-light-page",
+        "raw": 0.0062,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-36-light-bar",
+        "raw": 0.0169,
+        "overBands": 1,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-36-dark-page",
+        "raw": 0.0056,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-36-dark-bar",
+        "raw": 0.0135,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-36-end-light-page",
+        "raw": 0.0046,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-36-end-dark-page",
+        "raw": 0.0045,
+        "overBands": 2,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-37-light-page",
+        "raw": 0.0079,
+        "overBands": 4,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-37-dark-page",
+        "raw": 0.0078,
+        "overBands": 4,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-38-light-page",
+        "raw": 0.0022,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-38-light-sheet",
+        "raw": 0.0059,
+        "overBands": 2,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-38-dark-page",
+        "raw": 0.0023,
+        "overBands": 0,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-38-dark-sheet",
+        "raw": 0.0056,
+        "overBands": 2,
+        "unattributed": 1,
+        "pass": false
+      },
+      {
+        "key": "es-39-light-page",
+        "raw": 0.0059,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-39-dark-page",
+        "raw": 0.0063,
+        "overBands": 3,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-39-end-light-page",
+        "raw": 0.0113,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-39-end-light-tab",
+        "raw": 0.0234,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-39-end-dark-page",
+        "raw": 0.0136,
+        "overBands": 6,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-39-end-dark-tab",
+        "raw": 0.0212,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-37-end-light-page",
+        "raw": 0.0106,
+        "overBands": 4,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-37-end-light-tab",
+        "raw": 0.0225,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      },
+      {
+        "key": "es-37-end-dark-page",
+        "raw": 0.0124,
+        "overBands": 5,
+        "unattributed": 0,
+        "pass": true
+      },
+      {
+        "key": "es-37-end-dark-tab",
+        "raw": 0.0212,
+        "overBands": 2,
+        "unattributed": 2,
+        "pass": false
+      }
+    ],
+    "primaryRegression": {
+      "pass": 14,
+      "fail": 6,
+      "regions": [
+        {
+          "key": "ev-going-light-page",
+          "raw": 0.0064,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-going-dark-page",
+          "raw": 0.0064,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-going-mid-light-page",
+          "raw": 0.0094,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-going-mid-dark-page",
+          "raw": 0.0097,
+          "overBands": 2,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-going-end-light-page",
+          "raw": 0.0116,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-going-end-light-tab",
+          "raw": 0.0215,
+          "overBands": 2,
+          "unattributed": 2,
+          "pass": false
+        },
+        {
+          "key": "ev-going-end-dark-page",
+          "raw": 0.0118,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-going-end-dark-tab",
+          "raw": 0.0219,
+          "overBands": 2,
+          "unattributed": 2,
+          "pass": false
+        },
+        {
+          "key": "ev-filter-light-page",
+          "raw": 0.0021,
+          "overBands": 0,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-filter-light-sheet",
+          "raw": 0.0118,
+          "overBands": 4,
+          "unattributed": 2,
+          "pass": false
+        },
+        {
+          "key": "ev-filter-dark-page",
+          "raw": 0.0023,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-filter-dark-sheet",
+          "raw": 0.0096,
+          "overBands": 4,
+          "unattributed": 2,
+          "pass": false
+        },
+        {
+          "key": "ev-fresh-light-page",
+          "raw": 0.0072,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-fresh-dark-page",
+          "raw": 0.0072,
+          "overBands": 4,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-fresh-mid-light-page",
+          "raw": 0.0096,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-fresh-mid-dark-page",
+          "raw": 0.0098,
+          "overBands": 3,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-fresh-end-light-page",
+          "raw": 0.0069,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-fresh-end-light-tab",
+          "raw": 0.0212,
+          "overBands": 2,
+          "unattributed": 2,
+          "pass": false
+        },
+        {
+          "key": "ev-fresh-end-dark-page",
+          "raw": 0.0071,
+          "overBands": 1,
+          "unattributed": 0,
+          "pass": true
+        },
+        {
+          "key": "ev-fresh-end-dark-tab",
+          "raw": 0.0219,
+          "overBands": 2,
+          "unattributed": 2,
+          "pass": false
+        }
+      ]
+    },
+    "proof": "/Users/li/work/orbit/repos/orbit-app/scripts/visual/ns-views/events-secondary-raster-3x.json",
+    "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-D4/accepted-captures/strict/summary.json"
+  },
+  "shared": [
+    {
+      "owner": "N1/shared NsText",
+      "issue": "Automatic ellipsis baseline differs13devicepx (allowed≤2). No raster waiver; code-caption/title truncation and long URL/history lines retain FAIL.",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-D4/ellipsis-final.json"
+    },
+    {
+      "owner": "N1/shared NsCoverCard",
+      "issue": "Ordinary Latin v in pressed CFO title reaches2devicepx boundary deviation in both themes (allowed≤1); no raster waiver.",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-D4/events-text-glyphs.json"
+    },
+    {
+      "owner": "N1/shared NsButton",
+      "issue": "Board38 show-results footer 件/を/表 are2devicepx horizontally displaced; no raster waiver.",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-D4/events-text-glyphs.json"
+    },
+    {
+      "owner": "N1/shared NsIconButton/NsSearchToolbar",
+      "issue": "Board39 filter badge digit1 moves4devicepx horizontally; visible below band-trigger threshold, explicitly retained as manual defect.",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-D4/events-text-glyphs.json"
+    },
+    {
+      "owner": "Coordinator/shared NsTabBar",
+      "issue": "Ordinary tab O/a glyphs reach2devicepx. Unmeasured graphic/background bands stay unattributed; native fixed-bar backdrop vs tall reference scroll context also requires baseline review. Does not assume all graphic differences are font bugs.",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-D4/accepted-captures/strict/summary.json"
+    },
+    {
+      "owner": "Coordinator/shared primary regression",
+      "issue": "Unchanged events.json measured20regions:14PASS,6FAIL (going/fresh end tabs and filter sheets in both themes). Initial-before-edit regression was not captured; do not claim prior green measured in this session.",
+      "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-D4/events-regression"
+    }
+  ],
+  "priorRuns": [
+    "gate-first incomplete: stopped after firstlight due own calendar row62vs60 and unsupported wallet glyph; fixed. Not counted as completed gate.",
+    "gate-second two light boards; gate-third selected light boards; sheet32 offset8pt was caught by triptych despite comparator grid shift reportingPASS, fixed private content-footer gap.",
+    "gate-fourth 20 firstpage light/dark captures; own text colors/calendar past date/shadow/sheet fixes followed; final run is authoritative.",
+    "Final frozen-source gate-resource reruns first30–35 light/dark after optional refresh/read/candidate/quota behavior; fixture defaults unchanged. Remaining36–39 captures from last source-changing run per sources.json."
+  ],
+  "attributionPolicy": "No data attribution because fixtures use exact design text. Only measured raster≤1devicepx, or explicit allowed fallback/ellipsis≤2; unresolved glyphs remain failures. Strict second comparison gridDy0 prevents vertical optimization hiding layout errors. Maximum per board/theme14bands at last measured run; no mass waiver of ordinary2px, automaticellipsis13px, badge4px or unmeasured graphics.",
+  "graph": {
+    "impactBeforeEdits": "Existing primary Screen/View LOW before exploratory edits, all own exploratory hunks reverted. New unresolved symbols UNKNOWN confirmed by text references; never treated zero as unused. Final named Going/Assess candidate Views and AssessPanel HIGH (3 upstream), warned before edits. Preparation adapter LOW with hook+test after repair. Full impact JSONs retained in evidence.",
+    "indexIntegrity": "Incremental analyzer produced a malformed empty-ID File and a CRITICAL partial preparation walk; rejected as safe evidence, repaired with forced graph/FTS rebuild. Later incremental index lost symbols/FTS; stopped incremental usage. Final forced --index-only rebuild checks frozen source. Whole-repo process generation reports entry/branch/depth budgets; absence of recorded flows is not absence of execution. No legacy deletion relies on zero callers.",
+    "finalDetect": "scope all:407 changed symbols,58 files,0 indexed affected processes,LOW; full changed_symbols count407 matches summary, no partial/truncated fields. Includes colleague worktree changes. Evidence: detect-precommit-raw.json. Index process generation remains capped; zero is not an unused-symbol assertion.",
+    "evidence": "/Users/li/orbit-sprint-evidence/new-style/app-D4/index-frozen.log",
+    "frozenImpact": "Final NsAssessView impact LOW with3 named callers (Screen, showcase). Preparation hook final impact UNKNOWN0: unresolved, not safe/unused. Explicit text confirmation finds only its own export and the fixture controller-test import/call embedded in generated test source; no production route caller. The model and adapter remain candidate-only. Full refs in preparation-frozen-references.txt. Earlier HIGH pre-edit warnings remain recorded; no deletion or cutover relies on these risk changes."
+  },
+  "review": {
+    "method": "All16 view contacts (both themes, page/sheet/bar/tab regions) visually inspected after strict fixed alignment. Exact3x per-band glyph proof; no vertical search can waive geometry. Body tail clipped at native Nav outerstroke boundary739pt and stroke included in separate tab region; no hidden/masked body pixels.",
+    "contactDirectory": "/Users/li/orbit-sprint-evidence/new-style/app-D4/review",
+    "ownRepairs": [
+      "62→60pt calendar row; exact values from style dumps",
+      "32 sheet child/footer gap16→24pt; found8pt defect masked by comparator grid shift",
+      "36 fixedbar removed accidental extra16pt shared button-row margin",
+      "Own fractional baselines isolated by role, not shared typography changes",
+      "39 dashed waiting-circle native9vsdesign11segments: own SVG exact11, symmetric3x contour max5→1devicepx",
+      "37 pressed-card accent moved underneath childshadow; dark reference has no blue halo. Light contour max3→1devicepx; dark outside-card blue count→0"
+    ]
+  },
+  "nextActions": [
+    {
+      "action": "Repair shared NS typography/control/tab baseline and rerun both events suites",
+      "dependency": "Requires prohibited shared-layer edits by coordinator/N1; candidate work cannot safely override shared defects."
+    },
+    {
+      "action": "Choose theme-filter entry for38",
+      "dependency": "Product decision pending: existing passed primary/full-filter entry vs narrow theme/formats/free sheet; no reply to clarification yet."
+    },
+    {
+      "action": "Wire existing going/assess/id/mode/url and empty/theme states, verify real routing, then impact+text-confirm legacy removals",
+      "dependency": "New light/dark and old primary must pass;38 entry requires decision. No production route switched and no old screen removed."
+    }
+  ],
+  "stoppingAudit": "No remaining independent D4 correction is known after source, controller, triptych and3x reviews. Shared-layer changes are expressly prohibited by D4; route switch and old-screen deletion depend on passing those gates. Board38 entry depends on product decision. Candidate-only commit is not batch completion."
+}

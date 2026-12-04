@@ -50,6 +50,7 @@ test("the root shell omits tab navigation and tab-height toast placement until s
     export const OnboardingGateProvider = Wrapper;
     export const EmailVerificationProvider = Wrapper;
     export function OnboardingGateRedirect() { return null; }
+    export function MatchFieldsConfirmHost() { return null; }
     export function OrbitRouteAccessBoundary() { return null; }
     export function DevOpenPath() { return null; }
     export function OrbitNotificationsCoordinator() { return null; }

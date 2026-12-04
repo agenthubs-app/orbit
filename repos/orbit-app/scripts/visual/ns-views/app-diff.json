@@ -1,0 +1,175 @@
+{
+  "attribution": "app-diff-attribution.json",
+  "views": [
+    {
+      "id": "ad-1",
+      "design": "app-diff-mobile.html",
+      "board": "b1",
+      "path": "/showcase/ns/app-diff?board=1",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            56
+          ],
+          "app": [
+            47,
+            56
+          ]
+        },
+        {
+          "name": "viewfinder",
+          "design": [
+            100,
+            614
+          ],
+          "app": [
+            101.5,
+            614
+          ]
+        },
+        {
+          "name": "bottom",
+          "design": [
+            714,
+            130
+          ],
+          "app": [
+            714,
+            130
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-2",
+      "design": "app-diff-mobile.html",
+      "board": "b2",
+      "path": "/showcase/ns/app-diff?board=2",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            569,
+            275
+          ],
+          "app": [
+            569,
+            275
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-2-denied",
+      "design": "app-diff-mobile.html",
+      "board": "b2",
+      "path": "/showcase/ns/app-diff?board=2&denied=1",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            569,
+            275
+          ],
+          "app": [
+            569,
+            275
+          ]
+        }
+      ],
+      "designCss": "#b2 .mw-stack p.mw-p:not(.s){font-size:0;line-height:0} #b2 .mw-stack p.mw-p:not(.s)::after{content:\"設定でカメラを許可してください\";display:block;font-size:14px;line-height:22px} #b2 .mw-stack p.mw-p.s{font-size:0;line-height:0} #b2 .mw-stack p.mw-p.s::after{content:\"写真から選んで読み取ることもできます\";display:block;font-size:12px;line-height:18px} #b2 .mw-btns .btnS{font-size:0;gap:0} #b2 .mw-btns .btnS::after{content:\"写真から選ぶ\";font-size:14px} #b2 .mw-btns .btnP{font-size:0;gap:0} #b2 .mw-btns .btnP::after{content:\"設定を開く\";font-size:14px}"
+    },
+    {
+      "id": "ad-3",
+      "design": "app-diff-mobile.html",
+      "board": "b3",
+      "path": "/showcase/ns/app-diff?board=3",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            617,
+            227
+          ],
+          "app": [
+            617,
+            227
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-6",
+      "design": "app-diff-mobile.html",
+      "board": "b6",
+      "path": "/showcase/ns/app-diff?board=6",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            505,
+            339
+          ],
+          "app": [
+            505,
+            339
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-7",
+      "design": "app-diff-mobile.html",
+      "board": "b7",
+      "path": "/showcase/ns/app-diff?board=7",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            548,
+            296
+          ],
+          "app": [
+            548,
+            296
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-8",
+      "design": "app-diff-mobile.html",
+      "board": "b8",
+      "path": "/showcase/ns/app-diff?board=8",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "pending-row",
+          "design": [
+            299.2,
+            60
+          ],
+          "app": [
+            529.2,
+            60
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -13,8 +13,8 @@
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 13 |
 | 只能在线 | 64 |
-| 不读账号数据（布局、跳转、本机设置） | 72 |
-| 合计（路由文件） | 178 |
+| 不读账号数据（布局、跳转、本机设置） | 83 |
+| 合计（路由文件） | 189 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -139,6 +139,12 @@
 
 | 路由 | 页面 | 读取 | 断网时 |
 | --- | --- | --- | --- |
+| `/showcase/ns/app-diff` | F App 独有画面像素门禁（相机 / 权限说明 / NFC / 离线待读，app-diff 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
+| `/showcase/ns/events-after` | B2 会后像素门禁（打包示例） | 无（画板示例；封面读 Pexels 网图） | 照常显示（封面需联网） |
+| `/showcase/ns/events-venue-record` | B3 会场记录像素门禁（打包示例） | 无（画板示例；封面读 Pexels 网图） | 照常显示（封面需联网） |
+| `/showcase/ns/events-venue` | B2 会场像素门禁（打包示例） | 无（画板示例；封面读 Pexels 网图） | 照常显示（封面需联网） |
+| `/showcase/ns/event-detail` | B1 活动详情 / 报名 / 准备 / 人页像素门禁（打包示例） | 无（画板示例；封面读 Pexels 网图） | 照常显示（封面需联网） |
+| `/showcase/ns/task-plan-flow` | NS プランを作る像素门禁页（C5，画板 37–44 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/task-plan` | NS プラン像素门禁页（C4，画板 22–36 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/network-add` | A3 加人流程像素门禁页（network-detail-mobile 23–37） | 无（打包的画板示例） | 照常显示 |
 | `/showcase/ns/task-todo` | NS To-do 浮层像素门禁页（C3，画板 9–13、16–21 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
@@ -202,7 +208,11 @@
 | `/showcase/ns/host-create` | NS 主催创建预览像素门禁页（E3 画板 44–46） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/global-state` | NS 全局状态像素门禁页（E2 画板 36–38） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/help` | NS 帮助像素门禁页（E2 画板 34–35） | 内置示例 | 照常显示示例 |
+| `/showcase/ns/match-confirm` | NS マッチング情報の確認像素门禁页（G1 画板 82–85） | 内置示例 | 照常显示示例 |
+| `/showcase/ns/meeting-detail` | NS 面談の詳細像素门禁页（G1 画板 79–81） | 内置示例 | 照常显示示例 |
+| `/showcase/ns/onboarding` | NS 新用户引导像素门禁页（G1 画板 15–23） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/settings` | NS 设定像素门禁页（D3a 画板 49–61） | 内置示例 | 照常显示示例 |
+| `/showcase/ns/settings-profile` | NS 設定一覧・プロフィール像素门禁页（G2 画板 43–48） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/public` | NS 主办方公开页像素门禁页（E2 画板 28–33） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/start` | NS 起步像素门禁页（E2 画板 24–27） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/host-checkin` | NS 受付像素门禁页（E4b 画板 65–67） | 内置示例 | 照常显示示例 |
@@ -211,6 +221,7 @@
 | `/showcase/ns/host-report` | NS レポート（71–74）像素门禁页（E4c） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/host-cohosts` | NS 共同運営者（75–76）像素门禁页（E4c） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/host-profiles` | NS 主催者ページ（77）像素门禁页（E4c） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
+| `/showcase/ns/events-secondary` | NS 活动二级状态像素门禁页（D4 画板 30–39） | 内置示例与画板封面；不调用活动读取 AI | 照常显示示例，未缓存的封面不可用 |
 
 ## 路由文件对照
 
@@ -355,9 +366,15 @@
 | `app/showcase/components/index.tsx` | `/showcase/components` | device-only |
 | `app/showcase/copy.tsx` | `/showcase/copy` | device-only |
 | `app/showcase/icons.tsx` | `/showcase/icons` | device-only |
+| `app/showcase/ns/app-diff.tsx` | `/showcase/ns/app-diff` | device-only |
 | `app/showcase/ns/auth.tsx` | `/showcase/ns/auth` | device-only |
 | `app/showcase/ns/avatar.tsx` | `/showcase/ns/avatar` | device-only |
 | `app/showcase/ns/contact.tsx` | `/showcase/ns/contact` | device-only |
+| `app/showcase/ns/event-detail.tsx` | `/showcase/ns/event-detail` | device-only |
+| `app/showcase/ns/events-after.tsx` | `/showcase/ns/events-after` | device-only |
+| `app/showcase/ns/events-secondary.tsx` | `/showcase/ns/events-secondary` | device-only |
+| `app/showcase/ns/events-venue-record.tsx` | `/showcase/ns/events-venue-record` | device-only |
+| `app/showcase/ns/events-venue.tsx` | `/showcase/ns/events-venue` | device-only |
 | `app/showcase/ns/events.tsx` | `/showcase/ns/events` | device-only |
 | `app/showcase/ns/global-state.tsx` | `/showcase/ns/global-state` | device-only |
 | `app/showcase/ns/help.tsx` | `/showcase/ns/help` | device-only |
@@ -375,15 +392,20 @@
 | `app/showcase/ns/inbox-notifications.tsx` | `/showcase/ns/inbox-notifications` | device-only |
 | `app/showcase/ns/inbox.tsx` | `/showcase/ns/inbox` | device-only |
 | `app/showcase/ns/iorbit.tsx` | `/showcase/ns/iorbit` | device-only |
+| `app/showcase/ns/match-confirm.tsx` | `/showcase/ns/match-confirm` | device-only |
+| `app/showcase/ns/meeting-detail.tsx` | `/showcase/ns/meeting-detail` | device-only |
 | `app/showcase/ns/network-add.tsx` | `/showcase/ns/network-add` | device-only |
 | `app/showcase/ns/network-analysis.tsx` | `/showcase/ns/network-analysis` | device-only |
 | `app/showcase/ns/network-detail.tsx` | `/showcase/ns/network-detail` | device-only |
 | `app/showcase/ns/network.tsx` | `/showcase/ns/network` | device-only |
+| `app/showcase/ns/onboarding.tsx` | `/showcase/ns/onboarding` | device-only |
 | `app/showcase/ns/public.tsx` | `/showcase/ns/public` | device-only |
+| `app/showcase/ns/settings-profile.tsx` | `/showcase/ns/settings-profile` | device-only |
 | `app/showcase/ns/settings.tsx` | `/showcase/ns/settings` | device-only |
 | `app/showcase/ns/start.tsx` | `/showcase/ns/start` | device-only |
 | `app/showcase/ns/task-calendar.tsx` | `/showcase/ns/task-calendar` | device-only |
 | `app/showcase/ns/task-detail.tsx` | `/showcase/ns/task-detail` | device-only |
+| `app/showcase/ns/task-plan-flow.tsx` | `/showcase/ns/task-plan-flow` | device-only |
 | `app/showcase/ns/task-plan.tsx` | `/showcase/ns/task-plan` | device-only |
 | `app/showcase/ns/task-todo.tsx` | `/showcase/ns/task-todo` | device-only |
 | `app/showcase/ns/task.tsx` | `/showcase/ns/task` | device-only |

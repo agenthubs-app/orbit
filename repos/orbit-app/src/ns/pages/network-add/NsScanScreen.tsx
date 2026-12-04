@@ -42,14 +42,13 @@ import { NsButton } from "../../controls";
 import { NsText } from "../../NsText";
 import { NsScanView } from "./NsScanView";
 import { addCopy, nsPairPrevious, nsUnpairCard } from "./ns-network-add-model";
+import { NsCameraScanScreen } from "../app-diff/NsCameraScanScreen";
+import { nsScanEntry } from "../app-diff/ns-app-diff-model";
+// F：默认 = 原生相机页（app-diff 画板 1 / 2）；`?mode=photos` = A3 选照片页；`from=legacy` 仍是旧页。
 export function NsScanScreen() {
-  const params = useLocalSearchParams<{ from?: string | string[] }>();
-  return (Array.isArray(params.from) ? params.from[0] : params.from) ===
-    "legacy" ? (
-    <ScanCaptureScreen />
-  ) : (
-    <NsPhotoScanScreen />
-  );
+  const params = useLocalSearchParams<{ from?: string | string[]; mode?: string | string[] }>();
+  const entry = nsScanEntry(params);
+  return entry === "legacy" ? <ScanCaptureScreen /> : entry === "photos" ? <NsPhotoScanScreen /> : <NsCameraScanScreen />;
 }
 function NsPhotoScanScreen() {
   const router = useRouter();

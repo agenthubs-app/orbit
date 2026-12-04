@@ -1,0 +1,100 @@
+{
+  "attribution": "meeting-detail-attribution.json",
+  "views": [
+    {
+      "id": "md-79-1",
+      "design": "overlays-settings-mobile.html",
+      "board": "b79",
+      "designSnap": true,
+      "wait": 3000,
+      "path": "/showcase/ns/meeting-detail?board=79",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            695
+          ],
+          "app": [
+            47,
+            695
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md-79-2",
+      "design": "overlays-settings-mobile.html",
+      "board": "b79",
+      "designSnap": true,
+      "wait": 3000,
+      "path": "/showcase/ns/meeting-detail?board=79&y=416",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            460,
+            695
+          ],
+          "app": [
+            47,
+            695
+          ]
+        },
+        {
+          "name": "bar",
+          "design": [
+            1155,
+            102
+          ],
+          "app": [
+            742,
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md-80",
+      "design": "overlays-settings-mobile.html",
+      "board": "b80",
+      "designSnap": true,
+      "wait": 3000,
+      "path": "/showcase/ns/meeting-detail?board=80",
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            497,
+            760
+          ],
+          "app": [
+            84,
+            760
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md-81",
+      "design": "overlays-settings-mobile.html",
+      "board": "b81",
+      "designSnap": true,
+      "wait": 3000,
+      "path": "/showcase/ns/meeting-detail?board=81",
+      "regions": [
+        {
+          "name": "sheet",
+          "design": [
+            757,
+            500
+          ],
+          "app": [
+            344,
+            500
+          ]
+        }
+      ]
+    }
+  ]
+}

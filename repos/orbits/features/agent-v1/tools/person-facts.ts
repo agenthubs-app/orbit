@@ -10,9 +10,9 @@ import type { RecordSpec } from "../domains/source";
 import type { RecordView } from "../domains/types";
 import type { ReadInput } from "../../orbit-ai/data-query/read-contract";
 import { variantSpellings } from "../text/name-variants";
-import { localWhen } from "./present";
+import { compact, itemOf, localWhen } from "./present";
 import { requireRecords, scheduleOccurrences, viewOf } from "./records";
-import { deniedOf, type ToolTurn } from "./turn";
+import { deniedOf, keepViews, type ToolTurn } from "./turn";
 
 const DAY_MS = 86_400_000;
 
@@ -188,23 +188,55 @@ async function openTodos(turn: ToolTurn, contactId: string, title: boolean): Pro
 }
 
 /**
- * The short `related` summary for one person: how many notes (linked + naming them) and the newest one's date, how many
- * open to-dos and the soonest one's title, upcoming schedule items — so the model knows what it has not read yet.
+ * v4a (P4): the person's newest notes (linked to them or naming them), newest first, at most `limit` — narrow reads: at
+ * most `limit` linked notes and `limit` notes that name them.
+ */
+export async function newestNotesAbout(turn: ToolTurn, contactId: string, names: readonly string[], limit: number): Promise<RecordView[]> {
+  const words = [...new Set(names.map((item) => item.trim()).filter((item) => [...item].length >= 2))].slice(0, 4);
+  const [linked, naming] = await Promise.all([
+    rowsOf(turn, linkedSpec(contactId), limit),
+    words.length && !turn.unavailableKinds.has("memo") ? rowsOf(turn, { ...memoSpec(), anyText: words, lacks: [{ path: NOTE("contactIds"), value: contactId }] }, limit) : Promise.resolve({ total: 0, views: [] as RecordView[], withheld: 0 }),
+  ]);
+  return [...linked.views, ...naming.views].sort((a, b) => String(b.fields.createdAt ?? "").localeCompare(String(a.fields.createdAt ?? ""))).slice(0, limit);
+}
+
+const clipped = (value: unknown, max: number): string | undefined => (typeof value === "string" && value ? (value.length > max ? `${value.slice(0, max)}…` : value) : undefined);
+
+/**
+ * The `related` summary for one person: how many notes (linked + naming them) and the newest one's date, how many
+ * open to-dos and the soonest one's title, upcoming schedule items. v4a (P4): one person found also brings their newest
+ * 2 notes and their open to-dos (up to 5) — a question about one person nearly always needs them, and the model often
+ * did not read on; the rest (more notes, interactions, done to-dos, upcoming items) is about_person's.
  */
 export async function relatedOf(turn: ToolTurn, contactId: string, names: readonly string[]): Promise<Record<string, unknown>> {
-  const [notes, open, upcoming] = await Promise.all([
+  const [notes, open, upcoming, newest, openItems] = await Promise.all([
     noteCounts(turn, contactId, names),
     openTodos(turn, contactId, true),
     upcomingWith(turn, contactId, 30).catch(() => ({ total: 0, views: [] as RecordView[] })),
+    newestNotesAbout(turn, contactId, names, 2),
+    todosAbout(turn, contactId, "open", 5),
   ]);
+  keepViews(turn, [...newest, ...openItems.views], { list: false });
   turn.totals.push({ tool: "related.notes", total: notes.total }, { tool: "related.open_todos", total: open.total }, { tool: "related.upcoming", total: upcoming.total });
+  // v5a (fix 2): these notes and to-dos are read for this person: other people on them are counted, not looked up
+  const noteItems = await Promise.all(newest.map(async (view) => {
+    const item = await itemOf(turn, view, { onlyPerson: contactId });
+    return { ...item, body: clipped(item.body, 200) };
+  }));
+  const todoItems = await Promise.all(openItems.views.map(async (view) => {
+    const item = await itemOf(turn, view, { onlyPerson: contactId });
+    return { ...item, created: undefined, notes: clipped(item.notes, 80) };
+  }));
+  const unread = Math.max(0, notes.total - noteItems.length);
   return {
     notes: notes.total,
     ...(notes.newest ? { newest_note_written: localWhen(notes.newest, turn.timeZone, false) } : {}),
+    newest_notes: compact(noteItems),
     open_todos: open.total,
     ...(open.next ? { next_todo: open.next } : {}),
+    open_todo_items: compact(todoItems),
     upcoming: upcoming.total,
-    note: "Counts only (notes not read yet): about_person reads these.",
+    note: `The newest ${noteItems.length} note(s) and ${todoItems.length} open to-do(s) are here${unread ? `; ${unread} older note(s), interactions and upcoming items are not read yet — about_person reads them when the question needs more` : ""}. When the user asks to change a record, do not retell these notes in the answer; use them only if they bear on the change.`,
   };
 }
 
@@ -224,3 +256,42 @@ export async function evidenceOf(turn: ToolTurn, contactId: string, titles = fal
     open_todos: open.total,
   };
 }
+
+/**
+ * v5a (user decision 2026-12-04, 4): the last contact with a person counts notes too — the newest of their recorded
+ * interactions (when it happened) and the notes linked to them (when written). Says which record it is and its date.
+ */
+export function lastContactOf(turn: ToolTurn, notes: readonly RecordView[], interactions: readonly RecordView[]): Record<string, unknown> | undefined {
+  const dated: { at: string; kind: "interaction" | "note"; view: RecordView; dayOnly: boolean }[] = [];
+  for (const view of interactions) {
+    const interaction = view.fields.interaction as { occurredAt?: unknown; occurredOn?: unknown } | undefined;
+    const at = typeof interaction?.occurredAt === "string" ? interaction.occurredAt : typeof interaction?.occurredOn === "string" ? interaction.occurredOn : typeof view.fields.createdAt === "string" ? view.fields.createdAt : null;
+    if (at) dated.push({ at, dayOnly: typeof interaction?.occurredAt !== "string", kind: "interaction", view });
+  }
+  for (const view of notes) {
+    if (view.fields.interaction || dated.some((item) => item.view.ref === view.ref)) continue;
+    if (typeof view.fields.createdAt === "string") dated.push({ at: view.fields.createdAt, dayOnly: false, kind: "note", view });
+  }
+  const time = (value: string) => Date.parse(/^\d{4}-\d{2}-\d{2}$/u.test(value) ? `${value}T12:00:00Z` : value);
+  const newest = dated.sort((a, b) => time(b.at) - time(a.at))[0];
+  if (!newest) return undefined;
+  return {
+    kind: newest.kind,
+    on: localWhen(newest.at, turn.timeZone, false),
+    ref: newest.view.ref,
+    title: typeof newest.view.fields.title === "string" ? newest.view.fields.title.slice(0, 60) : undefined,
+    note: "The last contact counts notes about the person too, not only recorded interactions: say which record it is (a note or an interaction) and its date.",
+  };
+}
+
+/**
+ * v5a (opportunity c): two saved companies that differ — the same name at two companies is two people, not a duplicate
+ * entry. A contact without a company (or the same company, or one inside the other) may still be the same person.
+ */
+export function differentCompanies(a: string | null | undefined, b: string | null | undefined): boolean {
+  const left = nameKey(a ?? "");
+  const right = nameKey(b ?? "");
+  if (!left || !right) return false;
+  return !(left === right || left.includes(right) || right.includes(left) || variantKey(a) === variantKey(b));
+}
+

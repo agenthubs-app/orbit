@@ -134,6 +134,12 @@ export interface ToolTurnMemo {
   asked: boolean;
   /** v3 exit: the answer's text lines that stood for its cards (left out of the history text, listed in code's note). */
   cards?: string[];
+  /** v3b2: the turn ended waiting on the model's own clarification of the request (not a held item's or a web search's question). */
+  clarified?: boolean;
+  /** v3b2: what the turn proposed and what became of it (on the card / not made, and why), one code-made line each. */
+  proposed?: string[];
+  /** v4a: the model's own answer as it wrote it (before code left out lines that repeated a card), for the history. */
+  said?: string;
 }
 
 /**
@@ -202,7 +208,7 @@ function normalizeState(sessionId: string, value: unknown): AgentSessionState | 
     ...(raw.lastRanking && typeof raw.lastRanking.requestId === "string" && Array.isArray(raw.lastRanking.listed) && Array.isArray(raw.lastRanking.memories) ? { lastRanking: { ...raw.lastRanking, listed: raw.lastRanking.listed.filter((ref) => typeof ref === "string"), memories: raw.lastRanking.memories.filter((item) => item && typeof item.memoryId === "string" && typeof item.revision === "number") } } : {}),
     ...(lastListOf(raw.lastList) ? { lastList: lastListOf(raw.lastList)! } : {}),
     ...(normalizeLog(raw.conversation) ? { conversation: normalizeLog(raw.conversation)! } : {}),
-    ...(Array.isArray(raw.toolTurns) ? { toolTurns: raw.toolTurns.filter((item) => item && typeof item.requestId === "string").map((item) => ({ asked: item.asked === true, at: String(item.at ?? ""), reads: (Array.isArray(item.reads) ? item.reads : []).filter((line): line is string => typeof line === "string").slice(0, 12), refs: (Array.isArray(item.refs) ? item.refs : []).filter((ref): ref is string => typeof ref === "string").slice(0, 60), requestId: item.requestId, ...(Array.isArray(item.cards) ? { cards: item.cards.filter((line): line is string => typeof line === "string").slice(0, 20) } : {}) })).slice(-10) } : {}),
+    ...(Array.isArray(raw.toolTurns) ? { toolTurns: raw.toolTurns.filter((item) => item && typeof item.requestId === "string").map((item) => ({ asked: item.asked === true, at: String(item.at ?? ""), reads: (Array.isArray(item.reads) ? item.reads : []).filter((line): line is string => typeof line === "string").slice(0, 12), refs: (Array.isArray(item.refs) ? item.refs : []).filter((ref): ref is string => typeof ref === "string").slice(0, 60), requestId: item.requestId, ...(Array.isArray(item.cards) ? { cards: item.cards.filter((line): line is string => typeof line === "string").slice(0, 20) } : {}), ...(item.clarified === true ? { clarified: true } : {}), ...(Array.isArray(item.proposed) ? { proposed: item.proposed.filter((line): line is string => typeof line === "string").slice(0, 8) } : {}), ...(typeof item.said === "string" && item.said ? { said: item.said.slice(0, 2000) } : {}) })).slice(-10) } : {}),
     ...(raw.pendingQuestion && typeof raw.pendingQuestion.requestId === "string" && Array.isArray(raw.pendingQuestion.options) ? { pendingQuestion: { at: String(raw.pendingQuestion.at ?? ""), options: raw.pendingQuestion.options.filter((option) => option && typeof option.label === "string").map((option) => ({ label: option.label, ...(typeof option.ref === "string" ? { ref: option.ref } : {}), ...(typeof option.id === "string" ? { id: option.id } : {}) })).slice(0, 5), requestId: raw.pendingQuestion.requestId } } : {}),
     ...(Array.isArray(raw.toolCards) ? { toolCards: raw.toolCards.filter((item) => item && typeof item.requestId === "string").map((item) => ({ at: String(item.at ?? ""), requestId: item.requestId })).slice(-10) } : {}),
     ...(raw.noteGoal && typeof raw.noteGoal === "object" ? { noteGoal: { followUps: raw.noteGoal.followUps === true, interactions: raw.noteGoal.interactions === true, setAt: String(raw.noteGoal.setAt ?? "") } } : {}),

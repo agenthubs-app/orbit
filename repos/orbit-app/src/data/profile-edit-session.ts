@@ -4,6 +4,7 @@ import type {
   ProfileSaveConcurrencyContract,
 } from "../api/contract/profile";
 import { profileBioWithinLimit, profileVisibleLength } from "../api/schema/profile-bio";
+import { matchDraftFromProfile, matchFieldsUpdate, type MatchDraft } from "../view-models/profile-match-fields";
 
 export interface ProfileEditSessionScope {
   actorId: string;
@@ -37,6 +38,8 @@ export interface ProfileEditDraft {
   spokenLanguages: string[];
   targetRelationshipTypes: string[];
   topics: string[];
+  /** 2026-11-28 匹配资料（不公开）。保存时变成 matchFields：看得到的项全部「已确认」。 */
+  match?: MatchDraft;
 }
 
 export type ProfileEditSaveBody = Omit<ProfileEditDraft, "bio"> &
@@ -161,6 +164,7 @@ function profileToDraft(profile: ManualProfileContract): {
       spokenLanguages: copyList(profile.spokenLanguages),
       targetRelationshipTypes: copyList(profile.targetRelationshipTypes),
       topics: copyList(profile.topics),
+      match: matchDraftFromProfile(profile.matchFields),
     },
   };
 }
@@ -176,6 +180,7 @@ function cloneDraft(draft: ProfileEditDraft): ProfileEditDraft {
     spokenLanguages: [...draft.spokenLanguages],
     targetRelationshipTypes: [...draft.targetRelationshipTypes],
     topics: [...draft.topics],
+    ...(draft.match ? { match: { ...draft.match, businessCategoryIds: [...draft.match.businessCategoryIds], customerIndustryIds: [...draft.match.customerIndustryIds], investStages: [...draft.match.investStages], inferred: { ...draft.match.inferred } } } : {}),
   };
 }
 
@@ -197,7 +202,15 @@ function saveFields(session: StoredProfileEditSession): Omit<ProfileEditSaveBody
   draft.seeking = normalizeProfileTagValues(draft.seeking);
   draft.topics = normalizeProfileTagValues(draft.topics);
   draft.spokenLanguages = normalizeProfileTagValues(draft.spokenLanguages);
-  const { bio, ...fields } = draft;
+  const { bio, match, primaryIndustryId, secondaryIndustryId, ...rest } = draft;
+  // 行业不再在这里改：由「公司做什么」的主营细类带出（服务端）；只有改了匹配资料或还有推断时才送（保存 = 本人确认）。
+  const confirmMatch = match && (session.dirtyFields.has("match") || Object.keys(match.inferred).length > 0);
+  const fields = {
+    ...rest,
+    ...(confirmMatch ? { matchFields: matchFieldsUpdate(match) } : {}),
+    ...(!confirmMatch && primaryIndustryId !== undefined ? { primaryIndustryId } : {}),
+    ...(!confirmMatch && secondaryIndustryId !== undefined ? { secondaryIndustryId } : {}),
+  } as Omit<ProfileEditSaveBody, keyof ProfileSaveConcurrencyContract | "bio">;
   return session.bioUsesHeadlineFallback && !session.dirtyFields.has("bio")
     ? fields
     : { ...fields, bio };

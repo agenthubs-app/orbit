@@ -1,6 +1,7 @@
 /**
  * v2 fix — reads no wider than needed:
- * - find_people: a single found person's `related` summary reads no note (counts and the newest date are aggregates);
+ * - find_people: a single found person's `related` summary counts by aggregates; v4a (P4) it also reads that person's
+ *   newest 2 notes and open to-dos — narrow reads of that person's records only;
  *   candidates (two or more) get one narrow read of the newest note title and the soonest open to-do each;
  * - search_events / list_my_events with in_ids read only those events;
  * - agenda reads only the window asked for (the `from` day alone when `to` is not given);
@@ -83,11 +84,13 @@ function turnOf(message = "测试") {
 
 const notesRead = (reads: readonly string[]) => [...new Set(reads.filter((id) => id.startsWith("note:")))].sort();
 
-test("find_people, one person found: the related summary reads no note — counts and the newest date only", async () => {
+test("find_people, one person found: counts by aggregates, plus (v4a) only that person's newest 2 notes and open to-dos", async () => {
   const { reads, turn } = turnOf("小林今天又来电话了");
   const found = await findPeople(turn, { said: "小林" });
   assert.equal(found.result, "found");
-  assert.deepEqual(notesRead(reads), [], "no note is read for the summary");
+  assert.deepEqual(notesRead(reads), ["note:m31", "note:m32", "note:y31"], "at most 2 linked and 2 naming notes, all about 小林健");
+  assert.deepEqual(((found.related as Record<string, unknown>).newest_notes as { ref: string }[]).map((item) => item.ref), ["memo:note:y31", "memo:note:m31"]);
+  assert.deepEqual(((found.related as Record<string, unknown>).open_todo_items as { ref: string }[]).map((item) => item.ref), ["todo:task:t42"]);
   const related = found.related as Record<string, unknown>;
   // m31 and m32 are linked; y31 names 小林健 without being linked
   assert.equal(related.notes, 3);
@@ -106,7 +109,7 @@ test("find_people, one person found: the open to-do count is exact over both lin
   assert.equal(related.open_todos, 2);
   assert.deepEqual(related.next_todo, { ref: "todo:task:y41", title: "把募资材料发给王静" });
   assert.equal(related.notes, 2);
-  assert.deepEqual(notesRead(reads), []);
+  assert.ok(notesRead(reads).length <= 4, "narrow reads only");
 });
 
 test("find_people, two or more candidates: one narrow read of the newest note and the soonest open to-do per candidate", async () => {

@@ -53,7 +53,6 @@ test("the schemas say each kind's page size", () => {
   const limit = (name: string) => String(((READ_TOOLS.find((tool) => tool.function.name === name)!.function.parameters as { properties: Record<string, { description?: string }> }).properties.limit ?? {}).description);
   assert.match(limit("list_contacts"), /1–30 \(default 20\)/u);
   assert.match(limit("list_notes"), /1–15 \(default 15\)/u);
-  assert.match(limit("list_interactions"), /1–15 \(default 15\)/u);
   assert.match(limit("list_todos"), /1–50 \(default 20\)/u);
 });
 

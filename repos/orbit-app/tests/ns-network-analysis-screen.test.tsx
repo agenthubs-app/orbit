@@ -172,6 +172,9 @@ test("A2: 5 and 9 contacts lock all analysis reads; add action preserves scan ro
     assert.equal(await page.getByRole("button", { name: "構造", exact: true }).count(), 0);
     await page.getByRole("button", { name: "名刺を追加", exact: true }).click();
     assert.deepEqual(await navigation(page), ["/contacts/new/scan"]);
+    await page.getByRole("button", { name: "LinkedIn から", exact: true }).click();
+    await page.getByRole("button", { name: "連絡先（vCard）", exact: true }).click();
+    assert.deepEqual(await navigation(page), ["/contacts/new/scan", "/contacts/new/import?kind=linkedin", "/contacts/new/import?kind=contacts"]);
   }
 });
 test("A2: reference 14 contacts renders two dimension groups; rows drill directly; no region", async t => {
@@ -289,4 +292,62 @@ test("A2: all eight actual showcase variants render without requests or writes",
     await text(page, board === 5 ? "投資・金融" : "人脈分析").first().waitFor();
     assert.deepEqual(await requests(page), [], `board ${board} uses only its fixture`);
   }
+});
+
+test("A2: 10 and 29 stay open as reference; 30 uses the full structure", async t => {
+  for (const count of [10, 29, 30]) {
+    const page = await openPage(t, { answers: { [VIEW]: { ...few14, lock: { state: "open", total: count, required: 10, reference: count < 30 } }, [SNAPSHOT]: snapshot([]) } });
+    await page.getByRole("radio", { name: "構造", exact: true }).waitFor();
+    if (count < 30) await text(page, "構造 · 参考値").waitFor();
+    else assert.equal(await text(page, "構造 · 参考値").count(), 0);
+    assert.equal(await text(page, "名刺を追加").count(), 0);
+  }
+});
+
+test("A2: the device count overrides server totals and 未入力 remains distinct from その他", async t => {
+  const lockedPage = await openPage(t, { answers: { [VIEW]: { ...few14, needs: [] } } });
+  await text(lockedPage, "あと 8人で分析が始まります").waitFor();
+  const contactCards = [
+    ...Array.from({ length: 4 }, (_, i) => [`t${i}`, `テック${i}`, "technology_internet", "Tokyo"]),
+    ...Array.from({ length: 3 }, (_, i) => [`f${i}`, `金融${i}`, "finance_investment", "Osaka"]),
+    ...Array.from({ length: 2 }, (_, i) => [`m${i}`, `製造${i}`, "manufacturing_supply_chain", null]),
+    ["r0", "小売0", "retail_consumer", null], ["u0", "未設定0", null, null], ["u1", "未設定1", null, null],
+  ];
+  const page = await openPage(t, { answers: { [VIEW]: { ...few14, needs: [] } }, contactCards });
+  await page.getByRole("button", { name: "未入力 2", exact: true }).click();
+  assert.deepEqual(await navigation(page), ["/contacts/analysis/industry/none"]);
+  assert.equal(await page.getByRole("button", { name: "その他 1", exact: true }).count(), 1);
+});
+
+test("A2: offline keeps the private view without treating its count as verified for AI", async t => {
+  const page = await openPage(t, { online: false, cache: { [VIEW]: many286 } });
+  await page.getByText(/オフライン/u).first().waitFor();
+  await page.getByRole("button", { name: "金融・投資 105", exact: true }).waitFor();
+  assert.equal((await requests(page)).some(path => path.includes("/api/network/snapshot")), false);
+  assert.equal((await requests(page)).some(path => path.startsWith("post:")), false);
+});
+
+test("A2: insufficient, unavailable and monthly-limited recomputes preserve the accepted report", async t => {
+  const cases = [
+    [{ __status: 409, context: { reason: "INSUFFICIENT_CONTACTS" } }, /確認済み3人から見直せます/u],
+    [{ __status: 503, code: "SERVICE_UNAVAILABLE" }, /見直せませんでした/u],
+    [{ __status: 429, context: { reason: "MONTHLY_LIMIT", limit: 3, resetAt: "2026-12-01T00:00:00Z" } }, /今月の/u],
+  ] as const;
+  for (const [answer, message] of cases) {
+    const page = await openPage(t, { answers: { [VIEW]: many286, [SNAPSHOT]: snapshot(blocks), ["post:/api/network/snapshot/recompute?lang=ja"]: answer } });
+    await page.getByTestId("analysis-recompute").click();
+    await page.getByText(message).waitFor();
+    await text(page, "金融・投資に人脈が集まっています。").waitFor();
+    assert.equal((await requests(page)).filter(path => path.startsWith("post:")).length, 1);
+  }
+});
+
+test("A2: a failed direct list can retry without losing its legacy dimension", async t => {
+  const path = peoplePath("met", "event");
+  const page = await openPage(t, { screen: "list", params: { dimension: "met", bucketId: "event" }, answers: { [VIEW]: many286, [path]: { __status: 503, code: "SERVICE_UNAVAILABLE" } } });
+  await page.getByTestId("analysis-retry").waitFor();
+  await page.evaluate(([path, answer]) => { (window as any).fixture.answers[path as string] = answer; }, [path, peoplePage([person("restored", "再読込した人", "active")], { dimension: "met", bucketId: "event" })]);
+  await page.getByTestId("analysis-retry").click();
+  await page.getByTestId("analysis-person-restored").waitFor();
+  assert.ok((await requests(page)).filter(p => p === "get:" + path).length >= 2);
 });

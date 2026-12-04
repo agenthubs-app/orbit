@@ -16,7 +16,7 @@ test("A2: absent data does not produce tier deltas, steps, profile counts, AI se
 test("A2: need cards retain fully covered needs and skip only server skipped needs", () => {
   const vm = buildAnalysisModel({ ...input, view: { ...view, needs: [...view.needs!, { ...view.needs![0]!, needId: "full", targetCount: 5, linkedCount: 5 }, { ...view.needs![0]!, needId: "skip", skipped: true }] } });
   assert.deepEqual(vm.opp.cards.map(c => c.key), ["need", "full"]);
-  assert.equal(vm.opp.cards[1]!.body, AX.gapEnough);
+  assert.equal(analysisText(vm.opp.cards[1]!.body, "ja"), "プランでは 5人必要ですが、今は 5人。");
 });
 test("A2: lock uses server threshold/missing count and real names", () => {
   const vm = buildAnalysisModel({ ...input, view: { ...view, lock: { state: "locked", total: 1, required: 10, missing: 9 } }, contacts: [{ id: "one", displayName: "実名" } as any] });

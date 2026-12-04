@@ -33,6 +33,7 @@ import { NsAddFrame } from "../../network-add-components";
 // Closing the app keeps reading on the server; the automatic pass runs when this page opens again (§9 #8).
 import { type Href, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useNsPushPermissionPrompt } from "../app-diff/useNsPushPermissionPrompt";
 import { StyleSheet, View } from "react-native";
 
 import { useOrbitAuthSession } from "../../../api/AuthSessionProvider";
@@ -247,6 +248,8 @@ export function NsScanBatchScreen({
   const auth = useOrbitAuthSession();
   const base = useOrbitApiBaseUrl();
   const ownerId = auth.actorId ?? null;
+  const pushPrompt = useNsPushPermissionPrompt();
+  const noteRegistered = pushPrompt.noteRegistered;
   const [detail, setDetail] = useState<IngestBatchDetailContract | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [drafts, setDrafts] = useState<
@@ -521,9 +524,11 @@ export function NsScanBatchScreen({
       if (metEventId)
         setWrittenEvents((current) => [...new Set([...current, metEventId])]);
       remember(card.cardId, source, result.data.kind === "merged");
+      // F 画板 3：名刺登録累计满 3 枚才问一次通知（只算新加的人）。
+      if (result.data.kind === "created") noteRegistered(1);
       return result.data.kind;
     },
-    [api, batchId, drafts, enrichment, remember],
+    [api, batchId, drafts, enrichment, remember, noteRegistered],
   );
 
   const input = {
@@ -1134,6 +1139,7 @@ export function NsScanBatchScreen({
           }}
         />
       ) : null}
+      {pushPrompt.sheet}
     </>
   );
 }

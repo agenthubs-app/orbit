@@ -29,6 +29,9 @@ import {
   type OnboardingMissingField,
 } from "../../../view-models/profile-onboarding";
 import { Emo, KitButton, MarkChip, SelectField, TextField, Toggle, useOnboardingStyles } from "./OnboardingParts";
+import { MatchFieldsGroup } from "../match/MatchFieldsGroup";
+import type { MatchDraft } from "../../../view-models/profile-match-fields";
+import type { ProfileMatchFieldCode } from "../../../api/contract/profile";
 
 export type Marks = Partial<Record<OnboardingMarkedField, OnboardingMark>>;
 export type ScanState = { kind: "idle" } | { kind: "scanning" } | { kind: "failed"; message: string } | { kind: "done"; card: number; ai: number };
@@ -52,9 +55,12 @@ export interface ProfileStepProps {
   /** 迁移账号补资料（UR-R10–R12）：birthDate = 旧生日无效要改；carriedName = 旧系统带来的姓名（没改时带「引き継ぎ」）。 */
   repair?: { birthDate: boolean; carriedName?: string } | null;
   scan: ScanState;
+  /** 2026-11-28 匹配资料一组（补资料页不用，仍是行业两栏）。 */
+  match?: MatchDraft;
+  onMatch?: (next: MatchDraft) => void;
 }
 
-export function ProfileStep({ basic, birthLabel, disabled, errors, industry, inputs, marks, onBirth, onClearBirth, onFieldLayout, onPick, onScan, onText, repair, scan }: ProfileStepProps) {
+export function ProfileStep({ basic, birthLabel, disabled, errors, industry, inputs, marks, match, onBirth, onClearBirth, onFieldLayout, onMatch, onPick, onScan, onText, repair, scan }: ProfileStepProps) {
   const { styles, colors } = useOnboardingStyles();
   const { t, language } = useOrbitLocale();
   const busy = scan.kind === "scanning";
@@ -100,12 +106,17 @@ export function ProfileStep({ basic, birthLabel, disabled, errors, industry, inp
       {text("company", optional("company", done || Boolean(marks.company)), t("onboarding.v3.companyPlaceholder"))}
       {text("title", optional("role", done || Boolean(marks.title)), t("onboarding.v3.rolePlaceholder"))}
       </>}
-      <View onLayout={event => { onFieldLayout("primaryIndustry", event); onFieldLayout("secondaryIndustry", event); }} style={repair ? undefined : styles.fieldRow}>
+      {!repair && match && onMatch ? (
+        // 接在姓名、公司、职位后面；原来的「行业」「行业详细」由「公司做什么」取代（match-fields-proposal A4–A6）。
+        <View onLayout={event => (["identity", "businessCategoryIds", "sellsTo", "customerIndustryIds", "investStages"] as const).forEach(field => onFieldLayout(field, event))}>
+          <MatchFieldsGroup disabled={disabled} draft={match} errors={errors as ReadonlySet<ProfileMatchFieldCode>} onChange={onMatch} sourceText={[basic.company, basic.title].filter(Boolean).join(" ")} variant="group" />
+        </View>
+      ) : <View onLayout={event => { onFieldLayout("primaryIndustry", event); onFieldLayout("secondaryIndustry", event); }} style={repair ? undefined : styles.fieldRow}>
         <SelectField accessibilityLabel={`${t("onboarding.v3.primaryIndustry")}：${primary ?? t("onboarding.v3.select")}`} disabled={disabled} error={errors.has("primaryIndustry") ? t("onboarding.v3.missIndustry") : undefined} icon="down" label={t("onboarding.v3.primaryIndustry")}
           mark={marks.primaryIndustryId} onPress={() => onPick("primary")} placeholder={t("onboarding.v3.select")} pressRef={inputs.primary} style={repair ? {} : styles.fieldHalf} value={primary} />
         <SelectField accessibilityLabel={`${t("onboarding.v3.secondaryIndustry")}：${secondary ?? t("onboarding.v3.select")}`} disabled={disabled || !basic.primaryIndustryId} error={errors.has("secondaryIndustry") ? t("onboarding.v3.missDetail") : undefined} icon="down" label={t("onboarding.v3.secondaryIndustry")}
           mark={marks.secondaryIndustryId} onPress={() => onPick("secondary")} placeholder={basic.primaryIndustryId ? t("onboarding.v3.select") : repair ? t("onboarding.v3.repairDetailHint") : t("onboarding.v3.none")} pressRef={inputs.secondary} style={repair ? {} : styles.fieldHalf} value={secondary} />
-      </View>
+      </View>}
       {repair ? null : <>
       <SelectField accessibilityLabel={`${t("onboarding.v3.seniority")}：${basic.seniorityLevel ? SENIORITY_LEVEL_LABELS[basic.seniorityLevel][language] : t("onboarding.v3.select")}`} disabled={disabled} icon="down" label={t(marks.seniorityLevel ? "onboarding.v3.seniority" : "onboarding.v3.seniorityOptional")}
         mark={marks.seniorityLevel} onPress={() => onPick("seniority")} placeholder={t("onboarding.v3.select")} value={basic.seniorityLevel ? SENIORITY_LEVEL_LABELS[basic.seniorityLevel][language] : null} />

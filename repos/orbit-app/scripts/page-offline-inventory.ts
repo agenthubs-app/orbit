@@ -53,6 +53,12 @@ const REASON_LABELS: Record<OnlineOnlyReason, string> = {
 export const NEEDS_NETWORK = '显示「需要联网」空状态（不是报错页），联网后点「重试」';
 
 export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
+  { file: 'app/showcase/ns/app-diff.tsx', path: '/showcase/ns/app-diff', title: 'F App 独有画面像素门禁（相机 / 权限说明 / NFC / 离线待读，app-diff 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
+  { file: 'app/showcase/ns/events-after.tsx', path: '/showcase/ns/events-after', title: 'B2 会后像素门禁（打包示例）', classification: 'device-only', reads: '无（画板示例；封面读 Pexels 网图）', offline: '照常显示（封面需联网）' },
+  { file: 'app/showcase/ns/events-venue-record.tsx', path: '/showcase/ns/events-venue-record', title: 'B3 会场记录像素门禁（打包示例）', classification: 'device-only', reads: '无（画板示例；封面读 Pexels 网图）', offline: '照常显示（封面需联网）' },
+  { file: 'app/showcase/ns/events-venue.tsx', path: '/showcase/ns/events-venue', title: 'B2 会场像素门禁（打包示例）', classification: 'device-only', reads: '无（画板示例；封面读 Pexels 网图）', offline: '照常显示（封面需联网）' },
+  { file: 'app/showcase/ns/event-detail.tsx', path: '/showcase/ns/event-detail', title: 'B1 活动详情 / 报名 / 准备 / 人页像素门禁（打包示例）', classification: 'device-only', reads: '无（画板示例；封面读 Pexels 网图）', offline: '照常显示（封面需联网）' },
+  { file: 'app/showcase/ns/task-plan-flow.tsx', path: '/showcase/ns/task-plan-flow', title: 'NS プランを作る像素门禁页（C5，画板 37–44 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/settings/appearance.tsx', path: '/settings/appearance', title: '语言与外观（D3b 画板 66）', classification: 'local-first', sprint: '0131', reads: '既有账号语言偏好；本机主题偏好', offline: '沿用本机语言与主题；账号语言同步沿用原 Provider' },
   { file: 'app/showcase/ns/task-plan.tsx', path: '/showcase/ns/task-plan', title: 'NS プラン像素门禁页（C4，画板 22–36 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   // A3: local fixture route; production add and suggestions routes keep their online-only entries.
@@ -231,7 +237,11 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/showcase/ns/host-create.tsx', path: '/showcase/ns/host-create', title: 'NS 主催创建预览像素门禁页（E3 画板 44–46）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
   { file: 'app/showcase/ns/global-state.tsx', path: '/showcase/ns/global-state', title: 'NS 全局状态像素门禁页（E2 画板 36–38）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/help.tsx', path: '/showcase/ns/help', title: 'NS 帮助像素门禁页（E2 画板 34–35）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/match-confirm.tsx', path: '/showcase/ns/match-confirm', title: 'NS マッチング情報の確認像素门禁页（G1 画板 82–85）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/meeting-detail.tsx', path: '/showcase/ns/meeting-detail', title: 'NS 面談の詳細像素门禁页（G1 画板 79–81）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/onboarding.tsx', path: '/showcase/ns/onboarding', title: 'NS 新用户引导像素门禁页（G1 画板 15–23）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/settings.tsx', path: '/showcase/ns/settings', title: 'NS 设定像素门禁页（D3a 画板 49–61）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/settings-profile.tsx', path: '/showcase/ns/settings-profile', title: 'NS 設定一覧・プロフィール像素门禁页（G2 画板 43–48）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/public.tsx', path: '/showcase/ns/public', title: 'NS 主办方公开页像素门禁页（E2 画板 28–33）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
   { file: 'app/showcase/ns/start.tsx', path: '/showcase/ns/start', title: 'NS 起步像素门禁页（E2 画板 24–27）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/host-checkin.tsx', path: '/showcase/ns/host-checkin', title: 'NS 受付像素门禁页（E4b 画板 65–67）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
@@ -242,6 +252,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/showcase/ns/host-profiles.tsx', path: '/showcase/ns/host-profiles', title: 'NS 主催者ページ（77）像素门禁页（E4c）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
   { file: 'app/events/[id]/operations/cohosts.tsx', path: '/events/:id/operations/cohosts', title: '共同運営者（E4c）', classification: 'online-only', reasonCategory: 'organizer-live', reason: '共同运营者、邀请和角色权限由服务器确认', reads: '/api/host/events/:id、/cohosts、/cohost-invites 及成员操作', offline: NEEDS_NETWORK },
   // NS colleague end
+  { file: 'app/showcase/ns/events-secondary.tsx', path: '/showcase/ns/events-secondary', title: 'NS 活动二级状态像素门禁页（D4 画板 30–39）', classification: 'device-only', reads: '内置示例与画板封面；不调用活动读取 AI', offline: '照常显示示例，未缓存的封面不可用' },
 ];
 
 export async function listRouteFiles(root: string): Promise<string[]> {

@@ -126,7 +126,7 @@ test("event round labels say Round, never a bare R + number", () => {
   for (const [language, dictionary] of Object.entries(dictionaries)) {
     for (const [key, value] of Object.entries(dictionary)) if (key.startsWith("eventsJourney.") && bare.test(String(value))) offenders.push(`${language} ${key}: ${value}`);
   }
-  for (const file of ["VenueTabs.tsx", "VenuePage.tsx", "AttendeeSheet.tsx", "AfterPage.tsx", "EventDetailPage.tsx"]) {
+  for (const file of ["VenueTabs.tsx", "VenuePage.tsx", "AttendeeSheet.tsx", "EventDetailPage.tsx"]) {
     const source = readFileSync(join("src/screens/events/v2", file), "utf8");
     if (/[`"']R\$\{|[`"']R\d[`"']/u.test(source)) offenders.push(`src/screens/events/v2/${file}`);
   }

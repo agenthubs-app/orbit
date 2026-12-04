@@ -36,7 +36,7 @@ const syncTargets = [
     label: "领域字典",
     sourceDir: join(appRoot, "..", "orbits", "shared", "domain"),
     targetDir: join(appRoot, "src", "api", "domain"),
-    fileNames: ["industries.ts", "language.ts", "host-question-library.ts"],
+    fileNames: ["industries.ts", "language.ts", "business-categories.ts", "host-question-library.ts"],
   },
   {
     label: "共用计算",

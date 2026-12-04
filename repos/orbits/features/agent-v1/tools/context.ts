@@ -106,6 +106,32 @@ export function memoryOrder(entries: readonly AgentMemory[]): AgentMemory[] {
   return [...entries].sort((left, right) => rank(left) - rank(right) || when(right) - when(left));
 }
 
+/** v5b (base fix 3): the words of a text that tell what it is about — Latin words of 3+ letters, pairs of CJK characters. */
+function aboutWords(text: string): Set<string> {
+  const folded = text.normalize("NFKC").toLocaleLowerCase();
+  const out = new Set<string>(folded.match(/[a-z][a-z0-9-]{2,}/gu) ?? []);
+  for (const run of folded.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]{2,}/gu) ?? []) {
+    const chars = [...run];
+    for (let index = 0; index + 1 < chars.length; index += 1) out.add(chars[index] + chars[index + 1]);
+  }
+  return out;
+}
+
+/**
+ * v5b (base fix 3): the entries that share words with the user's request first (most shared first), then the rest in
+ * memoryOrder — so when the block is cut, an entry this request needs (a goal the plan is about) is not the one dropped.
+ */
+export function memoryForRequest(entries: readonly AgentMemory[], request: string): AgentMemory[] {
+  const ordered = memoryOrder(entries);
+  const asked = aboutWords(request);
+  if (!asked.size) return ordered;
+  // a shared Latin word says more than a shared pair of characters
+  const shared = (entry: AgentMemory) => [...aboutWords(entry.content)].filter((word) => asked.has(word)).reduce((sum, word) => sum + (/^[a-z]/u.test(word) ? 2 : 1), 0);
+  const scored = ordered.map((entry, index) => ({ entry, index, shared: shared(entry) }));
+  const relevant = scored.filter((item) => item.shared >= 2).sort((a, b) => b.shared - a.shared || a.index - b.index);
+  return [...relevant.map((item) => item.entry), ...scored.filter((item) => item.shared < 2).map((item) => item.entry)];
+}
+
 export const MEMORY_HEADING = "Saved memory in effect today (the user asked Orbit to remember these; what the user asks in this message wins when they disagree; say when you used one):";
 
 const memoryLine = (entry: AgentMemory) => `- [${entry.category}${entry.appliesTo.includes("all") ? "" : `; for ${entry.appliesTo.join(", ")}`}${entry.validUntil ? `; until ${entry.validUntil}` : ""}] ${entry.content} (memory:${entry.memoryId})`;
@@ -117,7 +143,7 @@ const memoryLine = (entry: AgentMemory) => `- [${entry.category}${entry.appliesT
  */
 export async function contextMessage(turn: ToolTurn): Promise<string> {
   const profile = await ownProfile(turn);
-  const entries = memoryOrder(memoriesInEffect(turn));
+  const entries = memoryForRequest(memoriesInEffect(turn), [...(turn.userTexts ?? []), turn.input.message].join("\n"));
   const blocks: string[] = [];
   const lines = profile ? profileLines(profile) : [];
   if (lines.length) blocks.push(within("About the user (their own profile, from code):", lines));

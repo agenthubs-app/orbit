@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { runToolsTurn, TOOL_LOOP_LIMITS } from "../../features/agent-v1/tools/loop";
+import { runToolsTurn, TOOL_LOOP_EXTENSION, TOOL_LOOP_LIMITS } from "../../features/agent-v1/tools/loop";
 import { READ_TOOLS, TURN_TOOLS, WRITE_TOOLS } from "../../features/agent-v1/tools/registry";
 import { graphKit, recordAccessOf } from "./graph-kit";
 import { A, smallWorld } from "./read-kit";
@@ -29,9 +29,10 @@ test("the list sent is byte-identical on every call of a turn, the last one incl
   }) as typeof fetch;
   const kit = graphKit(fetchImplementation, { now: "2026-11-15T01:00:00.000Z", records: recordAccessOf(smallWorld()) });
   const result = await runToolsTurn(kit.deps, { actorId: A, cardPrepared: false, locale: "zh", message: "待办", references: [], requestId: "agreq_list", sessionId: "session:a" } as never);
-  assert.equal(bodies.length, 8);
+  // v5a: still reading at the limit, early in the turn: extended once (12 model calls) — the list stays the same
+  assert.equal(bodies.length, TOOL_LOOP_EXTENSION.modelCalls);
   assert.equal(new Set(bodies.map((body) => JSON.stringify(body.tools))).size, 1);
-  assert.equal(result.toolCalls, 7, "the eighth call's read was refused");
+  assert.equal(result.toolCalls, TOOL_LOOP_EXTENSION.modelCalls - 1, "the last call's read was refused");
   const lastResults = (bodies.at(-1)!.messages as { role: string; content: string }[]).filter((message) => message.role === "user").at(-1)!;
   assert.match(lastResults.content, /Budget reached/u);
 });

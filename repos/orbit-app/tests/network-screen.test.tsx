@@ -278,6 +278,7 @@ test("no contacts yet: hero 0, the add tiles and the unlock line; no list card",
   await page.getByRole("button", { name: "名刺スキャン" }).waitFor();
   await page.getByTestId("ns-network-unlock").getByText("あと 10 人で人脈分析が始まります", { exact: true }).waitFor();
   assert.equal(await page.getByTestId("ns-network-list").count(), 0);
+  assert.equal(await page.getByRole("link", { name: "人脈分析", exact: true }).count(), 0);
   await page.getByRole("button", { name: "名刺スキャン" }).click();
   assert.deepEqual(await navigation(page), ["/contacts/new/scan"]);
 });
@@ -289,6 +290,8 @@ test("ten or more people: no unlock line; without the server's relationship tier
   await page.getByTestId("ns-network-hero").getByText("全員", { exact: true }).waitFor();
   assert.equal(await page.getByTestId("ns-network-unlock").count(), 0);
   assert.equal(await page.getByText("コア", { exact: true }).count(), 0);
+  await page.getByRole("link", { name: "人脈分析", exact: true }).click();
+  assert.deepEqual(await navigation(page), ["/contacts/dashboard"]);
 });
 
 test("with the server's relationship tiers: the 4-tier bar and legend, and 関係 in 絞り込み narrows the list", async (t) => {
@@ -297,6 +300,8 @@ test("with the server's relationship tiers: the 4-tier bar and legend, and 関�
   const page = await open(t, { contacts: many, tasks: [] });
   await page.getByTestId("ns-row-m0").waitFor();
   for (const label of ["コア", "やりとり", "新しい", "休眠中"]) await page.getByTestId("ns-network-hero").getByText(label, { exact: true }).waitFor();
+  await page.getByRole("link", { name: "人脈分析", exact: true }).click();
+  assert.deepEqual(await navigation(page), ["/contacts/dashboard"]);
   await openFilter(page);
   await page.getByTestId("ns-network-filter").getByText("関係", { exact: true }).waitFor();
   await page.getByTestId("ns-filter-strength-core").click();

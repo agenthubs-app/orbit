@@ -51,6 +51,7 @@ import { discovery } from "./discovery";
 import { personal53 } from "./personal53";
 import { personal59 } from "./personal59";
 import { onboarding } from "./onboarding";
+import { matchFields } from "./matchFields";
 import { guide } from "./guide";
 import { contactAdd } from "./contactAdd";
 import { plan } from "./plan";
@@ -119,6 +120,7 @@ export const zh = {
   ...personal53,
   ...personal59,
   ...onboarding,
+  ...matchFields,
   ...guide,
   ...contactAdd,
   ...plan,

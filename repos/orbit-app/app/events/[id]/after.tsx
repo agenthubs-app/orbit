@@ -1,10 +1,10 @@
 import { withOnlineOnlyRoute } from "../../../src/components/OnlineOnlyBoundary";
 import { withOrbitPrivateRoute } from "../../../src/components/OrbitRouteAccessBoundary";
-import { AfterPage } from "../../../src/screens/events/v2/AfterPage";
+import { NsEventsAfterScreen } from "../../../src/ns/pages/events-after/NsEventsAfterScreen";
 
-// R27 会後のふりかえり（b2 #37–#39）。Online-only: the summary, next steps and score come from the server.
+// B2 会後のふりかえり。Online-only: existing summary, next steps and saved drafts from the server.
 function EventAfterRoute() {
-  return <AfterPage />;
+  return <NsEventsAfterScreen />;
 }
 
 export default withOrbitPrivateRoute(withOnlineOnlyRoute(EventAfterRoute));

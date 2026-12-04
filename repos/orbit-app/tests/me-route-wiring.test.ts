@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 test("R18a my page route replaces the legacy screen while retaining focus/session scope", () => {
   const source = readFileSync("app/(app)/profile.tsx", "utf8");
-  assert.match(source, /MyPageScreen/);
+  assert.match(source, /NsProfileScreen/); // G2：新风格プロフィール（画板 44–45）
   assert.doesNotMatch(source, /screens\/profile\/ProfileScreen/);
   for (const guard of ["useIsFocused", "auth.cookieHeader", "isScopeCurrent", "completionNext"]) assert.ok(source.includes(guard));
 });

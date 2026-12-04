@@ -21,6 +21,24 @@
   .brd .bh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
   .brd .bh b { font-size: 14px; font-weight: 800; color: var(--ink); }
   .brd .bh span { font-size: 12px; color: var(--ink-3); max-width: 900px; }
+  .rules { border-collapse: collapse; font-size: 12px; margin: 0 0 12px; max-width: 1100px; }
+  .rules th, .rules td { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+  .rules th { color: var(--ink-3); font-weight: 600; white-space: nowrap; }
+  /* —— 本页私有：関係マップ（12-04 補画） —— */
+  html .m3.mw svg.evmap { display: block; width: 100%; height: auto; }
+  html .m3.mw .evmap line { stroke: var(--ink-4); stroke-width: 1; }
+  html .m3.mw .evmap line.in { stroke: var(--acc); stroke-width: 2; }
+  html .m3.mw .evmap line.mate { stroke: var(--acc-2); stroke-width: 2; }
+  html .m3.mw .evmap line.want { stroke: var(--acc); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  html .m3.mw .evmap circle { fill: var(--well); }
+  html .m3.mw .evmap .me circle { fill: var(--ink); }
+  html .m3.mw .evmap .in circle { fill: var(--acc); }
+  html .m3.mw .evmap .mate circle { fill: var(--acc-2); }
+  html .m3.mw .evmap .want circle { fill: var(--card); stroke: var(--acc); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  html .m3.mw .evmap text { font: 600 12px var(--num), sans-serif; text-anchor: middle; fill: var(--ink-2); }
+  html .m3.mw .evmap .me text, html .m3.mw .evmap .in text { fill: #fff; }
+  html .m3.mw[data-theme="dark"] .evmap .me text { fill: #000; }
+  html .m3.mw .evmap .mate text, html .m3.mw .evmap .want text { fill: var(--ink); }
 </style>
 </head>
 
@@ -530,9 +548,61 @@ B.push(['会場の記録 · 人を開く（人脈にいない人）', '入口：
   ft: '<span class="btnP">人脈に追加</span>',
 }) }]);
 
+
+/* ===== 12-04 補画 · 旧版会場の機能を戻す（関係マップ / 自分だけのメモ / 予定）+ NFC 入口 =====
+   12-04 用户定：名刺交換の承認 / 無視 不恢复（11-29 已改为「人脈に追加」直接生效）；予定 不加第 5 个页签，改为点进度卡开面板。 */
+/* 関係マップ（本页私有：SVG 节点图，只用 --acc / --acc-2 / --ink-4 / --well 与 12 字） */
+const MAPN = [
+  [179, 150, '中', 'me'],
+  [92, 70, '王', 'in'], [270, 62, '佐', 'in'], [300, 168, '陳', 'mate'], [250, 250, '林', 'mate'],
+  [100, 244, '張', 'want'], [52, 152, '伊', 'want'], [186, 40, '劉', 'other'], [326, 262, '高', 'other'], [36, 268, '山', 'other'],
+];
+const MAPL = [[0, 1, 'in'], [0, 2, 'in'], [0, 3, 'mate'], [0, 4, 'mate'], [0, 5, 'want'], [0, 6, 'want'], [1, 6, 'mutual']];
+const MAPSVG = () => `<svg class="evmap" viewBox="0 0 358 300">${MAPL.map(([a, b, k]) => `<line class="${k}" x1="${MAPN[a][0]}" y1="${MAPN[a][1]}" x2="${MAPN[b][0]}" y2="${MAPN[b][1]}"/>`).join('')}${MAPN.map(([x, y, a, k]) => `<g class="${k}"><circle cx="${x}" cy="${y}" r="${k === 'me' ? 22 : 17}"/><text x="${x}" y="${y + 4}">${a}</text></g>`).join('')}</svg>`;
+const MAPLEG = `<div class="mw-leg"><div><span style="--c:var(--acc)">人脈にいる</span><b>2</b></div><div><span style="--c:var(--acc-2)">同席</span><b>2</b></div><div><span style="--c:color-mix(in oklab,var(--acc) 45%,var(--card))">会いたい人</span><b>2</b></div><div><span style="--c:var(--ink-4)">その他</span><b>42</b></div></div>`;
+const VSEG = (map) => `<span class="seg3"><span class="${map ? '' : 'on'}">一覧</span><span class="${map ? 'on' : ''}">マップ</span></span>`;
+const VMAP = V(VHEAD('19:53 · ラウンド 1 / 2') + LIVE(3, 20, 1, 32) + VT(3) + `<div class="mw-tool"><span class="lsrch">${I('search')}<span>名前・会社・テーブルで検索</span></span>${VSEG(true)}</div>`
+  + C(`${ch('関係マップ', '<span>あなたから見た 48名</span>')}${S(G(MAPSVG()), G(MAPLEG))}`)
+  + `<div class="card mw-fit"><span class="ic">${I('link')}</span><div class="m"><b>伊藤 直子さんと王 磊さんは知り合いです</b><span>王さんに紹介してもらえます</span></div></div>`);
+B.push(['会場モード · 全員 · 関係マップ', '12-04 补画（旧版 参加者 › 一覧 / 関係マップ）。入口：会場モード › 页签「全員」› 工具行右侧分段「一覧 / マップ」（默认一覧 = #17）。以你为中心，按和你的关系落位：人脈にいる（主色实线）/ 同席（浅主色实线）/ 会いたい人（主色虚线）/ その他（灰点、不连线）；两个人之间互相认识画细灰线；图例在图下（4 格数）；下面一张小卡说一条共通の知り合い（有才显示）。点任何一个点 = 人のページ；搜索 = 让对应的点变主色，其他变淡。人很多时只画前 12 个有关系的人 + その他 计数', VMAP,
+  [['节点 · 关系', 'venue API attendees[].relation：contactId 有 = 人脈にいる；rounds 里同桌 = 同席；会う準備で選んだ = 会いたい人', '没有任何关系的人只算进「その他」数字，不画点'],
+   ['点与点之间的细线', 'attendees 两人都在你人脈里且互为联系人（共通の知り合い）', '没有就不画'],
+   ['共通の知り合い 小卡', 'mutualHint { name, via }（旧版已有）', '没有就整张卡不显示'],
+   ['图例数字', '按上面分类计数（全员 48 = 4 格之和）', '0 也照写 0']]]);
+
+/* 自分だけのメモ */
+const MEMO = (txt, at) => C(`${ch('自分だけのメモ', at ? `<span>${at}</span>` : '')}<div class="mw-form"><div class="fld"><div class="tarea${txt ? '' : ' ph'}">${txt || '話したこと・次にすること'}</div><span class="hint">${txt ? txt.length : 0} / 200文字</span></div></div>`);
+const PERSON_M = (() => { const h = PERSON({ back: '会場モード', name: '陳 思遠', where: 'Round 2 · テーブル 7 で同席', contact: '会のあとに追加されます', topic: 1, bar: '<span class="btnP">人脈に追加</span>' }); const k = h.lastIndexOf('<div class="card mw-list">'); return h.slice(0, k) + MEMO('倉庫選びのチェックリストを送る · 来週 30 分話す', '20:41 保存') + h.slice(k); })();
+B.push(['人のページ · 会場（自分だけのメモ）', '12-04 补画（旧版 参加者シート の「自分だけのメモ」）。入口：会場モード › 点一个人 → 人のページ（= #7）。在 話題 与 連絡先 之间加一张卡「自分だけのメモ」：一个多行输入框（200 字），离开输入框自动保存，卡标题右边写保存时间；不放保存按钮。写过的内容会后变成 ふりかえり「今日のまとめ」和お礼の下書き的根据（#23 / #26 已写「根拠：会場のメモ」）', PERSON_M,
+  [['メモ本文', 'POST /venue/memo（旧版已有，按 我 × 対方 × 活动 存一条）', '空 = 输入框灰字「話したこと・次にすること」'],
+   ['保存時刻', 'memo.updatedAt', '没写过就不显示']]]);
+
+const RMPS_M = (o, memo) => { const h = RMPS(o); const k = h.lastIndexOf('<div class="mw-btns'); return h.slice(0, k) + `<div><div class="mw-grp">自分だけのメモ</div><div class="mw-form"><div class="fld"><div class="tarea">${memo}</div><span class="hint">${memo.length} / 200文字</span></div></div></div>` + h.slice(k); };
+B.push(['会場の記録 · 人を開く（自分だけのメモ）', '12-04 补画。入口：同 #44。面板里 連絡先 之后加「自分だけのメモ」：当天在会場写的内容原样带出，会后还可以接着改（离开输入框自动保存）；没写过 = 空输入框。其余同 #44', { fix: 1, h: RMBG + RMPS_M({
+  n: '陳 思遠', c: '越境 EC · 創業者', tags: [MW_WANT, MW_REC], st: IN5,
+  met: [['pin', '同席', 'Round 2 · テーブル G<small>20:25–21:00 · テーマ「日本進出」</small>']],
+  ans: [['flag', '参加目的', '物流パートナー探し'], ['users', '会いたい人', '物流・倉庫の事業会社']],
+  ct: [['mail', 'メール', 'chen.siyuan@example.com']],
+  ft: '<span class="btnS">人物ページ</span><span class="btnP">連絡する</span>',
+}, '倉庫選びのチェックリストを送る · 来週 30 分話す') },
+  [['メモ', '同 #47（同一条 memo）', '空 = 灰字输入框']]]);
+
+/* 今夜の予定（面板） */
+const AGT = [['18:30', '受付・名刺交換', '', '', 'done'], ['19:00', '開会あいさつ', '日中创新创业协会 会長', '', 'done'], ['19:15', '登壇：日本でブランドを立ち上げる', '越境 EC 創業者 · 15分 + 質疑', '', 'done'], ['19:45', 'テーブルトーク Round 1', 'テーマ「資金調達」', 'テーブル 3', 'r'], ['20:25', 'テーブルトーク Round 2', 'テーマ「日本進出」', 'テーブル 7', 'mt'], ['21:00', 'フリー交流', '', '', ''], ['21:30', '終了', '', '', '']];
+const AGSHEET = SHEET('今夜の予定', '18:30–21:30 · 勝どきビュータワー 2F', `<div class="mw-ag">${AGT.map(([t, b, s, em, c]) => `<div class="${c === 'mt' ? '' : c}"><time>${t}</time><i class="${c === 'mt' ? 'mt' : ''}"></i><div><b>${b}</b>${s ? `<span>${s}</span>` : ''}</div>${em ? `<em>${em}</em>` : '<span></span>'}</div>`).join('')}</div>`);
+B.push(['会場モード · 今夜の予定（面板）', '12-04 补画（旧版 予定 页签）。12-04 用户定：不加第 5 个页签。入口：会場モード › 点顶部进度卡（时间条）。底部面板：标题 + 时间 · 场地；日程表 mw-ag：已过 = 灰点、现在 = 主色点 + 加粗、之后的 Round = 主色点；右侧 = 你那一轮坐哪桌（席公开后才有）。没有关闭以外的按钮', { fix: 1, h: VENUE1() + AGSHEET },
+  [['日程', 'venue API agenda[]（at / title / detail / now）', '主办方没填议程 = 进度卡不可点'],
+   ['右侧桌号', 'agenda[].myTable（Round 才有）', '席未公开 / 没分到 = 不写']]]);
+
+/* NFC 入口（App のみ） */
+const NFCBAR = BAR(`<span class="btnP">${I('nfc')}名札を読む</span>`);
+B.push(['会場モード · 名札を読む（App のみ · NFC）', '12-04 补画。只在 App、且手机支持 NFC 时出现：会場モード底部固定操作条一个主按钮「名札を読む」→ 读卡面板（app-diff #10）→ 读到即加入人脈（app-diff #12），这一次会记成「会場で交換 · Round 1 テーブル 3」进会場の記録。iPhone 屏幕亮着直接碰名札也行（系统横幅，app-diff #11），按钮是给 Android 和不知道的人用的。Web、iPad、不支持 NFC 的手机不画这条（= 本页 #15）', VENUE1() + NFCBAR,
+  [['按钮是否出现', '设备 NFC 能力（App 启动时检测）', '不支持 = 不画底部条，页面同本页 #15'],
+   ['主办方是否发 NFC 名札', 'event.nfcBadges（新字段，主办方开启）', '没有名札的活动 = 不画底部条']]]);
+
 const BOARDS = B;
 const render = () => {
-  document.getElementById('boards').innerHTML = BOARDS.map(([t, n, st], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div>${[].concat(st).map((s) => { const o = typeof s === 'string' ? { h: s } : s; const fx = o.fix ? ' mw-fix' : ''; return `<div class="mw-pair" style="margin-bottom:24px"><div class="m3 norail refined f1 mw${fx}" data-theme="light">${o.h}</div><div class="m3 norail refined f1 mw dkB dkB2${fx}" data-theme="dark">${o.h}</div></div>`; }).join('')}</div>`).join('');
+  document.getElementById('boards').innerHTML = BOARDS.map(([t, n, st, fl], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div>${fl ? `<table class="rules"><tr><th>字段</th><th>数据从哪来</th><th>缺数据时</th></tr>${fl.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>` : ''}${[].concat(st).map((s) => { const o = typeof s === 'string' ? { h: s } : s; const fx = o.fix ? ' mw-fix' : ''; return `<div class="mw-pair" style="margin-bottom:24px"><div class="m3 norail refined f1 mw${fx}" data-theme="light">${o.h}</div><div class="m3 norail refined f1 mw dkB dkB2${fx}" data-theme="dark">${o.h}</div></div>`; }).join('')}</div>`).join('');
   document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
 };
 render();

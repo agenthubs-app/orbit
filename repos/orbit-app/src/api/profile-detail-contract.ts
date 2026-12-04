@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { homeDateView, homeFollowupsToView, homeScheduleToView, homeTasksToView } from "../view-models/home-dashboard";
 import type { ScheduleItemContract } from "./contract/tasks";
-import type { ManualProfileContract, ProfileSaveConcurrencyContract } from "./contract/profile";
+import type { ManualProfileContract, ProfileMatchFieldsContract, ProfileSaveConcurrencyContract } from "./contract/profile";
+import { matchFieldsHold } from "../view-models/profile-match-fields";
 import { validateIndustrySelection } from "./domain/industries";
 
 // This page validates its existing HTTP responses locally. These schemas are
@@ -11,6 +12,11 @@ const timestamp = z.iso.datetime({ offset: true });
 export const profileOnboardingSchema = z.object({
   policyVersion: z.union([z.literal(1), z.literal(2)]), status: z.enum(["incomplete", "complete"]),
   missingFields: z.array(z.enum(["displayName", "primaryIndustryId", "secondaryIndustryId", "birthDate"])),
+  // 2026-11-28 匹配资料还要确认的项（与 status 分开：旧客户端不会被它卡住）。读不懂就当没有。
+  matchFields: z.object({
+    status: z.enum(["pending", "complete"]),
+    missingFields: z.array(z.enum(["identity", "businessCategoryIds", "sellsTo", "customerIndustryIds", "investStages"])),
+  }).optional().catch(undefined),
 }).refine(value => new Set(value.missingFields).size === value.missingFields.length
   && (value.status === "complete") === (value.missingFields.length === 0));
 const readableProfileOnboardingSchema = z.preprocess(value => {
@@ -53,7 +59,9 @@ export function profileSaveReceiptSchema(profileId: string | null, request: Prof
     && data.editor.lastSavedAt !== null && data.editor.lastSavedAt === data.profile.updatedAt
     && (!versioned || (expectedUpdatedAt !== undefined && Boolean(mutationId) && data.mutationId === mutationId
       && data.onboarding !== undefined && (expectedUpdatedAt === null || Date.parse(data.profile.updatedAt) > Date.parse(expectedUpdatedAt))))
-    && Object.entries(fields).every(([field, value]) => JSON.stringify(data.profile?.[field]) === JSON.stringify(value)));
+    && Object.entries(fields).every(([field, value]) => field === "matchFields"
+      ? matchFieldsHold(value as Record<string, unknown>, (data.profile as { matchFields?: ProfileMatchFieldsContract } | null)?.matchFields)
+      : JSON.stringify(data.profile?.[field]) === JSON.stringify(value)));
 }
 
 const identifier = z.string().trim().min(1);

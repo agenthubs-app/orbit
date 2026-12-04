@@ -215,6 +215,7 @@ test("RootLayout records first commit and auth restoration after assigning the a
     export const OnboardingGateProvider = Wrapper;
     export const EmailVerificationProvider = Wrapper;
     export function OnboardingGateRedirect() { return null; }
+    export function MatchFieldsConfirmHost() { return null; }
     export function OrbitRouteAccessBoundary() { return null; }
     export function DevOpenPath() { return null; }
     export function OrbitNotificationsCoordinator() { return null; }
@@ -326,6 +327,7 @@ test("RootLayout does not expose the shell tabs or reserve their toast space on 
     export const OnboardingGateProvider = Wrapper;
     export const EmailVerificationProvider = Wrapper;
     export function OnboardingGateRedirect() { return null; }
+    export function MatchFieldsConfirmHost() { return null; }
     export function OrbitRouteAccessBoundary() { return null; }
     export function DevOpenPath() { return null; }
     export function OrbitNotificationsCoordinator() { return null; }

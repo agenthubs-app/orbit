@@ -64,6 +64,8 @@ window.fetch = async (input, init = {}) => {
   if (url.pathname === "/api/profile" && method === "PUT") {
     if (state.put === "fail") return json(503, { success: false, error: { code: "SERVICE_UNAVAILABLE", message: "down" } });
     const { expectedUpdatedAt, mutationId, ...fields } = body;
+    // Like the server: each sent matching field becomes confirmed; null clears it.
+    if (fields.matchFields) { const kept = Object.fromEntries(Object.entries(fields.matchFields).filter(([, v]) => v !== null)); fields.matchFields = { ...kept, sources: Object.fromEntries(Object.keys(kept).map(k => [k, "confirmed"])) }; }
     if ((d.profile ? d.profile.updatedAt : null) !== expectedUpdatedAt) return json(409, { success: false, error: { code: "PROFILE_VERSION_CONFLICT", message: "stale" } });
     const updatedAt = new Date(Date.parse("2026-09-27T00:00:00Z") + ++tick * 1000).toISOString();
     if (fields.seniorityLevel === null) delete d.profile?.seniorityLevel;
@@ -119,7 +121,8 @@ function App(){ const s = useFixture(); return <UiPortalHost><ProfileOnboardingS
 });
 test.after(async () => browser?.close());
 
-const complete = { displayName: "林晓", primaryIndustryId: "technology_internet", secondaryIndustryId: "technology_internet.ai_data", birthDate: "1990-01-01" };
+const complete = { displayName: "林晓", primaryIndustryId: "technology_internet", secondaryIndustryId: "technology_internet.ai_data", birthDate: "1990-01-01", matchFields: { identity: "student", sources: { identity: "confirmed" } } };
+const STUDENT = { identity: "student", businessCategoryIds: null, sellsTo: null, customerIndustryIds: null, investStages: null };
 const blank = { relationshipGoal: "", offering: [], seeking: [], topics: [], bio: "", headline: "" };
 
 async function open(t: { after(fn: () => Promise<void>): void }, patch: Record<string, unknown> = {}) {
@@ -154,11 +157,9 @@ async function pickBirthday(page: Page, date: string) {
   await page.getByRole("button", { name: date, exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "完成", exact: true }).click();
 }
+// 2026-11-28：第①步的「行业」「行业详细」换成「匹配资料」；学生或求职只有身份这一项。
 async function pickIndustry(page: Page) {
-  await page.getByRole("button", { name: /^行业：/u }).click();
-  await page.getByRole("button", { name: "科技与互联网", exact: true }).click();
-  await page.getByRole("button", { name: /^细分：/u }).click();
-  await page.getByRole("button", { name: "人工智能与数据", exact: true }).click();
+  await page.getByRole("button", { name: "学生或求职", exact: true }).click();
 }
 
 test("a new account goes 名片与基本信息 → 目标与强项 → 自我介绍 → next, with nothing to skip", async t => {
@@ -183,7 +184,7 @@ test("a new account goes 名片与基本信息 → 目标与强项 → 自我介
   const first = await fx(page);
   const writes = first.requests.filter((r: any) => r.path === "/api/profile");
   assert.deepEqual(writes.map((r: any) => r.method), ["GET", "PUT", "GET"], "initial read, save, readback");
-  assert.deepEqual({ ...writes[1].body, mutationId: undefined }, { birthDate: "1990-05-20", displayName: "林晓", organization: "", role: "产品负责人", ...IT, homeMarket: "", handles: { lineId: "lin-line" }, expectedUpdatedAt: null, mutationId: undefined });
+  assert.deepEqual({ ...writes[1].body, mutationId: undefined }, { birthDate: "1990-05-20", displayName: "林晓", organization: "", role: "产品负责人", matchFields: STUDENT, homeMarket: "", handles: { lineId: "lin-line" }, expectedUpdatedAt: null, mutationId: undefined });
   for (const goal of ["获取客户", "寻找投资"]) await page.getByRole("button", { name: goal, exact: true }).click();
   assert.equal(await page.getByRole("button", { name: "招聘人才", exact: true }).isDisabled(), true, "a third goal is blocked");
   assert.equal((await next(page).textContent())!.replace(/\s+/gu, " "), "下一步 · 目标2/2");
@@ -228,17 +229,23 @@ test("「下一步」 is never greyed out: it lists what is missing, marks it, a
   await page.evaluate(() => document.querySelector('[data-testid="onboarding-scroll"]')!.scrollTo(0, 9999));
   await next(page).click();
   const contactError = "填写其中一种即可";
-  assert.deepEqual(await alerts(page), ["请填写姓名", "请选择行业", contactError, "还差3项：姓名、行业、联系方式"]);
+  // 身份还没选时，「公司做什么」「卖给谁」也在（画板 A4），一起列出。
+  assert.deepEqual(await alerts(page), ["请填写姓名", "选一个身份", "选一个主营业务", "选企业、个人或都有", contactError, "还差5项：姓名、身份、公司做什么、卖给谁、联系方式"]);
   assert.equal(await page.getByRole("textbox", { name: "姓名" }).evaluate(el => el === document.activeElement), true, "focus on the first missing field");
   await page.waitForFunction(() => document.querySelector('[data-testid="onboarding-scroll"]')!.scrollTop < 500);
   await shot(page, "04-missing");
   await page.getByRole("textbox", { name: "姓名" }).fill("林晓");
-  assert.deepEqual(await alerts(page), ["请选择行业", contactError, "还差2项：行业、联系方式"]);
-  await page.getByRole("button", { name: /^行业：/u }).click();
-  await page.getByRole("button", { name: "科技与互联网", exact: true }).click();
-  assert.deepEqual(await alerts(page), ["请选择细分行业", contactError, "还差2项：细分、联系方式"], "the detail is asked for once there is an industry");
-  await page.getByRole("button", { name: /^细分：/u }).click();
-  await page.getByRole("button", { name: "人工智能与数据", exact: true }).click();
+  assert.deepEqual(await alerts(page), ["选一个身份", "选一个主营业务", "选企业、个人或都有", contactError, "还差4项：身份、公司做什么、卖给谁、联系方式"]);
+  await page.getByRole("button", { name: "企业里负责业务的人", exact: true }).click();
+  assert.deepEqual(await alerts(page), ["选一个主营业务", "选企业、个人或都有", contactError, "还差3项：公司做什么、卖给谁、联系方式"], "the identity decides which fields follow");
+  await page.getByRole("radio", { name: "企业", exact: true }).click();
+  assert.deepEqual(await alerts(page), ["选一个主营业务", contactError, "还差2项：公司做什么、联系方式"], "customers' industries are optional");
+  await page.getByTestId("match-business-add").click();
+  await page.getByTestId("match-business-search").fill("キッチン");
+  await page.getByTestId("match-business-result-kitchen_bath").click();
+  assert.match(await page.getByTestId("match-business-sheet").innerText(), /已选 1 \/ 2/u, "one of two: the sheet stays open for a second");
+  await page.getByTestId("match-business-sheet").getByRole("button", { name: "关闭", exact: true }).click();
+  await page.getByText("行业：制造与供应链", { exact: true }).waitFor();
   assert.deepEqual(await alerts(page), [contactError, "还差1项：联系方式"]);
   // UR-C14：格式不对只标这一栏，按钮上方一句。
   await page.getByRole("button", { name: "填写邮箱或电话" }).click();
@@ -264,6 +271,7 @@ test("the card's WeChat, LINE and website only fill what the profile leaves empt
   assert.equal(await page.getByRole("textbox", { name: "LINE" }).inputValue(), "card-line");
   assert.equal(await page.getByRole("textbox", { name: "微信" }).inputValue(), "my-wechat");
   await page.getByRole("textbox", { name: "LINE" }).fill("reviewed-line");
+  await pickIndustry(page);
   await next(page).click();
   await page.getByText("第2/3步 · 目标与强项", { exact: true }).waitFor();
   assert.deepEqual((await fx(page)).profile.handles, { email: "lin@orbit.example", wechatId: "my-wechat", lineId: "reviewed-line", website: "https://card.example", xHandle: "lin" });
@@ -273,17 +281,15 @@ test("the own card fills what is printed and what AI judged, says which is which
   const scan = { draft: { displayName: "佐藤 健一", organization: "株式会社ミナトリンク", role: "代表取締役 CEO", email: "sato@minatolink.example", phone: "03-5555-0142" }, ocr: { structuredExtraction: IT } };
   const page = await open(t, { card: true, scan, infer: { status: "ready", offering: ["客户引荐", "人才推荐"], topics: ["生成式 AI"] } });
   await page.getByRole("button", { name: "从相册选择" }).click();
-  await page.getByText("名片读到5项，AI推断2项", { exact: true }).waitFor();
+  await page.getByText("名片读到5项", { exact: true }).waitFor();
   assert.equal(await page.getByRole("textbox", { name: "姓名" }).inputValue(), "佐藤 健一");
   assert.equal(await page.getByRole("textbox", { name: "邮箱" }).inputValue(), "sato@minatolink.example");
   assert.equal(await page.getByRole("textbox", { name: "电话" }).inputValue(), "03-5555-0142");
-  assert.deepEqual([await page.getByText("来自名片", { exact: true }).count(), await page.getByText("AI推断", { exact: true }).count()], [5, 2]);
+  assert.deepEqual([await page.getByText("来自名片", { exact: true }).count(), await page.getByText("AI推断", { exact: true }).count()], [5, 0], "the card's industry is no longer a field of its own (it follows the business)");
   await shot(page, "05-scanned");
   await page.getByRole("textbox", { name: "职位" }).fill("CEO");
   assert.equal(await page.getByText("来自名片", { exact: true }).count(), 4);
-  await page.getByRole("button", { name: /^细分：/u }).click();
-  await page.getByRole("button", { name: "企业软件与 SaaS", exact: true }).click();
-  assert.equal(await page.getByText("AI推断", { exact: true }).count(), 1, "only the changed detail loses its mark");
+  await pickIndustry(page);
   const { requests } = await fx(page);
   const infer = requests.find((r: any) => r.path === "/api/profile/autofill-inference");
   assert.deepEqual(infer.body, { displayName: "佐藤 健一", organization: "株式会社ミナトリンク", role: "代表取締役 CEO", language: "zh", ...IT });
@@ -304,18 +310,19 @@ test("level and place: optional, filled from the card with their own marks, chan
   await page.getByText("职级（可选）", { exact: true }).waitFor();
   await page.getByText("所在地（可选）", { exact: true }).waitFor();
   const y = async (name: RegExp | string, role: "button" | "textbox") => (await page.getByRole(role, { name }).boundingBox())!.y;
-  assert.ok(await y(/^细分：/u, "button") < await y(/^职级：/u, "button") && await y(/^职级：/u, "button") < await y("所在地", "textbox") && await y("所在地", "textbox") < await y(/^生日/u, "button"));
+  assert.ok(await y("学生或求职", "button") < await y(/^职级：/u, "button") && await y(/^职级：/u, "button") < await y("所在地", "textbox") && await y("所在地", "textbox") < await y(/^生日/u, "button"));
   await page.getByRole("button", { name: "从相册选择" }).click();
-  await page.getByText("名片读到4项，AI推断3项", { exact: true }).waitFor();
+  await page.getByText("名片读到4项，AI推断1项", { exact: true }).waitFor();
   assert.equal(await page.getByRole("textbox", { name: "所在地" }).inputValue(), "日本 · 东京");
   await page.getByRole("button", { name: "职级：高管（C 级）" }).waitFor();
-  assert.deepEqual([await page.getByText("来自名片", { exact: true }).count(), await page.getByText("AI推断", { exact: true }).count()], [4, 3]);
+  assert.deepEqual([await page.getByText("来自名片", { exact: true }).count(), await page.getByText("AI推断", { exact: true }).count()], [4, 1]);
   await page.getByRole("textbox", { name: "所在地" }).fill("大阪");
   await page.getByRole("button", { name: /^职级：/u }).click();
   for (const label of ["未选", "一般职员", "经理", "总监", "副总裁", "高管（C 级）", "创始人"]) assert.equal(await page.getByRole("button", { name: label, exact: true }).count(), 1, label);
   await page.getByRole("button", { name: "经理", exact: true }).click();
-  assert.deepEqual([await page.getByText("来自名片", { exact: true }).count(), await page.getByText("AI推断", { exact: true }).count()], [3, 2]);
+  assert.deepEqual([await page.getByText("来自名片", { exact: true }).count(), await page.getByText("AI推断", { exact: true }).count()], [3, 0]);
   await page.getByRole("textbox", { name: "微信" }).fill("example-wechat");
+  await pickIndustry(page);
   await next(page).click();
   await page.getByText("第2/3步 · 目标与强项", { exact: true }).waitFor();
   let saved = (await fx(page)).profile;
@@ -335,12 +342,12 @@ test("the inferred level fills only an empty, untouched field", async t => {
   const scan = { draft: { displayName: "林晓", organization: "Orbit", role: "CEO", email: "", phone: "" }, ocr: { structuredExtraction: { ...IT, regionCountryCode: "SG", regionCity: "Singapore" } } };
   const filled = await open(t, { card: true, scan, infer: { status: "ready", seniorityLevel: "founder" } });
   await filled.getByRole("button", { name: "从相册选择" }).click();
-  await filled.getByText("名片读到4项，AI推断3项", { exact: true }).waitFor();
+  await filled.getByText("名片读到4项，AI推断1项", { exact: true }).waitFor();
   await filled.getByRole("button", { name: "职级：创始人" }).waitFor();
   assert.equal(await filled.getByRole("textbox", { name: "所在地" }).inputValue(), "新加坡", "a city state is not said twice");
   const touched = await open(t, { card: true, scan, inferHold: true, infer: { status: "ready", seniorityLevel: "founder" } });
   await touched.getByRole("button", { name: "从相册选择" }).click();
-  await touched.getByText("名片读到4项，AI推断2项", { exact: true }).waitFor();
+  await touched.getByText("名片读到4项", { exact: true }).waitFor();
   await touched.getByRole("button", { name: /^职级：/u }).click();
   await touched.getByRole("button", { name: "未选", exact: true }).click();
   await touched.evaluate(() => { const s = (window as any).fixture; s.inferHold = false; s.releaseInfer(); });
@@ -359,7 +366,8 @@ test("no industry on the card, AI unavailable or late: nothing blocks, nothing t
   await pickIndustry(page);
   await page.evaluate(() => { const s = (window as any).fixture; s.inferHold = false; s.releaseInfer(); });
   await page.waitForTimeout(50);
-  await page.getByRole("button", { name: "行业：科技与互联网" }).waitFor();
+  assert.equal(await page.getByRole("button", { name: "学生或求职", exact: true }).getAttribute("aria-selected"), "true", "the person's choice stays");
+  assert.equal(await page.getByRole("button", { name: /^行业：/u }).count(), 0, "an inferred industry is not a field any more");
   const failed = await open(t, { card: true });
   await failed.getByRole("button", { name: "从相册选择" }).click();
   await failed.getByText("没能识别这张名片。请换一张清晰的照片，或手动填写。", { exact: true }).waitFor();
@@ -636,8 +644,8 @@ test("intro tones are Web's two: a new one is drafted and counted, one already d
 
 test("every visible word is translated; the fixed notice and the button speak each language", async t => {
   for (const [language, step, notice, button, missing] of [
-    ["ja", "ステップ 1 / 3 · 名刺・基本情報", "名刺を読み取ると、ほとんどの項目が自動で入ります。", "次へ", "あと 3 項目：氏名、業界、連絡先"],
-    ["en", "Step 1 of 3 · Card & basics", "Scan your business card to fill in most of it.", "Next", "3 left: Name, Industry, Contact method"],
+    ["ja", "ステップ 1 / 3 · 名刺・基本情報", "名刺を読み取ると、ほとんどの項目が自動で入ります。", "次へ", "あと 5 項目：氏名、立場、会社の事業、誰に売るか、連絡先"],
+    ["en", "Step 1 of 3 · Card & basics", "Scan your business card to fill in most of it.", "Next", "5 left: Name, Your role, What your company does, Who you sell to, Contact method"],
   ] as const) {
     const page = await open(t, { language });
     await page.getByText(step, { exact: true }).waitFor();

@@ -25,17 +25,27 @@ import { emitTrace, evalSetting } from "../observability/trace";
 import { cardLineOf } from "../propose/copy";
 import { callToolModel, type ChatMessage, type ToolCall } from "./model";
 import { systemPromptParts, TOOLS_PROMPT_VERSION } from "./prompt";
-import { ALL_TOOLS, ASK_USER, HANDLERS, REPLY, TURN_TOOLS } from "./registry";
+import { ALL_TOOLS, ASK_USER, HANDLERS, readNameOf, REPLY, TURN_TOOLS } from "./registry";
 import { CURSOR_AFTER, idOf, readOne } from "./records";
 import { contextMessage } from "./context";
-import { hasToolMarkup, refsIn, replyArgsInText, stripInternals, stripToolMarkup } from "./hygiene";
+import { hasToolMarkup, refsIn, replyArgsInText, replyParamsInText, stripInternals, stripToolMarkup } from "./hygiene";
 import { decodeCursor, encodeCursor, keepViews, localDay, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import { webAfterClick, webQuestionOf, webSourcesLine } from "./web";
 import type { ToolCardRecord } from "./writes";
-import { planTurnCard } from "./cards";
+import { planTurnCard, withdrawnItems } from "./cards";
 import { withStoredContactMethods } from "./contact-cards";
+import { asideToKeep, folded, withoutRepeats, wordsOf } from "./repeats";
 
 export const TOOL_LOOP_LIMITS = { modelCalls: 8, toolCalls: 10, turnMs: 30_000 } as const;
+/**
+ * v5a (user decision 2026-12-04: a 90 s budget with visible progress for complex requests): when the model is still
+ * reading at the limits above and the turn is under `startBeforeMs`, the turn is extended ONCE to these limits — counted
+ * from the turn's start; the last (answer) call starts no later than `finalMs` before the hard cap. `marginMs`: a turn still
+ * reading extends when less than this is left before the base deadline (one model call can take 10 s and more).
+ * v5b (base fix 1): once extended, one model call may take up to `callMs` (45 s, never past its deadline) — a long final
+ * answer (2 000–3 600 output tokens) took 10–16 s and more and was cut by the 20 s per-call limit.
+ */
+export const TOOL_LOOP_EXTENSION = { modelCalls: 12, toolCalls: 20, turnMs: 90_000, startBeforeMs: 60_000, finalMs: 20_000, marginMs: 15_000, callMs: 45_000 } as const;
 const RESULT_CHARS = 12_000;
 const HISTORY_MESSAGES = 10;
 
@@ -62,6 +72,8 @@ export interface ToolsTurnExtras {
   picked?: { label: string; ref?: string } | null;
   /** Overrides of the limits (tests). */
   limits?: Partial<Record<keyof typeof TOOL_LOOP_LIMITS, number>>;
+  /** v5a: the one-time extension for complex requests (tests); off by default when `limits` are overridden. */
+  extension?: Partial<Record<keyof typeof TOOL_LOOP_EXTENSION, number>> | false;
 }
 
 const languageOfMessage = (text: string, locale: string): Language => (/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text) ? "ja" : /\p{Script=Han}/u.test(text) ? "zh" : /[A-Za-z]/u.test(text) ? "en" : locale.startsWith("ja") ? "ja" : locale.startsWith("en") ? "en" : "zh");
@@ -116,7 +128,9 @@ function timeLines(turn: ToolTurn, history: readonly ContextMessage[]): string[]
   const previous = [...history].reverse().find((message) => typeof message.createdAt === "string" && Number.isFinite(Date.parse(message.createdAt)));
   if (previous?.createdAt) lines.push(`Minutes since the previous message of this conversation: ${Math.max(0, Math.round((Date.parse(turn.now) - Date.parse(previous.createdAt)) / 60_000))}`);
   const last = turn.sessionState?.toolTurns?.at(-1);
-  if (last) lines.push(last.asked ? "The previous turn ended with a question to the user (already asked once)." : "The previous turn did not ask the user a question.");
+  if (last) lines.push(last.clarified
+    ? "The previous turn asked the user which reading of their request they meant (already asked once). If this message does not settle it, do not ask it again: answer what is clear, say in one sentence what is still missing, change nothing for it (code does not wait for a second answer)."
+    : last.asked ? "The previous turn ended with a question to the user (already asked once)." : "The previous turn did not ask the user a question.");
   const today = localDay(turn.now, turn.timeZone);
   const day = (offset: number) => {
     const date = new Date(Date.parse(`${today}T00:00:00Z`) + offset * 86_400_000);
@@ -141,7 +155,8 @@ function readLine(read: TurnLog["reads"][number]): string {
     .map(([key, value]) => `${key}=${typeof value === "string" ? value.slice(0, 40) : JSON.stringify(value).slice(0, 60)}`)
     .join(", ");
   const count = read.failed ? "could not be read" : read.total !== undefined ? (read.returned !== undefined && read.returned < read.total && !read.args.count_only ? `${read.returned} of ${read.total} shown` : `${read.total}`) : "done";
-  return `${read.name}(${args}) → ${count}`;
+  // v5a (fix 2): what a read brought with it (a found person's newest notes and open to-dos) — read, so a later turn may use it
+  return `${read.name}(${args}) → ${count}${read.brought ? `, and it brought ${read.brought} (read this turn)` : ""}`;
 }
 
 function stateText(turn: ToolTurn, references: readonly { id: string; type: string; name: string; accessible?: boolean }[], cards: readonly ToolCardRecord[], history: readonly ContextMessage[] = []): string {
@@ -189,6 +204,10 @@ interface Built {
   cardLines: string[];
   /** v3: the web sources line — the answer's last block and line (deliver keeps it last after code's own lines). */
   sources?: string;
+  /** v4a (P2): the model's own answer as it wrote it (before code left out lines that repeat a card), for the next turns' history. */
+  said?: string;
+  /** v5a: the answer states a count of a list it read but the cards hold only part of it: "共 N 条，显示 M 条" (code adds it). */
+  listNote?: string;
 }
 
 /** v3: the lead code writes above cards when a reply that was sent back for having no words still has none. */
@@ -229,20 +248,70 @@ export function leadSentence(text: string): [string, string] {
 }
 
 const normalizedWords = (text: string) => text.normalize("NFKC").toLocaleLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
-/** Date and time words a line about a card may add without adding anything the card does not show. */
-const CARD_WORDS = /\d|截止|计划日?|期限|予定日?|due|planned|星期.|周[一二三四五六日天]|[月火水木金土日]曜日?|mon|tue|wed|thu|fri|sat|sun|年|月|日|号|时|點|点|分|全天|終日|allday|今天|明天|今日|明日|today|tomorrow/gu;
+/*
+ * v5b (fix 1): what a line may add to a card's own words (title, time, place, company) and still only repeat it — date
+ * and time expressions (never every number) and a few date / status words, at most two characters of anything else.
+ * New beside a card: a number that is no date (an amount, a count), a fee word, a repeat rule (每周 / 毎週 / weekly), a
+ * weekday not tied to a date, a person's name, more than two other characters.
+ */
+const CJK = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}";
+/** Spaces next to a digit, a CJK character or a date sign go ("11 月 21 日", "15:00 – 15:45", "Dec 12"). */
+const LOOSE_SPACE = new RegExp(`\\s+(?=[\\d${CJK}(（:：–—\\-~〜～/])|(?<=[\\d${CJK})）:：–—\\-~〜～/])\\s+`, "gu");
+const WEEKDAY_CJK = "(?:星期[一二三四五六日天]|[周週][一二三四五六日天]|[月火水木金土日]曜日?)";
+const WEEKDAY_EN = "(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)";
+const WEEKDAY = `(?:${WEEKDAY_CJK}|${WEEKDAY_EN}|(?:mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)\\.?)`;
+const MONTH = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?";
+const DAY_PART = `(?:\\d{4}[年/.-]\\d{1,2}[月/.-]\\d{1,2}[日号號]?|\\d{4}年\\d{1,2}月|\\d{1,2}月\\d{1,2}[日号號]?|\\d{1,2}[/-]\\d{1,2}(?![\\d:])|\\d{4}年|\\d{1,2}月(?![\\d个個])|\\d{1,2}[日号號](?!間)|${MONTH},?\\d{1,2}(?:st|nd|rd|th)?(?:,?\\d{4})?|\\d{1,2}(?:st|nd|rd|th)?${MONTH}(?:,?\\d{4})?)`;
+const DAYTIME = "(?:上午|下午|晚上|早上|中午|凌晨|傍晚|午前|午後)";
+const CLOCK = `(?:${DAYTIME}?\\d{1,2}[:：]\\d{2}(?:am|pm)?|${DAYTIME}?\\d{1,2}[时時点點](?:\\d{1,2}分|半)?|\\d{1,2}(?::\\d{2})?(?:am|pm))`;
+/** A day (with its weekday), a weekday right before a clock time (never after 每 / 毎 / 隔 / every), a clock time or a range. */
+const DATE_TIME = new RegExp(`${DAY_PART}(?:\\(?${WEEKDAY}\\)?)?|(?<!(?:每|毎|隔|every\\s?))\\(?${WEEKDAY}\\)?(?=${CLOCK})|${CLOCK}(?:(?:[-–—~〜～]|至|到|から|to)${CLOCK})?`, "giu");
+/** Date and status words a line about a card may add (the card shows the date; overdue, no date, passed). */
+const CARD_WORDS = /截止日?期?|计划日?是?|計画日?|期限切れ|期限なし|期限|締切|予定日?|まで|から|开始|開始|due|planned|全天|終日|allday|今天|明天|今日|明日|today|tomorrow|已?逾期了?|已?过期|已过|已经过了|未逾期|没逾期|未过期|无日期|没有日期|日付なし|overdue|nodate|undated/gu;
+/** New beside a card: a number left (no date), a fee, a repeat rule, a weekday not tied to a date. */
+const NEW_WORDS = new RegExp(`\\d|免费|免費|收费|收費|付费|付費|無料|无料|有料|円|日元|元|¥|\\$|free|paid|每[周週天日月年]|每星期|毎[週日月年]|隔[周週]|weekly|daily|monthly|every|${WEEKDAY_CJK}|${WEEKDAY_EN}`, "iu");
+/** A placeholder for a date or time expression (kept through normalizedWords: a control character). */
+const AT = "\u0000";
 
-/** v3: a line that only repeats a card (its title, with its time or company) — the card already shows it. */
-function repeatsCard(line: string, cards: readonly AgentAnswerRecordContract[]): boolean {
-  const said = normalizedWords(line);
-  for (const card of cards) {
-    const title = normalizedWords(card.title);
-    if (title.length < 2 || !said.includes(title)) continue;
-    let rest = said.replace(title, "");
-    for (const extra of [card.top, card.sub]) if (extra) rest = rest.replace(normalizedWords(extra), "");
-    if (rest.replace(CARD_WORDS, "").length <= 4) return true;
+/** A text as repeatsCard compares it: date and time expressions as one placeholder, then no spaces or punctuation. */
+function cardWordsOf(text: string): string {
+  return normalizedWords(text.normalize("NFKC").toLocaleLowerCase().replace(LOOSE_SPACE, "").replace(DATE_TIME, AT));
+}
+
+/**
+ * v3: a line that only repeats a card (its title, with its time, place or company) — the card already shows it. v5b
+ * (fix 1): only date and time expressions are taken out (an amount or a count stays a number), and what is left may
+ * hold no number, fee, repeat rule (每周 / 毎週 / weekly), weekday on its own or person's name (people: the names known
+ * this turn), and at most two other characters. A line naming several cards ("逾期：A；B") is never a repeat (it groups them).
+ */
+export function repeatsCard(line: string, cards: readonly AgentAnswerRecordContract[], people: Iterable<string> = []): boolean {
+  const said = cardWordsOf(line);
+  const named = cards.filter((card) => {
+    const title = cardWordsOf(card.title);
+    return title.replaceAll(AT, "").length >= 2 && said.includes(title);
+  });
+  // a title inside a longer named title is that one (团队周会 in 团队周会筹备)
+  const own = named.filter((card) => !named.some((other) => other !== card && cardWordsOf(other.title).includes(cardWordsOf(card.title))));
+  if (own.length !== 1) return false;
+  const card = own[0];
+  let rest = said.replace(cardWordsOf(card.title), AT);
+  // the card's other lines, as a whole and in their parts ("公司 · 职位")
+  for (const extra of [card.top, card.sub]) {
+    if (!extra) continue;
+    for (const part of [extra, ...extra.split(/\s*[·・|｜]\s*/u)]) {
+      const words = cardWordsOf(part).replaceAll(AT, "");
+      if (words.length >= 2) rest = rest.replace(words, AT);
+    }
   }
-  return false;
+  rest = rest.replaceAll(AT, "").replace(CARD_WORDS, "");
+  if (NEW_WORDS.test(rest)) return false;
+  for (const name of people) {
+    for (const part of [name, ...name.split(/\s+/u)]) {
+      const words = normalizedWords(part);
+      if (words.length >= 2 && rest.includes(words)) return false;
+    }
+  }
+  return rest.length <= 2;
 }
 
 /** The time a card sorts by in a list: a schedule item's or event's start, a to-do's deadline (else its planned day), the day of an attendance. */
@@ -273,14 +342,73 @@ export function inTimeOrder(refs: readonly string[], views: ReadonlyMap<string, 
 const LIST_CARDS = 3;
 
 /**
+ * v4a (P2): the user asked Orbit to choose — pick, rank, recommend, prioritise (zh / ja / en). The model's order is then
+ * the answer (its ranking), never re-sorted by time.
+ */
+export const ASKS_TO_CHOOSE = /挑|选出|选几|选一|帮我选|排序|排个|排一下|排名|推荐|推薦|最值得|优先|優先|哪[几幾].{0,6}最|おすすめ|オススメ|選んで|選ぶ|選び|順位|ランキング|\brank|\brecommend|\bpick\b|\bchoose\b|\bprioriti[sz]e|\btop\s*\d|\bbest\b|\bshortlist/iu;
+/** v4a (P2): … and what to choose is people ("挑三个人", "誰に会うべき", "which 3 people"). */
+export const CHOOSE_PEOPLE = /[0-9一二两兩三四五六七八九十几幾]+\s*(?:个人|個人|位|名(?!字)|人)|[0-9一二两兩三四五六七八九十几幾]+\s*(?:个|個)?[^，。,.、？?！!\n]{0,12}(?:人(?!数)|联系人|聯絡人|人脉|人脈|連絡先)|哪些人|哪几位|哪幾位|谁|誰|何人|\b\d+\s+(?:people|persons|contacts)\b|\bwho\b|\bwhich (?:people|contacts|persons)\b/iu;
+
+/** A record's own name as a card shows it: a person's name, a to-do's / schedule item's / event's / note's title. */
+function recordName(view: RecordView): string {
+  const fields = view.fields as Record<string, unknown>;
+  return String((view.kind === "contact" ? fields.displayName : fields.title) ?? "");
+}
+
+/**
+ * v4a (P2): records the answer names by their exact name or title although its refs left them out (they get cards):
+ * only records read this turn (or admitted), a name of at least 2 characters (5 for Latin letters, notes 6), named
+ * exactly once among them (two records with one name are left alone), longest names first so a short name inside a
+ * longer one does not count; in the order the text names them.
+ */
+export function namedRecords(views: ReadonlyMap<string, RecordView>, text: string, cited: readonly string[]): string[] {
+  let hay = normalizedWords(text);
+  if (!hay) return [];
+  const byName = new Map<string, string[]>();
+  for (const view of views.values()) {
+    const name = normalizedWords(recordName(view));
+    const latin = /^[\x00-\x7f]+$/u.test(name);
+    const min = view.kind === "memo" ? 6 : latin ? 5 : 2;
+    if ([...name].length < min) continue;
+    byName.set(name, [...new Set([...(byName.get(name) ?? []), view.ref])]);
+  }
+  const found: { at: number; ref: string }[] = [];
+  for (const [name, refs] of [...byName].sort((a, b) => [...b[0]].length - [...a[0]].length)) {
+    const at = hay.indexOf(name);
+    if (at < 0) continue;
+    hay = hay.split(name).join("\u0000".repeat(name.length));
+    if (refs.length !== 1 || cited.includes(refs[0])) continue;
+    found.push({ at, ref: refs[0] });
+  }
+  return found.sort((a, b) => a.at - b.at).map((item) => item.ref).slice(0, 15);
+}
+
+/** v5a (fix 4): of the records named by name, those of a kind (not people) the text names at least three of. */
+export function listedByName(named: readonly string[], views: ReadonlyMap<string, RecordView>): string[] {
+  const byKind = new Map<string, string[]>();
+  for (const ref of named) {
+    const kind = views.get(ref)?.kind;
+    if (!kind || kind === "contact") continue;
+    byKind.set(kind, [...(byKind.get(kind) ?? []), ref]);
+  }
+  return named.filter((ref) => (byKind.get(views.get(ref)?.kind ?? "") ?? []).length >= 3);
+}
+
+/** v4a (P2): a lead-in line whose list was left to the cards does not end on a colon. */
+function closedColon(text: string, language: Language): string {
+  return /[:：]\s*$/u.test(text) ? text.replace(/\s*[:：]\s*$/u, language === "en" ? "." : "。") : text;
+}
+
+/**
  * v3 exit (R7): the answer as delivered, built by code from what the model wrote. The model writes the answer text and
  * names the records it talks about (refs); code lays it out: ONE lead sentence first (the conclusion), the rest as
  * paragraphs / points, the cited records as cards (in time order for a list, five shown, "还有 N 条" for the rest; for a
  * list right after the lead), lines that only repeat a card left out, web sources linked last. Refs written inside the
  * text are taken out and cited. The older blocks shape is read the same way. The model's text beside the reply call
- * (`aside`) is the answer when the reply has no words of its own — never when it holds tool-call markup.
+ * (`aside`) is the answer when the reply has no words of its own — never when it holds tool-call markup; v3b: beside a
+ * reply with words, only its sentences the reply does not say are kept, and no sentence of the answer is said twice.
  */
-function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside = "", options: { codeLead?: boolean } = {}): Built {
+function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside = "", options: { codeLead?: boolean; keptAside?: string } = {}): Built {
   const language: Language = args.language === "ja" || args.language === "en" || args.language === "zh" ? args.language : fallback;
   const cited: string[] = [];
   const cite = (refs: unknown) => {
@@ -325,16 +453,26 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
     }
   }
   cite(args.refs);
-  // the model's words beside the reply call open the answer when the reply has no conclusion of its own and does not
-  // already say them (v2 core: Haiku often writes the conclusion there and the details in the reply)
-  if (aside.trim() && !lead) {
-    const asideMarkup = hasToolMarkup(aside);
+  // v3b: the model's words beside the reply call (this step's, else those beside a reply that was sent back). When the
+  // reply has no words of its own, they are the answer. When it has, only what the reply does not already say is kept,
+  // before the reply's text (where the model wrote it); an aside that re-words the reply is dropped whole.
+  const askQuestion = typeof args.ask === "string" ? args.ask : typeof (args.ask as { question?: unknown } | undefined)?.question === "string" ? (args.ask as { question: string }).question : "";
+  const replyWords = [lead, wordsOf(body), askQuestion].filter(Boolean).join("\n");
+  const asideText = aside || options.keptAside || "";
+  if (asideText.trim()) {
+    const asideMarkup = hasToolMarkup(asideText);
     if (asideMarkup) emitTrace({ type: "tools.aside_markup_dropped" });
-    const own = asideMarkup ? "" : clean(aside);
-    const said = normalizedWords(body.map((block) => (block.type === "paragraph" || block.type === "conclusion" ? block.text : block.type === "points" ? block.items.map((point) => point.text).join("") : "")).join(""));
-    if (own && !/[:：]\s*$/u.test(own) && !said.includes(normalizedWords(leadSentence(own)[0]))) {
-      emitTrace({ type: "tools.aside_text_kept" });
-      body.unshift(...textBlocks(own, language));
+    const own = asideMarkup ? "" : clean(asideText);
+    if (own && !replyWords.trim()) {
+      if (!/[:：]\s*$/u.test(own)) {
+        emitTrace({ type: "tools.aside_text_kept" });
+        body.unshift(...textBlocks(own, language));
+      }
+    } else if (own) {
+      const { kept, saidShare } = asideToKeep(own, replyWords);
+      emitTrace({ said: Math.round(saidShare * 100) / 100, type: kept ? "tools.aside_text_merged" : "tools.aside_text_dropped" });
+      // an explicit conclusion stays the lead; the aside's own lines come right before the reply's text
+      if (kept) body.unshift(...textBlocks(kept, language));
     }
   }
   // ONE lead sentence: the given conclusion, else the first sentence of the first paragraph
@@ -347,11 +485,64 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
       else body.shift();
     }
   }
-  // the cards: records returned this turn (or admitted from earlier), in time order for a list
+  // v4a (P2): the model's own answer as written, for the next turns' history (code's cuts below are not in it)
+  const said = linesOf([...(lead ? [{ text: lead, type: "conclusion" as const }] : []), ...body], language).lines.join("\n");
+  const message = turn.input.message;
+  const choosing = ASKS_TO_CHOOSE.test(message);
+  // v4a (P2): records the text names exactly but the refs left out become cards too — not when the user asked Orbit to
+  // choose: then the refs are the choice, and the text also names what was not chosen (and why)
+  // v5a (fix 4): only on a plain answer (no confirmation card, no question this turn), never people, and only a kind the
+  // text names three or more records of (a list it wrote out) — one or two names in passing stay words
+  const asks = Boolean(turn.held.length) || (args.ask !== undefined && args.ask !== null && args.ask !== "");
+  const named = choosing || turn.intents.length || asks ? [] : listedByName(namedRecords(turn.views, [lead, wordsOf(body)].join("\n"), cited), turn.views);
+  if (named.length) {
+    emitTrace({ added: named.length, type: "tools.named_records_carded" });
+    cited.push(...named);
+  }
+  // v5a (production smoke 2026-12-04): an answer that states how many records of one kind a list it read holds ("20 条待办")
+  // shows that list as its cards — not the few refs the model happened to name (up to LIST_CARDS_MAX; a line says how many
+  // of how many when fewer are shown). Not for a pick / rank (the refs are the choice there).
+  let listNote: string | undefined;
+  // v5b (fix 2): only a count in the conclusion sentence (not one said on the side: "另有 9 条已逾期")
+  const statedText = lead;
+  let stated = choosing || turn.intents.length || !LIST_QUESTION.test(message) ? null : statedList(readsOf.get(turn) ?? [], statedText, turn.views);
+  // a "how many" question answered with a number alone stays a number (no cards) unless the answer cites some of the list
+  if (stated && HOW_MANY.test(message) && !cited.some((ref) => stated!.refs.includes(ref))) stated = null;
+  // the refs the model gave are the list it means when the text also states their number ("4 位里有 2 位" with 2 refs)
+  if (stated) {
+    const kind = turn.views.get(stated.refs[0])?.kind;
+    const own = cited.filter((ref) => turn.views.get(ref)?.kind === kind).length;
+    if (own > 0 && own < stated.refs.length && totalClaims(statedText).some((claim) => claim.value === own)) stated = null;
+  }
+  // v5b (fix 2): not when the model cites records of that kind outside the list (it means another set of them)
+  if (stated) {
+    const kind = turn.views.get(stated.refs[0])?.kind;
+    if (cited.some((ref) => turn.views.get(ref)?.kind === kind && !stated!.refs.includes(ref))) stated = null;
+  }
+  if (stated) {
+    // v5b (fix 2): the list's cards are only ever added — every card the model cited stays
+    const kind = turn.views.get(stated.refs[0])?.kind;
+    const before = cited.length;
+    const own = cited.filter((ref) => turn.views.get(ref)?.kind === kind);
+    const list = stated.refs.slice(0, LIST_CARDS_MAX);
+    const merged = [...list, ...own.filter((ref) => !list.includes(ref))];
+    cited.splice(0, cited.length, ...merged, ...cited.filter((ref) => turn.views.get(ref)?.kind !== kind));
+    if (cited.length !== before) emitTrace({ cards: merged.length, cited: before, total: stated.total, type: "tools.stated_list_carded" });
+    const shown = merged.length;
+    if (shown < stated.total) listNote = LIST_NOTE[language](stated.total, shown);
+  }
+  // v4a (P2): "pick N people": only the people get cards (the rest stays in the words)
+  let shownRefs = cited;
+  if (choosing && CHOOSE_PEOPLE.test(message) && cited.some((ref) => turn.views.get(ref)?.kind === "contact")) {
+    shownRefs = cited.filter((ref) => !turn.views.has(ref) || turn.views.get(ref)!.kind === "contact");
+    if (shownRefs.length < cited.length) emitTrace({ dropped: cited.length - shownRefs.length, type: "tools.people_pick_cards_only" });
+  }
+  // the cards: records returned this turn (or admitted from earlier), in time order for a list — v4a: in the model's
+  // order when the user asked it to choose (pick / rank / recommend)
   const dropped: string[] = [];
   const refs: string[] = [];
   const cards: AgentAnswerRecordContract[] = [];
-  for (const ref of inTimeOrder(cited, turn.views)) {
+  for (const ref of choosing ? shownRefs : inTimeOrder(shownRefs, turn.views)) {
     const view = turn.views.get(ref);
     if (!view) {
       dropped.push(ref);
@@ -363,23 +554,103 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
   const records = recordsBlock(cards, language);
   // lines that only repeat a card are left to the card
   const shownCards = records && records.type === "records" ? records.items : [];
+  const people = [...turn.names.values()];
   const rest: AgentAnswerBlockContract[] = [];
+  // v4a (P2): a list is kept whole or left out whole — never half of its points; the line that led into what was left
+  // to the cards does not end on a colon
+  const leftToCards = () => {
+    const before = rest.at(-1);
+    if (before && before.type === "paragraph") rest[rest.length - 1] = { ...before, text: closedColon(before.text, language) };
+    else if (!before && lead) lead = closedColon(lead, language);
+  };
   for (const block of body) {
     if (shownCards.length && block.type === "points") {
-      const items = block.items.filter((point) => !repeatsCard(`${point.head ?? ""}${point.text}`, shownCards));
-      if (items.length) rest.push({ ...block, items });
-    } else if (shownCards.length && block.type === "paragraph" && repeatsCard(block.text, shownCards)) {
+      const repeated = block.items.filter((point) => repeatsCard(`${point.head ?? ""}${point.text}`, shownCards, people)).length;
+      // v5b (fix 1): only a list whose every point repeats a card is left to the cards (v4a's rule; v5a's "more than half"
+      // dropped names, fees and weekly rules the cards do not show)
+      if (repeated === block.items.length) {
+        leftToCards();
+        continue;
+      }
+      if (repeated) emitTrace({ kept: block.items.length, repeated, type: "tools.partial_list_kept_whole" });
+      rest.push(block);
+    } else if (shownCards.length && block.type === "paragraph" && repeatsCard(block.text, shownCards, people)) {
+      leftToCards();
       continue;
     } else rest.push(block.type === "conclusion" ? { text: block.text, type: "paragraph" } : block);
   }
   const hasText = Boolean(lead) || rest.length > 0;
   if (!lead && records && options.codeLead) lead = CARDS_LEAD[language];
-  const blocks: AgentAnswerBlockContract[] = lead ? [{ text: lead, type: "conclusion" }] : [];
+  const assembled: AgentAnswerBlockContract[] = lead ? [{ text: lead, type: "conclusion" }] : [];
   const list = shownCards.length >= LIST_CARDS;
-  if (records && list) blocks.push(records);
-  blocks.push(...rest);
-  if (records && !list) blocks.push(records);
+  if (records && list) assembled.push(records);
+  assembled.push(...rest);
+  if (records && !list) assembled.push(records);
+  // v3b: no sentence said twice in the answer
+  const unique = withoutRepeats(assembled);
+  if (unique.dropped) emitTrace({ dropped: unique.dropped, type: "tools.repeated_sentences_dropped" });
+  const blocks = unique.blocks;
   // the text version, line for line in the blocks' order
+  const { cardLines, lines } = linesOf(blocks, language);
+  // v2 web: the web pages the answer is built on, as links the user can open (code lists them; the model may forget)
+  const sources = blocks.length ? webSourcesLine(turn, lines.join("\n"), language) : null;
+  if (sources) {
+    blocks.push({ text: sources, type: "paragraph" });
+    lines.push(sources);
+  }
+  return { blocks, cardLines, dropped, hasText, language, refs, said, ...(sources ? { sources } : {}), ...(listNote ? { listNote } : {}), text: lines.join("\n") };
+}
+
+/** v5a: a question that asks for a list of records (哪些 / 有什么 / 列出 / どんな / list / show / what are …). */
+const LIST_QUESTION = /哪些|有什么|有啥|列出|列一下|列个|清单|全部|所有|一览|一覧|どんな|どれが|何があ|リスト|全部見|一覧|\blist\b|\bshow\b|\bwhat (?:are|do i have|is on)\b|\bwhich\b|\ball (?:my|the)\b/iu;
+
+/** v5a: a question that asks how many (几 / 多少 / 何件 / how many …). */
+const HOW_MANY = /(?<!哪)[几幾](?!乎)|多少|何件|何人|何個|いくつ|何名|how many|number of|count/iu;
+
+/** v5a: at most this many cards for a stated list (the page size of the largest listing). */
+export const LIST_CARDS_MAX = 50;
+
+const LIST_NOTE: Record<Language, (total: number, shown: number) => string> = {
+  en: (total, shown) => `${total} in total; ${shown} shown here.`,
+  ja: (total, shown) => `全 ${total} 件、ここでは ${shown} 件を表示しています。`,
+  zh: (total, shown) => `共 ${total} 条，这里显示 ${shown} 条。`,
+};
+
+/** v5a: the reads of each turn (for the answer's cards: a list the answer states the count of). */
+const readsOf = new WeakMap<ToolTurn, TurnLog["reads"]>();
+
+/** The record kind of a listing's items as views have it (interactions are notes). */
+const VIEW_KIND: Record<string, string> = { contact: "contact", event: "event", interaction: "memo", note: "memo", schedule: "schedule", todo: "todo" };
+
+/**
+ * v5a: the list an answer states the count of — a number + a record kind (totalClaims) equal to the total of a listing of
+ * that kind read this turn (its pages added up, same arguments). Its refs in the listing's order, and its total.
+ */
+export function statedList(reads: TurnLog["reads"], text: string, views: ReadonlyMap<string, RecordView>): { refs: string[]; total: number } | null {
+  const claims = totalClaims(text);
+  if (!claims.length) return null;
+  const groups = new Map<string, { kind: string; refs: string[]; total: number }>();
+  for (const read of reads) {
+    // v5c: a merged function's call counts as the listing it is (list_notes kind interaction: interactions)
+    const kind = KIND_OF_TOOL[readNameOf(read.name, read.args)];
+    if (!kind || read.failed || read.total === undefined || read.args.count_only === true || !read.refs?.length) continue;
+    const { cursor: _cursor, limit: _limit, ...rest } = read.args;
+    const key = `${read.name}:${JSON.stringify(rest)}`;
+    const group = groups.get(key) ?? { kind, refs: [], total: read.total };
+    for (const ref of read.refs) if (!group.refs.includes(ref) && views.get(ref)?.kind === VIEW_KIND[kind]) group.refs.push(ref);
+    group.total = Math.max(group.total, read.total);
+    groups.set(key, group);
+  }
+  for (const claim of claims) {
+    // the newest listing of that kind whose total is the number stated
+    const match = [...groups.values()].reverse().find((group) => group.kind === claim.kind && group.total === claim.value && group.refs.length >= 2);
+    if (match) return { refs: match.refs, total: match.total };
+  }
+  return null;
+}
+
+/** The text version of blocks, line for line in their order (cards as one line each, also listed apart). */
+function linesOf(blocks: readonly AgentAnswerBlockContract[], language: Language): { lines: string[]; cardLines: string[] } {
   const lines: string[] = [];
   const cardLines: string[] = [];
   for (const block of blocks) {
@@ -391,25 +662,70 @@ function buildReply(turn: ToolTurn, args: ReplyArgs, fallback: Language, aside =
       cardLines.push(...own);
     }
   }
-  // v2 web: the web pages the answer is built on, as links the user can open (code lists them; the model may forget)
-  const sources = blocks.length ? webSourcesLine(turn, lines.join("\n"), language) : null;
-  if (sources) {
-    blocks.push({ text: sources, type: "paragraph" });
-    lines.push(sources);
+  return { cardLines, lines };
+}
+
+/**
+ * v3b: the answer without the sentences that repeat the question asked after it (the model often writes its question
+ * both in text and in ask). The web sources line stays last; nothing else moves.
+ */
+function withoutQuestionEcho(built: Built, question: string): Built {
+  const unique = withoutRepeats(built.blocks, [question]);
+  if (!unique.dropped) return built;
+  emitTrace({ dropped: unique.dropped, type: "tools.question_echo_dropped" });
+  const { cardLines, lines } = linesOf(unique.blocks, built.language);
+  return { ...built, blocks: unique.blocks, cardLines, text: lines.join("\n") };
+}
+
+const COVERAGE: Record<Language, (read: number, total: number) => string> = {
+  en: (read, total) => `This is based on ${read} of the ${total} records; the rest were not read.`,
+  ja: (read, total) => `全 ${total} 件のうち ${read} 件を読んだうえでの回答です（残りは読んでいません）。`,
+  zh: (read, total) => `以上根据共 ${total} 条中读到的 ${read} 条，其余没有读。`,
+};
+
+/**
+ * v4a (P2): when the records an answer shows come from a list that was not read to its end, code says how much was
+ * read ("read N of M") — unless the answer already gives both numbers. The pages of one listing (same arguments, other
+ * cursors) add up; a count-only read is not a list.
+ */
+export function coverageLine(reads: TurnLog["reads"], shown: readonly string[], text: string, language: Language): string | null {
+  const groups = new Map<string, { read: number; total: number; refs: Set<string> }>();
+  for (const read of reads) {
+    if (read.failed || read.total === undefined || read.returned === undefined || read.args.count_only === true || !read.refs?.length) continue;
+    // v5a (fix 5): a read that takes the first few by an order (sort, or a small limit) is a top-N on purpose, not a cut list
+    const limit = typeof read.args.limit === "number" ? read.args.limit : Number(read.args.limit);
+    if ((read.args.sort !== undefined && read.args.limit !== undefined) || (Number.isFinite(limit) && limit <= 10)) continue;
+    const { cursor: _cursor, limit: _limit, ...rest } = read.args;
+    const key = `${read.name}:${JSON.stringify(rest)}`;
+    const group = groups.get(key) ?? { read: 0, refs: new Set<string>(), total: 0 };
+    group.read += read.returned;
+    group.total = Math.max(group.total, read.total);
+    for (const ref of read.refs) group.refs.add(ref);
+    groups.set(key, group);
   }
-  return { blocks, cardLines, dropped, hasText, language, refs, ...(sources ? { sources } : {}), text: lines.join("\n") };
+  const numbers = new Set([...text.matchAll(/\d+/gu)].map((match) => Number(match[0])));
+  for (const group of groups.values()) {
+    if (group.read >= group.total || !shown.some((ref) => group.refs.has(ref))) continue;
+    // v5a (fix 5): an answer that already says the total does not get the line
+    if (numbers.has(group.total)) return null;
+    return COVERAGE[language](group.read, group.total);
+  }
+  return null;
 }
 
 /** v3: the reply's answer with one more sentence at its end (a question that was an offer, said as a plain sentence). */
-function withSentence(built: Built, sentence: string): Built {
+function withSentence(built: Built, sentence: string, options: { code?: boolean } = {}): Built {
   const text = stripMarkdown(stripInternals(stripToolMarkup(sentence)).text, built.language);
   if (!text) return built;
+  // v3b: an offer the answer already says is not said again
+  if (folded(text) && folded(built.text).includes(folded(text))) return built;
   const sources = built.blocks.at(-1);
   const isSources = sources?.type === "paragraph" && built.text.endsWith(sources.text) && /https?:\/\//u.test(sources.text);
   const blocks = isSources ? [...built.blocks.slice(0, -1), { text, type: "paragraph" as const }, sources!] : [...built.blocks, { text, type: "paragraph" as const }];
   const lines = built.text.split("\n");
   const textOut = isSources ? [...lines.slice(0, -1), text, lines.at(-1)!].join("\n") : [...lines, text].join("\n");
-  return { ...built, blocks, hasText: true, text: textOut };
+  const said = options.code || built.said === undefined ? built.said : [built.said, text].filter(Boolean).join("\n");
+  return { ...built, blocks, hasText: true, said, text: textOut };
 }
 
 type ReplyParse = { args: ReplyArgs } | { error: string; salvage: ReplyArgs | null };
@@ -438,6 +754,27 @@ function salvageOf(text: string, base: ReplyArgs): ReplyArgs | null {
 function normalizedReply(given: Record<string, unknown>): ReplyParse {
   let args: ReplyArgs = { ...given };
   if (typeof args.text !== "string" && typeof (given as { answer?: unknown }).answer === "string") args.text = (given as { answer: string }).answer;
+  // v3b2: a field that runs on into the call's markup ("…</text><parameter name=\"refs\">[…]"): its own words stay the
+  // field; the parameters written after them are read as the reply's (never shown), unless the reply gave them itself
+  for (const field of ["text", "conclusion"] as const) {
+    const value = args[field];
+    const leaked = typeof value === "string" ? replyParamsInText(value) : null;
+    if (!leaked) continue;
+    emitTrace({ field, params: Object.keys(leaked.params), type: "tools.reply_params_in_text" });
+    args[field] = leaked.text;
+    for (const [name, raw] of Object.entries(leaked.params)) {
+      if (name === "refs") args.refs = [...(Array.isArray(args.refs) ? args.refs : typeof args.refs === "string" ? [args.refs] : []), ...refsIn(raw)];
+      else if ((name === "ask" || name === "language") && (args[name] === undefined || args[name] === null || args[name] === "")) {
+        let parsed: unknown = raw;
+        try {
+          parsed = JSON.parse(raw);
+        } catch {
+          parsed = raw;
+        }
+        args[name] = parsed;
+      } else if ((name === "text" || name === "conclusion") && name !== field && typeof args[name] !== "string") args[name] = raw;
+    }
+  }
   if (typeof args.text === "string") {
     const inner = replyArgsInText(args.text);
     if (inner) {
@@ -530,6 +867,10 @@ const COUNTER = /^\s*(?:个|個|位|条|條|件|项|項|名|场|場|篇|次|つ)
 const PART_BEFORE = /(?:其中|之中|当中|當中|里面|裡面|里有|中有|うち|内|第|#|No\.|前|最近|最新|剩下|剩余|其余|其餘|另外|另|ほか|他に|of (?:them|which|those|these)|including|another|other|more|top|first|last|remaining)\s*$/iu;
 /** After a number: an ordinal. */
 const ORDINAL_AFTER = /^(?:番目|th\b|st\b|nd\b|rd\b|位目)/iu;
+/** v4a (P1): after a number, a date or time unit (11月, 2026 年, 15日, 3号, 10 時, 9点, 30 分): a date, never a count. */
+const DATE_AFTER = /^\s*(?:年|月|日|号|號|時|时|點|点|分|秒|曜|週目|周目|am\b|pm\b|o'?clock\b)/iu;
+/** v4a (P1): before a number, a month name (Dec 12, December 2026): a date, never a count. */
+const MONTH_BEFORE = /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s*$/iu;
 
 function insideQuotes(text: string, index: number): boolean {
   const before = text.slice(0, index);
@@ -545,6 +886,7 @@ export function totalClaims(text: string): { value: number; kind: string }[] {
     const value = Number(match[1]);
     const after = text.slice(index + match[1].length);
     if (ORDINAL_AFTER.test(after.trimStart()) || PART_BEFORE.test(text.slice(Math.max(0, index - 14), index)) || insideQuotes(text, index)) continue;
+    if (DATE_AFTER.test(after) || MONTH_BEFORE.test(text.slice(Math.max(0, index - 12), index))) continue;
     // a range (2–3, 2-3, 2〜3) is advice or an estimate, not a total read from the records
     if (/^\s*(?:[-–~〜～]|to\b)\s*\d/u.test(after) || /\d\s*(?:[-–~〜～]|to)\s*$/u.test(text.slice(Math.max(0, index - 6), index))) continue;
     let rest = after.replace(COUNTER, "");
@@ -574,7 +916,9 @@ export function totalClaims(text: string): { value: number; kind: string }[] {
  * The totals an answer states that contradict what this turn read (the approved relaxation of the number check): a
  * number + a record kind whose listing total was read this turn, that is neither a number the model saw (totals,
  * page lengths, group counts, numbers inside record or web text) nor a difference / sum of that kind's totals, page
- * lengths and group counts. Ordinals, parts (其中 / of which), ranges, quoted text and kinds not read are never sent back.
+ * lengths and group counts. Ordinals, parts (其中 / of which), ranges, quoted text, dates and kinds not read are never
+ * sent back. v4a (P1): nor is a count no larger than the records of that kind read this turn (a part of what was read:
+ * "2 of them are investors") — only a count above it can contradict the total.
  */
 export function unsupportedCounts(text: string, seen: ReadonlySet<number>, pages: readonly { tool: string; total: number; returned?: number }[]): number[] {
   const out: number[] = [];
@@ -582,6 +926,8 @@ export function unsupportedCounts(text: string, seen: ReadonlySet<number>, pages
     const own = pages.filter((page) => KIND_OF_TOOL[page.tool] === claim.kind || (claim.kind === "contact" && page.tool === "list_contacts.group"));
     if (!own.some((page) => KIND_OF_TOOL[page.tool] === claim.kind)) continue;
     if (seen.has(claim.value)) continue;
+    const read = own.filter((page) => KIND_OF_TOOL[page.tool] === claim.kind).reduce((sum, page) => sum + (page.returned ?? 0), 0);
+    if (claim.value <= read) continue;
     const base = [...new Set(own.flatMap((page) => [page.total, ...(page.returned !== undefined ? [page.returned] : [])]))];
     const derived = new Set<number>();
     for (const a of base) for (const b of base) {
@@ -725,14 +1071,72 @@ export function shapeResult(name: string, args: Record<string, unknown>, value: 
 interface TurnLog {
   numbers: Set<number>;
   pages: { tool: string; total: number; returned?: number }[];
-  reads: { name: string; args: Record<string, unknown>; total?: number; returned?: number; failed?: boolean }[];
+  reads: { name: string; args: Record<string, unknown>; total?: number; returned?: number; failed?: boolean; refs?: string[]; brought?: string }[];
   /** v3: refs that appeared inside this turn's results (a note's people, a to-do's contact): citable after the ownership check. */
   refsSeen: Set<string>;
   /** v3: proposals of this turn that failed or were held (the reply must not say they are on the card). */
   proposalIssues: string[];
+  /** v3b2: every proposal of this turn with what became of it, for the next turns' history note. */
+  proposals: { name: string; args: Record<string, unknown>; issue: string | null; placed?: Record<string, string> }[];
 }
 
-const newTurnLog = (): TurnLog => ({ numbers: new Set(), pages: [], proposalIssues: [], reads: [], refsSeen: new Set() });
+const newTurnLog = (): TurnLog => ({ numbers: new Set(), pages: [], proposalIssues: [], proposals: [], reads: [], refsSeen: new Set() });
+
+/**
+ * v3b2: one code-made line per proposal of a turn — the function, each item's action, title and date, and what became of
+ * it (on the card, or not made and why). Kept for the next turns, so "that one / 刚才那条" can point at a proposal that did
+ * not make it onto a card.
+ */
+export function proposalLine(proposal: TurnLog["proposals"][number]): string {
+  const ops = Array.isArray(proposal.args.ops) ? (proposal.args.ops as Record<string, unknown>[]) : [proposal.args];
+  const items = ops.slice(0, 4).map((op) => {
+    // v5a (fix 3): a to-do's date under the field code put it in (by the user's words), not the field the model gave
+    const placed = typeof op?.title === "string" ? proposal.placed?.[op.title] : undefined;
+    const date = typeof op?.due === "string" && op.due ? op.due : typeof op?.planned_day === "string" && op.planned_day ? op.planned_day : null;
+    const fields = placed === "due" || placed === "planned_day" ? { ...op, due: placed === "due" ? date : undefined, planned_day: placed === "planned_day" ? date : undefined } : op;
+    const words = ["action", "title", "name", "text", "content", "due", "planned_day", "date", "starts"].flatMap((key) => (typeof fields?.[key] === "string" && fields[key] ? [key === "action" ? String(fields[key]) : `${key}=${String(fields[key]).slice(0, 40)}`] : []));
+    return words.join(" ");
+  }).filter(Boolean);
+  const reason = proposal.issue?.replace(/^failed:\s*/u, "").replace(/^NOT proposed:\s*no card item was made and there is no card for it\.\s*/u, "").split(/(?<=\.)\s/u)[0]?.slice(0, 120);
+  return `${proposal.name}(${items.join("; ")}) → ${proposal.issue ? `NOT on a card${reason ? `: ${reason}` : ""}` : "on the card"}`;
+}
+
+/**
+ * v5a (fix 2): the notes, interactions and to-dos a read brought beside its answer (find_people's `related`, about_person,
+ * people_summary), counted — for the history line, so a later turn knows they were read.
+ */
+export function broughtOf(shown: unknown): string | undefined {
+  const value = shown && typeof shown === "object" ? (shown as Record<string, unknown>) : null;
+  if (!value) return undefined;
+  const len = (item: unknown) => (Array.isArray(item) ? item.length : 0);
+  const at = (path: string[]) => path.reduce<unknown>((node, key) => (node && typeof node === "object" ? (node as Record<string, unknown>)[key] : undefined), value);
+  const people = Array.isArray(value.people) ? (value.people as Record<string, unknown>[]) : [];
+  const notes = len(at(["related", "newest_notes"])) + len(at(["notes", "newest"])) + people.reduce((sum, person) => sum + (person.latest_note ? 1 : 0), 0);
+  const interactions = len(at(["interactions", "recent"]));
+  const todos = len(at(["related", "open_todo_items"])) + len(at(["todos", "open"])) + people.reduce((sum, person) => sum + len(person.open_todo_items), 0);
+  const parts = [notes ? `${notes} note(s)` : "", interactions ? `${interactions} interaction(s)` : "", todos ? `${todos} open to-do(s)` : ""].filter(Boolean);
+  return parts.length ? parts.join(", ") : undefined;
+}
+
+/** v4a (P1): a proposal whose date code put in the other field than the model gave (by the user's words), from its result. */
+function dateMovedOf(content: string): string[] {
+  try {
+    const value = JSON.parse(content) as { date_field_moved?: unknown };
+    return Array.isArray(value.date_field_moved) ? value.date_field_moved.filter((line): line is string => typeof line === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+/** v5a (fix 3): the field each new to-do's date went in (code's placement), from its result. */
+function placedOf(content: string): Record<string, string> | null {
+  try {
+    const value = JSON.parse(content) as { placed_fields?: unknown };
+    return value.placed_fields && typeof value.placed_fields === "object" ? (value.placed_fields as Record<string, string>) : null;
+  } catch {
+    return null;
+  }
+}
 
 /** v3: what went wrong with a proposal, from its result: its error, or the items held back (not on the card). */
 function proposalIssue(content: string): string | null {
@@ -774,8 +1178,11 @@ async function runTool(turn: ToolTurn, call: ToolCall, log: TurnLog): Promise<st
     const shown = shaped.shown as { total?: unknown; returned?: unknown } | null;
     const total = typeof shown?.total === "number" ? shown.total : undefined;
     const returned = typeof shown?.returned === "number" ? shown.returned : undefined;
-    if (total !== undefined) log.pages.push({ returned, tool: call.function.name, total });
-    log.reads.push({ args, name: call.function.name, returned, total });
+    if (total !== undefined) log.pages.push({ returned, tool: readNameOf(call.function.name, args), total });
+    const items = (shaped.shown as { items?: unknown } | null)?.items;
+    const itemRefs = Array.isArray(items) ? items.flatMap((item) => (item && typeof (item as { ref?: unknown }).ref === "string" ? [(item as { ref: string }).ref] : [])) : [];
+    const brought = broughtOf(shaped.shown);
+    log.reads.push({ args, name: call.function.name, returned, total, ...(itemRefs.length ? { refs: itemRefs } : {}), ...(brought ? { brought } : {}) });
     return shaped.text;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -802,19 +1209,29 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   if (deployed !== null && deployed < limits.modelCalls) limits.modelCalls = deployed;
   const timeZone = deps.timeZone ?? "Asia/Tokyo";
   const turn = newToolTurn(deps, { actorId: input.actorId, locale: input.locale, message: input.message, requestId: input.requestId, sessionId: input.sessionId }, timeZone);
-  const deadline = Date.now() + limits.turnMs;
+  const started = Date.now();
+  let deadline = started + limits.turnMs;
+  // v5a: the one-time extension — not for a deployment that lowers the model-call limit, nor when tests set the limits
+  const extension = extras.extension === false || (deployed !== null && deployed < TOOL_LOOP_LIMITS.modelCalls) || (extras.limits && !extras.extension) ? null : { ...TOOL_LOOP_EXTENSION, ...(extras.extension || {}) };
+  let extended = false;
+  let stepReads = false;
+  let forceLast = false;
+  let composing = false;
   const fallbackLanguage = languageOfMessage(extras.picked?.label ?? input.message, input.locale);
   turn.picked = extras.picked ?? null;
   turn.sessionState = await deps.sessionState.get(input.actorId, input.sessionId).catch(() => null);
   turn.memory = deps.memory ? await deps.memory.snapshot(input.actorId).catch(() => null) : null;
   const references = input.references.length ? await deps.authorizeReferences(input.actorId, input.references).catch(() => []) : [];
   for (const item of references) if (item.accessible === false) turn.unavailableKinds.add(kindOfReference(item.type));
+  // v5a (fix 1): the names of the records the user @-mentioned (web: a pick from the records, not the user's own words)
+  turn.mentionNames = references.flatMap((item) => (typeof item.name === "string" && item.name ? [item.name] : []));
   const cards = deps.cardHistory && turn.sessionState?.toolCards?.length ? await deps.cardHistory(turn.sessionState.toolCards.map((item) => item.requestId)).catch(() => []) : [];
   const loaded = (await deps.loadMessages(input.sessionId).catch(() => [])).filter((message) => message.text.trim());
   // v2 core: the current message is sent once (the session already holds it as its last user message)
   const latest = loaded.at(-1);
   const history = (latest && latest.role === "user" && latest.text.trim() === input.message.trim() ? loaded.slice(0, -1) : loaded).slice(-HISTORY_MESSAGES);
   turn.earlierRefs = earlierRefsOf(turn, history);
+  turn.userTexts = [...history.filter((message) => message.role === "user").map((message) => message.text), input.message];
   // v3 exit: contact methods the user typed in this conversation (this message and their earlier messages) may go to the
   // model — the user's own words (as runAgentGraph allows them). Stored records' contact methods stay withheld: every
   // text is scrubbed in model.ts, and only these values pass.
@@ -836,7 +1253,9 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   for (const message of history) {
     if (message.role === "assistant") {
       const memo = memoOf(message, answers, memos);
-      messages.push({ content: ownWords(message.text, memo).slice(0, 1200), role: "assistant" });
+      // v4a (P2): the model's own answer as it wrote it (code's cuts — lines that repeated a card — are not shown as its
+      // words, so it never "corrects" lines it did write); the note lists the cards in their order
+      messages.push({ content: (memo?.said || ownWords(message.text, memo)).slice(0, 1200), role: "assistant" });
       note = historyNote(message, memo);
     } else {
       messages.push({ content: note ? `${note}\n${message.text}` : message.text, role: "user" });
@@ -876,9 +1295,13 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   // v3: the model's words beside a reply that was sent back — the answer's opening if the next reply comes without them
   let keptAside = "";
   const log = newTurnLog();
+  readsOf.set(turn, log.reads);
   // one list for the whole turn, decided before the first call (a single-call turn: reply alone)
   const tools = limits.modelCalls === 1 ? [REPLY] : TURN_TOOLS;
-  const seenNumbers = () => new Set([...log.numbers, ...turn.totals.map((item) => item.total)]);
+  // v4a (P1): numbers said earlier in this conversation (a total an earlier turn read and told) are not new claims
+  const historyNumbers = new Set<number>();
+  for (const message of history) numbersIn(message.text, historyNumbers);
+  const seenNumbers = () => new Set([...log.numbers, ...turn.totals.map((item) => item.total), ...historyNumbers]);
   const pagesRead = () => [...log.pages, ...turn.totals.filter((item) => !log.pages.some((page) => page.tool === item.tool && page.total === item.total))];
   const canSendBack = () => !last && modelCalls < limits.modelCalls && Date.now() < deadline - 5_000;
   const keepAside = (aside: string) => {
@@ -890,9 +1313,9 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
    * that failed or was held, a total that contradicts what was read, no words, a question that cannot be asked — each
    * sent back once (never on the last call); otherwise the reply is the turn's answer.
    */
-  const considerReply = async (args: ReplyArgs, aside: string, stepIssues: readonly string[]): Promise<{ done: true } | { sendBack: string }> => {
+  const considerReply = async (args: ReplyArgs, aside: string, stepIssues: readonly string[], stepMoved: readonly string[] = []): Promise<{ done: true } | { sendBack: string }> => {
     await admitCitable(turn, log, [...citedRefsOf(args), ...optionRefsOf(args.ask)]);
-    let candidate = buildReply(turn, args, fallbackLanguage, aside || keptAside);
+    let candidate = buildReply(turn, args, fallbackLanguage, aside, { keptAside });
     if (candidate.dropped.length) emitTrace({ dropped: candidate.dropped, type: "tools.citation_dropped" });
     if (stepIssues.length && !replySentBack && canSendBack()) {
       replySentBack = true;
@@ -900,6 +1323,15 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       if (candidate.hasText) draft = candidate;
       emitTrace({ issues: stepIssues, type: "tools.reply_with_failed_proposal_sent_back" });
       return { sendBack: `this reply was written in the same step as proposals that did not all go on the card — ${stepIssues.join(" | ")}. Items already added stay on the card (do not propose them again). Call reply again so the answer says what is on the card and what is not.` };
+    }
+    // v4a (P1): a reply written in the same step as a to-do whose date code put in the other field (by the user's words)
+    // did not see it: sent back once, so the answer does not call a planned day a deadline (or the other way round)
+    if (stepMoved.length && !replySentBack && canSendBack()) {
+      replySentBack = true;
+      keepAside(aside);
+      if (candidate.hasText) draft = candidate;
+      emitTrace({ moved: stepMoved.length, type: "tools.reply_with_moved_date_sent_back" });
+      return { sendBack: `code placed these dates by the user's own words: ${stepMoved.join("; ")}. They are on the card as placed — do NOT propose them again. Only check your answer's words: if it calls a date a deadline (截止 / 期限 / due) or a planned day differently from the card, correct the words; call reply again.` };
     }
     // A stated total that contradicts the kind's total read this turn is sent back once — never on the last call.
     const wrong = unsupportedCounts(candidate.text, seenNumbers(), pagesRead());
@@ -919,7 +1351,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       }
       if (!candidate.blocks.length) return { sendBack: "the reply has no text; write the answer in text" };
       // sent back once already: the cards go out with code's one-line lead
-      candidate = buildReply(turn, args, fallbackLanguage, aside || keptAside, { codeLead: true });
+      candidate = buildReply(turn, args, fallbackLanguage, aside, { codeLead: true, keptAside });
     }
     // v2 core: the answer and ONE question in the same turn — a held item's question (built by code, with refs) first;
     // otherwise the reply's own optional ask.
@@ -942,19 +1374,53 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     return { done: true };
   };
 
+  // v5a (opportunity e): the one-time extension is open while the model is still reading, early enough in the turn
+  const extendable = () => Boolean(extension) && !extended && stepReads && modelCalls > 0 && limits.modelCalls > 1 && Date.now() - started < extension!.startBeforeMs;
+  const extend = (why: string) => {
+    extended = true;
+    limits.modelCalls = Math.max(limits.modelCalls, extension!.modelCalls);
+    limits.toolCalls = Math.max(limits.toolCalls, extension!.toolCalls);
+    deadline = started + extension!.turnMs;
+    emitTrace({ elapsedMs: Date.now() - started, modelCalls, toolCalls, type: "tools.budget_extended", why });
+    // progress the clients already show (AG07 stages): still reading
+    reportStage(deps, "reading");
+  };
   while (!built && !asked) {
-    last = modelCalls >= limits.modelCalls - 1 || toolCalls >= limits.toolCalls || Date.now() > deadline - 6_000;
+    // still reading at the call / read limit, or with too little time left for one more model call (one can take 10 s
+    // and more with a long context): extended once (more calls, 90 s from the turn's start)
+    const atLimit = modelCalls >= limits.modelCalls - 1 || toolCalls >= limits.toolCalls || Date.now() > deadline - (extendable() ? extension!.marginMs : 6_000);
+    if (atLimit && extendable()) extend("limit");
+    last = forceLast || modelCalls >= limits.modelCalls - 1 || toolCalls >= limits.toolCalls || Date.now() > deadline - (extended && extension ? extension.finalMs : 6_000);
+    if (last && extended && !composing) {
+      composing = true;
+      reportStage(deps, "composing");
+    }
     if (modelCalls >= limits.modelCalls || Date.now() > deadline) break;
     if (last && modelCalls > 0 && !budgetNoted) {
       budgetNoted = true;
       messages.push({ content: "(Budget reached: answer now with the reply function from what you have read; say plainly which records you did not read, in the user's terms — never mention budgets, limits, quotas or functions.)", role: "user" });
     }
     modelCalls += 1;
-    const result = await callToolModel({ deadline, fetchImplementation: deps.fetchImplementation, messages, requestId: input.requestId, toolChoice: "auto", tools });
+    // v5a: in an extended turn a reading call ends finalMs before the hard cap, so the answer call still has its time
+    const callDeadline = extended && extension && !last ? deadline - extension.finalMs : deadline;
+    const result = await callToolModel({ deadline: callDeadline, fetchImplementation: deps.fetchImplementation, messages, requestId: input.requestId, // v5b (base fix 1): an extended turn's call may take min(45 s, the time left before its deadline)
+    ...(extended && extension ? { timeoutMs: extension.callMs } : {}),
+    toolChoice: "auto", tools });
     if (result.ok === false) {
       failure = result.reason;
       emitTrace({ error: result.message, reason: result.reason, type: "tools.model_failed" });
       failures += 1;
+      // v5a: a reading call cut by the base deadline while the extension is open: extend and call again (the turn is not lost)
+      if (result.reason === "timeout" && !last && extendable()) {
+        extend("timeout");
+        failure = null;
+        continue;
+      }
+      if (result.reason === "timeout" && extended && !last && Date.now() < deadline - 10_000) {
+        // the reading call ran out of its share: the next call is the answer
+        forceLast = true;
+        continue;
+      }
       if (result.reason === "timeout" || result.reason === "no_key" || failures >= 2) break;
       continue;
     }
@@ -992,10 +1458,13 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
         textSentBack = true;
         await admitCitable(turn, log, refsIn(result.content));
         const plain = buildReply(turn, { text: result.content }, fallbackLanguage);
+        // v5b (OPE-019): the plain-text answer is kept beside the coming reply — what the reply does not say again (a
+        // draft written only here) is merged in, not lost
+        keepAside(result.content);
         if (plain.hasText) draft = plain;
         emitTrace({ type: "tools.text_answer_sent_back" });
         messages.push({ content: result.content, role: "assistant", ...(result.anthropic ? { anthropic: result.anthropic } : {}) });
-        messages.push({ content: "(Give this answer through the reply function: text (the answer, its first sentence the direct answer) and refs (the records it talks about, for cards). Do not write the answer as plain text.)", role: "user" });
+        messages.push({ content: "(Give this answer through the reply function: text (the whole answer, its first sentence the direct answer; a draft goes in text in full, never as 'the draft above') and refs (the records it talks about, for cards). Do not write the answer as plain text.)", role: "user" });
         continue;
       }
       if (result.content.trim()) {
@@ -1007,6 +1476,8 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       break;
     }
     messages.push({ content: result.content || null, role: "assistant", tool_calls: result.toolCalls, ...(result.anthropic ? { anthropic: result.anthropic } : {}) });
+    // v5a: this step only read (no proposal, no reply / ask_user): the model is still gathering
+    stepReads = result.toolCalls.length > 0 && result.toolCalls.every((call) => call.function.name !== REPLY.function.name && call.function.name !== ASK_USER.function.name && !call.function.name.startsWith("propose_"));
     // v3 exit: the step's reads and proposals run before its reply / ask_user (a proposal after the reply in the same
     // step is no longer refused); results go back in the order of the calls
     const ended = JSON.stringify({ error: "the turn already ended" });
@@ -1014,6 +1485,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
     const results = new Map<string, string>();
     const isExit = (call: ToolCall) => call.function.name === REPLY.function.name || call.function.name === ASK_USER.function.name;
     const stepIssues: string[] = [];
+    const stepMoved: string[] = [];
     for (const call of result.toolCalls.filter((item) => !isExit(item))) {
       if (built || asked) {
         results.set(call.id, ended);
@@ -1028,10 +1500,17 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       const content = toolCalls > limits.toolCalls ? noMore : await runTool(turn, call, log);
       if (call.function.name.startsWith("propose_")) {
         const issue = proposalIssue(content);
+        const placed = placedOf(content);
+        try {
+          log.proposals.push({ args: JSON.parse(call.function.arguments || "{}") as Record<string, unknown>, issue, name: call.function.name, ...(placed ? { placed } : {}) });
+        } catch {
+          log.proposals.push({ args: {}, issue, name: call.function.name, ...(placed ? { placed } : {}) });
+        }
         if (issue) {
           stepIssues.push(`${call.function.name}: ${issue}`);
           log.proposalIssues.push(issue);
         }
+        stepMoved.push(...dateMovedOf(content));
       }
       results.set(call.id, content);
     }
@@ -1048,7 +1527,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
             keepAside(result.content);
             if (parsed.salvage) {
               await admitCitable(turn, log, citedRefsOf(parsed.salvage));
-              const rough = buildReply(turn, parsed.salvage, fallbackLanguage, result.content || keptAside);
+              const rough = buildReply(turn, parsed.salvage, fallbackLanguage, result.content, { keptAside });
               if (rough.hasText) draft = rough;
             }
             results.set(call.id, JSON.stringify({ error: parsed.error }));
@@ -1060,7 +1539,7 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
           }
         }
         const args = "args" in parsed ? parsed.args : parsed.salvage!;
-        const verdict = await considerReply(args, result.content, stepIssues);
+        const verdict = await considerReply(args, result.content, stepIssues, stepMoved);
         results.set(call.id, "done" in verdict ? "{\"ok\":true}" : JSON.stringify({ error: verdict.sendBack }));
         continue;
       }
@@ -1101,16 +1580,84 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   let finalAsked = asked as Asked | null;
   const webAsk = webQuestionOf(turn, finalBuilt?.language ?? fallbackLanguage);
   if (webAsk && finalAsked?.source !== "held" && !finalAsked?.options.some((option) => option.ref)) finalAsked = { ...webAsk, source: finalAsked?.source === "ask_user" ? "ask_user" : "reply" };
+  // v5a (fix 6): a question asking which one, written without options, while the answer cites 2–5 records of one kind
+  // (or find_people left 2–5 people): code offers those records as the options
+  if (finalAsked && !webAsk) {
+    const withOptions = optionsFromRefs(turn, finalAsked, finalBuilt?.refs.length ? finalBuilt.refs : turn.peopleCandidates.at(-1) ?? []);
+    if (withOptions !== finalAsked) emitTrace({ options: withOptions.options.length, type: "tools.question_options_from_refs" });
+    finalAsked = withOptions;
+  }
   // v3 exit: the reply's own question stays a question (waiting for the user, with options) only when something of this
-  // turn is unsettled; otherwise it is an offer ("anything else? / want me to …") and is said as a plain sentence at the
-  // end of the answer, with no waiting state.
+  // turn is unsettled or (v3b) it is a clarification of the request (isClarification); otherwise it is an offer
+  // ("anything else? / want me to …") and is said as a plain sentence at the end of the answer, with no waiting state.
+  // A question that stays one is not also said in the answer above it.
   let delivered = finalBuilt;
+  // v4a (P2): the answer shows records from a list it did not read to the end: code says how much was read
+  if (delivered?.listNote) delivered = withSentence(delivered, delivered.listNote, { code: true });
+  const coverage = delivered ? coverageLine(log.reads, delivered.refs, delivered.text, delivered.language) : null;
+  if (delivered && coverage) {
+    emitTrace({ type: "tools.coverage_line_added" });
+    delivered = withSentence(delivered, coverage, { code: true });
+  }
+  // v3b2 (design §3.11, one clarification): the previous turn asked which reading was meant and this message did not
+  // settle it (no option picked or typed) — the same question is not asked again. When this turn's question points at
+  // nothing new (every record it cites or offers was already in the previous turn), it is said as a plain sentence at
+  // the end of the answer and the turn completes; nothing is proposed for it. A question about records the previous
+  // turn never had (a new request) is still asked.
+  const previousTurn = turn.sessionState?.toolTurns?.at(-1);
+  if (finalAsked && finalAsked.source !== "held" && !webAsk && previousTurn?.clarified && !turn.picked && !turn.intents.length) {
+    const pointsAt = [...(delivered?.refs ?? []), ...finalAsked.options.flatMap((option) => (option.ref ? [option.ref] : []))];
+    if (pointsAt.every((ref) => previousTurn.refs.includes(ref))) {
+      emitTrace({ asks: finalAsked.source, type: "tools.second_clarification_said_as_sentence" });
+      delivered = delivered ? withSentence(delivered, finalAsked.question) : buildReply(turn, { text: finalAsked.question }, fallbackLanguage);
+      finalAsked = null;
+    }
+  }
   if (finalAsked?.source === "reply" && finalAsked !== null && delivered && !webAsk && !unsettled(turn, finalAsked, log)) {
-    emitTrace({ type: "tools.offer_said_as_sentence" });
+    emitTrace({ kind: finalAsked.kind ?? null, type: "tools.offer_said_as_sentence" });
     delivered = withSentence(delivered, finalAsked.question);
     finalAsked = null;
   }
-  return deliver(turn, input, { asked: finalAsked, built: delivered, earlierCards: cards, failure, fallbackLanguage, log, modelCalls, toolCalls });
+  if (finalAsked && delivered) delivered = withoutQuestionEcho(delivered, finalAsked.question);
+  // v3b2: the turn waits on the model's own clarification (not a held item's question, not a web search's OK)
+  const clarified = Boolean(finalAsked && finalAsked.source !== "held" && !webAsk && (finalAsked.source === "ask_user" || isClarification(turn, finalAsked)));
+  return deliver(turn, input, { asked: finalAsked, built: delivered, clarified, earlierCards: cards, failure, fallbackLanguage, log, modelCalls, toolCalls });
+}
+
+/**
+ * v5a (fix 6): a clarification the model wrote without options (a which-one question, or ask.kind clarify) while the
+ * records it cites hold 2–5 of one kind (and no other kind does): those records become the options — a click instead of
+ * typing. People are labelled with their company. An offer, a held item's question or a question with options is kept.
+ */
+export function optionsFromRefs(turn: ToolTurn, asked: Asked, refs: readonly string[]): Asked {
+  if (asked.options.length || asked.source === "held" || asked.kind === "offer") return asked;
+  const question = asked.question;
+  const which = asked.kind === "clarify" || (ASKS_WHICH.test(question) && !(OFFERS.test(question) && YES_NO_OFFER.test(question)));
+  if (!which) return asked;
+  const byKind = new Map<string, string[]>();
+  for (const ref of new Set(refs)) {
+    const kind = turn.views.get(ref)?.kind;
+    if (kind) byKind.set(kind, [...(byKind.get(kind) ?? []), ref]);
+  }
+  const groups = [...byKind.values()].filter((list) => list.length >= 2 && list.length <= 5);
+  if (groups.length !== 1) return asked;
+  const options = groups[0].map((ref) => {
+    const view = turn.views.get(ref)!;
+    const company = view.kind === "contact" && typeof view.fields.company === "string" && view.fields.company.trim() ? view.fields.company.trim() : "";
+    const name = recordName(view) || ref;
+    const cjk = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(question);
+    return { label: company ? (cjk ? `${name}（${company}）` : `${name} (${company})`) : name, ref };
+  });
+  return { ...asked, options };
+}
+
+/** v5a: a progress stage the clients already show (AG07: reading / web / composing); never fails the turn. */
+function reportStage(deps: AgentGraphDependencies, stage: "reading" | "web" | "composing"): void {
+  try {
+    deps.onStage?.(stage);
+  } catch {
+    // progress only
+  }
 }
 
 /** Options that only say yes or no to an offer (要 / 不用, はい / いいえ, yes / no …). */
@@ -1126,10 +1673,37 @@ function unsettled(turn: ToolTurn, asked: Asked, log: TurnLog): boolean {
   if (turn.held.some((held) => !turn.proposed.includes(held.item))) return true;
   if (turn.peopleCandidates.some((group) => group.length > 1)) return true;
   if (log.proposalIssues.length) return true;
+  return isClarification(turn, asked);
+}
+
+/**
+ * v3b: is the reply's question a clarification — the user's request has two or more readings (or targets) that lead
+ * to different answers or actions, and the question asks which one — rather than an offer of more help? The model says
+ * so with ask.kind ("clarify" | "offer"); a clarification is kept as a question even with yes / no options (confirming
+ * one reading). Without a kind, code decides: two or more different records, or two or more alternatives with their
+ * own keys (ids), are readings to choose between; so is a question that asks which one / what the user means and
+ * offers nothing; in a turn that proposed changes, two or more alternatives that are not yes / no are too. Anything
+ * else is an offer.
+ */
+function isClarification(turn: ToolTurn, asked: Asked): boolean {
+  if (asked.kind === "offer") return false;
+  if (asked.kind === "clarify") return true;
   if (new Set(asked.options.flatMap((option) => (option.ref ? [option.ref] : []))).size >= 2) return true;
   const choices = asked.options.filter((option) => !YES_NO.test(normalized(option.label)));
+  if (new Set(choices.flatMap((option) => (option.id ? [option.id] : []))).size >= 2) return true;
+  // a question that asks which one / what the user means is a clarification — v3b2: also when it holds offer words
+  // ("Which matter do you want me to handle?", "你要我处理哪一件？"), unless it is a yes / no offer that only
+  // mentions a which ("Want me to check which day works?", "要不要我看看哪天有空？", "要我查哪天的日程吗？")
+  if (ASKS_WHICH.test(asked.question) && !(OFFERS.test(asked.question) && YES_NO_OFFER.test(asked.question))) return true;
   return turn.intents.length > 0 && choices.length >= 2;
 }
+
+/** v3b: a question asking which one is meant, or what the user means (zh / ja / en). */
+const ASKS_WHICH = /哪(?:一|个|個|位|件|项|項|条|條|种|種|场|場|天|些)|是指|指的是|说的是|說的是|どれ|どちら|どの|どっち|\bwhich\b|\b(?:do|did) you mean\b|\bwhat do you mean\b/iu;
+/** v3b: words of an offer of more help (要不要 / 要我… / want me to / しましょうか …). */
+const OFFERS = /要不要|要我|需要我|我可以|我来帮|还需要|還需要|しましょうか|いたしましょうか|いかがですか|want me to|shall i\b|should i\b|would you like|do you want|anything else/iu;
+/** v3b2: the form of a yes / no offer — 要不要 / …吗？ / an English question that opens with the offer (ja: どれ / どちら always asks which). */
+const YES_NO_OFFER = /要不要|[吗嗎][？?]?\s*$|^\s*(?:do you want|want me to|shall i\b|should i\b|would you like|anything else)/iu;
 
 /** v3 exit: an earlier answer as its own words — without the lines that only stood for its cards (the note lists the cards). */
 function ownWords(text: string, memo: ToolTurnMemo | null): string {
@@ -1145,6 +1719,7 @@ function historyNote(message: ContextMessage, memo: ToolTurnMemo | null): string
   if (memo?.cards?.length) parts.push(`cards shown under it: ${memo.cards.map((line) => line.replace(/^(?:・|- )/u, "")).join("; ")}`);
   if (message.recordRefs?.length) parts.push(`its records: ${message.recordRefs.slice(0, 12).join(", ")}`);
   if (memo) parts.push(`what this turn read (from code): ${memo.reads.length ? memo.reads.join("; ") : "no records"}`);
+  if (memo?.proposed?.length) parts.push(`what it proposed (from code): ${memo.proposed.join("; ")}`);
   return parts.length ? `[Orbit's code, about your previous answer (not the user's words) — ${parts.join(" | ")}]` : null;
 }
 
@@ -1155,6 +1730,8 @@ interface Asked {
   options: { label: string; ref?: string; id?: string }[];
   /** held: built by code for an item a function held; reply: the reply's own ask; ask_user: a question alone. */
   source: "held" | "reply" | "ask_user";
+  /** v3b: what the model says its question is — a clarification of the request, or an offer of more help (reply's ask). */
+  kind?: "clarify" | "offer";
 }
 
 /** The first held item not settled since, as code asks it: its question and options (records by ref, plain choices by key). */
@@ -1172,7 +1749,8 @@ function optionRefsOf(raw: unknown): string[] {
 
 /** A question the model wrote (ask_user, or reply's ask): options point only at records read (or cited earlier) this turn. */
 function questionOf(turn: ToolTurn, raw: unknown): Omit<Asked, "source"> | { error: string } {
-  const args = (typeof raw === "string" ? { question: raw } : raw && typeof raw === "object" ? raw : {}) as { question?: unknown; options?: unknown };
+  const args = (typeof raw === "string" ? { question: raw } : raw && typeof raw === "object" ? raw : {}) as { question?: unknown; options?: unknown; kind?: unknown };
+  const kind = args.kind === "clarify" || args.kind === "offer" ? args.kind : undefined;
   const options = (Array.isArray(args.options) ? args.options : []).flatMap((item) => {
     const option = item as { label?: unknown; ref?: unknown; id?: unknown };
     const id = typeof option?.id === "string" && OPTION_KEY.test(option.id) ? option.id : undefined;
@@ -1187,7 +1765,7 @@ function questionOf(turn: ToolTurn, raw: unknown): Omit<Asked, "source"> | { err
   // v2 fix: call markup in the question never reaches the user
   const question = typeof args.question === "string" ? stripInternals(stripToolMarkup(args.question)).text.trim() : "";
   if (!question) return { error: "question is required" };
-  return { options: options.slice(0, 5).map((option) => ({ ...option, label: stripToolMarkup(option.label) || option.label })), question };
+  return { options: options.slice(0, 5).map((option) => ({ ...option, label: stripToolMarkup(option.label) || option.label })), question, ...(kind ? { kind } : {}) };
 }
 
 const normalized = (text: string) => text.normalize("NFKC").toLocaleLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
@@ -1293,7 +1871,7 @@ const FAILED: Record<Language, string> = {
   zh: "抱歉，这次没能整理完回答（助手没有及时回应）。什么都没有改。请再发一次。",
 };
 
-async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: Asked | null; built: Built | null; earlierCards: readonly ToolCardRecord[]; failure: string | null; fallbackLanguage: Language; log: TurnLog; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
+async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked: Asked | null; clarified: boolean; built: Built | null; earlierCards: readonly ToolCardRecord[]; failure: string | null; fallbackLanguage: Language; log: TurnLog; modelCalls: number; toolCalls: number }): Promise<ToolsTurnResult> {
   const deps = turn.deps;
   let built = outcome.built;
   const asked = outcome.asked;
@@ -1308,18 +1886,23 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
   const dependsOnQuestion = Boolean(asked?.options.some((option) => option.ref && intentsText.includes(option.ref.slice(option.ref.indexOf(":") + 1))));
   const cardWithQuestion = !asked || asked.source === "held" || (asked.source === "reply" && !dependsOnQuestion);
   if (!cardWithQuestion && turn.intents.length) emitTrace({ asks: asked?.source, type: "tools.card_waits_for_question" });
-  if (turn.intents.length && cardWithQuestion && deps.cards) {
+  // v5a (fix 8): a turn that only took items back off the waiting card still closes it (and carries the rest)
+  const withdrew = withdrawnItems(turn).length > 0;
+  let cardPlanned = false;
+  if ((turn.intents.length || withdrew) && cardWithQuestion && deps.cards) {
     try {
       // v3 cards: one waiting card per conversation — the waiting card is closed and its other items carried (tools/cards.ts)
       const plan = await planTurnCard(turn, input, outcome.earlierCards);
+      cardPlanned = plan.intents.length > 0;
       const card = { intents: plan.intents, locale: input.locale === language || !["zh", "ja", "en"].includes(language) ? input.locale : language, requestId: input.requestId, sessionId: input.sessionId };
-      actionPreview = plan.revise && deps.cards.revise ? await deps.cards.revise(card) : await deps.cards.freeze(card);
+      if (cardPlanned) actionPreview = plan.revise && deps.cards.revise ? await deps.cards.revise(card) : await deps.cards.freeze(card);
       replaced = plan.lines(actionPreview, language).join("\n") || null;
       if (actionPreview) cardLine = cardLineOf(actionPreview, language);
     } catch (error) {
+      cardPlanned = true;
       emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.card_freeze" });
     }
-    if (!actionPreview && built) {
+    if (!actionPreview && built && cardPlanned) {
       const note = language === "en" ? "The confirmation card could not be prepared, so nothing will be changed." : language === "ja" ? "確認カードを用意できなかったため、何も変更しません。" : "确认卡没能生成，所以什么都不会改。";
       replaced = [note, replaced].filter(Boolean).join("\n");
     }
@@ -1382,13 +1965,14 @@ async function deliver(turn: ToolTurn, input: AgentGraphInput, outcome: { asked:
     status: actionPreview ? "awaiting_confirmation" : asked ? "awaiting_clarification" : outcome.built ? "answered" : "failed",
     ...(outcome.failure && !outcome.built && !asked ? { reason: outcome.failure === "timeout" ? "budget" : "model_error" } : {}),
   }];
-  await rememberTurn(turn, input, sourceRefs, actionPreview, { asked, cards: built?.cardLines ?? [], reads: outcome.log.reads }).catch((error: unknown) => emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.session_state" }));
+  const said = built?.said ? [built.said, asked ? stripMarkdown(asked.question, language) : ""].filter(Boolean).join("\n") : undefined;
+  await rememberTurn(turn, input, sourceRefs, actionPreview, { asked, cards: built?.cardLines ?? [], clarified: outcome.clarified, proposals: outcome.log.proposals, reads: outcome.log.reads, said }).catch((error: unknown) => emitTrace({ error: error instanceof Error ? error.message : String(error), type: "error", where: "tools.session_state" }));
   emitTrace({ asked: Boolean(asked), card: Boolean(actionPreview), cited: sourceRefs.length, modelCalls: outcome.modelCalls, toolCalls: outcome.toolCalls, type: "tools.turn_finished" });
   return { actionPreview, basis, blocks, cardLine, clarifications, language, modelCalls: outcome.modelCalls, partResults, sourceRefs, status: waiting ? "waiting_user" : "completed", text, toolCalls: outcome.toolCalls, web: { pages: turn.web.pages, queries: turn.web.queries } };
 }
 
 /** The session state the next turn's conversation state is built from (lists shown, people mentioned, cards). */
-async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: readonly string[], card: AgentActionPreviewContract | null, done: { asked: Asked | null; cards: readonly string[]; reads: TurnLog["reads"] }): Promise<void> {
+async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: readonly string[], card: AgentActionPreviewContract | null, done: { asked: Asked | null; clarified: boolean; cards: readonly string[]; reads: TurnLog["reads"]; proposals: TurnLog["proposals"]; said?: string }): Promise<void> {
   const now = turn.now;
   const state: AgentSessionState = turn.sessionState ?? emptySessionState(input.sessionId, now);
   const named = (ref: string): NamedRecordRef | null => {
@@ -1403,7 +1987,7 @@ async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: reado
   // v2 core: what this turn read and returned, for the next turns' history lines and citations
   // a typed answer next turn that matches one of these options is taken like a click
   state.pendingQuestion = done.asked?.options.length ? { at: now, options: done.asked.options.map((option) => ({ label: option.label, ...(option.ref ? { ref: option.ref } : {}), ...(option.id ? { id: option.id } : {}) })), requestId: input.requestId } : null;
-  const memo: ToolTurnMemo = { asked: Boolean(done.asked), at: now, reads: done.reads.filter((read) => !read.name.startsWith("propose_")).slice(0, 12).map(readLine), refs: [...turn.views.keys()].slice(0, 60), requestId: input.requestId, ...(done.cards.length ? { cards: done.cards.slice(0, 20) } : {}) };
+  const memo: ToolTurnMemo = { asked: Boolean(done.asked), at: now, reads: done.reads.filter((read) => !read.name.startsWith("propose_")).slice(0, 12).map(readLine), refs: [...turn.views.keys()].slice(0, 60), requestId: input.requestId, ...(done.cards.length ? { cards: done.cards.slice(0, 20) } : {}), ...(done.asked && done.clarified ? { clarified: true } : {}), ...(done.proposals.length ? { proposed: done.proposals.slice(0, 8).map(proposalLine) } : {}), ...(done.said ? { said: done.said.slice(0, 2000) } : {}) };
   state.toolTurns = [...(state.toolTurns ?? []).filter((item) => item.requestId !== input.requestId), memo].slice(-10);
   if (card) state.toolCards = [...(state.toolCards ?? []).filter((item) => item.requestId !== input.requestId), { at: now, requestId: input.requestId }].slice(-10);
   state.updatedAt = now;
