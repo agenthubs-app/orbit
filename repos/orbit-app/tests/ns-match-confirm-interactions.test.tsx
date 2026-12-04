@@ -119,6 +119,9 @@ test("editing a row inline drops its 推断 tag; the save sends every visible fi
 test("missing business: confirm marks it red with the field list; 顧客の業界 stays optional; nothing is sent", async t => {
   const page = await open(t, { identity: "founder", sellsTo: "business", sources: { identity: "confirmed", sellsTo: "confirmed" } });
   await page.getByTestId("match-confirm-ok").click();
+  // The validation state renders after the press handler settles; wait for both alerts before reading them.
+  await page.getByRole("alert").filter({ hasText: "选一个主营业务" }).first().waitFor();
+  await page.getByRole("alert").filter({ hasText: "还差 1 项：公司做什么" }).first().waitFor();
   const alerts = await page.getByRole("alert").allTextContents();
   assert.ok(alerts.some(a => a.includes("选一个主营业务")), JSON.stringify(alerts));
   assert.ok(alerts.some(a => a.includes("还差 1 项：公司做什么")), JSON.stringify(alerts));
