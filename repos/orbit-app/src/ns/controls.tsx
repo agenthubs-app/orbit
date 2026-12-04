@@ -120,24 +120,39 @@ export function NsChoiceGroup({ label, children }: { label: string; children: Re
 }
 
 /** .mw-chip：可点选项（32 高 / 12 字 / 8 圆角；选中 = 主色浅底 + 主色细边 + 600），可带计数；icon = 前置 14 图标（Task 追加面板「日付を選ぶ」）。 */
-export function NsChip({ label, count, selected, onPress, testID, icon }: { label: string; count?: number | undefined; selected: boolean; onPress: () => void; testID?: string; icon?: IconName | undefined }) {
+export function NsChip({ label, count, selected, onPress, testID, icon, fractionalWidth = false }: { label: string; count?: number | undefined; selected: boolean; onPress: () => void; testID?: string; icon?: IconName | undefined; fractionalWidth?: boolean }) {
   const { s, c, dark } = useStyles();
+  const [measured, setMeasured] = useState<{ label: string; selected: boolean; width: number } | null>(null);
+  const measure = fractionalWidth && Platform.OS === "ios" && count === undefined && icon === undefined;
+  const labelWidth = measure && measured?.label === label && measured.selected === selected ? measured.width : undefined;
   return (
-    <UiPressable testID={testID} accessibilityRole="checkbox" accessibilityState={{ checked: selected }} accessibilityLabel={count === undefined ? label : `${label} ${count}`} onPress={onPress} style={[s.chip, selected && s.chipOn]}>
+    <UiPressable testID={testID} accessibilityRole="checkbox" accessibilityState={{ checked: selected }} accessibilityLabel={count === undefined ? label : `${label} ${count}`} onPress={onPress}
+      style={[s.chip, selected && s.chipOn, labelWidth !== undefined && { width: labelWidth + 20 }]}>
       {icon ? <Icon name={icon} size={14 as IconSize} color={selected ? (dark ? c.acc : c.accInk) : c.ink2} /> : null}
-      <NsText maxFontSizeMultiplier={1} style={[s.chipText, selected && s.chipTextOn]}>{label}</NsText>
+      <NsText maxFontSizeMultiplier={1} style={[s.chipText, selected && s.chipTextOn]}
+        onTextLayout={measure && labelWidth === undefined ? (event) => {
+          // Yoga rounds Text frames up to device pixels. CSS lays out the next
+          // chip at the unrounded text advance plus the two 10px paddings.
+          const [line, ...rest] = event.nativeEvent.lines;
+          if (line && !rest.length && line.text.length === label.length) setMeasured({ label, selected, width: line.width });
+        } : undefined}>
+        {label}
+      </NsText>
       {count !== undefined ? <NsText maxFontSizeMultiplier={1} style={s.chipCount}>{count}</NsText> : null}
     </UiPressable>
   );
 }
 
 /** .btnS / .btnP（40 高，推荐在右）。在 NsButtonRow 里时由行算好宽度（width）。 */
-export function NsButton({ label, primary = false, onPress, disabled = false, testID, width }: { label: string; primary?: boolean; onPress: () => void; disabled?: boolean; testID?: string; width?: number }) {
+export function NsButton({ label, primary = false, onPress, disabled = false, testID, width, labelOffsetX }: { label: string; primary?: boolean; onPress: () => void; disabled?: boolean; testID?: string; width?: number; labelOffsetX?: number }) {
   const { s } = useStyles();
   return (
     <UiPressable testID={testID} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
       style={[s.btn, primary ? s.btnP : s.btnS, disabled && s.btnDisabled, width !== undefined && { width }]}>
-      <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.btnText, primary && s.btnTextP]}>{label}</NsText>
+      <NsText maxFontSizeMultiplier={1} numberOfLines={1}
+        style={[s.btnText, primary && s.btnTextP, labelOffsetX !== undefined && Platform.OS === "ios" && { transform: [{ translateX: labelOffsetX }] }]}>
+        {label}
+      </NsText>
     </UiPressable>
   );
 }
