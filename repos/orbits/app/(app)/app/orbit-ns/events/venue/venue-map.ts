@@ -6,7 +6,7 @@ import type { OrbitLanguage } from "../../../../../../shared/contract/language";
 import type { NsMsg } from "../../ns-text";
 import qrcode from "qrcode-generator";
 import { VX } from "./venue-copy";
-import type { NsVenueFlowItem, NsVenuePerson, NsVenueTable, NsVenueVM, NsVenueWantRow } from "./venue-vm";
+import type { NsVenueAgendaRow, NsVenueFlowItem, NsVenueMap, NsVenueMapKind, NsVenueMapNode, NsVenuePerson, NsVenuePersonFacts, NsVenueTable, NsVenueVM, NsVenueWantRow } from "./venue-vm";
 
 /** 东京时间的年月日 / 星期 / 时刻（同旧 EventDetail parts()；这里不引旧页面组件）。 */
 const WEEK: Record<OrbitLanguage, readonly string[]> = { en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], ja: ["日", "月", "火", "水", "木", "金", "土"], zh: ["日", "一", "二", "三", "四", "五", "六"] };
@@ -54,6 +54,60 @@ function person(p: EventVenuePerson): NsVenuePerson {
     tag: known(p) ? { k: "offer", l: VX.known } : null, why: p.why ?? null, where: p.table ? tableN(p.table) : null,
     act: known(p) ? "in" : null, table: p.table ? tableN(p.table) : null,
   };
+}
+
+/** 12-04 #46 関係マップ：以我为中心，人脈にいる > 同席 > 会いたい人；只画有关系的前 12 人（其余只计入「その他」）。 */
+const MAP_MAX = 12;
+function mapOf(data: EventVenueResponse): NsVenueMap | null {
+  if (!data.attendees.length) return null;
+  const mates = new Set<string>([...(data.rounds ?? []).flatMap((r) => r.tablemates.map((m) => m.attendeeId)), ...(data.mySeat?.tablemates ?? []).map((m) => m.attendeeId)]);
+  const kindOf = (p: EventVenuePerson): Exclude<NsVenueMapKind, "me"> => (known(p) || p.contactId ? "in" : mates.has(p.attendeeId) ? "mate" : p.wanted || p.relation === "wanted" ? "want" : "other");
+  const people = data.attendees.map((p) => ({ p, k: kindOf(p) }));
+  const legend = { in: 0, mate: 0, want: 0, other: 0 };
+  for (const x of people) if (x.k !== "other") legend[x.k] += 1;
+  const total = Math.max(data.attendeeTotal, people.length);
+  legend.other = Math.max(0, total - legend.in - legend.mate - legend.want);
+  const order = { in: 0, mate: 1, want: 2, other: 3 } as const;
+  const drawn = people.filter((x) => x.k !== "other").sort((a, b) => order[a.k] - order[b.k]).slice(0, MAP_MAX);
+  const nodes: NsVenueMapNode[] = [{ id: "me", x: 179, y: 150, a: data.me?.initial ?? "", k: "me", name: data.me?.name ?? "" }];
+  drawn.forEach((x, i) => {
+    const angle = -Math.PI / 2 + (i * 2 * Math.PI) / Math.max(drawn.length, 6);
+    nodes.push({ id: x.p.attendeeId, x: Math.round(179 + 140 * Math.cos(angle)), y: Math.round(150 + 108 * Math.sin(angle)), a: x.p.initial, k: x.k, name: x.p.name });
+  });
+  const links: NsVenueMap["links"] = nodes.slice(1).map((n, i) => ({ a: 0, b: i + 1, k: n.k as "in" | "mate" | "want" }));
+  const hint = data.mutualHint;
+  if (hint) {
+    const a = nodes.findIndex((n) => n.k !== "me" && n.name === hint.name), b = nodes.findIndex((n) => n.k !== "me" && n.name === hint.via);
+    if (a > 0 && b > 0) links.push({ a: b, b: a, k: "mutual" });
+  }
+  return { total, nodes, links, legend, mutual: hint ? { a: hint.name, b: hint.via } : null };
+}
+
+/** 12-04 #49 今夜の予定：议程原样（已过 / 现在 / 之后的 Round）+ 我那一轮的桌。 */
+function agendaOf(data: EventVenueResponse): NsVenueVM["agenda"] {
+  if (!data.agenda.length) return null;
+  const nowMin = minutes(hm(data.now));
+  let now = data.agenda.findIndex((a) => a.now);
+  if (now < 0) data.agenda.forEach((a, i) => { const at = minutes(a.at); if (at !== null && nowMin !== null && at <= nowMin) now = i; });
+  const rows: NsVenueAgendaRow[] = data.agenda.map((a, i) => ({
+    at: a.at.trim().slice(0, 5), title: a.title, detail: a.detail?.trim() || null,
+    state: now >= 0 && i < now ? "done" : i === now ? "now" : isRound(a) ? "round" : "",
+    myTable: a.myTable ? tableN(a.myTable) : null,
+  }));
+  const end = hm(data.endsAt);
+  return { sub: end ? `${rows[0]!.at}–${end}` : rows[0]!.at, rows };
+}
+
+function factsOf(data: EventVenueResponse): Record<string, NsVenuePersonFacts> {
+  const shared = new Map<string, NsMsg[]>();
+  for (const r of data.rounds ?? []) for (const m of r.tablemates) shared.set(m.attendeeId, [...(shared.get(m.attendeeId) ?? []), { t: VX.sharedAt, p: { round: `Round ${r.round}`, n: r.table } }]);
+  const out: Record<string, NsVenuePersonFacts> = {};
+  for (const p of [...data.attendees, ...data.recommendations, ...data.nextOrder]) {
+    if (out[p.attendeeId]) continue;
+    const s = shared.get(p.attendeeId);
+    out[p.attendeeId] = { shared: s ? (s.length === 1 ? s[0]! : { j: s }) : null, memo: p.memo ?? null };
+  }
+  return out;
 }
 
 export function nsVenueVM(data: EventVenueResponse, language: OrbitLanguage): NsVenueVM {
@@ -113,7 +167,7 @@ export function nsVenueVM(data: EventVenueResponse, language: OrbitLanguage): Ns
 
   const base = {
     eventId: data.eventId, title: data.title, short: data.title, flow, counts: { recs: data.recommendations.length, all: data.attendeeTotal },
-    table, rounds: tables.sort((a, b) => a.round - b.round), recs, all: data.attendees.map(person), allSkeleton: 0, mobileTab: Math.max(0, tables.findIndex((r) => table && r.round === table.round)), toast: null, msg: null,
+    table, rounds: tables.sort((a, b) => a.round - b.round), recs, all: data.attendees.map(person), allSkeleton: 0, mobileTab: Math.max(0, tables.findIndex((r) => table && r.round === table.round)), toast: null, msg: null, map: mapOf(data), agenda: agendaOf(data), facts: factsOf(data),
     qr: data.checkIn && (data.checkIn.qrPayload || data.checkIn.receptionNumber) ? (() => {
       const grid = data.checkIn.qrPayload ? qrModules(data.checkIn.qrPayload) : [];
       return { cells: grid.flat(), size: grid.length, number: data.checkIn.receptionNumber ?? null, name: data.checkIn.displayName || null };
