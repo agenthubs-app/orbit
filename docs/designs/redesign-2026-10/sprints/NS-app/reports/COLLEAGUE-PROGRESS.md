@@ -1,4 +1,4 @@
-# 同事机进度（App 新风格）· 截至 2026-12-04 08:00
+# 同事机进度（App 新风格）· 截至 2026-12-04 18:00
 
 > 同事机 = 另一台 Mac mini 上的协调会话（Claude 协调 + Codex 执行 + Claude 独立复核）。范围和顺序以 `COLLEAGUE-HANDOFF-2026-12-03.md` §2 / §2b 为准。
 > 本文件每批做完更新一次。环境：Xcode 26.6 / iOS 26.4 模拟器（iPhone 16e，ja-JP），没有 iOS 27。
@@ -17,14 +17,15 @@
 | E4b 参加者・受付（View） | auth-host 60–67 | 46/46，228 条 ≤1px | `?seg=people` 已切 | 0e44077e7 · b31048619 · 7cf05e15a · f841f0436 |
 | E4b2 受付真实入口 | auth-host 65–67 | 24/24，132 条 ≤1px | `/operations/check-in` 已切（local-first 不变，`useHostCheckIn` 共用） | 5b04e4e0a · 270730cd4 |
 | E4c 申込設定・レポート・共同運営者・主催者ページ | auth-host 68–77 | 54/54，158 条 ≤1px | `?seg=setup`、`?seg=report` 已切；共同運営者改整页 `/operations/cohosts`；主催者ページ只做画面，入口仍 PC | 56c5ba361 · dd8b4d8e8 |
-| E3c 封面拖动调位置（ISSUES #6） | auth-host 44–46（像素不变） | 24/24 + 主催列表回归 28/28，≤1px | 建活动手选新封面可上下拖，上传带 focusY | 286f5e8cf · 复核提交 |
+| E3c 封面拖动调位置（ISSUES #6） | auth-host 44–46（像素不变） | 24/24 + 主催列表回归 28/28，≤1px | 建活动手选新封面可上下拖，上传带 focusY | 286f5e8cf · c46d34191 |
+| N1 共用省略号根修 + C3 六板 + 首页 / Events 收尾 | auth-host 外：task-detail、home、events 等 31 套 | 31 套 910 区：784 → 815 PASS，新增失败 0；首页 24/24、Events 20/20、C3 28/28 | `/task?view=suggestions`、`?entry=`、`?section=decisions` 切到 NS To-do | deab75d76 · a80164ceb · 45887135d · d48edac1e · 复核提交 |
+| E4d 主催者ページ在 App 开放编辑（用户 12-04） | auth-host 77 | 8/8 + 主催列表 28/28、运营台 26/26、公开页 20/20 | `/events/center/profiles`、`/profiles/[id]` 切到原生编辑页 | 8bd636551 · 8b809e810 · f14553fc5 · 581d58923 |
 
 各批复核细节见 `reports/E1-REPORT.md`、`E2-REPORT.md`、`E3-REPORT.md` 末尾「协调者复核」。
 
 ## 进行中
 
-- **N1 截断省略号根因（共用层）**：改完要把所有已完成套件复跑一遍。
-- **E4d 主催者ページ在 App 开放编辑**（用户 12-04「主办者页面在 APP 开放」）：N1 之后接着做，brief `reports/E4d-BRIEF.md`。
+- **C4 Task プラン・メモ续做**（普通档）。
 
 ## 已定的产品决定
 
@@ -36,7 +37,7 @@
 
 ## 已知环境差（不是本机改动引起）
 
-iOS 26.4 上主机的 home / events / task / inbox / task-todo 有 34 个区域未过（底部 Tab 图标 1px、截断省略号待 N1 等），主机按 iOS 27 归因。N1 修完会再看。
+iOS 26.4 上主机页面原有 34 个区域未过；N1 后首页、Events 已全过，Task 待办只剩 todo-13 深色、收件箱 1 区（与基线相同）。全量剩 95 个失败区域都是基线已有，明细见 `reports/N1-REPORT.md`。
 
 ## 接下来（按 §2b 12-04 00:10 对半分）
 
@@ -46,4 +47,4 @@ iOS 26.4 上主机的 home / events / task / inbox / task-todo 有 34 个区域�
 
 ## 问题清单
 
-见 `COLLEAGUE-ISSUES.md`（1 APP_ROUTES 排序〔已按 12-03 新写法作废〕· 2 coord run.sh 在 bash 3.2 · 3 环境差 · 4 logo · 5 Task 改名 · 6 封面拖动 · 7 报告契约字段 · 8 首发原子校验 · 9 门禁看不出粗体）。
+见 `COLLEAGUE-ISSUES.md`（1 APP_ROUTES 排序〔已按 12-03 新写法作废〕· 2 coord run.sh 在 bash 3.2 · 3 环境差 · 4 logo · 5 Task 改名 · 6 封面拖动 · 7 报告契约字段 · 8 首发原子校验 · 9 门禁看不出粗体 · 10 N1 剩余省略号与性能）。

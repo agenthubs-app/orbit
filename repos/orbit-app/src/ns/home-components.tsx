@@ -9,8 +9,10 @@ import { UiPressable } from "../components/ui/Pressable";
 import Svg, { Path } from "../components/ui/svg";
 import { NsAvatar, NsCard, NsDeltaPill, NsIll, NsTag, type NsIllKind, type NsTagTone } from "./components";
 import { interHas } from "./inter-coverage";
-import { NsText } from "./NsText";
+import { NsRichText, NsText, type NsRichPart } from "./NsText";
 import { createNsStyles } from "./theme";
+
+export { NsRichText, type NsRichPart } from "./NsText";
 
 const px = (n: number) => n as IconSize;
 
@@ -21,13 +23,6 @@ function MsgIcon({ size, color }: { size: number; color: string }) {
       <Path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5h0a1.5 1.5 0 0 1-1.5-1.5Z" />
     </Svg>
   );
-}
-
-/** 文字段：b = 粗体（墨色 600），t = 普通。 */
-export type NsRichPart = { b: string } | { t: string };
-export function NsRichText({ parts, boldStyle }: { parts: readonly NsRichPart[]; boldStyle: object }) {
-  // 普通段也包一层 NsText：外层 NsText 只拆自己的字符串子节点，嵌套组件里的字不拆，日文会落到系统字（基线也跟着变）。
-  return <>{parts.map((p, i) => ("b" in p ? <NsText key={i} style={boldStyle}>{p.b}</NsText> : <NsText key={i}>{p.t}</NsText>))}</>;
 }
 
 /** .mw-sub：页名下一行灰字（12/20，缩进 14，上贴 −8）。 */

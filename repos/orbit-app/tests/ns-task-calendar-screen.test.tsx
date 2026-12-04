@@ -38,11 +38,10 @@ export const useOrbitApiClient=()=>useMemo(()=>({get:async(path)=>{(window.detai
 export const usePersonalScheduleItem=()=>({item:null});export const usePersonalScheduleWriteStatus=()=>({offline:false});
 export const MeetingProposalSheet=()=>null;
 export const TaskScreen=()=> <output data-testid='legacy-task'>legacy</output>;
-export const NsTaskScreen=()=> <output data-testid='todo-task'>todo</output>;
-export const TodoSuggestionsPage=({entry})=> <output data-testid='suggestions'>{entry}</output>;
+export const NsTaskScreen=({entry})=>entry?<output data-testid='suggestions'>{entry}</output>:<output data-testid='todo-task'>todo</output>;
 `;
 const boundary:Plugin={name:'ns-calendar-screen-boundaries',setup(plugin){
- plugin.onResolve({filter:/^c2b-fixture$|^expo-router$|\/(ApiBaseUrlProvider|AuthSessionProvider|OrbitTimeZoneProvider|OnboardingGateProvider|schedule-calendar-source|useApiResource|usePageCopySession|useOrbitApiClient|personal-schedule-source|MeetingProposalSheet|Toast|TaskScreen|NsTaskScreen|TodoScreen)$/},()=>({path:'fixture',namespace:'ns-calendar-screen'}));
+ plugin.onResolve({filter:/^c2b-fixture$|^expo-router$|\/(ApiBaseUrlProvider|AuthSessionProvider|OrbitTimeZoneProvider|OnboardingGateProvider|schedule-calendar-source|useApiResource|usePageCopySession|useOrbitApiClient|personal-schedule-source|MeetingProposalSheet|Toast|TaskScreen|NsTaskScreen)$/},()=>({path:'fixture',namespace:'ns-calendar-screen'}));
  plugin.onResolve({filter:/^react-native-safe-area-context$/},()=>({path:process.cwd()+'/tests/helpers/stubs/react-native-safe-area-context.js'}));
  plugin.onLoad({filter:/.*/,namespace:'ns-calendar-screen'},()=>({contents:fixture,loader:'tsx',resolveDir:process.cwd()}));
  // RNW does not mount RefreshControl. Capture its actual ScrollView prop, then

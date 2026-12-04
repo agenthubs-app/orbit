@@ -74,7 +74,7 @@ test("operations opens the requested segment behind both guards and goes to the 
   }
 });
 
-test("cohosts deep links retain their return segment and profiles retain the PC-only entries", () => {
+test("cohosts deep links retain their return segment and profiles open the native editor", () => {
   const path = "/events/e%2Fid/operations/cohosts";
   assert.deepEqual(appRouteParams(path), ["id"]);
   assert.equal(isPrivateMobileRoute(path), true);
@@ -82,7 +82,7 @@ test("cohosts deep links retain their return segment and profiles retain the PC-
   const route = readFileSync("app/events/[id]/operations/cohosts.tsx", "utf8");
   assert.match(route, /withOrbitPrivateRoute\(withOnlineOnlyRoute\(NsHostCohostsScreen\)\)/u);
   for (const file of ["app/events/center/profiles.tsx", "app/events/center/profiles/[id].tsx"]) {
-    assert.match(readFileSync(file, "utf8"), /HostPcOnlyScreen/u);
+    assert.match(readFileSync(file, "utf8"), /withOrbitPrivateRoute\(withOnlineOnlyRoute\(NsHostProfilesScreen\)\)/u);
   }
 });
 

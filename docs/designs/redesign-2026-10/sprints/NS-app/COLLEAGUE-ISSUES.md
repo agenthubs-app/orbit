@@ -53,3 +53,14 @@ App 申込設定第一次公开时，先用活动版本发布活动，再用 set
 ## 9. 门禁看不出行内粗体（2026-12-04，E4c 复核发现）
 
 E4c 的 4 处行内粗体（「1件」「半分」「4割」及真实页的「{n}件」）App 画成了常规字重，门禁仍 PASS：[raster] 归因只比位移和墨点数，粗细差几个百分点的墨点被当成栅格差。我是看三联图才发现的，已修（`NsText` 的标点压缩只处理直接的字符串子节点，所以粗体段要用数组而不是 Fragment 传入）。**以后每批复核都要对照画板源码里的 `<b>` 逐处看截图**；门禁脚本以后最好加一条墨点比 / 笔画宽度阈值（共用工具，未改）。
+
+## 10. N1 省略号：剩余 14 处 >1px，及真机性能待看（2026-12-04）
+
+- N1 把共用 `NsText` 的尾部省略号改为 JS 测量 + Inter「…」（`src/ns/NsText.tsx`、`src/ns/ns-text-ellipsis.ts`，`shared:` 提交 `deab75d76`），31 套 910 区域：通过 784 → 815，新增失败 0。
+- 仍 >1px 的 14 个省略号：**A2 人脈分析**板 6 共 10 个（主机的页，原有行高 / 列宽差）、**C4 プラン**板 24 浅深各 1 个（我下一批 C4 处理）、**Host People** 板 60 浅深各 1 个（该页 `PeopleAnswerLine` 自己预截断，我之后修）。证据 `/Volumes/ORICO/Dev/orbit-ns-colleague/gate/N1-final-kern/`。
+- **请主机注意**：合并后你们在做的页（A2、settings、inbox 等）只要用 `NsText numberOfLines`，iOS 上都会走新逻辑，门禁请按新共用层复跑。
+- **性能**：每个会截断的 `NsText` 先透明排一次，再用二分法量最长可放前缀（约 log₂(字数) 轮排版），宽度变了会重量。模拟器未见卡顿；TestFlight 前要在真机上看长名单（参加者、人脈一览）首屏和滚动。
+
+## 11. 主机 G1 提交新增写死文字（2026-12-04 合并时发现）
+
+合并 `origin/chat-agent` 后，`tests/no-hardcoded-copy.test.ts` 多了一条：`src/ns/pages/meeting-detail/meeting-detail-model.ts: 8 > 0`，来自主机 `27e46fbbc`（G1 引导 / 面談確認 / meeting-detail）。主机的范围，我没改。**请主机**把这 8 处文字移进 `src/i18n/<locale>/`。

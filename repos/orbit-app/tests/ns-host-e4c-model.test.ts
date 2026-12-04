@@ -47,11 +47,12 @@ test("cohost role changes keep the selected revision and require a trimmed reaso
   assert.equal(memberWrite({ ...member, role: "owner" }, "remove", "Reason"), null);
 });
 
-test("organizer profile production routes still use the PC handoff", async () => {
+test("organizer profile production routes open the native editor (user 12-04)", async () => {
   const { readFileSync } = await import("node:fs");
   for (const route of ["profiles.tsx", "profiles/[id].tsx"]) {
     const source = readFileSync(new URL(`../app/events/center/${route}`, import.meta.url), "utf8");
-    assert.match(source, /HostPcOnlyScreen/);
+    assert.match(source, /withOrbitPrivateRoute\(withOnlineOnlyRoute\(NsHostProfilesScreen\)\)/);
+    assert.doesNotMatch(source, /HostPcOnlyScreen/);
   }
   const { profileVisibilityLabel } = await import("../src/ns/pages/host-profiles/profile-model");
   assert.equal(profileVisibilityLabel("link_only", "ja"), "リンクを知っている人");

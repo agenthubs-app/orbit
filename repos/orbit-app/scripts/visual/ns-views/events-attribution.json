@@ -38,6 +38,7 @@
  "ev-going-end-dark-tab": {},
  "ev-filter-light-sheet": {
   "5": "[raster] 3x 原图带 5（区域 y=450–540 设备像素；design 原图 y=1617–1707、App 原图 y=1617–1707），15 个可见字形绝对墨迹四边最大差 1 设备像素。已看 triptych。逐字／完整连通分量量法、CSS 遮罩色合成、原图哈希及字体覆盖证据见 events-raster-3x.json 和证据 events-band-review.json。筛选普通文字 2px 与导航不豁免。",
+  "8": "[raster] 3x 带 8，design 和 App 原图 y=1887–1977。主题首行 5 个 chip 逐项量字形及外沿，四边最大差 1 设备像素，双向最近前景均在 1 像素内。已看 triptych。见 N1-js-a2/events-filter-ink-3x.json 和 events-filter-edges-3x.json。",
   "9": "[raster] 3x 原图带 9（区域 y=810–900 设备像素；design 原图 y=1977–2067、App 原图 y=1977–2067），17 个可见字形绝对墨迹四边最大差 1 设备像素。已看 triptych。逐字／完整连通分量量法、CSS 遮罩色合成、原图哈希及字体覆盖证据见 events-raster-3x.json 和证据 events-band-review.json。筛选普通文字 2px 与导航不豁免。"
  },
  "ev-filter-dark-page": {
@@ -45,10 +46,12 @@
  },
  "ev-filter-dark-sheet": {
   "5": "[raster] 3x 原图带 5（区域 y=450–540 设备像素；design 原图 y=1617–1707、App 原图 y=1617–1707），15 个可见字形绝对墨迹四边最大差 1 设备像素。已看 triptych。逐字／完整连通分量量法、CSS 遮罩色合成、原图哈希及字体覆盖证据见 events-raster-3x.json 和证据 events-band-review.json。筛选普通文字 2px 与导航不豁免。",
+  "8": "[raster] 3x 带 8，design 和 App 原图 y=1887–1977。主题首行 5 个 chip 逐项量字形及外沿，四边最大差 1 设备像素，双向最近前景均在 1 像素内。已看 triptych。见 N1-js-a2/events-filter-ink-3x.json 和 events-filter-edges-3x.json。",
   "9": "[raster] 3x 原图带 9（区域 y=810–900 设备像素；design 原图 y=1977–2067、App 原图 y=1977–2067），17 个可见字形绝对墨迹四边最大差 1 设备像素。已看 triptych。逐字／完整连通分量量法、CSS 遮罩色合成、原图哈希及字体覆盖证据见 events-raster-3x.json 和证据 events-band-review.json。筛选普通文字 2px 与导航不豁免。"
  },
  "ev-fresh-light-page": {
   "12": "[raster] 活动卡正文（标题 / 时间地点 / 事实 / 参加人数 · 主催）：元素位置与尺寸一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.002，均在 1 个设备像素内），差在字形 / 圆边 / 阴影的抗锯齿与亚像素取整（外壳 G 复测 2026-11-30）",
+  "13": "[raster] 3x 带 13，design y=1302–1392、App y=1311–1401。首张活动卡日期、地点和参加信息分行取墨迹，四边偏差 0 设备像素，双向最近前景均在 1 像素内。已看 triptych。见 N1-js-a3/events-fresh-ink-3x.json。",
   "15": "[raster] 3x 原图带 15（区域 y=1350–1440 设备像素；design 原图 y=1482–1572、App 原图 y=1491–1581），13 个可见字形绝对墨迹四边最大差 2 设备像素；仅「日中创新创业协会」含 JP 字库缺失的创／业／协，触发简体系统回退，按模板 ≤2px 例外；其他字形 ≤1px。已看 triptych。逐字／完整连通分量量法、CSS 遮罩色合成、原图哈希及字体覆盖证据见 events-raster-3x.json 和证据 events-band-review.json。筛选普通文字 2px 与导航不豁免。",
   "21": "[raster] 3x 原图带 21（区域 y=1890–1980 设备像素；design 原图 y=2022–2112、App 原图 y=2031–2121），18 个可见字形绝对墨迹四边最大差 1 设备像素。已看 triptych。逐字／完整连通分量量法、CSS 遮罩色合成、原图哈希及字体覆盖证据见 events-raster-3x.json 和证据 events-band-review.json。筛选普通文字 2px 与导航不豁免。",
   "22": "[raster] 3x 原图带 22（区域 y=1980–2070 设备像素；design 原图 y=2112–2202、App 原图 y=2121–2211），36 个可见字形绝对墨迹四边最大差 1 设备像素。已看 triptych。逐字／完整连通分量量法、CSS 遮罩色合成、原图哈希及字体覆盖证据见 events-raster-3x.json 和证据 events-band-review.json。筛选普通文字 2px 与导航不豁免。"

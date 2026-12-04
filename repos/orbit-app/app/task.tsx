@@ -6,12 +6,11 @@ import { withOrbitPrivateRoute } from "../src/components/OrbitRouteAccessBoundar
 import { NsTaskCalendarScreen } from "../src/ns/pages/task-calendar/NsTaskCalendarScreen";
 import { NsTaskScreen } from "../src/ns/pages/task/NsTaskScreen";
 import { TaskScreen } from "../src/screens/task/TaskScreen";
-import { TodoSuggestionsPage } from "../src/screens/todo/TodoScreen";
 
 const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
 
-// Calendar is a secondary NS page. Plan/memo and suggestion links retain their
-// existing consumers and query parameters.
+// Schedule segments keep their existing consumers. Suggestion and decision links
+// open To-do, and an entry still opens its draft in that page session.
 function TaskRoute() {
   const focused = useIsFocused();
   const auth = useOrbitAuthSession();
@@ -23,10 +22,9 @@ function TaskRoute() {
   const ready = focused && auth.ready && auth.signedIn && server.ready && auth.actorId;
   if (seg === "calendar") return ready ? <NsTaskCalendarScreen key={scopeKey} /> : null;
   const entry = first(params.entry);
-  if (first(params.view) === "suggestions" || entry || first(params.section) === "decisions") return <TodoSuggestionsPage entry={entry} />;
   // 不在前台时卸下（不在后台读私人数据，同人脈 / イベント）。
   if (!ready) return null;
-  return <NsTaskScreen key={scopeKey} scopeKey={scopeKey} />;
+  return <NsTaskScreen key={scopeKey} scopeKey={scopeKey} {...(entry ? { entry } : {})} />;
 }
 
 export default withOrbitPrivateRoute(TaskRoute);

@@ -61,13 +61,13 @@ test.after(async()=>browser?.close());
 const task={id:'task-1',accountId:'account:one',ownerUserId:'account:one',title:'Send materials',category:'other',status:'open',priority:'normal',source:'manual',createdAt:'2026-12-01T00:00:00Z',updatedAt:'2026-12-01T00:00:00Z'};
 async function open(t:{after(fn:()=>Promise<void>):void},patch:Record<string,unknown>={}){const p=await openScenario(browser,script,{tasks:[task],...patch});p.setDefaultTimeout(2000);t.after(()=>p.close());return p;}
 const writes=(p:any)=>p.evaluate(()=>(window as any).writes??[]);
-test('old suggestion and decision addresses render the new Task page',{skip:'C3 route cutover awaits the required Home gate; see task-todo-report.json'},async t=>{
+test('old suggestion and decision addresses render the new Task page',async t=>{
  for(const params of [{view:'suggestions'},{section:'decisions'}]){const p=await open(t,{params});await p.getByTestId('ns-task').waitFor();assert.equal(await p.getByTestId('legacy-suggestions').count(),0);}
 });
-test('entry opens a new manual draft; close and reopen retain only this page session',{skip:'C3 route cutover awaits the required Home gate; see task-todo-report.json'},async t=>{
+test('entry opens a new manual draft; close and reopen retain only this page session',async t=>{
  const move={key:'agent_signal:s1',source:'agent_signal',sourceId:'s1',titlePreview:'Write an email',createdAt:task.createdAt,draftAvailable:false};
  const p=await open(t,{params:{entry:move.key},moves:[move]});await p.getByRole('textbox',{name:'本文',exact:true}).fill('Keep my draft');await p.getByRole('button',{name:'下書きを保存',exact:true}).click();
- await p.getByRole('button',{name:/Task/u}).first().click();await p.getByRole('button',{name:'下書きを開く',exact:true}).click();assert.equal(await p.getByRole('textbox',{name:'本文',exact:true}).inputValue(),'Keep my draft');assert.deepEqual(await writes(p),[]);
+ await p.getByRole('button',{name:'タスク',exact:true}).first().click();await p.getByRole('button',{name:'下書きを開く',exact:true}).click();assert.equal(await p.getByRole('textbox',{name:'本文',exact:true}).inputValue(),'Keep my draft');assert.deepEqual(await writes(p),[]);
 });
 test('related tasks open a note only after confirmed completion and skip keeps undo',async t=>{
  const p=await open(t,{tasks:[{...task,relatedContactId:'c1'}]});await p.getByRole('checkbox',{name:'完了 Send materials',exact:true}).click();await p.getByRole('textbox',{name:'ひとこと（任意）',exact:true}).waitFor();assert.equal((await writes(p))[0]?.body.action,'complete');
@@ -84,7 +84,7 @@ test('lifecycle rows open the follow form without PATCHing a normal task',async 
  const p=await open(t,{tasks:[],followups:[{itemKey:'f1',connectionId:'conn:1',taskId:'follow:1',contactId:'c1',contactNamePreview:'Maya',titlePreview:'Follow Maya',dueAt:at,status:'open'}],responses:{'/api/connections/conn%3A1/lifecycle':{snapshot:{connection:{...identity,stage:'needs_follow_up',activeGoal:null},tasks:[{...identity,taskId:'follow:1',title:'Follow Maya',dueAt:at,status:'open',purpose:'follow_up'}]}}}});
  await p.getByRole('checkbox',{name:'完了 Follow Maya',exact:true}).click();await p.getByRole('button',{name:'完了して次へ',exact:true}).waitFor();assert.deepEqual(await writes(p),[]);
 });
-test('unfocused task routes mount neither the page nor a draft',{skip:'C3 route cutover awaits the required Home gate; see task-todo-report.json'},async t=>{
+test('unfocused task routes mount neither the page nor a draft',async t=>{
  const p=await open(t,{focused:false,params:{entry:'agent_signal:s1'}});assert.equal(await p.getByTestId('ns-task').count(),0);assert.equal(await p.getByTestId('legacy-suggestions').count(),0);assert.deepEqual(await writes(p),[]);
 });
 

@@ -660,4 +660,13 @@ export const hostNs = {
   "hostNs.setup.categoryIndustry": "業界",
   "hostNs.setup.categoryDay": "当日",
   "hostNs.cohosts.cancelAdmission": "参加の取り消し",
+  "hostNs.profiles.newTitle": "新しい主催者ページ",
+  "hostNs.profiles.empty": "主催者ページはまだありません",
+  "hostNs.profiles.failed": "読み込めませんでした",
+  "hostNs.profiles.saving": "保存中",
+  "hostNs.profiles.saved": "保存しました",
+  "hostNs.profiles.invalid": "名前・URL・紹介文を確認してください",
+  "hostNs.profiles.slugTaken": "この URL は使われています",
+  "hostNs.profiles.sample": "サンプルは変更できません",
+  "hostNs.profiles.saveError": "保存できませんでした。もう一度お試しください。",
 } as const;

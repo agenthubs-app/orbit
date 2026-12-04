@@ -88,6 +88,8 @@ export async function extractReadCalls(root: string): Promise<{ calls: Call[]; i
     'src/hooks/useValidatedApiResource.ts',
     'src/hooks/useOrbitApiClient.ts',
     'src/hooks/useHomeDashboardClient.ts',
+    // NS E4d: envelope-only adapter. The actual POST and PUT in profiles-api.ts remain audited.
+    'src/ns/pages/host-profiles/profiles-transport.ts',
   ]);
   function symbol(node: ts.Node): ts.Symbol | undefined {
     let value = checker.getSymbolAtLocation(node);

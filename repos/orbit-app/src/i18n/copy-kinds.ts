@@ -6434,5 +6434,14 @@ export const appCopyKinds: readonly (readonly [pattern: string, kind: string])[]
   ["hostNs.setup.categoryIndustry", "label"],
   ["hostNs.setup.categoryDay", "label"],
   ["hostNs.cohosts.cancelAdmission", "label"],
+  ["hostNs.profiles.newTitle", "label"],
+  ["hostNs.profiles.empty", "label"],
+  ["hostNs.profiles.failed", "label"],
+  ["hostNs.profiles.saving", "label"],
+  ["hostNs.profiles.saved", "label"],
+  ["hostNs.profiles.invalid", "label"],
+  ["hostNs.profiles.slugTaken", "label"],
+  ["hostNs.profiles.sample", "label"],
+  ["hostNs.profiles.saveError", "sentence"],
   // NS colleague end
 ];
