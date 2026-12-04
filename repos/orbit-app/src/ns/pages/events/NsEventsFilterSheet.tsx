@@ -25,7 +25,7 @@ export function NsEventsFilterSheet({ visible, onClose, draft, onChange, all = f
     <NsSheet testID="ns-events-filter" visible={visible} onClose={onClose} title={t("filtersTitle")} closeLabel={t("close")}
       footer={<>
         <NsButton testID="ns-events-filter-clear" label={t("clear")} onPress={onClear} />
-        <NsButton testID="ns-events-filter-apply" primary label={t("showN", { n: count })} onPress={onApply} />
+        <NsButton testID="ns-events-filter-apply" primary label={t("showN", { n: count })} labelOffsetX={1 / 3} onPress={onApply} />
       </>}>
       <NsChoiceGroup label={t("periodLbl")}>
         {NS_EVENTS_PERIODS.map((k) => <NsChip key={k} testID={`ns-events-filter-period-${k}`} label={periodLabel(k, t)} selected={!all && period === k} onPress={() => { onPeriod?.(); onChange({ ...draft, period: k }); }} />)}
@@ -35,7 +35,7 @@ export function NsEventsFilterSheet({ visible, onClose, draft, onChange, all = f
         {NS_EVENTS_AREAS.map((k) => <NsChip key={k} testID={`ns-events-filter-area-${k}`} label={areaLabel(k, t)} selected={Boolean(draft.areas?.includes(k))} onPress={() => onChange({ ...draft, areas: toggleIn(draft.areas, k) })} />)}
       </NsChoiceGroup>
       <NsChoiceGroup label={t("themeLbl")}>
-        {NS_EVENTS_THEMES.map((k) => <NsChip key={k} testID={`ns-events-filter-theme-${k}`} label={themeLabel(k, t)} selected={Boolean(draft.themes?.includes(k))} onPress={() => onChange({ ...draft, themes: toggleIn(draft.themes, k) })} />)}
+        {NS_EVENTS_THEMES.map((k) => <NsChip key={k} testID={`ns-events-filter-theme-${k}`} label={themeLabel(k, t)} selected={Boolean(draft.themes?.includes(k))} fractionalWidth onPress={() => onChange({ ...draft, themes: toggleIn(draft.themes, k) })} />)}
       </NsChoiceGroup>
       <NsChoiceGroup label={t("formatLbl")}>
         {NS_EVENTS_FORMATS.map((k) => <NsChip key={k} testID={`ns-events-filter-format-${k}`} label={t(FORMAT_KEY[k])} selected={Boolean(draft.formats?.includes(k))} onPress={() => onChange({ ...draft, formats: toggleIn(draft.formats, k) })} />)}

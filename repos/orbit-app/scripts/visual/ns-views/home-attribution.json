@@ -1,8 +1,11 @@
 {
  "home-use-light-page": {
+  "8": "[raster] 3x 带 8，design y=852–942、App y=861–951。8 条白底纵剖面实测首行卡下沿差 1、次行卡上沿差 0 设备像素。中央卡间阴影 RGB 通道差最多 4 级。已看 triptych。见 N1-js-a2/home-kpi-edges-3x.json 和 N1-baseline/home-kpi-shadow-3x.json。",
+  "15": "[raster] 3x 带 15，design y=1482–1572、App y=1491–1581。逐项量勾选圈、标签、标题、日期及期限，前景四边最大差 1 设备像素，双向最近前景均在 1 像素内。已看 triptych。省略号单独逐点核验。见 N1-js-a2/home-todo-ink-3x.json 和 home-ellipsis-3x.json。",
   "16": "[raster] 固定 44px 单行的标签／标题／期限；带 16，3x 区域 y=1440–1530 设备像素，逐字前景四边比较 16 个字形，最大差 1 设备像素；勾选圈四边差 0。原图已对齐 App +3pt，并看 triptych。省略号未归因。量法、逐字坐标及原图哈希见 home-44px-raster-3x.json。"
  },
  "home-use-dark-page": {
+  "15": "[raster] 3x 带 15，design y=1482–1572、App y=1491–1581。逐项量勾选圈、标签、标题、日期及期限，前景四边最大差 1 设备像素，双向最近前景均在 1 像素内。已看 triptych。省略号单独逐点核验。见 N1-js-a2/home-todo-ink-3x.json 和 home-ellipsis-3x.json。",
   "16": "[raster] 固定 44px 单行的标签／标题／期限；带 16，3x 区域 y=1440–1530 设备像素，逐字前景四边比较 16 个字形，最大差 1 设备像素；勾选圈四边差 0。原图已对齐 App +3pt，并看 triptych。省略号未归因。量法、逐字坐标及原图哈希见 home-44px-raster-3x.json。"
  },
  "home-use-mid-light-page": {
@@ -73,15 +76,21 @@
   "23": "[raster] 3x 原图带 23（区域 y=2070–2160 设备像素；原图 design y=3282–3372、App y=2211–2301），28 个可见字形的绝对墨迹四边最大偏差 1 设备像素。已看 triptych；前景阈值与逐字／连通分量量法、修正邻字碎片的记录及原图哈希见 home-text-frame-raster-3x.json 与证据 home-band-review.json。省略号及导航未豁免。"
  },
  "home-venue-pre-light-page": {
+  "11": "[raster] 3x 带 11，design y=1122–1212、App y=1131–1221。8 条白底纵剖面实测首行卡下沿差 1、次行卡上沿差 0 设备像素。中央卡间阴影 RGB 通道差最多 4 级。已看 triptych。见 N1-js-a2/home-kpi-edges-3x.json 和 N1-baseline/home-kpi-shadow-3x.json。",
+  "18": "[raster] 3x 带 18，design y=1752–1842、App y=1761–1851。逐项量勾选圈、标签、标题、日期及期限，前景四边最大差 1 设备像素，双向最近前景均在 1 像素内。已看 triptych。省略号单独逐点核验。见 N1-js-a2/home-todo-ink-3x.json 和 home-ellipsis-3x.json。",
   "19": "[raster] 固定 44px 单行的标签／标题／期限；带 19，3x 区域 y=1710–1800 设备像素，逐字前景四边比较 16 个字形，最大差 1 设备像素；勾选圈四边差 0。原图已对齐 App +3pt，并看 triptych。省略号未归因。量法、逐字坐标及原图哈希见 home-44px-raster-3x.json。"
  },
  "home-venue-pre-dark-page": {
+  "18": "[raster] 3x 带 18，design y=1752–1842、App y=1761–1851。逐项量勾选圈、标签、标题、日期及期限，前景四边最大差 1 设备像素，双向最近前景均在 1 像素内。已看 triptych。省略号单独逐点核验。见 N1-js-a2/home-todo-ink-3x.json 和 home-ellipsis-3x.json。",
   "19": "[raster] 固定 44px 单行的标签／标题／期限；带 19，3x 区域 y=1710–1800 设备像素，逐字前景四边比较 16 个字形，最大差 1 设备像素；勾选圈四边差 0。原图已对齐 App +3pt，并看 triptych。省略号未归因。量法、逐字坐标及原图哈希见 home-44px-raster-3x.json。"
  },
  "home-venue-in-light-page": {
+  "11": "[raster] 3x 带 11，design y=1122–1212、App y=1131–1221。8 条白底纵剖面实测首行卡下沿差 1、次行卡上沿差 0 设备像素。中央卡间阴影 RGB 通道差最多 4 级。已看 triptych。见 N1-js-a2/home-kpi-edges-3x.json 和 N1-baseline/home-kpi-shadow-3x.json。",
+  "18": "[raster] 3x 带 18，design y=1752–1842、App y=1761–1851。逐项量勾选圈、标签、标题、日期及期限，前景四边最大差 1 设备像素，双向最近前景均在 1 像素内。已看 triptych。省略号单独逐点核验。见 N1-js-a2/home-todo-ink-3x.json 和 home-ellipsis-3x.json。",
   "19": "[raster] 固定 44px 单行的标签／标题／期限；带 19，3x 区域 y=1710–1800 设备像素，逐字前景四边比较 16 个字形，最大差 1 设备像素；勾选圈四边差 0。原图已对齐 App +3pt，并看 triptych。省略号未归因。量法、逐字坐标及原图哈希见 home-44px-raster-3x.json。"
  },
  "home-venue-in-dark-page": {
+  "18": "[raster] 3x 带 18，design y=1752–1842、App y=1761–1851。逐项量勾选圈、标签、标题、日期及期限，前景四边最大差 1 设备像素，双向最近前景均在 1 像素内。已看 triptych。省略号单独逐点核验。见 N1-js-a2/home-todo-ink-3x.json 和 home-ellipsis-3x.json。",
   "19": "[raster] 固定 44px 单行的标签／标题／期限；带 19，3x 区域 y=1710–1800 设备像素，逐字前景四边比较 16 个字形，最大差 1 设备像素；勾选圈四边差 0。原图已对齐 App +3pt，并看 triptych。省略号未归因。量法、逐字坐标及原图哈希见 home-44px-raster-3x.json。"
  },
  "home-fresh-mid-light-page": {
@@ -95,10 +104,13 @@
   "19": "[raster] 紹介カード名片：元素位置与尺寸一致（墨迹行位置差 0.00pt、列位置差 0.00pt，墨迹量比 1.000，均在 1 个设备像素内），差在字形 / 圆边 / 阴影的抗锯齿与亚像素取整（外壳 G 复测 2026-11-30）"
  },
  "home-noplan-light-page": {
+  "11": "[raster] 3x 带 11，design y=1122–1212、App y=1131–1221。8 条白底纵剖面实测首行卡下沿差 1、次行卡上沿差 0 设备像素。中央卡间阴影 RGB 通道差最多 4 级。已看 triptych。见 N1-js-a2/home-kpi-edges-3x.json 和 N1-baseline/home-kpi-shadow-3x.json。",
+  "18": "[raster] 3x 带 18，design y=1752–1842、App y=1761–1851。逐项量勾选圈、标签、标题、日期及期限，前景四边最大差 1 设备像素，双向最近前景均在 1 像素内。已看 triptych。省略号单独逐点核验。见 N1-js-a2/home-todo-ink-3x.json 和 home-ellipsis-3x.json。",
   "19": "[raster] 固定 44px 单行的标签／标题／期限；带 19，3x 区域 y=1710–1800 设备像素，逐字前景四边比较 16 个字形，最大差 1 设备像素；勾选圈四边差 0。原图已对齐 App +3pt，并看 triptych。省略号未归因。量法、逐字坐标及原图哈希见 home-44px-raster-3x.json。",
   "21": "[raster] 固定 44px 单行的标签／标题／期限；带 21，3x 区域 y=1890–1980 设备像素，逐字前景四边比较 18 个字形，最大差 1 设备像素；勾选圈四边差 0。原图已对齐 App +3pt，并看 triptych。省略号未归因。量法、逐字坐标及原图哈希见 home-44px-raster-3x.json。"
  },
  "home-noplan-dark-page": {
+  "18": "[raster] 3x 带 18，design y=1752–1842、App y=1761–1851。逐项量勾选圈、标签、标题、日期及期限，前景四边最大差 1 设备像素，双向最近前景均在 1 像素内。已看 triptych。省略号单独逐点核验。见 N1-js-a2/home-todo-ink-3x.json 和 home-ellipsis-3x.json。",
   "19": "[raster] 固定 44px 单行的标签／标题／期限；带 19，3x 区域 y=1710–1800 设备像素，逐字前景四边比较 16 个字形，最大差 1 设备像素；勾选圈四边差 0。原图已对齐 App +3pt，并看 triptych。省略号未归因。量法、逐字坐标及原图哈希见 home-44px-raster-3x.json。",
   "21": "[raster] 固定 44px 单行的标签／标题／期限；带 21，3x 区域 y=1890–1980 设备像素，逐字前景四边比较 18 个字形，最大差 1 设备像素；勾选圈四边差 0。原图已对齐 App +3pt，并看 triptych。省略号未归因。量法、逐字坐标及原图哈希见 home-44px-raster-3x.json。"
  },
@@ -106,7 +118,8 @@
   "0": "[raster] 3x 原图带 0（区域 y=0–90 设备像素；原图 design y=1941–2031、App y=450–540），18 个可见字形的绝对墨迹四边最大偏差 1 设备像素。已看 triptych；前景阈值与逐字／连通分量量法、修正邻字碎片的记录及原图哈希见 home-text-frame-raster-3x.json 与证据 home-band-review.json。省略号及导航未豁免。",
   "7": "[raster] 3x 原图带 7（区域 y=630–720 设备像素；原图 design y=2571–2661、App y=1080–1170），59 个可见字形的绝对墨迹四边最大偏差 1 设备像素。已看 triptych；前景阈值与逐字／连通分量量法、修正邻字碎片的记录及原图哈希见 home-text-frame-raster-3x.json 与证据 home-band-review.json。省略号及导航未豁免。",
   "8": "[raster] 3x 原图带 8（区域 y=720–810 设备像素；原图 design y=2661–2751、App y=1170–1260），55 个可见字形的绝对墨迹四边最大偏差 1 设备像素。已看 triptych；前景阈值与逐字／连通分量量法、修正邻字碎片的记录及原图哈希见 home-text-frame-raster-3x.json 与证据 home-band-review.json。省略号及导航未豁免。",
-  "9": "[raster] 活动横滑卡文字：元素位置与尺寸一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.001，均在 1 个设备像素内），差在字形 / 圆边 / 阴影的抗锯齿与亚像素取整（外壳 G 复测 2026-11-30）"
+  "9": "[raster] 活动横滑卡文字：元素位置与尺寸一致（墨迹行位置差 0.00pt、列位置差 0.33pt，墨迹量比 1.001，均在 1 个设备像素内），差在字形 / 圆边 / 阴影的抗锯齿与亚像素取整（外壳 G 复测 2026-11-30）",
+  "11": "[raster] 3x 带 11，design y=2931–3021、App y=1440–1530。封面、日期、卡沿前景四边差 0，iOrbit 标记和六字母逐组四边差至多 1 设备像素。两轮 App 带像素相同，设计的 iOrbit 抗锯齿有轻微变化。已看三张裁图。见 N1-final/home-noplan-mid-light-band11-3x.json。"
  },
  "home-noplan-mid-dark-page": {
   "0": "[raster] 3x 原图带 0（区域 y=0–90 设备像素；原图 design y=1941–2031、App y=450–540），18 个可见字形的绝对墨迹四边最大偏差 1 设备像素。已看 triptych；前景阈值与逐字／连通分量量法、修正邻字碎片的记录及原图哈希见 home-text-frame-raster-3x.json 与证据 home-band-review.json。省略号及导航未豁免。",

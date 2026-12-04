@@ -136,7 +136,9 @@ export function NsDecisionCard({ rows, testID }: { rows: readonly NsDecisionRowD
     <NsCard {...(testID ? { testID } : {})} style={s.list}>
       {rows.map((r) => (
         <View key={r.key} style={s.row}>
-          <View style={s.ic}><AnyIcon name={r.icon} size={15} color={dark ? c.acc : c.accInk} /></View>
+          <View style={s.ic}>
+            <View style={s.decisionGlyph}><AnyIcon name={r.icon} size={15} color={dark ? c.acc : c.accInk} /></View>
+          </View>
           <View style={s.main}>
             <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.rowTitle}>{r.title}</NsText>
             <View style={s.line20}><NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.small2, s.shrink]}>{r.sub}</NsText></View>
@@ -328,6 +330,7 @@ const useStyles = createNsStyles((c, dark) => {
     list: { paddingVertical: 12, paddingHorizontal: 14 },
     row: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9, minHeight: 60 },
     ic: { width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: c.accSoft },
+    decisionGlyph: { transform: [{ translateX: 1 / 3 }, { translateY: 1 / 3 }] },
     main: { flex: 1, minWidth: 0, gap: 2 },
     rowTitle: { color: c.ink, fontSize: 14, lineHeight: 20, fontWeight: "600" },
     lineCard: { flexDirection: "row", alignItems: "center", gap: 8, height: 48, paddingHorizontal: 14 },
