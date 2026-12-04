@@ -273,6 +273,7 @@ const integratedFeatureRoutes = [
   "/showcase/ns/network-add",
   "/showcase/ns/network-analysis",
   "/showcase/ns/home",
+  "/showcase/ns/home-edit",
   "/showcase/ns/event-detail",
   "/showcase/ns/events",
   "/showcase/ns/app-diff",

@@ -242,6 +242,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/showcase/ns/onboarding.tsx', path: '/showcase/ns/onboarding', title: 'NS 新用户引导像素门禁页（G1 画板 15–23）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/settings.tsx', path: '/showcase/ns/settings', title: 'NS 设定像素门禁页（D3a 画板 49–61）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/settings-profile.tsx', path: '/showcase/ns/settings-profile', title: 'NS 設定一覧・プロフィール像素门禁页（G2 画板 43–48）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/home-edit.tsx', path: '/showcase/ns/home-edit', title: 'NS ホームを編集・追加ウィジェット像素门禁页（G2b 画板 41・42・86–90）', classification: 'device-only', reads: '内置示例（封面图读 Pexels 网图）', offline: '照常显示示例（封面图需联网）' },
   { file: 'app/showcase/ns/public.tsx', path: '/showcase/ns/public', title: 'NS 主办方公开页像素门禁页（E2 画板 28–33）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
   { file: 'app/showcase/ns/start.tsx', path: '/showcase/ns/start', title: 'NS 起步像素门禁页（E2 画板 24–27）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/host-checkin.tsx', path: '/showcase/ns/host-checkin', title: 'NS 受付像素门禁页（E4b 画板 65–67）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },

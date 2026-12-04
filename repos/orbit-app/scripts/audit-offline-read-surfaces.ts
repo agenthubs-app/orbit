@@ -44,6 +44,11 @@ const computedPathFamilies: Readonly<Record<string, readonly string[]>> = {
     '/api/agent/actions/:id/accept', '/api/agent/actions/:id/dismiss', '/api/agent/plans/v2/pending/:id/accept',
     '/api/agent/plans/v2/pending/:id/dismiss', '/api/task-suggestions/:id/accept', '/api/task-suggestions/:id/dismiss',
   ],
+  // G2b: home 判断待ち accept goes through the same To-do decision builders (accept only; dismiss is the builders' other branch).
+  'src/ns/pages/home-edit/home-decide.ts:10': [
+    '/api/agent/actions/:id/accept', '/api/agent/actions/:id/dismiss', '/api/agent/plans/v2/pending/:id/accept',
+    '/api/agent/plans/v2/pending/:id/dismiss', '/api/task-suggestions/:id/accept', '/api/task-suggestions/:id/dismiss',
+  ],
 };
 
 // 这些 transport 调用点在运行时从不指向 Orbit API，因而没有可登记的读取面。

@@ -90,7 +90,7 @@ export interface NsMiniStat {
 }
 
 /** .mw-mini.q2：两列小数字卡（标签 · 22 数字 + 单位 · 18 高迷你柱 · 一行）。 */
-export function NsMiniStats({ items }: { items: readonly NsMiniStat[] }) {
+export function NsMiniStats({ items, compact = false }: { items: readonly NsMiniStat[]; /** G2b 編集モード：只画标签 + 数字（不画迷你柱与下行）。 */ compact?: boolean }) {
   const { s } = useStyles();
   const rows: NsMiniStat[][] = [];
   for (let i = 0; i < items.length; i += 2) rows.push(items.slice(i, i + 2));
@@ -99,8 +99,8 @@ export function NsMiniStats({ items }: { items: readonly NsMiniStat[] }) {
       {rows.map((row, r) => {
         // 有涨跌胶囊的格：胶囊按基线放进 20 的行，行盒撑到 20.5（Chrome 实测），同一行的格一起拉高。
         // 第一行 117.5 高时第二行落在 x.5：Chrome 把第二行的卡对齐到下一个整点、高度少 0.5（总高不变），这里照做。
-        const pill = row.some((it) => it.sub.kind === "up");
-        const afterHalf = r > 0 && rows[r - 1]!.some((it) => it.sub.kind === "up");
+        const pill = !compact && row.some((it) => it.sub.kind === "up");
+        const afterHalf = !compact && r > 0 && rows[r - 1]!.some((it) => it.sub.kind === "up");
         return (
           <View key={r} style={[s.miniRow, afterHalf && { marginTop: 0.5 }]}>
             {row.map((it) => (
@@ -112,12 +112,12 @@ export function NsMiniStats({ items }: { items: readonly NsMiniStat[] }) {
                   <NsText maxFontSizeMultiplier={1} style={s.miniNum}>{it.value}</NsText>
                   {it.unit ? <NsText maxFontSizeMultiplier={1} style={s.miniUnit}>{it.unit}</NsText> : null}
                 </View>
-                <NsMiniBars values={it.bars} />
-                <View style={[s.miniSub, pill && !afterHalf && { height: 20.5 }]}>
+                {compact ? null : <NsMiniBars values={it.bars} />}
+                {compact ? null : <View style={[s.miniSub, pill && !afterHalf && { height: 20.5 }]}>
                   {it.sub.kind === "up"
                     ? <><NsDeltaPill value={it.sub.n} />{it.sub.tail ? <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={[s.small2, s.pillTail]}>{it.sub.tail}</NsText> : null}</>
                     : <NsText maxFontSizeMultiplier={1} numberOfLines={1} style={s.small2}>{it.sub.text}</NsText>}
-                </View>
+                </View>}
               </UiPressable>
             ))}
           </View>
