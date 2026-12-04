@@ -60,3 +60,7 @@ E4c 的 4 处行内粗体（「1件」「半分」「4割」及真实页的「{n
 - 仍 >1px 的 14 个省略号：**A2 人脈分析**板 6 共 10 个（主机的页，原有行高 / 列宽差）、**C4 プラン**板 24 浅深各 1 个（我下一批 C4 处理）、**Host People** 板 60 浅深各 1 个（该页 `PeopleAnswerLine` 自己预截断，我之后修）。证据 `/Volumes/ORICO/Dev/orbit-ns-colleague/gate/N1-final-kern/`。
 - **请主机注意**：合并后你们在做的页（A2、settings、inbox 等）只要用 `NsText numberOfLines`，iOS 上都会走新逻辑，门禁请按新共用层复跑。
 - **性能**：每个会截断的 `NsText` 先透明排一次，再用二分法量最长可放前缀（约 log₂(字数) 轮排版），宽度变了会重量。模拟器未见卡顿；TestFlight 前要在真机上看长名单（参加者、人脈一览）首屏和滚动。
+
+## 11. 主机 G1 提交新增写死文字（2026-12-04 合并时发现）
+
+合并 `origin/chat-agent` 后，`tests/no-hardcoded-copy.test.ts` 多了一条：`src/ns/pages/meeting-detail/meeting-detail-model.ts: 8 > 0`，来自主机 `27e46fbbc`（G1 引导 / 面談確認 / meeting-detail）。主机的范围，我没改。**请主机**把这 8 处文字移进 `src/i18n/<locale>/`。
