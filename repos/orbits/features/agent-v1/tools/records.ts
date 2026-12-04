@@ -144,14 +144,71 @@ export async function listNotes(turn: ToolTurn, args: Args): Promise<ListResult>
   const from = boundOf(args.from, turn.timeZone, "from");
   const to = boundOf(args.to, turn.timeZone, "to");
   const ids = idsOf(args.in_ids, "memo");
+  const whole = bool(args.whole_history) === true;
   const full: RecordSpec = {
-    ...spec,
+    ...(whole && !str(args.order) ? base(MEMO_DOMAIN, { order: "oldest" }) : spec),
     ...(contains.length ? { contains } : {}),
     ...(text ? { text: { paths: "search_text", value: text } } : {}),
     ...(from || to ? { range: { paths: [NOTE("createdAt")], ...(from ? { from } : {}), ...(to ? { to } : {}) } } : {}),
     ...(ids ? { ids } : {}),
   };
+  if (whole && !bool(args.count_only)) return wholeHistory(turn, full, args);
   return listResult(turn, "list_notes", await pageOf(turn, MEMO_DOMAIN, full, args));
+}
+
+/** v4a (P4): what one call of a whole history may hold (the loop's result limit is 12 000 characters). */
+const WHOLE_CHARS = 10_500;
+
+/**
+ * v4a (P4): "the whole history" — code reads page after page in time order (oldest first unless order is given) until
+ * the result is full, each note short (its day, title, people and the first words of its body), and says how many of
+ * the total it read; next_cursor reads on from there. The model used to read one page and answer as if it were all.
+ */
+async function wholeHistory(turn: ToolTurn, spec: RecordSpec, args: Args): Promise<ListResult> {
+  const items: Record<string, unknown>[] = [];
+  const views: RecordView[] = [];
+  let cursor = str(args.cursor);
+  let total = 0;
+  let next: string | null = null;
+  let size = 0;
+  let withheld = 0;
+  let seen = decodeCursor(cursor)?.seen ?? 0;
+  for (let guard = 0; guard < 20; guard += 1) {
+    const page = await pageOf(turn, MEMO_DOMAIN, spec, { cursor, limit: PAGE_MAX.memo });
+    total = page.total;
+    withheld = page.withheld ?? 0;
+    let full = false;
+    for (const [index, view] of page.views.entries()) {
+      const item = compact(await itemOf(turn, view));
+      const short = compact({ ...item, body: typeof item.body === "string" && item.body.length > 90 ? `${item.body.slice(0, 90)}…` : item.body });
+      const length = JSON.stringify(short).length + 1;
+      if (size + length > WHOLE_CHARS) {
+        full = true;
+        next = page.cursors?.[index - 1] ?? cursor ?? null;
+        break;
+      }
+      size += length;
+      items.push(short);
+      views.push(view);
+      seen += 1;
+    }
+    if (full) break;
+    next = page.next;
+    if (!page.next) break;
+    cursor = page.next;
+  }
+  keepViews(turn, views);
+  turn.totals.push({ tool: "list_notes", total });
+  const done = seen >= total || !next;
+  return {
+    complete: done,
+    items,
+    next_cursor: done ? null : next,
+    total,
+    whole_history: true,
+    ...(done ? {} : { ...readSoFar(seen, total), note: `Read ${seen} of ${total} in time order (bodies shortened). Read on with next_cursor (whole_history: true) when the answer needs the rest; otherwise say in the answer that ${seen} of ${total} were read.` }),
+    ...notReadable(withheld),
+  };
 }
 
 /** Notes that record an actual interaction (who was met / called / written to, and when), by when it happened. */
@@ -215,7 +272,41 @@ export async function listTodos(turn: ToolTurn, args: Args): Promise<ListResult>
     ...(from || to ? { range: { paths: [TASK("dueAt"), TASK("plannedDate")], ...(from ? { from } : {}), ...(to ? { to } : {}) } } : {}),
     ...(ids ? { ids } : {}),
   };
-  return listResult(turn, "list_todos", await pageOf(turn, TODO_DOMAIN, full, args), { dates: TODO_DATES });
+  const page = await pageOf(turn, TODO_DOMAIN, full, args);
+  const today = status === "open" && !bool(args.overdue) && !bool(args.count_only) && !ids && !contact && !text ? await aroundToday(turn, args, page.views) : {};
+  return listResult(turn, "list_todos", page, { dates: TODO_DATES, ...today });
+}
+
+/**
+ * v4a (P4): a to-do window that holds today ("what do I have to do today") also brings today's schedule and the open
+ * to-dos due or planned in the next 3 days that the window left out — the question is about the day, and the model
+ * often read the to-dos alone.
+ */
+async function aroundToday(turn: ToolTurn, args: Args, shown: readonly RecordView[]): Promise<Record<string, unknown>> {
+  const from = boundOf(args.due_from, turn.timeZone, "from");
+  const to = boundOf(args.due_to, turn.timeZone, "to");
+  if (!from && !to) return {};
+  const day = localDay(turn.now, turn.timeZone);
+  const start = boundOf(day, turn.timeZone, "from")!;
+  if ((from && Date.parse(from) > Date.parse(start)) || (to && Date.parse(to) <= Date.parse(start))) return {};
+  const schedule = turn.unavailableKinds.has("schedule") ? { total: 0, views: [] as RecordView[] } : await scheduleOccurrences(turn, { from: day, to: day }).catch(() => ({ total: 0, views: [] as RecordView[] }));
+  const soonTo = new Date(Date.parse(start) + 4 * DAY_MS).toISOString();
+  const shownRefs = new Set(shown.map((view) => view.ref));
+  let soon: RecordView[] = [];
+  if (!to || Date.parse(to) < Date.parse(soonTo)) {
+    const spec = base(TODO_DOMAIN, {} as Partial<ReadInput>);
+    const equals = [...(spec.equals ?? [])].filter((item) => !(item.paths.length === 1 && item.paths[0].join(".") === "task.status"));
+    equals.push({ paths: [TASK("status")], value: "open" });
+    const page = await pageOf(turn, TODO_DOMAIN, { ...spec, equals, range: { from: dayAware(start, turn.timeZone), paths: [TASK("dueAt"), TASK("plannedDate")], to: dayAware(soonTo, turn.timeZone) } }, { limit: 10 });
+    soon = page.views.filter((view) => !shownRefs.has(view.ref));
+  }
+  keepViews(turn, [...schedule.views.slice(0, 10), ...soon], { list: false });
+  turn.totals.push({ tool: "list_todos.today_schedule", total: schedule.total }, { tool: "list_todos.due_within_3_days", total: soon.length });
+  return {
+    today_schedule: compact(await Promise.all(schedule.views.slice(0, 10).map((view) => itemOf(turn, view)))),
+    ...(soon.length ? { due_within_3_days: compact(await Promise.all(soon.map((view) => itemOf(turn, view)))) } : {}),
+    today_note: "The window holds today: today_schedule is what is on today; due_within_3_days are open to-dos due or planned in the next 3 days that this list left out. Mention what bears on the day in one sentence.",
+  };
 }
 
 /** How a to-do's two dates read (every to-do result says it, so a planned day is never told as a deadline). */

@@ -172,6 +172,15 @@ export function capProblems(loopSource: string): string[] {
   if (!(value("modelCalls") <= MODEL_CALL_CAP)) problems.push(`TOOL_LOOP_LIMITS.modelCalls ${value("modelCalls")} (frozen cap ${MODEL_CALL_CAP})`);
   if (!(value("toolCalls") <= 10)) problems.push(`TOOL_LOOP_LIMITS.toolCalls ${value("toolCalls")} (frozen cap 10)`);
   if (!(value("turnMs") <= 30000)) problems.push(`TOOL_LOOP_LIMITS.turnMs ${value("turnMs")} (frozen cap 30000)`);
+  // v5a (user decision 2026-12-04): the one-time extension for complex requests, when present, has its own caps
+  const extension = loopSource.match(/TOOL_LOOP_EXTENSION\s*=\s*\{([^}]*)\}/u)?.[1];
+  if (extension !== undefined) {
+    const ext = (key: string) => Number(extension.match(new RegExp(`${key}:\\s*([\\d_]+)`, "u"))?.[1]?.replaceAll("_", "") ?? NaN);
+    if (!(ext("modelCalls") <= 12)) problems.push(`TOOL_LOOP_EXTENSION.modelCalls ${ext("modelCalls")} (cap 12)`);
+    if (!(ext("toolCalls") <= 20)) problems.push(`TOOL_LOOP_EXTENSION.toolCalls ${ext("toolCalls")} (cap 20)`);
+    if (!(ext("turnMs") <= 90000)) problems.push(`TOOL_LOOP_EXTENSION.turnMs ${ext("turnMs")} (cap 90000)`);
+    if (!(ext("finalMs") >= 20000)) problems.push(`TOOL_LOOP_EXTENSION.finalMs ${ext("finalMs")} (at least 20000 left for the answer)`);
+  }
   return problems;
 }
 

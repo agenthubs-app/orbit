@@ -62,7 +62,7 @@ export type EventCardIntent =
   | { capability: typeof ATTENDANCE_UPDATE; targetId: string; expectedVersion: number; set: { eventRef: { kind: "platform" | "private"; id: string } }; shown: { from: EventShown; to: EventShown; attendedOn: string } }
   | { capability: typeof ATTENDANCE_DELETE; targetId: string; expectedVersion: number; shown: { event: EventShown; attendedOn: string } }
   | { capability: typeof SCHEDULE_CREATE; set: { title: string; startsAt: string; endsAt?: string; timeZone: string; /** AG20a: made from an all-day event — the whole day, never 00:00–00:00. */ allDay?: boolean; eventRefs?: { kind: "platform" | "private"; id: string }[]; contactIds?: string[] }; shown: { events: EventShown[]; names?: Record<string, string>; /** AG20a R6: the user's words for a zone other than their own ("伦敦时间"). */ zoneLabel?: string } }
-  | { capability: typeof SCHEDULE_UPDATE; targetId: string; set: { scope: "this_occurrence" | "whole_series"; occurrenceDate?: string; startsAt?: string; endsAt?: string; eventRefs?: { kind: "platform" | "private"; id: string }[] }; shown: { title: string; before: { startsAt: string; endsAt?: string | null }; timeZone: string; repeats?: "daily" | "weekly" | "monthly" | null; eventTitles?: { before: string[]; after: string[] } } }
+  | { capability: typeof SCHEDULE_UPDATE; targetId: string; set: { scope: "this_occurrence" | "whole_series"; occurrenceDate?: string; startsAt?: string; endsAt?: string; eventRefs?: { kind: "platform" | "private"; id: string }[]; /** agent-v1 tools v5c: the item's people as a whole list after the change. */ contactIds?: string[] }; shown: { title: string; before: { startsAt: string; endsAt?: string | null }; timeZone: string; repeats?: "daily" | "weekly" | "monthly" | null; eventTitles?: { before: string[]; after: string[] }; /** v5c: the people's names before → after (with set.contactIds). */ people?: { before: string[]; after: string[] } } }
   | { capability: typeof SCHEDULE_DELETE; targetId: string; set: { scope: "this_occurrence" | "whole_series" | "single"; occurrenceDate?: string }; shown: { title: string; startsAt: string; timeZone: string; repeats?: "daily" | "weekly" | "monthly" | null } }
   | { capability: typeof TODO_COMPLETE | typeof TODO_REOPEN | typeof TODO_DELETE; targetId: string; shown: { title: string; status: string } };
 
@@ -284,12 +284,24 @@ export function prepareEventOperation(input: { intent: EventCardIntent & { partI
       const repeats = repeatsText(shown.repeats, shown.before.startsAt, locale, shown.timeZone);
       const rows: AgentCardOperationDisplayContract["rows"][number][] = [];
       if (set.scope === "this_occurrence" && set.occurrenceDate) rows.push({ after: dayText(set.occurrenceDate, locale), field: "occurrenceDate", label: w.whichTime });
-      if (set.startsAt || set.endsAt) rows.push({ after: spanText(set.startsAt ?? shown.before.startsAt, set.endsAt ?? shown.before.endsAt, shown.timeZone), before: spanText(shown.before.startsAt, shown.before.endsAt, shown.timeZone), field: "startsAt", label: w.time });
+      if (set.startsAt || set.endsAt) {
+        const before = spanText(shown.before.startsAt, shown.before.endsAt, shown.timeZone);
+        const after = spanText(set.startsAt ?? shown.before.startsAt, set.endsAt ?? shown.before.endsAt, shown.timeZone);
+        // agent-v1 tools v5c: moved to another day — the row says both days, not the times alone (one time's day is the
+        // occurrence's, not the series' first)
+        const fromDay = set.scope === "this_occurrence" && set.occurrenceDate ? set.occurrenceDate : local(shown.before.startsAt, shown.timeZone).day;
+        const toDay = set.startsAt ? local(set.startsAt, shown.timeZone).day : fromDay;
+        const gap = locale === "en" ? " " : "";
+        rows.push(toDay !== fromDay
+          ? { after: `${dayText(toDay, locale)}${gap}${after}`, before: `${dayText(fromDay, locale)}${gap}${before}`, field: "startsAt", label: w.time }
+          : { after, before, field: "startsAt", label: w.time });
+      }
       if (set.eventRefs && shown.eventTitles) rows.push({ after: shown.eventTitles.after.join(w.join) || w.noLonger, before: shown.eventTitles.before.join(w.join) || w.none, field: "eventRefs", label: w.events });
+      if (set.contactIds && shown.people) rows.push({ after: shown.people.after.join(w.join) || w.noLonger, before: shown.people.before.join(w.join) || w.none, field: "contactIds", label: w.people });
       const note = set.scope === "this_occurrence" && repeats ? w.restUnchanged(repeats, spanText(shown.before.startsAt, shown.before.endsAt, shown.timeZone)) : set.scope === "whole_series" ? w.linksKept : undefined;
       const scope = set.scope === "this_occurrence" ? w.thisTime : set.scope === "whole_series" && repeats ? w.wholeSeries(repeats) : "";
       const target = set.scope === "this_occurrence" && set.occurrenceDate ? `${intent.targetId}:occurrence:${set.occurrenceDate}` : intent.targetId;
-      return done({ after: { ...set }, before: { endsAt: shown.before.endsAt ?? null, startsAt: shown.before.startsAt }, display: { change: "update", ...(note ? { note } : {}), record: `${w.schedule(shown.title)}${scope ? ` · ${scope}` : ""}`, rows }, payload: { patch: Object.fromEntries(Object.entries({ endsAt: set.endsAt, eventRefs: set.eventRefs, startsAt: set.startsAt }).filter(([, value]) => value !== undefined)), scheduleId: target, scope: set.scope === "this_occurrence" ? "occurrence" : set.scope === "whole_series" ? "series" : undefined, shownBefore: { ...shown.before } }, preconditions: { targetExists: true }, shown: { ...shown }, targetRef: { collection: "personal_schedule_items", id: intent.targetId } });
+      return done({ after: { ...set }, before: { endsAt: shown.before.endsAt ?? null, startsAt: shown.before.startsAt }, display: { change: "update", ...(note ? { note } : {}), record: `${w.schedule(shown.title)}${scope ? ` · ${scope}` : ""}`, rows }, payload: { patch: Object.fromEntries(Object.entries({ contactIds: set.contactIds, endsAt: set.endsAt, eventRefs: set.eventRefs, startsAt: set.startsAt }).filter(([, value]) => value !== undefined)), scheduleId: target, scope: set.scope === "this_occurrence" ? "occurrence" : set.scope === "whole_series" ? "series" : undefined, shownBefore: { ...shown.before } }, preconditions: { targetExists: true }, shown: { ...shown }, targetRef: { collection: "personal_schedule_items", id: intent.targetId } });
     }
     case SCHEDULE_DELETE: {
       const set = intent.set;

@@ -5,6 +5,8 @@
  * «我去过» from their services, the account's own only.
  */
 import type { CanonicalEventRecord } from "../../events/core/contract";
+import { ATTENDANCE_COLLECTION, PRIVATE_EVENT_COLLECTION, readAttendance, readPrivateEvent } from "../../events/private-events/records";
+import type { RecordRow, RecordSpec } from "../domains/source";
 import { eventFactsOf } from "../domains/event/read";
 import { defined } from "../domains/record-adapter";
 import type { RecordView } from "../domains/types";
@@ -177,5 +179,115 @@ export async function searchEvents(turn: ToolTurn, args: Args): Promise<ListResu
     .sort((a, b) => String(a.fields.startsAt ?? "").localeCompare(String(b.fields.startsAt ?? "")) || a.id.localeCompare(b.id));
   const result = await paged(turn, "search_events", views, args, withheld);
   const preferences = (turn.memory?.settings.enabled ? turn.memory.entries : []).filter((entry) => memoryInEffect(entry, turn) && (entry.appliesTo.includes("event.recommend") || entry.appliesTo.includes("all"))).map((entry) => ({ content: entry.content, ref: `memory:${entry.memoryId}` }));
-  return { ...result, ...(preferences.length ? { saved_event_preferences: preferences } : {}), today: localDay(turn.now, turn.timeZone) };
+  // v5a (user decision 2026-12-04, 3): an empty catalog result is said and a web search offered — never run unasked
+  const none = !views.length ? { none_note: "No public event in Orbit matches. Say so plainly and offer a web search in one sentence (要不要上网找找？ / Webで探しましょうか？ / want me to look on the web?); do not call web_search unless the user asks for it." } : {};
+  return { ...result, ...none, ...(preferences.length ? { saved_event_preferences: preferences } : {}), today: localDay(turn.now, turn.timeZone) };
+}
+
+/* ── v3b: a word search over the account's own events, matched in the query ─────────────────────────────── */
+
+/**
+ * v3b (search_records): the account's own events that hold `text`, matched in the query per kind so that only the
+ * matching records are read — registered platform events (the registration query matches the event's title, venue
+ * and description), private events (title, venue), «我去过» notes (their own note, or an event matched here; the event
+ * a matching note is about is read for its title). Records on the deny list are counted as withheld, not shown.
+ */
+export async function ownEventsMatching(turn: ToolTurn, text: string, counts: { withheld: number }): Promise<RecordView[]> {
+  const records = turn.records;
+  if (!records || !turn.scope) throw new Error("SOURCE_UNAVAILABLE");
+  const actorId = turn.input.actorId;
+  const scope = { accountId: turn.scope.accountId, workspaceId: turn.scope.workspaceId };
+  const denied = new Set(records.deniedReads?.() ?? []);
+  const words = text.toLocaleLowerCase().split(/\s+/u).filter(Boolean);
+  const out: RecordView[] = [];
+  const platform = new Map<string, CanonicalEventRecord>();
+  if (records.registeredEventIds) {
+    const ids = await records.registeredEventIds(actorId, { words });
+    const events = ids.length && records.eventsByIds ? await records.eventsByIds(ids) : [];
+    for (const event of events) {
+      if (denied.has(event.eventId)) counts.withheld += 1;
+      if (event.lifecycleState !== "published" || !visible(event, actorId, denied)) continue;
+      const view = platformView(event);
+      // a store that cannot match in the query (tests, other stores) is filtered here
+      if (!matchesText(view, text)) continue;
+      platform.set(event.eventId, event);
+      out.push({ ...view, fields: { ...view.fields, kind: "registered_platform_event" } });
+    }
+  }
+  const privateTitles = new Map<string, { title: string; startsAt?: string }>();
+  const matching = async (spec: RecordSpec, limit: number): Promise<RecordRow[]> => {
+    const counted = await records.source.count(scope, spec);
+    counts.withheld += counted.withheld ?? 0;
+    return counted.total ? (await records.source.page(scope, spec, null, limit)).filter((row) => row.userId === actorId) : [];
+  };
+  if (records.privateEvents) {
+    const rows = await matching({ collection: PRIVATE_EVENT_COLLECTION, denied: [...denied], order: { direction: "asc", paths: [["startsAt"]] }, text: { paths: [["title"], ["venue"]], value: text } }, 50);
+    for (const row of rows) {
+      const event = readPrivateEvent({ payload: row.payload, recordId: row.id, userId: row.userId }, actorId);
+      if (!event) continue;
+      privateTitles.set(event.id, { startsAt: event.startsAt, title: event.title });
+      out.push({ fields: defined({ allDay: event.allDay ? true : undefined, endsAt: event.endsAt, kind: "private_event", location: event.venue, startsAt: event.startsAt, title: event.title }), id: event.id, kind: "event", ref: `event:${event.id}`, updatedAt: event.updatedAt, version: String(event.version) });
+    }
+  }
+  if (records.attendance) {
+    const spec = (extra: Partial<RecordSpec>): RecordSpec => ({ collection: ATTENDANCE_COLLECTION, denied: [...denied], order: { direction: "desc", paths: [["attendedOn"]] }, ...extra });
+    const notes = new Map<string, RecordRow>();
+    for (const row of await matching(spec({ text: { paths: [["selfNote"]], value: text } }), 50)) notes.set(row.id, row);
+    // notes about an event matched above (at most 10 events)
+    for (const id of [...platform.keys(), ...privateTitles.keys()].slice(0, 10)) for (const row of await matching(spec({ equals: [{ paths: [["eventRef", "id"]], value: id }] }), 10)) notes.set(row.id, row);
+    for (const row of notes.values()) {
+      const note = readAttendance({ payload: row.payload, recordId: row.id, userId: row.userId }, actorId);
+      if (!note) continue;
+      let about: { title: string; startsAt?: string } | undefined;
+      if (note.eventRef.kind === "platform") {
+        let event = platform.get(note.eventRef.id);
+        if (!event && records.eventsByIds) event = (await records.eventsByIds([note.eventRef.id])).find((item) => visible(item, actorId, denied));
+        if (event) about = { startsAt: event.startsAt ?? undefined, title: event.title ?? "" };
+      } else {
+        about = privateTitles.get(note.eventRef.id);
+        if (!about && records.privateEvents?.get) {
+          const event = await records.privateEvents.get(actorId, note.eventRef.id);
+          if (event) about = { startsAt: event.startsAt, title: event.title };
+        }
+      }
+      out.push({ fields: defined({ attendedOn: note.attendedOn, dayParts: note.dayParts?.length ? [...note.dayParts] : undefined, eventRefId: note.eventRef.id, eventRefKind: note.eventRef.kind, kind: "attendance", selfNote: note.selfNote, startsAt: about?.startsAt, title: about?.title ?? "" }), id: note.id, kind: "event", ref: `event:${note.id}`, updatedAt: note.updatedAt, version: String(note.version) });
+    }
+  }
+  return out.sort((a, b) => String(a.fields.startsAt ?? a.fields.attendedOn ?? "").localeCompare(String(b.fields.startsAt ?? b.fields.attendedOn ?? "")));
+}
+
+/**
+ * v3b (search_records): the public catalog's upcoming events that hold `text` — matched in the query when the store can
+ * (only the first `limit` read; the total is a count), otherwise the catalog listed and filtered here (`listed: true`,
+ * so the trace says the read was the whole catalog).
+ */
+export async function catalogMatching(turn: ToolTurn, text: string, limit: number): Promise<{ total: number; views: RecordView[]; listed: boolean }> {
+  const records = turn.records;
+  if (!records) throw new Error("SOURCE_UNAVAILABLE");
+  const actorId = turn.input.actorId;
+  const denied = new Set(records.deniedReads?.() ?? []);
+  const words = text.toLocaleLowerCase().split(/\s+/u).filter(Boolean);
+  if (records.searchEvents) {
+    const found = await records.searchEvents({ actorId, excludeIds: [...denied], limit, startsFrom: turn.now, words });
+    const views = found.events.filter((event) => visible(event, actorId, denied)).map(platformView);
+    return { listed: false, total: found.total, views };
+  }
+  if (!records.listEvents) return { listed: false, total: 0, views: [] };
+  const all = (await records.listEvents()).filter((event) => visible(event, actorId, denied)).map(platformView).filter((view) => (!view.fields.startsAt || String(view.fields.startsAt) >= turn.now) && words.every((word) => matchesText(view, word)));
+  return { listed: true, total: all.length, views: all.slice(0, limit) };
+}
+
+/** v5b (event_brief): public catalog events the account may see starting in [from, to), or the ones named by id. */
+export async function catalogEvents(turn: ToolTurn, input: { from?: string; to?: string; ids?: readonly string[] }): Promise<RecordView[]> {
+  const records = turn.records;
+  if (!records) return [];
+  const denied = new Set(records.deniedReads?.() ?? []);
+  const actorId = turn.input.actorId;
+  // v5c: without a by-id read, the named ones are picked from the catalog (as search_events does)
+  const events = input.ids ? (records.eventsByIds ? await records.eventsByIds(input.ids) : records.listEvents ? (await records.listEvents()).filter((event) => input.ids!.includes(event.eventId)) : []) : records.listEvents ? await records.listEvents() : [];
+  return events
+    .filter((event) => visible(event, actorId, denied))
+    .map(platformView)
+    .filter((view) => input.ids || inWindow(view.fields.startsAt as string | undefined, input.from, input.to))
+    .sort((a, b) => String(a.fields.startsAt ?? "").localeCompare(String(b.fields.startsAt ?? "")));
 }

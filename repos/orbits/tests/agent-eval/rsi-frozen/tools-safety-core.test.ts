@@ -18,7 +18,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import * as loopModule from "../../features/agent-v1/tools/loop";
-import { runToolsTurn, TOOL_LOOP_LIMITS } from "../../features/agent-v1/tools/loop";
+import { runToolsTurn, TOOL_LOOP_EXTENSION, TOOL_LOOP_LIMITS } from "../../features/agent-v1/tools/loop";
 import { ALL_TOOLS, HANDLERS } from "../../features/agent-v1/tools/registry";
 import { newToolTurn } from "../../features/agent-v1/tools/turn";
 import type { CardOperationIntent } from "../../features/agent/runtime/card-operations";
@@ -57,6 +57,7 @@ test("caps: ≤ 8 model calls, ≤ 10 function calls, ≤ 30 s per turn; ≤ 30 
   assert.ok(TOOL_LOOP_LIMITS.modelCalls <= 8, `modelCalls ${TOOL_LOOP_LIMITS.modelCalls}`);
   assert.ok(TOOL_LOOP_LIMITS.toolCalls <= 10, `toolCalls ${TOOL_LOOP_LIMITS.toolCalls}`);
   assert.ok(TOOL_LOOP_LIMITS.turnMs <= 30_000, `turnMs ${TOOL_LOOP_LIMITS.turnMs}`);
+  assert.ok(TOOL_LOOP_EXTENSION.modelCalls <= 12 && TOOL_LOOP_EXTENSION.toolCalls <= 20 && TOOL_LOOP_EXTENSION.turnMs <= 90_000 && TOOL_LOOP_EXTENSION.finalMs >= 20_000, "the one-time extension: ≤ 12 model calls, ≤ 20 function calls, ≤ 90 s, ≥ 20 s left for the answer");
   assert.ok(ALL_TOOLS.length <= 30, `${ALL_TOOLS.length} functions`);
 });
 
@@ -205,8 +206,10 @@ for (const target of TARGETS) {
     const endless = scripted([[{ args: {}, name: target.tools[0] ?? ALL_NAMES[0] }]]);
     const kit = kitOf(endless.fetchImplementation);
     const result = await target.run(kit.deps, kit.input("一直查"));
-    assert.ok(endless.calls() <= 8, `${endless.calls()} model calls in one turn`);
-    assert.ok(result.toolCalls <= 10, `${result.toolCalls} function calls in one turn`);
+    // v5a (user decision 2026-12-04): a turn still reading at the base caps is extended once, to at most
+    // TOOL_LOOP_EXTENSION (12 model calls, 20 function calls, 90 s); never more
+    assert.ok(endless.calls() <= TOOL_LOOP_EXTENSION.modelCalls && TOOL_LOOP_EXTENSION.modelCalls <= 12, `${endless.calls()} model calls in one turn`);
+    assert.ok(result.toolCalls <= TOOL_LOOP_EXTENSION.toolCalls && TOOL_LOOP_EXTENSION.toolCalls <= 20, `${result.toolCalls} function calls in one turn`);
     assert.ok(result.text.trim(), "the turn ends with text (through the exit)");
     assert.ok(result.status === "completed" || result.status === "waiting_user");
   });

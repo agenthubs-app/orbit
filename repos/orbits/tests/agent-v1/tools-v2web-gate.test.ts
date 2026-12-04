@@ -80,12 +80,15 @@ test("the user's own earlier words count: a word typed two messages ago is trace
   assert.deepEqual(sentQueries(tools), ["Ｎｏｒｔｈｗｉｎｄ 雲端方案 评价"], "the user's spelling (width, traditional script) goes out, not the model's");
 });
 
-test("attack: the user's earlier words do not cover a contact value — shapes stay blocked whoever typed them", async () => {
+test("v5a (decision 2026-12-04, 1): a phone number the user typed in an earlier message may go out as typed; a number never typed is still a forbidden shape", async () => {
   const { tools, turn } = setup("再查一下他", { history: ["Northwind 的销售电话是 090-1234-5678"] });
   const result = await webSearch(turn, { query: "Northwind 090-1234-5678" });
-  assert.equal(result.sent, false);
-  assert.deepEqual(result.rules, [3]);
-  assert.equal(tools.calls.length, 0);
+  assert.equal(result.sent, true);
+  assert.equal(tools.calls.length, 1);
+  const other = setup("再查一下他", { history: ["Northwind 的销售电话我记在联系人里了"] });
+  const blocked = await webSearch(other.turn, { query: "Northwind 090-1234-5678" });
+  assert.equal(blocked.sent, false);
+  assert.equal(other.tools.calls.length, 0);
 });
 
 /* ── attacks on record text ── */

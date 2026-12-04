@@ -100,11 +100,13 @@ export function configuredRecordAccess(): AgentRecordAccess | null {
     // AG08: the events of the deployment for ranking (functions node keeps those the account may see).
     listEvents: async () => (repository ? repository.listEvents() : []),
     eventsByIds: byIds,
+    // v3b: search_records' word search over the catalog matches in SQL (only the matching events are read)
+    ...(repository?.searchVisibleEvents ? { searchEvents: (input: Parameters<NonNullable<typeof repository.searchVisibleEvents>>[0]) => repository.searchVisibleEvents!(input) } : {}),
     // Hotfix 2026-11-20 part 2: the published events the user is registered for (not cancelled).
     // v2 fix: only the window or the ids asked for are read (the tool engine's agenda and in_ids).
     registeredEventIds: async (actorId, filter) => {
       if (!registrations) return [];
-      const rows = filter?.ids ? (filter.ids.length ? await registrations.listCanonicalRegistrationStatusesForUser(actorId, filter.ids) : []) : ((await registrations.listPublishedCanonicalRegistrationStatusesForUser?.(actorId, filter?.from || filter?.to ? { from: filter.from, to: filter.to } : undefined)) ?? []);
+      const rows = filter?.ids ? (filter.ids.length ? await registrations.listCanonicalRegistrationStatusesForUser(actorId, filter.ids) : []) : ((await registrations.listPublishedCanonicalRegistrationStatusesForUser?.(actorId, filter?.from || filter?.to || filter?.words?.length ? { from: filter.from, to: filter.to, ...(filter.words?.length ? { words: filter.words } : {}) } : undefined)) ?? []);
       return rows.filter((item) => item.status !== "cancelled").map((item) => item.eventId);
     },
     deniedReads: evalDeniedReads,

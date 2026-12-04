@@ -32,7 +32,7 @@
 import { WEB_WORDS } from "../web/copy";
 import { foldChar } from "../finder/impl/text";
 import { emitTrace } from "../observability/trace";
-import { outboundGate, fetchGate, privateOverlap, rule3ForbiddenShapes, urlsIn, type GateContext, type GateRule } from "../web/outbound-gate";
+import { contactValuesIn, outboundGate, fetchGate, privateOverlap, rule3ForbiddenShapes, urlsIn, type GateContext, type GateRule } from "../web/outbound-gate";
 import type { QueryCandidate, QueryToken } from "../web/query";
 import { secondGate } from "../web/second-gate";
 import { openRequestWeb } from "../web/service";
@@ -66,7 +66,19 @@ function privateTextsOf(turn: ToolTurn): string[] {
  * check) — a query word still gets its origin from traceQuery, so such a name goes out only after the user's click.
  */
 function gateContext(turn: ToolTurn, userText: string, blocked: ReadonlySet<string>, confirmedText: string | null = null, publicNames: readonly string[] = []): GateContext {
-  return { blockedParts: blocked, budget: turn.webRequest!.left(), message: [userText, ...publicNames].join("\n"), partQuote: turn.input.message, privateTexts: privateTextsOf(turn), switches: { global: true, user: true }, ...(confirmedText ? { confirmedText } : {}) };
+  // v5a (decision 2026-12-04, 1): the phone numbers / e-mails the user typed (their messages only) may go out as typed
+  return { blockedParts: blocked, budget: turn.webRequest!.left(), message: [userText, ...publicNames].join("\n"), partQuote: turn.input.message, privateTexts: privateTextsOf(turn), switches: { global: true, user: true }, typedContactValues: contactValuesIn(userText), ...(confirmedText ? { confirmedText } : {}) };
+}
+
+/**
+ * v5a (fix 1): an @-mention is a pick from the user's records, not the user's own words: the name it carries counts as a
+ * record's name (a company name is confirmed first, a person's name is never sent). The mention names the user picked
+ * this turn (and any other "@word") are taken out of the user's words.
+ */
+export function withoutMentions(text: string, names: readonly string[]): string {
+  let out = text;
+  for (const name of [...new Set(names.map((item) => item.trim()).filter(Boolean))].sort((a, b) => b.length - a.length)) out = out.split(`@${name}`).join(" ");
+  return out.replace(/[@＠][^\s，。、,.!?！？：:；;（）()「」『』]+/gu, " ");
 }
 
 /* ── this turn's web state (in memory only; the web record keeps rule numbers, never words) ── */
@@ -92,7 +104,8 @@ export async function userWordsOf(turn: ToolTurn): Promise<string> {
   const state = stateOf(turn);
   if (state.userText === null) {
     const history = await turn.deps.loadMessages(turn.input.sessionId).catch(() => []);
-    state.userText = [...history.filter((message) => message.role === "user").map((message) => message.text), turn.input.message].filter((text) => text.trim()).join("\n");
+    const typed = [...history.filter((message) => message.role === "user").map((message) => message.text), turn.input.message].filter((text) => text.trim()).join("\n");
+    state.userText = withoutMentions(typed, turn.mentionNames ?? []);
   }
   return state.userText;
 }

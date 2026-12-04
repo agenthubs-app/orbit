@@ -23,14 +23,21 @@ import { emitTrace, takeEvalFault } from "../observability/trace";
 import { listCardScans } from "./account";
 import { createMemoryContactQuery, foldText, industryOf, phoneKey, placeOf, type ContactFact, type ContactFilter, type ContactGroup, type ContactQueryStore, type ContactSort } from "./contact-query";
 import { callToolModel } from "./model";
-import { evidenceOf, nameKey, namesInNotes, relatedOf, scrubNotes, variantKey } from "./person-facts";
+import { differentCompanies, evidenceOf, nameKey, namesInNotes, relatedOf, scrubNotes, variantKey } from "./person-facts";
 import { compact, itemOf, localWhen } from "./present";
 import { FEW, FEW_NOTE, idOf, idsOf, notReadable, readSoFar, requireRecords, viewOf, type Args, type ListResult } from "./records";
 import { bool, boundOf, decodeCursor, deniedOf, encodeCursor, keepViews, limitOf, PAGE_MAX, str, strList, ToolArgumentError, type ToolTurn } from "./turn";
 
 export function contactQueryOf(turn: ToolTurn): ContactQueryStore {
   const { records } = requireRecords(turn);
-  return records.contactQuery ?? createMemoryContactQuery(records.source);
+  const store = records.contactQuery ?? createMemoryContactQuery(records.source);
+  // v4a (P4): the interaction windows count back from the turn's now (every read of this turn)
+  const at = (filter: ContactFilter): ContactFilter => ({ asOf: turn.now, ...filter });
+  return {
+    count: (scope, filter, denied) => store.count(scope, at(filter), denied),
+    group: (scope, filter, by, denied, timeZone) => store.group(scope, at(filter), by, denied, timeZone),
+    page: (scope, filter, sort, offset, limit, denied) => store.page(scope, at(filter), sort, offset, limit, denied),
+  };
 }
 
 export function factView(fact: ContactFact): RecordView | null {
@@ -46,20 +53,22 @@ export function factsExtra(fact: ContactFact, turn: ToolTurn): Record<string, un
     location: placeOf(fact.row.payload) ?? undefined,
     open_todos: fact.openTodos,
     recorded_interactions: fact.interactions,
+    // v4a (P4): how often lately against before (only when either window has one)
+    ...(fact.recentInteractions || fact.earlierInteractions ? { interactions_last_90_days: fact.recentInteractions, interactions_90_to_180_days_ago: fact.earlierInteractions } : {}),
     source: fact.source ?? "manual",
     tier: fact.tier ?? "unassessed",
     ...(fact.events.length ? { events_met_at: fact.events.slice(0, 5).map((id) => `event:${id}`) } : {}),
   };
 }
 
-const SORTS: ContactSort[] = ["name", "added_newest", "added_oldest", "last_interaction_newest", "last_interaction_oldest", "open_todos"];
+const SORTS: ContactSort[] = ["name", "added_newest", "added_oldest", "last_interaction_newest", "last_interaction_oldest", "open_todos", "interactions_most", "interactions_dropped", "interactions_grew"];
 const GROUPS: ContactGroup[] = ["company", "tier", "source", "stage", "month_added", "location", "industry", "has_company", "has_email"];
 
 /**
  * A place as typed plus its other scripts' spellings (东京 / 東京, 广州 / 廣州) and, for a city the product's region
  * table knows, its names in the other languages (新加坡 / Singapore / シンガポール), width and case folded.
  */
-function placesOf(value: string): string[] {
+export function placesOf(value: string): string[] {
   const fold = (item: string) => foldText(item).trim();
   const forms = [value, ...variantSpellings(value, 4)];
   for (const form of [...forms]) {
@@ -336,6 +345,14 @@ export async function findPeople(turn: ToolTurn, args: Args): Promise<Record<str
   const said = str(args.said) ?? str(args.name);
   if (!said) throw new ToolArgumentError("said is required: the words the user used for the person (or phone_or_email)");
   const context = str(args.context);
+  // v4a (P1): "the other one / 另一个 / もう一人": the people already shown are left out, so the one left is found
+  const excluded = new Set(strList(args.exclude).flatMap((ref) => {
+    try {
+      return [idOf(ref, "contact")];
+    } catch {
+      return [];
+    }
+  }));
   const { records, scope } = requireRecords(turn);
   const store = contactQueryOf(turn);
   const denied = deniedOf(records);
@@ -351,7 +368,7 @@ export async function findPeople(turn: ToolTurn, args: Args): Promise<Record<str
     const before = why.get(id);
     if (!before || (RANK[reason] ?? 50) < (RANK[before] ?? 50)) why.set(id, reason);
   };
-  const strong = () => [...why].filter(([, reason]) => reason !== "near");
+  const strong = () => [...why].filter(([id, reason]) => reason !== "near" && !excluded.has(id));
   try {
     if (sessionIds.length) for (const fact of await store.page(scope, { ids: sessionIds }, "name", 0, sessionIds.length, denied)) facts.set(fact.row.id, fact);
     for (const wide of [false, true]) {
@@ -398,17 +415,22 @@ export async function findPeople(turn: ToolTurn, args: Args): Promise<Record<str
   }
   emitTrace({ candidates: why.size, read: facts.size, said, strong: picked.length, type: "tools.find_people" });
   if (!picked.length) {
-    const near = [...why].filter(([id, reason]) => reason === "near" && facts.has(id));
+    const near = [...why].filter(([id, reason]) => reason === "near" && facts.has(id) && !excluded.has(id));
     const close = await Promise.all(near.slice(0, 5).map(([id]) => described(turn, facts.get(id)!, WHY.near, false)));
+    if (excluded.size && !close.length && [...why.keys()].some((id) => excluded.has(id))) return { result: "not_found", note: "No other saved contact matches these words besides the people left out (exclude)." };
     return { close_people: close, result: "not_found", what_would_help: "the full name, the company, or where they met", note: close.length ? "No contact has this name. The close_people have similar names but are different names; do not treat them as the person without asking." : "No contact in the user's Orbit matches these words (names, readings and other names in notes, company, title)." };
   }
   // the exact spelling outranks a variant-script or reading match: one exact name is the person, the others are shown beside
   const exact = picked.filter(([, reason]) => reason === "exact");
   if (exact.length === 1 && picked.length > 1 && picked.every(([, reason]) => reason === "exact" || RANK[reason] >= RANK.full)) {
     const [id] = exact[0];
-    const others = await Promise.all(picked.filter(([other]) => other !== id).slice(0, 4).map(([other, reason]) => described(turn, facts.get(other)!, WHY[reason] ?? reason, "counts")));
+    // v5a (opportunity c): a similar name at another company is another person, never "maybe a duplicate"
+    const others = await Promise.all(picked.filter(([other]) => other !== id).slice(0, 4).map(async ([other, reason]) => {
+      const shown = await described(turn, facts.get(other)!, WHY[reason] ?? reason, "counts");
+      return differentCompanies(facts.get(id)!.company, facts.get(other)!.company) ? { ...shown, another_person: "another company: a different person, not a duplicate" } : shown;
+    }));
     const person = await described(turn, facts.get(id)!, WHY.exact);
-    return { also_similar: others, note: "The exact spelling matched one contact; also_similar are other contacts whose names only match in another script or reading (maybe a duplicate entry or another person). Mention them only if it matters.", person, related: await relatedOf(turn, id, [facts.get(id)!.name]), result: "found", why: WHY.exact };
+    return { also_similar: others, note: "The exact spelling matched one contact; also_similar are other contacts whose names only match in another script or reading. One at another company is a different person; one without a company or at the same company may be the same person entered twice. Mention them only if it matters.", person, related: await relatedOf(turn, id, [facts.get(id)!.name]), result: "found", why: WHY.exact };
   }
   const shown = await describedAll(turn, picked.slice(0, 8).map(([id, reason]) => ({ fact: facts.get(id)!, why: WHY[reason] ?? reason })));
   if (shown.length === 1) {
