@@ -351,3 +351,11 @@ test("A2: a failed direct list can retry without losing its legacy dimension", a
   await page.getByTestId("analysis-person-restored").waitFor();
   assert.ok((await requests(page)).filter(p => p === "get:" + path).length >= 2);
 });
+test("A2 routes: /contacts/dashboard and the list route render the NS screens; /contacts/graph redirects to 構造", () => {
+  const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  assert.match(read("app/contacts/dashboard.tsx"), /withOrbitPrivateRoute\(NsAnalysisScreen\)/);
+  assert.match(read("app/contacts/analysis/[dimension]/[bucketId].tsx"), /withOrbitPrivateRoute\(NsAnalysisDrillScreen\)/);
+  const graph = read("app/contacts/graph.tsx");
+  assert.match(graph, /<Redirect href="\/contacts\/dashboard\?tab=structure" \/>/);
+  assert.match(graph, /withOrbitPrivateRoute\(ContactsGraphRoute\)/);
+});
