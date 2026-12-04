@@ -162,3 +162,11 @@
 - `npx --no-install tsc --noEmit` 全量检查，前后都只有 `tests/ios-scene-lifecycle-config.test.ts(47,16)` 的 TS18048。两套三语文案检查共 24 条，0 问题。各项原始日志在同一证据根目录的 `tests-{before,last}.log`、`tsc-{before,last}.log` 和 `copy-*-final.log`。
 - GitNexus 上游结果在 `impact/`。搜索 View/Screen、iOrbit 状态组件、会话控制器及真实会话入口均检查了直接调用者。`AiScreen` 的直接调用方为 `AiMainRoute`，会话控制器有两个调用方，真实会话线程和 `MessageBubble` 各有一个直接调用方。`detect-final.json` 的范围为 33 个变更文件、96 个变更符号、7 个受影响流程，无截断或部分结果。7 个流程均由 D1 的 iOrbit showcase 发起，最终原生门禁覆盖对应画板和既有 iOrbit 套件。
 - App 交接版本以此次 D1 两个本地提交为准。读面清单新增既有会话事件分页。Web 可按现有页面和 API 独立发布。真实状态差异及保留的兼容参数见上文，画板示例没有写入生产路径。
+
+## 协调者复核（2026-12-05）
+- 原生门禁本机重跑：search 14/14、iorbit-states 40/40、iorbit（回归）24/24，零 FAIL。
+- 3x 复量：search 12 带、iorbit-states 59 带，最大轴位移均 ≤1（直方图 {0,1}），无超 1px 带。
+- 抽看三联图 search-3 浅、iorbit-state-15 深：版式、粗体一致，差异只在字形边缘抗锯齿。
+- 测试：相关 42 个文件 353/354，唯一失败为既有 `agent-ledger.ts` 46 > 42；全量 tsc 只剩既有 `ios-scene-lifecycle-config.test.ts:47`。
+- 范围：`src/screens/ai/{AiConversationScreen,AiScreen}.tsx` 只加 render prop 接线；停止调用 `POST /api/ai/runs/:id/transition {action:"cancel"}`，Web 已有该接口（只取消，不触发生成）。
+- 证据：`/Volumes/ORICO/Dev/orbit-ns-colleague/gate/D1-coordinator-review/`。
