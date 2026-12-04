@@ -23,7 +23,6 @@ import { localParts, shiftCalendarDate } from "../../time/date-time";
 import { taskDateReceiptMatches } from "../../view-models/task-dates";
 import { readTaskListItems } from "../../view-models/task-list-scope";
 import { PersonalScheduleDateTimePicker } from "../schedule/PersonalScheduleDateTimePicker";
-import { openMainTab } from "../../components/shell-navigation";
 import { TodoSections } from "./TodoSections";
 import { TodoManualDraft, todoManualDraftForScope, todoManualMailto } from "./TodoManualDraft";
 import { TODO_SENT_ENCOUNTER_NOTE, todoHandoffTarget, todoHandoffRetryTarget, todoHandoffTaskReceipt, todoEncounterReceipt } from "./todo-handoff-request";
@@ -32,20 +31,6 @@ import { beginTodoHandoffConfirmation, clearTodoHandoff, markTodoHandoff, markTo
 import { laterTaskDatePatch, todoDecisionHref, todoFollowupHref, todoLifecycleResolvePath, todoLifecycleResolvedHref, todoNativeDecisionReceipt, todoNativeDecisionRequest, todoNativeSnoozeReceipt, todoNativeSnoozeRequest, todoSuggestionDecisionRequest, todoSuggestionDecisionReceipt, todoSuggestionSnoozeRequest, todoSuggestionSnoozeReceipt, todoTaskCompletionReceipt } from "./todo-actions";
 import { appendTodoSourcePage, todoAggregateHidden } from "./todo-page-model";
 import { useTodoPage } from "./useTodoPage";
-
-/**
- * The old To-do suggestions page (decisions and next moves with drafts, the 「送った？」 check, defer): since 2026-11-30 the
- * Task tab is the NS To-do page (src/ns/pages/task); this page stays for 「下書きを開く」 and old addresses
- * (/task?view=suggestions, ?entry=, ?section=decisions) until the task-detail design (NSA-2) replaces it.
- */
-export function TodoSuggestionsPage({ entry }: { entry?: string | undefined }) {
-  const router = useRouter();
-  const { t } = useOrbitLocale();
-  return <View style={slotStyles.list}>
-    <View style={slotStyles.back}><Button label={t("todo.backToTodo")} icon="left" onPress={() => openMainTab(router, "/task")} variant="ghost" /></View>
-    <TodoScreen focusedEntryId={entry} hideFollowups />
-  </View>;
-}
 
 /** The first To-do page is a read-only aggregate; actions still use their owning source. */
 export function TodoScreen({ onShowTasks, focusedEntryId, hideFollowups = false }: { onShowTasks?: () => void; focusedEntryId?: string | undefined; hideFollowups?: boolean }) {
@@ -499,4 +484,4 @@ export function TodoScreen({ onShowTasks, focusedEntryId, hideFollowups = false 
   </AppScreen>;
 }
 
-const slotStyles = StyleSheet.create({ list: { flex: 1 }, back: { paddingHorizontal: 16, paddingTop: 8 }, allTasks: { paddingHorizontal: 16, paddingBottom: 20 } });
+const slotStyles = StyleSheet.create({ allTasks: { paddingHorizontal: 16, paddingBottom: 20 } });
