@@ -176,7 +176,9 @@ test("routes: R17 screens behind the right gates; old operations pages redirect 
   assert.match(read("host/join/[code].tsx"), /HostJoinScreen/);
   assert.match(read("e/[slug].tsx"), /EventShortLinkScreen/);
   assert.match(read("events/center/new.tsx"), /withOrbitPrivateRoute\(withOnlineOnlyRoute\(NsHostCreateScreen\)\)/);
-  for (const file of ["events/center/profiles.tsx", "events/center/profiles/[id].tsx", "events/[id]/edit.tsx"]) assert.match(read(file), /HostPcOnlyScreen/, file);
+  assert.match(read("events/[id]/edit.tsx"), /HostPcOnlyScreen/);
+  // 2026-12-04 用户：主催者ページ在 App 开放编辑（E4d）。
+  for (const file of ["events/center/profiles.tsx", "events/center/profiles/[id].tsx"]) assert.match(read(file), /withOrbitPrivateRoute\(withOnlineOnlyRoute\(NsHostProfilesScreen\)\)/, file);
 });
 
 test("受付 本机清理（R17 复核）：启动清所有过期名单；失去权限清这场的名单与队列；注销 clearAll", async () => {

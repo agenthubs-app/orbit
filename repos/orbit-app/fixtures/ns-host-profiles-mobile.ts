@@ -1,4 +1,4 @@
-import type { ProfilePreview } from "../src/ns/pages/host-profiles/profile-model";
+import { profileDraftOf, type ProfilePreview } from "../src/ns/pages/host-profiles/profile-model";
 import { consoleFixture } from "./ns-host-console-mobile";
 
 const event = consoleFixture(47).data.event;
@@ -14,4 +14,12 @@ export const hostProfilesFixture: ProfilePreview = {
       cover: "https://images.pexels.com/photos/31558042/pexels-photo-31558042.jpeg?auto=compress&cs=tinysrgb&w=800" },
   ],
   otherPages: [{ name: "越境 EC 勉強会", slug: "ec-benkyokai", events: 8 }],
+};
+
+export const hostProfilesEditFixture = {
+  ...profileDraftOf(null),
+  displayName: hostProfilesFixture.name,
+  slug: hostProfilesFixture.slug,
+  visibility: hostProfilesFixture.visibility,
+  bio: hostProfilesFixture.bio,
 };

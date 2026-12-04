@@ -660,4 +660,13 @@ export const hostNs = {
   "hostNs.setup.categoryIndustry": "Industry",
   "hostNs.setup.categoryDay": "Event day",
   "hostNs.cohosts.cancelAdmission": "Cancel an admission",
+  "hostNs.profiles.newTitle": "New organizer page",
+  "hostNs.profiles.empty": "No organizer pages yet",
+  "hostNs.profiles.failed": "Could not load organizer pages",
+  "hostNs.profiles.saving": "Saving",
+  "hostNs.profiles.saved": "Saved",
+  "hostNs.profiles.invalid": "Check the name, URL and bio",
+  "hostNs.profiles.slugTaken": "This URL is already in use",
+  "hostNs.profiles.sample": "Samples cannot be changed",
+  "hostNs.profiles.saveError": "Could not save. Try again.",
 } as const;
