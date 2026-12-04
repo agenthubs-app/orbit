@@ -1,10 +1,10 @@
 import { withOnlineOnlyRoute } from "../../../src/components/OnlineOnlyBoundary";
 import { withOrbitPrivateRoute } from "../../../src/components/OrbitRouteAccessBoundary";
-import { PrepPage } from "../../../src/screens/events/v2/PrepPage";
+import { NsEventPrepScreen } from "../../../src/ns/pages/event-detail/NsEventPrepScreen";
 
-// R27 会う準備（b2 #24）。Online-only: people, openers and the checklist come from the server.
+// B1 NS event preparation.Online-only: people, openers and the checklist come from the server.
 function EventPrepRoute() {
-  return <PrepPage />;
+  return <NsEventPrepScreen />;
 }
 
 export default withOrbitPrivateRoute(withOnlineOnlyRoute(EventPrepRoute));

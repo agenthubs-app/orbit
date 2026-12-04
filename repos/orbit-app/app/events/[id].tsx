@@ -1,9 +1,9 @@
 import { withOrbitPrivateRoute } from "../../src/components/OrbitRouteAccessBoundary";
-import { EventDetailPage } from "../../src/screens/events/v2/EventDetailPage";
+import { NsEventDetailScreen } from "../../src/ns/pages/event-detail/NsEventDetailScreen";
 
-// R27 イベント詳細（b2 #14–#16）。LF2: the server answer, with the last answer kept per event (page copy event-overview) for offline reading.
+// B1 NS event detail.LF2: the server answer, with the last answer kept per event (page copy event-overview) for offline reading.
 function EventDetailRoute() {
-  return <EventDetailPage />;
+  return <NsEventDetailScreen />;
 }
 
 export default withOrbitPrivateRoute(EventDetailRoute);
