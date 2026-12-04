@@ -1,9 +1,9 @@
 import { withOrbitPrivateRoute } from "../../../src/components/OrbitRouteAccessBoundary";
-import { VenuePage } from "../../../src/screens/events/v2/VenuePage";
+import { NsEventsVenueScreen } from "../../../src/ns/pages/events-venue/NsEventsVenueScreen";
 
-// R27 会場モード（b2 #26–#35）。LF2: the server answer, with the last answer kept per event (page copy event-venue) for offline reading; exchanges need a connection.
+// B2 会場モード。LF2: per-event venue copy for offline reading; ended / record=1 retain VenuePage.
 function EventVenueRoute() {
-  return <VenuePage />;
+  return <NsEventsVenueScreen />;
 }
 
 export default withOrbitPrivateRoute(EventVenueRoute);

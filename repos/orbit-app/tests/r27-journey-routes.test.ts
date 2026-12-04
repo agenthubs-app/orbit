@@ -1,5 +1,5 @@
 // B1 switches the event detail, registration, preparation and people routes to NS.
-// Existing venue/after screens and the /register code-entry redirect remain covered.
+// B2 switches venue/after; the /register code-entry redirect remains covered.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
@@ -7,20 +7,23 @@ import test from "node:test";
 const read = (path: string) =>
   readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("journey routes render their B1/legacy screens behind the existing private and online gates", () => {
+test("journey routes render their B1/B2 screens behind the existing private and online gates", () => {
   for (const [route, screen] of [
     ["app/events/[id].tsx", "NsEventDetailScreen"],
     ["app/events/[id]/register.tsx", "NsEventRegisterScreen"],
     ["app/events/[id]/prep.tsx", "NsEventPrepScreen"],
     ["app/events/[id]/people.tsx", "NsEventPeopleScreen"],
-    ["app/events/[id]/live.tsx", "VenuePage"],
-    ["app/events/[id]/after.tsx", "AfterPage"],
+    ["app/events/[id]/live.tsx", "NsEventsVenueScreen"],
+    ["app/events/[id]/after.tsx", "NsEventsAfterScreen"],
     ["app/register/[code].tsx", "NsEventRegisterCodeScreen"],
   ] as const) {
     const source = read(route);
-    const directory = screen.startsWith("Ns")
-      ? "src/ns/pages/event-detail"
-      : "src/screens/events/v2";
+    const directory =
+      screen === "NsEventsVenueScreen"
+        ? "src/ns/pages/events-venue"
+        : screen === "NsEventsAfterScreen"
+          ? "src/ns/pages/events-after"
+          : "src/ns/pages/event-detail";
     assert.match(
       source,
       new RegExp(`import \\{ ${screen} \\} from "[./]+${directory}/${screen}"`),
