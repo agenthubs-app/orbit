@@ -3,20 +3,18 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
-test("the Task tab is the NS To-do page; old suggestion addresses and plan/memo keep their old pages", () => {
+test("the Task tab and old suggestion addresses use NS To-do and plan/memo keep their old pages", () => {
   const route = readFileSync(join(import.meta.dirname, "../app/task.tsx"), "utf8");
-  assert.match(route, /<NsTaskScreen key=\{scopeKey\} scopeKey=\{scopeKey\} \/>/u);
-  assert.match(route, /first\(params\.view\) === "suggestions" \|\| entry \|\| first\(params\.section\) === "decisions"\) return <TodoSuggestionsPage entry=\{entry\} \/>/u);
+  assert.match(route, /const entry = first\(params\.entry\)/u);
+  assert.match(route, /<NsTaskScreen key=\{scopeKey\} scopeKey=\{scopeKey\} \{\.\.\.\(entry \? \{ entry \} : \{\}\)\} \/>/u);
   const task = readFileSync(join(import.meta.dirname, "../src/screens/task/TaskScreen.tsx"), "utf8");
   assert.doesNotMatch(task, /import [^\n]*(TaskQuickAdd|TodoTaskSlot|TaskPlanDemoNotice)|<(TaskQuickAdd|TodoTaskSlot|TaskPlanDemoNotice)\b/u);
 });
 
-test("the old suggestions page returns to the NS To-do page", () => {
-  const source = readFileSync(join(import.meta.dirname, "../src/screens/todo/TodoScreen.tsx"), "utf8");
-  assert.match(source, /export function TodoSuggestionsPage\(/u);
-  assert.match(source, /onPress=\{\(\) => openMainTab\(router, "\/task"\)\}/u);
-  assert.match(source, /<TodoScreen focusedEntryId=\{entry\} hideFollowups \/>/u);
-  assert.doesNotMatch(source, /onShowTasks=\{/u);
+test("closing a draft opened by an old suggestion address returns to NS To-do", () => {
+  const source = readFileSync(join(import.meta.dirname, "../src/ns/pages/task/NsTaskScreen.tsx"), "utf8");
+  assert.match(source, /setOpenedDraft\(null\); if \(entry\) router\.setParams\(\{ entry: undefined \}\)/u);
+  assert.match(source, /<NsTaskDraftScreen[^>]+onClose=\{closeDraft\}/u);
 });
 
 test("Task calendar uses the NS route and the old container retains only plan/memo", () => {
