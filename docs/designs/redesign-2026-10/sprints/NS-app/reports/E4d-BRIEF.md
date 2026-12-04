@@ -30,3 +30,10 @@
 - **Metro :8093 和设计稿 :3320 由协调会话维护：不许停、不许自己重起；不通就停下写进 `not_done`。**
 - GitNexus：`GITNEXUS_HOME=/Volumes/ORICO/Dev/orbit-ns-colleague/gate/E1-gitnexus`；改函数前 impact，提交前 detect-changes。
 - 自己提交（`git commit -- <路径>`，末尾 `Co-Authored-By: Codex <noreply@openai.com>`），不 push。报告写 `reports/E4d-REPORT.md`。
+
+## 5. 并行运行补充（2026-12-04 13:10，用户要求与 N1 并行）
+- 本批在独立工作副本 `/Volumes/ORICO/Dev/worktrees/orbit/app-e4d-profiles`（分支 `app-e4d-profiles`）里做，**只在这个目录里改和提交**，不碰主目录 `/Users/xzhao/Projects/orbit`。
+- **不许用模拟器、不许连 Metro :8093、不许跑 ns-gate**：N1 正在主目录占用它们。§2 的像素门禁由协调者在 N1 结束后补跑；你只需把 showcase / fixture / 套件 JSON 按 E4c 的格式写好（区域裁切沿用 E4c 已过的 77 区域，不新增区域除非加了编辑态展示）。
+- 不改共用层（N1 在改 `src/ns/NsText.tsx`、`controls.tsx` 等），避免合并冲突。
+- 测试照 §3 跑（`node --test …`、`npx tsc --noEmit` 在工作副本的 `repos/orbit-app` 下执行，`node_modules` 已链接到主目录）。
+- 报告写明「门禁未跑，待协调者」。
