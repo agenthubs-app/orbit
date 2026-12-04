@@ -52,6 +52,12 @@
   html .m3.mw .ad-nfc { width: 120px; height: 120px; margin: 6px auto 4px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, var(--acc-2) 0 34%, transparent 35%), radial-gradient(circle, transparent 0 52%, color-mix(in oklab, var(--acc-2) 55%, transparent) 53% 56%, transparent 57%), radial-gradient(circle, transparent 0 74%, color-mix(in oklab, var(--acc-2) 35%, transparent) 75% 78%, transparent 79%); }
   html .m3.mw .ad-nfc svg { width: 30px; height: 30px; color: var(--acc); }
   html .m3.mw .ad-fix { position: sticky; top: 0; z-index: 3; background: color-mix(in oklab, var(--pg) 88%, transparent); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); margin: 0 -14px; padding: 0 14px; }
+  html .m3.mw .ad-nfc.off { background: radial-gradient(circle, var(--well) 0 34%, transparent 35%), radial-gradient(circle, transparent 0 52%, color-mix(in oklab, var(--ink-4) 55%, transparent) 53% 56%, transparent 57%), radial-gradient(circle, transparent 0 74%, color-mix(in oklab, var(--ink-4) 35%, transparent) 75% 78%, transparent 79%); }
+  html .m3.mw .ad-nfc.off svg { color: var(--ink-3); }
+  html .m3.mw .ad-ban { position: absolute; left: 8px; right: 8px; top: 48px; z-index: 6; background: color-mix(in oklab, var(--card) 88%, transparent); backdrop-filter: blur(16px); border-radius: 18px; padding: 10px 12px; display: grid; grid-template-columns: 28px 1fr auto; gap: 2px 10px; box-shadow: var(--sh-card); }
+  html .m3.mw .ad-ban > i { font-style: normal; grid-row: span 2; width: 28px; height: 28px; border-radius: 7px; background: var(--ink); color: var(--pg); display: grid; place-items: center; font-size: 14px; font-weight: 600; }
+  html .m3.mw .ad-ban b { font-size: 14px; font-weight: 600; } html .m3.mw .ad-ban em { font-style: normal; font-size: 12px; color: var(--ink-3); }
+  html .m3.mw .ad-ban span { grid-column: 2 / -1; font-size: 14px; color: var(--ink-2); }
 </style>
 </head>
 
@@ -75,8 +81,8 @@
       <tr><td>名刺スキャン</td><td>上传照片</td><td>原生相机取景（下方画板 1），连续拍、自动对齐与快门</td></tr>
       <tr><td>权限</td><td>无</td><td>相机 / 通知 / 通讯录：先显示自家说明，再弹系统对话框（画板 2、3）；被拒后在 設定 里给「設定を開く」</td></tr>
       <tr><td>推送</td><td>无</td><td>锁屏通知（画板 4）；点开直接到对应页面；「内容を隠す」时只写「新しい通知があります」</td></tr>
-      <tr><td>NFC 交换</td><td>无</td><td>两台手机靠近交换名片（画板 5、6，模型 A）</td></tr>
-      <tr><td>离线</td><td>状态条一张</td><td>扫描 / 记录 / 下書き 离线可做，接上后自动同步（画板 7）</td></tr>
+      <tr><td>NFC</td><td>无（被读的一方没装 App 时，读卡的手机打开对方网页交换）</td><td>12-04 定：手机读<b>活动 NFC 名札 / 个人 Orbit 名刺卡</b>，读到即加入人脈（模型 A：通知卡主、可撤）；不做手机碰手机（iOS 不开放）。入口 = 人脈「NFC・QR」/ 会場モード「名札を読む」/ iPhone 亮屏直接碰；写卡在 設定 › 名刺カード（画板 10–17；6、7 作废）</td></tr>
+      <tr><td>离线</td><td>状态条一张</td><td>扫描 / 记录 / 下書き 离线可做，接上后自动同步；扫的名刺暂存在手机里，接上后自动识别（画板 8、18、19）</td></tr>
     </table>
   </div></div>
   <div class="toc" id="toc"></div>
@@ -135,13 +141,70 @@ const BOARDS = [
   ['通知の許可（事前説明）', '入口：第一次有值得通知的事时（名刺を 3 枚登録した直後），不在启动时问。底部面板：标题说用途 + 三条会通知什么（与 設定 › 通知 的三类一致）+ 今はしない / 通知をオンにする', pushPerm],
   ['プッシュ通知 · ロック画面', '只在 App。三类：连络先的消息 / 面談前 30 分 / 次の一手（1日1件）。标题 = 人名或事件，正文一句；点开直接到对应页面（对话 / 予定 / 提案详情）', lock(false)],
   ['プッシュ通知 · 内容を隠す', '入口：設定 › 通知 › ロック画面での表示 =「内容を隠す」。锁屏只写「新しい通知があります」，解锁后显示全文', lock(true)],
-  ['NFC で名刺交換 · 近づける', '入口：人脈 ›「交換用 QR」右上「NFC」/ 会場モード（模型 A：双方都开着「交換」画面）。底部面板：主色同心圆插图 + 一句怎么做 + 一句前提；备选「QR で交換する」', nfcWait],
-  ['NFC で名刺交換 · 完了', '入口：两台手机靠近后。触感反馈 + 面板换成 对方对象预览（Tag 人脈に追加）+「どこで会いましたか」（当天有活动时自动填活动名）+ 閉じる / ひとこと記録', nfcDone],
+  ['（作废 12-04）NFC で名刺交換 · 近づける', '12-04 作废：iPhone 不对第三方开放手机碰手机，改为手机读名札 / 名刺卡，见 #10–#17。原说明：入口：人脈 ›「交換用 QR」右上「NFC」/ 会場モード（模型 A：双方都开着「交換」画面）。底部面板：主色同心圆插图 + 一句怎么做 + 一句前提；备选「QR で交換する」', nfcWait],
+  ['（作废 12-04）NFC で名刺交換 · 完了', '12-04 作废，由 #12 取代。原说明：入口：两台手机靠近后。触感反馈 + 面板换成 对方对象预览（Tag 人脈に追加）+「どこで会いましたか」（当天有活动时自动填活动名）+ 閉じる / ひとこと記録', nfcDone],
   ['オフライン · スキャンは続けられる', '入口：断网时。扫描 / 交流記録 / 下書き 照常可做：名单顶部一行「名刺 3 枚 · 読み取り待ち」，底部状态条「オフライン · 変更は接続後に同期されます」；接上后自动读取并消失', offline],
   ['顶栏固定（App）', '11-30 用户定：App 的顶栏固定。滚动后壳层 + 页名一起固定在顶部，底色 = 页面底色 88%（与状态栏同色、连成一片）+ 毛玻璃 + 底边细线；未滚动时透明，与 Web 手机稿一致（Web 仍不吸顶）', fixedTop],
 ];
+
+/* ===== 12-04 補画 · NFC（手机读卡，不做手机碰手机）+ 断网扫描暂存 =====
+   口径：spec §9.2 / §11-5：载体 = 活动 NFC 名札 + 个人 Orbit 名刺卡；手机读卡；被读的一方没装 App 走网页；模型 A = 碰即互加 + 通知卡主 + 可撤。 */
+const ROWLI = (i, b, s, r = '') => `<div class="mw-li"><span class="mw-ic acc">${I(i)}</span><div class="m"><b>${b}</b><span>${s}</span></div>${r || '<em></em>'}</div>`;
+const netNfc = netBg.replace('<b>交換用 QR</b>', '<b>NFC・QR</b>');
+const NFCRD = (off) => `<div class="ad-nfc${off ? ' off' : ''}">${I('nfc')}</div>`;
+const OBJP = (a, n, s, r = '') => `<div class="mw-obj"><span class="avM m">${a}</span><div class="m"><b>${n}</b><span>${s}</span></div>${r ? `<span class="r">${r}</span>` : ''}</div>`;
+const thumb = `<span class="mw-th" style="background:linear-gradient(135deg,#f4f1ec,#ddd6cb)"></span>`;
+const qrow = (n, s, r) => `<div class="mw-row">${thumb}<div class="m"><b>${n}</b><div class="s"><span>${s}</span></div></div><span class="r">${r}</span></div>`;
+
+/* 10 入口 + 読む */
+const nfcRead = netNfc + SHEET('カードを読む', '', `<div class="mw-stack s" style="text-align:center">${NFCRD()}<p class="mw-p"><b>相手の名札・名刺カードに、スマホの上部を近づけてください</b></p></div>
+  ${ROWLI('scan', '自分の QR を見せる', 'カードを持っていない相手と', `<span class="btn3 xs">表示</span>`)}`, '<span class="btnS">閉じる</span>');
+/* 11 iPhone · 背景読取の横幅 */
+const nfcBanner = netBg + `<div class="ad-ban"><i>O</i><b>NFC タグ</b><em>いま</em><span>Orbit で開く</span></div>`;
+/* 12 追加しました */
+const nfcAdded = netBg + SHEET('人脈に追加しました', '', OBJP('林', '林 俊介', '林電機工業 · 代表取締役')
+  + `<div class="mw-form"><div class="fld"><label>どこで会いましたか</label><div class="inp">日中創業交流会 Vol.5 · Round 1 テーブル 3</div></div></div>`, '<span class="btnS">取り消す</span><span class="btnP">閉じる</span>');
+/* 13 読み取れない */
+const nfcFail = netNfc + SHEET('読み取れませんでした', '', `<div class="mw-stack s" style="text-align:center">${NFCRD(true)}<p class="mw-p">カードを動かさず、2 秒ほど近づけたままにしてください</p></div>`, '<span class="btnS">閉じる</span><span class="btnP">もう一度</span>');
+/* 14 カードの持ち主への通知 */
+const ownerPush = SB + `<div class="ad-lock"><div class="ad-tm">20:12</div><div class="ad-dt">12月6日（土）</div>
+  <div class="nt2"><i>O</i><b>林 俊介さんと交換しました</b><em>いま</em><span>名刺カード · 日中創業交流会 Vol.5</span></div></div>`;
+/* 15 名刺カード · 設定 */
+const cardSet = SB + V(`<div class="mw-nav"><span class="bk">${I('left')}設定</span><span class="sp"></span></div><div class="mw-top"><h2>名刺カード</h2></div>
+  <div class="card mw-stack">${ROWLI('card', '使用中 1 枚', '12/4 に書き込み · 読まれた 6 回')}<div class="mw-btns"><span class="btnS">無効にする</span><span class="btnP">カードに書き込む</span></div></div>
+  <div class="card mw-list"><div class="ch"><b>読まれた記録</b><span class="sp"></span><span>6 件</span></div>${row('林', '林 俊介', '日中創業交流会 Vol.5', '<b>12/6</b><span>名札</span>')}${row('森', '森田 恵', '日中創業交流会 Vol.5', '<b>12/6</b><span>カード</span>')}${row('山', '山口 大樹', 'CFO Night', '<b>12/5</b><span>カード</span>')}</div>`) + TAB('');
+/* 16–17 書き込み */
+const cardWrite = cardSet + SHEET('カードに書き込む', '', `<div class="mw-stack s" style="text-align:center">${NFCRD()}<p class="mw-p"><b>空白の NFC カードを、スマホの上部に近づけてください</b></p><p class="mw-p s">NTAG213 以上 · 1 枚に 1 人分</p></div>`, '<span class="btnS">キャンセル</span>');
+const cardDone = cardSet + SHEET('書き込みました', '', `<div class="mw-obj"><span class="mw-ic acc">${I('card')}</span><div class="m"><b>中村 拓也の名刺カード</b><span>orbit.jp/c/····· · 2 枚目</span></div></div>`, '<span class="btnP">閉じる</span>');
+/* 18–19 オフライン暂存 */
+const offQueue = offline + SHEET('読み取り待ち', '3 枚 · この端末に保存', `<div class="mw-list">${qrow('名刺 3', '19:52 撮影', '<span>待機中</span>')}${qrow('名刺 2', '19:51 撮影', '<span>待機中</span>')}${qrow('名刺 1', '19:48 撮影 · 裏面あり', '<span>待機中</span>')}</div>`, '<span class="btnS">閉じる</span>');
+const offFail = netBg.replace('<div class="card mw-list">', `<div class="card mw-list"><div class="mw-row">${thumb}<div class="m"><b>名刺 1 枚 · 読み取れませんでした</b><div class="s"><span>文字がぼやけています</span></div></div><span class="r"><span class="btn3 xs">撮り直す</span></span></div>${row('林', '林 俊介', '林電機工業 · 代表取締役', '<b>今日</b><span>名刺</span>')}${row('森', '森田 恵', '森田精機 · 購買部 課長', '<b>今日</b><span>名刺</span>')}`);
+
+BOARDS.push(
+  ['NFC・QR · カードを読む（App）', '12-04 补画（取代作废的 #6）。入口：人脈 › 加人入口第 3 格（App 里「交換用 QR」改名「NFC・QR」；不支持 NFC 的手机 / iPad 仍叫「交換用 QR」，直接开 QR）。底部面板：主色同心圆 + 一句怎么做；下面一行「自分の QR を見せる」给没带卡的人（QR 只做兜底，spec §11-5）。iPhone 点开后系统会在上面再叠一层「スキャンの準備ができました」，提示文字用同一句；Android 就是这张面板。会場モード底部「名札を読む」也打开这张（events-detail #50）', nfcRead,
+    [['入口名称', '设备 NFC 能力（App 启动时检测）', '不支持 = 「交換用 QR」，直接开 QR 页'], ['提示文字', '固定文案', '—']]],
+  ['NFC · 画面を点けたまま近づける（iPhone）', '不用先开 App：iPhone XS 以后，屏幕亮着把手机上部贴到 Orbit 的名札 / 名刺卡，系统弹横幅「Orbit で開く」，点了进 App 并直接出 #12。横幅由系统画，我们只决定卡里写的链接（orbit.jp/c/…，装了 App 走 App，没装走网页）。Android 同样是系统弹出，选 Orbit 打开', nfcBanner,
+    [['横幅内容', 'iOS 系统（读到卡里的通用链接）', '没装 App = 浏览器打开对方的网页，在网页上交换']]],
+  ['NFC · 人脈に追加しました', '读到即加入人脈（模型 A，不需要对方同意）：触感反馈 + 面板 = 对方对象预览（标题已说「人脈に追加しました」，右侧不再写状态）+「どこで会いましたか」（当时在会場モード = 自动填 活动 · 轮次 · 桌；否则空着可填）+ 取り消す / 閉じる。已经在人脈里的人 = 标题「すでに人脈にいます」，只更新「最後に会った」', nfcAdded,
+    [['对方名字 · 会社', '卡里链接 → 对方 publicProfile（名札 = 本活动的参加者资料）', '对方没填会社 = 只写名字'], ['どこで会いましたか', '会場モード中 = 活动名 + Round + 桌号；其余为空', '空 = 灰字「イベント名・場所」']]],
+  ['NFC · 読み取れない', '读失败（离开太快、隔着厚手机壳）：灰色同心圆 + 一句怎么做 + 閉じる / もう一度。其他三种同一张面板只换标题：Orbit 以外的卡 =「Orbit のカードではありません」（只有 閉じる）；卡主已作废 =「このカードは使えません」（只有 閉じる）；读到自己的卡 =「あなたのカードです」+「カードの設定」', nfcFail,
+    [['失败种类', 'NFC 会话错误 / 链接不是 orbit.jp/c/ / 服务器返回已作废 / 卡主 = 本人', '—']]],
+  ['NFC · カードの持ち主への通知', '卡主一方：自己的名札 / 名刺卡被人读了就收到推送（模型 A 的「通知 + 可撤」；和会場名单里点「人脈に追加」不通知不同——卡是本人递出去的，卡丢了也能马上发现）。点开 = 对方的人物页，那里有「つながりを取り消す」。受信箱里同样留一条。频控照 設定 › 通知', ownerPush,
+    [['对方名字', '读卡人的 publicProfile', '读卡人没登录（走网页）= 网页上填的名字'], ['来源', 'カード种类（名札 / 名刺カード）+ 读的时候所在活动', '不在活动中 = 只写「名刺カード」']]],
+  ['名刺カード · 設定', '入口：設定 › 名刺カード（App 才有，不支持 NFC 的手机不显示这一项）。一张卡片：现在的卡（几张、什么时候写的、被读了几次）+ 無効にする / カードに書き込む；下面「読まれた記録」名单（谁 · 哪场 · 名札或卡）。还没有卡 = 一句「名刺カードはまだありません」+「カードに書き込む」。「無効にする」= 旧链接作废，丢了的卡别人再碰也读不到你（确认用 #4 那种小面板）', cardSet,
+    [['卡片数 · 日期 · 次数', '新表 nfc_cards（userId / token / createdAt / revokedAt）+ 读取日志', '没有卡 = 空状态一句 + 主按钮'], ['読まれた記録', '读取日志（读卡人 / 活动 / 载体）', '0 件 = 不显示这张卡']]],
+  ['名刺カード · 書き込み', '入口：名刺カード ›「カードに書き込む」。面板：主色同心圆 + 一句怎么做 + 一句卡的要求；iPhone 同样会叠系统面板。卡里已有别的内容 = 先问「このカードを上書きしますか？」（キャンセル / 上書きする）', cardWrite,
+    [['写入内容', 'orbit.jp/c/<token>（每张卡一个 token，便于单张作废）', '—']]],
+  ['名刺カード · 書き込みました', '写好：触感反馈 + 面板 = 卡的对象预览（图标 + 「谁的名刺卡」+ 链接尾号 · 第几张）+ 閉じる。回到设定页数字 +1。写失败 = 同 #13 的面板，标题「書き込めませんでした」', cardDone,
+    [['第几张', 'nfc_cards 未作废数', '—']]],
+  ['オフライン · 読み取り待ち（詳細）', '12-04 补画。入口：断网时 人脈 名单顶部那一行「名刺 3 枚 · 読み取り待ち」（#8）点开。面板：标题 + 张数 · 保存在本机；一张一行（缩略图 + 第几张 + 拍摄时间 / 有没有背面）+ 右「待機中」；左滑删除（App 惯例）。接上网后自动读取，读完的行消失、名单出现新联系人', offQueue,
+    [['缩略图 · 时间', '手机本地暂存（App 沙盒，未上传）', '—'], ['状态', '本地队列：待機中 → 読み取り中 → 完了 / 失敗', '—']]],
+  ['オフライン · 接続後に 1 枚読めなかった', '接上网后：读成功的直接进名单（林 / 森田 = 今日 · 名刺）；读不出来的那张留在名单顶部一行「名刺 1 枚 · 読み取れませんでした」+ 原因一句 + XS「撮り直す」（开相机 #1，只拍这一张）；左滑可删除。全部成功 = 这一行消失', offFail,
+    [['失败原因', '名片识别返回的错误（模糊 / 不是名刺 / 超时）', '原因未知 = 「もう一度撮ってください」']]],
+);
+
 const render = () => {
-  document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div><div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');
+  document.getElementById('boards').innerHTML = BOARDS.map(([t, n, h, fl], i) => `<div class="brd" id="b${i + 1}"><div class="bh"><b>${i + 1} · ${t}</b><span>${n}</span></div>${fl ? `<table class="rules" style="margin:0 0 12px"><tr><th>字段</th><th>数据从哪来</th><th>缺数据时</th></tr>${fl.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>` : ''}<div class="mw-pair"><div class="m3 norail refined f1 mw" data-theme="light">${h}</div><div class="m3 norail refined f1 mw dkB dkB2" data-theme="dark">${h}</div></div></div>`).join('');
   document.getElementById('toc').innerHTML = BOARDS.map(([t], i) => `<a href="#b${i + 1}">${i + 1} ${t}</a>`).join('');
 };
 render();
