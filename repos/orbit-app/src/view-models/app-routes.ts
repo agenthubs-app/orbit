@@ -136,6 +136,7 @@ export const APP_ROUTES = [
   "/showcase/components/[section]",
   "/showcase/copy",
   "/showcase/icons",
+  "/showcase/ns/app-diff",
   "/showcase/ns/auth",
   "/showcase/ns/avatar",
   "/showcase/ns/contact",

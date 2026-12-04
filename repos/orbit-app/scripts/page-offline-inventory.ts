@@ -53,6 +53,7 @@ const REASON_LABELS: Record<OnlineOnlyReason, string> = {
 export const NEEDS_NETWORK = '显示「需要联网」空状态（不是报错页），联网后点「重试」';
 
 export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
+  { file: 'app/showcase/ns/app-diff.tsx', path: '/showcase/ns/app-diff', title: 'F App 独有画面像素门禁（相机 / 权限说明 / NFC / 离线待读，app-diff 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/ns/events-after.tsx', path: '/showcase/ns/events-after', title: 'B2 会后像素门禁（打包示例）', classification: 'device-only', reads: '无（画板示例；封面读 Pexels 网图）', offline: '照常显示（封面需联网）' },
   { file: 'app/showcase/ns/events-venue-record.tsx', path: '/showcase/ns/events-venue-record', title: 'B3 会场记录像素门禁（打包示例）', classification: 'device-only', reads: '无（画板示例；封面读 Pexels 网图）', offline: '照常显示（封面需联网）' },
   { file: 'app/showcase/ns/events-venue.tsx', path: '/showcase/ns/events-venue', title: 'B2 会场像素门禁（打包示例）', classification: 'device-only', reads: '无（画板示例；封面读 Pexels 网图）', offline: '照常显示（封面需联网）' },

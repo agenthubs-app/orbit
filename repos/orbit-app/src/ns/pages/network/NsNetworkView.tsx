@@ -11,6 +11,7 @@ import { NsAddTiles, NsAxis, NsBars, NsCard, NsDeltaPill, NsPersonRow, NsRing, N
 import { NsTabScreen, type NsShellProps } from "../../NsTabScreen";
 import type { NsAvatarChoice } from "../../human";
 import { createNsStyles } from "../../theme";
+import { NsOfflineScanRow } from "../app-diff/NsOfflineScanRow";
 
 export interface NsNetworkRow {
   id: string;
@@ -65,6 +66,8 @@ export interface NsNetworkViewProps {
   ownTabBar?: boolean;
   /** showcase 门禁用的初始滚动位置。 */
   initialOffset?: number;
+  /** app-diff 画板 8：名单最上面「名刺 n 枚 · 読み取り待ち」一行（断网暂存待读；没有就不画）。 */
+  pendingScan?: { title: string; sub: string } | undefined;
 }
 
 export function NsNetworkView(p: NsNetworkViewProps) {
@@ -115,7 +118,8 @@ export function NsNetworkView(p: NsNetworkViewProps) {
         </NsCard>
       ) : null}
       <NsSearchToolbar placeholder={t("network.ns.search")} value={p.query} onChangeText={p.onQuery} filterLabel={t("network.filter")} onFilter={p.onFilter} filterCount={p.filterCount} filterOpen={p.filterOpen ?? false} />
-      {p.rows.length || p.loadingMore || p.emptyState ? <NsCard testID="ns-network-list" style={s.list}>
+      {p.rows.length || p.loadingMore || p.emptyState || p.pendingScan ? <NsCard testID="ns-network-list" style={s.list}>
+        {p.pendingScan ? <NsOfflineScanRow testID="ns-network-pending-scan" title={p.pendingScan.title} sub={p.pendingScan.sub} /> : null}
         {p.rows.map((r) => <NsPersonRow key={r.id} testID={`ns-row-${r.id}`} initial={r.initial} seed={r.avatarSeed} choice={r.avatarChoice} name={r.name} org={r.org} tag={r.tag} memo={r.memo} when={r.when} how={r.how} onPress={() => p.onOpen(r.id)} />)}
         {!p.rows.length && !p.loadingMore ? p.emptyState : null}
         {p.loadingMore ? <><NsSkeletonRow /><NsSkeletonRow /></> : null}

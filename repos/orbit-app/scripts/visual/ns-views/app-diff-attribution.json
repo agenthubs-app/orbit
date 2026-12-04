@@ -1,0 +1,46 @@
+{
+  "ad-1-light-viewfinder": {
+    "14": "[data] 带14 原稿 y=520–550pt：取景框下提示文案不同。原稿「枠に合わせると自動で撮ります · …」承诺自动拍摄，App 不做自动拍（说明书 §9 #6），改为「枠に合わせて撮ってください · 裏面も続けてどうぞ」；字号 12/20、颜色 #fff/0.8、位置（框下 120）与原稿一致。"
+  },
+  "ad-2-denied-light-sheet": {
+    "5": "[raster] 带5 原稿 y=719–749pt：「写真から選んで読み取ることもできます」12/18 灰字，逐字形左右边缘差 0～1；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json",
+    "7": "[raster] 带7 原稿 y=779–809pt：两个按钮文字「写真から選ぶ」「設定を開く」，逐字形质心 Δ -0.5，边缘差 ≤1；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json"
+  },
+  "ad-3-light-sheet": {
+    "1": "[raster] 带1 原稿 y=647–677pt：标题「お礼のタイミングを知らせますか？」18 字形，前 13 字 Δ0、后 5 字 Δ-1（字距累计取整）；关闭按钮整数对齐 Δ≤1；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json"
+  },
+  "ad-6-light-sheet": {
+    "7": "[raster] 带7 原稿 y=715–745pt：说明「スマホの上部を、…」14/600 与「相手も Orbit の…」12 灰字，逐字形质心 Δ -0.2～-1.0；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json",
+    "9": "[raster] 带9 原稿 y=775–805pt：「QR で交換する」按钮文字整体左移：整数对齐位移 Δx=-1、Δy=0 后残差 1.2%（逐字形质心 Δ -0.8～-1.3，属共享 NsButton 文字居中的亚像素取整）；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json"
+  },
+  "ad-7-light-sheet": {
+    "3": "[raster] 带3 原稿 y=638–668pt：「林電機工業 · 代表取締役」12 灰字逐字形 Δ 0～-1；36 人像（同一 i=6/b=5）整数对齐 Δy=-1（原稿人像在 623.5 半像素）；「人脈に追加」标签 Δ≤0.4；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json",
+    "8": "[raster] 带8 原稿 y=788–818pt：按钮文字「閉じる」「ひとこと記録」逐字形质心 Δ -0.5～0.1；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json"
+  },
+  "ad-8-light-pending-row": {
+    "0": "[raster] 带0 原稿 y=299.2–329.2pt：标题「名刺 3 枚 · 読み取り待ち」逐字形 Δ 0～-0.7；15 扫描图标原稿位于 36.5,321.7 半像素，整数对齐 Δx=-1、Δy=-1；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json",
+    "1": "[raster] 带1 原稿 y=329.2–359.2pt：「オフライン · 接続すると自動で読み取ります」12 灰字逐字形 Δ 0～-0.5；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json"
+  },
+  "ad-1-dark-viewfinder": {
+    "14": "[data] 带14 原稿 y=520–550pt：取景框下提示文案不同。原稿「枠に合わせると自動で撮ります · …」承诺自动拍摄，App 不做自动拍（说明书 §9 #6），改为「枠に合わせて撮ってください · 裏面も続けてどうぞ」；字号 12/20、颜色 #fff/0.8、位置（框下 120）与原稿一致。"
+  },
+  "ad-2-denied-dark-sheet": {
+    "5": "[raster] 带5 原稿 y=719–749pt：「写真から選んで読み取ることもできます」12/18 灰字，逐字形左右边缘差 0～1；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json",
+    "7": "[raster] 带7 原稿 y=779–809pt：两个按钮文字「写真から選ぶ」「設定を開く」，逐字形质心 Δ -0.5，边缘差 ≤1；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json"
+  },
+  "ad-3-dark-sheet": {
+    "1": "[raster] 带1 原稿 y=647–677pt：标题「お礼のタイミングを知らせますか？」18 字形，前 13 字 Δ0、后 5 字 Δ-1（字距累计取整）；关闭按钮整数对齐 Δ≤1；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json"
+  },
+  "ad-6-dark-sheet": {
+    "7": "[raster] 带7 原稿 y=715–745pt：说明「スマホの上部を、…」14/600 与「相手も Orbit の…」12 灰字，逐字形质心 Δ -0.2～-1.0；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json",
+    "9": "[raster] 带9 原稿 y=775–805pt：「QR で交換する」按钮文字整体左移：整数对齐位移 Δx=-1、Δy=0 后残差 1.2%（逐字形质心 Δ -0.8～-1.3，属共享 NsButton 文字居中的亚像素取整）；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json"
+  },
+  "ad-7-dark-sheet": {
+    "3": "[raster] 带3 原稿 y=638–668pt：「林電機工業 · 代表取締役」12 灰字逐字形 Δ 0～-1；36 人像（同一 i=6/b=5）整数对齐 Δy=-1（原稿人像在 623.5 半像素）；「人脈に追加」标签 Δ≤0.4；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json",
+    "8": "[raster] 带8 原稿 y=788–818pt：按钮文字「閉じる」「ひとこと記録」逐字形质心 Δ -0.5～0.1；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json"
+  },
+  "ad-8-dark-pending-row": {
+    "0": "[raster] 带0 原稿 y=299.2–329.2pt：标题「名刺 3 枚 · 読み取り待ち」逐字形 Δ 0～-0.7；15 扫描图标原稿位于 36.5,321.7 半像素，整数对齐 Δx=-1、Δy=-1；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json",
+    "1": "[raster] 带1 原稿 y=329.2–359.2pt：「オフライン · 接続すると自動で読み取ります」12 灰字逐字形 Δ 0～-0.5；3x 原图实测最大偏差 1 设备像素。量法：3× 原图逐字形墨迹质心（tools/centroid.mjs + glyphdiff.mjs，ΔRGB 阈值 90 的列权重）比较设计稿与 App 同一行；图标/人像用 ±3 设备像素整数对齐搜索（boxalign.mjs）。证据：/Users/li/orbit-sprint-evidence/new-style/app-F/raster-3x.json"
+  }
+}

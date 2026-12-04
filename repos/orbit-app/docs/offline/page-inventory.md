@@ -13,8 +13,8 @@
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 13 |
 | 只能在线 | 64 |
-| 不读账号数据（布局、跳转、本机设置） | 78 |
-| 合计（路由文件） | 184 |
+| 不读账号数据（布局、跳转、本机设置） | 79 |
+| 合计（路由文件） | 185 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -139,6 +139,7 @@
 
 | 路由 | 页面 | 读取 | 断网时 |
 | --- | --- | --- | --- |
+| `/showcase/ns/app-diff` | F App 独有画面像素门禁（相机 / 权限说明 / NFC / 离线待读，app-diff 示例数据） | 无（示例数据打包在 App 里） | 照常显示 |
 | `/showcase/ns/events-after` | B2 会后像素门禁（打包示例） | 无（画板示例；封面读 Pexels 网图） | 照常显示（封面需联网） |
 | `/showcase/ns/events-venue-record` | B3 会场记录像素门禁（打包示例） | 无（画板示例；封面读 Pexels 网图） | 照常显示（封面需联网） |
 | `/showcase/ns/events-venue` | B2 会场像素门禁（打包示例） | 无（画板示例；封面读 Pexels 网图） | 照常显示（封面需联网） |
@@ -361,6 +362,7 @@
 | `app/showcase/components/index.tsx` | `/showcase/components` | device-only |
 | `app/showcase/copy.tsx` | `/showcase/copy` | device-only |
 | `app/showcase/icons.tsx` | `/showcase/icons` | device-only |
+| `app/showcase/ns/app-diff.tsx` | `/showcase/ns/app-diff` | device-only |
 | `app/showcase/ns/auth.tsx` | `/showcase/ns/auth` | device-only |
 | `app/showcase/ns/avatar.tsx` | `/showcase/ns/avatar` | device-only |
 | `app/showcase/ns/contact.tsx` | `/showcase/ns/contact` | device-only |

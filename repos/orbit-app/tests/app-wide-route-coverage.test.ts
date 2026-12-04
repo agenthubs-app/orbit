@@ -275,6 +275,7 @@ const integratedFeatureRoutes = [
   "/showcase/ns/home",
   "/showcase/ns/event-detail",
   "/showcase/ns/events",
+  "/showcase/ns/app-diff",
   "/showcase/ns/events-after",
   "/showcase/ns/events-secondary",
   "/showcase/ns/events-venue",

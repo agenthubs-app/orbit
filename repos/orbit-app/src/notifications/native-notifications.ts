@@ -49,6 +49,12 @@ export const expoLocalNotificationAdapter: LocalNotificationAdapter = {
   },
 };
 
+/** The current permission without asking (F 画板 3: decide whether to show the 通知の許可 primer first). */
+export async function readNotificationPermission(): Promise<NotificationPermission> {
+  if (Platform.OS !== "ios") return "denied";
+  return notificationPermissionFromNative(nativePermission(await Notifications.getPermissionsAsync()));
+}
+
 export async function requestNotificationPermission(): Promise<NotificationPermission> {
   if (Platform.OS !== "ios") return "denied";
   const current = await Notifications.getPermissionsAsync();
