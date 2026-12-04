@@ -168,7 +168,8 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   right: { alignItems: 'flex-end', gap: 1, flexShrink: 0 },
   skRight: { width: 32 },
   rightDay: { color: c.ink, fontSize: 14, lineHeight: 20, fontWeight: '600' },
-  date: { color: c.ink2, fontSize: 12, lineHeight: 15, flexShrink: 0 },
+  // .mw-row 60 高居中放 15 高（line-height: normal）的日期，Chrome 落在 .5pt 上、字形比 iOS 低 2 设备像素（3x 实测）：下移 2/3pt 对齐。
+  date: { color: c.ink2, fontSize: 12, lineHeight: 15, flexShrink: 0, transform: [{ translateY: 2 / 3 }] },
   bone: { borderRadius: 6, backgroundColor: c.well },
   // 骨架条在行内 vertical-align: middle：14 的标题行里落在 5.2、12 的行里 4.7（3x 取整）。
   boneB: { position: 'absolute', top: 16 / 3 },
