@@ -60,6 +60,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/showcase/ns/event-detail.tsx', path: '/showcase/ns/event-detail', title: 'B1 活动详情 / 报名 / 准备 / 人页像素门禁（打包示例）', classification: 'device-only', reads: '无（画板示例；封面读 Pexels 网图）', offline: '照常显示（封面需联网）' },
   { file: 'app/showcase/ns/task-plan-flow.tsx', path: '/showcase/ns/task-plan-flow', title: 'NS プランを作る像素门禁页（C5，画板 37–44 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/settings/appearance.tsx', path: '/settings/appearance', title: '语言与外观（D3b 画板 66）', classification: 'local-first', sprint: '0131', reads: '既有账号语言偏好；本机主题偏好', offline: '沿用本机语言与主题；账号语言同步沿用原 Provider' },
+  { file: 'app/showcase/ns/task-memo.tsx', path: '/showcase/ns/task-memo', title: 'NS メモ像素门禁页（C4，画板 45–48 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   { file: 'app/showcase/ns/task-plan.tsx', path: '/showcase/ns/task-plan', title: 'NS プラン像素门禁页（C4，画板 22–36 示例数据）', classification: 'device-only', reads: '无（示例数据打包在 App 里）', offline: '照常显示' },
   // A3: local fixture route; production add and suggestions routes keep their online-only entries.
   { file: 'app/showcase/ns/network-add.tsx', path: '/showcase/ns/network-add', title: 'A3 加人流程像素门禁页（network-detail-mobile 23–37）', classification: 'device-only', reads: '无（打包的画板示例）', offline: '照常显示' },

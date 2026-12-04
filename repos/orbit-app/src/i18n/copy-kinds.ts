@@ -6,6 +6,17 @@
 import { hostCopyKinds } from "./host-kinds";
 
 export const appCopyKinds: readonly (readonly [pattern: string, kind: string])[] = [
+  // C4 メモ.
+  ["taskMemoNs.add", "button"],
+  ["taskMemoNs.edit", "button"],
+  ["taskMemoNs.filter", "button"],
+  ["taskMemoNs.mentionHint", "label"],
+  ["taskMemoNs.sampleInfo", "sentence"],
+  ["taskMemoNs.planRequirements", "label"],
+  ["taskMemoNs.tiles.*.0", "label"],
+  ["taskMemoNs.tiles.*.1", "label"],
+  ["taskMemoNs.samples.*.*", "label"],
+  ["taskMemoNs.*", "label"],
   // G2 設定一覧 / プロフィール / 編集 copy.
   ["settingsProfileNs.home", "label"],
   ["settingsProfileNs.settings", "label"],
