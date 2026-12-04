@@ -24,10 +24,12 @@
 ## 进行中
 
 - **N1 截断省略号根因（共用层）**：改完要把所有已完成套件复跑一遍。
+- **E4d 主催者ページ在 App 开放编辑**（用户 12-04「主办者页面在 APP 开放」）：N1 之后接着做，brief `reports/E4d-BRIEF.md`。
 
 ## 已定的产品决定
 
 - App 开放建活动（用户 12-03「开放」）→ 新增 **E3b**：`/events/center/new` 接真实写路径（brief：`reports/E3b-BRIEF.md`）。
+- 主催者ページ在 App 开放编辑（用户 12-04）→ 新增 **E4d**，排在 N1 之后。
 - 新 logo：原件 `Orbit_logo_vector.svg`，蓝 logo + 白底；Web 尚未换（`COLLEAGUE-ISSUES.md` 第 4 条）。
 - 派出的 Codex 一律 fast（`service_tier=priority`，用户 12-03）。
 - 落地页活动卡不画（App 无该读取）；verify-email 12–14 只做 View + 门禁（无 universal link）。
