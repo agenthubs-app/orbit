@@ -147,6 +147,7 @@
     "15": "[raster] 带15 y=450-480pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（2 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B3/native-proof/evr-45-light-sheet-band-15.json"
   },
   "evr-45-dark-sheet": {
-    "5": "[raster] 带5 y=150-180pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B3/native-proof/evr-45-dark-sheet-band-5.json"
+    "5": "[raster] 带5 y=150-180pt；3x 原图实测最大 1 设备像素。文字按计算前景/底色 50% 对比度量墨迹外框（3 行）；SVG 按计算 stroke 50% / 复合头像 4RGB 包络（1 个）；CSS 卡片、QR 格线与控件按 fill/border 的 50% 对比度量边界（1 个）。沿用 suite 原裁切坐标，无配准优化。证据：/Users/li/orbit-sprint-evidence/new-style/app-B3/native-proof/evr-45-dark-sheet-band-5.json",
+    "15": "[raster] 带15 y=450-480pt（メール行 + コピー按钮下缘）：NsSheet 滚动视口不再裁右侧后，コピー 外描边已完整（P1 修根因，原「右描边缺 3 设备像素」消失）；剩余为深色下邮箱文字抗锯齿差。3x 原图按 65pt 分块 ±5 设备像素整数平移实测最大 1 设备像素（残差 0.066）。证据：/Users/li/orbit-sprint-evidence/new-style/app-P1/sheet-rerun/events-venue-record（bm.mjs）"
   }
 }
