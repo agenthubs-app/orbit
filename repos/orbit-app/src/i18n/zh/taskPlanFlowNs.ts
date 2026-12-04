@@ -4,7 +4,7 @@ export const taskPlanFlowNsText = {
   "conditionalDetail": "有条件可以执行",
   "notRecommendedDetail": "不建议执行",
   "confirmedPremise": "已确认的前提",
-  "back": "Task · 计划",
+  "back": "任务 · 计划",
   "title": "制定计划",
   "goal": "目标",
   "background": "确认背景",
