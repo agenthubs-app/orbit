@@ -241,3 +241,14 @@ App 索引绑定 `/Users/xzhao/Projects/orbit/repos/orbit-app`。本轮以 `2d01
 - `home-use-mid-dark-page` 首拍 0.0100，多出带 8（裁区 y240–270pt，mismatch 0.0203）。候选的两张 App 3× 原图与 N1 的 App 原图逐字节一致，SHA-256 为 `0d3a148e7496ab9659c750a24419a002357fbb4c2d2035f0dc08f343656fd8a7`。同批画稿在原图 y2661–2750px 内有 253 个不同像素，分布在 x1000–1085px、y2661–2679px。沿用同一原生实拍，画稿复拍三次均得 0.0094、零未归因，与 N1 一致。保留首拍 FAIL，复核单列为画稿取样波动。3× 原图及四次复算见 `C4-regression/home-design-control/results.json`。
 - `analysis-6-y600-light-page` 相对 N1 出现带 2（y60–90pt）和带 4（y120–150pt）。N1 之后已合入主机 A2 `0a9fb6cf4`，其 `network-analysis-report.json` 在 C4 起点已记录同一裁区 raw 0.0228、10 条超阈、2 条未归因，还记录两带省略号的 3× 最大偏差分别为 12px、36px。C4 同机 raw 0.0226、10 条超阈、同两条未归因。本批保留这两条失败带。源版本证据和逐带 JSON 见 `C4-regression/network-analysis-baseline-control/`。
 - Plan 整套复拍首轮 77/78。`plan-32-scroll-1-light-page` 带 2（裁区 y60–90pt、画稿原图 y2262–2351px）刚超阈 0.0201。App 两张 3× 原图与 C4 第四轮逐字节一致，SHA-256 为 `0f970243d3e259bc995553d17e1f8b33013b6744ec300b6c97816cf4252ab66c`。首拍画稿在该带有 1,701 个像素与第四轮不同，集中在 x210–1053px、y2298–2351px。画稿复拍三次均得 raw 0.0092、零未归因，Plan 复核合计 78/78。证据见 `C4-regression/plan-32-design-control/results.json`。
+
+## 协调者复核（2026-12-05）
+
+- **范围**：51 个文件在 C4-BRIEF 范围内；没碰 C5（`task-plan-flow`、`app/plans/{flow,drafts}`），`/task?seg=plan&new=1` 和 `design=premise` 仍走旧 `TaskScreen`。共用层两处（`dc1af2706`、`b7f1dac8c`）都是可选参数（`backIcon`、`alignIconTracks`、`titleOffsetX`、上下文动作透传），默认行为不变。
+- **门禁**（我重跑）：task-plan 78/78、task-memo 22/22、home 24/24、task 25/26（唯一失败 `task-done-dark-page` 与 N1 基线、N1 最终轮逐字相同）；3x 复量 192 + 24 + 76 + 75 条全部 ≤1 px。
+- **我修的测试**：Codex 的定向测试漏了两个文件，共 10 条失败——
+  - `tests/ns-task-todo-cutover.test.tsx`：`app/task.tsx` 新 import 的 `NsTaskPlanScreen` / `NsMemoListScreen` 没进替身，esbuild 报 `useSyncCoordinatorSession` 缺导出，8 条全挂；补替身。
+  - `tests/ns-task-calendar-screen.test.tsx`：两条仍断言 `seg=plan|memo` 走旧 `TaskScreen`，与本批切路由的目标相反；改为断言打开 NS 页（并确认旧页未挂载）。
+  - 修后 C4 相关 65 个文件 471/472，唯一失败是已知硬编码超限（`agent-ledger.ts` 46 > 42、主机 `meeting-detail-model.ts` 8 > 0）；tsc 只有已知 `ios-scene-lifecycle-config.test.ts:47`。
+- **留意**：板 46「@+大写字母」为避开 iOS `calt` 替换字形，渲染层插入了组合字形连接符（保存正文不变）。用户若在详情页选中复制，可能带上这个不可见字符；TestFlight 前在真机试一次复制。
+- **旧屏**：未删（C5 入口、premise 预览和兼容测试仍引用），理由见上文。

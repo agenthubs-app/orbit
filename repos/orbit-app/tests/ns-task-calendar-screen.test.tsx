@@ -38,10 +38,12 @@ export const useOrbitApiClient=()=>useMemo(()=>({get:async(path)=>{(window.detai
 export const usePersonalScheduleItem=()=>({item:null});export const usePersonalScheduleWriteStatus=()=>({offline:false});
 export const MeetingProposalSheet=()=>null;
 export const TaskScreen=()=> <output data-testid='legacy-task'>legacy</output>;
+export const NsTaskPlanScreen=()=> <output data-testid='ns-plan'>plan</output>;
+export const NsMemoListScreen=()=> <output data-testid='ns-memo'>memo</output>;
 export const NsTaskScreen=({entry})=>entry?<output data-testid='suggestions'>{entry}</output>:<output data-testid='todo-task'>todo</output>;
 `;
 const boundary:Plugin={name:'ns-calendar-screen-boundaries',setup(plugin){
- plugin.onResolve({filter:/^c2b-fixture$|^expo-router$|\/(ApiBaseUrlProvider|AuthSessionProvider|OrbitTimeZoneProvider|OnboardingGateProvider|schedule-calendar-source|useApiResource|usePageCopySession|useOrbitApiClient|personal-schedule-source|MeetingProposalSheet|Toast|TaskScreen|NsTaskScreen)$/},()=>({path:'fixture',namespace:'ns-calendar-screen'}));
+ plugin.onResolve({filter:/^c2b-fixture$|^expo-router$|\/(ApiBaseUrlProvider|AuthSessionProvider|OrbitTimeZoneProvider|OnboardingGateProvider|schedule-calendar-source|useApiResource|usePageCopySession|useOrbitApiClient|personal-schedule-source|MeetingProposalSheet|Toast|TaskScreen|NsTaskScreen|NsTaskPlanScreen|NsMemoListScreen)$/},()=>({path:'fixture',namespace:'ns-calendar-screen'}));
  plugin.onResolve({filter:/^react-native-safe-area-context$/},()=>({path:process.cwd()+'/tests/helpers/stubs/react-native-safe-area-context.js'}));
  plugin.onLoad({filter:/.*/,namespace:'ns-calendar-screen'},()=>({contents:fixture,loader:'tsx',resolveDir:process.cwd()}));
  // RNW does not mount RefreshControl. Capture its actual ScrollView prop, then
@@ -92,7 +94,7 @@ routeTest('calendar array parameters survive, and focus loss unmounts its select
  await p.evaluate(()=>(window as any).patch({focused:false}));await p.getByTestId('ns-task-calendar').waitFor({state:'detached'});
  await p.evaluate(()=>(window as any).patch({focused:true}));await p.getByTestId('ns-task-calendar').waitFor();assert.equal(await p.getByTestId('ns-calendar-detail-sheet').count(),0);
 });
-for(const seg of ['plan','memo'])routeTest(`legacy ${seg} segment retains its consumer`,async t=>{const p=await open(t,{params:{seg}});await p.getByTestId('legacy-task').waitFor();assert.equal(await p.getByTestId('ns-task-calendar').count(),0);});
+for(const seg of ['plan','memo'])routeTest(`${seg} segment opens its NS screen (C4)`,async t=>{const p=await open(t,{params:{seg}});await p.getByTestId(`ns-${seg}`).waitFor();assert.equal(await p.getByTestId('legacy-task').count(),0);assert.equal(await p.getByTestId('ns-task-calendar').count(),0);});
 routeTest('To-do and suggestion legacy parameters retain their consumers',async t=>{
  const p=await open(t,{params:{}});await p.getByTestId('todo-task').waitFor();await p.evaluate(()=>(window as any).patch({params:{entry:'draft-1',view:'suggestions'}}));await p.getByTestId('suggestions').waitFor();assert.equal(await p.getByTestId('suggestions').innerText(),'draft-1');
 });
