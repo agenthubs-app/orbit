@@ -1,37 +1,36 @@
 /**
  * B · 老用户登录后确认一次匹配资料（match-fields-proposal B1–B6）。引导已完成、而服务端说 onboarding.matchFields 还
- * pending 时，从底部弹出；不能跳过（没有「以后再说」，点外面、下拉都不关）。逐项看推断和依据，点一行改；空项填完才能确认。
+ * pending 时，从底部弹出；不能跳过（没有「以后再说」，点外面、下拉都不关）。逐项看推断和依据，点一行就地展开修改；空项填完才能确认。
+ * 界面 = 新风格面板 NsMatchConfirmView（overlays-settings-mobile.html 画板 82–85）；保存逻辑不变。
  * 确认 = 看得到的项全部保存为「已确认」，以后不再出现。不调用 AI。
  */
 import * as Crypto from "expo-crypto";
 import { usePathname } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AppState, StyleSheet, View } from "react-native";
+import { AppState } from "react-native";
 
 import type { ProfileIdentityCode, ProfileInvestStageCode, ProfileMatchFieldCode, ProfileSellsToCode } from "../../../api/contract/profile";
 import { readOnboardingProfile, saveOnboardingFields } from "../../../api/profile-onboarding";
 import type { ProfileDetail } from "../../../api/profile-detail-contract";
-import { BottomSheet, Icon, IconButton, UiPressable, UiText } from "../../../components/ui";
-import { createThemedStyles } from "../../../design/theme";
 import { useOrbitApiClient } from "../../../hooks/useOrbitApiClient";
 import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
-import type { MessageKey, OrbitTranslator } from "../../../i18n/messages";
+import type { MessageKey } from "../../../i18n/messages";
 import { useOnboardingGate } from "../../../onboarding/OnboardingGateProvider";
 import { onboardingExemptRoute } from "../../../onboarding/onboarding-gate";
+import { nsSelfAvatarFromAccount } from "../../../ns/avatar-model";
+import { mcCopy, mcVm } from "../../../ns/pages/match-confirm/match-confirm-model";
+import { NsMatchConfirmView, type McActs, type McPerson } from "../../../ns/pages/match-confirm/NsMatchConfirmView";
 import {
-  IDENTITY_CODES,
   INVEST_STAGE_CODES,
+  MAX_BUSINESS,
   MAX_CUSTOMERS,
-  SELLS_TO_CODES,
   matchDraftFromProfile,
   matchFieldsUpdate,
   matchMissing,
   setMatchField,
-  visibleMatchFields,
   type MatchDraft,
 } from "../../../view-models/profile-match-fields";
-import { KitButton, MissLine, type } from "../onboarding/OnboardingParts";
-import { Basis, BusinessCategorySheet, IndustryMultiSheet, InferredChip, MATCH_FIELD_ERROR, MATCH_FIELD_LABEL, matchValueText } from "./MatchFieldsGroup";
+import { BusinessCategorySheet } from "./MatchFieldsGroup";
 
 /** 服务端说还要确认时为 true。读不到就当不用（不拦人）。 */
 export const matchFieldsPending = (detail: ProfileDetail) => detail.profile !== null && detail.onboarding?.status === "complete" && detail.onboarding.matchFields?.status === "pending";
@@ -71,23 +70,23 @@ export function MatchFieldsConfirmHost() {
 type Editor = ProfileMatchFieldCode | null;
 
 export function MatchFieldsConfirmSheet({ detail, onDone }: { detail: ProfileDetail; onDone: () => void }) {
-  const { colors, styles } = useStyles();
   const { t, language } = useOrbitLocale();
   const client = useOrbitApiClient();
   const [draft, setDraft] = useState<MatchDraft>(() => matchDraftFromProfile(detail.profile?.matchFields));
   const [base, setBase] = useState(detail);
-  const [editor, setEditor] = useState<Editor>(null);
+  const [open, setOpen] = useState<ProfileMatchFieldCode | null>(null);
+  const [query, setQuery] = useState("");
+  const [focus, setFocus] = useState(false);
+  const [browsing, setBrowsing] = useState(false);
   const [attempted, setAttempted] = useState(false);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const missing = matchMissing(draft);
-  const shown = attempted ? missing : [];
-  const sep = t("matchFields.separator");
   const set = <K extends Exclude<keyof MatchDraft, "inferred">>(field: K, value: MatchDraft[K]) => setDraft(current => setMatchField(current, field, value));
 
   async function confirm() {
     if (saving) return;
-    if (missing.length) { setAttempted(true); return; }
+    if (missing.length) { setAttempted(true); setOpen(null); return; }
     setSaving(true); setFailed(false);
     try {
       const fields = { matchFields: matchFieldsUpdate(draft) };
@@ -105,100 +104,38 @@ export function MatchFieldsConfirmSheet({ detail, onDone }: { detail: ProfileDet
     }
   }
 
-  const rows = visibleMatchFields(draft);
-  const summary = shown.length ? t("matchFields.missing", { count: shown.length, fields: shown.map(field => t(MATCH_FIELD_LABEL(field, draft.identity))).join(sep) }) : failed ? t("matchFields.saveFailed") : null;
+  // 新风格面板（overlays-settings-mobile.html 画板 82–85）：一项点开 = 行内编辑；不能跳过（没有抓手和 ×，点背景 / 下拉不关）。
+  const tr = (key: string) => t(key as MessageKey);
+  const vm = mcVm(draft, { language, t: tr, open, query, attempted, failed });
+  const profile = base.profile;
+  const name = profile?.displayName ?? "";
+  const person: McPerson = { initial: [...name.trim()][0] ?? "·", seed: null, name, sub: [profile?.organization, profile?.role].filter(Boolean).join(" · "), choice: nsSelfAvatarFromAccount(base) };
+  const pickIn = (field: ProfileMatchFieldCode, id: string) => {
+    if (field === "businessCategoryIds") {
+      if (draft.businessCategoryIds.length < MAX_BUSINESS && !draft.businessCategoryIds.includes(id)) set("businessCategoryIds", [...draft.businessCategoryIds, id]);
+    } else if (draft.customerIndustryIds.includes(id)) set("customerIndustryIds", draft.customerIndustryIds.filter(v => v !== id));
+    else if (draft.customerIndustryIds.length < MAX_CUSTOMERS) set("customerIndustryIds", [...draft.customerIndustryIds, id]);
+    setQuery("");
+  };
+  const acts: McActs = {
+    toggle: field => { setOpen(current => (current === field ? null : field)); setQuery(""); setFocus(false); },
+    choice: (field, id) => {
+      if (field === "identity") { set("identity", id as ProfileIdentityCode); setOpen(null); }
+      else if (field === "sellsTo") { set("sellsTo", id as ProfileSellsToCode); setOpen(null); }
+      else set("investStages", INVEST_STAGE_CODES.filter(code => (code === id ? !draft.investStages.includes(code) : draft.investStages.includes(code))) as ProfileInvestStageCode[]);
+    },
+    remove: (field, id) => (field === "businessCategoryIds" ? set("businessCategoryIds", draft.businessCategoryIds.filter(v => v !== id)) : set("customerIndustryIds", draft.customerIndustryIds.filter(v => v !== id))),
+    pick: pickIn,
+    query: setQuery,
+    focus: setFocus,
+    browse: () => setBrowsing(true),
+    confirm: () => void confirm(),
+  };
   return (
-    <BottomSheet accessibilityLabel={t("matchFields.confirmTitle")} dismissOnBackdrop={false} draggable={false} onClose={() => undefined} visible>
-      <View testID="match-confirm-sheet">
-        <UiText accessibilityRole="header" style={styles.h1}>{t("matchFields.confirmTitle")}</UiText>
-        <UiText style={styles.sub}>{t("matchFields.confirmSub")}</UiText>
-        <View style={styles.clist}>
-          {rows.map((field, index) => {
-            const value = matchValueText(draft, field, t, language, sep);
-            const err = shown.includes(field);
-            return (
-              <UiPressable accessibilityLabel={`${t(MATCH_FIELD_LABEL(field, draft.identity))}：${value ?? t("matchFields.pending")}`} accessibilityRole="button" disabled={saving} key={field} onPress={() => setEditor(field)} pressedScale={1}
-                style={[styles.crow, index > 0 && !err && !shown.includes(rows[index - 1]!) && styles.crowLine, err && styles.crowErr]} testID={`match-confirm-row-${field}`}>
-                <View style={styles.grow}>
-                  <View style={styles.crowLabel}>
-                    <UiText style={styles.small}>{t(MATCH_FIELD_LABEL(field, draft.identity))}</UiText>
-                    {draft.inferred[field] !== undefined ? <InferredChip /> : null}
-                  </View>
-                  <UiText style={[styles.value, !value && styles.ph]}>{value ?? t("matchFields.pending")}</UiText>
-                  {draft.inferred[field] ? <Basis style={styles.basis} text={draft.inferred[field]!} /> : null}
-                  {err ? <UiText style={styles.cmsg}>{t(MATCH_FIELD_ERROR(field))}</UiText> : null}
-                </View>
-                <Icon color={colors.ink4} name="right" size={16} />
-              </UiPressable>
-            );
-          })}
-        </View>
-        <View style={styles.cfoot}>
-          {summary ? <MissLine text={summary} /> : null}
-          <KitButton block disabled={saving} label={t(saving ? "matchFields.confirming" : "matchFields.confirm")} onPress={() => void confirm()} size="xl" testID="match-confirm-ok" variant="primary" />
-        </View>
-      </View>
-      <OptionSheet
-        multi={false} onClose={() => setEditor(null)} options={IDENTITY_CODES.map(code => ({ id: code, label: t(`matchFields.id.${code}` as MessageKey) }))}
-        onPick={ids => { set("identity", ids[0] as ProfileIdentityCode); setEditor(null); }} selected={draft.identity ? [draft.identity] : []} title={t("matchFields.identity")} visible={editor === "identity"} />
-      <OptionSheet
-        multi={false} onClose={() => setEditor(null)} options={SELLS_TO_CODES.map(code => ({ id: code, label: t(`matchFields.sell.${code}` as MessageKey) }))}
-        onPick={ids => { set("sellsTo", ids[0] as ProfileSellsToCode); setEditor(null); }} selected={draft.sellsTo ? [draft.sellsTo] : []} title={t("matchFields.sellsTo")} visible={editor === "sellsTo"} />
-      <OptionSheet
-        multi onClose={() => setEditor(null)} options={INVEST_STAGE_CODES.map(code => ({ id: code, label: t(`matchFields.stage.${code}` as MessageKey) }))}
-        onPick={ids => set("investStages", ids as ProfileInvestStageCode[])} selected={draft.investStages} title={t("matchFields.investStages")} visible={editor === "investStages"} />
-      <BusinessCategorySheet onChange={ids => set("businessCategoryIds", ids)} onClose={() => setEditor(null)} selected={draft.businessCategoryIds} sourceText={[base.profile?.organization, base.profile?.role].filter(Boolean).join(" ")} visible={editor === "businessCategoryIds"} />
-      <IndustryMultiSheet limit={MAX_CUSTOMERS} onChange={ids => set("customerIndustryIds", ids)} onClose={() => setEditor(null)} selected={draft.customerIndustryIds} title={t(MATCH_FIELD_LABEL("customerIndustryIds", draft.identity))} visible={editor === "customerIndustryIds"} />
-    </BottomSheet>
+    <>
+      <NsMatchConfirmView vm={vm} person={person} acts={acts} focus={focus} saving={saving} removeLabel={label => `${mcCopy(language, "remove")}: ${label}`} />
+      {/* 「業界から探す」：沿用资料编辑的按行业浏览面板（画板没画这一层）。 */}
+      <BusinessCategorySheet onChange={ids => set("businessCategoryIds", ids)} onClose={() => setBrowsing(false)} selected={draft.businessCategoryIds} sourceText={[profile?.organization, profile?.role].filter(Boolean).join(" ")} visible={browsing} />
+    </>
   );
 }
-
-/** B6 叠一层的单选 / 多选面板：当前值预选；单选点了即关，✕ 或点外面不改。 */
-function OptionSheet({ multi, onClose, onPick, options, selected, title, visible }: { multi: boolean; onClose: () => void; onPick: (ids: string[]) => void; options: { id: string; label: string }[]; selected: readonly string[]; title: string; visible: boolean }) {
-  const { styles } = useStyles();
-  const { t } = useOrbitLocale();
-  return (
-    <BottomSheet accessibilityLabel={title} onClose={onClose} visible={visible}>
-      <View style={styles.sh}>
-        <UiText accessibilityRole="header" style={styles.shTitle}>{title}</UiText>
-        <IconButton accessibilityLabel={t("matchFields.close")} icon="x" onPress={onClose} />
-      </View>
-      {options.map(option => {
-        const on = selected.includes(option.id);
-        return (
-          <UiPressable accessibilityLabel={option.label} accessibilityRole={multi ? "checkbox" : "radio"} accessibilityState={{ checked: on }} key={option.id} onPress={() => onPick(multi ? (on ? selected.filter(id => id !== option.id) : [...selected, option.id]) : [option.id])} pressedScale={1} style={[styles.opt, on && styles.optOn]}>
-            <View style={[styles.rad, multi && styles.box, on && styles.radOn]}>{on ? <View style={[styles.radDot, multi && styles.boxDot]} /> : null}</View>
-            <UiText numberOfLines={1} style={styles.optText}>{option.label}</UiText>
-          </UiPressable>
-        );
-      })}
-    </BottomSheet>
-  );
-}
-
-const useStyles = createThemedStyles(colors => StyleSheet.create({
-  grow: { flex: 1, minWidth: 0 },
-  h1: { color: colors.ink, marginTop: 4, ...type(22, "900", 1.35) },
-  sub: { color: colors.ink2, marginTop: 4, marginBottom: 16, ...type(12.5) },
-  clist: { borderRadius: 24, backgroundColor: colors.surface2, paddingHorizontal: 16, paddingVertical: 2, overflow: "hidden" },
-  crow: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 12 },
-  crowLine: { borderTopWidth: 1, borderTopColor: colors.line },
-  crowErr: { backgroundColor: colors.coralSoft, marginHorizontal: -16, paddingHorizontal: 16 },
-  crowLabel: { flexDirection: "row", alignItems: "center", gap: 6 },
-  small: { color: colors.ink3Text, ...type(11.5, "700") },
-  value: { color: colors.ink, marginTop: 3, ...type(15, "700", 1.45) },
-  ph: { color: colors.ink4 },
-  basis: { marginTop: 3 },
-  cmsg: { color: colors.coralText, marginTop: 4, ...type(11.5, "700") },
-  cfoot: { gap: 8, paddingTop: 12 },
-  sh: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 10 },
-  shTitle: { flex: 1, color: colors.ink, ...type(18, "800") },
-  opt: { height: 54, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 12, borderRadius: 14, marginTop: 2 },
-  optOn: { backgroundColor: colors.accentSoft },
-  optText: { flex: 1, minWidth: 0, color: colors.ink, ...type(15, "700") },
-  rad: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.8, borderColor: colors.ink4, alignItems: "center", justifyContent: "center" },
-  box: { borderRadius: 6 },
-  radOn: { borderColor: colors.plum700 },
-  radDot: { width: 12, height: 12, borderRadius: 6, backgroundColor: colors.plum700 },
-  boxDot: { borderRadius: 3 },
-}));
