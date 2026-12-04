@@ -47,4 +47,6 @@ export const homeEditNsCopy = {
   "meeting": "Meeting",
   "personal": "Personal",
   "event": "Event",
+  "weekdays": "Sun,Mon,Tue,Wed,Thu,Fri,Sat",
+  "dayWithWeekday": "{m}/{d} ({wd})",
 };

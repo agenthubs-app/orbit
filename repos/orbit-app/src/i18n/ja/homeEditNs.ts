@@ -47,4 +47,6 @@ export const homeEditNsCopy = {
   "meeting": "面談",
   "personal": "個人",
   "event": "イベント",
+  "weekdays": "日,月,火,水,木,金,土",
+  "dayWithWeekday": "{m}/{d}（{wd}）",
 };

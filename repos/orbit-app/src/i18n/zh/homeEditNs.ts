@@ -47,4 +47,6 @@ export const homeEditNsCopy = {
   "meeting": "会面",
   "personal": "个人",
   "event": "活动",
+  "weekdays": "日,一,二,三,四,五,六",
+  "dayWithWeekday": "{m}/{d}（周{wd}）",
 };

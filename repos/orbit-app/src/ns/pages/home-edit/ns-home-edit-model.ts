@@ -89,15 +89,14 @@ export interface HeWeekRow { key: string; icon: 'users' | 'calendar' | 'ticket';
 export interface HeMemoRow { key: string; icon: 'users' | 'note'; title: string; plan: boolean; excerpt: string; date: string; href: string }
 
 const pad = (n: number) => String(n).padStart(2, '0');
-const WD: Record<OrbitLanguage, readonly string[]> = { ja: ['日', '月', '火', '水', '木', '金', '土'], zh: ['日', '一', '二', '三', '四', '五', '六'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
 /** 今週の予定 右列的日：今日 / 明日 / 11/30（日）。dateKey = YYYY-MM-DD（本地日）。 */
 export function heDayLabel(dateKey: string, todayKey: string, language: OrbitLanguage, cp: HomeEditCopy): string {
   if (dateKey === todayKey) return cp.todayLabel;
   const [y, m, d] = dateKey.split('-').map(Number) as [number, number, number];
   const [ty, tm, td] = todayKey.split('-').map(Number) as [number, number, number];
   if (Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td) === 86_400_000) return cp.tomorrow;
-  const wd = WD[language][new Date(Date.UTC(y, m - 1, d)).getUTCDay()]!;
-  return language === 'en' ? `${m}/${d} (${wd})` : language === 'zh' ? `${m}/${d}（周${wd}）` : `${m}/${d}（${wd}）`;
+  const wd = cp.weekdays.split(',')[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] ?? '';
+  return cp.dayWithWeekday.replace('{m}', String(m)).replace('{d}', String(d)).replace('{wd}', wd);
 }
 export const heTime = (minute: number) => `${pad(Math.floor(minute / 60))}:${pad(minute % 60)}`;
 

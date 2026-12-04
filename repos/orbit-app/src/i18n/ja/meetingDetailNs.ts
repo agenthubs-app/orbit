@@ -9,6 +9,7 @@ export const meetingDetailNs = {
   "meetingDetailNs.place": "場所",
   "meetingDetailNs.online": "オンライン",
   "meetingDetailNs.startsIn": "開始まで",
+  "meetingDetailNs.minutesUnit": "分",
   "meetingDetailNs.days": "日",
   "meetingDetailNs.googleCal": "Google カレンダー",
   "meetingDetailNs.keep": "このままにする",

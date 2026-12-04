@@ -41,13 +41,13 @@ export interface MdVm {
 
 /** 画板 79–81 需要、MeetingDetailsContract 没有的数据（路由不切换的原因）。 */
 export const MD_CONTRACT_GAPS = [
-  "source（谁在何时从哪封邮件创建：「iOrbit がメール（11/27）から作成 → あなたが確認」）",
-  "counterpart（对方公司 · 职务；契约只有 contactId）",
-  "conflict + freeSlots（与 Google 日历撞期的事件、空闲时段与候选）",
-  "daySchedule（当日 9:00–13:00 的日程条）",
-  "talkingPoints（话题 + 依据，iOrbit 准备 / 作り直す）",
-  "cancelApologyDraft（取消时的致歉草稿）",
-  "relatedEvent（活动名与日期；契约只有 eventId）",
+  "source (who created it from which email, and when; the board shows an iOrbit-from-mail line)",
+  "counterpart (their company and title; the contract only has contactId)",
+  "conflict + freeSlots (the clashing Google Calendar event, free slots and candidates)",
+  "daySchedule (the day's 9:00-13:00 schedule strip)",
+  "talkingPoints (topics with their basis; iOrbit prepare / regenerate)",
+  "cancelApologyDraft (the apology draft when cancelling)",
+  "relatedEvent (event name and date; the contract only has eventId)",
 ] as const;
 
 /** 契约 → 视图数据：只填契约里有的（标题、日期时间、时长、方式与 Meet 链接、开始还有几天、メモ）。 */
@@ -64,7 +64,7 @@ export function mdVmFromContract(m: MeetingDetailsContract, opts: { language: Or
   const place = !medium ? "" : medium.kind === "in_person" ? medium.location : medium.kind === "video" ? copy.online : medium.phoneHint ?? "";
   const nums: MdVm["nums"] = start && end && c ? [
     { label: copy.date, value: date },
-    { label: copy.time, value: `${hm(start)}–${hm(end)}`, unit: `${c.durationMinutes}${opts.language === "en" ? "m" : "分"}` },
+    { label: copy.time, value: `${hm(start)}–${hm(end)}`, unit: `${c.durationMinutes}${copy.minutesUnit}` },
     { label: copy.place, value: place },
     ...(days !== null ? [{ label: copy.startsIn, value: String(days), unit: copy.days }] : []),
   ] : [];
