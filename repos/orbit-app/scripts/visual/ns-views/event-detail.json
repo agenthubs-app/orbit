@@ -1,0 +1,603 @@
+{
+  "_note": "B1 explicit scope lists 13 numbered boards / 15 frames (brief headline says 14 / 16). Status bar design44/native47. Long pages cover all content. Footer compares content only; native safe-area bottom42 replaces design26. Second frames use their own theme-specific selectors.",
+  "attribution": "event-detail-attribution.json",
+  "views": [
+    {
+      "id": "event-1",
+      "design": "events-detail-mobile.html",
+      "board": "b1",
+      "path": "/showcase/ns/event-detail?board=1",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 650],
+          "app": [47, 650]
+        },
+        {
+          "name": "bar",
+          "design": [2085.7, 50.0],
+          "app": [752.0, 50.0]
+        }
+      ]
+    },
+    {
+      "id": "event-1-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b1",
+      "path": "/showcase/ns/event-detail?board=1&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [604, 620],
+          "app": [107, 620]
+        }
+      ]
+    },
+    {
+      "id": "event-1-y1070",
+      "design": "events-detail-mobile.html",
+      "board": "b1",
+      "path": "/showcase/ns/event-detail?board=1&y=1070",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [1174, 620],
+          "app": [107, 620]
+        }
+      ]
+    },
+    {
+      "id": "event-1-y1640",
+      "design": "events-detail-mobile.html",
+      "board": "b1",
+      "path": "/showcase/ns/event-detail?board=1&y=1640",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [1744, 267.6999999999998],
+          "app": [107, 267.6999999999998]
+        }
+      ]
+    },
+    {
+      "id": "event-2",
+      "design": "events-detail-mobile.html",
+      "board": "b2",
+      "path": "/showcase/ns/event-detail?board=2",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 650],
+          "app": [47, 650]
+        },
+        {
+          "name": "bar",
+          "design": [1465.0, 50.0],
+          "app": [752.0, 50.0]
+        }
+      ]
+    },
+    {
+      "id": "event-2-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b2",
+      "path": "/showcase/ns/event-detail?board=2&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [604, 620],
+          "app": [107, 620]
+        }
+      ]
+    },
+    {
+      "id": "event-2-y1070",
+      "design": "events-detail-mobile.html",
+      "board": "b2",
+      "path": "/showcase/ns/event-detail?board=2&y=1070",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [1174, 217.0],
+          "app": [107, 217.0]
+        }
+      ]
+    },
+    {
+      "id": "event-3",
+      "design": "events-detail-mobile.html",
+      "board": "b3",
+      "path": "/showcase/ns/event-detail?board=3",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 650],
+          "app": [47, 650]
+        },
+        {
+          "name": "bar",
+          "design": [2348.0, 50.0],
+          "app": [752.0, 50.0]
+        }
+      ]
+    },
+    {
+      "id": "event-3-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b3",
+      "path": "/showcase/ns/event-detail?board=3&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [604, 620],
+          "app": [107, 620]
+        }
+      ]
+    },
+    {
+      "id": "event-3-y1070",
+      "design": "events-detail-mobile.html",
+      "board": "b3",
+      "path": "/showcase/ns/event-detail?board=3&y=1070",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [1174, 620],
+          "app": [107, 620]
+        }
+      ]
+    },
+    {
+      "id": "event-3-y1640",
+      "design": "events-detail-mobile.html",
+      "board": "b3",
+      "path": "/showcase/ns/event-detail?board=3&y=1640",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [1744, 530.0],
+          "app": [107, 530.0]
+        }
+      ]
+    },
+    {
+      "id": "event-4",
+      "design": "events-detail-mobile.html",
+      "board": "b4",
+      "path": "/showcase/ns/event-detail?board=4",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 456.0],
+          "app": [47, 456.0]
+        },
+        {
+          "name": "sheet",
+          "design": [503.0, 341.0],
+          "app": [503.0, 341.0]
+        }
+      ]
+    },
+    {
+      "id": "event-6",
+      "design": "events-detail-mobile.html",
+      "board": "b6",
+      "path": "/showcase/ns/event-detail?board=6",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 690],
+          "app": [47, 690]
+        }
+      ]
+    },
+    {
+      "id": "event-8",
+      "design": "events-detail-mobile.html",
+      "board": "b8",
+      "path": "/showcase/ns/event-detail?board=8",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 650],
+          "app": [47, 650]
+        },
+        {
+          "name": "bar",
+          "design": [1135.0, 102.0],
+          "app": [700.0, 102.0]
+        }
+      ]
+    },
+    {
+      "id": "event-8-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b8",
+      "path": "/showcase/ns/event-detail?board=8&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [604, 509.0],
+          "app": [107, 509.0]
+        }
+      ]
+    },
+    {
+      "id": "event-9",
+      "design": "events-detail-mobile.html",
+      "board": "b9",
+      "path": "/showcase/ns/event-detail?board=9",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 650],
+          "app": [47, 650]
+        },
+        {
+          "name": "bar",
+          "design": [1058.0, 76.0],
+          "app": [726.0, 76.0]
+        }
+      ]
+    },
+    {
+      "id": "event-9-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b9",
+      "path": "/showcase/ns/event-detail?board=9&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [604, 406.0],
+          "app": [107, 406.0]
+        }
+      ]
+    },
+    {
+      "id": "event-10",
+      "design": "events-detail-mobile.html",
+      "board": "b10",
+      "path": "/showcase/ns/event-detail?board=10",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 650],
+          "app": [47, 650]
+        },
+        {
+          "name": "bar",
+          "design": [874.0, 50.0],
+          "app": [752.0, 50.0]
+        }
+      ]
+    },
+    {
+      "id": "event-10-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b10",
+      "path": "/showcase/ns/event-detail?board=10&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [604, 196.0],
+          "app": [107, 196.0]
+        }
+      ]
+    },
+    {
+      "id": "event-11",
+      "design": "events-detail-mobile.html",
+      "board": "b11",
+      "path": "/showcase/ns/event-detail?board=11",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 690],
+          "app": [47, 690]
+        }
+      ]
+    },
+    {
+      "id": "event-11-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b11",
+      "path": "/showcase/ns/event-detail?board=11&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [604, 569.0],
+          "app": [107, 569.0]
+        },
+        {
+          "name": "tab",
+          "design": [1209, 62],
+          "app": [740, 62]
+        }
+      ]
+    },
+    {
+      "id": "event-12",
+      "design": "events-detail-mobile.html",
+      "board": "b12",
+      "path": "/showcase/ns/event-detail?board=12",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 650],
+          "app": [47, 650]
+        },
+        {
+          "name": "bar",
+          "design": [1915.0, 50.0],
+          "app": [752.0, 50.0]
+        }
+      ]
+    },
+    {
+      "id": "event-12-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b12",
+      "path": "/showcase/ns/event-detail?board=12&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [604, 620],
+          "app": [107, 620]
+        }
+      ]
+    },
+    {
+      "id": "event-12-y1070",
+      "design": "events-detail-mobile.html",
+      "board": "b12",
+      "path": "/showcase/ns/event-detail?board=12&y=1070",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [1174, 620],
+          "app": [107, 620]
+        }
+      ]
+    },
+    {
+      "id": "event-12-y1640",
+      "design": "events-detail-mobile.html",
+      "board": "b12",
+      "path": "/showcase/ns/event-detail?board=12&y=1640",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [1744, 97.0],
+          "app": [107, 97.0]
+        }
+      ]
+    },
+    {
+      "id": "event-27",
+      "design": "events-detail-mobile.html",
+      "board": "b27",
+      "path": "/showcase/ns/event-detail?board=27",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 650],
+          "app": [47, 650]
+        },
+        {
+          "name": "bar",
+          "design": [1575.0, 50.0],
+          "app": [752.0, 50.0]
+        }
+      ]
+    },
+    {
+      "id": "event-27-y500",
+      "design": "events-detail-mobile.html",
+      "board": "b27",
+      "path": "/showcase/ns/event-detail?board=27&y=500",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [604, 620],
+          "app": [107, 620]
+        }
+      ]
+    },
+    {
+      "id": "event-27-y1070",
+      "design": "events-detail-mobile.html",
+      "board": "b27",
+      "path": "/showcase/ns/event-detail?board=27&y=1070",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [1174, 327.0],
+          "app": [107, 327.0]
+        }
+      ]
+    },
+    {
+      "id": "event-28",
+      "design": "events-detail-mobile.html",
+      "board": "b28",
+      "path": "/showcase/ns/event-detail?board=28",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 650],
+          "app": [47, 650]
+        },
+        {
+          "name": "bar",
+          "design": [768.0, 50.0],
+          "app": [752.0, 50.0]
+        }
+      ]
+    },
+    {
+      "id": "event-29",
+      "design": "events-detail-mobile.html",
+      "board": "b29",
+      "path": "/showcase/ns/event-detail?board=29",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 690],
+          "app": [47, 690]
+        }
+      ]
+    },
+    {
+      "id": "event-3-menu-light",
+      "design": "events-detail-mobile.html",
+      "designSelector": "#b3 .mw-pair:nth-child(3) .m3.mw[data-theme=light]",
+      "board": "b3",
+      "path": "/showcase/ns/event-detail?board=3&frame=menu",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 544.0],
+          "app": [47, 544.0]
+        },
+        {
+          "name": "menu",
+          "design": [591.0, 253.0],
+          "app": [591.0, 253.0]
+        }
+      ],
+      "themes": ["light"],
+      "designCss": "#b3 .mw-pair:nth-child(3) .m3.mw {border-radius:0!important;box-shadow:none!important;}"
+    },
+    {
+      "id": "event-3-menu-dark",
+      "design": "events-detail-mobile.html",
+      "designSelector": "#b3 .mw-pair:nth-child(3) .m3.mw[data-theme=dark]",
+      "board": "b3",
+      "path": "/showcase/ns/event-detail?board=3&frame=menu",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 544.0],
+          "app": [47, 544.0]
+        },
+        {
+          "name": "menu",
+          "design": [591.0, 253.0],
+          "app": [591.0, 253.0]
+        }
+      ],
+      "themes": ["dark"],
+      "designCss": "#b3 .mw-pair:nth-child(3) .m3.mw {border-radius:0!important;box-shadow:none!important;}"
+    },
+    {
+      "id": "event-11-sheet-light",
+      "design": "events-detail-mobile.html",
+      "designSelector": "#b11 .mw-pair:nth-child(3) .m3.mw[data-theme=light]",
+      "board": "b11",
+      "path": "/showcase/ns/event-detail?board=11&frame=sheet",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 492.0],
+          "app": [47, 492.0]
+        },
+        {
+          "name": "sheet",
+          "design": [539.0, 305.0],
+          "app": [539.0, 305.0]
+        }
+      ],
+      "themes": ["light"],
+      "designCss": "#b11 .mw-pair:nth-child(3) .m3.mw {border-radius:0!important;box-shadow:none!important;}"
+    },
+    {
+      "id": "event-11-sheet-dark",
+      "design": "events-detail-mobile.html",
+      "designSelector": "#b11 .mw-pair:nth-child(3) .m3.mw[data-theme=dark]",
+      "board": "b11",
+      "path": "/showcase/ns/event-detail?board=11&frame=sheet",
+      "wait": 12000,
+      "designSnap": true,
+      "regions": [
+        {
+          "name": "page",
+          "design": [44, 492.0],
+          "app": [47, 492.0]
+        },
+        {
+          "name": "sheet",
+          "design": [539.0, 305.0],
+          "app": [539.0, 305.0]
+        }
+      ],
+      "themes": ["dark"],
+      "designCss": "#b11 .mw-pair:nth-child(3) .m3.mw {border-radius:0!important;box-shadow:none!important;}"
+    }
+  ]
+}

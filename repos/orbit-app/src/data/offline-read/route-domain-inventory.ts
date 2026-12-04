@@ -173,6 +173,10 @@ function surfaceFrom([consumerFile, method, endpointTemplate]: SurfaceKey): Read
 }
 
 const surfaceKeys: readonly SurfaceKey[] = [
+  // B1: only new concrete consumers; journey/host transports keep their existing registrations.
+  ["src/ns/pages/event-detail/NsEventPrepScreen.tsx","POST","/api/schedule-items"],
+  ["src/ns/pages/event-detail/NsEventRegisterScreen.tsx","GET","/api/profile"],
+  ["src/ns/pages/event-detail/event-registration-submit.ts","POST","/api/events/:id/join/submit"],
   ["src/ns/pages/events/useNsEventsEmptyPreparation.ts", "GET", "/api/profile"],
   // D4: existing page-copy consumers; mutations still delegate to the registered events-api.
   ["src/ns/pages/events-going/NsGoingScreen.tsx", "GET", "/api/events/mine"],
