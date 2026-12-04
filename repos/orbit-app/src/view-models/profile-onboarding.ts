@@ -5,6 +5,8 @@
 import type { IndustryIdCode, SecondaryIndustryIdCode } from "../api/contract/industries";
 import type { OrbitLanguage } from "../api/contract/language";
 import { isIndustryIdCode, validateIndustrySelection } from "../api/domain/industries";
+import type { ProfileMatchFieldCode } from "../api/contract/profile";
+import { EMPTY_MATCH, matchMissing, type MatchDraft } from "./profile-match-fields";
 import type { ProfileDetail } from "../api/profile-detail-contract";
 import { profileBioLimit, profileVisibleLength } from "../api/schema/profile-bio";
 import { invalidProfileContactMethods, profileContactMethodsValid, type ProfileContactMethods } from "../api/compute/profile-contact-methods";
@@ -258,17 +260,22 @@ export function contactFormatProblem(handles: ProfileContactMethods): "email" | 
   return invalid.includes("email") ? "email" : invalid.includes("phone") ? "phone" : null;
 }
 
-export type OnboardingMissingField = "name" | "primaryIndustry" | "secondaryIndustry" | "contact" | "birthDate" | "goals" | "intro";
+export type OnboardingMissingField = "name" | "primaryIndustry" | "secondaryIndustry" | "contact" | "birthDate" | "goals" | "intro" | ProfileMatchFieldCode;
 
 /** What still stops 「次へ」 on a step, in screen order. 詳細 is asked for only once 業界 is chosen. */
-export function onboardingMissing(step: OnboardingStep, draft: { basic: BasicDraft; goals: readonly string[]; bio: string }, repairToday?: string): OnboardingMissingField[] {
+export function onboardingMissing(step: OnboardingStep, draft: { basic: BasicDraft; goals: readonly string[]; bio: string; match?: MatchDraft }, repairToday?: string): OnboardingMissingField[] {
   if (step === "goals") return draft.goals.length ? [] : ["goals"];
   if (step === "intro") return draft.bio.trim() && !bioCounter(draft.bio).over ? [] : ["intro"];
   const missing: OnboardingMissingField[] = [];
   if (!draft.basic.name.trim()) missing.push("name");
-  // 补资料页（UR-R）没选行业时两项都列（「あと 2 項目：業界、業界の詳細」）；引导里详细只在选了行业之后才问。
-  if (!draft.basic.primaryIndustryId) missing.push(...(repairToday ? ["primaryIndustry", "secondaryIndustry"] as const : ["primaryIndustry"] as const));
-  else if (!basicIndustryValid(draft.basic)) missing.push("secondaryIndustry");
+  if (repairToday) {
+    // 补资料页（UR-R）没选行业时两项都列（「あと 2 項目：業界、業界の詳細」）。
+    if (!draft.basic.primaryIndustryId) missing.push("primaryIndustry", "secondaryIndustry");
+    else if (!basicIndustryValid(draft.basic)) missing.push("secondaryIndustry");
+  } else {
+    // 2026-11-28：引导里「行业」「行业详细」换成「匹配资料」一组，行业由主营细类带出。
+    missing.push(...matchMissing(draft.match ?? EMPTY_MATCH));
+  }
   if (repairToday) {
     if (draft.basic.birthDate && !isValidProfileBirthDate(draft.basic.birthDate, repairToday)) missing.push("birthDate");
   } else if (!profileContactMethodsValid(draft.basic)) missing.push("contact");
