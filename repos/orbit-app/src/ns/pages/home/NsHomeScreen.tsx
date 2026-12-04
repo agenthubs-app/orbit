@@ -7,9 +7,12 @@
 //   紹介カード：/api/profile（self-profile 副本，同旧问候里的名字）
 //   はじめの 2 ステップ：/api/home/guide-progress（人脈 · プラン 两项）+ /api/guide/state（× 关掉 = bannerCollapsed）
 //   iOS 桌面小组件：useHomeWidgetSnapshot（与旧首页同一份发布逻辑）
+//   ホームを編集（/home?edit=1，G2b）：GET/PUT /api/home/layout 的 layout.app（useNsHomeLayout）；追加ウィジェット 判断待ち / 次の一手 = 同一份 todo page，
+//   今週の予定 = 日历周视图数据源，最近のメモ = メモ 本机镜像（NsHomeWidgetsLive，只在显示时读）。
 // 设计稿上有、现有数据没有的（不编造，这些块不画）：今月の名刺交換 / 交流の記録 两格小数字；提醒卡里「谁在哪桌」的头像行
 // （秘书提醒只有一句理由，画成一行字）；提醒卡「話題を作る」带着问题打开 iOrbit（App 的 iOrbit 页不收预填问题，现在只打开 iOrbit）。
-import { useFocusEffect, useRouter, type Href } from "expo-router";
+import * as Crypto from "expo-crypto";
+import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 
@@ -20,6 +23,7 @@ import { localInboxList } from "../../../api/compute/inbox-local";
 import type { ContactCardDTO, ContactCardSummaryDTO } from "../../../api/contract/contact-card-page";
 import type { EventDiscoverResponse } from "../../../api/contract/event-discover";
 import type { MyEventsResponse } from "../../../api/contract/events-mine";
+import type { TodoDecisionItem } from "../../../api/contract/todo-page";
 import type { InboxNotificationDTO } from "../../../api/contract/inbox-notifications";
 import type { SecretaryPreviewDTO } from "../../../api/contract/secretary-preview";
 import { contactCardSummarySchema } from "../../../api/schema/contact-card-page";
@@ -29,6 +33,7 @@ import { secretaryPreviewSchema } from "../../../api/schema/secretary-preview";
 import { saveTaskPlanDemoCollapse } from "../../../api/task-plan-demo";
 import { isTabPageHref, openMainTab } from "../../../components/shell-navigation";
 import { shellGreeting, shellHeaderDate } from "../../../components/shell-date";
+import { useToast } from "../../../components/ui/Toast";
 import { pageCopyFreshness } from "../../../data/sync/page-copy-freshness";
 import { useApiResource } from "../../../hooks/useApiResource";
 import { useLocalContacts } from "../../../hooks/useLocalContacts";
@@ -49,8 +54,16 @@ import { useOrbitTimeZone } from "../../../time/OrbitTimeZoneProvider";
 import { localContactCardSummary } from "../../../view-models/contacts-local";
 import type { NsIllKind } from "../../components";
 import type { NsMiniStat } from "../../home-components";
+import type { NsDecisionRowData, NsMoveButton } from "../../task-components";
 import { NsHomeView } from "./NsHomeView";
-import { eventsStat, homeCard, homeEvents, homeNudges, homeTodo, homeVenue, networkStat, zonedParts, type HomeT } from "./ns-home-model";
+import { eventWhen, eventsStat, homeCard, homeEvents, homeNudges, homeTodo, homeVenue, networkStat, zonedParts, type HomeT } from "./ns-home-model";
+import { nsAiMoves, nsDecisions, nsFallbackMoves, type NsMoveData, type TaskT } from "../task/ns-task-model";
+import { NsHomeEditView, NsWidgetLibraryView } from "../home-edit/NsHomeEditView";
+import { NsHomeWidget, type HeMoveView, type NsHomeWidgetData } from "../home-edit/NsHomeWidgets";
+import { NsHomeMemoLive, NsHomeWeekLive } from "../home-edit/NsHomeWidgetsLive";
+import { heCopy, heText, nsAdd, nsHide, nsMoveVisible, nsVisibleKeys, sameSlots, type NsHomeKey, type NsHomeOptionalKey, type NsHomeSlot } from "../home-edit/ns-home-edit-model";
+import { useNsHomeLayout } from "../home-edit/useNsHomeLayout";
+import { acceptHomeDecision } from "../home-edit/home-decide";
 import { useNsSelfAvatar } from "../../self-avatar";
 
 const guideSchema = z.discriminatedUnion("kind", [
@@ -183,11 +196,106 @@ export function NsHomeScreen() {
     setRefreshRevision((n) => n + 1);
   };
 
+  // ——— G2b · ホームを編集（/home?edit=1）与追加ウィジェット ———
+  const params = useLocalSearchParams<{ edit?: string | string[] }>();
+  const editParam = Array.isArray(params.edit) ? params.edit[0] : params.edit;
+  const editing = editParam === "1";
+  const toast = useToast();
+  const cp = heCopy(language);
+  const homeLayout = useNsHomeLayout();
+  const [draft, setDraft] = useState<NsHomeSlot[] | null>(null);
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  // 进入编辑：等布局读完（读不到 = 默认布局）再拿当前槽做草稿；离开（参数没了）= 丢草稿。
+  const layoutSettled = homeLayout.state !== "loading" || !auth.signedIn;
+  useEffect(() => { if (editing && !draft && layoutSettled) setDraft(homeLayout.slots); if (!editing && draft) { setDraft(null); setLibraryOpen(false); } }, [editing, layoutSettled]); // eslint-disable-line react-hooks/exhaustive-deps
+  const exitEdit = () => { setDraft(null); setLibraryOpen(false); router.replace("/home" as Href); };
+  const removeWidget = (key: NsHomeKey) => {
+    const before = draft ?? homeLayout.slots;
+    setDraft(nsHide(before, key));
+    toast.success(heText(cp.removed, { name: cp[key] }), { undo: () => setDraft(before) });
+  };
+  const done = async () => {
+    const next = draft ?? homeLayout.slots;
+    if (sameSlots(next, homeLayout.slots)) { exitEdit(); return; }
+    const out = await homeLayout.save(next);
+    if (out.kind === "saved") exitEdit();
+    else if (out.kind === "offline") { toast.success(cp.savedOffline); exitEdit(); }
+    else if (out.kind === "conflict") { setDraft(out.slots); toast.error(cp.conflict); }
+    else toast.error(cp.saveFailed);
+  };
+  const covers = (past?.items ?? []).flatMap((e) => { const uri = coverUri(e.coverUrl, server.baseUrl); return uri ? [uri] : []; }).slice(0, 3);
+  const visible = nsVisibleKeys(homeLayout.slots);
+
+  // 判断待ち（与 タスク「あなたの判断待ち」同一份数据与动作）
+  const taskT = t as unknown as TaskT;
+  const decisions = todo.page ? nsDecisions(todo.page, taskT) : null;
+  const deciding = useRef(false);
+  const decide = async (item: TodoDecisionItem) => {
+    if (deciding.current || !actorId) return;
+    deciding.current = true;
+    try {
+      const out = await acceptHomeDecision(client, item, `ios:todo-accept:${Crypto.randomUUID()}`);
+      if (out !== "ok") { toast.error(t("todo.unavailable")); return; }
+      toast.success(t("todo.accepted"));
+      todo.refresh();
+    } catch { toast.error(t("todo.unavailable")); } finally { deciding.current = false; }
+  };
+  const decisionRows: NsDecisionRowData[] = (decisions?.items ?? []).map((d) => ({
+    key: d.key, icon: d.icon, title: d.title, sub: d.sub,
+    action: d.yes ? { label: d.yes.label, onPress: () => {
+      if ("href" in d.yes!) { go(d.yes.href); return; }
+      const item = todo.page?.decisions.items.find((i) => i.key === d.key);
+      if (item) void decide(item);
+    } } : null,
+  }));
+  // 次の一手（与 タスク「今日の一手」同一份；首页卡只给入口：完了 / 下書きを開く 去 タスク 处理）
+  const aiMoves = todo.page ? nsAiMoves(todo.page) : [];
+  const moves: NsMoveData[] = aiMoves.length ? aiMoves : todo.page ? nsFallbackMoves({
+    completeness: profile?.completeness.card ?? null, upcoming, contactsTotal: summary?.total ?? 1, nowMs,
+    eventWhen: (startsAt) => eventWhen(startsAt, null, timeZone, language, tt),
+  }, taskT) : [];
+  const [moveAt, setMoveAt] = useState(0);
+  const move = moves.length ? moves[moveAt % moves.length]! : null;
+  const moveView = (m: NsMoveData): HeMoveView => {
+    const buttons: NsMoveButton[] = [];
+    if (moves.length > 1) buttons.push({ key: "later", label: taskT("tasks.ns.later"), onPress: () => setMoveAt((n) => n + 1) });
+    if (!m.fallback && m.taskId) buttons.push({ key: "done", label: taskT("tasks.ns.done"), icon: "check", onPress: () => go("/task?seg=todo") });
+    buttons.push(m.primary.kind === "link"
+      ? { key: "primary", label: m.primary.label, icon: m.primary.icon, primary: true, onPress: () => go((m.primary as { href: string }).href) }
+      : { key: "primary", label: taskT("tasks.ns.openDraft"), icon: "pen", primary: true, onPress: () => go("/task?seg=todo") });
+    return { headline: m.title, ...(m.fallback ? { line: m.reason && m.reasonIcon ? { icon: m.reasonIcon, text: m.reason } : null } : { paragraph: m.reason }), buttons };
+  };
+  const todoFailed = !todo.page && todo.state.kind !== "loading";
+  const widgetData: NsHomeWidgetData = {
+    pending: decisions ? { kind: "ready", value: { total: decisions.count, rows: decisionRows } } : todoFailed ? { kind: "failed", onRetry: todo.refresh } : { kind: "loading" },
+    nextAction: todo.page ? { kind: "ready", value: { total: aiMoves.length, move: move ? moveView(move) : null } } : todoFailed ? { kind: "failed", onRetry: todo.refresh } : { kind: "loading" },
+    week: { kind: "loading" }, memo: { kind: "loading" },
+  };
+  const widgetAll = (key: NsHomeOptionalKey) => go(key === "week" ? "/task?seg=calendar" : key === "memo" ? "/task?seg=memo" : "/task?seg=todo");
+  const renderWidget = (key: NsHomeOptionalKey) => key === "week"
+    ? <NsHomeWeekLive language={language} timeZone={timeZone} onAll={() => widgetAll("week")} onOpen={(href) => go(href)} />
+    : key === "memo"
+      ? <NsHomeMemoLive language={language} timeZone={timeZone} onAll={() => widgetAll("memo")} onOpen={(href) => go(href)} />
+      : <NsHomeWidget k={key} language={language} data={widgetData} actions={{ onAll: widgetAll, onOpen: (href) => go(href) }} />;
+
+  const shell = { searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push("/search" as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
+    onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(displayName || auth.user?.name?.trim() || auth.user?.email?.trim() || "")[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: selfAvatar,
+    onMe: () => router.push("/profile" as Href) };
+
+  if (editing && draft) {
+    const draftVisible = nsVisibleKeys(draft);
+    if (libraryOpen) {
+      return <NsWidgetLibraryView language={language} hidden={draft.filter((x) => x.hidden).map((x) => x.key)} shown={draftVisible} cover={covers[0] ?? null}
+        onBack={() => setLibraryOpen(false)} onAdd={(key) => { setDraft(nsAdd(draft, key)); setLibraryOpen(false); }} />;
+    }
+    return <NsHomeEditView language={language} shell={shell} keys={draftVisible} kpis={kpis.map(({ onPress: _onPress, ...k }) => k)} covers={covers}
+      onLibrary={() => setLibraryOpen(true)} onDone={() => { void done(); }} onRemove={removeWidget}
+      onMove={(key, to) => setDraft(nsMoveVisible(draft, key, to))} saving={homeLayout.saving} />;
+  }
+
   return (
     <NsHomeView
-      shell={{ searchLabel: t("network.ns.shellSearch"), onSearch: () => router.push("/search" as Href), inboxLabel: t("network.ns.shellInbox"), inboxUnread: inboxCount !== undefined,
-        onInbox: () => router.push("/inbox" as Href), meLabel: t("network.ns.shellMe"), meInitial: Array.from(displayName || auth.user?.name?.trim() || auth.user?.email?.trim() || "")[0]?.toUpperCase() ?? "", meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: selfAvatar,
-        onMe: () => router.push("/profile" as Href) }}
+      shell={shell}
       greeting={shellGreeting(new Date(nowMs), timeZone, null, t)}
       sub={displayName ? t("home.ns.sub", { date, name: displayName }) : date}
       venue={venue ? { pre: venue.pre, cover: coverUri(venue.cover, server.baseUrl), sub: venue.sub } : null}
@@ -216,7 +324,9 @@ export function NsHomeScreen() {
       onCardEdit={() => go("/profile/edit")}
       onCardMissing={() => go(card?.missingHref ?? "/profile/edit")}
       onAdd={(kind) => go(ADD_HREF[kind])}
-      onRefresh={refreshAll}
+      onRefresh={() => { refreshAll(); void homeLayout.refresh(); }}
+      order={visible}
+      renderWidget={renderWidget}
     />
   );
 }

@@ -24,7 +24,7 @@ export interface RecordPerson {
 }
 export interface RecordRound { round: number; table: string; seat: string; range: string; theme: string; why: string; people: RecordPerson[]; mobilePeople?: RecordPerson[] }
 export interface RecordOther { round: number; tables: { table: string; theme: string; count: number; members: RecordPerson[]; preview?: string; mobilePreview?: string }[] }
-export interface RecordDetail { answers: { label: NsMsg; value: string; icon: string }[]; contacts: { label: NsMsg; value: string; icon: string }[] }
+export interface RecordDetail { answers: { label: NsMsg; value: string; icon: string }[]; contacts: { label: NsMsg; value: string; icon: string }[]; /** 自分だけのメモ（示例数据；真实数据另读人物资料接口）。 */ memo?: string | null }
 export interface RecordVM {
  eventId: string; title: string; short: string; date: string; range: string; venue: string; cover: string | null; total: number; checkedIn: boolean;
  people: RecordPerson[]; recs: RecordPerson[]; rounds: RecordRound[]; others: RecordOther[]; wanted: RecordPerson[]; acquaintances: RecordPerson[];

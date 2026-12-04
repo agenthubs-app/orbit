@@ -1548,6 +1548,74 @@
      "wait": 300
     }
    ]
+  },
+  {
+   "id": "W-NS-EVD-VM07L",
+   "app": "/app/events/e5/live?nsfx=map",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 96,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 46 · 会場モード · 全員 · 関係マップ（12-04 補画）"
+  },
+  {
+   "id": "W-NS-EVD-VM07D",
+   "app": "/app/events/e5/live?nsfx=map",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 97,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 46 · 会場モード · 全員 · 関係マップ（12-04 補画）"
+  },
+  {
+   "id": "W-NS-EVD-VM08L",
+   "app": "/app/events/e5/live?nsfx=person",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 98,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 47 · 人のページ · 会場（自分だけのメモ・浅色）（12-04 補画）"
+  },
+  {
+   "id": "W-NS-EVD-VM08D",
+   "app": "/app/events/e5/live?nsfx=person",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 99,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 47 · 人のページ · 会場（自分だけのメモ・深色）（12-04 補画）"
+  },
+  {
+   "id": "W-NS-EVD-VM09L",
+   "app": "/app/events/e5/live?nsfx=agenda",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 102,
+   "width": 390,
+   "themes": [
+    "light"
+   ],
+   "note": "手机 49 · 会場モード · 今夜の予定（面板・浅色）（12-04 補画）",
+   "viewport": true
+  },
+  {
+   "id": "W-NS-EVD-VM09D",
+   "app": "/app/events/e5/live?nsfx=agenda",
+   "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+   "board-index": 103,
+   "width": 390,
+   "themes": [
+    "dark"
+   ],
+   "note": "手机 49 · 会場モード · 今夜の予定（面板・深色）（12-04 補画）",
+   "viewport": true
   }
  ]
 }

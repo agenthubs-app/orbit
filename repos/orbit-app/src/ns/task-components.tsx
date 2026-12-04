@@ -64,7 +64,7 @@ export function NsIconTiles({ items }: { items: readonly { icon: IconName; label
 export interface NsMoveButton { key: string; label: string; icon?: NsTaskIconName | undefined; primary?: boolean; onPress: () => void }
 
 /** .card.mw-nudge（Task 版「今日の一手」）：卡头 + 翻页点 / 新用户缩略行 / 18 一句结论 / 依据（段落或图标一行）/ 草稿预览 / 按钮行。 */
-export function NsMoveCard({ title, dots, ctx, headline, paragraph, line, draft, buttons, testID }: {
+export function NsMoveCard({ title, dots, ctx, headline, paragraph, line, draft, buttons, testID, allLabel, onAll }: {
   title: string; dots?: { count: number; index: number } | null | undefined; ctx?: { title: string; sub: string } | null | undefined; headline: string;
   /** .mw-p.s：12/18 段落（AI 的一手的依据）。 */
   paragraph?: string | null | undefined;
@@ -72,6 +72,8 @@ export function NsMoveCard({ title, dots, ctx, headline, paragraph, line, draft,
   line?: { icon: NsTaskIconName; text: string } | null | undefined;
   draft?: { subject: string; body: string } | null | undefined;
   buttons: readonly NsMoveButton[]; testID?: string;
+  /** G2b 首页「次の一手」：卡头右「すべて ›」（去 タスク）。不传 = 原样。 */
+  allLabel?: string | undefined; onAll?: (() => void) | undefined;
 }) {
   const { s, c } = useStyles();
   return (
@@ -81,6 +83,12 @@ export function NsMoveCard({ title, dots, ctx, headline, paragraph, line, draft,
         <View style={s.grow} />
         {dots && dots.count > 1 ? (
           <View style={s.dots}>{Array.from({ length: Math.min(dots.count, 5) }, (_, i) => <View key={i} style={[s.dot, i === dots.index && s.dotOn]} />)}</View>
+        ) : null}
+        {allLabel && onAll ? (
+          <UiPressable accessibilityRole="link" accessibilityLabel={`${title} ${allLabel}`} onPress={onAll} hitSlop={8} style={s.chLink}>
+            <NsText maxFontSizeMultiplier={1} style={s.small2}>{allLabel}</NsText>
+            <Icon name="right" size={px(13)} color={c.ink2} />
+          </UiPressable>
         ) : null}
       </View>
       {ctx ? (
@@ -151,13 +159,13 @@ export function NsDecisionCard({ rows, testID }: { rows: readonly NsDecisionRowD
 }
 
 /** .card.mw-line：一行卡（标题 14/600 · 右「✓ ありません」）。 */
-export function NsLineCard({ title, none, testID }: { title: string; none: string; testID?: string }) {
+export function NsLineCard({ title, none, testID, icon = "check" }: { title: string; none: string; testID?: string; /** G2b：图标换成种类（今週の予定 = calendar …）；默认 ✓。 */ icon?: NsTaskIconName }) {
   const { s, c } = useStyles();
   return (
     <NsCard {...(testID ? { testID } : {})} style={s.lineCard}>
       <NsText maxFontSizeMultiplier={1} style={s.rowTitle}>{title}</NsText>
       <View style={s.grow} />
-      <View style={s.none}><Icon name="check" size={px(14)} color={c.acc} /><NsText maxFontSizeMultiplier={1} style={s.small2}>{none}</NsText></View>
+      <View style={s.none}><AnyIcon name={icon} size={14} color={c.acc} /><NsText maxFontSizeMultiplier={1} style={s.small2}>{none}</NsText></View>
     </NsCard>
   );
 }
@@ -311,6 +319,7 @@ const useStyles = createNsStyles((c, dark) => {
     dots: { flexDirection: "row", alignItems: "center", gap: 5, height: 6, marginTop: 12.5 },
     dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: c.ink4 },
     dotOn: { width: 18, backgroundColor: c.acc },
+    chLink: { flexDirection: "row", alignItems: "center", gap: 4, height: 20, marginTop: 6 },
     ctx: { flexDirection: "row", alignItems: "center", gap: 10, height: 44 },
     th: { width: 44, height: 44, borderRadius: 10, backgroundColor: c.well, alignItems: "center", justifyContent: "center" },
     mc: { width: 36, height: 22, borderRadius: 2, backgroundColor: "#FBFBFA", boxShadow: "0 2px 5px -1px rgba(0, 0, 0, 0.3)", transform: [{ rotate: "-6deg" }] },

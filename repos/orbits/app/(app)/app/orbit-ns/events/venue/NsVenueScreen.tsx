@@ -6,7 +6,7 @@
 // 数据：venue-live.ts（与旧 VenuePage 同一接口与缓存）或示例数据（shared/mock/ns-design/events-venue.ts）。
 // V1: ended venues render the finalized record screen on the same /live route.
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useLayoutEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
@@ -22,6 +22,7 @@ import { I, useNsText, type NsMsg, type NsTextFn } from "../../ns-ui";
 import { go } from "../../overlays/ns-overlay";
 import { Back, Ch, EV_ROOT, Kv, NavM, Ph, Pr, Tag, rcol } from "../detail/ev-parts";
 import { VX } from "./venue-copy";
+import { AgendaSheet, VenueMapCards, ViewSeg, venuePersonPage } from "./venue-extras";
 import { nsVenueVM, useNsVenueAnswer } from "./venue-live";
 import type { NsVenueAct, NsVenueFlowItem, NsVenuePerson, NsVenueQr, NsVenueTable, NsVenueVM } from "./venue-vm";
 
@@ -203,7 +204,7 @@ function RowM({ p, t, second, right, onOpen }: { p: NsVenuePerson; t: T; second?
     <div className="mw-row" {...(onOpen ? go(onOpen) : {})}><Av cls="avM m" t={p.a} seed={p.seed} /><div className="m"><b>{p.name} <span>{t(p.sub)}</span></b>{p.tag || second ? <div className="s">{tg}{second ? <span>{second}</span> : null}</div> : null}</div><span className="r">{right}</span></div>
   );
 }
-function TableM({ tb, t }: { tb: NsVenueTable; t: T }) {
+function TableM({ tb, t, onOpen }: { tb: NsVenueTable; t: T; onOpen?: (id: string) => void }) {
   const rt = (
     <div className="mwe2-rt"><div className="c"><span>{t(VX.table)}</span><b>{tb.table}</b>{tb.theme ? <span>{t(tb.theme)}</span> : null}</div>
       {tb.mates.map((m, i) => <Av key={m.id} cls={`avM p${i}`} t={m.a} seed={m.seed} />)}<Av cls={`avM self p${tb.mates.length}`} t={tb.self.a} seed={tb.self.seed} /></div>
@@ -214,12 +215,14 @@ function TableM({ tb, t }: { tb: NsVenueTable; t: T }) {
     <div className="card mw-list">
       <Ch title={t({ t: VX.yourSeatRound, p: { round: tb.roundLabel } })} right={tb.range ? <span>{tb.range}</span> : undefined} />
       {banner ? <div className="mw-stack s">{banner}{rt}</div> : rt}
-      {tb.mates.map((m) => <RowM key={m.id} p={m} t={t} second={m.hook} right={<ActM act={m.act} t={t} />} />)}
+      {tb.mates.map((m) => <RowM key={m.id} p={m} t={t} second={m.hook} right={<ActM act={m.act} t={t} />} onOpen={onOpen ? () => onOpen(m.id) : undefined} />)}
     </div>
   );
 }
 
-function mobileView(vm: NsVenueVM, t: T, tab: number, setTab: (n: number) => void, q: string, setQ: (v: string) => void, openPeople: () => void): ReactNode {
+/** 12-04 補画：全員 一覧 / マップ、点人 → 人のページ、点进度卡 → 今夜の予定。 */
+interface MobileExtras { allMap: boolean; setAllMap: (v: boolean) => void; openPerson: (id: string) => void; openAgenda: (() => void) | null }
+function mobileView(vm: NsVenueVM, t: T, tab: number, setTab: (n: number) => void, q: string, setQ: (v: string) => void, x: MobileExtras): ReactNode {
   const live = vm.mode !== "before";
   const nav = <NavM href={detailHref(vm.eventId)} label={vm.short} right={live ? <Link className="btn3 xs" href={detailHref(vm.eventId)}><I n="x" />{t(VX.exit)}</Link> : undefined} />;
   const top = <><div className="mw-top"><h2>{t(VX.title)}</h2><span className="sp" /></div><div className="mw-sub">{t(vm.sub)}</div></>;
@@ -238,7 +241,7 @@ function mobileView(vm: NsVenueVM, t: T, tab: number, setTab: (n: number) => voi
   const lv = vm.live;
   const nowItem = lv && flow ? flow.items[lv.now] : undefined;
   const liveCard = lv ? (
-    <div className="card mw-list">
+    <div className="card mw-list" {...(x.openAgenda ? go(x.openAgenda) : {})}>
       <div className="mw-row"><span className="mw-th" style={nsCoverStyle(lv.coverM ?? lv.cover, vm.eventId, { withIcon: false })} /><div className="m"><b>{vm.title}</b>{lv.place ? <div className="s"><span>{t(lv.place)}</span></div> : null}</div>
         {lv.added !== null ? <span className="r"><span>{t(VX.add)}</span><b>{lv.added}<small>{t(VX.people)}</small></b></span> : null}</div>
       {nowItem ? <div className="mw-line"><b>{nowItem.label}</b>{lv.remain !== null ? <span className="rem">{t({ t: VX.remain, p: { m: lv.remain } })}</span> : null}</div> : null}
@@ -253,7 +256,7 @@ function mobileView(vm: NsVenueVM, t: T, tab: number, setTab: (n: number) => voi
     const current = vm.table && tb.round === vm.table.round;
     const cards = current ? vm.mobileCards : ["table" as const];
     body = cards.map((c) => {
-      if (c === "table") return <TableM key={c} tb={current ? vm.table! : tb} t={t} />;
+      if (c === "table") return <TableM key={c} tb={current ? vm.table! : tb} t={t} onOpen={x.openPerson} />;
       if (c === "want" && vm.wanted) {
         const w = vm.wanted;
         return (
@@ -267,7 +270,7 @@ function mobileView(vm: NsVenueVM, t: T, tab: number, setTab: (n: number) => voi
         const n = vm.next;
         return (
           <div className="card mw-list" key={c}><Ch title={t(n.title)} right={<span>{t(n.sub)}</span>} />
-            <div className="mw-stack s">{n.people.map((p) => <RowM key={p.id} p={p} t={t} second={p.why} right={<ActM act={p.act} t={t} />} />)}</div>
+            <div className="mw-stack s">{n.people.map((p) => <RowM key={p.id} p={p} t={t} second={p.why} right={<ActM act={p.act} t={t} />} onOpen={() => x.openPerson(p.id)} />)}</div>
             <div className="mw-line"><span className="sp" /><a {...go(() => setTab(R))}>{t(n.see)}<I n="right" /></a><span className="sp" /></div></div>
         );
       }
@@ -276,18 +279,18 @@ function mobileView(vm: NsVenueVM, t: T, tab: number, setTab: (n: number) => voi
       return null;
     });
   } else if (tab === R) {
-    body = vm.recs.length ? <div className="card mw-list"><Ch title={t(VX.recs)} right={<span>{t(VX.fitOrder)}</span>} />{vm.recs.map((p) => <RowM key={p.id} p={p} t={t} second={p.why} right={<ActM act={p.act} t={t} />} />)}</div> : null;
+    body = vm.recs.length ? <div className="card mw-list"><Ch title={t(VX.recs)} right={<span>{t(VX.fitOrder)}</span>} />{vm.recs.map((p) => <RowM key={p.id} p={p} t={t} second={p.why} right={<ActM act={p.act} t={t} />} onOpen={() => x.openPerson(p.id)} />)}</div> : null;
   } else {
     const needle = q.trim().toLowerCase();
     const rows = needle ? vm.all.filter((p) => [p.name, t(p.sub), p.table ? t(p.table) : ""].join(" ").toLowerCase().includes(needle)) : vm.all;
     body = (
       <>
-        <div className="mw-tool"><SearchBox value={q} onChange={setQ} placeholder={t(VX.search)} /></div>
-        <div className="card mw-list">
-          {rows.map((p) => <RowM key={p.id} p={p} t={t} second={p.table ? t(p.table) : null} right={<I n="right" />} onOpen={() => openPeople()} />)}
+        <div className="mw-tool"><SearchBox value={q} onChange={setQ} placeholder={t(VX.search)} />{vm.map ? <ViewSeg map={x.allMap} onChange={x.setAllMap} t={t} /> : null}</div>
+        {x.allMap && vm.map ? <VenueMapCards map={vm.map} q={q} onOpen={x.openPerson} t={t} /> : <div className="card mw-list">
+          {rows.map((p) => <RowM key={p.id} p={p} t={t} second={p.table ? t(p.table) : null} right={<I n="right" />} onOpen={() => x.openPerson(p.id)} />)}
           {Array.from({ length: vm.allSkeleton }, (_, i) => <div className="mw-sk" key={`sk${i}`}><span className="bone c" /><div><span className="bone" /><span className="bone" /></div><span className="bone" /></div>)}
           {!rows.length && !vm.allSkeleton ? <div className="mw-note"><span>{t(VX.noOne)}</span></div> : null}
-        </div>
+        </div>}
       </>
     );
   }
@@ -312,13 +315,22 @@ function Screen({ vm }: { vm: NsVenueVM }) {
   const [tab, setTab] = useState(0);
   const [mTab, setMTab] = useState(vm.mobileTab);
   const [q, setQ] = useState("");
-  const router = useRouter();
+  const [allMap, setAllMap] = useState(vm.open?.view === "map");
+  const [person, setPerson] = useState<string | null>(vm.open?.view === "person" ? vm.open.id : null);
+  const [agendaOpen, setAgendaOpen] = useState(vm.open?.view === "agenda");
   const toast = vm.toast ? t(vm.toast) : null;
+  const main = <>{desktopView(vm, t, tab, setTab)}{toast ? <FrameToast><div className="tst"><I n="check" />{toast}<span className="ta2">{t(VX.view)}</span></div></FrameToast> : null}</>;
+  const page = person ? venuePersonPage({ vm, id: person, onBack: () => setPerson(null), t }) : null;
+  if (page) return <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={rcol(360)} mobileBare main={main} mobile={page.body} mobileOverlay={page.bar ?? undefined} />;
+  const openPerson = (id: string) => { setPerson(id); window.scrollTo(0, 0); };
+  const mobile = mobileView(vm, t, mTab, setMTab, q, setQ, { allMap, setAllMap, openPerson, openAgenda: vm.agenda ? () => setAgendaOpen(true) : null });
+  const sheet = agendaOpen && vm.agenda ? <AgendaSheet agenda={vm.agenda} onClose={() => setAgendaOpen(false)} t={t} /> : null;
+  const toastM = toast ? <div className="tst mw-tst lo"><I n="check" /><span>{toast}</span><span className="ta2">{t(VX.view)}</span></div> : null;
   return (
     <NsShell active="calendar" rootClass={EV_ROOT} mainStyle={rcol(360)} mobileBare
-      main={<>{desktopView(vm, t, tab, setTab)}{toast ? <FrameToast><div className="tst"><I n="check" />{toast}<span className="ta2">{t(VX.view)}</span></div></FrameToast> : null}</>}
-      mobile={mobileView(vm, t, mTab, setMTab, q, setQ, () => router.push(`${detailHref(vm.eventId)}/people`))}
-      mobileOverlay={toast ? <div className="tst mw-tst lo"><I n="check" /><span>{toast}</span><span className="ta2">{t(VX.view)}</span></div> : null} />
+      main={main}
+      mobile={mobile}
+      mobileOverlay={sheet || toastM ? <>{sheet}{toastM}</> : null} />
   );
 }
 
@@ -380,7 +392,7 @@ export function NsVenueScreen({ eventId, fixture }: { eventId: string; fixture?:
   // fx-event is the visual suite's documented alias for the fixture's e5.
   // Other event URLs keep reading their own data on the shared review server.
   if (fixture && eventId !== "fx-event" && fixture.eventId !== eventId) return <Live eventId={eventId} />;
-  if (fixture?.record && search?.get("view") === "record") return <NsVenueRecord vm={search.get("empty") === "1" ? fixture.record.empty : fixture.record.full} />;
+  if (fixture?.record && search?.get("view") === "record") return <NsVenueRecord vm={search.get("empty") === "1" ? fixture.record.empty : search.get("memo") === "1" && fixture.record.memo ? fixture.record.memo : fixture.record.full} />;
   return fixture ? <Screen vm={fixture} /> : <Live eventId={eventId} />;
 }
 

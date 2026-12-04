@@ -56,3 +56,20 @@ html .ns-root input.ns-tagin { height: 28px; width: 120px; margin: 0; border: 0;
 html .ns-root .m3 .ovl.ns-fixed > .drw { max-height: 100vh; max-height: 100dvh; }
 html .ns-root .m3 .ovl.ns-fixed > .drw > .mb { min-height: 0; }
 html .ns-root .m3 .ovl.ns-fixed > .drw > .mh, html .ns-root .m3 .ovl.ns-fixed > .drw > .mf { flex: none; }
+
+/* 12-04 補画 #46 関係マップ（events-detail-mobile.html 本页私有 .evmap，数值原样；深色认画框 data-theme 与 html[data-theme]）。 */
+html .ns-root .m3.mw svg.evmap { display: block; width: 100%; height: auto; }
+html .ns-root .m3.mw .evmap line { stroke: var(--ink-4); stroke-width: 1; }
+html .ns-root .m3.mw .evmap line.in { stroke: var(--acc); stroke-width: 2; }
+html .ns-root .m3.mw .evmap line.mate { stroke: var(--acc-2); stroke-width: 2; }
+html .ns-root .m3.mw .evmap line.want { stroke: var(--acc); stroke-width: 1.5; stroke-dasharray: 4 4; }
+html .ns-root .m3.mw .evmap circle { fill: var(--well); }
+html .ns-root .m3.mw .evmap .me circle { fill: var(--ink); }
+html .ns-root .m3.mw .evmap .in circle { fill: var(--acc); }
+html .ns-root .m3.mw .evmap .mate circle { fill: var(--acc-2); }
+html .ns-root .m3.mw .evmap .want circle { fill: var(--card); stroke: var(--acc); stroke-width: 1.5; stroke-dasharray: 4 3; }
+html .ns-root .m3.mw .evmap text { font: 600 12px var(--num), sans-serif; text-anchor: middle; fill: var(--ink-2); }
+html .ns-root .m3.mw .evmap .me text, html .ns-root .m3.mw .evmap .in text { fill: #fff; }
+html .ns-root .m3.mw:is([data-theme="dark"], :where(html[data-theme="dark"]) *) .evmap .me text { fill: #000; }
+html .ns-root .m3.mw .evmap .mate text, html .ns-root .m3.mw .evmap .want text { fill: var(--ink); }
+html .ns-root .m3.mw .evmap g[role="button"] { cursor: pointer; }

@@ -2,7 +2,7 @@
 // NsVenueScreen 只按它画。界面文字 = NsMsg（{ ja, zh, en }）；人名、公司、理由、活动名等数据 = string。
 import type { NsMsg } from "../../ns-text";
 
-export type NsVenueFixtureVariant = "before" | "r1" | "recs" | "all" | "r2" | "late";
+export type NsVenueFixtureVariant = "before" | "r1" | "recs" | "all" | "r2" | "late" | "map" | "person" | "agenda";
 
 /** 行尾：人脈に追加（XS 按钮）/ ✓ 人脈にいます / ✓ 人脈に追加済み / ＋新しく + 追加済み / 話題（XS）。 */
 export type NsVenueAct = "add" | "in" | "added" | "newAdded" | "topic" | null;
@@ -49,7 +49,7 @@ export interface NsVenueQr { cells: boolean[]; size: number; number: string | nu
 export type NsVenueMobileCard = "table" | "want" | "next" | "qr" | "later";
 
 export interface NsVenueVM {
-  record?: { full: import("./record-vm").RecordVM; empty: import("./record-vm").RecordVM };
+  record?: { full: import("./record-vm").RecordVM; empty: import("./record-vm").RecordVM; /** 12-04 #48：陳 思遠 面板带メモ。 */ memo?: import("./record-vm").RecordVM };
   eventId: string;
   /** 活动全名（现場卡）。 */
   title: string;
@@ -84,4 +84,39 @@ export interface NsVenueVM {
   toast: NsMsg | null;
   /** mode = msg：一句 + 去处。 */
   msg: { text: NsMsg; after: boolean } | null;
+  /** 12-04 補画 #46 関係マップ（全員 页签「マップ」）。 */
+  map: NsVenueMap | null;
+  /** 12-04 補画 #49 今夜の予定（点进度卡开面板）；主办方没填议程 = null（进度卡不可点）。 */
+  agenda: { sub: string; rows: NsVenueAgendaRow[] } | null;
+  /** 12-04 補画 #47 人のページ（会場）用的每人事实：同席 / 备忘。 */
+  facts: Record<string, NsVenuePersonFacts>;
+  /** 示例数据：一打开就是哪一页（map = 全員·マップ；person = 人のページ；agenda = 予定面板）。 */
+  open?: { view: "map" } | { view: "person"; id: string; detail: NsVenuePersonDetail } | { view: "agenda" };
+}
+
+export type NsVenueMapKind = "me" | "in" | "mate" | "want" | "other";
+export interface NsVenueMapNode { id: string; x: number; y: number; a: string; k: NsVenueMapKind; name: string }
+export interface NsVenueMap {
+  /** 「あなたから見た N名」。 */
+  total: number;
+  nodes: NsVenueMapNode[];
+  links: { a: number; b: number; k: "in" | "mate" | "want" | "mutual" }[];
+  legend: { in: number; mate: number; want: number; other: number };
+  /** 共通の知り合い（mutualHint）：a と b は知り合い → b に紹介してもらえる。 */
+  mutual: { a: string; b: string } | null;
+}
+export interface NsVenueAgendaRow { at: string; title: string; detail: string | null; state: "done" | "now" | "round" | ""; myTable: NsMsg | null }
+export interface NsVenuePersonFacts { shared: NsMsg | null; memo: string | null }
+/** 人のページ的内容（真实数据 = 人物资料接口；示例 = 设计稿）。 */
+export interface NsVenuePersonDetail {
+  id: string; name: string; sub: string;
+  fit: { main: string | NsMsg; basis: NsMsg | null } | null;
+  rows: { icon: string; l: string | NsMsg; v: string }[];
+  /** 示例数据才有（AI 话题未授权）。 */
+  topic: string[] | null;
+  memo: string | null;
+  memoAt: string | null;
+  contact: { text: NsMsg; href?: string } | null;
+  /** 示例数据才有（会場の「人脈に追加」未授权）。 */
+  addBar: boolean;
 }

@@ -31,5 +31,6 @@ test("R18a OS permission action requests only undetermined and opens Settings af
 test("R18a secondary placeholder is dynamic and old permissions route redirects", () => {
   const route = readFileSync("app/settings/[section].tsx", "utf8"); assert.match(route, /AccountPreparingScreen/);
   const permissions = readFileSync("app/account/permissions.tsx", "utf8"); assert.match(permissions, /Redirect/); assert.match(permissions, /\/settings/);
-  assert.equal(readFileSync("app/settings.tsx", "utf8").includes("screens/me/AccountSettingsScreen"), true);
+  // G2: /settings is the NS settings index (overlays-settings-mobile 43).
+  assert.equal(readFileSync("app/settings.tsx", "utf8").includes("ns/pages/settings/NsSettingsProfileScreens"), true);
 });

@@ -1529,6 +1529,54 @@
       "viewport": true,
       "lang": "en",
       "data-i18n": "repos/orbits/shared/mock/ns-design"
+    },
+    {
+      "id": "V3-memo-390-light",
+      "app": "/app/events/fx-event/live?view=record&memo=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 100,
+      "width": 390,
+      "themes": [
+        "light"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true
+    },
+    {
+      "id": "V3-memo-390-dark",
+      "app": "/app/events/fx-event/live?view=record&memo=1",
+      "design": "new-style/ja-web-mobile_2026-11-30/events-detail-mobile.html",
+      "board-index": 101,
+      "width": 390,
+      "themes": [
+        "dark"
+      ],
+      "steps": [
+        {
+          "eval": "new Promise((resolve, reject) => { const end = Date.now() + 120000; const check = () => { if ([...document.querySelectorAll('[data-record-ready=\"true\"]')].some(el => el.getClientRects().length)) resolve(true); else if (Date.now() >= end) reject(new Error(\"record hydration timeout\")); else setTimeout(check, 100); }; check(); })",
+          "wait": 0
+        },
+        {
+          "click": "[data-record-person=\"陳 思遠\"]:visible >> nth=0",
+          "waitFor": "[role=\"dialog\"]:visible"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        }
+      ],
+      "viewport": true
     }
   ],
   "_note": " V2：电脑 #37–42 / 手机记录及 #44–45（浅深）逐画板覆盖 ja/zh/en；三语示例数据沿用既有 data-i18n 机制。"

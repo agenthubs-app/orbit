@@ -214,6 +214,7 @@
 | `/showcase/ns/onboarding` | NS 新用户引导像素门禁页（G1 画板 15–23） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/settings` | NS 设定像素门禁页（D3a 画板 49–61） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/settings-profile` | NS 設定一覧・プロフィール像素门禁页（G2 画板 43–48） | 内置示例 | 照常显示示例 |
+| `/showcase/ns/home-edit` | NS ホームを編集・追加ウィジェット像素门禁页（G2b 画板 41・42・86–90） | 内置示例（封面图读 Pexels 网图） | 照常显示示例（封面图需联网） |
 | `/showcase/ns/public` | NS 主办方公开页像素门禁页（E2 画板 28–33） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/start` | NS 起步像素门禁页（E2 画板 24–27） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/host-checkin` | NS 受付像素门禁页（E4b 画板 65–67） | 内置示例 | 照常显示示例 |
@@ -379,6 +380,7 @@
 | `app/showcase/ns/events.tsx` | `/showcase/ns/events` | device-only |
 | `app/showcase/ns/global-state.tsx` | `/showcase/ns/global-state` | device-only |
 | `app/showcase/ns/help.tsx` | `/showcase/ns/help` | device-only |
+| `app/showcase/ns/home-edit.tsx` | `/showcase/ns/home-edit` | device-only |
 | `app/showcase/ns/home.tsx` | `/showcase/ns/home` | device-only |
 | `app/showcase/ns/host-center.tsx` | `/showcase/ns/host-center` | device-only |
 | `app/showcase/ns/host-checkin.tsx` | `/showcase/ns/host-checkin` | device-only |

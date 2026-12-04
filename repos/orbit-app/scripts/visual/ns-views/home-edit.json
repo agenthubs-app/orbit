@@ -1,0 +1,323 @@
+{
+ "_note": "G2b ホームを編集 / ウィジェットを追加 / 追加ウィジェット（overlays-settings-mobile.html 画板 41・42・86–90）。App 状态栏 47 比画板 44 多 3。41 = 编辑态（首屏 + 滚动 292 后顶栏下沿以下 + 标签栏 H−76）；42 = 整页（SettingsFrame，导航下沿 107）。86–89 = 首页滑到最下方：showcase 只排 人脈を増やす + 追加卡（页名与日期句仍在），y=0 时 app = design + 129；滚到底（y=3000 由 iOS 收在最大位移）后按实际最大位移换算。90 = 编辑态最下方：tailOnly 只排 人脈を増やす + 4 张追加卡 + 空位，app = design + 107。画板 86–90 的标签栏在 768（844 − 76）。",
+ "attribution": "home-edit-attribution.json",
+ "views": [
+  {
+   "id": "he-b41",
+   "design": "overlays-settings-mobile.html",
+   "board": "b41",
+   "path": "/showcase/ns/home-edit?board=41",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      690
+     ],
+     "app": [
+      47,
+      690
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 8000
+  },
+  {
+   "id": "he-b41-end",
+   "design": "overlays-settings-mobile.html",
+   "board": "b41",
+   "path": "/showcase/ns/home-edit?board=41&y=292",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      439,
+      587
+     ],
+     "app": [
+      150,
+      587
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      1036,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 8000
+  },
+  {
+   "id": "he-b42",
+   "design": "overlays-settings-mobile.html",
+   "board": "b42",
+   "path": "/showcase/ns/home-edit?board=42",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      772
+     ],
+     "app": [
+      47,
+      772
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 6000
+  },
+  {
+   "id": "he-b42-end",
+   "design": "overlays-settings-mobile.html",
+   "board": "b42",
+   "path": "/showcase/ns/home-edit?board=42&y=40",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      144,
+      708
+     ],
+     "app": [
+      107,
+      708
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 6000
+  },
+  {
+   "id": "he-b86",
+   "design": "overlays-settings-mobile.html",
+   "board": "b86",
+   "path": "/showcase/ns/home-edit?board=86",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      46,
+      565
+     ],
+     "app": [
+      175,
+      565
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 4000
+  },
+  {
+   "id": "he-b86-end",
+   "design": "overlays-settings-mobile.html",
+   "board": "b86",
+   "path": "/showcase/ns/home-edit?board=86&y=3000",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      68,
+      590
+     ],
+     "app": [
+      150,
+      590
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      768,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 4000
+  },
+  {
+   "id": "he-b87",
+   "design": "overlays-settings-mobile.html",
+   "board": "b87",
+   "path": "/showcase/ns/home-edit?board=87",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      46,
+      565
+     ],
+     "app": [
+      175,
+      565
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 4000
+  },
+  {
+   "id": "he-b87-end",
+   "design": "overlays-settings-mobile.html",
+   "board": "b87",
+   "path": "/showcase/ns/home-edit?board=87&y=3000",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      62,
+      590
+     ],
+     "app": [
+      150,
+      590
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 4000
+  },
+  {
+   "id": "he-b88",
+   "design": "overlays-settings-mobile.html",
+   "board": "b88",
+   "path": "/showcase/ns/home-edit?board=88",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      46,
+      565
+     ],
+     "app": [
+      175,
+      565
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      768,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 4000
+  },
+  {
+   "id": "he-b89",
+   "design": "overlays-settings-mobile.html",
+   "board": "b89",
+   "path": "/showcase/ns/home-edit?board=89",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      46,
+      565
+     ],
+     "app": [
+      175,
+      565
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 4000
+  },
+  {
+   "id": "he-b89-mid",
+   "design": "overlays-settings-mobile.html",
+   "board": "b89",
+   "path": "/showcase/ns/home-edit?board=89&y=400",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      421,
+      590
+     ],
+     "app": [
+      150,
+      590
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 4000
+  },
+  {
+   "id": "he-b89-end",
+   "design": "overlays-settings-mobile.html",
+   "board": "b89",
+   "path": "/showcase/ns/home-edit?board=89&y=3000",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      579,
+      580
+     ],
+     "app": [
+      150,
+      580
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 4000
+  },
+  {
+   "id": "he-b90",
+   "design": "overlays-settings-mobile.html",
+   "board": "b90",
+   "path": "/showcase/ns/home-edit?board=90",
+   "regions": [
+    {
+     "name": "page",
+     "design": [
+      44,
+      589
+     ],
+     "app": [
+      151,
+      589
+     ]
+    },
+    {
+     "name": "tab",
+     "design": [
+      768,
+      62
+     ],
+     "app": [
+      740,
+      62
+     ]
+    }
+   ],
+   "designSnap": true,
+   "wait": 4000
+  }
+ ]
+}
