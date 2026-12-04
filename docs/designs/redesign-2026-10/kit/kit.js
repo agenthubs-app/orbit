@@ -103,9 +103,9 @@
   window.addEventListener('resize', repin);
 
   const statusBar = (t = '9:41') => `<div class="status"><span>${t}</span><span class="island"></span><span class="sys"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3.8a10 10 0 0 1 14 0M3.4 6.3a6.5 6.5 0 0 1 9.2 0"/><circle cx="8" cy="9" r="1" fill="currentColor"/></svg><span class="bat"></span></span></div>`;
-  /* NAV-V3（2026-10-08）：底部 5 项 ホーム / 人脈 / iOrbit / イベント / Task；取消全局浮动「＋追加」FAB（fab 参数保留，默认 false）。
+  /* NAV-V3（2026-10-08）：底部 5 项 ホーム / 人脈 / iOrbit / イベント / タスク；取消全局浮动「＋追加」FAB（fab 参数保留，默认 false）。
      iOrbit 画面本身全屏不显示底栏（tab:-1）；tab:2 只在需要演示「底栏 iOrbit 项」时使用 */
-  const TABS = [['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task']];
+  const TABS = [['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク']];
   window.phone = ({ body, tab = 0, fab = false, overlay = '', pins = '', theme = '' }) =>
     `<div class="phone" ${theme ? `data-theme="${theme}"` : ''}>${statusBar()}<div class="scroll">${body}</div>
      ${tab >= 0 ? `<nav class="tabbar">${TABS.map(([i, l], k) => `<button class="${k === tab ? 'on' : ''}">${ic(i)}${l}</button>`).join('')}</nav>` : ''}
@@ -113,8 +113,8 @@
      ${overlay}${pins}<div class="home-ind"></div></div>`;
   window.topbar = (title, sub, l = '', r = '') => `<div class="topbar">${l || '<span></span>'}<div class="t"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</div>${r || '<span></span>'}</div>`;
 
-  /* NAV-V3：Web 左栏 ホーム / 人脈 / iOrbit / イベント / Task / 受信箱（+ 底部 主催 / 設定） */
-  const SIDE = [['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']];
+  /* NAV-V3：Web 左栏 ホーム / 人脈 / iOrbit / イベント / タスク / 受信箱（+ 底部 主催 / 設定） */
+  const SIDE = [['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク'], ['inbox', '受信箱']];
   /* 2026-10-27：页面可以在 body 里用 <!--rail-->…<!--/rail--> 带上自己的右栏（iOrbit 的会話リスト），与其他 Tab 的「次の一手」同一栏。 */
   const railFromBody = (o) => { const m = /<!--rail-->([\s\S]*?)<!--\/rail-->/.exec(o.body || ''); return m ? { ...o, body: o.body.replace(m[0], ''), rail: o.rail || m[1] } : o; };
   window.webFrame = (o) => webFrameOf(railFromBody(o));

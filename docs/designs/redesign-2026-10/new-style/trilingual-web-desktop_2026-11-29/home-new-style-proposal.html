@@ -122,7 +122,7 @@ const TODO = [
   ['高橋さんに DD 資料を送る', 'プラン', 'goal', 'Step 3 · 10/20 までと言われている', NS.av('高', 'mc1'), '高橋 美咲', '今日', 0],
 ];
 const TODO_NP = [TODO[0], TODO[1], ['松井 遥さんに紹介を頼む', '求めている', 'goal', '「見込み顧客」を紹介できる人 · 製造業', NS.av('松', 'mc1'), '松井 遥', '今週', 0]];
-const homeHtml = (o = {}) => { const fresh = !!o.fresh, np = !!(o.noplan || fresh); return `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム', 1], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>
+const homeHtml = (o = {}) => { const fresh = !!o.fresh, np = !!(o.noplan || fresh); return `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム', 1], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>
 <section class="main3">
   <div class="top"><h2>おはようございます、佐藤さん</h2><span class="sub">11月29日（土）</span><span class="sp"></span><span class="btn3">${I('grid')}&nbsp;編集</span></div>
   <div class="card kpis">

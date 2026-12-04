@@ -77,7 +77,7 @@ const QR = (() => { let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280)
   return `<svg viewBox="0 0 21 21" shape-rendering="crispEdges">${p}${fin(0, 0)}${fin(14, 0)}${fin(0, 14)}</svg>`; })();
 
 /* ---------- 共用片段 ---------- */
-const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
+const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
 const EMAIL = 'k.sato@minatolink.co.jp';
 /* 全站提醒条：'' 未送 / 'again' 已送过可再送 / 'sent' 已送 / 'limit' 今天到上限 */
 const vn = (st = '') => st === 'sent' ? `<div class="au-vn ok">${I('check')}${EMAIL} に送りました</div>`

@@ -1,0 +1,89 @@
+{
+  "attribution": "host-profiles-attribution.json",
+  "views": [
+    {
+      "id": "b77-top",
+      "board": "b77",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-profiles?board=77",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            44,
+            704
+          ],
+          "app": [
+            47,
+            704
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b77-part2",
+      "board": "b77",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-profiles?board=77&y=620",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            748,
+            620
+          ],
+          "app": [
+            131,
+            620
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b77-part3",
+      "board": "b77",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-profiles?board=77&y=824",
+      "regions": [
+        {
+          "name": "page",
+          "design": [
+            1368,
+            185
+          ],
+          "app": [
+            547,
+            185
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b77-dock",
+      "board": "b77",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-profiles?board=77&dock=1",
+      "regions": [
+        {
+          "name": "dock",
+          "design": [
+            1637,
+            40
+          ],
+          "app": [
+            778,
+            40
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    }
+  ]
+}

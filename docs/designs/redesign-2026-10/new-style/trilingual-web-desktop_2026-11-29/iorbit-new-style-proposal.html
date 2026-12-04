@@ -61,7 +61,7 @@
 <script>
 {
 const I = (n) => ic(n);
-const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit', 1], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit', 1], ['calendar', 'イベント'], ['task', 'タスク'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
 
 const composer = (ph) => `<div class="cmpz"><span class="ib3 xs" title="コンテキストを追加">${I('plus')}</span><div class="ta">${ph}</div><span class="ib3 xs" title="音声で入力">${I('mic')}</span><span class="btn3 p">${I('send')}質問する</span></div>
   <div class="note2">${I('lock')}メール・メッセージは下書きまで。送信はあなたが行います。</div>`;
@@ -99,7 +99,7 @@ const chatMain = `<div class="card io">
         <div class="ab drf2"><b>件名：先日はありがとうございました</b><p>伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について、関連しそうな資料をお送りします…</p></div>
         <div class="af"><span class="sp"></span><span class="btn3 xs">書き直す</span><span class="btn3 xs">下書きをコピー</span><span class="btn3 xs p">${I('pen')}下書きを開く</span></div>
       </div>
-      <div class="refs2">${I('book')}参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」<span class="sp"></span><span class="ib3 xs" title="コピー">${I('layers')}</span></div>
+      <div class="refs2">${I('book')}参照：人脈 3 人 · タスク 5 件 · メモ「6/21 交流会」<span class="sp"></span><span class="ib3 xs" title="コピー">${I('layers')}</span></div>
     </div>
   </div>
   <div class="cbot">${composer('続けて質問・依頼を入力')}</div>
@@ -139,7 +139,7 @@ document.querySelectorAll('[data-ctl="mode"] button').forEach(b => b.onclick = (
 /* 12-01 补画 · 新用户（还没有会话）：画板 3 / 4（板序号 2 / 3），只追加在末尾 */
 {
 const I = (n) => ic(n);
-const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit', 1], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
+const side = `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit', 1], ['calendar', 'イベント'], ['task', 'タスク'], ['inbox', '受信箱']].map(([i, l, on]) => `<a class="${on ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a>${ic('brief')}主催</a><a>${ic('settings')}設定</a></aside>`;
 const SUG = [['users', '今、誰に連絡すべき？'], ['ticket', '参加する価値があるイベントは？'], ['task', '関係の次の行動を整理して'], ['flag', '新しいプランを考えたい']];
 const fresh0 = () => side + `
 <section class="main3" style="--rcol:340px">

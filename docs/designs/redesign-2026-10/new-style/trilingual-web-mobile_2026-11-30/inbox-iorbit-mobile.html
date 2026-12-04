@@ -38,7 +38,7 @@
 {
 const I = (n) => ic(n);
 const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
-const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
+const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
 const SHELL = (inbox) => `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3">${I('search')}</span><span class="ib3${inbox ? ' on' : ''}">${I('inbox')}${inbox ? '' : '<span class="dot"></span>'}</span><span class="avM xs self">佐</span></div>`;
 const bars = (arr, on) => `<div class="mw-bars">${arr.map((v, k) => `<i class="${k === on ? 'on' : ''}" style="height:${Math.max(v, 4)}%"></i>`).join('')}</div>`;
 
@@ -123,7 +123,7 @@ const ibxNotif = (sheet) => SB + `<div class="mw-v">
     <div>
       <div class="mw-kv"><span class="l">種類</span><div class="v"><span class="ptag todo">リマインダー</span></div></div>
       <div class="mw-kv t"><span class="l">理由</span><div class="v">オンライン · 14:00 から · 期限 · 今日 14:00</div></div>
-      <div class="mw-kv t"><span class="l">この通知のもと</span><div class="v">${I('calendar')}予定「高橋 美咲さんと面談」· Task カレンダー</div></div>
+      <div class="mw-kv t"><span class="l">この通知のもと</span><div class="v">${I('calendar')}予定「高橋 美咲さんと面談」· タスク カレンダー</div></div>
     </div>
     <div class="mw-stack s"><div class="ft"><span class="btnS">1時間後</span><span class="btnS">対応済みにする</span></div>
       <div class="ft"><span class="btnP">面談の準備を開く</span></div></div></div>` : '');
@@ -167,7 +167,7 @@ const ioChat = () => SB + `<div class="mw-v">
         <div class="ab drf2"><b>件名：先日はありがとうございました</b><p>伊藤さん、先日は面談のお時間をいただきありがとうございました。お話にあった製造業の販路について、関連しそうな資料をお送りします…</p></div>
         <div class="af"><span class="nt">伊藤 直子さん宛</span><span class="sp"></span><span class="btn3 xs">書き直す</span><span class="btn3 xs">コピー</span><span class="btn3 xs p">${I('pen')}開く</span></div>
       </div>
-      <div class="refs2">${I('book')}参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」<span class="sp"></span><span class="ib3 xs">${I('layers')}</span></div>
+      <div class="refs2">${I('book')}参照：人脈 3 人 · タスク 5 件 · メモ「6/21 交流会」<span class="sp"></span><span class="ib3 xs">${I('layers')}</span></div>
     </div>
   </div></div>
 </div>` + ASK('続けて質問・依頼を入力') + TAB('sparkle');

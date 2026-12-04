@@ -30,7 +30,7 @@
   "en": "Who should I contact now? Tell me why and what to do next."
  },
  "タスクに追加": {
-  "zh": "加入 Task",
+  "zh": "加入任务",
   "en": "Add to Task"
  },
  "確認待ち": {
@@ -228,8 +228,8 @@
   "zh": "伊藤你好，感谢前几天抽时间见面。关于你提到的制造业销售渠道，我整理了几份可能有用的资料发给你……",
   "en": "Hi 伊藤, thank you for taking the time to meet the other day. On the manufacturing sales channels you mentioned, here are some materials that may help…"
  },
- "参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」": {
-  "zh": "参考：人脉 3 人 · Task 5 项 · 笔记「6/21 交流会」",
+ "参照：人脈 3 人 · タスク 5 件 · メモ「6/21 交流会」": {
+  "zh": "参考：人脉 3 人 · 任务 5 项 · 笔记「6/21 交流会」",
   "en": "Sources: 3 people · 5 Task items · note “6/21 交流会”"
  },
  "続けて質問・依頼を入力": {

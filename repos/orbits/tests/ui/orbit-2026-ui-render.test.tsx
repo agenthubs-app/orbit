@@ -78,7 +78,7 @@ test("keyboard: Tab reaches the controls with a visible focus ring; arrows move 
     const ring = await page.evaluate(() => { const el = document.activeElement as HTMLElement; const s = getComputedStyle(el); return { tag: el.tagName, outline: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0 }; });
     assert.ok(ring.outline, `focus ${index} on ${ring.tag} has no visible ring`);
   }
-  const segment = page.getByRole("tablist", { name: "Task" });
+  const segment = page.getByRole("tablist", { name: "タスク" });
   await segment.getByRole("tab", { selected: true }).focus();
   await page.keyboard.press("ArrowRight");
   assert.equal(await segment.getByRole("tab", { selected: true }).textContent(), "プラン");

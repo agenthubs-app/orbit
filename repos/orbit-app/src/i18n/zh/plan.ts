@@ -55,7 +55,7 @@ export const plan = {
   "plan.flow.offlineTitle": "离线时无法查看",
   "plan.flow.loadFailedBody": "已填写的内容都保存着。请再试一次。",
   "plan.flow.plannedTitle": "这个计划已经确定",
-  "plan.flow.plannedBody": "可以在 Task 的「计划」里推进。",
+  "plan.flow.plannedBody": "可以在任务的「计划」里推进。",
   "plan.flow.drafting": "正在一次起草 你 · 团队 · 目的 三部分…",
   "plan.flow.reading": "正在读取",
   "plan.reading.profile": "个人资料",

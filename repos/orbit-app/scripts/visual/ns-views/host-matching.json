@@ -1,0 +1,301 @@
+{
+  "views": [
+    {
+      "id": "b53-top",
+      "board": "b53",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-matching?board=53",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            710
+          ],
+          "app": [
+            47,
+            710
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b53-tail",
+      "board": "b53",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-matching?board=53&y=510",
+      "regions": [
+        {
+          "name": "conditions",
+          "design": [
+            754,
+            546
+          ],
+          "app": [
+            247,
+            546
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b54-top",
+      "board": "b54",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-matching?board=54",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            710
+          ],
+          "app": [
+            47,
+            710
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b54-tail",
+      "board": "b54",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-matching?board=54&y=195",
+      "regions": [
+        {
+          "name": "tail",
+          "design": [
+            754,
+            260
+          ],
+          "app": [
+            562,
+            260
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b55-top",
+      "board": "b55",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-matching?board=55",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            717
+          ],
+          "app": [
+            47,
+            717
+          ]
+        },
+        {
+          "name": "dock",
+          "design": [
+            1110,
+            76
+          ],
+          "app": [
+            768,
+            76
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b55-tail",
+      "board": "b55",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-matching?board=55&y=300",
+      "regions": [
+        {
+          "name": "tail",
+          "design": [
+            761,
+            279
+          ],
+          "app": [
+            464,
+            279
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b56",
+      "board": "b56",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-matching?board=56",
+      "regions": [
+        {
+          "name": "behind",
+          "design": [
+            44,
+            116
+          ],
+          "app": [
+            47,
+            116
+          ]
+        },
+        {
+          "name": "panel",
+          "design": [
+            164.5,
+            679.5
+          ],
+          "app": [
+            164.5,
+            679.5
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b57",
+      "board": "b57",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-matching?board=57",
+      "regions": [
+        {
+          "name": "behind",
+          "design": [
+            44,
+            304
+          ],
+          "app": [
+            47,
+            304
+          ]
+        },
+        {
+          "name": "panel",
+          "design": [
+            353,
+            491
+          ],
+          "app": [
+            353,
+            491
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b58-top",
+      "board": "b58",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-matching?board=58",
+      "regions": [
+        {
+          "name": "top",
+          "design": [
+            44,
+            715
+          ],
+          "app": [
+            47,
+            715
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b58-tail",
+      "board": "b58",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-matching?board=58&y=636",
+      "regions": [
+        {
+          "name": "tail",
+          "design": [
+            762,
+            667
+          ],
+          "app": [
+            129,
+            667
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b58-toast",
+      "board": "b58",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-matching?board=58&y=703&toast=1",
+      "regions": [
+        {
+          "name": "toast",
+          "design": [
+            1472,
+            67
+          ],
+          "app": [
+            772,
+            67
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    },
+    {
+      "id": "b59",
+      "board": "b59",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-matching?board=59",
+      "regions": [
+        {
+          "name": "behind",
+          "design": [
+            44,
+            368
+          ],
+          "app": [
+            47,
+            368
+          ]
+        },
+        {
+          "name": "panel",
+          "design": [
+            412,
+            432
+          ],
+          "app": [
+            412,
+            432
+          ]
+        }
+      ],
+      "designSnap": true,
+      "wait": 2900
+    }
+  ],
+  "attribution": "host-matching-attribution.json"
+}

@@ -53,20 +53,20 @@
     <table class="inv">
       <tr><th style="width:120px">层级</th><th style="width:170px">内容类型</th><th style="width:150px">组件</th><th>规格</th><th>同级伙伴（必须长得一样）</th></tr>
       <tr class="g"><td colspan="5">L0 · 页面框架</td></tr>
-      <tr><td>页面标题</td><td>一级页页名 / 首页问候</td><td>PageHeader · r1</td><td>22 / 600 ink；顶边 22；右上角不放东西（首页「編集」例外）</td><td>人脈 = イベント = Task = 受信箱 = 首页问候行</td></tr>
+      <tr><td>页面标题</td><td>一级页页名 / 首页问候</td><td>PageHeader · r1</td><td>22 / 600 ink；顶边 22；右上角不放东西（首页「編集」例外）</td><td>人脈 = イベント = タスク = 受信箱 = 首页问候行</td></tr>
       <tr><td>页面主数字</td><td>人数 / 件数 + 增长 + 上下文</td><td>PageHeader · r2</td><td>40 / 600 + DeltaPill + 竖线 + 12 ink-2 上下文；顶边 60</td><td>同上四页；首页这一带换成 KPI 卡（顶边也是 60）</td></tr>
-      <tr><td>页内切换</td><td>页签（只放产品里真实的）</td><td>PageTabs（seg3）</td><td>34 高；顶边 120；选中实心主色</td><td>人脈 すべて/目標/要フォロー = イベント 探す/参加/評価 = Task カレンダー/To-do/…</td></tr>
+      <tr><td>页内切换</td><td>页签（只放产品里真实的）</td><td>PageTabs（seg3）</td><td>34 高；顶边 120；选中实心主色</td><td>人脈 すべて/目標/要フォロー = イベント 探す/参加/評価 = タスク カレンダー/To-do/…</td></tr>
       <tr class="g"><td colspan="5">L1 · 卡片</td></tr>
       <tr><td>容器</td><td>任何一块内容</td><td>Card</td><td>白底、16 圆角、<b>只有一档阴影</b>（首页 KPI 那档）；深色无阴影 #1C1B1F；内边距 14 / 16</td><td>所有页面所有卡片</td></tr>
       <tr><td>卡片标题</td><td>卡名 + 数量 + 入口</td><td>CardHeader（.ch）</td><td>行高固定 31；标题 14 / 600 ink；入口 12 / 400 ink-2「すべて見る ›」；标题行里只许 22px 图标按钮</td><td>所有卡片标题</td></tr>
       <tr class="g"><td colspan="5">L2 · 卡内项目</td></tr>
-      <tr><td>可扫读的条目</td><td>人、任务、通知、消息</td><td>ListRow（.crow）</td><td>行高 64；左 36 槽（头像 M / 勾选圈）；标题 14 / 600 + 12 ink-2 副行；列：主 · 要点 · 关联 · 操作</td><td>人脈名单 = Task To-do = 首页「今日やること」（窄卡变体 .crow.cmp：要点并进第二行、无表头和操作列）= 受信箱列表（待画）</td></tr>
-      <tr><td>行内关联</td><td>关联的人/物 + 日期</td><td>MetaCell（NS.meta）</td><td>24 圆（头像 XS 或图标）+ 两行 12 ink-2；圆对两行居中，两行左对齐</td><td>人脈「最終接点」= Task「関連 · 期限」</td></tr>
-      <tr><td>要点 / 状态</td><td>一句话的性质</td><td>Tag（.ptag）</td><td>白底 + 细边框（和工具条按钮同一套）+ 6px 彩色圆点；20 高、6 圆角、12 / 400 正文深色字、7px 圆点；<b>只放 2–4 字类别</b>，细节写在旁边说明里；颜色只在圆点上（主色 / 绿 / 红 / 橙 / 灰）</td><td>人脈要点 = Task 要点 = 人物页资料标签 = 首页「次の一手 / 期限超過」</td></tr>
+      <tr><td>可扫读的条目</td><td>人、任务、通知、消息</td><td>ListRow（.crow）</td><td>行高 64；左 36 槽（头像 M / 勾选圈）；标题 14 / 600 + 12 ink-2 副行；列：主 · 要点 · 关联 · 操作</td><td>人脈名单 = タスク To-do = 首页「今日やること」（窄卡变体 .crow.cmp：要点并进第二行、无表头和操作列）= 受信箱列表（待画）</td></tr>
+      <tr><td>行内关联</td><td>关联的人/物 + 日期</td><td>MetaCell（NS.meta）</td><td>24 圆（头像 XS 或图标）+ 两行 12 ink-2；圆对两行居中，两行左对齐</td><td>人脈「最終接点」= タスク「関連 · 期限」</td></tr>
+      <tr><td>要点 / 状态</td><td>一句话的性质</td><td>Tag（.ptag）</td><td>白底 + 细边框（和工具条按钮同一套）+ 6px 彩色圆点；20 高、6 圆角、12 / 400 正文深色字、7px 圆点；<b>只放 2–4 字类别</b>，细节写在旁边说明里；颜色只在圆点上（主色 / 绿 / 红 / 橙 / 灰）</td><td>人脈要点 = タスク 要点 = 人物页资料标签 = 首页「次の一手 / 期限超過」</td></tr>
       <tr><td>封面上的状态</td><td>参加予定 / 早割 / 終了</td><td>CoverBadge</td><td>22 高、6 圆角、12 / 600；压在图片右上</td><td>イベント卡 = 首页过去活动卡</td></tr>
       <tr><td>增长</td><td>↑ 2 今月</td><td>DeltaPill（.pill）</td><td>20 高、全圆、12 / 600</td><td>页头 = 首页 KPI</td></tr>
-      <tr><td>推荐的下一步</td><td>一件事 + 理由 + 草稿</td><td>NextMove（.nm2）</td><td>标题 14 / 600；理由 12 带图标；底部 M 按钮一组</td><td>Task 次の一手 = 人物页 次の一手 = 首页 次の一手</td></tr>
-      <tr><td>要你拍板</td><td>来源 + 问题 + 两个选择</td><td>DecisionItem（.dec）</td><td>来源 12 带图标；问题 14 / 600；S 按钮：推荐（主色实心）+ 不推荐（白底细边）</td><td>Task 判断待ち（以后受信箱的确认类也用它）</td></tr>
+      <tr><td>推荐的下一步</td><td>一件事 + 理由 + 草稿</td><td>NextMove（.nm2）</td><td>标题 14 / 600；理由 12 带图标；底部 M 按钮一组</td><td>タスク 次の一手 = 人物页 次の一手 = 首页 次の一手</td></tr>
+      <tr><td>要你拍板</td><td>来源 + 问题 + 两个选择</td><td>DecisionItem（.dec）</td><td>来源 12 带图标；问题 14 / 600；S 按钮：推荐（主色实心）+ 不推荐（白底细边）</td><td>タスク 判断待ち（以后受信箱的确认类也用它）</td></tr>
       <tr><td>键值资料</td><td>标签 : 值</td><td>KV</td><td>标签 12 ink-2；值 12 / 400 ink</td><td>人物页プロフィール = 首页紹介カード</td></tr>
       <tr><td>卡内步骤</td><td>要做 / 等别人 / 完成</td><td>Checklist</td><td>12 / 400；空圈 / 虚线圈 / 勾；行内动作 iact 12 / 600 主色</td><td>イベント「参加の準備」= 以后计划步骤</td></tr>
       <tr class="g"><td colspan="5">L3 · 控件</td></tr>
@@ -74,9 +74,9 @@
       <tr><td>按钮 XS</td><td>卡片标题行、列表行、联系方式行里的「动作」</td><td>Button XS（.btn3.xs）</td><td>照 BoardUI xs：24 高、6 圆角、12 / 600、白底细边（和标签、工具条同一家小控件）；「すべて見る ›」这类去别处看的入口仍是文字</td><td>人物页 メール / コピー / ＋ 交流を記録 / 編集 = 首页紹介カード 編集 = 人脈 招待コード コピー = 受信箱对话头的通知铃</td></tr>
       <tr><td>agent 附件卡</td><td>iOrbit 回答里的确认、草稿、状态</td><td>AttachmentCard（.att）</td><td>白底细边 12 圆角；头 44（图标 + 类型名 14 / 600 + 补充 12 + 右侧状态标签）/ 身（条目：标记 + 头像 XS + 标题 / 说明 + ×外す；或草稿预览）/ 脚 44 浅底（左说明 + 右 XS 按钮，推荐在最右）</td><td>確認（以上 N 件を確定 / 変更しない）= フォローアップの下書き = 以后的状态卡</td></tr>
       <tr><td>按钮 M</td><td>卡片底部主操作、人物页头</td><td>Button M（.btnP / .btnS）</td><td>34 高、10 圆角、14 / 600</td><td>次の一手「下書きを開く」= 人物页「連絡する」</td></tr>
-      <tr><td>列表工具条</td><td>搜索 + 快捷筛选 + 排序 + 絞り込み</td><td>ListToolbar（.tb）</td><td><b>放在页签行右侧</b>（页签左、工具条右，右缘对齐主列，不伸到右列上方）；搜索（按文字宽度）→ 快捷筛选 / 下拉「xx：すべて ▾」→ 排序 → 絞り込み；全部 32 高；放不下就把多个筛选合成一个下拉</td><td>人脈 = Task = イベント（Task 的工具条随页签切换）</td></tr>
-      <tr><td>就地添加</td><td>随手记一条</td><td>QuickAdd（.qadd）</td><td>列表第一行，虚线圈 + 灰字 + 快捷键</td><td>Task（以后 メモ 也用）</td></tr>
-      <tr><td>翻页</td><td>长列表底部</td><td>Pager</td><td>n–m / 总数 · 每页件数 · 页码</td><td>人脈 = Task（所有长列表）</td></tr>
+      <tr><td>列表工具条</td><td>搜索 + 快捷筛选 + 排序 + 絞り込み</td><td>ListToolbar（.tb）</td><td><b>放在页签行右侧</b>（页签左、工具条右，右缘对齐主列，不伸到右列上方）；搜索（按文字宽度）→ 快捷筛选 / 下拉「xx：すべて ▾」→ 排序 → 絞り込み；全部 32 高；放不下就把多个筛选合成一个下拉</td><td>人脈 = タスク = イベント（タスク 的工具条随页签切换）</td></tr>
+      <tr><td>就地添加</td><td>随手记一条</td><td>QuickAdd（.qadd）</td><td>列表第一行，虚线圈 + 灰字 + 快捷键</td><td>タスク（以后 メモ 也用）</td></tr>
+      <tr><td>翻页</td><td>长列表底部</td><td>Pager</td><td>n–m / 总数 · 每页件数 · 页码</td><td>人脈 = タスク（所有长列表）</td></tr>
       <tr><td>头像</td><td>人</td><td>Avatar</td><td>只有三档：XS 24 / M 36 / L 72；白底 + 细灰边 + 深色首字（和小控件一家）；只有「你自己」用主色细边 + 主色字；真实照片同样套细边</td><td>全站</td></tr>
     </table>
   </div>
@@ -88,7 +88,7 @@
   <div class="sec-t">③ 常用页面布局模板（1440 桌面；单位 px）</div>
   <div class="box">
     <div class="sp-grid">
-      <div class="sp"><div class="nm0">A · 一级列表页（人脈 / Task / 受信箱）</div>
+      <div class="sp"><div class="nm0">A · 一级列表页（人脈 / タスク / 受信箱）</div>
         <div class="lay" style="padding-left:54px">
           <div class="bar" style="height:28px"><em>22</em>页名</div>
           <div class="bar" style="height:44px"><em>60</em>主数字 + 增长 | 上下文</div>
@@ -127,7 +127,7 @@
       <li><b>错位</b>：同一列表同一列左边一致；关联格两行左对齐、圆居中。</li>
       <li><b>折行</b>：工具条、页签一行放不下就报错。</li>
     </ol>
-    <p style="margin-top:8px">当前结果（11-29）：首页 / 人脈 / 人物 / イベント / Task 浅色和深色、以及人脈 286 人、Task 新用户两种状态，<b>全部 0 问题</b>。</p>
+    <p style="margin-top:8px">当前结果（11-29）：首页 / 人脈 / 人物 / イベント / タスク 浅色和深色、以及人脈 286 人、タスク 新用户两种状态，<b>全部 0 问题</b>。</p>
   </div>
 </div>
 <script>

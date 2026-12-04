@@ -35,5 +35,5 @@ test("design wording that the glossary fixes stays verbatim", () => {
   assert.equal(ja.action.undo, "元に戻す");
   assert.equal(ja.action.tomorrow, "明日");
   assert.deepEqual(Object.values(ja.taskSegments), ["カレンダー", "To-do", "プラン", "メモ"]);
-  assert.deepEqual([ja.nav.home, ja.nav.network, ja.nav.iorbit, ja.nav.events, ja.nav.task], ["ホーム", "人脈", "iOrbit", "イベント", "Task"]);
+  assert.deepEqual([ja.nav.home, ja.nav.network, ja.nav.iorbit, ja.nav.events, ja.nav.task], ["ホーム", "人脈", "iOrbit", "イベント", "タスク"]);
 });

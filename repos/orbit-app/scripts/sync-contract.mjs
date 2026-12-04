@@ -7,7 +7,7 @@
 // Sprint 0117（看板 D3，设计案决定 3）：shared/compute 是唯一明确允许两端共用的
 // 运行时代码目录（纯函数：只能互相引用、引用契约类型和两个受控字典，不碰 IO、
 // 网络、时钟；规则见 orbits/tests/support/shared-compute-audit.ts，两端测试都跑）。
-// 它整目录逐字拷到 src/api/compute；其他 shared 目录仍然不进 App，domain 仍只放行两个字典。
+// 它整目录逐字拷到 src/api/compute；其他 shared 目录仍然不进 App，domain 只放行行业、语言两个字典和申込质问集（App 建活动模板用，NS E3b）。
 //
 // 改版 R01（RD-08）：shared/design 只放行生成好的 tokens.ts（零 import 常量），
 // 拷到 src/api/design；tokens.json 源文件和 README 不进 App。
@@ -36,7 +36,7 @@ const syncTargets = [
     label: "领域字典",
     sourceDir: join(appRoot, "..", "orbits", "shared", "domain"),
     targetDir: join(appRoot, "src", "api", "domain"),
-    fileNames: ["industries.ts", "language.ts", "business-categories.ts"],
+    fileNames: ["industries.ts", "language.ts", "business-categories.ts", "host-question-library.ts"],
   },
   {
     label: "共用计算",

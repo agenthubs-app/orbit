@@ -1,0 +1,238 @@
+{
+  "views": [
+    {
+      "id": "b47-top",
+      "board": "b47",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-console?board=47",
+      "designSnap": true,
+      "wait": 2900,
+      "regions": [
+        {
+          "name": "content",
+          "design": [
+            44,
+            738
+          ],
+          "app": [
+            47,
+            738
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b47-detail",
+      "board": "b47",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-console?board=47&y=660",
+      "designSnap": true,
+      "wait": 2900,
+      "regions": [
+        {
+          "name": "content",
+          "design": [
+            782,
+            596
+          ],
+          "app": [
+            125,
+            596
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b47-tail",
+      "board": "b47",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-console?board=47&y=980",
+      "designSnap": true,
+      "wait": 2900,
+      "regions": [
+        {
+          "name": "content",
+          "design": [
+            1378,
+            350
+          ],
+          "app": [
+            401,
+            350
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b48-top",
+      "board": "b48",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-console?board=48",
+      "designSnap": true,
+      "wait": 2900,
+      "regions": [
+        {
+          "name": "content",
+          "design": [
+            44,
+            738
+          ],
+          "app": [
+            47,
+            738
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b48-tail",
+      "board": "b48",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-console?board=48&y=665",
+      "designSnap": true,
+      "wait": 2900,
+      "regions": [
+        {
+          "name": "content",
+          "design": [
+            782,
+            647
+          ],
+          "app": [
+            120,
+            647
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b49",
+      "board": "b49",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-console?board=49",
+      "designSnap": true,
+      "wait": 2900,
+      "regions": [
+        {
+          "name": "behind",
+          "design": [
+            44,
+            438
+          ],
+          "app": [
+            47,
+            438
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            482,
+            362
+          ],
+          "app": [
+            482,
+            362
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b50",
+      "board": "b50",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-console?board=50",
+      "designSnap": true,
+      "wait": 2900,
+      "regions": [
+        {
+          "name": "behind",
+          "design": [
+            44,
+            264
+          ],
+          "app": [
+            47,
+            264
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            308,
+            536
+          ],
+          "app": [
+            308,
+            536
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b51",
+      "board": "b51",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-console?board=51",
+      "designSnap": true,
+      "wait": 2900,
+      "regions": [
+        {
+          "name": "behind",
+          "design": [
+            44,
+            420
+          ],
+          "app": [
+            47,
+            420
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            467,
+            377
+          ],
+          "app": [
+            467,
+            377
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b52",
+      "board": "b52",
+      "design": "auth-host-mobile.html",
+      "path": "/showcase/ns/host-console?board=52",
+      "designSnap": true,
+      "wait": 2900,
+      "regions": [
+        {
+          "name": "behind",
+          "design": [
+            44,
+            344
+          ],
+          "app": [
+            47,
+            344
+          ]
+        },
+        {
+          "name": "sheet",
+          "design": [
+            388,
+            456
+          ],
+          "app": [
+            388,
+            456
+          ]
+        }
+      ]
+    }
+  ],
+  "attribution": "host-console-attribution.json"
+}

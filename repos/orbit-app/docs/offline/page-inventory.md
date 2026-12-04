@@ -12,9 +12,9 @@
 | └ 由 Sprint 0118 实现 | 4 |
 | └ 由 Sprint 0119 实现 | 4 |
 | └ 由 Sprint 0131 实现 | 13 |
-| 只能在线 | 63 |
-| 不读账号数据（布局、跳转、本机设置） | 67 |
-| 合计（路由文件） | 172 |
+| 只能在线 | 64 |
+| 不读账号数据（布局、跳转、本机设置） | 75 |
+| 合计（路由文件） | 181 |
 
 「本机副本」有两种：**同步域**（注册表 v2，服务器按租约增量下发，见 `repos/orbits/features/sync/domain-registry.ts`）和 **页面副本**（0131：服务器实时算出的页面，上次联网读到的那一份，
 按租约的授权纪元保存和清除，见 `src/data/sync/page-copies.ts` 和威胁模型第 2 节「页面副本」）。断网时页面顶部是 0108 的琥珀色提示条「无法连接 · 显示截至 X 的内容」，写入入口标「需要联网」。
@@ -97,7 +97,6 @@
 | `/admin/events` | 当前账号活动记录 | 管理员工具：当前账号活动从服务器只读获取，不提供批准或驳回 | /api/events、/api/profile、/api/dashboard | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/events/center` | 運営センター（R17：主催イベント · 対応 · PC リンク） | 主办方实时运营：主办方视图，按实时权限由服务器计算行与待办 | /api/host/center | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/events/:id/operations` | イベント運営（R17：概要 / マッチング / 参加者 / レポート摘要，?seg=） | 主办方实时运营：主办方实时运营（设计案 C 类，永不落地） | /api/host/events/:id/overview、/matching、/people | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
-| `/events/center/new` | イベントを作成 → 「PC が便利です」卡（R17，App 不建活动） | 主办方实时运营：PC 链接由服务器写进本人收件箱 | POST /api/host/desktop-link | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/events/center/profiles` | 主催者ページ一覧 → 「PC が便利です」卡（R17） | 主办方实时运营：PC 链接由服务器写进本人收件箱 | POST /api/host/desktop-link | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/events/center/profiles/:id` | 主催者ページ編集 → 「PC が便利です」卡（R17） | 主办方实时运营：PC 链接由服务器写进本人收件箱 | POST /api/host/desktop-link | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/events/:id/edit` | 基本情報を編集 → 「PC が便利です」卡（R17） | 主办方实时运营：PC 链接由服务器写进本人收件箱 | POST /api/host/desktop-link | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
@@ -133,6 +132,8 @@
 | `/profile/edit` | 编辑资料 | 涉及凭据或会话：编辑会话从服务器取最新版本并保存，离线编辑属于 0120 断网写 | /api/profile | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 | `/profile/onboarding` | 新用户引导 | 付费 AI：引导里的名片扫描和自我介绍草稿用付费 AI；每一步都保存到服务器（0106 已支持断网继续填写、联网后保存） | /api/profile、/api/profile/intro-draft | 已填内容保留，显示「现在没有网络」提示，联网后继续（0106 行为） |
 | `/profile/suggestions` | 资料更新建议 | 付费 AI：建议由 AI 按最新活动生成，接受或忽略要实时写入 | /api/profile/update-suggestions | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
+| `/events/center/new` | イベントを作成・下書き編集（E3b，?eventId=） | 主办方实时运营：草稿、活动版本、封面与发布由服务器确认，读取告知在服务器进行 | GET /api/host/organizer-profiles、GET/PATCH /api/host/events/:id、POST /api/host/events、POST/DELETE /api/host/events/:id/cover、POST /api/host/events/:id/publish、POST /api/events/assessments/posters、POST /api/events/assessments、GET /api/events/assessments/:id | 打开表单需要联网。尚未创建的表单按账号暂存在本机，服务器写操作不排队。 |
+| `/events/:id/operations/cohosts` | 共同運営者（E4c） | 主办方实时运营：共同运营者、邀请和角色权限由服务器确认 | /api/host/events/:id、/cohosts、/cohost-invites 及成员操作 | 显示「需要联网」空状态（不是报错页），联网后点「重试」 |
 
 ## 不读账号数据（布局、跳转、本机设置）
 
@@ -198,12 +199,20 @@
 | `/profile/more` | 旧补充资料 → 编辑（R18a） | 无 | 跳到 /profile/edit；编辑页需要联网 |
 | `/showcase/ns/auth` | NS 认证像素门禁页（E1 画板 1–14） | 内置示例，活动示例封面使用画板图源 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/host-center` | NS 主催列表像素门禁页（E3 画板 39–43） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
+| `/showcase/ns/host-console` | NS 運営概要像素门禁页（E4a 画板 47–52） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
+| `/showcase/ns/host-matching` | NS マッチング像素门禁页（E4a 画板 53–59） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/host-create` | NS 主催创建预览像素门禁页（E3 画板 44–46） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/global-state` | NS 全局状态像素门禁页（E2 画板 36–38） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/help` | NS 帮助像素门禁页（E2 画板 34–35） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/settings` | NS 设定像素门禁页（D3a 画板 49–61） | 内置示例 | 照常显示示例 |
 | `/showcase/ns/public` | NS 主办方公开页像素门禁页（E2 画板 28–33） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/start` | NS 起步像素门禁页（E2 画板 24–27） | 内置示例 | 照常显示示例 |
+| `/showcase/ns/host-checkin` | NS 受付像素门禁页（E4b 画板 65–67） | 内置示例 | 照常显示示例 |
+| `/showcase/ns/host-people` | NS 参加者及详情像素门禁页（E4b 画板 60–64） | 内置示例 | 照常显示示例 |
+| `/showcase/ns/host-setup` | NS 申込設定・質問集（68–70）像素门禁页（E4c） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
+| `/showcase/ns/host-report` | NS レポート（71–74）像素门禁页（E4c） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
+| `/showcase/ns/host-cohosts` | NS 共同運営者（75–76）像素门禁页（E4c） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
+| `/showcase/ns/host-profiles` | NS 主催者ページ（77）像素门禁页（E4c） | 内置示例与画板封面 | 照常显示示例，未缓存的封面不可用 |
 | `/showcase/ns/events-secondary` | NS 活动二级状态像素门禁页（D4 画板 30–39） | 内置示例与画板封面；不调用活动读取 AI | 照常显示示例，未缓存的封面不可用 |
 
 ## 路由文件对照
@@ -268,6 +277,7 @@
 | `app/events/[id]/operations.tsx` | `/events/:id/operations` | online-only |
 | `app/events/[id]/operations/admission.tsx` | `/events/:id/operations/admission` | device-only |
 | `app/events/[id]/operations/check-in.tsx` | `/events/:id/operations/check-in` | local-first (R17) |
+| `app/events/[id]/operations/cohosts.tsx` | `/events/:id/operations/cohosts` | online-only |
 | `app/events/[id]/operations/experience.tsx` | `/events/:id/operations/experience` | device-only |
 | `app/events/[id]/operations/roles.tsx` | `/events/:id/operations/roles` | device-only |
 | `app/events/[id]/participants/[participantId].tsx` | `/events/:id/participants/:participantId` | device-only |
@@ -358,7 +368,15 @@
 | `app/showcase/ns/help.tsx` | `/showcase/ns/help` | device-only |
 | `app/showcase/ns/home.tsx` | `/showcase/ns/home` | device-only |
 | `app/showcase/ns/host-center.tsx` | `/showcase/ns/host-center` | device-only |
+| `app/showcase/ns/host-checkin.tsx` | `/showcase/ns/host-checkin` | device-only |
+| `app/showcase/ns/host-cohosts.tsx` | `/showcase/ns/host-cohosts` | device-only |
+| `app/showcase/ns/host-console.tsx` | `/showcase/ns/host-console` | device-only |
 | `app/showcase/ns/host-create.tsx` | `/showcase/ns/host-create` | device-only |
+| `app/showcase/ns/host-matching.tsx` | `/showcase/ns/host-matching` | device-only |
+| `app/showcase/ns/host-people.tsx` | `/showcase/ns/host-people` | device-only |
+| `app/showcase/ns/host-profiles.tsx` | `/showcase/ns/host-profiles` | device-only |
+| `app/showcase/ns/host-report.tsx` | `/showcase/ns/host-report` | device-only |
+| `app/showcase/ns/host-setup.tsx` | `/showcase/ns/host-setup` | device-only |
 | `app/showcase/ns/inbox-notifications.tsx` | `/showcase/ns/inbox-notifications` | device-only |
 | `app/showcase/ns/inbox.tsx` | `/showcase/ns/inbox` | device-only |
 | `app/showcase/ns/iorbit.tsx` | `/showcase/ns/iorbit` | device-only |

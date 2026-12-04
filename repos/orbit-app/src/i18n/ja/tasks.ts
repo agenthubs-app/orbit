@@ -76,8 +76,8 @@ export const tasks = {
   "tasks.dates.ambiguousLocalTime": "この現地時刻は存在しないか、2 通りの時刻にあたります。はっきりした時刻を選んでください。下書きは残っています。",
   "tasks.outboxReadFailed": "この端末の同期待ちタスクを今は読み取れません。",
   "tasks.outboxNotReady": "この端末のタスク同期はまだ準備ができていません。",
-  // NS 新风格 Task 一级页（task-mobile.html）。
-  "tasks.ns.title": "Task",
+  // NS 新风格 タスク 一级页（task-mobile.html）。
+  "tasks.ns.title": "タスク",
   "tasks.ns.subToday": "今日 <b>{n}</b> 件",
   "tasks.ns.subTodayPlain": "今日 {n} 件",
   "tasks.ns.subOverdue": "<b>期限超過 {n} 件</b>",

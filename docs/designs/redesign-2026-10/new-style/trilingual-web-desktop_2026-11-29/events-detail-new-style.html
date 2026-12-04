@@ -57,7 +57,7 @@
 <script>
 {
 const I = (n) => ic(n);
-const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
+const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
 const S = side('calendar');
 const PX = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
 const AV = (a, c = '') => `<span class="avM ${c}">${a}</span>`;
@@ -475,7 +475,7 @@ const AFTER_FEW = PAGE2(AFTER_H('12/6（土）21:30 終了') + GRID(
      <div class="ev2-acts"><span class="nt"></span><span class="sp"></span><span class="btn3">あとで</span><span class="btn3 p">2名分を確定する</span></div></div>`,
   BULK5() + `<div class="card">${ch('名刺・メモから追加')}${rel('scan', 'もらった名刺をスキャン', 'スマホで撮影 → ここに反映').replace(/<\/div>$/, '<span class="btn3 xs">スキャン</span></div>')}${rel('mic', '音声メモから', '話した内容を一言で').replace(/<\/div>$/, '<span class="btn3 xs">録音</span></div>')}<p class="ev2-note"></p></div>
    ` + EVCARD4));
-B.push(['会後 · ふりかえり（少量 · 3人）', '入口：同上（参加イベント 過去 行「ふりかえり」也到这里）。AI 只做草稿：お礼 / フォロー日 / プランに紐づけ；勾选的行才确定（确定后进 Task）。11-29 新流程 E5 后半 + E4：見了谁 =「会った人」按 Round / テーブル 列同席的人，每人 XS「人脈に追加」/「✓ 人脈に追加済み」/「✓ 人脈にいます」；右栏「まとめて人脈に追加」卡写清带入 / 不带入的项 + 按钮「参加者 48 名をまとめて人脈に追加」；值得跟进的人 = 次の一手（お礼の下書き）；数字条去掉 交換 / 会いたい人，改为 同席した人 / 人脈に追加/ お礼の下書き。手法：卡片分主次（左 = 数字条 + 会った人 + 今日のまとめ + 次の一手，右 = まとめて追加 + 补记 + 活动封面预览）', AFTER_FEW]);
+B.push(['会後 · ふりかえり（少量 · 3人）', '入口：同上（参加イベント 過去 行「ふりかえり」也到这里）。AI 只做草稿：お礼 / フォロー日 / プランに紐づけ；勾选的行才确定（确定后进 タスク）。11-29 新流程 E5 后半 + E4：見了谁 =「会った人」按 Round / テーブル 列同席的人，每人 XS「人脈に追加」/「✓ 人脈に追加済み」/「✓ 人脈にいます」；右栏「まとめて人脈に追加」卡写清带入 / 不带入的项 + 按钮「参加者 48 名をまとめて人脈に追加」；值得跟进的人 = 次の一手（お礼の下書き）；数字条去掉 交換 / 会いたい人，改为 同席した人 / 人脈に追加/ お礼の下書き。手法：卡片分主次（左 = 数字条 + 会った人 + 今日のまとめ + 次の一手，右 = まとめて追加 + 补记 + 活动封面预览）', AFTER_FEW]);
 
 /* 11-29 新流程 E4 · 参加者をまとめて人脈に追加（確認） */
 B.push(['参加者をまとめて人脈に追加 · 確認ダイアログ', '入口：ふりかえり › まとめて人脈に追加「参加者 48 名をまとめて人脈に追加」（参加者一覧 / 今日のレポート 页头「参加者をまとめて人脈に追加」同一弹窗，人数按当时计算）。11-29 新流程 E4：列出会加入的人数（已在人脈的不重复加：48 = 新しく追加 43 + すでに人脈 5）、会带入 / 不带入的项、对方不会收到通知、也不需要对方同意；推荐按钮在最右。手法：弹窗顶部对象预览（封面 + 活动名 + 参加者数）+ 構成条（新しく追加 / すでに人脈）+ 头像叠', AFTER_FEW + `<div class="ovl"><div class="mdl"><div class="mh"><div class="t"><b>参加者をまとめて人脈に追加</b><span></span></div><span class="ib3 xs">${I('x')}</span></div>

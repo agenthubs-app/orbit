@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Task · カレンダー / プラン / メモ / 浮层 · 新风格（2026-11-29）</title>
+<title>タスク · カレンダー / プラン / メモ / 浮层 · 新风格（2026-11-29）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;family=Noto+Sans+SC:wght@400;600&amp;display=block">
 <link rel="stylesheet" href="../../kit/tokens.css">
 <link rel="stylesheet" href="../../kit/ui.css">
@@ -28,14 +28,14 @@
 <body>
 <div class="doc">
   <div class="doc-head"><div>
-    <div class="doc-kicker">Orbit · 2026-11-29 · Task · カレンダー / プラン / メモ + Task 的所有弹窗 / 抽屉 / 菜单 · 新风格（只用组件库 + ns-ext-task.css）</div>
-    <h1>Task 的另外三个页签和所有浮层：页头与页签行不动，只换内容区；浮层一律用组件库 v1.1</h1>
-    <p>To-do（默认页签）已在 task-new-style-proposal.html 定稿；这里画其余三个页签（カレンダー / プラン / メモ）的全部状态、プラン 的二级页与作成流程，以及 Task 里会弹出来的所有东西。文案照搬产品代码 <code>copy/task.ts · plan.ts（planFlow / planOverview / planReview / planHome）· memo.ts · shell.ts</code>；结构照 <code>orbit-2026/calendar · todo · plan · memo</code> 现有组件。人物与公司均为虚构示例。</p>
+    <div class="doc-kicker">Orbit · 2026-11-29 · タスク · カレンダー / プラン / メモ + タスク 的所有弹窗 / 抽屉 / 菜单 · 新风格（只用组件库 + ns-ext-task.css）</div>
+    <h1>タスク 的另外三个页签和所有浮层：页头与页签行不动，只换内容区；浮层一律用组件库 v1.1</h1>
+    <p>To-do（默认页签）已在 task-new-style-proposal.html 定稿；这里画其余三个页签（カレンダー / プラン / メモ）的全部状态、プラン 的二级页与作成流程，以及 タスク 里会弹出来的所有东西。文案照搬产品代码 <code>copy/task.ts · plan.ts（planFlow / planOverview / planReview / planHome）· memo.ts · shell.ts</code>；结构照 <code>orbit-2026/calendar · todo · plan · memo</code> 现有组件。人物与公司均为虚构示例。</p>
   </div></div>
   <div class="box">
     <h3>做了哪些决定（每条写对标）</h3>
     <ol>
-      <li><b>页头跟页签走不动</b>：四个页签共用同一个 Task 页头（今日 3 件 · ↑5 完了 今週 · 期限），切页签时顶部四条线一条不跳（一级页节奏 22 / 60 / 120 / 166）。对标 Linear 的 My Issues：切 Assigned / Created / Subscribed 时标题区不变。</li>
+      <li><b>页头跟页签走不动</b>：四个页签共用同一个 タスク 页头（今日 3 件 · ↑5 完了 今週 · 期限），切页签时顶部四条线一条不跳（一级页节奏 22 / 60 / 120 / 166）。对标 Linear 的 My Issues：切 Assigned / Created / Subscribed 时标题区不变。</li>
       <li><b>每个页签只换「页签行右侧工具」</b>：カレンダー = 今日 ‹ › + 月 / 週 / 日；To-do = 搜索 + 种类 + 期限順；プラン = 目标切换「目標：… ▾」；メモ = 搜索 + 种类 + 更新順。工具条右缘对齐主列。对标 Google Calendar 顶栏（Today ‹ › 在左、视图切换在右）、Notion 数据库视图条。</li>
       <li><b>加东西放在动作发生的地方，页头不放按钮</b>：予定を追加 = 日程右栏「选中那天」卡片标题行的 XS 按钮（也可双击日期格）；To-do 和 メモ = 列表第一行 QuickAdd；目標を追加 = 目标切换菜单里。对标 Google Calendar 点日期格建事件、Todoist 列表内 Add task、Linear 项目切换器里的 New project。</li>
       <li><b>日历：月视图格内一行一条，种类只在 7px 圆点上</b>（面談 主色 / イベント 绿 / 個人 灰 / Google 空心），超过 3 条收成「ほか n件」；今天 = 主色实心圆，选中的日子 = 主色浅底，右栏显示那天的予定（产品 CalendarAgendaRail）+ 次の一手。对标 Google Calendar 月视图 + Fantastical 侧栏日程。日视图：时间轴 + 事件块（白底细边 + 左侧 3px 种类条，不铺色块），重叠并排。</li>
@@ -45,7 +45,7 @@
       <li><b>フォロー完了 = 两列 Modal L</b>（左「今回やったこと」、右「次のステップ」），记录和完成分开保存（产品 followupSeparateSave）。对标 HubSpot 的 Log activity + Create follow-up task 同屏。</li>
       <li><b>日程提案 = 三步 Modal L</b>（候補を選ぶ → 形式と場所 → 送る前の確認），候补格可「塗る」，已有预定画斜线、空闲外画浅灰。对标 Calendly / Google Calendar「Find a time」。</li>
       <li><b>プラン 照 plan v3 定稿</b>（plan-draft-v5 v16 字段表 + plan-type-detail 提案）：主页 = 进み具合（分数 + 三格 + 分段进度条）→「まずはこの 3 件から」（每件可展开「連絡の準備」AttachmentCard）→「知り合いたい人」（类型名单，空位点）；右栏 = 今日のチャンス / 確認待ち / 最近の加点。类型详情页头照 Linear issue：右侧一个主操作「＋ オフラインで話した」+ ⋯。</li>
-      <li><b>プランを作る 流程照产品住在 iOrbit</b>（产品 crumb「iOrbit · プランを作る」），左导航高亮 iOrbit，返回到 Task › プラン；页头 r2 放步骤条（目標 → 背景の確認 → 質問 → 初版）。回数上限写在用的地方（AI 修正 あと n 回、見直し 今月 n 回），用完给真实的下一步（手動で編集 / 来月 1日）。对标 Notion AI / Linear 的用量提示：在按钮旁写剩余，不弹窗打断，只有真的点不了才弹。</li>
+      <li><b>プランを作る 流程照产品住在 iOrbit</b>（产品 crumb「iOrbit · プランを作る」），左导航高亮 iOrbit，返回到 タスク › プラン；页头 r2 放步骤条（目標 → 背景の確認 → 質問 → 初版）。回数上限写在用的地方（AI 修正 あと n 回、見直し 今月 n 回），用完给真实的下一步（手動で編集 / 来月 1日）。对标 Notion AI / Linear 的用量提示：在按钮旁写剩余，不弹窗打断，只有真的点不了才弹。</li>
       <li><b>メモ = 与人脈 / To-do 同一个 ListRow</b>，左槽图标（面談 / 自由メモ），关联格用 MetaCell；选中行主色浅底，右栏显示这条メモ（@ 关联主色深字可点 +「プランの話せたに使う」开关）。编辑 = 右侧抽屉，@ 弹出人 / 活动候选。对标 Apple Notes / Bear 的列表 + 预览，Notion 的 @mention 菜单。</li>
       <li><b>全状态</b>：日历 多 / 少 / 空（未连 Google）/ 部分读不到；To-do 空 / 读取失败；プラン 无目标 / 刚确定 / 进行中 / 达成；初版 生成中 / 失败 / 合计不对 + 修正用完；メモ 多 / 空。空的时候都给一条真实的下一步。</li>
     </ol>
@@ -76,12 +76,12 @@ const XI = {
   undo: '<path d="M9 7 4.5 11.5 9 16"/><path d="M4.5 11.5H15a4.5 4.5 0 0 1 0 9h-3"/>',
 };
 const I = (n) => XI[n] ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${XI[n]}</svg>` : ic(n);
-const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
+const side = (on) => `<aside class="side3"><div class="lg">O</div><a class="ns-sch" title="検索（⌘K）">${ic('search')}検索</a>${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク'], ['inbox', '受信箱']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${ic(i)}${l}</a>`).join('')}<span class="sp"></span><a class="${on === 'brief' ? 'on' : ''}">${ic('brief')}主催</a><a class="${on === 'settings' ? 'on' : ''}">${ic('settings')}設定</a></aside>`;
 const av = (a, n) => [NS.av(a, ''), n];
 const ri = (i, n) => [NS.icon(i), n];
 
-/* ============ Task 页头 + 页签（四个页签共用，切换时不跳） ============ */
-const HDR = (o = {}) => `<div class="phd"><div class="r1"><h2>Task</h2><span class="sp"></span></div><div class="r2"><div class="hm"><b class="num">${o.n ?? 3}</b><span class="u">件 今日</span><span class="pill ${o.pf ? 'flat' : 'up'}">${o.p ?? '<em class="ar">↑</em> 5 完了 今週'}</span></div><div class="ctx"><span class="lb">期限</span><span>${o.c ?? '<em>1 件 期限超過</em> · 今日中 1 件'}</span>${o.cx ?? ''}</div></div></div>`;
+/* ============ タスク 页头 + 页签（四个页签共用，切换时不跳） ============ */
+const HDR = (o = {}) => `<div class="phd"><div class="r1"><h2>タスク</h2><span class="sp"></span></div><div class="r2"><div class="hm"><b class="num">${o.n ?? 3}</b><span class="u">件 今日</span><span class="pill ${o.pf ? 'flat' : 'up'}">${o.p ?? '<em class="ar">↑</em> 5 完了 今週'}</span></div><div class="ctx"><span class="lb">期限</span><span>${o.c ?? '<em>1 件 期限超過</em> · 今日中 1 件'}</span>${o.cx ?? ''}</div></div></div>`;
 const TABS = (on, tb, cnt = 5) => `<div class="ptabs"><span class="seg3">${[['calendar', 'カレンダー'], ['todo', `To-do <i>${cnt}</i>`], ['plan', 'プラン'], ['memo', 'メモ']].map(([k, l]) => `<span class="${on === k ? 'on' : ''}">${l}</span>`).join('')}</span><span class="sp"></span>${tb ? `<div class="tb">${tb}</div>` : ''}</div>`;
 const TB = {
   cal: (v) => `<span class="fbtn">今日</span><span class="ib3">${I('left')}</span><span class="ib3">${I('right')}</span><span class="seg3">${['月', '週', '日'].map((x) => `<span class="${x === v ? 'on' : ''}">${x}</span>`).join('')}</span>`,
@@ -266,7 +266,7 @@ const EVENTS_CARD = `<div class="card listcard"><div class="ch"><b>会える活�
 
 /* 作成流程（住在 iOrbit）：页头步骤条 */
 const STEPS = (cur) => `<div class="stp">${['目標', '背景の確認', '質問', '初版'].map((s, i) => `<span class="st ${i < cur ? 'done' : i === cur ? 'cur' : ''}"><i>${i < cur ? I('check') : i + 1}</i>${s}</span>`).join('<span class="ln"></span>')}</div>`;
-const FLOW = (cur, body, ov = '') => SUB('sparkle', 'Task · プラン', `<h2>プランを作る</h2><span class="tk2-sub">目標：シリーズA で 3 億円を調達する</span>`, STEPS(cur), body, ov);
+const FLOW = (cur, body, ov = '') => SUB('sparkle', 'タスク · プラン', `<h2>プランを作る</h2><span class="tk2-sub">目標：シリーズA で 3 億円を調達する</span>`, STEPS(cur), body, ov);
 /* 11-29 夜：わかったこと = 项目 · 内容 · 状态 三栏对齐（确認済み / 確認中 / 質問のあと），顶部一条确认进度 */
 const KNOWN = (q) => { const R = [['わたし', '代表・オーナー · B2B SaaS（製造業向け在庫管理）', 1], ['やりたいこと', '製造業の中小企業に SaaS を広げる', 1], ['体制', 'チーム 3名（王、佐々木）', 1], ['空白', '財務 · 資本政策', 1], ['目的', q ? 'シリーズA を調達し、2 年で ARR 10億円' : '確認中', q ? 1 : 0], ['前提', q ? '質問のあとに、ここへまとまります' : '—', q ? 0 : -1]];
   const done = R.filter((r) => r[2] === 1).length;
@@ -353,7 +353,7 @@ const MEMO = (o = {}) => PG('memo', TB.memo, GRID(MEMO_LIST(o.sel ?? 0), o.right
 const TYPE_PAGE_SEL = (ov) => TYPE_PAGE(0, ov).replace('<span>推薦度順</span></div><div class="thead tk2-cd">', '<span>1 人を選択中</span><span class="btn3 xs">話した</span><span class="btn3 xs p">面談を提案</span></div><div class="thead tk2-cd">').replace('<span class="btn3 xs">候補にする</span></span></div>`).join', '<span class="btn3 xs">候補にする</span></span></div>`).join');
 const BOARDS = [
   ['§', 'カレンダー'],
-  ['カレンダー · 月（多い）', '入口：Task › 页签「カレンダー」（默认月视图）。页签 カレンダー，默认月视图。格内一行一条（时刻 + 名），超 3 条收「ほか n件」；今天 = 主色实心圆，选中的 11/26 = 主色浅底，右栏显示那天的予定（CalendarAgendaRail）。数据：Orbit 个人予定 + 面談 + 参加予定活动 + Google（只读）。手法（11-29 夜）：图形锚点 = 右栏选中那天加 9:00–21:00 日程条（块色 = 种类，与月格圆点一致），一眼看出这天哪段满。',
+  ['カレンダー · 月（多い）', '入口：タスク › 页签「カレンダー」（默认月视图）。页签 カレンダー，默认月视图。格内一行一条（时刻 + 名），超 3 条收「ほか n件」；今天 = 主色实心圆，选中的 11/26 = 主色浅底，右栏显示那天的予定（CalendarAgendaRail）。数据：Orbit 个人予定 + 面談 + 参加予定活动 + Google（只读）。手法（11-29 夜）：图形锚点 = 右栏选中那天加 9:00–21:00 日程条（块色 = 种类，与月格圆点一致），一眼看出这天哪段满。',
     PG('calendar', TB.cal('月'), GRID(CALCARD(CAL_MANY, { sel: '11-26' }), AG26 + NEXT('short')))],
   ['カレンダー · 月（少ない）', '入口：同上（未连 Google 的新用户）。刚开始用、未连 Google：只有 Orbit 里的面談 / 活动 / 个人予定。选中今天，右栏当天 1 条。手法：图形锚点 = 当天日程条 + 当前时刻线。',
     PG('calendar', TB.cal('月'), GRID(CALCARD(CAL_FEW, { sel: '11-29', top: `<div class="bnr" style="margin-bottom:12px">${I('calendar')}<span>Google カレンダーは未連携です</span><span class="sub">予定を読み取ります · 書き込むのは、あなたが確認した予定だけです</span><span class="sp"></span><span class="btn3 xs p">連携する</span></div>` }), AG(tl('pen', 'ピッチ資料の見直し', '個人 · 自分だけに表示', '14:00'), '11月29日（日）· 今日', `<div class="k"><b>1 件</b></div>` + STRIP([['pv', '14:00', '15:00']], '11:20')) + NEXT('short')))],
@@ -429,7 +429,7 @@ const BOARDS = [
       `<span class="btn3">${I('trash')}タスクを削除</span><span class="sp"></span><span class="btn3">編集する</span><span class="btn3 p">${I('check')}完了</span>`) })],
   ['削除の確認（ConfirmDialog）', '入口：タスクの詳細 抽屉 ›「タスクを削除」。抽屉「タスクを削除」→ 居中 Modal S。写清后果：メモとやりとりは残ります。手法：确认弹窗只加对象预览（要删的那条任务）。',
     TODO({ ov: MDL('s', 'このタスクを削除しますか？', '', `${OBJ(NS.av('山', 'm'), '山本 彩さんに資料を再送', '人脈のフォロー · 期限 11/20', '<span class="ptag todo">約束</span>')}<p class="tk2-p">メモとやりとりは残ります。</p>`, `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p dng">削除する</span>`) })],
-  ['期限超過をまとめて明日へ（ConfirmDialog）', '入口：Task › 页头上下文行「1 件 期限超過」旁 XS「まとめて明日へ（1件）」（只在有期限超過时出现）。页头「1 件 期限超過」旁的 XS「まとめて明日へ」→ Modal S。说明已延期过的也会再延期。手法：确认弹窗对象预览 = 那条任务 + 「11/20 → 11/30」日期变化。',
+  ['期限超過をまとめて明日へ（ConfirmDialog）', '入口：タスク › 页头上下文行「1 件 期限超過」旁 XS「まとめて明日へ（1件）」（只在有期限超過时出现）。页头「1 件 期限超過」旁的 XS「まとめて明日へ」→ Modal S。说明已延期过的也会再延期。手法：确认弹窗对象预览 = 那条任务 + 「11/20 → 11/30」日期变化。',
     TODO({ h: { cx: `<span class="btn3 xs">まとめて明日へ（1件）</span>` }, ov: MDL('s', '期限超過のタスクを明日へ', '', `${OBJ(NS.av('山', 'm'), '山本 彩さんに資料を再送', '人脈のフォロー', '<span class="tk3-arr">11/20 → <b>11/30</b></span>')}<p class="tk2-p">このページの期限超過 1件を変更します。すでに延期したタスクも再び延期されます。</p>`, `<span class="sp"></span><span class="btn3">キャンセル</span><span class="btn3 p">明日へ変更</span>`) })],
   ['フォロー完了（Modal L · 2 列）', '入口：To-do ›「人脈のフォロー」类行的「完了」。「人脈のフォロー」行点完了 → 两列：左 今回やったこと（方式 + ひとこと，メモ单独保存）/ 右 次のステップ（続ける / 推進中へ / 定期フォロー / アーカイブ）。选定期フォロー → 建下一条任务。手法：弹窗顶部对象预览 = 相手头像 + 任务 + 约定内容 + 期限。',
     TODO({ ov: MDL('l', 'フォローを完了', '', `${OBJ(NS.av('山', 'm'), '山本 彩さんに資料を再送', 'Sora Ventures · DD 資料の最新版を送ると伝えた', '<span class="ptag todo">約束</span><span>期限 11/20</span>')}<div class="tk2-2c">
@@ -463,7 +463,7 @@ const BOARDS = [
       <div class="bnr">${I('info')}<span>候補を提案します。日時は相手の合意後に確定します。</span><span class="sub">王さんの受信箱に日程の提案が届きます</span></div>
       <div class="tk2-s">会議リンクは自分で発行して貼り付けます。自動では作成しません。</div>`,
       FN('lock', '合意するまで、予定は入りません') + `<span class="btn3">戻る</span><span class="btn3 p">提案を保存</span>`) })],
-  ['To-do · 空（新用户 0 件）', '入口：Task › 页签「To-do」（0 件）。一条任务都没有：列表卡里 QuickAdd + 3 行淡色「サンプル」任务（让人一眼看懂任务长什么样、从哪来）+ 一句说明；不放快捷入口（左导航和页签就是入口，一个功能一个入口）。右栏 次の一手 = 扫第一张名片，判断待ち 一行。对标 Linear / Things 的空列表示例行',
+  ['To-do · 空（新用户 0 件）', '入口：タスク › 页签「To-do」（0 件）。一条任务都没有：列表卡里 QuickAdd + 3 行淡色「サンプル」任务（让人一眼看懂任务长什么样、从哪来）+ 一句说明；不放快捷入口（左导航和页签就是入口，一个功能一个入口）。右栏 次の一手 = 扫第一张名片，判断待ち 一行。对标 Linear / Things 的空列表示例行',
     PG('todo', TB.todo, GRID(`<div class="card listcard"><div class="lbody">${QADD()}
       ${[['高橋さんにお礼メールを送る', '名刺を登録したあとに', 'お礼', 'plain'], ['SaaS Summit の参加登録', 'イベントを評価したあとに', '申込', 'plain'], ['渡辺さんと定期フォロー', '面談メモから', 'プラン', 'goal']].map(([t, f, g, k]) => `<div class="tk2-gh"><span class="ck"></span><div class="m"><b>${t}</b><span>${f}</span></div><span class="ptag ${k}">${g}</span><span class="sm">サンプル</span></div>`).join('')}</div>
       <p class="tk2-ghn">${I('info')}名刺の登録・面談メモ・イベントから「次にやること」が届きます。追加するかどうかは、毎回あなたが決めます。</p></div>`,
@@ -475,7 +475,7 @@ const BOARDS = [
       { h: { n: '–', p: '完了 – 今週', pf: 1, c: '件数は確認できた情報のみです。' }, cnt: '–' })],
 
   ['§', 'プラン'],
-  ['プラン · まだない', '入口：Task › 页签「プラン」（还没有 プラン；目標 注册时已有，所以不再说「目標なし」；11-30 起 プラン 可以一直不做）。主列一块空状态（一句 + プランをつくる）+ 示例「人物类型会具体到什么程度」（产品 sampleTitle 文案）；右栏「このあとの流れ」与次数上限。入口唯一：这里的按钮（工具条不出目标切换）。手法：空状态 = 真实下一步按钮 + 淡色「サンプル」进み具合（分数 + 分段进度条），确定后长什么样一眼可见。',
+  ['プラン · まだない', '入口：タスク › 页签「プラン」（还没有 プラン；目標 注册时已有，所以不再说「目標なし」；11-30 起 プラン 可以一直不做）。主列一块空状态（一句 + プランをつくる）+ 示例「人物类型会具体到什么程度」（产品 sampleTitle 文案）；右栏「このあとの流れ」与次数上限。入口唯一：这里的按钮（工具条不出目标切换）。手法：空状态 = 真实下一步按钮 + 淡色「サンプル」进み具合（分数 + 分段进度条），确定后长什么样一眼可见。',
     PG('plan', '', GRID(`<div class="card"><div class="tk2-emp"><div class="none2">${I('target')}<b>プランはまだありません</b><span>登録時の目標「資金調達」から、話すべき人のタイプと進め方を一緒に作ります。</span><span class="btn3 p">プランをつくる</span></div></div>
         <div class="tk3-smpw"><div class="k">確定すると、ここに進み具合が出ます</div><div class="tk3-smp"><span class="tg">サンプル</span><div class="tk2-p2"><div class="tk2-score"><b class="num">52</b><span>/ 100 点</span></div><div class="m"><b>Step 2 / 3 · 投資家と会う</b><span>完了の目安：リード候補 2 社と条件の話ができた</span></div></div><div class="tk2-sbar"><i class="k" style="width:20%"></i><i style="width:32%"></i></div></div></div></div>
       <div class="card"><div class="ch"><b>人物タイプは、こう具体的になります</b><span class="sp"></span><span>例 · 資金調達</span></div>
@@ -486,7 +486,7 @@ const BOARDS = [
       <div class="card"><div class="ch"><b>今月の上限</b></div><div class="tk2-li"><span>${I('target')}新しい目標：今月あと 1 件</span><span>${I('layers')}同時に進められる目標は 2 つまでです。</span></div></div>`), { h: {} })],
   ['プラン · 確定した直後（少ない）', '入口：④ 初版「確定」后自动进入（页签「プラン」）。刚确定：分数 0、名额全空；人脈里还没有合适的人 → 「まずはこの 3 件から」先给活动与紹介ルート，并写明「下の知り合いたい人から始めましょう」；右栏三张都是一行空状态 + スコアのしくみ。手法：右栏与進行中统一为「あなたの判断待ち」，空时放 1 行淡色サンプル（面談メモ +10 点）；名额点与进度条是图形锚点。',
     PLAN({ fresh: 1 })],
-  ['プラン · 進行中（多い）', '入口：Task › 页签「プラン」。11-29 午减负：进み具合 = 一个分数 + 一行 Step + 一条进度条（加点の履歴 › 去别处看）→ 先做的 3 件（每件一个 XS，准备内容在抽屉里）→ 知り合いたい人。右栏只剩一张「あなたの判断待ち」（候补 / 加点 / 完了 三种都在这里，XS 按钮）',
+  ['プラン · 進行中（多い）', '入口：タスク › 页签「プラン」。11-29 午减负：进み具合 = 一个分数 + 一行 Step + 一条进度条（加点の履歴 › 去别处看）→ 先做的 3 件（每件一个 XS，准备内容在抽屉里）→ 知り合いたい人。右栏只剩一张「あなたの判断待ち」（候补 / 加点 / 完了 三种都在这里，XS 按钮）',
     PLAN()],
   ['連絡の準備 · 抽屉 560', '入口：プラン「まずはこの 3 件から」行内 XS「連絡の準備」→ 右侧抽屉（不在列表里展开，避免主页变乱）：资料行 + 切り口 + 書き出しの下書き（下线 = 出处）；脚 = 一言書く / 作り直す / コピー（推荐）',
     PLAN({ ov: `<div class="ovl right"><div class="drw w"><div class="mh"><div class="t"><b>連絡の準備</b><span>高橋 美咲 · Sora Ventures パートナー</span></div><span class="ib3 xs">${I('x')}</span></div><div class="mb"><div class="att tk2-prep tk2-indr"><div class="ab">${PREP.split('<div class="ab">')[1].split('<div class="af">')[0].replace(/<\/div>\s*$/, '')}</div></div></div><div class="mf">${PREP.split('<div class="af">')[1].replace(/<\/div><\/div>\s*$/, '')}</div></div></div>` })],
@@ -553,7 +553,7 @@ const BOARDS = [
 
   ['§', 'プランを作る（住在 iOrbit）'],
   ['① 目標', '入口：プラン · まだない ›「プランをつくる」/ 菜单「目標を追加」。目标一句 + 目标类型（从文推测、可改）→「iOrbit と具体化する」。右栏 流程与上限 + 作りかけ 的续接。手法：流程页，页头步骤条即图形锚点；表单本身不改。',
-    SUB('sparkle', 'Task · プラン', `<h2>プランを作る</h2>`, STEPS(0), GRID(`<div class="card"><div class="ch"><b>何を達成したいですか？</b></div><p class="tk2-s">うまく言葉にならなくても大丈夫。iOrbit が、あなたとチームのことを確認しながら具体的にします。</p>
+    SUB('sparkle', 'タスク · プラン', `<h2>プランを作る</h2>`, STEPS(0), GRID(`<div class="card"><div class="ch"><b>何を達成したいですか？</b></div><p class="tk2-s">うまく言葉にならなくても大丈夫。iOrbit が、あなたとチームのことを確認しながら具体的にします。</p>
       <div class="fld" style="margin-top:12px"><label>目標</label><div class="tarea focus" style="min-height:72px">シリーズA で 3 億円を調達したい</div></div>
       <div class="fld" style="margin-top:12px"><label>目標タイプ<span class="tk2-s" style="margin-left:auto">目標タイプは文から推測 · 変えられます</span></label><div class="frow" style="grid-template-columns:repeat(3,1fr)">${[['wallet', '資金調達', 1], ['chart', '上市・収益化'], ['users', '新規開拓'], ['user', '採用'], ['link', '事業提携'], ['route', 'キャリア']].map(([i, b, on]) => `<div class="ocard ${on ? 'on' : ''}">${I(i)}<div><b>${b}</b></div></div>`).join('')}</div></div>
       <div class="tk2-pa" style="margin-top:14px"><span class="btn3 p">${I('sparkle')}iOrbit と具体化する</span></div></div>`,
@@ -594,7 +594,7 @@ const BOARDS = [
     DRAFT('used')],
 
   ['§', 'メモ'],
-  ['メモ · 多い', '入口：Task › 页签「メモ」。与 To-do / 人脈 同一个 ListRow（左槽图标 = 面談 / 自由メモ），关联格 MetaCell；选中行主色浅底 → 右栏这条メモ：@ 关联主色深字可点、关联 chip、「プランの話せたに使う」开关（面談 + 1 人才可用），下面是这条メモ带出来的东西。长列表卡内滚动 + 翻页。手法：长列表分组（今週 / 先週 / それ以前 + 件数）。',
+  ['メモ · 多い', '入口：タスク › 页签「メモ」。与 To-do / 人脈 同一个 ListRow（左槽图标 = 面談 / 自由メモ），关联格 MetaCell；选中行主色浅底 → 右栏这条メモ：@ 关联主色深字可点、关联 chip、「プランの話せたに使う」开关（面談 + 1 人才可用），下面是这条メモ带出来的东西。长列表卡内滚动 + 翻页。手法：长列表分组（今週 / 先週 / それ以前 + 件数）。',
     MEMO()],
   ['メモ · 空', '入口：同上（一条都没有）。一条都没有：列表卡 QuickAdd + 一句；右栏「メモでできること」四条（产品 memo 空状态文案）。手法：空状态 = 3 行淡色「サンプル」メモ（面談 / 自由メモ / プラン）+ 一句说明，对标 To-do 空。',
     PG('memo', TB.memo, GRID(`<div class="card listcard"><div class="lbody">${QADD('メモを追加')}

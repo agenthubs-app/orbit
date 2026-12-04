@@ -1,0 +1,1589 @@
+{
+  "rows": [
+    {
+      "key": "b47-top-light-content",
+      "band": 8,
+      "y": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        852,
+        942
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0305,
+      "source": "E4a-overview-r4",
+      "reason": "活动日期与会场的字形边缘"
+    },
+    {
+      "key": "b47-top-light-content",
+      "band": 10,
+      "y": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0428,
+      "source": "E4a-overview-r4",
+      "reason": "概要统计数字、指标短标签和单位的字形边缘"
+    },
+    {
+      "key": "b47-top-light-content",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        1302,
+        1392
+      ],
+      "appDeviceY": [
+        1311,
+        1401
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0479,
+      "source": "E4a-overview-r4",
+      "reason": "进度标题中的数字及说明字形"
+    },
+    {
+      "key": "b47-top-light-content",
+      "band": 15,
+      "y": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        1482,
+        1572
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0633,
+      "source": "E4a-overview-r4",
+      "reason": "当前阶段与自动公开时间行的字形"
+    },
+    {
+      "key": "b47-top-light-content",
+      "band": 19,
+      "y": [
+        570,
+        600
+      ],
+      "designDeviceY": [
+        1842,
+        1932
+      ],
+      "appDeviceY": [
+        1851,
+        1941
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0447,
+      "source": "E4a-overview-r4",
+      "reason": "生成按钮标签和待办行字形的栅格边缘"
+    },
+    {
+      "key": "b47-top-light-content",
+      "band": 22,
+      "y": [
+        660,
+        690
+      ],
+      "designDeviceY": [
+        2112,
+        2202
+      ],
+      "appDeviceY": [
+        2121,
+        2211
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0521,
+      "source": "E4a-overview-r4",
+      "reason": "资料补全待办和按钮字形"
+    },
+    {
+      "key": "b47-top-light-content",
+      "band": 23,
+      "y": [
+        690,
+        720
+      ],
+      "designDeviceY": [
+        2202,
+        2292
+      ],
+      "appDeviceY": [
+        2211,
+        2301
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0233,
+      "source": "E4a-overview-r4",
+      "reason": "完成率数字、字形与进度条端点的亚像素边缘"
+    },
+    {
+      "key": "b47-top-dark-content",
+      "band": 8,
+      "y": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        852,
+        942
+      ],
+      "appDeviceY": [
+        861,
+        951
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0313,
+      "source": "E4a-overview-r4",
+      "reason": "活动日期与会场的字形边缘"
+    },
+    {
+      "key": "b47-top-dark-content",
+      "band": 10,
+      "y": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0427,
+      "source": "E4a-overview-r4",
+      "reason": "概要统计数字、指标短标签和单位的字形边缘"
+    },
+    {
+      "key": "b47-top-dark-content",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        1302,
+        1392
+      ],
+      "appDeviceY": [
+        1311,
+        1401
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0488,
+      "source": "E4a-overview-r4",
+      "reason": "进度标题中的数字及说明字形"
+    },
+    {
+      "key": "b47-top-dark-content",
+      "band": 15,
+      "y": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        1482,
+        1572
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0629,
+      "source": "E4a-overview-r4",
+      "reason": "当前阶段与自动公开时间行的字形"
+    },
+    {
+      "key": "b47-top-dark-content",
+      "band": 19,
+      "y": [
+        570,
+        600
+      ],
+      "designDeviceY": [
+        1842,
+        1932
+      ],
+      "appDeviceY": [
+        1851,
+        1941
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0413,
+      "source": "E4a-overview-r4",
+      "reason": "生成按钮标签和待办行字形的栅格边缘"
+    },
+    {
+      "key": "b47-top-dark-content",
+      "band": 22,
+      "y": [
+        660,
+        690
+      ],
+      "designDeviceY": [
+        2112,
+        2202
+      ],
+      "appDeviceY": [
+        2121,
+        2211
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0502,
+      "source": "E4a-overview-r4",
+      "reason": "资料补全待办和按钮字形"
+    },
+    {
+      "key": "b47-top-dark-content",
+      "band": 23,
+      "y": [
+        690,
+        720
+      ],
+      "designDeviceY": [
+        2202,
+        2292
+      ],
+      "appDeviceY": [
+        2211,
+        2301
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0222,
+      "source": "E4a-overview-r4",
+      "reason": "完成率数字、字形与进度条端点的亚像素边缘"
+    },
+    {
+      "key": "b48-top-light-content",
+      "band": 10,
+      "y": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.047,
+      "source": "E4a-overview-r4",
+      "reason": "统计数字和计量单位字形"
+    },
+    {
+      "key": "b48-top-light-content",
+      "band": 12,
+      "y": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1212,
+        1302
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0607,
+      "source": "E4a-overview-r4",
+      "reason": "进度标签及数字字形"
+    },
+    {
+      "key": "b48-top-light-content",
+      "band": 15,
+      "y": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        1482,
+        1572
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0762,
+      "source": "E4a-overview-r4",
+      "reason": "当前阶段与自动公开时间字形"
+    },
+    {
+      "key": "b48-top-light-content",
+      "band": 19,
+      "y": [
+        570,
+        600
+      ],
+      "designDeviceY": [
+        1842,
+        1932
+      ],
+      "appDeviceY": [
+        1851,
+        1941
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0235,
+      "source": "E4a-overview-r4",
+      "reason": "新人待办文字与按钮标签"
+    },
+    {
+      "key": "b48-top-light-content",
+      "band": 22,
+      "y": [
+        660,
+        690
+      ],
+      "designDeviceY": [
+        2112,
+        2202
+      ],
+      "appDeviceY": [
+        2121,
+        2211
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0495,
+      "source": "E4a-overview-r4",
+      "reason": "未到场数字与受付按钮标签字形"
+    },
+    {
+      "key": "b48-top-light-content",
+      "band": 23,
+      "y": [
+        690,
+        720
+      ],
+      "designDeviceY": [
+        2202,
+        2292
+      ],
+      "appDeviceY": [
+        2211,
+        2301
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0204,
+      "source": "E4a-overview-r4",
+      "reason": "受付率数字及进度条端点亚像素边缘"
+    },
+    {
+      "key": "b48-top-dark-content",
+      "band": 10,
+      "y": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dx": 1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0468,
+      "source": "E4a-overview-r4",
+      "reason": "统计数字和计量单位字形"
+    },
+    {
+      "key": "b48-top-dark-content",
+      "band": 12,
+      "y": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1212,
+        1302
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0594,
+      "source": "E4a-overview-r4",
+      "reason": "进度标签及数字字形"
+    },
+    {
+      "key": "b48-top-dark-content",
+      "band": 15,
+      "y": [
+        450,
+        480
+      ],
+      "designDeviceY": [
+        1482,
+        1572
+      ],
+      "appDeviceY": [
+        1491,
+        1581
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0764,
+      "source": "E4a-overview-r4",
+      "reason": "当前阶段与自动公开时间字形"
+    },
+    {
+      "key": "b48-top-dark-content",
+      "band": 19,
+      "y": [
+        570,
+        600
+      ],
+      "designDeviceY": [
+        1842,
+        1932
+      ],
+      "appDeviceY": [
+        1851,
+        1941
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0226,
+      "source": "E4a-overview-r4",
+      "reason": "新人待办文字与按钮标签"
+    },
+    {
+      "key": "b48-top-dark-content",
+      "band": 22,
+      "y": [
+        660,
+        690
+      ],
+      "designDeviceY": [
+        2112,
+        2202
+      ],
+      "appDeviceY": [
+        2121,
+        2211
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0497,
+      "source": "E4a-overview-r4",
+      "reason": "未到场数字与受付按钮标签字形"
+    },
+    {
+      "key": "b48-top-dark-content",
+      "band": 23,
+      "y": [
+        690,
+        720
+      ],
+      "designDeviceY": [
+        2202,
+        2292
+      ],
+      "appDeviceY": [
+        2211,
+        2301
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0209,
+      "source": "E4a-overview-r4",
+      "reason": "受付率数字及进度条端点亚像素边缘"
+    },
+    {
+      "key": "b49-light-behind",
+      "band": 7,
+      "y": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0236,
+      "source": "E4a-overview-r4",
+      "reason": "草稿统计数字、单位及未公开标签字形"
+    },
+    {
+      "key": "b49-light-behind",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.028,
+      "source": "E4a-overview-r4",
+      "reason": "进度说明字形"
+    },
+    {
+      "key": "b49-light-behind",
+      "band": 12,
+      "y": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1212,
+        1302
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0607,
+      "source": "E4a-overview-r4",
+      "reason": "当前阶段、受付时间及阶段条端点亚像素边缘"
+    },
+    {
+      "key": "b49-dark-behind",
+      "band": 7,
+      "y": [
+        210,
+        240
+      ],
+      "designDeviceY": [
+        762,
+        852
+      ],
+      "appDeviceY": [
+        771,
+        861
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0241,
+      "source": "E4a-overview-r4",
+      "reason": "草稿统计数字、单位及未公开标签字形"
+    },
+    {
+      "key": "b49-dark-behind",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        1122,
+        1212
+      ],
+      "appDeviceY": [
+        1131,
+        1221
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0295,
+      "source": "E4a-overview-r4",
+      "reason": "进度说明字形"
+    },
+    {
+      "key": "b49-dark-behind",
+      "band": 12,
+      "y": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        1212,
+        1302
+      ],
+      "appDeviceY": [
+        1221,
+        1311
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0587,
+      "source": "E4a-overview-r4",
+      "reason": "当前阶段、受付时间及阶段条端点亚像素边缘"
+    },
+    {
+      "key": "b50-light-sheet",
+      "band": 4,
+      "y": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        1284,
+        1374
+      ],
+      "appDeviceY": [
+        1284,
+        1374
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0536,
+      "source": "E4a-overview-r4",
+      "reason": "活动小卡标题的边缘与封面图边缘栅格化"
+    },
+    {
+      "key": "b50-light-sheet",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1374,
+        1464
+      ],
+      "appDeviceY": [
+        1374,
+        1464
+      ],
+      "dx": -1,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0562,
+      "source": "E4a-overview-r4",
+      "reason": "活动小卡日期与会场说明字形"
+    },
+    {
+      "key": "b50-light-sheet",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        1464,
+        1554
+      ],
+      "appDeviceY": [
+        1464,
+        1554
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0311,
+      "source": "E4a-overview-r4",
+      "reason": "取消后的组桌说明字形"
+    },
+    {
+      "key": "b50-light-sheet",
+      "band": 8,
+      "y": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        1644,
+        1734
+      ],
+      "appDeviceY": [
+        1644,
+        1734
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.022,
+      "source": "E4a-overview-r4",
+      "reason": "共同運営者通知行数字和字形"
+    },
+    {
+      "key": "b50-dark-sheet",
+      "band": 4,
+      "y": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        1284,
+        1374
+      ],
+      "appDeviceY": [
+        1284,
+        1374
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0529,
+      "source": "E4a-overview-r4",
+      "reason": "活动小卡标题的边缘与封面图边缘栅格化"
+    },
+    {
+      "key": "b50-dark-sheet",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1374,
+        1464
+      ],
+      "appDeviceY": [
+        1374,
+        1464
+      ],
+      "dx": -1,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0585,
+      "source": "E4a-overview-r4",
+      "reason": "活动小卡日期与会场说明字形"
+    },
+    {
+      "key": "b50-dark-sheet",
+      "band": 6,
+      "y": [
+        180,
+        210
+      ],
+      "designDeviceY": [
+        1464,
+        1554
+      ],
+      "appDeviceY": [
+        1464,
+        1554
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0298,
+      "source": "E4a-overview-r4",
+      "reason": "取消后的组桌说明字形"
+    },
+    {
+      "key": "b50-dark-sheet",
+      "band": 8,
+      "y": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        1644,
+        1734
+      ],
+      "appDeviceY": [
+        1644,
+        1734
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0212,
+      "source": "E4a-overview-r4",
+      "reason": "共同運営者通知行数字和字形"
+    },
+    {
+      "key": "b51-light-behind",
+      "band": 10,
+      "y": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0333,
+      "source": "E4a-overview-r4",
+      "reason": "背景的概要进度标题和当前阶段字形"
+    },
+    {
+      "key": "b51-dark-behind",
+      "band": 10,
+      "y": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0326,
+      "source": "E4a-overview-r4",
+      "reason": "背景的概要进度标题和当前阶段字形"
+    },
+    {
+      "key": "b47-detail-light-content",
+      "band": 2,
+      "y": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2526,
+        2616
+      ],
+      "appDeviceY": [
+        555,
+        645
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0228,
+      "source": "E4a-overview-r5",
+      "reason": "报名趋势总数与上周徽标的字形和边缘"
+    },
+    {
+      "key": "b47-detail-light-content",
+      "band": 16,
+      "y": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        3786,
+        3876
+      ],
+      "appDeviceY": [
+        1815,
+        1905
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0238,
+      "source": "E4a-overview-r5",
+      "reason": "报名 URL 的字形边缘"
+    },
+    {
+      "key": "b47-detail-light-content",
+      "band": 18,
+      "y": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        3966,
+        4056
+      ],
+      "appDeviceY": [
+        1995,
+        2085
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0221,
+      "source": "E4a-overview-r5",
+      "reason": "QR 插图边缘、参加码与显示按钮的字形边缘"
+    },
+    {
+      "key": "b47-detail-dark-content",
+      "band": 2,
+      "y": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2526,
+        2616
+      ],
+      "appDeviceY": [
+        555,
+        645
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0356,
+      "source": "E4a-overview-r5",
+      "reason": "报名趋势总数与上周徽标的字形和边缘"
+    },
+    {
+      "key": "b47-detail-dark-content",
+      "band": 16,
+      "y": [
+        480,
+        510
+      ],
+      "designDeviceY": [
+        3786,
+        3876
+      ],
+      "appDeviceY": [
+        1815,
+        1905
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0235,
+      "source": "E4a-overview-r5",
+      "reason": "报名 URL 的字形边缘"
+    },
+    {
+      "key": "b47-detail-dark-content",
+      "band": 18,
+      "y": [
+        540,
+        570
+      ],
+      "designDeviceY": [
+        3966,
+        4056
+      ],
+      "appDeviceY": [
+        1995,
+        2085
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0227,
+      "source": "E4a-overview-r5",
+      "reason": "QR 插图边缘、参加码与显示按钮的字形边缘"
+    },
+    {
+      "key": "b48-tail-light-content",
+      "band": 2,
+      "y": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2526,
+        2616
+      ],
+      "appDeviceY": [
+        540,
+        630
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0238,
+      "source": "E4a-overview-r5",
+      "reason": "报名 URL 字形边缘"
+    },
+    {
+      "key": "b48-tail-light-content",
+      "band": 8,
+      "y": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        3066,
+        3156
+      ],
+      "appDeviceY": [
+        1080,
+        1170
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.023,
+      "source": "E4a-overview-r5",
+      "reason": "欠席说明日期、席位与原因字形"
+    },
+    {
+      "key": "b48-tail-dark-content",
+      "band": 2,
+      "y": [
+        60,
+        90
+      ],
+      "designDeviceY": [
+        2526,
+        2616
+      ],
+      "appDeviceY": [
+        540,
+        630
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0235,
+      "source": "E4a-overview-r5",
+      "reason": "报名 URL 字形边缘"
+    },
+    {
+      "key": "b48-tail-dark-content",
+      "band": 8,
+      "y": [
+        240,
+        270
+      ],
+      "designDeviceY": [
+        3066,
+        3156
+      ],
+      "appDeviceY": [
+        1080,
+        1170
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0233,
+      "source": "E4a-overview-r5",
+      "reason": "欠席说明日期、席位与原因字形"
+    },
+    {
+      "key": "b52-light-sheet",
+      "band": 1,
+      "y": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        1254,
+        1344
+      ],
+      "appDeviceY": [
+        1254,
+        1344
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.065,
+      "source": "E4a-overview-r5",
+      "reason": "通知标题折行后的字形及关闭图标边缘"
+    },
+    {
+      "key": "b52-light-sheet",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1614,
+        1704
+      ],
+      "appDeviceY": [
+        1614,
+        1704
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0342,
+      "source": "E4a-overview-r5",
+      "reason": "收件人示例头像抗锯齿、姓名及活动标签的字形"
+    },
+    {
+      "key": "b52-light-sheet",
+      "band": 12,
+      "y": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        2244,
+        2334
+      ],
+      "appDeviceY": [
+        2244,
+        2334
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0279,
+      "source": "E4a-overview-r5",
+      "reason": "配送渠道和发送次数文字边缘"
+    },
+    {
+      "key": "b52-light-behind",
+      "band": 10,
+      "y": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0333,
+      "source": "E4a-overview-r5",
+      "reason": "背景的概要进度标题和当前阶段字形"
+    },
+    {
+      "key": "b52-dark-sheet",
+      "band": 1,
+      "y": [
+        30,
+        60
+      ],
+      "designDeviceY": [
+        1254,
+        1344
+      ],
+      "appDeviceY": [
+        1254,
+        1344
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0628,
+      "source": "E4a-overview-r5",
+      "reason": "通知标题折行后的字形及关闭图标边缘"
+    },
+    {
+      "key": "b52-dark-sheet",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1614,
+        1704
+      ],
+      "appDeviceY": [
+        1614,
+        1704
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0415,
+      "source": "E4a-overview-r5",
+      "reason": "收件人示例头像抗锯齿、姓名及活动标签的字形"
+    },
+    {
+      "key": "b52-dark-sheet",
+      "band": 12,
+      "y": [
+        360,
+        390
+      ],
+      "designDeviceY": [
+        2244,
+        2334
+      ],
+      "appDeviceY": [
+        2244,
+        2334
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0282,
+      "source": "E4a-overview-r5",
+      "reason": "配送渠道和发送次数文字边缘"
+    },
+    {
+      "key": "b52-dark-behind",
+      "band": 10,
+      "y": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        1032,
+        1122
+      ],
+      "appDeviceY": [
+        1041,
+        1131
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0326,
+      "source": "E4a-overview-r5",
+      "reason": "背景的概要进度标题和当前阶段字形"
+    },
+    {
+      "key": "b48-top-light-content",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        1302,
+        1392
+      ],
+      "appDeviceY": [
+        1311,
+        1401
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0692,
+      "source": "E4a-overview-r6",
+      "reason": "已自动公开的富文本标题及粗体时间字形，对段首、3 个词段及时间数字独立复量"
+    },
+    {
+      "key": "b48-top-dark-content",
+      "band": 13,
+      "y": [
+        390,
+        420
+      ],
+      "designDeviceY": [
+        1302,
+        1392
+      ],
+      "appDeviceY": [
+        1311,
+        1401
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0688,
+      "source": "E4a-overview-r6",
+      "reason": "已自动公开的富文本标题及粗体时间字形"
+    },
+    {
+      "key": "b51-light-sheet",
+      "band": 4,
+      "y": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        1761,
+        1851
+      ],
+      "appDeviceY": [
+        1761,
+        1851
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0617,
+      "source": "E4a-overview-r6",
+      "reason": "活动卡标题文字与封面边缘的栅格化"
+    },
+    {
+      "key": "b51-light-sheet",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1851,
+        1941
+      ],
+      "appDeviceY": [
+        1851,
+        1941
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0374,
+      "source": "E4a-overview-r6",
+      "reason": "活动日期与会场字形"
+    },
+    {
+      "key": "b51-light-sheet",
+      "band": 10,
+      "y": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        2301,
+        2391
+      ],
+      "appDeviceY": [
+        2301,
+        2391
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0238,
+      "source": "E4a-overview-r6",
+      "reason": "保存按钮标签字形及边缘"
+    },
+    {
+      "key": "b51-light-sheet",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        2391,
+        2481
+      ],
+      "appDeviceY": [
+        2391,
+        2481
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0355,
+      "source": "E4a-overview-r6",
+      "reason": "保存按钮标签字形及边缘"
+    },
+    {
+      "key": "b51-dark-sheet",
+      "band": 4,
+      "y": [
+        120,
+        150
+      ],
+      "designDeviceY": [
+        1761,
+        1851
+      ],
+      "appDeviceY": [
+        1761,
+        1851
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0613,
+      "source": "E4a-overview-r6",
+      "reason": "活动卡标题文字与封面边缘的栅格化"
+    },
+    {
+      "key": "b51-dark-sheet",
+      "band": 5,
+      "y": [
+        150,
+        180
+      ],
+      "designDeviceY": [
+        1851,
+        1941
+      ],
+      "appDeviceY": [
+        1851,
+        1941
+      ],
+      "dx": 0,
+      "dy": -1,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0403,
+      "source": "E4a-overview-r6",
+      "reason": "活动日期与会场字形"
+    },
+    {
+      "key": "b51-dark-sheet",
+      "band": 10,
+      "y": [
+        300,
+        330
+      ],
+      "designDeviceY": [
+        2301,
+        2391
+      ],
+      "appDeviceY": [
+        2301,
+        2391
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0224,
+      "source": "E4a-overview-r6",
+      "reason": "保存按钮标签字形及边缘"
+    },
+    {
+      "key": "b51-dark-sheet",
+      "band": 11,
+      "y": [
+        330,
+        360
+      ],
+      "designDeviceY": [
+        2391,
+        2481
+      ],
+      "appDeviceY": [
+        2391,
+        2481
+      ],
+      "dx": -1,
+      "dy": 0,
+      "maxAxisOffset": 1,
+      "mismatch": 0.0326,
+      "source": "E4a-overview-r6",
+      "reason": "保存按钮标签字形及边缘"
+    },
+    {
+      "key": "b52-light-sheet",
+      "band": 9,
+      "y": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        1974,
+        2064
+      ],
+      "appDeviceY": [
+        1974,
+        2064
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0529,
+      "source": "E4a-overview-r6",
+      "reason": "通知正文的多行字形边缘"
+    },
+    {
+      "key": "b52-dark-sheet",
+      "band": 9,
+      "y": [
+        270,
+        300
+      ],
+      "designDeviceY": [
+        1974,
+        2064
+      ],
+      "appDeviceY": [
+        1974,
+        2064
+      ],
+      "dx": 0,
+      "dy": 0,
+      "maxAxisOffset": 0,
+      "mismatch": 0.0514,
+      "source": "E4a-overview-r6",
+      "reason": "通知正文的多行字形边缘"
+    }
+  ],
+  "method": "1170px-wide native and Chrome 3× originals, active suite crop coordinates, ±4 device-pixel search minimizing RGB absolute error. A small displacement alone does not justify a raster attribution."
+}

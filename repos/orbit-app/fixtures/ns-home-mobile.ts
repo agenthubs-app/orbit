@@ -76,10 +76,10 @@ export const nsHomeNudgeBoard: { title: string; note: string; nudge: NsNudgeData
     middle: { kind: "note", text: "11/20 の面談メモ「最新版を来週までに」· 下書きあり" }, primary: "下書きを開く" } },
   { title: "③ プラン", note: "次の Step へ", nudge: {
     key: "n3", thumb: { kind: "steps", fills: [100, 100, 100] }, title: "Step 3 · 投資家リスト", sub: "VC・投資家 5 / 5 人", headline: "VC がそろいました。次はリード候補と条件の話を",
-    middle: { kind: "people", initials: ["高", "森", "小"], parts: [{ t: "人脈にいるリード候補 " }, { b: "3 人" }] }, primary: "Task にする" } },
+    middle: { kind: "people", initials: ["高", "森", "小"], parts: [{ t: "人脈にいるリード候補 " }, { b: "3 人" }] }, primary: "タスクにする" } },
   { title: "③″ プランがないとき", note: "求めていること × 業界", nudge: {
     key: "n4", thumb: { kind: "card" }, title: "求めていること · 見込み顧客", sub: "製造業 · 購買担当", headline: "製造業の購買担当が、人脈に 3 人います",
-    middle: { kind: "people", initials: ["鈴", "森", "王"], parts: [{ t: "鈴木 大輔 · 森田 恵 · 王 硯 · 名刺交換済み" }] }, primary: "Task にする" } },
+    middle: { kind: "people", initials: ["鈴", "森", "王"], parts: [{ t: "鈴木 大輔 · 森田 恵 · 王 硯 · 名刺交換済み" }] }, primary: "タスクにする" } },
   { title: "③′ プラン · 0 人のとき", note: "候補がまだいない", nudge: {
     key: "n5", thumb: { kind: "steps", fills: [100, 0, 0] }, title: "Step 2 · 購買担当と会う", sub: "事業会社の購買担当 0 / 3 人", headline: "購買担当は、まだ人脈にいません",
     middle: { kind: "cover", uri: IMG.ev2s, parts: [{ t: "12/11 CFO Night に " }, { b: "購買・調達の人 4 人" }, { t: "が参加予定" }] }, primary: "イベントを見る" } },

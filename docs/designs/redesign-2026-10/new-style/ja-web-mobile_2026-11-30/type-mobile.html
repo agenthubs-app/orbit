@@ -77,7 +77,7 @@ const rows = [
   ['眉标 · 状态', `<div style="display:flex;gap:12px;align-items:center"><span class="mw-k">機会</span><span class="mw-st acc">受付中</span><span class="mw-st k">期限切れ</span></div>`, '.mw-k', '眉标 .mw-k（主色）· 状态 .mw-st.acc / .k（深色 600 = 要处理）', '手机新增眉标（电脑版放在卡片标题里）'],
   ['分组小标题', `<div class="mw-grp" style="padding:0">今日<em>3</em></div>`, '', '列表分组 .mw-grp（.hot = 深色）', '电脑版没有（列表用表头）'],
   ['清单', `<div class="mw-chk"><div class="d"><i>${I('check')}</i><span>自己紹介を書く</span></div><div><i></i><span>「求めていること」を書く</span></div></div>`, 'div:not(.d) > span', '卡内清单 .mw-chk（完成 / 等待 = ink-2）', '同电脑版'],
-  ['底部页签', `<nav class="mw-tab" style="position:static;width:330px"><a class="on">${I('home')}ホーム</a><a>${I('users')}人脈</a><a>${I('sparkle')}iOrbit</a><a>${I('calendar')}イベント</a><a>${I('task')}Task</a></nav>`, 'a:not(.on)', '导航胶囊 .mw-tab（选中 600 主色）', '手机独有'],
+  ['底部页签', `<nav class="mw-tab" style="position:static;width:330px"><a class="on">${I('home')}ホーム</a><a>${I('users')}人脈</a><a>${I('sparkle')}iOrbit</a><a>${I('calendar')}イベント</a><a>${I('task')}タスク</a></nav>`, 'a:not(.on)', '导航胶囊 .mw-tab（选中 600 主色）', '手机独有'],
   ['坐标 · 占位', `<div class="mw-axis" style="width:300px"><span>12月</span><span>毎月の追加</span><span>11月</span></div>`, 'span', '迷你柱坐标 .mw-axis · 输入占位 · 行尾 ›', 'ink-3 只用于「不读也行」的东西'],
 ];
 const html = `<div class="card"><table>${rows.map(([k, ex, sel, use, diff], i) => `<tr data-i="${i}" data-sel="${sel}"><td class="k">${k}</td><td class="ex">${ex}</td><td class="sp"></td><td class="use">${use}</td><td>${diff}</td></tr>`).join('')}</table></div>`;

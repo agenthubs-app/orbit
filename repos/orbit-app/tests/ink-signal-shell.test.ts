@@ -137,11 +137,11 @@ test("only exact primary routes own a tab bar and secondary routes have real par
   ]) assert.deepEqual(nav.parentForPath(path), { href, label });
 });
 
-for (const [path, active, other, otherHref] of [["/home", "首页", "活动", "/events"], ["/contacts", "人脉", "活动", "/events"], ["/events", "活动", "Task", "/task"], ["/task", "Task", "首页", "/home"]]) {
+for (const [path, active, other, otherHref] of [["/home", "首页", "活动", "/events"], ["/contacts", "人脉", "活动", "/events"], ["/events", "活动", "任务", "/task"], ["/task", "任务", "首页", "/home"]]) {
   test(path + " has ordered working tabs, an active destination and no back button", async t => {
     const page = await open(t, path!, "history");
     const tabs = page.getByRole("tab");
-    assert.deepEqual(await tabs.allTextContents(), ["首页", "人脉", "iOrbit", "活动", "Task"]);
+    assert.deepEqual(await tabs.allTextContents(), ["首页", "人脉", "iOrbit", "活动", "任务"]);
     assert.equal(await page.getByRole("tab", { name: active!, exact: true }).getAttribute("aria-selected"), "true");
     assert.equal(await page.getByRole("button", { name: "返回", exact: true }).count(), 0);
     await page.getByRole("tab", { name: "iOrbit", exact: true }).click();

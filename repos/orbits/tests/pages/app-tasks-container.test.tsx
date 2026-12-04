@@ -40,7 +40,7 @@ async function container(t: { after: (fn: () => Promise<void>) => void }, tab: s
       return Response.json({ success: false }, { status: 503 });
     };</script>` });
   t.after(async () => { const errors = errorsOf(page); await page.close(); assert.deepEqual(errors, []); });
-  await page.getByRole("tablist", { name: "Task" }).waitFor();
+  await page.getByRole("tablist", { name: "タスク" }).waitFor();
   return page;
 }
 
@@ -217,7 +217,7 @@ test("leaving after a tab URL change saves scroll under the current Task address
     html: `<div id="root"></div><div style="height:1500px"></div><script>window.shellFixture=${JSON.stringify({ path: "/app/tasks", lang: "ja", calls: [], tab: "calendar", plan: "none" })}</script>`,
   });
   t.after(async () => { const errors = errorsOf(page); await page.close(); assert.deepEqual(errors, []); });
-  await page.getByRole("tablist", { name: "Task" }).waitFor();
+  await page.getByRole("tablist", { name: "タスク" }).waitFor();
   await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
   const saved = await page.evaluate(() => {
     history.replaceState(null, "", "/app/tasks?tab=todo");

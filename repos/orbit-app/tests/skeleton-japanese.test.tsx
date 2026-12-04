@@ -29,7 +29,7 @@ const load = async () => ({
 test("without a provider the tab bar speaks Japanese", async () => {
   const { OrbitTabBar } = await load();
   const text = renderedText(<OrbitTabBar active="contacts" />);
-  for (const label of ["ホーム", "人脈", "iOrbit", "イベント", "Task"]) assert.ok(text.includes(label), label);
+  for (const label of ["ホーム", "人脈", "iOrbit", "イベント", "タスク"]) assert.ok(text.includes(label), label);
 });
 
 // R05 rework: the back control is the kit's round ‹ button (icon only), so the

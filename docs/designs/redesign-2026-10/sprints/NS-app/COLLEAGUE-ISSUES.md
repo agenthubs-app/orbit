@@ -29,3 +29,27 @@
   1. 合并后，主机正在做的页面门禁要用新的 kit 复跑（logo 区域会变）。
   2. **Web 没有换**（`repos/orbits` 同事机不许改）：Web 的 `orbit-ns/kit` 副本和 Web 外壳仍是旧 logo，需要主机或 Web 会话跟进。
   3. 桌面图标要重编开发包 / 正式包才生效。
+
+## 5. 「Task」按语言改名：日 タスク / 中 任务 / 英 Task（2026-12-03，用户决定）
+- 用户：「Task 用日文表示」「只对日文版的改，中文版是任务，英文版就是 task」。
+- **用户破例批准改共用文案**（选「两边一起改」）：`repos/orbits/shared/copy/{ja,zh}.ts` 的 `nav.task` → タスク / 任务，App 镜像 `src/api/copy/{ja,zh}.ts` 同步（逐字节一致，copy-sync 测试过）。en 不变。
+- 设计稿：`kit/kit.js`（TABS / SIDE）+ ja-web-mobile / ja-web-desktop 共 33 个文件 182 处 Task → タスク；三语稿 38 个文件（日文原文 → タスク，翻译表 zh → 任务，en 不动）。
+- App 文案：`src/i18n/ja/*` 5 个文件 → タスク，`src/i18n/zh/*` 5 个文件 → 任务；fixtures 3 个（home / inbox / iorbit 的日文样例）。
+- 测试期望改了：App `skeleton-japanese`、`task-container`、`ink-signal-shell`；Web `copy-qa/shared-copy`、`ui/orbit-2026-shell`、`ui/orbit-2026-ui-render`、`pages/app-tasks-container`。Web 那 4 个 45 项中 44 过，唯一失败「old signed-in top bar … no references left」撤掉本改动后同样失败（原有）。
+- **请主机注意**：Web 页面里如果还有写死的「Task」日文/中文文字（不走 shared copy 的），需要 Web 会话自查；合并后带 Tab 栏的页面门禁要按新设计稿复跑。
+
+## 6. E3b 封面拖动调焦点未做（2026-12-04） — **已做（E3c，286f5e8cf）**
+
+App 建活动上传封面时 focusY 固定 0.5。Web NS 表单可在封面上拖动调整（`repos/orbits/app/(app)/app/orbit-ns/host/form/form-live.ts` `cropCover` / `dragFocus`）。画板无可见入口，门禁不受影响。计划在 E4 之后由我补上（PanResponder，同 Web 的 dragFocus 算法）。
+
+## 7. レポート多行计划贡献要共用契约补字段（2026-12-04，E4c）
+
+画板 72–74「自分の視点」按计划列出多行贡献。Web 的报告响应已有 `contributions` / `hasPlan`，App 的契约副本 `src/api/contract/host-console.ts` 只有旧的单项字段。App 不改 `src/api/**`，所以真实页现在只显示单项，多行只在 showcase 出现。**请主机**同步契约 / schema 副本后告诉我，我把真实页接上。
+
+## 8. 首次公开：活动版本和申込フォーム revision 不能一起校验（2026-12-04，E4c）
+
+App 申込設定第一次公开时，先用活动版本发布活动，再用 setup revision 公开表单，是两次请求。中间如果有人改了表单，第二步会报冲突并保留草稿，不会写坏数据，但活动已经公开了。要做到一次请求原子校验，需要共用侧扩展活动发布接口（带上表单 revision）。**请主机**决定要不要扩。
+
+## 9. 门禁看不出行内粗体（2026-12-04，E4c 复核发现）
+
+E4c 的 4 处行内粗体（「1件」「半分」「4割」及真实页的「{n}件」）App 画成了常规字重，门禁仍 PASS：[raster] 归因只比位移和墨点数，粗细差几个百分点的墨点被当成栅格差。我是看三联图才发现的，已修（`NsText` 的标点压缩只处理直接的字符串子节点，所以粗体段要用数组而不是 Fragment 传入）。**以后每批复核都要对照画板源码里的 `<b>` 逐处看截图**；门禁脚本以后最好加一条墨点比 / 笔画宽度阈值（共用工具，未改）。

@@ -82,7 +82,7 @@ async function open(t: { after: (fn: () => Promise<void>) => void }, params: Rec
     window.shellFixture=${JSON.stringify({ path: "/task", params, navigation: [] , paramsDelay })};
   </script></body></html>`);
   await page.addScriptTag({ content: script });
-  await page.getByRole("tablist", { name: "Task" }).waitFor();
+  await page.getByRole("tablist", { name: "タスク" }).waitFor();
   return page;
 }
 

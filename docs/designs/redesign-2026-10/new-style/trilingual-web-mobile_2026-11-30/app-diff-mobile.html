@@ -71,7 +71,7 @@
       <tr><td>复制 / 电话 / 邮件 / 分享</td><td>复制按钮 + mailto / tel</td><td>系统剪贴板 + 触感反馈；直接拨号 / 打开邮件 App；分享用系统分享面板</td></tr>
       <tr><td>键盘</td><td>浏览器处理</td><td>输入框被遮挡时整页上移；底部操作条贴在键盘上方</td></tr>
       <tr><td>字体</td><td>Noto Sans JP / Inter</td><td><b>与 Web 相同</b>：App 内置 Noto Sans JP（日文）+ Noto Sans SC（中文）+ Inter（数字 / 英文），字重只打 400 / 600（11-30 用户定：系统字 Hiragino 偏宽、常规偏细、粗体偏重，看着丑）；不用系统字</td></tr>
-      <tr><td>下拉刷新</td><td>无</td><td>一级列表（人脈 / 受信箱 / Task / イベント）支持下拉刷新</td></tr>
+      <tr><td>下拉刷新</td><td>无</td><td>一级列表（人脈 / 受信箱 / タスク / イベント）支持下拉刷新</td></tr>
       <tr><td>名刺スキャン</td><td>上传照片</td><td>原生相机取景（下方画板 1），连续拍、自动对齐与快门</td></tr>
       <tr><td>权限</td><td>无</td><td>相机 / 通知 / 通讯录：先显示自家说明，再弹系统对话框（画板 2、3）；被拒后在 設定 里给「設定を開く」</td></tr>
       <tr><td>推送</td><td>无</td><td>锁屏通知（画板 4）；点开直接到对应页面；「内容を隠す」时只写「新しい通知があります」</td></tr>
@@ -86,7 +86,7 @@
 {
 const I = (n) => ic(n);
 const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
-const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
+const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
 const SHELL = `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3">${I('search')}</span><span class="ib3">${I('inbox')}<span class="dot"></span></span><span class="avM xs self">佐</span></div>`;
 const V = (x) => `<div class="mw-v">${x}</div>`;
 const SHEET = (t, sub, inner, ft) => `<div class="mw-ovl"></div><div class="mw-sheet"><span class="gr"></span><div class="sh"><div class="t"><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div><span class="sp"></span><span class="ib3 xs">${I('x')}</span></div>${inner}${ft ? `<div class="mw-btns w">${ft}</div>` : ''}</div>`;

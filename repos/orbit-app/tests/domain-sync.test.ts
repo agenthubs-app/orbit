@@ -6,9 +6,9 @@ import { join } from "node:path";
 import test from "node:test";
 
 const appRoot = new URL("..", import.meta.url).pathname;
-const dictionaryFiles = ["business-categories.ts", "industries.ts", "language.ts"];
+const dictionaryFiles = ["business-categories.ts", "host-question-library.ts", "industries.ts", "language.ts"];
 
-test("运行时字典仅同步业务细类、行业和语言，且与服务端逐字一致", () => {
+test("运行时字典仅同步业务细类、行业、语言和申込质问集，且与服务端逐字一致", () => {
   const sourceDir = join(appRoot, "..", "orbits", "shared", "domain");
   const copyDir = join(appRoot, "src", "api", "domain");
   assert.equal(existsSync(copyDir), true, "运行 npm run sync:contract 同步受控字典");
@@ -34,6 +34,7 @@ test("同步命令不会复制未授权的 domain 文件，并清理过期副本
   writeFileSync(join(source, "contract", "index.ts"), "export type Identifier = string;\n");
   writeFileSync(join(source, "api-schema", "sample.ts"), "export const version = 1;\n");
   writeFileSync(join(source, "domain", "industries.ts"), "export const INDUSTRY_IDS = ['other'] as const;\n");
+  writeFileSync(join(source, "domain", "host-question-library.ts"), "export const HOST_QUESTION_MAX = 5;\n");
   writeFileSync(join(source, "domain", "language.ts"), "export const ORBIT_LANGUAGES = ['zh'] as const;\n");
   // 2026-11-28：业务细类目录（匹配资料「公司做什么」）也同步。
   writeFileSync(join(source, "domain", "business-categories.ts"), "export const BUSINESS_CATEGORIES = [] as const;\n");

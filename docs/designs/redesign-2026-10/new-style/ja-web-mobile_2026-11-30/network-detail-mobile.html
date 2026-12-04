@@ -51,7 +51,7 @@ const XP = {
 };
 const J = (n) => XP[n] ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${XP[n]}</svg>` : ic(n);
 const SB = `<div class="mw-sb"><span>9:41</span><i></i></div>`;
-const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'Task']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
+const TAB = (on) => `<nav class="mw-tab">${[['home', 'ホーム'], ['users', '人脈'], ['sparkle', 'iOrbit'], ['calendar', 'イベント'], ['task', 'タスク']].map(([i, l]) => `<a class="${on === i ? 'on' : ''}">${I(i)}${l}</a>`).join('')}</nav>`;
 const SHELL = `<div class="mw-shell"><span class="lg">O</span><span class="sp"></span><span class="ib3">${I('search')}</span><span class="ib3">${I('inbox')}<span class="dot"></span></span><span class="avM xs self">佐</span></div>`;
 /* 二级页顶栏：.mw-nav（‹ 上一页名）+ 页名 .mw-top */
 const BACK = (t) => `<div class="mw-nav"><span class="bk">${I('left')}${t}</span></div>`;
@@ -243,7 +243,7 @@ const A3B = page('人脈分析', '投資・金融', '74人 · 人脈分析から
 const cd = (a, n, c, w, btns) => `<div class="mw-row"><span class="avM m">${a}</span><div class="m"><b>${n} <span>${c}</span></b><div class="s"><span>${w}</span></div></div><span class="r">${btns}</span></div>`;
 const A4 = page('人脈', '人脈分析', '286人 · 11/28 更新', ATABS(1) + CTX + `
   <div class="card mw-list"><div class="ch"><b>今週やること</b><span class="cnt3">3</span><span class="sp"></span><span>プランから</span></div>
-    ${[['伊藤 直子さんに購買担当の紹介を頼む', 'Step 2 · 期限 12/3'], ['陳 婷さんへ近況の連絡', 'Step 3 · 161日 連絡なし'], ['小林 誠さんをプランに当てはめるか決める', 'Step 3 · 確認待ち']].map(([t, s]) => `<div class="mw-row t wrap"><span class="ck"></span><div class="m"><b>${t}</b><div class="s"><span>${s}</span></div></div><span class="btn3 xs">${I('plus')}Task</span></div>`).join('')}
+    ${[['伊藤 直子さんに購買担当の紹介を頼む', 'Step 2 · 期限 12/3'], ['陳 婷さんへ近況の連絡', 'Step 3 · 161日 連絡なし'], ['小林 誠さんをプランに当てはめるか決める', 'Step 3 · 確認待ち']].map(([t, s]) => `<div class="mw-row t wrap"><span class="ck"></span><div class="m"><b>${t}</b><div class="s"><span>${s}</span></div></div><span class="btn3 xs">${I('plus')}タスク</span></div>`).join('')}
   </div>
   <div class="card mw-list"><div class="ch"><b>事業会社の購買担当</b><span class="ptag goal">Step 2</span><span class="sp"></span></div>
     <div class="mw-stack"><div class="mw-stack s"><div class="mw-big m"><b>1</b><small>/ 3 人</small></div>${pips(3, 1)}</div>
@@ -349,7 +349,7 @@ const B6 = full('連絡する', '相手の Orbit 受信箱に届きます', `
     <div class="mw-ul n">${['12/2（水）10:00 – 10:30', '12/3（木）14:00 – 14:30', '12/4（金）11:30 – 12:00'].map((t, k) => `<div><i>${k + 1}</i><div class="num">${t}</div></div>`).join('')}</div></div>`,
   BAR(`<span class="btnS">キャンセル</span><span class="btnP">${I('send')}送信</span>`, `${I('calendar')}相手が時間を選ぶと確定し、双方のカレンダーに入ります`));
 
-/* 候補の時間：日期选择器 .mw-dp（与 Task › 日程提案 同一个组件） */
+/* 候補の時間：日期选择器 .mw-dp（与 タスク › 日程提案 同一个组件） */
 const DPK = (() => { const free = [1, 2, 3, 4, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18]; const picked = { 2: 1, 3: 1, 4: 1 };
   const head = ['日', '月', '火', '水', '木', '金', '土'].map((w) => `<span class="w">${w}</span>`).join('');
   const cells = Array.from({ length: 2 }, () => '<span></span>').join('') + Array.from({ length: 31 }, (_, i) => { const d = i + 1; const cls = [d === 3 ? 'pk' : '', free.includes(d) ? 'free' : 'off', picked[d] ? 'has' : ''].join(' '); return `<span class="${cls}">${d}</span>`; }).join('');
@@ -600,7 +600,7 @@ const BOARDS = [
   ['交流を記録 · 从人物ページ', '入口：人物ページ › やりとり 卡标题行「＋ 交流を記録」。弹窗 → 整页：对象预览（右侧 最後のやりとり 10/14 メール）→ 方法 / 日付 卡 → 話したこと 卡（电脑版相手 / 自分 两栏 → 上下分组，chip 32 高）→ 補足 → 常驻「記録される内容」', B4],
   ['交流を記録 · 从人脈一级页（先选相手 · 当天有活动 · 资料不全）', '入口：人脈 › 加人入口「交流を記録」。同一整页；相手 = 对象预览 +「相手を変える」XS；选 イベントで 出当天活动 chip；双方资料无 chip → 浅灰提示 +「プロフィールを整える ›」', B5],
   ['連絡する · メッセージ（已插入候选时间）', '入口：人物ページ › 头卡「連絡する」。弹窗 → 整页：对象预览 + 走哪条路的 Tag（メッセージ）→ 正文 → 候補の時間卡（修正 / 外す）；底部操作条上方一行说明「相手が時間を選ぶと確定…」', B6],
-  ['候補の時間を選ぶ · 整页', '入口：連絡する ›「候補の時間を入れる」/ 候補卡「修正」。L 弹窗 → 整页：所要時間 / 形式 两行分段，下面 = 日期选择器卡（与 Task › 日程提案 同一个）：月历（有空的日子正文色、小点 = 已选候补，没空 = 灰；选中日 = 主色圆）→ 当天空き時間 时间格 → 「選んだ候補」可删 chip；「3 件を挿入」在操作条', B7],
+  ['候補の時間を選ぶ · 整页', '入口：連絡する ›「候補の時間を入れる」/ 候補卡「修正」。L 弹窗 → 整页：所要時間 / 形式 两行分段，下面 = 日期选择器卡（与 タスク › 日程提案 同一个）：月历（有空的日子正文色、小点 = 已选候补，没空 = 灰；选中日 = 主色圆）→ 当天空き時間 时间格 → 「選んだ候補」可删 chip；「3 件を挿入」在操作条', B7],
   ['連絡する · メールの下書き', '入口：人脈 / 人物ページ「連絡する」（对方是名刺联系人）。整页：对象预览 + Tag（メールの下書き）→ 宛先 / 件名 / 本文（候选时间写成文字）→「時間を選び直す」；操作条 = コピー / メールアプリで開く（次要按钮随字宽，主按钮撑满）', B8],
   ['共有する項目 · 底部面板', '入口：人物ページ ⋯ ›「共有する項目」。S 弹窗 → 底部面板：对象预览 + 复选项（40 高）+ 一句说明 + キャンセル / 保存', B9, 1],
   ['つながりを解除 · 确认', '入口：人物ページ ⋯ ›「つながりを解除」。确认 → 底部面板：对象预览（やりとり 3件）+ 三条后果 + 复选「名前と会社だけ…」；最后一步主色「つながりを解除する」', B10, 1],

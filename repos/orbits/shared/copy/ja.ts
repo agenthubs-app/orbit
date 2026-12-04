@@ -10,7 +10,7 @@ export const ja = {
     network: "人脈",
     iorbit: "iOrbit",
     events: "イベント",
-    task: "Task",
+    task: "タスク",
     inbox: "受信箱",
     host: "主催",
     settings: "設定",

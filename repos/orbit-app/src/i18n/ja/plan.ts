@@ -55,7 +55,7 @@ export const plan = {
   "plan.flow.offlineTitle": "オフラインでは見られません",
   "plan.flow.loadFailedBody": "入力した内容は保存されています。もう一度お試しください。",
   "plan.flow.plannedTitle": "このプランは確定済みです",
-  "plan.flow.plannedBody": "Task の「プラン」から進められます。",
+  "plan.flow.plannedBody": "タスクの「プラン」から進められます。",
   "plan.flow.drafting": "あなた · チーム · 目的の 3つを、まとめて下書きしています…",
   "plan.flow.reading": "読んでいるもの",
   "plan.reading.profile": "プロフィール",

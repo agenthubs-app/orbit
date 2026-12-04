@@ -1,6 +1,6 @@
 {
  "タスクに追加しますか？": {
-  "zh": "加入 Task 吗？",
+  "zh": "加入任务吗？",
   "en": "Add this to Task?"
  },
  "今はしない": {
@@ -8,7 +8,7 @@
   "en": "Not now"
  },
  "タスクに追加": {
-  "zh": "加入 Task",
+  "zh": "加入任务",
   "en": "Add to Task"
  },
  "確認待ち": {
@@ -20,7 +20,7 @@
   "en": "Running"
  },
  "すべてのタスク": {
-  "zh": "查看全部 Task",
+  "zh": "查看全部任务",
   "en": "See all in Task"
  },
  "もう一度試す": {
@@ -64,11 +64,11 @@
   "en": "Retry"
  },
  "1 · タスク提案（1 件）": {
-  "zh": "1 · Task 建议（1 项）",
+  "zh": "1 · 任务建议（1 项）",
   "en": "1 · Task suggestion (1 item)"
  },
  "回答の中で「これをタスクにしますか？」と聞くとき": {
-  "zh": "回答中询问「要把这件事加入 Task 吗？」时",
+  "zh": "回答中询问「要把这件事加入任务吗？」时",
   "en": "When an answer asks “Add this to Task?”"
  },
  "山本 彩さんに DD 資料を再送": {
@@ -80,11 +80,11 @@
   "en": "Due today · network follow-up"
  },
  "2 · タスク提案（まとめて）": {
-  "zh": "2 · Task 建议（批量）",
+  "zh": "2 · 任务建议（批量）",
   "en": "2 · Task suggestions (batch)"
  },
  "複数のタスクを一度に提案するとき。1 件ずつでも、まとめてでも追加できる": {
-  "zh": "一次建议多项 Task 时。可以逐项添加，也可以一起添加",
+  "zh": "一次建议多项任务时。可以逐项添加，也可以一起添加",
   "en": "When several Task items are suggested at once. Add them one by one or all together"
  },
  "3 件": {
@@ -181,7 +181,7 @@
   "en": "After confirming. Only the result and a way to get there"
  },
  "タスクを 3 件追加しました": {
-  "zh": "已加入 3 项 Task",
+  "zh": "已加入 3 项任务",
   "en": "Added 3 items to Task"
  },
  "6 · 失敗": {
@@ -225,7 +225,7 @@
   "en": "Hi 伊藤, thank you for taking the time to meet the other day. On the manufacturing sales channels you mentioned, here are some materials that may help…"
  },
  "8 · 確認待ちの予定（タスク / メモ / イベントも同じ形）": {
-  "zh": "8 · 待确认的日程（Task / 笔记 / 活动 同样形式）",
+  "zh": "8 · 待确认的日程（任务 / 笔记 / 活动 同样形式）",
   "en": "8 · Pending event (Task, notes and events look the same)"
  },
  "1 件だけ新しく作るとき": {
@@ -241,7 +241,7 @@
   "en": "Wed 12/3 14:00–14:30 · Online"
  },
  "9 · 定期タスク（作る前）": {
-  "zh": "9 · 定期 Task（创建前）",
+  "zh": "9 · 定期任务（创建前）",
   "en": "9 · Recurring Task (before creating)"
  },
  "毎週・毎月、自動でやることを提案するとき": {
@@ -249,7 +249,7 @@
   "en": "When suggesting something to run automatically every week or month"
  },
  "定期タスク「毎週の振り返り」": {
-  "zh": "定期 Task「每周回顾」",
+  "zh": "定期任务「每周回顾」",
   "en": "Recurring Task “Weekly recap”"
  },
  "毎週月曜 9:00": {
@@ -269,11 +269,11 @@
   "en": "Confirm and start"
  },
  "10 · 定期タスクの結果": {
-  "zh": "10 · 定期 Task 的结果",
+  "zh": "10 · 定期任务的结果",
   "en": "10 · Recurring Task result"
  },
  "定期タスクが動いたあと（受信箱にも同じものが届く）": {
-  "zh": "定期 Task 运行后（收件箱也会收到同样内容）",
+  "zh": "定期任务运行后（收件箱也会收到同样内容）",
   "en": "After a recurring Task runs (the same arrives in your inbox)"
  },
  "11/24 の回": {
@@ -297,7 +297,7 @@
   "en": "CFO Night 12/11 · 第5回 交流会 12/6"
  },
  "このタスクを管理": {
-  "zh": "管理这个 Task",
+  "zh": "管理这个任务",
   "en": "Manage this Task"
  },
  "11 · 人の候補": {
@@ -496,8 +496,8 @@
   "zh": "回答末尾 1 行，说明依据了什么",
   "en": "One line at the end of an answer: what it was based on"
  },
- "参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」": {
-  "zh": "参考：人脉 3 人 · Task 5 项 · 笔记「6/21 交流会」",
+ "参照：人脈 3 人 · タスク 5 件 · メモ「6/21 交流会」": {
+  "zh": "参考：人脉 3 人 · 任务 5 项 · 笔记「6/21 交流会」",
   "en": "Sources: 3 people · 5 Task items · note “6/21 交流会”"
  },
  "山": {

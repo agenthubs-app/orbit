@@ -1,4 +1,4 @@
-# 同事机进度（App 新风格）· 截至 2026-12-03 22:40
+# 同事机进度（App 新风格）· 截至 2026-12-04 08:00
 
 > 同事机 = 另一台 Mac mini 上的协调会话（Claude 协调 + Codex 执行 + Claude 独立复核）。范围和顺序以 `COLLEAGUE-HANDOFF-2026-12-03.md` §2 / §2b 为准。
 > 本文件每批做完更新一次。环境：Xcode 26.6 / iOS 26.4 模拟器（iPhone 16e，ja-JP），没有 iOS 27。
@@ -11,12 +11,19 @@
 | E2 起步・公开页・帮助・全局 | auth-host 24–30 | 46/46，108 条 ≤1px | `/start`、`/o/[slug]`、`/help`、`[...legacy]` 404、`/maintenance` 已切 | 49e62dc2e · b33db0a5a · 0288337a5 |
 | E3 主催列表・作成画面 | auth-host 41–46 | 52/52，119 条 ≤1px | `/events/center` 已切；`/events/center/new` 待 E3b | e2cb4d525 · 13d80c1a2 · 8851e907b · 5a0197230 |
 | 换新 logo（用户要求） | 共用层 + kit + 桌面图标 | 12 套复跑；34 个未过区域在旧 logo 下逐条相同 → 与 logo 无关 | — | f25eeadf7（`reports/LOGO-REPORT.md`） |
+| Task 按语言改名（用户要求） | kit + 日文稿 + 三语稿 + 共用 `nav.task` | 17 套复跑；只多出 Task 页浅色标签栏 2 区，3x 全 ≤1px 已归因；其余与 logo 基线相同 | — | fedc42697 |
+| E3b 建活动写路径 | auth-host 44–46 | 52/52，117 条 ≤1px | `/events/center/new` 已切为原生表单；主催列表「イベントを作成」直进 | 0fb045327 · a6ef10a22 · a07090830 · 69a1aecc5 |
+| E4a 運営概要・マッチング | auth-host 47–59 | 58/58，198 条 ≤1px | `/events/[id]/operations` 概要・マッチング段已切，其余段暂用旧页 | 287064adf · ec270fd62 · 379933aa9 · 2fae67b0d |
+| E4b 参加者・受付（View） | auth-host 60–67 | 46/46，228 条 ≤1px | `?seg=people` 已切 | 0e44077e7 · b31048619 · 7cf05e15a · f841f0436 |
+| E4b2 受付真实入口 | auth-host 65–67 | 24/24，132 条 ≤1px | `/operations/check-in` 已切（local-first 不变，`useHostCheckIn` 共用） | 5b04e4e0a · 270730cd4 |
+| E4c 申込設定・レポート・共同運営者・主催者ページ | auth-host 68–77 | 54/54，158 条 ≤1px | `?seg=setup`、`?seg=report` 已切；共同運営者改整页 `/operations/cohosts`；主催者ページ只做画面，入口仍 PC | 56c5ba361 · dd8b4d8e8 |
+| E3c 封面拖动调位置（ISSUES #6） | auth-host 44–46（像素不变） | 24/24 + 主催列表回归 28/28，≤1px | 建活动手选新封面可上下拖，上传带 focusY | 286f5e8cf · 复核提交 |
 
 各批复核细节见 `reports/E1-REPORT.md`、`E2-REPORT.md`、`E3-REPORT.md` 末尾「协调者复核」。
 
-## 进行中（未提交）
+## 进行中
 
-- **Task 按语言改名**（用户 12-03 定：日 タスク / 中 任务 / 英 Task）。设计稿（kit + 日文稿 33 个文件 + 三语稿 38 个文件）、App ja/zh 文案、共用文案 `nav.task`（用户破例批准 App + Web 一起改）、相关测试已改。App 156 项、Web 45 项相关测试过（Web 唯一失败为原有）。**17 套门禁待重跑**，过了再提交。详见 `COLLEAGUE-ISSUES.md` 第 5 条。
+- **N1 截断省略号根因（共用层）**：改完要把所有已完成套件复跑一遍。
 
 ## 已定的产品决定
 
@@ -29,16 +36,12 @@
 
 iOS 26.4 上主机的 home / events / task / inbox / task-todo 有 34 个区域未过（底部 Tab 图标 1px、截断省略号待 N1 等），主机按 iOS 27 归因。N1 修完会再看。
 
-## 接下来（按 §2b）
+## 接下来（按 §2b 12-04 00:10 对半分）
 
-1. Task 改名：门禁复跑 → 提交。
-2. E3b 建活动写路径 → E4 運営 47–77。
-3. N1 省略号根修（共用层，复跑所有已完成套件）。
-4. C4 Task プラン・メモ续做。
-5. D1 検索・iOrbit、D2b 全局状态 overlays 31–40（D3 / D2a / D4 / A2 / C5 已归主机，跳过）。
-6. B1 イベント詳細・参加登録 → B 13–26、40–45 → F App 独有 1–8 → 第 8 项先问李。
-7. 全部做完、主机通知后再打 TestFlight 包。
+我的顺序：**Task 改名 → E3b → E4 運営 47–77 → N1 → C4 续做 → D1 → D2b**。
+主机：D2a → D4 → A2 → C5 → B1 → B 13–26 → B 40–45 → F（B 组、F 已归主机，我跳过）。顺 8 仍先问李。谁先做完，在交接文档 §2b 写一句，再从对方队尾拿。
+全部做完、主机通知后再打 TestFlight 包。
 
 ## 问题清单
 
-见 `COLLEAGUE-ISSUES.md`（1 APP_ROUTES 排序〔已按 12-03 新写法作废〕· 2 coord run.sh 在 bash 3.2 · 3 环境差 · 4 logo · 5 Task 改名）。
+见 `COLLEAGUE-ISSUES.md`（1 APP_ROUTES 排序〔已按 12-03 新写法作废〕· 2 coord run.sh 在 bash 3.2 · 3 环境差 · 4 logo · 5 Task 改名 · 6 封面拖动 · 7 报告契约字段 · 8 首发原子校验 · 9 门禁看不出粗体）。

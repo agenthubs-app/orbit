@@ -39,7 +39,7 @@ export function nsInboxFixture(board: number): NsInboxData {
 export const nsInboxDetailFixture: NsNotifDetailView = {
   id: "n1", icon: "clock", title: "高橋 美咲さんとの面談まで 30 分", kind: "リマインダー", tone: "todo",
   why: "オンライン · 14:00 から · 期限 · 今日 14:00",
-  source: { icon: "calendar", text: "予定「高橋 美咲さんと面談」· Task カレンダー" },
+  source: { icon: "calendar", text: "予定「高橋 美咲さんと面談」· タスク カレンダー" },
   buttons: [{ key: "snooze", label: "1時間後", primary: false }, { key: "read", label: "対応済みにする", primary: false }, { key: "open", label: "面談の準備を開く", primary: true }],
   legacy: false,
 };

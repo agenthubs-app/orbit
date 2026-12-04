@@ -415,7 +415,7 @@
   "src": "desktop"
  },
  "会話内で追加したタスクや予定は削除されません。": {
-  "zh": "在对话中添加的 Task 和日程不会被删除。",
+  "zh": "在对话中添加的任务和日程不会被删除。",
   "en": "Tasks and events added in this chat won't be deleted.",
   "src": "desktop"
  },
@@ -450,7 +450,7 @@
   "src": "desktop"
  },
  "タスクに追加": {
-  "zh": "加入 Task",
+  "zh": "加入任务",
   "en": "Add to Task",
   "src": "desktop"
  },
@@ -509,8 +509,8 @@
   "en": "Confirm all 3",
   "src": "desktop"
  },
- "参照：人脈 3 人 · Task 5 件 · メモ「6/21 交流会」": {
-  "zh": "参考：人脉 3 人 · Task 5 项 · 笔记「6/21 交流会」",
+ "参照：人脈 3 人 · タスク 5 件 · メモ「6/21 交流会」": {
+  "zh": "参考：人脉 3 人 · 任务 5 项 · 笔记「6/21 交流会」",
   "en": "Sources: 3 people · 5 Task items · note “6/21 交流会”",
   "src": "desktop"
  },
@@ -580,7 +580,7 @@
   "src": "desktop"
  },
  "タスク · 1": {
-  "zh": "Task · 1",
+  "zh": "任务 · 1",
   "en": "Task · 1",
   "src": "desktop"
  },
@@ -675,7 +675,7 @@
   "src": "desktop"
  },
  "タスクに追加しますか？": {
-  "zh": "加入 Task 吗？",
+  "zh": "加入任务吗？",
   "en": "Add this to Task?",
   "src": "desktop"
  },
@@ -694,8 +694,8 @@
   "en": "Messages",
   "src": "desktop"
  },
- "Task 作成": {
-  "zh": "创建 Task",
+ "タスク 作成": {
+  "zh": "创建任务",
   "en": "Task created",
   "src": "desktop"
  },
@@ -709,8 +709,8 @@
   "en": "11/05 “I will follow up on the DD deck”",
   "src": "claude-390"
  },
- "Task「山本さんに資料を再送」": {
-  "zh": "Task「给山本重发资料」",
+ "タスク「山本さんに資料を再送」": {
+  "zh": "任务「给山本重发资料」",
   "en": "Task “Resend materials to 山本”",
   "src": "desktop"
  },
@@ -755,7 +755,7 @@
   "src": "desktop"
  },
  "すべてのタスク": {
-  "zh": "查看全部 Task",
+  "zh": "查看全部任务",
   "en": "See all in Task",
   "src": "desktop"
  },
@@ -885,7 +885,7 @@
   "src": "desktop"
  },
  "提案と下書きの作成は止まっています。タスク・予定・メモは通常どおり使えます。": {
-  "zh": "建议和草稿暂停生成。Task、日程和笔记照常可用。",
+  "zh": "建议和草稿暂停生成。任务、日程和笔记照常可用。",
   "en": "Suggestions and drafts are paused. Task, events and notes work as usual.",
   "src": "desktop"
  },
@@ -930,7 +930,7 @@
   "src": "desktop"
  },
  "承認したときだけタスクに": {
-  "zh": "你同意后才加入 Task",
+  "zh": "你同意后才加入任务",
   "en": "To Task only if approved",
   "src": "claude-390"
  },
@@ -1275,7 +1275,7 @@
   "src": "desktop"
  },
  "iOrbit が見つけた次の一手。承認したときだけタスクに": {
-  "zh": "iOrbit 找到的下一步，你同意后才加入 Task",
+  "zh": "iOrbit 找到的下一步，你同意后才加入任务",
   "en": "Next steps found by iOrbit, added to Task only if you approve",
   "src": "desktop"
  },
@@ -1490,7 +1490,7 @@
   "src": "desktop"
  },
  "タスクに追加しました": {
-  "zh": "已加入 Task",
+  "zh": "已加入任务",
   "en": "Added to Task",
   "src": "desktop"
  },
@@ -1859,8 +1859,8 @@
   "en": "This week's schedule",
   "src": "desktop"
  },
- "Task カレンダーの今週分": {
-  "zh": "Task 日历中本周的安排",
+ "タスク カレンダーの今週分": {
+  "zh": "任务日历中本周的安排",
   "en": "This week from the Task calendar",
   "src": "desktop"
  },
