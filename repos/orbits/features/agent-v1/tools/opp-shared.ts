@@ -12,7 +12,7 @@ import type { RecordView } from "../domains/types";
 import type { ReadInput } from "../../orbit-ai/data-query/read-contract";
 import { contactQueryOf, factView } from "./contacts";
 import { industryOf, placeOf, type ContactFact } from "./contact-query";
-import { scrubNotes } from "./person-facts";
+import { nameKey, scrubNotes } from "./person-facts";
 import { localWhen } from "./present";
 import { requireRecords, scheduleOccurrences, viewOf } from "./records";
 import { deniedOf, keepViews, localDay, type ToolTurn } from "./turn";
@@ -173,12 +173,13 @@ export function overdueDays(view: RecordView, turn: ToolTurn): number {
   return Math.max(1, Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / DAY_MS));
 }
 
-/** A to-do as one line: title, deadline or planned day, days overdue, follow-up or not. */
+/** A to-do as one line: title, deadline or planned day, days overdue or (within 7 days, not yet past) days left, follow-up or not. */
 export function todoLine(view: RecordView, turn: ToolTurn): Record<string, unknown> {
   const f = view.fields as Record<string, unknown>;
   const over = overdueDays(view, turn);
   return clean({
     due: localWhen(f.dueAt, turn.timeZone),
+    due_in_days: over ? undefined : dueInDays(view, turn),
     follow_up: f.source === "contact" ? true : undefined,
     overdue_days: over || undefined,
     planned_day: localWhen(f.plannedDate, turn.timeZone, false),
@@ -222,6 +223,91 @@ export function clip(value: unknown, max: number): string | undefined {
 /** A snippet of a record's text as the model may see it (contact methods masked), at most `max` characters. */
 export function snippet(text: string, max: number): string | undefined {
   return scrubNotes(text.replace(/\s+/gu, " "), {}, max);
+}
+
+/**
+ * D3: a record's text as the model may see it, complete enough to decide on — the whole text when it fits in `max`,
+ * else whole sentences around the first one `pick` accepts (the sentence after first, then the one before), with "…"
+ * where sentences were left out. A single sentence longer than `max` is the only thing ever cut inside a sentence.
+ */
+export function excerpt(text: string, pick: (sentence: string) => boolean, max: number): string | undefined {
+  const masked = scrubNotes(text, {}, 100_000);
+  if (!masked) return undefined;
+  const flat = masked.replace(/\s+/gu, " ").trim();
+  if (flat.length <= max) return flat;
+  const parts = sentencesOf(masked).map((part) => part.replace(/\s+/gu, " "));
+  if (!parts.length) return snippet(flat, max);
+  const at = Math.max(0, parts.findIndex(pick));
+  if (parts[at].length >= max) return snippet(parts[at], max);
+  let lo = at;
+  let hi = at;
+  let size = parts[at].length;
+  // the sentence after, then the one before, in turn, while they fit
+  for (let after = true; ; after = !after) {
+    const next = hi + 1 < parts.length ? parts[hi + 1].length + 1 : Infinity;
+    const prev = lo > 0 ? parts[lo - 1].length + 1 : Infinity;
+    const takeNext = size + next <= max && (after || size + prev > max);
+    if (takeNext) {
+      hi += 1;
+      size += next;
+    } else if (size + prev <= max) {
+      lo -= 1;
+      size += prev;
+    } else break;
+  }
+  return `${lo > 0 ? "… " : ""}${parts.slice(lo, hi + 1).join(" ")}${hi < parts.length - 1 ? " …" : ""}`;
+}
+
+/** Money, orders, contracts, investments, pilots: something is at stake in the sentence. */
+export const STAKE = /\$\s?\d|\d\s?(?:万|億|亿|千|k\b|m\b|million)|円|元|投资|融资|出资|订单|合同|签约|报价|下单|invest|fund|\bLP\b|deal|contract|order|pilot|budget|quote|契約|発注|見積|出資|受注|予算/iu;
+
+/**
+ * D3: contacts saved under the same name, by contact id — so one person's records are never read as another's. Each
+ * person gets the others of that name (ref + company): another person when the company differs, maybe the same person
+ * entered twice when it is the same or missing.
+ */
+export function sameNameIndex(contacts: readonly ContactFact[]): (fact: ContactFact) => Record<string, unknown>[] | undefined {
+  const byName = new Map<string, ContactFact[]>();
+  for (const fact of contacts) {
+    const key = nameKey(fact.name);
+    if (!key) continue;
+    byName.set(key, [...(byName.get(key) ?? []), fact]);
+  }
+  return (fact) => {
+    const others = (byName.get(nameKey(fact.name)) ?? []).filter((other) => other.row.id !== fact.row.id);
+    if (!others.length) return undefined;
+    return others.slice(0, 3).map((other) => clean({ company: other.company ?? undefined, ref: `contact:${other.row.id}`, same_person_maybe: !other.company || !fact.company || nameKey(other.company) === nameKey(fact.company) ? true : undefined }));
+  };
+}
+
+/**
+ * D3: a result's note (`note`, else the result's own) with the explanation of each optional field only when the field
+ * is in the result (an absent field costs nothing to explain).
+ */
+export function withLegend(result: Record<string, unknown>, note: string, legend: Record<string, string>): Record<string, unknown> {
+  const text = JSON.stringify(result);
+  // a field name starting with "_" is a suffix (owed_not_shown, cooling_not_shown…)
+  const lines = Object.entries(legend).filter(([field]) => text.includes(field.startsWith("_") ? `${field}":` : `"${field}":`)).map(([, line]) => line);
+  const base = note || (typeof result.note === "string" ? result.note : "");
+  return { ...result, note: [base, ...lines].filter(Boolean).join(" ") };
+}
+
+export const SAME_NAME_LEGEND = "same_name = other contacts saved under this name: different people (keep their records apart) unless same_person_maybe.";
+
+/** D3: people a list left out, by name and ref (never a bare count), as many as fit in `budget`; the rest counted. */
+export function namesLeft(facts: readonly ContactFact[], budget: number, extra: (fact: ContactFact) => Record<string, unknown> = () => ({})): { names: Record<string, unknown>[]; more: number } {
+  const { shown, left } = fitting(facts.map((fact) => clean({ name: fact.name, ref: `contact:${fact.row.id}`, ...extra(fact) })), budget);
+  return { more: left, names: shown };
+}
+
+/** D3: whole days from today until a to-do's deadline (or planned day) when that is within `days` and not past. */
+export function dueInDays(view: RecordView, turn: ToolTurn, days = 7): number | undefined {
+  const f = view.fields as Record<string, unknown>;
+  if (f.status === "completed" || overdueDays(view, turn) > 0) return undefined;
+  const day = typeof f.dueAt === "string" ? localDay(f.dueAt, turn.timeZone) : typeof f.plannedDate === "string" ? f.plannedDate : null;
+  if (!day) return undefined;
+  const left = Math.round((Date.parse(`${day}T00:00:00Z`) - Date.parse(`${localDay(turn.now, turn.timeZone)}T00:00:00Z`)) / DAY_MS);
+  return left >= 0 && left <= days ? left : undefined;
 }
 
 /** Sentences of a text (Chinese / Japanese full stops, ! ?, line breaks; English ". "). */

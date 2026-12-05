@@ -10,7 +10,7 @@ import type { RecordView } from "../domains/types";
 import type { ContactFact } from "./contact-query";
 import { catalogEvents, myEvents } from "./events";
 import type { Args } from "./records";
-import { allContacts, asDay, cardScansOf, clean, clip, contactText, eventIdsOf, fitting, fold, holds, keep, keepPerson, namesDay, noteFactsOf, OPP_CHARS, personLine, plansOf, scheduleIn, sentencesOf, shiftDay, snippet, termsOf, today, todoLine, todoPeople, todosIn, whenLine, type NoteFacts } from "./opp-shared";
+import { allContacts, SAME_NAME_LEGEND, withLegend, asDay, cardScansOf, clean, clip, contactText, eventIdsOf, excerpt, fitting, fold, holds, keep, keepPerson, namesDay, noteFactsOf, OPP_CHARS, overdueDays, personLine, plansOf, sameNameIndex, scheduleIn, shiftDay, snippet, termsOf, today, todoLine, todoPeople, todosIn, whenLine, type NoteFacts } from "./opp-shared";
 import { OPP_NOTES } from "./opp-text";
 import { oppFunction } from "./opp-shared";
 import { localWhen } from "./present";
@@ -81,8 +81,8 @@ function why(note: NoteFacts, event: RecordView, timeZone: string): string | und
   const title = typeof event.fields.title === "string" ? event.fields.title : "";
   const day = eventDay(event, timeZone);
   const words = topicWords(title);
-  const sentence = sentencesOf(note.text).find((item) => (day && namesDay(item, day)) || (title && fold(item).includes(fold(title))) || holds(item, words));
-  return snippet(sentence ?? note.text, 160);
+  // D3: the note whole when short, else whole sentences around the one about the event
+  return excerpt(note.text, (item) => Boolean((day && namesDay(item, day)) || (title && fold(item).includes(fold(title))) || holds(item, words)), 220);
 }
 
 async function eventBriefImpl(turn: ToolTurn, args: Args): Promise<Record<string, unknown>> {
@@ -146,6 +146,7 @@ async function eventBriefImpl(turn: ToolTurn, args: Args): Promise<Record<string
   const attendance = own.filter((view) => view.fields.kind === "attendance");
   const [contacts, notesRead] = await Promise.all([allContacts(turn), noteFactsOf(turn)]);
   const byId = new Map(contacts.map((fact) => [fact.row.id, fact]));
+  const sameName = sameNameIndex(contacts);
   const used = new Set<string>();
   const details: Record<string, unknown>[] = [];
   const budget = Math.floor((OPP_CHARS - 1_200 - listedOnly.length * 120) / Math.max(1, events.length));
@@ -158,10 +159,13 @@ async function eventBriefImpl(turn: ToolTurn, args: Args): Promise<Record<string
     related.sort((a, b) => b.note.written - a.note.written);
     for (const entry of related) used.add(entry.note.view.ref);
     const peopleIds = [...new Set(related.flatMap((entry) => entry.note.people))].filter((id) => byId.has(id));
+    // D3: what is open with each of them (to-dos about them, overdue or due soon first) goes with them into the meeting
+    const openAll = await todosIn(turn, "open");
     const people = peopleIds.map((id) => {
       const fact = byId.get(id)!;
       const notes = related.filter((entry) => entry.note.people.includes(id));
-      return { fact, item: clean({ ...personLine(fact), says: notes.slice(0, 2).map((entry) => clean({ on: localWhen(entry.note.day, turn.timeZone, false), ref: entry.note.view.ref, text: why(entry.note, event, turn.timeZone) })) }) };
+      const theirs = openAll.filter((todo) => todoPeople(todo).includes(id)).sort((a, b) => overdueDays(b, turn) - overdueDays(a, turn)).slice(0, 2);
+      return { fact, todos: theirs, item: clean({ ...personLine(fact), same_name: sameName(fact), says: notes.slice(0, 2).map((entry) => clean({ on: localWhen(entry.note.day, turn.timeZone, false), ref: entry.note.view.ref, text: why(entry.note, event, turn.timeZone) })), open_with_them: theirs.map((todo) => todoLine(todo, turn)) }) };
     });
     const loose = related.filter((entry) => !entry.note.people.some((id) => byId.has(id)));
     // the topic: notes holding the title's distinctive words, not already related
@@ -194,9 +198,11 @@ async function eventBriefImpl(turn: ToolTurn, args: Args): Promise<Record<string
       const added = contacts.filter((fact) => fact.addedAt && localDay(fact.addedAt, turn.timeZone) >= at && localDay(fact.addedAt, turn.timeZone) < end);
       afterPeople.push(...added);
       const newIds = new Set([...added.map((fact) => fact.row.id), ...peopleIds]);
+      // to-dos made since about the people of the event, and (D3) to-dos about no one made within the 3 days (entering cards, a recap)
       const open = openTodos.filter((todo) => {
         const created = typeof todo.fields.createdAt === "string" ? localDay(todo.fields.createdAt, turn.timeZone) : "";
-        return created >= at && todoPeople(todo).some((id) => newIds.has(id)) && !linkedTodos.includes(todo);
+        const people = todoPeople(todo);
+        return created >= at && !linkedTodos.includes(todo) && (people.some((id) => newIds.has(id)) || (!people.length && created < end));
       });
       // notes written on the day and the 3 days after that the links above did not find
       const lower = Date.parse(`${at}T00:00:00Z`) - 14 * 3_600_000;
@@ -207,12 +213,13 @@ async function eventBriefImpl(turn: ToolTurn, args: Args): Promise<Record<string
       afterViews.push(...open.slice(0, 8));
       const scans = await cardScansOf(turn);
       const batches = (scans?.batches ?? []).filter((batch) => typeof batch.created === "string" && localDay(batch.created, turn.timeZone) >= at && localDay(batch.created, turn.timeZone) < end);
-      const needs = await needsFor(turn, [...newIds].map((id) => byId.get(id)).filter((fact): fact is ContactFact => Boolean(fact)));
+      const cards = batches.flatMap((batch) => (Array.isArray(batch.cards_read) ? (batch.cards_read as Record<string, unknown>[]) : []));
+      const needs = await needsFor(turn, [...newIds].map((id) => byId.get(id)).filter((fact): fact is ContactFact => Boolean(fact)), cards);
       after = clean({
         contacts_added_within_3_days: added.slice(0, 12).map((fact) => personLine(fact)),
         card_scans_within_3_days: batches.slice(0, 3).map((batch) => clean({ cards: batch.cards, created: localWhen(batch.created, turn.timeZone, false), waiting_for_review: batch.waiting_for_review, cards_read: Array.isArray(batch.cards_read) ? (batch.cards_read as Record<string, unknown>[]).slice(0, 8).map((card) => clean({ company: card.company, name: card.name, title: card.title })) : undefined })),
         todos_since: open.slice(0, 8).map((todo) => todoLine(todo, turn)),
-        notes_written_after: writtenAfter.map((note) => clean({ on: localWhen(note.day, turn.timeZone, false), ref: note.view.ref, text: snippet(note.text, 140) })),
+        notes_written_after: writtenAfter.map((note) => clean({ on: localWhen(note.day, turn.timeZone, false), ref: note.view.ref, text: excerpt(note.text, () => false, 220) })),
         plan_needs_they_fit: needs.length ? needs : undefined,
       });
     }
@@ -228,7 +235,7 @@ async function eventBriefImpl(turn: ToolTurn, args: Args): Promise<Record<string
       todos_due_that_day: dueThatDay.map((todo) => todoLine(todo, turn)),
       people_on_notes: people.map((entry) => entry.item),
       notes_without_contacts: loose.slice(0, 4).map((entry) => clean({ how: entry.how, on: localWhen(entry.note.day, turn.timeZone, false), ref: entry.note.view.ref, text: why(entry.note, event, turn.timeZone) })),
-      topic_notes: topical.map((note) => clean({ on: localWhen(note.day, turn.timeZone, false), ref: note.view.ref, text: snippet(sentencesOf(note.text).find((sentence) => holds(sentence, words)) ?? note.text, 140) })),
+      topic_notes: topical.map((note) => clean({ on: localWhen(note.day, turn.timeZone, false), ref: note.view.ref, text: excerpt(note.text, (sentence) => holds(sentence, words) !== null, 200) })),
       after,
     });
     // fit this event in its share: drop topic notes, then people, from the end
@@ -238,7 +245,7 @@ async function eventBriefImpl(turn: ToolTurn, args: Args): Promise<Record<string
     }
     details.push(item);
     const shownRefs = JSON.stringify(item);
-    keep(turn, [event, ...attended, ...sameDay, ...otherEvents, ...related.map((entry) => entry.note.view), ...topical.map((note) => note.view), ...afterViews, ...linkedTodos.slice(0, 5), ...dueThatDay].filter((view) => shownRefs.includes(`"${view.ref}"`)));
+    keep(turn, [event, ...attended, ...sameDay, ...otherEvents, ...related.map((entry) => entry.note.view), ...topical.map((note) => note.view), ...afterViews, ...linkedTodos.slice(0, 5), ...dueThatDay, ...people.flatMap((entry) => entry.todos)].filter((view) => shownRefs.includes(`"${view.ref}"`)));
     for (const entry of people) if (shownRefs.includes(`"contact:${entry.fact.row.id}"`)) keepPerson(turn, entry.fact);
     for (const fact of afterPeople) if (shownRefs.includes(`"contact:${fact.row.id}"`)) keepPerson(turn, fact);
   }
@@ -246,7 +253,7 @@ async function eventBriefImpl(turn: ToolTurn, args: Args): Promise<Record<string
   const others = fitting(listedOnly.map((view) => clean({ ...whenLine(view, turn), yours: own.some((item) => item.id === view.id) ? true : undefined })), 1_500);
   keep(turn, listedOnly.slice(0, others.shown.length));
   turn.totals.push({ tool: "event_brief.events", total: events.length + listedOnly.length });
-  return clean({
+  return withLegend(clean({
     phase,
     window: asked ? undefined : { from: localWhen(from, turn.timeZone, false), to: localWhen(shiftDay(to, -1), turn.timeZone, false) },
     events: details,
@@ -254,6 +261,9 @@ async function eventBriefImpl(turn: ToolTurn, args: Args): Promise<Record<string
     just_outside_window: outside.length ? outside.map((view) => clean({ ...whenLine(view, turn), yours: own.some((item) => item.id === view.id) ? true : undefined })) : undefined,
     notes_capped: notesRead.capped ? "only the newest notes were read" : undefined,
     note: `${OPP_NOTES.event_brief} same_day.overlaps marks a clash with the event's time. people_on_notes come from the user's notes that link the event, name it or name its day (how); a public catalog event is not one the user registered for.`,
+  }), "", {
+    open_with_them: "open_with_them = open to-dos about that person.",
+    same_name: SAME_NAME_LEGEND,
   });
 }
 
@@ -272,8 +282,8 @@ async function nearWindow(turn: ToolTurn, own: readonly RecordView[], from: stri
   return unique.slice(0, 6);
 }
 
-/** Which active plan needs these people could fill (their title / company / notes field against a need's words). */
-async function needsFor(turn: ToolTurn, people: readonly ContactFact[]): Promise<Record<string, unknown>[]> {
+/** Which active plan needs these people (and, D3, the cards scanned since) could fill (their title / company / notes field against a need's words). */
+async function needsFor(turn: ToolTurn, people: readonly ContactFact[], cards: readonly Record<string, unknown>[] = []): Promise<Record<string, unknown>[]> {
   const plans = await plansOf(turn);
   const out: Record<string, unknown>[] = [];
   for (const plan of plans ?? []) {
@@ -281,7 +291,8 @@ async function needsFor(turn: ToolTurn, people: readonly ContactFact[]): Promise
     for (const need of (Array.isArray(plan.needs) ? plan.needs : []) as Record<string, unknown>[]) {
       const words = termsOf(String(need.need ?? ""), String(need.who ?? ""), Array.isArray(need.keywords) ? (need.keywords as string[]) : []);
       const fits = people.filter((fact) => holds(contactText(fact), words));
-      if (fits.length) out.push(clean({ plan: clip(plan.goal, 60), need: need.need, target: need.target, talked_count: need.talked_count, fits: fits.slice(0, 5).map((fact) => ({ name: fact.name, ref: `contact:${fact.row.id}` })) }));
+      const cardFits = cards.filter((card) => holds([card.name, card.company, card.title].filter((item) => typeof item === "string").join(" "), words)).slice(0, 3);
+      if (fits.length || cardFits.length) out.push(clean({ plan: clip(plan.goal, 60), need: need.need, target: need.target, talked_count: need.talked_count, fits: fits.slice(0, 5).map((fact) => ({ name: fact.name, ref: `contact:${fact.row.id}` })), cards_fit: cardFits.map((card) => clean({ company: card.company, name: card.name, title: card.title })) }));
     }
   }
   return out.slice(0, 6);
