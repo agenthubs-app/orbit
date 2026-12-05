@@ -10,7 +10,7 @@ import { placesOf } from "./contacts";
 import { industryOf, placeOf, type ContactFact } from "./contact-query";
 import { catalogEvents, myEvents } from "./events";
 import type { Args } from "./records";
-import { allContacts, cardScansOf, clean, clip, daysSince, fitting, fold, holds, keep, keepPerson, noteFactsOf, OPP_CHARS, ownTags, personLine, plansOf, sentencesOf, shiftDay, snippet, termsOf, today, whenLine, type NoteFacts } from "./opp-shared";
+import { allContacts, SAME_NAME_LEGEND, withLegend, cardScansOf, clean, clip, daysSince, excerpt, fitting, fold, holds, keep, keepPerson, namesLeft, noteFactsOf, OPP_CHARS, ownTags, personLine, plansOf, sameNameIndex, sentencesOf, shiftDay, snippet, termsOf, today, whenLine, type NoteFacts } from "./opp-shared";
 import { OPP_NOTES } from "./opp-text";
 import { oppFunction } from "./opp-shared";
 import { localWhen } from "./present";
@@ -21,9 +21,19 @@ const WEIGHT = { company: 2.5, industry: 2, note: 1.5, notes_field: 1, place: 0.
 interface Hit {
   fact: ContactFact;
   score: number;
-  matched: { where: string; text: string; ref?: string }[];
+  matched: { where: string; text: string; ref?: string; with?: string[] }[];
   notes: NoteFacts[];
   talked: boolean;
+  /** Matched only by the saved place (no goal word anywhere else). */
+  onlyPlace?: boolean;
+  /** In the asked place by their notes, not by the saved place. */
+  placeFrom?: "notes";
+}
+
+/** The other people a note is linked to (by name): a sentence on a shared note may be about one of them. */
+function othersOn(note: NoteFacts, fact: ContactFact, names: Map<string, string>): string[] | undefined {
+  const others = note.people.filter((id) => id !== fact.row.id && names.has(id)).map((id) => names.get(id)!);
+  return others.length ? others.slice(0, 3) : undefined;
 }
 
 /** Each field of the contact that holds a term, with the term's weight. */
@@ -75,23 +85,44 @@ async function peopleForGoalImpl(turn: ToolTurn, args: Args): Promise<Record<str
     list.push(note);
     notesBy.set(id, list);
   }
-  const local = contacts.filter(inPlace);
-  const hits: Hit[] = [];
+  // D3: with a place, someone saved elsewhere whose own notes tie them to the place counts too (marked place_from notes)
+  const placeInNotes = (fact: ContactFact) => Boolean(places && (notesBy.get(fact.row.id) ?? []).some((note) => holds(note.text, places.map(fold))));
+  const local = contacts.filter((fact) => inPlace(fact) || placeInNotes(fact));
+  const byName = new Map(contacts.map((fact) => [fact.row.id, fact.name]));
+  // first pass: what matched where, per person
+  const found: { fact: ContactFact; fields: ReturnType<typeof fieldHits>; notes: NoteFacts[]; words: Set<string> }[] = [];
   for (const fact of local) {
     const fields = fieldHits(fact, terms);
     const notes = (notesBy.get(fact.row.id) ?? []).filter((note) => holds(note.text, terms));
     if (!fields.length && !notes.length) continue;
-    let score = fields.reduce((sum, field) => sum + WEIGHT[field.where], 0) + Math.min(notes.length, 2) * WEIGHT.note;
-    // how many different terms matched (a fit on several words ranks above one word many times)
-    const all = [contactFields(fact), ...notes.map((note) => note.text)].join("\n");
-    score += terms.filter((term) => fold(all).includes(term)).length * 0.8;
+    const all = fold([contactFields(fact), placeOf(fact.row.payload) ?? "", ...notes.map((note) => note.text)].join("\n"));
+    found.push({ fact, fields, notes, words: new Set(terms.filter((term) => all.includes(term))) });
+  }
+  // D3: a word many matches share (a common title word) says little; a word only one or two records hold says much
+  const share = new Map<string, number>();
+  for (const item of found) for (const word of item.words) share.set(word, (share.get(word) ?? 0) + 1);
+  const rarity = (word: string) => Math.max(0.25, Math.log(1 + found.length / (share.get(word) ?? 1)) / Math.log(1 + found.length || 2));
+  const weightOf = (text: string) => Math.max(0, ...terms.filter((term) => fold(text).includes(term)).map(rarity));
+  const hits: Hit[] = [];
+  for (const { fact, fields, notes, words } of found) {
+    let score = fields.reduce((sum, field) => sum + WEIGHT[field.where] * weightOf(field.text), 0);
+    // a note's evidence: the matching note with the most specific words first, each note by its own words
+    const ranked = [...notes].sort((a, b) => weightOf(b.text) - weightOf(a.text) || b.at - a.at);
+    score += ranked.slice(0, 2).reduce((sum, note) => sum + WEIGHT.note * weightOf(note.text), 0);
+    // how many different words matched, each by how specific it is (a fit on several words ranks above one word many times)
+    score += [...words].reduce((sum, word) => sum + rarity(word) * 0.8, 0);
+    const onlyPlace = !notes.length && fields.every((field) => field.where === "place");
+    if (onlyPlace) score *= 0.5;
     const last = (notesBy.get(fact.row.id) ?? [])[0];
     if (last && daysSince(last.at, turn) <= 183) score += 1;
     if (fact.openTodos) score += 0.5;
+    const pick = (sentence: string) => holds(sentence, terms) !== null;
     hits.push({
       fact,
-      matched: [...fields.map((field) => ({ text: field.text, where: field.where })), ...notes.slice(0, 2).map((note) => ({ ref: note.view.ref, text: snippet(sentencesOf(note.text).find((sentence) => holds(sentence, terms)) ?? note.text, 130) ?? "", where: `note ${localWhen(note.day, turn.timeZone, false)}` }))],
-      notes,
+      matched: [...fields.map((field) => ({ text: field.text, where: field.where })), ...ranked.slice(0, 2).map((note) => clean({ ref: note.view.ref, text: excerpt(note.text, pick, 240) ?? "", where: `note ${localWhen(note.day, turn.timeZone, false)}`, with: othersOn(note, fact, byName) }))] as Hit["matched"],
+      notes: ranked,
+      onlyPlace,
+      placeFrom: places && !inPlace(fact) ? "notes" : undefined,
       score,
       talked: talkedIds.has(fact.row.id),
     });
@@ -105,16 +136,20 @@ async function peopleForGoalImpl(turn: ToolTurn, args: Args): Promise<Record<str
     const linked = hit.notes.map((note) => note.view.ref);
     for (const note of naming) if (!linked.includes(note.view.ref) && hit.matched.filter((item) => item.ref).length < 3) {
       hit.notes.push(note);
-      hit.matched.push({ ref: note.view.ref, text: snippet(sentencesOf(note.text).find((sentence) => fold(sentence).includes(name)) ?? note.text, 120) ?? "", where: `note naming them ${localWhen(note.day, turn.timeZone, false)}` });
+      hit.matched.push({ ref: note.view.ref, text: excerpt(note.text, (sentence) => fold(sentence).includes(name), 200) ?? "", where: `note naming them ${localWhen(note.day, turn.timeZone, false)}` });
     }
   }
   const fresh = hits.filter((hit) => !hit.talked);
   const counted = hits.filter((hit) => hit.talked);
+  const sameName = sameNameIndex(contacts);
   const line = (hit: Hit) => clean({
     ...personLine(hit.fact),
     fit: Math.round(hit.score * 10) / 10,
+    place_from: hit.placeFrom,
+    only_place_matched: hit.onlyPlace || undefined,
+    same_name: sameName(hit.fact),
     matched: hit.matched.slice(0, 4),
-    last_contact: latestOf(hit, notesBy, turn),
+    newest_note: latestOf(hit, notesBy, turn),
     open_todos: hit.fact.openTodos || undefined,
   });
 
@@ -148,34 +183,45 @@ async function peopleForGoalImpl(turn: ToolTurn, args: Args): Promise<Record<str
   }
   const goalEvents = eventsMatching(terms).filter((view) => !eventViews.includes(view));
   eventViews.push(...goalEvents);
+  const goalCards = named.length ? [] : cardsMatching(terms);
   const planFit = fitting(planOut, 2_400);
-  const freshFit = fitting(fresh.slice(0, limit).map(line), OPP_CHARS - 1_400 - JSON.stringify(planFit.shown).length - goalEvents.length * 150 - Math.min(counted.length, 5) * 120);
+  const freshFit = fitting(fresh.slice(0, limit).map(line), OPP_CHARS - 2_300 - JSON.stringify(planFit.shown).length - JSON.stringify(goalCards).length - goalEvents.length * 150 - Math.min(counted.length, 5) * 120);
   const shownHits = fresh.slice(0, freshFit.shown.length);
+  // D3: the weaker matches by name and where they matched (never a bare count: the person asked about may be one of them)
+  const left = namesLeft(fresh.slice(shownHits.length).map((hit) => hit.fact), 700, (fact) => ({ on: [...new Set(fresh.find((hit) => hit.fact === fact)!.matched.map((item) => item.where.split(" ")[0]))].join(", ") }));
   for (const hit of [...shownHits, ...counted.slice(0, 5)]) keepPerson(turn, hit.fact);
+  for (const hit of fresh.slice(shownHits.length, shownHits.length + left.names.length)) keepPerson(turn, hit.fact);
   keep(turn, [...shownHits.flatMap((hit) => [...hit.notes.map((note) => note.view), (notesBy.get(hit.fact.row.id) ?? [])[0]?.view]), ...eventViews]);
   turn.totals.push({ tool: "people_for_goal", total: fresh.length });
   if (places) turn.totals.push({ tool: "people_for_goal.in_place", total: local.length });
-  return clean({
+  return withLegend(clean({
     goal,
     searched_words: terms,
     place: place ? { asked: place, contacts_in_place: local.length } : undefined,
     matches_total: fresh.length,
     people: freshFit.shown,
-    not_shown: fresh.length > freshFit.shown.length ? `${fresh.length - freshFit.shown.length} weaker matches not shown` : undefined,
+    not_shown: left.names.length ? left.names : undefined,
+    not_shown_more: left.more ? `${left.more} more weaker matches` : undefined,
+    cards_waiting_review: goalCards.length ? goalCards : undefined,
     already_talked_to_for_plan: counted.slice(0, 5).map((hit) => clean({ name: hit.fact.name, ref: `contact:${hit.fact.row.id}`, company: hit.fact.company ?? undefined })),
     plan_needs: planFit.shown.length ? planFit.shown : undefined,
     events_next_30_days: goalEvents.length ? goalEvents.map((view) => whenLine(view, turn)) : undefined,
     notes_capped: notesRead.capped ? "only the newest notes were read" : undefined,
-    note: `${OPP_NOTES.people_for_goal} fit is code's score: title / company / industry / tags count most, a matching note counts, recent contact and open to-dos add a little. matched shows where each matched (the sentence for a note). Nobody here matched only by being in the account.`,
+  }), `${OPP_NOTES.people_for_goal} fit is code's score: where each word matched (title / company / industry / tags / notes) weighed by how specific the word is (one many people share counts little); recent contact and open to-dos add a little. matched shows where each matched (for a note the sentences around the match). newest_note = their newest note (whole unless shown in matched). Nobody here matched only by being in the account.`, {
+    with: "with = other people on that note (the sentence may be about them).",
+    not_shown: "not_shown = weaker matches by name and where they matched.",
+    only_place_matched: "only_place_matched = nothing but their saved place matched.",
+    place_from: "place_from notes = saved elsewhere; their notes tie them to the place.",
+    same_name: SAME_NAME_LEGEND,
   });
 }
 
-/** The newest note about a matched person (its date, and its gist when it is not one of the matching notes). */
+/** The newest note about a matched person: its date, and its text whole (up to 200 characters) when it is not one of the matching notes. */
 function latestOf(hit: Hit, notesBy: Map<string, NoteFacts[]>, turn: ToolTurn): Record<string, unknown> | string {
   const latest = (notesBy.get(hit.fact.row.id) ?? [])[0];
   if (!latest) return "none recorded";
   const shown = hit.matched.some((item) => item.ref === latest.view.ref);
-  return clean({ on: localWhen(latest.day, turn.timeZone, false), ref: latest.view.ref, gist: shown ? undefined : snippet(latest.text, 90) });
+  return clean({ on: localWhen(latest.day, turn.timeZone, false), ref: latest.view.ref, text: shown ? undefined : excerpt(latest.text, () => false, 200) });
 }
 
 function contactFields(fact: ContactFact): string {
