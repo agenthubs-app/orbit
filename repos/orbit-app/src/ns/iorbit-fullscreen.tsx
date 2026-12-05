@@ -2,7 +2,7 @@
 // 顶栏 52 = 会話の履歴 · 会话名（左右各留 104，一行省略号）· 额度圈 · ×；新会话 = 问候 + 建议叠放（顶栏下 180）；输入条贴底。
 // 历史 = 左抽屉 320（遮罩点了关）。数值照画板 getComputedStyle（scripts/visual/ns-dump.mjs）转写。
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AccessibilityInfo, Animated, Easing, LayoutAnimation, PanResponder, Platform, ScrollView, StyleSheet, UIManager, View, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
+import { AccessibilityInfo, Animated, Easing, Keyboard, LayoutAnimation, PanResponder, Platform, ScrollView, StyleSheet, UIManager, View, useWindowDimensions, type KeyboardEvent, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle } from "react-native-svg";
 
@@ -12,15 +12,43 @@ import { NsSkeletonRow } from "./components";
 import { NsSearchBox } from "./inbox-components";
 import { NsText } from "./NsText";
 import { createNsStyles } from "./theme";
-import { nsSize, nsTabBarBottom } from "./tokens";
+import { nsSize } from "./tokens";
 
 const px = (n: number) => n as IconSize;
 /** 顶栏高（.iof-hd）；状态栏下直接开始（.mw-v.iof padding-top 0）。 */
 export const NS_IOF_HEADER = 52;
 /** 内容块顶端 = 顶栏下 .mw-v gap 10 + margin-top 180。 */
 export const NS_IOF_BLOCK_TOP = NS_IOF_HEADER + 10 + 180;
-/** 输入条离底：画板 bottom 24（标签栏离底 14 的 +10）；App 按标签栏的对位基准（安全区 + 8）再 +10。 */
-export const nsIofDockBottom = (safeBottom: number) => nsTabBarBottom(safeBottom) + 10;
+/**
+ * 输入条底边离屏底。12-05 用户：对标 Claude / ChatGPT App——全屏层没有 Tab 栏，不再跟 Tab 栏挂钩：
+ * 静止 = 安全区底 + 8（16e 42pt；画板 bottom 24，已批准偏离，门禁 iorbit.json 的 dock 区按新位置比）；键盘弹出 = 键盘顶 + 8。
+ */
+export const nsIofDockBottom = (safeBottom: number, keyboard = 0) => (keyboard > 0 ? keyboard : safeBottom) + 8;
+
+/**
+ * 停靠键盘盖住屏底的高度（iOS；没有键盘 = 0）。变化时按系统键盘同一条曲线和时长做布局动画（与 KeyboardAvoidingView 同法），
+ * 所以输入条 / 列表底部留白跟着键盘一起上移、下移。Android 由系统 adjustResize 缩窗口，这里恒为 0。
+ */
+export function useNsIofKeyboard(): number {
+  const { height: winH } = useWindowDimensions();
+  const [kb, setKb] = useState(() => {
+    const m = Platform.OS === "ios" && Keyboard.isVisible() ? Keyboard.metrics() : undefined;
+    return m ? Math.max(0, winH - m.screenY) : 0;
+  });
+  const last = useRef(kb);
+  useEffect(() => {
+    if (Platform.OS !== "ios") return;
+    const sub = Keyboard.addListener("keyboardWillChangeFrame", (e: KeyboardEvent) => {
+      const next = Math.max(0, Math.round(winH - e.endCoordinates.screenY));
+      if (next === last.current) return;
+      last.current = next;
+      if (e.duration) LayoutAnimation.configureNext({ duration: e.duration, update: { duration: e.duration, type: (e.easing && LayoutAnimation.Types[e.easing]) || LayoutAnimation.Types.keyboard } });
+      setKb(next);
+    });
+    return () => sub.remove();
+  }, [winH]);
+  return kb;
+}
 const WARN = { light: "#87591F", dark: "#E6C595" } as const;
 const EASE = Easing.bezier(0.2, 0, 0, 1);
 
@@ -166,15 +194,16 @@ export function NsIOrbitFsGreeting({ hello, children, notice }: { hello: string;
   );
 }
 
-/** 全屏层骨架：状态栏下顶栏，内容，贴底的输入条（dock），以及盖在最上面的层（抽屉 / 面板）。 */
+/** 全屏层骨架：状态栏下顶栏，内容，贴底的输入条（dock），以及盖在最上面的层（抽屉 / 面板）。键盘弹出时只有输入条上移（内容块顶端不动，卡片可以被键盘挡住）；点空白处收键盘。 */
 export function NsIOrbitFsFrame({ testID, header, children, dock, overlay }: { testID: string; header: ReactNode; children: ReactNode; dock: ReactNode; overlay?: ReactNode }) {
   const { s } = useStyles();
   const insets = useSafeAreaInsets();
+  const kb = useNsIofKeyboard();
   return (
     <View testID={testID} style={s.root}>
       <View style={{ paddingTop: insets.top }}>{header}</View>
       <ScrollView style={s.fill} contentContainerStyle={s.body} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" scrollEnabled={false}>{children}</ScrollView>
-      <View pointerEvents="box-none" style={[s.dock, { bottom: nsIofDockBottom(insets.bottom) }]}>{dock}</View>
+      <View pointerEvents="box-none" style={[s.dock, { bottom: nsIofDockBottom(insets.bottom, kb) }]}>{dock}</View>
       {overlay}
     </View>
   );

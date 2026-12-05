@@ -2,7 +2,7 @@
 // 底部胶囊高亮「iOrbit」（不是 MainTab，页面自己画标签栏）。画板 9 是二级整页（‹ iOrbit + 会話 + ＋ 新規），也画标签栏。
 import { BlurView } from "expo-blur";
 import { useRef, useState, type ReactElement, type ReactNode } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent, type RefreshControlProps } from "react-native";
+import { Platform, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent, type RefreshControlProps } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { IconName } from "../../../components/ui/Icon";
@@ -14,7 +14,7 @@ import { NsPlainList, NsSearchBox } from "../../inbox-components";
 import { NsBigEmpty, NsCapTiles, NsComposer, NsContextNav, NsConvRow, NsHello, NsQuestionRows, NsUsageHero } from "../../iorbit-components";
 import { NsCard } from "../../components";
 import { NsTabBar } from "../../NsTabBar";
-import { NsIOrbitFsFrame, NsIOrbitFsGreeting, NsIOrbitFsHeader, NsSuggestStack, nsIofDockBottom, type NsSuggestCard } from "../../iorbit-fullscreen";
+import { NsIOrbitFsFrame, NsIOrbitFsGreeting, NsIOrbitFsHeader, NsSuggestStack, nsIofDockBottom, useNsIofKeyboard, type NsSuggestCard } from "../../iorbit-fullscreen";
 import { NsTabScreen, type NsShellProps } from "../../NsTabScreen";
 import { NsText, useNsFontsReady } from "../../NsText";
 import { createNsStyles, useNsTheme } from "../../theme";
@@ -203,28 +203,27 @@ export function NsIOrbitFsHomeView(p: {
   const fontsReady = useNsFontsReady();
   if (!fontsReady) return <View testID="ns-iorbit" style={styles.fill} />;
   return (
-    <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <NsIOrbitFsFrame testID="ns-iorbit" header={<NsIOrbitFsHeader {...p.head} />} overlay={p.overlay}
-        dock={<NsComposer {...p.composer} dock round placeholder={p.placeholder} sendLabel={p.sendLabel} plusLabel={p.plusLabel} />}>
-        <NsIOrbitFsGreeting hello={p.hello} notice={p.notice}>
-          {p.suggestions ? <NsSuggestStack items={p.suggestions} foldLabel={p.foldLabel} {...(p.initialOpen ? { initialOpen: true } : {})} /> : null}
-        </NsIOrbitFsGreeting>
-      </NsIOrbitFsFrame>
-    </KeyboardAvoidingView>
+    <NsIOrbitFsFrame testID="ns-iorbit" header={<NsIOrbitFsHeader {...p.head} />} overlay={p.overlay}
+      dock={<NsComposer {...p.composer} dock round placeholder={p.placeholder} sendLabel={p.sendLabel} plusLabel={p.plusLabel} />}>
+      <NsIOrbitFsGreeting hello={p.hello} notice={p.notice}>
+        {p.suggestions ? <NsSuggestStack items={p.suggestions} foldLabel={p.foldLabel} {...(p.initialOpen ? { initialOpen: true } : {})} /> : null}
+      </NsIOrbitFsGreeting>
+    </NsIOrbitFsFrame>
   );
 }
 
 /** 画板 23 / 24（showcase）：会話中。顶栏下一张对话卡，输入条贴底；真实页面在 NsIOrbitConversationScreen 里同样排。 */
 export function NsIOrbitFsChatView(p: { head: NsIOrbitFsHeadProps; children: ReactNode; composer: NsComposerProps; placeholder: string; sendLabel: string; plusLabel: string; overlay?: ReactNode }) {
   const insets = useSafeAreaInsets();
+  const kb = useNsIofKeyboard();
   const { s } = useStyles();
   const fontsReady = useNsFontsReady();
   if (!fontsReady) return <View testID="ns-iorbit-chat" style={s.root} />;
   return (
     <View testID="ns-iorbit-chat" style={s.root}>
       <View style={{ paddingTop: insets.top }}><NsIOrbitFsHeader {...p.head} /></View>
-      <ScrollView style={styles.fill} contentContainerStyle={[s.content, { paddingTop: nsSize.gap, paddingBottom: 96 }]}>{p.children}</ScrollView>
-      <View pointerEvents="box-none" style={[styles.dock, { bottom: nsIofDockBottom(insets.bottom) }]}>
+      <ScrollView style={styles.fill} keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, { paddingTop: nsSize.gap, paddingBottom: 96 + kb }]}>{p.children}</ScrollView>
+      <View pointerEvents="box-none" style={[styles.dock, { bottom: nsIofDockBottom(insets.bottom, kb) }]}>
         <NsComposer {...p.composer} dock round placeholder={p.placeholder} sendLabel={p.sendLabel} plusLabel={p.plusLabel} />
       </View>
       {p.overlay}

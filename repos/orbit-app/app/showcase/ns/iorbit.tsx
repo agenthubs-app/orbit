@@ -1,4 +1,5 @@
 import { Redirect, useLocalSearchParams } from "expo-router";
+import { useState } from "react";
 
 import { nsIOrbitChat, nsIOrbitChatCopy as C, nsIOrbitGroups, nsIOrbitMe, nsIOrbitRecent, nsIOrbitSuggestions } from "../../../fixtures/ns-iorbit-mobile";
 import { showcaseEnabled } from "../../../src/components/ui/showcase";
@@ -13,7 +14,7 @@ import { NsIOrbitChatView, NsIOrbitFsChatView, NsIOrbitFsHomeView, NsIOrbitHomeV
 // NS iOrbit 像素门禁：设计稿 inbox-iorbit-mobile.html 的示例数据（?board=19..26 全屏层；旧 7..10，&y= 初始滚动），开发包 / TestFlight 才有。
 // 画板 25 = 中文、26 = 英文（文案直接取该语言；字面同设计稿：页面 lang=ja，Noto Sans JP + 简体字回退，所以不切 NsText 语言）。
 export default function NsIOrbitShowcaseRoute() {
-  const { board, y, left: ringLeft, empty } = useLocalSearchParams<{ board?: string; y?: string; left?: string; empty?: string }>();
+  const { board, y, left: ringLeft, empty, draft } = useLocalSearchParams<{ board?: string; y?: string; left?: string; empty?: string; draft?: string }>();
   const { t } = useOrbitLocale();
   if (!showcaseEnabled()) return <Redirect href="/" />;
   const n = Number(board ?? 8) || 8;
@@ -21,7 +22,7 @@ export default function NsIOrbitShowcaseRoute() {
   const noop = () => undefined;
   const shell = { searchLabel: t("network.ns.shellSearch"), onSearch: noop, inboxLabel: t("network.ns.shellInbox"), inboxUnread: true, onInbox: noop, meLabel: t("network.ns.shellMe"), meInitial: nsIOrbitMe.initial, onMe: noop };
   const composer = { value: "", onChangeText: noop, onSend: noop, onPlus: noop, onMic: noop };
-  if (n >= 19 && n <= 26) return <FsBoard n={n} left={Number(ringLeft ?? NaN)} emptyHistory={empty === "1"} />;
+  if (n >= 19 && n <= 26) return <FsBoard n={n} left={Number(ringLeft ?? NaN)} emptyHistory={empty === "1"} draft={draft ?? ""} />;
   if (n === 9) return <NsIOrbitListView onBack={noop} onNew={noop} query="" onQuery={noop} groups={nsIOrbitGroups} onOpen={noop} more initialOffset={offset} />;
   if (n === 7) {
     const f = nsIOrbitChat;
@@ -55,8 +56,8 @@ export default function NsIOrbitShowcaseRoute() {
 
 const FS_NAME = { ja: "佐藤", zh: "佐藤", en: "Sato" } as const;
 
-/** &left= 额度剩余（目检 3 位数用）；&empty=1 历史抽屉空态。 */
-function FsBoard({ n, left: leftParam, emptyHistory }: { n: number; left: number; emptyHistory: boolean }) {
+/** &left= 额度剩余（目检 3 位数用）；&empty=1 历史抽屉空态；&draft= 输入条预填（多行自动增高目检，换行用 %0A）。 */
+function FsBoard({ n, left: leftParam, emptyHistory, draft: draftParam }: { n: number; left: number; emptyHistory: boolean; draft: string }) {
   const lang = n === 25 ? "zh" : n === 26 ? "en" : "ja";
   const fs = iorbitFsCopy[lang];
   const noop = () => undefined;
@@ -67,7 +68,9 @@ function FsBoard({ n, left: leftParam, emptyHistory }: { n: number; left: number
     historyLabel: fs.history, onHistory: noop, closeLabel: fs.close, onClose: noop,
     ring: (() => { const left = Number.isFinite(leftParam) ? leftParam : n === 22 ? 6 : 82; return { left, total: 100, label: fsFill(fs.leftMonth, { n: left }) }; })(),
   };
-  const composer = { value: "", onChangeText: noop, onSend: noop, onPlus: noop, onMic: noop, micLabel: "mic" };
+  // 输入条可真打字（键盘 / 多行自动增高的手动验证）；画板截图时为空，与画板一致。
+  const [draft, setDraft] = useState(draftParam);
+  const composer = { value: draft, onChangeText: setDraft, onSend: noop, onPlus: noop, onMic: noop, micLabel: "mic" };
   if (chat) {
     const f = nsIOrbitChat;
     const tasks = f.tasks.map((it, i) => (i === 1 ? { ...it, meta: "期限 今日 · 下書きあり" } : it));

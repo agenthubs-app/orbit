@@ -3,7 +3,7 @@ import type { IconSize } from "../../../components/ui/Icon";
 import { BlurView } from "expo-blur";
 import { NsText as Text, useNsFontsReady } from "../../NsText";
 import { NsAnswerCard, NsQuestionBubble, NsAnswer } from "../../iorbit-components";
-import { NsIOrbitFsHeader, nsIofDockBottom } from "../../iorbit-fullscreen";
+import { NsIOrbitFsHeader, nsIofDockBottom, useNsIofKeyboard } from "../../iorbit-fullscreen";
 import { createNsStyles } from "../../theme";
 import { nsSize, type NsPalette } from "../../tokens";
 import { colors as legacyLightColors, darkColors as legacyDarkColors } from "../../../design/tokens";
@@ -15,7 +15,7 @@ import { fsFill, iorbitFsCopy } from "./iorbit-fs-copy";
 import { useNsToastSurface } from "../global-states/toast-surface";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Keyboard, KeyboardAvoidingView, Linking, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
+import { Keyboard, Linking, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useEmailNoticeSpace } from "../../../email-verification/EmailNotice";
 
@@ -212,10 +212,17 @@ function ConversationThread({
   // QA-A: the history has a fixed height; when the composer grows (the @ picker, reference chips)
   // the composer was pushed below the screen. Shrink the history by what the composer gained.
   const [composerExtra, setComposerExtra] = useState(0);
-  useNsToastSurface(Boolean(scopeKey), nsIofDockBottom(safeInsets.bottom) + 44 + 8 + composerExtra);
+  // 12-05 用户（对标 Claude / ChatGPT App）：输入条静止在安全区底 + 8，键盘弹出贴键盘顶 + 8，跟着键盘一起动；列表底部留白同步变。
+  const keyboard = useNsIofKeyboard();
+  const dockBottom = nsIofDockBottom(safeInsets.bottom, keyboard);
+  useNsToastSurface(Boolean(scopeKey), dockBottom + 44 + 8 + composerExtra);
   const historyScroll = useRef<ScrollView>(null);
   const noticeSpace = useEmailNoticeSpace();
   const followNewMessages = useRef(false);
+  // 键盘弹出时，原本在看最后一条的人继续看到最后一条（不被输入条 / 键盘挡住）。
+  useEffect(() => {
+    if (keyboard > 0 && followNewMessages.current) requestAnimationFrame(() => historyScroll.current?.scrollToEnd({ animated: true }));
+  }, [keyboard]);
   useEffect(() => {
     if (!focusDraftId || entityDraftOverride?.draftId !== focusDraftId) return;
     followNewMessages.current = true;
@@ -280,13 +287,13 @@ function ConversationThread({
   }
   if (!fontsReady) return <View testID="ns-iorbit-chat" style={ns.root} />;
   return (
-    <KeyboardAvoidingView testID="ns-iorbit-chat" style={ns.root} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <View testID="ns-iorbit-chat" style={ns.root}>
       <View style={{ paddingTop: safeInsets.top }}>
         <NsIOrbitFsHeader title={thread.title || fs.newChat} historyLabel={fs.history} onHistory={() => { Keyboard.dismiss(); setHistoryMounted(true); setHistoryOpen(true); }}
           closeLabel={fs.close} onClose={() => { Keyboard.dismiss(); closeIOrbitLayer(router); }}
           ring={usage ? { left: Math.max(0, usage.limit - usage.used), total: usage.limit, label: fsFill(fs.leftMonth, { n: Math.max(0, usage.limit - usage.used) }), onPress: () => onOpenHref("/settings/plan") } : null} />
       </View>
-      <ScrollView ref={historyScroll} testID="conversation-history" style={ns.fill} contentContainerStyle={[ns.content, { paddingTop: nsSize.gap, paddingBottom: 96 + Math.max(0, nsIofDockBottom(safeInsets.bottom) - 24) + composerExtra }]}
+      <ScrollView ref={historyScroll} testID="conversation-history" style={ns.fill} contentContainerStyle={[ns.content, { paddingTop: nsSize.gap, paddingBottom: 96 + Math.max(0, dockBottom - 24) + composerExtra }]}
         keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled" scrollEventThrottle={100}
         refreshControl={<RefreshControl onRefresh={onRefresh} refreshing={refreshing} tintColor={colors.accentText} />}
         onScrollBeginDrag={() => { userDragged.current = true; settlingAnchor.current = null; }}
@@ -351,7 +358,7 @@ function ConversationThread({
         {saving ? <UiText accessibilityLiveRegion="polite" style={styles.r21Muted}>{locale.t("aiConversation.saving")}</UiText> : null}
         {saveNotice ? <UiText accessibilityRole="alert" style={styles.r21Error}>{saveNotice}</UiText> : null}
       </ScrollView>
-      <View style={[ns.dock, { bottom: nsIofDockBottom(safeInsets.bottom) }]}><View testID="conversation-composer" onLayout={(event) => { const extra = Math.max(0, Math.round(event.nativeEvent.layout.height - 44)); setComposerExtra((current) => (current === extra ? current : extra)); }} style={ns.composer}>
+      <View style={[ns.dock, { bottom: dockBottom }]}><View testID="conversation-composer" onLayout={(event) => { const extra = Math.max(0, Math.round(event.nativeEvent.layout.height - 44)); setComposerExtra((current) => (current === extra ? current : extra)); }} style={ns.composer}>
         {sendLabelSuffix ? <UiText style={styles.r21Muted}>{locale.t("aiConversation.sendMessage") + " · " + sendLabelSuffix}</UiText> : null}
         {pendingNoteChanges ? <UiText style={styles.r21Muted}>{locale.t("aiConversation.pendingChanges", { items: pendingNoteChanges })}</UiText> : null}
         {picker ? <NsIOrbitReferencePicker scopeKey={scopeKey} mode={picker.kind} query={pickerQuery} setQuery={setPlusQuery}
@@ -369,11 +376,11 @@ function ConversationThread({
           {shownBindings.map((binding) => <ReferenceChip key={`${referenceKey(binding)}@${binding.start}`} binding={binding} showHint={sameNamed.has(`${binding.type}:${binding.name}`)} onRemove={() => onRemoveBinding(binding)} />)}
         </View> : null}
         {shownBindings.some((binding) => binding.gone) ? <UiText style={styles.r21Muted}>{locale.t("aiMention.goneHint")}</UiText> : null}
-        <View style={ns.composerLine}><Pressable accessibilityRole="button" accessibilityLabel={locale.t("aiMention.add")} hitSlop={6} style={({ pressed }) => [ns.cib, pressed && ns.pressed]} onPress={() => { if (picker) { setPicker(null); return; } setPlusQuery(""); setPicker({ caret: selection.current, kind: "plus" }); }} ><UiIcon name="plus" size={16} color={nc.ink2} /></Pressable><TextInput accessibilityLabel={locale.t("ai.message")} multiline={false} onChangeText={typeDraft} onSelectionChange={(event) => { selection.current = event.nativeEvent.selection.start; }} onSubmitEditing={() => { followNewMessages.current = true; setPicker(null); onSend(); }} placeholder={fs.placeholderMore} placeholderTextColor={nc.ink3} returnKeyType="send" style={ns.input} {...(tintMarks ? {} : { value: draftMessage })}>{tintMarks ? <MarkedDraft text={draftMessage} bindings={shownBindings} /> : null}</TextInput><Pressable hitSlop={6} accessibilityRole="button" accessibilityLabel={locale.t("aiConversation.sendMessage")} onPress={() => { followNewMessages.current = true; setPicker(null); onSend(); }} disabled={sending || writingBlocked || !draftMessage.trim()} accessibilityState={{ disabled: sending || writingBlocked || !draftMessage.trim() }} style={({ pressed }) => [ns.send, pressed && ns.pressed, (sending || writingBlocked || !draftMessage.trim()) && ns.disabled]}><UiIcon name="send" size={16} color={"#FFFFFF"} /></Pressable></View>
+        <View style={ns.composerLine}><Pressable accessibilityRole="button" accessibilityLabel={locale.t("aiMention.add")} hitSlop={6} style={({ pressed }) => [ns.cib, pressed && ns.pressed]} onPress={() => { if (picker) { setPicker(null); return; } setPlusQuery(""); setPicker({ caret: selection.current, kind: "plus" }); }} ><UiIcon name="plus" size={16} color={nc.ink2} /></Pressable><TextInput accessibilityLabel={locale.t("ai.message")} multiline onChangeText={typeDraft} onSelectionChange={(event) => { selection.current = event.nativeEvent.selection.start; }} placeholder={fs.placeholderMore} placeholderTextColor={nc.ink3} style={ns.input} {...(tintMarks ? {} : { value: draftMessage })}>{tintMarks ? <MarkedDraft text={draftMessage} bindings={shownBindings} /> : null}</TextInput><Pressable hitSlop={6} accessibilityRole="button" accessibilityLabel={locale.t("aiConversation.sendMessage")} onPress={() => { followNewMessages.current = true; setPicker(null); onSend(); }} disabled={sending || writingBlocked || !draftMessage.trim()} accessibilityState={{ disabled: sending || writingBlocked || !draftMessage.trim() }} style={({ pressed }) => [ns.send, pressed && ns.pressed, (sending || writingBlocked || !draftMessage.trim()) && ns.disabled]}><UiIcon name="send" size={16} color={"#FFFFFF"} /></Pressable></View>
       </View>
       </View>
       {historyMounted ? <AiScreen {...(scopeKey ? { scopeKey } : {})} drawerHost={{ visible: historyOpen, onClose: () => setHistoryOpen(false), currentId: sessionId }} /> : null}
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 
@@ -828,9 +835,10 @@ const useNsConversationStyles = createNsStyles((c, dark) => StyleSheet.create({
   dock: { position: "absolute", left: nsSize.gutter, right: nsSize.gutter },
   composer: { paddingVertical: 4, paddingLeft: 12, paddingRight: 6, minHeight: 44, borderRadius: 22, backgroundColor: dark ? c.well : c.card,
     boxShadow: dark ? `inset 0 0 0 1px ${c.line2}` : `inset 0 0 0 1px ${c.line2}, 0 12px 30px -14px rgba(29, 20, 49, 0.35)` },
-  composerLine: { flexDirection: "row", alignItems: "center", gap: 4 },
-  cib: { width: 32, height: 32, minHeight: 32, borderRadius: 10, boxShadow: "none", backgroundColor: "transparent" },
-  input: { flex: 1, minWidth: 0, minHeight: 32, maxHeight: 120, paddingVertical: 6, paddingHorizontal: 0, color: c.ink, fontSize: 14, lineHeight: 20, fontFamily: "NotoSansJP-Regular" },
+  // 多行（对标 Claude）：输入框 1 行起长高，最多 6 行（132）后框内滚动；+ / 发送贴最后一行。32 高的件下留 2，单行时与 36 发送钮同中线（与改前 center 相同）。
+  composerLine: { flexDirection: "row", alignItems: "flex-end", gap: 4 },
+  cib: { width: 32, height: 32, minHeight: 32, marginBottom: 2, borderRadius: 10, boxShadow: "none", backgroundColor: "transparent" },
+  input: { flex: 1, minWidth: 0, minHeight: 32, maxHeight: 132, marginBottom: 2, paddingVertical: 6, paddingHorizontal: 0, color: c.ink, fontSize: 14, lineHeight: 20, fontFamily: "NotoSansJP-Regular" },
   // 12-05 晚：发送 = 36 正圆只图标（输入条胶囊圆角 22、内边距 4，同心）。
   send: { width: 36, height: 36, alignItems: "center", justifyContent: "center", borderRadius: 18, backgroundColor: c.acc, ...(c.primaryShadow ? { boxShadow: c.primaryShadow } : {}) },
   sendText: { color: "#FFFFFF", fontSize: 14, lineHeight: 20, fontWeight: "600" },
