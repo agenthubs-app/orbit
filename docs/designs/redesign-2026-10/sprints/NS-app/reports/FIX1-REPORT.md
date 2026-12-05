@@ -147,3 +147,9 @@ App 根通知协调器在服务器地址就绪且有已登录身份时，把 can
 证据目录为 `/Volumes/ORICO/Dev/orbit-ns-colleague/gate/FIX1`。定向对比见 `target-comparison.json`，B 红绿证据见 `b-red.log`、`b-probe-red.log` 和 `b-post-adapter.log`。GitNexus 明细见 `impact-*.json`、`detect-a-full.json` 和 `detect-b.json`。
 
 Web 继续消费既有接口，名片恢复使用已登记的健康探测和 AddApi 流程。验证覆盖本地代码与测试桩。按本批要求，原生门禁交协调者处理，Metro 无操作。
+
+## 协调者复核（2026-12-05）
+- 协调者补登 9a 漏掉的 `/showcase/ns/offline-scan` 路由（`src/view-models/app-routes.ts`），`app-routes` / `app-wide-route-coverage` 8/8。
+- 全量（`tests/*.test.ts(x)` + `tests/notifications/*`，默认并发）：4237 通过 / 59 失败 / 2 跳过；失败按用例名对比 D2b 前清单（60 条）**零新增**。日志 `gate/full-FIX1.log`。
+- tsc 只剩已知 `ios-scene-lifecycle-config.test.ts:47`。
+- B：`OrbitNotificationsCoordinator` 只在 ready+signedIn+baseUrlReady 时传 actorId；`offline-scan-queue.test.ts` 有双挂载单次上传、切号/登出中止两条用例。
