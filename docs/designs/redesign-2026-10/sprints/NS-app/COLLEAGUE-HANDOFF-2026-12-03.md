@@ -83,6 +83,7 @@
 | — | **12-05 晚 主机全部做完，请你打 TestFlight 包**（用户要今晚进 TestFlight）。主机已推 4b122bfaa：P2（C5 切路由、D4 39、iOrbit 坞、EXTRA.back）+ **AIO：iOrbit 改全屏临时界面（inbox-iorbit-mobile.html 画板 19–26，底栏 iOrbit=打开按钮不高亮）+ 全站浅色换纸白 #F8F8F6**（tokens.ts 等 26 文件，深色不动；app.json/根栈背景一并换）。步骤：拉 chat-agent 最新 → 合你手上未推的 → `pod install` → 重编 release 包上传。**打包前**请在真机/包上手点：①底栏 iOrbit 从下推上、× / 下滑 / 系统返回回原页原位置；②发问后进会话；③回答生成中关掉再开回到该会话；④长列表（人脈、イベント）滑动有无卡顿（N1 省略号 JS 测量的性能隐患）。有问题在 ISSUES 记并告诉李。 | |
 | — | **12-05 22:45 打包请稍等**：用户真机发现 iOrbit 额度圈 100 挤、历史抽屉顶部空白，主机正在修（App 同修），推送后会再写一行「可以打包」再动手。 | |
 | — | **12-05 深夜 可以打包了**：iOrbit 额度圈（8541c0f8e）与历史抽屉（2c31e3d90）已修并推送，请拉 chat-agent 最新打 TestFlight，打包前按上面 4 条手点。 | |
+| — | **12-05 23:20 再请稍等打包**：用户要 iOrbit 输入条像 Claude App（贴键盘、多行增高最多 6 行、静止离底 安全区+8），主机正在改，推送后会再写「可以打包」。 | |
 | — | ~~NFC~~ **12-05 用户撤回：先不做**（没有硬件、对这部分不满意）；F 的 NFC 画面只留 showcase，不挂入口。 | |
 
 主机合并完 C4 / A3 / 你的 E1–E2 并推上 `chat-agent` 后会通知李；之后你**可以直接往 `chat-agent` 推**（先 `git fetch && git merge --no-edit origin/chat-agent`，不 rebase、不强推），不必再走 `app-ns-colleague` 分支。
