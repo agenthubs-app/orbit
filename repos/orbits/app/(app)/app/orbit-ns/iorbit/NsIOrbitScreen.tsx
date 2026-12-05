@@ -237,6 +237,34 @@ function SuggestStack({ items, t, page, disabled, onPick, initialOpen = false }:
   );
 }
 
+/** 历史抽屉（画板 24）：从左滑出 220ms + 遮罩淡入，关闭反向（播完才卸载）；减少动效 / 一打开就是开着的（直开、门禁）不播。 */
+function IofDrawer({ open, onClose, label, children }: { open: boolean; onClose(): void; label: string; children: ReactNode }) {
+  const [shown, setShown] = useState(open);
+  const first = useRef(open);
+  const openRef = useRef(open);
+  openRef.current = open;
+  const ovl = useRef<HTMLDivElement>(null);
+  const dr = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (open) setShown(true); }, [open]);
+  useLayoutEffect(() => {
+    if (!shown) return;
+    if (first.current) { first.current = false; if (open) return; }
+    const still = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const play = (el: HTMLElement | null, frames: Keyframe[]) => (!still && el && typeof el.animate === "function" ? el.animate(frames, { duration: 220, easing: EASE_STD, direction: open ? "normal" : "reverse", fill: "both" }) : null);
+    const a = play(dr.current, [{ transform: "translateX(-100%)" }, { transform: "none" }]);
+    play(ovl.current, [{ opacity: 0 }, { opacity: 1 }]);
+    if (open) return;
+    if (!a) { setShown(false); return; }
+    const done = () => { if (!openRef.current) setShown(false); };
+    a.finished.then(done, done);
+  }, [open, shown]);
+  if (!shown) return null;
+  return <>
+    <div ref={ovl} className="iof-ovl" aria-hidden="true" onClick={onClose} />
+    <div ref={dr} className="iof-dr" role="dialog" aria-modal="true" aria-label={label}>{children}</div>
+  </>;
+}
+
 /** 额度圈（画板 19）：数字 = 本月剩余次数；弧 = 剩余比例；剩 ≤ 10 次 = 警示色；点开 = 现有用量面板。3 位起加 d3/d4 缩字（frame.css）。 */
 function QuotaRing({ left, total, t, onOpen, anchor }: { left: number; total: number; t: T; onOpen(): void; anchor: React.RefObject<HTMLSpanElement | null> }) {
   const r = 12.5, c = 2 * Math.PI * r, p = total > 0 ? Math.max(0, Math.min(1, left / total)) : 0;
@@ -807,9 +835,8 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, init
     : <div className="card io" data-orbit-iorbit-thread><div className="thr2" ref={mThread}>{earlier}{vm.turns.map((turn) => <Turn key={turn.key} turn={turn} t={t} m />)}</div></div>}</>
     : <>{fsHead}<div className="iom-b" data-ns-iorbit-loading={initialLoading ? "initial" : undefined} aria-busy={initialLoading || undefined}><div className="iom-h"><LoadingText loading={initialLoading}>{greet}</LoadingText></div>{stack(true)}</div></>;
   const closeDrawer = () => act.setMobileList(false);
-  const fsDrawer = act.mobileList ? <>
-    <div className="iof-ovl" aria-hidden="true" onClick={closeDrawer} />
-    <div className="iof-dr" role="dialog" aria-modal="true" aria-label={t(IO_TX.history)}>
+  const fsDrawer = (
+    <IofDrawer open={act.mobileList} onClose={closeDrawer} label={t(IO_TX.history)}>
       <div className="dh"><b>{t(IO_TX.conv)}</b><span className="sp" /><span className="ib3" aria-label={t(IO_TX.close)} {...go(closeDrawer)}><I n="x" /></span></div>
       <SearchBox cls="lsrch" wrapText value={act.search} placeholder={t(IO_TX.search)} onChange={act.setSearch} />
       <div className="nw" {...go(() => { closeDrawer(); act.newChat(); })}><span className="ic"><I n="plus" /></span>{t(IO_TX.newChat)}</div>
@@ -822,8 +849,8 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, init
         ))}</Fragment>)}
         {vm.hasMore || vm.loadingMore ? (autoMore ? <MoreSentinel onMore={act.more} /> : null) : null}
       </div>
-    </div>
-  </> : null;
+    </IofDrawer>
+  );
   const fsDock = <div className="mw-dock lo">{limitBanner(true)}{c.chipsMobile ?? c.chips}<Composer c={c} t={t} placeholder={c.atLimit || c.unavailable ? IO_TX.placeholder : vm.inChat ? IO_TX.placeholderMore : IO_TX.placeholder} mobile fs />{context}</div>;
   if (fs) {
     return (
