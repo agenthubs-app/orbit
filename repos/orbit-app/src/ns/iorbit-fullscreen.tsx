@@ -183,7 +183,7 @@ export function NsIOrbitFsFrame({ testID, header, children, dock, overlay }: { t
 export interface NsDrawerRow { id: string; title: string; when: string; current?: boolean }
 export interface NsDrawerGroup { key: string; label: string; items: readonly NsDrawerRow[] }
 
-/** .iof-dr：会話の履歴（左抽屉 320，220ms cubic-bezier(.2,0,0,1)）。标题 + × · 搜索 · ＋ 新しい会話 · 分组行；滑到底读下一批。 */
+/** .iof-dr：会話の履歴（左抽屉 320，220ms cubic-bezier(.2,0,0,1)，遮罩同步淡入淡出）。标题行 = 顶栏同一行（安全区顶 + 高 52，中线对齐顶栏）+ × · 搜索 · ＋ 新しい会話 · 分组行；滑到底读下一批。 */
 export function NsIOrbitHistoryDrawer({ visible, onClose, title, closeLabel, query, onQuery, searchLabel, newLabel, onNew, groups, onOpen, onActions, more = false, onEndReached, empty, notice }: {
   visible: boolean; onClose: () => void; title: string; closeLabel: string; query: string; onQuery: (q: string) => void; searchLabel: string;
   newLabel: string; onNew: () => void; groups: readonly NsDrawerGroup[]; onOpen: (id: string) => void; onActions?: ((id: string) => void) | undefined;
@@ -195,6 +195,13 @@ export function NsIOrbitHistoryDrawer({ visible, onClose, title, closeLabel, que
   const t = useRef(new Animated.Value(visible ? 1 : 0)).current;
   const [mounted, setMounted] = useState(visible);
   const box = useRef({ view: 0, content: 0 });
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  // 左滑关闭（画板 24：点 × / 点遮罩 / 左滑）。
+  const swipe = useRef(PanResponder.create({
+    onMoveShouldSetPanResponder: (_e, g) => g.dx < -8 && Math.abs(g.dx) > Math.abs(g.dy) * 1.5,
+    onPanResponderRelease: (_e, g) => { if (g.dx < -60 || (g.dx < -24 && g.vx < -0.6)) closeRef.current(); },
+  })).current;
   // 一页不满一屏时滚不动：量到内容比可视区（+300）矮就直接读下一批。
   const fillCheck = () => { const { view, content } = box.current; if (onEndReached && view > 0 && content > 0 && content <= view + 300) onEndReached(); };
   useEffect(() => {
@@ -212,7 +219,7 @@ export function NsIOrbitHistoryDrawer({ visible, onClose, title, closeLabel, que
       <Animated.View style={[StyleSheet.absoluteFill, s.ovl, { opacity: t }]}>
         <UiPressable testID="ns-iof-drawer-scrim" accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={StyleSheet.absoluteFill} />
       </Animated.View>
-      <Animated.View accessibilityViewIsModal style={[s.dr, { paddingTop: insets.top + 8, transform: [{ translateX: t.interpolate({ inputRange: [0, 1], outputRange: [-336, 0] }) }] }]}>
+      <Animated.View {...swipe.panHandlers} accessibilityViewIsModal style={[s.dr, { paddingTop: insets.top, transform: [{ translateX: t.interpolate({ inputRange: [0, 1], outputRange: [-336, 0] }) }] }]}>
         <View style={s.dh}>
           <NsText accessibilityRole="header" maxFontSizeMultiplier={1} style={s.dhTitle}>{title}</NsText>
           <View style={s.grow} />
@@ -289,7 +296,7 @@ const useStyles = createNsStyles((c, dark) => StyleSheet.create({
   ovl: { backgroundColor: "rgba(21, 16, 29, 0.38)" },
   dr: { position: "absolute", left: 0, top: 0, bottom: 0, width: 320, gap: 12, paddingHorizontal: 16, backgroundColor: c.pg,
     boxShadow: `0 0 0 1px ${c.line}, 12px 0 30px -18px rgba(29, 20, 49, 0.35)` },
-  dh: { height: 36, flexDirection: "row", alignItems: "center", gap: 8 },
+  dh: { height: NS_IOF_HEADER, flexDirection: "row", alignItems: "center", gap: 8 },
   dhTitle: { color: c.ink, fontSize: 18, lineHeight: 24, fontWeight: "600" },
   dhX: { width: 36, height: 36, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: dark ? c.ctlBg : c.card, ...(dark ? {} : { boxShadow: `inset 0 0 0 1px ${c.line}` }) },
   nw: { minHeight: 44, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, borderRadius: 12, backgroundColor: c.card, ...(dark ? {} : { boxShadow: c.lift }) },
