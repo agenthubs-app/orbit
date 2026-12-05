@@ -31,10 +31,11 @@ import { contextMessage } from "./context";
 import { hasToolMarkup, refsIn, replyArgsInText, replyParamsInText, stripInternals, stripToolMarkup } from "./hygiene";
 import { decodeCursor, encodeCursor, keepViews, localDay, newToolTurn, ToolArgumentError, type ToolTurn } from "./turn";
 import { webAfterClick, webQuestionOf, webSourcesLine } from "./web";
-import type { ToolCardRecord } from "./writes";
+import { duplicateShownFor, type ToolCardRecord } from "./writes";
 import { planTurnCard, withdrawnItems } from "./cards";
 import { withStoredContactMethods } from "./contact-cards";
 import { asideToKeep, folded, withoutRepeats, wordsOf } from "./repeats";
+import { weekdayIssues } from "./checks";
 
 export const TOOL_LOOP_LIMITS = { modelCalls: 8, toolCalls: 10, turnMs: 30_000 } as const;
 /**
@@ -1281,6 +1282,8 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
   let built: Built | null = null;
   let asked: Asked | null = null;
   let repaired = false;
+  // D1 (from v7a C): one send-back for a wrong weekday next to a date
+  let factsSentBack = false;
   let textSentBack = false;
   let markupSentBack = false;
   // v3: one send-back for a reply that cannot be delivered as written (unreadable blocks, no words, a proposal it did not see)
@@ -1341,6 +1344,15 @@ export async function runToolsTurn(deps: AgentGraphDependencies, input: AgentGra
       if (candidate.hasText) draft = candidate;
       emitTrace({ counts: wrong, totals: turn.totals, type: "tools.number_sent_back" });
       return { sendBack: `the answer states ${wrong.join(", ")} as a total, but the totals read this turn are ${turn.totals.map((item) => `${item.tool}=${item.total}`).join(", ")}. Correct that total (or say how many of how many you read) and call reply again.` };
+    }
+    // D1 (from v7a C, weekday part only): a date written with the wrong weekday is sent back once — never on the last call.
+    const facts = candidate.hasText ? weekdayIssues(candidate.text, localDay(turn.now, turn.timeZone)) : [];
+    if (facts.length && !factsSentBack && canSendBack()) {
+      factsSentBack = true;
+      keepAside(aside);
+      draft = candidate;
+      emitTrace({ issues: facts, type: "tools.facts_sent_back" });
+      return { sendBack: `before this answer goes out, check: ${facts.join(" | ")}. Correct the weekday; then call reply again.` };
     }
     if (!candidate.hasText) {
       if (!replySentBack && canSendBack()) {
@@ -1987,7 +1999,7 @@ async function rememberTurn(turn: ToolTurn, input: AgentGraphInput, cited: reado
   // v2 core: what this turn read and returned, for the next turns' history lines and citations
   // a typed answer next turn that matches one of these options is taken like a click
   state.pendingQuestion = done.asked?.options.length ? { at: now, options: done.asked.options.map((option) => ({ label: option.label, ...(option.ref ? { ref: option.ref } : {}), ...(option.id ? { id: option.id } : {}) })), requestId: input.requestId } : null;
-  const memo: ToolTurnMemo = { asked: Boolean(done.asked), at: now, reads: done.reads.filter((read) => !read.name.startsWith("propose_")).slice(0, 12).map(readLine), refs: [...turn.views.keys()].slice(0, 60), requestId: input.requestId, ...(done.cards.length ? { cards: done.cards.slice(0, 20) } : {}), ...(done.asked && done.clarified ? { clarified: true } : {}), ...(done.proposals.length ? { proposed: done.proposals.slice(0, 8).map(proposalLine) } : {}), ...(done.said ? { said: done.said.slice(0, 2000) } : {}) };
+  const memo: ToolTurnMemo = { asked: Boolean(done.asked), at: now, reads: done.reads.filter((read) => !read.name.startsWith("propose_")).slice(0, 12).map(readLine), refs: [...turn.views.keys()].slice(0, 60), requestId: input.requestId, ...(done.cards.length ? { cards: done.cards.slice(0, 20) } : {}), ...(done.asked && done.clarified ? { clarified: true } : {}), ...(done.proposals.length ? { proposed: done.proposals.slice(0, 8).map(proposalLine) } : {}), ...(done.said ? { said: done.said.slice(0, 2000) } : {}), ...(duplicateShownFor(turn).length ? { duplicateShownFor: duplicateShownFor(turn).slice(0, 12) } : {}) };
   state.toolTurns = [...(state.toolTurns ?? []).filter((item) => item.requestId !== input.requestId), memo].slice(-10);
   if (card) state.toolCards = [...(state.toolCards ?? []).filter((item) => item.requestId !== input.requestId), { at: now, requestId: input.requestId }].slice(-10);
   state.updatedAt = now;
