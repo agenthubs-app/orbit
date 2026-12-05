@@ -30,7 +30,7 @@ function renderRoute(file: string, params: Params, options: { focused?: boolean;
     NsRouteErrorBoundary: { NsRouteErrorBoundary: marker("NsRouteErrorBoundary") },
     "design-state": { designState: (value: string | string[] | undefined) => options.dev ? (Array.isArray(value) ? value[0] : value) : null },
   };
-  for (const name of ["TaskScreen", "NsTaskScreen", "NsTaskCalendarScreen", "NsTaskPlanScreen", "NsPlanTypeScreen", "NsPlanDoneScreen", "NsMemoListScreen"]) {
+  for (const name of ["TaskScreen", "NsTaskScreen", "NsTaskCalendarScreen", "NsTaskPlanScreen", "NsPlanTypeScreen", "NsPlanDoneScreen", "NsMemoListScreen", "NsPlanGoalScreen"]) {
     sources[name] = { [name]: marker(name) };
   }
   const module = { exports: {} as { default?: Screen } };
@@ -45,11 +45,11 @@ function renderRoute(file: string, params: Params, options: { focused?: boolean;
   return renderToHtml(React.createElement(module.exports.default!));
 }
 
-test("task segment switches C4 screens and keeps the legacy C5 creation entry", () => {
+test("task segment switches C4 screens and opens the NS C5 creation page (premise preview stays legacy)", () => {
   const file = "app/task.tsx";
   assert.match(renderRoute(file, { seg: ["plan", "memo"], plan: "p1" }), /data-screen="NsTaskPlanScreen"/u);
   assert.match(renderRoute(file, { seg: "memo" }), /data-screen="NsMemoListScreen"[^>]*data-actor="actor"/u);
-  assert.match(renderRoute(file, { seg: "plan", new: ["1", "0"] }), /data-screen="TaskScreen"/u);
+  assert.match(renderRoute(file, { seg: "plan", new: ["1", "0"] }), /data-screen="NsPlanGoalScreen"/u);
   assert.match(renderRoute(file, { seg: "plan", design: "premise" }, { dev: true }), /data-screen="TaskScreen"/u);
   assert.match(renderRoute(file, { seg: "plan", design: "premise" }), /data-screen="NsTaskPlanScreen"/u);
   assert.match(renderRoute(file, { seg: "calendar" }), /data-screen="NsTaskCalendarScreen"/u);
