@@ -17,9 +17,10 @@ test("NS iOrbit is a tab page (shell + iOrbit 页名) with the 会話 list as it
   assert.doesNotMatch(view, /edgeExit|gesture\.x0 < 54/u, "2026-11-20: no left-edge swipe");
 });
 
-test("R21 starter questions are explicit sends and the composer keeps its draft", () => {
-  assert.match(controller, /suggestedPrompts\.slice\(0, 4\)\.map/u);
-  assert.match(controller, /onPress: \(\) => sendMessage\(item\.label\)/u);
+test("12-05 suggestion cards are explicit sends and the composer keeps its draft until sent", () => {
+  // 全屏层（画板 19–26）：四种数据卡（ns-iorbit-suggest），プラン 打开新目标，其余发对应问题。
+  assert.match(controller, /nsSuggestCards\(suggestions, fs, \(key\) => \{/u);
+  assert.match(controller, /sendMessage\(key === "follow" \? fs\.qFollow : key === "tasks" \? fs\.qTasks : fs\.qEvents\)/u);
   assert.match(controller, /onChangeText: \(value\) => \{ if \(owns\(\)\) \{ navigationLock\.current = false; setDraftMessage\(value\); \} \}/u);
   assert.match(controller, /sendDisabled: !draftMessage\.trim\(\) \|\| aiOffline/u);
   assert.match(controller, /navigationLock\.current/u);

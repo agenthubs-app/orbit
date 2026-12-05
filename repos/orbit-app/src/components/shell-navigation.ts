@@ -72,20 +72,36 @@ export function isTabPageRoute(route: StackRoute): boolean {
   return route.name === "(app)" && (screen === "contacts" || screen === "events");
 }
 
-/** iOrbit (/ai): a full-screen page opened from the bar's centre button (its conversations keep the slide). */
+/** iOrbit (/ai): the full-screen layer opened from the bar's centre button (12-05: slides up from the bottom). */
 export function isIOrbitRoute(route: StackRoute): boolean {
   if (route.name === "ai") return true; // inside the (app) stack
   const screen = (route.params as { screen?: unknown } | undefined)?.screen;
   return route.name === "(app)" && screen === "ai";
 }
 
+type LayerOptions = { animation: "none" | "slide_from_bottom"; animationDuration?: number; gestureEnabled: false };
+
+/**
+ * 12-05 iOrbit full-screen layer: it slides up from the bottom (300ms) and closes back down with ✕ / a
+ * swipe down on its top bar (no edge swipe). `layer=swap` = swapped in place inside the layer (new chat ↔
+ * a conversation): no animation in (the screen sets the slide for its close once shown). A conversation
+ * reached from elsewhere (no `layer`) keeps the stack's slide.
+ */
+export function iorbitLayerScreenOptions(route: StackRoute): LayerOptions | null {
+  const params = route.params as { layer?: unknown; params?: { layer?: unknown } } | undefined;
+  const conversation = route.name === "ai/[id]";
+  if (!conversation && !isIOrbitRoute(route)) return null;
+  const layer = conversation || route.name === "ai" ? params?.layer : params?.params?.layer;
+  if (conversation && layer !== "open" && layer !== "swap") return null;
+  return layer === "swap" ? { animation: "none", gestureEnabled: false } : { animation: "slide_from_bottom", animationDuration: 300, gestureEnabled: false };
+}
+
 /**
  * 2026-11-20: first-level pages are reached by tapping only. A tab page always arrives by replacing
- * the bottom page (openMainTab) and iOrbit is pushed from the bar; both appear at once, with no
- * slide and no edge swipe back (iOrbit closes with its ✕). Every other page keeps the stack's slide.
+ * the bottom page (openMainTab) and appears at once, with no slide. iOrbit is the full-screen layer
+ * (iorbitLayerScreenOptions). Every other page keeps the stack's slide.
  */
-export function rootStackScreenOptions(route: StackRoute): { animation?: "none"; gestureEnabled?: false } {
+export function rootStackScreenOptions(route: StackRoute): { animation?: "none" | "slide_from_bottom"; animationDuration?: number; gestureEnabled?: false } {
   if (isTabPageRoute(route)) return { animation: "none" };
-  if (isIOrbitRoute(route)) return { animation: "none", gestureEnabled: false };
-  return {};
+  return iorbitLayerScreenOptions(route) ?? {};
 }

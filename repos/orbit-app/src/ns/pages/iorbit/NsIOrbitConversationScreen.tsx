@@ -2,15 +2,16 @@
 import type { IconSize } from "../../../components/ui/Icon";
 import { BlurView } from "expo-blur";
 import { NsText as Text, useNsFontsReady } from "../../NsText";
-import { NsShellBar, NS_HEADER_HEIGHT } from "../../NsTabScreen";
-import { NsTabBar } from "../../NsTabBar";
-import { NsContextNav, NsAnswerCard, NsQuestionBubble, NsAnswer } from "../../iorbit-components";
+import { NsAnswerCard, NsQuestionBubble, NsAnswer } from "../../iorbit-components";
+import { NsIOrbitFsHeader, nsIofDockBottom } from "../../iorbit-fullscreen";
 import { createNsStyles } from "../../theme";
-import { nsSize, nsTabBarBottom, type NsPalette } from "../../tokens";
+import { nsSize, type NsPalette } from "../../tokens";
 import { colors as legacyLightColors, darkColors as legacyDarkColors } from "../../../design/tokens";
-import { useNsSelfAvatar } from "../../self-avatar";
-import { useRelationshipInboxBadgeCount } from "../../../hooks/useRelationshipInboxBadgeCount";
-import { type Href, useRouter } from "expo-router";
+import { type Href, useLocalSearchParams, useRouter } from "expo-router";
+import { AiScreen } from "../../../screens/ai/AiScreen";
+import { useNsChatUsage } from "./ns-iorbit-usage";
+import { closeIOrbitLayer, rememberIOrbitResume } from "./iorbit-layer";
+import { fsFill, iorbitFsCopy } from "./iorbit-fs-copy";
 import { useNsToastSurface } from "../global-states/toast-surface";
 
 import { Fragment, useEffect, useRef, useState } from "react";
@@ -211,7 +212,7 @@ function ConversationThread({
   // QA-A: the history has a fixed height; when the composer grows (the @ picker, reference chips)
   // the composer was pushed below the screen. Shrink the history by what the composer gained.
   const [composerExtra, setComposerExtra] = useState(0);
-  useNsToastSurface(Boolean(scopeKey), nsTabBarBottom(safeInsets.bottom) + nsSize.tabHeight + 74 + composerExtra);
+  useNsToastSurface(Boolean(scopeKey), nsIofDockBottom(safeInsets.bottom) + 44 + 8 + composerExtra);
   const historyScroll = useRef<ScrollView>(null);
   const noticeSpace = useEmailNoticeSpace();
   const followNewMessages = useRef(false);
@@ -260,13 +261,18 @@ function ConversationThread({
 
   const router = useRouter();
   const copy = iorbitR21Copy[locale.language];
+  const fs = iorbitFsCopy[locale.language];
   const auth = useOrbitAuthSession();
-  const selfAvatar = useNsSelfAvatar();
-  const inboxBadge = useRelationshipInboxBadgeCount();
-  const { s: ns, c: nc, dark } = useNsConversationStyles();
+  const { s: ns, c: nc } = useNsConversationStyles();
   const fontsReady = useNsFontsReady();
-  const [scrolled, setScrolled] = useState(false);
-  const headerBottom = safeInsets.top + NS_HEADER_HEIGHT;
+  // 12-05 全屏临时界面（画板 23 / 24）：顶栏 = 会話の履歴（左抽屉）· 会话名 · 额度圈 · ×；没有壳层行和底栏。
+  const routeId = useLocalSearchParams<{ id?: string }>().id;
+  const sessionId = typeof routeId === "string" ? routeId : null;
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyMounted, setHistoryMounted] = useState(false);
+  const usage = useNsChatUsage(JSON.stringify([auth.actorId, baseUrl, scopeKey ?? ""]), String(thread.messages.length));
+  // 生成中或有未发文字时关掉 → 下次打开回到这里（每次打开 = 新会话的例外）。
+  useEffect(() => { rememberIOrbitResume({ session: sessionId, generating: sending, draft: draftMessage }); }, [sessionId, sending, draftMessage]);
   const messageGroups: ChatMessageView[][] = [];
   for (const message of thread.messages) {
     if (message.role === "user" || !messageGroups.length) messageGroups.push([message]);
@@ -275,13 +281,17 @@ function ConversationThread({
   if (!fontsReady) return <View testID="ns-iorbit-chat" style={ns.root} />;
   return (
     <KeyboardAvoidingView testID="ns-iorbit-chat" style={ns.root} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <ScrollView ref={historyScroll} testID="conversation-history" style={ns.fill} contentContainerStyle={[ns.content, { paddingTop: headerBottom + nsSize.gap, paddingBottom: nsSize.bottom + 58 + Math.max(0, safeInsets.bottom - 14 + nsSize.tabAboveSafeArea) + composerExtra }]}
+      <View style={{ paddingTop: safeInsets.top }}>
+        <NsIOrbitFsHeader title={thread.title || fs.newChat} historyLabel={fs.history} onHistory={() => { Keyboard.dismiss(); setHistoryMounted(true); setHistoryOpen(true); }}
+          closeLabel={fs.close} onClose={() => { Keyboard.dismiss(); closeIOrbitLayer(router); }}
+          ring={usage ? { left: Math.max(0, usage.limit - usage.used), total: usage.limit, label: fsFill(fs.leftMonth, { n: Math.max(0, usage.limit - usage.used) }), onPress: () => onOpenHref("/settings/plan") } : null} />
+      </View>
+      <ScrollView ref={historyScroll} testID="conversation-history" style={ns.fill} contentContainerStyle={[ns.content, { paddingTop: nsSize.gap, paddingBottom: 96 + Math.max(0, nsIofDockBottom(safeInsets.bottom) - 24) + composerExtra }]}
         keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled" scrollEventThrottle={100}
         refreshControl={<RefreshControl onRefresh={onRefresh} refreshing={refreshing} tintColor={colors.accentText} />}
         onScrollBeginDrag={() => { userDragged.current = true; settlingAnchor.current = null; }}
         onScroll={(event) => {
           const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
-          setScrolled(contentOffset.y > 0);
           followNewMessages.current = contentSize.height - contentOffset.y - layoutMeasurement.height < 80;
           const movingUp = contentOffset.y < scrollOffset.current;
           scrollOffset.current = contentOffset.y;
@@ -309,10 +319,7 @@ function ConversationThread({
           settlingAnchor.current = null;
           if (followNewMessages.current) historyScroll.current?.scrollToEnd({ animated: true });
         }}>
-        <NsContextNav title={thread.title} sub={searchQuery ? iorbitStatesCopy[locale.language]["iorbitStatesNs.searchOrigin"].replace("{q}", () => searchQuery) : null} actions={[
-          { key: "list", icon: "list", label: locale.t("ai.ns.list"), onPress: () => onOpenHref("/ai?drawer=1"), testID: "ns-iorbit-list" },
-          { key: "new", icon: "plus", label: locale.t("ai.ns.newChat"), onPress: () => onOpenHref("/ai"), testID: "ns-iorbit-new" },
-        ]} />
+        {searchQuery ? <Text style={ns.notice}>{iorbitStatesCopy[locale.language]["iorbitStatesNs.searchOrigin"].replace("{q}", () => searchQuery)}</Text> : null}
         {searchQuery && !thread.messages.length ? <NsIOrbitPrefillIntroduction name={auth.user?.name?.trim() || null} /> : null}
         {offline ? <Text accessibilityRole="alert" style={ns.notice}>{copy.offline} · {offlineAt && !Number.isNaN(new Date(offlineAt).getTime()) ? `${new Intl.DateTimeFormat(locale.language, { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(offlineAt))} ${copy.conversationAt}` : copy.savedConversation}</Text> : null}
         {earlier && (earlier.hasMore || earlier.status === "error") ? earlier.status === "loading"
@@ -344,7 +351,7 @@ function ConversationThread({
         {saving ? <UiText accessibilityLiveRegion="polite" style={styles.r21Muted}>{locale.t("aiConversation.saving")}</UiText> : null}
         {saveNotice ? <UiText accessibilityRole="alert" style={styles.r21Error}>{saveNotice}</UiText> : null}
       </ScrollView>
-      <View style={[ns.dock, { bottom: nsTabBarBottom(safeInsets.bottom) + nsSize.tabHeight + 6 }]}><View testID="conversation-composer" onLayout={(event) => { const extra = Math.max(0, Math.round(event.nativeEvent.layout.height - 44)); setComposerExtra((current) => (current === extra ? current : extra)); }} style={ns.composer}>
+      <View style={[ns.dock, { bottom: nsIofDockBottom(safeInsets.bottom) }]}><View testID="conversation-composer" onLayout={(event) => { const extra = Math.max(0, Math.round(event.nativeEvent.layout.height - 44)); setComposerExtra((current) => (current === extra ? current : extra)); }} style={ns.composer}>
         {sendLabelSuffix ? <UiText style={styles.r21Muted}>{locale.t("aiConversation.sendMessage") + " · " + sendLabelSuffix}</UiText> : null}
         {pendingNoteChanges ? <UiText style={styles.r21Muted}>{locale.t("aiConversation.pendingChanges", { items: pendingNoteChanges })}</UiText> : null}
         {picker ? <NsIOrbitReferencePicker scopeKey={scopeKey} mode={picker.kind} query={pickerQuery} setQuery={setPlusQuery}
@@ -362,19 +369,10 @@ function ConversationThread({
           {shownBindings.map((binding) => <ReferenceChip key={`${referenceKey(binding)}@${binding.start}`} binding={binding} showHint={sameNamed.has(`${binding.type}:${binding.name}`)} onRemove={() => onRemoveBinding(binding)} />)}
         </View> : null}
         {shownBindings.some((binding) => binding.gone) ? <UiText style={styles.r21Muted}>{locale.t("aiMention.goneHint")}</UiText> : null}
-        <View style={ns.composerLine}><Pressable accessibilityRole="button" accessibilityLabel={locale.t("aiMention.add")} hitSlop={6} style={({ pressed }) => [ns.cib, pressed && ns.pressed]} onPress={() => { if (picker) { setPicker(null); return; } setPlusQuery(""); setPicker({ caret: selection.current, kind: "plus" }); }} ><UiIcon name="plus" size={16} color={nc.ink2} /></Pressable><TextInput accessibilityLabel={locale.t("ai.message")} multiline={false} onChangeText={typeDraft} onSelectionChange={(event) => { selection.current = event.nativeEvent.selection.start; }} onSubmitEditing={() => { followNewMessages.current = true; setPicker(null); onSend(); }} placeholder={locale.t("ai.ns.placeholderMore")} placeholderTextColor={colors.ink3Text} returnKeyType="send" style={ns.input} {...(tintMarks ? {} : { value: draftMessage })}>{tintMarks ? <MarkedDraft text={draftMessage} bindings={shownBindings} /> : null}</TextInput><Pressable hitSlop={6} accessibilityRole="button" accessibilityLabel={locale.t("aiConversation.sendMessage")} onPress={() => { followNewMessages.current = true; setPicker(null); onSend(); }} disabled={sending || writingBlocked || !draftMessage.trim()} accessibilityState={{ disabled: sending || writingBlocked || !draftMessage.trim() }} style={({ pressed }) => [ns.send, pressed && ns.pressed, (sending || writingBlocked || !draftMessage.trim()) && ns.disabled]}><UiIcon name="send" size={16} color={"#FFFFFF"} /><Text style={ns.sendText}>{locale.t("ai.ns.ask")}</Text></Pressable></View>
+        <View style={ns.composerLine}><Pressable accessibilityRole="button" accessibilityLabel={locale.t("aiMention.add")} hitSlop={6} style={({ pressed }) => [ns.cib, pressed && ns.pressed]} onPress={() => { if (picker) { setPicker(null); return; } setPlusQuery(""); setPicker({ caret: selection.current, kind: "plus" }); }} ><UiIcon name="plus" size={16} color={nc.ink2} /></Pressable><TextInput accessibilityLabel={locale.t("ai.message")} multiline={false} onChangeText={typeDraft} onSelectionChange={(event) => { selection.current = event.nativeEvent.selection.start; }} onSubmitEditing={() => { followNewMessages.current = true; setPicker(null); onSend(); }} placeholder={fs.placeholderMore} placeholderTextColor={nc.ink3} returnKeyType="send" style={ns.input} {...(tintMarks ? {} : { value: draftMessage })}>{tintMarks ? <MarkedDraft text={draftMessage} bindings={shownBindings} /> : null}</TextInput><Pressable hitSlop={6} accessibilityRole="button" accessibilityLabel={locale.t("aiConversation.sendMessage")} onPress={() => { followNewMessages.current = true; setPicker(null); onSend(); }} disabled={sending || writingBlocked || !draftMessage.trim()} accessibilityState={{ disabled: sending || writingBlocked || !draftMessage.trim() }} style={({ pressed }) => [ns.send, pressed && ns.pressed, (sending || writingBlocked || !draftMessage.trim()) && ns.disabled]}><UiIcon name="send" size={16} color={"#FFFFFF"} /></Pressable></View>
       </View>
       </View>
-      <View pointerEvents="box-none" style={[ns.header, { height: headerBottom, paddingTop: safeInsets.top + nsSize.top }]}>
-        {scrolled ? <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-          {Platform.OS === "web" ? null : <BlurView intensity={30} tint={dark ? "dark" : "light"} style={StyleSheet.absoluteFill} />}
-          <View style={[StyleSheet.absoluteFill, { backgroundColor: nc.topBarBg, boxShadow: `0 1px 0 0 ${nc.line}` }]} />
-        </View> : null}
-        <NsShellBar searchLabel={locale.t("network.ns.shellSearch")} onSearch={() => onOpenHref("/search")} inboxLabel={locale.t("network.ns.shellInbox")} inboxUnread={Boolean(inboxBadge)} onInbox={() => onOpenHref("/inbox")}
-          meLabel={locale.t("network.ns.shellMe")} meInitial={Array.from(auth.user?.name?.trim() ?? "")[0] ?? ""} meSeed={auth.actorId ? `user:${auth.actorId}` : null} meChoice={selfAvatar} onMe={() => onOpenHref("/profile")} />
-        <View style={ns.top}><Text accessibilityRole="header" maxFontSizeMultiplier={1} style={ns.title}>{locale.t("ai.ns.title")}</Text></View>
-      </View>
-      <NsTabBar active="iorbit" />
+      {historyMounted ? <AiScreen {...(scopeKey ? { scopeKey } : {})} drawerHost={{ visible: historyOpen, onClose: () => setHistoryOpen(false), currentId: sessionId }} /> : null}
     </KeyboardAvoidingView>
   );
 }
@@ -833,7 +831,8 @@ const useNsConversationStyles = createNsStyles((c, dark) => StyleSheet.create({
   composerLine: { flexDirection: "row", alignItems: "center", gap: 4 },
   cib: { width: 32, height: 32, minHeight: 32, borderRadius: 10, boxShadow: "none", backgroundColor: "transparent" },
   input: { flex: 1, minWidth: 0, minHeight: 32, maxHeight: 120, paddingVertical: 6, paddingHorizontal: 0, color: c.ink, fontSize: 14, lineHeight: 20, fontFamily: "NotoSansJP-Regular" },
-  send: { height: 32, flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 12, borderRadius: 8, backgroundColor: c.acc },
+  // 12-05 晚：发送 = 36 正圆只图标（输入条胶囊圆角 22、内边距 4，同心）。
+  send: { width: 36, height: 36, alignItems: "center", justifyContent: "center", borderRadius: 18, backgroundColor: c.acc, ...(c.primaryShadow ? { boxShadow: c.primaryShadow } : {}) },
   sendText: { color: "#FFFFFF", fontSize: 14, lineHeight: 20, fontWeight: "600" },
   pressed: { opacity: 0.8 },
   disabled: { opacity: 0.85 },

@@ -7,11 +7,15 @@ import { withOrbitPrivateRoute } from "../../src/components/OrbitRouteAccessBoun
 import { aiSendIntentOrigin, consumeAiSendIntent } from "../../src/data/ai-send-intent";
 import { aiSessionOriginInputSchema } from "../../src/api/schema/ai-sessions";
 import { consumeAiTemplatePrefill, type AiTemplatePrefill } from "../../src/data/ai-template-prefill";
+import { takeIOrbitResumeDraft, useIOrbitLayerExitAnimation } from "../../src/ns/pages/iorbit/iorbit-layer";
 
 const ProtectedConversation = withOrbitPrivateRoute<NonNullable<Parameters<typeof NsIOrbitConversationScreen>[0]>>(NsIOrbitConversationScreen);
 
 export default function AiConversationRoute() {
-  const params = useLocalSearchParams<{ id?: string; source?: string; draftId?: string | string[]; initialMessage?: string | string[]; initialMessageConsumed?: string; sendIntent?: string | string[]; prefillIntent?: string | string[]; entryPointId?: string | string[]; initialGroupId?: string | string[]; sourceNoteId?: string | string[]; sourceNoteVersion?: string | string[] }>();
+  const params = useLocalSearchParams<{ id?: string; source?: string; draftId?: string | string[]; initialMessage?: string | string[]; initialMessageConsumed?: string; sendIntent?: string | string[]; prefillIntent?: string | string[]; entryPointId?: string | string[]; initialGroupId?: string | string[]; sourceNoteId?: string | string[]; sourceNoteVersion?: string | string[]; layer?: string | string[] }>();
+  // 12-05 全屏临时界面：原地换进来的一层关掉时往下滑走；从底栏回到「生成中 / 有未发文字」的会话时带回那段文字。
+  useIOrbitLayerExitAnimation(params.layer);
+  const [resumeDraft] = useState(() => (typeof params.id === "string" ? takeIOrbitResumeDraft(params.id) : null));
   const initialMessage = (Array.isArray(params.initialMessage) ? params.initialMessage[0] : params.initialMessage)?.trim() ?? "";
   const sendIntent = Array.isArray(params.sendIntent) ? params.sendIntent[0] : params.sendIntent;
   const prefillIntent = Array.isArray(params.prefillIntent) ? params.prefillIntent[0] : params.prefillIntent;
@@ -92,5 +96,5 @@ export default function AiConversationRoute() {
   latest.current = scope;
   const isScopeCurrent = useCallback(() => latest.current === scope && scope.enabled, [scope]);
   const effectiveOrigin = prefill?.origin ?? sessionOrigin;
-  return routeEnabled ? <ProtectedConversation key={scope.key} scopeKey={scope.key} isScopeCurrent={isScopeCurrent} claimInitialPrompt={claimInitialPrompt} allowInitialPrompt={allowInitialPrompt} journal={journal} {...(prefill?.message ? { initialDraft: prefill.message } : {})} {...(prefill?.references ? { initialReferences: prefill.references } : {})} {...(effectiveOrigin ? { sessionOrigin: effectiveOrigin } : {})} /> : null;
+  return routeEnabled ? <ProtectedConversation key={scope.key} scopeKey={scope.key} isScopeCurrent={isScopeCurrent} claimInitialPrompt={claimInitialPrompt} allowInitialPrompt={allowInitialPrompt} journal={journal} {...(prefill?.message ? { initialDraft: prefill.message } : resumeDraft ? { initialDraft: resumeDraft } : {})} {...(prefill?.references ? { initialReferences: prefill.references } : {})} {...(effectiveOrigin ? { sessionOrigin: effectiveOrigin } : {})} /> : null;
 }

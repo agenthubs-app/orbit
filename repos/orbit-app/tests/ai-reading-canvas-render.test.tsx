@@ -80,8 +80,10 @@ test("reading canvas uses the iOrbit full-screen header and shows the real conve
   assert.match(html, /聊聊合作/u);
   assert.match(html, /可以先说说正在做的产品/u);
   assert.match(html, /data-testid="ns-iorbit-chat"/u);
-  assert.match(html, /data-testid="ns-iorbit-list"/u);
-  assert.match(html, /data-testid="ns-iorbit-new"/u);
+  // 12-05 全屏层顶栏：历史（左抽屉）· 标题 · 额度圈 · ×（旧「会話一覧 / 新しい会話」按钮已删）。
+  assert.match(html, /data-testid="ns-iof-history"/u);
+  assert.match(html, /data-testid="ns-iof-close"/u);
+  assert.doesNotMatch(html, /data-testid="ns-iorbit-list"|data-testid="ns-iorbit-new"/u);
   assert.doesNotMatch(html, />对话<|2026-09-06|>我</u);
 });
 
