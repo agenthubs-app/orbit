@@ -15,6 +15,7 @@ import "../kit/ns-mobile-ext-mwg.css";
 import "../kit/ns-ext-iost.css";
 import "./iorbit-fullscreen.css";
 import { NS_IORBIT_FROM, useNsIOrbitSlideUp } from "./iorbit-open";
+import { useIofKeyboard } from "./iorbit-keyboard";
 
 import { Orbit2026Scope } from "../../orbit-2026/ui";
 import { useOrbitLanguage } from "../../orbit-language-context";
@@ -154,7 +155,11 @@ function ComposerInput({ c, placeholder }: { c: NsComposer; placeholder: string 
     const el = own.current;
     if (!el) return;
     if (el.offsetParent !== null) c.inputRef.current = el;
-    el.style.height = "0px"; el.style.height = `${Math.min(el.scrollHeight, 160)}px`; el.style.overflowY = el.scrollHeight > 160 ? "auto" : "hidden";
+    // 12-05：从 1 行随内容长高，最多 6 行；再多就固定高度、框内滚动（照 Claude / ChatGPT）。
+    const cs = getComputedStyle(el);
+    const lh = parseFloat(cs.lineHeight) || 20;
+    const max = lh * 6 + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    el.style.height = "0px"; el.style.height = `${Math.min(el.scrollHeight, max)}px`; el.style.overflowY = el.scrollHeight > max + 1 ? "auto" : "hidden";
   }, [c.value, c.inputRef]);
   return <textarea ref={own} onFocus={(e) => { c.inputRef.current = e.currentTarget; }} className="ta ns-ta" rows={1} aria-label={placeholder} placeholder={placeholder} value={c.value} disabled={c.disabled}
     onChange={(e) => c.set(e.target.value, e.target.selectionStart ?? e.target.value.length)}
@@ -170,7 +175,7 @@ function Composer({ c, t, placeholder, mobile, fs = false }: { c: NsComposer; t:
   const ib = mobile ? "ib3" : "ib3 xs";
   const canSend = !c.disabled && Boolean(c.value.trim());
   return (
-    <div className={`${mobile ? "mw-cmp" : "cmpz"}${(c.atLimit || c.unavailable) ? mobile ? " off" : " gl-off" : ""} ns-cmp`}>
+    <div className={`${mobile ? "mw-cmp" : "cmpz"}${(c.atLimit || c.unavailable) ? mobile ? " off" : " gl-off" : ""} ns-cmp${!mobile || fs ? " io-cmp" : ""}`}>
       {c.plus ? <span className={`${ib}${c.plus.expanded ? " on" : ""}`} title={t(IO_TX.addContext)} aria-label={t(IO_TX.addContext)} aria-expanded={c.plus.expanded} {...go(c.plus.onClick, c.disabled)}><I n="plus" /></span> : null}
       <ComposerInput c={c} placeholder={t(placeholder)} />
       {c.mic?.supported === null ? <span className={ib} aria-hidden style={{ visibility: "hidden" }}><I n="mic" /></span> : null}
@@ -698,6 +703,8 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, init
   const lastKey = vm.turns.length ? `${vm.turns.length}:${vm.turns[vm.turns.length - 1]!.who === "ai" ? (vm.turns[vm.turns.length - 1] as { parts: NsPart[] }).parts.length : 0}` : "";
   const thread = useRef<HTMLDivElement>(null);
   const mThread = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
+  useIofKeyboard(dockRef, !vm.inChat);
   useEffect(() => {
     if (!lastKey || (vm.secondary && !autoMore)) return;
     const el = window.matchMedia("(min-width: 1024px)").matches ? thread.current : vm.secondary ? document.querySelector(".ns-m .mw-v") : mThread.current;
@@ -851,7 +858,7 @@ export function NsIOrbitView({ vm: ownerVM, act: ownerAct, autoMore = true, init
       </div>
     </IofDrawer>
   );
-  const fsDock = <div className="mw-dock lo">{limitBanner(true)}{c.chipsMobile ?? c.chips}<Composer c={c} t={t} placeholder={c.atLimit || c.unavailable ? IO_TX.placeholder : vm.inChat ? IO_TX.placeholderMore : IO_TX.placeholder} mobile fs />{context}</div>;
+  const fsDock = <div ref={dockRef} className="mw-dock lo">{limitBanner(true)}{c.chipsMobile ?? c.chips}<Composer c={c} t={t} placeholder={c.atLimit || c.unavailable ? IO_TX.placeholder : vm.inChat ? IO_TX.placeholderMore : IO_TX.placeholder} mobile fs />{context}</div>;
   if (fs) {
     return (
       <>
