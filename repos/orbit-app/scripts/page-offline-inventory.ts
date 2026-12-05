@@ -238,6 +238,7 @@ export const PAGE_OFFLINE_INVENTORY: readonly PageOfflineEntry[] = [
   { file: 'app/showcase/ns/host-matching.tsx', path: '/showcase/ns/host-matching', title: 'NS マッチング像素门禁页（E4a 画板 53–59）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
   { file: 'app/showcase/ns/host-create.tsx', path: '/showcase/ns/host-create', title: 'NS 主催创建预览像素门禁页（E3 画板 44–46）', classification: 'device-only', reads: '内置示例与画板封面', offline: '照常显示示例，未缓存的封面不可用' },
   { file: 'app/showcase/ns/global-state.tsx', path: '/showcase/ns/global-state', title: 'NS 全局状态像素门禁页（E2 画板 36–38）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
+  { file: 'app/showcase/ns/global-states.tsx', path: '/showcase/ns/global-states', title: 'NS 全局状态像素门禁页（D2b）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/help.tsx', path: '/showcase/ns/help', title: 'NS 帮助像素门禁页（E2 画板 34–35）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/match-confirm.tsx', path: '/showcase/ns/match-confirm', title: 'NS マッチング情報の確認像素门禁页（G1 画板 82–85）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },
   { file: 'app/showcase/ns/meeting-detail.tsx', path: '/showcase/ns/meeting-detail', title: 'NS 面談の詳細像素门禁页（G1 画板 79–81）', classification: 'device-only', reads: '内置示例', offline: '照常显示示例' },

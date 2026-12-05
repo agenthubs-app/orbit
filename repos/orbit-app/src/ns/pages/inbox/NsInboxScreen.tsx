@@ -43,6 +43,7 @@ import { NsNotificationLiveStatus } from "./NsNotificationLiveStatus";
 import { NsNotificationPreferences } from "./NsNotificationPreferences";
 import { notificationCopies } from "./NsNotificationModel";
 import { NsText } from "../../NsText";
+import { NsFailureCard } from "../global-states/NsFailureCard";
 import { UiPressable } from "../../../components/ui/Pressable";
 import { useNsTheme } from "../../theme";
 import { nsFilterLabelKey, NsInboxDetailSheet } from "./NsInboxSheets";
@@ -290,10 +291,12 @@ function ScopedNsInbox({ actorId, scopeKey, openId, requestedTab, requestedFilte
 
   if (preferencesOpen) return <NsNotificationPreferences onBack={() => setPreferencesOpen(false)} />;
   const completeFew = Boolean(typedInbox.data) && !typedInbox.data?.nextCursor && !data.decisions.length && data.notifs.length <= 2 && typedInbox.filter === "all";
+  const notificationFailed = !typedInbox.data && Boolean(typedInbox.error) && !typedInbox.offline;
   return (
     <NsInboxView
       notificationTools={!typedInbox.data ? undefined : completeFew && !data.notifs.length ? null : <NsNotificationTools label={t("inbox.ns.kindIs", { v: t(nsFilterLabelKey(typedInbox.filter as NsNotifFilter)) })} onKind={() => setKindOpen(true)} onMarkAll={() => void typedInbox.markRead()} disabled={typedInbox.offline || typedInbox.busy || !items.some(n => !n.readAt && n.actions.includes("read"))} markAllLabel={typedInbox.offline ? `${t("inbox.ns.markAll")} · ${t("sync.needsNetwork")}` : undefined} selected={kindOpen} />}
-      notificationBody={completeFew ? <NsNotificationList rows={data.notifs} empty={!data.notifs.length} onOpen={openNotif} status={!data.notifs.length ? <NsNotificationLiveStatus actorId={actorId} clientGet={clientGet} clientPost={clientPost} isCurrent={isCurrent} onPreferences={() => setPreferencesOpen(true)} /> : undefined} /> : undefined}
+      notificationBody={notificationFailed ? <NsFailureCard kind="retry" onRetry={typedInbox.refresh} retrying={typedInbox.busy} />
+        : completeFew ? <NsNotificationList rows={data.notifs} empty={!data.notifs.length} onOpen={openNotif} status={!data.notifs.length ? <NsNotificationLiveStatus actorId={actorId} clientGet={clientGet} clientPost={clientPost} isCurrent={isCurrent} onPreferences={() => setPreferencesOpen(true)} /> : undefined} /> : undefined}
       messageAbout={<UiPressable accessibilityRole="button" accessibilityLabel={cp.about} onPress={() => setAboutOpen(true)} style={{alignSelf:"flex-end",paddingHorizontal:14}}><NsText maxFontSizeMultiplier={1} style={{fontSize:12,lineHeight:20,color:c.ink2}}>{cp.about} ›</NsText></UiPressable>}
       shell={shell} data={data} tab={tab} onTab={setTab} search={search} onSearch={setSearch}
       kindLabel={t("inbox.ns.kindIs", { v: t(nsFilterLabelKey(typedInbox.filter as NsNotifFilter)) })} onKind={() => setKindOpen(true)}

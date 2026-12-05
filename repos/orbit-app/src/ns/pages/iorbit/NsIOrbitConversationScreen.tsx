@@ -11,6 +11,7 @@ import { colors as legacyLightColors, darkColors as legacyDarkColors } from "../
 import { useNsSelfAvatar } from "../../self-avatar";
 import { useRelationshipInboxBadgeCount } from "../../../hooks/useRelationshipInboxBadgeCount";
 import { type Href, useRouter } from "expo-router";
+import { useNsToastSurface } from "../global-states/toast-surface";
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Keyboard, KeyboardAvoidingView, Linking, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
@@ -210,6 +211,7 @@ function ConversationThread({
   // QA-A: the history has a fixed height; when the composer grows (the @ picker, reference chips)
   // the composer was pushed below the screen. Shrink the history by what the composer gained.
   const [composerExtra, setComposerExtra] = useState(0);
+  useNsToastSurface(Boolean(scopeKey), safeInsets.bottom + nsSize.tabAboveSafeArea + nsSize.tabHeight + 74 + composerExtra);
   const historyScroll = useRef<ScrollView>(null);
   const noticeSpace = useEmailNoticeSpace();
   const followNewMessages = useRef(false);

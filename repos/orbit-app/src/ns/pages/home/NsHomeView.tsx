@@ -10,11 +10,12 @@ import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
 import type { NsIllKind, NsTagTone } from "../../components";
 import {
   NsAddRaised, NsEventStrip, NsInlineEmpty, NsListCard, NsLiveBar, NsMiniStats, NsNudgeCard, NsPageSub, NsPaperCard, NsPaperNote, NsProgress, NsSection, NsSmallButton,
-  type NsEventCardData, type NsMiniStat, type NsNudgeData, type NsPaperCardData,
+  type NsEventCardData, type NsMiniStat, type NsMiniStatSlot, type NsNudgeData, type NsPaperCardData,
 } from "../../home-components";
 import { NsTabScreen, type NsShellProps } from "../../NsTabScreen";
 import { createNsStyles } from "../../theme";
 import { NsHomeTodoRow, NsHomeTodoSkeleton } from "./NsHomeTodoRow";
+import { NsHomeEventsSkeleton, NsHomeKpiSkeleton } from "../global-states/NsLoadingStates";
 import { NS_HOME_BASE_KEYS, isNsOptional, type NsHomeKey, type NsHomeOptionalKey } from "../home-edit/ns-home-edit-model";
 
 export interface NsHomeTodoItem {
@@ -37,6 +38,9 @@ export interface NsHomeViewProps {
   /** はじめの 2 ステップ（done = 0 / 1）；null = 不显示。 */
   guide: { done: number } | null;
   kpis: readonly NsMiniStat[];
+  kpiSlots?: readonly NsMiniStatSlot[];
+  kpiCharts?: boolean;
+  kpiLoadingLabels?: readonly string[];
   /** 今日やること：rows 为空时画空状态（hasContacts = false 时带「名刺をスキャン」）。 */
   todo: { count: number; rows: readonly NsHomeTodoItem[] };
   hasContacts: boolean;
@@ -44,6 +48,9 @@ export interface NsHomeViewProps {
   showTodo?: boolean;
   todoLoading?: boolean;
   events: { past: boolean; total: number; items: readonly NsEventCardData[] } | null;
+  eventsLoading?: boolean;
+  showEventsCount?: boolean;
+  matchSkeletonContent?: boolean;
   nudge: NsNudgeData | null;
   /** 还有下一条提案（画「別の話題」）。 */
   moreNudges: boolean;
@@ -76,6 +83,7 @@ export interface NsHomeViewProps {
 export function NsHomeView(p: NsHomeViewProps) {
   const { c } = useStyles();
   const { t } = useOrbitLocale();
+  const kpis = p.kpiSlots ?? p.kpis;
   const blocks: Record<NsHomeKey, () => ReactNode> = {
     today: () => (p.todoLoading ? (
         <NsListCard testID="ns-home-todo" title={t("home.ns.todoTitle")} allLabel={t("home.ns.all")} onAll={p.onTodoAll}>
@@ -91,9 +99,14 @@ export function NsHomeView(p: NsHomeViewProps) {
             action={p.hasContacts ? undefined : <NsSmallButton testID="ns-home-scan" primary icon="scan" label={t("home.ns.scanCard")} onPress={p.onScan} />} />
         </NsListCard>
       )),
-    pastEvents: () => (p.events && p.events.items.length ? (
+    pastEvents: () => (p.eventsLoading ? (
         <>
-          <NsSection testID="ns-home-events" title={t(p.events.past ? "home.ns.eventsPast" : "home.ns.eventsUpcoming")} note={t("home.ns.count", { n: p.events.total })} allLabel={t("home.ns.all")} onAll={p.onEventsAll} />
+          <NsSection testID="ns-home-events" title={t("home.ns.eventsUpcoming")} allLabel={t("home.ns.all")} onAll={p.onEventsAll} />
+          <NsHomeEventsSkeleton matchContent={p.matchSkeletonContent ?? false} />
+        </>
+      ) : p.events && p.events.items.length ? (
+        <>
+          <NsSection testID="ns-home-events" title={t(p.events.past ? "home.ns.eventsPast" : "home.ns.eventsUpcoming")} note={p.showEventsCount === false ? undefined : t("home.ns.count", { n: p.events.total })} allLabel={t("home.ns.all")} onAll={p.onEventsAll} />
           <NsEventStrip items={p.events.items} onOpen={p.onEvent} />
         </>
       ) : null),
@@ -132,7 +145,7 @@ export function NsHomeView(p: NsHomeViewProps) {
       {p.venue ? <NsLiveBar testID="ns-home-venue" lead={{ kind: "cover", uri: p.venue.cover }} title={t(p.venue.pre ? "home.ns.venuePre" : "home.ns.venue")} sub={p.venue.sub} onPress={p.onVenue} /> : null}
       {p.guide ? <NsLiveBar testID="ns-home-guide" lead={{ kind: "icon", icon: "flag" }} title={t("home.ns.guideTitle")} sub={t("home.ns.guideSub", { n: p.guide.done })}
         onPress={p.onGuide} onClose={p.onCloseGuide} closeLabel={t("home.ns.close")} /> : null}
-      {p.kpis.length ? <NsMiniStats items={p.kpis} /> : null}
+      {kpis.length ? <NsMiniStats items={kpis} charts={p.kpiCharts ?? true} /> : p.kpiLoadingLabels?.length ? <NsHomeKpiSkeleton labels={p.kpiLoadingLabels} /> : null}
       {order.map((k) => <Fragment key={k}>{isNsOptional(k) && !p.renderWidget ? null : blocks[k]()}</Fragment>)}
     </NsTabScreen>
   );

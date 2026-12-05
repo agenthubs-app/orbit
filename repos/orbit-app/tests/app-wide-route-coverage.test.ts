@@ -311,6 +311,7 @@ const integratedFeatureRoutes = [
   "/showcase/ns/host-profiles",
   "/showcase/ns/host-create",
   "/showcase/ns/global-state",
+  "/showcase/ns/global-states",
   "/showcase/ns/help",
   "/showcase/ns/match-confirm",
   "/showcase/ns/meeting-detail",

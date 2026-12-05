@@ -24,6 +24,7 @@ export const Redirect=()=>null;
 export const Stack={Screen:()=>null};
 export const useOrbitTimeZone=()=>({timeZone:'Asia/Tokyo',canSave:true});
 export const useToast=()=>({error(text){(window.errors??=[]).push(text);},success(text){window.toast=text;},info(){}});
+export const useSyncCoordinatorSession=()=>null;
 const empty=[];
 export const useSyncedCollection=()=>{const f=useFixture();return {records:(f.tasks??empty).map(t=>({id:t.id,revision:'1',deletedAt:null,payload:t})),refresh:async()=>{},status:'fresh'};};
 export const useOfflineTaskOutbox=()=>({queuedMutations:empty,enqueueOfflineMutation:async()=>{}});

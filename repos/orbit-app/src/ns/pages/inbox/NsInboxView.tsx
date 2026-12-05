@@ -60,6 +60,7 @@ export interface NsInboxViewProps {
   toast?: ReactNode;
   refreshControl?: ReactElement<RefreshControlProps>;
   ownTabBar?: boolean;
+  alignTabIcons?: boolean;
   initialOffset?: number;
 }
 
@@ -122,7 +123,7 @@ export function NsInboxView(p: NsInboxViewProps) {
   </>;
   return (
     <>
-      <NsTabScreen testID="ns-inbox" tab={null} title={t("inbox.ns.title")} shell={{ ...p.shell, inboxOn: true }} ownTabBar={p.ownTabBar ?? true}
+      <NsTabScreen testID="ns-inbox" tab={null} title={t("inbox.ns.title")} shell={{ ...p.shell, inboxOn: true }} ownTabBar={p.ownTabBar ?? true} alignTabIcons={p.alignTabIcons ?? false}
         {...(p.refreshControl ? { refreshControl: p.refreshControl } : {})} initialOffset={p.initialOffset ?? 0} onEndReached={p.onEndReached}>
         <NsTaskSub parts={nsInboxSub(d, t)} />
         {tabs}

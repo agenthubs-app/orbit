@@ -52,6 +52,7 @@ import { useLocalAiSessions } from "../../hooks/useLocalAiSessions";
 import { localAiSessionPage } from "../../view-models/ai-sessions-local";
 import { buildOfflineAiSessionDelete, buildOfflineAiSessionMutation } from "../../data/sync/ai-session-outbox-mutation";
 import { NsIOrbitConversationActions } from "../../ns/pages/iorbit/NsIOrbitConversationActions";
+import { useNsToastSurface } from "../../ns/pages/global-states/toast-surface";
 import { NsIOrbitHomeView, NsIOrbitListView, NsIOrbitNoticeView } from "../../ns/pages/iorbit/NsIOrbitViews";
 import { NS_SUGGESTION_ICONS, nsConvGroups, nsRecentConvs } from "../../ns/pages/iorbit/ns-iorbit-model";
 import { useNsChatUsage } from "../../ns/pages/iorbit/ns-iorbit-usage";
@@ -268,6 +269,8 @@ export function AiScreen({ scopeKey, isScopeCurrent = () => true }: { scopeKey?:
   const todayOverdue = useLoadingDeadline(todayState.kind === "loading", JSON.stringify([readScope, todayAttempt]));
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const { bottom: safeAreaBottom } = useSafeAreaInsets();
+  useNsToastSurface(Boolean(scopeKey) && historyOpen, safeAreaBottom + Math.max(14, keyboardBottomInset + 8));
   const [historyPendingOpen, setHistoryPendingOpen] = useState(false);
   const [organizationOpen, setOrganizationOpen] = useState(false);
   const [organizationPendingOpen, setOrganizationPendingOpen] = useState(false);

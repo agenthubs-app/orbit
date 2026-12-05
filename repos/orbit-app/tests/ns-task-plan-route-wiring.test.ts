@@ -27,6 +27,7 @@ function renderRoute(file: string, params: Params, options: { focused?: boolean;
       React.createElement("main", { "data-private": "true" }, React.createElement(component, props)) },
     OnlineOnlyBoundary: { withOnlineOnlyRoute: (component: Screen): Screen => props =>
       React.createElement("main", { "data-online": "true" }, React.createElement(component, props)) },
+    NsRouteErrorBoundary: { NsRouteErrorBoundary: marker("NsRouteErrorBoundary") },
     "design-state": { designState: (value: string | string[] | undefined) => options.dev ? (Array.isArray(value) ? value[0] : value) : null },
   };
   for (const name of ["TaskScreen", "NsTaskScreen", "NsTaskCalendarScreen", "NsTaskPlanScreen", "NsPlanTypeScreen", "NsPlanDoneScreen", "NsMemoListScreen"]) {

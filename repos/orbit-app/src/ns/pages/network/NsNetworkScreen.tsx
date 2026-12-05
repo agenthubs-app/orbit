@@ -27,7 +27,8 @@ import { useNetworkMerge } from "../../../screens/network/useNetworkMerge";
 import type { NsIllKind } from "../../components";
 import { NsNetworkFilterSheet, type NsFilterGroup } from "./NsNetworkFilterSheet";
 import { NsNetworkView } from "./NsNetworkView";
-import { NsNetworkDeleteToast, NsNetworkEmptyState, NsNetworkSkeletonView } from "../network-detail/NsNetworkDetailView";
+import { NsNetworkDeleteToast, NsNetworkEmptyState } from "../network-detail/NsNetworkDetailView";
+import { NsNetworkLoadingState } from "../global-states/NsLoadingStates";
 import { nsMonthly, nsNetworkRow, nsStrength, nsStrengthCounts, type NsStrength } from "./ns-network-model";
 import { useNsSelfAvatar } from "../../self-avatar";
 
@@ -135,7 +136,8 @@ export function NsNetworkScreen({ scopeKey, now = () => Date.now() }: { scopeKey
     ? <NsNetworkEmptyState conditions={conditions} onClear={() => { clear(); setQuery(""); }} /> : undefined;
   return (
     <>
-      {list.status === "loading" && !rows.length ? <NsNetworkSkeletonView shell={shell} onAdd={(kind) => router.push(addHref[kind] as Href)} query={query} onQuery={setQuery} onFilter={() => setFilterOpen(true)} /> : <NsNetworkView shell={shell}
+      {list.status === "loading" && !rows.length ? <NsNetworkLoadingState shell={shell} onAdd={(kind) => router.push(addHref[kind] as Href)}
+        query={query} onQuery={setQuery} onFilter={() => setFilterOpen(true)} onRetry={list.refresh} firstMonth={monthly.firstMonth} lastMonth={monthly.lastMonth} /> : <NsNetworkView shell={shell}
         total={total} addedThisMonth={header?.added ?? 0} monthly={monthly.monthly} firstMonth={monthly.firstMonth} lastMonth={monthly.lastMonth}
         strength={unlocked && strengthCounts ? strengthCounts : null}
         onAnalysis={unlocked ? () => router.push("/contacts/dashboard" as Href) : undefined}

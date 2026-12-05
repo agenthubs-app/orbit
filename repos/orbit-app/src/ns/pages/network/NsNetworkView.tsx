@@ -48,6 +48,9 @@ export interface NsNetworkViewProps {
   emptyState?: ReactNode;
   /** Extra scroll room for short showcase lists, with the same fixed native header. */
   bottomExtra?: number;
+  listInset?: number;
+  alignScanIllustration?: boolean;
+  alignTabIcons?: boolean;
   onEndReached?: (() => void) | undefined;
   filterCount: number;
   onAdd: (kind: NsIllKind) => void;
@@ -77,7 +80,7 @@ export function NsNetworkView(p: NsNetworkViewProps) {
   const bars = p.monthly.map((v) => (max > 0 ? Math.round((v / max) * 100) : 0));
   return (
     <NsTabScreen testID="ns-network" tab="contacts" title={t("network.title")} shell={p.shell} ownTabBar={p.ownTabBar ?? false} {...(p.initialOffset ? { initialOffset: p.initialOffset } : {})}
-      bottomExtra={p.bottomExtra ?? 0} onEndReached={p.onEndReached} {...(p.onRefresh ? { refreshControl: <RefreshControl refreshing={p.refreshing ?? false} onRefresh={p.onRefresh} tintColor={c.ink2} /> } : {})}>
+      bottomExtra={p.bottomExtra ?? 0} alignTabIcons={p.alignTabIcons ?? false} onEndReached={p.onEndReached} {...(p.onRefresh ? { refreshControl: <RefreshControl refreshing={p.refreshing ?? false} onRefresh={p.onRefresh} tintColor={c.ink2} /> } : {})}>
       <NsCard testID="ns-network-hero" style={s.hero}>
         <View style={s.heroLabel}>
           <Icon name="users" size={14 as IconSize} color={c.ink2} />
@@ -105,7 +108,7 @@ export function NsNetworkView(p: NsNetworkViewProps) {
           </View>
         ) : null}
       </NsCard>
-      <NsAddTiles items={[
+      <NsAddTiles alignScanIllustration={p.alignScanIllustration ?? false} items={[
         { kind: "meishi", label: t("network.ns.addScan"), onPress: () => p.onAdd("meishi"), testID: "ns-add-scan" },
         { kind: "memo", label: t("network.ns.addLog"), onPress: () => p.onAdd("memo"), testID: "ns-add-log" },
         { kind: "qr", label: t("network.ns.addQr"), onPress: () => p.onAdd("qr"), testID: "ns-add-qr" },
@@ -118,7 +121,7 @@ export function NsNetworkView(p: NsNetworkViewProps) {
         </NsCard>
       ) : null}
       <NsSearchToolbar placeholder={t("network.ns.search")} value={p.query} onChangeText={p.onQuery} filterLabel={t("network.filter")} onFilter={p.onFilter} filterCount={p.filterCount} filterOpen={p.filterOpen ?? false} />
-      {p.rows.length || p.loadingMore || p.emptyState || p.pendingScan ? <NsCard testID="ns-network-list" style={s.list}>
+      {p.rows.length || p.loadingMore || p.emptyState || p.pendingScan ? <NsCard testID="ns-network-list" style={[s.list, p.listInset !== undefined && { paddingTop: p.listInset, paddingBottom: p.listInset }]}>
         {p.pendingScan ? <NsOfflineScanRow testID="ns-network-pending-scan" title={p.pendingScan.title} sub={p.pendingScan.sub} /> : null}
         {p.rows.map((r) => <NsPersonRow key={r.id} testID={`ns-row-${r.id}`} initial={r.initial} seed={r.avatarSeed} choice={r.avatarChoice} name={r.name} org={r.org} tag={r.tag} memo={r.memo} when={r.when} how={r.how} onPress={() => p.onOpen(r.id)} />)}
         {!p.rows.length && !p.loadingMore ? p.emptyState : null}

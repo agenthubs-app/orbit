@@ -10,6 +10,7 @@ import { useOrbitLocale } from "../../../i18n/OrbitLocaleContext";
 import type { AppVersionGateDecision } from "../../../view-models/app-version-policy";
 import { formatMaintenanceUntil, maintenanceRouteTarget } from "../../../view-models/maintenance-view";
 import { useNsSelfAvatar } from "../../self-avatar";
+import { NsRouteFailureView } from "../global-states/NsRouteFailureView";
 import { NsMaintenanceView, NsNotFoundView } from "./NsGlobalStateView";
 
 export function NsNotFoundScreen() {
@@ -25,7 +26,8 @@ export function NsNotFoundScreen() {
     meLabel: t("network.ns.shellMe"), meInitial: Array.from(auth.user?.name?.trim() || auth.user?.email?.trim() || "")[0]?.toUpperCase() ?? "",
     meSeed: auth.actorId ? `user:${auth.actorId}` : null, meChoice: choice, onMe: () => router.push("/profile"),
   } : undefined;
-  return <NsNotFoundView t={t} {...(shell ? { shell } : {})}
+  if (shell) return <NsRouteFailureView kind="notFound" shell={shell} onHome={() => router.replace("/home")} />;
+  return <NsNotFoundView t={t}
     onHome={() => router.replace(signedIn ? "/home" : "/")} onHelp={() => router.push("/help")}
     onLogin={() => router.push("/account/login")} />;
 }

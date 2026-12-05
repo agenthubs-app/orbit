@@ -10,6 +10,8 @@ import { NsTaskScreen } from "../src/ns/pages/task/NsTaskScreen";
 import { designState } from "../src/screens/add/design-state";
 import { TaskScreen } from "../src/screens/task/TaskScreen";
 
+export { NsRouteErrorBoundary as ErrorBoundary } from "../src/ns/pages/global-states/NsRouteErrorBoundary";
+
 const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
 
 // Schedule segments keep their existing consumers. Suggestion and decision links

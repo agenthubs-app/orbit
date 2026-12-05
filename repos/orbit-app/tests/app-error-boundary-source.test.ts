@@ -38,10 +38,10 @@ test("错误屏用中文说明，技术信息放次要位置", () => {
 });
 
 test("路由内的异常走 expo-router 的分段边界，保住导航器", () => {
-  [rootLayoutSource, appLayoutSource].forEach((source) => {
-    assert.match(source, /export function ErrorBoundary\(\{\s*error,\s*retry/u);
-    assert.match(source, /<AppErrorScreen error=\{error\} onRetry=\{\(\) => void retry\(\)\} \/>/u);
-  });
+  assert.match(rootLayoutSource, /export function ErrorBoundary\(/u);
+  assert.match(rootLayoutSource, /<AppErrorScreen error=\{error\} onRetry=\{\(\) => void retry\(\)\} \/>/u);
+  assert.match(appLayoutSource, /export \{ NsRouteErrorBoundary as ErrorBoundary \}/u);
+  assert.match(readFileSync(join(repoRoot, "app", "task.tsx"), "utf8"), /export \{ NsRouteErrorBoundary as ErrorBoundary \}/u);
 });
 
 test("类组件边界只留给 router 之外的层，并且包住整棵树", () => {
