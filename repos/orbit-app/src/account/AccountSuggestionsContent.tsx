@@ -1,9 +1,9 @@
 import { StyleSheet, View } from "react-native";
-import { Avatar, Button, Card, Chip, EmptyState, Icon, ListRow, UiPressable, UiText } from "../../components/ui";
-import { createThemedStyles } from "../../design/theme";
-import { radius, spacing, typography } from "../../design/tokens";
-import type { MessageKey, OrbitTranslator } from "../../i18n/messages";
-import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
+import { Avatar, Button, Card, Chip, EmptyState, Icon, ListRow, UiPressable, UiText } from "../components/ui";
+import { createThemedStyles } from "../design/theme";
+import { radius, spacing, typography } from "../design/tokens";
+import type { MessageKey, OrbitTranslator } from "../i18n/messages";
+import { useOrbitLocale } from "../i18n/OrbitLocaleContext";
 import { suggestionSourceCounts, type AccountSuggestionCard, type AccountSuggestionSource } from "./suggestions-model";
 const sourceKeys: Record<AccountSuggestionSource, MessageKey> = { "business-card": "me.newCard", resume: "me.resume", conversation: "me.sourceConversation", chat: "me.sourceConversation", activity: "profile.signalSourceActivity", contact: "profile.signalSourceContact" };
 const labels: Record<string, MessageKey> = { role: "me.role", organization: "me.company", displayName: "profile.name", headline: "onboarding.headline", bio: "me.intro", offering: "me.offering", seeking: "me.seeking", homeMarket: "me.location", relationshipGoal: "profile.relationshipGoal", preferredFollowUpWindow: "profile.followUpWindow", preferredIntroChannels: "profile.introChannels", targetRelationshipTypes: "profile.targetRelationshipTypes" };

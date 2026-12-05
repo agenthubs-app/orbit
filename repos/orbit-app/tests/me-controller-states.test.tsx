@@ -4,9 +4,10 @@ import { bundleScenarios, launch, openScenario } from "./helpers/ui-harness";
 
 async function accountControllerScript(screen: "Iorbit" | "Suggestions" | "Integrations" | "MyPage" = "Iorbit") {
   const component = screen === "MyPage" ? "MyPageScreen" : `Account${screen}Screen`;
+  const directory = screen === "Iorbit" ? "account" : "screens/me";
   return bundleScenarios(`
     import React from "react"; import {createRoot} from "react-dom/client"; import {Platform} from "react-native";
-    import {${component}} from "./src/screens/me/${component}";
+    import {${component}} from "./src/${directory}/${component}";
     if(window.uiFixture.native)Platform.OS="ios";
     const active=()=>true;
     createRoot(document.getElementById("root")).render(<${component} scopeKey="test" isScopeCurrent={active}/>);

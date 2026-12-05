@@ -1,10 +1,10 @@
 import { StyleSheet, View } from "react-native";
-import type { ManualProfileContract, PublicProfileProjectionContract } from "../../api/contract/profile";
-import { Avatar, Card, Chip, Icon, UiText } from "../../components/ui";
-import { createThemedStyles } from "../../design/theme";
-import { spacing, typography } from "../../design/tokens";
-import type { OrbitTranslator } from "../../i18n/messages";
-import { projectPublicProfile } from "../profile/profile-page-model";
+import type { ManualProfileContract, PublicProfileProjectionContract } from "../api/contract/profile";
+import { Avatar, Card, Chip, Icon, UiText } from "../components/ui";
+import { createThemedStyles } from "../design/theme";
+import { spacing, typography } from "../design/tokens";
+import type { OrbitTranslator } from "../i18n/messages";
+import { projectPublicProfile } from "../screens/profile/profile-page-model";
 
 export function AccountPreviewContent({ profile, preview, t }: { profile: ManualProfileContract; preview?: PublicProfileProjectionContract; t: OrbitTranslator }) {
   const { styles } = useStyles();

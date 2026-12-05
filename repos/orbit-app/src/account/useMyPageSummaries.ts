@@ -1,10 +1,10 @@
 import { useMemo } from "react";
-import type { HostCenterSummary } from "../../api/contract/host-events";
-import { myEventsResponseSchema } from "../../api/schema/events-mine";
-import { hostCenterSummarySchema } from "../../api/schema/host-events";
-import { usePageCopyResource } from "../../hooks/usePageCopyResource";
-import { useRelationshipInboxBadgeCount } from "../../hooks/useRelationshipInboxBadgeCount";
-import { EVENTS_COPY_FRESH_MS, EVENTS_MINE_UPCOMING_PATH } from "../events/v2/events-copies";
+import type { HostCenterSummary } from "../api/contract/host-events";
+import { myEventsResponseSchema } from "../api/schema/events-mine";
+import { hostCenterSummarySchema } from "../api/schema/host-events";
+import { usePageCopyResource } from "../hooks/usePageCopyResource";
+import { useRelationshipInboxBadgeCount } from "../hooks/useRelationshipInboxBadgeCount";
+import { EVENTS_COPY_FRESH_MS, EVENTS_MINE_UPCOMING_PATH } from "../screens/events/v2/events-copies";
 
 /** LF8: how long the my page shows the saved host summary without re-reading it. */
 export const MY_PAGE_HOST_FRESH_MS = 10 * 60_000;

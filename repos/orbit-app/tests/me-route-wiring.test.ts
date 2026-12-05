@@ -8,7 +8,7 @@ test("R18a my page route replaces the legacy screen while retaining focus/sessio
   for (const guard of ["useIsFocused", "auth.cookieHeader", "isScopeCurrent", "completionNext"]) assert.ok(source.includes(guard));
 });
 test("R18a design profile variants cannot leak into production or unrelated destinations", async () => {
-  const module = await import("../src/screens/me/account-api");
+  const module = await import("../src/account/account-api");
   assert.equal(module.accountProfilePath("50", false), "/api/profile");
   assert.equal(module.accountProfilePath("50", true), "/api/profile?design=50");
   assert.equal(module.accountProfilePath("99", true), "/api/profile");

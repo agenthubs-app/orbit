@@ -1,6 +1,6 @@
-import type { ManualProfileContract } from "../../api/contract/profile";
-import type { ProfileExtraction, ProfileSuggestion } from "../../api/profile-detail-contract";
-import { profileBioWithinLimit } from "../../api/schema/profile-bio";
+import type { ManualProfileContract } from "../api/contract/profile";
+import type { ProfileExtraction, ProfileSuggestion } from "../api/profile-detail-contract";
+import { profileBioWithinLimit } from "../api/schema/profile-bio";
 
 export type AccountSuggestionSource = "chat" | "activity" | "contact" | "conversation" | "business-card" | "resume";
 export type AccountSuggestionField = { id: string; key: string; label: string; current: string; proposed: string; value: string | string[]; live?: ProfileSuggestion };

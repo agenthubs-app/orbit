@@ -1,10 +1,10 @@
 import { StyleSheet, View } from "react-native";
-import { Button, Card, ListRow, TextField, Toggle, UiText } from "../../components/ui";
-import { profileBioLimit, profileBioWithinLimit, profileVisibleLength } from "../../api/schema/profile-bio";
-import type { AgentMemoryEntryContract } from "../../api/contract/agent-v1";
-import { createThemedStyles } from "../../design/theme";
-import { spacing, typography } from "../../design/tokens";
-import type { OrbitTranslator } from "../../i18n/messages";
+import { Button, Card, ListRow, TextField, Toggle, UiText } from "../components/ui";
+import { profileBioLimit, profileBioWithinLimit, profileVisibleLength } from "../api/schema/profile-bio";
+import type { AgentMemoryEntryContract } from "../api/contract/agent-v1";
+import { createThemedStyles } from "../design/theme";
+import { spacing, typography } from "../design/tokens";
+import type { OrbitTranslator } from "../i18n/messages";
 import { AccountMemorySection } from "./AccountMemorySection";
 import type { AccountMemoryList, MemorySaveInput } from "./settings-api";
 

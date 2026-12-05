@@ -1,4 +1,4 @@
-import type { FetchLike } from "../../api/client";
+import type { FetchLike } from "../api/client";
 
 // These older APIs use {data} (and memory DELETE 204), not the App envelope.
 // This adapter only normalizes the wire; settings-api.ts owns and audits every endpoint call.

@@ -1,6 +1,6 @@
 import type { z } from "zod";
-import { profileOnboardingSchema } from "../../api/profile-detail-contract";
-import { profileAccountSchema } from "../../api/schema/profile-account";
+import { profileOnboardingSchema } from "../api/profile-detail-contract";
+import { profileAccountSchema } from "../api/schema/profile-account";
 
 // Preserve the existing completion-gate metadata without expanding the shared R18a contract.
 export const accountScreenResponseSchema = profileAccountSchema.extend({ onboarding: profileOnboardingSchema.optional().catch(undefined) });

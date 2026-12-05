@@ -3,7 +3,7 @@ import { Button, Card, Chip, Icon, ListRow, UiText } from "../../components/ui";
 import { createThemedStyles } from "../../design/theme";
 import { spacing, typography } from "../../design/tokens";
 import type { OrbitTranslator } from "../../i18n/messages";
-import { integrationState, type AccountIntegration } from "./settings-api";
+import { integrationState, type AccountIntegration } from "../../account/settings-api";
 export function AccountIntegrationsContent({ t, records, busy, onConnect, onDisconnect }: { t: OrbitTranslator; records: AccountIntegration[]; busy: boolean; onConnect: (provider: "gmail" | "google_calendar") => void; onDisconnect: (provider: "gmail" | "google_calendar") => void }) {
   const { styles } = useStyles();
   return <View style={styles.stack}>{(["gmail", "google_calendar"] as const).map(provider => {

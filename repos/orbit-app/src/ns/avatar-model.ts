@@ -5,7 +5,7 @@
 //     回执 = 资料页响应（accountScreenResponseSchema），回执里的头像与提交的一致才算存上。
 import type { ProfileAvatarContract } from "../api/contract/profile";
 import { PROFILE_AVATAR_STYLES, readProfileAvatar } from "../api/schema/profile-account";
-import { accountScreenResponseSchema, type AccountProfileData } from "../screens/me/account-response";
+import { accountScreenResponseSchema, type AccountProfileData } from "../account/account-response";
 import { NS_AV_BG, NS_AVATAR_STYLES, nsAvatarPick, type NsAvatarChoice } from "./human";
 
 /** 契约值 → 画图用的选择；不合法 / 没有 = null。 */

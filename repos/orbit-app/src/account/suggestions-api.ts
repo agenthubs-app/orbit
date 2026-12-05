@@ -1,6 +1,6 @@
-import type { OrbitApiClient } from "../../api/client";
-import type { ManualProfileContract } from "../../api/contract/profile";
-import { profileDetailSchema, profileExtractionReceiptSchema, profileSaveReceiptSchema, profileSuggestionDismissReceiptSchema, profileSuggestionReceiptSchema, profileSuggestionsSchema, type ProfileDetail, type ProfileSaveRequest, type ProfileSuggestion } from "../../api/profile-detail-contract";
+import type { OrbitApiClient } from "../api/client";
+import type { ManualProfileContract } from "../api/contract/profile";
+import { profileDetailSchema, profileExtractionReceiptSchema, profileSaveReceiptSchema, profileSuggestionDismissReceiptSchema, profileSuggestionReceiptSchema, profileSuggestionsSchema, type ProfileDetail, type ProfileSaveRequest, type ProfileSuggestion } from "../api/profile-detail-contract";
 import { selectedAccountPatch, type AccountSuggestionCard } from "./suggestions-model";
 
 export function createAccountSuggestionsApi(client: OrbitApiClient, profilePath = "/api/profile") {

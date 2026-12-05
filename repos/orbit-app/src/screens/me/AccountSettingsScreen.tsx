@@ -5,11 +5,11 @@ import { UiText } from "../../components/ui";
 import { setAppearanceChoice, useAppearanceChoice } from "../../design/appearance";
 import { useOrbitTheme } from "../../design/theme";
 import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
-import { accountDestination } from "./account-api";
+import { accountDestination } from "../../account/account-api";
 import { AccountSettingsContent } from "./AccountSettingsContent";
 import { useAccountPermissions } from "./useAccountPermissions";
-import { useAccountProfile } from "./useAccountProfile";
-import { useAccountSignOut } from "./useAccountSignOut";
+import { useAccountProfile } from "../../account/useAccountProfile";
+import { useAccountSignOut } from "../../account/useAccountSignOut";
 
 export function AccountSettingsScreen() {
   const router = useRouter(); const auth = useOrbitAuthSession();

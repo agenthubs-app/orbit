@@ -1,8 +1,8 @@
 import { useLocalSearchParams } from "expo-router";
-import { useOrbitAuthSession } from "../../api/AuthSessionProvider";
-import { useOrbitApiBaseUrl } from "../../api/ApiBaseUrlProvider";
-import { validateApiResourceState } from "../../api/validated-resource-state";
-import { usePageCopyResource } from "../../hooks/usePageCopyResource";
+import { useOrbitAuthSession } from "../api/AuthSessionProvider";
+import { useOrbitApiBaseUrl } from "../api/ApiBaseUrlProvider";
+import { validateApiResourceState } from "../api/validated-resource-state";
+import { usePageCopyResource } from "../hooks/usePageCopyResource";
 import { accountProfilePath } from "./account-api";
 import { accountScreenResponseSchema } from "./account-response";
 

@@ -9,9 +9,9 @@ const entry = `
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { AccountEditorContent } from "./src/screens/me/AccountEditorContent";
-import { AccountPreviewContent } from "./src/screens/me/AccountPreviewContent";
+import { AccountPreviewContent } from "./src/account/AccountPreviewContent";
 import { AccountSettingsContent } from "./src/screens/me/AccountSettingsContent";
-import { AccountSuggestionsContent } from "./src/screens/me/AccountSuggestionsContent";
+import { AccountSuggestionsContent } from "./src/account/AccountSuggestionsContent";
 import { MyPageContent } from "./src/screens/me/MyPageContent";
 import { createTranslator } from "./src/i18n/messages";
 import { openProfileEditSession } from "./src/data/profile-edit-session";

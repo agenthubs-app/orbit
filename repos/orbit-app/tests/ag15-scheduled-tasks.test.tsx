@@ -10,7 +10,7 @@ import { createTranslator } from "../src/i18n/messages";
 import { AgentConfirmationCard } from "../src/screens/ai/cards/AgentConfirmationCard";
 import { NotificationInboxList } from "../src/screens/inbox/NotificationInboxList";
 import { AccountSettingsContent } from "../src/screens/me/AccountSettingsContent";
-import { readScheduledTask, readScheduledTasks, saveScheduledTaskForm, setScheduledTaskRunning } from "../src/screens/me/scheduled-tasks-api";
+import { readScheduledTask, readScheduledTasks, saveScheduledTaskForm, setScheduledTaskRunning } from "../src/account/scheduled-tasks-api";
 import { renderedText, renderToHtml } from "./helpers/render";
 
 /**

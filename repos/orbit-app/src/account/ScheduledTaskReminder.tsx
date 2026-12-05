@@ -9,12 +9,12 @@
 import { useEffect, useState } from "react";
 import { AppState, StyleSheet, View } from "react-native";
 
-import type { AgentScheduledTaskContract } from "../../api/contract/agent-v1";
-import { Card, Toggle, UiPressable, UiText, useToast } from "../../components/ui";
-import { createThemedStyles } from "../../design/theme";
-import type { OrbitApiClient } from "../../api/client";
-import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
-import { nativePhoneReminderDevice, type PhoneReminderDevice, type PhoneReminderState } from "../../notifications/phone-reminder";
+import type { AgentScheduledTaskContract } from "../api/contract/agent-v1";
+import { Card, Toggle, UiPressable, UiText, useToast } from "../components/ui";
+import { createThemedStyles } from "../design/theme";
+import type { OrbitApiClient } from "../api/client";
+import { useOrbitLocale } from "../i18n/OrbitLocaleContext";
+import { nativePhoneReminderDevice, type PhoneReminderDevice, type PhoneReminderState } from "../notifications/phone-reminder";
 import { setScheduledTaskPush } from "./scheduled-tasks-api";
 
 /**

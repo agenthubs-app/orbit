@@ -8,8 +8,8 @@ import { accountCardCompleteness } from "./account-model";
 import { AccountRow } from "./parts/AccountRow";
 import { MatchFieldsView } from "../profile/match/MatchFieldsGroup";
 
-import type { AccountProfileData } from "./account-response";
-export type { AccountProfileData } from "./account-response";
+import type { AccountProfileData } from "../../account/account-response";
+export type { AccountProfileData } from "../../account/account-response";
 const fieldLabels: Record<string, MessageKey> = { companyRole: "me.companyRole", offering: "me.offeringField", seeking: "me.seeking", intro: "me.intro" };
 
 export function MyPageContent({ data, t, candidates, unread, going, hostEntry, onOpen, onCandidate }: {

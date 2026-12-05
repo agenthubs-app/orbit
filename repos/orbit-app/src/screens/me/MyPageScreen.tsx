@@ -6,13 +6,13 @@ import { Button, Card, IconButton, Skeleton, UiText } from "../../components/ui"
 import { useOrbitApiClient } from "../../hooks/useOrbitApiClient";
 import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
 import { HostEventsRow } from "../host/HostEventsRow";
-import { accountDestination, createAccountApi } from "./account-api";
+import { accountDestination, createAccountApi } from "../../account/account-api";
 import { MyPageContent, type AccountProfileData } from "./MyPageContent";
-import { useAccountProfile } from "./useAccountProfile";
-import { useAccountDesign } from "./useAccountDesign";
-import { AccountCopyNotice } from "./AccountCopyNotice";
-import { accountCompletionDestination } from "./account-response";
-import { useMyPageSummaries } from "./useMyPageSummaries";
+import { useAccountProfile } from "../../account/useAccountProfile";
+import { useAccountDesign } from "../../account/useAccountDesign";
+import { AccountCopyNotice } from "../../account/AccountCopyNotice";
+import { accountCompletionDestination } from "../../account/account-response";
+import { useMyPageSummaries } from "../../account/useMyPageSummaries";
 
 export function MyPageScreen({ scopeKey, isScopeCurrent, completionNext }: { scopeKey: string; isScopeCurrent: () => boolean; completionNext?: string | null }) {
   const router = useRouter();

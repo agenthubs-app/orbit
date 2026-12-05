@@ -4,8 +4,8 @@ import { Button, Card, OfflineBar, Skeleton, UiText, useToast } from "../../comp
 import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
 import { AccountAvatarEntry } from "./AccountAvatarEntry";
 import { AccountEditorContent } from "./AccountEditorContent";
-import { accountDestination } from "./account-api";
-import { useAccountEditor } from "./useAccountEditor";
+import { accountDestination } from "../../account/account-api";
+import { useAccountEditor } from "../../account/useAccountEditor";
 
 export function AccountEditScreen() {
   const state = useAccountEditor(); const { t } = useOrbitLocale(); const router = useRouter(); const toast = useToast();

@@ -6,10 +6,10 @@ import { AppScreen } from "../../components/AppScreen";
 import { Button, Skeleton, UiText, presentConfirm } from "../../components/ui";
 import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
 import { AccountIntegrationsContent } from "./AccountIntegrationsContent";
-import { integrationAuthorizePath, type AccountIntegration } from "./settings-api";
-import { useAccountSettingsApi } from "./useAccountSettingsApi";
-import { useAccountDesign } from "./useAccountDesign";
-import { useAccountPath } from "./useAccountProfile";
+import { integrationAuthorizePath, type AccountIntegration } from "../../account/settings-api";
+import { useAccountSettingsApi } from "../../account/useAccountSettingsApi";
+import { useAccountDesign } from "../../account/useAccountDesign";
+import { useAccountPath } from "../../account/useAccountProfile";
 
 export function AccountIntegrationsScreen() {
   const api = useAccountSettingsApi(); const { baseUrl } = useOrbitApiBaseUrl(); const { t } = useOrbitLocale();

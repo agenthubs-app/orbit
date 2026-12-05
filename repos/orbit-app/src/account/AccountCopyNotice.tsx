@@ -1,9 +1,9 @@
 import { StyleSheet } from "react-native";
-import type { PageCopyStatus } from "../../data/sync/page-copies";
-import { UiText } from "../../components/ui";
-import { createThemedStyles } from "../../design/theme";
-import { radius, spacing, typography } from "../../design/tokens";
-import type { OrbitTranslator } from "../../i18n/messages";
+import type { PageCopyStatus } from "../data/sync/page-copies";
+import { UiText } from "../components/ui";
+import { createThemedStyles } from "../design/theme";
+import { radius, spacing, typography } from "../design/tokens";
+import type { OrbitTranslator } from "../i18n/messages";
 
 export function AccountCopyNotice({ copy, language, t }: { copy: PageCopyStatus | null; language: "ja" | "zh" | "en"; t: OrbitTranslator }) {
   const { styles } = useStyles();

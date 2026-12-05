@@ -7,7 +7,7 @@ import { demoAccountProfiles } from "../../orbits/shared/mock/demo-world/account
 import { openProfileEditSession } from "../src/data/profile-edit-session";
 import type { ManualProfileContract } from "../src/api/contract/profile";
 test("R18a preview filters all public groups and never reveals exchange-only handles", async () => {
-  const module = await import("../src/screens/me/AccountPreviewContent").catch(() => null);
+  const module = await import("../src/account/AccountPreviewContent").catch(() => null);
   assert.ok(module);
   const profile = { ...demoAccountProfiles.complete.profile!, publicFields: { companyRole: false, offeringSeeking: false, intro: false }, handles: { email: "PRIVATE@example.com", phone: "PRIVATE123" } } as ManualProfileContract;
   const html = renderToHtml(createElement(module.AccountPreviewContent, { profile, t: createTranslator("ja") }));

@@ -1,14 +1,14 @@
-import { aiLimitParams, type AiLimitDetail } from "../../api/ai-limit";
+import { aiLimitParams, type AiLimitDetail } from "../api/ai-limit";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useLocalSearchParams, useRouter, type Href } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { AppScreen } from "../../components/AppScreen";
-import { Button, Card, Skeleton, UiText, presentConfirm } from "../../components/ui";
-import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
+import { AppScreen } from "../components/AppScreen";
+import { Button, Card, Skeleton, UiText, presentConfirm } from "../components/ui";
+import { useOrbitLocale } from "../i18n/OrbitLocaleContext";
 import { AccountIorbitContent } from "./AccountIorbitContent";
 import { readAccountSemantic, writeAccountSemantic } from "./semantic-preference";
 import { memoryEntryOf, type AccountMemoryList, type MemorySaveInput } from "./settings-api";
-import type { AgentMemoryEntryContract } from "../../api/contract/agent-v1";
+import type { AgentMemoryEntryContract } from "../api/contract/agent-v1";
 
 /** AG14 (board 7, App offline): the last list read per account API, shown read-only while offline. */
 const lastMemoryList = new WeakMap<object, AccountMemoryList>();

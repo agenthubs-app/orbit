@@ -1,4 +1,4 @@
 import { withOrbitPrivateRoute } from "../../src/components/OrbitRouteAccessBoundary";
-import { AccountPreviewScreen } from "../../src/screens/me/AccountPreviewScreen";
+import { AccountPreviewScreen } from "../../src/account/AccountPreviewScreen";
 
 export default withOrbitPrivateRoute(AccountPreviewScreen);

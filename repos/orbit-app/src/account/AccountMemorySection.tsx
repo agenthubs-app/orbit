@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
 
-import { MEMORY_TASKS, memoryEditorInput, memoryExpiryAfter, memorySettingsView, memoryTaskLabel, isStandingRule, type MemoryRowView } from "../../api/compute/agent-memory-view";
-import type { AgentMemoryEntryContract, AgentMemoryTaskContract } from "../../api/contract/agent-v1";
-import { BottomSheet, Card, Icon, Toggle, UiText } from "../../components/ui";
-import { UiPressable } from "../../components/ui/Pressable";
-import { createThemedStyles } from "../../design/theme";
-import { standardCopy } from "../../i18n/standard-copy";
-import { PersonalScheduleDateTimePicker } from "../schedule/PersonalScheduleDateTimePicker";
+import { MEMORY_TASKS, memoryEditorInput, memoryExpiryAfter, memorySettingsView, memoryTaskLabel, isStandingRule, type MemoryRowView } from "../api/compute/agent-memory-view";
+import type { AgentMemoryEntryContract, AgentMemoryTaskContract } from "../api/contract/agent-v1";
+import { BottomSheet, Card, Icon, Toggle, UiText } from "../components/ui";
+import { UiPressable } from "../components/ui/Pressable";
+import { createThemedStyles } from "../design/theme";
+import { standardCopy } from "../i18n/standard-copy";
+import { PersonalScheduleDateTimePicker } from "../screens/schedule/PersonalScheduleDateTimePicker";
 import type { AccountMemoryList, MemorySaveInput } from "./settings-api";
 
 /**

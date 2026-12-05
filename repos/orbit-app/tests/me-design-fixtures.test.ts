@@ -5,8 +5,8 @@ import { createRequire } from "node:module";
 import { transpileModule, ScriptTarget, ModuleKind } from "typescript";
 import { accountDesignFixtures } from "../fixtures/account-design";
 import { demoAccountIntegrations, demoAccountMemories, demoAccountSuggestions } from "../../orbits/shared/mock/demo-world/account";
-import { integrationState } from "../src/screens/me/settings-api";
-import { accountProfilePath } from "../src/screens/me/account-api";
+import { integrationState } from "../src/account/settings-api";
+import { accountProfilePath } from "../src/account/account-api";
 test("R18a App board registrations reach canonical development-only fixture states", () => {
   const suite = JSON.parse(readFileSync("../orbits/scripts/visual/views/app-R18a.json", "utf8"));
   for (const view of suite.views) {
@@ -32,16 +32,16 @@ test("R18a private App fixture snapshot matches the canonical demo world and has
   assert.ok(accountDesignFixtures.integrations.many.every(row => integrationState(row) === "connected"));
 });
 test("R18a fixture runtime is isolated behind the App development guard", () => {
-  const source = readFileSync("src/screens/me/useAccountDesign.ts", "utf8");
-  assert.ok(source.indexOf('!__DEV__') < source.indexOf('import("../../../fixtures/account-design")'));
+  const source = readFileSync("src/account/useAccountDesign.ts", "utf8");
+  assert.ok(source.indexOf('!__DEV__') < source.indexOf('import("../../fixtures/account-design")'));
   assert.ok(source.includes('!path.includes("?design=")'));
-  for (const file of ["MyPageScreen", "AccountIorbitScreen", "AccountIntegrationsScreen"]) assert.ok(!readFileSync(`src/screens/me/${file}.tsx`, "utf8").includes('from "./design-fixtures"'));
+  for (const file of ["src/screens/me/MyPageScreen.tsx", "src/account/AccountIorbitScreen.tsx", "src/screens/me/AccountIntegrationsScreen.tsx"]) assert.ok(!readFileSync(file, "utf8").includes('from "./design-fixtures"'));
 });
 test("R18a Metro production folding removes the fixture dependency before graph collection", () => {
   const require = createRequire(import.meta.url);
   const { transformSync } = require("@babel/core");
   const { inlinePlugin, constantFoldingPlugin } = require("metro-transform-plugins");
-  const source = transpileModule(readFileSync("src/screens/me/useAccountDesign.ts", "utf8"), { compilerOptions: { target: ScriptTarget.ES2020, module: ModuleKind.ESNext } }).outputText;
+  const source = transpileModule(readFileSync("src/account/useAccountDesign.ts", "utf8"), { compilerOptions: { target: ScriptTarget.ES2020, module: ModuleKind.ESNext } }).outputText;
   const folded = (dev: boolean) => {
     const inlined = transformSync(source, { configFile: false, babelrc: false, plugins: [[inlinePlugin, { dev }]] }).code;
     return transformSync(inlined, { configFile: false, babelrc: false, plugins: [constantFoldingPlugin] }).code;

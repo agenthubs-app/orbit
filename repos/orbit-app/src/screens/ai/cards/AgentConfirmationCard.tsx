@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { agentCardView, type AgentCardView } from "../../../api/compute/agent-card-view";
 import { cardTurnedReminderOn } from "../../../api/compute/agent-reminder";
-import { PhoneReminderLine } from "../../me/ScheduledTaskReminder";
+import { PhoneReminderLine } from "../../../account/ScheduledTaskReminder";
 import type { AgentActionPreviewContract, AgentAnswerBasisContract, AgentAnswerMemoryUseContract, AgentClarificationContract, AgentResultDocument } from "../../../api/contract/agent-v1";
 import { agentLinkHref, memorySettingsHref } from "../../../api/agent-v1-client";
 import { createThemedStyles } from "../../../design/theme";

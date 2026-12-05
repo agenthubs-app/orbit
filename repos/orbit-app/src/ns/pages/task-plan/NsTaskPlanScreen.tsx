@@ -18,7 +18,7 @@ import {readThroughPageCopy} from '../../../data/sync/page-copy-through';
 import type {PageCopyId} from '../../../data/sync/page-copies';
 import {usePageCopySession} from '../../../hooks/usePageCopySession';
 import {usePageCopyResource} from '../../../hooks/usePageCopyResource';
-import {accountScreenResponseSchema} from '../../../screens/me/account-response';
+import {accountScreenResponseSchema} from '../../../account/account-response';
 import {HOME_COPY_FRESH_MS} from '../../../screens/home/home-widget-model';
 import {firstProfileGoalForPlan} from '../../../api/compute/profile-onboarding-goal';
 import {planIntakeListResponseSchema,planLegacyListResponseSchema,planV2DetailSchema,planV2SummaryResponseSchema} from '../../../api/schema/plan-v2';

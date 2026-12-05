@@ -14,7 +14,7 @@ test("R18a integrations render truthful connected/preparing states without unsup
 // AG14 (approved draft board 6, D7–D9): two switches, the groups with 「使う場面」, a row opens the sheet (no delete button
 // on the row); the source and the date of saving are not shown any more (D8).
 test("AG14 iOrbit memory: switches, groups, 使う場面 on each row, no per-row delete; semantic preference still capability-gated", async () => {
-  const module = await import("../src/screens/me/AccountIorbitContent").catch(() => null); assert.ok(module);
+  const module = await import("../src/account/AccountIorbitContent").catch(() => null); assert.ok(module);
   for (const available of [false,true]) {
     const html = renderToHtml(createElement(module.AccountIorbitContent, { t: createTranslator("ja"), language: "ja", goal: null, bio: "紹介", memories: LIST([MEMORY({ content: "週末の午前を優先" }), MEMORY({ appliesTo: ["all"], category: "constraint", content: "時刻は 24 時間表記", memoryId: "m2", source: "conversation" })]), semanticAvailable: available, semanticOn: true, busy: false, onGoal: () => {}, onBio: () => {}, onGenerate: () => {}, onSave: () => {}, onSemantic: () => {} }));
     assert.equal(html.includes("意味検索"), available);
@@ -26,7 +26,7 @@ test("AG14 iOrbit memory: switches, groups, 使う場面 on each row, no per-row
   assert.ok(empty.includes("还没有记住任何事"));
 });
 test("R18a failed memory reads are not presented as a successful empty list", async () => {
-  const module = await import("../src/screens/me/AccountIorbitContent");
+  const module = await import("../src/account/AccountIorbitContent");
   const html = renderToHtml(createElement(module.AccountIorbitContent, { t: createTranslator("ja"), goal: undefined, bio: "紹介", memories: null, semanticAvailable: false, semanticOn: true, busy: false, onGoal: () => {}, onBio: () => {}, onGenerate: () => {}, onSave: () => {}, onSemantic: () => {} }));
   assert.ok(!html.includes("覚えていることはまだありません"));
   assert.ok(!html.includes("まだ何も覚えていません"));
@@ -34,7 +34,7 @@ test("R18a failed memory reads are not presented as a successful empty list", as
 // AG14 (board 7, App offline): the last list, read only — the line says so, the rows, 「追加する」 and the two memory switches
 // cannot be pressed; the device's own search preference stays usable.
 test("R18a offline iOrbit disables remote memory changes but keeps the device search preference usable", async () => {
-  const module = await import("../src/screens/me/AccountIorbitContent");
+  const module = await import("../src/account/AccountIorbitContent");
   const html = renderToHtml(createElement(module.AccountIorbitContent, { t: createTranslator("ja"), language: "ja", goal: undefined, bio: "紹介", memories: LIST([MEMORY({})]), semanticAvailable: true, semanticOn: true, busy: false, offline: true, canSave: false, aiAvailable: false, onGoal: () => {}, onBio: () => {}, onGenerate: () => {}, onSave: () => {}, onSemantic: () => {} }));
   assert.ok(html.includes("オフラインのため表示のみです。接続してから変更してください。"));
   const row = html.match(/<[^>]+aria-label="memo"[^>]*>/)?.[0];

@@ -1,12 +1,12 @@
 import * as Crypto from "expo-crypto";
 import { useEffect, useRef, useState } from "react";
-import { invalidProfileContactMethods, PROFILE_CONTACT_METHODS, type ProfileContactMethod } from "../../api/compute/profile-contact-methods";
-import type { ContactHandlesContract } from "../../api/contract/profile";
-import { profileSaveReceiptSchema, type ProfileSaveRequest } from "../../api/profile-detail-contract";
-import { clearProfileEditSession, completeProfileEditSave, getProfileEditSession, prepareProfileEditSave, recordProfileEditSaveFailure, updateProfileEditDraft, validateProfileEditDraft, type ProfileEditDraft } from "../../data/profile-edit-session";
-import { useOrbitApiClient } from "../../hooks/useOrbitApiClient";
-import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
-import { useProfileEditSessionScreen } from "../profile/useProfileEditSessionScreen";
+import { invalidProfileContactMethods, PROFILE_CONTACT_METHODS, type ProfileContactMethod } from "../api/compute/profile-contact-methods";
+import type { ContactHandlesContract } from "../api/contract/profile";
+import { profileSaveReceiptSchema, type ProfileSaveRequest } from "../api/profile-detail-contract";
+import { clearProfileEditSession, completeProfileEditSave, getProfileEditSession, prepareProfileEditSave, recordProfileEditSaveFailure, updateProfileEditDraft, validateProfileEditDraft, type ProfileEditDraft } from "../data/profile-edit-session";
+import { useOrbitApiClient } from "../hooks/useOrbitApiClient";
+import { useOrbitLocale } from "../i18n/OrbitLocaleContext";
+import { useProfileEditSessionScreen } from "../screens/profile/useProfileEditSessionScreen";
 import { useAccountPath } from "./useAccountProfile";
 
 const HANDLE_ORDER = ["email", "phone", "wechatId", "lineId", "website", "linkedinUrl", "xHandle"] as const satisfies readonly (keyof ContactHandlesContract)[];

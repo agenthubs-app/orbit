@@ -1,8 +1,8 @@
 import { z } from "zod";
-import type { OrbitApiClient } from "../../api/client";
+import type { OrbitApiClient } from "../api/client";
 import { accountScreenResponseSchema } from "./account-response";
-import type { AccountProfileData } from "./MyPageContent";
-import { SEEK_OPTIONS } from "../../view-models/profile-onboarding";
+import type { AccountProfileData } from "./account-response";
+import { SEEK_OPTIONS } from "../view-models/profile-onboarding";
 
 type Profile = NonNullable<AccountProfileData["profile"]>;
 export function accountProfilePath(design: unknown, development: boolean): string {

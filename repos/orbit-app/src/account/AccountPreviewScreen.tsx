@@ -1,12 +1,12 @@
 import { useRouter, type Href } from "expo-router";
-import { AppScreen } from "../../components/AppScreen";
-import { Button, Skeleton, UiText } from "../../components/ui";
-import { useOrbitTheme } from "../../design/theme";
-import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
+import { AppScreen } from "../components/AppScreen";
+import { Button, Skeleton, UiText } from "../components/ui";
+import { useOrbitTheme } from "../design/theme";
+import { useOrbitLocale } from "../i18n/OrbitLocaleContext";
 import { AccountPreviewContent } from "./AccountPreviewContent";
 import { accountDestination } from "./account-api";
 import { useAccountEditor } from "./useAccountEditor";
-import { profilePreviewFromSession } from "../profile/profile-page-model";
+import { profilePreviewFromSession } from "../screens/profile/profile-page-model";
 import { AccountCopyNotice } from "./AccountCopyNotice";
 
 export function AccountPreviewScreen() {

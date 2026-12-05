@@ -14,11 +14,11 @@ import { useOrbitApiClient } from "../../hooks/useOrbitApiClient";
 import { useToast } from "../../components/ui/Toast";
 import { useOrbitTheme } from "../../design/theme";
 import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
-import { AccountSuggestionsContent } from "./AccountSuggestionsContent";
-import { createAccountSuggestionsApi } from "./suggestions-api";
-import { accountExtractionSuggestion, accountLiveSuggestions, type AccountSuggestionCard, type AccountSuggestionSource } from "./suggestions-model";
-import { useAccountDesign } from "./useAccountDesign";
-import { useAccountEditor } from "./useAccountEditor";
+import { AccountSuggestionsContent } from "../../account/AccountSuggestionsContent";
+import { createAccountSuggestionsApi } from "../../account/suggestions-api";
+import { accountExtractionSuggestion, accountLiveSuggestions, type AccountSuggestionCard, type AccountSuggestionSource } from "../../account/suggestions-model";
+import { useAccountDesign } from "../../account/useAccountDesign";
+import { useAccountEditor } from "../../account/useAccountEditor";
 
 export function AccountSuggestionsScreen() {
   const state = useAccountEditor(); const { colors } = useOrbitTheme(); const toast = useToast(); const { t, language } = useOrbitLocale(); const router = useRouter(); const design = useAccountDesign(); const designMode = state.path.includes("?design=");

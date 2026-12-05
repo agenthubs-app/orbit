@@ -1,13 +1,13 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { useOrbitAuthSession } from "../../api/AuthSessionProvider";
-import { useOrbitApiBaseUrl } from "../../api/ApiBaseUrlProvider";
-import { presentConfirm } from "../../components/ui";
-import { resetStackTo } from "../../components/shell-navigation";
-import { clearProfileEditSession } from "../../data/profile-edit-session";
-import { useSyncCoordinatorSession } from "../../hooks/useSyncedCollection";
-import { localizeAuthMessage } from "../../view-models/account-auth";
-import { useOrbitLocale } from "../../i18n/OrbitLocaleContext";
+import { useOrbitAuthSession } from "../api/AuthSessionProvider";
+import { useOrbitApiBaseUrl } from "../api/ApiBaseUrlProvider";
+import { presentConfirm } from "../components/ui";
+import { resetStackTo } from "../components/shell-navigation";
+import { clearProfileEditSession } from "../data/profile-edit-session";
+import { useSyncCoordinatorSession } from "../hooks/useSyncedCollection";
+import { localizeAuthMessage } from "../view-models/account-auth";
+import { useOrbitLocale } from "../i18n/OrbitLocaleContext";
 
 /**
  * 設定 › ログアウト（L1 / O2 / Sprint 0145）：先问一次（有未上传的写入时由 AuthSessionProvider 的面板代替），

@@ -9,7 +9,7 @@ import { useOrbitAuthSession } from "../api/AuthSessionProvider";
 import { useOrbitApiBaseUrl } from "../api/ApiBaseUrlProvider";
 import { useOrbitApiClient } from "../hooks/useOrbitApiClient";
 import { usePageCopySession } from "../hooks/usePageCopySession";
-import { accountProfilePath } from "../screens/me/account-api";
+import { accountProfilePath } from "../account/account-api";
 import { nsAvatarSaveBody, nsAvatarSaveReceipt, nsSelfAvatarFromAccount } from "./avatar-model";
 import type { NsAvatarChoice } from "./human";
 

@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import { createOrbitApiClient, type FetchLike, type OrbitApiClient } from "../src/api/client";
 import { onSessionExpired } from "../src/api/session-expiry";
-import { createAccountSettingsApi, settingsFetch } from "../src/screens/me/settings-api";
+import { createAccountSettingsApi, settingsFetch } from "../src/account/settings-api";
 
 type Options = { scopeKey?: string; fetchAdapter?: (fetcher: FetchLike) => FetchLike };
 function hookClient(fetcher: FetchLike, options?: Options): OrbitApiClient {

@@ -1,10 +1,10 @@
-import { AI_MONTHLY_LIMIT_CODE, aiLimitDetailOf, type AiLimitDetail } from "../../api/ai-limit";
+import { AI_MONTHLY_LIMIT_CODE, aiLimitDetailOf, type AiLimitDetail } from "../api/ai-limit";
 import { z } from "zod";
-import type { OrbitApiClient } from "../../api/client";
-import { profileBioWithinLimit } from "../../api/schema/profile-bio";
-import { agentMemoryEntrySchema, agentMemorySettingsSchema } from "../../api/schema/agent-v1";
-import type { AgentMemoryEntryContract, AgentMemoryListContract, AgentMemorySettingsContract } from "../../api/contract/agent-v1";
-import type { memoryEditorInput } from "../../api/compute/agent-memory-view";
+import type { OrbitApiClient } from "../api/client";
+import { profileBioWithinLimit } from "../api/schema/profile-bio";
+import { agentMemoryEntrySchema, agentMemorySettingsSchema } from "../api/schema/agent-v1";
+import type { AgentMemoryEntryContract, AgentMemoryListContract, AgentMemorySettingsContract } from "../api/contract/agent-v1";
+import type { memoryEditorInput } from "../api/compute/agent-memory-view";
 
 export { settingsFetch } from "./settings-transport";
 export const integrationSchema = z.object({ provider: z.enum(["gmail", "google_calendar", "microsoft_graph"]), status: z.string(), healthStatus: z.string(), healthMessage: z.string().optional() });

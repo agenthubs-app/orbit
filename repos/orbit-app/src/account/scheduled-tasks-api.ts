@@ -2,9 +2,9 @@
  * agent-design AG15 (approved visual draft 15-3, 15-4): the App's reads and writes of 「定时任务」 — the same routes and
  * shapes the web uses (/api/agent/automations), checked with the synced schemas.
  */
-import { agentScheduledTaskHistorySchema, agentScheduledTaskListSchema } from "../../api/schema/agent-v1";
-import type { AgentScheduledTaskContract, AgentScheduledTaskFormContract, AgentScheduledTaskHistoryContract } from "../../api/contract/agent-v1";
-import type { OrbitApiClient } from "../../api/client";
+import { agentScheduledTaskHistorySchema, agentScheduledTaskListSchema } from "../api/schema/agent-v1";
+import type { AgentScheduledTaskContract, AgentScheduledTaskFormContract, AgentScheduledTaskHistoryContract } from "../api/contract/agent-v1";
+import type { OrbitApiClient } from "../api/client";
 
 export type TaskRead<T> = { kind: "ok"; value: T } | { kind: "missing" } | { kind: "error" };
 
