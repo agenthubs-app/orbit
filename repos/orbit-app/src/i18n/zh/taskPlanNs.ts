@@ -326,7 +326,7 @@ export const taskPlanNsText = {
   },
   "EXTRA": {
     "title": "计划",
-    "back": "Task",
+    "back": "任务",
     "weekdays": [
       "日",
       "一",
